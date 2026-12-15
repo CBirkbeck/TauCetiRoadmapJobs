@@ -46,15 +46,16 @@ Four statements show what the definitions say.
 the whole space, the Biot–Savart kernel, the planar Yudovich solution and the whole-space Stokes
 semigroup are Tau Ceti declarations planned by IncompressibleFluids, and each widening of one of
 them here has a Check recovering it. Sobolev spaces on open sets, Lipschitz domains, trace,
-extension and the weak Dirichlet problem come from PDE; Bogovskiĭ's operator, de Rham's theorem
-and the stationary Stokes system from EllipticSystemsAndElasticity; the divergence theorem from
-GeometricMeasureTheory; Riesz kernels from RieszPotentialTheory; the operator represented by a
-closed form and the Lumer–Phillips theorem from Tau Ceti. No theorem of the research papers is
+extension and the weak Dirichlet problem come from PDE; Bogovskiĭ's operator, de Rham's theorem and
+the stationary Stokes system from EllipticSystemsAndElasticity; the divergence theorem from
+GeometricMeasureTheory; Riesz kernels from RieszPotentialTheory; the operator represented by
+a closed form and the Lumer–Phillips theorem from Tau Ceti. No theorem of the research papers is
 stated: existence, well-posedness, bifurcation, singularity formation, stability, inviscid limits
-and boundary-layer justification are for the roadmaps that consume this one. Where a definition
-is well defined only because of a theorem (the Stokes resolvent on L^∞_σ, the velocity of a
-vorticity on a multiply connected domain, Weyl's Blasius function), the definition does not
-presuppose it and the theorem is a cited remark.
+and boundary-layer justification are for the roadmaps that consume this one. Where a definition is
+well defined only because of a theorem (the Stokes resolvent on L^∞_σ, the velocity of a vorticity
+on a multiply connected domain, the Blasius function), the definition does not presuppose it and the
+theorem is a remark, cited where a source states it and otherwise recalled as classical and not
+used.
 
 **Layer guide.**
 
@@ -78,9 +79,11 @@ presuppose it and the theorem is a cited remark.
   Density is one, gravity is −g e_d with g ≥ 0, and n is the outward unit normal of the fluid
   region.
 - **Tensors.** IncompressibleFluids' index conventions: (∇u)_jk = ∂_k u_j, (u ⊗ v)_jk = u_j v_k,
-  (div F)_j = Σ_k ∂_k F_jk, A : B = Σ_jk A_jk B_jk, and the vorticity tensor is
-  ∇u − (∇u)ᵀ. On a domain, X_σ(Ω) denotes the closure of the solenoidal test fields in X, not
-  X ∩ {div u = 0}; on ℝ^d the two agree for 1 < p < ∞ (§1.2).
+  (div F)_j = Σ_k ∂_k F_jk, A : B = Σ_jk A_jk B_jk, and the vorticity tensor is ∇u − (∇u)ᵀ. On
+  a domain and for 1 ≤ p < ∞, L^p_σ(Ω) denotes the closure of the solenoidal test fields in Lᵖ, not
+  Lᵖ ∩ {div u = 0}; on ℝ^d the two agree for 1 < p < ∞ (§1.2). The exception is p = ∞: L^∞_σ(Ω) is
+  the no-penetration subspace of L^∞, and the closure of the solenoidal test fields in L^∞ is the
+  separate space C_(0,σ)(Ω) (§1.2).
 - **Planar rotation.** ℝ² carries its standard orientation and J = `Orientation.rightAngleRotation`,
   so x^⊥ = Jx = (−x₂, x₁), ∇^⊥ψ = J∇ψ = (−∂₂ψ, ∂₁ψ), and the scalar vorticity is
   ω = ∂₁u₂ − ∂₂u₁ (`Orientation.scalarVorticity`), with ∇u − (∇u)ᵀ = ωJ. Then
@@ -217,9 +220,9 @@ EllipticSystemsAndElasticity §2.3 and §3.1; §1.1.
   normal component there is (1 − 1/r²) cos θ = 0 at r = 1; by the first Check on the region
   between the circle and a large ball it satisfies the condition. It is the potential flow past a
   disc.
-- In the plane, for u = ∇^⊥ψ with ψ ∈ C¹ of the closure and C² inside a C¹ domain, u·n is the
-  tangential derivative of ψ up to sign, so the condition holds exactly when ψ is constant on
-  each connected component of ∂Ω.
+- In the plane, for u = ∇^⊥ψ with ψ ∈ C² of the closure of a bounded C¹ domain, u is C¹ of the
+  closure and divergence-free, and u·n is the tangential derivative of ψ up to sign, so by the first
+  Check the condition holds exactly when ψ is constant on each connected component of ∂Ω.
 - L^∞_σ(Ω) ≠ C_(0,σ)(Ω): on the unit disc, u = 1_(|x|<1/2) x^⊥ is ∇^⊥ of the Lipschitz radial
   function with derivative r·1_(r<1/2), so its extension by zero is divergence-free on ℝ² and
   u ∈ L^∞_σ; its jump of size 1/2 across r = 1/2 puts it at L^∞ distance at least 1/4 from every
@@ -302,10 +305,11 @@ Let U ⊆ ℝ_t × ℝ^d_x be open and f ∈ L¹_loc(U)^d a force.
 
 The sign of the momentum term is fixed by integrating ∂_t v + div(v ⊗ v) + ∇p = f against φ.
 
-*Needs:* IncompressibleFluids Conventions and §1.1; §1.2.
+*Needs:* IncompressibleFluids Conventions and §1.1; §1.2; §2.2 and §3.2, used by a Check only.
 
 - Restriction to an open subset of U, translation in space and time, and rotation of space map
-  solutions to solutions.
+  solutions on U to solutions on the image of U; for Ω in a periodic slab the isometries of the slab
+  (§1.1) take the place of translations and rotations of space.
 
 **Checks.**
 
@@ -321,15 +325,16 @@ The sign of the momentum term is fixed by integrating ∂_t v + div(v ⊗ v) + �
 
 ### 2.2 Shear flows
 
-A horizontal shear is u = (U(x₂), 0) with U ∈ L¹_loc(J), on ℝ² (J = ℝ), on a strip ℝ × J, or on
-the periodic slab (ℝ/Lℤ) × J of §1.1, the channel when J = [a, b] (MZ24, (1.1), p. 1). On the
-rectangular torus (ℝ/Lℤ) × (ℝ/L′ℤ) the horizontal shears have L′-periodic profiles U, and the
-vertical shears (0, V(x₁)) have L-periodic profiles V (DEJ24, Theorem 2.10, p. 15, Remark 2.12,
-p. 16, and Lemma 3.9, p. 25). Derivatives of profiles are weak derivatives. The following
-properties are separate predicates on a profile:
+A horizontal shear is u = (U(x₂), 0) with U ∈ L¹_loc(J), on ℝ² (J = ℝ), on a strip ℝ × J, or on the
+periodic slab (ℝ/Lℤ) × J of §1.1, the channel when J = [a, b] (MZ24, (1.1), p. 1; DEJ24, Theorem
+2.10, p. 15, and Remark 2.12, p. 16, on the channel (ℝ/2πℤ) × [0, 1]). On the rectangular torus
+(ℝ/Lℤ) × (ℝ/L′ℤ) the horizontal shears have L′-periodic profiles U, and the vertical shears
+(0, V(x₁)) have L-periodic profiles V (DEJ24, Lemma 3.9, p. 25). Derivatives of profiles are weak
+derivatives. The following properties are separate predicates on a profile:
 
 - strictly monotone on an interval I;
-- uniformly monotone on I: U locally Lipschitz on I with |U′| ≥ c₀ > 0 almost everywhere on I
+- uniformly monotone on I: U locally Lipschitz on I and, for some c₀ > 0, either U′ ≥ c₀ almost
+  everywhere on I (uniformly increasing) or U′ ≤ −c₀ almost everywhere on I (uniformly decreasing)
   (MZ24, Theorem 1.1, hypothesis 1, p. 2, asks U′ ≥ c₀);
 - flat near the walls of the channel: U″ = 0 on [a, a + δ] ∪ [b − δ, b] for some δ > 0 (MZ24,
   hypothesis 2, p. 2, asks supp U″ ⊆ [4θ₀, 1 − 4θ₀]).
@@ -344,14 +349,20 @@ The spectral and Gevrey hypotheses 3–4 of MZ24 belong to its theorem, not to t
 **Checks.**
 
 - U(y) = y on [0, 1] is uniformly increasing and flat near both walls.
-- The torus field (sin x₂, 0) is a horizontal shear whose profile is not strictly monotone on any
-  interval containing π/2 in its interior; it is the steady state of DEJ24, Lemma 3.9.
+- On (ℝ/2πℤ)² the field (−cos x₂, 0) is a horizontal shear whose profile is not strictly monotone on
+  any interval containing 0 or π in its interior. It is the velocity of the steady state ω* = sin(y)
+  of DEJ24, Lemma 3.9, under their law (3.11), p. 24, whose ω is −θ here (Conventions): its scalar
+  vorticity here is −sin x₂.
 - For a C¹ profile, div u = 0, (u·∇)u = 0 and the scalar vorticity is −U′, IncompressibleFluids
   §6.1's shear Check.
 - For every U ∈ L²_loc(J) the shear with constant pressure is a stationary solution of §2.1:
   v ⊗ v = U(x₂)² e₁ ⊗ e₁, and ∂₁ of the test field integrates to zero in x₁.
 - In the channel every shear with U ∈ L¹(a, b) satisfies no-penetration (§1.2), and a continuous
   profile satisfies no-slip at fixed walls (§1.3) exactly when U(a) = U(b) = 0.
+- U(y) = |y| on I = (−1, 1) is Lipschitz with |U′| = 1 almost everywhere, but it is not uniformly
+  monotone, since U′ = −1 on (−1, 0) and U′ = 1 on (0, 1), and not monotone: U(−1/2) = U(1/2).
+  A predicate asking only |U′| ≥ c₀ would admit it. A uniformly monotone profile is strictly
+  monotone, since U(y) − U(x) = ∫ₓʸ U′ for x < y in I.
 
 ### 2.3 Yudovich solutions on planar domains
 
@@ -384,12 +395,15 @@ restricted to Ω (smooth, compactly supported in t < T and x-periodic in the cha
 functions need not vanish on ∂Ω (Zla26, (1.1)–(1.2), p. 1; DEJ24, (3.3)–(3.4), p. 19;
 IncompressibleFluids §6.5 for Ω = ℝ²).
 
-That the conditions determine u from w and the data is a theorem (Hodge theory on finitely
-connected domains, Liouville's theorem on ℝ²); the definition does not use it, which is why the
-velocity is part of the pair.
+On ℝ² (first Check below), in the channel and on bounded connected Lipschitz domains, the conditions
+determine u from w and the data. This is a classical theorem, not used here: by no-penetration the
+extension by zero of the difference of two velocities is ∇^⊥Ψ with Ψ harmonic in Ω and constant on
+each component of the complement (equal constants on the two walls of the channel, because the mean
+vanishes), and Green's formula with zero data gives ∫_Ω |∇Ψ|² = 0. On a slit domain it fails
+(last Check below). The definition does not use it, which is why the velocity is part of the pair.
 
-*Needs:* §1.1, §1.2; IncompressibleFluids §6.1, §6.2 and §6.5; PDE §4.2; Tau Ceti
-`Orientation.IsYudovichSolution`, `Orientation.biotSavartKernel`,
+*Needs:* §1.1, §1.2; §2.2, for a Check; IncompressibleFluids §6.1, §6.2 and §6.5; PDE §1.6 and §4.2;
+Tau Ceti `Orientation.IsYudovichSolution`, `Orientation.biotSavartKernel`,
 `Orientation.isSolenoidalOn_convolution_biotSavartKernel`,
 `TauCeti.PDE.existsUnique_isWeakSolutionDirichlet`; Mathlib
 `InnerProductSpace.bounded_harmonic_on_complex_plane_is_constant`.
@@ -399,8 +413,9 @@ velocity is part of the pair.
   {x₂ = 0}, is a velocity of w (Zla26, (1.2), p. 1).
 - On a bounded Ω, ∇^⊥ψ with ψ ∈ W^(1,2)_0(Ω) the weak solution of Δψ = w of PDE §4.2 is a velocity
   of w; its data are its own circulations, and when ℝ² ∖ Ω is connected there are none.
-- Velocities of w with the same data differ by a bounded field that is divergence-free and
-  curl-free in Ω, satisfies no-penetration, and has zero data.
+- Velocities of w with the same data differ by a field that is square integrable on Ω ∩ K for every
+  compact K, divergence-free and curl-free in Ω, satisfies no-penetration, has zero data and, when Ω
+  is unbounded, is bounded outside some ball.
 
 **Checks.**
 
@@ -426,6 +441,14 @@ velocity is part of the pair.
   have mean zero.
 - ω solves Zla26's (1.1) exactly when −ω solves this section's equation on the half-plane, since
   Zla26's ∇^⊥ is −J∇.
+- Uniqueness needs more than finitely many complementary components. On the slit disc Ω of §1.2,
+  whose complement is connected, so that there are no data, let Φ ∈ W^(1,2)_0(D) on the unit disc D
+  satisfy ∫_D ∇Φ·∇φ = ∫_(1/4)^(3/4) φ(s, 0) ds for every φ ∈ W^(1,2)_0(D); the right side is bounded
+  on W^(1,2)_0(D) by PDE §1.6's trace on the upper half-disc, so Φ exists by Lax–Milgram for right
+  sides in H⁻¹ (PDE §4.2), and Φ is not constant, since the right side is not identically zero. Test
+  functions of Ω vanish near the slit, so ∇^⊥Φ restricted to Ω has curl 0 in 𝒟′(Ω); its extension by
+  zero is ∇^⊥ of the extension of Φ by zero, divergence-free on ℝ². So ∇^⊥Φ is a nonzero velocity of
+  w = 0 on Ω.
 
 ### 2.4 The Stokes operator with no-slip condition
 
@@ -444,14 +467,15 @@ GS26, (1.1)–(1.3), p. 1, in weak form.
 u ∈ W^(1,1)_loc(Ω)^d satisfying the no-slip condition (§1.3) and p ∈ L¹_loc(Ω) solves it if
 −Δu + ∇p + λu = F and div u = 0 in 𝒟′(Ω) (GS26, (1.1), p. 1).
 
-*The Stokes operator in a class.* Let X be one of the spaces of §1.2 and 𝒞 a class of pairs
-(u, p). The Stokes operator in X for 𝒞 has graph the pairs (u, f) ∈ X × X for which some p makes
-(u, p) ∈ 𝒞 a solution of the resolvent problem with λ = 0 and F = −f, that is Δu − ∇p = f. Then
-λ − A_(X,𝒞) is injective exactly when the resolvent problem has at most one velocity u ∈ X among
-its solutions in 𝒞, and its range is the set of F ∈ X for which it has one. For an exterior domain (Ω open
-and connected with bounded nonempty complement) and X ∈ {L^∞_σ(Ω), C_(0,σ)(Ω)}, the class is
-that of GS26, Theorem 1.6, p. 7: u ∈ W^(1,2)(Ω ∩ B)^d for every ball B, u bounded, p ∈ L²_loc,
-and p(x) → β as |x| → ∞ for some constant β.
+*The Stokes operator in a class.* Let X be one of the spaces of §1.2 and 𝒞 a linear space of pairs
+(u, p). The Stokes operator A_(X,𝒞) in X for 𝒞 is the linear relation (multivalued operator) whose
+graph is the pairs (u, f) ∈ X × X for which some p makes (u, p) ∈ 𝒞 a solution of the resolvent
+problem with λ = 0 and F = −f, that is Δu − ∇p = f. It is single-valued, an operator, exactly when
+no (0, p) ∈ 𝒞 has ∇p ∈ X ∖ {0}. Then λ − A_(X,𝒞) is injective exactly when the resolvent problem has
+at most one velocity u ∈ X among its solutions in 𝒞, and its range is the set of F ∈ X for which it
+has one. For an exterior domain (Ω open and connected with bounded nonempty complement) and
+X ∈ {L^∞_σ(Ω), C_(0,σ)(Ω)}, the class is that of GS26, Theorem 1.6, p. 7: u ∈ W^(1,2)(Ω ∩ B)^d for
+every ball B, u bounded, p ∈ L²_loc, and p(x) → β as |x| → ∞ for some constant β.
 
 *The Stokes operator in X on a bounded open set.* For bounded Ω and X one of L^p_σ(Ω) with
 2 ≤ p < ∞, L^∞_σ(Ω), C_(0,σ)(Ω), the Stokes operator A_X is the part of A in X: its domain is
@@ -526,11 +550,13 @@ semigroup on L^∞_σ.
 
 ### Dependencies
 
+- §1.1, §1.2 and §1.3 of this roadmap.
 - IncompressibleFluids Conventions, §1.1, §1.4, §2.2, §6.1, §6.2 and §6.5, through Tau Ceti
   `Orientation.IsYudovichSolution`, `Orientation.biotSavartKernel`,
   `Orientation.isSolenoidalOn_convolution_biotSavartKernel`, `Orientation.scalarVorticity`,
   `TauCeti.stokesSemigroup` and its generator lemmas.
-- PDE §1.2 and §4.2 (`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet`).
+- PDE §1.2, §1.6 (traces, for the uniqueness remark and a Check of §2.3) and §4.2
+  (`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet`).
 - EllipticSystemsAndElasticity §3.1 and §10.1.
 - Tau Ceti closed forms (`ContinuousLinearMap.closedFormOperator` and its lemmas),
   `LinearPMap.resolventSet`, `TauCeti.Semigroups.IsMDissipative.yosidaLimitSemigroup`.
@@ -576,21 +602,31 @@ IncompressibleFluids Conventions.
 
 Let U be an open subset of ℝ^d or of a flat torus, and Σ ⊆ U a relatively closed, embedded,
 two-sided C¹ hypersurface with continuous unit normal ν, pointing into the side called +. A vortex
-sheet on (U, Σ) is v ∈ L^∞_loc(U)^d such that v is C¹ on U ∖ Σ with one-sided limits v^±
-continuous on Σ, and div v = 0 in 𝒟′(U). Its strength is [v] = v⁺ − v⁻. Its distributional
-vorticity tensor ∇v − (∇v)ᵀ is the pointwise one on U ∖ Σ plus the measure
-([v] ⊗ ν − ν ⊗ [v]) 𝓗^(d−1)⌞Σ; in the plane its scalar vorticity has singular part
-([v]·Jν) 𝓗¹⌞Σ. A vortex-sheet solution on a space–time open set is a distributional Euler
-solution (§2.1) whose time slices are vortex sheets on (U, Σ(t)). EPP25's flat periodic sheet,
-e₁ for x₃ ∈ [0, 1/4] ∪ [3/4, 1] and −e₁ otherwise, extended periodically, is a stationary one on
-the torus (EPP25, p. 4, and Theorem 1.4, p. 5).
+sheet on (U, Σ) is v ∈ L^∞_loc(U)^d such that v is C¹ on U ∖ Σ, its pointwise gradient on U ∖ Σ lies
+in L¹_loc(U), the restriction of v to each side has a limit v^± at every point of Σ, with v^±
+continuous on Σ, and div v = 0 in 𝒟′(U). Its strength is [v] = v⁺ − v⁻. Its distributional vorticity
+tensor ∇v − (∇v)ᵀ is the pointwise one on U ∖ Σ, an L¹_loc function, plus the measure
+([v] ⊗ ν − ν ⊗ [v]) 𝓗^(d−1)⌞Σ; in the plane its scalar vorticity has singular part ([v]·Jν) 𝓗¹⌞Σ.
+A vortex-sheet solution on a space–time open set is a distributional Euler solution (§2.1) whose
+time slices are vortex sheets on (U, Σ(t)). EPP25's flat periodic sheet, e₁ for
+x₃ ∈ [0, 1/4] ∪ [3/4, 1] and −e₁ otherwise, extended periodically, is a stationary one on the torus
+(EPP25, p. 4, and Theorem 1.4, p. 5).
 
-*Needs:* §2.1, §2.2; IncompressibleFluids §1.1 and §6.1; GeometricMeasureTheory §6.1 and §6.2.
+*Needs:* §2.1, §2.2; IncompressibleFluids §1.1 and §6.1; GeometricMeasureTheory §6.2; Mathlib
+`integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable`.
 
-- Gauss–Green on each side gives ⟨div v, φ⟩ = ∫_Σ (v⁺ − v⁻)·ν φ d𝓗^(d−1) for φ supported near Σ
-  when div v = 0 off Σ, so div v = 0 in 𝒟′(U) exactly when v⁺·ν = v⁻·ν on Σ: the strength is
-  tangential.
-- Likewise ∂_k v_j = (pointwise) + [v]_j ν_k 𝓗^(d−1)⌞Σ, which gives the vorticity measure above.
+- When div v = 0 off Σ, the formula of the next bullet summed over j = k gives
+  ⟨div v, φ⟩ = ∫_Σ (v⁺ − v⁻)·ν φ d𝓗^(d−1), so div v = 0 in 𝒟′(U) exactly when v⁺·ν = v⁻·ν on Σ: the
+  strength is tangential.
+- ∂_k v_j = (pointwise) + [v]_j ν_k 𝓗^(d−1)⌞Σ in 𝒟′(U), which gives the vorticity measure above.
+  Route: by a partition of unity, take φ ∈ C_c^∞(U) supported in a chart where Σ is a C¹ graph
+  x_d = h(x′) with the + side above. With ρ ∈ C^∞(ℝ) equal to 0 on (−∞, 1/2] and to 1 on [1, ∞),
+  χ_ε = ρ((x_d − h(x′))/ε) is C¹, so χ_ε v_j φ is C¹ with compact support and ∫ ∂_k(χ_ε v_j φ) = 0
+  (Mathlib `integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable`). As ε → 0, dominated convergence,
+  with ∇v ∈ L¹_loc, v locally bounded and the one-sided limits, gives ∫_(x_d > h) (φ ∂_k v_j + v_j
+  ∂_k φ) = −∫_Σ v⁺_j ν_k φ d𝓗^(d−1), the graph formulas for normal and surface measure of
+  GeometricMeasureTheory §6.2 turning (−∇h, 1) dx′ into ν d𝓗^(d−1); the − side gives +∫_Σ v⁻_j ν_k
+  φ d𝓗^(d−1).
 
 **Checks.**
 
@@ -601,6 +637,11 @@ the torus (EPP25, p. 4, and Theorem 1.4, p. 5).
 - A normal jump is excluded: v = sign(x₂) e₂ has divergence 2δ_(x₂=0).
 - The shears tanh(x₂/δ) e₁ converge to the flat sheet in L¹_loc as δ → 0, and their vorticities
   −δ⁻¹ sech²(x₂/δ) converge to −2δ_(x₂=0).
+- The gradient condition is needed. On ℝ² with Σ = {x₂ = 0}, v = (sign(x₂) + x₂ sin(x₂⁻²)) e₁ is
+  bounded, C¹ off Σ and divergence-free, with one-sided limits ±e₁ and strength 2e₁, but
+  ∂₂v₁ = sin(x₂⁻²) − 2x₂⁻² cos(x₂⁻²) off Σ is not integrable near Σ, since
+  ∫₀¹ t⁻² |cos(t⁻²)| dt = ½ ∫₁^∞ s^(−1/2) |cos s| ds = ∞; the pointwise vorticity is not locally
+  integrable, the formula above has no meaning, and the field is not a vortex sheet.
 
 ### Examples
 
@@ -609,8 +650,10 @@ the torus (EPP25, p. 4, and Theorem 1.4, p. 5).
 
 ### Dependencies
 
+- §2.1 and §2.2 of this roadmap.
 - IncompressibleFluids Conventions, §1.1 and §6.1.
-- GeometricMeasureTheory §6.1 and §6.2 (Gauss–Green), for the jump formulas.
+- GeometricMeasureTheory §6.2 (graph formulas for normal and surface measure), for the jump
+  formulas.
 - Mathlib derivatives and Lipschitz maps.
 
 ## Layer 4: active scalars and patches
@@ -643,8 +686,12 @@ p. 24, and Theorem 3.10, p. 25).
 *Needs:* IncompressibleFluids §6.1 and §6.2; RieszPotentialTheory §1.2; §2.3; Mathlib
 `AddCircle.fourierCoeff`, `UnitAddTorus.mFourierCoeff`, `UnitAddTorus`, `SchwartzMap`, `Real.Gamma`.
 
-- Each law is linear in θ, commutes with translations and rotations (u of θ ∘ R⁻¹ is R u ∘ R⁻¹),
-  and is divergence-free.
+- Each law is linear in θ and divergence-free. The plane laws commute with translations and
+  rotations (u of θ ∘ R⁻¹ is R u ∘ R⁻¹), the torus law with translations and with the rotations R
+  that preserve Λ, and the half-plane law with horizontal translations only: for α = 0 and θ the
+  indicator of the disc of radius 1/2 centred at (0, h), h > 1/2, the velocity at the centre is that
+  of the reflected disc, of speed (π/4)/(2π · 2h) = 1/(16h), which changes under vertical
+  translation.
 - On Schwartz θ and 0 < α < 1/2 the Fourier law equals the kernel law: by RieszPotentialTheory
   §1.2 with s = 2 − 2α, (−Δ)^(−1+α) has kernel c|x|^(−2α) with
   c = Γ(α)/(π 4^(1−α) Γ(1 − α)), and −J∇(c|x|^(−2α)) = 2αc x^⊥ |x|^(−2−2α), so C_α = 2αc.
@@ -680,15 +727,23 @@ interval I is θ(t) = Σ_(k=1..N) θ_k 1_(Ω_k(t)) where:
 
 Patches may be nested, Ω₂ ⊆ Ω₁ with θ₂ = −θ₁ giving a patch with a hole (KYZ17, p. 6, after
 Remark 4), and on the half-plane a boundary may touch the wall (Zla25, p. 2). The velocity is
-continuous because α < 1/2, so the image above is defined. A boundary is of class C^(m,γ) or H^m
-if it has an injective parametrization by ℝ/2πℤ of that class with constant speed, which is then
-|∂Ω_k|/2π (KYZ17, Definition 1.1, p. 4). For C¹ boundaries with parametrizations w_k the contour
-form ∂_t w_k·n_k = u(w_k)·n_k is HHM25's (3.6), p. 17. Its equivalence with the Hausdorff form
-(KYZ17, Remark 2, p. 5), the weak form (Remark 3, pp. 5–6), and the fact that Yudovich solutions
-of patch form are patch solutions (Remark 4, p. 6) are theorems, cited as remarks (also Zla25,
-Theorem 1.3, p. 5).
+continuous because α < 1/2, so the image above is defined. When ∂Ω_k(t) is a C¹ curve,
+a constant-speed parametrization of it is a counter-clockwise injective parametrization
+z : ℝ/2πℤ → ℝ² with |z′| ≡ |∂Ω_k(t)|/2π; any two differ by a translation of the parameter, so
+‖Ω_k(t)‖_(C^(m,γ)) and ‖Ω_k(t)‖_(H^m) are defined as the norms of z, and are +∞ when ∂Ω_k(t) is not
+C¹ (KYZ17, Definition 1.1, p. 4). For integers m ≥ 1 and 0 < γ ≤ 1 these are the norms of the
+2π-periodic lift of z: the sum of sup|z^(j)| over j ≤ m plus the γ-Hölder constant of z^(m), and
+(Σ_(n ∈ ℤ) (1 + n²)^m |ẑ(n)|²)^(1/2) with ẑ the Fourier coefficients; equivalent norms give the same
+classes, and both norms are invariant under translation of the parameter. A patch solution on I is
+of class C^(m,γ) (resp. H^m) if for each k the norm of Ω_k(t) is bounded on every compact
+subinterval of I, not only finite at each time (KYZ17, Definition 1.2, p. 5). For C¹ boundaries with
+parametrizations w_k the contour form ∂_t w_k·n_k = u(w_k)·n_k is HHM25's (3.6), p. 17. Its
+equivalence with the Hausdorff form (KYZ17, Remark 2, p. 5), the weak form (Remark 3, pp. 5–6), and
+the fact that Yudovich solutions of patch form are patch solutions (Remark 4, p. 6) are theorems,
+cited as remarks (also Zla25, Theorem 1.3, p. 5).
 
-*Needs:* §4.1, §3.1, §2.3; Tau Ceti `TauCeti.IsJordanCurve`; Mathlib `Metric.hausdorffDist`.
+*Needs:* §4.1, §3.1, §2.3; Tau Ceti `TauCeti.IsJordanCurve`; Mathlib `Metric.hausdorffDist`,
+`AddCircle.fourierCoeff`, `iteratedDeriv` and `HolderWith`.
 
 - Patch solutions restrict to subintervals, and translations of ℝ² (horizontal translations of
   the half-plane) map them to patch solutions.
@@ -711,11 +766,13 @@ Theorem 1.3, p. 5).
 
 ### Dependencies
 
+- §2.3 and §3.1 of this roadmap.
 - IncompressibleFluids §6.1 and §6.2.
 - RieszPotentialTheory §1.2 (Fourier transform of Riesz kernels), for the constant C_α.
 - Tau Ceti `TauCeti.IsJordanCurve`.
 - Mathlib Fourier coefficients on `AddCircle` and `UnitAddTorus`, Schwartz functions, the Gamma
-  function and `Metric.hausdorffDist`.
+  function, `Metric.hausdorffDist`, and `iteratedDeriv` and `HolderWith` for the boundary norms of
+  §4.2.
 
 ## Layer 5: free boundaries
 
@@ -730,8 +787,8 @@ continuous up to S(t) and B away from singular points, with:
   (CEG26, (1.1a)–(1.1b), p. 1, which is the irrotational variant);
 - P = σH on S(t), with H the curvature of the Conventions, so P = 0 without surface tension
   (CEG26, (1.1d), p. 1, for σ = 0; SZ08, (BC), p. 1, for σ > 0);
-- the kinematic condition (§3.1) on S(t) and the no-penetration condition (§1.2) on B (CEG26,
-  (1.1c), p. 1; DdPMW26, (1.1)–(1.2), p. 1).
+- the kinematic condition (§3.1) on S(t), and v·n = 0 at the regular points of B, the pointwise form
+  of the no-penetration condition of §1.2 (CEG26, (1.1c), p. 1; DdPMW26, (1.1)–(1.2), p. 1).
 
 The geometric variants are separate predicates: a bounded fluid region with a closed interface
 (CEG26, (2.1)–(2.3), p. 4); horizontally periodic, a region in a periodic slab of §1.1, with
@@ -741,8 +798,9 @@ corners (CEG26, pp. 5–6).
 
 *Needs:* §1.1, §1.2, §3.1; IncompressibleFluids Conventions.
 
-- The equations are invariant under horizontal translations and rotations about the vertical
-  axis.
+- A horizontal translation or a rotation about the vertical axis maps a solution to a solution with
+  the moved bottom; in the horizontally periodic variant only the horizontal translations and the
+  rotations preserving Λ do.
 
 **Checks.**
 
@@ -788,7 +846,7 @@ A solution of §5.1 with σ = 0 satisfies on I:
   corner z_*);
 - the two-sided corner condition if moreover a(z) ≤ C dist(z, Z(t)) (CEG26, p. 8).
 
-*Needs:* §5.2.
+*Needs:* §5.1, §5.2.
 
 - With Z(t) empty, dist(z, Z(t)) = +∞ and the degenerate condition is the classical one.
 
@@ -797,8 +855,11 @@ A solution of §5.1 with σ = 0 satisfies on I:
 - Still water satisfies the classical condition with c = g; upside-down still water violates it.
 - a(z) = |z − z_*| near a corner z_* satisfies the degenerate and two-sided conditions and not the
   classical one.
-- On a bounded interface of diameter D the degenerate condition is equivalent to
-  a ≥ c′ dist(z, Z(t)) with c′ = c/max{1, D}.
+- If every S(t), t ∈ I, has diameter at most D and at least one corner, then dist(z, Z(t)) ≤ D, so
+  the degenerate condition with constant c gives a ≥ c′ dist(z, Z(t)) with c′ = c/max{1, D}, and
+  conversely a ≥ c′ dist(z, Z(t)) gives the degenerate condition with c = c′. Without corners
+  a ≥ c′ dist(z, ∅) = +∞ fails for every c′ > 0, while the degenerate condition is the classical
+  one.
 
 ### Examples
 
@@ -818,8 +879,10 @@ Let D ⊆ ℝ² be open and ψ ∈ C²(D) a steady stream function in the steady
 (ψ_Y, −ψ_X) and vorticity −Δψ. A vorticity function for ψ is a Borel γ : ℝ → ℝ with
 −Δψ = γ ∘ ψ on D. Its regularity class is a parameter: WW24 take γ ∈ C^(1,1)_loc with γ′ bounded
 and no sign condition (WW24, (2.3a), p. 5, and p. 6), and DdPMW26 take γ constant (DdPMW26,
-(1.4)–(1.5), p. 2). That a vorticity function exists for a periodic wave without stagnation
-points is a theorem, a remark here; with critical layers its existence is an assumption (WW24).
+(1.4)–(1.5), p. 2). That the vorticity of a steady periodic Euler flow without stagnation points, in
+a periodic domain between the bed and a surface, with ψ constant on each of them, is a function of ψ
+is a classical theorem, not used here; with critical layers the existence of a vorticity function is
+an assumption (WW24, (2.3a), p. 5).
 
 *Needs:* §2.2; IncompressibleFluids §6.1, with the conversion ψ ↦ −ψ.
 
@@ -995,14 +1058,14 @@ pp. 2–3).
 For a uniform outer flow U_∞ > 0, viscosity ν > 0 and shift x₀ ∈ ℝ, on x > −x₀, a Blasius function
 is f ∈ C³([0, ∞)) with f‴ + f f″/2 = 0, f(0) = f′(0) = 0 and f′(z) → 1. The Blasius profile is
 U = U_∞ f′(z), V = ½√(νU_∞/(x + x₀)) (z f′(z) − f(z)), with z = y√(U_∞/(ν(x + x₀))). The case of
-IM26 is U_∞ = ν = 1 and x₀ = 1 (IM26, (1.21)–(1.24), p. 6). Existence and uniqueness of f
-(Weyl) are theorems, cited.
+IM26 is U_∞ = ν = 1 and x₀ = 1 (IM26, (1.21)–(1.24), p. 6). Existence and uniqueness of f are
+a classical theorem, not used here.
 
 IM26 (1.21)–(1.23) as printed combine z = y/√(x + x₀), V = (zf′ − f)/√(x + x₀) and ff″ + f‴ = 0,
 and omit f(0) = 0; with those choices U_x + V_y = zf″/(2(x + x₀)) ≠ 0. The consistent forms are
 the one above, or z = y/√(2(x + x₀)) and V = (zf′ − f)/√(2(x + x₀)) with f‴ + ff″ = 0.
 
-*Needs:* §7.1.
+*Needs:* §7.1; §7.4, used by a Check only.
 
 **Checks.**
 
@@ -1022,12 +1085,12 @@ f(0) = f′(0) = 0 and f′(η) → 1. For β < 2 and m = β/(2 − β), it give
 stationary Prandtl solution (§7.1, ν = 1) on x > 0 with outer flow U_E = x^m:
 U = x^m f′(η), η = √((m + 1)/2) y x^((m−1)/2), and V from the divergence equation with
 V(x, 0) = 0 (IM26b, (1.4)–(1.5), p. 6, and (1.6), p. 7). The reversed branch is the subclass with
-f″(0) < 0, f′ ≤ 0 on [0, η_*] and f′ > 0 on (η_*, ∞) for some η_* > 0 (IM26b, Lemma 1.1, p. 7,
-after Stewartson, for −0.2 < β < 0).
+f″(0) < 0, f′ ≤ 0 on [0, η_*] and f′ > 0 on (η_*, ∞) for some η_* > 0 (IM26b, Lemma 1.1, p. 7, after
+Stewartson, for β_* < β < 0 with some β_* < 0; IM26b fixes −0.2 < β < 0 in (1.4), p. 6).
 
-IM26b (1.5) takes η = y/x^((1−n)/2) without the factor √((n + 1)/2); with that variable the
-equation is (2 − β)f‴ + ff″ + β(1 − f′²) = 0, not (1.6), and at β = 0 this is the Blasius slip of
-§7.3 again.
+IM26b (1.5), whose n is m here, takes η = y/x^((1−m)/2) without the factor √((m + 1)/2); with that
+variable the equation is (2 − β)f‴ + ff″ + β(1 − f′²) = 0, not (1.6), and at β = 0 this is the
+Blasius slip of §7.3 again.
 
 *Needs:* §7.1, §7.3.
 
@@ -1081,10 +1144,12 @@ that IncompressibleFluids' Scope and ownership names as outside it.
 It does not state any theorem of the papers it cites: no existence, uniqueness, well-posedness,
 bifurcation, stability, singularity formation, inviscid limit or boundary-layer justification
 result, and no resolvent estimate of the Stokes operator beyond the L² facts that follow from the
-form. The determination of a velocity by its vorticity and data on finitely connected domains,
-the description of C_(0,σ)(Ω) on Lipschitz domains, the L^∞ resolvent estimates and analytic
-semigroups of GS26, the existence of Blasius, Falkner–Skan and vorticity functions, and the
-equivalences between the forms of the patch equation are remarks with citations.
+form. The description of C_(0,σ)(Ω) on Lipschitz domains, the L^∞ resolvent estimates and analytic
+semigroups of GS26, the existence of reversed Falkner–Skan functions, and the equivalences between
+the forms of the patch equation are remarks with citations. The determination of a velocity by its
+vorticity and data on bounded connected Lipschitz domains and in the channel, and the existence of
+Blasius functions and of vorticity functions for flows without stagnation points, are classical
+theorems recalled and not used.
 
 Boundaries with other roadmaps:
 
@@ -1119,7 +1184,10 @@ Boundaries with other roadmaps:
   inversion on integrable functions, and `Real.Gamma` (§4.1). Mathlib's Fourier multipliers need a
   symbol of temperate growth, which |ξ|^(−2+2α) is not at 0, so the plane law is stated through
   the inverse transform of an integrable function.
-- `Metric.hausdorffDist` (§4.2, §6.4).
+- `Metric.hausdorffDist` (§4.2, §6.4); `iteratedDeriv` and `HolderWith`, with
+  `AddCircle.fourierCoeff`, for the boundary norms of §4.2.
+- `integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable` (integration by parts, for the jump formulas
+  of §3.2).
 - `InnerProductSpace.bounded_harmonic_on_complex_plane_is_constant` (§2.3, Liouville).
 - `IsCoercive` (Lax–Milgram, for the comparison with EllipticSystemsAndElasticity §10.1).
 
@@ -1157,8 +1225,8 @@ Boundaries with other roadmaps:
 ### From TauCetiRoadmap.PDE
 
 - §1.2 (W^(1,p)_0 as the closure of test functions) for §1.3 and §2.4.
-- §1.6 (Lipschitz domains, the trace agreeing with restriction with kernel W^(1,p)_0, the
-  extension operator) for §1.2 and §1.3.
+- §1.6 (Lipschitz domains, the trace agreeing with restriction with kernel W^(1,p)_0, the extension
+  operator) for §1.2 and §1.3, and the trace for the uniqueness remark and a Check of §2.3.
 - §4.2 (the weak Dirichlet problem) for the stream function of §2.3.
 
 ### From TauCetiRoadmap.EllipticSystemsAndElasticity
@@ -1170,8 +1238,8 @@ Boundaries with other roadmaps:
 
 ### From TauCetiRoadmap.GeometricMeasureTheory
 
-- §6.1 (Gauss–Green formula) and §6.2 (divergence theorem on bounded Lipschitz and C¹ domains)
-  for the Checks of §1.2 and the jump formulas of §3.2.
+- §6.2 (divergence theorem on bounded Lipschitz and C¹ domains, with the graph formulas for normal
+  and surface measure) for the Checks of §1.2 and the jump formulas of §3.2.
 
 ### From TauCetiRoadmap.RieszPotentialTheory
 

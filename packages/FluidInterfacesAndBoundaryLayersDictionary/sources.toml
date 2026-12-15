@@ -91,7 +91,7 @@ doi = "10.5802/pmihes.31"
 arxiv = "2203.02845v4"
 locator_scheme = "theorem"
 locator = "(1.1)-(1.3) (p. 3); (1.4)-(1.5) (p. 6); (1.6) and Lemma 1.1 (p. 7); (1.21)-(1.24) (pp. 12-13); Theorems 1.7-1.8 (p. 17)"
-cited_for = ["no-slip condition (§1.3)", "stationary Prandtl equations on (1, 1+L), mixed forward-backward data under reversal (§7.1)", "Falkner-Skan profiles, the reversed branch, and the similarity-variable slip in (1.5)-(1.6) (§7.4)"]
+cited_for = ["no-slip condition (§1.3)", "stationary Prandtl equations on (1, 1+L), mixed forward-backward data under reversal (§7.1)", "Falkner-Skan profiles, the reversed branch of Lemma 1.1 (for β_* < β < 0 with some β_* < 0), the standing choice -0.2 < β < 0 of (1.4), and the similarity-variable slip in (1.5)-(1.6) (§7.4)"]
 version_note = "arXiv v4 read; published in Publ. Math. IHÉS 144 (2026); locators are to the arXiv version read; printed page = PDF page; the published numbering was not checked"
 url = "https://arxiv.org/abs/2203.02845v4"
 fetched_from = "https://arxiv.org/pdf/2203.02845v4"
@@ -151,8 +151,8 @@ doi = "10.1007/s00222-024-01285-x"
 arxiv = "2305.09582v3"
 locator_scheme = "theorem"
 locator = "Theorem 1.1 (p. 3); Theorem 2.10 (p. 15); Remark 2.12 (p. 16); (3.1)-(3.2) (p. 18); (3.3)-(3.4) and the Biot-Savart law on the channel (p. 19); (3.10)-(3.11) (p. 24); Lemma 3.9 and Theorem 3.10 (p. 25); §3.4 (p. 26)"
-cited_for = ["periodic channel (§1.1)", "no-penetration condition (§1.2)", "Euler on the channel (§2.1)", "shear flows on the channel and the torus (§2.2)", "Yudovich solutions on the channel (§2.3)", "torus gSQG law, its parameter α_DEJ24 = 1 - α and the sign of (3.11) (§4.1)", "vortex patches as weak solutions (§4.2)"]
-version_note = "arXiv v3 read (OCR extraction; pp. 24-25 read on rendered pages); v3 ends with an appendix headed A Correction (p. 37) on Theorems 1.1 and 2.5, which the roadmap uses only for the setting of the periodic channel; published in Invent. Math. 238 (2024), no. 1; locators are to the arXiv version; printed page = PDF page; the published numbering was not checked"
+cited_for = ["periodic channel (§1.1)", "no-penetration condition (§1.2)", "Euler on the channel (§2.1)", "shear flows on the channel (Theorem 2.10, Remark 2.12) and the torus (Lemma 3.9), and the velocity (-cos y, 0) of the steady state sin(y) under (3.11) (§2.2)", "Yudovich solutions on the channel (§2.3)", "torus gSQG law, its parameter α_DEJ24 = 1 - α and the sign of (3.11) (§4.1)", "vortex patches as weak solutions (§4.2)"]
+version_note = "arXiv v3 read (OCR extraction; pp. 24-25 read on rendered pages; (3.11) on p. 24 prints u = ∇^⊥(-Δ)^(-α)ω with no minus sign, so at α = 1 it is minus the Biot-Savart law K_M = ∇^⊥Δ^(-1) of (3.3)-(3.4), the two conventions differing by ω ↦ -ω); v3 ends with an appendix headed A Correction (p. 37) on Theorems 1.1 and 2.5, which the roadmap uses only for the setting of the periodic channel; published in Invent. Math. 238 (2024), no. 1; locators are to the arXiv version; printed page = PDF page; the published numbering was not checked"
 url = "https://arxiv.org/abs/2305.09582v3"
 fetched_from = "https://arxiv.org/pdf/2305.09582v3"
 fetched_at = "2026-12-15T12:30:33Z"
@@ -171,7 +171,7 @@ doi = "10.4007/annals.2024.199.3.3"
 arxiv = "2001.08564v1"
 locator_scheme = "theorem"
 locator = "(1.1) (p. 1); Theorem 1.1 with its hypotheses 1-4 (p. 2)"
-cited_for = ["periodic channel (§1.1)", "monotone shear flows, flat near the walls (§2.2)"]
+cited_for = ["periodic channel (§1.1)", "monotone shear flows (the one-signed bound u' ≥ c0 of hypothesis 1), flat near the walls (§2.2)"]
 version_note = "arXiv v1 read; published in Ann. of Math. 199 (2024), no. 3; locators are to the arXiv version read; printed page = PDF page; the published numbering was not checked"
 url = "https://arxiv.org/abs/2001.08564v1"
 fetched_from = "https://arxiv.org/pdf/2001.08564v1"
@@ -249,8 +249,8 @@ year = 2015
 venue = "Comm. Pure Appl. Math. 70 (2017)"
 arxiv = "1508.07611v1"
 locator_scheme = "theorem"
-locator = "(1.1) (p. 2); (1.2), Definition 1.1 and the image of a curve under x + hu (p. 4); Definition 1.2 with (1.6), Remarks 2-3 (pp. 5-6); Remark 4 and the note on nested patches after it (p. 6)"
-cited_for = ["half-plane gSQG law and its sign convention (§4.1)", "patch solutions, Hausdorff-sense motion, regularity classes, nested patches (§4.2)", "kinematic condition for patch boundaries (§3.1)"]
+locator = "(1.1) (p. 2); (1.2), Definition 1.1 (norms of a constant-speed parametrization) and the image of a curve under x + hu (p. 4); Definition 1.2 with (1.6) and the C^(m,γ) and H^m patch solutions, Remarks 2-3 (pp. 5-6); Remark 4 and the note on nested patches after it (p. 6)"
+cited_for = ["half-plane gSQG law and its sign convention (§4.1)", "patch solutions, Hausdorff-sense motion, regularity classes (norms bounded on compact time intervals), nested patches (§4.2)", "kinematic condition for patch boundaries (§3.1)"]
 version_note = "arXiv v1 read; published in Comm. Pure Appl. Math. 70 (2017) (doi not recorded: not confirmed); locators are to the arXiv version read; printed page = PDF page; added in triage, not in the filed list"
 url = "https://arxiv.org/abs/1508.07611v1"
 fetched_from = "https://arxiv.org/pdf/1508.07611v1"

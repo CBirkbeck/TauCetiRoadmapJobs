@@ -144,7 +144,7 @@
       {
        "name": "stream_function_constant_on_components",
        "kind": "characterisation",
-       "statement": "u = ∇^⊥ψ on a C¹ planar domain satisfies it iff ψ is constant on each component of ∂Ω."
+       "statement": "u = ∇^⊥ψ with ψ ∈ C² of the closure of a bounded C¹ planar domain satisfies it iff ψ is constant on each component of ∂Ω (by the first Check)."
       },
       {
        "name": "Linfty_ne_C0",
@@ -246,7 +246,7 @@
       {
        "name": "TauCeti.IsDistributionalEulerSolution.restrict",
        "role": "restriction",
-       "statement": "Restriction to open subsets, translations and rotations."
+       "statement": "Restriction to open subsets; translations and rotations map solutions on U to solutions on the image of U (isometries of the slab for Ω in a periodic slab)."
       }
      ],
      "tests": [
@@ -276,14 +276,14 @@
      "id": "2.2",
      "kind": "definition",
      "name": "TauCeti.horizontalShear",
-     "statement": "u = (U(x₂), 0), U ∈ L¹_loc(J), on ℝ², a strip ℝ × J or a periodic slab (ℝ/Lℤ) × J; on (ℝ/Lℤ) × (ℝ/L′ℤ) horizontal shears with L′-periodic U and vertical shears (0, V(x₁)). Predicates: strictly monotone on I; uniformly monotone on I (U locally Lipschitz, |U′| ≥ c₀ > 0 a.e.); flat near the walls (U″ = 0 near a and b).",
+     "statement": "u = (U(x₂), 0), U ∈ L¹_loc(J), on ℝ², a strip ℝ × J or a periodic slab (ℝ/Lℤ) × J; on (ℝ/Lℤ) × (ℝ/L′ℤ) horizontal shears with L′-periodic U and vertical shears (0, V(x₁)). Predicates: strictly monotone on I; uniformly monotone on I (U locally Lipschitz and, for some c₀ > 0, U′ ≥ c₀ a.e. on I or U′ ≤ −c₀ a.e. on I); flat near the walls (U″ = 0 near a and b).",
      "hypotheses": [
       "J ⊆ ℝ an interval",
       "U ∈ L¹_loc(J), weak derivatives"
      ],
      "locator": {
       "source": "MZ24",
-      "where": "(1.1), p. 1, and Theorem 1.1 hypotheses 1–2, p. 2; DEJ24 Theorem 2.10, p. 15, Remark 2.12, p. 16, Lemma 3.9, p. 25"
+      "where": "(1.1), p. 1, and Theorem 1.1 hypotheses 1–2, p. 2; DEJ24 Theorem 2.10, p. 15, and Remark 2.12, p. 16 (channel), Lemma 3.9, p. 25 (torus)"
      },
      "prerequisites": [
       "target:1.1",
@@ -307,9 +307,9 @@
        "statement": "U(y) = y on [0, 1] is uniformly increasing and flat near both walls."
       },
       {
-       "name": "sin_shear_not_monotone",
+       "name": "cos_shear_not_monotone",
        "kind": "non-example",
-       "statement": "(sin x₂, 0) on the torus is a shear, not monotone near π/2; DEJ24 Lemma 3.9's steady state."
+       "statement": "(−cos x₂, 0) on (ℝ/2πℤ)² is a shear, not strictly monotone near 0 or π; it is the velocity of DEJ24 Lemma 3.9's steady state ω* = sin(y) under their law (3.11), whose ω is −θ here; its scalar vorticity here is −sin x₂."
       },
       {
        "name": "vorticity_of_shear",
@@ -325,6 +325,11 @@
        "name": "channel_walls",
        "kind": "characterisation",
        "statement": "In the channel, U ∈ L¹ gives no-penetration; continuous U satisfies no-slip iff U(a) = U(b) = 0."
+      },
+      {
+       "name": "abs_profile_not_uniformly_monotone",
+       "kind": "non-example",
+       "statement": "U(y) = |y| on (−1, 1) has |U′| = 1 a.e. but is neither uniformly monotone (U′ = −1, then +1) nor monotone (U(−1/2) = U(1/2)); uniformly monotone profiles are strictly monotone."
       }
      ]
     },
@@ -332,7 +337,7 @@
      "id": "2.3",
      "kind": "definition",
      "name": "Orientation.IsYudovichSolutionOn",
-     "statement": "Ω ⊆ ℝ² connected open with finitely many complement components, or the periodic channel. u (square integrable on Ω ∩ K) is a velocity of w ∈ L¹ ∩ L^∞(Ω) if it satisfies no-penetration, ∫u·∇^⊥φ = −∫wφ for φ ∈ C_c^∞(Ω), and (Ω unbounded planar) is bounded outside a ball with ess sup over Ω ∖ B_R → 0. Data: Γ_K(u) = −∫_Ω(u·∇^⊥χ + χw) for bounded complement components K; in the channel the mean horizontal velocity. A Yudovich solution is a pair (ω, u) with ω ∈ L^∞(0,T; L¹∩L^∞), u(t) a velocity of ω(t) with fixed data, and ∫∫ω(∂_tφ + u·∇φ) + ∫ω₀φ(0) = 0 for φ ∈ C_c^∞([0,T) × ℝ²) restricted to Ω.",
+     "statement": "Ω ⊆ ℝ² connected open with finitely many complement components, or the periodic channel. u (square integrable on Ω ∩ K) is a velocity of w ∈ L¹ ∩ L^∞(Ω) if it satisfies no-penetration, ∫u·∇^⊥φ = −∫wφ for φ ∈ C_c^∞(Ω), and (Ω unbounded planar) is bounded outside a ball with ess sup over Ω ∖ B_R → 0. Data: Γ_K(u) = −∫_Ω(u·∇^⊥χ + χw) for bounded complement components K; in the channel the mean horizontal velocity. On ℝ², in the channel and on bounded connected Lipschitz domains, a velocity is determined by w and the data (classical, not used; fails on the slit disc). A Yudovich solution is a pair (ω, u) with ω ∈ L^∞(0,T; L¹∩L^∞), u(t) a velocity of ω(t) with fixed data, and ∫∫ω(∂_tφ + u·∇φ) + ∫ω₀φ(0) = 0 for φ ∈ C_c^∞([0,T) × ℝ²) restricted to Ω.",
      "hypotheses": [
       "Ω planar finitely connected domain or the periodic channel",
       "ω₀ ∈ L¹ ∩ L^∞(Ω)",
@@ -345,9 +350,11 @@
      "prerequisites": [
       "target:1.1",
       "target:1.2",
+      "target:2.2",
       "roadmap:IncompressibleFluids §6.1",
       "roadmap:IncompressibleFluids §6.2",
       "roadmap:IncompressibleFluids §6.5",
+      "roadmap:PDE §1.6",
       "roadmap:PDE §4.2",
       "tauceti:Orientation.IsYudovichSolution",
       "tauceti:Orientation.biotSavartKernel",
@@ -379,7 +386,7 @@
       {
        "name": "Orientation.isVelocityOf_sub",
        "role": "uniqueness up to harmonic fields",
-       "statement": "Two velocities with the same data differ by a divergence-free, curl-free, no-penetration field with zero data."
+       "statement": "Two velocities with the same data differ by a field square integrable on Ω ∩ K, divergence-free, curl-free, with no-penetration and zero data, bounded outside a ball when Ω is unbounded."
       }
      ],
      "tests": [
@@ -417,6 +424,11 @@
        "name": "zlatos_sign",
        "kind": "compatibility",
        "statement": "ω solves Zla26 (1.1) iff −ω solves this section's equation on the half-plane."
+      },
+      {
+       "name": "slit_disc_nonuniqueness",
+       "kind": "non-example",
+       "statement": "On the slit disc (no data), Φ ∈ W^(1,2)_0(D) with ∫∇Φ·∇φ = ∫_(1/4)^(3/4) φ(s, 0) ds (Lax–Milgram, PDE §4.2; trace, PDE §1.6) gives a nonzero velocity ∇^⊥Φ of w = 0."
       }
      ]
     },
@@ -424,7 +436,7 @@
      "id": "2.4",
      "kind": "definition",
      "name": "TauCeti.stokesOperator",
-     "statement": "Ω ⊆ ℝ^d open, d ≥ 2. V(Ω) = W^(1,2)-closure of C^∞_(c,σ)(Ω) in W^(1,2)_0(Ω)^d, j : V(Ω) → L²_σ(Ω) the inclusion, q(u, v) = ∫∇u:∇v. The L² Stokes operator A = −ContinuousLinearMap.closedFormOperator j q: Au = f iff u ∈ V(Ω) and ∫∇u:∇v = −(f, v) for all v ∈ V(Ω). The resolvent problem: (u, p), u ∈ W^(1,1)_loc with no-slip, p ∈ L¹_loc, −Δu + ∇p + λu = F, div u = 0 in 𝒟′(Ω). The Stokes operator in X for a class 𝒞: graph {(u, f) ∈ X × X : ∃ p, (u, p) ∈ 𝒞, Δu − ∇p = f, div u = 0, no-slip}; GS26 Theorem 1.6's class for exterior domains. For bounded Ω and X ∈ {L^p_σ (p ≥ 2), L^∞_σ, C_(0,σ)}: A_X = part of A in X.",
+     "statement": "Ω ⊆ ℝ^d open, d ≥ 2. V(Ω) = W^(1,2)-closure of C^∞_(c,σ)(Ω) in W^(1,2)_0(Ω)^d, j : V(Ω) → L²_σ(Ω) the inclusion, q(u, v) = ∫∇u:∇v. The L² Stokes operator A = −ContinuousLinearMap.closedFormOperator j q: Au = f iff u ∈ V(Ω) and ∫∇u:∇v = −(f, v) for all v ∈ V(Ω). The resolvent problem: (u, p), u ∈ W^(1,1)_loc with no-slip, p ∈ L¹_loc, −Δu + ∇p + λu = F, div u = 0 in 𝒟′(Ω). The Stokes operator in X for a linear space 𝒞 of pairs: the linear relation with graph {(u, f) ∈ X × X : ∃ p, (u, p) ∈ 𝒞, Δu − ∇p = f, div u = 0, no-slip}, single-valued iff no (0, p) ∈ 𝒞 has ∇p ∈ X ∖ {0}; GS26 Theorem 1.6's class for exterior domains. For bounded Ω and X ∈ {L^p_σ (p ≥ 2), L^∞_σ, C_(0,σ)}: A_X = part of A in X.",
      "hypotheses": [
       "Ω ⊆ ℝ^d open, d ≥ 2",
       "scalars ℝ (ℂ by the same construction)",
@@ -581,10 +593,11 @@
      "id": "3.2",
      "kind": "definition",
      "name": "TauCeti.IsVortexSheet",
-     "statement": "Σ ⊆ U relatively closed embedded two-sided C¹ hypersurface with unit normal ν (to the + side); v ∈ L^∞_loc(U)^d, C¹ on U ∖ Σ with continuous one-sided limits v^± on Σ, div v = 0 in 𝒟′(U). Strength [v] = v⁺ − v⁻ (tangential). Distributional vorticity tensor = pointwise part + ([v] ⊗ ν − ν ⊗ [v])𝓗^(d−1)⌞Σ; planar scalar vorticity singular part ([v]·Jν)𝓗¹⌞Σ. Vortex-sheet solution: distributional Euler solution (§2.1) whose slices are vortex sheets.",
+     "statement": "Σ ⊆ U relatively closed embedded two-sided C¹ hypersurface with unit normal ν (to the + side); v ∈ L^∞_loc(U)^d, C¹ on U ∖ Σ with pointwise gradient in L¹_loc(U) and continuous one-sided limits v^± on Σ, div v = 0 in 𝒟′(U). Strength [v] = v⁺ − v⁻ (tangential). Distributional vorticity tensor = pointwise part + ([v] ⊗ ν − ν ⊗ [v])𝓗^(d−1)⌞Σ; planar scalar vorticity singular part ([v]·Jν)𝓗¹⌞Σ. Vortex-sheet solution: distributional Euler solution (§2.1) whose slices are vortex sheets.",
      "hypotheses": [
       "U open in ℝ^d or a flat torus",
-      "Σ C¹, two-sided, relatively closed"
+      "Σ C¹, two-sided, relatively closed",
+      "∇v (pointwise on U ∖ Σ) ∈ L¹_loc(U)"
      ],
      "locator": {
       "source": "EPP25",
@@ -595,8 +608,8 @@
       "target:2.2",
       "roadmap:IncompressibleFluids §1.1",
       "roadmap:IncompressibleFluids §6.1",
-      "roadmap:GeometricMeasureTheory §6.1",
-      "roadmap:GeometricMeasureTheory §6.2"
+      "roadmap:GeometricMeasureTheory §6.2",
+      "mathlib:integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable"
      ],
      "api": [
       {
@@ -607,7 +620,7 @@
       {
        "name": "TauCeti.IsVortexSheet.weakDeriv",
        "role": "computation",
-       "statement": "∂_k v_j = pointwise + [v]_j ν_k 𝓗^(d−1)⌞Σ."
+       "statement": "∂_k v_j = pointwise + [v]_j ν_k 𝓗^(d−1)⌞Σ: in a graph chart, integrate ∂_k(χ_ε v_j φ) = 0 with χ_ε = ρ((x_d − h(x′))/ε) and let ε → 0 (dominated convergence; graph formulas of GeometricMeasureTheory §6.2)."
       }
      ],
      "tests": [
@@ -630,6 +643,11 @@
        "name": "tanh_approximation",
        "kind": "compatibility",
        "statement": "tanh(x₂/δ)e₁ → flat sheet in L¹_loc, vorticities −δ⁻¹sech²(x₂/δ) → −2δ_(x₂=0)."
+      },
+      {
+       "name": "gradient_condition_needed",
+       "kind": "non-example",
+       "statement": "(sign(x₂) + x₂ sin(x₂⁻²))e₁ is bounded, C¹ off Σ, divergence-free with one-sided limits ±e₁, but ∂₂v₁ ∉ L¹_loc; it is excluded."
       }
      ]
     }
@@ -666,7 +684,7 @@
       {
        "name": "TauCeti.gsqgVelocity_equivariant",
        "role": "invariance",
-       "statement": "Linear in θ, commutes with translations and rotations, divergence-free."
+       "statement": "Linear in θ and divergence-free; the plane laws commute with translations and rotations, the torus law with translations and rotations preserving Λ, the half-plane law with horizontal translations only (disc at height h: centre speed 1/(16h) at α = 0)."
       },
       {
        "name": "TauCeti.gsqgVelocity_fourier_eq_kernel",
@@ -711,7 +729,7 @@
      "id": "4.2",
      "kind": "definition",
      "name": "TauCeti.IsPatchSolution",
-     "statement": "X ∈ {ℝ², {x₂ > 0}}, 0 ≤ α < 1/2. θ(t) = Σ θ_k 1_(Ω_k(t)) with constants θ_k ≠ 0, Ω_k(t) ⊆ X bounded open with Jordan boundary (TauCeti.IsJordanCurve), boundaries pairwise disjoint, continuous in t for Metric.hausdorffDist, and hausdorffDist(∂Ω_k(t + h), {x + h u(t, x) : x ∈ ∂Ω_k(t)}) = o(h). Nested patches allowed; half-plane boundaries may touch the wall. Regularity classes C^(m,γ)/H^m via constant-speed parametrizations; contour form ∂_t w_k·n_k = u(w_k)·n_k.",
+     "statement": "X ∈ {ℝ², {x₂ > 0}}, 0 ≤ α < 1/2. θ(t) = Σ θ_k 1_(Ω_k(t)) with constants θ_k ≠ 0, Ω_k(t) ⊆ X bounded open with Jordan boundary (TauCeti.IsJordanCurve), boundaries pairwise disjoint, continuous in t for Metric.hausdorffDist, and hausdorffDist(∂Ω_k(t + h), {x + h u(t, x) : x ∈ ∂Ω_k(t)}) = o(h). Nested patches allowed; half-plane boundaries may touch the wall. Regularity classes C^(m,γ)/H^m: the norm of Ω_k(t) is that of its counter-clockwise constant-speed parametrization z : ℝ/2πℤ → ℝ² (sup norms of derivatives and Hölder constant, or Fourier weights (1 + n²)^m), and the class asks it bounded on every compact subinterval of I; contour form ∂_t w_k·n_k = u(w_k)·n_k.",
      "hypotheses": [
       "X the plane or the open upper half-plane",
       "0 ≤ α < 1/2",
@@ -719,14 +737,17 @@
      ],
      "locator": {
       "source": "KYZ17",
-      "where": "Definition 1.1, p. 4; Definition 1.2 with (1.6), Remarks 2–3, p. 5; Remark 4 and nested patches, p. 6; Zla25 Theorem 1.3, p. 5; HHM25 (1.5)–(1.6), p. 4, (3.6), p. 17"
+      "where": "Definition 1.1, p. 4; Definition 1.2 with (1.6) and the C^(m,γ)/H^m classes, Remarks 2–3, p. 5; Remark 4 and nested patches, p. 6; Zla25 Theorem 1.3, p. 5; HHM25 (1.5)–(1.6), p. 4, (3.6), p. 17"
      },
      "prerequisites": [
       "target:4.1",
       "target:3.1",
       "target:2.3",
       "tauceti:TauCeti.IsJordanCurve",
-      "mathlib:Metric.hausdorffDist"
+      "mathlib:Metric.hausdorffDist",
+      "mathlib:AddCircle.fourierCoeff",
+      "mathlib:iteratedDeriv",
+      "mathlib:HolderWith"
      ],
      "api": [
       {
@@ -768,7 +789,7 @@
      "id": "5.1",
      "kind": "definition",
      "name": "TauCeti.IsWaterWaveSolution",
-     "statement": "d ≥ 2, g ≥ 0, σ ≥ 0: open Ω(t) with ∂Ω(t) = S(t) ⊔ B (B fixed, possibly empty), 𝒟 open, v ∈ C¹(𝒟)^d, P ∈ C¹(𝒟) continuous up to S(t), B off singular points; ∂_tv + (v·∇)v = −∇P − g e_d, div v = 0 (curl v = 0 irrotational variant); P = σH on S(t) with H the sum of principal curvatures for the outward normal; kinematic condition on S(t), no-penetration on B. Variants: bounded region, horizontally periodic (infinite depth or flat bottom), unbounded over flat bottom, finitely many corners.",
+     "statement": "d ≥ 2, g ≥ 0, σ ≥ 0: open Ω(t) with ∂Ω(t) = S(t) ⊔ B (B fixed, possibly empty), 𝒟 open, v ∈ C¹(𝒟)^d, P ∈ C¹(𝒟) continuous up to S(t), B off singular points; ∂_tv + (v·∇)v = −∇P − g e_d, div v = 0 (curl v = 0 irrotational variant); P = σH on S(t) with H the sum of principal curvatures for the outward normal; kinematic condition on S(t), v·n = 0 at regular points of B (pointwise no-penetration). Variants: bounded region, horizontally periodic (infinite depth or flat bottom), unbounded over flat bottom, finitely many corners.",
      "hypotheses": [
       "d ≥ 2",
       "g ≥ 0, σ ≥ 0",
@@ -879,6 +900,7 @@
       "where": "(1.2), p. 1; the corner form, p. 8; (4.5), p. 25"
      },
      "prerequisites": [
+      "target:5.1",
       "target:5.2"
      ],
      "api": [
@@ -902,7 +924,7 @@
       {
        "name": "bounded_interface",
        "kind": "characterisation",
-       "statement": "Diameter D: equivalent to a ≥ c′ dist(z, Z(t)) with c′ = c/max{1, D}."
+       "statement": "Every S(t) of diameter ≤ D with at least one corner: the degenerate condition with c gives a ≥ c′ dist(z, Z(t)), c′ = c/max{1, D}, and conversely with c = c′; without corners a ≥ c′ dist(z, ∅) = +∞ fails."
       }
      ]
     }
@@ -1273,7 +1295,7 @@
      ],
      "locator": {
       "source": "IM26b",
-      "where": "(1.4)–(1.5), p. 6; (1.6) and Lemma 1.1, p. 7, with the similarity variable corrected"
+      "where": "(1.4)–(1.5), p. 6; (1.6) and Lemma 1.1 (for β_* < β < 0, some β_* < 0), p. 7, with the similarity variable corrected"
      },
      "prerequisites": [
       "target:7.1",
@@ -1327,7 +1349,7 @@
     "§1.6",
     "§4.2"
    ],
-   "what": "W^(1,p)_0 on open sets; Lipschitz domains, trace with kernel W^(1,p)_0 and extension; the weak Dirichlet problem for the stream function."
+   "what": "W^(1,p)_0 on open sets; Lipschitz domains, trace with kernel W^(1,p)_0 and extension (also for the slit-disc Check of §2.3); the weak Dirichlet problem for the stream function and Lax–Milgram for right sides in H⁻¹."
   },
   {
    "roadmap": "EllipticSystemsAndElasticity",
@@ -1341,10 +1363,9 @@
   {
    "roadmap": "GeometricMeasureTheory",
    "sections": [
-    "§6.1",
     "§6.2"
    ],
-   "what": "Gauss–Green and the divergence theorem on bounded Lipschitz domains, for Checks of §1.2 and the jump formulas of §3.2."
+   "what": "The divergence theorem on bounded Lipschitz domains and the graph formulas for normal and surface measure, for Checks of §1.2 and the jump formulas of §3.2."
   },
   {
    "roadmap": "RieszPotentialTheory",
