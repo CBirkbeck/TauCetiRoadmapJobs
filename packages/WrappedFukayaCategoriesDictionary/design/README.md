@@ -1,0 +1,1498 @@
+# Roadmap: wrapped Fukaya categories and microlocal sheaves, a dictionary
+
+**Summary.** Research on Liouville sectors, stops, partially wrapped Fukaya categories and
+microlocal sheaves states its theorems in a shared vocabulary: stop removal, sectorial descent,
+the Künneth formula, generation by cocores and linking disks, the equivalence
+`Perf W(T*M, Λ)^op ≃ Sh_Λ(M)^c`, sheaf quantization and perverse microsheaves. This roadmap is a
+dictionary of that vocabulary. It states each definition in its general form, pins every sign with
+a computed witness, and proves the elementary facts that make the definitions coherent. It proves
+no research theorem: the holomorphic-curve constructions are cited with locators and enter as
+hypotheses on the data.
+
+On the Floer side the standing objects are Liouville manifolds of finite type, that is,
+completions of compact Liouville domains, and Liouville sectors, with stops closed subsets of the
+ideal contact boundary. On the sheaf side they are a smooth manifold `M` without boundary, a
+commutative ring `k` and the enhanced derived category of unbounded complexes of sheaves of
+`k`-modules on `M`. Among the facts proved:
+- the skeleton of a Weinstein manifold is the union of the stable manifolds of the zeros of its
+  Liouville field, each isotropic of dimension its Morse index; when the unstable manifolds of the
+  zeros of index half the dimension are properly embedded, the skeleton is mostly Lagrangian;
+- for Lagrangian subspaces `λ₁, λ₂, λ₃` of a symplectic vector space with `λ₁` and `λ₃`
+  transverse, the inertia index `τ(λ₁, λ₂, λ₃)` is the signature of the Leray form of the triple;
+- for a sheaf whose microsupport is a smooth Lagrangian near `p`, the microstalk at `p` does not
+  depend on the test function, and at a point of the zero section it is the stalk.
+
+The roadmap builds on Tau Ceti's Liouville domains, completions and `A∞`-categories; on
+FukayaTheory, whose compact Fukaya category is the case of compact branes; on DGAInfinity, whose
+`A∞`-quotients define the localization; and on EnhancedDerivedSheaves, whose enhanced derived
+categories carry the sheaves.
+
+Layers 1–8 are the Floer strand: Liouville geometry at infinity (1), Weinstein structures (2),
+Liouville sectors with corners, products and convex completion (3), stops and relative skeleta
+(4), gradings and stable polarizations (5), the partially wrapped Fukaya category `W(X, 𝔣)` as the
+localization of a directed category of wrapped branes at continuation elements (6), products and
+the Künneth functor (7), and Lefschetz fibrations with Fukaya–Seidel
+categories (8). Layers 9–10 are the sheaf strand: microsupport, the inertia index and microstalks
+(9), then the Kashiwara–Schapira stack `μsh` as a sheaf of stable ∞-categories, microsheaves on
+polarized contact manifolds, complex microstalks and perverse microsheaves (10). The strands meet
+in mostly Legendrian stops and in polarizations, and for coefficients in the derived category of
+`ℤ` a Maslov datum is the grading/orientation datum of the Floer strand. That the wrapped category
+is well defined up to quasi-equivalence, that the perverse conditions give a t-structure, and the
+comparison of the two strands are cited remarks, never targets.
+
+## Conventions
+
+1. **Liouville forms.** A Liouville form `λ` has `ω = dλ`, and its Liouville field `Z` is defined
+   by `ι_Z ω = λ`. These are the conventions of Tau Ceti's `TauCeti.IsLiouvilleDomain`, of DGFloer
+   §6.2 and of GPS20 §2.2. *Witness:* on `ℂ` with `λ = ½(x dy − y dx)`, `ω = dx ∧ dy` and
+   `Z = ½(x ∂_x + y ∂_y)`, since `ι_Z(dx ∧ dy) = ½(x dy − y dx)`. ContactGeometry uses
+   `ω = −dλ`; its §6.4 is the adapter between the two.
+2. **Hamiltonian vector fields.** `ι_{X_H} ω = dH`, as in Tau Ceti's
+   `TauCeti.SmoothTwoForm.hamiltonianVectorField` and DGFloer §6.0. GPS20 (2.1), Gui23 §1.1 and
+   FukayaTheory's Conventions use `ι_{X_H} ω = −dH`; their `X_H` is this roadmap's `X_{−H}`.
+   *Witness:* on `(ℝ², dx ∧ dy)`, `H = y` has `X_H = ∂_x` here and `X_H = −∂_x` in GPS20.
+   Statements below that depend on this sign say so. The sector condition of §3.1 and the
+   inertia index of §9.4 use `ω` only and do not depend on it.
+3. **Cotangent bundles.** On `T*Q`, with base coordinates `q` and fibre coordinates `p`, this
+   roadmap uses the model of GPS20 Example 2.3 and Gui23 §1.1: `λ = p dq`, `ω = dλ = dp ∧ dq`,
+   `Z = p ∂_p`. Tau Ceti's `TauCeti.CotangentBundle.symplecticForm` is the opposite form
+   `dq ∧ dp = −d(p dq)`, which CotangentLagrangian §1.2 and DGFloer §6.3 use with primitive
+   `−p dq`. Both satisfy `TauCeti.IsLiouvilleDomain` on the unit codisc bundle with the same field
+   `p ∂_p`. Fibre negation `ν(q, p) = (q, −p)` pulls `p dq` back to `−p dq` and `dp ∧ dq` back to
+   `dq ∧ dp`, so it is an exact symplectomorphism between the two models. *Witness:* on `T*ℝ`,
+   `ω(∂_p, ∂_q) = 1` here, while Tau Ceti's form has value `1` on `(∂_q, ∂_p)`. The contact form on
+   `S*Q` is the restriction of `λ`, so positivity of isotopies (§1.4) depends on the model. *Witness:*
+   on the cosphere bundle of `ℝ`, the contact form is `dx` on the component `p = +1` and `−dx` on
+   `p = −1`, so the positive Reeb flow moves `(x, +1)` to the right and `(x, −1)` to the left.
+   With Tau Ceti's primitive it moves them the other way.
+4. **Orientation of characteristic foliations.** On a hypersurface `H` the characteristic foliation
+   `C = ker(ω|_H)` is oriented so that `ω(N, C) > 0` for a vector `N` pointing to the side named in
+   the statement. For the boundary of a sector, `N` points inward.
+5. **`A∞` conventions.** These are DGAInfinity's and FukayaTheory's: cohomological grading, inputs
+   written `(a_k, …, a_1)` with `a_i : L_(i−1) → L_i`, operations of degree `2 − k`, and
+   `m₂(g, f) = g ∘ f` in the DG case. GPS20 Definition 3.35 and GPS24a §2.2 write the inputs in
+   diagrammatic order, `O(L₀, L₁) ⊗ ⋯ ⊗ O(L_(k−1), L_k) → O(L₀, L_k)`, where `L₀` is the most
+   wrapped. Translating reverses the order of the inputs. Morphisms in the wrapped category from
+   `L` to `K` are computed by wrapping `L` positively: `HW(L, K) = colim HF(L^w, K)`.
+6. **Sheaves.** `k` is a commutative ring. For a manifold `M`, `Sh(M)` is the enhanced derived
+   category of unbounded complexes of sheaves of `k`-modules on `M`. Concretely, it is
+   EnhancedDerivedSheaves E1.3's enhanced derived category of the ringed site of open sets of `M`
+   with the constant ring sheaf `k_M`. Sheaves of `k`-modules and modules over `k_M` are identified
+   by TopologicalSheafCohomology §0.1. This is GPS24b §4.1's category of sheaves of dg modules,
+   whose homotopy category is the unbounded derived category. Gui23 §1.1 asks `k` to have finite
+   global dimension. Gui23 §1 notes that KS90 writes the theory of microsupport for bounded
+   complexes, and states it itself for unbounded ones. The definitions here need neither restriction.
+   Cohomological degrees are used throughout, with `F[1]^q = F^(q+1)`.
+7. **The cotangent sign in the sheaf strand.** The inertia index (§9.4) changes sign with `ω`. It
+   is computed with the form `dξ ∧ dx` of item 3, with `ξ = p` and `x = q`, as in Gui23 §1.1.
+
+## Layer 1: Liouville geometry at infinity
+
+This layer fixes what "at infinity" means for a finite-type exact symplectic manifold: the
+skeleton, the ideal contact boundary, cylindrical objects, functions linear at infinity, positive
+isotopies, and the singular subsets that serve as stops.
+
+### 1.1 Liouville manifolds and their skeleta
+
+A **Liouville manifold** is a boundaryless exact symplectic manifold `(X, λ)` that is the
+completion of a compact Liouville domain `X₀ ⊆ X`. That is, the Liouville field `Z` is complete and
+every point of `X` enters `X₀` under its flow `φ_t`. This is Tau Ceti's
+`TauCeti.IsLiouvilleCompletion ω λ X₀` for some `X₀`. By
+`TauCeti.IsLiouvilleCompletion.existsUnique_flowOf_eq`, `X` is then the union of `X₀` and the
+forward flow-out of `∂X₀`. It is the finite-type notion of GPS20 §2.2 and HS26 §2.3, and DGFloer
+§6.2 owns the completion of an abstract Liouville domain. The **skeleton** (or core) is
+`𝔠_X = ⋂_{t>0} φ_(−t)(X₀)`, the set of points whose forward trajectory stays in a compact set
+(HS26 §2.3; Eli18 §1). Prove:
+- `𝔠_X` is compact, `Z`-invariant, and does not depend on `X₀`. Two domains with completion `X`
+  each lie in a forward flow image of the other.
+- A point lies outside `𝔠_X` exactly when its forward trajectory leaves every compact set.
+- For Liouville manifolds `X` and `Y`, `(X × Y, λ_X + λ_Y)` is a Liouville manifold. Its Liouville
+  field is `Z_X + Z_Y`, and its skeleton is `𝔠_X × 𝔠_Y`.
+
+**Checks.**
+- `ℂⁿ` with `λ = ½ Σ (x_j dy_j − y_j dx_j)` has `φ_t(z) = e^(t/2) z`, `X₀` the closed unit ball and
+  skeleton `{0}` (GPS20 Example 2.2). This uses Tau Ceti's
+  `TauCeti.isLiouvilleCompletion_closedBall`.
+- For `Q` closed, `T*Q` with `p dq` has `φ_t(q, p) = (q, e^t p)`, `X₀` a codisc bundle and skeleton
+  the zero section (GPS20 Example 2.3).
+- `T*ℝ` is not a Liouville manifold. Its zero section is fixed by the flow and not compact, so no
+  compact `X₀` is entered by every point.
+- The symplectization `(ℝ × Y, e^s α)` of a closed contact manifold has `Z = ∂_s` and empty
+  skeleton, but it is not a Liouville manifold. A point with `s` below the minimum of `s` on a
+  compact `X₀` never enters `X₀`.
+
+*Needs:* Tau Ceti `TauCeti.IsLiouvilleDomain`, `TauCeti.IsLiouvilleCompletion`,
+`TauCeti.IsLiouvilleCompletion.existsUnique_flowOf_eq`, `TauCeti.IsLiouvilleVectorField`,
+`TauCeti.isLiouvilleCompletion_closedBall`; DGFloer §6.2.
+
+### 1.2 The ideal contact boundary and cylindrical objects
+
+The Liouville flow acts freely and properly on `X ∖ 𝔠_X`. The **ideal contact boundary** is the
+orbit space `∂∞X = (X ∖ 𝔠_X)/ℝ`, with the contact structure induced by `ker λ` (HS26 §2.3). Prove:
+- Every compact hypersurface `Σ ⊂ X ∖ 𝔠_X` transverse to `Z` and meeting each orbit once is a
+  section of the quotient map. Its contact form `λ|_Σ` gives `∂∞X` a contact structure that does
+  not depend on `Σ`.
+- Positive functions `f` on `∂∞X` correspond to such sections, and so to contact forms
+  `f · λ|_Σ`, and to Liouville domains whose completion is `X`.
+- `X ∖ 𝔠_X` is exactly symplectomorphic to the symplectization of `∂∞X`. ContactGeometry §4.1 owns
+  the symplectization, and §4.3 the Liouville collars of contact-type hypersurfaces.
+
+A subset or function is **cylindrical** when it is invariant under `φ_t` for `t ≥ 0` outside a
+compact set. A cylindrical closed subset `A` has boundary at infinity `∂∞A`, the image of its
+cylindrical part in `∂∞X`.
+
+**Checks.**
+- `∂∞ℂⁿ` is `S^(2n−1)` with the standard contact form `½ Σ (x dy − y dx)` on the unit sphere.
+- `∂∞T*Q = S*Q` for `Q` closed. A cotangent fibre `T*_q Q` is cylindrical, `λ` vanishes on it, and
+  its boundary at infinity is the cosphere `S*_q Q`.
+- In `ℂ` the line `{y = 1}` is not cylindrical. At `(x, 1)`, `Z = ½(x ∂_x + ∂_y)` has a nonzero
+  `∂_y` component. `λ` restricts to `−½ dx` on it, which is exact but whose primitive `−x/2` is
+  not locally constant at infinity.
+
+*Needs:* §1.1; ContactGeometry §§4.1, 4.3; Tau Ceti `TauCeti.IsContactType`.
+
+### 1.3 Functions linear at infinity
+
+Let `X` be a Liouville manifold, or a Liouville sector (§3.1), or a cylindrical closed subset of
+one, and `α > 0`. A function `I` is **`α`-linear at infinity** when `Z I = α I` outside a compact
+set (GPS20 Definition 2.4). Equivalently, `I ∘ φ_t = e^(αt) I` there. "Linear" means `α = 1`. In
+coordinates `(r, y) ∈ ℝ_(>0) × ∂∞X` on the end, with `Z = r ∂_r`, a `1`-linear function is
+`r h(y)` for a function `h` on `∂∞X`, so its slope may vary along `∂∞X`. Tau Ceti's
+`TauCeti.IsLinearAtInfinity` asks for `F = a r + b` outside a compact set, with `r` from
+`TauCeti.liouvilleRadialCoordinate`. It is the special case `h` constant, up to the constant `b`.
+This section states the general notion and the comparison. Prove:
+- If `Z I = α I`, then `[Z, X_I] = (α − 1) X_I`. Proof: `L_Z dI = α dI` and `L_Z ω = ω`. The
+  identity does not depend on the sign convention for `X_I`.
+- `1`-linear functions on the end correspond bijectively to contact vector fields on `∂∞X`, through
+  `X_I` (GPS20 §2.3).
+
+**Checks.**
+- On `ℂⁿ` with radial `Z`, `I = |z|²` has `Z I = I`, constant slope.
+- On `ℂ`, `I = y` has `Z I = ½ I`, so it is `½`-linear. Here `X_y = ∂_x` and
+  `[Z, ∂_x] = −½ ∂_x = (½ − 1) ∂_x`.
+- A nonzero constant `c` is linear at infinity with slope `0` in Tau Ceti's affine sense. It is not
+  `α`-linear for any `α > 0`, since `Z c = 0 ≠ α c`.
+- `Z I = α I` outside a compact set implies `I ∘ φ_t = e^(αt) I` there, by solving the linear
+  equation along each trajectory.
+
+*Needs:* §§1.1–1.2; DGFloer §6.0; ContactGeometry §2.2; Tau Ceti `TauCeti.IsLinearAtInfinity`,
+`TauCeti.liouvilleRadialCoordinate`, `TauCeti.SmoothTwoForm.hamiltonianVectorField`.
+
+### 1.4 Positive isotopies at infinity
+
+A Legendrian isotopy `Λ_t` in a co-oriented contact manifold is **positive** (non-negative,
+negative, non-positive) when `α(∂_t Λ_t) > 0` (`≥ 0`, `< 0`, `≤ 0`) for one, equivalently every,
+positive contact form `α`. An isotopy `L_t` of cylindrical Lagrangians is positive at infinity
+when `∂∞L_t` is (GPS20 Definition 3.22; GPS24a §2.1). For a closed subset `𝔣 ⊆ ∂∞X`, the isotopy
+**avoids** `𝔣` when `∂∞L_t ∩ 𝔣 = ∅` for every `t`.
+
+**Checks.**
+- Two positive contact forms differ by a positive function, so the sign does not depend on `α`.
+- The forward Reeb flow of `α` is a positive isotopy of every Legendrian.
+- On `∂∞ℂ = S¹` the contact form of radial `λ` is `½ dθ`. Rotating the line `iℝ` anticlockwise
+  moves both points of `∂∞(iℝ)` anticlockwise, a positive isotopy; rotating it clockwise gives a
+  negative one.
+- On the cosphere bundle of `ℝ`, a positive isotopy of a cotangent fibre moves its end at `p > 0`
+  to the right and its end at `p < 0` to the left (Conventions, item 3).
+
+*Needs:* §1.2; ContactGeometry Layer 2, §5.3; Tau Ceti `TauCeti.IsLegendrianEmbedding`.
+
+### 1.5 Mostly Legendrian and mostly Lagrangian subsets
+
+Let `Y` be a contact manifold of dimension `2n − 1`. A closed subset `𝔣 ⊆ Y` is **mostly
+Legendrian** when it is the union of two parts:
+- a Legendrian submanifold `𝔣^crit` of `Y ∖ 𝔣^subcrit`, not necessarily closed;
+- a closed set `𝔣^subcrit` contained in the image of a smooth map from a second-countable manifold
+  of dimension `< n − 1`.
+
+In a symplectic manifold of dimension `2n`, a closed subset is **mostly Lagrangian** when it is
+the union of a Lagrangian submanifold and a closed set contained in the smooth image of a
+second-countable manifold of dimension `< n` (GPS24a Definition 1.7 and the sentence after it).
+A closed subset stratified by finitely many isotropic submanifolds is mostly Lagrangian, and
+likewise mostly Legendrian in the contact case. Prove this.
+
+**Checks.**
+- A closed Legendrian (Lagrangian) submanifold qualifies, with empty lower-dimensional part.
+- For `n = 1`, the lower-dimensional part is empty, since a manifold of negative dimension is
+  empty. So a mostly Legendrian subset of a contact `1`-manifold is a closed discrete set.
+  `{0} ∪ {1/k : k ≥ 1}` is closed but not mostly Legendrian, and an arc is not either.
+- In `ℂ` the union of the two axes is mostly Lagrangian: off the origin it is a Lagrangian
+  submanifold, and the origin is the image of a point. A closed disc is not, since its interior is
+  `2`-dimensional.
+- In `T*Q` the union of the zero section and one cotangent fibre is mostly Lagrangian.
+- GPS24a Example 1.9 gives the examples in higher dimension.
+
+*Needs:* CotangentLagrangian §2.3; Tau Ceti
+`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding`, `TauCeti.IsLegendrianEmbedding`.
+
+### Examples
+
+`ℂⁿ`, cotangent bundles of closed manifolds and their products. Each has its skeleton, ideal
+boundary and a function linear at infinity computed in §§1.1–1.3.
+
+### Dependencies
+
+Tau Ceti's Liouville domains, completions and Liouville fields; DGFloer §§6.0, 6.2; ContactGeometry
+Layer 2 and §§4.1, 4.3, 5.3; CotangentLagrangian §2.3.
+
+## Layer 2: Weinstein structures
+
+### 2.1 Weinstein manifolds and domains
+
+A **Weinstein manifold** is a Liouville manifold `(X, λ)` with a proper Morse function `φ`,
+bounded below and with finitely many critical points, for which `Z` is gradient-like. Gradient-like
+means that, for some `δ > 0` and a Riemannian metric, `dφ(Z) ≥ δ(|Z|² + |dφ|²)` (HS26 §2.3; GiP17
+Definition 1.8). A **Weinstein domain** is a compact Liouville domain with a Morse function having
+`∂X₀` as a regular level `{φ = 0}`, for which `Z` is gradient-like. A Weinstein manifold is
+**subcritical** when every critical point has index `< n` (GPS24a §1.3). "Morse" is Tau Ceti's
+`TauCeti.IsMorse`, and the index is `TauCeti.manifoldMorseIndex`. Prove:
+- The zeros of `Z` are the critical points of `φ`. If `Z = 0` then `dφ = 0`, and if `dφ = 0` then
+  `0 ≥ δ|Z|²`.
+- `φ` strictly increases along nonconstant trajectories of `Z`.
+- The skeleton is the union of the stable manifolds of the zeros of `Z`. Each is an isotropic
+  submanifold, and its dimension is the Morse index, at most `n`. If the unstable manifolds of the
+  zeros of index `n` are properly embedded, a generic condition, then the union of the stable
+  manifolds of the zeros of index `< n` is closed, and the skeleton is mostly Lagrangian (§1.5;
+  GPS24a §1.3). Without that condition a flow line from an index-`n` zero to another zero can make
+  the lower-dimensional part accumulate on a Lagrangian core.
+
+The two-sided inequality is the form used by HS26 and GiP17. Eli18 (L1) asks only that `φ` be a
+Lyapunov function, which allows degenerate `φ`; that is not the notion here.
+
+**Checks.**
+- On `ℂⁿ`, `φ = |z|²` and radial `Z` give `dφ(Z) = |z|²`, `|Z|² = ¼|z|²` and `|dφ|² = 4|z|²`. So
+  `δ = 4/17` works. The only critical point has index `0 < n`, so `ℂⁿ` is subcritical for every
+  `n ≥ 1`.
+- On `T*S¹ = (ℝ/2πℤ) × ℝ` with `ω = dp ∧ dθ`, the field
+  `Z = ε sin θ ∂_θ + p(1 − ε cos θ) ∂_p`, with `0 < ε < 1`, is Liouville, since
+  `∂_θ(ε sin θ) + ∂_p(p(1 − ε cos θ)) = 1`. Its form is `λ = p dθ − ε d(p sin θ)`. It is
+  gradient-like for `φ = ½p² − c cos θ`, `c > 0`. The zeros are `(0, 0)` of index `0` and `(π, 0)`
+  of index `1 = n`. The skeleton is the zero section, and the ideal boundary is two circles.
+  So the connectedness of the ideal boundary of a Weinstein manifold holds only for `n ≥ 2`.
+  The unstable manifold of `(π, 0)` is the fibre `{θ = π}`, which is invariant since `θ̇ = 0` there
+  and is properly embedded; the subcritical part of the skeleton is the closed set `{(0, 0)}`.
+- `φ = |z|⁴` on `ℂ` is a Lyapunov function for radial `Z`, but it is not Morse, and
+  `dφ(Z) = 2|z|⁴` is not bounded below by `δ|Z|² = δ|z|²/4` near `0`.
+- `W × ℂ` is Weinstein and subcritical when `W` is Weinstein (HS26 §1).
+
+*Needs:* §§1.1, 1.5; MorseTheory §1.2, §3.2; CerfTheory §3.1; HeegaardFloer §1.0a; Tau Ceti
+`TauCeti.IsMorse`, `TauCeti.manifoldMorseIndex`, `TauCeti.exists_isMorse_isProperMap_bddBelow`.
+
+### 2.2 Weinstein handles, cores and cocores
+
+A **Weinstein `k`-handle** of dimension `2n` (`0 ≤ k ≤ n`) is the germ of a Liouville cobordism
+near a zero `p` of `Z`, near which `Z` is gradient-like for a function with a Morse critical point
+of index `k` at `p`. The standard handle is `ℝ^(2k) × ℝ^(2(n−k))` with
+`Z_k = Σ_(i≤k) ½(−x_i ∂_(x_i) + 3 y_i ∂_(y_i)) + Σ_j ½(x′_j ∂_(x′_j) + y′_j ∂_(y′_j))` (GPS24a §5.2,
+(5.4)). The **core** is the stable manifold of `p`, an isotropic `k`-disc. The **cocore** is the
+unstable manifold, a coisotropic `(2n − k)`-disc. For `k = n` both are Lagrangian, and when the
+cocore is properly embedded in the completion, a generic condition (GPS24a §1.3), it is a
+cylindrical exact Lagrangian disc: it is `Z`-invariant, so `λ = ι_Z ω` vanishes on it. A **coupled `(k, ℓ)`-handle** adds a germ of `Z`-invariant Lagrangian through `p` on which the
+function has a critical point of index `ℓ`, with standard model GPS24a (5.5). Smooth handles,
+attaching spheres and belt spheres are owned by GeometricTopology §1.3 and CerfTheory §3.2. This
+section adds the Liouville structure. Prove:
+- In the standard handle, `Z_k` is Liouville for `ω_std` since `−½ + 3/2 = 1` and `½ + ½ = 1`. Its
+  stable subspace is spanned by the `x_i`, and its unstable subspace by the `y_i`, `x′_j` and `y′_j`.
+- Core and cocore meet only at `p`, transversely. A common point other than `p` would have
+  `φ < φ(p)` and `φ > φ(p)`.
+
+**Checks.**
+- On `(ℝ², dx ∧ dy)`, `Z = 2x ∂_x − y ∂_y` has `λ = ι_Z ω = 2x dy + y dx` and `dλ = dx ∧ dy`. It is
+  gradient-like for `x² − y²`, since `dφ(Z) = 4x² + 2y²`, and the zero has index `1`. The core
+  (stable) is the `y`-axis and the cocore (unstable) is the `x`-axis.
+- In (5.5) with `k = n`, `L_(n,n)` is the core and `L_(n,0)` the cocore, as GPS24a states after
+  (5.5).
+- At the index-`1` zero `(π, 0)` of §2.1's `T*S¹`, the cocore is the unstable manifold, tangent to
+  `∂_p`: the fibre direction. The core is the zero section minus `(0, 0)`.
+
+*Needs:* §2.1; GeometricTopology §1.3; CerfTheory §3.2; ContactGeometry §5.3.
+
+### 2.3 Liouville hypersurfaces, sutured domains and open books
+
+A **Liouville hypersurface** in a contact manifold `Y` is a compact hypersurface-with-boundary
+`F₀ ⊂ Y` with a contact form `α` near it such that `(F₀, α|_(F₀))` is a Liouville domain (GPS24a
+§1.1). A **Liouville pair** `(X̄, F₀)` is a Liouville manifold with a Liouville
+hypersurface in `∂∞X̄`. A Weinstein hypersurface is one whose Liouville domain is Weinstein (Eli18
+§2). A **sutured Liouville domain** is a Liouville domain with a Liouville hypersurface in its
+boundary (GPS20 Definition 2.14). An **open book** on a closed manifold `M` is a codimension-`2`
+binding `B` with trivial normal bundle and a fibration `θ : M ∖ B → S¹` that is the angular
+coordinate near `B`. A contact form `α` is supported by it when `α|_B` is contact and `dα` is
+symplectic on each page (HS26 §2.4). GPS20 Definition 2.17 also fixes the form near the binding:
+`α = (1 + ½r²)^(−1)(α|_B + ½r² dθ)` on `B × D²`. This roadmap records that normal form as a
+choice, not as part of the notion.
+
+**Checks.**
+- For the open book of `S³ ⊂ ℂ²` with binding `{z₂ = 0}` and pages `{arg z₂ = θ}`, the page at
+  `θ = 0` is `{(z₁, t) : |z₁|² + t² = 1, t ≥ 0}`. On it `α = ½(x₁ dy₁ − y₁ dx₁)`, `dα = dx₁ ∧ dy₁`,
+  and the Liouville field is radial in `z₁`, outward at `|z₁| = 1`. So the page is a Liouville
+  hypersurface in `∂∞ℂ²`, a disc.
+- The cotangent codisc bundle of a Legendrian `Λ`, placed in a standard neighbourhood, is a
+  Liouville hypersurface with skeleton `Λ` (GPS20 Example 2.15).
+
+*Needs:* §§1.1–1.2, 2.1; ContactGeometry Layer 2, §5.4.
+
+### Examples
+
+`ℂⁿ` (subcritical), `T*S¹` with two handles, the standard handles (5.4)–(5.5) and the trivial open
+book on `S³`.
+
+### Dependencies
+
+Layer 1; MorseTheory §§1.2, 3.2; CerfTheory §§3.1–3.2; GeometricTopology §1.3; HeegaardFloer §1.0a;
+ContactGeometry Layer 2, §§5.3–5.4.
+
+## Layer 3: Liouville sectors
+
+### 3.1 Liouville manifolds-with-boundary and Liouville sectors
+
+A **Liouville manifold-with-boundary** is an exact symplectic manifold-with-boundary `(X, λ)`
+whose Liouville field is complete, tangent to `∂X` outside a compact set, and such that a
+neighbourhood of infinity is the positive half of the symplectization of a compact contact
+manifold-with-boundary `∂∞X` (GPS20 §2.4). Boundaries are Mathlib's `ModelWithCorners.boundary`.
+It is a **Liouville sector** when there are `α > 0` and a function `I : ∂X → ℝ` that is
+`α`-linear at infinity (§1.3) with `dI(C) > 0`. Here `C` is the characteristic foliation of `∂X`,
+oriented by `ω(N, C) > 0` for `N` inward (Conventions, item 4). This is GPS20 Definition 2.4 in the
+form of the paragraph after it, with the free choice of `α` from GPS20 Lemma 2.5 and Definition
+2.26. Such an `I` is an **`α`-defining function**. In GPS's Hamiltonian convention the condition
+says that `X_I` points outward; in this roadmap's convention it says that `X_(−I)` does. The
+**symplectic boundary** `F` is the Liouville manifold with `∂X ≅ ℝ × F`, whose leaves are the
+characteristic lines; the boundary is exact when `λ|_(∂X)` is pulled back from `λ_F` up to `d` of a
+compactly supported function (GPS20 Definition 2.10). An **open Liouville sector** is a pair
+`(X, ∂∞X)` with a germ at infinity of an embedding of the symplectization of `∂∞X` that is
+exhausted by Liouville sectors (GPS20 Remark 2.8).
+
+Cited facts, not targets: the boundary normal form `X ≅ F × ℂ_(Re≥0)` near `∂X`, with
+`λ = λ_F + λ^α_ℂ + df` (GPS20 Proposition 2.25, with `λ^α_ℂ` from (2.10)); and the deformation of a
+sector to one with exact boundary and `Z` tangent to `∂X` (GPS20 Proposition 2.28, Lemma 2.11).
+Prove:
+- A Liouville manifold, with empty boundary, is a sector; the condition is vacuous.
+- If `I` is an `α`-defining function and `c > 0`, then `cI` is one. If `I` and `I′` are
+  `α`-defining functions, then so is `tI + (1 − t)I′` for `t ∈ [0, 1]`.
+
+**Checks.**
+- `ℂ_(Re≥0)` with `ω = dx ∧ dy` and radial `Z`: the inward normal is `∂_x`, and `C` is spanned by
+  `∂_y`, since `ω(∂_x, ∂_y) = 1`. `I = y` has `dI(∂_y) = 1` and `Z I = ½ I`, so it is a
+  `½`-defining function (GPS20 Example 2.27). The symplectic boundary is a point. Here
+  `X_y = ∂_x` points inward and `X_(−y)` outward. In GPS20's convention `X_y = −∂_x` points
+  outward, as GPS20 states after Definition 2.4.
+- For `Q` compact with boundary, `T*Q` is a sector (GPS20 Example 2.7). Near `q = 0` in
+  `T*[0, 1]`, with `ω = dp ∧ dq`, the inward normal is `∂_q`, and `ω(∂_q, −∂_p) = 1` orients `C` by
+  `−∂_p`. The lift `p` of the inward field `∂_q` has `d p(−∂_p) = −1`, so it is not a defining
+  function; the lift `−p` of the outward field is a `1`-defining function, since `Z(−p) = −p`.
+  "The lift of a vector field transverse to `∂Q`" fixes `I` only up to sign.
+- `T*[0, ∞)` is not a Liouville manifold-with-boundary: its zero section is fixed by `Z` and not
+  compact, as in §1.1 (GPS20 Example 2.3).
+
+*Needs:* §§1.1–1.3; DGFloer §6.0; Mathlib `ModelWithCorners.boundary`; Tau Ceti
+`TauCeti.SmoothTwoForm.hamiltonianVectorField`.
+
+### 3.2 Inclusions of Liouville sectors
+
+An **inclusion** of Liouville sectors `ι : X ↪ X′` of the same dimension is a proper map that is a
+diffeomorphism onto its image, with `ι*λ′ = λ + df` for a compactly supported `f`. An inclusion is
+trivial when its image can be deformed to `X′` through included sectors (GPS20 §2.4, the paragraph
+after Definition 2.4, and Example 2.7). Tau Ceti's `TauCeti.IsExactLiouvilleEmbedding` is the
+compact-domain version: an injective local diffeomorphism of a Liouville domain into the interior
+of another, pulling back the primitive up to an exact form near the domain. Prove:
+- Inclusions compose: `λ″` pulls back to `λ + d(f + f′ ∘ ι)`, and `f′ ∘ ι` has compact support
+  since `ι` is proper.
+- The restriction of an inclusion to a Liouville domain whose completion is `X` satisfies
+  `TauCeti.IsExactLiouvilleEmbedding` with primitive `f`.
+
+**Checks.**
+- The identity is an inclusion, matching `TauCeti.isExactLiouvilleEmbedding_id`.
+- For compact codimension-`0` submanifolds-with-boundary `Q₀ ⊆ Q₁`, `T*Q₀ ↪ T*Q₁` is an inclusion
+  with `f = 0` (GPS20 Example 2.7). Its image is closed, as properness requires.
+
+*Needs:* §3.1; Tau Ceti `TauCeti.IsExactLiouvilleEmbedding`, `TauCeti.isExactLiouvilleEmbedding_id`,
+`TauCeti.IsExactLiouvilleEmbedding.comp`.
+
+### 3.3 Sectorial hypersurfaces and sectors with corners
+
+Cylindrical hypersurfaces `H₁, …, H_m` in a Liouville manifold-with-boundary are **sectorial** when
+their characteristic foliations `C_i` are `ω`-orthogonal over their intersections, and there are
+functions `I_i` on `Z`-invariant neighbourhoods of `H_i`, `α`-linear near infinity for a common
+`α`, with `dI_i(C_i) ≠ 0`, `dI_i(C_j) = 0` for `i ≠ j`, and `{I_i, I_j} = 0`. Immersed hypersurfaces
+are allowed, with the indices running over local branches (GPS24a Definition 12.2). A **Liouville
+sector with corners** is a Liouville manifold-with-corners whose boundary, as an immersed
+hypersurface, is sectorial (GPS24a Definition 12.14). Its wrapped category is defined as that of
+its smoothing, or of its interior (GPS24a §12.3). Cited facts: sectorial hypersurfaces are
+mutually transverse with coisotropic intersections (GPS24a Lemmas 12.1, 12.4); a sector with
+sectorial corners is a sector with naive corners, and smoothing gives a sector (GPS24a Remark
+12.15, GPS20 Remark 2.12). GPS24a Definition 12.2 writes "linear near infinity"; its Remark 12.13
+straightens the form so that `α = 1`. Prove:
+- For one hypersurface, the condition is that of §3.1 up to the sign of `I₁`.
+
+**Checks.**
+- `ℂ_(Re≥0) × ℂ_(Re≥0)` with radial forms: `C₁ = ∂_(y₁)` and `C₂ = ∂_(y₂)` are `ω`-orthogonal,
+  `I_j = y_j` are `½`-linear, `dI₁(C₂) = 0`, and `{y₁, y₂} = 0`. So it is a sector with corners.
+- Remark 12.3 is a scope warning: the space of tuples `(I_i)` is not known to be connected, so
+  a construction must record its choice of tuple.
+
+*Needs:* §3.1; Mathlib manifolds with corners (`ModelWithCorners`).
+
+### 3.4 Products of Liouville sectors and stabilization
+
+For Liouville sectors `X` and `Y`, the **product sector** is built in three steps (GPS20 Lemma
+2.21 and its proof; GPS24a Remark 12.13, Example 12.16):
+- deform `X` and `Y` so that `Z` is tangent to the boundary (GPS20 Proposition 2.28, Lemma 2.11);
+- give `X × Y` the form `λ_X + λ_Y`, a sector with corners (§3.3);
+- smooth the corners (GPS20 Remark 2.12).
+
+For Liouville manifolds no step is needed (§1.1). The **`k`-stabilization** of `X` is `X × ℂ^k`
+with the radial form on `ℂ^k`, and stabilization by `T*[0, 1]` is the product with that sector
+(HS26 §1; GPS24a §8.4). Cited fact: after the first step the pulled-back defining functions
+`I_X ∘ pr₁` and `I_Y ∘ pr₂` form a sectorial pair (the proof of GPS20 Lemma 2.21; GPS24a Example
+12.16). Prove that exchanging the factors gives an isomorphic sector.
+
+**Checks.**
+- `I_X ∘ pr₁` need not be linear at infinity on `X × Y` before the first step. Take
+  `X = ℂ_(Re≥0)` and `I = y + g` with `g` a small bump on `∂X` near `0`, so that `I` is still a
+  defining function but `Z_X g ≠ ½ g` somewhere. At `(x₀, w)` with `x₀` in the support and `w` in
+  the end of `Y = ℂ`, `Z(I ∘ pr₁) − ½ I ∘ pr₁ = (Z_X g − ½ g)(x₀) ≠ 0`, and such points reach
+  infinity in `X × Y`.
+- For Liouville manifolds `X`, `Y`, the skeleton of `X × Y` is `𝔠_X × 𝔠_Y`, compact (§1.1). The
+  skeleton of `W × ℂ` is `𝔠_W × {0}`.
+
+*Needs:* §§1.1–1.3, 3.1, 3.3.
+
+### 3.5 Convex completion
+
+Let `X` be a Liouville sector with a boundary chart `F × ℂ_(Re≥0)` in which
+`λ = λ_F + λ^(½)_ℂ + df`, where `λ^(½)_ℂ` is the radial form. The **convex completion** is
+`X̄ = X ∪ (F × ℂ_(Re≤0))`, glued along the chart, with the form `λ_F + λ_ℂ + df` with `f` extended
+(GPS20 §2.7, (2.16)–(2.17)). For sectors with corners, complete along a product chart
+`F × ℂ^k_(Re≥0)` or smooth the corners first (GPS24a §§7.1, 12.3). Cited facts, not targets: for
+extensions `f` bounded in `C^∞`, `X̄` is a Liouville manifold and `X ↪ X̄` is an inclusion (GPS20
+Lemmas 2.31–2.32); sectors correspond to Liouville pairs (§2.3) up to contractible choice (GPS24a
+§1.1).
+
+**Checks.**
+- For `X = F × ℂ_(Re≥0)` with radial `λ_ℂ` and `f = 0`, `X̄ = F × ℂ`. For `F` a point, the
+  half-plane completes to `ℂ` with radial `Z`.
+- `ℂ_(Re≥0) × ℂ_(Re≥0)` completes to `ℂ²`.
+- Non-example: gluing a cotangent end with `α = 1` instead of `½` turns `T*Bⁿ` into `T*ℝⁿ`. That is
+  an open sector, not a Liouville manifold, since its zero section is not compact (GPS20 Remarks
+  2.29–2.30).
+
+*Needs:* §§2.3, 3.1–3.4; DGFloer §6.2; GeometricTopology §1.3.
+
+### Examples
+
+The half-plane with `I = y`, `T*Q` for compact `Q` with boundary, the corner `ℂ_(Re≥0)²` and its
+completion `ℂ²`.
+
+### Dependencies
+
+Layers 1–2; DGFloer §§6.0, 6.2; GeometricTopology §1.3; Tau Ceti's exact Liouville embeddings;
+Mathlib manifolds with boundary and corners.
+
+## Layer 4: Stops
+
+### 4.1 Stopped Liouville manifolds and sectors
+
+A **stop** in a Liouville manifold `X` is a closed subset `𝔣 ⊆ ∂∞X`. In a sector it lies in
+`(∂∞X)° = ∂∞X ∖ ∂(∂∞X)`. The pair `(X, 𝔣)` is a stopped Liouville manifold (sector). Its
+Lagrangians are disjoint from `𝔣` at infinity, and its wrappings avoid `𝔣` (§1.4). An **inclusion
+of stopped sectors** `(X, 𝔣) ↪ (X′, 𝔣′)` is an inclusion `X ↪ X′` (§3.2) with
+`𝔣′ ∩ (∂∞X)° ⊆ 𝔣`. A stop is mostly Legendrian when it is so in the sense of §1.5; the research
+theorems need this, and the definition of `W(X, 𝔣)` does not (GPS24a §1.1, Definition 1.7). A
+Liouville hypersurface `F₀ ⊂ ∂∞X̄` (§2.3), or its skeleton, is a stop. Cited facts: the sector
+`X̄ ∖ Nbd F₀`, `(X̄, F₀)` and `(X̄, 𝔠_F)` have equivalent wrapped categories (GPS24a (1.2)–(1.3),
+Corollary 3.9); Sylvan's stops (Syl19 Definitions 2.3, 2.5; GPS20 Definition 2.33) are Liouville
+hypersurfaces. Prove:
+- The identity `(X, 𝔣) → (X, 𝔣′)` is an inclusion exactly when `𝔣′ ⊆ 𝔣`. This is stop removal.
+- Inclusions of stopped sectors compose.
+
+**Checks.**
+- `𝔣 = ∅` gives the Liouville manifold itself.
+- `(ℂ, {p})` with `p ∈ S¹ = ∂∞ℂ` is the plane with one stop, and `k` points give `k` stops.
+- For `M` closed and `N ⊂ M` a closed submanifold, the unit conormal of `N` is a Legendrian stop
+  in `S*M` (ContactGeometry §5.6). `M` must be closed (§1.1).
+- `(X, ∅) → (X, 𝔣)` with `𝔣 ≠ ∅` is not an inclusion: it would need `𝔣 ⊆ ∅`.
+
+*Needs:* §§1.2, 1.4–1.5, 2.3, 3.1–3.2; ContactGeometry §§5.3, 5.6.
+
+### 4.2 The relative skeleton
+
+For a stopped Liouville manifold `(X, 𝔣)`, the **relative skeleton** `𝔠_(X,𝔣)` is the set of points
+whose forward trajectory does not escape to `∂∞X ∖ 𝔣`. It is `𝔠_X ∪ (ℝ · 𝔣)`, where `ℝ · 𝔣` is
+the union of the trajectories converging to points of `𝔣` (GPS24a §1.2, after (1.5); GPS20 Remark
+2.16). Prove the equality of the two descriptions, and that `𝔠_(X,𝔣)` is closed and `Z`-invariant,
+and compact exactly when `𝔣 = ∅`.
+
+**Checks.**
+- With `𝔣 = ∅` it is the skeleton. For `T*N`, `N` closed, it is the zero section.
+- For `ℂ` with radial `λ` and `𝔣 = {e^(iθ₀)}`, it is the closed ray `{r e^(iθ₀) : r ≥ 0}`.
+- `𝔣 ⊆ 𝔣′` implies `𝔠_(X,𝔣) ⊆ 𝔠_(X,𝔣′)`.
+
+*Needs:* §§1.1–1.2, 4.1.
+
+### 4.3 Product stops
+
+For stopped Liouville manifolds `(X, 𝔣)` and `(Y, 𝔤)`, the **product** is `X × Y` with
+`λ_X + λ_Y` and stop `∂∞(𝔠_(X,𝔣) × 𝔠_(Y,𝔤))`, the ideal boundary of the product of the relative
+skeleta (GPS24a §1.2, (1.5)). Under the decomposition of `∂∞(X × Y)` into `∂∞X × 𝔠_Y`,
+`∂∞X × ∂∞Y × ℝ` and `𝔠_X × ∂∞Y`, it is `(𝔣 × 𝔠_Y) ∪ (𝔣 × 𝔤 × ℝ) ∪ (𝔠_X × 𝔤)`. Products of stopped
+sectors go through §3.4 (GPS24a §7.1). Prove:
+- The decomposition of `∂∞(X × Y)` and the formula for the stop.
+- `𝔠_((X,𝔣)×(Y,𝔤)) = 𝔠_(X,𝔣) × 𝔠_(Y,𝔤)`.
+
+**Checks.**
+- With both stops empty, the product stop is empty.
+- For `𝔤 = ∅` and `Y = ℂ`, the product stop is `𝔣 × {0}`.
+- For `(Y, 𝔤) = (ℂ, {±∞})`, the ends of the real axis, `𝔠_(ℂ,𝔤) = ℝ` and the product stop is
+  `∂∞(𝔠_(X,𝔣) × ℝ)`, the stabilization of GPS24a (1.9).
+- Exchanging the factors exchanges the stops.
+
+*Needs:* §§1.1–1.2, 3.4, 4.1–4.2.
+
+### Examples
+
+The plane with `k` stops, unit conormal stops, and the stabilization by `(ℂ, {±∞})`.
+
+### Dependencies
+
+Layers 1–3; ContactGeometry §§5.3, 5.6.
+
+## Layer 5: Gradings and orientations
+
+### 5.1 Maslov coverings and graded Lagrangians
+
+Let `(M, ω)` be a symplectic manifold, `𝓛 → M` its bundle of Lagrangian Grassmannians, and
+`1 ≤ N ≤ ∞`. An **`N`-fold Maslov covering** is a `ℤ/N`-covering `𝓛^N → 𝓛` whose restriction to
+each fibre is the standard one (Sei00 §2b (b)). An **`𝓛^N`-grading** of a Lagrangian `L` is a lift
+of its tangent section `s_L : L → 𝓛` to `𝓛^N`; `ℤ/N` acts freely on gradings by deck
+transformations, the shifts (Sei00 §2b, before Lemma 2.3). Coverings are Mathlib's
+`IsCoveringMap`, and the fibrewise Maslov class is Tau Ceti's `TauCeti.TotallyRealLoop.maslovIndex`.
+Prove the equivalence with Sei00's (c), a class in `H¹(𝓛; ℤ/N)` restricting to the Maslov class
+mod `N` on each fibre.
+
+Cited facts: `M` admits an `N`-fold Maslov covering iff `2c₁(M)` vanishes in `H²(M; ℤ/N)`, and the
+coverings then form a torsor under `H¹(M; ℤ/N)` (Sei00 Lemma 2.2). `L` is gradable iff its Maslov
+class mod `N` vanishes (Sei00 Lemma 2.3).
+
+**Checks.**
+- For `N = 2`, `2c₁` always vanishes mod `2`, so `2`-fold Maslov coverings exist on every `M`.
+- On `S²` with an area form, `c₁ = 2`, so `2c₁ = 4`. A `4`-fold Maslov covering exists, and an
+  `∞`-fold one does not.
+- On `T*Q` the vertical distribution gives an `∞`-fold covering, for which cotangent fibres and
+  the zero section are gradable (Sei00 Example 2.10).
+- Shifting a grading by `k` shifts Floer degrees by `k` (§6.5); this is the shift `[k]` on objects.
+
+*Needs:* CotangentLagrangian §2.3; CharacteristicClasses §3.2; Mathlib `IsCoveringMap`; Tau Ceti
+`TauCeti.TotallyRealLoop.maslovIndex`.
+
+### 5.2 Grading/orientation data
+
+**Grading/orientation data** on a symplectic manifold `X` is a pair of maps: a background map
+`X → K(ℤ/2, 2)`, and a map `𝓛(X) → K(ℤ, 1)` restricting on each fibre to the Maslov class. With
+the canonical map `𝓛(X) → K(ℤ/2, 2)` that restricts to `w₂` on fibres, they give a
+`(ℤ × ℝP^∞)`-bundle `𝓛(X)^# → 𝓛(X)`. Grading/orientation data on a Lagrangian `L` is a lift of its
+tangent section to `𝓛(X)^#` (GPS24b §5.3). GPS24b Remark 5.2 rewrites it as a null-homotopy of
+`X → B²ℤ × B³(ℤ/2)`, which §10.2 uses. FukayaTheory FK1.1 uses compact oriented Lagrangians with
+relative spin structures. This section is the general form: it drops compactness, takes the
+background as a map and not only a class, and allows non-orientable `L` when only
+`ℤ/2N`-gradings are used (§5.1). GPS20 §3.2 (3.29) uses Spin-type lifts with `ℤ/2` gradings.
+Prove:
+- The obstruction for `L` lies in `H¹(L; ℤ) ⊕ H²(L; ℤ/2)`, and the choices form a torsor under
+  `H⁰(L; ℤ) ⊕ H¹(L; ℤ/2)`.
+- For oriented `L` and the data induced by a class `b ∈ H²(X; ℤ/2)`, the lifts of the
+  `ℤ/2`-component are relative spin structures in the sense of FukayaTheory FK1.1.
+
+**Checks.**
+- A `ℤ`-graded Lagrangian is orientable: the mod-`2` reduction of its Maslov class is `w₁(TL)`,
+  and a `ℤ`-grading kills the Maslov class. So in the `ℤ`-graded setting the widening over FK1.1 is
+  compactness and the background map, not orientability.
+- On `L = S¹` the choices form a torsor under `ℤ ⊕ ℤ/2`: gradings differ by shifts, and Pin-type
+  lifts by the nontrivial double cover.
+
+*Needs:* §5.1; FukayaTheory FK1.1, Conventions; CharacteristicClasses §3.2; AlgebraicTopology
+§8.8c.
+
+### 5.3 Polarizations and stable polarizations
+
+A **polarization** of `X` is a section of `𝓛(X)`; a **stable polarization** is a section of
+`𝓛(TX ⊕ ℂ^k)` for some `k`. Each induces grading/orientation data, and a Lagrangian tangent to the
+polarization gets canonical data (GPS24b §5.3). A **stable normal polarization** of a contact
+manifold `U` is a section of the Lagrangian Grassmannian of the stable symplectic normal bundle of
+`U` in some `ℝ^(2N+1)`; it is equivalent to a stable polarization of the contact distribution
+(NS20 §9.1, Lemma 9.1). Tau Ceti's `TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization` asks
+for an involutive distribution, the geometric-quantization notion, which is narrower. Prove:
+- A stable polarization makes `TX ⊕ ℂ^k` the complexification of a real bundle, so `2c₁(X) = 0`.
+- An involutive Lagrangian distribution satisfying `IsRealPolarization` is a polarization.
+
+**Checks.**
+- The vertical distribution of `T*M` is a polarization, and an involutive one. Cotangent fibres
+  are tangent to it.
+- On `ℂ` the constant line field `ℝ` is a polarization tangent to every horizontal line.
+- `S²` with an area form has no stable polarization, since `2c₁ = 4 ≠ 0`.
+
+*Needs:* §§5.1–5.2; ContactGeometry §5.1; Tau Ceti
+`TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization`.
+
+### Examples
+
+`T*Q` with its vertical polarization, and `S²`, which has `4`-fold but no `∞`-fold Maslov
+coverings.
+
+### Dependencies
+
+CotangentLagrangian §2.3; FukayaTheory FK1.1; CharacteristicClasses §3.2; AlgebraicTopology §8.8c;
+ContactGeometry §5.1; Tau Ceti's Maslov index and real polarizations; Mathlib covering maps.
+
+## Layer 6: The partially wrapped Fukaya category
+
+Tau Ceti has no moduli spaces of holomorphic discs with boundary on noncompact Lagrangians, so the
+targets of this layer are definitions over cited constructions. Their statements fix the objects,
+the data, the direction of every map and the agreement with the compact exact case. Existence of
+the operations (transversality, compactness, the maximum principle near `∂X`) is cited (GPS20
+Proposition 3.19; GPS24a §2.5) and enters as a hypothesis on the data.
+
+### 6.1 Cylindrical exact Lagrangian branes
+
+In a stopped Liouville manifold or sector `(X, 𝔣)`, a **brane** is a properly embedded exact
+Lagrangian `L ⊂ X ∖ ∂X` that is cylindrical at infinity (§1.2), whose boundary at infinity `∂∞L` is a
+Legendrian disjoint from `𝔣`, together with grading/orientation data (§5.2) (GPS24a Definition 2.25,
+§2.4; GPS20 §3.2). Exactness is Tau Ceti's
+`TauCeti.SmoothTwoForm.IsNondegenerate.IsExactLagrangianMap`. Compact exact branes are the case
+`∂∞L = ∅`. HeegaardFloer §5.1 treats proper cylindrical exact pairs with disjoint Legendrian ends,
+and FukayaTheory compact branes; this section states the general notion. Prove:
+- On a cylindrical brane, a primitive of `λ|_L` is locally constant outside a compact set, since
+  `λ` vanishes on `Z`-invariant Lagrangians: `λ(v) = ω(Z, v) = 0` for `v` tangent to `L`.
+- Every brane is isotopic through branes, by a compactly supported isotopy, to one whose primitive
+  has compact support (GPS24a Lemma 7.2).
+
+**Checks.**
+- A cotangent fibre of `T*Q`, `Q` closed, is a brane in `(T*Q, ∅)`: it is conic and `p dq` vanishes
+  on it. The zero section is a compact brane.
+- In `(ℂ, {1, −1})` the line `iℝ` is a brane, and `ℝ` is not: its ends are the stop.
+- The line `{y = 1}` in `ℂ` is exact but not cylindrical (§1.2), so it is not a brane.
+
+*Needs:* §§1.2, 4.1, 5.2; CotangentLagrangian §2.2; HeegaardFloer §5.1; Tau Ceti
+`TauCeti.SmoothTwoForm.IsNondegenerate.IsExactLagrangianMap`.
+
+### 6.2 Floer data for stopped sectors
+
+An **abstract Floer setup** is a set of Lagrangians, a notion of composable tuple, graded modules
+`CF(L, K)` for composable pairs, and Floer data on which `A∞`-operations are counted (GPS24a
+Definitions 2.8, 2.10). For a stopped sector `(X, 𝔣)` (GPS24a Definition 2.25):
+- the Lagrangians are the branes of §6.1, and a tuple is composable when it is mutually transverse
+  with empty triple intersections;
+- `CF(L, K)` is free on `L ∩ K`, generated by the orientation lines of the grading/orientation data;
+- the data are strip-like ends on the universal curves `S_(k,1)` and families of almost complex
+  structures, cylindrical at infinity, that make the projection of a `Z`-invariant neighbourhood of
+  `∂X` to `ℂ_(Re≥0)` holomorphic, compatible with gluing.
+
+The dissipative variant replaces cylindricity by the conditions of GPS24a Definitions 2.34, 2.36,
+2.38 and 2.41, with bounded geometry in the sense of GPS20 Definitions 2.42 and 2.45. Almost complex
+structures are those of HeegaardFloer §4.1, and perturbation data those of HamiltonianFloerOperations
+§2.2.
+
+**Checks.**
+- For `X` without boundary and `𝔣 = ∅` the holomorphic-projection condition is empty, and the data
+  are the cylindrical data of HeegaardFloer §5.1.
+- For two transverse compact exact branes the counted strips are those of HeegaardFloer §5.2, and
+  for compact branes the data are FukayaTheory FK2.1's.
+
+*Needs:* §§3.1, 6.1; HeegaardFloer §§4.1, 5.1–5.2; HamiltonianFloerOperations §2.2; FukayaTheory
+FK2.1, FK2.1a.
+
+### 6.3 Continuation elements
+
+For a positive isotopy `L_t`, `t ∈ [0, 1]`, of branes avoiding `𝔣`, the **continuation element**
+`c(L_t) ∈ HF⁰(L₁, L₀)` is defined as follows (GPS20 Definition 3.25; GPS24a Lemma-Definition 2.28):
+- for a short isotopy, it is the unit of `HF(L₀, L₀) := HF(L₀⁺, L₀)`, for a small positive
+  pushoff `L₀⁺`, transported by the deformation isomorphism `HF(L₀⁺, L₀) ≅ HF(L₁, L₀)`;
+- in general, subdivide the isotopy into short ones and compose.
+
+Multiplication by `c(L_t)` gives the continuation maps `HF(L₀, K) → HF(L₁, K)` and
+`HF(K, L₁) → HF(K, L₀)`. Cited facts, not targets: units exist (GPS20 Proposition 3.23), and
+continuation elements are well defined and compatible with concatenation (GPS20 Lemma 3.26; GPS24a
+Lemma-Definition 2.28 (i)–(ii)). That continuation maps become invertible in `W` is the definition
+of `W` as a localization (§6.5), not a property of `c`.
+
+**Checks.**
+- For the constant isotopy, `c` is the unit of `HF(L, L)`.
+- For `a ∈ HF(L₀, K)`, `m₂(a, c(L_t)) = a ∘ c(L_t)` lies in `HF(L₁, K)` (Conventions, item 5), the
+  direction of the continuation map. In GPS's diagrammatic order this product is written
+  `μ²(c, a)`.
+- The continuation element of a concatenation `L_t` then `L′_t` is `c(L_t) ∘ c(L′_t)`, in
+  `HF(L′₁, L₀)`.
+
+*Needs:* §§1.4, 6.1–6.2; HeegaardFloer §5.2; FukayaTheory Layer 9, Conventions.
+
+### 6.4 Wrapping categories and wrapped Floer cohomology
+
+The **wrapping category** `(L ⇝ −)⁺` of a brane `L` in `(X, 𝔣)` has objects the isotopies of
+branes `L ⇝ L^w` avoiding `𝔣`, and morphisms the homotopy classes of positive isotopies
+`L^w ⇝ L^(w′)` compatible with them (GPS20 §3.4; GPS24a §2.1). It is filtered (GPS20 Lemma 3.27,
+cited). **Wrapped Floer cohomology** is `HW(L, K) = colim_(L^w) HF(L^w, K)` over the wrapping
+category, with the continuation maps of §6.3 as transition maps (GPS24a Definition 2.11 (iii) and
+the formula after Lemma-Definition 2.28). Rival model, cited: for Liouville domains `HW` is the
+direct limit of Floer cohomology of a Hamiltonian linear at infinity over its slopes (AS10 §3),
+and GPS20 Lemma 3.37 compares the two.
+
+**Checks.**
+- For compact `L` every isotopy is positive at infinity vacuously, and the continuation maps are
+  the invariance isomorphisms, so `HW(L, K) = HF(L, K)`.
+- If `𝔣 ⊆ 𝔣′`, every wrapping avoiding `𝔣′` avoids `𝔣`, which gives a map of colimits
+  `HW_(𝔣′)(L, K) → HW_𝔣(L, K)`, in the direction of the stop-removal inclusion of §4.1.
+
+*Needs:* §§1.3–1.4, 6.3.
+
+### 6.5 The partially wrapped Fukaya category
+
+`W(X, 𝔣)` is defined in three steps (GPS20 §3.5, Definitions 3.34–3.36; GPS24a Definitions 2.15,
+2.31):
+- choose for each brane a cofinal sequence of positive wrappings, and form the directed
+  `A∞`-category `O` of generic wrapped copies, with `O(L, K) = CF(L, K)` when `L` is more wrapped,
+  the ground ring when `L = K`, and `0` otherwise;
+- count Floer discs for the data of §6.2 to get its operations;
+- localize at the continuation elements `C`: `W(X, 𝔣) := O[C⁻¹]`, the quotient of `O` by the cones
+  of `C` (GPS20 Definitions 3.10, 3.17).
+
+It is a `ℤ`-linear, cohomologically unital `A∞`-category, `ℤ`-graded with §5.2's data and
+`ℤ/2`-graded with `ℤ/2` data, carried by Tau Ceti's `TauCeti.AInfinityCategory` (DGAInfinity
+§2.3). `𝔣 = ∅` gives the wrapped Fukaya category `W(X)`. The quotient is DGAInfinity §7.3's
+`A∞`-quotient. That `W` is independent of the choices up to quasi-equivalence is cited (GPS20
+Proposition 3.39).
+
+**Checks.**
+- Morphism cohomology is `HW` of §6.4 (GPS24a Lemma 2.16, cited).
+- With only compact branes, `W` is the exact compact Fukaya category of FukayaTheory.
+- In `O`, `Hom(L, K) = 0` unless `L` is at least as wrapped as `K`. The localization makes `L^w`
+  and `L` isomorphic, so `W(L, K)` computes `HW(L, K)` and not `HW(K, L)`.
+
+*Needs:* §§6.1–6.4; DGAInfinity §§2.3, 7.3; FukayaTheory Layer 9; Tau Ceti
+`TauCeti.AInfinityCategory`.
+
+### 6.6 Linking disks
+
+Let `p ∈ 𝔣` be a point near which `𝔣` is a Legendrian `Λ`. In a contact Darboux chart in which `Λ`
+is flat, the **Legendrian linking sphere** `S_p` is the small Legendrian `(n−1)`-sphere linking `Λ`
+once (GPS24a §5.3, Figure 8). The **linking disk** `D_p` is the cylindrical exact Lagrangian disc in
+the symplectization that fills `S_p` (GPS24a Figure 9). Equivalently, it is the Lagrangian through
+the index-`ℓ` zero of a cancelling pair of coupled `(ℓ, ℓ)` and `(ℓ + 1, ℓ + 1)` handles attached to
+`(Y, Λ)` near `p`, transverse to `Λ` (GPS24a §5.3, after Figure 9). It is a brane of `(X, 𝔣)`. Cited
+facts, not targets: independence of choices up to isotopy (GPS24a §5.3); the wrapping exact
+triangle (GPS24a Theorem 1.10); stop removal as localization at linking disks (GPS24a Theorem 1.20);
+generation by cocores and linking disks (GPS24a Theorem 1.13).
+
+**Checks.**
+- For `X = ℂ` with one stop `p ∈ S¹` (`n = 1`), `S_p` is the pair of points `p e^(±iε)` and `D_p` is
+  an arc with one end on each side of `p`.
+- In `(ℂ, {1, −1})`, sliding the ends of the linking disk at `1` from `e^(±iε)` to `±i` inside
+  `S¹ ∖ {±1}` isotopes it, through branes avoiding the stop, to `iℝ`.
+- `∂∞D_p = S_p` lies in a small neighbourhood of `p` minus `Λ`, so it is disjoint from `𝔣`.
+
+*Needs:* §§2.2, 4.1, 6.1, 6.5; ContactGeometry §§3.2, 5.3.
+
+### 6.7 Pushforward functors
+
+For an inclusion of stopped sectors `(X, 𝔣) ↪ (X′, 𝔣′)` (§4.1), the **pushforward**
+`W(X, 𝔣) → W(X′, 𝔣′)` sends a brane to its image (GPS20 §3.6; GPS24a §1.1, §2.4). It is first
+defined on the directed categories, with cofinal sequences and Floer data on `X′` extending those
+on `X`, as a strict `A∞`-functor (`TauCeti.AInfinityFunctor`), and then descends through the
+localizations, since continuation elements go to continuation elements. Prove that branes and
+wrappings allowed in `(X, 𝔣)` stay allowed in `(X′, 𝔣′)`: a wrapping avoiding `𝔣` has ends in
+`(∂∞X)° ∖ 𝔣`, which misses `𝔣′` by the inclusion condition.
+
+**Checks.**
+- The identity inclusion gives a functor quasi-isomorphic to the identity.
+- For stop removal `(X, 𝔣′) → (X, 𝔣)` with `𝔣 ⊆ 𝔣′`, the functor is the identity on objects and
+  the map of colimits of §6.4 on morphisms.
+
+*Needs:* §§3.2, 4.1, 6.5; DGAInfinity §§2.3, 7.3; Tau Ceti `TauCeti.AInfinityFunctor`.
+
+### Examples
+
+Cotangent fibres and the zero section of `T*Q`; the plane with two stops, its brane `iℝ` and its
+linking disks.
+
+### Dependencies
+
+Layers 1 and 3–5; HeegaardFloer §§4.1, 5.1–5.2; HamiltonianFloerOperations §2.2; FukayaTheory
+FK1.1, FK2.1, FK2.1a, Layer 9; DGAInfinity §§2.3, 7.3; CotangentLagrangian §2.2; ContactGeometry
+§§3.2, 5.3; Tau Ceti's `A∞`-categories and functors.
+
+## Layer 7: Products of wrapped categories
+
+### 7.1 Cylindrization of products and the Künneth functor
+
+For branes `L ⊆ X` and `K ⊆ Y`, the product `L × K` need not be cylindrical for `λ_X + λ_Y`. Its
+**cylindrization** `L ×̃ K` is a compactly supported perturbation that is cylindrical, unique up to
+contractible choice (GPS24a §7.2, Lemma 7.2, §8.3). If the primitives of `λ_X|_L` and `λ_Y|_K` have
+compact support, no perturbation is needed outside a compact set. The **Künneth functor** is the
+`A∞`-functor with two entries `W(X, 𝔣), W(Y, 𝔤) → W((X, 𝔣) × (Y, 𝔤))` sending `(L, K)` to `L ×̃ K`.
+Functors with two entries are the planned addition to DGAInfinity Layer 2 (Exact supplier
+contracts, below): components `F^(k,l)`, `k + l ≥ 1`, of degree `1 − k − l`, on pairs of composable
+chains (Lyu15 §0.25). The Künneth functor is built from product Floer data and the Künneth
+**trimodule**, a functor with two entries with values in modules (GPS24a §8.2, (8.12)), shown to
+be representable (GPS24a §§8.1–8.3). GPS24a footnote 1 explains that its `W(X) ⊗ W(Y) → W(X × Y)`
+denotes such a functor, and no tensor product of `A∞`-categories is formed. Fixing `K` gives a
+one-entry functor, such as the stabilization `L ↦ L ×̃ iℝ` of GPS24a (1.8)–(1.9). Cited fact, not
+a target: full faithfulness (GPS24a Theorem 1.5).
+
+**Checks.**
+- For `Y` a point, the functor is the identity of `W(X, 𝔣)`.
+- Swapping the factors intertwines the functors for `(X, Y)` and `(Y, X)`.
+- The cotangent fibres of `T*ℝ` at `q₁` and `q₂` are conic, and their product is the cotangent
+  fibre of `T*ℝ²` at `(q₁, q₂)`, with no perturbation.
+- `L × K` for two conic branes is conic, since `Z_X + Z_Y` is tangent to it. A cylindrical but
+  non-conic factor makes `L × K` non-cylindrical over (compact part of `L`) × (end of `K`), as in
+  §3.4.
+
+*Needs:* §§3.4, 4.3, 6.5; DGAInfinity §§2.3–2.4, 4.1, with the planned addition to Layer 2 of
+`A∞`-functors with two entries.
+
+### Examples
+
+The Künneth functor for cotangent fibres of `T*ℝ`, and stabilization by `(ℂ, {±∞})`.
+
+### Dependencies
+
+Layer 6; §§3.4, 4.3; DGAInfinity §§2.3–2.4, 4.1 and the planned addition to its Layer 2.
+
+## Layer 8: Lefschetz fibrations
+
+### 8.1 Lefschetz fibrations, vanishing cycles and thimbles
+
+*Exact model* (Sei01 §(2a)–(2b)). An **exact Morse fibration** over a compact oriented surface `S`
+is a proper map `π : E → S` with closed forms `Ω = dΘ`, nondegenerate on fibres and trivial near the
+horizontal boundary, with finitely many critical points, at most one in each fibre and none on
+`∂E`, near which `Ω` is Kähler for an integrable complex structure `J₀` and `π` is holomorphic with
+nondegenerate second derivative. Parallel transport along a vanishing path gives the **vanishing
+cycle**, a framed exact Lagrangian sphere in a fibre; the **thimble** is the disc it sweeps out.
+
+*Handle model* (GPS24a footnote 5; GiP17 Definitions 1.9, 6.3). Given a Liouville manifold `F`, Weinstein
+in GiP17, and exact
+Lagrangian spheres `V₁, …, V_m ⊆ F`, the total space is obtained from `F × D²`, or `F × ℂ_(Re≥0)`,
+by attaching critical Weinstein handles (§2.2) along Legendrian lifts of the `V_j` placed at
+successive angles. The cocores of the handles are the thimbles. Cited fact: the two models agree up
+to deformation (GiP17 §6.2, Definition 6.4). Prove that in the handle model, for a point at
+infinity of the base away from the attaching angles, the fibre skeleton `𝔠_F × {pt}` is a stop
+disjoint from the attaching Legendrians.
+
+**Checks.**
+- `π(z) = z²` on `ℂ` has fibre `{±√w}` and, over the path from `1` to `0`, vanishing cycle
+  `{±1}`, a `0`-sphere, with thimble `[−1, 1]`.
+- `π = Σ z_j²` on `ℂⁿ` has one critical point; its regular fibre `{Σ z_j² = 1}` is `T*S^(n−1)`,
+  and its vanishing cycle is the real sphere `{x ∈ ℝⁿ : Σ x_j² = 1}`.
+- The projection `F × D² → D²` has no critical points; in the handle model it is `m = 0`.
+
+*Needs:* §§2.1–2.3, 4.1; DGFloer §6.2; ContactGeometry §5.3; CotangentLagrangian §2.2.
+
+### 8.2 Fukaya–Seidel categories
+
+For a Lefschetz fibration with total space `X̄`, fibre `F` and fibre skeleton `𝔠_F`, the
+**Fukaya–Seidel category** is `W(X̄, 𝔣)` for the stop `𝔣` the fibre skeleton over one point at
+infinity of the base (GPS24a footnote 4, Example 1.23, §8.6). Rival models:
+- *thimble-like* (GPS24a Definition 8.19): for a proper codimension-`0` Liouville embedding
+  `σ : F × ℂ_(Re≥0) ↪ E`, Lagrangians that agree outside a compact set with finitely many
+  `L_θ × e^(iθ)ℝ_(≥0)`, wrapped by moving their angles in the positive direction. They give
+  `FS(E, σ)`, and `FS(E, σ) ↪ W(E, 𝔣)` is fully faithful (GPS24a Proposition 8.20, cited);
+- *directed* (Sei01 §(5b)): for a distinguished basis of vanishing cycles `(V₁, …, V_m)`, the
+  directed `A∞`-category with `Hom(T_i, T_k) = CF(V_i, V_k)` for `i < k`, the ground ring for
+  `i = k`, and `0` for `i > k`.
+
+Cited fact: the thimbles generate (GPS24a Corollaries 1.17, 1.27).
+
+**Checks.**
+- For `π(z) = z²` on `ℂ` there is one thimble, with endomorphisms the ground ring in degree `0`.
+- For `π(z) = z³ − 3z`, the critical values are `f(1) = −2` and `f(−1) = 2`. Over `0` the fibre is
+  `{0, ±√3}`. Along the real paths to `−2` and `2` the vanishing cycles are `{0, √3}` and
+  `{−√3, 0}`, which share one point. So one of the two `Hom` groups between the thimbles has rank
+  one and the other vanishes: the directed `A₂` quiver.
+- In the directed model `Hom(T_i, T_j) = 0` for `i > j`, the defining condition of Sei01 §(5b).
+
+*Needs:* §§4.1, 6.5, 8.1; DGAInfinity §2.3; FukayaTheory Layer 9.
+
+### Examples
+
+`z²`, `Σ z_j²` and `z³ − 3z`, with their thimbles and directed categories.
+
+### Dependencies
+
+Layers 2, 4 and 6; DGFloer §6.2; DGAInfinity §2.3; FukayaTheory Layer 9; ContactGeometry §5.3;
+CotangentLagrangian §2.2.
+
+## Layer 9: Microsupport and microstalks
+
+Throughout, `M` is a smooth manifold of dimension `n` without boundary, `k` a commutative ring and
+`Sh(M)` the category of Conventions, item 6. Gui23 §1.1 explains why manifolds with boundary are
+avoided: a sheaf on one is studied through its direct image to an open manifold.
+
+### 9.1 Stalks and sections with supports
+
+For a continuous map `f : N → M`, inverse image `f⁻¹` and direct image `Rf_*` on `Sh` are
+EnhancedDerivedSheaves E1.4's *enhancedPullback* and *enhancedPushforward* for constant
+coefficients, where inverse image is exact. The stalk is `F_x = x⁻¹F` for the inclusion of a point.
+For a closed set `Z = M ∖ U`, with `j : U ↪ M`, put `RΓ_Z F = fib(F → Rj_* j⁻¹F)`, the fibre in the
+stable category `Sh(M)` (E1.3, *enhancedDerived.isStable*). Gui23 §1.1 defines `RΓ_Z F = Rj_* j^! F`
+for locally closed `Z`, with the excision triangle stated after (1.1.5); for closed `Z` and `Z′ = M`
+the triangle gives the form above. Sheaves of `k`-modules are modules over
+the constant ring sheaf through TopologicalSheafCohomology §0.1 (Tau Ceti
+`TopCat.sheafModuleCatEquivLocallyConstant`, `TopCat.locallyConstantRingCatSheaf`). Hyperfunctions
+§0.1 owns supported cohomology for bounded-below complexes of complex vector spaces, which is
+narrower. Prove:
+- `RΓ_Z` is exact, `RΓ_M F = F`, `RΓ_∅ F = 0`, and `j⁻¹ RΓ_Z F = 0`.
+- If `supp F ⊆ Z` then `RΓ_Z F = F`.
+- `F = 0` exactly when every stalk vanishes. The cohomology sheaves of `F` have the stalks of `F`
+  as stalks, since inverse image is exact.
+
+**Checks.**
+- On `ℝ`, `(RΓ_({0}) k_ℝ)_0 = fib(k → k²) = k[−1]`, since the stalk of `Rj_* k` at `0` is the
+  cohomology of a punctured interval, `k²` in degree `0`.
+- On `ℝ`, `(RΓ_({x ≤ 0}) k_ℝ)_0 = fib(k → k) = 0`, while `(RΓ_({x ≤ 0}) k_((0,∞)))_0 =
+  fib(0 → k) = k[−1]`, where `k_((0,∞))` is extension by zero from the open half-line.
+
+*Needs:* EnhancedDerivedSheaves E1.3, E1.4; TopologicalSheafCohomology §0.1; Hyperfunctions §0.1;
+Tau Ceti `TopCat.sheafModuleCatEquivLocallyConstant`, `TopCat.locallyConstantRingCatSheaf`.
+
+### 9.2 Microsupport
+
+The **microsupport** `SS(F) ⊆ T*M` of `F ∈ Sh(M)` is the closure of the set of `(x, ξ)` for which
+some real `C¹` function `φ` with `dφ(x) = ξ` has `(RΓ_({φ ≥ φ(x)}) F)_x ≠ 0` (Gui23 Definition
+1.2.1; KS90 Definition 5.1.2, uncertified). `ṠS(F)` is its part off the zero section, and its image
+in `S*M` is the microsupport at infinity. GPS24b §4.3 states the definition with smooth test
+functions and unbounded complexes, its footnote 8 recording that the bounded theory extends; Gui23
+§1 states the unbounded case. Prove the properties Gui23 lists after Definition 1.2.1:
+- `SS(F)` is closed and invariant under positive dilations;
+- `SS(F) ∩ 0_M = π(SS(F)) = supp F`;
+- for a triangle `F₁ → F₂ → F₃`, `SS(F_i) ⊆ SS(F_j) ∪ SS(F_k)` for `j ≠ k`.
+
+**Checks.**
+- `SS(k_M)` is the zero section (Gui23 Example 1.2.3 (i)).
+- On `ℝ`, `SS(k_([0,∞))) = {(x, 0) : x ≥ 0} ∪ {(0, ξ) : ξ ≥ 0}`. With `φ = x`, the stalk is
+  `(k_([0,∞)))_0 = k`; with `φ = −x` it is `fib(k → k) = 0`. This agrees with Gui23 Example 1.2.3
+  (iii), where the closed set has inward conormals.
+- On `ℝ`, `SS(k_((0,∞))) = {(x, 0) : x ≥ 0} ∪ {(0, ξ) : ξ ≤ 0}`, by §9.1's second Check with
+  `φ = −x`: the open set has outward conormals, as GPS24b §4.3 states.
+- `SS(F[1]) = SS(F)` and `SS(F ⊕ G) = SS(F) ∪ SS(G)`.
+
+*Needs:* §9.1.
+
+### 9.3 Sheaf categories with prescribed microsupport
+
+For a closed conic `Λ ⊆ T*M`, `Sh_Λ(M) ⊆ Sh(M)` is the full subcategory on the `F` with
+`SS(F) ⊆ Λ`. For `Λ ⊆ S*M` it is `Sh` of `0_M ∪ ℝ_(>0) · Λ`, the sheaves with microsupport at
+infinity in `Λ` (Gui23 Notation 1.2.2; GPS24b §4.3; NS20 §6). Prove that `Sh_Λ(M)` is closed
+under shifts, cones and retracts. Cited fact: it is closed under small limits and colimits (NS20
+Remark 6.1).
+
+**Checks.**
+- `Sh_(T*M)(M) = Sh(M)`, and `Λ ⊆ Λ′` gives a full inclusion.
+- `Sh_∅(M) = 0`, since `supp F = π(SS(F))` and stalks detect zero (§9.1).
+- `Sh_(0_M)(M)` consists of the objects whose cohomology sheaves are local systems (Gui23 Example
+  1.2.3 (i)). The constant sheaf `k_M` is one; `k_([0,∞))` on `ℝ` is not, its microsupport
+  containing `(0, 1)` (§9.2).
+
+*Needs:* §9.2.
+
+### 9.4 The inertia index of three Lagrangians
+
+For Lagrangian subspaces `λ₁, λ₂, λ₃` of a symplectic vector space `(E, σ)`, the **inertia index**
+`τ(λ₁, λ₂, λ₃)` is the signature `sigPos q − sigNeg q` of the quadratic form
+`q(x₁, x₂, x₃) = σ(x₁, x₂) + σ(x₂, x₃) + σ(x₃, x₁)` on `λ₁ ⊕ λ₂ ⊕ λ₃` (Gui23 (1.4.3); KS90 §A.3,
+uncertified). Signatures are Mathlib's `sigPos` and `sigNeg`, which at the pin are declared outside
+the `QuadraticForm` namespace; Lagrangian subspaces are Tau Ceti's
+`TauCeti.SymplecticForm.IsLagrangian`. Cited facts: `τ` is alternating, satisfies the cocycle
+identity, and `τ ≡ n + dim(λ₁ ∩ λ₂) + dim(λ₂ ∩ λ₃) + dim(λ₃ ∩ λ₁)` mod `2` for `dim E = 2n`
+(KS90 §A.3, uncertified). Prove:
+- `τ` is invariant under linear symplectic isomorphisms, additive under direct sums, and changes
+  sign with `σ`.
+- `τ` vanishes when two entries agree. For `λ₁ = λ₃ = λ`, `q = σ(x₁ − x₃, x₂)`, a pairing between
+  `λ` and `λ₂` plus a radical, of signature `0`; the other cases follow by alternation.
+- For a transverse pair `λ₁, λ₃`, `τ(λ₁, λ₂, λ₃)` is the signature of Tau Ceti's Leray form
+  `LinearMap.BilinForm.lerayForm` of the triple, the form `y ↦ ½σ(y, Ty)` on `λ₂` with
+  `Ty = −(projection of y to λ₁ along λ₃)`.
+
+**Checks** (with `σ = dξ ∧ dx` on `T*ℝ`, Conventions item 7; `λ₀ = ℝ∂_ξ` the fibre and `λ_h = ℝ∂_x`).
+- For `φ = −x²/2`, the graph of `dφ` has tangent `ℝ(∂_x − ∂_ξ)`. With `x₁ = a∂_ξ`, `x₂ = b∂_x`,
+  `x₃ = c(∂_x − ∂_ξ)`, `q = ab + bc − ca`, whose matrix has eigenvalues `½, ½, −1`. So
+  `τ(λ₀, λ_h, λ_φ) = +1`. For `φ = +x²/2`, `q = ab − bc − ca`, with eigenvalues `1, −½, −½`, so
+  `τ = −1`. In both cases `τ ≡ 1 = n` mod `2`, as the parity formula predicts for pairwise
+  transverse lines.
+- Leray comparison, with `σ(e₀, e₁) = 1`: for `(ℝe₀, ℝe₁, ℝ(e₀ + e₁))`, `q = ab − bc − ca` gives
+  `τ = −1`, and the Leray form on `ℝe₁` is `c e₁ ↦ −c²/2`, of signature `−1`. For
+  `(ℝe₀, ℝ(e₀ + e₁), ℝe₁)`, `τ = +1` by alternation, and the Leray form is `c(e₀ + e₁) ↦ c²/2`.
+- With `−σ` in place of `σ` every value above changes sign.
+
+*Needs:* Mathlib `sigPos`, `sigNeg`, `QuadraticForm.sigPos_add_sigNeg_add_radical`; Tau Ceti
+`TauCeti.SymplecticForm`, `TauCeti.SymplecticForm.IsLagrangian`, `LinearMap.BilinForm.lerayForm`.
+
+### 9.5 Microstalks
+
+Let `Λ ⊆ T*M` be closed and conic, `p = (x, ξ) ∈ Λ` a point near which `Λ` is a smooth Lagrangian
+submanifold, and `F ∈ Sh(M)` with `SS(F) ⊆ Λ` near `p`. A **test function** is a smooth `φ` with
+`dφ(x) = ξ` whose graph `Λ_φ` is transverse to `Λ` at `p`. Put `λ₀(p) = T_p(T*_x M)`,
+`d_p = dim(λ₀(p) ∩ T_pΛ)` and `τ_φ = τ(λ₀(p), T_pΛ, T_pΛ_φ)` (Gui23 (1.4.1)–(1.4.2)). The
+**microstalk** is
+
+`μ_p(F) = (RΓ_({φ ≥ φ(x)}) F)_x [½(τ_φ + n − d_p)]`.
+
+Prove:
+- The shift is an integer: `Λ_φ` is transverse to `λ₀(p)` and to `T_pΛ`, so the parity formula
+  of §9.4 gives `τ_φ ≡ n + d_p` mod `2`.
+- `μ_p(F)` does not depend on `φ` up to isomorphism. Gui23 Proposition 1.4.1 (KS90 Proposition
+  7.5.3) gives `(RΓ_(φ₁) F)_x ≃ (RΓ_(φ₀) F)_x [½(τ_(φ₀) − τ_(φ₁))]`, cited, and the shifts differ by
+  `½(τ_(φ₁) − τ_(φ₀))`.
+- At a point of the zero section where `Λ = 0_M` nearby, `μ_p(F) = F_x`. In a chart take
+  `φ = Σ x_i²/2`: then `{φ ≥ φ(x)}` is a neighbourhood, so the stalk is `F_x`; `τ_φ = −n` by
+  additivity and the `+x²/2` Check of §9.4; and `d_p = 0`.
+- If `F` is pure at `p` with `(RΓ_(φ) F)_x ≃ L[d]`, Gui23 (1.4.4) defines its shift
+  `s = d + ½n + ½τ_φ`, and `μ_p(F) ≃ L[s − ½ d_p]`.
+
+GPS24b §4.4, (4.9), fixes the shift only "using the index"; Gui23 Definition 1.4.2 fixes no
+microstalk. The normalization here is the one for which zero-section microstalks are stalks and
+the constant sheaf of a closed submanifold has microstalk `k` in degree `0` at every conormal point.
+
+**Checks.**
+- `F = k_([0,∞))` at `p = (0, ξ)`, `ξ > 0`: near `p`, `Λ` is the fibre, so `d_p = 1` and
+  `τ_φ = τ(λ₀, λ₀, ·) = 0` for `φ = ξx`. The shift is `0`, and `μ_p(F) = k` in degree `0`.
+- `F = k_ℝ` at `p = (0, 0)`: `φ = −x²/2` gives `RΓ = k[−1]`, `τ = +1` and shift `1`; `φ = +x²/2`
+  gives `RΓ = k`, `τ = −1` and shift `0`. Both give `μ_p = k`, the stalk.
+- `F = k_N` for `N` of codimension `c ≥ 1`, at a conormal point, with Gui23 Example 1.4.5's
+  `φ₀ = x_n + Σ_(i<n) x_i²`: `RΓ = k`. Splitting into coordinate planes, the `n − c` tangent
+  directions contribute `−1` each and the normal directions `0`, so `τ = c − n`; `d_p = c`; the
+  shift is `0` and `μ_p = k`. For `n = 2`, `c = 1` this is `τ(ℝ∂_ξ, ℝ∂_x, ℝ(∂_x + 2∂_ξ)) +
+  τ(ℝ∂_ξ, ℝ∂_ξ, ℝ∂_x) = −1 + 0`.
+- `μ_p(F[1]) = μ_p(F)[1]`, and `μ_p(F) = 0` when `p ∉ SS(F)`.
+- Dropping `d_p` breaks integrality. The shift `½(τ_φ + n)`, as in the shift of a pure sheaf of
+  Gui23 (1.4.4), also gives stalks on the zero section, but for `k_([0,∞))` at `(0, 1)` it is
+  `½(0 + 1) = ½`. So "stalks on the zero section" alone does not pin the normalization.
+- Cited: `Sh_X(M) ⊆ Sh_(X∪Λ)(M)` is the kernel of the microstalks at the Lagrangian points of `Λ`,
+  for `Λ` stratified by isotropic submanifolds (GPS24b Proposition 4.10); microstalks commute with
+  colimits (GPS24b Lemma 4.9).
+
+*Needs:* §§9.1–9.4; CotangentLagrangian §1.2.
+
+### Examples
+
+Constant sheaves of closed half-lines, of open half-lines and of submanifolds, with their
+microsupports and microstalks.
+
+### Dependencies
+
+EnhancedDerivedSheaves E1.3–E1.4; TopologicalSheafCohomology §0.1; Hyperfunctions §0.1;
+CotangentLagrangian §1.2; Mathlib signatures; Tau Ceti's Lagrangian subspaces and Leray form.
+
+## Layer 10: Microsheaves
+
+### 10.1 The Kashiwara–Schapira stack
+
+For an open `Ω ⊆ T*M`, put `μsh^pre(Ω) = Sh(M)/Sh_(T*M ∖ Ω)(M)`, the Verdier quotient by the
+objects microsupported off `Ω`, with restrictions induced by the inclusions of kernels (NS20 §6).
+The quotient is the stable quotient of GeneralizedCohomology §2.11, the localization at the maps
+whose cofibres lie in the subcategory, applied to `Sh(M)` as a small stable category of the next
+universe. Since `Sh_(T*M∖Ω)(M)` is closed under limits and colimits, the quotient functor preserves
+both (NS20 Remark 6.1, cited). The **Kashiwara–Schapira stack** `μsh` is the
+sheafification of `μsh^pre` as a presheaf valued in `Cat∞` (Tau Ceti `SSet.catInfty`). That
+sheafification on a small site is the planned addition to EnhancedDerivedSheaves Layer E2 (Exact
+supplier contracts, below). For `Λ ⊆ T*M`, `μsh_Λ ⊆ μsh` is the
+subsheaf of full subcategories on the objects microsupported in `Λ`, and `m_Λ : Sh_Λ(M) →
+μsh_Λ(T*M)` is the canonical functor (NS20 §6; CKNS Definitions 4.4–4.5). Prove:
+- `μsh^pre` is a presheaf: for `Ω″ ⊆ Ω′ ⊆ Ω`, `Sh_(T*M∖Ω) ⊆ Sh_(T*M∖Ω′) ⊆ Sh_(T*M∖Ω″)`, and the
+  induced functors compose coherently.
+- `μsh` is pulled back from the conic topology on `T*M`, and off the zero section from a sheaf on
+  `S*M`.
+
+The 1-categorical stack of Gui23 Definition 10.1.1 is the homotopy-category shadow; Gui23 Remark
+10.1.3 notes that it is only a stack of additive categories. It is not the definition here.
+
+**Checks.**
+- `μsh^pre(∅) = Sh(M)/Sh(M) = 0`, and the value of a `Cat∞`-valued sheaf on `∅` is terminal. The
+  zero stable category is terminal in `Cat∞`, so the two agree.
+- For `M` a point, `T*M` is a point, `Sh_∅ = 0` (§9.3), and `μsh(pt) = Sh(pt)`, the derived
+  category of `k`.
+- If `SS(F) ∩ Ω = ∅`, the image of `F` in `μsh^pre(Ω)` is zero.
+- For `Ω` a small conic neighbourhood of `p`, the stalk `Sh(M)/{F : p ∉ SS(F)}` has
+  `H⁰ Hom(F, G) = H⁰ μhom(F, G)_p` (Gui23 Theorem 1.3.8; KS90 Theorem 6.1.2, uncertified; cited).
+- Stalks in `Pr^L` do not detect equivalences, which is why the sheafification is taken in `Cat∞`.
+  For the sheaf `U ↦ Sh(U)` on `M`, the `Pr^L` stalk at `x` consists of skyscrapers at `x`. The
+  morphism to `U ↦ Sh(U^δ)`, where `U^δ` is `U` with the discrete topology, induced by pullback
+  along `M^δ → M`, is therefore an isomorphism on `Pr^L` stalks. On global sections it is the
+  functor `Sh(M) → ∏_(x∈M) Sh(pt)` taking all stalks, which is not an equivalence for `M = ℝ`
+  (NS20 Remark 6.1).
+
+*Needs:* §§9.2–9.3; EnhancedDerivedSheaves E0.5 and Layer E2, with the planned addition to Layer E2
+of `Cat∞`-valued sheaves and their sheafification;
+GeneralizedCohomology §2.11; Tau Ceti `SSet.catInfty`.
+
+### 10.2 Microsheaves on contact manifolds and Maslov data
+
+Let `U` be a contact manifold with a stable normal polarization `σ` (§5.3). Embed `U` in the
+standard contact `ℝ^(2N+1)`, an open contact subset of a cosphere bundle, and thicken along `σ` to
+`U^σ`. Then `μsh_(U;σ) = μsh_(U^σ)|_U`, and `μsh_(Λ,σ) ⊆ μsh_(U;σ)` is the subsheaf on objects
+microsupported in `Λ` (NS20 §9.1, Definitions 9.2 and 9.4). For a coefficient category `C`, a
+**`C`-Maslov datum** on `U` is a null-homotopy of `U → BU → B(U/O) → B²Pic(C)` (NS20 Definition
+10.16; CKNS Definition 4.23). The microsheaf category `μsh_(U,η)` of a datum `η` is NS20 Definition
+10.18 and CKNS Definition 4.24, which rest on NS20 Theorem 10.17 and CKNS Theorem 4.22 (cited).
+Cited facts: independence of the embedding and of the homotopy class of `σ` (NS20 §9.1, after
+Remark 9.3; CKNS Corollary 4.25). Prove that a stable polarization determines a Maslov datum, by
+composing its null-homotopy of `U → B(U/O)` with `B(U/O) → B²Pic(C)`.
+
+**Checks.**
+- For `U = S*M` with the polarization by cosphere fibres, `μsh_(S*M, fibres)` agrees with §10.1's
+  `μsh` (NS20 Remark 9.5, cited).
+- For `C` the derived category of `ℤ`, `Pic(C) = ℤ × B(ℤ/2)` (GPS24b Remark 5.2), so
+  `B²Pic(C) = B²ℤ × B³(ℤ/2)`. A `ℤ`-Maslov datum on a symplectic manifold is then a null-homotopy of
+  GPS24b's map (5.6), the grading/orientation data of §5.2. This is where the two strands meet.
+- A polarization of the contact distribution gives a stable normal polarization (NS20 Lemma 9.1).
+
+*Needs:* §§5.2–5.3, 10.1; ContactGeometry Layers 4–5; AlgebraicTopology §8.8.
+
+### 10.3 Complex contact manifolds and complex microstalks
+
+An **exact complex symplectic manifold** is a complex manifold `W` with a holomorphic `1`-form `λ`
+for which `dλ` is holomorphic symplectic; its real structure is `Re λ` (CKNS Definition 2.1). A
+**complex contact manifold** is a complex manifold `V` of complex dimension `2n − 1` with a
+maximally non-integrable holomorphic hyperplane field `H` (CKNS Definition 2.3, which writes the
+dimension as `2n + 1`; this roadmap follows the indexing of CKNS Definition 6.12). Its complex
+symplectization is `Ṽ = (TV/H)^∨ ∖ 0`, a `ℂ^×`-bundle over `V` with the restriction of the
+canonical holomorphic `1`-form (CKNS §2, after Definition 2.3). The **canonical grading/orientation
+datum** of a stable quaternionic bundle is CKNS Definition 3.8, and `μsh_W` is the microsheaf
+category for the canonical Maslov datum (CKNS Theorem 1.1 and Corollary 1.2, cited). The
+**complex microstalk** `ω_p^(−1)` at a point where the support is a conic complex Lagrangian is
+CKNS Corollary 1.3. It is well defined up to non-canonical isomorphism.
+
+**Checks.**
+- `P*X` for a complex manifold `X` is a complex contact manifold whose symplectization is the
+  complement of the zero section in the holomorphic cotangent bundle. For `X = ℂ`, `P*ℂ ≅ ℂ` has
+  complex dimension `1 = 2n − 1` with `n = 1 = dim_ℂ X`.
+- The real structure: CKNS Example 2.2 identifies `Ω_X` with `T*X` by
+  `(x, y) ↦ (Re x, Im x, Re y, −Im y)`. For `n = 1`, `Re(y dx) = y₁ dx₁ − y₂ dx₂`, which is
+  `p₁ dq₁ + p₂ dq₂` for `(q, p) = (x₁, x₂, y₁, −y₂)`. So the factor is `1`, with a conjugation in
+  the second fibre coordinate.
+- Normalization: at a point where the support is the conormal of a complex submanifold `N` of
+  complex codimension `c`, `ω_p^(−1)(F) ≅ μ_p(F)[c] = μ_p(F)[½ d_p]`. Indeed `k_N[dim_ℂ N]` is
+  perverse, CKNS Proposition 6.9 (cited) makes the conditions of Definitions 6.7 and 6.8 agree,
+  so `ω_p^(−1)(k_N[dim_ℂ N])[−dim_ℂ X]` lies in the heart, while §9.5 gives
+  `μ_p(k_N[dim_ℂ N]) = k[dim_ℂ N]`.
+
+*Needs:* §§9.5, 10.2; Mathlib complex manifolds (`ModelWithCorners` over `ℂ`); ContactGeometry
+§1.2.
+
+### 10.4 Perverse microsheaves
+
+Let `V` be a complex contact manifold of complex dimension `2n − 1`, `R` a commutative ring and
+`C = Mod_R` with its standard t-structure. In `μsh_(Ṽ, ℂ-c)`, the objects whose support is a
+complex analytic Lagrangian (CKNS Definition 1.4), put:
+- `(μsh_(Ṽ,ℂ-c))^(≤0)`: the objects with `ω_p^(−1)F[−n] ∈ C^(≤0)` at every smooth point `p` of the
+  support;
+- `(μsh_(Ṽ,ℂ-c))^(≥0)`: the same with `C^(≥0)`.
+
+**Perverse microsheaves** `Perv_V` are the objects in both, pushed forward to `V` (CKNS Definition
+6.12). The general version uses a `(C, {C^(≤0), C^(≥0)})`-orientation datum (CKNS Definitions
+6.15–6.16). CKNS footnote 6 explains the shift `[−n]` as matching perverse sheaves; CKNS Definition
+1.4 states unshifted conditions on an exact complex symplectic manifold, a different normalization
+that this roadmap does not use. Cited facts, not targets: the pair is a t-structure and `Perv_V` is
+a sheaf of abelian categories (CKNS Theorems 6.13, 6.17); locally, `Perv` is the category of
+perverse sheaves (CKNS Theorem 6.11 with Proposition 6.9). EtaleDualityAndPerverseSheaves §3.5
+covers only the algebraic perverse t-structure and is not needed. Prove that restriction to an
+open subset of `V` preserves perverse microsheaves, since the conditions are pointwise.
+
+**Checks.**
+- The skyscraper `k₀` on `ℂ` (`n = 1`): its microsupport near `p ∈ T*₀ℂ ∖ 0` is the fibre, `d_p = 2`
+  and `μ_p(k₀) = k` (§9.5), so `ω_p^(−1)(k₀) = k[1]` and `ω_p^(−1)(k₀)[−1] = k` lies in the heart.
+  So `k₀` gives a nonzero perverse microsheaf at the point of `P*ℂ` over `0`.
+- `k₀[1]` is not perverse: `ω_p^(−1)(k₀[1])[−1] = k[1]` is not in `C^(≥0)`.
+- `k_ℂ[1]` has microsupport the zero section, so it is zero in `μsh` of `T*ℂ ∖ 0`.
+- For a line `N ⊂ ℂ²` (`n = 2`), `μ_p(k_N[1]) = k[1]`, so `ω_p^(−1)(k_N[1])[−2] = k`, in the heart,
+  matching the perversity of `k_N[1]`.
+
+*Needs:* §§9.5, 10.1–10.3; EtaleDualityAndPerverseSheaves §2.1.
+
+### Examples
+
+`k₀` and `k_ℂ[1]` on `ℂ`, a line in `ℂ²`, and the cosphere bundle with its fibre polarization.
+
+### Dependencies
+
+Layer 9, §§5.2–5.3; EnhancedDerivedSheaves E0.5 and Layer E2, with the planned addition to Layer E2
+of `Cat∞`-valued sheaves and their sheafification; GeneralizedCohomology §2.11; ContactGeometry
+§1.2 and Layers 4–5; AlgebraicTopology §8.8; EtaleDualityAndPerverseSheaves §2.1.
+
+## Downstream consumers
+
+The research theorems that this vocabulary serves belong to roadmaps that consume it:
+- a roadmap on the microlocal Morse theory of wrapped Fukaya categories (GPS24b Theorem 1.1, the
+  equivalence `Perf W(T*M, Λ)^op ≃ Sh_Λ(M)^c`) consumes Layers 1–6 and 9–10;
+- a roadmap on sectorial descent (GPS24a Theorems 1.5, 1.10, 1.13, 1.20 and 1.35) consumes
+  Layers 1–8;
+- a roadmap on deformation quantization and perverse sheaves consumes §§10.1–10.4: GS26 §1 and
+  §8.3 use the microsheaves of the complex symplectization and the perverse microsheaves of a
+  complex contact manifold, as a sheaf of abelian categories, in the sense of this roadmap;
+- a roadmap on the contact Hofer norm consumes §§1.1–1.2, 2.1, 2.3, 3.4 and 4.3, for Weinstein
+  manifolds, open books and stabilizations `W × ℂ` (HS26 §§1, 2.3–2.4);
+- a roadmap on sheaf quantization of Weinstein manifolds (NS20 Theorem 1.3) consumes §§10.1–10.2.
+
+No other roadmap consumes these sections.
+
+## Scope and ownership
+
+This roadmap owns the definitions of Layers 1–10 above at the generality stated there, with their
+elementary theory. Tau Ceti already has Liouville domains, their completions, Liouville fields,
+functions affine in the radial coordinate at infinity, exact Liouville embeddings, Lagrangian and
+Legendrian embeddings, real polarizations, Morse functions and `A∞`-categories; this roadmap cites
+them and states only the wider notions it needs (§§1.3, 3.2, 5.3), each with its comparison to the
+library notion.
+
+Stated by other roadmaps and cited above:
+- DGFloer §6.2 owns the completion of an abstract Liouville domain, §6.0 Hamiltonian vector fields
+  and §6.3 the cotangent bundle with Tau Ceti's sign.
+- ContactGeometry owns the symplectization (§4.1), Liouville collars (§4.3), contact vector fields
+  and Reeb flows (Layer 2), the Darboux theorem (§3.2), Legendrian submanifolds and their
+  neighbourhoods (§§5.3–5.4), unit conormals (§5.6) and the interface between `ω = −dλ` and
+  `ω = dλ` (§6.4).
+- CotangentLagrangian owns the canonical forms (§1.2), exact Lagrangians (§2.2) and tangent-image
+  predicates (§2.3).
+- GeometricTopology §1.3 and CerfTheory §§3.1–3.2 own smooth handles, attaching and belt spheres and
+  gradient-like fields; MorseTheory §§1.2 and 3.2 owns Morse functions and proper exhaustions;
+  §2.2 here adds only the Liouville structure of a handle.
+- HeegaardFloer §§4.1 and 5.1–5.2 owns almost complex structures, the cylindrical Liouville setting
+  and the strip complex of a pair of exact Lagrangians; HamiltonianFloerOperations §2.2 owns
+  perturbation data.
+- FukayaTheory owns compact branes with relative spin structures (FK1.1), the domains and data of
+  the compact Fukaya category (FK2.1, FK2.1a) and its continuation and derived categories (Layer
+  9). §6.5 reduces to it for compact branes.
+- DGAInfinity owns `A∞`-categories, functors, modules, the bar construction and `A∞`-quotients
+  (§§2.3–2.4, 4.1, 7.3).
+- EnhancedDerivedSheaves owns `Cat∞` (E0.5), the enhanced derived category of a ringed site (E1.3)
+  and its pullback and pushforward (E1.4); TopologicalSheafCohomology §0.1 owns the constant-ring
+  adapter; GeneralizedCohomology §2.11 owns stable quotients.
+- Hyperfunctions §0.1 owns supported cohomology for bounded-below complexes of sheaves of complex
+  vector spaces, and Layer 3a conic sheaves, the Fourier–Sato transform and microfunctions. §9.1
+  states sections with supports for unbounded complexes over any commutative ring, because
+  microsupport needs them there, and agrees with Hyperfunctions §0.1 on its complexes. Nothing here
+  uses the Fourier–Sato transform.
+- CharacteristicClasses §3.2 and AlgebraicTopology §§8.8, 8.8c own Chern and Stiefel–Whitney
+  classes, classifying spaces and Eilenberg–MacLane models.
+- EtaleDualityAndPerverseSheaves §2.1 owns hearts of t-structures. Its Layer 3 compares algebraic
+  perverse categories and is not used.
+
+`Cat∞`-valued sheaves on a small site and their sheafification belong to EnhancedDerivedSheaves,
+beside its sheaves of spaces (E2.7). The package adds them there as a section at the end of Layer
+E2 (Exact supplier contracts, below), and §10.1 cites it.
+
+`A∞`-functors with two entries belong to DGAInfinity, beside its bimodules (§2.4). The package
+adds them there as a section at the end of Layer 2 (Exact supplier contracts, below), and §7.1
+cites it.
+
+Not owners of anything here: SymplecticFieldTheory has no sectors or stops; FourManifolds has
+topological, `4`-dimensional Lefschetz fibrations; SpringerResolutionAndCharacteristicCycles has
+characteristic cycles of D-modules, not microsupport; SchemeAndStackFoundations §1.18 stackifies
+groupoid-valued prestacks only.
+
+Cited remarks, never targets: the existence of the Floer operations (GPS20 Proposition 3.19;
+GPS24a §2.5); independence of `W(X, 𝔣)` from its choices (GPS20 Proposition 3.39); the Künneth
+embedding (GPS24a Theorem 1.5); the wrapping exact triangle (GPS24a Theorem 1.10); generation by
+cocores and linking disks (GPS24a Theorem 1.13, Corollaries 1.17 and 1.27); stop removal as a
+localization (GPS24a Theorem 1.20); sectorial descent (GPS24a Theorem 1.35); the comparison of
+the two strands (GPS24b Theorem 1.1); sheaf quantization (NS20 Theorems 1.1 and 1.3); and the
+perverse t-structure and its local identification (CKNS Theorems 6.11, 6.13 and 6.17). Each
+belongs to a consuming research roadmap.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- `ModelWithCorners` (`Mathlib/Geometry/Manifold/IsManifold/Basic.lean`) and
+  `ModelWithCorners.boundary` (`Mathlib/Geometry/Manifold/IsManifold/InteriorBoundary.lean`):
+  manifolds with boundary and corners and their boundary points (§§3.1, 3.3); complex manifolds
+  are those modelled over `ℂ` (§10.3).
+- `IsCoveringMap` (`Mathlib/Topology/Covering/Basic.lean`): Maslov coverings (§5.1).
+- `sigPos`, `sigNeg` (`Mathlib/LinearAlgebra/QuadraticForm/Signature.lean`): the largest dimension
+  of a subspace on which a quadratic form is positive (negative) definite. At the pin they are
+  declared outside the `QuadraticForm` namespace. `QuadraticForm.sigPos_add_sigNeg_add_radical`:
+  over an ordered field, in finite dimension, the two indices and the dimension of the radical add
+  up to the dimension (§9.4).
+
+### From Tau Ceti
+
+- `TauCeti.IsLiouvilleDomain` (`TauCeti/Geometry/Symplectic/Liouville/Domain.lean`): a compact
+  domain with `ω = dλ` nondegenerate and an outward Liouville field along the boundary.
+- `TauCeti.IsLiouvilleCompletion`, `TauCeti.IsLiouvilleCompletion.existsUnique_flowOf_eq`
+  (`Liouville/Completion.lean`): a complete Liouville field every trajectory of which enters the
+  domain, and the cylindrical-end decomposition (§1.1).
+- `TauCeti.isLiouvilleCompletion_closedBall` (`Liouville/Ball.lean`): `ℂⁿ` is the completion of
+  the closed ball (§1.1).
+- `TauCeti.IsLiouvilleVectorField` (`Liouville/VectorField/Basic.lean`) and
+  `TauCeti.IsContactType` (`Liouville/ContactType.lean`) (§§1.1–1.2).
+- `TauCeti.IsLinearAtInfinity`, `TauCeti.liouvilleRadialCoordinate`
+  (`Liouville/LinearAtInfinity.lean`): affine in the radial coordinate outside a compact set, the
+  constant-slope case of §1.3.
+- `TauCeti.IsExactLiouvilleEmbedding`, `TauCeti.isExactLiouvilleEmbedding_id`,
+  `TauCeti.IsExactLiouvilleEmbedding.comp` (`Liouville/Embedding.lean`): the compact-domain case
+  of §3.2.
+- `TauCeti.SmoothTwoForm.hamiltonianVectorField` (`Hamiltonian/Manifold.lean`), with
+  `ι_{X_H} ω = dH` (Conventions, item 2; §§1.3, 3.1).
+- `TauCeti.CotangentBundle.symplecticForm` (`Cotangent/Bundle/Liouville.lean`), the form `−dλ` of
+  the Liouville form, `dq ∧ dp` in charts (Conventions, item 3).
+- `TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding`
+  (`Lagrangian/Embedding/Basic.lean`), `TauCeti.SmoothTwoForm.IsNondegenerate.IsExactLagrangianMap`
+  (`Lagrangian/Exact.lean`) and `TauCeti.IsLegendrianEmbedding`
+  (`TauCeti/Geometry/Contact/Isotropic.lean`) (§§1.4–1.5, 6.1).
+- `TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization` (`Polarization/Basic.lean`): an
+  involutive Lagrangian distribution (§5.3).
+- `TauCeti.TotallyRealLoop.maslovIndex` (`TauCeti/LinearAlgebra/TotallyReal/Maslov/Index.lean`)
+  (§5.1).
+- `TauCeti.SymplecticForm` (`AlmostComplex.lean`), `TauCeti.SymplecticForm.IsLagrangian`
+  (`Lagrangian/Basic.lean`) and `LinearMap.BilinForm.lerayForm`
+  (`TauCeti/LinearAlgebra/BilinearForm/Lagrangian/Leray/Reduction.lean`) (§9.4).
+- `TauCeti.IsMorse` (`TauCeti/Geometry/Manifold/Morse/Basic.lean`), `TauCeti.manifoldMorseIndex`
+  (`Morse/Index.lean`) and `TauCeti.exists_isMorse_isProperMap_bddBelow`
+  (`Morse/Generic/Strong.lean`, for σ-compact manifolds) (§2.1).
+- `TauCeti.AInfinityCategory` (`TauCeti/CategoryTheory/AInfinity/Basic.lean`) and
+  `TauCeti.AInfinityFunctor` (`AInfinity/Functor/Basic.lean`) (§§6.5, 6.7).
+- `TauCeti.tensorEnrichedCategory` (`TauCeti/CategoryTheory/Enriched/TensorProduct.lean`): the
+  `V`-enriched category structure on `C × D` (Checks of the planned addition to DGAInfinity
+  Layer 2).
+- `SSet.catInfty` (`TauCeti/AlgebraicTopology/Quasicategory/CatInfty.lean`) (§10.1).
+- `TopCat.locallyConstantRingCatSheaf`, `TopCat.sheafModuleCatEquivLocallyConstant`
+  (`TauCeti/Topology/Sheaves/LocallyConstant/Basic.lean`) (§9.1).
+
+Files under `Liouville/`, `Hamiltonian/`, `Cotangent/`, `Lagrangian/`, `Polarization/` and
+`AlmostComplex.lean` are in `TauCeti/Geometry/Symplectic/`.
+
+### From TauCetiRoadmap.DGFloer
+
+§6.0 (Hamiltonian vector fields with `ι_{X_H} ω = dH`), §6.2 (Liouville domains and their
+completion) and §6.3 (cotangent bundles). Used in Conventions and §§1.1, 1.3, 3.1, 3.5, 8.1.
+
+### From TauCetiRoadmap.ContactGeometry
+
+§1.2 (coorientations), Layer 2 with §2.2 (contact vector fields and their flows), §3.2 (Darboux),
+Layer 4 with §§4.1 and 4.3 (symplectization, Liouville collars), Layer 5 with §§5.1, 5.3, 5.4 and
+5.6 (conformal symplectic normal bundles, Legendrians, their neighbourhoods, unit conormals), and
+§6.4 (the `ω = −dλ` interface). Used in Conventions and §§1.2–1.4, 2.2–2.3, 4.1, 5.3, 6.6, 8.1,
+10.2–10.3.
+
+### From TauCetiRoadmap.CotangentLagrangian
+
+§1.2 (the Liouville and canonical forms), §2.2 (exact Lagrangians) and §2.3 (tangent-image
+predicates). Used in Conventions and §§1.5, 5.1, 6.1, 8.1, 9.5.
+
+### From TauCetiRoadmap.HeegaardFloer
+
+§1.0a (stable manifolds of hyperbolic zeros), §4.1 (almost complex structures), §5.1 (the
+cylindrical Liouville setting) and §5.2 (the strip complex and invariance). Used in §§2.1, 6.1–6.3.
+
+### From TauCetiRoadmap.FukayaTheory
+
+Conventions (the order of `A∞` inputs and the Hamiltonian sign), FK1.1 (compact branes with
+relative spin structures), FK2.1 and FK2.1a (domains and Floer data) and Layer 9 (continuation and
+derived Fukaya categories). Used in §§5.2, 6.2–6.3, 6.5, 8.2.
+
+### From TauCetiRoadmap.HamiltonianFloerOperations
+
+§2.2 (perturbation data and almost complex structures). Used in §6.2.
+
+### From TauCetiRoadmap.DGAInfinity
+
+§2.3 (`A∞`-categories and functors), §2.4 (modules and bimodules), §4.1 (the bar construction) and
+§7.3 (`A∞`-quotients). Used in §§6.5, 6.7, 7.1, 8.2.
+
+- **Planned addition, Layer 2: `A∞`-functors with two entries.** For `A∞`-categories `A`, `B`,
+  `C`, an `A∞`-functor with two entries `F : A, B → C` is a map `Ob A × Ob B → Ob C` with
+  multilinear components `F^(k,l)`, `k + l ≥ 1`, from composable chains `a₀ → ⋯ → a_k` in `A` and
+  `b₀ → ⋯ → b_l` in `B` to `C(F(a₀, b₀), F(a_k, b_l))`, of degree `1 − k − l`. The equations say
+  that the induced map from the external tensor product of the bar constructions (§4.1) to the bar
+  construction of `C` is a map of dg coalgebras (Lyu15 §0.2, §0.25 and (0.10), §2.6). For fixed
+  `b`, the components `F^(k,0)` form an `A∞`-functor `F(−, b) : A → C` (§2.3), and symmetrically
+  for `k = 0`. The equation with `k = l = 1` says that `F^(1,0)(f)` and `F^(0,1)(g)` commute up to
+  the Koszul sign `(−1)^(|f||g|)` and up to `m₁` of `F^(1,1)(f, g)`, so `H(F)` is a functor in each
+  variable whose two composites agree up to that sign. Checks: for one-object categories this is
+  Lyu15's `A∞`-morphism with two arguments (§0.25); a dg functor `G` out of Tau Ceti's
+  `TauCeti.tensorEnrichedCategory` of two dg categories gives one, with `F^(1,0)(f) = G(f ⊗ id)`,
+  `F^(0,1)(g) = G(id ⊗ g)` and all other components zero, the `k = l = 1` equation holding strictly
+  by the interchange law with its Koszul sign; for `k + l = 1` the components have degree `0`.
+  §7.1 uses it for the Künneth functor.
+
+### From TauCetiRoadmap.MorseTheory
+
+§1.2 (critical Hessians) and §3.2 (exhaustions). Used in §2.1.
+
+### From TauCetiRoadmap.CerfTheory
+
+§3.1 (gradient-like vector fields) and §3.2 (attaching and belt spheres). Used in §§2.1–2.2.
+
+### From TauCetiRoadmap.GeometricTopology
+
+§1.3 (gluing and handle attachment). Used in §§2.2, 3.5.
+
+### From TauCetiRoadmap.CharacteristicClasses
+
+§3.2 (Stiefel–Whitney and Chern classes). Used in §§5.1–5.2.
+
+### From TauCetiRoadmap.AlgebraicTopology
+
+§8.8 (classifying spaces) and §8.8c (Eilenberg–MacLane models). Used in §§5.2, 10.2.
+
+### From TauCetiRoadmap.EnhancedDerivedSheaves
+
+E0.5 (`Cat∞`), E1.3 (the enhanced derived category of a ringed site, stable) and E1.4 (pullback
+and pushforward). Used in Conventions and §§9.1, 10.1.
+
+- **Planned addition, Layer E2: sheaves of ∞-categories and their sheafification.** For a small
+  site, a `Cat∞`-valued presheaf is a sheaf when its value on each covering sieve is the limit of
+  its values over the sieve. Such sheaves form a full subcategory of `Cat∞`-valued presheaves
+  with a left adjoint, sheafification. On the site of open sets of a topological space the unit of
+  sheafification induces equivalences on stalks, and when the space is paracompact of finite
+  covering dimension, such as a manifold, a morphism of `Cat∞`-valued sheaves is an equivalence
+  exactly when it is one on all stalks. This is the `Cat∞`-valued companion of E2.7's sheaves of
+  spaces. §10.1 uses it for `μsh`.
+
+### From TauCetiRoadmap.TopologicalSheafCohomology
+
+§0.1 (sheaves of `k`-modules as modules over the constant ring sheaf). Used in Conventions and
+§9.1.
+
+### From TauCetiRoadmap.GeneralizedCohomology
+
+§2.11 (the stable quotient `C/D` of a small stable category by a full stable subcategory, with its
+universal property). Used in §10.1.
+
+### From TauCetiRoadmap.Hyperfunctions
+
+§0.1 (supported cohomology for bounded-below complexes), for the comparison in §9.1.
+
+### From TauCetiRoadmap.EtaleDualityAndPerverseSheaves
+
+§2.1 (the heart of a t-structure is abelian). Used in §10.4.
+
+## References
+
+- [GPS20] S. Ganatra, J. Pardon, V. Shende, *Covariantly functorial wrapped Floer theory on
+  Liouville sectors*, Publ. Math. IHÉS 131 (2020); arXiv:1706.03152.
+- [GPS24a] S. Ganatra, J. Pardon, V. Shende, *Sectorial descent for wrapped Fukaya categories*,
+  J. Amer. Math. Soc. 37 (2024); arXiv:1809.03427.
+- [GPS24b] S. Ganatra, J. Pardon, V. Shende, *Microlocal Morse theory of wrapped Fukaya
+  categories*, Ann. of Math. 199 (2024); arXiv:1809.08807.
+- [Gui23] S. Guillermou, *Sheaves and symplectic geometry of cotangent bundles*,
+  arXiv:1905.07341.
+- [NS20] D. Nadler, V. Shende, *Sheaf quantization in Weinstein symplectic manifolds*,
+  arXiv:2007.10154.
+- [CKNS] L. Côté, C. Kuo, D. Nadler, V. Shende, *Perverse microsheaves*, Compositio Math. 162
+  (2026); arXiv:2209.12998.
+- [GS26] S. Gunningham, P. Safronov, *Deformation quantization and perverse sheaves*,
+  Duke Math. J. 175 (2026); arXiv:2312.07595.
+- [HS26] J. Hedicke, E. Shelukhin, *Non-orderability and the contact Hofer norm*,
+  Duke Math. J. 175 (2026); arXiv:2411.19887.
+- [Eli18] Y. Eliashberg, *Weinstein manifolds revisited*, Proc. Sympos. Pure Math. 99 (2018);
+  arXiv:1707.03442.
+- [GiP17] E. Giroux, J. Pardon, *Existence of Lefschetz fibrations on Stein and Weinstein
+  domains*, Geom. Topol. 21 (2017); arXiv:1411.6176.
+- [Sei00] P. Seidel, *Graded Lagrangian submanifolds*, Bull. Soc. Math. France 128 (2000);
+  arXiv:math/9903049.
+- [Sei01] P. Seidel, *Vanishing cycles and mutation*, European Congress of Mathematics (Barcelona,
+  2000), Vol. II, Progr. Math. 202 (2001); arXiv:math/0007115.
+- [Syl19] Z. Sylvan, *On partially wrapped Fukaya categories*, J. Topol. 12 (2019);
+  arXiv:1604.02540.
+- [AS10] M. Abouzaid, P. Seidel, *An open string analogue of Viterbo functoriality*, Geom. Topol.
+  14 (2010); arXiv:0712.3177.
+- [Lyu15] V. Lyubashenko, *A∞-morphisms with several entries*, Theory Appl. Categ. 30 (2015);
+  arXiv:1205.6072.
+- [KS90] M. Kashiwara, P. Schapira, *Sheaves on manifolds*, Grundlehren Math. Wiss. 292, Springer
+  (1990).

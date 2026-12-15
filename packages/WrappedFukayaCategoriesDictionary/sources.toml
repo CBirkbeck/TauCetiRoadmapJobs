@@ -10,7 +10,7 @@ venue = "Publ. Math. Inst. Hautes Études Sci. 131 (2020), 73-200"
 doi = "10.1007/s10240-019-00112-x"
 arxiv = "1706.03152v3"
 locator_scheme = "theorem"
-locator = "§§2.2-2.4, 2.7; Remarks 2.1, 2.8, 2.12, 2.16, 2.22, 2.29-2.30; Examples 2.2-2.3, 2.7, 2.15, 2.19-2.20, 2.27; Definitions 2.4, 2.10, 2.14, 2.17, 2.26, 2.33, 2.42, 2.45; Lemmas 2.5, 2.11, 2.21, 2.31-2.32; Propositions 2.25, 2.28; (2.1), (2.16)-(2.17); §§3.1-3.2, 3.4, 3.6; Definitions 3.10, 3.17, 3.22, 3.25, 3.34-3.36; (3.29)-(3.30), (3.44); Propositions 3.19, 3.23; Lemmas 3.26-3.27, 3.37"
+locator = "§§2.2-2.4, 2.7; Examples 2.2-2.3, 2.7, 2.15, 2.27; Definitions 2.4, 2.10, 2.14, 2.17, 2.26, 2.33, 2.42, 2.45; Lemmas 2.5, 2.11, 2.21, 2.31-2.32; Propositions 2.25, 2.28; Remarks 2.8, 2.12, 2.16, 2.29-2.30; (2.1), (2.10), (2.16)-(2.17); §§3.2, 3.4-3.6; Definitions 3.10, 3.17, 3.22, 3.25, 3.34-3.36; (3.29); Propositions 3.19, 3.23, 3.39; Lemmas 3.26-3.27, 3.37"
 url = "https://arxiv.org/abs/1706.03152v3"
 fetched_from = "https://arxiv.org/pdf/1706.03152v3"
 fetched_at = "2026-12-15T06:43:47Z"
@@ -19,7 +19,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3 read; published in Publ. Math. IHÉS 131 (2020); the design checks the numbering against the published version"
-cited_for = ["Liouville manifolds, ideal boundary, cylindrical objects and core (§§1.1-1.2)", "linear Hamiltonians and contact vector fields, sign (2.1) (§1.3, Scope)", "positive isotopies (§1.4)", "sutured domains and open books (§2.3)", "Liouville sectors, defining functions, symplectic boundary, open sectors (§3.1)", "inclusions of sectors (§3.3)", "convex completion and the alpha = 1 non-example (§3.4)", "products of sectors (§3.5)", "Sylvan stops (§4.1)", "gradings and Spin-type lifts (§5.2)", "Floer data, continuation elements, wrapping, localization, pushforward (§§6.2-6.7)", "catches: T*[0,inf) is not a sector; product defining function; convex completion Check"]
+cited_for = ["Liouville manifolds, the examples C^n and T*Q, conventions (Conventions items 1-5; §1.1)", "functions alpha-linear at infinity and contact vector fields (§1.3)", "positive isotopies (§1.4)", "sutured domains, the normal form near a binding, Legendrian codisc hypersurfaces (§2.3)", "Liouville sectors, alpha-defining functions, symplectic boundary, open sectors, boundary normal form (§3.1)", "inclusions of sectors (§3.2)", "smoothing corners (§3.3)", "products of sectors (§3.4)", "convex completion and the wrong-weight non-example (§3.5)", "Sylvan stops; relative skeleton of sutured domains (§§4.1-4.2)", "Spin-type gradings (§5.2)", "Floer data, continuation elements, wrapping categories, localization, pushforward (§§6.2-6.7)", "catches: T*[0,inf) is not a sector; the sign of the defining function on T*[0,1]; pulled-back defining functions are not linear"]
 
 [[source]]
 id = "GPS24a"
@@ -30,7 +30,7 @@ venue = "J. Amer. Math. Soc. 37 (2024), no. 2"
 doi = "10.1090/jams/1035"
 arxiv = "1809.03427v4"
 locator_scheme = "theorem"
-locator = "§§1.1-1.4; Definitions 1.1, 1.7; Remark 1.2; (1.1)-(1.9); Theorems 1.5, 1.10, 1.13, 1.20; Corollaries 1.17, 1.27; Example 1.23; footnotes 1, 4, 5; §§2.1, 2.3-2.5; Definitions 2.8, 2.10-2.11, 2.15, 2.25, 2.31, 2.34, 2.36, 2.38, 2.41; Lemmas 2.2, 2.16; Lemma-Definition 2.28; Remarks 2.32-2.33; Corollary 3.9; §§5.2-5.3, (5.4)-(5.6), Figures 8-9; §7, Proposition 7.1, Lemmas 7.2-7.3; §§8.1-8.4, (8.12); §8.6, Definition 8.19, Proposition 8.20; §12, Lemmas 12.1, 12.4, Definitions 12.2, 12.14, Remarks 12.3, 12.13, 12.15, Example 12.16"
+locator = "§§1.1-1.3; Definition 1.7, Example 1.9; (1.2)-(1.3), (1.5), (1.8)-(1.9); Theorems 1.5, 1.10, 1.13, 1.20, 1.35; Corollaries 1.17, 1.27; Example 1.23; footnotes 1, 4, 5; §§2.1-2.2, 2.4-2.5; Definitions 2.8, 2.10-2.11, 2.15, 2.25, 2.31, 2.34, 2.36, 2.38, 2.41; Lemma 2.16; Lemma-Definition 2.28; Corollary 3.9; §§5.2-5.3, (5.4)-(5.5), Figures 8-9; §§7.1-7.2, Lemma 7.2; §§8.1-8.4, 8.6, (8.12); Definition 8.19; Proposition 8.20; §12.3; Lemmas 12.1, 12.4; Definitions 12.2, 12.14; Remarks 12.3, 12.13, 12.15; Example 12.16"
 url = "https://arxiv.org/abs/1809.03427v4"
 fetched_from = "https://arxiv.org/pdf/1809.03427v4"
 fetched_at = "2026-12-15T06:43:54Z"
@@ -39,7 +39,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v4 read; published in J. Amer. Math. Soc. 37 (2024), no. 2 (doi from the filed target); the design checks the numbering against the published version"
-cited_for = ["stops, stopped sectors and their inclusions (§4.1)", "mostly Legendrian and mostly Lagrangian subsets (§1.5)", "Weinstein manifolds, handles, coupled handles (§§2.1-2.2)", "relative skeleton and product stop (§§4.2-4.3)", "sectorial hypersurfaces and sectors with corners (§3.2)", "abstract Floer setups and W(X, f) (§§6.2, 6.4-6.5, 6.7)", "linking disks (§6.6)", "A-infinity-bilinear functors and the Künneth functor (§§7.1-7.2)", "Lefschetz fibrations as handle attachments, Fukaya-Seidel categories (§§8.1-8.2)", "remarks: wrapping exact triangle, stop removal, generation, Künneth embedding"]
+cited_for = ["mostly Legendrian and mostly Lagrangian subsets (§1.5)", "subcritical Weinstein manifolds; the core is mostly Lagrangian when critical cocores are properly embedded (§§2.1-2.2)", "standard and coupled Weinstein handles (§2.2)", "Liouville hypersurfaces and pairs (§2.3)", "sectorial hypersurfaces, sectors with corners, products, stabilization, completion with corners (§§3.3-3.5)", "stops, inclusions of stopped sectors, relative skeleton, product stops (§§4.1-4.3)", "A-infinity input order (Conventions item 5)", "branes, abstract Floer setups, continuation elements, wrapping, W(X, f), pushforward (§§6.1-6.5, 6.7)", "linking disks (§6.6)", "A-infinity-functors with two entries, cylindrization and the Künneth functor (§7.1)", "Lefschetz fibrations as handle attachments, Fukaya-Seidel categories (§§8.1-8.2)", "cited remarks: Künneth embedding, wrapping exact triangle, generation, stop removal, sectorial descent (Scope and ownership; Downstream consumers)"]
 
 [[source]]
 id = "GPS24b"
@@ -50,7 +50,7 @@ venue = "Ann. of Math. 199 (2024), no. 3"
 doi = "10.4007/annals.2024.199.3.1"
 arxiv = "1809.08807v3"
 locator_scheme = "theorem"
-locator = "§4.3 and footnote 8; §4.4, (4.9), Lemma 4.9, Proposition 4.10; §5.2; §5.3, Remark 5.2, (5.2)-(5.6)"
+locator = "Theorem 1.1; §4.1; §4.3 and footnote 8; §4.4, (4.9), Lemma 4.9, Proposition 4.10; §5.3, Remark 5.2, (5.4)-(5.6)"
 url = "https://arxiv.org/abs/1809.08807v3"
 fetched_from = "https://arxiv.org/pdf/1809.08807v3"
 fetched_at = "2026-12-15T06:43:44Z"
@@ -59,7 +59,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3 read; published in Ann. of Math. 199 (2024), no. 3 (doi from the filed target); the design checks the numbering against the published version"
-cited_for = ["microsupport and Sh_X(M) with unbounded complexes (§§9.1-9.2)", "microstalks (§9.4)", "grading/orientation data, polarizations and stable polarizations (§§5.1-5.3)", "W(X, f) with Z-gradings (§6.5)"]
+cited_for = ["sheaves of dg modules (Conventions item 6)", "microsupport with smooth test functions and unbounded complexes (§§9.2-9.3)", "the microstalk shift and the kernel of microstalks (§9.5)", "grading/orientation data and stable polarizations (§§5.2-5.3)", "Pic of the derived category of Z and Maslov data (§10.2)", "the comparison Perf W(T*M, Lambda)^op = Sh_Lambda(M)^c, cited (Summary; Downstream consumers)"]
 
 [[source]]
 id = "Gui23"
@@ -68,7 +68,7 @@ title = "Sheaves and symplectic geometry of cotangent bundles"
 year = 2019
 arxiv = "1905.07341v3"
 locator_scheme = "theorem"
-locator = "§1 (unbounded categories); §1.2, Definition 1.2.1, Notation 1.2.2, Example 1.2.3; §1.4, (1.4.1)-(1.4.4), Proposition 1.4.1, Definition 1.4.2; §10.1, Notation 10.0.1, Definitions 10.1.1-10.1.2, Remark 10.1.3, Theorem 10.1.5, Corollary 10.1.6"
+locator = "§1; §1.1, (1.1.5) and the excision triangle after it; §1.2, Definition 1.2.1, Notation 1.2.2, Example 1.2.3; Theorem 1.3.8; §1.4, (1.4.1)-(1.4.4), Proposition 1.4.1, Definition 1.4.2, Example 1.4.5; Definition 10.1.1, Remark 10.1.3"
 url = "https://arxiv.org/abs/1905.07341v3"
 fetched_from = "https://arxiv.org/pdf/1905.07341v3"
 fetched_at = "2026-12-15T06:43:53Z"
@@ -77,7 +77,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3 read; only the arXiv text is used"
-cited_for = ["microsupport (§9.1)", "D_S(k_M) (§9.2)", "inertia index (§9.3)", "test-function comparison and microstalk shift (§9.4)", "1-categorical Kashiwara-Schapira stack and the loss of triangulated structure (§10.2, Scope item 7)"]
+cited_for = ["cotangent conventions and the Hamiltonian sign (Conventions items 2, 3, 7)", "unbounded categories and the coefficient ring (Conventions item 6; Layer 9)", "sections with supports (§9.1)", "microsupport and its properties (§9.2)", "Sh_Lambda(M) (§9.3)", "inertia index (§9.4)", "test-function comparison and the microstalk normalization (§9.5)", "Hom in the microlocal category; the 1-categorical Kashiwara-Schapira stack (§10.1)"]
 
 [[source]]
 id = "NS20"
@@ -86,7 +86,7 @@ title = "Sheaf quantization in Weinstein symplectic manifolds"
 year = 2020
 arxiv = "2007.10154v4"
 locator_scheme = "theorem"
-locator = "§6, Remark 6.1; §9.1, Lemma 9.1, Definitions 9.2, 9.4, Remark 9.5; §10, Definitions 10.16, 10.18"
+locator = "Theorems 1.1, 1.3; §6, Remark 6.1; §9.1, Lemma 9.1, Definitions 9.2, 9.4, Remark 9.5; Definitions 10.16, 10.18, Theorem 10.17"
 url = "https://arxiv.org/abs/2007.10154v4"
 fetched_from = "https://arxiv.org/pdf/2007.10154v4"
 fetched_at = "2026-12-15T06:44:13Z"
@@ -95,7 +95,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v4 read"
-cited_for = ["sheafification in Cat-infinity (§10.1)", "mu-sh as sheafified Verdier quotient, mu-sh_Lambda, conic descent (§10.2)", "stable normal polarizations and microsheaves on contact manifolds (§§5.3, 10.3)", "Maslov data (§10.3)"]
+cited_for = ["mu-sh as the sheafified quotient, sheafification in Cat (§10.1)", "closure of Sh_Lambda(M) under limits and colimits (§9.3)", "stable normal polarizations (§5.3)", "microsheaves on polarized contact manifolds and Maslov data (§10.2)", "sheaf quantization, cited (Scope and ownership; Downstream consumers)"]
 
 [[source]]
 id = "CKNS"
@@ -106,7 +106,7 @@ venue = "Compositio Math. 162 (2026) 2727-2766"
 doi = "10.1017/S0010437X26103583"
 arxiv = "2209.12998v4"
 locator_scheme = "theorem"
-locator = "Theorem 1.1, Corollaries 1.2-1.3, Definition 1.4; Definitions 2.1, 2.3; §3, Definitions 3.5, 3.8, Proposition 3.10; §4.4, Definitions 4.4-4.5, Theorem 4.22, Definitions 4.23-4.24, Corollary 4.25; §5.2; Definitions 6.7-6.8, Proposition 6.9, Theorem 6.11, Definitions 6.12, 6.15-6.16, Theorems 6.13, 6.17, Remarks 6.18-6.21"
+locator = "Theorem 1.1, Corollaries 1.2-1.3, Definition 1.4; Definitions 2.1, 2.3, Example 2.2, §2 after Definition 2.3; Definition 3.8; Definitions 4.4-4.5, Theorem 4.22, Definitions 4.23-4.24, Corollary 4.25; Definitions 6.7-6.8, Proposition 6.9, Theorems 6.11, 6.13, 6.17, Definitions 6.12, 6.15-6.16, footnote 6"
 url = "https://arxiv.org/abs/2209.12998v4"
 fetched_from = "https://arxiv.org/pdf/2209.12998v4"
 fetched_at = "2026-12-15T06:44:10Z"
@@ -115,7 +115,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v4 read; published in Compositio Math. 162 (2026), as recorded by the sources service; numbering not checked against the published version"
-cited_for = ["complex contact and complex symplectic manifolds, canonical Maslov datum, complex microstalk (§10.4)", "perverse microsheaves by microstalk conditions (§10.5)", "Maslov data and mu-sh_{V,eta} (§10.3)", "catch: perverse microsheaves need no analytic perverse t-structure (Scope item 8)"]
+cited_for = ["Maslov data and microsheaf categories (§10.2)", "exact complex symplectic and complex contact manifolds, the canonical Maslov datum, complex microstalks (§10.3)", "perverse microsheaves (§10.4)", "catches: the dimension indexing of Definition 2.3 against Definition 6.12; the complex microstalk normalization forced by Proposition 6.9"]
 
 [[source]]
 id = "GS26"
@@ -135,7 +135,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3 read; published in Duke Math. J. 175 (2026), no. 6"
-cited_for = ["census paper: usage of mu-sh and Perv (§§10.2-10.5, Consumers)"]
+cited_for = ["usage of mu-sh and Perv by a consuming research roadmap (Downstream consumers)"]
 
 [[source]]
 id = "HS26"
@@ -146,7 +146,7 @@ venue = "Duke Math. J. 175 (2026), no. 17"
 doi = "10.1215/00127094-2026-0001"
 arxiv = "2411.19887v2"
 locator_scheme = "section"
-locator = "§1 (stabilizations, subcritical W x C); §2.3; §2.4; §3.8"
+locator = "§1 (stabilizations, subcritical W x C); §2.3; §2.4"
 url = "https://arxiv.org/abs/2411.19887v2"
 fetched_from = "https://arxiv.org/pdf/2411.19887v2"
 fetched_at = "2026-12-15T06:44:07Z"
@@ -155,7 +155,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2 read; published in Duke Math. J. 175 (2026), no. 17 (doi from the filed target); numbering not checked against the published version"
-cited_for = ["Liouville manifolds, skeleton, ideal contact boundary (§§1.1-1.2)", "Weinstein manifolds and subcriticality (§2.1)", "open books (§2.3)", "stabilizations (§§3.5, 4.3)"]
+cited_for = ["Liouville manifolds, skeleton, ideal contact boundary (§§1.1-1.2)", "Weinstein manifolds and the subcritical W x C (§2.1)", "open books and supported contact forms (§2.3)", "stabilizations (§3.4; Downstream consumers)"]
 
 [[source]]
 id = "Eli18"
@@ -165,7 +165,7 @@ year = 2017
 venue = "Proc. Sympos. Pure Math. 99, Amer. Math. Soc. (2018)"
 arxiv = "1707.03442v2"
 locator_scheme = "section"
-locator = "§1 (conditions (L1)-(L2), core); §2 (Weinstein hypersurfaces)"
+locator = "§1 (skeleton, condition (L1)); §2 (Weinstein hypersurfaces)"
 url = "https://arxiv.org/abs/1707.03442v2"
 fetched_from = "https://arxiv.org/pdf/1707.03442v2"
 fetched_at = "2026-12-15T06:44:39Z"
@@ -174,7 +174,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2 read; the published venue is not recorded by the sources service and was not checked"
-cited_for = ["core of a Liouville domain (§1.2)", "Lyapunov condition, contrasted with the Morse version (§2.1)", "Weinstein hypersurfaces (§2.3)"]
+cited_for = ["skeleton (§1.1)", "Lyapunov condition, contrasted with the Morse version (§2.1)", "Weinstein hypersurfaces (§2.3)"]
 
 [[source]]
 id = "GiP17"
@@ -185,7 +185,7 @@ venue = "Geom. Topol. 21 (2017) 963-997"
 doi = "10.2140/gt.2017.21.963"
 arxiv = "1411.6176v3"
 locator_scheme = "theorem"
-locator = "Definitions 1.4, 1.8-1.9; §6.2, Definitions 6.3-6.4; Lemma 6.6"
+locator = "Definitions 1.8-1.9, 6.3-6.4; §6.2"
 url = "https://arxiv.org/abs/1411.6176v3"
 fetched_from = "https://arxiv.org/pdf/1411.6176v3"
 fetched_at = "2026-12-15T06:44:52Z"
@@ -194,7 +194,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3 read"
-cited_for = ["Weinstein domains (§2.1)", "Weinstein handle attachment along Legendrians (§2.2)", "Stein and abstract Weinstein Lefschetz fibrations, total space (§8.1)", "remark: comparison of the two models (§8.1)"]
+cited_for = ["Weinstein manifolds, the gradient-like inequality (§2.1)", "abstract Weinstein Lefschetz fibrations and the handle model (§8.1)", "comparison of the two models, cited (§8.1)"]
 
 [[source]]
 id = "Sei00"
@@ -204,7 +204,7 @@ year = 1999
 venue = "Bull. Soc. Math. France 128 (2000), 103-149"
 arxiv = "math/9903049v2"
 locator_scheme = "theorem"
-locator = "§2b (definitions (a)-(d)), Lemmas 2.2-2.3, Example 2.10"
+locator = "§2b ((b), (c)), Lemmas 2.2-2.3, Example 2.10"
 url = "https://arxiv.org/abs/math/9903049v2"
 fetched_from = "https://arxiv.org/pdf/math/9903049v2"
 fetched_at = "2026-12-15T06:44:37Z"
@@ -213,7 +213,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2 read"
-cited_for = ["Maslov coverings and graded Lagrangians (§§5.1-5.2)"]
+cited_for = ["Maslov coverings and graded Lagrangians (§5.1)"]
 
 [[source]]
 id = "Sei01"
@@ -223,7 +223,7 @@ year = 2000
 venue = "European Congress of Mathematics, Vol. II (Barcelona, 2000), Progr. Math. 202, Birkhäuser (2001)"
 arxiv = "math/0007115v3"
 locator_scheme = "section"
-locator = "§(2a)-(2b), Definition 2.1; §(5b); §6"
+locator = "§(2a)-(2b); §(5b)"
 url = "https://arxiv.org/abs/math/0007115v3"
 fetched_from = "https://arxiv.org/pdf/math/0007115v3"
 fetched_at = "2026-12-15T06:44:48Z"
@@ -232,7 +232,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3 read; the published venue is not recorded by the sources service and was not checked"
-cited_for = ["exact symplectic and exact Morse (Lefschetz) fibrations, vanishing cycles (§8.1)", "directed A-infinity-categories and the directed Fukaya category (§8.2)"]
+cited_for = ["exact Morse (Lefschetz) fibrations, vanishing cycles and thimbles (§8.1)", "the directed A-infinity-category of a distinguished basis (§8.2)"]
 
 [[source]]
 id = "Syl19"
@@ -243,7 +243,7 @@ venue = "J. Topol. 12 (2019), no. 2"
 doi = "10.1112/topo.12088"
 arxiv = "1604.02540v3"
 locator_scheme = "theorem"
-locator = "Definitions 2.3, 2.5, 2.9"
+locator = "Definitions 2.3, 2.5"
 url = "https://arxiv.org/abs/1604.02540v3"
 fetched_from = "https://arxiv.org/pdf/1604.02540v3"
 fetched_at = "2026-12-15T06:44:34Z"
@@ -252,7 +252,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3 read; published in J. Topol. (doi recorded by the sources service); volume and issue not checked"
-cited_for = ["Sylvan's stops and pumpkin domains, the rival model of stops (§4.1)"]
+cited_for = ["Sylvan's stops as Liouville hypersurfaces (§4.1)"]
 
 [[source]]
 id = "AS10"
@@ -263,7 +263,7 @@ venue = "Geom. Topol. 14 (2010) 627-718"
 doi = "10.2140/gt.2010.14.627"
 arxiv = "0712.3177v2"
 locator_scheme = "section"
-locator = "§1 (the direct-limit description); §3"
+locator = "§3"
 url = "https://arxiv.org/abs/0712.3177v2"
 fetched_from = "https://arxiv.org/pdf/0712.3177v2"
 fetched_at = "2026-12-15T06:44:32Z"
@@ -272,7 +272,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2 read"
-cited_for = ["remark: wrapped Floer cohomology through Hamiltonians linear at infinity, the rival model (§6.4)"]
+cited_for = ["wrapped Floer cohomology through Hamiltonians linear at infinity, the rival model (§6.4)"]
 
 [[source]]
 id = "Lyu15"
@@ -291,7 +291,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v1 read; published in Theory Appl. Categ. 30 (2015); numbering not checked against the published version"
-cited_for = ["A-infinity-functors with two entries (§7.1)"]
+cited_for = ["A-infinity-functors with two entries, the planned addition to DGAInfinity Layer 2 (Exact supplier contracts), used in §7.1"]
 
 [[source]]
 id = "KS90"
@@ -301,9 +301,9 @@ year = 1990
 venue = "Grundlehren der Mathematischen Wissenschaften 292, Springer"
 doi = "10.1007/978-3-662-02661-8"
 locator_scheme = "theorem"
-locator = "Definition 5.1.2; §7.5, Proposition 7.5.3, Definition 7.5.4; §A.3; Definition 10.3.7"
+locator = "Definition 5.1.2; Theorem 6.1.2; Proposition 7.5.3; §A.3"
 url = "https://doi.org/10.1007/978-3-662-02661-8"
 licence_class = "none"
 status = "uncertified"
-version_note = "paywalled; cited by its locator without the text; the locators are those quoted by Gui23 (Definition 1.2.1, Proposition 1.4.1, Definition 1.4.2) and CKNS (Definition 6.7)"
-cited_for = ["original definition of microsupport (§9.1)", "inertia index (§9.3)", "microstalk comparison and simple sheaves (§9.4)", "microlocal characterization of perverse sheaves (§10.5)"]
+version_note = "paywalled; cited by its locator without the text; the locators are those quoted by Gui23 (Definition 1.2.1, Theorem 1.3.8, Proposition 1.4.1, §1.4)"
+cited_for = ["microsupport (§9.2)", "inertia index and its parity formula (§9.4)", "change of test function (§9.5)", "Hom in the microlocal category and muhom (§10.1)"]
