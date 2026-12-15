@@ -249851,10 +249851,42 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35062#issuecomment-7731584703"
+  },
+  {
+   "kind": "error",
+   "source": "Hut02",
+   "locator": "§2.1 with (7) and §3.1 with (11), printed pages 10 and 13",
+   "says": "trivialization changes enter as `τ − τ′` under the convention Hut09 (2.1) also states",
+   "should": "`τ′ − τ`",
+   "affects": "a stated result",
+   "note": "corrected in print at Hut09, footnote 5",
+   "roadmap": "EmbeddedContactHomologyDictionary",
+   "job": "RT-EmbeddedContactHomologyDictionary~2a",
+   "board_pr": 34959,
+   "head": "a1fc57b",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34959#issuecomment-7731931681"
+  },
+  {
+   "kind": "misprint",
+   "source": "CGH1",
+   "locator": "§3.1, before (3.1.1), printed page 16",
+   "says": "the `t`-derivative of `β_t` equals minus the fibre differential of `f_t`",
+   "should": "plus, from the displayed formula for `dα`",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "EmbeddedContactHomologyDictionary",
+   "job": "RT-EmbeddedContactHomologyDictionary~2a",
+   "board_pr": 34959,
+   "head": "a1fc57b",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34959#issuecomment-7731931681"
   }
  ],
- "scanned_to": "2026-12-15T10:23:34Z",
- "updated": "2026-12-15T10:30:28Z",
+ "scanned_to": "2026-12-15T10:36:11Z",
+ "updated": "2026-12-15T10:39:18Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
