@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheaves~21",
+  "head": "39a3c854459f5c512f9a14e8522c4a37ec900cbf",
+  "pr": 6510,
+  "folder": "EtaleDualityAndPerverseSheaves",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 44 changed lines since d31cf75. Checked the new section 1.4 (rationalized integral cycle class equals the Weil cycle map of MotivesAndAlgebraicCycles 2.7), its two Checks and route, with computed instances on both sides (hyperplane, point of P2, nodal cubic, r = 0, a degree-2 point over F_q, a degree-zero divisor on an elliptic curve); the new Dependencies, Scope and supplier-contract lines; 6 cross-roadmap citations (MotivesAndAlgebraicCycles 2.4 and 2.7, SchemeAndStackFoundations 5.4), all found and stating what is used. Sample: sections 1.1 and 1.2 checked as inputs (Milne-LEC Lemma 23.1, Theorem 23.3, plus Theorem 23.4 for C01, all exact); the other 13 sampled targets lie in untouched, unaffected text. Automatic checks all passed; elaboration: 7 sorry warnings, no error; dependency check 0 problems. Small corrections: C01 locator for 1.4, C02 untouched duplicate graded definitions in Suggested.lean, C03 unstated order with another open revision.",
+  "text": "8d2d725ccc318f70",
+  "supplier_gaps": "add"
+ }
+}
