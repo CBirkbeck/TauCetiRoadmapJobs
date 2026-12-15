@@ -249083,10 +249083,26 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34715#issuecomment-7721744345"
+  },
+  {
+   "kind": "misprint",
+   "source": "DK18",
+   "locator": "the paragraph after Theorem 11.49, printed page 380",
+   "says": "the source refers to the quasi-isometry invariance of hyperbolicity as a theorem numbered 11.43",
+   "should": "Corollary 11.43",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "CoarseGeometryOfGroupsDictionary",
+   "job": "RT-CoarseGeometryOfGroupsDictionary~2b",
+   "board_pr": 34652,
+   "head": "dbc961b",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34652#issuecomment-7722046206"
   }
  ],
- "scanned_to": "2026-12-15T02:58:15Z",
- "updated": "2026-12-15T03:00:07Z",
+ "scanned_to": "2026-12-15T03:13:51Z",
+ "updated": "2026-12-15T03:24:28Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
