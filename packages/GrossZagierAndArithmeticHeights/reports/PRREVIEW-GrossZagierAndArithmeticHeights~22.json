@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GrossZagierAndArithmeticHeights~22",
+  "head": "de41e7e2c418fe401a0e7dfba663cf4ed1f77a36",
+  "pr": 6292,
+  "folder": "GrossZagierAndArithmeticHeights",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 32 changed lines since 068d180. Checked: the new section 6.79 against Kud16 Theorem 2.1 and Corollary 2.3 (read from arXiv:1402.0443v2) and Bor98 Theorem 13.3(3): coordinates, region, normalization, the four factors, both Checks (I = N2/24 = h, weight 12) recomputed; the repaired pointers to MetaplecticAutomorphicForms 4.7 (previous C01 repaired); the consumer sentence against GrossZagierAndArithmeticHeightsPartII 12.5; the pull request's description against the head. The previous report had no findings; its two format notes are carried. None of the 15 seeded sample targets falls in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with the sorry warning only. One small correction: the route of 6.79 omits Kronecker's first limit formula and its Needs line omits the route's outside inputs.",
+  "text": "55393c513c7d38c5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "de41e7e2c418fe401a0e7dfba663cf4ed1f77a36",
+   "head": "58452dcc020228eb46c966faf15e057b2df7cf4c",
+   "findings": 1,
+   "lines": 9,
+   "folders": [
+    "GrossZagierAndArithmeticHeights"
+   ],
+   "corrections": true,
+   "onto": "78526761c8606144e6ce0c55eb573146177f9995"
+  }
+ }
+}
