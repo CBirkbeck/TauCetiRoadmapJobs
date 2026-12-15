@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BunGAndNewtonStrata~21",
+  "head": "2722446a40bf4be446edaed757f0ec20cbc489dd",
+  "pr": 4629,
+  "folder": "BunGAndNewtonStrata",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since cfadc92. Checked: both changed README lines (the supplier contract for VectorBundlesAndIsocrystals and the Kot97 reference) against the supplier at this head and the Crossref record of the DOI; previous C01 and C02 repaired, N01 carried; the title and the description's entry for this folder against the head (one small correction: the two corrected passages are not mentioned); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with only two sorry warnings; the seeded sample falls in untouched text read by earlier reviews.",
+  "text": "e0b1cc329ca1fc81",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2722446a40bf4be446edaed757f0ec20cbc489dd",
+   "head": "2722446a40bf4be446edaed757f0ec20cbc489dd",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
