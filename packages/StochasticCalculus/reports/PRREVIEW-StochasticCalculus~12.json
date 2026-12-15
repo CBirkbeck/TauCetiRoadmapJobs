@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StochasticCalculus~12",
+  "head": "2f4ea7abf7194c503032a636e1eda8d77069855c",
+  "pr": 6444,
+  "folder": "StochasticCalculus",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 51 changed lines since c85dc90. Checked the supplier addition §8.4 (full support of Wiener measure) and its theorem brownian_fullSupport: statement, route, three Checks and Lean signature, with computed values (adversarial table); internal citations §1.2, §1.4, §6.1, §6.2, §8.2, §8.3; the consumer's use in KPZUniversalityClassDictionary §2.1; duplication against Mathlib, Tau Ceti, roadmaps on main and the closest open roadmaps (none states it); numbering and placement; source locators of the cited sections §1.4 and §6.2 (Morters-Peres Thm 1.9, Cor 1.11, Thm 1.38; Lalley (32)); wording of the changed passages against Morters-Peres and Lalley. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probes fail. Four small corrections: the route says the lower bound, not just positivity, carries over to every tube; the bridge map is attributed to §1.4 instead of Tau Ceti's standardBrownianBridgePath; Layer 8's Dependencies omit Layer 6 (or cite the pinned weak Markov and reflection declarations); the description omits the added Lean theorem.",
+  "text": "352bc7b7229c0cec",
+  "supplier_gaps": "add"
+ }
+}
