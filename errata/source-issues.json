@@ -248747,10 +248747,26 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34700#issuecomment-7718726206"
+  },
+  {
+   "kind": "misprint",
+   "source": "DK18",
+   "locator": "Definition 11.2, printed page 363",
+   "says": "a geodesic hyperbolic space is called δ-hyperbolic",
+   "should": "a geodesic metric space, as hyperbolicity is being defined",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "CoarseGeometryOfGroupsDictionary",
+   "job": "REV-PKG-CoarseGeometryOfGroupsDictionary~3",
+   "board_pr": 34652,
+   "head": "f4c24d3",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34652#issuecomment-7719209210"
   }
  ],
- "scanned_to": "2026-12-15T00:28:27Z",
- "updated": "2026-12-15T00:34:57Z",
+ "scanned_to": "2026-12-15T00:51:45Z",
+ "updated": "2026-12-15T01:00:43Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
