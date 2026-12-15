@@ -249963,10 +249963,26 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35004#issuecomment-7732621036"
+  },
+  {
+   "kind": "misprint",
+   "source": "BCY2023",
+   "locator": "Definition 4.1, the display (SHE) for the boundary at x = L, printed p. 40",
+   "says": "the x-derivative of h at L equals ν times Z(t, 0)",
+   "should": "the x-derivative of Z at L equals ν times Z(t, L), as in (101)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "KPZUniversalityClassDictionary",
+   "job": "REV-PKG-KPZUniversalityClassDictionary~2",
+   "board_pr": 35062,
+   "head": "6835874",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35062#issuecomment-7733093483"
   }
  ],
- "scanned_to": "2026-12-15T11:01:32Z",
- "updated": "2026-12-15T11:05:49Z",
+ "scanned_to": "2026-12-15T11:19:36Z",
+ "updated": "2026-12-15T11:26:57Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
