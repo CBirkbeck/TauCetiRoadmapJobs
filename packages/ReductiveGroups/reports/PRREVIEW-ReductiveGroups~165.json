@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~165",
+  "head": "6be1d5062fdaf2297b1b28b87c4d2551e03487b6",
+  "pr": 6303,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "incremental re-review of 12 changed lines since 98088af: the new supplier contract for ArithmeticDynamics (repairs the previous C01) read sentence by sentence against ArithmeticDynamics 5.36a-5.36b at this head and against Layer 7d, with the piece map's well-definedness and the GL2 count recomputed; title and description checked against the head (one omission, C01); previous C02-C04 on untouched text carried as small corrections; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 13 sorry warnings only; none of the seeded sample lies in the changed text; the conflict with #3027 in the README is covered by the description's shared-folder rule.",
+  "text": "10d8d1d35eb77444",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6be1d5062fdaf2297b1b28b87c4d2551e03487b6",
+   "head": "e6477c10bb61b8e9660200b281a8e483c1b53f8a",
+   "findings": 4,
+   "lines": 49,
+   "folders": [
+    "ReductiveGroups"
+   ],
+   "corrections": true,
+   "onto": "12eefdace6bee10034b866c9452dff147c744f1b"
+  },
+  "rewrote": {
+   "from": "8dad95ecfdf4da1b",
+   "to": "566e9f8f48c70147"
+  }
+ }
+}
