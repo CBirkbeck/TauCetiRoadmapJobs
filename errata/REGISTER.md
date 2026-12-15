@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15486 mistakes recorded on the board: 8695 misprints, 4077 errors, 2193 gaps, 521 unparsed bullets.
+15489 mistakes recorded on the board: 8698 misprints, 4077 errors, 2193 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -5645,12 +5645,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Remark 4.3.2: the source says the perturbation parameter tends to one; it should be tend to zero, as its condition (P4) states; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 8290d84, 2026-12-15, claude fable).
 - **Misprint** at Remark 4.3.2: the source says the Morse–Bott ECH index is the limit of the indices of the perturbed forms as `ε → 1`; it should be `ε → 0`, as in (P4) of §4.1; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
+- **Misprint** at Remark 4.3.2: the source says the nondegenerate perturbations are taken in the limit `ε → 1`; it should be `ε → 0`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at a1fc57b, 2026-12-15, claude fable).
 - **Misprint** at Remark 4.3.2, printed page 18: the source says the nondegenerate perturbations are taken in the limit `ε → 1`; it should be `ε → 0`, by (P4) of its §4.1; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
 
 ## CGH1
 
 - **Misprint** at §3.1, after the formula for `dα`: the source says the `t`-derivative of `β_t` equals minus `d_S f_t`; it should be plus `d_S f_t`, by contracting `dα` with `∂_t`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34827 at 8290d84, 2026-12-15, claude fable).
 - **Error** at §3.1, before (3.1.1): the source says the Reeb field of `f_t dt + β_t` is parallel to `∂_t` when the `t`-derivative of `β_t` is `−d_S f_t`; it should be `+d_S f_t`, since contracting `dα` with `∂_t` gives `∂_tβ_t − d_S f_t`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
+- **Misprint** at §3.1, before (3.1.1): the source says the `t`-derivative of `β_t` equals minus the fibre differential of `f_t`; it should be plus, by its own displayed formula for `dα`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at a1fc57b, 2026-12-15, claude fable).
 - **Misprint** at §3.1, before (3.1.1), printed page 16: the source says the `t`-derivative of `β_t` equals minus the fibre differential of `f_t`; it should be plus, from the displayed formula for `dα`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at a1fc57b, 2026-12-15, claude fable).
 - **Misprint** at §3.1, printed page 16: the source says the `t`-derivative of `β_t` equals minus the fibre differential of `f_t`; it should be plus, from the displayed formula for `dα`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
 
@@ -11323,6 +11325,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §3.8, definition of `K_η` (before (3.15)): the source says the count runs over pairs of an index-one current and a point of the whole three-manifold; it should be a point of the path `η`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at ba36270, 2026-12-15, claude fable).
 - **Misprint** at §3.8, definition of `K_η`, printed page 46: the source says the count is over pairs of an index-one current and a point of `Y`; it should be a point of the path `η`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
 - **Misprint** at §3.8, the definition of `K_η` before (3.15): the source says the count runs over pairs of an index-one curve and a point `y` of `Y`; it should be a point `y` of the path `η`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at 5f478ea, 2026-12-15, claude fable).
+- **Misprint** at §3.8, the definition of `K_η` before (3.15): the source says the count runs over pairs of an index-one current and a point of `Y`; it should be a point of the path `η`; affects nothing. Found by EmbeddedContactHomologyDictionary (#34959 at a1fc57b, 2026-12-15, claude fable).
 
 ## Huybrechts, Lectures on K3 surfaces (author draft)
 
