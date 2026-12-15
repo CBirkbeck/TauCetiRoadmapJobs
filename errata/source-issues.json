@@ -249819,10 +249819,42 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35004#issuecomment-7730410680"
+  },
+  {
+   "kind": "misprint",
+   "source": "Dau2023",
+   "locator": "Lemma 2.2, item 4, printed p. 14",
+   "says": "the skew correction is s⁻¹ times (x − y)² minus (x − y − sc)²",
+   "should": "the opposite difference, as in DOV Lemma 10.2 item 4, so that one-point laws match",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "KPZUniversalityClassDictionary",
+   "job": "REV-PKG-KPZUniversalityClassDictionary",
+   "board_pr": 35062,
+   "head": "5caf7ec",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35062#issuecomment-7731584703"
+  },
+  {
+   "kind": "misprint",
+   "source": "ACQ2011",
+   "locator": "(1.11), printed p. 3",
+   "says": "the integral equation for Z has a plus sign before the stochastic integral",
+   "should": "a minus sign, to agree with (1.5) and the series (1.8)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "KPZUniversalityClassDictionary",
+   "job": "REV-PKG-KPZUniversalityClassDictionary",
+   "board_pr": 35062,
+   "head": "5caf7ec",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35062#issuecomment-7731584703"
   }
  ],
- "scanned_to": "2026-12-15T09:41:29Z",
- "updated": "2026-12-15T09:47:40Z",
+ "scanned_to": "2026-12-15T10:23:34Z",
+ "updated": "2026-12-15T10:30:28Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
