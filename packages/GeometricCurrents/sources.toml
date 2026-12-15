@@ -186,3 +186,21 @@ status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v2, the version published open access in Ars Inveniendi Analytica; 1.9 (printed page 3), 1.12 (page 4) and Lemma 2.9 (page 6) are cited at its numbering"
 cited_for = ["G4j", "G6.5a"]
+
+[[source]]
+id = "Simon1983"
+authors = "Leon Simon"
+title = "Lectures on Geometric Measure Theory"
+year = 1983
+venue = "Proceedings of the Centre for Mathematical Analysis, Australian National University, vol. 3"
+locator_scheme = "theorem"
+locator = "23.1, 22.4, 35.5, A.4"
+url = "https://maths.anu.edu.au/files/CMAProcVol3-Complete_1.pdf"
+fetched_from = "https://maths.anu.edu.au/files/CMAProcVol3-Complete_1.pdf"
+fetched_at = "2026-11-19T19:26:01Z"
+sha256 = "833fc8e3f19dd65d835f12ff0e2fa788d2861e6f205ab2020386225fb07907ae"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-11-19"
+version_note = "ANU 1983 edition; Theorem 23.1 with the hypotheses 22.4 (printed pages 120 and 114), Lemma 35.5 (page 205) and the proof of Theorem A.4 (page 259) are cited at its numbering"
+cited_for = ["G6.3", "G6.5"]
