@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolyhedralAndCubicalComplexesDictionary~3",
+  "head": "f742325c6b47d7260af10cfdd0196ea7b8d4c48e",
+  "pr": 6414,
+  "folder": "PolyhedralAndCubicalComplexesDictionary",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 7cbd246. Checked: the pull request's title and description against the head (previous C01 repaired; one new small correction, the missing n >= 1 in the quoted cubical metric inequality); the two changes outside the folder since 7cbd246 (one reworded route sentence of AlgebraicTopology 1.7, true, statement used by 9.2 unchanged; a deprecated-alias rename in AlgebraicTopology Suggested.lean, alias confirmed at the pin, no statement changed); the supplier citations of 9.2 and of 1.7; elaboration of both Suggested.lean files (this roadmap's: no warning; AlgebraicTopology's: sorry only); dependency check 0 problems; automatic checks pass except the outside-folder check, set aside as a false positive (the folder is the pull request's own). No sampled section changed, so the seeded source sample was not reopened. Two format notes carried from the previous review.",
+  "text": "7ff7cc52c50ea18e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f742325c6b47d7260af10cfdd0196ea7b8d4c48e",
+   "head": "f742325c6b47d7260af10cfdd0196ea7b8d4c48e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "3d9e246eaab9e718",
+   "to": "7ff7cc52c50ea18e"
+  }
+ }
+}
