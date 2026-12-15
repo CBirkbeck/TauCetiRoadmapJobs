@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MonteCarloMultilevelAndSDESchemes~5",
+  "head": "579fa0f842f02f6744b43589700da7641564a24d",
+  "pr": 6410,
+  "folder": "MonteCarloMultilevelAndSDESchemes",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 63 changed lines since a253abd. Checked: the rewritten local IsItoIntegral term by term against the merge-base definition and against StochasticCalculus section 3.2 at this head (identical), Tau Ceti's simpleHolding and simpleGains and the pinned TauCeti.Probability.IsItoIntegral opened at the pin, the five supplier citations of the changed passages, the README layers against the merge base (none removed or renamed), the dependency check (0 problems), elaboration (exit 0, 22 sorry warnings only), the description against the head. No target of the seeded sample lies in the change. One automatic check (section comment without a declaration, the #check section) set aside as a false positive.",
+  "text": "4bb6275e54db8e6a",
+  "supplier_gaps": "add"
+ }
+}
