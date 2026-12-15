@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiamondsAndVStacksPartII~8",
+  "head": "161049f40e2854650e93cc773ccc3011e5e21c54",
+  "pr": 4629,
+  "folder": "DiamondsAndVStacksPartII",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 18 changed lines since 0c812c7: nine prose citations of AdicCoefficientsAndComparisons repointed from layer L1 to §L1.1 and §L1.3, each resolved against the supplier's README at this head and checked on instances (Spec F_p[t] with t -> 1/pi, Spec O, Spec k); previous C01 repaired, C02/N01/N02 (untouched text) carried as C01/N01/N02; the sampled target in the changed passages (D10.1 Construction) checked against AGLR Definition 2.10 and Lemma 2.11; title and quoted description read against the head, nothing contradicted; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with the sorry warning only; no change outside the pull request's own roadmap folders.",
+  "text": "4c842a802795243f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "161049f40e2854650e93cc773ccc3011e5e21c54",
+   "head": "ce4bb71973b77bef8a7bd7988e12f406bb15e88b",
+   "findings": 1,
+   "lines": 76,
+   "folders": [
+    "DiamondsAndVStacksPartII"
+   ],
+   "corrections": true,
+   "outside": true,
+   "onto": "f835c72f488a4c6eb9bd95a7da040f7de98a1676"
+  },
+  "rewrote": {
+   "from": "4a678bc8b865ad77",
+   "to": "4a678bc8b865ad77"
+  }
+ }
+}
