@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MatroidIntersectionCohomology~8",
+  "head": "86f2ba98b646dc562d409a863a37e9f8b6dc585d",
+  "pr": 5479,
+  "folder": "MatroidIntersectionCohomology",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 86f2ba9. Checked: the pull request's title and description against the head (the previous report's C01 is repaired; one new small correction on the 'v2/v3' source sentence); the 9 cross-roadmap section citations resolved again on main 10303a9 and at the open head of MatroidKazhdanLusztigPolynomials; dependency check 0 problems; Suggested.lean elaborates with sorry the only warnings (5 theorems); three adversarial rows computed on U_(1,1) and the rank 2 Boolean matroid; the four TeX-brace hits set aside as false positives. No source locator re-read (no line changed).",
+  "text": "917f8d30f8a68841",
+  "supplier_gaps": "add"
+ }
+}
