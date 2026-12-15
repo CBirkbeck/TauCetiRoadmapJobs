@@ -515,3 +515,21 @@ licence_class = "operator-local"
 status = "certified"
 accessed = "2026-12-14"
 cited_for = ["4.1", "10.1"]
+
+[[source]]
+id = "Kud16"
+authors = "Stephen S. Kudla"
+title = "Another product for a Borcherds form"
+year = 2016
+arxiv = "1402.0443v2"
+locator_scheme = "theorem"
+locator = "Corollary 2.3"
+url = "https://arxiv.org/abs/1402.0443v2"
+fetched_from = "https://arxiv.org/pdf/1402.0443v2"
+fetched_at = "2026-12-15T05:21:03Z"
+sha256 = "8c490b79b89fd9710b30f4d49589324c842a53ba06f93ee55bfdd67c463222ca"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "arXiv v2; published in Contemp. Math. 664 (2016), 261–294, with different pagination"
+cited_for = ["12.5"]
