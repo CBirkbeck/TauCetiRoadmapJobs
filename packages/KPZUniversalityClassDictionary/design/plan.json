@@ -187,12 +187,12 @@
       {
        "name": "TauCeti.acceptance_pos",
        "role": "positivity",
-       "statement": "Z > 0 under the clearance conditions, from full support of each bridge law (via the gap wiener-full-support and the continuous surjective bridge map) and a nonempty open set of piecewise-linear non-crossing paths; so the avoiding law is a probability measure."
+       "statement": "Z > 0 under the clearance conditions, from full support of each bridge law (via StochasticCalculus §8.4, the gap wiener-full-support, and the continuous surjective bridge map) and a nonempty open set of piecewise-linear non-crossing paths; so the avoiding law is a probability measure."
       },
       {
        "name": "TauCeti.measurable_avoidingBridgeLaw",
        "role": "kernel",
-       "statement": "On admissible data (x⃗, y⃗, f, g), with barriers in C([a, b], EReal), the avoiding law is a measurable kernel."
+       "statement": "On admissible data (x⃗, y⃗, f, g), with barriers in C([a, b], EReal), the avoiding law is a measurable kernel: the bridge map is jointly continuous in data and standard bridges, NC is jointly open in barriers and paths, so data ↦ Q(A ∩ NC) is measurable by Tonelli; divide by Z > 0."
       },
       {
        "name": "TauCeti.avoidingBridgeLaw_ae",
@@ -314,7 +314,7 @@
       {
        "name": "TauCeti.IsDirectedMetric.add",
        "role": "closure",
-       "statement": "Closed under sums, multiplication by c ≥ 0, and suprema (positive sign) or infima (negative sign)."
+       "statement": "Closed under sums, multiplication by c ≥ 0, and suprema of nonempty families (positive sign) or infima of nonempty families (negative sign); the empty family gives the constants −∞ and +∞, which are not 0 on the diagonal."
       },
       {
        "name": "TauCeti.isDirectedMetric_dirichletMetric",
@@ -349,7 +349,7 @@
      "id": "3.2",
      "kind": "definition",
      "name": "TauCeti.lastPassage",
-     "statement": "For continuous f = (f_i)_(i ∈ I) on an interval J, k ≥ ℓ in I and x ≤ y in J, f[(x, k) → (y, ℓ)] = sup Σ_(i=ℓ)^k [f_i(t_(i−1)) − f_i(t_i)] over x = t_k ≤ t_(k−1) ≤ ⋯ ≤ t_(ℓ−1) = y; equivalently the supremum over nonincreasing càdlàg π : [x, y] → ⟦ℓ, k⟧ with π(x) = k, π(y) = ℓ. Brownian last passage percolation: f_i, i ≥ 1, independent two-sided standard Brownian motions.",
+     "statement": "For continuous f = (f_i)_(i ∈ I) on an interval J, k ≥ ℓ in I and x ≤ y in J, f[(x, k) → (y, ℓ)] = sup Σ_(i=ℓ)^k [f_i(t_(i−1)) − f_i(t_i)] over x = t_k ≤ t_(k−1) ≤ ⋯ ≤ t_(ℓ−1) = y; equivalently the supremum over all nonincreasing càdlàg π : [x, y] → ⟦ℓ, k⟧, with no endpoint values prescribed, of the increments of f_π along π, with jump times t_(i−1) = inf{r ∈ [x, y] : π(r) < i}, and t_(i−1) = y when that set is empty (Dau2023 (13)). Brownian last passage percolation: f_i, i ≥ 1, independent two-sided standard Brownian motions, read as f_i(t) = B_i(t) for t ≥ 0 and B′_i(−t) for t < 0 with all B_i, B′_i independent ProbabilityTheory.IsBrownianReal motions on ℝ≥0, on the almost sure event where all are continuous and vanish at 0.",
      "hypotheses": [
       "I ⊆ ℤ nonempty order-connected, J ⊆ ℝ an interval",
       "f_i continuous",
@@ -396,6 +396,11 @@
        "name": "linear_lines",
        "kind": "computation",
        "statement": "f_i(t) = c_i t: the value is (y − x) max c_i; for two lines with slopes (2, 1) or (1, 2) on [0, 1] it is 2, switching at time 1 or 0."
+      },
+      {
+       "name": "endpoint_convention",
+       "kind": "negative",
+       "statement": "Three lines on [0, 1], f₃ = f₂ = 0, f₁(t) = 2t: f[(0, 3) → (1, 1)] = 2, attained by π ≡ 1 with t₃ = t₂ = t₁ = 0, and f[(0, 3) → (0, 2)] = 0, as the recursion needs at y = x; a path form prescribing π(x) = k and π(y) = ℓ gives −∞ at (0, 3) → (0, 2) and leaves 2 unattained."
       },
       {
        "name": "constants_irrelevant",
@@ -716,7 +721,7 @@
       {
        "name": "martingale_measure_square",
        "kind": "computation",
-       "statement": "D = [0, 1], T = 1, g = M_r([0, 1]): I = ½(M₁² − 1), mean 0, variance ½ = ∫₀¹ r dr; the pathwise ½M₁² has mean ½."
+       "statement": "D = [0, 1], T = 1, g = M_r([0, 1]) in its continuous modification (5.1), made predictable as the almost sure dyadic limit of left-endpoint step integrands: I = ½(M₁² − 1), mean 0, variance ½ = ∫₀¹ r dr; the pathwise ½M₁² has mean ½."
       }
      ]
     },
@@ -731,7 +736,7 @@
      ],
      "locator": {
       "source": "QRV2022",
-      "where": "Definitions 8, 10 and 11; Proposition 12(1); Lemma 25"
+      "where": "Definitions 8 and 10 (the function form is the last sentence of Definition 10); Proposition 12(1); Lemma 25"
      },
      "prerequisites": [
       "target:5.1",
@@ -933,9 +938,9 @@
      "id": "7.2",
      "kind": "definition",
      "name": "TauCeti.IsWickMildSolution",
-     "statement": "Planar: ν > 0, β ∈ ℝ, T > 0, ς a finite Borel measure on ℝ², W white noise on ℝ² (time-independent) with a fixed bounded orthonormal basis, q_t(z) = (2πt√ν)^(−1) exp(−z₁²/(2νt) − z₂²/(2t)). A σ(W)-measurable u ∈ L¹(ℝ² × (0, T] × Ω) is a solution if for a.e. (x, t) the random function y ↦ ∫₀^t q_(t−s)(x − y)u(y, s) ds is L¹-Skorokhod integrable (5.3) with integral S(x, t) and u(x, t) = ∫ q_t(x − y) dς(y) + βS(x, t) a.s. One-dimensional space-time version: W space-time white noise on (0, ∞) × ℝ, kernel g_(t−s)(x − y), integrand (y, s) ↦ 1(s < t) g_(t−s)(x − y)u(y, s).",
+     "statement": "Planar: α > 0, β ∈ ℝ, T > 0, ς a finite Borel measure on ℝ², W white noise on ℝ² (time-independent) with a fixed bounded orthonormal basis, q_t(z) = (2πt√α)^(−1) exp(−z₁²/(2αt) − z₂²/(2t)). A σ(W)-measurable u ∈ L¹(ℝ² × (0, T] × Ω) is a solution if for a.e. (x, t) the random function y ↦ ∫₀^t q_(t−s)(x − y)u(y, s) ds is L¹-Skorokhod integrable (5.3) with integral S(x, t) and u(x, t) = ∫ q_t(x − y) dς(y) + βS(x, t) a.s. One-dimensional space-time version: W space-time white noise on (0, ∞) × ℝ, kernel g_(t−s)(x − y), integrand (y, s) ↦ 1(s < t) g_(t−s)(x − y)u(y, s).",
      "hypotheses": [
-      "ν > 0, β ∈ ℝ, T > 0",
+      "α > 0, β ∈ ℝ, T > 0",
       "ς finite Borel measure",
       "fixed orthonormal basis of bounded functions"
      ],
@@ -969,7 +974,7 @@
       {
        "name": "planar_delta",
        "kind": "computation",
-       "statement": "ν = 1, ς = δ₀, β = 0: u(x, t) = (2πt)^(−1) exp(−|x|²/(2t)), QRV (2)."
+       "statement": "α = 1, ς = δ₀, β = 0: u(x, t) = (2πt)^(−1) exp(−|x|²/(2t)), QRV (2)."
       },
       {
        "name": "mean_matches_ito",
@@ -1155,14 +1160,14 @@
      "id": "9.1",
      "kind": "definition",
      "name": "TauCeti.IsContinuumDirectedPolymer",
-     "statement": "For a four-parameter field Z on ℝ with κ = 1 and coupling β, a.s. continuous and positive, the point-to-point polymer from (x, s) to (y, t) is a measurable kernel P_W from the noise to probability measures on C([s, t], ℝ) with π(s) = x, π(t) = y a.s., whose marginal at s < t₁ < ⋯ < t_k < t has density ∏_(i=1)^(k+1) Z(x_(i−1), t_(i−1); x_i, t_i)/Z(x, s; y, t). Point-to-line on [0, 1]: densities ∏_(i=1)^k Z(x_(i−1), t_(i−1); x_i, t_i) Z(x_k, t_k; 1, ∗)/Z(x, 0; 1, ∗), Z(x, s; t, ∗) = ∫ Z(x, s; y, t) dy.",
+     "statement": "For a four-parameter field Z on ℝ with κ = 1 and coupling β, a.s. continuous and positive, the point-to-point polymer from (x, s) to (y, t) is a measurable kernel P_W from the noise to probability measures on C([s, t], ℝ) with π(s) = x, π(t) = y a.s., whose marginal at s < s₁ < ⋯ < s_k < t has density ∏_(i=1)^(k+1) Z(x_(i−1), s_(i−1); x_i, s_i)/Z(x, s; y, t), (x₀, s₀) = (x, s), (x_(k+1), s_(k+1)) = (y, t). Point-to-line on [0, 1] from (x, 0): densities ∏_(i=1)^k Z(x_(i−1), s_(i−1); x_i, s_i) Z(x_k, s_k; 1, ∗)/Z(x, 0; 1, ∗), Z(x, s; t, ∗) = ∫ Z(x, s; y, t) dy.",
      "hypotheses": [
       "Z a four-parameter field, continuous and positive a.s.",
       "s < t"
      ],
      "locator": {
       "source": "AKQ2014",
-      "where": "Definition 4.1, §5.1 (point-to-point), §5.2, Lemma 4.2"
+      "where": "Definition 4.1 (stated there from the origin), §5.1 (point-to-point, stated there from (0, 0) to (1, x)), §5.2, Lemma 4.2 (point-to-line; the Mean check is its point-to-point analogue)"
      },
      "prerequisites": [
       "target:7.1",
@@ -1195,7 +1200,7 @@
       {
        "name": "mean_polymer",
        "kind": "computation",
-       "statement": "If E Z = g, then E[Z(x, s; y, t)P_W] = g_(t−s)(y − x) × Brownian bridge law, by independence over disjoint slabs (AKQ Lemma 4.2)."
+       "statement": "If E Z = g, then E[Z(x, s; y, t)P_W] = g_(t−s)(y − x) × Brownian bridge law, by independence over disjoint slabs (the point-to-point analogue of AKQ Lemma 4.2)."
       }
      ]
     }
@@ -1215,7 +1220,7 @@
     "§6.2",
     "Layer 8"
    ],
-   "what": "Continuous modifications, Wiener space, filtered Brownian motion, bridge law and covariance, predictable measure and Brownian integral, reflection, Cameron–Martin; full support of Wiener measure as a planned addition to Layer 8."
+   "what": "Continuous modifications, Wiener space, filtered Brownian motion, bridge law and covariance, predictable measure and Brownian integral, reflection, Cameron–Martin; full support of Wiener measure, §8.4, a section this roadmap adds at the end of Layer 8."
   },
   {
    "roadmap": "WienerChaosAndMalliavinCalculus",
@@ -1270,7 +1275,7 @@
     "2.1",
     "2.2"
    ],
-   "detail": "The topological support of Wiener measure on C(ℝ≥0, ℝ), compact-open topology (TauCeti.wienerMeasure), is the closed set of paths starting at 0: every open set meeting it has positive measure. Route: the Cameron–Martin density of StochasticCalculus Layer 8 carries the positive probability that a Brownian path stays within ε of 0 up to time T (StochasticCalculus §6.2) to every ε-tube around a Cameron–Martin path, and Cameron–Martin paths are dense in the paths from 0. Through the continuous surjective bridge map it gives full support of TauCeti.standardBrownianBridgeMeasure among bridges from 0 to 0, which makes the acceptance probability of 2.1 positive. Not on main or pinned: Tau Ceti has only scalar Gaussian small-ball bounds.",
+   "detail": "The topological support of Wiener measure on C(ℝ≥0, ℝ), compact-open topology (TauCeti.wienerMeasure), is the closed set of paths starting at 0: every open set meeting it has positive measure. Cited as StochasticCalculus §8.4, the next free id at the end of Layer 8. Route: for ε, T, δ > 0, the restart of StochasticCalculus §6.1 at the times jδ makes each increment path on [jδ, (j+1)δ] a Brownian motion independent of the past; reflection (§6.2) keeps it within ε/4 of its start with probability ≥ 1 − 4P(B_δ ≥ ε/4) > 0 for small δ, and by symmetry half of that with an end increment of a prescribed sign; choosing the sign against the current position keeps |B| < ε/2 at the grid and < ε between, so P(sup_[0,T] |B| < ε) ≥ (½(1 − 4P(B_δ ≥ ε/4)))^⌈T/δ⌉ > 0. The Cameron–Martin density of StochasticCalculus Layer 8 carries this to every ε-tube around a Cameron–Martin path, and Cameron–Martin paths are dense in the paths from 0. Through the continuous surjective bridge map it gives full support of TauCeti.standardBrownianBridgeMeasure among bridges from 0 to 0, which makes the acceptance probability of 2.1 positive. Not on main or pinned: Tau Ceti has only scalar Gaussian small-ball bounds.",
    "needs": "Full support of Wiener measure on continuous paths from 0, for the compact-open topology.",
    "supplier": "StochasticCalculus",
    "section": "Layer 8: Cameron–Martin and Wiener translations"

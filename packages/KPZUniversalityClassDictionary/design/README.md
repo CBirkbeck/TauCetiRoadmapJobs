@@ -226,22 +226,24 @@ always exists is AH23 Lemma 21.1 (p. 223), whose proof needs the monotone coupli
 Lemma 4.8; it stays outside, and the weakly ordered law is defined on the hypothesis that the limit
 exists.
 
-*Needs:* 1.1; StochasticCalculus §1.4, §6.2 and Layer 8, with the planned addition to Layer 8 of
-full support of Wiener measure; Tau Ceti
-`TauCeti.standardBrownianBridgeMeasure`, `TauCeti.wienerMeasure`; Mathlib `ProbabilityTheory.cond`.
+*Needs:* 1.1; StochasticCalculus §1.4, §6.2, Layer 8 and §8.4 (full support of Wiener measure);
+Tau Ceti `TauCeti.standardBrownianBridgeMeasure`, `TauCeti.wienerMeasure`; Mathlib
+`ProbabilityTheory.cond`.
 
 - NC is open in the uniform topology, since the continuous functions f − B₁, Bᵢ − Bᵢ₊₁ and B_k − g
   attain positive minima on [a, b] (as extended reals); so NC is Borel.
 - **Positivity of acceptance.** Z > 0 under the clearance conditions. The law of each bridge has
   full support in the closed set of continuous paths with the given endpoints, because Wiener
-  measure has full support on paths starting at 0 (planned for StochasticCalculus Layer 8, see
-  Exact supplier contracts), and the bridge map
+  measure has full support on paths starting at 0 (StochasticCalculus §8.4), and the bridge map
   t ↦ ω(t) − tω(1) is continuous and onto the paths vanishing at both ends. NC contains a nonempty
   open subset of that set of k-tuples: piecewise-linear paths strictly between the barriers, which
   exist because f > g and the data clear the barriers at both ends. So the avoiding law is a
   probability measure.
 - **Measurability in the data.** On the set of admissible data (x⃗, y⃗, f, g), with the barriers
-  read in C([a, b], [−∞, +∞]), the avoiding law is a measurable kernel.
+  read in C([a, b], [−∞, +∞]), a separable metrizable space under uniform convergence, the
+  avoiding law is a measurable kernel. Route: the bridge map is jointly continuous in the data and
+  the standard bridges, and NC is jointly open in the barriers and the paths, so for every Borel A
+  the map from data to Q(A ∩ NC) is measurable by Tonelli's theorem; then divide by Z > 0.
 - Almost every path under the avoiding law has the prescribed endpoints and lies strictly between
   the barriers.
 
@@ -309,8 +311,8 @@ Definition 2.2 is the same with rate σ.
 ### Dependencies
 
 - Layer 1.
-- StochasticCalculus §1.4 (bridge law and covariance), §6.2 (reflection) and Layer 8
-  (Cameron–Martin), with the planned addition to Layer 8 of full support of Wiener measure.
+- StochasticCalculus §1.4 (bridge law and covariance), §6.2 (reflection), Layer 8
+  (Cameron–Martin) and §8.4 (full support of Wiener measure).
 - Tau Ceti: `TauCeti.standardBrownianBridgeMeasure`, `TauCeti.wienerMeasure`.
 - Mathlib: `ProbabilityTheory.cond`, conditional expectation.
 
@@ -339,8 +341,9 @@ d(x, s; y, t) = −(y − x)²/(t − s) on ℝ⁴↑ (DDV (1.1)); it lies in E.
   right of the reverse triangle inequality leaves ℝ⁴↑ without being diagonal, it contributes −∞;
   a diagonal pair contributes 0 and the inequality is an equality.
 - Directed metrics of positive sign on X are closed under sums, under multiplication by c ≥ 0,
-  and under pointwise suprema of families; those of negative sign under sums, multiplication by
-  c ≥ 0 and infima.
+  and under pointwise suprema of nonempty families; those of negative sign under sums,
+  multiplication by c ≥ 0 and infima of nonempty families. The empty family is excluded: its
+  supremum is the constant −∞ and its infimum the constant +∞, neither 0 on the diagonal.
 - The topology of E is finer than uniform convergence on compact subsets of ℝ⁴↑.
 
 **Checks.**
@@ -365,10 +368,14 @@ continuous functions on J. For k ≥ ℓ in I and x ≤ y in J, the last passage
 f[(x, k) → (y, ℓ)] = sup Σ_(i=ℓ)^k [f_i(t_(i−1)) − f_i(t_i)],
 
 the supremum over x = t_k ≤ t_(k−1) ≤ ⋯ ≤ t_(ℓ−1) = y (DOV (1); Dau23 (13)). Line i is used on
-[t_i, t_(i−1)]. Equivalently it is the supremum over nonincreasing càdlàg π : [x, y] → ⟦ℓ, k⟧
-with π(x) = k and π(y) = ℓ of the increments of f_π along π, with jump times
-t_(i−1) = inf{r : π(r) < i} (Dau23 (13)). Brownian last passage percolation is the case where the
-f_i, i ∈ ℤ≥1, are independent two-sided standard Brownian motions on ℝ (DOV §1).
+[t_i, t_(i−1)]. Equivalently it is the supremum over all nonincreasing càdlàg π : [x, y] → ⟦ℓ, k⟧
+of the increments of f_π along π, with jump times t_(i−1) = inf{r ∈ [x, y] : π(r) < i}, and
+t_(i−1) = y when no such r exists (Dau23 (13)); no endpoint values are prescribed. Brownian last
+passage percolation is the case where the f_i, i ∈ ℤ≥1, are independent two-sided standard
+Brownian motions on ℝ (DOV §1). A two-sided motion is read as f_i(t) = B_i(t) for t ≥ 0 and
+f_i(t) = B′_i(−t) for t < 0, with all B_i, B′_i independent and each a Brownian motion on ℝ≥0
+(`ProbabilityTheory.IsBrownianReal`), on the almost sure event where all of them are continuous
+and vanish at 0.
 
 *Needs:* 3.1; Mathlib compactness and Brownian motion (`ProbabilityTheory.IsBrownianReal`).
 
@@ -393,6 +400,11 @@ f_i, i ∈ ℤ≥1, are independent two-sided standard Brownian motions on ℝ (
 - Two lines, f₂ = f₁ = id on [0, 1]: f[(0, 2) → (1, 1)] = 1 for every switching time; with
   f₂(t) = 2t and f₁(t) = t it is 2, attained by switching at time 1, and with f₂(t) = t and
   f₁(t) = 2t it is 2, attained by switching at time 0.
+- *Endpoint convention.* Three lines on [0, 1] with f₃ = f₂ = 0 and f₁(t) = 2t:
+  f[(0, 3) → (1, 1)] = 2, attained by the constant path π ≡ 1, whose jump times are
+  t₃ = t₂ = t₁ = 0, and f[(0, 3) → (0, 2)] = 0, as the Recursion needs at y = x. A path form that
+  prescribed π(x) = k and π(y) = ℓ would admit no path from (0, 3) to (0, 2), giving −∞ there,
+  and would leave the value 2 unattained.
 - Brownian last passage: for one line, f[(0, 1) → (t, 1)] = B₁(t) − B₁(0) has variance t; for two
   lines it is max over 0 ≤ r ≤ t of B₂(r) + B₁(t) − B₁(r), which is at least max(B₁(t), B₂(t)), so
   its mean is at least E max(B₁(t), B₂(t)) = √(t/π) > 0.
@@ -611,7 +623,9 @@ Mathlib `MeasureTheory.Filtration.predictable`.
 - Elementary integrand: for g = F 1(a < r ≤ b) 1(y ∈ A) with F bounded and 𝓕_a-measurable,
   I = F(M_b(A) − M_a(A)).
 - Deterministic g ∈ L²((0, T] × D): I = W(g(· − t₀, ·)), the white-noise value.
-- D = [0, 1], T = 1, g(r, y) = M_r([0, 1]): the elementary sums Σ M(r_i)(M(r_(i+1)) − M(r_i))
+- D = [0, 1], T = 1, g(r, y) = M_r([0, 1]) taken in its continuous modification (5.1), made
+  predictable as the almost sure limit, along dyadic partitions, of the step integrands equal to
+  M_(r_i)([0, 1]) on (r_i, r_(i+1)]: the elementary sums Σ M(r_i)(M(r_(i+1)) − M(r_i))
   equal ½(M₁² − Σ (ΔM)²), and Σ (ΔM)² → 1 in L², so I = ½(M₁([0, 1])² − 1). It has mean 0 and
   variance ½ = ∫₀¹ r dr, as the isometry requires; the pathwise guess ½M₁² has mean ½.
 
@@ -628,8 +642,8 @@ F(ξ₁, …, ξ_n) with n ≥ 1 and F a bounded C¹ function on ℝⁿ with bou
 - *Measures* (QRV Definition 10). A random signed measure Ĝ on R of almost surely finite total
   variation, with G_n = ∫ e_n dĜ integrable, is Skorokhod integrable, with integral S, when its
   coordinate sequence (G_n) is.
-- *Functions* (QRV Definition 11). A random function g with ∫|g| dμ < ∞ almost surely is read as
-  the random measure gμ.
+- *Functions* (QRV Definition 10, its last sentence). A random function g with ∫|g| dμ < ∞
+  almost surely is read as the random measure gμ.
 
 Only integrability of the integrand is asked, which is what the Wick-ordered heat equation of 7.2
 needs. QRV work on the canonical space of the noise, where σ(W)-measurability of S is automatic.
@@ -799,7 +813,8 @@ s < t, x, y ∈ D, such that for every (x, s) the field (y, t) ↦ Z(x, s; y, t)
 a mild solution from the initial datum δ_x at time s, relative to the natural filtration of W after
 s. A jointly continuous and positive version, and the Chapman–Kolmogorov identity
 ∫ Z(x, s; z, r)Z(z, r; y, t) dz = Z(x, s; y, t), are AKQ Theorem 3.1 and stay outside, together
-with existence and uniqueness of mild solutions (CS18 Proposition 2.7; Walsh).
+with existence and uniqueness of mild solutions (Walsh; CS18 Proposition 2.7 for A, B ≥ 0, that
+is μ ≥ 0 ≥ ν; for all real Robin data, the results quoted in BCY §4.1 after (101)).
 
 *Needs:* 5.1, 5.2, 6.1; Tau Ceti `TauCeti.gaussWeierstrass`.
 
@@ -821,15 +836,15 @@ with existence and uniqueness of mild solutions (CS18 Proposition 2.7; Walsh).
 
 ### 7.2 Wick-ordered mild solutions
 
-**Planar equation** (QRV Definition 1 with (2)–(4); (18) for the constants). Let ν > 0, β ∈ ℝ,
+**Planar equation** (QRV Definition 1 with (2)–(4); (18) for the constants). Let α > 0, β ∈ ℝ,
 T > 0, ς a finite Borel measure on ℝ², W a white noise on ℝ² for Lebesgue measure, not depending
 on time, with a fixed orthonormal basis of bounded functions as in 5.3, and
-q_t(z) = (2πt√ν)^(−1) exp(−z₁²/(2νt) − z₂²/(2t)), the kernel of ∂_t = ½(ν∂²₁ + ∂²₂). A
+q_t(z) = (2πt√α)^(−1) exp(−z₁²/(2αt) − z₂²/(2t)), the kernel of ∂_t = ½(α∂²₁ + ∂²₂). A
 σ(W)-measurable u ∈ L¹(ℝ² × (0, T] × Ω) is a solution of the planar Wick-ordered heat equation
-∂_t u = ½(ν∂²₁ + ∂²₂)u + βuξ with initial measure ς if, for almost every (x, t) ∈ ℝ² × (0, T],
+∂_t u = ½(α∂²₁ + ∂²₂)u + βuξ with initial measure ς if, for almost every (x, t) ∈ ℝ² × (0, T],
 the random function K_(x,t)u(y) = ∫₀^t q_(t−s)(x − y) u(y, s) ds is Skorokhod integrable (5.3) and
 u(x, t) = ∫ q_t(x − y) dς(y) + β S(x, t) almost surely, S(x, t) being its integral. QRV's
-Definition 1 is the case ν = β = 1.
+Definition 1 is the case α = β = 1.
 
 **One-dimensional space-time equation** (QRV Definition 34). The same with W a space-time white
 noise on (0, ∞) × ℝ, a finite Borel measure ς on ℝ, the kernel g_(t−s)(x − y), and
@@ -845,7 +860,7 @@ its one-step case.
 **Checks.**
 
 - β = 0: u(x, t) = ∫ q_t(x − y) dς(y), the heat flow of ς.
-- ν = 1, ς = δ₀, β = 0: u(x, t) = (2πt)^(−1) exp(−|x|²/(2t)), QRV (2).
+- α = 1, ς = δ₀, β = 0: u(x, t) = (2πt)^(−1) exp(−|x|²/(2t)), QRV (2).
 - *First order in β.* With u⁽⁰⁾(x, t) = ∫ q_t(x − y) dς(y), the order-β term of a solution is the
   integral of the deterministic function k = K_(x,t)u⁽⁰⁾, which is W(k) by the deterministic Check
   of 5.3 when k ∈ L¹ ∩ L² (for instance ς = δ₀): centred Gaussian of variance ‖k‖². At order β²
@@ -883,7 +898,8 @@ real-valued; that a positive solution exists is Mueller's theorem and stays outs
   the open KPZ equation with parameters u, v if, for every Hopf–Cole solution h of it on every
   horizon with initial profile h₀ of law ρ measurable at time t₀, the law of x ↦ h(t, x) − h(t, 0)
   is ρ for every t (BCY §1.4). The definition quantifies over solutions; that a solution exists and
-  is unique is CS18 Proposition 2.7, outside.
+  is unique is CS18 Proposition 2.7 for A, B ≥ 0, that is u, v ≥ ½, and for all real u, v is
+  quoted in BCY §4.1 after (101); it stays outside.
 
 *Needs:* 7.1; Mathlib `Real.log` and derivatives.
 
@@ -946,8 +962,8 @@ with law the product of two copies of `TauCeti.wienerMeasure` restricted to [0, 
 P^(u,v)_KPZ is the probability measure with density 𝒲/E[𝒲] with respect to that product law, and
 the Hariya–Yor law with parameters (u, v) on [0, L] is the law of B₁ under P^(u,v)_KPZ (BCY
 Definition 1.7, (8)–(10)). That it is stationary for the open KPZ equation with parameters u, v
-(8.1) is BCY Theorem 1.8, proved there for part of the parameter range modulo their Conjecture
-4.2, with u + v ≥ 0 due to earlier work; it stays outside.
+(8.1) is BCY Theorem 1.8, proved there for all real u, v modulo their Conjecture 4.2, and
+unconditional for u + v ≥ 0 and L = 1 by the earlier work BCY cite; it stays outside.
 
 *Needs:* 8.1 (the stationarity notion it serves); StochasticCalculus §1.2 and Layer 8; Tau Ceti
 `TauCeti.wienerMeasure`, `TauCeti.Probability.IsFilteredPreBrownianReal.isBrownianReal_sub_mul_min_tilted_mul_eval`;
@@ -998,13 +1014,15 @@ a space-time white noise W, almost surely continuous on {(x, s; y, t) : s < t} a
 (x, s) and (y, t) with s < t, the point-to-point continuum directed random polymer from (x, s) to
 (y, t) is a random probability measure P_W on C([s, t], ℝ), a measurable kernel from the noise,
 such that almost surely π(s) = x and π(t) = y for P_W-almost every path π, and for all
-s < t₁ < ⋯ < t_k < t the law of (π(t₁), …, π(t_k)) under P_W has density
+s < s₁ < ⋯ < s_k < t the law of (π(s₁), …, π(s_k)) under P_W has density
 
-∏_(i=1)^(k+1) Z(x_(i−1), t_(i−1); x_i, t_i) / Z(x, s; y, t),
+∏_(i=1)^(k+1) Z(x_(i−1), s_(i−1); x_i, s_i) / Z(x, s; y, t),
 
-with (x₀, t₀) = (x, s) and (x_(k+1), t_(k+1)) = (y, t) (AKQ §5.1). The point-to-line polymer on
-[0, 1] from (x, 0) (AKQ Definition 4.1; §5.2 for general length) has the densities
-∏_(i=1)^k Z(x_(i−1), t_(i−1); x_i, t_i) · Z(x_k, t_k; 1, ∗)/Z(x, 0; 1, ∗), where
+with (x₀, s₀) = (x, s) and (x_(k+1), s_(k+1)) = (y, t) (AKQ §5.1, stated there from (0, 0) to
+(1, x)). The point-to-line polymer on [0, 1] from (x, 0) (AKQ Definition 4.1, stated there from
+the origin; §5.2 for general length) has, at times 0 < s₁ < ⋯ < s_k < 1 and with
+(x₀, s₀) = (x, 0), the densities
+∏_(i=1)^k Z(x_(i−1), s_(i−1); x_i, s_i) · Z(x_k, s_k; 1, ∗)/Z(x, 0; 1, ∗), where
 Z(x, s; t, ∗) = ∫ Z(x, s; y, t) dy.
 
 The consistency of these densities rests on positivity and the Chapman–Kolmogorov identity of Z
@@ -1025,10 +1043,10 @@ Theorem 3).
   to (y, t), and P_W is the image of `TauCeti.standardBrownianBridgeMeasure` under the map of 2.1
   with θ = 1, for every noise.
 - Point-to-line at β = 0: Z(x, 0; 1, ∗) = 1, and the polymer is Brownian motion from x on [0, 1].
-- *Mean* (AKQ Lemma 4.2). If E Z(x, s; y, t) = g_(t−s)(y − x) for all arguments (the mean of 7.1),
-  then E[Z(x, s; y, t) P_W] is g_(t−s)(y − x) times the Brownian bridge law: the factors over
-  disjoint time intervals are measurable for the noise on disjoint slabs, hence independent
-  (5.1), and each has the heat-kernel mean.
+- *Mean* (the point-to-point analogue of AKQ Lemma 4.2). If E Z(x, s; y, t) = g_(t−s)(y − x)
+  for all arguments (the mean of 7.1), then E[Z(x, s; y, t) P_W] is g_(t−s)(y − x) times the
+  Brownian bridge law: the factors over disjoint time intervals are measurable for the noise on
+  disjoint slabs, hence independent (5.1), and each has the heat-kernel mean.
 
 ### Examples
 
@@ -1152,12 +1170,18 @@ path measures.
   (5.2).
 - §6.2 (reflection): the acceptance probability in a Check of 2.1.
 - Layer 8 (Cameron–Martin and Wiener translations): the drift form of the Hariya–Yor law (8.3).
-- **Planned addition, Layer 8: full support of Wiener measure.** The topological support of Wiener
-  measure on C(ℝ≥0, ℝ), with the compact-open topology, is the set of paths starting at 0: every
-  open set containing such a path has positive measure. Route: the Cameron–Martin density of
-  Layer 8 carries the positive probability that a Brownian path stays within ε of 0 up to time T
-  (§6.2) to every ε-tube around a Cameron–Martin path, and Cameron–Martin paths are dense among
-  continuous paths from 0. Used by 2.1, and through 2.1 by 2.2.
+- §8.4 (*full support of Wiener measure*), a section this roadmap adds at the end of Layer 8. The
+  topological support of Wiener measure on C(ℝ≥0, ℝ), with the compact-open topology, is the set
+  of paths starting at 0: every open set containing such a path has positive measure. Route: for
+  ε, T > 0 and δ > 0, the restart of §6.1 at the times jδ makes the increment path on
+  [jδ, (j + 1)δ] a Brownian motion independent of the past; by reflection (§6.2) it stays within
+  ε/4 of its start with probability at least 1 − 4P(B_δ ≥ ε/4), positive for small δ, and by
+  symmetry it does so with an end increment of either prescribed sign with half that probability.
+  Choosing the sign against the current position keeps |B| < ε/2 at the times jδ and |B| < ε
+  between them, so P(sup of |B| over [0, T] < ε) ≥ (½(1 − 4P(B_δ ≥ ε/4)))^⌈T/δ⌉ > 0. The
+  Cameron–Martin density of Layer 8 carries this to every ε-tube around a Cameron–Martin path,
+  and Cameron–Martin paths are dense among continuous paths from 0. Used by 2.1, and through 2.1
+  by 2.2.
 
 ### From TauCetiRoadmap.WienerChaosAndMalliavinCalculus
 
