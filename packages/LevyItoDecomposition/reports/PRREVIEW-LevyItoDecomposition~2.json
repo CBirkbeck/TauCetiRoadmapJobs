@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LevyItoDecomposition~2",
+  "head": "e88245d1d43100d9d7cd99c812b07861c1941ac7",
+  "pr": 6323,
+  "folder": "LevyItoDecomposition",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full re-review. The previous review's two small corrections and two format notes are all repaired. Seeded sample 1.1-5.3 (12 targets) recomputed on explicit instances; 11 source locators read (Schilling arXiv:1603.00251v2, Bretagnolle-Ouwehand arXiv:1506.06624v1); 13 supplier citations resolved on main; 12 pinned declarations opened; Suggested.lean elaborates with 12 sorry warnings and no error; one-tactic probe closes none; dependency check 0 problems; the worker's automatic checks all passed; nothing set aside. One small correction: three Checks omit 'almost surely'.",
+  "text": "73b336f7403359a3",
+  "supplier_gaps": "add"
+ }
+}
