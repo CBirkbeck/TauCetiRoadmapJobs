@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicSpectralTheoryPartII~24",
+  "head": "05a36275320d02c4edc2277eaad4f0cc5fe361e6",
+  "pr": 4856,
+  "folder": "AutomorphicSpectralTheoryPartII",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 125 changed lines since bdfdddf: the previous small correction is repaired (the *In Tau Ceti:* lines of sections 0.1-0.3 and the docstring of Suggested.lean, 20 library declarations opened at the pin f98bd9c and compared with the README statements on computed instances); the two format notes are carried; D01 stands. Title and description read in full against the head: one small correction (the sentence on Suggested.lean omits the seven definitions removed and section 0.1). Seeded sample: no target lies in a changed passage; bplzz Definition 2.1 to Corollary 2.6 checked for the reworded sentences. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no error and no warning.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: each of the seven contracts inherited from `main` needs its own new section at the end of the named layer of its supplier.",
+    "where": "new sections in AutomorphicFormsOnReductiveGroups, SmoothRepresentationsOfLocalGroups, ReductiveGroups, LieGroups, PDE, VonNeumannAlgebras",
+    "raised": "PRREVIEW-AutomorphicSpectralTheoryPartII~13"
+   }
+  ],
+  "text": "18e46d1cb2387afe",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "05a36275320d02c4edc2277eaad4f0cc5fe361e6",
+   "head": "05a36275320d02c4edc2277eaad4f0cc5fe361e6",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "b36326def95c4e94",
+   "to": "18e46d1cb2387afe"
+  }
+ }
+}
