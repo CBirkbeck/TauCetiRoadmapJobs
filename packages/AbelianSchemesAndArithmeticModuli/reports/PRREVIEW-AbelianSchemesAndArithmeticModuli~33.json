@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~33",
+  "head": "559db080a614aad44b0a03cf766637a4d06ef1d0",
+  "pr": 6292,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 6 changed lines since 87e22a8: the previous report had no finding; its C01 (locally Noetherian base in A7.2, A7.8 and the build guide) and C02 (description names GroupSchemesOverABase as a new supplier) are repaired; Lan Proposition 3.1.5.1 re-read (arbitrary base scheme); A2.2, A7.1, A7.3 and the supplier sections of A7.2 checked to carry no Noetherian hypothesis; consumers of A7.2 and A7.8 in ShimuraCompactifications and PELModuliPartII opened; title and description read against the head; the one outside-folder change is in ArakelovGeometryAndAbelianHeights, a folder the pull request owns; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 21 sorry warnings only; three format notes carried in untouched text.",
+  "text": "7e4b08a52f7a9d5f",
+  "supplier_gaps": "add"
+ }
+}
