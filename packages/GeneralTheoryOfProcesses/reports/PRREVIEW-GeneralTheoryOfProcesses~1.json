@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeneralTheoryOfProcesses~1",
+  "head": "579fa0f842f02f6744b43589700da7641564a24d",
+  "pr": 6410,
+  "folder": "GeneralTheoryOfProcesses",
+  "date": "2026-12-15",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review. Seeded sample of 15 sections read and their Checks recomputed (on N, on [0,1], Poisson and dyadic examples); headline statements of Suggested.lean compared with the README. Source locators: Beiglboeck-Schachermayer-Veliyev read (Theorem 1.1, Lemma 2.1); Metivier, He-Wang-Yan, Jacod-Shiryaev, Komlos, Rao not readable. Suggested.lean elaborates (153 sorry warnings only); one-tactic probe on 143 theorems closes none; a real body for the Stieltjes measure elaborated at the pin. Dependency check: 0 problems. Cross-roadmap citations resolved on main and at the head. Automatic checks: the sorry-in-definition check is real (R01); TeX, undeclared names and process words are format notes; two set aside as false positives.",
+  "text": "4bb6275e54db8e6a",
+  "supplier_gaps": "add"
+ }
+}
