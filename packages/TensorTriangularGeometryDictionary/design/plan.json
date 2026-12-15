@@ -369,7 +369,7 @@
           ],
           "locator": {
             "source": "BarthelHeardSanders2023Strat",
-            "where": "Notation 1.4; BarthelCastellanaHeardSanders2023 Def 2.2, Notation 2.3, Def 2.9; BensonIyengarKrause2011 Section 7"
+            "where": "Notation 1.4; BarthelCastellanaHeardSanders2023 Def 2.2, Notation 2.3, Def 2.9, Remark 2.10; BensonIyengarKrause2011 Section 7"
           },
           "prerequisites": [
             "target:1.1",
@@ -751,7 +751,7 @@
           "id": "4.1",
           "kind": "construction",
           "name": "TauCeti.TTG.centralLocalization",
-          "statement": "For an essentially small tt-category K: the Verdier quotient K/J at a thick ⊗-ideal J (localization at trW(J)) with its induced tt-structure; the idempotent completion K^♮; and for a central 2-ring R and a homogeneous multiplicative system S, J_S = ⟨cone s : s ∈ S⟩ and S⁻¹K = K/J_S. K/J has a unique tt-structure making q a tt-functor, universal for tt-functors killing J, with ker q = J and Spc(q) a homeomorphism onto {P ⊇ J}; K → K^♮ is a fully faithful tt-functor inducing a homeomorphism of spectra; J_S = {x : s ⊗ id_x = 0 for some s ∈ S}; S⁻¹K is the localization at the twists by S with central 2-ring S⁻¹R; and Spc(S⁻¹K) ≅ {P : S ∩ ρ_R(P) = ∅}.",
+          "statement": "For an essentially small tt-category K: the Verdier quotient K/J at a thick ⊗-ideal J (localization at trW(J)) with its induced tt-structure; the idempotent completion K^♮, monoidal, and rigid when K is rigid; and for a central 2-ring R and a homogeneous multiplicative system S, J_S = ⟨cone s : s ∈ S⟩ and S⁻¹K = K/J_S; for an M-family φ and a set S of homogeneous elements of R•_φ, J_S and S⁻¹K are those of the homogeneous multiplicative system S generates in the smallest central 2-ring containing the values of φ, whose ideal is again ⟨cone s : s ∈ S⟩. K/J has a unique tt-structure making q a tt-functor, universal for tt-functors killing J, with ker q = J and Spc(q) a homeomorphism onto {P ⊇ J}; K → K^♮ is a fully faithful tt-functor inducing a homeomorphism of spectra; J_S = {x : s ⊗ id_x = 0 for some s ∈ S}; S⁻¹K is the localization at the twists by S with central 2-ring S⁻¹R; and Spc(S⁻¹K) ≅ {P : S ∩ ρ_R(P) = ∅}.",
           "hypotheses": [
             "K an essentially small tt-category",
             "J a thick ⊗-ideal",
@@ -759,7 +759,7 @@
           ],
           "locator": {
             "source": "DellAmbrogioStevenson2014",
-            "where": "Prop 3.7, Thm 3.6, p. 26; Balmer2005 Remark 3.10, Prop 3.11, Remark 3.12, Cor 3.14; Balmer2010 Construction 3.5, Thm 3.6, Prop 3.7, Thm 5.4, Cor 5.6; BalmerGallauer2025 Construction 14.12"
+            "where": "Example 2.29; Prop 3.7, Thm 3.6, p. 26; Balmer2005 Remark 3.10, Prop 3.11, Remark 3.12, Cor 3.14; Balmer2010 Construction 3.5, Thm 3.6, Prop 3.7, Thm 5.4, Cor 5.6; BalmerGallauer2025 Construction 14.12"
           },
           "prerequisites": [
             "target:1.3",
@@ -792,7 +792,7 @@
             {
               "name": "karoubi_tt",
               "role": "structure",
-              "statement": "K^♮ is a tt-category, K → K^♮ is a fully faithful tt-functor and a homeomorphism on spectra."
+              "statement": "K^♮ is a tt-category, rigid when K is rigid, and K → K^♮ is a fully faithful tt-functor and a homeomorphism on spectra."
             },
             {
               "name": "JS_eq",
@@ -835,6 +835,11 @@
               "name": "product_quotient",
               "kind": "computation",
               "statement": "K₁ × K₂ modulo 0 × K₂ is K₁."
+            },
+            {
+              "name": "karoubi_not_rigid",
+              "kind": "non-example",
+              "statement": "In the square-zero category of 1.3, x = (0, k) stays nonzero in K^♮ with x ⊗ x = 0, so K^♮ is not rigid when K is not."
             }
           ]
         },
@@ -1182,7 +1187,7 @@
           "id": "6.2",
           "kind": "definition",
           "name": "TauCeti.TTG.IsSmashingIdeal",
-          "statement": "For rigidly-compactly generated T, a smashing ideal is a Bousfield ⊗-ideal S whose right orthogonal is a ⊗-ideal, equivalently L ≅ L(1) ⊗ −; an idempotent triangle is e → 1 → f → Σe with e ⊗ f = 0. For a triangle on 1, e ⊗ f = 0 exactly when the first map tensored with e, or the second tensored with f, is invertible; S ↦ (e_S → 1 → f_S) is a bijection from smashing ideals to idempotent triangles up to isomorphism, compatible with meets and joins; a Bousfield ⊗-ideal is smashing exactly when S^⊥ is closed under coproducts, exactly when L preserves coproducts; L(1) ⊗ L(1) ≅ L(1) and e ⊗ e ≅ e.",
+          "statement": "For rigidly-compactly generated T, a smashing ideal is a Bousfield ⊗-ideal S whose right orthogonal is a ⊗-ideal, equivalently L ≅ L(1) ⊗ −; an idempotent triangle is e → 1 → f → Σe with e ⊗ f = 0. For a triangle on 1, e ⊗ f = 0 exactly when the first map tensored with e, or the second tensored with f, is invertible; S ↦ (e_S → 1 → f_S) is a bijection from smashing ideals to idempotent triangles up to isomorphism, with S ∩ S′ ↔ e_S ⊗ e_(S′) and the smallest smashing ideal containing S and S′ ↔ f_S ⊗ f_(S′); a Bousfield ⊗-ideal is smashing exactly when S^⊥ is closed under coproducts, exactly when L preserves coproducts; L(1) ⊗ L(1) ≅ L(1) and e ⊗ e ≅ e.",
           "hypotheses": [
             "T rigidly-compactly generated"
           ],
@@ -1207,7 +1212,7 @@
             {
               "name": "smashing_triangle_bijection",
               "role": "comparison",
-              "statement": "Smashing ideals correspond bijectively to idempotent triangles up to isomorphism, with e ∧ e′ = e ⊗ e′ and f ∨ f′ = f ⊗ f′."
+              "statement": "Smashing ideals correspond bijectively to idempotent triangles up to isomorphism; S ∩ S′ is smashing with left idempotent e_S ⊗ e_(S′), and the smallest smashing ideal containing S and S′ is Ker(− ⊗ f_S ⊗ f_(S′)), with right idempotent f_S ⊗ f_(S′)."
             },
             {
               "name": "smashing_iff_coproducts",
@@ -1596,7 +1601,7 @@
           "id": "8.2",
           "kind": "definition",
           "name": "TauCeti.TTG.IsStratifiedBy",
-          "statement": "For R-linear T: the local-global principle Loc⟨x⟩ = Loc⟨Γ_p x : p⟩; T is stratified by R if it satisfies it and every Γ_pT is zero or minimal (with localizing ⊗-ideals in the tensor version for a canonical action); T is Noetherian if End*(c) is a finitely generated R-module for compact c. Noetherianity is equivalent to finite generation of all Hom*(c, d), and to End*(c) Noetherian for a generator c; under stratification, Loc⟨x⟩ = Loc⟨Γ_pT : p ∈ supp_R x⟩; for a canonical action, stratification gives supp_R(x ⊗ y) = supp_R(x) ∩ supp_R(y).",
+          "statement": "For R-linear T: the local-global principle Loc⟨x⟩ = Loc⟨Γ_p x : p⟩; T is stratified by R if it satisfies it and every Γ_pT is zero or minimal (with localizing ⊗-ideals in the tensor version for a canonical action); T is Noetherian if End*(c) is a finitely generated R-module for compact c. Noetherianity is equivalent to finite generation of all Hom*(c, d), and to End*(c) Noetherian for a compact generator c; under stratification, Loc⟨x⟩ = Loc⟨Γ_pT : p ∈ supp_R x⟩; for a canonical action, stratification gives supp_R(x ⊗ y) = supp_R(x) ∩ supp_R(y).",
           "hypotheses": [
             "T R-linear as in 8.1"
           ],
@@ -1614,7 +1619,7 @@
             {
               "name": "noetherian_iff_hom",
               "role": "characterisation",
-              "statement": "T is Noetherian exactly when Hom*(c, d) is finitely generated for all compact c, d; for a generator c, exactly when End*(c) is a Noetherian R-module."
+              "statement": "T is Noetherian exactly when Hom*(c, d) is finitely generated for all compact c, d; for a compact generator c, exactly when End*(c) is a Noetherian R-module."
             },
             {
               "name": "stratified_same_support",
