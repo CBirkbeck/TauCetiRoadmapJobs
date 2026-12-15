@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheaves~22",
+  "head": "39a3c854459f5c512f9a14e8522c4a37ec900cbf",
+  "pr": 6510,
+  "folder": "EtaleDualityAndPerverseSheaves",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 44 changed lines since d31cf75. Checked the new section 1.4 (statement, route, two Checks) on eight computed instances and the route's steps against MotivesAndAlgebraicCycles 2.4 and 2.7 and SchemeAndStackFoundations 5.4 at this head; the Dependencies, Scope and supplier-contract lines; Milne-LEC Theorem 23.4 read at its locator. No sampled target falls in changed or affected text. Automatic checks all passed; Suggested.lean elaborates with 7 sorry warnings and no error; dependency check 0 problems. Two small corrections (a missing locator on 1.4; untouched duplicate graded definitions in Suggested.lean); the previous report's C03 is not carried because the description states the order.",
+  "text": "f251011ae960c8d5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "39a3c854459f5c512f9a14e8522c4a37ec900cbf",
+   "head": "4fb9b346387c67501920bfbac788299d8b6807e1",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "EtaleDualityAndPerverseSheaves"
+   ],
+   "corrections": true,
+   "onto": "417cb27a6a691ad8de5e4401498d49abcb431902"
+  }
+ }
+}
