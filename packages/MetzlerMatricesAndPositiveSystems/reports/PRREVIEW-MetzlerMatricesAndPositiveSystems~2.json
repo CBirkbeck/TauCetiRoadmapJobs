@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetzlerMatricesAndPositiveSystems~2",
+  "head": "5358b9c360fa63bcbaadf6a6074a0668f842321c",
+  "pr": 4784,
+  "folder": "MetzlerMatricesAndPositiveSystems",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review of the repaired head. Sample: all 13 targets 1.1-5.3; Rantzer and Angeli-Sontag locators re-read (9); Bullo's book not readable from a recognised host (not verifiable, flagged to the human reviewers). Every cited Mathlib and Tau Ceti declaration opened at the pins; supplier sections of LinearSystemsAndControl, ContinuousTimeMarkovChains (main) and ReducibleNonnegativeMatrices (open new roadmap) resolved. Suggested.lean elaborates, sorry the only warning; one-tactic probe closes nothing. Exact recomputation of the Checks and 7000 random matrices for 2.1, 2.2, 2.4, 2.5, 5.2, 5.3 with no failure. Dependency check 0 problems; automatic checks all passed. Earlier small corrections: four of six repaired, one partly, one not taken up and not raised again.",
+  "text": "1b878375e28911d8",
+  "supplier_gaps": "add"
+ }
+}
