@@ -50,7 +50,7 @@ venue = "Publ. Math. Inst. Hautes Études Sci. 139 (2024)"
 doi = "10.1007/s10240-024-00147-9"
 arxiv = "1208.1526v2"
 locator_scheme = "theorem"
-locator = "Theorem 1.0.1; §6.1, Lemmas 6.1.2-6.1.3; §6.3, Lemma 6.3.2"
+locator = "Theorem 1.0.1; §6.1, Lemmas 6.1.2-6.1.3, Lemma 6.1.6"
 url = "https://arxiv.org/abs/1208.1526v2"
 fetched_from = "https://arxiv.org/pdf/1208.1526v2"
 fetched_at = "2026-12-15T01:07:50Z"
@@ -89,7 +89,7 @@ year = 2013
 venue = "Contact and symplectic topology, Bolyai Soc. Math. Stud. 26 (2014) 389-484"
 arxiv = "1303.5789v2"
 locator_scheme = "theorem"
-locator = "§1.3, Theorem 1.6; §1.4 items 1-3, (1.15); Example 1.8; §1.5, Example 1.11, (1.19)-(1.20); §3.1, (3.1)-(3.3); Definition 3.5, (3.6)-(3.8); Proposition 3.7; §3.5, Exercise 3.8; Remarks 3.9; §3.7, Exercises 3.10-3.11, (3.12)-(3.13); §3.8, (3.15); Proposition 4.1; Lemma 5.10; §5.4"
+locator = "§1.3, Theorem 1.6; §1.4 items 1-3, (1.15); Example 1.8; §1.5, Example 1.11, (1.19)-(1.20), Lemma 1.14, (1.23)-(1.24); §3.1, (3.1)-(3.3); Definition 3.5, (3.6)-(3.8); Proposition 3.7; §3.5, Exercise 3.8; Remarks 3.9; §3.7, Exercises 3.10-3.11, (3.12)-(3.13); §3.8, (3.15); Proposition 4.1; Lemma 5.10; §5.4"
 url = "https://arxiv.org/abs/1303.5789v2"
 fetched_from = "https://arxiv.org/pdf/1303.5789v2"
 fetched_at = "2026-12-15T01:08:09Z"
@@ -176,7 +176,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3 read; locators (section, definition, theorem and equation numbers) are to this version (published layout)"
-cited_for = ["admissible orbit sets (§1.3)", "twisted complexes with a reference cycle (§5.1)", "ECH over Z with orderings (Scope and ownership)"]
+cited_for = ["admissible orbit sets (§1.3)", "twisted complexes with a reference cycle (§5.1)", "a reference cycle of class Gamma for twisted PFH (§5.3)", "ECH over Z with orderings (Scope and ownership)"]
 
 [[source]]
 id = "HT07"

@@ -27,12 +27,12 @@ The headline statements are these.
   classes of equal ECH index have equal `ω_φ`-area.
 
 The roadmap builds on Tau Ceti's stable Hamiltonian structures, linearized return maps, smooth
-mapping tori, closed orbits of flows, pseudoholomorphic maps, Novikov series, and its intrinsic
-Conley–Zehnder index, which has the ECH sign. It takes relative homology, the Wang sequence and
-Poincaré duality from AlgebraicTopology, Euler classes from CharacteristicClasses, crossing signs
-from GeometricTopology, local intersection multiplicities of holomorphic branches from
-HeegaardFloer, Novikov completion from MorseNovikov, and the Reeb field and symplectization from
-ContactGeometry.
+mapping tori, closed orbits of flows, pseudoholomorphic maps, cylindrical complex structures and
+their energy positivity, Novikov series, and its intrinsic Conley–Zehnder index, which has the ECH
+sign. It takes relative homology, the Wang sequence and Poincaré duality from AlgebraicTopology,
+Euler classes from CharacteristicClasses, crossing signs from GeometricTopology, local
+intersection multiplicities of holomorphic branches from HeegaardFloer, Novikov completion from
+MorseNovikov, and the Reeb field and symplectization from ContactGeometry.
 
 Layer 1 treats stable Hamiltonian structures, Reeb orbits, orbit sets, relative classes and
 cobordisms. Layer 2 treats trivializations, Conley–Zehnder indices and braids. Layer 3 treats the
@@ -129,19 +129,21 @@ filtrations and spectral invariants.
 
   Witness. In `S¹ × S²` oriented by `dt ∧ σ`, `[S²] · [S¹ × pt] = +1`. The frame `(e₁, e₂, ∂_t)` is
   an even permutation of `(∂_t, e₁, e₂)`.
-- **Monotonicity.** A class is monotone when `[ω_φ] = ρ (c₁(ξ) + 2 PD(Γ))` in `H²(Y_φ; ℝ)` for some
-  real `ρ` (HS05, (8), where the factor is called `λ`). HS05 allows `ρ = 0`. LT12, Definition 1.1,
+- **Monotonicity.** A class is monotone when `[ω_φ] = ν (c₁(ξ) + 2 PD(Γ))` in `H²(Y_φ; ℝ)` for some
+  real `ν` (HS05, (8), where the factor is called `λ`). HS05 allows `ν = 0`. LT12, Definition 1.1,
   writes `[w_f] = −λ c_Γ` with a real number `λ`, notes that `λ ≠ 0`, and calls the class positive
   monotone when `λ > 0`; its (6.4) with (6.6) writes the same condition with the letter `κ`. So
-  LT12's factor is `−ρ`.
+  LT12's factor is `−ν`.
 
-  Witness. On `S²` with area `A` and degree `d ≥ 0`, `ρ = A/(2 + 2d) > 0`, so the class is
+  Witness. On `S²` with area `A` and degree `d ≥ 0`, `ν = A/(2 + 2d) > 0`, so the class is
   negative monotone in LT12's terms.
 - **Coefficients and filtrations.** Coefficients are `𝔽₂ = ZMod 2`. HutLN filters by
   `A(α) < L`, and CGHS by `A(α, Z) ≤ L`. Spectral invariants are infima over `L` and do not see
   the difference (8.1).
 - **Mapping cones.** The cone of a chain map `f : A → B` over `𝔽₂` is `A ⊕ B` with
-  `d(a, b) = (d_A a, f a + d_B b)` (CGH3, §6.1).
+  `d(a, b) = (d_A a, f a + d_B b)` (CGH3, §6.1). Mathlib's `HomologicalComplex.homotopyCofiber`
+  has the differential `(−d_A a, f a + d_B b)`, the same over `𝔽₂`, and puts `A` one degree up;
+  6.2 regrades accordingly.
 - **Gradings.** `d(Γ)` denotes the divisibility of `c₁(ξ) + 2 PD(Γ)` in `H²(Y; ℤ)` modulo torsion.
   Relative gradings take values in `ℤ/d(Γ)`, which is `ℤ` when `d(Γ) = 0`.
 
@@ -297,12 +299,13 @@ Prove the following.
 A weighted link is a finite formal sum of disjoint embedded oriented circles with positive integer
 weights. An embedded oriented loop `K` is positively transverse to `ξ` when `λ(K̇) > 0` at every
 point. Then `ξ|K` is a complement of `TK`, and the orientations of `K` and of `ξ` give that of `Y`,
-so `ξ|K` is the oriented normal bundle of `K` (Hut09 §3.3 treats such transversal links in the
-contact case). A weighted link is positively transverse when its components are. Reeb orbits are
-positively transverse, because `λ(R) = 1`, so orbit sets are positively transverse weighted links.
-So is a multiple `d·γ₀` of a loop with `dt(γ̇₀) > 0` on a mapping torus (5.3), which need not be a
-Reeb orbit. For weighted links `α` and `β` with support `|α| ∪ |β|`, define `H₂(Y, α, β)` as the set
-of classes `Z ∈ H₂(Y, |α| ∪ |β|; ℤ)` whose boundary in `H₁(|α| ∪ |β|; ℤ)` is `Σ mᵢ[αᵢ] − Σ nⱼ[βⱼ]`.
+so `ξ|K` is the oriented normal bundle of `K` (Hut09 §3.3 treats such transversal links, for a
+stable Hamiltonian structure). A weighted link is positively transverse when its components are.
+Reeb orbits are positively transverse, because `λ(R) = 1`, so orbit sets are positively transverse
+weighted links. So is a multiple `d·γ₀` of a loop with `dt(γ̇₀) > 0` on a mapping torus (5.3),
+which need not be a Reeb orbit. For weighted links `α` and `β` with support `|α| ∪ |β|`, define
+`H₂(Y, α, β)` as the set of classes `Z ∈ H₂(Y, |α| ∪ |β|; ℤ)` whose boundary in
+`H₁(|α| ∪ |β|; ℤ)` is `Σ mᵢ[αᵢ] − Σ nⱼ[βⱼ]`.
 This is the chain-level set of Hut09, Definition 2.5: 2-chains with boundary `Σ mᵢ αᵢ − Σ nⱼ βⱼ`
 modulo boundaries of 3-chains. It also agrees with HutLN §3.1. Prove the following.
 
@@ -336,8 +339,11 @@ from `Y₊` to `Y₋` is `X = E₋ ∪ X̄ ∪ E₊` with ends `E₊ = [0, ∞) 
 An almost complex structure `J` on `X` is admissible when it satisfies these conditions (Hut09,
 Definition 4.2).
 
-- On `E±`, `J` is invariant under translation in `s`, `J ∂_s = R±`, and `J ξ± = ξ±` compatibly
-  with `ω±`.
+- On `E±`, `J` is invariant under translation in `s`, and at each point `(s, y)` it is a
+  cylindrical complex structure for `(λ±, ω±)` at `y` (Tau Ceti's
+  `Module.Dual.IsCylindricalComplexStructure` on `ℝ × T_y Y±`): `J ∂_s = R±`, and `J ξ± = ξ±`
+  compatibly with `ω±`. Its hypothesis `Module.Dual.IsContact` holds at every point of a stable
+  Hamiltonian structure, because `λ ≠ 0` and `ω` is nondegenerate on `ξ`.
 - On `X̄`, `J` is tamed by `ω` (`TauCeti.SmoothTwoForm.Tames`).
 
 On a symplectization these conditions are those of HutLN §1.3, HT07 Definition 1.1, CGHS §3.1 and
@@ -347,10 +353,16 @@ CGH1 Definition 3.2.1. HS05 §2 asks only for invariance, `J ∂_s = R` and tame
 - HT07's `dλ(v, Jv) ≥ 0` is equivalent to `> 0` for `v ≠ 0`, because `J` has no real eigenvector
   and `dλ|ξ` is nondegenerate.
 - On a rank-two `ξ`, `J² = −1` forces `det J = 1`, hence `ω(Ju, Jv) = ω(u, v)`. So compatibility is
-  equivalent to CGHS's positivity `ω(v, Jv) > 0`.
-- For `v = a∂_s + bR + w` with `w ∈ ξ`, `(ds ∧ λ + ω)(v, Jv) = a² + b² + ω(w, Jw)`. So tameness by
-  `ds ∧ λ + ω` (CGH1 Definition 3.2.1) is equivalent to positivity on `ξ`. In the contact case the
-  same holds for `d(e^s λ) = e^s(ds ∧ λ + dλ)`.
+  equivalent to CGHS's positivity `ω(v, Jv) > 0`, and the invariance condition in the cylindrical
+  predicate follows from the others.
+- For a cylindrical `J` and `v = a∂_s + bR + w` with `w ∈ ξ`, Tau Ceti has
+  `(ds ∧ λ + ω)(v, Jv) = a² + b² + ω(w, Jw)`
+  (`Module.Dual.IsCylindricalComplexStructure.symplectizationForm_apply_eq`) and the compatibility
+  of `J` with `ds ∧ λ + ω` (`Module.Dual.IsCylindricalComplexStructure.compatible`). Prove the
+  converse: if `J ∂_s = R`, `J ξ = ξ` and `J` is tamed by `ds ∧ λ + ω`, then `ω(w, Jw) > 0` for
+  every nonzero `w ∈ ξ`, since `ω(w, Jw)` is the value of `ds ∧ λ + ω` on `(w, Jw)`. So tameness
+  by `ds ∧ λ + ω` (CGH1 Definition 3.2.1) is equivalent to positivity on `ξ`. In the contact case
+  the same holds for `d(e^s λ) = e^s(ds ∧ λ + dλ)`.
 
 On a mapping torus `Y_φ`, an almost complex structure on `ℝ × Y_φ` is weakly admissible when it is
 admissible for some stable Hamiltonian structure `(α, ω_φ)` that induces the same orientation as
@@ -371,7 +383,11 @@ Reeb field of `(α, ω_φ)` is a positive multiple of `∂_t`, so it has the sam
   `J ∂_s = ∂_t/2 ≠ ∂_t`, so it is weakly admissible but not admissible for `(dt, ω_φ)`.
 
 *Needs:* 1.1; Tau Ceti `TauCeti.SmoothAlmostComplexStructure`, `TauCeti.SmoothTwoForm.Tames`,
-`TauCeti.SmoothForm.symplectization`; HeegaardFloer §4.1 (F2.1); ContactGeometry §4.1.
+`TauCeti.SmoothForm.symplectization`, `Module.Dual.IsContact`,
+`Module.Dual.IsCylindricalComplexStructure`,
+`Module.Dual.IsCylindricalComplexStructure.symplectizationForm_apply_eq`,
+`Module.Dual.IsCylindricalComplexStructure.compatible`; HeegaardFloer §4.1 (F2.1); ContactGeometry
+§4.1.
 
 ### Examples
 
@@ -383,8 +399,8 @@ rotations of `S²`; `S¹ × S²` and `T³` with `(dt, σ)`; the interpolation `�
 1.1 uses Tau Ceti's stable Hamiltonian structures, contact forms and smooth mapping tori, and
 ContactGeometry Layer 2. 1.2 uses 1.1, Tau Ceti's flows, closed orbits and linearized return maps,
 and SurfaceBundlesAndMappingClassGroupsOfSpheres §5.3. 1.3 uses 1.2. 1.4 uses 1.3 and
-AlgebraicTopology §§2.1, 6.4. 1.5 uses 1.1, Tau Ceti's almost complex structures and
-HeegaardFloer §4.1.
+AlgebraicTopology §§2.1, 6.4. 1.5 uses 1.1, Tau Ceti's almost complex and cylindrical
+complex structures and HeegaardFloer §4.1.
 
 ## Layer 2: Trivializations, Conley–Zehnder indices and braids
 
@@ -708,10 +724,13 @@ Prove the following.
 - `ind(C)` does not depend on `τ`. At a positive end of multiplicity `q`, a change of `τ` gives
   `2c_τ − 2c_{τ′} = 2q(τ − τ′)` and `μ⁰_τ − μ⁰_{τ′} = 2q(τ′ − τ)`.
 - *Positivity.* In a symplectization with admissible `J`, `ω(v, Jv) = ω(w, Jw) ≥ 0` for every
-  tangent vector, where `w` is the `ξ`-component of `v`. Equality holds exactly when `v` lies in
-  `span(∂_s, R)` (CGHS, Lemma 3.3; HutLN §1.4, item 3). On a mapping torus the same holds for a
-  weakly admissible `J` (1.5) with `ω = ω_φ`, since `J` is admissible for some `(α, ω_φ)` (CGHS
-  §3.1.1, observation 4).
+  tangent vector, where `w` is the `ξ`-component of `v`. At each point this is Tau Ceti's
+  `Module.Dual.IsCylindricalComplexStructure.apply_apply_snd_eq` and
+  `Module.Dual.IsCylindricalComplexStructure.apply_apply_snd_nonneg`, and for a holomorphic map it
+  makes the `ω`-energy density nonnegative (`TauCeti.SmoothForm.omegaEnergyDensity_nonneg`). Prove
+  the equality case: `ω(v, Jv) = 0` exactly when `v` lies in `span(∂_s, R)` (CGHS, Lemma 3.3;
+  HutLN §1.4, item 3). On a mapping torus the same holds for a weakly admissible `J` (1.5) with
+  `ω = ω_φ`, since `J` is admissible for some `(α, ω_φ)` (CGHS §3.1.1, observation 4).
 - *Stokes.* In the contact case, a curve from `α₊` to `α₋` has `∫_C dλ = A(α₊) − A(α₋) ≥ 0`.
 - A closed `J`-curve in a contact symplectization is constant.
 
@@ -736,7 +755,11 @@ HutLN (3.8)) is also cited.
 - On `S¹ × S²` with `(dt, σ)`, each fibre `{(s, t)} × S²` is a closed `J`-curve, since its tangent
   planes are `ξ`. So the constancy of closed curves needs the contact condition.
 
-*Needs:* 1.5, 3.4; Tau Ceti `TauCeti.IsPseudoholomorphic`; HeegaardFloer §4.6b (F2.6b), for the
+*Needs:* 1.5, 3.4; Tau Ceti `TauCeti.IsPseudoholomorphic`,
+`Module.Dual.IsCylindricalComplexStructure.apply_apply_snd_eq`,
+`Module.Dual.IsCylindricalComplexStructure.apply_apply_snd_nonneg`,
+`TauCeti.SmoothForm.omegaEnergyDensity_nonneg`, `TauCeti.SmoothForm.omegaEnergy_trivialCylinder`
+(the zero `ω`-energy of the trivial cylinder in the Checks); HeegaardFloer §4.6b (F2.6b), for the
 local notion of a somewhere injective point, and §4.6e (F2.6e), for the positive local intersection
 multiplicities of distinct simple `J`-branches that weight `δ(C)`. Their statements about closed
 curves are not used.
@@ -785,7 +808,8 @@ plane with `ℝ × γ₂`.
 
 ### Dependencies
 
-4.1 uses 1.5, 3.4, Tau Ceti's pseudoholomorphic maps and HeegaardFloer §§4.6b, 4.6e. 4.2 uses 3.3
+4.1 uses 1.5, 3.4, Tau Ceti's pseudoholomorphic maps, cylindrical complex structures and energy
+densities, and HeegaardFloer §§4.6b, 4.6e. 4.2 uses 3.3
 and 4.1.
 
 ## Layer 5: Chain complexes
@@ -873,18 +897,28 @@ Prove the following.
 - `⟨c(Γ), [Σ]⟩ = χ(Σ) + 2d`.
 - *Energy under monotonicity.* If `(φ, Γ)` is monotone and `Z, Z′ ∈ H₂(Y_φ, α, β)` have
   `I(Z) = I(Z′)`, then `∫_Z ω_φ = ∫_{Z′} ω_φ` (HS05 §2). The proof:
-  `⟨[ω_φ], Z − Z′⟩ = ρ ⟨c(Γ), Z − Z′⟩ = ρ (I(Z) − I(Z′)) = 0`.
+  `⟨[ω_φ], Z − Z′⟩ = ν ⟨c(Γ), Z − Z′⟩ = ν (I(Z) − I(Z′)) = 0`.
+- *Reference cycles exist.* Every class `Γ ∈ H₁(Y_φ)` of degree `d ≥ 1` is the class of `d` disjoint
+  loops `t ↦ [t, x(t)]`, `t ∈ [0, 1]`, with `φ(x(1)) = x(0)`. Each is embedded, of degree one and
+  positively transverse to `V`, since `dt` takes the value `1` on its velocity. Indeed, by the Wang
+  sequence, whose map `H₁(Y_φ) → H₀(Σ) = ℤ` is the degree, the kernel of the degree is the image of
+  `H₁(Σ)`, and changing the path `x` by a loop of class `v` in `Σ` changes the class by the image of
+  `v`; so the degree-one classes of such loops are all classes of degree one, and `Γ − (d − 1)[γ]`
+  is one of them for any such `γ`. Generic small perturbations make the `d` loops disjoint.
 
 The following are defined here.
 
 - *Untwisted PFC.* `PFC(φ, Γ, J)` has the admissible orbit sets of class `Γ` as `𝔽₂`-basis. Its
   differential counts `M₁(α, β)/ℝ`, for `J` admissible and PFH-regular (finiteness as in 5.1)
   (HS05 §2, "The chain complex"; CGHS (19)).
-- *Twisted PFC.* Fix a reference cycle `d·γ₀`, where `π|γ₀` is an orientation-preserving
-  diffeomorphism onto `S¹`, and a trivialization `τ₀` over `γ₀`. Generators are `(α, Z)` with
-  `Z ∈ H₂(Y_φ, α, d·γ₀)`, graded by `I(α, Z)` (CGHS §3.3, (22)–(23)). Since `dt(γ̇₀) > 0`, `γ₀` is
-  positively transverse to `ξ = V`, and this is the twisted grading of 3.3 with `ρ = d·γ₀`;
-  `γ₀` need not be a Reeb orbit.
+- *Twisted PFC.* Fix a reference cycle `ρ` as in 3.3: a weighted link of class `Γ`, positively
+  transverse to `ξ = V` (1.4), with a trivialization `τ₀` over each of its components. It need not
+  consist of Reeb orbits. Generators are `(α, Z)` with `Z ∈ H₂(Y_φ, α, ρ)`, graded by the twisted
+  grading `I(α, Z)` of 3.3 (CGHS §3.3, (22)–(23); HS06, Definition 11.8 with (107), which asks
+  only `[ρ] = Γ`). By 1.4, `H₂(Y_φ, α, ρ)` is an `H₂(Y_φ)`-torsor for every orbit set `α` of
+  class `Γ`. For `Σ = S²`, CGHS takes `ρ = d·γ₀`, where `π|γ₀` is an orientation-preserving
+  diffeomorphism onto `S¹`; there `H₁(Y_φ) = ℤ` is detected by the degree, so `[d·γ₀] = Γ`. On
+  any `Σ`, `d·γ₀` is a reference cycle for `Γ` exactly when `Γ = d[γ₀]`.
 - *Non-monotone case.* The twisted complex is completed with coefficients
   `Nov(𝔽₂, H₂(Y_φ), −⟨[ω_φ], ·⟩)` (MorseNovikov §1.1). This allows infinitely many terms of
   decreasing action (LT12 §6.2, (6.6), with `Π = H₂`, `s = c_Γ`, `e = [w_f]`).
@@ -905,26 +939,43 @@ The following are cited:
 
 **Checks.**
 
-- On `S²`, every `φ` and `d ≥ 1` are monotone with `ρ = A/(2 + 2d) > 0`, because
+- On `S²`, every `φ` and `d ≥ 1` are monotone with `ν = A/(2 + 2d) > 0`, because
   `H²(S¹ × S²; ℝ) = ℝ` is detected on the fibre.
 - On `T²` with `d ≥ 1` and `φ = id`, take `Γ = d[S¹ × pt]`. Then `c(Γ)` and `[ω_φ]` vanish on the
-  tori `S¹ × c`, and the class is monotone with `ρ = A/(2d)`.
-- On genus two with `d = 1`, `⟨c(Γ), [Σ]⟩ = 0` while `⟨[ω_φ], [Σ]⟩ = A > 0`, so no `ρ` exists.
+  tori `S¹ × c`, and the class is monotone with `ν = A/(2d)`.
+- On genus two with `d = 1`, `⟨c(Γ), [Σ]⟩ = 0` while `⟨[ω_φ], [Σ]⟩ = A > 0`, so no `ν` exists.
+- *A class that is not `d` times a class of degree one.* On `T² = ℝ²/ℤ²` let
+  `φ(x, y) = (x + f(y), y)` with `f` periodic, `f(y₀) = 0`, `f(y₁) = 1` and `f′(y₀), f′(y₁) ≠ 0`.
+  The loops `γᵢ = [t, (0, yᵢ)]` are closed and of degree one. The band over an arc `c` from
+  `(0, y₀)` to `(0, y₁)` shows that `[γ₁] − [γ₀]` is, up to sign, the image of the class of
+  `φ(c) − c`, which is the fibre class `(1, 0)`. As `φ` is isotopic to the identity, `H₁(T²)`
+  injects into `H₁(Y_φ)` and the degree-one classes are `[γ₀] + v` with `v ∈ H₁(T²)`. So
+  `Γ = [γ₀] + [γ₁]`, of degree `2`, is `2[γ₀] ± (1, 0)`, which is never `2([γ₀] + v)`. Hence for
+  every loop `γ` of degree one the set `H₂(Y_φ, α, 2γ)` is empty for every `α` of class `Γ`, while
+  `ρ = γ₀ + γ₁` is a reference cycle for `Γ`. Composing `φ` near the circle `y = yᵢ` with the
+  time-one map of `ε g(x)`, for a Morse function `g` on the circle, leaves fixed points at the
+  critical points of `g`, with `tr = 2 ± ε f′(yᵢ) g″`; at the maximum or at the minimum of `g` this
+  is in `(−2, 2)`, an elliptic orbit in the class `[γᵢ]`. After perturbing likewise near the other
+  circles of points of period at most two, the product of the two elliptic orbits is a generator of
+  class `Γ`.
 - For the irrational rotation of `S²`, all generators are elliptic, so all index differences are
   even and `∂ = 0`. This is consistent with CGHS (24): twisted PFH is `𝔽₂` in each degree
   congruent to `d` mod `2`.
 
-*Needs:* 1.1, 1.3, 3.3, 4.2, 5.1; MorseNovikov §1.1; Tau Ceti `TauCeti.NovikovSeries`,
+*Needs:* 1.1, 1.3, 1.4, 3.3, 4.2, 5.1; MorseNovikov §1.1; AlgebraicTopology §5.2 (Wang sequence,
+for the existence of reference cycles); Tau Ceti `TauCeti.NovikovSeries`,
 `TauCeti.IsNondegenerateUpToPeriod`.
 
 ### Examples
 
 ECH of the ellipsoid with `∂ = 0`; PFH of the irrational rotation of `S²`; the monotone torus
-class `d[S¹ × pt]`; the non-monotone genus-two class of degree `1`.
+class `d[S¹ × pt]`; the non-monotone genus-two class of degree `1`; a degree-two class on the
+mapping torus of a shear of `T²` that is not twice a class of degree one.
 
 ### Dependencies
 
-5.1 uses 1.3, 3.3 and 4.2. 5.2 uses 5.1. 5.3 uses 1.1, 1.3, 3.3, 4.2, 5.1 and MorseNovikov §1.1.
+5.1 uses 1.3, 3.3 and 4.2. 5.2 uses 5.1. 5.3 uses 1.1, 1.3, 1.4, 3.3, 4.2, 5.1, MorseNovikov §1.1
+and AlgebraicTopology §5.2.
 
 ## Layer 6: The contact class and hat ECH
 
@@ -958,13 +1009,19 @@ Let `Y` be connected and `λ` a nondegenerate contact form. `ECĈ(Y, λ, Γ, J)`
 `U_z`: `ECC ⊕ ECC` with `D(a, b) = (∂a, U_z a + ∂b)` (CGH3 §6.1; CGH1 §1.1). Its grading is
 `ECĈ_n = ECC_n ⊕ ECC_{n−1}`. Prove the following.
 
-- `D² = 0` when `∂² = 0` and `∂U_z = U_z ∂`.
+- *Comparison with Mathlib's cone.* Let `∂² = 0` and `∂U_z = U_z ∂`. Regrade by `F_k = ECC_{k+1}`
+  and `G_k = ECC_{k−1}`, so that `U_z`, of degree `−2`, is a morphism `F → G` of complexes of shape
+  `ComplexShape.down` on `ℤ/d(Γ)` (on `ℤ` when `d(Γ) = 0`). Then `ECĈ` is Mathlib's
+  `HomologicalComplex.homotopyCofiber` of this morphism: in degree `n` it is
+  `F_{n−1} ⊕ G_n = ECC_n ⊕ ECC_{n−1}` with differential `(a, b) ↦ (−∂a, U_z a + ∂b)`, which is `D`
+  over `𝔽₂`. In particular `D² = 0`. The direct formula is kept because the grading is in
+  `ℤ/d(Γ)` and `U_z` has degree `−2`.
 - The short exact sequence `0 → ECC → ECĈ → ECC → 0` (second summand in, first summand out) has
   connecting map `U_z` in homology.
 - *Base point.* If `∂K + K∂ = U_z − U_{z′}`, then `(a, b) ↦ (a, b + K a)` is an isomorphism of
   complexes from `Cone(U_z)` to `Cone(U_{z′})`.
 - If `U` is surjective, the inclusion `ker U → Cone(U)`, `a ↦ (a, 0)`, is a quasi-isomorphism
-  (CGH3, proof of Lemma 6.3.2).
+  (CGH3, Lemma 6.1.6).
 - *Hat contact class.* For `Γ = 0`, `(∅, 0)` is a cycle, because `∂∅ = 0` (6.1) and `U_z ∅ = 0`
   (5.2). Its class `ĉ(ξ)` maps to `c(ξ)` under the projection onto the first summand.
 
@@ -981,7 +1038,8 @@ Let `Y` be connected and `λ` a nondegenerate contact form. `ECĈ(Y, λ, Γ, J)`
   second components of `D′(a, b + Ka)` and of the image of `D(a, b)` gives
   `U_{z′} a + ∂Ka = U_z a + K∂a`.
 
-*Needs:* 5.1, 5.2, 6.1; Mathlib `CategoryTheory.ShortComplex.ShortExact.δ`,
+*Needs:* 5.1, 5.2, 6.1; Mathlib `HomologicalComplex.homotopyCofiber`, `ComplexShape.down`,
+`CategoryTheory.ShortComplex.ShortExact.δ`,
 `CategoryTheory.ShortComplex.ShortExact.homology_exact₂`,
 `CategoryTheory.ShortComplex.ShortExact.homology_exact₃`.
 
@@ -991,7 +1049,7 @@ The ellipsoid model of `U` and its hat contact class `(∅, 0)`; the cone of a s
 
 ### Dependencies
 
-6.1 uses 4.1 and 5.1. 6.2 uses 5.1, 5.2, 6.1 and Mathlib's homology sequence.
+6.1 uses 4.1 and 5.1. 6.2 uses 5.1, 5.2, 6.1 and Mathlib's homotopy cofiber and homology sequence.
 
 ## Layer 7: Morse–Bott tori and boundary tori
 
@@ -1100,10 +1158,12 @@ failure on the closed torus.
 Let `λ` be a nondegenerate contact form. `ECH^L(Y, λ, Γ)` is the homology of `ECC^L` (HutLN §1.4,
 item 3), and `ι_L : ECH^L → ECH` is induced by inclusion. Let `Y` be connected with `c(ξ) ≠ 0`. The
 ECH spectrum is `c_k(Y, λ) = inf{L : ∃ η ∈ ECH^L(Y, λ, 0), U^k η = [∅]}`, with value `∞` if no such
-`η` exists (HutLN §1.5). For disconnected `Y`, the condition is `U₁^{k₁} ⋯ U_n^{k_n} η = [∅]`
-whenever `k₁ + ⋯ + k_n = k` (HutLN (1.20)). For a nonzero class `σ ∈ ECH(Y, λ, Γ)`, its spectral
-invariant is `c_σ(Y, λ) = inf{L : σ ∈ im ι_L}`, the ECH counterpart of the PFH invariant of 8.2
-(CGHS (25)). Prove the following.
+`η` exists (HutLN §1.5). The equation holds in `ECH^L`, for the `U` map of `ECC^L` (5.2) and the
+class of `∅` in `ECH^L`, as in the proof of HutLN, Lemma 1.14 ((1.23)–(1.24)). For disconnected
+`Y`, the condition is `U₁^{k₁} ⋯ U_n^{k_n} η = [∅]` whenever `k₁ + ⋯ + k_n = k` (HutLN (1.20)).
+For a nonzero class `σ ∈ ECH(Y, λ, Γ)`, its spectral invariant is
+`c_σ(Y, λ) = inf{L : σ ∈ im ι_L}`, the ECH counterpart of the PFH invariant of 8.2 (CGHS (25)).
+Prove the following.
 
 - `c₀ = 0`.
 - `c_k ≤ c_{k+1}`, because `U` preserves `ECC^L`.
@@ -1221,8 +1281,10 @@ This roadmap owns the following:
 Stated elsewhere and used here, not restated:
 
 - stable Hamiltonian structures without orientation, characteristic fields, linearized return
-  maps, closed orbits of flows, smooth mapping tori and suspension flows, and the intrinsic and
-  matrix Conley–Zehnder indices (Tau Ceti);
+  maps, closed orbits of flows, smooth mapping tori and suspension flows, the intrinsic and
+  matrix Conley–Zehnder indices, pointwise cylindrical complex structures with the positivity of
+  `ds ∧ λ + ω` and of `ω` on them, and the nonnegative `ω`-energy density of holomorphic maps,
+  which vanishes on trivial cylinders (Tau Ceti);
 - the Reeb field of a contact form and the symplectization (ContactGeometry Layer 2 and §4.1);
 - relative singular homology, the Wang sequence and Poincaré duality, from which the
   intersection pairing of the Conventions is defined (AlgebraicTopology §§2.1, 5.2, 6.4);
@@ -1276,6 +1338,9 @@ Not treated here:
 - `Data/ZMod/Defs.lean`: `ZMod`, for `𝔽₂` and `ℤ/d` gradings.
 - `Dynamics/Flow.lean`: `Flow`.
 - `AlgebraicTopology/SingularHomology/Basic.lean`: `AlgebraicTopology.singularHomologyFunctor`.
+- `Algebra/Homology/HomotopyCofiber.lean`: `HomologicalComplex.homotopyCofiber` (in degree `i`,
+  `F.X j ⊞ G.X i` for `c.Rel i j`, with differential `(−d_F, φ + d_G)`), for 6.2.
+  `Algebra/Homology/ComplexShape.lean`: `ComplexShape.down`.
 - `Algebra/Homology/HomologySequence.lean`: `CategoryTheory.ShortComplex.ShortExact.δ`,
   `CategoryTheory.ShortComplex.ShortExact.homology_exact₂`,
   `CategoryTheory.ShortComplex.ShortExact.homology_exact₃`, for the cone sequence of 6.2.
@@ -1320,6 +1385,17 @@ Not treated here:
   `TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_diagonalExpPath`;
   `ConleyZehnder/Parity.lean`: `TauCeti.GLSymplectic.sign_det_one_sub_eq_negOnePow`.
 - `TauCeti/Geometry/Contact/Symplectization/Basic.lean`: `TauCeti.SmoothForm.symplectization`.
+- `TauCeti/LinearAlgebra/BilinearForm/Contact.lean`: `Module.Dual.IsContact` (a nonzero covector
+  on whose kernel the form is nondegenerate).
+  `TauCeti/Geometry/Contact/Symplectization/Cylindrical.lean`:
+  `Module.Dual.IsCylindricalComplexStructure` (pointwise on `ℝ × V`: `J(1, 0) = (0, R)`, `J`
+  preserves `{0} × ker a`, and `B` is positive and `J`-invariant on `ker a`; translation invariance
+  is not part of it), `Module.Dual.IsCylindricalComplexStructure.symplectizationForm_apply_eq`,
+  `Module.Dual.IsCylindricalComplexStructure.compatible`,
+  `Module.Dual.IsCylindricalComplexStructure.apply_apply_snd_eq`,
+  `Module.Dual.IsCylindricalComplexStructure.apply_apply_snd_nonneg`.
+  `TauCeti/Geometry/Contact/Symplectization/Energy.lean`:
+  `TauCeti.SmoothForm.omegaEnergyDensity_nonneg`, `TauCeti.SmoothForm.omegaEnergy_trivialCylinder`.
 - `TauCeti/Geometry/Symplectic/Manifold/AlmostComplex/Basic.lean`:
   `TauCeti.SmoothAlmostComplexStructure`; `TauCeti/Geometry/Symplectic/Manifold/TwoForm.lean`:
   `TauCeti.SmoothTwoForm.Tames`; `TauCeti/Geometry/Symplectic/Manifold/JHolomorphic.lean`:
@@ -1336,7 +1412,7 @@ Not treated here:
 ### From TauCetiRoadmap.AlgebraicTopology
 
 - §2.1: relative singular chains and homology of pairs (1.4). §5.2: the Wang sequence of a mapping
-  torus (7.2). §6.4: Poincaré duality, which defines the intersection pairing
+  torus (5.3, 7.2). §6.4: Poincaré duality, which defines the intersection pairing
   `A · Γ = ⟨PD(Γ), A⟩` of the Conventions (1.4, 3.2).
 
 ### From TauCetiRoadmap.CharacteristicClasses

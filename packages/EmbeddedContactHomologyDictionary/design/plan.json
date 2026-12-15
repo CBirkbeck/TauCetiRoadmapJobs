@@ -277,7 +277,7 @@
      "id": "1.5",
      "kind": "definition",
      "name": "TauCeti.ECH.IsAdmissibleAlmostComplex",
-     "statement": "A symplectic cobordism from (Y₊, λ₊, ω₊) to (Y₋, λ₋, ω₋) is X = E₋ ∪ X̄ ∪ E₊ with cylindrical ends; an almost complex structure on X is admissible if on the ends it is s-invariant, sends ∂_s to R± and preserves ξ± compatibly with ω±, and on X̄ it is tamed by ω. On ℝ × Y the conditions of HutLN, HT07, CGHS and CGH1 coincide and imply HS05's weaker one (no J ξ = ξ). On a mapping torus, J is weakly admissible when it is admissible for some stable Hamiltonian structure (α, ω_φ) with the orientation of (dt, ω_φ).",
+     "statement": "A symplectic cobordism from (Y₊, λ₊, ω₊) to (Y₋, λ₋, ω₋) is X = E₋ ∪ X̄ ∪ E₊ with cylindrical ends; an almost complex structure on X is admissible if on the ends it is s-invariant and at each point a cylindrical complex structure for (λ±, ω±) (Tau Ceti Module.Dual.IsCylindricalComplexStructure: J∂_s = R±, J ξ± = ξ± compatibly with ω±), and on X̄ it is tamed by ω. On ℝ × Y the conditions of HutLN, HT07, CGHS and CGH1 coincide and imply HS05's weaker one (no J ξ = ξ). On a mapping torus, J is weakly admissible when it is admissible for some stable Hamiltonian structure (α, ω_φ) with the orientation of (dt, ω_φ).",
      "hypotheses": [
       "(Y±, λ±, ω±) positive stable Hamiltonian structures"
      ],
@@ -290,6 +290,10 @@
       "tauceti:TauCeti.SmoothAlmostComplexStructure",
       "tauceti:TauCeti.SmoothTwoForm.Tames",
       "tauceti:TauCeti.SmoothForm.symplectization",
+      "tauceti:Module.Dual.IsContact",
+      "tauceti:Module.Dual.IsCylindricalComplexStructure",
+      "tauceti:Module.Dual.IsCylindricalComplexStructure.symplectizationForm_apply_eq",
+      "tauceti:Module.Dual.IsCylindricalComplexStructure.compatible",
       "roadmap:HeegaardFloer §4.1",
       "roadmap:ContactGeometry §4.1"
      ],
@@ -297,12 +301,12 @@
       {
        "name": "TauCeti.ECH.IsAdmissibleAlmostComplex.tames_iff",
        "role": "characterisation",
-       "statement": "For v = a∂_s + bR + w, (ds ∧ λ + ω)(v, Jv) = a² + b² + ω(w, Jw); tameness by ds ∧ λ + ω is equivalent to ω(w, Jw) > 0 on ξ."
+       "statement": "For J with J∂_s = R and J ξ = ξ, tameness by ds ∧ λ + ω is equivalent to ω(w, Jw) > 0 on ξ; the direction from positivity uses Tau Ceti's identity (ds ∧ λ + ω)(v, Jv) = a² + b² + ω(w, Jw) for v = a∂_s + bR + w and the compatibility of a cylindrical J (Module.Dual.IsCylindricalComplexStructure.symplectizationForm_apply_eq, .compatible); the converse restricts to v = w ∈ ξ."
       },
       {
        "name": "TauCeti.ECH.IsAdmissibleAlmostComplex.compatible_iff_pos",
        "role": "characterisation",
-       "statement": "On rank-two ξ, J² = −1 forces det J = 1, so compatibility equals positivity; HT07's ≥ 0 equals > 0 for v ≠ 0."
+       "statement": "On rank-two ξ, J² = −1 forces det J = 1, so compatibility equals positivity and the invariance condition of the cylindrical predicate follows; HT07's ≥ 0 equals > 0 for v ≠ 0."
       }
      ],
      "tests": [
@@ -767,6 +771,10 @@
       "target:1.5",
       "target:3.4",
       "tauceti:TauCeti.IsPseudoholomorphic",
+      "tauceti:Module.Dual.IsCylindricalComplexStructure.apply_apply_snd_eq",
+      "tauceti:Module.Dual.IsCylindricalComplexStructure.apply_apply_snd_nonneg",
+      "tauceti:TauCeti.SmoothForm.omegaEnergyDensity_nonneg",
+      "tauceti:TauCeti.SmoothForm.omegaEnergy_trivialCylinder",
       "roadmap:HeegaardFloer §4.6b",
       "roadmap:HeegaardFloer §4.6e"
      ],
@@ -779,7 +787,7 @@
       {
        "name": "TauCeti.ECH.omega_nonneg",
        "role": "positivity",
-       "statement": "In a symplectization ω(v, Jv) = ω(w, Jw) ≥ 0, with equality exactly on span(∂_s, R)."
+       "statement": "In a symplectization ω(v, Jv) = ω(w, Jw) ≥ 0 (pointwise Tau Ceti's Module.Dual.IsCylindricalComplexStructure.apply_apply_snd_eq and .apply_apply_snd_nonneg; for holomorphic maps TauCeti.SmoothForm.omegaEnergyDensity_nonneg); to prove: equality exactly on span(∂_s, R)."
       },
       {
        "name": "TauCeti.ECH.integral_dlambda",
@@ -977,7 +985,7 @@
      "id": "5.3",
      "kind": "construction",
      "name": "TauCeti.ECH.periodicFloerComplex",
-     "statement": "For φ a d-nondegenerate symplectomorphism of a closed surface and Γ of degree d ≥ 1, c(Γ) = c₁(V) + 2 PD(Γ); the untwisted PFC (monotone case) on admissible orbit sets of class Γ, the twisted PFC on pairs (α, Z), Z ∈ H₂(Y_φ, α, d·γ₀) (γ₀ positively transverse to V, not necessarily a Reeb orbit), graded by the twisted grading I(α, Z) of 3.3, and its completion with Novikov coefficients Nov(𝔽₂, H₂(Y_φ), −⟨[ω_φ], ·⟩).",
+     "statement": "For φ a d-nondegenerate symplectomorphism of a closed surface and Γ of degree d ≥ 1, c(Γ) = c₁(V) + 2 PD(Γ); the untwisted PFC (monotone case) on admissible orbit sets of class Γ, the twisted PFC on pairs (α, Z), Z ∈ H₂(Y_φ, α, ρ), for a reference cycle ρ of 3.3 (a weighted link of class Γ positively transverse to V, with trivializations τ₀; CGHS's d·γ₀ is one exactly when Γ = d[γ₀], as always on S²), graded by the twisted grading I(α, Z) of 3.3, and its completion with Novikov coefficients Nov(𝔽₂, H₂(Y_φ), −⟨[ω_φ], ·⟩).",
      "hypotheses": [
       "Σ closed connected with area form",
       "φ d-nondegenerate",
@@ -985,15 +993,17 @@
      ],
      "locator": {
       "source": "HS05",
-      "where": "§2, (5)-(8) and 'The chain complex'; Hut02 Proposition 1.6(d); CGHS §3.2-3.3 (footnote 14), (19), (22)-(24); LT12 Definition 1.1, §1.1 and §2.2 (regular J), Corollary 1.3, §6.2 (6.4), (6.6)"
+      "where": "§2, (5)-(8) and 'The chain complex'; Hut02 Proposition 1.6(d); CGHS §3.2-3.3 (footnote 14), (19), (22)-(24); HS06 Definition 11.8, (107); LT12 Definition 1.1, §1.1 and §2.2 (regular J), Corollary 1.3, §6.2 (6.4), (6.6)"
      },
      "prerequisites": [
       "target:1.1",
       "target:1.3",
+      "target:1.4",
       "target:3.3",
       "target:4.2",
       "target:5.1",
       "roadmap:MorseNovikov §1.1",
+      "roadmap:AlgebraicTopology §5.2",
       "tauceti:TauCeti.NovikovSeries",
       "tauceti:TauCeti.IsNondegenerateUpToPeriod"
      ],
@@ -1006,24 +1016,34 @@
       {
        "name": "TauCeti.ECH.area_eq_of_echIndex_eq",
        "role": "headline",
-       "statement": "If [ω_φ] = ρ c(Γ) and I(Z) = I(Z′) then ∫_Z ω_φ = ∫_{Z′} ω_φ."
+       "statement": "If [ω_φ] = ν c(Γ) and I(Z) = I(Z′) then ∫_Z ω_φ = ∫_{Z′} ω_φ."
+      },
+      {
+       "name": "TauCeti.ECH.exists_referenceCycle",
+       "role": "existence",
+       "statement": "Every class Γ of degree d ≥ 1 is the class of d disjoint embedded loops t ↦ [t, x(t)] of degree one, positively transverse to V (Wang sequence: the kernel of the degree is the image of H₁(Σ))."
       }
      ],
      "tests": [
       {
        "name": "sphere_monotone",
        "kind": "computation",
-       "statement": "S², any φ, d ≥ 1: monotone with ρ = A/(2 + 2d) > 0."
+       "statement": "S², any φ, d ≥ 1: monotone with ν = A/(2 + 2d) > 0."
       },
       {
        "name": "torus_monotone",
        "kind": "computation",
-       "statement": "T², φ = id, Γ = d[S¹ × pt]: monotone with ρ = A/(2d)."
+       "statement": "T², φ = id, Γ = d[S¹ × pt]: monotone with ν = A/(2d)."
       },
       {
        "name": "genus_two",
        "kind": "non-example",
        "statement": "Genus 2, d = 1: ⟨c(Γ), [Σ]⟩ = 0 but area A > 0, not monotone."
+      },
+      {
+       "name": "not_section_multiple",
+       "kind": "non-example",
+       "statement": "T², φ(x, y) = (x + f(y), y), f(y₀) = 0, f(y₁) = 1: [γ_{y₁}] − [γ_{y₀}] = ±(1, 0) in H₁(T²) ⊂ H₁(Y_φ), so Γ = [γ_{y₀}] + [γ_{y₁}] of degree 2 is not 2[γ] for any degree-one γ and H₂(Y_φ, α, 2γ) = ∅ for every α of class Γ; ρ = γ_{y₀} + γ_{y₁} is a reference cycle for Γ."
       },
       {
        "name": "rotation",
@@ -1087,21 +1107,23 @@
      ],
      "locator": {
       "source": "CGH3",
-      "where": "§6.1, Lemmas 6.1.2-6.1.3; Lemma 6.3.2; CGH1 §1.1"
+      "where": "§6.1, Lemmas 6.1.2-6.1.3 and 6.1.6; CGH1 §1.1"
      },
      "prerequisites": [
       "target:5.1",
       "target:5.2",
       "target:6.1",
+      "mathlib:HomologicalComplex.homotopyCofiber",
+      "mathlib:ComplexShape.down",
       "mathlib:CategoryTheory.ShortComplex.ShortExact.δ",
       "mathlib:CategoryTheory.ShortComplex.ShortExact.homology_exact₂",
       "mathlib:CategoryTheory.ShortComplex.ShortExact.homology_exact₃"
      ],
      "api": [
       {
-       "name": "TauCeti.ECH.hatComplex_d_sq",
+       "name": "TauCeti.ECH.hatComplex_eq_homotopyCofiber",
        "role": "well-definedness",
-       "statement": "D² = 0."
+       "statement": "Regraded by F_k = ECC_{k+1}, G_k = ECC_{k−1} (shape ComplexShape.down on ℤ/d(Γ)), U_z : F → G is a morphism and ECĈ is Mathlib's HomologicalComplex.homotopyCofiber of it, with differential (−∂a, U_z a + ∂b) = D over 𝔽₂; in particular D² = 0."
       },
       {
        "name": "TauCeti.ECH.hatComplex_delta",
@@ -1116,7 +1138,7 @@
       {
        "name": "TauCeti.ECH.ker_quasiIso_cone",
        "role": "comparison",
-       "statement": "If U is surjective, ker U → Cone(U) is a quasi-isomorphism."
+       "statement": "If U is surjective, ker U → Cone(U), a ↦ (a, 0), is a quasi-isomorphism (CGH3 Lemma 6.1.6)."
       },
       {
        "name": "TauCeti.ECH.hatContactClass_proj",
@@ -1275,14 +1297,14 @@
      "id": "8.1",
      "kind": "definition",
      "name": "TauCeti.ECH.spectrum",
-     "statement": "For a nondegenerate contact form, ECH^L is the homology of ECC^L = span{A < L}; for connected Y with c(ξ) ≠ 0, c_k(Y, λ) = inf{L : ∃ η ∈ ECH^L(Y, λ, 0), U^k η = [∅]} (∞ if none); for disconnected Y the condition is U₁^{k₁} ⋯ U_n^{k_n} η = [∅] for all k₁ + ⋯ + k_n = k. For a nonzero class σ ∈ ECH(Y, λ, Γ), c_σ(Y, λ) = inf{L : σ ∈ im ι_L}.",
+     "statement": "For a nondegenerate contact form, ECH^L is the homology of ECC^L = span{A < L}; for connected Y with c(ξ) ≠ 0, c_k(Y, λ) = inf{L : ∃ η ∈ ECH^L(Y, λ, 0), U^k η = [∅] in ECH^L} (∞ if none); for disconnected Y the condition is U₁^{k₁} ⋯ U_n^{k_n} η = [∅] for all k₁ + ⋯ + k_n = k. For a nonzero class σ ∈ ECH(Y, λ, Γ), c_σ(Y, λ) = inf{L : σ ∈ im ι_L}.",
      "hypotheses": [
       "λ nondegenerate contact form",
       "c(ξ) ≠ 0"
      ],
      "locator": {
       "source": "HutLN",
-      "where": "§1.4 item 3; §1.5, Example 1.11, (1.19)-(1.20); Proposition 4.1"
+      "where": "§1.4 item 3; §1.5, Example 1.11, (1.19)-(1.20), Lemma 1.14, (1.23)-(1.24); Proposition 4.1"
      },
      "prerequisites": [
       "target:5.1",
@@ -1416,7 +1438,7 @@
     "§5.2",
     "§6.4"
    ],
-   "what": "Relative singular homology of pairs (1.4), the Wang sequence of a mapping torus (7.2), Poincaré duality, which defines the intersection pairing A · Γ = ⟨PD(Γ), A⟩ (1.4, 3.2)."
+   "what": "Relative singular homology of pairs (1.4), the Wang sequence of a mapping torus (5.3, 7.2), Poincaré duality, which defines the intersection pairing A · Γ = ⟨PD(Γ), A⟩ (1.4, 3.2)."
   },
   {
    "roadmap": "CharacteristicClasses",
