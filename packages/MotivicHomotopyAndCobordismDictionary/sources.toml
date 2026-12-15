@@ -9,7 +9,7 @@ year = 2002
 venue = "Proceedings of the ICM 2002, Vol. III"
 arxiv = "math/0304206v1"
 locator_scheme = "section"
-locator = "§1 and Remarks 1.2 (pp. 57–58); §2, Examples 1.1 and 2.4, Remarks 2.3 and 2.5 (pp. 58–59); §3 and Theorem 3.6 (pp. 59–60); §5 and Theorem 5.13 (p. 63); §6 (p. 64)"
+locator = "§1 and Remarks 1.2 (pp. 57–58); §2, Examples 1.1 and 2.4, Remarks 2.3 and 2.5 (pp. 58–59); §3 and Theorem 3.6 (pp. 59–60), with step 4 (p. 60); §5 and Theorem 5.13 (p. 63); §6 (p. 64)"
 url = "https://arxiv.org/abs/math/0304206v1"
 fetched_from = "https://arxiv.org/pdf/math/0304206v1"
 fetched_at = "2026-12-15T15:31:31Z"
@@ -18,7 +18,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v1"
-cited_for = ["0.1: oriented cohomology theories", "0.2–0.3: formal group law of an oriented theory, CH* and K₀[β, β⁻¹]", "1.1–1.2: algebraic cobordism in four steps and free theories", "8.2: Levine's comparison with MGL (recorded)"]
+cited_for = ["0.1: oriented cohomology theories", "0.2–0.3: formal group law of an oriented theory, CH* and K₀[β, β⁻¹]", "1.1–1.2: algebraic cobordism in four steps and free theories", "Conventions: the regrading 𝕃_m = 𝕃^(−m) (§3, step 4)", "8.2: Panin's oriented theories are related to 0.1 but not the same (Remarks 1.2(2)); Levine's comparison with MGL in characteristic 0 (recorded)"]
 
 [[source]]
 id = "Vis19"
@@ -27,7 +27,7 @@ title = "Stable and Unstable operations in Algebraic Cobordism"
 year = 2012
 arxiv = "1209.5793v7"
 locator_scheme = "theorem"
-locator = "Definition 2.1 and Remark 2.2 (p. 5); (EXCI) (p. 6); Definition 2.4 (p. 7); §2.1; Proposition 4.9; §7 (p. 50)"
+locator = "Definition 2.1 and Remark 2.2 (p. 5); (EXCI) (p. 6); Definition 2.4 (p. 7); §2.1 (p. 5); Proposition 4.9; §7 and Proposition 7.2 (p. 51)"
 url = "https://arxiv.org/abs/1209.5793v7"
 fetched_from = "https://arxiv.org/pdf/1209.5793v7"
 fetched_at = "2026-12-15T15:31:11Z"
@@ -36,7 +36,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v7"
-cited_for = ["0.1: axioms (D1)–(D2), (A1)–(A2), (PB), (EH)", "0.4: theories with localisation", "0.2: Mishchenko's formula", "2.2: BP through Quillen's idempotent (recorded)"]
+cited_for = ["0.1: axioms (D1)–(D2), (A1)–(A2), (PB), (EH)", "0.4: theories with localisation", "0.2: Mishchenko's formula in characteristic 0, through Quillen's formula (Proposition 7.2), cited", "2.2: BP through Quillen's idempotent (recorded)"]
 
 [[source]]
 id = "Vis24"
@@ -47,7 +47,7 @@ venue = "Inventiones Math. 237 (2024), 779-808"
 doi = "10.1007/s00222-024-01267-z"
 arxiv = "2307.15148v2"
 locator_scheme = "section"
-locator = "§2, Observation 2.2 (pp. 4–5); §3.1 (free theories); §3.2 (pp. 6–7)"
+locator = "§1 (p. 3: K(∞) = P(∞)); §2, Observation 2.2 (pp. 4–5); §3.1 (free theories); §3.2 (pp. 6–7)"
 url = "https://arxiv.org/abs/2307.15148v2"
 fetched_from = "https://arxiv.org/pdf/2307.15148v2"
 fetched_at = "2026-12-15T15:29:24Z"
@@ -56,7 +56,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2"
-cited_for = ["0.5: degree pairing and numerical quotient", "1.2: free theories", "2.1–2.2: BP, P(m), P{m} and K(p, m)", "consumer: Layers 0–2"]
+cited_for = ["0.5: degree pairing and numerical quotient", "1.2: free theories", "2.1–2.2: BP, P(m), P{m} and K(p, m), with K(p, ∞)* = P(∞)*", "consumer: Layers 0–2"]
 
 [[source]]
 id = "LP09"
@@ -84,7 +84,7 @@ title = "A1-homotopy theory of schemes"
 year = 1999
 venue = "Publications Mathématiques de l'IHÉS 90 (1999), 45–143"
 locator_scheme = "section"
-locator = "§3.1 Proposition 1.4; §3.2 Definition 2.1 (p. 106); §3.2 Lemmas 2.13 and 2.15, Definition 2.16, Proposition 2.17, Corollary 2.18, Example 2.20 (pp. 110–112); §4 Propositions 3.7–3.8 (p. 138)"
+locator = "§3.1 Proposition 1.4; §3.2 Definition 2.1 (p. 106); §3.2 Lemmas 2.13 and 2.15, Definition 2.16, Proposition 2.17, Corollary 2.18 (pp. 110–112), Example 2.20 (p. 113); §4 Propositions 3.7–3.8 (p. 138)"
 url = "https://www.numdam.org/item/PMIHES_1999__90__45_0.pdf"
 fetched_from = "https://www.numdam.org/item/PMIHES_1999__90__45_0.pdf"
 fetched_at = "2026-12-15T15:27:19Z"
@@ -139,7 +139,7 @@ title = "Noncommutative Motives I: A Universal Characterization of the Motivic S
 year = 2012
 arxiv = "1206.3645v3"
 locator_scheme = "theorem"
-locator = "Remark 4.17 (p. 88); Corollary 5.4 and Remark 5.5; Corollary 5.9 (p. 101); Definition 5.10 (p. 101); Corollary 5.11 (p. 102) (arXiv v3 numbering)"
+locator = "Remark 4.17 (p. 88); Theorem 5.2 and Remark 5.3 (p. 98); Corollary 5.4 and Remark 5.5 (p. 99); Corollary 5.9 (p. 101); Definition 5.10 (p. 101); Corollary 5.11 (p. 102) (arXiv v3 numbering)"
 url = "https://arxiv.org/abs/1206.3645v3"
 fetched_from = "https://arxiv.org/pdf/1206.3645v3"
 fetched_at = "2026-12-15T15:27:44Z"
@@ -148,7 +148,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3"
-cited_for = ["3.3: smash product on pointed objects (content of the gap pointed-smash-product)", "4.1: cyclic permutation of T^∧3", "6.3–6.4: SH(S) as a tensor inversion; comparison with the model-categorical SH(S) (cited)"]
+cited_for = ["3.3: smash product on pointed objects (EnhancedDerivedSheaves §E5:presentability.7)", "11.1: colimit-preserving functors out of H(k) and their compatibility with products", "4.1: cyclic permutation of T^∧3", "6.3–6.4: SH(S) as a tensor inversion; comparison with the model-categorical SH(S) (cited)"]
 
 [[source]]
 id = "BH21"
@@ -178,7 +178,7 @@ venue = "J. reine angew. Math. 702 (2015), 173-226"
 doi = "10.1515/crelle-2013-0038"
 arxiv = "1210.7182v5"
 locator_scheme = "section"
-locator = "Conventions (pp. 3–4); §2.1, Lemmas 2.1–2.2 (pp. 4–5); Theorem 2.3 and Corollary 2.4"
+locator = "§2 (pp. 3–4); §2.1, Lemmas 2.1–2.2 (pp. 4–5); Theorem 2.3 and Corollary 2.4"
 url = "https://arxiv.org/abs/1210.7182v5"
 fetched_from = "https://arxiv.org/pdf/1210.7182v5"
 fetched_at = "2026-12-15T15:28:03Z"
@@ -187,7 +187,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v5"
-cited_for = ["Conventions: bigrading", "7.1: bigraded homotopy groups and sheaves", "12.1: homotopy t-structure; Morel's description over a field (cited)"]
+cited_for = ["Conventions: π_(p,q)(E) as a sheaf (§2, p. 4); the group-valued bigrading is this roadmap's", "7.1: bigraded homotopy groups and sheaves", "12.1: homotopy t-structure; Morel's description over a field (cited)"]
 
 [[source]]
 id = "AM11"
@@ -234,7 +234,7 @@ year = 2008
 venue = "Homology, Homotopy and Applications 10 (2008)"
 arxiv = "0709.4116"
 locator_scheme = "section"
-locator = "§1.1 (p. 3); Definition 1.2.1 and Example 1.2.3 (pp. 3–4); §2 (p. 4); §2.1 and Definition 2.1.1 (pp. 9–10)"
+locator = "§1.1 (p. 3); Definition 1.2.1 and Example 1.2.3 (pp. 3–4); §2 (p. 4); §2.1 (p. 8) and Definition 2.1.1 (p. 10)"
 url = "https://arxiv.org/abs/0709.4116"
 fetched_from = "https://arxiv.org/pdf/0709.4116"
 fetched_at = "2026-12-15T15:27:53Z"
@@ -243,7 +243,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv, latest version"
-cited_for = ["8.1: ring spectra", "8.2: orientations (PPR08 normalises to −Σ(1))", "10.1: MGL, its Thom class and the sign of z*(th); commutative ring structure (cited)"]
+cited_for = ["8.1: ring spectra", "8.2: orientations (PPR08 normalises to −Σ(1)); oriented theories in Panin's sense (§2)", "10.1: MGL, its Thom class and the sign of z*(th); commutative ring structure (cited)"]
 
 [[source]]
 id = "NSO09"
@@ -272,7 +272,7 @@ venue = "Springer Monographs in Mathematics, Springer, 2019"
 doi = "10.1007/978-3-030-33242-6"
 arxiv = "0912.2110v4"
 locator_scheme = "section"
-locator = "§11.1; §11.2.c"
+locator = "§11.1; §11.2.c, with 11.2.16 (pp. 317–318) and Definition 11.2.17 (p. 318)"
 url = "https://arxiv.org/abs/0912.2110v4"
 fetched_from = "https://arxiv.org/pdf/0912.2110v4"
 fetched_at = "2026-12-15T15:30:04Z"
@@ -281,7 +281,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v4"
-cited_for = ["11.1: DM(k, R) and the motive functor", "11.2: MR as the image of the unit under the right adjoint"]
+cited_for = ["11.1: DM(k, R) and the motive functor", "11.1–11.2: the right adjoint ϕ_* of the motive functor; MR = ϕ_*(R(0)) (Definition 11.2.17)"]
 
 [[source]]
 id = "Sch17"
@@ -502,3 +502,20 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text; Definition 1.1.2 confirmed through Vis24 §2 and Vis19 Definition 2.1"
 cited_for = ["0.1: Definition 1.1.2 (uncertified)", "1.1: Chapter 2 (uncertified)"]
+
+[[source]]
+id = "HA"
+authors = "Jacob Lurie"
+title = "Higher Algebra"
+year = 2017
+locator_scheme = "theorem"
+locator = "Proposition 1.4.4.11 (p. 160); Example 4.8.1.21 (p. 715); Proposition 4.8.2.11 (p. 720)"
+url = "https://www.math.ias.edu/~lurie/papers/HA.pdf"
+fetched_from = "https://www.math.ias.edu/~lurie/papers/HA.pdf"
+fetched_at = "2026-12-15T21:25:04Z"
+sha256 = "112b145a95a62daefb8275851cac9ab6430004cfc8f751a33a8d981fd7ad68c3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-15"
+version_note = "author's version of 18 September 2017"
+cited_for = ["3.3, 11.1: pointed objects and the smash product (EnhancedDerivedSheaves §E5:presentability.7)", "12.1–12.3: t-structures generated by a small set (EnhancedDerivedSheaves §E5:presentability.8)"]
