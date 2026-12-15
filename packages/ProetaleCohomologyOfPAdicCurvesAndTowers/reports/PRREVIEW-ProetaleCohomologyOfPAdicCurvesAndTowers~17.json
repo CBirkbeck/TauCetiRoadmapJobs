@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProetaleCohomologyOfPAdicCurvesAndTowers~17",
+  "head": "1218b8b67d9bbbe339a84abd1385af01496e79cc",
+  "pr": 6292,
+  "folder": "ProetaleCohomologyOfPAdicCurvesAndTowers",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 8 changed lines since c50442c. The folder is identical to the previously reviewed head, and the cited supplier folders are unchanged since then. Checked the two changed passages: §1.1 (rational étale cohomology identified with ClassicalAdicEtaleCohomology §1.11; exact, and §1.11's hypotheses hold for locally noetherian X over Q_p and every prime l) and §5.1 (weak formal schemes and dagger generic fibres from AdicSpacesPartIV §§F1.17-F1.18, stated over any complete DVR). Resolved the 9 supplier citations of the two changed Needs lines at this head. Seeded sample: §5.3, which rests on both passages, against CDN-STEIN Prop. 1.11, Cor. 3.46, Prop. 6.1 and §3.3.1; the other sample targets lie outside the change. Also CDN-STEIN §3.1.1 and Remark 1.4 and CDN-CURVES Remarque 0.2(ii). Dependency check: 27 roadmaps, 137 edges, 0 problems. Every automatic check passed. lake env lean on Suggested.lean (unchanged): four sorry warnings only. Record kept: 8 layers, none removed or retitled; nothing changed outside the pull request's own folders. Small corrections, both carried over unrepaired: layer Dependencies, supplier contracts and Scope do not list §1.11 and §§F1.17-F1.18; untouched text: the §5.1 bullet relies on ClassicalAdicEtaleCohomology §4.6, stated only for K finite over Q_p.",
+  "text": "84e49894d8e48a22",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1218b8b67d9bbbe339a84abd1385af01496e79cc",
+   "head": "13933510a9c375045c0f3ea40168763e3bb5a972",
+   "findings": 1,
+   "lines": 9,
+   "folders": [
+    "ProetaleCohomologyOfPAdicCurvesAndTowers"
+   ],
+   "corrections": true,
+   "onto": "ce6a3bfdb88ee24b0a07fed2f20889fb84659841"
+  }
+ }
+}
