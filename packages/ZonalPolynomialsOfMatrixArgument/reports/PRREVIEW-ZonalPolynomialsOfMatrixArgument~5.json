@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZonalPolynomialsOfMatrixArgument~5",
+  "head": "71d18dfee1a9b63e471ebab1f92d518502553daf",
+  "pr": 5621,
+  "folder": "ZonalPolynomialsOfMatrixArgument",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 20 changed lines since 5e03e45. Checked: both non-blocking remarks of the previous report (C01 consumer line, N01 wording in 6.2) are repaired; the consumer line against MatrixVariateDistributionsAndLatentRoots at its open head (cites 3.3, 4.2, 5.4, 5.5); the linked supplier heading against GammaBetaAndLaplaceIntegralsOnMatrixCones on main (sections 1.2, 1.3, 2.1, 2.2, 3.1, 3.2 exist and state what is used; 18 copied definitions and one instance identical); the 6.2 one-box update recomputed at two instances (5/2 = 5/2; 2 against 1 + alpha outside the hypothesis). No seeded-sample target falls in a changed passage. Automatic checks all pass; dependency check 0 problems; Suggested.lean unchanged, elaborates with 35 sorry warnings only; nothing changed outside the folder against the merge base; title and description agree with the head.",
+  "text": "f14211a5f4ca00e9",
+  "supplier_gaps": "add"
+ }
+}
