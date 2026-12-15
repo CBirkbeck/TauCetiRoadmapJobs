@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalAnabelianGeometryPartII~9",
+  "head": "00352bb38d7859fb255d39e5f4901fb49afba115",
+  "pr": 2867,
+  "folder": "LocalAnabelianGeometryPartII",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. The two findings and four corrections of the review of 7f99720 are repaired. Sample: 0.1, 1.3, 1.6, 2.1, 2.3, 2.5, 5.3 checked against Abrashkin 2010 (journal's open copy, printed pages); 5.0, 5.2, 5.5 recomputed and checked against FilteredLocalGaloisGroups; the route of 7.3 checked against Abrashkin 1998 (preprint and Russian original); 8.3, 9.1, 10.2, 10.4 not verifiable (Abrashkin 2000 and Deligne 1984 unreadable), internal consistency only. 14 cross-roadmap citations resolved on main, 27 library names opened at the branch pin and at main's pin. Dependency check: 0 problems. Automatic checks: the TeX scan set aside (code blocks and wrapped code spans); the targeted build did not start for an environment reason and elaboration was not available (lake exe cache get exited 1); the Lean declarations are unchanged since the head that elaborated with three sorry warnings. C01: Tau Ceti at main's pin now declares the absolute upper filtration that Suggested.lean copies. C02: one stale clause of the description.",
+  "text": "4f33cef024a0b309",
+  "supplier_gaps": "add"
+ }
+}
