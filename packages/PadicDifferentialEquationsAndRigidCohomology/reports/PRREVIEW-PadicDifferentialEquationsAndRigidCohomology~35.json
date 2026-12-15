@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicDifferentialEquationsAndRigidCohomology~35",
+  "head": "068d1806b01efdb2ff5828b38a74ad4dcb85d276",
+  "pr": 6292,
+  "folder": "PadicDifferentialEquationsAndRigidCohomology",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since c50442c. Folder unchanged since the previous review (no finding then). Re-checked the two changed Needs lines of RD.4.43 and RD.4.44 against AdicSpacesPartIV F1.17-F1.18 at this head (17 supplier citations tabulated), the seeded Construction targets against Grosse-Kloenne arXiv:1408.3346v1 and Disegni-Liu arXiv:2204.09239v3 (8 locators), the pinned Tau Ceti finite-free-resolution declarations, the description's sentence on this folder, trial merges with #4629 and #5417. Dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; automatic checks all passed. One small correction on changed text (supplier contract omits F1.17/F1.18); three small corrections and one format note on untouched text.",
+  "text": "84e49894d8e48a22",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "068d1806b01efdb2ff5828b38a74ad4dcb85d276",
+   "head": "a2ba4382a28eb42a3f1216c1895c6f714251b346",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "PadicDifferentialEquationsAndRigidCohomology"
+   ],
+   "corrections": true,
+   "onto": "bcf17bbe5b4707767570845de5f43a8474f0115c"
+  }
+ }
+}
