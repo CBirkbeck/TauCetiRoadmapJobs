@@ -5822,62 +5822,7 @@
    ]
   }
  ],
- "gaps": [
-  {
-    "slug": "strict-henselization-g-ring",
-    "supplier": "SchemeAndStackFoundations",
-    "section": "§0.21",
-    "needs": "For a noetherian local G-ring R, prove that the henselization and the strict henselization of R (ModularCurves 4D) are G-rings (Stacks, Tag 07QR), so that R^sh → (R^sh)^∧ is a regular map and the normality of R^sh passes to its completion."
-  },
-  {
-    "slug": "mixed-characteristic-weak-normality",
-    "supplier": "SchemeAndStackFoundations",
-    "section": "§0.26",
-    "needs": "For a reduced excellent ring A flat over a mixed-characteristic complete DVR, prove that weak normality excludes every proper finite birational universal homeomorphism from a reduced scheme, compatibly with localization and completion at closed points."
-  },
-  {
-    "slug": "finite-geometric-fibre-radiciality",
-    "supplier": "SchemeAndStackFoundations",
-    "section": "§0.26",
-    "needs": "For a finite surjection Y → X of finite-type schemes over an algebraically closed field k, prove that singleton geometric fibres over all closed points imply universal injectivity, hence a universal homeomorphism."
-  },
-  {
-    "slug": "absolute-weak-normality-formal",
-    "supplier": "SchemeAndStackFoundations",
-    "section": "§0.26",
-    "needs": "Define absolute weak normality of rings and schemes (AGLR Definition 2.12) and supply scheme absolute weak normalization with its universal property, finiteness for excellent rings with characteristic-zero generic fields, and preservation and descent under regular completion and formal localization maps."
-  },
-  {
-    "slug": "completed-residue-fields-general-universal-homeomorphisms",
-    "supplier": "AdicSpacesPartII",
-    "section": "R0.18",
-    "needs": "For arbitrary analytic pre-adic spaces over Spa(ℚ_p,ℤ_p), prove that a universal homeomorphism identifies completed residue fields and their chosen valuation subrings; for every proper extension of complete valued fields K ⊂ L of characteristic zero, its separation input must produce a complete algebraically closed valued extension C/K for which Spa(L,L⁺) ×_(Spa(K,K⁺)) Spa(C,C⁺) has at least two points, with compatible extending valuation subrings, without assuming L/K finite."
-  },
-  {
-    "slug": "finite-residue-and-integral-stalks",
-    "supplier": "AdicSpacesPartII",
-    "section": "R0.13",
-    "needs": "For a finite morphism of analytic adic spaces locally of finite type over a complete nonarchimedean field K, with no residue-characteristic restriction, prove finiteness of completed residue extensions and identify the source valuation subring with the localization of the target valuation subring’s integral closure at the prime selected by the source point; for a unique prolongation this is the integral closure itself."
-  },
-  {
-    "slug": "analytic-integral-stalks-mod-p",
-    "supplier": "AdicSpacesPartII",
-    "section": "R0.18",
-    "needs": "For any analytic pre-adic space X over Spa(ℚ_p,ℤ_p), any point x and integer n ≥ 1, identify the integral stalk O⁺_(X,x)/pⁿ with K(x)⁺/pⁿ naturally in X, using the chosen valuation subring; no finite-type or finite-map assumption is imposed."
-  },
-  {
-    "slug": "pseudorigid-jacobson-flatness",
-    "supplier": "AdicSpacesPartII",
-    "section": "R0.9 / R0.18",
-    "needs": "For a complete Tate O-algebra A admitting a noetherian ring of definition formally of finite type over the complete DVR O, prove that A is Jacobson–Tate and admits an excellent ring of definition, with maximal-support rank-one valuations dense and rational localizations again pseudoaffinoid (LOU17 Propositions 3.3, 4.6)."
-  },
-  {
-    "slug": "finite-ideal-formal-schemes",
-    "supplier": "AdicSpacesPartIII",
-    "section": "F0.3 / R2.3",
-    "needs": "Using F0.3's FormalScheme, for formal schemes over ℤ_p locally represented by complete separated I-adic rings A with finitely generated I containing p, without noetherian hypotheses, construct the reduction locally Spec((A/I)_red), independently of I and compatibly with open gluing, and extend R2.3's fully faithful comparison to pre-adic spaces with affine formula Spf A ↦ Spa(A,A), compatibly with open gluing and with R2.3 on locally noetherian objects (GLE Convention 1 and Proposition 4.16; SW13 Proposition 2.2.1)."
-  }
-],
+ "gaps": [],
  "sourceIssues": [
   {
    "id": "DiamondsAndVStacksPartII/E1",
