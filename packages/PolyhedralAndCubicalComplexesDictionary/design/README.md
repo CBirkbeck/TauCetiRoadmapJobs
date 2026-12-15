@@ -50,7 +50,10 @@ and specialness.
   when κ > 0, a point of the upper sheet of [x, x] = 1 for the Lorentz form
   [x, y] = x₀y₀ − x₁y₁ − ⋯ − xₙyₙ when κ < 0. The curvature only rescales the distance, by
   κ^(−1/2) or (−κ)^(−1/2). D_κ = π/√κ for κ > 0 and D_κ = ∞ otherwise. Witness: e₁ and e₂ are at
-  distance π/2 in M_1¹ and π/4 in M_4¹.
+  distance π/2 in M_1¹ and π/4 in M_4¹. The Lorentz form is negative definite on the orthogonal
+  complement of a point of ℍⁿ, so lengths and angles of vectors there, as in the links of 5.1, are
+  taken for −[·, ·]. Witness: at (1, 0) ∈ ℍ¹ the vector (0, 1), orthogonal to (1, 0), has
+  [v, v] = −1 and length 1.
 - **Gluing conventions.** A complex is *weak* unless a statement says otherwise: two faces of one
   cell may be glued, while gluing a face to itself by an isometry other than the identity is
   excluded. *Regular* complexes embed every cell; *strict* complexes are regular, and two cells meet
@@ -101,8 +104,9 @@ SpecialFunctionsRankOneSymmetricSpaces 2.1.
 
 API, proved here:
 
-- Each M_κⁿ is a metric space. For κ < 0 this is the statement of SpecialFunctionsRankOneSymmetricSpaces
-  2.1 that arcosh [x, y] is a metric on ℍⁿ, transported to the subtype.
+- Each M_κⁿ is a metric space. For κ < 0 and n ≥ 1 this is the statement of
+  SpecialFunctionsRankOneSymmetricSpaces 2.1 that arcosh [x, y] is a metric on ℍⁿ, transported to
+  the subtype; M_κ⁰ is one point.
 - For κ and κ′ both positive or both negative, the identity of the underlying set is a dilation of ratio
   √(κ/κ′) from M_κⁿ to M_κ′ⁿ (Mathlib `Dilation`), and it carries m-planes to m-planes.
 - *Diameter.* For n ≥ 1 the diameter of M_κⁿ is D_κ: antipodal points realise π/√κ when κ > 0,
@@ -110,7 +114,7 @@ API, proved here:
   and a single point when κ ≤ 0.
 - *Agreement.* For κ > 0 and n ≥ 1, the distance is κ^(−1/2) times the Riemannian distance of the
   round unit sphere (`TauCeti.riemannianEDist_sphere`). For n = 0 the round sphere puts its two
-  points at infinite Riemannian distance, while M_κ⁰ puts them at D_κ. For κ < 0,
+  points at infinite Riemannian distance, while M_κ⁰ puts them at D_κ. For κ < 0 and n ≥ 1,
   SpecialFunctionsRankOneSymmetricSpaces 2.1 identifies arcosh [x, y] with the Riemannian distance
   of the hyperboloid model.
 - *Segments.* For κ ≠ 0 and points x ≠ y with d(x, y) < D_κ, the radial normalisation of the
@@ -300,7 +304,7 @@ complete exactly when there is no infinite ascending chain of cells (Lea13, Theo
   M_0-complex with infinitely many shapes and no infinite ascending chain of cells, in which
   d_K(v_m, v_n) = 2^(1−m) − 2^(1−n) for m ≤ n, so (v_n) is Cauchy, and it has no limit: a point of
   [v_k, v_(k+1)] is at distance at least 2^(−k−1) from every v_n with n ≥ k + 2. Leary's criterion
-  needs unit cells.
+  needs unit cells. (LengthSpacesAndPointedLimitsDictionary 4.2 has the same ray.)
 
 ### Examples
 
@@ -598,11 +602,14 @@ complement in the direction of the affine span of C of the direction of the affi
 κ ≠ 0, let T be the cone in ℝⁿ⁺¹ spanned by C and by the negatives of the points of F, the tangent
 cone of the cone over C at a point over the relative interior of F, and N the orthogonal complement
 in the linear span of C of the linear span of F, for the inner product (κ > 0) or the Lorentz form
-(κ < 0), which is positive definite on N. The *link* Lk(F, C) is the set of unit vectors of T ∩ N with the angle
-metric: the unit tangent vectors at a point of F that are orthogonal to F and point into C. For a
-cell σ of an M_κ-polyhedral complex K, the link Lk(σ, K) is the M_1-polyhedral complex with one
-cell Lk(F, C_λ) for each pair (λ, F) with F a proper face of C_λ and p(F) = σ, in which Lk(F, G)
-and Lk(F′, G′), for faces G ⊋ F of C_λ and G′ ⊋ F′ of C_μ, are glued by the linear part of the
+(κ < 0). Let ⟨·, ·⟩_N be the restriction to N of the Euclidean inner product (κ ≥ 0), respectively
+of the negative −[·, ·] of the Lorentz form (κ < 0); it is positive definite, since for κ < 0 the
+span of F contains a point x of ℍⁿ, with [x, x] = 1 > 0, and the Lorentz form is negative definite
+on the orthogonal complement of x. The *link* Lk(F, C) is the set of vectors v of T ∩ N with
+⟨v, v⟩_N = 1, with the angle metric arccos ⟨u, v⟩_N: the unit tangent vectors at a point of F that
+are orthogonal to F and point into C. For a cell σ of an M_κ-polyhedral complex K, the link
+Lk(σ, K) is the M_1-polyhedral complex with one cell Lk(F, C_λ) for each pair (λ, F) with F a
+proper face of C_λ and p(F) = σ, in which Lk(F, G) and Lk(F′, G′), for faces G ⊋ F of C_λ and G′ ⊋ F′ of C_μ, are glued by the linear part of the
 canonical isometry h : G → G′ of 2.1 whenever it exists and h(F) = F′ (LR24, §2.1.3, pp. 13–14).
 *Needs:* 2.1, 1.2, 1.1, 3.1; Mathlib `Submodule.orthogonal`, `PointedCone`; Tau Ceti
 `PreAbstractSimplicialComplex.link`.
@@ -611,7 +618,7 @@ API, proved here:
 
 - T contains the span of F, so T ∩ N is the orthogonal projection of T to N, a pointed polyhedral
   cone, and Lk(F, C) is a convex M_1-cell (1.2) of dimension dim C − dim F − 1 in the unit sphere
-  of N, spanned by the normalised projections to N of the vertices of C outside F; it does not depend on the chosen point of F, and its faces are the links
+  of (N, ⟨·, ·⟩_N), spanned by the normalised projections to N of the vertices of C outside F; it does not depend on the chosen point of F, and its faces are the links
   Lk(F, G) for the faces G ⊋ F of C. Lk(C, C) is empty, which is why only proper faces index the
   cells of Lk(σ, K): the link of an isolated vertex is the empty complex.
 - Lk(σ, K) satisfies (a) and (b) of 2.1: its gluing is generated by face isometries, and a canonical
@@ -629,6 +636,12 @@ API, proved here:
 - For the arc of length π/4 of the unit circle from e₁ to (e₁ + e₂)/√2, the link of the vertex e₁
   is one point, the direction e₂, although the cone over the arc meets the normal line ℝe₂ only
   in 0: this is why T contains the negatives of the points of F.
+- In M_(−1)¹, for the segment C from (1, 0) to (cosh 1, sinh 1) and F = {(1, 0)}, N = ℝ(0, 1),
+  T ∩ N = ℝ≥0(0, 1) and [(0, 1), (0, 1)] = −1, so the link is the one point (0, 1), of dimension
+  1 − 0 − 1 = 0; unit vectors taken for the Lorentz form itself would make it empty. In M_(−1)², at
+  the vertex (1, 0, 0) of the triangle with further vertices (cosh 1, sinh 1, 0) and
+  (cosh 1, sinh 1·cos θ, sinh 1·sin θ), 0 < θ < π, the link is an arc of length θ, the angle of the
+  triangle there.
 - At a vertex of `[0,1]³` the link is the spherical octant triangle, with pairwise distances π/2
   between its vertices; the link of an edge of the cube is an arc of length π/2.
 - The link of an edge of a triangle in ℝ² is a single point.
@@ -668,8 +681,8 @@ API, proved here:
 
 ### Examples
 
-Polygon corners, the square tiling, the cube and its boundary, the one-square torus, roses, two
-squares glued along two consecutive edges.
+Polygon corners, the square tiling, the cube and its boundary, a hyperbolic segment and a
+hyperbolic triangle, the one-square torus, roses, two squares glued along two consecutive edges.
 
 ### Dependencies
 
@@ -830,9 +843,11 @@ API, proved here:
 
 Cited, not proved here: this is Gromov's link condition, under which the ℓ² metric is locally CAT(0)
 (Bridson–Haefliger, Theorem II.5.20, in finite dimension; LR24, Lemma 2.2, p. 14, for cubical
-complexes). Leary proves the simply connected case
-for cubical complexes of any dimension (Lea13, Theorem B.8, p. 28) and passes from cube complexes to
-cubical complexes by subdivision (Lea13, Corollary C.11, p. 33).
+complexes). Leary proves it for cube complexes of any dimension: a cube complex is locally CAT(0)
+exactly when its vertex links are flag simplicial complexes (Lea13, Theorem C.9, p. 33). His proof
+subdivides twice to a cubical complex (Lea13, Proposition C.6, p. 31) and applies the simply
+connected case for cubical complexes (Lea13, Theorem B.8, p. 28) to its universal cover; the second
+cubical subdivision of a locally CAT(0) cube complex is cubical (Lea13, Corollary C.11, p. 33).
 
 **Checks.**
 
@@ -859,10 +874,11 @@ API, proved here:
   connected (`TauCeti.simplyConnectedSpace_prod_iff`).
 
 Cited, not proved here: the ℓ² metric of a CAT(0) cube complex is CAT(0) in the sense of
-CATZeroSpaces (Lea13, Theorems B.8 and C.4, pp. 28 and 31; Bridson–Haefliger, Theorem II.5.20 with
-the Cartan–Hadamard theorem, in finite dimension), and complete exactly when there is no infinite
-ascending chain of cubes (Lea13, Theorem A.6, p. 24, which applies because a CAT(0) cube complex
-is a connected cubical complex, Theorem C.4, p. 31).
+CATZeroSpaces (Lea13, Theorem C.9, p. 33, whose proof shows that the universal cover of a cube
+complex with flag simplicial vertex links is CAT(0), through Theorem B.8, p. 28; Bridson–Haefliger,
+Theorem II.5.20 with the Cartan–Hadamard theorem, in finite dimension), and complete exactly when
+there is no infinite ascending chain of cubes (Lea13, Theorem A.6, p. 24, which applies because a
+cube complex that is CAT(0) as a metric space is a connected cubical complex, Theorem C.4, p. 31).
 
 **Checks.**
 
@@ -881,7 +897,7 @@ For a cube complex X, d₂ is the string pseudometric of 2.2, built from the Euc
 each cube, and d₁ is the same construction with the ℓ¹ distance on each cube, which cube isometries
 preserve. The *combinatorial distance* between two vertices is the least number of edges of an edge
 path joining them, ∞ when there is none: the distance `TauCeti.SerreGraph.dist` of the 1-skeleton
-graph (4.1) between joined vertices (Mun25, §2.2, p. 8, for the ℓ² metric and the graph metric;
+graph (4.1) between joined vertices (Mun25, §2.2, pp. 8–9, for the ℓ² metric and the graph metric;
 Cha07, §2.4, p. 7). *Needs:* 2.2, 4.1, 4.2; Mathlib `PiLp`, `PseudoEMetricSpace`; Tau Ceti
 `TauCeti.SerreGraph.dist`.
 
@@ -929,8 +945,9 @@ API, proved here:
 - Every group has FW_0: a 0-dimensional CAT(0) cube complex is connected, hence a point.
 
 Cited, not proved here: property FW_1 is Serre's property FA (Mun25, p. 2), and finite groups have
-FW (Lea13, Theorem B.11, p. 29, for cubical complexes, with Theorem C.4, p. 31, that CAT(0) cube
-complexes are cubical).
+FW (Lea13, Theorem B.11, p. 29, for CAT(0) cubical complexes, with the remark of 7.2, from Lea13,
+Theorems C.9 and C.4, pp. 33 and 31, that CAT(0) cube complexes are CAT(0) as metric spaces and
+cubical).
 
 **Checks.**
 
@@ -1158,7 +1175,7 @@ simple cube complex: *A-special* asks for the four hyperplane conditions; *HW-sp
 embedded hyperplanes, no direct self-osculation and no inter-osculation, which is HW08's "special";
 *C-special* asks for embedded hyperplanes, a 1-skeleton that is a bipartite graph without loops, no
 self-osculation and no inter-osculation (HW08, Definitions 3.1–3.2, pp. 9–10, and Theorem 1.1,
-p. 2; Lin25, §2). By these definitions a cube complex is special exactly when it is nonpositively
+p. 2). By these definitions a cube complex is special exactly when it is nonpositively
 curved and A-special, and special complexes are HW-special. *Needs:* 8.2, 7.1, 9.2, 6.3.
 
 API, proved here:
@@ -1168,6 +1185,13 @@ API, proved here:
   edges, parallelism of oriented edges, self-intersection, crossing and osculation are all read in
   the squares of X, and the 1-skeleton is that of X² (HW08, Remark 3.4, p. 11). Being special is
   not read in X², which need not be nonpositively curved.
+- *Salvetti complexes.* For every simple graph Γ, finite or not, S_Γ is special (HW08, Example 3.3,
+  pp. 10–11). It is nonpositively curved (9.2). The edges of each cube carry distinct labels, so no
+  hyperplane meets a cube in two midcubes and the hyperplanes are embedded. The oriented wall of each
+  oriented loop s is that loop alone, so the hyperplanes are two-sided and none directly
+  self-osculates. The hyperplanes of s and t cross exactly when s and t are adjacent in Γ, every
+  pair of germs s^±, t^± then spanning a corner of their torus square, and osculate exactly when s
+  and t are not adjacent, so no two hyperplanes inter-osculate.
 
 Cited, not proved here: for nonpositively curved X, X is special exactly when there is a local
 isometry (6.3) from X to S_Γ for some graph Γ (HW08, Theorem 4.2, p. 16, with Remark 2.10, p. 7;
@@ -1176,11 +1200,10 @@ p. 2).
 
 **Checks.**
 
-- S_Γ is special (HW08, Example 3.3, pp. 10–11): the oriented wall of each oriented loop is that loop
-  alone, so hyperplanes are embedded and two-sided and nothing self-osculates directly; the
-  hyperplanes of s and t cross exactly when s and t are adjacent, and osculate exactly when they are
-  not. Every hyperplane indirectly self-osculates, at (v; s⁺, s⁻). The identity of S_Γ is a local
-  isometry.
+- In S_Γ every hyperplane indirectly self-osculates, at (v; s⁺, s⁻): the two germs of the loop s
+  span no corner of a square and lie in different oriented walls. So S_Γ, special by the API above,
+  is not C-special once Γ has a vertex; a definition of special that forbade every self-osculation
+  would reject it. The identity of S_Γ is a local isometry.
 - The one-square torus and the roses are special.
 - The Klein-bottle square is nonpositively curved and neither special nor HW-special: the
   hyperplane of a directly self-osculates (8.2).
@@ -1317,8 +1340,8 @@ Not treated here:
 - Bridson's theorem that connected complexes with finitely many shapes are complete geodesic spaces
   (Bridson–Haefliger, Theorem I.7.50), Leary's completeness criterion for cubical complexes and
   all-right simplicial complexes (Lea13, Theorem A.6), Gromov's link condition (Bridson–Haefliger,
-  Theorem II.5.20; Lea13, Theorem B.8), the CAT(0) property of CAT(0) cube complexes and Sageev's
-  construction. No roadmap owns them. A roadmap on them would rest on this one and on
+  Theorem II.5.20; Lea13, Theorems B.8 and C.9), the CAT(0) property of CAT(0) cube complexes and
+  Sageev's construction. No roadmap owns them. A roadmap on them would rest on this one and on
   CATZeroSpaces, which treats CAT(0) spaces but neither polyhedral complexes nor CAT(κ) for κ ≠ 0,
   which the link condition uses for links, nor the passage from local to global nonpositive
   curvature (the Cartan–Hadamard theorem), which the CAT(0) property uses;
@@ -1407,7 +1430,8 @@ Not treated here:
 
 - 2.1: the Lorentz form, the hyperboloid ℍⁿ ⊂ ℝⁿ⁺¹ with time coordinate 0 (`hyperboloid`), the
   distance arcosh [x, y] (`hyperbolicDist`), the statement that it is a metric on ℍⁿ, and its
-  identification with the Riemannian distance of the hyperboloid model. Used in 1.1 for κ < 0.
+  identification with the Riemannian distance of the hyperboloid model, all for n ≥ 1. Used in 1.1
+  for κ < 0 and n ≥ 1.
 
 ## References
 

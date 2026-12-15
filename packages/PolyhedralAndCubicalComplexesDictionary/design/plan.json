@@ -39,7 +39,7 @@
       {
        "name": "TauCeti.ModelSpace.instMetricSpace",
        "role": "structure",
-       "statement": "M_κⁿ is a metric space; for κ < 0 by SpecialFunctionsRankOneSymmetricSpaces 2.1."
+       "statement": "M_κⁿ is a metric space; for κ < 0 and n ≥ 1 by SpecialFunctionsRankOneSymmetricSpaces 2.1; M_κ⁰ is one point."
       },
       {
        "name": "TauCeti.ModelSpace.dilation",
@@ -699,7 +699,7 @@
      "id": "5.1",
      "kind": "construction",
      "name": "TauCeti.PolyhedralComplex.link",
-     "statement": "Lk(F, C) is the set of unit vectors of T ∩ N, T the tangent cone at a point of the relative interior of F (κ = 0) or the cone spanned by C and the negatives of the points of F (κ ≠ 0) and N the orthogonal complement of the span of F in that of C, with the angle metric. Lk(σ, K) is the M_1-complex with a cell Lk(F, C_λ) for each (λ, F) with F a proper face of C_λ and p(F) = σ, glued by linear parts of canonical isometries h with h(F) = F′.",
+     "statement": "Lk(F, C) is the set of vectors v of T ∩ N with ⟨v, v⟩_N = 1, with the angle metric arccos ⟨u, v⟩_N, where T is the tangent cone at a point of the relative interior of F (κ = 0) or the cone spanned by C and the negatives of the points of F (κ ≠ 0), N is the orthogonal complement of the span of F in that of C, and ⟨·, ·⟩_N is the Euclidean inner product (κ ≥ 0) or the negative −[·, ·] of the Lorentz form (κ < 0), positive definite on N because the span of F contains a point of ℍⁿ. Lk(σ, K) is the M_1-complex with a cell Lk(F, C_λ) for each (λ, F) with F a proper face of C_λ and p(F) = σ, glued by linear parts of canonical isometries h with h(F) = F′.",
      "hypotheses": [
       "K : PolyhedralComplex κ",
       "σ a cell of K"
@@ -721,7 +721,7 @@
       {
        "name": "TauCeti.ModelSpace.ConvexCell.link",
        "role": "structure",
-       "statement": "For a proper face F, Lk(F, C) is a convex M_1-cell of dimension dim C − dim F − 1, independent of the point, with faces Lk(F, G) for G ⊋ F; Lk(C, C) is empty, so an isolated vertex has the empty link."
+       "statement": "For a proper face F, Lk(F, C) is a convex M_1-cell of dimension dim C − dim F − 1 in the unit sphere of (N, ⟨·, ·⟩_N), independent of the point, with faces Lk(F, G) for G ⊋ F; Lk(C, C) is empty, so an isolated vertex has the empty link."
       },
       {
        "name": "TauCeti.PolyhedralComplex.link_isComplex",
@@ -759,6 +759,11 @@
        "name": "spherical_arc",
        "kind": "degenerate",
        "statement": "The arc of length π/4 from e₁ to (e₁ + e₂)/√2 has a one-point link at e₁, though the cone over the arc meets the normal line ℝe₂ only in 0."
+      },
+      {
+       "name": "hyperbolic_segment",
+       "kind": "computation",
+       "statement": "In M_(−1)¹ the segment from (1, 0) to (cosh 1, sinh 1) has at (1, 0) the one-point link {(0, 1)}, since N = ℝ(0, 1) and [(0, 1), (0, 1)] = −1; unit vectors for the Lorentz form itself would give the empty link. In M_(−1)², the triangle with vertices (1, 0, 0), (cosh 1, sinh 1, 0) and (cosh 1, sinh 1·cos θ, sinh 1·sin θ), 0 < θ < π, has at (1, 0, 0) an arc of length θ as link."
       }
      ]
     },
@@ -1132,7 +1137,7 @@
      ],
      "locator": {
       "source": "Mun25",
-      "where": "§2.2, p. 8; Cha07 §2.4, p. 7"
+      "where": "§2.2, pp. 8–9; Cha07 §2.4, p. 7"
      },
      "prerequisites": [
       "target:2.2",
@@ -1504,7 +1509,7 @@
      ],
      "locator": {
       "source": "HW08",
-      "where": "Definitions 3.1–3.2, pp. 9–10; Remark 3.4, p. 11; Theorem 1.1, p. 2; Lin25 §2"
+      "where": "Definitions 3.1–3.2, pp. 9–10; Remark 3.4, p. 11; Example 3.3, pp. 10–11; Theorem 1.1, p. 2"
      },
      "prerequisites": [
       "target:8.2",
@@ -1517,13 +1522,18 @@
        "name": "TauCeti.CubeComplex.isASpecial_iff_twoSkeleton",
        "role": "characterisation",
        "statement": "A simple cube complex X has a simple 2-skeleton X², and X is A-special, HW-special or C-special exactly when X² is: walls, self-intersection, crossing and osculation are read in squares (HW08 Remark 3.4, p. 11). Special is not read in X², which need not be nonpositively curved."
+      },
+      {
+       "name": "TauCeti.salvettiComplex.isSpecial",
+       "role": "example",
+       "statement": "For every simple graph Γ, finite or not, S_Γ is special (HW08 Example 3.3, pp. 10–11): nonpositively curved (9.2); cube edges carry distinct labels, so hyperplanes are embedded; the oriented wall of each oriented loop is that loop alone, so hyperplanes are two-sided and none directly self-osculates; the hyperplanes of s and t cross exactly when s, t are adjacent and osculate exactly when they are not."
       }
      ],
      "tests": [
       {
        "name": "salvetti",
        "kind": "computation",
-       "statement": "S_Γ is special; every hyperplane indirectly self-osculates at (v; s⁺, s⁻); the identity is a local isometry."
+       "statement": "Every hyperplane of S_Γ indirectly self-osculates at (v; s⁺, s⁻): the germs span no corner and lie in different oriented walls; so S_Γ is special but not C-special once Γ has a vertex. The identity is a local isometry."
       },
       {
        "name": "torus_roses",
