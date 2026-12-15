@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomology~12",
+  "head": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+  "pr": 6292,
+  "folder": "ClassicalAdicEtaleCohomology",
+  "date": "2026-12-14",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 54 changed lines since c50442c. Checked: the new Section 1.11 (every statement and Check recomputed, adversarial table with values), the six re-pointed Needs entries (AdicSpacesPartIV R4.3, R4.4, R4.8) and the pointer sentences, against main as it is now and this head; every supplier citation of the changed sections resolved; Jannsen 1988 and Kedlaya-Liu locators read; seeded sample lies in untouched text (3.3 checked where 1.11 names it); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with four sorry warnings only. Folder text unchanged since the previous review, whose small corrections and format notes are carried over.",
+  "text": "ffdbdb8d1325f298",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "17bb72ade3fdd06af3e9a8d3fa5aed65fbe31c8a",
+   "head": "e13bbdecaa867e25c5c2a8d4942915e8fc54e5c2",
+   "findings": 2,
+   "lines": 9,
+   "folders": [
+    "ClassicalAdicEtaleCohomology"
+   ],
+   "corrections": true,
+   "onto": "01f9e38e807093f5efdae8ab331276704b45f2d3"
+  }
+ }
+}
