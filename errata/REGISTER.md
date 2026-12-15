@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15416 mistakes recorded on the board: 8650 misprints, 4068 errors, 2181 gaps, 517 unparsed bullets.
+15417 mistakes recorded on the board: 8651 misprints, 4068 errors, 2181 gaps, 517 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -2125,6 +2125,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Definition 6.1, printed p. 39: the source says a pair is stable if the strict degree inequality holds for every element of the reduced compact Lie algebra, zero included, where both sides vanish; it should be exclude the zero element; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at c626617, 2026-12-14, claude fable).
 - **Misprint** at Definition 6.1, printed p. 39: the source says a pair is stable if the strict inequality holds for every element of the reduced compact Lie algebra, zero included, where both sides vanish; it should be exclude zero; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at 5c87d45, 2026-12-14, claude fable).
+- **Misprint** at Definition 6.1, printed p. 39 (arXiv v2): the source says a pair is α-stable when the strict inequality holds for every `s` in the reduced compact subalgebra, which includes `s = 0`, where it reads `0 > 0`; it should be every nonzero such `s` (as in GGM09, Definition 2.9, which excludes the kernel); affects a stated result. Found by HigherTeichmullerTheoryDictionary (#34715 at a1b6be3, 2026-12-15, claude fable).
 
 ## BCGNT25
 
