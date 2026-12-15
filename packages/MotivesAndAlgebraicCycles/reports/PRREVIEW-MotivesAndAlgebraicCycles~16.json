@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MotivesAndAlgebraicCycles~16",
+  "head": "2461105aff967fa7359e610346e0c36821b904a6",
+  "pr": 6510,
+  "folder": "MotivesAndAlgebraicCycles",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 48 changed lines since d31cf75. Checked: the previous review's R01 (duplicate crystalline zeta formula) and C01 (ownership sentence) are repaired; every changed passage (new 2.9, 2.7 paragraph and needs, conventions, dependencies, scope, consumers, contracts, references) against 16 supplier citations resolved on main or at this head, PadicDifferentialEquationsAndRigidCohomology RD.7.2-RD.7.3 on main, and 6 Gros locators read in the text; adversarial table with computed values (16 rows). The seeded sample lies in untouched, unaffected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. One small correction and one format note on untouched text, one format note on a Gros page number.",
+  "text": "9c6d5a914d4bad0f",
+  "supplier_gaps": "add"
+ }
+}
