@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelRegulators~16",
+  "head": "05a36275320d02c4edc2277eaad4f0cc5fe361e6",
+  "pr": 4856,
+  "folder": "BorelRegulators",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 5,
+  "notes": "incremental re-review of 0 changed lines since a2703e5; this round checked the pull request's title and description against the head: 154 gap declarations (154 slugs in 27 READMEs plus 3 unlabelled contracts, less the 3 the description names as uncounted), 28 consumer roadmaps, 51 README and 12 Lean files recomputed from the diff against the merge base and found as stated; per-roadmap counts spot-checked; no sentence on this folder contradicted. Supplier citations re-resolved (AdelicAlgebraicGroups §§1.2, 2.4, 2.8; ArithmeticGaloisDuality §R02.4.7; ClassicalArithmeticCompletion §§7.26, 7.44). Dependency check: 0 problems. Automatic checks all pass. Suggested.lean elaborates with four sorry warnings only. Seeded sample falls in no changed passage. Five format notes carried, none blocking; the count of 106 new units was not recounted unit by unit.",
+  "text": "b36326def95c4e94",
+  "supplier_gaps": "add"
+ }
+}
