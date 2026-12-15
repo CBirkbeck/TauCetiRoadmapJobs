@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FactorRigidity~4",
+  "head": "98088af9131e53f0627d61f64b0f158107fa49ad",
+  "pr": 6303,
+  "folder": "FactorRigidity",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "review of the change against main: 23 changed lines since c5d46a6. The folder is unchanged since the previous review; ClassicalErgodicTheory §0.9 was re-read at this head (reworded, same notion) against the Convention, the contract row and the six Needs lines. Seeded sample checked where it falls in changed or affected text: 6.2, 7.1, 8.3, 8.4 (Anantharaman-Popa 12.2.2/12.2.4/12.2.6, 18.2.1-18.2.3, 18.3.3; Gaboriau II.6, II.8, III.3; Popa I 3.3, 3.5, 4.1-4.5), 27 locators read. 13 supplier citations resolved on main or at the head; dependency check 0 problems; automatic checks all pass; Suggested.lean elaborates with sorry warnings only. Seven small corrections (two on the change, five on untouched text) and one format note, all carried from the previous review, none blocking.",
+  "text": "2b2536cce285cc6c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "98088af9131e53f0627d61f64b0f158107fa49ad",
+   "head": "74e5edd86d969c49949ff1a0d2d402e121949a9c",
+   "findings": 2,
+   "lines": 13,
+   "folders": [
+    "FactorRigidity"
+   ],
+   "corrections": true,
+   "onto": "1b6386334cc377dbf95ead04ab8b7692b67e3c34"
+  }
+ }
+}
