@@ -310,6 +310,11 @@
        "name": "infinite_fan",
        "kind": "non-example",
        "statement": "In the infinite fan, ⋃ᵢ [0, 1/(i+1)) on the i-th segment is weakly open and contains no d_K-ball: the topologies differ."
+      },
+      {
+       "name": "ray_halving_edges",
+       "kind": "non-example",
+       "statement": "The ray of edges of lengths 2^(−n) has no infinite ascending chain of cells, and (v_n) is d_K-Cauchy with no limit: Leary's completeness criterion (Lea13 Theorem A.6) needs unit cubes or all-right simplices, and Bridson's theorem needs finitely many shapes and connectedness."
       }
      ]
     }
@@ -569,7 +574,7 @@
      ],
      "locator": {
       "source": "HW08",
-      "where": "Definition 2.1, p. 4; Mun25 §2.2, p. 7; Lea13 introduction"
+      "where": "Definition 2.1, p. 4; Mun25 §2.2, p. 7; Lea13 Appendix C, p. 29, and Appendix A, p. 23"
      },
      "prerequisites": [
       "target:2.1",
@@ -590,12 +595,12 @@
       {
        "name": "TauCeti.CubeComplex.prod",
        "role": "construction",
-       "statement": "X × Y is a cube complex of dimension dim X + dim Y; for finite Y its space is the product space."
+       "statement": "X × Y is a cube complex, of dimension dim X + dim Y when X and Y are nonempty (the empty complex has dimension 0); for finite Y its space is the product space."
       },
       {
        "name": "TauCeti.CubeComplex.oneSkeleton",
        "role": "comparison",
-       "statement": "1-dimensional cube complexes are Serre graphs; 2-dimensional ones are polygonal complexes with 4-sided faces."
+       "statement": "Cube complexes of dimension at most 1 correspond to Serre graphs; those of dimension at most 2 correspond to polygonal complexes with 4-sided faces, a cube complex giving one polygonal complex and eight choices of starting corner and direction per face giving the same cube complex."
       }
      ],
      "tests": [
@@ -694,7 +699,7 @@
      "id": "5.1",
      "kind": "construction",
      "name": "TauCeti.PolyhedralComplex.link",
-     "statement": "Lk(F, C) is the set of unit vectors of T ∩ N, T the tangent cone at a point of the relative interior of F (κ = 0) or the cone spanned by C and the negatives of the points of F (κ ≠ 0) and N the orthogonal complement of the span of F in that of C, with the angle metric. Lk(σ, K) is the M_1-complex with a cell Lk(F, C_λ) for each (λ, F) with p(F) = σ, glued by linear parts of canonical isometries h with h(F) = F′.",
+     "statement": "Lk(F, C) is the set of unit vectors of T ∩ N, T the tangent cone at a point of the relative interior of F (κ = 0) or the cone spanned by C and the negatives of the points of F (κ ≠ 0) and N the orthogonal complement of the span of F in that of C, with the angle metric. Lk(σ, K) is the M_1-complex with a cell Lk(F, C_λ) for each (λ, F) with F a proper face of C_λ and p(F) = σ, glued by linear parts of canonical isometries h with h(F) = F′.",
      "hypotheses": [
       "K : PolyhedralComplex κ",
       "σ a cell of K"
@@ -716,7 +721,7 @@
       {
        "name": "TauCeti.ModelSpace.ConvexCell.link",
        "role": "structure",
-       "statement": "Lk(F, C) is a convex M_1-cell of dimension dim C − dim F − 1, independent of the point, with faces Lk(F, G) for G ⊋ F."
+       "statement": "For a proper face F, Lk(F, C) is a convex M_1-cell of dimension dim C − dim F − 1, independent of the point, with faces Lk(F, G) for G ⊋ F; Lk(C, C) is empty, so an isolated vertex has the empty link."
       },
       {
        "name": "TauCeti.PolyhedralComplex.link_isComplex",
@@ -847,13 +852,21 @@
       "tauceti:TauCeti.SerreGraph.segment",
       "tauceti:TauCeti.StallingsGraph",
       "tauceti:TauCeti.StallingsGraph.IsFolded",
-      "tauceti:TauCeti.StallingsGraph.toRose"
+      "tauceti:TauCeti.StallingsGraph.toRose",
+      "tauceti:TauCeti.SerreGraph.toQuiver",
+      "tauceti:TauCeti.SerreGraph.Hom.toPrefunctor",
+      "mathlib:Prefunctor.IsCovering"
      ],
      "api": [
       {
        "name": "TauCeti.SerreGraph.Hom.IsImmersion.comp",
        "role": "closure",
        "statement": "Immersions and coverings compose; isomorphisms are coverings."
+      },
+      {
+       "name": "TauCeti.SerreGraph.Hom.isCovering_iff_toPrefunctor",
+       "role": "comparison",
+       "statement": "A morphism is a covering exactly when its prefunctor on the quivers of darts is a Mathlib Prefunctor.IsCovering: stars are the darts at a vertex, and reversal carries stars onto costars compatibly with f."
       },
       {
        "name": "TauCeti.SerreGraph.Hom.IsImmersion.isReduced_map",
@@ -1009,7 +1022,7 @@
      ],
      "locator": {
       "source": "HW08",
-      "where": "Definition 2.1, p. 4; Mun25 §2.2, p. 8; Cha07 §2.4, pp. 7–8"
+      "where": "Definition 2.1, p. 4; Mun25 §2.2, p. 8; Cha07 §2.4, pp. 7–8; LR24 Lemma 2.2, p. 14 (the link condition, cited)"
      },
      "prerequisites": [
       "target:5.2",
@@ -1074,7 +1087,7 @@
      ],
      "locator": {
       "source": "HW08",
-      "where": "Definition 2.1, p. 4; Mun25 §2.2, p. 8; LR24 Lemma 2.2, p. 14"
+      "where": "Definition 2.1, p. 4; Mun25 §2.2, p. 8"
      },
      "prerequisites": [
       "target:7.1",
@@ -1113,7 +1126,7 @@
      "id": "7.3",
      "kind": "theorem",
      "name": "TauCeti.CubeComplex.l1EDist_eq_combinatorialDist",
-     "statement": "d₂ is the string pseudometric of 2.2 and d₁ the same with the ℓ¹ distance on cubes; the combinatorial distance is TauCeti.SerreGraph.dist on the 1-skeleton graph between joined vertices and ∞ otherwise. On vertices d₁ equals the combinatorial distance; d₂ ≤ d₁ always, and d₁ ≤ √n·d₂ when dim X ≤ n.",
+     "statement": "d₂ is the string pseudometric of 2.2 and d₁ the same with the ℓ¹ distance on cubes; the combinatorial distance is TauCeti.SerreGraph.dist on the 1-skeleton graph between joined vertices and ∞ otherwise. On vertices d₁ equals the combinatorial distance; d₂ ≤ d₁ always, and d₁ ≤ √n·d₂ when dim X ≤ n for some n ≥ 1.",
      "hypotheses": [
       "X : CubeComplex"
      ],
@@ -1138,7 +1151,7 @@
       {
        "name": "TauCeti.CubeComplex.l2EDist_le_l1EDist",
        "role": "estimate",
-       "statement": "d₂ ≤ d₁ ≤ √n·d₂ in dimension at most n."
+       "statement": "d₂ ≤ d₁ ≤ √n·d₂ in dimension at most n, for n ≥ 1; at n = 0 two 0-cubes give ∞ ≤ √0·∞ = 0, false in ℝ≥0∞."
       },
       {
        "name": "TauCeti.CubeComplex.combinatorialDist",
@@ -1234,13 +1247,13 @@
      "id": "8.1",
      "kind": "construction",
      "name": "TauCeti.CubeComplex.Hyperplane",
-     "statement": "A midcube of [0,1]^k is {x_i = 1/2}. The midcube complex Υ(X) has a cube for each midcube of each C_λ, glued along transverse faces by canonical isometries; hyperplanes are its connected components with their maps to X; dual edges, elementary parallelism, oriented walls, walls and carriers.",
+     "statement": "A midcube of [0,1]^k is {x_i = 1/2}. The midcube complex Υ(X) has a cube for each midcube of each C_λ, glued along transverse faces by canonical isometries; hyperplanes are its connected components with their maps to X; dual edges, elementary parallelism, oriented walls, walls and carriers. The carrier is the union of the cubes with a midcube in H: the image of Munro's carrier immersion H × [−1,1] → X and the closure of Haglund–Wise's open cubical neighbourhood.",
      "hypotheses": [
       "X : CubeComplex"
      ],
      "locator": {
       "source": "HW08",
-      "where": "Definitions 2.2–2.3, p. 5, and 3.1, p. 9; Mun25 §2.2, p. 8"
+      "where": "Definitions 2.2–2.3, p. 5, and 3.1, p. 9; Mun25 §2.2 and Theorem 2.1, p. 8"
      },
      "prerequisites": [
       "target:4.1",
@@ -1278,7 +1291,7 @@
       {
        "name": "torus",
        "kind": "computation",
-       "statement": "The one-square torus has two hyperplanes, one-edge circles crossing once."
+       "statement": "The one-square torus has two hyperplanes, one-edge circles crossing once. The carrier of each is the whole torus; the carrier immersion from the annulus sends both boundary circles onto the other loop, so it is not an embedding."
       },
       {
        "name": "cube",
@@ -1362,7 +1375,9 @@
       "mathlib:PresentedGroup",
       "mathlib:PresentedGroup.toGroup",
       "mathlib:FreeGroup",
-      "mathlib:Subgroup.normalClosure"
+      "mathlib:Subgroup.normalClosure",
+      "mathlib:CoxeterMatrix",
+      "tauceti:TauCeti.ArtinGroup"
      ],
      "api": [
       {
@@ -1374,6 +1389,11 @@
        "name": "TauCeti.RightAngledArtinGroup.equivOrdered",
        "role": "presentation",
        "statement": "One relator per edge (s < t for a linear order) presents the same group."
+      },
+      {
+       "name": "TauCeti.RightAngledArtinGroup.equivArtinGroup",
+       "role": "comparison",
+       "statement": "A_Γ is isomorphic, generator to generator, to TauCeti.ArtinGroup of the Coxeter matrix with 1 on the diagonal, 2 on edges and 0 on distinct non-adjacent pairs: the relators for 2 are ⁅s, t⁆ and those for 0 and 1 are trivial."
       }
      ],
      "tests": [
@@ -1404,7 +1424,7 @@
      ],
      "locator": {
       "source": "Cha07",
-      "where": "§2.6, pp. 9–10; HW08 Definition 2.12, pp. 7–8"
+      "where": "§2.6, pp. 9–10; HW08 Definition 2.12, pp. 7–8; Hat02 §1.2, Proposition 1.26 (a), p. 50, and Corollary 1.28, p. 52"
      },
      "prerequisites": [
       "target:9.1",
@@ -1415,7 +1435,19 @@
       "target:3.3",
       "tauceti:TauCeti.PresentationComplex",
       "tauceti:TauCeti.PresentationComplex.attachingLoop",
-      "tauceti:TauCeti.PresentationComplex.fundamentalGroupMulEquiv"
+      "tauceti:TauCeti.PresentationComplex.fundamentalGroupMulEquiv",
+      "mathlib:PresentedGroup",
+      "mathlib:FundamentalGroup.mul_def",
+      "tauceti:TauCeti.TwoCellAttachment",
+      "tauceti:TauCeti.TwoCellAttachment.map_incl_fromPath",
+      "tauceti:TauCeti.TwoCellAttachment.surjective_map_incl",
+      "tauceti:TauCeti.TwoCellAttachment.exists_comp_incl_eq_iff",
+      "tauceti:TauCeti.WedgeSum.lift",
+      "tauceti:TauCeti.WedgeSum.circleFundamentalGroupMulEquiv",
+      "tauceti:TauCeti.WedgeSum.circleFundamentalGroupMulEquiv_expLoop",
+      "tauceti:Circle.expLoop",
+      "tauceti:TauCeti.classifyingSpace",
+      "tauceti:TauCeti.classifyingSpaceFundamentalGroupMulEquiv"
      ],
      "api": [
       {
@@ -1424,9 +1456,14 @@
        "statement": "Link(v) is simplicial and flag, so S_Γ is nonpositively curved."
       },
       {
+       "name": "TauCeti.TwoCellAttachment.wedgeCircleFundamentalGroupMulEquiv",
+       "role": "comparison",
+       "statement": "For loops γ_i at the wedge point of the wedge of circles indexed by S, of classes w_i in FreeGroup S, π₁ of TauCeti.TwoCellAttachment γ is PresentedGroup of the range of w, the s-th circle going to s (Hat02 Proposition 1.26 (a), p. 50, Corollary 1.28, p. 52); by the argument of PresentationComplex.fundamentalGroupMulEquiv, whose attaching loops are unspecified representatives."
+      },
+      {
        "name": "TauCeti.salvettiComplex.fundamentalGroupMulEquiv",
        "role": "headline",
-       "statement": "The 2-skeleton is homeomorphic to the presentation complex of one relator per edge, so π₁(S_Γ, v) ≃* A_Γ by 3.3."
+       "statement": "The 2-skeleton is homeomorphic to the TauCeti.TwoCellAttachment of the wedge of circles indexed by V along the counterclockwise boundary loops of the squares, of classes t⁻¹s⁻¹ts (Mathlib multiplies in the reverse order of concatenation), conjugates of ⁅s, t⁆⁻¹; with the two-cell statement and 3.3, π₁(S_Γ, v) ≃* A_Γ."
       },
       {
        "name": "TauCeti.salvettiComplex.dimension",
@@ -1438,7 +1475,7 @@
       {
        "name": "one_edge",
        "kind": "computation",
-       "statement": "One edge: the one-square torus, link the 4-cycle, π₁ = ℤ²; not CAT(0)."
+       "statement": "One edge: the one-square torus, link the 4-cycle, π₁ = ℤ²; not CAT(0). The boundary loop has class t⁻¹s⁻¹ts, not s t s⁻¹ t⁻¹; both present ℤ²."
       },
       {
        "name": "isolated_vertices",
@@ -1467,7 +1504,7 @@
      ],
      "locator": {
       "source": "HW08",
-      "where": "Definitions 3.1–3.2, pp. 9–10; Theorem 1.1, p. 2; Lin25 §2"
+      "where": "Definitions 3.1–3.2, pp. 9–10; Remark 3.4, p. 11; Theorem 1.1, p. 2; Lin25 §2"
      },
      "prerequisites": [
       "target:8.2",
@@ -1477,9 +1514,9 @@
      ],
      "api": [
       {
-       "name": "TauCeti.CubeComplex.isSpecial_iff",
+       "name": "TauCeti.CubeComplex.isASpecial_iff_twoSkeleton",
        "role": "characterisation",
-       "statement": "Special is nonpositively curved and A-special; special implies HW-special."
+       "statement": "A simple cube complex X has a simple 2-skeleton X², and X is A-special, HW-special or C-special exactly when X² is: walls, self-intersection, crossing and osculation are read in squares (HW08 Remark 3.4, p. 11). Special is not read in X², which need not be nonpositively curved."
       }
      ],
      "tests": [
@@ -1507,6 +1544,11 @@
        "name": "cube_boundary",
        "kind": "non-example",
        "statement": "∂[0,1]³ is A-special, not special."
+      },
+      {
+       "name": "three_torus_skeleton",
+       "kind": "non-example",
+       "statement": "The 3-torus S_Γ of the triangle is special; its 2-skeleton is A-special and not special: its vertex link is the complete tripartite graph on the pairs s^±, t^±, u^±, whose triangle s⁺t⁺u⁺ spans no simplex."
       },
       {
        "name": "graphs",
@@ -1590,7 +1632,7 @@
  "consumers": [
   {
    "roadmap": "ClassifyingSpaces",
-   "what": "Could cite 9.1 and 9.2 for Salvetti complexes of right-angled Artin groups built as cube complexes."
+   "what": "A roadmap computing the homology of right-angled Artin groups from S_Γ, a geometric K(G, 1) that is not one of the pinned models of ClassifyingSpaces, would cite 9.1 and 9.2 here and ClassifyingSpaces Layer 2."
   },
   {
    "roadmap": "GeometricTopology",

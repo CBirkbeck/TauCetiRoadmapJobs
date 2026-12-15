@@ -22,18 +22,20 @@ The headline statements are these.
   nonpositively curved special cube complex whose fundamental group is the right-angled Artin group
   of Γ.
 - *Cubical metrics.* On the vertices of a cube complex the ℓ¹ string metric is the combinatorial
-  distance of the 1-skeleton, and in dimension at most n the ℓ² and ℓ¹ string metrics satisfy
-  d₂ ≤ d₁ ≤ √n·d₂.
+  distance of the 1-skeleton, and in dimension at most n, for n ≥ 1, the ℓ² and ℓ¹ string
+  metrics satisfy d₂ ≤ d₁ ≤ √n·d₂.
 - *Fixed points.* Property FW of order n + 1 implies property FW of order n.
 
 The roadmap sits on Mathlib's convex hulls, angles, abstract simplicial complexes, cliques, CW
 complexes, fundamental groups and presented groups. From Tau Ceti it uses convex polyhedra,
 realizations of simplicial complexes with their CW structure, combinatorial links, Serre and
-Stallings graphs, polygonal complexes, presentation complexes, cellular compression and length
-spaces. Rescaled spaces and the angle metric on spheres come from the dictionary of length spaces,
-and the hyperboloid distance from the roadmap on rank-one symmetric spaces. The metric theory
-(Bridson's theorem on finitely many shapes, Gromov's link condition, CAT(0) geometry) is left to a
-second part.
+Stallings graphs, polygonal complexes, presentation complexes and two-cell attachments, cellular
+compression and length spaces. Rescaled spaces and the angle metric on spheres come from the
+dictionary of length spaces, and the hyperboloid distance from the roadmap on rank-one symmetric
+spaces. The metric theory
+(Bridson's theorem on finitely many shapes, Gromov's link condition, CAT(0) geometry) lies outside
+this roadmap and is owned by no roadmap: it would rest on this dictionary and on CATZeroSpaces,
+which treats CAT(0) spaces but not polyhedral complexes.
 
 Layer 1 treats model spaces and convex cells; Layer 2 polyhedral complexes, their weak topology and
 string pseudometric; Layer 3 complexes of simplices, subdivision, the CW structure and flag
@@ -67,6 +69,9 @@ and specialness.
   Mathlib `SimpleGraph`s on arbitrary vertex types.
 - **Commutators.** ⁅s, t⁆ = s t s⁻¹ t⁻¹, as in Mathlib. Witness: the boundary of the square of an
   edge {s, t} of a Salvetti complex, with x_s horizontal, read counterclockwise from the corner `(0,0)`, is s t s⁻¹ t⁻¹.
+  Mathlib's product of fundamental-group classes composes loops in the reverse order
+  (`FundamentalGroup.mul_def`: p * q is q followed by p), so as a class the same loop is
+  t⁻¹ s⁻¹ t s = ⁅t⁻¹, s⁻¹⁆, the conjugate of ⁅s, t⁆⁻¹ by (t s)⁻¹.
 - **Special.** *Special* means nonpositively curved with embedded two-sided hyperplanes, no direct
   self-osculation and no inter-osculation: HW08 calls this A-special, and its own *special* omits
   two-sidedness (here *HW-special*). Direct self-osculation is taken in the oriented-wall form of
@@ -271,10 +276,12 @@ API, proved here:
 - The identity from K with the weak topology to (K, d_K) is continuous: p is a quotient map, and
   it is continuous on each C_λ.
 
-Cited, not proved here: when K has finitely many shapes, d_K is a complete geodesic metric
-(Bridson's theorem, Bridson–Haefliger Theorem I.7.50, as quoted in LR24, §2.1.4, p. 14); for
-complexes of cubes or simplices with infinitely many shapes, completeness holds exactly when there is
-no infinite ascending chain of cells (Lea13, Theorem A.6, p. 24).
+Cited, not proved here: when K is connected and has finitely many shapes, d_K is a complete
+geodesic metric (Bridson's theorem, Bridson–Haefliger Theorem I.7.50, as quoted in LR24, §2.1.4,
+p. 14); for a connected strict cube complex, or a connected strict complex of all-right spherical
+simplices (Leary's cubical and simplicial complexes, which he takes from Bridson–Haefliger,
+Example I.7.40), of any dimension, d_K is a metric (Lea13, Appendix A, p. 23), and it is
+complete exactly when there is no infinite ascending chain of cells (Lea13, Theorem A.6, p. 24).
 
 **Checks.**
 
@@ -289,6 +296,11 @@ no infinite ascending chain of cells (Lea13, Theorem A.6, p. 24).
   half-open segments `[0, 1/(i+1))` on the i-th segment is open in the weak topology but contains
   no d_K-ball about the vertex, so the two topologies differ, and the weak topology is not first
   countable at the vertex.
+- The ray of edges [v_n, v_(n+1)], n ≥ 0, of lengths 2^(−n) is a connected simplicial
+  M_0-complex with infinitely many shapes and no infinite ascending chain of cells, in which
+  d_K(v_m, v_n) = 2^(1−m) − 2^(1−n) for m ≤ n, so (v_n) is Cauchy, and it has no limit: a point of
+  [v_k, v_(k+1)] is at distance at least 2^(−k−1) from every v_n with n ≥ k + 2. Leary's criterion
+  needs unit cells.
 
 ### Examples
 
@@ -488,7 +500,9 @@ For s > 0, a *cube complex of side s* is an M_0-polyhedral complex (2.1) all of 
 cubes `[0,s]^k` in `EuclideanSpace ℝ (Fin k)`, k ≥ 0; a *cube complex* has side 1. The faces of a
 cube fix some coordinates at 0 or s, and the isometries between faces are the cube isometries,
 coordinate permutations followed by reflections. A strict cube complex is a *cubical complex* in
-Leary's sense (Lea13, introduction, which separates cube complexes from cubical complexes). The
+Leary's sense (Lea13, Appendix C, p. 29, which separates cube complexes from cubical complexes;
+Leary takes both definitions from Bridson–Haefliger, Example I.7.40, as Appendix A, p. 23, and
+Appendix C say). The
 *1-skeleton graph* of a cube complex is the Tau Ceti `TauCeti.SerreGraph` whose vertices are the
 0-cells and whose darts are the edges of K with one of their two orientations, `rev` reversing the
 orientation and the source being the initial vertex; condition (a) of 2.1 makes the two
@@ -503,14 +517,18 @@ API, proved here:
 - *Side.* Scaling every cube by s′/s gives a bijection from the cube complexes of side s onto those
   of side s′, with the same cells, and it multiplies the string pseudometric by s′/s.
 - *Products.* X × Y is a cube complex, with cells the products of cells, of dimension
-  dim X + dim Y. The bijection from X × Y onto the product of the two spaces is continuous; when Y
+  dim X + dim Y when X and Y are nonempty. The bijection from X × Y onto the product of the two
+  spaces is continuous; when Y
   is finite it is a homeomorphism, since the product of a quotient map with a locally compact space
   is a quotient map (`Topology.IsQuotientMap.continuous_lift_prod_left`,
   `Topology.IsQuotientMap.continuous_lift_prod_right`).
-- *Low dimensions.* The 1-dimensional cube complexes are the Serre graphs, through the 1-skeleton
-  graph. The 2-dimensional cube complexes are the Tau Ceti `TauCeti.PolygonalComplex`es all of whose
-  faces have 4 sides: the graph is the 1-skeleton graph, and each square is a face whose boundary
-  path reads its four edges counterclockwise from the corner `(0,0)`.
+- *Low dimensions.* The cube complexes of dimension at most 1 correspond to the Serre graphs,
+  through the 1-skeleton graph. The cube complexes of dimension at most 2 correspond to the Tau
+  Ceti `TauCeti.PolygonalComplex`es all of whose faces have 4 sides: the graph is the 1-skeleton
+  graph, and each square is a face whose boundary path reads its four edges counterclockwise from
+  the corner `(0,0)`. A cube complex gives one polygonal complex, while the eight choices of a
+  starting corner and a direction for each face give polygonal complexes with the same cube
+  complex.
 
 Cited, not proved here: HW08, Definition 2.1, builds a cube complex as a CW complex whose closed
 cells are cubes `[−1,1]^k` with attaching maps that restrict to isometries on faces; translating
@@ -583,8 +601,8 @@ in the linear span of C of the linear span of F, for the inner product (κ > 0) 
 (κ < 0), which is positive definite on N. The *link* Lk(F, C) is the set of unit vectors of T ∩ N with the angle
 metric: the unit tangent vectors at a point of F that are orthogonal to F and point into C. For a
 cell σ of an M_κ-polyhedral complex K, the link Lk(σ, K) is the M_1-polyhedral complex with one
-cell Lk(F, C_λ) for each pair (λ, F) with F a face of C_λ and p(F) = σ, in which Lk(F, G) and
-Lk(F′, G′), for faces G ⊇ F of C_λ and G′ ⊇ F′ of C_μ, are glued by the linear part of the
+cell Lk(F, C_λ) for each pair (λ, F) with F a proper face of C_λ and p(F) = σ, in which Lk(F, G)
+and Lk(F′, G′), for faces G ⊋ F of C_λ and G′ ⊋ F′ of C_μ, are glued by the linear part of the
 canonical isometry h : G → G′ of 2.1 whenever it exists and h(F) = F′ (LR24, §2.1.3, pp. 13–14).
 *Needs:* 2.1, 1.2, 1.1, 3.1; Mathlib `Submodule.orthogonal`, `PointedCone`; Tau Ceti
 `PreAbstractSimplicialComplex.link`.
@@ -594,7 +612,8 @@ API, proved here:
 - T contains the span of F, so T ∩ N is the orthogonal projection of T to N, a pointed polyhedral
   cone, and Lk(F, C) is a convex M_1-cell (1.2) of dimension dim C − dim F − 1 in the unit sphere
   of N, spanned by the normalised projections to N of the vertices of C outside F; it does not depend on the chosen point of F, and its faces are the links
-  Lk(F, G) for the faces G ⊋ F of C. Lk(C, C) is empty.
+  Lk(F, G) for the faces G ⊋ F of C. Lk(C, C) is empty, which is why only proper faces index the
+  cells of Lk(σ, K): the link of an isolated vertex is the empty complex.
 - Lk(σ, K) satisfies (a) and (b) of 2.1: its gluing is generated by face isometries, and a canonical
   isometry fixing F is the identity by (a) for K. Isometric pairs (F, C) have isometric links.
 - *Simplicial case.* For a strict complex of simplices K and a simplex σ, Lk(σ, K) is a complex of
@@ -667,12 +686,19 @@ and a *covering* if that map is bijective for every v (Lin25, §2, p. 5, maps th
 injective; LW24, Definition 2.3, p. 7). *Needs:* Tau Ceti `TauCeti.SerreGraph`,
 `TauCeti.SerreGraph.Hom`, `TauCeti.SerreGraph.Iso`, `TauCeti.SerreGraph.rose`,
 `TauCeti.SerreGraph.segment`, `TauCeti.StallingsGraph`, `TauCeti.StallingsGraph.IsFolded`,
-`TauCeti.StallingsGraph.toRose`.
+`TauCeti.StallingsGraph.toRose`, `TauCeti.SerreGraph.toQuiver`,
+`TauCeti.SerreGraph.Hom.toPrefunctor`; Mathlib `Prefunctor.IsCovering`.
 
 API, proved here:
 
 - Composites of immersions are immersions, composites of coverings are coverings, and isomorphisms
   (`TauCeti.SerreGraph.Iso`) are coverings.
+- *Coverings of quivers.* A morphism f is a covering exactly when its prefunctor
+  (`TauCeti.SerreGraph.Hom.toPrefunctor`), on the quivers whose arrows are the darts
+  (`TauCeti.SerreGraph.toQuiver`), is a covering of quivers in Mathlib's sense
+  (`Prefunctor.IsCovering`, bijective on stars and on costars): its map on stars is the map of
+  darts starting at a vertex, and reversal carries the stars bijectively onto the costars,
+  compatibly with f.
 - An immersion maps paths without backtracking to paths without backtracking: if the images of two
   consecutive darts are mutually reverse, the second dart and the reverse of the first start at one
   vertex with one image.
@@ -779,9 +805,9 @@ square tiling over the one-square torus, the boundary of a square in the square.
 
 ### Dependencies
 
-6.1 uses Tau Ceti's Serre graphs, their morphisms, isomorphisms, roses and segments, and its
-Stallings graphs. 6.2 uses 6.1 and Tau Ceti's polygonal complexes, corners, vertex links, face paths
-and cyclically reduced paths. 6.3 uses 5.2, 4.1, 3.4 and 2.1.
+6.1 uses Tau Ceti's Serre graphs, their morphisms, quivers, prefunctors, isomorphisms, roses and
+segments, its Stallings graphs, and Mathlib's coverings of quivers. 6.2 uses 6.1 and Tau Ceti's
+polygonal complexes, corners, vertex links, face paths and cyclically reduced paths. 6.3 uses 5.2, 4.1, 3.4 and 2.1.
 
 ## Layer 7: Cubical nonpositive curvature
 
@@ -803,7 +829,8 @@ API, proved here:
   X: each Link(x) is isomorphic to a full subcomplex of a flag complex.
 
 Cited, not proved here: this is Gromov's link condition, under which the ℓ² metric is locally CAT(0)
-(Bridson–Haefliger, Theorem II.5.20, in finite dimension). Leary proves the simply connected case
+(Bridson–Haefliger, Theorem II.5.20, in finite dimension; LR24, Lemma 2.2, p. 14, for cubical
+complexes). Leary proves the simply connected case
 for cubical complexes of any dimension (Lea13, Theorem B.8, p. 28) and passes from cube complexes to
 cubical complexes by subdivision (Lea13, Corollary C.11, p. 33).
 
@@ -821,7 +848,7 @@ cubical complexes by subdivision (Lea13, Corollary C.11, p. 33).
 
 A *CAT(0) cube complex* is a nonpositively curved cube complex that is simply connected for the
 weak topology (Mathlib `SimplyConnectedSpace`, which includes connectedness), of any dimension and
-possibly not locally finite (HW08, Definition 2.1, p. 4; Mun25, §2.2, p. 8; LR24, Lemma 2.2, p. 14).
+possibly not locally finite (HW08, Definition 2.1, p. 4; Mun25, §2.2, p. 8).
 *Needs:* 7.1, 4.1, 3.3; Mathlib `SimplyConnectedSpace`; Tau Ceti
 `TauCeti.simplyConnectedSpace_prod_iff`, `AddCircle.fundamentalGroupMulEquiv`.
 
@@ -834,7 +861,8 @@ API, proved here:
 Cited, not proved here: the ℓ² metric of a CAT(0) cube complex is CAT(0) in the sense of
 CATZeroSpaces (Lea13, Theorems B.8 and C.4, pp. 28 and 31; Bridson–Haefliger, Theorem II.5.20 with
 the Cartan–Hadamard theorem, in finite dimension), and complete exactly when there is no infinite
-ascending chain of cubes (Lea13, Theorem A.6, p. 24).
+ascending chain of cubes (Lea13, Theorem A.6, p. 24, which applies because a CAT(0) cube complex
+is a connected cubical complex, Theorem C.4, p. 31).
 
 **Checks.**
 
@@ -860,8 +888,10 @@ Cha07, §2.4, p. 7). *Needs:* 2.2, 4.1, 4.2; Mathlib `PiLp`, `PseudoEMetricSpace
 API, proved here:
 
 - d₁ is an extended pseudometric for which X is a length space, as in 2.2.
-- d₂ ≤ d₁ ≤ √n·d₂ when X has dimension at most n: on a k-cube with k ≤ n,
-  ‖v‖₂ ≤ ‖v‖₁ ≤ √k·‖v‖₂, and the inequalities pass to strings.
+- d₂ ≤ d₁ ≤ √n·d₂ when X has dimension at most n, for n ≥ 1: on a k-cube with k ≤ n,
+  ‖v‖₂ ≤ ‖v‖₁ ≤ √k·‖v‖₂, and the inequalities pass to strings. For n = 0 the bound fails: in the
+  complex of two 0-cubes the two points are at d₁- and d₂-distance ∞, while √0·∞ = 0 in `ℝ≥0∞`; a
+  0-dimensional complex has dimension at most 1, so n ≥ 1 loses nothing.
 - *Vertices.* On vertices, d₁ is the combinatorial distance. An edge path of length m is a string
   of d₁-length m. Conversely, for a vertex x, the function sending a point z of a cube to the
   minimum over the vertices v of that cube of the combinatorial distance from x to v plus the
@@ -936,7 +966,11 @@ parallel* if they are opposite edges of a square with the same orientation; the 
 equivalence relation they generate are the *oriented walls*, and forgetting orientations gives the
 *walls*. The *carrier* N(H) is the union of the cubes of X having a midcube in H (HW08, Definitions
 2.2–2.3, p. 5, and Definition 3.1, p. 9; Mun25, §2.2, p. 8, where cubes are `[−1,1]^k` and midcubes
-are the sets where one coordinate is 0). *Needs:* 4.1, 2.1; Mathlib `connectedComponent`.
+are the sets where one coordinate is 0). This carrier is the image of Munro's carrier, the
+immersion H × `[−1,1]` → X extending the inclusions of midcubes, which is an embedding when X is
+CAT(0) (Mun25, Theorem 2.1, p. 8) but not in general, and the closure of Haglund–Wise's N(H), the
+open cubical neighbourhood made of the open cubes meeting H. *Needs:* 4.1, 2.1; Mathlib
+`connectedComponent`.
 
 API, proved here:
 
@@ -955,7 +989,9 @@ API, proved here:
   carriers are the strips `[m, m+1] × ℝ` and `ℝ × [n, n+1]`.
 - In one square, opposite edges are dual to one hyperplane and adjacent edges to two.
 - The one-square torus has two hyperplanes, dual to the two loops a and b; each is a circle made of
-  one vertex and one edge, and they cross once, at the centre of the square.
+  one vertex and one edge, and they cross once, at the centre of the square. The carrier of each
+  is the whole torus, while Munro's carrier immersion from the annulus H × `[−1,1]` sends both
+  boundary circles onto the other loop, so it is not an embedding.
 - `[0,1]³` has three hyperplanes, its three midsquares.
 
 ### 8.2 Pathologies of hyperplanes
@@ -1022,7 +1058,7 @@ presented group (Mathlib `PresentedGroup`) on V with the relators ⁅s, t⁆ for
 a flag complex L, A_L is the right-angled Artin group of its 1-skeleton graph (HW08, Definition
 2.12, pp. 7–8, for any graph; Cha07, §2.1, p. 4, for finite graphs; OS24, p. 12, for flag
 complexes). *Needs:* 3.4; Mathlib `SimpleGraph`, `PresentedGroup`, `PresentedGroup.toGroup`,
-`FreeGroup`, `Subgroup.normalClosure`.
+`FreeGroup`, `Subgroup.normalClosure`, `CoxeterMatrix`; Tau Ceti `TauCeti.ArtinGroup`.
 
 API, proved here:
 
@@ -1031,6 +1067,11 @@ API, proved here:
 - *One relator per edge.* For a linear order on V, the relators ⁅s, t⁆ with s < t adjacent have the
   same normal closure (Mathlib `Subgroup.normalClosure`) as all of them, since ⁅t, s⁆ = ⁅s, t⁆⁻¹, so
   they present the same group.
+- *Artin–Tits groups.* A_Γ is isomorphic, generator to generator, to Tau Ceti's Artin–Tits group
+  `TauCeti.ArtinGroup` of the Coxeter matrix M_Γ (Mathlib `CoxeterMatrix`) with entry 1 on the
+  diagonal, 2 for adjacent s and t, and 0, no relation, for distinct non-adjacent s and t: its
+  relator for an entry 2 is s t (t s)⁻¹ = ⁅s, t⁆, and its relators for the entries 0 and 1 are
+  trivial, so the two sets of relators have the same normal closure.
 
 **Checks.**
 
@@ -1044,7 +1085,13 @@ The Salvetti complex S_Γ of a simple graph Γ is the cube complex with one cube
 finite clique σ of Γ, the empty clique included, in which for every s ∈ σ both faces x_s = 0 and
 x_s = 1 of `[0,1]^σ` are glued to `[0,1]^(σ∖{s})` by forgetting x_s. It has one vertex v, and one
 loop for each vertex of Γ (Cha07, §2.6, pp. 9–10; HW08, Definition 2.12, pp. 7–8). *Needs:* 9.1,
-7.1, 5.2, 4.1, 3.4, 3.3; Tau Ceti `TauCeti.PresentationComplex`,
+7.1, 5.2, 4.1, 3.4, 3.3; Mathlib `PresentedGroup`, `FundamentalGroup.mul_def`; Tau Ceti
+`TauCeti.TwoCellAttachment`, `TauCeti.TwoCellAttachment.map_incl_fromPath`,
+`TauCeti.TwoCellAttachment.surjective_map_incl`,
+`TauCeti.TwoCellAttachment.exists_comp_incl_eq_iff`, `TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`,
+`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv_expLoop`, `TauCeti.WedgeSum.lift`,
+`Circle.expLoop`, `TauCeti.classifyingSpace`, `TauCeti.classifyingSpaceFundamentalGroupMulEquiv`,
+`TauCeti.PresentationComplex`,
 `TauCeti.PresentationComplex.attachingLoop`, `TauCeti.PresentationComplex.fundamentalGroupMulEquiv`.
 
 API, proved here:
@@ -1055,12 +1102,37 @@ API, proved here:
 - *Link.* Link(v) has the vertices s⁺ and s⁻ for s ∈ V, the two germs of the loop of s, and a set
   of these is a simplex exactly when the underlying vertices of Γ are distinct and form a clique. It
   is simplicial and flag, so S_Γ is nonpositively curved.
-- *Fundamental group.* The 2-skeleton of S_Γ is homeomorphic to the presentation complex
-  (`TauCeti.PresentationComplex`) of the relators ⁅s, t⁆, s < t adjacent, matching each loop with
-  its generator and each square, read counterclockwise from `(0,0)`, with the attaching loop of its
-  relator (`TauCeti.PresentationComplex.attachingLoop`). With 3.3 and
-  `TauCeti.PresentationComplex.fundamentalGroupMulEquiv`, this gives π₁(S_Γ, v) ≃* A_Γ (Cha07,
-  §2.6, p. 9, where it is called clear by construction).
+- *Two-cell attachments along any representatives.* Let S and ι be types and γ_i, for i ∈ ι, loops
+  at the wedge point of the wedge of circles indexed by S, with classes w_i in the free group on S
+  under `TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`. Then the fundamental group of the
+  two-cell attachment `TauCeti.TwoCellAttachment γ`, at the image of the wedge point, is isomorphic
+  to the group presented on S by the relators w_i (Mathlib `PresentedGroup` of the range of w),
+  the loop once counterclockwise around the s-th circle going to the generator s (Hat02, §1.2,
+  Proposition 1.26 (a), p. 50, and Corollary 1.28, p. 52). The route is the argument of
+  `TauCeti.PresentationComplex.fundamentalGroupMulEquiv`, which uses only the classes of the
+  attaching loops: the homomorphism from the presented group is well defined because each γ_i
+  becomes trivial (`TauCeti.TwoCellAttachment.map_incl_fromPath`), it is surjective
+  (`TauCeti.TwoCellAttachment.surjective_map_incl`), and it is injective because the based map
+  from the wedge of circles (`TauCeti.WedgeSum.lift`) to the classifying space
+  `TauCeti.classifyingSpace` of the presented group, sending the s-th circle to a loop of class s,
+  kills every w_i and so extends over the cells
+  (`TauCeti.TwoCellAttachment.exists_comp_incl_eq_iff`), and the fundamental group of that space
+  is the presented group (`TauCeti.classifyingSpaceFundamentalGroupMulEquiv`). The case of the
+  loops `TauCeti.PresentationComplex.attachingLoop` is
+  `TauCeti.PresentationComplex.fundamentalGroupMulEquiv`; those loops are unspecified
+  representatives of the relators, so a complex glued along given loops, as S_Γ is, needs this
+  statement rather than a homeomorphism with `TauCeti.PresentationComplex`.
+- *Fundamental group.* The 2-skeleton of S_Γ is homeomorphic to the two-cell attachment
+  `TauCeti.TwoCellAttachment γ` of the wedge of circles indexed by V along the boundary loops of its
+  squares: the loop of s is matched with the s-th circle by t ↦ exp(2πit) (`Circle.expLoop`), and
+  the square of the edge {s, t}, s < t, is matched with the cell of the attachment, `I × I` with
+  three sides collapsed to the base point, a closed disc whose fourth side is attached along the
+  boundary loop γ_(s,t) of the square read counterclockwise from `(0,0)`. The class of γ_(s,t) is
+  t⁻¹ s⁻¹ t s (`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv_expLoop`, and
+  `FundamentalGroup.mul_def` for the order, Conventions), a conjugate of ⁅s, t⁆⁻¹, so these
+  classes have the normal closure of the
+  relators of 9.1. With the statement above and 3.3 this gives π₁(S_Γ, v) ≃* A_Γ (Cha07, §2.6,
+  p. 9, where it is called clear by construction).
 
 Cited, not proved here: the universal cover of S_Γ is a CAT(0) cube complex (Cha07, §2.6 and
 Theorem 2.6, p. 10); the name Salvetti complex sometimes denotes a cover of S_Γ (Cha07, §2.6,
@@ -1070,6 +1142,8 @@ footnote, p. 9).
 
 - One edge {s, t}: S_Γ is the one-square torus, with link the 4-cycle s⁺, t⁺, s⁻, t⁻ and
   fundamental group ℤ²; it is nonpositively curved and, not being simply connected, not CAT(0).
+  The boundary loop of its square has class t⁻¹ s⁻¹ t s in Mathlib's fundamental group, not the
+  boundary word s t s⁻¹ t⁻¹, and both present ℤ².
 - n isolated vertices: S_Γ is the rose with n petals, with link 2n points and free fundamental
   group of rank n.
 - The complete graph on three vertices: S_Γ is the 3-torus, a cube with opposite faces glued, and
@@ -1084,11 +1158,16 @@ simple cube complex: *A-special* asks for the four hyperplane conditions; *HW-sp
 embedded hyperplanes, no direct self-osculation and no inter-osculation, which is HW08's "special";
 *C-special* asks for embedded hyperplanes, a 1-skeleton that is a bipartite graph without loops, no
 self-osculation and no inter-osculation (HW08, Definitions 3.1–3.2, pp. 9–10, and Theorem 1.1,
-p. 2; Lin25, §2). *Needs:* 8.2, 7.1, 9.2, 6.3.
+p. 2; Lin25, §2). By these definitions a cube complex is special exactly when it is nonpositively
+curved and A-special, and special complexes are HW-special. *Needs:* 8.2, 7.1, 9.2, 6.3.
 
 API, proved here:
 
-- Special is nonpositively curved and A-special, and special implies HW-special.
+- *The 2-skeleton.* A simple cube complex X has a simple 2-skeleton X², whose vertex links are the
+  1-skeleta of those of X, and X is A-special, HW-special or C-special exactly when X² is: dual
+  edges, parallelism of oriented edges, self-intersection, crossing and osculation are all read in
+  the squares of X, and the 1-skeleton is that of X² (HW08, Remark 3.4, p. 11). Being special is
+  not read in X², which need not be nonpositively curved.
 
 Cited, not proved here: for nonpositively curved X, X is special exactly when there is a local
 isometry (6.3) from X to S_Γ for some graph Γ (HW08, Theorem 4.2, p. 16, with Remark 2.10, p. 7;
@@ -1107,6 +1186,10 @@ p. 2).
   hyperplane of a directly self-osculates (8.2).
 - The one-square Möbius band is HW-special and not special: its core hyperplane is one-sided.
 - `∂[0,1]³` is A-special and not special: it is not nonpositively curved.
+- The 3-torus, S_Γ for the complete graph on three vertices s, t, u, is special, while its
+  2-skeleton is A-special and not special: the vertex link of the 2-skeleton is the complete
+  tripartite graph on {s⁺, s⁻}, {t⁺, t⁻}, {u⁺, u⁻}, whose triangle s⁺ t⁺ u⁺ spans no simplex, so it
+  is not flag.
 - Every graph is special, and a bipartite graph is C-special (HW08, Example 3.3); a rose with at
   least one petal is not C-special, having loops.
 
@@ -1143,9 +1226,11 @@ Klein bottle group.
 
 ### Dependencies
 
-9.1 uses 3.4 and Mathlib's presented groups and normal closures. 9.2 uses 9.1, 7.1, 5.2, 4.1, 3.4
-and 3.3, and Tau Ceti's presentation complexes. 9.3 uses 8.2, 7.1, 9.2 and 6.3. 9.4 uses 9.3, 9.2
-and Mathlib's fundamental groups and finite-index subgroups.
+9.1 uses 3.4, Mathlib's presented groups, normal closures and Coxeter matrices, and Tau Ceti's
+Artin–Tits groups. 9.2 uses 9.1, 7.1, 5.2, 4.1, 3.4 and 3.3, Mathlib's presented groups and its
+order of multiplication in fundamental groups, and Tau Ceti's presentation complexes, two-cell
+attachments, wedges of circles and classifying spaces. 9.3 uses 8.2, 7.1, 9.2 and 6.3. 9.4 uses
+9.3, 9.2 and Mathlib's fundamental groups and finite-index subgroups.
 
 ## Downstream consumers
 
@@ -1153,7 +1238,7 @@ Research roadmaps would use the following; none of them supplies anything to thi
 
 | Work | Locators | Sections used here |
 |---|---|---|
-| LR24 | p. 2, §§2.1.1–2.1.4, Lemma 2.2 | 1.1–3.3, 5.1, 6.3, 7.2, 9.3, 9.4 |
+| LR24 | p. 2, §§2.1.1–2.1.4, Lemma 2.2 | 1.1–3.3, 5.1, 6.3, 7.1, 7.2, 9.3, 9.4 |
 | Lin25 | §2, Definitions 2.4–2.5, Theorem 7.2 | 6.1, 6.2, 9.4 |
 | LW24 | Definitions 2.3, 2.6–2.13 | 6.1, 6.2 |
 | JZL25 | §2.4 | 6.2 |
@@ -1164,9 +1249,10 @@ Research roadmaps would use the following; none of them supplies anything to thi
 
 A future roadmap on special cube complexes and cubulation (Haglund–Wise, Agol's theorem, Wise's
 quasiconvex hierarchies), of which GeometricTopology 7.4 states the consequences and leaves special
-cube complexes out of scope, would cite Layers 6 to 9. ClassifyingSpaces, which builds classifying
-spaces of right-angled Artin groups from cube complexes, would cite 9.1 and 9.2. A second part of
-this roadmap would hold its metric theory (below).
+cube complexes out of scope, would cite Layers 6 to 9. A roadmap computing the homology of
+right-angled Artin groups from S_Γ, a geometric `K(G, 1)` that is not one of the pinned models of
+ClassifyingSpaces, would cite 9.1 and 9.2 here and ClassifyingSpaces Layer 2. A roadmap on the
+metric theory of polyhedral complexes (below) would cite Layers 1 to 7.
 
 ## Scope and ownership
 
@@ -1190,7 +1276,9 @@ This roadmap owns the following:
   actions and the properties FW_n, FW_∞ and FW;
 - midcubes, hyperplanes, walls, oriented walls, carriers, and the pathologies of hyperplanes;
 - right-angled Artin groups, Salvetti complexes, special, A-special, HW-special and C-special cube
-  complexes, and special, compact special and virtually (compact) special groups.
+  complexes, and special, compact special and virtually (compact) special groups;
+- the fundamental group of a wedge of circles with 2-cells attached along arbitrary loops
+  representing given relators (9.2), which Tau Ceti proves for its own choice of loops only.
 
 Stated elsewhere and used here, not restated:
 
@@ -1199,8 +1287,9 @@ Stated elsewhere and used here, not restated:
 - convex polyhedra and their faces, realizations of abstract simplicial complexes with their
   topology and CW structure, combinatorial links, joins, restrictions and order complexes, Rips
   complexes, Serre graphs and their distance, Stallings graphs, polygonal complexes and their vertex
-  links, presentation complexes, cellular compression, length spaces, the round distance on spheres
-  and the fundamental group of the circle: Tau Ceti;
+  links, presentation complexes, two-cell attachments, wedges of circles and their fundamental
+  groups, classifying spaces of groups, cellular compression, length spaces, the round distance on
+  spheres and the fundamental group of the circle: Tau Ceti;
 - rescaled metric spaces and the angle metric on spheres: LengthSpacesAndPointedLimitsDictionary
   2.1 and 3.1;
 - the hyperboloid model and its distance: SpecialFunctionsRankOneSymmetricSpaces 2.1.
@@ -1217,15 +1306,22 @@ Compared, not consumed:
   whose flat case is the agreement of 3.1;
 - the Salvetti complex of a reflection arrangement in ReductiveGroups Layer 11, a different object
   with the same name;
+- Tau Ceti's Artin–Tits groups (`TauCeti.ArtinGroup`), of which A_Γ is the case of a Coxeter
+  matrix with entries 2 and 0 off the diagonal (9.1);
+- Mathlib's coverings of quivers (`Prefunctor.IsCovering`), which are the coverings of 6.1 on the
+  quivers of darts;
 - Tau Ceti's hyperboloid in ℝ × E (`TauCeti.hyperboloid`), which carries no distance.
 
 Not treated here:
 
-- Bridson's theorem that complexes with finitely many shapes are complete geodesic spaces
-  (Bridson–Haefliger, Theorem I.7.50), Leary's completeness criterion (Lea13, Theorem A.6), Gromov's
-  link condition (Bridson–Haefliger, Theorem II.5.20; Lea13, Theorem B.8), the CAT(0) property of
-  CAT(0) cube complexes and Sageev's construction: a second part of this roadmap, on top of
-  CATZeroSpaces;
+- Bridson's theorem that connected complexes with finitely many shapes are complete geodesic spaces
+  (Bridson–Haefliger, Theorem I.7.50), Leary's completeness criterion for cubical complexes and
+  all-right simplicial complexes (Lea13, Theorem A.6), Gromov's link condition (Bridson–Haefliger,
+  Theorem II.5.20; Lea13, Theorem B.8), the CAT(0) property of CAT(0) cube complexes and Sageev's
+  construction. No roadmap owns them. A roadmap on them would rest on this one and on
+  CATZeroSpaces, which treats CAT(0) spaces but neither polyhedral complexes nor CAT(κ) for κ ≠ 0,
+  which the link condition uses for links, nor the passage from local to global nonpositive
+  curvature (the Cartan–Hadamard theorem), which the CAT(0) property uses;
 - the characterisation of special cube complexes by local isometries to Salvetti complexes
   (HW08, Theorem 4.2), cubulation, virtual specialness and separability;
 - the local injectivity of realisations of strong immersions (LW24, Remark 2.14), which needs
@@ -1250,8 +1346,11 @@ Not treated here:
 - Combinatorics: `AbstractSimplicialComplex` (every singleton is a face), `SimpleGraph`,
   `SimpleGraph.IsClique`.
 - Homotopy and groups: `FundamentalGroup`, `FundamentalGroup.fundamentalGroupMulEquivOfPath`,
+  `FundamentalGroup.mul_def` (p * q is the class of q followed by p),
   `SimplyConnectedSpace` (nonempty and path-connected), `PresentedGroup`, `PresentedGroup.toGroup`,
-  `FreeGroup`, `Subgroup.normalClosure`, `Monoid.Coprod`, `Subgroup.FiniteIndex`, `MonoidHom`.
+  `FreeGroup`, `Subgroup.normalClosure`, `Monoid.Coprod`, `Subgroup.FiniteIndex`, `MonoidHom`,
+  `CoxeterMatrix` (entry 0 for no relation), `Prefunctor.IsCovering` (bijective on stars and
+  costars).
 
 ### From Tau Ceti
 
@@ -1272,9 +1371,22 @@ Not treated here:
 - CW complexes and fundamental groups: `TauCeti.exists_path_homotopic_skeletonLT`,
   `TauCeti.exists_homotopicRel_skeletonLT_finrank` (Hausdorff spaces),
   `TauCeti.simplyConnectedSpace_prod_iff`, `AddCircle.fundamentalGroupMulEquiv`,
-  `TauCeti.PresentationComplex`, `TauCeti.PresentationComplex.attachingLoop`,
+  `TauCeti.PresentationComplex`, `TauCeti.PresentationComplex.attachingLoop` (an unspecified
+  representative of each relator, chosen by `Quotient.out`),
   `TauCeti.PresentationComplex.fundamentalGroupMulEquiv`.
-- Graphs and 2-complexes: `TauCeti.SerreGraph`, `TauCeti.SerreGraph.Hom`, `TauCeti.SerreGraph.Iso`,
+- Two-cell attachments, wedges of circles and classifying spaces: `TauCeti.TwoCellAttachment` (the
+  square `I × I` with one side glued along the loop and the other three collapsed to the base
+  point), `TauCeti.TwoCellAttachment.map_incl_fromPath`,
+  `TauCeti.TwoCellAttachment.surjective_map_incl`,
+  `TauCeti.TwoCellAttachment.exists_comp_incl_eq_iff`, `TauCeti.WedgeSum.lift`,
+  `TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`,
+  `TauCeti.WedgeSum.circleFundamentalGroupMulEquiv_expLoop` (the loop once counterclockwise around
+  the s-th circle is the generator s), `Circle.expLoop`, `TauCeti.classifyingSpace`,
+  `TauCeti.classifyingSpaceFundamentalGroupMulEquiv`.
+- Coxeter groups: `TauCeti.ArtinGroup` (relators s t (t s)⁻¹ for an entry 2, trivial for 0).
+- Graphs and 2-complexes: `TauCeti.SerreGraph`, `TauCeti.SerreGraph.Hom`,
+  `TauCeti.SerreGraph.toQuiver` (arrows the darts), `TauCeti.SerreGraph.Hom.toPrefunctor`,
+  `TauCeti.SerreGraph.Iso`,
   `TauCeti.SerreGraph.rose`, `TauCeti.SerreGraph.segment`, `TauCeti.SerreGraph.dist` (0 between
   vertices joined by no path), `TauCeti.SerreGraph.Path.IsCyclicallyReduced`,
   `TauCeti.StallingsGraph`, `TauCeti.StallingsGraph.IsFolded`, `TauCeti.StallingsGraph.toRose`,
