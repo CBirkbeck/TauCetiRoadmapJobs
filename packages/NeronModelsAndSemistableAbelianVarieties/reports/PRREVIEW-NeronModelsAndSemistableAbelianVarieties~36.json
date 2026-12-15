@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~36",
+  "head": "068d1806b01efdb2ff5828b38a74ad4dcb85d276",
+  "pr": 6292,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since c50442c. Checked the changed Needs line of §1.8 against AbelianSchemesAndArithmeticModuli A0.1-A0.3, A1.1-A1.2 and A1.8 at this head and at the merge base (same five sections as the old range; each states what is used); HasGoodModel against Tau Ceti's AbelianScheme at the pin; the description against the head. Previous review had no findings; its small correction C01 (nine other A0.1-A1 range citations now take in the new A0.4, against the description's sentence) is not repaired and is carried. Seeded sample: no target in the changed or affected text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only.",
+  "text": "84e49894d8e48a22",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "068d1806b01efdb2ff5828b38a74ad4dcb85d276",
+   "head": "bcf17bbe5b4707767570845de5f43a8474f0115c",
+   "findings": 1,
+   "lines": 18,
+   "folders": [
+    "NeronModelsAndSemistableAbelianVarieties"
+   ],
+   "corrections": true,
+   "onto": "08ac3b532a7517ea2065e519ce613b5b0ff3e48e"
+  }
+ }
+}
