@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensions~28",
+  "head": "3c041af5586554a2a07c8d6c1ca503e60448fa28",
+  "pr": 4856,
+  "folder": "ModularityAndLanglandsExtensions",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 12 changed lines since a3c0f35: the six rewritten citation lines (needs lines of §§2.15, 2.17, 3.3; §3.2; two lines of the supplier contracts) checked against ArithmeticGaloisRepresentations §7.4, AutomorphicSpectralTheory §2.1 and Layer 6 at this head and on main, and against BLGGT §1.1 and the proofs of Props. 3.2.1 and 3.3.1; both previous small corrections repaired, two previous format notes carried; no seeded sample target lies in a changed passage; title and full description read against the folder's change (one small correction: the citation corrections are unstated); automatic checks all passed, Suggested.lean elaborates with sorry the only warning, dependency check 0 problems.",
+  "text": "d0a95a5fea2aea07",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3c041af5586554a2a07c8d6c1ca503e60448fa28",
+   "head": "3c041af5586554a2a07c8d6c1ca503e60448fa28",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "ee162f99663d6d88",
+   "to": "d0a95a5fea2aea07"
+  }
+ }
+}
