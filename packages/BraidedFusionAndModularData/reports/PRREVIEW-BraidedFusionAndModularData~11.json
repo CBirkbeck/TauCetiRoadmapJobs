@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionAndModularData~11",
+  "head": "5f1fd72edfa7ec62a2471f8138acb1f2d436df1c",
+  "pr": 6418,
+  "folder": "BraidedFusionAndModularData",
+  "date": "2026-12-15",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "review of the change against main: 48 changed lines since 7d9f556. Read the new sections 0.3 and 4.1-4.3 against EGNO 8.18-8.22, 9.6, 9.15 and DGNO section 3 (14 locators); computed each statement on semion, Ising, toric code, Rep(C2) and the centre of Rep(S3); resolved 6 supplier citations on main; opened the pinned declarations; ran the dependency check (0 problems) and the elaboration (7 sorry warnings only), plus a scratch probe of three Layer 4 statements (elaborate). Findings: the coprime-dimension criterion of 4.2 is false as stated (P1), the canonical spherical structure of an integral category has no provider (P2), no Layer 4 statement in Suggested.lean although Vafa is statable (P2). Automatic checks all passed; the merge-base record is kept (0 deletions).",
+  "text": "5b23b0af80caa6c5",
+  "supplier_gaps": "add"
+ }
+}
