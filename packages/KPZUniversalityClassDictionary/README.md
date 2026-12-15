@@ -138,7 +138,13 @@ line ensemble is non-intersecting if it is strictly ordered almost surely (CH14 
   L₁(t) = t and L₂ = 0 on Λ = [−1, 1] are ordered at t > 0 and fail at t = 0 and below.
 - On Λ = ℝ strict ordering is not an open condition. L₁(t) = 1/(1 + t²) and L₂ = 0 are strictly
   ordered, while L₁⁽ⁿ⁾(t) = 1/(1 + t²) − max(0, |t| − n) with L₂ = 0 cross before |t| = n + 1
-  and converge to (L₁, L₂) uniformly on compact sets. On a compact Λ the condition is open.
+  and converge to (L₁, L₂) uniformly on compact sets. On a compact Λ with Σ finite the condition
+  is open: it is the finite intersection over i < j of the sets where L_i − L_j has a positive
+  minimum on Λ.
+- *Negative control: infinitely many curves.* With Σ infinite strict ordering is not open even on
+  a compact Λ. Take Σ = ℤ≥1, Λ = [0, 1] and L_i ≡ −i. A basic neighbourhood of L constrains only
+  the curves i ≤ N for some N, and the configuration that agrees with L there and has
+  L_(N+1) = L_(N+2) ≡ −(N + 1) lies in it and is not strictly ordered.
 
 ### 1.2 The extended Airy kernel and the Airy line ensemble
 
@@ -685,7 +691,9 @@ Let W be an isonormal process on an infinite-dimensional separable real Hilbert 
 sense of `TauCeti.IsIsonormal`, and fix an orthonormal basis (e_n)_(n ≥ 1) of H; the basis is
 part of the data. For white noise on (R, μ), H = L²(μ) and the e_n are taken bounded, as the
 measure form below needs. Write ξ_n = W(e_n). A test functional is F(ξ₁, …, ξ_n) with n ≥ 1 and
-F a bounded C¹ function on ℝⁿ with bounded gradient.
+F a bounded C¹ function on ℝⁿ with bounded gradient. QRV Definition 8 admits every bounded
+differentiable F with bounded gradient; the C¹ class gives the same integrals, since it contains
+the smooth compactly supported functions, to which QRV Remark 9 reduces the test class.
 
 - *Sequences* (QRV Definition 8; `IsSkorokhodIntegral`). A random sequence G = (G_n) with each
   G_n integrable and σ(W)-measurable is Skorokhod integrable, with integral S, if S is integrable
@@ -714,8 +722,10 @@ expectation and Lévy's upward theorem.
 - **A past functional times a future integrand** (`isSkorokhodIntegral_mul`). Let K be a subspace
   of H, F a bounded random variable measurable for the noise on K, that is for
   σ(W(k) : k ∈ K), and h ∈ H orthogonal to K. Then the sequence G_n = F⟨e_n, h⟩ is Skorokhod
-  integrable with integral F W(h). Route: for F a smooth cylinder functional of the noise on K,
-  Gaussian integration by parts (WienerChaosAndMalliavinCalculus §4.3) gives
+  integrable with integral F W(h). Route: for a test functional Φ(ξ) and
+  F = f(W(k₁), …, W(k_m)) with kᵢ ∈ K and f smooth, bounded and with bounded derivatives, FΦ(ξ)
+  lies in 𝔻¹,² by the chain rule (WienerChaosAndMalliavinCalculus §4.3), and Gaussian integration
+  by parts (WienerChaosAndMalliavinCalculus §4.1, extended to 𝔻¹,² in §4.2) gives
   E[F W(h) Φ(ξ)] = E[⟨D(FΦ(ξ)), h⟩] = E[F Σ_j ⟨e_j, h⟩ ∂_jΦ(ξ)], since the derivative of F lies in
   K and is orthogonal to h; a bounded F measurable for the noise on K is an L² limit of such
   functionals, and both sides pass to the limit because W(h)Φ(ξ) and Σ_j ⟨e_j, h⟩∂_jΦ(ξ) are
@@ -737,8 +747,8 @@ expectation and Lévy's upward theorem.
 - *Agreement with the divergence* (QRV Lemma 25). If `TauCeti.gaussianL2 W P = ⊤`, that is if
   the noise generates the σ-algebra up to null sets, and u lies in the domain of the divergence δ
   of WienerChaosAndMalliavinCalculus §5.1, then G_n = ⟨u, e_n⟩ is Skorokhod integrable with
-  integral δ(u). Each test functional is a smooth cylinder functional with derivative
-  Σ_j ∂_jF e_j (WienerChaosAndMalliavinCalculus §4.3, `TauCeti.cylinderGrad`), and
+  integral δ(u). Each test functional lies in 𝔻¹,² with derivative Σ_j ∂_jF e_j, by the chain
+  rule (WienerChaosAndMalliavinCalculus §4.3; the gradient formula `TauCeti.cylinderGrad`), and
   ⟨u, Σ_j ∂_jF e_j⟩ = Σ_j G_j ∂_jF. Without the generation hypothesis δ(u) + Y, with Y centred,
   square integrable and orthogonal to the functionals of W, is again a divergence of u and is not
   the Skorokhod integral.
@@ -1314,14 +1324,16 @@ construction, and Gaussian multiplicative chaos over path measures.
 ### From TauCetiRoadmap.WienerChaosAndMalliavinCalculus
 
 - §1.1 (isonormal processes, existence and laws): white noise (5.1).
-- §§4.1–4.3 (smooth cylinder functionals, the Malliavin derivative and the chain rule) and §5.1
+- §§4.1–4.3 (smooth cylinder functionals and Gaussian integration by parts, its extension to 𝔻¹,²
+  with the Malliavin derivative, and the chain rule) and §5.1
   (the divergence on its domain): the L¹ Skorokhod integral, its value on a past functional times
   a future integrand, and its agreement with δ (5.3).
 
 ### From TauCetiRoadmap.DeterminantalPointProcesses
 
-- §1.1 (Hadamard's inequality) and §2.1 (the count form of the definition, with its scope note on
-  non-Hermitian kernels): the Airy line ensemble and its one-point law (1.2).
+- §1.1 (Hadamard's inequality) and §2.1 (the count form of the definition; that roadmap's scope
+  section excludes the theory of non-Hermitian kernels, none of which is used here): the Airy line
+  ensemble and its one-point law (1.2).
 
 ### From TauCetiRoadmap.SpatialPointProcessFoundations
 

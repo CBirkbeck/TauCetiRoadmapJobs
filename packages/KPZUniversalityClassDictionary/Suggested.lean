@@ -37,8 +37,8 @@ Stated here:
 * the Dirichlet metric is a directed metric of negative sign, and its geodesics are exactly the
   straight segments (README 3.1 and 4.3);
 * uniqueness of the Skorokhod integral in L¹ form, and its value `F · W(h)` on the product of a
-  bounded functional of the noise on a subspace with a deterministic integrand orthogonal to it,
-  which is the agreement with the Walsh integral of README 5.2 (README 5.3);
+  bounded functional of the noise on a subspace with a deterministic integrand orthogonal to it
+  (README 5.3);
 * the Robin heat kernel on `[0, L]`: a classical eigenbasis exists, the eigenfunction series
   converges uniformly on `[t₁, ∞) × [0, L]²`, its sum does not depend on the eigenbasis, it has
   the Chapman–Kolmogorov property, and for `μ = ν = c` it multiplies `e^(cx)` by `e^(c²t/2)`
@@ -49,7 +49,9 @@ Stated here:
 Not statable at the pins: the agreement of the Skorokhod integral with the Malliavin divergence
 when the noise generates the σ-algebra (README 5.3) needs the divergence operator and its domain,
 which neither Mathlib nor Tau Ceti has at the pins (WienerChaosAndMalliavinCalculus §5.1 plans
-them).
+them). The identification of `F · W(h)` with the Walsh integral of `F h` for space-time white noise
+(README 5.2–5.3) needs the Walsh integral of README 5.2, with its noise filtration, elementary
+integrands and limits in probability, which this file does not define and the pins lack.
 
 Conventions. Curves of a line ensemble are indexed by `ℕ`, the curve `i` being `A_(i+1)` of the
 README. A space-time point is `p = (x, s) : ℝ × ℝ`, space first. `F₂` is written as its Fredholm
@@ -190,7 +192,8 @@ variable {Ω H : Type*} [MeasurableSpace Ω] [NormedAddCommGroup H] [InnerProduc
 process `W` on `H` with a fixed Hilbert basis `e`, the random sequence `G`, each `G n` integrable
 and measurable for the noise, is Skorokhod integrable with integral `S` when `S` is integrable,
 measurable for the noise, and `E[S F(ξ₀, …, ξ_(n−1))] = E[∑_(j<n) G_j ∂_jF(ξ₀, …, ξ_(n−1))]`, with
-`ξ_j = W(e_j)`, for every bounded `C¹` function `F` on `ℝⁿ` with bounded derivative. -/
+`ξ_j = W(e_j)`, for every bounded `C¹` function `F` on `ℝⁿ` with bounded derivative. QRV admit
+every bounded differentiable `F` with bounded gradient; by QRV Remark 9 the integrals agree. -/
 def IsSkorokhodIntegral (P : Measure Ω) (W : H → Ω → ℝ) (e : HilbertBasis ℕ ℝ H)
     (G : ℕ → Ω → ℝ) (S : Ω → ℝ) : Prop :=
   (∀ n, Integrable (G n) P ∧ Measurable[TauCeti.isonormalSigma W] (G n)) ∧
@@ -212,7 +215,8 @@ theorem IsSkorokhodIntegral.ae_eq {P : Measure Ω} {W : H → Ω → ℝ}
 subspace `K` of `H`, a bounded `F` measurable for the noise on `K`, and a deterministic `h`
 orthogonal to `K`, the sequence `(F ⟪e_n, h⟫)_n` is Skorokhod integrable with integral `F W(h)`.
 For space-time white noise, `K` the functions vanishing outside `(t₀, a] × D` and `h` vanishing
-outside `(a, b] × D`, this is the agreement with the Walsh integral of README 5.2. -/
+outside `(a, b] × D`, README 5.2 identifies `F W(h)` with the Walsh integral of `F h`; this file
+does not state that identification, which needs the Walsh integral. -/
 theorem isSkorokhodIntegral_mul {P : Measure Ω} {W : H → Ω → ℝ}
     (hW : TauCeti.IsIsonormal W P) (e : HilbertBasis ℕ ℝ H) (K : Submodule ℝ H) {F : Ω → ℝ}
     (hF : Measurable[TauCeti.isonormalSigma fun k : K => W k] F) (hFb : ∃ C, ∀ ω, |F ω| ≤ C)
