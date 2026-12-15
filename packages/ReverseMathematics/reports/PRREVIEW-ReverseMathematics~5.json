@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReverseMathematics~5",
+  "head": "82755bc1edd113d0fb3a7d4b7bfada63dd4ccc8d",
+  "pr": 6049,
+  "folder": "ReverseMathematics",
+  "date": "2026-12-15",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 78 changed lines since 9b84ae0. Checked: each previous remark against this head (R01 not repaired: Suggested.lean still imports another roadmap's module and the targeted build fails; R02, C01-C03, N01-N04 repaired); the changed passages of 0.1, 0.2, 1.2-1.4, 2.2, 2.3, 3.1-3.4, 4.2 and the supplier contract; the relativised cone-avoidance predicate against the previous counterexample; README/Lean name agreement (84 declarations, 0 missing); contract names against SecondOrderArithmetic at its open head; section citations against SecondOrderArithmetic and ComputabilityTheory; dependency check (0 problems); elaboration of a scratch copy with the supplier's file in front (sorry the only warning); title and description. The seeded sample's locators into the two books could not be read (no legal copy). Automatic checks: import rule and build fail on the roadmap import; nothing else.",
+  "text": "3569446943e81f48",
+  "supplier_gaps": "add"
+ }
+}
