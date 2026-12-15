@@ -1,0 +1,1359 @@
+{
+ "roadmap": "FluidInterfacesAndBoundaryLayersDictionary",
+ "title": "Fluid interfaces and boundary layers, a dictionary",
+ "parent": null,
+ "summary": "A dictionary of the objects research on incompressible flow at walls and interfaces states its theorems with: periodic slabs, the no-penetration and no-slip conditions and the solenoidal spaces L^p_σ, L^∞_σ, C_(0,σ) of an open set; distributional Euler solutions, shear flows, Yudovich solutions on planar domains with circulation data, and the Stokes operator with no-slip condition on an open set; the kinematic condition and vortex sheets; generalized SQG laws and patch solutions; the water-wave equations, the Taylor coefficient and the Rayleigh–Taylor condition; vorticity functions, the Bernoulli condition, steady, solitary and overhanging water waves; the Prandtl equations, the Prandtl scaling, and the Blasius and Falkner–Skan profiles. Each comes with computed Checks and conversions to the sources' sign conventions; no theorem of the papers is stated. Built on Tau Ceti's incompressible fields and closed forms, IncompressibleFluids, PDE, EllipticSystemsAndElasticity, GeometricMeasureTheory and RieszPotentialTheory; no gaps.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Walls and the regions they bound",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.PeriodicSlab",
+     "statement": "For d ≥ 2, a lattice Λ ⊆ ℝ^(d−1) and a closed interval J ⊆ ℝ with nonempty interior, the periodic slab (ℝ^(d−1)/Λ) × J with the product metric; its interior is (ℝ^(d−1)/Λ) × int J, with one boundary component per finite endpoint of J; functions on it are Λ-periodic functions on ℝ^(d−1) × J. The periodic channel is d = 2, Λ = Lℤ, J = [a, b], i.e. AddCircle L × Set.Icc a b; J = [0, ∞) is the periodic half-plane and J = ℝ the periodic plane.",
+     "hypotheses": [
+      "d ≥ 2",
+      "Λ a ℤ-lattice in ℝ^(d−1) (IsZLattice)",
+      "J closed interval with nonempty interior, possibly unbounded"
+     ],
+     "locator": {
+      "source": "DEJ24",
+      "where": "Theorem 1.1, p. 3 (channel (ℝ/2πℤ) × [0, 1]); MZ24 (1.1), p. 1; CEG26 Remark 2.1, p. 5 (periodic plane)"
+     },
+     "prerequisites": [
+      "mathlib:AddCircle",
+      "mathlib:IsZLattice"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.PeriodicSlab.translate",
+       "role": "isometry",
+       "statement": "Translations of ℝ^(d−1) descend to isometries of the slab."
+      },
+      {
+       "name": "TauCeti.periodicChannel.reflect",
+       "role": "isometry",
+       "statement": "y ↦ a + b − y is an isometry of the channel exchanging the walls."
+      },
+      {
+       "name": "TauCeti.PeriodicSlab.integral_eq",
+       "role": "integration",
+       "statement": "Integrals over the slab are integrals over a fundamental domain of Λ times J."
+      }
+     ],
+     "tests": [
+      {
+       "name": "channel_boundary",
+       "kind": "computation",
+       "statement": "The boundary of (ℝ/Lℤ) × [a, b] is the disjoint union of the circles y = a and y = b."
+      },
+      {
+       "name": "fundamental_domain",
+       "kind": "characterisation",
+       "statement": "Restriction to [0, L) × J is a bijection between continuous functions on the channel and continuous L-periodic functions on ℝ × J."
+      },
+      {
+       "name": "half_plane_one_wall",
+       "kind": "degenerate",
+       "statement": "The periodic half-plane has one boundary circle and the periodic plane none."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "TauCeti.SatisfiesNoPenetration",
+     "statement": "For Ω open in ℝ^d (or in a periodic slab) and u : Ω → ℝ^d integrable on Ω ∩ K for every compact K: ∫_Ω u·∇φ = 0 for all φ ∈ C_c^∞(ℝ^d), equivalently TauCeti.IsSolenoidalOn on ⊤ for the indicator extension. Spaces: L^p_σ(Ω) = Lᵖ-closure of C^∞_(c,σ)(Ω) (1 ≤ p < ∞); the no-penetration subspace of Lᵖ(Ω)^d = TauCeti.solenoidalLp for volume.restrict Ω (1 ≤ p ≤ ∞), L^∞_σ(Ω) at p = ∞; C_(0,σ)(Ω) = L^∞-closure of C^∞_(c,σ)(Ω). On a bounded connected Lipschitz domain and 1 < p < ∞, C^∞_(c,σ)(Ω) is W^(1,p)-dense in the divergence-free part of W^(1,p)_0(Ω)^d and L^p_σ(Ω) is the no-penetration subspace.",
+     "hypotheses": [
+      "Ω open in ℝ^d, d ≥ 2, or open in a periodic slab",
+      "u measurable, integrable up to the boundary",
+      "for the identifications: Ω bounded, connected, Set.IsLipschitzDomain, 1 < p < ∞"
+     ],
+     "locator": {
+      "source": "GS26",
+      "where": "(1.9), p. 3, and the definition of C_(0,σ), p. 4; DEJ24 (3.2), p. 18; Zla26 pp. 1–2"
+     },
+     "prerequisites": [
+      "roadmap:IncompressibleFluids §1.1",
+      "tauceti:TauCeti.IsSolenoidalOn",
+      "tauceti:TestFunction.solenoidalSubmodule",
+      "tauceti:TestFunction.mem_solenoidalSubmodule_iff_isSolenoidalOn",
+      "tauceti:TauCeti.solenoidalLp",
+      "tauceti:TauCeti.topologicalClosure_map_solenoidalSubmodule",
+      "tauceti:Set.IsLipschitzDomain",
+      "roadmap:PDE §1.6",
+      "roadmap:GeometricMeasureTheory §6.2",
+      "roadmap:EllipticSystemsAndElasticity §2.3",
+      "roadmap:EllipticSystemsAndElasticity §3.1",
+      "target:1.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.satisfiesNoPenetration_iff_isSolenoidalOn_indicator",
+       "role": "equivalent form",
+       "statement": "No-penetration is weak solenoidality of the zero extension on ℝ^d."
+      },
+      {
+       "name": "TauCeti.solenoidalClosureLp_le_solenoidalLp",
+       "role": "inclusion",
+       "statement": "L^p_σ(Ω) lies in the no-penetration subspace; C_(0,σ)(Ω) ⊆ L^∞_σ(Ω); on bounded Ω, C_(0,σ) ⊆ L^p_σ and L^q_σ ⊆ L^p_σ for p ≤ q."
+      },
+      {
+       "name": "TauCeti.solenoidalClosureLp_top_eq",
+       "role": "compatibility",
+       "statement": "On ℝ^d and 1 < p < ∞, L^p_σ(ℝ^d) = TauCeti.solenoidalLp E p volume (IncompressibleFluids' Lᵖ_σ)."
+      },
+      {
+       "name": "TauCeti.dense_solenoidalTestFields_divFreeW1p0",
+       "role": "density",
+       "statement": "Bounded connected Lipschitz Ω, 1 < p < ∞: φ_k − B div φ_k with Bogovskiĭ's B approximates any divergence-free v ∈ W^(1,p)_0."
+      },
+      {
+       "name": "TauCeti.solenoidalClosureLp_eq_solenoidalLp_of_isLipschitzDomain",
+       "role": "characterisation",
+       "statement": "Bounded connected Lipschitz Ω, 1 < p < ∞: L^p_σ(Ω) is the no-penetration subspace (de Rham + extension + Hahn–Banach)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "c1_divergence_theorem",
+       "kind": "characterisation",
+       "statement": "u ∈ C¹ of the closure of a bounded Lipschitz domain: the condition holds iff div u = 0 and u·n = 0 on ∂Ω (GeometricMeasureTheory §6.2)."
+      },
+      {
+       "name": "disc_rotation_vs_uniform",
+       "kind": "non-example",
+       "statement": "On the unit disc x^⊥ satisfies it; (1, 0) is divergence-free but u·n = cos θ ≠ 0."
+      },
+      {
+       "name": "strip_shear",
+       "kind": "computation",
+       "statement": "Every shear (U(x₂), 0), U ∈ L¹(a, b), satisfies it on ℝ × (a, b) and lies in no Lᵖ(strip), p < ∞, unless U = 0."
+      },
+      {
+       "name": "flow_past_disc",
+       "kind": "computation",
+       "statement": "∇(x₁ + x₁/|x|²) on {|x| > 1}: bounded, harmonic, normal component (1 − 1/r²)cos θ = 0 at r = 1."
+      },
+      {
+       "name": "stream_function_constant_on_components",
+       "kind": "characterisation",
+       "statement": "u = ∇^⊥ψ on a C¹ planar domain satisfies it iff ψ is constant on each component of ∂Ω."
+      },
+      {
+       "name": "Linfty_ne_C0",
+       "kind": "non-example",
+       "statement": "1_(|x|<1/2) x^⊥ on the unit disc is in L^∞_σ and at L^∞-distance ≥ 1/4 from every continuous field."
+      },
+      {
+       "name": "slit_disc",
+       "kind": "non-example",
+       "statement": "On {|x|<1} ∖ ([0,1) × {0}), u = ∇^⊥η(|x|) satisfies no-penetration, but against φ = ρ(|x|)θ the pairing is 2π∫ρη′ ≠ 0, so u ∉ L^p_σ for every p < ∞."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "TauCeti.SatisfiesNoSlip",
+     "statement": "u ∈ W^(1,1)_loc(Ω)^d satisfies the no-slip condition at fixed walls if χu ∈ W^(1,1)_0(Ω)^d for every χ ∈ C_c^∞(ℝ^d); with wall velocity b = B|∂Ω, B ∈ W^(1,1)_loc(ℝ^d)^d, if u − B does. Pointwise form for u continuous on the closure: u = b on ∂Ω. Time-dependent fields: for almost every t.",
+     "hypotheses": [
+      "Ω ⊆ ℝ^d open",
+      "u ∈ W^(1,1)_loc(Ω)^d (Sobolev form) or u continuous on the closure (pointwise form)"
+     ],
+     "locator": {
+      "source": "GS26",
+      "where": "(1.1), p. 1; IM26 (1.4), p. 2; IM26b (1.2), p. 3"
+     },
+     "prerequisites": [
+      "roadmap:PDE §1.2",
+      "roadmap:PDE §1.6",
+      "tauceti:TauCeti.W1p0",
+      "target:1.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SatisfiesNoSlip.smul",
+       "role": "closure",
+       "statement": "Preserved by multiplication by smooth functions and by sums."
+      },
+      {
+       "name": "TauCeti.SatisfiesNoSlip.satisfiesNoPenetration",
+       "role": "implication",
+       "statement": "No-slip at fixed walls with weak divergence zero implies no-penetration (§1.2)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_slip_implies_no_penetration",
+       "kind": "compatibility",
+       "statement": "∫ u·∇φ = ∫ χu·∇φ = −∫ φ div u = 0 by approximating χu by test fields."
+      },
+      {
+       "name": "couette_poiseuille_uniform",
+       "kind": "computation",
+       "statement": "In ℝ × (0, 1): (x₂, 0) satisfies it at x₂ = 0 and with wall velocity (1, 0) at x₂ = 1; (x₂(1 − x₂), 0) at both walls; (1, 0) satisfies no-penetration, not no-slip."
+      },
+      {
+       "name": "forms_agree_lipschitz",
+       "kind": "compatibility",
+       "statement": "Bounded Lipschitz Ω, u continuous on the closure and in W^(1,p): the two forms agree (PDE §1.6 trace = restriction, ker = W^(1,p)_0)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Flows bounded by walls",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.IsDistributionalEulerSolution",
+     "statement": "On an open U ⊆ ℝ_t × ℝ^d with force f ∈ L¹_loc: velocity–pressure form v ∈ L²_loc, p ∈ L¹_loc, div_x v = 0 in 𝒟′(U) and ∫(v·∂_tφ + (v⊗v):∇_xφ + p div_xφ + f·φ) = 0 for all φ ∈ C_c^∞(U)^d; pressure-free form: the same without p for divergence-free φ; on a domain with walls: U = I × Ω, v square integrable on I′ × (Ω ∩ K), v(t) with no-penetration for a.e. t; stationary: v, p independent of t.",
+     "hypotheses": [
+      "U ⊆ ℝ × ℝ^d open",
+      "f ∈ L¹_loc(U)^d",
+      "test fields ContDiff, HasCompactSupport in U"
+     ],
+     "locator": {
+      "source": "DLSz09",
+      "where": "(1)–(2), p. 1; EPP25 the definition of weak solution, p. 3; DEJ24 (3.1)–(3.2), p. 18"
+     },
+     "prerequisites": [
+      "roadmap:IncompressibleFluids Conventions",
+      "roadmap:IncompressibleFluids §1.1",
+      "target:1.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsDistributionalEulerSolution.pressureFree",
+       "role": "implication",
+       "statement": "Velocity–pressure solutions are pressure-free solutions."
+      },
+      {
+       "name": "TauCeti.IsDistributionalEulerSolution.galilean",
+       "role": "invariance",
+       "statement": "(v(t, x − ct) + c, p(t, x − ct)) is a solution on ℝ × ℝ^d."
+      },
+      {
+       "name": "TauCeti.IsDistributionalEulerSolution.restrict",
+       "role": "restriction",
+       "statement": "Restriction to open subsets, translations and rotations."
+      }
+     ],
+     "tests": [
+      {
+       "name": "classical_iff",
+       "kind": "compatibility",
+       "statement": "Classical solutions (IncompressibleFluids Conventions) are solutions, and C¹ solutions are classical."
+      },
+      {
+       "name": "pressure_free",
+       "kind": "characterisation",
+       "statement": "Divergence-free test fields annihilate ∫ p div φ."
+      },
+      {
+       "name": "galilean",
+       "kind": "computation",
+       "statement": "Galilean boost of a solution is a solution."
+      },
+      {
+       "name": "shear_and_sheet",
+       "kind": "computation",
+       "statement": "Stationary shears and flat vortex sheets with constant pressure are solutions; the flat sheet is in no Lᵖ(ℝ^d), p < ∞."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "TauCeti.horizontalShear",
+     "statement": "u = (U(x₂), 0), U ∈ L¹_loc(J), on ℝ², a strip ℝ × J or a periodic slab (ℝ/Lℤ) × J; on (ℝ/Lℤ) × (ℝ/L′ℤ) horizontal shears with L′-periodic U and vertical shears (0, V(x₁)). Predicates: strictly monotone on I; uniformly monotone on I (U locally Lipschitz, |U′| ≥ c₀ > 0 a.e.); flat near the walls (U″ = 0 near a and b).",
+     "hypotheses": [
+      "J ⊆ ℝ an interval",
+      "U ∈ L¹_loc(J), weak derivatives"
+     ],
+     "locator": {
+      "source": "MZ24",
+      "where": "(1.1), p. 1, and Theorem 1.1 hypotheses 1–2, p. 2; DEJ24 Theorem 2.10, p. 15, Remark 2.12, p. 16, Lemma 3.9, p. 25"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:2.1",
+      "roadmap:IncompressibleFluids §6.1",
+      "mathlib:AddCircle"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.horizontalShear_add",
+       "role": "linearity",
+       "statement": "Shears add with their profiles; they are invariant under horizontal translations."
+      }
+     ],
+     "tests": [
+      {
+       "name": "linear_profile",
+       "kind": "computation",
+       "statement": "U(y) = y on [0, 1] is uniformly increasing and flat near both walls."
+      },
+      {
+       "name": "sin_shear_not_monotone",
+       "kind": "non-example",
+       "statement": "(sin x₂, 0) on the torus is a shear, not monotone near π/2; DEJ24 Lemma 3.9's steady state."
+      },
+      {
+       "name": "vorticity_of_shear",
+       "kind": "compatibility",
+       "statement": "For C¹ U: div u = 0, (u·∇)u = 0, scalar vorticity −U′ (IncompressibleFluids §6.1)."
+      },
+      {
+       "name": "stationary_euler",
+       "kind": "computation",
+       "statement": "U ∈ L²_loc: the shear with constant pressure is a stationary solution of §2.1."
+      },
+      {
+       "name": "channel_walls",
+       "kind": "characterisation",
+       "statement": "In the channel, U ∈ L¹ gives no-penetration; continuous U satisfies no-slip iff U(a) = U(b) = 0."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "Orientation.IsYudovichSolutionOn",
+     "statement": "Ω ⊆ ℝ² connected open with finitely many complement components, or the periodic channel. u (square integrable on Ω ∩ K) is a velocity of w ∈ L¹ ∩ L^∞(Ω) if it satisfies no-penetration, ∫u·∇^⊥φ = −∫wφ for φ ∈ C_c^∞(Ω), and (Ω unbounded planar) is bounded outside a ball with ess sup over Ω ∖ B_R → 0. Data: Γ_K(u) = −∫_Ω(u·∇^⊥χ + χw) for bounded complement components K; in the channel the mean horizontal velocity. A Yudovich solution is a pair (ω, u) with ω ∈ L^∞(0,T; L¹∩L^∞), u(t) a velocity of ω(t) with fixed data, and ∫∫ω(∂_tφ + u·∇φ) + ∫ω₀φ(0) = 0 for φ ∈ C_c^∞([0,T) × ℝ²) restricted to Ω.",
+     "hypotheses": [
+      "Ω planar finitely connected domain or the periodic channel",
+      "ω₀ ∈ L¹ ∩ L^∞(Ω)",
+      "data: one real number per bounded complement component (or the channel mean)"
+     ],
+     "locator": {
+      "source": "Zla26",
+      "where": "(1.1)–(1.2), p. 1; DEJ24 (3.3)–(3.4) and the Biot–Savart law K_M, p. 19"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:IncompressibleFluids §6.1",
+      "roadmap:IncompressibleFluids §6.2",
+      "roadmap:IncompressibleFluids §6.5",
+      "roadmap:PDE §4.2",
+      "tauceti:Orientation.IsYudovichSolution",
+      "tauceti:Orientation.biotSavartKernel",
+      "tauceti:Orientation.isSolenoidalOn_convolution_biotSavartKernel",
+      "tauceti:TauCeti.PDE.existsUnique_isWeakSolutionDirichlet",
+      "mathlib:InnerProductSpace.bounded_harmonic_on_complex_plane_is_constant"
+     ],
+     "api": [
+      {
+       "name": "Orientation.circulation_indep",
+       "role": "well-definedness",
+       "statement": "Γ_K does not depend on χ: two choices differ by a test function of Ω."
+      },
+      {
+       "name": "Orientation.isVelocityOf_biotSavart",
+       "role": "construction",
+       "statement": "On ℝ², K₂ ⋆ w is a velocity of w."
+      },
+      {
+       "name": "Orientation.isVelocityOf_halfPlane",
+       "role": "construction",
+       "statement": "On {x₂ > 0}, the restriction of K₂ ⋆ w̃ (odd reflection) is a velocity of w."
+      },
+      {
+       "name": "Orientation.isVelocityOf_dirichlet",
+       "role": "construction",
+       "statement": "On bounded Ω, ∇^⊥ψ with ψ the weak Dirichlet solution of Δψ = w (PDE §4.2) is a velocity of w for its own data."
+      },
+      {
+       "name": "Orientation.isVelocityOf_sub",
+       "role": "uniqueness up to harmonic fields",
+       "statement": "Two velocities with the same data differ by a divergence-free, curl-free, no-penetration field with zero data."
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane_agrees_IncompressibleFluids",
+       "kind": "compatibility",
+       "statement": "Ω = ℝ²: (ω, u) is a solution iff Orientation.IsYudovichSolution ω and u = ω ⋆ K₂ (Liouville)."
+      },
+      {
+       "name": "radial_disc_stationary",
+       "kind": "computation",
+       "statement": "Radial ω₀ on the unit disc is stationary: u tangent to circles, ωu = ∇^⊥F(|x|)."
+      },
+      {
+       "name": "classical_boundary_term",
+       "kind": "compatibility",
+       "statement": "Classical solutions continuous to a C¹ boundary satisfy the weak identity; ∫_∂Ω ωφ u·n = 0."
+      },
+      {
+       "name": "half_plane_wall",
+       "kind": "computation",
+       "statement": "Second component of K₂ ⋆ w̃ is odd in x₂, first even; u₂ = 0 on the wall."
+      },
+      {
+       "name": "annulus_circulation",
+       "kind": "computation",
+       "statement": "On 1 < |x| < 2, x^⊥/|x|² is a velocity of 0 with Γ = −∫χ′(r)/r dx = 2π."
+      },
+      {
+       "name": "channel_mean",
+       "kind": "computation",
+       "statement": "Lipschitz shear (U(y), 0) is a velocity of −U′ with mean ∫₀¹U; ∇^⊥ψ with ψ = 0 on both walls has mean 0 (DEJ24 K_M, MZ24)."
+      },
+      {
+       "name": "zlatos_sign",
+       "kind": "compatibility",
+       "statement": "ω solves Zla26 (1.1) iff −ω solves this section's equation on the half-plane."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "TauCeti.stokesOperator",
+     "statement": "Ω ⊆ ℝ^d open, d ≥ 2. V(Ω) = W^(1,2)-closure of C^∞_(c,σ)(Ω) in W^(1,2)_0(Ω)^d, j : V(Ω) → L²_σ(Ω) the inclusion, q(u, v) = ∫∇u:∇v. The L² Stokes operator A = −ContinuousLinearMap.closedFormOperator j q: Au = f iff u ∈ V(Ω) and ∫∇u:∇v = −(f, v) for all v ∈ V(Ω). The resolvent problem: (u, p), u ∈ W^(1,1)_loc with no-slip, p ∈ L¹_loc, −Δu + ∇p + λu = F, div u = 0 in 𝒟′(Ω). The Stokes operator in X for a class 𝒞: graph {(u, f) ∈ X × X : ∃ p, (u, p) ∈ 𝒞, Δu − ∇p = f, div u = 0, no-slip}; GS26 Theorem 1.6's class for exterior domains. For bounded Ω and X ∈ {L^p_σ (p ≥ 2), L^∞_σ, C_(0,σ)}: A_X = part of A in X.",
+     "hypotheses": [
+      "Ω ⊆ ℝ^d open, d ≥ 2",
+      "scalars ℝ (ℂ by the same construction)",
+      "X one of the spaces of §1.2",
+      "for A_X: Ω bounded"
+     ],
+     "locator": {
+      "source": "GS26",
+      "where": "(1.1)–(1.3), p. 1; (1.9), Theorem 1.1, Remarks 1.2–1.3, p. 3; the pseudo-resolvent and Corollary 1.5, p. 4; Theorem 1.6 and Corollary 1.7, p. 7"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "roadmap:IncompressibleFluids §1.4",
+      "roadmap:IncompressibleFluids §2.2",
+      "roadmap:EllipticSystemsAndElasticity §3.1",
+      "roadmap:EllipticSystemsAndElasticity §10.1",
+      "roadmap:PDE §1.2",
+      "tauceti:ContinuousLinearMap.closedFormOperator",
+      "tauceti:ContinuousLinearMap.mem_graph_closedFormOperator_iff",
+      "tauceti:ContinuousLinearMap.isSelfAdjoint_closedFormOperator",
+      "tauceti:ContinuousLinearMap.isResolventAt_closedFormOperator_neg_ofReal",
+      "tauceti:LinearPMap.resolventSet",
+      "tauceti:TauCeti.Semigroups.IsMDissipative.yosidaLimitSemigroup",
+      "tauceti:TauCeti.stokesSemigroup",
+      "tauceti:TauCeti.mem_graph_generator_stokesSemigroup_iff",
+      "tauceti:TauCeti.mem_domain_stokesSemigroup_iff_forall_memSobolev",
+      "tauceti:TauCeti.SolenoidalW1p.dense_setOf_exists_mem_solenoidalSubmodule"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.isSelfAdjoint_stokesOperator",
+       "role": "structure",
+       "statement": "A is densely defined, self-adjoint and nonpositive: (Au, u) = −‖∇u‖²."
+      },
+      {
+       "name": "TauCeti.stokesOperator_resolvent",
+       "role": "resolvent",
+       "statement": "Every λ > 0 is in the resolvent set; (λ − A)⁻¹F is the unique u ∈ V(Ω) with λ(u, v) + q(u, v) = (F, v); ‖(λ − A)⁻¹‖ ≤ 1/λ."
+      },
+      {
+       "name": "TauCeti.stokesSemigroupL2",
+       "role": "construction",
+       "statement": "Over ℝ, A is m-dissipative and densely defined, so it generates a contraction semigroup on L²_σ(Ω) (Lumer–Phillips)."
+      },
+      {
+       "name": "TauCeti.stokesOperatorPart_closed",
+       "role": "structure",
+       "statement": "On bounded Ω, A_X is closed in X; if (λ − A)⁻¹ maps X into X then (λ − A_X)⁻¹ is its restriction."
+      },
+      {
+       "name": "TauCeti.stokesOperatorIn_injective_iff",
+       "role": "characterisation",
+       "statement": "λ − A_(X,𝒞) is injective iff the resolvent problem has at most one velocity in X among its solutions in 𝒞."
+      }
+     ],
+     "tests": [
+      {
+       "name": "leray_agreement",
+       "kind": "compatibility",
+       "statement": "Bounded connected Lipschitz Ω, λ > 0, F ∈ L²_σ: (λ − A)⁻¹F is EllipticSystemsAndElasticity §10.1's Leray velocity with force F − λu; A_X equals the Stokes operator in X for the class W^(1,2)_0 × L²_loc (de Rham, §3.1)."
+      },
+      {
+       "name": "whole_space",
+       "kind": "compatibility",
+       "statement": "Ω = ℝ^d: A is the generator of TauCeti.stokesSemigroup at p = 2, ν = 1, the Laplacian on H²_σ, and −A is IncompressibleFluids §1.4's −ℙΔ."
+      },
+      {
+       "name": "stream_function_field",
+       "kind": "computation",
+       "statement": "d = 2, ψ ∈ C_c^∞(Ω): A∇^⊥ψ = ∇^⊥Δψ with pressure 0 and (Au, u) = −‖Δψ‖² = −‖∇u‖²."
+      },
+      {
+       "name": "resolvent_identity",
+       "kind": "characterisation",
+       "statement": "(λ − A)⁻¹ − (μ − A)⁻¹ = (μ − λ)(λ − A)⁻¹(μ − A)⁻¹; λ − ((λ − A)⁻¹)⁻¹ independent of λ."
+      },
+      {
+       "name": "l2_uniqueness",
+       "kind": "degenerate",
+       "statement": "λ(u, v) + q(u, v) = 0 for all v gives λ‖u‖² + ‖∇u‖² = 0, so u = 0."
+      },
+      {
+       "name": "strip_pressure_class",
+       "kind": "non-example",
+       "statement": "On ℝ × (0, 1), U = (G/λ)(1 − cosh(√λ(y − 1/2))/cosh(√λ/2)), p = −Gx solve the homogeneous problem: with linearly growing pressures every λ > 0 is an eigenvalue."
+      },
+      {
+       "name": "Linfty_not_dense",
+       "kind": "non-example",
+       "statement": "L^∞_σ ≠ C_(0,σ) on the disc (§1.2), so A in L^∞_σ is not densely defined once its domain lies in C_(0,σ)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Material interfaces",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.SatisfiesKinematicCondition",
+     "statement": "An interface z : I × P → ℝ^d (P open in ℝ^(d−1), or ℝ/2πℤ, or ℝ with z(t, α + L) = z(t, α) + L e₁), each z(t, ·) injective Lipschitz, z differentiable in t; given a fluid velocity v with a trace on the interface, (∂_t z − v(t, z))·n = 0 at regular points (almost every α); in the plane (∂_t z − v)·(∂_α z)^⊥ = 0. Defining-function form: ∂_t F + v·∇F = 0 on {F = 0} with ∇F ≠ 0.",
+     "hypotheses": [
+      "I an interval",
+      "z(t, ·) injective and Lipschitz",
+      "v with a trace on the interface (one-sided limit or continuous extension)"
+     ],
+     "locator": {
+      "source": "CEG26",
+      "where": "(1.1c), p. 1; (2.3), p. 4; (2.4) and the corner assumption, pp. 5–6"
+     },
+     "prerequisites": [
+      "roadmap:IncompressibleFluids Conventions"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SatisfiesKinematicCondition.reparam",
+       "role": "invariance",
+       "statement": "Depends only on the moving set and the normal velocity."
+      }
+     ],
+     "tests": [
+      {
+       "name": "graph_form",
+       "kind": "computation",
+       "statement": "x_d = η(t, x′): η_t + v′·∇′η = v_d; in the plane η_t + v₁η_x = v₂."
+      },
+      {
+       "name": "fixed_wall",
+       "kind": "characterisation",
+       "statement": "A fixed smooth wall satisfies it iff v·n = 0."
+      },
+      {
+       "name": "tangential_reparametrization",
+       "kind": "compatibility",
+       "statement": "Adding a tangent vector to ∂_t z leaves it unchanged."
+      },
+      {
+       "name": "translating_circle",
+       "kind": "computation",
+       "statement": "z₀ + ct + R(cos α, sin α) with v = c."
+      },
+      {
+       "name": "two_forms_agree",
+       "kind": "compatibility",
+       "statement": "Differentiate F(t, z(t, α)) = 0: ∂_tF + ∇F·∂_t z = 0, ∇F ∥ n."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "TauCeti.IsVortexSheet",
+     "statement": "Σ ⊆ U relatively closed embedded two-sided C¹ hypersurface with unit normal ν (to the + side); v ∈ L^∞_loc(U)^d, C¹ on U ∖ Σ with continuous one-sided limits v^± on Σ, div v = 0 in 𝒟′(U). Strength [v] = v⁺ − v⁻ (tangential). Distributional vorticity tensor = pointwise part + ([v] ⊗ ν − ν ⊗ [v])𝓗^(d−1)⌞Σ; planar scalar vorticity singular part ([v]·Jν)𝓗¹⌞Σ. Vortex-sheet solution: distributional Euler solution (§2.1) whose slices are vortex sheets.",
+     "hypotheses": [
+      "U open in ℝ^d or a flat torus",
+      "Σ C¹, two-sided, relatively closed"
+     ],
+     "locator": {
+      "source": "EPP25",
+      "where": "the flat periodic sheet, p. 4; Theorem 1.4, p. 5"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "roadmap:IncompressibleFluids §1.1",
+      "roadmap:IncompressibleFluids §6.1",
+      "roadmap:GeometricMeasureTheory §6.1",
+      "roadmap:GeometricMeasureTheory §6.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsVortexSheet.div_iff_normal_continuous",
+       "role": "characterisation",
+       "statement": "⟨div v, φ⟩ = ∫_Σ [v]·ν φ, so div v = 0 iff v⁺·ν = v⁻·ν."
+      },
+      {
+       "name": "TauCeti.IsVortexSheet.weakDeriv",
+       "role": "computation",
+       "statement": "∂_k v_j = pointwise + [v]_j ν_k 𝓗^(d−1)⌞Σ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "flat_sheet_euler",
+       "kind": "computation",
+       "statement": "v = ±e₁ on ±x_d > 0 has v ⊗ v = e₁ ⊗ e₁; with constant pressure a stationary solution."
+      },
+      {
+       "name": "flat_sheet_vorticity",
+       "kind": "computation",
+       "statement": "Planar flat sheet: ν = e₂, [v] = 2e₁, Jν = (−1, 0), vorticity −2δ_(x₂=0)."
+      },
+      {
+       "name": "normal_jump_excluded",
+       "kind": "non-example",
+       "statement": "sign(x₂)e₂ has divergence 2δ_(x₂=0)."
+      },
+      {
+       "name": "tanh_approximation",
+       "kind": "compatibility",
+       "statement": "tanh(x₂/δ)e₁ → flat sheet in L¹_loc, vorticities −δ⁻¹sech²(x₂/δ) → −2δ_(x₂=0)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Active scalars and patches",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "TauCeti.gsqgVelocity",
+     "statement": "u = −∇^⊥(−Δ)^(−1+α)θ. Torus ℝ²/Λ: Fourier multiplier ξ ↦ −2πi Jξ (2π|ξ|)^(−2+2α) on Λ* ∖ {0}, mean-zero θ, every real α. Plane Fourier law on Schwartz θ for α > −1/2 (inverse transform of an integrable function). Plane kernel law for 0 ≤ α < 1/2 and θ ∈ L¹ ∩ L^∞: C_α ∫(x − y)^⊥|x − y|^(−2−2α)θ(y)dy, C_α = 4^α Γ(1 + α)/(2πΓ(1 − α)). Half-plane: kernel law on the odd reflection, restricted. Active scalar equation ∂_tθ + u·∇θ = 0 in the weak form of §2.3 (plane, half-plane: 0 ≤ α < 1/2; torus: α ≤ 1/2, θ ∈ L^∞ mean zero).",
+     "hypotheses": [
+      "α ∈ ℝ, with the ranges stated per setting",
+      "θ real"
+     ],
+     "locator": {
+      "source": "Zla25",
+      "where": "(1.1)–(1.2), p. 1, (1.3), p. 2; KYZ17 (1.2), p. 4; DEJ24 (3.10)–(3.11), p. 24, Theorem 3.10, p. 25"
+     },
+     "prerequisites": [
+      "roadmap:IncompressibleFluids §6.1",
+      "roadmap:IncompressibleFluids §6.2",
+      "roadmap:RieszPotentialTheory §1.2",
+      "target:2.3",
+      "mathlib:AddCircle.fourierCoeff",
+      "mathlib:UnitAddTorus.mFourierCoeff",
+      "mathlib:SchwartzMap",
+      "mathlib:Real.Gamma"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.gsqgVelocity_equivariant",
+       "role": "invariance",
+       "statement": "Linear in θ, commutes with translations and rotations, divergence-free."
+      },
+      {
+       "name": "TauCeti.gsqgVelocity_fourier_eq_kernel",
+       "role": "compatibility",
+       "statement": "Schwartz θ, 0 < α < 1/2: Fourier law = kernel law, via the Riesz kernel c|x|^(−2α), c = Γ(α)/(π4^(1−α)Γ(1 − α)), C_α = 2αc."
+      },
+      {
+       "name": "TauCeti.gsqgVelocity_continuous",
+       "role": "regularity",
+       "statement": "The kernel law maps L¹ ∩ L^∞ into bounded continuous fields."
+      }
+     ],
+     "tests": [
+      {
+       "name": "torus_mode",
+       "kind": "computation",
+       "statement": "On (ℝ/2πℤ)², θ = e^(ik·x): u = −i|k|^(−2+2α)k^⊥e^(ik·x), div u = 0."
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "C₀ = 1/(2π) (u = K₂ ⋆ θ, IncompressibleFluids §6.2) and C_(1/2) = 2Γ(3/2)/(2πΓ(1/2)) = 1/(2π)."
+      },
+      {
+       "name": "half_plane_wall",
+       "kind": "computation",
+       "statement": "Odd reflection makes u₂ odd in x₂, so u₂ = 0 on the wall."
+      },
+      {
+       "name": "radial_tangent",
+       "kind": "computation",
+       "statement": "Radial θ: u = a(r)x/r + b(r)x^⊥/r, div u = 0 and boundedness force a = 0."
+      },
+      {
+       "name": "source_conversions",
+       "kind": "compatibility",
+       "statement": "θ solves Zla25 (1.1)–(1.2), KYZ17 (1.2) or DEJ24 (3.11) (a = 1 − α) iff −θ solves this equation, up to dropped positive constants."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "TauCeti.IsPatchSolution",
+     "statement": "X ∈ {ℝ², {x₂ > 0}}, 0 ≤ α < 1/2. θ(t) = Σ θ_k 1_(Ω_k(t)) with constants θ_k ≠ 0, Ω_k(t) ⊆ X bounded open with Jordan boundary (TauCeti.IsJordanCurve), boundaries pairwise disjoint, continuous in t for Metric.hausdorffDist, and hausdorffDist(∂Ω_k(t + h), {x + h u(t, x) : x ∈ ∂Ω_k(t)}) = o(h). Nested patches allowed; half-plane boundaries may touch the wall. Regularity classes C^(m,γ)/H^m via constant-speed parametrizations; contour form ∂_t w_k·n_k = u(w_k)·n_k.",
+     "hypotheses": [
+      "X the plane or the open upper half-plane",
+      "0 ≤ α < 1/2",
+      "finitely many patches"
+     ],
+     "locator": {
+      "source": "KYZ17",
+      "where": "Definition 1.1, p. 4; Definition 1.2 with (1.6), Remarks 2–3, p. 5; Remark 4 and nested patches, p. 6; Zla25 Theorem 1.3, p. 5; HHM25 (1.5)–(1.6), p. 4, (3.6), p. 17"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:3.1",
+      "target:2.3",
+      "tauceti:TauCeti.IsJordanCurve",
+      "mathlib:Metric.hausdorffDist"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsPatchSolution.restrict",
+       "role": "restriction",
+       "statement": "Restriction to subintervals; translations (horizontal on the half-plane)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "reparametrization",
+       "kind": "compatibility",
+       "statement": "Time-dependent reparametrization changes the boundary velocity tangentially; contour form unchanged."
+      },
+      {
+       "name": "radial_patch",
+       "kind": "computation",
+       "statement": "a 1_(B_R(c)) is stationary for every 0 ≤ α < 1/2: the image circle has radius √(R² + h²b²) = R + O(h²)."
+      },
+      {
+       "name": "nested_annulus",
+       "kind": "computation",
+       "statement": "1_(B₂(0)) − 1_(B₁(0)) is a nested two-patch configuration with disjoint boundaries."
+      },
+      {
+       "name": "leapfrog_configuration",
+       "kind": "compatibility",
+       "statement": "HHM25 (1.5)–(1.6): amplitudes ±ε⁻² on two domains and their reflections."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Free boundaries",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "TauCeti.IsWaterWaveSolution",
+     "statement": "d ≥ 2, g ≥ 0, σ ≥ 0: open Ω(t) with ∂Ω(t) = S(t) ⊔ B (B fixed, possibly empty), 𝒟 open, v ∈ C¹(𝒟)^d, P ∈ C¹(𝒟) continuous up to S(t), B off singular points; ∂_tv + (v·∇)v = −∇P − g e_d, div v = 0 (curl v = 0 irrotational variant); P = σH on S(t) with H the sum of principal curvatures for the outward normal; kinematic condition on S(t), no-penetration on B. Variants: bounded region, horizontally periodic (infinite depth or flat bottom), unbounded over flat bottom, finitely many corners.",
+     "hypotheses": [
+      "d ≥ 2",
+      "g ≥ 0, σ ≥ 0",
+      "classical solutions on I"
+     ],
+     "locator": {
+      "source": "CEG26",
+      "where": "(1.1a)–(1.1d), p. 1; (2.1)–(2.3), p. 4; Remark 2.1, p. 5; corner assumption, pp. 5–6; SZ08 (BC), p. 1, and p. 4; DdPMW26 (1.1)–(1.2), p. 1"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:3.1",
+      "roadmap:IncompressibleFluids Conventions"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsWaterWaveSolution.galilean",
+       "role": "invariance",
+       "statement": "Horizontal Galilean boosts when B is horizontally invariant."
+      },
+      {
+       "name": "TauCeti.IsWaterWaveSolution.removeGravity",
+       "role": "invariance",
+       "statement": "Bounded region, B empty: x ↦ x + (gt²/2)e_d, v ↦ v + gt e_d gives g = 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "still_water",
+       "kind": "computation",
+       "statement": "Ω = {x_d < 0}, v = 0, P = −g x_d."
+      },
+      {
+       "name": "potential_bernoulli",
+       "kind": "computation",
+       "statement": "v = ∇φ: ∂_tφ + |∇φ|²/2 + P + g x_d = c(t); on S(t), σ = 0: ∂_tφ + |∇φ|²/2 + g x_d = c(t)."
+      },
+      {
+       "name": "galilean_needs_flat_bottom",
+       "kind": "compatibility",
+       "statement": "Boost is a symmetry provided B is flat or empty."
+      },
+      {
+       "name": "gravity_removal",
+       "kind": "compatibility",
+       "statement": "CEG26 p. 5 change of frame for bounded regions."
+      },
+      {
+       "name": "resting_ball",
+       "kind": "computation",
+       "statement": "g = 0, σ > 0: ball of radius R, v = 0, P ≡ σ(d − 1)/R."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "TauCeti.taylorCoefficient",
+     "statement": "For a solution of §5.1 with σ = 0, a = −∂_nP = −∇P·n at regular points of S(t), n outward.",
+     "hypotheses": [
+      "σ = 0",
+      "P C¹ up to S(t) near regular points"
+     ],
+     "locator": {
+      "source": "CEG26",
+      "where": "the definition after (2.15), p. 7; (2.21), p. 8; (1.3), p. 2"
+     },
+     "prerequisites": [
+      "target:5.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.abs_taylorCoefficient_eq_norm_grad",
+       "role": "computation",
+       "statement": "P = 0 on S(t) gives ∇P = (∂_nP)n and |a| = |∇P|."
+      }
+     ],
+     "tests": [
+      {
+       "name": "still_water",
+       "kind": "computation",
+       "statement": "P = −g x_d, n = e_d: a = g."
+      },
+      {
+       "name": "upside_down",
+       "kind": "computation",
+       "statement": "Fluid in {x_d > 0}: n = −e_d, a = −g < 0."
+      },
+      {
+       "name": "frame_invariance",
+       "kind": "compatibility",
+       "statement": "Unchanged by the Galilean change and the change of frame of §5.1."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "definition",
+     "name": "TauCeti.SatisfiesRayleighTaylor",
+     "statement": "Classical: ∃ c > 0, a ≥ c on S(t) for t ∈ I. Degenerate at corners: ∃ c > 0, a(z) ≥ c min{1, dist(z, Z(t))} at regular points, Z(t) the finite set of corners. Two-sided: moreover a(z) ≤ C dist(z, Z(t)).",
+     "hypotheses": [
+      "σ = 0",
+      "Z(t) finite"
+     ],
+     "locator": {
+      "source": "CEG26",
+      "where": "(1.2), p. 1; the corner form, p. 8; (4.5), p. 25"
+     },
+     "prerequisites": [
+      "target:5.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SatisfiesRayleighTaylor.of_no_corners",
+       "role": "degenerate",
+       "statement": "With Z(t) empty the degenerate condition is the classical one."
+      }
+     ],
+     "tests": [
+      {
+       "name": "still_water",
+       "kind": "computation",
+       "statement": "Still water: classical with c = g; upside-down violates it."
+      },
+      {
+       "name": "linear_corner",
+       "kind": "computation",
+       "statement": "a(z) = |z − z_*|: degenerate and two-sided, not classical."
+      },
+      {
+       "name": "bounded_interface",
+       "kind": "characterisation",
+       "statement": "Diameter D: equivalent to a ≥ c′ dist(z, Z(t)) with c′ = c/max{1, D}."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Steady free-surface flows",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "TauCeti.IsVorticityFunction",
+     "statement": "D ⊆ ℝ² open, ψ ∈ C²(D) with velocity (ψ_Y, −ψ_X), vorticity −Δψ: γ : ℝ → ℝ Borel with −Δψ = γ ∘ ψ on D; regularity class a parameter (WW24: C^(1,1)_loc with γ′ bounded).",
+     "hypotheses": [
+      "D ⊆ ℝ² open",
+      "ψ ∈ C²(D)"
+     ],
+     "locator": {
+      "source": "WW24",
+      "where": "(2.3a), p. 5, and the hypothesis on γ, p. 6; DdPMW26 (1.4)–(1.5), p. 2"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:IncompressibleFluids §6.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsVorticityFunction.add_const",
+       "role": "invariance",
+       "statement": "γ(· − s) is a vorticity function for ψ + s."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant_vorticity",
+       "kind": "computation",
+       "statement": "ψ = −cY − ω₀Y²/2: velocity (−c − ω₀Y, 0), γ ≡ ω₀."
+      },
+      {
+       "name": "shear",
+       "kind": "computation",
+       "statement": "Shear with nowhere-zero continuous U: γ = −U′ ∘ Y(ψ)."
+      },
+      {
+       "name": "steady_euler",
+       "kind": "compatibility",
+       "statement": "p = −|∇ψ|²/2 − Γ(ψ) + const solves steady Euler (Γ′ = γ)."
+      },
+      {
+       "name": "couette_noninjective",
+       "kind": "non-example",
+       "statement": "(Y, 0) on (−1, 1): ψ = Y²/2 not injective, γ ≡ −1."
+      },
+      {
+       "name": "laminar_ode",
+       "kind": "computation",
+       "statement": "ψ″ = −γ(ψ), ψ(0) = 0, ψ′(0) = λ; γ ≡ c gives ψ = λy − cy²/2."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "TauCeti.SatisfiesBernoulli",
+     "statement": "On a C¹ (C² if σ > 0) free surface S ⊆ ∂D: |∇ψ|²/2 + gY + σH = Q, H the curvature for the outward normal of D; graph form with fluid below: |∇ψ|²/2 + gY − σκ = Q, κ = η″/(1 + η′²)^(3/2).",
+     "hypotheses": [
+      "g > 0, σ ≥ 0",
+      "ψ C¹ up to S"
+     ],
+     "locator": {
+      "source": "WW24",
+      "where": "(2.3b), p. 5, and the hydraulic head, p. 6; DdPMW26 (1.3), p. 2"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:3.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SatisfiesBernoulli.translate",
+       "role": "invariance",
+       "statement": "Vertical translation by a changes Q by ga; ψ ↦ ψ + s leaves Q unchanged."
+      }
+     ],
+     "tests": [
+      {
+       "name": "laminar",
+       "kind": "computation",
+       "statement": "ψ = c(Y − h), flat surface Y = h: Q = c²/2 + gh, WW24's Q′ = c²/2."
+      },
+      {
+       "name": "atmospheric_pressure",
+       "kind": "characterisation",
+       "statement": "With a vorticity function, p + |∇ψ|²/2 + gY + Γ(ψ) is constant; p constant on S iff the condition holds (σ = 0)."
+      },
+      {
+       "name": "normalisations",
+       "kind": "compatibility",
+       "statement": "Q = Q′ + gh = Q″/2 + gh for WW24's and the doubled form."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "definition",
+     "name": "TauCeti.IsSteadyWaterWave",
+     "statement": "Strip-like Ω ⊆ {Y > 0}, open connected, boundary = bed ℝ × {0} ∪ simple C^(1,β) curve S = {(x(s), y(s))} with y > 0 (need not be a graph); ψ ∈ C²(Ω) ∩ C¹ of the closure, vorticity function γ, Δψ = −γ(ψ), ψ = 0 on S, ψ = −m on the bed, Bernoulli (σ = 0) on S. Subclasses: L-periodic, symmetric, with stagnation points, with critical layers, C^(k,β) surface.",
+     "hypotheses": [
+      "g > 0",
+      "constants Q, m",
+      "vorticity-function class of §6.1"
+     ],
+     "locator": {
+      "source": "WW24",
+      "where": "(2.3a)–(2.3d), p. 5; Lemma 2.1, p. 6; (2.7)–(2.8b), p. 7; (2.9)–(2.11), p. 8"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "target:3.1",
+      "target:2.2",
+      "target:1.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsSteadyWaterWave.translate",
+       "role": "invariance",
+       "statement": "Horizontal translations preserve steady waves and periods."
+      }
+     ],
+     "tests": [
+      {
+       "name": "laminar",
+       "kind": "computation",
+       "statement": "Flat surface Y = h, γ ≡ 0, ψ = λ(Y − h), m = λh, Q = λ²/2 + gh (WW24: λ²/2)."
+      },
+      {
+       "name": "kinematic",
+       "kind": "compatibility",
+       "statement": "ψ constant on S makes the velocity tangent to S (§3.1)."
+      },
+      {
+       "name": "translation",
+       "kind": "computation",
+       "statement": "Horizontal translates are steady waves with the same period."
+      },
+      {
+       "name": "laminar_family",
+       "kind": "computation",
+       "statement": "ψ_λ(Y − h) with ψ_λ″ = −γ(ψ_λ), m = −ψ_λ(−h) (WW24 (2.9)): horizontal shears."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "definition",
+     "name": "TauCeti.IsSolitaryWave",
+     "statement": "A steady water wave whose domain and stream function converge as X → ±∞ to a laminar flow: for every ε there is R with vertical sections at |X| > R within ε of (0, d) in Hausdorff distance and |ψ − Ψ_S| < ε, |∇ψ − (0, Ψ_S′)| < ε there; Ψ_S″ = −γ(Ψ_S), Ψ_S(d) = 0, Ψ_S(0) = −m.",
+     "hypotheses": [
+      "a steady water wave of §6.3",
+      "a laminar profile Ψ_S on [0, d]"
+     ],
+     "locator": {
+      "source": "DdPMW26",
+      "where": "(1.6)–(1.9), p. 2; Theorem 1.1, p. 5"
+     },
+     "prerequisites": [
+      "target:6.3",
+      "target:6.1",
+      "target:6.2",
+      "target:2.2",
+      "mathlib:Metric.hausdorffDist"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_solitary",
+       "kind": "degenerate",
+       "statement": "The flat laminar flow is solitary."
+      },
+      {
+       "name": "ddpmw_normalisation",
+       "kind": "computation",
+       "statement": "c = d = 1: Q = 1/2 in DdPMW26 coordinates, Ψ_S(−1) = 1 − ω/2 = β, m = ω/2 − 1."
+      },
+      {
+       "name": "periodic_not_solitary",
+       "kind": "non-example",
+       "statement": "A non-constant periodic wave has no surface limit."
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "definition",
+     "name": "TauCeti.IsOverhanging",
+     "statement": "A steady water wave is overhanging if (X, Y) ↦ X is not injective on its free surface S.",
+     "hypotheses": [
+      "a steady water wave of §6.3 or §6.4"
+     ],
+     "locator": {
+      "source": "DdPMW26",
+      "where": "p. 2, after (1.9); WW24 (2.8a), p. 7"
+     },
+     "prerequisites": [
+      "target:6.3",
+      "target:6.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "graph_not_overhanging",
+       "kind": "non-example",
+       "statement": "A surface Y = η(X), e.g. laminar, is not overhanging."
+      },
+      {
+       "name": "invariance",
+       "kind": "characterisation",
+       "statement": "Invariant under horizontal translations and X ↦ −X, not under rotations."
+      },
+      {
+       "name": "neck_profile",
+       "kind": "computation",
+       "statement": "Strip + disc + neck: a vertical line through the disc missing the neck meets S twice."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Boundary layers",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "TauCeti.IsPrandtlSolution",
+     "statement": "Tangential domain D ⊆ ℝ^m (open or torus), ν > 0, outer data with ∂_tU_E + (U_E·∇)U_E = −∇p_E; U ∈ ℝ^m, V ∈ ℝ on D × (0, ∞): ∂_tU + (U·∇_x)U + V∂_yU − ν∂_y²U = −∇_xp_E, div_xU + ∂_yV = 0, U = V = 0 at y = 0, U → U_E as y → ∞. Variants: stationary (m = 1, D = (x₀, x₀ + L) or (x₀, ∞)); forward data U(x₀, ·) = U₀; mixed forward–backward data; uniform outer flow.",
+     "hypotheses": [
+      "m ≥ 1, ν > 0",
+      "classical: C¹ in t, x and C² in y"
+     ],
+     "locator": {
+      "source": "IM26",
+      "where": "(1.12)–(1.13), p. 3; IM26b (1.1)–(1.3), p. 3, and (1.21)–(1.24), pp. 12–13"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:IncompressibleFluids Conventions"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsPrandtlSolution.V_eq_integral",
+       "role": "computation",
+       "statement": "m = 1: V(x, y) = −∫₀^y ∂_xU(x, s) ds."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "U = V = 0, U_E = 0, constant p_E."
+      },
+      {
+       "name": "uniform_fails_noslip",
+       "kind": "non-example",
+       "statement": "U = U_E ≠ 0, V = 0 solves the interior equations, fails no-slip."
+      },
+      {
+       "name": "stationary_form",
+       "kind": "computation",
+       "statement": "UU_x + VU_y − νU_yy = −(p_E)_x."
+      },
+      {
+       "name": "viscosity_scaling",
+       "kind": "computation",
+       "statement": "Y = y/√ν, Ṽ = V/√ν gives viscosity one."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "TauCeti.prandtlScaling",
+     "statement": "y = Y/√ε, U = u, V = v/√ε, P = p; stationary 2D Navier–Stokes becomes UU_x + VU_y + P_x = Δ_εU, UV_x + VV_y + P_y/ε = Δ_εV, U_x + V_y = 0, Δ_ε = ∂_y² + ε∂_x².",
+     "hypotheses": [
+      "ε > 0",
+      "half-plane or quadrant"
+     ],
+     "locator": {
+      "source": "IM26",
+      "where": "(1.1)–(1.11), pp. 2–3"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:1.3",
+      "roadmap:IncompressibleFluids Conventions"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bijection",
+       "kind": "characterisation",
+       "statement": "Bijection on solutions; U_x + V_y = u_x + v_Y."
+      },
+      {
+       "name": "formal_limit",
+       "kind": "compatibility",
+       "statement": "ε·(second equation), ε = 0: P_y = 0; with the first at ε = 0 this is §7.1 with ν = 1, p_E = P."
+      },
+      {
+       "name": "noslip_preserved",
+       "kind": "compatibility",
+       "statement": "u = v = 0 at Y = 0 iff U = V = 0 at y = 0."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "definition",
+     "name": "TauCeti.IsBlasiusFunction",
+     "statement": "f ∈ C³([0, ∞)), f‴ + ff″/2 = 0, f(0) = f′(0) = 0, f′ → 1; profile U = U_∞f′(z), V = ½√(νU_∞/(x + x₀))(zf′ − f), z = y√(U_∞/(ν(x + x₀))).",
+     "hypotheses": [
+      "U_∞ > 0, ν > 0, x₀ ∈ ℝ",
+      "x > −x₀"
+     ],
+     "locator": {
+      "source": "IM26",
+      "where": "(1.21)–(1.24), p. 6, with the normalisation corrected"
+     },
+     "prerequisites": [
+      "target:7.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.blasiusProfile_div",
+       "role": "computation",
+       "statement": "U_x + V_y = 0 for every C³ f."
+      }
+     ],
+     "tests": [
+      {
+       "name": "prandtl_iff",
+       "kind": "characterisation",
+       "statement": "With constant pressure, UU_x + VU_y = U_yy iff f‴ + ff″/2 = 0 (sides −ff″/(2(x+x₀)) and f‴/(x+x₀))."
+      },
+      {
+       "name": "noslip_iff",
+       "kind": "characterisation",
+       "statement": "No-slip at y = 0 iff f(0) = f′(0) = 0."
+      },
+      {
+       "name": "rescaling",
+       "kind": "compatibility",
+       "statement": "g(η) = f(√2η)/√2 solves g‴ + gg″ = 0; IM26's printed pairing gives U_x + V_y = zf″/(2(x + x₀)) ≠ 0."
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "definition",
+     "name": "TauCeti.IsFalknerSkanFunction",
+     "statement": "f ∈ C³([0, ∞)), f‴ + ff″ + β(1 − f′²) = 0, f(0) = f′(0) = 0, f′ → 1; for β < 2, m = β/(2 − β): U = x^m f′(η), η = √((m + 1)/2) y x^((m−1)/2), V with V(x, 0) = 0, outer flow x^m. Reversed branch: f″(0) < 0, f′ ≤ 0 on [0, η_*], f′ > 0 after.",
+     "hypotheses": [
+      "β ∈ ℝ (β < 2 for the profile)",
+      "ν = 1"
+     ],
+     "locator": {
+      "source": "IM26b",
+      "where": "(1.4)–(1.5), p. 6; (1.6) and Lemma 1.1, p. 7, with the similarity variable corrected"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "blasius_case",
+       "kind": "compatibility",
+       "statement": "β = 0 is §7.3 in the normalisation g‴ + gg″ = 0."
+      },
+      {
+       "name": "hiemenz",
+       "kind": "computation",
+       "statement": "β = 1: U = x f′(y), f‴ + ff″ + 1 − f′² = 0, outer flow x."
+      },
+      {
+       "name": "prandtl_iff",
+       "kind": "characterisation",
+       "statement": "((m + 1)/2)(f‴ + ff″) + m(1 − f′²) = 0 after division by x^(2m−1); 2m/(m + 1) = β."
+      },
+      {
+       "name": "blasius_positive_shear",
+       "kind": "non-example",
+       "statement": "β = 0: f″ = f″(0)exp(−∫f) has one sign and f″(0) > 0, so the reversed signs are not forced."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "IncompressibleFluids",
+   "sections": [
+    "Conventions",
+    "§1.1",
+    "§1.4",
+    "§2.2",
+    "§6.1",
+    "§6.2",
+    "§6.5"
+   ],
+   "what": "Index conventions and classical solutions; weak divergence and solenoidal fields; the whole-space Stokes operator and semigroup; vorticity and its planar identification; the Biot–Savart law; Yudovich solutions on ℝ²."
+  },
+  {
+   "roadmap": "PDE",
+   "sections": [
+    "§1.2",
+    "§1.6",
+    "§4.2"
+   ],
+   "what": "W^(1,p)_0 on open sets; Lipschitz domains, trace with kernel W^(1,p)_0 and extension; the weak Dirichlet problem for the stream function."
+  },
+  {
+   "roadmap": "EllipticSystemsAndElasticity",
+   "sections": [
+    "§2.3",
+    "§3.1",
+    "§10.1"
+   ],
+   "what": "Bogovskiĭ's operator on bounded connected Lipschitz domains; de Rham's theorem; Leray's formulation of the stationary Stokes system, for the Check of §2.4."
+  },
+  {
+   "roadmap": "GeometricMeasureTheory",
+   "sections": [
+    "§6.1",
+    "§6.2"
+   ],
+   "what": "Gauss–Green and the divergence theorem on bounded Lipschitz domains, for Checks of §1.2 and the jump formulas of §3.2."
+  },
+  {
+   "roadmap": "RieszPotentialTheory",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "Fourier transform of Riesz kernels and its normalisation, for the constant of the gSQG kernel."
+  }
+ ],
+ "consumers": [],
+ "gaps": []
+}
