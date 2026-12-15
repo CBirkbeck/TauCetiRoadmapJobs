@@ -1,0 +1,18 @@
+{
+  "additions": [
+    {
+      "slug": "cat-valued-sheafification",
+      "supplier": "EnhancedDerivedSheaves",
+      "layer": "Layer E2: Repleteness, inverse limits, Postnikov convergence and descent",
+      "id": "E2.10",
+      "title": "Sheaves of ∞-categories and their sheafification"
+    },
+    {
+      "slug": "ainfinity-two-entry-functors",
+      "supplier": "DGAInfinity",
+      "layer": "Layer 2: `A∞` algebras, categories, morphisms, functors, modules, and bimodules",
+      "id": "2.5",
+      "title": "`A∞` functors with two entries"
+    }
+  ]
+}
