@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RiemannianGeometry~62",
+  "head": "3e8b708b43f92c27c73d8b0beb8691af87a41e6c",
+  "pr": 6212,
+  "folder": "RiemannianGeometry",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 5 changed lines since dc994a3. Checked: the changed source line of MinimalSurfaces 2.7 against Hoffman-Karcher Proposition 2.1, (2.20) and its proof (p. 20-21, arXiv:math/9508213v1), with the catenoid recomputed against (2.20); the title and description against the head; the previous report's C01, C02, N01 (all carried, none blocking); the 5 stale library names at the pin; the dependency check (0 problems, no UPWARD or CYCLE); the automatic checks (all passed, none set aside); elaboration of Suggested.lean (30 sorry warnings, nothing else). The seeded sample lies in unchanged text.",
+  "text": "461ab60c75ff24ac",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3e8b708b43f92c27c73d8b0beb8691af87a41e6c",
+   "head": "ee374c01923f625c760e6d0dec8bbe26baf9d7da",
+   "findings": 2,
+   "lines": 25,
+   "folders": [
+    "RiemannianGeometry"
+   ],
+   "corrections": true
+  }
+ }
+}
