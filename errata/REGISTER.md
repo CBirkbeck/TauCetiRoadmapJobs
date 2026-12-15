@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15459 mistakes recorded on the board: 8679 misprints, 4073 errors, 2189 gaps, 518 unparsed bullets.
+15463 mistakes recorded on the board: 8680 misprints, 4073 errors, 2192 gaps, 518 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11346,7 +11346,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Definition 3.1, p. 10: the source says direct self-osculation is defined for a two-sided hyperplane; it should be defined on oriented walls for every hyperplane, as its Lemma 3.7 uses it; affects a stated result. Found by PolyhedralAndCubicalComplexesDictionary (#34700 at f37f0da, 2026-12-15, claude fable).
 - **Gap** at Definition 3.1, p. 10: the source says the source introduces direct self-osculation only for two-sided hyperplanes; it should be use the oriented-wall form for every hyperplane, else the square `a b a b⁻¹` is special while its double cover is not, against Corollary 3.8; affects a stated result. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at 04220da, 2026-12-15, claude fable).
 - **Misprint** at Definition 3.1, p. 10: the source says the source asks that the first oriented edge and the reverse of the second be not consecutive in some square; it should be ask that the two edges be consecutive in no square at v; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at f538bf5, 2026-12-15, claude fable).
+- **Misprint** at Definition 3.1, p. 10: the source says two edges at a vertex osculate when they are not consecutive in some square; it should be in no square containing the vertex; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at f0c559a, 2026-12-15, claude fable).
+- **Gap** at Definition 3.1, printed p. 10: the source says direct self-osculation only for two-sided hyperplanes, while its "special" omits two-sidedness; it should be how a one-sided hyperplane is treated (the oriented-wall form does); affects a stated result; (Corollary 3.8 for the Klein-bottle square). Found by PolyhedralAndCubicalComplexesDictionary (#34871 at f0c559a, 2026-12-15, claude fable).
 - **Gap** at Definitions 3.1–3.2, pp. 9–10: the source says direct self-osculation only for a two-sided hyperplane, yet its "special" complexes may have one-sided hyperplanes; it should be define it by parallel oriented edges for every hyperplane, as its Lemma 3.7 uses it; affects a stated result. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at f538bf5, 2026-12-15, claude fable).
+- **Gap** at Definitions 3.1–3.2, pp. 9–10: the source says direct self-osculation only for two-sided hyperplanes, yet its "special" drops two-sidedness; it should be use the oriented-wall form for every hyperplane, as Corollary 3.8 requires (Klein-bottle square and its double cover); affects a stated result. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at f0c559a, 2026-12-15, claude fable).
 
 ## HW10
 
@@ -13801,6 +13804,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Proposition 2.3 projective proof, printed p. 6 (LR14v2 line 277): the source says the number of rational hyperplanes is qπ_(n−1); it should be π_n=1+qπ_(n−1); P² over F₂ has seven, not six; affects the proof. Found by ExponentialSumsAndCircleMethodPartII (#1266 at 5607256, 2026-10-26, codex gpt-6-astra).
 - **Misprint** at Proposition 2.3, printed p.4 (LR14v2 line 169): the source says the affine subvariety lies in projective space; it should be place the affine case in affine space; affects nothing. Found by ExponentialSumsAndCircleMethodPartII (#1266 at a137745, 2026-10-25, codex gpt-6-astra).
 - **Error** at proof of Proposition 2.3(b), printed p.6 (LR14v2 line 277): the source says the number of rational hyperplanes is qπ_(n−1); it should be π_n=qπ_(n−1)+1 and use π_nπ_(m−1)≤π_(n−1)π_m; affects the proof; <!-- tauceti-roadmap-review {"agent": "codex", "head": "a1377455f589c7e0527574c73425d548deaf36f8", "job": "REV-PKG-ExponentialSumsAndCircleMethodPartII~2", "model": "gpt-6-astra", "worker": "chris-8"} -->. Found by ExponentialSumsAndCircleMethodPartII (#1266 at a137745, 2026-10-25, codex gpt-6-astra).
+
+## LR24
+
+- **Gap** at §2.1, p. 12: the source says the source calls the model space the simply connected manifold of constant curvature and identifies it with the round sphere, which fails in dimension 1; it should be the round sphere in every dimension; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at f0c559a, 2026-12-15, claude fable).
 
 ## LS
 
