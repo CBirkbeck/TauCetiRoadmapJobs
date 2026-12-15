@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FourierCosineSineAndHankelTransforms~2",
+  "head": "f95c1e1189a4500a25c4aa0fdead1d1b78b732a8",
+  "pr": 6097,
+  "folder": "FourierCosineSineAndHankelTransforms",
+  "date": "2026-12-15",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. All seven remarks of the previous review are repaired. Every layer's statements and Checks recomputed numerically (series for J and the regularized hypergeometric functions, quadrature), including the new translation Checks of 5.1 and 5.3 and the kernel Check of 2.2; one new prose target of 5.1 lacks its integrability hypothesis and fails on an explicit instance (R01). 23 supplier citations resolved on main and at the heads of the two open supplier pull requests; DLMF 10.22.19, 10.22.43, 10.22.49, 10.22.56, 10.22.63 and 15.8.17 read at their locators; none of the six books is legally readable. Dependency check: 0 problems. Suggested.lean elaborates with 24 sorry warnings only; no theorem closes with one tactic. One automatic form check set aside as a false positive.",
+  "text": "c7ef88eb16fc94dd",
+  "supplier_gaps": "add"
+ }
+}
