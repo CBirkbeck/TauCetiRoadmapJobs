@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LevyItoDecomposition~1",
+  "head": "46a8ff346e72f5d8814032ba14f16fe62393102f",
+  "pr": 6323,
+  "folder": "LevyItoDecomposition",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All 12 sampled targets (1.1-5.3) checked against Schilling arXiv:1603.00251v2 and Bretagnolle-Ouwehand arXiv:1506.06624v1 at their locators (11 locators, all found); adversarial table computed for every target; supplier sections resolved on main (StableSupremumLadder 1.2, SkorokhodSpace 1.4, LevyProcesses 1.2/2.2, ShotNoiseAndCampbellTheorem 1.4-1.7); pinned Mathlib and Tau Ceti declarations opened; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 12 theorems; dependency check 0 problems; the worker's automatic checks all passed. The README's account of external Lean repositories was not checked.",
+  "text": "85edf25b106cdec1",
+  "supplier_gaps": "add"
+ }
+}
