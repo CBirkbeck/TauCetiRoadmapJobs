@@ -54,7 +54,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-14"
 version_note = "arXiv v4; locators are to this version"
-cited_for = ["convex and properly convex sets in projective space (§1.2)", "hull in a properly convex domain (§2.1)", "full orbital limit set and convex core (§5.3)", "convex cocompact, naively and strongly convex cocompact actions (§5.4)", "origin of the name naively convex cocompact (§5.2)"]
+cited_for = ["convex and properly convex sets in projective space (§1.2)", "hull in a properly convex domain (§2.1)", "automorphism groups, divisibility, and proper discontinuity of discrete subgroups of Aut(Omega) (§2.4)", "full orbital limit set and convex core; one orbit suffices for strictly convex domains, Lemma 3.1 (§5.3)", "convex cocompact, naively and strongly convex cocompact actions (§5.4)", "origin of the name naively convex cocompact (§5.2)"]
 
 [[source]]
 id = "BV25"
