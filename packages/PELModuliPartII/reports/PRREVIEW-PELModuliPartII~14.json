@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PELModuliPartII~14",
+  "head": "87e22a882b013608439b83c30ce4d62e3d260e20",
+  "pr": 6292,
+  "folder": "PELModuliPartII",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 116 changed lines since de41e7e. Checked: the new statement of 7.5 against RZ96 Theorem 3.16 (pp. 76-77), RSZ21 section 5.1 (p. 23) and Theorem A.1 (p. 37), with the p=2 and ramified-base cases; every re-pointed 1-motive citation of 10.1, 10.2, the scope and the supplier contracts against AbelianSchemesAndArithmeticModuli A7.3-A7.9 and ShimuraCompactifications 9.2 at this head; the pull request's text against the head. Automatic checks all passed (two supplier gaps inherited from main, one small correction); dependency check 0 problems; Suggested.lean elaborates with no messages. The seeded sample lies in untouched text and was not rechecked.",
+  "text": "03a58469fff2db7c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "87e22a882b013608439b83c30ce4d62e3d260e20",
+   "head": "87e22a882b013608439b83c30ce4d62e3d260e20",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
