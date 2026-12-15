@@ -306,7 +306,7 @@ sha256 = "f207a615b1333474ff9dcd9798366d94b55bfc9696bfd73f06dbf898f14956ad"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-15"
-version_note = "author-page draft dated 30 August 2021; numbering and pages of the draft, which may differ from the 2023 book"
+version_note = "author-page draft dated 30 August 2021; numbering and pages of the draft, which may differ from the 2023 book; Definition 2.1 lists properness both for locally stable pairs (2.1.1) and among the extra conditions for stable pairs (2.1.4), and the design asks it of stable pairs only (9.2)"
 cited_for = ["demi-normal schemes and slc pairs", "Mumford divisors", "divisorial subschemes, relative Cartier, relative generically Cartier and relative Mumford divisors", "stable pairs and locally stable and stable families over regular curves, reduced bases and arbitrary bases", "Kollár's condition on reflexive powers and KSB-stable families", "flat families of divisorial sheaves", "standard and major coefficient sets", "properties of a good moduli theory", "nodes", "Du Val surface singularities as canonical surface singularities", "moduli pseudo-functors of stable pairs with fixed volume"]
 
 [[source]]
@@ -416,7 +416,7 @@ authors = "The Stacks Project Authors"
 title = "The Stacks Project, Duality for Schemes"
 year = 2026
 locator_scheme = "tag"
-locator = "Lemma 48.2.7 (Tag 0AWF); Lemma 48.22.3 (Tag 0AWK)"
+locator = "Lemma 48.2.7 (Tag 0AWF); Definition 48.20.5 (Tag 0AUA); Lemma 48.21.2 (Tag 0AWM); Section 48.22 (Tag 0AWH); Lemma 48.22.3 (Tag 0AWK)"
 url = "https://stacks.math.columbia.edu/tag/0AWK"
 fetched_from = "https://stacks.math.columbia.edu/download/duality.pdf#nameddest=0AWK"
 fetched_at = "2026-12-15T10:16:59Z"
@@ -425,4 +425,4 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "chapter PDF of version ed88ff78, compiled 14 July 2026; cited by tag and lemma number"
-cited_for = ["the dimension function of a dualizing complex and property (S2) of its lowest cohomology (0.2)"]
+cited_for = ["the dimension function of a dualizing complex and property (S2) of its lowest cohomology (0.2)", "dualizing complexes normalised relative to a base, their dimension functions, and the dualizing module of a scheme whose dimension function is constant on generic points (9.1, 9.3)"]

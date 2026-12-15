@@ -28,7 +28,8 @@ characteristic. Some layers need a narrower setting, which each layer states:
 
 - threefold singularities and contraction algebras: an algebraically closed residue field;
 - Fano threefolds: a base field, algebraically closed of characteristic ≠ 2 for nodal ones (7.2);
-- T-singularities and stable families: characteristic zero.
+- nodes, slc pairs, and stable families over regular one-dimensional or reduced bases: 2 invertible;
+- T-singularities and KSB families over arbitrary bases: characteristic zero.
 
 The headline statements are these.
 
@@ -766,7 +767,13 @@ complete local cDV bases.
 ### 2.4 Flops
 
 Let f : X → Y be a flopping contraction and D an ℝ-Cartier divisor with −D f-ample. The *D-flop* is
-the D-flip of f (2.1). A D-flop f⁺ is again a flopping contraction (KM98, Chapter 6).
+the D-flip of f (2.1) (KM98, Chapter 6).
+
+Prove that when K_Y is ℚ-Cartier (for instance when Y is Gorenstein, as Z below is), a D-flop
+f⁺ : X⁺ → Y is again a flopping contraction. With ω•_X = f^!ω•_Y and ω•_(X⁺) = (f⁺)^!ω•_Y (0.2), the
+Weil divisors K_X and f^*K_Y agree off Exc(f), which has codimension ≥ 2, so they are equal, and
+likewise K_(X⁺) = (f⁺)^*K_Y. So K_(X⁺) is ℚ-Cartier and ≡_Y 0, and X⁺, being projective over Y, is
+in the pair setting. Without the hypothesis the conclusion fails (last Check).
 
 Prove the Atiyah flop. Let k be a field and Z = V(xy − zw) ⊂ 𝔸⁴_k. Let X = Bl_(x,z) Z and
 X⁺ = Bl_(x,w) Z (Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`).
@@ -782,8 +789,9 @@ X⁺ = Bl_(x,w) Z (Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`).
   (ii) for X⁺, F⁺ is ample over Z.
 - (iv) Hence X⁺ → Z is the F-flop of X → Z, and X is the F′-flop of X⁺ → Z.
 
-*Needs:* 2.1, 2.3; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`; SchemeAndStackFoundations
-§0.3 (relative O(1)); AlgebraicVectorBundles §4.1 for the total space in the Checks.
+*Needs:* 0.2, 2.1, 2.3; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`;
+SchemeAndStackFoundations §0.3 (relative O(1)); AlgebraicVectorBundles §4.1 for the total space in the
+Checks.
 
 **Checks.**
 
@@ -793,6 +801,20 @@ X⁺ = Bl_(x,w) Z (Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`).
   K_S. Its normal bundle in the threefold is O_E(−1) ⊕ O_E(−1), the sum of N_(E/S) = O(−1) and
   K_S|_E = O(−1).
 - (iv) twice returns X: flopping X⁺ along −F⁺ ∼ F′ gives Bl_(x,z) Z.
+- **The hypothesis on K_Y is needed.** Over ℂ, let C₁, C₂ be curves of genus 2, w a Weierstrass
+  point of C₂ (so K_(C₂) ∼ 2w), and p ∈ C₁ a point with K_(C₁) − 2p not torsion. Put A = O(p),
+  L = O(w), Y := Spec ⊕_m H⁰(C₁ × C₂, A^m ⊠ L^m), X₁ := Spec_(C₁) ⊕_m A^m ⊗ H⁰(C₂, L^m), and X₂
+  likewise over C₂, with projections π_i : X_i → C_i. Each X_i → Y is projective, small and
+  birational, contracting its zero section Z_i ≅ C_i to the vertex.
+  - The fibres of X₁ → C₁ are cones over (C₂, L), whose canonical module is free on a generator of
+    degree −2 because K_(C₂) ∼ 2L. So K_(X₁) is the pullback of K_(C₁) − 2p, Cartier of degree 0 on
+    Z₁, and X₁ → Y is a flopping contraction.
+  - For D = −π₁^*p, −D is ample over Y. The strict transform of π₁^*p on X₂ is the zero divisor of
+    the section of A vanishing at p, read in degree one of the algebra of X₂. Its sheaf is π₂^*L⁻¹,
+    of degree −1 on Z₂. So D⁺ is Cartier and ample over Y, and X₂ → Y is the D-flop.
+  - The fibres of X₂ → C₂ are cones over (C₁, A), with class group Pic(C₁)/ℤ·A. Their canonical
+    class is ℚ-Cartier only if n·K_(C₁) ∼ 2n·p for some n ≥ 1, which the choice of p excludes. So
+    K_(X₂) is not ℚ-Cartier and X₂ → Y is not a flopping contraction. K_Y is not ℚ-Cartier either.
 
 ### 2.5 Mori fibre spaces
 
@@ -803,19 +825,9 @@ is a contraction φ : Y → V over S with the following properties (BCHM, Defini
 - ρ(Y/V) = 1;
 - −(K_Y + Δ_Y) is φ-ample.
 
-For an input pair (X, Δ), a log birational model (3.1) (Y, Δ_Y) over S is a *Mori fibre space for
-(X, Δ)* when it carries a Mori fibre space structure and satisfies the conditions below. They are
-recorded as two named predicates:
-
-- (a) **BMP23 (Definition 2.37, p. 23).**
-  - a(E, X, Δ) < a(E, Y, Δ_Y) for every prime divisor E of X exceptional for X ⇢ Y;
-  - the map Y ⇢ X contracts no divisor.
-- (b) **Birkar (BIR12, Definition 2.2, p. 4).** Drops the second condition, so extracted divisors
-  carry coefficient one in Δ_Y (BMP23, Remark 2.38). It asks that, for every prime divisor D over
-  X, the log discrepancy of D for (X, Δ) be at most its log discrepancy for (Y, Δ_Y), with strict
-  inequality when D is a prime divisor of X contracted by X ⇢ Y. It also asks Y → V to be a
-  (K_Y + Δ_Y)-negative extremal contraction with dim Y > dim V. BIR12 writes a(D, X, Δ) for the
-  log discrepancy; the inequalities are the same for discrepancies.
+A *Mori fibre space for an input pair* (X, Δ), a log birational model of (X, Δ) carrying such a
+structure, is defined in 3.1 beside the log minimal models, since it compares discrepancies on both
+sides.
 
 *Needs:* 0.3, 0.4, 1.1; AlgebraicModuliForArithmeticGeometryPartII §1.3, §1.7, §3.1.
 
@@ -838,7 +850,7 @@ recorded as two named predicates:
   §7.5 for the foliated instance.
 - 2.2 uses 1.4.
 - 2.3 uses 0.2 and 1.1.
-- 2.4 uses 2.1, 2.3 and Tau Ceti blow-ups.
+- 2.4 uses 0.2, 2.1, 2.3 and Tau Ceti blow-ups.
 - 2.5 uses 0.4 and 1.1.
 
 ## Layer 3: Models
@@ -879,6 +891,21 @@ hypotheses of an equality proved here.
   K_X-negative birational contraction with Y terminal and K_Y nef over S. Y need not be
   ℚ-factorial.
 
+The other end of the program, a Mori fibre space, gives two further separately named predicates. A
+log birational model (Y, Δ_Y) of (X, Δ) over S is a *Mori fibre space for (X, Δ)* in sense (e), or in
+sense (f), when it carries a Mori fibre space structure Y → V over S (2.5) and satisfies the
+conditions of that sense:
+
+- (e) **BMP23 (Definition 2.37, p. 23).**
+  - a(E, X, Δ) < a(E, Y, Δ_Y) for every prime divisor E of X exceptional for X ⇢ Y;
+  - the map Y ⇢ X contracts no divisor.
+- (f) **Birkar (BIR12, Definition 2.2, p. 4).** Drops the second condition, so extracted divisors
+  carry coefficient one in Δ_Y (BMP23, Remark 2.38). It asks that, for every prime divisor D over
+  X, the log discrepancy of D for (X, Δ) be at most its log discrepancy for (Y, Δ_Y), with strict
+  inequality when D is a prime divisor of X contracted by X ⇢ Y. It also asks Y → V to be a
+  (K_Y + Δ_Y)-negative extremal contraction with dim Y > dim V. BIR12 writes a(D, X, Δ) for the
+  log discrepancy; the inequalities are the same for discrepancies.
+
 Prove:
 
 - (i) A log minimal model in sense (a) is one in sense (b). Both test the same prime divisors of
@@ -888,11 +915,14 @@ Prove:
   divisor, that is, when Δ_Y = φ_*Δ.
 - (iii) The conditions are invariant under isomorphism of Y over S compatible with φ.
 
+(i) and (ii) follow by unfolding the definitions, since sense (a) is sense (b) with the clause that
+φ⁻¹ contracts no divisor added. They are sanity checks that the conventions are nested as intended.
+
 That a log minimal model in sense (a) of an lc pair is a log terminal model in sense (c) is BCHM
 Lemma 3.6.3 (pp. 32–33), which rests on the negativity lemma (BCHM, Lemma 3.6.2, p. 32). No roadmap
 supplies the negativity lemma, so this is a cited remark.
 
-*Needs:* 0.3, 0.4, 1.1, 1.2; AlgebraicModuliForArithmeticGeometryPartII §1.5, §3.3.
+*Needs:* 0.3, 0.4, 1.1, 1.2, 2.5; AlgebraicModuliForArithmeticGeometryPartII §1.5, §3.3.
 
 **Checks.**
 
@@ -956,10 +986,11 @@ Let (X, Δ) be a pair projective over S with K_X + Δ ℚ-Cartier.
   (X_can, φ_*Δ) is the *log canonical model*, and for Δ = 0 the *canonical model* (KOL23,
   Definition 1.38, p. 30).
 - **BCHM's ample model** (BCHM, Definition 3.6.4, p. 33) is separately named. It is a rational map
-  g : X ⇢ Z over S with Z normal and projective over S and H ample over S on Z. For every resolution
-  p : W → X, q : W → Z of g, q is a contraction and p^*(K_X + Δ) ∼_(ℝ,S) q^*H + E, with E ≥ 0 and
-  B ≥ E for every B ∈ |p^*(K_X + Δ)/S|_ℝ. BCHM's log canonical model is this ample model (BCHM,
-  Definition 3.6.6). Its uniqueness is BCHM Lemma 3.6.5 (1), cited.
+  g : X ⇢ Z over S, where Z is normal, projective over S and carries a divisor H ample over S. On
+  every resolution p : W → X, q : W → Z of g, some effective E on W lies below each member B of
+  |p^*(K_X + Δ)/S|_ℝ and satisfies p^*(K_X + Δ) ∼_(ℝ,S) q^*H + E; moreover q is a contraction.
+  BCHM's log canonical model is this ample model (BCHM, Definition 3.6.6). Its uniqueness is BCHM
+  Lemma 3.6.5 (1), cited.
 
 Prove:
 
@@ -995,7 +1026,7 @@ AlgebraicModuliForArithmeticGeometryPartII §1.7, §3.3; for the Checks only, Ca
 
 ### Dependencies
 
-- 3.1 uses Layers 0–1.
+- 3.1 uses Layers 0–1 and 2.5.
 - 3.2 and 3.3 use 0.3–0.4 and 1.1.
 - 3.4 uses 1.5, 3.1, SchemeAndStackFoundations §0.3 and Tau Ceti relative Proj.
 
@@ -1051,7 +1082,9 @@ Definition 2.4).
 
 Prove:
 
-- (i) λ₀ ≤ 1, and λ_(i+1) ≤ λ_i for every i.
+- (i) λ₀ ≤ 1, and λ_(i+1) ≤ λ_i for every i. Both follow by unfolding the definitions, from the
+  nefness of K_X + Δ + A and from the third datum. This is a sanity check that the data record a
+  decreasing sequence.
 - (ii) On X = Bl_p ℙ²_k at a rational point, with H the pulled-back line, E the exceptional curve,
   Δ = 0 and A the effective divisor L̃ + L₁ + L₂ + L₃, where L̃ is the strict transform of a line
   through p and L₁, L₂, L₃ are the pull-backs of three general lines, so that A has class 4H − E:
@@ -1152,13 +1185,15 @@ comparison.
   - Nef(X) is spanned by finitely many semiample classes;
   - there are finitely many SQMs f_i : X ⇢ X_i (1.1), each X_i with Nef(X_i) spanned by finitely
     many semiample classes, such that Mov(X) = ∪_i f_i^*Nef(X_i).
-  Here f_i^* identifies N¹(X_i) with N¹(X) through strict transforms of ℚ-Cartier Weil divisors.
+  Here f_i^*Nef(X_i) is the convex cone of the classes in N¹(X) of the strict transforms of the nef
+  ℝ-Cartier divisors of X_i. These strict transforms are ℝ-Cartier because X is ℚ-factorial, and
+  the cone is formed from divisors, with no map from N¹(X_i) to N¹(X).
 - (b) **Relative (OHT22, Definition 3.1, p. 9).** π : X → S is projective with X normal integral
   and ℚ-factorial, and:
   - Pic(X/S)_ℚ := (Pic(X)/π^*Pic(S)) ⊗ ℚ → N¹(X/S)_ℚ is an isomorphism;
   - Nef(X/S) is spanned by finitely many π-semiample classes;
   - there are finitely many SQMs g_i : X ⇢ X_i over S, each satisfying the previous conditions,
-    with Mov(X/S) = ∪_i g_i^*Nef(X_i/S) (cones of 1.3).
+    with Mov(X/S) = ∪_i g_i^*Nef(X_i/S) (cones of 1.3, and g_i^* on cones as in (a)).
 - (c) **Over a formal base, algebraizable case.**
   - Setting: A is a Noetherian ring complete for an ideal I (Mathlib `IsAdicComplete`). V is a
     formal scheme over Spf A isomorphic to the I-adic completion P̂ of a projective A-scheme P
@@ -1195,10 +1230,12 @@ SchemeAndStackFoundations §4.7, §4.8, §4.10; Mathlib `IsAdicComplete`; for th
 
 ### 5.3 Mori fans
 
-Let X be a Mori dream space over S in sense (a) or (b). For a birational map g : X ⇢ X′ over S, the
-pullback is g^*D′ := p_*q^*D′, computed on the normalization W of the closure of the graph, with
-p : W → X and q : W → X′. For each birational contraction g : X ⇢ X′ over S onto a normal
-ℚ-factorial X′, projective over S, put
+Let X be a Mori dream space over S in sense (a) or (b). For a birational map g : X ⇢ X′ over S and
+an ℝ-Cartier divisor D′ on X′, the pullback is the ℝ-divisor g^*D′ := p_*q^*D′, computed on the
+normalization W of the closure of the graph, with p : W → X and q : W → X′. It is ℝ-Cartier because
+X is ℚ-factorial. Let g^*Nef(X′/S) be the convex cone of the classes [g^*D′] ∈ N¹(X/S) of the
+pullbacks of the nef ℝ-Cartier divisors D′ on X′ over S. For each birational contraction
+g : X ⇢ X′ over S onto a normal ℚ-factorial X′, projective over S, put
 
 C_g := g^*Nef(X′/S) + ⟨[E] : E a g-exceptional prime divisor of X⟩ ⊆ N¹(X/S).
 
@@ -1210,7 +1247,16 @@ Prove:
 
 - (i) g^* does not depend on W.
 - (ii) C_id = Nef(X/S).
-- (iii) For an SQM g, C_g = g^*Nef(X′/S) ⊆ Mov(X/S).
+- (iii) For an SQM g, C_g = g^*Nef(X′/S) ⊆ Mov(X/S). Let A′ be a Cartier divisor on X′ whose sheaf
+  is ample over S, and m ≥ 1 with O(mA′) generated over S and m·g^*A′ Cartier. X and X′ share an
+  open subset U whose complements have codimension ≥ 2, so the sections of O_X(m·g^*A′) over the
+  preimages of opens of S are those of O_(X′)(mA′) (SchemeAndStackFoundations §0.6), and they
+  generate O_X(m·g^*A′) on U. So g^*A′ is movable. An ℝ-Cartier D′ ample over S is a positive
+  combination of such A′ (Conventions), a nef D′ is the limit of D′ + εA′ as ε → 0, and Mov(X/S) is
+  a closed convex cone.
+
+The cones are formed from divisors. That g^* descends to a linear map N¹(X′/S) → N¹(X/S) rests on
+the negativity lemma (BCHM, Lemma 3.6.2), which is not stated, and none of the above uses it.
 
 That these cones form a fan with finitely many maximal cones and support the closure of Eff(X/S) is
 recorded in AAB25 §3.6. Over a field, HK00 Proposition 1.11 (2) decomposes the closed effective cone
@@ -1218,7 +1264,8 @@ into such chambers with disjoint interiors, in bijection with the birational con
 ℚ-factorial targets, and Proposition 1.11 (3) gives the fan with support Mov(X) formed by the cones
 of the SQMs. These are cited theorems and are not stated.
 
-*Needs:* 1.1, 1.3, 5.2; Mathlib `PointedCone`; for the Checks only, 0.1 and 2.4.
+*Needs:* 0.1, 1.1, 1.3, 5.2; SchemeAndStackFoundations §0.6; AlgebraicModuliForArithmeticGeometryPartII
+§1.7; Mathlib `PointedCone`; for the Checks only, 2.4.
 
 **Checks.**
 
@@ -1240,7 +1287,7 @@ of the SQMs. These are cited theorems and are not stated.
 
 - 5.1 uses 0.1, Tau Ceti Weil-divisor sheaves and SchemeAndStackFoundations §3.4.
 - 5.2 uses 1.1, 1.3, 5.1 and SchemeAndStackFoundations §§4.7–4.10.
-- 5.3 uses 5.2.
+- 5.3 uses 0.1, 5.2, SchemeAndStackFoundations §0.6 and AlgebraicModuliForArithmeticGeometryPartII §1.7.
 
 ## Layer 6: Threefold singularities and contractions of curves
 
@@ -1290,10 +1337,10 @@ Prove:
   Using the other ruling, [x : w], gives X⁺.
 - (ii) K_Y = π^*(K_(ℙ¹) ⊗ det(O(−1)^(⊕2))^∨) = π^*(O(−2) ⊗ O(2)) is trivial.
 - (iii) The circle acts freely on the level set of τ. There (z₁, z₂) ≠ 0, and the weights are ±1.
-- (iv) The invariants x = z₁z₃, y = z₂z₄, z = z₁z₄ and w = z₂z₃ satisfy xy = zw. They descend to
+- (iv) The invariants x = z₁z₃, y = z₂z₄, z = z₂z₃ and w = z₁z₄ satisfy xy = zw. They descend to
   a map Q_τ → Z(ℂ) whose fibre over the vertex is {z₃ = z₄ = 0}/S¹ ≅ ℙ¹, with
-  [z] ↦ [z₁ : z₂] well defined on Q_τ.
-- (v) The opposite sign of τ uses [z₃ : z₄], the other ruling.
+  [z] ↦ [z₁ : z₂] = [x : z] well defined on Q_τ, the ruling of (i).
+- (v) The opposite sign of τ uses [z₃ : z₄] = [x : w], the other ruling, and gives X⁺.
 
 The identification of Q_τ with Y(ℂ) as complex manifolds is Kähler reduction, cited and not stated.
 
@@ -1605,8 +1652,9 @@ The following are cited remarks.
 **Checks.**
 
 - The family V(xy − z² − t) ⊂ 𝔸³ × 𝔸¹_t → 𝔸¹_t has hypersurface, hence Gorenstein, fibres. By (iii)
-  it is ℚ-Gorenstein with ω^([1]) invertible, and it is a ℚ-Gorenstein smoothing of the A₁ point at
-  t = 0.
+  it is ℚ-Gorenstein with ω^([1]) invertible. For char k ≠ 2 it is a ℚ-Gorenstein smoothing of the
+  A₁ point at t = 0. In characteristic 2 the partial derivatives are (y, x, 0), so the fibre over
+  t = c is singular where x = y = 0 and z² = c, and the generic fibre is not smooth.
 - For X₀ normal over k and S a k-scheme, the product X₀ × S → S is ℚ-Gorenstein. Its reflexive powers
   are pullbacks of those of X₀, and j_* commutes with flat base change (SchemeAndStackFoundations
   §2.6).
@@ -1672,12 +1720,27 @@ Prove:
 
 ### 9.1 Nodes, demi-normal schemes and slc pairs
 
-Let k be a field of characteristic ≠ 2, and X a reduced scheme, locally of finite type over k, of pure
-dimension n. Give X the dualizing complex ω•_X = p^!k for p : X → Spec k, and put
-ω_X := H^(−n)(ω•_X) (SchemeAndStackFoundations §2.19, §2.21).
+Let X be a reduced Noetherian excellent scheme (SchemeAndStackFoundations §0.21) on which 2 is
+invertible, with a dualizing complex ω•_X (SchemeAndStackFoundations §2.21). Its dimension function δ
+is defined as in 0.2: ω•_(X,x)[−δ(x)] is a normalised dualizing complex over O_(X,x) (Stacks, Lemma
+48.2.7, Tag 0AWF). Assume that δ takes one value d_j at the generic points of each connected
+component X_j of X, and put ω_X := H^(−d_j)(ω•_X) on X_j, the lowest nonzero cohomology sheaf there
+(Stacks, Section 48.22, Tag 0AWH). Since δ drops by one at each immediate specialisation
+(DeformationAndDerivedPatchingAlgebraPartII §K0.7), d_j − δ(x) = dim O_(X,x) for x ∈ X_j. So the
+stalk of ω_X at x is the canonical module of O_(X,x), the lowest cohomology of ω•_(X,x)[−δ(x)].
 
-- **Nodes** (KOL23, Definition 11.9, p. 404). A point x ∈ X is a *node* when
-  Ô_(X,x) ≅ κ(x)[[y₁, y₂]]/(y₁² − a·y₂²) for some unit a, with κ(x) a coefficient field.
+The main case is X of finite type over a field k of characteristic ≠ 2 and of pure dimension n, with
+ω•_X the dualizing complex normalised relative to k (Stacks, Definition 48.20.5, Tag 0AUA), which is
+p^!k for p : X → Spec k when X is separated (SchemeAndStackFoundations §2.19). There δ(x) is the
+dimension of the closure of x (Stacks, Lemma 48.21.2, Tag 0AWM), so ω_X = H^(−n)(ω•_X). The Checks
+below, 9.2 and the fibres in 9.3 use this case. The families of 9.3 (a)–(b) also need schemes of
+finite type over a discrete valuation ring, which need not be of finite type over any field (a Check
+of 9.3).
+
+- **Nodes** (KOL23, Definition 11.9, p. 404). A point x ∈ X whose local ring contains a field is a
+  *node* when Ô_(X,x) ≅ κ(x)[[y₁, y₂]]/(y₁² − a·y₂²) for a unit a of κ(x)[[y₁, y₂]], with κ(x) a
+  coefficient field. KOL23 defines nodes for local algebras over a field, so a point whose local ring
+  contains no field, one of mixed characteristic, is never a node here.
 - **Demi-normal** (KOL23, Definition 11.10, p. 404). X is *demi-normal* when it is (S₂)
   (SchemeAndStackFoundations §0.17) and every codimension-one point is regular or a node.
 - **Normalization and conductor.** Let π : X̄ → X be the normalization, which is finite
@@ -1689,8 +1752,9 @@ dimension n. Give X the dualizing complex ω•_X = p^!k for p : X → Spec k, a
   elements of `TauCeti.AlgebraicGeometry.SchemeWeilDivisor`. π is an isomorphism over the regular
   codimension-one points, so a Mumford divisor B has a transform B̄ on X̄, the divisorial part of
   π⁻¹(B).
-- **Canonical divisor.** ω_X is invertible at every point of codimension ≤ 1, since regular points
-  and nodes are Gorenstein. A *canonical divisor* K_X is the Mumford divisor of a section of ω_X over a
+- **Canonical divisor.** For demi-normal X, ω_X is invertible at every point of codimension ≤ 1,
+  since its stalks there are canonical modules of regular local rings or nodes, which are Gorenstein.
+  A *canonical divisor* K_X is the Mumford divisor of a section of ω_X over a
   dense open subset that generates ω_X at every generic point of X and of D.
 - **ℝ-Cartier.** A Mumford ℝ-divisor B is ℝ-Cartier when B = Σ r_i B_i with r_i real and B_i the Weil
   divisors of Cartier divisors whose local equations are units at the generic points of D.
@@ -1707,9 +1771,9 @@ Prove:
 - (ii) If κ(x) is algebraically closed, a node has Ô_(X,x) ≅ κ(x)[[y₁, y₂]]/(y₁y₂). The unit a has a
   square root c by Hensel's lemma in characteristic ≠ 2, and y₁² − a·y₂² = (y₁ − c·y₂)(y₁ + c·y₂).
 
-*Needs:* 0.1, 0.2, 0.4, 0.6; SchemeAndStackFoundations §0.17, §0.20, §2.19, §2.21; Tau Ceti
-`TauCeti.AlgebraicGeometry.SchemeWeilDivisor`, `TauCeti.AlgebraicGeometry.CodimensionOnePoint`,
-`TauCeti.AlgebraicGeometry.Scheme.CartierDivisor`.
+*Needs:* 0.1, 0.2, 0.4, 0.6; SchemeAndStackFoundations §0.17, §0.20, §0.21, §2.19, §2.21;
+DeformationAndDerivedPatchingAlgebraPartII §K0.7; Tau Ceti `TauCeti.AlgebraicGeometry.SchemeWeilDivisor`,
+`TauCeti.AlgebraicGeometry.CodimensionOnePoint`, `TauCeti.AlgebraicGeometry.Scheme.CartierDivisor`.
 
 **Checks.**
 
@@ -1730,10 +1794,12 @@ Prove:
 Let k be a field of characteristic ≠ 2.
 
 - **Locally stable pairs** (KOL23, Definition 2.1, p. 68). A *locally stable pair* over k is (X, Δ)
-  with X proper, pure dimensional and geometrically reduced over k, Δ an effective ℝ-divisor, and
-  (X, Δ) slc (9.1).
-- **Stable pairs.** (X, Δ) is *stable* when, moreover, K_X + Δ is an ample ℝ-Cartier divisor
-  (Conventions, relative ampleness over Spec k; for integral X this is
+  with X of finite type, pure dimensional and geometrically reduced over k, Δ an effective
+  ℝ-divisor, and (X, Δ) slc (9.1, main case). The draft also lists properness here, and again among
+  the extra conditions for stable pairs; it belongs to the latter, since a locally stable pair is an
+  slc pair and the fibres of the locally stable families of 9.3 need not be proper.
+- **Stable pairs.** (X, Δ) is *stable* when, moreover, X is proper over k and K_X + Δ is an ample
+  ℝ-Cartier divisor (Conventions, relative ampleness over Spec k; for integral X this is
   AlgebraicModuliForArithmeticGeometryPartII §1.7 (v)).
 - **Stable varieties** (KOL23, Definition 1.41, pp. 31–32). The case Δ = 0, with X projective.
 
@@ -1760,23 +1826,45 @@ SchemeAndStackFoundations §4.15.
   (ℙ¹_k, ½ Σ_(i=1)^4 [p_i]) has degree 0 and is not stable, while (ℙ¹_k, ⅔ Σ_(i=1)^4 [p_i]) has degree
   2/3 and is stable.
 - A smooth projective curve of genus ≥ 2 is a stable variety.
+- **Properness is not a local condition.** For char k ≠ 2 and c ∈ k, the affine curve
+  V(xy − c) ⊂ 𝔸²_k with Δ = 0 is a locally stable pair: it has one node for c = 0 and is smooth
+  otherwise, hence slc (9.1). It is not proper, so it is not stable. These curves are the fibres of
+  the locally stable family of the first Check of 9.3, so with properness among the local conditions
+  those fibres would not be locally stable pairs.
 
 ### 9.3 Locally stable and stable families
 
 - **(a) Over a regular one-dimensional base** (KOL23, Definitions 2.2–2.3, p. 68, and 2.44, p. 92).
-  Let C be a regular one-dimensional scheme.
+  Let C be a regular one-dimensional excellent scheme on which 2 is invertible. Excellence, which
+  makes 9.1 available over C, is automatic when the function fields of C have characteristic 0
+  (SchemeAndStackFoundations §0.21, Dedekind domains of characteristic zero). O_C is a dualizing
+  complex on C: on an affine open Spec A, the regular ring A of dimension ≤ 1 has finite injective
+  dimension over itself, and the other conditions of SchemeAndStackFoundations §2.21 are immediate.
+  A scheme X of finite type over C gets the dualizing complex ω•_X normalised relative to O_C
+  (Stacks, Definition 48.20.5, Tag 0AUA), which is f^!O_C when f : X → C is separated
+  (SchemeAndStackFoundations §2.19).
   - A *family of pairs* over C is a flat morphism of finite type f : X → C with pure dimensional,
-    geometrically reduced fibres, and an effective ℝ-divisor Δ on X such that, for every c ∈ C, Supp Δ
-    contains no irreducible component of X_c, and no irreducible component of X_c ∩ Supp Δ lies in
-    Sing X_c.
-  - f is *locally stable* when (X, X_c + Δ) is slc for every closed point c ∈ C.
+    geometrically reduced fibres, and an effective ℝ-divisor Δ on X such that, for every c ∈ C, each
+    irreducible component of X_c ∩ Supp Δ meets X_c ∖ Sing X_c, and Supp Δ contains no irreducible
+    component of X_c.
+  - Such an X satisfies the hypotheses of 9.1. It is reduced, being flat over C with reduced fibres
+    over the generic points of C, and excellent (SchemeAndStackFoundations §0.21). Every generic
+    point of X lies over a generic point of C, where the dimension function of O_C is 0, and
+    δ_X(x) − δ_C(f(x)) is the transcendence degree of κ(x) over κ(f(x)) (Stacks, Lemma 48.21.2,
+    Tag 0AWM). So δ_X is the fibre dimension at the generic points of X, which is constant on each
+    connected component of X.
+  - f is *locally stable* when (X, X_c + Δ) is slc (9.1) for every closed point c ∈ C.
   - f is *stable* when it is locally stable and proper (Mathlib `AlgebraicGeometry.IsProper`), and
     K_(X/C) + Δ is f-ample (Conventions, relative ampleness). Here K_(X/C) is the canonical
     divisor for ω•_X = f^!O_C (SchemeAndStackFoundations §2.19).
-- **(b) Over a reduced base, without boundary** (KOL23, Definition 3.1, p. 123). Let S be reduced and
-  f : X → S flat with reduced (S₂) geometric fibres. f is *locally stable* (resp. *stable*) when, for
-  every discrete valuation ring R (Mathlib `IsDiscreteValuationRing`) and every Spec R → S, the base
-  change is locally stable (resp. stable) in sense (a) with Δ = 0.
+- **(b) Over a reduced base, without boundary** (KOL23, Definition 3.1, p. 123). Let S be a reduced
+  scheme on which 2 is invertible, and f : X → S flat with reduced (S₂) geometric fibres. f is
+  *locally stable* (resp. *stable*) when, for every excellent discrete valuation ring R (Mathlib
+  `IsDiscreteValuationRing`) and every Spec R → S, the base change is locally stable (resp. stable)
+  in sense (a) with Δ = 0. A discrete valuation ring whose fraction field has characteristic 0 is
+  excellent (SchemeAndStackFoundations §0.21), so the restriction to excellent R matters only for R
+  of equal characteristic p > 2. Over a scheme of characteristic 0 every discrete valuation ring is
+  tested, as in KOL23.
 - **(c) KSB families over arbitrary bases in characteristic 0.** Let S be locally Noetherian over a
   field of characteristic 0, and f : X → S a morphism of finite type. The divisors of the set-up are
   the following (KOL23, 4.20, p. 151; Definition–Lemma 4.24, p. 154; Definition 4.29, p. 156;
@@ -1845,7 +1933,7 @@ Prove:
     (SchemeAndStackFoundations §2.20) and so do the Cartier divisors D_i ∩ U.
   - Relative ampleness is kept by base change (AlgebraicModuliForArithmeticGeometryPartII §1.7 (iv)).
 
-*Needs:* 0.3, 8.1, 9.1, 9.2; SchemeAndStackFoundations §0.17, §2.19, §2.20;
+*Needs:* 0.3, 8.1, 9.1, 9.2; SchemeAndStackFoundations §0.17, §0.21, §2.19, §2.20, §2.21;
 AlgebraicModuliForArithmeticGeometryPartII §1.7; Tau Ceti
 `AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier`,
 `AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier.comap`; Mathlib
@@ -1854,8 +1942,15 @@ AlgebraicModuliForArithmeticGeometryPartII §1.7; Tau Ceti
 
 **Checks.**
 
-- V(xy − t) ⊂ 𝔸²_k × 𝔸¹_t → 𝔸¹_t is locally stable in sense (a). X ≅ 𝔸² is regular. X₀ = V(xy) is
-  two crossing lines, and (𝔸², L₁ + L₂) is lc (0.4). For c ≠ 0, X_c is a smooth curve.
+- For char k ≠ 2, V(xy − t) ⊂ 𝔸²_k × 𝔸¹_t → 𝔸¹_t is locally stable in sense (a). X ≅ 𝔸² is
+  regular. X₀ = V(xy) is two crossing lines, and (𝔸², L₁ + L₂) is lc (0.4). For c ≠ 0, X_c is a
+  smooth curve.
+- **Over a discrete valuation ring.** For char k ≠ 2 and R = k[t]_(t), X := Spec R[x, y]/(xy − t)
+  is the localization of k[x, y] at the elements g(xy) with g ∈ k[t], g(0) ≠ 0. So X is regular and
+  excellent, and it is not of finite type over any field: the maximal ideals (x, y), with residue
+  field k, and the kernel of x ↦ t⁻¹, y ↦ t², with residue field k(t), have heights 2 and 1. X₀ is
+  two crossing lines, and (X, X₀) is lc by 0.4 (iv), hence slc by 9.1 (i). So the base change of
+  the previous family to Spec R is locally stable in sense (a), which is one of the tests of (b).
 - A family of stable curves of genus g ≥ 2 with no markings (SchemeAndStackFoundations §4.15), over a
   scheme of characteristic 0, is stable in sense (c1). Its fibres are nodal, hence slc (9.1). ω_(X/S)
   is invertible, so f is ℚ-Gorenstein by 8.1 (iii). ω_(X/S) is f-ample.
@@ -1919,9 +2014,11 @@ for the Checks only, SchemeAndStackFoundations §4.15.
 
 ### Dependencies
 
-- 9.1 uses 0.1–0.4, 0.6 and SchemeAndStackFoundations §§0.17, 0.20, 2.19, 2.21.
+- 9.1 uses 0.1–0.4, 0.6, SchemeAndStackFoundations §§0.17, 0.20, 0.21, 2.19, 2.21 and
+  DeformationAndDerivedPatchingAlgebraPartII §K0.7.
 - 9.2 uses 9.1.
-- 9.3 uses 8.1, 9.1–9.2 and Tau Ceti relative effective Cartier divisors.
+- 9.3 uses 8.1, 9.1–9.2, SchemeAndStackFoundations §§0.21, 2.21 and Tau Ceti relative effective Cartier
+  divisors.
 - 9.4 uses 9.3 and SchemeAndStackFoundations §§1.18, 5.3.
 
 ## Downstream consumers
@@ -1971,7 +2068,7 @@ for the Checks only, SchemeAndStackFoundations §4.15.
 **Not stated.** None of these is stated here:
 
 - the cone, contraction, flip existence, termination, finite generation and abundance theorems;
-- the negativity lemma, which 3.1 and 4.1 cite;
+- the negativity lemma, which 3.1, 4.1 and 5.3 cite;
 - the uniqueness of flips and of ample models;
 - the classifications of Du Val points, of T-singularities and of Fano threefolds;
 - Mukai's embedding theorems;
@@ -1989,7 +2086,8 @@ These are cited where the text uses them.
 - KSB families are stated without boundary and with standard or major coefficients (9.3 (c)).
   General coefficients over non-reduced bases have several inequivalent theories (KOL23, 6.11.5):
   marked pairs, K-flatness and families of non-flat divisors. They are outside this roadmap.
-- Nodes, demi-normal schemes and slc pairs need characteristic ≠ 2.
+- Nodes, demi-normal schemes and slc pairs need 2 to be invertible. Nodes are defined at points whose
+  local ring contains a field, as KOL23 11.9 defines them for local algebras over a field.
 - KS25's moduli stacks of Fano–Mukai pairs (KS25, Definition 1.3) need the étale sheaf of vector
   bundles, and they are outside this roadmap. Their objects over a field are 7.2's threefolds with
   7.4's bundles.
@@ -2200,6 +2298,7 @@ Pages are the printed pages of the versions named. KOL23 is cited in the numberi
   p. 4; §3; Definition 3.1, p. 9.
 - [REI83] M. Reid, *Minimal models of canonical 3-folds*, Adv. Stud. Pure Math. 1 (1983): §0.
 - [Stacks] The Stacks Project Authors, *The Stacks Project*, chapter *Duality for Schemes*, version
-  ed88ff78: Lemma 48.2.7 (Tag 0AWF); Lemma 48.22.3 (Tag 0AWK).
+  ed88ff78: Lemma 48.2.7 (Tag 0AWF); Definition 48.20.5 (Tag 0AUA); Lemma 48.21.2 (Tag 0AWM); Section
+  48.22 (Tag 0AWH); Lemma 48.22.3 (Tag 0AWK).
 - [VDB04] M. Van den Bergh, *Three-dimensional flops and non-commutative rings*, arXiv:math/0207170v1:
   §3.4 and Lemma 3.4.3, pp. 11–12; (3.10), p. 14; (3.11), p. 15.
