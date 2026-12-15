@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicTopology~155",
+  "head": "7cbd2466ca0c885499aeb337aedc2220bccc4225",
+  "pr": 6414,
+  "folder": "AlgebraicTopology",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 65 changed lines since a253abd. Checked the supplier addition §1.7: its kernel and wedge-presentation statements, both proof routes and both Checks were recomputed; the Hatcher locators (Prop 1.26 (a), p. 50; Cor 1.28, p. 52) were read in the source; the 9 Tau Ceti and 5 Mathlib names it cites were opened at the pins; both statements were written in Lean against the pinned API and elaborate. The placement and numbering at the end of Layer 1 were checked, and no other owner was found in Tau Ceti or in the roadmaps. Automatic checks: the only failure is three deprecation warnings in untouched Suggested.lean, inherited from main (format note N03); Suggested.lean elaborates with 22 sorry warnings and no error; depcheck reports 0 problems. The seeded sample falls outside the changed passages and was not opened. Remarks: C01 (the route names Y where the thickened space is meant), C02 (untouched: three Tau Ceti names absent at the pin, already replaced by open revision #5314), N01-N03.",
+  "text": "77f87a80234b00e4",
+  "supplier_gaps": "add"
+ }
+}
