@@ -136,7 +136,10 @@ action filtrations and spectral invariants.
   real `ν` (HS05, (8), where the factor is called `λ`). HS05 allows `ν = 0`. LT12, Definition 1.1,
   writes `[w_f] = −λ c_Γ` with a real number `λ`, notes that `λ ≠ 0`, and calls the class positive
   monotone when `λ > 0`; its (6.4) with (6.6) writes the same condition with the letter `κ`. So
-  LT12's factor is `−ν`.
+  LT12's factor is `−ν`. Here `[ω_φ]` is the image of the de Rham class of `ω_φ` under the de Rham
+  homomorphism (DifferentialGeometry §8.4; Tau Ceti `TauCeti.deRhamHom`), the integral class
+  `c₁(ξ) + 2 PD(Γ)` is read with real coefficients, and the pairing of `[ω_φ]` with a class of
+  `H₂(Y_φ)` is the integral of `ω_φ` over a smooth cycle representing it (1.4).
 
   Witness. On `S²` with area `A` and degree `d ≥ 0`, `ν = A/(2 + 2d) > 0`, so the class is
   negative monotone in LT12's terms.
@@ -246,8 +249,13 @@ orbit is `A(γ) = ∫_γ λ`, and it equals the period because `λ(R) = 1`. The 
 
 Prove the following.
 
-- `P_γ` is a symplectic linear map. Its characteristic polynomial does not depend on the base
-  point, and `P_{γ^k} = P_γ^k`.
+- `P_γ` is defined on the orbit `γ`, a `Flow.ClosedOrbit`, up to symplectic conjugacy. At a base
+  point, the linearized return map is a symplectic linear map, its characteristic polynomial does
+  not depend on the base point, and `P_{γ^k} = P_γ^k`
+  (`TauCeti.SmoothForm.IsStableHamiltonian.isSymplectomorphism_linearizedReturnEquiv`,
+  `TauCeti.SmoothForm.IsStableHamiltonian.charpoly_linearizedReturn_eq_of_flowOf`,
+  `TauCeti.SmoothForm.IsStableHamiltonian.linearizedReturn_natCast_mul`); what is proved here is
+  the passage to the orbit.
 - `det(1 − P) = 2 − tr P` on `Sp(2, ℝ)`. A nondegenerate `γ` is positive hyperbolic exactly when
   `tr P_γ > 2`, which happens exactly when `ε(γ) = −1`.
 - If `γ` is negative hyperbolic, then every even iterate is positive hyperbolic.
@@ -344,17 +352,35 @@ modulo boundaries of 3-chains. It also agrees with HutLN §3.1. Prove the follow
   reversal sends `Z` to `−Z ∈ H₂(Y, β, α)`.
 - For `c ∈ H²(Y; ℤ)` and `Z, Z′` in the same set, `⟨c, Z − Z′⟩` is defined, and so is
   `(Z − Z′) · Γ` for `Γ ∈ H₁(Y)`.
+- *Integrals of closed 2-forms.* Let `ω` be a closed 2-form on `Y`, and fix smooth fundamental
+  cycles of the components of `α` and `β`. By the smoothing theorem and the transitivity above,
+  every `Z ∈ H₂(Y, α, β)` is represented by a smooth 2-chain with boundary
+  `Σ mᵢ αᵢ − Σ nⱼ βⱼ`, and the integral `∫_Z ω` of `ω` over it does not depend on the chain: two
+  such chains differ by a smooth 2-cycle whose class in `H₂(Y)` is `0`, by the freeness above,
+  hence by the boundary of a smooth 3-chain, and `dω = 0`. Other fundamental cycles change the
+  chain by a smooth 2-chain in `|α| ∪ |β|`, over which a 2-form integrates to `0`. Moreover
+  `∫_Z ω − ∫_{Z′} ω = ⟨[ω], Z − Z′⟩`, the Kronecker pairing of the image of `[ω]` in `H²(Y; ℝ)`
+  under the de Rham homomorphism with the image of `Z − Z′ ∈ H₂(Y)` in `H₂(Y; ℝ)`. The integral is
+  additive under concatenation and changes sign under reversal, and for `ω = dλ` it is
+  `Σ mᵢ ∫_{αᵢ} λ − Σ nⱼ ∫_{βⱼ} λ`, by Stokes for chains. Nothing here uses that `Y` is closed.
 
 **Checks.**
 
 - `H₂(S³) = 0`, so `H₂(S³, α, ∅)` is a single class for every `α`.
 - On `S¹ × S²` with `α = β = γ₊` of degree `1`, `H₂(Y, γ₊, γ₊) = {k[S²]}` is a copy of `ℤ`.
 - On `S¹ × S²`, `H₂(Y, γ₊, ∅)` is empty, because `[γ₊] · [S²] = 1 ≠ 0`.
+- On `S¹ × S²` with `ω = σ` of total area `A`, the class `k[S²] ∈ H₂(Y, γ₊, γ₊)` has
+  `∫ σ = kA`, which separates the classes. For an exact `ω = dλ` the integral over every class of
+  `H₂(Y, γ₊, γ₊)` is `∫_{γ₊} λ − ∫_{γ₊} λ = 0`.
 
 *Needs:* 1.3; AlgebraicTopology §2.1 (relative singular homology of pairs, in Tau Ceti
-`TauCeti.TopPair.singularHomologyFunctor` with its long exact sequence) and §6.4 (Poincaré
+`TopPair.singularHomologyFunctor` with its long exact sequence) and §6.4 (Poincaré
 duality, which defines the pairing `A · Γ = ⟨PD(Γ), A⟩` of the Conventions); Mathlib
-`AlgebraicTopology.singularHomologyFunctor`.
+`AlgebraicTopology.singularHomologyFunctor`; DifferentialGeometry §§8.3–8.4 (the smoothing
+theorem, integration over smooth chains, Stokes for chains and the de Rham homomorphism, in Tau
+Ceti `TauCeti.smoothSingularHomologyIso`, `TauCeti.chainIntegral`,
+`TauCeti.SmoothSimplex.integral_mextDeriv`, `TauCeti.deRhamHom` and
+`TauCeti.singularKronecker_deRhamHom_mk_apply`), for the integrals of closed 2-forms.
 
 ### 1.5 Symplectic cobordisms and admissible almost complex structures
 
@@ -374,9 +400,12 @@ Definition 4.2).
   Hamiltonian structure, because `λ ≠ 0` and `ω` is nondegenerate on `ξ`.
 - On `X̄`, `J` is tamed by `ω` (`TauCeti.SmoothTwoForm.Tames`).
 
-On a symplectization these conditions are those of HutLN §1.3, HT07 Definition 1.1, CGHS §3.1 and
-CGH1 Definition 3.2.1. HS05 §2 asks only for invariance, `J ∂_s = R` and tameness by
-`ω + ds ∧ dt`, without `J ξ = ξ`. Prove that the first four variants agree and imply HS05's.
+On a symplectization these conditions are those of HutLN §1.3, HT07 Definition 1.1 and CGHS §3.1.
+CGH1, Definition 3.2.1, for the structures `(α_ς, ω)` of its §3.1 (1.1, Checks), asks for
+invariance, `J ∂_s = R_ς`, `J ξ_ς = ξ_ς` and tameness by `ds ∧ dt + ω`. HS05 §2 asks only for
+invariance, `J ∂_s = R` and tameness by `ω + ds ∧ dt`, without `J ξ = ξ`. Prove that the first
+three variants agree, that CGH1's implies them and agrees with them for `ς = 0`, and that they
+imply HS05's.
 
 - HT07's `dλ(v, Jv) ≥ 0` is equivalent to `> 0` for `v ≠ 0`, because `J` has no real eigenvector
   and `dλ|ξ` is nondegenerate.
@@ -389,8 +418,12 @@ CGH1 Definition 3.2.1. HS05 §2 asks only for invariance, `J ∂_s = R` and tame
   of `J` with `ds ∧ λ + ω` (`Module.Dual.IsCylindricalComplexStructure.compatible`). Prove the
   converse: if `J ∂_s = R`, `J ξ = ξ` and `J` is tamed by `ds ∧ λ + ω`, then `ω(w, Jw) > 0` for
   every nonzero `w ∈ ξ`, since `ω(w, Jw)` is the value of `ds ∧ λ + ω` on `(w, Jw)`. So tameness
-  by `ds ∧ λ + ω` (CGH1 Definition 3.2.1) is equivalent to positivity on `ξ`. In the contact case
-  the same holds for `d(e^s λ) = e^s(ds ∧ λ + dλ)`.
+  by `ds ∧ λ + ω` is equivalent to positivity on `ξ`. In the contact case the same holds for
+  `d(e^s λ) = e^s(ds ∧ λ + dλ)`.
+- *CGH1's variant.* For `w ∈ ξ_ς`, `(ds ∧ dt + ω)(w, Jw) = ω(w, Jw)`, so tameness by
+  `ds ∧ dt + ω` implies positivity on `ξ_ς`. For `ς = 0`, where `α₀ = C dt` and `R₀ = ∂_t/C`,
+  `(ds ∧ dt + ω)(v, Jv) = (a² + b²)/C + ω(w, Jw)` for `v = a∂_s + bR₀ + w`, so the two conditions
+  agree. For `ς > 0` the converse fails wherever `ς β_t ≠ 0` (Checks).
 
 On a mapping torus `Y_φ`, an almost complex structure on `ℝ × Y_φ` is weakly admissible when it is
 admissible for some stable Hamiltonian structure `(α, ω_φ)` that induces the same orientation as
@@ -409,6 +442,13 @@ Reeb field of `(α, ω_φ)` is a positive multiple of `∂_t`, so it has the sam
   only at `v = 0`.
 - `(2 dt, ω_φ)` is stable Hamiltonian with Reeb field `∂_t/2`. A `J` admissible for it has
   `J ∂_s = ∂_t/2 ≠ ∂_t`, so it is weakly admissible but not admissible for `(dt, ω_φ)`.
+- *CGH1's tameness is stronger for `ς > 0`.* At a point of `N`, take a basis `(∂_t, e₁, e₂)` with
+  `ω = e¹ ∧ e²` and `α_ς = c dt + b e¹`, where `c > 0` and `b ≠ 0`, as where `ς β_t ≠ 0`. Then
+  `R_ς = ∂_t/c`, `ξ_ς` is spanned by `w₁ = e₁ − (b/c)∂_t` and `w₂ = e₂`, and `ω(w₁, w₂) = 1`. Put
+  `J ∂_s = R_ς`, `J w₁ = μ w₂` and `J w₂ = −w₁/μ` with `0 < μ < b²/(4c)`. Then `ω(w, Jw) > 0` on
+  `ξ_ς`, but `v = (b/2) R_ς + w₁` gives `(ds ∧ dt + ω)(v, Jv) = μ − b²/(4c) < 0`, while
+  `(ds ∧ α_ς + ω)(v, Jv) = b²/4 + μ > 0`. For `c = b = 1` and `μ = 1/8` these are `−1/8` and
+  `3/8`.
 
 *Needs:* 1.1; Tau Ceti `TauCeti.SmoothAlmostComplexStructure`, `TauCeti.SmoothTwoForm.Tames`,
 `TauCeti.SmoothForm.symplectization`, `Module.Dual.IsContact`,
@@ -427,9 +467,8 @@ rotations of `S²`; `S¹ × S²` and `T³` with `(dt, σ)`; the interpolation `�
 1.1 uses Tau Ceti's stable Hamiltonian structures, contact forms, smooth mapping tori with their
 time and fibre forms and suspension field, and ContactGeometry Layer 2. 1.2 uses 1.1, Tau Ceti's
 flows, closed orbits and linearized return maps, and SurfaceBundlesAndMappingClassGroupsOfSpheres
-§5.3. 1.3 uses 1.2. 1.4 uses 1.3 and
-AlgebraicTopology §§2.1, 6.4. 1.5 uses 1.1, Tau Ceti's almost complex and cylindrical
-complex structures and HeegaardFloer §4.1.
+§5.3. 1.3 uses 1.2. 1.4 uses 1.3, AlgebraicTopology §§2.1, 6.4 and DifferentialGeometry §§8.3–8.4.
+1.5 uses 1.1, Tau Ceti's almost complex and cylindrical complex structures and HeegaardFloer §4.1.
 
 ## Layer 2: Trivializations, Conley–Zehnder indices and braids
 
@@ -531,8 +570,9 @@ sets).
 
 For small `ε`, the slices `S ∩ ({±(1 − ε)} × Y)` are braids `ζᵢ⁺` around `αᵢ` and `ζⱼ⁻` around
 `βⱼ`. They are well defined up to isotopy. The asymptotic writhe is
-`w_τ(S) = Σ w_τ(ζᵢ⁺) − Σ w_τ(ζⱼ⁻)` (Hut02 §3.1). A `τ`-representative is one whose end braids are
-`τ`-trivial parallel strands in distinct rays (Hut02, Definition 2.3). Prove the following.
+`w_τ(S) = Σ w_τ(ζᵢ⁺) − Σ w_τ(ζⱼ⁻)` (Hut02 §3.1). A `τ`-representative is one whose projection to
+`Y` is an immersion near `∂S` and whose end braids are `τ`-trivial parallel strands in distinct
+rays (Hut02, Definition 2.3). Prove the following.
 
 - Every class has an admissible representative and a `τ`-representative.
 - The end braids are well defined up to isotopy.
@@ -594,14 +634,17 @@ sections and local indices).
 ### 3.2 The relative intersection pairing
 
 Let `α, β, α′, β′` be positively transverse weighted links (1.4), for instance orbit sets, with
-trivializations `τ` over all their components, and let `Z ∈ H₂(Y, α, β)` and
+trivializations `τ` over all their components. Assume that any component of `α` and any component
+of `α′` are equal or disjoint, and likewise for `β` and `β′`. This holds for orbit sets, since
+distinct embedded Reeb orbits are disjoint, and for `α′ = α`, `β′ = β`. Let `Z ∈ H₂(Y, α, β)` and
 `Z′ ∈ H₂(Y, α′, β′)`. Choose admissible representatives `S, S′` whose interiors are transverse and
 disjoint near the boundary. The linking term is
 `ℓ_τ(S, S′) = Σ ℓ_τ(ζᵢ⁺, ζᵢ⁺′) − Σ ℓ_τ(ζⱼ⁻, ζⱼ⁻′)`, and the relative intersection pairing is
 `Q_τ(Z, Z′) = #(Ṡ ∩ Ṡ′) − ℓ_τ(S, S′)` (Hut09, Definition 2.12). Here `#` is the signed count of
 transverse intersection points. Put `Q_τ(Z) = Q_τ(Z, Z)`. Prove the following.
 
-- `Q_τ` is well defined and symmetric (Hut02, Lemma 2.5).
+- `Q_τ` is well defined (Hut02, Lemma 2.5(a)) and symmetric (Hut09, after Definition 2.12;
+  Hut02 §2.4).
 - `Q_τ(Z₁, Z′) − Q_τ(Z₂, Z′) = (Z₁ − Z₂) · [α′]` (Hut09 (2.10)), hence
   `Q_τ(Z + A) = Q_τ(Z) + 2A · Γ` for `A ∈ H₂(Y)`.
 - `Q_τ(Z, Z′) − Q_{τ′}(Z, Z′) = Σ mᵢm′ᵢ(τᵢ⁺ − τᵢ⁺′) − Σ nⱼn′ⱼ(τⱼ⁻ − τⱼ⁻′)` (Hut09 (2.11)).
@@ -612,7 +655,10 @@ transverse intersection points. Put `Q_τ(Z) = Q_τ(Z, Z)`. Prove the following.
   (Hut02 §3.3, proof of Proposition 1.6(b)). With `Q_τ(0) = 0` this gives `Q_τ(−Z) = −Q_τ(Z)`.
 
 Hut09 and Hut02 state these for orbit sets. The proofs use the end braids only through the
-identification of 2.2 given by `τ`, so they hold for positively transverse weighted links.
+identification of 2.2 given by `τ`, so they hold for positively transverse weighted links under
+the hypothesis above. That hypothesis keeps the ends of `S` and `S′` apart near the boundary
+except over common components, where the linking term accounts for them. Without it `Q_τ` is not
+well defined (Checks).
 
 **Checks.**
 
@@ -622,6 +668,17 @@ identification of 2.2 given by `τ`, so they hold for positively transverse weig
   twice the linking number of the Hopf link formed by `γ₁` and `γ₂`.
 - On `S¹ × S²`, `Q_τ(Z + [S²]) − Q_τ(Z) = 2[S²] · Γ = 2d`.
 - With `τ′ = ρ⁻¹ ∘ τ` on `γ₁` and `m₁ = 1`, `Q_{τ′}(γ₁) = 0 + 1 = 1`.
+- *Crossing components.* Let a component `K` of `α` and a component `K′ ≠ K` of `α′` cross at a
+  point `p`, both positively transverse to `ξ`. Near `(1, p)` take coordinates `(t, x, y, z)` with
+  `t = 1 − s`, `K` the `x`-axis and `K′` the `y`-axis, let `S′` contain the sheet
+  `{(t, 0, u′, 0)}`, and change a representative `S` of `Z` near `(1, p)` only, so that it contains
+  `{(t, u, 0, t c(t))}`. For `c ≡ 1` the two sheets meet only on the boundary. For `c(t) = t − 1`
+  they also meet at `t = 1`, `u = u′ = 0`, transversally, since the tangent vectors
+  `(0; 1, 0, 0)`, `(1; 0, 0, 1)`, `(0; 0, 1, 0)` and `(1; 0, 0, 0)` are independent. Both choices
+  are embedded, disjoint from `S′` near the boundary, have the same one-strand end braid around
+  `K`, and are homotopic relative to the boundary, so they represent the same `Z`. The linking term
+  is the same for both, because `S′` has no strand around `K`. So `#(Ṡ ∩ Ṡ′) − ℓ_τ(S, S′)` changes
+  by `±1`, and the hypothesis on components is needed.
 
 *Needs:* 2.2, 2.3, 3.1; AlgebraicTopology §6.4.
 
@@ -762,12 +819,16 @@ Prove the following.
   the equality case: `ω(v, Jv) = 0` exactly when `v` lies in `span(∂_s, R)` (CGHS, Lemma 3.3;
   HutLN §1.4, item 3). On a mapping torus the same holds for a weakly admissible `J` (1.5) with
   `ω = ω_φ`, since `J` is admissible for some `(α, ω_φ)` (CGHS §3.1.1, observation 4).
-- *Stokes.* In the contact case, a curve from `α₊` to `α₋` has `∫_C dλ = A(α₊) − A(α₋) ≥ 0`.
-- A closed `J`-curve in a contact symplectization is constant.
+- *Contact case.* Let `λ` be a nondegenerate contact form on `Y` and `J` admissible on `ℝ × Y`.
+  Then `J` is a cylindrical almost complex structure in the sense of SymplecticFieldTheory's
+  Conventions, and each component of a curve of this section, with an asymptotic marker chosen at
+  each puncture, is a punctured map into the symplectization in the sense of SymplecticFieldTheory
+  §1.2, of finite energy and with the same ends. A closed `J`-curve is one without punctures.
 
-For contact ends the last two statements are those of SymplecticFieldTheory §1.3 for its stable
-punctured maps. Here they are proved for the curves of this section, from the convergence of the
-ends and the positivity above.
+So two statements of SymplecticFieldTheory §1.3 apply to these curves; they are cited, not proved
+here. By its end Stokes formula and positivity, a curve from `α₊` to `α₋` has
+`∫_C dλ = A(α₊) − A(α₋) ≥ 0`. By its exclusion of nonconstant closed components in the exact case,
+a closed `J`-curve in the symplectization is constant.
 
 The relative adjunction formula `c_τ(C) = χ(C) + Q_τ(C) + w_τ(C) − 2δ(C)` for simple curves (Hut09,
 Proposition 4.9; HutLN (3.3)) rests on the asymptotic description of the ends. Here `δ(C) ≥ 0`
@@ -793,7 +854,9 @@ HutLN (3.8)) is also cited.
 (the zero `ω`-energy of the trivial cylinder in the Checks); HeegaardFloer §4.6b (F2.6b), for the
 local notion of a somewhere injective point, and §4.6e (F2.6e), for the positive local intersection
 multiplicities of distinct simple `J`-branches that weight `δ(C)`. Their statements about closed
-curves are not used.
+curves are not used. SymplecticFieldTheory §1.2 (punctured maps and asymptotic markers) and §1.3
+(the end Stokes formula with positivity, and the exclusion of nonconstant closed components in the
+exact case), for the contact case.
 
 ### 4.2 Holomorphic currents and moduli spaces
 
@@ -840,8 +903,7 @@ plane with `ℝ × γ₂`.
 ### Dependencies
 
 4.1 uses 1.5, 3.4, Tau Ceti's pseudoholomorphic maps, cylindrical complex structures and energy
-densities, and HeegaardFloer §§4.6b, 4.6e. 4.2 uses 3.3
-and 4.1.
+densities, HeegaardFloer §§4.6b, 4.6e and SymplecticFieldTheory §§1.2–1.3. 4.2 uses 3.3 and 4.1.
 
 ## Layer 5: Chain complexes
 
@@ -887,14 +949,16 @@ Outside the contact case, Hut09 (§2.1, footnote 3) requires monotonicity or Nov
   hyperbolic `h` and an elliptic `e`, but never joins two orbit sets made of elliptic orbits.
 - `H₂(S³) = 0`, so on `S³` the fully twisted and untwisted complexes coincide.
 
-*Needs:* 1.3, 3.3, 4.2; Mathlib `ZMod`, `HomologicalComplex`.
+*Needs:* 1.3, 3.3, 4.2; Mathlib `ZMod`, `HomologicalComplex`; SymplecticFieldTheory §1.3 (the end
+Stokes formula of 4.1, for the action inequality in the contact case).
 
 ### 5.2 The U map
 
 Let `(λ, ω)` be as in 5.1, `Y` connected, `z ∈ Y` a point on no Reeb orbit, and `J` admissible
 and such that the sets below are finite and, for each `α`, only finitely many `β` give a nonempty
 set, as in the second condition of ECH-regularity (5.1). For a contact form the action bound gives
-the second condition (Stokes, 4.1, and the finiteness of 1.3), and on a mapping torus the degree
+the second condition (the Stokes formula of 4.1, from SymplecticFieldTheory §1.3, and the
+finiteness of 1.3), and on a mapping torus the degree
 does (1.3). The `U` map is `U_z α = Σ_β #{C ∈ M₂(α, β) : (0, z) ∈ C} β` (HutLN §3.8). For an
 embedded path `η` from `z` to `z′` that avoids all Reeb orbits, put
 `K_η α = Σ_β #{(C, y) ∈ M₁(α, β) × η : (0, y) ∈ C} β`. HutLN §3.8 prints `y ∈ Y`, which would
@@ -918,7 +982,8 @@ Two facts are cited from HutLN §3.8: `U_z` is a chain map, and
   `1.414… → 1`, `2 → 1.414…`, `2.414… → 2`, `2.828… → 2.414…`), as `U_z` preserving `ECC^L`
   requires of the cited formula `U ζ_k = ζ_{k−1}` (HutLN, Proposition 4.1).
 
-*Needs:* 5.1; 1.3 and 4.1 (the finiteness over `β` and the action bound in the contact case).
+*Needs:* 5.1; 1.3 and 4.1 (the finiteness over `β` and the action bound in the contact case);
+SymplecticFieldTheory §1.3 (the end Stokes formula).
 
 ### 5.3 Periodic Floer homology
 
@@ -937,8 +1002,8 @@ Prove the following.
   as a reference cycle of `Γ` (below), made of `d` loops of degree one each crossing the fibre over
   `0` once and positively, shows.
 - *Energy under monotonicity.* If `(φ, Γ)` is monotone and `Z, Z′ ∈ H₂(Y_φ, α, β)` have
-  `I(Z) = I(Z′)`, then `∫_Z ω_φ = ∫_{Z′} ω_φ` (HS05 §2). The proof:
-  `⟨[ω_φ], Z − Z′⟩ = ν ⟨c(Γ), Z − Z′⟩ = ν (I(Z) − I(Z′)) = 0`.
+  `I(Z) = I(Z′)`, then `∫_Z ω_φ = ∫_{Z′} ω_φ` (HS05 §2). The proof, with the integrals of 1.4:
+  `∫_Z ω_φ − ∫_{Z′} ω_φ = ⟨[ω_φ], Z − Z′⟩ = ν ⟨c(Γ), Z − Z′⟩ = ν (I(Z) − I(Z′)) = 0`.
 - *Reference cycles exist.* Every class `Γ ∈ H₁(Y_φ)` of degree `d ≥ 1` is the class of `d` disjoint
   loops `t ↦ [t, x(t)]`, `t ∈ [0, 1]`, with `φ(x(1)) = x(0)`. Each is embedded, of degree one and
   positively transverse to `V`, since `dt` takes the value `1` on its velocity. Indeed, by the Wang
@@ -1012,7 +1077,9 @@ topological mapping torus, to which `TauCeti.SmoothMappingTorus.homeomorphMappin
 class of `V` on the fibre), and
 `TauCeti.SmoothMappingTorus.isOfFinAddOrder_of_evalFundamentalClass_fiberInclusion_eq_zero` (when
 `det(1 − φ_*) ≠ 0` on `H₁(Σ)`, as for `Σ = S²`, a class of `H²(Y_φ)` is detected modulo torsion on
-the fibre; used in the first Check).
+the fibre; used in the first Check); DifferentialGeometry §8.4 (the de Rham homomorphism, in Tau
+Ceti `TauCeti.deRhamHom` with its periods `TauCeti.singularKronecker_deRhamHom_mk_apply`, which
+places `[ω_φ]` in `H²(Y_φ; ℝ)` and pairs it with `H₂(Y_φ)`).
 
 ### Examples
 
@@ -1022,9 +1089,10 @@ mapping torus of a shear of `T²` that is not twice a class of degree one.
 
 ### Dependencies
 
-5.1 uses 1.3, 3.3 and 4.2. 5.2 uses 1.3, 4.1 and 5.1. 5.3 uses 1.1, 1.3, 1.4, 3.3, 4.2, 5.1,
-MorseNovikov §1.1, AlgebraicTopology §§5.2, 6.4, and Tau Ceti's Euler class of the vertical bundle
-of a mapping torus.
+5.1 uses 1.3, 3.3, 4.2 and SymplecticFieldTheory §1.3. 5.2 uses 1.3, 4.1, 5.1 and
+SymplecticFieldTheory §1.3. 5.3 uses 1.1, 1.3, 1.4, 3.3, 4.2, 5.1,
+MorseNovikov §1.1, AlgebraicTopology §§5.2, 6.4, DifferentialGeometry §8.4, and Tau Ceti's Euler
+class of the vertical bundle of a mapping torus.
 
 ## Layer 6: The contact class and hat ECH
 
@@ -1035,7 +1103,8 @@ orbit set is a generator with `∂∅ = 0` (HutLN §1.4, item 2), by this argume
 
 - A current from `∅` to `β` has `0 ≤ ∫_C dλ = −A(β)`, so `β = ∅`.
 - A current from `∅` to `∅` has no ends. Its components are closed `J`-curves, which are
-  constant (4.1). So `M(∅, ∅)` contains only the empty current, which has index `0`.
+  constant (4.1, from SymplecticFieldTheory §1.3). So `M(∅, ∅)` contains only the empty current,
+  which has index `0`.
 
 The ECH contact class is `c(ξ) = [∅] ∈ ECH(Y, λ, 0, J)`. That it does not depend on `λ` or `J` is
 cited (HutLN §1.4, item 2). In the page complex of 7.2 for an open book of genus `g`, the contact
@@ -1050,7 +1119,8 @@ cited remark for the consumer.
   contact form whose shortest orbit `γ` bounds a single plane of index `1`, so `∂γ = ∅` and
   `c(ξ) = 0`.
 
-*Needs:* 4.1, 5.1.
+*Needs:* 4.1, 5.1; SymplecticFieldTheory §1.3 (the end Stokes formula and the constancy of closed
+curves in the exact case, applied through 4.1).
 
 ### 6.2 Hat ECH
 
@@ -1101,7 +1171,8 @@ The ellipsoid model of `U` and its hat contact class `(∅, 0)`; the cone of a s
 
 ### Dependencies
 
-6.1 uses 4.1 and 5.1. 6.2 uses 5.1, 5.2, 6.1 and Mathlib's homotopy cofiber and homology sequence.
+6.1 uses 4.1, 5.1 and SymplecticFieldTheory §1.3. 6.2 uses 5.1, 5.2, 6.1 and Mathlib's homotopy
+cofiber and homology sequence.
 
 ## Layer 7: Morse–Bott tori and boundary tori
 
@@ -1157,8 +1228,9 @@ labelled `e` and `h`. `P` is the set of simple orbits in the interior. Define th
 - `ECC_j(N)` is generated by orbit sets from `P ∪ {e, h}` that meet the page `j` times.
 - The inclusions are `I_j(γ) = eγ` (CGH1 (2.2.1)).
 - `ECH(N, ∂N) = colim_j ECH♭_j` and `ECĤ(N, ∂N) = colim_j ECH_j`.
-- *Flux.* On `K = ker(h_* − 1) ⊂ H₁(S)`, `F_h(ζ) = ∫_B ω` for a 2-chain `B` with
-  `∂B = ζ − h(ζ)` (CGH1 §3.3).
+- *Flux.* On `K = ker(h_* − 1) ⊂ H₁(S)`, `F_h(ζ) = ∫_B ω` for a smooth 1-cycle `ζ` and a smooth
+  2-chain `B` in `S` with `∂B = ζ − h(ζ)` (CGH1 §3.3), the integral over smooth chains of
+  DifferentialGeometry §8.4.
 - *PFH version.* The groups `PFC_j(N, α₀, ω)` (CGH1 §3.2) and the extension `N⁺` with the perturbed
   structure `(α₀, ω + λ df ∧ α₀)` (CGH1 §3.7).
 
@@ -1192,7 +1264,11 @@ quasi-isomorphism theorem (Theorem 1.0.1).
 - *Perturbed Reeb field.* For `R′ = R₀ + λX`,
   `(ω + λ df ∧ α₀)(R′, ·) = λ² df(X) α₀`. This vanishes because `df(X) = ω(X, X) = 0`.
 
-*Needs:* 1.1, 1.3, 5.1, 5.3, 7.1; AlgebraicTopology §5.2 (Wang sequence).
+*Needs:* 1.1, 1.3, 1.4 (the integrals of closed 2-forms over absolute and relative classes, whose
+argument applies on `N`), 5.1, 5.3, 7.1; AlgebraicTopology §5.2 (Wang sequence);
+DifferentialGeometry §§8.3–8.4 (the smoothing theorem, integration over smooth chains and Stokes
+for chains, for the flux; in Tau Ceti `TauCeti.smoothSingularHomologyIso`, `TauCeti.chainIntegral`,
+`TauCeti.SmoothSimplex.integral_mextDeriv`).
 
 ### Examples
 
@@ -1201,7 +1277,8 @@ failure on the closed torus.
 
 ### Dependencies
 
-7.1 uses 1.2 and 2.1. 7.2 uses 1.1, 1.3, 5.1, 5.3, 7.1 and AlgebraicTopology §5.2.
+7.1 uses 1.2 and 2.1. 7.2 uses 1.1, 1.3, 1.4, 5.1, 5.3, 7.1, AlgebraicTopology §5.2 and
+DifferentialGeometry §§8.3–8.4.
 
 ## Layer 8: Actions and spectral invariants
 
@@ -1240,13 +1317,13 @@ Scaling and the extension to degenerate forms are cited (HutLN §§1.4–1.5).
 
 ### 8.2 PFH action filtration and spectral invariants
 
-On twisted PFC, the action is `A(α, Z) = ∫_Z ω_φ`, and `PFC~^L` is spanned by the generators with
-`A ≤ L`. For `σ ≠ 0` in twisted PFH, the spectral invariant is
+On twisted PFC, the action is `A(α, Z) = ∫_Z ω_φ`, the integral of 1.4, and `PFC~^L` is spanned
+by the generators with `A ≤ L`. For `σ ≠ 0` in twisted PFH, the spectral invariant is
 `c_σ(φ) = inf{L : σ ∈ im(PFH~^L → PFH~)}` (CGHS §3.3, (25)).
 
 The same action is defined on the twisted ECH complex of any stable Hamiltonian structure (5.1):
-`A(α, Z) = ∫_Z ω` for `Z ∈ H₂(Y, α, ρ)`, which descends to classes modulo `G` when `[ω]` vanishes
-on `G`. Prove the following.
+`A(α, Z) = ∫_Z ω` for `Z ∈ H₂(Y, α, ρ)` (1.4), which descends to classes modulo `G` when `[ω]`
+vanishes on `G`. Prove the following.
 
 - *Contact case.* For `ω = dλ`, Stokes gives `∫_Z dλ = A(α) − A(ρ)`. So the twisted action is the
   action of 1.3 shifted by the constant `A(ρ)`, and it does not depend on `Z`.
@@ -1274,7 +1351,7 @@ of reference cycle.
   twisted action unchanged. For `(dt, ω_φ)` on the mapping torus of `S²` the same change adds the
   area `A`.
 
-*Needs:* 4.1, 5.1, 5.3.
+*Needs:* 1.4, 4.1, 5.1, 5.3.
 
 ### Examples
 
@@ -1283,7 +1360,7 @@ rotations of `S²`.
 
 ### Dependencies
 
-8.1 uses 5.1, 5.2 and 6.1. 8.2 uses 4.1, 5.1 and 5.3.
+8.1 uses 5.1, 5.2 and 6.1. 8.2 uses 1.4, 4.1, 5.1 and 5.3.
 
 ## Downstream consumers
 
@@ -1349,10 +1426,18 @@ Stated elsewhere and used here, not restated:
   intersection pairing of the Conventions is defined (AlgebraicTopology §§2.1, 5.2, 6.4; Tau Ceti
   has relative singular homology of pairs and the Wang sequence of a topological mapping torus);
 - Euler classes and transverse sections (CharacteristicClasses §§2.2–2.3);
+- the smoothing theorem, integration over smooth singular chains, Stokes for chains and the de Rham
+  homomorphism with its periods on smooth cycles (DifferentialGeometry §§8.3–8.4; Tau Ceti has
+  them), from which 1.4 builds the integrals of closed 2-forms over relative classes;
 - crossing signs, linking numbers and braid closures (GeometricTopology Conventions and §4.2);
 - almost complex foundations, somewhere injectivity and local intersection multiplicities of
   holomorphic branches in dimension four (HeegaardFloer §§4.1, 4.6b, 4.6e);
 - Novikov completion (MorseNovikov §1.1);
+- punctured maps into a contact symplectization, with asymptotic markers, their end Stokes formula
+  and the exclusion of nonconstant closed components in the exact case (SymplecticFieldTheory
+  §§1.2–1.3). The curves of 4.1 have ends at Reeb orbits of stable Hamiltonian structures and carry
+  no nodes or markers; for a nondegenerate contact form 4.1 identifies them with such maps and
+  cites these statements;
 - the monodromy of mapping tori (SurfaceBundlesAndMappingClassGroupsOfSpheres §5.3).
 
 Compared, not consumed:
@@ -1363,11 +1448,6 @@ Compared, not consumed:
 - SymplecticFieldTheory §0.1 defines Reeb orbits and iterates of contact forms in all dimensions.
   1.2 treats stable Hamiltonian structures in dimension three and agrees with it on contact forms
   through Tau Ceti's closed orbits.
-- SymplecticFieldTheory §§1.2–1.3 define stable punctured maps into targets with contact ends,
-  with nodes and asymptotic markers, and prove the Stokes identity for their energy and the
-  exclusion of closed components in the exact case. The curves of 4.1 have ends at Reeb orbits of
-  stable Hamiltonian structures and carry no nodes or markers. In the contact case their Stokes
-  identity and the constancy of closed curves are SymplecticFieldTheory §1.3's statements.
 - Tau Ceti's block almost complex structures on the compact suspension `(ℝ/ℤ) × Y_φ` act on the
   vertical bundle by a complex structure and send `∂_s` to `T`, and they are compatible with
   `ds ∧ dt + σ_v` exactly when the vertical complex structure is compatible with `σ_v`. They are
@@ -1390,8 +1470,8 @@ Not treated here:
   locators. PseudoholomorphicCurveAnalysis and SeibergWittenTheory are not suppliers.
 - coherent orientations and ECH or PFH over `ℤ` (HS06, Definition 11.7);
 - ECH cobordism maps and the isomorphism with Seiberg–Witten Floer cohomology;
-- open book decompositions and the HF-curve index of CGH1 §4.5, which belong to the comparison
-  roadmap named above;
+- open book decompositions and the HF-curve index of CGH1 §4.5, which belong to a planned roadmap
+  on Heegaard Floer homology and ECH through open books (Downstream consumers, above);
 - PFH of surfaces with boundary in HS05's form (rotation near the boundary).
 
 ## Exact supplier contracts
@@ -1464,10 +1544,18 @@ Not treated here:
   `det(1 − φ_*) ≠ 0` on `H₁`, a class of `H²(Y_φ)` pairing to zero with the fibre class has finite
   order). Used in 5.3. `MappingTorus.lean`: `TauCeti.SmoothMappingTorus.homeomorphMappingTorus`
   (the smooth mapping torus of `φ` is the topological mapping torus of `φ⁻¹`).
-- `TauCeti/AlgebraicTopology/Singular/Relative.lean`: `TauCeti.TopPair.singularHomologyFunctor`
+- `TauCeti/AlgebraicTopology/Singular/Relative.lean`: `TopPair.singularHomologyFunctor`
   (relative singular homology of a pair), for 1.4.
   `TauCeti/AlgebraicTopology/Singular/MappingTorus/Wang.lean`:
   `TauCeti.MappingTorus.wangδ` (the Wang connecting morphism), for 5.3 and 7.2.
+- `TauCeti/Geometry/Manifold/SmoothSingular/Smoothing.lean`: `TauCeti.smoothSingularHomologyIso`
+  (for a Hausdorff σ-compact smooth manifold over a finite-dimensional model with corners, smooth
+  singular homology is singular homology); `Chains.lean`: `TauCeti.chainIntegral` (the integral of
+  a form over a smooth chain); `Stokes.lean`: `TauCeti.SmoothSimplex.integral_mextDeriv` (Stokes
+  for a smooth simplex); `SingularCohomology.lean`: `TauCeti.deRhamHom` (`H^k_dR(M) → H^k(M; ℝ)`)
+  and `TauCeti.singularKronecker_deRhamHom_mk_apply` (on the class of a smooth cycle, the image of
+  `[φ]` evaluates to the integral of `φ`). `TauCeti/AlgebraicTopology/Cohomology/Kronecker.lean`:
+  `TopCat.singularKronecker`. Used in the Conventions, 1.4, 5.3 and 7.2.
 - `TauCeti/Geometry/Manifold/MFDeriv/FixedPoint.lean`: `TauCeti.IsNondegenerateUpToPeriod`.
 - `TauCeti/Geometry/Symplectic/ConleyZehnder.lean`: `TauCeti.SymplecticForm.conleyZehnderIndex`
   (basis with Gram matrix `Matrix.J`), `TauCeti.SymplecticForm.conleyZehnderIndex_eq_sigNeg_sub`.
@@ -1512,6 +1600,14 @@ Not treated here:
 - §2.2 (C2.2): Euler classes, for `c₁(ξ)` of the oriented plane field. §2.3 (C2.3): transverse
   sections and signed zero counts. Used in 3.1.
 
+### From TauCetiRoadmap.DifferentialGeometry
+
+- §8.3: the smoothing theorem, by which smooth singular chains compute singular homology. §8.4:
+  integration over smooth chains, Stokes for chains, and the de Rham homomorphism
+  `H^k_dR(M) → H^k(M; ℝ)`, whose value on the class of a smooth cycle is the integral. Both for
+  Hausdorff σ-compact smooth manifolds over finite-dimensional models with corners, and realised in
+  Tau Ceti (above). Used in the Conventions, 1.4, 5.3 and 7.2.
+
 ### From TauCetiRoadmap.GeometricTopology
 
 - Conventions: a right-handed crossing counts `+1`, the linking number is half the mixed crossing
@@ -1529,6 +1625,14 @@ Not treated here:
 
 - §1.1: `Nov(R, H, N)` with the support condition `{h : a(h) ≠ 0 ∧ N(h) < C}` finite. Used in 5.3
   with `H = H₂(Y_φ)` and `N = −⟨[ω_φ], ·⟩`.
+
+### From TauCetiRoadmap.SymplecticFieldTheory
+
+- §1.2: punctured maps into a symplectization, with asymptotic markers. §1.3: for a nondegenerate
+  contact form on a closed manifold of dimension `2n − 1 ≥ 3` and a cylindrical `J`, with
+  `J ∂_s = R` and `J|ξ` compatible with `dλ`, the end Stokes formula with positivity, and the
+  exclusion of nonconstant closed components in the exact case. Used in 4.1 for the contact case,
+  and through it in 5.1, 5.2 and 6.1. §§0.1 and 1.1 are compared, not consumed.
 
 ### From TauCetiRoadmap.SurfaceBundlesAndMappingClassGroupsOfSpheres
 

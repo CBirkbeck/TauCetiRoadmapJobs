@@ -19,7 +19,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2 (2017) read; published in Publ. IHÉS 139 (2024); locators are to the arXiv version read; the published numbering was not checked"
-cited_for = ["stable Hamiltonian interpolation and its sign (§1.1)", "adapted almost complex structures (§1.5)", "connectors (§4.2)", "ECH with twisted coefficients (§5.1)", "hat ECH as the cone of U (§6.2)", "contact class as e^{2g} in the page complex (§6.1)", "negative Morse-Bott boundary torus (§7.1)", "page complexes, direct limits, flux and the perturbed structure (§7.2)", "consumer: HF = ECH, open books and the HF-curve index (Downstream consumers)"]
+cited_for = ["stable Hamiltonian interpolation and its sign (§1.1)", "adapted almost complex structures, tamed by ds ∧ dt + ω, compared (§1.5)", "connectors (§4.2)", "ECH with twisted coefficients (§5.1)", "hat ECH as the cone of U (§6.2)", "contact class as e^{2g} in the page complex (§6.1)", "negative Morse-Bott boundary torus (§7.1)", "page complexes, direct limits, flux and the perturbed structure (§7.2)", "consumer: HF = ECH, open books and the HF-curve index (Downstream consumers)"]
 
 [[source]]
 id = "CGH2"
