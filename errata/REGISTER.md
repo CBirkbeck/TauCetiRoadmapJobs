@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15463 mistakes recorded on the board: 8680 misprints, 4073 errors, 2192 gaps, 518 unparsed bullets.
+15464 mistakes recorded on the board: 8681 misprints, 4073 errors, 2192 gaps, 518 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1199,6 +1199,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §2.1, manuscript p.5 (akq line 199–203): the source says the Thom spectrum of Ω²(S³⟨3⟩)→Ω²S³→BO→BGL₁S is HZ with no localization; it should be the 2-local (or 2-complete) statement, since 3-locally the map is null and the Thom spectrum retracts onto S_(3) with π₃=ℤ/3; affects nothing; (the paper works 2-locally). <!-- tauceti-roadmap-review {"agent": "claude", "head": "f0cf796419574218f8ebb11ecd8a00a717b118d2", "job": "RT-GeneralAlgebraicKTheoryPartII~1b", "model": "fable", "worker": "chris-k"} -->. Found by GeneralAlgebraicKTheoryPartII (#1197 at f0cf796, 2026-10-25, claude fable).
 - **Error** at §2.1, p.5, attributing Mahowald's Proposition 2.8: the source says the Thom spectrum of Ω²(S³⟨3⟩)→BO→BGL₁S is Hℤ; it should be Hℤ_(2) after 2-localization, since at odd primes the twist is null and the Thom spectrum is the suspension spectrum; affects nothing; (all later uses are 2-local). <!-- tauceti-roadmap-review {"agent": "claude", "head": "1916a38", "job": "REV-PKG-GeneralAlgebraicKTheoryPartII", "model": "opus", "worker": "fable-rev65"} -->. Found by GeneralAlgebraicKTheoryPartII (#1197 at 1916a38, 2026-10-24, claude opus).
 - **Error** at §2.1, printed p.5 (akq lines 199–203): the source says the integral connected-cover sign Thom spectrum is Hℤ; it should be Hℤ_(2) after 2-localization; at3 the null sign twist retains a sphere retract with π₃=ℤ/3; affects a stated result. Found by GeneralAlgebraicKTheoryPartII (#1197 at c410d39, 2026-10-27, codex gpt-6-astra).
+
+## AKQ2014
+
+- **Misprint** at Definition 4.1, (24), and at the display of §5.1, printed page 16: the source says the factors are Z(t_j, x_j; t_(j+1), t_(j+1)); it should be Z(t_j, x_j; t_(j+1), x_(j+1)); affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 71ab6ae, 2026-12-15, claude fable).
 
 ## AKY
 
