@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SolitaryWavesAndBlowUp~6",
+  "head": "e6477c10bb61b8e9660200b281a8e483c1b53f8a",
+  "pr": 6303,
+  "folder": "SolitaryWavesAndBlowUp",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 10 changed lines since 98088af: the sentence on Ohta's group T(s) moved from §6.4 to §6.2 with two locators, both read in Ohta arXiv:1010.1511v2 (§2, pp. 3-4) and correct; identification of §6.2's stability with §6.4 recomputed; previous C01 and C02 repaired, C03/N01/N02 stand (untouched text and form). Title and description checked against the head for this folder: nothing contradicted or unstated. Seeded sample: no target in the changed passages. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 27 sorry warnings and no error.",
+  "text": "8636eedf0581039f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e6477c10bb61b8e9660200b281a8e483c1b53f8a",
+   "head": "c73e9a1846637b383490710d26c713da1abeb5d5",
+   "findings": 1,
+   "lines": 72,
+   "folders": [
+    "SolitaryWavesAndBlowUp"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "566e9f8f48c70147",
+   "to": "8636eedf0581039f"
+  }
+ }
+}
