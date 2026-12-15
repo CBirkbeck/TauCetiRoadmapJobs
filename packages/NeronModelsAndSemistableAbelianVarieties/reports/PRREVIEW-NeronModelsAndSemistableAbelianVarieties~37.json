@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~37",
+  "head": "3c041af5586554a2a07c8d6c1ca503e60448fa28",
+  "pr": 4856,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since a3c0f35; this round read the pull request's title and description against the head: the §6.15 row of the new-units list, the AbelianSurfacesModularity bullet (gap:local-neighbourhoods replaced by §6.15, 0 occurrences of the token left, seven citing lines), the counts 106 units in 27 suppliers, 132 + 32 = 164, 51 READMEs and 12 Lean files all agree with the head; folder diff against main is 60 insertions and 2 deletions, README only, one heading added, none removed. Two Checks of 6.15 recomputed. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; #5417 and #6292 merge cleanly in this folder. The seeded sample falls in no changed passage.",
+  "text": "ee162f99663d6d88",
+  "supplier_gaps": "add"
+ }
+}
