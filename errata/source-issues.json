@@ -249291,10 +249291,42 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34827#issuecomment-7724660323"
+  },
+  {
+   "kind": "gap",
+   "source": "HW08",
+   "locator": "Definition 3.1, p. 10",
+   "says": "the source introduces direct self-osculation only for two-sided hyperplanes",
+   "should": "use the oriented-wall form for every hyperplane, else the square `a b a b⁻¹` is special while its double cover is not, against Corollary 3.8",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "PolyhedralAndCubicalComplexesDictionary",
+   "job": "REV-PKG-PolyhedralAndCubicalComplexesDictionary",
+   "board_pr": 34871,
+   "head": "04220da",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34871#issuecomment-7724967121"
+  },
+  {
+   "kind": "misprint",
+   "source": "Zho20",
+   "locator": "Appendix A, p. 37",
+   "says": "the vertex distance of I(m, k) as a sum over i from 1 to k",
+   "should": "a sum over the m coordinates",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "PolyhedralAndCubicalComplexesDictionary",
+   "job": "REV-PKG-PolyhedralAndCubicalComplexesDictionary",
+   "board_pr": 34871,
+   "head": "04220da",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34871#issuecomment-7724967121"
   }
  ],
- "scanned_to": "2026-12-15T05:28:21Z",
- "updated": "2026-12-15T05:30:49Z",
+ "scanned_to": "2026-12-15T05:44:36Z",
+ "updated": "2026-12-15T05:48:17Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
