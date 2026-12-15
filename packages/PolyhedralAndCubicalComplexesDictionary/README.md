@@ -79,7 +79,8 @@ and specialness.
   reverse order (`FundamentalGroup.mul_def`: p * q is q followed by p), so as a class the same
   loop is t⁻¹ s⁻¹ t s = ⁅t⁻¹, s⁻¹⁆, the conjugate of ⁅s, t⁆⁻¹ by (t s)⁻¹.
 - **Special.** *Special* means nonpositively curved with embedded two-sided hyperplanes, no direct
-  self-osculation and no inter-osculation: HW08 calls this A-special, and its own *special* omits
+  self-osculation and no inter-osculation. HW08 calls the four hyperplane conditions A-special, for a
+  simple complex that need not be nonpositively curved (9.3), and its own *special* omits
   two-sidedness (here *HW-special*). Direct self-osculation is taken in the oriented-wall form of
   HW08, Definition 3.1: a hyperplane directly self-osculates at (v; e₁, e₂) when it self-osculates
   there and e₁, e₂ lie in one oriented wall, so every self-osculation of a one-sided hyperplane is
@@ -94,7 +95,7 @@ and specialness.
 
 ### 1.1 Model spaces
 
-For n ≥ 0 the model space M_κⁿ is the following metric space (LR24, §2.1.1, p. 12).
+For n ≥ 0 the model space M_κⁿ is the following metric space (LR24, §2.1, p. 12).
 
 - κ = 0: Mathlib `EuclideanSpace ℝ (Fin n)`.
 - κ > 0: the unit sphere of ℝⁿ⁺¹ with the angle metric, LengthSpacesAndPointedLimitsDictionary 3.1
@@ -106,7 +107,7 @@ For n ≥ 0 the model space M_κⁿ is the following metric space (LR24, §2.1.1
 
 An m-plane is an m-dimensional affine subspace when κ = 0, and the intersection of M_κⁿ with an
 (m + 1)-dimensional linear subspace of ℝⁿ⁺¹ that meets it when κ ≠ 0. *Needs:* Mathlib
-`EuclideanSpace`, `InnerProductGeometry.angle`, `Real.arcosh`; Tau Ceti
+`EuclideanSpace`, `InnerProductGeometry.angle`, `Real.arcosh`, `Dilation`; Tau Ceti
 `TauCeti.riemannianEDist_sphere`; LengthSpacesAndPointedLimitsDictionary 2.1 and 3.1;
 SpecialFunctionsRankOneSymmetricSpaces 2.1.
 
@@ -203,10 +204,11 @@ polygons and polytopes, the spherical octant triangle, arcs and hyperbolic segme
 
 ### Dependencies
 
-1.1 uses Mathlib's Euclidean spaces and angles, Tau Ceti's round distance on spheres, rescaling and
-the angle sphere from LengthSpacesAndPointedLimitsDictionary 2.1 and 3.1, and the hyperboloid
-distance from SpecialFunctionsRankOneSymmetricSpaces 2.1. 1.2 uses 1.1, Mathlib's convex hulls and
-exposed sets, and Tau Ceti's convex polyhedra, their faces and the Minkowski–Weyl theorem.
+1.1 uses Mathlib's Euclidean spaces, angles and dilations, Tau Ceti's round distance on spheres,
+rescaling and the angle sphere from LengthSpacesAndPointedLimitsDictionary 2.1 and 3.1, and the
+hyperboloid distance from SpecialFunctionsRankOneSymmetricSpaces 2.1. 1.2 uses 1.1, Mathlib's
+convex hulls and exposed sets, and Tau Ceti's convex polyhedra, their faces and the Minkowski–Weyl
+theorem.
 
 ## Layer 2: Polyhedral complexes
 
@@ -255,7 +257,7 @@ API, proved here:
 - `∂[0,1]³`, its six squares glued along common edges in ℝ³, is strict, with 6, 12 and 8 cells of
   dimensions 2, 1 and 0.
 - The *folded-edge triangle*, one triangle with one edge glued to itself by the flip, satisfies (b)
-  and violates (a): the open edge maps two-to-one.
+  and violates (a): the open edge maps two-to-one away from its midpoint, which the flip fixes.
 - Two triangles glued along two pairs of edges that share a vertex, the third edges free, form a
   regular complex that is not strict: the two cells meet in the union of two edges, which is not a
   face.
@@ -445,7 +447,7 @@ API, proved here:
   lands in finitely many cells of lower dimension; and the weak-topology axiom is the quotient
   topology of p. For simplicial K the cells are those of Tau Ceti's
   `AbstractSimplicialComplex.realizationCWComplex` under the homeomorphism of 3.1.
-- *Fundamental groups.* For a vertex x, every loop at x is homotopic to an edge loop in the
+- *Fundamental groups.* For a vertex x, every loop at x is homotopic to a loop in the
   1-skeleton (`TauCeti.exists_path_homotopic_skeletonLT`), and homotopies of loops compress into
   the 2-skeleton (`TauCeti.exists_homotopicRel_skeletonLT_finrank`, for the square), so the
   inclusion of the 2-skeleton induces an isomorphism of fundamental groups at x.
@@ -465,7 +467,7 @@ simplicial complex on V whose faces are the finite nonempty cliques (Mathlib
 `SimpleGraph.IsClique`). An abstract simplicial complex L is *flag* if every finite nonempty set of
 vertices that are pairwise joined by edges of L is a face; a simplicial M_κ-complex is flag when
 its vertex scheme is. A subcomplex L′ of L is *full* if every face of L whose vertices are all
-vertices of L′ is a face of L′ (Mun25, §2.2, p. 7; HW08, Definitions 2.1 and 2.9, pp. 4 and 6;
+vertices of L′ is a face of L′ (Mun25, §2.2, p. 7; HW08, Definitions 2.1 and 2.9, pp. 4 and 6–7;
 Lea13, Definition B.2, p. 25). *Needs:* Mathlib `SimpleGraph`, `SimpleGraph.IsClique`,
 `AbstractSimplicialComplex`; Tau Ceti `AbstractSimplicialComplex.restrict`,
 `AbstractSimplicialComplex.join`, `TauCeti.ripsComplex`.
@@ -509,7 +511,8 @@ Rips complexes.
 ### 4.1 Cube complexes
 
 For s > 0, a *cube complex of side s* is an M_0-polyhedral complex (2.1) all of whose cells C_λ are
-cubes `[0,s]^k` in `EuclideanSpace ℝ (Fin k)`, k ≥ 0; a *cube complex* has side 1. The faces of a
+cubes `[0,s]^k` in `EuclideanSpace ℝ (Fin k)`, k ≥ 0; a *cube complex* has side 1 (HW08,
+Definition 2.1, p. 4; Mun25, §2.2, p. 7). The faces of a
 cube fix some coordinates at 0 or s, and the isometries between faces are the cube isometries,
 coordinate permutations followed by reflections. A strict cube complex is a *cubical complex*:
 LR24, §2.1.2, p. 13, calls a complex of cubes cubical when every cube embeds and two cubes are
@@ -521,7 +524,7 @@ Bridson–Haefliger, Example I.7.40, as Appendix A, p. 23, and Appendix C say. T
 0-cells and whose darts are the edges of K with one of their two orientations, `rev` reversing the
 orientation and the source being the initial vertex; condition (a) of 2.1 makes the two
 orientations of an edge distinct, loops included. The *product* X × Y of two cube complexes has the
-cubes C_λ × C_μ, with the product relation (HW08, Definition 2.1, p. 4; Mun25, §2.2, p. 7).
+cubes C_λ × C_μ, with the product relation (products as HW08, Lemma 3.5, p. 11, uses them).
 *Needs:* 2.1, 2.2, 3.3; Mathlib `EuclideanSpace`, `Topology.IsQuotientMap.continuous_lift_prod_left`,
 `Topology.IsQuotientMap.continuous_lift_prod_right`; Tau Ceti `TauCeti.SerreGraph`,
 `TauCeti.PolygonalComplex`.
@@ -554,8 +557,8 @@ cells are cubes `[−1,1]^k` with attaching maps that restrict to isometries on 
 
 - The one-square torus is a cube complex that is not strict. Its 1-skeleton graph is the rose with
   two petals (Tau Ceti `TauCeti.SerreGraph.rose` on two petals): one vertex and four darts.
-- The Salvetti complex of a nonempty graph (9.2) is not strict, its edges being loops; for the empty
-  graph it is a point, which is strict.
+- The Salvetti complex of a nonempty graph (9.2, below) is not strict, its edges being loops; for
+  the empty graph it is a point, which is strict.
 - `∂[0,1]³` is a strict cube complex.
 - The diagonal of a square is √2 at side 1 and 2√2 at side 2.
 - The product of two trees, each a 1-dimensional cube complex, is a square complex; the product of
@@ -569,7 +572,11 @@ i·3^(−j), 0 ≤ i ≤ 3^j, and I(m, j) is its m-fold product (4.1), a strict 
 I(m, k), the refinement X(j) is the subcomplex of I(m, k + j) of the cells contained in cells of X,
 and for i ≥ j the *nearest-vertex map* n(i, j) sends each vertex of X(i) to the vertex of X(j)
 closest to it in the Euclidean distance (MN17, §2.1, pp. 5–6; Zho20, Appendix A, p. 37, which
-cites Pitts' book for n(i, j)). *Needs:* 4.1, 2.2; Mathlib `EuclideanSpace`, `round`.
+cites Pitts' book for n(i, j)). With k = 0 these are the X(j) and n(i, j) of both sources, whose X
+there is a subcomplex of I^m = I(m, 0) and whose X(j) lies in I(m, j); for a subcomplex Y of
+I(m, k) both sources index the refinement relative to k, as here, writing Y(l) for the subcomplex
+of I(m, k + l) (MN17, §2.12, p. 10; Zho20, Appendix A, p. 37). *Needs:* 4.1, 2.2; Mathlib
+`EuclideanSpace`, `round`.
 
 API, proved here:
 
@@ -602,7 +609,9 @@ grid complexes I(m, j) and their refinements.
 ### Dependencies
 
 4.1 uses 2.1, 2.2 and 3.3, Mathlib's Euclidean spaces and quotient maps of products, and Tau Ceti's
-Serre graphs and polygonal complexes. 4.2 uses 4.1, 2.2 and Mathlib's rounding.
+Serre graphs and polygonal complexes. 4.2 uses 4.1, 2.2 and Mathlib's rounding. The Check of 4.1
+on Salvetti complexes looks ahead to their definition in 9.2, which rests on 4.1 and not on that
+Check.
 
 ## Layer 5: Links
 
@@ -671,8 +680,8 @@ such faces G of C_λ through c and G′ of C_μ through c′, the corner simplic
 c′ are identified through the linear part of the canonical isometry h : G → G′ of 2.1 whenever it
 exists and h(c) = c′, as the links of 5.1 are glued; G and G′ need not be model cubes.
 Its vertices are the germs at x, and every edge has length π/2. K is *simple* if every vertex link
-is simplicial (3.1) (Mun25, §2.2, pp. 7–8; HW08, Definition 2.1, p. 4). *Needs:* 5.1, 4.1, 3.1;
-Tau Ceti `TauCeti.PolygonalComplex.vertexLink`.
+is simplicial (3.1) (Mun25, §2.2, pp. 7–8; HW08, Definition 2.1, p. 4). *Needs:* 5.1, 4.1, 3.1,
+2.1; Tau Ceti `TauCeti.PolygonalComplex.vertexLink`.
 
 API, proved here:
 
@@ -708,7 +717,8 @@ hyperbolic triangle, the one-square torus, roses, two squares glued along two co
 ### Dependencies
 
 5.1 uses 2.1, 1.2, 1.1 and 3.1, Mathlib's orthogonal complements and cones, and Tau Ceti's
-combinatorial links. 5.2 uses 5.1, 4.1, 3.1 and Tau Ceti's vertex links of polygonal complexes.
+combinatorial links. 5.2 uses 5.1, 4.1, 3.1, 2.1 and Tau Ceti's vertex links of polygonal
+complexes.
 
 ## Layer 6: Combinatorial maps and immersions
 
@@ -769,8 +779,8 @@ vertex links (`TauCeti.PolygonalComplex.vertexLink`). Then f is:
 The degree of f is the sum of the d_φ (LW24, Definition 2.13). A *combinatorial 2-complex* is a
 polygonal complex whose face boundary paths (`TauCeti.PolygonalComplex.facePath`) are cyclically
 reduced (`TauCeti.SerreGraph.Path.IsCyclicallyReduced`) (Lin25, Definition 2.4, p. 7; LW24,
-Definition 2.6, p. 8; JZL25, §2.4, p. 9). *Needs:* 6.1; Tau Ceti `TauCeti.PolygonalComplex`,
-`TauCeti.PolygonalComplex.Corner`, `TauCeti.PolygonalComplex.cornerEnds`,
+Definition 2.6, p. 8; JZL25, §2.4, p. 9). *Needs:* 6.1; Tau Ceti `TauCeti.SerreGraph.Hom`,
+`TauCeti.PolygonalComplex`, `TauCeti.PolygonalComplex.Corner`, `TauCeti.PolygonalComplex.cornerEnds`,
 `TauCeti.PolygonalComplex.vertexLink`, `TauCeti.PolygonalComplex.facePath`,
 `TauCeti.SerreGraph.Path.IsCyclicallyReduced`.
 
@@ -843,8 +853,8 @@ square tiling over the one-square torus, the boundary of a square in the square.
 
 6.1 uses Tau Ceti's Serre graphs, their morphisms, quivers, prefunctors, isomorphisms, roses and
 segments, its Stallings graphs, and Mathlib's coverings of quivers. 6.2 uses 6.1 and Tau Ceti's
-polygonal complexes, corners, vertex links, face paths and cyclically reduced paths. 6.3 uses
-5.2, 4.1, 3.4 and 2.1.
+morphisms of Serre graphs, polygonal complexes, corners, vertex links, face paths and cyclically
+reduced paths. 6.3 uses 5.2, 4.1, 3.4 and 2.1.
 
 ## Layer 7: Cubical nonpositive curvature
 
@@ -913,7 +923,9 @@ cube complex that is CAT(0) as a metric space is a connected cubical complex, Th
   `[0,1]` is locally compact.
 - The one-edge loop is homeomorphic to `AddCircle 1`, whose fundamental group is ℤ (Tau Ceti
   `AddCircle.fundamentalGroupMulEquiv`): it is nonpositively curved and not CAT(0). The one-square
-  torus is another such complex (9.2).
+  torus, the product of the one-edge loop with itself, is another such complex: its space is the
+  product of two such circles (4.1), which is not simply connected
+  (`TauCeti.simplyConnectedSpace_prod_iff`).
 
 ### 7.3 Metrics on a cube complex
 
@@ -1212,8 +1224,8 @@ API, proved here:
 
 Cited, not proved here: for nonpositively curved X, X is special exactly when there is a local
 isometry (6.3) from X to S_Γ for some graph Γ (HW08, Theorem 4.2, p. 16, with Remark 2.10, p. 7;
-this is LR24's definition, p. 2), and Γ can be taken finite when X is compact (HW08, Theorem 1.1,
-p. 2).
+LR24, p. 2, takes this as its definition, for cubical complexes), and Γ can be taken finite when
+X is compact (HW08, Theorem 1.1, p. 2).
 
 **Checks.**
 
@@ -1249,8 +1261,13 @@ A group G is *special* if it is isomorphic to the fundamental group of a nonempt
 cube complex X at some point (Mathlib `FundamentalGroup`), X being indexed by a type of the
 universe of G (Conventions), and *compact special* if moreover X is finite. G is *virtually
 special*, respectively *virtually compact special*, if some subgroup of finite index (Mathlib
-`Subgroup.FiniteIndex`) is special, respectively compact special (LR24, p. 2; Lin25, Theorem 7.2,
-stated in the introduction, p. 2). *Needs:* 9.3, 9.2; Mathlib `FundamentalGroup`,
+`Subgroup.FiniteIndex`) is special, respectively compact special. The virtual forms are those of
+LR24, p. 2, which defines virtual compact specialness through compact special cubical complexes,
+the strict cube complexes of 4.1, and of Lin25, Theorem 7.2, stated in the introduction, p. 2,
+which uses virtual specialness; the comparison of LR24's cubical form with the cube-complex form
+here passes through cubical subdivision, which this roadmap does not treat. Special and compact
+special groups are this roadmap's names for the two cases over which the virtual forms quantify.
+*Needs:* 9.3, 9.2, 4.1; Mathlib `FundamentalGroup`,
 `FundamentalGroup.fundamentalGroupMulEquivOfPath`, `Subgroup.FiniteIndex`.
 
 API, proved here:
@@ -1281,8 +1298,8 @@ Klein bottle group.
 Artin–Tits groups. 9.2 uses 9.1, 7.1, 5.2, 4.1, 3.4 and 3.3, the fundamental group of a two-cell
 attachment from AlgebraicTopology §1.7, Mathlib's presented groups, normal closures and its order
 of multiplication in fundamental groups, and Tau Ceti's two-cell attachments and wedges of circles.
-9.3 uses 8.2, 7.1, 9.2 and 6.3. 9.4 uses 9.3, 9.2 and Mathlib's fundamental groups and finite-index
-subgroups.
+9.3 uses 8.2, 7.1, 9.2 and 6.3. 9.4 uses 9.3, 9.2, 4.1 and Mathlib's fundamental groups and
+finite-index subgroups.
 
 ## Downstream consumers
 
@@ -1290,12 +1307,12 @@ Research roadmaps would use the following; none of them supplies anything to thi
 
 | Work | Locators | Sections used here |
 |---|---|---|
-| LR24 | p. 2, §§2.1.1–2.1.4, Lemma 2.2 | 1.1–3.3, 5.1, 6.3, 7.1, 7.2, 9.3, 9.4 |
+| LR24 | p. 2, §2.1 with §§2.1.1–2.1.4, Lemma 2.2 | 1.1–3.3, 5.1, 6.3, 7.1, 7.2, 9.3, 9.4 |
 | Lin25 | §2, Definitions 2.4–2.5, Theorem 7.2 | 6.1, 6.2, 9.4 |
 | LW24 | Definitions 2.3, 2.6–2.13 | 6.1, 6.2 |
 | JZL25 | §2.4 | 6.2 |
 | Mun25 | Definition 1.1, Theorem 1.2, §2.2 | 3.1, 5.2, 7.1–7.4, 8.1 |
-| MN17 | §2.1 | 4.2 |
+| MN17 | §§2.1, 2.12 | 4.2 |
 | Zho20 | Appendix A | 4.2, 7.3 |
 | OS24 | p. 12 | 3.4, 9.1 |
 
@@ -1355,8 +1372,9 @@ Stated elsewhere and used here, not restated:
 
 Compared, not consumed:
 
-- the finite rational polyhedral complexes of Tau Ceti (`TauCeti.FinitePolyhedralComplex`), finite
-  strict M_0-complexes (2.1);
+- the finite rational polyhedral complexes of Tau Ceti (`TauCeti.FinitePolyhedralComplex`), whose
+  cells may be unbounded; those in `EuclideanSpace ℝ (Fin n)` with bounded cells are finite strict
+  M_0-complexes (2.1);
 - the lattice polytopal complexes of ConeComplexesAndSubdivisions 9.1, glued by lattice-preserving
   affine maps rather than isometries;
 - the sublevel complexes of lattice cubes of CombinatorialHeegaardFloer 4.1, unions of unit cubes
@@ -1508,5 +1526,5 @@ Not treated here:
 - [Hat02] A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002); the author's online
   edition.
 - [bridson-haefliger] M. R. Bridson, A. Haefliger, *Metric Spaces of Non-Positive Curvature*,
-  Grundlehren 319, Springer (1999); not read, and cited only for statements that remain remarks, as
-  LR24, Lea13 and HW08 cite them.
+  Grundlehren 319, Springer (1999); cited only for statements that remain remarks, through LR24,
+  Lea13 and HW08.
