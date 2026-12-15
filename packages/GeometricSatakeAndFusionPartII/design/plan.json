@@ -3939,12 +3939,6 @@
   ],
   "gaps": [
   {
-    "slug": "pointed-tangent-chain-rule",
-    "needs": "Give the derivative of pointed scheme morphisms and its chain rule on Tau Ceti’s Zariski tangent carrier, for the formal curves of §4.1.",
-    "supplier": "SchemeAndStackFoundations",
-    "section": "§4.6; pointed tangent extension"
-  },
-  {
     "slug": "finite-weak-normalization",
     "needs": "Give finite absolute weak normalization of the excellent flat local-model closures with characteristic-zero generic fibre used in §3.6.",
     "supplier": "SchemeAndStackFoundations",
@@ -4081,12 +4075,6 @@
     "needs": "In D11, give the three comparisons of GL Theorem 4.7 for a prekimberlite over a rank-one valuation ring, spatial generic diamond of finite cohomological dimension, perfectly finite-type reduction and ℓ-torsion coefficients with ℓ≠p, retaining algebraicity of nearby cycles for the comparison with the étale-neighbourhood limit (GL pp. 8–9; GL line 391).",
     "supplier": "DiamondsAndVStacksPartII",
     "section": "D11; cohomology comparison extension"
-  },
-  {
-    "slug": "ramified-local-pel-data",
-    "needs": "Give the local EL/PEL order, involution, connected generic similitude group and permitted ramified lattice-chain data, including the nonsplit unitary self-dual or almost self-dual level and its inverse-different trace pairing, without a good-reduction or prime-to-discriminant restriction.",
-    "supplier": "PELModuli",
-    "section": "M0"
   },
   {
     "slug": "companion-hecke-comparison",
