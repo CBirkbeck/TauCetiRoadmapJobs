@@ -6,10 +6,10 @@ Provide *catInftySheaves*, *catInftySheafification* (the left adjoint, with its 
 
 *Proof route.* For each `n ≥ 0`, the functor `core Fun(Δⁿ, −) : Cat∞ → Spaces` preserves limits, and preserves filtered colimits because `Δⁿ` has finitely many nondegenerate simplices and so is compact (E0.8); together these functors detect equivalences of ∞-categories (E0.2: an essentially surjective functor inducing equivalences on mapping spaces). They therefore send `Cat∞`-valued sheaves to sheaves of spaces and commute with stalks, and the stalk criterion reduces to sheaves of spaces on X, where a morphism inducing equivalences on all stalks is `∞`-connective, hence an equivalence between hypercomplete sheaves. Sheafification is the left adjoint of the inclusion of the local objects for the small set of maps obtained from the covering-sieve inclusions by tensoring with the `Δⁿ`, given by *accessibleLocalization* (§E3.2) once `Fun(Cᵒᵖ, Cat∞)` is presentable.
 
+*Needs:* §§E0.2, E0.3, E0.4, E0.5, E0.8, E3.2, E2.7.
+
 **Checks.**
 
 - On the one-point space the stalk is the value, every presheaf is a sheaf on the nonempty open set, and sheafification only replaces the value on the empty open set by the terminal ∞-category `Δ[0]`.
 - The value of a sheaf on the empty open set is terminal, since the empty sieve covers it. For a sheaf of stable ∞-categories the value there is the zero category, which is terminal in `Cat∞`.
 - The functor `core` alone (the case `n = 0`) does not detect equivalences: the inclusion of the discrete category on the objects `0, 1` into `Δ[1]` is a bijection of cores, both being two points, but not an equivalence; `core Fun(Δ¹, −)` separates them, the source having two arrows up to equivalence and the target three.
-
-*Needs:* §§E0.2, E0.3, E0.4, E0.5, E0.8, E3.2, E2.7.

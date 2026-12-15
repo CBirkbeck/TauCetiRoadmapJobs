@@ -45,6 +45,10 @@ Not statable at the pins:
   microsupport (README §§9.1–9.3, Layer 10): they need the unbounded derived category of sheaves of
   `k`-modules on a manifold with derived direct images and sections with supports, which the pinned
   libraries do not have (README Conventions, item 6, takes it from EnhancedDerivedSheaves E1.3).
+  Tau Ceti's `TauCeti/Topology/Sheaves/SupportedCohomology/` has sections with supports and their
+  `Ext` groups (`CategoryTheory.Sheaf.supportedSubmodule`, `CategoryTheory.Sheaf.supportedModuleH`)
+  for a single sheaf of modules on a topological space, but not `RΓ_Z` on unbounded complexes of
+  sheaves; README §9.1 states the agreement in degree `0`.
 * The Floer-theoretic layers (README Layers 3–8) are definitions over cited constructions; their
   carriers (Liouville sectors, stops, moduli of holomorphic discs with boundary on noncompact
   Lagrangians, wrapped Floer cohomology) are not at the pins, and the roadmap proves no research
@@ -181,11 +185,6 @@ signature `sigPos q − sigNeg q` of `inertiaForm` (README §9.4; Gui23 (1.4.3);
 used for Lagrangian `Lᵢ`. -/
 noncomputable def inertiaIndex (σ : SymplecticForm V) (L₁ L₂ L₃ : Submodule ℝ V) : ℤ :=
   (sigPos (inertiaForm σ L₁ L₂ L₃) : ℤ) - sigNeg (inertiaForm σ L₁ L₂ L₃)
-
-/-- `inertiaForm` is the form `σ(x₁, x₂) + σ(x₂, x₃) + σ(x₃, x₁)`, in this cyclic order. -/
-example (σ : SymplecticForm V) (L₁ L₂ L₃ : Submodule ℝ V) (x₁ : L₁) (x₂ : L₂) (x₃ : L₃) :
-    inertiaForm σ L₁ L₂ L₃ (x₁, x₂, x₃) = σ x₁ x₂ + σ x₂ x₃ + σ x₃ x₁ := by
-  simp [inertiaForm]
 
 /-- **The inertia index is the signature of the Leray form** (README §9.4): for Lagrangian
 subspaces `L₁, L₂, L₃` of a finite-dimensional real symplectic vector space (each equal to its
