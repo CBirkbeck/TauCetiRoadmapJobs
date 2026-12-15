@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StochasticCalculus~14",
+  "head": "2f4ea7abf7194c503032a636e1eda8d77069855c",
+  "pr": 6444,
+  "folder": "StochasticCalculus",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 51 changed lines since c85dc90. Checked the supplier addition §8.4 (full support of Wiener measure) and its theorem brownian_fullSupport: statement, each route step, three Checks and the Lean signature recomputed (adversarial table with values); no added list line; numbering untouched; no duplicate in Mathlib, Tau Ceti or other roadmaps; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe does not close the theorem. Same head as the previous review: no earlier findings, its four small corrections unrepaired and repeated (route wording 'carries this bound', bridge map attributed to §1.4, Layer 8 Dependencies omit Layer 6, description omits the new Lean theorem). Seeded sample: only 8.1 and 8.3 touch the change; three locators checked (Lalley (32) p. 16, Morters-Peres Theorem 1.38 p. 25, Remark 1.43).",
+  "text": "352bc7b7229c0cec",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2f4ea7abf7194c503032a636e1eda8d77069855c",
+   "head": "f287879f213815a022080695053db6e991e67278",
+   "findings": 4,
+   "lines": 15,
+   "folders": [
+    "StochasticCalculus"
+   ],
+   "corrections": true,
+   "onto": "f668eebd27da4fccde2e98436e6c4bc88e0a2866"
+  }
+ }
+}
