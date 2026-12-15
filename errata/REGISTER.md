@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15442 mistakes recorded on the board: 8667 misprints, 4072 errors, 2186 gaps, 517 unparsed bullets.
+15443 mistakes recorded on the board: 8667 misprints, 4073 errors, 2186 gaps, 517 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -13178,6 +13178,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Lan14
 
 - **Error** at Theorem 1.1, p. 4: the source says the map from classes of families, taken up to twisting by a line bundle of the base, to points is a bijection at every geometric point; it should be a bijection on S-equivalence classes, as strictly semistable modules show; affects a stated result. Found by HigherTeichmullerTheoryDictionary (#34715 at 3bae067, 2026-12-15, claude fable).
+- **Error** at Theorem 1.1, p. 4: the source says the map from the moduli functor to the moduli scheme is a bijection at geometric points; it should be a bijection on S-equivalence classes, since a non-split semistable extension and its graded object have one image; affects a stated result. Found by HigherTeichmullerTheoryDictionary (#34715 at 32f0e22, 2026-12-15, claude fable).
 
 ## Lan17
 
