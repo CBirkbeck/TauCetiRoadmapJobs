@@ -249515,10 +249515,26 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34871#issuecomment-7727580528"
+  },
+  {
+   "kind": "misprint",
+   "source": "AKQ2014",
+   "locator": "Definition 4.1, (24), and at the display of §5.1, printed page 16",
+   "says": "the factors are Z(t_j, x_j; t_(j+1), t_(j+1))",
+   "should": "Z(t_j, x_j; t_(j+1), x_(j+1))",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "KPZUniversalityClassDictionary",
+   "job": "REV-DESIGN-KPZUniversalityClassDictionary~2",
+   "board_pr": 34902,
+   "head": "71ab6ae",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/34902#issuecomment-7727779246"
   }
  ],
- "scanned_to": "2026-12-15T07:45:05Z",
- "updated": "2026-12-15T07:48:51Z",
+ "scanned_to": "2026-12-15T07:53:57Z",
+ "updated": "2026-12-15T07:57:00Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
