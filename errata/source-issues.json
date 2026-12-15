@@ -250747,10 +250747,42 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35373#issuecomment-7746155816"
+  },
+  {
+   "kind": "error",
+   "source": "GPS24b",
+   "locator": "Remark 5.2, printed pages 37–38",
+   "says": "the splitting of `Pic ℤ` as `ℤ × B(ℤ/2)` is one of infinite loop spaces and maps to a product in (5.6)",
+   "should": "a splitting of spaces only, the twice-delooped target having nonzero k-invariant",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "WrappedFukayaCategoriesDictionary",
+   "job": "REV-PKG-WrappedFukayaCategoriesDictionary~2",
+   "board_pr": 35349,
+   "head": "5e2ae09",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35349#issuecomment-7746708529"
+  },
+  {
+   "kind": "misprint",
+   "source": "CKNS",
+   "locator": "Remark 3.6, printed page 8",
+   "says": "the fibre sequence has `τ_(≤1)(U/O)` over base `ℤ` and deloops it twice",
+   "should": "the 1-truncation of the loop space of `U/O`, since `U/O` is connected",
+   "affects": "nothing",
+   "note": "corrected in print at Lemma A.1",
+   "roadmap": "WrappedFukayaCategoriesDictionary",
+   "job": "REV-PKG-WrappedFukayaCategoriesDictionary~2",
+   "board_pr": 35349,
+   "head": "5e2ae09",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35349#issuecomment-7746708529"
   }
  ],
- "scanned_to": "2026-12-15T18:58:33Z",
- "updated": "2026-12-15T19:03:03Z",
+ "scanned_to": "2026-12-15T19:12:18Z",
+ "updated": "2026-12-15T19:20:41Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
