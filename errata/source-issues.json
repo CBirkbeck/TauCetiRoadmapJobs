@@ -250075,10 +250075,42 @@
    "reported": "2026-12-15",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35062#issuecomment-7733819197"
+  },
+  {
+   "kind": "error",
+   "source": "HS26",
+   "locator": "§2.3, the paragraph after the definition of a Weinstein manifold",
+   "says": "the ideal boundary of a Weinstein manifold is connected, with no condition on the dimension",
+   "should": "for dimension at least four, since the cotangent bundle of the circle has two boundary circles",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "WrappedFukayaCategoriesDictionary",
+   "job": "REV-DESIGN-WrappedFukayaCategoriesDictionary",
+   "board_pr": 35114,
+   "head": "12e556b",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35114#issuecomment-7734373221"
+  },
+  {
+   "kind": "misprint",
+   "source": "NS20",
+   "locator": "§6, the definition of the presheaf and Remark 6.1",
+   "says": "the kernel of the quotient as sheaves microsupported in the complement of the open set inside the base manifold",
+   "should": "the complement inside the cotangent bundle",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "WrappedFukayaCategoriesDictionary",
+   "job": "REV-DESIGN-WrappedFukayaCategoriesDictionary",
+   "board_pr": 35114,
+   "head": "12e556b",
+   "reported": "2026-12-15",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35114#issuecomment-7734373221"
   }
  ],
- "scanned_to": "2026-12-15T11:48:49Z",
- "updated": "2026-12-15T11:54:41Z",
+ "scanned_to": "2026-12-15T12:08:21Z",
+ "updated": "2026-12-15T12:11:09Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
