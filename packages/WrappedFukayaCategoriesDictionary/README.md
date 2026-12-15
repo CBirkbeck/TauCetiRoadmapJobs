@@ -730,11 +730,11 @@ below). GPS20 §3.2 (3.29) uses Spin-type lifts with `ℤ/2` gradings. Prove:
 A **polarization** of `X` is a section of `𝓛(X)`; a **stable polarization** is a section of
 `𝓛(TX ⊕ ℂ^k)` for some `k`. Each induces grading/orientation data, and a Lagrangian tangent to the
 polarization gets canonical data (GPS24b §5.3). A **stable normal polarization** of a co-oriented
-contact manifold `U` is a section of the Lagrangian Grassmannian of the stable symplectic normal
-bundle of `U` in some `ℝ^(2N+1)`; it is equivalent to a stable polarization of the contact
-distribution (NS20 §9.1, Lemma 9.1, stated there for co-oriented `U`). Co-orientation costs nothing
+contact manifold `V` is a section of the Lagrangian Grassmannian of the stable symplectic normal
+bundle of `V` in some `ℝ^(2N+1)`; it is equivalent to a stable polarization of the contact
+distribution (NS20 §9.1, Lemma 9.1, stated there for co-oriented `V`). Co-orientation costs nothing
 here: a contact embedding into the standard `ℝ^(2N+1)` pulls its contact form back to a form
-defining the contact structure of `U`, so only co-orientable `U` embed. Tau Ceti's
+defining the contact structure of `V`, so only co-orientable `V` embed. Tau Ceti's
 `TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization` asks for an involutive distribution, the
 geometric-quantization notion, which is narrower. Prove:
 - A stable polarization makes `TX ⊕ ℂ^k` the complexification of a real bundle, so `2c₁(X) = 0`.
@@ -762,10 +762,11 @@ T1.6a's stable Grassmannians `BO` and `BU`, the colimits of its fixed-rank class
 classify bundles over paracompact Hausdorff bases, and GeneralizedCohomology's `BSp` (§4.0 in each
 rank, stabilized in §4.5); the map `BSp → BU` is the complex restriction of §4.0. `U(n)` acts
 transitively on the Lagrangian subspaces of `(ℂⁿ, ω_std)` with stabilizer `O(n)` at `ℝⁿ`, so the
-Lagrangian Grassmannian is `U(n)/O(n)` (GPS24b §5.3; CKNS Definition 3.1). The **stable Lagrangian
-Grassmannian** is `U/O = colim_n U(n)/O(n)`, along `Λ ↦ Λ ⊕ ℝ` (NS20 §10.1; CKNS §3, before Lemma
-3.4). A symplectic vector bundle `E` over a paracompact Hausdorff space `X` becomes a complex
-vector bundle through a compatible complex structure. On each fibre one exists (Tau Ceti
+Lagrangian Grassmannian is `U(n)/O(n)` (CalibratedGeometry §5.2, which states the quotient and its
+comparison with the unoriented Lagrangian locus; GPS24b §5.3; CKNS Definition 3.1). The **stable
+Lagrangian Grassmannian** is `U/O = colim_n U(n)/O(n)`, along `Λ ↦ Λ ⊕ ℝ` (NS20 §10.1; CKNS §3,
+before Lemma 3.4). A symplectic vector bundle `E` over a paracompact Hausdorff space `X` becomes a
+complex vector bundle through a compatible complex structure. On each fibre one exists (Tau Ceti
 `TauCeti.SymplecticForm.exists_compatible`) and they form a contractible space, so a global one
 exists and is unique up to homotopy (NS20 §10.1); hence `E` has a classifying map `X → BU`. Its
 **stable Lagrangian Grassmannian bundle** `(U/O)(E)` is the colimit of the Lagrangian Grassmannian
@@ -789,11 +790,18 @@ Prove:
   with `K(ℤ, 1)`, and `τ_(≤2)(U/O)` is an extension of `K(ℤ, 1)` by `K(ℤ/2, 2)` (CKNS §3, before
   Definition 3.5, and the proof of Lemma 3.9).
 - For a fibre sequence `P → Q → R`, a null-homotopy of a composite `X → Q → R` is the same as a lift
-  of `X → Q` to `P` (CKNS §3, before Example 3.3). Hence, for `E` classified by `X → BU`, a
-  null-homotopy of `X → BU → B(U/O)` is a stable real form of `E`: a real bundle `B` with
-  `B ⊗_ℝ ℂ ≅ E ⊕ ℂ^k`, that is, the Lagrangian subbundle `B ⊂ E ⊕ ℂ^k` of a stable polarization
-  (NS20 Lemma 9.1 and its proof; GPS24b §5.3). A stable polarization therefore determines a
-  null-homotopy of `X → B(U/O)`.
+  of `X → Q` to `P` (CKNS §3, before Example 3.3). Hence, for `E` of complex rank `n` classified by
+  `X → BU`, a null-homotopy of `X → BU → B(U/O)` is a lift of that map to `BO` over `BU`. A stable
+  real form of `E`, a real bundle `B` of rank `n + k` with `B ⊗_ℝ ℂ ≅ E ⊕ ℂ^k`, that is, the
+  Lagrangian subbundle `B ⊂ E ⊕ ℂ^k` of a stable polarization, is such a lift through `BO(n + k)`,
+  so it determines a null-homotopy (NS20 Lemma 9.1 and its proof; GPS24b §5.3). A stable
+  polarization therefore determines a null-homotopy of `X → B(U/O)`. Conversely, every
+  null-homotopy comes from a stable real form when `X` has the homotopy type of a CW complex of
+  finite dimension `d`, for instance a smooth manifold of dimension `d`: the inclusion
+  `U(m)/O(m) → U/O` of the fibres of `BO(m) → BU(m)` and `BO → BU` is `m`-connected, as `O(m) → O`
+  is `(m − 1)`-connected and `U(m) → U` is `2m`-connected, so for `m = n + k ≥ d` every lift to `BO`
+  over `BU` comes, up to homotopy, from one to `BO(m)` over `BU(m)`. Over a base of infinite
+  dimension the converse fails (Checks).
 - `Sp` is `2`-connected: each `Sp(r)` is connected and simply connected, and the first-column
   fibrations `Sp(r − 1) → Sp(r) → S^(4r−1)`, with `4r − 1 ≥ 3`, give
   `π₂ Sp(r) = π₂ Sp(r − 1) = ⋯ = π₂ Sp(0) = 0` (GeneralizedCohomology §4.0). So `BSp` is
@@ -816,9 +824,22 @@ Prove:
 - The direction of the map is part of the definition. Realification `ku → ko` is multiplication by
   `2` on `π₀`, since `ℂ` is `ℝ²`, so its cofibre has `π₀ = ℤ/2` and a disconnected infinite loop
   space, while `B(U/O)` is simply connected, with `π₂ B(U/O) = ℤ`.
+- A null-homotopy over a base of infinite dimension need not come from a stable real form. Take
+  `X = U/O` and `E` trivial of rank `n`. The composite `X → BU → B(U/O)` is constant, its
+  null-homotopies are the maps `X → Ω B(U/O) = U/O`, and the identity is the lift `U/O → BO`, the
+  inclusion of the fibre. A real form of `E ⊕ ℂ^k` is a map `X → U(m)/O(m)`, `m = n + k`. If the
+  identity were homotopic to such a map, the stable tautological bundle of `U/O` would be stably a
+  real bundle of rank `m` and have `w_(m+1) = 0`. Restrict it along the torus
+  `(U(1)/O(1))^(m+1) → U/O`, `(ℓ₁, …, ℓ_(m+1)) ↦ ℓ₁ ⊕ ⋯ ⊕ ℓ_(m+1)`: it becomes the sum of the
+  Möbius bundles of the circle factors (the line `e^(iθ)ℝ` returns at `θ = π` with its orientation
+  reversed), whose `w_(m+1)` is the product `a₁ ⋯ a_(m+1)` of the generators of `H¹(S¹; 𝔽₂)`,
+  nonzero. On the torus itself, of dimension `m + 1`, and for `n ≤ m`, the null-homotopy given by
+  this map comes from a real form of rank `m + 1` and from none of rank `m`, so the bound `m ≥ d`
+  is sharp.
 
-*Needs:* §§5.1, 5.3; TopologicalKTheory T1.6a; GeneralizedCohomology §§2.4, 2.8, 4.0, 4.5, 5.4;
-AlgebraicTopology §8.8c; Mathlib `Matrix.unitaryGroup`, `Matrix.orthogonalGroup`; Tau Ceti
+*Needs:* §§5.1, 5.3; CalibratedGeometry §5.2; TopologicalKTheory T1.6a; GeneralizedCohomology
+§§2.4, 2.8, 4.0, 4.5, 5.4; AlgebraicTopology §8.8c; CharacteristicClasses §3.2; Mathlib
+`Matrix.unitaryGroup`, `Matrix.orthogonalGroup`; Tau Ceti
 `TauCeti.SymplecticForm.exists_compatible`.
 
 ### Examples
@@ -829,9 +850,9 @@ coverings and no stable polarization; the circle `U(1)/O(1)` of Lagrangian lines
 ### Dependencies
 
 CotangentLagrangian §2.3; FukayaTheory FK1.1; CharacteristicClasses §3.2; AlgebraicTopology §8.8c;
-ContactGeometry §5.1; TopologicalKTheory T1.6a; GeneralizedCohomology §§2.4, 2.8, 4.0, 4.5, 5.4;
-Tau Ceti's Maslov index, real polarizations and compatible complex structures; Mathlib covering
-maps and unitary and orthogonal groups.
+ContactGeometry §5.1; CalibratedGeometry §5.2; TopologicalKTheory T1.6a; GeneralizedCohomology
+§§2.4, 2.8, 4.0, 4.5, 5.4; Tau Ceti's Maslov index, real polarizations and compatible complex
+structures; Mathlib covering maps and unitary and orthogonal groups.
 
 ## Layer 6: The partially wrapped Fukaya category
 
@@ -1455,10 +1476,10 @@ their sheafification); GeneralizedCohomology §2.11; Tau Ceti `SSet.catInfty`.
 ### 10.2 Microsheaves on contact manifolds and Maslov data
 
 Throughout, the coefficient category `C` is a stable compactly generated symmetric monoidal
-∞-category (NS20 §10, opening). Let `U` be a co-oriented contact manifold with a stable normal
-polarization `σ` (§5.3). Embed `U` in the standard contact `ℝ^(2N+1)`, an open contact subset of a
-cosphere bundle, and thicken along `σ` to `U^σ`. Then `μsh_(U;σ) = μsh_(U^σ)|_U`, and
-`μsh_(Λ,σ) ⊆ μsh_(U;σ)` is the subsheaf on objects microsupported in `Λ` (NS20 §9.1, Definitions
+∞-category (NS20 §10, opening). Let `V` be a co-oriented contact manifold with a stable normal
+polarization `σ` (§5.3). Embed `V` in the standard contact `ℝ^(2N+1)`, an open contact subset of a
+cosphere bundle, and thicken along `σ` to `V^σ`. Then `μsh_(V;σ) = μsh_(V^σ)|_V`, and
+`μsh_(Λ,σ) ⊆ μsh_(V;σ)` is the subsheaf on objects microsupported in `Λ` (NS20 §9.1, Definitions
 9.2 and 9.4).
 
 The **Picard space** `Pic(C)` is the core of the full subcategory of `⊗`-invertible objects of `C`,
@@ -1475,35 +1496,35 @@ group of invertible objects up to isomorphism, `π₁ Pic(C)` the units of the r
 2-categories that are locally `BC` are classified by maps to `B²Pic(C)` (NS20 §10.1 (23) and §10.4,
 cited).
 
-The **Maslov map** `µ_C : U/O → BPic(C)` classifies a `Pic(C)`-torsor over the stable Lagrangian
+The **Maslov map** `μ_C : U/O → BPic(C)` classifies a `Pic(C)`-torsor over the stable Lagrangian
 Grassmannian of §5.4. The torsor is formed by the local isomorphisms between the constant local
 system with stalk `C` and the local system of microsheaves along the fibres (NS20 §10.1 (23)–(24),
 which writes `M`). Cited facts, not targets:
-- `µ_C` is a map of infinite loop spaces. It is the loop map of an `E∞` map
-  `Bµ_C : B(U/O) → B²Pic(C)`, which is constructed on `BU` as a map of commutative monoids and
+- `μ_C` is a map of infinite loop spaces. It is the loop map of an `E∞` map
+  `Bμ_C : B(U/O) → B²Pic(C)`, which is constructed on `BU` as a map of commutative monoids and
   descended to `B(U/O)` through the null-homotopy of its restriction to `BO` (NS20 Proposition 10.7,
   Corollary 10.9, Theorem 10.10 and Proposition 10.11, which writes `L`; CKNS Theorem 4.22).
-- For a symmetric monoidal functor `C → D`, `µ_D` is `µ_C` followed by `Pic(C) → Pic(D)` (CKNS
+- For a symmetric monoidal functor `C → D`, `μ_D` is `μ_C` followed by `Pic(C) → Pic(D)` (CKNS
   §4.5, before Theorem 4.26).
 
-A **`C`-Maslov datum** on `U` is a null-homotopy of the composite
-`U → BU → B(U/O) → B²Pic(C)` (NS20 Definition 10.16; CKNS Definition 4.23). The first map
+A **`C`-Maslov datum** on `V` is a null-homotopy of the composite
+`V → BU → B(U/O) → B²Pic(C)` (NS20 Definition 10.16; CKNS Definition 4.23). The first map
 classifies the contact distribution as a complex bundle (§5.4), the second is the projection of
-§5.4 and the third is `Bµ_C`. The microsheaf category `μsh_(U,η)` of a datum `η` is NS20
+§5.4 and the third is `Bμ_C`. The microsheaf category `μsh_(V,η)` of a datum `η` is NS20
 Definition 10.18 and CKNS Definition 4.24, which rest on NS20 Theorem 10.17 and CKNS Theorem 4.22
 (cited). Cited facts:
 - The construction is independent of the embedding and of the homotopy class of `σ` (NS20 §9.1,
   after Remark 9.3).
-- For contractible `U`, two `C`-Maslov data that induce the same `C`-grading give equivalent
+- For contractible `V`, two `C`-Maslov data that induce the same `C`-grading give equivalent
   microsheaf categories, and the equivalence is canonical up to non-canonical natural
   transformation (CKNS Corollary 4.25). A `C`-grading is a null-homotopy of the composite to
   `B²π₀Pic(C)` (CKNS Definition 4.23).
 
 Prove that a stable polarization determines a Maslov datum: compose its null-homotopy of
-`U → BU → B(U/O)` (§5.4) with `Bµ_C`.
+`V → BU → B(U/O)` (§5.4) with `Bμ_C`.
 
 **Checks.**
-- For `U = S*M` with the polarization by cosphere fibres, `μsh_(S*M, fibres)` agrees with §10.1's
+- For `V = S*M` with the polarization by cosphere fibres, `μsh_(S*M, fibres)` agrees with §10.1's
   `μsh` (NS20 Remark 9.5, cited).
 - Take `C` to be the derived category of `ℤ`. Then `Pic(C)` has `π₀ = ℤ`, generated by `ℤ[1]`,
   and `π₁ = ℤ/2 = {±1}`.
@@ -1513,13 +1534,13 @@ Prove that a stable polarization determines a Maslov datum: compose its null-hom
   - One delooping still splits as a space, since `H³(K(ℤ, 1); ℤ/2) = 0`. Two do not:
     `B²Pic(C)` has `π₂ = ℤ`, `π₃ = ℤ/2` and k-invariant `ι² mod 2 ≠ 0` in
     `H⁴(K(ℤ, 2); ℤ/2) = ℤ/2`. So `B²Pic(C)` is not `B²ℤ × B³(ℤ/2)`.
-  - By CKNS Theorem 4.26, `Bµ_ℤ` identifies `τ_(≤3) B(U/O)` with `B²Pic(C)`. So a `ℤ`-Maslov
+  - By CKNS Theorem 4.26, `Bμ_ℤ` identifies `τ_(≤3) B(U/O)` with `B²Pic(C)`. So a `ℤ`-Maslov
     datum is grading/orientation data in the sense of CKNS Definition 3.5: a grading together with
     a null-homotopy of the induced map to `B³(ℤ/2)`. A grading is a null-homotopy of the
     composite to `B²ℤ`. One exists if and only if `2c₁ = 0`, because `π₂ BU → π₂ B(U/O)` is
     multiplication by `2` (§5.4).
   - Given a grading, the null-homotopies to `B³(ℤ/2)` exist, because `Sq² : B(ℤ/2) → B³(ℤ/2)` is
-    null as a map of spaces. They form a torsor under `H²(U; ℤ/2)`, as the background maps of
+    null as a map of spaces. They form a torsor under `H²(V; ℤ/2)`, as the background maps of
     §5.2 do. A choice of null-homotopy of `Sq²` identifies the two (CKNS Proposition A.3 and the
     paragraph after it). This is where the two strands meet.
 - A polarization of the contact distribution gives a stable normal polarization (NS20 Lemma 9.1).
@@ -1662,10 +1683,12 @@ Stated by other roadmaps and cited above:
   microsupport needs them there, and agrees with Tau Ceti's groups on a single sheaf and with
   Hyperfunctions §0.1 on its complexes. Nothing here uses the Fourier–Sato transform.
 - CharacteristicClasses §3.2 owns Chern and Stiefel–Whitney classes, and AlgebraicTopology §8.8c
-  Eilenberg–MacLane models. TopologicalKTheory T1.6a owns the stable Grassmannians `BO` and `BU`.
+  Eilenberg–MacLane models. TopologicalKTheory T1.6a owns the stable Grassmannians `BO` and `BU`,
+  and CalibratedGeometry §5.2 the Lagrangian Grassmannian `U(n)/O(n)` of `ℂⁿ`.
   GeneralizedCohomology owns the stable category (§2.4), the Γ-space machine (§2.8), cores,
   straightening and symmetric monoidal ∞-categories (§2.11), `Sp(n)`, `BSp` and its stable form
-  (§§4.0, 4.5) and connective `ko`, `ku` with complexification (§5.4).
+  (§§4.0, 4.5) and connective `ko` and `ku` (§5.4); the complexification `c : ko → ku` is built in
+  §5.4 above.
 - EtaleDualityAndPerverseSheaves §2.1 owns hearts of t-structures. Its Layer 3 compares algebraic
   perverse categories and is not used.
 
@@ -1678,7 +1701,8 @@ end of Layer 2, states them (Exact supplier contracts, below), and §7.1 cites i
 
 The stable Lagrangian Grassmannian `U/O` and its delooping `B(U/O)` (§5.4) are stated here. So are
 the Picard space `Pic(C)` of a stable symmetric monoidal ∞-category, its deloopings and the Maslov
-map (§10.2). No roadmap states them, and Maslov data are built from them.
+map (§10.2). No roadmap states them, and Maslov data are built from them; the Lagrangian
+Grassmannian `U(n)/O(n)` of each finite rank, whose colimit is `U/O`, is CalibratedGeometry §5.2's.
 
 Not owners of anything here: SymplecticFieldTheory has no sectors or stops; FourManifolds has
 topological, `4`-dimensional Lefschetz fibrations; SpringerResolutionAndCharacteristicCycles has
@@ -1854,7 +1878,12 @@ a functor.
 
 ### From TauCetiRoadmap.CharacteristicClasses
 
-§3.2 (Stiefel–Whitney and Chern classes). Used in §§5.1–5.2.
+§3.2 (Stiefel–Whitney and Chern classes). Used in §§5.1–5.2, 5.4.
+
+### From TauCetiRoadmap.CalibratedGeometry
+
+§5.2 (the unoriented quotient `U(n)/O(n)` and its identification with the Lagrangian subspaces of
+`ℂⁿ` for the standard symplectic form). Used in §5.4.
 
 ### From TauCetiRoadmap.TopologicalKTheory
 

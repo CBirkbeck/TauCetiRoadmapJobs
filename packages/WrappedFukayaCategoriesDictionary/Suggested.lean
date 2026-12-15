@@ -48,7 +48,7 @@ Not statable at the pins:
   Tau Ceti's `TauCeti/Topology/Sheaves/SupportedCohomology/` has sections with supports and their
   `Ext` groups (`CategoryTheory.Sheaf.supportedSubmodule`, `CategoryTheory.Sheaf.supportedModuleH`)
   for a single sheaf of modules on a topological space, but not `RΓ_Z` on unbounded complexes of
-  sheaves; README §9.1 states the agreement in degree `0`.
+  sheaves; README §9.1 states the agreement for a single sheaf placed in degree `0`.
 * The Floer-theoretic layers (README Layers 3–8) are definitions over cited constructions; their
   carriers (Liouville sectors, stops, moduli of holomorphic discs with boundary on noncompact
   Lagrangians, wrapped Floer cohomology) are not at the pins, and the roadmap proves no research
