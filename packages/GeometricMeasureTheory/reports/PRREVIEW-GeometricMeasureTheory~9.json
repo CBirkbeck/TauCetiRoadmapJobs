@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricMeasureTheory~9",
+  "head": "d311ad49566d6dcc395dda9de1746d47c2320d79",
+  "pr": 6212,
+  "folder": "GeometricMeasureTheory",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 93fe9e5: the two attributions of §7.1 and §7.3 checked against Ambrosio-Ghezzi-Magnani 2015 §2.1 (oriented, connected); previous C01 and C02 repaired, C03 carried as C01 (untouched Suggested.lean); deferred D01 resolved by the change to RiemannianGeometry R4.9.6a, which now consumes §7.3 Charts; title and description read against this head, no sentence contradicted; citations of §7.1-§7.3 from RiemannianGeometry and GeometricCurrents resolved; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 14 sorry warnings only.",
+  "text": "bb22a683ba3b2b87",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d311ad49566d6dcc395dda9de1746d47c2320d79",
+   "head": "374299f42369adb0eab60ad3938a9f01b00d434c",
+   "findings": 1,
+   "lines": 38,
+   "folders": [
+    "GeometricMeasureTheory"
+   ],
+   "corrections": true,
+   "onto": "0fc9aa8395bc46dd2f671ea5a9de808ea7b875ea"
+  },
+  "rewrote": {
+   "from": "34aa0de308399d0b",
+   "to": "63c0f3183cec0490"
+  }
+ }
+}
