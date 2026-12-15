@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricCurrents~10",
+  "head": "d311ad49566d6dcc395dda9de1746d47c2320d79",
+  "pr": 6212,
+  "folder": "GeometricCurrents",
+  "date": "2026-12-15",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "incremental re-review of 65 changed lines since 93fe9e5, and of the pull request's title and description. Checked: the eleven comparison sentences of G4c-G4k, G6.5a and G6.7 and the five new References entries against the cached texts (21 locators in Marchese-Stuvard, White, De Lellis-Hirsch-Marchese-Stuvard, Marques-Neves, Simon), including the seeded targets Mass modulo p and C^r-regular; the Ambrosio-Kirchheim preprint number and date; the PositiveMass range sentences against PositiveMass at this head; the description against the head (one small correction: changes to existing text and the new sources left unstated). Previous small corrections C01-C04 repaired; C05-C08 and N01-N03 (untouched text) carried. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with only the sorry warning.",
+  "text": "34aa0de308399d0b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d311ad49566d6dcc395dda9de1746d47c2320d79",
+   "head": "0fc9aa8395bc46dd2f671ea5a9de808ea7b875ea",
+   "findings": 5,
+   "lines": 127,
+   "folders": [
+    "GeometricCurrents"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "bb22a683ba3b2b87",
+   "to": "34aa0de308399d0b"
+  }
+ }
+}
