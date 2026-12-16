@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeightsPartII~14",
+  "head": "bc395f81468d914132f94671f3449b487964be06",
+  "pr": 6706,
+  "folder": "ArakelovGeometryAndAbelianHeightsPartII",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 24 changed lines since 2eed295. Checked the new §0.3a (Moriwaki's inequality): its 8 moriwaki-2009 locators against the text (all correct), its supplier sections HeightsRationalPointsAndObstructions §§5.17a, 5.17d and AlgebraicModuliForArithmeticGeometryPartII §§1.7 (ii), 3.8 (i) on main, and computed instances (Spec Z; P1_Z with Fubini-Study metric twisted by e^c; a blow-up of P1_Z for the d = 2 clause). Also checked the reworded JacobianChallenge §E.1 contract (milne-av Theorem I.5.1, p. 21) and StableReductionPartII Layers 4-6 contract. One finding (P2): the route's lattice-point bound, arithmetic Riemann-Roch with analytic torsion asymptotics and birational invariance of vol^ have no owner. Small corrections: the description omits the new supplier and the reworded contracts; two inherited must-provide contracts in untouched text. One format note. Seeded sample: no target in the changed text. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with no output.",
+  "text": "211eab1a811127cb",
+  "supplier_gaps": "add"
+ }
+}
