@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldArithmeticPartII~15",
+  "head": "abaf36a7882c3d56fa76388495e9b85cd8350eda",
+  "pr": 6714,
+  "folder": "FunctionFieldArithmeticPartII",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since 4600424. Checked the added sentence of §10.14 identifying eta with FunctionFieldArithmetic §4.11's quadratic character (computed on the F_3 double cover s^2=t: split/inert values, ramified unit values, reciprocity products of five principal ideles, R empty), the §10.14 Needs line, the Layer 10 Dependencies and the supplier note, every supplier citation in them (12 resolved at this head or on main), the affected §§10.17, 10.20, 10.22, 10.24 and the Summary (one stale pointer in §10.17), YZ19 A.3.4 p. 525. The seeded sample lies outside the changed passages. Record check: no layer or heading removed or retitled; folder byte-identical to its version in #6292. Dependency check 0 problems; elaboration three sorry warnings only; #check signatures match the README. Automatic checks pass for this folder (the outside-folder count on the pull request's own folders was set aside); five inherited gaps, one stale pointer and two nonexistent Tau Ceti names raised as Untouched text corrections.",
+  "text": "a890c2a9dda797dc",
+  "supplier_gaps": "add"
+ }
+}
