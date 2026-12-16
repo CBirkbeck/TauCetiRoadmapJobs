@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~49",
+  "head": "3ec8b4d11b80619b3d8da9e5050bcb8b31782d1c",
+  "pr": 6696,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-16",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 180 changed lines since 2eed295. Checked the new sections 1.4e, 1.6a, 1.7a(i)-(ii), 1.7b and 2.42a, the Lean statement deuring_heilbronn_repulsion (elaborates; 64 sorry warnings), and the edits to 0.1, 0.6, 0.18, 1.10, 2.3a, the scope paragraph and the references, against the consuming roadmaps on main, the pinned Mathlib and Tau Ceti, and Bombieri, Bennett-Siksek and Kedlaya. The mathematics is sound and the 2.3a sign correction is right. R01: 1.4e and 1.7a (with its Lean statement) restate RieszSumsOverPrimesAndExceptionalZeros 1.4g(b) and 1.7b(i), which main keeps. R02: 1.6a and 2.42a restate RiemannHypothesisStatementsAndConsequences 9.4-9.5, and the pinned Tau Ceti already proves 1.6a. The citing edits that #3027 carries are left out of this part. Dependency check: 0 problems.",
+  "text": "0ccd85454734e028",
+  "supplier_gaps": "add"
+ }
+}
