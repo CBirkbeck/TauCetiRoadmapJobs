@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticExpansions~26",
+  "head": "bc395f81468d914132f94671f3449b487964be06",
+  "pr": 6706,
+  "folder": "AsymptoticExpansions",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 129 changed lines since 2eed295. Checked: the two added sections, 4.1a and 13.6a, with every statement and Check recomputed (adversarial table with values); the changed sentences of 4.4, the Layer 4 and Layer 13 dependencies, the completion list, the scope boundary sentence and the supplier contracts. The derivation of 4.1a from the four Tau Ceti lemmas it names, with the conjugation, compiles at the pins with no sorry, and a Lean form of 13.6a elaborates. DLMF 1.14.18, 1.14.19 and 1.14.23 and Flajolet-Sedgewick Theorem IV.10 (printed p. 258) were read at their locators; the seeded sample falls in the change at 13.6a only; Widder 1941 has no legal copy. Every library declaration cited by the change was opened at the pins, and every cross-roadmap citation in the changed passages was resolved. Ownership was checked against LaplaceTransformConditionalConvergenceAndAbscissae, ArithmeticDirichletSeriesPartII and AnalyticCombinatoricsSingularityAnalysis: no second owner. Dependency check: 37 roadmaps, 145 edges, 0 problems, no UPWARD or CYCLE line. Suggested.lean, unchanged against the merge base, elaborates with exit 0 and only its 48 sorry warnings. Record: no layer, item, id or heading removed. The TeX scan's hits in 5.9 and 6.4, inside indented fenced code blocks, were set aside as false positives. One format note (a Lean form for 13.6a, an offer); not blocking.",
+  "text": "482e29fb59368c85",
+  "supplier_gaps": "add"
+ }
+}
