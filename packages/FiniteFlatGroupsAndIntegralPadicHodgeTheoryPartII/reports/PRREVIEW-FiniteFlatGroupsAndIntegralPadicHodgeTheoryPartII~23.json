@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII~23",
+  "head": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+  "pr": 4629,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 58 changed lines since 1fc077c: two README lines (the Needs line of 2.0 and the VectorBundlesAndIsocrystals contract paragraph now cite its 1.1 and 6.7), which repair the previous C01; the other lines are the generated PROGRESS.md and STATUS.md from main. Checked: both cited sections opened at this head and state what is used; sampled target 2.0 with KZ25 3.4.4 (p. 27) and Kisin17 (1.2.12) (p. 14) read at their locators and its three Checks recomputed; dependency check 0 problems; Suggested.lean elaborates with no message; automatic checks all passed; description read against the head, no correction. Two small corrections and one format note carried on untouched text (5.1 route input, twelve inherited supplier gaps, extraction line locators); one question carried.",
+  "text": "8963894ddeb32b10",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+   "head": "cc2d13bdfb86e25da2825e727deba82668126d65",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII"
+   ],
+   "corrections": true,
+   "onto": "88ee60acaf35d7afb863380e86f900419b6d010e"
+  }
+ }
+}
