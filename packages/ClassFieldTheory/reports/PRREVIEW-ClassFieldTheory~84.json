@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassFieldTheory~84",
+  "head": "559db080a614aad44b0a03cf766637a4d06ef1d0",
+  "pr": 6292,
+  "folder": "ClassFieldTheory",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since 711d69a. Checked: the live title and description against the head (62 table ids each found once at the head and not on main; 62 = 38 + 24 in 17 = 12 and 8 roadmaps; 33 changed READMEs; the citations of ClassFieldTheory 11.3 and FunctionFieldArithmetic 4.11 opened in the four citing roadmaps); previous C01 and N05 repaired, N01-N04 carried as format notes; four computed rows for section 11.3; no line changed outside the folder since 711d69a mentions ClassFieldTheory; automatic checks all passed; depcheck 36 roadmaps, 138 edges, 0 problems; Suggested.lean elaborates with ten sorry warnings only, no set_option. No source locator fell in a changed passage.",
+  "text": "7e4b08a52f7a9d5f",
+  "supplier_gaps": "add"
+ }
+}
