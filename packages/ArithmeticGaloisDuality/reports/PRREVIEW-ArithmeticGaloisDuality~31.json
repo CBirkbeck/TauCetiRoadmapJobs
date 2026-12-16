@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisDuality~31",
+  "head": "8118a5d3f73f57763541d9b23cebd5ff64558c21",
+  "pr": 6704,
+  "folder": "ArithmeticGaloisDuality",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 91 changed lines since 2eed295. Checked: the added section D7.6a, (a)-(d) and both Checks recomputed (limits, Pontryagin/Matlis duality, structure, the end of the lattice sequence; p = 2 real place; 3^20 = 1 mod 61); locators read in Milne ADT (Theorem 4.10, Lemma 4.8, Corollary 4.15), Lim (Theorem 4.2.6 and the introduction's quotation of Nekovar 5.4.3(i)) and Kolster-Movahhedi (pp. 38, 41); citations of DerivedModuleAlgebra 1.M.1 and four internal R02.4/D7.6 targets resolved; seeded target 'Restricted products of local cohomology and Sha^r_S' verified, the other fourteen lie outside the change; layer record at the merge base kept (no layer or item removed); automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with 12 sorry warnings only; D7.6a identical at the head of the originating pull request; no change outside the pull request's own folders. Two format notes, both carried over: Milne 4.10(a) page, and namespaces of the tower names in untouched text.",
+  "text": "28bee204db2a170a",
+  "supplier_gaps": "add"
+ }
+}
