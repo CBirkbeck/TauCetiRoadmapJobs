@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperbolicDynamicsAndThermodynamicFormalism~17",
+  "head": "344a19633a222e2c01960fd7190a096f401d0e6b",
+  "pr": 6795,
+  "folder": "HyperbolicDynamicsAndThermodynamicFormalism",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 20 changed lines since bca30b5. Checked: the seven rewritten library descriptions and the changed route of 9.3(b) against the declarations at the pins (Mathlib 9a422c5, Tau Ceti f98bd9c), the step (ii) bound of 9.3 from the Jacobi monotonicity lemma (computed in curvature -4 and -1), every backticked name and file path of the two contract blocks, the seeded sample where the change reaches it (9.2, 11.6; four BowenRuelle1975 locators), the pull request text, the record (no layer or item removed). Automatic checks all passed; Suggested.lean elaborates with 16 sorry warnings; depcheck 36 roadmaps, 134 edges, 0 problems. Previous review's C01 (Needs line of 9.3(a)-(b)) and N01 (8.16, untouched text) stand unrepaired at the same head; neither blocks.",
+  "text": "b83564429ec3d957",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "344a19633a222e2c01960fd7190a096f401d0e6b",
+   "head": "b2327a2e58aa6792ea94608552b155ee2ce69421",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "HyperbolicDynamicsAndThermodynamicFormalism"
+   ],
+   "corrections": true
+  }
+ }
+}
