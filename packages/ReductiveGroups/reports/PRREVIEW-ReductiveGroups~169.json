@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~169",
+  "head": "83f1db743592416e5067e68ae0ee54fa635bf095",
+  "pr": 6682,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 71 changed lines since 1d377aa; checked at the pin the 21 Tau Ceti declarations the added lines name (hypotheses against each parenthetical) and the 5 Mathlib names of Layer 7d; the corrected Milne locator (§19.b, p. 400) and the other locators of §6.1, the only seeded-sample target in the change; Milne 16.33, 17.94(a), 19.9, 19.11 for the Layer 5 items; Dudas–Michel Example 9.1(b), Theorem 9.6, Lemmas 9.9–9.11 for the biset convention; overlaps with #4629 (same lines, no stated order) and #6303 (ArithmeticDynamics §§5.36a–5.36b state the same biset definition); automatic checks all passed, dependency check 0 problems, Suggested.lean (unchanged) elaborates with only sorry warnings. Four small corrections, two on untouched text.",
+  "text": "bd3ecbe2c4d31cce",
+  "supplier_gaps": "add"
+ }
+}
