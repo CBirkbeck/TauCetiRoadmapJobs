@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuasiRiemannHypothesis~8",
+  "head": "3ec8b4d11b80619b3d8da9e5050bcb8b31782d1c",
+  "pr": 6696,
+  "folder": "QuasiRiemannHypothesis",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 85 changed lines since 2eed295. The new section 5.4a was checked in full: statements (a) and (b), the equality of the two sets of characters, the route and all four Checks, each recomputed and true. Its four supplier citations (ClassFieldTheory C.6, Layer 12, 13.1; LFunctions Layer 5) resolve on main. The nine Tau Ceti declarations it names were opened at the pin. Milne V Example 3.2 and Proposition 3.3 (p. 157) were read at their locators. One P2 finding: GeneralizedRiemannHypothesisFromWindowBounds 5.6 on main still states and proves the same identification, so it would have two owners on main. The previous review's correction on the description is repaired; its format note on heilbronn1967 is not. The seeded sample lies outside the change and was not re-read. The automatic checks all passed. The dependency check reports 0 problems. Suggested.lean is unchanged and elaborates with only sorry warnings. heilbronn1967 could not be read.",
+  "text": "0ccd85454734e028",
+  "supplier_gaps": "add"
+ }
+}
