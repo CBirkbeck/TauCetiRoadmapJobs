@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorTriangularGeometryDictionary~3",
+  "head": "311e255aa6792c09e608b542ba0aa67bbb0460a9",
+  "pr": 6567,
+  "folder": "TensorTriangularGeometryDictionary",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 19fc396; checked the 3 lines added to the From Mathlib contract of DGAInfinity for its section 5.6 (the three Mathlib declarations exist at the pin), the title and description against this head (one small correction: the clause saying the diff outside the folder is empty; the #5319 conflict claim confirmed by a three-way merge at the true merge base), the previous format note (carried), the automatic checks (all pass), the dependency check (0 problems) and the elaboration of Suggested.lean (four sorry warnings only).",
+  "text": "904d1b19b07f9aae",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "311e255aa6792c09e608b542ba0aa67bbb0460a9",
+   "head": "311e255aa6792c09e608b542ba0aa67bbb0460a9",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "6f14989f397ddc8f",
+   "to": "904d1b19b07f9aae"
+  }
+ }
+}
