@@ -1,0 +1,302 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "HyperkahlerAndQuaternionKahlerGeometryDictionary"
+
+[[source]]
+id = "SZ24"
+authors = "Song Sun, Ruobing Zhang"
+title = "Collapsing geometry of hyperkähler 4-manifolds and applications"
+year = 2021
+arxiv = "2108.12991v2"
+locator_scheme = "section"
+locator = "§6.4"
+url = "https://arxiv.org/abs/2108.12991v2"
+fetched_from = "https://arxiv.org/pdf/2108.12991v2"
+fetched_at = "2026-12-16T06:56:49Z"
+sha256 = "c763eef853c57bf35dc15e1c08971fe5636507232aef75556c70145d2b5ccef6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2"
+cited_for = ["0.2", "1.2", "3.1", "4.1", "4.2", "4.4", "4.5", "4.6", "4.7", "4.8", "5.1", "5.2"]
+
+[[source]]
+id = "CVZ24"
+authors = "Gao Chen, Jeff Viaclovsky, Ruobing Zhang"
+title = "Torelli-type theorems for gravitational instantons with quadratic volume growth"
+year = 2021
+venue = "Duke Math. J. 173, no. 2 (2024), 227-275"
+doi = "10.1215/00127094-2023-0020"
+arxiv = "2112.07504v2"
+locator_scheme = "section"
+locator = "§2"
+url = "https://arxiv.org/abs/2112.07504v2"
+fetched_from = "https://arxiv.org/pdf/2112.07504v2"
+fetched_at = "2026-12-16T06:56:54Z"
+sha256 = "cd6aa2728cca0de57a89a52214e8031c4e76ac5cd1cec208c24bf73a3b6168d7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2"
+cited_for = ["0.2", "1.1", "1.2", "3.1", "4.1", "4.2", "4.5", "4.6"]
+
+[[source]]
+id = "KR24"
+authors = "Chris Kottke, Frédéric Rochon"
+title = "$L^2$-cohomology of quasi-fibered boundary metrics"
+year = 2021
+arxiv = "2103.16655v3"
+locator_scheme = "section"
+locator = "§4"
+url = "https://arxiv.org/abs/2103.16655v3"
+fetched_from = "https://arxiv.org/pdf/2103.16655v3"
+fetched_at = "2026-12-16T06:57:00Z"
+sha256 = "d9a722dade0a1fe193b36fb0320356135ae16516a9d8bf6d45f13f4b86c9264c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v3. The published version is in Inventiones Mathematicae (2024); numbering was checked in arXiv v3 only."
+cited_for = ["7.1", "7.3"]
+
+[[source]]
+id = "Hum26"
+authors = "Tristan Humbert"
+title = "Katok's entropy conjecture near real and complex hyperbolic metrics"
+year = 2024
+venue = "Duke Math. J. 175, no. 1 (2026), 135-184"
+doi = "10.1215/00127094-2025-0023"
+arxiv = "2409.11197v3"
+locator_scheme = "section"
+locator = "§2.3.2"
+url = "https://arxiv.org/abs/2409.11197v3"
+fetched_from = "https://arxiv.org/pdf/2409.11197v3"
+fetched_at = "2026-12-16T06:57:06Z"
+sha256 = "76b3618e8cfd18f8ea7e6c8c9e2ab990d8e6232e45b34da2f9e95b4078d5acfd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v3"
+cited_for = ["6.1", "6.2"]
+
+[[source]]
+id = "Fre99"
+authors = "Daniel S. Freed"
+title = "Special Kahler Manifolds"
+year = 1997
+venue = "Commun.Math.Phys.203:31-52,1999"
+doi = "10.1007/s002200050604"
+arxiv = "hep-th/9712042v2"
+locator_scheme = "section"
+locator = "§1"
+url = "https://arxiv.org/abs/hep-th/9712042v2"
+fetched_from = "https://arxiv.org/pdf/hep-th/9712042v2"
+fetched_at = "2026-12-16T06:59:31Z"
+sha256 = "6ed4c668f99f1028ee497c01747f9e4ac6dc8e1c866d4d4f3de9aa8b74b0387a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2"
+cited_for = ["5.1", "5.2"]
+
+[[source]]
+id = "NY03"
+authors = "Hiraku Nakajima, Kota Yoshioka"
+title = "Lectures on Instanton Counting"
+year = 2003
+arxiv = "math/0311058v1"
+locator_scheme = "section"
+locator = "§3.3"
+url = "https://arxiv.org/abs/math/0311058v1"
+fetched_from = "https://arxiv.org/pdf/math/0311058v1"
+fetched_at = "2026-12-16T06:59:38Z"
+sha256 = "16492009b5b748797936c389d7456b9b01e2a22108a22ce35845eb1bd2cf34fd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1"
+cited_for = ["7.1"]
+
+[[source]]
+id = "KS15"
+authors = "Chris Kottke, Michael Singer"
+title = "Partial compactification of monopoles and metric asymptotics"
+year = 2015
+arxiv = "1512.02979v1"
+locator_scheme = "section"
+locator = "§1"
+url = "https://arxiv.org/abs/1512.02979v1"
+fetched_from = "https://arxiv.org/pdf/1512.02979v1"
+fetched_at = "2026-12-16T06:59:45Z"
+sha256 = "9f5bf3f8775b91e33184429547115875404e0933d4af0ba1e01ac07c31f8ef65"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1"
+cited_for = ["7.2", "7.3"]
+
+[[source]]
+id = "CC21"
+authors = "Gao Chen, Xiuxiong Chen"
+title = "Gravitational instantons with faster than quadratic curvature decay (I)"
+year = 2015
+venue = "Acta Math., 227 (2021), 263--307"
+doi = "10.4310/ACTA.2021.v227.n2.a2"
+arxiv = "1505.01790v2"
+locator_scheme = "section"
+locator = "§2"
+url = "https://arxiv.org/abs/1505.01790v2"
+fetched_from = "https://arxiv.org/pdf/1505.01790v2"
+fetched_at = "2026-12-16T06:59:49Z"
+sha256 = "e4a4c0be867c2a720f047b2036fba419f858335d3bfc1481259f079adeb57096"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2"
+cited_for = ["4.2", "4.3", "4.4", "4.7"]
+
+[[source]]
+id = "Hei12"
+authors = "Hans-Joachim Hein"
+title = "Complete Calabi-Yau metrics from P^2 # 9 \\bar P^2"
+year = 2010
+venue = "J. Amer. Math. Soc. 25 (2012), under the title \"Gravitational instantons from rational elliptic surfaces\""
+doi = "10.1090/S0894-0347-2011-00723-6"
+arxiv = "1003.2646v3"
+locator_scheme = "theorem"
+locator = "Definition 1.4"
+url = "https://arxiv.org/abs/1003.2646v3"
+fetched_from = "https://arxiv.org/pdf/1003.2646v3"
+fetched_at = "2026-12-16T06:59:56Z"
+sha256 = "433f2f7d6396c43725c23dd1e1c42002df53a9313f547f8bd1058dfd488b9430"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v3, under its arXiv title; published in JAMS under a different title. Numbering was checked in arXiv v3 only."
+cited_for = ["4.2", "4.5", "4.7"]
+
+[[source]]
+id = "HSVZ22"
+authors = "Hans-Joachim Hein, Song Sun, Jeff Viaclovsky, Ruobing Zhang"
+title = "Nilpotent structures and collapsing Ricci-flat metrics on K3 surfaces"
+year = 2018
+arxiv = "1807.09367v1"
+locator_scheme = "section"
+locator = "§2.1"
+url = "https://arxiv.org/abs/1807.09367v1"
+fetched_from = "https://arxiv.org/pdf/1807.09367v1"
+fetched_at = "2026-12-16T07:00:03Z"
+sha256 = "c123076a760e8c8bdcaeab5a59c6abe9cdc733953ed7c0ea5e323ffc73c1f530"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1"
+cited_for = ["4.6", "4.8"]
+
+[[source]]
+id = "HKLR87"
+authors = "N. J. Hitchin, A. Karlhede, U. Lindström, M. Roček"
+title = "Hyperkähler metrics and supersymmetry"
+year = 1987
+venue = "Communications in Mathematical Physics 108 (1987), 535–589"
+doi = "10.1007/BF01214418"
+locator_scheme = "section"
+locator = "§3"
+licence_class = "none"
+status = "uncertified"
+accessed = "2026-12-16"
+version_note = "Cited by locator only. The DOI resolves to the publisher's paywall. The Project Euclid copy refused the sources service (bot protection), so no text was read. The same constructions are read in Hit92 (Theorems 1–3), which is the witness for every statement this entry is cited for."
+cited_for = ["2.2"]
+
+[[source]]
+id = "Sal82"
+authors = "Simon Salamon"
+title = "Quaternionic Kähler manifolds"
+year = 1982
+venue = "Inventiones Mathematicae 67 (1982), 143–171"
+doi = "10.1007/BF01393378"
+locator_scheme = "section"
+locator = "§1"
+licence_class = "none"
+status = "uncertified"
+accessed = "2026-12-16"
+version_note = "Cited by locator only. The DOI resolves to the publisher's paywall. EuDML (doc 142905) links a GDZ scan, but the service reached only the GDZ viewer page and read no text. The quaternion-Kähler structure as Hum26 needs it is read in Hum26 §2.3.2."
+cited_for = ["6.1"]
+
+[[source]]
+id = "Hit92"
+authors = "Nigel Hitchin"
+title = "Hyperkähler manifolds"
+year = 1992
+venue = "Séminaire Bourbaki, exposé 748, Astérisque 206 (1992), 137–166"
+locator_scheme = "theorem"
+locator = "Theorems 1–3"
+url = "https://www.numdam.org/item/SB_1991-1992__34__137_0.pdf"
+fetched_from = "https://www.numdam.org/item/SB_1991-1992__34__137_0.pdf"
+fetched_at = "2026-12-16T07:01:18Z"
+sha256 = "ce0e67e75e3d9ea4dbbe14322e9489c132aa54609874f9c9f837a20d9ed12ec3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+cited_for = ["0.1", "1.1", "1.3", "2.1", "2.2", "3.2", "7.2"]
+
+[[source]]
+id = "Bes87"
+authors = "Arthur L. Besse"
+title = "Einstein Manifolds"
+year = 1987
+doi = "10.1007/978-3-540-74311-8"
+locator_scheme = "chapter"
+locator = "Chapter 14"
+url = "https://doi.org/10.1007/978-3-540-74311-8"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["6.1", "6.2"]
+
+[[source]]
+id = "Nak99"
+authors = "Hiraku Nakajima"
+title = "Lectures on Hilbert schemes of points on surfaces"
+year = 1999
+venue = "University Lecture Series 18, American Mathematical Society"
+doi = "10.1090/ulect/018"
+locator_scheme = "chapter"
+locator = "Chapter 2"
+licence_class = "none"
+status = "uncertified"
+accessed = "2026-12-16"
+version_note = "Paywalled (www.ams.org refuses the service); cited by locator without the text. Chapter 2 (the ADHM description) is the locator NY03 §3.3 gives; KR24 §4 cites its Corollary 5.10. The definitions the roadmap states are read in Car11 §2, NY03 §3.3 and KR24 §4; the identification of the ADHM hyperkähler quotient with the Hilbert scheme is a theorem cited from here."
+cited_for = ["7.1"]
+
+[[source]]
+id = "AH88"
+authors = "Michael Atiyah, Nigel Hitchin"
+title = "The geometry and dynamics of magnetic monopoles"
+year = 1988
+venue = "M. B. Porter Lectures, Princeton University Press"
+doi = "10.1515/9781400859306"
+locator_scheme = "theorem"
+locator = "Proposition 3.8"
+licence_class = "none"
+status = "uncertified"
+accessed = "2026-12-16"
+version_note = "Paywalled book (the publisher's host is in no licence class); cited by locator without the text. Proposition 3.8 is the locator KS15 Theorem 1.1 gives. The definitions the roadmap states (Bogomolny equation, framed moduli set, L² metric) are read in KS15 §1 and §2.3–2.5 and Hit92 §7; smoothness, dimension 4k, completeness and the hyperkähler property are theorems cited from here and from Taubes."
+cited_for = ["7.3"]
+
+[[source]]
+id = "Car11"
+authors = "Gilles Carron"
+title = "On the QALE geometry of Nakajima's metric"
+year = 2008
+venue = "Journal of the Institute of Mathematics of Jussieu, 10 (2011) 119-147"
+arxiv = "0811.3870v1"
+locator_scheme = "section"
+locator = "§2"
+url = "https://arxiv.org/abs/0811.3870v1"
+fetched_from = "https://arxiv.org/pdf/0811.3870v1"
+fetched_at = "2026-12-16T07:17:42Z"
+sha256 = "60d1f0cede0db656ddb418d50c3f2c8fd768acf4fc97a80e1f1318ffc2e1caf8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1, titled \"On the QALE geometry of Nakajima's metric\"; published under the title \"On the quasi-asymptotically locally Euclidean geometry of Nakajima's metric\". Numbering was checked in arXiv v1 only."
+cited_for = ["7.1"]
