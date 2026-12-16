@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~167",
+  "head": "695983c1ccb3e326af09e1a3388006578bea49b9",
+  "pr": 6318,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since ca49325: the folder is unchanged (the diff since ca49325 touches only LanglandsParametersAndPacketsDictionary/README.md); the suppliers of §9D.10 (SchemeAndStackFoundations §§1.13-1.16, 2.3, ModularCurves §0.5) resolved again on main; title and description read against the head: one omission, C01 (#6701 as well as #3027 adds a §9D.10, both verified at their heads; the description names only #3027); N01-N03 carried; D01 stands. One adversarial row recomputed (H1(F,PGL2)=Z/2, torus, SL_p in characteristic p). Seeded sample not in any changed passage. Automatic checks passed; depcheck 0 problems; Suggested.lean elaborates with 13 sorry warnings only.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: EndoscopicTransferAndUnitaryTraceComparison §1.6 should cite ReductiveGroups §9D.10 for the definition of an inner twist, the bijection with `H¹(F, G_ad)`, the composition cocycle and the quasi-s",
+    "where": "EndoscopicTransferAndUnitaryTraceComparison §1.6 should cite ReductiveGroups §9D.10",
+    "raised": "PRREVIEW-ReductiveGroups~161"
+   }
+  ],
+  "text": "6581b003a940e339",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "695983c1ccb3e326af09e1a3388006578bea49b9",
+   "head": "695983c1ccb3e326af09e1a3388006578bea49b9",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "73aba255f9c12036",
+   "to": "6581b003a940e339"
+  }
+ }
+}
