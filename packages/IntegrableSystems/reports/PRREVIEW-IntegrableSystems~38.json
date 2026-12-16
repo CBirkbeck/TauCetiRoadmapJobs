@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegrableSystems~38",
+  "head": "83f1db743592416e5067e68ae0ee54fa635bf095",
+  "pr": 6682,
+  "folder": "SymplecticGeometry/IntegrableSystems",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 17 changed lines since 1d377aa. Checked Convention 4, the free-particle sentence of 4.1, the scope paragraph and the contract From Tau Ceti against the pinned Tau Ceti theorems they name (FreeParticle.lean, Integrable.lean), with computed instances including the junk cases m = 0 and t = 0; the Needs citation of 4.1 (CotangentLagrangian Layer 3 on main); the record against the merge base (nothing removed or retitled; Suggested.lean unchanged); the previous review's C01 is repaired, and its N01 and N02 are carried as untouched-text format notes. Seeded sample: only 4.1 falls in the changed text, and it carries no source locator; no locator is flagged unverified. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. The pull request's text for this folder is true of the head.",
+  "text": "bd3ecbe2c4d31cce",
+  "supplier_gaps": "add"
+ }
+}
