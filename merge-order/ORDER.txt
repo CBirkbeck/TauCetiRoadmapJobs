@@ -41,8 +41,8 @@ GenericDoublePointInterpolation
 SchemeKTheoryOperations
 SchemeKTheoryOperationsPartII
 PolylogarithmFunctions
-ComplexComparisonPartII
 ComplexHessianEquations
+ComplexComparisonPartII
 FormalConnectionsOpers
 AbelianSchemesAndArithmeticModuli
 EtaleCohomologyFoundations
