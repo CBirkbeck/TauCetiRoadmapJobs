@@ -252683,10 +252683,26 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36486#issuecomment-7784398810"
+  },
+  {
+   "kind": "error",
+   "source": "JOY15",
+   "locator": "Theorem 2.1 (a) with the paragraph after (c), pp. 8–9",
+   "says": "the sheaf splits as constants plus the kernel to the reduced structure sheaf for schemes over any field of characteristic not 2",
+   "should": "require characteristic 0, since the p-th power of a coordinate is a further section in characteristic p",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "REV-DESIGN-DonaldsonThomasTheoryDictionary~14",
+   "board_pr": 35735,
+   "head": "a49e80b",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7785531097"
   }
  ],
- "scanned_to": "2026-12-16T20:17:11Z",
- "updated": "2026-12-16T20:19:40Z",
+ "scanned_to": "2026-12-16T20:56:35Z",
+ "updated": "2026-12-16T21:00:26Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
