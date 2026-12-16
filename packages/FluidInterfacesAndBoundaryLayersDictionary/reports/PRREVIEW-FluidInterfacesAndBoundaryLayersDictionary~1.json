@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FluidInterfacesAndBoundaryLayersDictionary~1",
+  "head": "47e21b7a4a64b6663531954bd25fa0c144929b5c",
+  "pr": 6530,
+  "folder": "FluidInterfacesAndBoundaryLayersDictionary",
+  "date": "2026-12-15",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Seeded sample of 15 targets (1.1, 1.2, 2.3, 3.1, 3.2, 4.1, 4.2, 5.1, 5.2, 6.1, 6.2, 6.4, 7.2, 7.3, 7.4): 72 locators checked in 15 sources, all supported; 4 source misprints recorded (KYZ17 p. 4, IM26 p. 6, IM26b pp. 6-7, DEJ24 p. 24). Automatic checks all passed, none set aside; depcheck 33 roadmaps, 127 edges, 0 problems; outside-folder diff empty; Suggested.lean elaborates with only 5 sorry warnings; #check @ of all 14 declarations matches the README; one-tactic probe closes none of the 5 theorems. Adversarial table of 20 rows with computed values. Duplication: dirichletForm equals TauCeti.SolenoidalW1p.gradientForm volume (simp probe), R01; false no-slip Check in 2.2, R02. 33 supplier citations to 5 roadmaps on main resolved. Wording compared with all 15 sources (longest shared run 8 words); contents independent of DEJ24, which has the largest share.",
+  "text": "b6288623524861c7",
+  "supplier_gaps": "add"
+ }
+}
