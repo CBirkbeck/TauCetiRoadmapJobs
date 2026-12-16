@@ -467,7 +467,7 @@ Prove:
 - (iii) The image of F_BP over K(p, m)_* has p-series v_m x^(p^m): its m-th height ideal is zero
   and its (m + 1)-st is the unit ideal, so it has height exactly m.
 - (iv) The image of F_BP over BP_*/I(∞) = 𝔽_p is the additive law. In Hazewinkel's generators I(∞)
-  is (p, t₁, t₂, …) (`TauCeti.heightIdeal_hazewinkelIntegralFormalGroup`), so the image is
+  is (p, t₁, t₂, …) (`TauCeti.iSup_heightIdeal_hazewinkelIntegralFormalGroup`), so the image is
   Hazewinkel's law at 0, which is the additive law (`TauCeti.hazewinkelIntegralFormalGroup_zero`).
 
 *Needs:* 0.2; Tau Ceti `TauCeti.hazewinkelIntegralFormalGroup`,
@@ -479,9 +479,10 @@ Prove:
 `TauCeti.algebraicIndependent_arakiCoeff`, `FormalGroup.heightIdeal`,
 `FormalGroup.heightIdeal_zero`, `FormalGroup.heightIdeal_eq_span`,
 `FormalGroup.heightIdeal_succ_eq_sup_of_sub_mem`,
-`TauCeti.heightIdeal_hazewinkelIntegralFormalGroup`, `TauCeti.hazewinkelIntegralFormalGroup_zero`,
-`TauCeti.LazardRing.lift`; BordismFormalGroups §1.5 (the theory of p-typical laws) and §5.1
-(invariant prime ideals).
+`TauCeti.heightIdeal_hazewinkelIntegralFormalGroup`,
+`TauCeti.iSup_heightIdeal_hazewinkelIntegralFormalGroup`,
+`TauCeti.hazewinkelIntegralFormalGroup_zero`, `TauCeti.LazardRing.lift`; BordismFormalGroups §1.5
+(the theory of p-typical laws) and §5.1 (invariant prime ideals).
 
 **Checks.**
 
@@ -637,7 +638,8 @@ Prove:
   SchemeKTheoryOperations §6.9 constructs. This is a cited comparison of models: Rob15 Theorem 5.2
   and the paragraph after its proof (p. 98) identify H(S) with the ∞-category underlying the
   Morel–Voevodsky A¹-model category, built on all smooth S-schemes of finite type, whose Nisnevich
-  sheaves agree with those on Sm_S since every smooth S-scheme is covered by affine ones.
+  sheaves agree with those on Sm_S since every smooth S-scheme is covered by affine ones; Rob15
+  Corollary 5.9 (p. 101) does the same for the pointed objects with the smash product.
   SchemeKTheoryOperations §6.9 is the narrower owner.
 
 ### 3.3 Pointed motivic spaces and the smash product
@@ -824,7 +826,8 @@ For (Y, y) in H•(S) and i ≥ 0, π_i^(A¹)(Y, y) is the Nisnevich sheafificat
 in H•(S), which is U ↦ π_i(Y(U), y) (MV99 §3.2, p. 110). It is a sheaf of pointed sets for i = 0, of
 groups for i ≥ 1 and of abelian groups for i ≥ 2. For unpointed Y, π₀^(A¹)(Y) is the sheafification
 of U ↦ π₀(Y(U)) (AM11 Definition 2.1.2, p. 10). For a ≥ b ≥ 0, π_(a,b)^(A¹)(Y, y) is the
-sheafification of U ↦ [S^(a,b) ∧ U₊, Y]. Fas25 (Introduction) uses these sheaves for 𝔸^d ∖ 0.
+sheafification of U ↦ [S^(a,b) ∧ U₊, Y]. Fas25 (Introduction) uses these sheaves for 𝔸^d ∖ 0; its
+§2 writes π_(i,j)^(A¹) for the sheaf of U ↦ [S^i ∧ 𝔾_m^∧j ∧ U₊, Y], which is π_(i+j,j)^(A¹) here.
 
 Prove:
 
@@ -1015,7 +1018,8 @@ Mathlib `CategoryTheory.Functor.IsLocalization`.
 - For S = ∅ both sides of (i) are zero.
 - The Ω-spectrum (∗, ∗, …) corresponds to the zero object.
 - The model-categorical SH(S) of PPR09K Appendix A has an equivalent homotopy category (Rob15
-  Corollary 5.9, p. 101). This comparison is cited, not proved.
+  Theorem 4.29, p. 95, applied to SH(S) in the paragraph after Definition 5.10, p. 101). This
+  comparison is cited, not proved.
 
 ### Examples
 
@@ -1260,26 +1264,54 @@ GW^[1]_0(ℙ¹) be Schlichting's class of the symmetric form on the cone of x: O
 Prove (owned here):
 
 - (i) *Nisnevich descent.* GW^[n] sends elementary distinguished squares in Sm_S to pullback squares
-  (Sch17 Theorems 9.6 and 9.7, p. 81). The route is localization for Grothendieck–Witt spectra of dg
+  (Sch17 Theorems 9.6 and 9.7, p. 81). Sch17 states these for the Karoubi–Grothendieck–Witt
+  spectrum, which agrees with GW^[n] on regular Noetherian separated schemes with 1/2 (Sch17
+  Proposition 9.3 (2), p. 78). The route is localization for Grothendieck–Witt spectra of dg
   categories (GeometryOfNumbersAndQuadraticArithmetic §6.8a) and Thomason's excision for perfect
-  complexes with support (SchemeKTheoryOperations §4.2).
+  complexes with support (SchemeKTheoryOperations §3.4, applied to the squares of §4.2). Localization
+  applies in its Verdier form: for X in Sm_S and U ⊂ X open, K₀(X) = G₀(X) → G₀(U) = K₀(U) is onto,
+  since X is regular and every coherent sheaf on U extends to X, so the derived category of bounded
+  complexes of vector bundles on U is the Verdier quotient of that on X by the complexes acyclic on
+  U, not only up to direct factors (Bal01, proof of Theorem 1.6).
 - (ii) *Homotopy invariance.* GW^[n](X) → GW^[n](X × 𝔸¹) is an equivalence (Sch17 Theorem 9.8, p.
-  82). The route is Schlichting's: the statement for K-theory (SchemeKTheoryOperations §5.2) and for
-  the triangular Witt groups of regular schemes, combined by Karoubi's fundamental theorem
-  (GeometryOfNumbersAndQuadraticArithmetic §6.10.2).
+  82). The route is Schlichting's Karoubi induction (Sch17 Lemma 6.4, p. 58): the projection induces
+  an equivalence of K-theory (SchemeKTheoryOperations §5.2) and, by (v), isomorphisms on the negative
+  homotopy groups of every GW^[m]. The Bott sequences of (iv) and the five lemma then give
+  isomorphisms on π_i GW^[n] for every n, by induction on i.
 - (iii) *Projective line.* (x, y) ↦ p*x + β ∪ p*y is an equivalence GW^[n](X) ⊕ GW^[n−1](X) ≃
   GW^[n](X × ℙ¹) (Sch17 Theorem 9.10, p. 85). β restricts to zero on the chart containing ∞ through
   the contractibility of its complex (Sch17 Lemma 9.12, p. 85).
 - (iv) The Bott sequence GW^[n](X) → K(X) → GW^[n+1](X), with forgetful and hyperbolic maps, is a
   cofibre sequence, and GW^[n+4] ≃ GW^[n]. These specialise GeometryOfNumbersAndQuadraticArithmetic
   §§6.10.1–6.10.2.
+- (v) *Homotopy invariance of triangular Witt groups.* Let X be a regular, Noetherian, separated
+  scheme with 1/2 ∈ Γ(X, O_X), and for m ∈ ℤ let W^m(X) be Balmer's triangular Witt group of the
+  derived category of bounded complexes of vector bundles on X with the duality Hom(−, O_X) shifted m
+  times (Bal01 §1.3). These groups are 4-periodic in m, W^0(X) is the Witt group of symmetric
+  bilinear spaces on X and W^2(X) that of skew-symmetric ones (Bal01 Theorem 1.1 and §1.2). Then the
+  projection induces isomorphisms W^m(X) → W^m(X × 𝔸¹) for every m ∈ ℤ (Bal01 Theorem 3.4). For X
+  in Sm_S, W^m(X) is π_i GW^[m+i](X) for every i < 0 (GeometryOfNumbersAndQuadraticArithmetic
+  §6.10.1; Sch17 Proposition 6.3, p. 58), so π_i GW^[n](X) → π_i GW^[n](X × 𝔸¹) is an isomorphism
+  for all n ∈ ℤ and i < 0. The route is Balmer's. For X = Spec R the map is split injective, by the
+  zero section, and onto (Bal01 Theorem 3.1). For m even this is the homotopy invariance of the Witt
+  groups of symmetric and skew-symmetric forms over a ring in which 2 is invertible (Kar75 Corollary
+  3.10, p. 139). For m odd, K₀(R) → K₀(R[t]) is onto (SchemeKTheoryOperations §5.2), so every class
+  is represented on projective modules extended from R, and the degrees in t of its form and its
+  differential are lowered to zero, where it is extended from R (Bal01 Lemmas 3.2 and 3.3, for m ≡ 1
+  mod 4; m ≡ 3 is the same argument with the opposite symmetry). For general X, induct on the number
+  of affine opens covering X: for X = U ∪ V with U covered by fewer and V affine, U ∩ V is covered by
+  fewer because X is separated, and the five lemma applies to the Zariski Mayer–Vietoris sequences of
+  X = U ∪ V and 𝔸¹_X = 𝔸¹_U ∪ 𝔸¹_V (Bal01 Theorem 2.5). For X in Sm_S that sequence is the part in
+  negative degrees of the long exact sequence of the pullback square that (i) gives for the open
+  cover, an elementary distinguished square. In general it comes from the same localization and
+  excision, applied to Witt groups with supports (Bal01 Theorem 1.6 and Corollary 2.3).
 
 Consequently KO^[n] lies in H•(S), and β ∪ − is an equivalence KO^[n] → Ω_(ℙ¹,∞)KO^[n+1].
 
 *Needs:* 9.1; GeometryOfNumbersAndQuadraticArithmetic §6.4 (Grothendieck–Witt and Witt groups in
 degree zero), §6.8a (derived duality and Poincaré spectra) and §6.10 (periodicity);
-SchemeKTheoryOperations §1.6, §4.2 (the Nisnevich site and excision), §5.2 and §5.5;
-HermitianKTheoryOfPoincareCategories §0.2 and §0.5 for affine X.
+SchemeKTheoryOperations §1.6, §3.4 (excision and affine support models), §4.2 (the Nisnevich site
+and excision), §5.2 and §5.5; HermitianKTheoryOfPoincareCategories §0.2 and §0.5 for affine X.
 
 **Checks.**
 
@@ -1292,6 +1324,13 @@ HermitianKTheoryOfPoincareCategories §0.2 and §0.5 for affine X.
 - On affine X = Spec A, GW^[n](X) agrees with HermitianKTheoryOfPoincareCategories §0.5's shifted
   genuine Grothendieck–Witt spectrum in nonnegative degrees, through §0.2's flavours.
 - For X = ∅ every spectrum is zero.
+- (v) for X = Spec k, k a field of characteristic not 2, and m = 2: W^2(k[t]) = 0 = W^2(k). W^2 is
+  the Witt group of skew-symmetric forms, and a nondegenerate alternating form on a finitely
+  generated projective, hence free, module over the principal ideal domain k[t] has a symplectic
+  basis, so it is hyperbolic.
+- (v) fails with 𝔾_m in place of 𝔸¹. In W^0(k[t, t⁻¹]) the class ⟨t⟩ has second residue ⟨1⟩ at
+  t = 0, which is nonzero in W(k) because it has odd rank, while every class coming from W^0(k) =
+  W(k) has residue 0. So W(k) → W(k[t, t⁻¹]) is not onto.
 
 ### Examples
 
@@ -1303,8 +1342,8 @@ HermitianKTheoryOfPoincareCategories §0.2 and §0.5 for affine X.
 - 9.1 uses 3.1–3.3, 4.1, SchemeKTheoryOperations §§1.6, 2.1, 4.2, 4.4, 4.12, 5.2 and 5.5, and
   EnhancedDerivedSheaves §E0.5.
 - 9.2 uses 9.1, GeometryOfNumbersAndQuadraticArithmetic §§6.4, 6.8a and 6.10,
-  SchemeKTheoryOperations §§1.6, 4.2, 5.2 and 5.5, HermitianKTheoryOfPoincareCategories §§0.2 and
-  0.5, and QuadraticFormInvariants §4A.
+  SchemeKTheoryOperations §§1.6, 3.4, 4.2, 5.2 and 5.5, HermitianKTheoryOfPoincareCategories §§0.2
+  and 0.5, and QuadraticFormInvariants §4A.
 
 ## Layer 10: Algebraic cobordism, K-theory and hermitian K-theory spectra
 
@@ -1360,10 +1399,10 @@ Prove:
   of a point. This is the sign in (iii).
 - Over S = ∅, MGL = 0.
 - MGL is a commutative ring spectrum. It is the image of PPR08 Definition 2.1.1's commutative
-  symmetric ring spectrum under the comparison of Rob15 Corollary 5.9. It is an E_∞-ring spectrum as
-  the Thom spectrum of the motivic J-homomorphism (BH21 §16.2 and Theorem 16.13). It is very
-  effective (SO12 Theorem 5.7, p. 22). These are cited Checks; the multiplicative structure is not
-  built here.
+  symmetric ring spectrum under the comparison of Rob15 Theorem 4.29 (p. 95), applied to SH(S) in the
+  paragraph after Definition 5.10 (p. 101). It is an E_∞-ring spectrum as the Thom spectrum of the
+  motivic J-homomorphism (BH21 §16.2 and Theorem 16.13). It is very effective (SO12 Theorem 5.7, p.
+  22). These are cited Checks; the multiplicative structure is not built here.
 
 ### 10.2 The algebraic K-theory spectrum
 
@@ -1749,7 +1788,8 @@ Prove:
 - bigraded homotopy groups and sheaves, η, ν, σ and Λ-localisation;
 - homotopy ring spectra and orientations, in the sign convention of 8.2;
 - the K-theory and Grothendieck–Witt presheaves of big vector bundles, with Nisnevich descent,
-  homotopy invariance and the projective-line theorem for Grothendieck–Witt spectra of schemes;
+  homotopy invariance and the projective-line theorem for Grothendieck–Witt spectra of schemes, and
+  homotopy invariance of the triangular Witt groups of regular schemes;
 - MGL with its Thom class, KGL and KQ as Ω-spectra, and the maps F and H;
 - the motive functor SH(k) → DM(k, R) and MR;
 - the homotopy t-structure, effective covers, slices, very effective covers and kq.
@@ -1789,9 +1829,9 @@ Prove:
 - the multiplicative structures of MGL, KGL and KQ: commutative ring spectra, E_∞ refinements and
   normed structures. No roadmap states them. They are cited in 10.1–10.3 as commutative monoid
   structures in the homotopy category of SH(S) on the spectra built there (PPR08 Definition 2.1.1
-  with Rob15 Corollary 5.9, PPR09K Theorem 3.6, PW18 Theorem 1.5), and the statements that use
-  them (the Examples of Layer 8, the last Check of 8.2 and 12.4 (ii)) hold relative to those cited
-  structures;
+  with Rob15 Theorem 4.29 and the paragraph after Definition 5.10, PPR09K Theorem 3.6, PW18 Theorem
+  1.5), and the statements that use them (the Examples of Layer 8, the last Check of 8.2 and 12.4
+  (ii)) hold relative to those cited structures;
 - universality of Ω* and of MGL, the Hopkins–Morel theorem, Levine's comparison Ω* ≅ MGL^(2∗,∗),
   representability of K-theory by ℤ × Gr, and Morel's description of the homotopy t-structure over a
   field;
@@ -1854,11 +1894,13 @@ These are cited where the text uses them.
   `TauCeti.isPTypical_hazewinkelIntegralFormalGroup`
   (`TauCeti/RingTheory/FormalGroup/Typical.lean`), `TauCeti.hazewinkelLift`
   (`TauCeti/RingTheory/FormalGroup/Typical/Universal.lean`),
-  `TauCeti.heightIdeal_hazewinkelIntegralFormalGroup`
+  `TauCeti.heightIdeal_hazewinkelIntegralFormalGroup` and
+  `TauCeti.iSup_heightIdeal_hazewinkelIntegralFormalGroup`
   (`TauCeti/RingTheory/FormalGroup/Hazewinkel/HeightIdeal.lean`) and
   `TauCeti.hazewinkelIntegralFormalGroup_zero`
   (`TauCeti/RingTheory/FormalGroup/Hazewinkel/NSMul.lean`): Hazewinkel's law, the universal
-  p-typical law F_BP, its height ideals in Hazewinkel's generators and its value at 0 (2.1–2.2).
+  p-typical law F_BP, its finite height ideals and their union in Hazewinkel's generators, and its
+  value at 0 (2.1–2.2).
 - `FormalGroup.arakiCoeff`, `FormalGroup.arakiCoeff_zero`, `FormalGroup.arakiCoeff_eq_coeff_sub_sum`,
   `FormalGroup.map_arakiCoeff` and `FormalGroup.coeff_nsmulSeries_eq_sum_arakiCoeff`
   (`TauCeti/RingTheory/FormalGroup/Araki.lean`), and `TauCeti.adjoin_range_arakiCoeff_eq_top` and
@@ -2003,6 +2045,8 @@ desuspension, C⟨G⟩ is the localizing subcategory generated by G.
 - §1.6 (global vector-bundle representatives): the resolution property and complexes of vector
   bundles (9.1–9.2).
 - §2.1 (connective, nonconnective and coherent theories): K(X) (9.1).
+- §3.4 (excision and affine support models): equivalences of perfect complexes with support along
+  maps that are isomorphisms near the support (9.2).
 - §4.2 (the Nisnevich site and excision): excision for perfect complexes with support, and
   Nisnevich excision of nonconnective K-theory (9.1–9.2).
 - §4.4 (support towers and descent): the Nisnevich descent equivalence of nonconnective K-theory on
@@ -2021,7 +2065,8 @@ desuspension, C⟨G⟩ is the localizing subcategory generated by G.
 - §6.4 (Grothendieck–Witt and Witt groups in degree zero): GW in degree zero (9.2).
 - §6.8a (derived duality and Poincaré spectra): Grothendieck–Witt spectra of dg categories with
   duality and localization (9.2).
-- §6.10 (periodicity and finite-field comparisons): the Bott sequence and 4-periodicity (9.2, 10.3).
+- §6.10 (periodicity and finite-field comparisons): the Bott sequence and 4-periodicity (9.2, 10.3),
+  and the negative homotopy groups of GW as triangular Witt groups (9.2).
 
 ### From TauCetiRoadmap.HermitianKTheoryOfPoincareCategories
 
@@ -2098,8 +2143,8 @@ page of the file is given.
 - [Hov01] M. Hovey, *Spectra and symmetric spectra in general model categories*, J. Pure Appl.
   Algebra 165 (2001), arXiv:math/0004051: Definition 1.1; §3, Definition 3.1.
 - [Rob15] M. Robalo, *Noncommutative motives I*, arXiv:1206.3645v3: Remark 4.17 (p. 88); Theorem
-  5.2 and Remark 5.3 (p. 98); Corollary 5.4 and Remark 5.5 (p. 99); Corollary 5.9 (p. 101);
-  Definition 5.10 (p. 101); Corollary 5.11 (p. 102).
+  4.29 (p. 95); Theorem 5.2 and Remark 5.3 (p. 98); Corollary 5.4 and Remark 5.5 (p. 99); Corollary
+  5.9 (p. 101); Definition 5.10 and the paragraph after it (p. 101); Corollary 5.11 (p. 102).
 - [HA] J. Lurie, *Higher algebra*, author's version of 18 September 2017: Lemma 1.1.2.9 (p. 24);
   Lemma 1.1.2.10 (p. 25); Definition 1.1.2.11 (p. 26); Theorem 1.1.2.14 and Remark 1.1.2.15 (pp.
   27–30); Proposition 1.1.4.1 (p. 33); Proposition 1.3.5.21 (p. 129); Proposition 1.4.4.11 (p.
@@ -2127,8 +2172,15 @@ page of the file is given.
   arXiv:0912.2110v4: Proposition 5.1.12 (p. 171); Definition 5.2.16 (p. 190); §11.1 (from p. 304);
   §11.2.c, with 11.2.16 (pp. 317–318) and Definition 11.2.17 (p. 318).
 - [Sch17] M. Schlichting, *Hermitian K-theory, derived equivalences and Karoubi's fundamental
-  theorem*, J. Pure Appl. Algebra (2017), arXiv:1209.0848v3: Definition 9.1 (pp. 77–78); Theorems
-  9.6–9.7 (p. 81); Theorem 9.8 (p. 82); Theorem 9.10 and Lemma 9.12 (p. 85).
+  theorem*, J. Pure Appl. Algebra (2017), arXiv:1209.0848v3: Proposition 6.3 and Lemma 6.4 (p. 58);
+  Definition 9.1 (pp. 77–78); Proposition 9.3 (p. 78); Theorems 9.6–9.7 (p. 81); Theorem 9.8 (p.
+  82); Theorem 9.10 and Lemma 9.12 (p. 85).
+- [Bal01] P. Balmer, *Witt cohomology, Mayer–Vietoris, homotopy invariance and the Gersten
+  conjecture*, K-Theory 23 (2001), 15–30, author's preprint of 29 October 2000, cited by number:
+  §1.3; Theorem 1.1 and §1.2; Theorem 1.6 and its proof; Corollary 2.3; Theorem 2.5; Theorem 3.1,
+  Lemmas 3.2–3.3; Theorem 3.4.
+- [Kar75] M. Karoubi, *Localisation de formes quadratiques. II*, Ann. Sci. École Norm. Sup. (4) 8
+  (1975), 99–155: Corollary 3.10 (p. 139).
 - [PW18] I. Panin, C. Walter, *On the motivic commutative ring spectrum BO*, St. Petersburg Math. J.
   30 (2019), arXiv:1011.0650: Theorem 1.5 (p. 4); §5 (pp. 14–15); §7, (7.1) (p. 20), Definition 7.1
   and Theorems 7.2 and 7.5 (p. 21).
