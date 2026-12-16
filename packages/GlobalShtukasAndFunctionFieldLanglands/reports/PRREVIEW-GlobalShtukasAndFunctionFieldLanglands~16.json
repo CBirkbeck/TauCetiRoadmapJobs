@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalShtukasAndFunctionFieldLanglands~16",
+  "head": "4ea318e4d766a2e0e22947a78bd78f00caab5406",
+  "pr": 6711,
+  "folder": "GlobalShtukasAndFunctionFieldLanglands",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 184 changed lines since 4600424. Checked the new sections 1.23, 1.24, 1.25, 2.4a and 3.2a at every locator (LO-II Def. 3.1, Rem. 3.21; Sun Rem. 2.2.1, 2.1, 2.3; YZ-I 5.2.1, 5.4, 7.1.3, 7.5; YZ 3.3.3, 3.5, 4.1, Def. 4.4, Rem. 4.5, Thm 1.1, 7.3.1; FYZ 1.3, 6.1-6.3, Lemmas 6.7, 6.9, 12.3) and recomputed every new Check; erratum E9 verified correct; edits to 1.4, 2.5 and 5.7, the scope and the contracts checked; 19 supplier citations resolved on main; 15 Mathlib and Tau Ceti names opened at the pin; seeded sample checked where it falls in the change (1.4 locators correct); the README is byte-identical to its version at 6292; elaboration of Suggested.lean exits 0 with no output; depcheck reports 0 problems; the worker's automatic checks all passed; nothing changed outside the folder; one small correction (1.25 Check 3 omits that the Laszlo-Olsson endomorphisms are bounded families).",
+  "text": "fdda3e2622a9ce5f",
+  "supplier_gaps": "add"
+ }
+}
