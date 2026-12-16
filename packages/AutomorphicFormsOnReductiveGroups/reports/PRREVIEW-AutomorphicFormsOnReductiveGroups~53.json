@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicFormsOnReductiveGroups~53",
+  "head": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+  "pr": 4629,
+  "folder": "AutomorphicFormsOnReductiveGroups",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 89 changed lines since b02b7ee. Checked: the previous C01 (two inherited supplier gaps) is repaired by citations of CompactGroupsPartII §2.1 and LieHighestWeight §9.2, both read on main and found to state what is used; the new central-character derivation in the supplier contract recomputed (sl2, gl1) against TauCeti.vermaCentralCharacter_eq_iff at the pin; no seeded-sample target lies in a changed passage; automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with the single sorry warning; the live description's paragraph on this roadmap agrees with the diff. One small correction: CompactGroupsPartII's consumer paragraph still calls the contract a supplier gap.",
+  "text": "8963894ddeb32b10",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+   "head": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in `TauCetiRoadmap/RepresentationTheory/CompactGroupsPartII/README.md`, Downstream consumers, the entry for this roadmap (lines 1351–1357) has a second sentence, \"It records that contract as the ",
+    "where": "CompactGroupsPartII Downstream consumers, the entry for AutomorphicFormsOnReductiveGroups",
+    "raised": "PRREVIEW-AutomorphicFormsOnReductiveGroups~53"
+   }
+  ]
+ }
+}
