@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~24",
+  "head": "86a2d651005fb31dc875eff5efe17af8391cdabf",
+  "pr": 4856,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 37 changed lines since 4276caa: the change is the generated STATUS.md and PROGRESS.md from the merge of main, identical to main's; README.md and Suggested.lean unchanged. Checked: previous remarks (C01, N01 carried; D01 stands), the folder's diff against main (unchanged, §§7.35-7.36), the description against the head (one unstated conflict with #6292 in the supplier contracts, C02), no change outside the pull request's own folders, the automatic checks (all passed), the dependency check (0 problems), elaboration of Suggested.lean (one sorry warning only). No seeded target lies in a changed passage.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: ShimuraVarietiesPartII's README, line 1474 (unchanged at the pull request's tip `9a2c997`), should restate §7.36(c) as it stands: the bijections are over the completions `O_{F_w}` and `O_Ĕ`, with",
+    "where": "ShimuraVarietiesPartII's supplier-contract paragraph on ShimuraCompactifications §7.36",
+    "raised": "PRREVIEW-ShimuraCompactifications~14"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: the description names no conflict with #6292.",
+    "where": "the pull request description, whose prose is already over its length limit",
+    "raised": "PRREVIEW-ShimuraCompactifications~24"
+   }
+  ],
+  "text": "2235ee1148d76a47",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "86a2d651005fb31dc875eff5efe17af8391cdabf",
+   "head": "86a2d651005fb31dc875eff5efe17af8391cdabf",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
