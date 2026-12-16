@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FusionExtensionsAndBrauerPicard~8",
+  "head": "d11144c7589b30908f32161e98f87c99c0b42521",
+  "pr": 6631,
+  "folder": "FusionExtensionsAndBrauerPicard",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 9 changed lines since 5ef5b07. Checked the two changed passages (0.1 needs, 0.3 consuming TensorMoritaAndCentres §1.3): 5 supplier citations resolved at this head or on main, 5 DN locators read (§2.9, Thm 4.3, Lemma 4.4, Rem 4.5, Cor 4.6), braiding conventions of §1.3 against DN (22), witnesses on Vec_{C3}; layers unchanged against the merge base; depcheck 0 problems; automatic checks all passed; Suggested.lean elaborates with no message. Two small corrections: supplier contracts omit §1.3; 1.1 needs all of the supplier's Layer 3, now including §3.4.",
+  "text": "9cd42f1f73c2219b",
+  "supplier_gaps": "add"
+ }
+}
