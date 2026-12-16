@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteGroupInvariants~20",
+  "head": "6e8ac8eabeac72d39fe02b589472b8415f62e669",
+  "pr": 6701,
+  "folder": "FiniteGroupInvariants",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 31 changed lines since 2eed295. Checked the new section 10.2a: its theorem on degenerate and boundary instances; its restatement of Schur's bound against serre-bounds section 2.2, Theorem 2' (printed p. 9); its route; the six Mathlib names it cites, opened at the pin; both Checks, recomputed (Minkowski exponents for n up to 30 and odd primes below 40; companion matrices for primes 3 to 13). Also checked the new consumer clause against HermitianFormsAndLattices on main and at the head of another open pull request, the contracts and references additions, and the Suggested.lean proof fix (elaborates with 53 sorry warnings and nothing else, so the previous deprecation note is repaired). Seeded sample: only 10.2 is affected, and its locators and values were verified. Dependency check: 0 problems. Automatic checks: all passed. Overlap and ownership searched on main and on all open heads. Three small corrections (consumer clause ahead of the consumer; two cyclotomic inputs missing from the route's Needs; stale Gassmann names in untouched text) and one format note (extraction line numbers in untouched text), none blocking.",
+  "text": "c66e96386ea3f019",
+  "supplier_gaps": "add"
+ }
+}
