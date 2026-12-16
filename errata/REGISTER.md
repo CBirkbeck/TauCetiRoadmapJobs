@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15661 mistakes recorded on the board: 8799 misprints, 4127 errors, 2213 gaps, 522 unparsed bullets.
+15662 mistakes recorded on the board: 8799 misprints, 4128 errors, 2213 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11989,6 +11989,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## JOY15
 
+- **Error** at Theorem 2.1 (a) with the paragraph after (c), pp. 8–9: the source says the sheaf splits as constants plus the kernel to the reduced structure sheaf for schemes over any field of characteristic not 2; it should be require characteristic 0, since the p-th power of a coordinate is a further section in characteristic p; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at a49e80b, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1 (a), pp. 7–9, with the conventions of p. 6: the source says the sheaf splits as constants plus the reduced-zero part over every field of characteristic ≠ 2; it should be require characteristic 0 or the analytic case (a p-th power is a counterexample); affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 40c3f6c, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1 (a), pp. 8–9: the source says the sheaf splits as constants plus the reduced-vanishing part for schemes over any field of characteristic not 2; it should be restricted to characteristic 0, as x^p on the affine line in characteristic p shows; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 4841a3b, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1 (a), with the conventions of p. 6, and Corollary 2.52 (b), p. 32: the source says the sheaf splits as constants plus its reduced part over any algebraically closed field of characteristic not 2; it should be assume characteristic 0, since a `p`-th power on the affine line is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 6b4021d, 2026-12-16, claude fable).
