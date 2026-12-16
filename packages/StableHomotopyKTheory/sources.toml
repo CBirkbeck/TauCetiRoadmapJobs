@@ -16,3 +16,19 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-11-24"
 cited_for = ["4.24a"]
+
+[[source]]
+id = "CartanSHC7Exp11"
+authors = "Henri Cartan"
+title = "Détermination des algèbres H_*(π, n; Z), Séminaire Henri Cartan 7, no. 1 (1954–1955), exposé 11"
+year = "1955"
+locator_scheme = "theorem"
+locator = "Théorème 2"
+url = "http://www.numdam.org/item/SHC_1954-1955__7_1_A11_0/"
+fetched_from = "https://www.numdam.org/item/SHC_1954-1955__7_1_A11_0.pdf"
+fetched_at = "2026-12-16T16:43:21Z"
+sha256 = "f7a7572fa18328dc84a830966117a313476106c207d36565eab53de2b70676ff"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+cited_for = ["4.24a"]
