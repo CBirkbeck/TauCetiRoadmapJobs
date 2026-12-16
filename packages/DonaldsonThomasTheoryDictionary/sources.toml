@@ -56,7 +56,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v4; numbering and page references as in this version"
-cited_for = ["2.4", "3.1", "3.2", "3.3"]
+cited_for = ["2.4", "3.1", "3.2", "3.3", "7.1"]
 
 [[source]]
 id = "BUS19"
@@ -166,7 +166,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v3; numbering and page references as in this version"
-cited_for = ["8.1", "8.2"]
+cited_for = ["8.2"]
 
 [[source]]
 id = "PTK3"
@@ -186,7 +186,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v1; numbering and page references as in this version"
-cited_for = ["5.4", "8.2"]
+cited_for = ["8.2"]
 
 [[source]]
 id = "JOY07A"
@@ -276,7 +276,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v5; numbering and page references as in this version"
-cited_for = ["4.1", "4.4"]
+cited_for = ["4.1", "4.4", "5.4"]
 
 [[source]]
 id = "JOY21"
@@ -390,7 +390,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "published version (Numdam); printed page = PDF page + 2347; numbering and page references as in this version"
-cited_for = ["4.2", "Exact supplier contracts"]
+cited_for = ["4.2", "5.4", "Exact supplier contracts"]
 
 [[source]]
 id = "PT09"

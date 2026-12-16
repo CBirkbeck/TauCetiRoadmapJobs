@@ -39,8 +39,8 @@ morphisms.
 - Layer 1: the Behrend function.
 - Layer 2: S_X, d-critical loci and stacks, canonical bundles, orientations, Bussi's structure.
 - Layer 3: twisted perverse sheaves, vanishing cycles, the DT perverse sheaf.
-- Layer 4: derived moduli of objects, quiver and flag stacks, King stability, perfect complexes,
-  homology.
+- Layer 4: derived moduli of objects, quiver and flag stacks, slope stability of quiver
+  representations, perfect complexes, homology with coefficients.
 - Layer 5: Gieseker and tilt stability, Mukai vectors, semistable moduli.
 - Layer 6: stack functions, motivic Hall algebras, ε and Joyce–Song invariants.
 - Layer 7: cohomological and categorical Hall products.
@@ -319,6 +319,10 @@ BBBJ15 Definition 3.12, p. 25, and Theorem 3.15, pp. 26–27).
   φ^⋆ : φ⁻¹(S_U) → S_T of 2.1, an isomorphism when φ is étale. A global section is a compatible
   family of sections of the S_T (JOY15 Proposition 2.49, pp. 29–30, and Corollary 2.52, p. 32).
   S⁰_X is defined in the same way.
+- **The reduced substack.** X_red ⊆ X is the closed substack whose pullback along each smooth t : T
+  → X from a scheme is T_red ⊆ T. These closed subschemes are compatible, since for φ : T′ → T
+  smooth, T′ ×_T T_red is smooth over the reduced T_red, hence reduced, with the same points as T′,
+  so it is T′_red.
 - **d-critical stacks.** (X, s) is a d-critical stack when s ∈ H⁰(S⁰_X) and, for every smooth
   t : T → X from a scheme, (T, t^⋆s) is a d-critical locus.
 - **Quotients.** For an algebraic group G acting on a scheme T, d-critical structures on [T/G]
@@ -371,9 +375,9 @@ Definition 2.26 with (2.27), p. 20; Theorem 2.28, p. 21; Definition 2.31, pp. 22
   stabiliser (JOY15 Theorem 2.56, (2.43)–(2.44), cited). Orientations are square roots of K_(X,s)
   (JOY15 Definition 2.57).
 
-*Needs:* 2.2, 2.3; SchemeAndStackFoundations §1.22 (quasi-coherent modules and line bundles on the
-stack X_red), §2.11 (μ₂-torsors); AlgebraicVectorBundles §§3.1–3.2 (determinant lines);
-ComplexManifolds §7.5 (holomorphic canonical bundles).
+*Needs:* 2.2, 2.3 (the reduced substack X_red); SchemeAndStackFoundations §1.22 (quasi-coherent
+modules and line bundles on stacks), §2.11 (μ₂-torsors); AlgebraicVectorBundles §§3.1–3.2
+(determinant lines); ComplexManifolds §7.5 (holomorphic canonical bundles).
 
 **Checks.**
 
@@ -623,10 +627,11 @@ DerivedModuleAlgebra Layer 4 (perfect complexes).
 
 ### 4.2 Stacks of representations and of filtered representations
 
-Let Q be a finite quiver with vertex set Q₀, I a two-sided ideal of the path algebra kQ, and
-d, e ∈ ℕ^(Q₀) (KS11 §§2.1–2.2, pp. 8–10; PT24C3 (2.1), p. 9; PAD23 §2.1, p. 13, and §2.2,
-pp. 13–14; King stability: DM20 §3.1 with Definition 3.1 and Remark 3.3, pp. 26–27, and p. 33;
-ALP13 Theorem 6.6, p. 2375, and Theorem 11.5, p. 2388).
+Let Q be a finite quiver with vertex set Q₀, I a two-sided ideal of the path algebra kQ, and d, e ∈
+ℕ^(Q₀) (KS11 §§2.1–2.2, pp. 8–10; PT24C3 (2.1), p. 9; PAD23 §2.1, p. 13, and §2.2, pp. 13–14;
+stability conditions: DM20 §3.1 with Definition 3.1 and Remarks 3.2–3.3, pp. 26–27, and p. 33; ALP13
+Theorem 6.6, p. 2375, Theorem 11.5, p. 2388, Remarks 12.2–12.3, p. 2392, and Theorem 13.6 with
+Remark 13.7, p. 2400).
 
 - **Representation stacks.** Rep_d(Q, I) ⊆ ⊕_(a : i → j) Hom(k^(d_i), k^(d_j)) is the closed
   subscheme of representations killed by I. G_d = Π_i GL_(d_i) acts by conjugation, and
@@ -640,19 +645,28 @@ ALP13 Theorem 6.6, p. 2375, and Theorem 11.5, p. 2388).
 - **Potentials.** For a potential W in kQ/[kQ, kQ], Tr(W) is a G_d-invariant function on Rep_d(Q).
   Its critical locus is Rep_d of the Jacobi algebra kQ/(∂_a W), since d Tr(W) = Σ_a Tr(∂_a W·da)
   with the cyclic derivatives ∂_a W (Tau Ceti `TauCeti.PathAlgebra.cyclicDerivative`).
-- **King stability.** A King stability condition is ζ ∈ ℍ^(Q₀), with ℍ = {z ∈ ℂ : Im z > 0}. A
-  representation ρ ≠ 0 of dimension vector d has central charge Z(ρ) = Σ_i ζ_i d_i and slope
-  Ξ_ζ(ρ) = −Re Z(ρ)/Im Z(ρ). It is ζ-semistable when Ξ_ζ(ρ′) ≤ Ξ_ζ(ρ) for every nonzero proper
-  subrepresentation ρ′, and ζ-stable when all these inequalities are strict. For μ ∈ ℝ, ζ is
-  μ-generic when χ_Q(d, e) = χ_Q(e, d) for all d, e of slope μ. ζ is degenerate when all ζ_i are
-  equal.
+- **Stability conditions.** A stability condition is ζ ∈ ℍ^(Q₀), with ℍ = {z ∈ ℂ : Im z > 0}. DM20
+  calls it a Bridgeland stability condition, and a King stability condition when Im ζ_i = 1 and Re
+  ζ_i ∈ ℚ for every i (DM20 §3.1, p. 27). A representation ρ ≠ 0 of dimension vector d has central
+  charge Z(ρ) = Σ_i ζ_i d_i and slope Ξ_ζ(ρ) = −Re Z(ρ)/Im Z(ρ). It is ζ-semistable when Ξ_ζ(ρ′) ≤
+  Ξ_ζ(ρ) for every nonzero proper subrepresentation ρ′, and ζ-stable when all these inequalities are
+  strict. For μ ∈ ℝ, ζ is μ-generic when χ_Q(d, e) = χ_Q(e, d) for all d, e of slope μ. ζ is
+  degenerate when all ζ_i are equal. For fixed d, ζ-semistability and ζ-stability of d-dimensional
+  representations depend only on the signs of θ(e) = Re Z(d)·Im Z(e) − Im Z(d)·Re Z(e) at the
+  finitely many e ≤ d, since Ξ_ζ(e) ≤ Ξ_ζ(d) exactly when θ(e) ≤ 0. So they agree with those of the
+  King stability condition ζ′_i = −θ′_i + i for any rational θ′ with θ′(d) = 0 and the same signs,
+  which exists because these sign conditions cut out a nonempty open subset of a rational linear
+  subspace (compare DM20 Remark 3.2).
 - **Semistable moduli.** Rep^(ζ-ss)_d ⊆ Rep_d(Q, I) is the open G_d-invariant subscheme of
-  ζ-semistable representations, and 𝔐^(ζ-ss)_d = [Rep^(ζ-ss)_d/G_d] is open in 𝔐_d. Its good moduli
-  space JH : 𝔐^(ζ-ss)_d → M^(ζ-ss)_d exists and is King's GIT quotient (DM20 §3.1; ALP13 Theorem
-  11.5, cited). For degenerate ζ every representation is semistable, and M^(ζ-ss)_d is the affine
-  quotient M_d = Spec Γ(Rep_d(Q, I), O)^(G_d), whose points are the semisimple representations
-  (DM20 Remark 3.3, cited). By the universal property of JH for maps to algebraic spaces (ALP13
-  Theorem 6.6), Tr(W) descends to a function Tr(W)^ζ_d on M^(ζ-ss)_d (DM20 p. 33).
+  ζ-semistable representations, and 𝔐^(ζ-ss)_d = [Rep^(ζ-ss)_d/G_d] is open in 𝔐_d. Let k have
+  characteristic 0. Then G_d is linearly reductive (ALP13 Remark 12.3), and the good moduli space JH
+  : 𝔐^(ζ-ss)_d → M^(ζ-ss)_d exists and is King's GIT quotient for the character of a King stability
+  condition with the same semistable representations (ALP13 Theorem 13.6 with Remark 13.7; DM20
+  §3.1, cited). For degenerate ζ every representation is semistable, and M^(ζ-ss)_d is the affine
+  quotient M_d = Spec Γ(Rep_d(Q, I), O)^(G_d), whose k̄-points are the isomorphism classes of
+  semisimple representations over k̄ (DM20 Remark 3.3, cited). By the universal property of JH for
+  maps to algebraic spaces (ALP13 Theorem 6.6), Tr(W) descends to a function Tr(W)^ζ_d on M^(ζ-ss)_d
+  (DM20 p. 33). In characteristic p > 0 a good moduli space need not exist (last Check).
 
 *Needs:* QuiverRepresentations §0.1 (path algebras), §1.1 (representations);
 SchemeAndStackFoundations §1.17 (quotients), §1.21 (quotient stacks); ZigzagPreprojective §6.1
@@ -671,12 +685,20 @@ good-moduli-space (semistable moduli).
 - On the three-loop quiver with W = Z[X, Y], the cyclic derivatives are [Y, Z], [Z, X] and [X, Y].
   So Crit(Tr W) ⊆ Rep_d is the variety of commuting triples.
 - For Q = (1 → 2), d = (1, 1) and ζ_j = x_j + i, a representation ρ with nonzero arrow has the
-  simple S₂ at vertex 2 as its only nonzero proper subrepresentation. Ξ_ζ(S₂) = −x₂ and
-  Ξ_ζ(ρ) = −(x₁ + x₂)/2, so ρ is ζ-semistable iff x₂ ≥ x₁ and ζ-stable iff x₂ > x₁. For x₂ > x₁,
-  M^(ζ-ss)_d is a point. Degenerate ζ is not μ-generic here, since χ_Q(e₁, e₂) = −1 ≠ 0 =
-  χ_Q(e₂, e₁).
-- For the Jordan quiver and degenerate ζ, M₁ = Spec k[x]^(𝔾_m) = 𝔸¹. For one vertex and no
-  arrows, M_d is a point for every d, and only d = 1 has a ζ-stable representation.
+  simple S₂ at vertex 2 as its only nonzero proper subrepresentation. Ξ_ζ(S₂) = −x₂ and Ξ_ζ(ρ) =
+  −(x₁ + x₂)/2, so ρ is ζ-semistable iff x₂ ≥ x₁ and ζ-stable iff x₂ > x₁. For x₂ > x₁ and k of
+  characteristic 0, M^(ζ-ss)_d is a point. Degenerate ζ is not μ-generic here, since χ_Q(e₁, e₂) =
+  −1 ≠ 0 = χ_Q(e₂, e₁).
+- Let k have characteristic 0. For the Jordan quiver and degenerate ζ, M₁ = Spec k[x]^(𝔾_m) = 𝔸¹.
+  For one vertex and no arrows, M_d is a point for every d, and only d = 1 has a ζ-stable
+  representation.
+- Characteristic 0 is needed for the good moduli space. Over an algebraically closed field of
+  characteristic 2, take one vertex, no arrows and d = 2: every representation is semistable and
+  𝔐^(ζ-ss)_2 = BGL₂, which has a good moduli space only if GL₂ is linearly reductive (ALP13 Remark
+  12.2). It is not: in Sym² of the standard representation, the span of x² and y² is a
+  subrepresentation with no invariant complement. A complementary invariant line spanned by xy +
+  αx² + βy² would need β = 1 for the unipotent element fixing x, α = 1 for the one fixing y, and α =
+  β = 0 for diag(t, 1) with t ≠ 0, 1. The affine quotient M_2 is still a point.
 
 ### 4.3 Framed representations and noncommutative Hilbert schemes
 
@@ -717,8 +739,6 @@ Definition 4.1, p. 43, and Definition 4.4, pp. 44–45; JOY21 Assumption 4.4, pp
   ρ : B𝔾_m × M_X → M_X is determined by (ρ × id)^*𝒢 ≅ 𝒬 ⊠ 𝒢, with 𝒬 the universal line bundle.
 - **Rigidification.** M_X^rig is the rigidification of the classical truncation along the scalar
   𝔾_m in the inertia (AlgebraicModuliForArithmeticGeometry §5.1).
-- **Components.** Over ℂ, M_X = ⊔_α M_α over α ∈ π₀(M_X^top) (4.5). The identification of π₀ with
-  the semi-topological K-group K⁰_sst(X) is Blanc's theorem, cited through BLM24.
 - **Ext complex.** Ext = (π₁₂)_*(𝒢₁₃^∨ ⊗ 𝒢₂₃) on M_X × M_X. Its fibre at (E, F) is RHom(E, F).
 - **Pairs.** The stack of pairs P_X = M_X × M_X carries the componentwise direct sum, the diagonal
   B𝔾_m-action and the pair Ext complex of BLM24 Definition 4.4.
@@ -728,7 +748,7 @@ Definition 4.1, p. 43, and Definition 4.4, pp. 44–45; JOY21 Assumption 4.4, pp
 
 *Needs:* 4.1; SchemeAndStackFoundations §2.18 (derived categories); SchemeKTheoryOperations
 §1.3 (perfect objects); AlgebraicModuliForArithmeticGeometry §5.1 (rigidification), §7.3 (Picard
-stacks); ComplexComparisonPartII §C3.2c; TopologicalKTheory T2.
+stacks); ComplexComparisonPartII §C3.2c.
 
 **Checks.**
 
@@ -737,15 +757,15 @@ stacks); ComplexComparisonPartII §C3.2c; TopologicalKTheory T2.
   unit.
 - For X a smooth projective curve, the degree-d line bundles form an open substack of M_X, the
   Picard stack of AlgebraicModuliForArithmeticGeometry §7.3. Its rigidification is the Picard space.
-- Ext restricted to M_α × M_β has rank χ(α, β). For X a curve of genus g and E = F = O_X it has
-  rank 1 − g.
+- The rank of Ext at (E, F) is χ(E, F), locally constant on M_X × M_X. For X a curve of genus g and
+  E = F = O_X it is 1 − g.
 
 ### 4.5 Topological realisation, homology and Borel–Moore homology of stacks
 
 Let 𝔛 be a higher stack over ℂ, for example an Artin ℂ-stack locally of finite type or the classical
 truncation of M_X (JOY21 Definition 2.2, p. 29; BLM24 Definition 4.1, p. 43; DAV24 §2.3 with
-Definition 2.3, pp. 14–16; DM20 §2.2 with Proposition 2.16, pp. 20–22; GRO19 Definition 4.8,
-p. 15).
+Definition 2.3, pp. 14–16; DM20 §2.2 with Propositions 2.16 and 2.17, pp. 20–23; GRO19 Definition
+4.8, p. 15).
 
 - **Topological realisation.** 𝔛^top is the colimit, over finite-type affine ℂ-schemes Spec A with
   a map to 𝔛, of the Betti realisations (Spec A)^an (EtaleHomotopyTypes §5.2). This is Blanc's
@@ -773,18 +793,33 @@ p. 15).
   fixed and M ≫ 0 this pullback H^n(𝔛) → H^n(B_N) is an isomorphism on a piece [Y/G], since the
   fibre A′ of B_N → [Y/G] is the complement of the matrices of rank < r, of complex codimension
   M − r + 1.
+- **Coefficients and pushforward.** Let 𝔛 = [Y/G] with Y a separated complex scheme of finite type
+  and G a special affine algebraic group, such as a product of general linear groups, or a disjoint
+  union of such stacks, taken componentwise. Let P be a perverse sheaf on 𝔛 (3.4) and p : 𝔛 → Z a
+  morphism to a separated complex scheme of finite type. With G ⊆ GL_r, A′ and B_N = (Y × A′)/G as
+  above, t_N : B_N → 𝔛 is smooth of relative dimension rM. Put P_N = P(B_N, t_N)[−rM] and p_N =
+  p∘t_N. For fixed n and M ≫ 0 the perverse cohomology sheaf ℋ^n(p_*P) = pℋ^n((p_N)_*P_N) on Z is
+  independent of M and of the choices, up to canonical isomorphism (DM20 Propositions 2.16 and 2.17,
+  cited). Set ℋ(p_*P) = ⊕_n ℋ^n(p_*P)[−n], and H^n(𝔛, P) = ℋ^n(p_*P) for p : 𝔛 → pt. DM20 proves the
+  two propositions for P the vanishing cycles of the shifted constant sheaf on a smooth Y. The proof
+  uses only that the pullback of P_N to Y × A′ is the external product of a complex on Y with the
+  constant sheaf on A′, homotopy invariance along affine fibrations, and that the complement of A′
+  in Hom(ℂ^M, ℂ^r) has codimension tending to infinity, so it applies to every P.
+- **Components.** For X smooth proper over ℂ, the stack M_X of 4.4 is the disjoint union of its open
+  and closed substacks M_α, α ∈ π₀(M_X^top). The identification of π₀(M_X^top) with the
+  semi-topological K-group K⁰_sst(X) is Blanc's theorem, cited through BLM24.
 - **Class D.** A smooth complex variety X is of class D when the comparison maps from
   semi-topological to topological K-theory are isomorphisms in positive degrees and injective in
-  degree 0 (GRO19 Definition 4.8). For X smooth projective of class D, π₀(M_X^top) ≅ K⁰_sst(X) of
-  4.4 injects into K⁰_top(X^an), so the components of M_X are labelled by topological K-theory
-  classes.
+  degree 0 (GRO19 Definition 4.8). For X smooth projective of class D, π₀(M_X^top) ≅ K⁰_sst(X)
+  injects into K⁰_top(X^an), so the components of M_X are labelled by topological K-theory classes.
 
-*Needs:* QuasicoherentSheavesOnPrestacks §2.1 (points of a prestack); EtaleHomotopyTypes §5.2
-(Betti realisation); gap betti-descent-smooth-surjections; AlgebraicTopology Layers 2 and 6
-(singular homology and cohomology), §8.8 (classifying spaces); CharacteristicClasses C3.2 (Chern
-classes), C5.2 (cohomology of BU(n)); TopologicalKTheory T2 (BU × ℤ);
-MixedHodgeModulesAndIrregularHodgeTheory §1.2 (rational compactly supported cohomology of S^an,
-supports and proper pushforward); gap flat-pullback-borel-moore (operations on approximations).
+*Needs:* 3.4 (perverse sheaves on stacks); 4.4 (the stack M_X); QuasicoherentSheavesOnPrestacks §2.1
+(points of a prestack); EtaleHomotopyTypes §5.2 (Betti realisation); gap
+betti-descent-smooth-surjections; AlgebraicTopology Layers 2 and 6 (singular homology and
+cohomology), §8.8 (classifying spaces); CharacteristicClasses C3.2 (Chern classes), C5.2 (cohomology
+of BU(n)); TopologicalKTheory T2 (BU × ℤ); MixedHodgeModulesAndIrregularHodgeTheory §1.2 (rational
+compactly supported cohomology of S^an, supports and proper pushforward), §1.3 (perverse
+cohomology); gap flat-pullback-borel-moore (operations on approximations).
 
 **Checks.**
 
@@ -800,6 +835,13 @@ supports and proper pushforward); gap flat-pullback-borel-moore (operations on a
   group in GL₁. Flat pullback along the 𝔾_m-bundle ℂ^M ∖ 0 → ℙ^(M−1) sends [ℙ^(M−1)] to
   [ℂ^M ∖ 0], so f^* sends the fundamental class of H^BM_(−2)(B𝔾_m) to [pt] ∈ H^BM_0(pt). It kills
   H^BM_n(B𝔾_m) for n ≤ −4, since H^BM_k(ℂ^M ∖ 0) vanishes for even k < 2M.
+- For 𝔛 = [Y/G] smooth and P = ℚ_𝔛[dim 𝔛], P_N = ℚ_(B_N)[dim 𝔛], so H^n(𝔛, P) = H^(n + dim 𝔛)(𝔛) by
+  the comparison of the bullet on operations.
+- For 𝔛 = [𝔸¹/𝔾_m] = 𝔸¹ × B𝔾_m with the trivial action, P = ℚ_𝔛 (perverse, as dim 𝔛 = 0) and p the
+  projection to 𝔸¹: B_N = 𝔸¹ × ℙ^(M−1), P_N = ℚ_(B_N) and (p_N)_*P_N = ⊕_(0≤j<M) ℚ_(𝔸¹)[−2j]. So
+  ℋ^(2j+1)(p_*P) = ℚ_(𝔸¹)[1] for every j ≥ 0, the other ℋ^n vanish, and ℋ(p_*P) = ⊕_(j≥0)
+  ℚ_(𝔸¹)[1][−2j − 1]. Without the shift by −rM, P(B_N, t_N) = ℚ_(B_N)[M] and the degrees would move
+  with M.
 
 ### Examples
 
@@ -809,12 +851,12 @@ supports and proper pushforward); gap flat-pullback-borel-moore (operations on a
 
 ### Dependencies
 
-Layer 4 depends on QuasicoherentSheavesOnPrestacks, EnhancedDerivedSheaves, DGAInfinity,
-DerivedModuleAlgebra, QuiverRepresentations, ZigzagPreprojective,
-SchemeAndStackFoundations, SchemeKTheoryOperations, AlgebraicModuliForArithmeticGeometry,
-ComplexComparisonPartII, EtaleHomotopyTypes, AlgebraicTopology, CharacteristicClasses,
-TopologicalKTheory, MixedHodgeModulesAndIrregularHodgeTheory, Tau Ceti, and gaps
-betti-descent-smooth-surjections, good-moduli-space and flat-pullback-borel-moore.
+Layer 4 depends on Layer 3, QuasicoherentSheavesOnPrestacks, EnhancedDerivedSheaves, DGAInfinity,
+DerivedModuleAlgebra, QuiverRepresentations, ZigzagPreprojective, SchemeAndStackFoundations,
+SchemeKTheoryOperations, AlgebraicModuliForArithmeticGeometry, ComplexComparisonPartII,
+EtaleHomotopyTypes, AlgebraicTopology, CharacteristicClasses, TopologicalKTheory,
+MixedHodgeModulesAndIrregularHodgeTheory, Tau Ceti, and gaps betti-descent-smooth-surjections,
+good-moduli-space and flat-pullback-borel-moore.
 
 ## Layer 5: Stability and semistable moduli
 
@@ -856,13 +898,16 @@ the agreement Check).
 
 ### 5.2 Tilt stability on threefolds
 
-Let X be a smooth projective threefold over ℂ, ω ∈ NS(X)_ℝ ample and B ∈ NS(X)_ℝ (BMT14 §3, p. 9;
-Definition 3.1.2, p. 10; (7) and Definition 3.2.3, p. 12; FT24 (6)–(8), p. 4, and (9) with
-Definition 1.1, p. 5).
+Let X be a smooth projective threefold over ℂ, ω ∈ NS(X)_ℝ ample and B ∈ NS(X)_ℝ, with either ω and
+B rational, or ω = αH and B = bH for an ample class H, a real α > 0 and a real b. BMT14 is cited for
+rational classes and FT24 for the second case. The twisted slope below is FT24's normalisation,
+BMT14's slope divided by ω³ (BMT14 §3, p. 9; Definition 3.1.2, p. 10; (7) and Definition 3.2.3,
+p. 12; FT24 (6)–(8), p. 4, and (9) with Definition 1.1, p. 5).
 
-- **Twisted slope.** ch^B = e^(−B)·ch. For a coherent sheaf E, μ_(ω,B)(E) = ω²·ch₁^B(E) /
-  (ω³ ch₀(E)), with value +∞ when ch₀(E) = 0. It has Harder–Narasimhan filtrations (BMT14 §3,
-  cited).
+- **Twisted slope.** ch^B = e^(−B)·ch. For a coherent sheaf E, μ_(ω,B)(E) = ω²·ch₁^B(E) / (ω³
+  ch₀(E)), with value +∞ when ch₀(E) = 0. It has Harder–Narasimhan filtrations: for rational classes
+  by BMT14 §3, and for ω = αH and B = bH since μ_(ω,B) = (μ_H − b)/α, with μ_H = H²·ch₁/(H³·ch₀) the
+  slope of FT24 p. 4 (cited).
 - **The tilted heart.** T_(ω,B) is the class of sheaves all of whose Harder–Narasimhan factors have
   μ_(ω,B) > 0, and F_(ω,B) the class of those whose factors have μ_(ω,B) ≤ 0. They form a torsion
   pair, and B_(ω,B) is the tilted heart: the objects E of D^b(X) with H^(−1)(E) ∈ F_(ω,B),
@@ -871,8 +916,10 @@ Definition 1.1, p. 5).
   the denominator vanishes. E ∈ B_(ω,B) is ν-semistable when ν(F) ≤ ν(E/F) for every nonzero
   proper subobject F in B_(ω,B), and ν-stable when < holds.
 - **The (b, w)-form.** For ω proportional to an ample H and B = bH, FT24 uses A_b = B_(ω,bH) and,
-  for w > b²/2, ν_(b,w)(E) = (ch₂·H − w·ch₀H³) / (ch₁·H² − b·ch₀H³). An object of D^b(X) is
-  ν_(b,w)-semistable when some shift lies in A_b and has no destabilising subobject there.
+  for w > b²/2, ν_(b,w)(E) = (ch₂·H − w·ch₀H³) / (ch₁·H² − b·ch₀H³). An object E of D^b(X) is
+  ν_(b,w)-semistable when some shift E[k] lies in A_b and has no nonzero proper subobject F in A_b
+  with ν_(b,w)(F) > ν_(b,w)(E[k]/F), and ν_(b,w)-stable when it has none with ν_(b,w)(F) ≥
+  ν_(b,w)(E[k]/F).
 
 *Needs:* 5.1; BridgelandStability §7.1 (tilting at a torsion pair), §7.2; EtaleDualityAndPerverseSheaves
 §2.3 (torsion pairs and tilted t-structures); SchemeAndStackFoundations §5.8 (Chern character);
@@ -917,8 +964,9 @@ AlgebraicModuliForArithmeticGeometryPartII §1.2 (Néron–Severi groups).
 
 Let X be smooth projective over ℂ, and σ either a Bridgeland stability condition with a fixed phase
 interval, a tilt stability (5.2), or Gieseker stability (5.1). Let v be a class (LIE06 Definition
-2.1.1, p. 3, Definition 2.1.8, p. 5, and Theorem 4.2.1, p. 25; AHLH23 Examples 7.25–7.29,
-pp. 66–69; PTK3 §8.2, pp. 58–59; BM14 §5, pp. 17–18).
+2.1.1, p. 3, Definition 2.1.8, p. 5, and Theorem 4.2.1, p. 25; AHLH23 Example 7.22, p. 65, and
+Examples 7.25–7.29 with Theorem 7.27, pp. 66–69; ALP13 Theorem 4.16 (iv), p. 2368, and Example 8.7,
+pp. 2381–2382; TV07 introduction, pp. 8–9; BM14 §5, pp. 17–18).
 
 - **Universally gluable complexes.** For a base T, a T-perfect complex E on X × T is universally
   gluable when Ext^i(E_t, E_t) = 0 for i < 0 at every geometric point t. These form an algebraic
@@ -927,9 +975,27 @@ pp. 66–69; PTK3 §8.2, pp. 58–59; BM14 §5, pp. 17–18).
   complexes whose fibres at geometric points are σ-semistable of class v with phase in the fixed
   interval. For Gieseker stability, M(v) is the stack of flat families of semistable sheaves of
   class v.
-- **Cited properties.** Openness of these substacks, the good moduli space M^σ(v) → M^σ(v)^gms
-  whose points are S-equivalence classes, and the derived enhancement as an open substack of M_X
-  (4.4) are cited (AHLH23 Examples 7.25–7.29; PTK3 §8.2).
+- **Gieseker stability (cited).** M(v) is open and quasi-compact in the stack of coherent sheaves on
+  X and has a proper good moduli space M(v) → M(v)^gms (AHLH23 Examples 7.25 and 7.28 with Theorem
+  7.27). Two ℂ-points of M(v) have the same image exactly when the sheaves are S-equivalent (ALP13
+  Example 8.7).
+- **Bridgeland stability (cited).** Fix a surjection cl : K₀(D^b(X)) → Γ, through numerical
+  K-theory, onto a finitely generated free abelian group. Let σ = (C, Z) have central charge
+  factoring through cl and the support property with respect to Γ, and lie in a connected component
+  of the space of such stability conditions that contains a σ₀ = (C₀, Z₀) with Z₀(Γ) ⊆ ℚ + iℚ, whose
+  heart C₀ has the generic flatness property, is bounded with respect to the standard t-structure,
+  and has bounded families of semistable objects in every class of Γ. For the phase interval (0, 1],
+  M^σ(v) is the stack of σ-semistable objects of C of class v. It is open in the universally gluable
+  complexes and has a proper good moduli space (AHLH23 Examples 7.22, 7.26 and 7.29 with Theorem
+  7.27). The shift [k] carries this to the interval (k, k + 1]. Two ℂ-points have the same image
+  exactly when their closures meet (ALP13 Theorem 4.16 (iv)).
+- **Tilt stability.** For σ a tilt stability, M^σ(v) is defined above. Its openness and a good
+  moduli space are not asserted here: the cited sources prove them for Gieseker and Bridgeland
+  stability only.
+- **Derived enhancement.** The universally gluable complexes form an open substack of the classical
+  truncation of M_X (4.4). Each open substack of it, such as the stacks of the two cited bullets, is
+  the classical truncation of a unique open substack of M_X, its derived enhancement (TV07
+  introduction, pp. 8–9, cited).
 
 *Needs:* 4.4, 5.1, 5.2, 5.3; BridgelandStability §2.2 (pre-stability conditions), §3.1 (support
 property and stability conditions), §0.1 (slicings and phases), §1.2 (t-structures of a slicing);
@@ -942,6 +1008,13 @@ gap good-moduli-space.
 - On a K3 surface with v = (0, 0, 1), the semistable sheaves are the skyscrapers k(x), each with
   automorphism group 𝔾_m. So M(v) ≅ S × B𝔾_m, with good moduli space S.
 - The shift [1] identifies M^σ(v) with M^σ(−v) for the phase interval shifted by 1.
+- On a smooth projective curve, σ = (Coh, Z) with Z = −deg + i·rank and cl = (rank, deg) onto Γ = ℤ²
+  meets the conditions of the Bridgeland bullet with σ₀ = σ: Z(Γ) ⊆ ℤ + iℤ, the support property
+  holds because Z is injective on Γ ⊗ ℝ, Coh is the standard heart and has generic flatness by the
+  generic flatness theorem, and semistable sheaves of a fixed class form bounded families (ALP13
+  Example 8.7). A semistable object of Coh of class (1, d) has no torsion subsheaf, which would have
+  phase 1, so it is a line bundle of degree d, and M^σ((1, d)) is the Picard stack of the first
+  Check.
 
 ### Examples
 
@@ -1146,9 +1219,11 @@ ComplexComparisonPartII and GrothendieckEulerForms.
 
 ### 7.1 Cohomological Hall algebras of quivers and quivers with potential
 
-Let Q be a finite quiver, 𝔐_γ = [Rep_γ(Q)/G_γ] for γ ∈ ℕ^(Q₀), and 𝔐_(γ₁,γ₂) the stack of
-filtered representations of 4.2, with relations I = 0 (KS11 §2.1, p. 8; §2.2 with Definition 1,
-pp. 9–10; §2.5, p. 13; §2.6, pp. 15–16; §2.7, pp. 17–18; §7.6, p. 101; DM20 Definition 5.2, p. 46).
+Let Q be a finite quiver, with representations over ℂ, 𝔐_γ = [Rep_γ(Q)/G_γ] for γ ∈ ℕ^(Q₀), and
+𝔐_(γ₁,γ₂) the stack of filtered representations of 4.2, with relations I = 0 (KS11 §2.1, p. 8; §2.2
+with Definition 1, pp. 9–10; §2.5, p. 13; §2.6, pp. 15–16; §2.7, pp. 17–18; §7.6, p. 101; DM20 (9),
+p. 8, §2.2, pp. 20–23, (48) and (49), pp. 30–31, §5.1 with Definition 5.2, pp. 43–46, and §5.2,
+pp. 47–48; BBDJS15 Theorem 2.11 (iii) with (2.5), p. 11).
 
 - **Underlying space.** H = ⊕_γ H_γ with H_γ = H^*(𝔐_γ; ℚ), the cohomology of 4.5, which is the
   G_γ-equivariant cohomology of Rep_γ(Q).
@@ -1158,13 +1233,24 @@ pp. 9–10; §2.5, p. 13; §2.6, pp. 15–16; §2.7, pp. 17–18; §7.6, p. 101;
   shifts cohomological degree by −2χ_Q(γ₁, γ₂).
 - **Unit and associativity.** The unit is 1 ∈ H⁰(𝔐₀) = H⁰(pt). Associativity is KS11 Theorem 1,
   cited.
-- **Critical CoHA.** For a potential W, H_γ^W is the cohomology of 𝔐_γ with coefficients in the
-  vanishing cycles of Tr(W_γ), as in 3.2 and 3.4. The product is the same correspondence composed
-  with the Thom–Sebastiani isomorphism (KS11 §7.6, cited construction).
-- **Relative CoHA.** For a King stability condition ζ, the pushforward of the vanishing-cycle
-  complexes along the good moduli space JH : 𝔐^(ζ-ss)_γ → M^(ζ-ss)_γ of 4.2 is an algebra object in
-  the derived category of the coarse spaces, monoidal under direct sum (DM20 Definition 5.2, cited
-  construction).
+- **Critical CoHA.** For a potential W, P^W_γ is the perverse sheaf on 𝔐_γ (3.4) whose value at a
+  smooth t : T → 𝔐_γ is the extension by zero to T of PV_(T, Tr(W_γ)∘t) of 3.2. Its gluing
+  isomorphisms are those of BBDJS15 Theorem 2.11 (iii), (2.5): for φ : T → U smooth of relative
+  dimension d over 𝔐_γ and g = Tr(W_γ)∘u, φ^*[d] commutes with pφ, and Crit(g∘φ) = φ⁻¹(Crit g).
+  H^W_γ = ⊕_n H^n(𝔐_γ, P^W_γ) is the cohomology of 4.5, which is DM20's construction of §2.2 for 𝔐_γ
+  → pt; DM20 (9) is its relative version over M_γ. DM20 works with monodromic mixed Hodge modules,
+  whose underlying perverse sheaves are meant here. KS11 §7.6 and DM20 §5.2 use instead the dual of
+  the compactly supported cohomology of a substack cut out by a support condition, a variant not
+  stated here. The product is the correspondence of the Product bullet composed with the
+  Thom–Sebastiani isomorphism of 3.2 (KS11 §7.6; DM20 §5.2, cited construction).
+- **Relative CoHA.** Let ζ be a stability condition (4.2), not necessarily μ-generic, and μ ∈ ℝ. Let
+  𝔐^(ζ-ss)_μ and M^(ζ-ss)_μ be the disjoint unions over d = 0 and the d of slope μ, with JH of 4.2
+  and the direct sum ⊕ : M^(ζ-ss)_μ × M^(ζ-ss)_μ → M^(ζ-ss)_μ, a finite morphism (DM20 p. 30). For F
+  = ⊕_d F_d and G = ⊕_d G_d with F_d and G_d complexes on M^(ζ-ss)_d, set F ⊠^tw_⊕ G = ⊕_(d′,d″)
+  ⊕_*(F_(d′) ⊠ G_(d″))[−⟨d″, d′⟩], with ⟨d, e⟩ = χ_Q(d, e) − χ_Q(e, d) and the associator of DM20
+  (49). For μ-generic ζ all the shifts vanish. With P^W_d restricted to the open substack
+  𝔐^(ζ-ss)_d, ℋ(JH_*P^W) = ⊕_d ℋ(JH_*P^W_d) of 4.5 is an algebra object for ⊠^tw_⊕ (DM20 (48),
+  p. 30, and §5.1 with Definition 5.2, cited construction).
 
 *Needs:* 3.2, 3.4, 4.2, 4.5; QuiverRepresentations §4.1 (Ext and Euler forms);
 GrothendieckEulerForms §5.8 (comparison with the Ringel form); AlgebraicTopology Layer 6 (cap
@@ -1180,6 +1266,12 @@ products and Poincaré duality); gap good-moduli-space (relative CoHA).
   exactly when χ_Q is symmetric (KS11 §2.6). For Q = (1 → 2) and γ_i = e_i, a residual shift of +1
   remains, which is why KS11 §2.7 twists the grading.
 - For the Jordan quiver, χ_Q ≡ 0 and the product preserves degree.
+- For W = 0, P^0_γ(T, t) = ℚ_T[dim T] by the first Check of 3.2, so P^0_γ = ℚ[dim 𝔐_γ] with dim 𝔐_γ
+  = −χ_Q(γ, γ). By the Check of 4.5 on smooth quotients, H^n(𝔐_γ, P^0_γ) = H^(n − χ_Q(γ,γ))(𝔐_γ) =
+  H_(γ,n): the critical CoHA for W = 0 is H with the regrading above.
+- For the Jordan quiver, W = 0, degenerate ζ and d = 1, 𝔐_1 = 𝔸¹ × B𝔾_m has dimension 0, P^0_1 = ℚ
+  and JH is the projection to M_1 = 𝔸¹. By the last Check of 4.5, ℋ(JH_*P^0_1) = ⊕_(j≥0)
+  ℚ_(𝔸¹)[1][−2j − 1], with lowest perverse cohomology sheaf ℋ¹ = ℚ_(𝔸¹)[1].
 
 ### 7.2 The categorical Hall product
 
@@ -1226,52 +1318,107 @@ StablePeriodicCurved, and gap good-moduli-space.
 
 ### 8.1 Lie algebra objects in perverse sheaves on a monoid
 
-Let (M, ⊕) be a commutative monoid in complex schemes whose components are separated of finite
-type, with ⊕ finite (DHSMB §3.5.1, pp. 16–17; §3.5.2 with Proposition 3.5, pp. 17–18; DHSM §1.2.5,
-p. 8).
+Let (M, ⊕) be a commutative monoid in complex schemes whose components are separated of finite type,
+with ⊕ finite. Let 𝕄 be a commutative monoid that injects into its group completion, a lattice, such
+that the addition 𝕄 × 𝕄 → 𝕄 has finite fibres; cl : π₀(M) → 𝕄 a monoid homomorphism with finite
+fibres; and (−, −) a symmetric bilinear form 𝕄 × 𝕄 → ℤ. For m ∈ 𝕄, M_m ⊆ M is the union of the
+components in cl⁻¹(m), a separated scheme of finite type (DHSMB §1.1.2, p. 3; §3.1.1, p. 14; §3.2,
+p. 14; §3.5.1, pp. 16–17; §3.5.2 with Proposition 3.5 and Definition 3.6, pp. 17–18).
 
 - **Tensor structure.** F ⊡ G = ⊕_*(F ⊠ G) makes Perv(M) symmetric monoidal, with symmetry T, by
   t-exactness of the finite map ⊕.
-- **Free algebra and free Lie algebra.** Free_⊡-Alg(G) = ⊕_(r≥0) ⊕_*(G^⊠r), with the concatenation
-  product. Its commutator m − m∘T is a Lie bracket. Free_⊡-Lie(G) is the Lie subobject generated
-  by G.
-- **Half Kac–Moody objects.** For a bilinear form on the monoid of components satisfying DHSMB's
-  Cartan-matrix conditions, n⁺_(M,G) = Free_⊡-Lie(G)/I, with I the Serre ideal (DHSMB §3.5.2).
+- **Free algebra and free Lie algebra.** Let G be a perverse sheaf on M that vanishes on M_0.
+  Free_⊡-Alg(G) = ⊕_(r≥0) ⊕_*(G^⊠r), with the concatenation product. Over each component of M only
+  finitely many summands are nonzero, since every class in 𝕄 has finitely many decompositions into
+  nonzero classes (Checks), so Free_⊡-Alg(G) is a perverse sheaf. Its commutator m − m∘T is a Lie
+  bracket. Free_⊡-Lie(G) is the Lie subobject generated by G.
+- **Roots.** For a commutative monoid N with a symmetric bilinear form (−, −), the primitive
+  positive roots Σ_N are the nonzero m ∈ N with 2 − (m, m) ≥ 0 and 2 − (m, m) > Σ_j (2 − (m_j, m_j))
+  for every decomposition m = m_1 + ⋯ + m_s with s ≥ 2 and all m_j ≠ 0. The simple positive roots
+  are Φ⁺_N = Σ_N ∪ {l·m : l ≥ 1, m ∈ Σ_N, (m, m) = 0}. A root m ∈ Φ⁺_N is real when (m, m) = 2 and
+  isotropic when (m, m) = 0 (DHSMB §3.1.1). Write Σ and Φ⁺ for N = 𝕄.
+- **Cartan matrix.** a_(m,n) = (m, n) for m, n ∈ Φ⁺. Assume that a_(m,m) ∈ {2, 0, −2, −4, …} for
+  every m ∈ Φ⁺, and a_(m,n) ≤ 0 whenever m ≠ n and a_(m,m) = 2 (DHSMB §3.5.1).
+- **Half Kac–Moody objects.** Assume moreover that M_m is a point for every real m ∈ Φ⁺. Let G_m be
+  a perverse sheaf on M_m for m ∈ Φ⁺, with G_m = ℚ for real m, and G = ⊕_(m∈Φ⁺) G_m, which vanishes
+  on M_0. For subobjects F and H of Free_⊡-Lie(G), ad(F)(H) is the image of F ⊡ H under the bracket,
+  and ad(F)^k(H) its k-fold iterate. The Serre relations are R_(m,n) = ad(G_m)(G_n) when a_(m,n) =
+  0, R_(m,n) = ad(G_m)^(1 − a_(m,n))(G_n) when m ≠ n and a_(m,m) = 2, and R_(m,n) = 0 otherwise; the
+  first two agree when both apply. With I the Lie ideal of Free_⊡-Lie(G) generated by all R_(m,n),
+  n⁺_(M,G) = Free_⊡-Lie(G)/I. It is also the Lie subobject generated by G in the quotient of
+  Free_⊡-Alg(G) by the two-sided ideal generated by all R_(m,n) (DHSMB §3.5.2, Proposition 3.5 and
+  Definition 3.6, cited).
 
 *Needs:* MixedHodgeModulesAndIrregularHodgeTheory §1.3 (perverse sheaves); Mathlib `FreeLieAlgebra`
 (agreement Check).
 
 **Checks.**
 
-- For M = ℕ, a point in each degree, Perv(M) is ℕ-graded vector spaces with the plain swap. For V
-  concentrated in degree 1, Free_⊡-Lie(V) is the free Lie algebra on V of Mathlib
+- For M = 𝕄 = ℕ, a point in each degree, and cl = id, Perv(M) is ℕ-graded vector spaces with the
+  plain swap. For V concentrated in degree 1, Free_⊡-Lie(V) is the free Lie algebra on V of Mathlib
   `FreeLieAlgebra`, graded by word length.
 - Its degree-2 part is the image of v⊗w − w⊗v, the anti-invariants Λ²V, of dimension
   n(n − 1)/2 for dim V = n.
-- If the bilinear form vanishes on two simple roots, their generators commute in n⁺ (a Serre
-  relation with a_(m,n) = 0).
+- Every class m ∈ 𝕄 has finitely many decompositions into nonzero classes. The partial sums of a
+  decomposition lie in the finite set of a with a + b = m for some b. Two equal partial sums would
+  give a sum of nonzero classes equal to 0, hence a nonzero a ∈ 𝕄 with −a ∈ 𝕄, and then the pairs
+  (ka, −ka), k ≥ 1, would be infinitely many points of the fibre of the addition over 0.
+- The vanishing on M_0 is needed. For M = ℕ and G = ℚ in degree 0, every ⊕_*(G^⊠r) is ℚ in degree 0,
+  and Free_⊡-Alg(G) has infinite rank there.
+- If m, n ∈ Φ⁺ have a_(m,n) = 0, then [G_m, G_n] = 0 in n⁺, since R_(m,n) = ad(G_m)(G_n) lies in I.
+- For M = 𝕄 = ℕ² (points) with (a, b) = 2a₁b₁ − a₁b₂ − a₂b₁ + 2a₂b₂, the Cartan form of A₂, (m, m) =
+  2(m₁² − m₁m₂ + m₂²) equals 2 exactly at e₁, e₂ and e₁ + e₂ and is ≥ 6 at every other nonzero m.
+  The decomposition e₁ + e₂ fails 2 − 2 > 0 + 0, so Σ = Φ⁺ = {e₁, e₂}, both real, with a_(e₁,e₂) =
+  −1. For G_(e₁) = G_(e₂) = ℚ the Serre relations are ad(G_(e₁))²(G_(e₂)) and ad(G_(e₂))²(G_(e₁)),
+  and n⁺ is the positive part of 𝔰𝔩₃: ℚ in the classes e₁, e₂, e₁ + e₂ and 0 elsewhere.
+- For M = 𝕄 = ℕ (points) with (m, n) = −2mn, every m ≥ 1 is a primitive positive root: for m = m_1 +
+  ⋯ + m_s with s ≥ 2 the two sides of the inequality differ by 2 − 2s + 4Σ_(i<j) m_i m_j, which is
+  at least 2(s − 1)², hence positive. So Φ⁺ = Σ, every a_(m,n) < 0, there are no Serre relations,
+  and n⁺ = Free_⊡-Lie(G). For the zero form instead, Σ = {1}, since m = 1 + (m − 1) gives 2 ≯ 4, so
+  Φ⁺ = ℕ_(≥1) is isotropic, every a_(m,n) = 0, and n⁺ = G with zero bracket.
 
 ### 8.2 BPS sheaves
 
-The BPS sheaf is stated for quivers with potential, for totally negative 2-Calabi–Yau categories and
-for K3 surfaces (DM20 Theorem A, pp. 5–6, Definition 3.1, p. 27, and §4.2, p. 37; DHSMB Definition
-7.15, p. 37, with Assumptions 1–5, pp. 20–21, and 7, p. 26; DHSM §1.2.5, p. 8; PTK3 §8.2.1,
-p. 58).
+The BPS sheaf is stated for quivers with potential, for 2-Calabi–Yau categories, among them the
+totally negative ones, and for K3 surfaces (DM20 Theorem A, pp. 5–6, Definition 3.1, p. 27, and
+§4.2, p. 37; DHSMB §1.2, pp. 4–5, §§4.1–4.3 with Assumptions 1–5, pp. 20–21, §5.2 with Propositions
+5.3–5.4, pp. 25–26, Assumption 7, p. 26, §6.4.3, p. 30, and Definition 7.15, p. 37; DHSM §1.2.5,
+p. 8, and §6, p. 26; PTK3 §8.2.1, p. 58).
 
-- **Quivers with potential.** For (Q, W), a slope μ, a μ-generic King stability ζ and d of slope μ
-  (4.2; DM20 Definition 3.1), BPS^ζ_(W,d) = pφ_(Tr(W)^ζ_d) IC(M^(ζ-ss)_d) on the good moduli space
-  M^(ζ-ss)_d of 4.2, with Tr(W)^ζ_d the descended potential of 4.2, when M^(ζ-ss)_d has a ζ-stable
-  point, and 0 otherwise.
-- **Totally negative 2CY categories.** For A satisfying DHSMB's Assumptions, with good moduli space
-  JH : 𝔐_A → M_A and Σ_A the primitive positive roots, BPS_(A,Lie) =
-  Free_⊡-Lie(⊕_(a∈Σ_A) IC(M_(A,a))) (DHSM §1.2.5). In general BPS_(A,Lie) = n⁺_(M_A,G_A) (DHSMB
-  Definition 7.15).
+- **Quivers with potential.** For (Q, W) over ℂ, a slope μ, a μ-generic stability condition ζ and d
+  of slope μ (4.2; DM20 Definition 3.1), BPS^ζ_(W,d) = pφ_(Tr(W)^ζ_d) IC(M^(ζ-ss)_d) on the good
+  moduli space M^(ζ-ss)_d of 4.2, with Tr(W)^ζ_d the descended potential of 4.2, when M^(ζ-ss)_d has
+  a ζ-stable point, and 0 otherwise.
+- **2-Calabi–Yau categories.** Let A be a finite-length abelian category of objects of a ℂ-linear dg
+  category C, with stack of objects 𝔐_A an open substack of that of 4.1, satisfying DHSMB's
+  Assumptions 1–5 and 7: the map from the stack of short exact sequences to 𝔐_A taking the middle
+  term is proper and representable; 𝔐_A has the resolution property and the shifted RHom complex is
+  a three-term complex of vector bundles on each product of components; 𝔐_A has a good moduli space
+  JH : 𝔐_A → M_A that is a separated scheme with components of finite type; the induced direct sum ⊕
+  on M_A is finite; the dg subcategory on any collection of simple objects carries a right
+  2-Calabi–Yau structure; and the Hall product on JH_* of the virtual dualising complex is
+  associative. Fix a surjection cl : π₀(M_A) → K(A) with finite fibres onto a monoid K(A) with the
+  properties of 𝕄 in 8.1, through which the Euler form (−, −) of C descends, and assume that the
+  Cartan matrix of K(A) satisfies the conditions of 8.1. Σ_A and Φ⁺_A are the roots of 8.1 for
+  π₀(M_A) with the Euler form, and Σ_A is the set of components containing a simple object (DHSMB
+  Proposition 5.3 (1), cited).
+- **Generators.** For m ∈ Φ⁺_(K(A)), G_(A,m) = IC(M_(A,m)) when m is not isotropic, and G_(A,m) =
+  (u_m)_*IC(M_(A,m′)) when m = l·m′ with m′ ∈ Σ_(K(A)) isotropic and l ≥ 1, where u_m : M_(A,m′) →
+  M_(A,m), x ↦ x^(⊕l), is a closed immersion and the decomposition m = l·m′ is unique. The
+  intersection complex of a disjoint union of components is the sum of theirs. For real m, M_(A,m)
+  is a point and G_(A,m) = ℚ. G_A = ⊕_(m∈Φ⁺_(K(A))) G_(A,m) (DHSMB §1.2 and §6.4.3, with Proposition
+  5.4, cited).
+- **BPS Lie algebra sheaf.** BPS_(A,Lie) = n⁺_(M_A, G_A), the half Kac–Moody object of 8.1 for M_A,
+  𝕄 = K(A) and the Euler form (DHSMB Definition 7.15). A is totally negative when (E, F) < 0 for all
+  nonzero objects E and F (DHSM §6). Then every a_(m,n) is negative, so Φ⁺_(K(A)) = Σ_(K(A)) has no
+  real or isotropic roots, there are no Serre relations, and BPS_(A,Lie) = Free_⊡-Lie(⊕_(m∈Σ_(K(A)))
+  IC(M_(A,m))) (compare DHSM §1.2.5, which takes the components a ∈ Σ_A as generators).
 - **K3 surfaces.** For S a K3 surface, v = dv₀ with v₀ primitive and ⟨v₀, v₀⟩ = 2g − 2 ≥ 2, and σ a
   generic Gieseker stability condition, the BPS sheaves BPS(ev₀) on M^σ(ev₀) are the degree-e
   parts of Free_⊡-Lie(⊕_(e≥1) IC(M^σ(ev₀))) (PTK3 §8.2.1).
 - **BPS cohomology.** BPS cohomology is the hypercohomology of the BPS sheaf.
 
-*Needs:* 3.2, 4.2, 5.3, 5.4, 8.1; MixedHodgeModulesAndIrregularHodgeTheory §1.3 (intersection
+*Needs:* 3.2, 4.1, 4.2, 5.3, 5.4, 8.1; MixedHodgeModulesAndIrregularHodgeTheory §1.3 (intersection
 complexes); gap good-moduli-space.
 
 **Checks.**
@@ -1280,6 +1427,11 @@ complexes); gap good-moduli-space.
   identity, so BPS_1 = ℚ_(𝔸¹)[1].
 - For the quiver with one vertex and no arrows and W = 0, BPS_1 = ℚ_pt and BPS_d = 0 for d ≥ 2,
   since no representation of dimension ≥ 2 is stable.
+- For A the finite-dimensional ℂ[x, y]-modules, K(A) = ℕ by length and M_(A,l) = Sym^l(𝔸²), the
+  semisimple modules of length l. The Euler form vanishes, since χ(O_p, O_p) = 1 − 2 + 1 by the
+  Koszul resolution and χ(O_p, O_q) = 0 for p ≠ q. By the zero-form Check of 8.1, Σ_(K(A)) = {1} and
+  Φ⁺_(K(A)) = ℕ_(≥1) is isotropic, G_(A,l) = (u_l)_*ℚ_(𝔸²)[2] with u_l the small diagonal 𝔸² →
+  Sym^l(𝔸²), and BPS_(A,Lie) = ⊕_(l≥1) (u_l)_*ℚ_(𝔸²)[2] with zero bracket.
 - On a K3 surface, BPS(v₀) = IC(M^σ(v₀)), with hypercohomology IH^*(M^σ(v₀)).
 - BPS(2v₀) = IC(M^σ(2v₀)) ⊕ (⊕_*(IC(M^σ(v₀)) ⊠ IC(M^σ(v₀))))^anti, the anti-invariant part under
   the symmetry T, by the degree-2 computation of 8.1.
@@ -1644,20 +1796,21 @@ AlgebraicTopology, and gap flat-pullback-borel-moore.
 
 ## Scope and ownership
 
-**Owned here.** Constructible functions on Artin stacks and their weighted Euler characteristics; the
-local Euler obstruction and the Behrend function; critical loci and Milnor fibres; the sheaf S_X,
-d-critical loci and stacks, their canonical bundles and orientations; Bussi's structure on complex
-Lagrangian intersections, with complex symplectic manifolds and complex Lagrangians; perverse sheaves
-twisted by ℤ/2-bundles, the perverse sheaf of vanishing cycles, the DT perverse sheaf on schemes and
-stacks; moduli of pseudo-perfect modules, heart substacks, quiver and flag stacks, framed
-representations and noncommutative Hilbert schemes; King stability and semistable quiver moduli;
-the stack of perfect complexes with its direct sum, scalar action, rigidification, components and
-pairs; topological realisations and Borel–Moore homology of stacks with operations computed on
-approximations; Gieseker stability for pure sheaves of any dimension, tilt stability on
-threefolds, Mukai vectors and moduli of semistable objects; stack functions with their
-virtual-rank projections and Euler-characteristic quotients, motivic Hall algebras, ε and
-Joyce–Song invariants; cohomological Hall algebras of quivers with and without potential and
-the categorical Hall product; Lie algebra objects in perverse sheaves and BPS sheaves; graded vertex
+**Owned here.** Constructible functions on Artin stacks and their weighted Euler characteristics;
+the local Euler obstruction and the Behrend function; critical loci and Milnor fibres; the sheaf
+S_X, d-critical loci and stacks, their canonical bundles and orientations; Bussi's structure on
+complex Lagrangian intersections, with complex symplectic manifolds and complex Lagrangians;
+perverse sheaves twisted by ℤ/2-bundles, the perverse sheaf of vanishing cycles, the DT perverse
+sheaf on schemes and stacks; moduli of pseudo-perfect modules, heart substacks, quiver and flag
+stacks, framed representations and noncommutative Hilbert schemes; slope stability of quiver
+representations and semistable quiver moduli; the stack of perfect complexes with its direct sum,
+scalar action, rigidification, components and pairs; topological realisations and Borel–Moore
+homology of stacks with operations computed on approximations, and cohomology and pushforward with
+perverse coefficients; Gieseker stability for pure sheaves of any dimension, tilt stability on
+threefolds, Mukai vectors and moduli of semistable objects; stack functions with their virtual-rank
+projections and Euler-characteristic quotients, motivic Hall algebras, ε and Joyce–Song invariants;
+cohomological Hall algebras of quivers with and without potential and the categorical Hall product;
+Lie algebra objects and half Kac–Moody objects in perverse sheaves, and BPS sheaves; graded vertex
 algebras and Joyce's vertex algebra; ind-constructible categories, monodromic Grothendieck rings,
 the motivic Milnor fibre, orientation data and the motivic DT invariant; stable pairs with their
 admissible and relative variants, the Fitting support morphism and descendent insertions.
@@ -1687,11 +1840,10 @@ roadmap.
 tilts. Gieseker stability of torsion-free sheaves is MinimalModelProgramDictionary §7.3, and 5.1
 contains it as a special case with an agreement Check. Hall algebras of constructible functions on
 moduli of bundles on curves are CountingBundlesAndHallAlgebrasOfCurves §11.5; 6.2 is the motivic
-version for any category with a moduli stack and does not use it. Character quotients X//_θ G for
-products of general linear groups, King's GIT construction, belong to Layer 7 of
-CountingBundlesAndHallAlgebrasOfCurves, later in the merge order; 4.2 defines King's slope
-stability, takes the good moduli space and cites its identification with King's quotient (DM20
-§3.1).
+version for any category with a moduli stack and does not use it. No roadmap states character
+quotients X//_θ G for products of general linear groups (King's GIT construction), and 4.2 does not
+use them: it defines slope stability, takes the good moduli space and cites its identification with
+King's quotient (ALP13 Theorem 13.6 with Remark 13.7; DM20 §3.1).
 
 **Numbering.** Each section is one target with its own Needs line. Good moduli spaces are a supplier
 addition (gap good-moduli-space), so Layer 5 has four sections.
@@ -1734,8 +1886,9 @@ addition (gap good-moduli-space), so Layer 5 has four sections.
 ### From TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory
 
 - §1.2 constructible complexes, the six operations, compactly supported cohomology and Verdier
-  duality (Layer 3, 4.5, 11.3); §1.3 perverse sheaves and intersection complexes (Layers 3 and 8);
-  §1.4 nearby and vanishing cycles with monodromy, pφ_f = Rφ_f[−1] (Layer 3).
+  duality (Layer 3, 4.5, 11.3); §1.3 perverse sheaves, perverse cohomology and intersection
+  complexes (Layer 3, 4.5, Layer 8); §1.4 nearby and vanishing cycles with monodromy, pφ_f =
+  Rφ_f[−1] (Layer 3).
 - Planned addition, Layer 1 (gap analytic-constructible-complexes): constructible complexes,
   Verdier duality, the perverse t-structure and vanishing cycles of holomorphic functions on complex
   analytic spaces, agreeing with §§1.2–1.4 on analytifications. Needed by Layer 3 for analytic
@@ -1807,7 +1960,7 @@ addition (gap good-moduli-space), so Layer 5 has four sections.
   classifying spaces (4.5, 7.1, 11.3).
 - CharacteristicClasses C3.2 Chern classes, C5.2 Borel's theorem, C6.2 the Chern character (4.5,
   9.2, 11.3).
-- TopologicalKTheory T2 K-rings and BU × ℤ, T3 relative K-theory (4.4, 4.5, 11.3).
+- TopologicalKTheory T2 K-rings and BU × ℤ, T3 relative K-theory (4.5, 11.3).
 - AlgebraicVectorBundles §§3.1–3.2 determinants (2.4, 10.3).
 - QuiverRepresentations §0.1 path algebras, §1.1 representations, §4.1 Ext and Euler forms (4.2,
   7.1).
