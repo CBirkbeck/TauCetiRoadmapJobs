@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicGaloisRepresentations~24",
+  "head": "8118a5d3f73f57763541d9b23cebd5ff64558c21",
+  "pr": 6704,
+  "folder": "AutomorphicGaloisRepresentations",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 12 changed lines since 2eed295. All six lines add PhiGammaModulesAndIwasawaCohomology §6.4a to citations of §§6.0-6.1; checked against the supplier at this head (§6.4a states the filtered comparison D_cris(V) = N(V)/piN(V) that §6.0 stated on main, for every p and finite E) and against Berger-Wach-2004 Thm III.4.4 and Cor III.4.5, p. 22. Supplier-citation table: 11 citations, all resolved. Record check: no layer, heading or item removed or retitled. #3027's copy of the README is identical; #4629 merges cleanly. Pull request text holds for this folder. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged, elaborates with only the sorry warning. Seeded sample: no target lies in a changed or affected passage. One small correction (the §5.2 prose sentence still names only §§6.0-6.1); one ownership question in untouched text left to humans.",
+  "text": "28bee204db2a170a",
+  "supplier_gaps": "add"
+ }
+}
