@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicTopology~158",
+  "head": "f79c25703ecbb192dcbf9c729395d505f0e90d92",
+  "pr": 6414,
+  "folder": "AlgebraicTopology",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 6 changed lines since f742325: three lines of Suggested.lean return to main's text (file now identical to main's; folder change against main is the 66-line README section 1.7 only); elaborated type of properStrongDeformationRetract_of_inverse unchanged; elaboration gives 22 sorry warnings plus three deprecation warnings in lines identical to main's, no error (the build check's report set aside as a false positive; format note N03); dependency check 0 problems; title and description read against the head and agree; previous C01 deferred (D01), N01 and N02 carried; no seeded-sample target falls in the changed passage.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the three names have to be replaced in `TauCetiRoadmap/AlgebraicTopology/README.md` at §5.0 (lines 1675, 1679), §8.8 (line 3553) and the Tau Ceti supplier contracts (lines 5227, 5506, 5511), toge",
+    "where": "the open revision #5314 of AlgebraicTopology §5.0, §8.8, contracts, which already corrects them",
+    "raised": "PRREVIEW-AlgebraicTopology~157"
+   }
+  ],
+  "text": "4ecc7c74eeac9392",
+  "supplier_gaps": "add"
+ }
+}
