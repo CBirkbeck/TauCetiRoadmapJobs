@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TopologicalCombinatorics~4",
+  "head": "fbe0c50478b31f346a232f3a0921affe564d3c05",
+  "pr": 6610,
+  "folder": "TopologicalCombinatorics",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 223 changed lines since f1961a4. Checked: the new Layer 6 in full (6.1, 6.2, the two sampled targets that fall in the change); the route from Brouwer re-derived step by step; hex_theorem confirmed by exhaustive enumeration on 10 boards (d = 2 up to (3,3) and (2,4), d = 3 (1,1,1), (1,1,2), degenerate sides), the axis-only negative control (2 of 16, 118 of 512) and the neighbour counts recomputed; 8 locators into Bjorner-Matousek-Ziegler arXiv:1409.7890v2 read at the text; 11 library declarations opened at the pins; four outside formalizations opened and found as described. Suggested.lean elaborates with ten sorry warnings only; one-tactic probe does not close hex_theorem; three new elaborated types agree with the README. Dependency check 0 problems; automatic checks all passed; Layers 1-5 kept line for line. The earlier format note (rank for finrank, untouched text) is not repaired and is repeated as N01. Gale 1979 not opened.",
+  "text": "737c0887a4db36e0",
+  "supplier_gaps": "add"
+ }
+}
