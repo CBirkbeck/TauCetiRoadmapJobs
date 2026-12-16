@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15633 mistakes recorded on the board: 8791 misprints, 4113 errors, 2207 gaps, 522 unparsed bullets.
+15643 mistakes recorded on the board: 8795 misprints, 4119 errors, 2207 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -4890,6 +4890,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Car11
 
 - **Misprint** at §2, the real moment map, printed page 4: the source says the last term as the row vector y times its adjoint, a scalar; it should be the adjoint times y, an n × n matrix; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at 04bc189, 2026-12-16, claude fable).
+- **Misprint** at §2, the real moment map, printed page 4: the source says the term of the covector y is y times its adjoint, a scalar; it should be the adjoint times y, an n × n matrix; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#36219 at 3e4d34e, 2026-12-16, claude fable).
+- **Misprint** at §2, the real moment map, printed page 4: the source says the last term is y y* for a row vector y, a scalar; it should be y* y, an n × n matrix; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#36219 at 3e4d34e, 2026-12-16, claude fable).
 
 ## Caraiani–Newton, arXiv:2301.10509
 
@@ -11313,9 +11315,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Hum26
 
+- **Misprint** at (2.27): the source says the curvature of the pair (x, Jv), with the base point in the first slot; it should be the pair (v, Jv), as on its right-hand side; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#36219 at 3e4d34e, 2026-12-16, claude fable).
 - **Misprint** at §2.3.2, before (2.27): the source says the source calls Z the unit ball of the bundle Q; it should be the unit sphere, the elements of square −1; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at 18fcf4c, 2026-12-16, claude fable).
 - **Misprint** at §2.3.2, before (2.27): the source says the source calls Z the unit ball of Q and writes the curvature of the pair `(x, Jv)`; it should be the unit sphere and the pair `(v, Jv)`; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#36219 at 3e4d34e, 2026-12-16, claude fable).
 - **Misprint** at §2.3.2, before (2.27), printed page 17: the source says the source calls Z the unit ball of the bundle Q; it should be the unit sphere, the elements of square −1; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at d0801cb, 2026-12-16, claude fable).
+- **Misprint** at §2.3.2, printed page 17: the source says Z is the unit ball of Q; it should be the unit sphere, the elements with J² = −1; affects nothing; Source independence: 14 passages compared with 11 sources (the definitions of special Kähler structure, definite and hyperkähler triples, hyperkähler 4-manifold, the ALF, ALG, ALG* and ALH* models, the two asymptotic definitions, the ADHM data, the framed moduli space and circle action, Hitchin's Theorems 2 and 3, the quaternion-Kähler paragraph, Freed's Proposition 1.38), none shared beyond formulas and standard names; largest share SZ24, about 25 of 121 locators; contents compared with SZ24 (introduction, preliminaries, structures over the regular region, two singularity sections, classification): independent, no layer corresponds to a section of it. Research link: Layers 1–5 are the vocabulary of Sun–Zhang (2024, classification and collapsing of gravitational instantons) and Chen–Viaclovsky–Zhang (2024, Torelli theorems for ALG and ALG*); Layer 7 that of Kottke–Rochon (L²-cohomology of the Nakajima metric and monopole moduli) and Kottke–Singer (2015); Layer 6 that of Humbert (2026). Rests on the README's Downstream consumers and on the sources read. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#36219 at 3e4d34e, 2026-12-16, claude fable).
 
 ## huneke-swanson
 
@@ -13222,7 +13226,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## KS15
 
+- **Error** at the paragraph after (2.42): the source says the circle action has period 2π/m and is non-trivial before that; it should be effective period π/m, because at t = π/m the transformation is minus a framed one; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#36219 at 3e4d34e, 2026-12-16, claude fable).
 - **Error** at the paragraph after (2.42), printed page 18: the source says the circle action has period 2π/m and is non-trivial for smaller positive times; it should be have period π/m, because at time π/m the transformation is minus a framed one; affects a stated result. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#36219 at 3e4d34e, 2026-12-16, claude fable).
+- **Error** at the text after (2.42), printed page 18: the source says the action of e^(tΦ) is non-trivial for 0 < t < 2π/m and the circle of period 2π/m acts freely; it should be period π/m, since at t = π/m the transformation is −1 times a framed one; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#36219 at 3e4d34e, 2026-12-16, claude fable).
 
 ## KS24
 
@@ -18383,9 +18389,13 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Definition 6.12(1), printed page 38: the source says the potential k·log r on the product of a circle and the plane without the length of the circle; it should be length 1 for a fibre of length 2π, so that the bundle has degree k; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at 04bc189, 2026-12-16, claude fable).
 - **Error** at Definition 6.12(2), printed page 38: the source says the involution of the ALG* end covers the standard involution of the plane and the rotation by π of the circle factor; it should be the reflection of the circle factor, as in CVZ24 before Remark 2.1, since a lift of the rotation preserves only one form of the triple; affects a stated result. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at 18fcf4c, 2026-12-16, claude fable).
 - **Error** at Definition 6.12(2), printed page 38: the source says the involution of the ALG* model covers the standard involution of the plane and the rotation by π of the circle; it should be cover the reflection of the circle, as in CVZ24 §2.1, since otherwise two of the three forms change sign; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#36219 at 3e4d34e, 2026-12-16, claude fable).
+- **Error** at Definition 6.12(2), printed page 38: the source says the involution of the I*_k end covers the standard involution of the plane and the rotation by π of the circle; it should be the reflection of the circle (as in CVZ24 §2.1), since the rotation preserves only one form of the triple; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#36219 at 3e4d34e, 2026-12-16, claude fable).
+- **Error** at Definition 6.12(2), printed page 38: the source says the ℤ₂ action on an I_2k end covers the standard involution of ℝ² and the rotation by π of the circle; it should be the reflection of the circle, with the connection form negated, as in CVZ24 §2.1; affects a stated result. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#36219 at 3e4d34e, 2026-12-16, claude fable).
 - **Error** at Remark 3.10, printed page 12: the source says the monodromy of a pair of conjugate special coordinates lies in the semidirect product of purely imaginary translations with SL(2, ℝ); it should be complex translations whose real part is the affine translation, as its own (3.5) allows; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at d0801cb, 2026-12-16, claude fable).
 - **Error** at Remark 3.10, printed page 12: the source says the monodromy of a pair of conjugate special coordinates has purely imaginary translation part; it should be allow complex translations whose real part is the affine translation, as its own (3.5) does; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at 04bc189, 2026-12-16, claude fable).
 - **Error** at Remark 3.10, printed page 12: the source says the monodromy in conjugate special coordinates has purely imaginary translation part; it should be allow any complex translation, the flat cylinder having translation `(1, i)`; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#36219 at 3e4d34e, 2026-12-16, claude fable).
+- **Error** at Remark 3.10, printed page 12: the source says the monodromy of a conjugate pair has purely imaginary translation part; it should be an arbitrary complex translation, whose real part is the affine holonomy's translation (flat cylinder); affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#36219 at 3e4d34e, 2026-12-16, claude fable).
+- **Error** at Remark 3.10, printed page 12: the source says the monodromy of a conjugate pair lies in purely imaginary translations times SL(2, ℝ); it should be allow any translation in ℂ², its real part being the translational affine holonomy, as its own (3.5); affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#36219 at 3e4d34e, 2026-12-16, claude fable).
 
 ## Szego
 
