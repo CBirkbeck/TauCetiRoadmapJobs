@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmallRamificationAndAbelianVarietyBaseCases~21",
+  "head": "b8ec068bd6f8988937079804f8d54a1a8348b734",
+  "pr": 6636,
+  "folder": "SmallRamificationAndAbelianVarietyBaseCases",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since fd432a3. The reworded needs item of §5.0d was read against §§2.1, 5.0a and the minimal-lift statement; the Checks of §5.0a were recomputed; all 9 supplier citations of that needs line were resolved at the head; no seeded-sample target falls in the changed or affected text; layers and Lean declarations unchanged against the merge base; automatic checks all passed and the dependency check rerun shows 0 problems.",
+  "text": "d0a9e0c6214ad336",
+  "supplier_gaps": "add"
+ }
+}
