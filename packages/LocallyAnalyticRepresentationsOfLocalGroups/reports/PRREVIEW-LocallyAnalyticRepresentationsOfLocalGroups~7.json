@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyAnalyticRepresentationsOfLocalGroups~7",
+  "head": "86a2d651005fb31dc875eff5efe17af8391cdabf",
+  "pr": 4856,
+  "folder": "LocallyAnalyticRepresentationsOfLocalGroups",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 115 changed lines since 63d529e. Checked: the five closed gaps (three units of LocallyAnalyticDistributions §0.0 read on main; the new routes of 6.3 and 8.2 verified step by step against SmoothRepresentationsOfLocalGroups SR.0.4, SR.2.2, SR.3.1, SR.5.2, with the Jacquet characters recomputed for general n and n = 2); 15 supplier citations resolved; 3 source locators in changed passages; the live description; automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with no output. Two small corrections: the description does not state this folder's change; one inherited gap (ordered-character-map) stays declared.",
+  "text": "2235ee1148d76a47",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "86a2d651005fb31dc875eff5efe17af8391cdabf",
+   "head": "809066695220eef4de599dd780a5bebad983f627",
+   "findings": 2,
+   "lines": 29,
+   "folders": [
+    "LocallyAnalyticRepresentationsOfLocalGroups"
+   ],
+   "corrections": true,
+   "onto": "ab43452d53394f543da226ad695adde87595fb85"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the description needs one sentence on what the pull request changes in LocallyAnalyticRepresentationsOfLocalGroups.",
+    "where": "the pull request description, once its prose fits under its 58,461-character limit",
+    "raised": "PRREVIEW-LocallyAnalyticRepresentationsOfLocalGroups~7"
+   }
+  ]
+ }
+}
