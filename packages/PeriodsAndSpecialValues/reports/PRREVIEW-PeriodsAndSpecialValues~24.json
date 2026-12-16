@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeriodsAndSpecialValues~24",
+  "head": "9cba1d103a2df66faf8d7b1a3ffbd4a2d575c390",
+  "pr": 6510,
+  "folder": "PeriodsAndSpecialValues",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 6 changed lines since 2461105: the three changed passages (suppliers' summary under Scope and ownership, the MotivesAndAlgebraicCycles contract heading and its first sentence) checked against MotivesAndAlgebraicCycles §§2.1–2.9, 6.7–6.10 at this head; previous C01 repaired, previous N01 carried; the seeded sample lies in untouched text and was not reread; title and description checked against the head (one small correction on the title); automatic checks all passed; Suggested.lean elaborates with 13 sorry warnings only; depcheck 0 problems; no change outside the six named folders.",
+  "text": "0c8041ea30363661",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9cba1d103a2df66faf8d7b1a3ffbd4a2d575c390",
+   "head": "9cba1d103a2df66faf8d7b1a3ffbd4a2d575c390",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "47ea4fa318ddca32",
+   "to": "0c8041ea30363661"
+  }
+ }
+}
