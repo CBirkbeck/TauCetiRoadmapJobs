@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15643 mistakes recorded on the board: 8795 misprints, 4119 errors, 2207 gaps, 522 unparsed bullets.
+15645 mistakes recorded on the board: 8795 misprints, 4120 errors, 2208 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7264,8 +7264,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## DHSMB
 
+- **Gap** at §1.2, p. 4: the source says the generator of a class m is one complex on all components over m; it should be distinguish the components, as its §6.4.3 does, when cl is not injective; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at a7568ab, 2026-12-16, claude fable).
 - **Misprint** at §3.1.1, (3.1), p. 14: the source says the primitive positive roots are all `m` meeting the two inequalities, which admits `m = 0`; it should be require `m ≠ 0`; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 54e1e20, 2026-12-16, claude fable).
 - **Misprint** at §3.1.1, (3.1), p. 14: the source says the primitive positive roots are all elements meeting the two inequalities, which admits the zero element; it should be require a nonzero element; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 6b4021d, 2026-12-16, claude fable).
+- **Error** at §6.4.3, p. 30: the source says the generators sum over the simple positive roots of A, then over those of K(A); it should be the first sum throughout, or cl should preserve simple positive roots; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at a7568ab, 2026-12-16, claude fable).
 
 ## DI21
 
