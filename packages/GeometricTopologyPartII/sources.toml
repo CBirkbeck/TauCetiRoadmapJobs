@@ -196,3 +196,132 @@ url = "https://doi.org/10.1007/978-3-642-50020-6"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
+
+[[source]]
+id = "CanaryEpsteinGreen1987"
+authors = "R. D. Canary, D. B. A. Epstein, P. Green"
+title = "Notes on notes of Thurston"
+year = 1987
+locator_scheme = "section"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26336#issuecomment-7785338659"
+
+[[source]]
+id = "Mumford1976"
+authors = "D. Mumford"
+title = "Algebraic Geometry I: Complex Projective Varieties"
+year = 1976
+locator_scheme = "section"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26336#issuecomment-7785338659"
+
+[[source]]
+id = "Kapovich2001"
+authors = "M. Kapovich"
+title = "Hyperbolic Manifolds and Discrete Groups"
+year = 2001
+locator_scheme = "theorem"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26336#issuecomment-7785338659"
+
+[[source]]
+id = "Porti1997"
+authors = "J. Porti"
+title = "Torsion de Reidemeister pour les variétés hyperboliques"
+year = 1997
+doi = "10.1090/memo/0612"
+locator_scheme = "theorem"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26336#issuecomment-7785338659"
+
+[[source]]
+id = "HodgsonKerckhoff1998"
+authors = "C. D. Hodgson, S. P. Kerckhoff"
+title = "Rigidity of hyperbolic cone-manifolds and hyperbolic Dehn surgery"
+year = 1998
+doi = "10.4310/jdg/1214460606"
+locator_scheme = "theorem"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26336#issuecomment-7785338659"
+
+[[source]]
+id = "HirzebruchNeumannKoh1971"
+authors = "F. Hirzebruch, W. D. Neumann, S. S. Koh"
+title = "Differentiable Manifolds and Quadratic Forms"
+year = 1971
+locator_scheme = "section"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26336#issuecomment-7785338659"
+
+[[source]]
+id = "GompfStipsicz1999"
+authors = "R. E. Gompf, A. I. Stipsicz"
+title = "4-Manifolds and Kirby Calculus"
+year = 1999
+locator_scheme = "section"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26336#issuecomment-7785338659"
+
+[[source]]
+id = "CullerGordonLueckeShalen1987"
+authors = "M. Culler, C. McA. Gordon, J. Luecke, P. B. Shalen"
+title = "Dehn surgery on knots"
+year = 1987
+doi = "10.2307/1971311"
+locator_scheme = "theorem"
+locator = "Corollary 1.1.4"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26336#issuecomment-7785338659"
+
+[[source]]
+id = "CullerShalen1983"
+authors = "M. Culler, P. B. Shalen"
+title = "Varieties of group representations and splittings of 3-manifolds"
+year = 1983
+doi = "10.2307/2006973"
+locator_scheme = "theorem"
+locator = "Proposition 1.4.1"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26336#issuecomment-7785338659"
+
+[[source]]
+id = "GordonLuecke1989"
+authors = "C. McA. Gordon, J. Luecke"
+title = "Knots are determined by their complements"
+year = 1989
+locator_scheme = "theorem"
+locator = "Theorem 2"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26336#issuecomment-7785338659"
+
+[[source]]
+id = "Wood1969"
+authors = "J. W. Wood"
+title = "Foliations on 3-manifolds"
+year = 1969
+doi = "10.2307/1970673"
+locator_scheme = "theorem"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26336#issuecomment-7785338659"
+
+[[source]]
+id = "ThurstonNorm1986"
+authors = "W. P. Thurston"
+title = "A norm for the homology of 3-manifolds"
+year = 1986
+locator_scheme = "theorem"
+locator = "Theorem 2"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/26336#issuecomment-7785338659"
