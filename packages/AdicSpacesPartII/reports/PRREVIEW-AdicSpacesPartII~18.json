@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdicSpacesPartII~18",
+  "head": "ce4bb71973b77bef8a7bd7988e12f406bb15e88b",
+  "pr": 4629,
+  "folder": "AdicSpacesPartII",
+  "date": "2026-12-15",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 39 changed lines since 72435ad. Checked the added section R0.23 clause by clause against LOU17 (arXiv:1711.06903v1) at Def. 3.1, Prop. 3.3, Def. 4.1, Lemma 4.2, Prop. 4.6 and Example 4.4, its three Checks, the added reference line, placement and numbering, ownership on main and at the open heads, the consumer DiamondsAndVStacksPartII D10.7, the dependency check (0 problems) and the elaboration of Suggested.lean (exit 0, sorry warnings only). One P2 finding: Check 2 of R0.23 says the algebra contains no field when O has characteristic zero, false for O = Q[[pi]]; mixed characteristic is meant. None of the seeded sample falls in changed text. Automatic checks: the admitted examples, commit-pinned links and two form points of Suggested.lean are untouched text (remarks); two suggested names set aside as false positives.",
+  "text": "4a678bc8b865ad77",
+  "supplier_gaps": "add"
+ }
+}
