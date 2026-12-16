@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicDifferentialEquationsAndRigidCohomology~36",
+  "head": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+  "pr": 4629,
+  "folder": "PadicDifferentialEquationsAndRigidCohomology",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 35 changed lines since 279a23c: all in the generated STATUS.md and PROGRESS.md merged from main; README.md and Suggested.lean unchanged. Checked: the three citations of EllipticCurves §3.3 resolve at this head and state the criterion used (pinned declaration opened); no seeded-sample target falls in a changed passage; automatic checks all passed; Suggested.lean elaborates with 14 sorry warnings and no error; dependency check 0 problems; title and description still describe the folder's change; 104 files outside the folder, all in folders the pull request owns. Previous review had no finding; its two small corrections and one format note on untouched text are carried.",
+  "text": "0bd93cc1f69d7013",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+   "head": "6088f14f138089f61e78067c857af0effa42bd8a",
+   "findings": 2,
+   "lines": 27,
+   "folders": [
+    "PadicDifferentialEquationsAndRigidCohomology"
+   ],
+   "corrections": true,
+   "onto": "ce091b0317f0ee10f8d327831a71e6b30856b614"
+  }
+ }
+}
