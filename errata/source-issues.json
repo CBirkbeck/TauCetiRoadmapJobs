@@ -251435,10 +251435,26 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35654#issuecomment-7756523785"
+  },
+  {
+   "kind": "misprint",
+   "source": "Vis07",
+   "locator": "(32)–(34), §4, printed pages 10–11",
+   "says": "the Kerr–Schild form has the term `+a(y dx − x dy)` while the coordinate change is `x + iy = (r − ia)e^{iφ} sin θ`",
+   "should": "`(r + ia)` with that term, or `−a(y dx − x dy)` with `(r − ia)`",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "EinsteinEvolutionAndBlackHolesDictionary",
+   "job": "REV-DESIGN-EinsteinEvolutionAndBlackHolesDictionary~2",
+   "board_pr": 35638,
+   "head": "3655f30",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35638#issuecomment-7757219568"
   }
  ],
- "scanned_to": "2026-12-16T02:04:46Z",
- "updated": "2026-12-16T02:22:00Z",
+ "scanned_to": "2026-12-16T02:40:26Z",
+ "updated": "2026-12-16T02:40:42Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
