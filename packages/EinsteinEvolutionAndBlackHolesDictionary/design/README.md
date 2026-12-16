@@ -472,9 +472,9 @@ isometry preserving the time cone, LorentzianGeometry §1.2), the boosted Kerr m
 P⁻¹(ℝ × (ℝ³ ∖ D_a)).
 
 **Rotated family.** For a⃗ ∈ ℝ³ with Ξ = 1 + Λ|a⃗|²/3 > 0, the rotated
-Kerr–Newman–(anti-)de Sitter metric is R*g, where g has parameter |a⃗|, R ∈ SO(3) maps e₃ to
-a⃗/|a⃗|, and R acts on the S²-factor of (t, r, ω). For a⃗ = 0 it is g. This is the parametrisation of
-Hintz–Vasy (3.1). Prove:
+Kerr–Newman–(anti-)de Sitter metric is R*g, the pull-back of g by (t, r, ω) ↦ (t, r, Rω), where g
+has parameter |a⃗| and R ∈ SO(3) maps a⃗/|a⃗| to e₃. For a⃗ = 0 it is g. This is the
+parametrisation of Hintz–Vasy (3.1), with the rotation of their §3.2. Prove:
 
 - **Kerr–Schild.** r is smooth on ℝ³ ∖ D_a, and ℓ is null for η and for g_KS. The map Ψ given by
   t̄ = v − r, x + iy = (r + ia)e^(iφ_*)sinθ, z = r cosθ is a diffeomorphism from {r > 0} onto
@@ -482,7 +482,10 @@ Hintz–Vasy (3.1). Prove:
   e = Λ = 0.
 - **Boosts.** P*g_KS = η + (2Mr³/(r⁴ + a²z²))∘P (P*ℓ) ⊗ (P*ℓ), with P*ℓ null for η. So every
   boosted Kerr metric is of Kerr–Schild form and isometric to Kerr.
-- **Rotations.** R*g depends only on R e₃, because ∂_φ is Killing. For a⃗ = a e₃ with a < 0 it is the
+- **Rotations.** R*g depends only on R⁻¹e₃ = a⃗/|a⃗|: two rotations mapping a⃗/|a⃗| to e₃ differ by
+  a rotation T about e₃ on the left, and (TR)*g = R*T*g = R*g because ∂_φ is Killing. The
+  rotational Killing field of R*g is ω ↦ (a⃗/|a⃗|) × ω, so its axis is ±a⃗/|a⃗| and its sense of
+  rotation is that of a⃗, and R*ρ² = r² + (a⃗·ω)². For a⃗ = a e₃ with a < 0 it is the
   §3.1 metric with parameter a, through the rotation by π about the first axis,
   (θ, φ) ↦ (π − θ, −φ).
 
@@ -504,6 +507,12 @@ the difference of g_* at mass M and at mass 0 divided by α_*². For a null one-
 - The identity Poincaré map gives Kerr, and a translation P(x) = x + (s, 0, 0, 0) gives the same
   metric in t̄ − s.
 - Subextremal values: M = 1, a = 0.6 give r_± = 1 ± 0.8.
+- Direction of the rotation: take a⃗/|a⃗| = e₁. Let R₁ be the rotation about e₂ with R₁e₃ = e₁
+  (so R₁e₁ = −e₃), T the quarter turn about e₃ with Te₁ = e₂, and R₂ = R₁T. Both map e₃ to e₁,
+  but cosθ = ω·e₃ pulls back to ω·R₁⁻¹e₃ = −ω₁ and to ω·R₂⁻¹e₃ = ω₂, so R₁*g and R₂*g have the
+  axes ±e₁ and ±e₂: asking R e₃ = a⃗/|a⃗| would not determine the metric. The rotations R₁⁻¹ and
+  TR₁⁻¹ both map e₁ to e₃, pull cosθ back to ω₁, and give one metric, with axis ±e₁ and
+  ρ² pulled back to r² + |a⃗|²ω₁².
 
 ### 3.4 Tortoise coordinates
 
@@ -897,7 +906,8 @@ SemiRiemannianFoundations §2.5; WaveEquationsOnLorentzianManifolds §11.2; Math
 ### 5.2 Affine completeness of future null infinity
 
 Let (M, g) be a time-oriented spacetime of dimension 4. An *asymptotically flat null hypersurface*
-is (H, L, s) with (Rodnianski–Shlapentokh-Rothman Definition 1.1):
+is (H, L, s) with the following structure, which makes precise the term that
+Rodnianski–Shlapentokh-Rothman Definition 1.1 uses without defining it:
 
 - H an embedded null hypersurface (LorentzianGeometry §4.2);
 - L a future-directed null vector field tangent to H with ∇_L L = 0;
@@ -906,7 +916,8 @@ is (H, L, s) with (Rodnianski–Shlapentokh-Rothman Definition 1.1):
   (Area(S_s)/4π)^(1/2) tends to ∞ as s → ∞.
 
 The transversal field L̲ is the future-directed null field on H normal to the S_s with
-g(L, L̲) = −2. For p ∈ H let ℓ(p) ∈ (0, ∞] be the supremum of the domain of the maximal geodesic
+g(L, L̲) = −2; Definition 1.1 there asks only transversality, and normality to the S_s is what
+makes L̲ unique. For p ∈ H let ℓ(p) ∈ (0, ∞] be the supremum of the domain of the maximal geodesic
 with initial velocity L̲(p), its *affine length*. For a subset E ⊆ M let ℓ_E(p) be the supremum of
 the s′ such that this geodesic stays in E on [0, s′).
 
@@ -986,7 +997,7 @@ Prove:
 - **Spherical escape regions inside form (c).** Let E be of form (d), and suppose that (i) any two
   points p ≤ q of Q, the centre included, are joined by a curve in Q along which u and v do not
   decrease, and (ii) v < v*(u′) whenever (u, v) ∈ Q, u′ ∈ U and u ≤ u′. Then E lies in the escape
-  region of form (c) for the area radius. Without (i) and (ii) it need not, and form (c) can be
+  region of form (c) for the area radius. Neither hypothesis can be dropped, and form (c) can be
   strictly larger (Checks).
 
 Route: for (c), J⁺(q) ⊆ J⁺(p) when p ≤ q. For open exteriors, push-up (LorentzianGeometry §5.2):
@@ -1028,6 +1039,16 @@ in Q. They lift to future causal curves of M from p, so r is unbounded on J⁺(p
   spacetime Q × S² with −du dv + r²γ has sup over v of r(u, v) = 1 + 1/(1 − u) < ∞ for each u, so
   U = ∅, ℐ⁺_Q = ∅ and form (d) gives E = ∅. Along the ingoing ray through any point r → ∞ as u ↑ 1,
   so form (c) gives E = M. Here (i) holds and (ii) is vacuous, and the inclusion is strict.
+- (ii) is needed. Let χ be smooth on (0, 1), zero on (0, ½] and positive on (½, 1). On
+  Q = ((0, ½) × (0, 2)) ∪ ((0, 1) × (0, 1)) with Ω = 1, let r be 1 for u < ½ and
+  1 + χ(u)/(1 − v) for v < 1. Then U = (½, 1) and v* ≡ 1. The point (¼, 1) lies in form (d), since
+  ¼ ≤ ¾ and 1 ≤ v*(¾), but its causal future lies over [¼, ½) × [1, 2), where r ≡ 1, so it is not in
+  form (c). Here (i) holds and (ii) fails at that point.
+- (i) is needed. With the same χ, Ω = 1 and r = 1 + χ(u)/(1 − v) on the slit square
+  Q = (0, 1)² ∖ ({½} × [¼, 1)), again U = (½, 1), v* ≡ 1, and form (d) gives E = M. Future causal
+  curves from (¼, ¼) have u and v nondecreasing and cannot cross the slit, so they stay over
+  [¼, ½) × [¼, 1), where r ≡ 1, and that point is not in form (c). Here (ii) holds, as v < 1 on Q,
+  and (i) fails for (¼, ¼) ≤ (¾, ½).
 - Products: on M = Q × S² with g = g_Q + r²γ, J^±(A × S²) = J^±_Q(A) × S². Causal curves project to
   causal curves of Q, and causal curves of Q lift horizontally. So form (c) for the area radius is
   the preimage of the same form on Q.

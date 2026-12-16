@@ -456,11 +456,11 @@
      "id": "3.3",
      "kind": "definition",
      "name": "TauCeti.kerrSchildMetric",
-     "statement": "Kerr is e = Λ = 0 (Δ = r² − 2Mr + a²): subextremal |a| < M with r_± = M ± (M² − a²)^(1/2), extremal |a| = M > 0, superextremal |a| > M; interior r₋ < r < r₊ oriented with −∂_r future; extension across r₋ for 0 < |a| < M. Kerr–Schild: on ℝ × (ℝ³ ∖ D_a), r > 0 solving (x² + y²)/(r² + a²) + z²/r² = 1, ℓ = dt̄ + (r(x dx + y dy) + a(y dx − x dy))/(r² + a²) + (z/r)dz, g_KS = η + (2Mr³/(r⁴ + a²z²))ℓ ⊗ ℓ; Ψ : t̄ = v − r, x + iy = (r + ia)e^(iφ_*)sinθ, z = r cosθ maps {r > 0} onto ℝ × (ℝ³ ∖ D_a) with Ψ*ℓ = α_*, Ψ*g_KS = g_*. Boosted family P*g_KS for proper orthochronous Poincaré P. Rotated family R*g for a⃗ ∈ ℝ³, Ξ = 1 + Λ|a⃗|²/3 > 0, R e₃ = a⃗/|a⃗|, depending only on a⃗.",
+     "statement": "Kerr is e = Λ = 0 (Δ = r² − 2Mr + a²): subextremal |a| < M with r_± = M ± (M² − a²)^(1/2), extremal |a| = M > 0, superextremal |a| > M; interior r₋ < r < r₊ oriented with −∂_r future; extension across r₋ for 0 < |a| < M. Kerr–Schild: on ℝ × (ℝ³ ∖ D_a), r > 0 solving (x² + y²)/(r² + a²) + z²/r² = 1, ℓ = dt̄ + (r(x dx + y dy) + a(y dx − x dy))/(r² + a²) + (z/r)dz, g_KS = η + (2Mr³/(r⁴ + a²z²))ℓ ⊗ ℓ; Ψ : t̄ = v − r, x + iy = (r + ia)e^(iφ_*)sinθ, z = r cosθ maps {r > 0} onto ℝ × (ℝ³ ∖ D_a) with Ψ*ℓ = α_*, Ψ*g_KS = g_*. Boosted family P*g_KS for proper orthochronous Poincaré P. Rotated family R*g, the pull-back of g (parameter |a⃗|) by (t, r, ω) ↦ (t, r, Rω), for a⃗ ∈ ℝ³, Ξ = 1 + Λ|a⃗|²/3 > 0, R a⃗ = |a⃗|e₃, depending only on a⃗, with axis ±a⃗/|a⃗|.",
      "hypotheses": [
       "e = Λ = 0 for Kerr–Schild and boosts",
       "P(x) = Lx + c, L ∈ SO⁺(1,3)",
-      "R ∈ SO(3) acting on the S² factor"
+      "R ∈ SO(3) acting on the S² factor by ω ↦ Rω, with R a⃗ = |a⃗|e₃"
      ],
      "locator": {
       "source": "Vis07",
@@ -492,7 +492,7 @@
       {
        "name": "TauCeti.rotatedKerrNewmanDeSitter.wellDefined",
        "role": "invariance",
-       "statement": "R*g depends only on R e₃; a < 0 recovered by (θ, φ) ↦ (π − θ, −φ)."
+       "statement": "R*g depends only on R⁻¹e₃ = a⃗/|a⃗| (rotations with R a⃗ = |a⃗|e₃ differ by a rotation about e₃ on the left, and ∂_φ is Killing); rotational Killing field ω ↦ (a⃗/|a⃗|) × ω; R*ρ² = r² + (a⃗·ω)²; a < 0 recovered by (θ, φ) ↦ (π − θ, −φ)."
       }
      ],
      "tests": [
@@ -515,6 +515,11 @@
        "name": "subextremal",
        "kind": "computation",
        "statement": "M = 1, a = 0.6: r_± = 1.8, 0.2."
+      },
+      {
+       "name": "rotation_direction",
+       "kind": "convention",
+       "statement": "a⃗/|a⃗| = e₁: R₁ about e₂ with R₁e₃ = e₁ and R₂ = R₁T (T the quarter turn about e₃) both map e₃ to e₁ but pull cosθ back to −ω₁ and ω₂ (axes ±e₁, ±e₂); R₁⁻¹ and TR₁⁻¹ map e₁ to e₃ and give one metric with axis ±e₁."
       }
      ]
     },
@@ -966,7 +971,7 @@
      ],
      "locator": {
       "source": "RSR23",
-      "where": "Definition 1.1; Daf05 §5, §5.4; Kom13 Theorem 1.1, part III; DR08 §2.5.1; AKU26 Theorem I part 2"
+      "where": "Definition 1.1 (incompleteness; the term asymptotically flat null hypersurface is used there undefined and made precise here); Daf05 §5, §5.4; Kom13 Theorem 1.1, part III; DR08 §2.5.1; AKU26 Theorem I part 2"
      },
      "prerequisites": [
       "target:2.1",
@@ -1100,6 +1105,16 @@
        "name": "c_larger_than_d",
        "kind": "non-example",
        "statement": "Q = (0, 1)², Ω = 1, r = 1 + v/(1 − u): U = ∅, form (d) gives E = ∅, form (c) gives E = M."
+      },
+      {
+       "name": "condition_ii_needed",
+       "kind": "negative",
+       "statement": "χ smooth, 0 on (0, ½], > 0 on (½, 1); Q = ((0, ½) × (0, 2)) ∪ ((0, 1) × (0, 1)), Ω = 1, r = 1 for u < ½ and 1 + χ(u)/(1 − v) for v < 1: U = (½, 1), v* ≡ 1, (¼, 1) is in form (d) but its causal future lies where r ≡ 1; (i) holds, (ii) fails."
+      },
+      {
+       "name": "condition_i_needed",
+       "kind": "negative",
+       "statement": "Same χ and r = 1 + χ(u)/(1 − v) on Q = (0, 1)² ∖ ({½} × [¼, 1)), Ω = 1: U = (½, 1), v* ≡ 1, form (d) gives E = M, but causal curves from (¼, ¼) stay where r ≡ 1; (ii) holds, (i) fails for (¼, ¼) ≤ (¾, ½)."
       },
       {
        "name": "products",
