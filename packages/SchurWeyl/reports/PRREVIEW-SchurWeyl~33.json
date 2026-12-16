@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SchurWeyl~33",
+  "head": "6e8ac8eabeac72d39fe02b589472b8415f62e669",
+  "pr": 6701,
+  "folder": "RepresentationTheory/SchurWeyl",
+  "date": "2026-12-16",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 48 changed lines since 2eed295. Checked: the new §8.4 recomputed under both actions, its Checks, its Howe–Umeda locators (1.3′), (1.13)–(1.16), (11.1.1)–(11.1.3) at printed pp. 568, 569, 584 in the GDZ scan; its citations of §8.1, Layer 6 and ClassicalGroups §§2.2, 3.1, 3.3; the guide, scope, contract and reference lines; the PR text against the head. No target of the seeded sample lies in the changed or affected text. Findings: §8.4 restates TensorInductionAndFiniteGroupInputs §7.1 on main (its rewrite into a corollary of §8.4 stays in #3027), and the pinned Tau Ceti proves the decomposition, irreducibility and inequivalence (Howe/GeneralLinear.lean). Elaboration: 51 sorry warnings, no error; depcheck 37 roadmaps, 145 edges, 0 problems; all automatic checks passed, the inherited-gap note set aside as a false positive.",
+  "text": "7ff0301d58c8e6fa",
+  "supplier_gaps": "add"
+ }
+}
