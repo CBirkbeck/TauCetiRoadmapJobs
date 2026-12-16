@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15582 mistakes recorded on the board: 8762 misprints, 4100 errors, 2199 gaps, 521 unparsed bullets.
+15583 mistakes recorded on the board: 8763 misprints, 4100 errors, 2199 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -16016,6 +16016,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Theorem A proof ingredient, Lemma 4.1 proof, p.12 (Powell-Ray-Teichner line 579): the source says the newly contracted spheres are geometrically dual to fᵢ², which has not been defined; it should be Dᵢ², the capped gropes constructed in the preceding paragraph; affects the proof. Found by FourManifolds (ERRATA-FourManifolds at d09c2c0, 2026-10-24, codex gpt-6-astra).
 - **Misprint** at Theorem A proof, p.14 (Powell-Ray-Teichner line 689): the source says the auxiliary surfaces are are geometrically dual; it should be delete the duplicated verb; affects nothing. Found by FourManifolds (ERRATA-FourManifolds at d09c2c0, 2026-10-24, codex gpt-6-astra).
+
+## PPR09K
+
+- **Misprint** at the paragraph before Corollary 3.8, printed page 18: the source says the spectrum satisfies the conditions of a definition whose cross-reference was left unresolved; it should be Definition 2.1; affects nothing. Found by MotivicHomotopyAndCobordismDictionary (#35654 at 7f76675, 2026-12-16, claude fable).
 
 ## Pstragowski
 
