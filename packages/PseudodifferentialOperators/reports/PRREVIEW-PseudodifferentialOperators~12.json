@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PseudodifferentialOperators~12",
+  "head": "b8ec3cd25ba6646eb647e4d94df51a35deaad760",
+  "pr": 6636,
+  "folder": "PseudodifferentialOperators",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 36dba3e. Checked: the two rewritten Needs items of 7.1 and 7.3 against ComplexKahlerGeometry 5.4, 5.5 and 5.7 on main (3 citations resolved, all state what is used; 7.1 also uses 5.4, a small correction); record comparison with the merge base (9 layers, nothing removed or retitled, Suggested.lean unchanged); dependency check 0 problems; overlaps (one other open pull request, merges cleanly); the description against the head. The worker's targeted build passed and was not re-run. Sampled locator Atiyah-Singer I section 7 not readable (paywalled). Generated goals lists outside the folder set aside; seven commit-pinned links in untouched text are a format note.",
+  "text": "6c67b353a80547f0",
+  "supplier_gaps": "add"
+ }
+}
