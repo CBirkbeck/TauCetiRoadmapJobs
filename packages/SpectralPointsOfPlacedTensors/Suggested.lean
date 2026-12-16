@@ -282,8 +282,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 /-- README 8.1: the first intrinsic volume `W(S)` of a finite set `S` in a real inner product
 space: the Tau Ceti intrinsic volume `TauCeti.intrinsicVolume 1` (IntegralGeometryOfConvexBodies
 1.2) of the convex hull of `S`, read in `ℝ^d` through the standard orthonormal basis of the span
-`V` of `S`, `d = dim V`. There `V₁(K)` is the coefficient of `r^(d−1)` of the Steiner polynomial
-(interpolating `r ↦ vol(K + r B)` at `r = 0, …, d`) divided by the volume `κ_(d−1)` of the unit
+`V` of `S`, `d = dim V`. There `V₁(M)` is the coefficient of `r^(d−1)` of the Steiner polynomial
+(interpolating `r ↦ vol(M + r B)` at `r = 0, …, d`) divided by the volume `κ_(d−1)` of the unit
 ball of `ℝ^(d−1)`, and `0` when `d = 0`. -/
 def firstIntrinsicVolume (S : Finset E) : ℝ :=
   TauCeti.intrinsicVolume 1
