@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeriodsAndSpecialValues~26",
+  "head": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+  "pr": 4629,
+  "folder": "PeriodsAndSpecialValues",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 38 changed lines since 279a23c: 19 citations of MotivesAndAlgebraicCycles now name §§2.1–2.8 in place of Layer MC.2 (18 are main's lines from the merge, one is PS.1.9's own); the eight sections were read at this head and cover each citing section's use, none of which needs the crystalline realization §2.9; three conventions recomputed against §§2.6–2.7 (Tate period 2πi, geometric Frobenius on ℚ(−1), rank of h⁰(Spec F)); seeded sample lies outside the change; automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged, elaborates with sorry warnings only; pull request text consistent with the head; previous format notes N01, N02 carried.",
+  "text": "723217ecf2615ef2",
+  "supplier_gaps": "add"
+ }
+}
