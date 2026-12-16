@@ -22,11 +22,11 @@ Layer 1 groups legs along maps of party sets and sets up labels, wires, placed t
 - **Tensors.** A tensor on a finite type ι of parties is a Tau Ceti `TauCeti.CoordTensor K ι`: a dimension for each party and coordinates indexed by one `Fin` index per party. The direct sum ⊕ is the carrier's `+`, the Kronecker product ⊗ is its `*`, restriction ≤ is `TauCeti.CoordTensor.restrictLE` (one matrix per party), ≈ is mutual restriction, ⟨r⟩ is the unit tensor `Nat.unaryCast r`, and R is the tensor rank `TauCeti.CoordTensor.tensorRank`. k·T is the direct sum of k copies of T, which is ≈ ⟨k⟩ ⊗ T. T^⊗n is the n-fold Kronecker power.
 - **Formats and ordinary sums.** Two tensors on ι are of one format when they have the same dimensions. Their ordinary sum, always written + or Σ in prose and never confused with ⊕, adds coordinates. A tensor is nonzero when some coordinate is nonzero; this is exactly not being a restriction of the zero tensor, which has dimension 0 at every party.
 - **Spectral points.** For a finite type J of at least two parties, a spectral point on J over K is an element of `TauCeti.asymptoticSpectrum` for restriction on tensors on J (AsymptoticSpectra 1.2 and 3.1): additive under ⊕, multiplicative under ⊗, monotone under ≤ and equal to 1 at ⟨1⟩. Then F(0) = 0, F(⟨r⟩) = r and 1 ≤ F(T) ≤ R(T) for nonzero T (2.2).
-- **Junk values.** Prices are real functions on all tensors of a party type and are constrained only on nonzero tensors. Their values at zero tensors are junk, as the ranks of AsymptoticSpectra (Conventions, "Junk values") and BilinearComplexityAndBorderRank (Conventions, "Parties") have junk values.
+- **Junk values.** Prices are real functions on all tensors of a party type and are constrained only on nonzero tensors. Their values at zero tensors are junk, as the ranks of AsymptoticSpectra (Conventions, "Junk values") and BilinearComplexityAndBorderRank (Conventions, "Parties") have junk values. So a statement that a price equals or vanishes is about its values on nonzero tensors (4.2, 4.4). A price system, by contrast, takes the value 0 at every zero tensor (5.1), so two price systems that agree on nonzero tensors are equal, and the equalities and uniqueness statements of Layer 5 hold as equalities of functions.
 - **Units.** Logarithms are to base 2 and prices are in bits, as in AsymptoticSpectra 1.1 (factors 2^f(n)) and 3.3.
 - **Grouping order.** Merging several legs into one needs an order of the legs and an encoding of the product of their index sets as one `Fin` type. The design fixes `Fintype.equivFin` on each fibre and Mathlib's `finPiFinEquiv`. Every statement whose truth could depend on that choice is stated up to ≈; relabellings of indices give ≈ by `TauCeti.CoordTensor.antisymmRel_restrictLE_of_coeff_eq`.
 - **Sites.** Sites form a pseudometric space X. Points at distance 0 are not identified; the metric quotient is Mathlib's `SeparationQuotient` with `SeparationQuotient.instMetricSpace`. A finite set of sites is a `Finset X`, used as a party type through its subtype.
-- **Labels and wires.** For a nonempty finite set S of parties and q ≥ 1, Δ_S(q) shares one label with q values among the parties of S and has dimension 1 elsewhere (1.2). For parties a ≠ b, E_ab(q) is Δ_S(q) for S = {a, b}, the wire of level q between a and b; "binary" means q = 2.
+- **Labels and wires.** Δ_S(q), for q ≥ 1 and a nonempty set S of parties, is the unit tensor ⟨q⟩ on S padded to the whole party type (1.2). For parties a ≠ b, E_ab(q) is Δ_S(q) for S = {a, b}, the wire of level q between a and b; "binary" means q = 2.
 - **First intrinsic volume.** For a nonempty finite set S in a real inner product space, W(S) is the first intrinsic volume V₁ of the convex hull of S, computed in a linear isometric copy of a finite-dimensional subspace containing S (8.1). A segment has W equal to its length and a triangle half its perimeter. W is never called mean width: MeanWidthAndCauchyFormulas §3.1 gives that name to the average width, a dimension-dependent multiple of V₁ (IntegralGeometryOfConvexBodies 5.3).
 - **Intersecting submodularity.** A real function f on the finite subsets of a type is intersecting submodular if f(A ∪ B) + f(A ∩ B) ≤ f(A) + f(B) whenever A ∩ B is nonempty (7.1). Submodularity for all pairs, the Tau Ceti predicate `TauCeti.IsSubmodular`, fails for shared-bit prices (7.3).
 - **Four-point condition.** A pseudometric on four points 1, 2, 3, 4 satisfies Gromov's four-point condition when the largest of d(1,2) + d(3,4), d(1,3) + d(2,4) and d(1,4) + d(2,3) is attained at least twice.
@@ -370,7 +370,7 @@ Routes: Δ_S(q)^⊗m ≈ Δ_S(qᵐ), and the argument of 4.2 step 1 applies to q
 
 ### 4.4 Subsets and ordinary sums
 
-For S ⊆ J with at least two parties, T ↦ H(T padded to J) is a price on S of scale δ_H(S); by 4.2 it is δ_H(S)·log₂ of a spectral point on S when δ_H(S) > 0, and zero otherwise. If T₁, …, T_m are nonzero tensors on J of one format with dimension 1 outside S, δ_H(S) > 0 and the ordinary sum is nonzero, then H(Σ_i T_i) ≤ δ_H(S)·log₂ Σ_i 2^(H(T_i)/δ_H(S)) ≤ max_i H(T_i) + δ_H(S)·log₂ m. Cancellation in the sum is allowed.
+For S ⊆ J with at least two parties, T ↦ H(T padded to J) is a price on S of scale δ_H(S); by 4.2, on nonzero tensors it is δ_H(S)·log₂ of a spectral point on S when δ_H(S) > 0, and zero otherwise. If T₁, …, T_m are nonzero tensors on J of one format with dimension 1 outside S, δ_H(S) > 0 and the ordinary sum is nonzero, then H(Σ_i T_i) ≤ δ_H(S)·log₂ Σ_i 2^(H(T_i)/δ_H(S)) ≤ max_i H(T_i) + δ_H(S)·log₂ m. Cancellation in the sum is allowed.
 
 Locator: OAI26 Section 2.2, the paragraph on normalisation on subsets and display (2.3), pp. 8–9.
 
@@ -408,33 +408,34 @@ Flattening ranks across cuts; the average of two flattening ranks; four parties 
 
 ### 5.1 Price systems
 
-Let X be a pseudometric space. A price system H on X over K assigns to every finite S ⊆ X with at least two points a price H_S on S over K (4.1), and to every single point the zero function, such that:
+Let X be a pseudometric space. A price system H on X over K assigns to every finite S ⊆ X with at least two points a price H_S on S over K (4.1) that takes the value 0 at every zero tensor on S, and to every single point the zero function, such that:
 
 - (i) H_S′(T padded to S′) = H_S(T) for nonzero T whenever S ⊆ S′;
 - (ii) H_S(E_ab(2)) = d(a, b) for S = {a, b} with a ≠ b.
 
-The price of a placed tensor (T, x) is H(T; x) = H_S(T_x) for any finite S ⊇ x(I) with at least two points, and 0 if X has fewer than two points; by (i) it does not depend on S. The shared-bit price of a finite nonempty S is δ(S) = H_S(Δ_S(2)), with δ = 0 on single points. Formally a price system is a function on pairs of a finite set S and a tensor on the subtype of S, together with the two conditions.
+The price of a placed tensor (T, x) is H(T; x) = H_S(T_x) for any finite S ⊇ x(I) with at least two points, and 0 if X has fewer than two points; by (i) it does not depend on S. The shared-bit price of a finite nonempty S is δ(S) = H_S(Δ_S(2)), with δ = 0 on single points. Formally a price system is a function on pairs of a finite set S and a tensor on the subtype of S, vanishing at zero tensors and satisfying the two conditions.
 
 Locator: OAI26 Section 2.2, the definition of a spectral space (p. 8), which is the same notion for prices of all placements.
 
 *Needs:* 1.1, 1.3, 4.1–4.4; Mathlib `PseudoMetricSpace`.
 
-API, proved here: the wire function of every H_S is the pseudometric of X on S. The laws of 4.3 and 4.4 hold for H, with trees whose vertices lie anywhere in X: δ(S) ≤ the sum of d over the edges of any finite tree in X whose vertices include S, and |H(T; x) − H(T; y)| ≤ Σ_i d(x_i, y_i)·log₂ q_i. In the sum bound of 4.4 only δ(S) enters, for S containing the legs. Legs move between points at distance 0 at no cost.
+API, proved here: the wire function of every H_S is the pseudometric of X on S. The laws of 4.3 and 4.4 hold for H, with trees whose vertices lie anywhere in X: δ(S) ≤ the sum of d over the edges of any finite tree in X whose vertices include S, and |H(T; x) − H(T; y)| ≤ Σ_i d(x_i, y_i)·log₂ q_i. In the sum bound of 4.4 only δ(S) enters, for S containing the legs. Legs move between points at distance 0 at no cost. *Extensionality:* two price systems on X whose prices on each finite S agree at every nonzero tensor are equal, since both vanish at zero tensors.
 
 **Checks.**
 
-- Two points at distance ℓ > 0 carry exactly one price system, H(T) = ℓ·log₂ rank(T): by 4.2 the price on the pair is ℓ·log₂ F with F a spectral point on two parties, and the matrix rank is the only one (AsymptoticSpectra 3.2).
-- *Degenerate.* A one-point space carries only the zero system, and so does a two-point space at distance 0: there the scale is d(a, b) = 0 and 4.2 gives zero.
+- Two points at distance ℓ > 0 carry exactly one price system: H(T) = ℓ·log₂ rank(T) for nonzero T and H(T) = 0 for zero T. By 4.2 the price on the pair is ℓ·log₂ F on nonzero tensors with F a spectral point on two parties, the matrix rank is the only one (AsymptoticSpectra 3.2), and extensionality does the rest.
+- *Degenerate.* A one-point space carries only the zero system, and so does a two-point space at distance 0: there the scale is d(a, b) = 0, 4.2 gives zero on nonzero tensors, and the definition gives zero at zero tensors.
+- *Non-example: the value at zero tensors.* Without the normalisation, the function on two points at distance 0 that is 0 on nonzero tensors and 7 at every zero tensor is a price satisfying (i) and (ii), but it is not the zero system, and it differs from the pull-back of any system on the one-point metric quotient (5.3(b), (d)), which vanishes identically. The normalisation excludes it.
 
 ### 5.2 Finite models
 
-Let J be a finite type with at least two parties, F a spectral point on J and c ≥ 0. Then H_S(T) = c·log₂ F(T padded to J) is a price system on J with the pseudometric c·d_F, where d_F is the wire function of log₂ F. Conversely, a price system on a finite space X with δ(X) > 0 is the finite model of the spectral point 2^(H_X/δ(X)) at scale δ(X), and a price system with δ(X) = 0 is zero.
+Let J be a finite type with at least two parties, F a spectral point on J and c ≥ 0. Then H_S(T) = c·log₂ F(T padded to J) for nonzero T, and H_S(T) = 0 for zero T, is a price system on J with the pseudometric c·d_F, where d_F is the wire function of log₂ F. Conversely, a price system on a finite space X with δ(X) > 0 is the finite model of the spectral point 2^(H_X/δ(X)) (extended by 0 at zero tensors, 4.2) at scale δ(X), and a price system on a nonempty finite space X with δ(X) = 0 is zero.
 
 Locator: OAI26 Section 2.2 (pp. 8–9).
 
 *Needs:* 1.2, 4.2, 4.4, 5.1.
 
-Routes: the first statement is 4.4 for every S ⊆ J. Conversely, (i) gives H_S = H_X on padded tensors, 4.2 writes H_X = δ(X)·log₂ F, and (ii) gives d = δ(X)·d_F. If δ(X) = 0, then δ(S) ≤ δ(X) = 0 (1.2) and every H_S vanishes.
+Routes: the first statement is 4.4 for every S ⊆ J. Conversely, (i) gives H_S = H_X on nonzero padded tensors, 4.2 writes H_X = δ(X)·log₂ F on nonzero tensors, and (ii) gives d = δ(X)·d_F; both systems vanish at zero tensors, so they are equal by extensionality (5.1). If δ(X) = 0, then δ(S) ≤ δ(X) = 0 (1.2), so every H_S vanishes on nonzero tensors (4.2), and at zero tensors by definition.
 
 **Checks.**
 
@@ -455,7 +456,7 @@ Locator: OAI26 Section 2.2 (rescaling, p. 8, and the metric quotient, pp. 8–9)
 
 *Needs:* 1.1, 1.3, 4.2, 4.3, 5.1; Mathlib `Isometry`, `SeparationQuotient`, `SeparationQuotient.instMetricSpace`.
 
-Routes: (b) grouping preserves restriction, ⊗ up to ≈ and ordinary sums (1.1), so each (f*H)_S is a price; (i) follows from (τ ∘ σ)_* ≈ τ_*σ_*, and (ii) from d(f a, f b) = d(a, b), the case f a = f b having distance 0. (d) by transport (5.1), H_S(T_x) depends only on the classes of the sites, so H̄ is well defined on representatives. (e) (g ∘ f)_* ≈ g_* ∘ f_*.
+Routes: grouping is a bijection of coordinates, so it sends zero tensors to zero tensors and nonzero ones to nonzero ones (1.1); hence every system built here vanishes at zero tensors, and by extensionality (5.1) each equality in (d) and (e) is checked on nonzero tensors. (b) grouping preserves restriction, ⊗ up to ≈ and ordinary sums (1.1), so each (f*H)_S is a price; (i) follows from (τ ∘ σ)_* ≈ τ_*σ_*, and (ii) from d(f a, f b) = d(a, b), the case f a = f b having distance 0. (d) by transport (5.1), H_S(T_x) depends only on the classes of the sites, so H̄ is well defined on representatives and H_S agrees with (π*H̄)_S on nonzero tensors when π(S) has at least two points; when π(S) is a single point, the tree bound gives δ(S) = 0, so H_S vanishes on nonzero tensors (4.2), as (π*H̄)_S does. (e) (g ∘ f)_* ≈ g_* ∘ f_*.
 
 **Checks.**
 
@@ -694,7 +695,7 @@ Locators: OAI26 Lemma 5.4 (p. 26); Schneider's triangle theorem as recalled in S
 Route:
 
 1. If the span is not dense, Hahn–Banach gives a nonzero continuous functional vanishing on it, and the Tau Ceti Riesz representation writes it as integration against a regular signed measure μ on the sphere.
-2. *Hemispheres.* For s > 0, (max(0, ⟨v, u⟩, s⟨w, u⟩) − max(0, ⟨v, u⟩))/s tends to 1{⟨v, u⟩ ≤ 0}·max(0, ⟨w, u⟩) as s → 0, boundedly by ‖w‖. Both maxima are support functions of degenerate triangles. With −w in place of w, the restriction ν of μ to the closed hemisphere {⟨v, ·⟩ ≤ 0} annihilates |⟨w, ·⟩| for every w.
+2. *Hemispheres.* For s > 0, (max(0, ⟨v, u⟩, s⟨w, u⟩) − max(0, ⟨v, u⟩))/s tends to 1{⟨v, u⟩ ≤ 0}·max(0, ⟨w, u⟩) as s → 0, boundedly by ‖w‖. Both maxima are support functions of degenerate triangles, so μ annihilates each quotient and, by dominated convergence, the limit. Since max(0, x) + max(0, −x) = |x|, adding the limits for w and for −w gives ∫ |⟨w, u⟩| dν(u) = 0 for every w, where ν is μ restricted to the closed hemisphere {⟨v, ·⟩ ≤ 0}.
 3. *Even moments.* Average over w = y + G with G a standard Gaussian vector. For a unit vector u, E|⟨y + G, u⟩| = b(⟨y, u⟩) with b(t) = E|g + t| for a standard normal g. b is even and analytic with b″ = 2φ, φ the normal density, so all its even Taylor coefficients are nonzero. Replacing y by λy and comparing coefficients gives ∫ ⟨y, u⟩^(2k) dν(u) = 0 for all y and k.
 4. By polarisation the powers ⟨y, ·⟩^(2k) span the homogeneous polynomials of degree 2k; with ‖u‖² = 1 and Stone–Weierstrass, applied to f and to f(−·), ν annihilates every even continuous function. So ν(−B) = −ν(B), and ν vanishes on the open hemisphere {⟨v, ·⟩ < 0}, whose antipode carries no mass of ν.
 5. The open hemispheres {±u_i > 0} cover the sphere, so μ = 0, a contradiction.
@@ -725,7 +726,7 @@ Route. Fix S. Everything happens in the affine span of S, which is finite-dimens
 2. *Blow-up.* Let y be in the relative interior of conv S and V the direction space of its affine span. For finite S′ ⊆ V, h ↦ δ(y + hS′) is convex for small h ≥ 0 (by (i)) and vanishes at 0, so D(S′) = lim_(h↓0) δ(y + hS′)/h exists. D is positively homogeneous and satisfies the five laws on all of V. It is translation invariant: s ↦ D(S′ + sv) is convex on ℝ (by (i)) and bounded above by the spanning-tree bound, hence constant.
 3. *Minkowski subadditivity.* (i) for D with t = 1/2 and the family (2k, 2k′) over K × K′, with homogeneity, gives D(K + K′) ≤ D(K) + D(K′). With hull invariance for D and a finite set Q whose hull contains the unit ball, D(K) ≤ D(K′) + ε·D(Q) whenever conv K ⊆ conv K′ + ε·conv Q, so D is Lipschitz for the Hausdorff distance of hulls.
 4. *Segments.* D(K + {0, v}) ≤ D(K) + ‖v‖ by step 3. Conversely, K + {0, v, …, Nv} is the union of the translates K + {jv, (j + 1)v}, consecutive ones meeting in K + (j + 1)v; intersecting submodularity and translation invariance give N·D(K + {0, v}) − (N − 1)·D(K) ≥ D(K + {0, …, Nv}) ≥ N‖v‖, by monotonicity and (ii). Let N → ∞.
-5. *Triangles.* For a triangle T = {a, b, c}, the hull of T + (−T) is a translate of the hull of the sum of the edge sets {0, a − b}, {0, b − c}, {0, c − a}, so steps 2 and 4 give D(K + T + (−T)) = D(K) + 2W(T). By step 3 and (iii), D(K + T + (−T)) ≤ D(K + T) + W(T) and D(K + T) ≤ D(K) + W(T). Hence D(K + T) = D(K) + W(T).
+5. *Triangles.* For a triangle T = {a, b, c}, the hull of T + (−T) is the hull of the sum of the edge sets {0, a − b}, {0, b − c}, {0, c − a}: both support functions at u are the range of ⟨a, u⟩, ⟨b, u⟩, ⟨c, u⟩. So step 1 (for D) and step 4 give D(K + T + (−T)) = D(K) + 2W(T). By step 3 and (iii), D(K + T + (−T)) ≤ D(K + T) + W(T) and D(K + T) ≤ D(K) + W(T). Hence D(K + T) = D(K) + W(T).
 6. *Density.* By 8.2 in V, the support function of a finite K is a uniform limit of h_P − h_N with P and N Minkowski sums of triangles. Uniform closeness of support functions is Hausdorff closeness of hulls, so by steps 3 and 5 and the additivity and continuity of W (8.1), D(K) = W(K).
 7. *Back to δ.* g(t) = δ(y + t(S − y)) is convex on [0, 1] with g(0) = 0 and right derivative D(S − y) = W(S) at 0, so δ(S) = g(1) ≥ W(S). For the upper bound, g is Lipschitz (step 1), hence continuous at 1, and it suffices that g′₊(t) ≤ W(S) for t ∈ (0, 1). Let s₁, …, s_m be the points of S and s_k^t = y + t(s_k − y), a relative interior point. For small h > 0 and large R with hR ≤ t, adjoin to y + t(S − y) the finite sets Q_k = s_k^t + hR(S − s_k), which lie in its hull (free by step 1), and then the points s_k^(t+h) one at a time. By diminishing increments each step costs at most δ(Q_k ∪ {s_k^(t+h)}) − δ(Q_k). The blow-up at s_k^t (steps 2–6 there) evaluates this as h·(W(R(S − s_k) ∪ {s_k − y}) − W(R(S − s_k))) + o(h), the o(h) being for one fixed configuration. So g′₊(t) ≤ Σ_k (W(R(S − s_k) ∪ {s_k − y}) − W(R(S − s_k))) for every R.
 8. *R → ∞.* By 8.1 the k-th term is c·∫ max(0, ⟨s_k − y, u⟩ − R·h_(S−s_k)(u)) dσ(u), and h_(S−s_k) ≥ 0. As R → ∞ the integrand tends, boundedly, to ⟨s_k − y, u⟩ on the normal cone N_k of conv S at s_k, where h_(S−s_k) vanishes and ⟨s_k − y, u⟩ = h_(S−y)(u) ≥ 0, and to 0 elsewhere. The cones N_k cover the sphere and overlap in a null set, so the sum tends to c·∫ h_(S−y) dσ = W(S).
@@ -809,7 +810,7 @@ The crossing tensor X₁ and its two square terms; cut pseudometrics on four poi
 
 ArithmeticTensorPrices and ArithmeticTensorPricesPartII are planned roadmaps on prices over valued and number fields that build on this one. ArithmeticTensorPrices uses placed tensors (1.3), prices (4.1–4.4), price systems (5.1–5.3), the upper price (6.1–6.4), the crossing tensor and its square terms (9.1) and W (8.1). ArithmeticTensorPricesPartII uses every layer.
 
-Existing roadmaps could cite results here: AsymptoticSpectra 2.1 as the strict form of its duality and 3.5 next to its matrix multiplication tensor; BilinearComplexityAndBorderRank 3.4 for the bound of every spectral point by border rank; IntegralGeometryOfConvexBodies 8.3, a characterisation of V₁ of a kind other than Hadwiger's; MatroidOptimization 7.1 and 7.3, natural intersecting submodular functions that are not submodular. None of them supplies anything beyond the sections listed under Exact supplier contracts.
+Existing roadmaps could use results of this roadmap. AsymptoticSpectra could cite 2.1 here as the strict form of its duality, and 3.5 next to its matrix multiplication tensor; BilinearComplexityAndBorderRank could cite 3.4 here for the bound of every spectral point by border rank; IntegralGeometryOfConvexBodies could cite 8.3 here, a characterisation of V₁ of a kind other than Hadwiger's; MatroidOptimization could cite 7.1 and 7.3 here, natural intersecting submodular functions that are not submodular. None of them supplies anything beyond the sections listed under Exact supplier contracts.
 
 ## Scope and ownership
 

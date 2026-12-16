@@ -907,7 +907,7 @@
           "id": "5.1",
           "kind": "definition",
           "name": "PriceSystem",
-          "statement": "A price system on a pseudometric space X assigns a price H_S to each finite S ⊆ X with |S| ≥ 2 and zero to single points, compatible under padding and with H_S(E_ab(2)) = d(a, b) for S = {a, b}; H(T; x) = H_S(T_x) for S ⊇ x(I), and δ(S) = H_S(Δ_S(2)).",
+          "statement": "A price system on a pseudometric space X assigns a price H_S, taking the value 0 at zero tensors, to each finite S ⊆ X with |S| ≥ 2 and zero to single points, compatible under padding and with H_S(E_ab(2)) = d(a, b) for S = {a, b}; H(T; x) = H_S(T_x) for S ⊇ x(I), and δ(S) = H_S(Δ_S(2)).",
           "hypotheses": [
             "PseudoMetricSpace X"
           ],
@@ -933,18 +933,28 @@
               "name": "PriceSystem.laws",
               "role": "bound",
               "statement": "Tree bound with vertices anywhere in X, transport, and the sum bound with δ(S) for S containing the legs."
+            },
+            {
+              "name": "PriceSystem.ext",
+              "role": "characterisation",
+              "statement": "Two price systems on X whose prices on each finite S agree at every nonzero tensor are equal."
             }
           ],
           "tests": [
             {
               "name": "two_points",
               "kind": "characterisation",
-              "statement": "Two points at distance ℓ > 0 carry exactly one price system, ℓ·log₂ rank."
+              "statement": "Two points at distance ℓ > 0 carry exactly one price system: ℓ·log₂ rank on nonzero tensors and 0 at zero tensors."
             },
             {
               "name": "one_point",
               "kind": "degenerate",
-              "statement": "A point, or two points at distance 0, carry only the zero system."
+              "statement": "A point, or two points at distance 0, carry only the zero system (4.2 on nonzero tensors, the normalisation at zero tensors)."
+            },
+            {
+              "name": "zero_value_needed",
+              "kind": "non-example",
+              "statement": "Without the normalisation, the function on two points at distance 0 that is 0 on nonzero tensors and 7 at zero tensors satisfies (i) and (ii), is not the zero system and is no pull-back from the one-point quotient."
             }
           ]
         },
@@ -952,7 +962,7 @@
           "id": "5.2",
           "kind": "theorem",
           "name": "PriceSystem.finiteModel",
-          "statement": "For a spectral point F on finite J (|J| ≥ 2) and c ≥ 0, H_S(T) = c·log₂ F(T padded) is a price system on (J, c·d_F); every price system on a finite X with δ(X) > 0 is the finite model of 2^(H_X/δ(X)) at scale δ(X), and one with δ(X) = 0 is zero.",
+          "statement": "For a spectral point F on finite J (|J| ≥ 2) and c ≥ 0, H_S(T) = c·log₂ F(T padded) for nonzero T and 0 for zero T is a price system on (J, c·d_F); every price system on a finite X with δ(X) > 0 equals the finite model of 2^(H_X/δ(X)) at scale δ(X), and one on a nonempty finite X with δ(X) = 0 is zero, as functions.",
           "hypotheses": [
             "2 ≤ Fintype.card J",
             "0 ≤ c"
@@ -971,7 +981,7 @@
             {
               "name": "PriceSystem.eq_finiteModel",
               "role": "characterisation",
-              "statement": "A price system on a finite space with δ(X) > 0 is a finite model."
+              "statement": "A price system on a finite space with δ(X) > 0 equals a finite model; both vanish at zero tensors."
             }
           ],
           "tests": [
@@ -991,7 +1001,7 @@
           "id": "5.3",
           "kind": "construction",
           "name": "PriceSystem.comap",
-          "statement": "Rescaling t·H on (X, t·d); pull-back along a distance-preserving f : Y → X by grouping along f; restriction to subsets; descent to the metric quotient with H = π*H̄; price embeddings, closed under identities and composition.",
+          "statement": "Rescaling t·H on (X, t·d); pull-back along a distance-preserving f : Y → X by grouping along f; restriction to subsets; descent to the metric quotient with H = π*H̄; price embeddings (f*H = H′), closed under identities and composition, with π one of them. Every system built here vanishes at zero tensors, so these are equalities of functions.",
           "hypotheses": [
             "Isometry f",
             "0 < t"
@@ -1019,7 +1029,7 @@
             {
               "name": "PriceSystem.descend",
               "role": "construction",
-              "statement": "H descends to SeparationQuotient X."
+              "statement": "H descends to SeparationQuotient X, with H = π*H̄."
             },
             {
               "name": "PriceEmbedding.comp",
