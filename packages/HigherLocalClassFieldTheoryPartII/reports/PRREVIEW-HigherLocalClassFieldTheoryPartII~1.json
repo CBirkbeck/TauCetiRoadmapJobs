@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HigherLocalClassFieldTheoryPartII~1",
+  "head": "921ff7cb5ab6c2f1ef9a6f932d9fe6fdb3f29f96",
+  "pr": 1813,
+  "folder": "HigherLocalClassFieldTheoryPartII",
+  "date": "2026-12-16",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 4,
+  "notes": "Full review. Sample: all 15 seeded targets read against Kato 2000 (arXiv math/0012150) and Kurihara 2000 (arXiv math/0012136); Kato 1980, Kato 1982 and the other references not read. Adversarial table with computed values; 26 cross-roadmap citations resolved on main and in this pull request; dependency check 0 problems; targeted build succeeded with sorry the only warning; #check of all declarations and one-tactic probe run. Findings: corestriction for inseparable extensions (R01), false Check at n = 0 (R02), Kato's group in characteristic two shared with QuadraticFormInvariantsPartII 3.1 and the unstated differential presentation (R03), undefined targets of 4.1-4.4 and Lemma 14 without its hypothesis (R04). One automatic check set aside as a false positive (a code span over a line break).",
+  "text": "2642d1166b540625",
+  "supplier_gaps": "add"
+ }
+}
