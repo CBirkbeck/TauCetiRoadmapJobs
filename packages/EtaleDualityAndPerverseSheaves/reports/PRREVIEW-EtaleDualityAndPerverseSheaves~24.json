@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheaves~24",
+  "head": "9cba1d103a2df66faf8d7b1a3ffbd4a2d575c390",
+  "pr": 6510,
+  "folder": "EtaleDualityAndPerverseSheaves",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 39a3c85: the added locator sentence of §1.4 read against Milne-LEC Theorem 23.4, p. 142 (true: algebraically closed field, proof omitted); the sampled target §1.4 checked there; its three supplier citations resolved at this head; the title and description read against the head (one miscount in the title, C01); previous C01 repaired, previous C02 carried; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 7 sorry warnings and no error.",
+  "text": "47ea4fa318ddca32",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9cba1d103a2df66faf8d7b1a3ffbd4a2d575c390",
+   "head": "1bdc34c2c07b0e9d3c3f3df148603ab23dc5a335",
+   "findings": 2,
+   "lines": 17,
+   "folders": [
+    "EtaleDualityAndPerverseSheaves"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "0c8041ea30363661",
+   "to": "6332d20b267e978a"
+  }
+ }
+}
