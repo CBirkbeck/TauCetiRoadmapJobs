@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartIII~16",
+  "head": "3ec8b4d11b80619b3d8da9e5050bcb8b31782d1c",
+  "pr": 6696,
+  "folder": "AnalyticNumberTheoryPartIII",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 151 changed lines since 2eed295. Checked: new section 8.2a (statement, route and four Checks recomputed; robinson1944 p. 795 read) against the Tau Ceti pin (Annulus/ThreeCircles.lean proves all three clauses) and against RiemannHypothesisStatementsAndConsequences 3.2a on main (same theorem, owned there) - R01 (P2, two owners); the In Tau Ceti lines of 13.1 and 13.2 (all 23 names exist at f98bd9c, statements identical); removal of the five Layer 13 declarations from Suggested.lean (README keeps the statements; no roadmap cites them); Mathlib three-lines contract at the pin; ToeplitzOperators 1.2 citation; description (C01). Seeded sample: only 8.2a falls in changed text; 8.2 and 8.3 locators spot-checked; the rest untouched. Automatic checks: worker run passed; rerun flagged only the PR's own six other folders (set aside); depcheck 38 roadmaps, 149 edges, 0 problems; Suggested.lean elaborates with 26 sorry warnings only. Previous C01 repaired, previous N01 not repaired (carried).",
+  "text": "0ccd85454734e028",
+  "supplier_gaps": "add"
+ }
+}
