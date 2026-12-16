@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorTriangularGeometryDictionary~4",
+  "head": "c6cafabd6c866d1b45b77d15fb838e85060ebcdf",
+  "pr": 6567,
+  "folder": "TensorTriangularGeometryDictionary",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 311e255; this round checks the pull request's title and description against the head. Checked: the previous small correction (validation clause) is repaired; the DGAInfinity addition against the base is the same 46 lines after the merge of main and merges cleanly with main; the description's dependency paragraph against the README's citations of LocalizationOfDGCategories (sections 0.3, 3.3, 5.1 present at the head of #3788) and against main; the summary block against the Lean signatures, where one sentence (no shift compatibility assumed) is contradicted by the CommShift2Int hypothesis, opened at the pinned Mathlib (one small correction); one format note carried (8.1(v)). Suggested.lean elaborates with four sorry warnings only; dependency check 0 problems; the worker's automatic checks all pass; the seeded sample falls in no changed passage.",
+  "text": "c9b318500facacaa",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c6cafabd6c866d1b45b77d15fb838e85060ebcdf",
+   "head": "c6cafabd6c866d1b45b77d15fb838e85060ebcdf",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "284ca46ae5292626",
+   "to": "c9b318500facacaa"
+  }
+ }
+}
