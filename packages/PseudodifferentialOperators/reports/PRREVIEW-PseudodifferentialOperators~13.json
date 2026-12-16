@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PseudodifferentialOperators~13",
+  "head": "b8ec068bd6f8988937079804f8d54a1a8348b734",
+  "pr": 6636,
+  "folder": "PseudodifferentialOperators",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 55 changed lines since b8ec3cd: the change is PROGRESS.md and STATUS.md only, generated reports merged from main and byte-identical to main's; README and Suggested.lean unchanged. Checked: the previous review had no finding, its C01 (7.1 Needs omits ComplexKahlerGeometry 5.4) is carried, N01 (commit-pinned links) carried; the 3 supplier citations of the rewritten Needs lines resolved again on main; record comparison (9 layers kept); dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry warnings only; no change outside the pull request's own folders; pull-request text agrees with the head. No sampled section falls in the changed lines; no source locator read.",
+  "text": "d0a9e0c6214ad336",
+  "supplier_gaps": "add"
+ }
+}
