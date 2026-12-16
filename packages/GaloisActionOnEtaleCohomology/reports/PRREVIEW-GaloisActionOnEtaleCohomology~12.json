@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisActionOnEtaleCohomology~12",
+  "head": "20775ea3bdfce12e583bc5c8ee98f9669f07e008",
+  "pr": 6716,
+  "folder": "GaloisActionOnEtaleCohomology",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 28 changed lines since 4600424. Checked every changed passage: the new finiteness theorem of 4.4 against huber2007 Corollary 5.6 (hypotheses, degenerate cases, negative controls); the new paragraph of 3.1 against ClassicalAdicEtaleCohomology 1.11 at the head, with the disjoint-union example recomputed; the PadicPeriodRings description against main; all supplier citations of the changed sections resolved. Seeded sample checked where it falls in changed text (3.1, 4.4). Automatic checks all passed; Suggested.lean elaborates with one sorry warning; dependency check 0 problems; no layer, item or declaration removed; nothing changed outside the pull request's folders. Two small corrections (placement of the new theorem; its missing route and Needs line) and three format notes, none blocking.",
+  "text": "795dbc96a92910bd",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "20775ea3bdfce12e583bc5c8ee98f9669f07e008",
+   "head": "54bf9105b3c0123c7b1f5ad215164d4dfca16782",
+   "findings": 2,
+   "lines": 15,
+   "folders": [
+    "GaloisActionOnEtaleCohomology"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: ClassicalAdicEtaleCohomology should gain a §11.4 at the end of Layer 11, after §11.3 (`TauCetiRoadmap/ClassicalAdicEtaleCohomology/README.md`, line 5813 at the head; the id 11.4 is free there).",
+    "where": "ClassicalAdicEtaleCohomology Layer 11, new §11.4 holding Huber's finiteness theorem",
+    "raised": "PRREVIEW-GaloisActionOnEtaleCohomology~12"
+   }
+  ]
+ }
+}
