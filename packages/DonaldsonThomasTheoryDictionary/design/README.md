@@ -484,16 +484,16 @@ duality, perverse sheaves), §1.6 (the same on complex analytic spaces); SchemeA
 ### 3.2 The perverse sheaf of vanishing cycles
 
 Let U be a smooth complex scheme or a complex manifold, f : U → ℂ regular or holomorphic, and
-X = Crit(f) (BBDJS15 Definition 2.12 with (2.6)–(2.7), p. 12; Theorem 2.13, p. 13; Example 2.14,
-pp. 13–14).
+X = Crit(f) (BBDJS15 Theorem 2.11 (iv), p. 11; Definition 2.12 with (2.6)–(2.7), p. 12; Theorem
+2.13, p. 13; Example 2.14, pp. 13–14).
 
 - **Definition.** f is locally constant on X, with values f(X). Then
   PV_(U,f) = ⊕_(c ∈ f(X)) pφ_(f−c)(ℚ_U[dim U])|_(X_c), where X_c is the part of X on which f = c.
   It is a perverse sheaf on X.
 - **Duality and monodromy.** σ_(U,f) : PV_(U,f) ≅ 𝔻_X(PV_(U,f)) is induced by the self-duality of
-  ℚ_U[dim U] and the commutation of pφ with 𝔻. The twisted monodromy is
-  τ_(U,f) = (−1)^(dim U)·M_(U,f), with M the monodromy of MixedHodgeModulesAndIrregularHodgeTheory
-  §1.4.
+  ℚ_U[dim U] and the natural isomorphisms pφ_(f−c)∘𝔻_U ≅ 𝔻_(U_c)∘pφ_(f−c), with U_c = f⁻¹(c)
+  (BBDJS15 Theorem 2.11 (iv), cited). The twisted monodromy is τ_(U,f) = (−1)^(dim U)·M_(U,f), with
+  M the monodromy of MixedHodgeModulesAndIrregularHodgeTheory §1.4.
 - **Thom–Sebastiani.** PV_(U×V, f⊞g) ≅ PV_(U,f) ⊠ PV_(V,g), compatibly with σ and τ (BBDJS15
   Theorem 2.13, cited).
 
@@ -561,19 +561,35 @@ loci).
 
 ### 3.4 Perverse sheaves on Artin stacks and the DT perverse sheaf of a d-critical stack
 
-Let X be an Artin ℂ-stack, locally of finite type (BBBJ15 Theorem 4.2, p. 34; Definition 4.6,
-pp. 39–40; Theorem 4.8, pp. 41–42).
+Let X be an Artin ℂ-stack, locally of finite type (BBBJ15 Lemma 3.17 with (3.13), pp. 27–28;
+Theorem 4.2, p. 34; Proposition 4.3 (b), p. 35; Proposition 4.5, p. 36; Definition 4.6, pp. 39–40,
+and §4.3, pp. 40–41; Theorem 4.8, pp. 41–42).
 
 - **Perverse sheaves on stacks.** A perverse sheaf P on X assigns to every smooth t : T → X from a
   scheme a perverse sheaf P(T, t) on T. To every 2-commutative triangle with φ : T → U smooth of
   relative dimension d it assigns an isomorphism φ^*[d](P(U, u)) ≅ P(T, t). These isomorphisms
   satisfy the cocycle condition for composites. Morphisms are compatible families of morphisms.
-- **Stack property (cited).** Perverse sheaves form a stack in the smooth topology, and this
-  category is equivalent to perverse sheaves on X in the Laszlo–Olsson sense (BBBJ15 Theorem 4.2
-  and Theorem 4.8).
-- **DT perverse sheaf.** For an oriented d-critical stack (X, s, K^(1/2)), the DT perverse sheaf
-  assigns to t : T → X the DT perverse sheaf of (T, t^⋆s) with the induced orientation, with its Σ
-  and T. It exists and is unique up to canonical isomorphism (BBBJ15 Theorem 4.8, cited).
+- **Stack property (cited).** Perverse sheaves on a scheme form a stack in the smooth topology
+  (BBBJ15 Theorem 4.2, cited). Hence the category above is abelian, glues along smooth covers by
+  schemes or by stacks, and on a scheme X evaluation on id_X identifies it with perverse sheaves on
+  X (BBBJ15 §4.3, (a)–(c), p. 40). BBBJ15 Definition 4.6 allows ℚ-coefficients over ℂ, as here.
+  Built instead from étale perverse sheaves on schemes with coefficients ℤ_ℓ, ℚ_ℓ, ℚ̄_ℓ or a ring of
+  positive characteristic, the same category is equivalent to the perverse sheaves on X of Laszlo
+  and Olsson (BBBJ15 §4.3, p. 41, and the last part of Theorem 4.8, p. 42). No such comparison is
+  asserted for the rational coefficients of this layer, and none is used.
+- **DT perverse sheaf.** Let (X, s, K^(1/2)) be an oriented d-critical stack. For smooth t : T → X
+  from a scheme, (T, t^⋆s) carries the orientation t_red^*(K^(1/2)) ⊗ (Λ^top T^*_(T/X))|_(T_red),
+  whose square is K_(T,t^⋆s) by the pullback formula of 2.4 (BBBJ15 Lemma 3.17). The DT perverse
+  sheaf P assigns to t the DT perverse sheaf of 3.3 of (T, t^⋆s) with this orientation, with its
+  duality and monodromy. To a triangle with φ : T → U smooth of relative dimension d it assigns the
+  isomorphism Δ_φ : φ^*[d](P(U, u)) ≅ P(T, t) of BBBJ15 Proposition 4.5. Δ_φ is characterised on
+  critical charts (R, U′, f, i) of T and (S, V, g, j) of U with φ(R) ⊆ S and a smooth Φ : U′ → V of
+  relative dimension d with f = g∘Φ and Φ∘i = j∘φ: through the isomorphisms ω of 3.3 it is the
+  smooth-pullback isomorphism Φ^*[d](PV_(V,g)) ≅ PV_(U′,f) on Crit(f) of BBBJ15 Proposition 4.3 (b),
+  restricted to R, tensored with the natural isomorphism φ^*(Q_(S,V,g,j)) ≅ Q_(R,U′,f,i) of the
+  bundles of 2.4. It carries duality and monodromy to duality and monodromy, and for a further
+  smooth ψ : U → U″ over X, Δ_(ψ∘φ) = Δ_φ∘φ^*[d](Δ_ψ) (BBBJ15 Proposition 4.5, cited). These data
+  form a perverse sheaf on X with duality and monodromy (BBBJ15 Theorem 4.8, cited).
 
 *Needs:* 2.3, 2.4, 3.3; MixedHodgeModulesAndIrregularHodgeTheory §1.2 (smooth pullback);
 SchemeAndStackFoundations §§1.18–1.21.
@@ -582,9 +598,11 @@ SchemeAndStackFoundations §§1.18–1.21.
 
 - For X a scheme, evaluation on the atlas id_X identifies perverse sheaves on X in this sense with
   perverse sheaves on X, and the DT perverse sheaf with that of 3.3.
-- On B𝔾_m with s = 0, P(pt) = ℚ. Along the smooth map 𝔾_m → pt of relative dimension 1, the
-  gluing isomorphism identifies ℚ_(𝔾_m)[1] with the DT perverse sheaf of (𝔾_m, 0), as 3.3
-  requires.
+- On B𝔾_m with s = 0 and K^(1/2) = 𝔤 (2.4), the atlas t : pt → B𝔾_m has T^*_(pt/B𝔾_m) = 𝔤^∨, so the
+  induced orientation of pt is 𝔤 ⊗ 𝔤^∨ = O and P(pt) = ℚ. For φ : 𝔾_m → pt, of relative dimension 1,
+  the relative cotangent bundle of t∘φ is an extension of K_(𝔾_m) by 𝔤^∨, so the induced orientation
+  is K_(𝔾_m), Q is trivial, and Δ_φ identifies φ^*[1]ℚ = ℚ_(𝔾_m)[1] with the DT perverse sheaf of
+  (𝔾_m, 0), as 3.3 requires.
 - The shift [d] in the gluing maps is needed: φ^*(P) for P perverse on U is perverse on T only up
   to the shift by the relative dimension.
 
@@ -1147,14 +1165,17 @@ p. 13, §4.3, p. 21, and Example 4.16, p. 22).
 - **Hall product.** For [U → 𝔐] and [V → 𝔐] in K(St/𝔐), the product is [W → 𝔐], where
   W = (U × V) ×_(𝔐×𝔐) 𝔐(2) along (a₁, a₂), so that the subobject comes first, and W maps to 𝔐
   by b. The same formula defines the product on S̲F̲(𝔐), and on SF(𝔐) since b is representable.
-- **Unit and associativity.** The unit is [𝔐₀ ⊆ 𝔐], the substack of the zero object. On S̲F̲(𝔐)
-  and SF(𝔐) the product is associative with this unit (JOY07A Theorem 5.2, cited), under JOY07A
-  Assumption 3.4, which holds for both families of A (JOY07C p. 13, with §4.3 for quivers with
-  relations and Example 4.16 for a projective K-scheme; its Assumption 3.7 contains JOY07A's). The
-  product on K(St/𝔐) is induced from that on S̲F̲(𝔐), since (a₁, a₂) : 𝔐(2) → 𝔐 × 𝔐 is of finite
-  type (JOY07A Theorem 3.6 (c)) and pushforward, pullback along morphisms of finite type and the
-  Künneth map descend to K(St/−) (BRI12 §3.5, stated over ℂ); so it is associative with the same
-  unit. BRI12 Theorem 4.3 states this over ℂ for coherent sheaves on a smooth projective variety.
+- **Unit and associativity.** The unit is [𝔐₀ ⊆ 𝔐], the substack of the zero object. On S̲F̲(𝔐) and
+  SF(𝔐) the product is associative with this unit (JOY07A Theorem 5.2, cited). The theorem is stated
+  under JOY07A Assumptions 2.11 and 3.4. Assumption 2.11, a motivic invariant Υ with values in Λ,
+  enters only its variants with coefficients Υ, Λ, which are not used here, and Definition 5.1
+  defines the product on S̲F̲ and SF under Assumption 3.4 alone. Assumption 3.4 holds for both
+  families of A (JOY07C p. 13, with §4.3 for quivers with relations and Example 4.16 for a
+  projective K-scheme; its Assumption 3.7 contains JOY07A's). The product on K(St/𝔐) is induced from
+  that on S̲F̲(𝔐), since (a₁, a₂) : 𝔐(2) → 𝔐 × 𝔐 is of finite type (JOY07A Theorem 3.6 (c)) and
+  pushforward, pullback along morphisms of finite type and the Künneth map descend to K(St/−) (BRI12
+  §3.5, stated over ℂ); so it is associative with the same unit. BRI12 Theorem 4.3 states this over
+  ℂ for coherent sheaves on a smooth projective variety.
 
 *Needs:* 4.2, 4.4, 6.1; ComplexComparisonPartII §C3.2c (the stack of coherent sheaves);
 SchemeAndStackFoundations §4.14 (Quot schemes).
@@ -1329,29 +1350,80 @@ for the relative CoHA).
 ### 7.2 The categorical Hall product
 
 Let Q be a finite quiver, and W a potential on Q with Crit(Tr(W_d)) ⊆ Tr(W_d)⁻¹(0) on Rep_d(Q) for
-every d, as when W lies in the two-sided ideal generated by its cyclic derivatives (PAD23 §2.1,
-p. 13, where this is assumed throughout; §2.10, p. 20; §§2.12–2.13 with Theorem 2.13, pp. 24–25;
-Definition 3.1, p. 29; PT24C3 (1.6), p. 3; DM20 p. 33).
+every d, as when W lies in the two-sided ideal generated by its cyclic derivatives (PAD23 §1.13,
+p. 12; §2.1, p. 13, where this is assumed throughout; §2.8, p. 17; §2.10, p. 20; §§2.12–2.13 with
+Theorem 2.13, pp. 24–25; §3.1 with Definition 3.1, pp. 28–29; PT24C3 (1.6), p. 3; DM20 p. 33).
 
-- **Without potential.** On bounded derived categories of coherent sheaves on the quotient stacks,
-  the categorical Hall product D^b(𝔐_d) ⊗ D^b(𝔐_e) → D^b(𝔐_(d+e)) is F ⊠ G ↦ Rp_*q^*(F ⊠ G).
-  q is smooth, so q^* is exact; p is proper and representable, so Rp_* preserves bounded coherent
-  complexes.
-- **With potential.** Let 𝔐⁰_d ⊆ 𝔐_d be the classical zero fibre of Tr(W_d), and D_sg its
-  singularity category D^b coh/Perf, a Verdier quotient. The product precomposes the same
-  correspondence on the zero fibres with the Thom–Sebastiani equivalence for D_sg (PAD23 Theorem
-  2.13, cited).
+- **Derived categories of the quotient stacks.** Let 𝔛 = [X/G] be the quotient of an affine ℂ-scheme
+  X of finite type by an affine algebraic group G, such as 𝔐_d, 𝔐_(d,e) = [Rep_(d,e)/G_(d,e)] of 4.2
+  and their zero fibres below. D^b(𝔛) is the full subcategory of Mathlib's `DerivedCategory` of the
+  abelian category of quasi-coherent modules on 𝔛 (SchemeAndStackFoundations §1.22) on the bounded
+  complexes whose cohomology objects are coherent, that is, correspond under the presentation
+  equivalence of §1.22 to G-equivariant O(X)-modules that are finitely generated. As X is affine,
+  the bounded-below derived category of that abelian category is the bounded-below part of the
+  quasi-coherent derived category of the stack 𝔛 (QuasicoherentSheavesOnPrestacks §7.4 (b) and (d)).
+  Perf(𝔛) ⊆ D^b(𝔛) is the full subcategory of complexes whose pullback to X is perfect.
+- **Without potential.** The categorical Hall product D^b(𝔐_d) ⊗ D^b(𝔐_e) → D^b(𝔐_(d+e)) is F ⊠ G ↦
+  Rp_*q^*(F ⊠ G), with ⊠ the external tensor product over ℂ, which is exact in each variable. q is
+  smooth, so its pullback (§1.22) is exact and preserves coherence. Rp_* is the right derived
+  functor, on bounded-below complexes, of the quasi-coherent pushforward along p (§1.22); injective
+  resolutions exist by the next item, and by that item Rp_* maps D^b(𝔐_(d,e)) into D^b(𝔐_(d+e)).
+- **Proper pushforward.** A point of 𝔐_(d,e) over T is a G_(d,e)-torsor with an equivariant map to
+  Rep_(d,e) (SchemeAndStackFoundations §1.21). So the base change of p along the atlas
+  Rep_(d+e) → 𝔐_(d+e), a G_(d+e)-torsor, is p̃ : Y_(d,e) = G_(d+e) ×^(G_(d,e)) Rep_(d,e) →
+  Rep_(d+e), [g, x] ↦ g·x, and 𝔐_(d,e) = [Y_(d,e)/G_(d+e)]. p̃ is the projection of a closed
+  subscheme of (G_(d+e)/G_(d,e)) × Rep_(d+e), so it is projective, with fibres of dimension at most
+  dim(G_(d+e)/G_(d,e)) = Σ_i d_i e_i. For K bounded below, the pullback of Rp_*K to Rep_(d+e) is
+  Rp̃_* (SchemeAndStackFoundations §2.18) of the pullback of K to Y_(d,e). Indeed, pullback to the
+  atlas forgets the G_(d+e)-equivariance; it is exact, with exact right adjoint the coinduction F ↦
+  a_*pr^*F along the action and projection maps a, pr : G_(d+e) × Y_(d,e) → Y_(d,e). So coinduced
+  modules of injectives are injective, every equivariant module embeds in the coinduced module of an
+  injective quasi-coherent module J, and every equivariant injective is a direct summand of such a
+  coinduced module. Such a J is a direct summand of a finite sum of pushforwards, from affine opens
+  of the Noetherian Y_(d,e), of sheaves of injective modules, which are flasque (Tau Ceti
+  `TauCeti.AlgebraicGeometry.isFlasque_tilde_of_injective`), so J is p̃_*-acyclic. Its coinduced
+  module is p̃_*-acyclic too: a is affine and p̃∘a = a′∘(id × p̃), with a′ the action on Rep_(d+e),
+  also affine, so its higher direct images are those of pr^*J along id × p̃, pushed forward by a′,
+  and these vanish by flat base change along the projection G_(d+e) × Rep_(d+e) → Rep_(d+e)
+  (SchemeAndStackFoundations §2.6). So an injective resolution of K pulls back to a p̃_*-acyclic
+  resolution, and pushforward along p commutes with pullback to the atlas (SchemeAndStackFoundations
+  §1.22a, *QCoh.flatBaseChange*). Hence Rp_* maps D^b(𝔐_(d,e)) into D^b(𝔐_(d+e)), since coherence
+  and boundedness are read on the atlases, and R^j p̃_* of a coherent module is coherent (Tau Ceti
+  `AlgebraicGeometry.Scheme.Hom.isFinitePresentation_higherDirectImage_of_isProper`) and vanishes
+  for j > Σ_i d_i e_i (SchemeAndStackFoundations §2.6). The same holds for the base change of p to
+  the zero fibres below, whose atlas map is the restriction of p̃ over the zero fibre of
+  Tr(W_(d+e)). PAD23 (§1.13, §2.8 and Definition 3.1) uses this pushforward on quotient stacks
+  without proof.
+- **With potential.** Let 𝔐⁰_d ⊆ 𝔐_d be the classical zero fibre of Tr(W_d), the quotient of the
+  zero fibre of Tr(W_d) on Rep_d, and D_sg(𝔐⁰_d) = D^b(𝔐⁰_d)/Perf(𝔐⁰_d) its singularity category, a
+  Verdier quotient. The product precomposes the same correspondence on the zero fibres, whose
+  pullback and proper pushforward descend to singularity categories (PAD23 §2.13), with the
+  Thom–Sebastiani equivalence for D_sg (PAD23 Theorem 2.13, cited).
 - **Grading.** The central 𝔾_m of G_d acts trivially on Rep_d, so objects of D^b(𝔐_d) split by
   central weight.
 
-*Needs:* 4.2; SchemeAndStackFoundations §1.22 (quasi-coherent sheaves on stacks), §2.18 (derived
-categories); EnhancedDerivedSheaves E5:presentability.3 (Verdier quotients); StablePeriodicCurved
-§2.4 (singularity categories), Layer 7 (matrix factorisations).
+*Needs:* 4.2; SchemeAndStackFoundations §1.21 (quotient stacks and their points), §1.22
+(quasi-coherent modules on stacks, pullback, pushforward and the presentation equivalence), §1.22a
+(flat base change of pushforward), §2.6
+(flat base change and the fibre-dimension bound for higher direct images), §2.18 (derived categories
+and total direct images of schemes); QuasicoherentSheavesOnPrestacks §7.4 (bounded-below derived
+categories of classical quotient stacks); Mathlib `DerivedCategory`; Tau Ceti
+`AlgebraicGeometry.Scheme.Hom.isFinitePresentation_higherDirectImage_of_isProper`,
+`TauCeti.AlgebraicGeometry.isFlasque_tilde_of_injective`;
+EnhancedDerivedSheaves E5:presentability.3 (Verdier quotients); StablePeriodicCurved §2.4
+(singularity categories), Layer 7 (matrix factorisations).
 
 **Checks.**
 
 - For Q with one vertex and no arrows, O_(BGL_d) * O_(BGL_e) = Rp_*O_(BP), with P the parabolic.
-  Since RΓ(Gr(d, d + e), O) = K in degree 0, this is O_(BGL_(d+e)).
+  Here Y_(d,e) = Gr(d, d + e) and p̃ is its map to a point, so the pullback of the product to the
+  point is RΓ(Gr(d, d + e), O) = ℂ in degree 0, with trivial action: the product is O_(BGL_(d+e)).
+- For one vertex and d = e = 1, 𝔐_(1,1) = BB with B ⊂ GL₂ upper triangular, and p̃ : GL₂/B = ℙ¹ →
+  pt. Let L_a be the line on which 𝔾_m acts with weight a. The B-module q^*(L_1 ⊠ L_(−1)) is
+  (𝔤𝔩₂/𝔟)^∨, on which diag(t₁, t₂) acts by t₁t₂⁻¹, and its induced bundle on ℙ¹ is the cotangent
+  bundle O(−2). So the pullback of L_1 * L_(−1) to the point is RΓ(ℙ¹, O(−2)) = ℂ[−1], on which GL₂
+  acts trivially, and L_1 * L_(−1) = O_(BGL₂)[−1]. The underived pushforward gives 0, so the derived
+  pushforward is needed.
 - The central 𝔾_m of G_(d+e) restricts to the diagonal of the central tori of G_d × G_e on the
   Levi of P and acts trivially on the flag variety. So the product of objects of central weights a
   and b has central weight a + b.
@@ -1371,8 +1443,8 @@ categories); EnhancedDerivedSheaves E5:presentability.3 (Verdier quotients); Sta
 ### Dependencies
 
 Layer 7 depends on Layers 3 and 4, QuiverRepresentations,
-GrothendieckEulerForms, AlgebraicTopology, SchemeAndStackFoundations, EnhancedDerivedSheaves,
-and StablePeriodicCurved.
+GrothendieckEulerForms, AlgebraicTopology, SchemeAndStackFoundations,
+QuasicoherentSheavesOnPrestacks, EnhancedDerivedSheaves, StablePeriodicCurved, Mathlib and Tau Ceti.
 
 ## Layer 8: BPS sheaves
 
@@ -2062,7 +2134,10 @@ The cohomological Hall algebra of a 2-Calabi–Yau category, whose product uses 
 quasi-smooth morphisms of Artin stacks, is not stated: no roadmap states virtual pullback on Artin
 stacks, and 8.2 defines BPS sheaves of 2-Calabi–Yau categories through Lie algebra objects, without
 it. Quasimaps and K-theoretic Hall algebras beyond the categorical product of 7.2 are outside this
-roadmap.
+roadmap. Higher direct images of quasi-coherent modules on algebraic stacks are constructed neither
+by SchemeAndStackFoundations (see its §1.22a) nor by another roadmap; 7.2 constructs the derived
+pushforward only along the proper morphisms p of quotient stacks of quiver representations, through
+their atlases, and states no general version.
 
 **Related roadmaps.** Virtual classes and the intrinsic normal cone are VirtualFundamentalClass, and
 1.1 cites its §5.3. Stability conditions and slicings are BridgelandStability, and 5.2 cites its
@@ -2083,6 +2158,8 @@ quasi-projectivity (REI05 p. 2).
 - `KaehlerDifferential` and its derivation: Ω_U, d and the affine form of S_X (0.3, 2.1).
 - `FreeLieAlgebra`: the agreement Check of 8.1.
 - `TopCat.toSSet` and singular homology: realisations as homotopy types and H_* (4.5).
+- `DerivedCategory`: derived categories of the abelian categories of quasi-coherent modules on
+  quotient stacks (7.2).
 
 ### From Tau Ceti
 
@@ -2092,12 +2169,19 @@ quasi-projectivity (REI05 p. 2).
 - `AlgebraicGeometry.Scheme.Modules.fittingIdeal` and `TauCeti.fittingIdeal`: Fitting ideals of
   quasi-coherent and finite modules (11.2).
 - `TauCeti.twistedMonoidAlgebra`: the quantum torus of 10.4.
+- `TauCeti.AlgebraicGeometry.isFlasque_tilde_of_injective`: the sheaf of an injective module over a
+  Noetherian ring is flasque (7.2).
+- `AlgebraicGeometry.Scheme.Hom.isFinitePresentation_higherDirectImage_of_isProper`: higher
+  direct images of coherent modules along proper morphisms to locally Noetherian schemes are
+  coherent (7.2).
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 - §1.17 quotients; §§1.18–1.21 stacks, algebraic and Deligne–Mumford stacks, inertia, quotient
-  stacks and line bundles with a section; §1.22 quasi-coherent modules on stacks.
-- §2.6 quasi-coherent cohomology; §2.11 μ_n-torsors; §2.18 derived categories.
+  stacks and line bundles with a section; §1.22 quasi-coherent modules on stacks; §1.22a flat base
+  change of their pushforward (7.2).
+- §2.6 quasi-coherent cohomology, with flat base change and the fibre-dimension bound used in 7.2;
+  §2.11 μ_n-torsors; §2.18 derived categories.
 - §3.4 divisor classes; §4.14 Hilbert and Quot schemes.
 - §5.2 proper pushforward and degree; §5.4 Chern classes; §5.5 normal cones; §5.8 Chern character,
   Todd class and Riemann–Roch; §5.10 surfaces.
@@ -2137,7 +2221,9 @@ quasi-projectivity (REI05 p. 2).
 ### From TauCetiRoadmap.QuasicoherentSheavesOnPrestacks
 
 - §1.1 test rings; §1.2 the module functor; §1.4 perfect modules; §2.1 prestacks and their points
-  (4.1, 4.5).
+  (4.1, 4.5); §7.4 classical quotient stacks, whose bounded-below quasi-coherent derived category is
+  that of the quasi-coherent modules of SchemeAndStackFoundations §1.22 for an affine scheme by an
+  affine group (7.2).
 
 ### From TauCetiRoadmap.VirtualFundamentalClass
 
