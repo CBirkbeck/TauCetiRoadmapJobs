@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EnhancedDerivedSheaves~60",
+  "head": "44e033df789adc6b646ad4794639a1f0ca84d6d1",
+  "pr": 6633,
+  "folder": "EnhancedDerivedSheaves",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 28 changed lines since 05dde72. Checked the supplier addition §E5:presentability.7 (pointed objects of a presentable ∞-category, the smash product and its universal property): every statement and Check computed on degenerate and negative-control instances; its four locators read at the text (HA Example 4.8.1.21 p. 715, Proposition 4.8.2.11 p. 720; Robalo arXiv v3 Corollary 5.4 and Remark 5.5 p. 99); internal citations and the consumer's nine citations of it resolved; ownership searched by object on main and in the open pull requests (no second owner of the presentable statements). Seeded sample 0.1–0.4: 14 locators matched in Stacks and HA, untouched. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only; #check @ binders verified. Three small corrections (shared id with the PresentableNCategories pull request, a proof-route pointer, the Robalo reference version) and two format notes, none blocking.",
+  "text": "ad617d9808f126c7",
+  "supplier_gaps": "add"
+ }
+}
