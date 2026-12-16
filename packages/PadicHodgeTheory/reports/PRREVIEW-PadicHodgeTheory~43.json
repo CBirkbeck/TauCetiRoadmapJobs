@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~43",
+  "head": "774c7447df87c8788dcae0ed17a8c7017b2f5169",
+  "pr": 6712,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 20 changed lines since 4600424. Checked: the new section 3.8 (stability of the global semistable, potentially semistable and geometric conditions under direct sums, tensor products, duals and subquotients, geometricity under finite restriction, the one-faithful-representation test) and its three Checks, by computed instances; its 8 cross-roadmap citations (ArithmeticGaloisRepresentations 1.5, 2.2, 2.10, 5.13a at this head; ReductiveGroups Layer 1 on main); the 4 changed Dependencies, Scope and supplier sentences; source locators Milne 2017 Cor 4.13 and Thm 4.14 pp. 88-89 and BC Thm 5.2.1 p. 68 and Prop 6.3.8 p. 80; seeded sample: none in changed text, 3.1 (relied on by 3.8) checked against BC Thm 5.2.1; record: same 10 layers, nothing removed, Suggested.lean unchanged; automatic checks all passed; dependency check 0 problems; elaboration one sorry warning, no error; ownership and overlap against main, the 39 listed open pull requests and the closest roadmaps: none shared. Three small corrections (a section 3.8 descent citation omits 5.13a; the title calls 3.8 a definition section; untouched section 4.4 line 852) and one format note (the Milne entry in References).",
+  "text": "1a45f880f9e908d3",
+  "supplier_gaps": "add"
+ }
+}
