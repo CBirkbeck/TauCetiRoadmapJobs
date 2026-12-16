@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLiftingPartII~8",
+  "head": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+  "pr": 4629,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLiftingPartII",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 45 changed lines since e08abbd: 5 README lines re-point citations of AutomorphicGaloisRepresentationsPartII from layers to sections AG2.2.3, AG2.3.1, AG2.3.13, AG2.5.3, AG2.5.12, each opened on main and found to state what is used (every prime including 2); PROGRESS.md and STATUS.md equal main's. Previous C01 and C02 repaired, C03 (nine gaps inherited from main) carried as C01. No seeded-sample target lies in a changed passage; 2 source locators in the changed paragraph rechecked (Tho17 Lemma 2.2, Ger19 Prop. 2.7.2). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates (exit 0, 0 declarations). Live pull-request description read: no sentence contradicted.",
+  "text": "0bd93cc1f69d7013",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+   "head": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
