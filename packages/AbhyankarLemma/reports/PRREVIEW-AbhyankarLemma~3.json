@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbhyankarLemma~3",
+  "head": "b8ec3cd25ba6646eb647e4d94df51a35deaad760",
+  "pr": 6636,
+  "folder": "AbhyankarLemma",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 6 changed lines since 6f70bdc. Checked: the previous report had no finding and its small correction C01 is repaired (route of 3.3 and the contracts entry now name TauCeti.isRegularRing_of_isRegularLocalRing); the instance and Mathlib IsRegularRing opened at the pin; Stacks 0AFS read at its locator; 3 cross-roadmap citations of 3.3 resolved at this head; dependency check 0 problems (141 edges); Suggested.lean elaborates with sorry the only warning; pull request text read against the head. One small correction (stale consumer line in PurityOfBranchLocus), two format notes. Two automatic checks set aside as false positives (code span over a line break; generated goal lists).",
+  "text": "2b83a890a6c2e1d4",
+  "supplier_gaps": "add"
+ }
+}
