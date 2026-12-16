@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomRecursiveTreesAndPreferentialAttachment~1",
+  "head": "3b449c58f26f2c08f969b7ecb0d38f8e35748535",
+  "pr": 6678,
+  "folder": "RandomRecursiveTreesAndPreferentialAttachment",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets and section 4.1 recomputed; exact enumeration of histories through six edges (permutation bijection, branch/cycle identity, restaurant masses, depth generating function). Sources read: Curien arXiv 2412.19752v1 (24 locators), Kuba-Panholzer arXiv v5 (Proposition 3, Remark 11), van der Hofstad (8.2.2); Drmota and the printed pages of Kuba-Panholzer not verifiable. 21 library declarations opened at the pins; 7 supplier citations resolved on main. Dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closed nothing. Automatic checks: TeX delimiters and the two roadmap-module imports are real and recorded as format notes; none set aside.",
+  "text": "710fe574d8d49c4f",
+  "supplier_gaps": "add"
+ }
+}
