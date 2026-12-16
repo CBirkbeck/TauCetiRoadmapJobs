@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15618 mistakes recorded on the board: 8785 misprints, 4107 errors, 2204 gaps, 522 unparsed bullets.
+15620 mistakes recorded on the board: 8786 misprints, 4108 errors, 2204 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11301,6 +11301,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Hum26
 
 - **Misprint** at §2.3.2, before (2.27): the source says the source calls Z the unit ball of the bundle Q; it should be the unit sphere, the elements of square −1; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at 18fcf4c, 2026-12-16, claude fable).
+- **Misprint** at §2.3.2, before (2.27), printed page 17: the source says the source calls Z the unit ball of the bundle Q; it should be the unit sphere, the elements of square −1; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at d0801cb, 2026-12-16, claude fable).
 
 ## huneke-swanson
 
@@ -18353,6 +18354,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## SZ24
 
 - **Error** at Definition 6.12(2), printed page 38: the source says the involution of the ALG* end covers the standard involution of the plane and the rotation by π of the circle factor; it should be the reflection of the circle factor, as in CVZ24 before Remark 2.1, since a lift of the rotation preserves only one form of the triple; affects a stated result. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at 18fcf4c, 2026-12-16, claude fable).
+- **Error** at Remark 3.10, printed page 12: the source says the monodromy of a pair of conjugate special coordinates lies in the semidirect product of purely imaginary translations with SL(2, ℝ); it should be complex translations whose real part is the affine translation, as its own (3.5) allows; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at d0801cb, 2026-12-16, claude fable).
 
 ## Szego
 
