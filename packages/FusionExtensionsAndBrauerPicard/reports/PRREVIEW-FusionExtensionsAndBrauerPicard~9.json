@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FusionExtensionsAndBrauerPicard~9",
+  "head": "789e66d6dd55e694ee104d42f1ec99ee44c08400",
+  "pr": 6631,
+  "folder": "FusionExtensionsAndBrauerPicard",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 7 changed lines since d11144c. Both small corrections of the previous review are repaired (contracts list TensorMoritaAndCentres §1.3; 1.1 needs §§3.1–3.3). Checked: the changed needs line of 1.1 and the contract paragraph against the supplier's §§1.3, 3.1–3.3 at this head (needs closure omits §§1.3, 2.3, 3.4); seeded sample where it falls in the change (1.1); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates silently (no declarations); pull request text agrees with the head. One small correction: unclear 'Their' in the contract paragraph.",
+  "text": "9cd42f1f73c2219b",
+  "supplier_gaps": "add"
+ }
+}
