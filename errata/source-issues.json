@@ -252699,10 +252699,26 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7785531097"
+  },
+  {
+   "kind": "gap",
+   "source": "KuznetsovShinder2025",
+   "locator": "Remark 3.2, printed p. 17",
+   "says": "one can check, with techniques of two other papers, that the component of (22) is a crepant categorical resolution",
+   "should": "proved or cited with a locator",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "TriangulatedGenerationAndDecompositionsDictionary",
+   "job": "RT-TriangulatedGenerationAndDecompositionsDictionary~2a",
+   "board_pr": 36486,
+   "head": "23f9912",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36486#issuecomment-7787937850"
   }
  ],
- "scanned_to": "2026-12-16T22:29:12Z",
- "updated": "2026-12-16T22:29:38Z",
+ "scanned_to": "2026-12-16T22:32:19Z",
+ "updated": "2026-12-16T22:43:40Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
