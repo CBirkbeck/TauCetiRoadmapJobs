@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbhyankarLemma~4",
+  "head": "56bcacd4a674c7098f05f2505dc2bc5a59ebffce",
+  "pr": 6636,
+  "folder": "AbhyankarLemma",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 11 changed lines since b8ec3cd: the rewrapped §3.3 route sentence and the contracts entry on regularity of prime localizations (wording only; previous format note N02 repaired); TauCeti.isRegularRing_of_isRegularLocalRing opened at the pin (stacks 0AFS, second sentence); 3 supplier citations of §3.3 resolved at this head; adversarial table with 2 computed rows; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; title and description read against the head; two automatic checks set aside as false positives (a code span over a line break, generated goal lists).",
+  "text": "6c67b353a80547f0",
+  "supplier_gaps": "add"
+ }
+}
