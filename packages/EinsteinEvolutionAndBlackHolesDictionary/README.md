@@ -64,9 +64,10 @@ censorship theorem. It is the vocabulary in which those results are stated.
 - **Couplings.** The Einstein equations are G + Λg = κT, with units in which Newton's constant
   and the speed of light are 1 and an explicit coupling κ > 0. EinsteinConstraintEquations and
   An 2025 use κ = 1. Angelopoulos–Kehle–Unger and Hintz use κ = 2. Kommemi and Dafermos 2005 write
-  G = 8πT with the Maxwell stress divided by 4π, which is κ = 2 for the field F; their scalar
-  field is (4π)^(−1/2) times the κ = 2 field. Witness: their Raychaudhuri equation
-  ∂_v(Ω⁻²∂_v r) = −4πrΩ⁻²(∂_vφ)² is the κ = 8π case of the equation (R2) of §2.2.
+  G = 8πT, and Dafermos 2005 leaves T general. Kommemi divides the Maxwell stress by 4π, which is
+  κ = 2 for the field F, and Kommemi's scalar field is (4π)^(−1/2) times the κ = 2 field.
+  Witness: Kommemi's Raychaudhuri equation ∂_v(Ω⁻²∂_v r) = −4πrΩ⁻²(∂_vφ)² is the κ = 8π case of
+  the equation (R2) of §2.2.
 - **Wave operator.** WaveEquationsOnLorentzianManifolds writes
   □_g = −|det g|^(−1/2)∂_μ(|det g|^(1/2)g^(μν)∂_ν). This is minus the operator ∇^μ∇_μ used by the
   sources. So the sources' Klein–Gordon equation (∇^μ∇_μ − m²)φ = 0 is that roadmap's
@@ -97,7 +98,8 @@ censorship theorem. It is the vocabulary in which those results are stated.
 - **Extensions.** An extension of a spacetime is a smooth isometric embedding into a connected
   Hausdorff manifold of the same dimension with a Lorentzian metric of a stated regularity,
   whose image is not everything, as in SemiRiemannianFoundations §2.7. That section has the
-  classes C^l; §6.2 adds the locally Lipschitz classes. Witness: the inclusion of
+  classes C^l; §6.2 adds extensions whose metric lies in the Hölder classes C^(0,1)_loc and
+  C^(1,1)_loc of its §2.3. Witness: the inclusion of
   {t < x} into Minkowski space is a C^∞-extension.
 - **Lean carriers.** `Suggested.lean` states the headline theorems in coordinates. A point of
   ℝ⁴ = `EuclideanSpace ℝ (Fin 4)` is (t, r, θ, φ) in Boyer–Lindquist form and (v, r, θ, φ_*) in
@@ -148,7 +150,7 @@ WaveEquationsOnLorentzianManifolds §1.3 (the sign of □_g); EinsteinConstraint
   normal–tangential components of T^SF_V(φ) are μ = ½(π² + |dΨ|²) + V(Ψ) and J = π dΨ. These are
   the sources of EinsteinConstraintEquations §11.1, with the sign of k and of J used in its §1.1.
 - In spherical symmetry the vv-component is ∂_v(Ω⁻²∂_v r) = −(κ/2)rΩ⁻²(∂_vφ)², the equation (R2)
-  of §2.2.
+  of §2.2 below.
 
 ### 1.2 The Einstein–Maxwell–scalar system
 
@@ -207,7 +209,7 @@ d(f du ∧ dv) vanishes because df lies in the span of du and dv, and d(q vol_(S
   T^EM_AB = ((e² + p²)/(2r²))γ_AB and F_αβF^αβ = 2(p² − e²)/r⁴. The trace is
   2g^(uv)T^EM_uv + r⁻²γ^(AB)T^EM_AB = −(e² + p²)/r⁴ + (e² + p²)/r⁴ = 0.
 - Because T^EM_uu = 0, the uu- and vv-components in spherical symmetry are the Raychaudhuri
-  equations (R1), (R2) of §2.2, with no electromagnetic term.
+  equations (R1), (R2) of §2.2 below, with no electromagnetic term.
 - Charge signs: Kommemi's electric charge Q_e = 2r²Ω⁻²F_uv (his (16)) is −e for the spherical
   field above, while his magnetic charge Q_m, defined by F_θφ = Q_m sinθ, is p. The field (2.3) of
   Angelopoulos–Kehle–Unger is the one above with p = 0, and their (2.4) recovers e as its Gauss
@@ -258,15 +260,17 @@ the *renormalised mass* is ϖ = m + κ(e² + p²)/(4r), and with a cosmological 
 Route: a 2-dimensional orbit SO(3)/H that is a sphere has H closed, 1-dimensional and connected,
 hence conjugate to SO(2). The image of H in the isometries of the Lorentzian plane N_p is
 compact and connected. The compact subgroups of O(1, 1) are finite, so the image is trivial. The
-fixed-point component F_p of H through p is totally geodesic, since isometries map geodesics to
-geodesics (SemiRiemannianFoundations §3.2), and its tangent space is N_p. The map
+fixed-point component F_p of H through p is totally geodesic, since isometries preserve the
+Levi-Civita connection and so map geodesics to geodesics (SemiRiemannianFoundations §2.4, §3.3),
+and its tangent space is N_p. The map
 F_p × SO(3)/H → M, (q, AH) ↦ A·q, is well defined because H fixes F_p pointwise. It is
 equivariant, its differential is an isomorphism, and it pulls g back to g_(F_p) + r²γ, because
 N ⊥ orbits and the orbits are round. Over a contractible base the S²-bundle with structure group
 SO(3) is trivial.
 
-*Needs:* §1.2 (charges); LorentzianGeometry §2.1–§2.2, §3.1; SemiRiemannianFoundations §2.6,
-§3.2; Tau Ceti `TauCeti.sphereRoundMetric`; Mathlib `Matrix.specialOrthogonalGroup`, `MulAction`.
+*Needs:* §1.2 (charges); LorentzianGeometry §2.1–§2.2, §3.1; SemiRiemannianFoundations §2.4,
+§2.6, §3.2–§3.3; Tau Ceti `TauCeti.sphereRoundMetric`; Mathlib `Matrix.specialOrthogonalGroup`,
+`MulAction`.
 
 **Checks.**
 
@@ -301,7 +305,8 @@ g⁻¹(du, dv) = −2/Ω² < 0. Prove:
   (An 2025 §2.3).
 - **Reduced equations.** Let F = −(Ω²e/(2r²)) du ∧ dv + p vol_(S²) with e, p ∈ ℝ, and let φ be a
   function on W. Then (g, F, φ) solves §1.2 with parameters (κ, Λ, V) on π⁻¹(W) if and only if
-  (Angelopoulos–Kehle–Unger (2.13)–(2.17); Dafermos 2005 §1.2, (1)–(4); Kommemi 2013 (18)–(27)):
+  (Angelopoulos–Kehle–Unger (2.13)–(2.17); Dafermos 2005 §1.2, (1)–(4), for a general T;
+  Kommemi 2013 (18)–(27)):
   - (R1) ∂_u(Ω⁻²∂_u r) = −(κ/2)rΩ⁻²(∂_uφ)²;
   - (R2) ∂_v(Ω⁻²∂_v r) = −(κ/2)rΩ⁻²(∂_vφ)²;
   - (R3) ∂_u∂_v r = (Ω²/(4r))(κ(e² + p²)/(2r²) + (Λ + κV(φ))r² − 2m/r);
@@ -347,8 +352,8 @@ products Q × S² as in Angelopoulos–Kehle–Unger.
 
 ### Dependencies
 
-§1.1–§1.2; LorentzianGeometry §2.1–§2.2, §3.1, §4.2, §8.2; SemiRiemannianFoundations §2.6, §3.2;
-Tau Ceti `TauCeti.sphereRoundMetric`; Mathlib `Matrix.specialOrthogonalGroup`.
+§1.1–§1.2; LorentzianGeometry §2.1–§2.2, §3.1, §4.2, §8.2; SemiRiemannianFoundations §2.4, §2.6,
+§3.2–§3.3; Tau Ceti `TauCeti.sphereRoundMetric`; Mathlib `Matrix.specialOrthogonalGroup`.
 
 ## Layer 3: explicit stationary families
 
@@ -393,7 +398,7 @@ and F = dA. A *Boyer–Lindquist block* is a connected component of {ρ²Δ_r �
   magnetic charge 0.
 - **Time orientation.** On a block with Δ_r > 0, the field (r² + a²)∂_t + a∂_φ has α-component
   ρ² and β-component 0, so it is timelike with g-length −Δ_rρ²/Ξ². Such blocks are time-oriented
-  by it. Blocks with Δ_r < 0 are oriented as in §3.2.
+  by it. Blocks with Δ_r < 0 are time-oriented in §3.2 below, through the Kerr-star charts.
 - **Sense of rotation.** (t, r, θ, φ) ↦ (t, r, θ, −φ) pulls the metric with parameter a back to
   the one with parameter −a.
 
@@ -504,7 +509,9 @@ g_KS = η + (2Mr³/(r⁴ + a²z²)) ℓ ⊗ ℓ.
 **Boosted family.** For a proper orthochronous Poincaré map P(x) = Lx + c of ℝ^(1,3) (L a linear
 isometry with det L = 1 preserving the time cone, LorentzianGeometry §1.2), the boosted Kerr metric
 is P*g_KS on
-P⁻¹(ℝ × (ℝ³ ∖ D_a)).
+P⁻¹(ℝ × (ℝ³ ∖ D_a)). Compare Chruściel–Delay Appendix F, (F.1)–(F.2), where the same Poincaré maps
+act on Kerr in the coordinates (t, r sinθ cos φ, r sinθ sin φ, r cosθ) built from Boyer–Lindquist
+ones.
 
 **Rotated family.** For a⃗ ∈ ℝ³ with Ξ = 1 + Λ|a⃗|²/3 > 0, the rotated
 Kerr–Newman–(anti-)de Sitter metric is R*g, the pull-back of g by (t, r, ω) ↦ (t, r, Rω), where g
@@ -744,15 +751,16 @@ Prove:
   existence (Choquet-Bruhat–Geroch; Sbierski 2016 Theorem 2.8) is not stated here.
 
 Route: Φ₁ and Φ₂ agree on ι(Σ). Both carry the future unit normal to the future unit normal, so
-they agree to first order at every point of ι(Σ). Isometric immersions commute with the exponential
-map. So the set of points where two isometric immersions of the connected M agree to first order
-is open, and it is closed by continuity. Geodesic uniqueness needs M′ Hausdorff
-(SemiRiemannianFoundations §3.2). For future developments, start from geodesics leaving the
-boundary along the normal. If (M₁, …) and (M₂, …) are both maximal, the extensions
-Φ : M₁ → M₂ and Ψ : M₂ → M₁ have Ψ ∘ Φ and the identity as two extensions of M₁ into itself.
+they agree to first order at every point of ι(Σ). Isometric immersions of the same dimension
+preserve the Levi-Civita connection and commute with the exponential map
+(SemiRiemannianFoundations §2.4, §3.3). So the set of points where two isometric immersions of
+the connected M agree to first order is open, and it is closed by continuity. Geodesic uniqueness
+needs M′ Hausdorff (SemiRiemannianFoundations §3.2). For future developments, start from
+geodesics leaving the boundary along the normal. If (M₁, …) and (M₂, …) are both maximal, the
+extensions Φ : M₁ → M₂ and Ψ : M₂ → M₁ have Ψ ∘ Φ and the identity as two extensions of M₁ into itself.
 
-*Needs:* §4.1; LorentzianGeometry §3.1, §4.1, §7.1–§7.3, §7.6; SemiRiemannianFoundations §2.7,
-§3.2; EinsteinConstraintEquations §1.1.
+*Needs:* §4.1; LorentzianGeometry §3.1, §4.1, §7.1–§7.3, §7.6; SemiRiemannianFoundations §2.4,
+§2.7, §3.2–§3.3; EinsteinConstraintEquations §1.1.
 
 **Checks.**
 
@@ -840,7 +848,8 @@ reconstruction is the reduction theorem of §2.2. Causal curves in Q × S² proj
 of Q, along which u and v are monotone. The angular length is bounded by ∫Ω(u̇v̇)^(1/2)/r. So every
 past-inextendible causal curve reaches C_R × S².
 
-*Needs:* §1.2, §2.2, §4.1, §4.2; §3.4 (Checks); LorentzianGeometry §4.2, §4.4, §7.6.
+*Needs:* §1.2, §2.2, §4.1, §4.2; §3.4 (Checks); LorentzianGeometry §4.2, §4.4, §7.6;
+SemiRiemannianFoundations §2.4, §3.2–§3.3.
 
 **Checks.**
 
@@ -848,7 +857,8 @@ past-inextendible causal curve reaches C_R × S².
 - Spherical reduction: with γ = r²γ_(S²), χ̂ = 0, tr χ = 2∂_u̲r/(Ωr) and V = 0, the outgoing constraint
   is ∂_u̲²r − 2∂_u̲ log Ω ∂_u̲r = −(κ/2)r(∂_u̲φ)². With v = 4u̲ this is (R2).
 - Minkowski reduced data: R = [−2, u₁] × [2, v₁] with u₁ < 2, r = (v − u)/2, Ω² = 1, φ = 0 and
-  e = p = 0. These functions solve (R1)–(R5) on all of R, with m = 0, so Q_max = R. For u₁ ≥ 2
+  e = p = 0. These functions solve (R1)–(R5) on all of R, with m = 0, so R is a reduced
+  development, and Q_max = R whenever Q_max exists. For u₁ ≥ 2
   they are not data, since r(u, 2) = (2 − u)/2 must stay positive. R × S² has the further faces
   {u = u₁} and {v = v₁}, so it is no characteristic development; without them,
   [−2, u₁) × [2, v₁) × S² is one, with boundary the two initial null cones and induced data on
@@ -857,7 +867,8 @@ past-inextendible causal curve reaches C_R × S².
   Ω = 1 and φ = 0 give ∂_v(Ω⁻²∂_v r) = 2 ≠ 0. They violate (R2), so no development induces them.
 - Reissner–Nordström: for a rectangle inside the image of the exterior's tortoise chart (§3.4),
   the restrictions of r, Ω² = D and φ = 0, with charge e, are reduced data. The exterior over R is a
-  reduced development of them, and Q_max = R (compare Angelopoulos–Kehle–Unger Remark 3.1).
+  reduced development of them, and Q_max = R whenever Q_max exists (compare
+  Angelopoulos–Kehle–Unger Remark 3.1).
 
 ### Examples
 
@@ -867,14 +878,16 @@ Reissner–Nordström slices; Minkowski and Reissner–Nordström characteristic
 ### Dependencies
 
 §1.1–§1.2, §2.2, §3.4; EinsteinConstraintEquations §1.1, §5.1, §11.1, §11.3; PositiveMass §0.1;
-LorentzianGeometry §3.1, §4.1–§4.2, §4.4, §7.1–§7.3, §7.6; SemiRiemannianFoundations §2.7, §3.2.
+LorentzianGeometry §3.1, §4.1–§4.2, §4.4, §7.1–§7.3, §7.6; SemiRiemannianFoundations §2.4, §2.7,
+§3.2–§3.3.
 
 ## Layer 5: null infinity and black holes
 
 ### 5.1 Conformal completions and null infinity
 
-A *conformal completion* of a spacetime (M, g) of dimension N is (M̃, g̃, Ω, j) where
-(Dafermos–Rodnianski §2.5; Hintz 2026 Theorem 3.4 and the paragraph after it):
+A *conformal completion* of a spacetime (M, g) of dimension N is (M̃, g̃, Ω, j) as follows, the
+standard notion (compare Dafermos–Rodnianski §2.5 and Hintz 2026, the paragraph after
+Theorem 3.4, which use the boundary it produces):
 
 - M̃ is a smooth manifold with boundary, modelled on `modelWithCornersEuclideanHalfSpace`;
 - j : M → M̃ is a diffeomorphism onto the interior of M̃;
@@ -960,8 +973,8 @@ the s′ such that this geodesic stays in E on [0, s′).
 - ℐ⁺ is *incomplete along H* if there are A < ∞, s_i → ∞ and p_i ∈ S_(s_i) with ℓ(p_i) < A. It is
   *complete along H* otherwise, that is, if inf over S_s of ℓ tends to ∞.
 - ℐ⁺ is *E-complete along H* if inf over S_s of ℓ_E tends to ∞. For a spherically symmetric
-  spacetime, an outgoing cone H and E of form (d) of §5.3, this is Christodoulou's completeness
-  condition as Dafermos 2005 §5.4 and Kommemi 2013 Theorem 1.1, part III, state it.
+  spacetime, an outgoing cone H and E of form (d) of §5.3 below, this is Christodoulou's
+  completeness condition as Dafermos 2005 §5.4 and Kommemi 2013 Theorem 1.1, part III, state it.
 
 Completeness and E-completeness are properties of the structure (H, L, s): other spheres on H have
 another transversal field (Checks). In `Suggested.lean`, for a metric g written in linear
@@ -1027,7 +1040,9 @@ Let (M, g) be a spacetime. An *escape region* is one of the following past sets:
 - (a) for a conformal completion (M̃, g̃, Ω, j): E = j⁻¹(J⁻(∂⁺M̃)), the points from which a
   future-directed causal curve in M̃ reaches the future conformal boundary (Hintz 2026, the
   paragraph after Theorem 3.4);
-- (b) for an open subset M_ext ⊆ M, an *exterior*: E = I⁻(M_ext), or its variant J⁻(M_ext);
+- (b) for an open subset M_ext ⊆ M, an *exterior*: E = I⁻(M_ext), or its variant J⁻(M_ext)
+  (Chruściel–Lopes Costa–Heusler §2.4 and (2.11), with M_ext the orbit of an asymptotic end under
+  a stationary Killing flow);
 - (c) for a continuous function r : M → ℝ: E = {p : sup over J⁺(p) of r = ∞} (Chen–Klainerman
   Definitions 3.9–3.10);
 - (d) for a spherically symmetric M with a double-null chart (u, v) of its quotient and the null
@@ -1198,14 +1213,14 @@ Route: E is a past set; concatenate (LorentzianGeometry §7.6).
 
 ### 6.2 Weak null singularities
 
-For a smooth manifold M̃, a continuous Lorentzian metric g̃ is of class C^(0,1)_loc if its
-components are locally Lipschitz in every chart, and of class C^(1,1)_loc if they are C¹ with
-locally Lipschitz first derivatives. For Γ one of these classes or C^l, a *Γ-extension* of a
-spacetime (M, g) is an extension in the sense of the Conventions with g̃ of class Γ (Sbierski 2026
-Definition 1.1). A smooth embedded hypersurface N ⊆ M̃ is *null* for a continuous g̃ if g̃
-restricted to each T_qN is degenerate. This is a pointwise condition, decided by
-LorentzianGeometry §1.3. Fix a C⁰-extension ι : M → M̃ and a smooth null hypersurface
-N ⊆ ∂ι(M).
+On a smooth manifold M̃, the classes C^(0,1)_loc and C^(1,1)_loc of Lorentzian metrics are the
+Hölder classes C^(k,α)_loc of SemiRiemannianFoundations §2.3 with α = 1 and k = 0, 1: in every
+chart the components of g̃ are locally Lipschitz, respectively C¹ with locally Lipschitz first
+derivatives. For Γ one of these classes or C^l, a *Γ-extension* of a spacetime (M, g) is an
+extension in the sense of the Conventions with g̃ of class Γ (Sbierski 2026 Definition 1.1). A
+smooth embedded hypersurface N ⊆ M̃ is *null* for a continuous g̃ in the sense of
+LorentzianGeometry §4.2, which allows continuous metrics: g̃ restricted to each T_qN is
+degenerate. Fix a C⁰-extension ι : M → M̃ and a smooth null hypersurface N ⊆ ∂ι(M).
 
 - (a) *Extension form.* (M, g) is *Γ-inextendible across N* if there is no Γ-extension
   ι′ : M → M̃′ together with a timelike geodesic γ : [0, σ₀) → M, maximal to the right, such that
@@ -1220,8 +1235,8 @@ N ⊆ ∂ι(M).
 Prove:
 
 - **Strengths.** Every C^(1,1)_loc-extension is a C^(0,1)_loc-extension, and every C²-extension is a
-  C^(1,1)_loc-extension. So C^(0,1)_loc-inextendibility across N implies
-  C^(1,1)_loc-inextendibility across N, which implies C²-inextendibility across N.
+  C^(1,1)_loc-extension (SemiRiemannianFoundations §2.3). So C^(0,1)_loc-inextendibility across N
+  implies C^(1,1)_loc-inextendibility across N, which implies C²-inextendibility across N.
 - **Charts.** The condition in (b) does not depend on the smooth chart at q.
 - **Lipschitz metrics.** If g̃ is of class C^(0,1)_loc near q, the Christoffel symbols of ι_*g are
   bounded near q on ι(M), so (b) fails at q.
@@ -1230,7 +1245,7 @@ Route: under a smooth change of chart the Christoffel symbols change by Jacobian
 second derivatives of the change, all smooth and bounded near q, and the Lebesgue measures are
 comparable. Lipschitz components have derivatives bounded by their local Lipschitz constants.
 
-*Needs:* §2.2 (Checks), §4.2; LorentzianGeometry §1.3, §4.2, §7.4; SemiRiemannianFoundations §2.7,
+*Needs:* §2.2 (Checks), §4.2; LorentzianGeometry §4.2, §7.4; SemiRiemannianFoundations §2.3, §2.7,
 §3.2; Mathlib `LocallyLipschitzOn`, `MeasureTheory.MemLp`.
 
 **Checks.**
@@ -1256,26 +1271,28 @@ metrics that are continuous but not Lipschitz at a null boundary.
 
 ### Dependencies
 
-§2.1–§2.2, §3.4–§3.5, §4.1–§4.2, §5.1–§5.3; LorentzianGeometry §1.3, §3.2–§3.3, §4.2, §7.4, §7.6;
-SemiRiemannianFoundations §2.7, §3.2; Mathlib `LocallyLipschitzOn`, `MeasureTheory.MemLp`.
+§2.1–§2.2, §3.4–§3.5, §4.1–§4.2, §5.1–§5.3; LorentzianGeometry §3.2–§3.3, §4.2, §7.4, §7.6;
+SemiRiemannianFoundations §2.3, §2.7, §3.2; Mathlib `LocallyLipschitzOn`, `MeasureTheory.MemLp`.
 
 ## Downstream consumers
 
 LorentzianGeometry and WaveEquationsOnLorentzianManifolds name general-relativity roadmaps among
-their consumers. Roadmaps on the following results state their theorems in this vocabulary:
+their consumers. Roadmaps on the following results would state their theorems in this vocabulary:
 
-- stability of extremal Reissner–Nordström in spherical symmetry uses Layers 1–2, §3.4–§3.5, §4.3
-  and §5.2–§5.4 (Angelopoulos–Kehle–Unger);
-- regularity of event horizons in perturbations of Kerr and of Kerr–Newman uses §3.1–§3.3 and §5.3
-  (Chen–Klainerman, Hintz 2026);
-- Klein–Gordon decay on Reissner–Nordström uses §3.4–§3.5 (Shlapentokh-Rothman–Van de Moortel);
-- stability of the Kerr–(Newman–)de Sitter family uses §3.1–§3.3 and §4.2 (Hintz 2018, Hintz–Vasy);
-- the Kerr interior and the C⁰-stability of the Cauchy horizon use §3.2–§3.3 and §4.2
+- stability of extremal Reissner–Nordström in spherical symmetry would use Layers 1–2,
+  §3.4–§3.5, §4.3 and §5.2–§5.4 (Angelopoulos–Kehle–Unger);
+- regularity of event horizons in perturbations of Kerr and of Kerr–Newman would use §3.1–§3.3
+  and §5.3 (Chen–Klainerman, Hintz 2026);
+- Klein–Gordon decay on Reissner–Nordström would use §3.4–§3.5
+  (Shlapentokh-Rothman–Van de Moortel);
+- stability of the Kerr–(Newman–)de Sitter family would use §3.1–§3.3 and §4.2 (Hintz 2018,
+  Hintz–Vasy);
+- the Kerr interior and the C⁰-stability of the Cauchy horizon would use §3.2–§3.3 and §4.2
   (Dafermos–Luk);
-- naked singularities and their censoring use §4.1–§4.3, §5.2 and §6.1
+- naked singularities and their censoring would use §4.1–§4.3, §5.2 and §6.1
   (Rodnianski–Shlapentokh-Rothman, An 2025);
-- weak null singularities and their inextendibility use §6.2 (Luk 2018, Sbierski 2026);
-- characteristic gluing to Kerr uses §3.3 and §4.3 (Aretakis–Czimek–Rodnianski).
+- weak null singularities and their inextendibility would use §6.2 (Luk 2018, Sbierski 2026);
+- characteristic gluing to Kerr would use §3.3 and §4.3 (Aretakis–Czimek–Rodnianski).
 
 ## Scope and ownership
 
@@ -1296,7 +1313,7 @@ their consumers. Roadmaps on the following results state their theorems in this 
   escape regions, black-hole regions, event horizons, domains of outer communication and
   black-hole spacetimes (§5.3); radiation fields (§5.4);
 - naked singularities (§6.1) and weak null singularities in their extension and gauge forms,
-  with the locally Lipschitz extension classes (§6.2).
+  with Γ-extensions for the locally Lipschitz classes of SemiRiemannianFoundations §2.3 (§6.2).
 
 No other roadmap defines any of these, and the pinned libraries have none of them: Tau Ceti's
 asymptotically Euclidean flux treats the spatial Schwarzschild metric, a Riemannian metric, not the
@@ -1305,15 +1322,16 @@ black-hole regions and families beyond Schwarzschild to roadmaps that consume it
 
 **Cited, not redefined.**
 
-- Lorentzian metrics, time orientations, extensions and warped products: Tau Ceti, with
-  LorentzianGeometry §2.1, §3.1 and SemiRiemannianFoundations §2.6–§2.7.
+- Lorentzian metrics, time orientations, Hölder classes of metrics, extensions and warped
+  products: Tau Ceti, with LorentzianGeometry §2.1, §3.1 and SemiRiemannianFoundations §2.3,
+  §2.6–§2.7.
 - Causal curves, causal relations, push-up, achronal boundaries, Cauchy surfaces, global
   hyperbolicity and domains of dependence in subsets: LorentzianGeometry §3.2–§3.4, §5.2, §7.1–§7.3,
   §7.6.
 - Null hypersurfaces, double null foliations, generators, null expansion and the Raychaudhuri
   equation: LorentzianGeometry §4.2–§4.4, §8.2.
-- Curvature conventions, the Einstein tensor, contracted Bianchi identity and geodesics:
-  SemiRiemannianFoundations §2.5, §3.2.
+- Curvature conventions, the Einstein tensor, contracted Bianchi identity, geodesics and their
+  naturality under isometries: SemiRiemannianFoundations §2.4–§2.5, §3.2–§3.3.
 - The Schwarzschild exterior and the de Sitter and anti-de Sitter models: LorentzianGeometry §2.2.
 - Initial data sets, the constraint map, induced data and the scalar and electromagnetic sources:
   EinsteinConstraintEquations §1.1, §11.1, §11.3. Asymptotically Euclidean ends: PositiveMass §0.1.
@@ -1350,7 +1368,7 @@ three clauses as §4.2 and §4.3 (solution, data embedding, domain of dependence
 - `modelWithCornersEuclideanHalfSpace`: conformal completions as manifolds with boundary (5.1).
 - `Real.log`, `HasDerivAt`, `intervalIntegral.integral_eq_sub_of_hasDerivAt`: tortoise
   coordinates and Kerr-star primitives (3.2, 3.4).
-- `LocallyLipschitzOn`, `MeasureTheory.MemLp`: the Lipschitz extension classes and square
+- `LocallyLipschitzOn`, `MeasureTheory.MemLp`: locally Lipschitz metric components and square
   integrability of Christoffel symbols (6.2).
 - `EuclideanSpace.proj`, `EuclideanSpace.single`, `EuclideanSpace.basisFun`,
   `TopologicalSpace.Opens`: the coordinates of `Suggested.lean` and the open subsets of ℝ⁴ as
@@ -1389,15 +1407,15 @@ three clauses as §4.2 and §4.3 (solution, data embedding, domain of dependence
 
 ### From TauCetiRoadmap.LorentzianGeometry
 
-- §1.2–§1.3 (time cones, causal type of subspaces): orthochronous maps (3.3) and null
-  hypersurfaces of continuous metrics (6.2).
+- §1.2 (time cones): orthochronous maps (3.3).
 - §2.1–§2.2 (the shared metric carrier; Schwarzschild, de Sitter and anti-de Sitter models):
   Checks of 2.1, 3.1.
 - §3.1–§3.4 (time orientations, causal curves, causal relations, conformal transport): every
   section from 2.1 on.
 - §4.1 (spacelike hypersurfaces, induced data, constraint equations): 1.1, 4.1, 4.2.
 - §4.2–§4.4 (null hypersurfaces, optical functions, double null foliations with corners,
-  generators, null expansion): 2.2, 4.3, 5.2.
+  generators, null expansion): 2.2, 4.3, 5.2; §4.2 also for null hypersurfaces of continuous
+  metrics (6.2).
 - §5.2 (push-up) and §5.4 (conformal null geodesics and affine parameters): 5.1–5.3.
 - §7.1–§7.3 (achronal boundaries, Cauchy surfaces, global hyperbolicity): 4.2, 5.3.
 - §7.4 (continuous inextendibility): 6.2.
@@ -1408,11 +1426,18 @@ three clauses as §4.2 and §4.3 (solution, data embedding, domain of dependence
 
 ### From TauCetiRoadmap.SemiRiemannianFoundations
 
+- §2.3 (Hölder classes `C^{k,α}_loc` of metrics, with α = 1 and k = 0, 1): the classes
+  C^(0,1)_loc and C^(1,1)_loc and their inclusions (6.2).
+- §2.4 (Levi-Civita connection, compatible with restriction and local isometries): 2.1, 4.2,
+  4.3.
 - §2.5 (curvature identities, Einstein tensor, vacuum with Λ, contracted Bianchi identity): 1.1,
   1.2, 3.1, 5.1.
 - §2.6 (warped products): 2.1, 2.2.
 - §2.7 (extensions and inextendibility): 4.2, 6.2.
 - §3.2 (geodesics, maximal flow and uniqueness): 2.1, 4.2, 5.2.
+- §3.3 (naturality of the geodesic flow and the exponential map under local affine
+  diffeomorphisms and restriction): isometries map geodesics to geodesics and commute with the
+  exponential map (2.1, 4.2, 4.3).
 
 ### From TauCetiRoadmap.EinsteinConstraintEquations
 

@@ -264,7 +264,7 @@ end Layer3
 
 section Layer5
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- A curve `γ` solves the **geodesic equation** `γ'' + Γ(γ', γ') = 0` of the coordinate metric `g`
 on the open set `s` of parameters, with `Γ` Tau Ceti's Christoffel symbols of the second kind of
