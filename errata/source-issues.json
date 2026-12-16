@@ -251659,10 +251659,42 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35811#issuecomment-7761332104"
+  },
+  {
+   "kind": "gap",
+   "source": "JOY21",
+   "locator": "Definition 4.1, p. 68",
+   "says": "a graded vertex algebra satisfies the vacuum, creation and weak commutativity axioms only",
+   "should": "also require translation covariance, which does not follow",
+   "affects": "a stated result",
+   "note": "corrected in print at BLM24 Definition 3.1",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "REV-DESIGN-DonaldsonThomasTheoryDictionary~3",
+   "board_pr": 35735,
+   "head": "54e1e20",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7762599404"
+  },
+  {
+   "kind": "misprint",
+   "source": "DHSMB",
+   "locator": "§3.1.1, (3.1), p. 14",
+   "says": "the primitive positive roots are all `m` meeting the two inequalities, which admits `m = 0`",
+   "should": "require `m ≠ 0`",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "REV-DESIGN-DonaldsonThomasTheoryDictionary~3",
+   "board_pr": 35735,
+   "head": "54e1e20",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7762599404"
   }
  ],
- "scanned_to": "2026-12-16T06:18:58Z",
- "updated": "2026-12-16T06:20:51Z",
+ "scanned_to": "2026-12-16T07:20:16Z",
+ "updated": "2026-12-16T07:33:42Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
