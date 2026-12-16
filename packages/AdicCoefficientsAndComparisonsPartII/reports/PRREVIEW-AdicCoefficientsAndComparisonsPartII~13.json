@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicCoefficientsAndComparisonsPartII~13",
+  "head": "87687894197b4d2f57b345e56904a297340a60d5",
+  "pr": 6668,
+  "folder": "AdicCoefficientsAndComparisonsPartII",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 18 changed lines since 05dde72. Checked the rewritten §0.6 against SchemeAndStackFoundations §4.12a and Stacks 0815/081R; the new §4.12 citation in §1.6 against §4.12 and Stacks 052A; the scope and contract sentences; and the affected untouched passages (§§0.7, 1.6, 5.6, Layer PA.0 Dependencies). Seeded sample: 0.7 checked (ilo14 X 3.1.8-3.1.9); the other 14 targets lie in untouched, unaffected text. Previous review had no findings; its format note is carried over on untouched text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings and is unchanged. Two small corrections (stale PA.0 Dependencies item; finite-presentation clause of generic flatness in §1.6) and one format note.",
+  "text": "36b28552b8cab3b3",
+  "supplier_gaps": "add"
+ }
+}
