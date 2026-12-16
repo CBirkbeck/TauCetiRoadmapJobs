@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EquivariantIntersectionTheory~27",
+  "head": "bc395f81468d914132f94671f3449b487964be06",
+  "pr": 6706,
+  "folder": "EquivariantIntersectionTheory",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 233 changed lines since 2eed295. Checked: new section 1.5 against Alper 2013 (Remark 4.2, Example 8.1, Theorem 10.3, published pages, arXiv numbering agrees) and Drezet-Narasimhan 1989 Theoreme 2.3 (HAL author deposit); SchemeAndStackFoundations 1.17, 1.22, 1.23 on main; the 24 Tau Ceti declarations on the new In Tau Ceti lines elaborated at the pin; the downstream-consumers list against seven roadmaps on main; the record (no layer or item removed). Seeded sample: Layer 0 items fall in changed text (no source locators); the others are untouched. Automatic checks all pass; Suggested.lean elaborates with no output; depcheck 37 roadmaps, 144 edges, 0 problems. Finding R01 (P2): section 1.5 duplicates ProjectiveModelsAndPeriodBoundsOnShimuraVarieties 9.1, which owns Kempf's descent on main and cites only 1.1; the revision that makes 9.1 a corollary of 1.5 exists only in #3027.",
+  "text": "ca843502ce0ba07a",
+  "supplier_gaps": "add"
+ }
+}
