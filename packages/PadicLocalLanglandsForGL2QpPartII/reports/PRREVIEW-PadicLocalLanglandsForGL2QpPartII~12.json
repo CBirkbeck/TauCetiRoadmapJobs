@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicLocalLanglandsForGL2QpPartII~12",
+  "head": "86a2d651005fb31dc875eff5efe17af8391cdabf",
+  "pr": 4856,
+  "folder": "PadicLocalLanglandsForGL2QpPartII",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since a4f39ad: the previous finding R01 (the choice of the character at l in 3.4 when s^2 divides l+1) is repaired by the hypothesis that s divide l+1 exactly once; recomputed the criterion on the Sylow s-subgroup, the three named primes (5, 2, 19) and the negative control l = 17, s = 3; the six suppliers 3.4 cites are unchanged since a4f39ad and their 17 cited sections were found; of the seeded sample only 3.4 lies in the change and its changed sentences carry no source locator; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with no message (no declarations); description agrees with the head; one small correction carried on untouched text (74 line-number locators); deferred D01 stands; the p = 2 hypothesis is left to the human reviewers.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "N02: whichever pull request merges second has to renumber §AL.3.9.7, §SR.5.4 and the three IgusaVarietiesAndTorsionConcentrationPartII ids in those folders and in their consumers.",
+    "where": "the shared new ids in AutomorphicLFunctionsAndLocalFactors, SmoothRepresentationsOfLocalGroups, IgusaVarietiesAndTorsionConcentrationPartII",
+    "raised": "PRREVIEW-PadicLocalLanglandsForGL2QpPartII~9"
+   }
+  ],
+  "text": "2235ee1148d76a47",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "86a2d651005fb31dc875eff5efe17af8391cdabf",
+   "head": "ab43452d53394f543da226ad695adde87595fb85",
+   "findings": 1,
+   "lines": 112,
+   "folders": [
+    "PadicLocalLanglandsForGL2QpPartII"
+   ],
+   "corrections": true,
+   "onto": "15ef5134be762f9c74e947a09d27fe309cca7385"
+  }
+ }
+}
