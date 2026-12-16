@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RiemannHypothesisStatementsAndConsequences~25",
+  "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/RiemannHypothesisStatementsAndConsequences",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since 2eed295. Checked the five ratFiniteModulus -> Modulus.spanNat replacements (11.1 Needs, Check, Examples, Dependencies; GlobalNumberFields contract) against the pinned Tau Ceti (Modulus.spanNat, conductor_toPrimitiveRayClassCharacter_of_even and the seven dictionary lemmas); seeded sample: 11.1 only falls in the change; supplier citations of 11.1 resolved (AnalyticNumberTheoryPartI 0.30, LFunctions Layers 0-8, GlobalNumberFields at the pin); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 13 sorry warnings only. Two untouched-text corrections (8.4a, 9.6(c), 10.3, 11.1 realised at the pin without In Tau Ceti lines; Suggested.lean restates headline (2) proved at the pin) and one on the description (merge order with #3027).",
+  "text": "065586633c86bc90",
+  "supplier_gaps": "add"
+ }
+}
