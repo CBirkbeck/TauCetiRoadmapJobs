@@ -1,0 +1,24 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FourDimensionalTorusSurgery"
+
+[[source]]
+id = "GompfStipsicz1999"
+authors = "Robert E. Gompf; András I. Stipsicz"
+title = "4-Manifolds and Kirby Calculus"
+year = 1999
+locator_scheme = "section"
+locator = "Section 8.3, pp. 310-311"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25825#issuecomment-7785339244"
+
+[[source]]
+id = "AtiyahSinger1968III"
+authors = "Michael F. Atiyah; Isadore M. Singer"
+title = "The index of elliptic operators: III"
+year = 1968
+locator_scheme = "theorem"
+locator = "§7, Proposition (7.1), p. 588"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25825#issuecomment-7785339244"
