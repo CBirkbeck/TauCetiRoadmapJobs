@@ -33,7 +33,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "December 11, 2026 edition (title page dated December 9, 2026) in the authors' own repository openai/math, folder preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026, Apache-2.0; OpenAI Math Release preprint, not peer reviewed. Natural logarithms throughout. Its existence claims (Theorem A.1 as a whole, Lemma A.6) are not used; only the definitions of Section A1 and the values it states for scalars, wires and diag(1, p^m) are cited."
-cited_for = ["8.1", "8.2", "8.3", "8.4", "8.5", "9.1", "9.2", "9.3", "10.1", "10.2", "11.1", "11.2", "11.3", "12.1", "12.2"]
+cited_for = ["8.1", "8.2", "8.3", "8.4", "8.5", "9.1", "9.2", "9.3", "10.2", "11.1", "12.1", "12.2"]
 
 [[source]]
 id = "OAI26lib"

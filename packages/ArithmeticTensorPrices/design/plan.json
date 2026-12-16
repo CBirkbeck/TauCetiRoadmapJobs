@@ -23,7 +23,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Arith has dual groups of subgroups (context only)"
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Arith treats the topic (context only)"
      },
      "prerequisites": [
       "tauceti:ZLattice.dual",
@@ -75,7 +75,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full (induction with three cases; Blichfeldt and Minkowski); GeometryOfNumbersAndQuadraticArithmetic 4.4 and Ban93 (2.2), p. 632, are background; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Arith has the threshold 1/8 and constant n² (context only)"
+      "where": "no published source cited; statement and route written here in full (induction with three cases; Blichfeldt and Minkowski); GeometryOfNumbersAndQuadraticArithmetic 4.4 and Ban93 (2.2), p. 632, are background; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Arith treats the topic (context only)"
      },
      "prerequisites": [
       "target:1.1",
@@ -105,7 +105,7 @@
       {
        "name": "cube_centre",
        "kind": "computation",
-       "statement": "Γ = ℤⁿ, x = (1/2,…,1/2): the test e₁ fails (1/2 is 3/8 from ℤ), so H < 1, and √n/2 ≤ n²/H."
+       "statement": "Γ = ℤⁿ, x = (1/2,…,1/2): the test e₁ fails (1/2 is 1/2 from ℤ, more than 1/8), so H < 1, and √n/2 ≤ n²/H."
       },
       {
        "name": "dense_group",
@@ -132,7 +132,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Arith has both forms (context only)"
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Arith treats the topic (context only)"
      },
      "prerequisites": [
       "target:1.2"
@@ -170,7 +170,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Arith has the form with Σ p_i y_i = 0 (context only)"
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Arith treats the topic (context only)"
      },
      "prerequisites": [
       "target:1.3",
@@ -208,7 +208,7 @@
      ],
      "locator": {
       "source": "ATG",
-      "where": "a dual form of the trace argument of Section 16 (pp. 75-79); OAI26lib folder lean/OAI/NumberTheory/Transcendence/Arith has the statement (context only)"
+      "where": "a dual form of the trace argument of Section 16 (pp. 75-79); OAI26lib folder lean/OAI/NumberTheory/Transcendence/Arith treats the topic (context only)"
      },
      "prerequisites": [
       "target:1.3",
@@ -358,11 +358,10 @@
      ],
      "locator": {
       "source": "Cassels1967",
-      "where": "§§13-15 (the adelic Minkowski lemma; background); GlobalFields 3.3 has the lemma without this constant; route through Mathlib's exists_ne_zero_mem_ideal_lt"
+      "where": "§§13-15 (the adelic Minkowski lemma; background); GlobalFields 3.3 has the lemma without this constant (comparison only, not used); route through Mathlib's exists_ne_zero_mem_ideal_lt"
      },
      "prerequisites": [
       "target:2.1",
-      "roadmap:GlobalFields §3.3",
       "mathlib:NumberField.mixedEmbedding.exists_ne_zero_mem_ideal_lt",
       "mathlib:NumberField.mixedEmbedding.minkowskiBound",
       "mathlib:NumberField.mixedEmbedding.convexBodyLT_volume",
@@ -449,7 +448,6 @@
       "target:2.1",
       "target:2.3",
       "roadmap:GlobalNumberFields Layer 6",
-      "roadmap:GlobalFields §3.3",
       "roadmap:GeometryOfNumbersAndQuadraticArithmetic §4.4.2",
       "roadmap:GeometryOfNumbersAndQuadraticArithmetic §4.4.14",
       "tauceti:IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap",
@@ -497,7 +495,7 @@
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust uses both notions (context only)"
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
      },
      "prerequisites": [
       "mathlib:GaussianInt"
@@ -560,7 +558,8 @@
       "tauceti:Matrix.isLeast_rankApproximation_l2",
       "tauceti:Matrix.norm_det_le_prod_norm_toLp",
       "mathlib:LinearMap.singularValues",
-      "mathlib:Matrix.det_succ_row"
+      "mathlib:Matrix.detRowAlternating",
+      "mathlib:AlternatingMap.map_add_univ"
      ],
      "api": [
       {
@@ -635,7 +634,7 @@
      "id": "3.4",
      "kind": "theorem",
      "name": "CoordTensor.flatRank_ge_of_eq_add_add",
-     "statement": "If a product Y of labels Δ_S(q) is Z + G + E entrywise with Z ∈ p^(−b)ℤ, G ∈ p^qℤ and ‖E‖_F ≤ ε‖Y‖_F, 0 ≤ ε < 1, then across every cut the flattening rank of Z is at least the bound of 3.3(b) with N the flattening rank of Y.",
+     "statement": "If a product Y of labels Δ_S(k) (levels k ≥ 1, varying) is Z + G + E entrywise with Z ∈ p^(−b)ℤ, G ∈ p^qℤ and ‖E‖_F ≤ ε‖Y‖_F, 0 ≤ ε < 1, then across every cut the flattening rank of Z is at least the bound of 3.3(b) with N the flattening rank of Y.",
      "hypotheses": [
       "2 ≤ p",
       "1 ≤ q",
@@ -661,7 +660,7 @@
       {
        "name": "single_wire",
        "kind": "degenerate",
-       "statement": "Y = E_ab(q): 3.4 is 3.3(b) for I_q."
+       "statement": "Y = E_ab(k): 3.4 is 3.3(b) for I_k."
       },
       {
        "name": "two_wires",
@@ -805,7 +804,7 @@
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust has the rule as a definition (context only)"
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
      },
      "prerequisites": [
       "target:3.1",
@@ -842,7 +841,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust has both (context only)"
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
      },
      "prerequisites": [
       "target:5.1"
@@ -880,7 +879,7 @@
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust has both (context only)"
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
      },
      "prerequisites": [
       "target:3.1",
@@ -925,7 +924,7 @@
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust has tables (context only)"
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
      },
      "prerequisites": [
       "target:3.1",
@@ -972,7 +971,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust has the lemma (context only)"
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
      },
      "prerequisites": [
       "target:3.1",
@@ -1008,13 +1007,12 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust has block discounts in the plane (context only)"
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
      },
      "prerequisites": [
       "target:3.1",
       "roadmap:SpectralPointsOfPlacedTensors §6.1",
-      "roadmap:SpectralPointsOfPlacedTensors §6.2",
-      "roadmap:SpectralPointsOfPlacedTensors §6.4"
+      "roadmap:SpectralPointsOfPlacedTensors §6.2"
      ],
      "api": [
       {
@@ -1081,7 +1079,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust has the criterion (context only)"
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
      },
      "prerequisites": [
       "target:6.1",
@@ -1112,7 +1110,7 @@
      "id": "8.1",
      "kind": "definition",
      "name": "softMax",
-     "statement": "For w ≥ 0 and a finite family c in ℝ ∪ {−∞}, soft_w(c) = w log₂ Σ 2^(c_i/w) for w > 0 and max for w = 0 (−∞ for the empty family).",
+     "statement": "For w ≥ 0 and a finite family c in ℝ ∪ {−∞}, soft_w(c) = w log₂ Σ 2^(c_i/w) for w > 0 and max for w = 0 (−∞ for the empty family). On a nonempty real family and for w > 0 it is Tau Ceti TauCeti.softMaximum at scale β = (ln 2)/w; the bounds max ≤ soft_w ≤ max + w log₂ m and the shift law are the library's (TauCeti.sup'_le_softMaximum, TauCeti.softMaximum_le_sup'_add_log_card_div, Finset.log_sum_exp_eq_add_log_sum_exp_sub); entries −∞, w = 0 and the other laws are proved here.",
      "hypotheses": [
       "0 ≤ w"
      ],
@@ -1122,18 +1120,22 @@
      },
      "prerequisites": [
       "mathlib:WithBot",
-      "mathlib:Real.logb"
+      "mathlib:Real.logb",
+      "tauceti:TauCeti.softMaximum",
+      "tauceti:TauCeti.sup'_le_softMaximum",
+      "tauceti:TauCeti.softMaximum_le_sup'_add_log_card_div",
+      "tauceti:Finset.log_sum_exp_eq_add_log_sum_exp_sub"
      ],
      "api": [
       {
        "name": "softMax_bounds",
        "role": "lemma",
-       "statement": "max ≤ soft_w ≤ max + w log₂ m; monotone in each entry."
+       "statement": "Extension to entries −∞ and to w = 0 of the library bounds max ≤ soft_w ≤ max + w log₂ m and of the shift law; monotone in each entry."
       },
       {
        "name": "softMax_mono_w",
        "role": "lemma",
-       "statement": "Nondecreasing in w; translation and homogeneity soft_(λw)(λc) = λ soft_w(c)."
+       "statement": "Nondecreasing in w; homogeneity soft_(λw)(λc) = λ soft_w(c)."
       },
       {
        "name": "softMax_assoc",
@@ -1155,7 +1157,7 @@
       {
        "name": "wrong_variant",
        "kind": "non-example",
-       "statement": "soft₂(2,0) = 2 log₂ 3 ≈ 3.170, while w·log₂ Σ 2^(c_i) gives 2 log₂ 5 ≈ 4.644."
+       "statement": "soft₂(2,0) = 2 log₂ 3 ≈ 3.170, while w·log₂ Σ 2^(c_i) gives 2 log₂ 5 ≈ 4.644. The library soft maximum at β = (ln 2)/2 gives the same 2 log₂ 3."
       }
      ]
     },
@@ -1169,7 +1171,7 @@
      ],
      "locator": {
       "source": "ACT",
-      "where": "Section A1 (p. 5): direct sums on S with separate coordinate blocks at every point of S; OAI26lib Price/Defs.lean IsBlock (context only)"
+      "where": "Section A1 (p. 5): direct sums on S whose summands occupy disjoint coordinate blocks at each point of S; OAI26lib Price/Defs.lean IsBlock (context only)"
      },
      "prerequisites": [
       "roadmap:SpectralPointsOfPlacedTensors §1.3"
@@ -1375,7 +1377,7 @@
      "hypotheses": [],
      "locator": {
       "source": "ACT",
-      "where": "Theorem A.1 (1)-(2) (p. 6) and the paragraph after it (p. 7); OAI26lib folder lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price has the sum and movement bounds (context only)"
+      "where": "Theorem A.1 (1)-(2) (p. 6) and the paragraph after it (p. 7); OAI26lib folder lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price treats the topic (context only)"
      },
      "prerequisites": [
       "target:8.1",
@@ -1409,7 +1411,7 @@
      "id": "9.3",
      "kind": "theorem",
      "name": "LocalPrice.trivial_priceSystem",
-     "statement": "For a local price F for the trivial absolute value at width W: (a) 0 ≤ F(T) ≤ W(S) log₂ R_S(T); (b) on each finite S with ≥ 2 points F is a price (SpectralPointsOfPlacedTensors 4.1) with sum constant and scale W(S), forming a price system on (X, d_W) with shared-bit price W, equal to W(S) log₂ of a spectral point when W(S) > 0; (c) geometric prices give a price system on ℝ² with Euclidean wire pseudometric and shared-bit price V₁; (d) if a geometric price over K exists, the crossing has no cheap resolutions over K.",
+     "statement": "For a local price F for the trivial absolute value at width W: (a) 0 ≤ F(T) ≤ W(S) log₂ R_S(T); (b) on each finite S with ≥ 2 points the function H_S equal to F on nonzero tensors and to 0 at zero tensors is a price (SpectralPointsOfPlacedTensors 4.1) with sum constant and scale W(S), and these H_S form a price system (SpectralPointsOfPlacedTensors 5.1) on (X, d_W) with shared-bit price W, equal to W(S) log₂ of a spectral point when W(S) > 0; (c) geometric prices give a price system on ℝ² with Euclidean wire pseudometric and shared-bit price V₁; (d) if a geometric price over K exists, the crossing has no cheap resolutions over K.",
      "hypotheses": [],
      "locator": {
       "source": "ACT",
@@ -1429,7 +1431,7 @@
       {
        "name": "LocalPrice.toPriceSystem",
        "role": "construction",
-       "statement": "The price system on (X, d_W) of a local price for the trivial absolute value."
+       "statement": "The price system on (X, d_W) of a local price for the trivial absolute value, with value 0 at zero tensors."
       },
       {
        "name": "not_cheapResolutions_of_geometricPrice",
@@ -1563,7 +1565,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Dual has both predicates for plane prices (context only); ACT Lemma A.6 (p. 12) not used"
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Dual treats the topic (context only); ACT Lemma A.6 (p. 12) not used"
      },
      "prerequisites": [
       "target:2.1",
@@ -1613,7 +1615,9 @@
       "target:10.2",
       "target:11.1",
       "tauceti:Matrix.abv_det_le_prod_of_le",
-      "mathlib:Matrix.det_kronecker"
+      "mathlib:Matrix.det_kronecker",
+      "mathlib:Matrix.detRowAlternating",
+      "mathlib:AlternatingMap.map_add_univ"
      ],
      "api": [
       {
@@ -1693,19 +1697,22 @@
      "id": "12.1",
      "kind": "definition",
      "name": "Sample_ProductFormula",
-     "statement": "For a field A, number field K with ι : K → A, local price H for the trivial absolute value of A at width W, t > 0 and finite v: a sample is an absolute value u on A with u∘ι = |·|_v^t and a local price P for u at W with P ≤ H on u-integral tensors. H satisfies the product formula at ι if for every nonzero integral T, finite s and t > 0 some samples give Σ_(v∈s) n_v(P_v(ιT) − H(ιT)) + t arch(T) ≥ 0. For A = K, the raw cost H + t log₂ max|·|_v is a flexible price for |·|_v^t, ≤ H on integral tensors, and not local when W is positive on a pair.",
+     "statement": "For a field A, number field K with ι : K → A, local price H for the trivial absolute value of A at width W, t > 0 and finite v: a sample is an absolute value u on A with u∘ι = |·|_v^t and a local price P for u at W with P ≤ H on u-integral tensors. H satisfies the product formula at ι if for every nonzero integral T, finite s and t > 0 some samples give Σ_(v∈s) n_v(P_v(ιT) − H(ιT)) + t arch(T) ≥ 0. For A = K, the raw cost H + t log₂ max|·|_v is a flexible price for |·|_v^t, ≤ H on integral tensors, and not local when W is positive on a pair. Cut samples: for Y ⊆ X, g ≥ 0, H the cut price across Y at the cut width W_Y and every absolute value u on A with u∘ι = |·|_v^t, P_u(T) = soft_g(log₂ u(d_i)) over the elementary divisors over O_u of the flattening of T across Y gives a sample (u, P_u); for A = K, u = |·|_v^t, so cut prices have samples at every t > 0 and every finite v.",
      "hypotheses": [
       "NumberField K",
       "0 < t"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Dual has samples chosen after the tensor (context only); ACT Theorem A.1 (3) (p. 6) not used"
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Dual treats the topic (context only); ACT Theorem A.1 (3) (p. 6) not used"
      },
      "prerequisites": [
+      "target:8.1",
       "target:8.3",
       "target:8.4",
+      "target:10.1",
       "target:10.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.1",
       "mathlib:AbsoluteValue",
       "mathlib:IsNonarchimedean"
      ],
@@ -1719,6 +1726,11 @@
        "name": "rawCost",
        "role": "construction",
        "statement": "H + t·log₂ max_x |T_x|_v, a flexible price for |·|_v^t."
+      },
+      {
+       "name": "cutSample",
+       "role": "construction",
+       "statement": "For a cut price across Y and an absolute value u on A extending |·|_v^t, soft_g of log₂ u of the elementary divisors of the flattening across Y is a local price for u at W_Y, at most H on u-integral tensors; the divisors do not grow under integral restrictions."
       }
      ],
      "tests": [
@@ -1731,6 +1743,16 @@
        "name": "width_zero_raw",
        "kind": "degenerate",
        "statement": "W zero on pairs: raw cost of a matrix is t log₂|d₁|_v, the width-0 local value."
+      },
+      {
+       "name": "cut_sample_value",
+       "kind": "computation",
+       "statement": "K = ℚ, Y = {a}, g = 1, u = |·|₃: P_u(diag(1,3)) = log₂(4/3) ≈ 0.415, the value 10.2(a) forces; H(diag(1,3)) = 1."
+      },
+      {
+       "name": "entries_not_divisors",
+       "kind": "non-example",
+       "statement": "soft_g over the entries of the flattening instead of its divisors gives ((1,1),(1,1)) the value 2 at g = 1, above H = 0; its one divisor gives 0."
       }
      ]
     },
@@ -1765,12 +1787,17 @@
       {
        "name": "diag13",
        "kind": "computation",
-       "statement": "diag(1,3), t = 1, W = 1, s = {3}: log₂(2/3) + log₂√10 ≈ 1.076 ≥ 0.5."
+       "statement": "diag(1,3), t = 1, W = 1, s = {3}: log₂(2/3) + log₂√10 ≈ 1.076 ≥ 0.5. Realised by the cut price across {a} with its cut sample."
       },
       {
        "name": "one_site_vector",
        "kind": "degenerate",
        "statement": "S = {a}: bound for vectors, equality at c = (1..1)."
+      },
+      {
+       "name": "cut_prices_product_formula",
+       "kind": "computation",
+       "statement": "A cut price with its cut samples (A = K): everything depends on the flattening M of rank r, and the matrix route gives ≥ (t/2) log₂ r ≥ 0 at every nonzero integral T, so the product formula holds at the identity."
       }
      ]
     },
@@ -1785,7 +1812,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/ABC/Cost has the finiteness without a count, for A = K (context only)"
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/ABC/Cost treats the topic (context only)"
      },
      "prerequisites": [
       "target:2.1",
@@ -1796,7 +1823,7 @@
       {
        "name": "thirty",
        "kind": "computation",
-       "statement": "K = ℚ, T = 30, t = ε = 1: far places 3 and 5 (−1.585, −2.322), p = 2 gives −1; 2 < log₂ 30 ≈ 4.907."
+       "statement": "K = ℚ, T = 30, t = ε = 1, H a cut price with its cut samples: the hypothesis holds since Σ_(p∈s) log₂|30|_p ≥ −log₂ 30; far places 3 and 5 (−1.585, −2.322), p = 2 gives −1; 2 < log₂ 30 ≈ 4.907."
       },
       {
        "name": "arch_zero",
@@ -1845,13 +1872,6 @@
    "what": "Places, normalised absolute values, normAbs and the product formula; density of K in the finite adeles."
   },
   {
-   "roadmap": "GlobalFields",
-   "sections": [
-    "§3.3"
-   ],
-   "what": "The adelic Minkowski lemma and strong approximation with integrality outside a finite set of finite places (exists_ne_zero_forall_normAbs_le, exists_forall_norm_sub_lt_and_mem_integerSubring)."
-  },
-  {
    "roadmap": "SubspaceTheorem",
    "sections": [
     "§0.1",
@@ -1878,7 +1898,7 @@
  "consumers": [
   {
    "roadmap": "ArithmeticTensorPricesPartII",
-   "what": "Planned continuation; uses every layer, geometric prices on ℝ² and the natural-rate form of the Layer 11 predicates. Its own statement of needs numbers this roadmap's material §1-§15; in this roadmap's sections: §1(a) -> 1.2 (with 1.1); §1(b), §1(c) -> 1.3; §1(d) -> 1.4; §2(a), §2(b) -> 3.3 (with 3.2); §2(c) -> 3.4; §2(d), §2(e) -> 3.5; §3(a) -> 2.1; §3(b) -> 2.2; §3(c) -> 2.3; §3(d) -> GlobalFields 3.3 and GlobalNumberFields Layer 6, used in 2.5; §3(e) -> 2.4; §4 -> 1.5; §5 -> 2.5; §6(a), §6(c) -> 6.1; §6(b) -> 6.2; §7(a) -> 4.1; §7(b) and its Checks -> 4.2; §8 definitions -> 5.1; §8(a), §8(b) -> 5.2; §8(c), §8(d) -> 5.3; §9 definition and (a) -> 7.1; §9(b) -> 7.2; §9(c) -> 7.3; §10(a) -> 8.3 (soft_w in 8.1, block families in 8.2); §10(b) -> 8.4; §10(c) -> 8.5; §11(a) -> 9.1; §11(b)-(d) -> 9.2; §11(e) -> 9.3; §12(a) -> 10.1; §12(b), §12(c) -> 10.2; §13 definitions -> 11.1; §13(a), §13(b) -> 11.2; §13(c) -> 11.3; §14 definitions and (a) -> 12.1; §14(b) -> 12.2; §15 -> 12.3. Its citations of SpectralPointsOfPlacedTensors use that roadmap's target numbering: §1 -> 1.1-1.5, §4 -> 4.1-4.4, §5 -> 5.1-5.3, §7 -> 6.1-6.4, (U7) -> 8.1, §12 -> 9.1-9.2. Layers 11-12 here are stated for local prices of the trivial absolute value on any set of sites at any width function; geometric prices on ℝ² (8.5) are the special case it uses."
+   "what": "Planned continuation; uses every layer, geometric prices on ℝ² and the natural-rate form of the Layer 11 predicates. Its own statement of needs numbers this roadmap's material §1-§15; in this roadmap's sections: §1(a) -> 1.2 (with 1.1); §1(b), §1(c) -> 1.3; §1(d) -> 1.4; §2(a), §2(b) -> 3.3 (with 3.2); §2(c) -> 3.4; §2(d), §2(e) -> 3.5; §3(a) -> 2.1; §3(b) -> 2.2; §3(c) -> 2.3; §3(d) -> GlobalNumberFields Layer 6 (density of K in the finite adeles), used in 2.5; §3(e) -> 2.4; §4 -> 1.5; §5 -> 2.5; §6(a), §6(c) -> 6.1; §6(b) -> 6.2; §7(a) -> 4.1; §7(b) and its Checks -> 4.2; §8 definitions -> 5.1; §8(a), §8(b) -> 5.2; §8(c), §8(d) -> 5.3; §9 definition and (a) -> 7.1; §9(b) -> 7.2; §9(c) -> 7.3; §10(a) -> 8.3 (soft_w in 8.1, block families in 8.2); §10(b) -> 8.4; §10(c) -> 8.5; §11(a) -> 9.1; §11(b)-(d) -> 9.2; §11(e) -> 9.3; §12(a) -> 10.1; §12(b), §12(c) -> 10.2; §13 definitions -> 11.1; §13(a), §13(b) -> 11.2; §13(c) -> 11.3; §14 definitions and (a) -> 12.1; §14(b) -> 12.2; §15 -> 12.3. Its citations of SpectralPointsOfPlacedTensors use that roadmap's target numbering: §1 -> 1.1-1.5, §4 -> 4.1-4.4, §5 -> 5.1-5.3, §7 -> 6.1-6.4, (U7) -> 8.1, §12 -> 9.1-9.2. Layers 11-12 here are stated for local prices of the trivial absolute value on any set of sites at any width function; geometric prices on ℝ² (8.5) are the special case it uses."
   },
   {
    "roadmap": "GeometryOfNumbersAndQuadraticArithmetic",

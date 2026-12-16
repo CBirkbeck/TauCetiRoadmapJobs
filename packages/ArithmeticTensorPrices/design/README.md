@@ -5,15 +5,15 @@
 The headline statements:
 
 - *Transference for subgroups.* For any additive subgroup Γ of an n-dimensional real inner product space, n ≥ 1, and H > 0: if ⟨y, x⟩ lies within 1/8 of ℤ for every y in the dual group Γ* with ‖y‖ ≤ H, then x lies within n²/H of Γ.
-- *Ranks under two errors.* If I_N = Z + G + E with Z ∈ p^(−b)·M_N(ℤ), G ∈ p^q·M_N(ℤ) and Σ_(i,j) |E_ij| = ε₁ < 1, then rank Z ≥ (qN − ε₁·log_p e)/(q + b).
-- *Adelic covering.* For a number field K of degree r, closed balls at all places with radii 2^(ρ_v) and Σ_v n_v·ρ_v ≥ log₂(r·|d_K|^(1/r)) have a common point in K.
+- *Ranks under two errors.* For integers p ≥ 2, N ≥ 1, b ≥ 0 and q ≥ 1: if I_N = Z + G + E with Z ∈ p^(−b)·M_N(ℤ), G ∈ p^q·M_N(ℤ) and Σ_(i,j) |E_ij| = ε₁ < 1, then rank Z ≥ (qN − ε₁·log_p e)/(q + b).
+- *Adelic covering.* Let K be a number field of degree r, and take at every place v of K a closed ball of radius 2^(ρ_v), with 2^(ρ_v) a value of |·|_v at every finite v and the ball equal to the ring of integers of K_v at almost all finite v. If Σ_v n_v·ρ_v ≥ log₂(r·|d_K|^(1/r)), the balls have a common point in K.
 - *Modularity of flattening ranks.* If X ⪯₂ Y for tensors with dyadic entries, the flattening rank of X across every cut is at most that of Y.
 - *Forced values.* A local price for v at width W gives a matrix at two sites a ≠ b the value soft_g of log₂ of the absolute values of its elementary divisors over the valuation ring, with g = W({a, b}).
-- *Product-formula bounds.* Let H be a local price for the trivial absolute value of a number field K. Every choice of samples P_v at finite places gives Σ_(v∈s) n_v(P_v(M) − H(M)) + t·arch(M) ≥ (t/2)·log₂ r for every nonzero integral matrix M of rank r at two sites, and H has the archimedean obstruction and the height inequality on such matrices.
+- *Product-formula bounds.* Let H be a local price for the trivial absolute value of a number field K and t > 0. Every choice of samples P_v of H at exponent t, at the places v of a finite set s of finite places, gives Σ_(v∈s) n_v(P_v(M) − H(M)) + t·arch(M) ≥ (t/2)·log₂ r for every nonzero integral matrix M of rank r at two sites, and H has the archimedean obstruction and the height inequality on such matrices. The cut prices have samples at every finite place, built from the elementary divisors of flattenings.
 
-No geometric price and no sample is constructed below, and the product formula is asserted for no tensor.
+No geometric price is constructed below, and samples are constructed only for the cut prices.
 
-The roadmap sits on SpectralPointsOfPlacedTensors (placed tensors, prices, the upper price, the crossing tensor), AsymptoticSpectra (flattening ranks), GlobalNumberFields with GlobalFields and SubspaceTheorem (places, the product formula, strong approximation), and GeometryOfNumbersAndQuadraticArithmetic (covering radii). It uses the pinned Tau Ceti dual lattices, heights, Smith normal form over valuation rings and the Eckart–Young theorem.
+The roadmap sits on SpectralPointsOfPlacedTensors (placed tensors, prices, the upper price, the crossing tensor), AsymptoticSpectra (flattening ranks), GlobalNumberFields and SubspaceTheorem (places, the product formula, strong approximation), and GeometryOfNumbersAndQuadraticArithmetic (covering radii). It uses the pinned Tau Ceti dual lattices, heights, soft maximum, Smith normal form over valuation rings and the Eckart–Young theorem.
 
 Layer 1 proves transference and mesh separation; Layer 2 treats places, heights and adelic covering. Layers 3–7 treat ranks under two errors, the comparison ⪯₂, the crossing rule, tables and block discounts. Layers 8–10 define flexible, local and geometric prices with their laws and forced values. Layer 11 treats the archimedean obstruction and the height inequality, and Layer 12 samples and the product formula.
 
@@ -28,14 +28,14 @@ Layer 1 proves transference and mesh separation; Layer 2 treats places, heights 
 - **Values in ℝ ∪ {−∞}.** The prices of Layers 8–12 take values in `WithBot ℝ`, with −∞ + c = −∞, 2^(−∞) = 0 and log₂ 0 = −∞. The soft maximum soft_w is defined in 8.1.
 - **Width functions.** A width function on a set X of sites is a function W from the finite subsets of X to ℝ that is ≥ 0 on nonempty sets and 0 on singletons (8.4). SpectralPointsOfPlacedTensors 6.1 calls a number w a width of a set A of sites when labels on A have upper price at most w·log₂ q. That is a different notion, and this roadmap always says "width function" for its own.
 - **First intrinsic volume.** For a finite S ⊂ ℝ², V₁(S) is the first intrinsic volume of the convex hull of S (SpectralPointsOfPlacedTensors 8.1): the length of a segment, half the perimeter of a triangle, and 0 for a point.
-- **Junk values.** Prices in the sense of SpectralPointsOfPlacedTensors 4.1 are constrained only on nonzero tensors, as there. The prices of Layer 8 take the value −∞ exactly at zero tensors.
+- **Junk values.** Prices in the sense of SpectralPointsOfPlacedTensors 4.1 are constrained only on nonzero tensors, as there. The prices of Layer 8 take the value −∞ exactly at zero tensors. Where a price of Layers 8–12 is read as a price or a price system in the sense of SpectralPointsOfPlacedTensors 4.1 or 5.1, which are real-valued and, for price systems, 0 at zero tensors, it is taken with the value 0 at zero tensors instead (9.3(b)).
 - **Sources.** Every route is written out here from cited statements and earlier sections. No statement rests on ATG or ACT, which are unrefereed; their numbers locate material. OAI26lib is context only: no declaration is taken from it. 1.1–1.4, 3.1–3.3, 5.1–5.3, 6.1–6.2, 7.1, 7.3, 10.1, 11.1–11.3 and 12.1–12.3 cite no published source: their statements and routes are given here in full. Elsewhere ATG or ACT locates a statement and the route is again given here.
 
 ## Layer 1: Transference for additive subgroups
 
 ### 1.1 Dual groups of additive subgroups
 
-Let E be a finite-dimensional real inner product space and Γ ⊆ E an additive subgroup, neither discrete nor spanning in general. Its dual group Γ* = {y ∈ E : ⟨y, z⟩ ∈ ℤ for all z ∈ Γ} is Tau Ceti `ZLattice.dual` of Γ viewed as a ℤ-submodule. Γ is dense exactly when Γ* = 0, which is Tau Ceti `AddSubgroup.dense_iff_forall_dual_eq_zero`. This section adds the facts that the induction of 1.2 uses. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) has dual groups of subgroups, as context only.
+Let E be a finite-dimensional real inner product space and Γ ⊆ E an additive subgroup, neither discrete nor spanning in general. Its dual group Γ* = {y ∈ E : ⟨y, z⟩ ∈ ℤ for all z ∈ Γ} is Tau Ceti `ZLattice.dual` of Γ viewed as a ℤ-submodule. Γ is dense exactly when Γ* = 0, which is Tau Ceti `AddSubgroup.dense_iff_forall_dual_eq_zero`. This section adds the facts that the induction of 1.2 uses. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) treats the topic, as context only.
 
 *Needs:* Tau Ceti `ZLattice.dual`, `ZLattice.mem_dual`, `ZLattice.mem_dual_of_mem_orthogonal_span`, `ZLattice.dual_map_orthogonalProjectionOnto`, `ZLattice.dual_comap_subtype_of_le`, `AddSubgroup.dense_iff_forall_dual_eq_zero`.
 
@@ -54,7 +54,7 @@ Proved here:
 
 ### 1.2 Transference in a Euclidean space
 
-Let E have dimension n ≥ 1, Γ ⊆ E an additive subgroup, x ∈ E and H > 0. If ⟨y, x⟩ lies within 1/8 of an integer for every y ∈ Γ* with ‖y‖ ≤ H, then some z ∈ Γ has ‖x − z‖ ≤ n²/H. Letting H → ∞: if ⟨y, x⟩ ∈ ℤ for every y ∈ Γ*, then x lies in the closure of Γ, which for Γ* = 0 is the "if" half of Tau Ceti `AddSubgroup.dense_iff_forall_dual_eq_zero`. No published source for the quantitative statement is cited; GeometryOfNumbersAndQuadraticArithmetic 4.4 has Banaszczyk's sharper bounds for lattices (Ban93, (2.2), p. 632, background), and OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) has the threshold 1/8 and the constant n², as context only.
+Let E have dimension n ≥ 1, Γ ⊆ E an additive subgroup, x ∈ E and H > 0. If ⟨y, x⟩ lies within 1/8 of an integer for every y ∈ Γ* with ‖y‖ ≤ H, then some z ∈ Γ has ‖x − z‖ ≤ n²/H. Letting H → ∞: if ⟨y, x⟩ ∈ ℤ for every y ∈ Γ*, then x lies in the closure of Γ, which for Γ* = 0 is the "if" half of Tau Ceti `AddSubgroup.dense_iff_forall_dual_eq_zero`. No published source for the quantitative statement is cited; GeometryOfNumbersAndQuadraticArithmetic 4.4 has Banaszczyk's sharper bounds for lattices (Ban93, (2.2), p. 632, background), and OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) treats the topic, as context only.
 
 *Needs:* 1.1; Tau Ceti `ZLattice.covolume_dual`; Mathlib `MeasureTheory.exists_pair_mem_lattice_not_disjoint_vadd` (Blichfeldt), `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure` (Minkowski), `OrthonormalBasis.measurePreserving_repr`.
 
@@ -69,7 +69,7 @@ Route. Prove by induction on n ≥ 0 the claim C(n): for every h > 0, if ⟨y, x
 **Checks.**
 
 - In ℝ with Γ = ℤ, x = 1/2 and H = 1/2, the only test is y = 0, and indeed |1/2 − 0| ≤ 1/(1/2) = 2.
-- For Γ = ℤⁿ and x = (1/2, …, 1/2), the test e₁ of norm 1 gives 1/2, which is 3/8 from ℤ. So the hypothesis holds only for H < 1, and then the distance √n/2 from x to Γ is at most n² < n²/H.
+- For Γ = ℤⁿ and x = (1/2, …, 1/2), the test e₁ of norm 1 gives 1/2, which is 1/2 from ℤ, more than 1/8. So the hypothesis holds only for H < 1, and then the distance √n/2 from x to Γ is at most n² < n²/H.
 - For Γ = ℤ + √2·ℤ, Γ* = 0 and the hypothesis holds for every H, so every x lies within 1/H of Γ for every H, which is density.
 - *Non-example.* The threshold must be below 1/2. With 1/2 every test passes, since every real number lies within 1/2 of ℤ. Then Γ = ℤ, x = 1/2 and H = 4 would give a point of ℤ within 1/4 of 1/2.
 
@@ -78,7 +78,7 @@ Route. Prove by induction on n ≥ 0 the claim C(n): for every h > 0, if ⟨y, x
 - (a) *Sup norms.* Let ι be finite and nonempty, E = ℝ^ι with the standard inner product, Γ ⊆ ℝ^ι a subgroup, x ∈ ℝ^ι and H > 0. If y·x lies within 1/8 of ℤ for every y ∈ Γ* with max_i |y_i| ≤ H, then some z ∈ Γ has max_i |x_i − z_i| ≤ |ι|²/H.
 - (b) *Ellipsoids.* Let A : U → F be a linear surjection from a finite-dimensional real inner product space U onto a real vector space F of dimension m ≥ 1, Γ ⊆ F a subgroup, x ∈ F and H > 0. Suppose f(x) lies within 1/8 of ℤ for every linear form f on F that is integral on Γ and has ‖f ∘ A‖ ≤ H. Then x − z = A(u) for some z ∈ Γ and some u ∈ U with ‖u‖ ≤ m²/H.
 
-No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) has both forms, as context only.
+No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) treats the topic, as context only.
 
 *Needs:* 1.2.
 
@@ -91,7 +91,7 @@ Routes: (a) the Euclidean ball of radius H lies in the sup-norm ball of radius H
 
 ### 1.4 The Gaussian form
 
-Let ι be finite and nonempty, κ finite, X a complex ι × κ matrix, y ∈ ℂ^ι, B > 0, ε > 0 and C ≥ 4|ι|². Suppose that the real part of Σ_i p_i·y_i lies within 1/8 of ℤ for every p ∈ ℤ[i]^ι with ε·|p_i| ≤ C for all i and B·|Σ_i p_i·X_ij| ≤ C for all j. Then some z ∈ ℂ^κ with all |z_j| ≤ B has y_i − (Xz)_i within ε of a Gaussian integer for every i. In particular this holds when Σ_i p_i·y_i = 0 for all such p. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) has the form with Σ_i p_i·y_i = 0, as context only.
+Let ι be finite and nonempty, κ finite, X a complex ι × κ matrix, y ∈ ℂ^ι, B > 0, ε > 0 and C ≥ 4|ι|². Suppose that the real part of Σ_i p_i·y_i lies within 1/8 of ℤ for every p ∈ ℤ[i]^ι with ε·|p_i| ≤ C for all i and B·|Σ_i p_i·X_ij| ≤ C for all j. Then some z ∈ ℂ^κ with all |z_j| ≤ B has y_i − (Xz)_i within ε of a Gaussian integer for every i. In particular this holds when Σ_i p_i·y_i = 0 for all such p. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) treats the topic, as context only.
 
 *Needs:* 1.3.
 
@@ -109,7 +109,7 @@ Let I be finite and nonempty, S ⊆ T ⊆ ℂ^I complex subspaces, Y ∈ ℝ^I, 
 - g ∈ ℝ^I with all |g_i| ≤ QH and g·Y ≠ 0;
 - f ∈ ℤ^I with f·d = g·d for every d ∈ T ∩ ℤ^I, such that f·x = 0 for every algebraic point x of S of size B.
 
-If T = ℂ^I, then f = g. Locator: a dual form of the trace argument of ATG Section 16 (pp. 75–79), where a field trace of a scalar multiple of a tensor power is taken. OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) has the statement, as context only.
+If T = ℂ^I, then f = g. Locator: a dual form of the trace argument of ATG Section 16 (pp. 75–79), where a field trace of a scalar multiple of a tensor power is taken. OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) treats the topic, as context only.
 
 *Needs:* 1.3(a); Mathlib `NumberField.integralBasis`, `Module.Basis.traceDual`, `Module.Basis.traceDual_repr_apply`, `Submodule.traceDual`, `Algebra.norm_eq_prod_embeddings`.
 
@@ -173,7 +173,7 @@ Let R_v be reals indexed by the places of K, zero at almost all v, with 2^(R_v) 
 
 then some a ∈ K^× has |a|_v ≤ 2^(R_v) at every place v. Locator: Cassels1967 §§13–15 (the adelic Minkowski lemma; background); GlobalFields 3.3 states the adelic Minkowski lemma without this constant.
 
-*Needs:* 2.1; GlobalFields 3.3; Mathlib `NumberField.mixedEmbedding.exists_ne_zero_mem_ideal_lt`, `NumberField.mixedEmbedding.minkowskiBound`, `NumberField.mixedEmbedding.convexBodyLT_volume`, `NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis`, `FractionalIdeal.absNorm`.
+*Needs:* 2.1; Mathlib `NumberField.mixedEmbedding.exists_ne_zero_mem_ideal_lt`, `NumberField.mixedEmbedding.minkowskiBound`, `NumberField.mixedEmbedding.convexBodyLT_volume`, `NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis`, `FractionalIdeal.absNorm`.
 
 Route:
 
@@ -208,7 +208,7 @@ Route: 𝔟_A = Π_𝔭 𝔭^(b_𝔭) with b_𝔭 = max(0, −min_(a∈A) ord_�
 
 Let K have degree r. At every place v of K take a closed ball B_v = {y ∈ K_v : |y − c_v|_v ≤ 2^(ρ_v)}, with 2^(ρ_v) a value of |·|_v at finite v and B_v = O_(K_v) at almost all finite v. If Σ_v n_v·ρ_v ≥ log₂(r·|d_K|^(1/r)), some element of K lies in every B_v. Locator: ATG Lemma 16.3 (p. 78; proof pp. 78–79), there through Banaszczyk's covering bound (Ban93, background). The constant r of GeometryOfNumbersAndQuadraticArithmetic 4.4.14 suffices. Weil1974 Chapter IV §2 is background for strong approximation.
 
-*Needs:* 2.1, 2.3; GlobalNumberFields Layer 6 (`IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`); GlobalFields 3.3; GeometryOfNumbersAndQuadraticArithmetic 4.4.2 (`latticeCoveringRadius`) and 4.4.14 (`covering_dual_transference`); Mathlib `differentIdeal`, `FractionalIdeal.dual`, `FractionalIdeal.dual_eq_mul_inv`, `coeIdeal_differentIdeal`.
+*Needs:* 2.1, 2.3; GlobalNumberFields Layer 6 (`IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`); GeometryOfNumbersAndQuadraticArithmetic 4.4.2 (`latticeCoveringRadius`) and 4.4.14 (`covering_dual_transference`); Mathlib `differentIdeal`, `FractionalIdeal.dual`, `FractionalIdeal.dual_eq_mul_inv`, `coeIdeal_differentIdeal`.
 
 Route:
 
@@ -229,13 +229,13 @@ The product formula for 1 + i in ℚ(i); the height of (1, 1); the extremal cand
 
 ### Dependencies
 
-2.1 uses GlobalNumberFields Layer 0 and DiophantineApproximationAndTranscendence 2.5. 2.2 uses 2.1 and SubspaceTheorem 0.1–0.2. 2.3 uses 2.1, GlobalFields 3.3 and Mathlib's Minkowski bound for ideals. 2.4 uses 2.1 and Mathlib's ideal norms. 2.5 uses 2.1, 2.3, GlobalNumberFields Layer 6, GlobalFields 3.3 and GeometryOfNumbersAndQuadraticArithmetic 4.4.
+2.1 uses GlobalNumberFields Layer 0 and DiophantineApproximationAndTranscendence 2.5. 2.2 uses 2.1 and SubspaceTheorem 0.1–0.2. 2.3 uses 2.1 and Mathlib's Minkowski bound for ideals. 2.4 uses 2.1 and Mathlib's ideal norms. 2.5 uses 2.1, 2.3, GlobalNumberFields Layer 6 and GeometryOfNumbersAndQuadraticArithmetic 4.4.
 
 ## Layer 3: Integral determinants under two errors
 
 ### 3.1 P-closeness and dyadic heights
 
-For an integer P ≥ 0, complex numbers x and y are P-close if x − y = 2^P·g + e with g a Gaussian integer and |e| ≤ 2^(−P). Tensors of one format are P-close if they are so entry by entry. A dyadic rational has height at most h if its denominator and its absolute value are at most 2^h, and a matrix or tensor has height at most h if all its entries do. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) uses both notions, as context only.
+For an integer P ≥ 0, complex numbers x and y are P-close if x − y = 2^P·g + e with g a Gaussian integer and |e| ≤ 2^(−P). Tensors of one format are P-close if they are so entry by entry. A dyadic rational has height at most h if its denominator and its absolute value are at most 2^h, and a matrix or tensor has height at most h if all its entries do. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) treats the topic, as context only.
 
 *Needs:* nothing beyond Mathlib's Gaussian integers `GaussianInt`.
 
@@ -259,7 +259,7 @@ Proved here:
 
 No published source is cited for these statements, which are standard consequences of the cited library facts. The proof of ATG Theorem 2.1 (p. 6) uses (a), and it bounds a minor above by the root mean square of its singular values, which is (c).
 
-*Needs:* Tau Ceti `Matrix.norm_det_eq_prod_singularValues`, `Matrix.isLeast_rankApproximation_l2`, `Matrix.norm_det_le_prod_norm_toLp`; Mathlib `LinearMap.singularValues`, `Matrix.det_succ_row` (row expansion).
+*Needs:* Tau Ceti `Matrix.norm_det_eq_prod_singularValues`, `Matrix.isLeast_rankApproximation_l2`, `Matrix.norm_det_le_prod_norm_toLp`; Mathlib `LinearMap.singularValues`, `Matrix.detRowAlternating` (the determinant as a multilinear function of the rows), `AlternatingMap.map_add_univ` (expansion of f(m + m′) over the subsets of rows taken from m).
 
 Routes: (a) expand det(Z₀ + G₀) multilinearly in the rows, each row taken from Z₀ or from G₀. A term with more than R rows from Z₀ vanishes, since those rows are dependent. A term with j ≤ R rows from Z₀ lies in p^(−bj+q(s−j))·ℤ ⊆ p^(q(s−R)−bR)·ℤ. (b) The determinant is congruent to 1 modulo 2 in ℤ[i], hence a nonzero Gaussian integer. |det A| is the product of the singular values (`Matrix.norm_det_eq_prod_singularValues`). The first k are at most ‖A‖, and the others are at most the k-th singular value (indexed from 0), which is the least spectral distance from A to a matrix of rank at most k (`Matrix.isLeast_rankApproximation_l2`), hence at most ‖E‖. (c) Hadamard's inequality for rows (`Matrix.norm_det_le_prod_norm_toLp`) and the arithmetic–geometric mean inequality give |det B| ≤ (‖B‖_F²/r)^(r/2).
 
@@ -289,15 +289,15 @@ Routes: (a) det(I_N − E) = det(Z + G) lies in p^(q(N−R)−bR)·ℤ by 3.2(a)
 
 ### 3.4 Flattenings of products of labels
 
-Let Y be a product of labels Δ_S(q) on a finite party set (SpectralPointsOfPlacedTensors 1.2), written entrywise as Y = Z + G + E with Z ∈ p^(−b)·ℤ, G ∈ p^q·ℤ and ‖E‖_F ≤ ε·‖Y‖_F with 0 ≤ ε < 1, for integers p ≥ 2, b ≥ 0 and q ≥ 1. Across every cut, the flattening rank of Z is at least the bound of 3.3(b), with N the flattening rank of Y across that cut. Locator: ATG Theorem 2.1 (p. 6), for p = 2.
+Let Y be a product of labels Δ_S(k), of levels k ≥ 1 that may vary from label to label, on a finite party set (SpectralPointsOfPlacedTensors 1.2), written entrywise as Y = Z + G + E with Z ∈ p^(−b)·ℤ, G ∈ p^q·ℤ and ‖E‖_F ≤ ε·‖Y‖_F with 0 ≤ ε < 1, for integers p ≥ 2, b ≥ 0 and q ≥ 1. Across every cut, the flattening rank of Z is at least the bound of 3.3(b), with N the flattening rank of Y across that cut. Locator: ATG Theorem 2.1 (p. 6), for p = 2.
 
 *Needs:* 3.3(b); SpectralPointsOfPlacedTensors 1.2 (flattening ranks of labels); AsymptoticSpectra 3.2 (`flatRank`).
 
-Route: across a cut A, after deleting zero rows and columns and permuting, the flattening matrix of a label is I_q if the label meets both sides, an all-ones column if it lies in A, and an all-ones row otherwise. So the flattening of Y is J ⊗ I_N with J an all-ones matrix of size a × a′. Its aa′ identity blocks share ‖E‖_F² ≤ ε²·aa′N, so one block carries at most ε²N. The submatrix of Z on that block has rank at most the flattening rank of Z, and 3.3(b) applies to it.
+Route: across a cut A, after deleting zero rows and columns and permuting, the flattening matrix of a label Δ_S(k) is I_k if the label meets both sides, an all-ones column if it lies in A, and an all-ones row otherwise. So the flattening of Y is J ⊗ I_N with J an all-ones matrix of size a × a′. Its aa′ identity blocks share ‖E‖_F² ≤ ε²·aa′N, so one block carries at most ε²N. The submatrix of Z on that block has rank at most the flattening rank of Z, and 3.3(b) applies to it.
 
 **Checks.**
 
-- For a single wire E_ab(q) on two parties, Y = I_q, and 3.4 is 3.3(b).
+- For a single wire E_ab(k) on two parties, Y = I_k, and 3.4 is 3.3(b).
 - On parties {1, 2, 3}, Y = E_12(2) ⊗ E_23(2) has flattening ranks 2, 4 and 2 across {1}, {2} and {3} (SpectralPointsOfPlacedTensors 1.2), and across {2} its flattening is I₄.
 
 ### 3.5 Sharpness and the role of b
@@ -322,7 +322,7 @@ The worked decomposition of I₂; the identity modulo p; the block matrices (p^(
 
 ### Dependencies
 
-3.1 uses Mathlib's Gaussian integers. 3.2 uses the Tau Ceti singular-value, Eckart–Young and Hadamard facts. 3.3 uses 3.2 and Hadamard's inequalities, 3.4 uses 3.3 with SpectralPointsOfPlacedTensors 1.2 and AsymptoticSpectra 3.2, and 3.5 uses 3.3.
+3.1 uses Mathlib's Gaussian integers. 3.2 uses the Tau Ceti singular-value, Eckart–Young and Hadamard facts and Mathlib's multilinear expansion of determinants. 3.3 uses 3.2 and Hadamard's inequalities, 3.4 uses 3.3 with SpectralPointsOfPlacedTensors 1.2 and AsymptoticSpectra 3.2, and 3.5 uses 3.3.
 
 ## Layer 4: The two-error comparison
 
@@ -370,7 +370,7 @@ Flattening ranks; I_N and ⟨1⟩ on two parties; the rank-one approximations (2
 
 ### 5.1 Terms of height C and the rule
 
-Take parties 1, 2, 3, 4 and the crossing tensor X_w of SpectralPointsOfPlacedTensors 9.1, with index set {0, 1}^w at every party and coordinate 1 when x₁ = x₃ and x₂ = x₄. A square term of widths (u, v) is the contraction Σ t₁(x₁, i, b)·t₂(x₂, i, a)·t₃(x₃, j, a)·t₄(x₄, j, b) of four tables, with i, j over u-bit labels and a, b over v-bit labels. Its load is u + v, and it is a square term in the sense of SpectralPointsOfPlacedTensors 9.1. A term of height C at width w is 2^e·τ with τ a square term whose tables are integral and bounded by 2^(Cw) in absolute value, and e an integer with |e| ≤ Cw. The two-error crossing rule is the statement: for all integers A ≥ 0 and D ≥ 1 there is an integer C such that, for all large w, X_w is (Aw)-close to a sum of at most 2^⌊w/D⌋ terms of height C at width w and load at most w. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) has the rule as a definition, as context only.
+Take parties 1, 2, 3, 4 and the crossing tensor X_w of SpectralPointsOfPlacedTensors 9.1, with index set {0, 1}^w at every party and coordinate 1 when x₁ = x₃ and x₂ = x₄. A square term of widths (u, v) is the contraction Σ t₁(x₁, i, b)·t₂(x₂, i, a)·t₃(x₃, j, a)·t₄(x₄, j, b) of four tables, with i, j over u-bit labels and a, b over v-bit labels. Its load is u + v, and it is a square term in the sense of SpectralPointsOfPlacedTensors 9.1. A term of height C at width w is 2^e·τ with τ a square term whose tables are integral and bounded by 2^(Cw) in absolute value, and e an integer with |e| ≤ Cw. The two-error crossing rule is the statement: for all integers A ≥ 0 and D ≥ 1 there is an integer C such that, for all large w, X_w is (Aw)-close to a sum of at most 2^⌊w/D⌋ terms of height C at width w and load at most w. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) treats the topic, as context only.
 
 *Needs:* 3.1; SpectralPointsOfPlacedTensors 9.1.
 
@@ -384,7 +384,7 @@ Take parties 1, 2, 3, 4 and the crossing tensor X_w of SpectralPointsOfPlacedTen
 - (a) For integers w, A ≥ 1, X_w is (Aw)-close to one term of widths (w, 0) and height A(4^w − 1). Let m = Aw, R = 4^w − 1 and ρ a bijection from pairs of w-bit labels onto {0, …, R}. Take 2^(−mR)·M(x₁, x₂)·M′(x₃, x₄) with M = (2^(m·ρ(x₁,x₂))) and M′ = (2^(m(R−ρ(x₃,x₄)))). It equals 2^(m(ρ(x₁,x₂)−ρ(x₃,x₄))): 1 on the support of X_w, divisible by 2^m where ρ(x₁, x₂) > ρ(x₃, x₄), and at most 2^(−m) elsewhere. So the content of the rule lies in C being fixed before w.
 - (b) X_w is one square term of widths (2⌈w/2⌉, w) with tables of entries 0 and 1, of load 2w for even w. Route the first ⌈w/2⌉ bits of the wire 1–3 through corner 2 and the others through corner 4. Route the first ⌈w/2⌉ bits of the wire 2–4 through corner 1 and the others through corner 3.
 
-No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) has both, as context only.
+No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) treats the topic, as context only.
 
 *Needs:* 5.1.
 
@@ -401,13 +401,13 @@ Routes: (a) by inspection, with the tables t₁(x₁, i) = [x₁ = i], t₂(x₂
 - (c) *Exact rational resolutions.* Suppose that for every D ≥ 1 there is an integer C₀ such that, for all large w, X_w = Σ_l c_l·τ_l exactly with at most 2^⌊w/D⌋ terms. Here τ_l are square terms of load at most w with integral tables bounded by 2^(C₀w), and c_l are rationals whose numerators and denominators are at most 2^(C₀w). Then the two-error crossing rule holds, with C = 3C₀ + A.
 - (d) *Load slack.* A square term of load w + s is a sum of 2^(2s) square terms of load w whose tables are sub-tables of its own. Hence, if for all A, D and δ > 0 the rule holds with loads at most (1 + δ)w, it holds as stated.
 
-No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) has both, as context only.
+No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) treats the topic, as context only.
 
 *Needs:* 3.1, 5.1.
 
 Routes:
 
-1. (c) Write c_l = 2^(e_l)·m_l/q_l with m_l and q_l odd, so |e_l| ≤ C₀w. Let M = Aw − min(0, min_l e_l) ≤ (A + C₀)w and 0 < q′_l < 2^M an inverse of q_l modulo 2^M.
+1. (c) Write c_l = 2^(e_l)·m_l/q_l with m_l and q_l odd, so |e_l| ≤ C₀w. Let M = Aw − min(0, min_l e_l) ≤ (A + C₀)w and 0 < q′_l ≤ 2^M an inverse of q_l modulo 2^M (q′_l = 1 when M = 0).
 2. Replace c_l·τ_l by 2^(e_l)·(m_l q′_l)·τ_l, absorbing m_l q′_l into the first table, which becomes bounded by 2^((3C₀+A)w).
 3. The difference from X_w is a dyadic rational. Its 2-adic valuation is at least M + min(0, min_l e_l) = Aw, because each 1/q_l − q′_l is 2^M times a rational with odd denominator. So it is an integer multiple of 2^(Aw), and the closeness holds with the small error 0.
 4. (d) Lowering the widths (u, v) by one unit fixes one bit of each of the two labels of that kind, i or j for u and a or b for v, which gives 4 sub-terms. For the consequence, given A and D, apply the hypothesis with 2D for D and δ = 1/(4D). A term of load at most w + ⌊w/(4D)⌋ splits into at most 2^(2⌊w/(4D)⌋) terms of load at most w and the same height. And ⌊w/(2D)⌋ + 2⌊w/(4D)⌋ ≤ ⌊w/D⌋, since ⌊x⌋ + ⌊y⌋ ≤ ⌊x + y⌋.
@@ -429,7 +429,7 @@ The crossing tensors X₁ and X₂; the single term of (a) for (w, A) = (1, 1); 
 
 ### 6.1 Tables and their products
 
-A table on a format of tensors over ℂ consists of finite nonempty sets R of rows and C of columns, tensors z_ij of that format, row exponents a_i ∈ ℝ and column exponents d_j ∈ ℤ. Every entry of z_ij must lie in 2^(d_j)·ℤ[i], and every entry of the row sum Σ_j z_ij must have absolute value at most 2^(−a_i). Its total is Σ_(i,j) z_ij. Tables are closed under products: the tensors z_ij ⊗ z′_(i′j′), with exponents a_i + a′_(i′) and d_j + d′_(j′), form a table with rows R × R′ and columns C × C′ whose total is the product of the totals. Hence the k-th power of a table is a table with rows R^k and columns C^k. If the z_ij are nonzero placed tensors over ℂ with upper prices UP(z_ij) ≤ c + α·a_i + β·d_j (SpectralPointsOfPlacedTensors 6.1), then in the k-th power UP(z_(i₁j₁) ⊗ ⋯ ⊗ z_(i_k j_k)) ≤ k·c + α·Σ_l a_(i_l) + β·Σ_l d_(j_l). No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) has tables, as context only.
+A table on a format of tensors over ℂ consists of finite nonempty sets R of rows and C of columns, tensors z_ij of that format, row exponents a_i ∈ ℝ and column exponents d_j ∈ ℤ. Every entry of z_ij must lie in 2^(d_j)·ℤ[i], and every entry of the row sum Σ_j z_ij must have absolute value at most 2^(−a_i). Its total is Σ_(i,j) z_ij. Tables are closed under products: the tensors z_ij ⊗ z′_(i′j′), with exponents a_i + a′_(i′) and d_j + d′_(j′), form a table with rows R × R′ and columns C × C′ whose total is the product of the totals. Hence the k-th power of a table is a table with rows R^k and columns C^k. If the z_ij are nonzero placed tensors over ℂ with upper prices UP(z_ij) ≤ c + α·a_i + β·d_j (SpectralPointsOfPlacedTensors 6.1), then in the k-th power UP(z_(i₁j₁) ⊗ ⋯ ⊗ z_(i_k j_k)) ≤ k·c + α·Σ_l a_(i_l) + β·Σ_l d_(j_l). No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) treats the topic, as context only.
 
 *Needs:* 3.1; SpectralPointsOfPlacedTensors 6.1 and 6.2 (R3).
 
@@ -442,7 +442,7 @@ Routes: entries multiply, with 2^d·ℤ[i]·2^(d′)·ℤ[i] ⊆ 2^(d+d′)·ℤ
 
 ### 6.2 Trimming
 
-For an integer P ≥ 0 and a real b with |R| ≤ 2^b, the total of a table is P-close to the sum of the z_ij with a_i ≤ P + b and d_j ≤ P. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) has the lemma, as context only.
+For an integer P ≥ 0 and a real b with |R| ≤ 2^b, the total of a table is P-close to the sum of the z_ij with a_i ≤ P + b and d_j ≤ P. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) treats the topic, as context only.
 
 *Needs:* 3.1, 6.1.
 
@@ -471,9 +471,9 @@ Let 𝒱 be a wire system in a pseudometric space (SpectralPointsOfPlacedTensors
 - a finite nonempty alphabet Λ with |Λ| ≤ 2^(η|H|), fixed once for all k;
 - for each λ ∈ Λ, a nonzero placed tensor z_λ over ℂ of the format of V^⊗H, and a real π_λ ≥ UP(z_λ);
 
-such that for every k ≥ 1 some set F_k ⊆ Λ^k of words has Σ_l π_(f_l) ≤ (cost(𝒱) − δ)·k|H| for every f ∈ F_k, and V^⊗(k|H|) is (pk|H|)-close to Σ_(f∈F_k) z_(f₁) ⊗ ⋯ ⊗ z_(f_k). If δ ≤ 0, then H = {1}, the single letter V priced cost(𝒱) and F_k the single constant word form a block discount, for every p and η. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) has block discounts in the plane, as context only.
+such that for every k ≥ 1 some set F_k ⊆ Λ^k of words has Σ_l π_(f_l) ≤ (cost(𝒱) − δ)·k|H| for every f ∈ F_k, and V^⊗(k|H|) is (pk|H|)-close to Σ_(f∈F_k) z_(f₁) ⊗ ⋯ ⊗ z_(f_k). If δ ≤ 0, then H = {1}, the single letter V priced cost(𝒱) and F_k the single constant word form a block discount, for every p and η. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) treats the topic, as context only.
 
-*Needs:* 3.1; SpectralPointsOfPlacedTensors 6.1, 6.2 (R1, R3) and 6.4.
+*Needs:* 3.1; SpectralPointsOfPlacedTensors 6.1 and 6.2 (R1, R3).
 
 Route for δ ≤ 0: V is the grouped tensor of 𝒱, an exact supply of cost cost(𝒱), so UP(V) ≤ cost(𝒱). The constant word is exactly V^⊗k, and its price k·cost(𝒱) is at most (cost(𝒱) − δ)·k.
 
@@ -502,7 +502,7 @@ Route:
 
 ### 7.3 The table criterion
 
-Let a table (6.1) on the format of V^⊗H have total V^⊗H, and let its nonzero entries satisfy UP(z_ij) ≤ c + α·a_i + β·d_j with α, β ≥ 0. Suppose |R|·|C| ≤ 2^(η|H|) and c + (α(p + η) + βp)·|H| ≤ (cost(𝒱) − δ)·|H|. Then the nonzero z_ij, priced c + α·a_i + β·d_j, form the alphabet of a block discount of (𝒱, δ, p, η). No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) has the criterion, as context only.
+Let a table (6.1) on the format of V^⊗H have total V^⊗H, and let its nonzero entries satisfy UP(z_ij) ≤ c + α·a_i + β·d_j with α, β ≥ 0. Suppose |R|·|C| ≤ 2^(η|H|) and c + (α(p + η) + βp)·|H| ≤ (cost(𝒱) − δ)·|H|. Then the nonzero z_ij, priced c + α·a_i + β·d_j, form the alphabet of a block discount of (𝒱, δ, p, η). No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust) treats the topic, as context only.
 
 *Needs:* 6.1, 6.2, 7.1.
 
@@ -519,31 +519,33 @@ A single binary wire; the trivial discount; the trivial table; the rank-one appr
 
 ### Dependencies
 
-7.1 uses 3.1 and SpectralPointsOfPlacedTensors 6.1, 6.2 and 6.4. 7.2 uses 3.2(b), 7.1 and (R10) of SpectralPointsOfPlacedTensors 6.4. 7.3 uses 6.1, 6.2 and 7.1.
+7.1 uses 3.1 and SpectralPointsOfPlacedTensors 6.1 and 6.2. 7.2 uses 3.2(b), 7.1 and (R10) of SpectralPointsOfPlacedTensors 6.4. 7.3 uses 6.1, 6.2 and 7.1.
 
 ## Layer 8: Prices over a valued field
 
 ### 8.1 Soft maxima
 
-For w ≥ 0 and a finite family c = (c₁, …, c_m) in ℝ ∪ {−∞}, soft_w(c) = w·log₂ Σ_i 2^(c_i/w) if w > 0, and soft₀(c) = max_i c_i. The empty family has value −∞. Locator: ACT Section A1 (p. 6), with natural logarithms.
+For w ≥ 0 and a finite family c = (c₁, …, c_m) in ℝ ∪ {−∞}, soft_w(c) = w·log₂ Σ_i 2^(c_i/w) if w > 0, and soft₀(c) = max_i c_i. The empty family has value −∞, and for w > 0 an entry −∞ contributes 0 to the sum. On a nonempty family of real numbers and for w > 0, soft_w(c) is the Tau Ceti soft maximum `TauCeti.softMaximum` at the scale β = (ln 2)/w, applied to c as a vector of `EuclideanSpace ℝ (Fin m)`: both are ln(Σ_i e^(β·c_i))/β. Locator: ACT Section A1 (p. 6), with natural logarithms.
 
-*Needs:* Mathlib `WithBot`, `Real.logb`.
+*Needs:* Mathlib `WithBot`, `Real.logb`; Tau Ceti `TauCeti.softMaximum`, `TauCeti.sup'_le_softMaximum`, `TauCeti.softMaximum_le_sup'_add_log_card_div`, `Finset.log_sum_exp_eq_add_log_sum_exp_sub`.
+
+From the library: for w > 0 and a nonempty real family, max_i c_i ≤ soft_w(c) ≤ max_i c_i + w·log₂ m (`TauCeti.sup'_le_softMaximum` and `TauCeti.softMaximum_le_sup'_add_log_card_div`, whose term (ln m)/β is w·log₂ m), and soft_w(c + t) = soft_w(c) + t for real t (`Finset.log_sum_exp_eq_add_log_sum_exp_sub` with the shift β·t).
 
 Proved here:
 
-- max_i c_i ≤ soft_w(c) ≤ max_i c_i + w·log₂ m, and soft_w is monotone in each c_i.
-- soft_w(c) is nondecreasing in w; soft_w(c + t) = soft_w(c) + t for real t; and soft_(λw)(λc) = λ·soft_w(c) for λ > 0.
+- The two bounds and the shift law for families with entries −∞ and for w = 0, by dropping the entries −∞ (which lowers m and so keeps the upper bound); and soft_w is monotone in each c_i.
+- soft_w(c) is nondecreasing in w, and soft_(λw)(λc) = λ·soft_w(c) for λ > 0.
 - *Associativity.* soft_w(soft_w(c), soft_w(c′)) = soft_w(c, c′); entries −∞ may be dropped.
 - *Mean bound.* For real c₁, …, c_r, soft_w(c) ≥ w·log₂ r + (c₁ + ⋯ + c_r)/r, by the arithmetic–geometric mean inequality; for w = 0 this is max ≥ mean.
 
 **Checks.**
 
 - soft₁(0, 0) = 1, soft_w(c, c) = c + w, and soft_w(c, −∞) = c.
-- *Non-example.* soft₂(2, 0) = 2·log₂ 3 ≈ 3.170. The variant w·log₂ Σ_i 2^(c_i), without dividing by w, gives 2·log₂ 5 ≈ 4.644. It is not homogeneous, and it is not the law of labels in 9.2.
+- *Non-example.* soft₂(2, 0) = 2·log₂ 3 ≈ 3.170, which is also the library's soft maximum at β = (ln 2)/2: ln(e^(ln 2) + 1)/β = 2·ln 3/ln 2. The variant w·log₂ Σ_i 2^(c_i), without dividing by w, gives 2·log₂ 5 ≈ 4.644. It is not homogeneous, and it is not the law of labels in 9.2.
 
 ### 8.2 Block families
 
-Let X be a set of sites and S ⊆ X nonempty and finite. Placed tensors T₁, …, T_m of one format form a block family on S if every site carrying a leg lies in S and, at every site of S, the index tuples at that site occurring in the supports of two different members are disjoint. Locator: ACT Section A1 (p. 5), direct sums on S, whose summands have separate coordinate blocks at every point of S. OAI26lib (folder lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price, file Defs.lean) has block families, as context only.
+Let X be a set of sites and S ⊆ X nonempty and finite. Placed tensors T₁, …, T_m of one format form a block family on S if every site carrying a leg lies in S and, at every site of S, the index tuples at that site occurring in the supports of two different members are disjoint. Locator: ACT Section A1 (p. 5), direct sums on S, whose summands occupy disjoint coordinate blocks at each point of S. OAI26lib (folder lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price, file Defs.lean) has block families, as context only.
 
 *Needs:* SpectralPointsOfPlacedTensors 1.3.
 
@@ -610,7 +612,7 @@ soft_w on two entries; diagonal tensors and diagonal matrices as block families;
 
 ### Dependencies
 
-8.1 uses Mathlib's `WithBot` and real logarithms. 8.2 uses SpectralPointsOfPlacedTensors 1.3. 8.3 uses 8.2 and the Tau Ceti valuation subring of a nonarchimedean absolute value. 8.4 uses 8.1–8.3 and AsymptoticSpectra 3.2. 8.5 uses 8.4 and SpectralPointsOfPlacedTensors 8.1.
+8.1 uses Mathlib's `WithBot` and real logarithms, and the Tau Ceti soft maximum with its two bounds and the shift identity. 8.2 uses SpectralPointsOfPlacedTensors 1.3. 8.3 uses 8.2 and the Tau Ceti valuation subring of a nonarchimedean absolute value. 8.4 uses 8.1–8.3 and AsymptoticSpectra 3.2. 8.5 uses 8.4 and SpectralPointsOfPlacedTensors 8.1.
 
 ## Layer 9: Laws of local prices
 
@@ -636,7 +638,7 @@ Let F be a local price for v at width W on X, and S ⊆ X nonempty and finite.
 - (c) *Moving a leg.* Moving a leg of dimension q from a to b raises F by at most W({a, b})·log₂ q.
 - (d) *Consequences for W.* If a local price at width W exists on X, then W is monotone on nonempty finite sets, and d_W(a, b) = W({a, b}) for a ≠ b, with d_W(a, a) = 0, is a pseudometric on X.
 
-Locator: ACT Theorem A.1 (1)–(2) (p. 6), the direct-sum rule, the value of D_S(q) and the bound for moving a leg, and the paragraph after it (p. 7), the value of a wire. OAI26lib (folder lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price) has the sum and movement bounds, as context only.
+Locator: ACT Theorem A.1 (1)–(2) (p. 6), the direct-sum rule, the value of D_S(q) and the bound for moving a leg, and the paragraph after it (p. 7), the value of a wire. OAI26lib (folder lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price) treats the topic, as context only.
 
 *Needs:* 8.1, 8.2, 8.4, 9.1; SpectralPointsOfPlacedTensors 1.2 and 1.4(b).
 
@@ -652,7 +654,7 @@ Routes: (a) add one leg of dimension m at every site of S and form T_i ⊗ (⊗_
 Let F be a local price for the trivial absolute value of K at width W on X.
 
 - (a) 0 ≤ F(T) ≤ W(S)·log₂ R_S(T) for every nonzero T with legs at sites of S, where R_S(T) is the tensor rank of the grouped tensor of T on S.
-- (b) For every finite S ⊆ X with at least two points, T ↦ F(T) on tensors on S, one leg per site, is a price on S (SpectralPointsOfPlacedTensors 4.1) with sum constant W(S) and scale W(S). These prices form a price system on the pseudometric space (X, d_W) of 9.2(d) (SpectralPointsOfPlacedTensors 5.1), whose shared-bit price is W. If W(S) > 0, F = W(S)·log₂ Φ_S on nonzero tensors on S for a spectral point Φ_S on S over K (SpectralPointsOfPlacedTensors 4.2); if W(S) = 0, F vanishes there.
+- (b) For every finite S ⊆ X with at least two points, let H_S be the function on tensors on S, one leg per site, equal to F on nonzero tensors and to 0 at zero tensors. It is a price on S (SpectralPointsOfPlacedTensors 4.1) with sum constant W(S) and scale W(S). These functions H_S, with the zero function on single points, form a price system on the pseudometric space (X, d_W) of 9.2(d) (SpectralPointsOfPlacedTensors 5.1), whose shared-bit price is W. If W(S) > 0, F = W(S)·log₂ Φ_S on nonzero tensors on S for a spectral point Φ_S on S over K (SpectralPointsOfPlacedTensors 4.2); if W(S) = 0, F vanishes there.
 - (c) For a geometric price over K this price system lives on ℝ², its wire pseudometric is the Euclidean distance, and its shared-bit price is V₁.
 - (d) If a geometric price over K exists, the crossing tensor has no cheap resolutions over K in the sense of SpectralPointsOfPlacedTensors 9.2.
 
@@ -660,7 +662,7 @@ Locator: ACT, the paragraph before Theorem A.1 (p. 6), the geometric value of a 
 
 *Needs:* 9.1, 9.2; SpectralPointsOfPlacedTensors 4.1, 4.2, 5.1, 8.1 and 9.2; AsymptoticSpectra 3.1 (`tensorRank`).
 
-Routes: (a) the lower bound is 9.1. A rank decomposition makes T_x a restriction of the unit tensor on S, which is Δ_S(R_S(T)), and every restriction is allowed here. (b) Monotonicity and additivity are those of a flexible price. The sum constant W(S) = W(S)·log₂ 2 is 9.2(a), and the conditions of a price system are 9.2(b) and the fact that padding does not change F. Junk values at zero tensors are as in the Conventions. (c) V₁ of two points is their distance (SpectralPointsOfPlacedTensors 8.1). (d) On the corners 1, 2, 3, 4 of a unit square in cyclic order, V₁ = 2, so (b) gives H = 2·log₂ Φ with d_Φ(i, j) = ‖i − j‖/2. Then d_Φ(1, 3) + d_Φ(2, 4) = √2 > 1 = d_Φ(1, 2) + d_Φ(3, 4) = d_Φ(2, 3) + d_Φ(1, 4), so Φ violates the four-point condition, and SpectralPointsOfPlacedTensors 9.2 excludes cheap resolutions.
+Routes: (a) the lower bound is 9.1. A rank decomposition makes T_x a restriction of the unit tensor on S, which is Δ_S(R_S(T)), and every restriction is allowed here. (b) H_S is real-valued, since F is finite on nonzero tensors (8.3), and it is 0 at zero tensors, as SpectralPointsOfPlacedTensors 5.1 requires, where F itself is −∞. Monotonicity and additivity on nonzero tensors are those of a flexible price. The sum constant W(S) = W(S)·log₂ 2 is 9.2(a), and the conditions of a price system, which concern nonzero tensors, are 9.2(b) and the fact that padding does not change F. (c) V₁ of two points is their distance (SpectralPointsOfPlacedTensors 8.1). (d) On the corners 1, 2, 3, 4 of a unit square in cyclic order, V₁ = 2, so (b) gives H = 2·log₂ Φ with d_Φ(i, j) = ‖i − j‖/2. Then d_Φ(1, 3) + d_Φ(2, 4) = √2 > 1 = d_Φ(1, 2) + d_Φ(3, 4) = d_Φ(2, 3) + d_Φ(1, 4), so Φ violates the four-point condition, and SpectralPointsOfPlacedTensors 9.2 excludes cheap resolutions.
 
 **Checks.**
 
@@ -739,7 +741,7 @@ Let K be a number field, X a set of sites and H a flexible price for the trivial
 - H has the archimedean obstruction at T at rates (α, γ) if it is not the case that, for every n ≥ 0, T^⊗n = E + Z with tensors E and Z over K, ‖E‖_w ≤ 2^(−αn) at every infinite place w, and H(Z) ≤ n(H(T) − γ). H has the archimedean obstruction at T if it has it at all rates.
 - H satisfies the height inequality at T if the following holds for every finite set s of finite places, all reals a_v (v ∈ s) and every δ > 0. Suppose that for infinitely many n and every v ∈ s some Z_v over K has H(Z_v) ≤ n(H(T) − δ) and |(T^⊗n − Z_v)_x|_v ≤ 2^(n·a_v) for every entry x. Then Σ_(v∈s) n_v·a_v + arch(T) ≥ 0.
 
-H has the archimedean obstruction, or satisfies the height inequality, if it does so at every nonzero integral T. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Dual) has both predicates for plane prices, the obstruction there at fixed rates, as context only. ACT Lemma A.6 (p. 12) states an estimate of the same kind for the functional it claims to construct; it is not used.
+H has the archimedean obstruction, or satisfies the height inequality, if it does so at every nonzero integral T. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Dual) treats the topic, as context only. ACT Lemma A.6 (p. 12) states an estimate of the same kind for the functional it claims to construct; it is not used.
 
 *Needs:* 2.1, 8.3.
 
@@ -757,7 +759,7 @@ Let H be a local price for the trivial absolute value of K at width W on X.
 
 In both cases decompositions as in 11.1 exist for only finitely many n.
 
-*Needs:* 2.1, 3.2(b), 3.2(c), 9.1, 10.2(c), 11.1; Tau Ceti `Matrix.abv_det_le_prod_of_le`; Mathlib `Matrix.det_kronecker`.
+*Needs:* 2.1, 3.2(b), 3.2(c), 9.1, 10.2(c), 11.1; Tau Ceti `Matrix.abv_det_le_prod_of_le`; Mathlib `Matrix.det_kronecker`, `Matrix.detRowAlternating`, `AlternatingMap.map_add_univ` (the multilinear expansion of step 4).
 
 Routes:
 
@@ -798,7 +800,7 @@ Tensors at one site; diag(1, 3) and ((5, 2), (2, 1)); identity matrices; diagona
 
 ### Dependencies
 
-11.1 uses 2.1 and 8.3. 11.2 uses 2.1, 3.2(b)–(c), 9.1, 10.2(c), 11.1, the Tau Ceti ultrametric determinant bound and Mathlib's determinant of Kronecker products. 11.3 uses 2.1, 10.2(c), 11.1 and 11.2.
+11.1 uses 2.1 and 8.3. 11.2 uses 2.1, 3.2(b)–(c), 9.1, 10.2(c), 11.1, the Tau Ceti ultrametric determinant bound and Mathlib's determinant of Kronecker products and multilinear expansion of determinants. 11.3 uses 2.1, 10.2(c), 11.1 and 11.2.
 
 ## Layer 12: Samples and the product formula
 
@@ -809,17 +811,27 @@ Let A be a field, K a number field with an embedding ι : K → A, X a set of si
 - A sample of H at (ι, t, v) is an absolute value u on A with u(ι(x)) = |x|_v^t for x ∈ K, together with a local price P for u at the same width W on X, such that P(T) ≤ H(T) for every placed tensor T over A with u(T_x) ≤ 1 for all entries. Such a u is nonarchimedean, being bounded on the integers.
 - H satisfies the product formula at ι if for every nonzero integral T over K, every finite set s of finite places of K and every t > 0, there are samples P_v of H at (ι, t, v), v ∈ s, with Σ_(v∈s) n_v·(P_v(ιT) − H(ιT)) + t·arch(T) ≥ 0. Every term of the sum is ≤ 0, since ιT is u-integral.
 - *The raw cost.* For A = K and ι the identity, R(T) = H(T) + t·log₂ max_x |T_x|_v is a flexible price for |·|_v^t and is at most H on |·|_v^t-integral tensors. If W({a, b}) > 0 for some a ≠ b, R is not a local price at width W, and so it is not a sample.
+- *Cut samples.* Let Y ⊆ X and g ≥ 0, let W be the cut width W_Y with value g, and let H be the cut price across Y (8.4): H(T) = g·log₂ of the flattening rank of T across Y. For every absolute value u on A with u(ι(x)) = |x|_v^t, let P_u(T) = soft_g(log₂ u(d₁), …, log₂ u(d_r)), where d₁, …, d_r are the elementary divisors (10.1), over the valuation ring of u, of the flattening of T across Y: the matrix between the legs at sites of Y and the other legs (SpectralPointsOfPlacedTensors 1.1). So P_u(0) = −∞. Then (u, P_u) is a sample of H at (ι, t, v). For A = K and ι the identity, u = |·|_v^t is such an absolute value, so the cut prices have samples at every t > 0 and every finite place v. For g = 0, H is 0 on nonzero tensors and P_u is the entry size for u.
 
-No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Dual) has samples chosen after the tensor, as context only. ACT Theorem A.1 (3) (p. 6) states an averaged form for the functionals it claims to construct; it is not used.
+No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Dual) treats the topic, as context only. ACT Theorem A.1 (3) (p. 6) states an averaged form for the functionals it claims to construct; it is not used.
 
-*Needs:* 8.3, 8.4, 10.2; Mathlib `AbsoluteValue`, `IsNonarchimedean`.
+*Needs:* 8.1, 8.3, 8.4, 10.1, 10.2; SpectralPointsOfPlacedTensors 1.1 (flattenings); Mathlib `AbsoluteValue`, `IsNonarchimedean`.
 
 Route for the raw cost: H is additive, monotone under all restrictions and invariant under nonzero scaling, and the entry size for |·|_v^t is a flexible price (8.3), so their sum is one. Let g = W({a, b}) > 0 and π ∈ K with 0 < |π|_v < 1. On diag(1, π) at a and b, R takes the value g + 0 = g. A local price for |·|_v^t at width W takes the value soft_g(0, t·log₂|π|_v) = g·log₂(1 + |π|_v^(t/g)) < g (10.2(a)).
+
+Route for cut samples. Let M be the flattening of T across Y, with divisors ordered by u(d₁) ≥ ⋯ ≥ u(d_r) > 0, and put u(d_i) = 0 for i > r. u is nonarchimedean (above), and |·|_v^t is an absolute value because |·|_v is nonarchimedean.
+
+1. *The divisors do not grow.* Write M = U·D·V as in 10.1. If M′ = B·M·C with matrices B and C of any sizes over the valuation ring O_u, then u(d′_i) ≤ u(d_i) for every i. Indeed, for k ≥ 0 let D_k be D with d_(k+1), …, d_r replaced by 0 and Z = U·D_k·V. The entries of M − Z = U·(D − D_k)·V, and hence those of M′ − B·Z·C, have absolute value at most u(d_(k+1)), and B·Z·C has rank at most k. By the perturbation clause of 10.1 at most k divisors of M′ exceed u(d_(k+1)). For B and C identities this compares two decompositions of one matrix, so the values u(d_i) depend only on M and P_u is well defined.
+2. *A flexible price for u.* P_u(T) = −∞ exactly when M = 0, that is when T = 0. The flattening of a product of placed tensors is the Kronecker product of the flattenings, up to permutations of rows and columns; the Kronecker product of the two decompositions shows that its divisors are the products d_i·d′_j, and Σ_(i,j) u(d_i·d′_j)^(1/g) = Σ_i u(d_i)^(1/g)·Σ_j u(d′_j)^(1/g) (for g = 0, the largest product is the product of the largest). Scaling by c multiplies every divisor by c. An O_u-restriction replaces M by B·M·C, with B the Kronecker product of its matrices at the sites of Y and C the transpose of that at the other sites, all over O_u; then step 1 and the monotonicity of soft_g in each entry (8.1) apply.
+3. *The direct-sum law at W_Y.* Let T₁, …, T_m be a block family on S. If S meets Y and X ∖ Y, the members have disjoint row supports in the flattening, read at a site of S ∩ Y, and disjoint column supports, read at a site of S ∖ Y. So the flattening of the sum is block diagonal after permutations, its divisors are those of the members together, and 2^(P_u/g) adds, which is the law soft_g with g = W_Y(S). If S lies on one side of Y, every flattening is a single column or row, whose one divisor is its largest entry (10.1), so P_u is the entry size for u there; the members have disjoint supports, which gives the maximum, the law soft₀.
+4. *Comparison with H.* For u-integral T every u(d_i) ≤ 1, so P_u(T) ≤ max_i log₂ u(d_i) + g·log₂ r ≤ g·log₂ r = H(T) by 8.1, and P_u(0) = −∞ = H(0).
 
 **Checks.**
 
 - For K = ℚ, v = 3, t = 0.7 and W({a, b}) = 1, R(diag(1, 3)) = 1, while every local price for |·|₃^0.7 at width W gives diag(1, 3) the value log₂(1 + 3^(−0.7)) ≈ 0.549.
 - *Degenerate.* If W vanishes on all pairs, the raw cost of a matrix is H(M) + t·log₂ max_x |M_x|_v = t·log₂ |d₁|_v, which is the value of every local price at width 0 (10.2(a)).
+- *Cut sample.* For K = ℚ, X = {a, b}, Y = {a}, g = 1, t = 1 and u = |·|₃, the matrix diag(1, 3) has divisors with u-values 1 and 1/3, so P_u(diag(1, 3)) = log₂(1 + 1/3) ≈ 0.415, the value 10.2(a) forces, while H(diag(1, 3)) = log₂ 2 = 1.
+- *Non-example.* Taking soft_g over the entries of the flattening instead of its divisors gives the rank-one matrix ((1, 1), (1, 1)) the value soft₁(0, 0, 0, 0) = 2 at g = 1, above H = log₂ 1 = 0, so it is not a sample; its one divisor 1 gives P_u = 0.
 
 ### 12.2 A lower bound for every choice of samples
 
@@ -844,12 +856,13 @@ Routes:
 **Checks.**
 
 - I_r attains the bound: every finite term vanishes, since P_v(ιI_r) = g·log₂ r = H(ιI_r), and t·arch(I_r) = (t/2)·log₂ r.
-- M = diag(1, 3) over ℚ with t = 1, W({a, b}) = 1 and s = {3}: P − H = log₂((1 + 1/3)/2) = log₂(2/3) ≈ −0.585 and arch(M) = log₂ √10 ≈ 1.661. The sum ≈ 1.076 is at least (1/2)·log₂ 2 = 0.5.
+- M = diag(1, 3) over ℚ with t = 1, W({a, b}) = 1 and s = {3}: P − H = log₂((1 + 1/3)/2) = log₂(2/3) ≈ −0.585 and arch(M) = log₂ √10 ≈ 1.661. The sum ≈ 1.076 is at least (1/2)·log₂ 2 = 0.5. The cut price across {a} with its cut sample (12.1) has these values.
+- *Cut prices.* For a cut price H across Y ⊆ X with the cut samples of 12.1 at A = K and u = |·|_v^t, the values P_v(T) and H(T) and arch(T) depend only on the flattening M of T across Y, a matrix of some rank r, and P_v(T) = soft_g(t·log₂|d_i|_v). Steps 2 and 3 of the route apply to M and give the bound (t/2)·log₂ r ≥ 0 at every nonzero integral T, so H satisfies the product formula at the identity of K.
 - *One site, several entries.* For S = {a}, D_S(c) is a vector, W(S) = 0, and the bound reads Σ_(v∈s) n_v·t·max_j log₂|c_j|_v + t·arch(c) ≥ (t/2)·log₂ q, an equality for c = (1, …, 1).
 
 ### 12.3 Places without a close sample
 
-In the setting of 12.1, let T be a nonzero integral tensor over K, t > 0 and ε > 0. Suppose that for every finite set s of finite places of K there are samples P_v of H at (ι, t, v), v ∈ s, with Σ_(v∈s) n_v·(P_v(ιT) − H(ιT)) + t·arch(T) ≥ 0. Then fewer than [K : ℚ]·t·arch(T)/ε finite places of K, or none, have no sample P of H at (ι, t, v) with P(ιT) ≥ H(ιT) − ε. At every other finite place some sample has H(ιT) − ε ≤ P(ιT) ≤ H(ιT). No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/ABC/Cost) has the finiteness without a count, for A = K and ι the identity, as context only.
+In the setting of 12.1, let T be a nonzero integral tensor over K, t > 0 and ε > 0. Suppose that for every finite set s of finite places of K there are samples P_v of H at (ι, t, v), v ∈ s, with Σ_(v∈s) n_v·(P_v(ιT) − H(ιT)) + t·arch(T) ≥ 0. Then fewer than [K : ℚ]·t·arch(T)/ε finite places of K, or none, have no sample P of H at (ι, t, v) with P(ιT) ≥ H(ιT) − ε. At every other finite place some sample has H(ιT) − ε ≤ P(ιT) ≤ H(ιT). No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/ABC/Cost) treats the topic, as context only.
 
 *Needs:* 2.1, 12.1.
 
@@ -857,16 +870,16 @@ Route: let s consist of N ≥ 1 places without a close sample. The hypothesis gi
 
 **Checks.**
 
-- K = ℚ, T = 30, t = ε = 1. Every sample at p gives the scalar 30 the value log₂|30|_p (9.1), and H(30) = 0. The places with log₂|30|_p < −1 are 3 and 5 (−1.585 and −2.322), while p = 2 gives exactly −1. The hypothesis holds by the product formula, and 2 < log₂ 30 ≈ 4.907.
+- K = ℚ, T = 30, t = ε = 1, and H a cut price of 8.4, with the cut samples of 12.1 at every prime p. Every sample at p gives the scalar 30 the value log₂|30|_p (9.1), and H(30) = 0. The hypothesis holds for the cut samples by the product formula: for every finite s, Σ_(p∈s) log₂|30|_p ≥ log₂|30|_2 + log₂|30|_3 + log₂|30|_5 = −log₂ 30 = −arch(30). The places with log₂|30|_p < −1 are 3 and 5 (−1.585 and −2.322), while p = 2 gives exactly −1 and every sample there is close, and 2 < log₂ 30 ≈ 4.907.
 - *Degenerate.* If arch(T) = 0, as for T = 1, no place lacks a close sample.
 
 ### Examples
 
-The scalar 30 over ℚ; diag(1, 3) at v = 3; identity matrices; vectors at one site.
+The scalar 30 over ℚ; diag(1, 3) at v = 3, with its cut sample; identity matrices; vectors at one site.
 
 ### Dependencies
 
-12.1 uses 8.3, 8.4 and 10.2. 12.2 uses 2.1, 3.2(c), 8.1, 9.1, 10.1, 10.2 and 12.1. 12.3 uses 2.1 and 12.1.
+12.1 uses 8.1, 8.3, 8.4, 10.1, 10.2 and SpectralPointsOfPlacedTensors 1.1. 12.2 uses 2.1, 3.2(c), 8.1, 9.1, 10.1, 10.2 and 12.1. 12.3 uses 2.1 and 12.1.
 
 ## Downstream consumers
 
@@ -894,22 +907,21 @@ This roadmap owns:
 - tables with two exponents, block discounts and the table criterion;
 - soft maxima, block families, flexible prices, width functions, local prices, cut prices and geometric prices, with their laws and forced values;
 - the rectangular form, minor bound and perturbation clause of elementary divisors over a valuation ring;
-- the archimedean obstruction, the height inequality, samples and the product formula at an embedding, with their proved cases and the count of places without a close sample.
+- the archimedean obstruction, the height inequality, samples and the product formula at an embedding, with their proved cases, the cut samples and the count of places without a close sample.
 
-Not in this roadmap, and planned for ArithmeticTensorPricesPartII: wires extracted from grids of triangle labels; the multiplicity obstruction; transitivity and duality of ⪯₂; the crossing rule against modular prices on four sites; block discounts on more than two points; tree decompositions; convexity and translation invariance of geometric prices; implications among the predicates of Layers 11 and 12; residue prices; field change; dual-test prices; point counts of adelic balls. Also not treated, and owned by no roadmap: the existence claims of ACT (its Theorem A.1 as a whole and its Lemma A.6) and the conditional theorems of ATG Sections 6–16. No geometric price and no sample is constructed here, so every statement about geometric prices holds as stated but may be vacuous. The proved cases of Layers 11 and 12 have instances, the cut prices of 8.4.
+Not in this roadmap, and planned for ArithmeticTensorPricesPartII: wires extracted from grids of triangle labels; the multiplicity obstruction; transitivity and duality of ⪯₂; the crossing rule against modular prices on four sites; block discounts on more than two points; tree decompositions; convexity and translation invariance of geometric prices; implications among the predicates of Layers 11 and 12; residue prices; field change; dual-test prices; point counts of adelic balls. Also not treated, and owned by no roadmap: the existence claims of ACT (its Theorem A.1 as a whole and its Lemma A.6) and the conditional theorems of ATG Sections 6–16. No geometric price is constructed here, so every statement about geometric prices holds as stated but may be vacuous. The proved cases of Layer 11 have instances, the cut prices of 8.4, and those of Layer 12 have the cut prices with the cut samples of 12.1.
 
-Roadmaps that use nearby words do not own these objects. GeometryOfNumbersAndQuadraticArithmetic 4.4 owns Banaszczyk's transference for lattices, and 1.2 is the weaker, elementary bound for subgroups that need not be discrete. DiophantineApproximationAndTranscendence 0.4 owns qualitative Kronecker approximation. Tau Ceti owns the dual of ℤ-submodules and the qualitative density criterion. StructuredBlockOperators and ReinforcementLearningConvergence use softmax functions on vectors, an object different from the soft maxima of 8.1. SpectralPointsOfPlacedTensors 6.1 calls a number a width of a set of sites; the width functions of 8.4 are functions on finite sets.
+Roadmaps that use nearby words do not own these objects. GeometryOfNumbersAndQuadraticArithmetic 4.4 owns Banaszczyk's transference for lattices, and 1.2 is the weaker, elementary bound for subgroups that need not be discrete. DiophantineApproximationAndTranscendence 0.4 owns qualitative Kronecker approximation. Tau Ceti owns the dual of ℤ-submodules and the qualitative density criterion. StructuredBlockOperators and ReinforcementLearningConvergence use softmax functions on vectors, an object different from the soft maxima of 8.1. On nonempty real families and for w > 0, the soft maximum of 8.1 is the Tau Ceti log-sum-exp `TauCeti.softMaximum` at the scale (ln 2)/w, and its two bounds and its shift law are already in the library (cited in 8.1); this roadmap owns only the extension to entries −∞ and to w = 0 and the other laws of 8.1. GlobalFields 3.3 states the adelic Minkowski lemma with an unspecified constant and strong approximation for a general global field; 2.3 and 2.5 are explicit forms for number fields, proved from Mathlib and GlobalNumberFields without it. SpectralPointsOfPlacedTensors 6.1 calls a number a width of a set of sites; the width functions of 8.4 are functions on finite sets.
 
 Stated elsewhere and used here, not restated:
 
-- SpectralPointsOfPlacedTensors: grouping and flattening ranks of grouped tensors (1.1), labels and wires (1.2), placed tensors (1.3), the restriction calculus (1.4), prices (4.1), the normalisation lemma (4.2), price systems (5.1), wire systems and the upper price with (R1), (R3), (R4) and (R10) (6.1, 6.2, 6.4), the first intrinsic volume V₁ (8.1), the crossing tensor and square terms (9.1) and the four-point criterion (9.2).
+- SpectralPointsOfPlacedTensors: grouping, flattenings and flattening ranks of grouped tensors (1.1), labels and wires (1.2), placed tensors (1.3), the restriction calculus (1.4), prices (4.1), the normalisation lemma (4.2), price systems (5.1), wire systems and the upper price with (R1), (R3), (R4) and (R10) (6.1, 6.2, 6.4), the first intrinsic volume V₁ (8.1), the crossing tensor and square terms (9.1) and the four-point criterion (9.2).
 - AsymptoticSpectra: coordinate tensors, restriction and tensor rank (3.1); flattening ranks and their monotonicity (3.2).
 - GlobalNumberFields: normalised absolute values and the product formula (Layer 0), and the density of K in the finite adeles (Layer 6).
-- GlobalFields 3.3: the adelic Minkowski lemma and strong approximation with integrality outside a finite set of finite places.
 - SubspaceTheorem: absolute values above a place (0.1) and the local extension formula (0.2).
 - DiophantineApproximationAndTranscendence 2.5: the degree-normalised `normAbs` and the absolute Euclidean height `TauCeti.absoluteHeight2`.
 - GeometryOfNumbersAndQuadraticArithmetic: the covering radius (4.4.2) and the bound μ(L)·λ₁(L*) ≤ n (4.4.14).
-- Tau Ceti: the existence of elementary divisors over a valuation ring, the Eckart–Young theorem, Hadamard's inequalities, dual lattices and their covolumes.
+- Tau Ceti: the existence of elementary divisors over a valuation ring, the Eckart–Young theorem, Hadamard's inequalities, dual lattices and their covolumes, and the soft maximum on real vectors with its two bounds and the shift identity.
 
 ## Exact supplier contracts
 
@@ -923,6 +935,7 @@ Stated elsewhere and used here, not restated:
 - `RingTheory/DedekindDomain/Different.lean`: `Submodule.traceDual`, `FractionalIdeal.dual`, `FractionalIdeal.dual_eq_mul_inv`, `differentIdeal`, `coeIdeal_differentIdeal`, used in 1.5 and 2.5.
 - `RingTheory/Ideal/Norm/AbsNorm.lean`: `Ideal.absNorm`, `Ideal.absNorm_mem`, used in 2.4.
 - `LinearAlgebra/Matrix/Kronecker.lean`: `Matrix.det_kronecker`, used in 4.2 and 11.2.
+- `LinearAlgebra/Matrix/Determinant/Basic.lean`: `Matrix.detRowAlternating`; `LinearAlgebra/Alternating/Basic.lean`: `AlternatingMap.map_add_univ`; used in 3.2 and 11.2.
 - `AbsoluteValue`, `AbsoluteValue.trivial`, `IsNonarchimedean`, `GaussianInt`, `WithBot`, `Real.logb`, `LinearMap.singularValues`.
 
 ### From Tau Ceti
@@ -936,10 +949,11 @@ Stated elsewhere and used here, not restated:
 - `TauCeti/Analysis/AbsoluteValue/ValuationSubring.lean`: `AbsoluteValue.valuationSubring`, `AbsoluteValue.valuationSubring_eq_top_iff`, `AbsoluteValue.mem_maximalIdeal_valuationSubring_iff`, used in 8.3 and 10.1.
 - `TauCeti/Analysis/Matrix/SingularValues.lean`: `Matrix.norm_det_eq_prod_singularValues`; `TauCeti/Analysis/Matrix/EckartYoung.lean`: `Matrix.isLeast_rankApproximation_l2`; `TauCeti/Analysis/InnerProductSpace/Gram/Hadamard.lean`: `Matrix.norm_det_le_prod_norm_toLp`; used in 3.2–3.3, 4.2, 7.2 and 11.2.
 - `TauCeti/LinearAlgebra/Matrix/AbsoluteValue.lean`: `Matrix.abs_det_le_prod_sum_abs`, `Matrix.abv_det_le_prod_of_le` (ultrametric rows), used in 3.3, 10.1 and 11.2.
+- `TauCeti/Analysis/SpecialFunctions/Log/SoftMaximum.lean`: `TauCeti.softMaximum` (log-sum-exp on `EuclideanSpace ℝ ι`, divided by the scale β), `TauCeti.sup'_le_softMaximum` (for β > 0), `TauCeti.softMaximum_le_sup'_add_log_card_div` (for β ≠ 0, nonempty ι); `TauCeti/Analysis/SpecialFunctions/Log/SumExp.lean`: `Finset.log_sum_exp_eq_add_log_sum_exp_sub` (nonempty index set); used in 8.1.
 
 ### From TauCetiRoadmap.SpectralPointsOfPlacedTensors
 
-- 1.1: grouping along maps of party types, and flattening ranks of grouped tensors, used in the Conventions and 3.4.
+- 1.1: grouping along maps of party types, and flattenings and flattening ranks of grouped tensors, used in the Conventions, 3.4 and 12.1.
 - 1.2: labels Δ_S(q), wires E_ab(q), their flattening ranks, Δ_S(q) ≤ Δ_S′(q) and E_ac(q) ≤ E_ab(q) ⊗ E_bc(q), used in 3.4, 9.2 and 9.3.
 - 1.3: placed tensors, grouped tensors, products and powers, used in Layers 7–12.
 - 1.4: the restriction calculus, with moving a leg (b) and ordinary sums (c), used in 4.1 and 9.2.
@@ -962,10 +976,6 @@ Stated elsewhere and used here, not restated:
 
 - Layer 0: normalised absolute values and the product formula (`TauCeti.GlobalNumberFields.normalizedAbsValue`, `TauCeti.GlobalNumberFields.finprod_normAbs_eq_one`), used in 2.1.
 - Layer 6: density of K in the finite adeles (`IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`), used in 2.5.
-
-### From TauCetiRoadmap.GlobalFields
-
-- 3.3: the adelic Minkowski lemma and strong approximation in explicit form (`exists_ne_zero_forall_normAbs_le`, `exists_forall_norm_sub_lt_and_mem_integerSubring`), used in 2.3 and 2.5.
 
 ### From TauCetiRoadmap.SubspaceTheorem
 
