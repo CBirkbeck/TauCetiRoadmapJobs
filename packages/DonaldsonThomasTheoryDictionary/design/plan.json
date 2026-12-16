@@ -117,7 +117,7 @@
       {
        "name": "node_v_v_xy_0",
        "kind": "non-example",
-       "statement": "For the node V = V(xy) ⊂ 𝔸², Ṽ = 𝔸¹ ⊔ 𝔸¹ and μ⁻¹(0) is two reduced points, so Eu_V(0) = 2. The indicator function would give 1, so Eu_V is not the indicator function of a singular V."
+       "statement": "For the node X = V(xy) ⊂ 𝔸² with lines L₁ and L₂, linearity and the smooth case give Eu([L₁] + [L₂])(0) = 1 + 1 = 2, while the indicator function of X is 1 at the origin. The Nash blow-up 𝔸¹ ⊔ 𝔸¹ of the node (NashBlowups §2.1), whose fibre over 0 is two reduced points, gives the same value."
       },
       {
        "name": "cusp_v_v_y_x",
@@ -740,7 +740,7 @@
      "id": "3.3",
      "kind": "definition",
      "name": "IsDTPerverseSheaf",
-     "statement": "Let (X, s, K^(1/2)) be an oriented d-critical locus over ℂ, algebraic or complex analytic (BBDJS15 Theorem 6.9 with (6.6), p. 62, and (6.9)–(6.10), p. 63; Theorem 5.4 with Definition 5.2, pp. 49–51, and its characterisation (5.17), p. 52; (2.12), p. 14; Theorem 3.1, p. 26). Stabilisation isomorphisms. Let Φ : (R, U, f, i) ↪ (S, V, g, j) be an embedding of critical charts. After shrinking U and V to open neighbourhoods of i(R) and j(R) on which Φ is a closed embedding with Φ(Crit f) = Crit g, which changes no PV, BBDJS15 Theorem 5.4 gives an isomorphism of perverse sheaves on R, Θ_Φ : i^*(PV_(U,f)) ≅ j^*(PV_(V,g))|_R ⊗_(ℤ/2) P_Φ (existence cited). It is characterised as follows: wherever Φ is étale-locally the zero section U → U × ℂⁿ with g = f ⊞ (z₁² + ⋯ + z_n²), Θ_Φ is the inverse Thom–Sebastiani isomorphism of 3.2 composed with the identification PV_(ℂⁿ, z₁² + ⋯ + z_n²) ≅ ℚ_0 of BBDJS15 (2.12) and with the trivialisation of P_Φ given by the coordinates (BBDJS15 §5.1, (5.17)). Θ_Φ carries σ_(U,f) and τ_(U,f) to σ_(V,g) and τ_(V,g), is the identity for Φ = id, depends only on Φ|_(i(R)), and is compatible with composition of embeddings (BBDJS15 Theorem 5.4 (a)–(c), cited). DT perverse sheaf (predicate). A triple (P, Σ, T) with P a perverse sheaf on X, Σ : P ≅ 𝔻_X(P) and T ∈ Aut(P). For every critical chart (R, U, f, i) there is an isomorphism ω_(R,U,f,i) : P|_R ≅ i^*(PV_(U,f)) ⊗_(ℤ/2) Q_(R,U,f,i) carrying Σ to σ_(U,f) and T to τ_(U,f). For every embedding Φ : (R, U, f, i) ↪ (S, V, g, j), with Λ_Φ of 2.4, the two isomorphisms P|_R ≅ j^*(PV_(V,g))|_R ⊗_(ℤ/2) P_Φ ⊗_(ℤ/2) Q_(R,U,f,i) agree: (Θ_Φ ⊗ id)∘ω_(R,U,f,i) = (id ⊗ Λ_Φ)∘ω_(S,V,g,j)|_R (BBDJS15 (6.10)). Existence. A DT perverse sheaf exists and is unique up to canonical isomorphism (BBDJS15 Theorem 6.9, cited). Functoriality. Restriction to an open R ⊆ X gives the DT perverse sheaf of (R, s|_R, K^(1/2)|_R). Replacing K^(1/2) by K^(1/2) ⊗ L_Q twists P by Q.",
+     "statement": "Let (X, s, K^(1/2)) be an oriented d-critical locus over ℂ, algebraic or complex analytic (BBDJS15 Theorem 6.9 with (6.6), p. 62, and (6.9)–(6.10), p. 63; Theorem 5.4 with Definition 5.2, pp. 49–51, and its characterisation (5.17), p. 52; (2.12), p. 14; Theorem 3.1, p. 26). Stabilisation isomorphisms. Let Φ : (R, U, f, i) ↪ (S, V, g, j) be an embedding of critical charts. After shrinking U and V to open neighbourhoods of i(R) and j(R) on which Φ is a closed embedding with Φ(Crit f) = Crit g, which changes no PV, BBDJS15 Theorem 5.4 gives an isomorphism of perverse sheaves on R, Θ_Φ : i^*(PV_(U,f)) ≅ j^*(PV_(V,g))|_R ⊗_(ℤ/2) P_Φ (existence cited). It is characterised as follows: wherever Φ is étale-locally the zero section U → U × ℂⁿ with g = f ⊞ (z₁² + ⋯ + z_n²), Θ_Φ is the inverse Thom–Sebastiani isomorphism of 3.2 composed with the identification PV_(ℂⁿ, z₁² + ⋯ + z_n²) ≅ ℚ_0 of BBDJS15 (2.12) and with the trivialisation of P_Φ given by the coordinates (BBDJS15 §5.1, (5.17)). Θ_Φ carries σ_(U,f) and τ_(U,f) to σ_(V,g) and τ_(V,g), is the identity for Φ = id, depends only on Φ|_(i(R)), and is compatible with composition of embeddings (BBDJS15 Theorem 5.4 (a)–(c), cited). DT perverse sheaf (predicate). A triple (P, Σ, T) with P a perverse sheaf on X, Σ : P ≅ 𝔻_X(P) and T ∈ Aut(P). For every critical chart (R, U, f, i) there is an isomorphism ω_(R,U,f,i) : P|_R ≅ i^*(PV_(U,f)) ⊗_(ℤ/2) Q_(R,U,f,i) carrying Σ to σ_(U,f) and T to τ_(U,f). For every embedding Φ : (R, U, f, i) ↪ (S, V, g, j), with Λ_Φ of 2.4, the two isomorphisms P|_R ≅ j^*(PV_(V,g))|_R ⊗_(ℤ/2) P_Φ ⊗_(ℤ/2) Q_(R,U,f,i) agree: (Θ_Φ ⊗ id)∘ω_(R,U,f,i) = (id ⊗ Λ_Φ)∘ω_(S,V,g,j)|_R (BBDJS15 (6.10)). Existence. A DT perverse sheaf exists and is unique up to canonical isomorphism (BBDJS15 Theorem 6.9, cited). Functoriality. Restriction to an open R ⊆ X gives the DT perverse sheaf of (R, s|_R, K^(1/2)|_R). For a principal ℤ/2-bundle Q on X, let ℒ_Q = Q ×_(ℤ/2) O_(X_red), with ℤ/2 acting on O_(X_red) by −1, be its line bundle, with ℒ_Q^⊗2 ≅ O_(X_red) canonically. Replacing K^(1/2) by K^(1/2) ⊗ ℒ_Q replaces each Q_(R,U,f,i) by Q_(R,U,f,i) ⊗_(ℤ/2) Q|_R, and so replaces P by P ⊗_(ℤ/2) Q.",
      "hypotheses": [
       "(X, s, K^(1/2)) an oriented d-critical locus over ℂ, algebraic or complex analytic"
      ],
@@ -773,7 +773,7 @@
       {
        "name": "functoriality",
        "role": "operation",
-       "statement": "Restriction to an open R ⊆ X gives the DT perverse sheaf of (R, s|_R, K^(1/2)|_R). Replacing K^(1/2) by K^(1/2) ⊗ L_Q twists P by Q."
+       "statement": "Restriction to an open R ⊆ X gives the DT perverse sheaf of (R, s|_R, K^(1/2)|_R). For a principal ℤ/2-bundle Q on X, let ℒ_Q = Q ×_(ℤ/2) O_(X_red), with ℤ/2 acting on O_(X_red) by −1, be its line bundle, with ℒ_Q^⊗2 ≅ O_(X_red) canonically. Replacing K^(1/2) by K^(1/2) ⊗ ℒ_Q replaces each Q_(R,U,f,i) by Q_(R,U,f,i) ⊗_(ℤ/2) Q|_R, and so replaces P by P ⊗_(ℤ/2) Q."
       }
      ],
      "tests": [
@@ -1335,7 +1335,7 @@
       {
        "name": "o_x_o_x_semistable",
        "kind": "non-example",
-       "statement": "O_X ⊕ O_X is semistable and not stable: the summand has the same reduced Hilbert polynomial."
+       "statement": "For X integral, O_X ⊕ O_X is semistable and not stable. It is pure; a nonzero subsheaf of rank one embeds in O_X by one of the projections, and one of rank two has a quotient of lower dimension, so each has p ≤ p_(O_X); and the summand O_X ⊕ 0 has the same reduced Hilbert polynomial. On X = ℙ¹ ⊔ pt it is not semistable: the subsheaf O_pt ⊕ 0 has τ of degree 0, larger than τ of its quotient O_(ℙ¹) ⊕ O_X, of degree 1."
       }
      ]
     },
@@ -1992,6 +1992,7 @@
       "where": "§1.1.2, p. 3; §3.1.1, p. 14; §3.2, p. 14; §3.5.1, pp. 16–17; §3.5.2 with Proposition 3.5 and Definition 3.6, pp. 17–18"
      },
      "prerequisites": [
+      "roadmap:MixedHodgeModulesAndIrregularHodgeTheory §1.2",
       "roadmap:MixedHodgeModulesAndIrregularHodgeTheory §1.3",
       "mathlib:FreeLieAlgebra"
      ],
@@ -2287,16 +2288,17 @@
      "id": "10.1",
      "kind": "definition",
      "name": "IndConstructibleCategory",
-     "statement": "Let k be a field of characteristic 0 (KS08 §3.1 with Definitions 6 and 7, p. 45, and Definition 8, p. 46; §3.3, pp. 53–54). Constructible and ind-constructible sets. A constructible set over k is a reduced scheme of finite type up to constructible bijection. An ind-constructible set is a countable increasing union of constructible sets. Ind-constructible categories. An ind-constructible A∞-category over k has an ind-constructible set of objects, finite-dimensional graded Ext spaces forming a constructible family over pairs of objects, and constructible A∞ structure maps. 3CY categories and potentials. A 3CY structure is a nondegenerate cyclic pairing of degree 3. An object E then carries the potential W_E(α) = Σ_(n≥2) ⟨m_(n−1)(α, …, α), α⟩/n on Ext¹(E, E), and W^min_E is its restriction to a minimal model.",
+     "statement": "Let k be a field of characteristic 0 (KS08 §3.1 with Definitions 6 and 7, p. 45, and Definition 8, pp. 46–47; §3.3 with Proposition 7, pp. 53–54, and Corollary 2, p. 55; §1.2, Example 1 (f), p. 5; TV07 Definition 2.4 (7), pp. 17–18, and Example 2.5 (4), p. 19). Constructible and ind-constructible sets. A constructible set over k is a reduced scheme of finite type up to constructible bijection. An ind-constructible set is a countable increasing union of constructible sets. Ind-constructible categories. An ind-constructible A∞-category C over k has an ind-constructible set of objects Ob(C) = ⊔_i X_i, with each X_i constructible, and ind-constructible vector bundles HOMⁿ over Ob(C) × Ob(C), n ∈ ℤ, the bundles of morphisms of degree n, whose restriction to each X_i × X_j is a finite-dimensional constructible vector bundle, zero for n ≤ C(i, j) for some constant C(i, j). Its higher compositions m_n, n ≥ 1, are ind-constructible morphisms of degree 2 − n from the pullback of HOM^(l₁) ⊗ ⋯ ⊗ HOM^(l_n) along the projections of Ob(C)^(n+1) onto consecutive pairs of factors to the pullback of HOM^(l₁+⋯+l_n+2−n) along the projection onto the first and last factors. They satisfy the A∞ identities; a constructible section of HOM⁰ over the diagonal, with values in the kernel of m₁, gives the identities of the cohomology category (a weak unit); and local regularity holds: Ob(C) is identified with the disjoint union of the k-points of countably many schemes S_i of finite type over k, over each S_i × S_i the HOMⁿ are algebraic vector bundles, and the m_n with n ≥ 2, for objects of one S_i, are morphisms of algebraic vector bundles. The bundles EXTⁱ = Hⁱ(HOM^•, m₁) have fibres Extⁱ(E, F). 3CY categories and potentials. A 3CY structure is a nondegenerate pairing ⟨·,·⟩ : HOM^•(E, F) ⊗ HOM^•(F, E) → k[−3], a morphism of constructible bundles, symmetric under exchanging E and F, such that for every N ≥ 2 the form ⟨m_(N−1)(a₁, …, a_(N−1)), a_N⟩ on composable a₁, …, a_N, with the target of a_N the source of a₁, is invariant under cyclic permutations, with the Koszul signs of the degrees shifted by one. An object E then carries the potential W_E(α) = Σ_(n≥2) ⟨m_(n−1)(α, …, α), α⟩/n, a formal series on Hom¹(E, E), the fibre of HOM¹ at (E, E). W^min_E is the potential of a minimal model of the cyclic A∞-algebra Hom^•(E, E), a formal series on Ext¹(E, E), well defined up to a formal change of coordinates (KS08 Corollary 2, cited). After a formal change of coordinates on Hom¹(E, E) ≅ Ext¹(E, E) ⊕ Im(m₁ : Hom⁰ → Hom¹) ⊕ Hom¹(E, E)/Ker(m₁), W_E is the sum of W^min_E, the zero function and the nondegenerate quadratic form induced by ⟨m₁(α), α⟩/2 (KS08 Proposition 7, cited; it prints m₂(α, α)/2 where W₂(α, α)/2 = ⟨m₁(α), α⟩/2 is meant).",
      "hypotheses": [
       "k a field of characteristic 0"
      ],
      "locator": {
       "source": "KS08",
-      "where": "§3.1 with Definitions 6 and 7, p. 45, and Definition 8, p. 46; §3.3, pp. 53–54"
+      "where": "§3.1 with Definitions 6 and 7, p. 45, and Definition 8, pp. 46–47; §3.3 with Proposition 7, pp. 53–54, and Corollary 2, p. 55; §1.2, Example 1 (f), p. 5; TV07 Definition 2.4 (7), pp. 17–18, and Example 2.5 (4), p. 19"
      },
      "prerequisites": [
-      "roadmap:DGAInfinity Layer 1",
+      "roadmap:DGAInfinity §2.3",
+      "roadmap:DGAInfinity §3.4",
       "roadmap:DGAInfinity §9.2"
      ],
      "api": [
@@ -2308,19 +2310,24 @@
       {
        "name": "indConstructibleCategories",
        "role": "definition",
-       "statement": "An ind-constructible A∞-category over k has an ind-constructible set of objects, finite-dimensional graded Ext spaces forming a constructible family over pairs of objects, and constructible A∞ structure maps."
+       "statement": "An ind-constructible A∞-category C over k has an ind-constructible set of objects Ob(C) = ⊔_i X_i, with each X_i constructible, and ind-constructible vector bundles HOMⁿ over Ob(C) × Ob(C), n ∈ ℤ, the bundles of morphisms of degree n, whose restriction to each X_i × X_j is a finite-dimensional constructible vector bundle, zero for n ≤ C(i, j) for some constant C(i, j). Its higher compositions m_n, n ≥ 1, are ind-constructible morphisms of degree 2 − n from the pullback of HOM^(l₁) ⊗ ⋯ ⊗ HOM^(l_n) along the projections of Ob(C)^(n+1) onto consecutive pairs of factors to the pullback of HOM^(l₁+⋯+l_n+2−n) along the projection onto the first and last factors. They satisfy the A∞ identities; a constructible section of HOM⁰ over the diagonal, with values in the kernel of m₁, gives the identities of the cohomology category (a weak unit); and local regularity holds: Ob(C) is identified with the disjoint union of the k-points of countably many schemes S_i of finite type over k, over each S_i × S_i the HOMⁿ are algebraic vector bundles, and the m_n with n ≥ 2, for objects of one S_i, are morphisms of algebraic vector bundles. The bundles EXTⁱ = Hⁱ(HOM^•, m₁) have fibres Extⁱ(E, F)."
       },
       {
        "name": "3CYCategoriesAndPotentials",
        "role": "definition",
-       "statement": "A 3CY structure is a nondegenerate cyclic pairing of degree 3. An object E then carries the potential W_E(α) = Σ_(n≥2) ⟨m_(n−1)(α, …, α), α⟩/n on Ext¹(E, E), and W^min_E is its restriction to a minimal model."
+       "statement": "A 3CY structure is a nondegenerate pairing ⟨·,·⟩ : HOM^•(E, F) ⊗ HOM^•(F, E) → k[−3], a morphism of constructible bundles, symmetric under exchanging E and F, such that for every N ≥ 2 the form ⟨m_(N−1)(a₁, …, a_(N−1)), a_N⟩ on composable a₁, …, a_N, with the target of a_N the source of a₁, is invariant under cyclic permutations, with the Koszul signs of the degrees shifted by one. An object E then carries the potential W_E(α) = Σ_(n≥2) ⟨m_(n−1)(α, …, α), α⟩/n, a formal series on Hom¹(E, E), the fibre of HOM¹ at (E, E). W^min_E is the potential of a minimal model of the cyclic A∞-algebra Hom^•(E, E), a formal series on Ext¹(E, E), well defined up to a formal change of coordinates (KS08 Corollary 2, cited). After a formal change of coordinates on Hom¹(E, E) ≅ Ext¹(E, E) ⊕ Im(m₁ : Hom⁰ → Hom¹) ⊕ Hom¹(E, E)/Ker(m₁), W_E is the sum of W^min_E, the zero function and the nondegenerate quadratic form induced by ⟨m₁(α), α⟩/2 (KS08 Proposition 7, cited; it prints m₂(α, α)/2 where W₂(α, α)/2 = ⟨m₁(α), α⟩/2 is meant)."
       }
      ],
      "tests": [
       {
-       "name": "finite_dimensional_modules_over_finitely",
+       "name": "finite_type_algebra_modules",
        "kind": "computation",
-       "statement": "Finite-dimensional modules over a finitely generated algebra form an ind-constructible category: the modules of dimension d form the constructible set Rep_d."
+       "statement": "Finite-dimensional modules over a dg algebra of finite type in the sense of TV07 Definition 2.4 (7), for example a free algebra A = k⟨x₁, …, x_m⟩ (TV07 Example 2.5 (4)), form an ind-constructible category (KS08 §1.2, Example 1 (f)). For the free algebra the modules of dimension d form the affine space Mat_d(k)^m, and the resolution 0 → A ⊗ kᵐ ⊗ M → A ⊗ M → M → 0 computes Ext^•(M, N) as the cohomology of Hom_k(M, N) → Hom_k(kᵐ ⊗ M, N), φ ↦ (x_iφ − φx_i)_i: Hom and Ext¹ are finite-dimensional and algebraic in (M, N), and Ext^i = 0 for i ≥ 2."
+      },
+      {
+       "name": "finitely_generated_infinite_ext2",
+       "kind": "non-example",
+       "statement": "Finite generation alone does not suffice. Let A = k⟨x, y⟩/I with I the two-sided ideal generated by the words x yⁿ x, n ≥ 0, let 𝔫 = (x, y) in k⟨x, y⟩, and let k be the trivial module, on which x and y act by 0. Then Tor₂^A(k, k) ≅ I/(𝔫I + I𝔫). A word of 𝔫I + I𝔫 contains some x y^j x as a subword other than itself, and x yⁿ x has only two letters x, so the classes of the x yⁿ x are linearly independent and Ext²_A(k, k) is infinite-dimensional: no bundle HOM² of finite rank computes it."
       },
       {
        "name": "minimal_model_m_0_w",
@@ -2331,6 +2338,11 @@
        "name": "if_ext_e_e_0",
        "kind": "degenerate",
        "statement": "If Ext¹(E, E) = 0, then W^min_E = 0."
+      },
+      {
+       "name": "potential_not_minimal_potential",
+       "kind": "non-example",
+       "statement": "W^min_E is not W_E. If Hom¹(E, E) = k·x and Hom²(E, E) = k·y with m₁(x) = y and ⟨y, x⟩ = 1, then Ext¹(E, E) = 0 and W^min_E = 0, while W_E(tx) has the quadratic term ⟨m₁(tx), tx⟩/2 = t²/2: after a formal change of coordinates W_E is its quadratic summand alone."
       }
      ]
     },
@@ -2449,7 +2461,7 @@
      "id": "10.4",
      "kind": "construction",
      "name": "motivicDTInvariant",
-     "statement": "Let C be an ind-constructible 3CY category with orientation data, (Γ, ⟨·,·⟩, Q) a lattice with a skew form and a quadratic form on Γ_ℝ, cl : K₀(C) → Γ compatible with the forms, and σ a constructible stability structure compatible with Q (KS08 §6.2: the ring D^μ, pp. 92–93; Definition 17, p. 93; the quantum torus, p. 94; A^mot_V, p. 95; Definition 18, p. 101; HAI24 §5.1). Motivic weight. w(E) = 𝕃^((1/2)Σ_(i≤1)(−1)^i dim Ext^i(E,E)) (1 − MF(E))(1 − MF₀(Q_E)) 𝕃^(−(1/2) rk Q_E). Here Q_E is a quadratic form representing the class h(E) defined by the orientation data. Q_E is not part of W_E. Coefficients. D^μ = M^μ(Spec k)[𝕃^(−1/2), [GL(n)]⁻¹ : n ≥ 1]. Quantum torus. R_(Γ,D^μ) = ⊕_γ D^μ·ê_γ with ê_(γ₁)ê_(γ₂) = 𝕃^((1/2)⟨γ₁,γ₂⟩) ê_(γ₁+γ₂) and ê₀ = 1. R_V is its completion along the cone of a strict sector V ⊂ ℝ². Motivic DT invariant. A^mot_V = Σ_γ (∫_(C_(V,γ)) w) ê_γ, over the semistable objects with central charge in V. The family (A^mot_V) over strict sectors is the motivic DT invariant; for a ray ℓ the coefficient of ê_γ is A^mot(γ).",
+     "statement": "Let C be an ind-constructible 3CY category with orientation data, (Γ, ⟨·,·⟩, Q) a lattice with a skew form and a quadratic form on Γ_ℝ, cl : K₀(C) → Γ compatible with the forms, and σ a constructible stability structure compatible with Q (KS08 §2.2, p. 22 (strict sectors, rays included); §6.2: the ring D^μ, pp. 92–93; Definition 17, p. 93; the quantum torus, p. 94; A^mot_V, p. 95; Definition 18, p. 101; HAI24 §5.1). Motivic weight. w(E) = 𝕃^((1/2)Σ_(i≤1)(−1)^i dim Ext^i(E,E)) (1 − MF(E))(1 − MF₀(Q_E)) 𝕃^(−(1/2) rk Q_E). Here Q_E is a quadratic form representing the class h(E) defined by the orientation data. Q_E is not the quadratic summand of W_E in 10.1. Coefficients. D^μ = M^μ(Spec k)[𝕃^(−1/2), [GL(n)]⁻¹ : n ≥ 1]. Quantum torus. R_(Γ,D^μ) = ⊕_γ D^μ·ê_γ with ê_(γ₁)ê_(γ₂) = 𝕃^((1/2)⟨γ₁,γ₂⟩) ê_(γ₁+γ₂) and ê₀ = 1. R_V is its completion along the cone of a strict sector V ⊂ ℝ². Motivic DT invariant. A^mot_V = Σ_γ (∫_(C_(V,γ)) w) ê_γ, over the semistable objects with central charge in V. The family (A^mot_V) over strict sectors, rays included, is the motivic DT invariant. For γ with Z(γ) ≠ 0 and ℓ the ray ℝ_(>0)Z(γ), A^mot(γ), a notation of this roadmap, is the coefficient ∫_(C_(ℓ,γ)) w of ê_γ in A^mot_ℓ.",
      "hypotheses": [
       "C an ind-constructible 3CY category with orientation data",
       "(Γ, ⟨·,·⟩, Q) a lattice with skew and quadratic forms",
@@ -2457,7 +2469,7 @@
      ],
      "locator": {
       "source": "KS08",
-      "where": "§6.2: the ring D^μ, pp. 92–93; Definition 17, p. 93; the quantum torus, p. 94; A^mot_V, p. 95; Definition 18, p. 101; HAI24 §5.1"
+      "where": "§2.2, p. 22 (strict sectors, rays included); §6.2: the ring D^μ, pp. 92–93; Definition 17, p. 93; the quantum torus, p. 94; A^mot_V, p. 95; Definition 18, p. 101; HAI24 §5.1"
      },
      "prerequisites": [
       "target:6.2",
@@ -2473,7 +2485,7 @@
       {
        "name": "motivicWeight",
        "role": "definition",
-       "statement": "w(E) = 𝕃^((1/2)Σ_(i≤1)(−1)^i dim Ext^i(E,E)) (1 − MF(E))(1 − MF₀(Q_E)) 𝕃^(−(1/2) rk Q_E). Here Q_E is a quadratic form representing the class h(E) defined by the orientation data. Q_E is not part of W_E."
+       "statement": "w(E) = 𝕃^((1/2)Σ_(i≤1)(−1)^i dim Ext^i(E,E)) (1 − MF(E))(1 − MF₀(Q_E)) 𝕃^(−(1/2) rk Q_E). Here Q_E is a quadratic form representing the class h(E) defined by the orientation data. Q_E is not the quadratic summand of W_E in 10.1."
       },
       {
        "name": "coefficients",
@@ -2488,7 +2500,7 @@
       {
        "name": "motivicDTInvariant",
        "role": "definition",
-       "statement": "A^mot_V = Σ_γ (∫_(C_(V,γ)) w) ê_γ, over the semistable objects with central charge in V. The family (A^mot_V) over strict sectors is the motivic DT invariant; for a ray ℓ the coefficient of ê_γ is A^mot(γ)."
+       "statement": "A^mot_V = Σ_γ (∫_(C_(V,γ)) w) ê_γ, over the semistable objects with central charge in V. The family (A^mot_V) over strict sectors, rays included, is the motivic DT invariant. For γ with Z(γ) ≠ 0 and ℓ the ray ℝ_(>0)Z(γ), A^mot(γ), a notation of this roadmap, is the coefficient ∫_(C_(ℓ,γ)) w of ê_γ in A^mot_ℓ."
       }
      ],
      "tests": [
@@ -2766,7 +2778,7 @@
     "§5.8",
     "§5.10"
    ],
-   "what": "Quotients, algebraic and Deligne–Mumford stacks, quasi-coherent modules on stacks, cohomology, μ_n-torsors, derived categories, divisor classes, Hilbert and Quot schemes, degree, Chern classes, normal cones, Riemann–Roch and surfaces; planned additions: good moduli spaces (Layer 1) and Segre classes of cones (Layer 5)."
+   "what": "Quotients, algebraic and Deligne–Mumford stacks, quasi-coherent modules on stacks, cohomology, μ_n-torsors, derived categories, divisor classes, Hilbert and Quot schemes, degree, Chern classes, normal cones, Riemann–Roch and surfaces; the sections this roadmap adds: §1.33 good moduli spaces (end of Layer 1) and §5.14 Segre classes of cones (end of Layer 5)."
   },
   {
    "roadmap": "MixedHodgeModulesAndIrregularHodgeTheory",
@@ -2775,7 +2787,7 @@
     "§1.3",
     "§1.4"
    ],
-   "what": "Constructible complexes, six operations, rational compactly supported cohomology (4.5), Verdier duality, perverse sheaves, intersection complexes, nearby and vanishing cycles with monodromy; planned additions in Layer 1: analytic constructible complexes and flat pullback on Borel–Moore homology."
+   "what": "Constructible complexes, six operations, rational compactly supported cohomology (4.5), Verdier duality, perverse sheaves, intersection complexes, nearby and vanishing cycles with monodromy; the sections this roadmap adds at the end of Layer 1: §1.6 analytic constructible complexes and §1.7 flat pullback on Borel–Moore homology."
   },
   {
    "roadmap": "EtaleHomotopyTypes",
@@ -2783,7 +2795,7 @@
     "§5.2",
     "§5.3a"
    ],
-   "what": "Betti realisation of simplicial varieties and Betti descent; planned addition in Layer 5: descent for smooth surjections of schemes locally of finite type."
+   "what": "Betti realisation of simplicial varieties and Betti descent; the section this roadmap adds at the end of Layer 5: §5.4 descent for smooth surjections of schemes locally of finite type."
   },
   {
    "roadmap": "QuasicoherentSheavesOnPrestacks",
@@ -2841,10 +2853,12 @@
     "Layer 1",
     "§1.2",
     "§1.3",
+    "§2.3",
+    "§3.4",
     "§5.5",
     "§9.2"
    ],
-   "what": "dg and A∞-categories, dg modules, perfect modules and Calabi–Yau structures (4.1, 10.1)."
+   "what": "dg and A∞-categories, dg modules, minimal models, perfect modules and Calabi–Yau structures (4.1, 10.1)."
   },
   {
    "roadmap": "DerivedModuleAlgebra",
@@ -2964,7 +2978,7 @@
     "§5.8",
     "§7.2"
    ],
-   "what": "Ext-Euler values, the comparison with the Ringel form, numerical Grothendieck groups (6.4, 7.1)."
+   "what": "Ext-Euler values, the comparison with the Ringel form for acyclic quivers, numerical Grothendieck groups (6.4, 7.1)."
   },
   {
    "roadmap": "SchemeKTheoryOperations",

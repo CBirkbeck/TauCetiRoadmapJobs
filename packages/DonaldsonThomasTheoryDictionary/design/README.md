@@ -144,14 +144,15 @@ blow-up, with Nash cotangent bundle L locally free of rank p (NashBlowups §2.1)
   groups (BEH09 §1.2, p. 8, cited).
 
 *Needs:* 0.1; NashBlowups §§2.1–2.2 (Nash blow-up, Nash cotangent bundle, properness);
-SchemeAndStackFoundations §5.2 (degree), §5.4 (Chern classes); gap segre-class-of-cone (Segre
-classes of closed subschemes).
+SchemeAndStackFoundations §5.2 (degree), §5.4 (Chern classes), §5.14 (Segre classes of closed
+subschemes).
 
 **Checks.**
 
 - For V smooth, Ṽ = V, T̃ = T_V and s(P, V) = [P]. So Eu_V is the indicator function of V.
-- For the node V = V(xy) ⊂ 𝔸², Ṽ = 𝔸¹ ⊔ 𝔸¹ and μ⁻¹(0) is two reduced points, so Eu_V(0) = 2. The
-  indicator function would give 1, so Eu_V is not the indicator function of a singular V.
+- For the node X = V(xy) ⊂ 𝔸² with lines L₁ and L₂, linearity and the smooth case give Eu([L₁] +
+  [L₂])(0) = 1 + 1 = 2, while the indicator function of X is 1 at the origin. The Nash blow-up 𝔸¹ ⊔
+  𝔸¹ of the node (NashBlowups §2.1), whose fibre over 0 is two reduced points, gives the same value.
 - For the cusp V = V(y² − x³), Ṽ ≅ 𝔸¹ via t ↦ (t², t³) (NashBlowups §2.1). The ideal (t², t³)
   is (t²), so μ⁻¹(0) = Spec K[t]/(t²) and Eu_V(0) = 2, the multiplicity of the cusp.
 - Eu_V(P) = 0 for P ∉ V, since μ⁻¹(P) is empty.
@@ -193,7 +194,7 @@ cotangent bundle).
 ### Dependencies
 
 Layer 0 depends on SchemeAndStackFoundations, EtaleCohomologyFoundations, NashBlowups,
-ComplexComparisonPartII, ComplexManifolds, Mathlib and Tau Ceti, and on gap segre-class-of-cone.
+ComplexComparisonPartII, ComplexManifolds, Mathlib and Tau Ceti.
 
 ## Layer 1: The Behrend function
 
@@ -443,8 +444,8 @@ ComplexComparisonPartII, Mathlib and Tau Ceti.
 ## Layer 3: Vanishing-cycle and DT perverse sheaves
 
 The sections of this layer are stated for separated complex schemes of finite type, on
-MixedHodgeModulesAndIrregularHodgeTheory §§1.2–1.4, and for complex analytic spaces, on gap
-analytic-constructible-complexes. The two versions agree on analytifications.
+MixedHodgeModulesAndIrregularHodgeTheory §§1.2–1.4, and for complex analytic spaces, on
+MixedHodgeModulesAndIrregularHodgeTheory §1.6. The two versions agree on analytifications.
 
 ### 3.1 Perverse sheaves with monodromy and ℤ/2-twists
 
@@ -459,8 +460,8 @@ pp. 6–7; §2.2, pp. 7–10; Definition 2.9, p. 10).
 - **Twisting.** P ⊗_(ℤ/2) Q := P ⊗ L_Q. It is perverse when P is, and T ⊗ id twists the monodromy.
 
 *Needs:* MixedHodgeModulesAndIrregularHodgeTheory §§1.2–1.3 (constructible complexes, Verdier
-duality, perverse sheaves); SchemeAndStackFoundations §2.11 (μ₂-torsors); gap
-analytic-constructible-complexes.
+duality, perverse sheaves), §1.6 (the same on complex analytic spaces); SchemeAndStackFoundations
+§2.11 (μ₂-torsors).
 
 **Checks.**
 
@@ -529,10 +530,13 @@ pp. 49–51, and its characterisation (5.17), p. 52; (2.12), p. 14; Theorem 3.1,
 - **Existence.** A DT perverse sheaf exists and is unique up to canonical isomorphism (BBDJS15
   Theorem 6.9, cited).
 - **Functoriality.** Restriction to an open R ⊆ X gives the DT perverse sheaf of (R, s|_R,
-  K^(1/2)|_R). Replacing K^(1/2) by K^(1/2) ⊗ L_Q twists P by Q.
+  K^(1/2)|_R). For a principal ℤ/2-bundle Q on X, let ℒ_Q = Q ×_(ℤ/2) O_(X_red), with ℤ/2 acting on
+  O_(X_red) by −1, be its line bundle, with ℒ_Q^⊗2 ≅ O_(X_red) canonically. Replacing K^(1/2) by
+  K^(1/2) ⊗ ℒ_Q replaces each Q_(R,U,f,i) by Q_(R,U,f,i) ⊗_(ℤ/2) Q|_R, and so replaces P by P
+  ⊗_(ℤ/2) Q.
 
-*Needs:* 2.4, 3.2; MixedHodgeModulesAndIrregularHodgeTheory §§1.2–1.3; gap
-analytic-constructible-complexes (analytic d-critical loci).
+*Needs:* 2.4, 3.2; MixedHodgeModulesAndIrregularHodgeTheory §§1.2–1.3, §1.6 (analytic d-critical
+loci).
 
 **Checks.**
 
@@ -584,8 +588,8 @@ SchemeAndStackFoundations §§1.18–1.21.
 
 ### Dependencies
 
-Layer 3 depends on Layers 0–2, MixedHodgeModulesAndIrregularHodgeTheory, SchemeAndStackFoundations,
-and gap analytic-constructible-complexes.
+Layer 3 depends on Layers 0–2, MixedHodgeModulesAndIrregularHodgeTheory and
+SchemeAndStackFoundations.
 
 ## Layer 4: Moduli of objects and their homology
 
@@ -669,9 +673,9 @@ Remark 13.7, p. 2400).
   (DM20 p. 33). In characteristic p > 0 a good moduli space need not exist (last Check).
 
 *Needs:* QuiverRepresentations §0.1 (path algebras), §1.1 (representations);
-SchemeAndStackFoundations §1.17 (quotients), §1.21 (quotient stacks); ZigzagPreprojective §6.1
-(potentials and Ginzburg algebras); Tau Ceti `TauCeti.PathAlgebra.cyclicDerivative`; gap
-good-moduli-space (semistable moduli).
+SchemeAndStackFoundations §1.17 (quotients), §1.21 (quotient stacks), §1.33 (good moduli spaces, for
+the semistable moduli); ZigzagPreprojective §6.1 (potentials and Ginzburg algebras); Tau Ceti
+`TauCeti.PathAlgebra.cyclicDerivative`.
 
 **Checks.**
 
@@ -814,12 +818,12 @@ Definition 2.3, pp. 14–16; DM20 §2.2 with Propositions 2.16 and 2.17, pp. 20�
   injects into K⁰_top(X^an), so the components of M_X are labelled by topological K-theory classes.
 
 *Needs:* 3.4 (perverse sheaves on stacks); 4.4 (the stack M_X); QuasicoherentSheavesOnPrestacks §2.1
-(points of a prestack); EtaleHomotopyTypes §5.2 (Betti realisation); gap
-betti-descent-smooth-surjections; AlgebraicTopology Layers 2 and 6 (singular homology and
-cohomology), §8.8 (classifying spaces); CharacteristicClasses C3.2 (Chern classes), C5.2 (cohomology
-of BU(n)); TopologicalKTheory T2 (BU × ℤ); MixedHodgeModulesAndIrregularHodgeTheory §1.2 (rational
-compactly supported cohomology of S^an, supports and proper pushforward), §1.3 (perverse
-cohomology); gap flat-pullback-borel-moore (operations on approximations).
+(points of a prestack); EtaleHomotopyTypes §5.2 (Betti realisation), §5.4 (Betti descent for smooth
+surjections); AlgebraicTopology Layers 2 and 6 (singular homology and cohomology), §8.8 (classifying
+spaces); CharacteristicClasses C3.2 (Chern classes), C5.2 (cohomology of BU(n)); TopologicalKTheory
+T2 (BU × ℤ); MixedHodgeModulesAndIrregularHodgeTheory §1.2 (rational compactly supported cohomology
+of S^an, supports and proper pushforward), §1.3 (perverse cohomology), §1.7 (flat pullback, for
+operations on approximations).
 
 **Checks.**
 
@@ -855,8 +859,7 @@ Layer 4 depends on Layer 3, QuasicoherentSheavesOnPrestacks, EnhancedDerivedShea
 DerivedModuleAlgebra, QuiverRepresentations, ZigzagPreprojective, SchemeAndStackFoundations,
 SchemeKTheoryOperations, AlgebraicModuliForArithmeticGeometry, ComplexComparisonPartII,
 EtaleHomotopyTypes, AlgebraicTopology, CharacteristicClasses, TopologicalKTheory,
-MixedHodgeModulesAndIrregularHodgeTheory, Tau Ceti, and gaps betti-descent-smooth-surjections,
-good-moduli-space and flat-pullback-borel-moore.
+MixedHodgeModulesAndIrregularHodgeTheory and Tau Ceti.
 
 ## Layer 5: Stability and semistable moduli
 
@@ -894,7 +897,11 @@ the agreement Check).
   which is larger than τ(O_C ⊕ O_p), of degree 1. So O_p destabilises it.
 - A line bundle L on an integral projective curve is stable. For 0 ≠ F ⊊ L, the quotient is a
   nonzero torsion sheaf, so χ(F(n)) < χ(L(n)) with equal leading coefficients.
-- O_X ⊕ O_X is semistable and not stable: the summand has the same reduced Hilbert polynomial.
+- For X integral, O_X ⊕ O_X is semistable and not stable. It is pure; a nonzero subsheaf of rank one
+  embeds in O_X by one of the projections, and one of rank two has a quotient of lower dimension, so
+  each has p ≤ p_(O_X); and the summand O_X ⊕ 0 has the same reduced Hilbert polynomial. On X = ℙ¹ ⊔
+  pt it is not semistable: the subsheaf O_pt ⊕ 0 has τ of degree 0, larger than τ of its quotient
+  O_(ℙ¹) ⊕ O_X, of degree 1.
 
 ### 5.2 Tilt stability on threefolds
 
@@ -999,7 +1006,7 @@ pp. 2381–2382; TV07 introduction, pp. 8–9; BM14 §5, pp. 17–18).
 
 *Needs:* 4.4, 5.1, 5.2, 5.3; BridgelandStability §2.2 (pre-stability conditions), §3.1 (support
 property and stability conditions), §0.1 (slicings and phases), §1.2 (t-structures of a slicing);
-gap good-moduli-space.
+SchemeAndStackFoundations §1.33 (good moduli spaces).
 
 **Checks.**
 
@@ -1026,7 +1033,7 @@ gap good-moduli-space.
 
 Layer 5 depends on Layer 4, SchemeAndStackFoundations, BridgelandStability,
 EtaleDualityAndPerverseSheaves, AlgebraicModuliForArithmeticGeometry and its Part II, K3Surfaces,
-MinimalModelProgramDictionary, and gap good-moduli-space.
+and MinimalModelProgramDictionary.
 
 ## Layer 6: Motivic Hall algebras and generalised invariants
 
@@ -1253,8 +1260,9 @@ pp. 47–48; BBDJS15 Theorem 2.11 (iii) with (2.5), p. 11).
   p. 30, and §5.1 with Definition 5.2, cited construction).
 
 *Needs:* 3.2, 3.4, 4.2, 4.5; QuiverRepresentations §4.1 (Ext and Euler forms);
-GrothendieckEulerForms §5.8 (comparison with the Ringel form); AlgebraicTopology Layer 6 (cap
-products and Poincaré duality); gap good-moduli-space (relative CoHA).
+GrothendieckEulerForms §5.8 (comparison with the Ringel form, for acyclic Q); AlgebraicTopology
+Layer 6 (cap products and Poincaré duality); SchemeAndStackFoundations §1.33 (good moduli spaces,
+for the relative CoHA).
 
 **Checks.**
 
@@ -1312,7 +1320,7 @@ categories); EnhancedDerivedSheaves E5:presentability.3 (Verdier quotients); Sta
 
 Layer 7 depends on Layers 3 and 4, QuiverRepresentations,
 GrothendieckEulerForms, AlgebraicTopology, SchemeAndStackFoundations, EnhancedDerivedSheaves,
-StablePeriodicCurved, and gap good-moduli-space.
+and StablePeriodicCurved.
 
 ## Layer 8: BPS sheaves
 
@@ -1349,8 +1357,8 @@ p. 14; §3.5.1, pp. 16–17; §3.5.2 with Proposition 3.5 and Definition 3.6, pp
   Free_⊡-Alg(G) by the two-sided ideal generated by all R_(m,n) (DHSMB §3.5.2, Proposition 3.5 and
   Definition 3.6, cited).
 
-*Needs:* MixedHodgeModulesAndIrregularHodgeTheory §1.3 (perverse sheaves); Mathlib `FreeLieAlgebra`
-(agreement Check).
+*Needs:* MixedHodgeModulesAndIrregularHodgeTheory §1.2 (external products and finite pushforward),
+§1.3 (perverse sheaves); Mathlib `FreeLieAlgebra` (agreement Check).
 
 **Checks.**
 
@@ -1419,7 +1427,7 @@ p. 8, and §6, p. 26; PTK3 §8.2.1, p. 58).
 - **BPS cohomology.** BPS cohomology is the hypercohomology of the BPS sheaf.
 
 *Needs:* 3.2, 4.1, 4.2, 5.3, 5.4, 8.1; MixedHodgeModulesAndIrregularHodgeTheory §1.3 (intersection
-complexes); gap good-moduli-space.
+complexes); SchemeAndStackFoundations §1.33 (good moduli spaces).
 
 **Checks.**
 
@@ -1443,8 +1451,8 @@ complexes); gap good-moduli-space.
 
 ### Dependencies
 
-Layer 8 depends on Layers 3, 4 and 5, MixedHodgeModulesAndIrregularHodgeTheory, Mathlib, and gap
-good-moduli-space.
+Layer 8 depends on Layers 3, 4 and 5, MixedHodgeModulesAndIrregularHodgeTheory,
+SchemeAndStackFoundations and Mathlib.
 
 ## Layer 9: Vertex algebras
 
@@ -1530,27 +1538,60 @@ Layer 9 depends on Layer 4, AffineLieAlgebras and CharacteristicClasses.
 
 ### 10.1 Ind-constructible categories
 
-Let k be a field of characteristic 0 (KS08 §3.1 with Definitions 6 and 7, p. 45, and Definition
-8, p. 46; §3.3, pp. 53–54).
+Let k be a field of characteristic 0 (KS08 §3.1 with Definitions 6 and 7, p. 45, and Definition 8,
+pp. 46–47; §3.3 with Proposition 7, pp. 53–54, and Corollary 2, p. 55; §1.2, Example 1 (f), p. 5;
+TV07 Definition 2.4 (7), pp. 17–18, and Example 2.5 (4), p. 19).
 
 - **Constructible and ind-constructible sets.** A constructible set over k is a reduced scheme of
   finite type up to constructible bijection. An ind-constructible set is a countable increasing
   union of constructible sets.
-- **Ind-constructible categories.** An ind-constructible A∞-category over k has an ind-constructible
-  set of objects, finite-dimensional graded Ext spaces forming a constructible family over pairs of
-  objects, and constructible A∞ structure maps.
-- **3CY categories and potentials.** A 3CY structure is a nondegenerate cyclic pairing of degree 3.
-  An object E then carries the potential W_E(α) = Σ_(n≥2) ⟨m_(n−1)(α, …, α), α⟩/n on Ext¹(E, E), and
-  W^min_E is its restriction to a minimal model.
+- **Ind-constructible categories.** An ind-constructible A∞-category C over k has an
+  ind-constructible set of objects Ob(C) = ⊔_i X_i, with each X_i constructible, and
+  ind-constructible vector bundles HOMⁿ over Ob(C) × Ob(C), n ∈ ℤ, the bundles of morphisms of
+  degree n, whose restriction to each X_i × X_j is a finite-dimensional constructible vector bundle,
+  zero for n ≤ C(i, j) for some constant C(i, j). Its higher compositions m_n, n ≥ 1, are
+  ind-constructible morphisms of degree 2 − n from the pullback of HOM^(l₁) ⊗ ⋯ ⊗ HOM^(l_n) along
+  the projections of Ob(C)^(n+1) onto consecutive pairs of factors to the pullback of
+  HOM^(l₁+⋯+l_n+2−n) along the projection onto the first and last factors. They satisfy the A∞
+  identities; a constructible section of HOM⁰ over the diagonal, with values in the kernel of m₁,
+  gives the identities of the cohomology category (a weak unit); and local regularity holds: Ob(C)
+  is identified with the disjoint union of the k-points of countably many schemes S_i of finite type
+  over k, over each S_i × S_i the HOMⁿ are algebraic vector bundles, and the m_n with n ≥ 2, for
+  objects of one S_i, are morphisms of algebraic vector bundles. The bundles EXTⁱ = Hⁱ(HOM^•, m₁)
+  have fibres Extⁱ(E, F).
+- **3CY categories and potentials.** A 3CY structure is a nondegenerate pairing ⟨·,·⟩ : HOM^•(E, F)
+  ⊗ HOM^•(F, E) → k[−3], a morphism of constructible bundles, symmetric under exchanging E and F,
+  such that for every N ≥ 2 the form ⟨m_(N−1)(a₁, …, a_(N−1)), a_N⟩ on composable a₁, …, a_N, with
+  the target of a_N the source of a₁, is invariant under cyclic permutations, with the Koszul signs
+  of the degrees shifted by one. An object E then carries the potential W_E(α) = Σ_(n≥2) ⟨m_(n−1)(α,
+  …, α), α⟩/n, a formal series on Hom¹(E, E), the fibre of HOM¹ at (E, E). W^min_E is the potential
+  of a minimal model of the cyclic A∞-algebra Hom^•(E, E), a formal series on Ext¹(E, E), well
+  defined up to a formal change of coordinates (KS08 Corollary 2, cited). After a formal change of
+  coordinates on Hom¹(E, E) ≅ Ext¹(E, E) ⊕ Im(m₁ : Hom⁰ → Hom¹) ⊕ Hom¹(E, E)/Ker(m₁), W_E is the sum
+  of W^min_E, the zero function and the nondegenerate quadratic form induced by ⟨m₁(α), α⟩/2 (KS08
+  Proposition 7, cited; it prints m₂(α, α)/2 where W₂(α, α)/2 = ⟨m₁(α), α⟩/2 is meant).
 
-*Needs:* DGAInfinity Layer 1 (A∞-categories), §9.2 (Calabi–Yau structures).
+*Needs:* DGAInfinity §2.3 (A∞-categories), §3.4 (minimal models), §9.2 (Calabi–Yau structures).
 
 **Checks.**
 
-- Finite-dimensional modules over a finitely generated algebra form an ind-constructible category:
-  the modules of dimension d form the constructible set Rep_d.
+- Finite-dimensional modules over a dg algebra of finite type in the sense of TV07 Definition 2.4
+  (7), for example a free algebra A = k⟨x₁, …, x_m⟩ (TV07 Example 2.5 (4)), form an
+  ind-constructible category (KS08 §1.2, Example 1 (f)). For the free algebra the modules of
+  dimension d form the affine space Mat_d(k)^m, and the resolution 0 → A ⊗ kᵐ ⊗ M → A ⊗ M → M → 0
+  computes Ext^•(M, N) as the cohomology of Hom_k(M, N) → Hom_k(kᵐ ⊗ M, N), φ ↦ (x_iφ − φx_i)_i: Hom
+  and Ext¹ are finite-dimensional and algebraic in (M, N), and Ext^i = 0 for i ≥ 2.
+- Finite generation alone does not suffice. Let A = k⟨x, y⟩/I with I the two-sided ideal generated
+  by the words x yⁿ x, n ≥ 0, let 𝔫 = (x, y) in k⟨x, y⟩, and let k be the trivial module, on which x
+  and y act by 0. Then Tor₂^A(k, k) ≅ I/(𝔫I + I𝔫). A word of 𝔫I + I𝔫 contains some x y^j x as a
+  subword other than itself, and x yⁿ x has only two letters x, so the classes of the x yⁿ x are
+  linearly independent and Ext²_A(k, k) is infinite-dimensional: no bundle HOM² of finite rank
+  computes it.
 - On a minimal model m₁ = 0, so W^min_E begins in degree 3.
 - If Ext¹(E, E) = 0, then W^min_E = 0.
+- W^min_E is not W_E. If Hom¹(E, E) = k·x and Hom²(E, E) = k·y with m₁(x) = y and ⟨y, x⟩ = 1, then
+  Ext¹(E, E) = 0 and W^min_E = 0, while W_E(tx) has the quadratic term ⟨m₁(tx), tx⟩/2 = t²/2: after
+  a formal change of coordinates W_E is its quadratic summand alone.
 
 ### 10.2 Monodromic Grothendieck rings and the motivic Milnor fibre
 
@@ -1606,18 +1647,20 @@ p. 80, with Definition 15, p. 81; HAI24 §5.1, pp. 41–42).
 
 Let C be an ind-constructible 3CY category with orientation data, (Γ, ⟨·,·⟩, Q) a lattice with a
 skew form and a quadratic form on Γ_ℝ, cl : K₀(C) → Γ compatible with the forms, and σ a
-constructible stability structure compatible with Q (KS08 §6.2: the ring D^μ, pp. 92–93;
-Definition 17, p. 93; the quantum torus, p. 94; A^mot_V, p. 95; Definition 18, p. 101; HAI24 §5.1).
+constructible stability structure compatible with Q (KS08 §2.2, p. 22 (strict sectors, rays
+included); §6.2: the ring D^μ, pp. 92–93; Definition 17, p. 93; the quantum torus, p. 94; A^mot_V,
+p. 95; Definition 18, p. 101; HAI24 §5.1).
 
 - **Motivic weight.** w(E) = 𝕃^((1/2)Σ_(i≤1)(−1)^i dim Ext^i(E,E)) (1 − MF(E))(1 − MF₀(Q_E))
   𝕃^(−(1/2) rk Q_E). Here Q_E is a quadratic form representing the class h(E) defined by the
-  orientation data. Q_E is not part of W_E.
+  orientation data. Q_E is not the quadratic summand of W_E in 10.1.
 - **Coefficients.** D^μ = M^μ(Spec k)[𝕃^(−1/2), [GL(n)]⁻¹ : n ≥ 1].
 - **Quantum torus.** R_(Γ,D^μ) = ⊕_γ D^μ·ê_γ with ê_(γ₁)ê_(γ₂) = 𝕃^((1/2)⟨γ₁,γ₂⟩) ê_(γ₁+γ₂) and
   ê₀ = 1. R_V is its completion along the cone of a strict sector V ⊂ ℝ².
 - **Motivic DT invariant.** A^mot_V = Σ_γ (∫_(C_(V,γ)) w) ê_γ, over the semistable objects with
-  central charge in V. The family (A^mot_V) over strict sectors is the motivic DT invariant; for a
-  ray ℓ the coefficient of ê_γ is A^mot(γ).
+  central charge in V. The family (A^mot_V) over strict sectors, rays included, is the motivic DT
+  invariant. For γ with Z(γ) ≠ 0 and ℓ the ray ℝ_(>0)Z(γ), A^mot(γ), a notation of this roadmap, is
+  the coefficient ∫_(C_(ℓ,γ)) w of ê_γ in A^mot_ℓ.
 
 *Needs:* 6.2, 10.1, 10.2, 10.3; ScatteringDiagrams §0.3 (completions), §4.3 (quantum monoid
 algebras); Tau Ceti `TauCeti.twistedMonoidAlgebra`; BridgelandStability §3.1 (support property
@@ -1752,10 +1795,10 @@ A, p. 2, and §5.4, pp. 54–55; BLM24 §1.3, p. 7, and §2.2, pp. 16–18).
   since ch_(≥1)(O) = 0. Papers writing π_*(ch_(k+2)(𝔽)·π_X^*γ ∩ π^*c) differ from τ_k(γ) by (−1)^k.
 
 *Needs:* 4.5 (Borel–Moore homology of stacks, operations on approximations), 11.1;
-TopologicalKTheory T3 (relative K-theory); CharacteristicClasses C6.2 (Chern
-character); MixedHodgeModulesAndIrregularHodgeTheory §1.2 (dualizing complexes, supports and proper
-pushforward); AlgebraicTopology Layer 6 (relative cohomology and cap products); gap
-flat-pullback-borel-moore.
+TopologicalKTheory T3 (relative K-theory); CharacteristicClasses C6.2 (Chern character);
+MixedHodgeModulesAndIrregularHodgeTheory §1.2 (dualizing complexes, supports and proper
+pushforward), §1.7 (flat pullback on Borel–Moore homology); AlgebraicTopology Layer 6 (relative
+cohomology and cap products).
 
 **Checks.**
 
@@ -1781,7 +1824,7 @@ flat-pullback-borel-moore.
 
 Layer 11 depends on Layers 4 and 5, SchemeAndStackFoundations, EnhancedDerivedSheaves, Tau Ceti,
 TopologicalKTheory, CharacteristicClasses, MixedHodgeModulesAndIrregularHodgeTheory,
-AlgebraicTopology, and gap flat-pullback-borel-moore.
+and AlgebraicTopology.
 
 ## Downstream consumers
 
@@ -1845,9 +1888,6 @@ quotients X//_θ G for products of general linear groups (King's GIT constructio
 use them: it defines slope stability, takes the good moduli space and cites its identification with
 King's quotient (ALP13 Theorem 13.6 with Remark 13.7; DM20 §3.1).
 
-**Numbering.** Each section is one target with its own Needs line. Good moduli spaces are a supplier
-addition (gap good-moduli-space), so Layer 5 has four sections.
-
 ## Exact supplier contracts
 
 ### From Mathlib
@@ -1873,38 +1913,38 @@ addition (gap good-moduli-space), so Layer 5 has four sections.
 - §3.4 divisor classes; §4.14 Hilbert and Quot schemes.
 - §5.2 proper pushforward and degree; §5.4 Chern classes; §5.5 normal cones; §5.8 Chern character,
   Todd class and Riemann–Roch; §5.10 surfaces.
-- Planned addition, Layer 1 (gap good-moduli-space): good moduli spaces. A quasi-compact
+- §1.33 good moduli spaces, a section this roadmap adds at the end of Layer 1. A quasi-compact
   quasi-separated morphism φ : 𝔛 → Y from an algebraic stack to an algebraic space is a good moduli
   space when φ is cohomologically affine (§1.22a) and O_Y → φ_*O_𝔛 is an isomorphism (ALP13
   Definition 4.1, p. 2362). Checks: [𝔸¹/𝔾_m] → Spec k is one and [ℙ¹/𝔾_m] → Spec k is not (ALP13
   Examples 8.2 and 8.4, p. 2380); tame coarse spaces of §1.23 are good moduli spaces (ALP13 Remark
   4.2). Needed by 4.2, 5.4, 7.1 and 8.2.
-- Planned addition, Layer 5 (gap segre-class-of-cone): Segre classes of cones and of closed
-  subschemes. For a cone C over a scheme Z, s(C) is the pushforward of Σ_i c₁(O(1))^i ∩ [P(C ⊕ 1)],
-  and s(Z, Y) = s(C_Z Y). Needed by 0.2.
+- §5.14 Segre classes of cones and of closed subschemes, a section this roadmap adds at the end of
+  Layer 5. For a cone C over a scheme Z, s(C) is the pushforward of Σ_i c₁(O(1))^i ∩ [P(C ⊕ 1)], and
+  s(Z, Y) = s(C_Z Y). Needed by 0.2.
 
 ### From TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory
 
 - §1.2 constructible complexes, the six operations, compactly supported cohomology and Verdier
-  duality (Layer 3, 4.5, 11.3); §1.3 perverse sheaves, perverse cohomology and intersection
+  duality (Layer 3, 4.5, 8.1, 11.3); §1.3 perverse sheaves, perverse cohomology and intersection
   complexes (Layer 3, 4.5, Layer 8); §1.4 nearby and vanishing cycles with monodromy, pφ_f =
   Rφ_f[−1] (Layer 3).
-- Planned addition, Layer 1 (gap analytic-constructible-complexes): constructible complexes,
-  Verdier duality, the perverse t-structure and vanishing cycles of holomorphic functions on complex
-  analytic spaces, agreeing with §§1.2–1.4 on analytifications. Needed by Layer 3 for analytic
-  d-critical loci.
-- Planned addition, Layer 1 (gap flat-pullback-borel-moore): for a flat morphism f : X → Y of
-  relative dimension d between separated complex schemes of finite type, the trace map gives an
-  orientation f^*ℚ_Y[2d] → f^!ℚ_Y and a pullback H^BM_i(Y; ℚ) → H^BM_(i+2d)(X; ℚ), equal to smooth
-  pullback for smooth f and functorial. Needed by 4.5 and 11.3.
+- §1.6 analytic constructible complexes, a section this roadmap adds at the end of Layer 1:
+  constructible complexes, Verdier duality, the perverse t-structure and vanishing cycles of
+  holomorphic functions on complex analytic spaces, agreeing with §§1.2–1.4 on analytifications.
+  Needed by Layer 3 for analytic d-critical loci.
+- §1.7 flat pullback on Borel–Moore homology, a section this roadmap adds at the end of Layer 1: for
+  a flat morphism f : X → Y of relative dimension d between separated complex schemes of finite
+  type, the trace map gives an orientation f^*ℚ_Y[2d] → f^!ℚ_Y and a pullback H^BM_i(Y; ℚ) →
+  H^BM_(i+2d)(X; ℚ), equal to smooth pullback for smooth f and functorial. Needed by 4.5 and 11.3.
 
 ### From TauCetiRoadmap.EtaleHomotopyTypes
 
 - §5.2 Betti realisation of simplicial varieties; §5.3a Betti descent for smooth surjections of
   smooth quasi-projective varieties.
-- Planned addition, Layer 5 (gap betti-descent-smooth-surjections): for a smooth surjection U → V of
-  complex schemes locally of finite type, the realisation of the Čech nerve of U^an → V^an is
-  equivalent to V^an. Needed by 4.5.
+- §5.4 Betti descent along smooth surjections, a section this roadmap adds at the end of Layer 5:
+  for a smooth surjection U → V of complex schemes locally of finite type, the realisation of the
+  Čech nerve of U^an → V^an is equivalent to V^an. Needed by 4.5.
 
 ### From TauCetiRoadmap.QuasicoherentSheavesOnPrestacks
 
@@ -1929,8 +1969,8 @@ addition (gap good-moduli-space), so Layer 5 has four sections.
 
 ### From TauCetiRoadmap.DGAInfinity, TauCetiRoadmap.DerivedModuleAlgebra and TauCetiRoadmap.EnhancedDerivedSheaves
 
-- DGAInfinity Layer 1 (§1.2 dg categories, §1.3 dg modules), §5.5 perfect modules, §9.2 Calabi–Yau
-  structures (4.1, 10.1).
+- DGAInfinity Layer 1 (§1.2 dg categories, §1.3 dg modules), §2.3 A∞-categories, §3.4 minimal
+  models, §5.5 perfect modules, §9.2 Calabi–Yau structures (4.1, 10.1).
 - DerivedModuleAlgebra Layer 4 perfect complexes (4.1).
 - EnhancedDerivedSheaves E1.3 and E1.8 enhanced and quasi-coherent derived categories;
   E5:animation.1–E5:animation.4 animated rings; E5:presentability.3 Verdier quotients (4.1, 7.2,
@@ -1965,8 +2005,8 @@ addition (gap good-moduli-space), so Layer 5 has four sections.
 - QuiverRepresentations §0.1 path algebras, §1.1 representations, §4.1 Ext and Euler forms (4.2,
   7.1).
 - ZigzagPreprojective §6.1 potentials and Ginzburg algebras (4.2).
-- GrothendieckEulerForms §5.4 Ext-Euler values, §5.8 comparison with the Ringel form, §7.2
-  numerical Grothendieck groups (6.4, 7.1).
+- GrothendieckEulerForms §5.4 Ext-Euler values, §5.8 comparison with the Ringel form for acyclic
+  quivers, §7.2 numerical Grothendieck groups (6.4, 7.1).
 - SchemeKTheoryOperations §1.3 perfect objects (4.4).
 - K3Surfaces §0.1 algebraic K3 surfaces (5.3).
 - MotivesAndAlgebraicCycles §4.20 the scissor ring (6.1, 10.2).

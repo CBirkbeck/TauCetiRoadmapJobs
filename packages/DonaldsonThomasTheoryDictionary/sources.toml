@@ -91,7 +91,7 @@ sha256 = "615b04eca83bcadea694b71a073c1bdb91fa776c2659656e13b2e7b727259bb1"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
-version_note = "arXiv v1; numbering and page references as in this version"
+version_note = "arXiv v1; numbering and page references as in this version. Proposition 7 (p. 54) prints Q_E(α, α) = m₂(α, α)/2 where W₂(α, α)/2 = (m₁(α), α)/2 is meant; the design states the corrected form (10.1)."
 cited_for = ["10.1", "10.2", "10.3", "10.4"]
 
 [[source]]
@@ -276,7 +276,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v5; numbering and page references as in this version"
-cited_for = ["4.1", "4.4", "5.4"]
+cited_for = ["4.1", "4.4", "5.4", "10.1"]
 
 [[source]]
 id = "JOY21"
