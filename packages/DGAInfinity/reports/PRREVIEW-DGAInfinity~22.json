@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGAInfinity~22",
+  "head": "c6cafabd6c866d1b45b77d15fb838e85060ebcdf",
+  "pr": 6567,
+  "folder": "DGAInfinity",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 90 changed lines since 311e255: the change is a merge of main (section 8.5, the ProfiniteCohomologyPartII consumer entry, the rename to LinearMap.IsConilpotent.coalgHomEquiv); the folder differs from main by the pull request's own 46 added lines only. Checked: the route and the three Checks of 8.5 recomputed (cocycle condition, gauge, corner clearing, n = 2 values); 4 Tau Ceti declarations opened at the pin; ProfiniteCohomologyPartII 0.4 resolved on main; trial merge with main clean; no change outside the pull request's two folders; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only; title and description read against the head (one sentence out of date, C01). Seeded sample: only 8.5 falls in the changed passages; it cites no source.",
+  "text": "836fbada568d1190",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c6cafabd6c866d1b45b77d15fb838e85060ebcdf",
+   "head": "c6cafabd6c866d1b45b77d15fb838e85060ebcdf",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
