@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FactorRigidity~8",
+  "head": "83f1db743592416e5067e68ae0ee54fa635bf095",
+  "pr": 6682,
+  "folder": "FactorRigidity",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 84 changed lines since 1d377aa. The previous review's remarks on this text (Subfactors section labels, six locators, the s-malleable conditions, the Countable hypothesis, Downstream consumers) are repaired; every changed locator was checked at its source (Anantharaman-Popa 13.4.3, Remark 15.1.2, Theorems 15.3.2/15.2.4/15.2.3, Examples 16.1.2; Gaboriau Propositions III.3 and II.6; Popa Strong rigidity I (1.4.3); ICM 2006 6.2-6.3); the Subfactors and Downstream-consumer citations resolve on main; the any-rank Haagerup theorem was checked by computation. Four small corrections: the pinned Tau Ceti realises the revised Haagerup item for countable rank and proves both relative property (T) headlines, which the README does not name (one on the changed item, one on untouched text); the wording of Popa's condition (1.4.3)(b) in 8.1; an untouched locator in 3.4. One format note on untouched text. Dependency check 0 problems; the worker's automatic checks all pass (an own run flagged the pull request's three other roadmap folders as changes outside the folder; they are its own); Suggested.lean elaborates with three sorry warnings only; one-tactic probes leave the restated theorem open; the title and description agree with the head.",
+  "text": "bd3ecbe2c4d31cce",
+  "supplier_gaps": "add"
+ }
+}
