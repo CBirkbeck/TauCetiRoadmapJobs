@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalGaloisDeformations~17",
+  "head": "8118a5d3f73f57763541d9b23cebd5ff64558c21",
+  "pr": 6704,
+  "folder": "GlobalGaloisDeformations",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 93 changed lines since 2eed295. Checked the new section 3.6a (representability of type-(O, chi, M) rings, Wiles's tangent isomorphisms at O-valued points with torsion coefficients, three Checks) with computed instances (n = 1, p = 2 and n = 2, the limit over m), its five DDT locators against the text (Theorem 2.36 p. 73, Lemmas 2.39-2.40 pp. 75-76, credits p. 74), its eight supplier citations and one Tau Ceti declaration at the pin, the record against main (no layer or item removed, retitled or renumbered), the overlap with the closest roadmaps and open heads, and the pull request text. Seeded sample: none of the fifteen targets lies in or depends on the change. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with two sorry warnings only. One small correction: the Schur conjugacy remark and the first-order constant-determinant step are proved in pinned Tau Ceti (Deformation/Schur.lean, Deformation/FirstOrder.lean) and should be named in the Needs line.",
+  "text": "28bee204db2a170a",
+  "supplier_gaps": "add"
+ }
+}
