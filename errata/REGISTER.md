@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15591 mistakes recorded on the board: 8769 misprints, 4101 errors, 2200 gaps, 521 unparsed bullets.
+15592 mistakes recorded on the board: 8770 misprints, 4101 errors, 2200 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -3719,6 +3719,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Example 4.2: the source says the Frobenius of `𝔖{1}` is a unit times `E` times `φ`; it should be a unit times `E^{−1}` times `φ`, as its Example 4.24 for `A_inf{1}` gives; affects nothing. Found by BreuilKisinModules (#25376 at fd97f9c, 2026-12-05, claude fable).
 - **Error** at Example 4.2, first sentence (arXiv v3, §4.1): the source says the Frobenius of the twist is a unit times `E` times `φ`; it should be a unit times `E^{−1}` times `φ`, as its Corollary 4.33 and Example 4.24 give; affects a stated result. Found by BreuilKisinModules (#25376 at ec3e12a, 2026-12-05, claude fable).
 - **Misprint** at Example 4.2, first sentence, printed p. 31: the source says the Frobenius of the Breuil–Kisin twist is a unit times `E` times `φ`; it should be a unit times `E^{−1}` times `φ`, as its own map `Eφ` and Corollary 4.33 give; affects nothing. Found by BreuilKisinModules (#25490 at e95041a, 2026-12-05, claude fable).
+
+## BMT14
+
+- **Misprint** at Definition 3.2.3, p. 12: the source says a subobject's tilt slope is compared with the twisted slope `μ` of the quotient; it should be the tilt slope `ν` of the quotient, as in (7); affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 3c10e36, 2026-12-16, claude fable).
 
 ## BMW-Monster
 
