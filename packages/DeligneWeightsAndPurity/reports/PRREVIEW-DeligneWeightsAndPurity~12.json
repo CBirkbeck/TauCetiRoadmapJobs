@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeligneWeightsAndPurity~12",
+  "head": "6f70bdc4e9052ba2f44e2aedf4cafc10235628a8",
+  "pr": 6636,
+  "folder": "DeligneWeightsAndPurity",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 36dba3e. Checked: the repointed NewtonPolygons citation of 5.13 (Needs line and supplier-contract heading) against NewtonPolygons 0.1 and 0.6 on main and four Tau Ceti declarations at the pin; computed instances of 5.13 (diag(1,q), rank 0, diag(1,q^2)); WII (1.10.6) p. 183; the record (11 layers kept, no id or declaration removed); the description against the head. One small correction: a bullet of 5.13 still cites 0.7. None of the 15 seeded sample targets lies in changed or affected text. Automatic checks: build passing, lake env lean gives 5 sorry warnings and no error; depcheck 0 problems; the three goals/ files flagged as outside the folder are generated lists in sync with the generator (set aside as a false positive).",
+  "text": "2b83a890a6c2e1d4",
+  "supplier_gaps": "add"
+ }
+}
