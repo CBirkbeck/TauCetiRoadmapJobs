@@ -1,15 +1,15 @@
 # Roadmap: spectral points of placed tensors
 
-**Summary.** Strassen's asymptotic spectrum of tensors becomes a geometric object once the legs of every tensor are put at the sites of a pseudometric space. This roadmap develops that geometry as far as it rests on no existence hypothesis. A nonnegative multiple of log₂ of a spectral point is a price, with a wire pseudometric and a shared-bit price on every set of parties. A price system on a pseudometric space is a compatible family of prices on its finite subsets whose wire pseudometric is the given one. The upper price is the asymptotic cost of buying a placed tensor from networks of wires. Everything works over an arbitrary field.
+**Summary.** Strassen's asymptotic spectrum of tensors becomes a geometric object once the legs of every tensor are put at the sites of a pseudometric space. This roadmap develops that geometry as far as it rests on no existence hypothesis. A nonnegative multiple of log₂ of a spectral point is a price, with a wire pseudometric and a shared-bit price on every set of parties. A price system on a pseudometric space is a compatible family of prices on its finite subsets whose wire pseudometric is the given one. The upper price is the asymptotic cost of buying a placed tensor from networks of wires.
 
-The headline statements are these.
+The headline statements are these; each holds over an arbitrary field.
 
 - *Strict comparison.* In every Strassen preorder, if a is strictly below b at every point of the asymptotic spectrum, then aⁿ ≤ k·bⁿ for one natural number k and every n.
 - *Border restriction.* If T lies in the Zariski closure, over some extension field, of the restrictions of S, then F(T) ≤ F(S) at every spectral point F. Degenerations, border rank and Strassen's combinatorial degeneration of ⟨h, h, h⟩ follow.
 - *Normalisation.* A monotone function on nonzero tensors that is additive under ⊗ and has a sum constant is δ·log₂ F for a spectral point F, or vanishes.
 - *Upper price.* Ten rules, among them the value d(a, b)·log₂ rank on two sites, and half the length of a closed path through finitely many points is a width of those points.
 - *Shared-bit laws.* The shared-bit price of a price system is monotone and intersecting submodular, obeys a copying inequality, and is at most half the perimeter on three points.
-- *Five laws.* On a convex set in a real inner product space, these laws characterise the first intrinsic volume of convex hulls of finite sets.
+- *Five laws.* On a convex set C in a real inner product space, a real function on the finite subsets of C that is monotone, intersecting submodular and jointly convex (convex along every simultaneous linear motion of the points), equals the distance on pairs and is at most half the perimeter on triples, is the first intrinsic volume of the convex hull. The shared-bit price of a price system on C with the Euclidean distance has all these laws except joint convexity, so it is the first intrinsic volume whenever it is jointly convex.
 - *Four-point criterion.* The crossing of two wires on four parties has cheap exact resolutions over K exactly when the wire pseudometric of every spectral point on four parties over K satisfies Gromov's four-point condition.
 
 The roadmap sits on AsymptoticSpectra (duality, compactness, coordinate tensors, flattening ranks), BilinearComplexityAndBorderRank (border rank, the tensor W), IntegralGeometryOfConvexBodies and MeanWidthAndCauchyFormulas (intrinsic volumes, support functions), the pinned Tau Ceti carriers for tensors, Strassen preorders and dual spaces of C(X), and Mathlib's polynomials, zero loci and pseudometric spaces.
@@ -18,7 +18,7 @@ Layer 1 groups legs along maps of party sets and sets up labels, wires, placed t
 
 ## Conventions
 
-- **Field.** K is a field, arbitrary unless a statement says otherwise. Only the curve lemma 3.1(d) and the half-perimeter width 6.5 take K infinite. 3.4 and 7.2 pass to an infinite extension field, such as Mathlib's `RatFunc K`, and come back through 3.3. Layer 1 and 9.1(a) hold over every commutative ring.
+- **Field.** K is a field, arbitrary unless a statement says otherwise. Only the curve lemma 3.1(d) takes its field infinite; 3.4, 6.5 and 7.2 apply it over the infinite extension field `RatFunc K` of Mathlib and come back to K through 3.3. 1.1, 1.2, 1.4, 1.5 and 9.1 hold over every commutative ring, except their statements about flattening ranks, which are over a field. 1.6 needs a field (its last Check).
 - **Tensors.** A tensor on a finite type ι of parties is a Tau Ceti `TauCeti.CoordTensor K ι`: a dimension for each party and coordinates indexed by one `Fin` index per party. The direct sum ⊕ is the carrier's `+`, the Kronecker product ⊗ is its `*`, restriction ≤ is `TauCeti.CoordTensor.restrictLE` (one matrix per party), ≈ is mutual restriction, ⟨r⟩ is the unit tensor `Nat.unaryCast r`, and R is the tensor rank `TauCeti.CoordTensor.tensorRank`. k·T is the direct sum of k copies of T, which is ≈ ⟨k⟩ ⊗ T. T^⊗n is the n-fold Kronecker power.
 - **Formats and ordinary sums.** Two tensors on ι are of one format when they have the same dimensions. Their ordinary sum, always written + or Σ in prose and never confused with ⊕, adds coordinates. A tensor is nonzero when some coordinate is nonzero; this is exactly not being a restriction of the zero tensor, which has dimension 0 at every party.
 - **Spectral points.** For a finite type J of at least two parties, a spectral point on J over K is an element of `TauCeti.asymptoticSpectrum` for restriction on tensors on J (AsymptoticSpectra 1.2 and 3.1): additive under ⊕, multiplicative under ⊗, monotone under ≤ and equal to 1 at ⟨1⟩. Then F(0) = 0, F(⟨r⟩) = r and 1 ≤ F(T) ≤ R(T) for nonzero T (2.2).
@@ -36,25 +36,26 @@ Layer 1 groups legs along maps of party sets and sets up labels, wires, placed t
 
 ### 1.1 Grouping along maps of party types
 
-Let σ : I → J be a map of finite types and T a tensor on I. The grouped tensor σ_*T is the tensor on J whose dimension at j is the product of the dimensions of T at the parties of the fibre σ⁻¹(j), and 1 if the fibre is empty. Its coordinate at an index tuple on J is the coordinate of T at the tuple on I obtained by decoding each index at j into indices at the parties of the fibre, in the fixed order of the fibre (Conventions, "Grouping order"). Padding is the case of an injective σ: the new parties get dimension 1. This is proved here, generalising the filed supplier section (U1). OAI26 groups factors and indices at a party without a number (Sections 2.1 and 2.2, pp. 7–9).
+Let σ : I → J be a map of finite types and T a tensor on I. The grouped tensor σ_*T is the tensor on J whose dimension at j is the product of the dimensions of T at the parties of the fibre σ⁻¹(j), and 1 if the fibre is empty. Its coordinate at an index tuple on J is the coordinate of T at the tuple on I obtained by decoding each index at j into indices at the parties of the fibre, in the fixed order of the fibre (Conventions, "Grouping order"). Padding is the case of an injective σ: the new parties get dimension 1. OAI26 groups factors and indices at a party without a number (Sections 2.1 and 2.2, pp. 7–9).
 
-*Needs:* AsymptoticSpectra 3.1; Tau Ceti `TauCeti.CoordTensor`, `TauCeti.CoordTensor.restrictLE`, `TauCeti.CoordTensor.antisymmRel_restrictLE_of_coeff_eq`; Mathlib `Fintype.equivFin`, `finPiFinEquiv`.
+*Needs:* AsymptoticSpectra 3.1 and 3.2; Tau Ceti `TauCeti.CoordTensor`, `TauCeti.CoordTensor.restrictLE`, `TauCeti.CoordTensor.antisymmRel_restrictLE_of_coeff_eq`; Mathlib `Fintype.equivFin`, `finPiFinEquiv`.
 
 API, proved here:
 
 - *Restriction.* If U ≤ T then σ_*U ≤ σ_*T: the matrix at j is the Kronecker product of the matrices at the parties of the fibre, reindexed.
-- *Products and sums.* σ_*(T ⊗ U) ≈ σ_*T ⊗ σ_*U. For T, U of one format, σ_*(T + U) = σ_*T + σ_*U exactly. σ_*(T ⊕ U) ≈ σ_*T ⊕ σ_*U: the coordinates of σ_*(T ⊕ U) at mixed blocks vanish, so projecting onto the two pure blocks and including them back are restrictions.
+- *Products and sums.* σ_*(T ⊗ U) ≈ σ_*T ⊗ σ_*U. For T, U of one format, σ_*(T + U) = σ_*T + σ_*U exactly. If σ is surjective, σ_*(T ⊕ U) ≈ σ_*T ⊕ σ_*U: the coordinates of σ_*(T ⊕ U) at mixed blocks vanish, so projecting onto the two pure blocks and including them back are restrictions. For every σ, σ_*(T ⊕ U) ≤ σ_*T ⊕ σ_*U, by these inclusions at the parties with a nonempty fibre and the all-ones covector at the others; the reverse restriction can fail at an empty fibre (Checks).
 - *Functoriality.* (τ ∘ σ)_*T ≈ τ_*(σ_*T) for τ : J → J′, and the grouping along the identity is ≈ T. σ_* of a nonzero tensor is nonzero.
-- *Flattening ranks.* For every S ⊆ J, the flattening rank of σ_*T across S (AsymptoticSpectra 3.1, `flatRank`) equals the flattening rank of T across σ⁻¹(S): the two flattening matrices differ by bijections of rows and of columns.
+- *Flattening ranks.* For every S ⊆ J, the flattening rank of σ_*T across S (AsymptoticSpectra 3.2, `flatRank`) equals the flattening rank of T across σ⁻¹(S): the two flattening matrices differ by bijections of rows and of columns.
 
 **Checks.**
 
 - On parties {1, 2, 3}, grouping 2 and 3 into one party sends T to its flattening matrix across {1}, whose matrix rank is the flattening rank of T across {1}.
 - *Non-example.* Grouping does not reflect restriction. On {1, 2, 3}, with 2 and 3 grouped, the wires E_13(2) and E_12(2) both group to ⟨2⟩ on two parties, but E_13(2) is not a restriction of E_12(2): restriction does not raise flattening ranks, and across {3} the flattening ranks of E_13(2) and E_12(2) are 2 and 1.
+- *Non-example.* Padding does not commute with ⊕. For the inclusion σ of {1, 2} into {1, 2, 3} and T = U = ⟨1⟩ on {1, 2}, σ_*(T ⊕ U) is E_12(2), while σ_*T ⊕ σ_*U is ⟨2⟩ on {1, 2, 3}. Across {3} their flattening ranks are 1 and 2, so ⟨2⟩ is not a restriction of E_12(2); the restriction E_12(2) ≤ ⟨2⟩ holds, by the all-ones covector at 3.
 
 ### 1.2 Labels and wires
 
-For a finite type J, a nonempty S ⊆ J and q ≥ 1, the tensor Δ_S(q) has dimension q at the parties of S and 1 elsewhere, and coordinate 1 where all the indices at parties of S are equal, 0 elsewhere. It is the unit tensor ⟨q⟩ on S padded to J. For a ≠ b, the wire E_ab(q) is Δ_S(q) for S = {a, b}. A product of wires is a Kronecker product of wires on one party type. This is proved here (filed (U1)). Locator: OAI26 Section 2.2 (p. 7), diagonals and wires.
+For a finite type J, a nonempty S ⊆ J and q ≥ 1, the tensor Δ_S(q) has dimension q at the parties of S and 1 elsewhere, and coordinate 1 where all the indices at parties of S are equal, 0 elsewhere. It is the unit tensor ⟨q⟩ on S padded to J. For a ≠ b, the wire E_ab(q) is Δ_S(q) for S = {a, b}. A product of wires is a Kronecker product of wires on one party type. Locator: OAI26 Section 2.2 (p. 7), diagonals and wires.
 
 *Needs:* 1.1; AsymptoticSpectra 3.1 and 3.3 (`mmTensor`); Tau Ceti `Nat.unaryCast` as the unit tensor.
 
@@ -75,7 +76,7 @@ API, proved here:
 
 ### 1.3 Placed tensors and ordinary sums
 
-For a type X of sites, a placed tensor is a finite type I of legs, a tensor T on I and a placement x : I → X. Its grouped tensor T_x is the grouping of T along x, viewed on the finite set x(I) of sites; padded to any finite S ⊇ x(I) it is still written T_x. Placed tensors with the same legs, the same dimensions and the same placement are of one format; their ordinary sum is the sum of the tensors. The product of (T, x) and (U, y) with legs I and I′ is the Kronecker product, on the legs I ⊕ I′, of the paddings of T and U, placed by x and y. The n-th power of (T, x) is (T^⊗n, x). This is proved here (filed Notation). Locator: OAI26 Section 2.2 (p. 8), placements.
+For a type X of sites, a placed tensor is a finite type I of legs, a tensor T on I and a placement x : I → X. Its grouped tensor T_x is the grouping of T along x, viewed on the finite set x(I) of sites; padded to any finite S ⊇ x(I) it is still written T_x. Placed tensors with the same legs, the same dimensions and the same placement are of one format; their ordinary sum is the sum of the tensors. The product of (T, x) and (U, y) with legs I and I′ is the Kronecker product, on the legs I ⊕ I′, of the paddings of T and U, placed by x and y. The n-th power of (T, x) is (T^⊗n, x). Locator: OAI26 Section 2.2 (p. 8), placements.
 
 *Needs:* 1.1, 1.2.
 
@@ -93,7 +94,7 @@ API, proved here:
 
 ### 1.4 The restriction calculus
 
-Over every commutative ring, for tensors and placed tensors with legs placed in a common finite party type J (filed §1(a)–(c)):
+Over every commutative ring, for tensors and placed tensors with legs placed in a common finite party type J:
 
 - (a) Restriction is a preorder compatible with ⊗, ⊕ and grouping. For a placed tensor, summing a leg against a fixed vector, and contracting two legs of equal dimension at one party (summing over equal indices), give restrictions of the grouped tensor.
 - (b) *Moving a leg.* Let (T, x) be a placed tensor with legs I, i₀ ∈ I a leg of dimension q with x(i₀) = a, and y the placement equal to x except y(i₀) = b. Then T_y ≤ T_x ⊗ E_ab(q) and T_x ≤ T_y ⊗ E_ab(q).
@@ -112,7 +113,7 @@ Routes: (a) composes local maps, and 1.1 handles grouping. (b) contracts the leg
 
 ### 1.5 Multiplexing
 
-Let U₁, …, U_m be tensors of one format on J, each a restriction of one tensor T on J. Then U₁ + ⋯ + U_m ≤ T ⊗ Δ_J(m). If moreover the restriction matrices of the U_i agree at every party outside a nonempty S ⊆ J, then U₁ + ⋯ + U_m ≤ T ⊗ Δ_S(m). This is filed §1(d), proved here; OAI26lib states it, context only.
+Let U₁, …, U_m be tensors of one format on J, each a restriction of one tensor T on J. Then U₁ + ⋯ + U_m ≤ T ⊗ Δ_J(m). If moreover the restriction matrices of the U_i agree at every party outside a nonempty S ⊆ J, then U₁ + ⋯ + U_m ≤ T ⊗ Δ_S(m). Locator: OAI26 uses it without a number in the proof of Proposition 5.2 (p. 24), where a shared label chooses one of several restrictions at all sites.
 
 *Needs:* 1.2, 1.4.
 
@@ -125,7 +126,7 @@ Route: every party of S reads the shared label i and applies its matrix of the i
 
 ### 1.6 The slice restriction
 
-Let J be a finite party type, u ∈ J, and J ∖ {u} the disjoint union of B and C. For a tensor T on J, let T^(C→u) be the grouping of T along the map J → J that sends C to u and fixes the other parties, so that the legs at C move to u and the parties of C get dimension 1, and let T^(B→u) be defined likewise. Then T ≤ T^(C→u) ⊗ T^(B→u), by one linear map at u and identities elsewhere. This is the restriction part of filed §6, proved here; OAI26lib states it, context only.
+Let J be a finite party type, u ∈ J, and J ∖ {u} the disjoint union of B and C. For a tensor T on J, let T^(C→u) be the grouping of T along the map J → J that sends C to u and fixes the other parties, so that the legs at C move to u and the parties of C get dimension 1, and let T^(B→u) be defined likewise. Then T ≤ T^(C→u) ⊗ T^(B→u), by one linear map at u and identities elsewhere. OAI26lib, file SliceRestriction.lean, has a form of it over a field, with the two factors built from bases of the spans of the slices; context only.
 
 *Needs:* 1.1, 1.4.
 
@@ -135,6 +136,7 @@ Route: view T as the family of slices T_k, matrices with rows indexed by the ind
 
 - For the wire T = E_bc(q) with B = {b} and C = {c}, the statement is E_bc(q) ≤ E_bu(q) ⊗ E_uc(q), the restriction behind the triangle inequality of 4.3.
 - *Degenerate.* With C empty, T^(C→u) = T and T^(B→u) is a nonzero vector at u when T is nonzero, so the statement is T ≤ T ⊗ (a vector).
+- *Non-example over ℤ.* The statement needs a field. Over ℤ, on parties u, b, c of dimension 1 with B = {b} and C = {c}, the scalar 2 has both regroupings equal to 2, and 2 is not a restriction of their product 4, because 2 is not an integer multiple of 4.
 
 ### Examples
 
@@ -148,13 +150,13 @@ Unit tensors ⟨r⟩; labels Δ_S(q) and wires E_ab(q); the triangle of three wi
 
 ### 2.1 Strict comparison in a Strassen preorder
 
-Let ≤ be a Strassen preorder on R in the sense of the Tau Ceti `TauCeti.IsStrassenPreorder` (AsymptoticSpectra 1.1), with powers `npowRec` and natural numbers `Nat.unaryCast`. Let a, b ∈ R with b not below 0. If φ(a) < φ(b) for every φ in `TauCeti.asymptoticSpectrum`, there is a natural number k ≥ 1 with aⁿ ≤ k·bⁿ for every n, where k·bⁿ is ⟨k⟩·bⁿ. This is classical and proved here (filed (U2)).
+Let ≤ be a Strassen preorder on R in the sense of the Tau Ceti `TauCeti.IsStrassenPreorder` (AsymptoticSpectra 1.1), with powers `npowRec` and natural numbers `Nat.unaryCast`. Let a, b ∈ R. If φ(a) < φ(b) for every φ in `TauCeti.asymptoticSpectrum`, there is a natural number k ≥ 1 with aⁿ ≤ k·bⁿ for every n, where k·bⁿ is ⟨k⟩·bⁿ. This is classical.
 
-Locators: Fri21 Corollary 2.18, final assertion, for Strassen preordered semirings in the sense of Fri21 Definition 2.4; Str88 Corollary 2.6 and Theorem 2.4 for the duality form; OAI26 Lemma 2.2 (pp. 9–10) states the tensor case with one constant for all powers.
+Locators: Fri21 Corollary 2.18, final assertion (p. 9), for Strassen preordered semirings in the sense of Fri21 Definition 2.4, gives the catalytic form za + w ≤ zb + w with nonzero z, w; Str88 Corollary 2.6 and Theorem 2.4 for the duality form; OAI26 Lemma 2.2 (pp. 9–10) states the power form, with one constant for all powers, for tensors.
 
 *Needs:* AsymptoticSpectra 1.2 (`asympLE_iff_forall_mem_asymptoticSpectrum`) and 1.3 (`isCompact_asymptoticSpectrum`); Tau Ceti `TauCeti.IsStrassenPreorder`, `TauCeti.asympLE`, `TauCeti.asymptoticSpectrum`, `TauCeti.AsymptoticSpectrum.map_unaryCast`, `TauCeti.AsymptoticSpectrum.map_npowRec`.
 
-Route, which needs neither Fri21 nor the hypothesis of the filed text that every element not below 0 is at least 1:
+Route, which does not use Fri21. First, b is not below 0. Spectral points are nonnegative: if c is not below 0, the Archimedean axiom gives 1 ≤ ⟨r⟩·c with r ≥ 1, so φ(c) ≥ 1/r; if c is below 0, then c·c is below 0·c ≈ 0, so φ(c)² ≤ 0. Hence b below 0 would give φ(a) < φ(b) ≤ φ(0) = 0 ≤ φ(a) at every point of the spectrum, which is nonempty (third Check). Then:
 
 1. *Margin.* The spectrum is compact in the product topology and φ ↦ φ(b) − φ(a) is continuous and positive on it, so φ(b) − φ(a) ≥ η on the spectrum for some η > 0 (any η if the spectrum is empty). The Archimedean axiom gives b ≤ ⟨r⟩·1, so φ(b) ≤ r. Choose ℓ ≥ 1 with ℓη ≥ r; then (ℓ + 1)φ(a) ≤ ℓφ(b) for every φ.
 2. *Duality.* By 1.2, ⟨ℓ + 1⟩·a ≲ ⟨ℓ⟩·b: there is f with f(n)/n → 0 and ⟨(ℓ + 1)ⁿ⟩·aⁿ ≤ ⟨2^f(n)·ℓⁿ⟩·bⁿ for every n, after rearranging up to ≈.
@@ -170,9 +172,9 @@ Route, which needs neither Fri21 nor the hypothesis of the filed text that every
 
 ### 2.2 Strict comparison for tensors
 
-Let J be a finite type with at least two parties and X, Y tensors on J over K with Y nonzero. If F(X) < F(Y) for every spectral point F on J, there is k ≥ 1 with X^⊗m ≤ k·Y^⊗m for every m ≥ 1. Moreover every spectral point satisfies 1 ≤ F(T) ≤ R(T) for nonzero T, F(0) = 0, and F is constant on ≈-classes. This is filed §2(b) with the elementary part of §2(a), proved here; the rest of §2(a) is AsymptoticSpectra 1.2, 1.3 and 3.2 and is cited.
+Let J be a finite type with at least two parties and X, Y tensors on J over K. If F(X) < F(Y) for every spectral point F on J, there is k ≥ 1 with X^⊗m ≤ k·Y^⊗m for every m ≥ 1; then Y is nonzero, since F(0) = 0 ≤ F(X) at the points of the spectrum, which is nonempty (2.1). Moreover every spectral point satisfies 1 ≤ F(T) ≤ R(T) for nonzero T, F(0) = 0, and F is constant on ≈-classes. The duality, the compactness of the spectrum and the two-party case behind these statements are AsymptoticSpectra 1.2, 1.3 and 3.2 and are cited.
 
-Locators: OAI26 Lemma 2.2 (pp. 9–10); Fri21 Corollary 2.18 (published form).
+Locators: OAI26 Lemma 2.2 (pp. 9–10); Fri21 Corollary 2.18 (arXiv numbering), in its catalytic form.
 
 *Needs:* 2.1; AsymptoticSpectra 3.1 (`isStrassenPreorder_restrictLE`, `abstractRank_restrictLE`); Tau Ceti `TauCeti.CoordTensor.restrictLE_unaryCast_iff`, `TauCeti.CoordTensor.tensorRank_eq_sInf_restrictLE_unaryCast`, `TauCeti.AsymptoticSpectrum.map_eq_of_antisymmRel`.
 
@@ -195,7 +197,7 @@ Route: restriction on J is a Strassen preorder (AsymptoticSpectra 3.1), and a te
 
 ### 3.1 Symmetric tensors, the span lemma and the curve lemma
 
-Let Z be a finite set with N elements, n ≥ 1, and Sym^n ⊆ (K^Z)^⊗n = K^(Zⁿ) the tensors invariant under permuting the n factors. For A ⊆ K^Z, the Zariski closure of A is the zero locus `MvPolynomial.zeroLocus` of the ideal `MvPolynomial.vanishingIdeal` of polynomials over K vanishing on A. Proved here (filed §8(a), (c), (d) and the span lemma of filed §3):
+Let Z be a finite set with N elements, n ≥ 1, and Sym^n ⊆ (K^Z)^⊗n = K^(Zⁿ) the tensors invariant under permuting the n factors. For A ⊆ K^Z, the Zariski closure of A is the zero locus `MvPolynomial.zeroLocus` of the ideal `MvPolynomial.vanishingIdeal` of polynomials over K vanishing on A. Proved here:
 
 - (a) dim Sym^n = C(n + N − 1, n) ≤ (n + 1)^N.
 - (b) *Span lemma.* If u is in the Zariski closure of A, then u^⊗n lies in the span of the powers a^⊗n, a ∈ A. No hypothesis on K.
@@ -208,8 +210,6 @@ Locator: CHNVZ25 Lemma 2.3 (Section 2) is (b) over an arbitrary field, and the p
 
 Routes: (a) the symmetrised basis vectors are indexed by the multisets of size n in Z, counted by `Sym.card_sym_eq_choose`; the form C(n + N − 1, n) is also right for N = 0. (b) a linear functional λ on K^(Zⁿ) gives the homogeneous polynomial v ↦ λ(v^⊗n) of degree n; if λ vanishes on every a^⊗n, the polynomial vanishes on A, hence at u, so λ(u^⊗n) = 0, and in finite dimension a vector killed by every functional killing a subspace lies in it. (c) all n-th powers lie in Sym^n; choose a basis of the span among the given powers. (d) for a polynomial P vanishing on A, P ∘ c is a polynomial in z with infinitely many roots, hence zero, so P(c(0)) = 0; then (b) and (c).
 
-The filed statement that Sym^n is spanned by the powers v^⊗n over an infinite field is not planned: nothing here uses it.
-
 **Checks.**
 
 - N = 2, n = 2: dim Sym² = 3 = C(3, 2) ≤ 9.
@@ -218,7 +218,7 @@ The filed statement that Sym^n is spanned by the powers v^⊗n over an infinite 
 
 ### 3.2 Closure in a fixed format
 
-Let F be a spectral point on J over K, A a set of tensors of one format on J, and b a real number with F(T) ≤ b for every T ∈ A. Then F(U) ≤ b for every tensor U of that format whose coordinate vector lies in the Zariski closure of the coordinate vectors of A. This is filed §3(a), proved here.
+Let F be a spectral point on J over K, A a set of tensors of one format on J, and b a real number with F(T) ≤ b for every T ∈ A. Then F(U) ≤ b for every tensor U of that format whose coordinate vector lies in the Zariski closure of the coordinate vectors of A.
 
 Locators: CHNVZ25 Theorem 2.2 and Corollary 2.4, over an arbitrary field, for the admissible functionals of CHNVZ25 Definition 2.1, among which are all spectral points; OAI26 Lemma 2.1 (p. 9).
 
@@ -233,7 +233,7 @@ Route: the coordinates of U^⊗n are those of the n-th tensor power of the coord
 
 ### 3.3 Border restriction over an extension
 
-Let S, T be tensors on J over K and E ⊇ K a field. Suppose the coordinate vector of T lies in the Zariski closure, over E, of the set of restrictions of S by matrices over E of the format of T. Then F(T) ≤ F(S) for every spectral point F on J over K. E need not be infinite. This is filed §3(b), proved here; OAI26 instead passes to an algebraically closed field through its Lemma 2.3 (pp. 10–11), whose field-extension statement is not used.
+Let S, T be tensors on J over K and E ⊇ K a field. Suppose the coordinate vector of T lies in the Zariski closure, over E, of the set of restrictions of S by matrices over E of the format of T. Then F(T) ≤ F(S) for every spectral point F on J over K. E need not be infinite. Moreover, for every n ≥ 1, T^⊗n is a K-linear combination of at most Π_p C(n + d_p e_p − 1, n) restrictions over K of S^⊗n, where d_p and e_p are the dimensions of T and S at the party p. OAI26 instead passes to an algebraically closed field through its Lemma 2.3 (pp. 10–11), whose field-extension statement is not used.
 
 *Needs:* 1.4, 2.2, 3.1(a)–(c); Mathlib extension of scalars and matrix rank over field extensions.
 
@@ -252,7 +252,7 @@ Route:
 
 ### 3.4 Degenerations, border rank and W
 
-For tensors S, T on J over K and h ≥ 0, T is a degeneration of S of degree h if there are matrices A_p over K[X] of the right sizes such that the coordinates of A·S, polynomials in X, vanish in degrees below h and have the coordinates of T in degree h. Restriction is the case h = 0. If T is a degeneration of S, then F(T) ≤ F(S) for every spectral point F on J over K. In particular F(T) is at most the border rank of T, and F(W) ≤ 2 for every spectral point on three parties. This is filed §3(b) consequences with (U5) absorbed, proved here.
+For tensors S, T on J over K and h ≥ 0, T is a degeneration of S of degree h if there are matrices A_p over K[X] of the right sizes such that the coordinates of A·S, polynomials in X, vanish in degrees below h and have the coordinates of T in degree h. Restriction is the case h = 0. If T is a degeneration of S, then F(T) ≤ F(S) for every spectral point F on J over K. In particular, for every spectral point F on J, which has at least two parties, F(T) is at most the border rank of T (the bound needs a party: Checks), and F(W) ≤ 2 for every spectral point on three parties.
 
 Locators: CVZ23 Remarks 1.2 and 1.3 (pp. 6–7): degeneration over an arbitrary field through K(ε), and its asymptotic equivalence with restriction; CVZ19 Theorem 1.1.8.
 
@@ -268,7 +268,7 @@ Route: let E = K(X), the field `RatFunc K`, which is infinite. Fix a party p₀.
 
 ### 3.5 The combinatorial degeneration of ⟨h, h, h⟩
 
-On parties 0, 1, 2 let ⟨h, h, h⟩ be `mmTensor K h` (AsymptoticSpectra 3.3), with indices (i, j), (j, k), (k, i) in {0, …, h − 1}². For 0 ≤ q ≤ 3(h − 1) let Φ_q be the set of triples (i, j, k) with i + j + k = q. Then the unit tensor ⟨|Φ_q|⟩ is a degeneration of ⟨h, h, h⟩ over every field. Hence F(⟨h, h, h⟩) ≥ |Φ_q| for every spectral point F on three parties. |Φ_(h−1)| = h(h + 1)/2, and the largest |Φ_q| is ⌈3h²/4⌉. This is filed (U3), in its degeneration form, classical and proved here.
+On parties 0, 1, 2 let ⟨h, h, h⟩ be `mmTensor K h` (AsymptoticSpectra 3.3), with indices (i, j), (j, k), (k, i) in {0, …, h − 1}². For 0 ≤ q ≤ 3(h − 1) let Φ_q be the set of triples (i, j, k) with i + j + k = q. Then the unit tensor ⟨|Φ_q|⟩ is a degeneration of ⟨h, h, h⟩ over every field. Hence F(⟨h, h, h⟩) ≥ |Φ_q| for every spectral point F on three parties. |Φ_(h−1)| = h(h + 1)/2, and the largest |Φ_q| is ⌈3h²/4⌉. This is classical.
 
 Locators: Str87 Lemma 6.5 (pp. 437–438), Theorem 6.6 (p. 438) and Corollary 6.7 (p. 439).
 
@@ -282,7 +282,7 @@ Route:
 4. *Counting.* The triples with i + j + k = h − 1 have all entries at most h − 1, so |Φ_(h−1)| = C(h + 1, 2).
 5. *Largest.* |Φ_q| is the coefficient of x^q in (1 + x + ⋯ + x^(h−1))³, a symmetric unimodal sequence (a product of symmetric log-concave sequences with no internal zeros). It is largest at q = ⌊3(h − 1)/2⌋, where it equals ⌈3h²/4⌉ (Str87 Theorem 6.6); h = 4 and h = 5 give 12 and 19.
 
-The restriction route through sets without three-term progressions (Behrend), also in the filed text, is not planned: the degeneration needs no supplier beyond 3.4.
+The restriction route through sets without three-term progressions (Behrend) is not used: the degeneration needs no supplier beyond 3.4.
 
 **Checks.**
 
@@ -309,7 +309,7 @@ Let J be a finite type with at least two parties. A price on J over K is a funct
 - it is additive under ⊗: H(T ⊗ U) = H(T) + H(U);
 - it has a sum constant c ≥ 0: H(T + U) ≤ max(H(T), H(U)) + c whenever T, U and T + U are nonzero and of one format.
 
-For nonempty S ⊆ J, δ_H(S) = H(Δ_S(2)) is the shared-bit price of S, and δ_H(J) is the scale of H. The wire function is d_H(a, b) = δ_H({a, b}) for a ≠ b and d_H(a, a) = 0. For a placed tensor (T, x) with x : I → J, H(T; x) = H(T_x). For a spectral point F and c ≥ 0, c·log₂ F is the price at F of scale c (4.2). This is filed §4, definitions, proved here.
+For nonempty S ⊆ J, δ_H(S) = H(Δ_S(2)) is the shared-bit price of S, and δ_H(J) is the scale of H. The wire function is d_H(a, b) = δ_H({a, b}) for a ≠ b and d_H(a, a) = 0. For a placed tensor (T, x) with x : I → J, H(T; x) = H(T_x). For a spectral point F and c ≥ 0, c·log₂ F is the price at F of scale c (4.2).
 
 Locators: OAI26 Section 2.1 (p. 7), prices as log₂ of spectral points, and Section 2.2 (p. 8), prices of placements.
 
@@ -325,9 +325,9 @@ API, proved here: H(⟨1⟩) = 0 by additivity, and H(T) ≥ 0 for nonzero T bec
 
 ### 4.2 The normalisation lemma
 
-Let H be a price on J of scale δ and sum constant c. Then H(Δ_J(q)) = δ·log₂ q for every q ≥ 1. If δ = 0, H vanishes on nonzero tensors. If δ > 0, the function F with F(T) = 2^(H(T)/δ) for nonzero T and F(T) = 0 for zero T is a spectral point on J, so H = δ·log₂ F on nonzero tensors. Conversely, for every spectral point F and c ≥ 0, c·log₂ F is a price of scale c with sum constant c. This is filed §4(a), proved here.
+Let H be a price on J of scale δ and sum constant c. Then H(Δ_J(q)) = δ·log₂ q for every q ≥ 1. If δ = 0, H vanishes on nonzero tensors. If δ > 0, the function F with F(T) = 2^(H(T)/δ) for nonzero T and F(T) = 0 for zero T is a spectral point on J, so H = δ·log₂ F on nonzero tensors. Conversely, for every spectral point F and c ≥ 0, c·log₂ F is a price of scale c with sum constant c.
 
-Locators: OAI26 Section 2.2, the paragraph on normalisation on subsets (p. 8), which proves additivity by the same binomial blocks; OAI26lib states the form with a sum constant, context only.
+Locators: OAI26 Section 2.2, the paragraph on normalisation on subsets (p. 8), which proves additivity by the same binomial blocks.
 
 *Needs:* 1.2, 1.4, 2.2, 4.1; AsymptoticSpectra 3.1; Tau Ceti `TauCeti.asymptoticSpectrum`.
 
@@ -357,7 +357,7 @@ For every price H on J and nonempty S ⊆ J:
 - *transport:* for a nonzero tensor T on legs I with dimensions q_i and placements x, y : I → J, |H(T; x) − H(T; y)| ≤ Σ_i d_H(x_i, y_i)·log₂ q_i;
 - a nonzero placed tensor with all its legs at one party has price 0.
 
-This is filed §4(b), proved here. Locators: OAI26 Section 2.2, the label law and displays (2.1) (tree bound) and (2.2) (transport), pp. 7–8.
+Locators: OAI26 Section 2.2, the label law and displays (2.1) (tree bound) and (2.2) (transport), pp. 7–8.
 
 *Needs:* 1.2–1.4, 4.1, 4.2.
 
@@ -370,13 +370,13 @@ Routes: Δ_S(q)^⊗m ≈ Δ_S(qᵐ), and the argument of 4.2 step 1 applies to q
 
 ### 4.4 Subsets and ordinary sums
 
-For S ⊆ J with at least two parties, T ↦ H(T padded to J) is a price on S of scale δ_H(S); by 4.2 it is δ_H(S)·log₂ of a spectral point on S when δ_H(S) > 0, and zero otherwise. If T₁, …, T_m are nonzero tensors on J of one format with dimension 1 outside S, δ_H(S) > 0 and the ordinary sum is nonzero, then H(Σ_i T_i) ≤ δ_H(S)·log₂ Σ_i 2^(H(T_i)/δ_H(S)) ≤ max_i H(T_i) + δ_H(S)·log₂ m. Cancellation in the sum is allowed. This is filed §4(c)–(d), proved here.
+For S ⊆ J with at least two parties, T ↦ H(T padded to J) is a price on S of scale δ_H(S); by 4.2 it is δ_H(S)·log₂ of a spectral point on S when δ_H(S) > 0, and zero otherwise. If T₁, …, T_m are nonzero tensors on J of one format with dimension 1 outside S, δ_H(S) > 0 and the ordinary sum is nonzero, then H(Σ_i T_i) ≤ δ_H(S)·log₂ Σ_i 2^(H(T_i)/δ_H(S)) ≤ max_i H(T_i) + δ_H(S)·log₂ m. Cancellation in the sum is allowed.
 
 Locator: OAI26 Section 2.2, the paragraph on normalisation on subsets and display (2.3), pp. 8–9.
 
 *Needs:* 1.1, 1.4, 4.2.
 
-Routes: padding preserves restriction, ⊗ and ordinary sums exactly and ⊕ up to ≈ (1.1), so the padded price is a price; its scale is H(Δ_S(2) padded) = δ_H(S). For the sums, apply 4.2 on S and 1.4(c): the spectral point of S is at most Σ_i F_S(T_i) on Σ_i T_i.
+Routes: padding preserves restriction, ⊗ up to ≈ and ordinary sums exactly (1.1), so the padded function is a price, a notion that does not involve ⊕; its scale is H(Δ_S(2) padded) = δ_H(S). Padding does not preserve ⊕ (1.1, Checks); additivity under ⊕ on S comes from 4.2 applied on S. For the sums, apply 4.2 on S and 1.4(c): the spectral point of S is at most Σ_i F_S(T_i) on Σ_i T_i.
 
 **Checks.**
 
@@ -385,7 +385,7 @@ Routes: padding preserves restriction, ⊗ and ordinary sums exactly and ⊕ up 
 
 ### 4.5 Closure and the slice inequality for prices
 
-Let H be a price on J. If A is a set of placed tensors of one format, with legs placed by x in J and H(T; x) ≤ b for the nonzero members, then H(U; x) ≤ b for every nonzero placed tensor U of that format whose coordinates lie in the Zariski closure of those of A. In the situation of 1.6, H(T) ≤ H(T^(C→u)) + H(T^(B→u)) for nonzero T. These are the price forms of filed §3(a) and §6, proved here. Locators: OAI26 Lemma 2.1 (p. 9), closure at a fixed placement; OAI26lib states the slice inequality, context only.
+Let H be a price on J. If A is a set of placed tensors of one format, with legs placed by x in J and H(T; x) ≤ b for the nonzero members, then H(U; x) ≤ b for every nonzero placed tensor U of that format whose coordinates lie in the Zariski closure of those of A. In the situation of 1.6, H(T) ≤ H(T^(C→u)) + H(T^(B→u)) for nonzero T. Locator: OAI26 Lemma 2.1 (p. 9), closure at a fixed placement.
 
 *Needs:* 1.1, 1.6, 3.2, 4.2.
 
@@ -413,7 +413,7 @@ Let X be a pseudometric space. A price system H on X over K assigns to every fin
 - (i) H_S′(T padded to S′) = H_S(T) for nonzero T whenever S ⊆ S′;
 - (ii) H_S(E_ab(2)) = d(a, b) for S = {a, b} with a ≠ b.
 
-The price of a placed tensor (T, x) is H(T; x) = H_S(T_x) for any finite S ⊇ x(I) with at least two points, and 0 if X has fewer than two points; by (i) it does not depend on S. The shared-bit price of a finite nonempty S is δ(S) = H_S(Δ_S(2)), with δ = 0 on single points. Formally a price system is a function on pairs of a finite set S and a tensor on the subtype of S, together with the two conditions. This is filed §5, definitions, proved here.
+The price of a placed tensor (T, x) is H(T; x) = H_S(T_x) for any finite S ⊇ x(I) with at least two points, and 0 if X has fewer than two points; by (i) it does not depend on S. The shared-bit price of a finite nonempty S is δ(S) = H_S(Δ_S(2)), with δ = 0 on single points. Formally a price system is a function on pairs of a finite set S and a tensor on the subtype of S, together with the two conditions.
 
 Locator: OAI26 Section 2.2, the definition of a spectral space (p. 8), which is the same notion for prices of all placements.
 
@@ -428,7 +428,7 @@ API, proved here: the wire function of every H_S is the pseudometric of X on S. 
 
 ### 5.2 Finite models
 
-Let J be a finite type with at least two parties, F a spectral point on J and c ≥ 0. Then H_S(T) = c·log₂ F(T padded to J) is a price system on J with the pseudometric c·d_F, where d_F is the wire function of log₂ F. Conversely, a price system on a finite space X with δ(X) > 0 is the finite model of the spectral point 2^(H_X/δ(X)) at scale δ(X), and a price system with δ(X) = 0 is zero. This is filed §5(b), proved here.
+Let J be a finite type with at least two parties, F a spectral point on J and c ≥ 0. Then H_S(T) = c·log₂ F(T padded to J) is a price system on J with the pseudometric c·d_F, where d_F is the wire function of log₂ F. Conversely, a price system on a finite space X with δ(X) > 0 is the finite model of the spectral point 2^(H_X/δ(X)) at scale δ(X), and a price system with δ(X) = 0 is zero.
 
 Locator: OAI26 Section 2.2 (pp. 8–9).
 
@@ -451,7 +451,7 @@ Let H be a price system on X.
 - (d) *Metric quotient.* H descends to a price system H̄ on the metric quotient `SeparationQuotient X` with H = π*H̄ for the quotient map π.
 - (e) A price embedding of (Y, H′) into (X, H) is a distance-preserving f with f*H = H′. Identities and composites of price embeddings are price embeddings, and π is one.
 
-This is filed §5(c)–(d), proved here. Locator: OAI26 Section 2.2 (rescaling and the metric quotient, p. 8).
+Locator: OAI26 Section 2.2 (rescaling, p. 8, and the metric quotient, pp. 8–9).
 
 *Needs:* 1.1, 1.3, 4.2, 4.3, 5.1; Mathlib `Isometry`, `SeparationQuotient`, `SeparationQuotient.instMetricSpace`.
 
@@ -479,12 +479,11 @@ Let X be a pseudometric space. All tensors below are over K and all placed tenso
 - A wire system in X is a finite family of wires w, each with endpoints a_w, b_w ∈ X and an alphabet of q_w ≥ 1 letters. Its tensor is the placed tensor with two legs of dimension q_w for each wire, placed at a_w and b_w, and coordinate 1 where the two legs of every wire carry the same letter. Its cost is Σ_w d(a_w, b_w)·log₂ q_w.
 - A placed tensor (T, x) has an exact supply of cost p if, on some finite set S of sites containing x(I) and all endpoints, T_x is a restriction of the grouped tensor of a wire system of cost at most p. Sites of S outside x(I) get dimension 1.
 - (T, x) has a short supply of cost p with r bits if T is an ordinary sum of at most 2^r placed tensors of the format of (T, x), each with an exact supply of cost p.
-- The upper price UP(T, x) is the infimum of the p ≥ 0 such that for every ε > 0 and all large n, the n-th power (T^⊗n, x) has a short supply of cost (p + ε)n with εn bits. The set is nonempty by the format bound of 6.4.
+- *Format bound.* Let (T, x) have legs of dimensions q_i. For every s ∈ X, (T, x) has an exact supply of cost Σ_i d(x_i, s)·log₂ q_i. Indeed, by 1.4(b), moving each leg i with x_i ≠ s from s to x_i gives T_x ≤ T_s ⊗ ⊗_i E_(s x_i)(q_i), where T_s, the tensor with every leg at s, is a vector at s and hence a restriction of ⟨1⟩; the product of the wires is the grouped tensor of the wire system with one wire of q_i letters from s to x_i for each such i.
+- The upper price UP(T, x) is the infimum of the p ≥ 0 such that for every ε > 0 and all large n, the n-th power (T^⊗n, x) has a short supply of cost (p + ε)n with εn bits. The set is nonempty by the format bound, applied to the powers (T^⊗n, x), whose legs have dimensions q_iⁿ: an exact supply is a short supply with 0 bits.
 - A number w ≥ 0 is a width of A ⊆ X if UP(Δ_S(q)) ≤ w·log₂ q for every nonempty finite S ⊆ A and every q ≥ 1, the label being placed with one leg at each point of S.
 
-This is filed §7, definitions, proved here. OAI26lib defines the upper price over ℂ, context only.
-
-*Needs:* 1.2, 1.3.
+*Needs:* 1.2, 1.3, 1.4.
 
 **Checks.**
 
@@ -501,11 +500,9 @@ For nonzero placed tensors over any field:
 - (R4) Tensors of rank one have upper price 0, and summing a leg against a vector does not raise the upper price.
 - (R5) UP(E_ab(q)) ≤ d(a, b)·log₂ q. Moving a leg of dimension q from a to b, or contracting a leg at a with a leg of dimension q at b, raises the upper price by at most d(a, b)·log₂ q.
 
-This is filed §7 (R1)–(R5), proved here; OAI26lib states them over ℂ, context only.
-
 *Needs:* 1.1, 1.3, 1.4, 6.1.
 
-Routes: (R1) restrictions compose; a short supply of T^⊗n restricts summand by summand, and a tensor of the grouped format of U^⊗n is the grouping of one placed tensor of its format (1.3). (R2) push the wire system forward along f and group the sites. (R3) append the wire systems and multiply the sums, with 2^(εn)·2^(εn) summands. For the power, a short supply of (T^⊗m)^⊗n is one of T^⊗(mn); for exponents mn + s with s < m, multiply by an exact supply of T^⊗s from the format bound, whose cost is bounded independently of n. (R4) a rank-one tensor is a restriction of ⟨1⟩, and summing against a vector is a restriction. (R5) the wire supplies itself; moving and contracting legs are 1.4(a) and (b) with (R1) and (R3).
+Routes: (R1) restrictions compose; a short supply of T^⊗n restricts summand by summand, and a tensor of the grouped format of U^⊗n is the grouping of one placed tensor of its format (1.3). (R2) push the wire system forward along f and group the sites. (R3) append the wire systems and multiply the sums, with 2^(εn)·2^(εn) summands. For the power, a short supply of (T^⊗m)^⊗n is one of T^⊗(mn); for exponents mn + s with s < m, multiply by an exact supply of T^⊗s from the format bound of 6.1, whose cost is bounded independently of n. (R4) a rank-one tensor is a restriction of ⟨1⟩, and summing against a vector is a restriction. (R5) the wire supplies itself; moving and contracting legs are 1.4(a) and (b) with (R1) and (R3).
 
 **Checks.**
 
@@ -518,13 +515,11 @@ Routes: (R1) restrictions compose; a short supply of T^⊗n restricts summand by
 - (R7) *Multiplexing.* If U₁, …, U_m are restrictions of T and all legs lie in a finite S of width w, then UP(U₁ + ⋯ + U_m) ≤ UP(T) + w·log₂ m.
 - (R8) *Sums.* Let T₁, …, T_m be of one format with legs in a finite S of width w > 0. If ℓ_i ≥ 0, Σ_i 2^(−ℓ_i) ≤ 1 and UP(T_i) ≤ p − w·ℓ_i for every i, then UP(Σ_i T_i) ≤ p (Kraft form). Equivalently, if Σ_i 2^(p_i/w) ≤ 2^(q/w) and UP(T_i) ≤ p_i, then UP(Σ_i T_i) ≤ q (soft-max form). In particular UP(Σ_i T_i) ≤ max_i UP(T_i) + w·log₂ m.
 
-This is filed §7 (R6)–(R8), proved here; OAI26lib states them over ℂ, context only.
-
 *Needs:* 1.5, 6.1, 6.2; Mathlib `Finset.sum_pow_eq_sum_piAntidiag`, `Nat.multinomial`.
 
 Routes:
 
-- (R6) Write T^⊗n = Σ_k T_k with at most 2^(εn) summands. Then T^⊗(nN) = (Σ_k T_k)^⊗N is the sum over words in the T_k, and a word with N_k letters T_k is ≈ ⊗_k T_k^⊗N_k. There are finitely many k, so for all large L every T_k^⊗N_k with N_k ≥ L has a short supply of cost (UP(T_k) + ε)N_k with εN_k bits. For N_k < L use the exact supply of the format bound, of cost at most L·n·C with C the format bound of T. The words then have short supplies of cost (p + 2ε)nN + 2^(εn)·L·n·C with about εnN + εN bits in all, and the overhead does not grow with N. Exponents nN + s with s < n are handled as in (R3).
+- (R6) Write T^⊗n = Σ_k T_k with at most 2^(εn) summands. Then T^⊗(nN) = (Σ_k T_k)^⊗N is the sum over words in the T_k, and a word with N_k letters T_k is ≈ ⊗_k T_k^⊗N_k. There are finitely many k, so for all large L every T_k^⊗N_k with N_k ≥ L has a short supply of cost (UP(T_k) + ε)N_k with εN_k bits. For N_k < L use the exact supply of the format bound of 6.1, of cost at most L·n·C with C = Σ_i d(x_i, s)·log₂ q_i the cost it gives for T. The words then have short supplies of cost (p + 2ε)nN + 2^(εn)·L·n·C with about εnN + εN bits in all, and the overhead does not grow with N. Exponents nN + s with s < n are handled as in (R3).
 - (R7) is 1.5 on S with Δ_S(m), bought at its width, with (R1) and (R3).
 - (R8) Group the words of (Σ_i T_i)^⊗n by type, the numbers n_i of occurrences of T_i; there are at most (n + 1)^m types. The words of one type are ≈ to one another, so by (R7) their sum costs at most Σ_i n_i·UP(T_i) + w·log₂ of their number. By the multinomial theorem that number times Π_i 2^(−ℓ_i n_i) is at most (Σ_i 2^(−ℓ_i))ⁿ ≤ 1, so log₂ of the number is at most Σ_i n_i ℓ_i. Each type therefore costs at most Σ_i n_i(p − wℓ_i) + w·Σ_i n_i ℓ_i = pn, and (R6) with (n + 1)^m ≤ 2^(εn) concludes. The soft-max form is the Kraft form with ℓ_i = (q − p_i)/w.
 
@@ -538,11 +533,9 @@ Routes:
 - (R9) *Format bound.* UP(T, x) ≤ Σ_i d(x_i, s)·log₂ q_i for every s ∈ X, where q_i is the dimension of leg i. So every finite A ⊆ X has the width Σ_(a∈A) d(a, s) for any s.
 - (R10) *Two sites.* If the legs of T lie at a and b, then UP(T) = d(a, b)·log₂ rank(T), the rank of T as a matrix between its legs at a and its legs at b.
 
-This is filed §7 (R9)–(R10), proved here.
+*Needs:* 1.2, 1.4, 6.1–6.3; AsymptoticSpectra 3.1 and 3.2 (`flatRank`, `flatRank_mem_asymptoticSpectrum`).
 
-*Needs:* 1.2, 1.4, 6.2, 6.3; AsymptoticSpectra 3.1 and 3.2 (`flatRank`, `flatRank_mem_asymptoticSpectrum`).
-
-Routes: (R9) T with all legs at s is a restriction of ⟨1⟩; move each leg by (R5). (R10) T ≤ E_ab(rank T) gives the upper bound. For the lower bound let D = d(a, b) > 0 and let T^⊗n = Σ_k T_k be a short supply of cost P with r bits, T_k a restriction of the tensor of a wire system 𝒲_k, all grouped on one finite set of sites. For 0 < ρ < D the sites at distance at most ρ from a form one side A_ρ of a cut, containing a and not b. The T_k have legs only at a and b, so their flattening rank across A_ρ is their rank R_k between the legs at a and at b, whatever ρ. Restriction does not raise flattening ranks, and the flattening rank of 𝒲_k across A_ρ is the product of the alphabets of its wires that cross A_ρ (1.2). A wire from s to t crosses A_ρ only for ρ in an interval of length at most |d(a, s) − d(a, t)| ≤ d(s, t). Integrating log₂ over ρ ∈ (0, D) gives D·log₂ R_k ≤ cost(𝒲_k) ≤ P. Since rank(T)ⁿ ≤ Σ_k R_k ≤ 2^r·max_k R_k, n·D·log₂ rank(T) ≤ r·D + P, and with P = (p + ε)n and r = εn, letting ε → 0 gives p ≥ D·log₂ rank(T).
+Routes: (R9) is the format bound of 6.1 applied to the powers (T^⊗n, x), an exact supply being a short supply with 0 bits. (R10) T ≤ E_ab(rank T) gives the upper bound. For the lower bound let D = d(a, b) > 0 and let T^⊗n = Σ_k T_k be a short supply of cost P with r bits, T_k a restriction of the tensor of a wire system 𝒲_k, all grouped on one finite set of sites. For 0 < ρ < D the sites at distance at most ρ from a form one side A_ρ of a cut, containing a and not b. The T_k have legs only at a and b, so their flattening rank across A_ρ is their rank R_k between the legs at a and at b, whatever ρ. Restriction does not raise flattening ranks, and the flattening rank of 𝒲_k across A_ρ is the product of the alphabets of its wires that cross A_ρ (1.2). A wire from s to t crosses A_ρ only for ρ in an interval of length at most |d(a, s) − d(a, t)| ≤ d(s, t). Integrating log₂ over ρ ∈ (0, D) gives D·log₂ R_k ≤ cost(𝒲_k) ≤ P. Since rank(T)ⁿ ≤ Σ_k R_k ≤ 2^r·max_k R_k, n·D·log₂ rank(T) ≤ r·D + P, and with P = (p + ε)n and r = εn, letting ε → 0 gives p ≥ D·log₂ rank(T).
 
 **Checks.**
 
@@ -552,9 +545,9 @@ Routes: (R9) T with all legs at s is a restriction of ⟨1⟩; move each leg by 
 
 ### 6.5 Half-perimeter width of a closed path
 
-Let K be infinite, X a pseudometric space, f₀, …, f_n points of X with n ≥ 1, and L = d(f₀, f₁) + ⋯ + d(f_(n−1), f_n) + d(f_n, f₀). Then L/2 is a width of {f₀, …, f_n}. In particular a pair {a, b} has width d(a, b), so UP(E_ab(q)) = d(a, b)·log₂ q by (R10), and three points have width half the perimeter of their triangle. This is filed §9, proved here; OAI26lib states it over ℂ, context only.
+Let K be any field, X a pseudometric space, f₀, …, f_n points of X with n ≥ 1, and L = d(f₀, f₁) + ⋯ + d(f_(n−1), f_n) + d(f_n, f₀). Then L/2 is a width of {f₀, …, f_n}. In particular a pair {a, b} has width d(a, b), so UP(E_ab(q)) = d(a, b)·log₂ q by (R10), and three points have width half the perimeter of their triangle.
 
-*Needs:* 1.2, 3.1(d), 6.2–6.4.
+*Needs:* 1.2, 3.1(d), 3.3, 6.2–6.4; Mathlib `RatFunc`.
 
 Route:
 
@@ -562,8 +555,8 @@ Route:
 2. *Copies and wires.* Take labels (α, β) ∈ {0, …, q − 1}² and give each f_i its own copy (α_i, β_i). For i < n, the wire from f_i to f_(i+1) has (n + 2)q letters and carries α_i + (i + 1)β_i, and f_(i+1) accepts when it equals α_(i+1) + (i + 1)β_(i+1). The closing wire from f_n to f₀ has q letters, carries β_n, and f₀ accepts when β_n = β₀. The local maps send the wire letters at f_i to the copy (α_i, β_i) when f_i accepts.
 3. So the indicator A of acceptance, a placed tensor on the copies, has an exact supply of cost c_q = d(f_n, f₀)·log₂ q + (L − d(f_n, f₀))·log₂((n + 2)q).
 4. *Weights.* The integer E = Σ_i β_i² + 2β₀α₀ + (n + 1)β₀² − 2β_n(α_n + (n + 1)β_n) is a sum of terms each depending on one copy. On accepted configurations the accepted equations telescope to Σ_i β_i = α_n + (n + 1)β_n − α₀, which turns E into Σ_i (β_i − β₀)² ≥ 0. E = 0 forces all β_i to agree, and then acceptance forces all α_i to agree.
-5. *Specialisation.* Scaling the basis vector of each copy by z to the power of its term of E is an invertible local map for z ≠ 0, so c(z) = Σ over accepted configurations of z^E times the basis vector is a restriction of A for z ≠ 0. Since E ≥ 0 on accepted configurations, c is polynomial in z, and c(0) is the label with q² values held at f₀, …, f_n.
-6. By 3.1(d), c(0)^⊗N is a combination of polynomially many in N restrictions of A^⊗N, each with upper price at most N·c_q by (R1) and (R3), so (R6) gives UP(c(0)) ≤ c_q.
+5. *Specialisation.* Work over the infinite field K(t) = `RatFunc K`. Scaling the basis vector of each copy by z to the power of its term of E is an invertible local map for z ≠ 0 in K(t), so c(z) = Σ over accepted configurations of z^E times the basis vector is a restriction of A over K(t) for z ≠ 0. Since E ≥ 0 on accepted configurations, c is polynomial in z with coefficients in K, and c(0) is the label with q² values held at f₀, …, f_n.
+6. By 3.1(d) over K(t), c(0) lies in the Zariski closure over K(t) of the restrictions of A over K(t). By 3.3, c(0)^⊗N is then a K-linear combination of at most Π_s C(N + d_s² − 1, N) restrictions over K of A^⊗N, a polynomial in N, where d_s is the dimension of A (and of c(0)) at the site s. A multiple of a restriction is a restriction, so each term has upper price at most N·c_q by (R1) and (R3), and (R6) gives UP(c(0)) ≤ c_q.
 7. Applied to q^k in place of q, (R3) gives UP(Δ(q²)) ≤ c_(q^k)/k = L·log₂ q + (L − d(f_n, f₀))·log₂(n + 2)/k for every k, so UP(Δ(q²)) ≤ (L/2)·log₂ q². For Q not a square, Δ(Q)^⊗2 ≈ Δ(Q²) and (R3) give UP(Δ(Q)) ≤ (L/2)·log₂ Q.
 
 **Checks.**
@@ -571,7 +564,7 @@ Route:
 - *Telescoping.* Each accepted equation gives α_(i+1) + (i + 2)β_(i+1) − (α_i + (i + 1)β_i) = β_(i+1); summing over i < n and adding β₀ gives Σ_i β_i = α_n + (n + 1)β_n − α₀. Then Σ_i (β_i − β₀)² = Σ_i β_i² − 2β₀ Σ_i β_i + (n + 1)β₀², which is E because β_n = β₀.
 - *Range.* α_i + (i + 1)β_i ≤ (q − 1)(n + 1) < (n + 2)q, so the alphabets suffice.
 - n = 1: L = 2d(a, b) and the width d(a, b) agrees with (R10).
-- *Non-example.* Over a finite field step 6 fails: a polynomial curve takes only finitely many values. The statement over finite fields is not claimed here.
+- *Finite fields.* For n = 2 and q = 3 the configuration α = (1, 0, 2), β = (0, 1, 0) is accepted, with wire letters 1 and 2 and closing letter 0, and has E = 1; so c(1) = A differs from c(0). Over 𝔽₂ the curve takes the single value A at the only nonzero point, and {A}, like every subset of a coordinate space over 𝔽₂, is Zariski closed (3.2, Checks), so 3.1(d) cannot be applied over K itself; step 6 applies it over K(t).
 
 ### Examples
 
@@ -579,13 +572,13 @@ Wires and their products; matrices on two sites; unit tensors as sums of rank-on
 
 ### Dependencies
 
-6.1 uses 1.2 and 1.3. 6.2 uses 1.1, 1.3, 1.4 and 6.1. 6.3 uses 1.5, 6.1, 6.2 and Mathlib's multinomial theorem. 6.4 uses 1.2, 1.4, 6.2, 6.3 and AsymptoticSpectra 3.1 and 3.2. 6.5 uses 1.2, 3.1(d) and 6.2–6.4.
+6.1 uses 1.2–1.4. 6.2 uses 1.1, 1.3, 1.4 and 6.1. 6.3 uses 1.5, 6.1, 6.2 and Mathlib's multinomial theorem. 6.4 uses 1.2, 1.4, 6.1–6.3 and AsymptoticSpectra 3.1 and 3.2. 6.5 uses 1.2, 3.1(d), 3.3, 6.2–6.4 and Mathlib's rational functions.
 
 ## Layer 7: Shared-bit prices
 
 ### 7.1 Intersecting submodular set functions
 
-Let α be a type and f a real function on `Finset α`. f is intersecting submodular if f(A ∪ B) + f(A ∩ B) ≤ f(A) + f(B) whenever A ∩ B is nonempty. Proved here (filed (U6)):
+Let α be a type and f a real function on `Finset α`. f is intersecting submodular if f(A ∪ B) + f(A ∩ B) ≤ f(A) + f(B) whenever A ∩ B is nonempty. Proved here:
 
 - f is intersecting submodular exactly when it has diminishing increments: f(A ∪ {z}) − f(A) ≤ f(I ∪ {z}) − f(I) for nonempty I ⊆ A and z ∉ A.
 - Intersecting submodular functions are closed under sums and nonnegative multiples.
@@ -609,9 +602,9 @@ Let H be a price system on a pseudometric space X over any field K, with shared-
 - (a) δ is monotone.
 - (b) *Copying inequality.* Let I ⊆ X be finite and nonempty, z ∈ X ∖ I, and T a nonzero placed tensor with one leg of dimension q at each site of I, whose coordinates vanish unless all these legs carry the same index. Let T′ be T with one more leg of dimension q at z carrying a copy of that index. Then H(T′) ≤ H(T) + (δ(I ∪ {z}) − δ(I))·log₂ q.
 
-By 5.2 the same laws hold for one spectral point on a finite party set with its wire pseudometric. This is filed §10(a)–(b), proved here.
+By 5.2 the same laws hold for one spectral point on a finite party set with its wire pseudometric.
 
-Locators: OAI26 Proposition 5.2 (pp. 23–24), where (a) is used without a number and the passage to an algebraically closed field goes through OAI26 Lemma 2.3, which 3.3 replaces here. OAI26lib states (b), context only.
+Locators: OAI26 Proposition 5.2 (pp. 23–24), where (a) is used without a number and the passage to an algebraically closed field goes through OAI26 Lemma 2.3, which 3.3 replaces here.
 
 *Needs:* 1.2, 1.4, 3.1(d), 3.3, 5.1, 5.2; Mathlib `Lagrange.interpolate`, `RatFunc`.
 
@@ -628,12 +621,12 @@ Route of (a): the legs of Δ_S′(2) at S′ ∖ S are summed against the all-on
 **Checks.**
 
 - *Exponents.* The three exponents in step 3 are nonnegative and add up to r(q − 1) + g − h + (r − 1)v₁ − Σ_(j≥2) v_j, whose largest value is 2r(q − 1).
-- For the finite model of the flattening rank across A, δ(S) is 1 when S meets both A and its complement and 0 otherwise, and (b) for T = Δ_I(q) holds with equality.
+- For the finite model of the flattening rank across A, δ(S) is 1 when S meets both A and its complement and 0 otherwise. Take I ⊆ A, z and z′ outside A, i ∈ I and T = E_iz′(q) ⊗ Δ_I(q). The wire crosses the cut and the label does not, so H(T) = log₂ q; T′ adds a leg at z to the label, which then crosses too, so H(T′) = 2·log₂ q, and δ(I ∪ {z}) − δ(I) = 1: (b) holds with equality. With z in A instead, H(T′) = H(T) and the increment is 0.
 - *Degenerate.* For q = 1 both sides of (b) are H(T).
 
 ### 7.3 Intersecting submodularity
 
-The shared-bit price δ of a price system is intersecting submodular: δ(A ∪ {z}) − δ(A) ≤ δ(I ∪ {z}) − δ(I) for nonempty I ⊆ A and z ∉ A. This is filed §10(c), proved here. Locator: OAI26 Proposition 5.2 (pp. 23–24).
+The shared-bit price δ of a price system is intersecting submodular: δ(A ∪ {z}) − δ(A) ≤ δ(I ∪ {z}) − δ(I) for nonempty I ⊆ A and z ∉ A. Locator: OAI26 Proposition 5.2 (pp. 23–24).
 
 *Needs:* 7.1, 7.2.
 
@@ -646,7 +639,7 @@ Route: apply 7.2(b) to T = Δ_A(q), whose label is common to the sites of I, wit
 
 ### 7.4 The triangle bound
 
-For every price system and points a, b, c, 2δ({a, b, c}) ≤ d(a, b) + d(b, c) + d(c, a). So copying a label held at a and b to z costs at most (d(a, z) + d(z, b) − d(a, b))/2 per bit, and nothing when d(a, z) + d(z, b) = d(a, b). This is filed §10(d), proved here.
+For every price system and points a, b, c, 2δ({a, b, c}) ≤ d(a, b) + d(b, c) + d(c, a). So copying a label held at a and b to z costs at most (d(a, z) + d(z, b) − d(a, b))/2 per bit, and nothing when d(a, z) + d(z, b) = d(a, b).
 
 Locators: OAI26 Section 5.1, the paragraph after Proposition 5.2 (pp. 24–25); Str87 Corollary 6.7 (p. 439).
 
@@ -672,7 +665,7 @@ Spanned subtrees of finite metric trees; finite models of flattening ranks; labe
 
 ### 8.1 W of a finite point set
 
-Let E be a real inner product space and S ⊆ E a nonempty finite set. For a finite-dimensional subspace V ⊇ S and a linear isometry e : V → `EuclideanSpace ℝ (Fin d)`, set W(S) = V₁(conv e(S)), the first intrinsic volume `intrinsicVolume 1` of IntegralGeometryOfConvexBodies 1.2 applied to the convex hull `convexHull`. OAI26 Section 5.2 (p. 25) defines W through a Gaussian formula, which is not used here. Proved here (filed (U7)):
+Let E be a real inner product space and S ⊆ E a nonempty finite set. For a finite-dimensional subspace V ⊇ S and a linear isometry e : V → `EuclideanSpace ℝ (Fin d)`, set W(S) = V₁(conv e(S)), the first intrinsic volume `intrinsicVolume 1` of IntegralGeometryOfConvexBodies 1.2 applied to the convex hull `convexHull`. OAI26 Section 5.2 (p. 25) defines W through a Gaussian formula, which is not used here. Proved here:
 
 - W(S) does not depend on V, d or e.
 - W is monotone and nonnegative, invariant under affine isometric embeddings, positively homogeneous, additive under Minkowski sums, W(S + S′) = W(S) + W(S′), and continuous for the Hausdorff distance of hulls in a fixed finite-dimensional subspace.
@@ -691,7 +684,7 @@ Routes: two choices of (V, e) are compared inside V + V′, where they differ by
 
 ### 8.2 Triangle support functions are dense
 
-For D ≥ 1, the support functions u ↦ max(⟨a, u⟩, ⟨b, u⟩, ⟨c, u⟩) of the triangles of `EuclideanSpace ℝ (Fin D)`, degenerate ones included, restricted to the unit sphere, span a dense subspace of the continuous functions on the sphere with the uniform norm. This is filed (U8), classical and proved here.
+For D ≥ 1, the support functions u ↦ max(⟨a, u⟩, ⟨b, u⟩, ⟨c, u⟩) of the triangles of `EuclideanSpace ℝ (Fin D)`, degenerate ones included, restricted to the unit sphere, span a dense subspace of the continuous functions on the sphere with the uniform norm. This is classical.
 
 Locators: OAI26 Lemma 5.4 (p. 26); Schneider's triangle theorem as recalled in SS07 (pp. 2–3, with the approximation criterion for support functions on p. 2) and SS07 Theorem 2 (pp. 3–4).
 
@@ -719,9 +712,9 @@ Let E be a real inner product space, C ⊆ E convex, and δ a real function on t
 - (ii) δ({a, b}) = ‖a − b‖ for a, b ∈ C;
 - (iii) δ({a, b, c}) ≤ (‖a − b‖ + ‖b − c‖ + ‖c − a‖)/2 for a, b, c ∈ C.
 
-Then δ(S) = W(S) for every nonempty finite S ⊆ C. Consequently, if H is a price system on C with the Euclidean distance whose shared-bit price satisfies (i), its shared-bit price is W (by 7.2–7.4). This is filed §11 in the generality of every real inner product space, proved here.
+Then δ(S) = W(S) for every nonempty finite S ⊆ C. Consequently, if H is a price system on C with the Euclidean distance whose shared-bit price satisfies (i), its shared-bit price is W (by 7.2–7.4).
 
-Locators: OAI26 Theorem 5.3 (pp. 25–26), whose proof contains steps 1 and 3–6 for a whole Euclidean space and homogeneous prices. OAI26lib states the form on a convex set, context only.
+Locators: OAI26 Theorem 5.3 (pp. 25–26), whose proof contains steps 1 and 3–6 for a whole Euclidean space and homogeneous prices. OAI26lib, file EuclideanPrice.lean, records the five laws on a subset of a real normed space as a structure; context only.
 
 *Needs:* 7.1, 8.1, 8.2; for the consequence 7.2–7.4.
 
@@ -755,7 +748,7 @@ Segments, triangles, the unit square, the regular tetrahedron and the cube; supp
 
 ### 9.1 The crossing tensor and its exact resolution
 
-Take parties 1, 2, 3, 4 (in a formal version, `Fin 4`). For w ≥ 1 the crossing tensor X_w is the product of the wires 1–3 and 2–4 of level 2^w: index set {0, 1}^w at every party, coordinate 1 when x₁ = x₃ and x₂ = x₄, and 0 otherwise; X_w ≈ X₁^⊗w. Let Y₁ = E_12(2) ⊗ E_34(2) and Y₂ = E_23(2) ⊗ E_41(2). A square term of widths (u, v) over K is a tensor of the format of X_w that is a restriction of Y₁^⊗u ⊗ Y₂^⊗v; equivalently, a contraction of four tables t₁(x₁, i, b), t₂(x₂, i, a), t₃(x₃, j, a), t₄(x₄, j, b) with i, j ranging over u-bit and a, b over v-bit labels. Its load is u + v. Over every commutative ring, X_w is a sum of 2^w square terms with u + v = w whose tables have entries 0 and ±1. This is filed §12(a), proved here. OAI26lib has the crossing and its square terms in another form, with integer tables, context only; nothing is taken from it.
+Take parties 1, 2, 3, 4 (in a formal version, `Fin 4`). For w ≥ 1 the crossing tensor X_w is the product of the wires 1–3 and 2–4 of level 2^w: index set {0, 1}^w at every party, coordinate 1 when x₁ = x₃ and x₂ = x₄, and 0 otherwise; X_w ≈ X₁^⊗w. Let Y₁ = E_12(2) ⊗ E_34(2) and Y₂ = E_23(2) ⊗ E_41(2). A square term of widths (u, v) over K is a tensor of the format of X_w that is a restriction of Y₁^⊗u ⊗ Y₂^⊗v; equivalently, a contraction of four tables t₁(x₁, i, b), t₂(x₂, i, a), t₃(x₃, j, a), t₄(x₄, j, b) with i, j ranging over u-bit and a, b over v-bit labels. Its load is u + v. Over every commutative ring, X_w is a sum of 2^w square terms with u + v = w whose tables have entries 0 and ±1.
 
 *Needs:* 1.2, 1.4.
 
@@ -768,7 +761,7 @@ Route: for one bit, the binor identity [x₁ = x₃][x₂ = x₄] = [x₁ = x₄
 
 ### 9.2 The four-point criterion
 
-The crossing has cheap resolutions over K if for every D ≥ 1 and all large w, X_w is a sum of at most 2^(w/D) square terms over K of load at most w. This holds if and only if every spectral point F on four parties over K satisfies d_F(1, 3) + d_F(2, 4) ≤ max(d_F(1, 2) + d_F(3, 4), d_F(2, 3) + d_F(1, 4)), where d_F is the wire pseudometric of log₂ F. Since relabelling the parties maps spectral points to spectral points, this says that the wire pseudometric of every spectral point on four parties over K satisfies the four-point condition. This is filed §12(b), proved here; OAI26lib is context only.
+The crossing has cheap resolutions over K if for every natural number D ≥ 1 and all large w, X_w is a sum of at most 2^(w/D) square terms over K of load at most w. This holds if and only if every spectral point F on four parties over K satisfies d_F(1, 3) + d_F(2, 4) ≤ max(d_F(1, 2) + d_F(3, 4), d_F(2, 3) + d_F(1, 4)), where d_F is the wire pseudometric of log₂ F. Since relabelling the parties maps spectral points to spectral points, this says that the wire pseudometric of every spectral point on four parties over K satisfies the four-point condition.
 
 *Needs:* 1.1, 1.2, 1.4, 2.2, 4.3, 9.1.
 
@@ -778,7 +771,7 @@ Route:
 2. *If.* Fix k and let Z_k be the direct sum over u + v = k of Y₁^⊗u ⊗ Y₂^⊗v. At every spectral point F(X_k) ≤ F(Z_k) < F(Z_k ⊕ Z_k), so 2.2 gives K₀ with X_k^⊗m ≤ K₀·(Z_k ⊕ Z_k)^⊗m for every m ≥ 1.
 3. (Z_k ⊕ Z_k)^⊗m is ≈ a direct sum of (2(k + 1))^m blocks Y₁^⊗u ⊗ Y₂^⊗v with u + v = km, and a restriction from a direct sum is a sum of restrictions of its blocks, because mixed index tuples vanish. So X_(km) is a sum of K₀·(2(k + 1))^m square terms of load km.
 4. For w = km + s with s < k, multiply by the 2^s square terms of X_s from 9.1. Given D, choose k with log₂(2(k + 1))/k < 1/D; then K₀·2^k·(2(k + 1))^(w/k) ≤ 2^(w/D) for all large w.
-5. *Relabelling.* For a permutation π of the parties, F ∘ π_* is a spectral point with d_(F∘π_*)(i, j) = d_F(π i, π j) (1.1), so the inequality for every F and the one pairing gives it for all three pairings, which is the four-point condition.
+5. *Relabelling.* For a permutation π of the parties, F ∘ π_* is a spectral point, since π_* commutes with ⊕ up to ≈ for a bijection π (1.1), and d_(F∘π_*)(i, j) = d_F(π i, π j), so the inequality for every F and the one pairing gives it for all three pairings, which is the four-point condition.
 
 **Checks.**
 
@@ -791,7 +784,7 @@ Route:
 - (a) Every pseudometric d on three points a, b, c is a tripod metric: d(x, y) = g_x + g_y for x ≠ y, where g_x = (d(x, y) + d(x, z) − d(y, z))/2 ≥ 0 is the Gromov product `Metric.gromovProduct x y z`, and g_a + g_b + g_c is the half perimeter s.
 - (b) For a spectral point F on three parties over any field, the half perimeter of d_F is at least 1. There is θ in the probability simplex on the three parties with F(E_xy(q)) = q^(θ_x+θ_y) for all x ≠ y and q ≥ 1 if and only if s = 1, and then θ_x = g_x for every x.
 
-This is filed §13(a)–(b), proved here. Strassen's support functionals (Str91, Sections 2–4) take these values on wires; they are background only and are not used.
+Strassen's support functionals, defined in Str91 Sections 2–4, take these values on wires: Str91 Section 6 (pp. 161–162) computes them on ⟨2, 1, 1⟩, ⟨1, 2, 1⟩ and ⟨1, 1, 2⟩. They are background only and are not used.
 
 *Needs:* 4.2, 4.3, 5.2, 7.4; Mathlib `Metric.gromovProduct`, `Metric.gromovProduct_nonneg`, `Metric.gromovProduct_add_gromovProduct₁₂`.
 
@@ -813,39 +806,7 @@ The crossing tensor X₁ and its two square terms; cut pseudometrics on four poi
 
 ## Downstream consumers
 
-Two filed targets on prices over valued and number fields, ArithmeticTensorPrices and ArithmeticTensorPricesPartII, cite this roadmap by the section numbers of its filed text. ArithmeticTensorPrices takes placed tensors, prices, price systems, the upper price, the crossing tensor and its square terms, and W. ArithmeticTensorPricesPartII cites every definition and result. A second roadmap on spectral points of placed tensors, not yet filed, would continue this one (Scope and ownership). The filed numbers correspond to the sections here as follows.
-
-| Filed | Here |
-|---|---|
-| Notation and conventions | Conventions; 1.1–1.3 |
-| §1(a)–(c) restriction, moving legs, ordinary sums | 1.4 |
-| §1(d) multiplexing | 1.5 |
-| §2(a) spectral points | AsymptoticSpectra 1.2, 1.3, 3.1, 3.2 (cited); elementary bounds in 2.2 |
-| §2(b) strict comparison | 2.2 |
-| §3(a) fixed format | 3.2 |
-| §3(b) border restriction | 3.3, with the consequences in 3.4 |
-| §4 prices, normalisation lemma, laws, subsets, sums | 4.1–4.4 |
-| §5 price systems | 5.1–5.3 |
-| §6 slice inequality | 1.6 (restriction) and 4.5 (prices) |
-| §7 wire systems, upper price, (R1)–(R10) | 6.1–6.4 |
-| §8 symmetric tensors | 3.1 |
-| §9 half-perimeter width | 6.5 |
-| §10(a)–(b) monotonicity, copying inequality | 7.2 |
-| §10(c) intersecting submodularity | 7.3 |
-| §10(d) triangle bound | 7.4 |
-| §11 five laws | 8.3 |
-| §12(a) exact resolution | 9.1 |
-| §12(b) four-point criterion | 9.2 |
-| §13(a)–(b) three sites | 9.3 |
-| §13(c) three-site price systems over ℂ | not here (Scope and ownership) |
-| (U1) maps of party sets, labels, wires | 1.1, 1.2 |
-| (U2) strict comparison for Strassen preorders | 2.1 |
-| (U3) triangle restriction | 3.5 (degeneration form) |
-| (U4) support and quantum functionals | not here |
-| (U5) degeneration of arbitrary tensors | 3.4 |
-| (U6) intersecting submodular set functions | 7.1 |
-| (U7) first intrinsic volume of finite point sets | 8.1 |
-| (U8) triangle support functions | 8.2 |
+ArithmeticTensorPrices and ArithmeticTensorPricesPartII, on prices over valued and number fields, build on this roadmap. ArithmeticTensorPrices uses placed tensors (1.3), prices (4.1–4.4), price systems (5.1–5.3), the upper price (6.1–6.4), the crossing tensor and its square terms (9.1) and W (8.1). ArithmeticTensorPricesPartII uses every layer.
 
 Existing roadmaps could cite results here: AsymptoticSpectra 2.1 as the strict form of its duality and 3.5 next to its matrix multiplication tensor; BilinearComplexityAndBorderRank 3.4 for the bound of every spectral point by border rank; IntegralGeometryOfConvexBodies 8.3, a characterisation of V₁ of a kind other than Hadwiger's; MatroidOptimization 7.1 and 7.3, natural intersecting submodular functions that are not submodular. None of them supplies anything beyond the sections listed under Exact supplier contracts.
 
@@ -865,9 +826,9 @@ This roadmap owns:
 - W of finite point sets in real inner product spaces, the density of triangle support functions and the five-law characterisation;
 - the crossing tensor, square terms, the exact resolution, the four-point criterion, and the three-site statements 9.3.
 
-Not in this roadmap. A second roadmap on spectral points of placed tensors, not yet filed, holds: limits of price systems and invariance under field extension (Str88 Theorem 3.10, p. 126; OAI26 Lemma 2.3 is the price form); insertion of a party on a segment, convexity of prices along segments and the shifted crossing decomposition; geodesic and CAT(0) extensions, the curvature of price spaces and the tensor-free metric theorem; duality between prices and the upper price, and closedness of upper-price sublevels; three-site prices over fields other than ℂ; price systems on the line; and the equivalences relating four-point defects and crossings to price systems on Euclidean spaces. The three-site price systems over ℂ built from quantum functionals (filed §13(c)) join that list until some roadmap owns quantum functionals; CVZ23 Corollary 3.31 proves that they are spectral points, through moment polytopes far above the present libraries. Also not treated: Strassen's support functionals, quantum functionals, moment polytopes, the laser method, the asymptotic subrank of tensors beyond the triangle bound, and the existence theorems of OAI26 (its Theorems 1.1 and 1.2 and its Parts II–III), on which nothing here depends. Prices over valued and number fields belong to the two consumers above.
+Not in this roadmap, and owned by no roadmap: limits of price systems and invariance under field extension (Str88 Theorem 3.10, p. 126; OAI26 Lemma 2.3 is the price form); insertion of a party on a segment, convexity of prices along segments and the shifted crossing decomposition; geodesic and CAT(0) extensions, the curvature of price spaces and the tensor-free metric theorem; duality between prices and the upper price, and closedness of upper-price sublevels; three-site prices over fields other than ℂ; price systems on the line; and the equivalences relating four-point defects and crossings to price systems on Euclidean spaces. A continuation of this roadmap would state them. The three-site price systems over ℂ built from quantum functionals would need, in addition, quantum functionals, which no roadmap owns: CVZ23 Corollary 3.31 proves that they are spectral points, through moment polytopes far above the present libraries. Also not treated: Strassen's support functionals, quantum functionals, moment polytopes, the laser method, the asymptotic subrank of tensors beyond the triangle bound, and the existence theorems of OAI26 (its Theorems 1.1 and 1.2 and its Parts II–III), on which nothing here depends. Prices over valued and number fields belong to the two consumers above.
 
-Two filed items are not planned because nothing uses them: the span of Sym^n by powers over an infinite field (filed §8(b)), and the restriction of ⟨n, n, n⟩ to a unit tensor through sets without three-term progressions (filed (U3), Behrend's route), which 3.5 replaces by Strassen's degeneration. The filed Check that the least number of square terms resolving X₂ over ℚ is 3 or 4 is dropped: it is not a determined value.
+Two classical statements are not treated because nothing here uses them: that Sym^n is spanned by the powers v^⊗n over an infinite field, and the restriction of ⟨n, n, n⟩ to a unit tensor through sets without three-term progressions (Behrend's route), for which 3.5 uses Strassen's degeneration instead.
 
 Roadmaps that use nearby words do not own these objects. ContinuumRandomTrees 1.3 defines the four-point condition for metric spaces and proves that geodesic spaces satisfying it are real trees; CATZeroSpaces remarks on it, and InjectiveMetricSpacesAndTightSpans and L1MetricsAndTheCutCone use variants of it. 9.2 needs only its instance at the four parties, stated in the Conventions as an inequality between three numbers, so none of them is a supplier, and this roadmap defines no four-point predicate of its own. MatroidOptimization owns submodular set functions through the Tau Ceti `TauCeti.IsSubmodular`; 7.1 adds the intersecting variant on arbitrary types and compares the two.
 
@@ -905,8 +866,8 @@ Stated elsewhere and used here, not restated:
 - 1.1: `IsStrassenPreorder` and `asympLE` (Tau Ceti carriers), used in 2.1.
 - 1.2: `asymptoticSpectrum`, `asympLE_iff_forall_mem_asymptoticSpectrum`, used in 2.1.
 - 1.3: `isCompact_asymptoticSpectrum`, `abstractRank`, used in 2.1.
-- 3.1: `CoordTensor`, `restrictLE`, `tensorRank`, `isStrassenPreorder_restrictLE`, `abstractRank_restrictLE`, and flattening ranks `flatRank` with their monotonicity, used in Layers 1, 2, 4 and 6.
-- 3.2: `flatRank_mem_asymptoticSpectrum`, `asymptoticSpectrum_restrictLE_fin_two`, used in 4.1, 5.1, 6.4 and the Checks.
+- 3.1: `CoordTensor`, `restrictLE`, `tensorRank`, `isStrassenPreorder_restrictLE`, `abstractRank_restrictLE`, and the monotonicity of flattening ranks under restriction (proved in its route), used in Layers 1, 2, 4 and 6.
+- 3.2: flattening ranks `flatRank`, `flatRank_mem_asymptoticSpectrum`, `asymptoticSpectrum_restrictLE_fin_two`, used in 1.1, 4.1, 5.1, 6.4 and the Checks.
 - 3.3: `mmTensor`, used in 1.2 and 3.5.
 
 ### From TauCetiRoadmap.BilinearComplexityAndBorderRank

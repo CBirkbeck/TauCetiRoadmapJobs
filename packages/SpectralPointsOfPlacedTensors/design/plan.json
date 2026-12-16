@@ -29,6 +29,7 @@
           },
           "prerequisites": [
             "roadmap:AsymptoticSpectra §3.1",
+            "roadmap:AsymptoticSpectra §3.2",
             "tauceti:TauCeti.CoordTensor",
             "tauceti:TauCeti.CoordTensor.restrictLE",
             "tauceti:TauCeti.CoordTensor.antisymmRel_restrictLE_of_coeff_eq",
@@ -44,7 +45,7 @@
             {
               "name": "CoordTensor.group_mul",
               "role": "compatibility",
-              "statement": "σ_*(T ⊗ U) ≈ σ_*T ⊗ σ_*U; σ_*(T ⊕ U) ≈ σ_*T ⊕ σ_*U; σ_*(T + U) = σ_*T + σ_*U for T, U of one format."
+              "statement": "σ_*(T ⊗ U) ≈ σ_*T ⊗ σ_*U; σ_*(T + U) = σ_*T + σ_*U for T, U of one format; σ_*(T ⊕ U) ≈ σ_*T ⊕ σ_*U for surjective σ, and σ_*(T ⊕ U) ≤ σ_*T ⊕ σ_*U for every σ (all-ones covector at empty fibres)."
             },
             {
               "name": "CoordTensor.group_comp",
@@ -67,6 +68,11 @@
               "name": "group_not_reflect",
               "kind": "non-example",
               "statement": "With 2 and 3 grouped, E_13(2) and E_12(2) both group to ⟨2⟩, but E_13(2) is not a restriction of E_12(2) (across {3} their flattening ranks are 2 and 1, and restriction does not raise flattening ranks)."
+            },
+            {
+              "name": "pad_not_directSum",
+              "kind": "non-example",
+              "statement": "For the inclusion of {1, 2} into {1, 2, 3} and T = U = ⟨1⟩, σ_*(T ⊕ U) = E_12(2) and σ_*T ⊕ σ_*U = ⟨2⟩; across {3} their flattening ranks are 1 and 2, so ⟨2⟩ is not a restriction of E_12(2)."
             }
           ]
         },
@@ -248,8 +254,8 @@
             "S.Nonempty"
           ],
           "locator": {
-            "source": "OAI26lib",
-            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor, multiplexing lemma (context only)"
+            "source": "OAI26",
+            "where": "proof of Proposition 5.2 (p. 24): a shared label chooses one of several restrictions at all sites, used without a number"
           },
           "prerequisites": [
             "target:1.2",
@@ -275,6 +281,7 @@
           "name": "CoordTensor.restrictLE_slice",
           "statement": "For u ∈ J and J ∖ {u} = B ⊔ C, T ≤ T^(C→u) ⊗ T^(B→u) by one linear map at u and identities elsewhere, where T^(C→u) groups the legs at C into u.",
           "hypotheses": [
+            "Field K",
             "Fintype J",
             "u ∈ J",
             "Disjoint B C",
@@ -282,7 +289,7 @@
           ],
           "locator": {
             "source": "OAI26lib",
-            "where": "file SliceRestriction.lean (context only)"
+            "where": "file SliceRestriction.lean, theorem restrict_private_slice_product, over a field (context only)"
           },
           "prerequisites": [
             "target:1.1",
@@ -299,6 +306,11 @@
               "name": "slice_empty",
               "kind": "degenerate",
               "statement": "With C = ∅, T^(C→u) = T and T^(B→u) is a nonzero vector at u."
+            },
+            {
+              "name": "slice_over_Z",
+              "kind": "non-example",
+              "statement": "Over ℤ with u, b, c of dimension 1, B = {b}, C = {c}, the scalar 2 has both regroupings 2, and 2 is not a restriction of 4 since 2 ∉ 4ℤ: a field is needed."
             }
           ]
         }
@@ -312,15 +324,14 @@
           "id": "2.1",
           "kind": "theorem",
           "name": "IsStrassenPreorder.exists_pow_le_unaryCast_mul_pow",
-          "statement": "If ≤ is a Strassen preorder, b is not below 0 and φ(a) < φ(b) for every φ in the asymptotic spectrum, then there is k ≥ 1 with aⁿ ≤ ⟨k⟩·bⁿ for every n.",
+          "statement": "If ≤ is a Strassen preorder and φ(a) < φ(b) for every φ in the asymptotic spectrum, then there is k ≥ 1 with aⁿ ≤ ⟨k⟩·bⁿ for every n; b is then not below 0, spectral points being nonnegative and the spectrum nonempty.",
           "hypotheses": [
             "TauCeti.IsStrassenPreorder le",
-            "¬ le b 0",
             "∀ φ ∈ TauCeti.asymptoticSpectrum le, φ a < φ b"
           ],
           "locator": {
             "source": "Fri21",
-            "where": "Corollary 2.18, final assertion, with Definition 2.4; Str88 Corollary 2.6 and Theorem 2.4; OAI26 Lemma 2.2 (pp. 9-10)"
+            "where": "Corollary 2.18, final assertion (p. 9; catalytic form za + w ≤ zb + w), with Definition 2.4; Str88 Corollary 2.6 and Theorem 2.4; OAI26 Lemma 2.2 (pp. 9-10; power form for tensors)"
           },
           "prerequisites": [
             "roadmap:AsymptoticSpectra §1.2",
@@ -365,15 +376,14 @@
           "id": "2.2",
           "kind": "theorem",
           "name": "CoordTensor.exists_pow_restrictLE_of_lt",
-          "statement": "For J with at least two parties and Y nonzero, if F(X) < F(Y) at every spectral point on J, then X^⊗m ≤ k·Y^⊗m for some k ≥ 1 and all m ≥ 1; every spectral point has 1 ≤ F(T) ≤ R(T) for nonzero T, F(0) = 0, and is constant on ≈-classes.",
+          "statement": "For J with at least two parties, if F(X) < F(Y) at every spectral point on J, then X^⊗m ≤ k·Y^⊗m for some k ≥ 1 and all m ≥ 1 (and Y is nonzero); every spectral point has 1 ≤ F(T) ≤ R(T) for nonzero T, F(0) = 0, and is constant on ≈-classes.",
           "hypotheses": [
             "2 ≤ Fintype.card J",
-            "Y ≠ 0",
             "∀ F ∈ TauCeti.asymptoticSpectrum restrictLE, F X < F Y"
           ],
           "locator": {
             "source": "OAI26",
-            "where": "Lemma 2.2 (pp. 9-10); Fri21 Corollary 2.18 (published form)"
+            "where": "Lemma 2.2 (pp. 9-10); Fri21 Corollary 2.18 (arXiv numbering, catalytic form)"
           },
           "prerequisites": [
             "target:2.1",
@@ -425,7 +435,7 @@
           ],
           "locator": {
             "source": "CHNVZ25",
-            "where": "Lemma 2.3 and the proof of Theorem 2.2 (Section 2, over an arbitrary field); filed §8 and the span lemma of filed §3"
+            "where": "Lemma 2.3 and the proof of Theorem 2.2 (Section 2, over an arbitrary field)"
           },
           "prerequisites": [
             "mathlib:MvPolynomial.zeroLocus",
@@ -505,7 +515,7 @@
           "id": "3.3",
           "kind": "theorem",
           "name": "spectralPoint_le_of_mem_zariskiClosure_restrictions",
-          "statement": "Let S, T be tensors on J over K and E ⊇ K a field. If T lies in the Zariski closure over E of the restrictions of S by matrices over E, then F(T) ≤ F(S) for every spectral point F on J over K.",
+          "statement": "Let S, T be tensors on J over K and E ⊇ K a field. If T lies in the Zariski closure over E of the restrictions of S by matrices over E, then F(T) ≤ F(S) for every spectral point F on J over K; moreover, for every n ≥ 1, T^⊗n is a K-linear combination of at most Π_p C(n + d_p e_p − 1, n) restrictions over K of S^⊗n, d_p and e_p being the dimensions of T and S at p.",
           "hypotheses": [
             "2 ≤ Fintype.card J",
             "Algebra K E",
@@ -719,7 +729,7 @@
           ],
           "locator": {
             "source": "OAI26",
-            "where": "Section 2.2, normalisation on subsets (p. 8); OAI26lib (sum-constant form, context only)"
+            "where": "Section 2.2, normalisation on subsets (p. 8)"
           },
           "prerequisites": [
             "target:1.2",
@@ -858,7 +868,7 @@
           ],
           "locator": {
             "source": "OAI26",
-            "where": "Lemma 2.1 (p. 9), price form; OAI26lib file SliceRestriction.lean (context only)"
+            "where": "Lemma 2.1 (p. 9), price form"
           },
           "prerequisites": [
             "target:1.1",
@@ -986,7 +996,7 @@
           ],
           "locator": {
             "source": "OAI26",
-            "where": "Section 2.2 (rescaling and metric quotient, p. 8)"
+            "where": "Section 2.2 (rescaling, p. 8; metric quotient, pp. 8-9)"
           },
           "prerequisites": [
             "target:1.1",
@@ -1038,17 +1048,18 @@
           "id": "6.1",
           "kind": "definition",
           "name": "upperPrice",
-          "statement": "Wire systems (finite families of wires with endpoints in X and alphabets, cost Σ d(a_w, b_w)·log₂ q_w), exact supplies (restrictions of a grouped wire tensor on a finite site set), short supplies with r bits (sums of at most 2^r exactly supplied placed tensors of the format), the upper price UP(T, x) = inf of p ≥ 0 with short supplies of cost (p + ε)n and εn bits for all large n, and widths of subsets.",
+          "statement": "Wire systems (finite families of wires with endpoints in X and alphabets, cost Σ d(a_w, b_w)·log₂ q_w), exact supplies (restrictions of a grouped wire tensor on a finite site set), short supplies with r bits (sums of at most 2^r exactly supplied placed tensors of the format), the upper price UP(T, x) = inf of p ≥ 0 with short supplies of cost (p + ε)n and εn bits for all large n, and widths of subsets. Format bound: every nonzero placed tensor has, for every s, an exact supply of cost Σ_i d(x_i, s)·log₂ q_i, so the infimum is over a nonempty set.",
           "hypotheses": [
             "PseudoMetricSpace X"
           ],
           "locator": {
             "source": "OAI26lib",
-            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (definitions, context only)"
+            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (context only); format bound proved here from 1.4(b)"
           },
           "prerequisites": [
             "target:1.2",
-            "target:1.3"
+            "target:1.3",
+            "target:1.4"
           ],
           "api": [
             {
@@ -1060,6 +1071,11 @@
               "name": "IsWidth",
               "role": "definition",
               "statement": "w is a width of A if UP(Δ_S(q)) ≤ w·log₂ q for nonempty finite S ⊆ A."
+            },
+            {
+              "name": "exactSupply_format",
+              "role": "bound",
+              "statement": "Every nonzero placed tensor has an exact supply of cost Σ_i d(x_i, s)·log₂ q_i for every s: move each leg from s to x_i by 1.4(b)."
             }
           ],
           "tests": [
@@ -1086,7 +1102,7 @@
           ],
           "locator": {
             "source": "OAI26lib",
-            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (R1)-(R5) over ℂ (context only)"
+            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (context only)"
           },
           "prerequisites": [
             "target:1.1",
@@ -1131,7 +1147,7 @@
           ],
           "locator": {
             "source": "OAI26lib",
-            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (R6)-(R8) over ℂ (context only)"
+            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (context only)"
           },
           "prerequisites": [
             "target:1.5",
@@ -1176,11 +1192,12 @@
           ],
           "locator": {
             "source": "OAI26lib",
-            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (R9), context only; (R10) elementary"
+            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (context only); (R9) from the format bound of 6.1, (R10) elementary"
           },
           "prerequisites": [
             "target:1.2",
             "target:1.4",
+            "target:6.1",
             "target:6.2",
             "target:6.3",
             "roadmap:AsymptoticSpectra §3.1",
@@ -1220,21 +1237,22 @@
           "id": "6.5",
           "kind": "theorem",
           "name": "isWidth_half_perimeter",
-          "statement": "For K infinite and points f₀, …, f_n (n ≥ 1) with closed-path length L, L/2 is a width of {f₀, …, f_n}; a pair has width d(a, b) and three points half their perimeter.",
+          "statement": "Over every field K, for points f₀, …, f_n (n ≥ 1) with closed-path length L, L/2 is a width of {f₀, …, f_n}; a pair has width d(a, b) and three points half their perimeter.",
           "hypotheses": [
-            "Infinite K",
             "1 ≤ n"
           ],
           "locator": {
             "source": "OAI26lib",
-            "where": "file TriangleWidth.lean (context only)"
+            "where": "file TriangleWidth.lean (context only); the passage through RatFunc K and 3.3 is written here"
           },
           "prerequisites": [
             "target:1.2",
             "target:3.1",
+            "target:3.3",
             "target:6.2",
             "target:6.3",
-            "target:6.4"
+            "target:6.4",
+            "mathlib:RatFunc"
           ],
           "api": [
             {
@@ -1262,7 +1280,7 @@
             {
               "name": "finite_field",
               "kind": "non-example",
-              "statement": "Over a finite field the specialisation step fails; no statement is made there."
+              "statement": "n = 2, q = 3: α = (1, 0, 2), β = (0, 1, 0) is accepted with E = 1, so c(1) = A ≠ c(0); over 𝔽₂ the set {A} is Zariski closed, so the curve lemma must be applied over RatFunc K, not over K."
             }
           ]
         }
@@ -1324,7 +1342,7 @@
           ],
           "locator": {
             "source": "OAI26",
-            "where": "Proposition 5.2 (pp. 23-24); OAI26lib files CopyLabel*.lean (context only)"
+            "where": "Proposition 5.2 (pp. 23-24)"
           },
           "prerequisites": [
             "target:1.2",
@@ -1355,9 +1373,9 @@
               "statement": "The exponents are nonnegative with total degree at most 2r(q − 1)."
             },
             {
-              "name": "cut_equality",
+              "name": "cut_wire_label",
               "kind": "computation",
-              "statement": "For the finite model of a cut, (b) holds with equality for T = Δ_I(q)."
+              "statement": "Finite model of the cut across A, I ⊆ A, z, z′ ∉ A, T = E_iz′(q) ⊗ Δ_I(q): H(T) = log₂ q, H(T′) = 2·log₂ q, increment 1, equality; with z ∈ A, H(T′) = H(T) and increment 0."
             },
             {
               "name": "q_one",
@@ -1567,7 +1585,7 @@
           ],
           "locator": {
             "source": "OAI26",
-            "where": "Theorem 5.3 (pp. 25-26); OAI26lib file EuclideanPrice.lean (convex form, context only)"
+            "where": "Theorem 5.3 (pp. 25-26); OAI26lib file EuclideanPrice.lean (the five laws on a subset as a structure, context only)"
           },
           "prerequisites": [
             "target:7.1",
@@ -1629,7 +1647,7 @@
           ],
           "locator": {
             "source": "OAI26lib",
-            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/WireGeometry (crossing and square terms, context only); binor identity proved here"
+            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/WireGeometry (context only); binor identity proved here"
           },
           "prerequisites": [
             "target:1.2",
@@ -1664,7 +1682,7 @@
           "id": "9.2",
           "kind": "theorem",
           "name": "cheapResolutions_iff_fourPoint",
-          "statement": "X_w is, for every D ≥ 1 and all large w, a sum of at most 2^(w/D) square terms of load at most w if and only if every spectral point on four parties satisfies d_F(1, 3) + d_F(2, 4) ≤ max(d_F(1, 2) + d_F(3, 4), d_F(2, 3) + d_F(1, 4)), equivalently the four-point condition.",
+          "statement": "X_w is, for every natural number D ≥ 1 and all large w, a sum of at most 2^(w/D) square terms of load at most w if and only if every spectral point on four parties satisfies d_F(1, 3) + d_F(2, 4) ≤ max(d_F(1, 2) + d_F(3, 4), d_F(2, 3) + d_F(1, 4)), equivalently the four-point condition.",
           "hypotheses": [
             "Field K"
           ],
@@ -1715,7 +1733,7 @@
           ],
           "locator": {
             "source": "Str91",
-            "where": "Sections 2-4 (support functionals take these values on wires; background only)"
+            "where": "Sections 2-4 (support functionals) and Section 6 (pp. 161-162: their values on ⟨2, 1, 1⟩, ⟨1, 2, 1⟩, ⟨1, 1, 2⟩); background only"
           },
           "prerequisites": [
             "target:4.2",
@@ -1799,15 +1817,11 @@
   "consumers": [
     {
       "roadmap": "ArithmeticTensorPrices",
-      "what": "Filed target on prices over valued and number fields; takes placed tensors (1.3), prices (4.1-4.4), price systems (5.1-5.3), the upper price (6.1-6.4), the crossing tensor and square terms (9.1-9.2) and W (8.1), cited by filed numbers through the correspondence table."
+      "what": "Prices over valued and number fields; uses placed tensors (1.3), prices (4.1-4.4), price systems (5.1-5.3), the upper price (6.1-6.4), the crossing tensor and square terms (9.1) and W (8.1). Its filed text cites this roadmap by the target numbering: Notation -> Conventions and 1.1-1.3; §1(a)-(c) -> 1.4; §1(d) -> 1.5; §2(a) -> AsymptoticSpectra 1.2, 1.3, 3.1, 3.2 and 2.2; §2(b) -> 2.2; §3(a) -> 3.2; §3(b) -> 3.3-3.4; §4 -> 4.1-4.4; §5 -> 5.1-5.3; §6 -> 1.6 and 4.5; §7 -> 6.1-6.4; §8 -> 3.1; §9 -> 6.5; §10(a)-(b) -> 7.2; §10(c) -> 7.3; §10(d) -> 7.4; §11 -> 8.3; §12(a) -> 9.1; §12(b) -> 9.2; §13(a)-(b) -> 9.3; (U1) -> 1.1-1.2; (U2) -> 2.1; (U3) -> 3.5; (U5) -> 3.4; (U6) -> 7.1; (U7) -> 8.1; (U8) -> 8.2."
     },
     {
       "roadmap": "ArithmeticTensorPricesPartII",
-      "what": "Filed target continuing ArithmeticTensorPrices; cites every definition and result of this roadmap by filed number and title."
-    },
-    {
-      "roadmap": "SpectralPointsOfPlacedTensorsPartII",
-      "what": "A second roadmap on spectral points of placed tensors, not yet filed: limits and field transfer, insertion and convexity on segments, CAT(0) extensions and curvature, price-upper price duality, price systems on the line, three-site price systems over ℂ from quantum functionals."
+      "what": "Continues ArithmeticTensorPrices; uses every layer of this roadmap, with the same correspondence of the filed numbering."
     }
   ],
   "gaps": []
