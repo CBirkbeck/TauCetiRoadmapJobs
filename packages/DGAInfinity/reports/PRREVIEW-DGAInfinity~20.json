@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGAInfinity~20",
+  "head": "311e255aa6792c09e608b542ba0aa67bbb0460a9",
+  "pr": 6567,
+  "folder": "DGAInfinity",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 3 changed lines since 19fc396. Checked: the added From Mathlib bullet against the pinned Mathlib (HasCoproducts, preadditiveCoyoneda and its gloss, ObjectProperty.IsStableUnderRetracts and the direction of its field) and against the Needs line of section 5.6; the previous report's corrections (C02 repaired, C01 repaired then overtaken, C03 settled by main, N01 carried); the pull request's title and description against the head (one sentence out of date: #5319 has merged, and a trial merge with main gives one conflict in Downstream consumers); trial merges with the other open pull requests (clean). The seeded sample lies in untouched sections. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning.",
+  "text": "836fbada568d1190",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "311e255aa6792c09e608b542ba0aa67bbb0460a9",
+   "head": "311e255aa6792c09e608b542ba0aa67bbb0460a9",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "904d1b19b07f9aae",
+   "to": "836fbada568d1190"
+  }
+ }
+}
