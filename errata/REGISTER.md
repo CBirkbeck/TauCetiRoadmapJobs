@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15584 mistakes recorded on the board: 8764 misprints, 4100 errors, 2199 gaps, 521 unparsed bullets.
+15585 mistakes recorded on the board: 8765 misprints, 4100 errors, 2199 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1659,6 +1659,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## ARO20
 
 - **Misprint** at Remark 2.2, p. 4: the source says the very effective cover with index q of E is the effective cover f₀ of the connective cover; it should be the cover with index 0, as Definition 2.1 uses; affects nothing. Found by MotivicHomotopyAndCobordismDictionary (#35446 at 5ad79ba, 2026-12-15, claude fable).
+- **Misprint** at Remark 2.2, printed page 4: the source says the very effective cover of index q is the effective cover f₀ of the connective cover; it should be the very effective cover of index 0; affects nothing. Found by MotivicHomotopyAndCobordismDictionary (#35654 at ade4339, 2026-12-16, claude fable).
 
 ## Arthur (Art80, 1980)
 
