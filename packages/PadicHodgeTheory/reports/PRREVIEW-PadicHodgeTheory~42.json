@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~42",
+  "head": "8118a5d3f73f57763541d9b23cebd5ff64558c21",
+  "pr": 6704,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 2eed295. Checked the three changed sentences (§4.4, the Layer 4 Dependencies and the PhiGammaModulesAndIwasawaCohomology contract) and the affected §4.4 sentence citing the supplier's §§6.0–6.1, against that supplier at this head: §6.4a states the filtered reduction used, and §§6.0–6.1 keep the Wach modules, reconstruction and base changes. Read Berger 2004 Thm. III.4.4 and Cor. III.4.5 (p. 22) and the errata entry (BE §2, p. 3). Of the seeded sample, only §4.4 lies in changed text. Adversarial table computed on Q_p(-h), the trivial and zero representations and the q^i phi*N variant. Dependency check: 0 problems. Automatic checks passed. Suggested.lean unchanged; it elaborates with one sorry warning. One small correction: a bare §6.1 in §4.4 that should name the supplier.",
+  "text": "d9f7832e64691039",
+  "supplier_gaps": "add"
+ }
+}
