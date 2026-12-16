@@ -251419,10 +251419,26 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35638#issuecomment-7755850704"
+  },
+  {
+   "kind": "misprint",
+   "source": "PPR09K",
+   "locator": "the paragraph before Corollary 3.8, printed page 18",
+   "says": "the spectrum satisfies the conditions of a definition whose cross-reference was left unresolved",
+   "should": "Definition 2.1",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "MotivicHomotopyAndCobordismDictionary",
+   "job": "REV-PKG-MotivicHomotopyAndCobordismDictionary",
+   "board_pr": 35654,
+   "head": "7f76675",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35654#issuecomment-7756523785"
   }
  ],
- "scanned_to": "2026-12-16T01:30:19Z",
- "updated": "2026-12-16T01:38:09Z",
+ "scanned_to": "2026-12-16T02:04:46Z",
+ "updated": "2026-12-16T02:22:00Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
