@@ -175,3 +175,21 @@ status = "certified"
 accessed = "2026-11-10"
 version_note = "lecture notes, Hebrew University, fall 2012; line numbers refer to the cached text of the author-page PDF"
 cited_for = ["12.1", "12.2", "12.3", "12.4", "12.4.1", "12.5"]
+
+[[source]]
+id = "ChaikaSmillieWeiss2020"
+authors = "Jon Chaika, John Smillie, Barak Weiss"
+title = "Tremors and horocycle dynamics on the moduli space of translation surfaces"
+year = 2020
+arxiv = "2004.04027v2"
+locator_scheme = "section"
+locator = "Sections 2.1–2.2"
+url = "https://arxiv.org/abs/2004.04027v2"
+fetched_from = "https://arxiv.org/pdf/2004.04027v2"
+fetched_at = "2026-12-16T12:03:13Z"
+sha256 = "8ea764a8b5338e2bcb39b3cd5e985fcb124a1fd773fd7b64f089030a9dde450e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2"
+cited_for = ["10.11"]
