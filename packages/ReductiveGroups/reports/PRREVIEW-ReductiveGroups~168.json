@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~168",
+  "head": "e8f9cfb18663b2c5d563196610cb1c9468b7f916",
+  "pr": 6303,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 82 changed lines since 6be1d50: the four small corrections of the previous review are repaired; 15 Tau Ceti and 2 Mathlib declarations named by the changed lines opened at the pin and compared with their parentheticals; the biset convention of Layer 7d recomputed (action law, identification, piece map, GL2 count for q = 2, 3); Milne §19.b p. 400 read (sampled section 6.1); dependency check 0 problems; Suggested.lean elaborates with 13 sorry warnings only; automatic checks all passed; title and description agree with the head. Three small corrections: biset definition stated in both Layer 7d and ArithmeticDynamics §§5.36a–5.36b; two on untouched text (Weil restriction record in 9D.9, 'reductive' missing in 6.1).",
+  "text": "01cf0ffedfd45574",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e8f9cfb18663b2c5d563196610cb1c9468b7f916",
+   "head": "e4761859651036569fffcb71e442d5a9dbf67584",
+   "findings": 3,
+   "lines": 25,
+   "folders": [
+    "ReductiveGroups"
+   ],
+   "corrections": true,
+   "onto": "f47a8c82a068a2df5086f0dbefd0a843ec60ead9"
+  }
+ }
+}
