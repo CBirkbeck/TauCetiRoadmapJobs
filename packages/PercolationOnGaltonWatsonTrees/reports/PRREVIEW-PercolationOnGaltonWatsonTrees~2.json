@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PercolationOnGaltonWatsonTrees~2",
+  "head": "d1b12ca9f2b89949267ea3ab4e2e45dbc9e2a49d",
+  "pr": 6615,
+  "folder": "PercolationOnGaltonWatsonTrees",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 95 changed lines since bf6ef7d. Checked: the previous C01, N01, N02 (all repaired); the changed passages recomputed (5.2 bullet at q<1, q=1, m=infinity; 3.5 route at m=infinity; the conditioning convention against the copied IsBGW; the bgwLaw_isFinite contract against the Needs lines; the BGW notation); the reworded formal-papers-2021 credit opened at its commit; supplier citations of the changed sections resolved on main; title and description against the head. Automatic checks all passed, depcheck 0 problems, no change outside the folder, Suggested.lean elaborates with 13 sorry warnings only.",
+  "text": "8746c47b34af8c47",
+  "supplier_gaps": "add"
+ }
+}
