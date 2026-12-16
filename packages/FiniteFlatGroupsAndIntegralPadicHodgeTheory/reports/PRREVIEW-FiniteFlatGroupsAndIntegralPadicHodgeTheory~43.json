@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheory~43",
+  "head": "6f70bdc4e9052ba2f44e2aedf4cafc10235628a8",
+  "pr": 6636,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 7 changed lines since 36dba3e. Checked the two rewritten Needs lines (R07.1.26, R07.4.3) and the changed API bullet against the four Tau Ceti declarations at the pin and the cited supplier sections; R01 (P2): the declarations named for R07.4.3 require a nonarchimedean local field and a Galois extension, the section has arbitrary perfect residue field and non-Galois layers. No seeded sample target falls in the changed sections. Dependency check 0 problems; Suggested.lean elaborates with 7 sorry warnings; the outside-folder hits under goals/ set aside as generated lists.",
+  "text": "2b83a890a6c2e1d4",
+  "supplier_gaps": "add"
+ }
+}
