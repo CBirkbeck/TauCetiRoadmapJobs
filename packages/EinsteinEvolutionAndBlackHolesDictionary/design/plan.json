@@ -1,0 +1,1393 @@
+{
+ "roadmap": "EinsteinEvolutionAndBlackHolesDictionary",
+ "title": "Einstein evolution and black holes, a dictionary",
+ "parent": null,
+ "summary": "A dictionary of the objects research on the Einstein evolution problem and on black holes states its theorems with: the Einstein–scalar and Einstein–Maxwell–scalar systems with explicit coupling, cosmological constant and potential; spherically symmetric spacetimes with area radius, Hawking mass and the reduced double-null equations; the Kerr–Newman–(anti-)de Sitter family (charge as Gauss charge, Ξ²e² in Δ_r), Kerr-star charts across every horizon, the Kerr–Schild, boosted and rotated Kerr families, tortoise coordinates and the Reissner–Nordström–(anti-)de Sitter family; Einstein–matter systems with initial and asymptotically flat data, globally hyperbolic, future and maximal developments with their rigidity, characteristic data and developments and the reduced domain Q_max; conformal completions, null infinity, affine completeness of null infinity, escape regions, black-hole regions, event horizons and radiation fields; naked and weak null singularities. Built on Tau Ceti Lorentzian metrics, LorentzianGeometry, SemiRiemannianFoundations, EinsteinConstraintEquations, PositiveMass and WaveEquationsOnLorentzianManifolds, with one supplier addition: Maxwell's equations without global hyperbolicity, WaveEquationsOnLorentzianManifolds §10.4.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Einstein–matter systems",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.IsEinsteinScalarSolution",
+     "statement": "On a spacetime (M, g) of dimension n + 1 ≥ 3, with coupling κ > 0 and smooth potential V, (g, φ) solves the Einstein–scalar field system if G = κ(dφ ⊗ dφ − (½g⁻¹(dφ, dφ) + V(φ))g) and ∇^μ∇_μφ = V′(φ) (□_gφ + V′(φ) = 0 in the sign of WaveEquationsOnLorentzianManifolds). V = 0 is the massless system; a constant V ≡ c is the cosmological constant Λ = κc.",
+     "hypotheses": [
+      "(M, g) a spacetime (TauCeti.Manifold.LorentzianMetric, time-oriented, connected), dim M = n + 1 ≥ 3",
+      "κ > 0",
+      "V : ℝ → ℝ smooth",
+      "φ ∈ C^∞(M)"
+     ],
+     "locator": {
+      "source": "An25",
+      "where": "(1.1) and §2.2; sources as in EinsteinConstraintEquations §11.1"
+     },
+     "prerequisites": [
+      "roadmap:SemiRiemannianFoundations §2.5",
+      "roadmap:LorentzianGeometry §2.1",
+      "roadmap:LorentzianGeometry §3.1",
+      "roadmap:LorentzianGeometry §4.1",
+      "roadmap:WaveEquationsOnLorentzianManifolds §1.3",
+      "roadmap:EinsteinConstraintEquations §1.1",
+      "roadmap:EinsteinConstraintEquations §11.1",
+      "tauceti:TauCeti.Manifold.LorentzianMetric"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.isEinsteinScalarSolution_iff_ricci",
+       "role": "equivalent form",
+       "statement": "The metric equation holds iff Ric = κ(dφ ⊗ dφ + (2V(φ)/(n − 1))g); then R = κ(g⁻¹(dφ, dφ) + 2(n + 1)V(φ)/(n − 1))."
+      },
+      {
+       "name": "TauCeti.div_scalarStress",
+       "role": "equation",
+       "statement": "∇^μT^SF_V(φ)_μν = (∇^μ∇_μφ − V′(φ))∂_νφ, so the metric equation gives the wave equation on the closure of {dφ ≠ 0}."
+      }
+     ],
+     "tests": [
+      {
+       "name": "massless_trace",
+       "kind": "computation",
+       "statement": "V = 0: R = κ g⁻¹(dφ, dφ) and Ric = κ dφ ⊗ dφ."
+      },
+      {
+       "name": "scaling",
+       "kind": "convention",
+       "statement": "(g, cφ) solves with (κ/c², c²V(·/c)) iff (g, φ) solves with (κ, V), c ≠ 0; T^SF_(V_c)(cφ) = c²T^SF_V(φ)."
+      },
+      {
+       "name": "constant_field",
+       "kind": "negative",
+       "statement": "φ ≡ φ₀ needs V′(φ₀) = 0 and is then Λ-vacuum with Λ = κV(φ₀); V(s) = s², φ₀ = 1 solves nothing (V′(1) = 2)."
+      },
+      {
+       "name": "induced_sources",
+       "kind": "compatibility",
+       "statement": "κ = 1, n ≥ 3: T(ν, ν) = ½(π² + |dΨ|²) + V(Ψ), T(ν, ·)|Σ = π dΨ, the sources of EinsteinConstraintEquations §11.1."
+      },
+      {
+       "name": "spherical_vv",
+       "kind": "compatibility",
+       "statement": "In spherical double-null gauge the vv-component is ∂_v(Ω⁻²∂_v r) = −(κ/2)rΩ⁻²(∂_vφ)², (R2) of 2.2."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "TauCeti.IsEinsteinMaxwellScalarSolution",
+     "statement": "On a spacetime of dimension n + 1 ≥ 3, with κ > 0, Λ ∈ ℝ and smooth V, (g, F, φ) solves the Einstein–Maxwell–scalar system if G + Λg = κ(T^EM(F) + T^SF_V(φ)) with T^EM(F)_μν = F_μαF_ν^α − ¼g_μνF_αβF^αβ, dF = 0 and δF = 0 (Maxwell's equations without global hyperbolicity, WaveEquationsOnLorentzianManifolds §10.4), and ∇^μ∇_μφ = V′(φ). The scalar is neutral. Angelopoulos–Kehle–Unger is (2, 0, 0); Hintz's Einstein–Maxwell–Λ is (2, Λ, ·) with φ = 0.",
+     "hypotheses": [
+      "(M, g) a spacetime of dimension n + 1 ≥ 3, not necessarily globally hyperbolic",
+      "κ > 0, Λ ∈ ℝ, V smooth",
+      "F a smooth 2-form, φ ∈ C^∞(M)"
+     ],
+     "locator": {
+      "source": "AKU26",
+      "where": "Definition 2.1, (2.3)–(2.4), (2.9)–(2.12); Hin18 §3.1 (3.2)–(3.4); Kom13 §2.2, (14)–(27)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "gap:maxwell-without-global-hyperbolicity",
+      "roadmap:WaveEquationsOnLorentzianManifolds §1.3",
+      "roadmap:WaveEquationsOnLorentzianManifolds §10.2",
+      "roadmap:SemiRiemannianFoundations §2.5",
+      "roadmap:SemiRiemannianFoundations §2.6",
+      "roadmap:EinsteinConstraintEquations §11.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.isEinsteinMaxwellScalarSolution_iff_ricci",
+       "role": "equivalent form",
+       "statement": "For N = 4, T^EM is trace-free, R = κg⁻¹(dφ, dφ) + 4(κV(φ) + Λ), and the metric equation is Ric = κ(T^EM + dφ ⊗ dφ) + (Λ + κV(φ))g."
+      },
+      {
+       "name": "TauCeti.sphericalMaxwell_iff",
+       "role": "characterisation",
+       "statement": "On −Ω² du dv + r²γ, an SO(3)-invariant 2-form f du ∧ dv + q vol_(S²) solves dF = 0, δF = 0 iff q ≡ p and r²Ω⁻²f ≡ −e/2; then ⋆F = e vol_(S²) + (pΩ²/(2r²))du ∧ dv, Gauss charge e, magnetic charge p (orientation du ∧ dv ∧ vol_(S²))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "aku_trace",
+       "kind": "computation",
+       "statement": "N = 4, (2, 0, 0): R = 2g⁻¹(dφ, dφ), Ric = 2(dφ ⊗ dφ + T^EM)."
+      },
+      {
+       "name": "no_field",
+       "kind": "compatibility",
+       "statement": "F = 0 is 1.1 with potential V + Λ/κ."
+      },
+      {
+       "name": "dimension_three",
+       "kind": "negative",
+       "statement": "ℝ^(1,2), F = dt ∧ dx: F_αβF^αβ = −2, tr T^EM = −½ ≠ 0."
+      },
+      {
+       "name": "spherical_stress",
+       "kind": "computation",
+       "statement": "T_uu = T_vv = 0, T_uv = Ω²(e² + p²)/(4r⁴), T_AB = (e² + p²)γ_AB/(2r²), F² = 2(p² − e²)/r⁴, trace 0."
+      },
+      {
+       "name": "charge_signs",
+       "kind": "convention",
+       "statement": "Kommemi's Q_e = 2r²Ω⁻²F_uv (his (16)) is −e for the spherical field, his Q_m (F_θφ = Q_m sinθ) is p; only e² + p² enters the metric equations."
+      },
+      {
+       "name": "induced_sources",
+       "kind": "compatibility",
+       "statement": "N = 4, κ = 1 after F ↦ √2F: T^EM(ν, ν) = ½(|E|² + |B_m|²), T^EM(ν, ·) = (E × B_m)^♭ with ι_(B_m)vol_Σ = ι*F, as in EinsteinConstraintEquations §11.3."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Spherical symmetry",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.SphericallySymmetricSpacetime",
+     "statement": "A spacetime (M, g) of dimension 4 with a smooth isometric SO(3)-action whose orbits are points or spacelike embedded 2-spheres with induced metric r²γ. Centre Γ = fixed points; area radius r = (Area/4π)^(1/2); Hawking mass m = (r/2)(1 − g⁻¹(dr, dr)) on M ∖ Γ; for an invariant solution of 1.2 with charges (e, p), ϖ = m + κ(e² + p²)/(4r) and ϖ_Λ = ϖ − Λr³/6. Off the centre: isotropy SO(2) acting trivially on the timelike normal planes; Q = (M ∖ Γ)/SO(3) is a Lorentzian 2-manifold and over contractible W ⊆ Q, π⁻¹(W) ≅ W × S² with g_Q + r²γ.",
+     "hypotheses": [
+      "dim M = 4",
+      "SO(3) = Matrix.specialOrthogonalGroup (Fin 3) ℝ acting smoothly by isometries",
+      "orbits: fixed points or round spacelike 2-spheres"
+     ],
+     "locator": {
+      "source": "Kom13",
+      "where": "Definition 4, Proposition 2.1, (14); AKU26 §2.1.1, (2.2), (2.5); Daf05 §1.1"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:LorentzianGeometry §2.1",
+      "roadmap:LorentzianGeometry §2.2",
+      "roadmap:LorentzianGeometry §3.1",
+      "roadmap:SemiRiemannianFoundations §2.6",
+      "roadmap:SemiRiemannianFoundations §3.2",
+      "tauceti:TauCeti.sphereRoundMetric",
+      "tauceti:TauCeti.Manifold.ContMDiffNondegenerateMetric.warpedProdTangentSpace",
+      "mathlib:Matrix.specialOrthogonalGroup",
+      "mathlib:MulAction"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SphericallySymmetricSpacetime.preserves_timeOrientation",
+       "role": "property",
+       "statement": "SO(3) is connected, so it preserves the time orientation."
+      },
+      {
+       "name": "TauCeti.SphericallySymmetricSpacetime.isotropy",
+       "role": "structure",
+       "statement": "Off Γ the isotropy is conjugate to SO(2) and acts trivially on the timelike normal plane."
+      },
+      {
+       "name": "TauCeti.SphericallySymmetricSpacetime.localWarpedProduct",
+       "role": "structure",
+       "statement": "Over contractible W ⊆ Q, π⁻¹(W) is equivariantly isometric to W × S² with g_Q + r²γ (SemiRiemannianFoundations §2.6)."
+      },
+      {
+       "name": "TauCeti.SphericallySymmetricSpacetime.hawkingMass_eq",
+       "role": "equivalent form",
+       "statement": "m = (r/2)(1 − g_Q⁻¹(dr, dr))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "minkowski",
+       "kind": "computation",
+       "statement": "Minkowski with spatial rotations: Γ = {x = 0}, r = |x|, m = 0."
+      },
+      {
+       "name": "schwarzschild",
+       "kind": "computation",
+       "statement": "Schwarzschild exterior: g⁻¹(dr, dr) = 1 − 2M/r, m ≡ M."
+      },
+      {
+       "name": "de_sitter_patch",
+       "kind": "computation",
+       "statement": "Static patch, Λ = 3: m = r³/2 and ϖ_Λ = 0."
+      },
+      {
+       "name": "reissner_nordstrom",
+       "kind": "computation",
+       "statement": "Reissner–Nordström, −D dt² + D⁻¹dr² + r²γ with D = 1 − 2M/r + e²/r² and charges (e, 0): g⁻¹(dr, dr) = D, m = M − e²/(2r), ϖ ≡ M for κ = 2."
+      },
+      {
+       "name": "product_form",
+       "kind": "compatibility",
+       "statement": "Q × S² with g_Q + r²γ, r > 0: Γ = ∅, quotient Q (Angelopoulos–Kehle–Unger §2.1.1)."
+      },
+      {
+       "name": "projective_orbits",
+       "kind": "non-example",
+       "statement": "SO(3) on flat ℝ × (ℝ³ ∖ 0)/±1 has ℝP² orbits; an orbit-dimension definition would give r = |x|/√2, m = r/4 ≠ 0 on a flat spacetime."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "TauCeti.SphericallySymmetricSpacetime.DoubleNullChart",
+     "statement": "A double-null chart (u, v) on W ⊆ Q writes g = −Ω² du dv + r²γ with ∂_u, ∂_v future-directed; it is an SO(3)-invariant double null foliation (LorentzianGeometry §4.2). Charts exist; on a product domain they change by (f(u), h(v)) or (h(v), f(u)) with f′, h′ > 0 and Ω̃² = Ω²/(f′h′). m = (r/2)(1 + 4Ω⁻²∂_u r∂_v r). With F = −(Ω²e/(2r²))du ∧ dv + p vol_(S²), (g, F, φ) solves 1.2 (κ, Λ, V) iff (R1) ∂_u(Ω⁻²∂_u r) = −(κ/2)rΩ⁻²(∂_uφ)², (R2) the same in v, (R3) ∂_u∂_v r = (Ω²/(4r))(κ(e² + p²)/(2r²) + (Λ + κV(φ))r² − 2m/r), (R4) ∂_u∂_v log Ω² = −κ∂_uφ∂_vφ − κΩ²(e² + p²)/(2r⁴) + Ω²m/r³, (R5) ∂_u∂_v(rφ) = φ∂_u∂_v r − (Ω²r/4)V′(φ). Mass equations: ∂_vϖ_Λ = −κr²Ω⁻²∂_u r(∂_vφ)² + (κ/2)V(φ)r²∂_v r and symmetrically.",
+     "hypotheses": [
+      "(M, g) spherically symmetric (2.1)",
+      "W ⊆ Q open",
+      "e, p ∈ ℝ, φ a function on W"
+     ],
+     "locator": {
+      "source": "AKU26",
+      "where": "§2.1.1–§2.1.2, (2.13)–(2.17); An25 §2.3 (Hawking mass); Kom13 (18)–(27); Daf05 §1.2"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.1",
+      "roadmap:LorentzianGeometry §4.2",
+      "roadmap:LorentzianGeometry §8.2",
+      "roadmap:SemiRiemannianFoundations §2.6"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DoubleNullChart.exists",
+       "role": "existence",
+       "statement": "Every point of Q has a double-null chart."
+      },
+      {
+       "name": "TauCeti.DoubleNullChart.omega_sq_gauge",
+       "role": "invariance",
+       "statement": "Ω̃² = Ω²/(f′h′) under (f(u), h(v)) with f′, h′ > 0; m is gauge invariant."
+      },
+      {
+       "name": "TauCeti.DoubleNullChart.reduced_iff",
+       "role": "equivalence",
+       "statement": "1.2 on π⁻¹(W) iff (R1)–(R5) with e, p constant."
+      },
+      {
+       "name": "TauCeti.DoubleNullChart.mass_equations",
+       "role": "equation",
+       "statement": "∂_vϖ_Λ = −κr²Ω⁻²∂_u r(∂_vφ)² + (κ/2)V(φ)r²∂_v r, and with u, v exchanged."
+      }
+     ],
+     "tests": [
+      {
+       "name": "gauge_mass",
+       "kind": "convention",
+       "statement": "Ω⁻² gains f′h′, ∂_u r∂_v r loses it; with Ω² multiplied by f′h′ instead, m would change."
+      },
+      {
+       "name": "minkowski",
+       "kind": "computation",
+       "statement": "u = t − r, v = t + r: Ω = 1, ∂_u∂_v r = 0, m = 0."
+      },
+      {
+       "name": "schwarzschild",
+       "kind": "computation",
+       "statement": "Schwarzschild exterior in u = t − r_*, v = t + r_*, dr_*/dr = 1/D: Ω² = D, ∂_v r = −∂_u r = D/2: ∂_u∂_v r = −DM/(2r²) (R3), ∂_u∂_v log D = DM/r³ (R4)."
+      },
+      {
+       "name": "raychaudhuri",
+       "kind": "compatibility",
+       "statement": "L = Ω⁻²∂_v affine, θ = 2Ω⁻²∂_v r/r, L(θ) = −θ²/2 − Ric(L, L): LorentzianGeometry §8.2, and (R2)."
+      },
+      {
+       "name": "rnds_mass",
+       "kind": "computation",
+       "statement": "Reissner–Nordström–de Sitter, D = 1 − 2M/r + e²/r² − Λr²/3, κ = 2, p = 0, φ = 0: m = M − e²/(2r) + Λr³/6 and the mass equations give ϖ_Λ ≡ M."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Explicit stationary families",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.kerrNewmanDeSitterMetric",
+     "statement": "For (M, a, e, Λ) with Ξ = 1 + Λa²/3 > 0, ρ² = r² + a²cos²θ, Δ_θ = 1 + (Λa²/3)cos²θ, Δ_r = (r² + a²)(1 − Λr²/3) − 2Mr + Ξ²e², α = dt − a sin²θ dφ, β = a dt − (r² + a²)dφ: g = −(Δ_r/(Ξ²ρ²))α² + (ρ²/Δ_r)dr² + (ρ²/Δ_θ)dθ² + (Δ_θ sin²θ/(Ξ²ρ²))β² on {ρ²Δ_r ≠ 0} ⊆ ℝ_t × ℝ_r × S², A = −(er/ρ²)α, F = dA. It is Lorentzian with det g = −ρ⁴sin²θ/Ξ⁴, extends across the axis with φ of period 2π, solves 1.2 with (2, Λ, 0), has g⁻¹(dr, dr) = Δ_r/ρ², and every sphere has Gauss charge e and magnetic charge 0. e is the Gauss charge; the form with Q² in place of Ξ²e² in Δ_r has charge parameter Q = Ξe.",
+     "hypotheses": [
+      "Ξ = 1 + Λa²/3 > 0",
+      "domain {ρ²Δ_r ≠ 0}, blocks its connected components",
+      "Δ_r > 0 blocks time-oriented by (r² + a²)∂_t + a∂_φ"
+     ],
+     "locator": {
+      "source": "Hin18",
+      "where": "§3.2, (3.19) and the potential and charge integral there (Λ > 0; the field equations for every Λ with Ξ > 0 by computation in Carter's coframe); Hin26 §3 (metric before (3.1)); DR08 §5.1; CK26 §2.3.1"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:LorentzianGeometry §2.1",
+      "roadmap:LorentzianGeometry §2.2",
+      "roadmap:LorentzianGeometry §3.1",
+      "roadmap:SemiRiemannianFoundations §2.5",
+      "roadmap:WaveEquationsOnLorentzianManifolds §1.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.kerrNewmanDeSitterMetric.isLorentzian",
+       "role": "property",
+       "statement": "Δ_θ ≥ min(1, Ξ) > 0; diagonal in (α, dr, dθ, β) with one negative entry; det g = −ρ⁴sin²θ/Ξ⁴."
+      },
+      {
+       "name": "TauCeti.kerrNewmanDeSitterMetric.solves",
+       "role": "equation",
+       "statement": "Solves 1.2 with (κ, Λ, V) = (2, Λ, 0) and φ = 0."
+      },
+      {
+       "name": "TauCeti.kerrNewmanDeSitterMetric.gaussCharge",
+       "role": "computation",
+       "statement": "With the spacetime oriented by dt ∧ dr ∧ dθ ∧ dφ on every block, every sphere {t, r} has Gauss charge e (orientation dθ ∧ dφ), magnetic charge 0."
+      },
+      {
+       "name": "TauCeti.kerrNewmanDeSitterMetric.neg_a",
+       "role": "invariance",
+       "statement": "φ ↦ −φ pulls the metric with a back to the one with −a."
+      }
+     ],
+     "tests": [
+      {
+       "name": "schwarzschild",
+       "kind": "compatibility",
+       "statement": "a = e = Λ = 0, r > 2M, M > 0: the Schwarzschild exterior of LorentzianGeometry §2.2."
+      },
+      {
+       "name": "minkowski_oblate",
+       "kind": "compatibility",
+       "statement": "M = e = Λ = 0: flat, via x + iy = (r² + a²)^(1/2)sinθ e^(iφ), z = r cosθ onto ℝ³ minus the disc of radius a."
+      },
+      {
+       "name": "de_sitter_patch",
+       "kind": "compatibility",
+       "statement": "M = a = e = 0, Λ = 3, r < 1: the static patch, embedded in −X₀² + X₁² + X₂² + X₃² + X₄² = 1."
+      },
+      {
+       "name": "charge_normalisation",
+       "kind": "convention",
+       "statement": "Λ = −3, a = ½, e = 1: Ξ = ¾, Δ_r contains 9/16, Gauss charge 1; reading the parameter Q of the form with Q² in Δ_r as the Gauss charge puts 1 there, a field of Gauss charge Q/Ξ = 4/3."
+      },
+      {
+       "name": "xi_zero",
+       "kind": "degenerate",
+       "statement": "Λ = −3, a = 1: Ξ = 0, excluded."
+      },
+      {
+       "name": "axis_normalisation",
+       "kind": "negative",
+       "statement": "With 1/ρ² instead of 1/(Ξ²ρ²) before β² the axis has cone angle 2πΞ."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "TauCeti.kerrStarMetric",
+     "statement": "With α_* = dv − a sin²θ dφ_*, β_* = a dv − (r² + a²)dφ_*: g_* = −(Δ_r/(Ξ²ρ²))α_*² + (2/Ξ)α_* dr + (ρ²/Δ_θ)dθ² + (Δ_θ sin²θ/(Ξ²ρ²))β_*² on {ρ² ≠ 0} ⊆ ℝ_v × ℝ_r × S², with A_* = −(er/ρ²)α_*. On a block with r-interval I, the Kerr-star chart (t + T(r), r, θ, φ + P(r)), T′ = Ξ(r² + a²)/Δ_r, P′ = Ξa/Δ_r, pulls (g_*, dA_*) back to (g, F). g_* is analytic Lorentzian, det = −ρ⁴sin²θ/Ξ⁴, solves 1.2 across every zero of Δ_r (simple or not); {r = r₀} is null at zeros; ∂_r is null and −∂_r future-directed for the orientation of X = (r² + a²)∂_v + a∂_(φ_*) − Ξ⁻¹(1 + Δ_r²)∂_r. Outgoing charts u = t − T, φ_♯ = φ − P give the cross term −(2/Ξ)α_♯ dr.",
+     "hypotheses": [
+      "parameters as in 3.1",
+      "T, P primitives on the r-interval of the block"
+     ],
+     "locator": {
+      "source": "Hin26",
+      "where": "§3 (Kerr-star coordinates before (3.1)); Hin18 §3.2 (t* and φ* after (3.19)); HV18 (3.6); CK26 §2.3.2, (2.10); DR08 §5.1"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:LorentzianGeometry §3.1",
+      "roadmap:LorentzianGeometry §4.2",
+      "mathlib:HasDerivAt",
+      "mathlib:intervalIntegral.integral_eq_sub_of_hasDerivAt"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.kerrStarChart.pullback",
+       "role": "equation",
+       "statement": "On a block α = α_* − (Ξρ²/Δ_r)dr, β = β_*, the dr² terms cancel and A − A_* is closed."
+      },
+      {
+       "name": "TauCeti.kerrStarMetric.null_horizon",
+       "role": "property",
+       "statement": "g_*⁻¹(dr, dr) = Δ_r/ρ²; {r = r₀} null at every zero."
+      },
+      {
+       "name": "TauCeti.kerrStarMetric.timelike_X",
+       "role": "existence",
+       "statement": "g_*(X, X) = −(ρ²/Ξ²)(Δ_r + 2(1 + Δ_r²)) < 0 and g_*(X, −∂_r) = −ρ²/Ξ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "schwarzschild_ef",
+       "kind": "compatibility",
+       "statement": "a = e = Λ = 0: −(1 − 2M/r)dv² + 2dv dr + r²γ."
+      },
+      {
+       "name": "chen_klainerman",
+       "kind": "compatibility",
+       "statement": "e = Λ = 0 is Chen–Klainerman (2.10)."
+      },
+      {
+       "name": "extremal_double_root",
+       "kind": "negative",
+       "statement": "M = e = 1, a = Λ = 0: Δ_r = (r − 1)², g_* smooth across r = 1; a simple-root hypothesis would exclude it."
+      },
+      {
+       "name": "de_sitter_horizon",
+       "kind": "computation",
+       "statement": "M = a = e = 0, Λ = 3: −(1 − r²)dv² + 2dv dr + r²γ across r = 1."
+      },
+      {
+       "name": "constants",
+       "kind": "convention",
+       "statement": "Changing T, P by constants is the isometry generated by ∂_v, ∂_(φ_*)."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "TauCeti.kerrSchildMetric",
+     "statement": "Kerr is e = Λ = 0 (Δ = r² − 2Mr + a²): subextremal |a| < M with r_± = M ± (M² − a²)^(1/2), extremal |a| = M > 0, superextremal |a| > M; interior r₋ < r < r₊ oriented with −∂_r future; extension across r₋ for 0 < |a| < M. Kerr–Schild: on ℝ × (ℝ³ ∖ D_a), r > 0 solving (x² + y²)/(r² + a²) + z²/r² = 1, ℓ = dt̄ + (r(x dx + y dy) + a(y dx − x dy))/(r² + a²) + (z/r)dz, g_KS = η + (2Mr³/(r⁴ + a²z²))ℓ ⊗ ℓ; Ψ : t̄ = v − r, x + iy = (r + ia)e^(iφ_*)sinθ, z = r cosθ maps {r > 0} onto ℝ × (ℝ³ ∖ D_a) with Ψ*ℓ = α_*, Ψ*g_KS = g_*. Boosted family P*g_KS for proper orthochronous Poincaré P. Rotated family R*g, the pull-back of g (parameter |a⃗|) by (t, r, ω) ↦ (t, r, Rω), for a⃗ ∈ ℝ³, Ξ = 1 + Λ|a⃗|²/3 > 0, R a⃗ = |a⃗|e₃, depending only on a⃗, with axis ±a⃗/|a⃗|.",
+     "hypotheses": [
+      "e = Λ = 0 for Kerr–Schild and boosts",
+      "P(x) = Lx + c, L ∈ SO⁺(1,3)",
+      "R ∈ SO(3) acting on the S² factor by ω ↦ Rω, with R a⃗ = |a⃗|e₃"
+     ],
+     "locator": {
+      "source": "Vis07",
+      "where": "§4, (32)–(44) (sign of (34) corrected); CD03 Appendix F, (F.1)–(F.6); ACR25 Corollary 1.5, §4.2; DL25 §2.4; HV18 (3.1), §3.2"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "roadmap:LorentzianGeometry §1.2",
+      "roadmap:LorentzianGeometry §2.2",
+      "tauceti:TauCeti.minkowskiForm"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.kerrSchildMetric.ell_null",
+       "role": "property",
+       "statement": "ℓ is null for η and g_KS; (η + fℓ ⊗ ℓ)⁻¹ = η⁻¹ − fℓ^♯ ⊗ ℓ^♯."
+      },
+      {
+       "name": "TauCeti.kerrSchildMetric.pullback_kerrStar",
+       "role": "equation",
+       "statement": "Ψ*ℓ = α_*, Ψ*g_KS = g_* (e = Λ = 0); 2Mr³/(r⁴ + a²z²) pulls back to 2Mr/ρ²."
+      },
+      {
+       "name": "TauCeti.kerrSchildMetric.poincare",
+       "role": "invariance",
+       "statement": "P*g_KS = η + f∘P (P*ℓ) ⊗ (P*ℓ), again Kerr–Schild."
+      },
+      {
+       "name": "TauCeti.rotatedKerrNewmanDeSitter.wellDefined",
+       "role": "invariance",
+       "statement": "R*g depends only on R⁻¹e₃ = a⃗/|a⃗| (rotations with R a⃗ = |a⃗|e₃ differ by a rotation about e₃ on the left, and ∂_φ is Killing); rotational Killing field ω ↦ (a⃗/|a⃗|) × ω; R*ρ² = r² + (a⃗·ω)²; a < 0 recovered by (θ, φ) ↦ (π − θ, −φ)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "schwarzschild_ks",
+       "kind": "compatibility",
+       "statement": "a = 0: ℓ = dt̄ + dr, v = t̄ + r gives −(1 − 2M/r)dv² + 2dv dr + r²γ."
+      },
+      {
+       "name": "visser_sign",
+       "kind": "convention",
+       "statement": "At (0.3, 1, π/2, 0), a = 1: Ψ*ℓ = dv − dφ_* = α_*; with (r − ia) and +a(y dx − x dy) the pull-back is dv − dr − dφ, not α_*."
+      },
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "P = id gives Kerr."
+      },
+      {
+       "name": "subextremal",
+       "kind": "computation",
+       "statement": "M = 1, a = 0.6: r_± = 1.8, 0.2."
+      },
+      {
+       "name": "rotation_direction",
+       "kind": "convention",
+       "statement": "a⃗/|a⃗| = e₁: R₁ about e₂ with R₁e₃ = e₁ and R₂ = R₁T (T the quarter turn about e₃) both map e₃ to e₁ but pull cosθ back to −ω₁ and ω₂ (axes ±e₁, ±e₂); R₁⁻¹ and TR₁⁻¹ map e₁ to e₃ and give one metric with axis ±e₁."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "TauCeti.IsTortoiseCoordinate",
+     "statement": "For g = −D dt² + D⁻¹dr² + r²γ on ℝ × I × S² with D smooth and nonvanishing on the interval I ⊆ (0, ∞), a tortoise coordinate is a primitive r_* of 1/D (unique up to a constant). With u = t − r_*, v = t + r_*: g = −D du dv + r²γ, a double-null chart with Ω² = D for D > 0; ingoing −D dv² + 2dv dr + r²γ, outgoing −D du² − 2du dr + r²γ; AKU's v = ½(t + r_*) gives −4D du dv and −4D dv² + 4dv dr.",
+     "hypotheses": [
+      "I ⊆ (0, ∞) open interval",
+      "D : I → ℝ smooth, no zero"
+     ],
+     "locator": {
+      "source": "AKU26",
+      "where": "§2.2, (2.26); DR08 Appendix F.2"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:LorentzianGeometry §2.2",
+      "mathlib:Real.log",
+      "mathlib:HasDerivAt"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsTortoiseCoordinate.doubleNull",
+       "role": "equation",
+       "statement": "g = −D du dv + r²γ, a double-null chart of 2.2 when D > 0."
+      },
+      {
+       "name": "TauCeti.IsTortoiseCoordinate.unique",
+       "role": "property",
+       "statement": "Two tortoise coordinates on I differ by a constant."
+      }
+     ],
+     "tests": [
+      {
+       "name": "schwarzschild",
+       "kind": "computation",
+       "statement": "r + 2M log(r − 2M) on (2M, ∞)."
+      },
+      {
+       "name": "flat",
+       "kind": "degenerate",
+       "statement": "D = 1: r_* = r."
+      },
+      {
+       "name": "subextremal_rn",
+       "kind": "computation",
+       "statement": "r + (r₊²/(r₊ − r₋))log(r − r₊) − (r₋²/(r₊ − r₋))log(r − r₋)."
+      },
+      {
+       "name": "extremal_rn",
+       "kind": "computation",
+       "statement": "r + 2M log(r − M) − M²/(r − M)."
+      },
+      {
+       "name": "negative_mass",
+       "kind": "computation",
+       "statement": "r − 2|M| log(r + 2|M|), finite at 0."
+      },
+      {
+       "name": "asymptotics",
+       "kind": "computation",
+       "statement": "D > 0 on I: r_* → −∞ at a root at the lower end of I and → +∞ at one at the upper end; de Sitter static patch D = 1 − r²: r_* = artanh r → +∞ at r = 1."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "definition",
+     "name": "TauCeti.reissnerNordstromDeSitterMetric",
+     "statement": "D = 1 − 2M/r + e²/r² − Λr²/3 on (0, ∞), g = −D dt² + D⁻¹dr² + r²γ on each interval of {D ≠ 0}, F = −(e/r²)dt ∧ dr = d(−(e/r)dt); the a = 0 member of 3.1. Reissner–Nordström (Λ = 0): subextremal 0 ≤ |e| < M with r_± = M ± (M² − e²)^(1/2), extremal |e| = M > 0, superextremal |e| > M; negative M allowed. For Λ > 0 the two largest positive zeros r₊ < r_c, non-degenerate when both simple (Hintz 2018 Definition 3.1, whose second clause, a unique non-degenerate critical point of r⁻²D in (r₊, r_c), follows from simplicity since (r⁻²D)′ = −2r⁻⁵(r² − 3Mr + 2e²)). Solves 1.2 with (2, Λ, 0); Gauss charge e (orientation dt ∧ dr ∧ vol_(S²)); m = M − e²/(2r) + Λr³/6, ϖ_Λ ≡ M; ingoing form −D dv² + 2dv dr + r²γ on r > 0.",
+     "hypotheses": [
+      "(M, e, Λ) ∈ ℝ³"
+     ],
+     "locator": {
+      "source": "Hin18",
+      "where": "§3.1, (3.2)–(3.4), Definition 3.1, Proposition 3.2; AKU26 §2.2, (2.26)–(2.27), Lemma 2.2; SRVdM26 (1.1), (1.4)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "target:2.2",
+      "target:3.1",
+      "target:3.2",
+      "target:3.4",
+      "roadmap:WaveEquationsOnLorentzianManifolds §1.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.reissnerNordstromDeSitterMetric.solves",
+       "role": "equation",
+       "statement": "Solves 1.2 with (2, Λ, 0)."
+      },
+      {
+       "name": "TauCeti.reissnerNordstromDeSitterMetric.renormalisedMass",
+       "role": "computation",
+       "statement": "ϖ_Λ ≡ M."
+      }
+     ],
+     "tests": [
+      {
+       "name": "horizons",
+       "kind": "computation",
+       "statement": "M = 1, e = 0.6: r_± = 1.8, 0.2; M = e = 1: D = (1 − 1/r)²."
+      },
+      {
+       "name": "reduced_R3",
+       "kind": "compatibility",
+       "statement": "Λ = 0: ∂_u∂_v r = −(D/4)D′ = (D/(4r))(2e²/r² − 2M/r), (R3) with m = M − e²/(2r)."
+      },
+      {
+       "name": "klein_gordon_modes",
+       "kind": "convention",
+       "statement": "(□_g + m₀²)φ = 0 for φ = e^(−iωt)R Y iff r⁻²(r²DR′)′ + (ω²/D − ℓ(ℓ + 1)/r² − m₀²)R = 0; ψ = rR has potential D(ℓ(ℓ + 1)/r² + D′/r + m₀²), SRVdM26 (1.4)."
+      },
+      {
+       "name": "aku_double_null",
+       "kind": "compatibility",
+       "statement": "−4D du dv + r²γ on the exterior with v = ½(t + r_*)."
+      },
+      {
+       "name": "non_degenerate",
+       "kind": "computation",
+       "statement": "M = 1, e = 0, Λ = 1/10: r³ − 30r + 60, simple zeros near 2.56, 3.73 (third −6.29); Λ = 1/9: (r − 3)²(r + 6), degenerate; matches 0 < 9ΛM² < 1 (Hintz 2018 Proposition 3.2)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Data and developments",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "TauCeti.EinsteinMatterSystem",
+     "statement": "An Einstein–matter system in dimension n + 1, n ≥ 3: κ, Λ; matter fields pulled back along time-orientation-preserving isometric embeddings; a natural local solution predicate; matter data on Riemannian n-manifolds with sources (μ, J) and a natural restriction to spacelike hypersurfaces. Constraint equations Φ(ḡ, k̄) = (2κμ + 2Λ, κJ) (EinsteinConstraintEquations §1.1); initial data sets (Σ connected). Instances: vacuum with Λ; Einstein–scalar (1.1); Einstein–Maxwell–scalar (1.2, n = 3) with (E, B_m, Ψ, π). Asymptotically flat of order t > 0 (n = 3, Λ = 0): ḡ complete with FiniteEndedAE of order t (PositiveMass §0.1), |∂^βk̄| ≤ C|x|^(−t−1−|β|) (|β| ≤ 1), scalar Ψ → c with V(c) = V′(c) = 0 at rates t, t + 1, Maxwell (E, B_m) at rate t + 1. Induced data satisfy the constraints; restrictions to open U are data.",
+     "hypotheses": [
+      "n ≥ 3",
+      "Σ connected",
+      "for asymptotic flatness: n = 3, Λ = 0, t > 0"
+     ],
+     "locator": {
+      "source": "Sbi16",
+      "where": "§2 (initial data and developments, vacuum); RSR23 Definition 1.1 and the paragraph after it (complete and asymptotically flat data); sources from EinsteinConstraintEquations §1.1, §11.1, §11.3"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:EinsteinConstraintEquations §1.1",
+      "roadmap:EinsteinConstraintEquations §5.1",
+      "roadmap:EinsteinConstraintEquations §11.1",
+      "roadmap:EinsteinConstraintEquations §11.3",
+      "roadmap:LorentzianGeometry §4.1",
+      "roadmap:PositiveMass §0.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.EinsteinMatterSystem.induced_constraints",
+       "role": "implication",
+       "statement": "Induced (ḡ, k̄, ψ̄) of a solution satisfy Φ = (2κμ + 2Λ, κJ)."
+      },
+      {
+       "name": "TauCeti.InitialDataSet.restrict",
+       "role": "restriction",
+       "statement": "Restriction to a connected open U is an initial data set."
+      },
+      {
+       "name": "TauCeti.InitialDataSet.IsAsymptoticallyFlat",
+       "role": "property",
+       "statement": "Asymptotic flatness of order t, with the decay rates stated."
+      }
+     ],
+     "tests": [
+      {
+       "name": "minkowski_slice",
+       "kind": "computation",
+       "statement": "(ℝ³, δ, 0): vacuum, asymptotically flat of every order."
+      },
+      {
+       "name": "schwarzschild_slice",
+       "kind": "computation",
+       "statement": "Doubled time-symmetric Schwarzschild slice: two ends of order 1."
+      },
+      {
+       "name": "rn_slice",
+       "kind": "computation",
+       "statement": "Subextremal RN slice doubled across r = r₊, E = (e/r²)∂_s: Einstein–Maxwell data with κ = 2 (scalar curvature 2e²/r⁴ = κ|E|²), complete with two ends, order 1; the undoubled slice is incomplete."
+      },
+      {
+       "name": "de_sitter_slice",
+       "kind": "computation",
+       "statement": "Round S³, k̄ = 0: Φ = (6, 0) = (2Λ, 0), Λ = 3."
+      },
+      {
+       "name": "constant_scalar",
+       "kind": "negative",
+       "statement": "Ψ ≡ c with V(c) ≠ 0 is Λ-vacuum data but not asymptotically flat (μ = V(c))."
+      },
+      {
+       "name": "weighted_interface",
+       "kind": "compatibility",
+       "statement": "−t < δ < 0: ḡ − δ ∈ W^(2,p)_δ, k̄ ∈ W^(1,p)_(δ−1), EinsteinConstraintEquations §5.1."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "TauCeti.IsGloballyHyperbolicDevelopment",
+     "statement": "For initial data (Σ, ḡ, k̄, ψ̄): a globally hyperbolic development (M, g, ψ, ι) with (M, g) globally hyperbolic (LorentzianGeometry §7.3), ψ a solution and ι a smooth embedding onto a smooth spacelike Cauchy surface inducing the data; extensions are time-orientation-preserving isometric embeddings Φ with Φ ∘ ι = ι′, Φ*ψ′ = ψ; maximal by the universal property. Future developments: M with boundary ι(Σ), M = D⁺_M(∂M) (LorentzianGeometry §7.6). Developments of data on open U ⊆ Σ via restriction. Rigidity: two extensions between the same developments coincide; the maximal development (globally hyperbolic or future) is unique up to a unique data-preserving isometry. Existence is not stated.",
+     "hypotheses": [
+      "data as in 4.1",
+      "M Hausdorff, connected, of dimension n + 1"
+     ],
+     "locator": {
+      "source": "Sbi16",
+      "where": "Definitions 2.1–2.2, Theorem 2.8 (statement only), Lemma 3.1, Corollary 3.2; DL25 Theorem 4.2, Remark 4.5"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:LorentzianGeometry §3.1",
+      "roadmap:LorentzianGeometry §4.1",
+      "roadmap:LorentzianGeometry §7.1",
+      "roadmap:LorentzianGeometry §7.2",
+      "roadmap:LorentzianGeometry §7.3",
+      "roadmap:LorentzianGeometry §7.6",
+      "roadmap:SemiRiemannianFoundations §2.7",
+      "roadmap:SemiRiemannianFoundations §3.2",
+      "roadmap:EinsteinConstraintEquations §1.1",
+      "mathlib:Manifold.IsSmoothEmbedding"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsGloballyHyperbolicDevelopment.extension_unique",
+       "role": "property",
+       "statement": "Two extensions between the same developments are equal (first-order agreement on ι(Σ), exponential map, connectedness)."
+      },
+      {
+       "name": "TauCeti.IsMaximalDevelopment.unique",
+       "role": "maximality",
+       "statement": "Maximal developments are unique up to a unique data-preserving isometry."
+      },
+      {
+       "name": "TauCeti.IsFutureDevelopment.extension_unique",
+       "role": "property",
+       "statement": "Rigidity for future developments."
+      }
+     ],
+     "tests": [
+      {
+       "name": "minkowski",
+       "kind": "computation",
+       "statement": "ℝ^(1,n) with ι(x) = (0, x) develops (ℝⁿ, δ, 0)."
+      },
+      {
+       "name": "slab",
+       "kind": "non-example",
+       "statement": "{|t| < 1} is a development with a proper extension into Minkowski space, so not maximal."
+      },
+      {
+       "name": "punctured",
+       "kind": "non-example",
+       "statement": "Minkowski minus (1, 0): a causal curve leaving the removed point misses {t = 0}; not a development."
+      },
+      {
+       "name": "self_extensions",
+       "kind": "compatibility",
+       "statement": "Time translations move ι(Σ), rotations move ι(x), t ↦ −t reverses orientation: only the identity."
+      },
+      {
+       "name": "future_half",
+       "kind": "computation",
+       "statement": "{t ≥ 0} is a future development; {0 ≤ t < 1} extends properly into it."
+      },
+      {
+       "name": "double_cone",
+       "kind": "computation",
+       "statement": "Data on the unit ball: {|t| + |x| < 1} with Cauchy surface B."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "definition",
+     "name": "TauCeti.CharacteristicData",
+     "statement": "Dimension 4, vacuum with Λ or Einstein–scalar, null coordinates with g(∂_u, ∂_u̲) = −2Ω² (v = 4u̲), e₃ = Ω⁻¹∂_u, e₄ = Ω⁻¹∂_u̲. Bifurcate data: S ≅ S², H = [0, u̲₁) × S, H̲ = [0, u₁) × S glued along S, metric families γ, γ̲ agreeing at 0, Ω > 0 on C, ζ on S, φ on C; with χ = (2Ω)⁻¹∂_u̲γ, ω = −½e₄ log Ω the constraint e₄(tr χ) + ½(tr χ)² + |χ̂|² + 2ω tr χ = −κ(e₄φ)² on H and the analogue on H̲. Half-open intervals allowed; a degenerate sphere at an open end is in neither data nor development. Characteristic development: manifold with corners, double null foliation (u, u̲) with ∂M = {u = 0} ∪ {u̲ = 0}, ι : C → ∂M inducing the data, M = D⁺_M(∂M), a solution; maximal by universal property. Spherical reduced data (AKU Definition 2.4) on C_R ⊂ R = [u₀, u₁] × [v₀, v₁]: r > 0, Ω² > 0, φ, charges (e, p), with (R2)/(R1); reduced developments are relatively open past sets Q ⊆ R carrying solutions of (R1)–(R5); Q_max by the universal property. Rigidity and uniqueness; reconstruction Q × S² solves 1.2 and equals D⁺(C_R × S²).",
+     "hypotheses": [
+      "dimension 4",
+      "vacuum with Λ or Einstein–scalar for bifurcate data",
+      "Einstein–Maxwell–scalar (κ, Λ, V) for reduced data"
+     ],
+     "locator": {
+      "source": "Luk12",
+      "where": "§2.3, (8)–(11), Definitions 1–2; An25 §1.1 (Theorem 1.1), §2.3; AKU26 Definition 2.4, Propositions 2.5–2.6; Kom13 Proposition 2.1"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.2",
+      "target:4.1",
+      "target:3.4",
+      "target:4.2",
+      "roadmap:LorentzianGeometry §4.2",
+      "roadmap:LorentzianGeometry §4.4",
+      "roadmap:LorentzianGeometry §7.6"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.CharacteristicDevelopment.extension_unique",
+       "role": "property",
+       "statement": "Two extensions agree: at the corner T_pM = T_pS ⊕ ℝe₃ ⊕ ℝe₄ with e₃, e₄ tangent to ∂M."
+      },
+      {
+       "name": "TauCeti.ReducedDevelopment.maximal_unique",
+       "role": "maximality",
+       "statement": "Q_max is unique."
+      },
+      {
+       "name": "TauCeti.ReducedDevelopment.reconstruction",
+       "role": "construction",
+       "statement": "Q × S² with −Ω² du dv + r²γ, F, φ solves 1.2 and equals D⁺(C_R × S²); int(Q) × S² is spherically symmetric with empty centre and quotient int(Q). For e = p = 0, Q° × S² with Q° = Q ∖ ({u = u₁} ∪ {v = v₁}) is a characteristic development of the bifurcate data induced on C_R° × S² (u ↦ u − u₀, u̲ = (v − v₀)/4)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "luk_gauge",
+       "kind": "compatibility",
+       "statement": "Ω = 1 on C: ω = ω̲ = 0, constraints are Luk (10)–(11)."
+      },
+      {
+       "name": "spherical_constraint",
+       "kind": "compatibility",
+       "statement": "γ = r²γ_(S²): ∂_u̲²r − 2∂_u̲ log Ω ∂_u̲r = −(κ/2)r(∂_u̲φ)², which is (R2) with v = 4u̲."
+      },
+      {
+       "name": "minkowski_reduced",
+       "kind": "computation",
+       "statement": "R = [−2, u₁] × [2, v₁], u₁ < 2: r = (v − u)/2, Ω² = 1 solve (R1)–(R5); Q_max = R; u₁ ≥ 2 is not data. R × S² has the faces {u = u₁}, {v = v₁} and is no characteristic development; [−2, u₁) × [2, v₁) × S² is one, with data on [0, u₁ + 2) × S² and [0, (v₁ − 2)/4) × S²."
+      },
+      {
+       "name": "constraint_violation",
+       "kind": "negative",
+       "statement": "r = (v − u₀)/2 + (v − 2)², Ω = 1: ∂_v(Ω⁻²∂_v r) = 2 ≠ 0."
+      },
+      {
+       "name": "rn_rectangle",
+       "kind": "compatibility",
+       "statement": "RN exterior over a rectangle in the tortoise chart is a reduced development; Q_max = R."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Null infinity and black holes",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "TauCeti.ConformalCompletion",
+     "statement": "(M̃, g̃, Ω, j): M̃ a manifold with boundary, j a diffeomorphism onto the interior, g̃ Lorentzian smooth up to ∂M̃, Ω > 0 on j(M), Ω = 0 and dΩ ≠ 0 on ∂M̃, j*g̃ = Ω²g, compatible time orientation. Future conformal boundary ∂⁺M̃: future endpoints of future causal curves from j(M) (LorentzianGeometry §7.6); future null infinity ℐ⁺ = {q ∈ ∂⁺M̃ : g̃⁻¹(dΩ, dΩ)(q) = 0}, and ∂⁺M̃ is null when ℐ⁺ = ∂⁺M̃. Spherical null infinity of a double-null chart of Q ⊆ ℝ²: U = {u : sup_v r = ∞}, each {v : (u, v) ∈ Q} an interval with finite supremum v*(u) along which r is unbounded as v ↑ v*(u), ℐ⁺_Q = {(u, v*(u))}. Ω ↦ fΩ keeps ∂⁺M̃ and the causal type; R_g = Ω²R_(g̃) + 2(N − 1)Ω∇̃^μ∇̃_μΩ − N(N − 1)g̃⁻¹(dΩ, dΩ), so ∂M̃ is null, spacelike or timelike as the boundary value of R_g is 0, positive or negative (Λ-vacuum and N ≥ 3: R_g = 2NΛ/(N − 2); for N = 2 every metric is vacuum with Λ = 0).",
+     "hypotheses": [
+      "M̃ modelled on modelWithCornersEuclideanHalfSpace",
+      "for ℐ⁺_Q: a global double-null chart with finite v*(u) and r unbounded as v ↑ v*(u)",
+      "for the causal type from the Λ-vacuum equation: N ≥ 3"
+     ],
+     "locator": {
+      "source": "DR08",
+      "where": "§2.5; Daf05 §3; Hin26 Theorem 3.4 and the paragraph after it; Kom13 §2.1 and Theorem 1.1"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:3.4",
+      "roadmap:LorentzianGeometry §3.3",
+      "roadmap:LorentzianGeometry §3.4",
+      "roadmap:LorentzianGeometry §5.4",
+      "roadmap:LorentzianGeometry §7.6",
+      "roadmap:SemiRiemannianFoundations §2.5",
+      "roadmap:WaveEquationsOnLorentzianManifolds §11.2",
+      "mathlib:modelWithCornersEuclideanHalfSpace"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ConformalCompletion.rescale",
+       "role": "invariance",
+       "statement": "(M̃, f²g̃, fΩ, j) has the same ∂⁺M̃ and (f²g̃)⁻¹(d(fΩ), d(fΩ)) = g̃⁻¹(dΩ, dΩ) on ∂M̃."
+      },
+      {
+       "name": "TauCeti.ConformalCompletion.scalarCurvature_boundary",
+       "role": "equation",
+       "statement": "R_g extends to M̃ with boundary value −N(N − 1)g̃⁻¹(dΩ, dΩ); for N ≥ 3 and Λ-vacuum, R_g = 2NΛ/(N − 2), so the boundary is null, spacelike or timelike as Λ = 0, Λ > 0 or Λ < 0."
+      },
+      {
+       "name": "TauCeti.sphericalNullInfinity.gauge",
+       "role": "invariance",
+       "statement": "Double-null gauge changes (f(u), h(v)) with f′, h′ > 0 carry ℐ⁺_Q to ℐ⁺_Q."
+      }
+     ],
+     "tests": [
+      {
+       "name": "minkowski_penrose",
+       "kind": "compatibility",
+       "statement": "WaveEquationsOnLorentzianManifolds §11.2: ∂⁺M̃ = {T = π − R}, g̃⁻¹(dΩ, dΩ) = −sin²T + sin²R = 0."
+      },
+      {
+       "name": "minkowski_radial",
+       "kind": "computation",
+       "statement": "ρ = 1/r: ρ²g = −ρ²du² + 2du dρ + γ, g̃⁻¹(dρ, dρ) = ρ², R_(g̃) = 0, ∇̃^μ∇̃_μρ = 2ρ."
+      },
+      {
+       "name": "schwarzschild",
+       "kind": "computation",
+       "statement": "ρ²g = −(1 − 2Mρ)ρ²du² + 2du dρ + γ, null at ρ = 0."
+      },
+      {
+       "name": "de_sitter",
+       "kind": "computation",
+       "statement": "Ω = cos T, g̃⁻¹(dΩ, dΩ) = −1 at T = π/2 = −R_g/12 for R_g = 12."
+      },
+      {
+       "name": "spherical_minkowski",
+       "kind": "compatibility",
+       "statement": "ũ = arctan(t − r), ṽ = arctan(t + r): ℐ⁺_Q = {ṽ = π/2}, which is T = π − R."
+      },
+      {
+       "name": "spherical_schwarzschild",
+       "kind": "compatibility",
+       "statement": "ũ = arctan(t − r_*), ṽ = arctan(t + r_*): Q = (−π/2, π/2)², U = (−π/2, π/2), v* ≡ π/2; each ũ labels the generator {u = tan ũ} × S² of the radial completion."
+      },
+      {
+       "name": "two_dimensional_de_sitter",
+       "kind": "non-example",
+       "statement": "−dt² + cosh²t dθ² solves G + Λg = 0 with Λ = 0 (G ≡ 0 for N = 2); Ω = cos T gives g̃⁻¹(dΩ, dΩ) = −1 at T = π/2, a spacelike boundary; the transformation law gives R_g = 2."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "TauCeti.IsAsymptoticallyFlatNullHypersurface",
+     "statement": "(H, L, s) in a 4-dimensional time-oriented spacetime: H an embedded null hypersurface, L future-directed null tangent with ∇_L L = 0, s with L(s) = 1, generators future-complete meeting each spacelike 2-sphere S_s once, area radius → ∞. L̲ null normal to S_s with g(L, L̲) = −2; ℓ(p) the affine length of the maximal geodesic with velocity L̲(p); ℓ_E(p) its length inside E. ℐ⁺ incomplete along H if ℓ(p_i) < A for some p_i ∈ S_(s_i), s_i → ∞; complete otherwise; E-complete if inf_(S_s) ℓ_E → ∞. E-complete implies complete; for spherical symmetry and E of form (d) of 5.3 this is Christodoulou's condition (Daf05 §5.4, Kom13 Theorem 1.1 III). Completeness is relative to (H, L, s); invariance under (L, s) ↦ (fL, s/f + b) for constants f > 0, b, with L̲ ↦ L̲/f; spherical case L = Ω⁻²∂_v, L̲ = 4∂_u.",
+     "hypotheses": [
+      "dim M = 4",
+      "E ⊆ M any subset for the restricted form"
+     ],
+     "locator": {
+      "source": "RSR23",
+      "where": "Definition 1.1 (incompleteness; the term asymptotically flat null hypersurface is used there undefined and made precise here); Daf05 §5, §5.4; Kom13 Theorem 1.1, part III; DR08 §2.5.1; AKU26 Theorem I part 2"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:3.2",
+      "target:3.4",
+      "roadmap:LorentzianGeometry §4.2",
+      "roadmap:LorentzianGeometry §4.3",
+      "roadmap:LorentzianGeometry §5.4",
+      "roadmap:SemiRiemannianFoundations §3.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.nullInfinity_complete_of_restricted",
+       "role": "implication",
+       "statement": "E-complete ⇒ complete, since ℓ_E ≤ ℓ."
+      },
+      {
+       "name": "TauCeti.nullInfinity_complete_rescale",
+       "role": "invariance",
+       "statement": "For constants f > 0 and b, (H, fL, s/f + b) has the same spheres, transversal field L̲/f and lengths ℓ, ℓ_E scaled by f; completeness, incompleteness and E-completeness are unchanged."
+      },
+      {
+       "name": "TauCeti.sphericalCone.affine",
+       "role": "computation",
+       "statement": "On {u = u₀}: Ω⁻²∂_v affine, L̲ = 4∂_u parallel along generators."
+      }
+     ],
+     "tests": [
+      {
+       "name": "schwarzschild",
+       "kind": "computation",
+       "statement": "ṙ = −D(r₀); length to r = 0 is r₀²/(r₀ − 2M), inside r > 2M it is r₀; r₀ = 4M gives 8M and 4M."
+      },
+      {
+       "name": "minkowski_minus_cone",
+       "kind": "computation",
+       "statement": "Minkowski ∖ J⁺(0), H = {t − r = u₀}, r₁ > |u₀|/2: ℓ = |u₀|/2, incomplete."
+      },
+      {
+       "name": "minkowski",
+       "kind": "computation",
+       "statement": "Full Minkowski space: ℓ = ∞, complete."
+      },
+      {
+       "name": "scaling",
+       "kind": "convention",
+       "statement": "(L, s) ↦ (2L, s/2) halves L̲ and doubles ℓ."
+      },
+      {
+       "name": "spheres_matter",
+       "kind": "non-example",
+       "statement": "Minkowski cone {t − r = u₀, r ≥ r₁}, L = ∂_r, s = r, f non-constant on S², s′ = r₁ + (r − r₁)/f: (H, fL, s′) is a structure whose transversal field (2/f)∂_u + b∂_r + (2(r − r₁)/(f²r²))∇f is not L̲/f."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "definition",
+     "name": "TauCeti.escapeRegion",
+     "statement": "Escape regions: (a) j⁻¹(J⁻(∂⁺M̃)) for a conformal completion; (b) I⁻(M_ext) (or J⁻(M_ext)) for an open exterior M_ext; (c) {p : sup_(J⁺(p)) r = ∞} for continuous r; (d) for a spherically symmetric spacetime with a double-null chart and ℐ⁺_Q of 5.1, π⁻¹(J⁻(ℐ⁺_Q) ∩ Q), J⁻ in ℝ² for −du dv, the centre counted in Q: the points with u ≤ u′, v ≤ v*(u′) for some u′ ∈ U. Black-hole region M ∖ E, future event horizon ∂E, white-hole region and domain of outer communication E ∩ E⁻ with the time-dual E⁻. Black-hole spacetime: a completion with null ∂⁺M̃, an asymptotically flat null hypersurface whose generators end on ℐ⁺, E-completeness for E of form (a), and nonempty black-hole region. The four forms are not identified. Form (d) lies in form (c) for the area radius when (i) any two points p ≤ q of Q (centre included) are joined by a curve in Q with u, v nondecreasing and (ii) v < v*(u′) whenever (u, v) ∈ Q, u′ ∈ U, u ≤ u′. Each E is a past set; I⁻(M_ext) = J⁻(M_ext) for open M_ext; ∂I⁻(M_ext) is a closed achronal Lipschitz hypersurface.",
+     "hypotheses": [
+      "(M, g) a spacetime",
+      "data of the chosen form: completion, open exterior, continuous r, or spherical symmetry with a double-null chart and ℐ⁺_Q",
+      "for (d) ⊆ (c): (i) and (ii) above"
+     ],
+     "locator": {
+      "source": "DR08",
+      "where": "§2.5.1, §2.5.2, §2.5.4; CCH12 §2.4, (2.11); CK26 Definitions 3.9–3.10; Kom13 Theorem 1.1, parts III and VI; Daf05 §3; AKU26 Theorem I part 2; Hin26 Theorem 3.4"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:2.1",
+      "target:3.2",
+      "target:3.5",
+      "roadmap:LorentzianGeometry §3.3",
+      "roadmap:LorentzianGeometry §5.2",
+      "roadmap:LorentzianGeometry §7.1",
+      "roadmap:LorentzianGeometry §7.6"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.escapeRegion.isPastSet",
+       "role": "property",
+       "statement": "J⁻(E) = E; the black-hole region is a future set."
+      },
+      {
+       "name": "TauCeti.chronologicalPast_eq_causalPast_of_isOpen",
+       "role": "equivalence",
+       "statement": "For open M_ext, I⁻(M_ext) = J⁻(M_ext) (push-up)."
+      },
+      {
+       "name": "TauCeti.eventHorizon_achronal",
+       "role": "property",
+       "statement": "∂I⁻(M_ext) is a closed achronal Lipschitz hypersurface with empty edge."
+      },
+      {
+       "name": "TauCeti.escapeRegion.spherical_subset",
+       "role": "comparison",
+       "statement": "Under (i) and (ii), form (d) lies in form (c) for the area radius: u, v do not decrease along causal curves of M, and (i) gives curves to (u′, w_k), w_k ↑ v*(u′), where r → ∞."
+      }
+     ],
+     "tests": [
+      {
+       "name": "minkowski",
+       "kind": "computation",
+       "statement": "Forms (a), (c) and (d) (ũ = arctan(t − r), ṽ = arctan(t + r), U = (−π/2, π/2), v* ≡ π/2) give E = M: no black hole."
+      },
+      {
+       "name": "reissner_nordstrom",
+       "kind": "computation",
+       "statement": "Ingoing chart: dr = g(∂_v + D∂_r, ·) ≤ 0 at zeros of D; E = {r > r₊}, horizon {r = r₊} null."
+      },
+      {
+       "name": "schwarzschild_interior",
+       "kind": "computation",
+       "statement": "g⁻¹(dr, dr) = 1 − 2M/r < 0 for r < 2M: outside E of form (c)."
+      },
+      {
+       "name": "schwarzschild_kruskal",
+       "kind": "computation",
+       "statement": "Kruskal V_K = e^(v/4M), U_K = −e^(−v/4M)(r/2M − 1)e^(r/2M) on r > 0: quotient {V_K > 0, U_K V_K < 1}, U = {arctan U_K < 0}, v* ≡ π/2; form (d) gives E = {r > 2M}, horizon {r = 2M}, as form (c)."
+      },
+      {
+       "name": "minkowski_minus_cone",
+       "kind": "non-example",
+       "statement": "Forms (c) and (d) give E = M, B = ∅ while ℐ⁺ is incomplete: incompleteness does not produce a black-hole region, and Minkowski space (complete, B = ∅) shows completeness does not either."
+      },
+      {
+       "name": "c_larger_than_d",
+       "kind": "non-example",
+       "statement": "Q = (0, 1)², Ω = 1, r = 1 + v/(1 − u): U = ∅, form (d) gives E = ∅, form (c) gives E = M."
+      },
+      {
+       "name": "condition_ii_needed",
+       "kind": "negative",
+       "statement": "χ smooth, 0 on (0, ½], > 0 on (½, 1); Q = ((0, ½) × (0, 2)) ∪ ((0, 1) × (0, 1)), Ω = 1, r = 1 for u < ½ and 1 + χ(u)/(1 − v) for v < 1: U = (½, 1), v* ≡ 1, (¼, 1) is in form (d) but its causal future lies where r ≡ 1; (i) holds, (ii) fails."
+      },
+      {
+       "name": "condition_i_needed",
+       "kind": "negative",
+       "statement": "Same χ and r = 1 + χ(u)/(1 − v) on Q = (0, 1)² ∖ ({½} × [¼, 1)), Ω = 1: U = (½, 1), v* ≡ 1, form (d) gives E = M, but causal curves from (¼, ¼) stay where r ≡ 1; (ii) holds, (i) fails for (¼, ¼) ≤ (¾, ½)."
+      },
+      {
+       "name": "products",
+       "kind": "compatibility",
+       "statement": "On Q × S², J^±(A × S²) = J^±_Q(A) × S², so form (c) for r is the preimage of the quotient form."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "definition",
+     "name": "TauCeti.radiationField",
+     "statement": "For a completion with ℐ⁺ of an (n + 1)-dimensional spacetime and φ on M, the radiation field is the continuous extension to ℐ⁺ of Ω^(−(n−1)/2)φ, when it exists; in spherical symmetry ψ(u) = lim_(v → v*(u)) (rφ)(u, v) for u ∈ U. Replacing Ω by fΩ multiplies it by f^(−(n−1)/2); rφ obeys (R5).",
+     "hypotheses": [
+      "a conformal completion with future null infinity",
+      "φ a function on M"
+     ],
+     "locator": {
+      "source": "AKU26",
+      "where": "(2.19); WaveEquationsOnLorentzianManifolds §11.3 (Minkowski radiation field)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:5.1",
+      "roadmap:WaveEquationsOnLorentzianManifolds §11.1",
+      "roadmap:WaveEquationsOnLorentzianManifolds §11.2",
+      "roadmap:WaveEquationsOnLorentzianManifolds §11.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.radiationField_rescale",
+       "role": "invariance",
+       "statement": "Ω ↦ fΩ multiplies the radiation field by f^(−(n−1)/2)."
+      },
+      {
+       "name": "TauCeti.radiationField_spherical",
+       "role": "equation",
+       "statement": "∂_u∂_v(rφ) = φ∂_u∂_v r − (Ω²r/4)V′(φ)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "minkowski_agreement",
+       "kind": "compatibility",
+       "statement": "Ω_P/(1/r) → (1 + q₀²)^(−1/2): the factor (1 + q₀²)^(−(n−1)/4) of WaveEquationsOnLorentzianManifolds §11.3."
+      },
+      {
+       "name": "spherical_wave",
+       "kind": "computation",
+       "statement": "φ = (F(t − r) − F(t + r))/r, F(s) = 1/(1 + s²): ψ(u) = 1/(1 + u²), ψ(0) = 1."
+      },
+      {
+       "name": "flat_reduced",
+       "kind": "compatibility",
+       "statement": "Minkowski: ∂_u∂_v r = 0, so ∂_u∂_v(rφ) = 0."
+      },
+      {
+       "name": "weight",
+       "kind": "convention",
+       "statement": "n = 3: Ω ↦ 2Ω halves the radiation field."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Singular boundaries",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "TauCeti.IsNakedSingularitySpacetime",
+     "statement": "(a) For a boundary attachment M̄ ⊇ M (open dense), p ∈ M̄ ∖ M is locally naked if a future-directed causal curve γ : (0, 1] → M has γ(σ) → p as σ ↓ 0, and globally naked relative to an escape region E (5.3) if such a curve meets E. (b) A naked-singularity spacetime: the maximal globally hyperbolic development (4.2) of initial data (4.1) with complete ḡ, containing an asymptotically flat null hypersurface (5.2) along which ℐ⁺ is incomplete; restricted form: not E-complete for E of form (a) or (c) or, in spherical symmetry, (d). Weak cosmic censorship takes the data asymptotically flat as well. (b) implies its restricted form.",
+     "hypotheses": [
+      "M̄ a topological space containing M as an open dense subspace",
+      "an Einstein–matter system and initial data with complete ḡ for (b)"
+     ],
+     "locator": {
+      "source": "RSR23",
+      "where": "Definition 1.1 (complete data, no asymptotic flatness of the data); Kom13 Theorem 1.1, part III; An25 §1, Remark 4 and §2.3"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.4",
+      "target:3.5",
+      "target:4.1",
+      "target:4.2",
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "roadmap:LorentzianGeometry §3.2",
+      "roadmap:LorentzianGeometry §3.3",
+      "roadmap:LorentzianGeometry §7.6"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsNakedSingularitySpacetime.restricted",
+       "role": "implication",
+       "statement": "Form (b) implies the restricted form (ℓ_E ≤ ℓ)."
+      },
+      {
+       "name": "TauCeti.IsGloballyNaked.reaches",
+       "role": "implication",
+       "statement": "A globally naked point sends a causal curve to ∂⁺M̃ (form (a)) or to arbitrarily large r (form (c))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "negative_mass",
+       "kind": "computation",
+       "statement": "D = 1 + 2|M|/r, |Riem|² = 48M²/r⁶, r_*(0) = −2|M| log(2|M|) finite: r = 0 locally and globally naked."
+      },
+      {
+       "name": "superextremal_rn",
+       "kind": "computation",
+       "statement": "|e| > M > 0: 1/D integrable at 0, r = 0 globally naked."
+      },
+      {
+       "name": "schwarzschild",
+       "kind": "non-example",
+       "statement": "M > 0: r decreases along future causal curves in r < 2M, so r = 0 is not locally naked."
+      },
+      {
+       "name": "minkowski_minus_cone",
+       "kind": "non-example",
+       "statement": "A development of flat data on {t = −1} with incomplete ℐ⁺, but not maximal."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "TauCeti.IsInextendibleAcrossNull",
+     "statement": "C^(0,1)_loc (locally Lipschitz components) and C^(1,1)_loc (C¹ with locally Lipschitz derivatives) continuous Lorentzian metrics; Γ-extensions as in SemiRiemannianFoundations §2.7 with g̃ of class Γ; a smooth hypersurface N is null for continuous g̃ if g̃|TN is degenerate. For a C⁰-extension ι and a smooth null N ⊆ ∂ι(M): (a) Γ-inextendible across N if no Γ-extension ι′ and timelike geodesic γ : [0, σ₀) → M (maximal) have ι ∘ γ with a limit point on N and ι′ ∘ γ with a limit point in M̃′ ∖ ι′(M); weak null singularity of class Γ (default C^(1,1)_loc). (b) Christoffel symbols not locally square integrable at q ∈ N: in a chart at q, ∫ over ι(M) ∩ W of Σ|Γ^k_ij|² = ∞ for every neighbourhood W; gauge form if at every point of N. C^(0,1)_loc ⇒ C^(1,1)_loc ⇒ C² inextendibility; (b) is chart independent and fails where g̃ is C^(0,1)_loc.",
+     "hypotheses": [
+      "(M, g) a smooth spacetime",
+      "ι : M → M̃ a C⁰-extension (g̃ continuous)",
+      "N ⊆ ∂ι(M) a smooth hypersurface of M̃, null for g̃"
+     ],
+     "locator": {
+      "source": "Sbi26",
+      "where": "Definitions 1.1–1.2; §2.1.2 (p. 6); Luk18 §1 and Theorem 1"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:4.2",
+      "roadmap:LorentzianGeometry §1.3",
+      "roadmap:LorentzianGeometry §4.2",
+      "roadmap:LorentzianGeometry §7.4",
+      "roadmap:SemiRiemannianFoundations §2.7",
+      "roadmap:SemiRiemannianFoundations §3.2",
+      "tauceti:TauCeti.Manifold.ContMDiffNondegenerateMetric.IsExtension",
+      "mathlib:LocallyLipschitzOn",
+      "mathlib:MeasureTheory.MemLp"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsInextendibleAcrossNull.mono",
+       "role": "monotonicity",
+       "statement": "C^(0,1)_loc-inextendible ⇒ C^(1,1)_loc-inextendible ⇒ C²-inextendible across N."
+      },
+      {
+       "name": "TauCeti.christoffel_notSqIntegrable_chart_indep",
+       "role": "invariance",
+       "statement": "Condition (b) does not depend on the smooth chart at q."
+      },
+      {
+       "name": "TauCeti.christoffel_sqIntegrable_of_lipschitz",
+       "role": "implication",
+       "statement": "If g̃ is C^(0,1)_loc near q, the Christoffel symbols are bounded near q, so (b) fails."
+      }
+     ],
+     "tests": [
+      {
+       "name": "half_space",
+       "kind": "non-example",
+       "statement": "{t < x} ⊂ ℝ^(1,1), N = {t = x}: smooth extension, both forms fail."
+      },
+      {
+       "name": "sqrt_profile",
+       "kind": "computation",
+       "statement": "−du dv + r²γ, r = 1 + u(v₀ − v)^(1/2): Γ^u_AB = 2r∂_v r γ_AB, ∫(∂_v r)²dv = (u²/4)∫(v₀ − v)⁻¹dv = ∞; gauge form holds."
+      },
+      {
+       "name": "threshold",
+       "kind": "convention",
+       "statement": "−2du dv + (1 + |u|^α)(dx² + dy²): (b) iff 0 < α ≤ ½; L¹ would give α > 0, boundedness α ≥ 1."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "LorentzianGeometry",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§2.1",
+    "§2.2",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§5.2",
+    "§5.4",
+    "§7.1",
+    "§7.2",
+    "§7.3",
+    "§7.4",
+    "§7.6",
+    "§8.2"
+   ],
+   "what": "Time cones and causal type of subspaces, model spacetimes, time orientations, causal curves and relations, conformal transport, spacelike and null hypersurfaces with double null foliations and corners, generators and expansion, push-up, conformal affine parameters, achronal boundaries, Cauchy surfaces, global hyperbolicity, continuous inextendibility, domains of dependence in subsets of manifolds with boundary, Raychaudhuri."
+  },
+  {
+   "roadmap": "SemiRiemannianFoundations",
+   "sections": [
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§3.2"
+   ],
+   "what": "Curvature conventions, Einstein tensor and contracted Bianchi identity, warped products, C^l extensions, geodesics and their uniqueness."
+  },
+  {
+   "roadmap": "EinsteinConstraintEquations",
+   "sections": [
+    "§1.1",
+    "§5.1",
+    "§11.1",
+    "§11.3"
+   ],
+   "what": "Initial data sets, constraint map, induced data and cosmological constant, weighted asymptotically Euclidean data (interface Check), Einstein–scalar and Einstein–Maxwell sources."
+  },
+  {
+   "roadmap": "PositiveMass",
+   "sections": [
+    "§0.1"
+   ],
+   "what": "Asymptotically Euclidean ends and finite-ended structures, for asymptotically flat data (4.1)."
+  },
+  {
+   "roadmap": "WaveEquationsOnLorentzianManifolds",
+   "sections": [
+    "§1.3",
+    "§10.2",
+    "§11.1",
+    "§11.2",
+    "§11.3",
+    "Layer 10"
+   ],
+   "what": "The sign of □_g, Klein–Gordon operator, Hodge star and codifferential, the Maxwell stress, conformal covariance, the Penrose compactification and the Minkowski radiation field; planned addition: Maxwell's equations without global hyperbolicity, §10.4, the last section of Layer 10."
+  }
+ ],
+ "consumers": [],
+ "gaps": [
+  {
+   "slug": "maxwell-without-global-hyperbolicity",
+   "title": "Maxwell's equations without global hyperbolicity",
+   "neededBy": [
+    "1.2"
+   ],
+   "detail": "WaveEquationsOnLorentzianManifolds Layer 10 assumes throughout that M is globally hyperbolic, but Maxwell's equations and the Maxwell stress are local. The Einstein–Maxwell–scalar system of 1.2 must be posed on spacetimes that are not globally hyperbolic: Boyer–Lindquist blocks and Kerr-star extensions (3.1–3.2) and the maximal developments containing them. The addition, cited as WaveEquationsOnLorentzianManifolds §10.4, the next free id at the end of Layer 10, states for an arbitrary spacetime of dimension N ≥ 2, dropping the standing hypothesis of the layer: a 2-form F and a current j satisfy Maxwell's equations if dF = 0 and δF = j (δ from §1.3), which forces δj = 0; T_μν = F_μαF_ν^α − ¼g_μνF_αβF^αβ is symmetric with trace (1 − N/4)F_αβF^αβ, satisfies the dominant energy condition pointwise (T(u, u) = ½(|E|² + |B|²) for unit timelike u, in any dimension), and ∇^μT_μν = −F_ναj^α when dF = 0 and δF = j; on a globally hyperbolic spacetime these are the equations of §10.1 and the tensor of §10.2. Route: the computations of §10.2 are pointwise (dominant energy, Hawking–Ellis Chapter 4) or local (the divergence, using ∇_νF_αβ = −∇_αF_βν − ∇_βF_να from dF = 0) and use no Cauchy surface.",
+   "needs": "Maxwell's equations and the Maxwell energy–momentum tensor, with its trace, dominant energy condition and divergence identity, on spacetimes that need not be globally hyperbolic.",
+   "supplier": "WaveEquationsOnLorentzianManifolds",
+   "section": "Layer 10: the Maxwell and Proca equations"
+  }
+ ]
+}
