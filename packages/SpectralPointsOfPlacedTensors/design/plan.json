@@ -1,0 +1,1814 @@
+{
+  "roadmap": "SpectralPointsOfPlacedTensors",
+  "title": "Spectral points of placed tensors",
+  "parent": null,
+  "summary": "Spectral points of Strassen's asymptotic spectrum of tensors as geometric objects once tensor legs sit at sites of a pseudometric space, with no existence hypothesis: grouping, labels, wires and placed tensors; strict comparison for every Strassen preorder; span and curve lemmas, border restriction over an extension field, degenerations and Strassen's combinatorial degeneration of ⟨h, h, h⟩; prices and the normalisation lemma; price systems, finite models and price embeddings; wire systems, the upper price, rules (R1)-(R10) and the half-perimeter width; intersecting submodular set functions and the shared-bit laws (monotonicity, copying inequality, intersecting submodularity, triangle bound); the first intrinsic volume of finite point sets, density of triangle support functions and its five-law characterisation; the crossing tensor and the four-point criterion; three sites.",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "1",
+      "title": "Grouping, labels and the restriction calculus",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "construction",
+          "name": "CoordTensor.group",
+          "statement": "For a map σ : I → J of finite types, the grouped tensor σ_*T on J has at j the product of the dimensions of T over the fibre σ⁻¹(j) (1 on an empty fibre), with coordinates decoded through a fixed order of each fibre; padding is the injective case.",
+          "hypotheses": [
+            "Fintype I",
+            "Fintype J",
+            "σ : I → J",
+            "T : TauCeti.CoordTensor K I"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Sections 2.1 and 2.2 (pp. 7-9): grouping factors and indices at a party, used without a number"
+          },
+          "prerequisites": [
+            "roadmap:AsymptoticSpectra §3.1",
+            "tauceti:TauCeti.CoordTensor",
+            "tauceti:TauCeti.CoordTensor.restrictLE",
+            "tauceti:TauCeti.CoordTensor.antisymmRel_restrictLE_of_coeff_eq",
+            "mathlib:Fintype.equivFin",
+            "mathlib:finPiFinEquiv"
+          ],
+          "api": [
+            {
+              "name": "CoordTensor.group_restrictLE",
+              "role": "monotonicity",
+              "statement": "U ≤ T implies σ_*U ≤ σ_*T."
+            },
+            {
+              "name": "CoordTensor.group_mul",
+              "role": "compatibility",
+              "statement": "σ_*(T ⊗ U) ≈ σ_*T ⊗ σ_*U; σ_*(T ⊕ U) ≈ σ_*T ⊕ σ_*U; σ_*(T + U) = σ_*T + σ_*U for T, U of one format."
+            },
+            {
+              "name": "CoordTensor.group_comp",
+              "role": "functoriality",
+              "statement": "(τ ∘ σ)_*T ≈ τ_*(σ_*T), and grouping along the identity is ≈ T; σ_* of a nonzero tensor is nonzero."
+            },
+            {
+              "name": "CoordTensor.flatRank_group",
+              "role": "computation",
+              "statement": "flatRank S (σ_*T) = flatRank (σ⁻¹ S) T."
+            }
+          ],
+          "tests": [
+            {
+              "name": "group_flattening",
+              "kind": "computation",
+              "statement": "Grouping parties 2 and 3 of a three-party tensor gives its flattening matrix across {1}, of rank flatRank {1} T."
+            },
+            {
+              "name": "group_not_reflect",
+              "kind": "non-example",
+              "statement": "With 2 and 3 grouped, E_13(2) and E_12(2) both group to ⟨2⟩, but E_13(2) is not a restriction of E_12(2) (across {3} their flattening ranks are 2 and 1, and restriction does not raise flattening ranks)."
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "definition",
+          "name": "CoordTensor.sharedLabel",
+          "statement": "For nonempty S ⊆ J and q ≥ 1, Δ_S(q) has dimension q on S and 1 elsewhere and coordinate 1 where all indices at S agree; E_ab(q) = Δ_S(q) for S = {a, b}, a ≠ b. Labels and wires satisfy the restriction and flattening laws listed in the API, and mmTensor K n ≈ E_01(n) ⊗ E_12(n) ⊗ E_20(n).",
+          "hypotheses": [
+            "Fintype J",
+            "S : Finset J",
+            "S.Nonempty",
+            "1 ≤ q"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Section 2.2 (p. 7): diagonals, wires and the label law"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "roadmap:AsymptoticSpectra §3.1",
+            "roadmap:AsymptoticSpectra §3.3",
+            "mathlib:Nat.unaryCast"
+          ],
+          "api": [
+            {
+              "name": "CoordTensor.sharedLabel_univ",
+              "role": "computation",
+              "statement": "Δ_J(q) ≈ ⟨q⟩, Δ_S(1) ≈ ⟨1⟩, and Δ_S(q) ≈ ⟨1⟩ for a single party S."
+            },
+            {
+              "name": "CoordTensor.sharedLabel_mul",
+              "role": "compatibility",
+              "statement": "Δ_S(q) ⊗ Δ_S(q′) ≈ Δ_S(qq′) and Δ_S(q) ≤ Δ_S(q′) for q ≤ q′."
+            },
+            {
+              "name": "CoordTensor.sharedLabel_mono",
+              "role": "monotonicity",
+              "statement": "Δ_S(q) ≤ Δ_S′(q) for nonempty S ⊆ S′, and E_ac(q) ≤ E_ab(q) ⊗ E_bc(q)."
+            },
+            {
+              "name": "CoordTensor.flatRank_wires",
+              "role": "computation",
+              "statement": "flatRank A (Δ_S(q)) is q if S meets A and its complement, else 1; for a product of wires it is the product of the levels of the wires with one end in A."
+            },
+            {
+              "name": "mmTensor_equiv_wires",
+              "role": "characterisation",
+              "statement": "mmTensor K n ≈ E_01(n) ⊗ E_12(n) ⊗ E_20(n) on Fin 3."
+            }
+          ],
+          "tests": [
+            {
+              "name": "flatRank_two_wires",
+              "kind": "computation",
+              "statement": "On {1, 2, 3}, E_12(2) ⊗ E_23(2) has flattening ranks 2, 4, 2 across {1}, {2}, {3}."
+            },
+            {
+              "name": "wire_not_le_wire",
+              "kind": "non-example",
+              "statement": "E_ab(2) is not a restriction of E_ac(2) for distinct a, b, c: flattening ranks across {b} are 2 and 1."
+            },
+            {
+              "name": "sharedLabel_singleton",
+              "kind": "degenerate",
+              "statement": "For S = {a}, Δ_S(q) is the all-ones vector at a and ≈ ⟨1⟩."
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "definition",
+          "name": "PlacedTensor",
+          "statement": "A placed tensor is a finite type I of legs, a tensor T on I and a placement x : I → X; its grouped tensor T_x lives on the finite set x(I), padded to any finite S ⊇ x(I). Same legs, dimensions and placement mean one format; products are Kronecker products on I ⊕ I′ of paddings; the n-th power is (T^⊗n, x).",
+          "hypotheses": [
+            "X : Type*",
+            "Fintype I",
+            "x : I → X"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Section 2.2 (p. 8): placements"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2"
+          ],
+          "api": [
+            {
+              "name": "PlacedTensor.group_mul",
+              "role": "compatibility",
+              "statement": "(T ⊗ U)_x ≈ T_x ⊗ U_x; the product of placed tensors groups to the product of grouped tensors up to ≈."
+            },
+            {
+              "name": "PlacedTensor.group_sum",
+              "role": "compatibility",
+              "statement": "(Σ T_i)_x = Σ (T_i)_x for one format, and U ≤ T gives U_x ≤ T_x."
+            },
+            {
+              "name": "PlacedTensor.group_map",
+              "role": "functoriality",
+              "statement": "Grouping T_x along f : X → Y gives T_(f ∘ x) up to ≈."
+            },
+            {
+              "name": "PlacedTensor.ungroup",
+              "role": "characterisation",
+              "statement": "A tensor of the grouped format of (T, x) is the grouping of exactly one placed tensor of that format."
+            }
+          ],
+          "tests": [
+            {
+              "name": "one_site",
+              "kind": "degenerate",
+              "statement": "A nonzero placed tensor with all legs at one site groups to a tensor ≈ ⟨1⟩."
+            },
+            {
+              "name": "two_legs_wire",
+              "kind": "computation",
+              "statement": "Two legs of dimension q at sites a ≠ b with coordinate 1 on equal indices group to E_ab(q)."
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "kind": "theorem",
+          "name": "CoordTensor.restrictLE_calculus",
+          "statement": "Over every commutative ring: restriction is a preorder compatible with ⊗, ⊕ and grouping; summing a leg against a vector and contracting two equal-dimensional legs at one party are restrictions; moving leg i₀ of dimension q from a to b gives T_y ≤ T_x ⊗ E_ab(q) and T_x ≤ T_y ⊗ E_ab(q); on a nonempty party type an ordinary sum of tensors of one format is a restriction of their direct sum.",
+          "hypotheses": [
+            "CommRing K",
+            "Fintype J",
+            "Nonempty J (for ordinary sums)"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Sections 2.1-2.2 (pp. 7-9): restriction, moving an index by a wire before display (2.2), ordinary sums as restrictions of direct sums"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:1.3",
+            "tauceti:TauCeti.CoordTensor.restrictLE_refl",
+            "tauceti:TauCeti.CoordTensor.restrictLE.trans",
+            "tauceti:TauCeti.CoordTensor.restrictLE.add",
+            "tauceti:TauCeti.CoordTensor.restrictLE.mul"
+          ],
+          "api": [
+            {
+              "name": "PlacedTensor.restrictLE_moveLeg",
+              "role": "transport",
+              "statement": "T_y ≤ T_x ⊗ E_ab(q) and T_x ≤ T_y ⊗ E_ab(q) when y moves one leg of dimension q from a to b."
+            },
+            {
+              "name": "CoordTensor.sum_restrictLE_directSum",
+              "role": "comparison",
+              "statement": "T₁ + ⋯ + T_m ≤ T₁ ⊕ ⋯ ⊕ T_m for tensors of one format on a nonempty party type."
+            }
+          ],
+          "tests": [
+            {
+              "name": "sum_one",
+              "kind": "degenerate",
+              "statement": "m = 1 is reflexivity; T + (−T) = 0 is still a restriction."
+            },
+            {
+              "name": "diag_two",
+              "kind": "computation",
+              "statement": "e₀ ⊗ e₀ + e₁ ⊗ e₁ = ⟨2⟩ is a restriction of ⟨1⟩ ⊕ ⟨1⟩ ≈ ⟨2⟩."
+            }
+          ]
+        },
+        {
+          "id": "1.5",
+          "kind": "theorem",
+          "name": "CoordTensor.sum_restrictLE_mul_sharedLabel",
+          "statement": "If U₁, …, U_m of one format are restrictions of T on J, then U₁ + ⋯ + U_m ≤ T ⊗ Δ_J(m); if the restriction matrices agree outside a nonempty S ⊆ J, then U₁ + ⋯ + U_m ≤ T ⊗ Δ_S(m).",
+          "hypotheses": [
+            "Fintype J",
+            "∀ i, U i ≤ T",
+            "S.Nonempty"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor, multiplexing lemma (context only)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "label_needed",
+              "kind": "non-example",
+              "statement": "e₀ ⊗ e₀ and e₁ ⊗ e₁ are restrictions of ⟨1⟩ but their sum ⟨2⟩ is not; it is a restriction of ⟨1⟩ ⊗ Δ_J(2)."
+            },
+            {
+              "name": "S_univ",
+              "kind": "compatibility",
+              "statement": "With S = J the second statement is the first."
+            }
+          ]
+        },
+        {
+          "id": "1.6",
+          "kind": "theorem",
+          "name": "CoordTensor.restrictLE_slice",
+          "statement": "For u ∈ J and J ∖ {u} = B ⊔ C, T ≤ T^(C→u) ⊗ T^(B→u) by one linear map at u and identities elsewhere, where T^(C→u) groups the legs at C into u.",
+          "hypotheses": [
+            "Fintype J",
+            "u ∈ J",
+            "Disjoint B C",
+            "B ∪ C = J ∖ {u}"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "file SliceRestriction.lean (context only)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "slice_wire",
+              "kind": "computation",
+              "statement": "For T = E_bc(q), B = {b}, C = {c}: E_bc(q) ≤ E_bu(q) ⊗ E_uc(q)."
+            },
+            {
+              "name": "slice_empty",
+              "kind": "degenerate",
+              "statement": "With C = ∅, T^(C→u) = T and T^(B→u) is a nonzero vector at u."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Strict comparison",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "theorem",
+          "name": "IsStrassenPreorder.exists_pow_le_unaryCast_mul_pow",
+          "statement": "If ≤ is a Strassen preorder, b is not below 0 and φ(a) < φ(b) for every φ in the asymptotic spectrum, then there is k ≥ 1 with aⁿ ≤ ⟨k⟩·bⁿ for every n.",
+          "hypotheses": [
+            "TauCeti.IsStrassenPreorder le",
+            "¬ le b 0",
+            "∀ φ ∈ TauCeti.asymptoticSpectrum le, φ a < φ b"
+          ],
+          "locator": {
+            "source": "Fri21",
+            "where": "Corollary 2.18, final assertion, with Definition 2.4; Str88 Corollary 2.6 and Theorem 2.4; OAI26 Lemma 2.2 (pp. 9-10)"
+          },
+          "prerequisites": [
+            "roadmap:AsymptoticSpectra §1.2",
+            "roadmap:AsymptoticSpectra §1.3",
+            "tauceti:TauCeti.IsStrassenPreorder",
+            "tauceti:TauCeti.asympLE",
+            "tauceti:TauCeti.asymptoticSpectrum",
+            "tauceti:TauCeti.AsymptoticSpectrum.map_unaryCast",
+            "tauceti:TauCeti.AsymptoticSpectrum.map_npowRec"
+          ],
+          "api": [
+            {
+              "name": "IsStrassenPreorder.exists_margin",
+              "role": "auxiliary",
+              "statement": "Compactness gives ℓ ≥ 1 with (ℓ + 1)φ(a) ≤ ℓφ(b) on the whole spectrum."
+            },
+            {
+              "name": "IsStrassenPreorder.asymptoticSpectrum_nonempty",
+              "role": "auxiliary",
+              "statement": "The asymptotic spectrum of a Strassen preorder is nonempty."
+            }
+          ],
+          "tests": [
+            {
+              "name": "nat_order",
+              "kind": "computation",
+              "statement": "On ℕ (TauCeti.isStrassenPreorder_le) the spectrum is the identity and a < b gives k = 1."
+            },
+            {
+              "name": "margin_two_three",
+              "kind": "computation",
+              "statement": "a = ⟨2⟩, b = ⟨3⟩: η = 1, r = 3, ℓ = 3 and 4·2 = 8 ≤ 9 = 3·3."
+            },
+            {
+              "name": "spectrum_nonempty",
+              "kind": "degenerate",
+              "statement": "An empty spectrum would give 1 ≲ 0, hence ⟨1⟩ ≤ ⟨0⟩, against unaryCast_le_iff."
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "theorem",
+          "name": "CoordTensor.exists_pow_restrictLE_of_lt",
+          "statement": "For J with at least two parties and Y nonzero, if F(X) < F(Y) at every spectral point on J, then X^⊗m ≤ k·Y^⊗m for some k ≥ 1 and all m ≥ 1; every spectral point has 1 ≤ F(T) ≤ R(T) for nonzero T, F(0) = 0, and is constant on ≈-classes.",
+          "hypotheses": [
+            "2 ≤ Fintype.card J",
+            "Y ≠ 0",
+            "∀ F ∈ TauCeti.asymptoticSpectrum restrictLE, F X < F Y"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Lemma 2.2 (pp. 9-10); Fri21 Corollary 2.18 (published form)"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "roadmap:AsymptoticSpectra §3.1",
+            "tauceti:TauCeti.CoordTensor.restrictLE_unaryCast_iff",
+            "tauceti:TauCeti.CoordTensor.tensorRank_eq_sInf_restrictLE_unaryCast",
+            "tauceti:TauCeti.AsymptoticSpectrum.map_eq_of_antisymmRel"
+          ],
+          "api": [
+            {
+              "name": "CoordTensor.one_le_spectralPoint",
+              "role": "bound",
+              "statement": "1 ≤ F(T) ≤ R(T) for nonzero T."
+            },
+            {
+              "name": "CoordTensor.restrictLE_zero_iff",
+              "role": "characterisation",
+              "statement": "T ≤ 0 iff every coordinate of T vanishes."
+            }
+          ],
+          "tests": [
+            {
+              "name": "matrices",
+              "kind": "compatibility",
+              "statement": "On two parties the only spectral point is matrix rank and k = 1 works."
+            },
+            {
+              "name": "zero_not_ge_one",
+              "kind": "non-example",
+              "statement": "⟨1⟩ ≤ T fails for the zero tensor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Powers, Zariski closure and degeneration",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "theorem",
+          "name": "pow_mem_span_pow_of_mem_zariskiClosure",
+          "statement": "For finite Z with N elements and n ≥ 1: dim Sym^n(K^Z) = C(n + N − 1, n) ≤ (n + 1)^N; if u is in the Zariski closure of A ⊆ K^Z then u^⊗n is in the span of the a^⊗n, a ∈ A; an element of the span of n-th powers is a combination of at most C(n + N − 1, n) of them; for K infinite and c : K → K^Z polynomial with c(z) ∈ A for z ≠ 0, c(0) is in the Zariski closure of A and c(0)^⊗n is a combination of at most C(n + N − 1, n) powers c(z)^⊗n, z ≠ 0.",
+          "hypotheses": [
+            "Fintype Z",
+            "1 ≤ n",
+            "Infinite K (curve lemma only)"
+          ],
+          "locator": {
+            "source": "CHNVZ25",
+            "where": "Lemma 2.3 and the proof of Theorem 2.2 (Section 2, over an arbitrary field); filed §8 and the span lemma of filed §3"
+          },
+          "prerequisites": [
+            "mathlib:MvPolynomial.zeroLocus",
+            "mathlib:MvPolynomial.vanishingIdeal",
+            "mathlib:Sym.card_sym_eq_choose",
+            "mathlib:Polynomial.eq_zero_of_infinite_isRoot"
+          ],
+          "api": [
+            {
+              "name": "finrank_symTensors",
+              "role": "computation",
+              "statement": "dim Sym^n = C(n + N − 1, n) ≤ (n + 1)^N."
+            },
+            {
+              "name": "exists_comb_pow_card_le",
+              "role": "bound",
+              "statement": "A vector in the span of n-th powers is a combination of at most C(n + N − 1, n) of them."
+            },
+            {
+              "name": "mem_zariskiClosure_of_polynomial_curve",
+              "role": "characterisation",
+              "statement": "Curve lemma over an infinite field."
+            }
+          ],
+          "tests": [
+            {
+              "name": "dim_sym2",
+              "kind": "computation",
+              "statement": "N = 2, n = 2: dim Sym² = 3 = C(3, 2) ≤ 9."
+            },
+            {
+              "name": "span_lemma_Q",
+              "kind": "computation",
+              "statement": "Over ℚ, (1, 0)^⊗2 = 3·(1, 1)^⊗2 − 3·(1, 2)^⊗2 + (1, 3)^⊗2."
+            },
+            {
+              "name": "curve_F2",
+              "kind": "non-example",
+              "statement": "Over 𝔽₂, c(z) = (z, 1) has c(1) ∈ A = {(1, 1)} but c(0) = (0, 1) is not in the Zariski closed set A."
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "theorem",
+          "name": "spectralPoint_le_of_mem_zariskiClosure",
+          "statement": "If F is a spectral point on J and F ≤ b on a set A of tensors of one format, then F(U) ≤ b for every U of that format in the Zariski closure of A.",
+          "hypotheses": [
+            "2 ≤ Fintype.card J",
+            "F ∈ TauCeti.asymptoticSpectrum restrictLE",
+            "∀ T ∈ A, F T ≤ b"
+          ],
+          "locator": {
+            "source": "CHNVZ25",
+            "where": "Theorem 2.2 and Corollary 2.4 with Definition 2.1 (Section 2, arbitrary field); OAI26 Lemma 2.1 (p. 9)"
+          },
+          "prerequisites": [
+            "target:1.4",
+            "target:2.2",
+            "target:3.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "W_closure",
+              "kind": "computation",
+              "statement": "Over ℚ, W (up to relabelling) is the value at 0 of ε ↦ ε⁻¹((e₀ + εe₁)^⊗3 − e₀^⊗3), of rank ≤ 2 for ε ≠ 0, so F(W) ≤ 2."
+            },
+            {
+              "name": "finite_field",
+              "kind": "degenerate",
+              "statement": "Over a finite field every subset is Zariski closed, so the statement is empty there."
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "kind": "theorem",
+          "name": "spectralPoint_le_of_mem_zariskiClosure_restrictions",
+          "statement": "Let S, T be tensors on J over K and E ⊇ K a field. If T lies in the Zariski closure over E of the restrictions of S by matrices over E, then F(T) ≤ F(S) for every spectral point F on J over K.",
+          "hypotheses": [
+            "2 ≤ Fintype.card J",
+            "Algebra K E",
+            "T ∈ closure over E of {A·S}"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Lemma 2.3 (pp. 10-11) for the algebraically closed route that this replaces; profile descent written here"
+          },
+          "prerequisites": [
+            "target:1.4",
+            "target:2.2",
+            "target:3.1"
+          ],
+          "api": [
+            {
+              "name": "pow_eq_sum_profiles",
+              "role": "auxiliary",
+              "statement": "(A·S)^⊗n is an E-combination of the K-tensors (⊗_p P_(μ_p))·S^⊗n over profiles μ, polynomially many in n."
+            },
+            {
+              "name": "mem_span_of_mem_span_extension",
+              "role": "auxiliary",
+              "statement": "A K-vector in the E-span of K-vectors lies in their K-span."
+            }
+          ],
+          "tests": [
+            {
+              "name": "E_eq_K",
+              "kind": "compatibility",
+              "statement": "With E = K and A the restrictions of S, 3.3 is 3.2 with b = F(S)."
+            },
+            {
+              "name": "profile_count",
+              "kind": "computation",
+              "statement": "S = ⟨2⟩, T of format (2, 2, 2): C(n + 3, n)³ profiles, 64 for n = 1."
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "kind": "theorem",
+          "name": "spectralPoint_le_of_isDegeneration",
+          "statement": "If T is a degeneration of S of degree h (matrices over K[X] send S to X^h·T plus higher terms), then F(T) ≤ F(S) at every spectral point; in particular F(T) ≤ borderRank T and F(W) ≤ 2 on three parties.",
+          "hypotheses": [
+            "2 ≤ Fintype.card J",
+            "IsDegeneration T S h"
+          ],
+          "locator": {
+            "source": "CVZ23",
+            "where": "Remarks 1.2 and 1.3 (pp. 6-7); CVZ19 Theorem 1.1.8"
+          },
+          "prerequisites": [
+            "target:3.1",
+            "target:3.3",
+            "tauceti:TauCeti.CoordTensor.HasBorderDecomposition",
+            "tauceti:TauCeti.CoordTensor.borderRank",
+            "roadmap:BilinearComplexityAndBorderRank §2.1",
+            "roadmap:BilinearComplexityAndBorderRank §2.3",
+            "mathlib:RatFunc"
+          ],
+          "api": [
+            {
+              "name": "CoordTensor.IsDegeneration",
+              "role": "definition",
+              "statement": "T is a degeneration of S of degree h; restriction is h = 0."
+            },
+            {
+              "name": "isDegeneration_of_hasBorderDecomposition",
+              "role": "comparison",
+              "statement": "An approximate decomposition of degree h with r terms is a degeneration of ⟨r⟩ of degree h."
+            },
+            {
+              "name": "spectralPoint_le_borderRank",
+              "role": "bound",
+              "statement": "F(T) ≤ borderRank T."
+            }
+          ],
+          "tests": [
+            {
+              "name": "W_flattening",
+              "kind": "computation",
+              "statement": "Flattening ranks of W across one party are 2, so F(W) ≤ 2 is attained."
+            },
+            {
+              "name": "no_party",
+              "kind": "non-example",
+              "statement": "With no party, ℚ → ℝ is additive, multiplicative and monotone, and 1/2 has border rank 0 (junk), so a party is needed."
+            },
+            {
+              "name": "W_degree_one",
+              "kind": "computation",
+              "statement": "The two-term approximate decomposition of W of degree 1 is a degeneration of ⟨2⟩ of degree 1."
+            }
+          ]
+        },
+        {
+          "id": "3.5",
+          "kind": "theorem",
+          "name": "isDegeneration_unaryCast_mmTensor",
+          "statement": "For 0 ≤ q ≤ 3(h − 1), ⟨|Φ_q|⟩ with Φ_q = {(i, j, k) : i + j + k = q} is a degeneration of ⟨h, h, h⟩ = mmTensor K h over every field; hence F(⟨h, h, h⟩) ≥ |Φ_q| for every spectral point on three parties, |Φ_(h−1)| = h(h + 1)/2 and max_q |Φ_q| = ⌈3h²/4⌉.",
+          "hypotheses": [
+            "1 ≤ h",
+            "q ≤ 3 * (h - 1)"
+          ],
+          "locator": {
+            "source": "Str87",
+            "where": "Lemma 6.5 (pp. 437-438), Theorem 6.6 (p. 438), Corollary 6.7 (p. 439)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.4",
+            "target:3.4",
+            "roadmap:AsymptoticSpectra §3.3"
+          ],
+          "api": [
+            {
+              "name": "strassen_weights",
+              "role": "auxiliary",
+              "statement": "a(i, j) + b(j, k) + c(k, i) = (i + j + k − q)² for the weights of Str87 Theorem 6.6."
+            },
+            {
+              "name": "card_diagonal",
+              "role": "computation",
+              "statement": "|Φ_(h−1)| = C(h + 1, 2)."
+            },
+            {
+              "name": "card_max",
+              "role": "computation",
+              "statement": "max_q |Φ_q| = ⌈3h²/4⌉, attained at q = ⌊3(h − 1)/2⌋."
+            }
+          ],
+          "tests": [
+            {
+              "name": "h_two",
+              "kind": "computation",
+              "statement": "h = 2: |Φ_q| = 1, 3, 3, 1, maximum 3 = ⌈3⌉."
+            },
+            {
+              "name": "h_three",
+              "kind": "computation",
+              "statement": "h = 3: |Φ_q| = 1, 3, 6, 7, 6, 3, 1, maximum 7 = ⌈27/4⌉."
+            },
+            {
+              "name": "support_not_free",
+              "kind": "non-example",
+              "statement": "For h ≥ 2 the whole support is not free: (i, j) does not determine k."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "Prices on a finite party set",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "definition",
+          "name": "IsPrice",
+          "statement": "A price on J is H : CoordTensor K J → ℝ, monotone under restriction, additive under ⊗ and with a sum constant c ≥ 0 (H(T + U) ≤ max(H T, H U) + c for nonzero T, U, T + U of one format), all on nonzero tensors; δ_H(S) = H(Δ_S(2)), scale δ_H(J), wire function d_H, H(T; x) = H(T_x).",
+          "hypotheses": [
+            "2 ≤ Fintype.card J"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Section 2.1 (p. 7): prices as log2 of spectral points; Section 2.2 (p. 8): prices of placements"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.3",
+            "target:1.4"
+          ],
+          "api": [
+            {
+              "name": "IsPrice.nonneg",
+              "role": "bound",
+              "statement": "H(⟨1⟩) = 0 and H(T) ≥ 0 for nonzero T."
+            },
+            {
+              "name": "IsPrice.sharedBit",
+              "role": "definition",
+              "statement": "δ_H(S) = H(Δ_S(2)); d_H(a, b) = δ_H({a, b}) for a ≠ b and 0 on the diagonal."
+            }
+          ],
+          "tests": [
+            {
+              "name": "flatRank_price",
+              "kind": "computation",
+              "statement": "log₂ flatRank A is a price with sum constant 1, scale 1 and the cut pseudometric as wire function."
+            },
+            {
+              "name": "average_no_sum_constant",
+              "kind": "non-example",
+              "statement": "The average of log₂ flattening ranks across {1} and {2} is (log₂ N)/2 on T = Σ e_i ⊗ e₀ ⊗ e_i and on U = Σ e₀ ⊗ e_j ⊗ e_j, but log₂ N on T + U."
+            },
+            {
+              "name": "square",
+              "kind": "non-example",
+              "statement": "The geometric mean of the midline flattening ranks is √2 on each binary wire and 3, not 2√2, on their direct sum."
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "theorem",
+          "name": "IsPrice.eq_scale_mul_log",
+          "statement": "For a price H of scale δ: H(Δ_J(q)) = δ·log₂ q; δ = 0 gives H = 0 on nonzero tensors; δ > 0 makes 2^(H/δ), extended by 0, a spectral point; conversely c·log₂ F is a price of scale c with sum constant c.",
+          "hypotheses": [
+            "IsPrice H"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Section 2.2, normalisation on subsets (p. 8); OAI26lib (sum-constant form, context only)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.4",
+            "target:2.2",
+            "target:4.1",
+            "roadmap:AsymptoticSpectra §3.1",
+            "tauceti:TauCeti.asymptoticSpectrum"
+          ],
+          "api": [
+            {
+              "name": "IsPrice.map_unit",
+              "role": "computation",
+              "statement": "H(⟨q⟩) = δ·log₂ q."
+            },
+            {
+              "name": "isPrice_log",
+              "role": "converse",
+              "statement": "c·log₂ F is a price with sum constant c."
+            }
+          ],
+          "tests": [
+            {
+              "name": "zero_price",
+              "kind": "degenerate",
+              "statement": "The zero function is a price of scale 0."
+            },
+            {
+              "name": "square_needs_sum_constant",
+              "kind": "non-example",
+              "statement": "The average of log₂ midline flattening ranks is monotone and additive with scale 1, but 2^H is √2, √2 and 3 on the two wires and their direct sum."
+            },
+            {
+              "name": "binomial_blocks",
+              "kind": "computation",
+              "statement": "For T = U = ⟨1⟩, (T ⊕ U)^⊗n ≈ ⟨2ⁿ⟩ and P_k ≈ ⟨C(n, k)⟩."
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "kind": "theorem",
+          "name": "IsPrice.laws",
+          "statement": "For a price H and nonempty S ⊆ J: H(Δ_S(q)) = δ_H(S)·log₂ q, δ_H of a single party is 0, d_H is a pseudometric, diam(S) ≤ δ_H(S) ≤ the d_H-length of any tree on J through S, |H(T; x) − H(T; y)| ≤ Σ_i d_H(x_i, y_i)·log₂ q_i, and nonzero tensors with all legs at one party have price 0.",
+          "hypotheses": [
+            "IsPrice H",
+            "S.Nonempty"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Section 2.2, label law and displays (2.1)-(2.2) (pp. 7-8)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.3",
+            "target:1.4",
+            "target:4.1",
+            "target:4.2"
+          ],
+          "api": [
+            {
+              "name": "IsPrice.pseudoMetric",
+              "role": "structure",
+              "statement": "d_H is a pseudometric on J."
+            },
+            {
+              "name": "IsPrice.sharedBit_le_tree",
+              "role": "bound",
+              "statement": "δ_H(S) ≤ Σ over the edges of a finite tree through S."
+            },
+            {
+              "name": "IsPrice.transport",
+              "role": "bound",
+              "statement": "For nonzero T, |H(T; x) − H(T; y)| ≤ Σ_i d_H(x_i, y_i)·log₂ q_i."
+            }
+          ],
+          "tests": [
+            {
+              "name": "cut_sharedBit",
+              "kind": "computation",
+              "statement": "For flatRank A, δ(S) = 1 if S meets both sides and 0 otherwise."
+            },
+            {
+              "name": "tree_equality",
+              "kind": "computation",
+              "statement": "A path through J crossing the cut once has length 1 = δ(J)."
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "kind": "theorem",
+          "name": "IsPrice.sum_le",
+          "statement": "For S ⊆ J with |S| ≥ 2, T ↦ H(T padded to J) is a price on S of scale δ_H(S); for nonzero T_i of one format with dimension 1 outside S, δ_H(S) > 0 and nonzero sum, H(Σ T_i) ≤ δ_H(S)·log₂ Σ_i 2^(H(T_i)/δ_H(S)) ≤ max_i H(T_i) + δ_H(S)·log₂ m.",
+          "hypotheses": [
+            "IsPrice H",
+            "2 ≤ S.card",
+            "0 < δ_H S"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Section 2.2, normalisation on subsets and display (2.3) (pp. 8-9)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.4",
+            "target:4.2"
+          ],
+          "api": [
+            {
+              "name": "IsPrice.pad",
+              "role": "construction",
+              "statement": "The padded price on S has scale δ_H(S)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "unit_as_sum",
+              "kind": "computation",
+              "statement": "On two parties with H = log₂ rank, ⟨m⟩ = Σ e_i ⊗ e_i attains the first bound."
+            },
+            {
+              "name": "equal_summands",
+              "kind": "degenerate",
+              "statement": "Equal summands, m ≥ 2, with m invertible in K give a scalar multiple ≈ T, and the bound is slack."
+            }
+          ]
+        },
+        {
+          "id": "4.5",
+          "kind": "theorem",
+          "name": "IsPrice.le_of_mem_zariskiClosure",
+          "statement": "For a price H, a fixed placement x and a set A of placed tensors of one format with H ≤ b on nonzero members, H ≤ b on nonzero members of the Zariski closure; and H(T) ≤ H(T^(C→u)) + H(T^(B→u)) in the situation of 1.6.",
+          "hypotheses": [
+            "IsPrice H"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Lemma 2.1 (p. 9), price form; OAI26lib file SliceRestriction.lean (context only)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.6",
+            "target:3.2",
+            "target:4.2"
+          ],
+          "api": [
+            {
+              "name": "IsPrice.slice_le",
+              "role": "bound",
+              "statement": "The slice inequality for prices."
+            }
+          ],
+          "tests": [
+            {
+              "name": "slice_triangle",
+              "kind": "computation",
+              "statement": "For E_bc(2) the slice inequality is the triangle inequality of d_H."
+            },
+            {
+              "name": "slice_empty",
+              "kind": "degenerate",
+              "statement": "With B = ∅, T^(B→u) = T and T^(C→u) is a one-party tensor of price 0, so it reads H(T) ≤ H(T)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "Price systems",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "definition",
+          "name": "PriceSystem",
+          "statement": "A price system on a pseudometric space X assigns a price H_S to each finite S ⊆ X with |S| ≥ 2 and zero to single points, compatible under padding and with H_S(E_ab(2)) = d(a, b) for S = {a, b}; H(T; x) = H_S(T_x) for S ⊇ x(I), and δ(S) = H_S(Δ_S(2)).",
+          "hypotheses": [
+            "PseudoMetricSpace X"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Section 2.2, definition of a spectral space (p. 8)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.3",
+            "target:4.1",
+            "target:4.3",
+            "target:4.4",
+            "mathlib:PseudoMetricSpace"
+          ],
+          "api": [
+            {
+              "name": "PriceSystem.wire_eq_dist",
+              "role": "characterisation",
+              "statement": "The wire function of every H_S is the pseudometric of X."
+            },
+            {
+              "name": "PriceSystem.laws",
+              "role": "bound",
+              "statement": "Tree bound with vertices anywhere in X, transport, and the sum bound with δ(S) for S containing the legs."
+            }
+          ],
+          "tests": [
+            {
+              "name": "two_points",
+              "kind": "characterisation",
+              "statement": "Two points at distance ℓ > 0 carry exactly one price system, ℓ·log₂ rank."
+            },
+            {
+              "name": "one_point",
+              "kind": "degenerate",
+              "statement": "A point, or two points at distance 0, carry only the zero system."
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "theorem",
+          "name": "PriceSystem.finiteModel",
+          "statement": "For a spectral point F on finite J (|J| ≥ 2) and c ≥ 0, H_S(T) = c·log₂ F(T padded) is a price system on (J, c·d_F); every price system on a finite X with δ(X) > 0 is the finite model of 2^(H_X/δ(X)) at scale δ(X), and one with δ(X) = 0 is zero.",
+          "hypotheses": [
+            "2 ≤ Fintype.card J",
+            "0 ≤ c"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Section 2.2 (pp. 8-9)"
+          },
+          "prerequisites": [
+            "target:4.2",
+            "target:4.4",
+            "target:5.1"
+          ],
+          "api": [
+            {
+              "name": "PriceSystem.eq_finiteModel",
+              "role": "characterisation",
+              "statement": "A price system on a finite space with δ(X) > 0 is a finite model."
+            }
+          ],
+          "tests": [
+            {
+              "name": "rank_model",
+              "kind": "compatibility",
+              "statement": "J = {0, 1} with matrix rank gives the two-point system of 5.1."
+            },
+            {
+              "name": "cut_model",
+              "kind": "computation",
+              "statement": "The finite model of flatRank A has the cut pseudometric."
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "kind": "construction",
+          "name": "PriceSystem.comap",
+          "statement": "Rescaling t·H on (X, t·d); pull-back along a distance-preserving f : Y → X by grouping along f; restriction to subsets; descent to the metric quotient with H = π*H̄; price embeddings, closed under identities and composition.",
+          "hypotheses": [
+            "Isometry f",
+            "0 < t"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Section 2.2 (rescaling and metric quotient, p. 8)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.3",
+            "target:4.2",
+            "target:4.3",
+            "target:5.1",
+            "mathlib:Isometry",
+            "mathlib:SeparationQuotient",
+            "mathlib:SeparationQuotient.instMetricSpace"
+          ],
+          "api": [
+            {
+              "name": "PriceSystem.smul",
+              "role": "construction",
+              "statement": "t·H is a price system on (X, t·d)."
+            },
+            {
+              "name": "PriceSystem.descend",
+              "role": "construction",
+              "statement": "H descends to SeparationQuotient X."
+            },
+            {
+              "name": "PriceEmbedding.comp",
+              "role": "functoriality",
+              "statement": "Price embeddings compose."
+            }
+          ],
+          "tests": [
+            {
+              "name": "restrict_pair",
+              "kind": "compatibility",
+              "statement": "Restriction to a two-point subset at distance ℓ > 0 is ℓ·log₂ rank."
+            },
+            {
+              "name": "quotient_point",
+              "kind": "degenerate",
+              "statement": "Two points at distance 0 have a one-point quotient and only zero systems."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "title": "Wire systems and the upper price",
+      "targets": [
+        {
+          "id": "6.1",
+          "kind": "definition",
+          "name": "upperPrice",
+          "statement": "Wire systems (finite families of wires with endpoints in X and alphabets, cost Σ d(a_w, b_w)·log₂ q_w), exact supplies (restrictions of a grouped wire tensor on a finite site set), short supplies with r bits (sums of at most 2^r exactly supplied placed tensors of the format), the upper price UP(T, x) = inf of p ≥ 0 with short supplies of cost (p + ε)n and εn bits for all large n, and widths of subsets.",
+          "hypotheses": [
+            "PseudoMetricSpace X"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (definitions, context only)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.3"
+          ],
+          "api": [
+            {
+              "name": "WireSystem.cost",
+              "role": "definition",
+              "statement": "Σ_w d(a_w, b_w)·log₂ q_w."
+            },
+            {
+              "name": "IsWidth",
+              "role": "definition",
+              "statement": "w is a width of A if UP(Δ_S(q)) ≤ w·log₂ q for nonempty finite S ⊆ A."
+            }
+          ],
+          "tests": [
+            {
+              "name": "wire_supply",
+              "kind": "computation",
+              "statement": "E_ab(q) has an exact supply of cost d(a, b)·log₂ q."
+            },
+            {
+              "name": "rank_one_supply",
+              "kind": "degenerate",
+              "statement": "A rank-one placed tensor has an exact supply of cost 0 from the empty wire system."
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "kind": "theorem",
+          "name": "upperPrice_rules_one_to_five",
+          "statement": "(R1) monotone under restriction; (R2) UP_Y(T, f ∘ x) ≤ c·UP_X(T, x) for f multiplying distances by at most c; (R3) subadditive under products, UP(T^⊗n) = n·UP(T); (R4) rank-one tensors cost 0 and summing a leg is free; (R5) UP(E_ab(q)) ≤ d(a, b)·log₂ q and moving or contracting a leg costs at most d(a, b)·log₂ q.",
+          "hypotheses": [
+            "PseudoMetricSpace X",
+            "T ≠ 0"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (R1)-(R5) over ℂ (context only)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.3",
+            "target:1.4",
+            "target:6.1"
+          ],
+          "api": [
+            {
+              "name": "upperPrice_mono",
+              "role": "monotonicity",
+              "statement": "(R1)."
+            },
+            {
+              "name": "upperPrice_pow",
+              "role": "computation",
+              "statement": "(R3): UP(T^⊗n) = n·UP(T)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "binary_wire",
+              "kind": "computation",
+              "statement": "UP(E_ab(2)) ≤ d(a, b)."
+            },
+            {
+              "name": "collapse",
+              "kind": "degenerate",
+              "statement": "With c = 0 in (R2) every placed tensor costs 0."
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "kind": "theorem",
+          "name": "upperPrice_rules_six_to_eight",
+          "statement": "(R6) blocks: sums of at most 2^(εn) tensors of upper price (p + ε)n for some power give UP ≤ p; (R7) multiplexing: UP(U₁ + ⋯ + U_m) ≤ UP(T) + w·log₂ m for restrictions U_i of T with legs in a set of width w; (R8) sums in Kraft and soft-max form, in particular UP(Σ T_i) ≤ max UP(T_i) + w·log₂ m.",
+          "hypotheses": [
+            "PseudoMetricSpace X",
+            "IsWidth S w",
+            "0 < w (for R8)"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (R6)-(R8) over ℂ (context only)"
+          },
+          "prerequisites": [
+            "target:1.5",
+            "target:6.1",
+            "target:6.2",
+            "mathlib:Finset.sum_pow_eq_sum_piAntidiag",
+            "mathlib:Nat.multinomial"
+          ],
+          "api": [
+            {
+              "name": "upperPrice_sum_le_kraft",
+              "role": "bound",
+              "statement": "Kraft form of (R8)."
+            },
+            {
+              "name": "upperPrice_sum_le_softmax",
+              "role": "bound",
+              "statement": "Soft-max form of (R8)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "unit_tight",
+              "kind": "computation",
+              "statement": "On two sites at distance 1, UP(⟨m⟩) ≤ log₂ m by (R8), exact by (R10)."
+            },
+            {
+              "name": "kraft_two",
+              "kind": "compatibility",
+              "statement": "m = 2, ℓ₁ = ℓ₂ = 1 gives max UP(T_i) + w."
+            }
+          ]
+        },
+        {
+          "id": "6.4",
+          "kind": "theorem",
+          "name": "upperPrice_rules_nine_ten",
+          "statement": "(R9) UP(T, x) ≤ Σ_i d(x_i, s)·log₂ q_i for every s, so every finite set has a width; (R10) if the legs lie at a and b, UP(T) = d(a, b)·log₂ rank(T).",
+          "hypotheses": [
+            "PseudoMetricSpace X",
+            "T ≠ 0"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (R9), context only; (R10) elementary"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.4",
+            "target:6.2",
+            "target:6.3",
+            "roadmap:AsymptoticSpectra §3.1",
+            "roadmap:AsymptoticSpectra §3.2"
+          ],
+          "api": [
+            {
+              "name": "upperPrice_le_format",
+              "role": "bound",
+              "statement": "(R9)."
+            },
+            {
+              "name": "upperPrice_two_sites",
+              "role": "computation",
+              "statement": "(R10); the lower bound integrates flattening ranks over the cuts {d(a, ·) ≤ ρ}."
+            }
+          ],
+          "tests": [
+            {
+              "name": "matrix",
+              "kind": "computation",
+              "statement": "At distance 1 the upper price of a matrix is log₂ of its rank."
+            },
+            {
+              "name": "wire_exact",
+              "kind": "computation",
+              "statement": "UP(E_ab(2)) = d(a, b)."
+            },
+            {
+              "name": "distance_zero",
+              "kind": "degenerate",
+              "statement": "d(a, b) = 0 gives 0 on both sides."
+            }
+          ]
+        },
+        {
+          "id": "6.5",
+          "kind": "theorem",
+          "name": "isWidth_half_perimeter",
+          "statement": "For K infinite and points f₀, …, f_n (n ≥ 1) with closed-path length L, L/2 is a width of {f₀, …, f_n}; a pair has width d(a, b) and three points half their perimeter.",
+          "hypotheses": [
+            "Infinite K",
+            "1 ≤ n"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "file TriangleWidth.lean (context only)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:3.1",
+            "target:6.2",
+            "target:6.3",
+            "target:6.4"
+          ],
+          "api": [
+            {
+              "name": "acceptance_supply",
+              "role": "auxiliary",
+              "statement": "The acceptance indicator has an exact supply of cost c_q = d(f_n, f₀)·log₂ q + (L − d(f_n, f₀))·log₂((n + 2)q)."
+            },
+            {
+              "name": "weight_eq_sum_sq",
+              "role": "auxiliary",
+              "statement": "On accepted configurations E = Σ_i (β_i − β₀)²."
+            }
+          ],
+          "tests": [
+            {
+              "name": "telescoping",
+              "kind": "computation",
+              "statement": "Accepted equations telescope to Σ_i β_i = α_n + (n + 1)β_n − α₀."
+            },
+            {
+              "name": "pair",
+              "kind": "compatibility",
+              "statement": "n = 1 gives width d(a, b), consistent with (R10)."
+            },
+            {
+              "name": "finite_field",
+              "kind": "non-example",
+              "statement": "Over a finite field the specialisation step fails; no statement is made there."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "7",
+      "title": "Shared-bit prices",
+      "targets": [
+        {
+          "id": "7.1",
+          "kind": "definition",
+          "name": "IsIntersectingSubmodular",
+          "statement": "f : Finset α → ℝ is intersecting submodular if f(A ∪ B) + f(A ∩ B) ≤ f(A) + f(B) whenever A ∩ B is nonempty; this is equivalent to diminishing increments, closed under sums and nonnegative multiples, and implied by TauCeti.IsSubmodular.",
+          "hypotheses": [
+            "DecidableEq α"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Proposition 5.2 (pp. 23-24), where the notion is used"
+          },
+          "prerequisites": [
+            "tauceti:TauCeti.IsSubmodular"
+          ],
+          "api": [
+            {
+              "name": "isIntersectingSubmodular_iff_increments",
+              "role": "characterisation",
+              "statement": "Equivalence with diminishing increments."
+            },
+            {
+              "name": "IsSubmodular.isIntersectingSubmodular",
+              "role": "comparison",
+              "statement": "Submodular functions are intersecting submodular."
+            }
+          ],
+          "tests": [
+            {
+              "name": "tree_length",
+              "kind": "non-example",
+              "statement": "The spanned-subtree length in a finite metric tree is intersecting submodular but not submodular."
+            },
+            {
+              "name": "tree_union",
+              "kind": "computation",
+              "statement": "Intersecting spanned subtrees have union the subtree spanned by the union."
+            }
+          ]
+        },
+        {
+          "id": "7.2",
+          "kind": "theorem",
+          "name": "PriceSystem.sharedBit_mono_and_copy",
+          "statement": "δ is monotone; for finite nonempty I, z ∉ I and a nonzero placed tensor T with a common label of size q on I, the tensor T′ with a copy of the label at z satisfies H(T′) ≤ H(T) + (δ(I ∪ {z}) − δ(I))·log₂ q.",
+          "hypotheses": [
+            "PriceSystem H",
+            "I.Nonempty",
+            "z ∉ I"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Proposition 5.2 (pp. 23-24); OAI26lib files CopyLabel*.lean (context only)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.4",
+            "target:3.1",
+            "target:3.3",
+            "target:5.1",
+            "target:5.2",
+            "mathlib:Lagrange.interpolate",
+            "mathlib:RatFunc"
+          ],
+          "api": [
+            {
+              "name": "PriceSystem.sharedBit_mono",
+              "role": "monotonicity",
+              "statement": "δ(S) ≤ δ(S′) for S ⊆ S′."
+            },
+            {
+              "name": "copy_extraction",
+              "role": "auxiliary",
+              "statement": "Coefficient extraction with L = 2r(q − 1) + 1 points of an infinite extension, then two site-local specialisations."
+            }
+          ],
+          "tests": [
+            {
+              "name": "exponents",
+              "kind": "computation",
+              "statement": "The exponents are nonnegative with total degree at most 2r(q − 1)."
+            },
+            {
+              "name": "cut_equality",
+              "kind": "computation",
+              "statement": "For the finite model of a cut, (b) holds with equality for T = Δ_I(q)."
+            },
+            {
+              "name": "q_one",
+              "kind": "degenerate",
+              "statement": "q = 1 makes both sides H(T)."
+            }
+          ]
+        },
+        {
+          "id": "7.3",
+          "kind": "theorem",
+          "name": "PriceSystem.isIntersectingSubmodular_sharedBit",
+          "statement": "The shared-bit price of a price system is intersecting submodular.",
+          "hypotheses": [
+            "PriceSystem H"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Proposition 5.2 (pp. 23-24)"
+          },
+          "prerequisites": [
+            "target:7.1",
+            "target:7.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "not_submodular",
+              "kind": "non-example",
+              "statement": "δ({x, y}) + δ(∅) = d(x, y) > 0 = δ({x}) + δ({y})."
+            },
+            {
+              "name": "cut_case",
+              "kind": "computation",
+              "statement": "For a cut, δ(S) = [S meets both sides] satisfies the law."
+            }
+          ]
+        },
+        {
+          "id": "7.4",
+          "kind": "theorem",
+          "name": "PriceSystem.two_mul_sharedBit_le_perimeter",
+          "statement": "2δ({a, b, c}) ≤ d(a, b) + d(b, c) + d(c, a); copying a label from {a, b} to z costs at most (d(a, z) + d(z, b) − d(a, b))/2 per bit.",
+          "hypotheses": [
+            "PriceSystem H"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Section 5.1, paragraph after Proposition 5.2 (pp. 24-25); Str87 Corollary 6.7 (p. 439)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:3.4",
+            "target:3.5",
+            "target:4.3",
+            "target:5.2",
+            "target:7.2"
+          ],
+          "api": [
+            {
+              "name": "PriceSystem.copy_cost_le",
+              "role": "bound",
+              "statement": "The copying cost bound."
+            }
+          ],
+          "tests": [
+            {
+              "name": "tree_tripod",
+              "kind": "computation",
+              "statement": "In a finite metric tree the spanned tripod of three points has length half the perimeter, so the tree bound of 5.1 and the triangle bound agree."
+            },
+            {
+              "name": "cut_case",
+              "kind": "computation",
+              "statement": "For A = {a}: 2 ≤ 1 + 0 + 1."
+            },
+            {
+              "name": "between",
+              "kind": "degenerate",
+              "statement": "If b lies between a and c, δ({a, b, c}) = d(a, c)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "8",
+      "title": "The first intrinsic volume of finite point sets",
+      "targets": [
+        {
+          "id": "8.1",
+          "kind": "definition",
+          "name": "finsetIntrinsicVolumeOne",
+          "statement": "For a nonempty finite S in a real inner product space, W(S) = V₁(conv e(S)) for a linear isometry e of a finite-dimensional subspace containing S into a Euclidean space; it is independent of choices, monotone, invariant under affine isometric embeddings, homogeneous, Minkowski additive, Hausdorff continuous, equal to the length on segments and half the perimeter on triangles, and c_d times the spherical mean of the support function.",
+          "hypotheses": [
+            "InnerProductSpace ℝ E",
+            "S.Nonempty"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Section 5.2, definition of W (p. 25)"
+          },
+          "prerequisites": [
+            "roadmap:IntegralGeometryOfConvexBodies §1.2",
+            "roadmap:IntegralGeometryOfConvexBodies §1.3",
+            "roadmap:IntegralGeometryOfConvexBodies §1.4",
+            "roadmap:IntegralGeometryOfConvexBodies §2.1",
+            "roadmap:IntegralGeometryOfConvexBodies §5.2",
+            "roadmap:IntegralGeometryOfConvexBodies §5.3",
+            "roadmap:MeanWidthAndCauchyFormulas §1.1",
+            "roadmap:MeanWidthAndCauchyFormulas §3.1",
+            "mathlib:convexHull",
+            "mathlib:EuclideanSpace",
+            "mathlib:stdOrthonormalBasis"
+          ],
+          "api": [
+            {
+              "name": "finsetIntrinsicVolumeOne_add",
+              "role": "compatibility",
+              "statement": "W(S + S′) = W(S) + W(S′)."
+            },
+            {
+              "name": "finsetIntrinsicVolumeOne_triangle",
+              "role": "computation",
+              "statement": "W({a, b, c}) is half the perimeter."
+            },
+            {
+              "name": "finsetIntrinsicVolumeOne_eq_integral",
+              "role": "characterisation",
+              "statement": "W(S) = c_d·∫ h_S dσ."
+            }
+          ],
+          "tests": [
+            {
+              "name": "square",
+              "kind": "computation",
+              "statement": "The unit square has W = 2."
+            },
+            {
+              "name": "tetrahedron",
+              "kind": "computation",
+              "statement": "The regular tetrahedron of side 1 has W = 6(π − arccos(1/3))/(2π) ≈ 1.8245; the unit cube has 3."
+            },
+            {
+              "name": "segment_normalisation",
+              "kind": "computation",
+              "statement": "S = {0, e}, d = 1: c₁·(1/2) = 1."
+            }
+          ]
+        },
+        {
+          "id": "8.2",
+          "kind": "theorem",
+          "name": "dense_span_triangleSupportFunction",
+          "statement": "For D ≥ 1, the support functions of triangles of EuclideanSpace ℝ (Fin D), degenerate ones included, span a dense subspace of C(sphere, ℝ).",
+          "hypotheses": [
+            "1 ≤ D"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Lemma 5.4 (p. 26); SS07 pp. 2-3 and Theorem 2 (pp. 3-4)"
+          },
+          "prerequisites": [
+            "mathlib:geometric_hahn_banach_closed_point",
+            "mathlib:ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints",
+            "mathlib:ProbabilityTheory.gaussianReal",
+            "tauceti:StrongDual.exists_unique_vectorMeasure_regular"
+          ],
+          "api": [
+            {
+              "name": "annihilator_hemisphere",
+              "role": "auxiliary",
+              "statement": "A measure killing triangle support functions kills |⟨w, ·⟩| on every closed hemisphere."
+            },
+            {
+              "name": "even_moments",
+              "role": "auxiliary",
+              "statement": "Gaussian averaging gives all even moments."
+            }
+          ],
+          "tests": [
+            {
+              "name": "D_one",
+              "kind": "computation",
+              "statement": "D = 1: values max(a, b, c) and −min(a, b, c) span ℝ²."
+            },
+            {
+              "name": "segments_not_dense",
+              "kind": "non-example",
+              "statement": "Segment support functions have linear odd part, so u₁³ is not a limit for D ≥ 2."
+            },
+            {
+              "name": "quotient_limit",
+              "kind": "computation",
+              "statement": "The difference quotient is eventually 0 if ⟨v, u⟩ > 0 and equals max(0, ⟨w, u⟩) if ⟨v, u⟩ ≤ 0."
+            }
+          ]
+        },
+        {
+          "id": "8.3",
+          "kind": "theorem",
+          "name": "eq_finsetIntrinsicVolumeOne_of_laws",
+          "statement": "On a convex C in a real inner product space, a real function δ on finite subsets of C that is monotone, intersecting submodular, jointly convex, equal to the distance on pairs and at most half the perimeter on triples equals W on every nonempty finite S ⊆ C; so a price system on C with jointly convex shared-bit price has shared-bit price W.",
+          "hypotheses": [
+            "InnerProductSpace ℝ E",
+            "Convex ℝ C"
+          ],
+          "locator": {
+            "source": "OAI26",
+            "where": "Theorem 5.3 (pp. 25-26); OAI26lib file EuclideanPrice.lean (convex form, context only)"
+          },
+          "prerequisites": [
+            "target:7.1",
+            "target:8.1",
+            "target:8.2",
+            "target:7.2",
+            "target:7.3",
+            "target:7.4"
+          ],
+          "api": [
+            {
+              "name": "blowUp_eq",
+              "role": "auxiliary",
+              "statement": "At a relative interior point the blow-up D exists, satisfies the five laws on the direction space, is translation invariant, and equals W."
+            },
+            {
+              "name": "PriceSystem.sharedBit_eq_W",
+              "role": "corollary",
+              "statement": "Price systems on convex Euclidean sets with jointly convex shared-bit price."
+            }
+          ],
+          "tests": [
+            {
+              "name": "W_laws",
+              "kind": "compatibility",
+              "statement": "W satisfies the five laws on every convex C."
+            },
+            {
+              "name": "diameter",
+              "kind": "non-example",
+              "statement": "The diameter fails intersecting submodularity: √3 + 1 > 2."
+            },
+            {
+              "name": "star_tree",
+              "kind": "non-example",
+              "statement": "Without (i): the star-tree length is 1 + 1/√3 ≈ 1.577 on a triangle with centre, where W = 3/2."
+            },
+            {
+              "name": "tetrahedron_bound",
+              "kind": "computation",
+              "statement": "Intersecting submodularity and (iii) alone give δ ≤ 2 on the regular tetrahedron, where W ≈ 1.8245."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "9",
+      "title": "Four sites and three sites",
+      "targets": [
+        {
+          "id": "9.1",
+          "kind": "construction",
+          "name": "crossingTensor",
+          "statement": "X_w = E_13(2^w) ⊗ E_24(2^w) on four parties, Y₁ = E_12(2) ⊗ E_34(2), Y₂ = E_23(2) ⊗ E_41(2), square terms of widths (u, v) as restrictions of Y₁^⊗u ⊗ Y₂^⊗v; over every commutative ring X_w is a sum of 2^w square terms of load w with tables in {0, ±1}.",
+          "hypotheses": [
+            "CommRing K",
+            "1 ≤ w"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/WireGeometry (crossing and square terms, context only); binor identity proved here"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.4"
+          ],
+          "api": [
+            {
+              "name": "binor_identity",
+              "role": "computation",
+              "statement": "[x₁ = x₃][x₂ = x₄] = [x₁ = x₄][x₂ = x₃] + ε(x₁, x₂)ε(x₃, x₄)."
+            },
+            {
+              "name": "IsSquareTerm",
+              "role": "definition",
+              "statement": "A restriction of Y₁^⊗u ⊗ Y₂^⊗v of the format of X_w, of load u + v."
+            }
+          ],
+          "tests": [
+            {
+              "name": "binor_coordinates",
+              "kind": "computation",
+              "statement": "All 16 coordinates checked: (0,1,0,1) gives 1 = 0 + 1, (0,1,1,0) gives 0 = 1 − 1, ten coordinates vanish."
+            },
+            {
+              "name": "flattening_counts",
+              "kind": "computation",
+              "statement": "X_w has flattening ranks 4^w, 4^w, 1 across 12|34, 14|23, 13|24; a square term at most 4^v, 4^u."
+            }
+          ]
+        },
+        {
+          "id": "9.2",
+          "kind": "theorem",
+          "name": "cheapResolutions_iff_fourPoint",
+          "statement": "X_w is, for every D ≥ 1 and all large w, a sum of at most 2^(w/D) square terms of load at most w if and only if every spectral point on four parties satisfies d_F(1, 3) + d_F(2, 4) ≤ max(d_F(1, 2) + d_F(3, 4), d_F(2, 3) + d_F(1, 4)), equivalently the four-point condition.",
+          "hypotheses": [
+            "Field K"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/WireGeometry (context only); proved here"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:1.4",
+            "target:2.2",
+            "target:4.3",
+            "target:9.1"
+          ],
+          "api": [
+            {
+              "name": "fourPoint_of_relabel",
+              "role": "characterisation",
+              "statement": "The inequality for one pairing at all spectral points is the four-point condition."
+            }
+          ],
+          "tests": [
+            {
+              "name": "cut_metrics",
+              "kind": "computation",
+              "statement": "Cut pseudometrics satisfy the four-point condition (sums 0; 2, 0, 2; 1, 1, 1)."
+            },
+            {
+              "name": "square_obstruction",
+              "kind": "non-example",
+              "statement": "The Euclidean unit square has diagonal sum 2√2 > 2."
+            },
+            {
+              "name": "exact_resolution_D1",
+              "kind": "degenerate",
+              "statement": "The exact resolution gives only the case D = 1."
+            }
+          ]
+        },
+        {
+          "id": "9.3",
+          "kind": "theorem",
+          "name": "spectralPoint_three_tripod",
+          "statement": "Every pseudometric on three points is a tripod metric with legs the Gromov products; for a spectral point F on three parties, the half perimeter s of d_F is at least 1, and there is θ in the simplex with F(E_xy(q)) = q^(θ_x+θ_y) iff s = 1, with θ the Gromov products.",
+          "hypotheses": [
+            "Fintype.card J = 3"
+          ],
+          "locator": {
+            "source": "Str91",
+            "where": "Sections 2-4 (support functionals take these values on wires; background only)"
+          },
+          "prerequisites": [
+            "target:4.2",
+            "target:4.3",
+            "target:5.2",
+            "target:7.4",
+            "mathlib:Metric.gromovProduct",
+            "mathlib:Metric.gromovProduct_nonneg",
+            "mathlib:Metric.gromovProduct_add_gromovProduct₁₂"
+          ],
+          "api": [
+            {
+              "name": "tripod_of_three",
+              "role": "characterisation",
+              "statement": "d(x, y) = g_x + g_y."
+            }
+          ],
+          "tests": [
+            {
+              "name": "flattening_vertex",
+              "kind": "computation",
+              "statement": "flatRank across {a}: s = 1 and θ = (1, 0, 0)."
+            },
+            {
+              "name": "square_not_tree",
+              "kind": "non-example",
+              "statement": "Four points need not be a tree metric: the unit square."
+            },
+            {
+              "name": "triangle_value",
+              "kind": "computation",
+              "statement": "Every θ in (b) gives n² on ⟨n, n, n⟩, its flattening rank."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "AsymptoticSpectra",
+      "sections": [
+        "§1.1",
+        "§1.2",
+        "§1.3",
+        "§3.1",
+        "§3.2",
+        "§3.3"
+      ],
+      "what": "Strassen preorders and the asymptotic preorder, the duality theorem, compactness of the spectrum and abstract rank, coordinate tensors with restriction and its Strassen preorder, flattening ranks as spectral points and matrix rank on two parties, and the matrix multiplication tensor."
+    },
+    {
+      "roadmap": "BilinearComplexityAndBorderRank",
+      "sections": [
+        "§2.1",
+        "§2.3"
+      ],
+      "what": "Approximate decompositions and border rank on the Tau Ceti carrier (with the junk-value convention for parties), and the tensor W with tensor rank 3 and border rank 2."
+    },
+    {
+      "roadmap": "IntegralGeometryOfConvexBodies",
+      "sections": [
+        "§1.2",
+        "§1.3",
+        "§1.4",
+        "§2.1",
+        "§5.2",
+        "§5.3"
+      ],
+      "what": "Intrinsic volumes, their invariance, homogeneity and independence of the dimension, lower-dimensional bodies and surface area, Hausdorff continuity, monotonicity, and V₁ as a multiple of the mean width."
+    },
+    {
+      "roadmap": "MeanWidthAndCauchyFormulas",
+      "sections": [
+        "§1.1",
+        "§3.1"
+      ],
+      "what": "The real support function with its additivity and Lipschitz bound, and the mean width as twice the average support function, additive and monotone."
+    }
+  ],
+  "consumers": [
+    {
+      "roadmap": "ArithmeticTensorPrices",
+      "what": "Filed target on prices over valued and number fields; takes placed tensors (1.3), prices (4.1-4.4), price systems (5.1-5.3), the upper price (6.1-6.4), the crossing tensor and square terms (9.1-9.2) and W (8.1), cited by filed numbers through the correspondence table."
+    },
+    {
+      "roadmap": "ArithmeticTensorPricesPartII",
+      "what": "Filed target continuing ArithmeticTensorPrices; cites every definition and result of this roadmap by filed number and title."
+    },
+    {
+      "roadmap": "SpectralPointsOfPlacedTensorsPartII",
+      "what": "A second roadmap on spectral points of placed tensors, not yet filed: limits and field transfer, insertion and convexity on segments, CAT(0) extensions and curvature, price-upper price duality, price systems on the line, three-site price systems over ℂ from quantum functionals."
+    }
+  ],
+  "gaps": []
+}
