@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityImaginaryQuadratic~7",
+  "head": "77fcae4fc8af7339d414a25b4e6325613e198034",
+  "pr": 4629,
+  "folder": "EllipticCurveModularityImaginaryQuadratic",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 0c812c7, and a check of the pull request's title and description against this head. The previous small correction is repaired: §8.6 cites AutomorphicGaloisRepresentationsPartII §AG2.0.4, resolved on main with §3.13 and A6. One small correction on the description (no entry for this roadmap; Layer 8 Dependencies keep the layer citation AG2.0). Suggested.lean elaborates with sorry warnings only; depcheck 0 problems; automatic checks all passed. Seeded sample lies outside the changed text.",
+  "text": "723217ecf2615ef2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "77fcae4fc8af7339d414a25b4e6325613e198034",
+   "head": "38c4a9c4e265600f2b52b98ad928be10fb94a036",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "EllipticCurveModularityImaginaryQuadratic"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "3932534447da4130",
+   "to": "723217ecf2615ef2"
+  }
+ }
+}
