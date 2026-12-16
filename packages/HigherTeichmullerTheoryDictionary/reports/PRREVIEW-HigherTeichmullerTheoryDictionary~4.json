@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HigherTeichmullerTheoryDictionary~4",
+  "head": "7263ed5069205f63948e38e290e50f824ef87853",
+  "pr": 6376,
+  "folder": "HigherTeichmullerTheoryDictionary",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 132 changed lines since 489bfcd. Checked: every changed passage recomputed (4.1 opposition item and Check, 4.2 attracting fixed points and unipotent Check, 7.2 and 8.1 dictionaries for disconnected H, 9.1 graded semistability for GL_n and the moduli-set identifications, the SL_n statements of Downstream consumers and Scope); 10 source locators read (GGKW17, BCGGO24, GGM09, GWZ20); Mathlib Group.Generators.wordLength_inv at the pin; 11 cross-roadmap citations resolved; seeded sample checked where it falls in the change (4.1, 7.2). Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with sorry as the only warning. Previous report had no finding; its two format notes are carried. One small correction on the pull request description.",
+  "text": "cea062ab1df1a68f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7263ed5069205f63948e38e290e50f824ef87853",
+   "head": "7263ed5069205f63948e38e290e50f824ef87853",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
