@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassFieldTheory~85",
+  "head": "abaf36a7882c3d56fa76388495e9b85cd8350eda",
+  "pr": 6714,
+  "folder": "ClassFieldTheory",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 5,
+  "notes": "review of the change against main: 263 changed lines since 4600424. Read in full the two added sections, 7.2 (local norm character) and 11.3 (quadratic character of a quadratic extension of number fields), and the added scope, supplier-contract, dependency and downstream lines; also the affected Dependency order table. Every Tau Ceti and Mathlib name cited was located at the pins; Milne CFT locators checked: III Thm 3.1, Thm 4.4(d), Rem 4.5; V Prop 5.2, Thm 5.3, Ex 3.11. 14 cross-roadmap citations resolved; all Checks recomputed. Seeded sample: 11.3 is the only sampled target in changed text. Automatic checks all passed; depcheck 37 roadmaps, 143 edges, 0 problems; Suggested.lean unchanged and elaborates with only sorry warnings. Pull request text matches the head, and the README is byte-identical to the pull request it was split from. Two small corrections (Tau Ceti's signIndicatorHom and hilbertSymbolHom not named in 7.2; 11.3 item 1 should cite infiniteLocalArtinAt_eq_one_iff_mem_normGroup) and five format notes, two on untouched text.",
+  "text": "a890c2a9dda797dc",
+  "supplier_gaps": "add"
+ }
+}
