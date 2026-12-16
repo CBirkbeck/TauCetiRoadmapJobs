@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15611 mistakes recorded on the board: 8782 misprints, 4105 errors, 2203 gaps, 521 unparsed bullets.
+15614 mistakes recorded on the board: 8783 misprints, 4106 errors, 2203 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -529,6 +529,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Unparsed** (EmbeddedContactHomologyDictionary, #34959 at ba36270, 2026-12-15): Misprint** in CGH1 at §3.1, first paragraph: the source says the `t`-derivative of `β_t` equals minus the fibre differential of `f_t`; from its own formula for `dα` it should be plus that differential; affects nothing.
 - **Unparsed** (EmbeddedContactHomologyDictionary, #34959 at ba36270, 2026-12-15): Misprint** in CGH0 at Remark 4.3.2: the source says the perturbation parameter tends to one; by (P4) of its §4.1 it should tend to zero; affects nothing.
 - **Unparsed** (EmbeddedContactHomologyDictionary, #34959 at ba36270, 2026-12-15): Error** in Hut02 at §2.1 with (7) and (11): the source says it uses the convention that Hut09 (2.1) later fixes; its formulas use the opposite one, consistently; affects nothing; corrected in print at Hut09, footnote 5.
+- **Unparsed** (HyperkahlerAndQuaternionKahlerGeometryDictionary, #35877 at 18fcf4c, 2026-12-16): Error** in KS15 after (2.42), printed page 18: the source says the circle action on framed monopoles of mass m is non-trivial for 0 < t < 2π/m; it should be for 0 < t < π/m, since at t = π/m the transformation is minus a framed one and −1 acts trivially; affects nothing.
 
 ## A
 
@@ -11296,6 +11297,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at proof of Corollary 4.2.9, part (2), p. 246: the source says the displayed base change between the finite-rank model and the original scheme points the wrong way; it should be show X as the base change X₀ ×_{A₀} A of the model along A₀ → A, a Cartesian square over A; affects the proof. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
 - **Misprint** at §3.5, proof of Proposition 3.5.6, p. 204: the source says the parenthetical example takes the auxiliary valuation ring to be the completion of k(x)⁺, whose fraction field need not be algebraically closed; it should be the completion of C⁺ for a chosen geometric point over x; affects the proof. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
 
+## Hum26
+
+- **Misprint** at §2.3.2, before (2.27): the source says the source calls Z the unit ball of the bundle Q; it should be the unit sphere, the elements of square −1; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at 18fcf4c, 2026-12-16, claude fable).
+
 ## huneke-swanson
 
 - **Error** at Corollaries 8.3.9 and 8.4.3, Theorem 5.4.6 and Proposition 5.4.7, pp. 165, 167, 109: the source says the statements hold for every ideal; it should be every proper ideal, since the unit ideal has analytic spread one; affects a stated result. Found by IntegralClosureOfIdealsAndReductionsPartII (#26716 at fe5345d, 2026-12-07, claude fable).
@@ -18341,6 +18346,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Remark 21.4.2, printed p. 195 (SW20 line 7494): the source says flatness and reduced special fibre imply normality; it should be qualified by normal generic fibre and the local noetherian hypotheses; affects a stated result. Found by DiamondsAndVStacksPartII (#1482 at edad780, 2026-10-27, codex gpt-6-astra).
 - **Gap** at §10.2 before Proposition 10.2.1, p. 77 (SW20 line 3113): the source says characteristic-zero universal homeomorphisms preserve completed residue fields without supplying an argument; it should be justified at the stated analytic generality, beyond the finite separable-degree argument; affects the proof. Found by DiamondsAndVStacksPartII (#1482 at fc307b1, 2026-10-25, codex gpt-6-astra).
 - **Gap** at §10.2 before Proposition 10.2.1, p. 77 (SW20 line 3113): the source says characteristic-zero universal homeomorphisms preserve completed residue fields without giving the general separation argument; it should be justified beyond finite separable extensions at the stated analytic generality; affects the proof. Found by DiamondsAndVStacksPartII (#1482 at eeaa487, 2026-10-25, codex gpt-6-astra).
+
+## SZ24
+
+- **Error** at Definition 6.12(2), printed page 38: the source says the involution of the ALG* end covers the standard involution of the plane and the rotation by π of the circle factor; it should be the reflection of the circle factor, as in CVZ24 before Remark 2.1, since a lift of the rotation preserves only one form of the triple; affects a stated result. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at 18fcf4c, 2026-12-16, claude fable).
 
 ## Szego
 
