@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisRepresentations~52",
+  "head": "774c7447df87c8788dcae0ed17a8c7017b2f5169",
+  "pr": 6712,
+  "folder": "ArithmeticGaloisRepresentations",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 373 changed lines since 4600424; checked every added passage (sections 1.18, 1.19, 2.8, 2.9, 2.10, 5.13a, the 7.4 remark, the pointers in 1.2, 1.9, 2.2, the build guide, Scope and the supplier paragraphs) with computed values; 13 cross-roadmap citations resolved on main or at this head; source locators Deligne 1973 1.1 and 2.3, Khare-Wintenberger (I) 5.1, Calegari-Geraghty 2018 8.4, and the seeded sample where it falls in changed text (1.9: DS 6.12, BHKT Def. 4.9; 2.10: supplier sections); record kept (7 layers, no heading or item removed); depcheck 0 problems; automatic checks all passed; Suggested.lean unchanged and elaborates with 20 sorry warnings only; README byte-identical to #6292's; no change outside the two folders",
+  "text": "1a45f880f9e908d3",
+  "supplier_gaps": "add"
+ }
+}
