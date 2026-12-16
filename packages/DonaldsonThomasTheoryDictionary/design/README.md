@@ -414,9 +414,13 @@ proof in §3.2, pp. 27–28; GS26 Definition 1.17, p. 14).
   nondegenerate at every point.
 - **Lagrangians.** A complex Lagrangian is a closed complex submanifold L with dim L = ½ dim S and
   ω|_L = 0. X = L ∩ M is the complex analytic intersection, a complex analytic space.
-- **L-charts.** An L-chart is (X ∩ V, L ∩ V, f, inclusion) for V ⊆ S open, with a symplectomorphism
-  of V onto an open subset of T^*L carrying L ∩ V to the zero section and M ∩ V to the graph of df
-  (BUS19 §2, items (a)–(c)).
+- **L-charts.** T^*L carries the holomorphic symplectic form ω_L = −dλ_L, where λ_L is the
+  Liouville form, λ_L(v) = ξ(dπ(v)) for v tangent to T^*L at a covector ξ and π : T^*L → L the
+  projection. In cotangent coordinates (x_i on L, y_i on the fibres) λ_L = Σ y_i dx_i and
+  ω_L = Σ dx_i ∧ dy_i (BUS19 Definition 1.15, p. 12; the Darboux coordinates of its Definition 1.14
+  carry the opposite sign and are not used here). An L-chart is (X ∩ V, L ∩ V, f, inclusion) for
+  V ⊆ S open, with a symplectomorphism of (V, ω|_V) onto an open subset of (T^*L, ω_L) carrying
+  L ∩ V to the zero section and M ∩ V to the graph of df (BUS19 §2, items (a)–(c)).
 - **Bussi's structure.** s_(L,M) is the d-critical structure on X for which every L-chart is a
   critical chart. It exists (BUS19 Theorem 3.1, cited, with the chart property proved in §3.2). It
   is unique, since S⁰_X is a sheaf and the L-charts cover X. Its canonical bundle is
@@ -437,6 +441,12 @@ canonical bundles); ComplexComparisonPartII §C-1.1; Tau Ceti `TauCeti.ComplexAn
 - For L and M transverse, X is discrete and reduced, and the f of the L-charts are Morse.
 - In T^*ℂ with L the zero section and M the graph of d(x³/3), X = Spec ℂ[x]/(x²) with
   s = x³/3 + (x⁴), as in 2.2.
+- The sign of ω_L matters. Take S = ℂ² with ω = dx ∧ dy, L = {y = 0} and M = {y = x²}, so
+  X = Spec ℂ[x]/(x²). With x on L and y on the fibre, the identity is a symplectomorphism onto
+  (T^*ℂ, dx ∧ dy) carrying M to the graph of d(x³/3), so s_(L,M) = x³/3 + (x⁴). Had T^*ℂ carried
+  dy ∧ dx, the symplectomorphism would be (x, y) ↦ (x, −y), M would go to the graph of d(−x³/3),
+  and s would be −x³/3 + (x⁴): a different section, since S⁰_X(X) = ℂ·x³ by the first Check of
+  2.1.
 
 ### Examples
 
@@ -1231,9 +1241,11 @@ Definition 8.1, (112), p. 58, and Theorem 8.7, p. 63; JOY07A Definition 5.5, p. 
   ε̄^α = δ^α_ss.
 - If the only such decompositions of α = 2β are α itself and β + β, then
   ε̄^α = δ^α_ss − ½ δ^β_ss * δ^β_ss.
-- For A = Vect_K and τ constant, ε̄^(2) = δ₂ − ½(1 + 𝕃)δ₂ = ½(1 − 𝕃)δ₂. Here [BGL₂] has a pole of
-  order 2 at 𝕃 = 1 and (1 − 𝕃)[BGL₂] = −1/(𝕃(𝕃 − 1)(𝕃 + 1)) has a pole of order 1, as virtual
-  indecomposability requires.
+- For A = Vect_K and τ constant, ε̄^(2) = δ₂ − ½(1 + 𝕃)δ₂ = ½(1 − 𝕃)δ₂ in K(St/𝔐). Here [BGL₂]
+  has a pole of order 2 at 𝕃 = 1 and (1 − 𝕃)[BGL₂] = −1/(𝕃(𝕃 − 1)(𝕃 + 1)) has a pole of order 1,
+  as virtual indecomposability requires. In SF(𝔐), where the Zariski-fibration relation of
+  K(St/𝔐) is not imposed, ε̄^(2) = [BGL₂ → 𝔐] − ½[BB → 𝔐]. Π^vi_1 fixes it: by 6.1, with W
+  trivial for B, Π^vi_1[BB → 𝔐] = [BB → 𝔐] − [BT → 𝔐], and the two terms ½[BT → 𝔐] cancel.
 - 1 + Σ δ^β_ss = exp(Σ ε̄^β) in the completion: comparing the coefficient of α gives the defining
   sum, since a sum of classes of τ-value t has τ-value t.
 
@@ -1274,7 +1286,7 @@ Grothendieck groups); ComplexComparisonPartII §C3.2c (the stack of coherent she
 
 ### Examples
 
-- In the Hall algebra of Vect_K, δ₁ * δ₁ = (1 + 𝕃)δ₂ and ε̄^(2) = ½(1 − 𝕃)δ₂.
+- In the Hall algebra of Vect_K, δ₁ * δ₁ = (1 + 𝕃)δ₂ and ε̄^(2) = ½(1 − 𝕃)δ₂ in K(St/𝔐).
 - On a Calabi–Yau threefold, the point class has DT̄ = −χ(X).
 
 ### Dependencies
@@ -1539,12 +1551,15 @@ p. 8, and §6, p. 26; PTK3 §8.2.1, p. 58).
   Cartan matrix of K(A) satisfies the conditions of 8.1. Σ_A and Φ⁺_A are the roots of 8.1 for
   π₀(M_A) with the Euler form, and Σ_A is the set of components containing a simple object (DHSMB
   Proposition 5.3 (1), cited).
-- **Generators.** For m ∈ Φ⁺_(K(A)), G_(A,m) = IC(M_(A,m)) when m is not isotropic, and G_(A,m) =
-  (u_m)_*IC(M_(A,m′)) when m = l·m′ with m′ ∈ Σ_(K(A)) isotropic and l ≥ 1, where u_m : M_(A,m′) →
-  M_(A,m), x ↦ x^(⊕l), is a closed immersion and the decomposition m = l·m′ is unique. The
-  intersection complex of a disjoint union of components is the sum of theirs. For real m, M_(A,m)
-  is a point and G_(A,m) = ℚ. G_A = ⊕_(m∈Φ⁺_(K(A))) G_(A,m) (DHSMB §1.2 and §6.4.3, with Proposition
-  5.4, cited).
+- **Generators.** For a component a ∈ Φ⁺_A, G_(A,a) = IC(M_(A,a)) when a ∈ Σ_A, and G_(A,a) =
+  (u_a)_*IC(M_(A,a′)) when a = l·a′ with a′ ∈ Σ_A isotropic and l ≥ 2, where u_a : M_(A,a′) →
+  M_(A,a), x ↦ x^(⊕l), is a closed immersion and the decomposition a = l·a′ is unique. For real a,
+  M_(A,a) is a point and G_(A,a) = ℚ. For m ∈ K(A), G_(A,m) is the sum of the G_(A,a) over the
+  a ∈ Φ⁺_A with cl(a) = m, and G_A = ⊕_(m∈Φ⁺_(K(A))) G_(A,m) (DHSMB §6.4.3, with Proposition 5.4,
+  cited). The intersection complex of a disjoint union of components is the sum of theirs. When cl
+  is injective, G_(A,m) = IC(M_(A,m)) for m not isotropic and G_(A,m) = (u_m)_*IC(M_(A,m′)) for
+  m = l·m′ with m′ ∈ Σ_(K(A)) isotropic, the form DHSMB §1.2 gives; for other cl that form misses
+  the components a ∈ Σ_A with cl(a) = l·m′, l ≥ 2 and m′ isotropic (Checks).
 - **BPS Lie algebra sheaf.** BPS_(A,Lie) = n⁺_(M_A, G_A), the half Kac–Moody object of 8.1 for M_A,
   𝕄 = K(A) and the Euler form (DHSMB Definition 7.15). A is totally negative when (E, F) < 0 for all
   nonzero objects E and F (DHSM §6). Then every a_(m,n) is negative, so Φ⁺_(K(A)) = Σ_(K(A)) has no
@@ -1576,6 +1591,15 @@ complexes); SchemeAndStackFoundations §1.33 (good moduli spaces).
   Koszul resolution and χ(O_p, O_q) = 0 for p ≠ q. By the zero-form Check of 8.1, Σ_(K(A)) = {1} and
   Φ⁺_(K(A)) = ℕ_(≥1) is isotropic, G_(A,l) = (u_l)_*ℚ_(𝔸²)[2] with u_l the small diagonal 𝔸² →
   Sym^l(𝔸²), and BPS_(A,Lie) = ⊕_(l≥1) (u_l)_*ℚ_(𝔸²)[2] with zero bracket.
+- The generators are read on components. Let Q have two vertices, a loop at each and no other
+  arrows, so that A = Rep(Π_Q) is the finite-length modules over ℂ[x, y] × ℂ[x, y], with
+  π₀(M_A) = ℕ², M_(A,(i,j)) = Sym^i(𝔸²) × Sym^j(𝔸²) and vanishing Euler form, as in the previous
+  Check. Take K(A) = ℕ and cl(i, j) = i + 2j, surjective with finite fibres. Then
+  Σ_A = {(1, 0), (0, 1)} and cl⁻¹(2) = {(2, 0), (0, 1)}, so G_(A,2) = G_(A,(2,0)) ⊕ G_(A,(0,1)):
+  the pushforward of ℚ_(𝔸²)[2] along the small diagonal of Sym²(𝔸²), plus ℚ_(𝔸²)[2] on
+  M_(A,(0,1)) = 𝔸². The form of DHSMB §1.2 gives (u_2)_*IC(M_(A,1)) with M_(A,1) = M_(A,(1,0)),
+  the first summand only, and puts no generator on the component (0, 1), although the BPS algebra
+  sheaf contains IC(M_(A,(0,1))) = ℚ_(𝔸²)[2] there (DHSMB Lemma 6.5, p. 28).
 - On a K3 surface, BPS(v₀) = IC(M^σ(v₀)), with hypercohomology IH^*(M^σ(v₀)).
 - BPS(2v₀) = IC(M^σ(2v₀)) ⊕ (⊕_*(IC(M^σ(v₀)) ⊠ IC(M^σ(v₀))))^anti, the anti-invariant part under
   the symmetry T, by the degree-2 computation of 8.1.
