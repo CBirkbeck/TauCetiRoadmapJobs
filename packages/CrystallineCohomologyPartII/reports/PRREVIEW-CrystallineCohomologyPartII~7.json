@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomologyPartII~7",
+  "head": "7e15d3bb8017625ecd78ee482ba41fe0ccc62e09",
+  "pr": 6510,
+  "folder": "CrystallineCohomologyPartII",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 2461105. Checked: the pull request's title and description against this head (no sentence contradicted, no change left unstated); section 4.7's nine cross-roadmap citations resolved again, in particular CrystallineCohomology CR.3.6 as restated over any PD scheme in this pull request (the W_n(k) case used by 4.7 is an instance; computed for P^1 over k, n = 1 and p = 2); the sampled target 4.3 (Gro85 II Definition 4.1.7, p. 50); elaboration of Suggested.lean (five sorry warnings only); dependency check (35 roadmaps, 143 edges, 0 problems); automatic checks all passed. The previous report had no finding; its small correction (four inherited supplier gaps) and format note (proposed names in code font) concern untouched text and are carried, not blocking.",
+  "text": "9c6d5a914d4bad0f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7e15d3bb8017625ecd78ee482ba41fe0ccc62e09",
+   "head": "9cba1d103a2df66faf8d7b1a3ffbd4a2d575c390",
+   "findings": 1,
+   "lines": 69,
+   "folders": [
+    "CrystallineCohomologyPartII"
+   ],
+   "corrections": true,
+   "onto": "cf801a69c43aca54b4fc286f724e80b4f272c637"
+  },
+  "rewrote": {
+   "from": "03b9167ec6cc9f2f",
+   "to": "47ea4fa318ddca32"
+  }
+ }
+}
