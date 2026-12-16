@@ -251451,10 +251451,26 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35638#issuecomment-7757219568"
+  },
+  {
+   "kind": "misprint",
+   "source": "ARO20",
+   "locator": "Remark 2.2, printed page 4",
+   "says": "the very effective cover of index q is the effective cover f₀ of the connective cover",
+   "should": "the very effective cover of index 0",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "MotivicHomotopyAndCobordismDictionary",
+   "job": "REV-PKG-MotivicHomotopyAndCobordismDictionary~2",
+   "board_pr": 35654,
+   "head": "ade4339",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35654#issuecomment-7757559931"
   }
  ],
- "scanned_to": "2026-12-16T02:40:26Z",
- "updated": "2026-12-16T02:40:42Z",
+ "scanned_to": "2026-12-16T02:58:37Z",
+ "updated": "2026-12-16T03:15:56Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
