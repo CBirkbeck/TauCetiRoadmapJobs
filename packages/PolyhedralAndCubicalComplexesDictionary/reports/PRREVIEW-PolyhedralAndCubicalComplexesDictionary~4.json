@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolyhedralAndCubicalComplexesDictionary~4",
+  "head": "f79c25703ecbb192dcbf9c729395d505f0e90d92",
+  "pr": 6414,
+  "folder": "PolyhedralAndCubicalComplexesDictionary",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of 15 sections (1.1, 1.2, 2.2, 3.1, 3.4, 5.1, 5.2, 6.1, 6.3, 7.2, 7.3, 8.1, 8.2, 9.3, 9.4): 50 source locators checked against LR24, Mun25, HW08, Lea13, Cha07, Hat02, Lin25, LW24, Zho20; Bridson-Haefliger not readable. Suggested.lean (26 declarations, 4 sorried theorems) elaborates with sorry as the only warning; one-tactic probe closes none; definitions compared with the README and tested on the torus, the bigon, the cube boundary and a folded square. 126 library names found at the pins; 5 cross-roadmap citations resolved; dependency check 0 problems; the worker's automatic checks all passed. Corrections: the description still says Suggested.lean declares nothing and reports a rename in AlgebraicTopology's Suggested.lean that the head no longer makes. Format note: locator for strings in 2.2.",
+  "text": "7ff7cc52c50ea18e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f79c25703ecbb192dcbf9c729395d505f0e90d92",
+   "head": "f79c25703ecbb192dcbf9c729395d505f0e90d92",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
