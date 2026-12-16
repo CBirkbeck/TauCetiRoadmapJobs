@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CollatzFiniteItineraries~1",
+  "head": "caa7a9148e3e5686b73c9b2b1d68b2a45db2c671",
+  "pr": 6534,
+  "folder": "CollatzFiniteItineraries",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. All seven sampled sections (1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.2) recomputed by brute force over ranges of seeds and parameters, every Check evaluated; Terras Theorem 1.2/Corollary 1.3 and Monks-Yazinski Lemma 4.2 read at their locators, the author's two Lean source files read; Everett paywalled (not verifiable). Suggested.lean elaborates with six sorry warnings only; one-tactic probe closes nothing; dependency check 0 problems; no cross-roadmap citation; no Collatz object in Mathlib, Tau Ceti, main or open heads. One automatic check failed (undeclared backticked name), raised as a format note. Scope and licence questions left to the human reviewers.",
+  "text": "410c478445125558",
+  "supplier_gaps": "add"
+ }
+}
