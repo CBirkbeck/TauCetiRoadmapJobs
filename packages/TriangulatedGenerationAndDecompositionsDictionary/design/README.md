@@ -119,7 +119,9 @@ MinimalModelProgramDictionary the Fano threefolds and crepant morphisms of the e
   cohomology sits in degree −1.
 - **Hom-finiteness.** T is Hom-finite over a field k when it is k-linear
   (`CategoryTheory.Linear k`) and ⊕ₘ Hom(X, Σᵐ Y) is finite-dimensional for all X and Y. Witness:
-  D^b(coh X) of a projective scheme over k is Hom-finite; D^b(mod k[ε]) is not, since
+  D^b(coh X) of a smooth projective scheme X over k is Hom-finite, since Ext groups of coherent
+  sheaves on it are finite-dimensional and vanish above dim X. Smoothness matters: Spec k[ε] is
+  projective over k, but D^b(coh Spec k[ε]) = D^b(mod k[ε]) is not Hom-finite, since
   Hom(k, Σᵐ k) = k for every m ≥ 0.
 - **Size.** Objects live in one universe and morphisms in a second. Small coproducts are indexed
   by types in the morphism universe, as for Tau Ceti's
