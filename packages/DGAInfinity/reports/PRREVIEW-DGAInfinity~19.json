@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGAInfinity~19",
+  "head": "3e1c2d3327eda1263f6430448cab285b926d4fe3",
+  "pr": 6552,
+  "folder": "DGAInfinity",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 18 changed lines since 45a2268. Checked: the three repairs in section 2.5 and the References (the k = l = 1 equation recomputed from Conventions 5 and 8 and found equal to the new text; the new locators 3.2 and 5.3 read in Lyubashenko 2003 arXiv v7 and 0.25 in Lyubashenko 2015 arXiv v1; the journal data of the new References entry against the journal's abstract pages, one small correction); the consumer's citations of section 2.5 at this head; the pull request's title and description against the head (nothing contradicted or unstated); overlaps with four open pull requests (all merge cleanly). The seeded sample lies in untouched sections. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning. Previous review had no finding; its C01-C03 repaired, C04 and N01-N03 carried, none blocking.",
+  "text": "6d8904485e433ac9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3e1c2d3327eda1263f6430448cab285b926d4fe3",
+   "head": "9f432d3d6830c1359bc0ef8a23ede315a81f33bd",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "DGAInfinity"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the name `TauCeti.ReducedTensorWords.coalgHomEquivTaylor` must become `LinearMap.IsConilpotent.coalgHomEquiv` in three old lines: README line 294 (§0.2), line 976 (§4.1) and line 2019 (`### From ",
+    "where": "a revision of DGAInfinity §§0.2, 4.1 and its Tau Ceti contract, as #5319 does",
+    "raised": "PRREVIEW-DGAInfinity~19"
+   }
+  ]
+ }
+}
