@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15585 mistakes recorded on the board: 8765 misprints, 4100 errors, 2199 gaps, 521 unparsed bullets.
+15587 mistakes recorded on the board: 8767 misprints, 4100 errors, 2199 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1659,6 +1659,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## ARO20
 
 - **Misprint** at Remark 2.2, p. 4: the source says the very effective cover with index q of E is the effective cover f₀ of the connective cover; it should be the cover with index 0, as Definition 2.1 uses; affects nothing. Found by MotivicHomotopyAndCobordismDictionary (#35446 at 5ad79ba, 2026-12-15, claude fable).
+- **Misprint** at Remark 2.2, p. 4: the source says the very effective cover with index q equals the effective cover f₀ of the connective cover; it should be the very effective cover with index 0; affects nothing; Source independence: 17 passages compared with 12 sources, none shared beyond formulae and standard names; largest share Lev02, 23 of 163 locators; contents compared with Lev02 (§§1–6): independent (0.1, 0.2, 1.1 and 1.2 meet its §§1, 2, 3 and 5 in the order the needs lines 0.2 → 1.1 → 1.2 force; the other 33 sections have no counterpart there). Two facts are passed to the human reviewers below. Research link: The README's Downstream consumers: Röndigs–Spitzweck–Østvær (2024) on the second motivic stable stems use 7.1–7.3 and Layer 12; Vishik (2024) and Du–Vishik (2025) use Layers 0–2, SH(k) and MGL; Fasel (2025) and Lange–Schreieder (2025) use 5.1–5.2. Rests on the README; of these only Vis24 was read. Found by MotivicHomotopyAndCobordismDictionary (#35654 at ade4339, 2026-12-16, claude fable).
 - **Misprint** at Remark 2.2, printed page 4: the source says the very effective cover of index q is the effective cover f₀ of the connective cover; it should be the very effective cover of index 0; affects nothing. Found by MotivicHomotopyAndCobordismDictionary (#35654 at ade4339, 2026-12-16, claude fable).
 
 ## Arthur (Art80, 1980)
@@ -13594,6 +13595,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at proof of Theorem 4.2.7, printed p. 25 (LEV line 1030): the source says the whole special fibre must be reduced and normal; it should be reduced with normal irreducible components; affects the proof. Found by GeometricSatakeAndFusionPartII (#1177 at f37fdb5, 2026-10-29, codex gpt-6-astra).
 - **Misprint** at the discussion and proof of Theorem 4.2.7, printed p. 25 (LEV line 1022 and line 1030): the source says the special fibre is normal; it should be its irreducible components are normal, as the theorem itself does; affects nothing. Found by GeometricSatakeAndFusionPartII (#1177 at 107ea62, 2026-10-25, codex gpt-6-astra).
 - **Error** at the introduction and proof of Theorem 4.2.7, p. 25 (LEV line 1022 and LEV line 1030): the source says the entire admissible special fibre is normal; it should be reduced with normal irreducible components, while the total local model is normal; affects the proof. Found by GeometricSatakeAndFusionPartII (#1177 at 60448fc, 2026-10-27, codex gpt-6-astra).
+
+## Lev02
+
+- **Misprint** at the header of p. 57: the source says the paper is in "Vol. III", pages 1–3; it should be the pages 57–66 that its own running heads show, in the volume of the published proceedings; affects nothing. Found by MotivicHomotopyAndCobordismDictionary (#35654 at ade4339, 2026-12-16, claude fable).
 
 ## levine
 
