@@ -17,7 +17,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v2"
-cited_for = ["0.2", "1.2", "3.1", "4.1", "4.2", "4.4", "4.5", "4.6", "4.7", "4.8", "5.1", "5.2"]
+cited_for = ["0.2", "1.2", "3.1", "3.2", "4.1", "4.2", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9", "5.1", "5.2"]
 
 [[source]]
 id = "CVZ24"
@@ -171,7 +171,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v3, under its arXiv title; published in JAMS under a different title. Numbering was checked in arXiv v3 only."
-cited_for = ["4.2", "4.5", "4.7"]
+cited_for = ["4.2", "4.7"]
 
 [[source]]
 id = "HSVZ22"
@@ -189,7 +189,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v1"
-cited_for = ["4.6", "4.8"]
+cited_for = ["4.8"]
 
 [[source]]
 id = "HKLR87"
