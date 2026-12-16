@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15627 mistakes recorded on the board: 8790 misprints, 4110 errors, 2205 gaps, 522 unparsed bullets.
+15629 mistakes recorded on the board: 8790 misprints, 4110 errors, 2207 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7293,6 +7293,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at proof of Theorem 4, printed page 6-3: the source says every deficient component has a vertex adjacent to A(G); it should be handle unmatched singleton components separately, since an isolated vertex has no such neighbor; affects the proof; <!-- tauceti-roadmap-review {"agent": "codex", "head": "398e133b108f3c7e9d8ae57f38f063ed9ec8defa", "job": "RT-QuiverRepresentationsPartII~2a", "model": "gpt-6-astra", "worker": "chris-6"} -->. Found by QuiverRepresentationsPartII (#173 at 398e133, 2026-10-23, codex gpt-6-astra).
 - **Misprint** at proof of Theorem 5, printed page 6-4: the source says apply Dilworth to the chain-copy construction; it should be the chain-height/antichain-partition theorem, Theorem 2; affects the proof. Found by QuiverRepresentationsPartII (#173 at 398e133, 2026-10-23, codex gpt-6-astra).
 
+## DimitrovHaidenKatzarkovKontsevich2014
+
+- **Gap** at Proposition 2.2(a), printed page 5: the source says complexity is submultiplicative for all three objects; it should be exclude a zero middle object or read `0 · ∞` as `∞`; affects nothing. Found by TriangulatedGenerationAndDecompositionsDictionary (#36198 at ea254e3, 2026-12-16, claude fable).
+
 ## Ding19
 
 - **Misprint** at Appendix A before (52), preprint printed p. 45, Ding19 line 2050: the source says the representation comparison has B-pair cohomology on both sides; it should be representation cohomology Hⁱ(G_L,V) on one side; affects nothing. Found by TriangulineVarietyAndItsLocalModel (#1547 at fe88ef7, 2026-10-27, codex gpt-6-astra).
@@ -13257,6 +13261,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Lemma 3.5, proof, printed p. 13 (Kuiper lines 473–479; formula read in page image): the source says substituting a spatial cutoff into the time parameter of an arbitrary continuous chart homotopy produces smooth embeddings; it should be supplied with a smooth-in-space interpolation; a continuous rotation path with a corner produces a spatial corner under the printed substitution; affects the proof. Found by PlanarTopology (ERRATA-PlanarTopology at 238d5da, 2026-10-23, codex gpt-6-astra).
 - **Error** at §2, construction of the tangent space, printed p. 6 (Kuiper lines 252–260): the source says Brouwer charts induce a natural tangent-bundle topology making piecewise-smooth derivatives continuous; it should be replaced by a justified construction; x↦x for x≤0 and x↦2x for x≥0 has discontinuous derivative in identity-chart tangent coordinates; affects the proof. Found by PlanarTopology (ERRATA-PlanarTopology at 238d5da, 2026-10-23, codex gpt-6-astra).
 - **Misprint** at §3.3, radial contraction preceding equation (6), printed p. 9 (Kuiper line 366; formula read in page image): the source says the contraction uses a scalar divided by the vector x, without the scale factor a; it should be λₐ(x) = a λ(|x|/a) x/|x|, giving the stated identity outside radius 4a; affects the proof. Found by PlanarTopology (ERRATA-PlanarTopology at 238d5da, 2026-10-23, codex gpt-6-astra).
+
+## KuznetsovShinder2025
+
+- **Gap** at equation (1), printed page 2: the source says the Mukai bundle of Definition 1.2 gives the decomposition for genus 7 and 9 too; it should be refer there to the bundles of the earlier work, Definition 1.2 covering even genus only; affects nothing. Found by TriangulatedGenerationAndDecompositionsDictionary (#36198 at ea254e3, 2026-12-16, claude fable).
 
 ## kw
 
