@@ -1,0 +1,17 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RealizationAndSimpleMindedCollections"
+
+[[source]]
+id = "SchSM"
+authors = "Olaf M. Schnürer"
+title = "Simple-minded subcategories and t-structures"
+locator_scheme = "theorem"
+locator = "Theorems 4.4 and 4.6, Lemmas 3.2, 3.3 and 4.2, Corollary 4.5"
+url = "https://math.uni-paderborn.de/fileadmin-eim/mathematik/AG-Algebra/Notes/simple-minded-subcategories-and-t-structures.pdf"
+fetched_from = "https://math.uni-paderborn.de/fileadmin-eim/mathematik/AG-Algebra/Notes/simple-minded-subcategories-and-t-structures.pdf"
+fetched_at = "2026-12-16T20:54:57Z"
+sha256 = "a186e14d5cf94dbeb5f18a7b3859ad51514f5b2a94ef7ff2b33065ebdd77b5c2"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-16"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25459#issuecomment-7785340244"
