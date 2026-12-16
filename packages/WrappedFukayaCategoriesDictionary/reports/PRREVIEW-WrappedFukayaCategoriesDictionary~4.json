@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WrappedFukayaCategoriesDictionary~4",
+  "head": "8087a6c9a83ff62b57261494cec0d6d9b3ef6dbb",
+  "pr": 6552,
+  "folder": "WrappedFukayaCategoriesDictionary",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 948bfc1. Checked: the pull request's title and description sentence by sentence against the head (one sentence contradicted: the outside-folder diff has two paths, the supplier additions; C02); the two supplier sections changed outside the folder since 948bfc1 (DGAInfinity §2.5, EnhancedDerivedSheaves E2.10) still state what §§7.1 and 10.1 use, with the k = l = 1 sign recomputed on a DG functor out of A ⊗ B and the skyscraper argument on a two-set cover of the line; Lyu15 §0.2, §0.25 and (0.10) read at the text: the paper treats A∞-algebras, so the README's two locators give the one-object case (C01). Suggested.lean unchanged and elaborates with five sorry warnings only; dependency check 0 problems; automatic checks all passed; no change outside the folder beyond the two supplier additions. The previous review had no remarks. D01 stands (deferred to GeneralizedCohomology). One question to the author carried; one point for the human reviewers.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: GeneralizedCohomology needs a new section §5.8 at the end of its Layer 5, after §5.7.",
+    "where": "GeneralizedCohomology, new §5.8 at the end of Layer 5 building `c`",
+    "raised": "PRREVIEW-WrappedFukayaCategoriesDictionary~1"
+   }
+  ],
+  "text": "6d8904485e433ac9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8087a6c9a83ff62b57261494cec0d6d9b3ef6dbb",
+   "head": "3e1c2d3327eda1263f6430448cab285b926d4fe3",
+   "findings": 2,
+   "lines": 11,
+   "folders": [
+    "WrappedFukayaCategoriesDictionary"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "457779deb29156c7",
+   "to": "6d8904485e433ac9"
+  }
+ }
+}
