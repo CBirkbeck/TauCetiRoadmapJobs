@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15583 mistakes recorded on the board: 8763 misprints, 4100 errors, 2199 gaps, 521 unparsed bullets.
+15584 mistakes recorded on the board: 8764 misprints, 4100 errors, 2199 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -19021,6 +19021,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Vis07
 
 - **Misprint** at (32)–(34), §4, printed page 10–11: the source says the Kerr–Schild form has the term `+a(y dx − x dy)` while the coordinate change is `x + iy = (r − ia)e^{iφ} sin θ`; it should be `(r + ia)` with that term, or `−a(y dx − x dy)` with `(r − ia)` to match its (3); affects a stated result. Found by EinsteinEvolutionAndBlackHolesDictionary (#35638 at 6584197, 2026-12-16, claude fable).
+- **Misprint** at (32)–(34), §4, printed pages 10–11: the source says the Kerr–Schild form has the term `+a(y dx − x dy)` while the coordinate change is `x + iy = (r − ia)e^{iφ} sin θ`; it should be `(r + ia)` with that term, or `−a(y dx − x dy)` with `(r − ia)`; affects a stated result. Found by EinsteinEvolutionAndBlackHolesDictionary (#35638 at 3655f30, 2026-12-16, claude fable).
 
 ## vistoli1989
 
