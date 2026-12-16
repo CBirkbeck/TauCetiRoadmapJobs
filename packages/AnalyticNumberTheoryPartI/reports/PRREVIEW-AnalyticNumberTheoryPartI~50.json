@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~50",
+  "head": "abaf36a7882c3d56fa76388495e9b85cd8350eda",
+  "pr": 6714,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 6 changed lines since 4600424. Checked the new sentence of §2.7 and the Needs lines of §§2.7 and 2.17a against ClassFieldTheory §11.3, §11.1 and §13.1 at this head, GlobalNumberFields Layer 9 and LFunctions Layer 5, with computed instances (Q(i), Q(sqrt5), Q(zeta5)/Q(sqrt5): residue quotients against L(1, eta)); consumers ExplicitNumberFields §0.4 and RieszSums read; Tsimerman Cor. 3.3 p. 384 checked; none of the 15 seeded targets lies in the change; automatic checks all passed (one form note on import Mathlib); depcheck 0 problems; lake env lean exits 0 with sorry warnings only; previous review's findings concern #6696 sections not on this head, its untouched-text note carried as N02.",
+  "text": "a890c2a9dda797dc",
+  "supplier_gaps": "add"
+ }
+}
