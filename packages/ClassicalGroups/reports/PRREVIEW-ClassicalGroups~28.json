@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ClassicalGroups~28",
+  "head": "6e8ac8eabeac72d39fe02b589472b8415f62e669",
+  "pr": 6701,
+  "folder": "RepresentationTheory/ClassicalGroups",
+  "date": "2026-12-16",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 123 changed lines since 2eed295. Checked the new sections 6.6a-6.6b clause by clause (by hand for n=2, exact computation for k=n=3: all true) and their locators against molev2002, Molev's Yangian survey, MNO and Caracciolo-Sokal-Sportiello (Howe-Umeda and Capelli 1887 not readable); the seeded sample where it falls in the change (6.6, 6.6b); the renamed Tau Ceti names in 4.2 and the contracts; the README at the merge base as the record (nothing removed); ownership against the pinned libraries, main and open pull requests; dependency check (0 problems); elaboration (exit 0, sorry warnings only); automatic checks (all passed); the description. Findings: the pinned Tau Ceti QuantumMinor files prove every clause of 6.6a-6.6b, which the README sets as targets (P2); TensorInductionAndFiniteGroupInputs 9.1 and IntegralWeylModulesOfGeneralLinearGroups 3.1 on main state and claim the same results, and this split omits the lines of #3027 that make them cite ClassicalGroups (P2).",
+  "text": "c66e96386ea3f019",
+  "supplier_gaps": "add"
+ }
+}
