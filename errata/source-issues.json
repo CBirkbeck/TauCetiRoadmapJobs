@@ -251931,10 +251931,42 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35877#issuecomment-7765840341"
+  },
+  {
+   "kind": "error",
+   "source": "JOY15",
+   "locator": "Theorem 2.1 (a), with the conventions of p. 6, and Corollary 2.52 (b), p. 32",
+   "says": "the sheaf splits as constants plus its reduced part for every algebraically closed field of characteristic not 2",
+   "should": "assume characteristic 0, since a `p`-th power on the affine line is a section outside the sum",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "REV-DESIGN-DonaldsonThomasTheoryDictionary~5",
+   "board_pr": 35735,
+   "head": "a6a2e8e",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7766586709"
+  },
+  {
+   "kind": "gap",
+   "source": "JOY21",
+   "locator": "Definition 4.1, p. 68",
+   "says": "a graded vertex algebra satisfies the vacuum, creation and weak commutativity conditions",
+   "should": "also require translation covariance, which they do not imply (a polynomial ring with a non-derivation shift operator satisfies all three)",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "REV-DESIGN-DonaldsonThomasTheoryDictionary~5",
+   "board_pr": 35735,
+   "head": "a6a2e8e",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7766586709"
   }
  ],
- "scanned_to": "2026-12-16T09:32:17Z",
- "updated": "2026-12-16T09:50:13Z",
+ "scanned_to": "2026-12-16T09:58:21Z",
+ "updated": "2026-12-16T09:58:24Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
