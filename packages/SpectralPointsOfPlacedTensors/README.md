@@ -12,7 +12,7 @@ The headline statements are these; each holds over an arbitrary field K, and a s
 - *Five laws.* On a convex set C in a real inner product space, a real function on the finite subsets of C that is monotone, intersecting submodular and jointly convex (convex along every simultaneous linear motion of the points), equals the distance on pairs and is at most half the perimeter on triples, is the first intrinsic volume of the convex hull on every nonempty finite subset. The shared-bit price of a price system on C with the Euclidean distance has all these laws except joint convexity, so it is the first intrinsic volume whenever it is jointly convex.
 - *Four-point criterion.* The crossing of two wires on four parties has cheap exact resolutions over K exactly when the wire pseudometric of every spectral point on four parties over K satisfies Gromov's four-point condition.
 
-The nearest roadmaps are AsymptoticSpectra (Strassen preorders, duality, compactness, coordinate tensors, flattening ranks), BilinearComplexityAndBorderRank (border rank, the tensor W), IntegralGeometryOfConvexBodies (intrinsic volumes) and MeanWidthAndCauchyFormulas (support functions and the mean width). Besides them the roadmap uses the Tau Ceti carriers for tensors, Strassen preorders and dual spaces of C(X), and Mathlib's polynomials, zero loci, Gromov products and pseudometric spaces.
+The nearest roadmaps are AsymptoticSpectra (Strassen preorders, duality, compactness, coordinate tensors, flattening ranks), BilinearComplexityAndBorderRank (border rank, the tensor W), IntegralGeometryOfConvexBodies (intrinsic volumes) and MeanWidthAndCauchyFormulas (support functions and the mean width). Besides them the roadmap uses the Tau Ceti carriers for tensors, Strassen preorders, intrinsic volumes and dual spaces of C(X), and Mathlib's polynomials, zero loci, Gromov products and pseudometric spaces.
 
 Layer 1 groups legs along maps of party sets and sets up labels, wires, placed tensors and the restriction calculus. Layer 2 proves strict comparison. Layer 3 treats symmetric powers, Zariski closures and degenerations. Layer 4 treats prices on a finite party set and Layer 5 price systems. Layer 6 defines the upper price and proves its rules. Layer 7 proves the shared-bit laws, Layer 8 the characterisation of the first intrinsic volume, and Layer 9 the four-point criterion and the three-site case.
 
@@ -30,7 +30,7 @@ Layer 1 groups legs along maps of party sets and sets up labels, wires, placed t
 - **First intrinsic volume.** For a nonempty finite set S in a real inner product space, W(S) is the first intrinsic volume V₁ of the convex hull of S, computed in a linear isometric copy of a finite-dimensional subspace containing S (8.1). A segment has W equal to its length and a triangle half its perimeter. W is never called mean width: MeanWidthAndCauchyFormulas §3.1 gives that name to the average width, a dimension-dependent multiple of V₁ (IntegralGeometryOfConvexBodies 5.3).
 - **Intersecting submodularity.** A real function f on the finite subsets of a type is intersecting submodular if f(A ∪ B) + f(A ∩ B) ≤ f(A) + f(B) whenever A ∩ B is nonempty (7.1). Submodularity for all pairs, the Tau Ceti predicate `TauCeti.IsSubmodular`, fails for shared-bit prices (7.3).
 - **Four-point condition.** A pseudometric on four points 1, 2, 3, 4 satisfies Gromov's four-point condition when the largest of d(1,2) + d(3,4), d(1,3) + d(2,4) and d(1,4) + d(2,3) is attained at least twice.
-- **Formal statements.** The headline statements are stated against the pinned Mathlib and Tau Ceti in the companion Lean file, in the namespace of this roadmap; each declaration is named at its section. There a tensor on a finite set S of sites is a coordinate tensor whose parties are the points of S, that is, a placed tensor with its legs grouped at their sites (1.3, 6.1), and powers are Mathlib's `npowRec`. The parties 1, 2, 3, 4 of Layer 9 are 0, 1, 2, 3 of `Fin 4`. The copying inequality 7.2(b) is the one headline statement not in the Lean file: it places several legs at one site, which needs the grouping of 1.1.
+- **Formal statements.** The headline statements are stated against the pinned Mathlib and Tau Ceti in the companion Lean file, in the namespace of this roadmap; each declaration is named at its section. There a tensor on a finite set S of sites is a coordinate tensor whose parties are the points of S, that is, a placed tensor with its legs grouped at their sites (1.3, 6.1), and powers are Mathlib's `npowRec`. The parties 1, 2, 3, 4 of Layer 9 are 0, 1, 2, 3 of `Fin 4`. The copying inequality 7.2(b) is the one headline statement not in the Lean file: it places several legs at one site, which needs the grouping of 1.1. The bound of 3.4 for general degenerations and the combinatorial degeneration 3.5, consequences of border restriction, and the rules (R1)–(R9), the calculus from which (R10) and 6.5 are proved, are not restated there.
 - **Sources.** Every route is written out here from cited statements and earlier sections. No statement rests on the unrefereed preprint OAI26 alone, and its formal library OAI26lib is context only: no declaration is taken from it. 1.6, 6.1–6.5, 9.1, 9.2 and 9.3 cite no published source: their statements and routes are given here in full (at 1.6 OAI26lib has a form of the statement, and at 9.3 Str91 is background). The routes of 3.3 and of steps 2, 7 and 8 of 8.3 are likewise original to this roadmap and proved here in full.
 
 ## Layer 1: Grouping, labels and the restriction calculus
@@ -253,9 +253,9 @@ Route:
 
 ### 3.4 Degenerations, border rank and W
 
-For tensors S, T on J over K and h ≥ 0, T is a degeneration of S of degree h if there are matrices A_p over K[X] of the right sizes such that the coordinates of A·S, polynomials in X, vanish in degrees below h and have the coordinates of T in degree h. Restriction is the case h = 0. If T is a degeneration of S, then F(T) ≤ F(S) for every spectral point F on J over K. In particular, for every spectral point F on J, which has at least two parties, F(T) is at most the border rank of T (the bound needs a party: Checks), and F(W) ≤ 2 for every spectral point on three parties. Lean: `le_borderRank`, the bound by the Tau Ceti `TauCeti.CoordTensor.borderRank` on at least two parties.
+For tensors S, T on J over K and h ≥ 0, T is a degeneration of S of degree h if there are matrices A_p over K[X] of the right sizes such that the coordinates of A·S, polynomials in X, vanish in degrees below h and have the coordinates of T in degree h. Restriction is the case h = 0. If T is a degeneration of S, then F(T) ≤ F(S) for every spectral point F on J over K. In particular, for every spectral point F on J, which has at least two parties, F(T) is at most the border rank of T (the bound needs a party: Checks), and F(W) ≤ 2 for every spectral point on three parties. Lean: `le_borderRank`, the bound by the Tau Ceti `TauCeti.CoordTensor.borderRank` on at least two parties. For a flattening rank across a cut, a spectral point by AsymptoticSpectra 3.2, the bound by border rank is BilinearComplexityAndBorderRank 2.2 (`flatRank_le_borderRank`, which also admits the empty and the full set of parties); 3.4 extends it to every spectral point.
 
-Locators: CVZ23 Remarks 1.2 and 1.3 (pp. 6–7): degeneration over an arbitrary field through K(ε), and its asymptotic equivalence with restriction; CVZ19 Theorem 1.1.8.
+Locators: CVZ23 Remark 1.2 (pp. 6–7): degeneration over an arbitrary field through K(ε), its asymptotic equivalence with restriction, and border rank through degeneration; CVZ19 Theorem 1.1.8.
 
 *Needs:* 3.1(d), 3.3; Tau Ceti `TauCeti.CoordTensor.HasBorderDecomposition`, `TauCeti.CoordTensor.borderRank`; BilinearComplexityAndBorderRank 2.1 (`IsBorderDecomp`, `isBorderDecomp_spec`) and 2.3 (`tensorRank_wTensor`); Mathlib `RatFunc`.
 
@@ -273,7 +273,7 @@ On parties 0, 1, 2 let ⟨h, h, h⟩ be `mmTensor K h` (AsymptoticSpectra 3.3), 
 
 Locators: Str87 Lemma 6.5 (pp. 437–438), Theorem 6.6 (p. 438) and Corollary 6.7 (p. 439).
 
-*Needs:* 1.2, 1.4, 3.4.
+*Needs:* 1.2, 1.4, 3.4; AsymptoticSpectra 3.3 (`mmTensor`).
 
 Route:
 
@@ -298,7 +298,7 @@ The parabola-type curve (1, t) in ℚ²; W as a limit of tensors of rank 2; Stra
 
 ### Dependencies
 
-3.1 uses Mathlib's zero loci, vanishing ideals, symmetric powers counted by `Sym.card_sym_eq_choose` and roots of polynomials. 3.2 uses 1.4, 2.2 and 3.1. 3.3 uses 1.4, 2.2, 3.1 and Mathlib's `linearIndependent_algebraMap_comp_iff`. 3.4 uses 3.1(d) and 3.3, the Tau Ceti border decompositions and BilinearComplexityAndBorderRank 2.1 and 2.3. 3.5 uses 1.2, 1.4 and 3.4.
+3.1 uses Mathlib's zero loci, vanishing ideals, symmetric powers counted by `Sym.card_sym_eq_choose` and roots of polynomials. 3.2 uses 1.4, 2.2 and 3.1. 3.3 uses 1.4, 2.2, 3.1 and Mathlib's `linearIndependent_algebraMap_comp_iff`. 3.4 uses 3.1(d) and 3.3, the Tau Ceti border decompositions and BilinearComplexityAndBorderRank 2.1 and 2.3. 3.5 uses 1.2, 1.4, 3.4 and AsymptoticSpectra 3.3.
 
 ## Layer 4: Prices on a finite party set
 
@@ -669,14 +669,14 @@ Spanned subtrees of finite metric trees; finite models of flattening ranks; labe
 
 ### 8.1 W of a finite point set
 
-Let E be a real inner product space and S ⊆ E a nonempty finite set. For a finite-dimensional subspace V ⊇ S and a linear isometry e : V → `EuclideanSpace ℝ (Fin d)`, set W(S) = V₁(conv e(S)), the first intrinsic volume `intrinsicVolume 1` of IntegralGeometryOfConvexBodies 1.2 applied to the convex hull `convexHull`. OAI26 Section 5.2 (p. 25) defines W through a Gaussian formula, which is not used here. The Lean definition `firstIntrinsicVolume` takes V to be the linear span of S, of dimension d, and e the coordinates in Mathlib's `stdOrthonormalBasis` of V. For d ≥ 1 it is the coefficient of r^(d−1) in the Steiner polynomial r ↦ vol_d(conv e(S) + r·B), recovered by Lagrange interpolation at r = 0, 1, …, d, divided by the volume κ_(d−1) of the unit ball of dimension d − 1. This is V₁ by the Steiner formula vol_d(K + r·B) = Σ_j κ_(d−j)·V_j(K)·r^(d−j), the definition of IntegralGeometryOfConvexBodies 1.2. For d = 0, that is S = {0}, it is 0. Proved here:
+Let E be a real inner product space and S ⊆ E a nonempty finite set. For a finite-dimensional subspace V ⊇ S and a linear isometry e : V → `EuclideanSpace ℝ (Fin d)`, set W(S) = V₁(conv e(S)), the first intrinsic volume `intrinsicVolume 1` of IntegralGeometryOfConvexBodies 1.2 applied to the convex hull `convexHull`. OAI26 Section 5.2 (p. 25) defines W through a Gaussian formula, which is not used here. The Lean definition `firstIntrinsicVolume` takes V to be the linear span of S, of dimension d, and e the coordinates in Mathlib's `stdOrthonormalBasis` of V, and is the Tau Ceti intrinsic volume `TauCeti.intrinsicVolume 1` of e(conv S), the pinned form of the definition of IntegralGeometryOfConvexBodies 1.2. For d ≥ 1 that is the coefficient of r^(d−1) in the Steiner polynomial `TauCeti.steinerPolynomial`, the interpolant of r ↦ vol_d(conv e(S) + r·B) at r = 0, 1, …, d, divided by the volume κ_(d−1) of the unit ball of dimension d − 1; it is V₁ by the Steiner formula vol_d(K + r·B) = Σ_j κ_(d−j)·V_j(K)·r^(d−j) (IntegralGeometryOfConvexBodies 1.2). For d = 0, that is S = {0}, it is 0. Proved here:
 
 - W(S) does not depend on V, d or e.
 - W is monotone and nonnegative, invariant under affine isometric embeddings, positively homogeneous, additive under Minkowski sums, W(S + S′) = W(S) + W(S′), and continuous for the Hausdorff distance of hulls in a fixed finite-dimensional subspace.
 - W({a, b}) = ‖a − b‖, and W({a, b, c}) = (‖a − b‖ + ‖b − c‖ + ‖c − a‖)/2 in every dimension, degenerate triangles included.
 - In a subspace of dimension d ≥ 1 containing S, W(S) = c_d·∫ h_S dσ, where h_S(u) = max_(s∈S) ⟨s, u⟩ is the support function, σ the uniform probability measure on the unit sphere and c_d = d·κ_d/κ_(d−1).
 
-*Needs:* IntegralGeometryOfConvexBodies 1.2 (`intrinsicVolume`), 1.3 (`intrinsicVolume_linearIsometry`, `intrinsicVolume_image_affineIsometryEquiv`, `intrinsicVolume_smul`), 1.4 (`intrinsicVolume_of_subset_affineSubspace`, `surfaceArea_eq`), 2.1 (`isHausdorffContinuous_intrinsicVolume`), 5.2 (`intrinsicVolume_nonneg_and_mono`), 5.3 (`intrinsicVolume_one_eq_meanWidth`); MeanWidthAndCauchyFormulas §1.1 (`realSupportFunction_spec`) and §3.1 (`meanWidth_spec`); Mathlib `convexHull`, `EuclideanSpace`, `stdOrthonormalBasis`.
+*Needs:* IntegralGeometryOfConvexBodies 1.2 (`intrinsicVolume`), 1.3 (`intrinsicVolume_linearIsometry`, `intrinsicVolume_image_affineIsometryEquiv`, `intrinsicVolume_smul`), 1.4 (`intrinsicVolume_of_subset_affineSubspace`, `surfaceArea_eq`), 2.1 (`isHausdorffContinuous_intrinsicVolume`), 5.2 (`intrinsicVolume_nonneg_and_mono`), 5.3 (`intrinsicVolume_one_eq_meanWidth`); MeanWidthAndCauchyFormulas §1.1 (`realSupportFunction_spec`) and §3.1 (`meanWidth_spec`); Tau Ceti `TauCeti.intrinsicVolume` (the Lean definition); Mathlib `convexHull`, `EuclideanSpace`, `stdOrthonormalBasis`.
 
 Routes: two choices of (V, e) are compared inside V + V′, where they differ by a linear isometry and an inclusion of Euclidean spaces (IntegralGeometryOfConvexBodies 1.3). Monotonicity is 5.2 there for the hulls. Minkowski additivity and the integral formula come from 5.3 there with MeanWidthAndCauchyFormulas §3.1 (the mean width is twice the average support function and additive) and §1.1 (support functions add). A segment lies in a line, where V₁ is its length (1.4 there); a nondegenerate triangle spans a plane, where 2V₁ is the length of its boundary (`surfaceArea_eq` with d = 2), and a degenerate one is a segment whose length is half the perimeter.
 
@@ -737,7 +737,7 @@ Route. Fix S. Everything happens in the affine span of S, which is finite-dimens
 
 - *W satisfies the five laws* on every convex C: monotonicity and (ii)–(iii) by 8.1; intersecting submodularity because h_(A∪B) = max(h_A, h_B) and h_(A∩B) ≤ min(h_A, h_B) pointwise when A ∩ B is nonempty; joint convexity because the support function of the family {(1 − t)p_k + t·p′_k} is at most (1 − t)h_P + t·h_P′.
 - *Non-example: the diameter* satisfies monotonicity, (i), (ii) and (iii) but not intersecting submodularity: for p = (0, 0), q = (1, 0), x = (1/2, √3/2), y = (1/2, −√3/2), A = {p, q, x} and B = {p, q, y}, diam(A ∪ B) + diam(A ∩ B) = √3 + 1 > 2 = diam A + diam B.
-- *Non-example without (i).* On the vertices a, b, c of an equilateral triangle of side 1 and its centre p, the length of the spanned subtree of the star tree with legs 1/2, 1/2, 1/2 at a, b, c and 1/√3 − 1/2 at p reproduces all six distances, is monotone and intersecting submodular and meets (iii) with equality, but equals 3/2 + 1/√3 − 1/2 = 1 + 1/√3 ≈ 1.577 on {a, b, c, p}, where W = 3/2.
+- *Without (i), on a finite configuration.* On the vertices a, b, c of an equilateral triangle of side 1 and its centre p, the length of the spanned subtree of the star tree with legs 1/2, 1/2, 1/2 at a, b, c and 1/√3 − 1/2 at p reproduces all six distances, is monotone and intersecting submodular and meets (iii) with equality, but equals 3/2 + 1/√3 − 1/2 = 1 + 1/√3 ≈ 1.577 on {a, b, c, p}, where W = 3/2. So on a finite configuration the four other laws do not give the hull invariance of step 1; no extension of this function to the closed triangle keeping those laws is claimed.
 - *Tetrahedron.* Intersecting submodularity and (iii) alone give only δ ≤ 3/2 + 3/2 − 1 = 2 on the vertices of a regular tetrahedron of side 1, where W ≈ 1.8245: the upper bound of step 7 genuinely uses (i).
 
 ### Examples
@@ -746,7 +746,7 @@ Segments, triangles, the unit square, the regular tetrahedron and the cube; supp
 
 ### Dependencies
 
-8.1 uses IntegralGeometryOfConvexBodies 1.2–1.4, 2.1, 5.2 and 5.3, MeanWidthAndCauchyFormulas §§1.1 and 3.1, and Mathlib's convex hulls and Euclidean spaces. 8.2 uses Mathlib's Hahn–Banach and Stone–Weierstrass theorems and Gaussian measures, and the Tau Ceti Riesz representation of the dual of C(X). 8.3 uses 7.1, 8.1 and 8.2, and 7.2–7.4 for its consequence.
+8.1 uses IntegralGeometryOfConvexBodies 1.2–1.4, 2.1, 5.2 and 5.3, MeanWidthAndCauchyFormulas §§1.1 and 3.1, the Tau Ceti intrinsic volumes, and Mathlib's convex hulls and Euclidean spaces. 8.2 uses Mathlib's Hahn–Banach and Stone–Weierstrass theorems and Gaussian measures, and the Tau Ceti Riesz representation of the dual of C(X). 8.3 uses 7.1, 8.1 and 8.2, and 7.2–7.4 for its consequence.
 
 ## Layer 9: Four sites and three sites
 
@@ -861,7 +861,7 @@ Stated elsewhere and used here, not restated:
 - `Data/Nat/Cast/Defs.lean`: `Nat.unaryCast`, which the Tau Ceti carrier uses for unit tensors; `npowRec`, the powers of a type with 1 and multiplication.
 - `Analysis/SpecialFunctions/Log/Base.lean`: `Real.logb`, the logarithm to base 2 of the Lean statements.
 - `Analysis/Convex/Hull.lean`: `convexHull`; `Analysis/InnerProductSpace/PiL2.lean`: `EuclideanSpace`, `stdOrthonormalBasis`; `Submodule.span`, `Module.finrank`.
-- `MeasureTheory/Measure/Haar/OfBasis.lean`: `measureSpaceOfInnerProductSpace`, the volume of a finite-dimensional real inner product space, used in the Lean definition of W (8.1).
+- `MeasureTheory/Measure/Haar/OfBasis.lean`: `measureSpaceOfInnerProductSpace`, the volume of a finite-dimensional real inner product space, through which `TauCeti.intrinsicVolume` measures the parallel sets in the Lean definition of W (8.1).
 
 ### From Tau Ceti
 
@@ -870,6 +870,7 @@ Stated elsewhere and used here, not restated:
 - `TauCeti/LinearAlgebra/CoordTensor/BorderRank.lean`: `TauCeti.CoordTensor.HasBorderDecomposition`, `TauCeti.CoordTensor.borderRank`, `TauCeti.CoordTensor.borderRank_le_tensorRank`.
 - `TauCeti/Algebra/Order/AsymptoticSpectrum/StrassenPreorder.lean`: `TauCeti.IsStrassenPreorder`, `TauCeti.isStrassenPreorder_le`; `Spectrum.lean`: `TauCeti.asymptoticSpectrum`, `TauCeti.AsymptoticSpectrum.map_zero`, `TauCeti.AsymptoticSpectrum.map_eq_of_antisymmRel`, `TauCeti.AsymptoticSpectrum.map_unaryCast`, `TauCeti.AsymptoticSpectrum.map_npowRec`; `AsymptoticPreorder.lean`: `TauCeti.asympLE`.
 - `TauCeti/Order/Lattice/Submodular.lean`: `TauCeti.IsSubmodular`.
+- `TauCeti/Geometry/Euclidean/IntegralGeometry/IntrinsicVolume.lean`: `TauCeti.steinerPolynomial`, `TauCeti.intrinsicVolume` (in a real inner product space of finite dimension d, for j ≤ d the coefficient of r^(d−j) of the interpolant of r ↦ vol(K + r·B) at r = 0, 1, …, d, divided by the volume of the unit ball of dimension d − j, and 0 for j > d), the body of the Lean definition of W (8.1).
 - `TauCeti/MeasureTheory/Integral/RieszMarkovKakutani/Dual.lean`: `StrongDual.exists_unique_vectorMeasure_regular` (every continuous linear functional on C(X, 𝕜), X compact Hausdorff, is integration against a unique regular scalar measure).
 
 ### From TauCetiRoadmap.AsymptoticSpectra
@@ -884,6 +885,7 @@ Stated elsewhere and used here, not restated:
 ### From TauCetiRoadmap.BilinearComplexityAndBorderRank
 
 - 2.1: `IsBorderDecomp`, `borderRank`, `isBorderDecomp_spec`, on the Tau Ceti carrier, used in 3.4; Conventions, "Parties", for the junk value without parties.
+- 2.2: `flatRank_le_borderRank` (with a nonempty set of parties, every flattening rank is at most the border rank), named in 3.4 as the case of flattening ranks of its bound; nothing rests on it.
 - 2.3: `wTensor`, `tensorRank_wTensor` (tensor rank 3, border rank 2), used in 3.2 and 3.4.
 
 ### From TauCetiRoadmap.IntegralGeometryOfConvexBodies

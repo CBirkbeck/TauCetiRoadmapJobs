@@ -1,13 +1,11 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
-public import Mathlib.LinearAlgebra.Lagrange
-public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 public import Mathlib.RingTheory.Nullstellensatz
 public import TauCeti.Algebra.Order.AsymptoticSpectrum.Spectrum
 public import TauCeti.Algebra.Order.AsymptoticSpectrum.StrassenPreorder
+public import TauCeti.Geometry.Euclidean.IntegralGeometry.IntrinsicVolume
 public import TauCeti.LinearAlgebra.CoordTensor.BorderRank
 
 /-!
@@ -43,7 +41,10 @@ with several legs at one site and a copy of one leg; placing several legs at a s
 grouping of legs of README 1.1 (an encoding of products of index sets through `finPiFinEquiv`),
 which neither Mathlib nor Tau Ceti has. Its consequence, intersecting submodularity, is stated.
 The consequence in README 8.3 for price systems on a convex set is the combination of
-`PriceSystem.sharedBitPrice_laws` with `eq_firstIntrinsicVolume` and is not restated.
+`PriceSystem.sharedBitPrice_laws` with `eq_firstIntrinsicVolume` and is not restated. Neither are
+the bound of README 3.4 for general degenerations nor the combinatorial degeneration of README 3.5,
+consequences of border restriction, nor the rules (R1)–(R9) of README 6.2–6.4, the calculus from
+which (R10) and the half-perimeter width are proved.
 -/
 
 @[expose] public section
@@ -124,7 +125,7 @@ theorem le_of_mem_zeroLocus_restrictions (hι : 2 ≤ Fintype.card ι) {E : Type
 
 /-- README 3.4: every spectral point on at least two parties is at most the border rank (Tau
 Ceti's `TauCeti.CoordTensor.borderRank`, through approximate decompositions); Christandl, Vrana
-and Zuiddam 2023, Remarks 1.2 and 1.3. -/
+and Zuiddam 2023, Remark 1.2. -/
 theorem le_borderRank (hι : 2 ≤ Fintype.card ι) (T : CoordTensor K ι)
     {F : CoordTensor K ι → ℝ}
     (hF : F ∈ asymptoticSpectrum (CoordTensor.restrictLE : CoordTensor K ι → _ → Prop)) :
@@ -279,22 +280,15 @@ section FirstIntrinsicVolume
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- README 8.1: the first intrinsic volume `W(S)` of a finite set `S` in a real inner product
-space: `V₁` of the convex hull of `S`, read in `ℝ^d` through the standard orthonormal basis of the
-span `V` of `S`, `d = dim V`. As in IntegralGeometryOfConvexBodies 1.2, `V₁(K)` is the coefficient
-of `ε^(d−1)` of the Steiner polynomial (interpolating `ε ↦ vol(K + ε B)` at `ε = 0, …, d`)
-divided by the volume `κ_(d−1)` of the unit ball of `ℝ^(d−1)`, and `0` when `d = 0`. -/
+space: the Tau Ceti intrinsic volume `TauCeti.intrinsicVolume 1` (IntegralGeometryOfConvexBodies
+1.2) of the convex hull of `S`, read in `ℝ^d` through the standard orthonormal basis of the span
+`V` of `S`, `d = dim V`. There `V₁(K)` is the coefficient of `r^(d−1)` of the Steiner polynomial
+(interpolating `r ↦ vol(K + r B)` at `r = 0, …, d`) divided by the volume `κ_(d−1)` of the unit
+ball of `ℝ^(d−1)`, and `0` when `d = 0`. -/
 def firstIntrinsicVolume (S : Finset E) : ℝ :=
-  if 1 ≤ Module.finrank ℝ (Submodule.span ℝ (S : Set E)) then
-    (Lagrange.interpolate (Finset.range (Module.finrank ℝ (Submodule.span ℝ (S : Set E)) + 1))
-        (fun i : ℕ => (i : ℝ))
-        (fun i => volume.real
-          ((stdOrthonormalBasis ℝ (Submodule.span ℝ (S : Set E))).repr ''
-              {v | (v : E) ∈ convexHull ℝ (S : Set E)} +
-            Metric.closedBall 0 (i : ℝ)))).coeff
-        (Module.finrank ℝ (Submodule.span ℝ (S : Set E)) - 1) /
-      volume.real (Metric.closedBall
-        (0 : EuclideanSpace ℝ (Fin (Module.finrank ℝ (Submodule.span ℝ (S : Set E)) - 1))) 1)
-  else 0
+  TauCeti.intrinsicVolume 1
+    ((stdOrthonormalBasis ℝ (Submodule.span ℝ (S : Set E))).repr ''
+      {v | (v : E) ∈ convexHull ℝ (S : Set E)})
 
 /-- README 8.3, the five laws characterise `W`: let `C` be a convex set in a real inner product
 space and `δ` a real function on finite sets that, on finite subsets of `C`, is monotone,
