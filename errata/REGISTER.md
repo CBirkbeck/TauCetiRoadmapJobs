@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15599 mistakes recorded on the board: 8775 misprints, 4102 errors, 2201 gaps, 521 unparsed bullets.
+15603 mistakes recorded on the board: 8778 misprints, 4103 errors, 2201 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11483,7 +11483,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## HWZ26
 
 - **Error** at (16), p. 16: the source says the approximate density is normalised by the area of the unit sphere, giving ǀdfǀ²/n for u = ι ∘ f; it should be carry the factor n for ǀ∇uǀ to be the norm of ∇u = ±df used in §5.3; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
+- **Error** at (16), p. 16: the source says the approximate density is normalised by the area of the unit sphere, which gives |df|²/n for u = ι ∘ f; it should be carry the factor n for |∇u| to be the norm of ∇u = ±df used in §5.3; affects nothing. Found by HarmonicMapsDictionary (#35811 at b6da001, 2026-12-16, claude fable).
 - **Misprint** at §5.1, p. 16: the source says the supremum is over test functions on M; it should be over test functions on Ω; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
+- **Misprint** at §5.1, p. 16: the source says the supremum defining finite energy is over test functions on M; it should be over test functions on Ω; affects nothing. Found by HarmonicMapsDictionary (#35811 at b6da001, 2026-12-16, claude fable).
 - **Misprint** at §5.1, p. 17: the source says harmonic maps are introduced for maps into ℝ; it should be maps into X; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
 
 ## I01
@@ -11767,6 +11769,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## JLS2016
 
 - **Misprint** at Definition 10.4, printed p.21, JLS2016 line 817: the source says the orthogonal special expansion is an orthogonal-special symplectic partition; it should be an orthogonal-special partition, without the extra symplectic condition; affects a stated result. Found by TwistedAutomorphicDescents (#1535 at 8b40b31, 2026-10-26, codex gpt-6-astra).
+
+## JLS25
+
+- **Misprint** at Remark 2.8 and Lemma 2.9, p. 11: the source says the well-posedness statement is referred to as Lemma 2.7; it should be Theorem 2.7; affects nothing. Found by HarmonicMapsDictionary (#35811 at b6da001, 2026-12-16, claude fable).
 
 ## JM
 
@@ -13183,6 +13189,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## KS24
 
 - **Misprint** at §2, p. 11: the source says sections of the pull-back bundle are required to lie in the tangent space at du(x); it should be at u(x); affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
+- **Misprint** at §2, p. 11: the source says sections of the pull-back bundle are asked to lie in the tangent space at du(x); it should be at u(x); affects nothing. Found by HarmonicMapsDictionary (#35811 at b6da001, 2026-12-16, claude fable).
 - **Misprint** at §2, p. 12: the source says the display for the index on a domain is a set of dimensions; it should be the maximum of that set; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
 
 ## KSV10
