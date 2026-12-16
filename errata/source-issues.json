@@ -252459,10 +252459,42 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36219#issuecomment-7777801341"
+  },
+  {
+   "kind": "error",
+   "source": "SZ24",
+   "locator": "Definition 6.12(2)",
+   "says": "the ℤ₂ action on an I_2k end covers the standard involution of the plane and the rotation by π of the circle",
+   "should": "the reflection of the circle with the connection form negated, since the rotation preserves one form of the triple only",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "HyperkahlerAndQuaternionKahlerGeometryDictionary",
+   "job": "RT-HyperkahlerAndQuaternionKahlerGeometryDictionary~2b",
+   "board_pr": 36219,
+   "head": "b497874",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36219#issuecomment-7778049051"
+  },
+  {
+   "kind": "error",
+   "source": "SZ24",
+   "locator": "Remark 3.10",
+   "says": "the monodromy of a conjugate pair lies in purely imaginary translations times SL(2, ℝ)",
+   "should": "allow any complex translation, whose real part is the translation of the affine holonomy, as its own (3.5) does",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "HyperkahlerAndQuaternionKahlerGeometryDictionary",
+   "job": "RT-HyperkahlerAndQuaternionKahlerGeometryDictionary~2b",
+   "board_pr": 36219,
+   "head": "b497874",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36219#issuecomment-7778049051"
   }
  ],
- "scanned_to": "2026-12-16T16:23:15Z",
- "updated": "2026-12-16T16:27:17Z",
+ "scanned_to": "2026-12-16T16:31:35Z",
+ "updated": "2026-12-16T16:37:52Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
