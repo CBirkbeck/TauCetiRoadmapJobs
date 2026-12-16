@@ -4381,12 +4381,6 @@
       "needs": "For complete algebraically closed C′/C/ℚ_p, a smooth C-affinoid with an étale map to a torus and its pulled-back perfectoid toric tower A_∞, the canonical map A_∞°⊗̂_{O_C}O_C′→(A_∞⊗̂_C C′)° is an almost isomorphism, compatible with the finite Koszul cochains.",
       "supplier": "PadicHodgeTheory",
       "section": "2.1–2.7"
-    },
-    {
-      "slug": "quasi-excellent-direct-images",
-      "needs": "For a finite-type morphism of quasi-excellent Noetherian schemes and finite coefficients annihilated by an integer invertible on the target, derived direct image carries bounded constructible complexes to bounded constructible complexes, including nonproper morphisms.",
-      "supplier": "EtaleCohomologyFoundations",
-      "section": "F.3"
     }
   ],
   "sourceIssues": [

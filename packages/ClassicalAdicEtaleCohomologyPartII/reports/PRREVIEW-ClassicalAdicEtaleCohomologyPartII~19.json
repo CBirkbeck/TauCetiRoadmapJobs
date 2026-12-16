@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomologyPartII~19",
+  "head": "559db080a614aad44b0a03cf766637a4d06ef1d0",
+  "pr": 6292,
+  "folder": "ClassicalAdicEtaleCohomologyPartII",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 146 changed lines since 711d69a: word-level comparison shows the 73 changed README lines only lose extraction line numbers (95 of 145; 50 remain, carried as a small correction with the 11 inherited supplier gaps); the 15 seeded-sample locators (Z, AC, BH) checked against the texts at the deleted line numbers; 9 cross-roadmap citations on changed lines resolved; title and description checked against the head (counts 95/145/73/50 and the 68-of-73 claim recomputed); automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry as the only warning.",
+  "text": "7e4b08a52f7a9d5f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "559db080a614aad44b0a03cf766637a4d06ef1d0",
+   "head": "fe986f2ea5b33647a68b8fc46c1d3f9e2d2ac70d",
+   "findings": 2,
+   "lines": 44,
+   "folders": [
+    "ClassicalAdicEtaleCohomologyPartII"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "7e4b08a52f7a9d5f",
+   "to": "7e4b08a52f7a9d5f"
+  }
+ }
+}
