@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityTotallyReal~22",
+  "head": "77fcae4fc8af7339d414a25b4e6325613e198034",
+  "pr": 4629,
+  "folder": "EllipticCurveModularityTotallyReal",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 6 changed lines since ff785d3: the three changed citations (Conventions to AutomorphicGaloisRepresentationsPartII §AG2.0.8; §1.4 statement and Needs to §AG2.P.4) resolved at this head and compared with what is used; all ten supplier citations of the changed sections resolved; title and description read against the head (no entry for this folder: a small correction); previous C02 repaired, previous C01 (inherited gaps) and N01 (line locators) stand; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only.",
+  "text": "3932534447da4130",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "77fcae4fc8af7339d414a25b4e6325613e198034",
+   "head": "77fcae4fc8af7339d414a25b4e6325613e198034",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "4a678bc8b865ad77",
+   "to": "3932534447da4130"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the three inherited gaps are repaired in open pull request #5277.",
+    "where": "open pull request #5277 (GL2ModularityLifting §5.19, ComplexMultiplicationAndExplicitReciprocity §1.4, this roadmap's §2.4)",
+    "raised": "PRREVIEW-EllipticCurveModularityTotallyReal~22"
+   }
+  ]
+ }
+}
