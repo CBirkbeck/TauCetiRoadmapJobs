@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15662 mistakes recorded on the board: 8799 misprints, 4128 errors, 2213 gaps, 522 unparsed bullets.
+15663 mistakes recorded on the board: 8799 misprints, 4128 errors, 2214 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -13293,6 +13293,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## KuznetsovShinder2025
 
+- **Gap** at Remark 3.2, printed p. 17: the source says one can check, with techniques of two other papers, that the component of (22) is a crepant categorical resolution; it should be proved or cited with a locator; affects nothing. Found by TriangulatedGenerationAndDecompositionsDictionary (#36486 at 23f9912, 2026-12-16, claude fable).
 - **Gap** at equation (1), printed page 2: the source says the Mukai bundle of Definition 1.2 gives the decomposition for genus 7 and 9 too; it should be refer there to the bundles of the earlier work, Definition 1.2 covering even genus only; affects nothing. Found by TriangulatedGenerationAndDecompositionsDictionary (#36198 at ea254e3, 2026-12-16, claude fable).
 
 ## kw
