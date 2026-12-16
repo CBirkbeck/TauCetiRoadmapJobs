@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BanachSpaceTheory~24",
+  "head": "bc395f81468d914132f94671f3449b487964be06",
+  "pr": 6706,
+  "folder": "BanachSpaceTheory",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 47 changed lines since 2eed295. Checked the new item B7.HermitianNorms, the widened Conventions sentence and three new references against Chen-Moriwaki Theorem 1.2.54 (p. 84) and Gaudron 2008 (Def.-Thm 2.4 p. 30, complex case and (12) pp. 35-36, Def. 4.6 p. 49). Opened the three pinned Tau Ceti John-ellipsoid declarations the needs line names. Recomputed the bounds, uniqueness, tau-invariance (with a counterexample when tau does not preserve the norm) and both Checks. Previous C01 is repaired; the previous untouched-text remarks stand as C01-C02 and N01 stands. Seeded sample: none in the changed or affected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 24 sorry warnings only; overlap check found nothing shared.",
+  "text": "482e29fb59368c85",
+  "supplier_gaps": "add"
+ }
+}
