@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MathematicalBilliards~8",
+  "head": "e8f9cfb18663b2c5d563196610cb1c9468b7f916",
+  "pr": 6303,
+  "folder": "MathematicalBilliards",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 104 changed lines since cbb6e21: both small corrections of the previous report repaired (description lists the targets of 10.8; no locator carries an extraction line number). Changed passages reviewed in full: 5.7 (first integrals on invariant and non-invariant open sets, counterexample recomputed) and 10.11 (existence of geodesic triangulations of translation surfaces, presentation and rank of relative homology, two torus Checks recomputed). ChaikaSmillieWeiss2020 fetched from arXiv and read at Sections 2.1-2.2; Herman1983 printed p. 41 and BialyMironov2022 locators spot-checked. Library declarations opened at the pin: TauCeti.cellularSingularHomologyIso, TopPair.singularHomology, TopPair.ofSubset, Topology.RelCWComplex. Nine cross-roadmap citations of the changed sections resolved, none broken. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean (unchanged) elaborates with sorry warnings only. Full description read against the head: one omission (C01). Three small corrections, no format note.",
+  "text": "7974359507f67567",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e8f9cfb18663b2c5d563196610cb1c9468b7f916",
+   "head": "f47a8c82a068a2df5086f0dbefd0a843ec60ead9",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "MathematicalBilliards"
+   ],
+   "corrections": true,
+   "onto": "21b2f92aea963ecddd8fc216a1f922b87b80b22a"
+  }
+ }
+}
