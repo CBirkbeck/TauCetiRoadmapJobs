@@ -1,0 +1,1240 @@
+{
+ "roadmap": "ArithmeticTensorPricesPartII",
+ "title": "Arithmetic tensor prices, part II",
+ "parent": "ArithmeticTensorPrices",
+ "summary": "Convexity and translation invariance of local prices in the placement and residue prices; implications among the archimedean obstruction, the height inequality and the product formula for one price at any width, their transport to subfields and algebraic fields, and the transfer of geometric prices to fields of characteristic 0; placewise choice, residue recovery and means of samples; transitivity of ⪯₂, modular functionals and their duality, the crossing rule against modular functionals and spectral points; Busemann convexity and the crossing inequality for wire pseudometrics of prices over every field and the tensor-free metric theorem; wires from grids of triangle labels and the robust two-error bound; failure of the crossing rule, non-tree modular functionals and the block obstruction; a height obstruction, arithmetic geometric prices over every number field, and no cheap resolutions of the crossing over every field of characteristic 0.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Local prices in the placement",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "LocalPrice.jointConvex",
+     "statement": "For a local price F for a nonarchimedean v at width W on X, a nonzero T, t ∈ [0,1] and placements x, y, z with W{x_i,z_i} = t·W{x_i,y_i} and W{z_i,y_i} = (1−t)·W{x_i,y_i} on every leg of dimension ≥ 2: F(T; z) ≤ (1−t)F(T; x) + tF(T; y).",
+     "hypotheses": [
+      "v nonarchimedean",
+      "W any width function on any set X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Joint/Split.lean (Price.real_between), with Joint/Coupling.lean, Joint/Cut.lean, Joint/Exterior.lean; depth: at head level"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPrices §8.1",
+      "roadmap:ArithmeticTensorPrices §8.2",
+      "roadmap:ArithmeticTensorPrices §8.3",
+      "roadmap:ArithmeticTensorPrices §8.4",
+      "roadmap:ArithmeticTensorPrices §9.1",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.4"
+     ],
+     "api": [
+      {
+       "name": "LocalPrice.convexOn_normed",
+       "role": "lemma",
+       "statement": "On a real normed space whose width function has pair value ‖a − b‖, every local price is convex in the placement."
+      }
+     ],
+     "tests": [
+      {
+       "name": "wire_convexity",
+       "kind": "computation",
+       "statement": "Geometric price on E_ab(q), x_b = (1,0), y_b = (0,1), t = 1/2: √2/2 ≈ 0.707 ≤ 1."
+      },
+      {
+       "name": "endpoint_t",
+       "kind": "degenerate",
+       "statement": "t = 0 or 1 reduces to the moving-leg bound with zero cost."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "LocalPrice.translate_eq",
+     "statement": "(a) On a real normed space E with W{a,b} = ‖a − b‖, every local price at W (nonarchimedean v) satisfies F(T; x + c) = F(T; x); this covers V₁ on every real inner product space. (b) A geometric price satisfies H(T; x + y) ≤ H(T; x) + H(T; y).",
+     "hypotheses": [
+      "E real normed space",
+      "W{a,b} = ‖a − b‖"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Joint/Convex.lean (translation, continuity in the placement), plane prices; depth: in full"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ArithmeticTensorPrices §8.5",
+      "roadmap:ArithmeticTensorPrices §9.1",
+      "roadmap:ArithmeticTensorPrices §9.2"
+     ],
+     "api": [
+      {
+       "name": "LocalPrice.lipschitz_placement",
+       "role": "lemma",
+       "statement": "Moving a leg of dimension q from a to b changes F by at most ‖a − b‖·log₂ q."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cut_not_translation_invariant",
+       "kind": "non-example",
+       "statement": "Cut price across {p₁ < 0}: E_ab(2) with a = (−1,0), b = (1,0) has value g, translated by (2,0) value 0."
+      },
+      {
+       "name": "wire_subadditive",
+       "kind": "computation",
+       "statement": "√2 ≈ 1.414 ≤ 1 + 1 for the wire under x + y."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "LocalPrice.exists_residuePrice",
+     "statement": "For a local price F on ℝ² at V₁ for a nonarchimedean v on A, a ring map ι : R → A with v∘ι ≤ 1 and a surjection j : R → k onto a field with j(r) = 0 iff v(ι r) < 1, the limit J(jT; x) = lim_(a↓0) F(ιT; a·x)/a exists and defines a geometric price over k with J(jT; x) ≤ F(ιT; x).",
+     "hypotheses": [
+      "v nonarchimedean",
+      "j surjective onto a field",
+      "ker j = {v∘ι < 1}"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Tangent.lean and Residue.lean; depth: in full for the route, descent at head level"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ArithmeticTensorPrices §8.1",
+      "roadmap:ArithmeticTensorPrices §8.3",
+      "roadmap:ArithmeticTensorPrices §8.4",
+      "roadmap:ArithmeticTensorPrices §8.5",
+      "roadmap:ArithmeticTensorPrices §9.1",
+      "roadmap:ArithmeticTensorPrices §9.2"
+     ],
+     "api": [
+      {
+       "name": "LocalPrice.rate_monotone",
+       "role": "lemma",
+       "statement": "a ↦ F(ιT; a·x)/a is nondecreasing on (0, ∞)."
+      },
+      {
+       "name": "LocalPrice.tangent",
+       "role": "definition",
+       "statement": "The limit of the rate as a ↓ 0, in ℝ ∪ {−∞}."
+      }
+     ],
+     "tests": [
+      {
+       "name": "diag_one_three",
+       "kind": "computation",
+       "statement": "v = |·|₃, distance 1: rates of diag(1,3) are 0.415, 0.152, 0.0177 at a = 1, 1/2, 1/4, tending to J(diag(1,0)) = 0."
+      },
+      {
+       "name": "diag_one_four",
+       "kind": "computation",
+       "statement": "diag(1,4): rate 1 for every a, J(diag(1,1)) = 1."
+      },
+      {
+       "name": "bad_reduction",
+       "kind": "non-example",
+       "statement": "j : ℤ → 𝔽₂ with v = |·|₃: the scalar 3 has rate −1.585/a → −∞ though j(3) ≠ 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The arithmetic predicates of one price",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "LocalPrice.heightInequality_of_obstruction",
+     "statement": "Let H be a local price for the trivial absolute value of a number field K at any width W on any X, and α, γ > 0. If H has the archimedean obstruction at rates (α, γ) at every nonzero integral tensor, it satisfies the height inequality. In particular a geometric price with the obstruction at natural rates satisfies it.",
+     "hypotheses": [
+      "K number field",
+      "any (X, W)",
+      "fixed rates α, γ > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Height/Obstruction.lean (archOnly_height), Height/Arithmetic.lean, Height/Amp.lean; depth: at head level"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPrices §2.1",
+      "roadmap:ArithmeticTensorPrices §2.3",
+      "roadmap:ArithmeticTensorPrices §2.5",
+      "roadmap:ArithmeticTensorPrices §8.1",
+      "roadmap:ArithmeticTensorPrices §9.1",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:ArithmeticTensorPrices §11.1"
+     ],
+     "api": [
+      {
+       "name": "LocalPrice.stability",
+       "role": "lemma",
+       "statement": "If H(Z) ≤ H(T) − g with g > W(S), then H(T − Z) lies within W(S) of H(T)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "scalar_three",
+       "kind": "computation",
+       "statement": "K = ℚ, T = 3, s = {3}: only Z = 0 qualifies, a₃ ≥ −log₂ 3 ≈ −1.585, and a₃ + arch(3) ≥ 0 with equality at the threshold."
+      },
+      {
+       "name": "natural_rates",
+       "kind": "computation",
+       "statement": "log₂ e ≈ 1.443: the library's e^(−n) and one-nat saving."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "GeometricPrice.productFormula_of_height",
+     "statement": "Let K be a number field and H a geometric price over K with the height inequality and H(T) ≤ UP_ℂ(T) for every placed tensor T with entries in ℤ. Then H satisfies the product formula at the identity of K.",
+     "hypotheses": [
+      "K number field (no embedding needed)",
+      "H ≤ UP over ℂ on integer tensors"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean (Envelope.thermalize), Envelope/Relay.lean, Envelope/Admissible.lean, Envelope/Wire.lean; depth: at head level"
+     },
+     "prerequisites": [
+      "roadmap:SpectralPointsOfPlacedTensors §6.1",
+      "roadmap:SpectralPointsOfPlacedTensors §6.2",
+      "roadmap:SpectralPointsOfPlacedTensors §6.3",
+      "roadmap:SpectralPointsOfPlacedTensors §6.4",
+      "roadmap:ArithmeticTensorPrices §8.3",
+      "roadmap:ArithmeticTensorPrices §8.4",
+      "roadmap:ArithmeticTensorPrices §8.5",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:ArithmeticTensorPrices §11.1",
+      "roadmap:ArithmeticTensorPrices §12.1"
+     ],
+     "api": [
+      {
+       "name": "GeometricPrice.le_upperPrice_complex",
+       "role": "lemma",
+       "statement": "A geometric price over ℂ is at most UP over ℂ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_point_thirty",
+       "kind": "computation",
+       "statement": "All legs at one point, K = ℚ, T = 30: Σ_(p∈{2,3,5}) log₂|30|_p = −4.907 = −arch(30)."
+      },
+      {
+       "name": "upper_bound_satisfied",
+       "kind": "computation",
+       "statement": "Short supplies give H(T) ≤ p + ε(1 + V₁(S)) for a geometric price over ℂ."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "LocalPrice.productFormula_comp",
+     "statement": "(a) For a local price for the trivial absolute value of A at any (X, W), the product formula at ι : F → A implies it at ι∘κ for every κ : K → F. (b) A geometric price over A with the product formula at ι : K → A gives, for every surjection ρ of O_K onto a field k, a geometric price J over k with J(ρT; x) ≤ H(ιT; x).",
+     "hypotheses": [
+      "any (X, W) in (a)",
+      "ρ surjective onto a field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Descent.lean (ProductFormulaAt.from_subfield) and Residue.lean (ProductFormulaAt.exists_reduction); depth: in full"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:ArithmeticTensorPrices §2.1",
+      "roadmap:ArithmeticTensorPrices §2.2",
+      "roadmap:ArithmeticTensorPrices §12.1",
+      "roadmap:SubspaceTheorem §0.1",
+      "roadmap:GlobalNumberFields §Layer 0"
+     ],
+     "api": [
+      {
+       "name": "Sample.comp",
+       "role": "lemma",
+       "statement": "A sample at (ι, t, w) is a sample at (ι∘κ, t, v) for w above v."
+      }
+     ],
+     "tests": [
+      {
+       "name": "gaussian_weights",
+       "kind": "computation",
+       "statement": "ℚ(i)/ℚ: n_w = 1/2, 1/2 above 5; 1 above 3; 1 above 2."
+      },
+      {
+       "name": "sample_independent_of_T",
+       "kind": "degenerate",
+       "statement": "A sample does not mention T, so one application of the product formula serves every T in (b)."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "LocalPrice.exists_limit",
+     "statement": "(a) If every number field K ⊆ ℂ containing i carries a local price for its trivial absolute value at a fixed (X, W) with the product formula at the identity, every field A of characteristic 0 algebraic over ℚ carries one with the product formula at every embedding of a number field; geometric if the given ones are. (b) A geometric price over ℂ gives a geometric price over every field of characteristic 0 with the same values on tensors over ℚ.",
+     "hypotheses": [
+      "A algebraic over ℚ in (a)",
+      "char A = 0 in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Global.lean (Price.localProductFormula, ColdPrice.exists_pf) and Limit.lean for (a) with geometric prices; (b) written here; depth: in full for the route, Limit.lean at head level"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "roadmap:ArithmeticTensorPrices §8.3",
+      "roadmap:ArithmeticTensorPrices §8.4",
+      "roadmap:ArithmeticTensorPrices §8.5",
+      "roadmap:ArithmeticTensorPrices §9.1",
+      "roadmap:ArithmeticTensorPrices §9.3",
+      "roadmap:ArithmeticTensorPrices §12.1",
+      "roadmap:AsymptoticSpectra §3.1",
+      "mathlib:Ultrafilter"
+     ],
+     "api": [
+      {
+       "name": "LocalPrice.ultralimit",
+       "role": "construction",
+       "statement": "The ultralimit of local prices at a fixed (X, W) over a directed system of fields, bounded by W(S)·log₂ R_S."
+      }
+     ],
+     "tests": [
+      {
+       "name": "label_bound",
+       "kind": "computation",
+       "statement": "Δ_S(q) on three points: 0 ≤ H ≤ V₁(S)·log₂ q, attained."
+      },
+      {
+       "name": "transcendental_samples",
+       "kind": "non-example",
+       "statement": "For transcendental x the sample values need not lie in a finite set; (a) is restricted to algebraic A."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Placewise choice and residue recovery",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "GeometricPrice.placewiseChoice",
+     "statement": "Natural units. For a geometric price H over a number field with the obstruction at natural rates, T with index set X and legs in a nonempty finite S ⊂ ℝ², 0 < ζ ≤ 1, ζh ≥ 16, ln #X ≤ ζh/8, Σ_v n_v a_v ≤ −ζh/2, entries ≤ e^(10h) at infinite and ≤ 1 at finite places, and Y_v with H_e(Y_v) ≤ p and |(T − Y_v)_x|_v ≤ e^(a_v) at every place: H_e(T) ≤ p + 300(V₁(S) + 1)/ζ.",
+     "hypotheses": [
+      "obstruction at natural rates",
+      "the numerical conditions as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/ABC/HeightPrice/Menu.lean (HeightPrice.menu) and Spec.lean (Menu); depth: at head level"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:ArithmeticTensorPrices §2.1",
+      "roadmap:ArithmeticTensorPrices §2.2",
+      "roadmap:ArithmeticTensorPrices §2.3",
+      "roadmap:ArithmeticTensorPrices §2.4",
+      "roadmap:ArithmeticTensorPrices §2.5",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:ArithmeticTensorPrices §11.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "smallest_scale",
+       "kind": "computation",
+       "statement": "ζ = 1, h = 16: #X ≤ 7 (e² ≈ 7.389), Σ n_v a_v ≤ −8, bound p + 300(V₁(S)+1)."
+      },
+      {
+       "name": "one_point",
+       "kind": "degenerate",
+       "statement": "S a point: the statement holds, and Y_v = 0 everywhere forces T = 0 by the product formula."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "OneSidedPrice",
+     "statement": "Natural units. A one-sided price over k: upward-closed affordability, 0 affordable at every budget and 1 at 0, products add budgets, restrictions keep them, sums of m tensors on S add V₁(S)·ln m, E_ab(q) affordable at ‖a − b‖·ln q. The midpoint rule for (w, N): affordable at u in x and u′ in y within S with V₁(S) ≤ w gives affordable at (u + u′ + V₁(S)·ln 2)/2 in (x + y)/2, for T with at most N entries.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/ABC/Cost/UpperDefs.lean (UpperPrice, HasMid); depth: in full as definitions"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPrices §8.5",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.4",
+      "target:1.1"
+     ],
+     "api": [
+      {
+       "name": "GeometricPrice.toOneSided",
+       "role": "construction",
+       "statement": "{(T, b) : H_e(T) ≤ b} is a one-sided price with the midpoint rule for every (w, N)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "wire_budget",
+       "kind": "computation",
+       "statement": "‖a − b‖ = 3, q = 4: 3·ln 4 ≈ 4.159 nats = 6 bits."
+      },
+      {
+       "name": "most_generous",
+       "kind": "degenerate",
+       "statement": "Pairs with T = 0 or b ≥ 0 form a one-sided price."
+      },
+      {
+       "name": "unit_not_free",
+       "kind": "non-example",
+       "statement": "Pairs with T = 0 or b ≥ 1 do not: 1 is not affordable at 0."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "GeometricPrice.residueRecovery",
+     "statement": "Natural units. A geometric price with the product formula at the identity of K has residue recovery: for T over O_K, w and D ≥ 0, every large prime p and red : O_K → 𝔽_p admit a one-sided price over 𝔽_p with the midpoint rule for (w, p^D), with H_e(U) ≤ c ⇒ red(U) affordable at c, and with red(T) ⊗ E_ab(q) affordable at c ⇒ H_e(T) + ‖a − b‖·ln q ≤ c + V₁(S)·ln 2 + 1 when V₁(S) ≤ w and #X·q² ≤ p^D.",
+     "hypotheses": [
+      "product formula at the identity of K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/ABC/Cost/UpperDefs.lean (Recovery), UpperRecovery.lean (recovery_of_productFormulaAt), UpperLift.lean; depth: at head level"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.3",
+      "target:3.2",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:ArithmeticTensorPrices §12.1",
+      "roadmap:ArithmeticTensorPrices §12.3"
+     ],
+     "api": [
+      {
+       "name": "ResidueRecovery",
+       "role": "definition",
+       "statement": "The predicate (mid), (reduce), (recover) at every large prime."
+      }
+     ],
+     "tests": [
+      {
+       "name": "recover_constants",
+       "kind": "computation",
+       "statement": "w = 2, |S| a segment of length 2, q = 2: c + 2·ln 2 + 1 ≈ c + 2.386."
+      },
+      {
+       "name": "trivial_wire",
+       "kind": "degenerate",
+       "statement": "a = b: H_e(T) ≤ c + V₁(S)·ln 2 + 1 whenever red(T) is affordable at c."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Means of samples",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "exists_mean_nonneg",
+     "statement": "For a set 𝒮 of bounded real functions on Ω with 0 ∈ 𝒮, every f, g ∈ 𝒮 dominating some h ∈ 𝒮 by f + g ≥ h, and sup f ≥ 0 for f ∈ 𝒮, some mean M on Ω has M(f) ≥ 0 on 𝒮.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/Beal/Mean/Solve.lean (solve); depth: in full"
+     },
+     "prerequisites": [
+      "mathlib:exists_extension_of_le_sublinear",
+      "mathlib:LinearPMap"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_points",
+       "kind": "computation",
+       "statement": "Ω = {1,2}, 𝒮 = {n(1,−1)}: the point mass at 1."
+      },
+      {
+       "name": "negative_function",
+       "kind": "non-example",
+       "statement": "(−1,−1) ∈ 𝒮 violates sup ≥ 0 and no mean is nonnegative on it."
+      },
+      {
+       "name": "empty_omega",
+       "kind": "degenerate",
+       "statement": "0 ∈ 𝒮 forces Ω ≠ ∅."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "LocalPrice.gaussExtension",
+     "statement": "Natural units. For A of characteristic 0 and B = Frac A[X_(s,m)], with injections m_J : J → ℕ, every local price P on ℝ² at V₁ over A for v with dense log-values extends to a local price over B for the Gauss extension of v with |X_(s,m)| = e^(−s), agreeing with P on A-tensors, with the coefficient bound: the coefficient tensor of Π X_(w_j, m_J(j))^(d_j) costs at most Σ d_j w_j + V₁(S)·ln N more than a tensor with at most N monomials.",
+     "hypotheses": [
+      "char A = 0",
+      "log v(A^×) dense in ℝ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/Beal/Gauss/Lift.lean, Core.lean, ConstantTensors.lean; depth: at head level"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ArithmeticTensorPrices §8.1",
+      "roadmap:ArithmeticTensorPrices §8.3",
+      "roadmap:ArithmeticTensorPrices §8.4",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "mathlib:Polynomial.gaussNorm",
+      "mathlib:MvPowerSeries.gaussNorm",
+      "tauceti:AddMonoidAlgebra.gaussNorm",
+      "tauceti:AddMonoidAlgebra.gaussNorm_mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "monomial",
+       "kind": "computation",
+       "statement": "T = X^d·U: P(U) = P(T) + d·w, equality."
+      },
+      {
+       "name": "two_monomials",
+       "kind": "computation",
+       "statement": "T = U + X·U′: P(U) ≤ P(T) + V₁(S)·ln 2."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "GeometricPrice.meanFormula",
+     "statement": "Natural units. For A algebraically closed of characteristic 0, algebraic over ℚ, with a geometric price having the product formula at every embedding, and i : K → A: there are P₀ over B and compact spaces Ω_(v,t) of local prices with means M_(v,t), satisfying the coefficient bound, P ≤ P₀ on algebraic-integer tensors, continuity, and Σ_(v∈V) n_v M_(v,t)[P₀(T) − P(T)] ≤ (t/[K:ℚ])Σ_σ c(σ) when Σ_x|τ(T_x)| ≤ e^(c(τ∘i)) for all τ.",
+     "hypotheses": [
+      "A algebraically closed, char 0, algebraic over ℚ",
+      "product formula at every embedding"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/Beal/Gauss/Core.lean (Core), ConstantTensors.lean (exists_core), MeanFormula.lean (core_of_prices); depth: at head level"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.3",
+      "target:2.4",
+      "target:4.1",
+      "target:4.2",
+      "roadmap:ArithmeticTensorPrices §2.1",
+      "roadmap:ArithmeticTensorPrices §2.2",
+      "roadmap:ArithmeticTensorPrices §8.3",
+      "roadmap:ArithmeticTensorPrices §8.4",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:ArithmeticTensorPrices §12.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_point",
+       "kind": "computation",
+       "statement": "All legs at one point: the mean formula is the product formula with c(σ) ≥ ln Σ_x|σ(T_x)|."
+      },
+      {
+       "name": "units",
+       "kind": "degenerate",
+       "statement": "Both sides scale by log₂ e between nats and bits."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The two-error comparison on many parties",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "twoErrorLE_trans",
+     "statement": "On a finite set J of at least two parties, ⪯₂ is transitive and compatible with ⊗ and ⊕.",
+     "hypotheses": [
+      "#J ≥ 2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source; written here in full. lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Trajectory.lean (Tx.trans) and Simulation.lean prove the analogue for simulations"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPrices §3.1",
+      "roadmap:ArithmeticTensorPrices §4.1",
+      "roadmap:SpectralPointsOfPlacedTensors §1.4"
+     ],
+     "api": [
+      {
+       "name": "twoErrorLE_mul",
+       "role": "lemma",
+       "statement": "X ⪯₂ Y and X′ ⪯₂ Y′ give X ⊗ X′ ⪯₂ Y ⊗ Y′."
+      },
+      {
+       "name": "twoErrorLE_add",
+       "role": "lemma",
+       "statement": "and X ⊕ X′ ⪯₂ Y ⊕ Y′."
+      }
+     ],
+     "tests": [
+      {
+       "name": "order_of_choices",
+       "kind": "non-example",
+       "statement": "With c′ fixed before C the error Σ A_i E′ can exceed 2^(−cn)."
+      },
+      {
+       "name": "restriction",
+       "kind": "degenerate",
+       "statement": "Dyadic restriction followed by ⪯₂ composes."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "twoErrorLE_iff_modularFunctional",
+     "statement": "A modular functional on J is a real function on nonzero 0/1 tensors, additive under ⊗ and monotone for ⪯₂; its wire pseudometric is d(a,b) = φ(E_ab(2)). d is a pseudometric, and for nonzero 0/1 tensors X ⪯₂ Y iff φ(X) ≤ φ(Y) for every modular functional φ.",
+     "hypotheses": [
+      "entries in {0, 1}"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Separation.lean (IsPrice, CancelOrder, BadDirected) and Trajectory.lean (Tx), with Simulation.lean (Realizes.round_factors); depth: at head level"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "roadmap:ArithmeticTensorPrices §3.1",
+      "roadmap:ArithmeticTensorPrices §4.1",
+      "roadmap:ArithmeticTensorPrices §4.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.4",
+      "roadmap:SpectralPointsOfPlacedTensors §4.1"
+     ],
+     "api": [
+      {
+       "name": "ModularFunctional",
+       "role": "definition",
+       "statement": "⊗-additive, ⪯₂-monotone real function on nonzero 0/1 tensors."
+      },
+      {
+       "name": "ModularPrice.toModularFunctional",
+       "role": "construction",
+       "statement": "Restriction of a modular price of ArithmeticTensorPrices 4.2."
+      }
+     ],
+     "tests": [
+      {
+       "name": "flattening_functional",
+       "kind": "computation",
+       "statement": "log₂ flatRank across {1} separates I₂ from ⟨1⟩: 1 > 0."
+      },
+      {
+       "name": "cut_pseudometric",
+       "kind": "computation",
+       "statement": "A = {1,2}: d(1,3) = 1, d(1,2) = 0."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "crossingRule_of_tree",
+     "statement": "(a) If every modular functional on four parties has a tree-like wire pseudometric, the two-error crossing rule holds. (b) If every spectral point on four parties over ℚ has a tree-like wire pseudometric, the rule holds.",
+     "hypotheses": [
+      "four parties"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "(a) lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Crossing.lean (assemblyStepBlock), depth at head level; (b) written here in full"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "roadmap:SpectralPointsOfPlacedTensors §2.2",
+      "roadmap:SpectralPointsOfPlacedTensors §4.3",
+      "roadmap:SpectralPointsOfPlacedTensors §9.1",
+      "roadmap:SpectralPointsOfPlacedTensors §9.2",
+      "roadmap:ArithmeticTensorPrices §4.1",
+      "roadmap:ArithmeticTensorPrices §4.2",
+      "roadmap:ArithmeticTensorPrices §5.1",
+      "roadmap:ArithmeticTensorPrices §5.2",
+      "roadmap:ArithmeticTensorPrices §5.3",
+      "roadmap:AsymptoticSpectra §1.2",
+      "roadmap:AsymptoticSpectra §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "euclidean_square",
+       "kind": "computation",
+       "statement": "Unit square: 2√2 ≈ 2.828 > 2 = 2, not tree-like."
+      },
+      {
+       "name": "cut_tree",
+       "kind": "computation",
+       "statement": "A = {1,2}: sums 2, 0, 2, maximum attained twice."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Wire geometry of prices",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "Price.wireLaws",
+     "statement": "For every price on a finite set over any field, the wire pseudometric is Busemann convex and satisfies the crossing inequality: t·d(x,y) + u·d(z,w) ≤ max(t(d(x,p) + d(y,p′)) + u(d(z,p) + d(w,p′)) + √(t²+u²+δ)·d(p,p′), t(d(x,m) + d(y,m′)) + u(d(w,m) + d(z,m′)) + √(t²+u²−δ)·d(m,m′)) for t, u > 0, abs(δ) < t² + u².",
+     "hypotheses": [
+      "any field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean (PriceGeometry.assemblyStep, shifted, crossing) and Defs.lean (WireLaws); lean/OAI/LinearAlgebra/SpectralBooks/Theorem.lean (Fermion.asymptoticFactorizations); depth: laws in full, decomposition at head level, integral identity as a statement"
+     },
+     "prerequisites": [
+      "roadmap:SpectralPointsOfPlacedTensors §1.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.4",
+      "roadmap:SpectralPointsOfPlacedTensors §4.1",
+      "roadmap:SpectralPointsOfPlacedTensors §4.2",
+      "roadmap:SpectralPointsOfPlacedTensors §4.3",
+      "roadmap:SpectralPointsOfPlacedTensors §4.4",
+      "roadmap:SpectralPointsOfPlacedTensors §5.1"
+     ],
+     "api": [
+      {
+       "name": "shiftedCrossing",
+       "role": "lemma",
+       "statement": "Integral cut decompositions of a product of two wires with cut sizes tending to √(t²+u²±δ)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "l1_fails",
+       "kind": "non-example",
+       "statement": "Square, ℓ¹, t = 1, u = 2, δ = 0, p = m = x, p′ = w, m′ = z: 6 > 3 + √5 ≈ 5.236."
+      },
+      {
+       "name": "euclid_square_sweep",
+       "kind": "computation",
+       "statement": "Euclidean square: least slack 0.293 over the grid of t, u, δ and corner choices."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "WireClass.plane_and_extend",
+     "statement": "For a class 𝒞 of pseudometrics on finite sets that is closed, stable under pull-back and positive scaling, allows insertion of points on segments and satisfies the laws of 6.1: (a) a non-tree member forces every finite Euclidean subset of ℝ² into 𝒞; (b) members dominated by s times a Euclidean placement extend, with side constraints and the same domination, to any larger finite placed set in a finite-dimensional inner product space.",
+     "hypotheses": [
+      "closed, pull-back, scaling, insertion, 6.1 laws"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Kirsz.lean (MetricResults.assemblyStep, extend) and Comparison.lean (Family.cat, Family.plane); depth: in full"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:CATZeroSpaces §1.1",
+      "roadmap:CATZeroSpaces §2.1",
+      "roadmap:CATZeroSpaces §6.2",
+      "mathlib:InnerProductSpace.ofNorm",
+      "mathlib:Ultrafilter",
+      "tauceti:TauCeti.IsCATZeroSpace",
+      "tauceti:TauCeti.IsGeodesicSegment.dist_le_of_isCATZeroSpace"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cut_class",
+       "kind": "non-example",
+       "statement": "Cut pseudometrics are tree-like and not stable under insertion."
+      },
+      {
+       "name": "kirszbraun_line",
+       "kind": "computation",
+       "statement": "d(a,b) = 1 dominated by p = 0, 2 in ℝ: c at 1 gets 1/2, 1/2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Grids of triangle labels and the robust two-error bound",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "HypergraphTensor.hasAmplifiers",
+     "statement": "For every hypergraph tensor Y in ℝ² with nominal price w and ε > 0 there is a wire system 𝒱 such that for all large R there are U, H with #U = R·#H, maps φ_u scaling distances by 1/R, and a relation from I^U to the indices of V^⊗H whose 0/1 tensor has UP_ℂ ≤ (cost(𝒱) − w + ε)·#H, which sends supports exactly and separates confusable inputs.",
+     "hypotheses": [
+      "Y a product of wires and triangle labels"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Robust/AmplifierSpec.lean (HasAmplifiers, Amplifier, IsRoute), Robust/Grid.lean (integrate, rigid, cover), Robust/Labels.lean, Robust/Final.lean; depth: at head level"
+     },
+     "prerequisites": [
+      "roadmap:SpectralPointsOfPlacedTensors §1.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.4",
+      "roadmap:SpectralPointsOfPlacedTensors §6.1",
+      "roadmap:SpectralPointsOfPlacedTensors §6.2",
+      "roadmap:SpectralPointsOfPlacedTensors §6.3",
+      "roadmap:SpectralPointsOfPlacedTensors §6.4",
+      "roadmap:SpectralPointsOfPlacedTensors §6.5",
+      "roadmap:ArithmeticTensorPrices §3.1"
+     ],
+     "api": [
+      {
+       "name": "HypergraphTensor",
+       "role": "definition",
+       "statement": "Product of wires and triangle labels, with nominal price Σ‖a−b‖log₂q + Σ V₁(abc)log₂q."
+      }
+     ],
+     "tests": [
+      {
+       "name": "grid_rank",
+       "kind": "computation",
+       "statement": "R = 1..6: 3,12,27,48,75,108 equations, 3,11,23,39,59,83 unknowns, full column rank."
+      },
+      {
+       "name": "lines_cover",
+       "kind": "computation",
+       "statement": "Each (cell, side) on exactly one of 4R lines; lengths sum to 3R²."
+      },
+      {
+       "name": "label_price",
+       "kind": "computation",
+       "statement": "Unit equilateral triangle label: (3/2)·log₂ q."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "robustBound_of_blockObstruction",
+     "statement": "Assume the block obstruction in ℝ². For a hypergraph tensor Y with nominal price w, u, v ≥ 0 and g > 0, h ≥ 0 with uh < vg, for all large n no complex Z, D on I^n have UP_ℂ(Z) ≤ (w−g)n or Z = 0, UP_ℂ(D) ≤ (w+h)n, 2^(un)Z integral (ℤ), D ∈ 2^(vn)ℤ, and Σ abs(Y^⊗n − Z − D) ≤ 2^(−n).",
+     "hypotheses": [
+      "block obstruction",
+      "uh < vg",
+      "integers ℤ (the ℤ[i] form follows)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Robust/BlockSpec.lean (BlockObstruction), Robust/Spec.lean (RobustPrice), Robust/Final.lean; depth: at head level"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "roadmap:SpectralPointsOfPlacedTensors §6.1",
+      "roadmap:ArithmeticTensorPrices §3.1",
+      "roadmap:ArithmeticTensorPrices §3.3",
+      "roadmap:ArithmeticTensorPrices §6.1",
+      "roadmap:ArithmeticTensorPrices §6.2",
+      "roadmap:ArithmeticTensorPrices §7.1",
+      "roadmap:ArithmeticTensorPrices §7.2",
+      "roadmap:ArithmeticTensorPrices §7.3"
+     ],
+     "api": [
+      {
+       "name": "BlockObstruction",
+       "role": "definition",
+       "statement": "Every wire system and δ > 0 admit p, η with no block discount."
+      }
+     ],
+     "tests": [
+      {
+       "name": "w_zero",
+       "kind": "degenerate",
+       "statement": "Y = ⟨1⟩: uh < vg forces v ≥ 1, and 1 is not within 2^(−n) of 2^(vn)ℤ."
+      },
+      {
+       "name": "matrix_two_points",
+       "kind": "computation",
+       "statement": "Y = E_ab(2), u = v = g = ℓ = 1: at n = 2, rank Z ≥ 1.91 against rank Z ≤ 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Existence on four parties and in the plane",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "not_crossingRule",
+     "statement": "There are integers A ≥ 0 and D ≥ 1 such that for every C ≥ 0, for infinitely many w, X_w is not (Aw)-close to a sum of at most 2^⌊w/D⌋ terms of height C at width w and load at most w.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchCrossing.lean and Diagonal/Final.lean (NoCrossing.assemblyStep), assembled in ExtendedRiemannHypothesis/Price/TensorHeight.lean; depth: at head level, about 30 % of the folder"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPrices §3.1",
+      "roadmap:ArithmeticTensorPrices §5.1",
+      "roadmap:ArithmeticTensorPrices §5.2",
+      "roadmap:ArithmeticTensorPrices §5.3",
+      "roadmap:SpectralPointsOfPlacedTensors §9.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quantifier_order",
+       "kind": "non-example",
+       "statement": "For fixed w one term of unbounded height suffices."
+      },
+      {
+       "name": "d_one",
+       "kind": "degenerate",
+       "statement": "D = 1 holds with C = 1 by the exact resolution."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "exists_nonTree_modularFunctional",
+     "statement": "(a) Some modular functional on four parties has a non-tree wire pseudometric. (b) Every finite S ⊂ ℝ² with at least two points carries a modular functional with Euclidean wire pseudometric. (c) The block obstruction holds in ℝ².",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Laws.lean (IsPrice.wireLaws, IsPrice.extend_plane), Tropical/Crossing.lean (assemblyStepBlock), Tropical/Block.lean; depth: at head level"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:5.3",
+      "target:6.1",
+      "target:6.2",
+      "target:8.1",
+      "roadmap:ArithmeticTensorPrices §7.1",
+      "roadmap:ArithmeticTensorPrices §7.2",
+      "roadmap:ArithmeticTensorPrices §7.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "three_points_tripod",
+       "kind": "non-example",
+       "statement": "Every three-point pseudometric is a tripod metric, so (a) needs four parties."
+      },
+      {
+       "name": "square_reproves",
+       "kind": "computation",
+       "statement": "(b) on the unit square: 2.828 > 2."
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "robustBound_and_multiplicity",
+     "statement": "(a) The conclusion of 7.2 holds unconditionally. (b) For Y of nominal price w with legs in a set of width 100, B ≥ 100 with #I ≤ 2^B, 0 < g ≤ d, 1 ≤ d ≤ h with UP_ℂ ≤ w + h on the format, 0 ≤ θ ≤ 1/2 with 2dθ + 400√θ ≤ g/2: for large n an integral f on I^n with entries ≤ 2^(10⁶B(h/g)n) pairs nonzero with Y^⊗n and makes t ↦ Σ f(x)(a + tb)^⊗n(x) vanish to order > θn for algebraic-integer a, b of house ≤ 2^B with UP_ℂ(σa) ≤ w − g and UP_ℂ(σb) ≤ w + d for all σ.",
+     "hypotheses": [
+      "as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "(a) 7.2 with 8.2(c); (b) lean/OAI/NumberTheory/Transcendence/Tensor/Dual/Spec.lean (Multiplicity, Multiplicity.exists_sep) and Dual/Multiplicity.lean; depth: (a) in full given 7.2, 8.2; (b) as a statement and at head level"
+     },
+     "prerequisites": [
+      "target:7.2",
+      "target:8.2",
+      "roadmap:SpectralPointsOfPlacedTensors §3.1",
+      "roadmap:SpectralPointsOfPlacedTensors §6.1",
+      "roadmap:ArithmeticTensorPrices §1.1",
+      "roadmap:ArithmeticTensorPrices §1.2",
+      "roadmap:ArithmeticTensorPrices §1.3",
+      "roadmap:ArithmeticTensorPrices §1.4",
+      "roadmap:ArithmeticTensorPrices §1.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "admissible_theta",
+       "kind": "computation",
+       "statement": "g = d = 1, θ = 1.5×10⁻⁶: 3×10⁻⁶ + 400×0.0012247 ≈ 0.4899 ≤ 0.5."
+      },
+      {
+       "name": "test_size",
+       "kind": "computation",
+       "statement": "B = 100, h = g: entries ≤ 2^(10⁸n)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Arithmetic geometric prices",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "exists_heightObstruction",
+     "statement": "For every number field K ⊆ ℂ there is a geometric price H over ℂ such that for nonzero integral T over K, reals a_σ, b and δ > 0 with Σ_σ(a_σ + b) < 0, it is false that for all large n both: every σ has E over K with H(T^⊗n − E) ≤ n(H(T) − δ) and ‖σE‖ ≤ 2^(n a_σ); and some E has H(T^⊗n − E) ≤ n(H(T) − δ) with 2^(−k)E integral above 2, 2^(−k) ≤ 2^(nb).",
+     "hypotheses": [
+      "K ⊆ ℂ number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Obstruction.lean (HeightObstruction), Schanuel/ThermalPrice/Height.lean (Height, DyadicNormBound), Schanuel/TensorPrice, Schanuel/Cube; assembled in ExtendedRiemannHypothesis/Price/TensorHeight.lean and HeightProfile.lean; depth: at head level"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "target:8.2",
+      "target:8.3",
+      "roadmap:ArithmeticTensorPrices §1.5",
+      "roadmap:ArithmeticTensorPrices §2.1",
+      "roadmap:ArithmeticTensorPrices §2.2",
+      "roadmap:ArithmeticTensorPrices §2.3",
+      "roadmap:ArithmeticTensorPrices §2.4",
+      "roadmap:ArithmeticTensorPrices §2.5",
+      "roadmap:ArithmeticTensorPrices §8.5",
+      "roadmap:ArithmeticTensorPrices §9.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_point",
+       "kind": "computation",
+       "statement": "All legs at one point: the statement is the product formula for one nonzero algebraic integer (Σ_σ(a_σ + b) ≥ 0)."
+      },
+      {
+       "name": "units",
+       "kind": "degenerate",
+       "statement": "Rates scale uniformly between nats and bits; the sign condition is unchanged."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "exists_arithmeticGeometricPrice",
+     "statement": "(a) For every number field K and σ : K → ℂ some geometric price over K has the archimedean obstruction at all rates and H ≤ UP_ℂ∘σ ≤ UP_K. (b) One geometric price over K has the obstruction at natural rates, the height inequality, H ≤ UP, the product formula at the identity, placewise choice and residue recovery. (c) Every field of characteristic 0 algebraic over ℚ carries a geometric price with the product formula at every embedding, with the mean formula when algebraically closed.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/HeightProfile.lean (exists_of_heightObstruction), Global.lean (Price.localProductFormula, ColdPrice.exists_pf), ABC/HeightPrice/Close.lean (exists_price), ABC/Cost/Main.lean (prices); depth: in full given 9.1, 2.1–2.4, 3.1, 3.3, 4.3"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:2.4",
+      "target:3.1",
+      "target:3.3",
+      "target:4.3",
+      "target:9.1",
+      "roadmap:ArithmeticTensorPrices §8.5",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:ArithmeticTensorPrices §11.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "w_tensor",
+       "kind": "computation",
+       "statement": "V = e₁e₁e₂ + e₁e₂e₁ + e₂e₁e₁: U_ε ≈ ⟨2⟩ within kn·ε·4^(kn), so H(V) ≤ H(⟨2⟩) = V₁."
+      },
+      {
+       "name": "identity_matrix",
+       "kind": "computation",
+       "statement": "I₂ at distance 1: UP_ℂ = UP_ℚ = H = 1."
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "exists_nonTree_spectralPoint",
+     "statement": "(a) Some spectral point on four parties over ℚ has a non-tree wire pseudometric. (b) Over every field of characteristic 0 a price system on ℝ² has Euclidean wire pseudometric and shared-bit price V₁; on the unit square it gives a spectral point with half the Euclidean distance. (c) Over every field of characteristic 0 the crossing tensor has no cheap resolutions.",
+     "hypotheses": [
+      "characteristic 0 in (b), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here from 2.4(b), 5.3(b), 8.1, 9.1; lean/OAI/LinearAlgebra/SpectralBooks takes spectral flats as input and gives no existence over every field; depth: in full"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:5.3",
+      "target:8.1",
+      "target:9.1",
+      "roadmap:SpectralPointsOfPlacedTensors §2.2",
+      "roadmap:SpectralPointsOfPlacedTensors §4.1",
+      "roadmap:SpectralPointsOfPlacedTensors §4.2",
+      "roadmap:SpectralPointsOfPlacedTensors §4.3",
+      "roadmap:SpectralPointsOfPlacedTensors §4.4",
+      "roadmap:SpectralPointsOfPlacedTensors §5.1",
+      "roadmap:SpectralPointsOfPlacedTensors §9.2",
+      "roadmap:ArithmeticTensorPrices §9.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "half_euclidean",
+       "kind": "computation",
+       "statement": "√2 ≈ 1.414 > 1 on the unit square for d_Φ."
+      },
+      {
+       "name": "shared_bit",
+       "kind": "computation",
+       "statement": "Three corners of the unit square: V₁ = (2 + √2)/2 ≈ 1.707."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§2.5",
+    "§3.1",
+    "§3.3",
+    "§4.1",
+    "§4.2",
+    "§5.1",
+    "§5.2",
+    "§5.3",
+    "§6.1",
+    "§6.2",
+    "§7.1",
+    "§7.2",
+    "§7.3",
+    "§8.1",
+    "§8.2",
+    "§8.3",
+    "§8.4",
+    "§8.5",
+    "§9.1",
+    "§9.2",
+    "§9.3",
+    "§10.2",
+    "§11.1",
+    "§12.1",
+    "§12.3"
+   ],
+   "what": "The parent design, not yet in the merge order: transference, places and heights, P-closeness and ranks under two errors, ⪯₂ and modular prices, the crossing rule, tables and block discounts, flexible, local and geometric prices with their laws, forced values, the arithmetic predicates and samples. This roadmap must follow it in the merge order."
+  },
+  {
+   "roadmap": "SpectralPointsOfPlacedTensors",
+   "sections": [
+    "§1.2",
+    "§1.4",
+    "§2.2",
+    "§3.1",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§5.1",
+    "§6.1",
+    "§6.2",
+    "§6.3",
+    "§6.4",
+    "§6.5",
+    "§8.1",
+    "§9.1",
+    "§9.2",
+    "§9.3"
+   ],
+   "what": "Labels, wires and the restriction calculus; strict comparison; the span lemma; prices, the normalisation lemma and laws; price systems; wire systems, the upper price and half-perimeter widths; V₁; the crossing tensor, the four-point criterion and three sites."
+  },
+  {
+   "roadmap": "AsymptoticSpectra",
+   "sections": [
+    "§1.2",
+    "§3.1"
+   ],
+   "what": "Strassen's duality theorem; coordinate tensors, restriction and tensor rank."
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§1.1",
+    "§2.1",
+    "§6.2"
+   ],
+   "what": "The CN inequality, Busemann convexity, and normed CAT(0) spaces are inner product spaces (for 6.2)."
+  },
+  {
+   "roadmap": "GlobalNumberFields",
+   "sections": [
+    "Layer 0"
+   ],
+   "what": "Places and functoriality of local absolute values under finite extensions, with local degrees (for 2.3)."
+  },
+  {
+   "roadmap": "SubspaceTheorem",
+   "sections": [
+    "§0.1"
+   ],
+   "what": "Absolute values above a place (for 2.3)."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SpectralPointsOfPlacedTensors",
+   "what": "Its announced continuation (insertion of a party, curvature, CAT(0) extensions) cites 6.1–6.2; next to its 9.2 it could cite 9.3(c)."
+  },
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "what": "Next to 9.3(d) and Layers 11–12 it could cite 9.2, which makes its statements about geometric prices non-vacuous."
+  },
+  {
+   "roadmap": "AsymptoticSpectra",
+   "what": "Next to 1.2 and Layer 3 it could cite 5.3(b) and 9.3."
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "what": "After 6.2 it could cite 6.2."
+  },
+  {
+   "roadmap": "GlobalNumberFields",
+   "what": "Next to Layer 0 it could cite Layer 2 and 9.2, which reduce to the product formula with all legs at one point."
+  }
+ ],
+ "gaps": []
+}
