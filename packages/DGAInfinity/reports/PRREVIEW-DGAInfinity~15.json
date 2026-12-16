@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGAInfinity~15",
+  "head": "0e3e05b1d81031e03806b2fbafe1d6d6a0520762",
+  "pr": 6567,
+  "folder": "DGAInfinity",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 35 changed lines since db723a3. Checked the added supplier section 5.6 in full: statement, proof route and its three Checks recomputed (D(k), D(Z), the set-valued negative control), the Neeman 1992 locator (Def 0.2, printed p. 548) read in the source, placement at the end of Layer 5 and the id 5.6, ownership by object in Mathlib, Tau Ceti, the roadmaps on main and the open heads (none states it), the consumer TensorTriangularGeometryDictionary's three citations of 5.6, and the record (no layer or item removed or retitled). The seeded sample was checked where it falls in the change (5.6). Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only; a probe statement of 5.6 elaborates. Two small corrections (lists not updated for 5.6; untouched 0.2 names a missing Tau Ceti declaration) and one format note, none blocking.",
+  "text": "7917c8ba61687051",
+  "supplier_gaps": "add"
+ }
+}
