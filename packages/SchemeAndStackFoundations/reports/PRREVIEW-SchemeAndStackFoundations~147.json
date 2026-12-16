@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~147",
+  "head": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+  "pr": 4629,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 83 changed lines since fba72bb: the change is a merge of main touching only the generated PROGRESS.md and STATUS.md (equal to main's); README.md and Suggested.lean unchanged, pins unchanged. Checked: folder diff against main (104 README insertions, no layer or item removed), 0 paths outside the pull request's own folders, the consumer citations of §§0.32-0.34 at this head, the §3.6 statement the new progress entry cites (computed on the real conic and genus-one curves; Poonen-Stoll §2 read), the description's paragraph on this roadmap, all automatic checks on the folder (pass), depcheck 0 problems, elaboration (66 sorry warnings only). The previous report had no finding; its question on §0.34 (v) is carried.",
+  "text": "0bd93cc1f69d7013",
+  "supplier_gaps": "add"
+ }
+}
