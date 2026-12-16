@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15649 mistakes recorded on the board: 8795 misprints, 4124 errors, 2208 gaps, 522 unparsed bullets.
+15651 mistakes recorded on the board: 8795 misprints, 4125 errors, 2209 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7268,6 +7268,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §3.1.1, (3.1), p. 14: the source says the primitive positive roots are all `m` meeting the two inequalities, which admits `m = 0`; it should be require `m ≠ 0`; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 54e1e20, 2026-12-16, claude fable).
 - **Misprint** at §3.1.1, (3.1), p. 14: the source says the primitive positive roots are all elements meeting the two inequalities, which admits the zero element; it should be require a nonzero element; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 6b4021d, 2026-12-16, claude fable).
 - **Error** at §6.4.3, p. 30: the source says the generators sum over the simple positive roots of A, then over those of K(A); it should be the first sum throughout, or cl should preserve simple positive roots; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at a7568ab, 2026-12-16, claude fable).
+- **Error** at §6.4.3, p. 30 (recorded last round, still the basis of 8.2): the source says the generators sum over the simple positive roots of A, then over those of K(A); it should be the first sum throughout, or cl should preserve simple positive roots; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at ce8d946, 2026-12-16, claude fable).
 
 ## DI21
 
@@ -16369,6 +16370,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Proposition 3.12, p. 16 (Redden line 785): the source says adding π*φ to the string class adds the harmonic representative of φ to H; it should be it subtracts that representative, since Theorem 3.7 defines the harmonic class as CS−π*H; affects a stated result. Found by StringOrientation (ERRATA-StringOrientation at 4397700, 2026-10-24, codex gpt-6-astra).
 - **Misprint** at Proposition 5.4 proof, p. 24 (Redden line 1183): the source says the squared-torsion correction scales as ε⁻¹; it should be it scales as ε⁻²: the torsion scales by ε⁻¹, and the frame and metric factors cancel; affects the proof. Found by StringOrientation (ERRATA-StringOrientation at 4397700, 2026-10-24, codex gpt-6-astra).
 - **Error** at §5 and Corollary 5.2, pp. 22–23 (Redden line 1093): the source says all metric connections have totally skew torsion, and Levi-Civita uniquely maximizes Ricci among them; it should be restrict both assertions to metric connections preserving Levi-Civita geodesics; on Euclidean R², d+dx⊗J is metric, flat, and distinct from d; affects a stated result. Found by StringOrientation (ERRATA-StringOrientation at 4397700, 2026-10-24, codex gpt-6-astra).
+
+## REI05
+
+- **Gap** at Definition 1.1 and the sentence after it, p. 2: the source says the quotient is smooth and irreducible of dimension nd + (m − 1)d² with no condition on m, n, d; it should be require a nonempty stable locus (d = 0, or n ≥ 1 and m ≥ 1 or d ≤ n); affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at ce8d946, 2026-12-16, claude fable).
 
 ## Reichstein
 
