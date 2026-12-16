@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheory~33",
+  "head": "8118a5d3f73f57763541d9b23cebd5ff64558c21",
+  "pr": 6704,
+  "folder": "ArithmeticKTheory",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 67 changed lines since 2eed295. Checked: the new Layer 9 (Gabber's bound, section 9.1) against Soule 1999, Lemma 1 (p. 5) and Proposition 3 (p. 6) of arXiv v1; the route step by step on degenerate and rank-deficient complexes; both Checks recomputed; the five cited Mathlib and Tau Ceti declarations opened at the pins; the statement written and elaborated in Lean at the pins with only the README's hypotheses; the two changed overview sentences; ownership against BernoulliBoundsForClassGroupEigenspaces and the closest roadmaps; the pull request's text. None of the fifteen seeded targets lies in changed text. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged, elaborates with sorry warnings only. Previous review's two format notes carried, one as untouched text.",
+  "text": "28bee204db2a170a",
+  "supplier_gaps": "add"
+ }
+}
