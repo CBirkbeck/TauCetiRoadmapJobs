@@ -251499,10 +251499,42 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35654#issuecomment-7758447506"
+  },
+  {
+   "kind": "misprint",
+   "source": "ARO20",
+   "locator": "Remark 2.2, printed p. 4",
+   "says": "the very effective cover with index q of E is the effective cover f₀ of the connective cover of E",
+   "should": "the index 0 on the left (or f_q of the q-connective cover on the right)",
+   "affects": "nothing",
+   "note": "Source independence: 16 passages compared with 13 sources (Lev02 §§1–3, Vis19 Definition 2.1 and Definition 2.4, Vis24 §3.2, PPR08 Definition 1.2.1 and §2.1, NSO09 §6.2, Hoy15 §2.1, SO12 Definition 5.5, ARO20 §2, Bac17 §3, DI13 Definition 4.7, Rob15 Corollary 5.4, BH21 Proposition A.2, HA Proposition 1.4.4.11), no sentence shared; the two closest are named for the human reviewers below; largest share Lev02, 23 of 184 source citations in the body; contents compared with Lev02 (§1 oriented theories, §2 formal group law, §3 cobordism, §4 degree formulas, §5 comparison, §6 higher cobordism): 0.1 ↔ §1, 0.2 ↔ §2, 1.1 ↔ §3, 1.2 ↔ part of §5 in the same order, an order the Needs lines force (0.2 needs 0.1, 1.1 needs 0.2, 1.2 needs 1.1), with different scope (0.3–0.5, Layer 2 and Layers 3–12 have no counterpart, §4 and §6 are absent): independent. Research link: Layers 0–2 are the setting of Vishik (2023, isotropic and numerical equivalence) and Du–Vishik (2025, Balmer spectrum); Layers 5–12 that of Röndigs–Spitzweck–Østvær (2024, second motivic stable stems), Fasel (2025) and Lange–Schreieder (2025). Rests on the README's Downstream consumers and on the introductions of those sources, which I opened",
+   "roadmap": "MotivicHomotopyAndCobordismDictionary",
+   "job": "RT-MotivicHomotopyAndCobordismDictionary~1b",
+   "board_pr": 35654,
+   "head": "ade4339",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35654#issuecomment-7758773871"
+  },
+  {
+   "kind": "misprint",
+   "source": "Vis07",
+   "locator": "(32)–(34), §4, printed pages 10–11",
+   "says": "the coordinate change with `(r − ia)` takes Kerr's first form (3) to the Kerr–Schild form with the term `+a(y dx − x dy)`",
+   "should": "`−a(y dx − x dy)` with `(r − ia)`, or `(r + ia)` with the printed term",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "EinsteinEvolutionAndBlackHolesDictionary",
+   "job": "REV-DESIGN-EinsteinEvolutionAndBlackHolesDictionary~3",
+   "board_pr": 35638,
+   "head": "f34cbca",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35638#issuecomment-7758729734"
   }
  ],
- "scanned_to": "2026-12-16T03:45:47Z",
- "updated": "2026-12-16T03:58:03Z",
+ "scanned_to": "2026-12-16T04:03:46Z",
+ "updated": "2026-12-16T04:10:23Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
