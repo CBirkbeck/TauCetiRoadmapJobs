@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalErgodicTheory~14",
+  "head": "5d4a5d89326ff8c77b7b1f0d1109e86ce7236dac",
+  "pr": 6543,
+  "folder": "ClassicalErgodicTheory",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "review of the change against main: 18 changed lines since b2acf25. Checked: the escape bound added to §5.3 (proved by hand, degenerate cases, both new Checks recomputed, compared with the linked Lean source and with the pinned Tau Ceti AddCircle lemmas: no duplicate); needs line resolved at the pins; record unchanged; no sampled section lies in or is affected by the change; dependency check 0 problems; Suggested.lean elaborates with sorry plus three deprecation warnings in untouched lines (format note); title and description agree with the head. One small correction (0 < p and 0 < b not needed), four format notes, two bullets for the human reviewers.",
+  "text": "57f0ba9e77a5e0cf",
+  "supplier_gaps": "add"
+ }
+}
