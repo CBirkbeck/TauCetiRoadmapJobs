@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StableHomotopyKTheory~29",
+  "head": "8118a5d3f73f57763541d9b23cebd5ff64558c21",
+  "pr": 6704,
+  "folder": "StableHomotopyKTheory",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 26 changed lines since 2eed295. Checked the new section 4.24a (L_k for k up to 20, R_j and the prime criterion, the three clauses, route steps (i)-(iv) derived, step (i) against Cartan exposé 11 Théorème 2, the 'prove first' comparison against W IV Remark 4.11.2 and Thm. 4.4.3), the changed Layer 4 Dependencies, scope and AlgebraicKTheory contract sentences, and the two references. Five cross-roadmap citations resolved on main (GeneralizedCohomology G2.8, AlgebraicTopology 8.3, DGFloer Layer 1 items 2 and 4, AlgebraicKTheory 5.1); 12 internal citations resolved. One P2 finding: BernoulliBoundsForClassGroupEigenspaces 9.8 (a) on main already owns the Hurewicz-kernel bound, and its handover to 4.24a is only in #3027. Sample: 4.15 checked (W IV Example 4.1.1(c), p. IV.36); the other sampled targets lie in untouched, unaffected text. Automatic checks all passed; depcheck 37 roadmaps, 146 edges, 0 problems; Suggested.lean unchanged and elaborates with 11 sorry warnings only. Arlettaz 2000 not readable (journal host timed out).",
+  "text": "254fd244fda3421a",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Once this pull request merges, `main` has two owners of the bound on the kernel of the Hurewicz map Kₘ(R) → Hₘ(GL(R);ℤ)",
+    "where": "BernoulliBoundsForClassGroupEigenspaces 9.8: cite StableHomotopyKTheory §4.24a for (a), in this pull request",
+    "raised": "PRREVIEW-StableHomotopyKTheory~29"
+   }
+  ]
+ }
+}
