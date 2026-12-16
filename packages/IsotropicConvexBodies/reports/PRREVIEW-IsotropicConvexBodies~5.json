@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IsotropicConvexBodies~5",
+  "head": "46f7f4715430e16647dd41c213d342de56aeda6e",
+  "pr": 5737,
+  "folder": "IsotropicConvexBodies",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 46f7f47; this round checked the pull request's title and description against the head: the supplier sentence now matches the four supplier subsections (previous C01 repaired), eleven sorry, layers and milestones as stated, nothing outside the folder. Recomputed the equality cases of the thin-shell bounds (8n for centred exponentials; 4/5 for n = 1 at the simplex). Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning. The seeded sample falls in no changed passage. N01 (coarse locators) carried.",
+  "text": "ae000a256c853545",
+  "supplier_gaps": "add"
+ }
+}
