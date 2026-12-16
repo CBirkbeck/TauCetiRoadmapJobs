@@ -176,7 +176,8 @@ Prove:
 - (iii) With the octahedral axiom, smd(⟨𝒢⟩_m^[A,B] ⋆ ⟨𝒢⟩_n^[A,B]) = ⟨𝒢⟩_(m+n)^[A,B], and the same
   holds for coproduct levels. The summand closures move outward as in (i), and ⋆ is associative
   (Mathlib `ObjectProperty.triangEnvelopeIter_add` for the unbounded finite levels).
-- (iv) For nonempty 𝒢, thick⟨𝒢⟩ is the union over A > 0 of ⟨𝒢⟩_A^[−A,A] (Neeman2026 Lemma 0.13).
+- (iv) With the octahedral axiom, for nonempty 𝒢, thick⟨𝒢⟩ is the union over A > 0 of
+  ⟨𝒢⟩_A^[−A,A] (Neeman2026 Lemma 0.13).
 - (v) If T has small coproducts and A = −∞, then Coprod(𝒢[−∞, B]) is closed under Σ and under
   direct summands, so it is its own coproduct envelope (Neeman2026 Reminder 0.12 (xii)). Summands
   come from the swindle of 7.1(i).
@@ -223,8 +224,8 @@ the notation before Thm 0.16).
 
 Prove:
 
-- (i) The generation time of E relative to 𝒢 is at most that of T. For nonempty 𝒢 it is finite
-  exactly when E ∈ thick⟨𝒢⟩.
+- (i) The generation time of E relative to 𝒢 is at most that of T. For nonempty 𝒢, and with the
+  octahedral axiom, it is finite exactly when E ∈ thick⟨𝒢⟩.
 - (ii) If smd(add(𝒢[−∞, ∞])) = smd(add(𝒢′[−∞, ∞])), then generation times relative to 𝒢 and to 𝒢′
   agree. For instance G and G ⊕ ΣG have the same generation times.
 - (iii) A triangulated equivalence Φ: T → T′ carries ⟨𝒢⟩_n onto the isomorphism closure of
@@ -419,9 +420,23 @@ Prove:
   satisfies convergence. Its full subcategory of objects with finitely many nonzero components has
   the same restrictions and the same finite decompositions, but it is not their limit: the object
   (k, k, …) of the limit is missing.
-- Take S = {s₁, s₂} and I = {U ≤ X}, with S_U = {s₁}, S_X = S and C_X = C. By (ii) the data are a
-  two-term decomposition C = ⟨ker r_U, l(C_U)⟩. The second component is the image of the fully
-  faithful left adjoint, and Hom(l(C_U), ker r_U) = Hom(C_U, r_U(ker r_U)) = 0.
+- Take S = {s₁, s₂} and I = {U ≤ X}, with S_U = {s₁}, S_X = S and C_X = C, and l the fully
+  faithful left adjoint of r_U. By (ii) the data are a two-term decomposition of C whose
+  s₁-component is l(C_U), and which one depends on the order. The inclusion of l(C_U) has the
+  right adjoint l r_U, and l(C_U)^⊥ = ker r_U, since Hom(l c, Y) = Hom(c, r_U Y). If s₂ precedes
+  s₁, the data are C = ⟨ker r_U, l(C_U)⟩, which always exists by 2.2(ii). If s₁ precedes s₂, they
+  are C = ⟨l(C_U), ^⊥l(C_U)⟩, which exists exactly when l(C_U) is also left admissible (2.2(ii)).
+  The second is the form of the proof of FarguesScholze2021 Prop VII.7.3, for a quasi-compact open
+  U of Bun_G, a closed stratum i^b: Bun_G^b → U and its open complement j: V → U (V and U in the
+  roles of U and X here). There the stratum enters through the image of the left adjoint of
+  i^(b*) (Prop VII.7.2). That image has no nonzero morphisms to j_♮ D_lis(V), since i^(b*) j_♮ = 0
+  by base change along i^b (Prop VII.3.1(iii)), V missing the stratum; so it comes after
+  j_♮ D_lis(V).
+- Negative control: data with s₁ first need not be ⟨ker r_U, l(C_U)⟩. Let A be the path algebra of
+  1 → 2, C = D(A) and C_U = D(k) (EnhancedDerivedSheaves §E1.3), r_U = RHom(P₂, −), sending M to
+  M₂, and l = − ⊗_k P₂. The components {N ⊗ P₂ : N ∈ D(k)} for s₁ and {N ⊗ P₁ : N ∈ D(k)} for s₂,
+  s₁ first, satisfy the definition: Hom(N ⊗ P₁, Σᵐ N′ ⊗ P₂) = 0, and M₁ ⊗ P₁ → M has its cone in
+  the first. But S₁ lies in ker r_U and not in the second.
 
 **Remark.** The Harder–Narasimhan decomposition of the lisse and torsion sheaf categories on
 quasi-compact opens of Bun_G, which VStackSheavesAndLisseCategories §VS4.3 states without a general
@@ -573,7 +588,7 @@ Let A be an admissible subcategory of T (2.2) with a nonzero object, and T essen
   (GorchinskiyOrlov2013 Def 1.9 and the definition of ⊠ before Prop 1.6; Krah2024 Section 2,
   p. 3).
 
-Prove:
+Prove, with the octahedral axiom for (i):
 
 - (i) Let A be admissible and B = ^⊥A, so that T = ⟨A, B⟩ by 2.2(ii). Then A is a phantom exactly
   when A ≠ 0 and K₀(B) → K₀(T) is an isomorphism, by 2.1(v).
@@ -1063,10 +1078,11 @@ These are used by name and are not restated.
   localizing subcategories and ⊗-ideals. 2.2, 7.1 and 7.2 cite them.
 - StratifiedAlgebras §S7.4 defines exceptional sequences in an abelian category, the narrower form
   of 3.1.
-- TiltingTheory §T2.1 treats classical tilting modules over Artin algebras. This roadmap leaves
-  tilting objects of a triangulated category, and their theory, to TiltingTheory, whose subject
-  they are, and does not state them; 6.1 states silting, which TiltingTheory's scope leaves out,
-  and characterizes tilting objects among silting objects in 6.1(ii).
+- TiltingTheory §T2.1 treats classical tilting modules over Artin algebras. 6.1 recalls the
+  definition of a tilting object of a triangulated category only to state 6.1(ii), and develops no
+  theory of tilting objects: such a theory is outside this roadmap and belongs with TiltingTheory.
+  6.1 states silting, which TiltingTheory's scope leaves out, and characterizes tilting objects
+  among silting objects in 6.1(ii).
 - MotivicHomotopyAndCobordismDictionary §6.5(iv)–(v) gives the t-structure generated by a small set
   in a presentable stable ∞-category, the enhanced form of 7.1, which a Check compares.
 - DGAInfinity §5.5 defines tria, Perf and compact objects of D(C), and §9.1 smoothness; 5.1 and 9.1
@@ -1244,7 +1260,8 @@ Numbering is that of the versions named. Pages are printed pages.
   *Dynamical systems and categories*, Contemp. Math. 621 (2014), arXiv:1307.8418v1: Def 2.1,
   Prop 2.2, Lemma 2.3, Def 2.4, Lemma 2.5.
 - [FarguesScholze2021] L. Fargues, P. Scholze, *Geometrization of the local Langlands
-  correspondence*, arXiv:2102.13459v4: Thm I.5.1, Thm V.0.1, Props VII.7.3–VII.7.4.
+  correspondence*, arXiv:2102.13459v4: Thm I.5.1, Thm V.0.1, Prop VII.3.1(iii),
+  Props VII.7.2–VII.7.4.
 - [GanatraPardonShende2024] S. Ganatra, J. Pardon, V. Shende, *Sectorial descent for wrapped Fukaya
   categories*, J. Amer. Math. Soc. 37 (2024), arXiv:1809.03427v4: Thm 1.13, Cor 1.18 and the
   paragraph before it, Example 1.21, Section 2.2 with footnote 7, Section A.3, Lemma A.4.

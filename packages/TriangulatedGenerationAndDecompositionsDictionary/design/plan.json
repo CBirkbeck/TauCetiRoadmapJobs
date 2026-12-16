@@ -308,7 +308,7 @@
      ],
      "locator": {
       "source": "FarguesScholze2021",
-      "where": "Thm I.5.1(i), Thm V.0.1(i), Props VII.7.3–VII.7.4"
+      "where": "Thm I.5.1(i), Thm V.0.1(i), Prop VII.3.1(iii), Props VII.7.2–VII.7.4"
      },
      "prerequisites": [
       "target:2.1",
@@ -341,7 +341,7 @@
       {
        "name": "open_closed",
        "kind": "computation",
-       "statement": "For I = {U ≤ X} and two strata, C = ⟨ker r_U, l(C_U)⟩."
+       "statement": "For I = {U ≤ X} and two strata, the s₁-component of C is l(C_U). If s₂ precedes s₁, C = ⟨ker r_U, l(C_U)⟩, which always exists; if s₁ precedes s₂, C = ⟨l(C_U), ^⊥l(C_U)⟩, which exists exactly when l(C_U) is left admissible, the form of the proof of FarguesScholze2021 Prop VII.7.3. The quiver 1 → 2 with C_U = D(k), r_U = RHom(P₂, −), l = − ⊗ P₂ and s₁ first is of the second kind and not ⟨ker r_U, l(C_U)⟩."
       }
      ]
     }
@@ -497,6 +497,7 @@
      "hypotheses": [
       "A admissible with a nonzero object",
       "T essentially small",
+      "the octahedral axiom for the K₀ criterion",
       "a DG enhancement for the Hochschild notions",
       "X smooth projective over a field for ⊠"
      ],
