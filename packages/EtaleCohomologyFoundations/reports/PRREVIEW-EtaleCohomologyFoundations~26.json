@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EtaleCohomologyFoundations~26",
+  "head": "6e8ac8eabeac72d39fe02b589472b8415f62e669",
+  "pr": 6701,
+  "folder": "EtaleCohomologyFoundations",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 121 changed lines since 2eed295. Checked the two new sections F.2.5a and F.10.4a in full: statements, routes and Checks recomputed (Gm with x->-x and x->1/x, Kummer and Artin-Schreier torsors, trivial-action point); 7 locators read in the text (Dudas-Michel Prop. 13.6, Illusie-Zheng Thm 3.2(b) and its proof, SGA 1 V 1.1, 1.8, 2.3, 2.6); 10 Tau Ceti quotient declarations opened at f98bd9c; supplier citations SchemeAndStackFoundations 1.17 and EnhancedDerivedSheaves 0.1-0.4 resolved on main; consumer citations resolved. Finding R01 (P2): FiniteReductiveGroups on main (nested under RiemannHypothesisForDirichletLFunctions) already states and owns both results as its 3.2(c),(d), and this part of #3027 does not repoint it, so main would have two owners. Seeded sample 0.5-0.11 not in changed passages. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with six sorry warnings only.",
+  "text": "c66e96386ea3f019",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§§F.2.5a and F.10.4a restate results that FiniteReductiveGroups on main owns as its §3.2 (c), (d), and this pull request leaves that roadmap unchanged",
+    "where": "FiniteReductiveGroups README in this pull request: §3.2 (c), (d), §4.1, scope",
+    "raised": "PRREVIEW-EtaleCohomologyFoundations~26"
+   }
+  ]
+ }
+}
