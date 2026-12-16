@@ -92,8 +92,9 @@ stated.
   −2Ω²(du ⊗ du̲ + du̲ ⊗ du), which is the same metric with v = 4u̲ and the same Ω. Witness:
   Minkowski space with u = t − r, v = t + r has Ω = 1.
 - **Kerr–Newman parameters.** The charge parameter e of §3.1 is the Gauss charge of the field.
-  Hintz's Q is e, and the filing's Q is Ξe. Witness: for Λ = −3, a = ½, e = 1 one has Ξ = ¾,
-  so Δ_r contains Ξ²e² = 9/16 while the field has Gauss charge 1.
+  Hintz's Q is e. The form that writes Q² in place of Ξ²e² in Δ_r has charge parameter Q = Ξe, Ξ
+  times the Gauss charge. Witness: for Λ = −3, a = ½, e = 1 one has Ξ = ¾, so Δ_r contains
+  Ξ²e² = 9/16 while the field has Gauss charge 1.
 - **Extensions.** An extension of a spacetime is a smooth isometric embedding into a connected
   Hausdorff manifold of the same dimension with a Lorentzian metric of a stated regularity,
   whose image is not everything, as in SemiRiemannianFoundations §2.7. That section has the
@@ -106,7 +107,7 @@ stated.
 
 Let (M, g) be a spacetime of dimension n + 1 ≥ 3, κ > 0 a coupling and V : ℝ → ℝ a smooth
 potential. A pair (g, φ) with φ ∈ C^∞(M) solves the *Einstein–scalar field system* with coupling
-κ and potential V if
+κ and potential V (An 2025 (1.1) and §2.2 for V = 0) if
 
 - G = κT^SF_V(φ), that is, G = κ(dφ ⊗ dφ − (½g⁻¹(dφ, dφ) + V(φ))g); and
 - ∇^μ∇_μφ = V′(φ), which is □_gφ + V′(φ) = 0 in the sign of WaveEquationsOnLorentzianManifolds.
@@ -191,8 +192,10 @@ d(f du ∧ dv) vanishes because df lies in the span of du and dv, and d(q vol_(S
 - Because T^EM_uu = 0, the uu- and vv-components in spherical symmetry are the Raychaudhuri
   equations (R1), (R2) of §2.2, with no electromagnetic term.
 - Charge signs: Kommemi's electric charge Q_e = 2r²Ω⁻²F_uv (his (16)) is −e for the spherical
-  field above, while his magnetic charge Q_m, defined by F_θφ = Q_m sinθ, is p. The metric
-  equations see only e² + p², so the sign matters only when charges are compared.
+  field above, while his magnetic charge Q_m, defined by F_θφ = Q_m sinθ, is p. The field (2.3) of
+  Angelopoulos–Kehle–Unger is the one above with p = 0, and their (2.4) recovers e as its Gauss
+  charge for the orientation du ∧ dv ∧ dθ ∧ dφ, so their e is the e here. The metric equations see
+  only e² + p², so the sign matters only when charges are compared.
 - Induced sources: let N = 4 and κ = 1 (rescale F ↦ √2F, φ ↦ √2φ, V ↦ 2V(·/√2) from κ = 2). On a
   spacelike hypersurface Σ with future unit normal ν, put E = ι*(ι_νF) and let B_m be the vector
   field with ι_(B_m)vol_Σ = ι*F. Then T^EM(ν, ν) = ½(|E|² + |B_m|²) and
@@ -256,7 +259,8 @@ SO(3) is trivial.
   have area 4πr², g⁻¹(dr, dr) = 1 − 2M/r, and m ≡ M.
 - De Sitter static patch −(1 − r²)dt² + (1 − r²)⁻¹dr² + r²γ, r < 1 (Λ = 3): m = r³/2 and
   ϖ_Λ = m − Λr³/6 = 0.
-- Reissner–Nordström (§3.5): m = M − e²/(2r) and ϖ ≡ M for κ = 2.
+- Reissner–Nordström, −D dt² + D⁻¹dr² + r²γ with D = 1 − 2M/r + e²/r² and the field of charges
+  (e, 0): g⁻¹(dr, dr) = D, m = M − e²/(2r) and ϖ ≡ M for κ = 2.
 - Product form: M = Q × S² with g = g_Q + r²γ, r > 0, and SO(3) acting on S², is spherically
   symmetric with Γ = ∅ and quotient Q. This is the setting of Angelopoulos–Kehle–Unger §2.1.1.
 - Real projective orbits are excluded. SO(3) acts isometrically on the flat spacetime
@@ -274,11 +278,13 @@ g⁻¹(du, dv) = −2/Ω² < 0. Prove:
 
 - **Existence and gauge.** Every point of Q has a double-null chart. If (u, v) is a double-null
   chart on W and (u, v)(W) is a product of intervals, the double-null charts on W are
-  (f(u), h(v)) and (h(v), f(u)) with f, h strictly increasing, and in both cases
+  (f(u), h(v)) and (h(v), f(u)) with f′ > 0 and h′ > 0, and in both cases
   Ω̃² = Ω²/(f′(u)h′(v)).
-- **Hawking mass.** m = (r/2)(1 + 4Ω⁻²∂_u r ∂_v r), which is invariant under the gauge changes.
+- **Hawking mass.** m = (r/2)(1 + 4Ω⁻²∂_u r ∂_v r), which is invariant under the gauge changes
+  (An 2025 §2.3).
 - **Reduced equations.** Let F = −(Ω²e/(2r²)) du ∧ dv + p vol_(S²) with e, p ∈ ℝ, and let φ be a
-  function on W. Then (g, F, φ) solves §1.2 with parameters (κ, Λ, V) on π⁻¹(W) if and only if:
+  function on W. Then (g, F, φ) solves §1.2 with parameters (κ, Λ, V) on π⁻¹(W) if and only if
+  (Angelopoulos–Kehle–Unger (2.13)–(2.17); Dafermos 2005 §1.2, (1)–(4); Kommemi 2013 (18)–(27)):
   - (R1) ∂_u(Ω⁻²∂_u r) = −(κ/2)rΩ⁻²(∂_uφ)²;
   - (R2) ∂_v(Ω⁻²∂_v r) = −(κ/2)rΩ⁻²(∂_vφ)²;
   - (R3) ∂_u∂_v r = (Ω²/(4r))(κ(e² + p²)/(2r²) + (Λ + κV(φ))r² − 2m/r);
@@ -306,13 +312,16 @@ substituting (R2) and (R3).
   unchanged. If Ω² were multiplied by f′h′ instead, m would change.
 - Minkowski space: u = t − r, v = t + r, Ω = 1, r = (v − u)/2, ∂_u∂_v r = 0 and
   m = (r/2)(1 + 4(−½)(½)) = 0.
-- Schwarzschild with tortoise coordinates (§3.4): Ω² = D = 1 − 2M/r and ∂_v r = −∂_u r = D/2.
-  Then m = M, ∂_u∂_v r = −DM/(2r²), which is (R3), and ∂_u∂_v log D = DM/r³, which is (R4).
+- The Schwarzschild exterior, D = 1 − 2M/r on r > 2M, in the chart u = t − r_*, v = t + r_* with
+  dr_*/dr = 1/D: Ω² = D and ∂_v r = −∂_u r = D/2. Then m = M, ∂_u∂_v r = −DM/(2r²), which is (R3),
+  and ∂_u∂_v log D = DM/r³, which is (R4).
 - Raychaudhuri: L = Ω⁻²∂_v is an affinely parametrised null geodesic field, the spheres have
   expansion θ = 2Ω⁻²∂_v r/r along it and no shear, and L(θ) = −θ²/2 − Ric(L, L). This is
   LorentzianGeometry §8.2 for null congruences in dimension 4, and with Ric(L, L) = κΩ⁻⁴(∂_vφ)²
   it is (R2).
-- Reissner–Nordström–de Sitter (§3.5): with φ = 0 the mass equations give ϖ_Λ ≡ M.
+- Reissner–Nordström–de Sitter, D = 1 − 2M/r + e²/r² − Λr²/3 in the same kind of chart on an
+  interval where D > 0, with κ = 2 and p = 0: m = M − e²/(2r) + Λr³/6, and with φ = 0 the mass
+  equations give ϖ_Λ ≡ M.
 
 ### Examples
 
@@ -355,7 +364,8 @@ and F = dA. A *Boyer–Lindquist block* is a connected component of {ρ²Δ_r �
 - **Field equations.** (g, F, 0) solves the Einstein–Maxwell–scalar system of §1.2 with
   (κ, Λ, V) = (2, Λ, 0) on every block.
 - **Radial gradient.** g⁻¹(dr, dr) = Δ_r/ρ².
-- **Charges.** Every sphere {t, r fixed} in a block, oriented by dθ ∧ dφ, has Gauss charge e and
+- **Charges.** With the spacetime oriented by dt ∧ dr ∧ dθ ∧ dφ on every block, whatever the signs
+  of Δ_r and r, every sphere {t, r fixed} in a block, oriented by dθ ∧ dφ, has Gauss charge e and
   magnetic charge 0.
 - **Time orientation.** On a block with Δ_r > 0, the field (r² + a²)∂_t + a∂_φ has α-component
   ρ² and β-component 0, so it is timelike with g-length −Δ_rρ²/Ξ². Such blocks are time-oriented
@@ -367,7 +377,11 @@ Route: Carter's orthonormal coframe e⁰ = (|Δ_r|^(1/2)/(Ξρ))α, e¹ = (ρ/|�
 e² = (ρ/Δ_θ^(1/2))dθ, e³ = (Δ_θ^(1/2)sinθ/(Ξρ))β. In it F has only e⁰ ∧ e¹ and e² ∧ e³ components,
 each a multiple of Ξe, so T^EM(F) carries Ξ²e², which is the charge term of Δ_r. The integral of
 ⋆F over a sphere carries the factor 1/Ξ from e² ∧ e³ restricted to it, so the Gauss charge is e.
-The Ricci tensor in this coframe is a standard computation (Hintz 2018 §3.2).
+Hintz 2018 §3.2 gives the metric in this form ((3.19), for Λ > 0), the potential and the charge
+integral. The field equations, for every Λ with Ξ > 0, are a computation of the Ricci tensor in
+Carter's coframe by Cartan's structure equations. In the coordinates (t, r, θ, φ) every component of
+g, g⁻¹, F and G + Λg − 2T^EM(F) is a rational function of (M, a, e, Λ, r, cosθ, sinθ), so the
+identity does not depend on the sign of Λ.
 
 *Needs:* §1.2; LorentzianGeometry §2.1–§2.2, §3.1; SemiRiemannianFoundations §2.5;
 WaveEquationsOnLorentzianManifolds §1.3 (Hodge star).
@@ -386,7 +400,8 @@ WaveEquationsOnLorentzianManifolds §1.3 (Hodge star).
   de Sitter space of radius 1.
 - For Schwarzschild, g⁻¹(dr, dr) = 1 − 2M/r.
 - Charge normalisation: Λ = −3, a = ½, e = 1 give Ξ = ¾. Then Δ_r = (r² + ¼)(1 + r²) − 2Mr + 9/16
-  and the Gauss charge is 1. The filing's form would put 1 in place of 9/16.
+  and the Gauss charge is 1. Reading the charge parameter Q of the form with Q² in Δ_r as the Gauss
+  charge would put 1 in place of 9/16; that metric's field has Gauss charge Q/Ξ = 4/3.
 - Ξ ≤ 0 is excluded: Λ = −3, a = 1 gives Ξ = 0, and the coefficients 1/Ξ² are undefined.
 - Axis normalisation: with 1/ρ² in place of 1/(Ξ²ρ²) in front of β², the (θ, φ)-part near θ = 0
   would tend to ((r² + a²)/Ξ)dθ² + Ξ(r² + a²)θ²dφ², a cone of angle 2πΞ. It is singular unless
@@ -493,8 +508,9 @@ the difference of g_* at mass M and at mass 0 divided by α_*². For a null one-
 ### 3.4 Tortoise coordinates
 
 Let I ⊆ (0, ∞) be an open interval, D : I → ℝ smooth with no zero, and
-g = −D dt² + D⁻¹dr² + r²γ on ℝ × I × S². A *tortoise coordinate* is a primitive r_* of 1/D on I.
-It is unique up to an additive constant. Put u = t − r_* and v = t + r_*. Prove:
+g = −D dt² + D⁻¹dr² + r²γ on ℝ × I × S². A *tortoise coordinate* is a primitive r_* of 1/D on I
+(Angelopoulos–Kehle–Unger §2.2 and (2.26); Dafermos–Rodnianski Appendix F.2). It is unique
+up to an additive constant. Put u = t − r_* and v = t + r_*. Prove:
 
 - g = −D du dv + r²γ. For D > 0, (u, v) is a double-null chart of §2.2 with Ω² = D, and ∂_u, ∂_v
   are future-directed for the orientation of ∂_t. For D < 0, ∂_u and ∂_v lie in opposite time
@@ -519,7 +535,9 @@ Route: dt ∓ dr/D and the identity −D dt² + D⁻¹dr² = −D(dt − dr_*)(d
   r²/((r − r₊)(r − r₋)).
 - Extremal, D = (1 − M/r)² on (M, ∞): r_* = r + 2M log(r − M) − M²/(r − M), since
   ((r − M)² + 2M(r − M) + M²)/(r − M)² = r²/(r − M)².
-- Asymptotics: r_* → −∞ at a simple or double root, and r_* = r + 2M log r + O(1) as r → ∞ when
+- Asymptotics: when D > 0 on I, r_* → −∞ at a simple or double root at the lower end of I and
+  r_* → +∞ at one at the upper end; the de Sitter static patch, D = 1 − r² on (0, 1), has
+  r_* = artanh r → +∞ at r = 1. Also r_* = r + 2M log r + O(1) as r → ∞ when
   D = 1 − 2M/r + O(r⁻²).
 - Negative mass, D = 1 + 2|M|/r on (0, ∞): r_* = r − 2|M| log(r + 2|M|), which stays finite,
   −2|M| log(2|M|), as r → 0.
@@ -538,8 +556,12 @@ a = 0 member of §3.1: Ξ = 1, Δ_r = r²D and α = dt. Reissner–Nordström is
 Negative masses M < 0 are included. The exterior is r > r₊. For Λ > 0 and
 D with at least two positive zeros, the black-hole horizon r₊ and the cosmological horizon r_c
 are the two largest positive zeros. The parameters are *non-degenerate* when both are simple
-(Hintz 2018 Definition 3.1). The ingoing Eddington–Finkelstein form of §3.2 is
-−D dv² + 2dv dr + r²γ on ℝ × (0, ∞) × S². Prove:
+(Hintz 2018 Definition 3.1). That definition also asks that r⁻²D have a unique non-degenerate
+critical point in (r₊, r_c). This follows from simplicity, for every M: r⁻²D is positive on
+(r₊, r_c) and vanishes at both ends, so (r⁻²D)′ = −2r⁻⁵(r² − 3Mr + 2e²) changes sign there an odd
+number of times; a quadratic with at most two zeros then has exactly one zero there, a simple one
+(compare the end of the proof of Hintz 2018 Proposition 3.2). The ingoing Eddington–Finkelstein
+form of §3.2 is −D dv² + 2dv dr + r²γ on ℝ × (0, ∞) × S². Prove:
 
 - (g, F, 0) solves §1.2 with (2, Λ, 0), on each interval and in the ingoing form on r > 0.
 - With the orientation dt ∧ dr ∧ vol_(S²), ⋆F = e vol_(S²), so every sphere has Gauss charge e.
@@ -597,7 +619,7 @@ An *Einstein–matter system* in dimension n + 1, n ≥ 3, consists of:
 
 The *constraint equations* of the system for (Σ, ḡ, k̄, ψ̄) are Φ(ḡ, k̄) = (2κμ + 2Λ, κJ), with Φ the
 constraint map of EinsteinConstraintEquations §1.1. An *initial data set* is (Σ, ḡ, k̄, ψ̄) with Σ a
-connected n-manifold satisfying them. The instances are:
+connected n-manifold satisfying them (Sbierski 2016 §2, for vacuum). The instances are:
 
 - **vacuum with Λ**: no fields; the solution predicate G + Λg = 0; sources 0;
 - **Einstein–scalar (κ, V)** of §1.1 with Λ = 0: fields φ; matter data (Ψ, π); sources
@@ -607,7 +629,8 @@ connected n-manifold satisfying them. The instances are:
   J = (E × B_m)^♭ + π dΨ; restriction as in the Checks of §1.2.
 
 For n = 3, Λ = 0 and t > 0, an initial data set is *asymptotically flat of order t* if ḡ is
-complete and carries a finite-ended asymptotically Euclidean structure of order t
+complete (as for the data of Rodnianski–Shlapentokh-Rothman Definition 1.1 and the paragraph
+after it) and carries a finite-ended asymptotically Euclidean structure of order t
 (`FiniteEndedAE` of PositiveMass §0.1), and on each end, in its coordinates x:
 
 - |∂^β k̄_ij| ≤ C|x|^(−t−1−|β|) for |β| ≤ 1;
@@ -620,8 +643,7 @@ Prove:
 - **Induced data.** For a solution of an instance and a spacelike hypersurface, the induced
   (ḡ, k̄) of LorentzianGeometry §4.1 and the restricted ψ̄ satisfy the constraint equations.
 - **Restriction.** The restriction of an initial data set to a connected open U ⊆ Σ is an initial
-  data set. The restriction of an asymptotically flat one to an open set containing all ends,
-  with complete induced metric, is asymptotically flat of the same order.
+  data set.
 
 Route: EinsteinConstraintEquations §1.1 applied to κT − Λg in place of T, with the sources computed
 in the Checks of §1.1 and §1.2.
@@ -635,9 +657,11 @@ LorentzianGeometry §4.1; PositiveMass §0.1.
   order.
 - The time-symmetric slice of the Schwarzschild exterior, doubled across the minimal sphere, is
   vacuum and asymptotically flat of order 1 with two ends (PositiveMass §0.1).
-- The slice {t = 0} of the Reissner–Nordström exterior, with E of length |e|/r² along the unit
-  radial direction and B_m = 0, satisfies the constraints of the Einstein–Maxwell instance with
-  κ = 1 after the rescaling of §1.2. It is asymptotically flat of order 1, since |E| = O(r⁻²).
+- The slice {t = 0} of the subextremal Reissner–Nordström exterior, doubled across the minimal
+  sphere r = r₊, with E = (e/r²)∂_s for the arclength s along the radial direction and B_m = 0,
+  satisfies the constraints of the Einstein–Maxwell instance with κ = 2: its scalar curvature is
+  4m′/r² = 2e²/r⁴ = κ|E|². It is complete with two ends and asymptotically flat of order 1, since
+  |E| = O(r⁻²). The undoubled slice is not, since r₊ lies at finite distance.
 - De Sitter space of radius 1 (N = 4): the slice {t = 0} is the round unit 3-sphere with k̄ = 0,
   and Φ = (6, 0) = (2Λ, 0) for Λ = 3.
 - Constant scalar data Ψ ≡ c, π = 0 with V(c) = Λ/κ are vacuum data with cosmological constant,
@@ -730,8 +754,8 @@ A *characteristic development* is (M, g, φ, u, u̲, ι) with:
 
 - M a manifold with corners and u, u̲ : M → [0, ∞) a double null foliation in the sense of
   LorentzianGeometry §4.2, increasing to the future, with ∂M = {u = 0} ∪ {u̲ = 0};
-- ι : C → ∂M carrying {u̲} × S into {u = 0, u̲} and {u} × S into {u̲ = 0, u}, with θ constant along
-  the null generators;
+- ι : C → ∂M carrying {u̲} × S into {u = 0, u̲} and {u} × S into {u̲ = 0, u}, and each segment
+  [0, u̲₁) × {x} of H and [0, u₁) × {x} of H̲ onto a null generator of ∂M;
 - the induced metrics on the spheres, Ω from g(∂_u, ∂_u̲) = −2Ω², the torsion
   ζ_A = ½g(∇_(e_A)e₄, e₃) on S, and φ on ∂M agreeing with the data;
 - M = D⁺_M(∂M) (LorentzianGeometry §7.6), and (g, φ) a solution.
@@ -757,10 +781,13 @@ Prove:
 - **Rigidity and uniqueness.** Two extensions between characteristic developments are equal.
   The maximal characteristic development and Q_max are unique.
 - **Reconstruction.** For a reduced development, Q × S² with −Ω² du dv + r²γ,
-  F = −(Ω²e/(2r²)) du ∧ dv + p vol_(S²) and φ solves §1.2. It is spherically symmetric with empty
-  centre and quotient Q, and equals D⁺(C_R × S²). For e = p = 0 it is a characteristic
+  F = −(Ω²e/(2r²)) du ∧ dv + p vol_(S²) and φ solves §1.2. Its interior int(Q) × S² is spherically
+  symmetric with empty centre and quotient int(Q), and Q × S² equals D⁺(C_R × S²). Remove the far
+  edges: Q° = Q ∖ ({u = u₁} ∪ {v = v₁}), a manifold with corners whose boundary is
+  C_R° = ({u₀} × [v₀, v₁)) ∪ ([u₀, u₁) × {v₀}). For e = p = 0, Q° × S² is a characteristic
   development, for the Einstein–scalar system with potential V + Λ/κ, of the bifurcate data it
-  induces on C_R × S², with u ↦ u − u₀ and u̲ = (v − v₀)/4.
+  induces on C_R° × S², with u ↦ u − u₀ and u̲ = (v − v₀)/4, so that u₁ ↦ u₁ − u₀ and
+  u̲₁ = (v₁ − v₀)/4.
 
 Route: at a point of the corner, T_pM = T_pS ⊕ ℝe₃ ⊕ ℝe₄ with e₃, e₄ tangent to ∂M. So two
 extensions that agree on ∂M agree to first order there, and §4.2's argument applies. The
@@ -768,7 +795,7 @@ reconstruction is the reduction theorem of §2.2. Causal curves in Q × S² proj
 of Q, along which u and v are monotone. The angular length is bounded by ∫Ω(u̇v̇)^(1/2)/r. So every
 past-inextendible causal curve reaches C_R × S².
 
-*Needs:* §2.2, §4.1, §4.2; LorentzianGeometry §4.2, §4.4, §7.6.
+*Needs:* §1.2, §2.2, §4.1, §4.2; §3.4 (Checks); LorentzianGeometry §4.2, §4.4, §7.6.
 
 **Checks.**
 
@@ -777,7 +804,10 @@ past-inextendible causal curve reaches C_R × S².
   is ∂_u̲²r − 2∂_u̲ log Ω ∂_u̲r = −(κ/2)r(∂_u̲φ)². With v = 4u̲ this is (R2).
 - Minkowski reduced data: R = [−2, u₁] × [2, v₁] with u₁ < 2, r = (v − u)/2, Ω² = 1, φ = 0 and
   e = p = 0. These functions solve (R1)–(R5) on all of R, with m = 0, so Q_max = R. For u₁ ≥ 2
-  they are not data, since r(u, 2) = (2 − u)/2 must stay positive.
+  they are not data, since r(u, 2) = (2 − u)/2 must stay positive. R × S² has the further faces
+  {u = u₁} and {v = v₁}, so it is no characteristic development; with them removed,
+  [−2, u₁) × [2, v₁) × S² is one, with boundary the two initial null cones and induced data on
+  [0, u₁ + 2) × S² and [0, (v₁ − 2)/4) × S².
 - Constraint violation: the outgoing Minkowski data with r replaced by (v − u₀)/2 + (v − 2)²,
   Ω = 1 and φ = 0 give ∂_v(Ω⁻²∂_v r) = 2 ≠ 0. They violate (R2), so no development induces them.
 - Reissner–Nordström: for a rectangle inside the image of the exterior's tortoise chart (§3.4),
@@ -798,7 +828,8 @@ LorentzianGeometry §3.1, §4.1–§4.2, §4.4, §7.1–§7.3, §7.6; SemiRieman
 
 ### 5.1 Conformal completions and null infinity
 
-A *conformal completion* of a spacetime (M, g) of dimension N is (M̃, g̃, Ω, j) where:
+A *conformal completion* of a spacetime (M, g) of dimension N is (M̃, g̃, Ω, j) where
+(Dafermos–Rodnianski §2.5; Hintz 2026 Theorem 3.4 and the paragraph after it):
 
 - M̃ is a smooth manifold with boundary, modelled on `modelWithCornersEuclideanHalfSpace`;
 - j : M → M̃ is a diffeomorphism onto the interior of M̃;
@@ -809,13 +840,14 @@ A *conformal completion* of a spacetime (M, g) of dimension N is (M̃, g̃, Ω, 
 Causal curves and causal pasts in M̃ are those of LorentzianGeometry §7.6 for the field g̃ on the
 subset M̃. The *future conformal boundary* ∂⁺M̃ is the set of points of ∂M̃ that are future
 endpoints of future-directed causal curves γ : [0, 1] → M̃ with γ([0, 1)) ⊆ j(M). The past
-conformal boundary is defined in the same way. ∂⁺M̃ is *future null infinity* ℐ⁺ where
-g̃⁻¹(dΩ, dΩ) = 0.
+conformal boundary is defined in the same way. *Future null infinity* is the subset
+ℐ⁺ = {q ∈ ∂⁺M̃ : g̃⁻¹(dΩ, dΩ)(q) = 0} of ∂⁺M̃, and ∂⁺M̃ is *null* when ℐ⁺ = ∂⁺M̃.
 
 *Spherical null infinity.* Let (M, g) be spherically symmetric and let (u, v) be a double-null
 chart on the whole quotient Q (with the centre, if any, as a boundary curve), so that Q is
-identified with a subset of ℝ². Let U be the set of u with sup{r(u, v) : (u, v) ∈ Q} = ∞. Suppose
-that for each u ∈ U the set {v : (u, v) ∈ Q} is an interval with finite supremum v*(u). Then the
+identified with a subset of ℝ² (Dafermos 2005 §3; Kommemi 2013 §2.1). Let U be the set of u with
+sup{r(u, v) : (u, v) ∈ Q} = ∞. Suppose that for each u ∈ U the set {v : (u, v) ∈ Q} is an interval
+with finite supremum v*(u), and that r(u, v) is unbounded as v increases to v*(u). Then the
 *null infinity of the chart* is ℐ⁺_Q = {(u, v*(u)) : u ∈ U}, a subset of the closure of Q in ℝ².
 
 Prove:
@@ -824,17 +856,19 @@ Prove:
   completion with the same ∂⁺M̃. On ∂M̃, (f²g̃)⁻¹(d(fΩ), d(fΩ)) = g̃⁻¹(dΩ, dΩ), so the causal type
   of the boundary is unchanged.
 - **Causal type from curvature.** R_g = Ω²R_(g̃) + 2(N − 1)Ω∇̃^μ∇̃_μΩ − N(N − 1)g̃⁻¹(dΩ, dΩ). So R_g
-  extends smoothly to M̃ and equals −N(N − 1)g̃⁻¹(dΩ, dΩ) on ∂M̃. For solutions of the Λ-vacuum
-  equation near the boundary, R_g = 2NΛ/(N − 2). So the boundary is null for Λ = 0, spacelike for
-  Λ > 0 and timelike for Λ < 0.
-- **Gauge.** If (f(u), h(v)) is another double-null chart with f, h increasing and h extending
+  extends smoothly to M̃ and equals −N(N − 1)g̃⁻¹(dΩ, dΩ) on ∂M̃. For N ≥ 3 and solutions of the
+  Λ-vacuum equation near the boundary, R_g = 2NΛ/(N − 2). So, for N ≥ 3, the boundary is null for
+  Λ = 0, spacelike for Λ > 0 and timelike for Λ < 0.
+- **Gauge.** If (f(u), h(v)) is another double-null chart with f′ > 0, h′ > 0 and h extending
   continuously to the suprema, it carries ℐ⁺_Q to its own null infinity.
 
-Route: the conformal transformation law of the scalar curvature in dimension N, at Ω = 0. Gauge
-changes preserve U and the order of v.
+Route: the conformal transformation law of the scalar curvature in dimension N, at Ω = 0. The trace
+of G + Λg = 0 is (1 − N/2)R_g + NΛ = 0, which fixes R_g only for N ≠ 2. Gauge changes preserve U,
+the order of v and the behaviour of r as v increases.
 
-*Needs:* §2.1, §2.2; LorentzianGeometry §3.3–§3.4, §5.4, §7.6; SemiRiemannianFoundations §2.5;
-WaveEquationsOnLorentzianManifolds §11.2; Mathlib `modelWithCornersEuclideanHalfSpace`.
+*Needs:* §2.1, §2.2; §3.4 (Checks); LorentzianGeometry §3.3–§3.4, §5.4, §7.6;
+SemiRiemannianFoundations §2.5; WaveEquationsOnLorentzianManifolds §11.2; Mathlib
+`modelWithCornersEuclideanHalfSpace`.
 
 **Checks.**
 
@@ -851,14 +885,19 @@ WaveEquationsOnLorentzianManifolds §11.2; Mathlib `modelWithCornersEuclideanHal
 - Spherical null infinity of Minkowski space with ũ = arctan(t − r), ṽ = arctan(t + r):
   ℐ⁺_Q = {(ũ, π/2) : |ũ| < π/2}. Since ũ = (T − R)/2 and ṽ = (T + R)/2, this is the curve
   T = π − R of WaveEquationsOnLorentzianManifolds §11.2.
-- For the Schwarzschild exterior with ũ = arctan(t − r_*), ṽ = arctan(t + r_*), U is all of ℝ and
-  each u ∈ U labels the outgoing ray that ends on the generator {u} × S² of the completion with
-  ρ = 1/r.
+- For the Schwarzschild exterior with ũ = arctan(t − r_*), ṽ = arctan(t + r_*), Q = (−π/2, π/2)²,
+  U = (−π/2, π/2) and v* ≡ π/2. Each ũ ∈ U labels the outgoing ray that ends on the generator
+  {u = tan ũ} × S² of the completion with ρ = 1/r in the outgoing coordinates (u, ρ, ω) above.
+- Dimension 2: de Sitter space −dt² + cosh²t dθ² on ℝ × S¹ solves G + Λg = 0 with Λ = 0, since G
+  vanishes identically for N = 2, while T with dT = dt/cosh t and Ω = cos T complete it with
+  g̃ = −dT² + dθ² and g̃⁻¹(dΩ, dΩ) = −sin²T = −1 at T = π/2. The boundary is spacelike although
+  Λ = 0. The transformation law still holds: Ω²R_(g̃) + 2Ω∇̃^μ∇̃_μΩ − 2g̃⁻¹(dΩ, dΩ) is
+  2cos²T + 2sin²T = 2, the scalar curvature of the unit de Sitter plane.
 
 ### 5.2 Affine completeness of future null infinity
 
 Let (M, g) be a time-oriented spacetime of dimension 4. An *asymptotically flat null hypersurface*
-is (H, L, s) with:
+is (H, L, s) with (Rodnianski–Shlapentokh-Rothman Definition 1.1):
 
 - H an embedded null hypersurface (LorentzianGeometry §4.2);
 - L a future-directed null vector field tangent to H with ∇_L L = 0;
@@ -873,22 +912,25 @@ the s′ such that this geodesic stays in E on [0, s′).
 
 - ℐ⁺ is *incomplete along H* if there are A < ∞, s_i → ∞ and p_i ∈ S_(s_i) with ℓ(p_i) < A. It is
   *complete along H* otherwise, that is, if inf over S_s of ℓ tends to ∞.
-- ℐ⁺ is *E-complete along H* if inf over S_s of ℓ_E tends to ∞. This is Christodoulou's form, with E
-  the escape region of §5.3.
+- ℐ⁺ is *E-complete along H* if inf over S_s of ℓ_E tends to ∞. For a spherically symmetric
+  spacetime, an outgoing cone H and E of form (d) of §5.3, this is Christodoulou's completeness
+  condition as Dafermos 2005 §5.4 and Kommemi 2013 Theorem 1.1, part III, state it.
 
-Prove:
+Completeness and E-completeness are properties of the structure (H, L, s): other spheres on H have
+another transversal field (Checks). Prove:
 
 - E-completeness implies completeness, since ℓ_E ≤ ℓ.
-- If (H, fL, s′) is another such structure with f a positive continuous function constant along
-  generators, then L̲ becomes L̲/f and lengths scale by f. Completeness and incompleteness are
-  unchanged.
+- **Constant rescaling.** If f > 0 and b are constants, (H, fL, s/f + b) is such a structure with
+  the same spheres S_s. Its transversal field is L̲/f and its affine lengths ℓ and ℓ_E are f times
+  those of (H, L, s), so completeness, incompleteness and E-completeness are unchanged.
 - **Spherical case.** For an outgoing cone {u = u₀} of a spherically symmetric spacetime along
   which r → ∞, L = Ω⁻²∂_v is affine, L̲ = 4∂_u, and L̲ is parallel along the generators.
 
 Route: in the spherical case ∇_(∂_v)∂_v = (∂_v log Ω²)∂_v, and the Christoffel symbols Γ^a_uv of
 −Ω² du dv + r²γ vanish.
 
-*Needs:* §2.1, §2.2; LorentzianGeometry §4.2–§4.3, §5.4; SemiRiemannianFoundations §3.2.
+*Needs:* §2.1, §2.2; §3.2, §3.4 (Checks); LorentzianGeometry §4.2–§4.3, §5.4;
+SemiRiemannianFoundations §3.2.
 
 **Checks.**
 
@@ -903,23 +945,37 @@ Route: in the spherical case ∇_(∂_v)∂_v = (∂_v log Ω²)∂_v, and the C
   σ = |u₀|/2, before reaching the axis. So ℓ = |u₀|/2 for all r₀ and ℐ⁺ is incomplete.
 - Full Minkowski space: the same geodesic passes the origin and is complete, so ℓ = ∞ and ℐ⁺ is
   complete.
-- Scaling: replacing L by 2L halves L̲ and doubles every ℓ.
+- Scaling: replacing L by 2L and s by s/2 halves L̲ and doubles every ℓ.
+- Spheres matter: on the Minkowski cone H = {t − r = u₀, r ≥ r₁} with L = ∂_r and s = r, let f be
+  a smooth positive function on S² that is not constant and s′ = r₁ + (r − r₁)/f(ω). Then
+  (H, fL, s′) satisfies every clause, with spheres {r = r₁ + f(ω)τ}, τ ≥ 0. Their transversal
+  field is (2/f)∂_u + b∂_r + (2(r − r₁)/(f²r²))∇f, with ∇f the γ-gradient and b fixed by
+  g(L̲′, L̲′) = 0. It is not L̲/f = (2/f)∂_u − (1/f)∂_r wherever df ≠ 0 and r > r₁, so a rescaling
+  law for every f constant along generators fails.
 
 ### 5.3 Escape regions, black holes and event horizons
 
 Let (M, g) be a spacetime. An *escape region* is one of the following past sets:
 
 - (a) for a conformal completion (M̃, g̃, Ω, j): E = j⁻¹(J⁻(∂⁺M̃)), the points from which a
-  future-directed causal curve in M̃ reaches the future conformal boundary;
+  future-directed causal curve in M̃ reaches the future conformal boundary (Hintz 2026, the
+  paragraph after Theorem 3.4);
 - (b) for an open subset M_ext ⊆ M, an *exterior*: E = I⁻(M_ext), or its variant J⁻(M_ext);
-- (c) for a continuous function r : M → ℝ: E = {p : sup over J⁺(p) of r = ∞}.
+- (c) for a continuous function r : M → ℝ: E = {p : sup over J⁺(p) of r = ∞} (Chen–Klainerman
+  Definitions 3.9–3.10);
+- (d) for a spherically symmetric M with a double-null chart (u, v) of its quotient and the null
+  infinity ℐ⁺_Q of §5.1: E = π⁻¹(J⁻(ℐ⁺_Q) ∩ Q), with J⁻ the causal past in ℝ² for −du dv and the
+  centre counted in Q as in §5.1. These are the points whose image (u, v) has u ≤ u′ and
+  v ≤ v*(u′) for some u′ ∈ U (Dafermos 2005 §3; Kommemi 2013 Theorem 1.1, parts III and VI;
+  Dafermos–Rodnianski §2.5.1).
 
 For an escape region E, the *black-hole region* is B = M ∖ E and the *future event horizon* is the
 boundary ∂E in M. With the time-dual escape region E⁻, the white-hole region is M ∖ E⁻ and the
 *domain of outer communication* is E ∩ E⁻. A *black-hole spacetime* is (M, g) with a conformal
 completion whose future conformal boundary is null, an asymptotically flat null hypersurface H
-whose generators end on ℐ⁺, ℐ⁺ E-complete along H for E of form (a), and B ≠ ∅. The three forms
-are not identified: comparing them needs a hypothesis supplied by whoever compares them.
+whose generators end on ℐ⁺, ℐ⁺ E-complete along H for E of form (a), and B ≠ ∅. The four forms
+are not identified: comparing them needs a hypothesis supplied by whoever compares them, as in the
+comparison of (d) with (c) below.
 
 Prove:
 
@@ -927,28 +983,54 @@ Prove:
 - **Open exteriors.** For open M_ext, I⁻(M_ext) = J⁻(M_ext).
 - **Horizon.** For form (b) with E ≠ ∅, M, the event horizon ∂I⁻(M_ext) is a closed achronal
   Lipschitz hypersurface with empty edge (time dual of LorentzianGeometry §7.1).
+- **Spherical escape regions inside form (c).** Let E be of form (d), and suppose that (i) any two
+  points p ≤ q of Q, the centre included, are joined by a curve in Q along which u and v do not
+  decrease, and (ii) v < v*(u′) whenever (u, v) ∈ Q, u′ ∈ U and u ≤ u′. Then E lies in the escape
+  region of form (c) for the area radius. Without (i) and (ii) it need not, and form (c) can be
+  strictly larger (Checks).
 
 Route: for (c), J⁺(q) ⊆ J⁺(p) when p ≤ q. For open exteriors, push-up (LorentzianGeometry §5.2):
-q ≤ p ∈ M_ext and p ≪ p′ ∈ M_ext give q ≪ p′.
+q ≤ p ∈ M_ext and p ≪ p′ ∈ M_ext give q ≪ p′. For (d), u ∘ π and v ∘ π are continuous on M, and
+du(X), dv(X) ≥ 0 for future causal X off the centre. The centre is a timelike curve of codimension
+3, so a timelike curve can be moved off it with its endpoints moved slightly: u and v do not
+decrease from p to any point of I⁺(p), and by push-up J⁺(p) lies in the closure of I⁺(p). For the
+comparison, take p ∈ E with image (u, v) ≤ (u′, v*(u′)), so v < v*(u′) by (ii). By §5.1 there
+are w_k ↑ v*(u′) with (u′, w_k) ∈ Q and r(u′, w_k) → ∞, and by (i) curves from (u, v) to (u′, w_k)
+in Q. They lift to future causal curves of M from p, so r is unbounded on J⁺(p).
 
 *Needs:* §5.1, §5.2; §2.1, §3.2, §3.5 (Checks); LorentzianGeometry §3.3, §5.2, §7.1, §7.6.
 
 **Checks.**
 
 - Minkowski space: with the completion of §5.1, form (a) gives E = M. With r = |x|, form (c)
-  gives E = M. There is no black hole.
+  gives E = M. With ũ = arctan(t − r), ṽ = arctan(t + r), the quotient with its centre is
+  {−π/2 < ũ ≤ ṽ < π/2}, U = (−π/2, π/2) and v* ≡ π/2, so form (d) gives E = M; (i) holds through
+  the path from (ũ, ṽ) up to (ũ, ṽ′) and across to (ũ′, ṽ′), and (ii) holds. There is no black
+  hole.
 - Reissner–Nordström in the ingoing form of §3.5, with r the area radius. Points with r > r₊ send
   outgoing radial null geodesics to r = ∞. Along future causal curves dr = g(∂_v + D∂_r, ·) ≤ 0 at
   every zero of D, so no curve crosses a horizon outwards. Hence form (c) gives E = {r > r₊} and the
   event horizon {r = r₊}, which is null.
 - Schwarzschild in the ingoing chart: g⁻¹(dr, dr) = 1 − 2M/r < 0 for r < 2M, so r decreases along
   future causal curves there and such points lie outside E of form (c).
+- Schwarzschild, form (d): on the ingoing extension r > 0 of §3.2 take the Kruskal null coordinates
+  V_K = e^(v/4M) and U_K = −e^(−v/4M)(r/2M − 1)e^(r/2M). They chart the quotient onto
+  {V_K > 0, U_K V_K < 1}, with g_Q = −(32M³/r)e^(−r/2M)dU_K dV_K and −U_K V_K = (r/2M − 1)e^(r/2M).
+  With ũ = arctan U_K and ṽ = arctan V_K, r is unbounded as ṽ ↑ π/2 exactly when U_K < 0, so
+  U = (−π/2, 0) and v* ≡ π/2. Form (d) gives E = {U_K < 0} = {r > 2M}, the event horizon
+  {r = 2M} and B = {0 < r ≤ 2M}, as form (c) does. The quotient contains every point between two of
+  its points in the coordinatewise order and lies in {ṽ < π/2}, so (i) and (ii) hold.
 - Minkowski space minus J⁺(0): form (c) gives E = M, because outgoing radial null rays from points
-  outside J⁺(0) stay outside it. So B = ∅, while ℐ⁺ is incomplete along the cones of §5.2. Neither
-  clause of the black-hole spacetime predicate implies the other here.
+  outside J⁺(0) stay outside it, and form (d) gives E = M as well. So B = ∅, while ℐ⁺ is incomplete
+  along the cones of §5.2: an incomplete ℐ⁺ does not produce a black-hole region, and Minkowski
+  space, complete with B = ∅, shows that a complete one does not either.
+- Form (c) is larger than form (d): on Q = (0, 1)² with Ω = 1 and r(u, v) = 1 + v/(1 − u), the
+  spacetime Q × S² with −du dv + r²γ has sup over v of r(u, v) = 1 + 1/(1 − u) < ∞ for each u, so
+  U = ∅, ℐ⁺_Q = ∅ and form (d) gives E = ∅. Along the ingoing ray through any point r → ∞ as u ↑ 1,
+  so form (c) gives E = M. Here (i) holds and (ii) is vacuous, and the inclusion is strict.
 - Products: on M = Q × S² with g = g_Q + r²γ, J^±(A × S²) = J^±_Q(A) × S². Causal curves project to
   causal curves of Q, and causal curves of Q lift horizontally. So form (c) for the area radius is
-  the preimage of the same form on Q, as in Dafermos 2005 §3.
+  the preimage of the same form on Q.
 
 ### 5.4 Radiation fields
 
@@ -956,7 +1038,8 @@ Let (M̃, g̃, Ω, j) be a conformal completion of a spacetime of dimension n + 
 infinity ℐ⁺. The *radiation field* of a function φ on M is the continuous extension to ℐ⁺, where it
 exists, of Ω^(−(n−1)/2)φ transported by j. In spherical symmetry, with a double-null chart and
 ℐ⁺_Q as in §5.1, the radiation field of φ is ψ(u) = lim (rφ)(u, v) as v increases to v*(u), for
-u ∈ U (the Friedlander field). Prove:
+u ∈ U (the Friedlander field; Angelopoulos–Kehle–Unger (2.19) is the wave equation for rφ, and
+WaveEquationsOnLorentzianManifolds §11.3 the radiation field of Minkowski space). Prove:
 
 - **Weight.** Replacing Ω by fΩ multiplies the radiation field by f^(−(n−1)/2) on ℐ⁺.
 - **Reduced equation.** In spherical double-null gauge the Einstein–scalar field obeys
@@ -1001,17 +1084,20 @@ SemiRiemannianFoundations §2.5, §3.2; WaveEquationsOnLorentzianManifolds §11.
 - (b) A *naked-singularity spacetime* for an Einstein–matter system is the maximal globally
   hyperbolic development (§4.2) of initial data (§4.1) whose metric ḡ is complete. It must
   contain an asymptotically flat null hypersurface (§5.2) along which ℐ⁺ is incomplete. In the
-  *restricted form*, ℐ⁺ is instead not E-complete along it, for E the escape region of form (a) or
-  (c). Weak cosmic censorship is stated for data that are moreover asymptotically flat (§4.1).
+  *restricted form*, ℐ⁺ is instead not E-complete along it, for E an escape region of form (a) or
+  (c) or, for a spherically symmetric development, of form (d). Weak cosmic censorship is stated
+  for data that are moreover asymptotically flat (§4.1).
 
-Reading (a) is the one An 2025 uses when a singularity is "not naked even locally". Reading (b) is
-that of Rodnianski–Shlapentokh-Rothman, which asks only for complete data, and its restricted form
-that of Christodoulou and Kommemi.
+Reading (a) is the one An 2025 uses when a singularity is "not naked even locally" (An 2025 §1 and
+Remark 4). Reading (b) is that of Rodnianski–Shlapentokh-Rothman Definition 1.1, which asks only
+for complete data. Its restricted form with E of form (d) is that of Kommemi 2013 Theorem 1.1,
+part III, which takes the completeness condition from Christodoulou.
 Prove:
 
 - A naked-singularity spacetime in form (b) is one in the restricted form, since ℓ_E ≤ ℓ.
 - If p is globally naked, a future-directed causal curve from p reaches ∂⁺M̃ in form (a), or
-  reaches sets where r is arbitrarily large in form (c).
+  reaches sets where r is arbitrarily large in form (c), and in form (d) under the hypotheses (i)
+  and (ii) of §5.3, where form (d) lies in form (c).
 
 Route: E is a past set; concatenate (LorentzianGeometry §7.6).
 
@@ -1038,20 +1124,21 @@ Route: E is a past set; concatenate (LorentzianGeometry §7.6).
 For a smooth manifold M̃, a continuous Lorentzian metric g̃ is of class C^(0,1)_loc if its
 components are locally Lipschitz in every chart, and of class C^(1,1)_loc if they are C¹ with
 locally Lipschitz first derivatives. For Γ one of these classes or C^l, a *Γ-extension* of a
-spacetime (M, g) is an extension in the sense of the Conventions with g̃ of class Γ. A smooth
-embedded hypersurface N ⊆ M̃ is *null* for a continuous g̃ if g̃ restricted to each T_qN is
-degenerate. This is a pointwise condition, decided by LorentzianGeometry §1.3. Fix a
-C⁰-extension ι : M → M̃ and a smooth null hypersurface N ⊆ ∂ι(M).
+spacetime (M, g) is an extension in the sense of the Conventions with g̃ of class Γ (Sbierski 2026
+Definition 1.1). A smooth embedded hypersurface N ⊆ M̃ is *null* for a continuous g̃ if g̃
+restricted to each T_qN is degenerate. This is a pointwise condition, decided by
+LorentzianGeometry §1.3. Fix a C⁰-extension ι : M → M̃ and a smooth null hypersurface
+N ⊆ ∂ι(M).
 
 - (a) *Extension form.* (M, g) is *Γ-inextendible across N* if there is no Γ-extension
   ι′ : M → M̃′ together with a timelike geodesic γ : [0, σ₀) → M, maximal to the right, such that
   ι ∘ γ has a limit point on N and ι′ ∘ γ has a limit point in M̃′ ∖ ι′(M). There is a *weak null
   singularity of class Γ along N* if (M, g) is Γ-inextendible across N. Sbierski's default class is
-  C^(1,1)_loc. The notion depends on the C⁰-extension ι.
-- (b) *Gauge form.* The Christoffel symbols of g are *not locally square integrable at q ∈ N* if,
-  for a chart (V, x) of M̃ at q, every neighbourhood W ⊆ V of q has
-  Σ ∫ over ι(M) ∩ W of |Γ^k_ij(ι_*g)|² dx = ∞. There is a *weak null singularity in the gauge form
-  along N* if this holds at every point of N.
+  C^(1,1)_loc (Sbierski 2026 §2.1.2). The notion depends on the C⁰-extension ι.
+- (b) *Gauge form* (Luk 2018 §1 and Theorem 1). The Christoffel symbols of g are *not locally
+  square integrable at q ∈ N* if, for a chart (V, x) of M̃ at q, every neighbourhood W ⊆ V of q
+  has Σ ∫ over ι(M) ∩ W of |Γ^k_ij(ι_*g)|² dx = ∞. There is a *weak null singularity in the
+  gauge form along N* if this holds at every point of N.
 
 Prove:
 
@@ -1253,8 +1340,8 @@ three clauses as §4.2 and §4.3 (solution, data embedding, domain of dependence
   T_μν = F_μαF_ν^α − ¼g_μνF_αβF^αβ is symmetric, has trace (1 − N/4)F_αβF^αβ, satisfies the dominant
   energy condition pointwise, and has ∇^μT_μν = −F_ναj^α when dF = 0 and δF = j. On a globally
   hyperbolic spacetime these are the equations of §10.1 and the tensor of §10.2. Route: the
-  computations of §10.2, which are pointwise or local and use no Cauchy surface. Used by 1.2 and
-  through it by Layers 2–6.
+  computations of §10.2, which are pointwise or local and use no Cauchy surface. The section
+  asserts no solution theory. Used by 1.2 and through it by Layers 2–6.
 - §11.1–§11.3 (conformal covariance, the Penrose compactification of Minkowski space, the
   radiation field): Checks of 5.1 and 5.4.
 
