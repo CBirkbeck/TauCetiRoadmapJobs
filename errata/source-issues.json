@@ -251531,10 +251531,42 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35638#issuecomment-7758729734"
+  },
+  {
+   "kind": "error",
+   "source": "JOY15",
+   "locator": "Theorem 2.1(a) with the closing paragraph of the theorem, pp. 8–9",
+   "says": "the splitting of `S_X` into constants plus `S⁰_X` holds for schemes over any algebraically closed field of characteristic not 2",
+   "should": "characteristic 0 only, since on the affine line in characteristic `p > 2` the function `x^p` is a section outside the sum",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "REV-DESIGN-DonaldsonThomasTheoryDictionary",
+   "board_pr": 35735,
+   "head": "6ecfbf3",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7759432552"
+  },
+  {
+   "kind": "gap",
+   "source": "JOY21",
+   "locator": "Definition 4.1, p. 68",
+   "says": "a graded vertex algebra is given by the vacuum, creation and weak commutativity properties alone",
+   "should": "also require translation covariance (or weak associativity), since a commutative algebra with a non-derivation `D` satisfies the three",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "REV-DESIGN-DonaldsonThomasTheoryDictionary",
+   "board_pr": 35735,
+   "head": "6ecfbf3",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7759432552"
   }
  ],
- "scanned_to": "2026-12-16T04:03:46Z",
- "updated": "2026-12-16T04:10:23Z",
+ "scanned_to": "2026-12-16T04:39:01Z",
+ "updated": "2026-12-16T04:51:34Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
