@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15624 mistakes recorded on the board: 8788 misprints, 4109 errors, 2205 gaps, 522 unparsed bullets.
+15627 mistakes recorded on the board: 8790 misprints, 4110 errors, 2205 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -3724,6 +3724,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## BMT14
 
 - **Misprint** at Definition 3.2.3, p. 12: the source says a subobject's tilt slope is compared with the twisted slope `μ` of the quotient; it should be the tilt slope `ν` of the quotient, as in (7); affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 3c10e36, 2026-12-16, claude fable).
+- **Misprint** at Definition 3.2.3, p. 12: the source says the tilt slope of a subobject is compared with the twisted slope μ of the quotient; it should be the tilt slope ν of the quotient; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 4841a3b, 2026-12-16, claude fable).
 
 ## BMW-Monster
 
@@ -4678,6 +4679,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Burungale–Castella–Skinner, Base change and Iwasawa main conjectures for GL₂, arXiv:2405.00270v2
 
 - **Misprint** at Lemma 5.1.1: the source says the summands of the Shapiro decomposition are taken over M; it should be over K, because η_F is trivial on G_M; affects nothing. Found by  (#129 at , 2026-10-23, backfill from earlier reviews (claude opus)).
+
+## BUS19
+
+- **Misprint** at Definitions 1.14 and 1.15, p. 12: the source says Darboux coordinates have the form with dy before dx, then gives the cotangent form with dx before dy; it should be one sign throughout; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 4841a3b, 2026-12-16, claude fable).
 
 ## Buzzard 2000 (dyadic level lowering)
 
@@ -11966,6 +11971,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## JOY15
 
+- **Error** at Theorem 2.1 (a), pp. 8–9: the source says the sheaf splits as constants plus the reduced-vanishing part for schemes over any field of characteristic not 2; it should be restricted to characteristic 0, as x^p on the affine line in characteristic p shows; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 4841a3b, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1 (a), with the conventions of p. 6, and Corollary 2.52 (b), p. 32: the source says the sheaf splits as constants plus its reduced part over any algebraically closed field of characteristic not 2; it should be assume characteristic 0, since a `p`-th power on the affine line is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 6b4021d, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1 (a), with the conventions of p. 6, and Corollary 2.52 (b), p. 32: the source says the sheaf splits as constants plus its reduced part for every algebraically closed field of characteristic not 2; it should be assume characteristic 0, since a `p`-th power on the affine line is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at a6a2e8e, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1(a) with the closing paragraph of the theorem, pp. 8–9: the source says the splitting of `S_X` into constants plus `S⁰_X` holds for schemes over any algebraically closed field of characteristic not 2; it should be characteristic 0 only, since on the affine line in characteristic `p > 2` the function `x^p` is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 6ecfbf3, 2026-12-16, claude fable).
