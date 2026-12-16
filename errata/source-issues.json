@@ -252427,10 +252427,42 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7776343769"
+  },
+  {
+   "kind": "error",
+   "source": "SZ24",
+   "locator": "Definition 6.12(2), printed page 38",
+   "says": "the involution of an I*_k end covers the standard involution of the plane and the rotation by π of the circle factor",
+   "should": "the reflection of the circle with the connection form negated, as in CVZ24 §2.1",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "HyperkahlerAndQuaternionKahlerGeometryDictionary",
+   "job": "RT-HyperkahlerAndQuaternionKahlerGeometryDictionary~2a",
+   "board_pr": 36219,
+   "head": "b497874",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36219#issuecomment-7777801341"
+  },
+  {
+   "kind": "error",
+   "source": "KS15",
+   "locator": "the paragraph after (2.42)",
+   "says": "the circle action is non-trivial for 0 < t < 2π/m and has period 2π/m",
+   "should": "effective period π/m, since at t = π/m the transformation is minus a framed one",
+   "affects": "nothing",
+   "note": "Source independence: 25 passages compared with 6 sources (SZ24, CVZ24, CC21, Hit92, KS15, Fre99), none shared beyond formulas, standard names and hypothesis lists that can be written one way; largest share SZ24, 31 of 155 citations by key; contents compared with SZ24 (its sections 1–7: introduction, preliminaries, regular region, two singularity sections, classification, questions): independent, Layers 0, 3, 5 and 4 draw on its §2.4, §3.1.1, §3.2 and §6.4, out of its order and with other sources between them. Research link: Layer 4 is the vocabulary of the classification of gravitational instantons (Sun–Zhang 2024, Theorem 1.2) and of the Torelli theorems of Chen–Viaclovsky–Zhang 2024; Layer 7 that of Kottke–Rochon's L²-cohomology and Kottke–Singer 2015; Layer 6 that of Humbert 2026. Rests on the README's Downstream consumers and on SZ24, CVZ24, KS15 as read",
+   "roadmap": "HyperkahlerAndQuaternionKahlerGeometryDictionary",
+   "job": "RT-HyperkahlerAndQuaternionKahlerGeometryDictionary~2a",
+   "board_pr": 36219,
+   "head": "b497874",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36219#issuecomment-7777801341"
   }
  ],
- "scanned_to": "2026-12-16T15:35:28Z",
- "updated": "2026-12-16T15:43:53Z",
+ "scanned_to": "2026-12-16T16:23:15Z",
+ "updated": "2026-12-16T16:27:17Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
