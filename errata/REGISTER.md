@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15614 mistakes recorded on the board: 8783 misprints, 4106 errors, 2203 gaps, 522 unparsed bullets.
+15616 mistakes recorded on the board: 8783 misprints, 4107 errors, 2204 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11961,12 +11961,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## JOY15
 
 - **Error** at Theorem 2.1 (a), with the conventions of p. 6, and Corollary 2.52 (b), p. 32: the source says the sheaf splits as constants plus its reduced part over any algebraically closed field of characteristic not 2; it should be assume characteristic 0, since a `p`-th power on the affine line is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 6b4021d, 2026-12-16, claude fable).
+- **Error** at Theorem 2.1 (a), with the conventions of p. 6, and Corollary 2.52 (b), p. 32: the source says the sheaf splits as constants plus its reduced part for every algebraically closed field of characteristic not 2; it should be assume characteristic 0, since a `p`-th power on the affine line is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at a6a2e8e, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1(a) with the closing paragraph of the theorem, pp. 8–9: the source says the splitting of `S_X` into constants plus `S⁰_X` holds for schemes over any algebraically closed field of characteristic not 2; it should be characteristic 0 only, since on the affine line in characteristic `p > 2` the function `x^p` is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 6ecfbf3, 2026-12-16, claude fable).
 
 ## JOY21
 
 - **Gap** at Definition 4.1, p. 68: the source says a graded vertex algebra is given by the vacuum, creation and weak commutativity properties alone; it should be also require translation covariance (or weak associativity), since a commutative algebra with a non-derivation `D` satisfies the three; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 6ecfbf3, 2026-12-16, claude fable).
 - **Gap** at Definition 4.1, p. 68: the source says a graded vertex algebra satisfies the vacuum, creation and weak commutativity axioms only; it should be also require translation covariance, which does not follow; affects a stated result; corrected in print at BLM24 Definition 3.1. Found by DonaldsonThomasTheoryDictionary (#35735 at 54e1e20, 2026-12-16, claude fable).
+- **Gap** at Definition 4.1, p. 68: the source says a graded vertex algebra satisfies the vacuum, creation and weak commutativity conditions; it should be also require translation covariance, which they do not imply (a polynomial ring with a non-derivation shift operator satisfies all three); affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at a6a2e8e, 2026-12-16, claude fable).
 
 ## JP-Operator
 
