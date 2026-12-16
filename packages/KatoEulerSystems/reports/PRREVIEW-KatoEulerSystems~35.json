@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KatoEulerSystems~35",
+  "head": "8118a5d3f73f57763541d9b23cebd5ff64558c21",
+  "pr": 6704,
+  "folder": "KatoEulerSystems",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 56 changed lines since 2eed295. Checked the new 4.1a: its statement against Brown-Ghate Thm 3.3.1 (p. 1656) and Ribet 1981 Thm 6 (p. 274); the commutant proof (dimension count, existence of tau, eigenvalue convention); the citations of Brown-Ghate Thms 2.3.6 and 2.3.8 and Ribet 1985 section 3 (pp. 190-191); both Checks against Brown-Ghate Exs. 4.3.2 and 4.3.4 and LMFDB 38.3.b.a and 57.2.d.a, which confirm the correction a5 = -1. Also checked the supplier citation AutomorphicGaloisRepresentations 5.1, the Layer 4 Dependencies and the References entries, and the pull request's text. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only. Two format notes, one of them on untouched text (4.10, carried over). The sampled targets lie outside the changed text.",
+  "text": "d9f7832e64691039",
+  "supplier_gaps": "add"
+ }
+}
