@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15581 mistakes recorded on the board: 8761 misprints, 4100 errors, 2199 gaps, 521 unparsed bullets.
+15582 mistakes recorded on the board: 8762 misprints, 4100 errors, 2199 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -19013,6 +19013,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Propositions 9–10, printed p. 22 (lines 827–836): the source says every generating module gives an obstruction containing its invariants and nonzero; it should be impose the admissible hypotheses, since the identity compact-induction presentation has zero obstruction; affects a stated result. Found by ModpRepresentationsOfGL2OverLocalFields (#13474 at 7b2eb7a, 2026-11-11, codex gpt-6-astra).
 - **Misprint** at the proof of Théorème 6, printed p.20 (VIGNERAS11 line 739): the source says the finite-length proof inducts on the length of V; it should be induction on the finite generating KZ-module V₀, as the subsequent reduction and line 752 do; affects the proof. Found by ModpRepresentationsOfGL2OverLocalFields (#13474 at d6f2f83, 2026-11-13, codex gpt-6-astra).
 - **Error** at §5, Propositions 9–10, preprint p. 22 (VIGNERAS11 lines 827, 835): the source says the obstruction contains the stated invariants and is nonzero for arbitrary generating modules; it should be restricted to hypotheses such as the admissible Serre-weight quotient case; affects a stated result. Found by ModpRepresentationsOfGL2OverLocalFields (#13474 at bee775a, 2026-11-13, codex gpt-6-astra).
+
+## Vis07
+
+- **Misprint** at (32)–(34), §4, printed page 10–11: the source says the Kerr–Schild form has the term `+a(y dx − x dy)` while the coordinate change is `x + iy = (r − ia)e^{iφ} sin θ`; it should be `(r + ia)` with that term, or `−a(y dx − x dy)` with `(r − ia)` to match its (3); affects a stated result. Found by EinsteinEvolutionAndBlackHolesDictionary (#35638 at 6584197, 2026-12-16, claude fable).
 
 ## vistoli1989
 
