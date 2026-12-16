@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexManifolds~13",
+  "head": "559db080a614aad44b0a03cf766637a4d06ef1d0",
+  "pr": 6292,
+  "folder": "ComplexManifolds",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 62 changed lines since 08ac3b5. Checked: the four small corrections of the previous review (all repaired); the new locator Curry-Lebl Theorem 1.9, section 1.5, printed p. 12, read in the text; the six Tau Ceti and three Mathlib declarations of the changed route opened at the pins; the Lean statement against README 1.6 on four instances; the route's last step elaborated in scratch from diffeomorphOfInjective; one-tactic probe (not closed); Suggested.lean elaborates with the sorry warning only; dependency check 0 problems; automatic checks all passed; title and description read against the head (counts 62 sections, 17 roadmaps recomputed; ComplexManifolds bullet agrees). Seeded sample lies in untouched text. One point for the human reviewers: the cited notes give no proof.",
+  "text": "7e4b08a52f7a9d5f",
+  "supplier_gaps": "add"
+ }
+}
