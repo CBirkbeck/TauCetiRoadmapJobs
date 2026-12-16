@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WrappedFukayaCategoriesDictionary~2",
+  "head": "ca0ac593fd2926cd703787e613fc9db48e11edb5",
+  "pr": 6552,
+  "folder": "WrappedFukayaCategoriesDictionary",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Previous findings: R01, R02, C01 repaired; C02 deferred (D01 stands). Sample: the fifteen seeded sections and the three passages the repair added, read at their locators in GPS20, GPS24a, GPS24b, Gui23, NS20, CKNS, HS26, Eli18, Sei00, Sei01, AS10, HTT, Gei03; KS90 uncertified. Adversarial table with computed values for the sample, the five Lean theorems and both supplier additions. Suggested.lean elaborates with five sorry warnings only; one-tactic probe closes none. Dependency check 0 problems; automatic checks all passed; 62 supplier sections of 21 roadmaps resolved on main. One finding (P2): the sentence in 10.2 on independence of the homotopy class of the polarization. One small correction: stale ContactGeometry 5.1 entry in the supplier contracts.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: GeneralizedCohomology needs a new section §5.8 at the end of its Layer 5, after §5.7.",
+    "where": "GeneralizedCohomology, new §5.8 at the end of Layer 5 building `c`",
+    "raised": "PRREVIEW-WrappedFukayaCategoriesDictionary~1"
+   }
+  ],
+  "text": "5e8c2ff0ef4a299d",
+  "supplier_gaps": "add"
+ }
+}
