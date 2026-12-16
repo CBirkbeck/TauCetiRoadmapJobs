@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SubcriticalBooleanPercolation~1",
+  "head": "3fd91dc241b3bffc5155f781eb02243a4a8319f3",
+  "pr": 6620,
+  "folder": "SubcriticalBooleanPercolation",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. All 14 sampled targets (1.1-4.5) recomputed with degenerate cases (d = 0, 1; gamma = 0; m_d = 0, infinity; radii <= 0), constants 21^d, 161^d, 3381^d and all numerical Checks; 16 locators read in Gouere 2008 (arXiv v2), Gouere-Theret 2017 App. A, Gouere-Theret 2018 and Last-Penrose Thm 16.4; 18 pinned declarations opened; 7 cross-roadmap citations resolved on main. Automatic checks all passed; elaboration gives sorry as the only warning (13); one-tactic probe closes none; depcheck 0 problems; no change outside the folder. Two small corrections (supplier pointer 5.3 -> 5.2; route of 4.5 omits g <= 1/4), four format notes, three source issues.",
+  "text": "837561d25c9e57a4",
+  "supplier_gaps": "add"
+ }
+}
