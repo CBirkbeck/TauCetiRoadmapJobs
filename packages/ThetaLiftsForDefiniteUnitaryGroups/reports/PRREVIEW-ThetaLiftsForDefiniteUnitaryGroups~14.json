@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaLiftsForDefiniteUnitaryGroups~14",
+  "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/ThetaLiftsForDefiniteUnitaryGroups",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 2eed295; checked the rewritten Needs line of 6.12 and its five supplier citations on main (AutomorphicLFunctionsAndLocalFactors AL.1.1.2, AL.1.2.1 and the added AL.1.2.3, which gives L = 1 for ramified characters as 6.12 uses with (P3); HermitianFormsAndLattices 4.7; ThetaKernelsForUnitaryDualPairs 3.47); seeded sample target 6.12 checked against the formal proof's StepBeta, StepAlpha and stepFac at the cited commit; record unchanged (7 layers, no heading or declaration touched); automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with no messages; one small correction (6.12 Needs still omits ThetaKernelsForUnitaryDualPairs 3.47b, reached through 6.2 and 6.11).",
+  "text": "065586633c86bc90",
+  "supplier_gaps": "add"
+ }
+}
