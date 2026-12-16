@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdicSpacesPartIII~13",
+  "head": "fba72bb4be650471984cfb45291ea1659f38c3b0",
+  "pr": 4629,
+  "folder": "AdicSpacesPartIII",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 72 changed lines since 72435ad. Checked the new R2.15 (six clauses, route, Needs line, three Checks), the added consumer line and reference line; SW13 section 2.2 and the proof of Proposition 2.2.1 read at p. 15; 16 Tau Ceti declarations opened at the pin and 11 elaborated; the consuming sections D9.7 and D11.4 of DiamondsAndVStacksPartII read at this head. One finding (P2): clauses (i)-(iii) and half of (v) are already proved in the pinned Tau Ceti (spaTrivialRetraction, spaTrivialHomeomorph, specialization) and are not cited. Both findings of the previous review are repaired. No seeded-sample target lies in the changed text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only.",
+  "text": "4a678bc8b865ad77",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: two passages of `TauCetiRoadmap/DiamondsAndVStacksPartII/README.md` need rewording to what R2.15 states, or the gluing and functor they need must be stated there: - line 762 calls R2.15 \"the full",
+    "where": "DiamondsAndVStacksPartII D9.7 (line 762) and its contract for AdicSpacesPartIII (line 1828)",
+    "raised": "PRREVIEW-AdicSpacesPartIII~13"
+   }
+  ]
+ }
+}
