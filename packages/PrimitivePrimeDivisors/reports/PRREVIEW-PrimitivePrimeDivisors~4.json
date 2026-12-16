@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PrimitivePrimeDivisors~4",
+  "head": "299debfc9f3bb7c40eefcf3d57074ade08238093",
+  "pr": 6541,
+  "folder": "PrimitivePrimeDivisors",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 23 changed lines since b2acf25. Checked the added section 3.5 in full: statement and route recomputed (instances inside and outside its hypotheses), its three Checks, the five Mathlib names of its needs line at the pin, section 3.2 and Roitman 1997 Theorem 3 at its locator, duplication against Mathlib, Tau Ceti, main and the open pull requests, the record of layers, the description. One finding: 3.5 is one external consumer's special case rather than the general statement 3.2 gives. Automatic checks all passed; dependency check 0 problems; the statement elaborates when written out under import Mathlib. Three remarks concern untouched text.",
+  "text": "f1da4ad84267bc9f",
+  "supplier_gaps": "add"
+ }
+}
