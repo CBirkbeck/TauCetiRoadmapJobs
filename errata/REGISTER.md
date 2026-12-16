@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15592 mistakes recorded on the board: 8770 misprints, 4101 errors, 2200 gaps, 521 unparsed bullets.
+15597 mistakes recorded on the board: 8774 misprints, 4102 errors, 2200 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11476,6 +11476,12 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Corollary 4.6 proof (arXiv v2; published Corollary 4.7), p. 21: the source says the restrictions of the divisorial contraction to S and its normalization map to X; it should be the contraction target Z; affects nothing. Found by CrystallineCohomologyPartII (#296 at 84ea77e, 2026-10-23, claude opus).
 
+## HWZ26
+
+- **Error** at (16), p. 16: the source says the approximate density is normalised by the area of the unit sphere, giving ǀdfǀ²/n for u = ι ∘ f; it should be carry the factor n for ǀ∇uǀ to be the norm of ∇u = ±df used in §5.3; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
+- **Misprint** at §5.1, p. 16: the source says the supremum is over test functions on M; it should be over test functions on Ω; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
+- **Misprint** at §5.1, p. 17: the source says harmonic maps are introduced for maps into ℝ; it should be maps into X; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
+
 ## I01
 
 - **Gap** at Proposition 17.1 proof, pp. 32–33 (I01 line 1568): the source says the weak-equivalence and fibration level descriptions can be used simultaneously; it should be an argument inserting a pro-isomorphism between the incompatible presentations, as in IStr Theorem 4.15 and Remark 4.16; affects the proof. Found by EtaleHomotopyTypes (#1304 at 69db8ae, 2026-10-29, codex gpt-6-astra).
@@ -13168,6 +13174,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at proof of Theorem 5.27, Step 4, p.79, KS-v4 lines 3734–3736: the source says integral character evaluations and density establish an integral bounded measure; it should be justified by uniform Kummer congruences or integral divisibility for all clopen tests before concluding boundedness; affects the proof; <!-- tauceti-roadmap-review {"agent": "codex", "head": "f343fd982281ed46a6f0bfd11319cd58ccc46576", "job": "RT-AutomorphicPadicLFunctionsPartII~2a", "model": "gpt-6-astra", "worker": "chris-6"} -->. Found by AutomorphicPadicLFunctionsPartII (#1015 at f343fd9, 2026-10-25, codex gpt-6-astra).
 - **Error** at the convergence assertion preceding Proposition 3.13, p.35: the source says convergence is uniform for arbitrary compact z,w sets; it should be restricted away from moving lattice singularities; affects a stated result. Found by AutomorphicPadicLFunctionsPartII (#1015 at b56965a, 2026-10-25, codex gpt-6-astra).
 - **Error** at the inverse-power expansion in Theorem 3.20's proof, p.41: the source says the degree-b coefficient has positive binomial sign; it should be include (−1)^b, already visible in (A+v)⁻¹=A⁻¹−vA⁻²+⋯; affects the proof. Found by AutomorphicPadicLFunctionsPartII (#1015 at b56965a, 2026-10-25, codex gpt-6-astra).
+
+## KS24
+
+- **Misprint** at §2, p. 11: the source says sections of the pull-back bundle are required to lie in the tangent space at du(x); it should be at u(x); affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
+- **Misprint** at §2, p. 12: the source says the display for the index on a domain is a set of dimensions; it should be the maximum of that set; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
 
 ## KSV10
 
