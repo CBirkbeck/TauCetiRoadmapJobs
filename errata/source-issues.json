@@ -252395,10 +252395,42 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36219#issuecomment-7775952065"
+  },
+  {
+   "kind": "error",
+   "source": "DHSMB",
+   "locator": "§6.4.3, p. 30",
+   "says": "the generators sum over the simple positive roots of A, then over those of K(A)",
+   "should": "the first sum throughout, or cl should preserve simple positive roots",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "REV-DESIGN-DonaldsonThomasTheoryDictionary~9",
+   "board_pr": 35735,
+   "head": "a7568ab",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7776343769"
+  },
+  {
+   "kind": "gap",
+   "source": "DHSMB",
+   "locator": "§1.2, p. 4",
+   "says": "the generator of a class m is one complex on all components over m",
+   "should": "distinguish the components, as its §6.4.3 does, when cl is not injective",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "REV-DESIGN-DonaldsonThomasTheoryDictionary~9",
+   "board_pr": 35735,
+   "head": "a7568ab",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7776343769"
   }
  ],
- "scanned_to": "2026-12-16T15:23:48Z",
- "updated": "2026-12-16T15:33:22Z",
+ "scanned_to": "2026-12-16T15:35:28Z",
+ "updated": "2026-12-16T15:43:53Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
