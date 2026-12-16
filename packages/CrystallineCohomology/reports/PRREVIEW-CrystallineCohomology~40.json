@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~40",
+  "head": "b8ec3cd25ba6646eb647e4d94df51a35deaad760",
+  "pr": 6636,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 28 changed lines since 6f70bdc: the previous review had no finding; its C01, C02 and N01 are repaired. Checked: Stacks Lemma 50.11.4 (0FMJ) read at its text (any ring A); SchemeAndStackFoundations §§2.18-2.19 read for the trace, smooth, finite and composition formulas; PurityOfBranchLocus §§2.1-2.2 headings; Tau Ceti unramifiedAt_iff_stalkMap at the pin; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; trial merge with #4856 conflicts at the rewritten sentence (C01). Seeded sample: no target in a changed passage. Outside-folder flag on generated goals lists set aside.",
+  "text": "2b83a890a6c2e1d4",
+  "supplier_gaps": "add"
+ }
+}
