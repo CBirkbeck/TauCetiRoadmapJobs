@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TangentialBordism~34",
+  "head": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+  "pr": 4629,
+  "folder": "TangentialBordism",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 31 changed lines since 84083f4: one README line (the LieHighestWeight supplier row now cites §§8.4–8.5, repairing the previous C01) plus generated STATUS.md and PROGRESS.md identical to main. Resolved the row's four cross-roadmap citations at this head, with every listed object found in LieHighestWeight §8.4 or §8.5; checked that the supplier changes since 84083f4 leave §§8.4–8.5 and StringOrientation S1.5 intact; read the live description against the head. Previous report had no finding; its C02 and N01 (untouched text) are carried as C01 and N01. Seeded sample lies in untouched text, not reopened. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 12 sorry warnings only.",
+  "text": "8963894ddeb32b10",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+   "head": "69b73ca2400f7d5b2dbd7a7611c2f052bd089a80",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "TangentialBordism"
+   ],
+   "corrections": true,
+   "onto": "5cb9090c983173f4268b9dad9cf6fab5ace5a02d"
+  }
+ }
+}
