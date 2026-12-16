@@ -64,7 +64,9 @@ pullback along flat morphisms.
   graded homologically, with H^BM_n = (H^n_c)^∨ (DAV24 §2.3, p. 15). A smooth stack 𝔛 has its
   fundamental class in H^BM_(2 dim 𝔛).
 - **Perverse sheaves.** Coefficients are ℚ. The perverse t-structure, Verdier duality 𝔻 and
-  intersection complexes are MixedHodgeModulesAndIrregularHodgeTheory §§1.2–1.3. Vanishing cycles
+  intersection complexes are MixedHodgeModulesAndIrregularHodgeTheory §§1.2–1.3, whose varieties
+  are separated complex schemes of finite type, not necessarily reduced; a constructible complex on
+  such an X is a complex of sheaves on X^an, so X and X_red carry the same ones. Vanishing cycles
   are normalised as there: pφ_f = Rφ_f[−1] (§1.4), so pφ_f preserves perversity.
 - **Twisted monodromy.** On PV_(U,f) the twisted monodromy is (−1)^(dim U) times the monodromy
   (BBDJS15 Definition 2.12, p. 12). It makes the monodromy of every nondegenerate quadratic form the
@@ -224,8 +226,9 @@ p. 36, Theorem 4.3 and Proposition 4.4, p. 37).
   (JS12 Proposition 4.4, cited).
 - **Properties (cited).** ν pulls back along smooth morphisms with the sign (−1)^(relative dimension)
   and is multiplicative on products (BEH09 Proposition 1.5, p. 8; JS12 Theorem 4.3). For f
-  holomorphic on a complex manifold U, ν_(Crit(f))(x) = (−1)^(dim U)(1 − χ(MF_f(x))) (BEH09 eq. (4),
-  pp. 8–9; JS12 Theorem 4.7).
+  regular on a smooth complex scheme U, ν_(Crit(f))(x) = (−1)^(dim U)(1 − χ(MF_f(x))) at every
+  complex point x of Crit(f) (BEH09 eq. (4), pp. 8–9; JS12 Theorem 4.7, p. 38, with
+  Proposition 4.2 (c), p. 37, which identifies ν with the analytic Behrend function of Crit(f)^an).
 - **Deligne–Mumford stacks.** For X a Deligne–Mumford stack, c_X is the signed support of the
   intrinsic normal cone of VirtualFundamentalClass §5.3.
 
@@ -535,14 +538,17 @@ pφ_f = Rφ_f[−1] and its monodromy).
 
 - For f = 0, X = U, the nearby cycles vanish and pφ_0 is the identity. So PV_(U,0) = ℚ_U[dim U]
   with τ = (−1)^(dim U).
-- For f = z₁² + ⋯ + z_n² on ℂⁿ, the Milnor fibre is homotopy equivalent to S^(n−1) and the
-  monodromy acts on H^(n−1) by (−1)ⁿ. So PV = ℚ at the origin, M = (−1)ⁿ and τ = id. The untwisted
+- For f = z₁² + ⋯ + z_n² on ℂⁿ with n ≥ 1, the Milnor fibre is homotopy equivalent to S^(n−1) and
+  the monodromy acts by (−1)ⁿ on the reduced cohomology H̃^(n−1), the stalk of PV at the origin;
+  for n ≥ 2 this is H^(n−1) (BBDJS15 (2.11)). For n = 1 the Milnor fibre is two points exchanged by
+  the monodromy: on H⁰ = ℚ² it has eigenvalues 1 and −1, and on H̃⁰ = ℚ it is −1. So PV = ℚ at the
+  origin, M = (−1)ⁿ and τ = id; n = 0 is the case f = 0 of the first Check. The untwisted
   monodromy depends on the parity of n.
 - For f = x³ on ℂ, the Milnor fibre is three points permuted cyclically. The stalk of PV at 0 is
   the reduced cohomology H̃⁰, of rank 2. M has eigenvalues the two primitive cube roots of unity,
   and τ = −M.
-- The stalk Euler characteristic of PV_(U,f) at x is (−1)^(dim U)(1 − χ(MF_f(x))), which is
-  ν_X(x) by the Milnor-fibre formula of 1.1. For f = x³ it is 2.
+- The stalk Euler characteristic of PV_(U,f) at x is (−1)^(dim U)(1 − χ(MF_f(x))). For U a smooth
+  complex scheme this is ν_X(x) by the Milnor-fibre formula of 1.1. For f = x³ it is 2.
 
 ### 3.3 The DT perverse sheaf
 
@@ -865,10 +871,18 @@ Definition 2.3, pp. 14–16; DM20 §2.2 with Propositions 2.16 and 2.17, pp. 20�
   left Kan extension, indexed by the points of QuasicoherentSheavesOnPrestacks §2.1. It is a
   homotopy type, functorial in 𝔛.
 - **Atlases.** For an Artin stack with a smooth atlas U → 𝔛 whose Čech nerve consists of schemes,
-  𝔛^top is the realisation of the Čech nerve of U^an → 𝔛 (EtaleHomotopyTypes §5.4). This covers the
-  atlas S → [S/G] of a quotient stack, S a scheme and G an algebraic group, whose Čech nerve is
-  (G^n × S)_(n≥0); it gives (S^an × EG^an)/G^an. For a general Artin stack the fibre products
-  U ×_𝔛 U are algebraic spaces, and this description is not asserted.
+  𝔛^top is the realisation of the Čech nerve of U^an → 𝔛 (EtaleHomotopyTypes §5.4). That section is
+  stated for schemes and passes to 𝔛 as follows. Colimits of prestacks are universal and the
+  realisation, a left Kan extension, preserves them, so it sends the colimit P of the Čech nerve to
+  the realisation of the nerve, and P → 𝔛 becomes an equivalence once each base change
+  P_A = P ×_𝔛 Spec A → Spec A along a point Spec A → 𝔛 does. Choose an étale cover Spec A′ → Spec A
+  over which the point lifts to U, with Čech nerve Spec A′_•. Each U ×_𝔛 Spec A′_n =
+  (U ×_𝔛 U) ×_U Spec A′_n is a scheme, and §5.4, applied to U ×_𝔛 Spec A′_n → Spec A′_n and to the
+  étale covers Spec(B ⊗_A A′) → Spec B of the affine schemes over Spec A, identifies the
+  realisation of P_A ×_(Spec A) colim Spec A′_• both with that of P_A and with (Spec A)^an. This
+  covers the atlas S → [S/G] of a quotient stack, S a scheme and G an algebraic group, whose Čech
+  nerve is (G^n × S)_(n≥0); it gives (S^an × EG^an)/G^an. For a general Artin stack the fibre
+  products U ×_𝔛 U are algebraic spaces, and this description is not asserted.
 - **Homology.** H_*(𝔛) = H_*(𝔛^top; ℚ) and H^*(𝔛) = H^*(𝔛^top; ℚ), singular homology and
   cohomology.
 - **Chern classes.** A perfect complex E on 𝔛 is a map 𝔛 → Perf. Its realisation composed with
@@ -959,7 +973,7 @@ MixedHodgeModulesAndIrregularHodgeTheory and Tau Ceti.
 
 Let X be a projective scheme over a field K with an ample line bundle O_X(1) (JS12 Example 3.8,
 pp. 27–28; JOY07C Definitions 4.1 and 4.2, p. 15, Definition 4.7, p. 19, Example 4.16, pp. 22–23,
-and Theorem 4.20, p. 24; PT09 §1, p. 3).
+and Theorem 4.20, p. 24; PT09 §0, p. 3).
 
 - **Purity.** A coherent sheaf E is pure of dimension e when E and all its nonzero subsheaves have
   support of dimension e.
@@ -1794,9 +1808,10 @@ Example 1 (f), p. 5; TV07 Definition 2.4 (7), pp. 17–18, and Example 2.5 (4), 
   HOM^(l₁+⋯+l_n+2−n) along the projection onto the first and last factors. They satisfy the A∞
   identities; a constructible section of HOM⁰ over the diagonal, with values in the kernel of m₁,
   gives the identities of the cohomology category (a weak unit); and local regularity holds: Ob(C)
-  is identified with the disjoint union of the k-points of countably many schemes S_i of finite type
-  over k, over each S_i × S_i the HOMⁿ are algebraic vector bundles, and the m_n with n ≥ 2, for
-  objects of one S_i, are morphisms of algebraic vector bundles. The bundles EXTⁱ = Hⁱ(HOM^•, m₁)
+  is identified with the disjoint union of the sets S_i(k̄) of points over an algebraic closure k̄
+  of k of countably many schemes S_i of finite type over k, over each S_i × S_i the HOMⁿ are
+  algebraic vector bundles, and the m_n with n ≥ 2, for objects of one S_i, are morphisms of
+  algebraic vector bundles. The bundles EXTⁱ = Hⁱ(HOM^•, m₁)
   have fibres Extⁱ(E, F).
 - **The stack of objects.** After a subdivision of Ob(C) in which isomorphic objects lie in one
   piece, there are countably many k-varieties Y_i with algebraic actions of GL(N_i) such that, for
@@ -2046,7 +2061,7 @@ AlgebraicVectorBundles, ScatteringDiagrams, BridgelandStability and Tau Ceti.
 ### 11.1 Stable pairs and relative stable pairs
 
 Let Y be a quasi-projective scheme over ℂ, for example a smooth threefold, S × C for a nodal curve
-C, or an expanded degeneration (PT09 §1, p. 3, Lemma 1.3, p. 7, Lemma 1.6, p. 8, and §1.4,
+C, or an expanded degeneration (PT09 §0, p. 3, Lemma 1.3, p. 7, Lemma 1.6, p. 8, and §1.4,
 p. 10; LW15 Definition 2.1, p. 5, Definitions 2.4–2.5, p. 8, Definition 3.1, p. 15, Definitions
 3.9 and 3.11, p. 17, Definitions 4.8 and 4.11, pp. 23–24; NES25 §6.3 with Proposition 6.4,
 p. 42).
