@@ -488,3 +488,4 @@ CoarseGeometryOfGroupsDictionary
 HigherTeichmullerTheoryDictionary
 EmbeddedContactHomologyDictionary
 FluidInterfacesAndBoundaryLayersDictionary
+SpectralPointsOfPlacedTensors
