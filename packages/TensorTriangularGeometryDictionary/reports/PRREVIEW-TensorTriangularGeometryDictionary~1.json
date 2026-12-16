@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TensorTriangularGeometryDictionary~1",
+  "head": "0e3e05b1d81031e03806b2fbafe1d6d6a0520762",
+  "pr": 6567,
+  "folder": "TensorTriangularGeometryDictionary",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Elaborated Suggested.lean: only the four sorry warnings. Checked all 4 theorems and the definitions they need adversarially, with computed examples (29 rows; the only failure is the Summary claim that every set of compact objects gives a smashing localization, false for Loc<O(-1)> in D(P^1)). Read the whole README. Verified about 190 locators in 17 cached sources, with printed pages. Verified 17 supplier citations, including the DGAInfinity section 5.6 added by this PR and the LocalizationOfDGCategories sections at the head of open PR #3788. Checked that 13 Tau Ceti names resolve at the pin, that the dependency gate is clean, that the outside-folder diff is empty, and that no wording is copied from the 12 most-cited sources. Corrections: 8.1's rigidity-free claim is true but unsupported by its sources (proof supplied); the PR description omits the dependency on #3788; the Suggested.lean reason for omitting Balmer-Favi support is inaccurate (Spc of a monoidal triangulated full subcategory elaborates).",
+  "text": "7917c8ba61687051",
+  "supplier_gaps": "add"
+ }
+}
