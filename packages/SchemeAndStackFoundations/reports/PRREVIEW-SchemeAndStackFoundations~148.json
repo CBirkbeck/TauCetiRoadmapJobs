@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~148",
+  "head": "87687894197b4d2f57b345e56904a297340a60d5",
+  "pr": 6668,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 81 changed lines since 05dde72. Checked the new §4.12a (parts (i) and (ii) against Stacks 081R and 0815 in the cached book and the current chapter PDF, the strict-transform definition against 080D/080E, the comparison with §4.11, the deduction of §4.12, the proof route against the proof of 081R, all five Checks computed), the new sentence in §4.12, and the downstream-consumer and scope lines against CrystallineCohomologyPartII §1.5 and AdicCoefficientsAndComparisonsPartII §0.6 at this head; StableReduction Layer 4 supplier citation resolved on main; ownership of flattening searched across main and open heads (no second owner); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates (sorry warnings only, no Lean change). No sampled target lies in the changed or affected passages. Two small corrections (route facts on strict transforms without locators; untouched §4.12 module clause lacks flatness of F over U), one format note, one question; one Stacks misprint recorded.",
+  "text": "36b28552b8cab3b3",
+  "supplier_gaps": "add"
+ }
+}
