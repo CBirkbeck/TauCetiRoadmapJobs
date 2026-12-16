@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeligneWeightsAndPurity~13",
+  "head": "b8ec3cd25ba6646eb647e4d94df51a35deaad760",
+  "pr": 6636,
+  "folder": "DeligneWeightsAndPurity",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 6f70bdc: the §5.13 slope-data bullet now cites NewtonPolygons §0.1 (resolved on main: order of polygons and canonical interpolation are stated there), agreeing with the Needs line and contract heading; previous C01 repaired, no previous finding. No seeded sample target lies in the changed text. Dependency check 0 problems; Suggested.lean elaborates with 5 sorry warnings only; pull request text checked against the head; outside-folder hits under goals/ are generated lists in sync with the generator, set aside.",
+  "text": "2b83a890a6c2e1d4",
+  "supplier_gaps": "add"
+ }
+}
