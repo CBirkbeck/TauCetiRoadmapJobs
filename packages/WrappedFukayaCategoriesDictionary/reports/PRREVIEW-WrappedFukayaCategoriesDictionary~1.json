@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WrappedFukayaCategoriesDictionary~1",
+  "head": "45a2268cdea51676c75bd5cc8caeedfd4bdb87e3",
+  "pr": 6552,
+  "folder": "WrappedFukayaCategoriesDictionary",
+  "date": "2026-12-16",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Sample: sections 1.2, 3.5, 4.3, 5.1, 5.2, 5.3, 6.4, 6.6, 6.8, 8.1, 9.1, 9.2, 9.3, 9.4 and 10.3, read at their locators. Sources: GPS20, GPS24a, GPS24b, Gui23, NS20, CKNS, HS26, Sei00, Sei01, GiP17, AS10, Eli18, HTT and Lyu15. KS90 has no certified copy and is not verifiable. Recomputed the Checks of 1.1, 1.2, 2.1, 2.2, 5.1-5.3, 6.3, 8.1, 8.2 and 9.1-10.4, the Conventions witnesses, and the two supplier additions (DGAInfinity 2.5, EnhancedDerivedSheaves E2.10). Verified the three Weinstein theorems, including the every-metric claims, by hand, and the inertia and Leray statements against the Tau Ceti definitions. Lean: Suggested.lean elaborates with exit 0 and five sorry warnings only; the one-tactic probe closes none of the five theorems. Depcheck: 34 roadmaps, 132 edges, 0 problems. All supplier citations were found; ContactGeometry 5.1 does not state what 5.3 and 10.2 use (R01). Overlap: grepped main and the 36 open roadmap pull requests. Copyright: nine-word n-gram scan against 12 sources. Set aside: the scanner's 'about' declaration parsed from docstring prose, and three theorem names reported missing although declared in Suggested.lean.",
+  "text": "5e8c2ff0ef4a299d",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: GeneralizedCohomology needs a new section §5.8 at the end of its Layer 5, after §5.7.",
+    "where": "GeneralizedCohomology, new §5.8 at the end of Layer 5 building `c`",
+    "raised": "PRREVIEW-WrappedFukayaCategoriesDictionary~1"
+   }
+  ]
+ }
+}
