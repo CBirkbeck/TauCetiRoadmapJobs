@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~37",
+  "head": "86a2d651005fb31dc875eff5efe17af8391cdabf",
+  "pr": 4856,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 111 changed lines since 05a3627: all are §CR.3.6 (crystalline projective-bundle formula) and its announcements, which reached the branch through the merge of main; the pull request's own change (§CR.7.4) is unchanged. Checked: the statement, API, Checks and route of §CR.3.6 with computed instances (r=0, ruled surface over a genus-g curve, trivial bundle, W_1, both bundle conventions); its three Gros locators against the Numdam text; its supplier citations (SchemeAndStackFoundations §5.4, EnhancedDerivedSheaves E1) and the three consumers named; the title and description against the head (132+42=174, 106 units in 27 roadmaps, 51 README and 12 Lean files); depcheck 0 problems; automatic checks all passed; Suggested.lean elaborates with two sorry warnings only. None of the 15 seeded sample targets lies in the changed passages. One small correction (a pointer to (a) of CR.3.5 for de Rham cohomology over any ring), one format note carried over.",
+  "text": "461f69a95e47ae9f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "86a2d651005fb31dc875eff5efe17af8391cdabf",
+   "head": "c1b3c46b52ee2d87ebbcdcfd7bf99a8b3bcd78cf",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "CrystallineCohomology"
+   ],
+   "corrections": true
+  }
+ }
+}
