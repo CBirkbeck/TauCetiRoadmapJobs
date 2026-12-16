@@ -251963,10 +251963,42 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7766586709"
+  },
+  {
+   "kind": "misprint",
+   "source": "Vis07",
+   "locator": "equations (32) and (34), printed pages 10–11",
+   "says": "the Kerr–Schild null form has +a(y dx − x dy) with x + iy = (r − ia)e^(iφ)sinθ",
+   "should": "−a(y dx − x dy) with (34) as printed, which alone pulls back to du + a sin²θ dφ of (3)",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "EinsteinEvolutionAndBlackHolesDictionary",
+   "job": "RT-EinsteinEvolutionAndBlackHolesDictionary~2b",
+   "board_pr": 35772,
+   "head": "1c1f99b",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35772#issuecomment-7768118043"
+  },
+  {
+   "kind": "misprint",
+   "source": "DR08",
+   "locator": "Appendix F.2, printed page 105",
+   "says": "the metric is minus (1 − 2M/r) times (−dt² + dr*²) plus the sphere part",
+   "should": "(1 − 2M/r)(−dt² + dr*²) plus the sphere part",
+   "affects": "nothing",
+   "note": "Source independence: 12 passages compared with 8 sources (AKU26, Hin18, RSR23, Sbi26, CK26, Kom13, Daf05, DR08), none shared beyond formulas and standard names; largest share AKU26, 14 of 83 named citations; contents compared with AKU26 (its §2 is preliminaries on the spherically symmetric system, Reissner–Nordström and the characteristic problem, §§3–9 its stability proof): independent, no layer maps onto a run of its sections. Research link: the README's Downstream consumers and sources: the vocabulary is that of Angelopoulos–Kehle–Unger (2026) on extremal Reissner–Nordström, Chen–Klainerman (2026) and Hintz (2026) on event horizons, Hintz (2018) and Hintz–Vasy (2018) on Kerr–(Newman–)de Sitter, Rodnianski–Shlapentokh-Rothman (2023) and An (2025) on naked singularities, Luk (2018) and Sbierski (2026) on weak null singularities",
+   "roadmap": "EinsteinEvolutionAndBlackHolesDictionary",
+   "job": "RT-EinsteinEvolutionAndBlackHolesDictionary~2b",
+   "board_pr": 35772,
+   "head": "1c1f99b",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35772#issuecomment-7768118043"
   }
  ],
- "scanned_to": "2026-12-16T09:58:21Z",
- "updated": "2026-12-16T09:58:24Z",
+ "scanned_to": "2026-12-16T10:53:56Z",
+ "updated": "2026-12-16T11:06:34Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
