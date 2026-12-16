@@ -251995,10 +251995,42 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35772#issuecomment-7768118043"
+  },
+  {
+   "kind": "error",
+   "source": "SZ24",
+   "locator": "Remark 3.10, printed page 12",
+   "says": "the monodromy of a pair of conjugate special coordinates lies in the semidirect product of purely imaginary translations with SL(2, ℝ)",
+   "should": "complex translations whose real part is the affine translation, as its own (3.5) allows",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "HyperkahlerAndQuaternionKahlerGeometryDictionary",
+   "job": "REV-DESIGN-HyperkahlerAndQuaternionKahlerGeometryDictionary~2",
+   "board_pr": 35877,
+   "head": "d0801cb",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35877#issuecomment-7768480358"
+  },
+  {
+   "kind": "misprint",
+   "source": "Hum26",
+   "locator": "§2.3.2, before (2.27), printed page 17",
+   "says": "the source calls Z the unit ball of the bundle Q",
+   "should": "the unit sphere, the elements of square −1",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "HyperkahlerAndQuaternionKahlerGeometryDictionary",
+   "job": "REV-DESIGN-HyperkahlerAndQuaternionKahlerGeometryDictionary~2",
+   "board_pr": 35877,
+   "head": "d0801cb",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35877#issuecomment-7768480358"
   }
  ],
- "scanned_to": "2026-12-16T10:53:56Z",
- "updated": "2026-12-16T11:06:34Z",
+ "scanned_to": "2026-12-16T11:07:04Z",
+ "updated": "2026-12-16T11:12:14Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
