@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheavesPartII~28",
+  "head": "87687894197b4d2f57b345e56904a297340a60d5",
+  "pr": 6668,
+  "folder": "EtaleDualityAndPerverseSheavesPartII",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 05dde72. Checked the changed Scope sentence (flattening dropped from AdicCoefficientsAndComparisonsPartII) against the adic README at this head (its section 0.6 now only points to SchemeAndStackFoundations 4.12a) and every other object it lists; checked the untouched passages that cite the altered adic 0.6: the flattening step of 0.3 against ILO14 II 3.2.1 (p. 29) and 3.2.3 (pp. 30-31), the Layer 0 Dependencies and the adic contract. Seeded sample: only 6.4 cites the altered range and uses no flattening; the other targets lie outside the changed and affected text. Previous review had no finding; its correction and notes stand in untouched text. Automatic checks rerun: all pass apart from three flags on the pull request's own supplier folders (false positives); four inherited gaps raised as an untouched-text correction. Dependency check: 37 roadmaps, 153 edges, 0 problems. Suggested.lean (unchanged) elaborates with only nine sorry warnings.",
+  "text": "36b28552b8cab3b3",
+  "supplier_gaps": "add"
+ }
+}
