@@ -108,7 +108,7 @@ sha256 = "2d909111e6ae10d289c5c30bcd913a14689b60679d8bad64c56dc1af1b30a070"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
-version_note = "arXiv v6 (28 March 2020); numbering and pages of this version. The venue is as given in the filed target; the published numbering was not compared."
+version_note = "arXiv v6 (28 March 2020); numbering and pages of this version, which the README cites. The venue is the journal version, whose numbering is not used."
 cited_for = ["2.1", "2.2"]
 
 [[source]]
@@ -184,5 +184,5 @@ sha256 = "1bdf254b171b316d1f5b7b1d0d74e0d5ec9bd10c8011cf30144db47caf644acf"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
-version_note = "arXiv v1 (31 July 2012); printed page numbers of this version, which match the filed locator pp. 2-3."
+version_note = "arXiv v1 (31 July 2012); printed page numbers of this version, which the README cites."
 cited_for = ["8.2"]

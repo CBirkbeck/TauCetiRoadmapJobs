@@ -289,7 +289,7 @@
           ],
           "locator": {
             "source": "OAI26lib",
-            "where": "file SliceRestriction.lean, theorem restrict_private_slice_product, over a field (context only)"
+            "where": "no published source cited; route written here in full. OAI26lib file SliceRestriction.lean, theorem restrict_private_slice_product, has a form over a field (context only)"
           },
           "prerequisites": [
             "target:1.1",
@@ -523,12 +523,13 @@
           ],
           "locator": {
             "source": "OAI26",
-            "where": "Lemma 2.3 (pp. 10-11) for the algebraically closed route that this replaces; profile descent written here"
+            "where": "Lemma 2.3 (pp. 10-11) for the algebraically closed route that this replaces; the profile route is original here and written in full"
           },
           "prerequisites": [
             "target:1.4",
             "target:2.2",
-            "target:3.1"
+            "target:3.1",
+            "mathlib:linearIndependent_algebraMap_comp_iff"
           ],
           "api": [
             {
@@ -961,6 +962,7 @@
             "where": "Section 2.2 (pp. 8-9)"
           },
           "prerequisites": [
+            "target:1.2",
             "target:4.2",
             "target:4.4",
             "target:5.1"
@@ -1054,7 +1056,7 @@
           ],
           "locator": {
             "source": "OAI26lib",
-            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (context only); format bound proved here from 1.4(b)"
+            "where": "no published source cited; statement and route written here in full; format bound from 1.4(b) (OAI26lib, context only, is not relied on)"
           },
           "prerequisites": [
             "target:1.2",
@@ -1102,7 +1104,7 @@
           ],
           "locator": {
             "source": "OAI26lib",
-            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (context only)"
+            "where": "no published source cited; statement and route written here in full (OAI26lib, context only, is not relied on)"
           },
           "prerequisites": [
             "target:1.1",
@@ -1139,15 +1141,16 @@
           "id": "6.3",
           "kind": "theorem",
           "name": "upperPrice_rules_six_to_eight",
-          "statement": "(R6) blocks: sums of at most 2^(εn) tensors of upper price (p + ε)n for some power give UP ≤ p; (R7) multiplexing: UP(U₁ + ⋯ + U_m) ≤ UP(T) + w·log₂ m for restrictions U_i of T with legs in a set of width w; (R8) sums in Kraft and soft-max form, in particular UP(Σ T_i) ≤ max UP(T_i) + w·log₂ m.",
+          "statement": "(R6) blocks: if for every ε > 0 some power T^⊗n with n ≥ 1 is a sum of at most 2^(εn) tensors of its format of upper price at most (p + ε)n, then UP(T) ≤ p; (R7) multiplexing: UP(U₁ + ⋯ + U_m) ≤ UP(T) + w·log₂ m for restrictions U_i of T with legs in a set of width w; (R8) sums in Kraft and soft-max form, in particular UP(Σ T_i) ≤ max UP(T_i) + w·log₂ m.",
           "hypotheses": [
             "PseudoMetricSpace X",
             "IsWidth S w",
+            "1 ≤ n (for R6)",
             "0 < w (for R8)"
           ],
           "locator": {
             "source": "OAI26lib",
-            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (context only)"
+            "where": "no published source cited; statement and route written here in full (OAI26lib, context only, is not relied on)"
           },
           "prerequisites": [
             "target:1.5",
@@ -1178,6 +1181,11 @@
               "name": "kraft_two",
               "kind": "compatibility",
               "statement": "m = 2, ℓ₁ = ℓ₂ = 1 gives max UP(T_i) + w."
+            },
+            {
+              "name": "zeroth_power",
+              "kind": "non-example",
+              "statement": "With n = 0 allowed, T^⊗0 is one rank-one summand of upper price 0, so (R6) would give UP(T) = 0 for every T, against UP(E_ab(2)) = d(a, b) of (R10); with n ≥ 1, E_ab(2)^⊗n at distance 1 as at most 2^(εn) summands of upper price at most εn gives 2ⁿ ≤ 2^(2εn), false for ε < 1/2."
             }
           ]
         },
@@ -1192,7 +1200,7 @@
           ],
           "locator": {
             "source": "OAI26lib",
-            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/Price (context only); (R9) from the format bound of 6.1, (R10) elementary"
+            "where": "no published source cited; statement and route written here in full; (R9) from the format bound of 6.1 (OAI26lib, context only, is not relied on)"
           },
           "prerequisites": [
             "target:1.2",
@@ -1243,7 +1251,7 @@
           ],
           "locator": {
             "source": "OAI26lib",
-            "where": "file TriangleWidth.lean (context only); the passage through RatFunc K and 3.3 is written here"
+            "where": "no published source cited; statement and route written here in full, including the passage through RatFunc K and 3.3 (OAI26lib file TriangleWidth.lean, context only, is not relied on)"
           },
           "prerequisites": [
             "target:1.2",
@@ -1585,7 +1593,7 @@
           ],
           "locator": {
             "source": "OAI26",
-            "where": "Theorem 5.3 (pp. 25-26); OAI26lib file EuclideanPrice.lean (the five laws on a subset as a structure, context only)"
+            "where": "Theorem 5.3 (pp. 25-26), whose proof contains steps 1 and 3-6 for a whole Euclidean space and homogeneous prices; steps 2, 7 and 8 are original here and written in full; OAI26lib file EuclideanPrice.lean (the five laws on a subset as a structure, context only)"
           },
           "prerequisites": [
             "target:7.1",
@@ -1647,7 +1655,7 @@
           ],
           "locator": {
             "source": "OAI26lib",
-            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/WireGeometry (context only); binor identity proved here"
+            "where": "no published source cited; statement and route written here in full; binor identity checked coordinate by coordinate (OAI26lib, context only, is not relied on)"
           },
           "prerequisites": [
             "target:1.2",
@@ -1688,7 +1696,7 @@
           ],
           "locator": {
             "source": "OAI26lib",
-            "where": "folder lean/OAI/NumberTheory/Transcendence/Tensor/WireGeometry (context only); proved here"
+            "where": "no published source cited; statement and route written here in full (OAI26lib, context only, is not relied on)"
           },
           "prerequisites": [
             "target:1.1",
@@ -1733,7 +1741,7 @@
           ],
           "locator": {
             "source": "Str91",
-            "where": "Sections 2-4 (support functionals) and Section 6 (pp. 161-162: their values on ⟨2, 1, 1⟩, ⟨1, 2, 1⟩, ⟨1, 1, 2⟩); background only"
+            "where": "no published source cited; statements and routes written here in full. Str91 Sections 2-4 (support functionals) and Section 6 (pp. 161-162: their values on ⟨2, 1, 1⟩, ⟨1, 2, 1⟩, ⟨1, 1, 2⟩) are background only"
           },
           "prerequisites": [
             "target:4.2",
@@ -1817,11 +1825,11 @@
   "consumers": [
     {
       "roadmap": "ArithmeticTensorPrices",
-      "what": "Prices over valued and number fields; uses placed tensors (1.3), prices (4.1-4.4), price systems (5.1-5.3), the upper price (6.1-6.4), the crossing tensor and square terms (9.1) and W (8.1). Its filed text cites this roadmap by the target numbering: Notation -> Conventions and 1.1-1.3; §1(a)-(c) -> 1.4; §1(d) -> 1.5; §2(a) -> AsymptoticSpectra 1.2, 1.3, 3.1, 3.2 and 2.2; §2(b) -> 2.2; §3(a) -> 3.2; §3(b) -> 3.3-3.4; §4 -> 4.1-4.4; §5 -> 5.1-5.3; §6 -> 1.6 and 4.5; §7 -> 6.1-6.4; §8 -> 3.1; §9 -> 6.5; §10(a)-(b) -> 7.2; §10(c) -> 7.3; §10(d) -> 7.4; §11 -> 8.3; §12(a) -> 9.1; §12(b) -> 9.2; §13(a)-(b) -> 9.3; (U1) -> 1.1-1.2; (U2) -> 2.1; (U3) -> 3.5; (U5) -> 3.4; (U6) -> 7.1; (U7) -> 8.1; (U8) -> 8.2."
+      "what": "Planned roadmap on prices over valued and number fields; uses placed tensors (1.3), prices (4.1-4.4), price systems (5.1-5.3), the upper price (6.1-6.4), the crossing tensor and square terms (9.1) and W (8.1). Its own statement of needs numbers this roadmap's material §1-§13 and (U1)-(U8); in this roadmap's sections: Notation -> Conventions and 1.1-1.3; §1(a)-(c) -> 1.4; §1(d) -> 1.5; §2(a) -> AsymptoticSpectra 1.2, 1.3, 3.1, 3.2 and 2.2; §2(b) -> 2.2; §3(a) -> 3.2; §3(b) -> 3.3-3.4; §4 -> 4.1-4.4; §5 -> 5.1-5.3; §6 -> 1.6 and 4.5; §7 -> 6.1-6.4; §8 -> 3.1; §9 -> 6.5; §10(a)-(b) -> 7.2; §10(c) -> 7.3; §10(d) -> 7.4; §11 -> 8.3; §12(a) -> 9.1; §12(b) -> 9.2; §13(a)-(b) -> 9.3; (U1) -> 1.1-1.2; (U2) -> 2.1; (U3) -> 3.5; (U5) -> 3.4; (U6) -> 7.1; (U7) -> 8.1; (U8) -> 8.2."
     },
     {
       "roadmap": "ArithmeticTensorPricesPartII",
-      "what": "Continues ArithmeticTensorPrices; uses every layer of this roadmap, with the same correspondence of the filed numbering."
+      "what": "Planned continuation of ArithmeticTensorPrices; uses every layer of this roadmap, with the same correspondence of numbering as ArithmeticTensorPrices."
     }
   ],
   "gaps": []

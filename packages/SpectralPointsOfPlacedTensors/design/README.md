@@ -30,7 +30,7 @@ Layer 1 groups legs along maps of party sets and sets up labels, wires, placed t
 - **First intrinsic volume.** For a nonempty finite set S in a real inner product space, W(S) is the first intrinsic volume V₁ of the convex hull of S, computed in a linear isometric copy of a finite-dimensional subspace containing S (8.1). A segment has W equal to its length and a triangle half its perimeter. W is never called mean width: MeanWidthAndCauchyFormulas §3.1 gives that name to the average width, a dimension-dependent multiple of V₁ (IntegralGeometryOfConvexBodies 5.3).
 - **Intersecting submodularity.** A real function f on the finite subsets of a type is intersecting submodular if f(A ∪ B) + f(A ∩ B) ≤ f(A) + f(B) whenever A ∩ B is nonempty (7.1). Submodularity for all pairs, the Tau Ceti predicate `TauCeti.IsSubmodular`, fails for shared-bit prices (7.3).
 - **Four-point condition.** A pseudometric on four points 1, 2, 3, 4 satisfies Gromov's four-point condition when the largest of d(1,2) + d(3,4), d(1,3) + d(2,4) and d(1,4) + d(2,3) is attained at least twice.
-- **Sources.** Every route is written out here from cited statements and earlier sections. No statement rests on the unrefereed preprint OAI26 alone, and its formal library OAI26lib is context only: no declaration is taken from it.
+- **Sources.** Every route is written out here from cited statements and earlier sections. No statement rests on the unrefereed preprint OAI26 alone, and its formal library OAI26lib is context only: no declaration is taken from it. 1.6, 6.1–6.5, 9.1, 9.2 and 9.3 cite no published source: their statements and routes are given here in full (at 1.6 OAI26lib has a form of the statement, and at 9.3 Str91 is background). The routes of 3.3 and of steps 2, 7 and 8 of 8.3 are likewise original to this roadmap and proved here in full.
 
 ## Layer 1: Grouping, labels and the restriction calculus
 
@@ -159,7 +159,7 @@ Locators: Fri21 Corollary 2.18, final assertion (p. 9), for Strassen preordered 
 Route, which does not use Fri21. First, b is not below 0. Spectral points are nonnegative: if c is not below 0, the Archimedean axiom gives 1 ≤ ⟨r⟩·c with r ≥ 1, so φ(c) ≥ 1/r; if c is below 0, then c·c is below 0·c ≈ 0, so φ(c)² ≤ 0. Hence b below 0 would give φ(a) < φ(b) ≤ φ(0) = 0 ≤ φ(a) at every point of the spectrum, which is nonempty (third Check). Then:
 
 1. *Margin.* The spectrum is compact in the product topology and φ ↦ φ(b) − φ(a) is continuous and positive on it, so φ(b) − φ(a) ≥ η on the spectrum for some η > 0 (any η if the spectrum is empty). The Archimedean axiom gives b ≤ ⟨r⟩·1, so φ(b) ≤ r. Choose ℓ ≥ 1 with ℓη ≥ r; then (ℓ + 1)φ(a) ≤ ℓφ(b) for every φ.
-2. *Duality.* By 1.2, ⟨ℓ + 1⟩·a ≲ ⟨ℓ⟩·b: there is f with f(n)/n → 0 and ⟨(ℓ + 1)ⁿ⟩·aⁿ ≤ ⟨2^f(n)·ℓⁿ⟩·bⁿ for every n, after rearranging up to ≈.
+2. *Duality.* By AsymptoticSpectra 1.2, ⟨ℓ + 1⟩·a ≲ ⟨ℓ⟩·b: there is f with f(n)/n → 0 and ⟨(ℓ + 1)ⁿ⟩·aⁿ ≤ ⟨2^f(n)·ℓⁿ⟩·bⁿ for every n, after rearranging up to ≈.
 3. *One good power.* Since f(n)/n → 0 and ℓ + 1 > ℓ, some n₀ ≥ 1 has 2^f(n₀)·ℓ^n₀ ≤ (ℓ + 1)^n₀ =: N, so ⟨N⟩·a^n₀ ≤ ⟨N⟩·b^n₀.
 4. *Induction.* ⟨N⟩·a^(qn₀) ≤ ⟨N⟩·b^(qn₀) for every q: multiply the case q by a^n₀, commute, and use step 3 with b^(qn₀) as a factor.
 5. *Remainders.* The Archimedean axiom gives a ≤ ⟨r₁⟩·b, hence a^s ≤ ⟨r₁^s⟩·b^s by monotonicity of products. For n = qn₀ + s with s < n₀, aⁿ ≤ ⟨N⟩·a^(qn₀)·a^s ≤ ⟨N·r₁^s⟩·bⁿ, using 1 ≤ ⟨N⟩. Take k = N·max(1, r₁)^n₀; n = 0 needs k ≥ 1.
@@ -235,14 +235,14 @@ Route: the coordinates of U^⊗n are those of the n-th tensor power of the coord
 
 Let S, T be tensors on J over K and E ⊇ K a field. Suppose the coordinate vector of T lies in the Zariski closure, over E, of the set of restrictions of S by matrices over E of the format of T. Then F(T) ≤ F(S) for every spectral point F on J over K. E need not be infinite. Moreover, for every n ≥ 1, T^⊗n is a K-linear combination of at most Π_p C(n + d_p e_p − 1, n) restrictions over K of S^⊗n, where d_p and e_p are the dimensions of T and S at the party p. OAI26 instead passes to an algebraically closed field through its Lemma 2.3 (pp. 10–11), whose field-extension statement is not used.
 
-*Needs:* 1.4, 2.2, 3.1(a)–(c); Mathlib extension of scalars and matrix rank over field extensions.
+*Needs:* 1.4, 2.2, 3.1(a)–(c); Mathlib `linearIndependent_algebraMap_comp_iff`.
 
 Route:
 
 1. By 3.1(b) over E, T^⊗n lies in the E-span of the powers (A·S)^⊗n for restrictions A·S over E.
 2. *Profiles.* (A·S)^⊗n = (⊗_p A_p^⊗n)·S^⊗n. At a party p with T of dimension d_p and S of dimension e_p, a profile is a multiset μ of n positions in the d_p × e_p matrix. The entry of A_p^⊗n at a pair of index tuples is the monomial in the entries of A_p given by the multiset of their position pairs, so A_p^⊗n = Σ_μ m_μ(A_p)·P_μ with P_μ the 0/1 matrix of the index tuples of profile μ.
 3. Hence (A·S)^⊗n is an E-combination of the tensors Q_μ = (⊗_p P_(μ_p))·S^⊗n, one for each choice of a profile at every party. They are restrictions of S^⊗n over K, and there are Π_p C(n + d_p e_p − 1, n) of them, a polynomial in n.
-4. T^⊗n and the Q_μ have coordinates in K. A K-vector in the E-span of K-vectors lies in their K-span, because K-linearly independent K-vectors stay E-linearly independent (the rank of a matrix over K does not change over E).
+4. T^⊗n and the Q_μ have coordinates in K. A K-vector in the E-span of K-vectors lies in their K-span, because K-linearly independent K-vectors stay E-linearly independent (`linearIndependent_algebraMap_comp_iff`): otherwise T^⊗n together with a K-basis of the K-span of the Q_μ chosen among them would be K-linearly independent but E-linearly dependent.
 5. So T^⊗n is an ordinary sum of polynomially many restrictions of S^⊗n, F(T)ⁿ ≤ (number of profiles)·F(S)ⁿ by 1.4(c), and n-th roots give F(T) ≤ F(S).
 
 **Checks.**
@@ -297,7 +297,7 @@ The parabola-type curve (1, t) in ℚ²; W as a limit of tensors of rank 2; Stra
 
 ### Dependencies
 
-3.1 uses Mathlib's zero loci, vanishing ideals, symmetric powers counted by `Sym.card_sym_eq_choose` and roots of polynomials. 3.2 uses 1.4, 2.2 and 3.1. 3.3 uses 1.4, 2.2 and 3.1. 3.4 uses 3.1(d) and 3.3, the Tau Ceti border decompositions and BilinearComplexityAndBorderRank 2.1 and 2.3. 3.5 uses 1.2, 1.4 and 3.4.
+3.1 uses Mathlib's zero loci, vanishing ideals, symmetric powers counted by `Sym.card_sym_eq_choose` and roots of polynomials. 3.2 uses 1.4, 2.2 and 3.1. 3.3 uses 1.4, 2.2, 3.1 and Mathlib's `linearIndependent_algebraMap_comp_iff`. 3.4 uses 3.1(d) and 3.3, the Tau Ceti border decompositions and BilinearComplexityAndBorderRank 2.1 and 2.3. 3.5 uses 1.2, 1.4 and 3.4.
 
 ## Layer 4: Prices on a finite party set
 
@@ -432,7 +432,7 @@ Let J be a finite type with at least two parties, F a spectral point on J and c 
 
 Locator: OAI26 Section 2.2 (pp. 8–9).
 
-*Needs:* 4.2, 4.4, 5.1.
+*Needs:* 1.2, 4.2, 4.4, 5.1.
 
 Routes: the first statement is 4.4 for every S ⊆ J. Conversely, (i) gives H_S = H_X on padded tensors, 4.2 writes H_X = δ(X)·log₂ F, and (ii) gives d = δ(X)·d_F. If δ(X) = 0, then δ(S) ≤ δ(X) = 0 (1.2) and every H_S vanishes.
 
@@ -468,7 +468,7 @@ Two points; finite models of flattening ranks; rescaled and restricted systems; 
 
 ### Dependencies
 
-5.1 uses 1.1, 1.3, 4.1–4.4 and Mathlib's pseudometric spaces. 5.2 uses 4.2, 4.4 and 5.1. 5.3 uses 1.1, 1.3, 4.2, 4.3, 5.1 and Mathlib's isometries and separation quotient.
+5.1 uses 1.1, 1.3, 4.1–4.4 and Mathlib's pseudometric spaces. 5.2 uses 1.2, 4.2, 4.4 and 5.1. 5.3 uses 1.1, 1.3, 4.2, 4.3, 5.1 and Mathlib's isometries and separation quotient.
 
 ## Layer 6: Wire systems and the upper price
 
@@ -511,7 +511,7 @@ Routes: (R1) restrictions compose; a short supply of T^⊗n restricts summand by
 
 ### 6.3 Rules R6 to R8
 
-- (R6) *Blocks.* If for every ε > 0 some power T^⊗n is an ordinary sum of at most 2^(εn) placed tensors of its format with upper price at most (p + ε)n, then UP(T) ≤ p.
+- (R6) *Blocks.* If for every ε > 0 some power T^⊗n with n ≥ 1 is an ordinary sum of at most 2^(εn) placed tensors of its format with upper price at most (p + ε)n, then UP(T) ≤ p.
 - (R7) *Multiplexing.* If U₁, …, U_m are restrictions of T and all legs lie in a finite S of width w, then UP(U₁ + ⋯ + U_m) ≤ UP(T) + w·log₂ m.
 - (R8) *Sums.* Let T₁, …, T_m be of one format with legs in a finite S of width w > 0. If ℓ_i ≥ 0, Σ_i 2^(−ℓ_i) ≤ 1 and UP(T_i) ≤ p − w·ℓ_i for every i, then UP(Σ_i T_i) ≤ p (Kraft form). Equivalently, if Σ_i 2^(p_i/w) ≤ 2^(q/w) and UP(T_i) ≤ p_i, then UP(Σ_i T_i) ≤ q (soft-max form). In particular UP(Σ_i T_i) ≤ max_i UP(T_i) + w·log₂ m.
 
@@ -519,7 +519,7 @@ Routes: (R1) restrictions compose; a short supply of T^⊗n restricts summand by
 
 Routes:
 
-- (R6) Write T^⊗n = Σ_k T_k with at most 2^(εn) summands. Then T^⊗(nN) = (Σ_k T_k)^⊗N is the sum over words in the T_k, and a word with N_k letters T_k is ≈ ⊗_k T_k^⊗N_k. There are finitely many k, so for all large L every T_k^⊗N_k with N_k ≥ L has a short supply of cost (UP(T_k) + ε)N_k with εN_k bits. For N_k < L use the exact supply of the format bound of 6.1, of cost at most L·n·C with C = Σ_i d(x_i, s)·log₂ q_i the cost it gives for T. The words then have short supplies of cost (p + 2ε)nN + 2^(εn)·L·n·C with about εnN + εN bits in all, and the overhead does not grow with N. Exponents nN + s with s < n are handled as in (R3).
+- (R6) Write T^⊗n = Σ_k T_k with at most 2^(εn) summands. Then T^⊗(nN) = (Σ_k T_k)^⊗N is the sum over words in the T_k, and a word with N_k letters T_k is ≈ ⊗_k T_k^⊗N_k. There are finitely many k, so for all large L every T_k^⊗N_k with N_k ≥ L has a short supply of cost (UP(T_k) + ε)N_k with εN_k bits. For N_k < L use the exact supply of the format bound of 6.1, of cost at most L·n·C with C = Σ_i d(x_i, s)·log₂ q_i the cost it gives for T. The words then have short supplies of cost (p + 2ε)nN + 2^(εn)·L·n·C with about εnN + εN bits in all (n ≥ 1 turns εN_k into at most εnN_k), and the overhead does not grow with N. Exponents nN + s with s < n are handled as in (R3).
 - (R7) is 1.5 on S with Δ_S(m), bought at its width, with (R1) and (R3).
 - (R8) Group the words of (Σ_i T_i)^⊗n by type, the numbers n_i of occurrences of T_i; there are at most (n + 1)^m types. The words of one type are ≈ to one another, so by (R7) their sum costs at most Σ_i n_i·UP(T_i) + w·log₂ of their number. By the multinomial theorem that number times Π_i 2^(−ℓ_i n_i) is at most (Σ_i 2^(−ℓ_i))ⁿ ≤ 1, so log₂ of the number is at most Σ_i n_i ℓ_i. Each type therefore costs at most Σ_i n_i(p − wℓ_i) + w·Σ_i n_i ℓ_i = pn, and (R6) with (n + 1)^m ≤ 2^(εn) concludes. The soft-max form is the Kraft form with ℓ_i = (q − p_i)/w.
 
@@ -527,6 +527,7 @@ Routes:
 
 - *Tightness.* On two sites a, b at distance 1, {a, b} has width 1 by (R4) and (R5), and ⟨m⟩ = Σ_i e_i ⊗ e_i is a sum of m rank-one tensors, so (R8) gives UP(⟨m⟩) ≤ log₂ m; (R10) of 6.4 shows that this is exact.
 - *Kraft.* m = 2 with ℓ₁ = ℓ₂ = 1 is the bound max_i UP(T_i) + w.
+- *Exponent.* (R6) needs n ≥ 1. The power T^⊗0 has dimension 1 at every leg, so it is a tensor of rank one and, by (R4), a single summand of upper price 0 = (p + ε)·0; allowing n = 0 would give UP(T) = 0 for every T, while UP(E_ab(2)) = d(a, b) by (R10). With n ≥ 1, d(a, b) = 1 and p = 0, suppose E_ab(2)^⊗n, of rank 2ⁿ, is a sum of at most 2^(εn) summands of upper price at most εn. By (R10) each summand has rank at most 2^(εn), so subadditivity of rank gives 2ⁿ ≤ 2^(2εn), which fails for ε < 1/2.
 
 ### 6.4 Rules R9 and R10
 
@@ -612,7 +613,7 @@ Route of (a): the legs of Δ_S′(2) at S′ ∖ S are summed against the all-on
 
 1. If I = {i}, then T′ ≤ T ⊗ E_iz(q), by the map at i that keeps the index when it equals the letter of the wire; so H(T′) ≤ H(T) + d(i, z)·log₂ q, and δ({i, z}) − δ({i}) = d(i, z).
 2. Otherwise let I = {1, …, r} with r ≥ 2, let h be the common index, L = 2r(q − 1) + 1, and E = `RatFunc K`, an infinite extension. Work on a finite S containing the sites of T, I and z, where by 5.2 H is δ(S)·log₂ of a spectral point (or zero). Start from T ⊗ Δ_(I∪{z})(L), and add output indices v_j ∈ {0, …, q − 1} at the sites j ∈ I and g at z.
-3. *Coefficient extraction.* Site 1 takes the power t^(q − 1 − h + (r − 1)v₁), each site j ≥ 2 the power t^(q − 1 − v_j), and z the power t^g. The product has degree at most 2r(q − 1), and its coefficient at t^(r(q − 1)) is the indicator of g = h + Σ_(j≥2) v_j − (r − 1)v₁. That coefficient is a combination of the values of the product at L distinct points of E (Lagrange interpolation), and the shared L-label chooses the same point at every site. This is a restriction over E, giving R_A = T times that indicator.
+3. *Coefficient extraction.* The aim is the equation g = h + Σ_(j≥2) v_j − (r − 1)v₁. Attach to the local indices the monomials t^(q − 1 − h + (r − 1)v₁) at site 1, t^(q − 1 − v_j) at each site j ≥ 2 and t^g at z. By the first Check their exponents are nonnegative with sum r(q − 1) + (g − h + (r − 1)v₁ − Σ_(j≥2) v_j) ≤ L − 1, so the product of the monomials is t^(r(q − 1)) exactly on the solutions of the equation. Reading off the coefficient of t^(r(q − 1)) from the values at L distinct points of E is a linear functional (Lagrange interpolation); the shared L-label makes every site evaluate at the same point, one site also multiplying by the weight of that point. This is a restriction over E, giving R_A = T times the indicator of the equation.
 4. *First specialisation.* On the support of R_A, (g − h)² = g² − h² − 2·Σ_(j≥2) h·v_j + 2(r − 1)·h·v₁, a sum of terms each depending on one site, since every site of I holds h. Scaling basis vectors by powers of a parameter and letting it tend to 0 (3.1(d) over E) puts R_B = T·[g = h]·[Σ_(j≥2) v_j = (r − 1)v₁] in the Zariski closure over E of the restrictions of R_A.
 5. *Second specialisation.* On the support of R_B, Σ_(j≥2) (v_j − v₁)² = Σ_(j≥2) v_j² − (r − 1)v₁², again site-local, and the same argument puts R_C = T·[g = h]·[v₁ = ⋯ = v_r] in the closure of the restrictions of R_B. R_C is T′ ⊗ Δ_I(q) after grouping.
 6. R_A, R_B and R_C have coefficients in K, so 3.3, applied three times, gives H(T′) + δ(I)·log₂ q ≤ H(T) + δ(I ∪ {z})·log₂ L.
@@ -806,7 +807,7 @@ The crossing tensor X₁ and its two square terms; cut pseudometrics on four poi
 
 ## Downstream consumers
 
-ArithmeticTensorPrices and ArithmeticTensorPricesPartII, on prices over valued and number fields, build on this roadmap. ArithmeticTensorPrices uses placed tensors (1.3), prices (4.1–4.4), price systems (5.1–5.3), the upper price (6.1–6.4), the crossing tensor and its square terms (9.1) and W (8.1). ArithmeticTensorPricesPartII uses every layer.
+ArithmeticTensorPrices and ArithmeticTensorPricesPartII are planned roadmaps on prices over valued and number fields that build on this one. ArithmeticTensorPrices uses placed tensors (1.3), prices (4.1–4.4), price systems (5.1–5.3), the upper price (6.1–6.4), the crossing tensor and its square terms (9.1) and W (8.1). ArithmeticTensorPricesPartII uses every layer.
 
 Existing roadmaps could cite results here: AsymptoticSpectra 2.1 as the strict form of its duality and 3.5 next to its matrix multiplication tensor; BilinearComplexityAndBorderRank 3.4 for the bound of every spectral point by border rank; IntegralGeometryOfConvexBodies 8.3, a characterisation of V₁ of a kind other than Hadwiger's; MatroidOptimization 7.1 and 7.3, natural intersecting submodular functions that are not submodular. None of them supplies anything beyond the sections listed under Exact supplier contracts.
 
@@ -826,7 +827,7 @@ This roadmap owns:
 - W of finite point sets in real inner product spaces, the density of triangle support functions and the five-law characterisation;
 - the crossing tensor, square terms, the exact resolution, the four-point criterion, and the three-site statements 9.3.
 
-Not in this roadmap, and owned by no roadmap: limits of price systems and invariance under field extension (Str88 Theorem 3.10, p. 126; OAI26 Lemma 2.3 is the price form); insertion of a party on a segment, convexity of prices along segments and the shifted crossing decomposition; geodesic and CAT(0) extensions, the curvature of price spaces and the tensor-free metric theorem; duality between prices and the upper price, and closedness of upper-price sublevels; three-site prices over fields other than ℂ; price systems on the line; and the equivalences relating four-point defects and crossings to price systems on Euclidean spaces. A continuation of this roadmap would state them. The three-site price systems over ℂ built from quantum functionals would need, in addition, quantum functionals, which no roadmap owns: CVZ23 Corollary 3.31 proves that they are spectral points, through moment polytopes far above the present libraries. Also not treated: Strassen's support functionals, quantum functionals, moment polytopes, the laser method, the asymptotic subrank of tensors beyond the triangle bound, and the existence theorems of OAI26 (its Theorems 1.1 and 1.2 and its Parts II–III), on which nothing here depends. Prices over valued and number fields belong to the two consumers above.
+Not in this roadmap, and owned by no roadmap: limits of price systems and invariance under field extension (Str88 Theorem 3.10, p. 126; OAI26 Lemma 2.3 is the price form); insertion of a party on a segment, convexity of prices along segments and the shifted crossing decomposition; geodesic and CAT(0) extensions, the curvature of price spaces and the tensor-free metric theorem; duality between prices and the upper price, and closedness of upper-price sublevels; three-site prices over fields other than ℂ; price systems on the line; and the equivalences relating four-point defects and crossings to price systems on Euclidean spaces. A continuation of this roadmap would state them. The three-site price systems over ℂ built from quantum functionals would need, in addition, quantum functionals, which no roadmap owns: CVZ23 Corollary 3.31 proves that they are spectral points, through moment polytopes far above the present libraries. Also not treated: Strassen's support functionals, quantum functionals, moment polytopes, the laser method, the asymptotic subrank of tensors beyond the triangle bound, and the existence theorems of OAI26 (its Theorems 1.1 and 1.2 and its Parts II–III), on which nothing here depends. Prices over valued and number fields are outside this roadmap too; they are the subject of the two planned roadmaps named under Downstream consumers above.
 
 Two classical statements are not treated because nothing here uses them: that Sym^n is spanned by the powers v^⊗n over an infinite field, and the restriction of ⟨n, n, n⟩ to a unit tensor through sets without three-term progressions (Behrend's route), for which 3.5 uses Strassen's degeneration instead.
 
@@ -849,6 +850,7 @@ Stated elsewhere and used here, not restated:
 - `Algebra/Polynomial/Roots.lean`: `Polynomial.eq_zero_of_infinite_isRoot`; `RatFunc`; `LinearAlgebra/Lagrange.lean`: `Lagrange.interpolate`.
 - `Data/Sym/Card.lean`: `Sym.card_sym_eq_choose`; `Data/Nat/Choose/Multinomial.lean`: `Nat.multinomial`, `Finset.sum_pow_eq_sum_piAntidiag`.
 - `Algebra/BigOperators/Fin.lean`: `finPiFinEquiv`; `Fintype.equivFin`; `Matrix.rank`.
+- `LinearAlgebra/LinearIndependent/BaseChange.lean`: `linearIndependent_algebraMap_comp_iff` (vectors of a finite coordinate space over a domain R are linearly independent over R exactly when their images are over a domain S into which R maps injectively), used in 3.3 for a field extension E of K.
 - `Analysis/LocallyConvex/Separation.lean`: `geometric_hahn_banach_closed_point`; `Topology/ContinuousMap/StoneWeierstrass.lean`: `ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints`; `Probability/Distributions/Gaussian/Real.lean`: `ProbabilityTheory.gaussianReal`.
 - `Data/Nat/Cast/Defs.lean`: `Nat.unaryCast`, which the Tau Ceti carrier uses for unit tensors.
 - `convexHull`, `EuclideanSpace`, `stdOrthonormalBasis`.
