@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CharacterSumsOverFiniteFields~20",
+  "head": "6e8ac8eabeac72d39fe02b589472b8415f62e669",
+  "pr": 6701,
+  "folder": "CharacterSumsOverFiniteFields",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 59 changed lines since 2eed295. Checked: new section 3.1a (statement, route, Checks, locators), the Layer 3-5 Dependencies edits, the owned-here, supplier and reference entries, and the description's line for this folder. R01 (P2): the pinned Tau Ceti (TauCeti/FieldTheory/Finite/Irreducible/Count.lean) already proves Gauss's formula and both bounds that 3.1a sets as targets; a probe stating 3.1a with those declarations elaborates. Sample: 3.1a (Bary-Soroker-Koukoulopoulos-Kozma Prop. 8.1 p. 39 verified; Rosen paywalled, not verifiable); the other sampled targets lie in untouched text. Supplier citation SieveMethodsAndPrimePatterns 0.10 resolved on main. Dependency check: 0 problems. Elaboration of Suggested.lean: exit 0, 35 sorry warnings. Automatic checks: all passed; none set aside. Previous report's two format notes are unrepaired: one is absorbed into R01, the other lapses under R01's repair.",
+  "text": "2110765af1afd2c0",
+  "supplier_gaps": "add"
+ }
+}

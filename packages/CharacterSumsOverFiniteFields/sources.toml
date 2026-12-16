@@ -50,3 +50,38 @@ licence_class = "institutional"
 status = "certified"
 accessed = "2026-11-07"
 cited_for = ["4.2", "4.3"]
+
+[[source]]
+id = "barysoroker2023"
+authors = "Lior Bary-Soroker, Dimitris Koukoulopoulos, Gady Kozma"
+title = "Irreducibility of random polynomials: general measures"
+year = 2023
+venue = "Inventiones Mathematicae 233, 1041-1120"
+doi = "10.1007/s00222-023-01193-6"
+arxiv = "2007.14567v3"
+locator_scheme = "theorem"
+locator = "Proposition 8.1, p. 39"
+url = "https://arxiv.org/abs/2007.14567v3"
+fetched_from = "https://arxiv.org/pdf/2007.14567v3"
+fetched_at = "2026-12-16T19:49:22Z"
+sha256 = "adb1359df46f92d608009b32f45939672e08b1e3fe052587b035431e70d5d3e1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v3 (2 June 2023); the README cites the numbering of this version"
+cited_for = ["3.1a"]
+
+[[source]]
+id = "rosen2002"
+authors = "Michael Rosen"
+title = "Number Theory in Function Fields"
+year = 2002
+venue = "Graduate Texts in Mathematics"
+doi = "10.1007/978-1-4757-6046-0"
+locator_scheme = "chapter"
+locator = "Chapter 2"
+url = "https://doi.org/10.1007/978-1-4757-6046-0"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.1a"]
