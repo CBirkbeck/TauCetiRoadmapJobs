@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TypeCotype~1",
+  "head": "e339baf0ce291f8ed78abf467bc48a5692c82d6a",
+  "pr": 6632,
+  "folder": "TypeCotype",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Adversarial pass over every statement of the README and Suggested.lean with computed instances (32 table rows, covering the 15 sampled targets and the headline theorems); no false or overclaimed statement found. 47 supplier citations resolved on main, all found and stating what is used; shared definitions identical to the suppliers' files. Library definitions opened at the pinned Tau Ceti. Suggested.lean elaborates with 125 sorry warnings only; one-tactic probe closed tau_le_iff and summing_le_iff (C01). Pinned Tau Ceti already declares TorusBound and LatticeBound (C02). Automatic checks all passed; dependency check 0 problems; no change outside the folder. Source sample not verifiable: the single cited book is paywalled and its errata page timed out three times, so 0 of 63 locators were read; wording and arrangement against the book are left to the human reviewers.",
+  "text": "fe54f42c43d53e78",
+  "supplier_gaps": "add"
+ }
+}
