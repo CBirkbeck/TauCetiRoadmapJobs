@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~35",
+  "head": "e7aaa7a2bc9278c372a10e5eda556e0615e37d00",
+  "pr": 6719,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 703 changed lines since 5f5a1c8. Main (79390ee) has since merged the parent pull request (7c87638), whose README of this roadmap holds 573 of the 578 added lines verbatim and the other 5 extended by Layer A7 or by the m >= 1 repair of A6.39a. The 12 changed sections were compared with main (11 identical, A6.39a differs only by that repair). A trial merge conflicts in 5 regions of this README. Main's Layer A7 (A7.1-A7.9) is absent at this head. One P1 finding (R01); per the second-copy rule the seeded sample and the adversarial pass were not repeated. 18 cross-roadmap citations of the changed sections were resolved on main. 8 library declarations were opened at the pins. Dependency check: 0 problems. Automatic checks: all passed. No Lean line changed, so elaboration was not re-run.",
+  "text": "d2989d4ed7bcb2d7",
+  "supplier_gaps": "add"
+ }
+}
