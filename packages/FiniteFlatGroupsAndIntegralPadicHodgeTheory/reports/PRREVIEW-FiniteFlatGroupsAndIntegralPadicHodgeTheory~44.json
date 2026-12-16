@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteFlatGroupsAndIntegralPadicHodgeTheory~44",
+  "head": "e7aaa7a2bc9278c372a10e5eda556e0615e37d00",
+  "pr": 6719,
+  "folder": "FiniteFlatGroupsAndIntegralPadicHodgeTheory",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 508 changed lines since 5f5a1c8. One finding (P1): #6292, of which this is part 5, merged into main as 7c87638 and already carries this folder's whole change. Main's README is this head's plus two sentences, and a trial merge of the head into main (fd432a3) conflicts at exactly those two places; resolved in main's favour, the folder has no diff. Checked anyway: the four new sections R07.1.42-R07.1.44 and R07.2.30, the R07.2.23 edit and the added scope, supplier and reference lines, with computed degenerate cases and Checks (29 table rows) and 25 cross-roadmap citations resolved on main and at this head. Source locators verified: Kim RZ Hodge type Def 2.3.1, pp. 8-9; Hamacher 2017 Def 2.8 and Rem 2.9, p. 6, and Def 2.10 and Rem 2.11, p. 7. Tau Ceti declarations opened at f98bd9c: Module.Flat.of_flat_fiber, Module.Flat.of_faithfullyFlat_of_flat, TauCeti.Comodule.isInternal_weightSpace. No mathematical defect found. Seeded sample: no target lies in the changed or affected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only. The previous review's findings (written for #6636's lines) do not apply to this head. One small correction (the description says #6292 stays open).",
+  "text": "d2989d4ed7bcb2d7",
+  "supplier_gaps": "add"
+ }
+}
