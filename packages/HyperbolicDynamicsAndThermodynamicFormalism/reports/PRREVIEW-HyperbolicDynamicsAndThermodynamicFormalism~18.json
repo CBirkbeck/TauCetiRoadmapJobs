@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperbolicDynamicsAndThermodynamicFormalism~18",
+  "head": "b2327a2e58aa6792ea94608552b155ee2ce69421",
+  "pr": 6795,
+  "folder": "HyperbolicDynamicsAndThermodynamicFormalism",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 344a196: the previous C01 is repaired (the Needs line of 9.3(a)-(b) now lists TauCeti.Manifold.isOpen_setOfPred_mem_geodesicInterval, opened at the pin); N01 on untouched 8.16 carried as a format note. Title and description read against the head and the change from main: all sentences agree (132 contract declarations recounted, one Needs line changed, no heading or Lean declaration changed). Seeded sample reached only at 9.3, whose changed line cites no source. Automatic checks all pass; Suggested.lean elaborates with 16 sorry warnings only; depcheck 37 roadmaps, 134 edges, 0 problems.",
+  "text": "047e536f115ad1c1",
+  "supplier_gaps": "add"
+ }
+}
