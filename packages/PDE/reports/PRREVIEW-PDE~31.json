@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PDE~31",
+  "head": "bc395f81468d914132f94671f3449b487964be06",
+  "pr": 6706,
+  "folder": "PDE",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 252 changed lines since 2eed295. Checked: new sections 3.2a and 3.4a against Demailly Ch. I §4 (4.12-4.14, 4.17-4.19, 4.21-4.22), with every Check recomputed (Riesz formula in n = 1 and n = 2, Hartogs examples, the 2π L¹ bound); Hörmander 4.1.9 not readable. Every renamed or dimension-corrected Tau Ceti declaration in the contracts and in §§1.3, 1.6, 5.1, 5.4 opened at pin f98bd9c, all correct. Corrections: §§5.4 and 1.3 (changed) and §§1.5-1.6 (untouched) do not record that the pin proves their headlines, which Suggested.lean restates with sorry; §3.2a route uses Gauss's formula, which nothing supplies; the description omits the contract rewrite. Format: two Mathlib line numbers one off. Seeded sample: 3.2a checked against the source, 3.4 as cited, pinned names of 1.3/1.6/5.1; the rest lies in untouched text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; overlap with CapacityAndFinePotentialTheory resolved (PDE owns 3.2a/3.4a, cited from main).",
+  "text": "ca843502ce0ba07a",
+  "supplier_gaps": "add"
+ }
+}
