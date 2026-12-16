@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionWittAndCores~7",
+  "head": "ce8b216e4afcb516f99a7cec51b52a4ef38ec6f5",
+  "pr": 6418,
+  "folder": "BraidedFusionWittAndCores",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 78 changed lines since 0e3dde0. Checked: the seven previous remarks (six repaired, the description one partly); the new section 4.3 against Natale arXiv:1704.03523v1 Theorems 1.1, 4.1-4.2 and Green-Nikshych arXiv:1911.02633v1 Proposition 3.10, read at their locators (statements agree; four proof inputs have no owner: R01); the revised 3.2, Scope and contracts against FiniteQuadraticModuleWittTheory sections 1.1, 2.1-2.2 at this head; eleven supplier citations of the changed sections resolved; computed rows for 4.3 and 3.2; the description against this head. Automatic checks all passed; Suggested.lean elaborates with no message and declares nothing; dependency check 37 roadmaps, 142 edges, 0 problems.",
+  "text": "378c6fec830e80fe",
+  "supplier_gaps": "add"
+ }
+}
