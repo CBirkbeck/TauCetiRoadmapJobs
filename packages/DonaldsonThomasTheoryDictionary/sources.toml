@@ -390,7 +390,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "published version (Numdam); printed page = PDF page + 2347; numbering and page references as in this version"
-cited_for = ["4.2", "5.4", "Exact supplier contracts"]
+cited_for = ["4.2", "5.4", "11.2", "Exact supplier contracts"]
 
 [[source]]
 id = "PT09"

@@ -94,8 +94,8 @@ pullback along flat morphisms.
 ### 0.1 Constructible functions on Artin stacks
 
 Let K be algebraically closed of characteristic 0, and F an Artin K-stack, locally of finite type,
-with affine geometric stabilisers (JOY06 Definitions 4.1 and 4.3, p. 12; Definition 4.8,
-pp. 14–15; Definition 5.1, pp. 19–20).
+with affine geometric stabilisers (JOY06 Definitions 4.1 and 4.3, p. 12; Proposition 4.6, p. 14;
+Definition 4.8, pp. 14–15; Definition 5.1, pp. 19–20; Definition 5.5, p. 22).
 
 - **Constructible sets.** C ⊆ F(K) is constructible when it is a finite union of the sets G(K) for
   finite-type substacks G of F. It is locally constructible when its intersection with every
@@ -109,8 +109,12 @@ pp. 14–15; Definition 5.1, pp. 19–20).
   K-scheme Y such that C is pseudo-isomorphic to Y(K) in JOY06's sense (§3.4 and Definition 4.8).
   Such a Y exists and χ(Y) does not depend on it (JOY06 Proposition 4.7, p. 14). The weighted form
   is χ^na(F, f) = Σ_c c·χ^na(f⁻¹(c)).
-- **Pullback and pushforwards.** A 1-morphism φ : F → G induces φ^* : CF(G) → CF(F), f ↦ f∘φ_*.
-  For φ of finite type the naive pushforward is CF^na(φ)(f)(y) = χ^na(F, f·1_(φ_*⁻¹(y))). Let
+- **Pullback and pushforwards.** A 1-morphism φ : F → G of finite type induces φ^* : CF(G) → CF(F),
+  f ↦ f∘φ_* (JOY06 Definition 5.5). For every φ, f ↦ f∘φ_* maps LCF(G) to LCF(F): φ_* and the
+  projection F × G → F are pseudomorphisms, so for D ⊆ F(K) constructible, φ_*(D) is constructible
+  and D ∩ φ_*⁻¹(f⁻¹(c)) is the projection of the graph of φ_* cut with D × (f⁻¹(c) ∩ φ_*(D)), a
+  constructible set (JOY06 Proposition 4.6 (a)–(b)). For every φ the naive pushforward is
+  CF^na(φ)(f)(y) = χ^na(F, f·1_(φ_*⁻¹(y))), φ_*⁻¹(y) being locally constructible. Let
   m_φ(x) = χ(Iso(φ_*x)/φ_*Iso(x)) / χ(Ker φ_*), defined when every χ(Ker φ_*) is nonzero. Then the
   stack pushforward is CF^stk(φ)(f) = CF^na(φ)(m_φ·f). The naive pushforward is functorial,
   CF^na(ψ∘φ) = CF^na(ψ)∘CF^na(φ) (JOY06 Theorem 4.9, p. 15, cited).
@@ -128,6 +132,10 @@ EtaleCohomologyFoundations F.2.5, F.3 (compactly supported cohomology and its fi
   CF^na(φ)(1) = 1. The two pushforwards are different maps.
 - For F a variety, CF(F) is the ring of ℚ-valued constructible functions on F(K). φ^* is a ring
   morphism, since (fg)∘φ_* = (f∘φ_*)(g∘φ_*).
+- Finite type is needed for φ^* on CF. Along φ : ⊔_(n∈ℕ) Spec K → Spec K, which is not of finite
+  type, the constant function 1 pulls back to the constant function 1 on the infinite set F(K). It
+  is locally constructible, its product with the indicator of a finite set being constructible, but
+  not constructible, since a finite-type substack of F has finitely many K-points.
 
 ### 0.2 The local Euler obstruction
 
@@ -712,11 +720,16 @@ Let m, n, d ≥ 0 and A = k⟨x₁, …, x_m⟩ (REI05 Definition 1.1, p. 2; Lem
 - **Framed data.** X_(d,n) = Hom(kⁿ, k^d) ⊕ End(k^d)^m. A tuple (f, φ₁, …, φ_m) is stable when
   k⟨φ₁, …, φ_m⟩·f(kⁿ) = k^d.
 - **Moduli.** GL_d acts freely on the open stable locus, with geometric quotient
-  H^(m)_(d,n) = X_(d,n)^s/GL_d, a smooth quasi-projective variety (REI05 Lemma 1.2, cited). It is the
-  moduli of n-framed representations of the m-loop quiver.
+  H^(m)_(d,n) = X_(d,n)^s/GL_d, a smooth irreducible variety of dimension nd + (m − 1)d², over which
+  X_(d,n)^s is a principal GL_d-bundle (REI05 Definition 1.1 and the paragraphs around it, p. 2,
+  cited). These facts come from reading X_(d,n)^s as the King-stable representations of dimension
+  vector e_∞ + d·e_0 of the quiver with n arrows from a vertex ∞ to a vertex 0 and m loops at 0
+  (REI05 p. 2); as King's GIT quotient, H^(m)_(d,n) is projective over the affine quotient
+  Spec k[X_(d,n)]^(GL_d), hence quasi-projective. It is the moduli of n-framed representations of
+  the m-loop quiver.
 - **Noncommutative Hilbert schemes.** NHilb_(m,d) = H^(m)_(d,1). A stable (v, φ) gives the left ideal
   {a ∈ A : a·v = 0} of codimension d, and this identifies NHilb_(m,d) with left ideals of
-  codimension d.
+  codimension d (REI05 Lemma 1.2 (3) and the remark after it, p. 3).
 - **Potential.** For m = 3, Tr(Z[X, Y]) is a function on NHilb_(3,d).
 
 *Needs:* 4.2; SchemeAndStackFoundations §1.17 (geometric quotients), §4.14 (Hilbert schemes).
@@ -790,8 +803,11 @@ Definition 2.3, pp. 14–16; DM20 §2.2 with Propositions 2.16 and 2.17, pp. 20�
   a map to 𝔛, of the Betti realisations (Spec A)^an (EtaleHomotopyTypes §5.2). This is Blanc's
   left Kan extension, indexed by the points of QuasicoherentSheavesOnPrestacks §2.1. It is a
   homotopy type, functorial in 𝔛.
-- **Atlases.** For an Artin stack with a smooth atlas U → 𝔛, 𝔛^top is the realisation of the Čech
-  nerve of U^an → 𝔛. For [S/G] this gives (S^an × EG^an)/G^an.
+- **Atlases.** For an Artin stack with a smooth atlas U → 𝔛 whose Čech nerve consists of schemes,
+  𝔛^top is the realisation of the Čech nerve of U^an → 𝔛 (EtaleHomotopyTypes §5.4). This covers the
+  atlas S → [S/G] of a quotient stack, S a scheme and G an algebraic group, whose Čech nerve is
+  (G^n × S)_(n≥0); it gives (S^an × EG^an)/G^an. For a general Artin stack the fibre products
+  U ×_𝔛 U are algebraic spaces, and this description is not asserted.
 - **Homology.** H_*(𝔛) = H_*(𝔛^top; ℚ) and H^*(𝔛) = H^*(𝔛^top; ℚ), singular homology and
   cohomology.
 - **Chern classes.** A perfect complex E on 𝔛 is a map 𝔛 → Perf. Its realisation composed with
@@ -1649,8 +1665,8 @@ pp. 65–67, with footnote 15, p. 67).
   jet has finite order, the Milnor fibre is empty and MF₀(0) = 0 (KS08 §4.3, p. 66); so MF(E) = 0
   when Ext¹(E, E) = 0.
 
-*Needs:* 0.3, 6.1; JetSchemesAndArcSpaces §4.1 (jet schemes); MotivesAndAlgebraicCycles §4.20
-(K₀Var).
+*Needs:* 0.3, 6.1, 10.1 (the potential W^min_E of a 3CY object); JetSchemesAndArcSpaces §4.1 (jet
+schemes); MotivesAndAlgebraicCycles §4.20 (K₀Var).
 
 **Checks.**
 
@@ -1685,10 +1701,11 @@ p. 80, with Definition 15, p. 81; HAI24 §5.1, pp. 41–42).
 Let C be an ind-constructible 3CY category with orientation data, (Γ, ⟨·,·⟩, Q) a lattice with a
 skew form and a quadratic form on Γ_ℝ, cl : K₀(C) → Γ compatible with the forms, and σ a
 constructible stability structure compatible with Q (KS08 §2.2, p. 22 (strict sectors, rays
-included); §4.2, pp. 62–64 (equivariant motivic functions); §4.3, pp. 67–68 (the convolution
-product); §4.5 with Definition 12, pp. 73–75 (the equivalence relation); §5.1, pp. 77–79; §6.2: the
-ring D^μ and the integral, pp. 92–93; Definition 17, p. 93; the quantum torus, p. 94; A^mot_V,
-p. 95; Definition 18, p. 101; §6.4, pp. 102–103; HAI24 §5.1).
+included); §3.4, p. 59 (the subcategory C_(V,Log)); §4.1, p. 60; §4.2, pp. 62–64 (equivariant
+motivic functions); §4.3, pp. 66–68 (the map into Mot(X × 𝔾_m) and the convolution product); §4.5
+with Definitions 11 and 12, pp. 73–75 (the equivalence relation); §5.1, pp. 77–79; §6.2: the ring
+D^μ and the integral, pp. 92–93; Definition 17, p. 93; the quantum torus, p. 94; A^mot_V and
+Theorem 7, p. 95; Definition 18, p. 101; §6.4, pp. 102–103; HAI24 §5.1).
 
 - **Motivic weight.** w(E) = 𝕃^((1/2)Σ_(i≤1)(−1)^i dim Ext^i(E,E)) (1 − MF(E))(1 − MF₀(Q_E))
   𝕃^(−(1/2) rk Q_E), with the products of M^μ(Spec k) below. Here Q_E is a quadratic form
@@ -1698,15 +1715,28 @@ p. 95; Definition 18, p. 101; §6.4, pp. 102–103; HAI24 §5.1).
   E ↦ MF(E) and E ↦ MF₀(Q_E) are equivariant motivic functions on the Y_i, the second through the
   equivariant motivic Milnor fibre of the constructible family of potentials (KS08 §4.3, p. 68, and
   Definition 17, p. 93, cited).
-- **Coefficients.** M^μ(Spec k) is the group M^μ̂_(Spec k) of 10.2, with μ = μ̂, under Looijenga's
-  convolution product (KS08 §4.3, pp. 67–68), for which the motivic Thom–Sebastiani theorem 1 − MF(f
-  ⊞ g) = (1 − MF(f))(1 − MF(g)) holds for formal germs f and g (KS08 Theorem 6, p. 68). It is not
-  the product by fibre product of DL01 (p. 6). D^μ = M^μ(Spec k)[𝕃^(1/2), [GL(n)]⁻¹ : n ≥ 1], with
-  (𝕃^(1/2))² = 𝕃. D̄^μ is the quotient of D^μ by the equivalence relation of KS08 §4.5 (Definition
-  12, p. 74), which identifies two classes when their images in the Grothendieck ring of pure
-  motives modulo homological equivalence (MotivesAndAlgebraicCycles §§1.7 and 2.3), with 𝕃 inverted,
-  agree. The motivic quantum torus and the invariants below have their coefficients in D̄^μ (KS08
-  pp. 92 and 94).
+- **Coefficients.** M^μ(Spec k), with μ = μ̂, is the group K₀^μ̂(Var_k) of 10.2 (S = Spec k), in
+  which KS08 does not invert 𝕃, so that M^μ̂_(Spec k) of 10.2 is M^μ(Spec k)[𝕃⁻¹]. Its product is
+  Looijenga's convolution product (KS08 §4.3, pp. 67–68), for which the motivic Thom–Sebastiani
+  theorem 1 − MF(f ⊞ g) = (1 − MF(f))(1 − MF(g)) holds for formal germs f and g (KS08 Theorem 6,
+  p. 68). It is not the product by fibre product of DL01 (p. 6). D^μ = M^μ(Spec k)[𝕃⁻¹, 𝕃^(1/2),
+  [GL(n)]⁻¹ : n ≥ 1], with (𝕃^(1/2))² = 𝕃 (KS08 §6.2, p. 92). D̄^μ is the ring of classes of D^μ for
+  the equivalence relation of KS08 §4.5, defined as follows. For a constructible set X over k,
+  Mot(X) is the ring of classes of constructible sets over X (KS08 §4.1, p. 60), and Mot^coh(X) is
+  the K₀-ring of the Karoubian additive category of constructible families of smooth projective
+  varieties over X, with constructible families of correspondences modulo fibrewise homological
+  equivalence, with 𝕃 inverted; its fibres are pure motives modulo homological equivalence
+  (MotivesAndAlgebraicCycles §§1.7 and 2.3). Classes of families give a ring homomorphism
+  Mot(X) → Mot^coh(X), and two classes of Mot(X) are equivalent when their images agree (KS08
+  Definitions 11 and 12, pp. 73–74). G-equivariant classes over a constructible G-set Y are first
+  pulled back to (Y × GL(N))/G along an embedding G ⊆ GL(N), which does not change the relation
+  (KS08 p. 74). KS08 treats classes with μ̂-action "similarly" (p. 75); this roadmap reads that
+  through the group homomorphism Mot^μ(X) → Mot(X × 𝔾_m), [π : Y → X] ↦ [(Y × 𝔾_m)/μ_n → X × 𝔾_m,
+  (y, t) ↦ (π(y), tⁿ)] for μ̂ acting through μ_n (KS08 p. 66), through which the convolution product
+  is defined: two classes are equivalent when their images in Mot^coh(X × 𝔾_m) agree. The
+  convolution product descends to the classes (KS08 p. 75). So D̄^μ is the quotient of D^μ by the
+  ideal generated by the classes of M^μ(Spec k) equivalent to 0. The motivic quantum torus and the
+  invariants below have their coefficients in D̄^μ (KS08 pp. 92 and 94).
 - **Motivic functions on objects.** For a constructible set Y with an action of an affine algebraic
   group G, M^(G,μ)(Y) is generated by the classes of G × μ̂-equivariant constructible maps Y′ → Y,
   with μ̂ acting through a finite quotient and trivially on Y, modulo [Y₁ ⊔ Y₂ → Y] = [Y₁ → Y] +
@@ -1724,18 +1754,28 @@ p. 95; Definition 18, p. 101; §6.4, pp. 102–103; HAI24 §5.1).
 - **Quantum torus.** For a commutative ring C with an invertible element 𝕃^(1/2), R_(Γ,C) =
   ⊕_γ C·ê_γ with ê_(γ₁)ê_(γ₂) = 𝕃^((1/2)⟨γ₁,γ₂⟩) ê_(γ₁+γ₂) and ê₀ = 1. The motivic quantum torus is
   R_(Γ,D̄^μ), and R_V is its completion along the cone of a strict sector V ⊂ ℝ².
-- **Motivic DT invariant.** A^mot_V = Σ_γ (∫_(C_(V,γ)) w) ê_γ ∈ R_V, where C_(V,γ) is the set of
-  semistable objects of class γ with central charge in V, a finite union of GL(N_i)-invariant
-  constructible subsets of the Y_i, and each coefficient is taken in D̄^μ. There it depends only on
-  the class of w in the quotient of M^μ(Ob(C)) by the equivalence relation of KS08 §4.5 (KS08
-  p. 95). The family (A^mot_V) over strict sectors, rays included, is the motivic DT invariant. For
-  γ with Z(γ) ≠ 0 and ℓ the ray ℝ_(>0)Z(γ), A^mot(γ), a notation of this roadmap, is the
-  coefficient ∫_(C_(ℓ,γ)) w of ê_γ in A^mot_ℓ.
+- **Motivic DT invariant.** Fix a branch Log of the logarithm on V, with argument Arg. A semistable
+  E carries the lift Arg(E) = πφ(E) ∈ ℝ of the argument of Z(E), φ(E) its phase. C_(V,Log) ⊆ C is
+  the subcategory generated by the zero object, the semistable objects E with Z(E) ∈ V and
+  Arg(E) ∈ Arg(V), and the extensions of such objects whose central charge lies in V (KS08 §3.4,
+  p. 59). Then A^mot_V = Σ_γ (∫_(C_(V,γ)) w) ê_γ ∈ R_V, where C_(V,γ) is the set of objects of
+  C_(V,Log) of class γ, a finite union of GL(N_i)-invariant constructible subsets of the Y_i, and
+  each coefficient is taken in D̄^μ (KS08 §6.2, Step 5, p. 95). It does not depend on the branch,
+  and there it depends only on the class of w in the quotient of M^μ(Ob(C)) by the equivalence
+  relation of KS08 §4.5 (KS08 p. 95). For a ray ℓ, extensions of semistable objects of one phase φ
+  are semistable of phase φ, since the vanishing of Hom from objects of phase > φ and of Hom to
+  objects of phase < φ passes to extensions (BridgelandStability §0.1, through KS08 Proposition 8,
+  p. 59), so C_(ℓ,0) is the zero object and, for γ ≠ 0, C_(ℓ,γ) is the set of semistable objects of
+  class γ with central charge in ℓ and Arg(E) ∈ Arg(ℓ). For a wider sector C_(V,γ) also contains
+  objects that are not semistable (Checks). The family (A^mot_V) over strict sectors, rays included,
+  is the motivic DT invariant. For γ with Z(γ) ≠ 0 and ℓ the ray ℝ_(>0)Z(γ), A^mot(γ), a notation of
+  this roadmap, is the coefficient ∫_(C_(ℓ,γ)) w of ê_γ in A^mot_ℓ.
 
 *Needs:* 6.1 (classes of quotient stacks), 10.1, 10.2, 10.3; MotivesAndAlgebraicCycles §1.7
-(motives modulo an adequate relation), §2.3 (homological equivalence); ScatteringDiagrams §0.3
-(completions), §4.3 (quantum monoid algebras); Tau Ceti `TauCeti.twistedMonoidAlgebra`;
-BridgelandStability §3.1 (support property with respect to a quadratic form).
+(motives modulo an adequate relation), §2.3 (homological equivalence; both for the fibres of the
+families of motives in Mot^coh); ScatteringDiagrams §0.3 (completions), §4.3 (quantum monoid
+algebras); Tau Ceti `TauCeti.twistedMonoidAlgebra`; BridgelandStability §0.1 (slicings and phases),
+§3.1 (support property with respect to a quadratic form).
 
 **Checks.**
 
@@ -1750,6 +1790,13 @@ BridgelandStability §3.1 (support property with respect to a quadratic form).
   zeta function of xy at the origin is (n − 1)(𝕃 − 1)𝕃ⁿ·𝕃^(−2n), so MF₀(xy) = 1 − 𝕃 and
   1 − MF₀(x₁² + x₂²) = 𝕃. The Thom–Sebastiani formula, with 1 − MF₀(x²) = 1 − [μ₂] (10.2), holds
   for the convolution product only.
+- The relation defining D̄^μ is not equality of images after forgetting the μ̂-action. Forgetting
+  sends 1 − [μ₂] and −1 to the same class −1. Multiplying both by 1 − [μ₂] gives 𝕃, by the previous
+  Check, and −(1 − [μ₂]), 1 being the unit, whose images after forgetting are 𝕃 and 1. These differ
+  in Mot^coh(Spec k), where 1 and 𝕃 realise to rank one in degrees 0 and 2, so that relation is not
+  a congruence. Through the homomorphism into Mot(𝔾_m), 1 − [μ₂] goes to [𝔾_m → 𝔾_m, s ↦ s] −
+  [𝔾_m → 𝔾_m, s ↦ s²], the second term the connected double cover, and −1 goes to
+  −[𝔾_m → 𝔾_m, s ↦ s].
 - Every factor of w(E) depends only on Ext^•(E, E), its A∞-structure and h(E). So w(E[1]) = w(E) for
   shift-invariant orientation data.
 - In the quotient of M^μ(Ob(C)) by the equivalence relation of KS08 §4.5, the class of w does not
@@ -1760,13 +1807,25 @@ BridgelandStability §3.1 (support property with respect to a quadratic form).
 - One spherical object (KS08 §6.4, pp. 102–103). Let C be generated by a spherical object E over k,
   Ext^•(E, E) = k ⊕ k[−3], with Γ = ℤγ₁ for γ₁ = cl(E), the zero skew form and the orientation data
   of KS08 §6.4. Let Z(γ₁) = z with Im z > 0, and V a strict sector containing z with arguments in
-  (0, π). Then C_(V,nγ₁) is the one isomorphism class E^(⊕n). Its Ext¹ is 0, so W^min = 0 and
-  MF = 0; the orientation factor is 1; and Σ_(i≤1)(−1)^i dim Ext^i = dim Ext⁰ = n². So
-  w(E^(⊕n)) = 𝕃^(n²/2). Its orbit in some Y_i is GL(N_i)/GL(n), and GL(n) is special, so the
-  integral is 𝕃^(n²/2)[GL(N_i)/GL(n)]/[GL(N_i)] = 𝕃^(n²/2)/[GL(n)], and A^mot_V =
+  (0, π), and take the branch with Arg(V) ⊂ (0, π). The shifts E[2k], k ≠ 0, have Arg outside
+  Arg(V), the odd shifts have central charge −z ∉ V, and Ext¹(E, E) = 0, so C_(V,Log) consists of
+  the E^(⊕n), n ≥ 0, and C_(V,nγ₁) is the one isomorphism class E^(⊕n), the zero object for n = 0.
+  Its Ext¹ is 0, so W^min = 0 and MF = 0; the orientation factor is 1; and Σ_(i≤1)(−1)^i dim Ext^i =
+  dim Ext⁰ = n². So w(E^(⊕n)) = 𝕃^(n²/2). Its orbit in some Y_i is GL(N_i)/GL(n), and GL(n) is
+  special, so the integral is 𝕃^(n²/2)[GL(N_i)/GL(n)]/[GL(N_i)] = 𝕃^(n²/2)/[GL(n)], and A^mot_V =
   Σ_(n≥0) 𝕃^(n²/2)ê_(nγ₁)/[GL(n)], the quantum dilogarithm. Summing w over the isomorphism classes
   instead would give the coefficient 𝕃^(n²/2), which differs from the integral already for n = 1, by
   the factor [GL(1)] = 𝕃 − 1.
+- Two orthogonal spherical objects. Let C be generated by spherical objects E₁ and E₂ with
+  Ext^•(E₁, E₂) = Ext^•(E₂, E₁) = 0, with the orientation data of the previous Check on each,
+  Γ = ℤγ₁ ⊕ ℤγ₂ for γ_i = cl(E_i), the zero skew form, Z(γ₁) and Z(γ₂) of different arguments in a
+  strict sector V with arguments in (0, π), and the branch of the previous Check. All Ext¹ between
+  E₁ and E₂ vanish, so C_(V,γ₁+γ₂) is the one class E₁ ⊕ E₂, which is not semistable: its summands
+  have different phases. Its Ext¹ is 0, the orientation factor is 1 and dim Ext⁰ = 2, so
+  w(E₁ ⊕ E₂) = 𝕃, and its stabiliser 𝔾_m² is special, so the coefficient of ê_(γ₁+γ₂) in A^mot_V is
+  𝕃/(𝕃 − 1)². This is the product of the coefficients 𝕃^(1/2)/(𝕃 − 1) of ê_(γ₁) and ê_(γ₂) on the
+  two rays ℝ_(>0)Z(γ_i), as the Factorization Property requires (KS08 Theorem 7, p. 95). Integrating
+  over the semistable objects of class γ₁ + γ₂ alone would give 0.
 
 ### Examples
 
@@ -1823,9 +1882,9 @@ EnhancedDerivedSheaves E1.3, E1.8 (enhanced derived categories, quasi-coherent d
 
 ### 11.2 The Fitting support morphism
 
-Let S be a smooth projective surface over ℂ, β a curve class and χ ∈ ℤ, and M_(β,χ) a moduli space
-of semistable sheaves F, pure of dimension 1, with [supp F] = β and χ(F) = χ (MSY25 §0.3.3, p. 6,
-and §5.3.1, p. 48).
+Let S be a smooth projective surface over ℂ, β a curve class and χ ∈ ℤ, and M_(β,χ) the good moduli
+space (5.4) of the stack of Gieseker semistable sheaves F, pure of dimension 1, with [supp F] = β
+and χ(F) = χ (MSY25 §0.3.3, p. 6, and §5.3.1, p. 48; ALP13 Theorem 6.6, p. 2375).
 
 - **Fitting support.** The Fitting support of F is the closed subscheme cut out by the zeroth
   Fitting ideal Fitt₀(F) (Tau Ceti `AlgebraicGeometry.Scheme.Modules.fittingIdeal`).
@@ -1833,9 +1892,12 @@ and §5.3.1, p. 48).
   local resolutions 0 → O^r → O^r → F → 0 of equal ranks. So Fitt₀(F) is locally generated by one
   determinant, and the Fitting support is an effective Cartier divisor of class β.
 - **Families.** Fitting ideals commute with base change, since a presentation pulls back to a
-  presentation. A flat family of such sheaves gives a family of effective divisors. This defines the
-  support morphism M_(β,χ) → Hilb_β, to the Hilbert scheme of divisors of class β. For S = ℙ² and
-  β = rH the target is ℙH⁰(ℙ², O(r)). Properness of the support morphism is cited (MSY25 §5.3.1).
+  presentation. A flat family of such sheaves gives a family of effective divisors. This defines a
+  morphism from the stack of such sheaves to the Hilbert scheme Hilb_β of divisors of class β, which
+  factors through M_(β,χ) by the universal property of good moduli spaces (ALP13 Theorem 6.6): the
+  support morphism M_(β,χ) → Hilb_β. For S = ℙ² and β = rH the target is ℙH⁰(ℙ², O(r)). The support
+  morphism is proper, since M_(β,χ) is proper over ℂ (5.4) and Hilb_β is separated; for S = ℙ²,
+  r ≥ 3 and (r, χ) coprime this is stated in MSY25 §0.3.3.
 
 *Needs:* 5.1, 5.4; Tau Ceti `AlgebraicGeometry.Scheme.Modules.fittingIdeal`, `TauCeti.fittingIdeal`;
 SchemeAndStackFoundations §1.21 (line bundles with a section), §3.4 (divisor classes), §4.14
@@ -2103,7 +2165,8 @@ King's quotient (ALP13 Theorem 13.6 with Remark 13.7; DM20 §3.1).
 - SchemeKTheoryOperations §1.3 perfect objects (4.4).
 - K3Surfaces §0.1 algebraic K3 surfaces (5.3).
 - MotivesAndAlgebraicCycles §4.20 the scissor ring (6.1, 10.2); §1.7 motives modulo an adequate
-  relation and §2.3 homological equivalence, for the quotient D̄^μ (10.4).
+  relation and §2.3 homological equivalence, for the fibres of the constructible families of
+  motives that define the quotient D̄^μ (10.4).
 - JetSchemesAndArcSpaces §4.1 jet schemes (10.2).
 - ScatteringDiagrams §0.3 completions, §4.3 quantum coefficients (10.4).
 - AffineLieAlgebras §A6.1 formal vertex algebras (9.1).
