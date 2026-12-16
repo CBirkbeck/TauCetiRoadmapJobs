@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisActionOnEtaleCohomology~10",
+  "head": "7ea26422edcc11a9a57b917353540fca87432f1c",
+  "pr": 6292,
+  "folder": "GaloisActionOnEtaleCohomology",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 7 changed lines since 00ef3d5. Checked: both previous corrections on the pull request's own text repaired (ClassicalAdicEtaleCohomology §1.11 now in Layer 3 Dependencies, the scope import list and the supplier contract; §3.1 'coarser, can be strictly coarser' with i = j = 0), each read against §1.11 at this head and recomputed on a disjoint union of points, finitely many points and the open disc; the seeded sample where it falls in the change (§3.1); title and description against the head (the sentence on this folder agrees); automatic checks all passed, one inherited gap (C02); depcheck 0 problems; Suggested.lean elaborates with one sorry warning. Two small corrections and two format notes carried, all on untouched text.",
+  "text": "23e5caab4dcd97b8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7ea26422edcc11a9a57b917353540fca87432f1c",
+   "head": "ba34a128558b4844be05ae2ebb0a096b2d741587",
+   "findings": 2,
+   "lines": 21,
+   "folders": [
+    "GaloisActionOnEtaleCohomology"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "7e4b08a52f7a9d5f",
+   "to": "23e5caab4dcd97b8"
+  }
+ }
+}
