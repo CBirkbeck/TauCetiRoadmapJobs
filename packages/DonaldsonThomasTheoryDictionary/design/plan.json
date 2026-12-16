@@ -1083,16 +1083,17 @@
      "id": "4.4",
      "kind": "construction",
      "name": "perfectComplexStack",
-     "statement": "Let X be a smooth proper k-scheme (TV07 Definition 3.28, p. 60, and Corollary 0.5, p. 7; BLM24 Definition 4.1, p. 43, and Definition 4.4, pp. 44–45; JOY21 Assumption 4.4, pp. 69–70). The stack. M_X = M_(Perf(X)), the derived stack of perfect complexes on X, with universal complex 𝒢 on M_X × X. It is locally geometric and locally of finite presentation (TV07 Corollary 0.5, cited). Direct sum and scalars. Σ : M_X × M_X → M_X with (Σ × id)^*𝒢 ≅ 𝒢₁₃ ⊕ 𝒢₂₃. The action ρ : B𝔾_m × M_X → M_X is determined by (ρ × id)^*𝒢 ≅ 𝒬 ⊠ 𝒢, with 𝒬 the universal line bundle. Rigidification. M_X^rig is the rigidification of the classical truncation along the scalar 𝔾_m in the inertia (AlgebraicModuliForArithmeticGeometry §5.1). Ext complex. Ext = (π₁₂)_*(𝒢₁₃^∨ ⊗ 𝒢₂₃) on M_X × M_X. Its fibre at (E, F) is RHom(E, F). Pairs. The stack of pairs P_X = M_X × M_X carries the componentwise direct sum, the diagonal B𝔾_m-action and the pair Ext complex of BLM24 Definition 4.4. Coherent sheaves. The heart substack for the standard t-structure is the substack of coherent sheaves (4.1). Over ℂ its classical truncation is the algebraic stack of coherent sheaves of ComplexComparisonPartII §C3.2c.",
+     "statement": "Let X be a smooth proper k-scheme (TV07 Definition 3.28, p. 60, Corollary 0.5, p. 7, and introduction, pp. 8–9; BLM24 Definition 4.1, p. 43, and Definition 4.4, pp. 44–45; JOY21 Assumption 4.4, pp. 69–70, and Definition 4.7, pp. 71–72; LIE06 Proposition 2.1.9, p. 6, and Theorem 4.2.1, p. 25). The stack. M_X = M_(Perf(X)), the derived stack of perfect complexes on X, with universal complex 𝒢 on M_X × X. It is locally geometric and locally of finite presentation (TV07 Corollary 0.5, cited). Direct sum and scalars. Σ : M_X × M_X → M_X with (Σ × id)^*𝒢 ≅ 𝒢₁₃ ⊕ 𝒢₂₃. The action ρ : B𝔾_m × M_X → M_X is determined by (ρ × id)^*𝒢 ≅ 𝒬 ⊠ 𝒢, with 𝒬 the universal line bundle. Rigidification. Let U be an open substack of the classical truncation of M_X that is an algebraic stack (SchemeAndStackFoundations §1.19) and does not contain the zero object. For example, the universally gluable complexes, the E with Ext^i(E_s, E_s) = 0 for i < 0 at every geometric point s, form an open substack of the classical truncation that is an algebraic stack locally of finite presentation (TV07 introduction, pp. 8–9; LIE06 Proposition 2.1.9 and Theorem 4.2.1, cited), and those with no zero fibre, an open and closed part of it, form such a U, which contains the nonzero coherent sheaves. On U the scalars are a closed subgroup 𝔾_m × U ⊆ I_U of the inertia, flat and finitely presented over U: λ ↦ λ·id_E is a closed immersion into the endomorphisms, since id_(E_s) ≠ 0 at every point s. U^rig is the rigidification of U along it (AlgebraicModuliForArithmeticGeometry §5.1). Neither condition on U can be dropped. Aut(0) is trivial, so at the zero object the scalars are not a subgroup of the inertia. For E = O_X ⊕ O_X[1], Ext^(−1)(E, E) ⊇ Hom(O_X, O_X) ≠ 0, and near E the classical truncation is a higher stack, not an algebraic stack. JOY21 Definition 4.7 instead takes the quotient of the whole stack by the B𝔾_m-action, which is trivial on the zero object. Ext complex. Ext = (π₁₂)_*(𝒢₁₃^∨ ⊗ 𝒢₂₃) on M_X × M_X. Its fibre at (E, F) is RHom(E, F). Pairs. The stack of pairs P_X = M_X × M_X carries the componentwise direct sum, the diagonal B𝔾_m-action and the pair Ext complex of BLM24 Definition 4.4. Coherent sheaves. The heart substack for the standard t-structure is the substack of coherent sheaves (4.1). Over ℂ its classical truncation is the algebraic stack of coherent sheaves of ComplexComparisonPartII §C3.2c.",
      "hypotheses": [
       "X a smooth proper k-scheme"
      ],
      "locator": {
       "source": "TV07",
-      "where": "Definition 3.28, p. 60, and Corollary 0.5, p. 7; BLM24 Definition 4.1, p. 43, and Definition 4.4, pp. 44–45; JOY21 Assumption 4.4, pp. 69–70"
+      "where": "Definition 3.28, p. 60, Corollary 0.5, p. 7, and introduction, pp. 8–9; BLM24 Definition 4.1, p. 43, and Definition 4.4, pp. 44–45; JOY21 Assumption 4.4, pp. 69–70, and Definition 4.7, pp. 71–72; LIE06 Proposition 2.1.9, p. 6, and Theorem 4.2.1, p. 25"
      },
      "prerequisites": [
       "target:4.1",
+      "roadmap:SchemeAndStackFoundations §1.19",
       "roadmap:SchemeAndStackFoundations §2.18",
       "roadmap:SchemeKTheoryOperations §1.3",
       "roadmap:AlgebraicModuliForArithmeticGeometry §5.1",
@@ -1113,7 +1114,7 @@
       {
        "name": "rigidification",
        "role": "definition",
-       "statement": "M_X^rig is the rigidification of the classical truncation along the scalar 𝔾_m in the inertia (AlgebraicModuliForArithmeticGeometry §5.1)."
+       "statement": "Let U be an open substack of the classical truncation of M_X that is an algebraic stack (SchemeAndStackFoundations §1.19) and does not contain the zero object. For example, the universally gluable complexes, the E with Ext^i(E_s, E_s) = 0 for i < 0 at every geometric point s, form an open substack of the classical truncation that is an algebraic stack locally of finite presentation (TV07 introduction, pp. 8–9; LIE06 Proposition 2.1.9 and Theorem 4.2.1, cited), and those with no zero fibre, an open and closed part of it, form such a U, which contains the nonzero coherent sheaves. On U the scalars are a closed subgroup 𝔾_m × U ⊆ I_U of the inertia, flat and finitely presented over U: λ ↦ λ·id_E is a closed immersion into the endomorphisms, since id_(E_s) ≠ 0 at every point s. U^rig is the rigidification of U along it (AlgebraicModuliForArithmeticGeometry §5.1). Neither condition on U can be dropped. Aut(0) is trivial, so at the zero object the scalars are not a subgroup of the inertia. For E = O_X ⊕ O_X[1], Ext^(−1)(E, E) ⊇ Hom(O_X, O_X) ≠ 0, and near E the classical truncation is a higher stack, not an algebraic stack. JOY21 Definition 4.7 instead takes the quotient of the whole stack by the B𝔾_m-action, which is trivial on the zero object."
       },
       {
        "name": "extComplex",
@@ -1140,7 +1141,7 @@
       {
        "name": "at_point_e_restricts_inclusion",
        "kind": "compatibility",
-       "statement": "At a point E, ρ restricts to the inclusion of scalars 𝔾_m ⊆ Aut(E). Σ has the zero object as unit."
+       "statement": "At a point E ≠ 0, ρ restricts to the inclusion of scalars 𝔾_m ⊆ Aut(E). At the zero object it is the trivial map to Aut(0) = 1, which is why U in the rigidification omits the zero object. Σ has the zero object as unit."
       },
       {
        "name": "x_smooth_projective_curve_degree",
@@ -2214,13 +2215,13 @@
      "id": "9.2",
      "kind": "construction",
      "name": "joyceVertexAlgebra",
-     "statement": "Let B be an additive ℂ-linear category with the data of JOY21 Assumption 4.4: a moduli stack 𝔐 = ⊔_α 𝔐_α, an Artin ℂ-stack locally of finite type; the direct sum Φ; the B𝔾_m-action Ψ; a biadditive form χ; and a perfect complex E• on 𝔐 × 𝔐 of rank χ(α, β) on 𝔐_α × 𝔐_β, with its additivity isomorphisms (JOY21 Assumption 4.4, pp. 69–70; Definition 4.5 with (4.10)–(4.11) and Theorem 4.6, p. 71; BLM24 Definition 4.1, p. 43, Theorem 4.3, p. 44, and Definition 4.4, pp. 44–45). Space and vacuum. V_n = ⊕_α H_(n − 2χ(α,α))(𝔐_α), with H_* of 4.5. The vacuum is the image of 1 ∈ H₀(pt) under the zero object. Translation. Ψ_*(t_j ⊠ u), with t_j ∈ H_(2j)(B𝔾_m) the class of ℂP^j, is the coefficient of z^j in e^(zD)u. State-field map. For u ∈ H_*(𝔐_α) and v ∈ H_*(𝔐_β), Y(u, z)v = (−1)^(χ(α,β)) Σ_(i,j≥0) z^(χ(α,β)+χ(β,α)−i+j) (Φ_(α,β)∘(Ψ_α × id))_*(t_j ⊠ ((u ⊠ v) ∩ c_i(E•_(α,β) ⊕ σ^*(E•_(β,α))^∨))), with σ the swap of factors and c_i the Chern classes of 4.5. Instances and pairs. The stack of perfect complexes of 4.4 with E• the Ext complex is an instance. The pair variant on P_X uses the pair Ext complex (BLM24 Definition 4.4). Theorem (cited). These data form a graded vertex algebra (JOY21 Theorem 4.6; BLM24 Theorem 4.3).",
+     "statement": "Let B be an additive ℂ-linear category with the data of JOY21 Assumption 4.4: a moduli stack 𝔐 = ⊔_α 𝔐_α, an Artin ℂ-stack locally of finite type; the direct sum Φ; the B𝔾_m-action Ψ; a biadditive form χ; and a perfect complex E• on 𝔐 × 𝔐 of rank χ(α, β) on 𝔐_α × 𝔐_β, with its additivity isomorphisms (JOY21 Assumption 4.4, pp. 69–70; Definition 4.5 with (4.10)–(4.11) and Theorem 4.6, p. 71; Remark 4.10, p. 74; BLM24 Definition 4.1, p. 43, Theorem 4.3, p. 44, and Definition 4.4, pp. 44–45). Space and vacuum. V_n = ⊕_α H_(n − 2χ(α,α))(𝔐_α), with H_* of 4.5. The vacuum is the image of 1 ∈ H₀(pt) under the zero object. Translation. Ψ_*(t_j ⊠ u), with t_j ∈ H_(2j)(B𝔾_m) the class of ℂP^j, is the coefficient of z^j in e^(zD)u. State-field map. For u ∈ H_*(𝔐_α) and v ∈ H_*(𝔐_β), Y(u, z)v = (−1)^(χ(α,β)) Σ_(i,j≥0) z^(χ(α,β)+χ(β,α)−i+j) (Φ_(α,β)∘(Ψ_α × id))_*(t_j ⊠ ((u ⊠ v) ∩ c_i(E•_(α,β) ⊕ σ^*(E•_(β,α))^∨))), with σ the swap of factors and c_i the Chern classes of 4.5. Instances and pairs. For X smooth projective over ℂ, the construction applies to the stack M_X of 4.4 with E• the Ext complex and the homology of 4.5 (BLM24 Definition 4.1 and Theorem 4.3; JOY21 Remark 4.10). These data do not satisfy Assumption 4.4: M_X is a higher stack, not an Artin stack, and its component of class 0 contains O_X ⊕ O_X[1] besides the zero object, so part (d) fails, and part (g) can fail for the class 0. The definition and the theorem below hold for them unchanged (JOY21 Remark 4.10, cited). The pair variant on P_X uses the pair Ext complex (BLM24 Definition 4.4). Theorem (cited). These data form a graded vertex algebra (JOY21 Theorem 4.6; BLM24 Theorem 4.3).",
      "hypotheses": [
       "B an additive ℂ-linear category with the data of JOY21 Assumption 4.4"
      ],
      "locator": {
       "source": "JOY21",
-      "where": "Assumption 4.4, pp. 69–70; Definition 4.5 with (4.10)–(4.11) and Theorem 4.6, p. 71; BLM24 Definition 4.1, p. 43, Theorem 4.3, p. 44, and Definition 4.4, pp. 44–45"
+      "where": "Assumption 4.4, pp. 69–70; Definition 4.5 with (4.10)–(4.11) and Theorem 4.6, p. 71; Remark 4.10, p. 74; BLM24 Definition 4.1, p. 43, Theorem 4.3, p. 44, and Definition 4.4, pp. 44–45"
      },
      "prerequisites": [
       "target:4.4",
@@ -2247,7 +2248,7 @@
       {
        "name": "instancesAndPairs",
        "role": "definition",
-       "statement": "The stack of perfect complexes of 4.4 with E• the Ext complex is an instance. The pair variant on P_X uses the pair Ext complex (BLM24 Definition 4.4)."
+       "statement": "For X smooth projective over ℂ, the construction applies to the stack M_X of 4.4 with E• the Ext complex and the homology of 4.5 (BLM24 Definition 4.1 and Theorem 4.3; JOY21 Remark 4.10). These data do not satisfy Assumption 4.4: M_X is a higher stack, not an Artin stack, and its component of class 0 contains O_X ⊕ O_X[1] besides the zero object, so part (d) fails, and part (g) can fail for the class 0. The definition and the theorem below hold for them unchanged (JOY21 Remark 4.10, cited). The pair variant on P_X uses the pair Ext complex (BLM24 Definition 4.4)."
       },
       {
        "name": "theoremCited",
@@ -2259,7 +2260,7 @@
       {
        "name": "y_1_z_id_0",
        "kind": "computation",
-       "statement": "Y(1, z) = id: for α = 0, E•_(0,β) = 0, so only c₀ = 1 contributes. Ψ₀ maps B𝔾_m × 𝔐₀ to the point 𝔐₀ = pt, where t_j pushes forward to 0 for j ≥ 1, and Φ_(0,β) is the identity."
+       "statement": "Y(1, z) = id. The vacuum is pushed forward from the zero object 0 : pt → 𝔐₀, and the restrictions of E• to {0} × 𝔐_β and to 𝔐_β × {0} vanish: by the additivity isomorphisms each is isomorphic to its direct sum with itself. So only c₀ = 1 contributes. Ψ maps B𝔾_m × {0} to the point {0}, where t_j pushes forward to 0 for j ≥ 1, and Φ restricted to {0} × 𝔐_β is the identity. Under Assumption 4.4, 𝔐₀ = {0}; for M_X only the restriction to the zero object is used."
       },
       {
        "name": "d1_0_since_t_j",
@@ -2269,7 +2270,7 @@
       {
        "name": "b_vect_n_bgl_n",
        "kind": "computation",
-       "statement": "For B = vect_ℂ, 𝔐_n = BGL_n and χ(m, n) = mn, and the class of a point in H₀(BGL_n) has degree 2n². The category Perf(pt) does not work in place of vect_ℂ: its components are not the BGL_n."
+       "statement": "For B = vect_ℂ, 𝔐_n = BGL_n and χ(m, n) = mn, and the class of a point in H₀(BGL_n) has degree 2n². The stack M_X of the bullet on instances, for X = pt, gives another vertex algebra: its component of class n contains ℂ^(n+1) ⊕ ℂ[1] besides ℂⁿ, so it is not BGL_n."
       },
       {
        "name": "u_v_h_only_i",
@@ -2288,13 +2289,13 @@
      "id": "10.1",
      "kind": "definition",
      "name": "IndConstructibleCategory",
-     "statement": "Let k be a field of characteristic 0 (KS08 §3.1 with Definitions 6 and 7, p. 45, and Definition 8, pp. 46–47; §3.3 with Proposition 7, pp. 53–54, and Corollary 2, p. 55; §1.2, Example 1 (f), p. 5; TV07 Definition 2.4 (7), pp. 17–18, and Example 2.5 (4), p. 19). Constructible and ind-constructible sets. A constructible set over k is a reduced scheme of finite type up to constructible bijection. An ind-constructible set is a countable increasing union of constructible sets. Ind-constructible categories. An ind-constructible A∞-category C over k has an ind-constructible set of objects Ob(C) = ⊔_i X_i, with each X_i constructible, and ind-constructible vector bundles HOMⁿ over Ob(C) × Ob(C), n ∈ ℤ, the bundles of morphisms of degree n, whose restriction to each X_i × X_j is a finite-dimensional constructible vector bundle, zero for n ≤ C(i, j) for some constant C(i, j). Its higher compositions m_n, n ≥ 1, are ind-constructible morphisms of degree 2 − n from the pullback of HOM^(l₁) ⊗ ⋯ ⊗ HOM^(l_n) along the projections of Ob(C)^(n+1) onto consecutive pairs of factors to the pullback of HOM^(l₁+⋯+l_n+2−n) along the projection onto the first and last factors. They satisfy the A∞ identities; a constructible section of HOM⁰ over the diagonal, with values in the kernel of m₁, gives the identities of the cohomology category (a weak unit); and local regularity holds: Ob(C) is identified with the disjoint union of the k-points of countably many schemes S_i of finite type over k, over each S_i × S_i the HOMⁿ are algebraic vector bundles, and the m_n with n ≥ 2, for objects of one S_i, are morphisms of algebraic vector bundles. The bundles EXTⁱ = Hⁱ(HOM^•, m₁) have fibres Extⁱ(E, F). 3CY categories and potentials. A 3CY structure is a nondegenerate pairing ⟨·,·⟩ : HOM^•(E, F) ⊗ HOM^•(F, E) → k[−3], a morphism of constructible bundles, symmetric under exchanging E and F, such that for every N ≥ 2 the form ⟨m_(N−1)(a₁, …, a_(N−1)), a_N⟩ on composable a₁, …, a_N, with the target of a_N the source of a₁, is invariant under cyclic permutations, with the Koszul signs of the degrees shifted by one. An object E then carries the potential W_E(α) = Σ_(n≥2) ⟨m_(n−1)(α, …, α), α⟩/n, a formal series on Hom¹(E, E), the fibre of HOM¹ at (E, E). W^min_E is the potential of a minimal model of the cyclic A∞-algebra Hom^•(E, E), a formal series on Ext¹(E, E), well defined up to a formal change of coordinates (KS08 Corollary 2, cited). After a formal change of coordinates on Hom¹(E, E) ≅ Ext¹(E, E) ⊕ Im(m₁ : Hom⁰ → Hom¹) ⊕ Hom¹(E, E)/Ker(m₁), W_E is the sum of W^min_E, the zero function and the nondegenerate quadratic form induced by ⟨m₁(α), α⟩/2 (KS08 Proposition 7, cited; it prints m₂(α, α)/2 where W₂(α, α)/2 = ⟨m₁(α), α⟩/2 is meant).",
+     "statement": "Let k be a field of characteristic 0 (KS08 §3.1 with Definitions 6 and 7, p. 45, and Definition 8, pp. 46–47; §3.2, pp. 51–52; §3.3 with Proposition 7, pp. 53–54, and Corollary 2, p. 55; §1.2, Example 1 (f), p. 5; TV07 Definition 2.4 (7), pp. 17–18, and Example 2.5 (4), p. 19). Constructible and ind-constructible sets. A constructible set over k is a reduced scheme of finite type up to constructible bijection. An ind-constructible set is a countable increasing union of constructible sets. Ind-constructible categories. An ind-constructible A∞-category C over k has an ind-constructible set of objects Ob(C) = ⊔_i X_i, with each X_i constructible, and ind-constructible vector bundles HOMⁿ over Ob(C) × Ob(C), n ∈ ℤ, the bundles of morphisms of degree n, whose restriction to each X_i × X_j is a finite-dimensional constructible vector bundle, zero for n ≤ C(i, j) for some constant C(i, j). Its higher compositions m_n, n ≥ 1, are ind-constructible morphisms of degree 2 − n from the pullback of HOM^(l₁) ⊗ ⋯ ⊗ HOM^(l_n) along the projections of Ob(C)^(n+1) onto consecutive pairs of factors to the pullback of HOM^(l₁+⋯+l_n+2−n) along the projection onto the first and last factors. They satisfy the A∞ identities; a constructible section of HOM⁰ over the diagonal, with values in the kernel of m₁, gives the identities of the cohomology category (a weak unit); and local regularity holds: Ob(C) is identified with the disjoint union of the k-points of countably many schemes S_i of finite type over k, over each S_i × S_i the HOMⁿ are algebraic vector bundles, and the m_n with n ≥ 2, for objects of one S_i, are morphisms of algebraic vector bundles. The bundles EXTⁱ = Hⁱ(HOM^•, m₁) have fibres Extⁱ(E, F). The stack of objects. After a subdivision of Ob(C) in which isomorphic objects lie in one piece, there are countably many k-varieties Y_i with algebraic actions of GL(N_i) such that, for every field extension k′ of k, the isomorphism classes of objects of C over k′ correspond bijectively to ⊔_i Y_i(k′)/GL(N_i, k′), the stabiliser of a point being the unit group of Ext⁰(E, E) for its object E (KS08 §3.2, pp. 51–52, cited). The family (Y_i, GL(N_i))_i depends on choices, and other choices give an equivalent family (KS08 §3.2, p. 52). 3CY categories and potentials. A 3CY structure is a nondegenerate pairing ⟨·,·⟩ : HOM^•(E, F) ⊗ HOM^•(F, E) → k[−3], a morphism of constructible bundles, symmetric under exchanging E and F, such that for every N ≥ 2 the form ⟨m_(N−1)(a₁, …, a_(N−1)), a_N⟩ on composable a₁, …, a_N, with the target of a_N the source of a₁, is invariant under cyclic permutations, with the Koszul signs of the degrees shifted by one. An object E then carries the potential W_E(α) = Σ_(n≥2) ⟨m_(n−1)(α, …, α), α⟩/n, a formal series on Hom¹(E, E), the fibre of HOM¹ at (E, E). W^min_E is the potential of a minimal model of the cyclic A∞-algebra Hom^•(E, E), a formal series on Ext¹(E, E), well defined up to a formal change of coordinates (KS08 Corollary 2, cited). After a formal change of coordinates on Hom¹(E, E) ≅ Ext¹(E, E) ⊕ Im(m₁ : Hom⁰ → Hom¹) ⊕ Hom¹(E, E)/Ker(m₁), W_E is the sum of W^min_E, the zero function and the nondegenerate quadratic form induced by ⟨m₁(α), α⟩/2 (KS08 Proposition 7, cited; it prints m₂(α, α)/2 where W₂(α, α)/2 = ⟨m₁(α), α⟩/2 is meant).",
      "hypotheses": [
       "k a field of characteristic 0"
      ],
      "locator": {
       "source": "KS08",
-      "where": "§3.1 with Definitions 6 and 7, p. 45, and Definition 8, pp. 46–47; §3.3 with Proposition 7, pp. 53–54, and Corollary 2, p. 55; §1.2, Example 1 (f), p. 5; TV07 Definition 2.4 (7), pp. 17–18, and Example 2.5 (4), p. 19"
+      "where": "§3.1 with Definitions 6 and 7, p. 45, and Definition 8, pp. 46–47; §3.2, pp. 51–52; §3.3 with Proposition 7, pp. 53–54, and Corollary 2, p. 55; §1.2, Example 1 (f), p. 5; TV07 Definition 2.4 (7), pp. 17–18, and Example 2.5 (4), p. 19"
      },
      "prerequisites": [
       "roadmap:DGAInfinity §2.3",
@@ -2311,6 +2312,11 @@
        "name": "indConstructibleCategories",
        "role": "definition",
        "statement": "An ind-constructible A∞-category C over k has an ind-constructible set of objects Ob(C) = ⊔_i X_i, with each X_i constructible, and ind-constructible vector bundles HOMⁿ over Ob(C) × Ob(C), n ∈ ℤ, the bundles of morphisms of degree n, whose restriction to each X_i × X_j is a finite-dimensional constructible vector bundle, zero for n ≤ C(i, j) for some constant C(i, j). Its higher compositions m_n, n ≥ 1, are ind-constructible morphisms of degree 2 − n from the pullback of HOM^(l₁) ⊗ ⋯ ⊗ HOM^(l_n) along the projections of Ob(C)^(n+1) onto consecutive pairs of factors to the pullback of HOM^(l₁+⋯+l_n+2−n) along the projection onto the first and last factors. They satisfy the A∞ identities; a constructible section of HOM⁰ over the diagonal, with values in the kernel of m₁, gives the identities of the cohomology category (a weak unit); and local regularity holds: Ob(C) is identified with the disjoint union of the k-points of countably many schemes S_i of finite type over k, over each S_i × S_i the HOMⁿ are algebraic vector bundles, and the m_n with n ≥ 2, for objects of one S_i, are morphisms of algebraic vector bundles. The bundles EXTⁱ = Hⁱ(HOM^•, m₁) have fibres Extⁱ(E, F)."
+      },
+      {
+       "name": "stackOfObjects",
+       "role": "definition",
+       "statement": "After a subdivision of Ob(C) in which isomorphic objects lie in one piece, there are countably many k-varieties Y_i with algebraic actions of GL(N_i) such that, for every field extension k′ of k, the isomorphism classes of objects of C over k′ correspond bijectively to ⊔_i Y_i(k′)/GL(N_i, k′), the stabiliser of a point being the unit group of Ext⁰(E, E) for its object E (KS08 §3.2, pp. 51–52, cited). The family (Y_i, GL(N_i))_i depends on choices, and other choices give an equivalent family (KS08 §3.2, p. 52)."
       },
       {
        "name": "3CYCategoriesAndPotentials",
@@ -2350,7 +2356,7 @@
      "id": "10.2",
      "kind": "construction",
      "name": "motivicMilnorFibre",
-     "statement": "Let k be a field of characteristic 0 and S a k-variety (DL01 p. 6; Definition 3.2.1, p. 9; Theorem 3.3.1, p. 10; Theorem 3.5.2, Definition 3.5.3, p. 12; Notation 3.5.4, p. 13; KS08 §4.3, p. 65, and p. 67). Monodromic Grothendieck rings. μ̂ is the limit of the μ_n. K₀^μ̂(Var_S) is generated by S-varieties with good μ̂-action, modulo scissor relations and [X × V] = [X × 𝔸ⁿ], for V the affine space of dimension n with any good μ̂-action, X × V with the diagonal action, and 𝔸ⁿ with the trivial action. M^μ̂_S = K₀^μ̂(Var_S)[𝕃⁻¹]. Motivic zeta function. For f : X → 𝔸¹ on a smooth X of pure dimension d, X_(n,1) is the space of n-jets γ with ord_t f(γ) = n and leading coefficient 1, with μ_n acting on the jet parameter. Z_f(T) = Σ_(n≥1) [X_(n,1)] 𝕃^(−nd) Tⁿ. Motivic Milnor fibre. Z_f(T) is rational (DL01 Theorem 3.3.1, cited), and S_f = −lim_(T→∞) Z_f(T) ∈ M^μ̂_(X₀), for X₀ = f⁻¹(0). S_(f,x) is its fibre at x ∈ X₀. Motivic vanishing cycle. S^φ_f = (−1)^(d−1)(S_f − [X₀]) and S^φ_(f,x) = (−1)^(d−1)(S_(f,x) − 1). KS08's Milnor fibre. For a 3CY object E, MF(E) = MF₀(W^min_E) is the motivic Milnor fibre of W^min_E at the origin of Ext¹(E, E).",
+     "statement": "Let k be a field of characteristic 0 and S a k-variety (DL01 p. 6; Definition 3.2.1, p. 9; Theorem 3.3.1, p. 10; Theorem 3.5.2, Definition 3.5.3, p. 12; Notation 3.5.4, p. 13; KS08 §4.3, pp. 65–67, with footnote 15, p. 67). Monodromic Grothendieck rings. μ̂ is the limit of the μ_n. K₀^μ̂(Var_S) is generated by S-varieties with good μ̂-action, modulo scissor relations and [X × V] = [X × 𝔸ⁿ], for V the affine space of dimension n with any good μ̂-action, X × V with the diagonal action, and 𝔸ⁿ with the trivial action. M^μ̂_S = K₀^μ̂(Var_S)[𝕃⁻¹]. Motivic zeta function. For f : X → 𝔸¹ on a smooth X of pure dimension d, X_(n,1) is the space of n-jets γ with ord_t f(γ) = n and leading coefficient 1, with μ_n acting on the jet parameter. Z_f(T) = Σ_(n≥1) [X_(n,1)] 𝕃^(−nd) Tⁿ. Motivic Milnor fibre. Z_f(T) is rational (DL01 Theorem 3.3.1, cited), and S_f = −lim_(T→∞) Z_f(T) ∈ M^μ̂_(X₀), for X₀ = f⁻¹(0). S_(f,x) is its fibre at x ∈ X₀. Motivic vanishing cycle. S^φ_f = (−1)^(d−1)(S_f − [X₀]) and S^φ_(f,x) = (−1)^(d−1)(S_(f,x) − 1). KS08's Milnor fibre. For a 3CY object E, MF(E) = MF₀(W^min_E) is the motivic Milnor fibre of W^min_E at the origin of Ext¹(E, E). Here W^min_E is a formal germ, not a regular function. On n-jets through the origin only its terms of degree ≤ n matter, so the coefficients of the zeta function at the origin are defined as above, and rationality and the resolution formula hold for formal germs (KS08 §4.3, p. 66, and footnote 15, p. 67). A formal change of coordinates fixing the origin permutes these jets and keeps the order and the leading coefficient of W^min_E along each, so MF(E) does not depend on the coordinates in which W^min_E is written. For the zero series no jet has finite order, the Milnor fibre is empty and MF₀(0) = 0 (KS08 §4.3, p. 66); so MF(E) = 0 when Ext¹(E, E) = 0.",
      "hypotheses": [
       "k a field of characteristic 0",
       "S a k-variety",
@@ -2358,7 +2364,7 @@
      ],
      "locator": {
       "source": "DL01",
-      "where": "p. 6; Definition 3.2.1, p. 9; Theorem 3.3.1, p. 10; Theorem 3.5.2, Definition 3.5.3, p. 12; Notation 3.5.4, p. 13; KS08 §4.3, p. 65, and p. 67"
+      "where": "p. 6; Definition 3.2.1, p. 9; Theorem 3.3.1, p. 10; Theorem 3.5.2, Definition 3.5.3, p. 12; Notation 3.5.4, p. 13; KS08 §4.3, pp. 65–67, with footnote 15, p. 67"
      },
      "prerequisites": [
       "target:0.3",
@@ -2390,7 +2396,7 @@
       {
        "name": "KS08SMilnorFibre",
        "role": "definition",
-       "statement": "For a 3CY object E, MF(E) = MF₀(W^min_E) is the motivic Milnor fibre of W^min_E at the origin of Ext¹(E, E)."
+       "statement": "For a 3CY object E, MF(E) = MF₀(W^min_E) is the motivic Milnor fibre of W^min_E at the origin of Ext¹(E, E). Here W^min_E is a formal germ, not a regular function. On n-jets through the origin only its terms of degree ≤ n matter, so the coefficients of the zeta function at the origin are defined as above, and rationality and the resolution formula hold for formal germs (KS08 §4.3, p. 66, and footnote 15, p. 67). A formal change of coordinates fixing the origin permutes these jets and keeps the order and the leading coefficient of W^min_E along each, so MF(E) does not depend on the coordinates in which W^min_E is written. For the zero series no jet has finite order, the Milnor fibre is empty and MF₀(0) = 0 (KS08 §4.3, p. 66); so MF(E) = 0 when Ext¹(E, E) = 0."
       }
      ],
      "tests": [
@@ -2461,7 +2467,7 @@
      "id": "10.4",
      "kind": "construction",
      "name": "motivicDTInvariant",
-     "statement": "Let C be an ind-constructible 3CY category with orientation data, (Γ, ⟨·,·⟩, Q) a lattice with a skew form and a quadratic form on Γ_ℝ, cl : K₀(C) → Γ compatible with the forms, and σ a constructible stability structure compatible with Q (KS08 §2.2, p. 22 (strict sectors, rays included); §6.2: the ring D^μ, pp. 92–93; Definition 17, p. 93; the quantum torus, p. 94; A^mot_V, p. 95; Definition 18, p. 101; HAI24 §5.1). Motivic weight. w(E) = 𝕃^((1/2)Σ_(i≤1)(−1)^i dim Ext^i(E,E)) (1 − MF(E))(1 − MF₀(Q_E)) 𝕃^(−(1/2) rk Q_E). Here Q_E is a quadratic form representing the class h(E) defined by the orientation data. Q_E is not the quadratic summand of W_E in 10.1. Coefficients. D^μ = M^μ(Spec k)[𝕃^(−1/2), [GL(n)]⁻¹ : n ≥ 1]. Quantum torus. R_(Γ,D^μ) = ⊕_γ D^μ·ê_γ with ê_(γ₁)ê_(γ₂) = 𝕃^((1/2)⟨γ₁,γ₂⟩) ê_(γ₁+γ₂) and ê₀ = 1. R_V is its completion along the cone of a strict sector V ⊂ ℝ². Motivic DT invariant. A^mot_V = Σ_γ (∫_(C_(V,γ)) w) ê_γ, over the semistable objects with central charge in V. The family (A^mot_V) over strict sectors, rays included, is the motivic DT invariant. For γ with Z(γ) ≠ 0 and ℓ the ray ℝ_(>0)Z(γ), A^mot(γ), a notation of this roadmap, is the coefficient ∫_(C_(ℓ,γ)) w of ê_γ in A^mot_ℓ.",
+     "statement": "Let C be an ind-constructible 3CY category with orientation data, (Γ, ⟨·,·⟩, Q) a lattice with a skew form and a quadratic form on Γ_ℝ, cl : K₀(C) → Γ compatible with the forms, and σ a constructible stability structure compatible with Q (KS08 §2.2, p. 22 (strict sectors, rays included); §4.2, pp. 62–64 (equivariant motivic functions); §4.3, pp. 67–68 (the convolution product); §4.5 with Definition 12, pp. 73–75 (the equivalence relation); §5.1, pp. 77–79; §6.2: the ring D^μ and the integral, pp. 92–93; Definition 17, p. 93; the quantum torus, p. 94; A^mot_V, p. 95; Definition 18, p. 101; §6.4, pp. 102–103; HAI24 §5.1). Motivic weight. w(E) = 𝕃^((1/2)Σ_(i≤1)(−1)^i dim Ext^i(E,E)) (1 − MF(E))(1 − MF₀(Q_E)) 𝕃^(−(1/2) rk Q_E), with the products of M^μ(Spec k) below. Here Q_E is a quadratic form representing the class h(E) defined by the orientation data. Q_E is not the quadratic summand of W_E in 10.1. The weight is the element w of M^μ(Ob(C)) below whose value at a point of Y_i representing E is w(E): for a constructible choice of the Q_E, the maps E ↦ dim Extⁱ(E, E), E ↦ MF(E) and E ↦ MF₀(Q_E) are equivariant motivic functions on the Y_i, the second through the equivariant motivic Milnor fibre of the constructible family of potentials (KS08 §4.3, p. 68, and Definition 17, p. 93, cited). Coefficients. M^μ(Spec k) is the group M^μ̂_(Spec k) of 10.2, with μ = μ̂, under Looijenga's convolution product (KS08 §4.3, pp. 67–68), for which the motivic Thom–Sebastiani theorem 1 − MF(f ⊞ g) = (1 − MF(f))(1 − MF(g)) holds for formal germs f and g (KS08 Theorem 6, p. 68). It is not the product by fibre product of DL01 (p. 6). D^μ = M^μ(Spec k)[𝕃^(1/2), [GL(n)]⁻¹ : n ≥ 1], with (𝕃^(1/2))² = 𝕃. D̄^μ is the quotient of D^μ by the equivalence relation of KS08 §4.5 (Definition 12, p. 74), which identifies two classes when their images in the Grothendieck ring of pure motives modulo homological equivalence (MotivesAndAlgebraicCycles §§1.7 and 2.3), with 𝕃 inverted, agree. The motivic quantum torus and the invariants below have their coefficients in D̄^μ (KS08 pp. 92 and 94). Motivic functions on objects. For a constructible set Y with an action of an affine algebraic group G, M^(G,μ)(Y) is generated by the classes of G × μ̂-equivariant constructible maps Y′ → Y, with μ̂ acting through a finite quotient and trivially on Y, modulo [Y₁ ⊔ Y₂ → Y] = [Y₁ → Y] + [Y₂ → Y] and [Y₂ → Y] = [Y₁ × 𝔸^d → Y] for a G × μ̂-equivariant constructible vector bundle Y₂ → Y₁ of rank d, with the convolution product fibrewise over Y (KS08 §4.2, pp. 62–63, and §4.3, p. 68). With the (Y_i, GL(N_i)) of 10.1, M^μ(Ob(C)) = Π_i M^(GL(N_i),μ)(Y_i)[𝕃^(−1), 𝕃^(1/2)] (KS08 §6.2, p. 92). The value of a class [Y′ → Y_i] at a point y of Y_i is the class of the fibre over y. Integral. For a GL(N_i)-invariant constructible Z ⊆ Y_i and f ∈ M^μ(Ob(C)) whose component on Y_i is the class of a μ̂ × GL(N_i)-equivariant map X → Y_i, ∫_Z f = [X ×_(Y_i) Z]/[GL(N_i)] ∈ D^μ, with X ×_(Y_i) Z taken with its μ̂-action. Linearity in f and additivity in Z extend ∫ to all f and to finite unions of such Z in several Y_i (KS08 §6.2, pp. 92–93). Over an algebraically closed field and forgetting μ̂, [X ×_(Y_i) Z]/[GL(N_i)] is the class of the quotient stack [(X ×_(Y_i) Z)/GL(N_i)] in K(St/K) (6.1, Comparison). Quantum torus. For a commutative ring C with an invertible element 𝕃^(1/2), R_(Γ,C) = ⊕_γ C·ê_γ with ê_(γ₁)ê_(γ₂) = 𝕃^((1/2)⟨γ₁,γ₂⟩) ê_(γ₁+γ₂) and ê₀ = 1. The motivic quantum torus is R_(Γ,D̄^μ), and R_V is its completion along the cone of a strict sector V ⊂ ℝ². Motivic DT invariant. A^mot_V = Σ_γ (∫_(C_(V,γ)) w) ê_γ ∈ R_V, where C_(V,γ) is the set of semistable objects of class γ with central charge in V, a finite union of GL(N_i)-invariant constructible subsets of the Y_i, and each coefficient is taken in D̄^μ. There it depends only on the class of w in the quotient of M^μ(Ob(C)) by the equivalence relation of KS08 §4.5 (KS08 p. 95). The family (A^mot_V) over strict sectors, rays included, is the motivic DT invariant. For γ with Z(γ) ≠ 0 and ℓ the ray ℝ_(>0)Z(γ), A^mot(γ), a notation of this roadmap, is the coefficient ∫_(C_(ℓ,γ)) w of ê_γ in A^mot_ℓ.",
      "hypotheses": [
       "C an ind-constructible 3CY category with orientation data",
       "(Γ, ⟨·,·⟩, Q) a lattice with skew and quadratic forms",
@@ -2469,13 +2475,15 @@
      ],
      "locator": {
       "source": "KS08",
-      "where": "§2.2, p. 22 (strict sectors, rays included); §6.2: the ring D^μ, pp. 92–93; Definition 17, p. 93; the quantum torus, p. 94; A^mot_V, p. 95; Definition 18, p. 101; HAI24 §5.1"
+      "where": "§2.2, p. 22 (strict sectors, rays included); §4.2, pp. 62–64 (equivariant motivic functions); §4.3, pp. 67–68 (the convolution product); §4.5 with Definition 12, pp. 73–75 (the equivalence relation); §5.1, pp. 77–79; §6.2: the ring D^μ and the integral, pp. 92–93; Definition 17, p. 93; the quantum torus, p. 94; A^mot_V, p. 95; Definition 18, p. 101; §6.4, pp. 102–103; HAI24 §5.1"
      },
      "prerequisites": [
-      "target:6.2",
+      "target:6.1",
       "target:10.1",
       "target:10.2",
       "target:10.3",
+      "roadmap:MotivesAndAlgebraicCycles §1.7",
+      "roadmap:MotivesAndAlgebraicCycles §2.3",
       "roadmap:ScatteringDiagrams §0.3",
       "roadmap:ScatteringDiagrams §4.3",
       "tauceti:TauCeti.twistedMonoidAlgebra",
@@ -2485,22 +2493,32 @@
       {
        "name": "motivicWeight",
        "role": "definition",
-       "statement": "w(E) = 𝕃^((1/2)Σ_(i≤1)(−1)^i dim Ext^i(E,E)) (1 − MF(E))(1 − MF₀(Q_E)) 𝕃^(−(1/2) rk Q_E). Here Q_E is a quadratic form representing the class h(E) defined by the orientation data. Q_E is not the quadratic summand of W_E in 10.1."
+       "statement": "w(E) = 𝕃^((1/2)Σ_(i≤1)(−1)^i dim Ext^i(E,E)) (1 − MF(E))(1 − MF₀(Q_E)) 𝕃^(−(1/2) rk Q_E), with the products of M^μ(Spec k) below. Here Q_E is a quadratic form representing the class h(E) defined by the orientation data. Q_E is not the quadratic summand of W_E in 10.1. The weight is the element w of M^μ(Ob(C)) below whose value at a point of Y_i representing E is w(E): for a constructible choice of the Q_E, the maps E ↦ dim Extⁱ(E, E), E ↦ MF(E) and E ↦ MF₀(Q_E) are equivariant motivic functions on the Y_i, the second through the equivariant motivic Milnor fibre of the constructible family of potentials (KS08 §4.3, p. 68, and Definition 17, p. 93, cited)."
       },
       {
        "name": "coefficients",
        "role": "definition",
-       "statement": "D^μ = M^μ(Spec k)[𝕃^(−1/2), [GL(n)]⁻¹ : n ≥ 1]."
+       "statement": "M^μ(Spec k) is the group M^μ̂_(Spec k) of 10.2, with μ = μ̂, under Looijenga's convolution product (KS08 §4.3, pp. 67–68), for which the motivic Thom–Sebastiani theorem 1 − MF(f ⊞ g) = (1 − MF(f))(1 − MF(g)) holds for formal germs f and g (KS08 Theorem 6, p. 68). It is not the product by fibre product of DL01 (p. 6). D^μ = M^μ(Spec k)[𝕃^(1/2), [GL(n)]⁻¹ : n ≥ 1], with (𝕃^(1/2))² = 𝕃. D̄^μ is the quotient of D^μ by the equivalence relation of KS08 §4.5 (Definition 12, p. 74), which identifies two classes when their images in the Grothendieck ring of pure motives modulo homological equivalence (MotivesAndAlgebraicCycles §§1.7 and 2.3), with 𝕃 inverted, agree. The motivic quantum torus and the invariants below have their coefficients in D̄^μ (KS08 pp. 92 and 94)."
+      },
+      {
+       "name": "motivicFunctionsOnObjects",
+       "role": "definition",
+       "statement": "For a constructible set Y with an action of an affine algebraic group G, M^(G,μ)(Y) is generated by the classes of G × μ̂-equivariant constructible maps Y′ → Y, with μ̂ acting through a finite quotient and trivially on Y, modulo [Y₁ ⊔ Y₂ → Y] = [Y₁ → Y] + [Y₂ → Y] and [Y₂ → Y] = [Y₁ × 𝔸^d → Y] for a G × μ̂-equivariant constructible vector bundle Y₂ → Y₁ of rank d, with the convolution product fibrewise over Y (KS08 §4.2, pp. 62–63, and §4.3, p. 68). With the (Y_i, GL(N_i)) of 10.1, M^μ(Ob(C)) = Π_i M^(GL(N_i),μ)(Y_i)[𝕃^(−1), 𝕃^(1/2)] (KS08 §6.2, p. 92). The value of a class [Y′ → Y_i] at a point y of Y_i is the class of the fibre over y."
+      },
+      {
+       "name": "integral",
+       "role": "operation",
+       "statement": "For a GL(N_i)-invariant constructible Z ⊆ Y_i and f ∈ M^μ(Ob(C)) whose component on Y_i is the class of a μ̂ × GL(N_i)-equivariant map X → Y_i, ∫_Z f = [X ×_(Y_i) Z]/[GL(N_i)] ∈ D^μ, with X ×_(Y_i) Z taken with its μ̂-action. Linearity in f and additivity in Z extend ∫ to all f and to finite unions of such Z in several Y_i (KS08 §6.2, pp. 92–93). Over an algebraically closed field and forgetting μ̂, [X ×_(Y_i) Z]/[GL(N_i)] is the class of the quotient stack [(X ×_(Y_i) Z)/GL(N_i)] in K(St/K) (6.1, Comparison)."
       },
       {
        "name": "quantumTorus",
        "role": "definition",
-       "statement": "R_(Γ,D^μ) = ⊕_γ D^μ·ê_γ with ê_(γ₁)ê_(γ₂) = 𝕃^((1/2)⟨γ₁,γ₂⟩) ê_(γ₁+γ₂) and ê₀ = 1. R_V is its completion along the cone of a strict sector V ⊂ ℝ²."
+       "statement": "For a commutative ring C with an invertible element 𝕃^(1/2), R_(Γ,C) = ⊕_γ C·ê_γ with ê_(γ₁)ê_(γ₂) = 𝕃^((1/2)⟨γ₁,γ₂⟩) ê_(γ₁+γ₂) and ê₀ = 1. The motivic quantum torus is R_(Γ,D̄^μ), and R_V is its completion along the cone of a strict sector V ⊂ ℝ²."
       },
       {
        "name": "motivicDTInvariant",
        "role": "definition",
-       "statement": "A^mot_V = Σ_γ (∫_(C_(V,γ)) w) ê_γ, over the semistable objects with central charge in V. The family (A^mot_V) over strict sectors, rays included, is the motivic DT invariant. For γ with Z(γ) ≠ 0 and ℓ the ray ℝ_(>0)Z(γ), A^mot(γ), a notation of this roadmap, is the coefficient ∫_(C_(ℓ,γ)) w of ê_γ in A^mot_ℓ."
+       "statement": "A^mot_V = Σ_γ (∫_(C_(V,γ)) w) ê_γ ∈ R_V, where C_(V,γ) is the set of semistable objects of class γ with central charge in V, a finite union of GL(N_i)-invariant constructible subsets of the Y_i, and each coefficient is taken in D̄^μ. There it depends only on the class of w in the quotient of M^μ(Ob(C)) by the equivalence relation of KS08 §4.5 (KS08 p. 95). The family (A^mot_V) over strict sectors, rays included, is the motivic DT invariant. For γ with Z(γ) ≠ 0 and ℓ the ray ℝ_(>0)Z(γ), A^mot(γ), a notation of this roadmap, is the coefficient ∫_(C_(ℓ,γ)) w of ê_γ in A^mot_ℓ."
       }
      ],
      "tests": [
@@ -2512,7 +2530,12 @@
       {
        "name": "r_d_twisted_monoid_algebra",
        "kind": "computation",
-       "statement": "R_(Γ,D^μ) is the twisted monoid algebra `TauCeti.twistedMonoidAlgebra` of Γ for the bilinear, hence cocycle, twist (γ₁, γ₂) ↦ 𝕃^((1/2)⟨γ₁,γ₂⟩), which is ScatteringDiagrams §4.3 with q = 𝕃^(1/2)."
+       "statement": "R_(Γ,C) is the twisted monoid algebra `TauCeti.twistedMonoidAlgebra` of Γ over C for the bilinear, hence cocycle, twist (γ₁, γ₂) ↦ 𝕃^((1/2)⟨γ₁,γ₂⟩), which is ScatteringDiagrams §4.3 with q = 𝕃^(1/2)."
+      },
+      {
+       "name": "convolution_not_fibre_product",
+       "kind": "non-example",
+       "statement": "The product of M^μ(Spec k) is not DL01's. With the fibre product, (1 − [μ₂])² = 1 − 2[μ₂] + [μ₂ × μ₂] = 1, since μ₂ × μ₂ with the diagonal action is two copies of μ₂. But for k algebraically closed, x₁² + x₂² is xy in other linear coordinates, and the n-th coefficient of the zeta function of xy at the origin is (n − 1)(𝕃 − 1)𝕃ⁿ·𝕃^(−2n), so MF₀(xy) = 1 − 𝕃 and 1 − MF₀(x₁² + x₂²) = 𝕃. The Thom–Sebastiani formula, with 1 − MF₀(x²) = 1 − [μ₂] (10.2), holds for the convolution product only."
       },
       {
        "name": "every_factor_w_e_depends",
@@ -2522,7 +2545,12 @@
       {
        "name": "class_w_e_does_not",
        "kind": "compatibility",
-       "statement": "The class w(E) does not depend on the representative Q_E of h(E), since (1 − MF₀(Q))𝕃^(−rk Q/2) depends only on the class (KS08, after Definition 17)."
+       "statement": "In the quotient of M^μ(Ob(C)) by the equivalence relation of KS08 §4.5, the class of w does not depend on the representative Q_E of h(E): there (1 − MF₀(Q))𝕃^(−rk Q/2) depends only on the rank of Q and its determinant modulo squares (KS08 §5.1, pp. 78–79, and p. 93 after Definition 17). This is why the invariants are taken in D̄^μ: KS08 expects that a₁x₁² + a₂x₂² and a′₁x₁² + a′₂x₂² with a₁a₂ = a′₁a′₂ can have different classes before the quotient (KS08 Question 1, p. 78)."
+      },
+      {
+       "name": "one_spherical_object_quantum_dilogarithm",
+       "kind": "computation",
+       "statement": "One spherical object (KS08 §6.4, pp. 102–103). Let C be generated by a spherical object E over k, Ext^•(E, E) = k ⊕ k[−3], with Γ = ℤγ₁ for γ₁ = cl(E), the zero skew form and the orientation data of KS08 §6.4. Let Z(γ₁) = z with Im z > 0, and V a strict sector containing z with arguments in (0, π). Then C_(V,nγ₁) is the one isomorphism class E^(⊕n). Its Ext¹ is 0, so W^min = 0 and MF = 0; the orientation factor is 1; and Σ_(i≤1)(−1)^i dim Ext^i = dim Ext⁰ = n². So w(E^(⊕n)) = 𝕃^(n²/2). Its orbit in some Y_i is GL(N_i)/GL(n), and GL(n) is special, so the integral is 𝕃^(n²/2)[GL(N_i)/GL(n)]/[GL(N_i)] = 𝕃^(n²/2)/[GL(n)], and A^mot_V = Σ_(n≥0) 𝕃^(n²/2)ê_(nγ₁)/[GL(n)], the quantum dilogarithm. Summing w over the isomorphism classes instead would give the coefficient 𝕃^(n²/2), which differs from the integral already for n = 1, by the factor [GL(1)] = 𝕃 − 1."
       }
      ]
     }
@@ -2910,7 +2938,7 @@
     "§5.1",
     "§7.3"
    ],
-   "what": "Rigidification and Picard stacks (4.4, 5.4)."
+   "what": "Rigidification of an algebraic stack locally of finite presentation along a closed subgroup of the inertia, flat and finitely presented over it, and Picard stacks (4.4, 5.4)."
   },
   {
    "roadmap": "AlgebraicModuliForArithmeticGeometryPartII",
@@ -2997,9 +3025,11 @@
   {
    "roadmap": "MotivesAndAlgebraicCycles",
    "sections": [
+    "§1.7",
+    "§2.3",
     "§4.20"
    ],
-   "what": "The Grothendieck ring of varieties and 𝕃 (6.1, 10.2)."
+   "what": "The Grothendieck ring of varieties and 𝕃 (6.1, 10.2); motives modulo an adequate relation and homological equivalence, for the quotient D̄^μ (10.4)."
   },
   {
    "roadmap": "JetSchemesAndArcSpaces",

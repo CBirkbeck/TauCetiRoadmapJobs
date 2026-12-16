@@ -351,7 +351,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v2; numbering and page references as in this version"
-cited_for = ["4.1", "5.4"]
+cited_for = ["4.1", "4.4", "5.4"]
 
 [[source]]
 id = "AHLH23"
@@ -582,7 +582,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v1; numbering and page references as in this version"
-cited_for = ["10.2"]
+cited_for = ["10.2", "10.4"]
 
 [[source]]
 id = "PAD23"
