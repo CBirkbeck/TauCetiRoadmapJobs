@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticDirichletSeriesPartII~16",
+  "head": "3ec8b4d11b80619b3d8da9e5050bcb8b31782d1c",
+  "pr": 6696,
+  "folder": "ArithmeticDirichletSeriesPartII",
+  "date": "2026-12-16",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 181 changed lines since 2eed295. Checked the new sections 0.1b (Landau's theorem, hasLaplace_landau) and 4.1a (counting-function transform for coefficients of any sign), and the edits to the overview, Conventions, Scope, supplier contracts, references and the 2.2a rename. All Checks and the 4.1a counterexample were recomputed; the seeded target 0.1b was checked against landau1905 (p. 548, pp. 547-548, pp. 536-537) and Delange p. 213 for 4.1. Findings: both new sections plan as owned open targets theorems the pinned Tau Ceti proves (LaplaceTransform/Landau.lean, LSeries/SummatoryMellin.lean); a derivation of both from the pin elaborates with no sorry. 0.1b also duplicates PositivityOfDirichletSeriesWithKernels 6.3 on main. The previous C01 is repaired and N01 is carried. Automatic checks all passed. Suggested.lean elaborates with 20 sorry warnings only. Depcheck: 0 problems.",
+  "text": "0ccd85454734e028",
+  "supplier_gaps": "add"
+ }
+}
