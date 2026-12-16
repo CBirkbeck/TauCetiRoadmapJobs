@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MeanCurvatureFlowDictionary~4",
+  "head": "77f6fb65e3b527ee8c7290b8457f1ebb1e44bf69",
+  "pr": 6329,
+  "folder": "MeanCurvatureFlowDictionary",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review of the head after a 415-line change. Whole README read and every statement recomputed (table in the report); 46 source locators checked in 9 cached texts, covering the fifteen seeded sections and the new sections 1.6, 2.6, 3.7, 5.6 and the limit-flow and locally-smooth-convergence additions; 27 supplier sections resolved on main (Varifolds 3.2a and 6.3b, GeometricCurrents G4e and G4f among them); Tau Ceti and Mathlib declarations opened at the pins; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with eight sorry warnings, no statement closes by one tactic, no binder lost. Small corrections: description written for the earlier head; one Lee-Zhu locator in 5.6; boundaryless hypothesis of Varifolds 3.2a in 1.4 and 4.1. Not verifiable: Ilmanen's memoir (uncertified), Lee-Zhu footnote 3 (OCR).",
+  "text": "5a062a55488a9a79",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "77f6fb65e3b527ee8c7290b8457f1ebb1e44bf69",
+   "head": "c0977d2873aed1e3e4a8a84f7be89df409c3e190",
+   "findings": 3,
+   "lines": 27,
+   "folders": [
+    "MeanCurvatureFlowDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
