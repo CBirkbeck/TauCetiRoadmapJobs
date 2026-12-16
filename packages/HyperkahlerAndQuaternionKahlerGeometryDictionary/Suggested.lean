@@ -1,6 +1,7 @@
 module
 
-import TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection
 import TauCeti.Geometry.Manifold.Riemannian.AlmostComplex
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Hom
@@ -23,28 +24,44 @@ together with the few definitions their statements need.
    complex structures from the forms.
 2. **Ricci-flatness** (README §1.1). A hyperkähler metric is Ricci-flat
    (`IsHyperkahler.ricciTensor_eq_zero`).
-3. **Freeness of the ADHM action** (README §7.1). For `t ≠ 0` the unitary group `U(n)` acts freely
+3. **Gibbons–Hawking closedness** (README §3.1). Over an oriented Riemannian 3-manifold with closed
+   1-forms `α₀, α₁, α₂` forming a positively oriented orthonormal coframe, a smooth function `V`
+   and a connection form `θ` on a smooth principal circle bundle, the three forms
+   `α_a ∧ θ + V α_(a+1) ∧ α_(a+2)` (indices mod 3) on the total space are closed exactly when
+   `dθ = ∗dV` (`gibbonsHawking_isClosed_iff`); `θ` is read in `ℝ` through any non-zero linear
+   functional on the Lie algebra of `Circle`.
+4. **Freeness of the ADHM action** (README §7.1). For `t ≠ 0` the unitary group `U(n)` acts freely
    on the level `μ_ℝ = (t/2i)·1` of the real moment map on the ADHM data space `ADHMData n r`
    (`ADHMData.eq_one_of_unitaryAction_eq`), hence on the ADHM level and on its centred version.
 
 Headline theorems of the README that are not statable at the pins, and what each lacks:
 
 * the **hyperkähler quotient** (README §2.2), and with it the statement that the ADHM quotient at
-  `t ≠ 0` is a hyperkähler manifold of dimension `4nr` (README §7.1): the pins build the quotient
-  of a regular level by a free proper action only for a single equivariant moment map
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientChartedSpace`), with a charted
-  structure built from regularity proofs; the level of a triple of moment maps carries no smooth
-  action of the group at the pins, so its quotient and the forms on it cannot be named;
-* the **Gibbons–Hawking construction** (README §3.1) and the smooth extension of the multi-centre
-  metrics (README §3.2): the pins have topological principal bundles (`TauCeti.PrincipalBundle`)
-  but no smooth principal circle bundle with a connection 1-form;
+  `t ≠ 0` is a hyperkähler manifold of dimension `4nr` (README §7.1): the pins have the quotient
+  manifold theorem for a free proper smooth action on a boundaryless manifold
+  (`ProperSMul.orbitRelQuotientChartedSpace`) and apply it to the level of a single equivariant
+  moment map (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientChartedSpace`), with a
+  charted structure built from regularity proofs; the level of a triple of moment maps carries no
+  smooth action of the group at the pins, so its quotient and the forms on it cannot be named;
+* the **hyperkähler metric of the Gibbons–Hawking construction** (README §3.1), the statement that
+  the closed triple of headline 3 is the Kähler triple of a hyperkähler structure for the metric
+  `V g + V⁻¹θ²` on the total space: that metric would be a Riemannian metric built on the
+  total space from the forms, whose positive definiteness and smoothness are theorems of their own
+  (through the splitting of each tangent space by `θ`), a construction rather than a simple
+  definition, and the pins have no metric determined by a definite triple (README §0.2, §1.2);
 * the **quaternion-Kähler structure** of quaternionic hyperbolic space and of its quotients
-  (README §6.1–§6.2): the pins have no smooth subbundle of the endomorphism bundle `End(TM)`, so a
-  parallel rank-3 subbundle locally spanned by complex structures cannot be stated.
+  (README §6.1–§6.2): the pins have no quaternionic hyperbolic space as a Riemannian manifold,
+  neither the unit ball of `ℍ^m` with the metric of the ball model nor the symmetric space
+  `Sp(m, 1)/(Sp(m) × Sp(1))` (Tau Ceti has the Lie algebra `TauCeti.quaternionicUnitaryLieAlgebra`
+  of `Sp(p, q)`, not the group or its symmetric space); this space is the object of
+  RealSemisimpleLieGroups §5.8. The predicate of README §6.1 itself can be written at the pins,
+  with `TauCeti.HasLocalContMDiffSubbundleFrames` for the family of subspaces of `End(TM)` and
+  `CovariantDerivative.hom` for parallelism.
 
-The remaining layers are definitions (definite triples, gravitational instantons and their model
-ends, special Kähler structures, monopole moduli spaces) whose theorems are the facts that make
-them meaningful; they stay in the README.
+The smooth extension of the multi-centre metrics over their centres (README §3.2) and the
+remaining layers, which are definitions (definite triples, gravitational instantons and their
+model ends, special Kähler structures, monopole moduli spaces) whose theorems are the facts that
+make them meaningful, stay in the README as targets.
 -/
 
 open Bundle Matrix
@@ -92,8 +109,9 @@ structure IsHyperkahler [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 /-- **§1.1. The closed-triple criterion**, in its metric form (Hit92, Theorem 2, states it for the
 forms alone, which determine the metric and the structures by README §0.1). Three metric-orthogonal
 smooth almost complex structures with `J₁J₂ = J₃` form a hyperkähler structure exactly when their
-three Kähler forms `ω_a(u, v) = g(J_a u, v)` are closed. Route: `σ = ω₂ + iω₃` is of type `(2, 0)` for `J₁`
-with kernel the `−i`-eigenbundle, so its closedness makes that eigenbundle involutive and the
+three Kähler forms `ω_a(u, v) = g(J_a u, v)` are closed. Route: `σ = ω₂ + iω₃` is of type
+`(2, 0)` for `J₁` with kernel the `−i`-eigenbundle, so its closedness makes that eigenbundle
+involutive and the
 Nijenhuis tensor of `J₁` vanish (Tau Ceti's
 `TauCeti.SmoothAlmostComplexStructure.isInvolutiveComplexDistribution_eigenspace_neg_I_iff`); with
 `ω₁` closed, `J₁` is parallel by
@@ -124,6 +142,55 @@ theorem IsHyperkahler.ricciTensor_eq_zero [T2Space M]
   sorry
 
 end Hyperkahler
+
+/-! ## Layer 3: the Gibbons–Hawking construction -/
+
+section GibbonsHawking
+
+open TauCeti TauCeti.SmoothForm
+
+/-- **§3.1. The Gibbons–Hawking closedness criterion** (SZ24 §3.1.1; CVZ24 (2.6)–(2.10)). Let `B`
+be an oriented Riemannian 3-manifold with closed 1-forms `α₀, α₁, α₂` forming a positively
+oriented orthonormal coframe at every point (a flat 3-manifold with parallel coordinate forms,
+such as an open subset of `ℝ³/Λ` with `dx₁, dx₂, dx₃`), `V` a smooth function on `B`, and `θ` a
+connection form on a smooth principal `Circle`-bundle `π : P → B`, read in `ℝ` through a non-zero
+linear functional `ℓ` on the Lie algebra of `Circle`. Then the three 2-forms
+`ω_a = π*α_a ∧ θ + π*(V α_(a+1) ∧ α_(a+2))` on the total space (indices mod 3) are closed exactly
+when `dθ = π*(∗dV)`. Route: as the `α_a` are closed, `dω_a = π*α_a ∧ (π*(∗dV) − dθ)`, since
+`dV ∧ α_(a+1) ∧ α_(a+2) = α_a ∧ ∗dV` in the orthonormal coframe; and `π*α₀, π*α₁, π*α₂, θ` form a
+coframe of the total space, because `θ` does not vanish on the fundamental vector fields, so a
+2-form whose wedge with each `π*α_a` vanishes is zero. -/
+theorem gibbonsHawking_isClosed_iff
+    {EB HB B : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
+    [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} [TopologicalSpace B]
+    [ChartedSpace HB B] [IsManifold IB ∞ B]
+    [RiemannianBundle (fun b : B ↦ TangentSpace IB b)]
+    [IsContMDiffRiemannianBundle IB ∞ EB (fun b : B ↦ TangentSpace IB b)]
+    (o : Manifold.Orientation IB B (Fin 3))
+    (α : Fin 3 → SmoothForm IB B ℝ 1) (hα : ∀ a, (α a).IsClosed)
+    (horth : ∀ (b : B) (a c : Fin 3),
+      alternatingFormInner (TangentSpace IB b) 1 ((α a).val b) ((α c).val b) =
+        if a = c then 1 else 0)
+    (hvol : ∀ b : B, (wedge (wedge (α 0) (α 1)) (α 2)).val b = riemannianVolumeForm o b)
+    {P : B → Type*} [TopologicalSpace (TotalSpace Circle P)] [∀ b, TopologicalSpace (P b)]
+    [FiberBundle Circle P] [∀ b, MulAction Circleᵐᵒᵖ (P b)] [PrincipalBundle Circle P]
+    [ContMDiffFiberBundle ∞ Circle P IB (𝓡 1)]
+    {θ : SmoothForm (IB.prod (𝓡 1)) (ManifoldTotalSpace Circle P) (EuclideanSpace ℝ (Fin 1)) 1}
+    (hθ : PrincipalBundle.IsConnectionForm θ)
+    (ℓ : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ) (hℓ : ℓ ≠ 0) (V : C^∞⟮IB, B; ℝ⟯) :
+    (∀ a : Fin 3,
+      (wedge (mpullback (ManifoldTotalSpace.proj Circle P)
+          (ManifoldTotalSpace.contMDiff_proj ∞ Circle P IB (𝓡 1)) (α a)) (mapCoeff ℓ θ) +
+        mpullback (ManifoldTotalSpace.proj Circle P)
+          (ManifoldTotalSpace.contMDiff_proj ∞ Circle P IB (𝓡 1))
+          (funSMulₗ V (wedge (α (a + 1)) (α (a + 2))))).IsClosed) ↔
+      mextDerivₗ (IB.prod (𝓡 1)) 1 (mapCoeff ℓ θ) =
+        mpullback (ManifoldTotalSpace.proj Circle P)
+          (ManifoldTotalSpace.contMDiff_proj ∞ Circle P IB (𝓡 1))
+          (hodgeStar o (by norm_num : 0 + 1 + 2 = 3) (mextDerivₗ IB 0 (ofFunction V))) := by
+  sorry
+
+end GibbonsHawking
 
 /-! ## Layer 7: the ADHM quotient -/
 

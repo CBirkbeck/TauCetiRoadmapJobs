@@ -218,7 +218,7 @@ locator = "§1"
 licence_class = "none"
 status = "uncertified"
 accessed = "2026-12-16"
-version_note = "Cited by locator only. The DOI resolves to the publisher's paywall. EuDML (doc 142905) links a GDZ scan, but the service reached only the GDZ viewer page and read no text. The quaternion-Kähler structure as Hum26 needs it is read in Hum26 §2.3.2."
+version_note = "Cited by locator only. The DOI resolves to the publisher's paywall. EuDML (doc 142905) links a GDZ scan, but the service reached only the GDZ viewer page and read no text. The bundle Q of local complex structures is read in Hum26 §2.3.2, and the description by holonomy in Sp(m)·Sp(1) in Hit92 §9.2."
 cited_for = ["6.1"]
 
 [[source]]
@@ -236,7 +236,7 @@ sha256 = "ce0e67e75e3d9ea4dbbe14322e9489c132aa54609874f9c9f837a20d9ed12ec3"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
-cited_for = ["0.1", "1.1", "1.3", "2.1", "2.2", "3.2", "7.2"]
+cited_for = ["0.1", "1.1", "1.3", "2.1", "2.2", "3.2", "6.1", "7.2"]
 
 [[source]]
 id = "Bes87"

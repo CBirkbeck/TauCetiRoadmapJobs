@@ -29,7 +29,8 @@ Three theorems show what the definitions say.
    are pointwise a standard quaternionic triple define a hyperkähler structure exactly when they
    are closed. A hyperkähler metric is Ricci-flat.
 2. **Quotients.** If a Lie group acts freely and properly on a level, at a value fixed by the
-   coadjoint action, of a hyperkähler moment map on a hyperkähler 4n-manifold, that level is a
+   coadjoint action, of a hyperkähler moment map on a hyperkähler 4n-manifold without boundary and
+   second countable, that level is a
    submanifold and its quotient is hyperkähler of dimension 4n − 4 dim G. For every real t ≠ 0
    the unitary group U(n) acts freely on the level of the ADHM moment maps at the real value t,
    so the ADHM quotient is a hyperkähler manifold of dimension 4nr.
@@ -38,8 +39,9 @@ Three theorems show what the definitions say.
    triple for the metric V g + V⁻¹θ² exactly when dθ = ∗dV; with V = 1/(2r) on the bundle of
    degree −1 it is flat ℝ⁴ minus a point.
 
-**How it sits in Tau Ceti.** Kähler structures, compatible forms, Hodge stars and self-dual forms
-come from Tau Ceti, and ComplexKahlerGeometry identifies Kähler with parallel complex structures.
+**How it sits in Tau Ceti.** Kähler structures, compatible forms, Hodge stars and self-dual forms,
+and connection forms on smooth principal bundles with their curvature, come from Tau Ceti, and
+ComplexKahlerGeometry identifies Kähler with parallel complex structures.
 HamiltonianReduction supplies moment maps, regular levels and form descent for the quotients;
 SmoothBundlesConnections supplies free proper quotients, circle bundles, connections and gauge
 groups for the Gibbons–Hawking and monopole layers; RiemannianGeometry supplies curvature,
@@ -85,9 +87,16 @@ in which those results are stated.
 - **Circle bundles and connections.** The circle is ℝ/2πℤ, acting with generator ∂_φ. A
   connection on a principal circle bundle P → B is a real 1-form θ with θ(∂_φ) = 1, invariant
   under the action, and its curvature is the 2-form F on B with dθ = π*F (SmoothBundlesConnections
-  B3.1 and B4.1 in their real identification). The Chern number over a closed oriented surface S
-  is (1/2π)∫_S F (SmoothBundlesConnections B6.2–B6.3). The fibre of P through a point has length
-  2π/√V in the metric of Layer 3.
+  B3.1 and B4.1 in their real identification). On the charted total space of a smooth principal
+  `Circle`-bundle this is Tau Ceti's `TauCeti.PrincipalBundle.IsConnectionForm`, a form with values
+  in the Lie algebra of `Circle`, read in ℝ through a linear functional. The Chern number over a
+  closed oriented surface S is (1/2π)∫_S F (SmoothBundlesConnections B6.2–B6.3). The fibre of P
+  through a point has length 2π/√V in the metric of Layer 3. Sign witness: with q = z₁ + jz₂, the
+  action q ↦ qe^(it) is (z₁, z₂) ↦ (z₁e^(it), z₂e^(it)), so the bundle q ↦ ½qiq̄ of §3.1 over the
+  sphere |y| = ½ is the Hopf bundle of SmoothBundlesConnections B6.2, with the same connection
+  Im(z̄ dz) on the unit sphere. B6.2 finds ∫F = 2π for the orientation of ℂP¹ in which z ↦ [1 : z]
+  preserves orientation; the map [z₁ : z₂] ↦ ½qiq̄ sends ∂_u, ∂_v at z = 0 to −e₃, −e₂ at the point
+  (½, 0, 0), a negative frame for the sphere oriented as a boundary, so the Chern number is −1 here.
 - **Gibbons–Hawking orientation.** On an open set of ℝ³ or of a flat quotient ℝ³/Λ with parallel
   coordinates x₁, x₂, x₃, the base is oriented by dx₁ ∧ dx₂ ∧ dx₃ and ∗ is its flat Hodge star.
   The total space is oriented by dx₁ ∧ dx₂ ∧ dx₃ ∧ θ, and the triple is
@@ -127,8 +136,14 @@ in which those results are stated.
   `IsContMDiffRiemannianBundle`), its Levi-Civita connection is Mathlib's
   `CovariantDerivative.leviCivitaConnection`, and a section A of End(TM) is *parallel* when its
   covariant derivative for the induced connection on End(TM) (Tau Ceti's `CovariantDerivative.hom`)
-  vanishes. The statements of §1.1 are identities between tensors at each point, which hold at
-  boundary points as well; they are made for manifolds with boundary or corners too.
+  vanishes. The closed-triple criterion and the Ricci-flatness of §1.1 and the closedness
+  criterion of §3.1 are identities between tensors at each point, which hold at boundary points as
+  well; they are made for manifolds with boundary or corners too. Every other statement about
+  manifolds is made for manifolds without boundary that are second countable, the setting of
+  HamiltonianReduction (its Conventions 2) and of SmoothBundlesConnections B1.4, except where a
+  manifold with boundary is named as such (the closed domain {r ≥ R} of §4.2). Without these
+  hypotheses the regular-level atlas and the free proper quotient theorem fail at boundary points
+  (Check of §2.2), and a closed half-space of ℝ⁴ would be a gravitational instanton (§4.1).
 
 ## Layer 0: quaternionic linear algebra
 
@@ -203,8 +218,9 @@ compatible complex structure exactly when it is self-dual or anti-self-dual of n
 **Checks.**
 
 - The standard triple with μ = dx₀ ∧ dx₁ ∧ dx₂ ∧ dx₃ has Q = Id, so g_ω is Euclidean.
-- Scaling: cω has matrix c²Q and det(c²Q)^(1/3) = c² det(Q)^(1/3), so the volume form is
-  multiplied by c² and g_(cω) = c g_ω (volume scales as the square of a metric in dimension 4).
+- Scaling: for c ≠ 0, cω has matrix c²Q and det(c²Q)^(1/3) = c² det(Q)^(1/3), so the volume form
+  is multiplied by c² and g_(cω) = |c| g_ω (volume scales as the square of a metric in dimension
+  4); for c = −1 the triple −ω has the metric of ω.
   2·(standard) has Q = 4Id, normalised matrix Id, and is the hyperkähler triple of the metric
   2g_Euclid.
 - A rotation A ∈ SO(3) gives AQAᵀ with the same determinant and the same metric; A = diag(1, 1, −1)
@@ -233,7 +249,9 @@ structures; Tau Ceti compact symplectic groups.
 Let (M, g) be a smooth Riemannian manifold, with Levi-Civita connection ∇ (Conventions). Define
 `IsHyperkahler`: three smooth almost complex structures I, J, K (J₁, J₂, J₃ in the formal
 statements) form a *hyperkähler structure* on (M, g) when each is g-orthogonal, IJ = K, and each is ∇-parallel (CVZ24,
-Definition 1.1, in dimension 4; Hit92 §2.1). By §0.1, dim M is then a multiple of 4. Equivalently
+Definition 1.1, in dimension 4; Hit92 §2.1). The conditions on K follow from those on I and J and
+IJ = K (g(IJu, IJv) = g(Ju, Jv) = g(u, v), and ∇K = (∇I)J + I(∇J)); they are listed so that the
+three structures enter alike. By §0.1, dim M is then a multiple of 4. Equivalently
 (g, I), (g, J), (g, K) are Kähler in the sense of ComplexKahlerGeometry §6.1 and IJ = K: by Tau
 Ceti's `TauCeti.SmoothTwoForm.Compatible.isKahler_iff_leviCivita_hom_eq_zero`, an orthogonal almost
 complex structure is Levi-Civita-parallel exactly when its Kähler form is closed and its Nijenhuis
@@ -390,9 +408,10 @@ HamiltonianReduction §R1.3, with (ω₁, ω₂, ω₃) = (ω_I, ω_J, ω_K) (Hi
 
 ### 2.2 The hyperkähler quotient
 
-Let (X⁴ⁿ, g, I, J, K) be hyperkähler, G a Lie group acting smoothly and preserving the triple, μ a
-hyperkähler moment map, and ζ ∈ 𝔤* ⊗ ℝ³ coadjoint-fixed. Suppose G acts freely and properly on
-Z = μ⁻¹(ζ). Prove (Hit92, Theorem 3; HKLR87 §3, uncertified):
+Let (X⁴ⁿ, g, I, J, K) be hyperkähler, with X without boundary and second countable (Conventions), G
+a Lie group acting smoothly and preserving the triple, μ a hyperkähler moment map, and
+ζ ∈ 𝔤* ⊗ ℝ³ coadjoint-fixed. Suppose G acts freely and properly on Z = μ⁻¹(ζ). Prove (Hit92,
+Theorem 3; HKLR87 §3, uncertified):
 
 - **Regularity.** μ is a submersion at every point of Z: by §2.1 the map
   𝔤³ → T_xX, (ξ₁, ξ₂, ξ₃) ↦ Iξ₁·x + Jξ₂·x + Kξ₃·x is injective when 𝔤_x = 0, so dμ_x is onto. Z,
@@ -401,7 +420,10 @@ Z = μ⁻¹(ζ). Prove (Hit92, Theorem 3; HKLR87 §3, uncertified):
   𝔤* ⊗ ℝ³, is a submanifold of dimension 4n − 3 dim G with tangent space
   T_xZ = 𝔤·x ⊕ H_x, where H_x = (𝔤·x + I𝔤·x + J𝔤·x + K𝔤·x)^⊥.
 - **Quotient.** Q = Z/G is a manifold of dimension 4n − 4 dim G and π : Z → Q is a principal
-  G-bundle, by the free proper quotient theorem of SmoothBundlesConnections B1.4. The horizontal
+  G-bundle, by the free proper quotient theorem of SmoothBundlesConnections B1.4; at the pins,
+  Tau Ceti's slice charts `ProperSMul.orbitRelQuotientChartedSpace` and
+  `ProperSMul.instIsManifoldOrbitRelQuotient` make the orbit space of a free proper smooth action
+  on a boundaryless manifold a smooth manifold of that dimension. The horizontal
   space H_x is invariant under I, J and K, and dπ_x maps it isomorphically onto T_(π x)Q.
 - **Descended structure.** Each i*ω_a is closed, G-invariant and basic, and its kernel on T_xZ is
   exactly 𝔤·x = ker dπ_x. Indeed, if v ∈ T_xZ and ω_a(v, ·) vanishes on T_xZ, then I_a v lies in
@@ -421,7 +443,8 @@ The level is a regular level of the combined map μ, not of a single μ_a, so Ha
 B1.4 and the descent of §R3.0) directly.
 
 *Needs:* §1.1, §2.1; HamiltonianReduction §R3.0; SmoothBundlesConnections B1.4;
-RiemannianGeometry §1.3; Tau Ceti `TauCeti.regularLevelChartedSpace`,
+RiemannianGeometry §1.3; Tau Ceti `ProperSMul.orbitRelQuotientChartedSpace`,
+`ProperSMul.instIsManifoldOrbitRelQuotient`, `TauCeti.regularLevelChartedSpace`,
 `TauCeti.isManifold_regularLevel`, `TauCeti.range_mfderiv_coe_regularLevel`,
 `TauCeti.isSmoothEmbedding_coe_regularLevel`, `TauCeti.SmoothForm.descendedForm`,
 `TauCeti.SmoothTwoForm.isSymplectic_descendedForm_iff`.
@@ -441,6 +464,12 @@ RiemannianGeometry §1.3; Tau Ceti `TauCeti.regularLevelChartedSpace`,
   manifold: the freeness hypothesis is needed.
 - Dimension bookkeeping: forgetting the quotient by G leaves dimension 4n − 3 dim G, odd when
   dim G is odd, which carries no hyperkähler structure.
+- The boundary hypothesis is needed. On the closed unit ball of ℍ² with the flat triple, the
+  diagonal circle (q₁, q₂) ↦ (q₁e^(it), q₂e^(it)) and μ = −½(q₁iq̄₁ + q₂iq̄₂), take ζ = −½i. Since
+  |q_a iq̄_a| = |q_a|², |μ| ≤ ½|q|² ≤ ½, with equality only for |q| = 1 and q_a iq̄_a = |q_a|² i,
+  that is q₁, q₂ ∈ ℂ. So Z is the sphere {|q₁|² + |q₂|² = 1} of ℂ², of dimension 3 rather than
+  4·2 − 3 = 5, the action on it is free and dμ is onto there, and Z/S¹ = S² has dimension 2 rather
+  than 4. The open ball, without boundary, has Z = ∅.
 
 ### Examples
 
@@ -472,6 +501,13 @@ The *Gibbons–Hawking metric* is g = V(dx₁² + dx₂² + dx₃²) + V⁻¹θ�
   dx₃ ∧ θ.
 - **Closedness.** dω_i = −dx_i ∧ π*F + dV ∧ dx_j ∧ dx_k, so the triple is closed exactly when
   F = ∗dV. Then F is closed, so V is harmonic; and (P, g) with this triple is hyperkähler by §1.2.
+  The equivalence uses neither the positivity of V nor the flat geometry beyond its coframe, nor
+  the normalisation θ(∂_φ) = 1: it holds over every oriented Riemannian 3-manifold with closed
+  1-forms dx₁, dx₂, dx₃ forming a positively oriented orthonormal coframe, for every smooth V, and
+  for every non-zero constant multiple of a connection form, since dV ∧ dx_j ∧ dx_k = dx_i ∧ ∗dV and
+  π*dx₁, π*dx₂, π*dx₃, θ form a coframe of P (θ does not vanish on ∂_φ). In this form, with θ a
+  connection form of a smooth principal `Circle`-bundle read in ℝ through a non-zero linear
+  functional, it is `gibbonsHawking_isClosed_iff`.
 - **Existence.** For V positive and harmonic on B, a bundle with connection of curvature ∗dV
   exists exactly when the class of ∗dV/2π in H²(B; ℝ) is integral, and the connection is then
   unique up to gauge and the addition of flat connections (SmoothBundlesConnections B6.2, B6.5).
@@ -479,8 +515,13 @@ The *Gibbons–Hawking metric* is g = V(dx₁² + dx₂² + dx₃²) + V⁻¹θ�
   for the moment map of the Conventions. The metric has fibre length 2π/√V.
 
 *Needs:* Layer 1; SmoothBundlesConnections B3.1, B4.1, B6.2, B6.3, B6.5; DifferentialGeometry
-12.3; Mathlib `InnerProductSpace.HarmonicOnNhd`; Tau Ceti `TauCeti.SmoothForm.hodgeStar` and
-`TauCeti.SmoothForm.addDescend` (forms on ℝ³/Λ).
+12.3; Mathlib `InnerProductSpace.HarmonicOnNhd`, `Circle` with its Lie group structure; Tau Ceti
+`TauCeti.SmoothForm.hodgeStar` and `TauCeti.SmoothForm.addDescend` (forms on ℝ³/Λ),
+`TauCeti.PrincipalBundle.IsConnectionForm` and `TauCeti.PrincipalBundle.exists_isConnectionForm`
+(connection forms on the charted total space `TauCeti.ManifoldTotalSpace`),
+`TauCeti.SmoothForm.mpullback`, `TauCeti.SmoothForm.wedge`, `TauCeti.SmoothForm.mapCoeff`,
+`TauCeti.SmoothForm.funSMulₗ`, `TauCeti.mextDerivₗ`, `TauCeti.riemannianVolumeForm` and
+`TauCeti.alternatingFormInner`.
 
 **Checks.**
 
@@ -522,9 +563,13 @@ Hit92 §2.4 obtains Taub–NUT from its twistor space. Prove:
   P₀((1 + 2rh)⁻¹ − (1 + 2rh)) = −⟨qi, dq⟩²(2h + |q|²h²)/(1 + 2rh) is smooth; every other term is
   a product of smooth functions of q.
 - **Completeness.** X is complete and hyperkähler (§3.1, §1.1), with Kähler triple the extended
-  forms.
+  forms. Route for completeness: g ≥ V π*(dx₁² + dx₂² + dx₃²), and V ≥ a/|x| for |x| ≥ max_j |p_j|
+  with a = N/4 > 0 (and V ≥ c when c > 0), so a curve whose projection leaves every ball has length
+  at least ∫ (a/r)^(1/2) dr = ∞; the extended projection X → ℝ³ is proper, its fibres being the
+  circles and the added points, so closed bounded subsets of X are compact and the Riemannian
+  distance is complete (Mathlib `complete_of_proper`).
 
-*Needs:* §3.1; SmoothBundlesConnections B6.2, B6.5.
+*Needs:* §3.1; SmoothBundlesConnections B6.2, B6.5; Mathlib `complete_of_proper`.
 
 **Checks.**
 
@@ -743,7 +788,8 @@ g_(κ₀) and ω^(κ₀) be the quotient of this Gibbons–Hawking metric and tr
 κ₀ and L* is this quotient with the metric L²g_(κ₀) and the triple L²ω^(κ₀), and with the function
 r (CVZ24 §2.1, (2.1)–(2.10) and the rescaling after them, and Definition 1.8; SZ24,
 Definition 6.12, type I*_ν, which has no scale parameter and no constant: its potential 2ν·log r,
-over a circle factor of length 1 so that the bundle has degree 2ν, is the model here with
+taken over a circle factor of length 1 (the source fixes no length; 1 is the length for which the
+bundle has degree 2ν), is the model here with
 L = (2π)^(−1/2) and κ₀ = −(ν/π)·log 2π, by the rescaling V' = V/L², x' = L²x, as in the Checks of §4.8).
 Prove:
 
@@ -973,7 +1019,10 @@ LengthSpacesAndPointedLimitsDictionary §3.5 and §4.5 here (Checks only).
 Let (M, g) be a Riemannian manifold of dimension 4m with m ≥ 2. A *quaternion-Kähler structure*
 is a rank-3 smooth subbundle Q ⊂ End(TM) that is parallel for the connection induced by the
 Levi-Civita connection and is locally spanned by g-orthogonal almost complex structures J₁, J₂ and
-J₃ = J₁J₂ (Hum26 §2.3.2; Sal82 §1 and Bes87 Chapter 14, uncertified). The *unit sphere bundle*
+J₃ = J₁J₂ (Sal82 §1 and Bes87 Chapter 14, uncertified; Hit92 §9.2 describes these manifolds by
+holonomy in Sp(m)·Sp(1), which by the holonomy principle is the existence of such a parallel Q;
+Hum26 §2.3.2 uses the bundle Q of local structures J₁, J₂, J₃ and its metric, without the parallel
+condition). The *unit sphere bundle*
 Z ⊂ Q consists of the J ∈ Q with J² = −1. Prove:
 
 - **Algebra.** At each point, Q with the metric making (J₁, J₂, J₃) orthonormal does not depend
@@ -1017,7 +1066,8 @@ Let m ≥ 1. Quaternionic hyperbolic space ℍH^m is the symmetric space Sp(m, 1
 the ball model of RealSemisimpleLieGroups §5.8: the unit ball of ℍ^m with the metric
 g_ℍ𝔹 = |dx|²/(1 − |x|²) + |⟨x, dx⟩|²/(1 − |x|²)², ⟨x, dx⟩ = Σ_l x̄_l dx_l, on which Sp(m, 1) acts by
 x ↦ (Ax + b)(cx + d)⁻¹. Define Q on ℍH^m as the span of the right multiplications by i, j, k on
-T_xℍ^m = ℍ^m (Hum26 §2.3.2). Prove:
+T_xℍ^m = ℍ^m; this description in the ball model is this roadmap's, and Q is the bundle of Hum26
+§2.3.2. Prove:
 
 - **Quaternion-Kähler.** For m ≥ 2, Q is a quaternion-Kähler structure. Route: the differential of
   x ↦ (Ax + b)(cx + d)⁻¹ is u ↦ (A − yc)u(cx + d)⁻¹ with y the image point, a left-linear map
@@ -1143,7 +1193,9 @@ on large spheres (KS15, Definition 2.6). Prove:
   (KS15, discussion after Definition 2.6, rescales the metric instead).
 
 *Needs:* YangMillsConnectionsAndCaloricGauge §1.1, §1.3; SmoothBundlesConnections B3.1,
-B4.1, B4.2; DifferentialGeometry Layers 0–2 (forms, d, Hodge star on ℝ³).
+B4.1, B4.2; DifferentialGeometry Layers 0–2 (forms, d, Hodge star on ℝ³); Tau Ceti
+`TauCeti.gaugeCurvature` and `TauCeti.gaugeCovariantDeriv` (F_A = dA + ½[A ∧ A] and
+∇_AΦ = dΦ + [A, Φ] for connections d + A on a trivial bundle).
 
 **Checks.**
 
@@ -1271,7 +1323,8 @@ only the K3 cases of §1.1 and §1.3 and are recovered as Checks.
   quotient of §2.2 is taken at a level of three moment maps at once and is owned here.
 - The free proper quotient theorem, connections, curvature, gauge groups, flat connections,
   circle bundles, Chern classes and the torsor of connections of fixed curvature:
-  SmoothBundlesConnections B1.4, B2.2, B3.1, B4.1, B4.2, B5.2, B6.2, B6.3, B6.5.
+  SmoothBundlesConnections B1.4, B2.2, B3.1, B4.1, B4.2, B5.2, B6.2, B6.3, B6.5, with Tau Ceti's
+  quotient manifold theorem, connection forms on smooth principal bundles and gauge curvature.
 - Curvature identities, Riemannian submersions with the metric of ℍP^m, and quotients by free
   properly discontinuous isometric actions: RiemannianGeometry §1.1, §1.3, R4 item 7.
 - Forms, the Hodge star, the Laplace–Beltrami operator and the Riemannian volume:
@@ -1319,6 +1372,9 @@ only the K3 cases of §1.1 and §1.3 and are recovered as Checks.
 - `CovariantDerivative.leviCivitaConnection`, `CovariantDerivative.IsLeviCivitaConnection`: the
   Levi-Civita connection (Conventions, 1.1, 6.1).
 - `Matrix.conjTranspose`: adjoints in the ADHM moment maps (7.1).
+- `Circle` with its Lie group structure modelled on `EuclideanSpace ℝ (Fin 1)`: the structure group
+  of the Gibbons–Hawking bundles (3.1).
+- `complete_of_proper`: completeness of the multi-centre metrics (3.2).
 
 ### From Tau Ceti
 
@@ -1343,7 +1399,7 @@ only the K3 cases of §1.1 and §1.3 and are recovered as Checks.
   `TauCeti.SmoothForm.selfDualForms`: the Hodge star and self-dual forms (0.2, 1.2, 3.1).
 - `CovariantDerivative.ricciTensor`: the Ricci tensor (1.1).
 - `Bundle.ContMDiffRiemannianMetric.riemannCurvatureNorm`, `TauCeti.riemannianVolume`,
-  `TauCeti.riemannianVolumeForm`: the curvature norm and the Riemannian volume (1.2, 4.1).
+  `TauCeti.riemannianVolumeForm`: the curvature norm and the Riemannian volume (1.2, 3.1, 4.1).
 - `CovariantDerivative.iteratedCovariantDerivative`, `CovariantDerivative.continuousMultilinearMap`:
   iterated covariant derivatives of the bilinear-form bundle with the induced connection (4.2).
 - `TauCeti.SmoothTwoForm.IsMomentMap`, `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: moment maps
@@ -1353,6 +1409,19 @@ only the K3 cases of §1.1 and §1.3 and are recovered as Checks.
   regular level of the hyperkähler moment map (2.2).
 - `TauCeti.SmoothForm.descendedForm`, `TauCeti.SmoothTwoForm.isSymplectic_descendedForm_iff`:
   descent along the quotient submersion (2.2).
+- `ProperSMul.orbitRelQuotientChartedSpace`, `ProperSMul.instIsManifoldOrbitRelQuotient`: the
+  quotient manifold theorem for free proper smooth actions on boundaryless manifolds (2.2).
+- `TauCeti.ManifoldTotalSpace`, `TauCeti.PrincipalBundle.IsConnectionForm`,
+  `TauCeti.PrincipalBundle.exists_isConnectionForm`: connection forms on the charted total space
+  of a smooth principal bundle, with values in the Lie algebra, and their existence (Conventions,
+  3.1, 3.2).
+- `TauCeti.SmoothForm.mpullback`, `TauCeti.SmoothForm.wedge`, `TauCeti.SmoothForm.mapCoeff`,
+  `TauCeti.SmoothForm.funSMulₗ`, `TauCeti.SmoothForm.ofFunction`, `TauCeti.mextDerivₗ`,
+  `TauCeti.alternatingFormInner`: pullback, wedge, change of coefficients, multiplication by
+  functions, exterior derivative and the pointwise inner product of forms, in which the
+  Gibbons–Hawking criterion is stated (3.1).
+- `TauCeti.gaugeCurvature`, `TauCeti.gaugeCovariantDeriv`: curvature and covariant derivative of a
+  connection d + A on a trivial bundle (7.2).
 - `TauCeti.instIsManifoldQuotient`, `TauCeti.isLocalDiffeomorph_quotientMk`,
   `Bundle.ContMDiffRiemannianMetric.quotient`,
   `Bundle.ContMDiffRiemannianMetric.isLocalRiemannianIsometry_quotient`, `TauCeti.SmoothForm.descend`,
