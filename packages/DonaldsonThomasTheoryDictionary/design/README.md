@@ -140,7 +140,8 @@ EtaleCohomologyFoundations F.2.5, F.3 (compactly supported cohomology and its fi
 ### 0.2 The local Euler obstruction
 
 Let K be algebraically closed of characteristic 0 and X a separated K-scheme of finite type
-(BEH09 §1.2, eq. (3), p. 8). Let V ⊆ X be a prime cycle of dimension p, and μ : Ṽ → V its Nash
+(BEH09 §1.2, eq. (3), p. 8, over ℂ; JS12 Definition 4.1, p. 36, over every such K, by Kennedy's
+algebraic definition). Let V ⊆ X be a prime cycle of dimension p, and μ : Ṽ → V its Nash
 blow-up, with Nash cotangent bundle L locally free of rank p (NashBlowups §2.1). Write T̃ = L^∨.
 
 - **Euler obstruction.** Eu_V(P) is the degree of the dimension-0 part of
@@ -149,7 +150,7 @@ blow-up, with Nash cotangent bundle L locally free of rank p (NashBlowups §2.1)
   (SchemeAndStackFoundations §5.2).
 - **The Euler-obstruction map.** Eu extends linearly to Eu : Z_*(X) → CF_ℤ(X). It commutes with
   étale pullback, which makes it well defined on Deligne–Mumford stacks. It is an isomorphism of
-  groups (BEH09 §1.2, p. 8, cited).
+  groups (BEH09 §1.2, p. 8; JS12 Definition 4.1, p. 36; cited).
 
 *Needs:* 0.1; NashBlowups §§2.1–2.2 (Nash blow-up, Nash cotangent bundle, properness);
 SchemeAndStackFoundations §5.2 (degree), §5.4 (Chern classes), §5.14 (Segre classes of closed
@@ -419,8 +420,14 @@ proof in §3.2, pp. 27–28; GS26 Definition 1.17, p. 14).
   projection. In cotangent coordinates (x_i on L, y_i on the fibres) λ_L = Σ y_i dx_i and
   ω_L = Σ dx_i ∧ dy_i (BUS19 Definition 1.15, p. 12; the Darboux coordinates of its Definition 1.14
   carry the opposite sign and are not used here). An L-chart is (X ∩ V, L ∩ V, f, inclusion) for
-  V ⊆ S open, with a symplectomorphism of (V, ω|_V) onto an open subset of (T^*L, ω_L) carrying
-  L ∩ V to the zero section and M ∩ V to the graph of df (BUS19 §2, items (a)–(c)).
+  V ⊆ S open and f a holomorphic function on L ∩ V vanishing at every point of X ∩ V, with a
+  symplectomorphism of (V, ω|_V) onto an open subset of (T^*L, ω_L) that restricts on L ∩ V to
+  the zero-section embedding of L ∩ V ⊆ L (the identity of L ∩ V followed by the zero section)
+  and carries M ∩ V to the graph of df (BUS19 §2, items (a)–(c)). Composed with T^*L → L, it gives
+  a polarization transverse to L and M, which induces this identification of L with the zero
+  section as in BUS19 §2. The graph of df fixes f up to a locally constant function; vanishing on
+  X ∩ V fixes it near X ∩ V and makes f + I² a section of S⁰_X, as a critical chart of 2.2
+  requires (Checks).
 - **Bussi's structure.** s_(L,M) is the d-critical structure on X for which every L-chart is a
   critical chart. It exists (BUS19 Theorem 3.1, cited, with the chart property proved in §3.2). It
   is unique, since S⁰_X is a sheaf and the L-charts cover X. Its canonical bundle is
@@ -436,8 +443,8 @@ ComplexComparisonPartII §C-1.1; Tau Ceti `TauCeti.ComplexAnalyticSpace`.
 
 **Checks.**
 
-- For S = T^*U, L the zero section and M the graph of df, X = Crit(f) and s_(L,M) = f + I². The
-  chart (X, U, f, inclusion) is an L-chart.
+- For S = T^*U, L the zero section and M the graph of df with f|_(Crit(f)_red) = 0,
+  X = Crit(f) and s_(L,M) = f + I². The chart (X, U, f, inclusion) is an L-chart.
 - For L = M, X = L is smooth and s_(L,M) = 0, with chart (L, L, 0, id). Then K_(X,s) = K_L^⊗2, as
   2.4 requires for f = 0.
 - For L and M transverse, X is discrete and reduced, and the f of the L-charts are Morse.
@@ -449,6 +456,18 @@ ComplexComparisonPartII §C-1.1; Tau Ceti `TauCeti.ComplexAnalyticSpace`.
   dy ∧ dx, the symplectomorphism would be (x, y) ↦ (x, −y), M would go to the graph of d(−x³/3),
   and s would be −x³/3 + (x⁴): a different section, since S⁰_X(X) = ℂ·x³ by the first Check of
   2.1.
+- The identification of L with the zero section matters. In the setting of the previous Check,
+  with (u, v) on T^*ℂ and ω_L = du ∧ dv, the map Ψ(x, y) = (2x, y/2) has
+  Ψ^*(du ∧ dv) = dx ∧ dy, carries L onto the zero section and carries (x, x²) to
+  (2x, x²/2) = (u, u²/8), the graph of d(u³/24). Taken with the inclusion it would give the chart
+  (X, ℂ, x³/24, inclusion) and the section x³/24 + (x⁴), not x³/3 + (x⁴). It is excluded, since
+  Ψ restricts to x ↦ 2x on L. Read with the embedding Ψ|_X, u³/24 pulls back to
+  (2x)³/24 = x³/3, the section of the identity.
+- The vanishing of f on X ∩ V matters. In T^*ℂ with L the zero section and M the graph of
+  d(x³/3 − x) = (x² − 1)dx, X = {1, −1} is reduced, so S⁰_X = 0 and s_(L,M) = 0. The identity
+  carries M to the graph of df for f = x³/3 − x, but f(±1) = ∓2/3, so f + I² maps to the function
+  with values ∓2/3 in O_(X_red) and is not in S⁰_X. The L-charts near ±1 carry f ± 2/3, which
+  near 1 is (x − 1)²(x + 2)/3 ∈ I², giving s = 0.
 
 ### Examples
 

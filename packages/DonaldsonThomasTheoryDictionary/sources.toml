@@ -240,7 +240,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v6; numbering and page references as in this version"
-cited_for = ["0.3", "1.1", "5.1", "6.1", "6.3", "6.4"]
+cited_for = ["0.2", "0.3", "1.1", "5.1", "6.1", "6.3", "6.4"]
 
 [[source]]
 id = "BRI12"
