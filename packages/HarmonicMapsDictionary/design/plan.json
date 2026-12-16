@@ -695,9 +695,9 @@
      "id": "3.4",
      "kind": "definition",
      "name": "TauCeti.IsMinimalMap",
-     "statement": "For a Riemann surface Σ (possibly with boundary) and a Riemannian manifold (N, h) of dimension m ≥ 2: f is weakly conformal if Φ(f) = 0 (TauCeti.IsWeaklyConformal); a minimal map is a harmonic weakly conformal map, constants allowed (TauCeti.IsMinimalMap); a branched minimal immersion is a nonconstant minimal map (TauCeti.IsBranchedMinimalImmersion); a branched conformal immersion is a smooth map immersive off a discrete B with f*h = |z|^(2k) e^(2v)|dz|² near each point of B, k ≥ 1, v smooth (TauCeti.IsBranchedConformalImmersion). For m ≥ 3 and Σ connected without boundary this is RiemannianGeometry/MinimalSurfaces §6.3b's notion.",
+     "statement": "For a connected Riemann surface Σ (possibly with boundary) and a Riemannian manifold (N, h) of dimension m ≥ 2: f is weakly conformal if Φ(f) = 0 (TauCeti.IsWeaklyConformal); a minimal map is a harmonic weakly conformal map, constants allowed (TauCeti.IsMinimalMap); a branched minimal immersion is a nonconstant minimal map (TauCeti.IsBranchedMinimalImmersion); a branched conformal immersion is a smooth map immersive off a discrete B with f*h = |z|^(2k) e^(2v)|dz|² near each point of B, k ≥ 1, v smooth (TauCeti.IsBranchedConformalImmersion). A nonconstant minimal map is a branched conformal immersion on the interior of Σ: f_z is a holomorphic section of f*TN ⊗ ℂ, not identically zero on the connected interior, so its zeros are isolated (SS26 Remark 2.5); near a zero f_z = z^k ψ with ψ(0) ≠ 0 (as in RiemannianGeometry/MinimalSurfaces §6.3b) and f*h = 2h(ψ, ψ̄)|z|^(2k)|dz|². At the boundary this fails. For m ≥ 3 and Σ without boundary this is RiemannianGeometry/MinimalSurfaces §6.3b's notion.",
      "hypotheses": [
-      "Σ Riemann surface, possibly with boundary",
+      "Σ connected Riemann surface, possibly with boundary",
       "(N, h) Riemannian manifold, dim N = m ≥ 2"
      ],
      "locator": {
@@ -752,6 +752,16 @@
        "name": "surface_target",
        "kind": "computation",
        "statement": "z ↦ z^d on the round S² is a branched minimal immersion into S² (m = 2), branch order d − 1 at 0 and ∞."
+      },
+      {
+       "name": "two_discs",
+       "kind": "non-example",
+       "statement": "On two disjoint discs, the inclusion into ℂ on one and a constant on the other is nonconstant, harmonic and weakly conformal, but df = 0 on an open set: not a branched conformal immersion, so Σ must be connected."
+      },
+      {
+       "name": "boundary_accumulation",
+       "kind": "non-example",
+       "statement": "On the closed unit disc, g holomorphic with g′(z) = exp(−s^(1/2)) sin(s^(1/4)), s = 1/(1 − z), is smooth up to the boundary (|g′| ≤ exp(−|s|^(1/2)/√2 + |s|^(1/4)), likewise its derivatives) and minimal into the flat ℂ; its critical points 1 − (nπ)^(−4) accumulate at the critical boundary point 1, so the branched-immersion statement holds only on the interior."
       }
      ]
     }
@@ -860,7 +870,7 @@
       {
        "name": "TauCeti.energyIndexOn_eq_W120",
        "role": "equivalence",
-       "statement": "Using V(u) ∩ W^(1,2)_0(Ω, ℝ^L) (KS24's form) gives the same index."
+       "statement": "When E(u; Ω) is finite (as on KS24's closed M), using V(u) ∩ W^(1,2)_0(Ω, ℝ^L) (KS24's form) gives the same index: v_k = P_u(F ∘ φ_k) with φ_k ∈ C_c^∞(Ω, ℝ^L) → v in W^(1,2) and F a bounded smooth map equal to the identity on the ball of radius ‖v‖_∞ converge to v in W^(1,2), and Q_u converges along them by dominated convergence."
       }
      ],
      "tests": [
@@ -956,7 +966,7 @@
      "id": "5.1",
      "kind": "definition",
      "name": "TauCeti.IsFreeBoundaryHarmonicMap",
-     "statement": "M is the closure of a relatively compact smooth domain in a Riemannian manifold, each component of M meeting ∂M, with outward normal ν; Γ ⊂ N a closed embedded submanifold. (a) A map smooth up to the boundary is free-boundary harmonic for Γ if harmonic, u(∂M) ⊆ Γ and ∂_ν u ⊥ T_uΓ on ∂M (TauCeti.IsFreeBoundaryHarmonicMap). (b) For Γ = S^k ⊂ ℝ^(k+1): u : M → B^(k+1) with harmonic components, u(∂M) ⊆ S^k and ∂_ν u ∥ u on ∂M (TauCeti.IsFreeBoundaryHarmonicToBall); KS24 Definition 4.17 adds u⁻¹(S^k) = ∂M. (c) A free-boundary minimal map is a weakly conformal map as in (b) from a surface (TauCeti.IsFreeBoundaryMinimalMap).",
+     "statement": "M is the closure of a relatively compact smooth domain in a Riemannian manifold, each component of M meeting ∂M, with outward normal ν; Γ ⊂ N a closed embedded submanifold. (a) A map smooth up to the boundary is free-boundary harmonic for Γ if harmonic, u(∂M) ⊆ Γ and ∂_ν u ⊥ T_uΓ on ∂M (TauCeti.IsFreeBoundaryHarmonicMap). (b) For Γ = S^k ⊂ ℝ^(k+1): u : M → B^(k+1) with harmonic components, u(∂M) ⊆ S^k and ∂_ν u ∥ u on ∂M (TauCeti.IsFreeBoundaryHarmonicToBall); KS24 Definition 4.17 adds u⁻¹(S^k) = ∂M. (c) A free-boundary minimal map is a weakly conformal map as in (b) from a connected surface (TauCeti.IsFreeBoundaryMinimalMap); the nonconstant ones are KS24b's branched free-boundary minimal immersions (KS24b §2.4 takes the surface connected).",
      "hypotheses": [
       "M as in RiemannianGeometry R5e (relatively compact smooth domain, every component meets the boundary)",
       "N Riemannian, Γ ⊂ N closed embedded submanifold",
@@ -1089,7 +1099,7 @@
       {
        "name": "closed_surface_ks24b",
        "kind": "compatibility",
-       "statement": "On a closed surface, ind_S(u) = #{j ≥ 0 : λ_j(M, g_u) < 2} for g_u = ½|du|²g (min-max), so ind_S = 1 iff λ₁(M, g_u) = 2 (KS24b §2.3, p. 14)."
+       "statement": "For u nonconstant on a connected closed surface, du vanishes only at isolated points and ind_S(u) = #{j ≥ 0 : λ_j(M, g_u) < 2} for g_u = ½|du|²g (min-max), so ind_S = 1 iff λ₁(M, g_u) = 2 (KS24b §2.3, p. 14)."
       }
      ]
     }
@@ -1330,7 +1340,7 @@
      "id": "7.3",
      "kind": "definition",
      "name": "TauCeti.mapRegularSet",
-     "statement": "For a Riemannian n-manifold Ω without boundary, a complete ℝ-tree T and u : Ω → T, p is regular if u(B_r(p)) lies in a geodesic (isometric image of an interval) for some r > 0, singular otherwise; R(u) is open, S(u) = Ω ∖ R(u) closed (TauCeti.mapRegularSet, TauCeti.mapSingularSet). For harmonic u (2.3), on a ball in R(u), u = ι ∘ f with f harmonic, and ∇u = ±df is a well-defined two-valued section of T*Ω over R(u) (TauCeti.treeMapGradient), with |∇u|² = |df|² for the constant of 1.2.",
+     "statement": "For a Riemannian n-manifold Ω without boundary, a complete ℝ-tree T and u : Ω → T, p is regular if u(B_r(p)) lies in a geodesic (isometric image of an interval) for some r > 0, singular otherwise; R(u) is open, S(u) = Ω ∖ R(u) closed (TauCeti.mapRegularSet, TauCeti.mapSingularSet). For harmonic u (2.3), every regular point p has a ball B_r(p) as in the definition on which u = ι ∘ f with f harmonic (a larger ball inside R(u) need not have one), and ∇u = ±df is a well-defined two-valued section of T*Ω over R(u) (TauCeti.treeMapGradient), with |∇u|² = |df|² for the constant of 1.2.",
      "hypotheses": [
       "(Ω, g) Riemannian n-manifold without boundary",
       "T complete ℝ-tree (ContinuumRandomTrees §1.1)",
@@ -1338,7 +1348,7 @@
      ],
      "locator": {
       "source": "HWZ26",
-      "where": "Definition 5.3, p. 17; §5.3, Theorem 5.15, p. 20; Theorem 5.19, p. 22; GS92 §6, p. 225; GS92 Theorem 6.4"
+      "where": "Definition 5.3, p. 17; Remark 5.13, p. 19; §5.3, Theorem 5.15, p. 20; Theorem 5.19, p. 22; GS92 §6, p. 225; GS92 Theorem 6.4"
      },
      "prerequisites": [
       "target:1.2",
@@ -1380,6 +1390,11 @@
        "name": "tripod",
        "kind": "computation",
        "statement": "z ↦ point of the tripod at distance (2/3)|Re z^(3/2)| on the prong of its sector (rays arg z ∈ {π/3, π, 5π/3}): every z ≠ 0 regular, 0 singular."
+      },
+      {
+       "name": "tripod_large_disc",
+       "kind": "non-example",
+       "statement": "In the tripod, the disc of centre 1 and radius 0.95 lies in R(u) but contains 1 and 0.342·e^(±7πi/18) (squared distance 0.883 < 0.9025), one in each sector, at distances 2/3 and about 0.035 from the vertex: its image lies in no geodesic, so the factorisation u = ι ∘ f holds only on small balls."
       },
       {
        "name": "tripod_gradient",

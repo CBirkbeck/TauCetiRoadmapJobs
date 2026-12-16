@@ -19,8 +19,8 @@ Four statements show what the definitions say.
    Area(f) ≤ E(f). Equality holds when f is weakly conformal and, if E(f) is finite, only then.
 3. **The Korevaar–Schoen normalisation.** With the constant c_n = n/ω_(n−1), the Korevaar–Schoen
    density of a C¹ map from a Riemannian n-manifold into a Riemannian manifold, read as a metric
-   space, is |du|². On a regular ball of a harmonic map u into an ℝ-tree, u = ι ∘ f with ι an
-   isometric embedding of an interval and f harmonic, and |∇u| = |df|.
+   space, is |du|². Near each regular point of a harmonic map u into an ℝ-tree, u = ι ∘ f with ι
+   an isometric embedding of an interval and f harmonic, and |∇u| = |df|.
 4. **Free boundary.** Let M be compact, connected, with nonempty boundary, and u : M → B^(k+1)
    smooth with harmonic components, u(∂M) ⊆ S^k and ∂_ν u parallel to u. If u is not constant,
    then u⁻¹(S^k) = ∂M and |∂_ν u| is smooth and positive, so the spectral index counts the weighted
@@ -524,16 +524,21 @@ SS26 §1.1 writes E_ρ(S) as the energy of the harmonic map, which needs Donalds
 
 ### 3.4 Minimal maps and branched minimal immersions
 
-Let Σ be a Riemann surface, possibly with boundary, and (N, h) a Riemannian manifold of dimension
-m ≥ 2.
+Let Σ be a connected Riemann surface, possibly with boundary, and (N, h) a Riemannian manifold of
+dimension m ≥ 2.
 
 - f : Σ → N is weakly conformal if Φ(f) = 0 (3.1). A minimal map is a harmonic weakly conformal
   map. Constants are allowed (SS26 Definition 2.4 and Remark 2.5, p. 11).
 - A branched minimal immersion is a nonconstant minimal map.
 - A branched conformal immersion is a smooth f, immersive off a discrete set B, such that near
   each point of B, in a conformal coordinate z centred there, f*h = |z|^(2k) e^(2v)|dz|² with
-  k ≥ 1 and v smooth. k is the branch order. That a nonconstant minimal map is a branched conformal
-  immersion is cited (SS26 Remark 2.5).
+  k ≥ 1 and v smooth. k is the branch order. A nonconstant minimal map is a branched conformal
+  immersion on the interior of Σ. In a conformal coordinate, f_z is a holomorphic section of
+  f*TN ⊗ ℂ for the (0, 1)-part of the pulled-back Levi-Civita connection, and it is not
+  identically zero on the connected interior, so its zeros are isolated and f is immersive off them
+  (SS26 Remark 2.5). Near a zero, in a chart of N, f_z = z^k ψ with ψ smooth and ψ(0) ≠ 0, as in
+  RiemannianGeometry/MinimalSurfaces §6.3b, whose route does not use m ≥ 3. Weak conformality
+  then gives f*h = 2h(ψ, ψ̄)|z|^(2k)|dz|². At the boundary the statement fails (Checks).
 
 For m ≥ 3 and Σ connected without boundary, branched minimal immersions are
 RiemannianGeometry/MinimalSurfaces §6.3b's notion, with its branch order (u_z = z^k ψ, ψ(0) ≠ 0)
@@ -555,6 +560,16 @@ stay in MinimalSurfaces §6.3c and §6.3d.
 - For m ≥ 3 the definition agrees with MinimalSurfaces §6.3b.
 - z ↦ z^d on the round S² is a branched minimal immersion into S² (m = 2), with branch order d − 1
   at 0 and at ∞.
+- Connectedness is needed. On the disjoint union of two discs, the inclusion into ℂ on one and a
+  constant on the other is harmonic, weakly conformal and not constant, but df vanishes on an open
+  set, so it is not a branched conformal immersion.
+- The interior is needed. On the closed unit disc let g be holomorphic with
+  g′(z) = exp(−s^(1/2)) sin(s^(1/4)), s = 1/(1 − z), principal branches; Re s ≥ 1/2 off z = 1.
+  There |g′| ≤ exp(−|s|^(1/2)/√2 + |s|^(1/4)), and each derivative of g′ is exp(−s^(1/2)) times a
+  combination of sin(s^(1/4)) and cos(s^(1/4)) with coefficients polynomial in s^(±1/4), so all
+  tend to 0 at 1. Thus g is smooth up to the boundary, nonconstant and minimal into the flat ℂ,
+  and its critical points 1 − (nπ)^(−4) accumulate at the boundary point 1, itself critical, so no
+  discrete B exists.
 
 ### Examples
 
@@ -619,7 +634,7 @@ Ceti `CovariantDerivative.sectionalCurvature`.
   ind_E(u; Ω) = 0, and locally stable if every point has a neighbourhood in which it is stable.
 
 KS24 states ind_E(u; Ω) with V(u) ∩ W^(1,2)_0(Ω, ℝ^L) and without the word "max" in its display;
-the two definitions give the same number (Checks).
+the two definitions give the same number when E(u; Ω) is finite, as on KS24's closed M (Checks).
 
 *Needs:* 4.1, 3.2; RiemannianGeometry R5c.
 
@@ -639,9 +654,13 @@ the two definitions give the same number (Checks).
   formula with Ric = g this is ∫(|dα|² + |δα|² − 2|α|²) for α = v♭. The first eigenvalue of the
   Hodge Laplacian on 1-forms of S² is 2. So Q ≥ 0, with kernel the 6-dimensional space of
   conformal vector fields.
-- Truncating an element of V(u) ∩ W^(1,2)_0(Ω, ℝ^L) by cutoffs gives compactly supported elements
-  converging in W^(1,2) with uniform L^∞ bounds, along which Q_u converges. So KS24's form and this
-  one have the same index.
+- Let E(u; Ω) be finite, as on KS24's closed M, and v ∈ V(u) ∩ W^(1,2)_0(Ω, ℝ^L). Take
+  φ_k ∈ C_c^∞(Ω, ℝ^L) converging to v in W^(1,2), a bounded smooth F : ℝ^L → ℝ^L with bounded
+  derivative, equal to the identity on the ball of radius ‖v‖_∞, and v_k = P_u(F ∘ φ_k). The v_k
+  lie in V(u), have compact support in Ω and a uniform L^∞ bound, and converge to P_u v = v in
+  W^(1,2), since ∫_Ω |du|²|F ∘ φ_k − v|² → 0 by dominated convergence. Q_u converges along them,
+  on pairs too, and a negative definite Gram matrix stays negative definite under small changes.
+  So KS24's form and this one have the same index.
 
 ### 4.3 Stationary harmonic maps
 
@@ -696,8 +715,9 @@ Maps are smooth up to the boundary, as in KS24 Definition 4.17.
 - (b) For N = ℝ^(k+1) and Γ = S^k: u : M → B^(k+1) has harmonic components, u(∂M) ⊆ S^k, and
   ∂_ν u is parallel to u on ∂M (KS24b §2.4, p. 16). KS24 Definition 4.17 (p. 48) also asks
   u⁻¹(S^k) = ∂M.
-- (c) A free-boundary minimal map is a weakly conformal map as in (b) from a surface (3.4). The
-  nonconstant ones are KS24b's branched free-boundary minimal immersions.
+- (c) A free-boundary minimal map is a weakly conformal map as in (b) from a connected surface
+  (3.4). The nonconstant ones are KS24b's branched free-boundary minimal immersions, whose
+  surfaces are connected (KS24b §2.4, p. 15).
 
 *Needs:* 2.2, 3.4; DifferentialGeometry 12.5; PDE §3.2; RiemannianGeometry R5e.
 
@@ -733,10 +753,11 @@ Maps are smooth up to the boundary, as in KS24 Definition 4.17.
 
 The components of u are eigenfunctions for the eigenvalue 1, so (b) is KS24's condition
 σ_(m−1) < σ_m = 1 for ind_S(u) = m. On surfaces, ind_S(u) = 1 is KS24b's condition that the first
-eigenvalue for the boundary measure µ_u is 1. For (a) on a closed surface, by the min-max principle
-ind_S(u) is the number of eigenvalues below 2 of the conical metric g_u = ½|du|²g, so ind_S(u) = 1
-is KS24b's condition λ₁(M, g_u) = 2 (KS24b §2.3, p. 14). KS24 §4.2's admissible measures and
-L^(n−1) weights serve its optimisation theorems and are not needed here.
+eigenvalue for the boundary measure µ_u is 1. For (a) with u nonconstant on a connected closed
+surface, du vanishes only at isolated points, and by the min-max principle ind_S(u) is the number
+of eigenvalues below 2 of the conical metric g_u = ½|du|²g, so ind_S(u) = 1 is KS24b's condition
+λ₁(M, g_u) = 2 (KS24b §2.3, p. 14). KS24 §4.2's admissible measures and L^(n−1) weights serve its
+optimisation theorems and are not needed here.
 
 *Needs:* 2.2, 4.2, 5.1; RiemannianGeometry R5c and R5e.
 
@@ -929,9 +950,10 @@ Let (Ω, g) be a Riemannian n-manifold without boundary and T a complete ℝ-tre
 - For a map u : Ω → T, a point p is regular if u(B_r(p)) lies in a geodesic of T, the image of an
   isometric embedding of an interval, for some r > 0. Otherwise it is singular. R(u) is open and
   S(u) = Ω ∖ R(u) is closed (HWZ26 Definition 5.3, p. 17).
-- If u is harmonic (2.3), then on a ball in R(u), u = ι ∘ f with ι an isometric embedding of an
-  interval and f a harmonic function (2.3). Changing ι changes f to ±f + c, so ∇u = ±df is a
-  well-defined two-valued section of T*Ω over R(u) (7.1).
+- If u is harmonic (2.3), then every regular point p has a ball B_r(p), one whose image lies in a
+  geodesic as in the definition, on which u = ι ∘ f with ι an isometric embedding of an interval
+  and f a harmonic function (2.3). A larger ball inside R(u) need not have one (Checks). Changing ι
+  changes f to ±f + c, so ∇u = ±df is a well-defined two-valued section of T*Ω over R(u) (7.1).
 - With the constant of 1.2, |∇u|² = |df|² on R(u). HWZ26 uses the one symbol |∇u| for the square
   root of its density (16) and for the norm of the two-valued form ∇u = ±df (§5.3, p. 20, and
   Theorem 5.19 (3)–(4), p. 22). With its constant (16) the density is |df|²/n, so the two readings
@@ -940,8 +962,8 @@ Let (Ω, g) be a Riemannian n-manifold without boundary and T a complete ℝ-tre
 Continuity of |∇u| with |∇u| = 0 on S(u), dim_H S(u) ≤ n − 2, and the ℤ/2 harmonic 1-form v on a
 closed oriented 3-manifold M attached to a π₁(M)-equivariant harmonic map u from its universal
 cover π : M̃ → M, with π*v = ∇u on R(u) for v extended by 0 over its zero locus (7.2), are cited
-(HWZ26 Remark 5.13 and Theorem 5.15, p. 20; GS92 Theorem 6.4, p. 225). GS92 §6, p. 225, defines
-regular points of maps into complexes with flats in place of geodesics.
+(HWZ26 Remark 5.13, p. 19, and Theorem 5.15, p. 20; GS92 Theorem 6.4, p. 225). GS92 §6,
+p. 225, defines regular points of maps into complexes with flats in place of geodesics.
 
 *Needs:* 1.2, 2.3, 7.1, 7.2; ContinuumRandomTrees §1.1; Tau Ceti `TauCeti.IsGeodesicSpace`.
 
@@ -958,6 +980,10 @@ regular points of maps into complexes with flats in place of geodesics.
   - Every z ≠ 0 is regular: near a point of a ray, the image lies in the two adjacent prongs, which
     form a geodesic, and u = ι ∘ Re((2/3)z^(3/2)) for a local branch.
   - 0 is singular, since every neighbourhood of 0 meets all three prongs.
+  - The factorisation is local. The disc of centre 1 and radius 0.95 misses 0, so it lies in R(u).
+    It contains 1 and 0.342·e^(±7πi/18), at squared distance 0.883 < 0.9025 from 1, one point in
+    each sector, at distances 2/3 and about 0.035 from the vertex. So its image meets all three
+    prongs off the vertex and lies in no geodesic.
 - In the tripod Check, ∇u = ±Re(z^(1/2) dz) on R(u). This is the planar form of 7.2's first Check
   scaled by 2/3, and |∇u|² = |z|.
 
@@ -988,8 +1014,9 @@ Roadmaps on the results of the source papers would state their theorems in this 
 
 HigherTeichmullerTheoryDictionary cites SS26 for twisted pairs without defining harmonic maps. A
 revision could cite 1.3, 2.2 and 3.3 for equivariant harmonic and minimal maps. That would be an
-edge from this roadmap to it. The least-area annuli and tori of DiffeomorphismGroupsOfThreeManifolds
-§5.2 are instances of 3.3.
+edge from this roadmap to it. The least-area tori of DiffeomorphismGroupsOfThreeManifolds §5.2 are
+instances of 3.3; its least-area annuli, open annuli whose compact subannuli minimize area for
+their boundary, are a non-compact analogue outside 3.3's closed surfaces.
 
 ## Scope and ownership
 
