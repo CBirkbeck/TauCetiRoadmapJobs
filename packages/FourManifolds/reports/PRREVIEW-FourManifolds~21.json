@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FourManifolds~21",
+  "head": "6f70bdc4e9052ba2f44e2aedf4cafc10235628a8",
+  "pr": 6636,
+  "folder": "FourManifolds",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 36dba3e. Checked the changed *Needs:* line of §2.4: IntegralLattices §6A on main and TauCeti.IntegralLattice.orthogonalSplittingIsometry at the pin both exist and cover the use (values in the adversarial table); layers and Lean declarations unchanged; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning. No seeded-sample target lies in the changed or affected passages. The outside-folder check on three generated goals lists was set aside and put to the human reviewers; 9 inherited supplier gaps are one non-blocking remark.",
+  "text": "2b83a890a6c2e1d4",
+  "supplier_gaps": "add"
+ }
+}
