@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-IntegralHeckeAndGaloisDeterminants~18",
+  "head": "b8ec3cd25ba6646eb647e4d94df51a35deaad760",
+  "pr": 6636,
+  "folder": "IntegralHeckeAndGaloisDeterminants",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 36dba3e. Checked the two rewritten Needs lines (3a.1, 3a.2) against the README, the supplier sections SR.4.3/SR.4.5 and the dependency graph at base and head; R01 (P2): the named unit is in §0.2, not §0.5. Chenevier §1.10 p. 12 read; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; outside-folder hits under goals/ are generated lists, set aside.",
+  "text": "2b83a890a6c2e1d4",
+  "supplier_gaps": "add"
+ }
+}
