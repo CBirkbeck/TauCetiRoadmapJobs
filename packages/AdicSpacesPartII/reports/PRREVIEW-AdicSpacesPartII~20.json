@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicSpacesPartII~20",
+  "head": "20775ea3bdfce12e583bc5c8ee98f9669f07e008",
+  "pr": 6716,
+  "folder": "AdicSpacesPartII",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 5,
+  "notes": "review of the change against main: 141 changed lines since 4600424. Checked: the new R1.10 clause by clause, with its Checks recomputed (GL_n bracket, det and Ad; G_a, G_m, unit circle; mu_p, mu_n, [p]); its eleven internal citations and RigidAnalyticGeometry 1.1 and 8.3 and ReductiveGroups Layer 2 on main; 12 Tau Ceti and Mathlib declarations at the pin; the edited overview, layer introduction, scope, dependency and supplier lines; the description. The previous review had no finding; its N03 is still open in untouched text. The seeded sample lies outside changed or affected text, and two of its targets were checked for R1.10's use. Jantzen 2003 could not be read legally. Elaboration exits 0 with only sorry warnings; the dependency check reports 0 problems. The automatic checks failed only on untouched text (two small corrections and one format note, all repaired at the head of #4629, and one false positive).",
+  "text": "26b58ce5784fa64f",
+  "supplier_gaps": "add"
+ }
+}
