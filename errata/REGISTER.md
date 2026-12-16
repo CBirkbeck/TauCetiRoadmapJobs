@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15663 mistakes recorded on the board: 8799 misprints, 4128 errors, 2214 gaps, 522 unparsed bullets.
+15666 mistakes recorded on the board: 8800 misprints, 4129 errors, 2215 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11992,6 +11992,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Theorem 2.1 (a) with the paragraph after (c), pp. 8–9: the source says the sheaf splits as constants plus the kernel to the reduced structure sheaf for schemes over any field of characteristic not 2; it should be require characteristic 0, since the p-th power of a coordinate is a further section in characteristic p; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at a49e80b, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1 (a), pp. 7–9, with the conventions of p. 6: the source says the sheaf splits as constants plus the reduced-zero part over every field of characteristic ≠ 2; it should be require characteristic 0 or the analytic case (a p-th power is a counterexample); affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 40c3f6c, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1 (a), pp. 8–9: the source says the sheaf splits as constants plus the reduced-vanishing part for schemes over any field of characteristic not 2; it should be restricted to characteristic 0, as x^p on the affine line in characteristic p shows; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 4841a3b, 2026-12-16, claude fable).
+- **Error** at Theorem 2.1 (a), pp. 8–9, with the conventions of p. 6: the source says the decomposition of the sheaf into constants plus the ideal of sections vanishing on the reduction holds over every algebraically closed field of characteristic not 2; it should be assume characteristic 0, since in characteristic p the function x^p on the affine line is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#36674 at b85308c, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1 (a), with the conventions of p. 6, and Corollary 2.52 (b), p. 32: the source says the sheaf splits as constants plus its reduced part over any algebraically closed field of characteristic not 2; it should be assume characteristic 0, since a `p`-th power on the affine line is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 6b4021d, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1 (a), with the conventions of p. 6, and Corollary 2.52 (b), p. 32: the source says the sheaf splits as constants plus its reduced part for every algebraically closed field of characteristic not 2; it should be assume characteristic 0, since a `p`-th power on the affine line is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at a6a2e8e, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1(a) with the closing paragraph of the theorem, pp. 8–9: the source says the splitting of `S_X` into constants plus `S⁰_X` holds for schemes over any algebraically closed field of characteristic not 2; it should be characteristic 0 only, since on the affine line in characteristic `p > 2` the function `x^p` is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 6ecfbf3, 2026-12-16, claude fable).
@@ -13236,6 +13237,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Proposition 7, p. 54: the source says the quadratic summand of the potential is half of the second composition applied twice to the same element; it should be half the pairing of the differential of the element with the element; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 6b4021d, 2026-12-16, claude fable).
 - **Misprint** at Proposition 7, p. 54: the source says the quadratic form is given by the second composition applied to (α, α), halved; it should be the pairing of the differential of α with α, halved; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 40c3f6c, 2026-12-16, claude fable).
+- **Misprint** at Proposition 7, p. 54: the source says the quadratic summand of the potential is given by the product m₂; it should be the form obtained by pairing m₁ of a class with the class, halved; affects nothing. Found by DonaldsonThomasTheoryDictionary (#36674 at b85308c, 2026-12-16, claude fable).
 
 ## KS15
 
@@ -16389,6 +16391,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## REI05
 
 - **Gap** at Definition 1.1 and the sentence after it, p. 2: the source says the quotient is smooth and irreducible of dimension nd + (m − 1)d² with no condition on m, n, d; it should be require a nonempty stable locus (d = 0, or n ≥ 1 and m ≥ 1 or d ≤ n); affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at ce8d946, 2026-12-16, claude fable).
+- **Gap** at Definition 1.1, p. 2: the source says the framed moduli space is smooth and irreducible of dimension nd + (m − 1)d² with no condition; it should be add that the stable locus is nonempty exactly when d = 0, or n ≥ 1 and (m ≥ 1 or d ≤ n); affects a stated result. Found by DonaldsonThomasTheoryDictionary (#36674 at b85308c, 2026-12-16, claude fable).
 
 ## Reichstein
 
