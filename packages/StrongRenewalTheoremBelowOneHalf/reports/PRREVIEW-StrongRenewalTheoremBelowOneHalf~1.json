@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StrongRenewalTheoremBelowOneHalf~1",
+  "head": "4299c997fac2f773a2e1e70da8697cb819f205c8",
+  "pr": 6618,
+  "folder": "StrongRenewalTheoremBelowOneHalf",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. All 15 sampled targets (1.1-6.3) read against Caravenna-Doney arXiv:1612.07635v3 at their locators (sections 1-6, 9, 10); every route and every Check recomputed by hand (Fuk-Nagaev optimisation, C(delta) at alpha=1/2, Sibuya values, eta, the negative control of 5.2 at k=2,6,10). Supplier sections of RenewalTheoryInInfiniteMean, StableLocalLimitTheorems and InfinitelyDivisibleLawsAndTriangularArrays opened on main; 18 library declarations located at the pins. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 15 theorems; dependency check 0 problems; automatic checks all passed. Not read: Nagaev, Chi, Doney, Vatutin-Topchii, Garsia-Lamperti (cited through Caravenna-Doney) and the journal pagination.",
+  "text": "06dc67d8eae9ba3b",
+  "supplier_gaps": "add"
+ }
+}
