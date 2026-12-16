@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropySpeedAndLiouvillePropertyOfRandomWalks~1",
+  "head": "3554240fd043785d8955a620b262c72668dfb731",
+  "pr": 6619,
+  "folder": "EntropySpeedAndLiouvillePropertyOfRandomWalks",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All 13 sampled sections and the four headline theorems recomputed (adversarial table with values); 20 of 20 Lyons-Peres locators read in the authors' version; 38 cited Mathlib and Tau Ceti declarations found at the pins; supplier sections of KestenAmenabilityAndSpectralRadius (1.1, 1.2, 3.1) and SubadditiveAndMultiplicativeErgodicTheorems (2.1, 2.5) opened on main; Suggested.lean elaborates with 16 sorry warnings only; one-tactic probe closes none; dependency check 0 problems; automatic checks all passed. Primary papers cited through Lyons-Peres and most outside formalizations were not opened.",
+  "text": "0ffd553234b781cb",
+  "supplier_gaps": "add"
+ }
+}
