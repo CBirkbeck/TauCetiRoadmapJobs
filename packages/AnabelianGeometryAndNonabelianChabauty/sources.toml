@@ -785,3 +785,37 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-11-13"
 cited_for = ["7.0"]
+
+[[source]]
+id = "hoffman-quasi-shuffle"
+authors = "Michael E. Hoffman"
+title = "Quasi-shuffle products"
+year = 1999
+venue = "J. Algebraic Combin. 11 (2000), 49-68."
+arxiv = "math/9907173v1"
+locator_scheme = "theorem"
+locator = "§2 and Theorem 2.2"
+url = "https://arxiv.org/abs/math/9907173v1"
+fetched_from = "https://arxiv.org/pdf/math/9907173v1"
+fetched_at = "2026-12-16T15:08:05Z"
+sha256 = "c0673b812a91ba50de985dc3a9887033ca076445e9c1e856d361bc9548b5ffbd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1"
+cited_for = ["2.0a"]
+
+[[source]]
+id = "radford-shuffle"
+authors = "David E. Radford"
+title = "A natural ring basis for the shuffle algebra and an application to group schemes"
+year = 1979
+venue = "Journal of Algebra 58"
+doi = "10.1016/0021-8693(79)90171-6"
+locator_scheme = "theorem"
+locator = "the main theorem (Lyndon words as a polynomial basis of the shuffle algebra)"
+url = "https://doi.org/10.1016/0021-8693(79)90171-6"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.0a"]
