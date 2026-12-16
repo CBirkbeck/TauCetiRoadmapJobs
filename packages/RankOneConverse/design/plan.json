@@ -1639,12 +1639,6 @@
       "needs": "Extend the canonical abelian Kummer and Bloch–Kato comparison to every coefficient component of A_f, identifying the rational Selmer cokernel with the corresponding rational Tate module of Sha, proving rational local vanishing away from p and compatibility with finite coefficient extension."
     },
     {
-      "slug": "quadratic-abelian-sha",
-      "supplier": "SelmerIwasawaCohomology",
-      "section": "2.12a and 4.28",
-      "needs": "For every abelian variety A over a number field and quadratic extension K, supply the isogeny A × A^D → Res_(K/F) A of degree a power of two, the identification of (Res_(K/F) A)(F), its Selmer groups and its Sha over F with those of A over K, and the rational ± point and Selmer decompositions, with the finite two-primary restriction/corestriction errors retained."
-    },
-    {
       "slug": "ordinary-root-number-parity",
       "supplier": "SelmerIwasawaCohomology",
       "section": "4.28",
@@ -1655,12 +1649,6 @@
       "supplier": "SelmerIwasawaCohomology",
       "section": "3.8–3.13 and 3.16",
       "needs": "For Skinner’s geometric ordinary rank-two representation in both admissible Heegner cases and a finite set S of places of ℚ containing ∞ and every prime dividing pND, prove finite generation of its G_(K,S) one-inertia-strict otherwise-relaxed dual, exact ψ₀-twisted two-variable specialization after inverting p, injective augmentation control with finite cokernel computed from local inertia invariants, and identification of its rational Tate module with the full one-sided local kernel using vanishing of the unramified local kernel."
-    },
-    {
-      "slug": "good-local-torsion-comparison",
-      "supplier": "SelmerIwasawaCohomology",
-      "section": "2.12 and 4.26",
-      "needs": "For an elliptic curve with good reduction at p ≥ 5 and E(ℚ)[p] = 0, compare finite Sel_p with Sel_(p∞)[p] and prove that a local mod-p Kummer image outside the image of E(ℚ_p)[p], using E(ℚ_p)[p∞] = E(ℚ_p)[p], detects a nonzero rational localization."
     },
     {
       "slug": "unramified-augmentation-divisor",
