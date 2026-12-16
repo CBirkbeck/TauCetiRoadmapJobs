@@ -331,7 +331,7 @@
             {
               "name": "square",
               "kind": "computation",
-              "statement": "u = (1/√2, 1/√2, 0): I_u² = −½(I² + IJ + JI + J²) = −1."
+              "statement": "u = (1/√2, 1/√2, 0): I_u² = ½(I² + IJ + JI + J²) = −1."
             },
             {
               "name": "det_minus_one",

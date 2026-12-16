@@ -318,7 +318,7 @@ Prove:
 **Checks.**
 
 - I_(−u) = −I_u, and I_u for u = (1, 0, 0), (0, 1, 0), (0, 0, 1) are I, J, K.
-- u = (1/√2, 1/√2, 0): I_u² = −½(I² + IJ + JI + J²) = −1.
+- u = (1/√2, 1/√2, 0): I_u² = ½(I² + IJ + JI + J²) = −1.
 - A = diag(1, 1, −1) has determinant −1 and gives (I, J, −K), for which IJ = K ≠ −K: rotations of
   determinant −1 do not give hyperkähler structures.
 - On a K3 surface the sphere is the one of K3Surfaces §5.2.
@@ -726,7 +726,10 @@ g_(κ₀) and ω^(κ₀) be the quotient of this Gibbons–Hawking metric and tr
 ι(r, θ₁, θ₂, θ₃) = (r, θ₁ + π, −θ₂, −θ₃). For a scale L > 0 the ALG*_ν *model end with parameters
 κ₀ and L* is this quotient with the metric L²g_(κ₀) and the triple L²ω^(κ₀), and with the function
 r (CVZ24 §2.1, (2.1)–(2.10) and the rescaling after them, and Definition 1.8; SZ24,
-Definition 6.12, type I*_ν, which has L = 1). Prove:
+Definition 6.12, type I*_ν, which has no scale parameter and no constant: its potential 2ν·log r,
+over a circle factor of length 1 so that the bundle has degree 2ν, is the model here with
+L = (2π)^(−1/2) and κ₀ = −(ν/π)·log 2π, by the rescaling V' = V/L², x' = L²x of §4.8, Checks).
+Prove:
 
 - **Gibbons–Hawking data.** Θ is invariant under σ₁, σ₂, σ₃, the fibre θ₃ has Θ-length
   (ν/π)(2π²/ν) = 2π, and dΘ = (ν/π)dθ₁ ∧ dθ₂ = ∗dV for the base orientation dx ∧ dy ∧ dθ₂. The
