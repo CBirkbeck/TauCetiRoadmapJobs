@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FluidInterfacesAndBoundaryLayersDictionary~2",
+  "head": "ab996876bd29e38c191f2ab3d195807255b8ff58",
+  "pr": 6530,
+  "folder": "FluidInterfacesAndBoundaryLayersDictionary",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full second-round review. The previous review's two findings, two small corrections and one format note are all repaired at this head. Seeded sample of 15 targets (1.1, 1.2, 1.3, 2.1, 2.3, 2.4, 3.1, 3.2, 4.1, 6.1, 6.2, 6.3, 6.4, 7.3, 7.4): 87 locators read in 15 sources, all matching; AG13 Lemma 6.3 not verifiable (uncertified, cited through GS26 p. 4). Adversarial pass recomputed the four headlines and the Checks of every layer. All 71 library names exist at the pins; 33 cross-roadmap citations of 16 sections in five roadmaps on main resolved. Automatic checks all passed, none set aside; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the five theorems; a downstream probe statement elaborates. One small correction (domain of the limiting stream function in 6.4) and one format note (a page in 2.2).",
+  "text": "9a048c95d2a49905",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ab996876bd29e38c191f2ab3d195807255b8ff58",
+   "head": "892af3441f5cc22093a9b738cb54629682c85b78",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "FluidInterfacesAndBoundaryLayersDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
