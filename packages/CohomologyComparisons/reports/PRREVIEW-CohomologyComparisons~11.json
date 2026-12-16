@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyComparisons~11",
+  "head": "7e15d3bb8017625ecd78ee482ba41fe0ccc62e09",
+  "pr": 6510,
+  "folder": "CohomologyComparisons",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 4 changed lines since 39a3c85: the two changed sentences (§6.4a and Scope and ownership) checked against §§6.4a, 6.6, 6.7 and MotivesAndAlgebraicCycles §§2.4, 2.6; previous C01 and C02 repaired, N01-N03 carried as format notes; suppliers changed since then (CrystallineCohomology §CR.3.6, EtaleDualityAndPerverseSheaves §1.4) reread against §6.8 and §6.16a; the pull request's title and description read against the head and the diff from the base, no sentence contradicted; no target of the seeded sample falls in the changed passages; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with no output (it declares nothing).",
+  "text": "9c6d5a914d4bad0f",
+  "supplier_gaps": "add"
+ }
+}
