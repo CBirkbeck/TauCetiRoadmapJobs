@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarietiesPartII~10",
+  "head": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+  "pr": 4629,
+  "folder": "NeronModelsAndSemistableAbelianVarietiesPartII",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 71 changed lines since e08abbd: the change is the generated STATUS.md and PROGRESS.md from the merge of main, identical to main; README, Suggested.lean and pins unchanged. Checked: previous report had no finding (its correction and two format notes repeated); EllipticCurves §§3.2-3.3 present and unchanged at this head; no seeded target falls in a changed passage; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with five sorry warnings only; one-tactic probe shows canonicalFiber_affineMatrixClassification is Matrix.exists_affineDynkinType_of_mulVec_eq_zero at the pin and F2Model equals TauCeti.F2Model (new small correction on untouched text); pull request text still describes the folder's change.",
+  "text": "0bd93cc1f69d7013",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+   "head": "be53923edc7e867bd46301f7fe646068eb1ab236",
+   "findings": 2,
+   "lines": 89,
+   "folders": [
+    "NeronModelsAndSemistableAbelianVarietiesPartII"
+   ],
+   "corrections": true,
+   "onto": "6878788b883d484d5d58c99a3b2578d321d30606"
+  }
+ }
+}
