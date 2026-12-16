@@ -1,0 +1,95 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArithmeticTensorPrices"
+
+[[source]]
+id = "ATG"
+authors = "OpenAI"
+title = "Arithmetic tensor geometry"
+year = 2026
+locator_scheme = "theorem"
+locator = "Theorem 2.1 (p. 6); Definition 5.1 and Lemma 5.2 (p. 12); the example after Theorem 6.1 (p. 19); Section 16.2 and Lemma 16.3 (pp. 78-79); the trace argument of Section 16"
+url = "https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+fetched_at = "2026-12-16T16:42:15Z"
+sha256 = "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "December 11, 2026 edition (title page dated December 9, 2026) in the authors' own repository openai/math, folder preprints/Arithmetic-tensor-geometry-December-11-2026, Apache-2.0; OpenAI Math Release preprint, not peer reviewed. Printed page numbers equal the PDF page positions. Used for locators and attributions only; no statement rests on it. Its Theorem 2.1 is the base-2 flattening form of target section 2(c)."
+cited_for = ["2", "3", "4", "5", "7"]
+
+[[source]]
+id = "ACT"
+authors = "OpenAI"
+title = "Adelic comparison for tensors and Hodge filtrations"
+year = 2026
+locator_scheme = "theorem"
+locator = "Section A1 (placed tensors, direct sums on a set of points, W and soft_w, p. 5-6); Theorem A.1 (1)-(3) and the values after it for scalars, wires and diag(1, p^m) (pp. 6-7); Lemma A.6 (p. 12)"
+url = "https://raw.githubusercontent.com/openai/math/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf"
+fetched_at = "2026-12-16T16:42:26Z"
+sha256 = "aba24566c27884a0f6a8759927da9ba260f192465ff43f74e4b3d2bd9ab4b7d9"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "December 11, 2026 edition (title page dated December 9, 2026) in the authors' own repository openai/math, folder preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026, Apache-2.0; OpenAI Math Release preprint, not peer reviewed. Natural logarithms throughout. Its existence claims (Theorem A.1 as a whole, Lemma A.6) are not used; only the definitions of Section A1 and the values it states for scalars, wires and diag(1, p^m) are cited."
+cited_for = ["10", "11", "12", "13", "14"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folders lean/OAI/NumberTheory/Transcendence/Arith, lean/OAI/NumberTheory/Transcendence/Tensor/Robust, .../Tensor/Dual, .../Tensor/Diagonal, lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price, lean/OAI/NumberTheory/ABC/Cost"
+url = "https://raw.githubusercontent.com/openai/math/main/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Defs.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/main/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Defs.lean"
+fetched_at = "2026-12-16T16:43:05Z"
+sha256 = "c819e004d688de160f6afb5bd4e467566ee081adfcdf8bf09f7974544b30fbbf"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "Machine-written Lean development, unrefereed and not a pinned library; consulted as text for definitions and proof routes only. The fetched file (folder lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price, file Defs.lean) defines flexible prices, prices on an arbitrary site type with an arbitrary width, plane prices and homogeneous plane prices; the other folders were listed, not fetched. No statement rests on it."
+cited_for = ["1", "6", "8", "9", "10", "13", "14", "15"]
+
+[[source]]
+id = "Ban93"
+authors = "W. Banaszczyk"
+title = "New bounds in some transference theorems in the geometry of numbers"
+year = 1993
+venue = "Mathematische Annalen 296"
+doi = "10.1007/BF01445125"
+locator_scheme = "equation"
+locator = "(2.2), p. 632"
+url = "https://doi.org/10.1007/BF01445125"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text. Background only: target section 5 uses the covering bound of GeometryOfNumbersAndQuadraticArithmetic 4.4.14, not this one."
+cited_for = ["5", "1"]
+
+[[source]]
+id = "Weil1974"
+authors = "André Weil"
+title = "Basic Number Theory"
+year = 1974
+doi = "10.1007/978-3-642-61945-8"
+locator_scheme = "chapter"
+locator = "Chapter IV, §2 (strong approximation)"
+url = "https://doi.org/10.1007/978-3-642-61945-8"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3"]
+
+[[source]]
+id = "Cassels1967"
+authors = "J. W. S. Cassels"
+title = "Global fields"
+year = 1967
+venue = "Chapter II of J. W. S. Cassels and A. Fröhlich (eds.), Algebraic Number Theory, Academic Press, 1967"
+locator_scheme = "section"
+locator = "§§13-15 (the adelic Minkowski lemma and strong approximation)"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled book chapter; cited by its locator without the text, as in GlobalFields 3.3. Background only: target section 3 rests on GlobalNumberFields, GlobalFields and SubspaceTheorem."
+cited_for = ["3"]
