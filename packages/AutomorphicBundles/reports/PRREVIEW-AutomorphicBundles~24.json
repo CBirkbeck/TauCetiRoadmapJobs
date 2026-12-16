@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicBundles~24",
+  "head": "7263ed5069205f63948e38e290e50f824ef87853",
+  "pr": 6376,
+  "folder": "AutomorphicBundles",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 13 changed lines since 503f28b: the first and third Checks of 0.11 recomputed (equivariance of the map to P x^G G; the non-example over Q gives 1 against 4, the correct formula gives equal values); the new citation SchemeAndStackFoundations 1.15 Torsor.hom_isIso resolved on main; previous C01 and C02 repaired, N01-N03 carried; title and description read against the head and the change against the base (53 insertions, one heading added, no layer or declaration changed): no sentence contradicted; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; seeded sample lies in untouched text and was not reread.",
+  "text": "780f72c6ee39b342",
+  "supplier_gaps": "add"
+ }
+}
