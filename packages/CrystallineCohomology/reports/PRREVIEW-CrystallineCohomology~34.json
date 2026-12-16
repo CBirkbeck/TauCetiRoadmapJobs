@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~34",
+  "head": "7e15d3bb8017625ecd78ee482ba41fe0ccc62e09",
+  "pr": 6510,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 71 changed lines since 39a3c85. Checked the generalised CR.3.6 (parts (1)-(3) over any PD scheme over Z_(p), part (4) over W(k)): recomputed on a non-smooth X, on S=Spec W(k) where p is not nilpotent, the affineness of thickenings, the localisation, the reductions and the three consumers' uses; opened the nine internal targets it cites and the supplier section SchemeAndStackFoundations 5.4; Gros's two locators read again; no seeded sample target lies in the changed text. Previous small corrections C01 and C02 repaired, format note N01 carried. Title and description read against this head: no correction. Automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with two sorry warnings only. Two small corrections (inputs cited over PD rings for a statement over PD schemes; part (4)'s isomorphism is part (2) for S=Spec W(k)) and one format note on untouched text.",
+  "text": "03b9167ec6cc9f2f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7e15d3bb8017625ecd78ee482ba41fe0ccc62e09",
+   "head": "cf801a69c43aca54b4fc286f724e80b4f272c637",
+   "findings": 2,
+   "lines": 38,
+   "folders": [
+    "CrystallineCohomology"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "9c6d5a914d4bad0f",
+   "to": "03b9167ec6cc9f2f"
+  }
+ }
+}
