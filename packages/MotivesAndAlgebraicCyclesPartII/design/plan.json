@@ -4869,12 +4869,6 @@
       "section": "Layer 5"
     },
     {
-      "slug": "suslin-rigidity",
-      "needs": "for an extension `F ⊂ E` of algebraically closed fields and `n` invertible in `F`, the map `K(F; ℤ/n) → K(E; ℤ/n)` is an equivalence.",
-      "supplier": "KTheoryFiniteLocalFields",
-      "section": "§2.1"
-    },
-    {
       "slug": "padic-k-integers-oc",
       "needs": "for a complete algebraically closed nonarchimedean field `C` of residue characteristic `p`, the map `K(O_C)^∧_p → K(C)^∧_p` is an equivalence, including `p = 2`.",
       "supplier": "KTheoryFiniteLocalFields",
