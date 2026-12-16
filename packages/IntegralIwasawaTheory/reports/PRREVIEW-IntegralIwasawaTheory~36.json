@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralIwasawaTheory~36",
+  "head": "6f70bdc4e9052ba2f44e2aedf4cafc10235628a8",
+  "pr": 6636,
+  "folder": "IntegralIwasawaTheory",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 36dba3e. Checked: the two changed dependency lines (§7.1 Needs, Layer 7 Dependencies) against the pinned Tau Ceti (6 declarations opened: normalizedValuation, IsUnramified, frobeniusAlgEquiv, the Eisenstein total-ramification pair, integralPowerBasis) and against Completed/LocalFieldsRamification (Layers 0-2 only); 6 cross-roadmap citations resolved; adversarial rows with computed values (p=2, p=3, unramified E); record unchanged (13 layers, no heading or declaration removed); dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; no seeded-sample target falls in the changed lines; the Sharifi locators of §7.1 are not verifiable in the cited 189-page version (a 184-page version was read). One small correction (lines 1079 and 2057 still cite the retired layers), one format note. The goals/ files flagged as changes outside the folders are regenerated lists, set aside.",
+  "text": "2b83a890a6c2e1d4",
+  "supplier_gaps": "add"
+ }
+}
