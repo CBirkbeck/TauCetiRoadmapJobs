@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15589 mistakes recorded on the board: 8769 misprints, 4100 errors, 2199 gaps, 521 unparsed bullets.
+15591 mistakes recorded on the board: 8769 misprints, 4101 errors, 2200 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11927,6 +11927,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Theorem 3.3 setup, printed pp.2–3 (Jones–Shlyakhtenko–Walker line 62): the source says the normalized trace equals δ⁻ᵏ⟨a,1⟩ although the inner product already includes δ⁻ᵏ; it should be tr(a)=⟨a,1⟩, giving tr(1)=1 and the asserted inner-product identity; affects the proof. Found by Subfactors (ERRATA-Subfactors at 7b88277, 2026-10-24, codex gpt-6-astra).
 - **Misprint** at §5, Lemma 5.1 proof, printed p.11 (Jones–Shlyakhtenko–Walker line 299): the source says the alternating binomial sum vanishes assuming its summation index p>0; it should be t>0, where t counts the diagram’s innermost turn-backs; the sum includes p=0; affects the proof. Found by Subfactors (ERRATA-Subfactors at 7b88277, 2026-10-24, codex gpt-6-astra).
 - **Misprint** at §5, Lemma 5.3, printed pp.9,11 (Jones–Shlyakhtenko–Walker line 261; Jones–Shlyakhtenko–Walker line 314): the source says the unnormalized TL closure pairing equals the normalized orthogonal pairing after X; it should be the §5 closure pairing multiplied by δ⁻ᵏ; for a=b=1 the printed sides are δᵏ and 1; affects a stated result. Found by Subfactors (ERRATA-Subfactors at 7b88277, 2026-10-24, codex gpt-6-astra).
+
+## JOY15
+
+- **Error** at Theorem 2.1(a) with the closing paragraph of the theorem, pp. 8–9: the source says the splitting of `S_X` into constants plus `S⁰_X` holds for schemes over any algebraically closed field of characteristic not 2; it should be characteristic 0 only, since on the affine line in characteristic `p > 2` the function `x^p` is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 6ecfbf3, 2026-12-16, claude fable).
+
+## JOY21
+
+- **Gap** at Definition 4.1, p. 68: the source says a graded vertex algebra is given by the vacuum, creation and weak commutativity properties alone; it should be also require translation covariance (or weak associativity), since a commutative algebra with a non-derivation `D` satisfies the three; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 6ecfbf3, 2026-12-16, claude fable).
 
 ## JP-Operator
 
