@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruenceModulesOfThetaLifts~23",
+  "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/CongruenceModulesOfThetaLifts",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 5 changed lines since 2eed295. Checked the rewritten supplier-contract line for MetaplecticAutomorphicForms §3.14 against that section on main and against ThetaKernelsForUnitaryDualPairs §3.21a (iii), plus its use in 7.5 (1), with computed parameter and twist values. No layer, section or declaration is removed or renumbered. Previous review's C01 does not apply here; its N01 (untouched text) is carried over. The pull request's description holds for this folder. Nothing changes outside the folders the pull request names. No seeded target falls in the change. Automatic checks all passed; dependency check reports 0 problems; Suggested.lean elaborates cleanly. Small correction, untouched text: the Suggested.lean docstring is out of date about Tau Ceti carriers (algebraic modular forms, Hecke algebra, congruence module). Format note, untouched text: 'and on main' at line 1771.",
+  "text": "065586633c86bc90",
+  "supplier_gaps": "add"
+ }
+}
