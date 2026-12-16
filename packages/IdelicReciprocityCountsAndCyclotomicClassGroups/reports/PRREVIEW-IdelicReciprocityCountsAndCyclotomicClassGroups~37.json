@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~37",
+  "head": "abaf36a7882c3d56fa76388495e9b85cd8350eda",
+  "pr": 6714,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since 4600424; checked the new sentence of 7.2 identifying eta with ClassFieldTheory 11.3 (kernel and five ideles recomputed) and the added Needs citation; resolved the 8 supplier citations of 7.2 at this head; seeded sample: 7.2 checked against Raghuram arXiv:2207.03399 4.3.2 Prop. 25, the other fourteen targets are in untouched, unaffected text; previous review had no findings; automatic checks rerun (only the outside-folder flag on the four folders this pull request revises, set aside); dependency check 0 problems; Suggested.lean unchanged, elaborates cleanly; README byte-identical to the parent pull request; one format note, one question on untouched text",
+  "text": "a890c2a9dda797dc",
+  "supplier_gaps": "add"
+ }
+}
