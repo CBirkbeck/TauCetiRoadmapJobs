@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DiophantineApproximationAndTranscendence~30",
+  "head": "bc395f81468d914132f94671f3449b487964be06",
+  "pr": 6706,
+  "folder": "DiophantineApproximationAndTranscendence",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 144 changed lines since 2eed295. Checked the four new sections (1.3a, 2.5a-2.5c) and four new Lean declarations: computed instances for every statement and Check, 16 of 17 changed locators read in Philippon 1991, Roy-Thunder, Gaudron and Bost 2001 (BGS94 not readable), one-tactic probe and binder check on the new theorems, supplier citations (BanachSpaceTheory B7, GlobalNumberFields Layer 8). Seeded sample: 1.3a and 2.5b fall in the change; the other thirteen are untouched. Suggested.lean elaborates (exit 0, only sorry warnings); depcheck 0 problems; all automatic checks passed. One P2 finding: AdelicHeightsAndSuccessiveMinima 2.5a and SlopesOfHermitianVectorBundles 1.5, 1.6, 6.6 on main still own the four objects, because this part carries only one side of the move that #3027 makes.",
+  "text": "ca843502ce0ba07a",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Each of the four new sections restates an object that a roadmap on `main` already owns, and this part does not change those owners",
+    "where": "AdelicHeightsAndSuccessiveMinima §2.5a and SlopesOfHermitianVectorBundles §§1.5, 1.6 cite §§2.5a–2.5c here",
+    "raised": "PRREVIEW-DiophantineApproximationAndTranscendence~30"
+   }
+  ]
+ }
+}
