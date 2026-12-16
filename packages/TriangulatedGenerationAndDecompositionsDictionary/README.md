@@ -31,7 +31,8 @@ The headline theorems are these.
 - *Generated t-structures.* Let T have small coproducts and A be a class with ΣA ⊆ A. Then A
   generates a t-structure, with aisle the closure Coprod(A) of A under coproducts and extensions,
   exactly when every object X lies in a triangle u → X → v → Σu with u ∈ Coprod(A) and
-  Hom(Coprod(A), v) = 0.
+  Hom(Coprod(A), v) = 0. This is the aisle criterion for any class closed under isomorphisms and
+  Σ, read at Coprod(A).
 - *Categorical entropy.* Let F be an exact endofunctor of T and t a real number. There is
   h_t(F) ∈ [−∞, ∞) such that (1/N) log δ_t(G, F^N G), the normalised complexity of building F^N G
   from shifts of G, converges to h_t(F) for every split generator G.
@@ -180,8 +181,12 @@ Prove:
 - (iv) With the octahedral axiom, for nonempty 𝒢, thick⟨𝒢⟩ is the union over A > 0 of
   ⟨𝒢⟩_A^[−A,A] (Neeman2026 Lemma 0.13).
 - (v) If T has small coproducts and A = −∞, then Coprod(𝒢[−∞, B]) is closed under Σ and under
-  direct summands, so it is its own coproduct envelope (Neeman2026 Reminder 0.12 (xii)). Summands
-  come from the swindle of 7.1(i).
+  direct summands, so it is its own coproduct envelope (Neeman2026 Reminder 0.12 (xii)). For Σ:
+  𝒢[−∞, B] is closed under Σ, and the objects X with ΣX ∈ Coprod(𝒢[−∞, B]) contain it and are
+  closed under coproducts and extensions. Summands come from a swindle, valid for any class 𝒮
+  closed under countable coproducts, Σ and extensions. Such an 𝒮 is closed under cones, since the
+  cone of a → b with a, b ∈ 𝒮 lies in {b} ⋆ {Σa}. If X ⊕ Y ∈ 𝒮, then W = ∐_ℕ (X ⊕ Y) ∈ 𝒮
+  satisfies X ⊕ W ≅ W, and X is the cone of the split inclusion W → X ⊕ W, so X ∈ 𝒮.
 
 *Needs:* Mathlib `ObjectProperty.extensionProduct`, `ObjectProperty.extensionProductIter`,
 `ObjectProperty.extensionProduct_assoc`, `ObjectProperty.shiftClosure`,
@@ -347,15 +352,18 @@ of TensorTriangularGeometryDictionary §5.2, by (i).
 Prove, with the octahedral axiom for (iii) and (iv):
 
 - (i) A is right admissible exactly when every X lies in a distinguished triangle
-  a → X → b → Σa with a ∈ A and b ∈ A^⊥, and the right adjoint sends X to a. The counit triangle
-  has b ∈ A^⊥ by the five lemma. Conversely, if X ∈ ^⊥(A^⊥) then X → b vanishes, Σ⁻¹b is a summand
-  of a ∈ A lying in A^⊥, so b = 0. Hence A = ^⊥(A^⊥) is thick, and right admissible means Bousfield
-  in the sense of TensorTriangularGeometryDictionary §5.2, whose (ii) gives the remaining
+  a → X → b → Σa with a ∈ A and b ∈ A^⊥, and the right adjoint sends X to a. Given the adjoint,
+  complete the counit to a triangle. For a′ ∈ A the counit induces bijections on Hom(a′, −) and
+  on Hom(Σ⁻¹a′, −), so b ∈ A^⊥ by the long exact sequence of Hom(a′, −). Given the triangles, the
+  same sequence shows that Hom(a′, a) → Hom(a′, X) is bijective for a′ ∈ A, so X ↦ a is right
+  adjoint to the inclusion. If moreover X ∈ ^⊥(A^⊥), then X → b vanishes, Σ⁻¹b is a summand of
+  a ∈ A lying in A^⊥, so b = 0 and X ≅ a. Hence A = ^⊥(A^⊥) is thick, and right admissible means
+  Bousfield in the sense of TensorTriangularGeometryDictionary §5.2, whose (ii) gives the remaining
   equivalences. Dually for left admissible.
 - (ii) T = ⟨A^⊥, A⟩ exactly when A is right admissible
   (`isSemiorthogonalDecomposition_rightOrthogonal_iff`), and T = ⟨A, ^⊥A⟩ exactly when A is left
-  admissible (Kuznetsov2014 Section 1.1, eq. (1)–(3)). In T = ⟨A₁, A₂⟩, A₂ is right admissible
-  and A₁ left admissible.
+  admissible (for admissible A, Kuznetsov2014 Section 1.1, eq. (1)–(3)). In T = ⟨A₁, A₂⟩, A₂ is
+  right admissible and A₁ left admissible.
 - (iii) If A₁, …, A_m are right admissible with Hom(A_j, A_i) = 0 for j > i, then
   B = tri⟨A₁ ∪ ⋯ ∪ A_m⟩ is right admissible and B = ⟨A₁, …, A_m⟩. For m = 2, take the triangle of
   X for A₂, then that of its third vertex for A₁, and compose by the octahedral axiom. Dually for
@@ -415,8 +423,9 @@ Prove:
 - (ii) If I has a largest element i₀, convergence says that r_(i₀) is an equivalence, and the data
   are the semiorthogonal decomposition of C_(i₀), transported to C.
 
-*Needs:* 2.1; EnhancedDerivedSheaves §§E0.4, E0.5, E0.7, E5:presentability.2; Tau Ceti
-`SSet.IsStable`; MotivicHomotopyAndCobordismDictionary §6.5(ii).
+*Needs:* 2.1, 2.2 (Checks); EnhancedDerivedSheaves §§E0.4, E0.5, E0.7, E5:presentability.2, and
+§E1.3 (Checks); Tau Ceti `SSet.IsStable`; MotivicHomotopyAndCobordismDictionary §6.5(ii);
+VStackSheavesAndLisseCategories §VS4.3 (Remark).
 
 **Checks.**
 
@@ -460,7 +469,7 @@ definition, is an instance.
 Layer 1 for extension products; TensorTriangularGeometryDictionary §5.2 for Bousfield
 subcategories; MotivicHomotopyAndCobordismDictionary §6.5(ii) and EnhancedDerivedSheaves §§E0.4,
 E0.5, E0.7, E1.3 and E5:presentability.2 for the ∞-categorical forms; Tau Ceti
-`TauCeti.TriangulatedK0`.
+`TauCeti.TriangulatedK0`; VStackSheavesAndLisseCategories §VS4.3 for the 2.3 Remark.
 
 ## Layer 3: Exceptional collections
 
@@ -606,7 +615,9 @@ Prove, with the octahedral axiom for (i):
 
 - (i) Let A be admissible and B = ^⊥A, so that T = ⟨A, B⟩ by 2.2(ii). Then A is a phantom exactly
   when A ≠ 0 and K₀(B) → K₀(T) is an isomorphism, by 2.1(v).
-- (ii) A ⊠ D^b(coh(Spec k)) = A, so a universal phantom is a phantom, in either convention.
+- (ii) A ⊠ D^b(coh(Spec k)) = A, since X × Spec k = X, every object of D^b(coh(Spec k)) is a sum
+  of shifts of O, p₂*O = O, and A is thick (2.2(i)). So a universal phantom is a phantom, in
+  either convention.
 
 *Needs:* 2.1, 2.2, 3.1; Tau Ceti `TauCeti.TriangulatedK0`; DGAInfinity §§5.4, 8.1;
 EnhancedDerivedSheaves §E1.3; SchemeAndStackFoundations §2.18.
@@ -616,7 +627,6 @@ EnhancedDerivedSheaves §E1.3; SchemeAndStackFoundations §2.18.
 - tri⟨E⟩ for an exceptional E is not a quasi-phantom, since its K₀ is ℤ (3.1(iv)).
 - The zero subcategory is not a phantom, since a nonzero object is required, although its K₀
   vanishes.
-- (ii) read at Y = Spec k: X × Spec k = X and p₂*O = O.
 
 **Remark.** Gorchinskiy–Orlov construct universal HH-phantoms (GorchinskiyOrlov2013 Thms 1.12,
 1.14). Krah2024 Thm 1.1 and Cor 5.2 give a universal phantom on the blow-up of ℙ² in 10 general
@@ -666,8 +676,9 @@ Prove:
 - (ii) D̃ = 0 is a categorical resolution of (D, D₀) only when D₀ = 0. This is why the unit
   condition is part of the definition.
 
-*Needs:* DGAInfinity §§5.4, 9.1; SchemeAndStackFoundations §§2.18, 2.19, 2.20;
-MinimalModelProgramDictionary §1.1 (Remark); Mathlib `Adjunction`, `Functor.IsTriangulated`.
+*Needs:* 2.1, 3.2 (the component B_Y of the third case and the Example); DGAInfinity §§5.4, 9.1;
+SchemeAndStackFoundations §§2.18, 2.19, 2.20; MinimalModelProgramDictionary §1.1 (Remark) and
+§7.2 (Example); Mathlib `Adjunction`, `Functor.IsTriangulated`.
 
 **Checks.**
 
@@ -692,7 +703,8 @@ dualising complexes).
 
 ### Dependencies
 
-DGAInfinity §§5.4, 9.1; SchemeAndStackFoundations §§2.18–2.20; MinimalModelProgramDictionary §1.1.
+Layers 2–3 for the component B_Y; DGAInfinity §§5.4, 9.1; SchemeAndStackFoundations §§2.18–2.20;
+MinimalModelProgramDictionary §1.1, and §7.2 for the Example.
 
 ## Layer 6: Silting
 
@@ -779,17 +791,20 @@ Reminder 2.6, Neeman2026 Example 0.17 and Observation 0.15, and AlonsoJeremiasSo
 
 Prove:
 
-- (i) Coprod(A) is closed under Σ and under cones, and under direct summands. Summands come from a
-  swindle with cones. If X ⊕ Y ∈ Coprod(A), then W = ∐_ℕ (X ⊕ Y) satisfies X ⊕ W ≅ W, and X is the
-  cone of the split inclusion W → X ⊕ W. Tau Ceti's
+- (i) Coprod(A) is closed under Σ, since the objects X with ΣX ∈ Coprod(A) contain A and are
+  closed under coproducts and extensions. Hence, by the swindle of 1.1(v), it is closed under cones
+  and under direct summands. Tau Ceti's
   `CategoryTheory.ObjectProperty.isStableUnderRetracts_of_isClosedUnderCoproducts_nat` needs
   closure under fibres, which Coprod(A) lacks.
 - (ii) Coprod(A)^⊥ = A^⊥ (without shifts), and it is closed under Σ^(−1), small products and
   extensions.
 - (iii) A generates a t-structure exactly when every X lies in a distinguished triangle
   u → X → v → Σu with u ∈ Coprod(A) and v ∈ Coprod(A)^⊥ (`exists_tStructure_le_zero_eq_iff`). The
-  t-structure has `le n` the X with
-  Σⁿ X ∈ Coprod(A) and `ge n` the X with Σ^(n−1) X ∈ Coprod(A)^⊥.
+  t-structure has `le n` the X with Σⁿ X ∈ Coprod(A) and `ge n` the X with
+  Σ^(n−1) X ∈ Coprod(A)^⊥. The criterion uses of Coprod(A) only that it is closed under
+  isomorphisms and under Σ: it is the aisle criterion for any such class, read at Coprod(A). The
+  facts that depend on the closure itself are (i) and (ii), and the first Check tells the right
+  closure from wrong ones.
 - (iv) If also Σ^(−1)A ⊆ A, then Coprod(A) is Tau Ceti's
   `CategoryTheory.ObjectProperty.localizingClosure` of A. A then generates a t-structure exactly
   when that localizing subcategory is a Bousfield subcategory
@@ -1018,8 +1033,8 @@ Prove:
 
 **Remark.** Over a field, a cohomologically unital A∞ category is quasi-equivalent to a strictly
 unital one (Lyubashenko's replacement theorem, DGAInfinity §3.5), and DGAInfinity's A∞ twisted
-objects are stated for strict identities. GanatraPardonShende2024 Thm 1.13 (sectorial descent,
-with generation by cocores) is a theorem.
+objects are stated for strict identities. GanatraPardonShende2024 Thm 1.13 (generation by
+cocores and linking disks) is a theorem.
 
 ### Examples
 
@@ -1051,8 +1066,6 @@ Layer 1; DGAInfinity §§5.2, 5.4, 5.5, and §3.5 for the Remark; Tau Ceti `TauC
   (Layers 1 and 7); on Rouquier dimension of toric varieties (1.2); on the local Langlands
   categories of Fargues–Scholze and Hamann–Hansen–Scholze (2.1, 2.3); on categorical entropy
   (Layer 8); and on silting complexes of coherent sheaves (6.1).
-- VStackSheavesAndLisseCategories, RefinedTraceMethods and AnalyticStacks state decompositions of
-  stable ∞-categories that are instances of 2.1 and 2.3.
 
 ## Scope and ownership
 
@@ -1106,6 +1119,8 @@ These are used by name and are not restated.
   in a presentable stable ∞-category, the enhanced form of 7.1, which a Check compares.
 - DGAInfinity §5.5 defines tria, Perf and compact objects of D(C), and §9.1 smoothness; 5.1 and 9.1
   use them.
+- VStackSheavesAndLisseCategories, RefinedTraceMethods and AnalyticStacks state decompositions of
+  stable ∞-categories that are instances of 2.1 and 2.3.
 
 **Not stated.** None of these is stated here:
 
@@ -1229,7 +1244,8 @@ TensorTriangularGeometryDictionary §1.4 owns.
 
 - §1.1: crepant morphisms (the 5.1 Remark).
 - §§7.2, 7.4: del Pezzo and prime Fano threefolds, nodal ones included, and the rank-two Mukai
-  bundles of prime Fano threefolds of even genus (the Layer 3 Examples).
+  bundles of prime Fano threefolds of even genus (the Layer 3 Examples, and §7.2 for the Layer 5
+  Example).
 
 ### From TauCetiRoadmap.DGAInfinity
 
@@ -1300,8 +1316,8 @@ Numbering is that of the versions named. Pages are printed pages.
 - [HamannHansenScholze2026] L. Hamann, D. Hansen, P. Scholze, *Geometric Eisenstein series I:
   finiteness theorems*, Invent. Math. 246 (2026), arXiv:2409.07363v1: Thm 1.3.2.
 - [HanlonHicksLazarev2024] A. Hanlon, J. Hicks, O. Lazarev, *Resolutions of toric subvarieties by
-  line bundles and applications*, Forum Math. Pi 12 (2024), arXiv:2303.03763v3: Introduction
-  (pp. 4–5), Appendix C (pp. 59–60, footnote 10).
+  line bundles and applications*, Forum Math. Pi 12 (2024), arXiv:2303.03763v3: Appendix C
+  (pp. 59–60, footnote 10).
 - [Kartal2025] Y. B. Kartal, *Iterations of symplectomorphisms and p-adic analytic actions on the
   Fukaya category*, Invent. Math. 239 (2025), arXiv:2008.08566v3: Cor 1.11, Def 2.4.
 - [Krah2024] J. Krah, *A phantom on a rational surface*, Invent. Math. 235 (2024),
