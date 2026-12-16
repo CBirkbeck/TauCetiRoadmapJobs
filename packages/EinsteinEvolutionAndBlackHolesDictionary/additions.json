@@ -1,0 +1,11 @@
+{
+  "additions": [
+    {
+      "slug": "maxwell-without-global-hyperbolicity",
+      "supplier": "WaveEquationsOnLorentzianManifolds",
+      "layer": "Layer 10: the Maxwell and Proca equations",
+      "id": "10.4",
+      "title": "Maxwell's equations without global hyperbolicity"
+    }
+  ]
+}
