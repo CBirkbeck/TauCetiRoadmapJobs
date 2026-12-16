@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomology~16",
+  "head": "6f70bdc4e9052ba2f44e2aedf4cafc10235628a8",
+  "pr": 6636,
+  "folder": "ClassicalAdicEtaleCohomology",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 36dba3e; checked: the new route sentence of Section 9.4 and its rewritten Needs line (the top-degree bound of 9.4 covers both maps of the trace composition; Sections 8.3, 8.4 and DiamondsAndVStacks D0/§D0.19 resolved on main); record comparison (11 layers, no heading or Lean declaration removed); title and description against the head; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with four sorry warnings only; the seeded sample lies outside the changed and affected passages and was not rechecked; the automatic check on changes outside the folder named three generated goals files, set aside; one format note (cite §D0.19 rather than the layer).",
+  "text": "2b83a890a6c2e1d4",
+  "supplier_gaps": "add"
+ }
+}
