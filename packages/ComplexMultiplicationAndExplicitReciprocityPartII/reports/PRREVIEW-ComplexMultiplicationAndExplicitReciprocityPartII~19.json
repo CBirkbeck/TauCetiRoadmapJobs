@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexMultiplicationAndExplicitReciprocityPartII~19",
+  "head": "fe986f2ea5b33647a68b8fc46c1d3f9e2d2ac70d",
+  "pr": 6292,
+  "folder": "ComplexMultiplicationAndExplicitReciprocityPartII",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 5,
+  "notes": "incremental re-review of 18 changed lines since 17bb72a. Checked: the new proof route of §12.1 for D_x=J_x²∏D_Ki (recomputed on a coupled order in ℤ×ℤ, on ℤ+2ℤ[i] and on a product of two maximal orders), the four Mathlib declarations it names opened at the pin, the removal of gap:etale-order-discriminant and its contract paragraph, §12.4's Needs line, the Layer 4 Dependencies (earlier C01 repaired); the pull request's title and full live description against the head (agree). Seeded sample lies outside the changed passages and was not reopened. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only. Three small corrections (Scope sentence on GlobalNumberFields Layer 11 out of date; four inherited gaps; §4.2 class of forms) and five format notes.",
+  "text": "7e4b08a52f7a9d5f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "fe986f2ea5b33647a68b8fc46c1d3f9e2d2ac70d",
+   "head": "7ea26422edcc11a9a57b917353540fca87432f1c",
+   "findings": 3,
+   "lines": 6,
+   "folders": [
+    "ComplexMultiplicationAndExplicitReciprocityPartII"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "7e4b08a52f7a9d5f",
+   "to": "7e4b08a52f7a9d5f"
+  }
+ }
+}
