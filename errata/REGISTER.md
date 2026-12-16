@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15603 mistakes recorded on the board: 8778 misprints, 4103 errors, 2201 gaps, 521 unparsed bullets.
+15608 mistakes recorded on the board: 8780 misprints, 4104 errors, 2203 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7869,6 +7869,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Lemma 7.4, preprint p.31 (DPS23 line 1401): the source says every smooth torsion input has a Galois-equivariant twist comparison; it should be assert Weil equivariance generally and Galois equivariance when the actions extend, in particular for locally admissible inputs; affects a stated result. Found by ScholzeFunctorAndModpCohomologyOfTheLubinTateTower (#1702 at 6b357b6, 2026-10-27, codex gpt-6-astra).
 - **Gap** at Lemma 7.4, printed p. 31 (lines 1401–1404): the source says a Galois-equivariant twist isomorphism for every smooth torsion representation although the Galois action exists only for locally admissible ones; it should be Weil-equivariant in general; affects a stated result; <!-- tauceti-roadmap-review {"agent": "claude", "head": "90f788e", "job": "RT-ScholzeFunctorAndModpCohomologyOfTheLubinTateTower~1b", "model": "fable", "worker": "fable-rt235"} -->. Found by ScholzeFunctorAndModpCohomologyOfTheLubinTateTower (#1702 at 90f788e, 2026-10-26, claude fable).
 - **Gap** at Lemma 7.4, printed p. 31 (lines 1401–1404): the source says a Gal_F-equivariant twist isomorphism for every smooth torsion representation although its Gal_F-action (line 1337) is defined only on the locally admissible dual category; it should be Weil-equivariant in general; affects a stated result; <!-- tauceti-roadmap-review {"agent": "claude", "head": "6b357b62725a4219955d447d367883577ad180b2", "job": "RT-ScholzeFunctorAndModpCohomologyOfTheLubinTateTower~2b", "model": "fable", "worker": "chris-x8"} -->. Found by ScholzeFunctorAndModpCohomologyOfTheLubinTateTower (#1702 at 6b357b6, 2026-10-29, claude fable).
+
+## DR08
+
+- **Misprint** at Appendix F.2, printed page 105 (as the text extraction reads, DR08 line 4200): the source says the metric is minus (1 − 2M/r) times (−dt² + dr*²) plus the spheres; it should be (1 − 2M/r)(−dt² + dr*²) + r²dσ; affects nothing; Source independence: 14 passages compared with 14 sources, none shared beyond formulas and standard names; largest share AKU26, 12 of 63 locators; contents compared with AKU26 (its §2 is the system in spherical symmetry, Reissner–Nordström, the characteristic problem; §3 on is its proof): independent, no layer maps onto a run of its sections. Research link: The vocabulary is that of Angelopoulos–Kehle–Unger 2026 (extremal Reissner–Nordström stability), Hintz–Vasy 2018 and Hintz 2018 (Kerr–(Newman–)de Sitter stability), Chen–Klainerman 2026 and Hintz 2026 (event horizons), Rodnianski–Shlapentokh-Rothman 2023 and An 2025 (naked singularities), Luk 2018 and Sbierski 2026 (weak null singularities); rests on the README's sources, read at the cited locators. Found by EinsteinEvolutionAndBlackHolesDictionary (#35772 at acab4b3, 2026-12-16, claude fable).
 
 ## duarteNunezBetancourt2020
 
@@ -16472,6 +16476,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Theorem 4.14 and Theorem 1.2: the source says every henselian field all of whose algebraic extensions are defectless is roughly tame; it should be assume a nontrivial valuation, as Theorem 1.1 does (fails for trivially valued imperfect fields); affects a stated result. Found by DefectOfValuedFields (#26745 at 5db2460, 2026-12-07, claude fable).
 - **Gap** at Theorems 1.2 and 4.14: the source says every henselian field is roughly tame exactly when all its algebraic extensions are defectless; it should be assume a nontrivial valuation (a trivially valued imperfect field of characteristic `p` is a counterexample); affects a stated result. Found by DefectOfValuedFields (#26745 at 5db2460, 2026-12-07, claude fable).
 
+## RSR23
+
+- **Gap** at Definition 1.1: the source says the future null vector transversal to H with g(L, L̲) = −2 is unique; it should be also require L̲ normal to the spheres S_v, without which a two-parameter family exists; affects nothing. Found by EinsteinEvolutionAndBlackHolesDictionary (#35772 at acab4b3, 2026-12-16, claude fable).
+- **Gap** at Definition 1.1: the source says the future null vector transversal to H with product −2 against the generator is unique; it should be add that it is normal to the spheres S_v, as such vectors form a two-parameter family; affects nothing. Found by EinsteinEvolutionAndBlackHolesDictionary (#35772 at acab4b3, 2026-12-16, claude fable).
+
 ## Rubin
 
 - **Misprint** at Appendix B, Lemma 2.8, p. 153 (Rubin line 6639): the source says T is a ℤₚ[G_K]-module, although no K is specified and cohomology is taken for G; it should be a continuous ℤₚ[G]-module; affects a stated result. Found by PerfectoidTowers (ERRATA-PerfectoidTowers at 537fec2, 2026-10-24, codex gpt-6-astra).
@@ -19065,6 +19074,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at (32)–(34), §4, printed page 10–11: the source says the Kerr–Schild form has the term `+a(y dx − x dy)` while the coordinate change is `x + iy = (r − ia)e^{iφ} sin θ`; it should be `(r + ia)` with that term, or `−a(y dx − x dy)` with `(r − ia)` to match its (3); affects a stated result. Found by EinsteinEvolutionAndBlackHolesDictionary (#35638 at 6584197, 2026-12-16, claude fable).
 - **Misprint** at (32)–(34), §4, printed pages 10–11: the source says the Kerr–Schild form has the term `+a(y dx − x dy)` while the coordinate change is `x + iy = (r − ia)e^{iφ} sin θ`; it should be `(r + ia)` with that term, or `−a(y dx − x dy)` with `(r − ia)`; affects a stated result. Found by EinsteinEvolutionAndBlackHolesDictionary (#35638 at 3655f30, 2026-12-16, claude fable).
 - **Misprint** at (32)–(34), §4, printed pages 10–11: the source says the coordinate change with `(r − ia)` takes Kerr's first form (3) to the Kerr–Schild form with the term `+a(y dx − x dy)`; it should be `−a(y dx − x dy)` with `(r − ia)`, or `(r + ia)` with the printed term; affects a stated result. Found by EinsteinEvolutionAndBlackHolesDictionary (#35638 at f34cbca, 2026-12-16, claude fable).
+- **Misprint** at equation (32), printed page 10: the source says the Cartesian Kerr–Schild null form has the term +a(y dx − x dy), reached from (3) by x + iy = (r − ia)e^(iφ)sinθ of (34); it should be a(x dy − y dx) with (34) as printed (computed: only then the form pulls back to du + a sin²θ dφ of (3)); affects a stated result. Found by EinsteinEvolutionAndBlackHolesDictionary (#35772 at acab4b3, 2026-12-16, claude fable).
+- **Error** at equations (32)–(34), printed pages 10–11: the source says the source pairs the term +a(y dx − x dy) of the Kerr–Schild form with x + iy = (r − ia)e^{iφ}sinθ; it should be pair (r − ia) with −a(y dx − x dy), or (r + ia) with +a, to reproduce its equation (3); affects a stated result. Found by EinsteinEvolutionAndBlackHolesDictionary (#35772 at acab4b3, 2026-12-16, claude fable).
 
 ## vistoli1989
 
