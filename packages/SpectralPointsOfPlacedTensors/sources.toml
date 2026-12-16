@@ -1,0 +1,188 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SpectralPointsOfPlacedTensors"
+
+[[source]]
+id = "OAI26"
+authors = "OpenAI"
+title = "Euclidean geometry in the asymptotic spectrum of tensors"
+year = 2026
+locator_scheme = "theorem"
+locator = "Section 1.1 (square example, pp. 2-3); Section 2.2 with displays (2.1)-(2.3), the definition of a spectral space and the paragraph on normalisation on subsets (pp. 7-9); Lemma 2.1 (p. 9); Lemma 2.2 (pp. 9-10); Lemma 2.3 (pp. 10-11); Proposition 5.2 (pp. 23-24) and the triangle bound after it (pp. 24-25); Theorem 5.3 (pp. 25-26); Lemma 5.4 (p. 26)"
+url = "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+fetched_at = "2026-12-16T11:11:54Z"
+sha256 = "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "Preprint dated November 24, 2026, in the authors' own repository openai/math (folder preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026), Apache-2.0; not peer reviewed. Printed page numbers are the running-head numbers. Its Parts II-III (existence of spectral flats) are not used; Lemma 2.2 is checked against Fri21 Corollary 2.18."
+cited_for = ["1", "2", "3", "4", "5", "10", "11", "U2", "U8"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folders lean/OAI/LinearAlgebra/SpectralBooks and lean/OAI/NumberTheory/Transcendence/Tensor)"
+year = 2026
+locator_scheme = "section"
+locator = "folder lean/OAI/LinearAlgebra/SpectralBooks (files EuclideanPrice.lean, IntersectingSubmodularity.lean, CopyLabel*.lean, RestrictionClosure.lean, ZariskiCurve.lean, SliceRestriction.lean, TriangleWidth.lean); folder lean/OAI/NumberTheory/Transcendence/Tensor (Layout/, Price/, WireGeometry/)"
+url = "https://raw.githubusercontent.com/openai/math/main/lean/OAI/LinearAlgebra/SpectralBooks/EuclideanPrice.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/main/lean/OAI/LinearAlgebra/SpectralBooks/EuclideanPrice.lean"
+fetched_at = "2026-12-16T11:23:32Z"
+sha256 = "b0df25e61f10b9a4c4fc2a70ce277faf6397fef6341da5942a4b16ca8d69a79c"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "Machine-written Lean development, unrefereed and not a pinned library; context only. The fetched file is the one stating the five laws of target section 11 on a convex patch; the other files were listed, not fetched. No statement rests on it and no declaration is to be taken from it."
+cited_for = ["1", "4", "6", "7", "9", "11", "12"]
+
+[[source]]
+id = "Str87"
+authors = "Volker Strassen"
+title = "Relative bilinear complexity and matrix multiplication"
+year = 1987
+venue = "J. reine angew. Math. 375/376 (1987), 406-443"
+doi = "10.1515/crll.1987.375-376.406"
+locator_scheme = "theorem"
+locator = "Lemma 6.5 (pp. 437-438), Theorem 6.6 (p. 438), Corollary 6.7 (p. 439)"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0375_0376/LOG_0024.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0375_0376/LOG_0024.pdf"
+fetched_at = "2026-12-16T11:24:31Z"
+sha256 = "3395d22e8d6629d05b20e8c87e6e7e90faf1f5be6ff65380faa8001ffb18a06a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "GDZ scan of the journal article (image-only; read through OCR). Printed page numbers."
+cited_for = ["10", "U3"]
+
+[[source]]
+id = "Str88"
+authors = "Volker Strassen"
+title = "The asymptotic spectrum of tensors"
+year = 1988
+venue = "J. reine angew. Math. 384 (1988), 102-152"
+doi = "10.1515/crll.1988.384.102"
+locator_scheme = "theorem"
+locator = "Theorem 2.4 (p. 114), Corollary 2.6 (pp. 114-115), Theorem 3.10 (p. 126)"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0384/LOG_0008.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0384/LOG_0008.pdf"
+fetched_at = "2026-12-16T11:17:32Z"
+sha256 = "872b87403807a6f045d773e3367e86960300af121fc6ed58b634ebd98ef6927e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "GDZ scan of the journal article (image-only; read through OCR). Printed page numbers."
+cited_for = ["2", "U2"]
+
+[[source]]
+id = "Str91"
+authors = "Volker Strassen"
+title = "Degeneration and complexity of bilinear maps: some asymptotic spectra"
+year = 1991
+venue = "J. reine angew. Math. 413 (1991), 127-180"
+doi = "10.1515/crll.1991.413.127"
+locator_scheme = "section"
+locator = "Section 2 (upper support functional; Theorem 2.8), Section 3 (lower support functional; Theorem 3.5), Section 4 (oblique maps; Theorem 4.4)"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0413/LOG_0010.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0413/LOG_0010.pdf"
+fetched_at = "2026-12-16T11:24:47Z"
+sha256 = "de1ec024dd1a39847210b3aeb7a0705bffcf6d8c47df2f0564cebaa285a22b20"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "GDZ scan of the journal article (image-only; read through OCR). Background for the remark after target 13(b) only."
+cited_for = ["13"]
+
+[[source]]
+id = "Fri21"
+authors = "Tobias Fritz"
+title = "A generalization of Strassen's Positivstellensatz"
+year = 2021
+venue = "Communications in Algebra 49 (2021), no. 2, 482-499"
+arxiv = "1810.08667v6"
+locator_scheme = "theorem"
+locator = "Definition 2.4 (p. 6); Theorem 2.6 (p. 7); Corollary 2.18 and its proof, final assertion (pp. 9-10)"
+url = "https://arxiv.org/abs/1810.08667v6"
+fetched_from = "https://arxiv.org/pdf/1810.08667"
+fetched_at = "2026-12-16T11:14:22Z"
+sha256 = "2d909111e6ae10d289c5c30bcd913a14689b60679d8bad64c56dc1af1b30a070"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v6 (28 March 2020); numbering and pages of this version. The venue is as given in the filed target; the published numbering was not compared."
+cited_for = ["2", "U2"]
+
+[[source]]
+id = "CHNVZ25"
+authors = "Matthias Christandl; Koen Hoeberechts; Harold Nieuwboer; Péter Vrana; Jeroen Zuiddam"
+title = "Asymptotic tensor rank is characterized by polynomials"
+year = 2025
+venue = "Proceedings of the 57th Annual ACM Symposium on Theory of Computing (2025), 750-755; full version arXiv"
+arxiv = "2411.15789v2"
+locator_scheme = "theorem"
+locator = "Definition 2.1, Theorem 2.2 and Corollary 2.4 (Section 2, over an arbitrary field)"
+url = "https://arxiv.org/abs/2411.15789v2"
+fetched_from = "https://arxiv.org/pdf/2411.15789"
+fetched_at = "2026-12-16T11:14:16Z"
+sha256 = "2157342b2403b3d6810f3ae7c32fbcec9383a9f0ae88839eddae4ed4a0b158e2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2 (full version); numbering of this version."
+cited_for = ["3"]
+
+[[source]]
+id = "CVZ23"
+authors = "Matthias Christandl; Péter Vrana; Jeroen Zuiddam"
+title = "Universal points in the asymptotic spectrum of tensors"
+year = 2023
+venue = "Journal of the American Mathematical Society 36 (2023), no. 1, 31-79"
+arxiv = "1709.07851v3"
+locator_scheme = "theorem"
+locator = "Remarks 1.2 and 1.3 (pp. 6-7); Corollary 3.31 (quantum functionals are spectral points)"
+url = "https://arxiv.org/abs/1709.07851v3"
+fetched_from = "https://arxiv.org/pdf/1709.07851"
+fetched_at = "2026-12-16T11:14:11Z"
+sha256 = "80da2b563058bfc7d478fc0f47a510692192e0381ab546a09f723801342daf5c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v3 (26 May 2018); numbering of this version, not compared with the journal version."
+cited_for = ["3", "13"]
+
+[[source]]
+id = "CVZ19"
+authors = "Matthias Christandl; Péter Vrana; Jeroen Zuiddam"
+title = "Asymptotic tensor rank of graph tensors: beyond matrix multiplication"
+year = 2019
+venue = "Computational Complexity 28 (2019), 57-111"
+arxiv = "1609.07476v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1.8 (restriction and degeneration are asymptotically equivalent); Proposition 3.1.2 (average-free sets)"
+url = "https://arxiv.org/abs/1609.07476v2"
+fetched_from = "https://arxiv.org/pdf/1609.07476"
+fetched_at = "2026-12-16T11:14:05Z"
+sha256 = "3e9111461964fb292b5fb149a13eb7a1761e440082da925dd99a913e434611dc"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2 (10 September 2019); numbering of this version."
+cited_for = ["3", "U3"]
+
+[[source]]
+id = "SS07"
+authors = "Rolf Schneider; Franz E. Schuster"
+title = "Rotation invariant Minkowski classes of convex bodies"
+year = 2007
+venue = "Mathematika 54 (2007), no. 1-2, 1-13"
+arxiv = "1207.7286v1"
+locator_scheme = "page"
+locator = "pp. 2-3 (the triangle theorem quoted from Schneider's earlier work, and the characterization of generalized M-bodies by uniform approximation of support functions); Theorem 2 (pp. 3-4)"
+url = "https://arxiv.org/abs/1207.7286v1"
+fetched_from = "https://arxiv.org/pdf/1207.7286"
+fetched_at = "2026-12-16T11:14:28Z"
+sha256 = "1bdf254b171b316d1f5b7b1d0d74e0d5ec9bd10c8011cf30144db47caf644acf"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1 (31 July 2012); printed page numbers of this version, which match the filed locator pp. 2-3."
+cited_for = ["U8"]
