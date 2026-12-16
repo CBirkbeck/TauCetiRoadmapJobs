@@ -430,7 +430,9 @@ proof in §3.2, pp. 27–28; GS26 Definition 1.17, p. 14).
   (X, s_(L,M)). GS26 Definition 1.17 calls the same datum orientation data.
 
 *Needs:* 2.2, 2.4; ComplexManifolds §§7.1–7.5 (complex manifolds, holomorphic cotangent and
-canonical bundles); ComplexComparisonPartII §C-1.1; Tau Ceti `TauCeti.ComplexAnalyticSpace`.
+canonical bundles); ComplexKahlerGeometry §1.3 (the exterior derivative of type forms and their
+pullback along holomorphic maps), §2.5 (the sheaves of holomorphic p-forms);
+ComplexComparisonPartII §C-1.1; Tau Ceti `TauCeti.ComplexAnalyticSpace`.
 
 **Checks.**
 
@@ -457,7 +459,7 @@ canonical bundles); ComplexComparisonPartII §C-1.1; Tau Ceti `TauCeti.ComplexAn
 ### Dependencies
 
 Layer 2 depends on Layer 0, SchemeAndStackFoundations, AlgebraicVectorBundles, ComplexManifolds,
-ComplexComparisonPartII, Mathlib and Tau Ceti.
+ComplexKahlerGeometry, ComplexComparisonPartII, Mathlib and Tau Ceti.
 
 ## Layer 3: Vanishing-cycle and DT perverse sheaves
 
@@ -1550,7 +1552,9 @@ p. 8, and §6, p. 26; PTK3 §8.2.1, p. 58).
   properties of 𝕄 in 8.1, through which the Euler form (−, −) of C descends, and assume that the
   Cartan matrix of K(A) satisfies the conditions of 8.1. Σ_A and Φ⁺_A are the roots of 8.1 for
   π₀(M_A) with the Euler form, and Σ_A is the set of components containing a simple object (DHSMB
-  Proposition 5.3 (1), cited).
+  Proposition 5.3 (1), cited). Assume also that cl maps Σ_A into Φ⁺_(K(A)), as it does when cl is
+  injective. Then cl maps Φ⁺_A into Φ⁺_(K(A)), every component over a class in Σ_(K(A)) lies in
+  Σ_A, and over a real m ∈ Φ⁺_(K(A)) lies a single component, a point, as 8.1 requires (Checks).
 - **Generators.** For a component a ∈ Φ⁺_A, G_(A,a) = IC(M_(A,a)) when a ∈ Σ_A, and G_(A,a) =
   (u_a)_*IC(M_(A,a′)) when a = l·a′ with a′ ∈ Σ_A isotropic and l ≥ 2, where u_a : M_(A,a′) →
   M_(A,a), x ↦ x^(⊕l), is a closed immersion and the decomposition a = l·a′ is unique. For real a,
@@ -1564,7 +1568,8 @@ p. 8, and §6, p. 26; PTK3 §8.2.1, p. 58).
   𝕄 = K(A) and the Euler form (DHSMB Definition 7.15). A is totally negative when (E, F) < 0 for all
   nonzero objects E and F (DHSM §6). Then every a_(m,n) is negative, so Φ⁺_(K(A)) = Σ_(K(A)) has no
   real or isotropic roots, there are no Serre relations, and BPS_(A,Lie) = Free_⊡-Lie(⊕_(m∈Σ_(K(A)))
-  IC(M_(A,m))) (compare DHSM §1.2.5, which takes the components a ∈ Σ_A as generators).
+  IC(M_(A,m))). By the assumption on cl, Σ_A = cl⁻¹(Σ_(K(A))), so these generators are the
+  IC(M_(A,a)), a ∈ Σ_A, of DHSM §1.2.5.
 - **K3 surfaces.** For S a K3 surface, v = dv₀ with v₀ primitive and ⟨v₀, v₀⟩ = 2g − 2 ≥ 2, and σ a
   generic Gieseker stability condition, the BPS sheaves BPS(ev₀) on M^σ(ev₀) are the degree-e
   parts of Free_⊡-Lie(⊕_(e≥1) IC(M^σ(ev₀))) (PTK3 §8.2.1).
@@ -1599,7 +1604,27 @@ complexes); SchemeAndStackFoundations §1.33 (good moduli spaces).
   the pushforward of ℚ_(𝔸²)[2] along the small diagonal of Sym²(𝔸²), plus ℚ_(𝔸²)[2] on
   M_(A,(0,1)) = 𝔸². The form of DHSMB §1.2 gives (u_2)_*IC(M_(A,1)) with M_(A,1) = M_(A,(1,0)),
   the first summand only, and puts no generator on the component (0, 1), although the BPS algebra
-  sheaf contains IC(M_(A,(0,1))) = ℚ_(𝔸²)[2] there (DHSMB Lemma 6.5, p. 28).
+  sheaf contains IC(M_(A,(0,1))) = ℚ_(𝔸²)[2] there (DHSMB Lemma 6.5, p. 28). This cl maps
+  Σ_A onto {1, 2} ⊆ Φ⁺_(K(A)) = ℕ_(≥1).
+- What the assumption on cl gives. A nonzero component a contains a nonzero semisimple object, so
+  a is a sum of classes of simple objects, each in Σ_A; their images are nonzero, and so is their
+  sum by the finiteness Check of 8.1: cl(a) ≠ 0. For m ∈ Σ_(K(A)) and cl(a) = m, 2 − (a, a) =
+  2 − (m, m), and a decomposition of a maps to one of m into nonzero classes, so a ∈ Σ_A. For
+  isotropic a′ ∈ Σ_A, cl(a′) = l′m′ with m′ ∈ Σ_(K(A)) isotropic, so cl(l·a′) ∈ Φ⁺_(K(A)). A real
+  m lies in Σ_(K(A)), so two components a ≠ b over it would both lie in Σ_A and hold non-isomorphic
+  simple objects, with (a, b) = −dim Ext¹ ≤ 0 (DHSMB Lemma 5.2), against (a, b) = (m, m) = 2; the
+  one component is a point (DHSMB Proposition 5.4 (1)).
+- The assumption on cl is needed. Let Q have vertices 1, 2, 3, with two loops at 1, two at 2 and
+  four at 3, one arrow between 1 and 2, three between 1 and 3 and three between 2 and 3, and
+  A = Rep(Π_Q). Then π₀(M_A) = ℕ³ and the Euler form is the symmetrised Euler form of Q:
+  (e₁, e₁) = (e₂, e₂) = −2, (e₃, e₃) = −6, (e₁, e₂) = −1 and (e₁, e₃) = (e₂, e₃) = −3, all negative,
+  so A is totally negative. As e₃ − e₁ − e₂ pairs to 0 with each e_i, the form descends along
+  cl(i, j, k) = (i + k, j + k), surjective with finite fibres, to K(A) = ℕ² with basis f₁, f₂ and
+  (f₁, f₁) = (f₂, f₂) = −2, (f₁, f₂) = −1. There (m, m) = −2(m₁² + m₁m₂ + m₂²) is even and negative
+  for m ≠ 0, so the Cartan conditions hold. But e₃ ∈ Σ_A, as it has no decomposition and
+  2 − (e₃, e₃) = 8, while cl(e₃) = f₁ + f₂ fails 8 > 4 + 4 and is not in Φ⁺_(K(A)). Without the
+  assumption G_A would vanish on M_(A,e₃) = 𝔸⁸, which carries the generator
+  IC(M_(A,e₃)) = ℚ_(𝔸⁸)[8] of DHSM §1.2.5.
 - On a K3 surface, BPS(v₀) = IC(M^σ(v₀)), with hypercohomology IH^*(M^σ(v₀)).
 - BPS(2v₀) = IC(M^σ(2v₀)) ⊕ (⊕_*(IC(M^σ(v₀)) ⊠ IC(M^σ(v₀))))^anti, the anti-invariant part under
   the symmetry T, by the degree-2 computation of 8.1.
@@ -1811,16 +1836,21 @@ Let C be an ind-constructible 3CY category and D_E = sdet Ext^•(E, E), a super
 p. 80, with Definition 15, p. 81; HAI24 §5.1, pp. 41–42).
 
 - **Extension isomorphisms.** For an extension E of E₂ by E₁, Serre duality gives a canonical
-  isomorphism D_E ≅ D_(E₁) ⊗ D_(E₂) ⊗ (sdet Ext^•(E₁, E₂))^⊗2.
-- **Orientation data.** An ind-constructible super line bundle √D on the space of objects, with an
-  isomorphism (√D)^⊗2 ≅ D, such that the extension isomorphisms lift to the square roots.
+  isomorphism D_E ≅ D_(E₁) ⊗ D_(E₂) ⊗ (sdet Ext^•(E₁, E₂))^⊗2. On each Y_i of 10.1, D is
+  GL(N_i)-equivariant and these isomorphisms are equivariant.
+- **Orientation data.** An ind-constructible super line bundle √D on the space of objects,
+  GL(N_i)-equivariant on each Y_i, with a GL(N_i)-equivariant isomorphism (√D)^⊗2 ≅ D, together
+  with equivariant isomorphisms √D_E ≅ √D_(E₁) ⊗ √D_(E₂) ⊗ sdet Ext^•(E₁, E₂) on the stack of
+  extensions, given as part of the data, whose squares, through (√D)^⊗2 ≅ D, are the extension
+  isomorphisms.
 
 *Needs:* 10.1; AlgebraicVectorBundles §§3.1–3.2 (determinant lines).
 
 **Checks.**
 
-- Two orientation data differ by an ind-constructible super line L with L^⊗2 trivialised,
-  multiplicative under extensions.
+- Two orientation data differ by an ind-constructible super line bundle L, GL(N_i)-equivariant on
+  each Y_i, with an equivariant trivialisation of L^⊗2 and equivariant isomorphisms
+  L_E ≅ L_(E₁) ⊗ L_(E₂) on extensions whose squares match the trivialisations.
 - Ext^•(E[1], E[1]) = Ext^•(E, E), so D is invariant under the shift.
 - For a spherical object, Ext^•(E, E) = k ⊕ k[−3] and D_E = det(k) ⊗ det(k)^(−1) is canonically
   trivial.
@@ -2302,6 +2332,8 @@ quasi-projectivity (REI05 p. 2).
   9.2, 11.3).
 - TopologicalKTheory T2 K-rings and BU × ℤ, T3 relative K-theory (4.5, 11.3).
 - AlgebraicVectorBundles §§3.1–3.2 determinants (2.4, 10.3).
+- ComplexKahlerGeometry §1.3 the exterior derivative of type forms and their pullback along
+  holomorphic maps, §2.5 the sheaves of holomorphic p-forms (2.5).
 - QuiverRepresentations §0.1 path algebras, §1.1 representations, §4.1 Ext and Euler forms (4.2,
   7.1).
 - ZigzagPreprojective §6.1 potentials and Ginzburg algebras (4.2).
