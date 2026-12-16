@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReverseMathematics~9",
+  "head": "c7e998d16f43389836e56d1dc9eda7fc7d3d7081",
+  "pr": 6049,
+  "folder": "ReverseMathematics",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets and the headline theorems recomputed (adversarial table); the new statements KL ≡_sW WKL * TJ, KL ≰_c TJ, KL ≡_ω TJ verified by direct argument. Sources: Brattka–Rakotoniaina and Brattka–Gherardi–Pauly read on arXiv (3 locators); Simpson and Dzhafarov–Mummert unreadable, so their 129 locators and the four errata asserted against Dzhafarov–Mummert are unchecked. Targeted build succeeds (38 sorry warnings, nothing else); one-tactic probe closes none of the 38 theorems; dependency check 0 problems; 18 supplier citations resolved; Tau Ceti contract names found at the pin. Automatic checks pass except the import of the supplier roadmap's module (format note).",
+  "text": "a3f15cd1b33f7639",
+  "supplier_gaps": "add"
+ }
+}
