@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebra~39",
+  "head": "8118a5d3f73f57763541d9b23cebd5ff64558c21",
+  "pr": 6704,
+  "folder": "DeformationAndDerivedPatchingAlgebra",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 35 changed lines since 2eed295. Checked the new §3.12a (statement, both Checks and the route computed, including rank 0, a non-reduced generic fibre, an inseparable residue field in characteristic 2 and the excluded case m=n), its Stacks locator (Algebra Lemma 10.121.7, tag 02MI) against the text, the cited Tau Ceti and Mathlib declarations at the pins, the re-pinned Tau Ceti contract (all 11 names present at f98bd9c, Evaluation.Basic module), the scope sentence and the Layer 3 Dependencies; record against main kept (9 layers, 0 headings removed). None of the 15 seeded targets lies in changed text. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with 18 sorry warnings only. Corrections: the Lean docstring's stale Tau Ceti commit, an untouched stale Mathlib commit, and Tau Ceti's local determinant-norm theorem not cited in the route.",
+  "text": "28bee204db2a170a",
+  "supplier_gaps": "add"
+ }
+}
