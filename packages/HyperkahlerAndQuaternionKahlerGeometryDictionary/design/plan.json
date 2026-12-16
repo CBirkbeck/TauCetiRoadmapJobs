@@ -1,0 +1,1673 @@
+{
+  "roadmap": "HyperkahlerAndQuaternionKahlerGeometryDictionary",
+  "title": "Hyperkähler and quaternion-Kähler geometry, a dictionary",
+  "parent": null,
+  "summary": "A dictionary of hyperkähler and quaternion-Kähler geometry: quaternionic Hermitian structures and definite triples; hyperkähler structures, triples and the twistor sphere, with the closed-triple criterion and Ricci-flatness; hyperkähler moment maps and quotients; Gibbons–Hawking metrics, multi-centre metrics and Taub–NUT; gravitational instantons and the ALE, ALF, ALG, ALG*, ALH and ALH* model ends; special Kähler manifolds with special coordinates and period matrices; quaternion-Kähler structures, ℍP^m and quotients of ℍH^m; the ADHM quotient with the Nakajima metric and SU(2) monopole moduli spaces. Deep classification, existence, Torelli and moduli-smoothness theorems are cited, not stated.",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "0",
+      "title": "Quaternionic linear algebra",
+      "targets": [
+        {
+          "id": "0.1",
+          "kind": "definition",
+          "name": "TauCeti.QuaternionicHermitianStructure",
+          "statement": "On a Euclidean space (W, g): a triple (I, J, K) of g-orthogonal complex structures with IJ = K, with Kähler forms ω_A(u, v) = g(Au, v). The standard triple is left multiplication by i, j, k on ℍ^m. A triple of 2-forms is standard at a point when a linear isomorphism carries it to (ω_I, ω_J, ω_K).",
+          "hypotheses": [
+            "(W, g) finite-dimensional real inner product space",
+            "I, J, K orthogonal, I² = J² = −1, IJ = K"
+          ],
+          "locator": {
+            "source": "Hit92",
+            "where": "§3.1"
+          },
+          "prerequisites": [
+            "mathlib:Quaternion",
+            "mathlib:Matrix.unitaryGroup",
+            "mathlib:Matrix.specialUnitaryGroup",
+            "tauceti:TauCeti.AlmostComplexStructure",
+            "tauceti:Quaternion.toComplexMatrix",
+            "tauceti:TauCeti.isCompact_unitary_quaternion",
+            "tauceti:TauCeti.quaternionUnitaryIsometry"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.QuaternionicHermitianStructure.anticomm",
+              "role": "property",
+              "statement": "JK = I, KI = J and IJ = −JI; (aI + bJ + cK)² = −(a² + b² + c²)."
+            },
+            {
+              "name": "TauCeti.QuaternionicHermitianStructure.exists_isometry_standard",
+              "role": "classification",
+              "statement": "dim W = 4m and some isometry W ≃ ℍ^m carries (I, J, K) to the standard triple."
+            },
+            {
+              "name": "TauCeti.QuaternionicHermitianStructure.eq_of_forms",
+              "role": "equivalent form",
+              "statement": "I = (ω_K♭)⁻¹ ∘ ω_J♭, J = (ω_I♭)⁻¹ ∘ ω_K♭, K = (ω_J♭)⁻¹ ∘ ω_I♭ and g(u, v) = ω_I(u, Iv)."
+            },
+            {
+              "name": "TauCeti.QuaternionicHermitianStructure.stabilizer",
+              "role": "structure",
+              "statement": "The linear maps preserving (ω_I, ω_J, ω_K) form Sp(m) (unitary quaternionic matrices acting on rows from the right); those preserving (I, J, K) form GL(m, ℍ)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "standard_values",
+              "kind": "computation",
+              "statement": "On ℍ: I(1) = i, I(i) = −1, I(j) = k, I(k) = −j, IJ(1) = k = K(1); ω_I = e⁰¹ + e²³, ω_J = e⁰² − e¹³, ω_K = e⁰³ + e¹²."
+            },
+            {
+              "name": "sum_square",
+              "kind": "computation",
+              "statement": "(I + J)² = −2 since IJ + JI = 0; for the commuting pair (I, I), (2I)² = −4."
+            },
+            {
+              "name": "right_mult_not_standard",
+              "kind": "negative",
+              "statement": "R_iR_j = −R_k and the forms e⁰¹ − e²³, e⁰² + e¹³, e⁰³ − e¹² are anti-self-dual: not standard for dx₀₁₂₃."
+            },
+            {
+              "name": "form_recovery",
+              "kind": "convention",
+              "statement": "ω_J♭(1) = e² and ω_K♭(i) = e², so (ω_K♭)⁻¹ω_J♭(1) = i = I(1)."
+            },
+            {
+              "name": "stabiliser_dims",
+              "kind": "computation",
+              "statement": "m = 1: dim Sp(1) = 3, dim GL(1, ℍ) = 4; x ↦ 2x preserves (I, J, K) and multiplies each ω_a by 4."
+            }
+          ]
+        },
+        {
+          "id": "0.2",
+          "kind": "definition",
+          "name": "TauCeti.DefiniteTriple",
+          "statement": "On an oriented 4-dimensional real vector space with positive volume form μ: three 2-forms with ω_a ∧ ω_b = 2Q_ab μ, Q positive definite. Its metric g_ω is the unique metric making each ω_a self-dual with volume form det(Q)^(1/3)μ. The triple is hyperkähler when det(Q)^(−1/3)Q = Id, and oriented when moreover J₁J₂ = J₃ for ω_a(u, v) = g_ω(J_a u, v).",
+          "hypotheses": [
+            "dim W = 4, W oriented",
+            "μ a positive volume form"
+          ],
+          "locator": {
+            "source": "SZ24",
+            "where": "Definitions 2.9 and 2.10; CVZ24, remark after (1.1)"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "tauceti:Orientation.hodgeStar",
+            "tauceti:TauCeti.selfDualSubspace",
+            "tauceti:TauCeti.exists_almostComplexStructure_inner_eq_iff",
+            "tauceti:TauCeti.AlmostComplexStructure.ofSelfDual"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.DefiniteTriple.metric",
+              "role": "construction",
+              "statement": "g_ω: every ω_a self-dual, volume form det(Q)^(1/3)μ; independent of μ."
+            },
+            {
+              "name": "TauCeti.DefiniteTriple.metric_smul",
+              "role": "property",
+              "statement": "For A ∈ GL(3, ℝ), the triple Aω has matrix AQAᵀ and metric |det A|^(1/3)g_ω."
+            },
+            {
+              "name": "TauCeti.DefiniteTriple.IsHyperkahler.isStandard_iff",
+              "role": "equivalent form",
+              "statement": "An oriented hyperkähler triple is the image of the standard triple of ℍ under an orientation-preserving linear isomorphism, and conversely."
+            },
+            {
+              "name": "TauCeti.DefiniteTriple.IsHyperkahler.wedge",
+              "role": "property",
+              "statement": "ω_a ∧ ω_b = 2δ_ab dvol(g_ω), and the J_a are orthogonal complex structures with J₁J₂ = ±J₃."
+            }
+          ],
+          "tests": [
+            {
+              "name": "standard_Q",
+              "kind": "computation",
+              "statement": "Standard triple, μ = dx₀₁₂₃: Q = Id, g_ω Euclidean."
+            },
+            {
+              "name": "scaling",
+              "kind": "computation",
+              "statement": "cω: Q ↦ c²Q, g_(cω) = c g_ω; 2·(standard) is hyperkähler for 2g_Euclid."
+            },
+            {
+              "name": "reflection",
+              "kind": "convention",
+              "statement": "diag(1, 1, −1) applied to the standard triple: hyperkähler, J₁J₂ = −J₃, not oriented."
+            },
+            {
+              "name": "definite_not_hk",
+              "kind": "negative",
+              "statement": "(ω_I, ω_J, ω_J + ω_K): Q rows (1,0,0),(0,1,1),(0,1,2), det 1, g_ω Euclidean, normalised Q ≠ Id, |ω_J + ω_K|² = 4."
+            },
+            {
+              "name": "not_definite",
+              "kind": "negative",
+              "statement": "(ω_I, ω_J, ω_I) has singular Q; the right-multiplication triple has Q = −Id."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "1",
+      "title": "Hyperkähler structures",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "definition",
+          "name": "TauCeti.HyperkahlerStructure",
+          "statement": "On a smooth Riemannian manifold (M, g) of dimension 4m: smooth almost complex structures I, J, K, g-orthogonal, Levi-Civita parallel, with IJ = K; equivalently (g, I), (g, J), (g, K) Kähler and IJ = K. Kähler triple (ω_I, ω_J, ω_K).",
+          "hypotheses": [
+            "M smooth, dim M = 4m",
+            "g a smooth Riemannian metric (IsContinuousRiemannianBundle)"
+          ],
+          "locator": {
+            "source": "CVZ24",
+            "where": "Definition 1.1; Hit92 §2.1 and Theorem 2"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "roadmap:ComplexKahlerGeometry §1.3",
+            "roadmap:ComplexKahlerGeometry §6.1",
+            "roadmap:RiemannianGeometry §1.1",
+            "roadmap:RiemannianGeometry R4",
+            "mathlib:CovariantDerivative.leviCivitaConnection",
+            "mathlib:CovariantDerivative.IsLeviCivitaConnection",
+            "tauceti:TauCeti.SmoothAlmostComplexStructure",
+            "tauceti:TauCeti.SmoothAlmostComplexStructure.kahlerTwoForm",
+            "tauceti:TauCeti.SmoothTwoForm.IsKahler",
+            "tauceti:TauCeti.SmoothTwoForm.Compatible.isKahler_iff_leviCivita_hom_eq_zero",
+            "tauceti:TauCeti.SmoothAlmostComplexStructure.isInvolutiveComplexDistribution_eigenspace_neg_I_iff",
+            "tauceti:CovariantDerivative.ricciTensor",
+            "tauceti:Bundle.ContMDiffRiemannianMetric.quotient",
+            "tauceti:TauCeti.SmoothForm.descend"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.HyperkahlerStructure.ofClosedTriple",
+              "role": "construction",
+              "statement": "Three smooth 2-forms standard at every point define a hyperkähler structure iff closed (Hit92 Theorem 2; route via involutivity of ker(ω_J + iω_K) and Kähler ⇔ ∇I = 0)."
+            },
+            {
+              "name": "TauCeti.HyperkahlerStructure.ricci_eq_zero",
+              "role": "property",
+              "statement": "Ric = 0 (Ricci form −½Σ⟨R(X, Y)e_l, Ie_l⟩, R commutes with J, J⁻¹IJ = −I)."
+            },
+            {
+              "name": "TauCeti.HyperkahlerStructure.prod",
+              "role": "construction",
+              "statement": "Products of hyperkähler manifolds."
+            },
+            {
+              "name": "TauCeti.HyperkahlerStructure.quotient",
+              "role": "construction",
+              "statement": "Quotient by a group acting freely, properly discontinuously, isometrically and preserving I, J, K."
+            }
+          ],
+          "tests": [
+            {
+              "name": "flat_torus",
+              "kind": "computation",
+              "statement": "ℍ^m and ℍ^m/Λ with descended standard triple."
+            },
+            {
+              "name": "k3",
+              "kind": "compatibility",
+              "statement": "K3Surfaces §2.1: same normalisation σ = ω_J + iω_K."
+            },
+            {
+              "name": "conformal_sphere",
+              "kind": "negative",
+              "statement": "f(ω_I, ω_J, ω_K), f = 4/(1 + |x|²)², is standard for f·g_Euclid but not closed; Ric = 3g."
+            },
+            {
+              "name": "ricci_form_factor",
+              "kind": "convention",
+              "statement": "Unit S²: ρ(e₁, Ie₁) = 1 and Σ_l⟨R(e₁, Ie₁)e_l, Ie_l⟩ = −2, so the factor is −½."
+            },
+            {
+              "name": "non_free",
+              "kind": "negative",
+              "statement": "q ↦ −q on ℍ fixes 0: ℍ/{±1} is excluded by freeness."
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "definition",
+          "name": "TauCeti.HyperkahlerTriple",
+          "statement": "On an oriented 4-manifold: closed 2-forms (ω₁, ω₂, ω₃) forming an oriented hyperkähler triple at every point (0.2); metric g_ω pointwise.",
+          "hypotheses": [
+            "M oriented smooth 4-manifold",
+            "ω_a smooth closed 2-forms"
+          ],
+          "locator": {
+            "source": "SZ24",
+            "where": "§2.4 and Definitions 2.9–2.10; CVZ24 Definition 1.1"
+          },
+          "prerequisites": [
+            "target:0.2",
+            "target:1.1",
+            "tauceti:TauCeti.SmoothTwoForm.exists_smoothAlmostComplexStructure_inner_eq_iff",
+            "tauceti:TauCeti.SmoothForm.selfDualForms",
+            "tauceti:TauCeti.riemannianVolumeForm"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.HyperkahlerTriple.toHyperkahlerStructure",
+              "role": "equivalent form",
+              "statement": "J_a with ω_a(u, v) = g_ω(J_a u, v) form a hyperkähler structure with Kähler triple ω; conversely the Kähler triple of a hyperkähler structure on a 4-manifold oriented by I."
+            },
+            {
+              "name": "TauCeti.HyperkahlerTriple.selfDual",
+              "role": "property",
+              "statement": "Each ω_a is self-dual for g_ω and ω_a ∧ ω_b = 2δ_ab dvol."
+            },
+            {
+              "name": "TauCeti.HyperkahlerTriple.rotate",
+              "role": "construction",
+              "statement": "A constant A ∈ SO(3) gives a hyperkähler triple with the same metric."
+            }
+          ],
+          "tests": [
+            {
+              "name": "standard",
+              "kind": "computation",
+              "statement": "Standard triple on ℝ⁴ and on ℝ⁴/ℤ⁴."
+            },
+            {
+              "name": "conformal_not_closed",
+              "kind": "negative",
+              "statement": "f·(standard), f = 4/(1 + |x|²)²: pointwise hyperkähler, not closed."
+            },
+            {
+              "name": "orientation_reversal",
+              "kind": "convention",
+              "statement": "Constant A ∈ O(3), det A = −1: closed, same metric, not oriented."
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "definition",
+          "name": "TauCeti.HyperkahlerStructure.twistorComplexStructure",
+          "statement": "For u = (a, b, c) ∈ S², I_u = aI + bJ + cK; hyperkähler rotations by A ∈ SO(3).",
+          "hypotheses": [
+            "(M, g, I, J, K) hyperkähler"
+          ],
+          "locator": {
+            "source": "Hit92",
+            "where": "§2.1"
+          },
+          "prerequisites": [
+            "target:1.1"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.HyperkahlerStructure.isKahler_twistorComplexStructure",
+              "role": "property",
+              "statement": "I_u is orthogonal and parallel, Kähler form aω_I + bω_J + cω_K."
+            },
+            {
+              "name": "TauCeti.HyperkahlerStructure.rotate",
+              "role": "construction",
+              "statement": "For A ∈ SO(3) the rotated triple is a hyperkähler structure with rotated Kähler triple."
+            }
+          ],
+          "tests": [
+            {
+              "name": "poles",
+              "kind": "computation",
+              "statement": "I_(−u) = −I_u; u = e₁, e₂, e₃ give I, J, K."
+            },
+            {
+              "name": "square",
+              "kind": "computation",
+              "statement": "u = (1/√2, 1/√2, 0): I_u² = −½(I² + IJ + JI + J²) = −1."
+            },
+            {
+              "name": "det_minus_one",
+              "kind": "negative",
+              "statement": "diag(1, 1, −1) gives (I, J, −K) with IJ = K ≠ −K."
+            },
+            {
+              "name": "k3_sphere",
+              "kind": "compatibility",
+              "statement": "K3Surfaces §5.2: the same twistor sphere."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Hyperkähler moment maps and quotients",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "definition",
+          "name": "TauCeti.IsHyperkahlerMomentMap",
+          "statement": "For G acting smoothly on a hyperkähler X preserving ω_I, ω_J, ω_K: μ = (μ₁, μ₂, μ₃) : X → 𝔤* ⊗ ℝ³ with each μ_a an equivariant moment map for ω_a, d⟨μ_a, ξ⟩ = ι_(ξ_X)ω_a.",
+          "hypotheses": [
+            "G Lie group acting smoothly",
+            "action preserves ω_I, ω_J, ω_K"
+          ],
+          "locator": {
+            "source": "Hit92",
+            "where": "§3.3, §3.6, §3.9"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "roadmap:HamiltonianReduction §R1.3",
+            "roadmap:HamiltonianReduction §R3.0",
+            "tauceti:TauCeti.SmoothTwoForm.IsMomentMap",
+            "tauceti:TauCeti.SmoothTwoForm.IsEquivariantMomentMap"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.IsHyperkahlerMomentMap.ker_mfderiv",
+              "role": "property",
+              "statement": "⟨dμ_a(v), ξ⟩ = g(I_a ξ_X, v); ker dμ_x = (I𝔤x + J𝔤x + K𝔤x)^⊥."
+            },
+            {
+              "name": "TauCeti.IsHyperkahlerMomentMap.complex",
+              "role": "property",
+              "statement": "μ_ℂ = μ₂ + iμ₃ is I-holomorphic and a moment map for ω_J + iω_K."
+            },
+            {
+              "name": "TauCeti.IsHyperkahlerMomentMap.orthogonal_of_central",
+              "role": "property",
+              "statement": "At a coadjoint-fixed level, 𝔤x, I𝔤x, J𝔤x, K𝔤x are mutually orthogonal."
+            },
+            {
+              "name": "TauCeti.IsHyperkahlerMomentMap.rotate",
+              "role": "construction",
+              "statement": "Restriction to closed subgroups, adding central constants, SO(3) rotation."
+            }
+          ],
+          "tests": [
+            {
+              "name": "circle_on_H",
+              "kind": "computation",
+              "statement": "q ↦ qe^(it): μ = −½qiq̄; at q = 1, v = j: dμ(v) = k, matching (0, 0, 1)."
+            },
+            {
+              "name": "adjoint",
+              "kind": "convention",
+              "statement": "Adjoint action on 𝔤 ⊗ ℍ: μ₁ = [A₀, A₁] + [A₂, A₃], μ₂ = [A₀, A₂] + [A₃, A₁], μ₃ = [A₀, A₃] + [A₁, A₂], μ_ℂ = [α, β]."
+            },
+            {
+              "name": "left_circle",
+              "kind": "negative",
+              "statement": "q ↦ e^(it)q preserves I with ω_I moment map −½|q|² but conjugates J to L_(je^(−2it)): no hyperkähler moment map."
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "theorem",
+          "name": "TauCeti.IsHyperkahlerMomentMap.hyperkahlerQuotient",
+          "statement": "If G acts freely and properly on Z = μ⁻¹(ζ), ζ coadjoint-fixed, then Z is a submanifold of dimension 4n − 3 dim G, Z/G a manifold of dimension 4n − 4 dim G, and Z/G carries a unique hyperkähler structure with π*ω̄_a = i*ω_a and dπ : H_x → T(Z/G) isometric, H_x = (𝔤x + I𝔤x + J𝔤x + K𝔤x)^⊥.",
+          "hypotheses": [
+            "dim X = 4n",
+            "ζ ∈ 𝔤* ⊗ ℝ³ coadjoint-fixed",
+            "G acts freely and properly on μ⁻¹(ζ)"
+          ],
+          "locator": {
+            "source": "Hit92",
+            "where": "Theorem 3, §3.8; HKLR87 §3 (uncertified)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:2.1",
+            "roadmap:HamiltonianReduction §R3.0",
+            "roadmap:SmoothBundlesConnections B1.4",
+            "roadmap:RiemannianGeometry §1.3",
+            "tauceti:TauCeti.regularLevelChartedSpace",
+            "tauceti:TauCeti.isManifold_regularLevel",
+            "tauceti:TauCeti.range_mfderiv_coe_regularLevel",
+            "tauceti:TauCeti.isSmoothEmbedding_coe_regularLevel",
+            "tauceti:TauCeti.SmoothForm.descendedForm",
+            "tauceti:TauCeti.SmoothTwoForm.isSymplectic_descendedForm_iff"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.IsHyperkahlerMomentMap.isRegularValue",
+              "role": "property",
+              "statement": "dμ_x surjective at every x ∈ Z (freeness + orthogonality)."
+            },
+            {
+              "name": "TauCeti.IsHyperkahlerMomentMap.horizontal_quaternionic",
+              "role": "property",
+              "statement": "H_x is I, J, K-invariant and T_xZ = 𝔤x ⊕ H_x."
+            },
+            {
+              "name": "TauCeti.IsHyperkahlerMomentMap.ker_restrict_form",
+              "role": "property",
+              "statement": "ker(i*ω_a)_x = 𝔤x."
+            },
+            {
+              "name": "TauCeti.IsHyperkahlerMomentMap.quotient_compact",
+              "role": "property",
+              "statement": "For compact G, freeness on Z suffices."
+            }
+          ],
+          "tests": [
+            {
+              "name": "point",
+              "kind": "computation",
+              "statement": "Circle on ℍ, ζ ≠ 0: one free orbit, quotient a point."
+            },
+            {
+              "name": "eguchi_hanson",
+              "kind": "compatibility",
+              "statement": "Diagonal circle on ℍ², ζ ≠ 0: T*ℂP¹ (Hit92 §3.8)."
+            },
+            {
+              "name": "cone_at_zero",
+              "kind": "negative",
+              "statement": "Diagonal circle on ℍ², ζ = 0: μ⁻¹(0) = {(q, qju)}, quotient ℍ/{±1} with 2|dq|², not free at 0."
+            },
+            {
+              "name": "parity",
+              "kind": "computation",
+              "statement": "Before the quotient, dimension 4n − 3 dim G, odd for dim G odd."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "The Gibbons–Hawking construction",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "definition",
+          "name": "TauCeti.GibbonsHawkingData",
+          "statement": "Over an open B of a flat ℝ³/Λ with parallel coordinates: V > 0 smooth, a principal circle bundle P → B with connection θ. Metric g = V|dx|² + V⁻¹θ², triple ω_i = dx_i ∧ θ + V dx_j ∧ dx_k (cyclic), orientation dx₁₂₃ ∧ θ.",
+          "hypotheses": [
+            "Λ discrete translations of rank ≤ 3",
+            "V > 0",
+            "θ(∂_φ) = 1, invariant"
+          ],
+          "locator": {
+            "source": "SZ24",
+            "where": "§3.1.1; CVZ24 (2.6)–(2.10)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "roadmap:SmoothBundlesConnections B3.1",
+            "roadmap:SmoothBundlesConnections B4.1",
+            "roadmap:SmoothBundlesConnections B6.2",
+            "roadmap:SmoothBundlesConnections B6.3",
+            "roadmap:SmoothBundlesConnections B6.5",
+            "roadmap:DifferentialGeometry 12.3",
+            "mathlib:InnerProductSpace.HarmonicOnNhd",
+            "mathlib:IsZLattice",
+            "tauceti:TauCeti.SmoothForm.hodgeStar",
+            "tauceti:TauCeti.SmoothForm.addDescend"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.GibbonsHawkingData.isHyperkahlerTriple_pointwise",
+              "role": "property",
+              "statement": "In the coframe V^(1/2)dx_i, V^(−1/2)θ the triple is E_i ∧ E₄ + E_j ∧ E_k; dvol = V dx₁₂₃ ∧ θ."
+            },
+            {
+              "name": "TauCeti.GibbonsHawkingData.closed_iff",
+              "role": "equivalent form",
+              "statement": "The triple is closed iff F = ∗dV; then V is harmonic and g hyperkähler."
+            },
+            {
+              "name": "TauCeti.GibbonsHawkingData.exists_connection",
+              "role": "construction",
+              "statement": "For V > 0 harmonic, a bundle with connection of curvature ∗dV exists iff [∗dV/2π] is integral, unique up to gauge and flat connections."
+            },
+            {
+              "name": "TauCeti.GibbonsHawkingData.momentMap",
+              "role": "property",
+              "statement": "ι_(∂φ)ω_i = −dx_i, so x = −μ; fibre length 2π/√V."
+            }
+          ],
+          "tests": [
+            {
+              "name": "product",
+              "kind": "computation",
+              "statement": "V ≡ 1, trivial bundle: flat ℝ³ × S¹."
+            },
+            {
+              "name": "flat_H",
+              "kind": "computation",
+              "statement": "V = 1/(2|x|), bundle q ↦ ½qiq̄: flat ℍ ∖ 0; ∫∗dV over spheres = −2π, Chern number −1."
+            },
+            {
+              "name": "trivial_bundle",
+              "kind": "negative",
+              "statement": "No connection on the trivial bundle has curvature ∗d(1/(2|x|))."
+            },
+            {
+              "name": "non_harmonic",
+              "kind": "negative",
+              "statement": "V = 1 + x₁²: d∗dV = 2dx₁₂₃ ≠ 0."
+            },
+            {
+              "name": "orientation",
+              "kind": "convention",
+              "statement": "E_i ∧ E₄ − E_j ∧ E_k is anti-self-dual for E₁₂₃₄; the + sign is forced."
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "definition",
+          "name": "TauCeti.multiCentreMetric",
+          "statement": "For distinct p₁, …, p_N ∈ ℝ³ and c ≥ 0: Gibbons–Hawking data with V = c + Σ 1/(2|x − p_j|), Chern number −1 around each p_j, completed by one point over each p_j. Taub–NUT: N = 1, c > 0.",
+          "hypotheses": [
+            "p_j distinct",
+            "c ≥ 0",
+            "N ≥ 1"
+          ],
+          "locator": {
+            "source": "SZ24",
+            "where": "Remark 6.10; Hit92 §2.4"
+          },
+          "prerequisites": [
+            "target:3.1",
+            "roadmap:SmoothBundlesConnections B6.2",
+            "roadmap:SmoothBundlesConnections B6.5"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.multiCentreMetric.smooth_extension",
+              "role": "construction",
+              "statement": "g and the triple extend smoothly over the added points; formula g = (1 + 2rh)(g₀ − P₀) + (1 + 2rh)⁻¹(P₀ + 2⟨qi, dq⟩α + |q|²α²)."
+            },
+            {
+              "name": "TauCeti.multiCentreMetric.complete",
+              "role": "property",
+              "statement": "The completed space is complete and hyperkähler."
+            }
+          ],
+          "tests": [
+            {
+              "name": "flat",
+              "kind": "computation",
+              "statement": "N = 1, c = 0: flat ℍ."
+            },
+            {
+              "name": "taub_nut",
+              "kind": "computation",
+              "statement": "N = 1, c = λ: fibre length → 2π/√λ; volume of {r < ρ} ≈ (8π²λ/3)ρ³."
+            },
+            {
+              "name": "two_centre",
+              "kind": "compatibility",
+              "statement": "N = 2, c = 0: V = 1/|x| + O(|x|⁻²), Chern number −2: the end of ℍ/{±1}."
+            },
+            {
+              "name": "coefficient",
+              "kind": "negative",
+              "statement": "V = c + 1/|x − p|: flux −4π, orbifold point ℤ/2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "Gravitational instantons and their ends",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "definition",
+          "name": "TauCeti.IsGravitationalInstanton",
+          "statement": "A connected, complete, non-compact hyperkähler 4-manifold with ∫|Rm|² dvol < ∞ (|Rm| the Hilbert–Schmidt curvature norm).",
+          "hypotheses": [
+            "connected",
+            "complete (IsRiemannianManifold)",
+            "non-compact",
+            "energy finite"
+          ],
+          "locator": {
+            "source": "SZ24",
+            "where": "§1; CVZ24 Definition 1.2"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "roadmap:DifferentialGeometry 12.4",
+            "mathlib:IsRiemannianManifold",
+            "mathlib:IsContinuousRiemannianBundle",
+            "tauceti:Bundle.ContMDiffRiemannianMetric.riemannCurvatureNorm",
+            "tauceti:TauCeti.riemannianVolume"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.IsGravitationalInstanton.rotate",
+              "role": "property",
+              "statement": "Invariant under hyperkähler rotations, isometries and g ↦ c²g."
+            },
+            {
+              "name": "TauCeti.IsGravitationalInstanton.flat_quotient",
+              "role": "construction",
+              "statement": "ℝ⁴/Γ' for Γ' translations of rank ≤ 3."
+            }
+          ],
+          "tests": [
+            {
+              "name": "flat",
+              "kind": "computation",
+              "statement": "ℝ⁴, ℝ³ × S¹, ℝ² × T², ℝ × T³: energy 0."
+            },
+            {
+              "name": "taub_nut_energy",
+              "kind": "computation",
+              "statement": "|Rm| = O(r⁻³), volume O(ρ³): energy converges."
+            },
+            {
+              "name": "scaling",
+              "kind": "convention",
+              "statement": "|Rm|² ↦ c⁻⁴|Rm|², dvol ↦ c⁴dvol."
+            },
+            {
+              "name": "excluded",
+              "kind": "negative",
+              "statement": "Flat T⁴ and K3 compact; ℝ⁴ minus a point incomplete."
+            },
+            {
+              "name": "sphere_norm",
+              "kind": "convention",
+              "statement": "|Rm|² = 2n(n − 1) = 24 on S⁴ (full sum; 6 for i < j, k < l)."
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "definition",
+          "name": "TauCeti.IsAsymptoticToModelEnd",
+          "statement": "(X, g) is asymptotic to a model end (E, g_E, r) of order δ > 0 if a diffeomorphism Φ : {r > R} → X ∖ K has |∇^k_(g_E)(Φ*g − g_E)| = O(r^(−δ−k)) for all k; variants with the triple, in a weight s, or exponentially.",
+          "hypotheses": [
+            "δ > 0",
+            "r proper on E",
+            "K compact"
+          ],
+          "locator": {
+            "source": "CC21",
+            "where": "Definition 2.1; SZ24 §6.4; CVZ24 (1.2)–(1.3), Definitions 1.3 and 1.8; Hei12 Definition 1.4"
+          },
+          "prerequisites": [
+            "target:4.1",
+            "tauceti:CovariantDerivative.iteratedCovariantDerivative",
+            "tauceti:CovariantDerivative.continuousMultilinearMap"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.IsAsymptoticToModelEnd.symm_reference",
+              "role": "equivalent form",
+              "statement": "Measuring with Φ*g instead of g_E gives the same notion and δ."
+            },
+            {
+              "name": "TauCeti.IsAsymptoticToModelEnd.comp_isometry",
+              "role": "property",
+              "statement": "Stable under composing with isometries of the end and shrinking K."
+            },
+            {
+              "name": "TauCeti.IsAsymptoticToModelEnd.weight_iff",
+              "role": "equivalent form",
+              "statement": "On ALG* ends, some-order decay in r and in s = rV^(1/2) coincide."
+            }
+          ],
+          "tests": [
+            {
+              "name": "identity",
+              "kind": "computation",
+              "statement": "id : ℝ⁴ → ALE end with Γ = 1, every order."
+            },
+            {
+              "name": "conformal",
+              "kind": "negative",
+              "statement": "(1 + |x|⁻¹)g_Euclid: order 1, not 2 (k = 0 term 2|x|⁻¹)."
+            },
+            {
+              "name": "shift",
+              "kind": "compatibility",
+              "statement": "r' = r + c gives the same notion."
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "kind": "definition",
+          "name": "TauCeti.aleModelEnd",
+          "statement": "For finite Γ ⊂ Sp(1) acting by q ↦ qγ: ({|q| > R}/Γ, flat metric and triple), r = |q|.",
+          "hypotheses": [
+            "Γ finite subgroup of unit quaternions"
+          ],
+          "locator": {
+            "source": "CC21",
+            "where": "§2, model 1"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "roadmap:RiemannianGeometry R4",
+            "tauceti:Quaternion.toComplexMatrix",
+            "tauceti:TauCeti.instIsManifoldQuotient",
+            "tauceti:Bundle.ContMDiffRiemannianMetric.quotient",
+            "tauceti:TauCeti.SmoothForm.descend"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.aleModelEnd.free",
+              "role": "property",
+              "statement": "Free and properly discontinuous on ℍ ∖ 0; quotient hyperkähler."
+            },
+            {
+              "name": "TauCeti.aleModelEnd.volume",
+              "role": "property",
+              "statement": "Volume between R and ρ is (π²/2)(ρ⁴ − R⁴)/|Γ|."
+            }
+          ],
+          "tests": [
+            {
+              "name": "trivial",
+              "kind": "computation",
+              "statement": "Γ = 1: ℝ⁴ minus a ball; Γ = {±1}: end of ℍ/{±1}."
+            },
+            {
+              "name": "left_mult",
+              "kind": "negative",
+              "statement": "⟨L_i⟩ acts freely but conjugates J to −J."
+            },
+            {
+              "name": "ball",
+              "kind": "computation",
+              "statement": "Unit ball of ℝ⁴ has volume π²/2."
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "kind": "definition",
+          "name": "TauCeti.alfModelEnd",
+          "statement": "A_k: Gibbons–Hawking over {|x| > R} with V = c + (k + 1)/(2|x|), c > 0, Chern number −(k + 1). D_k: quotient of A_(2k−5) by a free involution covering x ↦ −x with ι*θ = −θ.",
+          "hypotheses": [
+            "k ∈ ℤ",
+            "c > 0",
+            "R with V > 0"
+          ],
+          "locator": {
+            "source": "SZ24",
+            "where": "Definition 6.8; CC21 §2, models 2–3"
+          },
+          "prerequisites": [
+            "target:3.1",
+            "target:3.2"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.alfModelEnd.involution_preserves",
+              "role": "property",
+              "statement": "x ↦ −x with ι*θ = −θ preserves the metric and each ω_i."
+            },
+            {
+              "name": "TauCeti.alfModelEnd.exists_involution",
+              "role": "construction",
+              "statement": "k = 2: (x, φ) ↦ (−x, −φ); otherwise right multiplication by j on (ℍ ∖ B)/μ_n, n = |4 − 2k|."
+            },
+            {
+              "name": "TauCeti.alfModelEnd.involution_unique",
+              "role": "property",
+              "statement": "Two such involutions are conjugate by R_(α/2)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "a_minus_one",
+              "kind": "computation",
+              "statement": "A_(−1): ℝ³ × S¹ minus B_R × S¹; A₀: Taub–NUT end."
+            },
+            {
+              "name": "d_two",
+              "kind": "computation",
+              "statement": "D₂: (ℝ³ × S¹ minus B_R × S¹)/⟨(x, φ) ↦ (−x, −φ)⟩."
+            },
+            {
+              "name": "binary_dihedral",
+              "kind": "compatibility",
+              "statement": "k ≠ 2: group of order 4|k − 2| = CC21's 4|e|, k = 2 − e."
+            },
+            {
+              "name": "wrong_sign",
+              "kind": "negative",
+              "statement": "ι*θ = θ sends ω_i to −dx_i ∧ θ + V dx_j ∧ dx_k."
+            },
+            {
+              "name": "cubic_growth",
+              "kind": "computation",
+              "statement": "Volume (8π²c/3)ρ³ + O(ρ²)."
+            }
+          ]
+        },
+        {
+          "id": "4.5",
+          "kind": "definition",
+          "name": "TauCeti.algModelEnd",
+          "statement": "For β ∈ (0, 1] and a lattice Λ ⊂ ℂ with e^(2πiβ)Λ = Λ: the sector {arg U ∈ [0, 2πβ]} × ℂ/Λ glued by (U, V) ~ (e^(2πiβ)U, e^(−2πiβ)V), flat metric, triple ((i/2)(dU∧dŪ + dV∧dV̄), Re dU∧dV, Im dU∧dV), part |U| > R, r = |U|.",
+          "hypotheses": [
+            "β ∈ (0, 1]",
+            "e^(2πiβ)Λ = Λ"
+          ],
+          "locator": {
+            "source": "CVZ24",
+            "where": "Definition 2.3 and Table 2.1; SZ24 Definition 6.11"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "roadmap:ComplexKahlerGeometry §7.6",
+            "roadmap:LengthSpacesAndPointedLimitsDictionary §3.1",
+            "roadmap:LengthSpacesAndPointedLimitsDictionary §3.5",
+            "mathlib:IsZLattice"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.algModelEnd.wellDefined",
+              "role": "property",
+              "statement": "The gluing preserves metric and triple; torus fibration over C_β minus a ball."
+            },
+            {
+              "name": "TauCeti.algModelEnd.beta_mem",
+              "role": "classification",
+              "statement": "β ∈ {1/6, 1/4, 1/3, 1/2, 2/3, 3/4, 5/6, 1} with the lattices of CVZ24 Table 2.1."
+            },
+            {
+              "name": "TauCeti.algModelEnd.volume",
+              "role": "property",
+              "statement": "Volume of {R < |U| < ρ} is πβ(ρ² − R²)Area(ℂ/Λ)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "standard_triple",
+              "kind": "convention",
+              "statement": "q = U + Vj: the triple is (ω_I, ω_J, ω_K)."
+            },
+            {
+              "name": "beta_one",
+              "kind": "computation",
+              "statement": "β = 1: ℂ × T² minus a solid cylinder; β = 1/2: quotient by −1."
+            },
+            {
+              "name": "two_fifths",
+              "kind": "negative",
+              "statement": "β = 2/5: no lattice."
+            },
+            {
+              "name": "wrong_gluing",
+              "kind": "negative",
+              "statement": "(U, V) ~ (e^(2πiβ)U, e^(2πiβ)V) multiplies dU ∧ dV by e^(4πiβ)."
+            }
+          ]
+        },
+        {
+          "id": "4.6",
+          "kind": "definition",
+          "name": "TauCeti.algStarModelEnd",
+          "statement": "For ν ∈ ℤ_(>0), κ₀ ∈ ℝ: Gibbons–Hawking over (ℝ² ∖ B_R) × S¹ with V = κ₀ + (ν/π)log r, Θ = (ν/π)(dθ₃ − θ₂dθ₁) on the Heisenberg nilmanifold of degree 2ν, quotient by ι(r, θ₁, θ₂, θ₃) = (r, θ₁ + π, −θ₂, −θ₃).",
+          "hypotheses": [
+            "ν ≥ 1",
+            "R > e^((π/ν)(1 − κ₀))"
+          ],
+          "locator": {
+            "source": "CVZ24",
+            "where": "§2.1, (2.1)–(2.10); SZ24 Definition 6.12"
+          },
+          "prerequisites": [
+            "target:3.1",
+            "roadmap:SmoothBundlesConnections B6.2",
+            "tauceti:TauCeti.instIsManifoldQuotient",
+            "tauceti:Bundle.ContMDiffRiemannianMetric.quotient",
+            "tauceti:TauCeti.SmoothForm.descend"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.algStarModelEnd.curvature",
+              "role": "property",
+              "statement": "dΘ = ∗dV, fibre Θ-length 2π, Chern number 2ν."
+            },
+            {
+              "name": "TauCeti.algStarModelEnd.involution",
+              "role": "property",
+              "statement": "ι normalises the lattice group, is free and preserves the triple."
+            },
+            {
+              "name": "TauCeti.algStarModelEnd.growth",
+              "role": "property",
+              "statement": "Distance ~ r(log r)^(1/2), volume ~ ρ² log ρ."
+            }
+          ],
+          "tests": [
+            {
+              "name": "conjugation",
+              "kind": "computation",
+              "statement": "ισ₂ι⁻¹ = σ₃^νσ₂⁻¹; σ₂σ₁ = σ₃^(2ν)σ₁σ₂."
+            },
+            {
+              "name": "cvz_order",
+              "kind": "convention",
+              "statement": "(ω_I, ω_J, ω_K)_CVZ24 = (ω₃, −ω₂, ω₁), determinant 1."
+            },
+            {
+              "name": "sz24_catch",
+              "kind": "negative",
+              "statement": "Covering the rotation θ₂ ↦ θ₂ + π: the lift negates ω₁ and ω₂."
+            },
+            {
+              "name": "flat_product",
+              "kind": "negative",
+              "statement": "V ≡ 1, trivial bundle: flat (ℝ² ∖ B_R) × T², ALG with β = 1."
+            },
+            {
+              "name": "lower_bound",
+              "kind": "computation",
+              "statement": "V = 1 at r = e^((π/ν)(1 − κ₀))."
+            }
+          ]
+        },
+        {
+          "id": "4.7",
+          "kind": "definition",
+          "name": "TauCeti.alhModelEnd",
+          "statement": "T³ × (R, ∞) with flat h + dt² and ω_i = dt ∧ dx_i + dx_j ∧ dx_k, r = t.",
+          "hypotheses": [
+            "T³ flat torus"
+          ],
+          "locator": {
+            "source": "SZ24",
+            "where": "Definition 6.15; Hei12 Definition 1.4; CC21 §2, models 5–6"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "tauceti:Submodule.instLieAddGroupOrbitRelQuotient",
+            "tauceti:TauCeti.instIsManifoldAddQuotient",
+            "tauceti:TauCeti.SmoothForm.addDescend"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.alhModelEnd.standard",
+              "role": "property",
+              "statement": "(t, x) = (x₀, x₁, x₂, x₃) gives the standard flat triple; descends."
+            }
+          ],
+          "tests": [
+            {
+              "name": "linear_growth",
+              "kind": "computation",
+              "statement": "Volume (ρ − R)vol(T³)."
+            },
+            {
+              "name": "gibbons_hawking",
+              "kind": "compatibility",
+              "statement": "Gibbons–Hawking over T² × (R, ∞), V ≡ 1, trivial bundle: ALH; V = bz: ALH*."
+            }
+          ]
+        },
+        {
+          "id": "4.8",
+          "kind": "definition",
+          "name": "TauCeti.alhStarModelEnd",
+          "statement": "For b ∈ ℤ_(>0): Gibbons–Hawking over T² × (z₀, ∞), T² flat of area 2π, V = bz, curvature b dvol(T²), r = z.",
+          "hypotheses": [
+            "b ≥ 1",
+            "z₀ ≥ 0"
+          ],
+          "locator": {
+            "source": "SZ24",
+            "where": "Definition 6.16; HSVZ22 §2.1–§2.2"
+          },
+          "prerequisites": [
+            "target:3.1",
+            "roadmap:SmoothBundlesConnections B6.2",
+            "roadmap:SmoothBundlesConnections B6.5"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.alhStarModelEnd.chern",
+              "role": "property",
+              "statement": "Flux 2πb, Chern number b; Heisenberg nilmanifold level sets."
+            },
+            {
+              "name": "TauCeti.alhStarModelEnd.growth",
+              "role": "property",
+              "statement": "Distance (2/3)√b z^(3/2), volume 2π²bρ²."
+            }
+          ],
+          "tests": [
+            {
+              "name": "flux",
+              "kind": "computation",
+              "statement": "∫_(T²)∗dV = 2πb."
+            },
+            {
+              "name": "b_zero",
+              "kind": "negative",
+              "statement": "b = 0: V = 0, no metric."
+            },
+            {
+              "name": "exponent",
+              "kind": "computation",
+              "statement": "Volume ~ distance^(4/3)."
+            },
+            {
+              "name": "hsvz_normalisation",
+              "kind": "convention",
+              "statement": "HSVZ22 (2.19): area A, V = 2πbz/A; A = 2π gives bz."
+            }
+          ]
+        },
+        {
+          "id": "4.9",
+          "kind": "definition",
+          "name": "TauCeti.GravitationalInstanton.IsALE",
+          "statement": "ALE, ALF, ALG, ALG*, ALH, ALH*: asymptotic of some order δ > 0 to a model end of 4.3–4.8 (for ALG* possibly in s), with the parameters as data.",
+          "hypotheses": [
+            "complete Riemannian 4-manifold"
+          ],
+          "locator": {
+            "source": "SZ24",
+            "where": "§6.4, Definitions 6.8, 6.11, 6.12, 6.15, 6.16"
+          },
+          "prerequisites": [
+            "target:4.2",
+            "target:4.3",
+            "target:4.4",
+            "target:4.5",
+            "target:4.6",
+            "target:4.7",
+            "target:4.8"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.GravitationalInstanton.IsALE.isometry_invariant",
+              "role": "property",
+              "statement": "Invariant under isometries, with parameters."
+            }
+          ],
+          "tests": [
+            {
+              "name": "exponents",
+              "kind": "computation",
+              "statement": "Volume growth exponents 4, 3, 2, 2, 1, 4/3."
+            },
+            {
+              "name": "examples",
+              "kind": "compatibility",
+              "statement": "Taub–NUT ALF-A₀; multi-centre c = 0 ALE with ℤ/N; ℂ × T² ALG₁."
+            },
+            {
+              "name": "two_ends",
+              "kind": "negative",
+              "statement": "ℝ × T³ has two ends: not ALH."
+            },
+            {
+              "name": "separation",
+              "kind": "computation",
+              "statement": "ALG vs ALG*: flat 3-manifold vs nilmanifold level sets."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "Special Kähler geometry",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "definition",
+          "name": "TauCeti.SpecialKahlerStructure",
+          "statement": "On a Kähler manifold (M, ω, I): a flat, torsion-free, symplectic real connection ∇ with d^∇I = 0.",
+          "hypotheses": [
+            "(M, ω, I) Kähler"
+          ],
+          "locator": {
+            "source": "Fre99",
+            "where": "Definition 1.1, (1.3)–(1.7), Remarks 1.17–1.20; SZ24 Definition 3.8"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "roadmap:ComplexKahlerGeometry §6.1",
+            "roadmap:SmoothBundlesConnections B4.1",
+            "roadmap:SmoothBundlesConnections B5.2",
+            "tauceti:TauCeti.SmoothTwoForm.IsKahler"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.SpecialKahlerStructure.flatDarboux",
+              "role": "equivalent form",
+              "statement": "Flat torsion-free symplectic ⇔ atlas of flat Darboux coordinates with affine Sp(2n, ℝ) transitions."
+            },
+            {
+              "name": "TauCeti.SpecialKahlerStructure.dPi_iff",
+              "role": "equivalent form",
+              "statement": "d^∇π^(1,0) = ½(T^∇ − i d^∇I); special ⇔ d^∇π^(1,0) = 0."
+            },
+            {
+              "name": "TauCeti.SpecialKahlerStructure.flat_of_parallel",
+              "role": "property",
+              "statement": "∇I = 0 ⇒ ∇ Levi-Civita and g flat."
+            }
+          ],
+          "tests": [
+            {
+              "name": "flat",
+              "kind": "computation",
+              "statement": "Flat ℂⁿ, trivial ∇."
+            },
+            {
+              "name": "cone",
+              "kind": "compatibility",
+              "statement": "C_β: Re z, Re(iz) parallel, z = ζ^β; flat cone of LengthSpaces §3.5."
+            },
+            {
+              "name": "cubic",
+              "kind": "computation",
+              "statement": "F = z³/6: metric Im z|dz|², curvature 1/(2(Im z)³), incomplete."
+            },
+            {
+              "name": "not_special",
+              "kind": "negative",
+              "statement": "Parallel (x, y + x²): flat, torsion-free, symplectic; y + x² not harmonic, so not special."
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "definition",
+          "name": "TauCeti.SpecialKahlerStructure.IsConjugatePair",
+          "statement": "Special coordinates: holomorphic z^i with ∇Re dz^i = 0; adapted: Re z^i = x^i; conjugate (z, w): Re z^i = x^i, Re w_j = −y_j for flat Darboux (x, y); period matrix τ_ij = ∂w_j/∂z^i.",
+          "hypotheses": [
+            "(M, ω, I, ∇) special Kähler"
+          ],
+          "locator": {
+            "source": "Fre99",
+            "where": "Definition 1.37, Proposition 1.38, (1.9)–(1.16), (1.39)–(1.40); SZ24 Remark 3.10"
+          },
+          "prerequisites": [
+            "target:5.1"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.SpecialKahlerStructure.exists_adapted",
+              "role": "construction",
+              "statement": "Adapted special coordinates exist, unique up to imaginary constants; conjugate coordinates unique up to w ↦ w + Az + B, A real symmetric."
+            },
+            {
+              "name": "TauCeti.SpecialKahlerStructure.prepotential",
+              "role": "construction",
+              "statement": "τ symmetric holomorphic; w_j = ∂F/∂z^j; ω = (i/2)Im τ_ij dz^i ∧ dz̄^j; K = ½Im(w_i z̄^i)."
+            },
+            {
+              "name": "TauCeti.SpecialKahlerStructure.period_transform",
+              "role": "property",
+              "statement": "(z, w) = P(z̃, w̃) + (a, b), τ = (Dτ̃ + C)(Bτ̃ + A)⁻¹."
+            }
+          ],
+          "tests": [
+            {
+              "name": "flat",
+              "kind": "computation",
+              "statement": "F = (i/2)Σ(z^i)²: w = iz, τ = i·Id."
+            },
+            {
+              "name": "S_transform",
+              "kind": "computation",
+              "statement": "P = (0, −1; 1, 0): τ = −1/τ̃, Im > 0."
+            },
+            {
+              "name": "real_shift",
+              "kind": "computation",
+              "statement": "Adding (1/2)Az², A real, leaves ω unchanged; (i/2)z² adds dx ∧ dy."
+            },
+            {
+              "name": "cone_monodromy",
+              "kind": "computation",
+              "statement": "C_β: continuation is rotation by 2πβ, finite order iff β ∈ ℚ."
+            },
+            {
+              "name": "sign",
+              "kind": "convention",
+              "statement": "Re w = +y would give w = −iz, τ = −i, (i/2)Im τ dz ∧ dz̄ = −ω."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "title": "Quaternion-Kähler structures",
+      "targets": [
+        {
+          "id": "6.1",
+          "kind": "definition",
+          "name": "TauCeti.QuaternionKahlerStructure",
+          "statement": "On a Riemannian manifold of dimension 4m, m ≥ 2: a rank-3 subbundle Q ⊂ End(TM), Levi-Civita parallel, locally spanned by orthogonal almost complex structures J₁, J₂, J₃ = J₁J₂; Z = {J ∈ Q : J² = −1}.",
+          "hypotheses": [
+            "dim M = 4m",
+            "m ≥ 2"
+          ],
+          "locator": {
+            "source": "Hum26",
+            "where": "§2.3.2; Sal82 §1, Bes87 Chapter 14 (uncertified)"
+          },
+          "prerequisites": [
+            "target:0.1",
+            "target:1.1",
+            "roadmap:RiemannianGeometry §1.1",
+            "roadmap:RiemannianGeometry §1.3",
+            "mathlib:CovariantDerivative.leviCivitaConnection",
+            "tauceti:CovariantDerivative.continuousMultilinearMap"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.QuaternionKahlerStructure.lie",
+              "role": "structure",
+              "statement": "Q ≅ 𝔰𝔭(1) pointwise; Z = unit sphere of the frame metric."
+            },
+            {
+              "name": "TauCeti.QuaternionKahlerStructure.parallel_of_symmetric",
+              "role": "property",
+              "statement": "Transitive isometry group preserving Q plus an isometry with differential −id at a point preserving Q ⇒ Q parallel."
+            },
+            {
+              "name": "TauCeti.HyperkahlerStructure.toQuaternionKahler",
+              "role": "construction",
+              "statement": "Q = span(I, J, K)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "hpm",
+              "kind": "computation",
+              "statement": "ℍP^m: right multiplications on (qℍ)^⊥ transform by u⁻¹(·)u; diag(1, −1, …, −1) has differential −id."
+            },
+            {
+              "name": "dim_four",
+              "kind": "negative",
+              "statement": "m = 1: Λ⁺ gives a parallel rank-3 bundle on every oriented 4-manifold."
+            },
+            {
+              "name": "rotating_frame",
+              "kind": "negative",
+              "statement": "On flat ℍ², A(x)QA(x)⁻¹ with A = exp(x₀X), X rotation in the (1, i)-plane of one factor: [X, J] ∉ Q, not parallel."
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "kind": "theorem",
+          "name": "TauCeti.quaternionicHyperbolicSpace.quaternionKahlerStructure",
+          "statement": "On the ball model of ℍH^m (RealSemisimpleLieGroups §5.8), Q = span(R_i, R_j, R_k) is a quaternion-Kähler structure for m ≥ 2, with sectional curvature −4 on span(v, Jv), J ∈ Z, and in [−4, −1]; it descends to ℍH^m/Γ for torsion-free discrete Γ ⊂ Sp(m, 1).",
+          "hypotheses": [
+            "m ≥ 2 for the quaternion-Kähler statement",
+            "Γ torsion-free discrete"
+          ],
+          "locator": {
+            "source": "Hum26",
+            "where": "§2.3, §2.3.2, (2.27)"
+          },
+          "prerequisites": [
+            "target:6.1",
+            "roadmap:RealSemisimpleLieGroups §5.6",
+            "roadmap:RiemannianGeometry R4",
+            "gap:quaternionic-hyperbolic-space"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.quaternionicHyperbolicSpace.mfderiv_mobius",
+              "role": "property",
+              "statement": "d[(Ax + b)(cx + d)⁻¹] = R_s ∘ L_(A − yc), s = (cx + d)⁻¹; preserves Q."
+            },
+            {
+              "name": "TauCeti.quaternionicHyperbolicSpace.quotient",
+              "role": "construction",
+              "statement": "ℍH^m/Γ complete with descended Q."
+            },
+            {
+              "name": "TauCeti.quaternionicHyperbolicSpace.ricci",
+              "role": "property",
+              "statement": "Ric = −4(m + 2)g."
+            }
+          ],
+          "tests": [
+            {
+              "name": "m_one",
+              "kind": "computation",
+              "statement": "m = 1: g_𝔹 = |dx|²/(1 − |x|²)², curvature −4."
+            },
+            {
+              "name": "pinching",
+              "kind": "computation",
+              "statement": "At 0: span(v, vi) curvature −4, totally real planes −1."
+            },
+            {
+              "name": "right_unit",
+              "kind": "compatibility",
+              "statement": "x ↦ xa preserves Q, conjugating R_q to R_(a⁻¹qa)."
+            },
+            {
+              "name": "einstein",
+              "kind": "computation",
+              "statement": "Ric = −4(m + 2)g; m = 1: −12 = 3·(−4); not hyperkähler."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "7",
+      "title": "Hyperkähler moduli spaces",
+      "targets": [
+        {
+          "id": "7.1",
+          "kind": "definition",
+          "name": "TauCeti.adhmQuotient",
+          "statement": "M(n, r) = End(ℂⁿ)² ⊕ Hom(ℂ^r, ℂⁿ) ⊕ Hom(ℂⁿ, ℂ^r) with J(B₁, B₂, i, j) = (B₂*, −B₁*, j*, −i*), K = IJ; U(n) acts by (gB₁g⁻¹, gB₂g⁻¹, gi, jg⁻¹), μ_ℂ = [B₁, B₂] + ij, μ_ℝ = (1/2i)([B₁, B₁*] + [B₂, B₂*] + ii* − j*j); ADHM quotient at μ_ℝ = (t/2i)·1, μ_ℂ = 0, t ≠ 0, when free; centred version for r = 1 gives the Nakajima metric.",
+          "hypotheses": [
+            "n, r ≥ 1",
+            "t ≠ 0",
+            "U(n) acts freely on the level"
+          ],
+          "locator": {
+            "source": "Car11",
+            "where": "§2, §2.1; NY03 §3.1, §3.3; KR24 §4, (4.1)"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.2",
+            "mathlib:Matrix.unitaryGroup"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.adhmQuotient.isHyperkahlerMomentMap",
+              "role": "property",
+              "statement": "With ⟨X, Y⟩ = −tr XY: (μ_ℝ, μ_J, μ_K) with μ_ℂ = μ_J + iμ_K is a hyperkähler moment map."
+            },
+            {
+              "name": "TauCeti.adhmQuotient.scaling",
+              "role": "property",
+              "statement": "λ > 0 maps level t to λ²t and the metric by λ²."
+            },
+            {
+              "name": "TauCeti.adhmQuotient.dim",
+              "role": "property",
+              "statement": "Real dimension 4nr (centred: 4n − 4)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "equivariance",
+              "kind": "computation",
+              "statement": "μ_ℂ(g·x) = gμ_ℂ(x)g⁻¹."
+            },
+            {
+              "name": "n_r_one",
+              "kind": "computation",
+              "statement": "n = r = 1: level {j = 0, |i|² = t}, quotient flat ℂ²."
+            },
+            {
+              "name": "centred_two",
+              "kind": "compatibility",
+              "statement": "Centred n = 2: T*ℂP¹ (KR24 §4)."
+            },
+            {
+              "name": "t_zero",
+              "kind": "negative",
+              "statement": "t = 0: commuting diagonal B's with i = j = 0 have torus stabiliser."
+            }
+          ]
+        },
+        {
+          "id": "7.2",
+          "kind": "definition",
+          "name": "TauCeti.IsBogomolnyMonopole",
+          "statement": "On a principal G-bundle over ℝ³, G compact with Ad-invariant inner product: (A, Φ) with ∗F_A = ∇_AΦ and finite ∫(|F_A|² + |∇_AΦ|²). For SU(2) with −½tr: mass lim|Φ|, charge deg Φ/|Φ| on large spheres.",
+          "hypotheses": [
+            "G compact Lie group",
+            "Ad-invariant inner product (−½tr for SU(2))"
+          ],
+          "locator": {
+            "source": "KS15",
+            "where": "(1.1)–(1.3), Definition 2.6, (2.38); Hit92 §7"
+          },
+          "prerequisites": [
+            "roadmap:YangMillsConnectionsAndCaloricGauge §1.1",
+            "roadmap:YangMillsConnectionsAndCaloricGauge §1.3",
+            "roadmap:SmoothBundlesConnections B3.1",
+            "roadmap:SmoothBundlesConnections B4.1",
+            "roadmap:SmoothBundlesConnections B4.2",
+            "roadmap:DifferentialGeometry Layer 2"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.IsBogomolnyMonopole.gauge",
+              "role": "property",
+              "statement": "Gauge invariance of equation, action and |Φ|."
+            },
+            {
+              "name": "TauCeti.IsBogomolnyMonopole.yangMillsHiggs",
+              "role": "property",
+              "statement": "d_A^*F_A = [∇_AΦ, Φ], ∇_A^*∇_AΦ = 0."
+            },
+            {
+              "name": "TauCeti.IsBogomolnyMonopole.neg",
+              "role": "property",
+              "statement": "(A, −Φ) solves the anti-Bogomolny equation, charge −k."
+            },
+            {
+              "name": "TauCeti.IsBogomolnyMonopole.scale",
+              "role": "construction",
+              "statement": "(φ_λ*A, λΦ∘φ_λ) has mass λm."
+            }
+          ],
+          "tests": [
+            {
+              "name": "bps",
+              "kind": "computation",
+              "statement": "Charge-one solution W = (1 − 2r/sinh 2r)/r, Φ = (coth 2r − 1/(2r))x̂·iσ: residual ~1e-11, |Φ| → 1 − 1/(2r), degree 1."
+            },
+            {
+              "name": "energy",
+              "kind": "computation",
+              "statement": "Action 4π: 12.409 on r < 40 plus 2π/40 (KS15 (2.38))."
+            },
+            {
+              "name": "anti",
+              "kind": "negative",
+              "statement": "−Φ fails ∗F = ∇Φ."
+            },
+            {
+              "name": "normalisation",
+              "kind": "convention",
+              "statement": "−tr instead of −½tr: |Φ| → √2, action 8π."
+            },
+            {
+              "name": "mass_zero",
+              "kind": "negative",
+              "statement": "Mass 0 forces A flat, Φ = 0 (KS15 after Definition 2.6)."
+            }
+          ]
+        },
+        {
+          "id": "7.3",
+          "kind": "definition",
+          "name": "TauCeti.MonopoleModuliSpace",
+          "statement": "SU(2), mass 1, charge k: framed M_k (gauge identity at infinity), unframed N_k, L² metric on deformations (kernel of L_(A,Φ)), circle action e^(tΦ), centre v from |Φ| = 1 − k/(2|z|) − k v·z/(2|z|³) + O(|z|⁻³), centred M_k^c, reduced M⁰_k = M_k^c/U(1).",
+          "hypotheses": [
+            "G = SU(2)",
+            "mass 1",
+            "k ≥ 1"
+          ],
+          "locator": {
+            "source": "KS15",
+            "where": "Definitions 2.7, 2.9, 2.10, (1.4)–(1.7), (2.39)–(2.42), (2.53)–(2.55)"
+          },
+          "prerequisites": [
+            "target:7.2",
+            "target:2.2",
+            "roadmap:SmoothBundlesConnections B2.2",
+            "roadmap:SmoothBundlesConnections B4.2",
+            "roadmap:YangMillsConnectionsAndCaloricGauge §1.3"
+          ],
+          "api": [
+            {
+              "name": "TauCeti.MonopoleModuliSpace.translate",
+              "role": "property",
+              "statement": "Translations act and move the centre by the vector."
+            },
+            {
+              "name": "TauCeti.MonopoleModuliSpace.centre_wellDefined",
+              "role": "property",
+              "statement": "Centre depends only on |Φ|; L² product gauge-invariant."
+            },
+            {
+              "name": "TauCeti.MonopoleModuliSpace.circle_pi",
+              "role": "property",
+              "statement": "t = π acts trivially (−e^(πΦ) framed, −1 central)."
+            }
+          ],
+          "tests": [
+            {
+              "name": "translate_bps",
+              "kind": "computation",
+              "statement": "Translate of the charge-one solution by c has centre c."
+            },
+            {
+              "name": "ks15_period",
+              "kind": "negative",
+              "statement": "KS15 after (2.42): period 2π/m claimed; t = π/m acts trivially."
+            },
+            {
+              "name": "k_one_dims",
+              "kind": "computation",
+              "statement": "k = 1: dimensions 4, 3, 1, 0 match ℝ³ × S¹, ℝ³, S¹, point."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "ComplexKahlerGeometry",
+      "sections": [
+        "§1.3",
+        "§6.1",
+        "§7.6"
+      ],
+      "what": "Type calculus and the Nijenhuis tensor, Kähler metrics with ∇J = 0, complex tori."
+    },
+    {
+      "roadmap": "HamiltonianReduction",
+      "sections": [
+        "Conventions",
+        "§R1.3",
+        "§R3.0"
+      ],
+      "what": "Moment-map sign conventions, moment maps and their operations, the differential identity, level data and generic form descent."
+    },
+    {
+      "roadmap": "SmoothBundlesConnections",
+      "sections": [
+        "B1.4",
+        "B2.2",
+        "B3.1",
+        "B4.1",
+        "B4.2",
+        "B5.2",
+        "B6.2",
+        "B6.3",
+        "B6.5"
+      ],
+      "what": "Free proper quotients and principal bundles, L² sections, connections and curvature, gauge groups, flat connections, circle bundles and Chern classes, connections of fixed curvature."
+    },
+    {
+      "roadmap": "RiemannianGeometry",
+      "sections": [
+        "Conventions",
+        "§1.1",
+        "§1.3",
+        "R4"
+      ],
+      "what": "Curvature conventions and identities, Riemannian submersions and ℍP^m, quotients by free properly discontinuous isometry groups (R4 item 7)."
+    },
+    {
+      "roadmap": "DifferentialGeometry",
+      "sections": [
+        "Layer 0",
+        "Layer 1",
+        "Layer 2",
+        "12.3",
+        "12.4"
+      ],
+      "what": "Forms, d, orientations, Laplace–Beltrami operator, Riemannian volume."
+    },
+    {
+      "roadmap": "YangMillsConnectionsAndCaloricGauge",
+      "sections": [
+        "Conventions",
+        "§1.1",
+        "§1.3"
+      ],
+      "what": "Structure groups with Ad-invariant inner products and gauge identities on ℝ³."
+    },
+    {
+      "roadmap": "RealSemisimpleLieGroups",
+      "sections": [
+        "§0.4",
+        "§5.6",
+        "§5.8"
+      ],
+      "what": "Sp(m, 1) as a matrix group, quotients by discrete subgroups, quaternionic hyperbolic space (planned §5.8)."
+    },
+    {
+      "roadmap": "K3Surfaces",
+      "sections": [
+        "§2.1",
+        "§5.2"
+      ],
+      "what": "Comparison only: the K3 hyperkähler structure and twistor sphere."
+    },
+    {
+      "roadmap": "LengthSpacesAndPointedLimitsDictionary",
+      "sections": [
+        "§3.1",
+        "§3.5"
+      ],
+      "what": "The cone metric and flat cones C_β."
+    }
+  ],
+  "consumers": [],
+  "gaps": [
+    {
+      "slug": "quaternionic-hyperbolic-space",
+      "title": "Quaternionic hyperbolic space",
+      "neededBy": [
+        "6.2"
+      ],
+      "detail": "RealSemisimpleLieGroups Layer 5 states the complex hyperbolic ball (§5.7) but not its quaternionic analogue. The addition, cited as RealSemisimpleLieGroups §5.8, the next section of Layer 5 after §5.7 and modelled on it, states: for m ≥ 1 and the form ⟨z, w⟩ = z̄₀w₀ − Σ z̄_l w_l of signature (1, m) on the right ℍ-module ℍ^(m+1), Sp(m, 1) is closed in GL_(m+1)(ℍ), stable under g ↦ (g*)⁻¹, with maximal compact Sp(1) × Sp(m) and 𝔭 = {Y_v = [[0, v*], [v, 0]]}; the ball model is the set of lines zℍ with ⟨z, z⟩ > 0 in the chart x = (z₁z₀⁻¹, …, z_m z₀⁻¹); Sp(m, 1)/{±1} acts transitively by x ↦ (Ax + b)(cx + d)⁻¹ with stabiliser of 0 the image of Sp(1) × Sp(m), and the orbit map identifies Sp(m, 1)/(Sp(1) × Sp(m)) with the ball, Y_v ↦ v at 0; g_𝔹 = |dx|²/(1 − |x|²) + |⟨x, dx⟩|²/(1 − |x|²)² is invariant, the Killing metric is 8(m + 2)g_𝔹, sectional curvatures lie in [−4, −1] with −4 exactly on span(v, vq) and −1 exactly on span(v, w), w ⊥ vℍ, and Ric = −4(m + 2)g_𝔹. Checks: m = 1 gives |dx|²/(1 − |x|²)², real hyperbolic 4-space of curvature −4, Killing metric 24g_𝔹 of curvature −1/6 (𝔰𝔭(1, 1) ≅ 𝔰𝔬(4, 1), Killing form 3tr XY); Ricci −12 = 3·(−4).",
+      "needs": "The symmetric space Sp(m, 1)/(Sp(1) × Sp(m)) in its ball model, with its invariant metric, Killing normalisation, curvature range and Ricci tensor.",
+      "supplier": "RealSemisimpleLieGroups",
+      "section": "Layer 5: Riemannian symmetric spaces"
+    }
+  ]
+}
