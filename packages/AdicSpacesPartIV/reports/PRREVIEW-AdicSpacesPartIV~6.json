@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicSpacesPartIV~6",
+  "head": "20775ea3bdfce12e583bc5c8ee98f9669f07e008",
+  "pr": 6716,
+  "folder": "AdicSpacesPartIV",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 596 changed lines since 4600424. Checked the five new sections R4.4a, R4.4b, R4.10, F1.17 and F1.18, with their Checks computed on degenerate instances; all cross-roadmap citations of the new and changed sections (38 table rows, including R4.7, R5.5, F1.2, F1.3, F1.5 and F1.6), resolved on main (AdicSpacesPartII, AdicSpacesPartIII, AdicEtaleGeometry, SchemeAndStackFoundations, PerfectoidSpaces, RigidAnalyticGeometry, JacobianChallenge, ClassicalAdicEtaleCohomology); seven new source locators read at their place (Heuer21 section 2.1 and section 1, Scholze-Weinstein Prop. 2.2.1 and before 2.2.2, GK05 section 1.1, Stacks 00MC and 00EK); and the Suggested.lean changes, elaborated (exit 0, 43 sorry warnings only), with #check on the 19 changed declarations. Seeded sample: only the rigid Picard functor (R4.4b) lies in changed text, and it was verified; the other fourteen targets are in untouched, unaffected text. Depcheck: 36 roadmaps, 131 edges, 0 problems. Gate: all checks passed as the worker ran them; my run against the current main flagged only the pull request's own nine other folders (set aside). Main at 7c87638 already carries this folder byte-identical to this head (noted for the humans). Three small corrections: the description is out of date after #6292 merged; it does not name the three removed presentation declarations; the closing paragraph of R5.5 is stale. One format note carried over: Scholze-Weinstein pages are arXiv pages.",
+  "text": "26b58ce5784fa64f",
+  "supplier_gaps": "add"
+ }
+}
