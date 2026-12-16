@@ -523,7 +523,7 @@ sha256 = "567c89437d087451db21d03119e1aa12d855c87bd0b049c47e6e69608ac08ae2"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
-version_note = "arXiv v2; numbering and page references as in this version"
+version_note = "arXiv v2; numbering and page references as in this version. Definition 1.1 and the sentence after it (p. 2) call H^(m)_(d,n) smooth and irreducible of dimension nd + (m − 1)d² with no condition on m, n, d; the stable locus is empty unless d = 0, or n ≥ 1 and (m ≥ 1 or d ≤ n), and the design states these facts in that case (4.3)."
 cited_for = ["4.3"]
 
 [[source]]

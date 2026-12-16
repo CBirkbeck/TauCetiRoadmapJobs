@@ -769,13 +769,18 @@ Let m, n, d ≥ 0 and A = k⟨x₁, …, x_m⟩ (REI05 Definition 1.1, p. 2; Lem
 - **Framed data.** X_(d,n) = Hom(kⁿ, k^d) ⊕ End(k^d)^m. A tuple (f, φ₁, …, φ_m) is stable when
   k⟨φ₁, …, φ_m⟩·f(kⁿ) = k^d.
 - **Moduli.** GL_d acts freely on the open stable locus, with geometric quotient
-  H^(m)_(d,n) = X_(d,n)^s/GL_d, a smooth irreducible variety of dimension nd + (m − 1)d², over which
-  X_(d,n)^s is a principal GL_d-bundle (REI05 Definition 1.1 and the paragraphs around it, p. 2,
-  cited). These facts come from reading X_(d,n)^s as the King-stable representations of dimension
-  vector e_∞ + d·e_0 of the quiver with n arrows from a vertex ∞ to a vertex 0 and m loops at 0
-  (REI05 p. 2); as King's GIT quotient, H^(m)_(d,n) is projective over the affine quotient
-  Spec k[X_(d,n)]^(GL_d), hence quasi-projective. It is the moduli of n-framed representations of
-  the m-loop quiver.
+  H^(m)_(d,n) = X_(d,n)^s/GL_d, over which X_(d,n)^s is a principal GL_d-bundle. The stable locus is
+  nonempty exactly when d = 0, or n ≥ 1 and (m ≥ 1 or d ≤ n): a tuple is stable exactly when the
+  A-linear map Aⁿ → k^d it defines is onto (REI05 Lemma 1.2 (2), p. 3), Aⁿ is 0 for n = 0 and kⁿ for
+  m = 0, and for m, n ≥ 1 a tuple with φ₁ a nilpotent Jordan block and f mapping a basis vector to a
+  cyclic vector of φ₁ is stable. In that case H^(m)_(d,n) is a smooth irreducible variety of
+  dimension nd + (m − 1)d², the quotient of a nonempty open subset of the affine space X_(d,n) by a
+  free GL_d-action; otherwise it is empty (REI05 Definition 1.1 and the paragraphs around it, p. 2,
+  cited, where the nonemptiness condition is not stated). These facts come from reading X_(d,n)^s
+  as the King-stable representations of dimension vector e_∞ + d·e_0 of the quiver with n arrows
+  from a vertex ∞ to a vertex 0 and m loops at 0 (REI05 p. 2); as King's GIT quotient, H^(m)_(d,n)
+  is projective over the affine quotient Spec k[X_(d,n)]^(GL_d), hence quasi-projective. It is the
+  moduli of n-framed representations of the m-loop quiver.
 - **Noncommutative Hilbert schemes.** NHilb_(m,d) = H^(m)_(d,1). A stable (v, φ) gives the left ideal
   {a ∈ A : a·v = 0} of codimension d, and this identifies NHilb_(m,d) with left ideals of
   codimension d (REI05 Lemma 1.2 (3) and the remark after it, p. 3).
@@ -786,7 +791,14 @@ Let m, n, d ≥ 0 and A = k⟨x₁, …, x_m⟩ (REI05 Definition 1.1, p. 2; Lem
 **Checks.**
 
 - H^(m)_(0,n) is a point. For d = n = 1, stability means f ≠ 0, so NHilb_(m,1) = 𝔸^m.
-- dim H^(m)_(d,n) = nd + md² − d² = nd + (m − 1)d². For n = 1 this is (m − 1)d² + d.
+- dim H^(m)_(d,n) = nd + md² − d² = nd + (m − 1)d² when the stable locus is nonempty. For n = 1
+  this is (m − 1)d² + d.
+- The stable locus can be empty, and the dimension formula then says nothing. For
+  (m, n, d) = (1, 0, 1), f = 0 and k⟨φ⟩·f(k⁰) = 0 ≠ k, so H^(1)_(1,0) is empty, where the formula
+  gives 0; for (0, 1, 2), stability asks f : k → k² to be onto, and the formula gives −2. For m = 0
+  and d ≤ n, stability is surjectivity of f, and H^(0)_(d,n) is the Grassmannian of d-dimensional
+  quotients of kⁿ, of dimension d(n − d) = nd − d², as the formula says. NHilb_(m,d) is empty only
+  for m = 0 and d ≥ 2, as k has no left ideal of codimension d ≥ 2.
 - NHilb_(1,d) ≅ 𝔸^d: a stable (v, X) is isomorphic to multiplication by t on k[t]/(χ_X) with
   v = 1, so it is classified by the characteristic polynomial. This agrees with
   Hilb^d(𝔸¹) = 𝔸^d.
@@ -1027,7 +1039,8 @@ AlgebraicModuliForArithmeticGeometryPartII §§1.1–1.2 (real classes, numerica
 ### 5.3 Mukai vectors
 
 Let S be a K3 surface over an algebraically closed field K, in the sense of K3Surfaces §0.1 (BM14 §5,
-p. 18).
+p. 18, over ℂ; over every such K the statements below follow from χ(O_S) = 2 of K3Surfaces §0.1
+and Riemann–Roch, SchemeAndStackFoundations §§5.8, 5.10).
 
 - **Mukai lattice.** H^*_alg(S, ℤ) = ℤ ⊕ NS(S) ⊕ ℤ, with the pairing
   ((r, c, s), (r′, c′, s′)) = c·c′ − r s′ − r′ s, which is −∫ v^∨·w for v^∨ = (r, −c, s).
@@ -1701,9 +1714,11 @@ Let V_* = ⊕_(a∈ℤ) V_a be a ℤ-graded vector space over a field of charact
 Let B be an additive ℂ-linear category with the data of JOY21 Assumption 4.4: a moduli stack
 𝔐 = ⊔_α 𝔐_α, an Artin ℂ-stack locally of finite type; the direct sum Φ; the B𝔾_m-action Ψ; a
 biadditive form χ; and a perfect complex E• on 𝔐 × 𝔐 of rank χ(α, β) on 𝔐_α × 𝔐_β, with its
-additivity isomorphisms (JOY21 Assumption 4.4, pp. 69–70; Definition 4.5 with (4.10)–(4.11) and
-Theorem 4.6, p. 71; Remark 4.10, p. 74; BLM24 Definition 4.1, p. 43, Theorem 4.3, p. 44, and
-Definition 4.4, pp. 44–45).
+additivity isomorphisms and its weight isomorphisms (Ψ × id)^*(E•) ≅ L ⊠ E• and
+(Π₂, Ψ∘Π₁₃)^*(E•) ≅ L^∨ ⊠ E• on B𝔾_m × 𝔐 × 𝔐, for L the line bundle of the weight-one character
+of 𝔾_m (JOY21 Assumption 4.4, pp. 69–70, with (4.3)–(4.6), p. 70; Definition 4.5 with
+(4.10)–(4.11) and Theorem 4.6, p. 71; Remark 4.10, p. 74; BLM24 Definition 4.1, p. 43,
+Theorem 4.3, p. 44, and Definition 4.4, pp. 44–45).
 
 - **Space and vacuum.** V_n = ⊕_α H_(n − 2χ(α,α))(𝔐_α), with H_* of 4.5. The vacuum is the image of
   1 ∈ H₀(pt) under the zero object.
@@ -1713,12 +1728,15 @@ Definition 4.4, pp. 44–45).
   z^(χ(α,β)+χ(β,α)−i+j) (Φ_(α,β)∘(Ψ_α × id))_*(t_j ⊠ ((u ⊠ v) ∩ c_i(E•_(α,β) ⊕ σ^*(E•_(β,α))^∨))),
   with σ the swap of factors and c_i the Chern classes of 4.5.
 - **Instances and pairs.** For X smooth projective over ℂ, the construction applies to the stack
-  M_X of 4.4 with E• the Ext complex and the homology of 4.5 (BLM24 Definition 4.1 and Theorem 4.3;
-  JOY21 Remark 4.10). These data do not satisfy Assumption 4.4: M_X is a higher stack, not an Artin
+  M_X of 4.4 with E• = Ext^∨, the dual of the Ext complex of 4.4, and the homology of 4.5 (JOY21
+  (7.36)–(7.38), pp. 142–143; BLM24 Definition 4.1 (2) and Theorem 4.3; JOY21 Remark 4.10). The
+  weight isomorphisms hold for the dual and not for Ext itself: (ρ × id)^*𝒢 ≅ 𝒬 ⊠ 𝒢 gives
+  (ρ × id)^*Ext ≅ 𝒬^∨ ⊠ Ext, so Ext has weight −1 in the first variable and Ext^∨ weight 1 (JOY21
+  (7.35), p. 142). These data do not satisfy Assumption 4.4: M_X is a higher stack, not an Artin
   stack, and its component of class 0 contains O_X ⊕ O_X[1] besides the zero object, so part (d)
   fails, and part (g) can fail for the class 0. The definition and the theorem below hold for them
-  unchanged (JOY21 Remark 4.10, cited). The pair variant on P_X uses the pair Ext complex (BLM24
-  Definition 4.4).
+  unchanged (JOY21 Remark 4.10, cited). The pair variant on P_X uses the dual of the pair Ext
+  complex (BLM24 Definition 4.4 (2)).
 - **Theorem (cited).** These data form a graded vertex algebra (JOY21 Theorem 4.6; BLM24 Theorem
   4.3).
 
@@ -1737,6 +1755,14 @@ Definition 4.4, pp. 44–45).
   component of class n contains ℂ^(n+1) ⊕ ℂ[1] besides ℂⁿ, so it is not BGL_n.
 - For u and v in H₀, only i = 0 contributes, since (u ⊠ v) ∩ c_i lies in H_(−2i). So the powers of z
   that occur are z^(χ(α,β)+χ(β,α)+j) with j ≥ 0.
+- The complex must be the dual of the Ext complex. For X a point, on BGL₁ × BGL₁ ⊆ M_X × M_X (4.4),
+  with universal line bundles L₁, L₂ and h_i = c₁(L_i), Ext = L₁^∨ ⊗ L₂; with E• = Ext^∨ the class
+  E•_(1,1) ⊕ σ^*(E•_(1,1))^∨ is (L₁ ⊗ L₂^∨)^⊕2, with c₁ = 2(h₁ − h₂). The Ext complex in place of
+  its dual gives (L₁^∨ ⊗ L₂)^⊕2, with c₁ = −2(h₁ − h₂), so every term with i = 1 changes sign. For
+  u the point class and v ∈ H₂(BGL₁) with ⟨h₂, v⟩ = 1, (u ⊠ v) ∩ (h₁ − h₂) is minus the point class,
+  and the i = 1, j = 0 terms of the two choices are opposite nonzero multiples of the point class of
+  H₀ of the component of class 2. Both complexes have rank χ(α, β) and vanish at the zero object, so
+  the other Checks do not separate them.
 
 ### Examples
 
