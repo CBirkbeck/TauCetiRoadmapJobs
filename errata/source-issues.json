@@ -252491,10 +252491,42 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36219#issuecomment-7778049051"
+  },
+  {
+   "kind": "gap",
+   "source": "REI05",
+   "locator": "Definition 1.1 and the sentence after it, p. 2",
+   "says": "the quotient is smooth and irreducible of dimension nd + (m − 1)d² with no condition on m, n, d",
+   "should": "require a nonempty stable locus (d = 0, or n ≥ 1 and m ≥ 1 or d ≤ n)",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "REV-DESIGN-DonaldsonThomasTheoryDictionary~11",
+   "board_pr": 35735,
+   "head": "ce8d946",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7780244109"
+  },
+  {
+   "kind": "error",
+   "source": "DHSMB",
+   "locator": "§6.4.3, p. 30 (recorded last round, still the basis of 8.2)",
+   "says": "the generators sum over the simple positive roots of A, then over those of K(A)",
+   "should": "the first sum throughout, or cl should preserve simple positive roots",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "REV-DESIGN-DonaldsonThomasTheoryDictionary~11",
+   "board_pr": 35735,
+   "head": "ce8d946",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7780244109"
   }
  ],
- "scanned_to": "2026-12-16T16:38:23Z",
- "updated": "2026-12-16T16:47:28Z",
+ "scanned_to": "2026-12-16T17:47:29Z",
+ "updated": "2026-12-16T18:04:20Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
