@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~30",
+  "head": "6e8ac8eabeac72d39fe02b589472b8415f62e669",
+  "pr": 6701,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 113 changed lines since 2eed295. Checked: the new section RG2.3.5a (statement, route, both Checks, computed in split, unramified odd and residue-characteristic-2, ramified and characteristic-2 instances), its supplier citations (ReductiveGroups layer 6 and the 9D.10 that this pull request adds, AdelicAlgebraicGroups 1.1) and internal citations (RG2.0a, RG2.3.1), five Mathlib declarations at the pin, and the Bruhat-Tits 1987 locators 3.9 and the 5 Theoreme (the 5 Tits Corvallis locators are not legally readable: HTTP 403). The four restated Suggested.lean statements elaborate (11 sorry warnings, no error) with unchanged meaning. Dependency check: 0 problems. Automatic checks all passed. The record against the merge base is kept (7 layers, nothing removed). No seeded-sample target lies in a changed passage. The previous review (of #4856) concerned RG2.0a.4, which is absent here. Finding R01 (P2): RG2.3.5a restates HermitianFormsAndLattices 4.6 on main; only #3027 re-points 4.6, so this part merged alone leaves two owners. Corrections: the char != 2 hypothesis is unused; the description calls every section published, but RG2.3.5a (b) is derived; the description omits the four Lean restatements; #6318 also adds a ReductiveGroups 9D.10, with another subject. Format note: a proposed name in code font.",
+  "text": "c66e96386ea3f019",
+  "supplier_gaps": "add"
+ }
+}
