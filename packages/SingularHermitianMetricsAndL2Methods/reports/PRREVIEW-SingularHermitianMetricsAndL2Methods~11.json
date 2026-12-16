@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SingularHermitianMetricsAndL2Methods~11",
+  "head": "bc395f81468d914132f94671f3449b487964be06",
+  "pr": 6706,
+  "folder": "RiemannHypothesisForDirichletLFunctions/SingularHermitianMetricsAndL2Methods",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 2eed295. Checked: the changed citation (ComplexKahlerGeometry §4.2a) against §4.2a and §6.1 at this head and against [CADG] VII (6.1)-(6.4), pp. 338-339 (correct and needed); the untouched passages the pull request's other folders affect: Scope and ownership and the supplier contracts, against the general sections it adds to ComplexComparisonPartII (C5.4a-C5.4j, Layer C7), ComplexKahlerGeometry (3.5a, 4.2a), PDE (3.2a, 3.4a) and ArakelovGeometryAndAbelianHeights (5.1a-5.1d), which state Layers 0-8 of this roadmap while this README still claims them (R01, P2). The seeded sample falls outside the changed or affected text; 5.2 and 6.2, which R01 touches, were checked against Mumford 1977 Prop. 1.2 and [AMAG] Prop. 5.7. The previous review raised no remark. Automatic checks: all passed at this head; dependency check 0 problems; Suggested.lean unchanged, declares nothing, elaborates cleanly.",
+  "text": "ca843502ce0ba07a",
+  "supplier_gaps": "add"
+ }
+}
