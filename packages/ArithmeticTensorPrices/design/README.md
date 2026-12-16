@@ -261,7 +261,7 @@ No published source is cited for these statements, which are standard consequenc
 
 *Needs:* Tau Ceti `Matrix.norm_det_eq_prod_singularValues`, `Matrix.isLeast_rankApproximation_l2`, `Matrix.norm_det_le_prod_norm_toLp`; Mathlib `LinearMap.singularValues`, `Matrix.detRowAlternating` (the determinant as a multilinear function of the rows), `AlternatingMap.map_add_univ` (expansion of f(m + m′) over the subsets of rows taken from m).
 
-Routes: (a) expand det(Z₀ + G₀) multilinearly in the rows, each row taken from Z₀ or from G₀. A term with more than R rows from Z₀ vanishes, since those rows are dependent. A term with j ≤ R rows from Z₀ lies in p^(−bj+q(s−j))·ℤ ⊆ p^(q(s−R)−bR)·ℤ. (b) The determinant is congruent to 1 modulo 2 in ℤ[i], hence a nonzero Gaussian integer. |det A| is the product of the singular values (`Matrix.norm_det_eq_prod_singularValues`). The first k are at most ‖A‖, and the others are at most the k-th singular value (indexed from 0), which is the least spectral distance from A to a matrix of rank at most k (`Matrix.isLeast_rankApproximation_l2`), hence at most ‖E‖. (c) Hadamard's inequality for rows (`Matrix.norm_det_le_prod_norm_toLp`) and the arithmetic–geometric mean inequality give |det B| ≤ (‖B‖_F²/r)^(r/2).
+Routes: (a) by multilinearity in the rows, det(Z₀ + G₀) is a sum over the sets J of row indices: the determinant of the matrix whose rows in J are those of Z₀ and whose other rows are those of G₀. When J has more than R elements, the rows of Z₀ in J are dependent and the summand is 0. When J has j ≤ R elements, the summand lies in p^(−bj+q(s−j))·ℤ ⊆ p^(q(s−R)−bR)·ℤ. (b) The determinant is congruent to 1 modulo 2 in ℤ[i], hence a nonzero Gaussian integer. |det A| is the product of the singular values (`Matrix.norm_det_eq_prod_singularValues`). The first k are at most ‖A‖, and the others are at most the k-th singular value (indexed from 0), which is the least spectral distance from A to a matrix of rank at most k (`Matrix.isLeast_rankApproximation_l2`), hence at most ‖E‖. (c) Hadamard's inequality for rows (`Matrix.norm_det_le_prod_norm_toLp`) and the arithmetic–geometric mean inequality give |det B| ≤ (‖B‖_F²/r)^(r/2).
 
 **Checks.**
 
@@ -351,7 +351,7 @@ Route:
 2. Choose an invertible r × r submatrix B of the flattening of X, with m = det B and e the 2-adic valuation of m. Fix ε > 0 with 2^ε·s < r and an integer c > max(e, log₂ r).
 3. For large n, X^⊗n = P_n + G_n + L_n with P_n a sum of at most 2^(εn) restrictions of Y^⊗n of height at most Cn, G_n ∈ 2^(cn)·ℤ and |L_n| ≤ 2^(−cn) entrywise. On the block B^⊗n of the flattening of X^⊗n, write the parts as Z, G′ and L′. Then rank Z ≤ k = 2^(εn)·s^n, and the entries of Z are at most 2^(C′n) for a C′ independent of n.
 4. M = B^⊗n − G′ = Z + L′ is an integral matrix. Its product with (B⁻¹)^⊗n is I − (B⁻¹)^⊗n·G′, and (B⁻¹)^⊗n·G′ has entries in 2^((c−e)n) times the rationals with odd denominator. So the product has determinant ≡ 1 modulo 2 there, det M ≠ 0, and |det M| ≥ 1.
-5. By 3.2(b) with N = r^n: 1 ≤ ‖M‖^k·‖L′‖^(N−k) ≤ 2^(C″nk)·(r·2^(−c))^(n(N−k)). Hence (c − log₂ r)·(N/k − 1) ≤ C″. But N/k = (r/(2^ε·s))^n → ∞, a contradiction.
+5. By 3.2(b) with N = r^n and the integer k′ = ⌊k⌋ ≥ rank Z: 1 ≤ ‖M‖^k′·‖L′‖^(N−k′) ≤ 2^(C″nk′)·(r·2^(−c))^(n(N−k′)). As r·2^(−c) < 1, k′ ≥ 1, and (c − log₂ r)·(N/k′ − 1) ≤ C″. But N/k′ ≥ N/k = (r/(2^ε·s))^n → ∞, a contradiction.
 
 **Checks.**
 
@@ -493,7 +493,7 @@ Route:
 1. cost(𝒱) = ℓ·log₂ N_𝒱. As a matrix between a and b, V^⊗(k|H|) is I_N with N = N_𝒱^(k|H|).
 2. By (R10), UP(z_λ) = ℓ·log₂ rank(z_λ), so every letter has rank at most 2^(π_λ/ℓ). Every word then has rank at most N·2^(−δk|H|/ℓ), and the sum Z_k of the at most |Λ|^k words has rank at most r = N·2^(−(δ/ℓ−η)k|H|) < N.
 3. With P = pk|H| ≥ 1, closeness gives a Gaussian-integer matrix G with A = I_N − 2^P·G = Z_k + E and |E_xy| ≤ 2^(−P). A is congruent to I modulo 2, and ‖E‖ ≤ N·2^(−P) = (N_𝒱·2^(−p))^(k|H|) < 1.
-4. By 3.2(b), log₂‖A‖ ≥ ((N − r)/r)·(p − log₂ N_𝒱)·k|H|, and (N − r)/r = 2^((δ/ℓ−η)k|H|) − 1 grows exponentially in k. But ‖A‖ ≤ (|Λ|·max_λ ‖z_λ‖)^k + 1, which grows at most exponentially in k, so the logarithm grows at most linearly. This fails for large k.
+4. By 3.2(b) with the integer r′ = ⌊r⌋ ≥ rank Z_k, which is ≥ 1 because ‖E‖ < 1 ≤ |det A|, log₂‖A‖ ≥ ((N − r′)/r′)·(p − log₂ N_𝒱)·k|H| ≥ ((N − r)/r)·(p − log₂ N_𝒱)·k|H|, and (N − r)/r = 2^((δ/ℓ−η)k|H|) − 1 grows exponentially in k. But ‖A‖ ≤ (|Λ|·max_λ ‖z_λ‖)^k + 1, which grows at most exponentially in k, so the logarithm grows at most linearly. This fails for large k.
 
 **Checks.**
 
@@ -684,18 +684,18 @@ Simple tensors over ℚ with |·|₃; labels, wires and the cut pseudometric; th
 
 Let v be a nonarchimedean absolute value on a field K with valuation ring O_v. Every m × n matrix M over K of rank r is U·D·V with U ∈ GL_m(O_v), V ∈ GL_n(O_v) and D the m × n matrix with diagonal (d₁, …, d_r, 0, …, 0), where v(d₁) ≥ ⋯ ≥ v(d_r) > 0. Moreover:
 
-- v(d₁) is the largest absolute value of an entry of M, and v(d₁ ⋯ d_r) is the largest absolute value of an r × r minor of M;
+- for 1 ≤ k ≤ r, v(d₁ ⋯ d_k) is the largest absolute value of a k × k minor of M; in particular v(d₁) is the largest absolute value of an entry of M, and v(d₁ ⋯ d_r) is the largest absolute value of an r × r minor of M;
 - if Z is a matrix over K with v(M_xy − Z_xy) ≤ ε for all entries, then at most rank Z of the d_i have v(d_i) > ε.
 
-The square case is Tau Ceti `ValuationSubring.exists_eq_mul_diagonal_mul`, applied to the valuation ring `AbsoluteValue.valuationSubring`, and it is cited. No published source is cited for the rest, which is proved here.
+For a square N × N matrix A with entries in O_v the library has the ordered factorisation and the minors, and they are cited. O_v = `AbsoluteValue.valuationSubring` is a valuation ring, so divisibility in it is total, and Tau Ceti `Matrix.exists_smith_normal_form_of_preValuationRing` gives L·A·Q = diag(s₁, …, s_N) with det L and det Q units of O_v and s_i ∣ s_j for i ≤ j. Over O_v this chain is the ordering v(s₁) ≥ v(s₂) ≥ ⋯, with the zero entries last. Tau Ceti `Matrix.prod_dvd_det_submatrix_of_mul_mul_eq_diagonal` and `Matrix.dvd_prod_of_mul_mul_eq_diagonal` say that s₁ ⋯ s_k divides every k × k minor of A and that every common divisor of these minors divides it. Proved here, with no published source cited: the passage to an m × n matrix with entries in K, by scaling with a nonzero element of K and padding to a square; the reading of these divisibilities as absolute values; and the perturbation clause.
 
-*Needs:* 8.3; Tau Ceti `ValuationSubring.exists_eq_mul_diagonal_mul`, `Matrix.exists_smith_normal_form_of_preValuationRing`, `AbsoluteValue.valuationSubring`, `AbsoluteValue.mem_maximalIdeal_valuationSubring_iff`, `Matrix.abv_det_le_prod_of_le`.
+*Needs:* 8.3; Tau Ceti `Matrix.exists_smith_normal_form_of_preValuationRing`, `Matrix.prod_dvd_det_submatrix_of_mul_mul_eq_diagonal`, `Matrix.dvd_prod_of_mul_mul_eq_diagonal`, `TauCeti.PreValuationRing.exists_forall_dvd`, `AbsoluteValue.valuationSubring`, `AbsoluteValue.mem_maximalIdeal_valuationSubring_iff`, `Matrix.abv_det_le_prod_of_le`.
 
 Routes:
 
-1. *Rectangular matrices.* Assume m ≤ n, transposing otherwise, and pad M with zero rows to a square matrix. Diagonalise it with the Tau Ceti theorem, with the nonzero diagonal entries first. The padding rows vanish, so the columns of the left factor that meet nonzero diagonal entries vanish in those rows. Their top m × r block has columns independent modulo the maximal ideal, so it completes to a matrix in GL_m(O_v), and the right factor is kept.
-2. *Ordering.* Permutation matrices lie in GL(O_v).
-3. *Entries and minors.* The entries of M = UDV and of D = U⁻¹MV⁻¹ are sums of products of entries of the other with elements of O_v, so both have the same largest entry. An r × r minor of M is det(U_(I,[r]))·d₁ ⋯ d_r·det(V_([r],J)), with both outer determinants in O_v. Some r × r minors of U and of V are units, because these matrices are invertible over O_v.
+1. *Scaling, padding and ordering.* Assume m ≤ n, transposing otherwise, and M ≠ 0 (for M = 0, r = 0 and D = 0). Choose c ∈ K, c ≠ 0, such that c·M has entries in O_v, for instance the inverse of an entry of largest absolute value, and pad c·M with zero rows to an n × n matrix M̃ over O_v. The library gives L·M̃·Q = diag(s₁, …, s_n) as above. Exactly r of the s_i are nonzero, and they come first, because every multiple of 0 is 0. Put d_i = s_i/c, so v(d₁) ≥ ⋯ ≥ v(d_r) > 0.
+2. *Rectangular matrices.* M̃ = L⁻¹·diag(s)·Q⁻¹. The padding rows vanish, so the first r columns of L⁻¹ vanish in those rows. Their top m × r block has columns independent modulo the maximal ideal, so it completes to a matrix U ∈ GL_m(O_v). With V = Q⁻¹ this gives M = U·D·V.
+3. *Minors.* Let 1 ≤ k ≤ r. Of the finitely many k × k minors of M̃ one divides all the others (`TauCeti.PreValuationRing.exists_forall_dvd`). By the two library divisibilities it and s₁ ⋯ s_k divide each other, so v(s₁ ⋯ s_k) is the largest absolute value of a k × k minor of M̃. Those minors are c^k times the k × k minors of M, or 0 when they meet a padding row; dividing by v(c)^k gives the first bullet.
 4. *Perturbation.* U⁻¹(M − Z)V⁻¹ still has entries with v ≤ ε. If v(d_i) > ε for i ≤ k, divide the first k rows of U⁻¹ZV⁻¹ by d₁, …, d_k. Its leading k × k block becomes the identity minus a matrix with entries of absolute value < 1. Its determinant is ≡ 1 modulo the maximal ideal, so it is nonzero and rank Z ≥ k.
 
 **Checks.**
@@ -703,6 +703,7 @@ Routes:
 - *Rectangular.* Over ℚ with v = |·|₃, (3, 6) = (1)·(3, 0)·((1, 2), (0, 1)) with r = 1, d₁ = 3 and v(d₁) = 1/3. The largest 1 × 1 minor has max(|3|₃, |6|₃) = 1/3.
 - *Perturbation.* For M = diag(1, 3), Z = diag(1, 0) and ε = 1/2, every entry of M − Z has |·|₃ ≤ 1/3 ≤ 1/2. One divisor has v > 1/2, and rank Z = 1.
 - *Non-example.* The perturbation clause needs the strict inequality. For M = diag(1, 3), Z = diag(1, 0) and ε = 1/3, both divisors have v(d_i) ≥ ε, while rank Z = 1; exactly one has v(d_i) > ε.
+- *All rows and columns.* Over ℚ with v = |·|₃, M = ((0, 1), (1, 0)) is invertible over O_v, so d₁ = d₂ = 1, and v(d₁) = 1 is the largest entry, attained off the diagonal. Both principal 1 × 1 minors are 0, so reading the first bullet with principal minors only would give v(d₁) = 0.
 
 ### 10.2 Forced values
 
@@ -726,11 +727,11 @@ Routes: M and D are O_v-restrictions of each other, by U, V and their inverses, 
 
 ### Examples
 
-(3, 6) over ℚ with |·|₃; diag(1, 3) and diag(1, p^m); diagonal tensors.
+(3, 6) over ℚ with |·|₃; diag(1, 3), ((0, 1), (1, 0)) and diag(1, p^m); diagonal tensors.
 
 ### Dependencies
 
-10.1 uses the Tau Ceti Smith normal form over valuation rings and the valuation subring of 8.3. 10.2 uses 8.1, 8.2, 8.4, 9.1 and 10.1.
+10.1 uses the Tau Ceti Smith normal form over valuation rings, its characterisation of invariant factors by minors, and the valuation subring of 8.3. 10.2 uses 8.1, 8.2, 8.4, 9.1 and 10.1.
 
 ## Layer 11: The archimedean obstruction and the height inequality
 
@@ -765,7 +766,7 @@ Routes:
 
 1. *(a)* H(T) = 0 (9.1), and H(Z) < 0 for a tensor with legs at one site forces Z = 0. For the obstruction, E = T^⊗n with ‖T‖_w^n ≤ 2^(−αn) at every infinite w would give arch(T) ≤ −α < 0. For the height inequality, Z_v = 0 gives a_v ≥ log₂ max_x |T_x|_v. Then Σ_(v∈s) n_v a_v + arch(T) ≥ h₂(T) ≥ 0, because the finite terms are ≤ 0.
 2. *Cheaper tensors in (b).* Let g = W({a, b}), so H(M) = g·log₂ r (10.2(c)). If g > 0, H(Z) ≤ n(H(M) − γ) means rank Z ≤ k_n = r^n·2^(−nγ/g). If g = 0, it means Z = 0, so k_n = 0. Fix a nonsingular r × r submatrix B of M with m = det B, a nonzero algebraic integer. Then B^⊗n is a submatrix of M^⊗n with det(B^⊗n) = m^(n·r^(n−1)) (`Matrix.det_kronecker`). Write N = r^n.
-3. *Obstruction in (b).* Suppose B^⊗n = E′ + Z′ on that block with rank Z′ ≤ k_n and ‖E′‖_w ≤ c₀·2^(−αn) for a constant c₀ ≥ 1, which allows the constant of 11.3. At every infinite w, 3.2(b) gives n·r^(n−1)·log₂|m|_w ≤ k_n·n·log₂‖B‖_w + (N − k_n)·(log₂ c₀ − αn), using ‖σ_w(B)^⊗n‖ ≤ ‖B‖_w^n. Average over w with the weights n_w. The left side becomes ≥ 0 (2.1), so (N/k_n − 1)·(αn − log₂ c₀) ≤ n·arch(B), or 0 ≤ log₂ c₀ − αn when k_n = 0. Since N/k_n = 2^(nγ/g), this fails for large n.
+3. *Obstruction in (b).* Suppose B^⊗n = E′ + Z′ on that block with rank Z′ ≤ k_n and ‖E′‖_w ≤ c₀·2^(−αn) for a constant c₀ ≥ 1, which allows the constant of 11.3. Let k = ⌊k_n⌋, an integer with rank Z′ ≤ k ≤ N. At every infinite w, 3.2(b) gives n·r^(n−1)·log₂|m|_w ≤ k·n·log₂‖B‖_w + (N − k)·(log₂ c₀ − αn), using ‖σ_w(B)^⊗n‖ ≤ ‖B‖_w^n. Average over w with the weights n_w. The left side becomes ≥ 0 (2.1), so (N − k)·(αn − log₂ c₀) ≤ k·n·arch(B). For k ≥ 1 and αn ≥ log₂ c₀ this gives (N/k_n − 1)·(αn − log₂ c₀) ≤ (N/k − 1)·(αn − log₂ c₀) ≤ n·arch(B), since k ≤ k_n; for k = 0 it gives 0 ≤ log₂ c₀ − αn. Both fail for large n, the first because N/k_n = 2^(nγ/g) when g > 0.
 4. *Height inequality in (b).* Let a_v < 0. Expand det(B^⊗n) = det(Z′_v + F_v) multilinearly in the rows, with F_v = B^⊗n − Z′_v of entries at most 2^(n·a_v). Terms with more than k_n rows from Z′_v vanish, and the others are at most 2^(n·a_v·(N − k_n)) by the ultrametric row bound (`Matrix.abv_det_le_prod_of_le`), because the entries of Z′_v are at most 1. So log₂|m|_v ≤ r·a_v·(1 − k_n/N), and along the infinitely many n, a_v ≥ (1/r)·log₂|m|_v; this is trivial when a_v ≥ 0.
 5. Summing with 2.1, Σ_(v∈s) n_v a_v ≥ −(1/r)·Σ_(w|∞) n_w·log₂|m|_w. By 3.2(c), ‖M‖_w ≥ ‖B‖_w ≥ √r·|m|_w^(1/r), so arch(M) ≥ (1/2)·log₂ r + (1/r)·Σ_w n_w·log₂|m|_w. Adding the two gives the claim.
 
@@ -906,7 +907,7 @@ This roadmap owns:
 - square terms of height C, the two-error crossing rule and its four lemmas;
 - tables with two exponents, block discounts and the table criterion;
 - soft maxima, block families, flexible prices, width functions, local prices, cut prices and geometric prices, with their laws and forced values;
-- the rectangular form, minor bound and perturbation clause of elementary divisors over a valuation ring;
+- for elementary divisors over a valuation ring, the passage from square matrices over the valuation ring to rectangular matrices over the field, the reading of the characterisation by minors in absolute values, and the perturbation clause;
 - the archimedean obstruction, the height inequality, samples and the product formula at an embedding, with their proved cases, the cut samples and the count of places without a close sample.
 
 Not in this roadmap, and planned for ArithmeticTensorPricesPartII: wires extracted from grids of triangle labels; the multiplicity obstruction; transitivity and duality of ⪯₂; the crossing rule against modular prices on four sites; block discounts on more than two points; tree decompositions; convexity and translation invariance of geometric prices; implications among the predicates of Layers 11 and 12; residue prices; field change; dual-test prices; point counts of adelic balls. Also not treated, and owned by no roadmap: the existence claims of ACT (its Theorem A.1 as a whole and its Lemma A.6) and the conditional theorems of ATG Sections 6–16. No geometric price is constructed here, so every statement about geometric prices holds as stated but may be vacuous. The proved cases of Layer 11 have instances, the cut prices of 8.4, and those of Layer 12 have the cut prices with the cut samples of 12.1.
@@ -921,7 +922,7 @@ Stated elsewhere and used here, not restated:
 - SubspaceTheorem: absolute values above a place (0.1) and the local extension formula (0.2).
 - DiophantineApproximationAndTranscendence 2.5: the degree-normalised `normAbs` and the absolute Euclidean height `TauCeti.absoluteHeight2`.
 - GeometryOfNumbersAndQuadraticArithmetic: the covering radius (4.4.2) and the bound μ(L)·λ₁(L*) ≤ n (4.4.14).
-- Tau Ceti: the existence of elementary divisors over a valuation ring, the Eckart–Young theorem, Hadamard's inequalities, dual lattices and their covolumes, and the soft maximum on real vectors with its two bounds and the shift identity.
+- Tau Ceti: the Smith normal form of a square matrix over a valuation ring with its divisibility chain and the characterisation of its invariant factors by minors, the Eckart–Young theorem, Hadamard's inequalities, dual lattices and their covolumes, and the soft maximum on real vectors with its two bounds and the shift identity.
 
 ## Exact supplier contracts
 
@@ -945,7 +946,7 @@ Stated elsewhere and used here, not restated:
 - `TauCeti/NumberTheory/NumberField/Global/Places/Basic.lean`: `TauCeti.GlobalNumberFields.Place`, `TauCeti.GlobalNumberFields.normalizedAbsValue`, `TauCeti.GlobalNumberFields.normAbs`, `TauCeti.GlobalNumberFields.finprod_normAbs_eq_one`, used in Layers 2, 11 and 12; `TauCeti/NumberTheory/NumberField/Global/Places/Extension.lean`: `TauCeti.GlobalNumberFields.finprod_normalizedAbsValue_inl_algebraMap`, `TauCeti.GlobalNumberFields.finprod_normalizedAbsValue_inr_algebraMap`, used in 2.2.
 - `TauCeti/NumberTheory/Height/Arakelov/Absolute.lean`: `TauCeti.absoluteHeight2`, `TauCeti.one_le_absoluteHeight2_of_ne_zero`, `TauCeti.absoluteHeight2_eq`, `RingHom.absoluteHeight2_comp`, used in 2.1–2.2.
 - `TauCeti/RingTheory/DedekindDomain/FiniteAdeleRing/Basic.lean`: `IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`, used in 2.5.
-- `TauCeti/LinearAlgebra/Matrix/SmithNormalForm/Basic.lean`: `Matrix.exists_smith_normal_form_of_preValuationRing`; `TauCeti/LinearAlgebra/Matrix/SmithNormalForm/ValuationPair.lean`: `ValuationSubring.exists_eq_mul_diagonal_mul`; used in 10.1.
+- `TauCeti/LinearAlgebra/Matrix/SmithNormalForm/Basic.lean`: `Matrix.exists_smith_normal_form_of_preValuationRing` (a square matrix over a commutative ring with total divisibility is L·A·Q = diag(s) with det L, det Q units and s_i ∣ s_j for i ≤ j); `TauCeti/LinearAlgebra/Matrix/InvariantFactor.lean`: `Matrix.prod_dvd_det_submatrix_of_mul_mul_eq_diagonal`, `Matrix.dvd_prod_of_mul_mul_eq_diagonal` (for such a form, s₁ ⋯ s_k divides every k × k minor of A and is divisible by every common divisor of them); `TauCeti/RingTheory/Valuation/FinsetDvd.lean`: `TauCeti.PreValuationRing.exists_forall_dvd` (a finite nonempty family has a member dividing all the others); used in 10.1.
 - `TauCeti/Analysis/AbsoluteValue/ValuationSubring.lean`: `AbsoluteValue.valuationSubring`, `AbsoluteValue.valuationSubring_eq_top_iff`, `AbsoluteValue.mem_maximalIdeal_valuationSubring_iff`, used in 8.3 and 10.1.
 - `TauCeti/Analysis/Matrix/SingularValues.lean`: `Matrix.norm_det_eq_prod_singularValues`; `TauCeti/Analysis/Matrix/EckartYoung.lean`: `Matrix.isLeast_rankApproximation_l2`; `TauCeti/Analysis/InnerProductSpace/Gram/Hadamard.lean`: `Matrix.norm_det_le_prod_norm_toLp`; used in 3.2–3.3, 4.2, 7.2 and 11.2.
 - `TauCeti/LinearAlgebra/Matrix/AbsoluteValue.lean`: `Matrix.abs_det_le_prod_sum_abs`, `Matrix.abv_det_le_prod_of_le` (ultrametric rows), used in 3.3, 10.1 and 11.2.

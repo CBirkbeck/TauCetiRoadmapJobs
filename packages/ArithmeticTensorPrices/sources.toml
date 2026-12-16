@@ -91,5 +91,5 @@ locator_scheme = "section"
 locator = "§§13-15 (the adelic Minkowski lemma and strong approximation)"
 licence_class = "none"
 status = "uncertified"
-version_note = "paywalled book chapter; cited by its locator without the text, as in GlobalFields 3.3. Background only: 2.3 rests on the Minkowski bound for ideals in Mathlib and on GlobalFields 3.3."
+version_note = "paywalled book chapter; cited by its locator without the text, as in GlobalFields 3.3. Background only: 2.3 rests on the Minkowski bound for ideals in Mathlib."
 cited_for = ["2.3"]
