@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~63",
+  "head": "6e8ac8eabeac72d39fe02b589472b8415f62e669",
+  "pr": 6701,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-16",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 686 changed lines since 2eed295, then what was checked: the six new sections (1.5a, 2.6, 3.4a, 4.1a, 4.2a, 4.5a), the replaced 1.5 locator, layer introductions, Scope and supplier contracts; 26 source locators, 12 library declarations at the pins, 14 cross-roadmap and 22 internal citations; worked instances for every new target (no mathematical error); depcheck 0 problems; Suggested.lean (unchanged) elaborates with 19 sorry warnings and no errors. Three P2 duplications: 2.6 and 3.4a restate OrbitMeasuresOnAdelicGroups 2.6 and 3.4a on main; 4.5a restates DiscreteSeriesCoefficientsAndAutomorphicMetrics 7.5a; tamagawa-quadratic-norm-torus restates HermitianFormsAndLattices 6.0. The consumer-side changes that would leave one owner are absent here (two of them sit in #3027).",
+  "text": "2110765af1afd2c0",
+  "supplier_gaps": "add"
+ }
+}
