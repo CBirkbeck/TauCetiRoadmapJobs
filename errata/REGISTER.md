@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15651 mistakes recorded on the board: 8795 misprints, 4125 errors, 2209 gaps, 522 unparsed bullets.
+15654 mistakes recorded on the board: 8796 misprints, 4127 errors, 2209 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7268,6 +7268,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §3.1.1, (3.1), p. 14: the source says the primitive positive roots are all `m` meeting the two inequalities, which admits `m = 0`; it should be require `m ≠ 0`; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 54e1e20, 2026-12-16, claude fable).
 - **Misprint** at §3.1.1, (3.1), p. 14: the source says the primitive positive roots are all elements meeting the two inequalities, which admits the zero element; it should be require a nonzero element; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 6b4021d, 2026-12-16, claude fable).
 - **Error** at §6.4.3, p. 30: the source says the generators sum over the simple positive roots of A, then over those of K(A); it should be the first sum throughout, or cl should preserve simple positive roots; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at a7568ab, 2026-12-16, claude fable).
+- **Error** at §6.4.3, p. 30 (recorded in an earlier round, still the basis of 8.2): the source says the generators sum over the simple positive roots of A, then over those of K(A); it should be the first sum throughout, or cl should preserve simple positive roots; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 40c3f6c, 2026-12-16, claude fable).
 - **Error** at §6.4.3, p. 30 (recorded last round, still the basis of 8.2): the source says the generators sum over the simple positive roots of A, then over those of K(A); it should be the first sum throughout, or cl should preserve simple positive roots; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at ce8d946, 2026-12-16, claude fable).
 
 ## DI21
@@ -11983,6 +11984,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## JOY15
 
+- **Error** at Theorem 2.1 (a), pp. 7–9, with the conventions of p. 6: the source says the sheaf splits as constants plus the reduced-zero part over every field of characteristic ≠ 2; it should be require characteristic 0 or the analytic case (a p-th power is a counterexample); affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 40c3f6c, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1 (a), pp. 8–9: the source says the sheaf splits as constants plus the reduced-vanishing part for schemes over any field of characteristic not 2; it should be restricted to characteristic 0, as x^p on the affine line in characteristic p shows; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 4841a3b, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1 (a), with the conventions of p. 6, and Corollary 2.52 (b), p. 32: the source says the sheaf splits as constants plus its reduced part over any algebraically closed field of characteristic not 2; it should be assume characteristic 0, since a `p`-th power on the affine line is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 6b4021d, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1 (a), with the conventions of p. 6, and Corollary 2.52 (b), p. 32: the source says the sheaf splits as constants plus its reduced part for every algebraically closed field of characteristic not 2; it should be assume characteristic 0, since a `p`-th power on the affine line is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at a6a2e8e, 2026-12-16, claude fable).
@@ -13226,6 +13228,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## KS08
 
 - **Misprint** at Proposition 7, p. 54: the source says the quadratic summand of the potential is half of the second composition applied twice to the same element; it should be half the pairing of the differential of the element with the element; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 6b4021d, 2026-12-16, claude fable).
+- **Misprint** at Proposition 7, p. 54: the source says the quadratic form is given by the second composition applied to (α, α), halved; it should be the pairing of the differential of α with α, halved; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 40c3f6c, 2026-12-16, claude fable).
 
 ## KS15
 
