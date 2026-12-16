@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperbolicDynamicsAndThermodynamicFormalism~14",
+  "head": "e8f9cfb18663b2c5d563196610cb1c9468b7f916",
+  "pr": 6303,
+  "folder": "HyperbolicDynamicsAndThermodynamicFormalism",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 64 changed lines since f38aa10. Checked: the new section 8.16 (inclination lemma, transitivity of the homoclinic relation) with both Checks recomputed and the degenerate cases E^u = 0 and E^s = 0; the four Tau Ceti theorems and Equivalence.eqvGen_eq opened at the pins and compared with the README's descriptions; the two Smale1967 page locators read at their printed pages (seeded sample: 8.16 and 9.1 fall in changed passages); three cross-roadmap citations resolved; duplication search for the inclination lemma on main and at the open heads; previous C01 repaired, C02 partly repaired. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with 16 sorry warnings and no error. Small corrections: title and description do not state 8.16 (still 61 sections); line-number locators remain in older text. Format note: 8.16 names no source.",
+  "text": "7974359507f67567",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e8f9cfb18663b2c5d563196610cb1c9468b7f916",
+   "head": "21b2f92aea963ecddd8fc216a1f922b87b80b22a",
+   "findings": 2,
+   "lines": 142,
+   "folders": [
+    "HyperbolicDynamicsAndThermodynamicFormalism"
+   ],
+   "corrections": true
+  }
+ }
+}
