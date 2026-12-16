@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicLocalLanglandsForGL2Qp~21",
+  "head": "b8ec3cd25ba6646eb647e4d94df51a35deaad760",
+  "pr": 6636,
+  "folder": "PadicLocalLanglandsForGL2Qp",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 36dba3e. Checked the changed Needs line of 0.3: the five Tau Ceti declarations it names exist at the pin on every nonarchimedean local field and cover the use (tame character surjective with kernel wild inertia); ClassFieldTheory and LocalGaloisGroups citations resolved; six rows of computed values on the Checks of 0.3; no layer, heading or declaration removed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. No seeded-sample target falls in the changed text. One small correction: two supplier sentences still give the retired LocalFieldsRamification layer numbers. Outside-folder hits on three generated goal files set aside.",
+  "text": "6c67b353a80547f0",
+  "supplier_gaps": "add"
+ }
+}
