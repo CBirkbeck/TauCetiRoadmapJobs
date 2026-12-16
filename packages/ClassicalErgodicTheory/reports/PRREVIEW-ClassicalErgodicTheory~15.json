@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalErgodicTheory~15",
+  "head": "5d4a5d89326ff8c77b7b1f0d1109e86ce7236dac",
+  "pr": 6543,
+  "folder": "ClassicalErgodicTheory",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since 5d4a5d8; this round checked the pull request's title and description against the head: each checkable sentence compared with the diff of §5.3, the three Tau Ceti declarations it links (at the pin and at the linked commit) and the fork file's statement; the escape bound recomputed on two instances (one showing the radius condition sharp). No sampled section lies in the change. Elaboration: sorry warnings plus three deprecation warnings, no error; dependency check 0 problems; no change outside the folder. Previous report had no finding; its C01 and N01-N04 are carried.",
+  "text": "09384ae8e0b41703",
+  "supplier_gaps": "add"
+ }
+}
