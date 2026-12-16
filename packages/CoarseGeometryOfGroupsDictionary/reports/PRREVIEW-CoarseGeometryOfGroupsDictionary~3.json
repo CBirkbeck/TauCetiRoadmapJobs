@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CoarseGeometryOfGroupsDictionary~3",
+  "head": "1903f473e94e620e7adbce7ec19ddb9b060ff469",
+  "pr": 6372,
+  "folder": "CoarseGeometryOfGroupsDictionary",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review of the repaired head. Earlier small corrections C01 and C02 repaired; N01 not. All 15 sampled sections and the sections changed since f975c4a recomputed (adversarial table); locators read in DK18, LV23, MV25, SpW13, Bow12, Bow99, BV25 (LV23 and MV25 fetched from arXiv); 18 library names of the changed sections located at the pins; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the ten theorems; automatic checks all passed; depcheck 0 problems; no change outside the folder. One finding (P2): the objects of 1.1-1.5, 2.1-2.2, 3.1, 3.3, 4.1 have a second owner in the open roadmaps QuasiIsometries (#6800), HyperbolicGroups (#6802) and EndsOfGroups (#6803), unnamed in the README. Ownership against DehnFunctions and AsymptoticDimension not checked.",
+  "text": "076719c7d86b788a",
+  "supplier_gaps": "add"
+ }
+}
