@@ -108,3 +108,53 @@ licence_class = "institutional"
 status = "certified"
 accessed = "2026-11-19"
 cited_for = ["Summary", "11.9", "Scope and ownership", "Exact supplier contracts"]
+
+[[source]]
+id = "CL99"
+authors = "Laurent Clozel; Jean-Pierre Labesse"
+title = "Changement de base pour les représentations cohomologiques de certains groupes unitaires (Appendice A to J.-P. Labesse, Cohomologie, stabilisation et changement de base, Astérisque 257 (1999), 119-133)"
+year = 1999
+locator_scheme = "theorem"
+locator = "Théorèmes A.3.1, A.4.2, A.5.2; Proposition A.4.3; Lemme A.5.1; Corollaire A.1.2; Lemme A.2.1"
+url = "https://www.numdam.org/item/AST_1999__257__119_0.pdf"
+fetched_from = "https://www.numdam.org/item/AST_1999__257__119_0.pdf"
+fetched_at = "2026-12-16T13:53:53Z"
+sha256 = "3e5ba5854fd694b2344043845c5aa7bb7e9a5c6af1234fe38c4c30968e3de3e5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+cited_for = ["10.4"]
+
+[[source]]
+id = "Bad08"
+authors = "A. I. Badulescu, N. Grbac"
+title = "Global Jacquet-Langlands correspondence, multiplicity one and classification of automorphic representations"
+year = 2007
+doi = "10.1007/s00222-007-0104-8"
+arxiv = "0704.2920v1"
+locator_scheme = "theorem"
+locator = "Theorem 5.1(a); §4 (arXiv v1)"
+url = "https://arxiv.org/abs/0704.2920v1"
+fetched_from = "https://arxiv.org/pdf/0704.2920v1"
+fetched_at = "2026-12-16T13:53:58Z"
+sha256 = "3846e71381642c4deab4e47cae9175ef7a9ab03b2a1ae588ec0337b41daeb8e5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1"
+cited_for = ["10.4"]
+
+[[source]]
+id = "Kot92a"
+authors = "Robert E. Kottwitz"
+title = "On the λ-adic representations associated to some simple Shimura varieties"
+year = 1992
+venue = "Inventiones Mathematicae 108"
+doi = "10.1007/BF02100620"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://doi.org/10.1007/BF02100620"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["10.4"]
