@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MeanCurvatureFlowDictionary~5",
+  "head": "c0977d2873aed1e3e4a8a84f7be89df409c3e190",
+  "pr": 6329,
+  "folder": "MeanCurvatureFlowDictionary",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 27 changed lines since 77f6fb6: the three changed passages (1.4, 4.1, 5.6) checked against Varifolds §3.2a on main and Lee–Zhu §1, §2.1, Theorem 2.2; the previous review's three small corrections are repaired, its two format notes carried; the pull request's title and description read against the head (one small correction); automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry as the only warning; seeded sample checked where it falls in the diff (4.1, 5.6).",
+  "text": "6fdc154da86fe5d4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c0977d2873aed1e3e4a8a84f7be89df409c3e190",
+   "head": "c0977d2873aed1e3e4a8a84f7be89df409c3e190",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "9b1a81c34a896b27",
+   "to": "6fdc154da86fe5d4"
+  }
+ }
+}
