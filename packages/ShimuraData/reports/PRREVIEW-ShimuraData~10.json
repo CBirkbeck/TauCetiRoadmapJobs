@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraData~10",
+  "head": "86a2d651005fb31dc875eff5efe17af8391cdabf",
+  "pr": 4856,
+  "folder": "ShimuraData",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 62 changed lines since 49e29ba. Checked: the new route of §3.19 against Cattani–Deligne–Kaplan (Theorems 1.1, 1.5, Corollary 1.3, pp.2–3; seeded target 3.19) and against ShimuraVarieties §§3.5b.1–3.5b.2, ComplexComparisonPartII §§C1.9, C6.2, EtaleCohomologyFoundations §G.2, ResolutionOfSingularitiesCharacteristicZero §§5.1, 5.5 on main; the valuation suppliers of §§5.19–5.21 against LocalFieldsRamification Conventions and three pinned declarations; both previous small corrections repaired; one new small correction (descent from the finite étale cover unnamed), two format notes carried. Automatic checks pass for the folder, dependency check 0 problems, Suggested.lean elaborates with sorry as the only warning; pull request description read in full and agrees with the head.",
+  "text": "b7b7acd465fc6860",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "86a2d651005fb31dc875eff5efe17af8391cdabf",
+   "head": "bb3305fd55432ea42adb96f045915e33ee1d72b1",
+   "findings": 1,
+   "lines": 9,
+   "folders": [
+    "ShimuraData"
+   ],
+   "corrections": true,
+   "onto": "ad3f5a11db9170609da4ab13317a58c568d4b2d9"
+  }
+ }
+}
