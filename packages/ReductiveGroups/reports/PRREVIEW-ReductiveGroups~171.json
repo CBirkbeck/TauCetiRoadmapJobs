@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~171",
+  "head": "6e8ac8eabeac72d39fe02b589472b8415f62e669",
+  "pr": 6701,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 596 changed lines since 2eed295. Checked every added section (7.5, 7C.6, 7a.4-7a.6, 7b.1, 7c.1, Layers 7h and 7i, 9D.10, the 9E extension) with computed instances, and the two new Suggested.lean theorems (elaboration: only sorry warnings; binders explicit; pinned carriers opened). Seeded sample checked where it falls in the change (7.5). Dudas-Michel and Steinberg 1965 locators verified against the cached texts; dagger sources and Platonov-Rapinchuk-Rapinchuk not verifiable. Supplier citations resolved (10). Dependency check: 0 problems; automatic checks all passed. One P2: the new sections duplicate FiniteReductiveGroups, OrbitMeasuresOnAdelicGroups and HermitianFormsAndLattices sections still owned on main, whose retirement is only in #3027.",
+  "text": "c66e96386ea3f019",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The fourteen new sections take over objects that three roadmaps on `main` still own, and nothing in this pull request retires their ownership",
+    "where": "FiniteReductiveGroups, OrbitMeasuresOnAdelicGroups, HermitianFormsAndLattices must cite ReductiveGroups",
+    "raised": "PRREVIEW-ReductiveGroups~171"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C03: the PR that merges second renumbers its §9D.10 and every citation of it.",
+    "where": "whichever of #6318 and #6701 merges second renumbers §9D.10",
+    "raised": "PRREVIEW-ReductiveGroups~171"
+   }
+  ]
+ }
+}
