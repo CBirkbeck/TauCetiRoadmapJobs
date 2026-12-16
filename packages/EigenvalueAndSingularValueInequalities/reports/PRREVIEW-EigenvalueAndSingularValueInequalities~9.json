@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EigenvalueAndSingularValueInequalities~9",
+  "head": "83f1db743592416e5067e68ae0ee54fa635bf095",
+  "pr": 6682,
+  "folder": "EigenvalueAndSingularValueInequalities",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 42 changed lines since 1d377aa. Checked: the 23 Tau Ceti declarations named by the new In Tau Ceti lines, each found at the pin under the name written, with the item's statement or a stronger one; the Prior formalization sentences and the docstring count (21 of 34), searched in both pinned libraries; the Gelfand-formula rename against Mathlib, where the old name is a deprecated alias. The record against the merge base: 7 layers, nothing removed. The description against this head and #6303's head. Previous review: C01 repaired; C02 partly repaired, carried as C01 (restatements with sorry remain). Automatic checks: all passed. Elaboration: 34 sorry warnings, no other diagnostic. Depcheck: 0 problems. Seeded sample: in untouched lines, and its books could not be read.",
+  "text": "bd3ecbe2c4d31cce",
+  "supplier_gaps": "add"
+ }
+}
