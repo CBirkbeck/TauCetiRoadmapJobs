@@ -128,7 +128,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v5; numbering and page references as in this version"
-cited_for = ["8.2"]
+cited_for = ["7.1", "8.2"]
 
 [[source]]
 id = "DAV24"
@@ -148,7 +148,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v5; numbering and page references as in this version"
-cited_for = ["4.5", "7.1"]
+cited_for = ["4.5"]
 
 [[source]]
 id = "DHSM"
@@ -186,7 +186,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v1; numbering and page references as in this version"
-cited_for = ["5.5", "8.2"]
+cited_for = ["5.4", "8.2"]
 
 [[source]]
 id = "JOY07A"
@@ -222,7 +222,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v4; numbering and page references as in this version"
-cited_for = ["6.1"]
+cited_for = ["6.1", "6.4"]
 
 [[source]]
 id = "JS12"
@@ -240,7 +240,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v6; numbering and page references as in this version"
-cited_for = ["0.1", "1.1", "5.1", "6.3", "6.4"]
+cited_for = ["0.3", "1.1", "5.1", "6.3", "6.4"]
 
 [[source]]
 id = "BRI12"
@@ -294,7 +294,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v1; numbering and page references as in this version"
-cited_for = ["4.5", "9.1", "9.2"]
+cited_for = ["4.4", "4.5", "9.1", "9.2"]
 
 [[source]]
 id = "GRO19"
@@ -351,7 +351,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v2; numbering and page references as in this version"
-cited_for = ["5.5"]
+cited_for = ["4.1", "5.4"]
 
 [[source]]
 id = "AHLH23"
@@ -371,7 +371,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v5; numbering and page references as in this version"
-cited_for = ["5.5"]
+cited_for = ["5.4"]
 
 [[source]]
 id = "ALP13"
@@ -390,7 +390,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "published version (Numdam); printed page = PDF page + 2347; numbering and page references as in this version"
-cited_for = ["5.3"]
+cited_for = ["Exact supplier contracts"]
 
 [[source]]
 id = "PT09"
@@ -410,7 +410,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v5; numbering and page references as in this version"
-cited_for = ["11.1"]
+cited_for = ["5.1", "11.1"]
 
 [[source]]
 id = "LW15"
@@ -544,7 +544,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v2; numbering and page references as in this version"
-cited_for = ["4.3", "7.2"]
+cited_for = ["4.2", "4.3", "7.2"]
 
 [[source]]
 id = "GS26"
@@ -600,7 +600,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v1; numbering and page references as in this version"
-cited_for = ["4.3", "7.2"]
+cited_for = ["4.2", "4.3", "7.2"]
 
 [[source]]
 id = "BM14"
@@ -618,7 +618,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v2; numbering and page references as in this version"
-cited_for = ["5.4"]
+cited_for = ["5.3", "5.4"]
 
 [[source]]
 id = "HAI24"
@@ -658,7 +658,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v3; numbering and page references as in this version"
-cited_for = ["2.3", "3.4"]
+cited_for = ["2.3", "2.4", "3.4"]
 
 [[source]]
 id = "JOY06"
@@ -695,7 +695,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v6; numbering and page references as in this version"
-cited_for = ["6.3"]
+cited_for = ["5.1", "6.3"]
 
 [[source]]
 id = "NES25"
