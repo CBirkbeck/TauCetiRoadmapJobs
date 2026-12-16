@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomology~17",
+  "head": "20775ea3bdfce12e583bc5c8ee98f9669f07e008",
+  "pr": 6716,
+  "folder": "ClassicalAdicEtaleCohomology",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 65 changed lines since 4600424. Checked new Section 1.11 statement by statement (adversarial table, 24 rows with computed values), its four Checks and supporting statements; Jannsen 1988 Thm 2.2, (3.1), Thm 3.2 and Kedlaya-Liu Def 8.2.16, Lemma 8.2.17(c), Def 8.2.19, Def 8.2.3 at their locators; 42 supplier/consumer citations of the changed sections, every cited unit and label opened on main (19 in the changed lines: AdicEtaleGeometry A1.2, A1.9, A1.16; AdicSpacesPartIV R4.3, R4.4, R4.8, R4.10; EnhancedDerivedSheaves 0.3; EtaleCohomologyFoundations F.4.2; LefschetzPencilsAndVanishingCycles 0.8a, 2.8; GaloisActionOnEtaleCohomology 3.1; ProetaleCohomologyOfPAdicCurvesAndTowers 1.1; 23 in the untouched Needs items of sections 1.1-1.3, 4.5 and 4.5a); seeded targets in changed/affected text 1.3, 3.3, 4.5, 4.5a (others untouched). Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged, elaborates with four sorry warnings. Record: no layer removed or retitled. Folder at head identical to main 7c87638 (#6292 merged); description outdated (C01).",
+  "text": "26b58ce5784fa64f",
+  "supplier_gaps": "add"
+ }
+}
