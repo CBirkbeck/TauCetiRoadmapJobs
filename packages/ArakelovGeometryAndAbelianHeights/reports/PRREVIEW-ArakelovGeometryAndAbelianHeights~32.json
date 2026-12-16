@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeights~32",
+  "head": "bc395f81468d914132f94671f3449b487964be06",
+  "pr": 6706,
+  "folder": "ArakelovGeometryAndAbelianHeights",
+  "date": "2026-12-16",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "review of the change against main: 679 changed lines since 2eed295, then: all nineteen new sections (1.2a, 1.5a, 1.5b, 1.6a, 1A.1-1A.6, 1B.1-1B.5, 5.1a-5.1d) and the changed 1.14 locator checked against Gaudron, Bost 2001, Bost 1996, Chen, Chen-Moriwaki, Gaudron-Remond, Mumford and Faltings at their pages and recomputed (no false statement); seeded target 1.5a verified, the other fourteen lie in untouched text; 13 supplier citations resolved; duplication found with SlopesOfHermitianVectorBundles Layers 1-3 and SingularHermitianMetricsAndL2Methods Layer 5 on main (R01, R02); Suggested.lean maximal-slope headlines shown statable against TauCeti.HermitianBundle by an elaborated probe (R03); dependency check 37 roadmaps 151 edges no problem; Suggested.lean elaborates cleanly; previous review's two untouched format notes not repaired, carried; one false positive set aside (docstring word read as a declaration).",
+  "text": "211eab1a811127cb",
+  "supplier_gaps": "add"
+ }
+}
