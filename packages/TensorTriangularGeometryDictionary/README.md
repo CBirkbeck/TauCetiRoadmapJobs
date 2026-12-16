@@ -637,8 +637,9 @@ Let K be an essentially small tt-category.
 
 Prove:
 
-- (i) K/J carries a unique tt-structure for which the quotient functor q is a tt-functor. Every
-  tt-functor F with J ⊆ ker F factors through q, uniquely up to unique isomorphism. ker q = J, by
+- (i) K/J carries a tt-structure for which the quotient functor q is a tt-functor, unique up to a
+  unique monoidal isomorphism compatible with q. Every tt-functor F with J ⊆ ker F factors through
+  q, uniquely up to unique isomorphism. ker q = J, by
   Tau Ceti `CategoryTheory.ObjectProperty.TrWLocalization.isZero_obj_iff`. Spc(q) is a
   homeomorphism onto {P : J ⊆ P} (Balmer2005 Remark 3.10, Prop 3.11).
 - (ii) K^♮ is a tt-category, K → K^♮ is a fully faithful tt-functor, and it induces a homeomorphism
@@ -673,6 +674,11 @@ LocalizationOfDGCategories §5.1 for a Check.
 - K^♮ need not be rigid when K is not. In the square-zero category of 1.3's negative control,
   x = (0, k) stays nonzero in K^♮, because K → K^♮ is fully faithful, and x ⊗ x = 0 there. A rigid
   x would be a summand of x ⊗ D(x) ⊗ x = 0, so x is not rigid in K^♮.
+- Uniqueness in (i) holds only up to isomorphism. On K/⟨0⟩ = K for perfect ℚ-complexes, replacing
+  the unitors λ and ρ by −λ and −ρ keeps the pentagon, triangle and hexagon axioms and the shift
+  compatibilities. The identity q is a tt-functor for both structures, with tensorator the identity
+  and unit map id_1, respectively −id_1. The two structures differ, as λ ≠ −λ on ℚ, and the
+  identity functor with unit map −id_1 is the monoidal isomorphism of (i) between them.
 
 ### 4.2 Restriction to a quasi-compact open
 
@@ -685,19 +691,19 @@ Prove:
 - (i) q_U is a tt-functor with kernel K_Z. Spc(q_U) is a homeomorphism onto U (Balmer2010 Remark
   6.2, from 2.1(iii) and 4.1(i)–(ii)).
 - (ii) Let K be rigid and s ∈ R•_φ homogeneous and central in R•_φ (for the powers of one
-  invertible: of even degree). Then U(cone s) = ρ_φ⁻¹(D(s)) is quasi-compact. K(U(cone s)) is the
-  idempotent completion of the central localization of 4.1 at the powers of s. The graded ring of
-  the M-family q_U ∘ φ has in degree m ∈ M the colimit over k ≥ 0 of Hom(1, φ(m + k|s|)) along
-  multiplication by s, that is, the fractions f/s^k with |f| = m + k|s|. When |s| is invertible in
-  M, in particular when M is a group, this ring is R•_φ[1/s] (Balmer2010 Lemma 6.9 and its proof,
-  Construction 6.10). When M is cancellative, it is the part of R•_φ[1/s], graded by the group
-  completion of M, in the degrees of M; BalmerGallauer2025 Def 14.9 and Construction 14.12 take in
-  this way the twist-zero part of a localized multi-graded ring. Rigidity makes K_(supp cone s)
-  equal to ⟨cone s⟩ rather than its radical. If ε_φ takes values ±1, s² is central,
-  D(s²) = D(s) and U(cone s²) = U(cone s) by 3.1(ii), so every homogeneous s is covered through s²
-  (Balmer2010 Remark 3.4).
+  invertible, for instance any s of even degree). Then U(cone s) = ρ_φ⁻¹(D(s)) is quasi-compact.
+  K(U(cone s)) is the idempotent completion of the central localization of 4.1 at the powers of s.
+  The graded ring of the M-family q_U ∘ φ has in degree m ∈ M the colimit over k ≥ 0 of
+  Hom(1, φ(m + k|s|)) along multiplication by s, that is, the fractions f/s^k with
+  |f| = m + k|s|. When |s| is invertible in M, in particular when M is a group, this ring is
+  R•_φ[1/s] (Balmer2010 Lemma 6.9 and its proof, Construction 6.10). When M is cancellative, it is
+  the part of R•_φ[1/s], graded by the group completion of M, in the degrees of M;
+  BalmerGallauer2025 Def 14.9 and Construction 14.12 take in this way the twist-zero part of a
+  localized multi-graded ring. Rigidity makes K_(supp cone s) equal to ⟨cone s⟩ rather than its
+  radical. If ε_φ takes values ±1, s² is central, D(s²) = D(s) and U(cone s²) = U(cone s) by
+  3.1(ii), so every homogeneous s is covered through s² (Balmer2010 Remark 3.4).
 
-*Needs:* 1.2, 2.1, 3.2, 4.1.
+*Needs:* 0.1, 1.2, 2.1, 3.1, 3.2, 4.1.
 
 **Checks.**
 
@@ -731,7 +737,7 @@ Prove:
 - 4.1 uses 0.2, 1.3, 2.1, 3.1–3.2, Mathlib Verdier and monoidal localization, Tau Ceti Verdier
   localization and Karoubi envelopes, GeneralAlgebraicKTheory §11.4a, and
   LocalizationOfDGCategories §5.1 for a Check.
-- 4.2 uses 1.2, 2.1, 3.2 and 4.1.
+- 4.2 uses 0.1, 1.2, 2.1, 3.1–3.2 and 4.1.
 
 ## Layer 5: Compactly generated triangulated categories and Bousfield localization
 
@@ -819,8 +825,9 @@ Prove:
   inside Loc⟨R⟩ on a compact x ∈ Loc⟨R⟩: the map from x to some X_k vanishes, so x is a summand of
   a finite extension of coproducts of objects of R, and compactness reduces the coproducts to
   finite ones. `localizingClosure_iff_triangEnvelope` states (iv) with the thick closure Mathlib's
-  `ObjectProperty.triangEnvelope`, for a nonempty family G as in (ii); adding 0 to R changes
-  neither side.
+  `ObjectProperty.triangEnvelope`, for a nonempty family G as in (ii). The family is nonempty
+  because Mathlib's envelope of the empty class is empty, not the class of zero objects, while
+  Loc⟨∅⟩ contains 0. Nothing is lost: adding 0 to R changes neither side of (iv).
 - (v) If T is compactly generated by G, then Loc⟨ΣⁿG : n ∈ ℤ⟩ = T and T^c is the thick closure of
   the Σ-closure of G. In particular T^c is essentially small.
 - (vi) Let T be compactly generated. Then T/Loc⟨R⟩ is compactly generated, with small coproducts
@@ -838,6 +845,8 @@ Prove:
 
 - R = ∅ gives the identity localization. If R generates T, the localization is zero. For R = ∅,
   Loc⟨R⟩ and the thick closure of R are both the class of zero objects, so (iv) holds there too.
+  Mathlib's `ObjectProperty.triangEnvelope` of the empty class is empty, not the zero objects, so
+  it agrees with the thick closure only for nonempty R (see (iv)).
 - On D(ℤ) with R = {Σⁿℤ/p}, the local objects are the complexes on which p is invertible, and the
   localization is − ⊗ ℤ[1/p].
 - In T₁ × T₂ with R = 0 × G₂, the quotient is T₁.
@@ -1080,7 +1089,7 @@ Spc(T^c) is noetherian (Thm 3.22). Under stratification, the telescope property 
 the support of every smashing ideal being Thomason (Remark 9.2); in particular the property holds
 when the spectrum is noetherian (BarthelCastellanaHeardNaumannPol2025 Remark 2.18(a)).
 
-*Needs:* 1.4, 7.1.
+*Needs:* 1.4, 7.1; 6.4 for the Remarks.
 
 **Checks.**
 
@@ -1099,7 +1108,7 @@ when the spectrum is noetherian (BarthelCastellanaHeardNaumannPol2025 Remark 2.1
 ### Dependencies
 
 - 7.1 uses 2.1, 6.3 and Mathlib spectral and noetherian spaces.
-- 7.2 uses 1.4 and 7.1.
+- 7.2 uses 1.4 and 7.1, with 6.4 for the Remarks.
 
 ## Layer 8: Ring actions and cohomological stratification
 
@@ -1143,12 +1152,12 @@ Prove:
 - (v) For a canonical action, Γ_V x ≅ x ⊗ Γ_V 1, L_V x ≅ x ⊗ L_V 1 and Γ_p x ≅ x ⊗ Γ_p 1
   (BensonIyengarKrause2008 Thm 8.2, Cor 8.3; BensonIyengarKrause2011 (7.1)).
 
-*Remark.* When T is Noetherian (8.2) and stratified by the canonical action of End*(1), supp_R
-agrees with Balmer–Favi support through ρ_φ (BarthelHeardSanders2023Strat Cor 7.11, Cor 7.14;
-BarthelHeardSanders2023Comp Example 2.10).
+*Remark.* When T is Noetherian (8.2, below) and stratified by the canonical action of End*(1),
+supp_R agrees with Balmer–Favi support through ρ_φ (BarthelHeardSanders2023Strat Cor 7.11,
+Cor 7.14; BarthelHeardSanders2023Comp Example 2.10).
 
-*Needs:* 0.1, 3.1, 5.3, 6.1; LocalizationOfDGCategories §0.3; Mathlib `HomogeneousIdeal`,
-`IsNoetherianRing`.
+*Needs:* 0.1, 3.1, 5.3, 6.1; 3.2 and 7.1 for the Remark; LocalizationOfDGCategories §0.3; Mathlib
+`HomogeneousIdeal`, `IsNoetherianRing`.
 
 **Checks.**
 
@@ -1156,7 +1165,7 @@ BarthelHeardSanders2023Comp Example 2.10).
 - For D(k) with R = k, supp_k(x) is the point exactly when x ≠ 0.
 - For D(A) with A commutative Noetherian in degree 0, supp_A(A) = Spec A.
 - For T₁ × T₂ with R acting diagonally, supp_R(t₁, t₂) = supp_R(t₁) ∪ supp_R(t₂).
-- Canonical actions need not come from End*(1). Let G be a finite group and k a field whose
+- The ring of a canonical action need not be End*(1). Let G be a finite group and k a field whose
   characteristic divides |G|. In the stable module category of kG, End*(1) is Tate cohomology,
   and Ĥ⁻¹(G, k) = k ≠ 0 because the norm map on k is multiplication by |G| = 0. The cohomology
   ring H*(G, k) is Noetherian and zero in negative degrees, and it maps to Tate cohomology, so it
@@ -1232,7 +1241,8 @@ Def 2.21 through condition (b) of Remark 2.20; BensonIyengarKrause2011 Section 7
 
 ### Dependencies
 
-- 8.1 uses 0.1, 3.1, 5.3, 6.1 and LocalizationOfDGCategories §0.3.
+- 8.1 uses 0.1, 3.1, 5.3, 6.1 and LocalizationOfDGCategories §0.3, with 3.2 and 7.1 for the
+  Remark.
 - 8.2 uses 1.4 and 8.1.
 - 8.3 uses 3.2, 7.2 and 8.2.
 
@@ -1401,6 +1411,9 @@ These are used by name above and are not restated as targets.
 - the equivalences of BarthelHeardSanders2023Strat Thm 4.1 and Thm 3.22,
   BarthelCastellanaHeardSanders2023 Thms 6.4, 7.7 and 7.19, BensonIyengarKrause2011 Thm 7.2, and
   the cohomological-stratification equivalence of BarthelCastellanaHeardNaumannPol2025 Remark 2.20;
+- the existence, at every prime and height n ≥ 2, of a T(n)-local spectrum that is not K(n)-local
+  (BurklundHahnLevySchlank2023 Theorem A), which the 6.4 Remark cites: it is the separation target
+  of ChromaticHomotopyTheory, Part II, specified in ChromaticHomotopyTheory's Scope and ownership;
 - Brown representability for triangulated categories, which 5.3 avoids.
 
 These are cited where the text uses them.
