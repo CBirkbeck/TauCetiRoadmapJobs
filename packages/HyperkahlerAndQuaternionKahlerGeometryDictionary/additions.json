@@ -1,0 +1,11 @@
+{
+  "additions": [
+    {
+      "slug": "quaternionic-hyperbolic-space",
+      "supplier": "RealSemisimpleLieGroups",
+      "layer": "Layer 5: Riemannian symmetric spaces",
+      "id": "5.8",
+      "title": "Quaternionic hyperbolic space"
+    }
+  ]
+}
