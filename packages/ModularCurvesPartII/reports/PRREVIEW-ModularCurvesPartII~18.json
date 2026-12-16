@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularCurvesPartII~18",
+  "head": "3f8e35865670d6d094783717cb2140268aacceea",
+  "pr": 6292,
+  "folder": "ModularCurvesPartII",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 10 changed lines since 08ac3b5. Checked: the repaired layer-guide sentence against §§18.2-18.3; the new identification of the Jacobi bundles of §18.1 with AbelianSchemesAndArithmeticModuli §A6.39a, computed (graph bundle, Hodge line, fibre degree 2m, zero-section pullback) and read against §§A2.2, A6.38, A6.39a at this head and ModularCurves §2.4 on main; the changed Needs line, ownership paragraph and A6 supplier contract; the pull request's text; overlaps (§A6.39a is also added by another open pull request: one small correction). No seeded-sample target lies in the changed passages. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with seven sorry warnings only.",
+  "text": "669376b317f5a820",
+  "supplier_gaps": "add"
+ }
+}
