@@ -658,11 +658,13 @@ The function r is |x| on the base. Prove:
   For k = 2 the bundle is trivial and ι(x, φ) = (−x, −φ). Otherwise put n = |4 − 2k|, even and
   positive: the bundle of Chern number 4 − 2k over the spheres is the quotient of the bundle
   q ↦ ½qiq̄ of ℍ ∖ 0 (§3.1 Checks), or of the same map with the circle acting in reverse, by the
-  n-th roots of unity acting on the right, and the connection θ₀ descended from ℍ has curvature
-  ∗d((k − 2)/|x|) = ∗dV, the constant c contributing nothing. Right multiplication by j
-  normalises this group (e^(iα)j = je^(−iα)), covers x ↦ −x since (qj)i(qj)‾ = −qiq̄, pulls θ₀
-  back to −θ₀, squares to −1, which lies in the group because n is even, and fixes no orbit; so
-  it induces ι. Two such involutions differ by a gauge transformation preserving θ, hence by a
+  n-th roots of unity acting on the right. With θ₀ the form descended from ℍ, which takes the
+  value 1/n on the generator q ↦ qi/n of the quotient circle, the connection of the quotient
+  bundle is nθ₀ (−nθ₀ for the reversed circle), of curvature ±n·∗d(1/(2|x|)) = ∗d((k − 2)/|x|) =
+  ∗dV, the constant c contributing nothing. Right multiplication by j normalises this group
+  (e^(iα)j = je^(−iα)), covers x ↦ −x since (qj)i(qj)‾ = −qiq̄, pulls θ₀, hence ±nθ₀, back to its
+  negative, squares to −1, which lies in the group because n is even, and fixes no orbit; so it
+  induces ι. Two such involutions differ by a gauge transformation preserving θ, hence by a
   constant rotation R_α of the fibres (the base is connected), and R_(α/2) conjugates one to the
   other; so the D_k end is unique up to an isomorphism preserving the triple.
 - **Sign of k.** Every k ∈ ℤ gives a model end. That a non-flat gravitational instanton asymptotic
@@ -908,8 +910,12 @@ conjugate pair the *period matrix* is τ_ij = ∂w_j/∂z^i. Prove:
   (1.11)–(1.16)). So Im τ is positive definite.
 - **Change of conjugate pair.** Two conjugate pairs are related by (z, w) = P(z̃, w̃) + (a, b) with
   P ∈ Sp(2n, ℝ) and a, b ∈ ℂⁿ, and then τ = (Dτ̃ + C)(Bτ̃ + A)⁻¹ for P with blocks A, B, C, D
-  (Fre99, Proposition 1.38(d), (1.39)–(1.40)). In dimension one the affine monodromy lies in
-  iℝ² ⋊ SL(2, ℝ) (SZ24, Remark 3.10).
+  (Fre99, Proposition 1.38(d), (1.39)–(1.40)). In dimension one, continuing a conjugate pair
+  around a loop gives (z, w) ↦ P(z, w) + (a, b) with P ∈ SL(2, ℝ) and (a, b) ∈ ℂ² (SZ24, (3.5));
+  the real part of (a, b) is the translation part of the affine holonomy of ∇ along the loop,
+  written in the flat coordinates (Re z, Re w) = (x, −y), so (a, b) ∈ iℝ² exactly when that
+  holonomy has no translation part in these coordinates, as for the cones C_β. (SZ24, Remark 3.10,
+  states the purely imaginary case as if it were general; its own (3.5) allows any (a, b) ∈ ℂ².)
 
 *Needs:* §5.1.
 
@@ -923,6 +929,12 @@ conjugate pair the *period matrix* is τ_ij = ∂w_j/∂z^i. Prove:
 - The cone C_β: τ ≡ i, and continuing (z, w) = (ζ^β, iζ^β) once counterclockwise around 0 gives
   (cos(2πβ)z + sin(2πβ)w, −sin(2πβ)z + cos(2πβ)w), a rotation of trace 2cos(2πβ), which has
   finite order exactly when β is rational.
+- The flat cylinder ℂ/ℤ with ω = dx ∧ dy and ∇ the trivial connection (special Kähler, as for flat
+  ℂ in §5.1): the conjugate pair z = x + iy, w = iz continues once around the generator to
+  (z + 1, w + i), with linear part the identity and translation (1, i), whose real part (1, 0) is
+  the holonomy x ↦ x + 1. Any other conjugate pair (z′, w′) = P(z, w) + (a, b), P ∈ SL(2, ℝ), has
+  translation P(1, i), with real part the first column of P, never zero: the translation of a
+  conjugate pair need not be purely imaginary.
 - With the opposite sign Re w = +y, flat ℂ would have w = −iz, τ = −i and
   (i/2) Im τ dz ∧ dz̄ = −dx ∧ dy = −ω: the sign in the definition is what makes Im τ positive.
 
@@ -984,7 +996,7 @@ Z ⊂ Q consists of the J ∈ Q with J² = −1. Prove:
 
 Let m ≥ 1. Quaternionic hyperbolic space ℍH^m is the symmetric space Sp(m, 1)/(Sp(m) × Sp(1)) in
 the ball model of RealSemisimpleLieGroups §5.8: the unit ball of ℍ^m with the metric
-g_𝔹 = |dx|²/(1 − |x|²) + |⟨x, dx⟩|²/(1 − |x|²)², ⟨x, dx⟩ = Σ_l x̄_l dx_l, on which Sp(m, 1) acts by
+g_ℍ𝔹 = |dx|²/(1 − |x|²) + |⟨x, dx⟩|²/(1 − |x|²)², ⟨x, dx⟩ = Σ_l x̄_l dx_l, on which Sp(m, 1) acts by
 x ↦ (Ax + b)(cx + d)⁻¹. Define Q on ℍH^m as the span of the right multiplications by i, j, k on
 T_xℍ^m = ℍ^m (Hum26 §2.3.2). Prove:
 
@@ -1006,7 +1018,7 @@ T_xℍ^m = ℍ^m (Hum26 §2.3.2). Prove:
 
 **Checks.**
 
-- m = 1: |⟨x, dx⟩|² = |x|²|dx|², so g_𝔹 = |dx|²/(1 − |x|²)², which is ¼ of the curvature −1 ball
+- m = 1: |⟨x, dx⟩|² = |x|²|dx|², so g_ℍ𝔹 = |dx|²/(1 − |x|²)², which is ¼ of the curvature −1 ball
   metric 4|dx|²/(1 − |x|²)²: real hyperbolic 4-space of curvature −4, consistent with every plane
   of ℍ being of the form span(v, vq).
 - At 0, the planes span(v, vi) have curvature −4 and totally real planes span(v, w) with
@@ -1373,12 +1385,15 @@ only the K3 cases of §1.1 and §1.3 and are recovered as Checks.
   transitive action of Sp(m, 1)/{±1} by the maps x ↦ (Ax + b)(cx + d)⁻¹ in the chart, that the
   stabiliser of 0 is the image of Sp(1) × Sp(m), and that the orbit map identifies
   Sp(m, 1)/(Sp(1) × Sp(m)) with the ball, its differential at 0 sending Y_v to v. Define
-  g_𝔹 = |dx|²/(1 − |x|²) + |⟨x, dx⟩|²/(1 − |x|²)² with ⟨x, dx⟩ = Σ x̄_l dx_l; prove it is invariant,
-  that the Killing metric of §5.3 is 8(m + 2)·g_𝔹 (the Killing form of 𝔰𝔭(m, 1) is 4(m + 2)Re tr(XY),
-  so B(Y_v, Y_v) = 8(m + 2)|v|²), that the sectional curvature of g_𝔹 lies in [−4, −1], equal to −4
+  g_ℍ𝔹 = |dx|²/(1 − |x|²) + |⟨x, dx⟩|²/(1 − |x|²)² with ⟨x, dx⟩ = Σ x̄_l dx_l. Its own symbol
+  marks its normalisation: it is the quaternionic form of ½·g_𝔹 for the metric g_𝔹 of §5.7, so
+  that on ℂ^m ⊂ ℍ^m it restricts to ½·g_𝔹 and its complex lines have curvature −4 where those of
+  g_𝔹 have −2 (the normalisation of Hum26 (2.27)). Prove that g_ℍ𝔹 is invariant,
+  that the Killing metric of §5.3 is 8(m + 2)·g_ℍ𝔹 (the Killing form of 𝔰𝔭(m, 1) is 4(m + 2)Re tr(XY),
+  so B(Y_v, Y_v) = 8(m + 2)|v|²), that the sectional curvature of g_ℍ𝔹 lies in [−4, −1], equal to −4
   exactly on the planes span(v, vq) with q a unit imaginary quaternion and to −1 exactly on the
-  planes span(v, w) with w ⊥ vℍ, and that Ric = −4(m + 2)g_𝔹. Checks: m = 1 gives
-  g_𝔹 = |dx|²/(1 − |x|²)², real hyperbolic 4-space of curvature −4, and Killing metric 24g_𝔹 of
+  planes span(v, w) with w ⊥ vℍ, and that Ric = −4(m + 2)g_ℍ𝔹. Checks: m = 1 gives
+  g_ℍ𝔹 = |dx|²/(1 − |x|²)², real hyperbolic 4-space of curvature −4, and Killing metric 24g_ℍ𝔹 of
   curvature −1/6, matching 𝔰𝔬(4, 1) ≅ 𝔰𝔭(1, 1) with Killing form 3tr(XY); for m = 1 the Ricci value
   is −12 = 3·(−4). Used by 6.2.
 
@@ -1422,11 +1437,10 @@ state, or beside an open witness.
 - C. Kottke, M. Singer, *Partial compactification of monopoles and metric asymptotics*;
   arXiv:1512.02979v1 (KS15).
 - N. Hitchin, A. Karlhede, U. Lindström, M. Roček, *Hyperkähler metrics and supersymmetry*, Comm.
-  Math. Phys. 108 (1987) (HKLR87; not read, uncertified).
-- S. Salamon, *Quaternionic Kähler manifolds*, Invent. Math. 67 (1982) (Sal82; not read,
-  uncertified).
-- A. Besse, *Einstein manifolds*, Springer (1987), Chapter 14 (Bes87; not read, uncertified).
+  Math. Phys. 108 (1987) (HKLR87; uncertified).
+- S. Salamon, *Quaternionic Kähler manifolds*, Invent. Math. 67 (1982) (Sal82; uncertified).
+- A. Besse, *Einstein manifolds*, Springer (1987), Chapter 14 (Bes87; uncertified).
 - H. Nakajima, *Lectures on Hilbert schemes of points on surfaces*, Amer. Math. Soc. (1999),
-  Chapter 2 (Nak99; not read, uncertified).
+  Chapter 2 (Nak99; uncertified).
 - M. Atiyah, N. Hitchin, *The geometry and dynamics of magnetic monopoles*, Princeton (1988) (AH88;
-  not read, uncertified).
+  uncertified).

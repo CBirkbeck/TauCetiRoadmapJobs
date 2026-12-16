@@ -838,7 +838,7 @@
             {
               "name": "TauCeti.alfModelEnd.exists_involution",
               "role": "construction",
-              "statement": "k = 2: (x, φ) ↦ (−x, −φ); otherwise right multiplication by j on (ℍ ∖ B)/μ_n, n = |4 − 2k|."
+              "statement": "k = 2: (x, φ) ↦ (−x, −φ); otherwise right multiplication by j on (ℍ ∖ B)/μ_n, n = |4 − 2k|, with connection ±nθ₀ of curvature ∗d((k − 2)/|x|)."
             },
             {
               "name": "TauCeti.alfModelEnd.involution_unique",
@@ -1233,7 +1233,7 @@
           ],
           "locator": {
             "source": "Fre99",
-            "where": "Definition 1.37, Proposition 1.38, (1.9)–(1.16), (1.39)–(1.40); SZ24 Remark 3.10"
+            "where": "Definition 1.37, Proposition 1.38, (1.9)–(1.16), (1.39)–(1.40); SZ24 (3.5)"
           },
           "prerequisites": [
             "target:5.1"
@@ -1252,7 +1252,7 @@
             {
               "name": "TauCeti.SpecialKahlerStructure.period_transform",
               "role": "property",
-              "statement": "(z, w) = P(z̃, w̃) + (a, b), τ = (Dτ̃ + C)(Bτ̃ + A)⁻¹."
+              "statement": "(z, w) = P(z̃, w̃) + (a, b), τ = (Dτ̃ + C)(Bτ̃ + A)⁻¹; in dimension one the monodromy of a conjugate pair is (z, w) ↦ P(z, w) + (a, b), P ∈ SL(2, ℝ), (a, b) ∈ ℂ², with Re(a, b) the translation part of the affine holonomy in (x, −y)."
             }
           ],
           "tests": [
@@ -1275,6 +1275,11 @@
               "name": "cone_monodromy",
               "kind": "computation",
               "statement": "C_β: continuation is rotation by 2πβ, finite order iff β ∈ ℚ."
+            },
+            {
+              "name": "cylinder_monodromy",
+              "kind": "negative",
+              "statement": "ℂ/ℤ, trivial ∇: (z, iz) ↦ (z + 1, iz + i); translation (1, i) ∉ iℝ², and P(1, i) has nonzero real part for every P ∈ SL(2, ℝ)."
             },
             {
               "name": "sign",
@@ -1385,7 +1390,7 @@
             {
               "name": "m_one",
               "kind": "computation",
-              "statement": "m = 1: g_𝔹 = |dx|²/(1 − |x|²)², curvature −4."
+              "statement": "m = 1: g_ℍ𝔹 = |dx|²/(1 − |x|²)², curvature −4."
             },
             {
               "name": "pinching",
@@ -1706,7 +1711,7 @@
       "neededBy": [
         "6.2"
       ],
-      "detail": "RealSemisimpleLieGroups Layer 5 states the complex hyperbolic ball (§5.7) but not its quaternionic analogue. The addition, cited as RealSemisimpleLieGroups §5.8, the next section of Layer 5 after §5.7 and modelled on it, states: for m ≥ 1 and the form ⟨z, w⟩ = z̄₀w₀ − Σ z̄_l w_l of signature (1, m) on the right ℍ-module ℍ^(m+1), Sp(m, 1) is closed in GL_(m+1)(ℍ), stable under g ↦ (g*)⁻¹, with maximal compact Sp(1) × Sp(m) and 𝔭 = {Y_v = [[0, v*], [v, 0]]}; the ball model is the set of lines zℍ with ⟨z, z⟩ > 0 in the chart x = (z₁z₀⁻¹, …, z_m z₀⁻¹); Sp(m, 1)/{±1} acts transitively by x ↦ (Ax + b)(cx + d)⁻¹ with stabiliser of 0 the image of Sp(1) × Sp(m), and the orbit map identifies Sp(m, 1)/(Sp(1) × Sp(m)) with the ball, Y_v ↦ v at 0; g_𝔹 = |dx|²/(1 − |x|²) + |⟨x, dx⟩|²/(1 − |x|²)² is invariant, the Killing metric is 8(m + 2)g_𝔹, sectional curvatures lie in [−4, −1] with −4 exactly on span(v, vq) and −1 exactly on span(v, w), w ⊥ vℍ, and Ric = −4(m + 2)g_𝔹. Checks: m = 1 gives |dx|²/(1 − |x|²)², real hyperbolic 4-space of curvature −4, Killing metric 24g_𝔹 of curvature −1/6 (𝔰𝔭(1, 1) ≅ 𝔰𝔬(4, 1), Killing form 3tr XY); Ricci −12 = 3·(−4).",
+      "detail": "RealSemisimpleLieGroups Layer 5 states the complex hyperbolic ball (§5.7) but not its quaternionic analogue. The addition, cited as RealSemisimpleLieGroups §5.8, the next section of Layer 5 after §5.7 and modelled on it, states: for m ≥ 1 and the form ⟨z, w⟩ = z̄₀w₀ − Σ z̄_l w_l of signature (1, m) on the right ℍ-module ℍ^(m+1), Sp(m, 1) is closed in GL_(m+1)(ℍ), stable under g ↦ (g*)⁻¹, with maximal compact Sp(1) × Sp(m) and 𝔭 = {Y_v = [[0, v*], [v, 0]]}; the ball model is the set of lines zℍ with ⟨z, z⟩ > 0 in the chart x = (z₁z₀⁻¹, …, z_m z₀⁻¹); Sp(m, 1)/{±1} acts transitively by x ↦ (Ax + b)(cx + d)⁻¹ with stabiliser of 0 the image of Sp(1) × Sp(m), and the orbit map identifies Sp(m, 1)/(Sp(1) × Sp(m)) with the ball, Y_v ↦ v at 0; g_ℍ𝔹 = |dx|²/(1 − |x|²) + |⟨x, dx⟩|²/(1 − |x|²)² (its own symbol: the quaternionic form of ½·g_𝔹 for §5.7's g_𝔹, complex lines of curvature −4, Hum26 (2.27)) is invariant, the Killing metric is 8(m + 2)g_ℍ𝔹, sectional curvatures lie in [−4, −1] with −4 exactly on span(v, vq) and −1 exactly on span(v, w), w ⊥ vℍ, and Ric = −4(m + 2)g_ℍ𝔹. Checks: m = 1 gives |dx|²/(1 − |x|²)², real hyperbolic 4-space of curvature −4, Killing metric 24g_ℍ𝔹 of curvature −1/6 (𝔰𝔭(1, 1) ≅ 𝔰𝔬(4, 1), Killing form 3tr XY); Ricci −12 = 3·(−4).",
       "needs": "The symmetric space Sp(m, 1)/(Sp(1) × Sp(m)) in its ball model, with its invariant metric, Killing normalisation, curvature range and Ricci tensor.",
       "supplier": "RealSemisimpleLieGroups",
       "section": "Layer 5: Riemannian symmetric spaces"
