@@ -56,7 +56,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v4; numbering and page references as in this version"
-cited_for = ["2.4", "3.1", "3.2", "3.3", "7.1"]
+cited_for = ["2.4", "3.1", "3.2", "3.3", "7.1", "Exact supplier contracts"]
 
 [[source]]
 id = "BUS19"
@@ -734,3 +734,21 @@ status = "certified"
 accessed = "2026-12-16"
 version_note = "arXiv v5; numbering and page references as in this version"
 cited_for = ["8.1", "8.2"]
+
+[[source]]
+id = "VER76"
+authors = "Jean-Louis Verdier"
+title = "Classe d'homologie associée à un cycle"
+year = 1976
+venue = "Astérisque 36-37 (1976), 101-151"
+locator_scheme = "theorem"
+locator = "Théorème 3.1.3"
+url = "http://www.numdam.org/item/AST_1976__36-37__101_0/"
+fetched_from = "https://www.numdam.org/item/AST_1976__36-37__101_0.pdf"
+fetched_at = "2026-12-16T21:56:12Z"
+sha256 = "2ce160bee42753eb35c39a3912175d062a07140fb869abcb4de5740189f62304"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "published version (Numdam); printed page = PDF page + 99; numbering and page references as in this version"
+cited_for = ["Exact supplier contracts"]
