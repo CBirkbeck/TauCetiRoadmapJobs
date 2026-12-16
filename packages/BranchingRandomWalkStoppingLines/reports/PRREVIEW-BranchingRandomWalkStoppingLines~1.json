@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BranchingRandomWalkStoppingLines~1",
+  "head": "f4f590601bf755c43496a04673cd8600e40872de",
+  "pr": 6629,
+  "folder": "BranchingRandomWalkStoppingLines",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review. All eleven sampled sections (1.1-4.2) and all 20 Lean theorems recomputed by hand with degenerate instances; 8 source locators read in BK 2004, AHZ 2013 and Aidekon 2013 (arXiv v6); 7 supplier citations resolved on main; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; #check of every declaration and one-tactic probes run on a scratch copy. Three automatic checks failed, all form (TeX in the README, import of the supplier's prototype module): format notes.",
+  "text": "10e9b6a37b50c214",
+  "supplier_gaps": "add"
+ }
+}
