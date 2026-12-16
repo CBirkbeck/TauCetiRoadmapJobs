@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalGainOfThetaChains~18",
+  "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/LocalGainOfThetaChains",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 2eed295. The one changed line (4.9a (i), linear term c·T of t = −2℘/℘′ at z = cℓ(T)) was checked: by the Laurent expansion of t, against the route's unit 𝔲 with ℓ_{−1}(𝔲T) = 𝔲ℓ(T), at p = 5 and 7 by supersingular j-invariants, and against every use of c in 4.9a, 4.9b, 4.9d. All 14 supplier citations of the Needs line of 4.9a resolve on main. Previous review: its C02 is repaired; C01, N01 and N02 do not apply to this head; N03 is carried as C01 in untouched text (§2.3 should be §2.3b in 4.17). Seeded sample: only 4.9a lies in the change. Bannai–Kobayashi §2 read for the parameter convention. Dependency check: 0 problems. Suggested.lean elaborates with no message and declares nothing. Automatic checks: all pass. Two tool false positives set aside (formal-proof names; the docstring word 'sets'). Overlap: the other open revision has the identical line.",
+  "text": "065586633c86bc90",
+  "supplier_gaps": "add"
+ }
+}
