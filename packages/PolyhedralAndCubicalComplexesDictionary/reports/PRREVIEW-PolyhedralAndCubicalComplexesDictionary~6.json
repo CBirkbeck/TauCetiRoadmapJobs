@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolyhedralAndCubicalComplexesDictionary~6",
+  "head": "85c139b16579340401e5ca825fde924bbbc0cadc",
+  "pr": 6414,
+  "folder": "PolyhedralAndCubicalComplexesDictionary",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since f79c257. The change adds Lea13, Appendix A, p. 23 as the locator for strings and their infimum in 2.2: read at the locator (printed page 23, strings and the infimum on connected cubical and all-right simplicial complexes), with LR24 §2.1.4 reread; previous format note N01 repaired, no new problem. String pseudometric recomputed on three small complexes. Title and description read against the head: 0 contradicted, 0 unstated. Suggested.lean (4 theorems, 22 definitions) elaborates with sorry as the only warning; dependency check 0 problems; the worker's automatic checks all passed; no overlap with open pull requests. Seeded sample outside 2.2 not reopened (unchanged).",
+  "text": "4ecc7c74eeac9392",
+  "supplier_gaps": "add"
+ }
+}
