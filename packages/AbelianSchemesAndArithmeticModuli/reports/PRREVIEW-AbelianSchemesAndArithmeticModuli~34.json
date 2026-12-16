@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~34",
+  "head": "3f8e35865670d6d094783717cb2140268aacceea",
+  "pr": 6292,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "incremental re-review of 77 changed lines since 559db08: the new section A6.39a (line bundles of Siegel-Jacobi forms), its Downstream-consumers line and Scope sentence. Recomputed the definition, its five laws and four Checks (Mumford map 2m lambda, rank (2m)^g, degree 2m on an elliptic curve, sign (-1)^{gk} of [-1]); compared the elliptic case with ModularCurvesPartII 18.1 at this head, ModularCurves 2.4 on main and BHKRY Definition 5.1.1. C01: the last Check lacks m >= 1. C02: the description does not name the open pull request that carries the same sections and conflicts. Three format notes carried, one new (no locator in A6.39a). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only (21), no Lean line changed. The seeded sample falls in untouched text and was not re-read.",
+  "text": "669376b317f5a820",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3f8e35865670d6d094783717cb2140268aacceea",
+   "head": "6499dbc9585f55d81feef315c11a90b9ff355802",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "AbelianSchemesAndArithmeticModuli"
+   ],
+   "corrections": true
+  }
+ }
+}
