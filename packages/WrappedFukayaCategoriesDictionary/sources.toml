@@ -325,3 +325,22 @@ status = "certified"
 accessed = "2026-12-15"
 version_note = "author PDF of 9 April 2017 read, the version EnhancedDerivedSheaves cites; printed pages are PDF pages minus 18; locators follow the book numbering"
 cited_for = ["presentability of Cat-infinity and of Cat-infinity-valued presheaves, assumed of EnhancedDerivedSheaves E2.10 (Exact supplier contracts)"]
+
+[[source]]
+id = "Gei03"
+authors = "Hansjörg Geiges"
+title = "Contact geometry"
+year = 2003
+venue = "Handbook of Differential Geometry vol. 2 (F.J.E. Dillen and L.C.A. Verstraelen, eds.), North-Holland, Amsterdam (2006), pp. 315-382"
+arxiv = "math/0307242v2"
+locator_scheme = "theorem"
+locator = "§2.4.3, Theorem 2.32"
+url = "https://arxiv.org/abs/math/0307242v2"
+fetched_from = "https://arxiv.org/pdf/math/0307242v2"
+fetched_at = "2026-12-16T00:59:55Z"
+sha256 = "e2c1c1789b6b8e005bd2293766738c09ec86eb3dd8ebb59e734eba22d50207bf"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2"
+cited_for = ["the symplectic normal bundle of a contact submanifold (§5.3)", "the neighbourhood theorem for contact submanifolds (§10.2)"]
