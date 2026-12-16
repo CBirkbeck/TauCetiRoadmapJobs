@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TensorMoritaAndCentres~9",
+  "head": "bfe91c02ed0e87f0055ee473f0849c743718fb09",
+  "pr": 6631,
+  "folder": "TensorMoritaAndCentres",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 123 changed lines since 5ef5b07. Checked the new sections 1.3, 2.3, 3.4 and the narrowed Needs lines of 2.2 and 3.1 against EGNO sections 7.17 and 8.7 (15 locators read) and the 8 cited sections of FiniteTensorAndExactModuleCategories on main; adversarial table with computed instances; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates (no declarations). R01: 2.3 exchange theorem and double dual stated beyond its hypotheses and beyond EGNO Theorem 7.17.4.",
+  "text": "9cd42f1f73c2219b",
+  "supplier_gaps": "add"
+ }
+}
