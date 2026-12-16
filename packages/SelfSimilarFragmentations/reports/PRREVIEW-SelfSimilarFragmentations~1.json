@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelfSimilarFragmentations~1",
+  "head": "34332f6297f95d723b3d86278d14fa3d9d8bc42b",
+  "pr": 6545,
+  "folder": "SelfSimilarFragmentations",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. Sample: all 15 seeded targets; locators of [SS], [R], [H] read at the text (7 locators, all agree); the 21 locators into [B] (Bertoin's book) could not be read legally and are listed as not verifiable. Adversarial pass computed on every Check and on the headline statements (values in the report). Suggested.lean elaborates with sorry the only warning (34); one-tactic probe closes none of the 34 theorems; #check of all 75 declarations shows no lost binder. Dependency check: 0 problems; all seven suppliers are on main and every cited section was opened. Automatic checks: TeX delimiters, roadmap-module imports (format notes); 'so far' hit set aside as a false positive.",
+  "text": "cf48bc4f65fc96fe",
+  "supplier_gaps": "add"
+ }
+}
