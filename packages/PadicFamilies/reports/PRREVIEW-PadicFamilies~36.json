@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PadicFamilies~36",
+  "head": "8118a5d3f73f57763541d9b23cebd5ff64558c21",
+  "pr": 6704,
+  "folder": "PadicFamilies",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 29 changed lines since 2eed295. Checked the new 1.7a against Hida 1986, section 0 p. 232 and (3.11a)-(3.11b) with the conductor remark on p. 254; recomputed its isomorphisms, conductor, finite length, Ann(c_xi) = c_{1-xi}, the split case and its four Checks (all correct at the stated generality); probed two of its statements in Lean against the pinned Mathlib; read the changed ownership sentence and its citations. Seeded sample: no target falls in a changed or affected passage. Dependency check: 0 problems; Suggested.lean (unchanged) elaborates with three sorry warnings only. One P2: LengthBoundsInPadicFamilies 1.7a on main already states and claims the same module, and the handover is only in #3027, so main has two owners once this merges. One small correction (the description's generality of 1.7a) and one format note (Tau Ceti declarations missing from the supplier contracts). One automatic check set aside (the kept former anchor before 4.0).",
+  "text": "d9f7832e64691039",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Once this pull request merges, `main` has two owners of the congruence module of a commutative finite free `O`-algebra along an idempotent of its generic fibre",
+    "where": "LengthBoundsInPadicFamilies README: cite PadicFamilies §1.7a for M = A, narrow ownership",
+    "raised": "PRREVIEW-PadicFamilies~36"
+   }
+  ]
+ }
+}
