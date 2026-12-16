@@ -1,0 +1,1500 @@
+{
+ "roadmap": "HarmonicMapsDictionary",
+ "title": "Harmonic maps, a dictionary",
+ "parent": null,
+ "summary": "A dictionary of the objects research on harmonic maps states its theorems with: the energy of maps between Riemannian manifolds, the Korevaar–Schoen energy of maps into metric spaces with its density and directional energies, equivariant maps on coverings and their energy, the tension field, harmonic and weakly harmonic maps, harmonic maps into Hadamard spaces and ℝ-trees, the Hopf differential, the area of maps from surfaces, area-minimizing maps, the energy on Teichmüller space, minimal maps and branched conformal immersions, the second variation, energy index, stable and stationary maps, free-boundary harmonic maps and the spectral index, classical and Struwe solutions of the heat flow, two-valued sections, ℤ/2 harmonic 1-forms and regular and singular points of harmonic maps into ℝ-trees, each with computed Checks. Built on Tau Ceti's Riemannian calculus and universal cover, SobolevMapsBetweenManifolds, RiemannianGeometry (R5c, R5e, MinimalSurfaces §6.3b), TeichmullerGeometry, CATZeroSpaces and ContinuumRandomTrees; one planned addition to CATZeroSpaces Layer 6.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Energies of maps",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.Manifold.mapEnergy",
+     "statement": "For a C¹ map u : (M, g) → (N, h) between Riemannian manifolds, the energy density is e(u)(x) = ½|du_x|², with |A|² = Σ_i h(Ae_i, Ae_i) over a g-orthonormal basis (Hilbert–Schmidt), and the energy on a Borel set K is E(u; K) = ∫_K e(u) dv_g ∈ [0, ∞] (TauCeti.Manifold.mapEnergyDensity, TauCeti.Manifold.mapEnergyOn); E(u) = E(u; M). For u ∈ W^(1,2)_loc(M, N) (SobolevMapsBetweenManifolds §5.4, or §4.1 with values in compact N ⊂ ℝ^L a.e.) the same formulas use the weak differential (TauCeti.Manifold.weakMapEnergyOn).",
+     "hypotheses": [
+      "(M, g), (N, h) smooth Riemannian manifolds without boundary, M possibly noncompact, dim M = m",
+      "u of class C¹, or u ∈ W^(1,2)_loc(M, N) in the intrinsic class of SobolevMapsBetweenManifolds §5.4"
+     ],
+     "locator": {
+      "source": "KS24",
+      "where": "§2, p. 11 (E(u) = ½∫|du|²); SS26 §2.2, p. 11 (energy density); JLS25 (1.1), p. 1"
+     },
+     "prerequisites": [
+      "roadmap:SobolevMapsBetweenManifolds §4.1",
+      "roadmap:SobolevMapsBetweenManifolds §4.8",
+      "roadmap:SobolevMapsBetweenManifolds §5.4",
+      "roadmap:SobolevMapsBetweenManifolds §10.4",
+      "roadmap:DifferentialGeometry 12.4",
+      "tauceti:TauCeti.riemannianVolume",
+      "mathlib:mfderiv"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.Manifold.mapEnergyDensity_eq_trace",
+       "role": "equivalent form",
+       "statement": "e(u) = ½ tr_g(u*h)."
+      },
+      {
+       "name": "TauCeti.Manifold.mapEnergyOn_comp_isometry",
+       "role": "invariance",
+       "statement": "E(φ ∘ u ∘ ψ; ψ⁻¹K) = E(u; K) for isometries φ of N and ψ of M."
+      },
+      {
+       "name": "TauCeti.Manifold.mapEnergyOn_lt_top_of_isCompact",
+       "role": "bound",
+       "statement": "For C¹ u and compact K, E(u; K) < ∞."
+      },
+      {
+       "name": "TauCeti.Manifold.weakMapEnergyOn_comp_embedding",
+       "role": "compatibility",
+       "statement": "For compact N ⊂ ℝ^L the extrinsic and intrinsic weak differentials have the same Hilbert–Schmidt norm a.e., so the weak energies agree."
+      }
+     ],
+     "tests": [
+      {
+       "name": "scalar_agreement",
+       "kind": "compatibility",
+       "statement": "For N = ℝ and |grad φ|² integrable, E(φ) = ½ TauCeti.Manifold.dirichletEnergy φ; for φ(x, y) = x on the open unit square E = ½, library value 1."
+      },
+      {
+       "name": "euclidean_agreement",
+       "kind": "compatibility",
+       "statement": "On an open subset of a Euclidean space, e(u) = TauCeti.mapDirichletEnergyDensity u."
+      },
+      {
+       "name": "sphere_identity",
+       "kind": "computation",
+       "statement": "id of the unit round Sⁿ: |du|² = n, e = n/2; E(id_(S²)) = 4π."
+      },
+      {
+       "name": "scaling",
+       "kind": "computation",
+       "statement": "g ↦ λ²g multiplies E by λ^(m−2); conformal invariance for m = 2 (RiemannianGeometry/Surfaces §5.1 scalar case)."
+      },
+      {
+       "name": "hs_not_operator",
+       "kind": "non-example",
+       "statement": "(x, y) ↦ (2x, y) on the unit square: e = 5/2, E = 5/2; the operator norm would give 2."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "TauCeti.ksEnergy",
+     "statement": "Let (Ω, g) be a Riemannian n-manifold without boundary and (X, d) a complete metric space; u : Ω → X locally L² (a.e. strongly measurable, ∫_K d(u, p)² dµ < ∞ for compact K). For x ∈ Ω_ε (closed ε-ball of T_xΩ in the domain of exp_x), e_ε(x) = c_n ∫_(S_x) d(u(x), u(exp_x(εθ)))²/ε² dσ_x(θ) with c_n = n/ω_(n−1) and σ_x the area measure of the unit sphere of T_xΩ; e_ε = 0 off Ω_ε (TauCeti.ksApproxEnergyDensity). The Korevaar–Schoen mass ℰ(u) = sup over φ ∈ C_c(Ω), 0 ≤ φ ≤ 1, of limsup_(ε→0) ∫ φ e_ε dµ, and E(u) = ½ℰ(u) (TauCeti.ksEnergy). W^(1,2)(Ω, X) = {ℰ < ∞}; W^(1,2)_loc on relatively compact open subsets (TauCeti.MemKSW12Loc). f ∈ L¹_loc is the energy density if ∫φ e_ε → ∫φ f for all φ ∈ C_c(Ω) (TauCeti.HasKSEnergyDensity), |∇u| = f^(1/2). For a C¹ vector field Z with local flow Φ^Z, f is the directional energy |u_*(Z)|² if ∫φ d(u, u∘Φ^Z_ε)²/ε² → ∫φ f (TauCeti.HasKSDirectionalEnergy).",
+     "hypotheses": [
+      "(Ω, g) Riemannian n-manifold without boundary, possibly noncompact or incomplete, n ≥ 1",
+      "(X, d) complete metric space",
+      "u locally L², almost everywhere strongly measurable",
+      "Z a C¹ vector field (directional energies)"
+     ],
+     "locator": {
+      "source": "HWZ26",
+      "where": "§5.1, (16), pp. 16–17; KS93 Theorem 1.10 (uncertified, cited for existence of the density)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HopfRinow Layer 1",
+      "roadmap:DifferentialGeometry Layer 3",
+      "tauceti:TauCeti.Manifold.riemannianExp",
+      "tauceti:TauCeti.Manifold.expDomain",
+      "tauceti:TauCeti.flowOf",
+      "mathlib:MeasureTheory.Measure.toSphere"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ksEnergy_congr_ae",
+       "role": "invariance",
+       "statement": "ℰ is unchanged when u is changed on a null set: for compact K and small ε the set where e_ε changes is null."
+      },
+      {
+       "name": "TauCeti.ksEnergy_mono_open",
+       "role": "monotonicity",
+       "statement": "For open U ⊆ V, E(u; U) ≤ E(u; V)."
+      },
+      {
+       "name": "TauCeti.ksApproxEnergyDensity_comp_isometry",
+       "role": "invariance",
+       "statement": "e_ε(φ ∘ u) = e_ε(u) for isometries φ of X; e_ε(u ∘ ψ) = e_ε(u) ∘ ψ for isometries ψ of Ω."
+      },
+      {
+       "name": "TauCeti.HasKSEnergyDensity.unique",
+       "role": "uniqueness",
+       "statement": "Two energy densities of u agree almost everywhere."
+      },
+      {
+       "name": "TauCeti.ksApproxEnergyDensity_eq_toSphere",
+       "role": "equivalent form",
+       "statement": "c_n σ_x = (vol Bⁿ)⁻¹ · MeasureTheory.Measure.toSphere of the volume of (T_xΩ, g_x), of total mass n·vol(Bⁿ)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "riemannian_target",
+       "kind": "compatibility",
+       "statement": "C¹ u into ℝ^L or a Riemannian N: e_ε → c_n ω_(n−1)|du|²/n = |du|² locally uniformly; |∇u| = |du|, E agrees with 1.1, |u_*(Z)|² = |du(Z)|²; with HWZ26's constant 1/ω_(n−1) the density is |du|²/n."
+      },
+      {
+       "name": "linear_exact",
+       "kind": "computation",
+       "statement": "u(x) = Ax on ℝⁿ: e_ε = |A|² for every ε; id of ℝ²: e_ε = 2."
+      },
+      {
+       "name": "interval_isometry",
+       "kind": "computation",
+       "statement": "u = ι ∘ f with ι an isometric embedding of an interval: e_ε(u) = e_ε(f)."
+      },
+      {
+       "name": "lipschitz_bound",
+       "kind": "computation",
+       "statement": "Constants: e_ε = 0; L-Lipschitz u: e_ε ≤ nL², ℰ ≤ nL² µ(Ω), attained by id of ℝⁿ (L = 1, e = n)."
+      },
+      {
+       "name": "dimension_one",
+       "kind": "degenerate",
+       "statement": "n = 1: c_1 = ½, e_ε(x) = (d(u(x),u(x+ε))² + d(u(x),u(x−ε))²)/(2ε²); both normalisations agree; density = squared metric speed."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "TauCeti.equivariantEnergy",
+     "statement": "Let Γ act on a Riemannian manifold M̃ with q : M̃ → M a quotient covering map (IsQuotientCoveringMap q Γ) and a local Riemannian isometry onto a connected Riemannian manifold M; Γ acts by isometries. For ρ : Γ →* TauCeti.Isom N (or Γ →* (X ≃ᵢ X) for a complete metric space X), ũ is ρ-equivariant if ũ(γ·x) = ρ(γ)(ũ(x)) for all γ and (almost) every x (TauCeti.IsEquivariantMap). For C¹ or locally W^(1,2) ũ into N, e(ũ) is Γ-invariant, descends to ē on M, and E_ρ(ũ) = ∫_M ē dv_g (TauCeti.equivariantEnergy). For locally L² ũ into X, e_ε(ũ) descends to ē_ε and E_ρ(ũ) = ½ sup_φ limsup_ε ∫_M φ ē_ε (TauCeti.equivariantKSEnergy). Main instance: the universal cover with Γ = π₁(M, x₀) (TauCeti.UniversalCover.isQuotientCoveringMap).",
+     "hypotheses": [
+      "(M, g) connected Riemannian manifold",
+      "Γ a group acting on M̃, q : M̃ → M with IsQuotientCoveringMap q Γ and TauCeti.IsLocalRiemannianIsometry q",
+      "ρ : Γ →* TauCeti.Isom N, or ρ : Γ →* (X ≃ᵢ X) with X complete"
+     ],
+     "locator": {
+      "source": "SS26",
+      "where": "§1.1, pp. 2–3, and §2.2.1, p. 11; HWZ26 pp. 22–23; Wen16 Definition 3.9 and (3.5), pp. 27–28; PW26 §3.3, (3.4), p. 19"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "tauceti:TauCeti.UniversalCover",
+      "tauceti:TauCeti.UniversalCover.isQuotientCoveringMap",
+      "tauceti:TauCeti.UniversalCover.isLocalRiemannianIsometry_proj",
+      "tauceti:Bundle.ContMDiffRiemannianMetric.universalCover",
+      "tauceti:TauCeti.UniversalCover.loopDeckHom",
+      "tauceti:TauCeti.UniversalCover.deckFundamentalGroupEquiv",
+      "tauceti:IsQuotientCoveringMap.deckIsometry",
+      "tauceti:TauCeti.IsLocalRiemannianIsometry",
+      "tauceti:TauCeti.Isom",
+      "mathlib:IsQuotientCoveringMap",
+      "mathlib:MeasureTheory.IsFundamentalDomain"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsEquivariantMap.comp",
+       "role": "functoriality",
+       "statement": "Equivariance is preserved by Γ-equivariant isometries of M̃ and by conjugating ρ by an isometry of the target."
+      },
+      {
+       "name": "TauCeti.equivariantEnergy_eq_setLIntegral",
+       "role": "equivalent form",
+       "statement": "For a measurable fundamental domain F, E_ρ(ũ) = ∫_F e(ũ) dv, independently of F."
+      },
+      {
+       "name": "TauCeti.isEquivariantMap_one_iff",
+       "role": "equivalence",
+       "statement": "For trivial ρ, ρ-equivariant maps are the maps u ∘ q, and E_ρ(u ∘ q) = E(u)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "flat_torus",
+       "kind": "computation",
+       "statement": "ℝ²/ℤ², ρ(γ) = translation by γ: id of ℝ² is equivariant, e = 1, E_ρ = 1; as a metric map, density 2 and E_ρ = ½·2·1 = 1."
+      },
+      {
+       "name": "deck_versus_pi1",
+       "kind": "compatibility",
+       "statement": "ρ_D on the deck group gives ρ_D ∘ TauCeti.UniversalCover.loopDeckHom with the same equivariance condition (RiemannianGeometry/MinimalSurfaces §6.3b form); TauCeti.UniversalCover.deckFundamentalGroupEquiv gives the opposite group, differing by g ↦ g⁻¹."
+      },
+      {
+       "name": "flat_bundle",
+       "kind": "compatibility",
+       "statement": "Equivariant maps ↔ sections of (M̃ × N)/Γ with diagonal action; SS26's (p, n) ∼ (pγ, ρ(γ⁻¹)n) is the same quotient after γ·x = xγ⁻¹."
+      },
+      {
+       "name": "leaf_space_projection",
+       "kind": "computation",
+       "statement": "Projection to the leaf space of the vertical foliation of Φ with metric twice the transverse measure: density 4 in a natural coordinate, E_ρ = ½·4·∫|Φ| = 2‖Φ‖ (PW26 (3.4))."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Tension field and harmonic maps",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.Manifold.tensionField",
+     "statement": "For a C² map u : (M, g) → (N, h), ∇du(X, Y) = ∇^u_X(du(Y)) − du(∇_X Y) for the Levi-Civita connection of g and the pull-back along u of that of h (TauCeti.Manifold.mapHessian); it is symmetric. The tension field is τ(u) = tr_g ∇du = Σ_i ∇du(e_i, e_i), a section of u*TN. For N ⊂ ℝ^L with the induced metric τ(u) = Δ_g u − tr_g II_N(du, du) = P_u(Δ_g u); for S^k ⊂ ℝ^(k+1), τ(u) = Δ_g u + |du|²u.",
+     "hypotheses": [
+      "(M, g), (N, h) Riemannian manifolds",
+      "u of class C²",
+      "Δ_g = div grad (nonpositive)"
+     ],
+     "locator": {
+      "source": "KS24",
+      "where": "(2.1), p. 11; JLS25 §1, p. 2 (T(u) = Δu + u|∇u|²); Wen16 (3.6), p. 28 (opposite sign)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HopfRinow Layer 1",
+      "roadmap:DifferentialGeometry 12.3",
+      "roadmap:RiemannianGeometry R5a",
+      "tauceti:CovariantDerivative.pullback",
+      "tauceti:TauCeti.Manifold.laplaceBeltrami",
+      "mathlib:CovariantDerivative.leviCivitaConnection"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.Manifold.mapHessian_symm",
+       "role": "property",
+       "statement": "∇du is symmetric."
+      },
+      {
+       "name": "TauCeti.Manifold.tensionField_comp",
+       "role": "functoriality",
+       "statement": "τ(φ ∘ u) = dφ(τ(u)) + tr_g ∇dφ(du, du) for C² φ : N → P."
+      },
+      {
+       "name": "TauCeti.Manifold.tensionField_comp_isometry",
+       "role": "invariance",
+       "statement": "τ(φ ∘ u) = dφ(τ(u)) for isometries φ of N; τ(u ∘ ψ) = τ(u) ∘ ψ for isometries ψ of M."
+      },
+      {
+       "name": "TauCeti.Manifold.tensionField_eq_extrinsic",
+       "role": "equivalent form",
+       "statement": "For N ⊂ ℝ^L, τ(u) = Δ_g u − tr_g II_N(du, du) = P_u(Δ_g u)."
+      },
+      {
+       "name": "TauCeti.Manifold.tensionField_conformal",
+       "role": "equivalent form",
+       "statement": "On a surface with g = λ|dz|², D_z̄ u_z = (λ/4) τ(u), so SS26's ∂̄∂h = 0 is τ(h) = 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "scalar_and_curve",
+       "kind": "compatibility",
+       "statement": "N = ℝ: τ(u) = TauCeti.Manifold.laplaceBeltrami u; a curve γ has τ(γ) = ∇_(γ′)γ′."
+      },
+      {
+       "name": "sphere_identity",
+       "kind": "computation",
+       "statement": "id of Sⁿ: Δ_g x_i = −n x_i, |du|² = n, τ = −nx + nx = 0."
+      },
+      {
+       "name": "first_variation",
+       "kind": "computation",
+       "statement": "For a C² variation equal to u off a compact set, d/dt E(u_t)|₀ = −∫⟨τ(u), ∂_t u_t⟩."
+      },
+      {
+       "name": "composition",
+       "kind": "computation",
+       "statement": "u harmonic on ℝ², φ(s) = s²: τ(φ ∘ u) = 2|∇u|² = φ″|du|², dφ(τ(u)) = 0."
+      },
+      {
+       "name": "sign_witness",
+       "kind": "computation",
+       "statement": "u(x) = x² on ℝ: τ = 2; Wen16's d*∇du = −2; KS24's Δ⁺u = −2."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "TauCeti.Manifold.IsHarmonicMap",
+     "statement": "A C² map u is harmonic if τ(u) = 0 (TauCeti.Manifold.IsHarmonicMap). For compact N ⊂ ℝ^L, u ∈ W^(1,2)_loc(M, N) is weakly harmonic if ∫⟨du, dφ⟩ dv_g + ∫⟨tr_g II_N(u)(du, du), φ⟩ dv_g = 0 for all φ ∈ C_c^∞(M; ℝ^L) (TauCeti.IsWeaklyHarmonicMap). A ρ-equivariant map (1.3) is harmonic, or weakly harmonic, if it is so on M̃.",
+     "hypotheses": [
+      "(M, g) Riemannian manifold, possibly noncompact",
+      "N Riemannian; for weak maps N ⊂ ℝ^L compact with the induced metric"
+     ],
+     "locator": {
+      "source": "KS24",
+      "where": "§2, p. 11 (weakly harmonic: (2.1) weakly); SS26 Definition 2.3, p. 11; Wen16 Definition 3.10, p. 28"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:2.1",
+      "roadmap:SobolevMapsBetweenManifolds §9.2",
+      "roadmap:SobolevMapsBetweenManifolds §10.1",
+      "roadmap:SobolevMapsBetweenManifolds §10.4"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.isWeaklyHarmonicMap_iff_deriv_energy_retraction",
+       "role": "equivalent form",
+       "statement": "u is weakly harmonic iff d/dt E(π_N(u + tφ); K)|₀ = 0 for every φ ∈ C_c^∞ supported in compact K."
+      },
+      {
+       "name": "TauCeti.Manifold.IsHarmonicMap.isWeaklyHarmonicMap_iff",
+       "role": "equivalence",
+       "statement": "A C² map is weakly harmonic iff it is harmonic."
+      },
+      {
+       "name": "TauCeti.Manifold.IsHarmonicMap.comp_isometry",
+       "role": "invariance",
+       "statement": "Harmonicity is local and preserved by isometries of source and target."
+      }
+     ],
+     "tests": [
+      {
+       "name": "basic_examples",
+       "kind": "computation",
+       "statement": "Constants, local isometries, totally geodesic maps are harmonic; harmonic maps from an interval are the (constant-speed) geodesics."
+      },
+      {
+       "name": "scalar_and_holomorphic",
+       "kind": "compatibility",
+       "statement": "N = ℝ: harmonic functions, agreeing with InnerProductSpace.HarmonicOnNhd on Euclidean domains; z ↦ z^d on the round S² is harmonic."
+      },
+      {
+       "name": "equator_identity",
+       "kind": "computation",
+       "statement": "The equator S¹ → S² and id of S² are harmonic."
+      },
+      {
+       "name": "hedgehog",
+       "kind": "non-example",
+       "statement": "x ↦ x/|x| ∈ W^(1,2)(B³, S²): |du|² = 2/|x|², ∫ = 8π; weakly harmonic (Δ(x/r) = −2x/r³ = −|du|²u off 0) and discontinuous."
+      },
+      {
+       "name": "sphere_weak_equation",
+       "kind": "computation",
+       "statement": "For S^k the weak equation is ∫⟨du, dφ⟩ = ∫|du|²⟨u, φ⟩, matching the first variation of E(π(u + tφ)) since the derivative of P_y φ along X is −⟨φ, X⟩y − ⟨φ, y⟩X."
+      },
+      {
+       "name": "criticality",
+       "kind": "compatibility",
+       "statement": "A C² map is harmonic iff critical for E under compactly supported variations; an equivariant one on a closed quotient iff critical for E_ρ under equivariant variations."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "TauCeti.IsHarmonicMetricMap",
+     "statement": "For (Ω, g) as in 1.2 and a complete metric space X, u ∈ W^(1,2)_loc(Ω, X) is energy minimizing for compactly supported perturbations if E(u; U) ≤ E(v; U) for every relatively compact open U and every v ∈ W^(1,2)_loc(Ω, X) agreeing with u a.e. off a compact subset of U (TauCeti.IsKSEnergyMinimizing). For X a Hadamard space (TauCeti.IsCATZeroSpace with CompleteSpace) or a complete ℝ-tree, such maps are harmonic (TauCeti.IsHarmonicMetricMap); complete ℝ-trees are Hadamard spaces by ContinuumRandomTrees §1.3 and the planned CATZeroSpaces addition. In the setting of 1.3, a ρ-equivariant locally W^(1,2) map ũ is an equivariant energy minimizer if E_ρ(ũ) ≤ E_ρ(ṽ) for all ρ-equivariant locally W^(1,2) ṽ (TauCeti.IsEquivariantEnergyMinimizer).",
+     "hypotheses": [
+      "(Ω, g) Riemannian n-manifold without boundary",
+      "(X, d) complete metric space; Hadamard space or complete ℝ-tree for the name 'harmonic'"
+     ],
+     "locator": {
+      "source": "HWZ26",
+      "where": "§5.1, p. 17, and pp. 22–23; KS93 §2.2 (uncertified); PW26 §3.3, pp. 18–19; DDW98 Theorem 3.1, p. 6"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.2",
+      "roadmap:CATZeroSpaces §1.1",
+      "roadmap:CATZeroSpaces §3.3",
+      "roadmap:ContinuumRandomTrees §1.1",
+      "roadmap:ContinuumRandomTrees §1.3",
+      "gap:four-point-cat-zero",
+      "tauceti:TauCeti.IsCATZeroSpace",
+      "tauceti:TauCeti.IsGeodesicSpace"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsHarmonicMetricMap.restrict",
+       "role": "restriction",
+       "statement": "A harmonic map on Ω is harmonic on every open subset."
+      },
+      {
+       "name": "TauCeti.IsHarmonicMetricMap.comp_isometry",
+       "role": "invariance",
+       "statement": "Composition with an isometry of X preserves harmonicity."
+      },
+      {
+       "name": "TauCeti.IsRealTree.isCATZeroSpace",
+       "role": "constructor",
+       "statement": "A complete ℝ-tree is a Hadamard space (ContinuumRandomTrees §1.3 four-point condition and the planned CATZeroSpaces addition)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "interval_geodesics",
+       "kind": "computation",
+       "statement": "From an interval into a complete geodesic space, minimizers for compactly supported perturbations are the constant-speed geodesics d(u(s), u(t)) = c|s − t|: ∫_s^t|u′|² ≥ d(u(s), u(t))²/(t − s)."
+      },
+      {
+       "name": "sphere_excluded",
+       "kind": "non-example",
+       "statement": "A great-circle arc of length > π has τ = 0 but is not energy minimizing (the complementary arc is shorter), so the name is reserved for Hadamard targets and ℝ-trees."
+      },
+      {
+       "name": "real_line",
+       "kind": "compatibility",
+       "statement": "X = ℝ: harmonic maps are harmonic functions."
+      },
+      {
+       "name": "geodesic_image",
+       "kind": "compatibility",
+       "statement": "u = ι ∘ f with ι an isometric embedding of an interval: u harmonic iff f harmonic, using the 1-Lipschitz nearest-point projection onto ι(I) (CATZeroSpaces §3.3)."
+      },
+      {
+       "name": "cartan_hadamard",
+       "kind": "compatibility",
+       "statement": "For a complete simply connected nonpositively curved Riemannian X and C² u, harmonic in this sense iff τ(u) = 0 (convexity of E along the geodesic homotopy)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Maps from surfaces",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.hopfDifferential",
+     "statement": "For a Riemann surface X with complex structure J and a C¹ (or W^(1,2)_loc) map f : X → (N, h), the Hopf differential is the (2,0)-part of f*h: Φ(f)(v) = ¼((f*h)(v, v) − (f*h)(Jv, Jv) − 2i(f*h)(v, Jv)), complex-quadratic under J; in a holomorphic coordinate Φ(f) = h(f_z, f_z) dz² = ¼(|f_x|² − |f_y|² − 2i h(f_x, f_y)) dz². For marked closed hyperbolic X, Y of genus ≥ 2, Φ is a Hopf differential for (X, Y) if Φ = Φ(f) for a harmonic f in the marked class (TauCeti.IsHopfDifferentialOfHarmonicMap); PW26's Hopf(X, Y) is the unique such Φ, by cited existence and uniqueness theorems.",
+     "hypotheses": [
+      "X a Riemann surface (PseudoholomorphicCurveAnalysis §2.4)",
+      "(N, h) Riemannian manifold",
+      "f of class C¹ or W^(1,2)_loc",
+      "for the relation: X, Y closed, genus ≥ 2, marked, hyperbolic metrics (TeichmullerGeometry §0.4, §4.5)"
+     ],
+     "locator": {
+      "source": "PW26",
+      "where": "§3.2, (3.1), p. 18; §3.1 (Hopf(X, Y)); SS26 §2.2, p. 11 (⟨∂h, ∂h⟩)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.2",
+      "roadmap:PseudoholomorphicCurveAnalysis §2.4",
+      "roadmap:TeichmullerGeometry §0.1",
+      "roadmap:TeichmullerGeometry §0.4",
+      "roadmap:TeichmullerGeometry §4.5"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.hopfDifferential_comp_biholomorph",
+       "role": "invariance",
+       "statement": "Φ(f ∘ φ) = φ*Φ(f) for a biholomorphism φ."
+      },
+      {
+       "name": "TauCeti.hopfDifferential_isometry_comp",
+       "role": "invariance",
+       "statement": "Φ(ψ ∘ f) = Φ(f) for an isometry ψ of N."
+      },
+      {
+       "name": "TauCeti.hopfDifferential_conformal_target",
+       "role": "equivalent form",
+       "statement": "For a target metric ρ(w)|dw|², Φ(f) = ρ(f) f_z conj(f_z̄) dz²."
+      },
+      {
+       "name": "TauCeti.hopfDifferential_equivariant",
+       "role": "invariance",
+       "statement": "For an equivariant map on the universal cover, Φ is deck-invariant and descends to X."
+      }
+     ],
+     "tests": [
+      {
+       "name": "vanishing_iff_conformal",
+       "kind": "computation",
+       "statement": "Φ(f) = 0 iff |f_x| = |f_y| and h(f_x, f_y) = 0; holomorphic maps between conformal surfaces have Φ = 0."
+      },
+      {
+       "name": "stretch",
+       "kind": "computation",
+       "statement": "f(x + iy) = (ax, by): Φ = ¼(a² − b²) dz²."
+      },
+      {
+       "name": "holomorphic_if_harmonic",
+       "kind": "compatibility",
+       "statement": "f harmonic ⇒ Φ(f) holomorphic; for closed X it lies in H⁰(X, K_X^⊗2) (TeichmullerGeometry §0.1)."
+      },
+      {
+       "name": "two_formulas",
+       "kind": "compatibility",
+       "statement": "h(∂_w, ∂_w) = 0 and h(∂_w, ∂_w̄) = ρ/2 make the two formulas agree."
+      },
+      {
+       "name": "antiholomorphic",
+       "kind": "computation",
+       "statement": "h = |dw|²: f = z̄ has Φ = 0; f = z + ½z̄ has Φ = ½ dz², agreeing with ¼((3/2)² − (1/2)²)."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "TauCeti.mapAreaOn",
+     "statement": "For a surface Σ with a Riemannian metric g (or a Riemann surface with any conformal metric) and f ∈ W^(1,2)_loc(Σ, N), the area density is J f = √det_g(f*ν) = (|df e₁|²|df e₂|² − ν(df e₁, df e₂)²)^(1/2) for a g-orthonormal frame (TauCeti.mapAreaDensity), and Area(f; K) = ∫_K J f dA_g, independent of g and counting multiplicity (TauCeti.mapAreaOn). For an equivariant map from the universal cover of a closed S, the descended density is integrated over S.",
+     "hypotheses": [
+      "Σ a surface with Riemannian metric, or Riemann surface with a conformal metric",
+      "(N, ν) Riemannian manifold",
+      "f ∈ W^(1,2)_loc(Σ, N); C¹ and Lipschitz maps included"
+     ],
+     "locator": {
+      "source": "SS26",
+      "where": "(6)–(7), p. 11; KS24b §2.6, p. 18 (the Jacobian √det_g(v*g))"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:3.1",
+      "roadmap:SobolevMapsBetweenManifolds §10.1",
+      "roadmap:SobolevMapsBetweenManifolds §10.4",
+      "roadmap:DifferentialGeometry 12.4"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.mapAreaDensity_le_mapEnergyDensity",
+       "role": "bound",
+       "statement": "J f ≤ e(f) pointwise, so Area(f; K) < ∞ on compact K."
+      },
+      {
+       "name": "TauCeti.mapAreaOn_comp_diffeomorph",
+       "role": "invariance",
+       "statement": "Area(f ∘ ψ) = Area(f) for diffeomorphisms ψ of Σ; Area(φ ∘ f) = Area(f) for isometries φ of N."
+      },
+      {
+       "name": "TauCeti.mapAreaDensity_eq_sqrt_energy_hopf",
+       "role": "equivalent form",
+       "statement": "In a conformal coordinate with g = |dz|², J f = √(e² − 4|φ|²) for Φ(f) = φ dz²."
+      }
+     ],
+     "tests": [
+      {
+       "name": "energy_hopf_identity",
+       "kind": "computation",
+       "statement": "a = |f_x|², b = |f_y|², c = ν(f_x, f_y): e² − 4|φ|² = ab − c²."
+      },
+      {
+       "name": "stretch_square",
+       "kind": "computation",
+       "statement": "f = (2x, y) on the unit square: e = 5/2, φ = 3/4, J = 2, Area 2, E = 5/2."
+      },
+      {
+       "name": "area_le_energy",
+       "kind": "compatibility",
+       "statement": "√(ab − c²) ≤ (a + b)/2, equality iff weakly conformal; on Euclidean domains TauCeti.riemannianJacobian_le_mapDirichletEnergyDensity and TauCeti.parametricAreaOn_le_mapDirichletEnergyOn."
+      },
+      {
+       "name": "parametric_area",
+       "kind": "compatibility",
+       "statement": "On open subsets of ℝ², Area agrees with TauCeti.parametricAreaOn."
+      },
+      {
+       "name": "branched_cover",
+       "kind": "computation",
+       "statement": "z ↦ z^d on the round S² has Area 4πd."
+      },
+      {
+       "name": "reparametrization",
+       "kind": "computation",
+       "statement": "(2x, y) composed with ψ(x, y) = (x/2, y) on [0, 2] × [0, 1] is the inclusion: Area = E = 2 versus E = 5/2 before."
+      },
+      {
+       "name": "ss26_normalisation",
+       "kind": "compatibility",
+       "statement": "SS26 (6) is J = √(e² − 4|φ|²) once a (1,1)-form f dz dz̄ is integrated as 2f dx dy."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "TauCeti.teichmullerEnergy",
+     "statement": "For a closed surface Σ and a competitor class 𝒞 fixed in advance (maps homotopic to h of class C¹, Lipschitz, or continuous W^(1,2); or ρ-equivariant locally W^(1,2) maps), h is area minimizing in 𝒞 if Area(h) ≤ Area(h′) for all h′ ∈ 𝒞 (TauCeti.IsAreaMinimizingIn). For a closed surface S_g of genus g ≥ 2, ρ : π₁(S_g) →* TauCeti.Isom N and S in Teichmüller space, E_ρ(S) = inf of E_ρ(f̃) over ρ-equivariant locally W^(1,2) maps on the universal cover with a complex structure representing S (TauCeti.teichmullerEnergy); it is independent of the representative and of the conformal metric.",
+     "hypotheses": [
+      "Σ closed surface; 𝒞 specified",
+      "g ≥ 2, N Riemannian, ρ : π₁(S_g) →* TauCeti.Isom N",
+      "S ∈ Teich(S_g) (TeichmullerGeometry §1.2)"
+     ],
+     "locator": {
+      "source": "SS26",
+      "where": "§1.1, pp. 2–3"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:3.2",
+      "roadmap:TeichmullerGeometry §0.4",
+      "roadmap:TeichmullerGeometry §1.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.teichmullerEnergy_wellDefined",
+       "role": "invariance",
+       "statement": "For φ isotopic to the identity, a lift through the isotopy commutes with π₁, so f̃ ↦ f̃ ∘ φ̃ matches competitors for J and φ*J with equal energy."
+      },
+      {
+       "name": "TauCeti.teichmullerEnergy_conj",
+       "role": "invariance",
+       "statement": "E_ρ(S) is unchanged when ρ is conjugated by an isometry of N."
+      },
+      {
+       "name": "TauCeti.teichmullerEnergy_attained_iff",
+       "role": "equivalence",
+       "statement": "The infimum is attained iff an energy-minimizing equivariant map exists."
+      }
+     ],
+     "tests": [
+      {
+       "name": "flat_torus_section",
+       "kind": "computation",
+       "statement": "T² × {pt} ⊂ T³ is area minimizing in its homotopy class: the projection to T² does not increase area and p ∘ h′ has degree 1."
+      },
+      {
+       "name": "reparametrization",
+       "kind": "non-example",
+       "statement": "Reparametrizations have equal area, so minimizers are never unique as maps."
+      },
+      {
+       "name": "null_homotopic",
+       "kind": "degenerate",
+       "statement": "A constant map is area minimizing among null-homotopic maps: the class must be specified."
+      },
+      {
+       "name": "area_le_energy",
+       "kind": "compatibility",
+       "statement": "Area(f̃) ≤ E_ρ(f̃), so inf Area over 𝒞 ≤ inf over S of E_ρ(S)."
+      },
+      {
+       "name": "trivial_rep",
+       "kind": "degenerate",
+       "statement": "Trivial ρ, N = ℝ: E_ρ(S) = 0, attained by constants."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "TauCeti.IsMinimalMap",
+     "statement": "For a Riemann surface Σ (possibly with boundary) and a Riemannian manifold (N, h) of dimension m ≥ 2: f is weakly conformal if Φ(f) = 0 (TauCeti.IsWeaklyConformal); a minimal map is a harmonic weakly conformal map, constants allowed (TauCeti.IsMinimalMap); a branched minimal immersion is a nonconstant minimal map (TauCeti.IsBranchedMinimalImmersion); a branched conformal immersion is a smooth map immersive off a discrete B with f*h = |z|^(2k) e^(2v)|dz|² near each point of B, k ≥ 1, v smooth (TauCeti.IsBranchedConformalImmersion). For m ≥ 3 and Σ connected without boundary this is RiemannianGeometry/MinimalSurfaces §6.3b's notion.",
+     "hypotheses": [
+      "Σ Riemann surface, possibly with boundary",
+      "(N, h) Riemannian manifold, dim N = m ≥ 2"
+     ],
+     "locator": {
+      "source": "SS26",
+      "where": "Definition 2.4 and Remark 2.5, p. 11; KS24b §2.3, p. 15; KS24 §1, pp. 2–3"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.1",
+      "roadmap:RiemannianGeometry MinimalSurfaces §6.3b",
+      "roadmap:Poincare3D §9.5"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsMinimalMap.comp",
+       "role": "invariance",
+       "statement": "Minimality is preserved by biholomorphisms of Σ and isometries of N."
+      },
+      {
+       "name": "TauCeti.IsMinimalMap.equivariant",
+       "role": "constructor",
+       "statement": "An equivariant map is minimal if harmonic and weakly conformal."
+      },
+      {
+       "name": "TauCeti.isBranchedMinimalImmersion_iff_minimalSurfaces",
+       "role": "compatibility",
+       "statement": "For m ≥ 3 and Σ connected boundaryless, agreement with RiemannianGeometry/MinimalSurfaces §6.3b."
+      }
+     ],
+     "tests": [
+      {
+       "name": "power_map",
+       "kind": "computation",
+       "statement": "z ↦ z^d pulls back |dw|² to d²|z|^(2(d−1))|dz|²: branch order d − 1."
+      },
+      {
+       "name": "cusp_curve",
+       "kind": "computation",
+       "statement": "z ↦ (z², z³): |z|²(4 + 9|z|²)|dz|², branch order 1, v = ½ log(4 + 9|z|²)."
+      },
+      {
+       "name": "fold",
+       "kind": "non-example",
+       "statement": "(x, y) ↦ (x, y²) has a non-discrete critical set: not a branched conformal immersion."
+      },
+      {
+       "name": "minimal_surfaces_agreement",
+       "kind": "compatibility",
+       "statement": "For m ≥ 3 the definition agrees with MinimalSurfaces §6.3b."
+      },
+      {
+       "name": "surface_target",
+       "kind": "computation",
+       "statement": "z ↦ z^d on the round S² is a branched minimal immersion into S² (m = 2), branch order d − 1 at 0 and ∞."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Second variation, stability and stationarity",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "TauCeti.energySecondVariation",
+     "statement": "For N ⊂ ℝ^L compact and u ∈ W^(1,2)_loc(M, N) weakly harmonic: V(u) is the set of compactly supported v ∈ W^(1,2) ∩ L^∞(M; ℝ^L) with v(x) ∈ T_(u(x))N a.e. (TauCeti.tangentVariations), and Q_u(v) = ∫(|dv|² − ⟨tr_g II_N(u)(du, du), II_N(u)(v, v)⟩) dv_g (TauCeti.energySecondVariation). For smooth u, intrinsically Q_u(v) = ∫(|∇v|² − Σ_i⟨R^N(v, du e_i)du e_i, v⟩).",
+     "hypotheses": [
+      "(M, g) Riemannian manifold",
+      "N ⊂ ℝ^L compact with induced metric",
+      "u weakly harmonic"
+     ],
+     "locator": {
+      "source": "KS24",
+      "where": "(2.3) and V(u), pp. 11–12"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:RiemannianGeometry R3",
+      "roadmap:RiemannianGeometry R5a",
+      "roadmap:SobolevMapsBetweenManifolds §9.2",
+      "roadmap:SobolevMapsBetweenManifolds §10.1",
+      "tauceti:CovariantDerivative.sectionalCurvature"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.energySecondVariation_eq_deriv2",
+       "role": "equivalent form",
+       "statement": "Q_u(v) = d²/dt² E(π_N(u + tv); K)|₀ for v ∈ V(u) supported in compact K, via D²π_N(v, v) = II_N(v, v) and the weak equation tested on II_N(u)(v, v)."
+      },
+      {
+       "name": "TauCeti.energySecondVariation_isometry",
+       "role": "invariance",
+       "statement": "Q_u is invariant under isometries of ℝ^L preserving N."
+      },
+      {
+       "name": "TauCeti.energySecondVariation_eq_intrinsic",
+       "role": "equivalent form",
+       "statement": "For smooth u the extrinsic and intrinsic forms agree (Gauss equation)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sphere",
+       "kind": "computation",
+       "statement": "N = S^k: Q_u(v) = ∫(|dv|² − |du|²|v|²); π(u + tv) = u + tv − (t²/2)|v|²u + O(t³)."
+      },
+      {
+       "name": "flat_target",
+       "kind": "degenerate",
+       "statement": "N = ℝ^L: Q_u(v) = ∫|dv|² ≥ 0."
+      },
+      {
+       "name": "equator",
+       "kind": "computation",
+       "statement": "Equator of S² on a circle of length 2π, v = e₃: Q_u(e₃) = −2π."
+      },
+      {
+       "name": "index_form",
+       "kind": "compatibility",
+       "statement": "On an interval the intrinsic form is RiemannianGeometry R3's index form ∫(⟨DV, DV⟩ − ⟨R(V, γ′)γ′, V⟩)."
+      },
+      {
+       "name": "gauss_sphere",
+       "kind": "computation",
+       "statement": "Into S^k: |dv|² = |∇v|² + Σ⟨du e_i, v⟩² and Σ⟨R(v, du e_i)du e_i, v⟩ = |du|²|v|² − Σ⟨du e_i, v⟩², so the forms agree."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "TauCeti.energyIndex",
+     "statement": "ind_E(u) is the supremum in ℕ ∪ {∞} of dim V over subspaces V ⊆ V(u) on which Q_u is negative definite (TauCeti.energyIndex); ind_E(u; Ω) uses elements supported in compact subsets of Ω (TauCeti.energyIndexOn). u is stable if ind_E(u) = 0, stable in Ω if ind_E(u; Ω) = 0, locally stable if every point has a neighbourhood where it is stable (TauCeti.IsStableHarmonicMap, TauCeti.IsLocallyStableHarmonicMap).",
+     "hypotheses": [
+      "as in 4.1",
+      "Ω ⊆ M open"
+     ],
+     "locator": {
+      "source": "KS24",
+      "where": "§2, p. 12 (ind_E, ind_E(u; Ω) — display lacks 'max' — stable, locally stable)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:3.2",
+      "roadmap:RiemannianGeometry R5c"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.energyIndex_eq_card_neg_eigenvalues",
+       "role": "equivalent form",
+       "statement": "For smooth u on closed M, ind_E(u) is the number of negative eigenvalues of ∇*∇ − Σ_i R^N(·, du e_i)du e_i on u*TN (RiemannianGeometry R5c)."
+      },
+      {
+       "name": "TauCeti.energyIndexOn_mono",
+       "role": "monotonicity",
+       "statement": "ind_E(u; Ω) is monotone in Ω and ind_E(u) = sup over relatively compact Ω."
+      },
+      {
+       "name": "TauCeti.energyIndexOn_eq_W120",
+       "role": "equivalence",
+       "statement": "Using V(u) ∩ W^(1,2)_0(Ω, ℝ^L) (KS24's form) gives the same index."
+      }
+     ],
+     "tests": [
+      {
+       "name": "nonpositive_curvature",
+       "kind": "computation",
+       "statement": "Smooth harmonic maps into nonpositively curved N are stable: −sec(v, X)|v ∧ X|² ≥ 0."
+      },
+      {
+       "name": "minimizer",
+       "kind": "compatibility",
+       "statement": "A minimizer of E among compactly supported perturbations is stable."
+      },
+      {
+       "name": "equator_unstable",
+       "kind": "computation",
+       "statement": "The equator S¹ → S² has ind_E ≥ 1 (4.1)."
+      },
+      {
+       "name": "constant",
+       "kind": "degenerate",
+       "statement": "Constant maps: Q_u(v) = ∫|dv|² ≥ 0, stable."
+      },
+      {
+       "name": "sphere_identity",
+       "kind": "computation",
+       "statement": "id of S²: Q(v) = ∫(|dα|² + |δα|² − 2|α|²) by Bochner with Ric = g; first Hodge eigenvalue on 1-forms is 2, so stable with 6-dimensional kernel (conformal fields)."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "definition",
+     "name": "TauCeti.IsStationaryHarmonicMap",
+     "statement": "A weakly harmonic u ∈ W^(1,2)_loc(M, N) is stationary if ∫(½|du|² div X − Σ_(i,j)⟨du(e_i), du(e_j)⟩⟨∇_(e_i)X, e_j⟩) dv_g = 0 for every compactly supported smooth vector field X (TauCeti.IsStationaryHarmonicMap); equivalently the stress–energy tensor S_u = ½|du|²g − u*h (TauCeti.stressEnergyTensor) is weakly divergence-free, or u is critical for domain variations u ∘ Φ_t.",
+     "hypotheses": [
+      "as in 2.2 (weak maps, N ⊂ ℝ^L compact)",
+      "X smooth with compact support"
+     ],
+     "locator": {
+      "source": "KS24",
+      "where": "(2.2), p. 11"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:3.1",
+      "roadmap:DifferentialGeometry Layer 3",
+      "roadmap:DifferentialGeometry 12.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.isStationaryHarmonicMap_iff_deriv_domain",
+       "role": "equivalent form",
+       "statement": "Stationary iff d/dt E(u ∘ Φ_t; K)|₀ = 0 for flows of X supported in compact K; the derivative is minus the defining integral."
+      },
+      {
+       "name": "TauCeti.isStationaryHarmonicMap_iff_div_stressEnergy",
+       "role": "equivalent form",
+       "statement": "Stationary iff S_u is weakly divergence-free."
+      }
+     ],
+     "tests": [
+      {
+       "name": "smooth_harmonic",
+       "kind": "compatibility",
+       "statement": "C² harmonic maps are stationary: div S_u = −⟨τ(u), du⟩."
+      },
+      {
+       "name": "interval",
+       "kind": "degenerate",
+       "statement": "On an interval, domain criticality is |u′|² constant a.e.; weakly harmonic curves are geodesics, hence all stationary."
+      },
+      {
+       "name": "surface_hopf",
+       "kind": "compatibility",
+       "statement": "For dim M = 2, stationary iff the Hopf differential is weakly holomorphic."
+      },
+      {
+       "name": "hedgehog",
+       "kind": "computation",
+       "statement": "x/|x| on B³: S_u = x̂x̂ᵀ/r², divergence-free off 0, zero flux through small spheres, so stationary."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Free boundary and spectral index",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "TauCeti.IsFreeBoundaryHarmonicMap",
+     "statement": "M is the closure of a relatively compact smooth domain in a Riemannian manifold, each component of M meeting ∂M, with outward normal ν; Γ ⊂ N a closed embedded submanifold. (a) A map smooth up to the boundary is free-boundary harmonic for Γ if harmonic, u(∂M) ⊆ Γ and ∂_ν u ⊥ T_uΓ on ∂M (TauCeti.IsFreeBoundaryHarmonicMap). (b) For Γ = S^k ⊂ ℝ^(k+1): u : M → B^(k+1) with harmonic components, u(∂M) ⊆ S^k and ∂_ν u ∥ u on ∂M (TauCeti.IsFreeBoundaryHarmonicToBall); KS24 Definition 4.17 adds u⁻¹(S^k) = ∂M. (c) A free-boundary minimal map is a weakly conformal map as in (b) from a surface (TauCeti.IsFreeBoundaryMinimalMap).",
+     "hypotheses": [
+      "M as in RiemannianGeometry R5e (relatively compact smooth domain, every component meets the boundary)",
+      "N Riemannian, Γ ⊂ N closed embedded submanifold",
+      "maps smooth up to the boundary"
+     ],
+     "locator": {
+      "source": "KS24",
+      "where": "Definition 4.17, p. 48; KS24b §2.4, p. 16"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.4",
+      "roadmap:DifferentialGeometry 12.5",
+      "roadmap:PDE §3.2",
+      "roadmap:RiemannianGeometry R5e"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.isFreeBoundaryHarmonicMap_iff_critical",
+       "role": "equivalent form",
+       "statement": "(a) iff u is critical for E among smooth maps with u(∂M) ⊆ Γ."
+      },
+      {
+       "name": "TauCeti.IsFreeBoundaryHarmonicToBall.isFreeBoundaryHarmonicMap",
+       "role": "implication",
+       "statement": "(b) is (a) for Γ = S^k with values in the closed ball."
+      },
+      {
+       "name": "TauCeti.IsFreeBoundaryHarmonicToBall.preimage_sphere_eq_iff",
+       "role": "equivalence",
+       "statement": "For connected M, u⁻¹(S^k) = ∂M iff u is nonconstant; then ∂_ν u = λu with λ = ⟨∂_ν u, u⟩ > 0 smooth (strong maximum principle and Hopf lemma, PDE §3.2)."
+      },
+      {
+       "name": "TauCeti.IsFreeBoundaryHarmonicToBall.energy_eq",
+       "role": "equation",
+       "statement": "E(u) = ½∫_(∂M)|∂_ν u|."
+      }
+     ],
+     "tests": [
+      {
+       "name": "disc_identity",
+       "kind": "computation",
+       "statement": "id of the closed unit disc into B²: ∂_ν x = x."
+      },
+      {
+       "name": "constant",
+       "kind": "non-example",
+       "statement": "A constant map to a point of S^k satisfies (b) (∂_ν u = 0) but not u⁻¹(S^k) = ∂M."
+      },
+      {
+       "name": "steklov_components",
+       "kind": "computation",
+       "statement": "|∂_ν u| ≡ σ ⇒ nonzero components are Steklov eigenfunctions for σ; (x, y, 0) : D² → B³ has σ = 1."
+      },
+      {
+       "name": "hopf_lemma_weight",
+       "kind": "computation",
+       "statement": "Δ|u|² = 2|du|² ≥ 0, |u|² ≤ 1: interior maximum forces |du| = 0; for nonconstant u, ∂_ν|u|² > 0, so |∂_ν u| = ⟨∂_ν u, u⟩ > 0."
+      },
+      {
+       "name": "green",
+       "kind": "computation",
+       "statement": "∫|du|² = ∫_(∂M)⟨u, ∂_ν u⟩ − ∫⟨u, Δu⟩ = ∫_(∂M) λ; holds for constants (0 = 0)."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "TauCeti.spectralIndex",
+     "statement": "(a) For harmonic u : (M, g) → S^k on closed M, ind_S(u) is the number of negative eigenvalues of L_u = Δ⁺ − |du|² on functions, a scalar Schrödinger operator of RiemannianGeometry R5c (TauCeti.spectralIndex). (b) For nonconstant free-boundary harmonic u : M → B^(k+1) (5.1 (b)) on compact connected M, ind_S(u) = #{j ≥ 0 : σ_j(ρ_u) < 1} for ρ_u = |∂_ν u| (smooth, positive by 5.1) and RiemannianGeometry R5e's σ_j indexed from σ_0 = 0 (TauCeti.freeBoundarySpectralIndex).",
+     "hypotheses": [
+      "(a) M closed, u harmonic into S^k",
+      "(b) M compact connected with boundary as in 5.1, u nonconstant as in 5.1 (b)"
+     ],
+     "locator": {
+      "source": "KS24",
+      "where": "Definition 4.8, p. 41; Definition 4.17, pp. 48–49; KS24b §§2.3–2.4, pp. 14–16"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:4.2",
+      "target:5.1",
+      "roadmap:RiemannianGeometry R5c",
+      "roadmap:RiemannianGeometry R5e"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.spectralIndex_isometry",
+       "role": "invariance",
+       "statement": "ind_S is unchanged under isometries of S^k, B^(k+1) and M."
+      },
+      {
+       "name": "TauCeti.spectralIndex_components_kernel",
+       "role": "property",
+       "statement": "In (a), the components of nonconstant u lie in the 0-eigenspace of L_u (τ(u) = 0 reads Δ⁺u = |du|²u)."
+      },
+      {
+       "name": "TauCeti.freeBoundarySpectralIndex_eq_ks24",
+       "role": "equivalent form",
+       "statement": "ind_S(u) = m iff σ_(m−1)(ρ_u) < σ_m(ρ_u) = 1 (KS24 Definition 4.17), since the components are eigenfunctions for 1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant",
+       "kind": "degenerate",
+       "statement": "Constant map on closed M: L_u = Δ⁺, ind_S = 0."
+      },
+      {
+       "name": "sphere_identity",
+       "kind": "computation",
+       "statement": "id of Sⁿ: |du|² = n, eigenvalues of L_u are −n (1), 0 (n + 1), n + 2, …: ind_S = 1; for n = 2 ind_E = 0."
+      },
+      {
+       "name": "disc",
+       "kind": "computation",
+       "statement": "id of the unit disc: ρ_u = 1, Steklov eigenvalues 0, 1, 1, 2, 2, …: ind_S = 1."
+      },
+      {
+       "name": "disc_in_B3",
+       "kind": "computation",
+       "statement": "(x, y, 0) : D² → B³: ρ_u = 1, ind_S = 1."
+      },
+      {
+       "name": "indexing",
+       "kind": "non-example",
+       "statement": "Indexing Steklov eigenvalues from 1 would give ind_S = 0 for the disc."
+      },
+      {
+       "name": "closed_surface_ks24b",
+       "kind": "compatibility",
+       "statement": "On a closed surface, ind_S(u) = #{j ≥ 0 : λ_j(M, g_u) < 2} for g_u = ½|du|²g (min-max), so ind_S = 1 iff λ₁(M, g_u) = 2 (KS24b §2.3, p. 14)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "The harmonic map heat flow",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "TauCeti.IsClassicalHarmonicMapHeatFlow",
+     "statement": "For Riemannian manifolds (M, g), (N, h), T ∈ (0, ∞] and continuous u₀ : M → N, a classical solution is a continuous u : M × [0, T) → N with u(·, 0) = u₀, C¹ on M × (0, T), each u(·, t) C² with ∇du(t) jointly continuous, and ∂_t u = τ(u(t)) (TauCeti.IsClassicalHarmonicMapHeatFlow).",
+     "hypotheses": [
+      "(M, g), (N, h) Riemannian manifolds",
+      "T ∈ (0, ∞]",
+      "u₀ continuous"
+     ],
+     "locator": {
+      "source": "JLS25",
+      "where": "(1.1)–(1.2), pp. 1–2; JL22 (1.2), p. 2 (equivariant reduction)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1",
+      "target:2.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.IsClassicalHarmonicMapHeatFlow.restrict",
+       "role": "restriction",
+       "statement": "Restriction to [0, T′), time translation and isometries of M and N preserve classical solutions."
+      },
+      {
+       "name": "TauCeti.IsClassicalHarmonicMapHeatFlow.extrinsic",
+       "role": "equivalent form",
+       "statement": "For N ⊂ ℝ^L, ∂_t u = Δ_g u − tr_g II_N(du, du)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "energy_identity",
+       "kind": "computation",
+       "statement": "Smooth solutions on closed M: d/dt E(u(t)) = −∫|∂_t u|²."
+      },
+      {
+       "name": "stationary",
+       "kind": "compatibility",
+       "statement": "Time-independent solutions are the harmonic maps."
+      },
+      {
+       "name": "flat_target",
+       "kind": "degenerate",
+       "statement": "N = ℝ^L: the heat equation componentwise."
+      },
+      {
+       "name": "corotational_reduction",
+       "kind": "computation",
+       "statement": "Ψ = (sin u cos kθ, sin u sin kθ, cos u): |∇Ψ|² = u_r² + k² sin²u/r², flow u_t = u_rr + u_r/r − k² sin(2u)/(2r²), energy 2π∫½(u_r² + k² sin²u/r²) r dr (JL22 (1.2))."
+      },
+      {
+       "name": "bubble_energy",
+       "kind": "computation",
+       "statement": "Q = 2 arctan(r^k): rQ_r = k sin Q, stationary, energy 2πk∫₀^π sin Q dQ = 4πk."
+      },
+      {
+       "name": "singular_ricci_flows",
+       "kind": "compatibility",
+       "statement": "For time-independent metrics, SingularRicciFlows §5.1's ∂_t χ = Δ_(g′,g)χ for χ : (M′, g′) → (M, g) is this flow with source (M′, g′)."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "TauCeti.IsStruweSolution",
+     "statement": "For M a closed surface and N ⊂ ℝ^L compact, or M = ℝ² and N = S²: V^T_τ is the set of measurable u : [τ, T] × M → N with sup_t E(u(t)) + ∫_τ^T(‖∂_t u‖²_(L²) + ‖∇²u‖²_(L²)) dt < ∞ (TauCeti.struweClass), V^T = V^T_0; on ℝ² the energy class is H¹(ℝ²; S²) ⊆ Ḣ¹(ℝ²; ℝ³) with |u| = 1 a.e. A Struwe solution on [0, T₊) with initial value u₀ of finite energy lies in V^T for every T < T₊, satisfies ∂_t u = Δ_g u − tr_g II_N(u)(du, du) a.e., and t ↦ u(t) − u₀ is continuous into L² vanishing at 0 (TauCeti.IsStruweSolution); it is maximal if no Struwe solution on a longer interval restricts to it (TauCeti.IsMaximalStruweSolution).",
+     "hypotheses": [
+      "M a closed surface and N ⊂ ℝ^L compact, or M = ℝ² and N = S² ⊂ ℝ³",
+      "u₀ of finite energy"
+     ],
+     "locator": {
+      "source": "JLS25",
+      "where": "§2.2.1, p. 11, Theorem 2.7 and Remark 2.8; §1, pp. 1–2 (energy class); Str85 Theorem 4.1 (uncertified)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.2",
+      "target:6.1",
+      "roadmap:SobolevMapsBetweenManifolds §4.1",
+      "roadmap:SobolevMapsBetweenManifolds §10.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.struweClass_restrict",
+       "role": "restriction",
+       "statement": "Restricting a map in V^T_τ to [σ, S] ⊆ [τ, T] gives a map in V^S_σ."
+      },
+      {
+       "name": "TauCeti.IsClassicalHarmonicMapHeatFlow.mem_struweClass",
+       "role": "inclusion",
+       "statement": "On a closed surface, a classical solution whose ∂_t u and ∇²u extend continuously to M × [0, T′] lies in V^(T′)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "bubble_in_class",
+       "kind": "computation",
+       "statement": "Ψ with u = Q is in V^T for every T: energy 4πk, ∂_t Ψ = 0, ∇²Ψ ∈ L² (smooth at 0, decay r^(−k−2) at ∞)."
+      },
+      {
+       "name": "harmonic_stationary",
+       "kind": "compatibility",
+       "statement": "On a closed surface a harmonic u₀ gives the Struwe solution u(t) = u₀ with T₊ = ∞."
+      },
+      {
+       "name": "initial_value",
+       "kind": "computation",
+       "statement": "‖u(t) − u(s)‖_(L²) ≤ |t − s|^(1/2)(∫_s^t ‖∂_t u‖²)^(1/2), so the initial condition makes sense."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Two-valued forms and maps into ℝ-trees",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "TauCeti.TwoValuedSection",
+     "statement": "For a real vector bundle E → M with a continuous fibre metric and U ⊆ M open, E/±1 is the fibrewise quotient with the quotient topology and fibre metric d([a], [b]) = min(|a − b|, |a + b|); a two-valued section over U is a continuous section of E/±1 over U (TauCeti.TwoValuedSection), C^k near a point if it has a C^k local lift ±s there, with |v| well defined. A nowhere-zero v has a sign cover {(x, a) : [a] = v(x)} → U, a two-sheeted covering (TauCeti.TwoValuedSection.signCover); v lifts iff it is trivial; with I_v its real line bundle, v is a section of E ⊗ I_v.",
+     "hypotheses": [
+      "E → M real vector bundle with IsContinuousRiemannianBundle",
+      "U ⊆ M open"
+     ],
+     "locator": {
+      "source": "HWZ26",
+      "where": "(5) and §3, p. 7; TW20 p. 1 (the line bundle I and v as an I-twisted form)"
+     },
+     "prerequisites": [
+      "mathlib:IsContinuousRiemannianBundle",
+      "mathlib:IsCoveringMap"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.TwoValuedSection.continuous_iff",
+       "role": "equivalent form",
+       "statement": "v is continuous iff |v| is continuous and v has continuous local lifts near points where it is nonzero."
+      },
+      {
+       "name": "TauCeti.TwoValuedSection.pullback",
+       "role": "functoriality",
+       "statement": "Two-valued sections pull back along smooth maps and restrict to open subsets."
+      },
+      {
+       "name": "TauCeti.TwoValuedSection.lift_iff_signCover_trivial",
+       "role": "equivalence",
+       "statement": "A nowhere-zero v lifts to a section of E iff its sign cover is trivial."
+      }
+     ],
+     "tests": [
+      {
+       "name": "single_valued",
+       "kind": "degenerate",
+       "statement": "A section s gives [s] with trivial sign cover."
+      },
+      {
+       "name": "square_root",
+       "kind": "computation",
+       "statement": "On ℂ∖{0}, z ↦ ±(Re √z, Im √z): |v| = |z|^(1/2), holonomy −1."
+      },
+      {
+       "name": "metric",
+       "kind": "computation",
+       "statement": "d([a], [b]) = 0 iff b = ±a; the quotient map is 1-Lipschitz on fibres."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "TauCeti.IsZ2HarmonicOneForm",
+     "statement": "For a Riemannian n-manifold M without boundary, a ℤ/2 harmonic 1-form is (Z, v) with Z ⊊ M closed and v a two-valued section of T*M over M ∖ Z such that (i) locally on M ∖ Z, v = ±α with α nowhere zero, dα = 0, d*α = 0 (any local orientation); (ii) ∫_(U∖Z)|v|² and ∫_(U∖Z)|∇v|² are finite for relatively compact open U; (iii) ∫_(B_r(x))|v|² < C r^(n+ε) for x ∈ Z and r < min(1, inj(x)) (TauCeti.IsZ2HarmonicOneForm). Non-trivial: nonzero and not ±α for a single-valued α on M ∖ Z; singular at p: no neighbourhood U of p with a continuous α on U ∖ Z and v = ±α; singular: singular at some point (TauCeti.IsZ2HarmonicOneForm.IsNontrivial, .IsSingular).",
+     "hypotheses": [
+      "(M, g) Riemannian n-manifold without boundary, possibly noncompact or incomplete"
+     ],
+     "locator": {
+      "source": "HWZ26",
+      "where": "Definition 3.1 and Example 3.2, p. 7; p. 3 (non-trivial, singular); TW20 p. 1"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "roadmap:HopfRinow Layer 2",
+      "tauceti:TauCeti.SmoothForm.codifferential",
+      "tauceti:TauCeti.SmoothForm.exists_local_harmonic_primitive",
+      "tauceti:TauCeti.Manifold.injectivityRadiusAt",
+      "tauceti:TauCeti.Manifold.laplaceBeltrami"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.isZ2HarmonicOneForm_iff_local_harmonic",
+       "role": "equivalent form",
+       "statement": "(i) is independent of the local orientation and equivalent to v = ±df on small balls for a harmonic f with df ≠ 0."
+      },
+      {
+       "name": "TauCeti.IsZ2HarmonicOneForm.IsSingular.isNontrivial",
+       "role": "implication",
+       "statement": "Singular implies non-trivial."
+      }
+     ],
+     "tests": [
+      {
+       "name": "three_halves",
+       "kind": "computation",
+       "statement": "ℝ³ = ℂ × ℝ, Z = {0} × ℝ, v = ±d Re(z^(3/2)): |v| = (3/2)|z|^(1/2), ∫_(B_r)|v|² ≤ 3πr⁴ (ε = 1), |∇v|² ~ |z|⁻¹, monodromy −1, singular along Z."
+      },
+      {
+       "name": "harmonic_form",
+       "kind": "compatibility",
+       "statement": "A nonzero harmonic 1-form α on compact M gives (Z, ±α) with ε = 2."
+      },
+      {
+       "name": "klein_bottle",
+       "kind": "computation",
+       "statement": "TauCeti.FlatKleinBottle: glide pulls dy to −dy, translation fixes it; ±dy descends, Z = ∅, holonomy −1: non-trivial and nowhere singular."
+      },
+      {
+       "name": "quadratic_differential",
+       "kind": "compatibility",
+       "statement": "±Re √q for holomorphic q on a Riemann surface (HWZ26 Example 3.2); the first test is q = (9/4)z dz² times ℝ."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "definition",
+     "name": "TauCeti.mapRegularSet",
+     "statement": "For a Riemannian n-manifold Ω without boundary, a complete ℝ-tree T and u : Ω → T, p is regular if u(B_r(p)) lies in a geodesic (isometric image of an interval) for some r > 0, singular otherwise; R(u) is open, S(u) = Ω ∖ R(u) closed (TauCeti.mapRegularSet, TauCeti.mapSingularSet). For harmonic u (2.3), on a ball in R(u), u = ι ∘ f with f harmonic, and ∇u = ±df is a well-defined two-valued section of T*Ω over R(u) (TauCeti.treeMapGradient), with |∇u|² = |df|² for the constant of 1.2.",
+     "hypotheses": [
+      "(Ω, g) Riemannian n-manifold without boundary",
+      "T complete ℝ-tree (ContinuumRandomTrees §1.1)",
+      "u harmonic for the gradient"
+     ],
+     "locator": {
+      "source": "HWZ26",
+      "where": "Definition 5.3, p. 17; §5.3, Theorem 5.15, p. 20; GS92 §6, p. 225; GS92 Theorem 6.4"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.3",
+      "target:7.1",
+      "target:7.2",
+      "roadmap:ContinuumRandomTrees §1.1",
+      "tauceti:TauCeti.IsGeodesicSpace"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.mapRegularSet_comp",
+       "role": "invariance",
+       "statement": "R(u ∘ ψ) = ψ⁻¹R(u) for diffeomorphisms ψ; R(φ ∘ u) = R(u) for isometries φ of T."
+      },
+      {
+       "name": "TauCeti.isOpen_mapRegularSet",
+       "role": "topology",
+       "statement": "R(u) is open and S(u) closed."
+      },
+      {
+       "name": "TauCeti.treeMapGradient_norm_sq",
+       "role": "equation",
+       "statement": "|∇u|² = |df|² on R(u); with HWZ26's constant it would be |df|²/n."
+      }
+     ],
+     "tests": [
+      {
+       "name": "line",
+       "kind": "degenerate",
+       "statement": "T a line: every point regular, u a harmonic function."
+      },
+      {
+       "name": "dimension_one",
+       "kind": "degenerate",
+       "statement": "One-dimensional Ω: every point of a harmonic u is regular."
+      },
+      {
+       "name": "tripod",
+       "kind": "computation",
+       "statement": "z ↦ point of the tripod at distance (2/3)|Re z^(3/2)| on the prong of its sector (rays arg z ∈ {π/3, π, 5π/3}): every z ≠ 0 regular, 0 singular."
+      },
+      {
+       "name": "tripod_gradient",
+       "kind": "computation",
+       "statement": "In the tripod, ∇u = ±Re(z^(1/2) dz) and |∇u|² = |z|: 7.2's planar form scaled by 2/3."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SobolevMapsBetweenManifolds",
+   "sections": [
+    "§4.1",
+    "§4.8",
+    "§5.1",
+    "§5.4",
+    "§9.2",
+    "§10.1",
+    "§10.4"
+   ],
+   "what": "Vector-valued and intrinsic Sobolev maps, the colocal weak differential, the operator-norm convention, the nearest-point retraction, tangency and the extrinsic/intrinsic comparison."
+  },
+  {
+   "roadmap": "RiemannianGeometry",
+   "sections": [
+    "Conventions",
+    "R3",
+    "R5a",
+    "R5c",
+    "R5e",
+    "MinimalSurfaces §6.3b",
+    "MinimalSurfaces §6.3c",
+    "MinimalSurfaces §6.3d",
+    "Surfaces §5.1"
+   ],
+   "what": "Curvature and Laplacian conventions, index forms, second fundamental forms, Schrödinger operators, weighted Steklov eigenvalues, branched minimal immersions (m ≥ 3) and their area index, conformal invariance of the scalar Dirichlet energy."
+  },
+  {
+   "roadmap": "HopfRinow",
+   "sections": [
+    "Layer 1",
+    "Layer 2"
+   ],
+   "what": "The geodesic flow, the exponential map and normal neighbourhoods."
+  },
+  {
+   "roadmap": "DifferentialGeometry",
+   "sections": [
+    "Layer 3",
+    "12.3",
+    "12.4",
+    "12.5"
+   ],
+   "what": "Flows, divergence and Laplace–Beltrami, the Riemannian measure, the divergence theorem and outward normal."
+  },
+  {
+   "roadmap": "TeichmullerGeometry",
+   "sections": [
+    "§0.1",
+    "§0.4",
+    "§1.2",
+    "§4.5"
+   ],
+   "what": "Quadratic differentials, markings, Teichmüller space and uniformization."
+  },
+  {
+   "roadmap": "PseudoholomorphicCurveAnalysis",
+   "sections": [
+    "§2.4"
+   ],
+   "what": "Riemann surfaces and isothermal coordinates."
+  },
+  {
+   "roadmap": "Poincare3D",
+   "sections": [
+    "§9.5"
+   ],
+   "what": "Branched minimal spheres in surface targets (the m = 2 case for spheres)."
+  },
+  {
+   "roadmap": "PDE",
+   "sections": [
+    "§3.2"
+   ],
+   "what": "Strong maximum principle and Hopf boundary lemma."
+  },
+  {
+   "roadmap": "SingularRicciFlows",
+   "sections": [
+    "§5.1"
+   ],
+   "what": "Harmonic map heat flow between families of metrics, for a comparison test."
+  },
+  {
+   "roadmap": "ContinuumRandomTrees",
+   "sections": [
+    "§1.1",
+    "§1.3"
+   ],
+   "what": "Real trees, segments and the four-point condition."
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§1.1",
+    "§3.3",
+    "Layer 6"
+   ],
+   "what": "CAT(0) via the CN inequality, nearest-point projections, and the planned addition that four-point geodesic spaces are CAT(0)."
+  }
+ ],
+ "consumers": [],
+ "gaps": [
+  {
+   "slug": "four-point-cat-zero",
+   "title": "Geodesic spaces with the four-point condition are CAT(0)",
+   "neededBy": [
+    "2.3",
+    "7.3"
+   ],
+   "detail": "Every geodesic pseudometric space satisfying Gromov's four-point condition d(x, y) + d(z, w) ≤ max(d(x, z) + d(y, w), d(x, w) + d(y, z)) is CAT(0) in the sense of TauCeti.IsCATZeroSpace. Route: for a metric midpoint m of x, y and any z, the condition gives d(z, m) ≤ max(a, b) − c/2 (a = d(z, x), b = d(z, y), c = d(x, y)); for a ≥ b, (a − c/2)² ≤ (a² + b²)/2 − c²/4 is (a − c)² ≤ b². The Examples of CATZeroSpaces Layer 1 record this argument as a remark, not a target; the addition states it in Layer 6. With ContinuumRandomTrees §1.3 it makes complete ℝ-trees Hadamard spaces.",
+   "needs": "The statement that a geodesic pseudometric space satisfying Gromov's four-point condition is CAT(0).",
+   "supplier": "CATZeroSpaces",
+   "section": "Layer 6: examples"
+  }
+ ]
+}
