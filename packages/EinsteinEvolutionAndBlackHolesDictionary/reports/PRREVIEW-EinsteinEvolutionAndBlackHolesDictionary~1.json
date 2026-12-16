@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EinsteinEvolutionAndBlackHolesDictionary~1",
+  "head": "7c2638033490f638fef7e64e6e0f8c9db957be97",
+  "pr": 6692,
+  "folder": "EinsteinEvolutionAndBlackHolesDictionary",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Seeded sample of 15 targets (1.1, 2.1, 2.2, 3.1-3.5, 4.1-4.3, 5.2, 5.4, 6.1, 6.2) checked at about 45 locators in 18 sources (AKU26, Hin18, HV18, Hin26, CK26, Kom13, Daf05, DR08, An25, RSR23, Luk12, Luk18, Sbi16, Sbi26, CCH12, CD03, Vis07, SRVdM26). Adversarial pass recomputed every sampled Check and the three headlines: KNdS and Kerr-star Einstein-Maxwell-Lambda residuals at 5 parameter sets <= 1e-13 with failing negative controls, Kerr-Schild pull-backs ~1e-15, determinant, tortoise, affine lengths, mass law, thresholds. Suggested.lean elaborates with only 10 sorry warnings, no set_option, no sorried data; one-tactic probe closes none of the 10 theorems. Supplier addition WaveEquationsOnLorentzianManifolds 10.4 reviewed and recomputed; 72 supplier citations (38 sections) resolved with content checked. depcheck: 37 roadmaps, 143 edges, 0 problem(s). Overlap with main, #5417 and #6394: nothing shared. Small corrections: Kommemi's neutral model keeps a mass term (1.2); PR description has two unfinished lists. Format note: Layer 10 Dependencies of the supplier omit LorentzianGeometry 1.1-1.2. Source issues: Vis07 (32)/(34) sign, RSR23 Def 1.1 uniqueness gap.",
+  "text": "c237ef15564e20f4",
+  "supplier_gaps": "add"
+ }
+}
