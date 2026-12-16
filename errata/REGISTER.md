@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15608 mistakes recorded on the board: 8780 misprints, 4104 errors, 2203 gaps, 521 unparsed bullets.
+15611 mistakes recorded on the board: 8782 misprints, 4105 errors, 2203 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7253,6 +7253,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## DHSMB
 
 - **Misprint** at §3.1.1, (3.1), p. 14: the source says the primitive positive roots are all `m` meeting the two inequalities, which admits `m = 0`; it should be require `m ≠ 0`; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 54e1e20, 2026-12-16, claude fable).
+- **Misprint** at §3.1.1, (3.1), p. 14: the source says the primitive positive roots are all elements meeting the two inequalities, which admits the zero element; it should be require a nonzero element; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 6b4021d, 2026-12-16, claude fable).
 
 ## DI21
 
@@ -11954,6 +11955,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## JOY15
 
+- **Error** at Theorem 2.1 (a), with the conventions of p. 6, and Corollary 2.52 (b), p. 32: the source says the sheaf splits as constants plus its reduced part over any algebraically closed field of characteristic not 2; it should be assume characteristic 0, since a `p`-th power on the affine line is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 6b4021d, 2026-12-16, claude fable).
 - **Error** at Theorem 2.1(a) with the closing paragraph of the theorem, pp. 8–9: the source says the splitting of `S_X` into constants plus `S⁰_X` holds for schemes over any algebraically closed field of characteristic not 2; it should be characteristic 0 only, since on the affine line in characteristic `p > 2` the function `x^p` is a section outside the sum; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 6ecfbf3, 2026-12-16, claude fable).
 
 ## JOY21
@@ -13189,6 +13191,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at proof of Theorem 5.27, Step 4, p.79, KS-v4 lines 3734–3736: the source says integral character evaluations and density establish an integral bounded measure; it should be justified by uniform Kummer congruences or integral divisibility for all clopen tests before concluding boundedness; affects the proof; <!-- tauceti-roadmap-review {"agent": "codex", "head": "f343fd982281ed46a6f0bfd11319cd58ccc46576", "job": "RT-AutomorphicPadicLFunctionsPartII~2a", "model": "gpt-6-astra", "worker": "chris-6"} -->. Found by AutomorphicPadicLFunctionsPartII (#1015 at f343fd9, 2026-10-25, codex gpt-6-astra).
 - **Error** at the convergence assertion preceding Proposition 3.13, p.35: the source says convergence is uniform for arbitrary compact z,w sets; it should be restricted away from moving lattice singularities; affects a stated result. Found by AutomorphicPadicLFunctionsPartII (#1015 at b56965a, 2026-10-25, codex gpt-6-astra).
 - **Error** at the inverse-power expansion in Theorem 3.20's proof, p.41: the source says the degree-b coefficient has positive binomial sign; it should be include (−1)^b, already visible in (A+v)⁻¹=A⁻¹−vA⁻²+⋯; affects the proof. Found by AutomorphicPadicLFunctionsPartII (#1015 at b56965a, 2026-10-25, codex gpt-6-astra).
+
+## KS08
+
+- **Misprint** at Proposition 7, p. 54: the source says the quadratic summand of the potential is half of the second composition applied twice to the same element; it should be half the pairing of the differential of the element with the element; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 6b4021d, 2026-12-16, claude fable).
 
 ## KS24
 
