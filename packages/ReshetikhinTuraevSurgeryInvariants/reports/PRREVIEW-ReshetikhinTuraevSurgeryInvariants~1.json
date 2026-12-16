@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReshetikhinTuraevSurgeryInvariants~1",
+  "head": "b1a974b9eb74c5b6776e8e9f4c813d098abb4b38",
+  "pr": 6675,
+  "folder": "ReshetikhinTuraevSurgeryInvariants",
+  "date": "2026-12-16",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Sample 0.1, 0.2, 1.1, 1.2, 2.1 checked against Sozer-Virelizier arXiv:2401.10587v1 (2.8, 4.1-4.3, Theorem 4.1) and Turaev-Virelizier arXiv:1006.3501v5 (11.1, 13.2); Kirby 1978 and Reshetikhin-Turaev 1991 paywalled, not verifiable. All formulas and Checks recomputed (Vec, semion). Eight supplier citations resolved on main; FourManifolds 1.4-1.5 found to own the Kirby moves (R01); converse Kirby theorem without statement, route or needs (R02); no Suggested.lean (R03, the one automatic check that failed, real); false sentence in 2.1 (R04). Dependency check: 0 problems. No elaboration possible.",
+  "text": "6c555ee7afc1d9c6",
+  "supplier_gaps": "add"
+ }
+}
