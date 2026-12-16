@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CollatzFiniteItineraries~2",
+  "head": "caa7a9148e3e5686b73c9b2b1d68b2a45db2c671",
+  "pr": 6534,
+  "folder": "CollatzFiniteItineraries",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since caa7a91; this round checked the pull request's title and description against the head: no sentence contradicted (three layers, Checks in all seven sections, six sorry bodies, Lean v4.37.0-rc1, Mathlib 9a422c5b), journal references confirmed in publisher metadata, Everett not readable. Recomputed 1.2 (432 families), 2.3 (17,949 instances), the factor inequality at 500/473/474, the below-500 table (max 91 at 327) and the deadline. Elaboration: six sorry warnings only. Dependency check: 0 problems. One automatic check failed (undeclared name in code font), kept as a format note. The previous review had no findings; its six small corrections and two format notes are carried, none blocking.",
+  "text": "df2b9bea7b9e03dc",
+  "supplier_gaps": "add"
+ }
+}
