@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaChainsAndFrobeniusPrimeSums~21",
+  "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/ThetaChainsAndFrobeniusPrimeSums",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 2eed295. Checked the corrected spread bound U_F of 10.4 against the four brackets of its route (9.1 (d), GluedTargetAndDivisionInequality 8.23 (a), (b), 9.4 (c), 9.2 (b), (c)): it is their exact sum. Checked the new bound U_F <= C_*(12y+5)E + 1 <= 13C_*yE + 1 of 10.5 and the rest of its route: the conclusion x^{3e}E is unchanged, y >= 5 follows from 200(1+C_*)(1+c_H) <= y. Checked the affected text (every mention of U_F/u_F, the 10.5 ledger, the Suggested.lean docstring) and the supplier citations of 10.4 and 10.5 (9 rows, all found and stating what is used). Seeded sample: 10.4 and 10.5 checked in the changed text; the other sampled targets are untouched. Previous review: C01 repaired by the description; N01-N03 refer to text of #3027 that this head lacks, except for the uncited Gross of 9.1, now an untouched-text format note. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with the two sorry warnings only; #3027 changes the same two lines identically, so the heads do not conflict in this folder.",
+  "text": "065586633c86bc90",
+  "supplier_gaps": "add"
+ }
+}
