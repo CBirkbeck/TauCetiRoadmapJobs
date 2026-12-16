@@ -97,6 +97,7 @@ KTheoryLowDegrees
 K2SymbolsBrauer
 KTheoryFiniteLocalFields
 MotivesAndAlgebraicCycles
+MotivicHomotopyAndCobordismDictionary
 ArithmeticDirichletSeriesPartII
 ProbabilisticAndMetricNumberTheoryPartII
 AutomorphicLFunctionsAndLocalFactors
