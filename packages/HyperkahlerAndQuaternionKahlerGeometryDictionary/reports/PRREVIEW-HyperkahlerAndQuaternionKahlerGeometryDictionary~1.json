@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperkahlerAndQuaternionKahlerGeometryDictionary~1",
+  "head": "4c4ca03ad0b0c50982975388fce1cca7efe6598d",
+  "pr": 6774,
+  "folder": "HyperkahlerAndQuaternionKahlerGeometryDictionary",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Seeded sample 0.1, 0.2, 1.1, 1.2, 3.1, 3.2, 4.1, 4.5-4.9, 5.1, 7.1, 7.3 checked against SZ24, CVZ24, CC21, Hei12, HSVZ22, Hit92, Fre99, Hum26, Car11, NY03, KR24 and KS15 at the cited places. Checks recomputed: conventions, the Gibbons-Hawking witness, ALG/ALG*/ALH* computations, special Kahler examples, the Sp(m,1) ball model and curvature (supplier RealSemisimpleLieGroups 5.8), ADHM moment maps and freeness, and a numerical Bogomolny check of the charge-one monopole. Suggested.lean elaborates with sorry-only warnings; all four theorems are substantive and the GH statement forces dimension 3 through the orientation. depcheck: 37 roadmaps, 146 edges, 0 problems. Every supplier citation, including LengthSpaces 3.1/3.5 at open #6314, was found and states what is used. Overlap search found no other owner of the objects; no copying found. Corrections: Hit92 locator in 1.1; host Scope/Ordering do not list 5.8. Note: 5.8 has no source. Eight source issues recorded.",
+  "text": "6fb447688a13cfff",
+  "supplier_gaps": "add"
+ }
+}
