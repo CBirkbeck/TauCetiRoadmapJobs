@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BernoulliBoundsForClassGroupEigenspaces~20",
+  "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/BernoulliBoundsForClassGroupEigenspaces",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 20 changed lines since 2eed295. Checked the CM proviso of 14.1, its first Check and Example, headline (4), the KatoEulerSystems §7.9 contract and the module docstring against KatoEulerSystems §§4.4, 7.2, 7.9 on main and Kato 2004 Theorem 14.2 (p. 235, read on Numdam); the seeded sample falls in the change only at 14.1. Previous C01 repaired. Automatic checks all passed; lake env lean gives only the sorry warning; depcheck 0 problems. Two small corrections (UniformWildKernelBounds gloss of 14.1; merge order with #3027).",
+  "text": "065586633c86bc90",
+  "supplier_gaps": "add"
+ }
+}
