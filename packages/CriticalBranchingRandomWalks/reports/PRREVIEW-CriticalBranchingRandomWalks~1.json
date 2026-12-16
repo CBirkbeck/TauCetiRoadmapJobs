@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CriticalBranchingRandomWalks~1",
+  "head": "67c6f8d51d836ccc9ded4566c20b914cf5fdfda5",
+  "pr": 6628,
+  "folder": "CriticalBranchingRandomWalks",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. All 14 sampled targets (1.1-4.4) read against Biggins-Kyprianou 2004, Chen arXiv 1402.5864v1, Aidekon arXiv 1101.1810v6, Aidekon-Shi arXiv 1102.0217v4 and Boutaud-Maillard arXiv 1902.05330v3 at their locators; every estimate of the proof routes recomputed, the worked example recomputed. Suggested.lean elaborates with 23 sorry warnings and nothing else; all 36 checked signatures compared with the README. Dependency check: 0 problems. Every supplier citation (BranchingRandomWalks, RandomWalksConditionedToStayPositive including the new 4.5-4.6, KestenStigumAndCriticalBranching 1.2) resolved. Automatic checks: LaTeX delimiters and roadmap-module imports are real and are format notes. One small correction: the scope paragraph does not name the open stopping-lines roadmap, whose 4.2 builds the same marked law at a barrier.",
+  "text": "e7fd960242d3081f",
+  "supplier_gaps": "add"
+ }
+}
