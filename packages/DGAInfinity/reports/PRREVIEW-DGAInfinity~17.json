@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGAInfinity~17",
+  "head": "19fc3966bf1f6f61e7c0a0c48f05dcdc72dc42d4",
+  "pr": 6567,
+  "folder": "DGAInfinity",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 43 changed lines since db723a3. Checked: the added section 5.6 (statement, route and three Checks recomputed; a probe statement elaborates against the named Mathlib carriers), the Neeman 1992 locator (Def 0.2, printed p. 548) and journal data read in the source, the two added list lines against the consumer roadmap and the source, duplication against Mathlib, Tau Ceti and the roadmaps on main and at open heads, the record (12 layers kept, no line removed), the description against the head, a trial merge with the conflicting open pull request. The seeded sample lies in untouched, unaffected sections. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning. Previous review's corrections: one partly repaired, the rest carried as non-blocking remarks.",
+  "text": "33f7c839aa880e03",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "19fc3966bf1f6f61e7c0a0c48f05dcdc72dc42d4",
+   "head": "311e255aa6792c09e608b542ba0aa67bbb0460a9",
+   "findings": 2,
+   "lines": 3,
+   "folders": [
+    "DGAInfinity"
+   ],
+   "corrections": true
+  }
+ }
+}
