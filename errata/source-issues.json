@@ -252619,10 +252619,26 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7782917366"
+  },
+  {
+   "kind": "gap",
+   "source": "DimitrovHaidenKatzarkovKontsevich2014",
+   "locator": "Proposition 2.2(a), p. 5",
+   "says": "complexity is submultiplicative for all triples, with values in [0, ∞] and no meaning given to 0·∞",
+   "should": "assume both factors finite, as the triples (k, 0, k) show",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "TriangulatedGenerationAndDecompositionsDictionary",
+   "job": "REV-PKG-TriangulatedGenerationAndDecompositionsDictionary",
+   "board_pr": 36486,
+   "head": "32dd923",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36486#issuecomment-7783400994"
   }
  ],
- "scanned_to": "2026-12-16T19:23:54Z",
- "updated": "2026-12-16T19:27:29Z",
+ "scanned_to": "2026-12-16T19:41:27Z",
+ "updated": "2026-12-16T19:45:11Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
