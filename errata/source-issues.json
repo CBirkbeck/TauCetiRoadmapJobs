@@ -252139,10 +252139,42 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7772677875"
+  },
+  {
+   "kind": "gap",
+   "source": "DimitrovHaidenKatzarkovKontsevich2014",
+   "locator": "Proposition 2.2(a), printed page 5",
+   "says": "complexity is submultiplicative for all three objects",
+   "should": "exclude a zero middle object or read `0 · ∞` as `∞`",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "TriangulatedGenerationAndDecompositionsDictionary",
+   "job": "REV-DESIGN-TriangulatedGenerationAndDecompositionsDictionary",
+   "board_pr": 36198,
+   "head": "ea254e3",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36198#issuecomment-7773603902"
+  },
+  {
+   "kind": "gap",
+   "source": "KuznetsovShinder2025",
+   "locator": "equation (1), printed page 2",
+   "says": "the Mukai bundle of Definition 1.2 gives the decomposition for genus 7 and 9 too",
+   "should": "refer there to the bundles of the earlier work, Definition 1.2 covering even genus only",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "TriangulatedGenerationAndDecompositionsDictionary",
+   "job": "REV-DESIGN-TriangulatedGenerationAndDecompositionsDictionary",
+   "board_pr": 36198,
+   "head": "ea254e3",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36198#issuecomment-7773603902"
   }
  ],
- "scanned_to": "2026-12-16T13:40:58Z",
- "updated": "2026-12-16T14:00:47Z",
+ "scanned_to": "2026-12-16T14:12:35Z",
+ "updated": "2026-12-16T14:22:53Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
