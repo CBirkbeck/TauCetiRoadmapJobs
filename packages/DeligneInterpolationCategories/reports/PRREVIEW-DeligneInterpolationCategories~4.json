@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DeligneInterpolationCategories~4",
+  "head": "592023e716cf43a8ef851832c307c9b632a10b87",
+  "pr": 6419,
+  "folder": "DeligneInterpolationCategories",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 106 changed lines since 8415b3d. Checked: the three previous findings (all repaired) and the previous corrections and notes; the 14 supplier citations of the changed sections against the roadmaps on main (12 state what is used, 2 in part: ClassicalGroups 5.1 is GL only, TannakianCategories 4.4 states the converse of the implication 4.2 uses, the one finding); the changed source locators against EGNO, Comes-Ostrik and Comes-Wilson (seeded sample sections 0.1-4.2 where changed); the new Check of 2.1 by computation; library names at the pins; Suggested.lean elaborates with no message and declares nothing; automatic checks all passed; dependency check 0 problems. Deligne 2007 and 2002 not readable.",
+  "text": "8a56526e6eb314e3",
+  "supplier_gaps": "add"
+ }
+}
