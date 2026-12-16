@@ -5,7 +5,7 @@
 #     tauceti-roadmap --conf <path or raw https URL> doctor
 # A URL is fetched once per start and saved in the project state directory
 # (~/.local/state/tauceti/projects/<project.name>/tauceti-roadmap.toml).
-schema_version = 1
+schema_version = 2
 
 [project]
 # The project's name. It keys the state directory and appears in lease records. [A-Za-z0-9_.-]
@@ -82,6 +82,12 @@ pr_label = "roadmap-worker"
 # body marker). A pull request whose author is in the pool gets gate rounds any pool member may take; a
 # pool member's reply counts as the author's; the repair is pushed onto the pull request's own branch.
 pool = ["CBirkbeck", "kim-em", "roed-math", "WilliamCoram", "robin-carlier"]
+# The review identity: logins of GitHub Apps (`<slug>[bot]`) under which the project's hosts write their
+# AI reviews, replies, notes, labels and description edits on roadmap pull requests
+# (`[worker] review_token_command` in a host's overlay). A comment under a listed login is read as the same
+# comment of a pool member: one of the workers' own, never a review by another party, never a word of the
+# pull request's author. Needs schema_version = 2: an older worker refuses to start.
+review_bot_logins = ["tauceti-roadmap-app[bot]"]
 # Open the final pull request as a draft (today's rule). A human marks it ready, unless
 # redteam.ready_after says otherwise.
 open_as_draft = true
