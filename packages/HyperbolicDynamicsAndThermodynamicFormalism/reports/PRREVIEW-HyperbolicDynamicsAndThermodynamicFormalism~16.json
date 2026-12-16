@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperbolicDynamicsAndThermodynamicFormalism~16",
+  "head": "344a19633a222e2c01960fd7190a096f401d0e6b",
+  "pr": 6795,
+  "folder": "HyperbolicDynamicsAndThermodynamicFormalism",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 20 changed lines since bca30b5. Checked: all 132 supplier-contract declarations located at the pins (Mathlib 9a422c5, Tau Ceti f98bd9c) in the files named; the seven rewritten descriptions read against their statements, and nine unchanged ones spot-checked; the §9.3(b) route and the comparison bound of §9.3 step (ii) computed (C01: the openness lemma is missing from the *Needs:* line of (a)-(b)); seeded sample where the change reaches it (§9.2, §11.6, with BowenRuelle1975 Section 1 p. 182, Section 2 pp. 183-184, Theorem 5.1, Remark 5.2); automatic checks all pass; Suggested.lean unchanged, elaborates with 16 sorry warnings and no error; depcheck 0 problems; pull request text matches the head; previous format note on §8.16 not repaired, untouched text (N01).",
+  "text": "b83564429ec3d957",
+  "supplier_gaps": "add"
+ }
+}
