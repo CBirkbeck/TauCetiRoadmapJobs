@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaKernelsForUnitaryDualPairs~16",
+  "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/ThetaKernelsForUnitaryDualPairs",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 2eed295. The one change adds AutomorphicLFunctionsAndLocalFactors §AL.1.2.1 to the Needs line of 5.7c; checked on main that the section exists and states the unramified Tate evaluation used by 5.7c (d), with computed values at inert and split places, for the dual cone, with a ramified negative control and on the half-plane; all 12 cross-roadmap citations of 5.7c resolved on main; dependency check 0 problems; Suggested.lean elaborates with no output (declares nothing); automatic checks all pass; the description's three sentences on this roadmap (5.7c Needs, 3.47 irreducibility hypothesis, 4.4a property (5) gloss) agree with the head; seeded sample: only 5.7c falls in changed text. Remarks on untouched text only: one small correction (Suggested.lean docstring inventory of Tau Ceti carriers) and one format note carried from the previous review (3.46a range of names).",
+  "text": "065586633c86bc90",
+  "supplier_gaps": "add"
+ }
+}
