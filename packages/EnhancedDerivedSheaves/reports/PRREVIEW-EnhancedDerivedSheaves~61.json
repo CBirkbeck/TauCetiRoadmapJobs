@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EnhancedDerivedSheaves~61",
+  "head": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+  "pr": 4629,
+  "folder": "EnhancedDerivedSheaves",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 75 changed lines since 279a23c. Checked: both small corrections of the previous review are repaired (completeSheaf cited at E4.1, README line 1973, against the E4.1/E4.2 headings and their Needs lines; the rewritten Suggested.lean docstring sentence on the bar and cobar resolutions, each claim opened at the pins: SSet.QCat.bicategory in Mathlib, SSet.IsStable, SSet.slice.IsLimit, SSet.coslice.IsColimit in Tau Ceti f98bd9c, no cofibre or shift functor on a stable quasicategory). One small correction: the docstring's first not-statable bullet still lists the stability predicate, categorical equivalences and the Kan property of right mapping spaces as missing, which the pin has. The seeded sample (0.1-0.4) lies in untouched text. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with ten sorry warnings only; pull request text agrees with the head; no layer or declaration removed against the merge base.",
+  "text": "8963894ddeb32b10",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+   "head": "a94bdfbc8bacf3ac8c5b1ee0b88b28add2b677a3",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "EnhancedDerivedSheaves"
+   ],
+   "corrections": true,
+   "onto": "69b73ca2400f7d5b2dbd7a7611c2f052bd089a80"
+  }
+ }
+}
