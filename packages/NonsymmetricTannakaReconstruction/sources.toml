@@ -186,3 +186,27 @@ status = "certified"
 accessed = "2026-12-07"
 version_note = "arXiv v1"
 cited_for = ["5.4"]
+
+[[source]]
+id = "Bru"
+authors = "Alain Bruguières"
+title = "Théorie tannakienne non commutative"
+year = 1994
+doi = "10.1080/00927879408825165"
+locator_scheme = "theorem"
+locator = "Théorème 5.2"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/29166#issuecomment-7785338371"
+
+[[source]]
+id = "Sch00"
+authors = "Peter Schauenburg"
+title = "Duals and doubles of quantum groupoids (×_{𝑅}-Hopf algebras)"
+year = 2000
+doi = "10.1090/conm/267/04276"
+locator_scheme = "section"
+locator = "×_R-Hopf algebras"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/29166#issuecomment-7785338371"
