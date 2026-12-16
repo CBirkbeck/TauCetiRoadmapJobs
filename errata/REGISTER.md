@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15620 mistakes recorded on the board: 8786 misprints, 4108 errors, 2204 gaps, 522 unparsed bullets.
+15624 mistakes recorded on the board: 8788 misprints, 4109 errors, 2205 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -4881,6 +4881,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Notation, p. 2 (lines 63–66): the source says decomposed generic means Frobenius eigenvalue ratio outside `{1, q, q⁻¹}` and that this agrees with CN23 Definition 2.1.27; it should be that the cited definition excludes only the ratios `q` and `q⁻¹`, so the source's condition is stronger; affects nothing. Found by EllipticCurveModularityImaginaryQuadraticPartII (#17981 at d677463, 2026-11-16, claude fable).
 - **Error** at Notation, printed p. 2 (lines 63–66): the source says its condition, ratio outside `{1, q, q⁻¹}`, agrees with CN Definition 2.1.27; it should be it is stronger, since that definition (CN23 lines 1235–1239) excludes only ratio `ℓ`; affects nothing. Found by EllipticCurveModularityImaginaryQuadraticPartII (#16328 at f2a7bbb, 2026-11-15, claude fable).
 - **Gap** at proof of Proposition 5.2, p. 12 (lines 568–569): the source says the added local opens are compatible because their residue characteristics avoid the conditions at 2, 3 and 5; it should be also keep them away from the auxiliary prime of good reduction used for the mod-three seed (AKT23 Proposition 9.13); affects the proof. Found by EllipticCurveModularityImaginaryQuadraticPartII (#17981 at d677463, 2026-11-16, claude fable).
+
+## Car11
+
+- **Misprint** at §2, the real moment map, printed page 4: the source says the last term as the row vector y times its adjoint, a scalar; it should be the adjoint times y, an n × n matrix; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at 04bc189, 2026-12-16, claude fable).
 
 ## Caraiani–Newton, arXiv:2301.10509
 
@@ -13673,6 +13677,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at §3, table on p. 776: the source says the tabulated homeomorphisms exhaust the cases needed for generation; it should be cover the infinitely many possibilities, as the author acknowledges in the opening paragraph of the 1966 corrigendum; affects the proof; corrected in print at lickorish-1966, pp. 679–681. Found by SurfaceTopology (ERRATA-SurfaceTopology at 238d5da, 2026-10-23, codex gpt-6-astra).
 
+## LIE06
+
+- **Misprint** at Proposition 2.1.9, p. 6: the source says the Ext groups of index −i vanish for all i < 0, which would be the positive ones; it should be the Ext groups of negative index; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 52e9222, 2026-12-16, claude fable).
+
 ## LIN15
 
 - **Error** at Lemma 1.1, PDF p.6 (LIN15 line 328): the source says the coherent parabolic category has enough injectives; it should be formulated using an ambient category for injective resolutions; unmarked coherent sheaves on a smooth projective curve already lack enough injectives; affects a stated result. Found by CountingBundlesAndHallAlgebrasOfCurves (#937 at 5a0a8bd, 2026-10-25, codex gpt-6-astra).
@@ -18353,8 +18361,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## SZ24
 
+- **Gap** at Definition 6.12(1), printed page 38: the source says the potential k·log r on the product of a circle and the plane without the length of the circle; it should be length 1 for a fibre of length 2π, so that the bundle has degree k; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at 04bc189, 2026-12-16, claude fable).
 - **Error** at Definition 6.12(2), printed page 38: the source says the involution of the ALG* end covers the standard involution of the plane and the rotation by π of the circle factor; it should be the reflection of the circle factor, as in CVZ24 before Remark 2.1, since a lift of the rotation preserves only one form of the triple; affects a stated result. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at 18fcf4c, 2026-12-16, claude fable).
 - **Error** at Remark 3.10, printed page 12: the source says the monodromy of a pair of conjugate special coordinates lies in the semidirect product of purely imaginary translations with SL(2, ℝ); it should be complex translations whose real part is the affine translation, as its own (3.5) allows; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at d0801cb, 2026-12-16, claude fable).
+- **Error** at Remark 3.10, printed page 12: the source says the monodromy of a pair of conjugate special coordinates has purely imaginary translation part; it should be allow complex translations whose real part is the affine translation, as its own (3.5) does; affects nothing. Found by HyperkahlerAndQuaternionKahlerGeometryDictionary (#35877 at 04bc189, 2026-12-16, claude fable).
 
 ## Szego
 
