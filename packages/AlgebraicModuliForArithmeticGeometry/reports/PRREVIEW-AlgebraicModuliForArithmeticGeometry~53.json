@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometry~53",
+  "head": "bc395f81468d914132f94671f3449b487964be06",
+  "pr": 6706,
+  "folder": "AlgebraicModuliForArithmeticGeometry",
+  "date": "2026-12-16",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 132 changed lines since 2eed295; checked the new sections 7.10.6, 8.4 and 9.12, the nefness definition added to 9.10, five rewritten Needs lines and the Suggested.lean docstring against Kleiman Thm 4.18.5, Stacks 0D01/0CZV (and 0CZU, 0CZW, 99.5.11, 99.6.1 for openness of versality), Ein-Lazarsfeld Props 1.1-1.2 and Ein-Lazarsfeld-Smith Thm 2.2, the suppliers on main and the pinned Mathlib and Tau Ceti; no seeded target lies in changed or affected text; automatic checks clean (own run's outside-folder flags are the PR's own folders); elaboration clean with sorry warnings only; depcheck 0 problems; findings: proof routes of 7.10.6 (unowned Oort devissage and nonflat descent) and 8.4 (openness of versality without input, flat-only obstruction theory)",
+  "text": "211eab1a811127cb",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The proof route of §7.10.6 rests on two inputs that no section provides, and its *Needs:* line omits them",
+    "where": "§7.10.6 moves to AlgebraicModuliForArithmeticGeometryPartII, after ComplexComparisonPartII's Picard algebraicity",
+    "raised": "PRREVIEW-AlgebraicModuliForArithmeticGeometry~53"
+   },
+   {
+    "id": "D02",
+    "severity": "P2",
+    "title": "The route of §8.4 gives no input for openness of versality, and the obstruction theory it relies on needs the flatness of f that the statement drops",
+    "where": "§8.4 moves to AlgebraicModuliForArithmeticGeometryPartII, after ComplexComparisonPartII §§C3.2b–C3.2c",
+    "raised": "PRREVIEW-AlgebraicModuliForArithmeticGeometry~53"
+   }
+  ]
+ }
+}
