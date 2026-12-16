@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~151",
+  "head": "b8ec3cd25ba6646eb647e4d94df51a35deaad760",
+  "pr": 6636,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 5 changed lines since 36dba3e. Checked the two changed Needs lines (1.1a, 1.9a) against the pinned Tau Ceti (Descent/Fpqc.lean, Descent/Affine.lean, Quotient/EquivalenceRelation.lean) and ModularCurves 0.3/0.5 on main: inputs are proved at the pin. R01 (P2): goals/DIAGNOSTICS.md, GRH-items.md, LMFDB-items.md rewritten outside the folder; trial merge with main conflicts in the first two. C01: 1.1a Needs names no provider for the quasi-compact affine case (name exists_isAffineHom_baseChange_hom_isIso_of_quasiCompact). N01 untouched line numbers. Depcheck 0 problems; Suggested.lean elaborates (sorry only). Seeded sample falls outside the change; not checked.",
+  "text": "6c67b353a80547f0",
+  "supplier_gaps": "add"
+ }
+}
