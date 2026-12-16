@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IgusaVarietiesAndTorsionConcentrationPartII~19",
+  "head": "e1073a3e963bf4c08c2d8b97f24a23fbaf0fde92",
+  "pr": 4856,
+  "folder": "IgusaVarietiesAndTorsionConcentrationPartII",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 146 changed lines since 86a2d65: the previous finding R01 (providers of the route of 10.4) is repaired and the four small corrections and two format notes are repaired; the new statements 10.4(a)-(d) and the new paragraph of 11.10 were recomputed (adversarial table with values); CL99, Bad08 and CS17 locators of the changed passages read at their locators, Kot92a uncertified; the supplier citations of every *Needs:* line of §§8.1-11.11 resolved at this head (statements read for §§10.4, 11.10, 11.11; headings and subjects for the citations the change leaves as they were) and one Tau Ceti declaration opened at the pin; seeded sample checked where it falls in changed passages (line-number removals only, and 11.10); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no message and declares nothing; description checked against the head (one small correction: two new suppliers unstated).",
+  "text": "47c7fd170c2ef7cd",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e1073a3e963bf4c08c2d8b97f24a23fbaf0fde92",
+   "head": "e44a51dbdf027db6b93752f451f0c8b737f5e32f",
+   "findings": 3,
+   "lines": 11,
+   "folders": [
+    "IgusaVarietiesAndTorsionConcentrationPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
