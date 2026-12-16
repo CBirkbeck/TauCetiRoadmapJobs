@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralHeckeAndGaloisDeterminants~19",
+  "head": "56bcacd4a674c7098f05f2505dc2bc5a59ebffce",
+  "pr": 6636,
+  "folder": "IntegralHeckeAndGaloisDeterminants",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since b8ec3cd; R01 of the previous review repaired (both Needs lines of 3a.1 and 3a.2 now cite §0.2, where the unit stands at README line 199); the 3 supplier citations on the changed lines resolved on main; Chenevier §1.10 p. 12 read; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; the goals/ files reported outside the folder set aside as generated lists; pull-request text checked against the head",
+  "text": "6c67b353a80547f0",
+  "supplier_gaps": "add"
+ }
+}
