@@ -161,3 +161,21 @@ status = "certified"
 accessed = "2026-11-06"
 version_note = "arXiv v5"
 cited_for = ["8.6"]
+
+[[source]]
+id = "luo20"
+authors = "Zhilin Luo"
+title = "A Local Trace Formula for the Local Gan-Gross-Prasad Conjecture for Special Orthogonal Groups"
+year = 2020
+arxiv = "2009.13947v1"
+locator_scheme = "theorem"
+locator = "Lemma 2.3.2(1); Theorem 3.0.3; Corollary 3.0.7(1)"
+url = "https://arxiv.org/abs/2009.13947v1"
+fetched_from = "https://arxiv.org/pdf/2009.13947v1"
+fetched_at = "2026-12-16T03:11:24Z"
+sha256 = "2823cf8569d96808c419277ef641cdaff2a9c0764fbefc861f08617a9407877d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1"
+cited_for = ["4.7", "7.9"]

@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups~18",
+  "head": "1b22acf8ddf762f9f5cf3b11ff831b5f16c174c5",
+  "pr": 4856,
+  "folder": "QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since bdfdddf; this round read the pull request's title and full description against the head: the five passages naming this roadmap agree with it, one omission (its paragraph accounts for 8 of the 12 contracts closed; small correction). Resolved 8 supplier sections of 4 roadmaps at this head (TwistedAutomorphicDescents 1.4 at j = 0 computed on two examples). Contract labels counted: 22 at the merge base, 10 at the head. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with seven sorry warnings only, no set_option. Seeded sample: all 15 targets in untouched text, not rechecked.",
+  "text": "d0a95a5fea2aea07",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1b22acf8ddf762f9f5cf3b11ff831b5f16c174c5",
+   "head": "e8ab0e00ceaea7b930d6f29a72fd65bf9ceb153f",
+   "findings": 2,
+   "lines": 116,
+   "folders": [
+    "QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups"
+   ],
+   "corrections": true,
+   "onto": "a685605191ca7986b410eec5618187665bb4fb28"
+  },
+  "rewrote": {
+   "from": "b294ce47c98b4b2c",
+   "to": "461f69a95e47ae9f"
+  }
+ }
+}
