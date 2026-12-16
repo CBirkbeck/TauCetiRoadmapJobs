@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~25",
+  "head": "3f8e35865670d6d094783717cb2140268aacceea",
+  "pr": 6292,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 62 changed lines since 87e22a8. Checked: the lettered inputs (a)-(e) of 9.2 against the route paragraph they replace and on the Tate datum; the five [Lan12] locators (Theorem 4.1.1, Remarks 4.1.2 and 2.5.5, Condition 1.2.5, Theorem 5.3.5) against the author's copy, all correct; the supplier citations of 9.2 (10 sections); the new Downstream consumers sentence against PELModuliPartII 10.2(i); the pull request text. None of the seeded sample falls in the change. Automatic checks all passed; dependency check 37 roadmaps, 156 edges, 0 problems; Suggested.lean unchanged, elaborates with sorry the only warning. The previous report had no finding; its format note N01 is carried.",
+  "text": "669376b317f5a820",
+  "supplier_gaps": "add"
+ }
+}

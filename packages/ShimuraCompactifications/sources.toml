@@ -82,3 +82,16 @@ status = "certified"
 accessed = "2026-12-10"
 version_note = "arXiv v6 (2018), whose numbering and pagination the README cites; published Ann. Sci. Éc. Norm. Supér. 52 (2019)"
 cited_for = ["§7.36", "References"]
+
+[[source]]
+id = "Lan12"
+locator_scheme = "theorem"
+locator = "Theorem 4.1.1"
+url = "https://www.kwlan.org/articles/cpt-ana-alg.pdf"
+fetched_from = "https://www.kwlan.org/articles/cpt-ana-alg.pdf"
+fetched_at = "2026-12-16T20:20:37Z"
+sha256 = "c77eb9b5132320aa8ecbfb445de8c76839bc5e3027109557f8feac8eed4c89f5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-16"
+cited_for = ["9.2"]
