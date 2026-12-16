@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SemimartingaleIntegration~5",
+  "head": "be55eb28a277f02518dbf54b31b334076827acc0",
+  "pr": 6410,
+  "folder": "SemimartingaleIntegration",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review of the head after a 483-line change. Earlier remarks rechecked one by one (two corrections repaired, one partly; two notes repaired, one unchanged). All 46 sections read and recomputed on degenerate cases; adversarial table with values for the 15 sampled sections, the 5 headline theorems and the sections the remarks touch. 14 locators checked in 6 open sources (Lenglart 1977, Emery 1979 and 1980, Chou-Meyer-Stricker, Jacod 1980, Beiglboeck-Siorpaes); Metivier, He-Wang-Yan, Jacod-Shiryaev, Protter, Memin, Stricker and Cherny-Shiryaev could not be read. 200 supplier citations resolved against GeneralTheoryOfProcesses at this head; dependency check 0 problems; Suggested.lean elaborates with sorry as only warning (198); one-tactic probe closes none of 183 sorried theorems; 36 signatures compared with the README. Automatic checks: sorry-in-definition, choice-in-definition and undeclared-name reports set aside as false positives; the import of another roadmap's Suggested module kept as a format note.",
+  "text": "ef2552171c602ccc",
+  "supplier_gaps": "add"
+ }
+}
