@@ -490,3 +490,4 @@ HigherTeichmullerTheoryDictionary
 EmbeddedContactHomologyDictionary
 FluidInterfacesAndBoundaryLayersDictionary
 SpectralPointsOfPlacedTensors
+ArithmeticTensorPrices
