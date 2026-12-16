@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~35",
+  "head": "fe986f2ea5b33647a68b8fc46c1d3f9e2d2ac70d",
+  "pr": 6292,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 711d69a; this round checked the pull request's title and description, read in full at the live head against the folder's change (52 insertions, 9 deletions in the README against the base): every sentence on this roadmap agrees with the head, and the duplicated bullet of the previous review's C01 now occurs once. The two Checks of CR.6.5 the description names were recomputed; AdicSpacesPartIV F1.5, F1.7-F1.11, F1.17-F1.18 resolved at this head; files changed outside the folder since 711d69a are the pull request's own folders and none is cited by this README as a supplier. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with its two sorry warnings only. No seeded sample target falls in a changed passage. One format note carried (N01).",
+  "text": "7e4b08a52f7a9d5f",
+  "supplier_gaps": "add"
+ }
+}
