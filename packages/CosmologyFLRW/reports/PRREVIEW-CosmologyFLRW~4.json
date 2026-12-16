@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CosmologyFLRW~4",
+  "head": "c9fd30fb9082b47aa47948f26235a5bd786f3201",
+  "pr": 6394,
+  "folder": "CosmologyFLRW",
+  "date": "2026-12-16",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings R01 and R03 repaired, R02 partly. Every statement of the nine sampled sections recomputed (adversarial table, 20 rows); Einstein static relation of 2.4 lacks a0^2 (R01); barotropic_density_scaling false at c = 0, negation proved in Lean on a scratch copy (R02). Suggested.lean elaborates with sorry the only warning; dependency check 0 problems; 3 cross-roadmap citations resolved; five Physlib files read. No cited book or article readable (0 of 13 locators checked): listed under Not verifiable and for the human reviewers.",
+  "text": "00141b3b9a529568",
+  "supplier_gaps": "add"
+ }
+}
