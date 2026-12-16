@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGAInfinity~21",
+  "head": "b26555b75f1b6a8996c5522f56dd3920eefa8f30",
+  "pr": 3364,
+  "folder": "DGAInfinity",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 70 changed lines since f0f8d83. Checked: the previous report's three small corrections, two format notes and one question (all repaired or answered); the added bar-resolution paragraph of section 11.2a (exactness and projectivity recomputed on k[x]/(x^2) and over a semisimple base); the weight-preserving transfer of section 11.3 against the tree formulas of section 3.3; section 11.2b against Mazorchuk-Ovsienko-Stroppel Proposition 20, (5.6), Theorems 22 and 30 and against Beilinson-Ginzburg-Soergel Definition 2.8.1 and Theorem 2.12.6 (both texts read); the opposite transport of the Noetherian hypothesis; the overview's fourth headline and the S tensor Sym(V) example; the changed Needs lines and their targets (sampled target 11.1a; the other sampled targets lie in untouched text); the citation of GrothendieckEulerForms 3.7 on main; the title and description against the head. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry as the only warning; trial merges with main and the three other open pull requests are clean.",
+  "text": "e00c9e13a865c214",
+  "supplier_gaps": "add"
+ }
+}
