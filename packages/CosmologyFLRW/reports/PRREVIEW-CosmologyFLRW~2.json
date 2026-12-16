@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CosmologyFLRW~2",
+  "head": "7b28b09d4dd1d21d3a13fa1cdb258f62525c151c",
+  "pr": 6394,
+  "folder": "CosmologyFLRW",
+  "date": "2026-12-16",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 8,
+  "format_notes": 2,
+  "notes": "Full re-review. Earlier findings: 6 of 8 repaired, R02 partly, R08 repaired on this side. All 12 sampled targets recomputed (adversarial table); no cited book or article was legally readable, two Physlib files read. Suggested.lean elaborates (9 sorry warnings); probes for padding and unneeded hypotheses elaborated. Dependency check: 0 problems. Automatic checks: nine undeclared code-font names became a format note; none set aside.",
+  "text": "00141b3b9a529568",
+  "supplier_gaps": "add"
+ }
+}
