@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-InductionRestriction~19",
+  "head": "3ec8b4d11b80619b3d8da9e5050bcb8b31782d1c",
+  "pr": 6696,
+  "folder": "RepresentationTheory/InductionRestriction",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 96 changed lines since 2eed295. Checked the new 6.2 (statement, route, both Checks recomputed on S3, Q8, C2 and the trivial group), the 5.2 record line, the six supplier-contract names and the changed cliffordObstruction_eq_native, all names resolved by #check at the pins. Found: R01 (P2), BaseChangeAndGaloisRepresentationsForUnitaryGroups 10.0a on main still owns the complex case of Brauer's theorem in degree zero and its citation of 6.2 stays in #3027. C01: the pinned Tau Ceti DegreeZero.lean proves the algebraically closed, all-subgroups case and the inflation lemma, unnamed in 6.2. C02: the description is incomplete. C03 and N01 are about untouched text: stale and mis-prefixed names. The previous review's C01 and N02 are repaired, its N01 is not. Automatic checks all passed. Depcheck: 38 roadmaps, 144 edges, 0 problems. Suggested.lean: 13 sorry warnings, nothing else. Deligne 1973 is paywalled and not verifiable. No seeded-sample target other than 5.2 falls in the changed text.",
+  "text": "391029702cfee5dd",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "After this part merges, Brauer's theorem in degree zero has two owners on `main`: §6.2 here and BaseChangeAndGaloisRepresentationsForUnitaryGroups 10.0a",
+    "where": "BaseChangeAndGaloisRepresentationsForUnitaryGroups 10.0a and its ownership paragraph cite InductionRestriction §6.2",
+    "raised": "PRREVIEW-InductionRestriction~19"
+   }
+  ]
+ }
+}
