@@ -1,0 +1,736 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "DonaldsonThomasTheoryDictionary"
+
+[[source]]
+id = "BEH09"
+authors = "Kai Behrend"
+title = "Donaldson-Thomas invariants via microlocal geometry"
+year = 2005
+arxiv = "math/0507523v2"
+locator_scheme = "theorem"
+locator = "Definition 1.4"
+url = "https://arxiv.org/abs/math/0507523v2"
+fetched_from = "https://arxiv.org/pdf/math/0507523v2"
+fetched_at = "2026-12-16T02:08:29Z"
+sha256 = "b37d4d7808e4f6617c2a9cc00bcb22f69b86262aeb88ea73138dc5e1b410a85f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2; numbering and page references as in this version"
+cited_for = ["0.2", "1.1"]
+
+[[source]]
+id = "JOY15"
+authors = "Dominic Joyce"
+title = "A classical model for derived critical loci"
+year = 2013
+venue = "Journal of Differential Geometry 101 (2015), 289-367"
+arxiv = "1304.4508v3"
+locator_scheme = "theorem"
+locator = "Definition 2.5"
+url = "https://arxiv.org/abs/1304.4508v3"
+fetched_from = "https://arxiv.org/pdf/1304.4508v3"
+fetched_at = "2026-12-16T02:09:00Z"
+sha256 = "706446d66e372c00738cd50eb61ae86d9d3f8b00864c6f1e9996c1dd15d98106"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v3; numbering and page references as in this version"
+cited_for = ["0.3", "2.1", "2.2", "2.3", "2.4"]
+
+[[source]]
+id = "BBDJS15"
+authors = "Christopher Brav, Vittoria Bussi, Delphine Dupont, Dominic Joyce, Balazs Szendroi"
+title = "Symmetries and stabilization for sheaves of vanishing cycles"
+year = 2012
+venue = "Journal of Singularities 11 (2015), 85-151"
+doi = "10.5427/jsing.2015.11e"
+arxiv = "1211.3259v4"
+locator_scheme = "theorem"
+locator = "Theorem 6.9"
+url = "https://arxiv.org/abs/1211.3259v4"
+fetched_from = "https://arxiv.org/pdf/1211.3259v4"
+fetched_at = "2026-12-16T02:09:31Z"
+sha256 = "feab426fc48ebbb477d944c1e925e12f8b18a5c46a0ee6491e09837579bad455"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v4; numbering and page references as in this version"
+cited_for = ["3.1", "3.2", "3.3"]
+
+[[source]]
+id = "BUS19"
+authors = "Vittoria Bussi"
+title = "Categorification of Lagrangian intersections on complex symplectic manifolds using perverse sheaves of vanishing cycles"
+year = 2014
+arxiv = "1404.1329v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.1"
+url = "https://arxiv.org/abs/1404.1329v1"
+fetched_from = "https://arxiv.org/pdf/1404.1329v1"
+fetched_at = "2026-12-16T02:10:00Z"
+sha256 = "4e44e5af7b6dd1e9c1cfc99f93e3d8dbbc7d68705dd6c9ff81a2da395c42bbd5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1; numbering and page references as in this version"
+cited_for = ["2.5"]
+
+[[source]]
+id = "KS08"
+authors = "Maxim Kontsevich, Yan Soibelman"
+title = "Stability structures, motivic Donaldson-Thomas invariants and cluster transformations"
+year = 2008
+arxiv = "0811.2435v1"
+locator_scheme = "theorem"
+locator = "Definition 15"
+url = "https://arxiv.org/abs/0811.2435v1"
+fetched_from = "https://arxiv.org/pdf/0811.2435v1"
+fetched_at = "2026-12-16T02:10:31Z"
+sha256 = "615b04eca83bcadea694b71a073c1bdb91fa776c2659656e13b2e7b727259bb1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1; numbering and page references as in this version"
+cited_for = ["10.1", "10.2", "10.3", "10.4"]
+
+[[source]]
+id = "KS11"
+authors = "Maxim Kontsevich, Yan Soibelman"
+title = "Cohomological Hall algebra, exponential Hodge structures and motivic Donaldson-Thomas invariants"
+year = 2010
+arxiv = "1006.2706v2"
+locator_scheme = "section"
+locator = "2.2"
+url = "https://arxiv.org/abs/1006.2706v2"
+fetched_from = "https://arxiv.org/pdf/1006.2706v2"
+fetched_at = "2026-12-16T02:11:03Z"
+sha256 = "112e37646324143b1367c99a77e640e6dee25b959a6869dbefe08822935d7899"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2; numbering and page references as in this version"
+cited_for = ["4.2", "7.1"]
+
+[[source]]
+id = "DM20"
+authors = "Ben Davison, Sven Meinhardt"
+title = "Cohomological Donaldson-Thomas theory of a quiver with potential and quantum enveloping algebras"
+year = 2016
+arxiv = "1601.02479v5"
+locator_scheme = "theorem"
+locator = "Theorem A"
+url = "https://arxiv.org/abs/1601.02479v5"
+fetched_from = "https://arxiv.org/pdf/1601.02479v5"
+fetched_at = "2026-12-16T02:11:36Z"
+sha256 = "52c2dcd4adf2e72b5d773c0ef933d3a51ba08d4c03631c4c0283c956ad9f6a1e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v5; numbering and page references as in this version"
+cited_for = ["8.2"]
+
+[[source]]
+id = "DAV24"
+authors = "Ben Davison"
+title = "Purity and 2-Calabi-Yau categories"
+year = 2021
+venue = "Inventiones mathematicae 238 (2024)"
+doi = "10.1007/s00222-024-01279-9"
+arxiv = "2106.07692v5"
+locator_scheme = "section"
+locator = "2.3"
+url = "https://arxiv.org/abs/2106.07692v5"
+fetched_from = "https://arxiv.org/pdf/2106.07692v5"
+fetched_at = "2026-12-16T02:08:33Z"
+sha256 = "ee9cf7cb51cc88f021e4ed2a7d6e00b7c50b8b39c4201f3219317f2522ea1b2b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v5; numbering and page references as in this version"
+cited_for = ["4.5", "7.1"]
+
+[[source]]
+id = "DHSM"
+authors = "Ben Davison, Lucien Hennecart, Sebastian Schlegel Mejia"
+title = "BPS Lie algebras for totally negative 2-Calabi-Yau categories and nonabelian Hodge theory for stacks"
+year = 2022
+arxiv = "2212.07668v3"
+locator_scheme = "page"
+locator = "8"
+url = "https://arxiv.org/abs/2212.07668v3"
+fetched_from = "https://arxiv.org/pdf/2212.07668v3"
+fetched_at = "2026-12-16T02:09:03Z"
+sha256 = "4329134fd15278e5acbf4b4c46a5ededab200f102df5a4b93fb81aca8b853a85"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v3; numbering and page references as in this version"
+cited_for = ["8.1", "8.2"]
+
+[[source]]
+id = "PTK3"
+authors = "Tudor Pădurariu, Yukinobu Toda"
+title = "Quasi-BPS categories for K3 surfaces"
+year = 2023
+venue = "Forum of Mathematics, Pi 14 (2026)"
+doi = "10.1017/fmp.2025.10021"
+arxiv = "2309.08437v1"
+locator_scheme = "section"
+locator = "8.2"
+url = "https://arxiv.org/abs/2309.08437v1"
+fetched_from = "https://arxiv.org/pdf/2309.08437v1"
+fetched_at = "2026-12-16T02:09:33Z"
+sha256 = "cf366babd96c3905714d8da2a03e70aba5045ca23bc1d9711db7b7e85678e401"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1; numbering and page references as in this version"
+cited_for = ["5.5", "8.2"]
+
+[[source]]
+id = "JOY07A"
+authors = "Dominic Joyce"
+title = "Configurations in abelian categories. II. Ringel-Hall algebras"
+year = 2005
+arxiv = "math/0503029v4"
+locator_scheme = "theorem"
+locator = "Definition 5.1"
+url = "https://arxiv.org/abs/math/0503029v4"
+fetched_from = "https://arxiv.org/pdf/math/0503029v4"
+fetched_at = "2026-12-16T02:10:03Z"
+sha256 = "cd4c3cd44c0192a5ae4b7d7d801496b9fa782de05cfe673f213df535115eee27"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v4; numbering and page references as in this version"
+cited_for = ["6.2"]
+
+[[source]]
+id = "JOY07B"
+authors = "Dominic Joyce"
+title = "Motivic invariants of Artin stacks and 'stack functions'"
+year = 2005
+arxiv = "math/0509722v4"
+locator_scheme = "theorem"
+locator = "Definition 3.1"
+url = "https://arxiv.org/abs/math/0509722v4"
+fetched_from = "https://arxiv.org/pdf/math/0509722v4"
+fetched_at = "2026-12-16T02:10:33Z"
+sha256 = "a4a6712ee6bb6ffbf7c7b6312736d393dd01ac0453597863151744b8441b5c5b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v4; numbering and page references as in this version"
+cited_for = ["6.1"]
+
+[[source]]
+id = "JS12"
+authors = "Dominic Joyce, Yinan Song"
+title = "A theory of generalized Donaldson-Thomas invariants"
+year = 2008
+arxiv = "0810.5645v6"
+locator_scheme = "theorem"
+locator = "Definition 3.10"
+url = "https://arxiv.org/abs/0810.5645v6"
+fetched_from = "https://arxiv.org/pdf/0810.5645v6"
+fetched_at = "2026-12-16T02:11:10Z"
+sha256 = "e6b17b3d326a14d7b247e5a26b3a8a43b768ae339062ca9dd7b2766612bcbec7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v6; numbering and page references as in this version"
+cited_for = ["0.1", "1.1", "5.1", "6.3", "6.4"]
+
+[[source]]
+id = "BRI12"
+authors = "Tom Bridgeland"
+title = "An introduction to motivic Hall algebras"
+year = 2010
+arxiv = "1002.4372v1"
+locator_scheme = "section"
+locator = "4.2"
+url = "https://arxiv.org/abs/1002.4372v1"
+fetched_from = "https://arxiv.org/pdf/1002.4372v1"
+fetched_at = "2026-12-16T02:11:41Z"
+sha256 = "1cf4ce0eef187dd8669320cdccfdf55301559e0f0adfce7c0c9665a8ed0aeaac"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1; numbering and page references as in this version"
+cited_for = ["6.1", "6.2"]
+
+[[source]]
+id = "TV07"
+authors = "B. Toen, M. Vaquie"
+title = "Moduli of objects in dg-categories"
+year = 2005
+arxiv = "math/0503269v5"
+locator_scheme = "theorem"
+locator = "Definition 3.2"
+url = "https://arxiv.org/abs/math/0503269v5"
+fetched_from = "https://arxiv.org/pdf/math/0503269v5"
+fetched_at = "2026-12-16T02:08:35Z"
+sha256 = "2ec92467519a11a168b59c23bf84f71fe3c63f5595d76cd1cba35117a43a7a52"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v5; numbering and page references as in this version"
+cited_for = ["4.1", "4.4"]
+
+[[source]]
+id = "JOY21"
+authors = "Dominic Joyce"
+title = "Enumerative invariants and wall-crossing formulae in abelian categories"
+year = 2021
+arxiv = "2111.04694v1"
+locator_scheme = "theorem"
+locator = "Definition 4.5"
+url = "https://arxiv.org/abs/2111.04694v1"
+fetched_from = "https://arxiv.org/pdf/2111.04694v1"
+fetched_at = "2026-12-16T02:09:10Z"
+sha256 = "68f00ddeafdcbafc0726090bb6689a172a9be830ad0e3519e74ea2808add4dea"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1; numbering and page references as in this version"
+cited_for = ["4.5", "9.1", "9.2"]
+
+[[source]]
+id = "GRO19"
+authors = "Jacob Gross"
+title = "The homology of moduli stacks of complexes"
+year = 2019
+arxiv = "1907.03269v3"
+locator_scheme = "theorem"
+locator = "Definition 4.8"
+url = "https://arxiv.org/abs/1907.03269v3"
+fetched_from = "https://arxiv.org/pdf/1907.03269v3"
+fetched_at = "2026-12-16T02:09:38Z"
+sha256 = "b0c870b54dd8022bd0de04ca1d6016632599cfe15af55b5be3f057db808be280"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v3; numbering and page references as in this version"
+cited_for = ["4.5"]
+
+[[source]]
+id = "BLM24"
+authors = "Arkadij Bojko, Woonam Lim, Miguel Moreira"
+title = "Virasoro constraints on moduli of sheaves and vertex algebras"
+year = 2022
+venue = "Inventiones mathematicae 236 (2024)"
+doi = "10.1007/s00222-024-01245-5"
+arxiv = "2210.05266v2"
+locator_scheme = "theorem"
+locator = "Definition 4.1"
+url = "https://arxiv.org/abs/2210.05266v2"
+fetched_from = "https://arxiv.org/pdf/2210.05266v2"
+fetched_at = "2026-12-16T02:10:09Z"
+sha256 = "7a7285640529b4e344b09c55c8da135d9aeea5e38fb76b01c48afdec910b3ace"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2; numbering and page references as in this version"
+cited_for = ["4.4", "4.5", "9.2", "11.3"]
+
+[[source]]
+id = "LIE06"
+authors = "Max Lieblich"
+title = "Moduli of complexes on a proper morphism"
+year = 2005
+venue = "J. Algebraic Geom. 15 (2006), no. 1, 175-206"
+arxiv = "math/0502198v2"
+locator_scheme = "theorem"
+locator = "Definition 2.1.8"
+url = "https://arxiv.org/abs/math/0502198v2"
+fetched_from = "https://arxiv.org/pdf/math/0502198v2"
+fetched_at = "2026-12-16T02:10:38Z"
+sha256 = "d24587b8b9fa66d33a7982b2b545af120013adc5b5bc64e17176a154a1080892"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2; numbering and page references as in this version"
+cited_for = ["5.5"]
+
+[[source]]
+id = "AHLH23"
+authors = "Jarod Alper, Daniel Halpern-Leistner, Jochen Heinloth"
+title = "Existence of moduli spaces for algebraic stacks"
+year = 2018
+venue = "Inventiones mathematicae, volume 234, pages 949-1038, (2023)"
+doi = "10.1007/s00222-023-01214-4"
+arxiv = "1812.01128v5"
+locator_scheme = "theorem"
+locator = "Example 7.26"
+url = "https://arxiv.org/abs/1812.01128v5"
+fetched_from = "https://arxiv.org/pdf/1812.01128v5"
+fetched_at = "2026-12-16T02:11:12Z"
+sha256 = "0eebdc40284691ab3571dcf08f877533ddcf488ac0eea62ded34df396ca8f6c7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v5; numbering and page references as in this version"
+cited_for = ["5.5"]
+
+[[source]]
+id = "ALP13"
+authors = "Jarod Alper"
+title = "Good moduli spaces for Artin stacks"
+year = 2013
+venue = "Annales de l'Institut Fourier 63 (2013), no. 6, 2349-2402"
+doi = "10.5802/aif.2833"
+locator_scheme = "theorem"
+locator = "Definition 4.1"
+url = "https://www.numdam.org/item/10.5802/aif.2833.pdf"
+fetched_from = "https://www.numdam.org/item/10.5802/aif.2833.pdf"
+fetched_at = "2026-12-16T02:11:13Z"
+sha256 = "6f332f2fd4390bbd7a5d197de0ffa47843509735ae3db18a8aa2f360fcb959bc"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "published version (Numdam); printed page = PDF page + 2347; numbering and page references as in this version"
+cited_for = ["5.3"]
+
+[[source]]
+id = "PT09"
+authors = "R. Pandharipande, R. P. Thomas"
+title = "Curve counting via stable pairs in the derived category"
+year = 2007
+venue = "Invent.Math.178:407-447,2009"
+doi = "10.1007/s00222-009-0203-9"
+arxiv = "0707.2348v5"
+locator_scheme = "theorem"
+locator = "Lemma 1.3"
+url = "https://arxiv.org/abs/0707.2348v5"
+fetched_from = "https://arxiv.org/pdf/0707.2348v5"
+fetched_at = "2026-12-16T02:08:38Z"
+sha256 = "8debe2f9af881db4480439eac821035125aaabebb7f5ddd52f41fb9cde187342"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v5; numbering and page references as in this version"
+cited_for = ["11.1"]
+
+[[source]]
+id = "LW15"
+authors = "Jun Li, Baosen Wu"
+title = "Good degeneration of Quot-schemes and coherent systems"
+year = 2011
+arxiv = "1110.0390v1"
+locator_scheme = "theorem"
+locator = "Definition 4.11"
+url = "https://arxiv.org/abs/1110.0390v1"
+fetched_from = "https://arxiv.org/pdf/1110.0390v1"
+fetched_at = "2026-12-16T02:09:08Z"
+sha256 = "bdee207921a054d50d6bef0c3c8b28ba4cb3221d39f97433bcb3f3a9f3dd147d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1; numbering and page references as in this version"
+cited_for = ["11.1"]
+
+[[source]]
+id = "MR24"
+authors = "Davesh Maulik, Dhruv Ranganathan"
+title = "Logarithmic Donaldson-Thomas theory"
+year = 2020
+venue = "Forum of Mathematics, Pi 12 (2024)"
+doi = "10.1017/fmp.2024.1"
+arxiv = "2006.06603v4"
+locator_scheme = "section"
+locator = "5.4"
+url = "https://arxiv.org/abs/2006.06603v4"
+fetched_from = "https://arxiv.org/pdf/2006.06603v4"
+fetched_at = "2026-12-16T02:09:36Z"
+sha256 = "c52b0d13da6a0a5da7c6ead901aa51d88d2446e11872cf250543cc3566a01cb7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v4; numbering and page references as in this version"
+cited_for = ["11.3"]
+
+[[source]]
+id = "BMT14"
+authors = "Arend Bayer, Emanuele Macri, Yukinobu Toda"
+title = "Bridgeland Stability conditions on threefolds I: Bogomolov-Gieseker type inequalities"
+year = 2011
+arxiv = "1103.5010v2"
+locator_scheme = "theorem"
+locator = "Definition 3.2.3"
+url = "https://arxiv.org/abs/1103.5010v2"
+fetched_from = "https://arxiv.org/pdf/1103.5010v2"
+fetched_at = "2026-12-16T02:10:05Z"
+sha256 = "97bbd2b19f0576b63bbec9bd447180f07ec7ba8013281ada843b9801e82e0604"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2; numbering and page references as in this version"
+cited_for = ["5.2"]
+
+[[source]]
+id = "FT24"
+authors = "Soheyla Feyzbakhsh, Richard P. Thomas"
+title = "Rank $r$ DT theory from rank $0$"
+year = 2021
+venue = "Duke Math. J. 173, no. 11 (2024), 2063-2116"
+doi = "10.1215/00127094-2023-0050"
+arxiv = "2103.02915v3"
+locator_scheme = "theorem"
+locator = "Definition 1.1"
+url = "https://arxiv.org/abs/2103.02915v3"
+fetched_from = "https://arxiv.org/pdf/2103.02915v3"
+fetched_at = "2026-12-16T02:10:35Z"
+sha256 = "158e392e4d2d7f6b9d106e5b793a04b51c3e9ec695a7474380211f57254d9d60"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v3; numbering and page references as in this version"
+cited_for = ["5.2"]
+
+[[source]]
+id = "MSY25"
+authors = "Davesh Maulik, Junliang Shen, Qizheng Yin"
+title = "Perverse filtrations and Fourier transforms"
+year = 2023
+venue = "Acta Mathematica 234 (2025), no. 1"
+doi = "10.4310/acta.2025.v234.n1.a1"
+arxiv = "2308.13160v3"
+locator_scheme = "section"
+locator = "0.3.3"
+url = "https://arxiv.org/abs/2308.13160v3"
+fetched_from = "https://arxiv.org/pdf/2308.13160v3"
+fetched_at = "2026-12-16T02:11:38Z"
+sha256 = "a3eb6eee39a4422c206820371e4faefa5f2a041e5a5dc29f2c1f8b87e88cfe68"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v3; numbering and page references as in this version"
+cited_for = ["11.2"]
+
+[[source]]
+id = "REI05"
+authors = "Markus Reineke"
+title = "Cohomology of non-commutative Hilbert schemes"
+year = 2003
+arxiv = "math/0306185v2"
+locator_scheme = "theorem"
+locator = "Definition 1.1"
+url = "https://arxiv.org/abs/math/0306185v2"
+fetched_from = "https://arxiv.org/pdf/math/0306185v2"
+fetched_at = "2026-12-16T02:08:41Z"
+sha256 = "567c89437d087451db21d03119e1aa12d855c87bd0b049c47e6e69608ac08ae2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2; numbering and page references as in this version"
+cited_for = ["4.3"]
+
+[[source]]
+id = "PT24C3"
+authors = "Tudor Pădurariu, Yukinobu Toda"
+title = "Categorical and K-theoretic Donaldson-Thomas theory of $\\mathbb{C}^3$ (part I)"
+year = 2022
+venue = "Duke Math. J. 173, no. 10 (2024), 1953-2018"
+doi = "10.1215/00127094-2023-0048"
+arxiv = "2207.01899v2"
+locator_scheme = "section"
+locator = "2.10"
+url = "https://arxiv.org/abs/2207.01899v2"
+fetched_from = "https://arxiv.org/pdf/2207.01899v2"
+fetched_at = "2026-12-16T02:09:12Z"
+sha256 = "7e106bba89c236fe2e713e729499e3728da6e6e75534cdbcac728739bd78180c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2; numbering and page references as in this version"
+cited_for = ["4.3", "7.2"]
+
+[[source]]
+id = "GS26"
+authors = "Sam Gunningham, Pavel Safronov"
+title = "Deformation quantization and perverse sheaves"
+year = 2023
+venue = "Duke Math. J. 175, no. 6 (2026), 1067-1161"
+doi = "10.1215/00127094-2025-0041"
+arxiv = "2312.07595v3"
+locator_scheme = "theorem"
+locator = "Definition 1.17"
+url = "https://arxiv.org/abs/2312.07595v3"
+fetched_from = "https://arxiv.org/pdf/2312.07595v3"
+fetched_at = "2026-12-16T02:09:42Z"
+sha256 = "91219226dc6d33d87a6c6fe6bc4affa05d7a40296f3c31cc755b81d1850ebb7a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v3; numbering and page references as in this version"
+cited_for = ["2.5"]
+
+[[source]]
+id = "DL01"
+authors = "J. Denef, F. Loeser"
+title = "Geometry on arc spaces of algebraic varieties"
+year = 2000
+arxiv = "math/0006050v1"
+locator_scheme = "theorem"
+locator = "Definition 3.5.3"
+url = "https://arxiv.org/abs/math/0006050v1"
+fetched_from = "https://arxiv.org/pdf/math/0006050v1"
+fetched_at = "2026-12-16T02:10:41Z"
+sha256 = "d25f0e438c3df7702323824c9f6806920643b6aac2f04fbde4a4195c557f0301"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1; numbering and page references as in this version"
+cited_for = ["10.2"]
+
+[[source]]
+id = "PAD23"
+authors = "Tudor Pădurariu"
+title = "K-theoretic Hall algebras for quivers with potential"
+year = 2019
+arxiv = "1911.05526v1"
+locator_scheme = "theorem"
+locator = "Definition 3.1"
+url = "https://arxiv.org/abs/1911.05526v1"
+fetched_from = "https://arxiv.org/pdf/1911.05526v1"
+fetched_at = "2026-12-16T02:11:15Z"
+sha256 = "52356dd6ad5cb5df9a48067529a137c9cdcffc429fc580cd38571e5c25900804"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1; numbering and page references as in this version"
+cited_for = ["4.3", "7.2"]
+
+[[source]]
+id = "BM14"
+authors = "Arend Bayer, Emanuele Macri"
+title = "Projectivity and Birational Geometry of Bridgeland moduli spaces"
+year = 2012
+arxiv = "1203.4613v2"
+locator_scheme = "section"
+locator = "5"
+url = "https://arxiv.org/abs/1203.4613v2"
+fetched_from = "https://arxiv.org/pdf/1203.4613v2"
+fetched_at = "2026-12-16T02:11:44Z"
+sha256 = "851c097c6bb6bbf5c9876b68313a85a2293d842c82d0f85a2c82bde54de7e30a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v2; numbering and page references as in this version"
+cited_for = ["5.4"]
+
+[[source]]
+id = "HAI24"
+authors = "Fabian Haiden"
+title = "3-d Calabi--Yau categories for Teichmüller theory"
+year = 2021
+venue = "Duke Math. J. 173, no. 2 (2024), 277-346"
+doi = "10.1215/00127094-2023-0016"
+arxiv = "2104.06018v3"
+locator_scheme = "section"
+locator = "5.1"
+url = "https://arxiv.org/abs/2104.06018v3"
+fetched_from = "https://arxiv.org/pdf/2104.06018v3"
+fetched_at = "2026-12-16T02:11:17Z"
+sha256 = "66271949777212e1ecb40ad05bb9e269314fe5587ba3debb332ce2dd8357eb89"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v3; numbering and page references as in this version"
+cited_for = ["10.3", "10.4"]
+
+[[source]]
+id = "BBBJ15"
+authors = "Oren Ben-Bassat, Christopher Brav, Vittoria Bussi, Dominic Joyce"
+title = "A 'Darboux Theorem' for shifted symplectic structures on derived Artin stacks, with applications"
+year = 2013
+venue = "Geom. Topol. 19 (2015) 1287-1359"
+doi = "10.2140/gt.2015.19.1287"
+arxiv = "1312.0090v3"
+locator_scheme = "theorem"
+locator = "Theorem 4.8"
+url = "https://arxiv.org/abs/1312.0090v3"
+fetched_from = "https://arxiv.org/pdf/1312.0090v3"
+fetched_at = "2026-12-16T02:11:48Z"
+sha256 = "37a340b6cb1d68a9a74e575b194ab381ad6575c5d0124f72a70510d834bd8ed6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v3; numbering and page references as in this version"
+cited_for = ["2.3", "3.4"]
+
+[[source]]
+id = "JOY06"
+authors = "Dominic Joyce"
+title = "Constructible functions on Artin stacks"
+year = 2004
+venue = "Journal of the London Mathematical Society 74 (2006), 583-606."
+arxiv = "math/0403305v7"
+locator_scheme = "theorem"
+locator = "Definition 4.3"
+url = "https://arxiv.org/abs/math/0403305v7"
+fetched_from = "https://arxiv.org/pdf/math/0403305v7"
+fetched_at = "2026-12-16T02:11:53Z"
+sha256 = "d478bdfb888e3eebdcdbdaeefe3e0d5f2e6fe85bb09c06d334d87e95c27d10a2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v7; numbering and page references as in this version"
+cited_for = ["0.1"]
+
+[[source]]
+id = "JOY07C"
+authors = "Dominic Joyce"
+title = "Configurations in abelian categories. III. Stability conditions and identities"
+year = 2004
+arxiv = "math/0410267v6"
+locator_scheme = "theorem"
+locator = "Definition 8.1"
+url = "https://arxiv.org/abs/math/0410267v6"
+fetched_from = "https://arxiv.org/pdf/math/0410267v6"
+fetched_at = "2026-12-16T02:12:00Z"
+sha256 = "d41c0c778ea49ba2175fb650736073987159259370331ad91b3d44d68e35fae4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v6; numbering and page references as in this version"
+cited_for = ["6.3"]
+
+[[source]]
+id = "NES25"
+authors = "Denis Nesterov"
+title = "Quasimaps to moduli spaces of sheaves"
+year = 2021
+venue = "Forum of Mathematics, Pi 13 (2025) e12"
+doi = "10.1017/fmp.2025.3"
+arxiv = "2111.11417v3"
+locator_scheme = "section"
+locator = "6.3"
+url = "https://arxiv.org/abs/2111.11417v3"
+fetched_from = "https://arxiv.org/pdf/2111.11417v3"
+fetched_at = "2026-12-16T02:12:29Z"
+sha256 = "406d09b43527581cfc362fa274db18839415fe5c21e16d310fe70619a05eb60f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v3; numbering and page references as in this version"
+cited_for = ["11.1"]
+
+[[source]]
+id = "DHSMB"
+authors = "Ben Davison, Lucien Hennecart, Sebastian Schlegel Mejia"
+title = "BPS algebras and generalised Kac-Moody algebras from 2-Calabi-Yau categories"
+year = 2023
+arxiv = "2303.12592v5"
+locator_scheme = "theorem"
+locator = "Definition 7.15"
+url = "https://arxiv.org/abs/2303.12592v5"
+fetched_from = "https://arxiv.org/pdf/2303.12592v5"
+fetched_at = "2026-12-16T02:13:31Z"
+sha256 = "72c11f59c9ec1207a1b08c055db7524f618bc7b0e9e3797709835ee1f0010cfb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v5; numbering and page references as in this version"
+cited_for = ["8.1", "8.2"]
