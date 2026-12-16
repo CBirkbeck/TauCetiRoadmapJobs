@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomWalksConditionedToStayPositive~2",
+  "head": "67c6f8d51d836ccc9ded4566c20b914cf5fdfda5",
+  "pr": 6628,
+  "folder": "RandomWalksConditionedToStayPositive",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 145 changed lines since 5ef5b07. Checked: the new sections 4.5 and 4.6 recomputed from sections 1.3, 2.2, 3.1, 4.1, 4.2 (visit bounds, layer-cake integral, second-moment and zero-one argument, Borel-Cantelli escape, the fair-sign Checks); the four new Lean statements against the README by their elaborated types; three source locators read (Boutaud-Maillard Lemma 5.2 and Claim b, Chen Proposition 2.6); eight library declarations opened at the pins; record kept (no layer or item removed); dependency check 0 problems; automatic checks all passed; elaboration with sorry the only warning; simp closes none of the four new theorems; pull request text agrees with the head.",
+  "text": "e7fd960242d3081f",
+  "supplier_gaps": "add"
+ }
+}
