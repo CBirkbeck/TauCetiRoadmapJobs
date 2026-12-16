@@ -72,10 +72,10 @@ The layers below, in build order:
 
 - **Bases.** In Layers 0–2, k is any field and Sm_k is the category of smooth quasi-projective
   k-schemes (Lev02 §1, p. 57). Characteristic 0 enters only in Checks that cite Levine–Morel's
-  theorems. In Layers 3–8 and 12, S is a Noetherian scheme of finite Krull dimension and Sm_S is the
-  category of smooth separated S-schemes of finite type. In Layers 9–10 and 12.4, S is moreover
-  regular and separated, and the Grothendieck–Witt statements add 1/2 ∈ Γ(S, O_S). Layer 11 works
-  over a perfect field k.
+  theorems. In Layers 3–8, 10.1 and 12, S is a Noetherian scheme of finite Krull dimension and Sm_S
+  is the category of smooth separated S-schemes of finite type. In Layer 9, 10.2–10.3 and 12.4, S is
+  moreover regular and separated, and the Grothendieck–Witt statements add 1/2 ∈ Γ(S, O_S). Layer
+  11 works over a perfect field k.
 - **Universes and small models.** Sm_S is essentially small, since its objects are of finite type
   over a Noetherian scheme. Presheaf categories are formed on a fixed small skeleton, and the
   resulting ∞-categories are presentable in the next universe, with the explicit change-of-universe
@@ -130,8 +130,8 @@ locally constant function dim X − dim Y on Y. Two morphisms f: X → Z and g: 
 *transverse* when W = X ×_Z Y is smooth over k and dim W = dim X + dim Y − dim Z at every point of
 W.
 
-An *oriented cohomology theory* A on Sm_k (Vis19 Definition 2.1, p. 5; Lev02 §1, pp. 57–58; LM07
-Definition 1.1.2) consists of:
+An *oriented cohomology theory* A on Sm_k (Vis19 Definition 2.1, p. 5, without its axiom (EXCI) of
+0.4; Lev02 §1, pp. 57–58; LM07 Definition 1.1.2) consists of:
 
 - (D1) a functor A*: Sm_kᵒᵖ → commutative ℤ-graded rings, written g ↦ g*, that is additive: A*(∅) =
   0 and A*(X ⊔ Y) → A*(X) × A*(Y) is an isomorphism;
@@ -269,8 +269,10 @@ an oriented cohomology theory satisfying (Vis19 (EXCI), p. 6):
 - (EXCI) for X in Sm_k, a closed subscheme i: Z → X and its open complement j: U → X, the sequence
   A_*(Z) → A_*(X) → A_*(U) → 0 given by i_* and j* is exact.
 
-This is a named strengthening of 0.1, not part of it. The definition makes sense over any field;
-Vishik works in characteristic 0 throughout.
+This is a named strengthening of 0.1, not part of it. Vishik's oriented cohomology theories (Vis19
+Definition 2.1, pp. 5–6) include (EXCI): they are the theories with localisation in this sense, so a
+result of Vis19 or Vis24 applies to a theory of 0.1 only when it satisfies (EXCI). The definition
+makes sense over any field; Vishik works in characteristic 0 throughout.
 
 Prove:
 
@@ -314,8 +316,11 @@ Prove:
 - For CH* on ℙⁿ, ⟨hⁱ, h^(n−i)⟩ = 1 for 0 ≤ i ≤ n.
 - ⟨1, [x]⟩_X = 1 for a rational point x, by (A1) applied to Spec k → X → Spec k.
 - ⟨1, 1⟩_X = [X]_A; for algebraic cobordism this is the class [X] ∈ Ω^(−dim X)(k).
-- For CH*, numerical triviality is MotivesAndAlgebraicCycles §0.5's numerical equivalence; that
-  section is the narrower owner for Chow groups.
+- For CH*, a class of CH*(X) is numerically trivial exactly when its image in CH*(X)_F, for a field
+  F of characteristic 0, is numerically trivial in the sense of MotivesAndAlgebraicCycles §0.5,
+  because the pairing takes values in the torsion-free group ℤ = CH⁰(k). A torsion class is
+  numerically trivial here and is zero in CH*(X)_F. That section is the narrower owner for Chow
+  groups.
 
 ### Examples
 
@@ -425,7 +430,8 @@ Fix a prime p, let ℤ_(p) be the integers localized at p and BP_* = ℤ_(p)[t�
 Hazewinkel's law `TauCeti.hazewinkelIntegralFormalGroup` over BP_* at the variables t_i. It is
 commutative and p-typical (`TauCeti.isPTypical_hazewinkelIntegralFormalGroup`), and it is the
 universal p-typical law: over a commutative ring R in which every prime other than p is invertible,
-commutative p-typical laws correspond bijectively to ring maps BP_* → R (`TauCeti.hazewinkelLift`;
+commutative p-typical laws correspond bijectively to ring maps BP_* → R (`TauCeti.hazewinkelLift`,
+stated for ring maps out of ℤ[t₁, t₂, …], which over such R are the ring maps out of BP_*;
 BordismFormalGroups §1.5 for the theory of p-typical laws). *Araki's generators* are the Araki
 coefficients v_i of F_BP (`FormalGroup.arakiCoeff`), defined by [p]_F(x) = Σ^F_(i≥0) v_i x^(pⁱ)
 (`FormalGroup.coeff_nsmulSeries_eq_sum_arakiCoeff`), with v₀ = p (`FormalGroup.arakiCoeff_zero`).
@@ -965,16 +971,18 @@ Prove:
 - (iii) T is compact, so Ω_T preserves filtered colimits, and the Σ^(p,q)Σ^∞X₊ for X in Sm_S and p,
   q ∈ ℤ form a set of compact generators. In particular E ≃ 0 exactly when [Σ^(p,q)Σ^∞X₊, E] = 0 for
   all p, q and X (Hoy15 §2, p. 4).
-- (iv) The homotopy category of SH(S) is triangulated, with shift Σ^(1,0), and carries the induced
-  symmetric monoidal structure (EnhancedDerivedSheaves *stableMonoidal_homotopyCategory*). An object
-  E is compact exactly when Hom(E, −) on the homotopy category preserves coproducts, by
-  EnhancedDerivedSheaves *exact_preservesColimits_iff_coproducts* applied to the mapping spectrum of
-  E.
+- (iv) The homotopy category of SH(S) is triangulated, with shift Σ^(1,0) and the triangles of
+  cofibre sequences (EnhancedDerivedSheaves §E0.9, *stableHomotopyCategory_triangulated*), and
+  carries the induced symmetric monoidal structure (EnhancedDerivedSheaves
+  *stableMonoidal_homotopyCategory*). An object E is compact exactly when Hom(E, −) on the homotopy
+  category preserves coproducts, by EnhancedDerivedSheaves *exact_preservesColimits_iff_coproducts*
+  applied to the mapping spectrum of E.
 
 *Needs:* 4.1, 6.2, 6.3; EnhancedDerivedSheaves §E5:presentability.2 (*tensorInversion*,
 *presentable_limit_right*, *spectra*), §E5:presentability.1 (*compactObjects*,
-*IsCompactlyGenerated*), §E3.3 (stable colimits and compact generation) and §E5:abstract.4
-(*stableMonoidal_homotopyCategory*); Mathlib `CategoryTheory.Functor.IsLocalization`.
+*IsCompactlyGenerated*), §E3.3 (stable colimits and compact generation), §E0.9
+(*stableHomotopyCategory_triangulated*) and §E5:abstract.4 (*stableMonoidal_homotopyCategory*);
+Mathlib `CategoryTheory.Functor.IsLocalization`.
 
 **Checks.**
 
@@ -993,8 +1001,8 @@ Prove:
 - 6.1 uses 3.3, 4.1 and EnhancedDerivedSheaves §§E0.3, E3.2 and E5:presentability.2.
 - 6.2 uses 6.1 and EnhancedDerivedSheaves §§E3.2 and E5:presentability.2.
 - 6.3 uses 3.3, 4.1 and EnhancedDerivedSheaves §§E0.4 and E5:presentability.2.
-- 6.4 uses 4.1, 6.2–6.3, EnhancedDerivedSheaves §§E3.3, E5:abstract.4 and E5:presentability.1–2, and
-  Mathlib localizations.
+- 6.4 uses 4.1, 6.2–6.3, EnhancedDerivedSheaves §§E0.9, E3.3, E5:abstract.4 and
+  E5:presentability.1–2, and Mathlib localizations.
 
 ## Layer 7: Stable homotopy groups, Hopf elements and Λ-localisation
 
@@ -1545,8 +1553,9 @@ SH(S)_(≥0) is the full subcategory generated by the Σ^(p,q)Σ^∞X₊ with X 
 
 Prove:
 
-- (i) (SH(S)_(≥0), SH(S)_(≤0)) is a t-structure. On the homotopy category, with shift Σ^(1,0), it is
-  a Mathlib `CategoryTheory.Triangulated.TStructure`, whose indexing is cohomological: its field
+- (i) (SH(S)_(≥0), SH(S)_(≤0)) is a t-structure. On the homotopy category, with the triangulated
+  structure of 6.4 (iv) and shift Σ^(1,0), it is a Mathlib
+  `CategoryTheory.Triangulated.TStructure`, whose indexing is cohomological: its field
   `le_shift` lowers the index under the shift, so SH(S)_(≥n) is `le (-n)` and SH(S)_(≤n) is
   `ge (-n)`.
 - (ii) E ∈ SH(S)_(≤−1) exactly when [Σ^(a,b)Σ^∞X₊, E] = 0 for all X in Sm_S and all a, b with a − b
@@ -1554,11 +1563,13 @@ Prove:
 - (iii) SH(S)_(≥0) is closed under ∧ and under Σ^(p,q) for p − q ≥ 0, of either sign of q.
   SH(S)_(≤−1) is closed under filtered colimits, since the generators are compact (6.4 (iii)), so
   τ_(≥0) and τ_(≤0) commute with filtered colimits (Hoy15 Lemma 2.1, p. 4).
-- (iv) For f: S′ → S, f* preserves connective spectra. For smooth f, f* is t-exact, since its left
-  adjoint f_♯ preserves the generators (Hoy15 Lemma 2.2, pp. 4–5).
+- (iv) For f: S′ → S, f* preserves connective spectra. f* preserves colimits, so it is exact and
+  induces a triangulated functor of homotopy categories (EnhancedDerivedSheaves §E0.9,
+  *exactFunctor_triangulated*). For smooth f, f* is t-exact, since its left adjoint f_♯ preserves
+  the generators (Hoy15 Lemma 2.2, pp. 4–5, which allows essentially smooth f).
 
-*Needs:* 6.3–6.4, 7.1; EnhancedDerivedSheaves §E5:presentability.8 (*generatedTStructure*); Mathlib
-`CategoryTheory.Triangulated.TStructure`.
+*Needs:* 6.3–6.4, 7.1; EnhancedDerivedSheaves §E0.9 (*exactFunctor_triangulated*) and
+§E5:presentability.8 (*generatedTStructure*); Mathlib `CategoryTheory.Triangulated.TStructure`.
 
 **Checks.**
 
@@ -1668,7 +1679,8 @@ Prove:
 
 ### Dependencies
 
-- 12.1 uses 6.3–6.4, 7.1, EnhancedDerivedSheaves §E5:presentability.8 and Mathlib t-structures.
+- 12.1 uses 6.3–6.4, 7.1, EnhancedDerivedSheaves §§E0.9 and E5:presentability.8 and Mathlib
+  t-structures.
 - 12.2 uses 6.3–6.4, 7.1, 12.1 and EnhancedDerivedSheaves §§E5:presentability.1 and
   E5:presentability.8.
 - 12.3 uses 8.1, 12.1–12.2 and EnhancedDerivedSheaves §§E3.2 and E5:presentability.8.
@@ -1726,7 +1738,8 @@ Prove:
   on H•(k), which names this roadmap's motivic spaces.
 - EnhancedDerivedSheaves owns presentable ∞-categories. The pointed objects with their smash product
   and the t-structure generated by a small set are its §§E5:presentability.7–.8; 3.3 and Layer 12
-  apply them to H(S) and SH(S).
+  apply them to H(S) and SH(S). The triangulated homotopy category of a stable quasicategory is its
+  §E0.9; 6.4 (iv) and 12.1 apply it to SH(S).
 - GeneralizedCohomology §2.11 owns Day convolution on presheaves of spaces with its universal
   property. 3.2 (i) identifies it, for the cartesian product of Sm_S, with the product of
   presheaves, and 11.1 extends the motive functor through it.
@@ -1867,6 +1880,8 @@ These are cited where the text uses them.
 - §E0.8 (filtered diagrams, accessibility and presentability): *presheaf_isPresentable*,
   *isPresentable_iff_accessibleLocalization* and *presentable_universe*, the change of universe
   (Conventions, 3.2).
+- §E0.9 (the triangulated homotopy category of a stable quasicategory):
+  *stableHomotopyCategory_triangulated* and *exactFunctor_triangulated* (6.4, 12.1).
 - §E2.7 (sheaves of spaces): *spaceSheaves* and truncations (3.1–3.2, 5.1).
 - §E3.2 (representability, adjoints and localizations): *accessibleLocalization*,
   *localization_mapEquiv*, *adjointFunctorTheorem* and *presentableCoreflector* (3.2–3.3, 6.1–6.2,
@@ -1887,6 +1902,16 @@ These are cited where the text uses them.
 - §E5:presentability.8 (t-structures generated by a small set): *generatedSubcategory*,
   *generatedTStructure* and *generatedSubcategory_localizing* (12.1–12.3).
 
+Assumed of §E0.9, the section at the end of EnhancedDerivedSheaves Layer E0. For a stable
+quasicategory C (Tau Ceti `SSet.IsStable`), the homotopy category `SSet.HomotopyCategory C` is
+additive and carries a shift by ℤ whose shift by 1 is the suspension. With the distinguished
+triangles given by two adjacent pushout squares with zero corners, the third map read through the
+outer rectangle, it is a Mathlib `CategoryTheory.Pretriangulated` category satisfying
+`CategoryTheory.IsTriangulated` (HA Definition 1.1.2.11, p. 26, and Theorem 1.1.2.14, p. 27). An
+exact functor of stable quasicategories induces an additive functor of homotopy categories that
+commutes with the shift (`CategoryTheory.Functor.CommShift`) and is triangulated
+(`CategoryTheory.Functor.IsTriangulated`).
+
 Assumed of §E5:presentability.7, the section at the end of EnhancedDerivedSheaves Layer
 E5:presentability. For a presentable ∞-category C, the ∞-category C_∗ of objects under a terminal
 object (Tau Ceti `SSet.coslice`) is presentable and equivalent to C ⊗ Spaces_∗, and X ↦ X₊ = X ⊔ ∗
@@ -1901,8 +1926,9 @@ Example 4.8.1.21, p. 715, and Proposition 4.8.2.11, p. 720).
 Assumed of §E5:presentability.8, the section after it. Let C be a presentable stable ∞-category. A
 full subcategory that is presentable and closed under small colimits and extensions is the
 connective part of a unique t-structure, a Mathlib `CategoryTheory.Triangulated.TStructure` on the
-homotopy category whose connective part is `le 0`, and its inclusion has a right adjoint, §E3.2's
-*presentableCoreflector*. For a small set G of objects, the smallest full subcategory C⟨G⟩
+homotopy category, triangulated by §E0.9, whose connective part is `le 0`, and its inclusion has a
+right adjoint, §E3.2's *presentableCoreflector*. For a small set G of objects, the smallest full
+subcategory C⟨G⟩
 containing G and closed under small colimits and extensions is presentable, so it is the connective
 part of the smallest t-structure with G in its connective part. Its part C_(≤−1) consists of the E
 with [Σⁿg, E] = 0 for all g ∈ G and n ≥ 0 (HA Proposition 1.4.4.11, p. 160). When G is closed under
@@ -1995,7 +2021,9 @@ EnhancedDerivedSheaves §E5:abstract.3, from the symmetric monoidal Nisnevich-de
 structure on complexes of Nisnevich sheaves with transfers, whose cofibrations are generated by the
 boundary inclusions of the disc complexes on the R_tr(X) and whose tensor product is the sheafified
 ⊗_tr of §4.2 (CD19 Proposition 5.1.12, p. 171), and then passes to the 𝔸¹-localization of CD19
-Definition 5.2.16 (p. 190), since §4.6's 𝔸¹ kernel is a tensor ideal. X ↦ M(X) is a symmetric
+Definition 5.2.16 (p. 190), since §4.6's 𝔸¹ kernel is a tensor ideal. Both apply to Nisnevich
+sheaves with transfers because these form an abelian premotivic category compatible with the
+Nisnevich topology (CD19 §11.1, p. 304). X ↦ M(X) is a symmetric
 monoidal functor from the nerve of Sm_k with the cartesian product to DM_eff^∞(k, R) that sends ∅
 to 0, elementary distinguished squares to cocartesian squares and the projections X × 𝔸¹ → X to
 equivalences. A ring map R → R′ induces a colimit-preserving symmetric monoidal functor
@@ -2015,8 +2043,8 @@ page of the file is given.
   arXiv:math/0304206v1: §1 and Remarks 1.2 (pp. 57–58); §2, Examples 1.1 and 2.4, Remarks 2.3 and
   2.5 (pp. 58–59); §3 and Theorem 3.6 (pp. 59–60); §5, Theorem 5.13 (p. 63); §6 (p. 64).
 - [Vis19] A. Vishik, *Stable and unstable operations in algebraic cobordism*, arXiv:1209.5793v7:
-  Definition 2.1, Remark 2.2 and §2.1 (p. 5); Definition 2.4 (p. 7); Proposition 4.9; §7 and
-  Proposition 7.2 (p. 51).
+  Definition 2.1 and §2.1 (p. 5); (EXCI) and Remark 2.2 (p. 6); Definition 2.4 (p. 7); Proposition
+  4.9; §7 and Proposition 7.2 (p. 51).
 - [Vis24] A. Vishik, *Isotropic and numerical equivalence for Chow groups and Morava K-theories*,
   Invent. Math. 237 (2024), arXiv:2307.15148v2: §1 (p. 3); §2, Observation 2.2; §§3.1–3.2.
 - [LP09] M. Levine, R. Pandharipande, *Algebraic cobordism revisited*, Invent. Math. 176 (2009),
@@ -2034,7 +2062,9 @@ page of the file is given.
 - [Rob15] M. Robalo, *Noncommutative motives I*, arXiv:1206.3645v3: Remark 4.17 (p. 88); Theorem
   5.2 and Remark 5.3 (p. 98); Corollary 5.4 and Remark 5.5 (p. 99); Corollary 5.9 (p. 101);
   Definition 5.10 (p. 101); Corollary 5.11 (p. 102).
-- [HA] J. Lurie, *Higher algebra*, author's version of 18 September 2017: Proposition 1.4.4.11 (p.
+- [HA] J. Lurie, *Higher algebra*, author's version of 18 September 2017: Lemma 1.1.2.9 (p. 24);
+  Lemma 1.1.2.10 (p. 25); Definition 1.1.2.11 (p. 26); Theorem 1.1.2.14 and Remark 1.1.2.15 (pp.
+  27–30); Proposition 1.1.4.1 (p. 33); Proposition 1.3.5.21 (p. 129); Proposition 1.4.4.11 (p.
   160); Proposition 4.8.1.10 (p. 710); Corollary 4.8.1.12 and Remark 4.8.1.13 (p. 711); Example
   4.8.1.21 (p. 715); Proposition 4.8.2.11 (p. 720).
 - [BH21] T. Bachmann, M. Hoyois, *Norms in motivic homotopy theory*, Astérisque 425 (2021),
@@ -2056,8 +2086,8 @@ page of the file is given.
 - [NSO09] N. Naumann, M. Spitzweck, P. A. Østvær, *Motivic Landweber exactness*, arXiv:0806.0274v3:
   §6.2 (pp. 16–17); §10 (p. 38).
 - [CD19] D.-C. Cisinski, F. Déglise, *Triangulated categories of mixed motives*, Springer, 2019,
-  arXiv:0912.2110v4: Proposition 5.1.12 (p. 171); Definition 5.2.16 (p. 190); §11.1; §11.2.c, with
-  11.2.16 (pp. 317–318) and Definition 11.2.17 (p. 318).
+  arXiv:0912.2110v4: Proposition 5.1.12 (p. 171); Definition 5.2.16 (p. 190); §11.1 (from p. 304);
+  §11.2.c, with 11.2.16 (pp. 317–318) and Definition 11.2.17 (p. 318).
 - [Sch17] M. Schlichting, *Hermitian K-theory, derived equivalences and Karoubi's fundamental
   theorem*, J. Pure Appl. Algebra (2017), arXiv:1209.0848v3: Definition 9.1 (pp. 77–78); Theorems
   9.6–9.7 (p. 81); Theorem 9.8 (p. 82); Theorem 9.10 and Lemma 9.12 (p. 85).

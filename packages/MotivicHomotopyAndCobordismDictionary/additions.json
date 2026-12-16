@@ -1,6 +1,13 @@
 {
   "additions": [
     {
+      "slug": "stable-triangulated-homotopy-category",
+      "supplier": "EnhancedDerivedSheaves",
+      "layer": "Layer E0: A concrete enhancement and higher-category operations",
+      "id": "E0.9",
+      "title": "The triangulated homotopy category of a stable quasicategory"
+    },
+    {
       "slug": "pointed-smash-product",
       "supplier": "EnhancedDerivedSheaves",
       "layer": "Layer E5:presentability: Presentable categories, Ind-completion and their extensions",
