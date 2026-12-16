@@ -43,7 +43,8 @@ A = 1.
 
 Its nearest neighbours: TensorTriangularGeometryDictionary supplies compact generation and
 Bousfield subcategories, which are the right admissible subcategories here; DGAInfinity supplies
-twisted complexes, perfect modules, smoothness and Hochschild homology for the DG forms;
+twisted complexes and their triangulated structure, perfect modules, smoothness and Hochschild
+homology for the DG and A∞ forms;
 MotivicHomotopyAndCobordismDictionary supplies the triangulated homotopy category of a stable
 quasicategory and the generated t-structures of the presentable setting, which the ∞-categorical
 forms compare with; MinimalModelProgramDictionary supplies the Fano threefolds of the examples.
@@ -131,6 +132,13 @@ Layers 2–9 rest on Layer 1 only where their Needs lines say so. Layers 3–5 b
   The Grothendieck group `TauCeti.TriangulatedK0` needs an essentially small category, which 2.1,
   3.1(iv), 3.1(vi) and 4.1 assume where they use it. For 3.1(iv) this costs nothing: a category with
   a full exceptional collection is essentially small in its morphism universe.
+- **DG enhancements.** A DG category 𝒯 is pretriangulated when the embedding X ↦ X[0] of 𝒯 into
+  its pretriangulated envelope pretr(𝒯) (DGAInfinity §5.4) induces an equivalence
+  H⁰(𝒯) ≃ H⁰(pretr(𝒯)); H⁰(𝒯) then carries the triangulated structure of H⁰(pretr(𝒯)). A DG
+  enhancement of T is a pretriangulated DG category 𝒯 with a triangulated equivalence H⁰(𝒯) ≃ T.
+  Witness: the DG category of bounded complexes of finite-dimensional vector spaces over a field k
+  is pretriangulated, while its full DG subcategory on the one object k is not, since in H⁰ of the
+  envelope of that subcategory the cone k ⊕ k[1] of 0: k → k is not isomorphic to k.
 - **Phantoms.** A phantom has K₀ = 0 (Krah). An HH-phantom has K₀ = 0 and vanishing Hochschild
   homology (Gorchinskiy–Orlov). The two are separate predicates (4.1). Witness: on Krah's surface
   X the phantom is also an HH-phantom. HH_•(X) has total dimension 13, the sum 1 + 11 + 1 of the
@@ -261,10 +269,10 @@ Prove:
   a classical generator: thick⟨k⟩ is the class of complexes with finite-dimensional total
   cohomology, which misses ⊕_ℕ k.
 
-**Remark.** Let X be quasi-compact and separated, covered by open affines Spec(R_i) with each R_i
-of finite global dimension. Then there are a perfect complex G and an integer n with
-D_qc(X) = Coprod_n(G[−∞, ∞]) (Neeman2017 Thm 2.1), so G is a strong generator in the coproduct
-sense. This is a theorem and is not planned here.
+**Remark.** If a quasi-compact separated scheme X has an affine open cover by spectra of rings of
+finite global dimension, then D_qc(X) = Coprod_n(G[−∞, ∞]) for some perfect complex G and some
+n > 0 (Neeman2017 Thm 2.1), so G is a strong generator in the coproduct sense. This is a theorem
+and is not planned here.
 
 ### Examples
 
@@ -352,14 +360,14 @@ of TensorTriangularGeometryDictionary §5.2, by (i).
 Prove, with the octahedral axiom for (iii) and (iv):
 
 - (i) A is right admissible exactly when every X lies in a distinguished triangle
-  a → X → b → Σa with a ∈ A and b ∈ A^⊥, and the right adjoint sends X to a. Given the adjoint,
-  complete the counit to a triangle. For a′ ∈ A the counit induces bijections on Hom(a′, −) and
-  on Hom(Σ⁻¹a′, −), so b ∈ A^⊥ by the long exact sequence of Hom(a′, −). Given the triangles, the
-  same sequence shows that Hom(a′, a) → Hom(a′, X) is bijective for a′ ∈ A, so X ↦ a is right
-  adjoint to the inclusion. If moreover X ∈ ^⊥(A^⊥), then X → b vanishes, Σ⁻¹b is a summand of
-  a ∈ A lying in A^⊥, so b = 0 and X ≅ a. Hence A = ^⊥(A^⊥) is thick, and right admissible means
-  Bousfield in the sense of TensorTriangularGeometryDictionary §5.2, whose (ii) gives the remaining
-  equivalences. Dually for left admissible.
+  a → X → b → Σa with a ∈ A and b ∈ A^⊥, and the right adjoint sends X to a. Each condition makes
+  A thick. Then right admissible means Bousfield in the sense of TensorTriangularGeometryDictionary
+  §5.2, whose (ii), for thick subcategories, gives the equivalence and the uniqueness of the
+  triangle. Given the adjoint, complete the counit to a triangle. For a′ ∈ A the counit induces
+  bijections on Hom(a′, −) and on Hom(Σ⁻¹a′, −), so b ∈ A^⊥ by the long exact sequence of
+  Hom(a′, −), and the triangles exist. Given the triangles and X ∈ ^⊥(A^⊥), X → b vanishes,
+  Σ⁻¹b is a summand of a ∈ A lying in A^⊥, so b = 0 and X ≅ a. Hence A = ^⊥(A^⊥) is thick. Dually
+  for left admissible.
 - (ii) T = ⟨A^⊥, A⟩ exactly when A is right admissible
   (`isSemiorthogonalDecomposition_rightOrthogonal_iff`), and T = ⟨A, ^⊥A⟩ exactly when A is left
   admissible (for admissible A, Kuznetsov2014 Section 1.1, eq. (1)–(3)). In T = ⟨A₁, A₂⟩, A₂ is
@@ -599,10 +607,10 @@ Let A be an admissible subcategory of T (2.2) with a nonzero object, and T essen
 
 - A is a quasi-phantom when K₀(A) is finite, and a phantom when K₀(A) = 0, with K₀ Tau Ceti's
   `TauCeti.TriangulatedK0` of A (Krah2024 Section 1, p. 1, and Section 2, pp. 2–3).
-- Let T carry a DG enhancement 𝒯, a pretriangulated DG category (DGAInfinity §5.4) with
-  H⁰(𝒯) ≃ T, and let 𝒜 be its full DG subcategory on the objects of A. Then A is an
-  HH-quasi-phantom or an HH-phantom when it is a quasi-phantom or a phantom and HH_•(𝒜) = 0, with
-  Hochschild homology that of DGAInfinity §8.1 (GorchinskiyOrlov2013 Def 1.8).
+- Let T carry a DG enhancement 𝒯 (Conventions) and let 𝒜 be its full DG subcategory on the
+  objects of A. Then A is an HH-quasi-phantom or an HH-phantom when it is a quasi-phantom or a
+  phantom and HH_•(𝒜) = 0, with Hochschild homology that of DGAInfinity §8.1 (GorchinskiyOrlov2013
+  Def 1.8).
 - Geometric case: T = D^b(coh X) for X smooth projective over a field k, enhanced by the
   K-injective complexes of EnhancedDerivedSheaves §E1.3. For A ⊆ D^b(coh X) and B ⊆ D^b(coh Y),
   A ⊠ B is thick⟨p₁*a ⊗ p₂*b : a ∈ A, b ∈ B⟩ in D^b(coh(X × Y)), with derived pullbacks and tensor
@@ -616,11 +624,11 @@ Prove, with the octahedral axiom for (i):
 - (i) Let A be admissible and B = ^⊥A, so that T = ⟨A, B⟩ by 2.2(ii). Then A is a phantom exactly
   when A ≠ 0 and K₀(B) → K₀(T) is an isomorphism, by 2.1(v).
 - (ii) A ⊠ D^b(coh(Spec k)) = A, since X × Spec k = X, every object of D^b(coh(Spec k)) is a sum
-  of shifts of O, p₂*O = O, and A is thick (2.2(i)). So a universal phantom is a phantom, in
-  either convention.
+  of shifts of O, p₂*O = O, and A is thick (2.2(i)). So the condition of universality at
+  Y = Spec k returns A itself, in either convention.
 
-*Needs:* 2.1, 2.2, 3.1; Tau Ceti `TauCeti.TriangulatedK0`; DGAInfinity §§5.4, 8.1;
-EnhancedDerivedSheaves §E1.3; SchemeAndStackFoundations §2.18.
+*Needs:* 2.1, 2.2, 3.1, 3.2 (Remark and Example); Tau Ceti `TauCeti.TriangulatedK0`; DGAInfinity
+§§5.4, 8.1; EnhancedDerivedSheaves §E1.3; SchemeAndStackFoundations §2.18.
 
 **Checks.**
 
@@ -651,9 +659,9 @@ Layers 2–3; Tau Ceti `TauCeti.TriangulatedK0`; DGAInfinity §§5.4, 8.1; Enhan
 Let D be a triangulated category and D₀ ⊆ D a triangulated subcategory, its perfect part.
 
 - A categorical resolution of (D, D₀) is a triangulated category D̃ with an enhancement by a smooth
-  pretriangulated DG category (DGAInfinity §§5.4, 9.1), triangulated functors π_*: D̃ → D and
-  π*: D₀ → D̃, and an isomorphism Hom(π*F, G) ≅ Hom(F, π_*G) natural in F ∈ D₀ and G ∈ D̃, such that
-  the induced map F → π_*π*F is an isomorphism for every F ∈ D₀.
+  pretriangulated DG category (Conventions; DGAInfinity §§5.4, 9.1), triangulated functors
+  π_*: D̃ → D and π*: D₀ → D̃, and an isomorphism Hom(π*F, G) ≅ Hom(F, π_*G) natural in F ∈ D₀ and
+  G ∈ D̃, such that the induced map F → π_*π*F is an isomorphism for every F ∈ D₀.
 - It is crepant when π* is also right adjoint to π_* on D₀: there is an isomorphism
   Hom(G, π*F) ≅ Hom(π_*G, F), natural in F ∈ D₀ and G ∈ D̃.
 
@@ -697,9 +705,11 @@ dualising complexes).
 
 ### Examples
 
-- A 1-nodal del Pezzo threefold Y of degree 1 (KuznetsovShinder2025 Lemma 3.1, Remark 3.2): with
-  σ: Ỹ → Y the blow-up of the node, the smooth and proper component B̃_Y ⊆ D^b(coh Ỹ) of their
-  eq. (22), with σ_* and σ*, is a crepant categorical resolution of (B_Y, B_Y ∩ D^perf(Y)).
+- A 1-nodal del Pezzo threefold Y of degree 1 (KuznetsovShinder2025 Setup 2.2(b), Lemma 3.1):
+  let σ: Ỹ → Y be the blow-up of the node and F a ruling of the exceptional quadric. Lemma 3.1
+  gives the smooth and proper component B̃_Y ⊆ D^b(coh Ỹ) of their eq. (22), which is defined for
+  the pair (Y, F). Their Remark 3.2 asserts, without proof, that B̃_Y with σ_* and σ* is a crepant
+  categorical resolution of (B_Y, B_Y ∩ D^perf(Y)).
 
 ### Dependencies
 
@@ -743,7 +753,8 @@ Prove:
 **Checks.**
 
 - For a ring A, A and ΣA are tilting objects of K^b(proj A).
-- A ⊕ ΣA is not presilting: Hom(ΣA, Σ¹A) = A ≠ 0.
+- For a nonzero ring A, A ⊕ ΣA is not presilting: Hom(ΣA, Σ¹A) = A ≠ 0. For the zero ring,
+  K^b(proj A) = 0 and the object is presilting.
 - For the quiver 1 → 2, P₂ ⊕ ΣP₁ is silting but not tilting. Hom(P₂ ⊕ ΣP₁, Σⁿ(P₂ ⊕ ΣP₁)) = 0
   for n > 0, since Hom(P₁, P₂) = 0. The thick closure contains P₁ and P₂. But
   Hom(P₂, Σ^(−1)ΣP₁) = Hom(P₂, P₁) = k ≠ 0.
@@ -874,8 +885,9 @@ Prove:
 **Remark.** If T is weakly approximable, its t-structure lies in a preferred equivalence class
 (Neeman2026 Def 0.14), and every compact generator with every t-structure of that class satisfies
 the conditions for some A (Facts 0.26). D_qc(X) is approximable for X quasi-compact and separated
-(Facts 0.27). D_qc,Z(X) is weakly approximable and not approximable in general
-(Neeman2024Acta Thm 3.2(iv), Remark 8.1). These are theorems.
+(Facts 0.27). For X quasi-compact and quasi-separated and Z ⊆ X closed with quasi-compact
+complement, D_qc,Z(X) is weakly approximable and not approximable in general (Neeman2024Acta
+Thm 3.2(iv), Remark 8.1). These are theorems.
 
 ### 7.3 Relative homological and cohomological functors
 
@@ -994,9 +1006,11 @@ Layer 1; Mathlib's generators and real analysis.
 ### 9.1 Generation and split generation of DG and A∞ categories
 
 Let C be a DG category, or an A∞ category with strict identities, and 𝒢 a class of objects of C.
-H⁰(tw C) is the triangulated homotopy category of twisted objects (DGAInfinity §§5.2, 5.4, Tau
-Ceti's `TauCeti.DGTwistedObject` with its triangulated structure), and an object X of C is read as
-the one-term twisted object X[0].
+H⁰(tw C) is the triangulated homotopy category of twisted objects. For a DG category it is that of
+Tau Ceti's `TauCeti.DGTwistedObject` with its triangulated structure (DGAInfinity §§5.2, 5.4). For
+an A∞ category it is H⁰ of the A∞ category tw C of DGAInfinity §5.2, whose twisted objects are all
+one-sided, with the triangulated structure of DGAInfinity §5.6 (over a field, Keller2001
+Section 7.5, Theorem). An object X of C is read as the one-term twisted object X[0].
 
 - 𝒢 generates C when every object of C is isomorphic in H⁰(tw C) to a one-sided twisted complex
   built from shifts of objects of 𝒢. No summands are added.
@@ -1011,14 +1025,15 @@ Kartal2025 Def 2.4.
 Prove:
 
 - (i) 𝒢 generates C exactly when every object of C lies in the smallest triangulated subcategory of
-  H⁰(tw C), closed under isomorphisms, that contains 𝒢. This is Tau Ceti's
+  H⁰(tw C), closed under isomorphisms, that contains 𝒢. For a DG category this is Tau Ceti's
   `TauCeti.DGTwistedObject.isLeast_isoClosure_oneSided` for the full DG subcategory on 𝒢, whose
-  twisted objects form a full DG subcategory of those of C.
+  twisted objects form a full DG subcategory of those of C. For an A∞ category it is DGAInfinity
+  §5.6 for the full A∞ subcategory on 𝒢.
 - (ii) For nonempty 𝒢, 𝒢 split-generates C exactly when every object of C lies in Mathlib's
   `ObjectProperty.triangEnvelope 𝒢` computed in H⁰(tw C), by (i) and 1.1(i).
 - (iii) Generation implies split generation.
 
-*Needs:* 1.1; DGAInfinity §§5.2, 5.4, 5.5, and §3.5 (Remark); Tau Ceti
+*Needs:* 1.1; DGAInfinity §§5.2, 5.4, 5.5, 5.6, and §3.5 (Remark); Tau Ceti
 `TauCeti.DGTwistedObject`, `TauCeti.DGTwistedObject.isTriangulated`,
 `TauCeti.DGTwistedObject.oneSided`, `TauCeti.DGTwistedObject.isLeast_isoClosure_oneSided`; Mathlib
 `ObjectProperty.triangEnvelope`, `Idempotents.Karoubi`.
@@ -1042,7 +1057,8 @@ cocores and linking disks) is a theorem.
 
 ### Dependencies
 
-Layer 1; DGAInfinity §§5.2, 5.4, 5.5, and §3.5 for the Remark; Tau Ceti `TauCeti.DGTwistedObject`.
+Layer 1; DGAInfinity §§5.2, 5.4, 5.5, 5.6, and §3.5 for the Remark; Tau Ceti
+`TauCeti.DGTwistedObject`.
 
 ## Worked examples
 
@@ -1228,8 +1244,8 @@ TensorTriangularGeometryDictionary §1.4 owns.
 ### From TauCetiRoadmap.TensorTriangularGeometryDictionary
 
 - §5.1: compact objects and compact generation, read in abelian groups (7.2).
-- §5.2: Bousfield subcategories, with the equivalence of the right adjoint and the triangle
-  s → x → l → Σs, and the D(ℤ) negative control (2.2, 7.1).
+- §5.2: Bousfield subcategories, with the equivalence, for a thick subcategory, of the right
+  adjoint and the triangle s → x → l → Σs, and the D(ℤ) negative control (2.2, 7.1).
 - §5.3(ii): for a Σ^(±1)-closed set R of compact objects, the localization triangle with
   s ∈ Loc⟨R⟩ and l ∈ R^⊥ (7.1).
 
@@ -1252,8 +1268,12 @@ TensorTriangularGeometryDictionary §1.4 owns.
 - §3.5: over a field, Lyubashenko's replacement of a cohomologically unital A∞ category by a
   quasi-equivalent strictly unital one (the 9.1 Remark).
 - §5.2: twisted objects of DG categories and of A∞ categories with strict identities (9.1).
-- §5.4: the pretriangulated envelope and its triangulated homotopy category (4.1, 5.1, 9.1).
+- §5.4: the pretriangulated envelope and its triangulated homotopy category (Conventions, 4.1,
+  5.1, 9.1).
 - §5.5: tria, Perf, compact objects and the idempotent completion (9.1).
+- §5.6: for an A∞ category with strict identities, the triangulated structure of H⁰(tw A) with
+  its cone triangles, and the least triangulated subcategory containing a full A∞ subcategory as
+  the image of its twisted objects (9.1).
 - §8.1: Hochschild homology of DG and A∞ categories (4.1).
 - §9.1: smoothness of small DG categories (5.1).
 
@@ -1320,6 +1340,8 @@ Numbering is that of the versions named. Pages are printed pages.
   (pp. 59–60, footnote 10).
 - [Kartal2025] Y. B. Kartal, *Iterations of symplectomorphisms and p-adic analytic actions on the
   Fukaya category*, Invent. Math. 239 (2025), arXiv:2008.08566v3: Cor 1.11, Def 2.4.
+- [Keller2001] B. Keller, *Introduction to A-infinity algebras and modules*, Homology Homotopy
+  Appl. 3 (2001), arXiv:math/9910179v2: Section 7.5 (Theorem).
 - [Krah2024] J. Krah, *A phantom on a rational surface*, Invent. Math. 235 (2024),
   arXiv:2304.01269v2: Thm 1.1, Cor 5.2, Section 1 (pp. 1–2), Section 2 (pp. 2–3).
 - [Kuznetsov2008] A. Kuznetsov, *Lefschetz decompositions and categorical resolutions of
@@ -1330,8 +1352,8 @@ Numbering is that of the versions named. Pages are printed pages.
 - [KuznetsovLunts2015] A. Kuznetsov, V. A. Lunts, *Categorical resolutions of irrational
   singularities*, Int. Math. Res. Not. 2015 (13), arXiv:1212.6170v1: Defs 1.1, 1.3, 2.1.
 - [KuznetsovShinder2025] A. Kuznetsov, E. Shinder, *Derived categories of Fano threefolds and
-  degenerations*, Invent. Math. 239 (2025), arXiv:2305.17213v4: eq. (1)–(2), Def 1.2, Lemma 3.1,
-  Remark 3.2.
+  degenerations*, Invent. Math. 239 (2025), arXiv:2305.17213v4: eq. (1)–(2), Def 1.2,
+  Setup 2.2(b), Lemma 3.1, Remark 3.2.
 - [Neeman2017] A. Neeman, *Strong generators in D^perf(X) and D^b_coh(X)*, Ann. of Math. 193
   (2021), arXiv:1703.04484v3: Reminder 0.1, Thm 0.16 and the notation before it, Reminder 1.1,
   Def 1.3, Thm 2.1.
