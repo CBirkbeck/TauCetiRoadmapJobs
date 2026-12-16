@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WachLatticesOverTheCyclotomicTower~20",
+  "head": "8118a5d3f73f57763541d9b23cebd5ff64558c21",
+  "pr": 6704,
+  "folder": "RiemannHypothesisForDirichletLFunctions/WachLatticesOverTheCyclotomicTower",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 16 changed lines since 2eed295. Checked the eight repointed citations (PhiGammaModulesAndIwasawaCohomology §6.0 to §6.4a) against that roadmap at this head, and the untouched passages they affect (6.4 Needs, layer Dependencies, ownership and scope paragraphs, supplier contracts). Checked the previous review's C01 (repaired), N01 (not applicable) and N02 (not repaired, now C01). Seeded sample checked where it falls in the changed passages (6.4, 6.5); Berger-Wach-2004 Théorème III.4.4, Corollaire III.4.5, Proposition II.2.1 and Wach-1996 Théorème p. 380 read at their locators. Overlap with the new PhiGammaModulesAndIwasawaCohomology §§6.4-6.6: Berger's comparison and Wach's criterion are stated in both roadmaps with no citation between them (R01, P2). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output (declares nothing).",
+  "text": "d05561001c7c8f09",
+  "supplier_gaps": "add"
+ }
+}
