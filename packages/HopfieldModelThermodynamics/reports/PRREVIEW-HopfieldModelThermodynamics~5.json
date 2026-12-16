@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HopfieldModelThermodynamics~5",
+  "head": "9ba52e593ea81c4b63f6fd480766df08067b973a",
+  "pr": 3007,
+  "folder": "HopfieldModelThermodynamics",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 51 changed lines since 4109904. Checked: the previous C01-C03 and N01-N03, all repaired; the reworded Prior formalization passage recomputed (total weight factor (2pi)^{P/2}, scaling to the hidden marginal at h = 0 and beta N > 0, partition function against hopfieldPartition); the overlapRate docstring against the route of 3.1; the natural ceiling and floor symbols against the Lean statements (4 log 8 -> 9, epsilon >= N); HopfieldNetworks 1.1 and 4.1 resolved on main; the pull request text against the head. The seeded sample falls in no changed passage beyond those symbols. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with ten sorry warnings only; nothing outside the folder changed. Talagrand's book not readable (cited second-hand).",
+  "text": "805aa3c711f7b9ea",
+  "supplier_gaps": "add"
+ }
+}
