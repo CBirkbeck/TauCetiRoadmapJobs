@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PropositionalSatisfiability~2",
+  "head": "ff1922b88f368f9e79f70ee3af7df55765577c61",
+  "pr": 6528,
+  "folder": "PropositionalSatisfiability",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 31 changed lines since b2acf25. Checked the added section 1.4 in full: statement re-derived by cases and written against the pinned TauCeti.Propositional.CNF.restrict (elaborates, sorry only); the four residuals of its two Checks evaluated by decide and agree; the linked external Lean file opened at its commit and its hypotheses compared; the DOI checked against Crossref (the article's text was not readable). Seeded sample checked where it falls in the change (1.2, cited by 1.4). No layer or unit removed or renumbered, nothing changed outside the folder, no cross-roadmap citation added. Dependency check 0 problems; Suggested.lean elaborates with 30 sorry warnings only. The one automatic check that failed (a code-font name not declared in Suggested.lean) is a format note. Scope and licence of the external source left to the human reviewers.",
+  "text": "24da4fc47c5b391a",
+  "supplier_gaps": "add"
+ }
+}
