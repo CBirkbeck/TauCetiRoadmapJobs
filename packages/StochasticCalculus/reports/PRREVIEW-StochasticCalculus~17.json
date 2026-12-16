@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StochasticCalculus~17",
+  "head": "1237e339eff8c30383f9c9a27ac671dc84df0a34",
+  "pr": 6444,
+  "folder": "StochasticCalculus",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since f287879: the Needs line of §8.4 (a comma made a semicolon) read against the section's route, 8 dependency items before and after; the two Tau Ceti bridge declarations reopened at the pin; brownian_fullSupport recomputed on two open sets (measure 0 off the based paths; lower bound 1.54e-12 for the unit tube); the previous report had no findings, its format note on the supplier contracts carried over; title and description agree with the head (56 insertions, 1 heading, 1 declaration); worker's automatic checks all passed, dependency check rerun with 0 problems, Suggested.lean elaborates with sorry as the only warning; of the seeded sample only 8.4 falls in the change and 8.3 is cited by it; no source locator is changed.",
+  "text": "212e99b7c6f36287",
+  "supplier_gaps": "add"
+ }
+}
