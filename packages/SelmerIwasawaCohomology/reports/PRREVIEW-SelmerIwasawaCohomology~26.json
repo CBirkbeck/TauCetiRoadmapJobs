@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomology~26",
+  "head": "b8ec3cd25ba6646eb647e4d94df51a35deaad760",
+  "pr": 6636,
+  "folder": "SelmerIwasawaCohomology",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 12 changed lines since 36dba3e. Checked: the six replaced lines (route and Needs of 2.14, Needs of 3.5 and 3.15, route of the stalk statement of 3.15, Layer 3 Dependencies) against the pinned Tau Ceti (five cited declarations present, confirmed with #check, and giving the tame quotient, pro-l wild inertia and Gal(K^ur/K) = Zhat); 5 adversarial rows with computed values; 15 cross-roadmap citations of the changed sections resolved at the head; the archived LocalFieldsRamification's former-layer table; title and description against the head. No sampled target lies in changed or affected text and the README flags no locator as unverified, so no source was read. Dependency check 36 roadmaps, 139 edges, 0 problems; lake env lean: six sorry warnings only. R01 (P2): three generated goals/ files changed outside the roadmap folders, two now conflicting with main. C01: 3.5 Needs lacks the tame-quotient declarations its route uses. C02: Layer 2 and Layer 3 Dependencies and the supplier contracts not updated.",
+  "text": "6c67b353a80547f0",
+  "supplier_gaps": "add"
+ }
+}
