@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~41",
+  "head": "b8ec068bd6f8988937079804f8d54a1a8348b734",
+  "pr": 6636,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 61 changed lines since b8ec3cd: all 61 lines came with the merge of main (weak formal scheme definitions and Checks in two CR.6 targets, AdicSpacesPartIV citations); the folder's change against main is the 30 lines already reviewed. Checked: 6 supplier citations resolved in AdicSpacesPartIV/III at the head (F1.5, F1.7-F1.11, F1.17-F1.18, R2); 5 statements computed (weak pushout and reductions, flatness = no pi-torsion, the two new Checks, R-dagger); previous C01 (conflict with #4856, trial merge at bb3305f) and N01 carried; none of the 15 sampled targets lies in a changed passage; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only; nothing changed outside the pull request's folders; description read against the head.",
+  "text": "d0a9e0c6214ad336",
+  "supplier_gaps": "add"
+ }
+}
