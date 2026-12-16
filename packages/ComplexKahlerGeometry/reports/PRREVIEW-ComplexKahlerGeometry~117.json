@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ComplexKahlerGeometry~117",
+  "head": "bc395f81468d914132f94671f3449b487964be06",
+  "pr": 6706,
+  "folder": "ComplexKahlerGeometry",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 166 changed lines since 2eed295. Checked the added sections 3.5a and 4.2a (statements, signs, routes, Checks, recomputed on test cases) and the changed lines of 2.1, 4.4, 6.1, the Layer 3 and 4 Dependencies, the scope and the references. Read 14 new locators in Demailly's book, Demailly 1982, Skoda 1972 and Griffiths 1970. Resolved 6 supplier citations (GlobalHolomorphicFunctions Layers 2.5 and 7.1 from 2.3, DifferentialGeometry Layer 5, SmoothBundlesConnections B2.2 and B3-B4). Opened 3 library declarations at the pins. The seeded sample falls in the change only at 2.1 and 6.1. Automatic checks all passed; dependency check 0 problems; Suggested.lean, unchanged, elaborates with 27 sorry warnings only. One finding (P2): SingularHermitianMetricsAndL2Methods 3.2a(a)-(b) and 3.4, on main and in this pull request, restate the theorems of 4.2a and 3.5a and cite neither section, so each would have two owners; the repair is two citing lines in that folder. Small corrections: the ShimuraData Layer 3.1 overlap on holomorphic sub-bundles (to be fixed in a separate pull request); the quotient norm in 4.2a's second Check. Format notes: Griffiths 1969 without a locator; 3.5a's Needs line names no DifferentialGeometry layer.",
+  "text": "482e29fb59368c85",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "After this change, SingularHermitianMetricsAndL2Methods §§3.2a and 3.4 plan the same theorems as the new §§4.2a and 3.5a, and neither roadmap cites the other",
+    "where": "SingularHermitianMetricsAndL2Methods §§3.2a, 3.4 and supplier list: cite ComplexKahlerGeometry §§4.2a, 3.5a, in this pull request",
+    "raised": "PRREVIEW-ComplexKahlerGeometry~117"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: ShimuraData Layer 3.1 should cite ComplexKahlerGeometry §4.2a(a) for the definition of a holomorphic sub-bundle, and keep only what is special to its Hodge filtrations.",
+    "where": "ShimuraData Layer 3.1: cite ComplexKahlerGeometry §4.2a for holomorphic sub-bundles, separate pull request",
+    "raised": "PRREVIEW-ComplexKahlerGeometry~117"
+   }
+  ]
+ }
+}
