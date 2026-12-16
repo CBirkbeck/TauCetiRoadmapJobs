@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ComplexComparisonPartII~61",
+  "head": "bc395f81468d914132f94671f3449b487964be06",
+  "pr": 6706,
+  "folder": "ComplexComparisonPartII",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 1622 changed lines since 2eed295; read all 31 added sections and every edited line; Suggested.lean elaborates at the pins with only sorry warnings, and the 9 new declarations were compared with the README (adversarial table of 21 rows, including degenerate cases); 35 Demailly locators plus Guan-Zhou, Blocki-Kolodziej, Demailly-Kollar and Demailly 2015 checked against the cached texts; 22 supplier citations resolved; dependency check 0 problems; overlap check against SingularHermitianMetricsAndL2Methods gives R01 (P2, two owners on main)",
+  "text": "482e29fb59368c85",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§§C5.4a–C5.4j and Layer C7 state, as this roadmap's own, the sections that SingularHermitianMetricsAndL2Methods owns on `main`, and neither roadmap cites the other",
+    "where": "SingularHermitianMetricsAndL2Methods README and Suggested.lean defer to C5.4a–C5.4j, C7",
+    "raised": "PRREVIEW-ComplexComparisonPartII~61"
+   }
+  ]
+ }
+}
