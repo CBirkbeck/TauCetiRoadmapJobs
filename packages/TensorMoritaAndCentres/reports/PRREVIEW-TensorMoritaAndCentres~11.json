@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorMoritaAndCentres~11",
+  "head": "2727390f38b643a25edf4e0fc4d0bff9c7a2aa13",
+  "pr": 6631,
+  "folder": "TensorMoritaAndCentres",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 130 changed lines since bfe91c0: R01 of the previous review repaired (exchange theorem of 2.3 restricted to the case of EGNO Theorem 7.17.4, general multitensor case moved to the new 2.4, diagonal components by the column module); C01-C03 and N01 repaired. Checked 2.3, 2.4 and 3.4 of the seeded sample against EGNO (Theorem 4.3.1, Remark 4.3.4, Corollaries 6.2.2, 6.3.5-6.3.6, 7.16.7, section 7.17), computed instances for both exchange directions with nonsimple unit and decomposable module, resolved 9 supplier citations on main, read the pull request text against the head. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no message (no declarations).",
+  "text": "9cd42f1f73c2219b",
+  "supplier_gaps": "add"
+ }
+}
