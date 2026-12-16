@@ -44,8 +44,10 @@ orthonormal planes through a unit `v` being the three planes `span(v, vq)` and `
   `−1/(2·3)`, through `𝔰𝔭(1, 1) ≅ 𝔰𝔬(4, 1)`; the Ricci value is `−12 = 3·(−4)`.
 - `m = 2`, `v = e₁`, `w = e₂`: `v*w = 0`, curvature `−1`; `w = e₁i`: `v*w = i`, curvature `−4`;
   `Ric = −(3·4 + 4·1) = −16 = −4(2 + 2)`.
-- The one-term metric `|dx|²/(1 − |x|²)²` is a quarter of the real hyperbolic ball metric for
-  every `m`, of constant curvature `−4`; for `m ≥ 2` it has no plane of curvature `−1` and is not
-  `Sp(m, 1)`-invariant, so the term `|⟨x, dx⟩|²/(1 − |x|²)²` is needed.
+- The conformally flat metric `|dx|²/(1 − |x|²)²` is a quarter of the real hyperbolic ball metric
+  for every `m`, of constant curvature `−4`; for `m ≥ 2` it has no plane of curvature `−1`, so it
+  is no multiple of `g_ℍ𝔹` and not `Sp(m, 1)`-invariant. At `x ≠ 0`, `g_ℍ𝔹` gives `u = xλ` (`λ ∈ ℍ`) the
+  squared length `|u|²/(1 − |x|²)²` and `u` with `⟨x, u⟩ = 0` the squared length
+  `|u|²/(1 − |x|²)`, so for `m ≥ 2` it is conformal to `|dx|²` at no `x ≠ 0`.
 
 *Needs:* §0.4, §5.2, §5.3, §5.7; LieGroups Layer 9.

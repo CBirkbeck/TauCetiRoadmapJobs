@@ -253,9 +253,12 @@ Definition 1.1, in dimension 4; Hit92 §2.1). The conditions on K follow from th
 IJ = K (g(IJu, IJv) = g(Ju, Jv) = g(u, v), and ∇K = (∇I)J + I(∇J)); they are listed so that the
 three structures enter alike. By §0.1, dim M is then a multiple of 4. Equivalently
 (g, I), (g, J), (g, K) are Kähler in the sense of ComplexKahlerGeometry §6.1 and IJ = K: by Tau
-Ceti's `TauCeti.SmoothTwoForm.Compatible.isKahler_iff_leviCivita_hom_eq_zero`, an orthogonal almost
+Ceti's `TauCeti.SmoothAlmostComplexStructure.hom_eq_zero_iff_isClosed_and_nijenhuis_eq_zero`,
+applied to the Levi-Civita connection of g (torsion-free and metric), a g-orthogonal almost
 complex structure is Levi-Civita-parallel exactly when its Kähler form is closed and its Nijenhuis
-tensor vanishes. The *Kähler triple* is (ω_I, ω_J, ω_K), with ω_A(u, v) = g(Au, v). Prove:
+tensor vanishes; `TauCeti.SmoothTwoForm.Compatible.isKahler_iff_leviCivita_hom_eq_zero` is the
+same statement for the metric of a compatible pair (ω, A), which for ω = ω_A has the values of g.
+The *Kähler triple* is (ω_I, ω_J, ω_K), with ω_A(u, v) = g(Au, v). Prove:
 
 - **Closed triples (Hit92, Theorem 2).** Let I, J, K be g-orthogonal smooth almost complex
   structures with IJ = K. Then (I, J, K) is a hyperkähler structure exactly when ω_I, ω_J and ω_K
@@ -266,8 +269,10 @@ tensor vanishes. The *Kähler triple* is (ω_I, ω_J, ω_K), with ω_A(u, v) = g
   −i-eigenbundle T^(0,1) of I. For X, Y sections of the kernel, dσ(X, Y, Z) = −σ([X, Y], Z), so a
   closed σ has involutive kernel; by Tau Ceti's
   `TauCeti.SmoothAlmostComplexStructure.isInvolutiveComplexDistribution_eigenspace_neg_I_iff` the
-  Nijenhuis tensor of I vanishes. With ω_I closed, (ω_I, I) is Kähler, so I is parallel; the
-  same argument with the cyclic permutations gives J and K. Conversely parallel forms are closed.
+  Nijenhuis tensor of I vanishes. With ω_I closed, I is parallel by
+  `TauCeti.SmoothAlmostComplexStructure.hom_eq_zero_iff_isClosed_and_nijenhuis_eq_zero`; the
+  same argument with the cyclic permutations gives J and K. Conversely parallel forms are closed,
+  by the same theorem.
 - **Ricci-flatness.** A hyperkähler metric is Ricci-flat: its Ricci tensor vanishes at every point
   (`IsHyperkahler.ricciTensor_eq_zero`). Route: on a Kähler manifold the Ricci form
   ρ(X, Y) = Ric(IX, Y) is −½ Σ_l ⟨R(X, Y)e_l, Ie_l⟩ for an orthonormal frame (e_l), by the first
@@ -286,6 +291,7 @@ tensor vanishes. The *Kähler triple* is (ω_I, ω_J, ω_K), with ω_A(u, v) = g
 `TauCeti.SmoothAlmostComplexStructure.kahlerTwoForm`, `TauCeti.SmoothForm.IsClosed`,
 `CovariantDerivative.hom`, `TauCeti.SmoothTwoForm.IsKahler`,
 `TauCeti.SmoothTwoForm.Compatible.isKahler_iff_leviCivita_hom_eq_zero`,
+`TauCeti.SmoothAlmostComplexStructure.hom_eq_zero_iff_isClosed_and_nijenhuis_eq_zero`,
 `TauCeti.SmoothAlmostComplexStructure.isInvolutiveComplexDistribution_eigenspace_neg_I_iff`,
 `CovariantDerivative.ricciTensor`; for the quotients, Tau Ceti
 `Submodule.instLieAddGroupOrbitRelQuotient`, `TauCeti.instIsManifoldAddQuotient`,
@@ -504,9 +510,11 @@ The *Gibbons–Hawking metric* is g = V(dx₁² + dx₂² + dx₃²) + V⁻¹θ�
   The equivalence uses neither the positivity of V nor the flat geometry beyond its coframe, nor
   the normalisation θ(∂_φ) = 1: it holds over every oriented Riemannian 3-manifold with closed
   1-forms dx₁, dx₂, dx₃ forming a positively oriented orthonormal coframe, for every smooth V, and
-  for every non-zero constant multiple of a connection form, since dV ∧ dx_j ∧ dx_k = dx_i ∧ ∗dV and
-  π*dx₁, π*dx₂, π*dx₃, θ form a coframe of P (θ does not vanish on ∂_φ). In this form, with θ a
-  connection form of a smooth principal `Circle`-bundle read in ℝ through a non-zero linear
+  for every real 1-form on P in place of θ, since dV ∧ dx_j ∧ dx_k = dx_i ∧ ∗dV and, on the
+  4-dimensional tangent spaces of P, a 2-form whose wedge with each of the three covectors
+  π*dx₁, π*dx₂, π*dx₃ vanishes is zero, these being independent because dπ is onto. That θ is a
+  connection, non-zero on ∂_φ, is what makes g a metric (the pointwise bullet), not what closedness
+  uses. With θ a connection form of a smooth principal `Circle`-bundle read in ℝ through a linear
   functional, it is `gibbonsHawking_isClosed_iff`.
 - **Existence.** For V positive and harmonic on B, a bundle with connection of curvature ∗dV
   exists exactly when the class of ∗dV/2π in H²(B; ℝ) is integral, and the connection is then
@@ -895,9 +903,10 @@ invariant under isometries.
   type: ALE by q ↦ Lq (R ↦ LR); ALF with the same k and c' = c/L², since x' = L²x and V' = V/L²
   give V' = c/L² + (k + 1)/(2|x'|); ALG with the lattice LΛ; ALH with the flat metric L²h on T³;
   ALG* with the scale LL₀ in place of L₀; ALH* with A' = L⁴A (§4.8, Checks).
-- A model end of one type is asymptotic to no model end of another type: the volume growth
-  exponents separate all types except ALG and ALG*, and those are separated by the topology of
-  the level sets (flat 3-manifolds against infranil manifolds of non-zero degree).
+- A complete Riemannian 4-manifold asymptotic to a model end of one type is asymptotic to no
+  model end of another type: the volume growth exponents separate all types except ALG and ALG*,
+  and those are separated by the topology of the level sets (flat 3-manifolds against infranil
+  manifolds of non-zero degree).
 
 ### Examples
 
@@ -1070,7 +1079,8 @@ T_xℍ^m = ℍ^m; this description in the ball model is this roadmap's, and Q is
 §2.3.2. Prove:
 
 - **Quaternion-Kähler.** For m ≥ 2, Q is a quaternion-Kähler structure. Route: the differential of
-  x ↦ (Ax + b)(cx + d)⁻¹ is u ↦ (A − yc)u(cx + d)⁻¹ with y the image point, a left-linear map
+  x ↦ (Ax + b)(cx + d)⁻¹ is u ↦ (A − yc)u(cx + d)⁻¹ with y the image point: left multiplication by
+  the matrix A − yc, which is right ℍ-linear and so commutes with every right multiplication,
   composed with right multiplication by s = (cx + d)⁻¹, which conjugates right multiplication by an
   imaginary unit q to right multiplication by s⁻¹qs; so Sp(m, 1) preserves Q, and x ↦ −x has
   differential −id at 0. The parallel criterion of §6.1 applies.
@@ -1339,8 +1349,9 @@ only the K3 cases of §1.1 and §1.3 and are recovered as Checks.
 **Outside this roadmap.**
 
 - Classifications: SZ24, Theorem 1.2; Kronheimer's ALE classification; Minerbe's ALF-A_k
-  classification; the ALF-D_k, ALG and ALH results of Chen–Chen. The positivity k ≥ 0 for ALF ends
-  and the non-existence of ALG₁ and of I_k ends (SZ24, Remarks 6.10 and 6.14).
+  classification; the ALF-D_k, ALG and ALH results of Chen–Chen. For non-flat instantons, the
+  positivity k ≥ 0 for ALF ends and the non-existence of ALG₁ and of I_k ends (SZ24, Remarks 6.10
+  and 6.14).
 - Existence and uniqueness of instantons with prescribed asymptotics (Tian–Yau, Hein); Torelli
   theorems (CVZ24, Theorems 1.5 and 1.10); improved decay (SZ24, Theorem 6.19; CC21).
 - Twistor spaces and their integrability, Hitchin's twistor correspondence (Hit92, Theorem 1), and
@@ -1386,7 +1397,10 @@ only the K3 cases of §1.1 and §1.3 and are recovered as Checks.
   their Kähler forms with ω(u, w) = ⟪Ju, w⟫, and orientation compatibility (Conventions, 1.1, 1.2).
 - `TauCeti.SmoothTwoForm.Compatible`, `TauCeti.SmoothTwoForm.IsKahler`,
   `TauCeti.SmoothTwoForm.Compatible.isKahler_iff_leviCivita_hom_eq_zero`: Kähler pairs and their
-  equivalence with Levi-Civita-parallel complex structures (1.1).
+  equivalence with Levi-Civita-parallel complex structures, for the metric of the pair (1.1).
+- `TauCeti.SmoothAlmostComplexStructure.hom_eq_zero_iff_isClosed_and_nijenhuis_eq_zero`: for the
+  ambient metric and a torsion-free metric connection, an orthogonal almost complex structure is
+  parallel exactly when its Kähler form is closed and its Nijenhuis tensor vanishes (1.1).
 - `TauCeti.SmoothAlmostComplexStructure.isInvolutiveComplexDistribution_eigenspace_neg_I_iff`: the
   Nijenhuis tensor through involutivity of T^(0,1) (1.1).
 - `TauCeti.SmoothForm.IsClosed`: closed forms (1.1).

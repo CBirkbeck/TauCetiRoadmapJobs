@@ -28,8 +28,9 @@ together with the few definitions their statements need.
    1-forms `α₀, α₁, α₂` forming a positively oriented orthonormal coframe, a smooth function `V`
    and a connection form `θ` on a smooth principal circle bundle, the three forms
    `α_a ∧ θ + V α_(a+1) ∧ α_(a+2)` (indices mod 3) on the total space are closed exactly when
-   `dθ = ∗dV` (`gibbonsHawking_isClosed_iff`); `θ` is read in `ℝ` through any non-zero linear
-   functional on the Lie algebra of `Circle`.
+   `dθ = ∗dV` (`gibbonsHawking_isClosed_iff`); `θ` is read in `ℝ` through any linear functional on
+   the Lie algebra of `Circle`. The equivalence holds for every real 1-form on the total space in
+   place of `θ`; it is stated for connection forms, the object of README §3.1.
 4. **Freeness of the ADHM action** (README §7.1). For `t ≠ 0` the unitary group `U(n)` acts freely
    on the level `μ_ℝ = (t/2i)·1` of the real moment map on the ADHM data space `ADHMData n r`
    (`ADHMData.eq_one_of_unitaryAction_eq`), hence on the ADHM level and on its centred version.
@@ -83,8 +84,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 smooth Riemannian manifold `(M, g)` form a hyperkähler structure when each is orthogonal for `g`,
 `J₁J₂ = J₃`, and each is parallel for the Levi-Civita connection of `g`, that is its covariant
 derivative as a section of `End(TM)` vanishes (CVZ24, Definition 1.1; Hit92 §2.1). By Tau Ceti's
-`TauCeti.SmoothTwoForm.Compatible.isKahler_iff_leviCivita_hom_eq_zero` each `(g, J_a)` is then
-Kähler. -/
+`TauCeti.SmoothAlmostComplexStructure.hom_eq_zero_iff_isClosed_and_nijenhuis_eq_zero`, for this
+metric and its Levi-Civita connection, each `J_a` then has closed Kähler form and vanishing
+Nijenhuis tensor, so each `(g, J_a)` is Kähler
+(`TauCeti.SmoothTwoForm.Compatible.isKahler_iff_leviCivita_hom_eq_zero`). -/
 structure IsHyperkahler [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
     (J₁ J₂ J₃ : TauCeti.SmoothAlmostComplexStructure I M) : Prop where
@@ -111,12 +114,12 @@ forms alone, which determine the metric and the structures by README §0.1). Thr
 smooth almost complex structures with `J₁J₂ = J₃` form a hyperkähler structure exactly when their
 three Kähler forms `ω_a(u, v) = g(J_a u, v)` are closed. Route: `σ = ω₂ + iω₃` is of type
 `(2, 0)` for `J₁` with kernel the `−i`-eigenbundle, so its closedness makes that eigenbundle
-involutive and the
-Nijenhuis tensor of `J₁` vanish (Tau Ceti's
+involutive and the Nijenhuis tensor of `J₁` vanish (Tau Ceti's
 `TauCeti.SmoothAlmostComplexStructure.isInvolutiveComplexDistribution_eigenspace_neg_I_iff`); with
 `ω₁` closed, `J₁` is parallel by
-`TauCeti.SmoothTwoForm.Compatible.isKahler_iff_leviCivita_hom_eq_zero`, and likewise for the cyclic
-permutations. -/
+`TauCeti.SmoothAlmostComplexStructure.hom_eq_zero_iff_isClosed_and_nijenhuis_eq_zero` for the
+Levi-Civita connection, and likewise for the cyclic permutations. The converse is the other
+direction of the same theorem. -/
 theorem isHyperkahler_iff_isClosed_kahlerTwoForm
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
@@ -153,13 +156,15 @@ open TauCeti TauCeti.SmoothForm
 be an oriented Riemannian 3-manifold with closed 1-forms `α₀, α₁, α₂` forming a positively
 oriented orthonormal coframe at every point (a flat 3-manifold with parallel coordinate forms,
 such as an open subset of `ℝ³/Λ` with `dx₁, dx₂, dx₃`), `V` a smooth function on `B`, and `θ` a
-connection form on a smooth principal `Circle`-bundle `π : P → B`, read in `ℝ` through a non-zero
-linear functional `ℓ` on the Lie algebra of `Circle`. Then the three 2-forms
-`ω_a = π*α_a ∧ θ + π*(V α_(a+1) ∧ α_(a+2))` on the total space (indices mod 3) are closed exactly
-when `dθ = π*(∗dV)`. Route: as the `α_a` are closed, `dω_a = π*α_a ∧ (π*(∗dV) − dθ)`, since
-`dV ∧ α_(a+1) ∧ α_(a+2) = α_a ∧ ∗dV` in the orthonormal coframe; and `π*α₀, π*α₁, π*α₂, θ` form a
-coframe of the total space, because `θ` does not vanish on the fundamental vector fields, so a
-2-form whose wedge with each `π*α_a` vanishes is zero. -/
+connection form on a smooth principal `Circle`-bundle `π : P → B`, read in `ℝ` through a linear
+functional `ℓ` on the Lie algebra of `Circle`. Then the three 2-forms
+`ω_a = π*α_a ∧ ℓθ + π*(V α_(a+1) ∧ α_(a+2))` on the total space (indices mod 3) are closed exactly
+when `d(ℓθ) = π*(∗dV)`. Route: as the `α_a` are closed, `dω_a = π*α_a ∧ (π*(∗dV) − d(ℓθ))`, since
+`dV ∧ α_(a+1) ∧ α_(a+2) = α_a ∧ ∗dV` in the orthonormal coframe; the three `π*α_a` are linearly
+independent at every point, `dπ` being onto, and on a 4-dimensional tangent space of the total
+space a 2-form whose wedge with three independent covectors vanishes is zero. The equivalence holds
+with any real 1-form on the total space in place of `ℓθ`; it is stated for the connection forms
+that are the object of README §3.1, whose metric `V g + V⁻¹(ℓθ)²` needs `ℓ ≠ 0`. -/
 theorem gibbonsHawking_isClosed_iff
     {EB HB B : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
     [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} [TopologicalSpace B]
@@ -177,7 +182,7 @@ theorem gibbonsHawking_isClosed_iff
     [ContMDiffFiberBundle ∞ Circle P IB (𝓡 1)]
     {θ : SmoothForm (IB.prod (𝓡 1)) (ManifoldTotalSpace Circle P) (EuclideanSpace ℝ (Fin 1)) 1}
     (hθ : PrincipalBundle.IsConnectionForm θ)
-    (ℓ : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ) (hℓ : ℓ ≠ 0) (V : C^∞⟮IB, B; ℝ⟯) :
+    (ℓ : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ) (V : C^∞⟮IB, B; ℝ⟯) :
     (∀ a : Fin 3,
       (wedge (mpullback (ManifoldTotalSpace.proj Circle P)
           (ManifoldTotalSpace.contMDiff_proj ∞ Circle P IB (𝓡 1)) (α a)) (mapCoeff ℓ θ) +
