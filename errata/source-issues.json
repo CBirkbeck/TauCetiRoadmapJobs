@@ -251563,10 +251563,26 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7759432552"
+  },
+  {
+   "kind": "misprint",
+   "source": "BMT14",
+   "locator": "Definition 3.2.3, p. 12",
+   "says": "a subobject's tilt slope is compared with the twisted slope `μ` of the quotient",
+   "should": "the tilt slope `ν` of the quotient, as in (7)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "REV-DESIGN-DonaldsonThomasTheoryDictionary~2",
+   "board_pr": 35735,
+   "head": "3c10e36",
+   "reported": "2026-12-16",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/35735#issuecomment-7761100235"
   }
  ],
- "scanned_to": "2026-12-16T05:09:36Z",
- "updated": "2026-12-16T05:33:10Z",
+ "scanned_to": "2026-12-16T06:07:35Z",
+ "updated": "2026-12-16T06:12:52Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
