@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometryOfNumbersAndQuadraticArithmetic~44",
+  "head": "6e8ac8eabeac72d39fe02b589472b8415f62e669",
+  "pr": 6701,
+  "folder": "GeometryOfNumbersAndQuadraticArithmetic",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 397 changed lines since 2eed295, then: previous correction (gap:finite-quadratic-arf tokens) repaired, previous format note not applicable to this head; R01 (P2) nineteen of the twenty new sections (2.2.6, 2.4.7, 2.4.8, 2.5.7, 2.7.4-2.7.7, 2.9.3a, 2.12.1-2.12.4, 2a.1-2a.4, 3.2.8, 3.2.9), the extended 2.9.2 and the two new Lean declarations restate HermitianFormsAndLattices sections 1.1-6.1a and Suggested.lean declarations on main, whose conversion to corollaries is only in #3027; every Check of the changed sections recomputed by hand, 14 local-density counts by enumeration (including the rank-3 count mod 8, normalized 108), 35 source locators (Kirschmer 2016, Voight 2026, Stacks, KSS), seeded sample target 2.9 (the other fourteen lie in untouched text), 14 supplier citations resolved, elaboration of Suggested.lean (23 sorry warnings, no error), automatic checks all passed, depcheck 37 roadmaps 152 edges 0 problems, overlaps with #2772, #3027, #4629, #5417, #6318; C01 ReductiveGroups 9D.10 id added by three open pull requests; C02 PR description; N01, N02 wording.",
+  "text": "7ff0301d58c8e6fa",
+  "supplier_gaps": "add"
+ }
+}
