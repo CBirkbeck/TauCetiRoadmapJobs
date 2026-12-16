@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PrismaticCohomology~9",
+  "head": "b8ec3cd25ba6646eb647e4d94df51a35deaad760",
+  "pr": 6636,
+  "folder": "PrismaticCohomology",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 36dba3e. Checked: the two rewritten Needs lines (§1.18 and §1.23) item by item; §0.78 resolved as this roadmap's own section (DerivedDeRhamCohomology has none of that number) and its use confirmed in the proof of BS22 Proposition 6.2; the 10 cross-roadmap citations of the two lines resolved at this head and state what is used; BS22 Proposition 6.2 with proof, Lemma 4.10, Lemma 3.7(4) and Theorem 1.8 opened; adversarial table with computed values for §1.18 and §1.23; README at the merge base kept layer by layer; of the seeded sample only §1.23 lies in a changed line (locator verified); depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. One small correction: the Needs line of §1.18 omits PerfectoidSpaces §P4.15.3, which its statement consumes. The automatic check on files outside the folder (three generated lists under goals/) set aside as a false positive.",
+  "text": "6c67b353a80547f0",
+  "supplier_gaps": "add"
+ }
+}
