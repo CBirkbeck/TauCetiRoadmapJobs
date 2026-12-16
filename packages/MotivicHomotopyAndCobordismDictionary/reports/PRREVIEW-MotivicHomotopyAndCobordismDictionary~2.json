@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MotivicHomotopyAndCobordismDictionary~2",
+  "head": "44e033df789adc6b646ad4794639a1f0ca84d6d1",
+  "pr": 6633,
+  "folder": "MotivicHomotopyAndCobordismDictionary",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Previous findings: R01, C01, C02, N01 repaired; C03 deferred as D01, now resolved by the regenerated merge-order block; the question on 7.2 (ii) is still open. Seeded sample of 15 targets (0.1, 0.3, 0.5, 1.1, 1.2, 2.1, 2.2, 3.1, 4.1, 4.2, 6.3, 8.2, 10.1, 10.2, 10.3) plus the new 6.5, 12.1, 12.3 and the two supplier additions: about 110 locators checked against the text in 17 sources; adversarial values computed for each, including the 2-series of F_BP at p = 2 and the Day-convolution and t-structure indexing checks. Suggested.lean elaborates with sorry the only warning; the height-ideal theorem is true at the stated generality, absent from the pinned libraries and survives six one-tactic probes. Dependency check 0 problems; automatic checks all passed, none set aside; 53 supplier sections of 10 roadmaps resolved on main. Overlap: 6.5 states results of StableInfinityCategories (open #2270) in this roadmap with the sentence saying where they belong; no second owner of SH(S), MGL or the oriented theories on main or in any open head. No copied prose (8-word scan, longest shared run 10 words). One small correction (attribution of the sphere identifications to DI13 Example 2.12), two format notes.",
+  "text": "ad617d9808f126c7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "44e033df789adc6b646ad4794639a1f0ca84d6d1",
+   "head": "7a51bef11bb98d39fb7b5878b880049c212331e0",
+   "findings": 1,
+   "lines": 13,
+   "folders": [
+    "MotivicHomotopyAndCobordismDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
