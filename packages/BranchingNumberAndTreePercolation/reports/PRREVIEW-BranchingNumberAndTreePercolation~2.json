@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BranchingNumberAndTreePercolation~2",
+  "head": "a4c2f331609399c4cba1d7446e055a2b7473c0f4",
+  "pr": 6478,
+  "folder": "BranchingNumberAndTreePercolation",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "Full review of the repaired head. Previous C01 and N01 repaired. Sample: all 13 sections 1.1-3.4 recomputed on the one-vertex tree, finite trees, the ray, the binary tree, the comb and the n! tree; own routes of 1.3, 2.4, 2.5, 2.6, 3.3, 3.4 re-derived; 18 Lyons-Peres locators checked in the authors' text; pinned Tau Ceti and Mathlib names opened; the six outside Lean files read at the stated commits (12 names found). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning (7); one-tactic probe closes none of the 7 sorried theorems. Not read: Lyons (1990).",
+  "text": "2f9f091392633268",
+  "supplier_gaps": "add"
+ }
+}
