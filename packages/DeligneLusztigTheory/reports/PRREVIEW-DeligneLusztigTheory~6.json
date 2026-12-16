@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DeligneLusztigTheory~6",
+  "head": "6e8ac8eabeac72d39fe02b589472b8415f62e669",
+  "pr": 6701,
+  "folder": "DeligneLusztigTheory",
+  "date": "2026-12-16",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of 15 sections (1.1-1.4, 1.6-1.8, 1.11, 2.2, 2.5-2.10) read; 25 locators into DudasMichel2015, FulmanGuralnick2012 and Geck2017 checked against the text (24 agree, 1 page slip); 39 dagger locators into DL 1976/1983, Carter and Digne-Michel not readable. Adversarial table: 46 rows with computed values (all sections, all 19 Suggested.lean theorems, remark targets). Automatic checks all passed; depcheck 37 roadmaps, 144 edges, 0 problems; Suggested.lean elaborates with 19 sorry warnings only; five probes against pinned Tau Ceti elaborate. Findings: double ownership with FiniteReductiveGroups on main (its revision is in #3027, not here); restated pinned Tau Ceti theorems and definitions (Shintani norm conjuncts, Gelfand-Graev); Harish-Chandra induction for GL_n is pinned, so 2.2(d) and 2.5 are statable but absent. Previous N01 unrepaired.",
+  "text": "2110765af1afd2c0",
+  "supplier_gaps": "add"
+ }
+}
