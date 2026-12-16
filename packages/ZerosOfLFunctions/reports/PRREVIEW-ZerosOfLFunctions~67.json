@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ZerosOfLFunctions~67",
+  "head": "3ec8b4d11b80619b3d8da9e5050bcb8b31782d1c",
+  "pr": 6696,
+  "folder": "ZerosOfLFunctions",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 542 changed lines since 2eed295; checked the five added sections (8.4a, 8.5a, 8.6a, 8.7a, 9.5) and the two new Suggested.lean statements: formulas and Checks recomputed (zeta zeros to height 1500, sieve to 10^6), 32 cited declarations probed at the pins, Suggested.lean elaborates with sorry warnings only, depcheck clean, Milne locators verified; one P2 finding: the five sections duplicate objects owned on main by RiemannHypothesisStatementsAndConsequences, which this part leaves unchanged; Ihara-Murty-Shimura 2009, Ihara 2006, Titchmarsh and Ingham not readable",
+  "text": "391029702cfee5dd",
+  "supplier_gaps": "add"
+ }
+}
