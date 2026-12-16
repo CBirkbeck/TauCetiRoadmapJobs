@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15658 mistakes recorded on the board: 8798 misprints, 4127 errors, 2211 gaps, 522 unparsed bullets.
+15661 mistakes recorded on the board: 8799 misprints, 4127 errors, 2213 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7304,7 +7304,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## DimitrovHaidenKatzarkovKontsevich2014
 
 - **Gap** at Proposition 2.2(a), p. 5: the source says complexity is submultiplicative for all triples, with values in [0, ∞] and no meaning given to 0·∞; it should be assume both factors finite, as the triples (k, 0, k) show; affects a stated result. Found by TriangulatedGenerationAndDecompositionsDictionary (#36486 at 32dd923, 2026-12-16, claude fable).
+- **Gap** at Proposition 2.2(a), printed p. 5: the source says the triangle inequality for complexity holds for all three objects, with values in [0, ∞] and no convention for 0 · ∞; it should be stated for finite factors, or with 0 · ∞ = ∞ (E₂ = 0 gives 1 ≤ 0 · ∞); affects nothing. Found by TriangulatedGenerationAndDecompositionsDictionary (#36486 at 32dd923, 2026-12-16, claude fable).
 - **Gap** at Proposition 2.2(a), printed page 5: the source says complexity is submultiplicative for all three objects; it should be exclude a zero middle object or read `0 · ∞` as `∞`; affects nothing. Found by TriangulatedGenerationAndDecompositionsDictionary (#36198 at ea254e3, 2026-12-16, claude fable).
+- **Gap** at Proposition 2.2(a), printed page 5: the source says the product inequality for complexities holds for any three objects; it should be assume both factors finite, since E₁ = E₃ = k, E₂ = 0 in D^b(k) gives 1 against 0 · ∞; affects a stated result; Source independence: 31 passages compared with 21 sources, none shared beyond formulas and hypothesis lists the mathematics forces; largest share Kuznetsov2014, 11 of 82 locators; contents compared with Kuznetsov2014 (its sections: 1 semiorthogonal decompositions, 2 homological projective duality, 3 categorical resolutions, 4 examples of duality): independent, the nine layers map onto no run of its sections, and the order Layer 1 → 2 → 3 → 4 is forced by the Needs lines of 2.1, 3.1 and 4.1. Research link: Layers 2–5 state the notions of Kuznetsov–Shinder (2025), Krah (2024) and Gorchinskiy–Orlov (2013); Layers 1 and 7 those of Neeman's approximability papers (2021, 2024, 2026) and Rouquier (2008); 2.3 those of Fargues–Scholze (2021); Layer 8 Dimitrov–Haiden–Katzarkov–Kontsevich (2014). Rests on the sources read and the README's Remarks. Found by TriangulatedGenerationAndDecompositionsDictionary (#36486 at 32dd923, 2026-12-16, claude fable).
 
 ## Ding19
 
@@ -13283,6 +13285,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Lemma 3.5, proof, printed p. 13 (Kuiper lines 473–479; formula read in page image): the source says substituting a spatial cutoff into the time parameter of an arbitrary continuous chart homotopy produces smooth embeddings; it should be supplied with a smooth-in-space interpolation; a continuous rotation path with a corner produces a spatial corner under the printed substitution; affects the proof. Found by PlanarTopology (ERRATA-PlanarTopology at 238d5da, 2026-10-23, codex gpt-6-astra).
 - **Error** at §2, construction of the tangent space, printed p. 6 (Kuiper lines 252–260): the source says Brouwer charts induce a natural tangent-bundle topology making piecewise-smooth derivatives continuous; it should be replaced by a justified construction; x↦x for x≤0 and x↦2x for x≥0 has discontinuous derivative in identity-chart tangent coordinates; affects the proof. Found by PlanarTopology (ERRATA-PlanarTopology at 238d5da, 2026-10-23, codex gpt-6-astra).
 - **Misprint** at §3.3, radial contraction preceding equation (6), printed p. 9 (Kuiper line 366; formula read in page image): the source says the contraction uses a scalar divided by the vector x, without the scale factor a; it should be λₐ(x) = a λ(|x|/a) x/|x|, giving the stated identity outside radius 4a; affects the proof. Found by PlanarTopology (ERRATA-PlanarTopology at 238d5da, 2026-10-23, codex gpt-6-astra).
+
+## Kuznetsov2008
+
+- **Misprint** at Lemma 2.3, printed p. 4: the source says the first component is left "amissible"; it should be left admissible; affects nothing. Found by TriangulatedGenerationAndDecompositionsDictionary (#36486 at 32dd923, 2026-12-16, claude fable).
 
 ## KuznetsovShinder2025
 
