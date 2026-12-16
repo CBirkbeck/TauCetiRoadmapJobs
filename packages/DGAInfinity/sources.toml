@@ -202,3 +202,41 @@ status = "certified"
 accessed = "2026-11-30"
 version_note = "arXiv v1"
 cited_for = ["11 Examples"]
+
+[[source]]
+id = "Lyubashenko2003"
+authors = "Volodymyr Lyubashenko"
+title = "Category of A_infinity-categories"
+year = 2002
+venue = "Homology, Homotopy and Applications, 5 (2003) No. 1, 1-48"
+arxiv = "math/0210047v7"
+locator_scheme = "section"
+locator = "3.2, 5.3 (arXiv v7 numbering)"
+url = "https://arxiv.org/abs/math/0210047v7"
+fetched_from = "https://arxiv.org/pdf/math/0210047v7"
+fetched_at = "2026-12-16T03:19:24Z"
+sha256 = "bf477e89eb41ffdecc83b4c614b3ba0b1cc71fcfeec4b2de778be469ff546ebc"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v7"
+cited_for = ["2.3", "2.5", "3.5"]
+
+[[source]]
+id = "Lyubashenko2015"
+authors = "Volodymyr Lyubashenko"
+title = "A_infinity-morphisms with several entries"
+year = 2012
+venue = "Theory and Applications of Categories, Vol. 30, 2015; No. 45, pp 1501-1551; No. 46, pp 1552-1623"
+arxiv = "1205.6072v1"
+locator_scheme = "section"
+locator = "0.25 (arXiv v1 numbering)"
+url = "https://arxiv.org/abs/1205.6072v1"
+fetched_from = "https://arxiv.org/pdf/1205.6072v1"
+fetched_at = "2026-12-16T03:19:20Z"
+sha256 = "9a18b531b1d709f00f46cc74e7695ec6faff99ceaedecae9ffdce54660b59d41"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "arXiv v1"
+cited_for = ["2.5"]
