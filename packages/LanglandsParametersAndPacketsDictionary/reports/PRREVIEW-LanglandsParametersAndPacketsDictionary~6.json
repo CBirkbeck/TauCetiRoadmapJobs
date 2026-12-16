@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LanglandsParametersAndPacketsDictionary~6",
+  "head": "695983c1ccb3e326af09e1a3388006578bea49b9",
+  "pr": 6318,
+  "folder": "LanglandsParametersAndPacketsDictionary",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 30 changed lines since a1be041. Checked: the four previous remarks (R01, C01, N01, N02) are repaired; the changed Check of 4.1 recomputed for n = 1 and 2; the new agreement Check of 6.2 recomputed (O(2), z = 2a = 0, quotient of order 2) and read against GanGrossPrasadUnitaryGroups 3.1 on main and Gan-Gross-Prasad section 4; the new Needs item 0.1; the Scope and supplier-contract lines; the seeded sample where it falls in the change (6.2); the description against the head. Automatic checks run again, all passed; dependency check 0 problems; Suggested.lean elaborates with no warning and declares nothing. D01 stands (deferred).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: both pull requests give their new ReductiveGroups section the next free id after §9D.9, as the supplier-addition rule requires, so neither can take another number now.",
+    "where": "ReductiveGroups §9D.10, renumbered by whichever of #3027, #6318 merges second",
+    "raised": "PRREVIEW-LanglandsParametersAndPacketsDictionary~2"
+   }
+  ],
+  "text": "73aba255f9c12036",
+  "supplier_gaps": "add"
+ }
+}
