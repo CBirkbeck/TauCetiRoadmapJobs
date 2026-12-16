@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomology~19",
+  "head": "b8ec068bd6f8988937079804f8d54a1a8348b734",
+  "pr": 6636,
+  "folder": "ClassicalAdicEtaleCohomology",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 65 changed lines since b8ec3cd. All 65 lines are main's text, brought in by the merge of main (Section 1.11 and sharpened supplier citations); the folder differs from main only by the route sentence and the Needs line of the trace composition in Section 9.4, as at the previous head. Checked: the changed supplier citations resolved at this head (AdicSpacesPartIV R4.3, R4.4, R4.8; AdicEtaleGeometry A1.2, A1.9, A1.16; EnhancedDerivedSheaves 0.3; LefschetzPencilsAndVanishingCycles 0.8a, 2.8; DiamondsAndVStacks D0.19); the three Jannsen locators of Section 1.11 read in the text; the Checks of 1.11 recomputed; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only; title and description agree with the head. No sampled target lies in the changed passages. Kedlaya-Liu locators of 1.11 not opened.",
+  "text": "d0a9e0c6214ad336",
+  "supplier_gaps": "add"
+ }
+}
