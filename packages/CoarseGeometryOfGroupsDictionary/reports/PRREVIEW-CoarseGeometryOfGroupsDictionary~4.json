@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CoarseGeometryOfGroupsDictionary~4",
+  "head": "10e134237f89b9b0b5380bcaeb3a88b724271fac",
+  "pr": 6372,
+  "folder": "CoarseGeometryOfGroupsDictionary",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 139 changed lines since 1903f47: the previous R01, C01, C02, N01, N02 all repaired; every section of QuasiIsometries, HyperbolicGroups, EndsOfGroups and GrowthOfGroups named in Scope and ownership read at its open head; the new 3δ route of 3.3 recomputed; 6 DK18 locators of the changed passages read (Theorem 8.37, Lemmas 11.22, 11.27, 11.28, Exercise 11.23, Example 5.42); Suggested.lean elaborates with sorry as the only warning; one-tactic probe on the four changed theorems closes none; automatic checks all passed; depcheck 0 problems; title and description agree with the head; no change outside the folder.",
+  "text": "e05e2eb42c97f175",
+  "supplier_gaps": "add"
+ }
+}
