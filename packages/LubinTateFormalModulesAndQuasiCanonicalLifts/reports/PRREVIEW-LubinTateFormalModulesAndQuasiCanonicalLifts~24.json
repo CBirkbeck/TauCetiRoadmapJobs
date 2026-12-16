@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LubinTateFormalModulesAndQuasiCanonicalLifts~24",
+  "head": "8118a5d3f73f57763541d9b23cebd5ff64558c21",
+  "pr": 6704,
+  "folder": "LubinTateFormalModulesAndQuasiCanonicalLifts",
+  "date": "2026-12-16",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 234 changed lines since 2eed295. Checked the new sections 4.2a, 4.2b and 4.3a and every changed passage that mentions them (Conventions, layer guide, Layer 4 introduction and Dependencies, scope, supplier contracts, references, the BKO21 page range in 4.4). Every statement and Check was recomputed (power-series computations for p = 2, 3, 5, 7) and holds. Seeded targets in the change, 4.2b and 4.3a, read against Haz79 §§2-3, KR11 Lemma 1 and §4, BW16 Def. 2.3, Prop. 2.4, Lemma 2.5; K81, HG94, Haz78, Lan80 not readable. Ten supplier citations resolved on main (FiniteFlatGroups R07.1.7, R07.1.12-15; Ramification 4a.3; EllipticCurves Layers 1 and 3 and ModularCurves 7.1-7.3 from 4.4). Findings: R01, HodgeTateLatticesAndLubinTateLogarithms 3.2-3.4 on main still own special cases of 4.2a, 4.2b and 4.3a, and their corollary lines are only in #3027; R02, 4.2a restates FormalLagrangeInversion 3.2 (the multivariate formal inverse function theorem) instead of citing it. C01: 4.2b's Needs should name Mathlib PowerSeries.log. Automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged, elaborates with 8 sorry warnings only.",
+  "text": "d9f7832e64691039",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Once this merges, `main` has two owners for the Dieudonné–Dwork lemma in several variables, the corresponding case of the functional-equation lemma and the quasi-logarithm `g₀`: these new sections, an",
+    "where": "HodgeTateLatticesAndLubinTateLogarithms README, ownership line and items 3.2–3.4",
+    "raised": "PRREVIEW-LubinTateFormalModulesAndQuasiCanonicalLifts~24"
+   }
+  ]
+ }
+}
