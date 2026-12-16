@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MotivicHomotopyAndCobordismDictionary~1",
+  "head": "fb15d0cca376234bfedfac5fbbdf8455f5b732fe",
+  "pr": 6633,
+  "folder": "MotivicHomotopyAndCobordismDictionary",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of 15 targets (0.2-0.5, 4.2, 5.1, 6.3, 7.2, 7.3, 8.2, 10.1, 10.2, 12.1, 12.2, 12.4) plus 9.2 and the four supplier additions: about 140 locators checked against the text in 23 sources; adversarial values computed for every sampled target, both headlines and each addition. Suggested.lean elaborates with sorry the only warning; the height-ideal theorem is true at the stated generality and survives one-tactic probes. Depcheck 0 problems; automatic checks all passed, none set aside; 95 supplier citations resolved. Overlap: StableInfinityCategories in open #2270 already owns what EnhancedDerivedSheaves E0.9 and E5:presentability.8 add (R01, P2); #5451 adds different sections under the same three ids (C03). No copied prose found by an 8-word overlap scan.",
+  "text": "12c9689ab6a13ca8",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: the `merge-order` block is generated, so this repair cannot edit it.",
+    "where": "the generated merge-order block of this pull request's description",
+    "raised": "PRREVIEW-MotivicHomotopyAndCobordismDictionary~1"
+   }
+  ]
+ }
+}
