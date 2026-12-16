@@ -1,0 +1,1932 @@
+{
+ "roadmap": "ArithmeticTensorPrices",
+ "title": "Arithmetic tensor prices",
+ "parent": null,
+ "summary": "Prices of placed tensors over valued and number fields with no existence hypothesis: transference for arbitrary additive subgroups and mesh separation; places, heights, small scalars, common denominators and adelic covering in the degree normalisation; ranks under a small and a highly divisible error; the two-error comparison and modularity of flattening ranks; the two-error crossing rule; tables and block discounts; flexible, local, cut and geometric prices with their laws and forced values through elementary divisors; the archimedean obstruction, the height inequality, samples and the product formula as predicates, proved for one-site tensors, matrices and diagonal tensors.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Transference for additive subgroups",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "ZLattice.dual_subgroup_api",
+     "statement": "For an additive subgroup Γ of a finite-dimensional real inner product space E, Γ* = ZLattice.dual Γ is closed and equals the dual of the closure of Γ; ℝw ⊆ Γ* when Γ ⊥ w; the dual of the orthogonal projection of Γ to a subspace V, taken in V, is Γ* ∩ V; and for a lattice Γ and a primitive w ∈ Γ*, ⟨w, z₀⟩ = 1 for some z₀ ∈ Γ and Γ = (Γ ∩ w^⊥) ⊕ ℤz₀.",
+     "hypotheses": [
+      "FiniteDimensional ℝ E",
+      "Γ : Submodule ℤ E (any subgroup)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Arith treats the topic (context only)"
+     },
+     "prerequisites": [
+      "tauceti:ZLattice.dual",
+      "tauceti:ZLattice.mem_dual",
+      "tauceti:ZLattice.mem_dual_of_mem_orthogonal_span",
+      "tauceti:ZLattice.dual_map_orthogonalProjectionOnto",
+      "tauceti:ZLattice.dual_comap_subtype_of_le",
+      "tauceti:AddSubgroup.dense_iff_forall_dual_eq_zero"
+     ],
+     "api": [
+      {
+       "name": "ZLattice.dual_closure",
+       "role": "lemma",
+       "statement": "The dual of the closure of Γ is Γ*, and Γ* is closed."
+      },
+      {
+       "name": "ZLattice.exists_inner_eq_one_of_primitive",
+       "role": "lemma",
+       "statement": "For a discrete spanning Γ and w ∈ Γ* not k·w′ with k ≥ 2, w′ ∈ Γ*, some z₀ ∈ Γ has ⟨w, z₀⟩ = 1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dense_dual_zero",
+       "kind": "computation",
+       "statement": "Γ = ℤ + √2ℤ ⊆ ℝ has Γ* = 0 and is dense."
+      },
+      {
+       "name": "non_spanning_dual",
+       "kind": "non-example",
+       "statement": "Γ = ℤ × {0} ⊆ ℝ² has Γ* = ℤ × ℝ, not discrete."
+      },
+      {
+       "name": "primitive_index_two",
+       "kind": "computation",
+       "statement": "Γ = ℤ(1,1) + ℤ(1,−1) has Γ* = Γ/2, and w = (1/2,1/2) has ⟨w,(1,1)⟩ = 1."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "AddSubgroup.exists_mem_norm_sub_le_of_dual_test",
+     "statement": "If dim E = n ≥ 1, Γ ⊆ E is an additive subgroup, x ∈ E, H > 0 and ⟨y, x⟩ lies within 1/8 of ℤ for every y ∈ Γ* with ‖y‖ ≤ H, then ‖x − z‖ ≤ n²/H for some z ∈ Γ. If ⟨y, x⟩ ∈ ℤ for all y ∈ Γ*, x lies in the closure of Γ.",
+     "hypotheses": [
+      "1 ≤ finrank ℝ E",
+      "0 < H",
+      "no discreteness or spanning of Γ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full (induction with three cases; Blichfeldt and Minkowski); GeometryOfNumbersAndQuadraticArithmetic 4.4 and Ban93 (2.2), p. 632, are background; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Arith treats the topic (context only)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "tauceti:ZLattice.covolume_dual",
+      "mathlib:MeasureTheory.exists_pair_mem_lattice_not_disjoint_vadd",
+      "mathlib:MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure",
+      "mathlib:OrthonormalBasis.measurePreserving_repr"
+     ],
+     "api": [
+      {
+       "name": "AddSubgroup.induction_claim",
+       "role": "lemma",
+       "statement": "C(n): tests with ‖y‖² ≤ n·h² give z with ‖x − z‖²·h² ≤ n³; closed by n³ + (n+1)² ≤ (n+1)³."
+      },
+      {
+       "name": "AddSubgroup.mem_closure_of_forall_dual_inner_mem",
+       "role": "corollary",
+       "statement": "If ⟨y, x⟩ ∈ ℤ for all y ∈ Γ*, x ∈ closure Γ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "half_integer_line",
+       "kind": "degenerate",
+       "statement": "ℝ, Γ = ℤ, x = 1/2, H = 1/2: only y = 0 is tested, and |1/2 − 0| ≤ 2."
+      },
+      {
+       "name": "cube_centre",
+       "kind": "computation",
+       "statement": "Γ = ℤⁿ, x = (1/2,…,1/2): the test e₁ fails (1/2 is 1/2 from ℤ, more than 1/8), so H < 1, and √n/2 ≤ n²/H."
+      },
+      {
+       "name": "dense_group",
+       "kind": "characterisation",
+       "statement": "Γ = ℤ + √2ℤ: hypothesis holds for all H, conclusion is density."
+      },
+      {
+       "name": "threshold_half",
+       "kind": "non-example",
+       "statement": "With threshold 1/2 every test passes; Γ = ℤ, x = 1/2, H = 4 would need a point of ℤ within 1/4 of 1/2."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "AddSubgroup.transference_supNorm_and_ellipsoid",
+     "statement": "(a) In ℝ^ι (ι finite nonempty), if y·x is within 1/8 of ℤ for all y ∈ Γ* with max|y_i| ≤ H, some z ∈ Γ has max|x_i − z_i| ≤ |ι|²/H. (b) For a linear surjection A : U → F (U Euclidean, dim F = m ≥ 1), Γ ⊆ F, if f(x) is within 1/8 of ℤ for every linear form f integral on Γ with ‖f ∘ A‖ ≤ H, then x − z = A(u) with z ∈ Γ, ‖u‖ ≤ m²/H.",
+     "hypotheses": [
+      "Nonempty ι",
+      "Function.Surjective A",
+      "1 ≤ finrank ℝ F",
+      "0 < H"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Arith treats the topic (context only)"
+     },
+     "prerequisites": [
+      "target:1.2"
+     ],
+     "api": [
+      {
+       "name": "AddSubgroup.transference_ellipsoid_restrict",
+       "role": "lemma",
+       "statement": "On V = (ker A)^⊥, f = ⟨v, B⁻¹ ·⟩ has f ∘ A = ⟨v, ·⟩ and is integral on Γ iff v is dual to B⁻¹Γ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "ellipsoid_identity",
+       "kind": "degenerate",
+       "statement": "A = id recovers 1.2; |ι| = 1 recovers 1.2 in dimension one."
+      },
+      {
+       "name": "sup_half",
+       "kind": "computation",
+       "statement": "ι = {1,2}, Γ = ℤ², x = (1/2, 0): the test (1,0) forces H < 1, and 1/2 ≤ 4/H."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "Complex.transference_gaussian",
+     "statement": "Let ι be finite nonempty, κ finite, X ∈ ℂ^(ι×κ), y ∈ ℂ^ι, B, ε > 0, C ≥ 4|ι|². If Re(Σ_i p_i y_i) is within 1/8 of ℤ for every p ∈ ℤ[i]^ι with ε|p_i| ≤ C for all i and B|Σ_i p_i X_ij| ≤ C for all j, then some z ∈ ℂ^κ with all |z_j| ≤ B has y_i − (Xz)_i within ε of ℤ[i] for every i; in particular when Σ_i p_i y_i = 0 for all such p.",
+     "hypotheses": [
+      "Nonempty ι",
+      "0 < B",
+      "0 < ε",
+      "4·|ι|² ≤ C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Arith treats the topic (context only)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "mathlib:GaussianInt"
+     ],
+     "api": [
+      {
+       "name": "Complex.realLinearForm_integral_iff",
+       "role": "lemma",
+       "statement": "Every real linear form on ℂ^ι is Re(Σ p_i ·) for a unique p; it is integral on ℤ[i]^ι iff p ∈ ℤ[i]^ι."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_kappa",
+       "kind": "degenerate",
+       "statement": "κ = ∅, ι = {1}, y = 1/2, ε = 1/4, C = 4: the test p = 1 fails, matching dist(1/2, ℤ[i]) = 1/2 > 1/4."
+      },
+      {
+       "name": "imaginary_test",
+       "kind": "computation",
+       "statement": "The test p = i reads Re(i y) = −Im y."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "exists_separating_integer_form_of_mesh",
+     "statement": "Let I be finite nonempty, S ⊆ T ⊆ ℂ^I complex subspaces, Y ∈ ℝ^I, D, Q ≥ 1 integers, H > 0, B ≥ 0 with |I|HB < D. If no z ∈ S ∩ ℤ^I, d ∈ T ∩ ℤ^I have |Y_i − z_i/D − Q d_i| ≤ |I|²/H for all i, then there are g ∈ ℝ^I with |g_i| ≤ QH and g·Y ≠ 0, and f ∈ ℤ^I agreeing with g on T ∩ ℤ^I with f·x = 0 for every vector x of algebraic integers whose conjugates lie in S with absolute values ≤ B. If T = ℂ^I then f = g.",
+     "hypotheses": [
+      "Nonempty I",
+      "S ≤ T",
+      "(Fintype.card I) * H * B < D"
+     ],
+     "locator": {
+      "source": "ATG",
+      "where": "a dual form of the trace argument of Section 16 (pp. 75-79); OAI26lib folder lean/OAI/NumberTheory/Transcendence/Arith treats the topic (context only)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "mathlib:NumberField.integralBasis",
+      "mathlib:Module.Basis.traceDual",
+      "mathlib:Module.Basis.traceDual_repr_apply",
+      "mathlib:Submodule.traceDual",
+      "mathlib:Algebra.norm_eq_prod_embeddings"
+     ],
+     "api": [
+      {
+       "name": "mesh_dual_vector",
+       "role": "lemma",
+       "statement": "The mesh {z/D + Qd} is a subgroup at sup-distance > |I|²/H from Y, so 1.3(a) gives y ∈ Γ* with |y_i| ≤ H and y·Y ∉ ℤ + [−1/8, 1/8]."
+      },
+      {
+       "name": "traceDual_coordinates_mem",
+       "role": "lemma",
+       "statement": "For x with entries in O_F and conjugates in S, the coordinates c_k = Σ_σ σ(ω_k^∨)σ(x) lie in S ∩ ℤ^I."
+      }
+     ],
+     "tests": [
+      {
+       "name": "mesh_example",
+       "kind": "computation",
+       "statement": "I = {1,2}, S = ℂ×0, T = ℂ², Y = (0,1), Q = 3, H = 8, B = 1, D = 17: mesh (ℤ/17)×3ℤ, dual 17ℤ × (1/3)ℤ, y = (0,1/3), f = g = (0,1)."
+      },
+      {
+       "name": "zero_S",
+       "kind": "degenerate",
+       "statement": "S = 0 reduces to 1.3(a) for Q·(T ∩ ℤ^I)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Places and heights in the degree normalisation",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "NumberField.sum_weight_log_eq_zero_and_h2",
+     "statement": "For x ∈ K^×, Σ_v n_v log₂|x|_v = 0; for a nonzero algebraic integer x and every finite set s of finite places, Σ_(v∈s) n_v log₂|x|_v ≥ −Σ_(w|∞) n_w log₂|x|_w, so Σ_(w|∞) n_w log₂|x|_w ≥ 0. For a nonzero tensor T over K, h₂(T) = arch(T) + Σ_(v∤∞) n_v log₂ max_x|T_x|_v = log₂ absoluteHeight2 (entries of T) ≥ 0, h₂(cT) = h₂(T), and arch(T) ≥ 0 for integral T.",
+     "hypotheses": [
+      "NumberField K",
+      "T ≠ 0"
+     ],
+     "locator": {
+      "source": "ATG",
+      "where": "Section 16.2, display (16.4) (p. 78): the weights d_v = [K_v : Q_v0]/[K : Q]; forms read from GlobalNumberFields Layer 0 and DiophantineApproximationAndTranscendence 2.5"
+     },
+     "prerequisites": [
+      "roadmap:GlobalNumberFields Layer 0",
+      "roadmap:DiophantineApproximationAndTranscendence §2.5",
+      "tauceti:TauCeti.GlobalNumberFields.normAbs",
+      "tauceti:TauCeti.GlobalNumberFields.finprod_normAbs_eq_one",
+      "tauceti:TauCeti.absoluteHeight2",
+      "tauceti:TauCeti.one_le_absoluteHeight2_of_ne_zero",
+      "tauceti:TauCeti.absoluteHeight2_eq"
+     ],
+     "api": [
+      {
+       "name": "arch",
+       "role": "definition",
+       "statement": "arch(T) = Σ_(w|∞) n_w log₂ ‖T‖_w with ‖T‖_w the Euclidean norm of the entries under an embedding inducing w."
+      },
+      {
+       "name": "h2",
+       "role": "definition",
+       "statement": "h₂(T) = log₂ absoluteHeight2 of the entries; equals arch(T) plus the finite terms."
+      },
+      {
+       "name": "normAbs_adapter",
+       "role": "lemma",
+       "statement": "n_v log₂|x|_v = log₂ normAbs v x."
+      }
+     ],
+     "tests": [
+      {
+       "name": "gaussian_one_plus_i",
+       "kind": "computation",
+       "statement": "In ℚ(i), 1 + i has terms −1/2 (place above 2, weight 1) and +1/2 (complex place, weight 1)."
+      },
+      {
+       "name": "h2_ones",
+       "kind": "computation",
+       "statement": "Over ℚ, h₂(1,1) = 1/2 and h₂(2,2) = 3/2 − 1 = 1/2."
+      },
+      {
+       "name": "arch_needs_integral",
+       "kind": "non-example",
+       "statement": "arch(1/2) = −1 over ℚ."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "NumberField.sum_weight_log_algebraMap",
+     "statement": "For a finite extension L/K, a place v of K and x ∈ K, Σ_(w|v) n_w log₂|x|_w = n_v log₂|x|_v; so the sums over places above a place of ℚ, arch and h₂ do not depend on the field, and an algebraic x with |x|_v ≤ 2^(b_v) everywhere, b_v = 0 for almost all v, Σ_v n_v b_v < 0, is 0.",
+     "hypotheses": [
+      "FiniteDimensional K L"
+     ],
+     "locator": {
+      "source": "ATG",
+      "where": "Section 16.2 (p. 78), the field may vary; the local extension formula is SubspaceTheorem 0.2"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:SubspaceTheorem §0.1",
+      "roadmap:SubspaceTheorem §0.2",
+      "tauceti:TauCeti.GlobalNumberFields.finprod_normalizedAbsValue_inl_algebraMap",
+      "tauceti:TauCeti.GlobalNumberFields.finprod_normalizedAbsValue_inr_algebraMap",
+      "tauceti:RingHom.absoluteHeight2_comp"
+     ],
+     "api": [
+      {
+       "name": "eq_zero_of_abs_le_of_sum_neg",
+       "role": "corollary",
+       "statement": "Σ_v n_v b_v < 0 and |x|_v ≤ 2^(b_v) for all v force x = 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "five_split",
+       "kind": "computation",
+       "statement": "x = 5, ℚ ⊆ ℚ(i): two places above 5 with weight 1/2 each give −log₂ 5, as over ℚ."
+      },
+      {
+       "name": "two_ramified",
+       "kind": "computation",
+       "statement": "x = 2 over ℚ(i): the place above 2 has weight 1 and |2| = 1/2, giving −1."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "NumberField.exists_ne_zero_abs_le_of_sum_ge",
+     "statement": "If reals R_v (zero for almost all v, 2^(R_v) a value of |·|_v at finite v) satisfy Σ_v n_v R_v ≥ log₂((2/π)^(r₂)|d_K|^(1/2))/[K:ℚ], some a ∈ K^× has |a|_v ≤ 2^(R_v) at every place.",
+     "hypotheses": [
+      "NumberField K",
+      "R_v = 0 for almost all v",
+      "2^(R_v) in the value group at finite v"
+     ],
+     "locator": {
+      "source": "Cassels1967",
+      "where": "§§13-15 (the adelic Minkowski lemma; background); GlobalFields 3.3 has the lemma without this constant (comparison only, not used); route through Mathlib's exists_ne_zero_mem_ideal_lt"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "mathlib:NumberField.mixedEmbedding.exists_ne_zero_mem_ideal_lt",
+      "mathlib:NumberField.mixedEmbedding.minkowskiBound",
+      "mathlib:NumberField.mixedEmbedding.convexBodyLT_volume",
+      "mathlib:NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis",
+      "mathlib:FractionalIdeal.absNorm"
+     ],
+     "api": [
+      {
+       "name": "finite_conditions_ideal",
+       "role": "lemma",
+       "statement": "The finite conditions define the fractional ideal 𝔞 of norm 2^(−[K:ℚ] Σ_(v∤∞) n_v R_v)."
+      },
+      {
+       "name": "closed_box_limit",
+       "role": "lemma",
+       "statement": "The strict version for R_w + 1/m and finiteness of 𝔞 in a bounded box give the closed version."
+      }
+     ],
+     "tests": [
+      {
+       "name": "closed_box_needed",
+       "kind": "degenerate",
+       "statement": "K = ℚ, R_2 = −3, R_∞ = 3: sum 0 = threshold, only a = ±8, on the boundary."
+      },
+      {
+       "name": "value_group_needed",
+       "kind": "non-example",
+       "statement": "K = ℚ, R_2 = −5/2, R_∞ = 5/2: sum 0, but 8 | a and |a| ≤ 2^(5/2) ≈ 5.66 leave no a ≠ 0."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "NumberField.log_absNorm_denominatorIdeal",
+     "statement": "For a finite tuple A in K, 𝔟_A = {c ∈ O_K : cA ⊆ O_K} has log₂ N(𝔟_A) = [K:ℚ] Σ_(v∤∞) n_v log₂ max(1, max_(a∈A)|a|_v), and N(𝔟_A) ∈ 𝔟_A; so a positive integer ≤ 2^([K:ℚ]h(A)) clears the denominators of A.",
+     "hypotheses": [
+      "NumberField K",
+      "A finite"
+     ],
+     "locator": {
+      "source": "ATG",
+      "where": "Section 16.2 (p. 78), the remark after display (16.4) on the joint denominator ideal"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "mathlib:Ideal.absNorm",
+      "mathlib:Ideal.absNorm_mem"
+     ],
+     "api": [
+      {
+       "name": "denominatorIdeal",
+       "role": "definition",
+       "statement": "𝔟_A = {c ∈ O_K : c·a ∈ O_K for all a ∈ A} = Π_𝔭 𝔭^(max(0, −min_a ord_𝔭 a))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rational_tuple",
+       "kind": "computation",
+       "statement": "Over ℚ, A = (1/2, 1/3): 𝔟_A = 6ℤ and log₂ 6 = 1 + log₂ 3."
+      },
+      {
+       "name": "gaussian_tuple",
+       "kind": "computation",
+       "statement": "Over ℚ(i), A = (1/(1+i)): 𝔟_A = (1+i), N = 2, right side 2·1·(1/2) = 1, and 2 = −i(1+i)² ∈ 𝔟_A."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "NumberField.exists_mem_adelicBalls",
+     "statement": "Let [K:ℚ] = r and B_v = {y ∈ K_v : |y − c_v|_v ≤ 2^(ρ_v)} at every place, with 2^(ρ_v) in the value group at finite v and B_v = O_(K_v) for almost all finite v. If Σ_v n_v ρ_v ≥ log₂(r|d_K|^(1/r)), some element of K lies in every B_v.",
+     "hypotheses": [
+      "NumberField K",
+      "B_v = O_(K_v) for almost all finite v"
+     ],
+     "locator": {
+      "source": "ATG",
+      "where": "Lemma 16.3 (p. 78; proof pp. 78-79), there via Banaszczyk's bound (Ban93); Weil1974 Chapter IV §2 background for strong approximation"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.3",
+      "roadmap:GlobalNumberFields Layer 6",
+      "roadmap:GeometryOfNumbersAndQuadraticArithmetic §4.4.2",
+      "roadmap:GeometryOfNumbersAndQuadraticArithmetic §4.4.14",
+      "tauceti:IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap",
+      "mathlib:differentIdeal",
+      "mathlib:FractionalIdeal.dual",
+      "mathlib:FractionalIdeal.dual_eq_mul_inv",
+      "mathlib:coeIdeal_differentIdeal"
+     ],
+     "api": [
+      {
+       "name": "dual_scaled_ideal_lattice",
+       "role": "lemma",
+       "statement": "The dual of the scaled image of 𝔟 is the image of 𝔟⁻¹𝔡_K⁻¹ under conjugate-and-double at complex places, scaled by 2^(ρ_v)."
+      },
+      {
+       "name": "lambda1_dual_ge",
+       "role": "lemma",
+       "statement": "λ₁ of that dual is ≥ √r·2^(r₂/r)·2^(Σ n_v ρ_v)·|d_K|^(−1/r)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rational_progression",
+       "kind": "computation",
+       "statement": "K = ℚ: threshold 0; an interval of half-length m meets every class modulo m = 2^(−Σ_p ρ_p)."
+      },
+      {
+       "name": "gaussian_dual",
+       "kind": "computation",
+       "statement": "K = ℚ(i), finite ρ_v = 0: the dual is 2^(ρ_∞)ℤ[i], matching the bound 2^(ρ_∞); threshold ρ_∞ ≥ 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Integral determinants under two errors",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "PClose",
+     "statement": "For P ∈ ℕ, x, y ∈ ℂ are P-close if x − y = 2^P g + e with g ∈ ℤ[i], |e| ≤ 2^(−P); tensors entrywise. A dyadic rational has height ≤ h if its denominator and absolute value are ≤ 2^h.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
+     },
+     "prerequisites": [
+      "mathlib:GaussianInt"
+     ],
+     "api": [
+      {
+       "name": "PClose.symm",
+       "role": "lemma",
+       "statement": "P-closeness is symmetric."
+      },
+      {
+       "name": "PClose.mono",
+       "role": "lemma",
+       "statement": "P-close implies P′-close for P′ ≤ P."
+      },
+      {
+       "name": "PClose.add",
+       "role": "lemma",
+       "statement": "Sums of P-close pairs are (P−1)-close, P ≥ 1."
+      },
+      {
+       "name": "PClose.real",
+       "role": "lemma",
+       "statement": "For real x, y one may take g ∈ ℤ and e real."
+      },
+      {
+       "name": "dyadicHeight_mul_add",
+       "role": "lemma",
+       "statement": "Heights add under products; a sum has height ≤ max + 1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "not_close",
+       "kind": "non-example",
+       "statement": "1.5·2^(−P) is not P-close to 0 for P ≥ 1."
+      },
+      {
+       "name": "close_not_near",
+       "kind": "computation",
+       "statement": "2^P + 2^(−P) is P-close to 0 (g = 1, e = 2^(−P))."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "Matrix.det_twoError_bounds",
+     "statement": "(a) For Z₀ ∈ p^(−b)M_s(ℤ) of rank ≤ R and G₀ ∈ p^q M_s(ℤ), det(Z₀ + G₀) ∈ p^(q(s−R)−bR)ℤ. (b) A Gaussian-integer matrix ≡ I mod 2 has |det| ≥ 1; for complex A = Z + E with rank Z ≤ k ≤ N, |det A| ≤ ‖A‖^k ‖E‖^(N−k). (c) ‖B‖_F ≥ √r·|det B|^(1/r) for r × r complex B.",
+     "hypotheses": [
+      "2 ≤ p",
+      "1 ≤ q"
+     ],
+     "locator": {
+      "source": "ATG",
+      "where": "no published source cited for these statements, standard consequences of the pinned Tau Ceti singular-value, Eckart-Young and Hadamard facts; the proof of Theorem 2.1 (p. 6) uses (a) and the root-mean-square bound (c) for a minor"
+     },
+     "prerequisites": [
+      "tauceti:Matrix.norm_det_eq_prod_singularValues",
+      "tauceti:Matrix.isLeast_rankApproximation_l2",
+      "tauceti:Matrix.norm_det_le_prod_norm_toLp",
+      "mathlib:LinearMap.singularValues",
+      "mathlib:Matrix.detRowAlternating",
+      "mathlib:AlternatingMap.map_add_univ"
+     ],
+     "api": [
+      {
+       "name": "det_add_mem_zpow",
+       "role": "lemma",
+       "statement": "Row-multilinear expansion: terms with more than R rows from Z₀ vanish."
+      },
+      {
+       "name": "abs_det_le_norm_pow_mul",
+       "role": "lemma",
+       "statement": "|det(Z + E)| ≤ ‖Z + E‖^k ‖E‖^(N−k) for rank Z ≤ k."
+      }
+     ],
+     "tests": [
+      {
+       "name": "worked_minor",
+       "kind": "computation",
+       "statement": "p = 2, b = q = 1, Z₀ = ((1,−1/2),(−2,1)), G₀ = ((0,0),(2,0)): det = 1 ∈ ℤ."
+      },
+      {
+       "name": "unit_det",
+       "kind": "computation",
+       "statement": "A = ((1,2),(2,1)) ≡ I mod 2, det −3, singular values 3 and 1; rank-one Z has ‖A − Z‖ ≥ 1."
+      },
+      {
+       "name": "frobenius_identity",
+       "kind": "degenerate",
+       "statement": "B = I_r: both sides of (c) are √r."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "Matrix.rank_ge_of_eq_add_add",
+     "statement": "For integers p ≥ 2, N ≥ 1, b ≥ 0, q ≥ 1 and I_N = Z + G + E with Z ∈ p^(−b)M_N(ℤ), G ∈ p^q M_N(ℤ), E real, R the rank of Z (or of a matrix containing Z): (a) ε₁ = Σ|E_ij| < 1 gives R ≥ (qN − ε₁ log_p e)/(q + b); (b) ‖E‖_F² ≤ ε²N, 0 ≤ ε < 1, gives R ≥ (1 − ε²)N(q − log_p(1 + ε/√(1 − ε²)))/(q + b).",
+     "hypotheses": [
+      "2 ≤ p",
+      "1 ≤ N",
+      "1 ≤ q"
+     ],
+     "locator": {
+      "source": "ATG",
+      "where": "no published source cited for this matrix form, written here in full; Theorem 2.1 (p. 6) is the flattening form 3.4 for p = 2"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "tauceti:Matrix.abs_det_le_prod_sum_abs",
+      "tauceti:Matrix.norm_det_le_prod_norm_toLp"
+     ],
+     "api": [
+      {
+       "name": "rank_one_sub_ge",
+       "role": "lemma",
+       "statement": "If E acts as the identity on ker(I − E), then ‖E‖_F² ≥ dim ker(I − E)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "worked_example",
+       "kind": "computation",
+       "statement": "p = 2, N = 2, q = b = 1, Z = ((1,−1/2),(−2,1)), G = ((0,0),(2,0)), E = ((0,1/2),(0,0)): (a) gives R ≥ 0.639, so R ≥ 1, attained."
+      },
+      {
+       "name": "no_error",
+       "kind": "degenerate",
+       "statement": "E = 0, b = 0: Z ≡ I mod p, R = N, and (a), (b) give N."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "CoordTensor.flatRank_ge_of_eq_add_add",
+     "statement": "If a product Y of labels Δ_S(k) (levels k ≥ 1, varying) is Z + G + E entrywise with Z ∈ p^(−b)ℤ, G ∈ p^qℤ and ‖E‖_F ≤ ε‖Y‖_F, 0 ≤ ε < 1, then across every cut the flattening rank of Z is at least the bound of 3.3(b) with N the flattening rank of Y.",
+     "hypotheses": [
+      "2 ≤ p",
+      "1 ≤ q",
+      "0 ≤ ε < 1"
+     ],
+     "locator": {
+      "source": "ATG",
+      "where": "Theorem 2.1 (p. 6), p = 2"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "roadmap:SpectralPointsOfPlacedTensors §1.2",
+      "roadmap:AsymptoticSpectra §3.2"
+     ],
+     "api": [
+      {
+       "name": "flattening_labels_allOnes_kron_id",
+       "role": "lemma",
+       "statement": "After deleting zero rows and columns, the flattening of a product of labels is J ⊗ I_N with J all-ones."
+      }
+     ],
+     "tests": [
+      {
+       "name": "single_wire",
+       "kind": "degenerate",
+       "statement": "Y = E_ab(k): 3.4 is 3.3(b) for I_k."
+      },
+      {
+       "name": "two_wires",
+       "kind": "computation",
+       "statement": "E_12(2) ⊗ E_23(2) has flattening ranks 2, 4, 2; across {2} the flattening is I₄."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "example",
+     "name": "Matrix.twoError_sharpness",
+     "statement": "(a) For m | N, the block-diagonal matrix with blocks (p^(q(i−j)))_(i,j<m) has rank N/m, lies in p^(−q(m−1))M_N(ℤ), and I_N minus it is in p^q M_N(ℤ) plus entries ≤ p^(−q); the bound of 3.3(a) tends to N/m as q → ∞. (b) The rank-one (p^(c(i−j)))_(i,j<N) agrees with I_N on the diagonal, is in p^cℤ below and ≤ p^(−c) above, so b cannot be dropped.",
+     "hypotheses": [],
+     "locator": {
+      "source": "ATG",
+      "where": "the example after Theorem 6.1 (p. 19) is (b)"
+     },
+     "prerequisites": [
+      "target:3.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "q40",
+       "kind": "computation",
+       "statement": "p = 2, m = 2, N = 8, q = 40: ‖E‖_F² = 4·2^(−80), ε = 2^(−40)/√2, and the bound of 3.3(b) is 4 to four decimals."
+      },
+      {
+       "name": "rank_one_bound",
+       "kind": "compatibility",
+       "statement": "In (b), b = c(N−1), q + b = cN, and when ε₁ < 1 the bound (cN − ε₁ log_p e)/(cN) < 1 matches rank 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The two-error comparison",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "CoordTensor.TwoErrorLE",
+     "statement": "For tensors X, Y on a finite J (|J| ≥ 2) with dyadic entries, X ⪯₂ Y if for every ε > 0 and integer c ≥ 1 there is C such that for all large n, X^⊗n is (cn)-close to a sum of at most 2^(εn) restrictions of Y^⊗n by dyadic matrices of height ≤ Cn, one per party.",
+     "hypotheses": [
+      "2 ≤ Fintype.card J"
+     ],
+     "locator": {
+      "source": "ATG",
+      "where": "Definition 5.1 (p. 12), written ⪯_M, with a restriction of 2^(εn) direct copies"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:SpectralPointsOfPlacedTensors §1.4",
+      "roadmap:AsymptoticSpectra §3.1"
+     ],
+     "api": [
+      {
+       "name": "TwoErrorLE.refl",
+       "role": "lemma",
+       "statement": "X ⪯₂ X."
+      },
+      {
+       "name": "TwoErrorLE.of_restrictLE",
+       "role": "lemma",
+       "statement": "A restriction by dyadic matrices gives ⪯₂ (Kronecker powers have height ≤ hn)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "height_needed",
+       "kind": "non-example",
+       "statement": "I_N is (cn)-close to the rank-one restriction (2^(cn(i−j))) of ⟨1⟩, of height ~ cn·N^n, not linear in n."
+      },
+      {
+       "name": "refl",
+       "kind": "degenerate",
+       "statement": "X ⪯₂ X with the identity restriction."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "CoordTensor.flatRank_le_of_twoErrorLE",
+     "statement": "A modular price on J is a price on J over ℚ (SpectralPointsOfPlacedTensors 4.1) monotone for ⪯₂ on nonzero 0/1 tensors. For every nonempty proper A ⊂ J and dyadic X ⪯₂ Y, flatRank_A X ≤ flatRank_A Y; hence log₂ flatRank_A is a modular price.",
+     "hypotheses": [
+      "A.Nonempty",
+      "A ≠ univ"
+     ],
+     "locator": {
+      "source": "ATG",
+      "where": "Lemma 5.2 (p. 12), last clause (monotone for the rank of every bipartite flattening)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:4.1",
+      "roadmap:SpectralPointsOfPlacedTensors §4.1",
+      "roadmap:AsymptoticSpectra §3.1",
+      "roadmap:AsymptoticSpectra §3.2",
+      "mathlib:Matrix.det_kronecker"
+     ],
+     "api": [
+      {
+       "name": "IsModularPrice",
+       "role": "definition",
+       "statement": "A price on J over ℚ with H(X) ≤ H(Y) for nonzero 0/1 tensors with X ⪯₂ Y."
+      },
+      {
+       "name": "det_corrected_block_ne_zero",
+       "role": "lemma",
+       "statement": "For c > v₂(det B), M = B^⊗n − G′ with G′ ∈ 2^(cn)ℤ has (B⁻¹)^⊗n M ≡ I mod 2 over ℤ_(2), so det M is a nonzero integer."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_parties_rank",
+       "kind": "characterisation",
+       "statement": "On {1,2} flattening rank is matrix rank, so I_N ⪯₂ ⟨1⟩ fails for N ≥ 2."
+      },
+      {
+       "name": "flatRank_modular",
+       "kind": "computation",
+       "statement": "log₂ flatRank_A is a price with sum constant 1 (SpectralPointsOfPlacedTensors 4.1), hence a modular price."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The two-error crossing rule",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "TwoErrorCrossingRule",
+     "statement": "A term of height C at width w is 2^e τ with τ a square term (tables t₁(x₁,i,b), t₂(x₂,i,a), t₃(x₃,j,a), t₄(x₄,j,b)) with integral tables bounded by 2^(Cw) and |e| ≤ Cw. The rule: for all integers A ≥ 0, D ≥ 1 there is an integer C such that for all large w, X_w is (Aw)-close to a sum of at most 2^⌊w/D⌋ terms of height C and load ≤ w.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:SpectralPointsOfPlacedTensors §9.1"
+     ],
+     "api": [
+      {
+       "name": "termOfHeight",
+       "role": "definition",
+       "statement": "2^e·τ with integral tables bounded by 2^(Cw) and |e| ≤ Cw."
+      }
+     ],
+     "tests": [
+      {
+       "name": "D_one",
+       "kind": "compatibility",
+       "statement": "The exact resolution of SpectralPointsOfPlacedTensors 9.1 gives the clause D = 1 with C = 1 for every A."
+      },
+      {
+       "name": "height_zero",
+       "kind": "degenerate",
+       "statement": "C = 0: tables with entries in {−1, 0, 1} and e = 0."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "crossingTensor_unboundedHeight_and_doubledLoad",
+     "statement": "(a) For w, A ≥ 1, X_w is (Aw)-close to one term of widths (w, 0) and height A(4^w − 1): 2^(−mR) M(x₁,x₂) M′(x₃,x₄) with m = Aw, R = 4^w − 1. (b) X_w is one square term of widths (2⌈w/2⌉, w) with 0/1 tables, load 2w for even w.",
+     "hypotheses": [
+      "1 ≤ w",
+      "1 ≤ A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
+     },
+     "prerequisites": [
+      "target:5.1"
+     ],
+     "api": [
+      {
+       "name": "routing_tables",
+       "role": "construction",
+       "statement": "Corner tables are indicators that their bonds carry their bits and pass the others; unused bits of bond 3–4 pinned to 0 at corner 3."
+      }
+     ],
+     "tests": [
+      {
+       "name": "w1_A1",
+       "kind": "computation",
+       "statement": "(w, A) = (1,1): m = 1, R = 3, tables ≤ 8, e = −3, height 3."
+      },
+      {
+       "name": "flattening_w2",
+       "kind": "compatibility",
+       "statement": "w = 2: widths (2,2), flattening rank across 12|34 at most 16 = that of X₂."
+      },
+      {
+       "name": "w1_doubled",
+       "kind": "degenerate",
+       "statement": "w = 1: widths (2,1), load 3, both bits of bond 3–4 pinned."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "twoErrorCrossingRule_of_exact_and_loadSlack",
+     "statement": "(c) If for every D there is C₀ with X_w = Σ_l c_l τ_l exactly, ≤ 2^⌊w/D⌋ terms, load ≤ w, integral tables ≤ 2^(C₀w), c_l rational with numerator and denominator ≤ 2^(C₀w), then the rule holds with C = 3C₀ + A. (d) A square term of load w + s is a sum of 2^(2s) square terms of load w with sub-tables; so the rule with loads ≤ (1 + δ)w for all δ > 0 implies the rule.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:5.1"
+     ],
+     "api": [
+      {
+       "name": "oddInverse_replace",
+       "role": "lemma",
+       "statement": "Replacing 1/q_l by an inverse modulo 2^M changes the sum by a multiple of 2^(Aw), M = Aw − min(0, min e_l)."
+      },
+      {
+       "name": "floor_add_le",
+       "role": "lemma",
+       "statement": "⌊w/(2D)⌋ + 2⌊w/(4D)⌋ ≤ ⌊w/D⌋."
+      }
+     ],
+     "tests": [
+      {
+       "name": "exact_unchanged",
+       "kind": "compatibility",
+       "statement": "An exact resolution with c_l = 1 (SpectralPointsOfPlacedTensors 9.1) is unchanged by (c)."
+      },
+      {
+       "name": "slack_one",
+       "kind": "computation",
+       "statement": "s = 1: a term of widths (1,0) is the sum of 4 terms of widths (0,0)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Tables with two exponents",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "TwoExponentTable",
+     "statement": "A table on a format over ℂ: finite nonempty R, C, tensors z_ij with entries in 2^(d_j)ℤ[i], a_i ∈ ℝ, d_j ∈ ℤ, rows sums with entries ≤ 2^(−a_i); total Σ z_ij. Products of tables are tables (exponents add, totals multiply), hence k-th powers; UP(z_ij) ≤ c + αa_i + βd_j passes to k-th powers with kc + αΣa + βΣd.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:SpectralPointsOfPlacedTensors §6.1",
+      "roadmap:SpectralPointsOfPlacedTensors §6.2"
+     ],
+     "api": [
+      {
+       "name": "TwoExponentTable.prod",
+       "role": "construction",
+       "statement": "Tensor product of two tables."
+      },
+      {
+       "name": "TwoExponentTable.pow",
+       "role": "construction",
+       "statement": "k-th power with rows R^k and columns C^k."
+      },
+      {
+       "name": "TwoExponentTable.upperPrice_pow_le",
+       "role": "lemma",
+       "statement": "Affine upper-price bounds pass to powers by (R3)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_entry",
+       "kind": "degenerate",
+       "statement": "A one-entry table with a = d = 0 needs entries in {0, ±1, ±i}."
+      },
+      {
+       "name": "square_one_row",
+       "kind": "computation",
+       "statement": "Columns 1 (d = 0) and −1/2 (d = −1), a = 1: the square has entries 1, −1/2, −1/2, 1/4, a = 2, total 1/4."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "TwoExponentTable.total_pClose_trim",
+     "statement": "For an integer P ≥ 0 and real b with |R| ≤ 2^b, the total is P-close to the sum of z_ij with a_i ≤ P + b and d_j ≤ P.",
+     "hypotheses": [
+      "(Fintype.card R : ℝ) ≤ 2^b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "b_needed",
+       "kind": "non-example",
+       "statement": "Three rows with entry 2^(−P−1), a = P+1, d = −P−1: with b = 0 all dropped, 1.5·2^(−P) is not P-close to 0; b = log₂ 3 keeps all."
+      },
+      {
+       "name": "nothing_dropped",
+       "kind": "degenerate",
+       "statement": "If all a_i ≤ P + b and d_j ≤ P the statement is exact."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Block discounts",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "BlockDiscount",
+     "statement": "For a wire system 𝒱 with tensor V over ℂ, δ ∈ ℝ, p ∈ ℕ, η > 0: a finite nonempty H, an alphabet Λ (fixed for all k) with |Λ| ≤ 2^(η|H|), nonzero letters z_λ of the format of V^⊗H with π_λ ≥ UP(z_λ), and for every k a word set F_k with Σ_l π_(f_l) ≤ (cost − δ)k|H| and V^⊗(k|H|) (pk|H|)-close to Σ_(f∈F_k) ⊗_l z_(f_l). For δ ≤ 0 the single letter V priced cost(𝒱) is a discount.",
+     "hypotheses": [
+      "0 < η"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:SpectralPointsOfPlacedTensors §6.1",
+      "roadmap:SpectralPointsOfPlacedTensors §6.2"
+     ],
+     "api": [
+      {
+       "name": "BlockDiscount.trivial",
+       "role": "construction",
+       "statement": "δ ≤ 0: H = {1}, one letter V, constant words."
+      }
+     ],
+     "tests": [
+      {
+       "name": "alphabet_fixed",
+       "kind": "non-example",
+       "statement": "Allowing for each k the rank-one (2^(pk(i−j))) of upper price 0 would give discounts for all δ ≤ cost."
+      },
+      {
+       "name": "delta_zero",
+       "kind": "degenerate",
+       "statement": "δ = 0: the trivial discount is exact."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "BlockDiscount.not_exists_two_sites",
+     "statement": "If every wire of 𝒱 joins a, b with d(a,b) = ℓ > 0 and N_𝒱 is the product of alphabet sizes, then for δ > 0, integer p > log₂ N_𝒱 and 0 < η < δ/ℓ there is no block discount of (𝒱, δ, p, η).",
+     "hypotheses": [
+      "0 < ℓ",
+      "0 < δ",
+      "log₂ N_𝒱 < p",
+      "η < δ/ℓ"
+     ],
+     "locator": {
+      "source": "ATG",
+      "where": "Theorem 2.1 (p. 6), of which this is the block form of the matrix case"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:7.1",
+      "roadmap:SpectralPointsOfPlacedTensors §6.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "binary_wire",
+       "kind": "computation",
+       "statement": "One binary wire at ℓ = 1: N = 2, p ≥ 2, δ = 1/2, η = 1/4 excluded."
+      },
+      {
+       "name": "precision_needed",
+       "kind": "non-example",
+       "statement": "p = 0: V^⊗k is 0-close to the empty sum, so the empty word sets give discounts for every δ."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "BlockDiscount.of_table",
+     "statement": "A table on the format of V^⊗H with total V^⊗H, nonzero entries with UP(z_ij) ≤ c + αa_i + βd_j (α, β ≥ 0), |R||C| ≤ 2^(η|H|) and c + (α(p+η) + βp)|H| ≤ (cost − δ)|H| gives a block discount of (𝒱, δ, p, η) with the nonzero entries as alphabet.",
+     "hypotheses": [
+      "0 ≤ α",
+      "0 ≤ β"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Robust treats the topic (context only)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "target:7.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_table",
+       "kind": "compatibility",
+       "statement": "R = C = {∗}, z = V^⊗H, a = d = 0, c = |H|cost, α = β = 0: the criterion holds iff δ ≤ 0 (7.1)."
+      },
+      {
+       "name": "no_exponents",
+       "kind": "degenerate",
+       "statement": "α = β = 0: letters each cheaper than (cost − δ)|H|."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Prices over a valued field",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "softMax",
+     "statement": "For w ≥ 0 and a finite family c in ℝ ∪ {−∞}, soft_w(c) = w log₂ Σ 2^(c_i/w) for w > 0 and max for w = 0 (−∞ for the empty family). On a nonempty real family and for w > 0 it is Tau Ceti TauCeti.softMaximum at scale β = (ln 2)/w; the bounds max ≤ soft_w ≤ max + w log₂ m and the shift law are the library's (TauCeti.sup'_le_softMaximum, TauCeti.softMaximum_le_sup'_add_log_card_div, Finset.log_sum_exp_eq_add_log_sum_exp_sub); entries −∞, w = 0 and the other laws are proved here.",
+     "hypotheses": [
+      "0 ≤ w"
+     ],
+     "locator": {
+      "source": "ACT",
+      "where": "Section A1 (p. 6), soft_w with natural logarithms"
+     },
+     "prerequisites": [
+      "mathlib:WithBot",
+      "mathlib:Real.logb",
+      "tauceti:TauCeti.softMaximum",
+      "tauceti:TauCeti.sup'_le_softMaximum",
+      "tauceti:TauCeti.softMaximum_le_sup'_add_log_card_div",
+      "tauceti:Finset.log_sum_exp_eq_add_log_sum_exp_sub"
+     ],
+     "api": [
+      {
+       "name": "softMax_bounds",
+       "role": "lemma",
+       "statement": "Extension to entries −∞ and to w = 0 of the library bounds max ≤ soft_w ≤ max + w log₂ m and of the shift law; monotone in each entry."
+      },
+      {
+       "name": "softMax_mono_w",
+       "role": "lemma",
+       "statement": "Nondecreasing in w; homogeneity soft_(λw)(λc) = λ soft_w(c)."
+      },
+      {
+       "name": "softMax_assoc",
+       "role": "lemma",
+       "statement": "soft_w(soft_w c, soft_w c′) = soft_w(c, c′)."
+      },
+      {
+       "name": "softMax_ge_mean",
+       "role": "lemma",
+       "statement": "soft_w(c) ≥ w log₂ r + mean(c) for real c₁..c_r."
+      }
+     ],
+     "tests": [
+      {
+       "name": "values",
+       "kind": "computation",
+       "statement": "soft₁(0,0) = 1; soft_w(c,c) = c + w; soft_w(c, −∞) = c."
+      },
+      {
+       "name": "wrong_variant",
+       "kind": "non-example",
+       "statement": "soft₂(2,0) = 2 log₂ 3 ≈ 3.170, while w·log₂ Σ 2^(c_i) gives 2 log₂ 5 ≈ 4.644. The library soft maximum at β = (ln 2)/2 gives the same 2 log₂ 3."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "definition",
+     "name": "IsBlockFamily",
+     "statement": "Placed tensors T₁..T_m of one format form a block family on a nonempty finite S if every site carrying a leg lies in S and, at every site of S, the index tuples occurring in the supports of different members are disjoint.",
+     "hypotheses": [
+      "S.Nonempty"
+     ],
+     "locator": {
+      "source": "ACT",
+      "where": "Section A1 (p. 5): direct sums on S whose summands occupy disjoint coordinate blocks at each point of S; OAI26lib Price/Defs.lean IsBlock (context only)"
+     },
+     "prerequisites": [
+      "roadmap:SpectralPointsOfPlacedTensors §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "site_without_legs",
+       "kind": "degenerate",
+       "statement": "A site of S without legs allows at most one nonzero member."
+      },
+      {
+       "name": "diagonal_block",
+       "kind": "computation",
+       "statement": "The terms of D_S(c) and of diag(d) at two sites form block families."
+      },
+      {
+       "name": "shared_index",
+       "kind": "non-example",
+       "statement": "e₀⊗e₀ and e₀⊗e₁ share index 0 at a; their sum is simple."
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "definition",
+     "name": "FlexPrice",
+     "statement": "For a field K, nonarchimedean v with O_v = valuationSubring, and sites X: F on placed tensors over K with values in WithBot ℝ, F(T) = ⊥ iff T = 0, F(T ⊗ U) = F T + F U, F(cT) = log₂ v(c) + F T, and F U ≤ F T for O_v-restrictions. The entry size e_v(T) = log₂ max v(T_x) is one.",
+     "hypotheses": [
+      "IsNonarchimedean v"
+     ],
+     "locator": {
+      "source": "ACT",
+      "where": "Theorem A.1 (1)-(2) (p. 6), rules of the geometric functional and functionals at a place; OAI26lib Price/Defs.lean FlexPrice (context only)"
+     },
+     "prerequisites": [
+      "target:8.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.3",
+      "tauceti:AbsoluteValue.valuationSubring",
+      "tauceti:AbsoluteValue.valuationSubring_eq_top_iff",
+      "mathlib:AbsoluteValue",
+      "mathlib:AbsoluteValue.trivial",
+      "mathlib:IsNonarchimedean"
+     ],
+     "api": [
+      {
+       "name": "entrySize",
+       "role": "definition",
+       "statement": "e_v(T) = log₂ max_x v(T_x)."
+      },
+      {
+       "name": "FlexPrice.entrySize",
+       "role": "construction",
+       "statement": "The entry size is a flexible price."
+      },
+      {
+       "name": "FlexPrice.trivial_mono",
+       "role": "lemma",
+       "statement": "For the trivial absolute value, monotone under all restrictions and invariant under nonzero scaling."
+      }
+     ],
+     "tests": [
+      {
+       "name": "archimedean_fails",
+       "kind": "non-example",
+       "statement": "For the usual |·| on ℚ, (1,1) contracted with all-ones raises log₂ max from 0 to 1."
+      },
+      {
+       "name": "entry_sizes",
+       "kind": "computation",
+       "statement": "v = |·|₃: e_v(diag(1,3)) = 0, e_v((3,9)) = log₂(1/3)."
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "definition",
+     "name": "LocalPrice",
+     "statement": "A width function on X: W on finite subsets, ≥ 0 on nonempty sets, 0 on singletons. A local price for v at width W: a flexible price with F(Σ T_i) = soft_(W(S))(F T_i) for every block family on every nonempty finite S. Cut prices: for A ⊆ X and g ≥ 0, g·log₂ flatRank_A (−∞ at 0) is a local price for the trivial absolute value at W_A(S) = g·[S meets A and X ∖ A].",
+     "hypotheses": [],
+     "locator": {
+      "source": "ACT",
+      "where": "Section A1 and Theorem A.1 (1)-(2) (pp. 5-6), the direct-sum rule with W the mean-width diversity; OAI26lib Price/Defs.lean Price (context only)"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:8.2",
+      "target:8.3",
+      "roadmap:AsymptoticSpectra §3.2"
+     ],
+     "api": [
+      {
+       "name": "IsWidthFunction",
+       "role": "definition",
+       "statement": "W ≥ 0 on nonempty finite sets and W{a} = 0."
+      },
+      {
+       "name": "cutPrice",
+       "role": "construction",
+       "statement": "g·log₂ of the flattening rank across A, a local price at the cut width."
+      }
+     ],
+     "tests": [
+      {
+       "name": "width_zero",
+       "kind": "computation",
+       "statement": "The entry size is a local price at width 0."
+      },
+      {
+       "name": "only_width_zero",
+       "kind": "non-example",
+       "statement": "The entry size is local at no W positive on a set of ≥ 2 sites: Δ_S(q) has entry size 0."
+      },
+      {
+       "name": "two_site_rank",
+       "kind": "computation",
+       "statement": "On {a,b} with W = g, g·log₂ rank is a local price for the trivial absolute value."
+      },
+      {
+       "name": "cut_nontrivial_fails",
+       "kind": "non-example",
+       "statement": "A cut price is not local for nontrivial v: F(cT) = F(T)."
+      }
+     ]
+    },
+    {
+     "id": "8.5",
+     "kind": "definition",
+     "name": "GeometricPrice",
+     "statement": "A geometric price over K is a local price for the trivial absolute value of K on ℝ² at width V₁ (SpectralPointsOfPlacedTensors 8.1) with H(T; a·x) = a·H(T; x) for a > 0.",
+     "hypotheses": [],
+     "locator": {
+      "source": "ACT",
+      "where": "Theorem A.1 (1) (p. 6), the geometric tensor functional; OAI26lib Price/Defs.lean ColdPrice (context only)"
+     },
+     "prerequisites": [
+      "target:8.4",
+      "roadmap:SpectralPointsOfPlacedTensors §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "V1_width",
+       "kind": "computation",
+       "statement": "V₁ is ≥ 0 and vanishes on points, so it is a width function."
+      },
+      {
+       "name": "homogeneity_wire",
+       "kind": "compatibility",
+       "statement": "The wire value ‖a − b‖ log₂ q (9.2) scales by a under dilation."
+      },
+      {
+       "name": "entry_not_geometric",
+       "kind": "non-example",
+       "statement": "The entry size is not geometric: V₁ of two distinct points is positive."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Laws of local prices",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "FlexPrice.simple_and_entry_bound",
+     "statement": "For a flexible price F for v, a simple tensor ⊗_s u_s has F = Σ_s log₂ max_y v(u_s(y)); F(c) = log₂ v(c); a one-site tensor has F = e_v(T); F(T) ≥ e_v(T). For the trivial absolute value F ≥ 0 on nonzero tensors and F = 0 on nonzero one-site tensors.",
+     "hypotheses": [],
+     "locator": {
+      "source": "ACT",
+      "where": "Theorem A.1 (2) (p. 6), the value at a scalar, and the paragraph after it (p. 7)"
+     },
+     "prerequisites": [
+      "target:8.3"
+     ],
+     "api": [
+      {
+       "name": "FlexPrice.map_one",
+       "role": "lemma",
+       "statement": "F(1) = 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "three_adic_simple",
+       "kind": "computation",
+       "statement": "v = |·|₃: (3,1) ⊗ (1/9) has value log₂ 9 ≈ 3.170."
+      },
+      {
+       "name": "simple_vs_block",
+       "kind": "compatibility",
+       "statement": "e₀ ⊗ (e₀ + e₁) has value 0; the block family e₀⊗e₀, e₁⊗e₁ sums to I₂ of value W({a,b})."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "LocalPrice.laws",
+     "statement": "For a local price F for v at width W and nonempty finite S: (a) F(Σ T_i) ≤ soft_(W(S))(F T_i) ≤ max F T_i + W(S) log₂ m; (b) F(Δ_S(q)) = W(S) log₂ q and F(E_ab(q)) = W({a,b}) log₂ q; (c) moving a leg of dimension q from a to b raises F by at most W({a,b}) log₂ q; (d) W is monotone and W on pairs is a pseudometric d_W.",
+     "hypotheses": [],
+     "locator": {
+      "source": "ACT",
+      "where": "Theorem A.1 (1)-(2) (p. 6) and the paragraph after it (p. 7); OAI26lib folder lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price treats the topic (context only)"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:8.2",
+      "target:8.4",
+      "target:9.1",
+      "roadmap:SpectralPointsOfPlacedTensors §1.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.4"
+     ],
+     "api": [
+      {
+       "name": "LocalPrice.width_pseudometric",
+       "role": "corollary",
+       "statement": "d_W(a,b) = W{a,b} is a pseudometric and W is monotone."
+      }
+     ],
+     "tests": [
+      {
+       "name": "singleton_label",
+       "kind": "degenerate",
+       "statement": "S = {a}: Δ_S(q) has value 0 = W({a}) log₂ q."
+      },
+      {
+       "name": "cut_pseudometric",
+       "kind": "computation",
+       "statement": "Cut price across {a} on {a,b,c}: d_W(a,b) = d_W(a,c) = g, d_W(b,c) = 0."
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "LocalPrice.trivial_priceSystem",
+     "statement": "For a local price F for the trivial absolute value at width W: (a) 0 ≤ F(T) ≤ W(S) log₂ R_S(T); (b) on each finite S with ≥ 2 points the function H_S equal to F on nonzero tensors and to 0 at zero tensors is a price (SpectralPointsOfPlacedTensors 4.1) with sum constant and scale W(S), and these H_S form a price system (SpectralPointsOfPlacedTensors 5.1) on (X, d_W) with shared-bit price W, equal to W(S) log₂ of a spectral point when W(S) > 0; (c) geometric prices give a price system on ℝ² with Euclidean wire pseudometric and shared-bit price V₁; (d) if a geometric price over K exists, the crossing has no cheap resolutions over K.",
+     "hypotheses": [],
+     "locator": {
+      "source": "ACT",
+      "where": "the paragraph before Theorem A.1 (p. 6), the geometric value of a matrix, and Theorem A.1 (1); the general form is proved here"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.2",
+      "roadmap:SpectralPointsOfPlacedTensors §4.1",
+      "roadmap:SpectralPointsOfPlacedTensors §4.2",
+      "roadmap:SpectralPointsOfPlacedTensors §5.1",
+      "roadmap:SpectralPointsOfPlacedTensors §8.1",
+      "roadmap:SpectralPointsOfPlacedTensors §9.2",
+      "roadmap:AsymptoticSpectra §3.1"
+     ],
+     "api": [
+      {
+       "name": "LocalPrice.toPriceSystem",
+       "role": "construction",
+       "statement": "The price system on (X, d_W) of a local price for the trivial absolute value, with value 0 at zero tensors."
+      },
+      {
+       "name": "not_cheapResolutions_of_geometricPrice",
+       "role": "corollary",
+       "statement": "A geometric price over K excludes cheap resolutions of the crossing over K."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_site_attains",
+       "kind": "computation",
+       "statement": "g·log₂ rank attains the upper bound of (a) on two sites."
+      },
+      {
+       "name": "three_site_label",
+       "kind": "computation",
+       "statement": "Cut price on S = {a,b,c} across {a}: W(S) = g and Δ_S(q) has value g log₂ q."
+      },
+      {
+       "name": "square_numbers",
+       "kind": "computation",
+       "statement": "The numbers in (d): √2 ≈ 1.414 > 1, and V₁ of the unit square is 2, half its perimeter."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Elementary divisors and forced values",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "Matrix.exists_eq_mul_diagonal_mul_of_abv",
+     "statement": "For nonarchimedean v on K, every m × n matrix M of rank r is U·D·V with U ∈ GL_m(O_v), V ∈ GL_n(O_v), D diagonal (d₁..d_r, 0..), v(d₁) ≥ … ≥ v(d_r) > 0; for 1 ≤ k ≤ r, v(d₁⋯d_k) is the largest k × k minor (k = 1: the largest entry); if v(M − Z) ≤ ε entrywise then at most rank Z of the d_i have v(d_i) > ε.",
+     "hypotheses": [
+      "IsNonarchimedean v"
+     ],
+     "locator": {
+      "source": "ACT",
+      "where": "no published source cited for the passage to rectangular matrices over K (scaling and padding), the reading in absolute values and the perturbation clause, written here in full; the square form over O_v with its divisibility chain is Tau Ceti Matrix.exists_smith_normal_form_of_preValuationRing, and the minors of such a form are Tau Ceti Matrix.prod_dvd_det_submatrix_of_mul_mul_eq_diagonal and Matrix.dvd_prod_of_mul_mul_eq_diagonal; ACT, the paragraph after Theorem A.1 (p. 7), evaluates diag(1, p^m) at a finite place, which 10.2 recovers (context only)"
+     },
+     "prerequisites": [
+      "target:8.3",
+      "tauceti:Matrix.exists_smith_normal_form_of_preValuationRing",
+      "tauceti:Matrix.prod_dvd_det_submatrix_of_mul_mul_eq_diagonal",
+      "tauceti:Matrix.dvd_prod_of_mul_mul_eq_diagonal",
+      "tauceti:TauCeti.PreValuationRing.exists_forall_dvd",
+      "tauceti:AbsoluteValue.valuationSubring",
+      "tauceti:AbsoluteValue.mem_maximalIdeal_valuationSubring_iff",
+      "tauceti:Matrix.abv_det_le_prod_of_le"
+     ],
+     "api": [
+      {
+       "name": "Matrix.card_elementaryDivisor_gt_le_rank",
+       "role": "lemma",
+       "statement": "Perturbation clause."
+      },
+      {
+       "name": "Matrix.max_minor_eq_prod_elementaryDivisor",
+       "role": "lemma",
+       "statement": "For 1 ≤ k ≤ r, v(d₁⋯d_k) is the largest k × k minor."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rectangular",
+       "kind": "computation",
+       "statement": "Over ℚ with |·|₃: (3,6) = (1)(3,0)((1,2),(0,1)), v(d₁) = 1/3 = max(|3|₃, |6|₃)."
+      },
+      {
+       "name": "perturbation",
+       "kind": "computation",
+       "statement": "M = diag(1,3), Z = diag(1,0), ε = 1/2: one divisor > 1/2, rank Z = 1."
+      },
+      {
+       "name": "strict_needed",
+       "kind": "non-example",
+       "statement": "ε = 1/3: both divisors have v ≥ ε but rank Z = 1."
+      },
+      {
+       "name": "all_minors",
+       "kind": "non-example",
+       "statement": "Over ℚ with |·|₃, ((0,1),(1,0)) has d₁ = d₂ = 1 and largest entry 1 off the diagonal; its principal 1 × 1 minors are 0, so principal minors alone would give v(d₁) = 0."
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "LocalPrice.forcedValues",
+     "statement": "For a local price F for v at width W: (a) a matrix at two sites a ≠ b has F(M) = soft_g(log₂ v(d_i)), g = W({a,b}); (b) F(D_S(c)) = soft_(W(S))(log₂ v(c_j)); (c) for the trivial absolute value F(M) = g log₂ rank M and F(D_S(c)) = W(S) log₂ q for nonzero c_j.",
+     "hypotheses": [],
+     "locator": {
+      "source": "ACT",
+      "where": "the paragraph before Theorem A.1 (p. 6), geometric value of a matrix; the paragraph after it (p. 7), diag(1, p^m) at a finite place"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:8.2",
+      "target:8.4",
+      "target:9.1",
+      "target:10.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "three_adic_07",
+       "kind": "computation",
+       "statement": "v = |·|₃^0.7, diag(1,3), W = 1: log₂(1 + 3^(−0.7)) ≈ 0.549."
+      },
+      {
+       "name": "act_example",
+       "kind": "computation",
+       "statement": "diag(1, p^m) at |·|_p^t, W = 1: log₂(1 + p^(−mt)), decreasing in m."
+      },
+      {
+       "name": "width_zero",
+       "kind": "degenerate",
+       "statement": "W({a,b}) = 0: F(M) = log₂ v(d₁)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "The archimedean obstruction and the height inequality",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "definition",
+     "name": "ArchObstruction_HeightInequality",
+     "statement": "For a flexible price H for the trivial absolute value of a number field K on X and nonzero integral T: H has the archimedean obstruction at T at rates (α, γ) if not for every n ≥ 0 is T^⊗n = E + Z with ‖E‖_w ≤ 2^(−αn) at all infinite w and H(Z) ≤ n(H(T) − γ); at all rates if for all α, γ > 0. H satisfies the height inequality at T if for every finite s of finite places, a_v and δ > 0 such that for infinitely many n and every v ∈ s some Z_v has H(Z_v) ≤ n(H(T) − δ) and |(T^⊗n − Z_v)_x|_v ≤ 2^(n a_v), one has Σ_(v∈s) n_v a_v + arch(T) ≥ 0.",
+     "hypotheses": [
+      "NumberField K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Dual treats the topic (context only); ACT Lemma A.6 (p. 12) not used"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:8.3"
+     ],
+     "api": [
+      {
+       "name": "HasArchObstructionAt",
+       "role": "definition",
+       "statement": "Per-tensor obstruction at rates (α, γ)."
+      },
+      {
+       "name": "SatisfiesHeightInequalityAt",
+       "role": "definition",
+       "statement": "Per-tensor height inequality."
+      }
+     ],
+     "tests": [
+      {
+       "name": "s_empty",
+       "kind": "degenerate",
+       "statement": "s = ∅: the height inequality asks arch(T) ≥ 0, true for integral T."
+      },
+      {
+       "name": "nonneg_av",
+       "kind": "degenerate",
+       "statement": "a_v ≥ 0: Z_v = 0 works, and the conclusion follows from arch(T) ≥ 0."
+      }
+     ]
+    },
+    {
+     "id": "11.2",
+     "kind": "theorem",
+     "name": "LocalPrice.archObstruction_heightInequality_matrix",
+     "statement": "For a local price H for the trivial absolute value of K at width W: (a) nonzero integral one-site tensors satisfy both predicates; (b) a nonzero integral matrix M of rank r at two sites has the obstruction at all rates and Σ_(v∈s) n_v a_v + arch(M) ≥ (1/2) log₂ r. Decompositions exist for only finitely many n.",
+     "hypotheses": [
+      "NumberField K"
+     ],
+     "locator": {
+      "source": "ACT",
+      "where": "no published source cited; statement and route written here in full (minor B, Kronecker determinant, Eckart-Young and ultrametric row bound; no law of large numbers); ACT Lemma A.6 (p. 12) is an estimate of the same kind for a claimed functional, not used"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.2",
+      "target:9.1",
+      "target:10.2",
+      "target:11.1",
+      "tauceti:Matrix.abv_det_le_prod_of_le",
+      "mathlib:Matrix.det_kronecker",
+      "mathlib:Matrix.detRowAlternating",
+      "mathlib:AlternatingMap.map_add_univ"
+     ],
+     "api": [
+      {
+       "name": "det_kronecker_pow",
+       "role": "lemma",
+       "statement": "det(B^⊗n) = det(B)^(n r^(n−1))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "five_two_two_one",
+       "kind": "computation",
+       "statement": "M = ((5,2),(2,1)): singular values 3 ± 2√2, M^⊗n within (3−2√2)^n < 2^(−2n) of rank 2^n − 1, saving no positive rate."
+      },
+      {
+       "name": "identity_attains",
+       "kind": "computation",
+       "statement": "I_r: arch = (1/2) log₂ r attains (b) with s empty."
+      },
+      {
+       "name": "width_zero",
+       "kind": "degenerate",
+       "statement": "W({a,b}) = 0: Σ_(v∈s) n_v log₂ max|M_x|_v + arch(M) ≥ (1/2) log₂ r."
+      }
+     ]
+    },
+    {
+     "id": "11.3",
+     "kind": "theorem",
+     "name": "LocalPrice.archObstruction_heightInequality_diagonal",
+     "statement": "For S finite with a ≠ b in S and W(S) = W({a,b}), and D_S(c) with q nonzero integral c_j: H has the obstruction at D_S(c) and Σ_(v∈s) n_v a_v + arch ≥ (1/2) log₂ q. In ℝ² with V₁ the condition says S ⊆ [a, b].",
+     "hypotheses": [
+      "W S = W {a, b}"
+     ],
+     "locator": {
+      "source": "ACT",
+      "where": "no published source cited; statement and route written here in full (all-ones contraction for the height inequality, averaged sign contraction with constant [K:ℚ]^(1/2) for the obstruction); ACT Lemma A.6 (p. 12) is an estimate of the same kind for a claimed functional, not used"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:10.2",
+      "target:11.1",
+      "target:11.2"
+     ],
+     "api": [
+      {
+       "name": "sign_average",
+       "role": "lemma",
+       "statement": "Averaged over sign covectors, the squared norm of the contracted error equals that of the error at each infinite place."
+      }
+     ],
+     "tests": [
+      {
+       "name": "three_site_cut",
+       "kind": "computation",
+       "statement": "Cut price across {a} on {a,b,c}: W({a,b,c}) = g = W({a,b})."
+      },
+      {
+       "name": "segment",
+       "kind": "characterisation",
+       "statement": "S = {(0,0),(1/2,0),(1,0)}: V₁ = 1; adding (1/2,1/2) gives ≈ 1.207."
+      },
+      {
+       "name": "label_attains",
+       "kind": "degenerate",
+       "statement": "c = (1..1): arch = (1/2) log₂ q, attained with s empty."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "12",
+   "title": "Samples and the product formula",
+   "targets": [
+    {
+     "id": "12.1",
+     "kind": "definition",
+     "name": "Sample_ProductFormula",
+     "statement": "For a field A, number field K with ι : K → A, local price H for the trivial absolute value of A at width W, t > 0 and finite v: a sample is an absolute value u on A with u∘ι = |·|_v^t and a local price P for u at W with P ≤ H on u-integral tensors. H satisfies the product formula at ι if for every nonzero integral T, finite s and t > 0 some samples give Σ_(v∈s) n_v(P_v(ιT) − H(ιT)) + t arch(T) ≥ 0. For A = K, the raw cost H + t log₂ max|·|_v is a flexible price for |·|_v^t, ≤ H on integral tensors, and not local when W is positive on a pair. Cut samples: for Y ⊆ X, g ≥ 0, H the cut price across Y at the cut width W_Y and every absolute value u on A with u∘ι = |·|_v^t, P_u(T) = soft_g(log₂ u(d_i)) over the elementary divisors over O_u of the flattening of T across Y gives a sample (u, P_u); for A = K, u = |·|_v^t, so cut prices have samples at every t > 0 and every finite v.",
+     "hypotheses": [
+      "NumberField K",
+      "0 < t"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/Transcendence/Tensor/Dual treats the topic (context only); ACT Theorem A.1 (3) (p. 6) not used"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:8.3",
+      "target:8.4",
+      "target:10.1",
+      "target:10.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.1",
+      "mathlib:AbsoluteValue",
+      "mathlib:IsNonarchimedean"
+     ],
+     "api": [
+      {
+       "name": "Sample",
+       "role": "definition",
+       "statement": "(u, P) with u ∘ ι = |·|_v^t and P ≤ H on u-integral tensors."
+      },
+      {
+       "name": "rawCost",
+       "role": "construction",
+       "statement": "H + t·log₂ max_x |T_x|_v, a flexible price for |·|_v^t."
+      },
+      {
+       "name": "cutSample",
+       "role": "construction",
+       "statement": "For a cut price across Y and an absolute value u on A extending |·|_v^t, soft_g of log₂ u of the elementary divisors of the flattening across Y is a local price for u at W_Y, at most H on u-integral tensors; the divisors do not grow under integral restrictions."
+      }
+     ],
+     "tests": [
+      {
+       "name": "raw_vs_local",
+       "kind": "non-example",
+       "statement": "K = ℚ, v = 3, t = 0.7, W = 1: raw cost of diag(1,3) is 1, local value ≈ 0.549."
+      },
+      {
+       "name": "width_zero_raw",
+       "kind": "degenerate",
+       "statement": "W zero on pairs: raw cost of a matrix is t log₂|d₁|_v, the width-0 local value."
+      },
+      {
+       "name": "cut_sample_value",
+       "kind": "computation",
+       "statement": "K = ℚ, Y = {a}, g = 1, u = |·|₃: P_u(diag(1,3)) = log₂(4/3) ≈ 0.415, the value 10.2(a) forces; H(diag(1,3)) = 1."
+      },
+      {
+       "name": "entries_not_divisors",
+       "kind": "non-example",
+       "statement": "soft_g over the entries of the flattening instead of its divisors gives ((1,1),(1,1)) the value 2 at g = 1, above H = 0; its one divisor gives 0."
+      }
+     ]
+    },
+    {
+     "id": "12.2",
+     "kind": "theorem",
+     "name": "Sample.sum_ge",
+     "statement": "For every choice of samples P_v (v ∈ s): Σ_(v∈s) n_v(P_v(ιT) − H(ιT)) + t·arch(T) is ≥ 0 for nonzero integral one-site T, ≥ (t/2) log₂ r for nonzero integral matrices of rank r at two sites, and ≥ (t/2) log₂ q for D_S(c) with q nonzero integral c_j on any nonempty finite S.",
+     "hypotheses": [
+      "0 < t"
+     ],
+     "locator": {
+      "source": "ACT",
+      "where": "no published source cited; statement and route written here in full; ACT Theorem A.1 (3) (p. 6) is an averaged analogue for claimed functionals, not used"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.2",
+      "target:8.1",
+      "target:9.1",
+      "target:10.1",
+      "target:10.2",
+      "target:12.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_attains",
+       "kind": "computation",
+       "statement": "I_r: finite terms 0 and t·arch = (t/2) log₂ r."
+      },
+      {
+       "name": "diag13",
+       "kind": "computation",
+       "statement": "diag(1,3), t = 1, W = 1, s = {3}: log₂(2/3) + log₂√10 ≈ 1.076 ≥ 0.5. Realised by the cut price across {a} with its cut sample."
+      },
+      {
+       "name": "one_site_vector",
+       "kind": "degenerate",
+       "statement": "S = {a}: bound for vectors, equality at c = (1..1)."
+      },
+      {
+       "name": "cut_prices_product_formula",
+       "kind": "computation",
+       "statement": "A cut price with its cut samples (A = K): everything depends on the flattening M of rank r, and the matrix route gives ≥ (t/2) log₂ r ≥ 0 at every nonzero integral T, so the product formula holds at the identity."
+      }
+     ]
+    },
+    {
+     "id": "12.3",
+     "kind": "theorem",
+     "name": "Sample.card_far_places_lt",
+     "statement": "If for every finite s some samples satisfy the product-formula inequality at a nonzero integral T, then fewer than [K:ℚ] t arch(T)/ε finite places (or none) have no sample P with P(ιT) ≥ H(ιT) − ε; elsewhere some sample has H(ιT) − ε ≤ P(ιT) ≤ H(ιT).",
+     "hypotheses": [
+      "0 < t",
+      "0 < ε"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full; OAI26lib folder lean/OAI/NumberTheory/ABC/Cost treats the topic (context only)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:12.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "thirty",
+       "kind": "computation",
+       "statement": "K = ℚ, T = 30, t = ε = 1, H a cut price with its cut samples: the hypothesis holds since Σ_(p∈s) log₂|30|_p ≥ −log₂ 30; far places 3 and 5 (−1.585, −2.322), p = 2 gives −1; 2 < log₂ 30 ≈ 4.907."
+      },
+      {
+       "name": "arch_zero",
+       "kind": "degenerate",
+       "statement": "arch(T) = 0 (T = 1): no far place."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SpectralPointsOfPlacedTensors",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§4.1",
+    "§4.2",
+    "§5.1",
+    "§6.1",
+    "§6.2",
+    "§6.4",
+    "§8.1",
+    "§9.1",
+    "§9.2"
+   ],
+   "what": "Grouping and flattening ranks of grouped tensors, labels and wires, placed tensors, the restriction calculus, prices, the normalisation lemma, price systems, wire systems and the upper price with (R1), (R3), (R4), (R10), V₁ of finite point sets, the crossing tensor with square terms and the exact resolution, and the four-point criterion. A design that must precede this roadmap in the merge order."
+  },
+  {
+   "roadmap": "AsymptoticSpectra",
+   "sections": [
+    "§3.1",
+    "§3.2"
+   ],
+   "what": "Coordinate tensors, restriction and tensor rank; flattening ranks, their monotonicity under restriction and flatRank_mem_asymptoticSpectrum."
+  },
+  {
+   "roadmap": "GlobalNumberFields",
+   "sections": [
+    "Layer 0",
+    "Layer 6"
+   ],
+   "what": "Places, normalised absolute values, normAbs and the product formula; density of K in the finite adeles."
+  },
+  {
+   "roadmap": "SubspaceTheorem",
+   "sections": [
+    "§0.1",
+    "§0.2"
+   ],
+   "what": "Absolute values above a place (AbsoluteValue.LiesOver) and the local extension formula."
+  },
+  {
+   "roadmap": "DiophantineApproximationAndTranscendence",
+   "sections": [
+    "§2.5"
+   ],
+   "what": "normAbs as the degree-normalised absolute value and the absolute Euclidean height TauCeti.absoluteHeight2."
+  },
+  {
+   "roadmap": "GeometryOfNumbersAndQuadraticArithmetic",
+   "sections": [
+    "§4.4.2",
+    "§4.4.14"
+   ],
+   "what": "The covering radius latticeCoveringRadius and covering_dual_transference: 1/2 ≤ μ(L)λ₁(L*) ≤ n."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "what": "Planned continuation; uses every layer, geometric prices on ℝ² and the natural-rate form of the Layer 11 predicates. Its own statement of needs numbers this roadmap's material §1-§15; in this roadmap's sections: §1(a) -> 1.2 (with 1.1); §1(b), §1(c) -> 1.3; §1(d) -> 1.4; §2(a), §2(b) -> 3.3 (with 3.2); §2(c) -> 3.4; §2(d), §2(e) -> 3.5; §3(a) -> 2.1; §3(b) -> 2.2; §3(c) -> 2.3; §3(d) -> GlobalNumberFields Layer 6 (density of K in the finite adeles), used in 2.5; §3(e) -> 2.4; §4 -> 1.5; §5 -> 2.5; §6(a), §6(c) -> 6.1; §6(b) -> 6.2; §7(a) -> 4.1; §7(b) and its Checks -> 4.2; §8 definitions -> 5.1; §8(a), §8(b) -> 5.2; §8(c), §8(d) -> 5.3; §9 definition and (a) -> 7.1; §9(b) -> 7.2; §9(c) -> 7.3; §10(a) -> 8.3 (soft_w in 8.1, block families in 8.2); §10(b) -> 8.4; §10(c) -> 8.5; §11(a) -> 9.1; §11(b)-(d) -> 9.2; §11(e) -> 9.3; §12(a) -> 10.1; §12(b), §12(c) -> 10.2; §13 definitions -> 11.1; §13(a), §13(b) -> 11.2; §13(c) -> 11.3; §14 definitions and (a) -> 12.1; §14(b) -> 12.2; §15 -> 12.3. Its citations of SpectralPointsOfPlacedTensors use that roadmap's target numbering: §1 -> 1.1-1.5, §4 -> 4.1-4.4, §5 -> 5.1-5.3, §7 -> 6.1-6.4, (U7) -> 8.1, §12 -> 9.1-9.2. Layers 11-12 here are stated for local prices of the trivial absolute value on any set of sites at any width function; geometric prices on ℝ² (8.5) are the special case it uses."
+  },
+  {
+   "roadmap": "GeometryOfNumbersAndQuadraticArithmetic",
+   "what": "Could cite 1.2 (transference for subgroups) and 2.5 next to its §4.4."
+  },
+  {
+   "roadmap": "DiophantineApproximationAndTranscendence",
+   "what": "Could cite 1.2-1.4 as a quantitative Kronecker theorem next to its §0.4, and 1.5 in its Layer 3."
+  },
+  {
+   "roadmap": "GlobalFields",
+   "what": "Could cite 2.3 and 2.5 as explicit forms of its §3.3."
+  },
+  {
+   "roadmap": "AsymptoticSpectra",
+   "what": "Could cite 4.2, the two-error monotonicity of flattening ranks, next to its §3.2."
+  },
+  {
+   "roadmap": "SubspaceTheorem",
+   "what": "Could cite the matrix cases of 11.2 and 12.2 (Liouville's inequality for a minor) next to its §0.4."
+  }
+ ],
+ "gaps": []
+}

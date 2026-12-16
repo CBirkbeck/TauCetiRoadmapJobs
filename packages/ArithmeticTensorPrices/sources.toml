@@ -7,7 +7,7 @@ authors = "OpenAI"
 title = "Arithmetic tensor geometry"
 year = 2026
 locator_scheme = "theorem"
-locator = "Theorem 2.1 (p. 6); Definition 5.1 and Lemma 5.2 (p. 12); the example after Theorem 6.1 (p. 19); Section 16.2 and Lemma 16.3 (pp. 78-79); the trace argument of Section 16"
+locator = "Theorem 2.1 and its proof (p. 6); Definition 5.1 and Lemma 5.2 (p. 12); the example after Theorem 6.1 (p. 19); Section 16.2 and Lemma 16.3 (pp. 78-79); the trace argument of Section 16"
 url = "https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
 fetched_at = "2026-12-16T16:42:15Z"
@@ -15,8 +15,8 @@ sha256 = "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-16"
-version_note = "December 11, 2026 edition (title page dated December 9, 2026) in the authors' own repository openai/math, folder preprints/Arithmetic-tensor-geometry-December-11-2026, Apache-2.0; OpenAI Math Release preprint, not peer reviewed. Printed page numbers equal the PDF page positions. Used for locators and attributions only; no statement rests on it. Its Theorem 2.1 is the base-2 flattening form of target section 2(c)."
-cited_for = ["2", "3", "4", "5", "7"]
+version_note = "December 11, 2026 edition (title page dated December 9, 2026) in the authors' own repository openai/math, folder preprints/Arithmetic-tensor-geometry-December-11-2026, Apache-2.0; OpenAI Math Release preprint, not peer reviewed. Printed page numbers equal the PDF page positions. Used for locators and attributions only; no statement rests on it. Its Theorem 2.1 is the base-2 flattening form of section 3.4."
+cited_for = ["1.5", "2.1", "2.2", "2.4", "2.5", "3.2", "3.3", "3.4", "3.5", "4.1", "4.2", "7.2"]
 
 [[source]]
 id = "ACT"
@@ -33,7 +33,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "December 11, 2026 edition (title page dated December 9, 2026) in the authors' own repository openai/math, folder preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026, Apache-2.0; OpenAI Math Release preprint, not peer reviewed. Natural logarithms throughout. Its existence claims (Theorem A.1 as a whole, Lemma A.6) are not used; only the definitions of Section A1 and the values it states for scalars, wires and diag(1, p^m) are cited."
-cited_for = ["10", "11", "12", "13", "14"]
+cited_for = ["8.1", "8.2", "8.3", "8.4", "8.5", "9.1", "9.2", "9.3", "10.2", "11.1", "12.1", "12.2"]
 
 [[source]]
 id = "OAI26lib"
@@ -50,7 +50,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-16"
 version_note = "Machine-written Lean development, unrefereed and not a pinned library; consulted as text for definitions and proof routes only. The fetched file (folder lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price, file Defs.lean) defines flexible prices, prices on an arbitrary site type with an arbitrary width, plane prices and homogeneous plane prices; the other folders were listed, not fetched. No statement rests on it."
-cited_for = ["1", "6", "8", "9", "10", "13", "14", "15"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "3.1", "5.1", "5.2", "5.3", "6.1", "6.2", "7.1", "7.3", "8.2", "8.3", "8.4", "8.5", "9.2", "11.1", "12.1", "12.3"]
 
 [[source]]
 id = "Ban93"
@@ -64,8 +64,8 @@ locator = "(2.2), p. 632"
 url = "https://doi.org/10.1007/BF01445125"
 licence_class = "none"
 status = "uncertified"
-version_note = "paywalled; cited by its locator without the text. Background only: target section 5 uses the covering bound of GeometryOfNumbersAndQuadraticArithmetic 4.4.14, not this one."
-cited_for = ["5", "1"]
+version_note = "paywalled; cited by its locator without the text. Background only: 2.5 uses the covering constant of GeometryOfNumbersAndQuadraticArithmetic 4.4.14, not this one, and 1.2 is proved without it."
+cited_for = ["1.2", "2.5"]
 
 [[source]]
 id = "Weil1974"
@@ -78,8 +78,8 @@ locator = "Chapter IV, §2 (strong approximation)"
 url = "https://doi.org/10.1007/978-3-642-61945-8"
 licence_class = "none"
 status = "uncertified"
-version_note = "paywalled; cited by its locator without the text"
-cited_for = ["3"]
+version_note = "paywalled; cited by its locator without the text. Background only for 2.5, which rests on GlobalNumberFields and GeometryOfNumbersAndQuadraticArithmetic."
+cited_for = ["2.5"]
 
 [[source]]
 id = "Cassels1967"
@@ -91,5 +91,5 @@ locator_scheme = "section"
 locator = "§§13-15 (the adelic Minkowski lemma and strong approximation)"
 licence_class = "none"
 status = "uncertified"
-version_note = "paywalled book chapter; cited by its locator without the text, as in GlobalFields 3.3. Background only: target section 3 rests on GlobalNumberFields, GlobalFields and SubspaceTheorem."
-cited_for = ["3"]
+version_note = "paywalled book chapter; cited by its locator without the text, as in GlobalFields 3.3. Background only: 2.3 rests on the Minkowski bound for ideals in Mathlib."
+cited_for = ["2.3"]
