@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CstConjectureForDaggerVarieties~20",
+  "head": "fe986f2ea5b33647a68b8fc46c1d3f9e2d2ac70d",
+  "pr": 6292,
+  "folder": "CstConjectureForDaggerVarieties",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 10 changed lines since 17bb72a. Checked: the previous review's C01 and C02 are repaired (Layer 3 Dependencies, Scope and AdicSpacesPartIV contract name F1.17-F1.18; charts of 3.6 and of the tube contract written as Spwf); each added sentence read against AdicSpacesPartIV F1.17-F1.18 at this head, including F1.18's revision since 17bb72a; the title and the description's two sentences about this folder agree with the folder's change against main; the seeded sample falls outside the changed lines except 3.4-3.6's neighbourhood, CN25 Proposition 8.3 reopened for the chart. Automatic checks all passed; depcheck 0 problems; lake env lean on Suggested.lean exits 0 (no declarations). Carried, non-blocking: C01 (15 inherited request-style contracts), N01, N02.",
+  "text": "7e4b08a52f7a9d5f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "fe986f2ea5b33647a68b8fc46c1d3f9e2d2ac70d",
+   "head": "fe986f2ea5b33647a68b8fc46c1d3f9e2d2ac70d",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
