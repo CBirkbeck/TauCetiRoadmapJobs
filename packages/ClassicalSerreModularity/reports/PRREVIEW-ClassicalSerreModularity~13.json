@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalSerreModularity~13",
+  "head": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+  "pr": 4629,
+  "folder": "ClassicalSerreModularity",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 31 changed lines since c60dbbb. Checked: the one reworded README sentence (I.1 residually irreducible ordinary lifting, [SW01] Lemma 2.2) against the Numdam text at the lemma and its printed page 191, the seeded sample where it falls in the change; both small corrections of the previous review repaired (README sentence, description entry); STATUS.md and PROGRESS.md are main's files; the six cross-roadmap citations of the target's Needs line resolved on main; the pull request's title and entry against the head; automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only.",
+  "text": "8963894ddeb32b10",
+  "supplier_gaps": "add"
+ }
+}
