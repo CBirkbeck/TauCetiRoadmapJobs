@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~38",
+  "head": "e7aaa7a2bc9278c372a10e5eda556e0615e37d00",
+  "pr": 6719,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 20 changed lines since 5f5a1c8. Checked: all ten narrowed AbelianSchemesAndArithmeticModuli citations resolved at the merge base, at this head and on main (same supplier units; A0.4 excluded, A1.6a included); every cross-roadmap citation of the changed sections 1.5, 1.8, 1.9, 1.9a and 6.5 (12 rows); the untouched passages citing A4.5, which this pull request alters; the seeded targets 1.8 and 1.9 by computed instances (Bosch-Lutkebohmert-Raynaud paywalled, locators unchanged); the headline theorems by computed instances; the pinned Tau Ceti AbelianScheme carrier. Automatic checks all passed; Suggested.lean elaborates with sorry warnings only; depcheck 0 problems. The folder at this head is byte-identical to main, since #6292 merged the same hunks (C01).",
+  "text": "d2989d4ed7bcb2d7",
+  "supplier_gaps": "add"
+ }
+}
