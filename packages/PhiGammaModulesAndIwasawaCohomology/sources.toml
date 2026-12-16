@@ -1,0 +1,34 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PhiGammaModulesAndIwasawaCohomology"
+
+[[source]]
+id = "Berger-Wach-2004"
+authors = "Laurent Berger"
+title = "Limites de représentations cristallines"
+year = 2004
+locator_scheme = "theorem"
+locator = "Propositions II.2.1, II.3.1, III.2.1, III.2.2"
+url = "https://perso.ens-lyon.fr/laurent.berger/articles/article06.pdf"
+fetched_from = "https://perso.ens-lyon.fr/laurent.berger/articles/article06.pdf"
+fetched_at = "2026-12-16T16:08:51Z"
+sha256 = "52e188211dfba449a92e5a8a66cc65379fe17688e6384a8eb6ece3a19a932110"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-16"
+cited_for = ["6.0", "6.1", "6.4", "6.4a", "6.5", "6.6"]
+
+[[source]]
+id = "Wach-1996"
+authors = "Nathalie Wach"
+title = "Représentations p-adiques potentiellement cristallines"
+year = 1996
+locator_scheme = "theorem"
+locator = "Théorème, p. 380; Remarque a), p. 381"
+url = "https://www.numdam.org/item/BSMF_1996__124_3_375_0/"
+fetched_from = "https://www.numdam.org/item/BSMF_1996__124_3_375_0.pdf"
+fetched_at = "2026-12-16T16:10:49Z"
+sha256 = "a34483d356998edb48aa26305d0a708135d56f8d762de4fc6db21a051eae835c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+cited_for = ["6.6"]

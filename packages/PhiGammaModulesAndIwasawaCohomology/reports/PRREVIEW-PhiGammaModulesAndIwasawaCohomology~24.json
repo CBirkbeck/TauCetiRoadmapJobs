@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PhiGammaModulesAndIwasawaCohomology~24",
+  "head": "8118a5d3f73f57763541d9b23cebd5ff64558c21",
+  "pr": 6704,
+  "folder": "PhiGammaModulesAndIwasawaCohomology",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 7,
+  "format_notes": 3,
+  "notes": "review of the change against main: 243 changed lines since 2eed295. Checked the new sections 6.4, 6.4a, 6.4b, 6.5 and 6.6 and the changed Needs lines of 1.1a, 6.0, 6.1, 6.2 and 7.7, the overview, the scope sentence, the Tau Ceti contract and the references. 19 locators read in Berger-Wach-2004 (author manuscript and errata), Berger-diffeq (arXiv v3) and Wach-1996; every Check recomputed, including p = 2. Seeded sample: 6.4b falls in the change (no locator; true by definition, C03); the other sampled sections are untouched and unaffected. 13 cross-roadmap citations resolved on main; Tau Ceti dualTransferEquiv declarations opened at the pin. Automatic checks: all passed on the worker's run; a rerun flags only the pull request's own other folders (set aside). Dependency check: 37 roadmaps, 149 edges, 0 problems. Suggested.lean unchanged against main and elaborates with sorry as its only warning. Finding R01 (P2): sections 6.4 and 6.6 duplicate WachLatticesOverTheCyclotomicTower 6.4 (6) and (8) on main, and both scopes claim the crystallinity criterion.",
+  "text": "d9f7832e64691039",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§§6.4 and 6.6 restate theorems that WachLatticesOverTheCyclotomicTower 6.4 (6) and (8) already state and own on `main`, and at this head neither roadmap cites the other for them",
+    "where": "WachLatticesOverTheCyclotomicTower 6.4 (6) and (8), its Needs line and scope sentence",
+    "raised": "PRREVIEW-PhiGammaModulesAndIwasawaCohomology~24"
+   }
+  ]
+ }
+}
