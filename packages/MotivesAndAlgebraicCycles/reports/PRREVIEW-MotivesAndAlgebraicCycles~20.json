@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MotivesAndAlgebraicCycles~20",
+  "head": "7a51bef11bb98d39fb7b5878b880049c212331e0",
+  "pr": 6633,
+  "folder": "MotivesAndAlgebraicCycles",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 28 changed lines since 05dde72. Checked the new section 4.21 and the three added list lines: every statement and Check recomputed (adversarial table with values), 5 source locators read at their printed pages (Higher Algebra 1.3.5.9, 1.3.5.21; Cisinski-Deglise 5.1.12, 5.2.16, 11.1), the 4 cited EnhancedDerivedSheaves sections and E3.3 opened, dependency check 0 problems, Suggested.lean elaborates with sorry warnings only, automatic checks all passed. No findings; 3 small corrections (Grothendieck property unstated in 4.3, pointer to a coefficient change 4.6 lacks, Needs line misses 4.4 and E3.3) and 3 format notes. The previous review's remark on coefficient subrings of Q is withdrawn: Cisinski-Deglise Sections 10-11 fix an arbitrary coefficient ring. None of the 15 seeded sample targets lies in changed or affected text.",
+  "text": "ad617d9808f126c7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7a51bef11bb98d39fb7b5878b880049c212331e0",
+   "head": "31429ba0c070710dd84d2e6600603e75a4fd71b1",
+   "findings": 3,
+   "lines": 10,
+   "folders": [
+    "MotivesAndAlgebraicCycles"
+   ],
+   "corrections": true,
+   "onto": "b553ab5da8f89405cd91b3a2ba19dae575ecfc4b"
+  }
+ }
+}
