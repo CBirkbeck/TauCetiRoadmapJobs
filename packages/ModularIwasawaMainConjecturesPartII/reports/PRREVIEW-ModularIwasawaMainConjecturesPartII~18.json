@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularIwasawaMainConjecturesPartII~18",
+  "head": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+  "pr": 4629,
+  "folder": "ModularIwasawaMainConjecturesPartII",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 60 changed lines since 279a23c. Checked: the one changed README passage (section 8.7a, naming the CM instances of KatoEulerSystems 7.3 and 7.9), which repairs the previous small correction C01; its three statements against KatoEulerSystems 7.3 and 7.9 on main and against Kato Theorem 14.2, Corollary 14.3 and Theorem 14.4 in the text; adversarial rows with computed values for each; the two citations resolved. No seeded sample target lies in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output (no declarations, unchanged). Two format notes carried from the previous review on untouched text; one question on the description, whose copy was truncated.",
+  "text": "0bd93cc1f69d7013",
+  "supplier_gaps": "add"
+ }
+}
