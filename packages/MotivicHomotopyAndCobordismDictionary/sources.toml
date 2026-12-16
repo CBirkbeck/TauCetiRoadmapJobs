@@ -6,7 +6,7 @@ id = "Lev02"
 authors = "Marc Levine"
 title = "Algebraic cobordism"
 year = 2002
-venue = "Proceedings of the ICM 2002, Vol. III"
+venue = "Proceedings of the ICM 2002 (Beijing)"
 arxiv = "math/0304206v1"
 locator_scheme = "section"
 locator = "§1 and Remarks 1.2 (pp. 57–58); §2, Examples 1.1 and 2.4, Remarks 2.3 and 2.5 (pp. 58–59); §3 and Theorem 3.6 (pp. 59–60), with step 4 (p. 60); §5 and Theorem 5.13 (p. 63); §6 (p. 64)"
@@ -27,7 +27,7 @@ title = "Stable and Unstable operations in Algebraic Cobordism"
 year = 2012
 arxiv = "1209.5793v7"
 locator_scheme = "theorem"
-locator = "Definition 2.1 and Remark 2.2 (p. 5); (EXCI) (p. 6); Definition 2.4 (p. 7); §2.1 (p. 5); Proposition 4.9; §7 and Proposition 7.2 (p. 51)"
+locator = "Definition 2.1 (p. 5); (EXCI) and Remark 2.2 (p. 6); Definition 2.4 (p. 7); §2.1 (p. 5); Proposition 4.9; §7 and Proposition 7.2 (p. 51)"
 url = "https://arxiv.org/abs/1209.5793v7"
 fetched_from = "https://arxiv.org/pdf/1209.5793v7"
 fetched_at = "2026-12-15T15:31:11Z"
@@ -56,7 +56,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2"
-cited_for = ["0.5: degree pairing and numerical quotient", "1.2: free theories", "2.1–2.2: BP, P(m), P{m} and K(p, m), with K(p, ∞)* = P(∞)*", "consumer: Layers 0–2"]
+cited_for = ["0.5: degree pairing and numerical quotient", "1.2: free theories", "2.1–2.2: BP, P(m), P{m} and K(p, m), with K(p, ∞)* = P(∞)*; Landweber's ideals I(m) (§3.2, p. 7)", "consumer: Layers 0–2"]
 
 [[source]]
 id = "LP09"
@@ -139,7 +139,7 @@ title = "Noncommutative Motives I: A Universal Characterization of the Motivic S
 year = 2012
 arxiv = "1206.3645v3"
 locator_scheme = "theorem"
-locator = "Remark 4.17 (p. 88); Theorem 5.2 and Remark 5.3 (p. 98); Corollary 5.4 and Remark 5.5 (p. 99); Corollary 5.9 (p. 101); Definition 5.10 (p. 101); Corollary 5.11 (p. 102) (arXiv v3 numbering)"
+locator = "Remark 4.17 (p. 88); Theorem 4.29 (p. 95); Theorem 5.2 and Remark 5.3 (p. 98); Corollary 5.4 and Remark 5.5 (p. 99); Corollary 5.9 (p. 101); Definition 5.10 and the paragraph after it (p. 101); Corollary 5.11 (p. 102) (arXiv v3 numbering)"
 url = "https://arxiv.org/abs/1206.3645v3"
 fetched_from = "https://arxiv.org/pdf/1206.3645v3"
 fetched_at = "2026-12-15T15:27:44Z"
@@ -148,7 +148,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3"
-cited_for = ["3.3: smash product on pointed objects (EnhancedDerivedSheaves §E5:presentability.7)", "11.1: the extension of the motive functor through presheaves, L_mot and pointed objects (Theorem 5.2, Remark 5.3, proof of Corollary 5.11)", "4.1: cyclic permutation of T^∧3", "6.3–6.4: SH(S) as a tensor inversion; comparison with the model-categorical SH(S) (cited)"]
+cited_for = ["3.3: smash product on pointed objects (EnhancedDerivedSheaves §E5:presentability.7)", "11.1: the extension of the motive functor through presheaves, L_mot and pointed objects (Theorem 5.2, Remark 5.3, proof of Corollary 5.11)", "4.1: cyclic permutation of T^∧3", "6.3–6.4: SH(S) as a tensor inversion; comparison with the model-categorical SH(S) (cited: Theorem 4.29, applied in the paragraph after Definition 5.10)", "10.1 (Check) and Not stated: PPR08's commutative symmetric ring spectrum MGL transported to SH(S) (Theorem 4.29 and the paragraph after Definition 5.10)", "3.2 (Check): H(S) as the ∞-category underlying the Morel–Voevodsky model category (Theorem 5.2 and the paragraph after its proof), and its pointed version with the smash product (Corollary 5.9)"]
 
 [[source]]
 id = "BH21"
@@ -234,7 +234,7 @@ year = 2008
 venue = "Homology, Homotopy and Applications 10 (2008)"
 arxiv = "0709.4116"
 locator_scheme = "section"
-locator = "§1.1 (p. 3); §1.2, Definition 1.2.1 and Example 1.2.3 (pp. 3–4); §2 (p. 4); §2.1 (pp. 8–9) and Definition 2.1.1 (p. 10)"
+locator = "§1.1 (p. 3); §1.2, Definition 1.2.1 and Example 1.2.3 (pp. 3–4); §2 (pp. 4–5); §2.1 (pp. 8–9) and Definition 2.1.1 (p. 10)"
 url = "https://arxiv.org/abs/0709.4116"
 fetched_from = "https://arxiv.org/pdf/0709.4116"
 fetched_at = "2026-12-15T15:27:53Z"
@@ -243,7 +243,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv, latest version"
-cited_for = ["4.3: Grassmannians of n-planes in (𝔸^m)^n and their product maps (§2.1)", "8.1: ring spectra", "8.2: orientations (PPR08 normalises to −Σ(1)); oriented theories in Panin's sense (§2)", "10.1: MGL, its Thom class, the identification (ℙ¹, ∞) ≃ T (§1.2) and the sign of z*(th); commutative ring structure (cited)"]
+cited_for = ["4.3: Grassmannians of n-planes in (𝔸^m)^n and their product maps (§2.1)", "8.1: ring spectra", "8.2: orientations (PPR08 normalises to −Σ(1)); oriented theories in Panin's sense (§2)", "10.1: MGL, its Thom class, the identification (ℙ¹, ∞) ≃ T (§1.2) and the sign of z*(th); commutative ring structure (cited)", "10.1: Thom classes of an oriented theory are natural under bundle isomorphisms (§2, p. 5), so the chart sign of (iii) is immaterial"]
 
 [[source]]
 id = "NSO09"
@@ -272,7 +272,7 @@ venue = "Springer Monographs in Mathematics, Springer, 2019"
 doi = "10.1007/978-3-030-33242-6"
 arxiv = "0912.2110v4"
 locator_scheme = "section"
-locator = "Proposition 5.1.12 (p. 171); Definition 5.2.16 (p. 190); §11.1; §11.2.c, with 11.2.16 (pp. 317–318) and Definition 11.2.17 (p. 318)"
+locator = "Proposition 5.1.12 (p. 171); Definition 5.2.16 (p. 190); §11.1 (from p. 304); §11.2.c, with 11.2.16 (pp. 317–318) and Definition 11.2.17 (p. 318)"
 url = "https://arxiv.org/abs/0912.2110v4"
 fetched_from = "https://arxiv.org/pdf/0912.2110v4"
 fetched_at = "2026-12-15T15:30:04Z"
@@ -281,7 +281,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v4"
-cited_for = ["11.1: the symmetric monoidal Nisnevich-descent model structure and the A¹-localization behind MotivesAndAlgebraicCycles §4.21 (Proposition 5.1.12, Definition 5.2.16)", "11.1: DM(k, R) and the motive functor", "11.1–11.2: the right adjoint ϕ_* of the motive functor; MR = ϕ_*(R(0)) (Definition 11.2.17)"]
+cited_for = ["11.1: the symmetric monoidal Nisnevich-descent model structure and the A¹-localization behind MotivesAndAlgebraicCycles §4.21 (Proposition 5.1.12, Definition 5.2.16, applied to sheaves with transfers through §11.1, p. 304)", "11.1: DM(k, R) and the motive functor", "11.1–11.2: the right adjoint ϕ_* of the motive functor; MR = ϕ_*(R(0)) (Definition 11.2.17)"]
 
 [[source]]
 id = "Sch17"
@@ -291,7 +291,7 @@ year = 2012
 doi = "10.1016/j.jpaa.2016.12.026"
 arxiv = "1209.0848v3"
 locator_scheme = "section"
-locator = "Definition 9.1 (pp. 77–78); Theorems 9.6–9.7 (p. 81); Theorem 9.8 (p. 82); Theorem 9.10 and Lemma 9.12 (p. 85)"
+locator = "Proposition 6.3 and Lemma 6.4 (p. 58); Definition 9.1 (pp. 77–78); Proposition 9.3 (p. 78); Theorems 9.6–9.7 (p. 81); Theorem 9.8 (p. 82); Theorem 9.10 and Lemma 9.12 (p. 85)"
 url = "https://arxiv.org/abs/1209.0848v3"
 fetched_from = "https://arxiv.org/pdf/1209.0848v3"
 fetched_at = "2026-12-15T15:29:29Z"
@@ -300,7 +300,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3"
-cited_for = ["9.2: GW^[n] of schemes, Nisnevich descent, homotopy invariance and the projective line"]
+cited_for = ["9.2: GW^[n] of schemes, Nisnevich descent, homotopy invariance and the projective line", "9.2 (i): agreement with the Karoubi–Grothendieck–Witt spectrum on regular schemes (Proposition 9.3 (2))", "9.2 (ii), (v): Karoubi induction and the negative groups of GW as triangular Witt groups (Lemma 6.4, Proposition 6.3)"]
 
 [[source]]
 id = "PW18"
@@ -364,7 +364,7 @@ year = 2017
 venue = "Journal of Topology 10 (2017)"
 arxiv = "1610.01346"
 locator_scheme = "section"
-locator = "§3, Proposition 4"
+locator = "§3, Proposition 4 and the Remark after its proof identifying SH(k)^eff_(≥0) with SH(k)_(≥0) ∩ SH(k)^eff"
 url = "https://arxiv.org/abs/1610.01346"
 fetched_from = "https://arxiv.org/pdf/1610.01346"
 fetched_at = "2026-12-15T15:28:17Z"
@@ -439,7 +439,7 @@ year = 2025
 venue = "Duke Mathematical Journal 174 (2025)"
 arxiv = "2111.13088"
 locator_scheme = "section"
-locator = "Introduction (A1-homotopy sheaves π^(A1)_d(A^d − 0) and their Nisnevich cohomology)"
+locator = "Introduction (A1-homotopy sheaves π^(A1)_d(A^d − 0) and their Nisnevich cohomology); §2 (bigraded homotopy sheaves π^(A1)_(i,j), indexed by S^i ∧ G_m^(∧j))"
 url = "https://arxiv.org/abs/2111.13088"
 fetched_from = "https://arxiv.org/pdf/2111.13088"
 fetched_at = "2026-12-15T15:28:57Z"
@@ -448,7 +448,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv, latest version"
-cited_for = ["consumer: 5.1–5.2"]
+cited_for = ["consumer: 5.1–5.2", "5.1: Fasel's bigraded sheaves π_(i,j), which are π_(i+j,j) in this indexing (§2)"]
 
 [[source]]
 id = "LS25"
@@ -509,7 +509,7 @@ authors = "Jacob Lurie"
 title = "Higher Algebra"
 year = 2017
 locator_scheme = "theorem"
-locator = "Proposition 1.4.4.11 (p. 160); Proposition 4.8.1.10 (p. 710); Corollary 4.8.1.12 and Remark 4.8.1.13 (p. 711); Example 4.8.1.21 (p. 715); Proposition 4.8.2.11 (p. 720)"
+locator = "Lemma 1.1.2.9 (p. 24); Lemma 1.1.2.10 (p. 25); Definition 1.1.2.11 (p. 26); Theorem 1.1.2.14 and Remark 1.1.2.15 (pp. 27–30); Proposition 1.1.4.1 (p. 33); Proposition 1.3.5.21 (p. 129); Proposition 1.4.4.11 (p. 160); Proposition 4.8.1.10 (p. 710); Corollary 4.8.1.12 and Remark 4.8.1.13 (p. 711); Example 4.8.1.21 (p. 715); Proposition 4.8.2.11 (p. 720)"
 url = "https://www.math.ias.edu/~lurie/papers/HA.pdf"
 fetched_from = "https://www.math.ias.edu/~lurie/papers/HA.pdf"
 fetched_at = "2026-12-15T21:25:04Z"
@@ -518,4 +518,41 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "author's version of 18 September 2017"
-cited_for = ["3.2: Day convolution of the cartesian product is the product of presheaves (Corollary 4.8.1.12, Remark 4.8.1.13)", "11.1: universal property of Day convolution (Proposition 4.8.1.10)", "3.3, 11.1: pointed objects and the smash product (EnhancedDerivedSheaves §E5:presentability.7)", "12.1–12.3: t-structures generated by a small set (EnhancedDerivedSheaves §E5:presentability.8)"]
+cited_for = ["3.2: Day convolution of the cartesian product is the product of presheaves (Corollary 4.8.1.12, Remark 4.8.1.13)", "11.1: universal property of Day convolution (Proposition 4.8.1.10)", "3.3, 11.1: pointed objects and the smash product (EnhancedDerivedSheaves §E5:presentability.7)", "12.1–12.3: t-structures generated by a small set (EnhancedDerivedSheaves §E5:presentability.8)", "11.1: presentability of the derived ∞-category of a Grothendieck abelian category, for DM_eff^∞(k, R) (MotivesAndAlgebraicCycles §4.21; Proposition 1.3.5.21)", "6.4, 12.1: the triangulated homotopy category of a stable quasicategory and triangulated functors from exact functors (EnhancedDerivedSheaves §E0.9; Lemmas 1.1.2.9–1.1.2.10, Definition 1.1.2.11, Theorem 1.1.2.14, Remark 1.1.2.15, Proposition 1.1.4.1)"]
+
+[[source]]
+id = "Bal01"
+authors = "Paul Balmer"
+title = "Witt cohomology, Mayer-Vietoris, homotopy invariance and the Gersten conjecture"
+year = 2001
+venue = "K-Theory 23 (2001), 15–30"
+doi = "10.1023/A:1017594924542"
+locator_scheme = "theorem"
+locator = "§1.3; Theorem 1.1 and §1.2; Theorem 1.6 and its proof; Corollary 2.3; Theorem 2.5; Theorem 3.1, Lemmas 3.2–3.3 and the end of the proof of Theorem 3.1; Theorem 3.4 and its proof"
+url = "https://paul-balmer.github.io/Pubfile/Cohom.pdf"
+fetched_from = "https://paul-balmer.github.io/Pubfile/Cohom.pdf"
+fetched_at = "2026-12-16T05:45:42Z"
+sha256 = "782675f83eae5a6cf9d07de74ee9a8493d5e8d71638a4128f2c32972da5b0708"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "author's preprint, version of 29 October 2000; theorem numbers agree with the published version (Sch17 cites Theorem 3.4 of the published paper for the same statement); cited by number only, since the preprint's pages differ from the journal's"
+cited_for = ["9.2 (v): triangular Witt groups of regular schemes, their 4-periodicity and homotopy invariance (Theorem 3.4), with the affine case (Theorem 3.1, Lemmas 3.2–3.3) and Zariski Mayer–Vietoris (Theorem 2.5)", "9.2 (i): the exact sequence of derived categories with supports on a regular scheme (proof of Theorem 1.6)"]
+
+[[source]]
+id = "Kar75"
+authors = "Max Karoubi"
+title = "Localisation de formes quadratiques. II"
+year = 1975
+venue = "Annales scientifiques de l'École Normale Supérieure (4) 8 (1975), 99–155"
+locator_scheme = "theorem"
+locator = "Corollary 3.10 (p. 139)"
+url = "http://www.numdam.org/item/ASENS_1975_4_8_1_99_0/"
+fetched_from = "https://www.numdam.org/item/ASENS_1975_4_8_1_99_0.pdf"
+fetched_at = "2026-12-16T05:48:55Z"
+sha256 = "2b4b212e0b2b24f1d948616f658b4c0222ab02e4a68f3c6941f024f3596ce87c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-16"
+version_note = "published version (Numdam)"
+cited_for = ["9.2 (v): homotopy invariance of the Witt groups of symmetric and skew-symmetric forms over a ring with 2 invertible (Corollary 3.10)"]

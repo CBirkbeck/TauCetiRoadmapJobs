@@ -2374,6 +2374,18 @@
   "consumers": [],
   "gaps": [
     {
+      "slug": "stable-triangulated-homotopy-category",
+      "title": "The triangulated homotopy category of a stable quasicategory",
+      "neededBy": [
+        "6.4",
+        "12.1"
+      ],
+      "detail": "For a stable quasicategory C (EnhancedDerivedSheaves Section E0.4; Tau Ceti SSet.IsStable), the homotopy category, Mathlib's SSet.HomotopyCategory, is additive, carries a shift by ℤ whose shift by 1 is the suspension, and, with the distinguished triangles of cofibre diagrams (two adjacent pushout squares with zero corners, the third map read through the outer rectangle), is a Mathlib CategoryTheory.Pretriangulated category satisfying CategoryTheory.IsTriangulated (Lurie, Higher Algebra, Lemma 1.1.2.9, p. 24, Definition 1.1.2.11, p. 26, Theorem 1.1.2.14 and Remark 1.1.2.15, pp. 27–30). An exact functor of stable quasicategories induces a functor of homotopy categories that commutes with the shift and is triangulated. For a dg nerve of complexes this is the structure that §E0.6's dgNerve_shift_cone_comparison identifies with Mathlib's. It rests on §§E0.2 and E0.4. EnhancedDerivedSheaves uses this structure in §§E0.6 and E5:abstract.4 but states it only for dg nerves of complexes.",
+      "needs": "The pretriangulated and triangulated structure on the homotopy category of a stable quasicategory, with shift the suspension and the triangles of cofibre sequences, and triangulated functors induced by exact functors.",
+      "supplier": "EnhancedDerivedSheaves",
+      "section": "§E0.9, a new section at the end of Layer E0: A concrete enhancement and higher-category operations"
+    },
+    {
       "slug": "pointed-smash-product",
       "title": "Pointed objects of a presentably symmetric monoidal ∞-category",
       "neededBy": [
