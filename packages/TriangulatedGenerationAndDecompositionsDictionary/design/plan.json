@@ -241,7 +241,7 @@
      "name": "TauCeti.TriangGen.IsAdmissible",
      "statement": "A triangulated subcategory A is right admissible when its inclusion has a right adjoint, left admissible when it has a left adjoint, admissible when both. Right admissible ⟺ every X has a triangle a → X → b with a ∈ A, b ∈ A^⊥; then A = ^⊥(A^⊥) is thick and A is a Bousfield subcategory in the sense of TensorTriangularGeometryDictionary §5.2. T = ⟨A^⊥, A⟩ ⟺ A right admissible, T = ⟨A, ^⊥A⟩ ⟺ A left admissible. Semiorthogonal right admissible pieces generate a right admissible subcategory; for semiorthogonal admissible A₁, …, A_m, T = ⟨A₁..A_k, ^⊥(A_(≤k)) ∩ (A_(>k))^⊥, A_(k+1)..A_m⟩.",
      "hypotheses": [
-      "T a triangulated category; the octahedral axiom for the generation statements",
+      "T a triangulated category; the octahedral axiom for the generation statements (iii) and (iv)",
       "A a triangulated subcategory"
      ],
      "locator": {
@@ -301,14 +301,14 @@
      "id": "2.3",
      "kind": "definition",
      "name": "TauCeti.TriangGen.StratifiedDecomposition",
-     "statement": "A decomposition of a stable ∞-category C along infinitely many strata: strata S, a directed poset I with finite S_i ⊆ S increasing and exhausting S, stable C_i with exact restrictions forming a cone over Iᵒᵖ in Cat∞, and semiorthogonal decompositions of each C_i indexed by S_i (C_i = 0 when S_i is empty); compatibility (restrictions have fully faithful left adjoints carrying C_(i,s) onto C_(j,s)) and convergence (C → lim C_i an equivalence in Cat∞). Each stratum has a well-defined component, and with a largest index the data are a decomposition in the sense of 2.1.",
+     "statement": "A decomposition of a stable ∞-category C along infinitely many strata (this roadmap's formalisation of the undefined phrase 'infinite semiorthogonal decomposition via excision triangles'): strata S, a directed poset I with finite S_i ⊆ S increasing and exhausting S, stable C_i with exact restrictions forming a cone over Iᵒᵖ in Cat∞, and semiorthogonal decompositions of each C_i indexed by S_i (C_i = 0 when S_i is empty); compatibility (restrictions have fully faithful left adjoints carrying C_(i,s) onto C_(j,s)) and convergence (C → lim C_i an equivalence in Cat∞). Each stratum has a well-defined component, and with a largest index the data are a decomposition in the sense of 2.1.",
      "hypotheses": [
       "C a stable quasicategory (Tau Ceti SSet.IsStable)",
       "I a directed poset"
      ],
      "locator": {
       "source": "FarguesScholze2021",
-      "where": "Thm I.5.1(i), Thm V.0.1(i), Props VII.7.3–VII.7.4, Cor V.2.3"
+      "where": "Thm I.5.1(i), Thm V.0.1(i), Props VII.7.3–VII.7.4"
      },
      "prerequisites": [
       "target:2.1",
@@ -359,7 +359,7 @@
      "hypotheses": [
       "T a triangulated category with the octahedral axiom",
       "T Hom-finite over a field k for the admissibility and length facts",
-      "T essentially small for K₀"
+      "T essentially small for K₀ in the length fact; a full collection makes T essentially small"
      ],
      "locator": {
       "source": "Kuznetsov2014",
@@ -561,7 +561,7 @@
      ],
      "locator": {
       "source": "Kuznetsov2008",
-      "where": "Defs 3.1–3.4, Remark 3.3; Kuznetsov2014 Defs 3.1, 3.5, p. 12; KuznetsovLunts2015 Defs 1.1, 1.3; KuznetsovShinder2025 Lemma 3.1, Remark 3.2"
+      "where": "Defs 3.1, 3.2, 3.4, Remark 3.3; Kuznetsov2014 Defs 3.1, 3.5, p. 12; KuznetsovLunts2015 Defs 1.1, 1.3 (the cocomplete form, restricted to compact objects); KuznetsovShinder2025 Lemma 3.1, Remark 3.2"
      },
      "prerequisites": [
       "roadmap:DGAInfinity §5.4",
@@ -613,13 +613,13 @@
      "id": "6.1",
      "kind": "definition",
      "name": "TauCeti.TriangGen.IsSilting",
-     "statement": "A class M is presilting when Hom(M, Σⁿ M′) = 0 for n > 0 and silting when also thick⟨M⟩ = T; pretilting and tilting with n ≠ 0. Silting and tilting subcategories are those with M = smd(add(M)); M is a silting or tilting object when TauCeti.additiveClosure M is; in Achar–Hardesty's reading a silting object is any object of a silting subcategory. M is silting iff smd(add(M)) is; tilting = silting + negative vanishing; full strong exceptional collections give tilting objects; objects of silting subcategories are presilting.",
+     "statement": "A class M is presilting when Hom(M, Σⁿ M′) = 0 for n > 0 and silting when also thick⟨M⟩ = T. Silting subcategories are those with M = smd(add(M)); M is a silting object when TauCeti.additiveClosure M is; in Achar–Hardesty's reading a silting object is any object of a silting subcategory. M is silting iff smd(add(M)) is; an object is a tilting object (Hom(M, Σⁿ M) = 0 for n ≠ 0 and thick⟨M⟩ = T, a notion this roadmap does not own) exactly when it is a silting object with Hom(M, Σⁿ M) = 0 for n < 0, and full strong exceptional collections give such objects; objects of silting subcategories are presilting.",
      "hypotheses": [
       "T a triangulated category with the octahedral axiom"
      ],
      "locator": {
       "source": "AiharaIyama2012",
-      "where": "Def 2.1(a)–(c), Example 2.2(a), Prop 2.4, Example 2.5; AcharHardesty2024 Sections 1.2, 1.4; Krah2024 Section 1 (p. 2)"
+      "where": "Def 2.1(a)–(c) ((b) for the recalled tilting notion), Example 2.2(a), Prop 2.4, Example 2.5; AcharHardesty2024 Sections 1.2, 1.4; Krah2024 Section 1 (p. 2)"
      },
      "prerequisites": [
       "target:3.1",
@@ -637,8 +637,8 @@
       },
       {
        "name": "tilting_of_strong_full",
-       "role": "structure",
-       "statement": "Tilting is silting with Hom(M, Σⁿ M′) = 0 for n < 0; a full strong exceptional collection gives the tilting object ⊕ E_i."
+       "role": "comparison",
+       "statement": "An object M is a tilting object exactly when it is a silting object with Hom(M, Σⁿ M) = 0 for n < 0; a full strong exceptional collection gives the tilting object ⊕ E_i."
       },
       {
        "name": "presilting_of_mem",
@@ -864,7 +864,7 @@
      "id": "8.1",
      "kind": "definition",
      "name": "TauCeti.TriangGen.categoricalEntropy",
-     "statement": "δ_t(E₁, E₂) ∈ [0, ∞] is the infimum of Σᵢ e^(nᵢ t) over towers 0 → A₁ → ⋯ → A_k = E₂ ⊕ E₂′ with cones Σ^(nᵢ)E₁ (empty tower allowed for E₂ ⊕ E₂′ ≅ 0). For a split generator G (thick⟨G⟩ = T) and triangulated F, h_t(F) = lim_N (1/N) log δ_t(G, F^N G) ∈ [−∞, ∞). δ_t finite iff E₂ ∈ thick⟨E₁⟩; submultiplicative, subadditive, decreasing under triangulated functors; the limit exists and is independent of G.",
+     "statement": "δ_t(E₁, E₂) ∈ [0, ∞] is the infimum of Σᵢ e^(nᵢ t) over towers 0 → A₁ → ⋯ → A_k = E₂ ⊕ E₂′ with cones Σ^(nᵢ)E₁ (empty tower allowed for E₂ ⊕ E₂′ ≅ 0). For a split generator G (thick⟨G⟩ = T) and triangulated F, h_t(F) = lim_N (1/N) log δ_t(G, F^N G) ∈ [−∞, ∞). δ_t finite iff E₂ ∈ thick⟨E₁⟩; submultiplicative when both factors are finite, subadditive, decreasing under triangulated functors; the limit exists and is independent of G.",
      "hypotheses": [
       "T a triangulated category with the octahedral axiom",
       "G a split generator",
@@ -892,7 +892,7 @@
       {
        "name": "complexity_triangle",
        "role": "structure",
-       "statement": "δ_t(E₁, E₃) ≤ δ_t(E₁, E₂) δ_t(E₂, E₃); δ_t(E₁, E₂ ⊕ E₃) ≤ δ_t(E₁, E₂) + δ_t(E₁, E₃); δ_t(ΦE₁, ΦE₂) ≤ δ_t(E₁, E₂)."
+       "statement": "δ_t(E₁, E₃) ≤ δ_t(E₁, E₂) δ_t(E₂, E₃) when both factors are finite; δ_t(E₁, E₂ ⊕ E₃) ≤ δ_t(E₁, E₂) + δ_t(E₁, E₃); δ_t(ΦE₁, ΦE₂) ≤ δ_t(E₁, E₂)."
       },
       {
        "name": "entropy_exists",
@@ -925,6 +925,11 @@
        "name": "zero_source",
        "kind": "degenerate",
        "statement": "δ_t(0, E₂) = ∞ for E₂ ≠ 0."
+      },
+      {
+       "name": "triangle_zero_times_infinity",
+       "kind": "non-example",
+       "statement": "Without finiteness the first inequality fails: in D^b(k), E₁ = E₃ = k, E₂ = 0 gives 1 against 0 · ∞; in the stable module category of k[ε], where Σk ≅ k and δ_t(k, k) = 0 for t ≠ 0, E₁ = 0, E₂ = E₃ = k gives ∞ against ∞ · 0."
       }
      ]
     }
@@ -949,6 +954,7 @@
      },
      "prerequisites": [
       "target:1.1",
+      "roadmap:DGAInfinity §3.5",
       "roadmap:DGAInfinity §5.2",
       "roadmap:DGAInfinity §5.4",
       "roadmap:DGAInfinity §5.5",
@@ -1016,18 +1022,19 @@
     "§7.2",
     "§7.4"
    ],
-   "what": "Crepant morphisms (5.1 Remark); del Pezzo and prime Fano threefolds and Mukai bundles (Layer 3 Examples)."
+   "what": "Crepant morphisms (5.1 Remark); del Pezzo and prime Fano threefolds and the rank-two Mukai bundles of prime Fano threefolds of even genus (Layer 3 Examples)."
   },
   {
    "roadmap": "DGAInfinity",
    "sections": [
+    "§3.5",
     "§5.2",
     "§5.4",
     "§5.5",
     "§8.1",
     "§9.1"
    ],
-   "what": "Twisted objects, pretriangulated envelopes, tria/Perf and idempotent completion, Hochschild homology, smoothness."
+   "what": "Unit strictification of A∞ categories over a field (9.1 Remark), twisted objects, pretriangulated envelopes, tria/Perf and idempotent completion, Hochschild homology, smoothness."
   },
   {
    "roadmap": "EnhancedDerivedSheaves",
