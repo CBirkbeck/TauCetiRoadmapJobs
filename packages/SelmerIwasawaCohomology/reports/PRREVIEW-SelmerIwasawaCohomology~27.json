@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomology~27",
+  "head": "b8ec068bd6f8988937079804f8d54a1a8348b734",
+  "pr": 6636,
+  "folder": "SelmerIwasawaCohomology",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since b8ec3cd. Checked: previous R01 (goals/*.md regenerated outside the folders) is repaired: the three files equal main, the diff against main is 20 roadmap READMEs only, merge-tree with main is clean. Previous small corrections C01 (Needs of 3.5 lacks the tame-quotient declarations) and C02 (Layer 2/3 Dependencies and supplier lists out of step) are not repaired and carried, non-blocking. Automatic checks all passed; depcheck 37 roadmaps, 139 edges, 0 problems; lake env lean on Suggested.lean gives six sorry warnings only. Tau Ceti declarations cited by the changed lines reopened at the pin. Seeded sample: none of the 15 targets lies in a changed passage; no source read again. Title and description agree with the head. Adversarial rows computed for 3.5 (i), 2.14 and the Layer 3 Dependencies.",
+  "text": "d0a9e0c6214ad336",
+  "supplier_gaps": "add"
+ }
+}
