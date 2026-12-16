@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionWittAndCores~3",
+  "head": "0ea673044b115a9f82b881c45b2ae3fd0f835a68",
+  "pr": 6418,
+  "folder": "BraidedFusionWittAndCores",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "incremental re-review of 97 changed lines since 44006b4. All five previous findings (and the five corrections and two notes) are repaired. Checked: the changed sections 0.1-4.1 against DMNO (arXiv 1009.2117v2), DNO (arXiv 1109.5558v1) and DGNO (arXiv 0906.0620v3) at 33 locators; the 17 cross-roadmap citations of the changed sections; the Tau Ceti and Mathlib declarations named in 0.1 and 3.2 at the pins; the dependency check (0 problems); the automatic checks (all passed); Suggested.lean elaborates with no message and has no declaration. One new finding: the supplier contracts call the G-action on the neutral component faithful (false for C = Rep(G)).",
+  "text": "7b086eaeb912b758",
+  "supplier_gaps": "add"
+ }
+}
