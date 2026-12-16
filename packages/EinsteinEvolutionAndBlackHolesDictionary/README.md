@@ -99,7 +99,7 @@ censorship theorem. It is the vocabulary in which those results are stated.
   Hausdorff manifold of the same dimension with a Lorentzian metric of a stated regularity,
   whose image is not everything, as in SemiRiemannianFoundations §2.7. That section has the
   classes C^l; §6.2 adds extensions whose metric lies in the Hölder classes C^(0,1)_loc and
-  C^(1,1)_loc of its §2.3. Witness: the inclusion of
+  C^(1,1)_loc of SemiRiemannianFoundations §2.3. Witness: the inclusion of
   {t < x} into Minkowski space is a C^∞-extension.
 - **Lean carriers.** `Suggested.lean` states the headline theorems in coordinates. A point of
   ℝ⁴ = `EuclideanSpace ℝ (Fin 4)` is (t, r, θ, φ) in Boyer–Lindquist form and (v, r, θ, φ_*) in
@@ -238,9 +238,10 @@ WaveEquationsOnLorentzianManifolds §1.3, §10.2, §10.4; EinsteinConstraintEqua
 
 ### 2.1 Spherically symmetric spacetimes
 
-A *spherically symmetric spacetime* is a spacetime (M, g) of dimension 4 with a smooth action of
-SO(3) by isometries such that every orbit is either a point or a spacelike embedded 2-sphere
-whose induced metric is r²γ for some r > 0. The *centre* Γ is the set of fixed points. The *area
+A *spherically symmetric spacetime* is a spacetime (M, g) of dimension 4 with a smooth nontrivial
+action of SO(3) by isometries such that every orbit is either a point or a spacelike embedded
+2-sphere whose induced metric is r²γ for some r > 0. Since SO(3) is simple, a nontrivial action is
+effective. The *centre* Γ is the set of fixed points. The *area
 radius* is r(p) = (Area(SO(3)·p)/4π)^(1/2), with r = 0 on Γ. On M ∖ Γ the *Hawking mass* is
 m = (r/2)(1 − g⁻¹(dr, dr)). A *spherically symmetric solution* of §1.1 or §1.2 is one whose
 fields are SO(3)-invariant. For a solution of §1.2 with charges (e, p) (the Prove list of §1.2)
@@ -256,6 +257,12 @@ the *renormalised mass* is ϖ = m + κ(e² + p²)/(4r), and with a cosmological 
   SO(3)-equivariantly isometric to the warped product W × S² with metric g_Q + r²γ of
   SemiRiemannianFoundations §2.6. Q inherits the time orientation.
 - **Mass in the quotient.** m = (r/2)(1 − g_Q⁻¹(dr, dr)), and m depends only on the point of Q.
+- **Centre.** At each p ∈ Γ the isotropy representation A ↦ dA_p of SO(3) on T_pM fixes the
+  vectors of a timelike line and no others, and acts on the orthogonal complement of that line, a
+  spacelike 3-space, as its full rotation group. Hence Γ is closed and, when nonempty, an embedded
+  totally geodesic submanifold of dimension 1 (codimension 3), each of whose components is the
+  image of a timelike geodesic. The area radius r is continuous on M. The orbit space M/SO(3) is a
+  Hausdorff topological 2-manifold with boundary, with interior Q and boundary the image of Γ.
 
 Route: a 2-dimensional orbit SO(3)/H that is a sphere has H closed, 1-dimensional and connected,
 hence conjugate to SO(2). The image of H in the isometries of the Lorentzian plane N_p is
@@ -268,9 +275,27 @@ equivariant, its differential is an isomorphism, and it pulls g back to g_(F_p) 
 N ⊥ orbits and the orbits are round. Over a contractible base the S²-bundle with structure group
 SO(3) is trivial.
 
-*Needs:* §1.2 (charges); LorentzianGeometry §2.1–§2.2, §3.1; SemiRiemannianFoundations §2.4,
-§2.6, §3.2–§3.3; Tau Ceti `TauCeti.sphereRoundMetric`; Mathlib `Matrix.specialOrthogonalGroup`,
-`MulAction`.
+For the centre: isometries commute with the exponential map (SemiRiemannianFoundations §2.4,
+§3.3), so an isometry that fixes p with differential the identity there is the identity on a
+normal neighbourhood of p (SemiRiemannianFoundations §3.4). The set where it agrees with the
+identity to first order is therefore open; it is closed, and M is connected, so the isometry is
+the identity. For p ∈ Γ the isotropy representation is thus nontrivial, and injective because
+SO(3) is simple. Its image is compact, connected and orthochronous (Orientation), so it fixes the
+average e over SO(3) of a future timelike vector, which is future timelike because the future cone
+is open and convex (LorentzianGeometry §1.2 (a)). It preserves e^⊥, which is spacelike
+(LorentzianGeometry §1.2 (c)), and acts there by an injective homomorphism into SO(e^⊥). An
+injective homomorphism between Lie groups of the same dimension has open image, so the image is
+all of SO(e^⊥), which fixes no nonzero vector of e^⊥. On a small ball about 0 in T_pM for the
+invariant norm (s² + |x|²)^(1/2) of se + x, x ∈ e^⊥, exp_p is an equivariant diffeomorphism onto
+its image. The fixed points in that image are the images of the points of ℝe, and the orbit of
+exp_p(se + x) is the image of the sphere of radius |x| in se + e^⊥, of area at most a constant
+times |x|², so r → 0 at Γ; off Γ, r is smooth by the Local warped product. Through (s, |x|) the
+quotient of the ball is an open subset of the half-plane {(s, ρ) : ρ ≥ 0}. The orbit space is
+Hausdorff because SO(3) is compact.
+
+*Needs:* §1.2 (charges); LorentzianGeometry §1.2, §2.1–§2.2, §3.1; SemiRiemannianFoundations
+§2.4, §2.6, §3.2–§3.4; Tau Ceti `TauCeti.sphereRoundMetric`; Mathlib
+`Matrix.specialOrthogonalGroup`, `MulAction`.
 
 **Checks.**
 
@@ -288,6 +313,18 @@ SO(3) is trivial.
   ℝ × (ℝ³ ∖ {0})/{±1}, with orbits ℝP² of area 2π|x|². A definition asking only for
   2-dimensional orbits would accept it, with r = |x|/√2, g⁻¹(dr, dr) = ½ and m = r/4 ≠ 0 on a
   flat spacetime.
+- The trivial action is excluded. The trivial action of SO(3) on Minkowski space has only point
+  orbits. A definition without "nontrivial" would accept it, with Γ = M of codimension 0, r ≡ 0 and
+  Q = ∅, so U = ∅ and ℐ⁺_Q = ∅ in §5.1 below, and form (d) of §5.3 below would give E = ∅ and the
+  black-hole region B = M.
+- Centre in Minkowski space: at (t, 0) the isotropy representation is R ↦ 1 ⊕ R on ℝ ⊕ ℝ³, fixing
+  ∂_t, which is timelike. Γ is the t-axis, a timelike geodesic, and M/SO(3) is the half-plane
+  {(t, |x|)} with boundary Γ.
+- Global de Sitter space ℝ ×_(cosh) S³ (LorentzianGeometry §2.2),
+  −dt² + cosh²t(dχ² + sin²χ γ), with SO(3) rotating S³ about the axis through two antipodal
+  points: Γ = {χ = 0} ∪ {χ = π} has two components, each a timelike geodesic, and M/SO(3) is the
+  strip ℝ × [0, π] with two boundary lines. Here r = cosh t sin χ, g⁻¹(dr, dr) =
+  −sinh²t sin²χ + cos²χ = 1 − r², and m = r³/2, as on the static patch.
 
 ### 2.2 Spherical double-null gauge and the reduced equations
 
@@ -352,8 +389,8 @@ products Q × S² as in Angelopoulos–Kehle–Unger.
 
 ### Dependencies
 
-§1.1–§1.2; LorentzianGeometry §2.1–§2.2, §3.1, §4.2, §8.2; SemiRiemannianFoundations §2.4, §2.6,
-§3.2–§3.3; Tau Ceti `TauCeti.sphereRoundMetric`; Mathlib `Matrix.specialOrthogonalGroup`.
+§1.1–§1.2; LorentzianGeometry §1.2, §2.1–§2.2, §3.1, §4.2, §8.2; SemiRiemannianFoundations §2.4,
+§2.6, §3.2–§3.4; Tau Ceti `TauCeti.sphereRoundMetric`; Mathlib `Matrix.specialOrthogonalGroup`.
 
 ## Layer 3: explicit stationary families
 
@@ -604,7 +641,8 @@ a = 0 member of §3.1: Ξ = 1, Δ_r = r²D and α = dt. Reissner–Nordström is
 - *extremal* for |e| = M > 0, with r₊ = r₋ = M;
 - *superextremal* for |e| > M, where D > 0 on (0, ∞).
 
-Negative masses M < 0 are included. The exterior is r > r₊. For Λ > 0 and
+Negative masses M < 0 are included, and M = e = 0, Minkowski space, is in none of the three
+classes. The exterior is r > r₊. For Λ > 0 and
 D with at least two positive zeros, the black-hole horizon r₊ and the cosmological horizon r_c
 are the two largest positive zeros. The parameters are *non-degenerate* when both are simple
 (Hintz 2018 Definition 3.1). That definition also asks that r⁻²D have a unique non-degenerate
@@ -902,8 +940,9 @@ conformal boundary is defined in the same way. *Future null infinity* is the sub
 ℐ⁺ = {q ∈ ∂⁺M̃ : g̃⁻¹(dΩ, dΩ)(q) = 0} of ∂⁺M̃, and ∂⁺M̃ is *null* when ℐ⁺ = ∂⁺M̃.
 
 *Spherical null infinity.* Let (M, g) be spherically symmetric and let (u, v) be a double-null
-chart on the whole quotient Q (with the centre, if any, as a boundary curve), so that Q is
-identified with a subset of ℝ² (Dafermos 2005 §3; Kommemi 2013 §2.1). Let U be the set of u with
+chart on the whole quotient Q (with the centre, if any, as a boundary curve, as the Centre bullet
+of §2.1 allows), so that Q is identified with a subset of ℝ² (Dafermos 2005 §3; Kommemi 2013
+§2.1). Let U be the set of u with
 sup{r(u, v) : (u, v) ∈ Q} = ∞. Suppose that for each u ∈ U the set {v : (u, v) ∈ Q} is an interval
 with finite supremum v*(u), and that r(u, v) is unbounded as v increases to v*(u). Then the
 *null infinity of the chart* is ℐ⁺_Q = {(u, v*(u)) : u ∈ U}, a subset of the closure of Q in ℝ².
@@ -1068,19 +1107,20 @@ Prove:
 - **Spherical escape regions inside form (c).** Let E be of form (d), and suppose that (i) any two
   points p ≤ q of Q, the centre included, are joined by a curve in Q along which u and v do not
   decrease, and (ii) v < v*(u′) whenever (u, v) ∈ Q, u′ ∈ U and u ≤ u′. Then E lies in the escape
-  region of form (c) for the area radius. Neither hypothesis can be dropped, and form (c) can be
-  strictly larger (Checks).
+  region of form (c) for the area radius, which is continuous on M by the Centre bullet of §2.1.
+  Neither hypothesis can be dropped, and form (c) can be strictly larger (Checks).
 
 Route: for (c), J⁺(q) ⊆ J⁺(p) when p ≤ q. For open exteriors, push-up (LorentzianGeometry §5.2):
 q ≤ p ∈ M_ext and p ≪ p′ ∈ M_ext give q ≪ p′. For (d), u ∘ π and v ∘ π are continuous on M, and
-du(X), dv(X) ≥ 0 for future causal X off the centre. The centre is a timelike curve of codimension
-3, so a timelike curve can be moved off it with its endpoints moved slightly: u and v do not
+du(X), dv(X) ≥ 0 for future causal X off the centre. The centre is a closed embedded submanifold
+of codimension 3 (the Centre bullet of §2.1), so a timelike curve can be moved off it with its
+endpoints moved slightly: u and v do not
 decrease from p to any point of I⁺(p), and by push-up J⁺(p) lies in the closure of I⁺(p). For the
 comparison, take p ∈ E with image (u, v) ≤ (u′, v*(u′)), so v < v*(u′) by (ii). By §5.1 there
 are w_k ↑ v*(u′) with (u′, w_k) ∈ Q and r(u′, w_k) → ∞, and by (i) curves from (u, v) to (u′, w_k)
 in Q. They lift to future causal curves of M from p, so r is unbounded on J⁺(p).
 
-*Needs:* §5.1, §5.2; §2.1, §3.2, §3.5 (Checks); LorentzianGeometry §3.3, §5.2, §7.1, §7.6.
+*Needs:* §2.1, §2.2, §5.1, §5.2; §3.2, §3.5 (Checks); LorentzianGeometry §3.3, §5.2, §7.1, §7.6.
 
 **Checks.**
 
@@ -1143,7 +1183,8 @@ Route: direct from the definition; (R5) is in §2.2.
 
 **Checks.**
 
-- Minkowski space: with Ω = 1/r on the exterior (§5.1), the radiation field at (q₀, ω) is
+- Minkowski space: with Ω = ρ = 1/r on the exterior, as in the Checks of §5.1 (the same
+  computation with the round metric of S^(n−1) in place of γ), the radiation field at (q₀, ω) is
   lim r^((n−1)/2)φ(q₀ + r, rω). With the Penrose factor Ω_P of WaveEquationsOnLorentzianManifolds
   §11.2, Ω_P/(1/r) → (1 + q₀²)^(−1/2) on ℐ⁺. So the two radiation fields differ by
   (1 + q₀²)^(−(n−1)/4), which is the identity of WaveEquationsOnLorentzianManifolds §11.3.
@@ -1407,7 +1448,8 @@ three clauses as §4.2 and §4.3 (solution, data embedding, domain of dependence
 
 ### From TauCetiRoadmap.LorentzianGeometry
 
-- §1.2 (time cones): orthochronous maps (3.3).
+- §1.2 (time cones): orthochronous maps (3.3); open convex time cones and positive definiteness
+  on the orthogonal complement of a timelike vector, for the centre (2.1).
 - §2.1–§2.2 (the shared metric carrier; Schwarzschild, de Sitter and anti-de Sitter models):
   Checks of 2.1, 3.1.
 - §3.1–§3.4 (time orientations, causal curves, causal relations, conformal transport): every
@@ -1438,6 +1480,8 @@ three clauses as §4.2 and §4.3 (solution, data embedding, domain of dependence
 - §3.3 (naturality of the geodesic flow and the exponential map under local affine
   diffeomorphisms and restriction): isometries map geodesics to geodesics and commute with the
   exponential map (2.1, 4.2, 4.3).
+- §3.4 (normal neighbourhoods): the exponential map at a point of the centre as an equivariant
+  diffeomorphism near 0 (2.1).
 
 ### From TauCetiRoadmap.EinsteinConstraintEquations
 
