@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitNumberFields~22",
+  "head": "3ec8b4d11b80619b3d8da9e5050bcb8b31782d1c",
+  "pr": 6696,
+  "folder": "ExplicitNumberFields",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 168 changed lines since 2eed295. Checked in full the new 0.7 against serre1981 (3), Prop. 4, Prop. 5 (6), §1.4 Exemple, with every Check recomputed; the replacement of the two gaps by ExplicitPrimeCounting §§1.6, 1.8, 4.10, 6.8 and ExplicitZetaBounds §0.4b in 3.5, 3.6, 6.4, the hypothesis list and the contracts (20 supplier citations resolved on main, those of 0.7, 3.5 and 3.6 to NumberFieldArithmetic, LFunctions, AnalyticNumberTheoryPartI, ExplicitZetaBounds and ExplicitMultiplicativeFunctions included); the two record definitions (four zeta'/zeta values and the gamma enclosure recomputed, all true) and the new signature of leastPrimePrimitiveRoot_le_grh. Seeded sample: 0.7 and 3.5 lie in changed text and were checked; the other thirteen are untouched. Automatic checks all passed; depcheck 0 problems; elaboration 16 sorry warnings, no error. Small corrections: GeneralizedRiemannHypothesisFromWindowBounds §6.27 on main still applies 6.4 without the two records; the description omits the new supplier Completed/NumberFieldArithmetic. Two format notes carried from the previous review.",
+  "text": "0ccd85454734e028",
+  "supplier_gaps": "add"
+ }
+}
