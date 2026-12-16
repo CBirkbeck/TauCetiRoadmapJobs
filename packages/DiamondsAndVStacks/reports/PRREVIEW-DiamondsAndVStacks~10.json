@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiamondsAndVStacks~10",
+  "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+  "pr": 6707,
+  "folder": "DiamondsAndVStacks",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 3 changed lines since 2eed295. Checked the one changed line, the D2.7 *Needs:* line: PerfectoidSpaces §P2.5 and the other four PerfectoidSpaces sections on that line resolve on main and state what D2.7 uses; the injectivity step still lacks a cited supplier (C01, not blocking). Dependency check: no UPWARD or CYCLE line. Suggested.lean (unchanged) elaborates with 21 sorry warnings only. Automatic checks all passed. Pull request text matches the folder's change, and no file outside the owned folders changes. Record kept: no layer, item or declaration removed. The seeded sample lies outside the changed passage. Untouched-text remarks C02 and N01 are carried from the previous review.",
+  "text": "065586633c86bc90",
+  "supplier_gaps": "add"
+ }
+}
