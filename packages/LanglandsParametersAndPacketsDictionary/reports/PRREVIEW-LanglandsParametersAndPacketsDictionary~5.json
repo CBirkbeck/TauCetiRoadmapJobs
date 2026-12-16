@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LanglandsParametersAndPacketsDictionary~5",
+  "head": "a1be0412edc9929abbfd30ebbc15741ad57feaf5",
+  "pr": 6318,
+  "folder": "LanglandsParametersAndPacketsDictionary",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review at a1be041 (198 lines changed since 1d8a5d9). Previous C01 (Shahidi's fineness hypothesis in 7.2) repaired; D01 stands. Seeded sample of 15 targets (0.2, 0.4, 1.2, 1.4, 1.7, 1.9, 2.3, 2.4, 3.1, 3.3, 4.1, 4.2, 5.1, 5.2, 6.1) and every locator of the changed passages read in Kaletha (rigid, isocrystals), Kottwitz, Haines, Gross-Reeder, GGP, Mok, Arthur (outline, unipotent), Fargues-Scholze, HKW and Shahidi: 56 locators, all hold; Borel and Arthur's monograph not readable. Adversarial pass over every section with the new passages recomputed (Phi(LG) vs Phi(G'), supercuspidal parameters, assignments modulo pinned outer automorphisms, unitary parameters as conjugate self-dual representations of sign (-1)^(N-1) from the supplier's involution, pi_psi and its localizations). One finding (P2): the new Check of 4.1 says the principal parameter of GL_n is not supercuspidal, false for n = 1. One small correction: the description's sentence on #4856 omits that its AL.4.2.5 also defines the conjugate self-dual sign now defined in 6.2. Two format notes (6.2 Needs line; GanGrossPrasadUnitaryGroups 3.1 as a narrower form). 72 cited supplier sections present at main ea07cc6, the ten new or changed citations read in full; 27 Tau Ceti names present at pin f98bd9c. Automatic checks all passed; dependency check 35 roadmaps, 137 edges, 0 problems; Suggested.lean elaborates with no error or warning and declares nothing.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: both pull requests give their new ReductiveGroups section the next free id after §9D.9, as the supplier-addition rule requires, so neither can take another number now.",
+    "where": "ReductiveGroups §9D.10, renumbered by whichever of #3027, #6318 merges second",
+    "raised": "PRREVIEW-LanglandsParametersAndPacketsDictionary~2"
+   }
+  ],
+  "text": "633e1d318632f40d",
+  "supplier_gaps": "add"
+ }
+}
