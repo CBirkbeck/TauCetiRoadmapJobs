@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WaveEquationsOnLorentzianManifolds~4",
+  "head": "7c2638033490f638fef7e64e6e0f8c9db957be97",
+  "pr": 6692,
+  "folder": "WaveEquationsOnLorentzianManifolds",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 39 changed lines since 36dba3e. Checked the supplier addition §10.4 (Maxwell's equations without global hyperbolicity): conservation, the trace (1 − N/4)F², dominant energy in every N ≥ 2, T(X, X), the divergence identity and both Checks recomputed; its LorentzianGeometry §§1.1–1.2 citation resolved on main; the consumer's use (EinsteinEvolutionAndBlackHolesDictionary §1.2) covered; no duplicate in other roadmaps or the pinned libraries; record kept (0 deletions, next free id). The seeded sample lies outside the change; the earlier review's three remarks on untouched text were rechecked against the arXiv texts and carried as Untouched-text corrections. Dependency check 0 problems; Suggested.lean unchanged, elaborates with 20 sorry warnings only; two automatic-check flags set aside as false positives. Hawking–Ellis Ch. 4, §10.4's only locator, not readable.",
+  "text": "c237ef15564e20f4",
+  "supplier_gaps": "add"
+ }
+}
