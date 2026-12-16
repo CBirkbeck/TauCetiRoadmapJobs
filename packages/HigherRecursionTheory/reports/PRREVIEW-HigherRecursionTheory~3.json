@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HigherRecursionTheory~3",
+  "head": "d84410cd827a0302dc9a6fb70b7b5ac67b76e1dd",
+  "pr": 5919,
+  "folder": "HigherRecursionTheory",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since d84410c. The folder is unchanged, so the previous R01 (the join of reals of §0.1 is owned by TypeTwoComputability §0.1 on main and is not cited) is not repaired and is raised again; C01 and N01 carried. The rewritten title and description were checked claim by claim against the head (layer summaries, proof status: 54 theorems, 33 admitted, 21 proved; pins; locators named; out-of-scope list): no contradiction. Elaboration: 33 sorry warnings only. Dependency check: 0 problems. Topic check passes. One automatic check (the words 'so far' in §6.3) set aside as a false positive. Sacks and Nadel not readable.",
+  "text": "dd8047eba04dcc4a",
+  "supplier_gaps": "add"
+ }
+}
