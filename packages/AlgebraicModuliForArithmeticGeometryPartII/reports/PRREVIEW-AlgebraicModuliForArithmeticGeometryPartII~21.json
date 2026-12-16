@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometryPartII~21",
+  "head": "bc395f81468d914132f94671f3449b487964be06",
+  "pr": 6706,
+  "folder": "AlgebraicModuliForArithmeticGeometryPartII",
+  "date": "2026-12-16",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 643 changed lines since 2eed295; checked the previous review's C01, C02, N01, N02 (C02 repaired; N01 and N02 not; C01 replaced by a new omission in the description); read every added or changed passage (§§1.3, 1.6, 1.6a, 1.7, 1.7a, 2.1, 2.5, 4.7, 5.5, 5.9, Layer 6 §§6.1-6.8, the supplier contracts) and the five new Lean declarations, with computed instances for each; seeded sample §§1.3, 1.6, 1.6a, 5.5, 6.2, 6.5 checked at their locators in KOL97, AS95, EV92, WIT22, Stacks, DW22 and BMP23 (36 locators, one source misprint), the unchanged sample §§0.4, 0.5, 2.10, 3.4, 4.1, 4.3, 4.8, 4.9, 5.2 by computation; 37 supplier citations of changed sections resolved; automatic checks all passed (only note: bare import Mathlib); dependency check 37 roadmaps, 148 edges, 0 problems; Suggested.lean elaborates with 19 sorry warnings and nothing else; overlap read against MultiplierIdealsOfPairsAndPointSeparation (main and #3027 head), LogCalabiYauPairs, DynamicalDegreesOfRationalMaps, MinimalModelProgramDictionary (#6482).",
+  "text": "211eab1a811127cb",
+  "supplier_gaps": "add"
+ }
+}
