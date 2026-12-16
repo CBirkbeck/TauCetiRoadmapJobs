@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurves~23",
+  "head": "70f8b4d43bf016a4798ad1fd88a76acaa3e720a7",
+  "pr": 4629,
+  "folder": "EllipticCurves",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "review of the change against main: 309 changed lines since 05dde72. Checked: the 26 new sections of Layers 3, 4.5a, 4.5b and 8 and their Needs paragraphs (ids resolved, 18 Mathlib names at the pin); the three In Tau Ceti lines against the pinned declarations (Tate uniformisation, sharp Nagell-Lutz, L-function of isogenous curves) and the removal of their restatements from Suggested.lean; citations of ModularCurvesPartII 1.1/1.2 and EllipticCurvePeriodsAndModularParametrizations 2.5/3.6 on main; the seeded sample (Already in Tau Ceti: 83 names found; Complex uniformisation; Out of scope; No schemes and Pinned sources not openable); previous C01 and C03 repaired, C02 deferred as D01; elaboration (one sorry, no error), one-tactic probe, dependency check 0 problems; automatic checks all passed; description agrees with the head. Three format notes on untouched text.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: ModularCurvesPartII §12.1 should cite EllipticCurves' supersingular count (§3.6 (iii), in Layer 3 before this pull request merges) for `Σ_E 1/h_E = (p − 1)/12`, instead of proving `gammaZeroPrime",
+    "where": "ModularCurvesPartII §12.1, which should cite EllipticCurves §3.6 (iii) for the mass identity",
+    "raised": "PRREVIEW-EllipticCurves~20"
+   }
+  ],
+  "text": "8963894ddeb32b10",
+  "supplier_gaps": "add"
+ }
+}
