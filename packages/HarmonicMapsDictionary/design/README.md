@@ -16,7 +16,7 @@ Four statements show what the definitions say.
    the identity of the round Sⁿ is harmonic.
 2. **Area and the Hopf differential.** For a C¹ map f from an open subset of ℂ into a Riemannian
    manifold, with e = ½|df|² and Hopf differential φ dz², the area density is √(e² − 4|φ|²). So
-   Area(f) ≤ E(f), with equality exactly when f is weakly conformal.
+   Area(f) ≤ E(f). Equality holds when f is weakly conformal and, if E(f) is finite, only then.
 3. **The Korevaar–Schoen normalisation.** With the constant c_n = n/ω_(n−1), the Korevaar–Schoen
    density of a C¹ map from a Riemannian n-manifold into a Riemannian manifold, read as a metric
    space, is |du|². On a regular ball of a harmonic map u into an ℝ-tree, u = ι ∘ f with ι an
@@ -166,8 +166,10 @@ up to a factor 1 + O(ε²), and HWZ26's energy density is |∇u|²/n (HWZ26 §5.
 Theorem 1.10, uncertified).
 
 *Needs:* 1.1 (for the agreement Check); Completed/HopfRinow Layer 1 (the exponential map, Tau Ceti
-`TauCeti.Manifold.riemannianExp` and `TauCeti.Manifold.expDomain`); DifferentialGeometry Layer 3
-(flows, `TauCeti.flowOf`); Mathlib `MeasureTheory.Measure.toSphere`.
+`TauCeti.Manifold.riemannianExp` and `TauCeti.Manifold.expDomain`); Completed/HopfRinow Layer 2
+and RiemannianGeometry R4.6 (normal balls, the Gauss lemma and the injectivity radius, for the
+comparison with HWZ26); DifferentialGeometry Layer 3 (flows, `TauCeti.flowOf`); Mathlib
+`MeasureTheory.Measure.toSphere`.
 
 - ℰ is unchanged when u is changed on a µ-null set. For each compact K and all small ε, the set of
   x at which e_ε(x) changes is null, because x ↦ exp_x(εθ(x)) is a local diffeomorphism for a
@@ -193,6 +195,10 @@ Theorem 1.10, uncertified).
 - For n = 1, c_1 = ½ and e_ε(x) = (d(u(x), u(x + ε))² + d(u(x), u(x − ε))²)/(2ε²). Both
   normalisations coincide there, and the density of a Lipschitz curve is the square of its metric
   speed.
+- On an incomplete Ω the truncation e_ε = 0 off Ω_ε does not change ℰ. For the open unit disc
+  with the flat metric, exp_x(v) = x + v and Ω_ε = {|x| < 1 − ε}. A φ ∈ C_c(Ω) has support in
+  {|x| ≤ r} for some r < 1, which lies in Ω_ε once ε < 1 − r, so ∫ φ e_ε dµ does not see the
+  truncation for small ε.
 
 ### 1.3 Equivariant maps and the equivariant energy
 
@@ -243,9 +249,9 @@ pp. 27–28; PW26 §3.3, (3.4), p. 19.
   γ·(x, y) = (γ·x, ρ(γ)y). Under the right-action convention of SS26 §2.2.1 this is the same
   quotient. It is a fibre bundle with fibre N, not a vector bundle.
 - Let X be a closed Riemann surface and Φ a nonzero holomorphic quadratic differential. Let p be
-  the projection of the universal cover onto the leaf space of the lifted vertical foliation of Φ,
+  the projection of the universal cover onto the leaf space of the lifted horizontal foliation of Φ,
   with twice the transverse-measure distance as in PW26 §3.3. In a natural coordinate w with
-  Φ = dw², away from the zeros, p is locally 2 Re w into a segment. So its density is 4 (1.2 Check
+  Φ = dw², away from the zeros, p is locally 2 Im w into a segment. So its density is 4 (1.2 Check
   3) and E_ρ(p) = ½ · 4 · ∫_X |Φ| = 2‖Φ‖, which is PW26 (3.4).
 
 ### Examples
@@ -259,6 +265,8 @@ pp. 27–28; PW26 §3.3, (3.4), p. 19.
 - SobolevMapsBetweenManifolds §4.1, §4.8, §5.1, §5.4 and §10.4: Sobolev maps, their weak
   differential and the operator-norm convention.
 - Completed/HopfRinow Layer 1 and DifferentialGeometry Layer 3: the exponential map and flows.
+- Completed/HopfRinow Layer 2 and RiemannianGeometry R4.6: normal balls and the injectivity
+  radius, for the comparison in 1.2.
 - DifferentialGeometry 12.4: the Riemannian measure.
 - RiemannianGeometry/Surfaces §5.1: conformal invariance of the scalar Dirichlet energy.
 - Tau Ceti: the universal cover, its lifted metric, deck isometries, `TauCeti.Isom`,
@@ -347,8 +355,8 @@ Let (Ω, g) be as in 1.2 and (X, d) a complete metric space.
   a complete ℝ-tree (ContinuumRandomTrees §1.1), such maps are called harmonic (HWZ26 §5.1,
   p. 17, and pp. 22–23; KS93 §2.2; PW26 §3.3, pp. 18–19; DDW98 Theorem 3.1, p. 6). A complete
   ℝ-tree is a Hadamard space. It satisfies the four-point condition (ContinuumRandomTrees §1.3),
-  and a geodesic space with that condition is CAT(0), the planned addition to CATZeroSpaces
-  Layer 6 below.
+  and a geodesic space with that condition is CAT(0) (CATZeroSpaces §6.4, stated in the supplier
+  contracts below).
 - For the setting of 1.3 with Y = X, a ρ-equivariant locally W^(1,2) map ũ is an equivariant energy
   minimizer if E_ρ(ũ) ≤ E_ρ(ṽ) for every ρ-equivariant locally W^(1,2) map ṽ.
 
@@ -359,8 +367,8 @@ Hadamard targets (KS93 §2.2, uncertified). HWZ26 writes C_0^∞(M) on p. 16 whe
 are critical points in the sense of KS93 §2.2, which for ℝ-trees it identifies with minimizers for
 compactly supported perturbations; this section takes the latter as the definition.
 
-*Needs:* 1.2, 1.3, 2.2; CATZeroSpaces §1.1 and §3.3, and the planned addition to Layer 6;
-ContinuumRandomTrees §1.1 and §1.3; Tau Ceti `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSpace`.
+*Needs:* 1.2, 1.3, 2.2; CATZeroSpaces §1.1, §3.3 and §6.4; ContinuumRandomTrees §1.1 and §1.3;
+Tau Ceti `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSpace`.
 
 - Restriction: if u is harmonic on Ω, it is harmonic on every open subset.
 - Composition with an isometry of X preserves harmonicity.
@@ -395,8 +403,7 @@ ContinuumRandomTrees §1.1 and §1.3; Tau Ceti `TauCeti.IsCATZeroSpace`, `TauCet
   Levi-Civita connection, the Laplace–Beltrami operator and the second fundamental form.
 - SobolevMapsBetweenManifolds §9.2, §10.1 and §10.4: the nearest-point retraction, tangency and
   the extrinsic classes.
-- CATZeroSpaces §1.1 and §3.3, and the planned addition to Layer 6; ContinuumRandomTrees §1.1 and
-  §1.3.
+- CATZeroSpaces §1.1, §3.3 and §6.4; ContinuumRandomTrees §1.1 and §1.3.
 - Tau Ceti `CovariantDerivative.pullback`, `TauCeti.IsCATZeroSpace`; Mathlib
   `CovariantDerivative.leviCivitaConnection`, `InnerProductSpace.HarmonicOnNhd`.
 
@@ -409,8 +416,9 @@ tangent spaces, and (N, h) a Riemannian manifold. For a C¹ map f : X → N, the
 Φ(f) is the (2, 0)-part of f*h. As a function on tangent vectors,
 Φ(f)(v) = ¼((f*h)(v, v) − (f*h)(Jv, Jv) − 2i (f*h)(v, Jv)). It satisfies Φ(f)(λv) = λ²Φ(f)(v)
 for λ ∈ ℂ, where λ acts through J. In a holomorphic coordinate z, Φ(f) = h(f_z, f_z) dz², that is
-¼(|f_x|² − |f_y|² − 2i h(f_x, f_y)) dz² (PW26 §3.2, (3.1), p. 18; SS26 §2.2, p. 11). For
-f ∈ W^(1,2)_loc(X, N) the same formula gives a quadratic differential with L¹_loc coefficients.
+¼(|f_x|² − |f_y|² − 2i h(f_x, f_y)) dz² (PW26 §3.2, the display after (3.1), p. 18; SS26 §2.2,
+p. 11). For f ∈ W^(1,2)_loc(X, N) the same formula gives a quadratic differential with L¹_loc
+coefficients.
 
 - For a conformal metric ρ(w)|dw|² on a target surface, Φ(f) = ρ(f) f_z conj(f_z̄) dz².
 - For a ρ-equivariant map on the universal cover of X, Φ is invariant under the deck group and
@@ -418,7 +426,7 @@ f ∈ W^(1,2)_loc(X, N) the same formula gives a quadratic differential with L¹
 - **Hopf-differential relation.** Let X and Y be closed surfaces of genus at least 2, marked
   (TeichmullerGeometry §0.4) and given their hyperbolic metrics (TeichmullerGeometry §4.5). A
   quadratic differential Φ on X is a Hopf differential for (X, Y) if Φ = Φ(f) for some harmonic map
-  f : X → Y in the marked homotopy class. The function Hopf(X, Y) of PW26 §3.1 is the unique such
+  f : X → Y in the marked homotopy class. The function Hopf(X, Y) of PW26 §3.2 is the unique such
   Φ. Its existence and uniqueness, and the fact that f is a diffeomorphism, are cited
   (Eells–Sampson, Hartman, Sampson, Schoen–Yau, as PW26 §3.1 lists them).
 
@@ -460,9 +468,17 @@ integrated over S (SS26 (6)–(7), p. 11; KS24b §2.6, p. 18).
   J f = √(e² − 4|φ|²). With a = |f_x|², b = |f_y|² and c = ν(f_x, f_y), e² − 4|φ|² = ab − c².
 - f(x, y) = (2x, y) on the flat unit square has Area 2 and E = ½(4 + 1) = 5/2. Here e = 5/2,
   φ = 3/4 and J f = √(25/4 − 9/4) = 2.
-- √(ab − c²) ≤ (a + b)/2, so Area ≤ E, with equality iff f is weakly conformal. On Euclidean
-  domains this is Tau Ceti `TauCeti.riemannianJacobian_le_mapDirichletEnergyDensity` and
-  `TauCeti.parametricAreaOn_le_mapDirichletEnergyOn`.
+- √(ab − c²) ≤ (a + b)/2, with equality iff a = b and c = 0. So J f ≤ e, with equality exactly
+  where f is weakly conformal, and Area(f; K) ≤ E(f; K). If f is weakly conformal (almost
+  everywhere, for f ∈ W^(1,2)_loc), then Area(f; K) = E(f; K). If E(f; K) is finite and equal to
+  Area(f; K), the nonnegative function e − J f has integral 0 on K, so f is weakly conformal almost
+  everywhere on K. On Euclidean domains these are Tau Ceti
+  `TauCeti.riemannianJacobian_le_mapDirichletEnergyDensity`,
+  `TauCeti.riemannianJacobian_eq_mapDirichletEnergyDensity_iff`,
+  `TauCeti.parametricAreaOn_le_mapDirichletEnergyOn` and
+  `TauCeti.parametricAreaOn_eq_mapDirichletEnergyOn_of_ae`.
+- The equality case needs E finite. f(x, y) = (2x, y) on all of ℂ is C¹ with J f = 2 and e = 5/2
+  everywhere, so Area(f) = E(f) = ∞, while Φ(f) = ¾ dz² ≠ 0.
 - On an open subset of ℝ², Area agrees with `TauCeti.parametricAreaOn`.
 - The branched cover z ↦ z^d of the round S² has Area 4πd.
 - E depends on the parametrization while Area does not. Composing f(x, y) = (2x, y) with
@@ -553,7 +569,9 @@ stay in MinimalSurfaces §6.3c and §6.3d.
   space and uniformization.
 - RiemannianGeometry/MinimalSurfaces §6.3b, Poincare3D §9.5: branched minimal immersions.
 - Tau Ceti `TauCeti.parametricAreaOn`, `TauCeti.riemannianJacobian_le_mapDirichletEnergyDensity`,
-  `TauCeti.parametricAreaOn_le_mapDirichletEnergyOn`.
+  `TauCeti.riemannianJacobian_eq_mapDirichletEnergyDensity_iff`,
+  `TauCeti.parametricAreaOn_le_mapDirichletEnergyOn`,
+  `TauCeti.parametricAreaOn_eq_mapDirichletEnergyOn_of_ae`.
 
 ## Layer 4: second variation, stability and stationarity
 
@@ -580,7 +598,11 @@ Ceti `CovariantDerivative.sectionalCurvature`.
 
 - For N = S^k, II(X, Y) = −⟨X, Y⟩u, so Q_u(v) = ∫(|dv|² − |du|²|v|²). Directly,
   π(u + tv) = u + tv − (t²/2)|v|²u + O(t³) and ⟨du, d(|v|²u)⟩ = |v|²|du|².
-- For N = ℝ^L, Q_u(v) = ∫|dv|² ≥ 0.
+- For the flat circle N = S¹ ⊂ ℝ² = ℂ, write du = j·iu and v = w·iu with w = ⟨v, iu⟩. Then
+  dv = dw·iu − wj·u, so |dv|² = |dw|² + w²|j|² while |du|²|v|² = |j|²w², and Q_u(v) = ∫|dw|² ≥ 0:
+  the extrinsic term cancels the normal part of dv, as the intrinsic form with R^N = 0 says. The
+  same holds factorwise for a flat torus (S¹)^L ⊂ ℝ^(2L), whose second fundamental form is not
+  zero.
 - For the equator u(θ) = (cos θ, sin θ, 0) of S² on a circle of length 2π, v = e₃ is tangent and
   Q_u(e₃) = ∫(0 − 1) dθ = −2π.
 - On an interval, the intrinsic form along a geodesic is RiemannianGeometry R3's index form
@@ -731,8 +753,8 @@ L^(n−1) weights serve its optimisation theorems and are not needed here.
 - The identity of the flat unit disc has ρ_u = 1 and Steklov eigenvalues 0, 1, 1, 2, 2, …, with
   eigenfunctions r^k cos kθ and r^k sin kθ. So ind_S = 1.
 - For the map (x, y, 0) : D² → B³, ρ_u = 1 and ind_S = 1, as for the disc.
-- Reindexing from 1 instead of 0 would give ind_S = 0 for the disc, which is why the indexing is
-  fixed.
+- A list that omits the eigenvalue 0, so that the disc's list starts 1, 1, 2, …, would give
+  ind_S = 0 for the disc. The count includes σ_0 = 0, the eigenvalue of the constants.
 
 ### Examples
 
@@ -862,13 +884,17 @@ harmonic 1-form is a pair (Z, v), with Z ⊊ M closed and v a two-valued section
 - (iii) there are C and ε > 0 with ∫ over B_r(x) of |v|² < C r^(n+ε) for every x ∈ Z and every
   r < 1 below the injectivity radius at x (Tau Ceti `TauCeti.Manifold.injectivityRadiusAt`).
 
-Z is the zero locus. A nonzero ℤ/2 harmonic 1-form is non-trivial if v is not ±α for a
-single-valued 1-form α on M ∖ Z. It is singular at a point p if no neighbourhood U of p carries a
-continuous 1-form α on U ∖ Z with v = ±α there, and singular if it is singular at some point
-(HWZ26 p. 3). TW20's triple (Z, I, v), with |v|
-extending Hölder-continuously by 0, is the same notion up to a regularity theorem that is cited.
+Z is the zero locus. Extended by 0 over Z, v is a section of T*M/±1 over all of M (HWZ26 §3.1,
+p. 7). This is the form in which 7.3 compares it with ∇u on all of R(u), which can meet the
+preimage of Z in the universal cover. The extension is continuous exactly when |v| extends
+continuously by 0; for TW20's notion below this is part of the definition. A nonzero ℤ/2 harmonic
+1-form is non-trivial if v is not ±α for a continuous single-valued 1-form α on M ∖ Z. It is
+singular at a point p if no neighbourhood U of p carries a continuous 1-form α on U ∖ Z with
+v = ±α there, and singular if it is singular at some point (HWZ26 p. 3). TW20's triple (Z, I, v),
+with |v| extending Hölder-continuously by 0, is the same notion up to a regularity theorem that is
+cited.
 
-*Needs:* 7.1; Completed/HopfRinow Layer 2; Tau Ceti `TauCeti.SmoothForm.codifferential`,
+*Needs:* 7.1; RiemannianGeometry R4.6; Tau Ceti `TauCeti.SmoothForm.codifferential`,
 `TauCeti.SmoothForm.exists_local_harmonic_primitive`, `TauCeti.Manifold.injectivityRadiusAt`,
 `TauCeti.Manifold.laplaceBeltrami`.
 
@@ -906,13 +932,16 @@ Let (Ω, g) be a Riemannian n-manifold without boundary and T a complete ℝ-tre
 - If u is harmonic (2.3), then on a ball in R(u), u = ι ∘ f with ι an isometric embedding of an
   interval and f a harmonic function (2.3). Changing ι changes f to ±f + c, so ∇u = ±df is a
   well-defined two-valued section of T*Ω over R(u) (7.1).
-- With the constant of 1.2, |∇u|² = |df|² on R(u). HWZ26 writes |∇u| = |df| there while using its
-  constant (16), for which |∇u|² = |df|²/n; the identity is exact only with c_n.
+- With the constant of 1.2, |∇u|² = |df|² on R(u). HWZ26 uses the one symbol |∇u| for the square
+  root of its density (16) and for the norm of the two-valued form ∇u = ±df (§5.3, p. 20, and
+  Theorem 5.19 (3)–(4), p. 22). With its constant (16) the density is |df|²/n, so the two readings
+  agree only with c_n.
 
-Continuity of |∇u| with |∇u| = 0 on S(u), dim_H S(u) ≤ n − 2, and the ℤ/2 harmonic 1-form attached
-to an equivariant harmonic map are cited (HWZ26 Remark 5.13 and Theorem 5.15, p. 20; GS92
-Theorem 6.4, p. 225). GS92 §6, p. 225, defines regular points of maps into complexes with flats in
-place of geodesics.
+Continuity of |∇u| with |∇u| = 0 on S(u), dim_H S(u) ≤ n − 2, and the ℤ/2 harmonic 1-form v on a
+closed oriented 3-manifold M attached to a π₁(M)-equivariant harmonic map u from its universal
+cover π : M̃ → M, with π*v = ∇u on R(u) for v extended by 0 over its zero locus (7.2), are cited
+(HWZ26 Remark 5.13 and Theorem 5.15, p. 20; GS92 Theorem 6.4, p. 225). GS92 §6, p. 225, defines
+regular points of maps into complexes with flats in place of geodesics.
 
 *Needs:* 1.2, 2.3, 7.1, 7.2; ContinuumRandomTrees §1.1; Tau Ceti `TauCeti.IsGeodesicSpace`.
 
@@ -940,7 +969,7 @@ place of geodesics.
 
 ### Dependencies
 
-- Completed/HopfRinow Layer 2: injectivity radius.
+- RiemannianGeometry R4.6: injectivity radius.
 - ContinuumRandomTrees §1.1: real trees and their segments.
 - Tau Ceti `TauCeti.SmoothForm.codifferential`, `TauCeti.SmoothForm.exists_local_harmonic_primitive`,
   `TauCeti.FlatKleinBottle`, `TauCeti.Manifold.injectivityRadiusAt`.
@@ -948,8 +977,7 @@ place of geodesics.
 
 ## Downstream consumers
 
-No roadmap consumes these definitions yet. Roadmaps on the results of the source papers would state
-their theorems in this vocabulary:
+Roadmaps on the results of the source papers would state their theorems in this vocabulary:
 
 - eigenvalue optimisation through harmonic maps to spheres and balls (KS24, KS24b) uses 2.2, 4.2,
   4.3, 5.1 and 5.2;
@@ -1042,7 +1070,9 @@ names harmonic maps as outside its scope.
 - `TauCeti.Manifold.dirichletEnergy`, `TauCeti.mapDirichletEnergyDensity`,
   `TauCeti.mapDirichletEnergyOn`, `TauCeti.parametricAreaOn`,
   `TauCeti.riemannianJacobian_le_mapDirichletEnergyDensity`,
-  `TauCeti.parametricAreaOn_le_mapDirichletEnergyOn`: agreement Checks of 1.1 and 3.2.
+  `TauCeti.riemannianJacobian_eq_mapDirichletEnergyDensity_iff`,
+  `TauCeti.parametricAreaOn_le_mapDirichletEnergyOn`,
+  `TauCeti.parametricAreaOn_eq_mapDirichletEnergyOn_of_ae`: agreement Checks of 1.1 and 3.2.
 - `CovariantDerivative.pullback`: the pull-back connection along a map (2.1).
 - `CovariantDerivative.sectionalCurvature`: the curvature term of 4.1 and 4.2.
 - `TauCeti.Manifold.riemannianExp`, `TauCeti.Manifold.expDomain`,
@@ -1071,6 +1101,7 @@ names harmonic maps as outside its scope.
 
 - Conventions (curvature, Δ⁺): the conventions of this roadmap.
 - R3 (index forms): the interval Check of 4.1.
+- R4.6 (cut locus and injectivity radius): the comparison with HWZ26 in 1.2, and 7.2.
 - R5a (immersion geometry, second fundamental form): 2.1, 4.1.
 - R5c (Schrödinger operators on compact manifolds and relatively compact domains): 4.2, 5.2.
 - R5e (weighted Steklov eigenvalues σ_j(ρ), indexed from σ_0 = 0, on relatively compact smooth
@@ -1081,8 +1112,8 @@ names harmonic maps as outside its scope.
 
 ### From TauCetiRoadmap.HopfRinow
 
-- Layer 1 (the geodesic flow and the exponential map) and Layer 2 (normal neighbourhoods): 1.2,
-  2.1, 7.2.
+- Layer 1 (the geodesic flow and the exponential map): 1.2, 2.1.
+- Layer 2 (normal neighbourhoods and the Gauss lemma): the comparison with HWZ26 in 1.2.
 
 ### From TauCetiRoadmap.DifferentialGeometry
 
@@ -1118,14 +1149,14 @@ names harmonic maps as outside its scope.
 
 - §1.1 (CAT(0) through midpoints and the CN inequality) and §3.3 (nearest-point projections, with
   the 1-Lipschitz remark): 2.3.
-- **Planned addition, Layer 6 (examples): four-point spaces are CAT(0).** Every geodesic
-  pseudometric space satisfying Gromov's four-point condition
-  d(x, y) + d(z, w) ≤ max(d(x, z) + d(y, w), d(x, w) + d(y, z)) is CAT(0) in the sense of
+- **§6.4 (Layer 6, examples): four-point spaces are CAT(0)**, a section this roadmap adds at the
+  end of CATZeroSpaces Layer 6. Every geodesic pseudometric space satisfying Gromov's four-point
+  condition d(x, y) + d(z, w) ≤ max(d(x, z) + d(y, w), d(x, w) + d(y, z)) is CAT(0) in the sense of
   `TauCeti.IsCATZeroSpace`. Route: for a metric midpoint m of x, y and any z, the condition gives
   d(z, m) ≤ max(a, b) − c/2 with a = d(z, x), b = d(z, y), c = d(x, y). For a ≥ b,
   (a − c/2)² ≤ (a² + b²)/2 − c²/4 is (a − c)² ≤ b², the triangle inequality. The Examples of
-  CATZeroSpaces Layer 1 give this argument as a remark, not a target; the addition states it in
-  Layer 6. Used by 2.3 and, through 2.3, by 7.3, to make complete ℝ-trees Hadamard spaces.
+  CATZeroSpaces Layer 1 give this argument as a remark, not a target. Used by 2.3 and, through
+  2.3, by 7.3, to make complete ℝ-trees Hadamard spaces.
 
 ## References
 

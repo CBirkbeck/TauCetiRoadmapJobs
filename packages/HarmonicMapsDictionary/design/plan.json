@@ -2,7 +2,7 @@
  "roadmap": "HarmonicMapsDictionary",
  "title": "Harmonic maps, a dictionary",
  "parent": null,
- "summary": "A dictionary of the objects research on harmonic maps states its theorems with: the energy of maps between Riemannian manifolds, the Korevaar–Schoen energy of maps into metric spaces with its density and directional energies, equivariant maps on coverings and their energy, the tension field, harmonic and weakly harmonic maps, harmonic maps into Hadamard spaces and ℝ-trees, the Hopf differential, the area of maps from surfaces, area-minimizing maps, the energy on Teichmüller space, minimal maps and branched conformal immersions, the second variation, energy index, stable and stationary maps, free-boundary harmonic maps and the spectral index, classical and Struwe solutions of the heat flow, two-valued sections, ℤ/2 harmonic 1-forms and regular and singular points of harmonic maps into ℝ-trees, each with computed Checks. Built on Tau Ceti's Riemannian calculus and universal cover, SobolevMapsBetweenManifolds, RiemannianGeometry (R5c, R5e, MinimalSurfaces §6.3b), TeichmullerGeometry, CATZeroSpaces and ContinuumRandomTrees; one planned addition to CATZeroSpaces Layer 6.",
+ "summary": "A dictionary of the objects research on harmonic maps states its theorems with: the energy of maps between Riemannian manifolds, the Korevaar–Schoen energy of maps into metric spaces with its density and directional energies, equivariant maps on coverings and their energy, the tension field, harmonic and weakly harmonic maps, harmonic maps into Hadamard spaces and ℝ-trees, the Hopf differential, the area of maps from surfaces, area-minimizing maps, the energy on Teichmüller space, minimal maps and branched conformal immersions, the second variation, energy index, stable and stationary maps, free-boundary harmonic maps and the spectral index, classical and Struwe solutions of the heat flow, two-valued sections, ℤ/2 harmonic 1-forms and regular and singular points of harmonic maps into ℝ-trees, each with computed Checks. Built on Tau Ceti's Riemannian calculus and universal cover, SobolevMapsBetweenManifolds, RiemannianGeometry (R5c, R5e, MinimalSurfaces §6.3b), TeichmullerGeometry, CATZeroSpaces and ContinuumRandomTrees; one addition to CATZeroSpaces Layer 6 (§6.4).",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -102,6 +102,8 @@
      "prerequisites": [
       "target:1.1",
       "roadmap:HopfRinow Layer 1",
+      "roadmap:HopfRinow Layer 2",
+      "roadmap:RiemannianGeometry R4.6",
       "roadmap:DifferentialGeometry Layer 3",
       "tauceti:TauCeti.Manifold.riemannianExp",
       "tauceti:TauCeti.Manifold.expDomain",
@@ -160,6 +162,11 @@
        "name": "dimension_one",
        "kind": "degenerate",
        "statement": "n = 1: c_1 = ½, e_ε(x) = (d(u(x),u(x+ε))² + d(u(x),u(x−ε))²)/(2ε²); both normalisations agree; density = squared metric speed."
+      },
+      {
+       "name": "incomplete_disc",
+       "kind": "degenerate",
+       "statement": "Open unit disc, flat metric: exp_x(v) = x + v, Ω_ε = {|x| < 1 − ε}; φ ∈ C_c(Ω) with support in {|x| ≤ r}, r < 1, lies in Ω_ε for ε < 1 − r, so the truncation e_ε = 0 off Ω_ε does not change ℰ."
       }
      ]
     },
@@ -228,7 +235,7 @@
       {
        "name": "leaf_space_projection",
        "kind": "computation",
-       "statement": "Projection to the leaf space of the vertical foliation of Φ with metric twice the transverse measure: density 4 in a natural coordinate, E_ρ = ½·4·∫|Φ| = 2‖Φ‖ (PW26 (3.4))."
+       "statement": "Projection to the leaf space of the horizontal foliation of Φ with metric twice the transverse measure (PW26 §3.3), locally 2 Im w for Φ = dw²: density 4 in a natural coordinate, E_ρ = ½·4·∫|Φ| = 2‖Φ‖ (PW26 (3.4))."
       }
      ]
     }
@@ -391,7 +398,7 @@
      "id": "2.3",
      "kind": "definition",
      "name": "TauCeti.IsHarmonicMetricMap",
-     "statement": "For (Ω, g) as in 1.2 and a complete metric space X, u ∈ W^(1,2)_loc(Ω, X) is energy minimizing for compactly supported perturbations if E(u; U) ≤ E(v; U) for every relatively compact open U and every v ∈ W^(1,2)_loc(Ω, X) agreeing with u a.e. off a compact subset of U (TauCeti.IsKSEnergyMinimizing). For X a Hadamard space (TauCeti.IsCATZeroSpace with CompleteSpace) or a complete ℝ-tree, such maps are harmonic (TauCeti.IsHarmonicMetricMap); complete ℝ-trees are Hadamard spaces by ContinuumRandomTrees §1.3 and the planned CATZeroSpaces addition. In the setting of 1.3, a ρ-equivariant locally W^(1,2) map ũ is an equivariant energy minimizer if E_ρ(ũ) ≤ E_ρ(ṽ) for all ρ-equivariant locally W^(1,2) ṽ (TauCeti.IsEquivariantEnergyMinimizer).",
+     "statement": "For (Ω, g) as in 1.2 and a complete metric space X, u ∈ W^(1,2)_loc(Ω, X) is energy minimizing for compactly supported perturbations if E(u; U) ≤ E(v; U) for every relatively compact open U and every v ∈ W^(1,2)_loc(Ω, X) agreeing with u a.e. off a compact subset of U (TauCeti.IsKSEnergyMinimizing). For X a Hadamard space (TauCeti.IsCATZeroSpace with CompleteSpace) or a complete ℝ-tree, such maps are harmonic (TauCeti.IsHarmonicMetricMap); complete ℝ-trees are Hadamard spaces by ContinuumRandomTrees §1.3 and CATZeroSpaces §6.4. In the setting of 1.3, a ρ-equivariant locally W^(1,2) map ũ is an equivariant energy minimizer if E_ρ(ũ) ≤ E_ρ(ṽ) for all ρ-equivariant locally W^(1,2) ṽ (TauCeti.IsEquivariantEnergyMinimizer).",
      "hypotheses": [
       "(Ω, g) Riemannian n-manifold without boundary",
       "(X, d) complete metric space; Hadamard space or complete ℝ-tree for the name 'harmonic'"
@@ -426,7 +433,7 @@
       {
        "name": "TauCeti.IsRealTree.isCATZeroSpace",
        "role": "constructor",
-       "statement": "A complete ℝ-tree is a Hadamard space (ContinuumRandomTrees §1.3 four-point condition and the planned CATZeroSpaces addition)."
+       "statement": "A complete ℝ-tree is a Hadamard space (ContinuumRandomTrees §1.3 four-point condition and CATZeroSpaces §6.4)."
       }
      ],
      "tests": [
@@ -476,7 +483,7 @@
      ],
      "locator": {
       "source": "PW26",
-      "where": "§3.2, (3.1), p. 18; §3.1 (Hopf(X, Y)); SS26 §2.2, p. 11 (⟨∂h, ∂h⟩)"
+      "where": "§3.2, the display after (3.1), p. 18; §3.2 (Hopf(X, Y)); SS26 §2.2, p. 11 (⟨∂h, ∂h⟩)"
      },
      "prerequisites": [
       "target:1.3",
@@ -589,7 +596,12 @@
       {
        "name": "area_le_energy",
        "kind": "compatibility",
-       "statement": "√(ab − c²) ≤ (a + b)/2, equality iff weakly conformal; on Euclidean domains TauCeti.riemannianJacobian_le_mapDirichletEnergyDensity and TauCeti.parametricAreaOn_le_mapDirichletEnergyOn."
+       "statement": "√(ab − c²) ≤ (a + b)/2 with equality iff a = b and c = 0: J f ≤ e, equality exactly where f is weakly conformal; Area(f; K) ≤ E(f; K); weakly conformal (a.e.) gives Area = E; Area(f; K) = E(f; K) < ∞ forces weak conformality a.e. on K. On Euclidean domains TauCeti.riemannianJacobian_le_mapDirichletEnergyDensity, TauCeti.riemannianJacobian_eq_mapDirichletEnergyDensity_iff, TauCeti.parametricAreaOn_le_mapDirichletEnergyOn, TauCeti.parametricAreaOn_eq_mapDirichletEnergyOn_of_ae."
+      },
+      {
+       "name": "area_energy_infinite",
+       "kind": "non-example",
+       "statement": "f(x, y) = (2x, y) on all of ℂ: J f = 2, e = 5/2, Area = E = ∞, Φ(f) = ¾ dz² ≠ 0; the equality case needs E finite."
       },
       {
        "name": "parametric_area",
@@ -795,9 +807,9 @@
        "statement": "N = S^k: Q_u(v) = ∫(|dv|² − |du|²|v|²); π(u + tv) = u + tv − (t²/2)|v|²u + O(t³)."
       },
       {
-       "name": "flat_target",
-       "kind": "degenerate",
-       "statement": "N = ℝ^L: Q_u(v) = ∫|dv|² ≥ 0."
+       "name": "flat_circle",
+       "kind": "computation",
+       "statement": "N = S¹ ⊂ ℝ², du = j·iu, v = w·iu: |dv|² = |dw|² + w²|j|², |du|²|v|² = |j|²w², Q_u(v) = ∫|dw|² ≥ 0 (intrinsic form, R^N = 0); factorwise for a flat torus (S¹)^L ⊂ ℝ^(2L), whose second fundamental form is not zero."
       },
       {
        "name": "equator",
@@ -1072,7 +1084,7 @@
       {
        "name": "indexing",
        "kind": "non-example",
-       "statement": "Indexing Steklov eigenvalues from 1 would give ind_S = 0 for the disc."
+       "statement": "A list omitting the eigenvalue 0 (the disc's list starting 1, 1, 2, …) would give ind_S = 0 for the disc; the count includes σ_0 = 0."
       },
       {
        "name": "closed_surface_ks24b",
@@ -1263,7 +1275,7 @@
      "id": "7.2",
      "kind": "definition",
      "name": "TauCeti.IsZ2HarmonicOneForm",
-     "statement": "For a Riemannian n-manifold M without boundary, a ℤ/2 harmonic 1-form is (Z, v) with Z ⊊ M closed and v a two-valued section of T*M over M ∖ Z such that (i) locally on M ∖ Z, v = ±α with α nowhere zero, dα = 0, d*α = 0 (any local orientation); (ii) ∫_(U∖Z)|v|² and ∫_(U∖Z)|∇v|² are finite for relatively compact open U; (iii) ∫_(B_r(x))|v|² < C r^(n+ε) for x ∈ Z and r < min(1, inj(x)) (TauCeti.IsZ2HarmonicOneForm). Non-trivial: nonzero and not ±α for a single-valued α on M ∖ Z; singular at p: no neighbourhood U of p with a continuous α on U ∖ Z and v = ±α; singular: singular at some point (TauCeti.IsZ2HarmonicOneForm.IsNontrivial, .IsSingular).",
+     "statement": "For a Riemannian n-manifold M without boundary, a ℤ/2 harmonic 1-form is (Z, v) with Z ⊊ M closed and v a two-valued section of T*M over M ∖ Z such that (i) locally on M ∖ Z, v = ±α with α nowhere zero, dα = 0, d*α = 0 (any local orientation); (ii) ∫_(U∖Z)|v|² and ∫_(U∖Z)|∇v|² are finite for relatively compact open U; (iii) ∫_(B_r(x))|v|² < C r^(n+ε) for x ∈ Z and r < min(1, inj(x)) (TauCeti.IsZ2HarmonicOneForm). Extended by 0 over Z, v is a section of T*M/±1 over M (HWZ26 §3.1, p. 7). Non-trivial: nonzero and not ±α for a continuous single-valued α on M ∖ Z; singular at p: no neighbourhood U of p with a continuous α on U ∖ Z and v = ±α; singular: singular at some point (TauCeti.IsZ2HarmonicOneForm.IsNontrivial, .IsSingular).",
      "hypotheses": [
       "(M, g) Riemannian n-manifold without boundary, possibly noncompact or incomplete"
      ],
@@ -1273,7 +1285,7 @@
      },
      "prerequisites": [
       "target:7.1",
-      "roadmap:HopfRinow Layer 2",
+      "roadmap:RiemannianGeometry R4.6",
       "tauceti:TauCeti.SmoothForm.codifferential",
       "tauceti:TauCeti.SmoothForm.exists_local_harmonic_primitive",
       "tauceti:TauCeti.Manifold.injectivityRadiusAt",
@@ -1326,7 +1338,7 @@
      ],
      "locator": {
       "source": "HWZ26",
-      "where": "Definition 5.3, p. 17; §5.3, Theorem 5.15, p. 20; GS92 §6, p. 225; GS92 Theorem 6.4"
+      "where": "Definition 5.3, p. 17; §5.3, Theorem 5.15, p. 20; Theorem 5.19, p. 22; GS92 §6, p. 225; GS92 Theorem 6.4"
      },
      "prerequisites": [
       "target:1.2",
@@ -1398,6 +1410,7 @@
    "sections": [
     "Conventions",
     "R3",
+    "R4.6",
     "R5a",
     "R5c",
     "R5e",
@@ -1406,7 +1419,7 @@
     "MinimalSurfaces §6.3d",
     "Surfaces §5.1"
    ],
-   "what": "Curvature and Laplacian conventions, index forms, second fundamental forms, Schrödinger operators, weighted Steklov eigenvalues, branched minimal immersions (m ≥ 3) and their area index, conformal invariance of the scalar Dirichlet energy."
+   "what": "Curvature and Laplacian conventions, index forms, the injectivity radius, second fundamental forms, Schrödinger operators, weighted Steklov eigenvalues, branched minimal immersions (m ≥ 3) and their area index, conformal invariance of the scalar Dirichlet energy."
   },
   {
    "roadmap": "HopfRinow",
@@ -1414,7 +1427,7 @@
     "Layer 1",
     "Layer 2"
    ],
-   "what": "The geodesic flow, the exponential map and normal neighbourhoods."
+   "what": "The geodesic flow, the exponential map, normal neighbourhoods and the Gauss lemma."
   },
   {
    "roadmap": "DifferentialGeometry",
@@ -1479,7 +1492,7 @@
     "§3.3",
     "Layer 6"
    ],
-   "what": "CAT(0) via the CN inequality, nearest-point projections, and the planned addition that four-point geodesic spaces are CAT(0)."
+   "what": "CAT(0) via the CN inequality, nearest-point projections, and §6.4, the addition at the end of Layer 6 that four-point geodesic spaces are CAT(0)."
   }
  ],
  "consumers": [],
@@ -1491,7 +1504,7 @@
     "2.3",
     "7.3"
    ],
-   "detail": "Every geodesic pseudometric space satisfying Gromov's four-point condition d(x, y) + d(z, w) ≤ max(d(x, z) + d(y, w), d(x, w) + d(y, z)) is CAT(0) in the sense of TauCeti.IsCATZeroSpace. Route: for a metric midpoint m of x, y and any z, the condition gives d(z, m) ≤ max(a, b) − c/2 (a = d(z, x), b = d(z, y), c = d(x, y)); for a ≥ b, (a − c/2)² ≤ (a² + b²)/2 − c²/4 is (a − c)² ≤ b². The Examples of CATZeroSpaces Layer 1 record this argument as a remark, not a target; the addition states it in Layer 6. With ContinuumRandomTrees §1.3 it makes complete ℝ-trees Hadamard spaces.",
+   "detail": "Every geodesic pseudometric space satisfying Gromov's four-point condition d(x, y) + d(z, w) ≤ max(d(x, z) + d(y, w), d(x, w) + d(y, z)) is CAT(0) in the sense of TauCeti.IsCATZeroSpace. Route: for a metric midpoint m of x, y and any z, the condition gives d(z, m) ≤ max(a, b) − c/2 (a = d(z, x), b = d(z, y), c = d(x, y)); for a ≥ b, (a − c/2)² ≤ (a² + b²)/2 − c²/4 is (a − c)² ≤ b². The Examples of CATZeroSpaces Layer 1 record this argument as a remark, not a target; the addition states it as §6.4, at the end of Layer 6. With ContinuumRandomTrees §1.3 it makes complete ℝ-trees Hadamard spaces.",
    "needs": "The statement that a geodesic pseudometric space satisfying Gromov's four-point condition is CAT(0).",
    "supplier": "CATZeroSpaces",
    "section": "Layer 6: examples"
