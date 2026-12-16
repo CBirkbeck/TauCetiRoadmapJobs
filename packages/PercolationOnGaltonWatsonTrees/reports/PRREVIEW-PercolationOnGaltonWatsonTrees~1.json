@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PercolationOnGaltonWatsonTrees~1",
+  "head": "bf6ef7d290bee9450bb9facf33be595d50f4ec8e",
+  "pr": 6615,
+  "folder": "PercolationOnGaltonWatsonTrees",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all 15 seeded targets plus 5.1 recomputed at degenerate laws and every Check recomputed; 15 Lyons-Peres locators read at their printed pages; 26 supplier citations resolved on main (BienaymeGaltonWatsonTrees) and at the open head of BranchingNumberAndTreePercolation; 10 copied definitions compared with their owners; pinned Tau Ceti and Mathlib declarations of the contracts opened. Automatic checks all passed; dependency check 0 problems; one-tactic probe left all 13 sorry targets open, no other elaboration error. Not verified: the outside Lean repositories credited under Prior formalization.",
+  "text": "e3cfcb61099a0e5f",
+  "supplier_gaps": "add"
+ }
+}
