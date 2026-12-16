@@ -27,8 +27,9 @@ Three statements show what the definitions say.
    moment map on a 4n-manifold, that level is a submanifold and its quotient is hyperkähler of
    dimension 4n − 4 dim G.
 3. **Gibbons–Hawking.** For a positive harmonic function V on an open set of a flat 3-manifold
-   and a circle bundle with connection θ, the metric V g + V⁻¹θ² carries a hyperkähler triple
-   exactly when dθ = ∗dV; with V = 1/(2r) on the bundle of degree −1 it is flat ℝ⁴ minus a point.
+   and a circle bundle with connection θ, the triple dx_i ∧ θ + V dx_j ∧ dx_k is a hyperkähler
+   triple for the metric V g + V⁻¹θ² exactly when dθ = ∗dV; with V = 1/(2r) on the bundle of
+   degree −1 it is flat ℝ⁴ minus a point.
 
 **How it sits in Tau Ceti.** Kähler structures, compatible forms, Hodge stars and self-dual
 forms come from Tau Ceti, and ComplexKahlerGeometry identifies Kähler with parallel complex
@@ -55,8 +56,12 @@ existence or Torelli theorem; it is the vocabulary in which those results are st
   coordinates q = x₀ + x₁i + x₂j + x₃k; ℍ^m carries the sum of these inner products (Mathlib's
   `Quaternion` with its inner product space structure). The standard complex structures I, J, K
   on ℍ^m are left multiplication by i, j, k in every component. They commute with right
-  multiplication by quaternions, so ℍ^m is a right ℍ-module and quaternionic lines are the sets
-  qℍ. Witness: on ℍ, I sends (1, i, j, k) to (i, −1, k, −j) and IJ = K. Right multiplications
+  multiplication by quaternions, so ℍ^m is a right ℍ-module. A *quaternionic subspace* is one
+  invariant under I, J and K, that is a left ℍ-submodule; the quaternionic line through q ≠ 0 is
+  ℍq. The right lines qℍ are not quaternionic in this sense (for q = (1, i), J(1, i) = (j, −k) while
+  the element of qℍ with first entry j is (j, k)); they are the lines of the projective and
+  hyperbolic spaces of Layer 6, where Q is spanned by right multiplications, the mirror convention.
+  Witness: on ℍ, I sends (1, i, j, k) to (i, −1, k, −j) and IJ = K. Right multiplications
   R_i, R_j, R_k satisfy R_iR_j = R_(ji) = −R_k, so a convention built on them would have IJ = −K.
 - **Kähler forms.** For an orthogonal almost complex structure A of a metric g the Kähler form
   is ω_A(u, v) = g(Au, v), so that g(u, v) = ω_A(u, Av). This is Tau Ceti's
@@ -475,6 +480,12 @@ The *Gibbons–Hawking metric* is g = V(dx₁² + dx₂² + dx₃²) + V⁻¹θ�
 - The sign of the second term is tied to the orientation: in the coframe above,
   ω_i = E_i ∧ E₄ + E_j ∧ E_k is self-dual for E₁ ∧ E₂ ∧ E₃ ∧ E₄ (∗(E₁ ∧ E₄) = E₂ ∧ E₃), while
   dx_i ∧ θ − V dx_j ∧ dx_k = E_i ∧ E₄ − E_j ∧ E_k is anti-self-dual and gives no oriented triple.
+- The closedness criterion concerns this triple, not the metric. If F = −∗dV with V nonconstant,
+  then dω_i = 2 dx_i ∧ π*(∗dV) is non-zero for some i, while the anti-self-dual triple
+  dx_i ∧ θ − V dx_j ∧ dx_k is closed (its differential is −dx_i ∧ π*F − dV ∧ dx_j ∧ dx_k = 0), so g
+  is hyperkähler for the opposite orientation. For V = 1/(2|x|) on the bundle q ↦ ½qiq̄ with the
+  circle acting by q ↦ qe^(−it) and θ = −θ₀, θ₀ the connection of the second Check, g is again the
+  flat metric of ℍ ∖ 0.
 
 ### 3.2 Multi-centre metrics and the Taub–NUT space
 
@@ -555,10 +566,13 @@ completeness of the Riemannian distance (Mathlib `IsRiemannianManifold`). Prove:
 ### 4.2 Asymptotic to a model end
 
 A *model end* is a hyperkähler 4-manifold (E, g_E, ω^E) with a proper smooth function r : E →
-(R₀, ∞). A Riemannian 4-manifold (X, g) is *asymptotic to E of order δ > 0* if there are R ≥ R₀, a
-compact set K ⊂ X and a diffeomorphism Φ : {r > R} → X ∖ K such that
-|∇^k_(g_E)(Φ*g − g_E)|_(g_E) = O(r^(−δ−k)) for every k ≥ 0 (CC21, Definition 2.1; SZ24 §6.4, the
-convention before Definition 6.8, with "for some δ > 0"). The section Φ*g − g_E of the bundle of
+(R₀, ∞). A Riemannian 4-manifold (X, g) is *asymptotic to E of order δ > 0* if there are a regular
+value R > R₀ of r, an open set U ⊂ X with compact closure and a diffeomorphism Φ from the manifold
+with boundary {r ≥ R} onto X ∖ U such that |∇^k_(g_E)(Φ*g − g_E)|_(g_E) = O(r^(−δ−k)) for every
+k ≥ 0 (CC21, Definition 2.1, whose bounded domain and closed model end are U and {r ≥ R}; SZ24
+§6.4, the convention before Definition 6.8, with "for some δ > 0"). Since Φ is a homeomorphism onto
+the closed set X ∖ U, Φ(y) leaves every compact subset of X as r(y) → ∞, and X ∖ Φ({r > R'}) is
+compact for every R' ≥ R. The section Φ*g − g_E of the bundle of
 symmetric bilinear forms is differentiated with the connection induced by the Levi-Civita
 connection of g_E. Three variants are named:
 
@@ -575,8 +589,14 @@ Prove:
   formulation, which measures with g, defines the same notion. Route: for large r the two metrics
   are uniformly equivalent, ∇^(Φ*g) − ∇^(g_E) is O(r^(−δ−1)) by the Koszul formula, and induction
   on k.
-- **Composition.** Asymptotic of order δ is preserved by composing Φ with an isometry of the model
-  end, and by shrinking K or enlarging R.
+- **Composition.** Let φ be an isometry of the model end with c⁻¹r ≤ r ∘ φ ≤ cr for some c ≥ 1
+  (and φ*ω^E = ω^E for the variant with the triple). If Φ exhibits order δ on {r ≥ R}, then for
+  every regular value R' ≥ cR of r the restriction of Φ ∘ φ to {r ≥ R'} exhibits order δ, with the
+  constant in the k-th estimate multiplied by c^(δ+k). Route: φ maps {r ≥ R'} into {r ≥ R}, so
+  Φ ∘ φ is a diffeomorphism onto a closed subset of X whose complement lies in
+  U ∪ Φ({R ≤ r ≤ cR'}), which has compact closure because r is proper; and
+  (Φ ∘ φ)*g − g_E = φ*(Φ*g − g_E) is bounded at y by the estimate at φ(y), where r ≥ c⁻¹r(y). With
+  φ the identity (c = 1) this says that R may be enlarged, U growing to U ∪ Φ({R ≤ r < R'}).
 - **Weights.** On an ALG* end (§4.6), s = rV^(1/2) with V ≍ log r, so for each δ' < δ, decay in r
   of order δ implies decay in s of order δ', and decay in s of order δ implies decay in r of order
   δ. The classes "asymptotic of some order" in r and in s coincide.
@@ -587,9 +607,19 @@ Prove:
 **Checks.**
 
 - The identity of ℝ⁴ makes it asymptotic to the ALE end with Γ = 1 of every order.
-- g = (1 + |x|⁻¹)g_Euclid on ℝ⁴ ∖ B₁ (a metric used only to test the decay notion) is asymptotic to
-  the flat end with Φ = id of order 1 and not of order 2: the k = 0 term is |x|⁻¹|g_Euclid| = 2|x|⁻¹.
+- g = (1 + (1 + |x|²)^(−1/2))g_Euclid on ℝ⁴ (a metric used only to test the decay notion) is
+  asymptotic to the flat end with Φ = id of order 1 and not of order 2: the k = 0 term is
+  (1 + |x|²)^(−1/2)|g_Euclid| = 2(1 + |x|²)^(−1/2), which is at least |x|⁻¹ for |x| ≥ 1.
 - Changing r by a bounded amount, r' = r + c, does not change the notion, because r'/r → 1.
+- The closed domain is needed. With an open domain {r > R} and a compact complement K, the
+  two-ended flat T³ × ℝ would be asymptotic to the ALH end of §4.7 with K = ∅: Φ(x, t) = (x, ψ(t))
+  for a diffeomorphism ψ : (R, ∞) → ℝ equal to the identity on [R + 2, ∞) has Φ*g − g_E = 0 for
+  t ≥ R + 2. With the closed domain, X ∖ U ≅ T³ × [R, ∞) has one end, so X has one end, and
+  T³ × ℝ is excluded.
+- The bound on r ∘ φ is needed. On E = T³ × ℝ with its flat metric and the triple of §4.7, the
+  function r = e^t is proper onto (0, ∞), and φ(t, x) = (−t, −x) is an isometry preserving each
+  dt ∧ dx_i + dx_j ∧ dx_k; but r ∘ φ = 1/r, so Φ ∘ φ is defined only on {r ≤ 1/R}, which contains
+  no set {r ≥ R'}.
 
 ### 4.3 ALE ends
 
@@ -667,8 +697,8 @@ whose lattices are L(ℤ + ℤτ); SZ24, Definition 6.11, which also allows β =
   (LengthSpacesAndPointedLimitsDictionary §3.5).
 - **Crystallographic restriction.** e^(2πiβ) preserves a lattice only if its order is 1, 2, 3, 4 or 6,
   so β ∈ {1/6, 1/4, 1/3, 1/2, 2/3, 3/4, 5/6, 1}. For β ∈ {1/4, 3/4} the lattice is similar to ℤ[i],
-  for β ∈ {1/6, 1/3, 2/3, 5/6} to ℤ[e^(2πi/3)], and for β ∈ {1/2, 1} every lattice occurs (CVZ24,
-  Table 2.1).
+  for β ∈ {1/6, 1/3, 2/3, 5/6} to ℤ[e^(2πi/3)] (CVZ24, Table 2.1, whose columns are the seven
+  values β < 1), and for β ∈ {1/2, 1} every lattice occurs, since ±1 preserves every lattice.
 - **Volume.** {R < |U| < ρ} has volume πβ(ρ² − R²)·Area(ℂ/Λ): quadratic growth.
 
 *Needs:* §1.1; ComplexKahlerGeometry §7.6 (the flat torus ℂ/Λ); LengthSpacesAndPointedLimitsDictionary
@@ -689,9 +719,12 @@ Let ν ∈ ℤ_(>0) and κ₀ ∈ ℝ. On ℝ³ with coordinates (θ₁, θ₂, 
 θ₁ ↦ θ₁ + 2π; (θ₂, θ₃) ↦ (θ₂ + 2π, θ₃ + 2πθ₁); θ₃ ↦ θ₃ + 2π²/ν. The quotient is the Heisenberg
 nilmanifold of degree 2ν. On (R, ∞) × this nilmanifold, with x + iy = re^(iθ₁), put
 Θ = (ν/π)(dθ₃ − θ₂dθ₁) and V = κ₀ + (ν/π) log r, R > e^((π/ν)(1−κ₀)). The Gibbons–Hawking data are
-the base (ℝ² ∖ B_R) × S¹ with coordinates (x, y, θ₂), the potential V and the connection Θ. The
-ALG*_ν *model end* is the quotient by ι(r, θ₁, θ₂, θ₃) = (r, θ₁ + π, −θ₂, −θ₃) (CVZ24 §2.1,
-(2.1)–(2.10); SZ24, Definition 6.12, type I*_ν). Prove:
+the base (ℝ² ∖ B_R) × S¹ with coordinates (x, y, θ₂), the potential V and the connection Θ. Let
+g_(κ₀) and ω^(κ₀) be the quotient of this Gibbons–Hawking metric and triple by
+ι(r, θ₁, θ₂, θ₃) = (r, θ₁ + π, −θ₂, −θ₃). For a scale L > 0 the ALG*_ν *model end with parameters
+κ₀ and L* is this quotient with the metric L²g_(κ₀) and the triple L²ω^(κ₀), and with the function
+r (CVZ24 §2.1, (2.1)–(2.10) and the rescaling after them, and Definition 1.8; SZ24,
+Definition 6.12, type I*_ν, which has L = 1). Prove:
 
 - **Gibbons–Hawking data.** Θ is invariant under σ₁, σ₂, σ₃, the fibre θ₃ has Θ-length
   (ν/π)(2π²/ν) = 2π, and dΘ = (ν/π)dθ₁ ∧ dθ₂ = ∗dV for the base orientation dx ∧ dy ∧ dθ₂. The
@@ -721,6 +754,12 @@ theorem (SZ24, Remark 6.14), not part of the definition.
   ALG end with β = 1, not an ALG* end: its level sets are flat 3-tori, not nilmanifolds of
   degree 2ν ≠ 0.
 - The lower bound on R gives V > 1: at r = R, V = κ₀ + (ν/π)·(π/ν)(1 − κ₀) = 1.
+- The scale is a parameter of its own. For L = 1 the torus {r, θ₁ fixed} spanned by θ₂ and θ₃ has
+  area (ν/π)·2π·(2π²/ν) = 4π² for every ν, κ₀ and r (the θ₂-circle has length 2πV^(1/2), the
+  fibre 2πV^(−1/2)), and the ball of radius d about a fixed point has volume 2π³d²(1 + o(1)), from
+  the volume 2π³ρ²V(ρ)(1 + o(1)) of {r < ρ} and the distance ρV(ρ)^(1/2)(1 + o(1)) to r = ρ. With
+  scale L these are 4π²L² and 2π³L²d², and the volume constant does not change under asymptotic
+  equivalence; so without L the family would contain no rescaling of its models.
 
 ### 4.7 ALH ends
 
@@ -737,14 +776,15 @@ T³ × ℝ, which splits off a line, from this end. Prove: the triple is the sta
 
 - Volume growth is linear: vol(T³ × (R, ρ)) = (ρ − R)vol(T³).
 - The Gibbons–Hawking metric over T² × (R, ∞) with V ≡ 1 and the trivial bundle, θ = dφ, is this
-  end with T³ = T² × S¹ and t = x₃; the potential V = bz with b > 0 gives the ALH* end of §4.8
-  instead.
+  end with T³ = T² × S¹ and t = x₃; the potential V = 2πbz/A, with A the area of T² and b a
+  positive integer, gives the ALH* end of §4.8 instead.
 
 ### 4.8 ALH* ends
 
-The ALH*_b *model end*, b ∈ ℤ_(>0), is the Gibbons–Hawking metric over T² × (z₀, ∞), with T² flat
-of area 2π, coordinates (x₁, x₂) on T² and x₃ = z, potential V = bz and a connection of curvature
-∗dV = b dvol_(T²), with r = z (SZ24, Definition 6.16; HSVZ22 §2.2, the Calabi model). The circle
+The ALH*_b *model end*, b ∈ ℤ_(>0), with area A > 0, is the Gibbons–Hawking metric over
+T² × (z₀, ∞), with T² flat of area A, coordinates (x₁, x₂) on T² and x₃ = z, potential
+V = 2πbz/A and a connection of curvature ∗dV = (2πb/A) dvol_(T²), with r = z (HSVZ22 §2.2, (2.19),
+the Calabi model; SZ24, Definition 6.16, which fixes A = 2π, so that V = bz). The circle
 bundle over each torus has Chern number b, so the level sets are Heisenberg nilmanifolds of degree
 b (HSVZ22 §2.1). Prove: the flux of ∗dV through each torus is 2πb, so the bundle has Chern
 number b and the connection exists and is unique up to gauge and flat connections (§3.1); V > 0
@@ -755,12 +795,17 @@ below.
 
 **Checks.**
 
-- ∫_(T²) ∗dV = b·2π, Chern number b.
+- ∫_(T²) ∗dV = (2πb/A)·A = 2πb, Chern number b, for every A.
 - b > 0 is needed for V > 0 on z > 0; b = 0 gives V = 0, no metric (HSVZ22 §2.2 notes that a
   constant potential gives the ALH geometry instead).
-- The distance to infinity grows like (2/3)√b z^(3/2) and the volume of {z < ρ} like 2π²bρ², so
-  volume grows like (distance)^(4/3).
-- HSVZ22 (2.19) uses a torus of area A and V = 2πbz/A; A = 2π gives V = bz.
+- The distance to infinity grows like (2/3)(2πb/A)^(1/2) z^(3/2) and the volume of {z < ρ} like
+  2π²bρ², so volume grows like (distance)^(4/3).
+- Scaling: L²g with the fibre circle kept (Θ unchanged) has potential V' = V/L² in the base
+  coordinates x' = L²x, so the torus has area A' = L⁴A, z' = L²z and V' = 2πbz'/A': again a model,
+  with the same b. The area is a parameter of its own: (area of the section T² × {z} in the
+  metric V g_(T²))·(fibre length)² = (AV)(4π²/V) = 4π²A, which is 8π³ for every b when A = 2π and
+  is multiplied by L⁴ under scaling.
+- A = 2π gives V = bz, the normalisation of SZ24, Definition 6.16; HSVZ22 (2.19) keeps A free.
 
 ### 4.9 The six asymptotic types
 
@@ -768,8 +813,8 @@ A complete Riemannian 4-manifold is *of type* ALE, ALF, ALG, ALG*, ALH or ALH* i
 asymptotic (§4.2) of some order δ > 0 to a model end of §4.3, §4.4, §4.5, §4.6, §4.7 or §4.8
 respectively (SZ24 §6.4 and Definitions 6.8, 6.11, 6.12, 6.15 and 6.16); for
 ALG* the decay may equivalently be measured in s (§4.2). The type carries its parameters: Γ; A_k or
-D_k with c; (β, Λ); (ν, κ₀); the flat T³; b. Being of a given type with given parameters is invariant
-under isometries.
+D_k with c; (β, Λ); (ν, κ₀, L); the flat T³; (b, A). Being of a given type with given parameters is
+invariant under isometries.
 
 *Needs:* §4.2–§4.8.
 
@@ -778,7 +823,11 @@ under isometries.
 - The volume growth exponents of the model ends are 4, 3, 2, 2, 1 and 4/3.
 - Taub–NUT is ALF of type A₀; the multi-centre metric with c = 0 and N centres is ALE with
   Γ = ℤ/N (its potential is N/(2|x|) + O(|x|⁻²)); ℂ × T² is ALG with β = 1; ℝ × T³ is not ALH, since
-  it has two ends.
+  it has two ends (§4.2, Checks).
+- Every family is closed under scaling g ↦ L²g, ω ↦ L²ω, so by §4.1 a rescaled instanton keeps its
+  type: ALE by q ↦ Lq (R ↦ LR); ALF with the same k and c' = c/L², since x' = L²x and V' = V/L²
+  give V' = c/L² + (k + 1)/(2|x'|); ALG with the lattice LΛ; ALH with the flat metric L²h on T³;
+  ALG* with the scale LL₀ in place of L₀; ALH* with A' = L⁴A (§4.8, Checks).
 - A model end of one type is asymptotic to no model end of another type: the volume growth
   exponents separate all types except ALG and ALG*, and those are separated by the topology of
   the level sets (flat 3-manifolds against infranil manifolds of non-zero degree).
@@ -944,9 +993,9 @@ T_xℍ^m = ℍ^m (Hum26 §2.3.2). Prove:
   composed with right multiplication by s = (cx + d)⁻¹, which conjugates right multiplication by an
   imaginary unit q to right multiplication by s⁻¹qs; so Sp(m, 1) preserves Q, and x ↦ −x has
   differential −id at 0. The parallel criterion of §6.1 applies.
-- **Curvature.** Planes span(v, Jv) with J ∈ Z have sectional curvature −4, and every sectional
-  curvature lies in [−4, −1] (Hum26 (2.27), citing Bes87 (14.44)); the values are those of the
-  supplier section.
+- **Curvature.** Planes span(v, Jv) with J ∈ Z have sectional curvature −4 (Hum26 (2.27), citing
+  Bes87 (14.44)), and every sectional curvature lies in [−4, −1] (RealSemisimpleLieGroups §5.8);
+  the values are those of the supplier section.
 - **Quotients.** A torsion-free discrete subgroup Γ ⊂ Sp(m, 1) acts freely and properly
   discontinuously (RealSemisimpleLieGroups §5.6; it does not contain −1, which acts trivially), so
   ℍH^m/Γ is a complete Riemannian manifold (RiemannianGeometry R4 item 7), and for m ≥ 2 Q
@@ -990,8 +1039,8 @@ IJ = −JI and (I, J, K) is a quaternionic Hermitian structure. U(n) acts by g·
 complex moment map μ_ℂ = [B₁, B₂] + ij ∈ 𝔤𝔩_n(ℂ) and real moment map
 μ_ℝ = (1/2i)([B₁, B₁*] + [B₂, B₂*] + ii* − j*j) ∈ 𝔲(n) (Car11 §2; NY03 §3.3, in the proof of Theorem
 3.7, for the algebraic description in every rank). The *ADHM quotient* at a level t ≠ 0 is the
-hyperkähler quotient (§2.2) of M(n, r) by U(n) at μ_ℝ = (t/2i)·1, μ_ℂ = 0, whenever U(n) acts freely
-on that level. The *centred* version (r = 1) replaces End(ℂⁿ)² by trace-free matrices; its quotient
+hyperkähler quotient (§2.2) of M(n, r) by U(n) at μ_ℝ = (t/2i)·1, μ_ℂ = 0, on which U(n) acts freely
+(below). The *centred* version (r = 1) replaces End(ℂⁿ)² by trace-free matrices; its quotient
 with its metric is the *Nakajima metric* g_n on the centred Hilbert scheme of points (Car11 §2;
 KR24 §4, (4.1)). Prove:
 
@@ -999,15 +1048,20 @@ KR24 §4, (4.1)). Prove:
   itself by ⟨X, Y⟩ = −tr(XY) and write μ_ℂ = μ_J + iμ_K with μ_J = ½(μ_ℂ − μ_ℂ*) and
   iμ_K = ½(μ_ℂ + μ_ℂ*), so μ_J, μ_K ∈ 𝔲(n). Then (μ_ℝ, μ_J, μ_K) is a hyperkähler moment map for
   (ω_I, ω_J, ω_K).
+- **Freeness.** For t ≠ 0, U(n) acts freely on the level, and on the centred level. Route: let
+  g ∈ U(n) fix (B₁, B₂, i, j). As B₁ and B₂ commute with g they preserve ker(g − 1) and
+  V' = im(g − 1), which is ker(g − 1)^⊥ because g is unitary; so B₁*, B₂* preserve both as well.
+  gi = i gives im i ⊆ ker(g − 1), and jg = j gives j = 0 on V'. Compressing
+  [B₁, B₁*] + [B₂, B₂*] + ii* − j*j = t·1 to V' and taking traces gives 0 = t·dim V', so V' = 0
+  and g = 1. U(n) is compact, so the action is proper and §2.2 applies.
 - **Scaling.** Multiplication by λ > 0 maps the level t to the level λ²t and multiplies the
   quotient metric by λ² (Car11 §2.1).
-- **Dimension.** When the action is free, the quotient has real dimension 4nr (and 4n − 4 in the
-  centred case r = 1).
+- **Dimension.** For t ≠ 0 the quotient has real dimension 4nr (and 4n − 4 in the centred case
+  r = 1).
 
-Cited, not stated: that U(n) acts freely on the level for t ≠ 0, and the identification of the
-quotient with the moduli space of framed torsion-free sheaves on ℙ² (with the Hilbert scheme of n
-points on ℂ² for r = 1), which is nonsingular of complex dimension 2nr (NY03 §3.1; Nak99 Chapter 2,
-uncertified).
+Cited, not stated: the identification of the quotient with the moduli space of framed torsion-free
+sheaves on ℙ² (with the Hilbert scheme of n points on ℂ² for r = 1), which is nonsingular of complex
+dimension 2nr (NY03 §3.1; Nak99 Chapter 2, uncertified).
 
 *Needs:* §2.1, §2.2; Mathlib `Matrix.unitaryGroup`.
 
@@ -1020,15 +1074,23 @@ uncertified).
 - Centred n = 2, r = 1: the quotient has dimension 4·2 − 4 = 4, and it is T*ℂP¹ (KR24 §4, after
   (4.1)), the Eguchi–Hanson space.
 - At t = 0 the level contains (B₁, B₂, 0, 0) with B₁, B₂ commuting diagonal matrices, whose
-  stabiliser contains the maximal torus: the action is not free. For r = 1 the quotient is the
-  singular space (ℂ²)ⁿ/S_n (centred: (ℂ²)ⁿ₀/S_n, Car11 §2.1).
+  stabiliser contains the maximal torus: the action is not free (in the freeness route V' ≠ 0 and
+  the trace identity reads 0 = 0). For r = 1 the quotient is the singular space (ℂ²)ⁿ/S_n
+  (centred: (ℂ²)ⁿ₀/S_n, Car11 §2.1).
+- The level is non-empty for every t ≠ 0, also in the centred case. For t > 0 take B₂ = 0, j = 0,
+  B₁e_m = b_m e_(m+1) for m < n, B₁e_n = 0, and i sending the first basis vector of ℂ^r to c e₁
+  and the others to 0: [B₁, B₁*] + ii* is diagonal with entries |c|² − |b₁|², then
+  |b_(m−1)|² − |b_m|², then |b_(n−1)|², which is t·1 for |b_m|² = (n − m)t and |c|² = nt, and B₁
+  is nilpotent, hence trace-free. For t < 0, (B₁, B₂, i, j) ↦ (B₁*, −B₂*, j*, i*) is a
+  U(n)-equivariant isometry carrying the level t to the level −t.
 
 ### 7.2 Monopole configurations and the Bogomolny equation
 
-Let G be a compact Lie group with an Ad-invariant inner product on 𝔤, as in
-YangMillsConnectionsAndCaloricGauge §1.1, and P → ℝ³ a principal G-bundle (trivial, since ℝ³ is
-contractible). A *configuration* is a pair (A, Φ) of a connection A and a section Φ of the adjoint
-bundle, the Higgs field. It is a *monopole* if it satisfies the *Bogomolny equation*
+Let G be a compact matrix structure group in the sense of YangMillsConnectionsAndCaloricGauge §1.1
+(a closed subgroup of the unitary group U(N) with an Ad(G)-invariant inner product on 𝔤; SU(2)
+with the inner product of the Conventions is one), and P → ℝ³ a principal G-bundle (trivial,
+since ℝ³ is contractible). A *configuration* is a pair (A, Φ) of a connection A and a section Φ
+of the adjoint bundle, the Higgs field. It is a *monopole* if it satisfies the *Bogomolny equation*
 ∗F_A = ∇_AΦ and has finite Yang–Mills–Higgs action ∫_(ℝ³)(|F_A|² + |∇_AΦ|²) < ∞ (KS15, (1.1)–(1.2);
 Hit92 §7). For G = SU(2) with the inner product of the Conventions, the *mass* is lim |Φ| at
 infinity when it exists, normalised to 1 by (1.3) of KS15, and the *charge* k is the degree of Φ/|Φ|
@@ -1119,10 +1181,9 @@ B3.1, B4.1, B4.2; DifferentialGeometry Layers 0–2.
 
 ## Downstream consumers
 
-No roadmap consumes these definitions yet. LengthSpacesAndPointedLimitsDictionary names
-gravitational-instanton roadmaps among the future consumers of its Layers 1–2; this roadmap uses
-its §3.1 and §3.5 and supplies nothing back. Roadmaps on the following results state their
-theorems in this vocabulary:
+LengthSpacesAndPointedLimitsDictionary names gravitational-instanton roadmaps among the consumers
+of its Layers 1–2; this roadmap uses its §3.1 and §3.5 and supplies nothing back. The following
+results are stated in this vocabulary, and a roadmap on any of them consumes the sections named:
 
 - the classification and compactification of gravitational instantons (SZ24, Theorem 1.2 and
   Corollary 1.3) use §1.2, Layer 3, Layer 4 and Layer 5;
@@ -1131,7 +1192,9 @@ theorems in this vocabulary:
 - collapsing of hyperkähler metrics on K3 surfaces (SZ24, Theorem 1.1; HSVZ22) uses §4.6, §4.8 and
   Layer 5 for the special Kähler limits;
 - the L²-cohomology of the Nakajima metric and of monopole moduli spaces (KR24, Theorems 4.5 and
-  6.5) uses §2.2, §7.1 and §7.3;
+  6.5) uses §2.2, §7.1 and §7.3; a statement about the Riemannian manifold M⁰_k also needs the
+  smoothness and the hyperkähler property of the monopole moduli spaces (KS15 after (2.41); AH88),
+  which §7.3 cites and which lie outside this roadmap;
 - entropy rigidity near rank-one locally symmetric metrics (Hum26 §2.3) uses §6.1 and §6.2.
 
 ## Scope and ownership
@@ -1153,9 +1216,10 @@ theorems in this vocabulary:
   the period matrix (§5.2);
 - quaternion-Kähler structures for m ≥ 2 with the parallel criterion (§6.1); the quaternion-Kähler
   structure of ℍH^m and of its quotients (§6.2);
-- the ADHM data space, its moment maps and quotient, and the Nakajima metric (§7.1); monopole
-  configurations, the Bogomolny equation, mass and charge (§7.2); the framed, unframed, centred and
-  reduced monopole moduli spaces with their L² inner product (§7.3).
+- the ADHM data space, its moment maps, the freeness of the U(n) action on the levels t ≠ 0, the
+  quotient and the Nakajima metric (§7.1); monopole configurations, the Bogomolny equation, mass
+  and charge (§7.2); the framed, unframed, centred and reduced monopole moduli spaces with their L²
+  inner product (§7.3).
 
 No roadmap on main or in an open pull request defines any of these. K3Surfaces §2.1 and §5.2 state
 only the K3 cases of §1.1 and §1.3 and are recovered as Checks.
@@ -1176,7 +1240,7 @@ only the K3 cases of §1.1 and §1.3 and are recovered as Checks.
   DifferentialGeometry Layers 0–2, 12.3, 12.4, with Tau Ceti.
 - Structure groups and gauge identities on ℝ^d: YangMillsConnectionsAndCaloricGauge §1.1, §1.3.
 - The symmetric space ℍH^m, its ball model, metric and curvature, and quotients by discrete
-  subgroups: RealSemisimpleLieGroups §5.6 and the planned §5.8.
+  subgroups: RealSemisimpleLieGroups §5.6 and §5.8.
 - Flat cones: LengthSpacesAndPointedLimitsDictionary §3.1, §3.5.
 
 **Comparison only, no supply.** K3Surfaces §2.1 and §5.2 (the K3 cases of §1.1 and §1.3).
@@ -1193,10 +1257,9 @@ only the K3 cases of §1.1 and §1.3 and are recovered as Checks.
 - The Einstein property of quaternion-Kähler metrics, Swann bundles and quaternion-Kähler
   quotients; the 4-dimensional convention "self-dual Einstein".
 - The hyperkähler metric on the cotangent bundle of a special Kähler manifold (Fre99 §2).
-- Freeness of the ADHM action and the identification of ADHM quotients with moduli of framed
-  sheaves and Hilbert schemes; smoothness, completeness and the hyperkähler property of monopole
-  moduli spaces; Nahm's equations; Hitchin moduli spaces; QALE and QFB metrics and their
-  L²-cohomology.
+- The identification of ADHM quotients with moduli of framed sheaves and Hilbert schemes;
+  smoothness, completeness and the hyperkähler property of monopole moduli spaces; Nahm's
+  equations; Hitchin moduli spaces; QALE and QFB metrics and their L²-cohomology.
 - Compact irreducible holomorphic symplectic manifolds and asymptotically conical Calabi–Yau
   metrics in higher dimensions; K3 surfaces themselves (K3Surfaces).
 
@@ -1294,13 +1357,13 @@ only the K3 cases of §1.1 and §1.3 and are recovered as Checks.
 
 ### From TauCetiRoadmap.YangMillsConnectionsAndCaloricGauge
 
-- Conventions, §1.1 (structure groups with Ad-invariant inner products) and §1.3 (gauge
-  identities): 7.2, 7.3.
+- Conventions, §1.1 (compact matrix structure groups, closed subgroups of U(N) with
+  Ad-invariant inner products) and §1.3 (gauge identities): 7.2, 7.3.
 
 ### From TauCetiRoadmap.RealSemisimpleLieGroups
 
 - §0.4 (matrix realizations, including 𝔰𝔭(p, q)) and §5.6 (quotients by discrete subgroups): 6.2.
-- §5.8 (*Quaternionic hyperbolic space*), the next section of Layer 5 after §5.7, modelled on it.
+- §5.8 (*Quaternionic hyperbolic space*).
   For m ≥ 1 and the quaternionic Hermitian form ⟨z, w⟩ = z̄₀w₀ − Σ_(l=1)^m z̄_l w_l of signature
   (1, m) on ℍ^(m+1), regarded as a right ℍ-module, let Sp(m, 1) be the group of ℍ-linear maps
   preserving it. Prove: Sp(m, 1) is a closed subgroup of GL_(m+1)(ℍ) stable under g ↦ (g*)⁻¹ with

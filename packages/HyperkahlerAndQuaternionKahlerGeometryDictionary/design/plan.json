@@ -564,6 +564,11 @@
               "name": "orientation",
               "kind": "convention",
               "statement": "E_i ∧ E₄ − E_j ∧ E_k is anti-self-dual for E₁₂₃₄; the + sign is forced."
+            },
+            {
+              "name": "closedness_concerns_triple",
+              "kind": "negative",
+              "statement": "F = −∗dV, V nonconstant: dω_i = 2dx_i ∧ π*(∗dV) ≠ 0 for some i, but dx_i ∧ θ − V dx_j ∧ dx_k is closed: hyperkähler for the opposite orientation (V = 1/(2|x|), reversed circle, θ = −θ₀: flat ℍ ∖ 0)."
             }
           ]
         },
@@ -695,11 +700,12 @@
           "id": "4.2",
           "kind": "definition",
           "name": "TauCeti.IsAsymptoticToModelEnd",
-          "statement": "(X, g) is asymptotic to a model end (E, g_E, r) of order δ > 0 if a diffeomorphism Φ : {r > R} → X ∖ K has |∇^k_(g_E)(Φ*g − g_E)| = O(r^(−δ−k)) for all k; variants with the triple, in a weight s, or exponentially.",
+          "statement": "(X, g) is asymptotic to a model end (E, g_E, r) of order δ > 0 if, for a regular value R > R₀ of r and an open U ⊂ X with compact closure, a diffeomorphism Φ : {r ≥ R} → X ∖ U has |∇^k_(g_E)(Φ*g − g_E)| = O(r^(−δ−k)) for all k; variants with the triple, in a weight s, or exponentially.",
           "hypotheses": [
             "δ > 0",
             "r proper on E",
-            "K compact"
+            "R > R₀ a regular value of r",
+            "U open with compact closure"
           ],
           "locator": {
             "source": "CC21",
@@ -719,7 +725,7 @@
             {
               "name": "TauCeti.IsAsymptoticToModelEnd.comp_isometry",
               "role": "property",
-              "statement": "Stable under composing with isometries of the end and shrinking K."
+              "statement": "For an isometry φ of E with c⁻¹r ≤ r ∘ φ ≤ cr (preserving ω^E for the triple variant), Φ ∘ φ on {r ≥ R′}, R′ ≥ cR, has order δ with constants × c^(δ+k); c = 1, φ = id: R may be enlarged."
             },
             {
               "name": "TauCeti.IsAsymptoticToModelEnd.weight_iff",
@@ -736,12 +742,22 @@
             {
               "name": "conformal",
               "kind": "negative",
-              "statement": "(1 + |x|⁻¹)g_Euclid: order 1, not 2 (k = 0 term 2|x|⁻¹)."
+              "statement": "(1 + (1 + |x|²)^(−1/2))g_Euclid on ℝ⁴: order 1, not 2 (k = 0 term 2(1 + |x|²)^(−1/2))."
             },
             {
               "name": "shift",
               "kind": "compatibility",
               "statement": "r' = r + c gives the same notion."
+            },
+            {
+              "name": "closed_domain",
+              "kind": "negative",
+              "statement": "Open domain {r > R} with compact K would make the two-ended T³ × ℝ asymptotic to the ALH end (K = ∅, Φ = (x, ψ(t)))."
+            },
+            {
+              "name": "isometry_bound",
+              "kind": "negative",
+              "statement": "E = T³ × ℝ, r = e^t, φ(t, x) = (−t, −x) preserves the triple but r ∘ φ = 1/r: Φ ∘ φ lives on {r ≤ 1/R}."
             }
           ]
         },
@@ -887,7 +903,7 @@
             {
               "name": "TauCeti.algModelEnd.beta_mem",
               "role": "classification",
-              "statement": "β ∈ {1/6, 1/4, 1/3, 1/2, 2/3, 3/4, 5/6, 1} with the lattices of CVZ24 Table 2.1."
+              "statement": "β ∈ {1/6, 1/4, 1/3, 1/2, 2/3, 3/4, 5/6, 1}; for β < 1 the lattices of CVZ24 Table 2.1, every lattice for β ∈ {1/2, 1}."
             },
             {
               "name": "TauCeti.algModelEnd.volume",
@@ -922,14 +938,15 @@
           "id": "4.6",
           "kind": "definition",
           "name": "TauCeti.algStarModelEnd",
-          "statement": "For ν ∈ ℤ_(>0), κ₀ ∈ ℝ: Gibbons–Hawking over (ℝ² ∖ B_R) × S¹ with V = κ₀ + (ν/π)log r, Θ = (ν/π)(dθ₃ − θ₂dθ₁) on the Heisenberg nilmanifold of degree 2ν, quotient by ι(r, θ₁, θ₂, θ₃) = (r, θ₁ + π, −θ₂, −θ₃).",
+          "statement": "For ν ∈ ℤ_(>0), κ₀ ∈ ℝ, L > 0: Gibbons–Hawking over (ℝ² ∖ B_R) × S¹ with V = κ₀ + (ν/π)log r, Θ = (ν/π)(dθ₃ − θ₂dθ₁) on the Heisenberg nilmanifold of degree 2ν, quotient by ι(r, θ₁, θ₂, θ₃) = (r, θ₁ + π, −θ₂, −θ₃), with metric and triple multiplied by L².",
           "hypotheses": [
             "ν ≥ 1",
+            "L > 0",
             "R > e^((π/ν)(1 − κ₀))"
           ],
           "locator": {
             "source": "CVZ24",
-            "where": "§2.1, (2.1)–(2.10); SZ24 Definition 6.12"
+            "where": "§2.1, (2.1)–(2.10) and the rescaling after them, Definition 1.8; SZ24 Definition 6.12"
           },
           "prerequisites": [
             "target:3.1",
@@ -980,6 +997,11 @@
               "name": "lower_bound",
               "kind": "computation",
               "statement": "V = 1 at r = e^((π/ν)(1 − κ₀))."
+            },
+            {
+              "name": "scale",
+              "kind": "computation",
+              "statement": "L = 1: (θ₂, θ₃)-torus area 4π², vol B(d) ~ 2π³d² for all ν, κ₀; scale L: 4π²L², 2π³L²d²."
             }
           ]
         },
@@ -1017,7 +1039,7 @@
             {
               "name": "gibbons_hawking",
               "kind": "compatibility",
-              "statement": "Gibbons–Hawking over T² × (R, ∞), V ≡ 1, trivial bundle: ALH; V = bz: ALH*."
+              "statement": "Gibbons–Hawking over T² × (R, ∞), V ≡ 1, trivial bundle: ALH; V = 2πbz/A: ALH*."
             }
           ]
         },
@@ -1025,14 +1047,15 @@
           "id": "4.8",
           "kind": "definition",
           "name": "TauCeti.alhStarModelEnd",
-          "statement": "For b ∈ ℤ_(>0): Gibbons–Hawking over T² × (z₀, ∞), T² flat of area 2π, V = bz, curvature b dvol(T²), r = z.",
+          "statement": "For b ∈ ℤ_(>0), A > 0: Gibbons–Hawking over T² × (z₀, ∞), T² flat of area A, V = 2πbz/A, curvature (2πb/A) dvol(T²), r = z.",
           "hypotheses": [
             "b ≥ 1",
+            "A > 0",
             "z₀ ≥ 0"
           ],
           "locator": {
-            "source": "SZ24",
-            "where": "Definition 6.16; HSVZ22 §2.1–§2.2"
+            "source": "HSVZ22",
+            "where": "§2.1–§2.2, (2.19); SZ24 Definition 6.16 (A = 2π)"
           },
           "prerequisites": [
             "target:3.1",
@@ -1048,14 +1071,14 @@
             {
               "name": "TauCeti.alhStarModelEnd.growth",
               "role": "property",
-              "statement": "Distance (2/3)√b z^(3/2), volume 2π²bρ²."
+              "statement": "Distance (2/3)(2πb/A)^(1/2) z^(3/2), volume 2π²bρ²."
             }
           ],
           "tests": [
             {
               "name": "flux",
               "kind": "computation",
-              "statement": "∫_(T²)∗dV = 2πb."
+              "statement": "∫_(T²)∗dV = (2πb/A)·A = 2πb."
             },
             {
               "name": "b_zero",
@@ -1068,9 +1091,14 @@
               "statement": "Volume ~ distance^(4/3)."
             },
             {
+              "name": "scaling",
+              "kind": "computation",
+              "statement": "L²g: V′ = V/L², x′ = L²x, A′ = L⁴A, same b; (section area)(fibre length)² = 4π²A."
+            },
+            {
               "name": "hsvz_normalisation",
               "kind": "convention",
-              "statement": "HSVZ22 (2.19): area A, V = 2πbz/A; A = 2π gives bz."
+              "statement": "A = 2π gives V = bz (SZ24 Definition 6.16)."
             }
           ]
         },
@@ -1078,7 +1106,7 @@
           "id": "4.9",
           "kind": "definition",
           "name": "TauCeti.GravitationalInstanton.IsALE",
-          "statement": "ALE, ALF, ALG, ALG*, ALH, ALH*: asymptotic of some order δ > 0 to a model end of 4.3–4.8 (for ALG* possibly in s), with the parameters as data.",
+          "statement": "ALE, ALF, ALG, ALG*, ALH, ALH*: asymptotic of some order δ > 0 to a model end of 4.3–4.8 (for ALG* possibly in s), with the parameters Γ; A_k or D_k with c; (β, Λ); (ν, κ₀, L); T³; (b, A) as data.",
           "hypotheses": [
             "complete Riemannian 4-manifold"
           ],
@@ -1122,6 +1150,11 @@
               "name": "separation",
               "kind": "computation",
               "statement": "ALG vs ALG*: flat 3-manifold vs nilmanifold level sets."
+            },
+            {
+              "name": "scaling",
+              "kind": "compatibility",
+              "statement": "Each family is closed under g ↦ L²g: ALE R ↦ LR; ALF c′ = c/L²; ALG LΛ; ALH L²h; ALG* L ↦ LL₀; ALH* A′ = L⁴A."
             }
           ]
         }
@@ -1381,11 +1414,10 @@
           "id": "7.1",
           "kind": "definition",
           "name": "TauCeti.adhmQuotient",
-          "statement": "M(n, r) = End(ℂⁿ)² ⊕ Hom(ℂ^r, ℂⁿ) ⊕ Hom(ℂⁿ, ℂ^r) with J(B₁, B₂, i, j) = (B₂*, −B₁*, j*, −i*), K = IJ; U(n) acts by (gB₁g⁻¹, gB₂g⁻¹, gi, jg⁻¹), μ_ℂ = [B₁, B₂] + ij, μ_ℝ = (1/2i)([B₁, B₁*] + [B₂, B₂*] + ii* − j*j); ADHM quotient at μ_ℝ = (t/2i)·1, μ_ℂ = 0, t ≠ 0, when free; centred version for r = 1 gives the Nakajima metric.",
+          "statement": "M(n, r) = End(ℂⁿ)² ⊕ Hom(ℂ^r, ℂⁿ) ⊕ Hom(ℂⁿ, ℂ^r) with J(B₁, B₂, i, j) = (B₂*, −B₁*, j*, −i*), K = IJ; U(n) acts by (gB₁g⁻¹, gB₂g⁻¹, gi, jg⁻¹), μ_ℂ = [B₁, B₂] + ij, μ_ℝ = (1/2i)([B₁, B₁*] + [B₂, B₂*] + ii* − j*j); ADHM quotient at μ_ℝ = (t/2i)·1, μ_ℂ = 0, t ≠ 0, on which U(n) acts freely; centred version for r = 1 gives the Nakajima metric.",
           "hypotheses": [
             "n, r ≥ 1",
-            "t ≠ 0",
-            "U(n) acts freely on the level"
+            "t ≠ 0"
           ],
           "locator": {
             "source": "Car11",
@@ -1403,6 +1435,11 @@
               "statement": "With ⟨X, Y⟩ = −tr XY: (μ_ℝ, μ_J, μ_K) with μ_ℂ = μ_J + iμ_K is a hyperkähler moment map."
             },
             {
+              "name": "TauCeti.adhmQuotient.free",
+              "role": "property",
+              "statement": "For t ≠ 0, U(n) acts freely on the level (and the centred level): trace of the compression to im(g − 1) gives 0 = t·dim."
+            },
+            {
               "name": "TauCeti.adhmQuotient.scaling",
               "role": "property",
               "statement": "λ > 0 maps level t to λ²t and the metric by λ²."
@@ -1410,7 +1447,7 @@
             {
               "name": "TauCeti.adhmQuotient.dim",
               "role": "property",
-              "statement": "Real dimension 4nr (centred: 4n − 4)."
+              "statement": "For t ≠ 0: real dimension 4nr (centred: 4n − 4)."
             }
           ],
           "tests": [
@@ -1432,7 +1469,12 @@
             {
               "name": "t_zero",
               "kind": "negative",
-              "statement": "t = 0: commuting diagonal B's with i = j = 0 have torus stabiliser."
+              "statement": "t = 0: commuting diagonal B's with i = j = 0 have torus stabiliser; the trace identity reads 0 = 0."
+            },
+            {
+              "name": "nonempty",
+              "kind": "computation",
+              "statement": "t > 0: B₁ weighted shift with |b_m|² = (n − m)t, i = c e₁ with |c|² = nt, B₂ = 0, j = 0 lies on the centred level; t < 0 by (B₁*, −B₂*, j*, i*)."
             }
           ]
         },
@@ -1440,9 +1482,9 @@
           "id": "7.2",
           "kind": "definition",
           "name": "TauCeti.IsBogomolnyMonopole",
-          "statement": "On a principal G-bundle over ℝ³, G compact with Ad-invariant inner product: (A, Φ) with ∗F_A = ∇_AΦ and finite ∫(|F_A|² + |∇_AΦ|²). For SU(2) with −½tr: mass lim|Φ|, charge deg Φ/|Φ| on large spheres.",
+          "statement": "On a principal G-bundle over ℝ³, G a compact matrix structure group (closed subgroup of U(N) with Ad-invariant inner product): (A, Φ) with ∗F_A = ∇_AΦ and finite ∫(|F_A|² + |∇_AΦ|²). For SU(2) with −½tr: mass lim|Φ|, charge deg Φ/|Φ| on large spheres.",
           "hypotheses": [
-            "G compact Lie group",
+            "G closed subgroup of U(N)",
             "Ad-invariant inner product (−½tr for SU(2))"
           ],
           "locator": {
@@ -1628,7 +1670,7 @@
         "§1.1",
         "§1.3"
       ],
-      "what": "Structure groups with Ad-invariant inner products and gauge identities on ℝ³."
+      "what": "Compact matrix structure groups (closed subgroups of U(N)) with Ad-invariant inner products, and gauge identities on ℝ³."
     },
     {
       "roadmap": "RealSemisimpleLieGroups",
@@ -1637,7 +1679,7 @@
         "§5.6",
         "§5.8"
       ],
-      "what": "Sp(m, 1) as a matrix group, quotients by discrete subgroups, quaternionic hyperbolic space (planned §5.8)."
+      "what": "Sp(m, 1) as a matrix group, quotients by discrete subgroups, quaternionic hyperbolic space (§5.8)."
     },
     {
       "roadmap": "K3Surfaces",
