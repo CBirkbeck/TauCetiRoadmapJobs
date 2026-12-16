@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbhyankarLemma~2",
+  "head": "6f70bdc4e9052ba2f44e2aedf4cafc10235628a8",
+  "pr": 6636,
+  "folder": "AbhyankarLemma",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 36dba3e. Checked: the changed Needs line of §3.3 (the Tau Ceti instance TauCeti.isRegularRing_of_isRegularLocalRing opened at the pin and compared with Stacks 0AFS; Stacks 0EYG read for the seeded target 3.3); the four cross-roadmap citations of §3.3 resolved at this head; README at the merge base against the head (no layer or item removed); dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; pull request text against the head. Automatic checks: the TeX hit is inside a code span and the three goals files are generated lists in sync (both set aside); eight undeclared names in untouched text are a format note. One small correction: the route and supplier contracts of §3.3 still cite the retired PurityOfBranchLocus §0.3.",
+  "text": "2b83a890a6c2e1d4",
+  "supplier_gaps": "add"
+ }
+}
