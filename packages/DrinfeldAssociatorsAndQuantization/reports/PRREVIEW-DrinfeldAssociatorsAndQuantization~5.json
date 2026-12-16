@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DrinfeldAssociatorsAndQuantization~5",
+  "head": "f52e6d0e8b9be09164d49c462f5bfaaaab3b98fc",
+  "pr": 6420,
+  "folder": "DrinfeldAssociatorsAndQuantization",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 97 changed lines since 76b075d. Checked: the ten remarks of the previous report (R01, R02 repaired; C04 partly, carried as C01); the changed passages of 0.1, 1.1, 1.2, 1.3, 3.1, 3.2, 4.2, 4.3, 4.4 against Etingof-Kazhdan I and VI, Enriquez-Geer and Brochier (12 locators); 4 supplier citations on main; Suggested.lean elaborates with no error or warning, #check of the changed cocycle field; dependency check 0 problems; automatic checks all passed; title and description against the head.",
+  "text": "0d67dd491a0aacc8",
+  "supplier_gaps": "add"
+ }
+}
