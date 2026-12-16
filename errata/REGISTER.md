@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15597 mistakes recorded on the board: 8774 misprints, 4102 errors, 2200 gaps, 521 unparsed bullets.
+15599 mistakes recorded on the board: 8775 misprints, 4102 errors, 2201 gaps, 521 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7250,6 +7250,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Corollary 4.10, pp. 27–28: the source says the conclusions hold when the group acts cocompactly on some closed convex subset; it should be require that subset nonempty, since for a parabolic cyclic group the empty set qualifies; affects a stated result. Found by HigherTeichmullerTheoryDictionary (#34715 at 32f0e22, 2026-12-15, claude fable).
 - **Misprint** at §1.1, printed p. 3, and §2.1, printed p. 16: the source says a subset is properly convex if its closure is convex; it should be also ask the subset to be convex, as its use shows; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at 5c87d45, 2026-12-14, claude fable).
 
+## DHSMB
+
+- **Misprint** at §3.1.1, (3.1), p. 14: the source says the primitive positive roots are all `m` meeting the two inequalities, which admits `m = 0`; it should be require `m ≠ 0`; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 54e1e20, 2026-12-16, claude fable).
+
 ## DI21
 
 - **Error** at Proposition 4.2 proof, printed p. 16 (DI21 lines 696–699): the source says freeness of Kähler differentials makes all W₂ scheme lifts isomorphic; it should be replaced by a cotangent-complex or Hopf argument allowing deformed relations; affects the proof. Found by EnriquesSurfacesAndIntegralNonexistence (#139 at 9db3d35, 2026-10-23, codex gpt-6-astra).
@@ -11945,6 +11949,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## JOY21
 
 - **Gap** at Definition 4.1, p. 68: the source says a graded vertex algebra is given by the vacuum, creation and weak commutativity properties alone; it should be also require translation covariance (or weak associativity), since a commutative algebra with a non-derivation `D` satisfies the three; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 6ecfbf3, 2026-12-16, claude fable).
+- **Gap** at Definition 4.1, p. 68: the source says a graded vertex algebra satisfies the vacuum, creation and weak commutativity axioms only; it should be also require translation covariance, which does not follow; affects a stated result; corrected in print at BLM24 Definition 3.1. Found by DonaldsonThomasTheoryDictionary (#35735 at 54e1e20, 2026-12-16, claude fable).
 
 ## JP-Operator
 
