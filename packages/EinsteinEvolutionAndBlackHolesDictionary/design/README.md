@@ -1,0 +1,1304 @@
+# Roadmap: Einstein evolution and black holes, a dictionary
+
+**Summary.** This roadmap states the objects that research on the Einstein evolution problem and
+on black holes uses to state its theorems. Each is given in the generality those theorems need,
+with elementary facts and computed examples that fix every convention. The objects are:
+
+- the Einstein–scalar field system with a potential, and the Einstein–Maxwell–scalar system with
+  a cosmological constant;
+- spherically symmetric spacetimes, their area radius and Hawking mass, and the reduced equations
+  in double-null gauge;
+- the Kerr–Newman–(anti-)de Sitter family, its Kerr-star charts, the Kerr–Schild, boosted and
+  rotated Kerr families, the Reissner–Nordström–(anti-)de Sitter family and tortoise
+  coordinates;
+- Einstein–matter systems with their initial data, globally hyperbolic, future and maximal
+  developments, characteristic data and developments, and the reduced domain of a spherically
+  symmetric characteristic problem;
+- conformal completions and null infinity, the affine criterion for completeness of null
+  infinity, escape regions, black-hole regions, event horizons and radiation fields;
+- naked singularities and weak null singularities.
+
+Three statements show what the definitions say.
+
+1. **Kerr–Newman–(anti-)de Sitter.** For Ξ = 1 + Λa²/3 > 0 the metric is Lorentzian with
+   determinant −ρ⁴sin²θ/Ξ⁴ and solves the Einstein–Maxwell equations with cosmological constant
+   Λ. The field has Gauss charge e, while e enters the metric as Ξ²e². In Kerr-star coordinates
+   the metric extends analytically across every zero of Δ_r, simple or not, and each such level
+   set of r is a null hypersurface.
+2. **Mass in spherical symmetry.** In double-null gauge the Hawking mass is
+   m = (r/2)(1 + 4Ω⁻²∂_u r ∂_v r) and does not depend on the gauge. For the Einstein–Maxwell
+   system with Λ the renormalised mass m + κ(e² + p²)/(4r) − Λr³/6 is constant, equal to M on
+   Reissner–Nordström–de Sitter.
+3. **Completeness of null infinity.** Along outgoing cones of Schwarzschild the ingoing null
+   geodesics have affine length r₀²/(r₀ − 2M), so null infinity is complete. In Minkowski space
+   with J⁺(0) removed, the lengths are bounded by |u₀|/2, so null infinity is incomplete.
+
+**How it sits in Tau Ceti.** Lorentzian metrics and time orientations come from Tau Ceti, and
+the causal theory, null hypersurfaces and domains of dependence from LorentzianGeometry.
+SemiRiemannianFoundations supplies curvature, warped products, geodesics and extensions.
+Initial data and the constraint equations come from EinsteinConstraintEquations, and asymptotic
+ends from PositiveMass. WaveEquationsOnLorentzianManifolds supplies the Klein–Gordon operator,
+the Hodge star, the Maxwell equations and the Minkowski compactification. The roadmap proves no
+existence, stability or censorship theorem. It is the vocabulary in which those results are
+stated.
+
+**Layer guide.**
+
+- Layer 1 defines the two Einstein–matter systems.
+- Layer 2 defines spherical symmetry and the reduced equations.
+- Layer 3 writes the explicit stationary families and their charts.
+- Layer 4 defines data and developments, Cauchy and characteristic.
+- Layer 5 defines null infinity and the black-hole notions built on it.
+- Layer 6 defines naked and weak null singularities.
+
+## Conventions
+
+- **Spacetimes.** A spacetime is a smooth, connected, Hausdorff, second-countable manifold M
+  without boundary of dimension N = n + 1 ≥ 2, with a smooth Lorentzian metric g
+  (`TauCeti.Manifold.LorentzianMetric`) of signature (−, +, …, +) and a time orientation, as in
+  LorentzianGeometry §3.1. Sources in signature (+, −, −, −) (Hintz 2018, Hintz 2026) are
+  converted by g ↦ −g. This leaves the Christoffel symbols, Ric and the Einstein tensor
+  unchanged, and turns −Λg into +Λg. Witness: de Sitter space of radius 1 has Ric = n g and
+  satisfies G + Λg = 0 with Λ = n(n − 1)/2, so Λ = 3 for N = 4.
+- **Curvature.** Ric(u, v) = tr(w ↦ R(w, u)v), R is the scalar curvature and G = Ric − ½Rg, as
+  in SemiRiemannianFoundations' conventions. Witness: the round unit 2-sphere has Ric = γ.
+- **Couplings.** The Einstein equations are G + Λg = κT, with units in which Newton's constant
+  and the speed of light are 1 and an explicit coupling κ > 0. EinsteinConstraintEquations and
+  An 2025 use κ = 1. Angelopoulos–Kehle–Unger and Hintz use κ = 2. Kommemi and Dafermos 2005 write
+  G = 8πT with the Maxwell stress divided by 4π, which is κ = 2 for the field F; their scalar
+  field is (4π)^(−1/2) times the κ = 2 field. Witness: their Raychaudhuri equation
+  ∂_v(Ω⁻²∂_v r) = −4πrΩ⁻²(∂_vφ)² is the κ = 8π case of the equation (R2) of §2.2.
+- **Wave operator.** WaveEquationsOnLorentzianManifolds writes
+  □_g = −|det g|^(−1/2)∂_μ(|det g|^(1/2)g^(μν)∂_ν). This is minus the operator ∇^μ∇_μ used by the
+  sources. So the sources' Klein–Gordon equation (∇^μ∇_μ − m²)φ = 0 is that roadmap's
+  (□_g + m²)φ = 0. Below, wave equations are written with ∇^μ∇_μ. Witness: on Minkowski space
+  ∇^μ∇_μ = −∂_t² + Δ, while □_g = ∂_t² − Δ.
+- **Hodge star and charges.** The Hodge star is that of WaveEquationsOnLorentzianManifolds
+  §1.3, α ∧ ⋆β = g⁻¹(α, β) vol_g, and the codifferential δ is the one defined there. The Gauss
+  charge of a 2-form F through an oriented closed surface S is (1/4π)∫_S ⋆F, and its magnetic
+  charge is (1/4π)∫_S F. Every formula involving charges names the orientation it uses. Witness:
+  for −D dt² + D⁻¹dr² + r²γ oriented by dt ∧ dr ∧ vol_(S²), ⋆(dt ∧ dr) = −r² vol_(S²). So
+  F = −(e/r²)dt ∧ dr has Gauss charge e.
+- **Maxwell stress.** T^EM(F)_μν = F_μα F_ν^α − ¼g_μν F_αβF^αβ, as in
+  WaveEquationsOnLorentzianManifolds §10.2. Its trace is (1 − N/4)F_αβF^αβ, so it is trace-free
+  only for N = 4. The scalar stress with potential V is
+  T^SF_V(φ) = dφ ⊗ dφ − (½g⁻¹(dφ, dφ) + V(φ))g.
+- **Spheres.** S² is the unit sphere with its round metric γ (`TauCeti.sphereRoundMetric`) and
+  area form vol_(S²), of total area 4π. SO(3) is `Matrix.specialOrthogonalGroup` of `Fin 3` over
+  the reals, acting on S² by rotation.
+- **Double-null gauge.** A double-null chart (u, v) of a 2-dimensional Lorentzian metric writes
+  it as −Ω² du dv with Ω > 0 and ∂_u, ∂_v future-directed. Here du dv is the symmetric product,
+  so g(∂_u, ∂_v) = −Ω²/2 and g⁻¹(du, dv) = −2/Ω². An 2025 and Luk 2012 write
+  −2Ω²(du ⊗ du̲ + du̲ ⊗ du), which is the same metric with v = 4u̲ and the same Ω. Witness:
+  Minkowski space with u = t − r, v = t + r has Ω = 1.
+- **Kerr–Newman parameters.** The charge parameter e of §3.1 is the Gauss charge of the field.
+  Hintz's Q is e, and the filing's Q is Ξe. Witness: for Λ = −3, a = ½, e = 1 one has Ξ = ¾,
+  so Δ_r contains Ξ²e² = 9/16 while the field has Gauss charge 1.
+- **Extensions.** An extension of a spacetime is a smooth isometric embedding into a connected
+  Hausdorff manifold of the same dimension with a Lorentzian metric of a stated regularity,
+  whose image is not everything, as in SemiRiemannianFoundations §2.7. That section has the
+  classes C^l; §6.2 adds the locally Lipschitz classes. Witness: the inclusion of
+  {t < x} into Minkowski space is a C^∞-extension.
+
+## Layer 1: Einstein–matter systems
+
+### 1.1 The Einstein–scalar field system
+
+Let (M, g) be a spacetime of dimension n + 1 ≥ 3, κ > 0 a coupling and V : ℝ → ℝ a smooth
+potential. A pair (g, φ) with φ ∈ C^∞(M) solves the *Einstein–scalar field system* with coupling
+κ and potential V if
+
+- G = κT^SF_V(φ), that is, G = κ(dφ ⊗ dφ − (½g⁻¹(dφ, dφ) + V(φ))g); and
+- ∇^μ∇_μφ = V′(φ), which is □_gφ + V′(φ) = 0 in the sign of WaveEquationsOnLorentzianManifolds.
+
+The massless system is V = 0. A constant potential V ≡ c is a cosmological constant Λ = κc with
+a massless field. Prove:
+
+- **Trace form.** The metric equation holds if and only if
+  Ric = κ(dφ ⊗ dφ + (2V(φ)/(n − 1))g). Its trace is R = κ(g⁻¹(dφ, dφ) + 2(n + 1)V(φ)/(n − 1)).
+- **Divergence.** ∇^μT^SF_V(φ)_μν = (∇^μ∇_μφ − V′(φ))∂_νφ. So if the metric equation holds, the
+  contracted Bianchi identity (SemiRiemannianFoundations §2.5) gives the wave equation on the
+  closure of the open set where dφ ≠ 0.
+
+Route: the trace of T^SF_V(φ) is −((n − 1)/2)g⁻¹(dφ, dφ) − (n + 1)V(φ), and the trace of G is
+−((n − 1)/2)R. Then Ric = G + ½Rg. For the divergence, expand ∇^μ(∂_μφ∂_νφ),
+∇_ν(½g⁻¹(dφ, dφ)) = ∂^μφ∇_ν∂_μφ and ∇_ν V(φ) = V′(φ)∂_νφ.
+
+*Needs:* SemiRiemannianFoundations §2.5; LorentzianGeometry §2.1, §3.1, §4.1;
+WaveEquationsOnLorentzianManifolds §1.3 (the sign of □_g); EinsteinConstraintEquations §1.1,
+§11.1 (Checks).
+
+**Checks.**
+
+- V = 0: R = κg⁻¹(dφ, dφ) and the metric equation is Ric = κ dφ ⊗ dφ.
+- Scaling: for c ≠ 0, (g, φ) solves the system with (κ, V) if and only if (g, cφ) solves it with
+  (κ/c², V_c), V_c(s) = c²V(s/c). Indeed T^SF_(V_c)(cφ) = c²T^SF_V(φ) and V_c′(cφ) = cV′(φ).
+- Constant fields: φ ≡ φ₀ solves the wave equation only if V′(φ₀) = 0, and then the metric
+  equation is G + κV(φ₀)g = 0, the vacuum equation of SemiRiemannianFoundations §2.5 with
+  Λ = κV(φ₀). For V(s) = s² the constant φ₀ = 1 solves nothing (V′(1) = 2). A definition without
+  the wave equation would accept it with Λ = κ.
+- Induced sources: let κ = 1, n ≥ 3, and let Σ be a spacelike hypersurface with future unit
+  normal ν, Ψ = φ|_Σ and π = ν(φ). Then g⁻¹(dφ, dφ) = −π² + |dΨ|², and the normal–normal and
+  normal–tangential components of T^SF_V(φ) are μ = ½(π² + |dΨ|²) + V(Ψ) and J = π dΨ. These are
+  the sources of EinsteinConstraintEquations §11.1, with the sign of k and of J used in its §1.1.
+- In spherical symmetry the vv-component is ∂_v(Ω⁻²∂_v r) = −(κ/2)rΩ⁻²(∂_vφ)², the equation (R2)
+  of §2.2.
+
+### 1.2 The Einstein–Maxwell–scalar system
+
+Let (M, g) be a spacetime of dimension n + 1 ≥ 3, κ > 0, Λ ∈ ℝ and V a smooth potential. A
+triple (g, F, φ), with F a 2-form and φ a function, solves the *Einstein–Maxwell–scalar system*
+with parameters (κ, Λ, V) if:
+
+- G + Λg = κ(T^EM(F) + T^SF_V(φ));
+- dF = 0 and δF = 0, Maxwell's equations without current in the local form of
+  WaveEquationsOnLorentzianManifolds §10.4, on a spacetime that need not be globally hyperbolic;
+- ∇^μ∇_μφ = V′(φ).
+
+The scalar field is neutral: it does not couple to F. The system of Angelopoulos–Kehle–Unger is
+(κ, Λ, V) = (2, 0, 0), the Einstein–Maxwell–Λ system of Hintz is (2, Λ, ·) with φ = 0, and the
+system of Kommemi with a neutral field is (2, 0, 0) after the rescaling of the Conventions.
+Prove:
+
+- **Trace form in dimension 4.** For N = 4, T^EM(F) is trace-free, R = κg⁻¹(dφ, dφ) + 4(κV(φ) + Λ),
+  and the metric equation is Ric = κ(T^EM(F) + dφ ⊗ dφ) + (Λ + κV(φ))g.
+- **Consistency.** If dF = 0 and δF = 0, then T^EM(F) is divergence-free (§10.4), so the metric
+  equation and the contracted Bianchi identity give the scalar wave equation where dφ ≠ 0, as in
+  §1.1.
+- **Spherical fields.** On a warped product Q × S² with metric −Ω² du dv + r²γ, oriented by
+  du ∧ dv ∧ vol_(S²), every SO(3)-invariant 2-form is f du ∧ dv + q vol_(S²) with f, q functions
+  on Q. It satisfies Maxwell's equations if and only if q is a constant p and r²Ω⁻²f is a
+  constant −e/2, that is,
+  F = −(Ω²e/(2r²)) du ∧ dv + p vol_(S²). Then ⋆F = e vol_(S²) + (pΩ²/(2r²)) du ∧ dv, so every
+  symmetry sphere has Gauss charge e and magnetic charge p.
+
+Route: tr T^EM(F) = (1 − N/4)F_αβF^αβ, and the trace computation of §1.1 with Λ. For spherical
+fields, ⋆(du ∧ dv) = −(2r²/Ω²)vol_(S²) and ⋆vol_(S²) = (Ω²/(2r²))du ∧ dv. The form
+d(f du ∧ dv) vanishes because df lies in the span of du and dv, and d(q vol_(S²)) = dq ∧ vol_(S²).
+
+*Needs:* §1.1; WaveEquationsOnLorentzianManifolds §1.3 (Hodge star, codifferential), §10.2,
+§10.4; SemiRiemannianFoundations §2.5, §2.6; EinsteinConstraintEquations §11.3 (Checks).
+
+**Checks.**
+
+- N = 4 with (κ, Λ, V) = (2, 0, 0): R = 2g⁻¹(dφ, dφ) and Ric = 2(dφ ⊗ dφ + T^EM(F)).
+- F = 0 gives §1.1 with the potential V + Λ/κ.
+- Dimension: on Minkowski space ℝ^(1,2), F = dt ∧ dx has F_αβF^αβ = −2 and
+  tr T^EM(F) = ¼ · (−2) = −½ ≠ 0, so the dimension-4 trace form fails for N = 3.
+- Spherical field: T^EM_uu = T^EM_vv = 0, T^EM_uv = Ω²(e² + p²)/(4r⁴),
+  T^EM_AB = ((e² + p²)/(2r²))γ_AB and F_αβF^αβ = 2(p² − e²)/r⁴. The trace is
+  2g^(uv)T^EM_uv + r⁻²γ^(AB)T^EM_AB = −(e² + p²)/r⁴ + (e² + p²)/r⁴ = 0.
+- Because T^EM_uu = 0, the uu- and vv-components in spherical symmetry are the Raychaudhuri
+  equations (R1), (R2) of §2.2, with no electromagnetic term.
+- Charge signs: Kommemi's electric charge Q_e = 2r²Ω⁻²F_uv (his (16)) is −e for the spherical
+  field above, while his magnetic charge Q_m, defined by F_θφ = Q_m sinθ, is p. The metric
+  equations see only e² + p², so the sign matters only when charges are compared.
+- Induced sources: let N = 4 and κ = 1 (rescale F ↦ √2F, φ ↦ √2φ, V ↦ 2V(·/√2) from κ = 2). On a
+  spacelike hypersurface Σ with future unit normal ν, put E = ι*(ι_νF) and let B_m be the vector
+  field with ι_(B_m)vol_Σ = ι*F. Then T^EM(ν, ν) = ½(|E|² + |B_m|²) and
+  T^EM(ν, X) = (E × B_m)^♭(X) for X tangent to Σ. With the scalar part of §1.1, the sources are
+  those of EinsteinConstraintEquations §11.3 plus those of its §11.1. The cross product and vol_Σ
+  change sign together with the orientation of Σ, so J does not depend on it.
+
+### Examples
+
+The massless Einstein–scalar field; constant fields with V′(φ₀) = 0 (Λ-vacuum); the
+spherically symmetric Maxwell field with electric and magnetic charge. The explicit solutions
+are in Layer 3.
+
+### Dependencies
+
+SemiRiemannianFoundations §2.5–§2.6; LorentzianGeometry §2.1, §3.1, §4.1;
+WaveEquationsOnLorentzianManifolds §1.3, §10.2, §10.4; EinsteinConstraintEquations §1.1, §11.1,
+§11.3.
+
+## Layer 2: spherical symmetry
+
+### 2.1 Spherically symmetric spacetimes
+
+A *spherically symmetric spacetime* is a spacetime (M, g) of dimension 4 with a smooth action of
+SO(3) by isometries such that every orbit is either a point or a spacelike embedded 2-sphere
+whose induced metric is r²γ for some r > 0. The *centre* Γ is the set of fixed points. The *area
+radius* is r(p) = (Area(SO(3)·p)/4π)^(1/2), with r = 0 on Γ. On M ∖ Γ the *Hawking mass* is
+m = (r/2)(1 − g⁻¹(dr, dr)). A *spherically symmetric solution* of §1.1 or §1.2 is one whose
+fields are SO(3)-invariant. For a solution of §1.2 with charges (e, p) (the Prove list of §1.2)
+the *renormalised mass* is ϖ = m + κ(e² + p²)/(4r), and with a cosmological constant the
+*Λ-renormalised mass* is ϖ_Λ = ϖ − Λr³/6. Prove:
+
+- **Orientation.** SO(3) is connected, so it preserves the time orientation.
+- **Isotropy.** Off the centre every isotropy group is conjugate to SO(2), and it acts trivially on
+  the normal plane N_p = (T_p(SO(3)·p))^⊥, which is timelike.
+- **Local warped product.** Q = (M ∖ Γ)/SO(3) is a smooth 2-manifold with a unique Lorentzian
+  metric g_Q making the projection π a semi-Riemannian submersion on the normal planes. r is
+  smooth on M ∖ Γ and descends to Q. Over every contractible open W ⊆ Q, π⁻¹(W) is
+  SO(3)-equivariantly isometric to the warped product W × S² with metric g_Q + r²γ of
+  SemiRiemannianFoundations §2.6. Q inherits the time orientation.
+- **Mass in the quotient.** m = (r/2)(1 − g_Q⁻¹(dr, dr)), and m depends only on the point of Q.
+
+Route: a 2-dimensional orbit SO(3)/H that is a sphere has H closed, 1-dimensional and connected,
+hence conjugate to SO(2). The image of H in the isometries of the Lorentzian plane N_p is
+compact and connected. The compact subgroups of O(1, 1) are finite, so the image is trivial. The
+fixed-point component F_p of H through p is totally geodesic, since isometries map geodesics to
+geodesics (SemiRiemannianFoundations §3.2), and its tangent space is N_p. The map
+F_p × SO(3)/H → M, (q, AH) ↦ A·q, is well defined because H fixes F_p pointwise. It is
+equivariant, its differential is an isomorphism, and it pulls g back to g_(F_p) + r²γ, because
+N ⊥ orbits and the orbits are round. Over a contractible base the S²-bundle with structure group
+SO(3) is trivial.
+
+*Needs:* §1.2 (charges); LorentzianGeometry §2.1–§2.2, §3.1; SemiRiemannianFoundations §2.6,
+§3.2; Tau Ceti `TauCeti.sphereRoundMetric`; Mathlib `Matrix.specialOrthogonalGroup`, `MulAction`.
+
+**Checks.**
+
+- Minkowski space ℝ^(1,3) with rotations of the spatial factor: Γ = {x = 0}, r = |x|,
+  g⁻¹(dr, dr) = 1 and m = 0.
+- The Schwarzschild exterior of LorentzianGeometry §2.2 with mass M > 0: the spheres {t, r fixed}
+  have area 4πr², g⁻¹(dr, dr) = 1 − 2M/r, and m ≡ M.
+- De Sitter static patch −(1 − r²)dt² + (1 − r²)⁻¹dr² + r²γ, r < 1 (Λ = 3): m = r³/2 and
+  ϖ_Λ = m − Λr³/6 = 0.
+- Reissner–Nordström (§3.5): m = M − e²/(2r) and ϖ ≡ M for κ = 2.
+- Product form: M = Q × S² with g = g_Q + r²γ, r > 0, and SO(3) acting on S², is spherically
+  symmetric with Γ = ∅ and quotient Q. This is the setting of Angelopoulos–Kehle–Unger §2.1.1.
+- Real projective orbits are excluded. SO(3) acts isometrically on the flat spacetime
+  ℝ × (ℝ³ ∖ {0})/{±1}, with orbits ℝP² of area 2π|x|². A definition asking only for
+  2-dimensional orbits would accept it, with r = |x|/√2, g⁻¹(dr, dr) = ½ and m = r/4 ≠ 0 on a
+  flat spacetime.
+
+### 2.2 Spherical double-null gauge and the reduced equations
+
+Let (M, g) be spherically symmetric and W ⊆ Q open. A *double-null chart* on W is a chart (u, v)
+of W in which g_Q = −Ω² du dv (Conventions), so that g = −Ω² du dv + r²γ on π⁻¹(W). The level
+sets of u and of v are SO(3)-invariant null hypersurfaces, and (u, v) is a double null foliation
+in the sense of LorentzianGeometry §4.2: g⁻¹(du, du) = g⁻¹(dv, dv) = 0 and
+g⁻¹(du, dv) = −2/Ω² < 0. Prove:
+
+- **Existence and gauge.** Every point of Q has a double-null chart. If (u, v) is a double-null
+  chart on W and (u, v)(W) is a product of intervals, the double-null charts on W are
+  (f(u), h(v)) and (h(v), f(u)) with f, h strictly increasing, and in both cases
+  Ω̃² = Ω²/(f′(u)h′(v)).
+- **Hawking mass.** m = (r/2)(1 + 4Ω⁻²∂_u r ∂_v r), which is invariant under the gauge changes.
+- **Reduced equations.** Let F = −(Ω²e/(2r²)) du ∧ dv + p vol_(S²) with e, p ∈ ℝ, and let φ be a
+  function on W. Then (g, F, φ) solves §1.2 with parameters (κ, Λ, V) on π⁻¹(W) if and only if:
+  - (R1) ∂_u(Ω⁻²∂_u r) = −(κ/2)rΩ⁻²(∂_uφ)²;
+  - (R2) ∂_v(Ω⁻²∂_v r) = −(κ/2)rΩ⁻²(∂_vφ)²;
+  - (R3) ∂_u∂_v r = (Ω²/(4r))(κ(e² + p²)/(2r²) + (Λ + κV(φ))r² − 2m/r);
+  - (R4) ∂_u∂_v log Ω² = −κ∂_uφ ∂_vφ − κΩ²(e² + p²)/(2r⁴) + Ω²m/r³;
+  - (R5) ∂_u∂_v(rφ) = φ ∂_u∂_v r − (Ω²r/4)V′(φ).
+
+  The case F = 0 (e = p = 0) is the reduction of §1.1.
+- **Mass equations.** For solutions,
+  ∂_v ϖ_Λ = −κr²Ω⁻²∂_u r (∂_vφ)² + (κ/2)V(φ)r²∂_v r, and the same with u and v exchanged.
+
+Route: the nonzero Ricci components of −Ω² du dv + r²γ are
+Ric_uu = −(2/r)Ω²∂_u(Ω⁻²∂_u r), Ric_vv = −(2/r)Ω²∂_v(Ω⁻²∂_v r),
+Ric_uv = −∂_u∂_v log Ω² − (2/r)∂_u∂_v r and
+Ric_AB = (1 + 4rΩ⁻²∂_u∂_v r + 4Ω⁻²∂_u r ∂_v r)γ_AB. Compare them with the trace form of §1.2 and the
+spherical stress of its Checks. The uA-components and the trace-free AB-components vanish on
+both sides by symmetry. The scalar wave operator is
+∇^μ∇_μφ = −(4/(rΩ²))(∂_u∂_v(rφ) − φ∂_u∂_v r). The mass equations follow by differentiating m and
+substituting (R2) and (R3).
+
+*Needs:* §1.1, §1.2, §2.1; LorentzianGeometry §4.2, §8.2; SemiRiemannianFoundations §2.6.
+
+**Checks.**
+
+- Gauge: under (f(u), h(v)), Ω⁻² gains the factor f′h′ while ∂_u r ∂_v r loses it, so m is
+  unchanged. If Ω² were multiplied by f′h′ instead, m would change.
+- Minkowski space: u = t − r, v = t + r, Ω = 1, r = (v − u)/2, ∂_u∂_v r = 0 and
+  m = (r/2)(1 + 4(−½)(½)) = 0.
+- Schwarzschild with tortoise coordinates (§3.4): Ω² = D = 1 − 2M/r and ∂_v r = −∂_u r = D/2.
+  Then m = M, ∂_u∂_v r = −DM/(2r²), which is (R3), and ∂_u∂_v log D = DM/r³, which is (R4).
+- Raychaudhuri: L = Ω⁻²∂_v is an affinely parametrised null geodesic field, the spheres have
+  expansion θ = 2Ω⁻²∂_v r/r along it and no shear, and L(θ) = −θ²/2 − Ric(L, L). This is
+  LorentzianGeometry §8.2 for null congruences in dimension 4, and with Ric(L, L) = κΩ⁻⁴(∂_vφ)²
+  it is (R2).
+- Reissner–Nordström–de Sitter (§3.5): with φ = 0 the mass equations give ϖ_Λ ≡ M.
+
+### Examples
+
+Minkowski space with its rotations; the Schwarzschild exterior; the de Sitter static patch;
+products Q × S² as in Angelopoulos–Kehle–Unger.
+
+### Dependencies
+
+§1.1–§1.2; LorentzianGeometry §2.1–§2.2, §3.1, §4.2, §8.2; SemiRiemannianFoundations §2.6, §3.2;
+Tau Ceti `TauCeti.sphereRoundMetric`; Mathlib `Matrix.specialOrthogonalGroup`.
+
+## Layer 3: explicit stationary families
+
+Throughout this layer (θ, φ) are spherical coordinates on S², and charts with θ ∈ {0, π} are
+completed by the polar-regular coordinates (sinθ cos φ, sinθ sin φ) near each pole.
+
+### 3.1 Kerr–Newman–(anti-)de Sitter metrics in Boyer–Lindquist form
+
+Let (M, a, e, Λ) ∈ ℝ⁴ with Ξ = 1 + Λa²/3 > 0, and put
+
+- ρ² = r² + a²cos²θ, Δ_θ = 1 + (Λa²/3)cos²θ;
+- Δ_r = (r² + a²)(1 − Λr²/3) − 2Mr + Ξ²e²;
+- α = dt − a sin²θ dφ and β = a dt − (r² + a²)dφ.
+
+On the open set {ρ²Δ_r ≠ 0} of ℝ_t × ℝ_r × S², the *Kerr–Newman–(anti-)de Sitter metric* and its
+potential are
+
+g = −(Δ_r/(Ξ²ρ²))α² + (ρ²/Δ_r)dr² + (ρ²/Δ_θ)dθ² + (Δ_θ sin²θ/(Ξ²ρ²))β², A = −(er/ρ²)α,
+
+and F = dA. A *Boyer–Lindquist block* is a connected component of {ρ²Δ_r ≠ 0}. Kerr–Newman is
+Λ = 0, Kerr–(anti-)de Sitter is e = 0, and Kerr is e = Λ = 0. Prove:
+
+- **Lorentzian.** Δ_θ ≥ min(1, Ξ) > 0. In the coframe (α, dr, dθ, β) the metric is diagonal with
+  entries −Δ_r/(Ξ²ρ²), ρ²/Δ_r, ρ²/Δ_θ, Δ_θ sin²θ/(Ξ²ρ²), so it has exactly one negative entry
+  whatever the sign of Δ_r. Since α ∧ β = −ρ² dt ∧ dφ, det g = −ρ⁴sin²θ/Ξ⁴ in the coordinates
+  (t, r, θ, φ).
+- **Axis.** The metric and A extend analytically across θ ∈ {0, π} in the polar-regular chart,
+  with φ of period 2π. Near θ = 0 the (θ, φ)-part at fixed (t, r) tends to
+  ((r² + a²)/Ξ)(dθ² + θ²dφ²).
+- **Field equations.** (g, F, 0) solves the Einstein–Maxwell–scalar system of §1.2 with
+  (κ, Λ, V) = (2, Λ, 0) on every block.
+- **Radial gradient.** g⁻¹(dr, dr) = Δ_r/ρ².
+- **Charges.** Every sphere {t, r fixed} in a block, oriented by dθ ∧ dφ, has Gauss charge e and
+  magnetic charge 0.
+- **Time orientation.** On a block with Δ_r > 0, the field (r² + a²)∂_t + a∂_φ has α-component
+  ρ² and β-component 0, so it is timelike with g-length −Δ_rρ²/Ξ². Such blocks are time-oriented
+  by it. Blocks with Δ_r < 0 are oriented as in §3.2.
+- **Sense of rotation.** (t, r, θ, φ) ↦ (t, r, θ, −φ) pulls the metric with parameter a back to
+  the one with parameter −a.
+
+Route: Carter's orthonormal coframe e⁰ = (|Δ_r|^(1/2)/(Ξρ))α, e¹ = (ρ/|Δ_r|^(1/2))dr,
+e² = (ρ/Δ_θ^(1/2))dθ, e³ = (Δ_θ^(1/2)sinθ/(Ξρ))β. In it F has only e⁰ ∧ e¹ and e² ∧ e³ components,
+each a multiple of Ξe, so T^EM(F) carries Ξ²e², which is the charge term of Δ_r. The integral of
+⋆F over a sphere carries the factor 1/Ξ from e² ∧ e³ restricted to it, so the Gauss charge is e.
+The Ricci tensor in this coframe is a standard computation (Hintz 2018 §3.2).
+
+*Needs:* §1.2; LorentzianGeometry §2.1–§2.2, §3.1; SemiRiemannianFoundations §2.5;
+WaveEquationsOnLorentzianManifolds §1.3 (Hodge star).
+
+**Checks.**
+
+- a = e = Λ = 0: Ξ = 1, Δ_r = r²(1 − 2M/r), β² = r⁴dφ², and g = −(1 − 2M/r)dt² +
+  (1 − 2M/r)⁻¹dr² + r²γ. On r > 2M with M > 0 this is the Schwarzschild exterior of
+  LorentzianGeometry §2.2.
+- M = e = Λ = 0: the map x + iy = (r² + a²)^(1/2)sinθ e^(iφ), z = r cosθ takes {r > 0}
+  diffeomorphically onto ℝ³ minus the closed disc {z = 0, x² + y² ≤ a²}, and pulls the Minkowski
+  metric back to g.
+- M = a = e = 0, Λ = 3: Ξ = 1, Δ_r = r²(1 − r²), and g = −(1 − r²)dt² + (1 − r²)⁻¹dr² + r²γ on
+  0 < r < 1. The map X₀ = (1 − r²)^(1/2)sinh t, X₄ = (1 − r²)^(1/2)cosh t, (X₁, X₂, X₃) = rω
+  lands in −X₀² + X₁² + X₂² + X₃² + X₄² = 1 and is the static patch of LorentzianGeometry §2.2's
+  de Sitter space of radius 1.
+- For Schwarzschild, g⁻¹(dr, dr) = 1 − 2M/r.
+- Charge normalisation: Λ = −3, a = ½, e = 1 give Ξ = ¾. Then Δ_r = (r² + ¼)(1 + r²) − 2Mr + 9/16
+  and the Gauss charge is 1. The filing's form would put 1 in place of 9/16.
+- Ξ ≤ 0 is excluded: Λ = −3, a = 1 gives Ξ = 0, and the coefficients 1/Ξ² are undefined.
+- Axis normalisation: with 1/ρ² in place of 1/(Ξ²ρ²) in front of β², the (θ, φ)-part near θ = 0
+  would tend to ((r² + a²)/Ξ)dθ² + Ξ(r² + a²)θ²dφ², a cone of angle 2πΞ. It is singular unless
+  Ξ = 1.
+
+### 3.2 Kerr-star charts
+
+Keep the parameters of §3.1 and put α_* = dv − a sin²θ dφ_* and β_* = a dv − (r² + a²)dφ_*. The
+*ingoing Kerr-star metric* on the open set {ρ² ≠ 0} of ℝ_v × ℝ_r × S² is
+
+g_* = −(Δ_r/(Ξ²ρ²))α_*² + (2/Ξ)α_* dr + (ρ²/Δ_θ)dθ² + (Δ_θ sin²θ/(Ξ²ρ²))β_*²,
+
+with potential A_* = −(er/ρ²)α_* and F_* = dA_*. On a Boyer–Lindquist block whose r-interval is
+I, a *Kerr-star chart* is (v, r, θ, φ_*) = (t + T(r), r, θ, φ + P(r)) with
+T′ = Ξ(r² + a²)/Δ_r and P′ = Ξa/Δ_r on I. Different primitives translate v and φ_*. Prove:
+
+- **Extension.** g_* is an analytic Lorentzian metric on {ρ² ≠ 0}, with
+  det g_* = −ρ⁴sin²θ/Ξ⁴ in (v, r, θ, φ_*), extended across the axis as in §3.1. Each Kerr-star chart
+  maps its block onto {r ∈ I, ρ² ≠ 0} and pulls (g_*, F_*) back to (g, F). So (g_*, F_*, 0) solves §1.2 with
+  (2, Λ, 0) on all of {ρ² ≠ 0}, across every zero of Δ_r, simple or not.
+- **Horizons.** g_*⁻¹(dr, dr) = Δ_r/ρ², so for every zero r₀ of Δ_r the hypersurface {r = r₀} is
+  null.
+- **Principal null direction.** ∂_r is null. The field
+  X = (r² + a²)∂_v + a∂_(φ_*) − Ξ⁻¹(1 + Δ_r²)∂_r is timelike on {ρ² ≠ 0}. The time orientation
+  it defines agrees with that of every block with Δ_r > 0, and −∂_r is future-directed.
+- **Outgoing charts.** With u = t − T(r) and φ_♯ = φ − P(r) the same formula holds with
+  α_♯ = du − a sin²θ dφ_♯ and the cross term −(2/Ξ)α_♯ dr. It extends the blocks across the zeros
+  of Δ_r in the other time direction.
+
+Route: on a block, α = α_* − (Ξρ²/Δ_r)dr and β = β_*. Substituting into §3.1, the dr² terms cancel.
+The change of coordinates is triangular with unit diagonal, so the determinant is unchanged.
+A − A_* = (Ξer/Δ_r)dr is closed. The Einstein–Maxwell equations hold on the dense set
+{Δ_r ≠ 0} and extend by continuity. g_*(X, X) = −(ρ²/Ξ²)(Δ_r + 2(1 + Δ_r²)) < 0, since
+1 + x² + x/2 > 0 for all real x. g_*(X, −∂_r) = −ρ²/Ξ < 0.
+
+*Needs:* §3.1; LorentzianGeometry §3.1, §4.2; Mathlib `HasDerivAt`,
+`intervalIntegral.integral_eq_sub_of_hasDerivAt`.
+
+**Checks.**
+
+- a = e = Λ = 0: g_* = −(1 − 2M/r)dv² + 2dv dr + r²γ, the ingoing Eddington–Finkelstein form,
+  smooth on r > 0.
+- e = Λ = 0: g_* is Chen–Klainerman's ingoing form (2.10), after expanding β_* = aα_* − ρ²dφ_*.
+- No simple root is needed. Extremal Reissner–Nordström, M = e = 1 and a = Λ = 0, has
+  Δ_r = (r − 1)², a double root. Here g_* = −(1 − 1/r)²dv² + 2dv dr + r²γ is smooth across r = 1,
+  and {r = 1} is null. Requiring Δ_r′(r₀) ≠ 0 would exclude the extremal horizon studied by
+  Angelopoulos–Kehle–Unger.
+- De Sitter, M = a = e = 0 and Λ = 3: g_* = −(1 − r²)dv² + 2dv dr + r²γ is smooth across the
+  cosmological horizon r = 1.
+- ∂_v and ∂_(φ_*) are Killing, so changing the primitives T, P by constants is an isometry.
+
+### 3.3 The Kerr family and its Kerr–Schild, boosted and rotated forms
+
+**Kerr.** Kerr is e = Λ = 0, with Δ = r² − 2Mr + a². It is *subextremal* if |a| < M, *extremal*
+if |a| = M > 0 and *superextremal* if |a| > M. In the subextremal case
+r_± = M ± (M² − a²)^(1/2). The exterior is r > r₊ and the interior is r₋ < r < r₊, time-oriented by
+§3.2 so that −∂_r is future-directed. The Kerr-star metric extends the exterior across r₊ for
+|a| ≤ M, and the interior across r₋ for 0 < |a| < M. For a = 0, r₋ = 0 is where ρ² = 0.
+
+**Kerr–Schild form.** Let η = −dt̄² + dx² + dy² + dz² on ℝ⁴ and D_a = {z = 0, x² + y² ≤ a²}. On
+ℝ × (ℝ³ ∖ D_a), let r > 0 solve (x² + y²)/(r² + a²) + z²/r² = 1, and put
+
+ℓ = dt̄ + (r(x dx + y dy) + a(y dx − x dy))/(r² + a²) + (z/r)dz and
+g_KS = η + (2Mr³/(r⁴ + a²z²)) ℓ ⊗ ℓ.
+
+**Boosted family.** For a proper orthochronous Poincaré map P(x) = Lx + c of ℝ^(1,3) (L a linear
+isometry preserving the time cone, LorentzianGeometry §1.2), the boosted Kerr metric is P*g_KS on
+P⁻¹(ℝ × (ℝ³ ∖ D_a)).
+
+**Rotated family.** For a⃗ ∈ ℝ³ with Ξ = 1 + Λ|a⃗|²/3 > 0, the rotated
+Kerr–Newman–(anti-)de Sitter metric is R*g, where g has parameter |a⃗|, R ∈ SO(3) maps e₃ to
+a⃗/|a⃗|, and R acts on the S²-factor of (t, r, ω). For a⃗ = 0 it is g. This is the parametrisation of
+Hintz–Vasy (3.1). Prove:
+
+- **Kerr–Schild.** r is smooth on ℝ³ ∖ D_a, and ℓ is null for η and for g_KS. The map Ψ given by
+  t̄ = v − r, x + iy = (r + ia)e^(iφ_*)sinθ, z = r cosθ is a diffeomorphism from {r > 0} onto
+  ℝ × (ℝ³ ∖ D_a). It satisfies Ψ*ℓ = α_* and Ψ*g_KS = g_*, the Kerr-star metric of §3.2 with
+  e = Λ = 0.
+- **Boosts.** P*g_KS = η + (2Mr³/(r⁴ + a²z²))∘P (P*ℓ) ⊗ (P*ℓ), with P*ℓ null for η. So every
+  boosted Kerr metric is of Kerr–Schild form and isometric to Kerr.
+- **Rotations.** R*g depends only on R e₃, because ∂_φ is Killing. For a⃗ = a e₃ with a < 0 it is the
+  §3.1 metric with parameter a, through the rotation by π about the first axis,
+  (θ, φ) ↦ (π − θ, −φ).
+
+Route: Ψ*η is the M = 0 case of g_*. The function 2Mr³/(r⁴ + a²z²) pulls back to 2Mr/ρ², which is
+the difference of g_* at mass M and at mass 0 divided by α_*². For a null one-form ℓ,
+(η + fℓ ⊗ ℓ)⁻¹ = η⁻¹ − fℓ^♯ ⊗ ℓ^♯.
+
+*Needs:* §3.1, §3.2; LorentzianGeometry §1.2, §2.2; Tau Ceti `TauCeti.minkowskiForm`.
+
+**Checks.**
+
+- a = 0: r = |x| and ℓ = dt̄ + dr, so with v = t̄ + r, g_KS = −(1 − 2M/r)dv² + 2dv dr + r²γ, the
+  Schwarzschild form of §3.2.
+- At (v, r, θ, φ_*) = (0.3, 1, π/2, 0) with a = 1, Ψ*ℓ = dv − dφ_* = α_* and Ψ*η equals g_* with
+  M = 0. With Visser's x + iy = (r − ia)e^(iφ)sinθ (his (34)) kept together with the term
+  +a(y dx − x dy), the pull-back of ℓ at that point is dv − dr − dφ, which is not α_*. The
+  consistent pairs are (r + ia) with +a(y dx − x dy), used here, and (r − ia) with −a(y dx − x dy),
+  which gives the metric with parameter −a.
+- The identity Poincaré map gives Kerr, and a translation P(x) = x + (s, 0, 0, 0) gives the same
+  metric in t̄ − s.
+- Subextremal values: M = 1, a = 0.6 give r_± = 1 ± 0.8.
+
+### 3.4 Tortoise coordinates
+
+Let I ⊆ (0, ∞) be an open interval, D : I → ℝ smooth with no zero, and
+g = −D dt² + D⁻¹dr² + r²γ on ℝ × I × S². A *tortoise coordinate* is a primitive r_* of 1/D on I.
+It is unique up to an additive constant. Put u = t − r_* and v = t + r_*. Prove:
+
+- g = −D du dv + r²γ. For D > 0, (u, v) is a double-null chart of §2.2 with Ω² = D, and ∂_u, ∂_v
+  are future-directed for the orientation of ∂_t. For D < 0, ∂_u and ∂_v lie in opposite time
+  cones, and (−u, v) or (u, −v), whichever has both fields future-directed, is a double-null
+  chart with Ω² = −D.
+- In (v, r), g = −D dv² + 2dv dr + r²γ (ingoing Eddington–Finkelstein), and in (u, r),
+  g = −D du² − 2du dr + r²γ (outgoing).
+- With the convention v = ½(t + r_*), u = ½(t − r_*) of Angelopoulos–Kehle–Unger,
+  g = −4D du dv + r²γ, and the ingoing form is −4D dv² + 4dv dr + r²γ.
+
+Route: dt ∓ dr/D and the identity −D dt² + D⁻¹dr² = −D(dt − dr_*)(dt + dr_*).
+
+*Needs:* §2.2; LorentzianGeometry §2.2; Mathlib `Real.log`, `HasDerivAt`.
+
+**Checks.**
+
+- Schwarzschild, D = 1 − 2M/r on (2M, ∞): r_* = r + 2M log(r − 2M), since
+  1 + 2M/(r − 2M) = r/(r − 2M).
+- M = e = 0, D = 1: r_* = r.
+- Subextremal Reissner–Nordström, D = (r − r₊)(r − r₋)/r² on (r₊, ∞):
+  r_* = r + (r₊²/(r₊ − r₋))log(r − r₊) − (r₋²/(r₊ − r₋))log(r − r₋), by partial fractions of
+  r²/((r − r₊)(r − r₋)).
+- Extremal, D = (1 − M/r)² on (M, ∞): r_* = r + 2M log(r − M) − M²/(r − M), since
+  ((r − M)² + 2M(r − M) + M²)/(r − M)² = r²/(r − M)².
+- Asymptotics: r_* → −∞ at a simple or double root, and r_* = r + 2M log r + O(1) as r → ∞ when
+  D = 1 − 2M/r + O(r⁻²).
+- Negative mass, D = 1 + 2|M|/r on (0, ∞): r_* = r − 2|M| log(r + 2|M|), which stays finite,
+  −2|M| log(2|M|), as r → 0.
+
+### 3.5 The Reissner–Nordström–(anti-)de Sitter family
+
+For (M, e, Λ) ∈ ℝ³ put D(r) = 1 − 2M/r + e²/r² − Λr²/3 on (0, ∞). The
+*Reissner–Nordström–(anti-)de Sitter metric* is g = −D dt² + D⁻¹dr² + r²γ on ℝ × I × S², for each
+interval I of {D ≠ 0}, with the Coulomb field F = −(e/r²)dt ∧ dr = dA, A = −(e/r)dt. It is the
+a = 0 member of §3.1: Ξ = 1, Δ_r = r²D and α = dt. Reissner–Nordström is Λ = 0, which is:
+
+- *subextremal* for 0 ≤ |e| < M, with horizons r_± = M ± (M² − e²)^(1/2);
+- *extremal* for |e| = M > 0, with r₊ = r₋ = M;
+- *superextremal* for |e| > M, where D > 0 on (0, ∞).
+
+Negative masses M < 0 are included. The exterior is r > r₊. For Λ > 0 and
+D with at least two positive zeros, the black-hole horizon r₊ and the cosmological horizon r_c
+are the two largest positive zeros. The parameters are *non-degenerate* when both are simple
+(Hintz 2018 Definition 3.1). The ingoing Eddington–Finkelstein form of §3.2 is
+−D dv² + 2dv dr + r²γ on ℝ × (0, ∞) × S². Prove:
+
+- (g, F, 0) solves §1.2 with (2, Λ, 0), on each interval and in the ingoing form on r > 0.
+- With the orientation dt ∧ dr ∧ vol_(S²), ⋆F = e vol_(S²), so every sphere has Gauss charge e.
+- m = M − e²/(2r) + Λr³/6, and ϖ_Λ ≡ M.
+
+Route: §3.1 with a = 0; or the reduced equations (R1)–(R5) with Ω² = D, ∂_v r = −∂_u r = D/2.
+
+*Needs:* §1.2, §2.1, §2.2, §3.1, §3.2, §3.4; WaveEquationsOnLorentzianManifolds §1.3.
+
+**Checks.**
+
+- M = 1, e = 0.6, Λ = 0: r_± = 1 ± 0.8. M = e = 1: D = (1 − 1/r)². e = 0: Schwarzschild. For
+  Λ = 0, D(r) → 1 as r → ∞.
+- (R3) with κ = 2 and Λ = 0: ∂_u∂_v r = −(D/4)D′(r) = (D/(4r))(2e²/r² − 2M/r), which is
+  (Ω²/(4r))(e²/r² − 2m/r) for m = M − e²/(2r).
+- Klein–Gordon modes: φ = e^(−iωt)R(r)Y with ΔY = −ℓ(ℓ + 1)Y on S² solves (□_g + m₀²)φ = 0,
+  that is ∇^μ∇_μφ = m₀²φ, if and only if
+  r⁻²(r²DR′)′ + (ω²/D − ℓ(ℓ + 1)/r² − m₀²)R = 0. With ψ = rR and d/dr_* = D d/dr this is
+  d²ψ/dr_*² + (ω² − V)ψ = 0 with V = D(ℓ(ℓ + 1)/r² + D′/r + m₀²). For Λ = 0 this is the potential
+  of Shlapentokh-Rothman–Van de Moortel (1.4).
+- Angelopoulos–Kehle–Unger's double-null form on the exterior: −4D du dv + r²γ with
+  v = ½(t + r_*).
+- Non-degeneracy: M = 1, e = 0, Λ = 1/10 gives r³ − 30r + 60 = 0 for the zeros of rD. Its
+  positive zeros, near 2.56 and 3.73, are simple. Λ = 1/9 gives r³ − 27r + 54 = (r − 3)²(r + 6), a
+  double zero at 3, which is degenerate. This matches the criterion 0 < 9ΛM² < 1 for e = 0 of
+  Hintz 2018 Proposition 3.2 (9ΛM² = 0.9 and 1).
+
+### Examples
+
+Schwarzschild, Reissner–Nordström (subextremal, extremal, superextremal, negative mass), Kerr in
+Boyer–Lindquist, Kerr-star and Kerr–Schild form, boosted Kerr, de Sitter and its static patch,
+Schwarzschild–de Sitter, Kerr–Newman–de Sitter.
+
+### Dependencies
+
+§1.2, §2.1–§2.2; LorentzianGeometry §1.2, §2.1–§2.2, §3.1, §4.2; SemiRiemannianFoundations §2.5;
+WaveEquationsOnLorentzianManifolds §1.3; Tau Ceti `TauCeti.minkowskiForm`; Mathlib `Real.log`,
+`HasDerivAt`.
+
+## Layer 4: data and developments
+
+### 4.1 Einstein–matter systems and their initial data
+
+An *Einstein–matter system* in dimension n + 1, n ≥ 3, consists of:
+
+- a coupling κ > 0 and a cosmological constant Λ;
+- for each spacetime (M, g), a set of matter fields on M, pulled back along time-orientation-preserving
+  isometric embeddings of spacetimes of the same dimension;
+- a solution predicate on (M, g, ψ), invariant under such pull-backs and local: it holds on M if and
+  only if it holds on every member of an open cover;
+- for each Riemannian n-manifold (Σ, ḡ), a set of matter data on Σ, and sources (μ, J) of matter
+  data, a function and a 1-form on Σ;
+- for each spacelike hypersurface ι : Σ → M with future unit normal ν, a restriction ψ ↦ ψ̄ of
+  fields to matter data, natural in the same sense.
+
+The *constraint equations* of the system for (Σ, ḡ, k̄, ψ̄) are Φ(ḡ, k̄) = (2κμ + 2Λ, κJ), with Φ the
+constraint map of EinsteinConstraintEquations §1.1. An *initial data set* is (Σ, ḡ, k̄, ψ̄) with Σ a
+connected n-manifold satisfying them. The instances are:
+
+- **vacuum with Λ**: no fields; the solution predicate G + Λg = 0; sources 0;
+- **Einstein–scalar (κ, V)** of §1.1 with Λ = 0: fields φ; matter data (Ψ, π); sources
+  μ = ½(π² + |dΨ|²) + V(Ψ), J = π dΨ; restriction (φ|_Σ, ν(φ));
+- **Einstein–Maxwell–scalar (κ, Λ, V)** of §1.2 with n = 3: fields (F, φ); matter data
+  (E, B_m, Ψ, π) with div E = div B_m = 0; sources μ = ½(|E|² + |B_m|²) + ½(π² + |dΨ|²) + V(Ψ) and
+  J = (E × B_m)^♭ + π dΨ; restriction as in the Checks of §1.2.
+
+For n = 3, Λ = 0 and t > 0, an initial data set is *asymptotically flat of order t* if ḡ is
+complete and carries a finite-ended asymptotically Euclidean structure of order t
+(`FiniteEndedAE` of PositiveMass §0.1), and on each end, in its coordinates x:
+
+- |∂^β k̄_ij| ≤ C|x|^(−t−1−|β|) for |β| ≤ 1;
+- for a scalar field, a constant c with V(c) = V′(c) = 0, |∂^β(Ψ − c)| ≤ C|x|^(−t−|β|) for |β| ≤ 2
+  and |∂^βπ| ≤ C|x|^(−t−1−|β|) for |β| ≤ 1;
+- for a Maxwell field, |∂^βE| + |∂^βB_m| ≤ C|x|^(−t−1−|β|) for |β| ≤ 1.
+
+Prove:
+
+- **Induced data.** For a solution of an instance and a spacelike hypersurface, the induced
+  (ḡ, k̄) of LorentzianGeometry §4.1 and the restricted ψ̄ satisfy the constraint equations.
+- **Restriction.** The restriction of an initial data set to a connected open U ⊆ Σ is an initial
+  data set. The restriction of an asymptotically flat one to an open set containing all ends,
+  with complete induced metric, is asymptotically flat of the same order.
+
+Route: EinsteinConstraintEquations §1.1 applied to κT − Λg in place of T, with the sources computed
+in the Checks of §1.1 and §1.2.
+
+*Needs:* §1.1, §1.2; EinsteinConstraintEquations §1.1, §5.1 (Check), §11.1, §11.3;
+LorentzianGeometry §4.1; PositiveMass §0.1.
+
+**Checks.**
+
+- {t = 0} in Minkowski space: (ℝ³, δ, 0) with no fields, vacuum, asymptotically flat of every
+  order.
+- The time-symmetric slice of the Schwarzschild exterior, doubled across the minimal sphere, is
+  vacuum and asymptotically flat of order 1 with two ends (PositiveMass §0.1).
+- The slice {t = 0} of the Reissner–Nordström exterior, with E of length |e|/r² along the unit
+  radial direction and B_m = 0, satisfies the constraints of the Einstein–Maxwell instance with
+  κ = 1 after the rescaling of §1.2. It is asymptotically flat of order 1, since |E| = O(r⁻²).
+- De Sitter space of radius 1 (N = 4): the slice {t = 0} is the round unit 3-sphere with k̄ = 0,
+  and Φ = (6, 0) = (2Λ, 0) for Λ = 3.
+- Constant scalar data Ψ ≡ c, π = 0 with V(c) = Λ/κ are vacuum data with cosmological constant,
+  as in EinsteinConstraintEquations §11.1. When V(c) ≠ 0 they are not asymptotically flat, since
+  μ = V(c) does not decay.
+- Interface with EinsteinConstraintEquations §5.1: for order t and −t < δ < 0, the conditions above
+  give ḡ − δ_ij ∈ W^(2,p)_δ and k̄ ∈ W^(1,p)_(δ−1) on each end, in Bartnik's convention, where r^λ
+  lies in W_δ exactly when λ < δ.
+
+### 4.2 Globally hyperbolic developments and the maximal development
+
+Fix an Einstein–matter system and an initial data set (Σ, ḡ, k̄, ψ̄).
+
+- A *globally hyperbolic development* is (M, g, ψ, ι). Here (M, g) is a spacetime of dimension
+  n + 1 that is globally hyperbolic (LorentzianGeometry §7.3), ψ is a solution, and ι : Σ → M is a
+  smooth embedding onto a smooth spacelike Cauchy surface (LorentzianGeometry §7.2). Its induced
+  data for the future unit normal are (ḡ, k̄) and its restricted matter data are ψ̄.
+- An *extension* of (M, g, ψ, ι) into (M′, g′, ψ′, ι′) is a time-orientation-preserving isometric
+  embedding Φ : M → M′ with Φ ∘ ι = ι′ and Φ*ψ′ = ψ. It is *proper* if it is not onto.
+- A *maximal globally hyperbolic development* is a globally hyperbolic development into which
+  every globally hyperbolic development of the same data extends.
+- A *future development* is (M, g, ψ, ι) with M a manifold with boundary, g smooth up to ∂M,
+  ι : Σ → ∂M a diffeomorphism onto a spacelike boundary inducing the data for the normal pointing
+  into M, and M = D⁺_M(∂M) in the sense of LorentzianGeometry §7.6. Extensions and the *maximal
+  future development* are defined in the same way.
+- The development of the data on an open subset U ⊆ Σ is the development of the restricted data
+  of §4.1.
+
+Prove:
+
+- **Rigidity.** Two extensions Φ₁, Φ₂ of the same pair of globally hyperbolic developments are
+  equal. The same holds for future developments.
+- **Uniqueness of the maximal development.** A maximal globally hyperbolic development is unique
+  up to a unique data-preserving isometry, and likewise for maximal future developments. Their
+  existence (Choquet-Bruhat–Geroch; Sbierski 2016 Theorem 2.8) is not stated here.
+
+Route: Φ₁ and Φ₂ agree on ι(Σ). Both carry the future unit normal to the future unit normal, so
+they agree to first order at every point of ι(Σ). Isometric immersions commute with the exponential
+map. So the set of points where two isometric immersions of the connected M agree to first order
+is open, and it is closed by continuity. Geodesic uniqueness needs M′ Hausdorff
+(SemiRiemannianFoundations §3.2). For future developments, start from geodesics leaving the
+boundary along the normal. If (M₁, …) and (M₂, …) are both maximal, the extensions
+Φ : M₁ → M₂ and Ψ : M₂ → M₁ have Ψ ∘ Φ and the identity as two extensions of M₁ into itself.
+
+*Needs:* §4.1; LorentzianGeometry §3.1, §4.1, §7.1–§7.3, §7.6; SemiRiemannianFoundations §2.7,
+§3.2; EinsteinConstraintEquations §1.1.
+
+**Checks.**
+
+- Minkowski space ℝ^(1,n) with ι(x) = (0, x) is a globally hyperbolic development of the vacuum
+  data (ℝⁿ, δ, 0).
+- The slab {|t| < 1} with the same ι is a globally hyperbolic development, with Cauchy surface
+  {t = 0}. Its inclusion into Minkowski space is a proper extension, so it is not maximal.
+- Minkowski space minus the point (1, 0) is not one: a future-directed causal curve leaving the
+  removed point is past-inextendible and never meets {t = 0}.
+- The only extension of Minkowski space into itself is the identity, as rigidity requires. A time
+  translation moves ι(Σ), a rotation R moves ι(x) to (0, Rx), and t ↦ −t reverses the time
+  orientation.
+- {t ≥ 0} ⊂ Minkowski space is a future development of the flat data. The half-slab
+  {0 ≤ t < 1} is another one, and it extends properly into {t ≥ 0}.
+- Data on the unit ball B ⊂ ℝⁿ: the double cone {|t| + |x| < 1} is a globally hyperbolic
+  development of the restricted flat data, with Cauchy surface B.
+
+### 4.3 Characteristic data and characteristic developments
+
+In this section the dimension is 4, the system is vacuum with Λ or Einstein–scalar (κ, V), and
+null coordinates are normalised as in Luk 2012: g(∂_u, ∂_u̲) = −2Ω², which is the Conventions'
+chart with v = 4u̲. Write e₃ = Ω⁻¹∂_u, e₄ = Ω⁻¹∂_u̲, so that g(e₃, e₄) = −2.
+
+*Bifurcate characteristic data* consist of:
+
+- a surface S diffeomorphic to S² and u₁, u̲₁ ∈ (0, ∞];
+- the outgoing piece H = [0, u̲₁) × S and the ingoing piece H̲ = [0, u₁) × S, glued along {0} × S
+  into C;
+- smooth families of Riemannian metrics γ(u̲) and γ̲(u) on S with γ(0) = γ̲(0);
+- a smooth positive Ω on C, a 1-form ζ on S, and, for Einstein–scalar, a smooth function φ on C.
+
+Put χ = (2Ω)⁻¹∂_u̲γ on H and χ̲ = (2Ω)⁻¹∂_uγ̲ on H̲, with traces and trace-free parts taken in γ and
+γ̲. Put ω = −½e₄(log Ω) and ω̲ = −½e₃(log Ω). The data must satisfy the null Raychaudhuri
+constraints:
+
+- e₄(tr χ) + ½(tr χ)² + |χ̂|² + 2ω tr χ = −κ(e₄φ)² on H;
+- e₃(tr χ̲) + ½(tr χ̲)² + |χ̲̂|² + 2ω̲ tr χ̲ = −κ(e₃φ)² on H̲.
+
+For vacuum the right sides vanish, and Λ does not enter. The intervals may be half-open. A
+degenerate sphere at an open end, such as the singular vertex of Christodoulou's data used by
+An 2025, belongs neither to the data nor to any development.
+
+A *characteristic development* is (M, g, φ, u, u̲, ι) with:
+
+- M a manifold with corners and u, u̲ : M → [0, ∞) a double null foliation in the sense of
+  LorentzianGeometry §4.2, increasing to the future, with ∂M = {u = 0} ∪ {u̲ = 0};
+- ι : C → ∂M carrying {u̲} × S into {u = 0, u̲} and {u} × S into {u̲ = 0, u}, with θ constant along
+  the null generators;
+- the induced metrics on the spheres, Ω from g(∂_u, ∂_u̲) = −2Ω², the torsion
+  ζ_A = ½g(∇_(e_A)e₄, e₃) on S, and φ on ∂M agreeing with the data;
+- M = D⁺_M(∂M) (LorentzianGeometry §7.6), and (g, φ) a solution.
+
+Extensions preserve u, u̲, ι and the fields. The *maximal characteristic development* is defined by
+the universal property of §4.2.
+
+*Spherically symmetric reduced data* for §1.2 with parameters (κ, Λ, V), in the double-null
+normalisation of the Conventions, consist of:
+
+- a rectangle R = [u₀, u₁] × [v₀, v₁] and C_R = ({u₀} × [v₀, v₁]) ∪ ([u₀, u₁] × {v₀});
+- functions r > 0, Ω² > 0 and φ on C_R, smooth on each segment and continuous at the corner;
+- charges (e, p) ∈ ℝ².
+
+They must satisfy (R2) on the outgoing segment and (R1) on the ingoing one. A *reduced
+development* is a subset Q ⊆ R that is relatively open, contains C_R and is a past set in R: with
+(u, v) it contains every (u′, v′) ∈ R with u′ ≤ u, v′ ≤ v. It carries smooth r > 0, Ω² > 0 and φ
+extending the data and solving (R1)–(R5). The *maximal reduced domain* Q_max is a reduced
+development whose domain contains that of every reduced development, the functions agreeing.
+
+Prove:
+
+- **Rigidity and uniqueness.** Two extensions between characteristic developments are equal.
+  The maximal characteristic development and Q_max are unique.
+- **Reconstruction.** For a reduced development, Q × S² with −Ω² du dv + r²γ,
+  F = −(Ω²e/(2r²)) du ∧ dv + p vol_(S²) and φ solves §1.2. It is spherically symmetric with empty
+  centre and quotient Q, and equals D⁺(C_R × S²). For e = p = 0 it is a characteristic
+  development, for the Einstein–scalar system with potential V + Λ/κ, of the bifurcate data it
+  induces on C_R × S², with u ↦ u − u₀ and u̲ = (v − v₀)/4.
+
+Route: at a point of the corner, T_pM = T_pS ⊕ ℝe₃ ⊕ ℝe₄ with e₃, e₄ tangent to ∂M. So two
+extensions that agree on ∂M agree to first order there, and §4.2's argument applies. The
+reconstruction is the reduction theorem of §2.2. Causal curves in Q × S² project to causal curves
+of Q, along which u and v are monotone. The angular length is bounded by ∫Ω(u̇v̇)^(1/2)/r. So every
+past-inextendible causal curve reaches C_R × S².
+
+*Needs:* §2.2, §4.1, §4.2; LorentzianGeometry §4.2, §4.4, §7.6.
+
+**Checks.**
+
+- Luk's gauge Ω = 1 on C has ω = ω̲ = 0, and the constraints become his (10) and (11).
+- Spherical reduction: with γ = r²γ_(S²), χ̂ = 0, tr χ = 2∂_u̲r/(Ωr) and V = 0, the outgoing constraint
+  is ∂_u̲²r − 2∂_u̲ log Ω ∂_u̲r = −(κ/2)r(∂_u̲φ)². With v = 4u̲ this is (R2).
+- Minkowski reduced data: R = [−2, u₁] × [2, v₁] with u₁ < 2, r = (v − u)/2, Ω² = 1, φ = 0 and
+  e = p = 0. These functions solve (R1)–(R5) on all of R, with m = 0, so Q_max = R. For u₁ ≥ 2
+  they are not data, since r(u, 2) = (2 − u)/2 must stay positive.
+- Constraint violation: the outgoing Minkowski data with r replaced by (v − u₀)/2 + (v − 2)²,
+  Ω = 1 and φ = 0 give ∂_v(Ω⁻²∂_v r) = 2 ≠ 0. They violate (R2), so no development induces them.
+- Reissner–Nordström: for a rectangle inside the image of the exterior's tortoise chart (§3.4),
+  the restrictions of r, Ω² = D and φ = 0, with charge e, are reduced data. The exterior over R is a
+  reduced development of them, and Q_max = R (compare Angelopoulos–Kehle–Unger Remark 3.1).
+
+### Examples
+
+Minkowski space and its slabs, half-spaces and double cones; the time-symmetric Schwarzschild and
+Reissner–Nordström slices; Minkowski and Reissner–Nordström characteristic data.
+
+### Dependencies
+
+§1.1–§1.2, §2.2, §3.4; EinsteinConstraintEquations §1.1, §5.1, §11.1, §11.3; PositiveMass §0.1;
+LorentzianGeometry §3.1, §4.1–§4.2, §4.4, §7.1–§7.3, §7.6; SemiRiemannianFoundations §2.7, §3.2.
+
+## Layer 5: null infinity and black holes
+
+### 5.1 Conformal completions and null infinity
+
+A *conformal completion* of a spacetime (M, g) of dimension N is (M̃, g̃, Ω, j) where:
+
+- M̃ is a smooth manifold with boundary, modelled on `modelWithCornersEuclideanHalfSpace`;
+- j : M → M̃ is a diffeomorphism onto the interior of M̃;
+- g̃ is a Lorentzian metric on M̃, smooth up to the boundary;
+- Ω ∈ C^∞(M̃) with Ω > 0 on j(M), Ω = 0 and dΩ ≠ 0 on ∂M̃, and j*g̃ = (Ω ∘ j)²g;
+- g̃ is time-oriented compatibly with g.
+
+Causal curves and causal pasts in M̃ are those of LorentzianGeometry §7.6 for the field g̃ on the
+subset M̃. The *future conformal boundary* ∂⁺M̃ is the set of points of ∂M̃ that are future
+endpoints of future-directed causal curves γ : [0, 1] → M̃ with γ([0, 1)) ⊆ j(M). The past
+conformal boundary is defined in the same way. ∂⁺M̃ is *future null infinity* ℐ⁺ where
+g̃⁻¹(dΩ, dΩ) = 0.
+
+*Spherical null infinity.* Let (M, g) be spherically symmetric and let (u, v) be a double-null
+chart on the whole quotient Q (with the centre, if any, as a boundary curve), so that Q is
+identified with a subset of ℝ². Let U be the set of u with sup{r(u, v) : (u, v) ∈ Q} = ∞. Suppose
+that for each u ∈ U the set {v : (u, v) ∈ Q} is an interval with finite supremum v*(u). Then the
+*null infinity of the chart* is ℐ⁺_Q = {(u, v*(u)) : u ∈ U}, a subset of the closure of Q in ℝ².
+
+Prove:
+
+- **Choice of conformal factor.** For f ∈ C^∞(M̃) positive, (M̃, f²g̃, fΩ, j) is a conformal
+  completion with the same ∂⁺M̃. On ∂M̃, (f²g̃)⁻¹(d(fΩ), d(fΩ)) = g̃⁻¹(dΩ, dΩ), so the causal type
+  of the boundary is unchanged.
+- **Causal type from curvature.** R_g = Ω²R_(g̃) + 2(N − 1)Ω∇̃^μ∇̃_μΩ − N(N − 1)g̃⁻¹(dΩ, dΩ). So R_g
+  extends smoothly to M̃ and equals −N(N − 1)g̃⁻¹(dΩ, dΩ) on ∂M̃. For solutions of the Λ-vacuum
+  equation near the boundary, R_g = 2NΛ/(N − 2). So the boundary is null for Λ = 0, spacelike for
+  Λ > 0 and timelike for Λ < 0.
+- **Gauge.** If (f(u), h(v)) is another double-null chart with f, h increasing and h extending
+  continuously to the suprema, it carries ℐ⁺_Q to its own null infinity.
+
+Route: the conformal transformation law of the scalar curvature in dimension N, at Ω = 0. Gauge
+changes preserve U and the order of v.
+
+*Needs:* §2.1, §2.2; LorentzianGeometry §3.3–§3.4, §5.4, §7.6; SemiRiemannianFoundations §2.5;
+WaveEquationsOnLorentzianManifolds §11.2; Mathlib `modelWithCornersEuclideanHalfSpace`.
+
+**Checks.**
+
+- Minkowski space, completed by WaveEquationsOnLorentzianManifolds §11.2 with
+  Ω = cos T + cos R and M̃ = M ∪ ℐ⁺ ∪ ℐ⁻: ∂⁺M̃ = {T = π − R, 0 < R < π}, and
+  g̃⁻¹(dΩ, dΩ) = −sin²T + sin²R = 0 there.
+- The exterior {r > 1} of Minkowski space with ρ = 1/r and u = t − r: ρ²g = −ρ²du² + 2du dρ + γ
+  extends to ρ = 0, g̃⁻¹(dρ, dρ) = ρ² vanishes there, and every point of {ρ = 0} ends an outgoing
+  ray u = const. Also R_(g̃) = 0 and ∇̃^μ∇̃_μρ = 2ρ, consistent with R_g = 0.
+- Schwarzschild in outgoing Eddington–Finkelstein form (§3.4), ρ = 1/r:
+  ρ²g = −(1 − 2Mρ)ρ²du² + 2du dρ + γ, null at ρ = 0.
+- De Sitter space ℝ ×_(cosh) S³ with conformal time T, dT = dt/cosh t: g = cosh²t(−dT² + γ_(S³)),
+  Ω = cos T and g̃⁻¹(dΩ, dΩ) = −sin²T = −1 at T = π/2. This matches −R_g/12 for R_g = 12 (Λ = 3).
+- Spherical null infinity of Minkowski space with ũ = arctan(t − r), ṽ = arctan(t + r):
+  ℐ⁺_Q = {(ũ, π/2) : |ũ| < π/2}. Since ũ = (T − R)/2 and ṽ = (T + R)/2, this is the curve
+  T = π − R of WaveEquationsOnLorentzianManifolds §11.2.
+- For the Schwarzschild exterior with ũ = arctan(t − r_*), ṽ = arctan(t + r_*), U is all of ℝ and
+  each u ∈ U labels the outgoing ray that ends on the generator {u} × S² of the completion with
+  ρ = 1/r.
+
+### 5.2 Affine completeness of future null infinity
+
+Let (M, g) be a time-oriented spacetime of dimension 4. An *asymptotically flat null hypersurface*
+is (H, L, s) with:
+
+- H an embedded null hypersurface (LorentzianGeometry §4.2);
+- L a future-directed null vector field tangent to H with ∇_L L = 0;
+- s : H → [s₀, ∞) smooth with L(s) = 1, such that each generator meets each level set S_s exactly
+  once and is complete to the future, each S_s is a spacelike 2-sphere, and the area radius
+  (Area(S_s)/4π)^(1/2) tends to ∞ as s → ∞.
+
+The transversal field L̲ is the future-directed null field on H normal to the S_s with
+g(L, L̲) = −2. For p ∈ H let ℓ(p) ∈ (0, ∞] be the supremum of the domain of the maximal geodesic
+with initial velocity L̲(p), its *affine length*. For a subset E ⊆ M let ℓ_E(p) be the supremum of
+the s′ such that this geodesic stays in E on [0, s′).
+
+- ℐ⁺ is *incomplete along H* if there are A < ∞, s_i → ∞ and p_i ∈ S_(s_i) with ℓ(p_i) < A. It is
+  *complete along H* otherwise, that is, if inf over S_s of ℓ tends to ∞.
+- ℐ⁺ is *E-complete along H* if inf over S_s of ℓ_E tends to ∞. This is Christodoulou's form, with E
+  the escape region of §5.3.
+
+Prove:
+
+- E-completeness implies completeness, since ℓ_E ≤ ℓ.
+- If (H, fL, s′) is another such structure with f a positive continuous function constant along
+  generators, then L̲ becomes L̲/f and lengths scale by f. Completeness and incompleteness are
+  unchanged.
+- **Spherical case.** For an outgoing cone {u = u₀} of a spherically symmetric spacetime along
+  which r → ∞, L = Ω⁻²∂_v is affine, L̲ = 4∂_u, and L̲ is parallel along the generators.
+
+Route: in the spherical case ∇_(∂_v)∂_v = (∂_v log Ω²)∂_v, and the Christoffel symbols Γ^a_uv of
+−Ω² du dv + r²γ vanish.
+
+*Needs:* §2.1, §2.2; LorentzianGeometry §4.2–§4.3, §5.4; SemiRiemannianFoundations §3.2.
+
+**Checks.**
+
+- Schwarzschild. Take the ingoing Kerr-star extension of §3.2 (r > 0) and H = {u = u₀, r ≥ r₁}
+  with r₁ > 2M. In outgoing coordinates −D du² − 2du dr + r²γ one has L = ∂_r and L̲ = 2∂_u − D∂_r.
+  The conserved quantity Du̇ + ṙ shows that ṙ = −D(r₀) along the ingoing geodesic from r = r₀. It
+  reaches r = 0 at affine length r₀/D(r₀) = r₀²/(r₀ − 2M) → ∞, so ℐ⁺ is complete. Its part in
+  r > 2M has length (r₀ − 2M)/D(r₀) = r₀ → ∞, so ℐ⁺ is E-complete for E = {r > 2M}. For r₀ = 4M
+  the two lengths are 8M and 4M.
+- Minkowski space minus J⁺(0), with H = {t − r = u₀, r ≥ r₁}, u₀ < 0 and r₁ > |u₀|/2: L = ∂_r,
+  L̲ = 2∂_u − ∂_r, and the ingoing geodesic u = u₀ + 2σ, r = r₀ − σ meets ∂J⁺(0) = {u = 0} at
+  σ = |u₀|/2, before reaching the axis. So ℓ = |u₀|/2 for all r₀ and ℐ⁺ is incomplete.
+- Full Minkowski space: the same geodesic passes the origin and is complete, so ℓ = ∞ and ℐ⁺ is
+  complete.
+- Scaling: replacing L by 2L halves L̲ and doubles every ℓ.
+
+### 5.3 Escape regions, black holes and event horizons
+
+Let (M, g) be a spacetime. An *escape region* is one of the following past sets:
+
+- (a) for a conformal completion (M̃, g̃, Ω, j): E = j⁻¹(J⁻(∂⁺M̃)), the points from which a
+  future-directed causal curve in M̃ reaches the future conformal boundary;
+- (b) for an open subset M_ext ⊆ M, an *exterior*: E = I⁻(M_ext), or its variant J⁻(M_ext);
+- (c) for a continuous function r : M → ℝ: E = {p : sup over J⁺(p) of r = ∞}.
+
+For an escape region E, the *black-hole region* is B = M ∖ E and the *future event horizon* is the
+boundary ∂E in M. With the time-dual escape region E⁻, the white-hole region is M ∖ E⁻ and the
+*domain of outer communication* is E ∩ E⁻. A *black-hole spacetime* is (M, g) with a conformal
+completion whose future conformal boundary is null, an asymptotically flat null hypersurface H
+whose generators end on ℐ⁺, ℐ⁺ E-complete along H for E of form (a), and B ≠ ∅. The three forms
+are not identified: comparing them needs a hypothesis supplied by whoever compares them.
+
+Prove:
+
+- **Past sets.** Each escape region satisfies J⁻(E) = E, so B is a future set.
+- **Open exteriors.** For open M_ext, I⁻(M_ext) = J⁻(M_ext).
+- **Horizon.** For form (b) with E ≠ ∅, M, the event horizon ∂I⁻(M_ext) is a closed achronal
+  Lipschitz hypersurface with empty edge (time dual of LorentzianGeometry §7.1).
+
+Route: for (c), J⁺(q) ⊆ J⁺(p) when p ≤ q. For open exteriors, push-up (LorentzianGeometry §5.2):
+q ≤ p ∈ M_ext and p ≪ p′ ∈ M_ext give q ≪ p′.
+
+*Needs:* §5.1, §5.2; §2.1, §3.2, §3.5 (Checks); LorentzianGeometry §3.3, §5.2, §7.1, §7.6.
+
+**Checks.**
+
+- Minkowski space: with the completion of §5.1, form (a) gives E = M. With r = |x|, form (c)
+  gives E = M. There is no black hole.
+- Reissner–Nordström in the ingoing form of §3.5, with r the area radius. Points with r > r₊ send
+  outgoing radial null geodesics to r = ∞. Along future causal curves dr = g(∂_v + D∂_r, ·) ≤ 0 at
+  every zero of D, so no curve crosses a horizon outwards. Hence form (c) gives E = {r > r₊} and the
+  event horizon {r = r₊}, which is null.
+- Schwarzschild in the ingoing chart: g⁻¹(dr, dr) = 1 − 2M/r < 0 for r < 2M, so r decreases along
+  future causal curves there and such points lie outside E of form (c).
+- Minkowski space minus J⁺(0): form (c) gives E = M, because outgoing radial null rays from points
+  outside J⁺(0) stay outside it. So B = ∅, while ℐ⁺ is incomplete along the cones of §5.2. Neither
+  clause of the black-hole spacetime predicate implies the other here.
+- Products: on M = Q × S² with g = g_Q + r²γ, J^±(A × S²) = J^±_Q(A) × S². Causal curves project to
+  causal curves of Q, and causal curves of Q lift horizontally. So form (c) for the area radius is
+  the preimage of the same form on Q, as in Dafermos 2005 §3.
+
+### 5.4 Radiation fields
+
+Let (M̃, g̃, Ω, j) be a conformal completion of a spacetime of dimension n + 1 with future null
+infinity ℐ⁺. The *radiation field* of a function φ on M is the continuous extension to ℐ⁺, where it
+exists, of Ω^(−(n−1)/2)φ transported by j. In spherical symmetry, with a double-null chart and
+ℐ⁺_Q as in §5.1, the radiation field of φ is ψ(u) = lim (rφ)(u, v) as v increases to v*(u), for
+u ∈ U (the Friedlander field). Prove:
+
+- **Weight.** Replacing Ω by fΩ multiplies the radiation field by f^(−(n−1)/2) on ℐ⁺.
+- **Reduced equation.** In spherical double-null gauge the Einstein–scalar field obeys
+  ∂_u∂_v(rφ) = φ∂_u∂_v r − (Ω²r/4)V′(φ), the equation (R5).
+
+Route: direct from the definition; (R5) is in §2.2.
+
+*Needs:* §2.2, §5.1; WaveEquationsOnLorentzianManifolds §11.1–§11.3.
+
+**Checks.**
+
+- Minkowski space: with Ω = 1/r on the exterior (§5.1), the radiation field at (q₀, ω) is
+  lim r^((n−1)/2)φ(q₀ + r, rω). With the Penrose factor Ω_P of WaveEquationsOnLorentzianManifolds
+  §11.2, Ω_P/(1/r) → (1 + q₀²)^(−1/2) on ℐ⁺. So the two radiation fields differ by
+  (1 + q₀²)^(−(n−1)/4), which is the identity of WaveEquationsOnLorentzianManifolds §11.3.
+- Spherical waves in ℝ^(1,3): φ = (F(t − r) − F(t + r))/r with F(s) = 1/(1 + s²) solves the wave
+  equation, rφ → F(u) as v → ∞, and the radiation field is ψ(u) = 1/(1 + u²), with ψ(0) = 1.
+- On Minkowski space ∂_u∂_v r = 0, so (R5) with V = 0 says rφ solves ∂_u∂_v(rφ) = 0, as the explicit
+  wave does.
+- Weight in dimension 4: replacing Ω by 2Ω halves the radiation field.
+
+### Examples
+
+The Penrose completion of Minkowski space; the radial completions of Minkowski and Schwarzschild
+exteriors; de Sitter space; Minkowski space minus J⁺(0); Reissner–Nordström with its event
+horizon; spherical waves.
+
+### Dependencies
+
+§2.1–§2.2, §3.2, §3.4–§3.5; LorentzianGeometry §3.3–§3.4, §4.2–§4.3, §5.2, §5.4, §7.1, §7.6;
+SemiRiemannianFoundations §2.5, §3.2; WaveEquationsOnLorentzianManifolds §11.1–§11.3; Mathlib
+`modelWithCornersEuclideanHalfSpace`.
+
+## Layer 6: singular boundaries
+
+### 6.1 Naked singularities
+
+- (a) A *boundary attachment* of a spacetime M is a topological space M̄ containing M as an open
+  dense subspace. A point p ∈ M̄ ∖ M is *locally naked* if some future-directed causal curve
+  γ : (0, 1] → M has γ(σ) → p as σ ↓ 0. It is *globally naked*, relative to an escape region E of
+  §5.3, if such a curve meets E.
+- (b) A *naked-singularity spacetime* for an Einstein–matter system is the maximal globally
+  hyperbolic development (§4.2) of initial data (§4.1) whose metric ḡ is complete. It must
+  contain an asymptotically flat null hypersurface (§5.2) along which ℐ⁺ is incomplete. In the
+  *restricted form*, ℐ⁺ is instead not E-complete along it, for E the escape region of form (a) or
+  (c). Weak cosmic censorship is stated for data that are moreover asymptotically flat (§4.1).
+
+Reading (a) is the one An 2025 uses when a singularity is "not naked even locally". Reading (b) is
+that of Rodnianski–Shlapentokh-Rothman, which asks only for complete data, and its restricted form
+that of Christodoulou and Kommemi.
+Prove:
+
+- A naked-singularity spacetime in form (b) is one in the restricted form, since ℓ_E ≤ ℓ.
+- If p is globally naked, a future-directed causal curve from p reaches ∂⁺M̃ in form (a), or
+  reaches sets where r is arbitrarily large in form (c).
+
+Route: E is a past set; concatenate (LorentzianGeometry §7.6).
+
+*Needs:* §2.1, §3.4, §3.5, §4.1, §4.2, §5.1–§5.3; LorentzianGeometry §3.2–§3.3, §7.6.
+
+**Checks.**
+
+- Negative-mass Schwarzschild, D = 1 + 2|M|/r on r > 0: |Riem|² = 48M²/r⁶ → ∞ as r → 0. Attach the
+  line r = 0, each sphere {t} × {0} × S² collapsed to a point p_t. The tortoise coordinate
+  r − 2|M| log(r + 2|M|) is finite at 0. So the outgoing radial null geodesic
+  t = t₀ + r_*(r) − r_*(0) has past limit p_(t₀) and reaches r = ∞: p_(t₀) is locally and globally
+  naked.
+- Superextremal Reissner–Nordström, |e| > M > 0: 1/D = r²/(r² − 2Mr + e²) is integrable at 0, so
+  r_* is finite there, and the same curves make r = 0 globally naked.
+- Schwarzschild with M > 0 in the ingoing chart, with r = 0 attached the same way: r decreases
+  along future causal curves in r < 2M, so no future causal curve has a past limit at r = 0. It is
+  not locally naked.
+- Minkowski space minus J⁺(0) is a globally hyperbolic development of the flat data on {t = −1},
+  with ℐ⁺ incomplete (§5.2). It extends properly into Minkowski space, so it is not maximal and not
+  a naked-singularity spacetime. The maximality clause is what excludes it.
+
+### 6.2 Weak null singularities
+
+For a smooth manifold M̃, a continuous Lorentzian metric g̃ is of class C^(0,1)_loc if its
+components are locally Lipschitz in every chart, and of class C^(1,1)_loc if they are C¹ with
+locally Lipschitz first derivatives. For Γ one of these classes or C^l, a *Γ-extension* of a
+spacetime (M, g) is an extension in the sense of the Conventions with g̃ of class Γ. A smooth
+embedded hypersurface N ⊆ M̃ is *null* for a continuous g̃ if g̃ restricted to each T_qN is
+degenerate. This is a pointwise condition, decided by LorentzianGeometry §1.3. Fix a
+C⁰-extension ι : M → M̃ and a smooth null hypersurface N ⊆ ∂ι(M).
+
+- (a) *Extension form.* (M, g) is *Γ-inextendible across N* if there is no Γ-extension
+  ι′ : M → M̃′ together with a timelike geodesic γ : [0, σ₀) → M, maximal to the right, such that
+  ι ∘ γ has a limit point on N and ι′ ∘ γ has a limit point in M̃′ ∖ ι′(M). There is a *weak null
+  singularity of class Γ along N* if (M, g) is Γ-inextendible across N. Sbierski's default class is
+  C^(1,1)_loc. The notion depends on the C⁰-extension ι.
+- (b) *Gauge form.* The Christoffel symbols of g are *not locally square integrable at q ∈ N* if,
+  for a chart (V, x) of M̃ at q, every neighbourhood W ⊆ V of q has
+  Σ ∫ over ι(M) ∩ W of |Γ^k_ij(ι_*g)|² dx = ∞. There is a *weak null singularity in the gauge form
+  along N* if this holds at every point of N.
+
+Prove:
+
+- **Strengths.** Every C^(1,1)_loc-extension is a C^(0,1)_loc-extension, and every C²-extension is a
+  C^(1,1)_loc-extension. So C^(0,1)_loc-inextendibility across N implies
+  C^(1,1)_loc-inextendibility across N, which implies C²-inextendibility across N.
+- **Charts.** The condition in (b) does not depend on the smooth chart at q.
+- **Lipschitz metrics.** If g̃ is of class C^(0,1)_loc near q, the Christoffel symbols of ι_*g are
+  bounded near q on ι(M), so (b) fails at q.
+
+Route: under a smooth change of chart the Christoffel symbols change by Jacobian factors and the
+second derivatives of the change, all smooth and bounded near q, and the Lebesgue measures are
+comparable. Lipschitz components have derivatives bounded by their local Lipschitz constants.
+
+*Needs:* §2.2 (Checks), §4.2; LorentzianGeometry §1.3, §4.2, §7.4; SemiRiemannianFoundations §2.7,
+§3.2; Mathlib `LocallyLipschitzOn`, `MeasureTheory.MemLp`.
+
+**Checks.**
+
+- {t < x} in Minkowski space ℝ^(1,1), with the inclusion as ι and N = {t = x}: the inclusion is a
+  C^∞-extension in which every timelike geodesic with a limit point on N has one, so (a) fails for
+  every class. The Christoffel symbols vanish, so (b) fails too.
+- On M = (0, 1) × (v₀ − 1, v₀) × S² take −du dv + r²γ with r = 1 + u(v₀ − v)^(1/2). Extending r by 1
+  for v ≥ v₀ gives a C⁰-extension in which N = {v = v₀} is null (g̃⁻¹(dv, dv) = 0). Here
+  Γ^u_AB = 2r∂_v r γ_AB and ∂_v r = −u/(2(v₀ − v)^(1/2)), so
+  ∫ (∂_v r)² dv = (u²/4)∫ (v₀ − v)⁻¹dv = ∞ near v₀ for u > 0. This is a weak null singularity in the
+  gauge form along N. Whether (a) holds is not decided here.
+- Threshold: on {u < 0} ⊂ ℝ⁴ take −2du dv + (1 + |u|^α)(dx² + dy²), with N = {u = 0}. Then
+  Γ^v_xx = ½∂_u(1 + |u|^α) and ∫ from −1 to 0 of |u|^(2α−2)du is finite exactly when α > ½. So (b)
+  holds for 0 < α ≤ ½ and fails for α > ½. An L¹ version would put the threshold at α > 0 and a
+  bounded version at α ≥ 1.
+
+### Examples
+
+Negative-mass Schwarzschild and superextremal Reissner–Nordström (naked); positive-mass
+Schwarzschild (not naked); half-spaces of Minkowski space; spherically symmetric and plane-symmetric
+metrics that are continuous but not Lipschitz at a null boundary.
+
+### Dependencies
+
+§2.1–§2.2, §3.4–§3.5, §4.1–§4.2, §5.1–§5.3; LorentzianGeometry §1.3, §3.2–§3.3, §4.2, §7.4, §7.6;
+SemiRiemannianFoundations §2.7, §3.2; Mathlib `LocallyLipschitzOn`, `MeasureTheory.MemLp`.
+
+## Downstream consumers
+
+No roadmap consumes these definitions yet. LorentzianGeometry and WaveEquationsOnLorentzianManifolds
+name general-relativity roadmaps among their consumers. Roadmaps on the following results state
+their theorems in this vocabulary:
+
+- stability of extremal Reissner–Nordström in spherical symmetry uses Layers 1–2, §3.4–§3.5, §4.3
+  and §5.2–§5.4 (Angelopoulos–Kehle–Unger);
+- regularity of event horizons in perturbations of Kerr and of Kerr–Newman uses §3.1–§3.3 and §5.3
+  (Chen–Klainerman, Hintz 2026);
+- Klein–Gordon decay on Reissner–Nordström uses §3.4–§3.5 (Shlapentokh-Rothman–Van de Moortel);
+- stability of the Kerr–(Newman–)de Sitter family uses §3.1–§3.3 and §4.2 (Hintz 2018, Hintz–Vasy);
+- the Kerr interior and the C⁰-stability of the Cauchy horizon use §3.2–§3.3 and §4.2
+  (Dafermos–Luk);
+- naked singularities and their censoring use §4.1–§4.3, §5.2 and §6.1
+  (Rodnianski–Shlapentokh-Rothman, An 2025);
+- weak null singularities and their inextendibility use §6.2 (Luk 2018, Sbierski 2026);
+- characteristic gluing to Kerr uses §3.3 and §4.3 (Aretakis–Czimek–Rodnianski).
+
+## Scope and ownership
+
+**Owned here.** The eighteen sections above:
+
+- the Einstein–scalar field system with a potential (§1.1) and the Einstein–Maxwell–scalar system
+  with Λ and a potential (§1.2);
+- spherically symmetric spacetimes, the area radius, the Hawking mass and its renormalisations
+  (§2.1), and the reduced equations in spherical double-null gauge (§2.2);
+- the Kerr–Newman–(anti-)de Sitter metrics, Kerr-star charts, the Kerr–Schild, boosted and
+  rotated families, tortoise coordinates and the Reissner–Nordström–(anti-)de Sitter family
+  (Layer 3);
+- Einstein–matter systems with their initial data and asymptotically flat data (§4.1);
+  globally hyperbolic, future and maximal developments (§4.2); characteristic data and
+  developments, reduced developments and Q_max (§4.3);
+- conformal completions, future conformal boundaries, null infinity and spherical null infinity
+  (§5.1); asymptotically flat null hypersurfaces and the completeness of null infinity (§5.2);
+  escape regions, black-hole regions, event horizons, domains of outer communication and
+  black-hole spacetimes (§5.3); radiation fields (§5.4);
+- naked singularities (§6.1) and weak null singularities in their extension and gauge forms,
+  with the locally Lipschitz extension classes (§6.2).
+
+No roadmap on main or in an open pull request defines any of these. LorentzianGeometry assigns
+matter models, maximal developments, null infinity, black-hole regions and families beyond
+Schwarzschild to roadmaps that consume it.
+
+**Cited, not redefined.**
+
+- Lorentzian metrics, time orientations, extensions and warped products: Tau Ceti, with
+  LorentzianGeometry §2.1, §3.1 and SemiRiemannianFoundations §2.6–§2.7.
+- Causal curves, causal relations, push-up, achronal boundaries, Cauchy surfaces, global
+  hyperbolicity and domains of dependence in subsets: LorentzianGeometry §3.2–§3.4, §5.2, §7.1–§7.3,
+  §7.6.
+- Null hypersurfaces, double null foliations, generators, null expansion and the Raychaudhuri
+  equation: LorentzianGeometry §4.2–§4.4, §8.2.
+- Curvature conventions, the Einstein tensor, contracted Bianchi identity and geodesics:
+  SemiRiemannianFoundations §2.5, §3.2.
+- The Schwarzschild exterior and the de Sitter and anti-de Sitter models: LorentzianGeometry §2.2.
+- Initial data sets, the constraint map, induced data and the scalar and electromagnetic sources:
+  EinsteinConstraintEquations §1.1, §11.1, §11.3. Asymptotically Euclidean ends: PositiveMass §0.1.
+- The Klein–Gordon operator, the Hodge star and codifferential: WaveEquationsOnLorentzianManifolds
+  §1.3. The Maxwell equations and stress: its §10.1–§10.2, in the local form of its §10.4. The
+  Penrose compactification and the radiation field of Minkowski space: its §11.2–§11.3.
+
+**Comparison only, no supply.** LocalVariationalFieldTheory §6.1 (the Hilbert stress, compared
+with the Maxwell stress in WaveEquationsOnLorentzianManifolds §10.2); CompressibleEulerEquations
+§8.1–§8.2 and CompressibleEulerEquationsPartII §3.3, whose developments of Euler data have the same
+three clauses as §4.2 and §4.3 (solution, data embedding, domain of dependence).
+
+**Outside this roadmap.**
+
+- Existence and uniqueness theorems: the maximal globally hyperbolic development
+  (Choquet-Bruhat–Geroch), local existence for the characteristic problem (Luk 2012), and the
+  existence of Q_max (Angelopoulos–Kehle–Unger Proposition 2.6).
+- Stability of Minkowski space, Kerr, Reissner–Nordström and their de Sitter versions; weak and
+  strong cosmic censorship; regularity of event horizons and the area theorem.
+- Sbierski's theorem that curvature blow-up gives C^(0,1)_loc-inextendibility, and Luk's
+  construction of weak null singularities.
+- The identification of "the Kerr spacetime" with the maximal development of two-ended data,
+  uniqueness of Kerr, and the ADM quantities of boosted Kerr used by Aretakis–Czimek–Rodnianski,
+  which are attribution only.
+- Charged scalar fields, characteristic data for the Maxwell field without symmetry, and
+  light-cone data with a regular vertex.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- `Matrix.specialOrthogonalGroup`, `MulAction`: SO(3) and its action (2.1).
+- `Manifold.IsSmoothEmbedding`: data embeddings and extensions (4.2, 4.3, 6.2).
+- `modelWithCornersEuclideanHalfSpace`: conformal completions as manifolds with boundary (5.1).
+- `Real.log`, `HasDerivAt`, `intervalIntegral.integral_eq_sub_of_hasDerivAt`: tortoise
+  coordinates and Kerr-star primitives (3.2, 3.4).
+- `LocallyLipschitzOn`, `MeasureTheory.MemLp`: the Lipschitz extension classes and square
+  integrability of Christoffel symbols (6.2).
+
+### From Tau Ceti
+
+- `TauCeti.Manifold.LorentzianMetric`, `TauCeti.Manifold.LorentzianMetric.TimeOrientation`,
+  `TauCeti.Manifold.LorentzianMetric.TimeOrientation.IsFutureCausal`: spacetimes and their time
+  orientations (Conventions, every section). The metric class k ranges over smooth, finite and
+  analytic regularity, so k = 0 gives the continuous metrics of 6.2.
+- `TauCeti.Manifold.ContMDiffNondegenerateMetric.IsExtension`,
+  `TauCeti.Manifold.ContMDiffNondegenerateMetric.IsInextendible`: C^l-extensions (Conventions,
+  6.2).
+- `TauCeti.Manifold.ContMDiffNondegenerateMetric.warpedProdTangentSpace`: the warped products
+  Q × S² (2.1, 2.2, 4.3).
+- `TauCeti.sphereRoundMetric`: the round metric γ (2.1).
+- `TauCeti.minkowskiForm`: the Minkowski metric η of the Kerr–Schild form (3.3).
+
+### From TauCetiRoadmap.LorentzianGeometry
+
+- §1.2–§1.3 (time cones, causal type of subspaces): orthochronous maps (3.3) and null
+  hypersurfaces of continuous metrics (6.2).
+- §2.1–§2.2 (the shared metric carrier; Schwarzschild, de Sitter and anti-de Sitter models):
+  Checks of 2.1, 3.1.
+- §3.1–§3.4 (time orientations, causal curves, causal relations, conformal transport): every
+  section from 2.1 on.
+- §4.1 (spacelike hypersurfaces, induced data, constraint equations): 1.1, 4.1, 4.2.
+- §4.2–§4.4 (null hypersurfaces, optical functions, double null foliations with corners,
+  generators, null expansion): 2.2, 4.3, 5.2.
+- §5.2 (push-up) and §5.4 (conformal null geodesics and affine parameters): 5.1–5.3.
+- §7.1–§7.3 (achronal boundaries, Cauchy surfaces, global hyperbolicity): 4.2, 5.3.
+- §7.4 (continuous inextendibility): 6.2.
+- §7.6 (causal curves and domains of dependence in subsets of manifolds with boundary or
+  corners): future and characteristic developments (4.2, 4.3) and causal pasts in completions
+  (5.1, 5.3).
+- §8.2 (Raychaudhuri equations): Check of 2.2.
+
+### From TauCetiRoadmap.SemiRiemannianFoundations
+
+- §2.5 (curvature identities, Einstein tensor, vacuum with Λ, contracted Bianchi identity): 1.1,
+  1.2, 3.1, 5.1.
+- §2.6 (warped products): 2.1, 2.2.
+- §2.7 (extensions and inextendibility): 4.2, 6.2.
+- §3.2 (geodesics, maximal flow and uniqueness): 2.1, 4.2, 5.2.
+
+### From TauCetiRoadmap.EinsteinConstraintEquations
+
+- §1.1 (initial data sets, constraint map, induced data, cosmological constant): 4.1, 4.2.
+- §5.1 (asymptotically Euclidean data in weighted spaces): interface Check of 4.1.
+- §11.1 (Einstein–scalar sources) and §11.3 (Einstein–Maxwell data in dimension three): Checks of
+  1.1, 1.2 and the instances of 4.1.
+
+### From TauCetiRoadmap.PositiveMass
+
+- §0.1 (asymptotically Euclidean ends and finite-ended structures): asymptotically flat data (4.1).
+
+### From TauCetiRoadmap.WaveEquationsOnLorentzianManifolds
+
+- Conventions and §1.3 (the sign of □_g, Klein–Gordon operator, Hodge star, codifferential): 1.1,
+  1.2, 3.5.
+- §10.2 (the Maxwell energy–momentum tensor): 1.2.
+- §10.4 (*Maxwell's equations without global hyperbolicity*), the last section of Layer 10. It
+  holds on an arbitrary spacetime of any dimension N ≥ 2, so it drops the standing assumption of
+  global hyperbolicity in Layer 10. A 2-form F and a current j satisfy Maxwell's equations if
+  dF = 0 and δF = j, with δ from §1.3; then δj = 0. The tensor
+  T_μν = F_μαF_ν^α − ¼g_μνF_αβF^αβ is symmetric, has trace (1 − N/4)F_αβF^αβ, satisfies the dominant
+  energy condition pointwise, and has ∇^μT_μν = −F_ναj^α when dF = 0 and δF = j. On a globally
+  hyperbolic spacetime these are the equations of §10.1 and the tensor of §10.2. Route: the
+  computations of §10.2, which are pointwise or local and use no Cauchy surface. Used by 1.2 and
+  through it by Layers 2–6.
+- §11.1–§11.3 (conformal covariance, the Penrose compactification of Minkowski space, the
+  radiation field): Checks of 5.1 and 5.4.
+
+## References
+
+- Y. Angelopoulos, C. Kehle, R. Unger, *Nonlinear stability of extremal Reissner–Nordström black
+  holes in spherical symmetry*, Forum Math. Pi 14 (2026); arXiv:2410.16234v2 (AKU26).
+- X. Chen, S. Klainerman, *Regularity of the future event horizon in perturbations of Kerr*, Duke
+  Math. J. 175 (2026); arXiv:2409.05700v1 (CK26).
+- P. Hintz, *Horizons of some asymptotically stationary spacetimes*, Duke Math. J. 175 (2026),
+  1345–1361; arXiv:2411.12568v1 (Hin26).
+- Y. Shlapentokh-Rothman, M. Van de Moortel, *Polynomial time decay for solutions of the
+  Klein–Gordon equation on a subextremal Reissner–Nordström black hole*, Duke Math. J. 175 (2026),
+  1–134; arXiv:2401.00048v1 (SRVdM26).
+- X. An, *Naked singularity censoring with anisotropic apparent horizon*, Ann. of Math. 201 (2025),
+  775–908; arXiv:2401.02003v1 (An25).
+- M. Dafermos, J. Luk, *The interior of dynamical vacuum black holes I: the C⁰-stability of the
+  Kerr Cauchy horizon*, Ann. of Math. 202 (2025), 309–630; arXiv:1710.01722v1 (DL25).
+- J. Sbierski, *Lipschitz inextendibility of weak null singularities from curvature blow-up*,
+  Invent. Math. 243 (2026); arXiv:2409.18838v2 (Sbi26).
+- I. Rodnianski, Y. Shlapentokh-Rothman, *Naked singularities for the Einstein vacuum equations:
+  the exterior solution*, Ann. of Math. 198 (2023); arXiv:1912.08478v2 (RSR23).
+- S. Aretakis, S. Czimek, I. Rodnianski, *The characteristic gluing problem for the Einstein
+  equations and applications*, Duke Math. J. 174 (2025), 355–403; arXiv:2107.02441v1 (ACR25).
+- M. Dafermos, I. Rodnianski, *Lectures on black holes and linear waves*, Clay Math. Proc. 17
+  (2013), 97–205; arXiv:0811.0354v1 (DR08).
+- J. Kommemi, *The global structure of spherically symmetric charged scalar field spacetimes*,
+  Comm. Math. Phys. 323 (2013), 35–106; arXiv:1107.0949v2 (Kom13).
+- M. Dafermos, *Spherically symmetric spacetimes with a trapped surface*, Class. Quantum Grav. 22
+  (2005), 2221–2232; arXiv:gr-qc/0403032v2 (Daf05).
+- J. Sbierski, *On the existence of a maximal Cauchy development for the Einstein equations — a
+  dezornification*, Ann. Henri Poincaré 17 (2016), 301–329; arXiv:1309.7591v3 (Sbi16).
+- P. T. Chruściel, J. Lopes Costa, M. Heusler, *Stationary black holes: uniqueness and beyond*,
+  Living Rev. Relativity 15 (2012), 7; arXiv:1205.6112v1 (CCH12).
+- J. Luk, *Weak null singularities in general relativity*, J. Amer. Math. Soc. 31 (2018), 1–63;
+  arXiv:1311.4970v3 (Luk18).
+- P. Hintz, *Non-linear stability of the Kerr–Newman–de Sitter family of charged black holes*,
+  Ann. PDE 4 (2018), 11; arXiv:1612.04489v2 (Hin18).
+- P. Hintz, A. Vasy, *The global non-linear stability of the Kerr–de Sitter family of black holes*,
+  Acta Math. 220 (2018), 1–206; arXiv:1606.04014v2 (HV18).
+- J. Luk, *On the local existence for the characteristic initial value problem in general
+  relativity*, Int. Math. Res. Not. IMRN 2012, 4625–4678; arXiv:1107.0898v1 (Luk12).
+- P. T. Chruściel, E. Delay, *On mapping properties of the general relativistic constraints
+  operator in weighted function spaces, with applications*, Mém. Soc. Math. Fr. 94 (2003), 1–103;
+  arXiv:gr-qc/0301073v2 (CD03).
+- M. Visser, *The Kerr spacetime: a brief introduction*, in *The Kerr spacetime: rotating black
+  holes in general relativity*, Cambridge Univ. Press (2009); arXiv:0706.0622v3 (Vis07).

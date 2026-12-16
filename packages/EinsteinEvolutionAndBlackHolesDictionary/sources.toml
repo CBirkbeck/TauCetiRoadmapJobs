@@ -10,7 +10,7 @@ venue = "Forum of Mathematics, Pi 14 (2026)"
 doi = "10.1017/fmp.2025.10017"
 arxiv = "2410.16234v2"
 locator_scheme = "section"
-locator = "§2.1.1-§2.3 (Definition 2.1, (2.2)-(2.19), (2.26), Lemma 2.2, Definition 2.4, Propositions 2.5-2.6); Theorem I part 2 (p. 28)"
+locator = "§2.1.1-§2.3 (Definition 2.1, (2.2)-(2.19), (2.26)-(2.27), Lemma 2.2, Definition 2.4, Propositions 2.5-2.6); Theorem I part 2 (p. 28)"
 url = "https://arxiv.org/abs/2410.16234v2"
 fetched_from = "https://arxiv.org/pdf/2410.16234v2"
 fetched_at = "2026-12-15T22:28:01Z"
@@ -150,7 +150,7 @@ venue = "Annals of Mathematics 198 (2023), no. 1"
 doi = "10.4007/annals.2023.198.1.3"
 arxiv = "1912.08478v2"
 locator_scheme = "theorem"
-locator = "Definition 1.1"
+locator = "Definition 1.1 and the paragraph after it"
 url = "https://arxiv.org/abs/1912.08478v2"
 fetched_from = "https://arxiv.org/pdf/1912.08478v2"
 fetched_at = "2026-12-15T22:23:19Z"
@@ -159,7 +159,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2"
-cited_for = ["5.2", "6.1"]
+cited_for = ["4.1", "5.2", "6.1"]
 
 [[source]]
 id = "ACR25"
@@ -208,7 +208,7 @@ year = 2011
 venue = "Comm. Math. Phys. 323 (2013), 35-106"
 arxiv = "1107.0949v2"
 locator_scheme = "section"
-locator = "§1 (pp. 7-8); §2.1-§2.2 (Definition 4, Proposition 2.1, (14), (18)-(27))"
+locator = "§1 (pp. 7-8); §2.1-§2.2 (Definition 4, Proposition 2.1, (14)-(27))"
 url = "https://arxiv.org/abs/1107.0949v2"
 fetched_from = "https://arxiv.org/pdf/1107.0949v2"
 fetched_at = "2026-12-15T22:23:20Z"
@@ -217,7 +217,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2"
-cited_for = ["2.1", "2.2", "4.3", "5.2", "5.3", "6.1"]
+cited_for = ["1.2", "2.1", "2.2", "4.3", "5.1", "5.2", "5.3", "6.1"]
 
 [[source]]
 id = "Daf05"
@@ -237,7 +237,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2"
-cited_for = ["2.1", "5.1", "5.2"]
+cited_for = ["2.1", "2.2", "5.1", "5.2", "5.3"]
 
 [[source]]
 id = "Sbi16"
@@ -257,7 +257,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3"
-cited_for = ["4.2"]
+cited_for = ["4.1", "4.2"]
 
 [[source]]
 id = "CCH12"
@@ -287,7 +287,7 @@ year = 2013
 venue = "J. Amer. Math. Soc. 31 (2018), 1-63"
 arxiv = "1311.4970v3"
 locator_scheme = "page"
-locator = "p. 2 (§1)"
+locator = "p. 2 (§1); Theorem 1 (p. 5)"
 url = "https://arxiv.org/abs/1311.4970v3"
 fetched_from = "https://arxiv.org/pdf/1311.4970v3"
 fetched_at = "2026-12-15T22:23:43Z"
@@ -316,7 +316,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2"
-cited_for = ["3.1", "3.2", "3.5"]
+cited_for = ["1.2", "3.1", "3.2", "3.5"]
 
 [[source]]
 id = "HV18"
