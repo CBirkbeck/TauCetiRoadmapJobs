@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~38",
+  "head": "6f70bdc4e9052ba2f44e2aedf4cafc10235628a8",
+  "pr": 6636,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-16",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 36dba3e. The one changed line (the Needs line of Componentwise branch purity) was checked: Tau Ceti AlgebraicGeometry.Scheme.Hom.unramifiedAt_iff_stalkMap opened at the pin and states what is used; PurityOfBranchLocus §2.2 and SchemeAndStackFoundations §0.30 resolved; five Checks of the target recomputed. None of the 15 seeded sample targets lies in the changed or affected passages. Dependency check: 0 problems. Elaboration: sorry warnings only. Automatic checks: the outside-folder check flagged three generated goals lists, set aside. One small correction on two sentences that still cite the retired §0.1, one small correction and one format note on untouched text.",
+  "text": "2b83a890a6c2e1d4",
+  "supplier_gaps": "add"
+ }
+}
