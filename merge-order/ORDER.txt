@@ -478,6 +478,7 @@ StefanichRings
 AdjointFunctorsAndLocalizations
 LimitsColimitsAndKanExtensions
 SingularRicciFlows
+HarmonicMapsDictionary
 DiffeomorphismGroupsOfThreeManifolds
 LengthSpacesAndPointedLimitsDictionary
 PolyhedralAndCubicalComplexesDictionary
