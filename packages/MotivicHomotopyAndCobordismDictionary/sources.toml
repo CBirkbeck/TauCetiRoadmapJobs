@@ -6,7 +6,7 @@ id = "Lev02"
 authors = "Marc Levine"
 title = "Algebraic cobordism"
 year = 2002
-venue = "Proceedings of the ICM 2002, Vol. III"
+venue = "Proceedings of the ICM 2002 (Beijing)"
 arxiv = "math/0304206v1"
 locator_scheme = "section"
 locator = "§1 and Remarks 1.2 (pp. 57–58); §2, Examples 1.1 and 2.4, Remarks 2.3 and 2.5 (pp. 58–59); §3 and Theorem 3.6 (pp. 59–60), with step 4 (p. 60); §5 and Theorem 5.13 (p. 63); §6 (p. 64)"
@@ -56,7 +56,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v2"
-cited_for = ["0.5: degree pairing and numerical quotient", "1.2: free theories", "2.1–2.2: BP, P(m), P{m} and K(p, m), with K(p, ∞)* = P(∞)*", "consumer: Layers 0–2"]
+cited_for = ["0.5: degree pairing and numerical quotient", "1.2: free theories", "2.1–2.2: BP, P(m), P{m} and K(p, m), with K(p, ∞)* = P(∞)*; Landweber's ideals I(m) (§3.2, p. 7)", "consumer: Layers 0–2"]
 
 [[source]]
 id = "LP09"
@@ -148,7 +148,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-15"
 version_note = "arXiv v3"
-cited_for = ["3.3: smash product on pointed objects (EnhancedDerivedSheaves §E5:presentability.7)", "11.1: the extension of the motive functor through presheaves, L_mot and pointed objects (Theorem 5.2, Remark 5.3, proof of Corollary 5.11)", "4.1: cyclic permutation of T^∧3", "6.3–6.4: SH(S) as a tensor inversion; comparison with the model-categorical SH(S) (cited)"]
+cited_for = ["3.3: smash product on pointed objects (EnhancedDerivedSheaves §E5:presentability.7)", "11.1: the extension of the motive functor through presheaves, L_mot and pointed objects (Theorem 5.2, Remark 5.3, proof of Corollary 5.11)", "4.1: cyclic permutation of T^∧3", "6.3–6.4: SH(S) as a tensor inversion; comparison with the model-categorical SH(S) (cited)", "3.2 (Check): H(S) as the ∞-category underlying the Morel–Voevodsky model category (Theorem 5.2 and the paragraph after its proof)"]
 
 [[source]]
 id = "BH21"
@@ -364,7 +364,7 @@ year = 2017
 venue = "Journal of Topology 10 (2017)"
 arxiv = "1610.01346"
 locator_scheme = "section"
-locator = "§3, Proposition 4"
+locator = "§3, Proposition 4 and the Remark after its proof identifying SH(k)^eff_(≥0) with SH(k)_(≥0) ∩ SH(k)^eff"
 url = "https://arxiv.org/abs/1610.01346"
 fetched_from = "https://arxiv.org/pdf/1610.01346"
 fetched_at = "2026-12-15T15:28:17Z"
