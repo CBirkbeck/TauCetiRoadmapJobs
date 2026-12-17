@@ -293,7 +293,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Global.lean (Price.localProductFormula, ColdPrice.exists_pf) and Limit.lean for (a) with geometric prices; (b) written here; route detail: in full; OAI26lib proves (a) in Global.lean and Limit.lean"
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Descent.lean (Price.LocalProductFormula.global) and Limit.lean (price_limit, cold_limit) for (a) with geometric prices; Global.lean (Price.localProductFormula, ColdPrice.exists_pf) combines it with 9.2; (b) written here; route detail: in full; OAI26lib proves (a) in Descent.lean and Limit.lean"
      },
      "prerequisites": [
       "target:2.3",
@@ -428,6 +428,8 @@
       "target:1.1",
       "target:2.3",
       "target:3.2",
+      "roadmap:ArithmeticTensorPrices §8.3",
+      "roadmap:ArithmeticTensorPrices §9.1",
       "roadmap:ArithmeticTensorPrices §9.2",
       "roadmap:ArithmeticTensorPrices §12.1",
       "roadmap:ArithmeticTensorPrices §12.3"
@@ -449,6 +451,11 @@
        "name": "trivial_wire",
        "kind": "degenerate",
        "statement": "a = b, q = 1: H_e(T) ≤ c + V₁(S)·ln 2 + 1 whenever red(T) is affordable at c, V₁(S) ≤ w and #X ≤ p^D; for D = 0 and #X ≥ 2 (recover) says nothing."
+      },
+      {
+       "name": "growing_wires",
+       "kind": "computation",
+       "statement": "K = ℚ, #X = 1, w = 2, D = 2, p = 101: q ranges up to 101, so the wires grow with p and closeness is asked at T only; at t = max(wD, 1) = 4 a lift of 0 of the format of T ⊗ E_ab(100) costs at most −4·ln 101 + 2·ln 10⁴ < 0, at t = 1 about +13.806."
       }
      ]
     }
@@ -502,7 +509,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Beal/Gauss/Lift.lean, Core.lean, ConstantTensors.lean; route detail: step 1 is written here from Mathlib; steps 2 and 3 are theorems of Lift.lean and Core.lean"
+      "where": "lean/OAI/NumberTheory/Beal/Gauss/Lift.lean (Good, Extending) and Extend.lean (exists_extending); route detail: step 1 is written here from Mathlib; steps 2 and 3 are theorems of Extend.lean"
      },
      "prerequisites": [
       "target:1.1",
@@ -539,7 +546,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Beal/Gauss/Core.lean (Core), ConstantTensors.lean (exists_core), MeanFormula.lean (core_of_prices); route detail: steps 1 and 3 are written here, step 3 against 4.1; steps 2 and 4 are theorems of MeanFormula.lean, ConstantTensors.lean and Core.lean"
+      "where": "lean/OAI/NumberTheory/Beal/Gauss/Core.lean (Core), ConstantTensors.lean (exists_core), MeanFormula.lean (core_of_prices); route detail: steps 1 and 3 are written here, step 3 against 4.1; steps 2 and 4 are theorems of MeanFormula.lean, which ConstantTensors.lean combines into the statement of Core.lean"
      },
      "prerequisites": [
       "target:1.1",
