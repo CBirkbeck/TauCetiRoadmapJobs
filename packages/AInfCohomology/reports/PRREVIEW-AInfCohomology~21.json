@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AInfCohomology~21",
+  "head": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+  "pr": 4629,
+  "folder": "AInfCohomology",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 37ab830. Checked: the title and the full live description against the folder's 22-line change against main and the head (EnhancedDerivedSheaves, RelativeFarguesFontaine, RefinedTraceMethods, AdmissiblePairsAndPadicHodgeStructures passages and the merge-order line all agree); the consumer lines of PrismaticCohomology that now cite two unit titles of AI.7.2 (both exist); automatic checks all passed, none set aside; depcheck 41 roadmaps, 156 edges, 0 problems; Suggested.lean elaborates with six sorry warnings only. Seeded sample: no target in changed text. Two format notes on untouched text carried over.",
+  "text": "0bd93cc1f69d7013",
+  "supplier_gaps": "add"
+ }
+}
