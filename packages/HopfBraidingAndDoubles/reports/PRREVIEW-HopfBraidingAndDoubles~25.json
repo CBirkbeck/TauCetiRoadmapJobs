@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HopfBraidingAndDoubles~25",
+  "head": "463ed3a431bd235814b68d2aa6f215f1b5b8f3cd",
+  "pr": 5469,
+  "folder": "HopfBraidingAndDoubles",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 1945 changed lines since d39b787. Every added passage read; class, centralizer, socle and rank data of all displayed nonabelian groups recomputed by enumeration and found correct; nine groups of the open alpha=5,6,7 slices exhibited (R01, partly repaired earlier finding); order bound and block/simple/S-T model duplicated with QuasiHopfAlgebrasAndTwists 4.3-4.4 on main (R02). Locators checked in CGR, PS20, VLnil85, EGNO; VLsocle86, VLproperties86, Landauer not readable. Six supplier citations resolved on main; library declarations opened at the pin; depcheck 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry warnings only.",
+  "text": "51b7ebb012e01326",
+  "supplier_gaps": "add"
+ }
+}
