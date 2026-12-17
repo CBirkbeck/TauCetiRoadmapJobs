@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~2",
+  "head": "01c16099abddbdf5558d9b308523bc5edb3cbb34",
+  "pr": 6881,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review at the head the previous review read (no change in the folder). All routes and Checks of Layers 1-12 and the ten Lean statements recomputed; the fifteen sampled targets checked against ATG and ACT at their printed pages (19 locators); all 88 library names of the README found at the pins; 22 cross-roadmap section ids resolved (SpectralPointsOfPlacedTensors at its open head, the others on main); Suggested.lean elaborates with sorry as the only warning; one-tactic probe fails on all ten theorems; dependency check 0 problems; automatic checks all passed. Previous C01, C02, N01 still open; one new format note (6.2 Check wording). Not verifiable: OAI26lib folders other than Price/Defs.lean, Ban93, Weil1974, Cassels1967 (background only).",
+  "text": "601ee5bd13e69667",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "01c16099abddbdf5558d9b308523bc5edb3cbb34",
+   "head": "5a190162399069c59fcc516b0d5eb63ba4691b97",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "ArithmeticTensorPrices"
+   ],
+   "corrections": true
+  }
+ }
+}
