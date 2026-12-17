@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldArithmeticPartII~18",
+  "head": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+  "pr": 7026,
+  "folder": "FunctionFieldArithmeticPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 3102341. Checked the one changed sentence of §10.17: its new credits, FunctionFieldArithmetic §4.11 for eta_(F'/F) and §10.14 for triviality on the image of O_(sqrt R)^x, were resolved on main and computed on s^2=t over F_3(t), R empty, q=5 and p=2. Also checked: the absence of a cycle between §10.14 and §10.17; the affected sections 6.1, 10.13, 10.14, 10.20 and 10.22; the YZ19 A.3.4 locator (Annals 189, 2019) at p. 525; overlaps with #6714 (identical sentence) and #5417 (merges cleanly). The seeded sample falls outside the changed text. All automatic checks passed; depcheck reported 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only. Remarks: one small correction for the five gaps inherited from main (untouched text) and two format notes, one of them on untouched text.",
+  "text": "c2357fddfa27d55f",
+  "supplier_gaps": "add"
+ }
+}
