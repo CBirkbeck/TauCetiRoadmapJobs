@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EigenvalueAndSingularValueInequalities~10",
+  "head": "83f1db743592416e5067e68ae0ee54fa635bf095",
+  "pr": 6682,
+  "folder": "EigenvalueAndSingularValueInequalities",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 42 changed lines since 1d377aa. Checked: the 25 Tau Ceti declarations named on the 23 new In Tau Ceti lines, each opened at the pin and compared with its item; the rewritten Prior formalization sentences against both pins; the docstring count of twenty-one; the Gelfand formula rename; the record against the merge base (7 layers, nothing removed); the two cross-roadmap citations of the changed sections on main; the description. Automatic checks all passed; Suggested.lean elaborates with only sorry warnings; dependency check 0 problems. Seeded sample lies in untouched locators; the five books were not read (not verifiable).",
+  "text": "bd3ecbe2c4d31cce",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "83f1db743592416e5067e68ae0ee54fa635bf095",
+   "head": "b4361cc159b8a0c87f85d7f3fddb663b6921e36a",
+   "findings": 1,
+   "lines": 146,
+   "folders": [
+    "EigenvalueAndSingularValueInequalities"
+   ],
+   "corrections": true,
+   "onto": "7b95d854ca5c0b88f4ca7b820ff80c4e755af2dd"
+  }
+ }
+}
