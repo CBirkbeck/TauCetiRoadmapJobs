@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EntropyProfilesAndGaussianModels"
+
+[[source]]
+id = "AAC26"
+authors = "Levent Alpöge; Andrew V. Sutherland (readable edition)"
+title = "Readable edition of the Alpöge–Anonymous–Claude Lean proofs, project 11-abc-roth-subspace-class-groups"
+year = 2026
+locator_scheme = "section"
+locator = "projects/11-abc-roth-subspace-class-groups/src/: folders P/Framework/GaussianModelRealization/PartitionPaths, P/Framework/GaussianModelRealization/GaussianModels, P/Framework/GaussianModels/StepRankIntegrals and P/Framework/GaussianModels/CentralLimitModels, and the file P/Framework/SubmoduleSystems/FiniteMassSystems/FiniteMassSubmoduleSystemLaxHom.lean; the file names are given at each target of target.md"
+version_note = "Machine-written Lean 4 development over Mathlib, unrefereed, not a pinned library: GitHub repository AndrewVSutherland/alpoge-anon-claude at commit 91ea0fd (2026-12-16, still the head on 2026-12-17), Apache-2.0 (NOTICE: original release Levent Alpöge, readable edition Andrew V. Sutherland). The edition's identifiers are machine-made; no identifier or line of it is reused. Fetched file: PartitionPaths/PartitionPathsAndColumnAxioms.lean; the other 19 files that the target cites were read through the service at the same commit, all 20 paths exist there and none contains sorry. Cited for definitions and proof routes."
+url = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/GaussianModelRealization/PartitionPaths/PartitionPathsAndColumnAxioms.lean"
+fetched_from = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/GaussianModelRealization/PartitionPaths/PartitionPathsAndColumnAxioms.lean"
+fetched_at = "2026-12-17T09:56:06Z"
+sha256 = "f43ad84c4aed6ee1d5842b685b2e55cb2f5ca2d36b272494778a8bfb982da70f"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-17"
+cited_for = ["T1", "T2", "T3", "T4", "T5", "T6", "T7"]
