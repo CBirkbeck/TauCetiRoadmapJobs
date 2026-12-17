@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionWittAndCores~11",
+  "head": "871301d0a652d27b4bc53388e28f82361ce11b12",
+  "pr": 6418,
+  "folder": "BraidedFusionWittAndCores",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 38 changed lines since c41bff4. R01 of the previous review is repaired: the four route inputs of 4.3 and 3.2 are now targets with locators, each read in its source (Natale 1704.03523v1 Theorem 3.1 and Corollary 3.2; Natale, AGT 13 (2013), Theorem 5.5; DGNO Appendix B, Example 6.9, Theorem 6.16 and Corollary 6.18). Four adversarial rows with computed values; 11 supplier citations of the changed sections resolved at this head or on main; scope check made in full (no earlier Scope line), venues read from Crossref and arXiv; automatic checks all passed, depcheck 0 problems, Suggested.lean unchanged and elaborates with no message. One small correction (the invariance of the central charge is DGNO 6.3, not 6.2) and one format note (name the paper cited as [21]).",
+  "text": "f85caf4d5af56962",
+  "supplier_gaps": "add"
+ }
+}
