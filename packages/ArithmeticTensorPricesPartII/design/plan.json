@@ -512,8 +512,7 @@
       "roadmap:ArithmeticTensorPrices §9.2",
       "mathlib:Polynomial.gaussNorm",
       "mathlib:Polynomial.gaussNorm_mul",
-      "mathlib:Polynomial.gaussNorm_isAbsoluteValue",
-      "mathlib:MvPowerSeries.gaussNorm"
+      "mathlib:Polynomial.gaussNorm_isAbsoluteValue"
      ],
      "api": [],
      "tests": [
@@ -621,13 +620,14 @@
      "id": "5.2",
      "kind": "theorem",
      "name": "twoErrorLE_iff_modularFunctional",
-     "statement": "A modular functional on J is a real function on nonzero 0/1 tensors, additive under ⊗ and monotone for ⪯₂; its wire pseudometric is d(a,b) = φ(E_ab(2)). d is a pseudometric, and for nonzero 0/1 tensors X ⪯₂ Y iff φ(X) ≤ φ(Y) for every modular functional φ.",
+     "statement": "A modular functional on J is a real function on nonzero 0/1 tensors, additive under ⊗ and monotone for ⪯₂; its wire pseudometric is d(a,b) = φ(E_ab(2)). d is a pseudometric, and for nonzero 0/1 tensors X ⪯₂ Y iff φ(X) ≤ φ(Y) for every modular functional φ. For a compatible preorder ≼ with a power unit u on a commutative monoid with a distributive join, and tropical prices (monotone, additive, max on joins): (i) if x·c ≼ y·c for no c, some tropical price has v(u) = 1 and v(y) ≤ v(x); if v(x) ≤ v(y) for every tropical price, then for every m some j ≥ 1 has x^(mj) ≼ y^(mj)·u^j; (ii) assignments and bounds closed under products and joins, consistent with ≼ and with u bounded, are realised by one tropical price; (iii) a tropical price for ≼′ on B extends along a product-, unit- and join-preserving f : B → A that reflects the preorders and has a power unit in its image; (iv) it extends below an additive r with r∘f = v, along a product- and unit-preserving f, given a join-closed relation of moves with transfer (f(b) ≼ x and x moves to c imply b ≼′ c) and cheap moves (v(b) ≤ r(x)).",
      "hypotheses": [
-      "entries in {0, 1}"
+      "entries in {0, 1}",
+      "(i)–(iv): ≼ a compatible preorder with a power unit u"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Separation.lean (IsPrice, CancelOrder, BadDirected) and Trajectory.lean (Tx), with Simulation.lean (Realizes.round_factors); route detail: steps 1, 2 and 4 are written here in full; the extension lemma of step 3 is a theorem of Separation.lean (CancelOrder, BadDirected), and the rounding of step 4 is Realizes.round_factors in Simulation.lean"
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Separation.lean (IsPrice, CancelOrder, BadDirected, Compatible.weak_separate, Compatible.iterates, Compatible.extend, Compatible.extend_image, Compatible.extend_move) and Trajectory.lean (Tx, Stable.compare, stable_ray, Tx.drop), with Simulation.lean (Realizes.round_factors); route detail: steps 1–6 are written here; the maximal extension of step 5 is Compatible.exists_total and TotalOrder.normalize, and step 6 is Compatible.extend with its special cases, in Separation.lean; the sampling of step 3 is Stable.compare with stable_ray and Tx.drop in Trajectory.lean, and the rounding of step 4 is Realizes.round_factors in Simulation.lean"
      },
      "prerequisites": [
       "target:5.1",
@@ -653,6 +653,31 @@
        "name": "Trajectory",
        "role": "definition",
        "statement": "Trajectories on S in the modular and strict modes, with products, unions, the unit trajectory, rays and the transaction preorder."
+      },
+      {
+       "name": "CompatiblePreorder",
+       "role": "definition",
+       "statement": "A preorder on a commutative monoid with a distributive join, containing the join order, preserved by products, closed under joins of lower elements, with 1 at the bottom; power units and tropical prices."
+      },
+      {
+       "name": "TropicalPrice.separate",
+       "role": "lemma",
+       "statement": "(i): a non-catalytic comparison is separated weakly by a tropical price normalised at the power unit; domination by all tropical prices gives x^(mj) ≼ y^(mj)·u^j."
+      },
+      {
+       "name": "TropicalPrice.extend",
+       "role": "lemma",
+       "statement": "(ii): consistent assignments and bounds, closed under products and joins, with u bounded, are realised by a tropical price."
+      },
+      {
+       "name": "TropicalPrice.extendAlong",
+       "role": "lemma",
+       "statement": "(iii): extension along a product-, unit- and join-preserving map that reflects the preorders and hits a power unit."
+      },
+      {
+       "name": "TropicalPrice.extendBounded",
+       "role": "lemma",
+       "statement": "(iv): extension below an additive bound agreeing with v on the image, given a join-closed relation of moves with transfer and cheap moves."
       }
      ],
      "tests": [
@@ -665,6 +690,11 @@
        "name": "cut_pseudometric",
        "kind": "computation",
        "statement": "A = {1,2}: d(1,3) = 1, d(1,2) = 0."
+      },
+      {
+       "name": "one_dimensional_tropical",
+       "kind": "computation",
+       "statement": "ℕ with + as product, max as join and the usual order, u = 1: the tropical prices are x ↦ λx with λ ≥ 0; for x = 3, y = 2, λ = 1 gives v(u) = 1 and v(2) ≤ v(3), and no tropical price has v(3) < v(2)."
       }
      ]
     },
@@ -713,21 +743,24 @@
      "id": "5.4",
      "kind": "theorem",
      "name": "TrajectoryFunctional.laws",
-     "statement": "A trajectory functional on a nonempty finite set S of sites in a mode is a real function v on trajectories, monotone for the transaction preorder, additive on products and the maximum on unions; d_v(a, b) = v(ray of E_ab(2)). (a) In the modular mode T ↦ v(ray of T) is a modular functional with wire pseudometric d_v. (b) Every modular one extends to a strict one; for a strict w, F(T) = w(ray of T) on nonzero tensors over ℂ is monotone under restriction, additive under ⊗, F(E_ab(q)) = d_w(a, b)·log₂ q and F(Σ_i T_i) ≤ max_i F(T_i) + c·log₂ #I with c = Σ_b d_w(a, b). (c) The functionals bounded by R at the ray of a star form a compact set, so the wire pseudometrics of the functionals with a closed condition form a closed set. (d) A site can be inserted at every fraction t ∈ [0, 1] of a segment.",
+     "statement": "A trajectory functional on a nonempty finite set S of sites in a mode is a real function v on trajectories, monotone for the transaction preorder, additive on products and the maximum on unions; d_v(a, b) = v(ray of E_ab(2)). (a) In the modular mode T ↦ v(ray of T) is a modular functional with wire pseudometric d_v. (b) Every modular one extends to a strict one; for a strict w, F(T) = w(ray of T) on nonzero tensors over ℂ is monotone under restriction, additive under ⊗, F(E_ab(q)) = d_w(a, b)·log₂ q and F(Σ_i T_i) ≤ max_i F(T_i) + c·log₂ #I with c = Σ_b d_w(a, b). (c) The functionals bounded by R at the ray of a star form a compact set, so the wire pseudometrics of the functionals with a closed condition form a closed set. (d) A site can be inserted at every fraction t ∈ [0, 1] of a segment. (e) For trajectories that are stable under sampling, domination by every trajectory functional of the mode gives the transaction comparison; rays are stable, so v(ray X) ≤ v(ray Y) for every modular trajectory functional gives X ⪯₂ Y, and tree-like wire pseudometrics of all modular trajectory functionals on four sites give the two-error crossing rule.",
      "hypotheses": [
       "S nonempty and finite"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Trajectory.lean (Traj, Tx, ray, IsPrice.extend_strict, IsPrice.site_extend), Tropical/Laws.lean (distOf, logPrice, closed_distOf, IsPrice.insert), Tropical/Separation.lean (IsPrice, Compatible.isCompact_price, Compatible.extend_image); route detail: in full, with the extension lemma of step 3 of 5.2; OAI26lib proves (a)–(d) in Tropical/Trajectory.lean and Tropical/Laws.lean"
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Trajectory.lean (Traj, Tx, ray, IsPrice.extend_strict, IsPrice.site_extend, Stable, Stable.compare, stable_ray), Tropical/Laws.lean (distOf, logPrice, closed_distOf, IsPrice.insert), Tropical/Separation.lean (IsPrice, Compatible.isCompact_price, Compatible.extend_image, Compatible.extend_move), Tropical/Crossing.lean (assemblyStepBlock); route detail: in full, with 5.2(i), (iii) and (iv) and step 3 of 5.3; OAI26lib proves (a)–(e) in Tropical/Trajectory.lean and Tropical/Laws.lean"
      },
      "prerequisites": [
       "target:5.1",
       "target:5.2",
+      "target:5.3",
       "roadmap:ArithmeticTensorPrices §3.1",
       "roadmap:ArithmeticTensorPrices §4.1",
+      "roadmap:ArithmeticTensorPrices §5.1",
       "roadmap:SpectralPointsOfPlacedTensors §1.2",
-      "roadmap:SpectralPointsOfPlacedTensors §1.4"
+      "roadmap:SpectralPointsOfPlacedTensors §1.4",
+      "roadmap:SpectralPointsOfPlacedTensors §9.1"
      ],
      "api": [
       {
@@ -744,6 +777,11 @@
        "name": "TrajectoryFunctional.insert",
        "role": "construction",
        "statement": "Insertion of a site ∗ at fraction t of the segment from a to b, pulling back to the given functional."
+      },
+      {
+       "name": "TrajectoryFunctional.compare",
+       "role": "lemma",
+       "statement": "(e): stable trajectories dominated by every trajectory functional of the mode are comparable in the transaction preorder; rays are stable."
       }
      ],
      "tests": [
@@ -964,7 +1002,7 @@
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchCrossing.lean and Diagonal/Final.lean (NoCrossing.assemblyStep), assembled in ExtendedRiemannHypothesis/Price/TensorHeight.lean; route detail: the assembly from (a)–(e) is written here in full; (a)–(e) are theorems of the folder Transcendence/Tensor/Diagonal, at the locators given with them"
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchCrossing.lean and Diagonal/Final.lean (NoCrossing.assemblyStep), assembled in ExtendedRiemannHypothesis/Price/TensorHeight.lean; definitions in Diagonal/DSL.lean, Scale.lean, Soup.lean, SoupFast.lean, Host.lean, PatchSpec.lean, PatchLocal.lean, GrammarKnit.lean, GrammarSocket.lean, Disk.lean and GrammarSpec.lean; route detail: the assembly from (a)–(e) is written here in full; (a)–(e) are stated here, with locators only, and proved in the modules HostSimulate, PatchFinish, GrammarStep, PhaseA, PhaseBOutput, DiskPanel, DiskRouting, SeparatorConstruction, SeparatorMeso, SeparatorNumeric and SeparatorTree of Transcendence/Tensor/Diagonal"
      },
      "prerequisites": [
       "roadmap:ArithmeticTensorPrices §3.1",
@@ -980,14 +1018,19 @@
        "statement": "Integers T, f with 10^5000 ≤ f < T and T^f < 2^T; B(i) = 2^(iT), L = B(10⁶), N = 2^L, n = B(10^1000), D = N²; processors are words in {0, 1}^L."
       },
       {
+       "name": "Diagonal.Derivable",
+       "role": "definition",
+       "statement": "Bits derivable from given bits with width w and cost k (at most k steps, each a Boolean function of at most max(4, w) bits at hand); integer functions by their binary digits; fast presentations of finite sets."
+      },
+      {
        "name": "Diagonal.Host",
        "role": "definition",
-       "statement": "Integer tables F(p, β, i, c) with value Σ_i 2^(−i)·Σ_wirings Π_p F(p, x(p), i, c_p); fast when |F| ≤ 1 and derivable with width B(50) and cost B(10^1200)."
+       "statement": "Integer tables F(p, β, i, c) with value Σ_i 2^(−i)·Σ_wirings Π_p F(p, x(p), i, c_p); fast when |F| ≤ 1 and F is derivable from the bits of its argument with width B(50) and cost B(10^1200)."
       },
       {
        "name": "Diagonal.Soup",
        "role": "definition",
-       "statement": "Rows with charges, exponents, weights and keys, thresholds and a cap; value the weighted sum over valid multisets; small and fast of types A and B."
+       "statement": "Rows with charges, exponents, weights and keys, thresholds and a cap; value the weighted sum over valid multisets; small of types A and B; fast when rows, keys and coordinates have fast presentations, keys, weights, exponents and thresholds are derivable and charges are sparse sums of derivable point charges."
       },
       {
        "name": "PatchRule",
@@ -995,9 +1038,19 @@
        "statement": "Partition functions of small patches with s legs are sums of at most 2^(2w) terms 2^(e_j) times disk patches with at most 3s vertices and controlled widths."
       },
       {
+       "name": "Diagonal.Kit",
+       "role": "definition",
+       "statement": "Records with optional terminals, bits, weights in {−1, 0, 1}, charges and four sockets, with the assembly condition; configurations at terminal bits (balanced sockets, one root, exposed bits), their cost and weight."
+      },
+      {
+       "name": "Diagonal.CostGate",
+       "role": "definition",
+       "statement": "Slopes, limits and an exponent coordinate; acceptance c(δ) + g(δ)·j ≤ l(δ); exponent j + c(τ); the bundle value of a tuple of kits."
+      },
+      {
        "name": "CompressionProperty",
        "role": "definition",
-       "statement": "Families of small slabs have kits and cost gates whose bundle values are 2^(−N·B(z)·B(1))-near modulo 2 to products of slab values."
+       "statement": "Families of slabs, each with at least one terminal, at most B(p) vertices and rules small at width B(t), have compressions: at most B(1) coordinates, a cost gate with slopes of absolute value ≤ 1 and limits ≤ D, kits with at most 2^(B(t+100)) records and keys and charges ≤ 2^(B(1)), whose bundle values are 2^(−N·B(z)·B(1))-near modulo 2 to 2^j times products of slab values, with accepted configurations of at most N·B(z)·B(1) records and exponent in [−D, 0]."
       },
       {
        "name": "Diagonal.inputs",
@@ -1027,11 +1080,11 @@
      "id": "8.2",
      "kind": "theorem",
      "name": "exists_nonTree_modularFunctional",
-     "statement": "(a) Some modular functional on four parties has a non-tree wire pseudometric. (b) Every finite S ⊂ ℝ² with at least two points carries a modular functional with Euclidean wire pseudometric. (c) The block obstruction holds in ℝ².",
+     "statement": "(a) Some modular functional on four parties has a non-tree wire pseudometric. (b) Every finite S ⊂ ℝ² with at least two points carries a trajectory functional of the modular mode with Euclidean wire pseudometric, whose restriction to rays is a modular functional with the same wire pseudometric. (c) The block obstruction holds in ℝ².",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Laws.lean (IsPrice.wireLaws, IsPrice.extend_plane), Tropical/Crossing.lean (assemblyStepBlock), Tropical/Block.lean; route detail: the assembly is written here from 5.4, 6.1 and 6.2; the comparison steps of (c) are theorems of Tropical/Block.lean"
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Laws.lean (IsPrice.wireLaws, IsPrice.extend_plane, IsPrice.val_supply, IsPrice.val_tp), Tropical/Trajectory.lean (Basket.stable), Tropical/Crossing.lean (assemblyStepBlock), Tropical/Block.lean (budget_tx); route detail: the assembly is written here from 5.4, 6.1 and 6.2, with 6.2(b) for the extension in step 3; the comparison steps of (c) are theorems of Tropical/Block.lean"
      },
      "prerequisites": [
       "target:5.2",
@@ -1107,7 +1160,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Basic.lean (ShortEntry, DualBound, AsymptoticSpan, AsymptoticOrder, IsPrice, Price, Laws), TensorPrice/Extension.lean (stretch), TensorPrice/Mask.lean (extend_field, wirelaws), TensorPrice/Square.lean (Square.buy, Square.nonTree, plane, of_estimates), Schanuel/Cube/Geodesic.lean (Geometry, family, plane); route detail: the outline of (a)–(c) and the bookkeeping of (d) are written here; the laws of (a), the separation of (b) and the extensions of (c) are theorems of TensorPrice/Basic.lean, Extension.lean and Mask.lean, and the steps of (d) are theorems of Square.lean and Cube/Geodesic.lean"
+      "where": "lean/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Basic.lean (ShortEntry, DualBound, AsymptoticSpan, AsymptoticOrder, IsPrice, Price, Laws), TensorPrice/Extension.lean (stretch_bound, stretch), TensorPrice/Menu.lean (Price.of_tropical, Menu.compare_of_unit), TensorPrice/Labels.lean (coin_unit, AsymptoticOrder.of_prices), TensorPrice/Mask.lean (extend_finite, extend_field, wirelaws), TensorPrice/Square.lean (Square.buy, Square.nonTree, plane, of_estimates), Schanuel/Cube/Geodesic.lean (Geometry, family, plane); route detail: the outline of (a)–(c) and the bookkeeping of (d) are written here; the laws of (a), the separation of (b) and the extensions of (c) are theorems of TensorPrice/Basic.lean, Menu.lean, Labels.lean, Extension.lean and Mask.lean, through 5.2(i)–(iii), and the steps of (d) are theorems of Square.lean and Cube/Geodesic.lean"
      },
      "prerequisites": [
       "target:5.2",
