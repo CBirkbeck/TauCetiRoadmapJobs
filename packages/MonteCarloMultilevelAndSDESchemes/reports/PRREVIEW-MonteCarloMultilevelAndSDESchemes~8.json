@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MonteCarloMultilevelAndSDESchemes~8",
+  "head": "50b31be0c633d0e2b2492277b384a736e52f37c8",
+  "pr": 6410,
+  "folder": "MonteCarloMultilevelAndSDESchemes",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 4a630a4. Checked: the pull request's title and description against this head (the paragraph on this roadmap, sentence by sentence: none contradicted, no change unstated); the 11 supplier sections cited in StochasticCalculus and GeneralTheoryOfProcesses resolved again at this head, since those folders changed; the local IsItoIntegral textually identical to StochasticCalculus's; simpleHolding and simpleGains opened at the pin and evaluated on a one-step grid; elaboration exit 0 with 22 sorry warnings only; dependency check 0 problems; automatic checks: two form or scope flags set aside as false positives (a section of #check pins; the pull request's own other folders). No source locator re-read: no passage changed.",
+  "text": "ef2552171c602ccc",
+  "supplier_gaps": "add"
+ }
+}
