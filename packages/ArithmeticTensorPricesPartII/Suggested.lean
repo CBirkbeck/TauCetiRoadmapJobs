@@ -72,7 +72,11 @@ README 9.2(b), the obstruction, the height inequality, the upper-price bound, th
 and placewise choice, are `exists_isGeometricPrice_hasArchObstruction` with
 `IsLocalPrice.heightInequality_of_hasArchObstruction`, `IsGeometricPrice.productFormulaAt` and
 `IsGeometricPrice.placewise_choice`; residue recovery is the one clause that is not statable.
-The other targets of the README are not restated here.
+The first sentence of README 9.2(c) is not restated: it is the conclusion of
+`exists_isGeometricPrice_forall_productFormulaAt`, whose hypothesis
+`exists_isGeometricPrice_hasArchObstruction` (at the inclusion of each number field `K ⊆ ℂ`),
+`IsLocalPrice.heightInequality_of_hasArchObstruction` and `IsGeometricPrice.productFormulaAt`
+give. The other targets of the README are not restated here.
 -/
 
 @[expose] public section
@@ -365,13 +369,14 @@ theorem IsGeometricPrice.productFormulaAt [DecidableEq K]
     ProductFormulaAt (RingHom.id K) firstIntrinsicVolume H := by
   sorry
 
-/-- README 2.3(a), subfields: let `A` be a field, `W` a width function on a set `X` of sites and
-`H` a local price for the trivial absolute value of `A` at `W`. If `H` satisfies the product
-formula at an embedding `ι : F → A` of a number field, it satisfies it at `ι ∘ κ` for every
-embedding `κ : K → F` of a number field. -/
-theorem ProductFormulaAt.comp {A : Type*} [Field A] [DecidableEq A] {F : Type*} [Field F]
+/-- README 2.3(a), subfields: let `A` be a field, `W` a function on the finite sets of a set `X`
+of sites and `H` any function of tensors over `A` on the finite subsets of `X` (for instance a
+local price for the trivial absolute value of `A` at `W`; the statement uses no law of `H`). If
+`H` satisfies the product formula at an embedding `ι : F → A` of a number field, it satisfies it
+at `ι ∘ κ` for every embedding `κ : K → F` of a number field. -/
+theorem ProductFormulaAt.comp {A : Type*} [Field A] {F : Type*} [Field F]
     [NumberField F] {W : Finset X → ℝ} {H : (S : Finset X) → CoordTensor A S → WithBot ℝ}
-    (hH : IsLocalPrice AbsoluteValue.trivial W H) {ι : F →+* A} (hpf : ProductFormulaAt ι W H)
+    {ι : F →+* A} (hpf : ProductFormulaAt ι W H)
     (κ : K →+* F) : ProductFormulaAt (ι.comp κ) W H := by
   sorry
 
@@ -390,7 +395,7 @@ theorem exists_isGeometricPrice_forall_productFormulaAt
     (A : Type*) [Field A] [CharZero A] [DecidableEq A] [Algebra.IsAlgebraic ℚ A] :
     ∃ H : (S : Finset (EuclideanSpace ℝ (Fin 2))) → CoordTensor A S → WithBot ℝ,
       IsGeometricPrice H ∧
-        ∀ (K : Type) [Field K] [NumberField K] (ι : K →+* A),
+        ∀ (K : Type*) [Field K] [NumberField K] (ι : K →+* A),
           ProductFormulaAt ι firstIntrinsicVolume H := by
   sorry
 
