@@ -33,7 +33,7 @@ Layers 1–2 are the geometry of shift lattices, Layers 3–10 the systems, and 
   - the space X is cut out by `IsSquareIntegrableLattice`, with distance `latticeDist`; least closed upper bounds and saturations are given by predicates (`IsFiltrationLattice`, and `IsPureSubspace` with a leastness clause), and squared Busemann limits by limits, never by a choice;
   - the closed system of a module of finite positive length (6.1) is written out with its data.
 
-  Every headline statement is in the Lean file. The other targets and their Checks are not restated there; they include the closed system around a lattice system (10.1) and the computation of the pairing by local heights (13.5), which serve later roadmaps and are not headlines. The concavity and Lipschitz bound of 12.1(b) for an arbitrary CAT(0) space are in the Lean file, and their form on X is part of the statement for 12.3.
+  Every headline statement is in the Lean file. The other targets and their Checks are not restated there; they include the closed system around a lattice system (10.1) and the computation of the pairing by local heights (13.5), which serve later roadmaps and are not headlines. 12.1(a)–(c) are in the Lean file in the generality of 12.1 (a pseudometric space, CAT(0) for the concavity and inequality (c)), and the form of 12.1(b) on X is part of the statement for 12.3.
 
 ## Layer 1: Shift lattices and their L² points
 
@@ -575,7 +575,7 @@ Lean: `IsClosedSystem.exists_saturation`, for (a).
 
 Route:
 
-- (a) Existence is 5.1(b) for the increasing family D_t = o^ι ∩ scale_(−t)(S), bounded by o^ι, and D_0 = S. For pure P ⊇ S, D_t ⊆ o^ι ∩ scale_(−t)(P) = P. *Purity.* For n ≥ 0 the modular law gives trunc_n(o^ι ∩ X) = o^ι ∩ trunc_n(X). By 5.1(c) and the distributivity of meets over directed least upper bounds in L(ι) (the route of ContinuousRankLatticesAndFiltrations 1.3(d), which uses only 1.2(c) and 1.3(b) there), trunc_n(o^ι ∩ scale_(−t) sat S) is the least upper bound of the trunc_n(D_(t+u)), u ≥ 0, which is trunc_n(sat S). So o^ι ∩ scale_(−t)(sat S) = sat(S), which is purity after applying scale_t. *Local rank.* rate(D_t) = rate(S): by modularity (5.2(c), (d)), rate(o^ι ∩ X) + rate(o^ι + X) = rate(o^ι) + rate(X) for X = scale_(−t)(S), where rate(X) = rate(S) by 5.2(d), and rate(o^ι + X) = card ι because o^ι ⊆ o^ι + X ⊆ scale_(−t)(o^ι). So lr(sat S) = rate(sat S) ≥ rate(S). Conversely N_(sat S)(φ) ≤ rel(sat S, trunc_φ D_t) + N_(D_t)(φ), whose first term tends to 0 by 5.1(b) and whose second is at most φ·rate(S) by 5.2(b).
+- (a) Existence is 5.1(b) for the increasing family D_t = o^ι ∩ scale_(−t)(S), bounded by o^ι, and D_0 = S. For pure P ⊇ S, D_t ⊆ o^ι ∩ scale_(−t)(P) = P. *Purity.* For n ≥ 0 the modular law gives trunc_n(o^ι ∩ X) = o^ι ∩ trunc_n(X). By 5.1(c) and the distributivity of meets over directed least upper bounds in L(ι) (the route of ContinuousRankLatticesAndFiltrations 1.3(d), which uses only 1.2(c) and 1.3(b) there), trunc_n(o^ι ∩ scale_(−t) sat S) is the least upper bound of the trunc_n(D_(t+u)), u ≥ 0, which is trunc_n(sat S). So o^ι ∩ scale_(−t)(sat S) = sat(S), which is purity after applying scale_t. *Local rank.* rate(D_t) = rate(S): by modularity (5.2(c)), rate(o^ι ∩ X) + rate(o^ι + X) = rate(o^ι) + rate(X) for X = scale_(−t)(S), where rate(X) = rate(S) by 5.2(d), and rate(o^ι + X) = card ι because o^ι ⊆ o^ι + X ⊆ scale_(−t)(o^ι). So lr(sat S) = rate(sat S) ≥ rate(S). Conversely N_(sat S)(φ) ≤ rel(sat S, trunc_φ D_t) + N_(D_t)(φ), whose first term tends to 0 by 5.1(b) and whose second is at most φ·rate(S) by 5.2(b).
 - (b) sat(S) ∩ sat(S′) is pure and contains S ∩ S′, and its local rank is rate(S) + rate(S′) − rate(sat S + sat S′) ≤ rate(S ∩ S′) by modularity and monotonicity of rate; 5.3(e) gives equality. For the second identity, gS ⊆ g·sat(S) gives one inclusion, and sat(S) ⊆ o^ι ∩ g⁻¹(sat gS), a pure subspace containing S (5.3(d)), gives the other.
 - (c) lr ∘ sat = rate by (a), and 5.2(c).
 
@@ -986,20 +986,20 @@ The realisation of 𝔏_E in the finite-length system, where n(y) = [y] and Λ i
 
 ### 12.1 Squared Busemann limits of constant-speed rays
 
-Let X be a CAT(0) metric space, c ≥ 0, and γ : [0, ∞) → X a ray of speed c: d(γ(s), γ(t)) = c·abs(s − t). For n ∈ X and t > 0 put f_t(n) = (d(γ(0), γ(t))² − d(n, γ(t))²)/(2t).
+Let X be a pseudometric space, c ≥ 0, and γ : [0, ∞) → X a ray of speed c: d(γ(s), γ(t)) = c·abs(s − t). For n ∈ X and t > 0 put f_t(n) = (d(γ(0), γ(t))² − d(n, γ(t))²)/(2t).
 
 - (a) f_t(n) converges as t → ∞; call the limit b_γ(n). If c > 0, then b_γ = c·busemann(ρ) for the isometric ray ρ(t) = γ(t/c), with Tau Ceti `TauCeti.busemann`; if c = 0, then b_γ = 0.
-- (b) b_γ(γ(0)) = 0, b_γ is c-Lipschitz, and b_γ is geodesically concave.
-- (c) d(n, γ(1))² ≤ d(n, γ(0))² + c² − 2·b_γ(n) for every n.
+- (b) b_γ(γ(0)) = 0 and b_γ is c-Lipschitz. If X is CAT(0), b_γ is geodesically concave.
+- (c) If X is CAT(0), then d(n, γ(1))² ≤ d(n, γ(0))² + c² − 2·b_γ(n) for every n.
 - (d) For λ ≥ 0, the ray t ↦ γ(λt) of speed λc has squared Busemann limit λ·b_γ.
 
 Lean: `exists_tendsto_sqBusemann`, for (a)–(c).
 
 Route:
 
-- (a) For c > 0, f_t(n) = (ct − d(n, γ t))·(ct + d(n, γ t))/(2t). The first factor is the approximant of the Busemann function of ρ at time ct, which converges to busemann(ρ)(n) (`TauCeti.tendsto_busemannApprox`), and the second divided by 2t tends to c, since d(n, γ t)/t → c. For c = 0, f_t(n) = −d(n, γ(0))²/(2t) → 0.
-- (b) busemann(ρ)(ρ(0)) = 0 and `TauCeti.lipschitzWith_busemann`. Each f_t is concave along geodesic segments, since z ↦ d(z, γ(t))² is convex along them (`TauCeti.convexAlongGeodesics_dist_sq`), and a pointwise limit of concave functions is concave.
-- (c) For t ≥ 1, σ(s) = γ(st) is a geodesic segment from γ(0) to γ(t). `TauCeti.IsGeodesicSegment.dist_sq_le` at s = 1/t gives d(n, γ(1))² ≤ (1 − 1/t)·d(n, γ(0))² + c² − 2f_t(n), and t → ∞ gives (c).
+- (a) For c > 0, f_t(n) = (ct − d(n, γ t))·(ct + d(n, γ t))/(2t). The first factor is the approximant of the Busemann function of ρ at time ct, which converges to busemann(ρ)(n) (`TauCeti.tendsto_busemannApprox`), and the second divided by 2t tends to c, since d(n, γ t)/t → c. For c = 0, d(n, γ(t)) = d(n, γ(0)), so f_t(n) = −d(n, γ(0))²/(2t) → 0. No curvature is used here.
+- (b) busemann(ρ)(ρ(0)) = 0 and `TauCeti.lipschitzWith_busemann`, in any pseudometric space. If X is CAT(0), each f_t is concave along geodesic segments, since z ↦ d(z, γ(t))² is convex along them (`TauCeti.convexAlongGeodesics_dist_sq`), and a pointwise limit of concave functions is concave.
+- (c) Let X be CAT(0). For t ≥ 1, σ(s) = γ(st) is a geodesic segment from γ(0) to γ(t). `TauCeti.IsGeodesicSegment.dist_sq_le` at s = 1/t gives d(n, γ(1))² ≤ (1 − 1/t)·d(n, γ(0))² + c² − 2f_t(n), and t → ∞ gives (c).
 - (d) Substitute in f_t.
 
 *Needs:* Tau Ceti `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSegment`, `TauCeti.IsGeodesicSegment.dist_sq_le`, `TauCeti.convexAlongGeodesics_dist_sq`, `TauCeti.busemann`, `TauCeti.busemannApprox`, `TauCeti.tendsto_busemannApprox`, `TauCeti.lipschitzWith_busemann`.
@@ -1008,8 +1008,9 @@ Route:
 
 - *The real line.* For X = ℝ and γ(t) = ct with c > 0, f_t(n) = (c²t² − (ct − n)²)/(2t) = cn − n²/(2t) → cn, and (c) reads (n − c)² ≤ n² + c² − 2cn, an equality.
 - *Affine in the plane, not in a tree.* In ℝ² with γ(t) = (t, 0), f_t(x, y) = x − (x² + y²)/(2t) → x. In the tripod of three half-lines glued at a point O, a CAT(0) space, with γ the unit-speed ray along the first leg from O, b_γ is the distance to O on the first leg and minus the distance to O on the other two. Along the geodesic between points of the second and third legs it is concave with a kink at O.
+- *Not CAT(0).* In ℝ² with the max norm, which is not uniquely geodesic and so not CAT(0), let γ(t) = (t, 0), of speed 1. For t > abs(x) + abs(y), d((x, y), γ(t)) = t − x, so f_t(x, y) = x − x²/(2t) → x: (a), (d) and the first sentence of (b) hold, with b_γ(x, y) = x. The conclusions that assume CAT(0) fail. Along the geodesic segment s ↦ (−min(s, 1 − s), s) from (0, 0) to (0, 1), b_γ takes the values 0, −1/2, 0 at s = 0, 1/2, 1, so it is not concave. Inequality (c) fails at n = (1, 1): d(n, γ(1)) = d(n, γ(0)) = 1, and 1 ≤ 1 + 1 − 2 is false.
 
-(AAC26, CG/HstTendstoCoeAtTop.lean. This statement belongs to the metric theory of CAT(0) spaces beside the Tau Ceti Busemann functions. CATZeroSpaces leaves the boundary at infinity out of its scope, and Tau Ceti has the Busemann function of an isometric ray only; 12.1 is the form the pairing of 12.3 needs: any speed c ≥ 0, c = 0 included, the squared normalisation and inequality (c).)
+(AAC26, CG/HstTendstoCoeAtTop.lean, and CG/LeOfTendstoOfTendstoConstMul.lean for the concavity, both for a complete CAT(0) space. The statement in a pseudometric space without completeness, the comparison with `TauCeti.busemann` and the route through the Tau Ceti Busemann approximants are this roadmap's. This statement belongs to the metric theory of CAT(0) spaces beside the Tau Ceti Busemann functions. CATZeroSpaces leaves the boundary at infinity out of its scope, and Tau Ceti has the Busemann function of an isometric ray only; 12.1 is the form the pairing of 12.3 needs: any speed c ≥ 0, c = 0 included, the squared normalisation and inequality (c).)
 
 ### 12.2 Places and the point ev(y)
 
@@ -1237,60 +1238,13 @@ In the place of real filtrations of K²: h(r(ℓ), ev 1_(ℓ′)) = ±1/4 accord
 
 The consumers named here are planned roadmaps; none of them is stated, and nothing here rests on them.
 
-- **RealisationOfMatrixRankFunctionalsPartII** would build closed systems that realise shift-preorder functionals. It would use lattice systems with chain and tails, the log index and the shift lattice of lattices (3.1–3.3), closed systems with truncation, the scaling flow, rate, purity and saturation (4.1–4.4, 5.1–5.4), both named scalar conditions (4.2), actions (8.1–8.2), the closed system around a lattice system (10.1), and, for its Checks, the finite-length system over ℤ by restriction of scalars (4.5, 6.1). Its description refers to this roadmap by the numbering in the left column of the table below.
+- **RealisationOfMatrixRankFunctionalsPartII** would build closed systems that realise shift-preorder functionals. It would use lattice systems with chain and tails, the log index and the shift lattice of lattices (3.1–3.3), closed systems with truncation, the scaling flow, rate, purity and saturation (4.1–4.4, 5.1–5.4), both named scalar conditions (4.2), actions (8.1–8.2), the closed system around a lattice system (10.1), and, for its Checks, the finite-length system over ℤ by restriction of scalars (4.5, 6.1).
 - **EntropyProfilesAndGaussianModelsPartII** would use lattice and closed systems (Layers 3–5), the reduction to a finite-mass system of mass 1 under the trivial scalar condition (9.1–9.3) for its representation theorem, and the closed system around a lattice system (10.1).
 - Later roadmaps of the same family would use places, the pairing b and local heights (Layers 11–13), determinants under scalar conditions (Layer 7) and the reduction over F_P (9.3–9.4).
 
-**Numbering used by the planned consumers.** The left column is the numbering §§1–12 of the original statement of this roadmap's results, a list of twelve topics with parts (a), (b), …; it numbers no section of any roadmap. The descriptions of the planned roadmaps RealisationOfMatrixRankFunctionalsPartII and EntropyProfilesAndGaussianModelsPartII refer to this roadmap in that numbering, and a roadmap citing this one cites the sections in the right column.
-
-| Consumers' numbering | Here |
-| --- | --- |
-| §1 (definitions, (a)) | 1.1, 1.2 |
-| §1(b) | 1.3 |
-| §1(c) | 1.4 |
-| §1(d), (e) | 1.5 |
-| §2(a), (b) | 2.1, 2.2 |
-| §2(c), (d) | 2.3 |
-| §3 (definitions, chain, tails) | 3.1 |
-| §3(a), (b) | 3.2 |
-| §3(c), (d) | 3.3 |
-| §3(e) | 3.4 |
-| §4 (axioms) | 4.1 |
-| §4 (definitions, scalar condition at ℓ, trivial scalar condition) | 4.2 |
-| §4(b) | 4.3 |
-| §4(a) | 4.4 |
-| §4, restriction of scalars | 4.5 |
-| §4(c) | 5.1 |
-| §4(d) | 5.2 |
-| §4(e) | 5.3 |
-| §4(f) | 5.4 |
-| §5 (definition, (a)) | 8.1 |
-| §5(b) | 8.2 |
-| §6 (definitions, (a)) | 11.1 |
-| §6(b), (c) | 11.2 |
-| §6(d) | 11.3 |
-| §6(e), (f) | 11.4 |
-| §7 (definitions) | 12.2 |
-| §7(a), (b) | 12.2 |
-| §7(c) | 12.1, 12.3 |
-| §7(d) | 12.4 |
-| §8 (definition, (a)) | 13.1 |
-| §8(b), (c) | 13.2 |
-| §8(d), (e), (f) | 13.3 |
-| §8(g) | 13.4 |
-| §8(h) | 13.5 |
-| §9(a) | 7.1 |
-| §9(b) | 7.2 |
-| §10(a) | 9.1, 9.3 |
-| §10(b) | 9.2 |
-| §10(c) | 9.4 |
-| §11 | 10.1 |
-| §12(a), (b) | 6.1, 6.2 |
-| §12(c) | 12.5 |
-
 ## Scope and ownership
 
-**Owned here.** Shift lattices, their L² points and the Hadamard space they form (Layers 1–2); lattice systems, closed systems, scalar conditions, actions, the reduction to mass 1 and the closed system around a lattice system (Layers 3–5 and 7–10); the closed system of real filtrations of a module of finite length (Layer 6); the lattice of a filtration, places, the pairing b and local heights of pure subspaces (Layers 11–13). Squared Busemann limits of constant-speed rays in a CAT(0) space (12.1) are owned here as well, although they belong to the metric theory of CAT(0) spaces: CATZeroSpaces leaves the boundary at infinity out of its scope, Tau Ceti has the Busemann function of an isometric ray only, and 12.1 is the form the pairing of 12.3 needs (any speed c ≥ 0, c = 0 included, the squared normalisation and inequality (c)).
+**Owned here.** Shift lattices, their L² points and the Hadamard space they form (Layers 1–2); lattice systems, closed systems, scalar conditions, actions, the reduction to mass 1 and the closed system around a lattice system (Layers 3–5 and 7–10); the closed system of real filtrations of a module of finite length (Layer 6); the lattice of a filtration, places, the pairing b and local heights of pure subspaces (Layers 11–13). Squared Busemann limits of constant-speed rays in a pseudometric space, with their concavity and inequality (c) in a CAT(0) space (12.1), are owned here as well, although they belong to the metric theory of CAT(0) spaces: CATZeroSpaces leaves the boundary at infinity out of its scope, Tau Ceti has the Busemann function of an isometric ray only, and 12.1 is the form the pairing of 12.3 needs (any speed c ≥ 0, c = 0 included, the squared normalisation and inequality (c)).
 
 **Imported, not restated.** From ContinuousRankLatticesAndFiltrations: real-valued and continuous rank lattices (1.1–1.4), L² filtrations, their reparametrisations, moments, distance and density (3.1–3.3, 4.2–4.4, 5.1, 5.3, 6.4, 7.2), submodule systems and their morphisms (9.1–9.3), measured and finite-mass systems (10.1–10.3), completion (11.6), rank-preserving actions (12.1) and sub-quotients (12.3). From CATZeroSpaces: the midpoint criterion (1.1) and geodesically convex sets (3.1). From Tau Ceti: the CAT(0) class, geodesic segments and their uniqueness, the CAT(0) comparison inequality, Reshetnyak's inequality and Busemann functions. From Mathlib: Stieltjes measures, convex functions of a real variable, Lebesgue integration and Fatou's lemma, module length, Smith normal form over ℤ and the p-adic valuation on ℤ.
 
@@ -1303,7 +1257,7 @@ The consumers named here are planned roadmaps; none of them is stated, and nothi
 
 **Boundaries with neighbours.** Apart from the two statements named in the first item, none of these is a second owner.
 
-- *ContinuousRankLatticesAndFiltrationsPartII* owns the cone structure on the L² filtrations of a continuous rank lattice, with its geodesic points, cone norms and pairings, and the cone theorem. Layer 2 is the general theorem for shift lattices; the filtrations are an instance (2.4), and no statement here plans the cone structure. Two statements it also makes are owned here, and this roadmap is the one to cite for them: that the L² filtrations form a Hadamard space, which is 2.2 for the shift lattice of 2.4, and the squared Busemann limits of constant-speed rays in a CAT(0) metric space, which is 12.1 (its 3.1 has the convergence, the Lipschitz bound and the scaling for rays in any pseudometric space as well). Nothing here depends on that roadmap: the routes use the distance and the moments of ContinuousRankLatticesAndFiltrations.
+- *ContinuousRankLatticesAndFiltrationsPartII* owns the cone structure on the L² filtrations of a continuous rank lattice, with its geodesic points, cone norms and pairings, and the cone theorem. Layer 2 is the general theorem for shift lattices; the filtrations are an instance (2.4), and no statement here plans the cone structure. Two statements it also makes are owned here, and this roadmap is the one to cite for them: that the L² filtrations form a Hadamard space, which is 2.2 for the shift lattice of 2.4, and the squared Busemann limits of constant-speed rays, which is 12.1 (both state the convergence, the Lipschitz bound and the scaling for rays in any pseudometric space, and the concavity and inequality (c) in a CAT(0) space). Nothing here depends on that roadmap: the routes use the distance and the moments of ContinuousRankLatticesAndFiltrations.
 - *ReductiveGroupsPartII* owns the Bruhat–Tits building. Its ℓ-adic lattices have an integral flow only, so they are not a shift lattice (1.1, Checks), and there is no edge.
 - *Local heights elsewhere.* ArithmeticDynamics, AnabelianGeometryAndNonabelianChabauty and TropicalAndBerkovichArithmetic own Weil and canonical local heights of points, and SlopesOfHermitianVectorBundles owns Arakelov slopes. The local height of 13.1 is an index of a pure subspace of a closed system against a one-coordinate lattice.
 - *ClassicalArithmeticCompletion* 3.3 and 3.40 give the Smith decomposition of an integer matrix; 7.2 uses Mathlib's full-rank Smith normal form, and the comparison carries no edge.
@@ -1323,7 +1277,7 @@ The consumers named here are planned roadmaps; none of them is stated, and nothi
 
 - `TauCeti.IsCATZeroSpace` and `TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le` (Reshetnyak's inequality).
 - `TauCeti.IsGeodesicSegment`, `TauCeti.IsGeodesicSegment.dist_sq_le`, `TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace` and `TauCeti.convexAlongGeodesics_dist_sq`.
-- `TauCeti.busemann`, `TauCeti.busemannApprox`, `TauCeti.tendsto_busemannApprox` and `TauCeti.lipschitzWith_busemann`.
+- `TauCeti.busemann`, `TauCeti.busemannApprox`, `TauCeti.tendsto_busemannApprox` and `TauCeti.lipschitzWith_busemann`, for an isometric ray in a pseudometric space.
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrations
 

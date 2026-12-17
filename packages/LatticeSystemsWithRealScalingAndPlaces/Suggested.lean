@@ -465,7 +465,7 @@ theorem IsClosedSystem.rel_scale_eq_mul_scalingRate {R : Type u} {W : Type v} [C
       ∀ t : ℝ, 0 ≤ t → rel ι S (scale ι t S) = ENNReal.ofReal (t * scalingRate rel scale ι S) := by
   sorry
 
-/-- README 5.2(c), (d): in a closed system the rate is modular on closed subspaces:
+/-- README 5.2(c): in a closed system the rate is modular on closed subspaces:
 `rate(S + S′) + rate(S ∩ S′) = rate(S) + rate(S′)`. -/
 theorem IsClosedSystem.scalingRate_sup_add_scalingRate_inf {R : Type u} {W : Type v} [CommRing R]
     [AddCommGroup W] [Module R W] {D : (ι : Type) → Set (Submodule R (ι → W))}
@@ -480,7 +480,7 @@ theorem IsClosedSystem.scalingRate_sup_add_scalingRate_inf {R : Type u} {W : Typ
       scalingRate rel scale ι S + scalingRate rel scale ι S' := by
   sorry
 
-/-- README 5.2(c), (d): rank–nullity for the rate: for a closed `S` in `ι` coordinates and every
+/-- README 5.2(c): rank–nullity for the rate: for a closed `S` in `ι` coordinates and every
 `κ × ι` matrix `g` over `R`, `rate(S) = rate(gS) + rate(S ∩ ker g)`. -/
 theorem IsClosedSystem.scalingRate_eq_add_scalingRate_inf_ker {R : Type u} {W : Type v}
     [CommRing R] [AddCommGroup W] [Module R W] {D : (ι : Type) → Set (Submodule R (ι → W))}
@@ -656,20 +656,21 @@ theorem IsClosedSystem.latticeDist_le_filtrationDist {R : Type u} {W : Type v} [
 
 /-! ## Layer 12: Places, the point ev(y) and the pairing b -/
 
-/-- README 12.1: let `γ` be a ray of speed `c ≥ 0` in a CAT(0) metric space. The functions
+/-- README 12.1: let `γ` be a ray of speed `c ≥ 0` in a pseudometric space. The functions
 `f_t(n) = (d(γ 0, γ t)² − d(n, γ t)²)/(2t)` converge as `t → ∞` to a function `b`, the squared
 Busemann limit: `c` times the Busemann function of the unit-speed ray `t ↦ γ(t/c)` when `c > 0`,
-and `0` when `c = 0`. It vanishes at `γ 0`, is `c`-Lipschitz and concave along every geodesic
-segment, and `d(n, γ 1)² ≤ d(n, γ 0)² + c² − 2 b(n)`. -/
-theorem exists_tendsto_sqBusemann {X : Type*} [MetricSpace X] [IsCATZeroSpace X] {c : ℝ}
+and `0` when `c = 0`. It vanishes at `γ 0` and is `c`-Lipschitz. If the space is CAT(0), `b` is
+concave along every geodesic segment and `d(n, γ 1)² ≤ d(n, γ 0)² + c² − 2 b(n)`. -/
+theorem exists_tendsto_sqBusemann {X : Type*} [PseudoMetricSpace X] {c : ℝ}
     (hc : 0 ≤ c) {γ : ℝ → X} (hγ : ∀ s t, 0 ≤ s → 0 ≤ t → dist (γ s) (γ t) = c * |s - t|) :
     ∃ b : X → ℝ,
       (∀ n, Tendsto (fun t => (dist (γ 0) (γ t) ^ 2 - dist n (γ t) ^ 2) / (2 * t)) atTop
         (𝓝 (b n))) ∧
       (0 < c → ∀ n, b n = c * busemann (fun t : Ici (0 : ℝ) => γ ((t : ℝ) / c)) n) ∧
       (c = 0 → ∀ n, b n = 0) ∧ b (γ 0) = 0 ∧ LipschitzWith (Real.toNNReal c) b ∧
-      (∀ (σ : ℝ → X) (x x' : X), IsGeodesicSegment σ x x' → ConcaveOn ℝ (Icc 0 1) (b ∘ σ)) ∧
-      ∀ n, dist n (γ 1) ^ 2 ≤ dist n (γ 0) ^ 2 + c ^ 2 - 2 * b n := by
+      (IsCATZeroSpace X →
+        (∀ (σ : ℝ → X) (x x' : X), IsGeodesicSegment σ x x' → ConcaveOn ℝ (Icc 0 1) (b ∘ σ)) ∧
+        ∀ n, dist n (γ 1) ^ 2 ≤ dist n (γ 0) ^ 2 + c ^ 2 - 2 * b n) := by
   sorry
 
 /-- README 12.2(d) and 12.3(a), (b), (d): in a closed system with a realisation of a continuous
