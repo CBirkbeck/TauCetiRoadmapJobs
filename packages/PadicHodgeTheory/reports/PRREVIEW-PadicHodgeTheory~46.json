@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~46",
+  "head": "774c7447df87c8788dcae0ed17a8c7017b2f5169",
+  "pr": 6712,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 20 changed lines since 4600424. Checked the new section 3.8 (statements, route, three Checks) on computed instances; its five supplier citations (ArithmeticGaloisRepresentations 1.5, 2.2, 2.10, 5.13a at this head, ReductiveGroups Layer 1 on main) and the four changed list sentences; Milne 2017 Cor 4.13 and Thm 4.14 pp. 88-89, BC Thm 5.2.1 and Prop 6.3.8 against the texts. Seeded sample: 3.8 is the one target in changed text. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged, elaborates with the one sorry warning. Three small corrections (descent citation in 3.8, title wording, untouched 4.4 pointer) and one format note; no finding.",
+  "text": "1a45f880f9e908d3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "774c7447df87c8788dcae0ed17a8c7017b2f5169",
+   "head": "d9d88683be89a2b5e185637ca1134e0ac69384dd",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "PadicHodgeTheory"
+   ],
+   "corrections": true,
+   "onto": "cec651ebd82ff5402fa1bd1ed9d12e1a670506b6"
+  }
+ }
+}
