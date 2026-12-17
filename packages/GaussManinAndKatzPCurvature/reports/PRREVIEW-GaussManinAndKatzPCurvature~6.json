@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussManinAndKatzPCurvature~6",
+  "head": "635f4b144131821f6667db153c64411858555452",
+  "pr": 7019,
+  "folder": "GaussManinAndKatzPCurvature",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since cb36662. The folder is unchanged since the previous review's head. Checked: the two rewritten Needs lines (§0.1, §4.1); 13 supplier citations resolved on main; five Tau Ceti declarations opened at the pin; adversarial table with computed values; dependency check 0 problems; Suggested.lean elaborates with no message; the TeX-syntax reports set aside as false positives (code spans wrapping over line ends). One small correction (previous C01, not yet applied): the Needs line of §0.1 omits the pinned Tau Ceti differentialForms.",
+  "text": "0eb52e8b101eaa9f",
+  "supplier_gaps": "add"
+ }
+}
