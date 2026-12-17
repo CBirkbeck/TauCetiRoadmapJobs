@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpectralPointsOfPlacedTensors~2",
+  "head": "0f8f2e47424dff1e474a0a265f391dfa260967fc",
+  "pr": 6836,
+  "folder": "SpectralPointsOfPlacedTensors",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review at the head the previous review read (folder and description unchanged): its three small corrections and one format note are not repaired and are restated; one further format note. Sample: 1.5, 3.2, 3.3, 3.5, 4.1, 4.3, 6.2, 6.3, 6.4, 6.5, 7.3, 8.1, 8.3, 9.1, 9.2, with locators read in OAI26, OAI26lib, Str87 and CHNVZ25 and the unsourced targets recomputed; every headline theorem recomputed. Suggested.lean elaborates with nine sorry warnings only; one-tactic probe closes none of the nine theorems; two downstream scratch statements elaborate. Dependency check: 0 problems. Automatic checks all passed; two scanner leads set aside as false positives.",
+  "text": "7697462fd0a7fc82",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0f8f2e47424dff1e474a0a265f391dfa260967fc",
+   "head": "4b144f073155522619d3c5554087295f820fd284",
+   "findings": 3,
+   "lines": 19,
+   "folders": [
+    "SpectralPointsOfPlacedTensors"
+   ],
+   "corrections": true
+  }
+ }
+}
