@@ -1,0 +1,2424 @@
+{
+ "roadmap": "LatticeSystemsWithRealScalingAndPlaces",
+ "title": "lattice systems with a real scaling, and places",
+ "parent": null,
+ "summary": "Shift lattices are real-valued lattices with a real flow of order automorphisms raising val by s·rank and a base point; their L² points form a Hadamard space whose geodesic points are least upper bounds of shifted meets. Lattice systems over a commutative ring R carry a log index making each lattice of lattices a shift lattice; closed systems add closed subspaces with a scaling flow, truncation, purity, local rank, a modular rate with rank–nullity, and saturation. Under a v-scalar condition, rel(o^ι, p·o^ι) = v(det p). Closed systems reduce to finite-mass systems of mass 1, and every lattice system with chain and tails sits in a closed system. A realisation of a continuous rank lattice of total rank 1 sends square-integrable filtrations 1-Lipschitz into the space X of L² points of one-coordinate lattices; places carry the point ev(y) and the pairing b_y, a squared Busemann limit, which local heights of pure subspaces compute. The real filtrations of a module of finite length are the basic example.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Shift lattices and their L² points",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "ShiftLattice",
+     "statement": "A shift lattice is a real-valued lattice L with a real number rank, order automorphisms shift_s (s ∈ ℝ) with shift_(s+t) = shift_s ∘ shift_t and val(shift_s a) = val(a) + s·rank, and an element base with val(base) = 0 and base ≤ shift_s(base) for s ≥ 0. Then shift_0 = id, shift_(−s) = shift_s⁻¹, every shift preserves ⊓, ⊔, rel and rd, and rank ≥ 0.",
+     "hypotheses": [
+      "L a real-valued lattice (no ⊤, ⊥ or completeness assumed)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/RealValuedLattice.lean; CG/L2Point.lean"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+      "mathlib:OrderIso"
+     ],
+     "api": [
+      {
+       "name": "ShiftLattice",
+       "role": "definition",
+       "statement": "The class: rank, shift, base and the three laws."
+      },
+      {
+       "name": "ShiftLattice.shift_zero",
+       "role": "lemma",
+       "statement": "shift_0 = id."
+      },
+      {
+       "name": "ShiftLattice.rank_nonneg",
+       "role": "lemma",
+       "statement": "rank ≥ 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "euclidean",
+       "kind": "computation",
+       "statement": "ℝⁿ with coordinate sum, shift by s(1,…,1), base 0, rank n."
+      },
+      {
+       "name": "one_direction_flow",
+       "kind": "computation",
+       "statement": "ℝ² with val(a,b) = a + b, shift_s(a,b) = (a+s,b), rank 1, base 0."
+      },
+      {
+       "name": "integer_flow",
+       "kind": "non-example",
+       "statement": "ℤ with integer translations: no order automorphism raises val by 1/2."
+      },
+      {
+       "name": "rank_zero",
+       "kind": "degenerate",
+       "statement": "All shifts the identity, rank 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "ShiftLattice.IsL2Point",
+     "statement": "An L² point is an F with F ≤ shift_s(F) for s ≥ 0 such that r ↦ rel(F, shift_r base) and r ↦ rel(base, shift_r F) are integrable on (0, ∞). (a) Shifts preserve L² points. (b) For L² points F, G, ρ_FG(r) = rel(F, shift_r G) is nonnegative, decreasing, convex and continuous, integrable on (0, ∞), tends to 0 at +∞, and ρ_FG(r) + r·rank → val F − val G at −∞. (c) ρ_FG(−r) = ρ_GF(r) + val F − val G + r·rank and ρ_FH(r + r′) ≤ ρ_FG(r) + ρ_GH(r′).",
+     "hypotheses": [
+      "L a shift lattice",
+      "F, G, H L² points"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CG/L2Point.lean; CG/AddBound.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+      "mathlib:MeasureTheory.IntegrableOn",
+      "mathlib:ConvexOn",
+      "mathlib:ConvexOn.continuousOn_interior"
+     ],
+     "api": [
+      {
+       "name": "ShiftLattice.IsL2Point",
+       "role": "definition",
+       "statement": "The predicate."
+      },
+      {
+       "name": "ShiftLattice.convexOn_relShift",
+       "role": "lemma",
+       "statement": "Convexity of ρ_FG."
+      },
+      {
+       "name": "ShiftLattice.relShift_neg",
+       "role": "lemma",
+       "statement": "The reflection formula."
+      }
+     ],
+     "tests": [
+      {
+       "name": "euclidean_rho",
+       "kind": "computation",
+       "statement": "ρ_FG(r) = Σ max(F_i − G_i − r, 0) in ℝⁿ."
+      },
+      {
+       "name": "flow_l2_points",
+       "kind": "characterisation",
+       "statement": "In the one-direction flow on ℝ², the L² points are the line b = 0."
+      },
+      {
+       "name": "rank_zero_base",
+       "kind": "degenerate",
+       "statement": "Rank 0: the only L² point is the base."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "ShiftLattice.existsUnique_pairMeasure",
+     "statement": "For L² points F, G there is exactly one finite Borel measure μ_FG on ℝ of mass rank with ρ_FG(r) = ∫ max(a − r, 0) dμ_FG and ρ_GF(r) = ∫ max(−a − r, 0) dμ_FG for all r; moreover ∫ a dμ_FG = val F − val G.",
+     "hypotheses": [
+      "L a shift lattice",
+      "F, G L² points"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CG/MeasureMassUnivIntegrableData.lean; CG/AddBound.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:StieltjesFunction",
+      "mathlib:StieltjesFunction.measure",
+      "mathlib:ConvexOn.monotoneOn_rightDeriv",
+      "mathlib:MeasureTheory.Measure.ext_of_Ioc",
+      "mathlib:MeasureTheory.lintegral_iSup"
+     ],
+     "api": [
+      {
+       "name": "ShiftLattice.pairMeasure",
+       "role": "construction",
+       "statement": "μ_FG from the right derivative of ρ_FG."
+      },
+      {
+       "name": "ShiftLattice.integral_pairMeasure",
+       "role": "lemma",
+       "statement": "First moment val F − val G."
+      }
+     ],
+     "tests": [
+      {
+       "name": "euclidean_measure",
+       "kind": "computation",
+       "statement": "μ_FG = Σ δ_(F_i − G_i) in ℝⁿ."
+      },
+      {
+       "name": "shift_measure",
+       "kind": "computation",
+       "statement": "μ_(shift_s F, F) = rank·δ_s."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "construction",
+     "name": "ShiftLattice.l2Dist",
+     "statement": "d(F, G) = (2∫_0^∞ (ρ_FG + ρ_GF))^(1/2). (a) d² = ∫ a² dμ_FG. (b) d is a metric, shift-invariant. (c) d(shift_s F, G)² = d(F, G)² + 2s(val F − val G) + s²·rank. (d) rd(F, G) ≤ rank^(1/2)·d(F, G). (e) If F ≤ shift_δ G and G ≤ shift_δ F, then d(F, G)² ≤ δ·rd(F, G) ≤ δ²·rank.",
+     "hypotheses": [
+      "L a shift lattice",
+      "F, G L² points",
+      "δ ≥ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CG/L2Point.lean; CG/Isometry.lean; CG/AddBound.lean; CG/SubmoduleEqTop.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.3",
+      "mathlib:MeasureTheory.lintegral_prod",
+      "mathlib:MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg",
+      "mathlib:MetricSpace"
+     ],
+     "api": [
+      {
+       "name": "ShiftLattice.l2Dist",
+       "role": "definition",
+       "statement": "The distance."
+      },
+      {
+       "name": "ShiftLattice.l2Dist_sq_eq_integral",
+       "role": "lemma",
+       "statement": "d² as a second moment."
+      },
+      {
+       "name": "ShiftLattice.l2Dist_shift_sq",
+       "role": "lemma",
+       "statement": "The shift formula."
+      },
+      {
+       "name": "ShiftLattice.rankDist_le_l2Dist",
+       "role": "lemma",
+       "statement": "rd ≤ rank^(1/2) d."
+      }
+     ],
+     "tests": [
+      {
+       "name": "euclidean_dist",
+       "kind": "compatibility",
+       "statement": "d is the Euclidean distance on ℝⁿ."
+      },
+      {
+       "name": "cs_equality",
+       "kind": "computation",
+       "statement": "F − G = c(1,…,1): rd = n abs(c) = rank^(1/2) d."
+      },
+      {
+       "name": "squeeze_equality",
+       "kind": "computation",
+       "statement": "shift_(−φ) o and shift_φ o at rank 1: d² = 4φ² = 2φ·rd."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "ShiftLattice.l2Dist_sq_sup_add_l2Dist_sq_inf_le",
+     "statement": "(a) F ⊓ G and F ⊔ G are L² points and d(H, F ⊔ G)² + d(H, F ⊓ G)² ≤ d(H, F)² + d(H, G)². (b) A map of shift lattices preserving ⊓, val, the shifts and the base maps L² points to L² points isometrically.",
+     "hypotheses": [
+      "L, L′ shift lattices",
+      "F, G, H L² points"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CG/L2Point.lean; CG/AddBound2.lean; CG/SubmoduleEqTop.lean"
+     },
+     "prerequisites": [
+      "target:1.4"
+     ],
+     "api": [
+      {
+       "name": "ShiftLattice.IsL2Point.sup",
+       "role": "lemma",
+       "statement": "Joins of L² points."
+      },
+      {
+       "name": "ShiftLattice.IsL2Point.inf",
+       "role": "lemma",
+       "statement": "Meets of L² points."
+      },
+      {
+       "name": "ShiftLattice.isometry_of_map",
+       "role": "lemma",
+       "statement": "Morphisms are isometries on L² points."
+      }
+     ],
+     "tests": [
+      {
+       "name": "euclidean_equality",
+       "kind": "computation",
+       "statement": "Equality coordinatewise in ℝⁿ."
+      },
+      {
+       "name": "swap_map",
+       "kind": "non-example",
+       "statement": "The coordinate swap on the one-direction flow sends (1,0) to (0,1), not an L² point."
+      },
+      {
+       "name": "line_embedding",
+       "kind": "compatibility",
+       "statement": "a ↦ (a,0) is an isometry onto the L² points."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The Hadamard space of L² points",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "ShiftLattice.exists_isLUB_shiftedMeets",
+     "statement": "For τ ∈ [0,1], {shift_(τs) F ⊓ shift_(−(1−τ)s) G : s ∈ ℝ} has a least upper bound M_τ, between F ⊓ G and F ⊔ G, an L² point, with M_0 = F and M_1 = G; and d(H, M_τ)² ≤ (1−τ)d(H,F)² + τd(H,G)² − τ(1−τ)d(F,G)² for every L² point H. Route of the inequality outlined: grid joins, the grid estimate (the hard step), lower semicontinuity by Fatou.",
+     "hypotheses": [
+      "L a shift lattice",
+      "F, G, H L² points",
+      "τ ∈ [0, 1]"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CG/IsLUBLeDist.lean; CG/OfApply.lean; CG/AddBound2.lean; CG/IntegralIdentityIdentity.lean"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "mathlib:MeasureTheory.lintegral_liminf_le",
+      "mathlib:exists_hasDerivAt_eq_slope"
+     ],
+     "api": [
+      {
+       "name": "ShiftLattice.geodesicLUB",
+       "role": "construction",
+       "statement": "M_τ as a least upper bound, given by existence and uniqueness."
+      },
+      {
+       "name": "ShiftLattice.l2Dist_sq_geodesicLUB_le",
+       "role": "lemma",
+       "statement": "The comparison inequality."
+      }
+     ],
+     "tests": [
+      {
+       "name": "euclidean_interpolation",
+       "kind": "computation",
+       "statement": "M_τ = (1−τ)F + τG in ℝⁿ, with equality in the inequality."
+      },
+      {
+       "name": "comparable_points",
+       "kind": "computation",
+       "statement": "For (a,0) ≤ (a′,0): M_τ = ((1−τ)a + τa′, 0)."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "ShiftLattice.isCATZeroSpace_l2Points",
+     "statement": "The L² points with d form a complete metric space that is CAT(0) (Tau Ceti `TauCeti.IsCATZeroSpace`), and τ ↦ M_τ is the geodesic segment from F to G: every geodesic segment γ from F to G has γ(τ) = M_τ.",
+     "hypotheses": [
+      "L a shift lattice"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CG/IsLUBLeDist.lean; CG/InstCompleteSpaceSub.lean; CG/SubmoduleEqTop.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:CATZeroSpaces §1.1",
+      "tauceti:TauCeti.IsCATZeroSpace",
+      "tauceti:TauCeti.IsGeodesicSegment",
+      "tauceti:TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace",
+      "mathlib:CompleteSpace"
+     ],
+     "api": [
+      {
+       "name": "ShiftLattice.completeSpace_l2Points",
+       "role": "lemma",
+       "statement": "Completeness."
+      },
+      {
+       "name": "ShiftLattice.isGeodesicSegment_geodesicLUB",
+       "role": "lemma",
+       "statement": "τ ↦ M_τ is the geodesic segment."
+      }
+     ],
+     "tests": [
+      {
+       "name": "euclidean_hadamard",
+       "kind": "compatibility",
+       "statement": "ℝⁿ is Euclidean space."
+      },
+      {
+       "name": "shift_lines",
+       "kind": "computation",
+       "statement": "d(shift_s F, shift_t F) = rank^(1/2) abs(s − t)."
+      },
+      {
+       "name": "not_flat",
+       "kind": "computation",
+       "statement": "Three lines in K²: d(1_ℓ3, const_(1/2))² = 1/4 < 3/4."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "ShiftLattice.val_geodesicLUB",
+     "statement": "val(M_τ) = (1−τ)val F + τ val G; the level and sublevel sets of val on the L² points are closed and geodesically convex (CATZeroSpaces 3.1), the level sets nonempty when rank > 0.",
+     "hypotheses": [
+      "L a shift lattice",
+      "F, G L² points"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CG/IsLUBLeDist.lean; CG/IsClosedConvexNonempty.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:CATZeroSpaces §3.1"
+     ],
+     "api": [
+      {
+       "name": "ShiftLattice.val_geodesicLUB",
+       "role": "lemma",
+       "statement": "Affinity of val."
+      },
+      {
+       "name": "ShiftLattice.isClosed_levelSet",
+       "role": "lemma",
+       "statement": "Closed level sets."
+      },
+      {
+       "name": "ShiftLattice.geodesicallyConvex_levelSet",
+       "role": "lemma",
+       "statement": "Convex level sets."
+      }
+     ],
+     "tests": [
+      {
+       "name": "euclidean_hyperplanes",
+       "kind": "computation",
+       "statement": "Level sets are hyperplanes of constant coordinate sum."
+      },
+      {
+       "name": "rank_zero_levels",
+       "kind": "degenerate",
+       "statement": "Rank 0: the single point o, level sets at c ≠ 0 empty."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "example",
+     "name": "ContinuousRankLattice.filtrationShiftLattice",
+     "statement": "For a continuous rank lattice of total rank c, the decreasing left-continuous maps y with a ↦ val y_a − c·1_(a<0) integrable, with pointwise order, val = ∫(val y_a − c 1_(a<0)), rank c, shift_s y = y(· − s) and base const_0, form a shift lattice; its L² points are the L² filtrations, with ρ_xy(r) = I(x, y, r), d = the filtration distance and val = m.",
+     "hypotheses": [
+      "𝔏 a continuous rank lattice of total rank c"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CG/L2Point.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "mathlib:MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul"
+     ],
+     "api": [
+      {
+       "name": "ContinuousRankLattice.filtrationShiftLattice",
+       "role": "construction",
+       "statement": "The shift lattice."
+      },
+      {
+       "name": "ContinuousRankLattice.isL2Point_iff",
+       "role": "lemma",
+       "statement": "L² points are L² filtrations."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "val(const_e) = c·e = m(const_e)."
+      },
+      {
+       "name": "two_lines_midpoint",
+       "kind": "computation",
+       "statement": "Midpoint of 1_ℓ1, 1_ℓ2 in K² is const_(1/2), at distance 1/2 from each."
+      },
+      {
+       "name": "cubic_tail",
+       "kind": "non-example",
+       "statement": "Density ∝ abs(a)^(−3): in L_𝔏 but not an L² point."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Lattice systems",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "LatticeSystem",
+     "statement": "A lattice system over R: a complete strict measured submodule system with a unit lattice o, sublattices L(ι) ∋ o^ι of lattices with finite relative sizes to o^ι, closed under A ∩ t⁻¹B, tA + B, ⊕ and, for right-invertible t, tA and s⁻¹A, closed under rel-limits, with rel-preserving order automorphisms shift_s forming a flow, o^ι ⊆ shift_s o^ι with rel(shift_s o^ι, o^ι) = s card ι for s ≥ 0, and shifts commuting with the operations. Named conditions: chain (A ⊆ shift_s A for s ≥ 0) and tails (rel(A, shift_φ o^ι) + rel(shift_(−φ) o^ι, A) → 0). The log index ind(A) = rel(A, o^ι) − rel(o^ι, A).",
+     "hypotheses": [
+      "R a commutative ring"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/LatticeSystem.lean"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "mathlib:Sublattice",
+      "mathlib:OrderIso",
+      "mathlib:Matrix"
+     ],
+     "api": [
+      {
+       "name": "LatticeSystem",
+       "role": "definition",
+       "statement": "The structure (L1)–(L7)."
+      },
+      {
+       "name": "LatticeSystem.Chain",
+       "role": "definition",
+       "statement": "The chain condition."
+      },
+      {
+       "name": "LatticeSystem.Tails",
+       "role": "definition",
+       "statement": "The tails condition."
+      },
+      {
+       "name": "LatticeSystem.logIndex",
+       "role": "definition",
+       "statement": "ind."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_module",
+       "kind": "non-example",
+       "statement": "W = 0 violates (L6)."
+      },
+      {
+       "name": "l_adic",
+       "kind": "non-example",
+       "statement": "ℓ-adic lattices have an integral flow only."
+      },
+      {
+       "name": "finite_length",
+       "kind": "compatibility",
+       "statement": "The system of 6.1 is a lattice system with chain and tails."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "construction",
+     "name": "LatticeSystem.shiftLattice",
+     "statement": "For lattices A, B: rel(A, B) < ∞, ind A − ind B = rel(A,B) − rel(B,A), rel(A,B) = ind A − ind(A ∩ B); ind is modular, strictly increasing, ind(o^ι) = 0, ind(shift_s A) = ind A + s card ι, with monotone limits. So L(ι) with val = ind, rank card ι, the shifts and base o^ι is a shift lattice whose rel is the relative size.",
+     "hypotheses": [
+      "N a lattice system over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/LatticeSystem.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [
+      {
+       "name": "LatticeSystem.rel_ne_top",
+       "role": "lemma",
+       "statement": "Finiteness."
+      },
+      {
+       "name": "LatticeSystem.logIndex_sub",
+       "role": "lemma",
+       "statement": "Differences of log indices."
+      },
+      {
+       "name": "LatticeSystem.shiftLattice",
+       "role": "construction",
+       "statement": "The shift-lattice instance on L(ι)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit_shifts",
+       "kind": "computation",
+       "statement": "ind(shift_s o) = s."
+      },
+      {
+       "name": "modularity",
+       "kind": "computation",
+       "statement": "Two one-step lattices at distinct lines in 6.1: ind 1, 1, meet 0, sum 2."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "LatticeSystem.logIndex_eq_add_of_split",
+     "statement": "(a) For distinguished D ⊆ Y and any matrix p: rel(Y, D) = rel(pY, pD) + rel(Y ∩ ker p, D ∩ ker p). (b) For matrices with rj = 1, ps = 1, jr + sp = 1, pj = 0: ind A = ind(j⁻¹A) + ind(pA). (c) Products of lattices are lattices; A^ι ∈ L(ι) with shift_s(A^ι) = (shift_s A)^ι.",
+     "hypotheses": [
+      "N a lattice system over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/LatticeSystem.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [
+      {
+       "name": "LatticeSystem.rel_eq_rel_map_add_rel_ker",
+       "role": "lemma",
+       "statement": "Rank–nullity for nested subspaces."
+      },
+      {
+       "name": "LatticeSystem.logIndex_split",
+       "role": "lemma",
+       "statement": "Split exact sequences."
+      },
+      {
+       "name": "LatticeSystem.pow_mem",
+       "role": "lemma",
+       "statement": "Powers of lattices."
+      }
+     ],
+     "tests": [
+      {
+       "name": "coordinate_split",
+       "kind": "computation",
+       "statement": "ind(A ⊕ B) = ind A + ind B."
+      },
+      {
+       "name": "nested_needed",
+       "kind": "non-example",
+       "statement": "Two distinct lines Y, D in K² and p with kernel a third line: 1 ≠ 0."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "LatticeSystem.L2Space",
+     "statement": "X is the space of L² points of L(1): a Hadamard space containing o, on which shifts are isometries and ind is 1-Lipschitz and affine along geodesics; under chain, X is the set of lattices satisfying the two integrability conditions.",
+     "hypotheses": [
+      "N a lattice system over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/LatticeSystem.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:2.2",
+      "target:2.3"
+     ],
+     "api": [
+      {
+       "name": "LatticeSystem.L2Space",
+       "role": "definition",
+       "statement": "X as a type with its metric."
+      },
+      {
+       "name": "LatticeSystem.L2Space.isCATZeroSpace",
+       "role": "lemma",
+       "statement": "X is Hadamard."
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit_point",
+       "kind": "computation",
+       "statement": "shift_s o ∈ X with d(shift_s o, o) = abs(s)."
+      },
+      {
+       "name": "finite_length_X",
+       "kind": "compatibility",
+       "statement": "In 6.1, X is the space of L² filtrations of the submodule lattice."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Closed systems: axioms, truncation and the scaling flow",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "ClosedSystem",
+     "statement": "A closed system over R: a lattice system with sublattices C(ι) ⊇ L(ι) ∪ {0} of closed subspaces stable under images, S ∩ t⁻¹B and ⊕ (R-matrices); maps scale_t preserving C(ι), equal to shift_(−t) on lattices, with scale_t S ⊆ S for t ≥ 0; (C3) scale_t S + scale_φ o^ι = scale_t(S + scale_(φ−t) o^ι); (C4) trunc_φ S = S + scale_φ o^ι is a lattice; (C5) rel(S, S′) = sup_(φ∈ℕ) rel(S + S′ + scale_φ o^ι, S′ + scale_φ o^ι); (C6) compatible towers of lattices have a closed limit; (C7) tails for lattices.",
+     "hypotheses": [
+      "R a commutative ring"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/ClosedSubmoduleSystem.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem",
+       "role": "definition",
+       "statement": "The structure (C1)–(C7)."
+      },
+      {
+       "name": "ClosedSystem.trunc",
+       "role": "definition",
+       "statement": "trunc_φ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite_length",
+       "kind": "compatibility",
+       "statement": "The system of 6.1."
+      },
+      {
+       "name": "truncation_picture",
+       "kind": "computation",
+       "statement": "ℓ on (−∞,0] in K²: trunc_φ is K² on (−∞,−φ], ℓ on (−φ,0]."
+      },
+      {
+       "name": "c5_infinite",
+       "kind": "computation",
+       "statement": "Two such subspaces at distinct lines: truncated rel = φ ↑ ∞."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "ClosedSystem.IsPure",
+     "statement": "Pure: S ⊆ o^ι and S ∩ scale_t o^ι = scale_t S for t ≥ 0. lr(S) = rel(S, scale_1 o^ι); N_S(φ) = rel(S, scale_φ o^ι); rate(S) = rel(S, scale_1 S); sat(S) the least closed upper bound of o^ι ∩ scale_(−t) S. The v-scalar condition: q·S = scale_(v(q)) S for closed S and integers q ≠ 0, for v additive on nonzero integers; at a prime ℓ (v = padicValInt ℓ) and trivial (v = 0). Under it, v(±1) = 0 and v ≥ 0.",
+     "hypotheses": [
+      "T a closed system over R",
+      "v : ℤ∖{0} → ℝ with v(qq′) = v(q) + v(q′)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/ClosedSubmoduleSystem.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:3.2",
+      "mathlib:padicValInt",
+      "mathlib:padicValInt.mul"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.IsPure",
+       "role": "definition",
+       "statement": "Purity."
+      },
+      {
+       "name": "ClosedSystem.localRank",
+       "role": "definition",
+       "statement": "lr."
+      },
+      {
+       "name": "ClosedSystem.rate",
+       "role": "definition",
+       "statement": "rate."
+      },
+      {
+       "name": "ClosedSystem.ScalarCondition",
+       "role": "definition",
+       "statement": "The v-scalar condition."
+      },
+      {
+       "name": "ClosedSystem.ScalarCondition.nonneg",
+       "role": "lemma",
+       "statement": "v ≥ 0 and v(±1) = 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "four_not_prime",
+       "kind": "non-example",
+       "statement": "The source-form condition at ℓ = 4 forces scale_1 o = o; no closed system satisfies it."
+      },
+      {
+       "name": "pure_line",
+       "kind": "computation",
+       "statement": "ℓ on (−∞,0] in 6.1 (E = K, ι = 2) is pure with lr 1."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "ClosedSystem.rel_trunc_tendsto",
+     "statement": "φ ↦ rel(trunc_φ S, trunc_φ S′) increases to rel(S, S′); S ⊆ S′ iff S ⊆ trunc_n S′ for all n; rel(S, o^ι) < ∞; S is a lattice iff rel(o^ι, S) < ∞; for lattices rel(scale_φ o^ι, A) → 0 and ind(trunc_φ A) → ind A.",
+     "hypotheses": [
+      "T a closed system over R",
+      "S, S′ closed"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/ClosedSubmoduleSystem.lean; LSD/SIdentity2.lean; LSD/SMembership.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.monotone_rel_trunc",
+       "role": "lemma",
+       "statement": "Monotonicity in φ."
+      },
+      {
+       "name": "ClosedSystem.le_of_forall_le_trunc",
+       "role": "lemma",
+       "statement": "The truncation criterion."
+      },
+      {
+       "name": "ClosedSystem.mem_L_iff",
+       "role": "lemma",
+       "statement": "Lattices among closed subspaces."
+      }
+     ],
+     "tests": [
+      {
+       "name": "non_lattice",
+       "kind": "computation",
+       "statement": "rel(o², ℓ on (−∞,0]) = ∞ while rel(o², trunc_φ) = φ."
+      },
+      {
+       "name": "lattice_trunc",
+       "kind": "computation",
+       "statement": "trunc_φ(shift_1 o) = shift_1 o for φ ≥ −1."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "ClosedSystem.scale_add",
+     "statement": "scale is a flow of order automorphisms of C(ι), decreasing in t; it fixes 0 and commutes with +, ∩, images, S ∩ g⁻¹B, ⊕ and powers; it preserves rel on closed subspaces, ind(scale_t A) = ind A − t card ι; the lattice system of a closed system has chain and tails.",
+     "hypotheses": [
+      "T a closed system over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/RangeGtRel.lean; LSD/ClosedSubmoduleSystem.lean"
+     },
+     "prerequisites": [
+      "target:4.3"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.scaleOrderIso",
+       "role": "construction",
+       "statement": "scale_t as an order automorphism of C(ι)."
+      },
+      {
+       "name": "ClosedSystem.rel_scale",
+       "role": "lemma",
+       "statement": "rel is scale-invariant."
+      },
+      {
+       "name": "ClosedSystem.chain",
+       "role": "lemma",
+       "statement": "Chain."
+      },
+      {
+       "name": "ClosedSystem.tails",
+       "role": "lemma",
+       "statement": "Tails."
+      }
+     ],
+     "tests": [
+      {
+       "name": "direction",
+       "kind": "computation",
+       "statement": "In 6.1, scale_1 o = K on (−∞,−1], ind −1."
+      },
+      {
+       "name": "inverse_flow",
+       "kind": "computation",
+       "statement": "scale_(−t) scale_t S = S for the pure line."
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "construction",
+     "name": "ClosedSystem.restrictScalars",
+     "statement": "Along a ring map R′ → R, a submodule, lattice or closed system over R is one over R′ with the same data; the v-scalar condition is preserved.",
+     "hypotheses": [
+      "R′ → R a map of commutative rings"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "no source cited; the nearest place is LSD/ClosedSubmoduleSystem.lean, which states the axioms over ℤ only; the route in the design README rests on the axioms of 4.1 and the definitions of 4.2"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.1"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.restrictScalars",
+       "role": "construction",
+       "statement": "The system over R′."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rat_over_int",
+       "kind": "compatibility",
+       "statement": "The system of 6.1 for E = ℚ over ℤ, trivial condition."
+      },
+      {
+       "name": "same_subspaces",
+       "kind": "computation",
+       "statement": "ℤ·(1,0) ⊆ ℚ² stays non-distinguished."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Monotone families, rate, purity and saturation",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "ClosedSystem.exists_greatestClosedLowerBound",
+     "statement": "A decreasing family (A_t) of closed subspaces has a greatest closed lower bound A_∞ with rel(A_t, trunc_φ A_∞) → 0; an increasing family below a closed U has a least closed upper bound A^∞ with rel(A^∞, trunc_φ A_t) → 0; truncations of the bounds are the bounds of the truncations in L(ι).",
+     "hypotheses": [
+      "T a closed system over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/RangeGtRel.lean"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "target:3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.IsGreatestClosedLowerBound",
+       "role": "definition",
+       "statement": "The predicate."
+      },
+      {
+       "name": "ClosedSystem.IsLeastClosedUpperBound",
+       "role": "definition",
+       "statement": "The predicate."
+      },
+      {
+       "name": "ClosedSystem.exists_leastClosedUpperBound",
+       "role": "lemma",
+       "statement": "Increasing families."
+      }
+     ],
+     "tests": [
+      {
+       "name": "scaled_units",
+       "kind": "computation",
+       "statement": "glb of scale_t o is 0."
+      },
+      {
+       "name": "increasing_family",
+       "kind": "computation",
+       "statement": "o² ∩ scale_(−t)(ℓ on (−∞,−1]) has lcub ℓ on (−∞,0]."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "ClosedSystem.rate_add_rate_inf",
+     "statement": "For closed S, S′ ⊆ o^ι: N_S is finite, increasing, continuous, convex, ≤ φ card ι; rel(S, scale_t S) = t·rate(S), rate ≤ card ι, N_S(φ+t) − N_S(φ) ↑ t·rate(S), N_S(φ)/φ → rate(S); rate is increasing, modular, and rate(S) = rate(gS) + rate(S ∩ ker g).",
+     "hypotheses": [
+      "T a closed system over R",
+      "S, S′ ⊆ o^ι closed",
+      "g a matrix over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/MatrixZMod.lean"
+     },
+     "prerequisites": [
+      "target:4.4",
+      "target:3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "mathlib:ConvexOn"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.convexOn_relScale",
+       "role": "lemma",
+       "statement": "Convexity of N_S."
+      },
+      {
+       "name": "ClosedSystem.rel_scale_self",
+       "role": "lemma",
+       "statement": "Linearity in t."
+      },
+      {
+       "name": "ClosedSystem.tendsto_relScale_div",
+       "role": "lemma",
+       "statement": "N_S(φ)/φ → rate."
+      },
+      {
+       "name": "ClosedSystem.rate_eq_rate_map_add_rate_ker",
+       "role": "lemma",
+       "statement": "Rank–nullity."
+      }
+     ],
+     "tests": [
+      {
+       "name": "non_pure",
+       "kind": "computation",
+       "statement": "K² on (−∞,−1], ℓ on (−1,0]: N_S = φ then 2φ − 1, rate 2."
+      },
+      {
+       "name": "modularity",
+       "kind": "computation",
+       "statement": "Two lines on (−∞,−1]: 2 + 0 = 1 + 1."
+      },
+      {
+       "name": "rank_nullity",
+       "kind": "computation",
+       "statement": "g with kernel ℓ: 1 + 1 = 2."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "ClosedSystem.isPure_iff",
+     "statement": "S ⊆ o^ι closed is pure iff N_S(φ) = φ·lr(S); for pure S, lr = rate and rel(S, scale_t o^ι) = rel(S, scale_t S) = t lr S; o^ι and 0 are pure; S ∩ S′, S ∩ g⁻¹B, S ⊕ B are pure with lr additive on ⊕; pure S ⊆ S′ with lr S′ ≤ lr S are equal.",
+     "hypotheses": [
+      "T a closed system over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/MatrixZMod.lean; SRI/DirectSumSubmodules.lean"
+     },
+     "prerequisites": [
+      "target:5.2"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.isPure_iff_relScale",
+       "role": "lemma",
+       "statement": "The linearity criterion."
+      },
+      {
+       "name": "ClosedSystem.IsPure.inf_comap",
+       "role": "lemma",
+       "statement": "Stability."
+      },
+      {
+       "name": "ClosedSystem.IsPure.eq_of_le",
+       "role": "lemma",
+       "statement": "Equality from local ranks."
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite_length_pure",
+       "kind": "compatibility",
+       "statement": "Constant on (−∞,0], 0 after; lr = length(V_0)/length E."
+      },
+      {
+       "name": "linearity_test",
+       "kind": "non-example",
+       "statement": "N_S(2) = 3 ≠ 2 N_S(1) for the non-pure S."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "ClosedSystem.saturation",
+     "statement": "sat(S) exists, is pure, contains S, lies in every pure subspace containing S, lr(sat S) = rate(S); sat(S ∩ S′) = sat S ∩ sat S′, sat(g·sat S) = sat(gS); lr ∘ sat is modular and satisfies rank–nullity.",
+     "hypotheses": [
+      "T a closed system over R",
+      "S, S′ ⊆ o^ι closed"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/DirectSumSubmodules.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.sat",
+       "role": "construction",
+       "statement": "The saturation, by existence and uniqueness."
+      },
+      {
+       "name": "ClosedSystem.localRank_sat",
+       "role": "lemma",
+       "statement": "lr(sat S) = rate S."
+      },
+      {
+       "name": "ClosedSystem.sat_inf",
+       "role": "lemma",
+       "statement": "Intersections."
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite_length_sat",
+       "kind": "computation",
+       "statement": "sat of the non-pure S is o², of ℓ on (−∞,−1] is ℓ on (−∞,0]."
+      },
+      {
+       "name": "images",
+       "kind": "computation",
+       "statement": "sat(g·sat S) = o = sat(gS) for g with kernel ℓ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Real filtrations of a module of finite length",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "example",
+     "name": "finiteLengthClosedSystem",
+     "statement": "For an R-module E of finite positive length: W = functions ℝ → E, distinguished subspaces [V] for decreasing left-continuous families V of submodules of E^ι, rel = (1/len E)∫ len(V_ω/(V_ω ∩ V′_ω)), o = E on (−∞,0], lattices E^ι for small and 0 for large ω, closed = 0 for large ω, shift and scale by translation. (a) A closed system over R with chain and tails. (b) Trivial scalar condition iff nonzero integers act bijectively on E; no v ≠ 0 works. (c) Pure = constant on (−∞,0] and 0 after, lr = len(V_0)/len E; rate = len(V_(−∞))/len E; sat = V_(−∞) on (−∞,0].",
+     "hypotheses": [
+      "E an R-module of finite positive length"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "no source cited; the nearest place is LSD/ClosedSubmoduleSystem.lean (the axioms) with no finite-length instance; the route in the design README rests on Mathlib Module.length and its additivity on exact sequences, and ContinuousRankLatticesAndFiltrations 1.4 and 10.1"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "mathlib:Module.length",
+      "mathlib:Module.length_eq_add_of_exact",
+      "mathlib:IsArtinian",
+      "mathlib:IsNoetherian",
+      "mathlib:MeasureTheory.lintegral_iSup"
+     ],
+     "api": [
+      {
+       "name": "finiteLengthClosedSystem",
+       "role": "construction",
+       "statement": "The closed system."
+      },
+      {
+       "name": "finiteLengthClosedSystem.scalarCondition_iff",
+       "role": "lemma",
+       "statement": "The trivial condition."
+      },
+      {
+       "name": "finiteLengthClosedSystem.isPure_iff",
+       "role": "lemma",
+       "statement": "Pure subspaces."
+      }
+     ],
+     "tests": [
+      {
+       "name": "field_case",
+       "kind": "compatibility",
+       "statement": "R = K, E = K^N: characteristic 0 iff trivial condition."
+      },
+      {
+       "name": "rat_over_int",
+       "kind": "compatibility",
+       "statement": "E = ℚ over ℤ via 4.5."
+      },
+      {
+       "name": "torsion",
+       "kind": "non-example",
+       "statement": "E = ℤ/4: no scalar condition."
+      },
+      {
+       "name": "prime_fails",
+       "kind": "non-example",
+       "statement": "E = ℚ: ℓ·o = o ≠ scale_1 o."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "example",
+     "name": "finiteLengthClosedSystem.l2SpaceEquiv",
+     "statement": "X = L(1); y ↦ [y] is an isomorphism of shift lattices from the shift lattice of 2.4 for the submodule lattice of E onto L(1), hence a bijective isometry from the L² filtrations onto X with ind = m.",
+     "hypotheses": [
+      "E an R-module of finite positive length"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "no source cited; the nearest place is LSD/ClosedSubmoduleSystem.lean with no finite-length instance; the route in the design README rests on 2.4, 3.4 and 6.1"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:2.4",
+      "target:1.5",
+      "target:3.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1"
+     ],
+     "api": [
+      {
+       "name": "finiteLengthClosedSystem.l2SpaceEquiv",
+       "role": "construction",
+       "statement": "The isometry."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_lines",
+       "kind": "computation",
+       "statement": "d([1_ℓ1],[1_ℓ2]) = 1, ind [1_ℓ] = 1/2."
+      },
+      {
+       "name": "one_dim",
+       "kind": "degenerate",
+       "statement": "E = K: X is a line."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Scalar conditions and determinants",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "ClosedSystem.rel_map_eq_of_injective",
+     "statement": "Under the v-scalar condition, for an integer matrix t injective on ℤ^ι: S ∩ ker t = 0 and rel(tS, tS′) = rel(S, S′) for closed S, S′.",
+     "hypotheses": [
+      "T a closed system over R with the v-scalar condition"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GBE/RelEqPadicValInt.lean"
+     },
+     "prerequisites": [
+      "target:4.4",
+      "target:4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "mathlib:Matrix.adjugate",
+      "mathlib:Matrix.adjugate_mul"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.inf_ker_eq_bot",
+       "role": "lemma",
+       "statement": "Trivial kernel."
+      },
+      {
+       "name": "ClosedSystem.rel_map_eq",
+       "role": "lemma",
+       "statement": "rel preserved."
+      }
+     ],
+     "tests": [
+      {
+       "name": "column",
+       "kind": "computation",
+       "statement": "t = (1,2)ᵀ with s = (1,0)."
+      },
+      {
+       "name": "not_injective",
+       "kind": "non-example",
+       "statement": "t = (1,−1): o² ∩ ker t ≠ 0."
+      },
+      {
+       "name": "needs_condition",
+       "kind": "non-example",
+       "statement": "E = F₂ over ℤ, t = 2: o ∩ ker t = o."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "ClosedSystem.rel_map_pow_eq_det",
+     "statement": "Under the v-scalar condition, for an integer ι × ι matrix p with det p ≠ 0: rel(o^ι, p·o^ι) = v(det p) and rel(o^ι, pY) = v(det p) + rel(o^ι, Y) for closed Y ⊆ o^ι.",
+     "hypotheses": [
+      "T a closed system over R with the v-scalar condition",
+      "p an integer matrix with det p ≠ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GBE/RelEqPadicValInt.lean; GBE/HdiagDiagonal.lean"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:3.3",
+      "mathlib:Submodule.exists_smith_normal_form_of_rank_eq",
+      "mathlib:Matrix.det_mul",
+      "mathlib:Matrix.det_diagonal"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.rel_map_pow_eq_det",
+       "role": "lemma",
+       "statement": "The determinant formula."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_coordinate",
+       "kind": "computation",
+       "statement": "rel(o, ℓ·o) = 1 at ℓ."
+      },
+      {
+       "name": "diagonal",
+       "kind": "computation",
+       "statement": "diag(2,3) at 2: 1 = v₂(6)."
+      },
+      {
+       "name": "non_diagonal",
+       "kind": "computation",
+       "statement": "[[1,1],[1,−1]]: 1 at 2, 0 at 3."
+      },
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "v = 0: p·o^ι = o^ι."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Group actions on closed systems",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "ClosedSystem.Action",
+     "statement": "An action of a group Γ: maps a_g of Sub(ι) preserving C(ι), a_1 = id, a_(gh) = a_g a_h, preserving rel and fixing o^ι, commuting with +, images, S ∩ t⁻¹B, ⊕ and scale. Each a_g is an order automorphism of C(ι), commutes with ∩, fixes 0 and scale_t o^ι, and preserves rel to and from o^ι, L(ι), ind, purity, lr, sat and closed bounds.",
+     "hypotheses": [
+      "T a closed system over R",
+      "Γ a group"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/ClosedSubmoduleSystemAction.lean"
+     },
+     "prerequisites": [
+      "target:4.4",
+      "target:5.4"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.Action",
+       "role": "definition",
+       "statement": "The structure."
+      },
+      {
+       "name": "ClosedSystem.Action.orderIso",
+       "role": "construction",
+       "statement": "a_g on C(ι)."
+      },
+      {
+       "name": "ClosedSystem.Action.isPure",
+       "role": "lemma",
+       "statement": "Purity preserved."
+      }
+     ],
+     "tests": [
+      {
+       "name": "automorphisms",
+       "kind": "computation",
+       "statement": "Aut_R(E) acts on the system of 6.1."
+      },
+      {
+       "name": "shift_not_action",
+       "kind": "non-example",
+       "statement": "shift_1 does not fix o."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "ClosedSystem.Action.isometry",
+     "statement": "An action preserves ∩, ind, the shifts and o on L(1), so Γ acts on X by isometries fixing o.",
+     "hypotheses": [
+      "T a closed system over R",
+      "Γ acting on T"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/ClosedSubmoduleSystemAction.lean"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:1.5",
+      "target:3.4"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.Action.l2Space",
+       "role": "construction",
+       "statement": "The induced isometric action on X."
+      }
+     ],
+     "tests": [
+      {
+       "name": "filtrations",
+       "kind": "computation",
+       "statement": "a_h[y] = [h·y] and d is preserved."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Reduction to a finite-mass system of mass 1",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "construction",
+     "name": "ClosedSystem.reduction",
+     "statement": "A finite-mass system M over R of mass 1 and order embeddings e : Sub_M(ι) → Sub_T(ι) with image the closed S between scale_1 o^ι and o^ι, rank = lr ∘ e, e(tX′) = t e(X′) + scale_1 o^κ, e(t⁻¹Y) = t⁻¹ e(Y) ∩ o^ι, e preserving ∩, +, ⊕, e(⊤) = o^ι, e(0) = scale_1 o^ι.",
+     "hypotheses": [
+      "T a closed system over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FMS/Lift.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:4.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.3"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.reduction",
+       "role": "construction",
+       "statement": "M as a subsystem of the sub-quotient o/scale_1 o."
+      },
+      {
+       "name": "ClosedSystem.reductionEmb",
+       "role": "construction",
+       "statement": "e."
+      },
+      {
+       "name": "ClosedSystem.rank_reduction",
+       "role": "lemma",
+       "statement": "rank = lr ∘ e."
+      }
+     ],
+     "tests": [
+      {
+       "name": "chain",
+       "kind": "computation",
+       "statement": "E = K: Sub_M(1) is the chain [0,1]."
+      },
+      {
+       "name": "mass",
+       "kind": "computation",
+       "statement": "rank(W^ι) = card ι."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "construction",
+     "name": "ClosedSystem.reductionMap",
+     "statement": "ρ(S) = e⁻¹(trunc_1 S) for closed S ⊆ o^ι: increasing and onto, rank ρS = lr S, ρ(trunc_1 S) = ρ S, commutes with +, images, ⊕ and the preimage form; ρ(o^ι) = ⊤ and rel_M(ρS, ρS′) = rel(S, S′ + scale_1 o^ι).",
+     "hypotheses": [
+      "T a closed system over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/DepSubalgebraEndDegreeDepData.lean"
+     },
+     "prerequisites": [
+      "target:9.1"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.reductionMap",
+       "role": "construction",
+       "statement": "ρ."
+      },
+      {
+       "name": "ClosedSystem.rel_reductionMap",
+       "role": "lemma",
+       "statement": "Relative sizes."
+      }
+     ],
+     "tests": [
+      {
+       "name": "local_ranks",
+       "kind": "computation",
+       "statement": "E = K²: ranks 1/2 and 1/4."
+      },
+      {
+       "name": "not_injective",
+       "kind": "non-example",
+       "statement": "ρ(0) = ρ(scale_1 o^ι)."
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "ClosedSystem.reduction_changeOfRing",
+     "statement": "For R = ℤ: under the scalar condition at a prime P, P kills o/scale_1 o and M is a finite-mass system over F_P; under the trivial condition, nonzero integers act bijectively and M is over ℚ; integer matrices act through ℤ → F_P, ℤ → ℚ.",
+     "hypotheses": [
+      "T a closed system over ℤ",
+      "the scalar condition at P, or the trivial one"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FMS/Lift.lean; SRI/DepSubalgebraEndDegreeDepData.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:7.1",
+      "target:4.2"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.reductionZMod",
+       "role": "construction",
+       "statement": "M over F_P."
+      },
+      {
+       "name": "ClosedSystem.reductionRat",
+       "role": "construction",
+       "statement": "M over ℚ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rat",
+       "kind": "compatibility",
+       "statement": "E = ℚ over ℤ."
+      },
+      {
+       "name": "neither",
+       "kind": "non-example",
+       "statement": "E = ℤ/4."
+      }
+     ]
+    },
+    {
+     "id": "9.4",
+     "kind": "construction",
+     "name": "ClosedSystem.Action.reduction",
+     "statement": "An action on T induces an action on M by rank-preserving morphisms with b_g(ρS) = ρ(a_g S), also over F_P and over ℚ in the situations of 9.3.",
+     "hypotheses": [
+      "T a closed system over R",
+      "Γ acting on T"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/DepSubalgebraEndDegreeDepData.lean"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:9.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.1"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.Action.reduction",
+       "role": "construction",
+       "statement": "The induced action."
+      },
+      {
+       "name": "ClosedSystem.Action.reductionMap_apply",
+       "role": "lemma",
+       "statement": "b_g ∘ ρ = ρ ∘ a_g."
+      }
+     ],
+     "tests": [
+      {
+       "name": "lines",
+       "kind": "computation",
+       "statement": "Aut(K²) moves rank-1/2 subspaces to rank-1/2 subspaces."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "The closed system around a lattice system",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "LatticeSystem.exists_closedSystem",
+     "statement": "A lattice system N over R with chain and tails has a closed system T over R and order isomorphisms e_ι : L_N(ι) → L_T(ι) preserving rel and o^ι and commuting with shifts, right-invertible images, A ∩ t⁻¹B and ⊕. Both hypotheses are necessary. Route outlined: towers modulo shift_(−q) o^ι, their length, completion, constant towers, closed subspaces as limits of decreasing towers; hard steps: closedness of the image, limits of decreasing towers.",
+     "hypotheses": [
+      "N a lattice system over R with chain and tails"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/SubEqApp.lean; TFR/ShiftPreorder.lean; TFR/ComapSubmodule2.lean; TFR/AntitoneLim.lean; TFR/AntitoneConstImC.lean; TFR/Shift2.lean; LSD/ComapSubmodule.lean"
+     },
+     "prerequisites": [
+      "target:4.4",
+      "target:3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.6"
+     ],
+     "api": [
+      {
+       "name": "LatticeSystem.exists_closedSystem",
+       "role": "lemma",
+       "statement": "Existence."
+      },
+      {
+       "name": "LatticeSystem.chain_tails_of_closedSystem",
+       "role": "lemma",
+       "statement": "Necessity."
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite_length",
+       "kind": "compatibility",
+       "statement": "The system of 6.1 with e the identity."
+      },
+      {
+       "name": "tails_needed",
+       "kind": "non-example",
+       "statement": "Without tails (C7) fails for e(A)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "The lattice of a filtration",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "definition",
+     "name": "ClosedSystem.Realisation",
+     "statement": "A realisation of a continuous rank lattice 𝔏 of total rank 1: an increasing r : 𝔏 → Sub(1) with r(S) pure and lr r(S) = val S. Then r(⊤) = o and r(⊥) = 0.",
+     "hypotheses": [
+      "T a closed system over R",
+      "𝔏 of total rank 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/CmpPure.lean; SRI/ClosedSubPurePureData.lean"
+     },
+     "prerequisites": [
+      "target:5.3"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.Realisation",
+       "role": "definition",
+       "statement": "The structure."
+      },
+      {
+       "name": "ClosedSystem.Realisation.map_top",
+       "role": "lemma",
+       "statement": "r(⊤) = o."
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite_length",
+       "kind": "computation",
+       "statement": "S ↦ [S on (−∞,0]]."
+      },
+      {
+       "name": "not_exact",
+       "kind": "non-example",
+       "statement": "All lines to a fixed line ℓ₀: r(ℓ1 + ℓ2) ≠ r(ℓ1) + r(ℓ2)."
+      }
+     ]
+    },
+    {
+     "id": "11.2",
+     "kind": "theorem",
+     "name": "ClosedSystem.Realisation.existsUnique_familyLattice",
+     "statement": "For decreasing s : ℝ → 𝔏 with val s − 1_(β<0) integrable, F_s = {scale_(−β) r(s β)} has a unique least closed upper bound n(s), a lattice with ind n(s) = ∫(val s(β) − 1_(β<0)); for L² filtrations the integral is m(y); if s takes ⊤, n(s) is the least upper bound among all distinguished subspaces.",
+     "hypotheses": [
+      "T a closed system over R",
+      "r a realisation",
+      "s decreasing with the integrability"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/CmpPure.lean; SRI/ExistsIsLUB.lean; SRI/InfMemTerm.lean; SRI/SubmoduleSystemIdentity.lean"
+     },
+     "prerequisites": [
+      "target:11.1",
+      "target:4.3",
+      "target:5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.3",
+      "mathlib:MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.Realisation.familyLattice",
+       "role": "construction",
+       "statement": "n(s), by existence and uniqueness."
+      },
+      {
+       "name": "ClosedSystem.Realisation.logIndex_familyLattice",
+       "role": "lemma",
+       "statement": "The integral formula."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "n(const_c) = shift_c o."
+      },
+      {
+       "name": "one_step",
+       "kind": "computation",
+       "statement": "n(1_ℓ) in K²: ind 1/2."
+      },
+      {
+       "name": "not_integrable",
+       "kind": "non-example",
+       "statement": "s ≡ ⊤ has no closed upper bound."
+      }
+     ]
+    },
+    {
+     "id": "11.3",
+     "kind": "theorem",
+     "name": "ClosedSystem.Realisation.familyLattice_mono",
+     "statement": "s ≤ s′ gives n(s) ⊆ n(s′); n(s(· − c)) = shift_c n(s); if s(β), s′(β) are comparable for all β, n(s ⊔ s′) = n(s) + n(s′).",
+     "hypotheses": [
+      "T, r as in 11.2"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/CmpPure.lean; SRI/DirectSumSubmodules.lean; SRI/AlgebraMapIff.lean"
+     },
+     "prerequisites": [
+      "target:11.2",
+      "target:4.4"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.Realisation.familyLattice_shift",
+       "role": "lemma",
+       "statement": "Translation."
+      },
+      {
+       "name": "ClosedSystem.Realisation.familyLattice_sup",
+       "role": "lemma",
+       "statement": "Joins."
+      }
+     ],
+     "tests": [
+      {
+       "name": "comparability",
+       "kind": "non-example",
+       "statement": "Non-exact realisation: n(1_ℓ1 ⊔ 1_ℓ2) = shift_1 o ≠ n(1_ℓ1) + n(1_ℓ2)."
+      },
+      {
+       "name": "constants_join",
+       "kind": "computation",
+       "statement": "n(const_c ⊔ const_e) = shift_(max) o."
+      }
+     ]
+    },
+    {
+     "id": "11.4",
+     "kind": "construction",
+     "name": "ClosedSystem.Realisation.filtrationMap",
+     "statement": "For L² filtrations y, y′: n(y) ∈ X, rel(n y, shift_u n y′) ≤ I(y, y′, u), d(n y, n y′) ≤ d(y, y′), d(n y, o) = ‖y‖; equalities and n(y ⊔ y′) = n y + n y′ under exactness; Λ = n is the unique continuous extension from finite-step filtrations, 1-Lipschitz, shift-equivariant, with ind Λ = m.",
+     "hypotheses": [
+      "T, r as in 11.2"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/CmpPure.lean; SRI/DirectSumSubmodules.lean; projects/14-l-function-zeros/src/P/RationalPointApproximation/StepIntegrals/DistIdentity.lean"
+     },
+     "prerequisites": [
+      "target:11.3",
+      "target:3.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §6.4"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.Realisation.filtrationMap",
+       "role": "construction",
+       "statement": "Λ."
+      },
+      {
+       "name": "ClosedSystem.Realisation.lipschitz_filtrationMap",
+       "role": "lemma",
+       "statement": "1-Lipschitz."
+      },
+      {
+       "name": "ClosedSystem.Realisation.dist_filtrationMap_of_exact",
+       "role": "lemma",
+       "statement": "The exact case."
+      }
+     ],
+     "tests": [
+      {
+       "name": "isometry_finite_length",
+       "kind": "computation",
+       "statement": "d = 1 for two lines in 6.1."
+      },
+      {
+       "name": "strict",
+       "kind": "non-example",
+       "statement": "Non-exact realisation: 0 < 1."
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "d(Λ const_c, o) = abs(c)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "12",
+   "title": "Places, the point ev(y) and the pairing b",
+   "targets": [
+    {
+     "id": "12.1",
+     "kind": "construction",
+     "name": "squaredBusemannLimit",
+     "statement": "For a ray γ of speed c ≥ 0 in a CAT(0) metric space, f_t(n) = (d(γ0, γt)² − d(n, γt)²)/(2t) converges to b_γ(n) = c·busemann of the unit-speed ray (0 if c = 0); b_γ(γ0) = 0, b_γ is c-Lipschitz and geodesically concave, d(n, γ1)² ≤ d(n, γ0)² + c² − 2b_γ(n), and the ray t ↦ γ(λt) has limit λ b_γ.",
+     "hypotheses": [
+      "X a CAT(0) metric space",
+      "γ a ray of speed c ≥ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CG/HstTendstoCoeAtTop.lean"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.IsCATZeroSpace",
+      "tauceti:TauCeti.IsGeodesicSegment.dist_sq_le",
+      "tauceti:TauCeti.convexAlongGeodesics_dist_sq",
+      "tauceti:TauCeti.busemann",
+      "tauceti:TauCeti.busemannApprox",
+      "tauceti:TauCeti.tendsto_busemannApprox",
+      "tauceti:TauCeti.lipschitzWith_busemann"
+     ],
+     "api": [
+      {
+       "name": "squaredBusemannLimit",
+       "role": "definition",
+       "statement": "b_γ as the limit."
+      },
+      {
+       "name": "tendsto_squaredBusemannApprox",
+       "role": "lemma",
+       "statement": "Convergence."
+      },
+      {
+       "name": "squaredBusemannLimit_eq_mul_busemann",
+       "role": "lemma",
+       "statement": "Comparison with Tau Ceti."
+      },
+      {
+       "name": "dist_sq_le_squaredBusemannLimit",
+       "role": "lemma",
+       "statement": "The inequality (c)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "real_line",
+       "kind": "computation",
+       "statement": "ℝ, γ(t) = ct: b = cn, (c) an equality."
+      },
+      {
+       "name": "plane_tripod",
+       "kind": "computation",
+       "statement": "ℝ²: b(x,y) = x; tripod: kink at the centre."
+      }
+     ]
+    },
+    {
+     "id": "12.2",
+     "kind": "definition",
+     "name": "FiltrationPlace",
+     "statement": "A place for 𝔏: a closed system, a realisation r, a closed geodesically convex nonempty B ⊆ X and a continuous Λ into B equal on finite-step y to the least upper bound of the scale_(−β) r(y_β). ev(y) = Λ(y°). Λ is the map of 11.4; Λ 1-Lipschitz, ind Λ = m, shift-equivariant; ev(y) = scale_(m y) Λ(y) ∈ B with ind 0, d(ev y, o) = ‖y°‖; {ind = 0} ∩ B closed convex nonempty; d(ev(ξy), ev(ξ′y)) = abs(ξ − ξ′)‖y°‖ and d(ev y, ev y′) ≤ d(y°, y′°).",
+     "hypotheses": [
+      "𝔏 of total rank 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/GeometryPlace.lean; CG/IsClosedConvexNonempty.lean"
+     },
+     "prerequisites": [
+      "target:11.4",
+      "target:2.3",
+      "roadmap:CATZeroSpaces §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.2"
+     ],
+     "api": [
+      {
+       "name": "FiltrationPlace",
+       "role": "definition",
+       "statement": "The structure."
+      },
+      {
+       "name": "FiltrationPlace.ev",
+       "role": "definition",
+       "statement": "ev."
+      },
+      {
+       "name": "FiltrationPlace.dist_ev_smul",
+       "role": "lemma",
+       "statement": "Constant speed."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "ev(const_c) = o."
+      },
+      {
+       "name": "one_step",
+       "kind": "computation",
+       "statement": "ev(1_ℓ) is the centred one-step lattice, at distance 1/2."
+      }
+     ]
+    },
+    {
+     "id": "12.3",
+     "kind": "construction",
+     "name": "FiltrationPlace.pairing",
+     "statement": "b_y is the squared Busemann limit of ξ ↦ ev(ξ·y): defined on X, b_y(o) = 0, b_(shift_c(ξ y)) = ξ b_y, geodesically concave, ‖y°‖-Lipschitz; the difference bound by d(y°, y′°)·d(n, n′); M(y°, z°) ≤ b_y(ev z); d(n, ev y)² ≤ d(n, o)² + ‖y°‖² − 2 b_y(n).",
+     "hypotheses": [
+      "a place for 𝔏"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/GeometryPlace.lean"
+     },
+     "prerequisites": [
+      "target:12.1",
+      "target:12.2",
+      "tauceti:TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1"
+     ],
+     "api": [
+      {
+       "name": "FiltrationPlace.pairing",
+       "role": "definition",
+       "statement": "b_y."
+      },
+      {
+       "name": "FiltrationPlace.abs_pairing_sub_le",
+       "role": "lemma",
+       "statement": "The difference bound."
+      },
+      {
+       "name": "FiltrationPlace.mixedMoment_le_pairing",
+       "role": "lemma",
+       "statement": "M ≤ b."
+      }
+     ],
+     "tests": [
+      {
+       "name": "self_value",
+       "kind": "characterisation",
+       "statement": "b_y(ev y) = ‖y°‖² (1/4 for 1_ℓ)."
+      },
+      {
+       "name": "two_lines",
+       "kind": "computation",
+       "statement": "b_(1_ℓ)(ev 1_ℓ′) = −1/4."
+      },
+      {
+       "name": "constants",
+       "kind": "degenerate",
+       "statement": "b_(const_c) = 0."
+      }
+     ]
+    },
+    {
+     "id": "12.4",
+     "kind": "theorem",
+     "name": "FiltrationPlace.pairing_equivariant",
+     "statement": "For an isometry g of X and a continuous self-map σ of the L² filtrations commuting with dilations and centring, with Λ ∘ σ = g ∘ Λ on finite-step filtrations: ev ∘ σ = g ∘ ev and b_(σ y)(g n) = b_y(n).",
+     "hypotheses": [
+      "a place for 𝔏",
+      "g an isometry of X",
+      "σ as stated"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/GeometryPlace.lean"
+     },
+     "prerequisites": [
+      "target:12.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §6.4"
+     ],
+     "api": [
+      {
+       "name": "FiltrationPlace.ev_comp",
+       "role": "lemma",
+       "statement": "Equivariance of ev."
+      },
+      {
+       "name": "FiltrationPlace.pairing_comp",
+       "role": "lemma",
+       "statement": "Equivariance of b."
+      }
+     ],
+     "tests": [
+      {
+       "name": "automorphisms",
+       "kind": "computation",
+       "statement": "h ∈ Aut(E) on the place of 12.5."
+      },
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "g, σ identities."
+      }
+     ]
+    },
+    {
+     "id": "12.5",
+     "kind": "example",
+     "name": "finiteLengthPlace",
+     "statement": "In the system of 6.1, r(S) = [S on (−∞,0]] realises the submodule lattice of E, and the place (T, r, X, Λ) has Λ(y) = [y], a bijective isometry onto X.",
+     "hypotheses": [
+      "E an R-module of finite positive length"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "no source cited; the nearest place is SRI/GeometryPlace.lean (places in general); the route in the design README rests on 6.1, 6.2, 11.4 and 12.2"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:12.2"
+     ],
+     "api": [
+      {
+       "name": "finiteLengthPlace",
+       "role": "construction",
+       "statement": "The place."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_dim",
+       "kind": "degenerate",
+       "statement": "E = K: Λ(const_c) = shift_c o."
+      },
+      {
+       "name": "exact",
+       "kind": "compatibility",
+       "statement": "r is exact, so 11.4(b) applies."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "13",
+   "title": "Local heights of pure subspaces",
+   "targets": [
+    {
+     "id": "13.1",
+     "kind": "definition",
+     "name": "ClosedSystem.pureLocalHeight",
+     "statement": "B_φ(S, n) = rel(n^ι ∩ scale_(−φ) S, S) − rel(S, n^ι ∩ scale_(−φ) S) = ind n^ι − ind(n^ι + scale_(−φ) S) + φ lr S = φ lr S − rel(scale_(−φ) S, n^ι) increases and is bounded; h(S, n) is its limit; B_φ = h once n ⊆ scale_(−φ) o; every X′ ⊆ n^ι ∩ scale_(−φ) S with rel(S, X′) < ∞ has rel(X′, S) − rel(S, X′) ≤ h(S, n).",
+     "hypotheses": [
+      "T a closed system over R",
+      "S pure",
+      "n ∈ L(1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/BoundedDegree.lean"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "target:4.4",
+      "target:3.3"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.pureLocalHeight",
+       "role": "definition",
+       "statement": "h(S, n)."
+      },
+      {
+       "name": "ClosedSystem.bracket_eq",
+       "role": "lemma",
+       "statement": "The bracket formula."
+      },
+      {
+       "name": "ClosedSystem.bracket_le_pureLocalHeight",
+       "role": "lemma",
+       "statement": "Monotone convergence."
+      }
+     ],
+     "tests": [
+      {
+       "name": "computed",
+       "kind": "computation",
+       "statement": "S = r(ℓ), n = [z]: ±1/4."
+      },
+      {
+       "name": "unit",
+       "kind": "degenerate",
+       "statement": "h(S, o) = 0."
+      }
+     ]
+    },
+    {
+     "id": "13.2",
+     "kind": "theorem",
+     "name": "ClosedSystem.pureLocalHeight_normalisations",
+     "statement": "h(S, o) = 0, h(0, n) = 0, h(o^ι, n) = card ι·ind n; h(S, scale_(−ϑ) n) = h(S, n) + ϑ lr S; h additive on ⊕; h(S, n) − h(S, n′) ≤ card ι·rel(n, n′); for pure S ⊆ S′ and n squeezed by φ, abs(h(S′, n) − h(S, n)) ≤ φ(lr S′ − lr S).",
+     "hypotheses": [
+      "T a closed system over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/BoundedDegree.lean"
+     },
+     "prerequisites": [
+      "target:13.1",
+      "target:5.2"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.pureLocalHeight_unit",
+       "role": "lemma",
+       "statement": "h(o^ι, n)."
+      },
+      {
+       "name": "ClosedSystem.pureLocalHeight_scale",
+       "role": "lemma",
+       "statement": "Scaling."
+      },
+      {
+       "name": "ClosedSystem.pureLocalHeight_sub_le",
+       "role": "lemma",
+       "statement": "Lipschitz in n."
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit_shift",
+       "kind": "computation",
+       "statement": "h(o, shift_c o) = c."
+      },
+      {
+       "name": "finite_length",
+       "kind": "computation",
+       "statement": "h(r(ℓ), shift_c o) = c/2."
+      },
+      {
+       "name": "sharp",
+       "kind": "characterisation",
+       "statement": "S = 0, S′ = o, n = scale_(−φ) o: equality."
+      }
+     ]
+    },
+    {
+     "id": "13.3",
+     "kind": "theorem",
+     "name": "ClosedSystem.pureLocalHeight_inequalities",
+     "statement": "(a) h(S, n) + h(S′, n) − rel(S″, S + S′) ≤ h(S″, n) + h(S ∩ S′, n) for pure S + S′ ⊆ S″ with rel(S″, S + S′) finite. (b) h(S, n) ≤ h(S ∩ ker t, n) + h(S′, n) + rel(S′, tS) for tS ⊆ S′ with the purity hypotheses. (c) h(tS, n) = h(S, n) when st = 1. Routes of (a), (b) outlined; the hard step is keeping relative sizes finite.",
+     "hypotheses": [
+      "T a closed system over R",
+      "S, S′, S″ pure"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/BoundedDegree.lean"
+     },
+     "prerequisites": [
+      "target:13.1",
+      "target:3.3"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.pureLocalHeight_sup_le",
+       "role": "lemma",
+       "statement": "(a)."
+      },
+      {
+       "name": "ClosedSystem.pureLocalHeight_le_of_map",
+       "role": "lemma",
+       "statement": "(b)."
+      },
+      {
+       "name": "ClosedSystem.pureLocalHeight_map_of_leftInverse",
+       "role": "lemma",
+       "statement": "(c)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "equal",
+       "kind": "degenerate",
+       "statement": "S = S′ = S″."
+      },
+      {
+       "name": "projection",
+       "kind": "computation",
+       "statement": "o² and a projection: 2 ind n ≤ ind n + ind n."
+      },
+      {
+       "name": "swap",
+       "kind": "compatibility",
+       "statement": "A permutation preserves h."
+      }
+     ]
+    },
+    {
+     "id": "13.4",
+     "kind": "theorem",
+     "name": "ClosedSystem.squeezed_mem_l2Space",
+     "statement": "Squeezed lattices (scale_φ o ⊆ n ⊆ scale_(−φ) o) are points of X; (x ∩ scale_(−k) o) + scale_k o → x in X and in relative size; rel(x, x′) ≤ d(x, x′); for x, x′ squeezed by φ, d(x, x′)² ≤ 2φ·(rel(x, x′) + rel(x′, x)), with equality at scale_φ o, scale_(−φ) o.",
+     "hypotheses": [
+      "T a closed system over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/BoundedDegree.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:3.4",
+      "target:4.4"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystem.squeezed_mem_l2Space",
+       "role": "lemma",
+       "statement": "Squeezed lattices are in X."
+      },
+      {
+       "name": "ClosedSystem.tendsto_squeezedApprox",
+       "role": "lemma",
+       "statement": "Approximation."
+      },
+      {
+       "name": "ClosedSystem.l2Dist_sq_le_of_squeezed",
+       "role": "lemma",
+       "statement": "The squeezed bound."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sharp",
+       "kind": "characterisation",
+       "statement": "4φ² = 2φ·2φ."
+      },
+      {
+       "name": "rel_equality",
+       "kind": "computation",
+       "statement": "rel(shift_c o, o) = c = d."
+      },
+      {
+       "name": "filed_constant",
+       "kind": "compatibility",
+       "statement": "4φ holds, not sharp."
+      }
+     ]
+    },
+    {
+     "id": "13.5",
+     "kind": "theorem",
+     "name": "FiltrationPlace.pairing_eq_integral_pureLocalHeight",
+     "statement": "For a place, a finite-step y and n ∈ X with ind n = 0: b_y(n) = ∫ h(r(y_β), n) dβ, with integrand vanishing outside a bounded interval. Route outlined in five steps: a layer formula for differences of squared distances; the local identity ind(n ∩ G) − ind(o ∩ G) = h(S, n) for squeezed n (the hard step); levels; integrability; the limit and approximation.",
+     "hypotheses": [
+      "a place for 𝔏",
+      "y finite-step",
+      "n ∈ X with ind n = 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/GeometryPlace.lean; SRI/GrpOverStep.lean"
+     },
+     "prerequisites": [
+      "target:12.3",
+      "target:13.2",
+      "target:13.4",
+      "target:11.2"
+     ],
+     "api": [
+      {
+       "name": "FiltrationPlace.pairing_eq_integral",
+       "role": "lemma",
+       "statement": "The formula."
+      },
+      {
+       "name": "ClosedSystem.logIndex_inf_sub_eq_pureLocalHeight",
+       "role": "lemma",
+       "statement": "The local identity."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_lines",
+       "kind": "computation",
+       "statement": "y = 1_ℓ, n = ev 1_ℓ′: both sides ±1/4."
+      },
+      {
+       "name": "constants",
+       "kind": "degenerate",
+       "statement": "y = const_c: both sides 0."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§5.1",
+    "§5.3",
+    "§6.4",
+    "§7.2",
+    "§9.1",
+    "§9.2",
+    "§9.3",
+    "§10.1",
+    "§10.2",
+    "§10.3",
+    "§11.6",
+    "§12.1",
+    "§12.3"
+   ],
+   "what": "Real-valued and continuous rank lattices, rel, rd, directed joins and completeness (1.1–1.4); L² filtrations, constants, shifts, dilations, joint rank measures, moments, the distance and density of finite-step filtrations, centring (3.1–3.3, 4.2–4.4, 5.1, 5.3, 6.4, 7.2); submodule systems, morphisms and actions (9.1–9.3); measured, complete, strict and finite-mass systems and rank–nullity (10.1–10.3); completion (11.6); rank-preserving actions (12.1); sub-quotients (12.3)."
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§1.1",
+    "§3.1"
+   ],
+   "what": "The midpoint characterisation (ii) ⇒ (i) of CAT(0) spaces on a complete space (1.1) and geodesically convex sets (3.1)."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RealisationOfMatrixRankFunctionalsPartII",
+   "what": "Lattice systems with chain and tails, the log index (3.1–3.3), closed systems, truncation, scaling, rate, purity, saturation (4.1–4.4, 5.1–5.4), the two named scalar conditions (4.2), actions (8.1–8.2), the closed system around a lattice system (10.1), and for Checks the finite-length system over ℤ (4.5, 6.1). Filed numbering → here: §3 → 3.1–3.3, §3(a),(b) → 3.2, §3(d) → 3.3, §4 → 4.1–4.2, §4(a) → 4.4, §4(b) → 4.3, §5 → 8.1, §5(b) → 8.2, §11 → 10.1, §12 → 6.1–6.2."
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModelsPartII",
+   "what": "Lattice and closed systems (Layers 3–5), the reduction to mass 1 under the trivial scalar condition (9.1–9.3; filed §10(a) → 9.1, 9.3), and the closed system around a lattice system (10.1; filed §11)."
+  }
+ ],
+ "gaps": []
+}
