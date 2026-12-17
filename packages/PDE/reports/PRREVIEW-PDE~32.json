@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PDE~32",
+  "head": "750d48d95946c2896885005afa01b47932144e52",
+  "pr": 6706,
+  "folder": "PDE",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 252 changed lines since 2eed295. Checked: the new sections 3.2a and 3.4a against Demailly Ch. I §4 (8 locators) with every Check recomputed; every Tau Ceti declaration the change names, opened at the pin; the seeded targets in or affected by the change (3.4, 3.4a, 5.4), the other seeded targets being untouched; the README record against the merge base (nothing removed); the description; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning. The folder is unchanged since the previous review's head, so its five small corrections and one format note stand (two sharpened against the pin). Hörmander Theorem 4.1.9 not readable.",
+  "text": "0a384090fa849b71",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "750d48d95946c2896885005afa01b47932144e52",
+   "head": "812010f3313daa76f05be75c8357dcfbb4578c84",
+   "findings": 5,
+   "lines": 43,
+   "folders": [
+    "PDE"
+   ],
+   "corrections": true
+  }
+ }
+}
