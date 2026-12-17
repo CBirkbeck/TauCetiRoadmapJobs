@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PhiGammaModulesAndIwasawaCohomology~25",
+  "head": "e6904e6d1de938d9c0e54068a96b02b82ac1c158",
+  "pr": 6704,
+  "folder": "PhiGammaModulesAndIwasawaCohomology",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 269 changed lines since 2eed295. Checked: the repairs since the previous review (route of 6.4 (2) against Berger 2004 Lemme I.3.2, Props II.3.1, III.1.2, III.2.1, III.2.2; base of 6.5-6.6 against Berger and Wach 1996 p. 380; 6.4b; coherent-sheaf, GAGA and Tau Ceti contracts against main and the pins); every Check of 6.4-6.6 recomputed; 10 cross-roadmap citation rows resolved on main; D01 resolved by the citations in WachLatticesOverTheCyclotomicTower at this head. Seeded sample: 6.2 and 7.7 fall in the change (citations checked); the other targets are untouched and unaffected. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning.",
+  "text": "7909529591172580",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e6904e6d1de938d9c0e54068a96b02b82ac1c158",
+   "head": "5c4a0e34e6f7709a356e639ec484bc55b34e30d2",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "PhiGammaModulesAndIwasawaCohomology"
+   ],
+   "corrections": true,
+   "onto": "5a1ec26038257d6534827e9e3ec5a250dee7d43f"
+  }
+ }
+}
