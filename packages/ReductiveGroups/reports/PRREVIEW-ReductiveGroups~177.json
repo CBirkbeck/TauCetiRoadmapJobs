@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~177",
+  "head": "917b9c003dd8a72eeeb68f5cca4145e3d0b1fc90",
+  "pr": 2450,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 92bb039; this round checked the pull request's title and description against the folder's 335-line change from main and against the head: 14 claims about the folder checked hunk by hunk, none contradicted and no change unstated; pinned LocallyClosed.lean opened for the removed restatement; QuasicoherentSheavesOnPrestacks 8.4 citation resolved; the one change outside the folder (SchemeAndStackFoundations 1.29 locator) bears on nothing here; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 12 sorry warnings only; previous format note N01 carried over.",
+  "text": "89d64d96f8da558e"
+ }
+}
