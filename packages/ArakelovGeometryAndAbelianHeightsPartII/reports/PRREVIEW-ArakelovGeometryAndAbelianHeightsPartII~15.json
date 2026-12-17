@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeightsPartII~15",
+  "head": "f51d6366dcb627264407a76ae1e9a4b48d358af0",
+  "pr": 6706,
+  "folder": "ArakelovGeometryAndAbelianHeightsPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 34 changed lines since 2eed295. Checked the new section 0.3a and its rewritten route step by step (lattice-point bound from Minkowski's second theorem, conductor argument for birational invariance, vertical adjustment on a regular model, with computed instances), 6 locators in moriwaki-2009, 13 supplier citations (7 sections read on main), 3 Tau Ceti declarations at the pin, the new and extended supplier contracts, the record (14 layers kept). The previous finding R01 is repaired. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no output. Seeded sample: only 0.3a falls in the changed text. Small corrections: the description (new suppliers, route repair not listed), two inherited supplier contracts in untouched text, the same section in the parent pull request. Two format notes.",
+  "text": "6399577994d5dd52",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f51d6366dcb627264407a76ae1e9a4b48d358af0",
+   "head": "f51d6366dcb627264407a76ae1e9a4b48d358af0",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
