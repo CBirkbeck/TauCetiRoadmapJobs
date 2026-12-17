@@ -4,12 +4,12 @@
 
 The headline theorems:
 
-- *Gram formula.* Two filtrations x, x′ on I whose restricted levels form one chain π_I = Y_0 < ⋯ < Y_r = ⊤ have profile pairing ⟨x, x′⟩_I = Σ_i ξ_i ξ′_i (H_I(Y_i) − H_I(Y_(i+1))), where ξ_i is the last time x lies below Y_i. The ξ_i may be negative.
+- *Gram formula.* Two filtrations x, x′ on I whose restricted levels all lie on one strict chain π_I = Y_0 < ⋯ < Y_r = ⊤ of partitions supported on I have profile pairing ⟨x, x′⟩_I = Σ_i ξ_i ξ′_i (H_I(Y_i) − H_I(Y_(i+1))), where ξ_i is the last time x lies below Y_i. The ξ_i may be negative.
 - *Associativity along a chain.* In a continuous rank lattice, (x ∗ y) ∗ z = x ∗ (y ∗ z) whenever every value of x is comparable with every value of y. Hence ((a + b)·z) ∗ y = (a·z) ∗ ((b·z) ∗ y) for a, b ≥ 0.
 - *Box inequality.* For an integer matrix v containing every unit vector as a column, icr(v, (z ∗ y_i)_i, β) ≤ icr(v, y, β) + card(ρ)·m(z). Equality holds when the steps of z and of the y_i lie in independent closed classes.
-- *Gaussian chain law.* If a map F from paths to L² filtrations has joint step ranks equal to bivariate Gaussian quadrant probabilities with the covariances of the profile pairings, then F is an isometry for the profile distance, F(zero) = const_0, and its integrated column rank satisfies the pair axiom of a Gaussian functional.
+- *Gaussian chain law.* Let Q be a predicate on paths that implies finite support, holds for zero and is stable under dilations, renamings and sums on disjoint sets of coordinates. If a map F from paths to L² filtrations has joint step ranks equal to bivariate Gaussian quadrant probabilities with the covariances of the profile pairings, for pairs of paths satisfying Q on a common chain, then F is an isometry for the profile distance on such pairs, F(zero) = const_0, and its integrated column rank satisfies the pair axiom of a Gaussian functional.
 
-ContinuousRankLatticesAndFiltrations supplies L² filtrations, convolution and finite-mass systems, and its Part II the cone structure in which the box sum is convolution. RealisationOfMatrixRankFunctionals supplies column spans, and ProbabilisticAndMetricNumberTheory with Tau Ceti the entropy of finite labels. EntropyProfilesAndGaussianModelsPartII builds the Gaussian models on this roadmap.
+ContinuousRankLatticesAndFiltrations supplies L² filtrations, convolution and finite-mass systems, and its Part II the cone structure in which the box sum is convolution. RealisationOfMatrixRankFunctionals supplies column spans, and ProbabilisticAndMetricNumberTheory with Tau Ceti the entropy of finite labels. EntropyProfilesAndGaussianModelsPartII is planned to build the Gaussian models on this roadmap.
 
 Guide to the layers below:
 
@@ -43,7 +43,7 @@ Guide to the layers below:
   - the graded systems of 7.4;
   - the convergence of ranks of 9.7.
 
-  3.2 rests on an equality case that EntropyAndSourceCoding 1.1 states as an addition (Scope and ownership).
+  3.2 rests on an equality case that EntropyAndSourceCoding 1.4 states, a section added at the end of that roadmap's Layer 1 (Scope and ownership).
 - **Generality.**
   - Layers 1–5 hold on every coordinate alphabet. The binary alphabet (N = ℕ, all sizes 2) and the mixed alphabet (N = ℕ × ℕ, s(a, b) = a + 2) are the instances the consumers use.
   - Lifts are stated for every real shift ϱ. The Gram formula is stated for every pair on a common chain, with negative times allowed.
@@ -51,9 +51,9 @@ Guide to the layers below:
   - Layer 6 holds in every continuous rank lattice.
 - **Sources.** AAC26 locates statements, with PP = P/Framework/GaussianModelRealization/PartitionPaths, GM = P/Framework/GaussianModelRealization/GaussianModels, SRI = P/Framework/GaussianModels/StepRankIntegrals, CLM = P/Framework/GaussianModels/CentralLimitModels and FM = P/Framework/SubmoduleSystems/FiniteMassSystems under its folder projects/11-abc-roth-subspace-class-groups/src/. The words column system, row allocation, prime-defect axioms, closed class and Gaussian chain law are the source's. None of its machine-made identifiers is used, and the statements here are self-contained.
 
-**Numbering used by the consumers.** EntropyProfilesAndGaussianModelsPartII and the later roadmaps of the family cite this roadmap by the numbers in the left column. They correspond to the sections here as follows. The filed statements of §§5–7 over a field K are the instance R = K.
+**Numbering used by the consumers.** EntropyProfilesAndGaussianModelsPartII and the other roadmaps of the family planned on this one cite it by the numbers in the left column. They correspond to the sections here as follows. Where those citations take §§5–7 over a field K, they use the instance R = K.
 
-| Filed numbering | Here |
+| Numbering cited by the planned consumers | Here |
 | --- | --- |
 | §1, definitions: alphabets, sample space, partitions, supports | 1.1, 1.2 |
 | §1, definitions: renamings, the renaming group, transport | 2.1 |
@@ -230,7 +230,7 @@ Route: choose a permutation σ of Ω_I that carries each fibre of a ↦ f(ext a)
 **Checks.**
 
 - Binary alphabet, I = {0, 1}, f(ω) = ω_0 and f′(ω) = ω_1: g is the swap of the two coordinates.
-- *The counting hypothesis is needed.* f constant and f′ the indicator of one point of the slice have different fibre counts, and no g exists.
+- *The counting hypothesis is needed.* Let I ≠ ∅, f constant with value 0, and f′ the indicator of {ω : ω|_I = a} for one a ∈ Ω_I. Both kernels are supported on I. On the slice f′ takes the value 0 at #Ω_I − 1 points and 1 at one point, against #Ω_I and 0 for f, and no g exists: f′ ∘ g takes the value 1 for every permutation g.
 
 (AAC26, PP/RenamingGroup.lean.)
 
@@ -251,9 +251,9 @@ Route:
 **Checks.**
 
 - *Size preservation is needed.* On the mixed alphabet, exchanging the coordinates (0, 0) of size 2 and (1, 0) of size 3 induces no map of Ω.
-- The mixed-alphabet copies ι_c of 4.7 are size-preserving injections, so (b) applies to them.
+- The mixed-alphabet copies ι_c of 4.7 (a later section, used by this Check only) are size-preserving injections, so (b) applies to them.
 
-(AAC26, PP/RenamingGroup.lean.)
+(AAC26, PP/RenamingGroup.lean, for (a) and the mixed-alphabet copies; (b) is this roadmap's.)
 
 ### Examples
 
@@ -292,10 +292,10 @@ Route:
 
 - The bounds are `TauCeti.labelEntropy_nonneg` and `TauCeti.labelEntropy_nonneg_le_log_card`, and ⊤ gives a label with one value.
 - For Y ≤ Y′, the Y′-label is g ∘ (the Y-label), where g sends a class of the trace of Y to the class of the trace of Y′ containing it.
-- Apply the equality case that EntropyAndSourceCoding 1.1 states (Scope and ownership): for a probability measure and a label X with finitely many values, H(g ∘ X) ≤ H(X), with equality iff g is injective on the values that X takes with positive probability. Under the uniform law every value of the Y-label has positive probability. So equality makes g injective, and the traces of Y and Y′ on the slice agree.
+- Apply the equality case that EntropyAndSourceCoding 1.4 states (Scope and ownership): for a probability measure and a label X with finitely many values, H(g ∘ X) ≤ H(X), with equality iff g is injective on the values that X takes with positive probability. Under the uniform law every value of the Y-label has positive probability. So equality makes g injective, and the traces of Y and Y′ on the slice agree.
 - Y′ ≥ Y is supported on I as well, and partitions supported on I with the same trace are equal (1.2).
 
-*Needs:* 3.1, 1.2; EntropyAndSourceCoding 1.1, with its addition; Tau Ceti `TauCeti.labelEntropy_nonneg`, `TauCeti.labelEntropy_nonneg_le_log_card`.
+*Needs:* 3.1, 1.2; EntropyAndSourceCoding 1.4; Tau Ceti `TauCeti.labelEntropy_nonneg`, `TauCeti.labelEntropy_nonneg_le_log_card`.
 
 **Checks.**
 
@@ -335,7 +335,7 @@ Entropies of π_I, π^I and their meets on the binary alphabet; a coordinate of 
 
 ### Dependencies
 
-3.1 uses Layer 1 and ProbabilisticAndMetricNumberTheory §5.1a. 3.2 uses 3.1 and EntropyAndSourceCoding 1.1. 3.3 uses 3.1 and Layer 2.
+3.1 uses Layer 1 and ProbabilisticAndMetricNumberTheory §5.1a. 3.2 uses 3.1 and EntropyAndSourceCoding 1.4. 3.3 uses 3.1 and Layer 2.
 
 ## Layer 4: Partition filtrations on finite sets of coordinates
 
@@ -499,7 +499,7 @@ Route:
 
 **Checks.**
 
-- *Injectivity is needed.* S = {0, 1} with ι_0 = ι_1 = id and w_0 = w_1 = 1/√2: T_W x = D_(1/√2) x + D_(1/√2) x = D_(1/√2) x, since the sum of a path with itself is the path. Its norm is ‖x‖/√2, not ‖x‖ (5.5).
+- *Injectivity is needed.* S = {0, 1} with ι_0 = ι_1 = id and w_0 = w_1 = 1/√2: T_W x = D_(1/√2) x + D_(1/√2) x = D_(1/√2) x, since the sum of a path with itself is the path. Its norm is ‖x‖/√2, not ‖x‖ (5.5, a later section, used by this Check only).
 - For the mixed alphabet, ι_c(0, 0) = (0, ⟨c, 0⟩), and the coordinates (0, ⟨c, 0⟩), c ∈ S, are pairwise distinct.
 
 (AAC26, PP/BlockCopies.lean, PP/RenamingGroup.lean.)
@@ -575,6 +575,7 @@ Route:
 **Checks.**
 
 - Binary alphabet, I = {0}: ⟨F(π_I), F(π_I)⟩_I = log 2, ⟨F(π_I), N_I(⊤)⟩_I = −log 2, and d_I(F(π_I), N_I(⊤))² = log 2 + log 2 + 2 log 2 = 4 log 2 = ∫_0^(log 2) (1 − (−1))² dh.
+- *Wasserstein form.* For I ≠ ∅, d_I(x, x′) = H(I)^(1/2)·W₂(μ^I_x/H(I), μ^I_(x′)/H(I)). Substitute u = 1 − h/H(I): for almost every u, u ↦ q_x(H(I)(1 − u)) is the quantile function of μ^I_x/H(I) (Check of 5.2), and the 2-Wasserstein distance of two laws on ℝ is the L² distance of their quantile functions on (0, 1) (Tau Ceti `TauCeti.WassersteinSpace.isometry_quantileLp`). In the example above the laws are δ_1 and δ_(−1), with W₂ = 2, and d_I = (4 log 2)^(1/2) = (log 2)^(1/2)·2. Without the factor H(I)^(1/2) the two sides would differ.
 
 (AAC26, PP/PartitionPathsAndColumnAxioms.lean, PP/PartitionPathNorm.lean.)
 
@@ -629,7 +630,7 @@ Route:
 
 ### 5.6 The Gram formula
 
-Prove: let x, x′ be filtrations on I on a common chain over I. There are a strict chain π_I = Y_0 < Y_1 < ⋯ < Y_r = ⊤ of partitions supported on I and reals ξ_0 ≤ ⋯ ≤ ξ_(r−1) with x^I_t ≤ Y_i iff t ≤ ξ_i, and reals ξ′_i likewise for x′. Then
+Prove: let x, x′ be filtrations on I on a common chain over I. Let π_I = Y_0 < Y_1 < ⋯ < Y_r = ⊤ be any strict chain of partitions supported on I that contains every restricted level x^I_t and x′^I_t. Such a chain exists, since these levels, with π_I and ⊤, form a finite chain. Put ξ_i = sup {t : x^I_t ≤ Y_i} and ξ′_i = sup {t : x′^I_t ≤ Y_i} for i < r. Then ξ_0 ≤ ⋯ ≤ ξ_(r−1), x^I_t ≤ Y_i iff t ≤ ξ_i, likewise for x′, and
 
 ⟨x, x′⟩_I = Σ_(i<r) ξ_i ξ′_i e_i, with e_i = H_I(Y_i) − H_I(Y_(i+1)) > 0.
 
@@ -637,15 +638,16 @@ For r ≥ 1, x is nonnegative iff ξ_0 ≥ 0. So the nonnegative case is the ins
 
 Route:
 
-- The restricted levels of x and x′, with π_I and ⊤, form a finite chain, and ξ_i = sup {t : x^I_t ≤ Y_i}. It is finite, because x^I_t = π_I for small t and = ⊤ for large t.
-- On (H_I(Y_(i+1)), H_I(Y_i)], q_x = ξ_i: within the chain, h_x(t) ≥ h exactly when x^I_t ≤ Y_i, since H_I is strictly decreasing on it (3.2). So e_i > 0, and the integral is the sum.
+- The restricted levels of x form a finite chain (4.1), and those of x and x′ are pairwise comparable by hypothesis. ξ_i is finite, because x^I_t = π_I for small t and = ⊤ for large t, with ⊤ ≰ Y_i for i < r. The supremum is attained, because x^I is left-constant.
+- On (H_I(Y_(i+1)), H_I(Y_i)], q_x = ξ_i: every x^I_t is a member Y_m of the chain, and H_I is strictly decreasing along it (3.2). So h_x(t) ≥ h exactly when m ≤ i, that is when x^I_t ≤ Y_i. So e_i > 0, and the integral is the sum.
 - Nonnegativity: x_t = ⊥ for t ≤ 0 iff x^I_t = π_I for t ≤ 0.
 
-*Needs:* 5.2, 5.3, 3.2.
+*Needs:* 5.2, 5.3, 4.1, 3.2.
 
 **Checks.**
 
 - Binary alphabet, I = {0, 1}, with the chain π_I < π_({0}) < ⊤ and e = (log 2, log 2). x = F(π_({0})) has ξ = (0, 1), and ⟨x, x⟩_I = log 2. x′ = N_I(⊤) has ξ′ = (−1, −1), and ⟨x, x′⟩_I = −log 2, which agrees with 5.3(c).
+- *The chain must contain every restricted level.* The same x on the chain π_I < ⊤, which omits its level π_({0}): x^I_t ≤ π_I iff t ≤ 0, so ξ_0 = 0, and the sum would be 0·0·2 log 2 = 0, not ⟨x, x⟩_I = log 2.
 - r = 0 exactly when I = ∅. Then every pairing is 0.
 
 (AAC26, PP/AntitoneCastSucc.lean.)
@@ -656,7 +658,7 @@ On the binary alphabet: the profiles of F(Y) for the partitions Y supported on {
 
 ### Dependencies
 
-5.1 uses Layer 4 and 3.2. 5.2 and 5.3 use 5.1. 5.4 uses 5.3 and 3.3. 5.5 uses 5.2–5.4 and 4.6–4.7. 5.6 uses 5.2, 5.3 and 3.2.
+5.1 uses Layer 4 and 3.2. 5.2 and 5.3 use 5.1. 5.4 uses 5.3 and 3.3. 5.5 uses 5.2–5.4 and 4.6–4.7. 5.6 uses 5.2, 5.3, 4.1 and 3.2.
 
 ## Layer 6: Convolution along a chain
 
@@ -702,7 +704,7 @@ Route:
 - *Comparability is needed.* The three lines of 6.1, whose values ℓ₁ and ℓ₂ are incomparable.
 - For z = const_c, both sides of (b) are shift_((a+b)c)(y), by 7.2(a) there.
 
-(AAC26, SRI/AtTopGe.lean.)
+(AAC26, SRI/AtTopGe.lean, where the split of (b) occurs inside a proof; (a), and the derivation of (b) from it, are this roadmap's.)
 
 ### Examples
 
@@ -776,7 +778,7 @@ Route:
 - (b) Integrate ((s + u) − (t + w))² against the product of two measures of mass 1, with ∫ (s − t) dν_(y,y′) = m(y) − m(y′) (4.3(a), 5.1 there).
 - (c) x_a ⊓ y_(e−a) ∈ 𝒲(1) for every a. Finite partial joins of these form a directed family. By 7.2 the meet with z_b ∈ 𝒲′(1) distributes over each finite join, and by ContinuousRankLatticesAndFiltrations 1.3(d) over the directed join. So 6.1 applies.
 
-*Needs:* 7.1, 7.2, 6.1; ContinuousRankLatticesAndFiltrations 1.3, 4.1–4.3, 5.1, 6.4, 7.1, 7.2; ContinuousRankLatticesAndFiltrationsPartII 7.2.
+*Needs:* 7.1, 7.2, 6.1; ContinuousRankLatticesAndFiltrations 1.3, 4.1–4.3, 5.1, 6.4, 7.1, 7.2.
 
 **Checks.**
 
@@ -788,7 +790,7 @@ Route:
 
 Prove: let 𝒲, 𝒲′ be closed and independent, and let C : W = c_0 ⊇ ⋯ ⊇ c_n = 0 be a chain with all c_j ∈ 𝒲(1). Let gr_C(M) be its graded system and gr(S) = ∏_j (S ∩ c_j^ι + c_(j+1)^ι) the lax morphism of ContinuousRankLatticesAndFiltrations 12.4(b). For S_0, …, S_(n−1) ∈ Sub(ι), let fr(S) be the distinguished subspace of gr_C(M) with pieces S_j ∩ c_j^ι + c_(j+1)^ι. Then:
 
-- the frames of families in 𝒲 form a closed class of gr_C(M);
+- the frames fr(S) of the families with all S_j ∈ 𝒲(ι) form a closed class of gr_C(M);
 - the graded images of members of 𝒲′ form a closed class of gr_C(M);
 - the two classes are independent;
 - gr commutes with +, ∩, images and preimages on 𝒲′.
@@ -872,22 +874,22 @@ Define CA(Q, f) for a predicate Q and a column functional f. In the axioms the s
 **Checks.**
 
 - diag excludes the zero functional: one column with β = (1) has f(Id(x, β)) = 1. A nonzero β may still give 0, as β = (1, −1) does.
-- The integrated column rank of 9.6 with F constant equal to const_0 satisfies CA.
+- The integrated column rank of 9.6 (a later section, used by this Check only) with F constant equal to const_0 satisfies CA.
 
 (AAC26, PP/PartitionPathsAndColumnAxioms.lean.)
 
 ### 8.4 Prime-defect and Gaussian functional axioms
 
-Define, for column functionals J and Δ = (Δ_ℓ)_(ℓ ∈ ℕ), the prime-defect axioms PD(Q, J, Δ). The family is indexed by ℕ, and the axioms are required at primes ℓ only (Mathlib `Nat.Prime`). For every prime ℓ:
+Define, for column functionals J and Δ = (Δ_ℓ)_(ℓ ∈ ℕ), the prime-defect axioms PD(Q, J, Δ). The family is indexed by ℕ, and the axioms are required at primes ℓ only (Mathlib `Nat.Prime`). As in 8.3, the system s is Q-admissible in (prime), (le), (star) and in the axioms (unit), (scale) and (convex) below; in (prime) and (unit) so is the modified system. For every prime ℓ:
 
 - CA(Q, Δ_ℓ);
-- (prime) Δ_ℓ(s with column i multiplied by ℓ and β_i raised by 1) = Δ_ℓ(s), for Q-admissible modified systems;
+- (prime) Δ_ℓ(s with column i multiplied by ℓ and β_i raised by 1) = Δ_ℓ(s);
 - (le) Δ_ℓ(s) ≤ J(s);
-- (star) for every s, finite set P of primes and ε > 0, there are a shift subgradient sh of J at s and a row allocation w of (s.v, sh) with Σ_(ℓ ∈ P) log ℓ·(J(s) − Δ_ℓ(s)) ≤ E(s.v, w) + ε.
+- (star) for every Q-admissible s, finite set P of primes and ε > 0, there are a shift subgradient sh of J at s and a row allocation w of (s.v, sh) with Σ_(ℓ ∈ P) log ℓ·(J(s) − Δ_ℓ(s)) ≤ E(s.v, w) + ε.
 
 Define the Gaussian functional axioms GF(Q, J, Δ): CA(Q, J), PD(Q, J, Δ), and:
 
-- (unit) J does not change when one column is multiplied by a nonzero integer, for Q-admissible modified systems;
+- (unit) J does not change when one column is multiplied by a nonzero integer;
 - (scale) J(D_ξ s) = ξ·J(s) for ξ > 0;
 - (convex) β ↦ J(s with shifts β) is convex on ℝ^κ (Mathlib `ConvexOn`);
 - (pair) if Q(x), Q(x′) and x, x′ are on a common chain over I, then J(T(x, x′, ϑ)) = ϑ + G(d_I(x, x′), ϑ).
@@ -897,14 +899,15 @@ The API, for G(d, ϑ) = E max(dZ − ϑ, 0):
 - G(d, ϑ) = G(abs(d), ϑ), G(0, ϑ) = max(−ϑ, 0), and G(d, 0) = abs(d)/√(2π);
 - ϑ ↦ ϑ + G(d, ϑ) = E max(dZ, ϑ) is increasing and convex.
 
-Remark on the axioms. Convexity in the shifts holds for the integrated column rank of every mass-one system (9.4), and so for every functional represented by one; the representation theorem of EntropyProfilesAndGaussianModelsPartII uses only CA(Q, J), pair, scale and unit. The axioms constrain Δ_ℓ only at primes.
+Remark on the axioms. Convexity in the shifts holds for the integrated column rank of every mass-one system (9.4), and so for every functional represented by one; the representation theorem planned for EntropyProfilesAndGaussianModelsPartII is to use only CA(Q, J), pair, scale and unit. The axioms constrain Δ_ℓ only at primes.
 
 *Needs:* 8.2, 8.3, 5.3; Mathlib `ProbabilityTheory.gaussianReal`, `ConvexOn`, `Nat.Prime`.
 
 **Checks.**
 
 - G(1, 0) = E max(Z, 0) = 1/√(2π) ≈ 0.399.
-- At d = 0, pair reads J(T(x, x, ϑ)) = max(ϑ, 0), which agrees with 9.3 for F(x) = const_0.
+- At d = 0, pair reads J(T(x, x, ϑ)) = max(ϑ, 0), which agrees with 9.3 for F(x) = const_0 (a later section, used by this Check only).
+- *Admissibility is needed in star.* The system with one row and one column, v = (0), any label and any shift, has no row allocation, since a row allocation vanishes where v does and has row sum 1. So star asked of it fails for every J and Δ. It is not Q-admissible: (0) is not the unit column (1). A Q-admissible v has every e_j as a column, so no row of v vanishes.
 
 (AAC26, PP/PartitionPathsAndColumnAxioms.lean.)
 
@@ -944,7 +947,7 @@ Route:
 - For s = Id(x, β) the bound is the equality diag.
 - For s = (1 1) with shifts β_1, β_2, the two choices of c(1) give max(β_1, β_2) ≤ f(s).
 
-(AAC26, SRI/TendstoFstNormal.lean.)
+(AAC26, SRI/TendstoFstNormal.lean, for the diagonal bound; the clause on systems with no rows is this roadmap's.)
 
 ### 8.7 The relabelling bound
 
@@ -1020,7 +1023,7 @@ Route:
 
 - *The unit-column condition is needed.* v = (0): D_b = 0 for all b, so ⨆_b D_b = 0 ≠ W and the integrand is −1 on (−∞, 0).
 
-(AAC26, GM/BinaryGaussianModel.lean, SRI/BotLtStep.lean, FM/FiniteMassSubmoduleSystemLaxHom.lean.)
+(AAC26, GM/BinaryGaussianModel.lean, SRI/BotLtStep.lean, FM/FiniteMassSubmoduleSystemLaxHom.lean, and SRI/AtTopGe.lean for the inequality under lax morphisms.)
 
 ### 9.3 Identity and one-row systems
 
@@ -1118,10 +1121,10 @@ Route (outline):
 
 - Append identity columns labelled const_0 to v, so that the unit-column condition holds.
 - By rank–nullity, the one-sided derivatives of icr in the shift of the identity column j are 1 + rank(pr_j D) − rank(D) at the corresponding level, where pr_j deletes the coordinate j and D is the column filtration of the other columns.
-- icr is convex in the shifts (9.4). Pointwise convergence of convex functions gives convergence of the one-sided derivatives wherever the limit is differentiable (the three-slope inequality). The absence of atoms makes the limit differentiable in N.
+- icr is convex in the shifts (9.4). Pointwise convergence of convex functions gives convergence of the one-sided derivatives wherever the limit is differentiable (the three-slope inequality). The absence of atoms makes the limit differentiable in N. It also makes the ranks of column spans in N jointly continuous in the levels: each b ↦ z(a)_b is then continuous for the rank distance (4.2 there), and column images and sums do not increase rank distance (1.2, 10.2 there).
 - The step that carries the difficulty is the recovery of the rank of every column span, at prescribed levels, from these derivatives. It is an induction on the number of rows, with the shifts of the remaining identity columns placed far below or above the level.
 
-*Needs:* 9.4, 9.6; ContinuousRankLatticesAndFiltrations 4.2, 10.2.
+*Needs:* 9.4, 9.6; ContinuousRankLatticesAndFiltrations 1.2, 4.2, 10.2.
 
 **Checks.**
 
@@ -1191,7 +1194,7 @@ Route:
 
 **Checks.**
 
-- *Sheppard's formula.* With a = b = 0 and ρ = ⟨x, x′⟩_I/(‖x‖‖x′‖), rank((F x)_0 ∩ (F x′)_0) = 1/4 + arcsin(ρ)/(2π) (GaussianTailsAndOrthantProbabilities 2.4).
+- *Sheppard's formula.* For ‖x‖, ‖x′‖ > 0, with a = b = 0 and ρ = ⟨x, x′⟩_I/(‖x‖‖x′‖), rank((F x)_0 ∩ (F x′)_0) = 1/4 + arcsin(ρ)/(2π) (GaussianTailsAndOrthantProbabilities 2.4).
 - *Classical counterpart.* On a common chain the joint step ranks are those of the Wiener integrals of q_x and q_(x′) against a Brownian motion on [0, H(I)], whose covariance is ⟨x, x′⟩_I.
 
 (AAC26, GM/BinaryGaussianModel.lean, SRI/TendstoFstNormal.lean, CLM/PowEqMatrix.lean.)
@@ -1225,23 +1228,23 @@ F with the chain law for the finitely supported filtrations of the binary alphab
 
 ## Downstream consumers
 
-EntropyProfilesAndGaussianModelsPartII builds binary, seed, represented and power-invariant Gaussian models, Gaussian geometries over a field, the representation theorem, the passage from binary to mixed alphabets, the lift limit and the weighted central limit theorem. It cites every layer here.
+EntropyProfilesAndGaussianModelsPartII is planned to build binary, seed, represented and power-invariant Gaussian models, Gaussian geometries over a field, the representation theorem, the passage from binary to mixed alphabets, the lift limit and the weighted central limit theorem, citing every layer here.
 
-RealisationOfMatrixRankFunctionalsPartII uses:
+RealisationOfMatrixRankFunctionalsPartII is planned to use:
 
 - the column systems, the closure conditions and the axiom packages CA, PD and GF (8.1–8.5);
 - the bound of 8.6;
 - transport and zero (2.1, 4.2).
 
-GaussianModelsFromPlanarPrices uses the binary alphabet and its paths (Layers 1–4). Its Part II uses Layers 1–5 with the Gram formula 5.6, Layer 8, 9.2, 9.6 and 10.3.
+GaussianModelsFromPlanarPrices is planned to use the binary alphabet and its paths (Layers 1–4), and its Part II Layers 1–5 with the Gram formula 5.6, Layer 8, 9.2, 9.6 and 10.3.
 
-ArithmeticGaussianGeometries uses all ten layers, among them the disjoint copies of 4.7, the pairing laws of 5.3, the closure conditions of 8.5, the box sums of 7.3, the column filtration of 9.2 and the quadrant laws of 10.2. Its Part II uses Layers 7 and 10.
+ArithmeticGaussianGeometries is planned to use all ten layers, among them the disjoint copies of 4.7, the pairing laws of 5.3, the closure conditions of 8.5, the box sums of 7.3, the column filtration of 9.2 and the quadrant laws of 10.2, and its Part II Layers 7 and 10.
 
-ArakelovDegreesOnArithmeticGaussianGeometries and its Part II use the local finiteness of 𝒢 (2.2), the filtrations of Layer 4, and the row allocations of 8.2.
+ArakelovDegreesOnArithmeticGaussianGeometries and its Part II are planned to use the local finiteness of 𝒢 (2.2), the filtrations of Layer 4, and the row allocations of 8.2.
 
-PrimePowerFiltrationSystems and its Part II use the mixed sample space (1.1), the conjugacy of 2.3 and the preservation statements of 4.4.
+PrimePowerFiltrationSystems and its Part II are planned to use the mixed sample space (1.1), the conjugacy of 2.3 and the preservation statements of 4.4.
 
-HeightsOfFilteredBinaryFormsPartII uses finitely supported filtrations on the mixed alphabet and 𝒢 (Layers 1–4).
+HeightsOfFilteredBinaryFormsPartII is planned to use finitely supported filtrations on the mixed alphabet and 𝒢 (Layers 1–4).
 
 ## Scope and ownership
 
@@ -1261,9 +1264,9 @@ This roadmap owns:
 Statements placed here whose natural home is elsewhere:
 
 - *Layer 6* belongs with the laws of convolution, ContinuousRankLatticesAndFiltrations 7.2. It is stated here in a layer of its own, and uses nothing else in this roadmap.
-- *The equality case of entropy under relabelling* belongs to EntropyAndSourceCoding 1.1, next to its relabelling lemma. For a probability measure and a label X with finitely many values, H(g ∘ X) ≤ H(X), with equality iff g is injective on the values that X takes with positive probability. It is added there, and 3.2 cites it. The route is the chain rule H(X) = H(g ∘ X) + H(X | g ∘ X), with each term p_ab·log(p_b/p_ab) of the conditional entropy ≥ 0 and = 0 only when the cell is a whole fibre.
+- *The equality case of entropy under relabelling* belongs to EntropyAndSourceCoding, Layer 1 (entropy of families of labels), beside the relabelling lemma of its 1.1. For a probability measure and a label X with finitely many values, H(g ∘ X) ≤ H(X), with equality iff g is injective on the values that X takes with positive probability. It is added there as a new section 1.4 at the end of that layer, and 3.2 cites it. The route is the chain rule H(X) = H(g ∘ X) + H(X | g ∘ X), with each term p_ab·log(p_b/p_ab) of the conditional entropy ≥ 0 and = 0 only when the cell is a whole fibre.
 
-The later roadmaps of the family own the following, which are not in this roadmap:
+The following are planned for later roadmaps of the family and are not in this roadmap:
 
 - binary, seed, represented and power-invariant Gaussian models, Gaussian geometries over a field, the representation theorem and its consequences, the passage from binary to mixed alphabets, the lift limit, and the weighted central limit theorem with power invariance (EntropyProfilesAndGaussianModelsPartII);
 - the existence of a binary model from a planar price (GaussianModelsFromPlanarPrices and its Part II).
@@ -1309,13 +1312,13 @@ Stated elsewhere and used here, not restated:
 - `TauCeti/InformationTheory/LabelEntropy.lean`: `TauCeti.labelEntropy`, `TauCeti.condLabelEntropy`, `TauCeti.labelEntropy_nonneg`, `TauCeti.labelEntropy_nonneg_le_log_card`, `TauCeti.labelEntropy_comp_of_injective`, `TauCeti.labelEntropy_pair_eq_add` (the chain rule), `TauCeti.labelEntropy_pair_of_indepFun`, `TauCeti.condLabelEntropy_nonneg`; used in Layer 3 and in the addition to EntropyAndSourceCoding.
 - `TauCeti/InformationTheory/PartitionEntropy.lean`: `TauCeti.countablePartitionEntropy`; named in Scope and ownership as a neighbouring carrier.
 - `TauCeti/Probability/Quantile.lean`: `MeasureTheory.Measure.quantile`, `MeasureTheory.Measure.upperQuantile`, `MeasureTheory.Measure.map_quantile_volume_Ioo`; used in the Checks of 5.2.
-- `TauCeti/MeasureTheory/OptimalTransport/Wasserstein/Quantile/Isometry.lean`: `TauCeti.WassersteinSpace.isometry_quantileLp`; used in the Checks of Layer 5: d_I(x, x′) = H(I)^(1/2)·W₂(μ^I_x/H(I), μ^I_(x′)/H(I)).
+- `TauCeti/MeasureTheory/OptimalTransport/Wasserstein/Quantile/Isometry.lean`: `TauCeti.WassersteinSpace.isometry_quantileLp`; used in a Check of 5.3: d_I(x, x′) = H(I)^(1/2)·W₂(μ^I_x/H(I), μ^I_(x′)/H(I)) for I ≠ ∅.
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrations
 
-- 1.2, 1.3: the rank distance, directed joins, and the complete lattice with meet-distributivity over directed families (1.3(d)); used in Layer 6, 7.3, 9.2 and 9.4.
+- 1.2, 1.3: the rank distance, directed joins, and the complete lattice with meet-distributivity over directed families (1.3(d)); used in Layer 6, 7.3, 9.2, 9.4 and 9.7.
 - 3.1–3.4: L² filtrations, const_c and shift_c, reparametrisation and dilation, image filtrations including the power map; used in Layer 6 and Layers 9–10.
-- 4.1–4.3: bivariate survival functions with uniqueness, the joint rank measure ν_(x,y), the rank measure μ_x, m and M; used in 7.3, 9.3, 10.2 and 10.4.
+- 4.1–4.3: bivariate survival functions with uniqueness, the joint rank measure ν_(x,y), the rank measure μ_x, m and M; used in 7.3, 9.3, 9.7, 10.2 and 10.4.
 - 5.1, 5.2: the distance d and the levelwise L¹ bound; used in 7.3, 9.3, 9.4 and 10.2.
 - 6.4: density of finite-step filtrations with values ⊤, ⊥ and values of x; used in 7.3.
 - 7.1, 7.2: convolution, its rank measure and its laws; used in Layers 6, 7 and 9.
@@ -1329,7 +1332,7 @@ Stated elsewhere and used here, not restated:
 
 - 4.1: cone structures, norm and pairing, with ⟨a·x, b·y⟩ = ab⟨x, y⟩; used in 10.3.
 - 4.2(d): (a·x) ⊞ (b·x) = (a + b)·x; used in 6.2.
-- 7.2: the cone theorem, with ⊞ = ∗, ⟨x, y⟩ = M(x, y) and ‖x‖² = M(x, x); used in the Conventions, 6.2, 7.3, 9.5 and Layer 10.
+- 7.2: the cone theorem, with ⊞ = ∗, ⟨x, y⟩ = M(x, y) and ‖x‖² = M(x, x); used in the Conventions, 6.2, 9.5 and Layer 10.
 
 ### From TauCetiRoadmap.RealisationOfMatrixRankFunctionals
 
@@ -1341,7 +1344,7 @@ Stated elsewhere and used here, not restated:
 
 ### From TauCetiRoadmap.EntropyAndSourceCoding
 
-- 1.1: relabelling and nonnegativity of conditional entropy, together with the equality case that it gains as an addition (Scope and ownership); used in 3.2.
+- 1.4, a section added at the end of its Layer 1 (Scope and ownership): for a probability measure and a label X with finitely many values, H(g ∘ X) ≤ H(X), with equality iff g is injective on the values that X takes with positive probability; it rests on the relabelling lemma and the nonnegativity of conditional entropy of 1.1. Used in 3.2.
 
 ### From TauCetiRoadmap.GaussianTailsAndOrthantProbabilities
 

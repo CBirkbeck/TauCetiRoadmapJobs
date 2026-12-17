@@ -252,7 +252,7 @@
       {
        "name": "count_needed",
        "kind": "non-example",
-       "statement": "A constant map and the indicator of a slice point have different fibre counts; no g exists."
+       "statement": "I ≠ ∅, f constant with value 0, and f′ the indicator of {ω : ω|_I = a} for one a ∈ Ω_I: both kernels are supported on I, the fibre counts on the slice are (#Ω_I − 1, 1) against (#Ω_I, 0), and no g exists."
       }
      ]
     },
@@ -268,7 +268,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "PP/RenamingGroup.lean"
+      "where": "PP/RenamingGroup.lean, for (a) and the mixed-alphabet copies; (b) is this roadmap's"
      },
      "prerequisites": [
       "target:2.2",
@@ -345,7 +345,7 @@
      "prerequisites": [
       "target:3.1",
       "target:1.2",
-      "roadmap:EntropyAndSourceCoding §1.1",
+      "roadmap:EntropyAndSourceCoding §1.4",
       "gap:entropy-coarsening-equality",
       "tauceti:TauCeti.labelEntropy_nonneg",
       "tauceti:TauCeti.labelEntropy_nonneg_le_log_card"
@@ -728,6 +728,11 @@
        "name": "binary_values",
        "kind": "computation",
        "statement": "Binary, I = {0}: ⟨F(π_I), F(π_I)⟩ = log 2, ⟨F(π_I), N_I(⊤)⟩ = −log 2, d² = 4 log 2."
+      },
+      {
+       "name": "wasserstein_form",
+       "kind": "compatibility",
+       "statement": "For I ≠ ∅, d_I(x, x′) = H(I)^(1/2)·W₂(μ^I_x/H(I), μ^I_(x′)/H(I)), by u = 1 − h/H(I), the quantile Check of 5.2 and TauCeti.WassersteinSpace.isometry_quantileLp; for F(π_I), N_I(⊤) on I = {0}: W₂(δ_1, δ_(−1)) = 2 and d_I = (log 2)^(1/2)·2."
       }
      ]
     },
@@ -811,11 +816,12 @@
      "id": "5.6",
      "kind": "theorem",
      "name": "profilePairing_eq_sum",
-     "statement": "For filtrations x, x′ on I on a common chain there are a strict chain π_I = Y_0 < ⋯ < Y_r = ⊤ of partitions supported on I and reals ξ_0 ≤ ⋯ ≤ ξ_(r−1) (any sign) with x^I_t ≤ Y_i iff t ≤ ξ_i, and ξ′_i likewise; then ⟨x, x′⟩_I = Σ ξ_i ξ′_i e_i with e_i = H_I(Y_i) − H_I(Y_(i+1)) > 0. For r ≥ 1, x is nonnegative iff ξ_0 ≥ 0.",
+     "statement": "For filtrations x, x′ on I on a common chain and any strict chain π_I = Y_0 < ⋯ < Y_r = ⊤ of partitions supported on I that contains every restricted level x^I_t and x′^I_t (one exists), put ξ_i = sup {t : x^I_t ≤ Y_i} and ξ′_i likewise (any sign); then ξ_0 ≤ ⋯ ≤ ξ_(r−1), x^I_t ≤ Y_i iff t ≤ ξ_i, and ⟨x, x′⟩_I = Σ ξ_i ξ′_i e_i with e_i = H_I(Y_i) − H_I(Y_(i+1)) > 0. For r ≥ 1, x is nonnegative iff ξ_0 ≥ 0.",
      "hypotheses": [
       "N a coordinate alphabet: sizes s(n) ≥ 2",
       "I, I′, J finite sets of coordinates",
-      "x, x′ filtrations on I on a common chain"
+      "x, x′ filtrations on I on a common chain",
+      "the chain Y contains every restricted level of x and of x′"
      ],
      "locator": {
       "source": "AAC26",
@@ -824,6 +830,7 @@
      "prerequisites": [
       "target:5.2",
       "target:5.3",
+      "target:4.1",
       "target:3.2"
      ],
      "api": [],
@@ -832,6 +839,11 @@
        "name": "binary_gram",
        "kind": "computation",
        "statement": "Binary, I = {0, 1}, chain π_I < π_({0}) < ⊤, e = (log 2, log 2): x = F(π_({0})) has ξ = (0, 1), ⟨x, x⟩ = log 2; x′ = N_I(⊤) has ξ′ = (−1, −1), ⟨x, x′⟩ = −log 2."
+      },
+      {
+       "name": "coarse_chain",
+       "kind": "non-example",
+       "statement": "The same x = F(π_({0})) on I = {0, 1} with the chain π_I < ⊤, which omits the level π_({0}): ξ_0 = 0 and the sum is 0, not ⟨x, x⟩_I = log 2."
       },
       {
        "name": "empty_set",
@@ -884,7 +896,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SRI/AtTopGe.lean"
+      "where": "SRI/AtTopGe.lean, where the split of (b) occurs inside a proof; (a), and the derivation of (b) from it, are this roadmap's"
      },
      "prerequisites": [
       "target:6.1",
@@ -1011,8 +1023,7 @@
       "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
       "roadmap:ContinuousRankLatticesAndFiltrations §6.4",
       "roadmap:ContinuousRankLatticesAndFiltrations §7.1",
-      "roadmap:ContinuousRankLatticesAndFiltrations §7.2",
-      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §7.2"
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.2"
      ],
      "api": [],
      "tests": [
@@ -1027,7 +1038,7 @@
      "id": "7.4",
      "kind": "theorem",
      "name": "gradedClass_indep",
-     "statement": "For 𝒲, 𝒲′ closed and independent and a chain C : W = c_0 ⊇ ⋯ ⊇ c_n = 0 in 𝒲(1), with graded system gr_C(M) and lax morphism gr (ContinuousRankLatticesAndFiltrations 12.4(b)): the frames of families in 𝒲 form a closed class of gr_C(M), the graded images of members of 𝒲′ form a closed class, the two are independent, and gr commutes with +, ∩, images and preimages on 𝒲′. Route outlined.",
+     "statement": "For 𝒲, 𝒲′ closed and independent and a chain C : W = c_0 ⊇ ⋯ ⊇ c_n = 0 in 𝒲(1), with graded system gr_C(M) and lax morphism gr (ContinuousRankLatticesAndFiltrations 12.4(b)): the frames fr(S) of the families with all S_j ∈ 𝒲(ι) form a closed class of gr_C(M), the graded images of members of 𝒲′ form a closed class, the two are independent, and gr commutes with +, ∩, images and preimages on 𝒲′. Route outlined.",
      "hypotheses": [
       "M a finite-mass system over a commutative ring R",
       "𝒲, 𝒲′ closed and independent",
@@ -1165,11 +1176,12 @@
      "id": "8.4",
      "kind": "definition",
      "name": "GaussianAxiomsGF",
-     "statement": "PD(Q, J, Δ), Δ = (Δ_ℓ)_(ℓ ∈ ℕ), required at primes ℓ only: CA(Q, Δ_ℓ); (prime) Δ_ℓ unchanged when a column is multiplied by ℓ and its shift raised by 1; (le) Δ_ℓ ≤ J; (star) for every s, finite set P of primes and ε > 0 there are a shift subgradient sh of J at s and a row allocation w of (s.v, sh) with Σ_(ℓ ∈ P) log ℓ·(J(s) − Δ_ℓ(s)) ≤ E(s.v, w) + ε. GF(Q, J, Δ): CA(Q, J), PD(Q, J, Δ), (unit) multiplying a column by a nonzero integer leaves J unchanged, (scale) J(D_ξ s) = ξJ(s), (convex) J convex in the shifts, (pair) J(T(x, x′, ϑ)) = ϑ + G(d_I(x, x′), ϑ) for Q(x), Q(x′) on a common chain, with G(d, ϑ) = E max(dZ − ϑ, 0). The filed remark §4(c) is recorded in prose, without a target.",
+     "statement": "PD(Q, J, Δ), Δ = (Δ_ℓ)_(ℓ ∈ ℕ), required at primes ℓ only; in (prime), (le), (star), (unit), (scale) and (convex) the system s is Q-admissible, and in (prime) and (unit) so is the modified system: CA(Q, Δ_ℓ); (prime) Δ_ℓ unchanged when a column is multiplied by ℓ and its shift raised by 1; (le) Δ_ℓ ≤ J; (star) for every Q-admissible s, finite set P of primes and ε > 0 there are a shift subgradient sh of J at s and a row allocation w of (s.v, sh) with Σ_(ℓ ∈ P) log ℓ·(J(s) − Δ_ℓ(s)) ≤ E(s.v, w) + ε. GF(Q, J, Δ): CA(Q, J), PD(Q, J, Δ), (unit) multiplying a column by a nonzero integer leaves J unchanged, (scale) J(D_ξ s) = ξJ(s), (convex) J convex in the shifts, (pair) J(T(x, x′, ϑ)) = ϑ + G(d_I(x, x′), ϑ) for Q(x), Q(x′) on a common chain, with G(d, ϑ) = E max(dZ − ϑ, 0). The remark on the axioms is recorded in prose, without a target.",
      "hypotheses": [
       "N a coordinate alphabet: sizes s(n) ≥ 2",
       "Q a predicate on paths",
-      "J, Δ_ℓ column functionals"
+      "J, Δ_ℓ column functionals",
+      "the systems in (prime), (le), (star), (unit), (scale) and (convex) are Q-admissible"
      ],
      "locator": {
       "source": "AAC26",
@@ -1205,6 +1217,11 @@
        "name": "pair_at_zero",
        "kind": "computation",
        "statement": "At d = 0, pair reads J(T(x, x, ϑ)) = max(ϑ, 0), matching 9.3 for F ≡ const_0."
+      },
+      {
+       "name": "star_needs_admissible",
+       "kind": "non-example",
+       "statement": "v = (0) with one row and one column has no row allocation, so star asked of it fails for every J and Δ; it is not Q-admissible."
       }
      ]
     },
@@ -1252,7 +1269,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SRI/TendstoFstNormal.lean"
+      "where": "SRI/TendstoFstNormal.lean, for the diagonal bound; the clause on systems with no rows is this roadmap's"
      },
      "prerequisites": [
       "target:8.3"
@@ -1349,7 +1366,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "GM/BinaryGaussianModel.lean, SRI/BotLtStep.lean, FM/FiniteMassSubmoduleSystemLaxHom.lean"
+      "where": "GM/BinaryGaussianModel.lean, SRI/BotLtStep.lean, FM/FiniteMassSubmoduleSystemLaxHom.lean, and SRI/AtTopGe.lean for the inequality under lax morphisms"
      },
      "prerequisites": [
       "target:9.1",
@@ -1501,7 +1518,7 @@
      "id": "9.7",
      "kind": "theorem",
      "name": "tendsto_rank_colSpan",
-     "statement": "M_i (along a filter), N mass-one systems, y_i(a), z(a) L² filtrations with no μ_(z(a)) atomic. If icr of every unit-column matrix, for every labelling of its columns by A or by const_0 and all shifts, converges from M_i to N, then the rank of every column span of steps (or of W) converges. Route outlined: one-sided shift derivatives of icr are ranks by rank–nullity, convexity gives their convergence where the limit is differentiable, and the absence of atoms gives differentiability; the difficulty is recovering every column span at prescribed levels.",
+     "statement": "M_i (along a filter), N mass-one systems, y_i(a), z(a) L² filtrations with no μ_(z(a)) atomic. If icr of every unit-column matrix, for every labelling of its columns by A or by const_0 and all shifts, converges from M_i to N, then the rank of every column span of steps (or of W) converges. Route outlined: one-sided shift derivatives of icr are ranks by rank–nullity, convexity gives their convergence where the limit is differentiable, and the absence of atoms gives differentiability and joint continuity of the ranks of column spans in N in the levels; the difficulty is recovering every column span at prescribed levels.",
      "hypotheses": [
       "M_i, N mass-one systems over R",
       "no atoms"
@@ -1513,6 +1530,7 @@
      "prerequisites": [
       "target:9.4",
       "target:9.6",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
       "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
       "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
      ],
@@ -1628,7 +1646,7 @@
       {
        "name": "sheppard",
        "kind": "computation",
-       "statement": "rank((F x)_0 ∩ (F x′)_0) = 1/4 + arcsin(ρ)/(2π), ρ = ⟨x, x′⟩_I/(‖x‖‖x′‖) (GaussianTailsAndOrthantProbabilities 2.4)."
+       "statement": "For ‖x‖, ‖x′‖ > 0: rank((F x)_0 ∩ (F x′)_0) = 1/4 + arcsin(ρ)/(2π), ρ = ⟨x, x′⟩_I/(‖x‖‖x′‖) (GaussianTailsAndOrthantProbabilities 2.4)."
       },
       {
        "name": "wiener",
@@ -1723,7 +1741,7 @@
   {
    "roadmap": "EntropyAndSourceCoding",
    "sections": [
-    "1.1"
+    "1.4"
    ]
   },
   {
@@ -1773,7 +1791,7 @@
    "detail": "For a probability measure and a label X with finitely many values, H(g ∘ X) ≤ H(X), with equality iff g is injective on the set of values that X takes with positive probability. Route: the chain rule H(X) = H(g ∘ X) + H(X | g ∘ X), each term p_ab log(p_b/p_ab) of the conditional entropy being ≥ 0 and = 0 only when the cell is a whole fibre. Neither ProbabilisticAndMetricNumberTheory §5.1a, EntropyAndSourceCoding 1.1 nor Tau Ceti (TauCeti/InformationTheory/LabelEntropy.lean) states the equality case; EntropyAndSourceCoding 1.1 has relabelling by injective maps and nonnegativity of conditional entropy.",
    "needs": "The equality case of entropy under relabelling: H(g ∘ X) = H(X) iff g is injective on the values of positive probability.",
    "supplier": "EntropyAndSourceCoding",
-   "section": "1.1 Joint labels and submodularity (Layer 1: entropy of families of labels), next to the relabelling lemma"
+   "section": "Layer 1: entropy of families of labels, as a new unit 1.4 at the end of the layer (after 1.3), beside the relabelling lemma of 1.1"
   },
   {
    "slug": "convolution-associativity",
