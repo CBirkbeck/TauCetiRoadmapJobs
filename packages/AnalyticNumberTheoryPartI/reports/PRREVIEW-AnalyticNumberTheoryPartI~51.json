@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~51",
+  "head": "7ef63cc29b68b5bea6380e855e1a9ce353502216",
+  "pr": 6696,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 9 changed lines since 2eed295. Checked the four edits (source lines of 0.6 and 0.18, the sign of the norm power in 2.3a, references [99] and [117]) against Bombieri section 6 p. 39, the arXiv text of Bennett-Siksek (Proposition 7.1, Theorem 5 (26)) and LFunctions Layer 6 on main; of the seeded sample only 2.3a lies in changed text. Previous R01 and R02 repaired (the five sections are not in this head). Elaboration exit 0, 63 sorry warnings; automatic checks all passed; depcheck 0 problems. One small correction (the description still describes the five sections and omits the 2.3a correction), one format note on untouched text. Iwaniec-Kowalski not readable.",
+  "text": "073b0afb7c7bdda3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7ef63cc29b68b5bea6380e855e1a9ce353502216",
+   "head": "7ef63cc29b68b5bea6380e855e1a9ce353502216",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
