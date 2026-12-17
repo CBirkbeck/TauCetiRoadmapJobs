@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RulerAndCompassConstructions"
+
+[[source]]
+id = "MilneFT"
+authors = "James S. Milne"
+title = "Fields and Galois Theory"
+year = 2022
+version_note = "version 5.10, September 2022; page numbers are those printed in the PDF"
+locator_scheme = "theorem"
+locator = "Theorem 5.12"
+url = "https://www.jmilne.org/math/CourseNotes/FT.pdf"
+fetched_from = "https://www.jmilne.org/math/CourseNotes/FT.pdf"
+fetched_at = "2026-12-17T17:14:32Z"
+sha256 = "5c43ea0bf4ec190b819727fe720414a80e09f9e762533d08bad5b8a0b6de7273"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-17"
+cited_for = ["1.1", "1.2", "2.1", "2.2"]

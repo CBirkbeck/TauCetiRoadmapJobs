@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RulerAndCompassConstructions~1",
+  "head": "dbb838ac8cc8fdc5109e521e9e70360c26c326a9",
+  "pr": 7032,
+  "folder": "RulerAndCompassConstructions",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 1.1, 1.2, 2.1, 2.2: all 8 Milne FT (v5.10) locators verified against the text; Stewart (4th ed., Chapman and Hall/CRC) and Escofier (GTM 204, Springer) not legally readable, listed as not verifiable. Adversarial pass over all 9 declarations and every Check, with computed values (147-element totient count recomputed by sieve; S4 for X^4+X+1 via discriminant 229 and resolvent cubic). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with only sorry warnings; elaborated types compared with the README; one-tactic probe closes nothing. Carry-over from SolvingPolynomialEquationsByRadicals Layer 6 confirmed word for word apart from ids. No duplication in pinned Mathlib or Tau Ceti or other roadmaps. Only finding: a false-as-written criterion in the 2.2 proof route (n = 9), a one-word repair.",
+  "text": "9ce54dcab052306b",
+  "supplier_gaps": "add"
+ }
+}
