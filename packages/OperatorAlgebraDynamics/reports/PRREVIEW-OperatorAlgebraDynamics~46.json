@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-OperatorAlgebraDynamics~46",
+  "head": "1ceda9d6225f84710ef7599a7380c85cef581fb2",
+  "pr": 6798,
+  "folder": "OperatorAlgebraDynamics",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 114 changed lines since bca30b5. Checked: the three new D9 sections, the D9.Core needs line and the References entry against arXiv:1001.0344v1 (9 locators) and the pins; the seeded Check of D9.SpectralFlow recomputed (holds); record comparison with the merge base (nothing removed); dependency check 0 problems; automatic checks all passed; Suggested.lean unchanged, elaborates with 18 sorry warnings only. Two P2 findings: D9.LiebRobinson states neither norm nor bound; D9.SecondOrder uses an undefined decay class.",
+  "text": "3b1736d1a8464814",
+  "supplier_gaps": "add"
+ }
+}
