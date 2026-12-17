@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PrincipalDiagonalHopfLiftings~2",
+  "head": "6be06dd147587d92f7d84151f18336ce47a5d67d",
+  "pr": 6833,
+  "folder": "PrincipalDiagonalHopfLiftings",
+  "date": "2026-12-17",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets and the remaining 3 read against arXiv:1605.03113v4 (39 label locators by content, 44 appendix headings) and arXiv:1509.01622v2; 12 supplier citations resolved on main and at the open heads of the two unmerged suppliers; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry warnings only and its three theorems close in one term each (probe elaborated). Findings: last-stratum primitivity (1.1), procedural certificates (2.1), bosonization over non-group H cited to abelian/pointed sections, rigidity cited to example sections.",
+  "text": "6b43af553a9d3813",
+  "supplier_gaps": "add"
+ }
+}
