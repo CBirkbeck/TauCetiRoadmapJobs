@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HigherLocalClassFieldTheoryPartII~2",
+  "head": "df51fdd486780fd487a9a8c09c1fbe2300f11d82",
+  "pr": 1813,
+  "folder": "HigherLocalClassFieldTheoryPartII",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review of a repaired head. Previous findings R01-R04 checked one by one: R02, R03, R04 repaired; R01 repaired as written but it leaves 5.1 without the projection formula across inseparable extensions in characteristic p (new R01, with the instance F = F_p((t_1))((t_2)), w = [x, t_1], k' = F(t_1^{1/p})). Sample: all 15 seeded targets and the rest of Layers 3-5 read against Kato 2000 (arXiv math/0012150) and Kurihara 2000 (arXiv math/0012136); Kato 1980, Kato 1982 and the other references not read. Adversarial table with computed values; 26 cross-roadmap citations resolved on main and in this pull request; dependency check 0 problems; Suggested.lean elaborated with sorry the only warning; #check of all seven declarations and one-tactic probes run. Small corrections: 1.1 applied to the non-complete K_ur in 1.2; ownership of the mixed-characteristic graded pieces for general residue fields; the degree-one Lean statement restates FunctionFieldArithmetic's target. One automatic check set aside as a false positive (a code span over a line break).",
+  "text": "f98ca632d4d0e2b8",
+  "supplier_gaps": "add"
+ }
+}
