@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LieGroups~29",
+  "head": "d1860fdf049f3837c3b7454a6d624c82ea2d8d3d",
+  "pr": 6810,
+  "folder": "RepresentationTheory/LieGroups",
+  "date": "2026-12-17",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 41 changed lines since bca30b5. Checked the two new sections 7.13 and 7.14 statement by statement: against Freedman-Larsen-Wang arXiv math/0103200v1 (Theorems 1.1, 1.4, 1.5, Lemmas 1.2, 1.3), with computed instances; the two supplier citations (CompactGroups 2.1-2.3, LieHighestWeight 6.2); Mathlib Subgroup.goursat_surjective at the pin; ownership against SpinRepresentations, SatoTateGroups 6.2 and McKaySkewGroup. Three P2: classification stated on Spin groups and highest weights no cited section provides; finite subgroups of SO(3) duplicate SatoTateGroups 6.2; four lemmas without statements. The seeded sample does not fall in the changed text. Automatic checks all passed; dependency check 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only.",
+  "text": "3095ed477136166d",
+  "supplier_gaps": "add"
+ }
+}
