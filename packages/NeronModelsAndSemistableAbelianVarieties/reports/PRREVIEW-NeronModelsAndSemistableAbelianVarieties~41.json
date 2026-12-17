@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~41",
+  "head": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+  "pr": 7026,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 7 changed lines since 3102341. Checked: the two new citations in the Needs line of 6.5 (AbelianSchemesAndArithmeticModuli A0.1 and A1.6) resolved on main and at the heads of the supplier's open revisions #5447 and #6797, each stating what 6.5 uses; the added sentence on the pinned TauCeti.AlgebraicGeometry.AbelianScheme checked field by field at the pin; 6.5 EquationGoodComparison by computed instances (discriminant-37 curve over Z_p, p = 37, p = 2, a non-minimal rescaling); the PR description row for this folder against the head. Seeded sample: only 6.5 falls in the changed text, and its locator (Bosch-Lutkebohmert-Raynaud 1.5) is paywalled and unchanged. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. Two small corrections: the contracts' pin line names a Tau Ceti commit without the newly cited file, and the supplier contract does not mention A1.6.",
+  "text": "c2357fddfa27d55f",
+  "supplier_gaps": "add"
+ }
+}
