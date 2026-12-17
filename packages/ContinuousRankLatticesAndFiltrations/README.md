@@ -244,7 +244,7 @@ The levelwise order, x ≤ y when x_a ≤ y_a for every a, is a partial order on
 
 - *Random variables.* In the measure algebra of a finite measure (1.4(b)), let X be square-integrable. Then the classes x_a = [X ≥ a] form an L² filtration: {X ≥ a} is the intersection of the {X ≥ b}, b < a. Conditions (5) and (6) hold because ∫_0^∞ a·μ(X ≥ a) da = E[(X⁺)²]/2 and ∫_(−∞)^0 abs(a)·μ(X < a) da = E[(X⁻)²]/2.
 - *Second moment is needed.* For X Cauchy-distributed, μ(X ≥ a) ~ 1/(πa), so ∫ a·μ(X ≥ a) da diverges and (5) fails.
-- *Left-continuity is needed.* For X = 0, the classes [X > a] are ⊤ for a < 0 and ⊥ for a ≥ 0. At a = 0 the meet of the earlier values is ⊤ ≠ ⊥, so (2) fails.
+- *Left-continuity is needed.* For X = 0 and a nonzero measure, the classes [X > a] are ⊤ for a < 0 and ⊥ for a ≥ 0. At a = 0 the meet of the earlier values is ⊤ ≠ ⊥, so (2) fails.
 - *Weighted flags.* In K² with a line ℓ: ⊤ for a ≤ 0, ℓ for 0 < a ≤ 1, and 0 for a > 1.
 - *Total rank 0.* If val(⊤) = 0 then ⊤ = ⊥, and there is exactly one L² filtration.
 
@@ -300,7 +300,7 @@ Route:
 **Checks.**
 
 - *Measure algebra.* For x the filtration of X, φ∘x is the filtration of φ(X), because φ(X) ≥ a exactly when X ∈ U_a. In particular 2·(3·x) = 6·x, and the truncation at A is the filtration of the clamped variable.
-- *Monotonicity of φ is needed.* For φ(s) = −s, U_a = (−∞, −a] and the formula gives ⊤ at every level, so (4) fails. Opposite filtrations lie outside this roadmap; they belong to ContinuousRankLatticesAndFiltrationsPartII, which continues it.
+- *Monotonicity of φ is needed.* For φ(s) = −s, U_a = (−∞, −a] and the formula gives ⊤ at every level, so (4) fails when val(⊤) > 0. Opposite filtrations lie outside this roadmap; they belong to ContinuousRankLatticesAndFiltrationsPartII, which continues it.
 - *Linear growth is needed.* Take X with density proportional to abs(s)^(−4) for abs(s) ≥ 1. Then E[X²] < ∞ but E[X⁶] = ∞, so (s ↦ s³)∘x is not an L² filtration.
 
 (AAC26, SS/L2Filtrations/CompStep.lean, SS/L2Filtrations/AntiIoiSubsetIoi.lean, SS/L2Filtrations/AddIdentity.lean.)
@@ -325,8 +325,8 @@ Route:
 **Checks.**
 
 - *Doubling.* Let f send a subspace U of K² to U × U in K⁴, with val the dimension. Then C = 2, and the image of 1_ℓ is ⊤ for a ≤ 0, ℓ × ℓ for 0 < a ≤ 1, and 0 after.
-- *f(⊥) = ⊥ is needed.* For f constantly ⊤, the image violates (4).
-- *Bounded increments are needed.* On the chain [0, 1], take f(u) = √u and x_a = min(1, a^(−3)) for a > 1. This x satisfies (5), but ∫_1^∞ a·a^(−3/2) da diverges.
+- *f(⊥) = ⊥ is needed.* For f constantly ⊤ and val′(⊤) > 0, the image violates (4).
+- *Bounded increments are needed.* On the chain [0, 1], take f(u) = √u and x_a = 1 for a ≤ 1, x_a = a^(−3) for a > 1. This x satisfies (5), but the image has f(x_a) = a^(−3/2) for a > 1, and ∫_1^∞ a·a^(−3/2) da diverges, so the image fails (5).
 
 (AAC26, SS/L2Filtrations/CompStep.lean, SS/L2Filtrations/IsClosedMembership.lean, SS/MeasuredSystems/FiniteMassSubmoduleSystemSub.lean.)
 
@@ -502,7 +502,7 @@ Route:
   - Take s = d(x, y)/(d(x, y) + d(y, z)) when both distances are positive, and let s → 0 or 1 otherwise.
 - *Separation.* If d(x, y) = 0, then ν_(x,y) is carried by the diagonal by 5.1(b). So rel(x_a, y_a) = ν{s ≥ a > t} = 0 and x_a ≤ y_a, and symmetrically.
 
-*Needs:* 1.2, 5.1.
+*Needs:* 1.2, 4.3, 5.1.
 
 **Checks.**
 
@@ -517,7 +517,7 @@ Constants and their distances; d² as E[(X − Y)²] in the measure algebra; the
 
 ### Dependencies
 
-5.1 uses 3.1, 4.2–4.3 and Mathlib's Tonelli and layer-cake theorems. 5.2 uses 5.1. 5.3 uses 1.2 and 5.1.
+5.1 uses 3.1, 4.2–4.3 and Mathlib's Tonelli and layer-cake theorems. 5.2 uses 5.1. 5.3 uses 1.2, 4.3 and 5.1.
 
 ## Layer 6: Completeness and density
 
@@ -531,7 +531,7 @@ Route: by 5.2 the functions a ↦ rd((x_n)_a, y_a) tend to 0 in L¹(Leb). So a s
 
 **Checks.**
 
-- const_(−1/n) → const_0, with d = val(⊤)^(1/2)/n. At a = 0 the value of const_(−1/n) is ⊥ for every n, while const_0 has value ⊤. So levelwise convergence fails at a = 0 and holds at every a ≠ 0.
+- const_(−1/n) → const_0, with d = val(⊤)^(1/2)/n. At a = 0 the value of const_(−1/n) is ⊥ for every n, while const_0 has value ⊤. So for val(⊤) > 0, where rd(⊥, ⊤) = val(⊤), levelwise convergence fails at a = 0 and holds at every a ≠ 0.
 
 (AAC26, SS/L2Filtrations/TendstoGtAtTop.lean.)
 
@@ -566,7 +566,7 @@ Route: take limits x_n → x and y_n → y. By 6.1, along a subsequence the valu
 **Checks.**
 
 - 𝒮 = {⊥, ⊤} is closed, and its filtrations are the const_c. So the constants form a closed set, matching 6.2.
-- *The last step of the route is needed.* x_n = const_(−1/n) ≤ const_0 converges to const_0. At a = 0 the values ⊥ of x_n do not converge to the value ⊤ of the limit, so the relation at a = 0 comes from left-continuity, as in the route.
+- *The last step of the route is needed.* x_n = const_(−1/n) ≤ const_0 converges to const_0. For val(⊤) > 0, at a = 0 the values ⊥ of x_n do not converge to the value ⊤ of the limit, so the relation at a = 0 comes from left-continuity, as in the route.
 
 (AAC26, SS/L2Filtrations/IsClosedMembership.lean, SS/L2Filtrations/IsClosedBound.lean.)
 
@@ -1271,7 +1271,7 @@ Route:
   - S ⊠ T = A′ ⊗ B′ in V^ι ⊗ V′^κ, of rank (dim A′/dim V)·(dim B′/dim V′).
 - *Mass 2.* In the product of two copies of a mass-1 system (12.2), no two families are independent.
 
-(AAC26, P/Framework/BinaryFormFiltrations/LocalConditionsAtPoints/Indep.lean, P/Framework/GaussianModelRealization/GaussianModels/BinaryGaussianModel.lean.) The source states independence without the mass hypothesis. (a) shows that it is satisfiable only at mass 0 or 1.
+(AAC26, P/Framework/BinaryFormFiltrations/LocalConditionsAtPoints/Indep.lean, P/Framework/GaussianModelRealization/GaussianModels/BinaryGaussianModel.lean.) The source states independence for a finite-mass system over a field and without the mass hypothesis; the statement over a commutative ring is this roadmap's. (a) shows that it is satisfiable only at mass 0 or 1.
 
 ### Examples
 
