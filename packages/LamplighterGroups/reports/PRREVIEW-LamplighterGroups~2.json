@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LamplighterGroups~2",
+  "head": "0c903bde3c2ed2b10778d506d8c40040ece02306",
+  "pr": 6807,
+  "folder": "LamplighterGroups",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. All nine sampled targets recomputed; word length formula, dead-end theorem and Baumslag's theorem read in clearyTaback05 (arXiv v1) and baumslag61 (GDZ); clayMargalit17 not legally readable. Eight supplier citations resolved; dependency check 0 problems; Suggested.lean elaborates with sorry only; one-tactic probe and trial statements of the matrix model and amenability elaborated. The automatic check on sorry inside a def and an instance is real (R02); the seven obligations were proved in a copy of the file.",
+  "text": "2d5bd013d097847d",
+  "supplier_gaps": "add"
+ }
+}
