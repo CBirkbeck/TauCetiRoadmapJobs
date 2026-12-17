@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RulerAndCompassConstructions~4",
+  "head": "bf967db7215adaf251773f77f462eb64b9de14e5",
+  "pr": 7045,
+  "folder": "RulerAndCompassConstructions",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Full review. Previous R01, C01, C02, N01, N02 repaired at this head. Seeded sample 1.1, 1.2, 2.1, 2.2: 8 Milne FT locators verified against the text with printed pages; Stewart and Escofier not readable (listed as not verifiable). Adversarial table of 11 rows with computed values; 10 Mathlib and 2 Tau Ceti declarations opened at the pins; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes nothing; dependency check 0 problems. One automatic check (changes outside the folder: deletion of SolvingPolynomialEquationsByRadicals) set aside as covered by the human reviewers' decision. One open question on Stewart Theorem 7.14.",
+  "text": "8803e2323101cb2b",
+  "supplier_gaps": "add"
+ }
+}
