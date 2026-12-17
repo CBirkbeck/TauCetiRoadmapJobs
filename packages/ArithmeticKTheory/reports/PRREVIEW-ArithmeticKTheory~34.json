@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheory~34",
+  "head": "9c7425641623238fe38e7d613b3caadea62ce46f",
+  "pr": 6704,
+  "folder": "ArithmeticKTheory",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 67 changed lines since 2eed295. Checked the new Layer 9 (§9.1, the one seeded target in the changed text): Soulé 1999 Lemma 1 p. 5 and Proposition 3 p. 6 read at their locators; the route and both Checks recomputed (adversarial table with values); the 5 cited Mathlib and Tau Ceti declarations opened at the pins; §9.1 written in Lean at the pins (elaborates, sorry only); layers 1-8 of the merge base kept; depcheck 0 problems; automatic checks all passed; Suggested.lean unchanged, elaborates with sorry warnings only. Folder text identical to the previous review's head, so its 2 small corrections and 2 format notes (one on untouched text) are carried; none blocking.",
+  "text": "d200114c2fc55138",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9c7425641623238fe38e7d613b3caadea62ce46f",
+   "head": "9d70f0301c612386ca251332686f3a0b142f1259",
+   "findings": 2,
+   "lines": 28,
+   "folders": [
+    "ArithmeticKTheory"
+   ],
+   "corrections": true,
+   "onto": "ecc8e16fea3c276f6b3b7bb15c2455fd8b675b8b"
+  }
+ }
+}
