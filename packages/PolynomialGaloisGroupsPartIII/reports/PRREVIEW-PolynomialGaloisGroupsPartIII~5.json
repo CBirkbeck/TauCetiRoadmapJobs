@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialGaloisGroupsPartIII~5",
+  "head": "8ddf6afa254011b9b2f613c2600f9cbab5518f69",
+  "pr": 7045,
+  "folder": "PolynomialGaloisGroupsPartIII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 1929 changed lines since 7b4b437. Suggested.lean elaborates: exit 0, 20 sorry warnings only. One-tactic probe: none of the 12 new targets closes. #check @ on 25 new declarations: no binder lost. Dependency check: 0 problems. Adversarial table: 14 rows with computed values, plus the 7.2 proportions for the primes below 20000. Seeded sample in changed text: 12 locators in milne-fields, conrad-splitting-fields and stevenhagen-lenstra-chebotarev, all as stated. Cross-roadmap citations on main: 18 of 18. The carried sections match SolvingPolynomialEquationsByRadicals at the merge base apart from ids and citations, as decided. Pull request text: 11 sentences checked, none contradicted. Escofier, Lang, Stewart, Pohst-Zassenhaus and Prasolov are paywalled and were not read. The outside-folder hits on the removed SolvingPolynomialEquationsByRadicals folder were set aside: the human reviewers decided that removal.",
+  "text": "fef59f0909dcda8b",
+  "supplier_gaps": "add"
+ }
+}
