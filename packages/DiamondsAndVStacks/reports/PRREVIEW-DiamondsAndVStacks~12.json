@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiamondsAndVStacks~12",
+  "head": "1b74149287ee91567d84905a2d68775fb44dcebd",
+  "pr": 6707,
+  "folder": "DiamondsAndVStacks",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since d76762b: the D2.7 Needs line gains PerfectoidSpaces §P1.1, AdicSpacesPartII §R0.4 and AdicSpacesPartIII §R3.9. Checked: the three sections opened on main (e1bf4b3) and state what the separatedness step uses (uniformity, spectral seminorm and its kernel, Berkovich's maximum formula), instances K×K, K[ε]/ε², the zero ring and Q_p computed; the previous report's small correction on this line is repaired; the pull request's title and description read against the head and the diff against main, no contradiction and nothing unstated; scope check made in full (Princeton University Press page and the arXiv listing read); elaboration gives 21 sorry warnings only, no set_option; dependency check 0 problems; automatic checks all passed; no change outside the pull request's own folders; the seeded sample lies outside the changed passage. One small correction (Suggested.lean restates theorems the Tau Ceti pin proves) and one format note, both on untouched text and carried.",
+  "text": "a4467a421fa5e9b0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1b74149287ee91567d84905a2d68775fb44dcebd",
+   "head": "1b74149287ee91567d84905a2d68775fb44dcebd",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: In #3027, DiamondsAndVStacks/Suggested.lean still has to drop the statements that its own README marks as realised by Tau Ceti and keeps with `sorry` (`isSpectralSubmersion_limMap`, `IsSpectralSu",
+    "where": "DiamondsAndVStacks record change belongs in #3027, whose head already makes it",
+    "raised": "PRREVIEW-DiamondsAndVStacks~12"
+   }
+  ]
+ }
+}
