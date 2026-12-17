@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheavesPartII~29",
+  "head": "87687894197b4d2f57b345e56904a297340a60d5",
+  "pr": 6668,
+  "folder": "EtaleDualityAndPerverseSheavesPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 05dde72. Checked the changed Scope sentence (flattening dropped from the adic roadmap's ownership) object by object against AdicCoefficientsAndComparisonsPartII and SchemeAndStackFoundations §4.12a at this head; the affected §0.3 flattening step against ILO14 II 3.2.1 and 3.2.3; the seeded sample lies in untouched, unaffected text. Automatic checks rerun: all pass except the pull request's own three other folders flagged as outside (set aside); 4 inherited gaps are C02. Depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. Same head as the previous review: its remarks stand (C01 owner of flattening unnamed, C02 inherited gaps, N01, N02).",
+  "text": "36b28552b8cab3b3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "87687894197b4d2f57b345e56904a297340a60d5",
+   "head": "7e6daa82ab1e28a6a2a70d5fd2ee72f6c56e25ce",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "EtaleDualityAndPerverseSheavesPartII"
+   ],
+   "corrections": true,
+   "onto": "25868a8b3a3041a33743200923648ed5c4962b80"
+  }
+ }
+}
