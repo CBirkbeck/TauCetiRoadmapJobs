@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheaves~30",
+  "head": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+  "pr": 6701,
+  "folder": "EtaleDualityAndPerverseSheaves",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 325 changed lines since ecfde0d. The folder's README and Suggested.lean are unchanged since the previously reviewed head 6e8ac8e; main was merged and the supplier sections EtaleCohomologyFoundations F.2.5a and F.10.4a were reworded. Checked: the five statements of the new section 7.6 and their Checks recomputed; 14 locators reread in Dudas-Michel section 13, Serre-1977 and Illusie-Zheng Theorem 3.2 (Deligne-Lusztig 1976 not readable); every supplier citation of 7.6 resolved at this head; the In Tau Ceti names of 0.1, 2.1, 8.1, 8.2 found at the pin (ten by #check). Seeded sample: only 2.1 and 7.6 hold changed text. Suggested.lean elaborates with 4 sorry warnings; dependency check 0 problems; all automatic checks passed. The previous review's small corrections (two 8.1 Suggested.lean statements proved by the library, 'alternating trace' in the integrality route, description omits the Lean removals) and its two format notes are unrepaired and raised again; one new format note on the two ids #3027 also adds.",
+  "text": "543ae7502e2b4b96",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+   "head": "53bb6563dac13c016c3d85ce73abd19564f897de",
+   "findings": 3,
+   "lines": 55,
+   "folders": [
+    "EtaleDualityAndPerverseSheaves"
+   ],
+   "corrections": true,
+   "onto": "f89156b7b01b77ba1a26dc35b53de5aa58187d5a"
+  }
+ }
+}
