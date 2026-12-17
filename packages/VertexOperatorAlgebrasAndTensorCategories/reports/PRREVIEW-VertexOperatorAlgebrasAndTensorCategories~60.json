@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-VertexOperatorAlgebrasAndTensorCategories~60",
+  "head": "bc6a4c261a3ed852a113264d1dd8bb7bcb3b36e5",
+  "pr": 6778,
+  "folder": "VertexOperatorAlgebrasAndTensorCategories",
+  "date": "2026-12-17",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 523 changed lines since 8cfa2e6. Checked the 113 heading conversions item by item (text unchanged; the seeded sample falls there), the changed Needs line of 0.3c against the pinned Tau Ceti, and the new sections 10.4-10.6 against the pinned Mathlib and Tau Ceti, TensorGroupActionsAndEquivariantization and AffineLieAlgebras, and Huang-Kirillov-Lepowsky (arXiv 1406.3420), Creutzig-Kanade-McRae (arXiv 1705.05017) and Creutzig-Gannon-Yang. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged, elaborates with no message. R01: 10.5 duplicates TensorGroupActionsAndEquivariantization Layer 4 and names Mathlib objects that do not exist (local modules, separable algebra objects). R02: AffineLieAlgebras A6.5-A6.6 and this roadmap supply each other. R03: C2-cofiniteness step of 10.6 has no supplier for lower-bounded grading.",
+  "text": "61c0c8e8ab05e0dd",
+  "supplier_gaps": "add"
+ }
+}
