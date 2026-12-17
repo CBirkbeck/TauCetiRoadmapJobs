@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisDuality~33",
+  "head": "2e1b24c0bea8f5cc138e7ea07458aa9ce42c4418",
+  "pr": 6704,
+  "folder": "ArithmeticGaloisDuality",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 9c74256; this round checked the pull request's title and description against the head: title counts (19 sections, twelve roadmaps), the bullet for D7.6a, the HeckeIdealsAndTaylorWilesRelations 10.1 sentences on main and at the head of #3027, and the comparison with #3027's text folder by folder (C01: 'eleven roadmaps' lists twelve and a thirteenth differs). Previous C01 repaired; N01, N02 carried. Seeded sample falls outside the (empty) change. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 12 sorry warnings only; scope check made in full (mainstream).",
+  "text": "d69410d8ad9d9bd1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2e1b24c0bea8f5cc138e7ea07458aa9ce42c4418",
+   "head": "2e1b24c0bea8f5cc138e7ea07458aa9ce42c4418",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
