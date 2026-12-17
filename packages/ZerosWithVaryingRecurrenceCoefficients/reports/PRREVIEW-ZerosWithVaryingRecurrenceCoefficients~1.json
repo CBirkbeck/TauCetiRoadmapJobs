@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZerosWithVaryingRecurrenceCoefficients~1",
+  "head": "6369b751833a0c9cbea93db2030c3e3f629710c1",
+  "pr": 6734,
+  "folder": "ZerosWithVaryingRecurrenceCoefficients",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. All 13 sampled sections recomputed (Checks, negative controls, moments of both Layer 3 averages, Laguerre and Jacobi monic coefficients and limits, the interlacing count, the truncation estimate of 2.4). 20 locators checked in CCVA (arXiv math/0606440v1), CY (arXiv 2610.19930v1) and KM (arXiv 1512.03724v2); KV, KS, G, MSV not readable. 42 library names located at the pins; supplier ZerosOfOrthogonalPolynomials 4.5 and 4.4 read on main. Dependency check: 0 problems. Automatic checks all passed; Suggested.lean elaborates with 14 sorry warnings only; one-tactic probe closes none; 2.2 follows from 2.3 by one exact (C01). Corrections: C01 (2.2 redundant in Lean), C02 (two Mathlib file pointers), C03 (RandomMatrices 4.3, not 3.3). One format note; one question on the MSV attribution.",
+  "text": "63083abc5647c283",
+  "supplier_gaps": "add"
+ }
+}
