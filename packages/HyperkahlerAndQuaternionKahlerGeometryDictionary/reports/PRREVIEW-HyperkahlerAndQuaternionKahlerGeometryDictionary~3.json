@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperkahlerAndQuaternionKahlerGeometryDictionary~3",
+  "head": "dcb1c3c264827c0bd50e93359aa860a867923b10",
+  "pr": 6774,
+  "folder": "HyperkahlerAndQuaternionKahlerGeometryDictionary",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 4c4ca03: the Hit92 locator in README 1.1 and in the docstring of IsHyperkahler checked against the text (definition in Hit92 1.1); previous C01, C02 (deferred D01) and N01 all repaired; title and description read against the head (one small correction: the validation sentence counts zero paths changed outside the roadmap folder while RealSemisimpleLieGroups/README.md gains 5.8); scope check made in full with venues verified; gate all zero, depcheck 0 problems, Suggested.lean elaborates with sorry the only warning.",
+  "text": "755398a24d4e63bb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "dcb1c3c264827c0bd50e93359aa860a867923b10",
+   "head": "dcb1c3c264827c0bd50e93359aa860a867923b10",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "faeff4e2ff9a9211",
+   "to": "755398a24d4e63bb"
+  }
+ }
+}
