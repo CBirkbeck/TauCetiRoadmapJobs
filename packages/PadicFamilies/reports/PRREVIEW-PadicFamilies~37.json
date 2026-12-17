@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicFamilies~37",
+  "head": "907b156314ee281d960aa1d4ec0eb26f7e47d07c",
+  "pr": 6704,
+  "folder": "PadicFamilies",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 33 changed lines since 2eed295. Checked: section 1.7a recomputed (isomorphisms, conductor, finite length, annihilator identity, split case, four Checks) and read against Hida 1986 at its three locators; the new supplier-contract paragraph against seven declarations at the pinned Mathlib and Tau Ceti; the removed anchor line (no link to it on main or at any open head); the description against the head. Previous C01 and N01 repaired; R01 is deferred (D01, stands). No seeded-sample target lies in changed or affected text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Once this pull request merges, `main` has two owners of the congruence module of a commutative finite free `O`-algebra along an idempotent of its generic fibre",
+    "where": "LengthBoundsInPadicFamilies README: cite PadicFamilies §1.7a for M = A, narrow ownership",
+    "raised": "PRREVIEW-PadicFamilies~36"
+   }
+  ],
+  "text": "306b3d0f73473d54",
+  "supplier_gaps": "add"
+ }
+}
