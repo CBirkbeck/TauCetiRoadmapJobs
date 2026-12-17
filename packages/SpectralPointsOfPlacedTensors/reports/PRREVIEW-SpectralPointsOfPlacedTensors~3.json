@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpectralPointsOfPlacedTensors~3",
+  "head": "4b144f073155522619d3c5554087295f820fd284",
+  "pr": 6836,
+  "folder": "SpectralPointsOfPlacedTensors",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 19 changed lines since 0f8f2e4: the repairs of the previous C01-C03 checked (3.4 border-rank route and Needs, 7.2(b) step 2 via 4.2, 8.1 Needs, the From Tau Ceti list); nine Tau Ceti declarations opened at the pin; five cross-roadmap citations of the changed sections resolved on main; title and description read against the head (one small correction: border-rank bullet lacks 'at least two parties'); N01, N02 carried; Suggested.lean elaborates with sorry as the only warning; dependency check 0 problems; automatic checks all passed; no change outside the folder.",
+  "text": "f1914e118d00ac25",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4b144f073155522619d3c5554087295f820fd284",
+   "head": "4b144f073155522619d3c5554087295f820fd284",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "2cc8914e2ec9d7ff",
+   "to": "f1914e118d00ac25"
+  }
+ }
+}
