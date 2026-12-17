@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialGaloisGroupsPartIII~7",
+  "head": "9e1c800d99b003d908dcd6b6d6039349229d67d2",
+  "pr": 7045,
+  "folder": "PolynomialGaloisGroupsPartIII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 8 changed lines since bf967db: the two paragraphs of Layer 5's Dependencies checked against the six sorry targets of 5.1-5.5 (repair of the previous small correction, correct); 5.3, 5.4 and 5.5 recomputed on instances; title and description checked sentence by sentence against the head (line counts 863/857/6, sections 11 to 23, 12+17+2+4 declarations, 20 warnings, remaining mentions of the old roadmap): nothing contradicted; elaboration exit 0 with 20 sorry warnings only; dependency check 0 problems; the outside-folder check flagged only the decided removal of SolvingPolynomialEquationsByRadicals (set aside); two small corrections and two format notes carried on untouched text.",
+  "text": "6a6cadea18e32eb9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9e1c800d99b003d908dcd6b6d6039349229d67d2",
+   "head": "2e3ccfa959c14caeef7dc3d4de34695d6c6c8e72",
+   "findings": 2,
+   "lines": 145,
+   "folders": [
+    "PolynomialGaloisGroupsPartIII"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "8803e2323101cb2b",
+   "to": "6a6cadea18e32eb9"
+  }
+ }
+}
