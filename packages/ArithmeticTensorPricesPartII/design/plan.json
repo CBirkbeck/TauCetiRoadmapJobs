@@ -237,7 +237,7 @@
       {
        "name": "upper_bound_on_wire",
        "kind": "computation",
-       "statement": "E_ab(4) with ‖a − b‖ = 3: the wire is a supply of cost 3·log₂ 4 = 6, so UP_ℂ(E_ab(4)) = 6 = H(E_ab(4)); the API bound holds with equality."
+       "statement": "E_ab(4) with ‖a − b‖ = 3: the wire is a supply of cost 3·log₂ 4 = 6, and rank 4 gives UP_ℂ(E_ab(4)) = 6 by SpectralPointsOfPlacedTensors 6.4 (R10); every geometric price over ℂ has H(E_ab(4)) = 6, so the API bound holds with equality."
       }
      ]
     },
@@ -448,7 +448,7 @@
       {
        "name": "trivial_wire",
        "kind": "degenerate",
-       "statement": "a = b: H_e(T) ≤ c + V₁(S)·ln 2 + 1 whenever red(T) is affordable at c."
+       "statement": "a = b, q = 1: H_e(T) ≤ c + V₁(S)·ln 2 + 1 whenever red(T) is affordable at c, V₁(S) ≤ w and #X ≤ p^D; for D = 0 and #X ≥ 2 (recover) says nothing."
       }
      ]
     }
@@ -652,7 +652,7 @@
       {
        "name": "Trajectory",
        "role": "definition",
-       "statement": "Trajectories on S in the modular and strict modes, with products, unions, the unit trajectory, rays and the transaction preorder."
+       "statement": "Trajectories on S in the modular and strict modes, of placed tensors up to relabelling of indices, with products, unions, the unit trajectory, rays and the transaction preorder."
       },
       {
        "name": "CompatiblePreorder",
@@ -1035,7 +1035,7 @@
       {
        "name": "PatchRule",
        "role": "definition",
-       "statement": "Partition functions of small patches with s legs are sums of at most 2^(2w) terms 2^(e_j) times disk patches with at most 3s vertices and controlled widths."
+       "statement": "Partition functions of small patches (four darts at each vertex) with s legs are sums of at most 2^(2w) terms 2^(e_j) times disk patches with at most 3s vertices and controlled widths."
       },
       {
        "name": "Diagonal.Kit",
@@ -1050,7 +1050,7 @@
       {
        "name": "CompressionProperty",
        "role": "definition",
-       "statement": "Families of slabs, each with at least one terminal, at most B(p) vertices and rules small at width B(t), have compressions: at most B(1) coordinates, a cost gate with slopes of absolute value ≤ 1 and limits ≤ D, kits with at most 2^(B(t+100)) records and keys and charges ≤ 2^(B(1)), whose bundle values are 2^(−N·B(z)·B(1))-near modulo 2 to 2^j times products of slab values, with accepted configurations of at most N·B(z)·B(1) records and exponent in [−D, 0]."
+       "statement": "Families of slabs (patches without legs whose map is a connected disk, each terminal at one vertex whose port-0 dart is a stub, these stubs on the boundary in order), each with at least one terminal, at most B(p) vertices and rules small at width B(t), have compressions: at most B(1) coordinates, a cost gate with slopes of absolute value ≤ 1 and limits ≤ D, kits with at most 2^(B(t+100)) records and keys and charges ≤ 2^(B(1)), whose bundle values are 2^(−N·B(z)·B(1))-near modulo 2 to 2^j times products of slab values, with accepted configurations of at most N·B(z)·B(1) records and exponent in [−D, 0]."
       },
       {
        "name": "Diagonal.inputs",
