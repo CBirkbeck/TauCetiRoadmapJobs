@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SchurWeyl~34",
+  "head": "909aba870da8d6fc82642e20c5354c2cc95cf7bc",
+  "pr": 6785,
+  "folder": "RepresentationTheory/SchurWeyl",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 19 changed lines since 1508465. Checked the new section 8.4 by computation (r=1, t=0, (2,2), (2,3)), its needs line against the pinned Mathlib and Tau Ceti, its object against ModularSchurWeyl Layer 0 on main and the open heads, its use in AccessibleTensorTowersAndCompactReconstruction 2.1, the record against the merge base, the elaboration (51 sorry warnings, no error) and the dependency check (0 problems). No seeded sample target lies in the changed text. Two P2: the commutant's orbit basis and rank are already ModularSchurWeyl Layer 0 plus TauCeti.SchurAlgebra.finrank (a citation would be cyclic); 8.4 re-constructs TauCeti.permTensorAction and names no declaration in its needs line. Automatic checks all passed; the inherited-gap note set aside as a false positive.",
+  "text": "d3644dfc875544ec",
+  "supplier_gaps": "add"
+ }
+}
