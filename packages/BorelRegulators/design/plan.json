@@ -1860,17 +1860,6 @@
       "needs": "Supply, for a number field F of degree N, n≥2, odd a with a−1>4N(2n−1) and torsion-free arithmetic Γ⊂Res_(F/ℚ)SL_a, the comparison of the C5a.5 spectral sequences of K→Gᵘ→Xᵘ and K→G(ℝ)/Γ→K\\G(ℝ)/Γ with the Lie-cochain filtration, preserving edge restriction and the identity on the common compact fibre, where G=Res_(F/ℚ)SL_a and K is its standard connected maximal compact.",
       "supplier": "CharacteristicClasses",
       "section": "C5a.5 extension, invariant-form filtration comparison"
-    },
-    {
-      "slug": "splitting-degree-index",
-      "title": "Index divisibility for every finite splitting extension",
-      "neededBy": [
-        "3.1"
-      ],
-      "needs": "For any field K, finite-dimensional central simple K-algebra A and finite field extension L/K splitting A, provide index(A)∣[L:K] on Tau Ceti’s native index and splitting-field carriers, without a separability restriction.",
-      "detail": "SemisimpleAlgebras Layer 6 and TauCeti.Algebra.CentralSimple.Index provide an index-degree splitting field but do not state divisibility of every finite splitting degree by the index. Extend that generic theory in Part II. For a division factor D of degree d and a splitting L, restrict the M_d(L)-module L^d to D; finite-dimensionality over the division ring gives d²k=d[L:K], hence d divides [L:K]. The number-field proof in §3.1 consumes this input and the existing index-degree splitting field, rather than constructing a second index theory.",
-      "supplier": "SemisimpleAlgebras",
-      "section": "Part II, finite splitting-degree divisibility extending Layer 6"
     }
   ]
 }
