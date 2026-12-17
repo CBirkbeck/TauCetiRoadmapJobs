@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalGainOfThetaChains~19",
+  "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/LocalGainOfThetaChains",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 2eed295. The changed line of 4.9a (i) (linear term c·T) was recomputed from the Laurent series of the Weierstrass function and checked against the route's choice of c and the uses of c in 4.9a and 4.9b; the 14 supplier citations of 4.9a were resolved on main; of the seeded sample only 4.9b is affected and it is unaffected in substance; dependency check 0 problems; Suggested.lean elaborates with no message; automatic checks all pass. One small correction in untouched text (4.17, 4.17a cite §2.3 for the top window, defined in §2.3b).",
+  "text": "4e7d0f0197f0c9ee",
+  "supplier_gaps": "add"
+ }
+}
