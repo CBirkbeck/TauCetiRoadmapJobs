@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-OperatorAlgebraDynamics~47",
+  "head": "9684c7a93099b54e32f6c79e9ea0ffc175473a9f",
+  "pr": 6798,
+  "folder": "OperatorAlgebraDynamics",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 1ceda9d. Checked: both previous findings (R01, R02) against the unchanged head and against Bravyi-Hastings-Michalakis arXiv:1001.0344v1 (Definitions 4.1-4.2, Lemmas 6.1, 6.2, 7.1, equations (7.12)-(7.13), Lemma 7.2), counterexamples recomputed; neither repaired. Scope check made in full for the three added sections (J. Math. Phys. 51, 2010): passes. Seeded sample: the Check of D9.SpectralFlow recomputed; the other three lie outside the changed passages. CStarAlgebras citations resolved on main. Dependency check 0 problems; automatic checks passed; Suggested.lean elaborates with 18 sorry warnings only. Title and description checked: one small correction carried.",
+  "text": "3b1736d1a8464814",
+  "supplier_gaps": "add"
+ }
+}
