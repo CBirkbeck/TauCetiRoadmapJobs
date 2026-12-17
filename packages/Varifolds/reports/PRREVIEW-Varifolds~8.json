@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Varifolds~8",
+  "head": "56298b1552d55c0439dc9dbb883bc5140578badd",
+  "pr": 7019,
+  "folder": "Varifolds",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since cb36662. Checked: every value of the two rewritten Checks of 9.1b recomputed (disc radius, ball and cylinder excesses, dilation invariance, the tilted line in R^2 including alpha = pi/2) and found true; Check 3 and the 9.1b citations of Wickramasekera2014 Section 5 p. 21 and Simon1983 Lemma 22.2 p. 112 reopened; the previous review's N01 repaired, N02 (line-number locators, untouched text) carried over as a format note; record intact (9 layers, no heading or declaration changed); no seeded-sample target falls in the changed text; Suggested.lean (unchanged) elaborates with 15 sorry warnings only; dependency check 0 problems; automatic checks all passed; no change outside the pull request's own folders; title and description true for this folder; venues of Allard1972, Simon1983, Wickramasekera2014 and EdelenSpolaor2023 verified.",
+  "text": "d226f45519a16481",
+  "supplier_gaps": "add"
+ }
+}
