@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularFunctorsAndAnomalyReconstruction~3",
+  "head": "108139c0124f6e1ef59ef65f9bfd19fc022220c5",
+  "pr": 6794,
+  "folder": "ModularFunctorsAndAnomalyReconstruction",
+  "date": "2026-12-17",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled sections checked against the four arXiv sources (34 locators); adversarial table with computed values; 11 supplier citation groups resolved on main, in the pull request's own supplier additions and at the open head of ReshetikhinTuraevSurgeryInvariants; dependency check clean (0 problems); Suggested.lean elaborates with sorry warnings only; one-tactic probe run on a copy; the automatic check on a definition with sorry was upheld as a small correction (proof fields only); none set aside.",
+  "text": "cc7a53c904214d78",
+  "supplier_gaps": "add"
+ }
+}
