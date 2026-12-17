@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConjugateFunctionAndFiniteHilbertTransform~3",
+  "head": "56298b1552d55c0439dc9dbb883bc5140578badd",
+  "pr": 7019,
+  "folder": "ConjugateFunctionAndFiniteHilbertTransform",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since cb36662. The changed contract entry for HilbertTransformOnTheLine §1.3 (truncations converge in Lᵖ, 1 < p < ∞) checked against that section on main and against the route of 1.3 that uses it, with computed values (1_[0,1] at p = 2; e_1 on the circle; p = 1 and ∞ excluded); the previous format note is repaired. Seeded sample: King, Grafakos and Pichorides not readable legally (cambridge.org and impan.pl in no licence class, Springer paywalled), so no locator checked. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 29 sorry warnings only; README record kept (4 layers, no heading changed); overlap with the closest roadmaps and PlanePotentialFlowAndLift: nothing shared; nothing changed outside the pull request's own folders.",
+  "text": "d226f45519a16481",
+  "supplier_gaps": "add"
+ }
+}
