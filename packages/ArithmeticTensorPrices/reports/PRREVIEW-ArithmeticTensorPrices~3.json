@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~3",
+  "head": "78f175a41e4353cbf0104bf5963fa7e7ac42fc31",
+  "pr": 7134,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 5cf9e1b. Checked: the changed scope sentence (true; the removed roadmap is on neither main nor an open pull request), its five cross-roadmap citations, the sampled target 8.1 against ACT Section A1, the README record (12 layers kept, no declaration changed), the pull request text, elaboration of Suggested.lean (exit 0, ten sorry warnings only). The dependency check reports one upward edge, real and in untouched text: the roadmap on main cites SpectralPointsOfPlacedTensors, which is not on main (R01, P2; no text change repairs it short of that roadmap merging). Previous C01 and C02 are repaired on main; previous N01 and N02 stand as untouched-text format notes.",
+  "text": "af3ead6fb4bd8c5d",
+  "supplier_gaps": "add"
+ }
+}
