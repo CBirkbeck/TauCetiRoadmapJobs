@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WeaklyGroupTheoreticalBraidImages~1",
+  "head": "c047a2aee09292a01825f29212e5751c3c64a5fc",
+  "pr": 6700,
+  "folder": "WeaklyGroupTheoreticalBraidImages",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. All six sampled sections (0.1, 0.2, 1.1, 1.2, 2.1, 2.2) checked against Green-Nikshych arXiv:1911.02633v1 at their locators; Natale Theorems 1.1, 4.1, 4.2 and EGNO sections opened. R01: the block-determinant bound of 0.2 fails for trivial G and Rep(C3) (flip determinant -1, exponent 9). R02: PivotalSpherical 6.1-6.3 do not state what 0.1 uses. 23 supplier citations resolved on main or at open heads. Dependency check clean (0 problems). Suggested.lean elaborates with sorry only; one-tactic probe closes nothing; first theorem proved in four lines without two of its hypotheses. Automatic checks: TeX syntax and pull-request numbers are real and reported as format notes; none set aside.",
+  "text": "9f7005a944451aeb",
+  "supplier_gaps": "add"
+ }
+}
