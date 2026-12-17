@@ -492,3 +492,4 @@ EmbeddedContactHomologyDictionary
 FluidInterfacesAndBoundaryLayersDictionary
 SpectralPointsOfPlacedTensors
 ArithmeticTensorPrices
+ArithmeticTensorPricesPartII
