@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BrauerPicardHomotopyAndExtensionClassification~1",
+  "head": "42308638019655e1aec7fd4e9783e42f4b82a4ca",
+  "pr": 6817,
+  "folder": "BrauerPicardHomotopyAndExtensionClassification",
+  "date": "2026-12-17",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all 15 seeded targets plus 3.3 and the 7 Lean declarations, against ENO arXiv:0909.3140v2 (21 locators), Cegarra-Heredia arXiv:1203.3664v2 (4) and EGNO 8.27.4 (1). 44 supplier citations resolved on main and in this pull request; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; two scratch probes elaborated (derivation of scalarCoboundary_pentagon from the pinned TauCeti.groupCohomology.IsMulCoboundary₃.isMulCocycle₃; one-simp proof of the polarization). Automatic checks: one hit (sorry inside a def), real, part of R02. Findings: R01 objects owned twice with FusionExtensionsAndBrauerPicard; R02 Suggested.lean states no headline and duplicates the pin; R03 three supplier citations that do not state what is used.",
+  "text": "d34628ca5159f051",
+  "supplier_gaps": "add"
+ }
+}
