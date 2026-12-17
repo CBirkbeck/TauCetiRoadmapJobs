@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HigherRecursionTheory~4",
+  "head": "9b0c66615bdd5c30faafe1182851c25ca0e2ca37",
+  "pr": 5919,
+  "folder": "HigherRecursionTheory",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 32 changed lines since d84410c. Checked: R01 repaired (join of reals now taken from TypeTwoComputability §0.1, opened on main: README §0.1, Scope, Suggested.lean; iterated join computed for m = 1, 2, 3), C01 repaired (§7.3 nonempty order), N01 partly repaired (IsSigma11, IsPi11, IsDelta11 named in §1.2). One stale Dependencies sentence in Layer 0 (C01). Description read against the head. Elaboration: 33 sorry warnings only. Dependency check: 0 problems. Automatic checks: one process-word hit set aside as a false positive (moves 'so far' in a game). Scope check made in full: mainstream mathematics.",
+  "text": "2bb562392535219d",
+  "supplier_gaps": "add"
+ }
+}
