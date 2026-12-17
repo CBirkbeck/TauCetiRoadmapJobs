@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~66",
+  "head": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+  "pr": 6701,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 115 changed lines since ecfde0d. Checked the two new sections (1.5a lattice stabilizers, 4.2a strong approximation for any finite set of places), the new Oesterle locator of the two unimodularity items of 1.5, and the edited introductions, Scope, Dependencies, supplier contracts and References. Previous findings R01-R03 repaired (sections 2.6, 3.4a, 4.1a, 4.5a no longer added). Sample: 1.5a in the change and 4.2 as cited by 4.2a; 7 source locators read (Borel, Oesterle, Rapinchuk), 3 library declarations opened at the pins, ownership searched on main. Automatic checks all passed; depcheck 0 problems; Suggested.lean (unchanged) elaborates with sorry warnings only. One small correction (description lists six sections for this roadmap, head adds two) and one format note.",
+  "text": "ccfb4b99c76e69fb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+   "head": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
