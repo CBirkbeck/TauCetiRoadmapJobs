@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~32",
+  "head": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+  "pr": 6701,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 16 changed lines since ecfde0d. Checked the four restated Suggested.lean theorems (Lang over [Finite F] with Nat.card F; the two Haar statements with MeasurableSpace/BorelSpace binders) against README RG2.3.7 and RG2.4, with computed instances; the pre-change forms derive from the new ones in a scratch file; #check of the four signatures; elaboration (11 sorry warnings, no error); dependency check 0 problems; README identical to the merge base; previous R01 repaired (RG2.3.5a left to #3027), C03 repaired, C01/C02/C04/N01 no longer apply; description read against the head. No seeded-sample target lies in the changed passages. Automatic checks all passed.",
+  "text": "aa16cf4ee93d16c6",
+  "supplier_gaps": "add"
+ }
+}
