@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGAInfinity~27",
+  "head": "56298b1552d55c0439dc9dbb883bc5140578badd",
+  "pr": 7019,
+  "folder": "DGAInfinity",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since cb36662. Checked the two Mathlib inputs added to the Needs line of §5.6 at the pin: preadditiveYoneda with its homological instance and the additive five lemma. Both exist and cover the route (an elaboration probe synthesised the instances). The route and Checks of §5.6 were recomputed. Small corrections: the supplier-contract entry for §5.6 lacks the two new names, and the AB4 step is still named only in prose. Record kept (no layer, heading or declaration changed). Suggested.lean elaborates with sorry warnings only. The dependency check shows 0 problems and every automatic check passed. None of the 15 seeded sample targets falls in the changed passage. Overlap check done against 5 closest roadmaps; the PR description row for DGAInfinity matches the head.",
+  "text": "7dbcec446c3ddb4f",
+  "supplier_gaps": "add"
+ }
+}
