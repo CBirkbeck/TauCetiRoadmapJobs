@@ -155,6 +155,7 @@ K3BlochGroups
 ColemanIntegration
 ArakelovGeometryAndAbelianHeights
 ExplicitConsequencesOfAbc
+ExplicitConsequencesOfAbcPartII
 HeightsRationalPointsAndObstructions
 EisensteinIdealAndRationalTorsion
 ArithmeticStatisticsPartVI
