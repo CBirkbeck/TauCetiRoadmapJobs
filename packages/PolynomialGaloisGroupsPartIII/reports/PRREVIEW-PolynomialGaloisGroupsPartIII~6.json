@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialGaloisGroupsPartIII~6",
+  "head": "bf967db7215adaf251773f77f462eb64b9de14e5",
+  "pr": 7045,
+  "folder": "PolynomialGaloisGroupsPartIII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 1932 changed lines since 7b4b437. Since the previously reviewed head 8ddf6af the folder gained one Scope bullet (Multiquadratic) and its link, checked against Completed/Multiquadratic Layer 0. Recomputed the adversarial table for 3.4 and Layers 5-7 (13 rows with values); elaboration exit 0 with 20 sorry warnings only; dependency check 0 problems; 10 locators read in Milne FT and Conrad; 13 cross-roadmap citations resolved on main 81c55ec; Stevenhagen-Lenstra, Lang, Escofier, Stewart not readable. Automatic check on changes outside the folder set aside: the removal of SolvingPolynomialEquationsByRadicals is a decision of the human reviewers. Four small corrections (two on untouched text) and two format notes, none blocking.",
+  "text": "fef59f0909dcda8b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "bf967db7215adaf251773f77f462eb64b9de14e5",
+   "head": "9e1c800d99b003d908dcd6b6d6039349229d67d2",
+   "findings": 2,
+   "lines": 8,
+   "folders": [
+    "PolynomialGaloisGroupsPartIII"
+   ],
+   "corrections": true
+  }
+ }
+}
