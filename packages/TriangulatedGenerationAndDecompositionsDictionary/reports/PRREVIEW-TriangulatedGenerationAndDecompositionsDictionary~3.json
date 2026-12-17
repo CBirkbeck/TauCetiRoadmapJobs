@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TriangulatedGenerationAndDecompositionsDictionary~3",
+  "head": "0ce4487dc8b41c12d357a185776ad5e673c06cdc",
+  "pr": 6850,
+  "folder": "TriangulatedGenerationAndDecompositionsDictionary",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 29 changed lines since 030ec59: the four small corrections of the previous review are repaired (DGAInfinity addition now §5.7 after main's §5.6 with all five citations following, deferred D01 resolved; Neeman2026 Def 0.18 and Facts 0.26(i)/(ii) read at the source; Kuznetsov2008 locator moved; WrappedFukayaCategoriesDictionary consumer line qualified); changed-passage citations resolved (DGAInfinity §§3.5, 5.2, 5.4, 5.5, 5.7, MinimalModelProgramDictionary §1.1, WrappedFukayaCategoriesDictionary §6.5); supplier addition is 33 added lines in DGAInfinity only; pull request text agrees with the head; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning (9 theorems), unchanged; one format note carried (no consumer entry in DGAInfinity).",
+  "text": "e3aef692dd044fd5",
+  "supplier_gaps": "add"
+ }
+}
