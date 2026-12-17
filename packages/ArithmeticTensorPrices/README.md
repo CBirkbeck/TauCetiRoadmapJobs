@@ -5,7 +5,7 @@
 The headline statements:
 
 - *Transference for subgroups.* For any additive subgroup Γ of an n-dimensional real inner product space, n ≥ 1, and H > 0: if ⟨y, x⟩ lies within 1/8 of ℤ for every y in the dual group Γ* with ‖y‖ ≤ H, then x lies within n²/H of Γ.
-- *Ranks under two errors.* For integers p ≥ 2, N ≥ 1, b ≥ 0 and q ≥ 1: if I_N = Z + G + E with Z ∈ p^(−b)·M_N(ℤ), G ∈ p^q·M_N(ℤ) and Σ_(i,j) |E_ij| = ε₁ < 1, then rank Z ≥ (qN − ε₁·log_p e)/(q + b).
+- *Ranks under two errors.* For integers p ≥ 2, N ≥ 0, b ≥ 0 and q ≥ 1: if I_N = Z + G + E with Z ∈ p^(−b)·M_N(ℤ), G ∈ p^q·M_N(ℤ) and Σ_(i,j) |E_ij| = ε₁ < 1, then rank Z ≥ (qN − ε₁·log_p e)/(q + b).
 - *Adelic covering.* Let K be a number field of degree r, and take at every place v of K a closed ball of radius 2^(ρ_v), with 2^(ρ_v) a value of |·|_v at every finite v and the ball equal to the ring of integers of K_v at almost all finite v. If Σ_v n_v·ρ_v ≥ log₂(r·|d_K|^(1/r)), the balls have a common point in K.
 - *Modularity of flattening ranks.* If X ⪯₂ Y for tensors with dyadic entries, the flattening rank of X across every cut is at most that of Y.
 - *Forced values.* A local price for v at width W gives a matrix at two sites a ≠ b the value soft_g of log₂ of the absolute values of its elementary divisors over the valuation ring, with g = W({a, b}).
@@ -37,7 +37,7 @@ Layer 1 proves transference and mesh separation; Layer 2 treats places, heights 
 
 ### 1.1 Dual groups of additive subgroups
 
-Let E be a finite-dimensional real inner product space and Γ ⊆ E an additive subgroup, neither discrete nor spanning in general. Its dual group Γ* = {y ∈ E : ⟨y, z⟩ ∈ ℤ for all z ∈ Γ} is Tau Ceti `ZLattice.dual` of Γ viewed as a ℤ-submodule. Γ is dense exactly when Γ* = 0, which is Tau Ceti `AddSubgroup.dense_iff_forall_dual_eq_zero`. This section adds the facts that the induction of 1.2 uses. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) treats the topic, as context only.
+Let E be a finite-dimensional real inner product space and Γ ⊆ E an additive subgroup, neither discrete nor spanning in general. Its dual group Γ* = {y ∈ E : ⟨y, z⟩ ∈ ℤ for all z ∈ Γ} is Tau Ceti `ZLattice.dual` of Γ viewed as a ℤ-submodule. Γ is dense exactly when Γ* = 0. This is Tau Ceti `AddSubgroup.dense_iff_forall_dual_eq_zero` read through the inner product: that theorem says that Γ is dense exactly when every real linear functional with integer values on Γ is zero, and y ↦ ⟨y, ·⟩ identifies Γ* with these functionals. This section adds the facts that the induction of 1.2 uses. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) treats the topic, as context only.
 
 *Needs:* Tau Ceti `ZLattice.dual`, `ZLattice.mem_dual`, `ZLattice.mem_dual_of_mem_orthogonal_span`, `ZLattice.dual_map_orthogonalProjectionOnto`, `ZLattice.dual_comap_subtype_of_le`, `AddSubgroup.dense_iff_forall_dual_eq_zero`.
 
@@ -56,7 +56,7 @@ Proved here:
 
 ### 1.2 Transference in a Euclidean space
 
-Let E have dimension n ≥ 1, Γ ⊆ E an additive subgroup, x ∈ E and H > 0. If ⟨y, x⟩ lies within 1/8 of an integer for every y ∈ Γ* with ‖y‖ ≤ H, then some z ∈ Γ has ‖x − z‖ ≤ n²/H. Letting H → ∞: if ⟨y, x⟩ ∈ ℤ for every y ∈ Γ*, then x lies in the closure of Γ, which for Γ* = 0 is the "if" half of Tau Ceti `AddSubgroup.dense_iff_forall_dual_eq_zero`. No published source for the quantitative statement is cited; GeometryOfNumbersAndQuadraticArithmetic 4.4 has Banaszczyk's sharper bounds for lattices (Ban93, (2.2), p. 632, background), and OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) treats the topic, as context only. Lean: `exists_mem_norm_sub_le_of_forall_dual`, for Γ a ℤ-submodule of E with its dual `ZLattice.dual`.
+Let E have dimension n ≥ 1, Γ ⊆ E an additive subgroup, x ∈ E and H > 0. If ⟨y, x⟩ lies within 1/8 of an integer for every y ∈ Γ* with ‖y‖ ≤ H, then some z ∈ Γ has ‖x − z‖ ≤ n²/H. Letting H → ∞: if ⟨y, x⟩ ∈ ℤ for every y ∈ Γ*, then x lies in the closure of Γ, which for Γ* = 0 is the "if" half of Tau Ceti `AddSubgroup.dense_iff_forall_dual_eq_zero`, read through the inner product as in 1.1. No published source for the quantitative statement is cited; GeometryOfNumbersAndQuadraticArithmetic 4.4 has Banaszczyk's sharper bounds for lattices (Ban93, (2.2), p. 632, background), and OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) treats the topic, as context only. Lean: `exists_mem_norm_sub_le_of_forall_dual`, for Γ a ℤ-submodule of E with its dual `ZLattice.dual`.
 
 *Needs:* 1.1; Tau Ceti `ZLattice.covolume_dual`; Mathlib `MeasureTheory.exists_pair_mem_lattice_not_disjoint_vadd` (Blichfeldt), `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure` (Minkowski), `OrthonormalBasis.measurePreserving_repr`.
 
@@ -111,7 +111,7 @@ Let I be finite and nonempty, S ⊆ T ⊆ ℂ^I complex subspaces, Y ∈ ℝ^I, 
 - g ∈ ℝ^I with all |g_i| ≤ QH and g·Y ≠ 0;
 - f ∈ ℤ^I with f·d = g·d for every d ∈ T ∩ ℤ^I, such that f·x = 0 for every algebraic point x of S of size B.
 
-If T = ℂ^I, then f = g. Locator: a dual form of the trace argument of ATG Section 16 (pp. 75–79), where a field trace of a scalar multiple of a tensor power is taken. OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) treats the topic, as context only.
+If T = ℂ^I, then f = g. Locator: a dual form of the trace argument of ATG Section 16 (pp. 75–85), where a field trace of a scalar multiple of a tensor power is taken (Section 16.3, p. 80). OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Arith) treats the topic, as context only.
 
 *Needs:* 1.3(a); Mathlib `NumberField.integralBasis`, `Module.Basis.traceDual`, `Module.Basis.traceDual_repr_apply`, `Submodule.traceDual`, `Algebra.norm_eq_prod_embeddings`.
 
@@ -173,7 +173,7 @@ Let R_v be reals indexed by the places of K, zero at almost all v, with 2^(R_v) 
 
 Σ_v n_v·R_v ≥ log₂((2/π)^(r₂)·|d_K|^(1/2))/[K : ℚ],
 
-then some a ∈ K^× has |a|_v ≤ 2^(R_v) at every place v. Locator: Cassels1967 §§13–15 (the adelic Minkowski lemma; background); GlobalFields 3.3 states the adelic Minkowski lemma without this constant.
+then some a ∈ K^× has |a|_v ≤ 2^(R_v) at every place v. Locator: Cassels1967 §§13–15 (the adelic Minkowski lemma; background). With > in place of ≥ this is the last item of GlobalFields 4.2, applied to the idele whose normalised absolute value at v is 2^(R_v·n_v·[K:ℚ]) and read with D_K = |d_K| for a number field (an earlier item of GlobalFields 4.2); GlobalFields 3.3 has the lemma with an unspecified constant. 2.3 adds the case of equality (step 4) and a route through Mathlib's Minkowski bound for ideals (steps 1–3).
 
 *Needs:* 2.1; Mathlib `NumberField.mixedEmbedding.exists_ne_zero_mem_ideal_lt`, `NumberField.mixedEmbedding.minkowskiBound`, `NumberField.mixedEmbedding.convexBodyLT_volume`, `NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis`, `FractionalIdeal.absNorm`.
 
@@ -275,7 +275,7 @@ Routes: (a) by multilinearity in the rows, det(Z₀ + G₀) is a sum over the se
 
 ### 3.3 Rank under a small and a divisible error
 
-Let p ≥ 2, N ≥ 1, b ≥ 0 and q ≥ 1 be integers, and write I_N = Z + G + E with Z ∈ p^(−b)·M_N(ℤ), G ∈ p^q·M_N(ℤ) and E real. Let R be the rank of Z, or of any matrix containing Z as a submatrix.
+Let p ≥ 2, N ≥ 0, b ≥ 0 and q ≥ 1 be integers, and write I_N = Z + G + E with Z ∈ p^(−b)·M_N(ℤ), G ∈ p^q·M_N(ℤ) and E real. Let R be the rank of Z, or of any matrix containing Z as a submatrix.
 
 - (a) If ε₁ = Σ_(i,j) |E_ij| < 1, then R ≥ (qN − ε₁·log_p e)/(q + b).
 - (b) If ‖E‖_F² ≤ ε²N with 0 ≤ ε < 1, then R ≥ (1 − ε²)·N·(q − log_p(1 + ε/√(1 − ε²)))/(q + b).
@@ -307,7 +307,7 @@ Route: across a cut A, after deleting zero rows and columns and permuting, the f
 ### 3.5 Sharpness and the role of b
 
 - (a) For m dividing N, the block-diagonal matrix Z with N/m blocks (p^(q(i−j)))_(i,j<m) has rank N/m, lies in p^(−q(m−1))·M_N(ℤ), and I_N − Z is the sum of a matrix in p^q·M_N(ℤ) and a matrix with entries of absolute value at most p^(−q). As q → ∞ the bound of 3.3(a) tends to N/m.
-- (b) For every c ≥ 1 and N, the rank-one matrix (p^(c(i−j)))_(i,j<N) agrees with I_N on the diagonal, lies in p^c·ℤ below it and has entries of absolute value at most p^(−c) above it. So no lower bound on R that ignores b holds.
+- (b) For every c ≥ 1 and N, the rank-one matrix (p^(c(i−j)))_(i,j<N) has the entry 1 at (i, i), a multiple of p^c at (i, j) for i > j, and an entry of absolute value at most p^(−c) at (i, j) for i < j. So no lower bound on R that ignores b holds.
 
 Locator: ATG, the example after Theorem 6.1 (p. 19), is (b) with p replaced by a power.
 
@@ -568,7 +568,7 @@ Let K be a field, v a nonarchimedean absolute value on K with valuation ring O_v
 - F(cT) = log₂ v(c) + F(T) for c ∈ K;
 - F(U) ≤ F(T) whenever U is an O_v-restriction of T.
 
-The entry size e_v(T) = log₂ max_x v(T_x) is a flexible price for v on every X. Locator: ACT Theorem A.1 (1)–(2) (p. 6), the rules of the geometric functional and of the functionals at a place; OAI26lib (folder lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price, file Defs.lean) has the definition on arbitrary site types, as context only. Lean: `IsFlexiblePrice`, with the scaling rule for c ≠ 0 (for c = 0 both sides are −∞) and the invariance under padding of the Conventions.
+The entry size e_v(T) = log₂ max_x v(T_x) is a flexible price for v on every X. Locator: ACT Theorem A.1 (1)–(2) (p. 6), the rules of the geometric functional and of the functionals at a place; OAI26lib (folder lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price, file Defs.lean) has the definition on arbitrary site types, as context only. Lean: `IsFlexiblePrice`, which carries the hypothesis that v is nonarchimedean, with the scaling rule for c ≠ 0 (for c = 0 both sides are −∞) and the invariance under padding of the Conventions.
 
 *Needs:* 8.2; SpectralPointsOfPlacedTensors 1.3; Tau Ceti `AbsoluteValue.valuationSubring`, `AbsoluteValue.valuationSubring_eq_top_iff`; Mathlib `AbsoluteValue`, `AbsoluteValue.trivial`, `IsNonarchimedean`.
 
@@ -784,7 +784,7 @@ Routes:
 
 Let H be a local price for the trivial absolute value of K at width W on X, and S ⊆ X finite with two sites a ≠ b in S such that W(S) = W({a, b}). For a diagonal tensor T = D_S(c) with q nonzero integral entries c_j, H has the archimedean obstruction at T. It satisfies the height inequality at T with the bound (1/2)·log₂ q. For the width V₁ of ℝ², the condition W(S) = W({a, b}) says exactly that S lies on the segment [a, b].
 
-*Needs:* 2.1, 10.2(c), 11.1, 11.2.
+*Needs:* 2.1, 10.2(c), 11.1, 11.2; SpectralPointsOfPlacedTensors 8.1 (V₁ is monotone, and its value on a triangle).
 
 Routes:
 
@@ -805,7 +805,7 @@ Tensors at one site; diag(1, 3) and ((5, 2), (2, 1)); identity matrices; diagona
 
 ### Dependencies
 
-11.1 uses 2.1 and 8.3. 11.2 uses 2.1, 3.2(b)–(c), 9.1, 10.2(c), 11.1, the Tau Ceti ultrametric determinant bound and Mathlib's determinant of Kronecker products and multilinear expansion of determinants. 11.3 uses 2.1, 10.2(c), 11.1 and 11.2.
+11.1 uses 2.1 and 8.3. 11.2 uses 2.1, 3.2(b)–(c), 9.1, 10.2(c), 11.1, the Tau Ceti ultrametric determinant bound and Mathlib's determinant of Kronecker products and multilinear expansion of determinants. 11.3 uses 2.1, 10.2(c), 11.1, 11.2 and SpectralPointsOfPlacedTensors 8.1.
 
 ## Layer 12: Samples and the product formula
 
@@ -818,7 +818,7 @@ Let A be a field, K a number field with an embedding ι : K → A, X a set of si
 - *The raw cost.* For A = K and ι the identity, R(T) = H(T) + t·log₂ max_x |T_x|_v is a flexible price for |·|_v^t and is at most H on |·|_v^t-integral tensors. If W({a, b}) > 0 for some a ≠ b, R is not a local price at width W, and so it is not a sample.
 - *Cut samples.* Let Y ⊆ X and g ≥ 0, let W be the cut width W_Y with value g, and let H be the cut price across Y (8.4): H(T) = g·log₂ of the flattening rank of T across Y. For every absolute value u on A with u(ι(x)) = |x|_v^t, let P_u(T) = soft_g(log₂ u(d₁), …, log₂ u(d_r)), where d₁, …, d_r are the elementary divisors (10.1), over the valuation ring of u, of the flattening of T across Y: the matrix between the legs at sites of Y and the other legs (SpectralPointsOfPlacedTensors 1.1). So P_u(0) = −∞. Then (u, P_u) is a sample of H at (ι, t, v). For A = K and ι the identity, u = |·|_v^t is such an absolute value, so the cut prices have samples at every t > 0 and every finite place v. For g = 0, H is 0 on nonzero tensors and P_u is the entry size for u.
 
-No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Dual) treats the topic, as context only. ACT Theorem A.1 (3) (p. 6) states an averaged form for the functionals it claims to construct; it is not used. Lean: `IsSample`, at the exponent e = t/n_v of `normAbs` (Conventions, "Formal statements"); `exists_isSample_cutPrice` and `exists_isSample_cutPrice_self` for the cut samples.
+No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/Transcendence/Tensor/Dual) treats the topic, as context only. ACT Theorem A.1 (3) (p. 6) states an averaged form for the functionals it claims to construct; it is not used. Lean: `IsSample`, at the exponent e = t/n_v of `normAbs` (Conventions, "Formal statements"); `exists_isSample_cutPrice` for the cut samples.
 
 *Needs:* 8.1, 8.3, 8.4, 10.1, 10.2; SpectralPointsOfPlacedTensors 1.1 (flattenings); Mathlib `AbsoluteValue`, `IsNonarchimedean`.
 
@@ -895,7 +895,7 @@ Existing roadmaps could cite results here:
 
 - GeometryOfNumbersAndQuadraticArithmetic 4.4: 1.2 for subgroups that are not lattices, and 2.5;
 - DiophantineApproximationAndTranscendence 0.4: 1.2–1.4 as a quantitative Kronecker theorem; its Layer 3: 1.5;
-- GlobalFields 3.3: 2.3 and 2.5, with explicit constants;
+- GlobalFields 3.3 and 4.2: 2.3, the closed form of the bound of 4.2 for number fields, and 2.5, strong approximation with explicit radii;
 - AsymptoticSpectra 3.2: 4.2, the two-error monotonicity of flattening ranks;
 - SubspaceTheorem 0.4: the matrix cases of 11.2 and 12.2, which are Liouville's inequality for a minor.
 
@@ -906,7 +906,7 @@ None of them supplies anything beyond the sections listed under Exact supplier c
 This roadmap owns:
 
 - transference for arbitrary additive subgroups of Euclidean spaces in its quantitative forms (Euclidean, sup-norm, ellipsoid and Gaussian), and mesh separation;
-- the forms of the product formula, heights, small scalars, common denominators and adelic covering in the normalisation n_v;
+- the forms of the product formula, heights, small scalars with the closed bound, common denominators and adelic covering in the normalisation n_v;
 - P-closeness, heights of dyadic rationals, divisible minors and unit determinants, ranks under a small and a divisible error and their sharpness;
 - the two-error comparison ⪯₂ and modular prices;
 - square terms of height C, the two-error crossing rule and its four lemmas;
@@ -917,7 +917,7 @@ This roadmap owns:
 
 Not in this roadmap, and treated in ArithmeticTensorPricesPartII: wires extracted from grids of triangle labels; the multiplicity obstruction; transitivity and duality of ⪯₂; the crossing rule against modular prices on four sites; block discounts on more than two points; tree decompositions; convexity and translation invariance of geometric prices; implications among the predicates of Layers 11 and 12; residue prices; field change; dual-test prices; point counts of adelic balls. Also not treated, and owned by no roadmap: the existence claims of ACT (its Theorem A.1 as a whole and its Lemma A.6) and the conditional theorems of ATG Sections 6–16. No geometric price is constructed here, so every statement about geometric prices holds as stated but may be vacuous. The proved cases of Layer 11 have instances, the cut prices of 8.4, and those of Layer 12 have the cut prices with the cut samples of 12.1.
 
-Roadmaps that use nearby words do not own these objects. GeometryOfNumbersAndQuadraticArithmetic 4.4 owns Banaszczyk's transference for lattices, and 1.2 is the weaker, elementary bound for subgroups that need not be discrete. DiophantineApproximationAndTranscendence 0.4 owns qualitative Kronecker approximation. Tau Ceti owns the dual of ℤ-submodules and the qualitative density criterion. StructuredBlockOperators and ReinforcementLearningConvergence use softmax functions on vectors, an object different from the soft maxima of 8.1. On nonempty real families and for w > 0, the soft maximum of 8.1 is the Tau Ceti log-sum-exp `TauCeti.softMaximum` at the scale (ln 2)/w, and its two bounds and its shift law are already in the library (cited in 8.1); this roadmap owns only the extension to entries −∞ and to w = 0 and the other laws of 8.1. GlobalFields 3.3 states the adelic Minkowski lemma with an unspecified constant and strong approximation for a general global field; 2.3 and 2.5 are explicit forms for number fields, proved from Mathlib and GlobalNumberFields without it. SpectralPointsOfPlacedTensors 6.1 calls a number a width of a set of sites; the width functions of 8.4 are functions on finite sets.
+Roadmaps that use nearby words do not own these objects. GeometryOfNumbersAndQuadraticArithmetic 4.4 owns Banaszczyk's transference for lattices, and 1.2 is the weaker, elementary bound for subgroups that need not be discrete. DiophantineApproximationAndTranscendence 0.4 owns qualitative Kronecker approximation. Tau Ceti owns the dual of ℤ-submodules and the qualitative density criterion. StructuredBlockOperators and ReinforcementLearningConvergence use softmax functions on vectors, an object different from the soft maxima of 8.1. On nonempty real families and for w > 0, the soft maximum of 8.1 is the Tau Ceti log-sum-exp `TauCeti.softMaximum` at the scale (ln 2)/w, and its two bounds and its shift law are already in the library (cited in 8.1); this roadmap owns only the extension to entries −∞ and to w = 0 and the other laws of 8.1. GlobalFields 3.3 states the adelic Minkowski lemma with an unspecified constant and strong approximation for a general global field, and the last item of GlobalFields 4.2 states the lemma for the strict inequality with the constant (2/π)^(r₂)·D_K^(1/2), where D_K = |d_K| for a number field. 2.3 is the closed form of that bound for number fields, and 2.5 is strong approximation for number fields with explicit radii; both are proved from Mathlib and GlobalNumberFields without GlobalFields. SpectralPointsOfPlacedTensors 6.1 calls a number a width of a set of sites; the width functions of 8.4 are functions on finite sets.
 
 Stated elsewhere and used here, not restated:
 

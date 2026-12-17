@@ -43,7 +43,7 @@ Stated here:
 * forced values on matrices (README 10.2(a), `IsLocalPrice.apply_ofMatrix`);
 * the archimedean obstruction and the height inequality on matrices (README 11.2(b),
   `IsLocalPrice.hasArchObstruction_ofMatrix`, `IsLocalPrice.heightInequality_ofMatrix`);
-* the cut samples (README 12.1, `exists_isSample_cutPrice`, `exists_isSample_cutPrice_self`);
+* the cut samples (README 12.1, `exists_isSample_cutPrice`);
 * the lower bound for every choice of samples on matrices (README 12.2,
   `sum_div_add_arch_ge_of_isSample`).
 
@@ -98,19 +98,6 @@ theorem exists_mem_closedBalls {K : Type*} [Field K] [NumberField K]
 
 /-! ## Layer 3: Integral determinants under two errors -/
 
-/-- README 3.3(a), the rank under a small and a divisible error: let `p ≥ 2`, `N ≥ 1`, `b ≥ 0`
-and `q ≥ 1` be integers and `I_N = Z + G + E` with `Z ∈ p^(-b) · M_N(ℤ)`, `G ∈ p^q · M_N(ℤ)` and
-`ε₁ = Σ_(i,j) |E_ij| < 1`. Then `rank Z ≥ (q N - ε₁ log_p e) / (q + b)`. -/
-theorem le_rank_of_add_add_eq_one {p N b q : ℕ} (hp : 2 ≤ p) (hN : 1 ≤ N) (hq : 1 ≤ q)
-    {Z G E : Matrix (Fin N) (Fin N) ℝ} (hsum : Z + G + E = 1)
-    (hZ : ∀ i j, ∃ k : ℤ, Z i j = k / (p : ℝ) ^ b)
-    (hG : ∀ i j, ∃ k : ℤ, G i j = (p : ℝ) ^ q * k)
-    (hE : ∑ i, ∑ j, |E i j| < 1) :
-    ((q : ℝ) * N - (∑ i, ∑ j, |E i j|) * Real.logb p (Real.exp 1)) / (q + b) ≤ Z.rank := by
-  sorry
-
-/-! ## Layer 4: The two-error comparison -/
-
 /-- README 3.1: for an integer `P ≥ 0`, complex numbers `x` and `y` are `P`-close if
 `x - y = 2^P g + e` with `g` a Gaussian integer and `|e| ≤ 2^(-P)`. -/
 def IsPClose (P : ℕ) (x y : ℂ) : Prop :=
@@ -125,6 +112,19 @@ def IsDyadic (x : ℚ) : Prop :=
 are at most `2^h`. -/
 def IsDyadicOfHeight (h : ℝ) (x : ℚ) : Prop :=
   IsDyadic x ∧ (x.den : ℝ) ≤ 2 ^ h ∧ |(x : ℝ)| ≤ 2 ^ h
+
+/-- README 3.3(a), the rank under a small and a divisible error: let `p ≥ 2`, `N ≥ 0`, `b ≥ 0`
+and `q ≥ 1` be integers and `I_N = Z + G + E` with `Z ∈ p^(-b) · M_N(ℤ)`, `G ∈ p^q · M_N(ℤ)` and
+`ε₁ = Σ_(i,j) |E_ij| < 1`. Then `rank Z ≥ (q N - ε₁ log_p e) / (q + b)`. -/
+theorem le_rank_of_add_add_eq_one {p N b q : ℕ} (hp : 2 ≤ p) (hq : 1 ≤ q)
+    {Z G E : Matrix (Fin N) (Fin N) ℝ} (hsum : Z + G + E = 1)
+    (hZ : ∀ i j, ∃ k : ℤ, Z i j = k / (p : ℝ) ^ b)
+    (hG : ∀ i j, ∃ k : ℤ, G i j = (p : ℝ) ^ q * k)
+    (hE : ∑ i, ∑ j, |E i j| < 1) :
+    ((q : ℝ) * N - (∑ i, ∑ j, |E i j|) * Real.logb p (Real.exp 1)) / (q + b) ≤ Z.rank := by
+  sorry
+
+/-! ## Layer 4: The two-error comparison -/
 
 /-- The flattening rank of AsymptoticSpectra 3.2, restated: the rank of the matrix whose rows are
 indexed by the indices of the parties in `S`, whose columns are indexed by those of the other
@@ -197,12 +197,14 @@ different members are disjoint. -/
 def IsBlockFamily {ι : Type*} {d : ι → ℕ} {m : ℕ} (f : Fin m → (∀ s, Fin (d s)) → K) : Prop :=
   ∀ i j, i ≠ j → ∀ x y, f i x ≠ 0 → f j y ≠ 0 → ∀ s, x s ≠ y s
 
-/-- README 8.3, a flexible price for an absolute value `v` on the set `X` of sites: a value in
-`ℝ ∪ {-∞}` for every tensor on every finite set of sites, `-∞` exactly at zero tensors, additive
-under `⊗`, moving by `log₂ v(c)` under scaling by `c ≠ 0`, not increased by `O_v`-restrictions,
-and unchanged by padding. -/
+/-- README 8.3, a flexible price for a nonarchimedean absolute value `v` on the set `X` of sites:
+a value in `ℝ ∪ {-∞}` for every tensor on every finite set of sites, `-∞` exactly at zero tensors,
+additive under `⊗`, moving by `log₂ v(c)` under scaling by `c ≠ 0`, not increased by
+`O_v`-restrictions, and unchanged by padding. -/
 structure IsFlexiblePrice (v : AbsoluteValue K ℝ)
     (F : (S : Finset X) → CoordTensor K S → WithBot ℝ) : Prop where
+  /-- The absolute value is nonarchimedean. -/
+  nonarchimedean : IsNonarchimedean v
   /-- The value `-∞` is taken exactly at zero tensors. -/
   eq_bot_iff : ∀ (S : Finset X) (T : CoordTensor K S), F S T = ⊥ ↔ ¬ IsNonzero T
   /-- Additivity under the Kronecker product. -/
@@ -265,12 +267,11 @@ def ofMatrix {a b : X} (hab : a ≠ b) {m n : ℕ} (M : Matrix (Fin m) (Fin n) K
 def rectDiagonal (m n : ℕ) {r : ℕ} (d : Fin r → K) : Matrix (Fin m) (Fin n) K :=
   Matrix.of fun i j => if h : (i : ℕ) = j ∧ (i : ℕ) < r then d ⟨i, h.2⟩ else 0
 
-/-- README 10.2(a), forced values: let `v` be a nonarchimedean absolute value on `K` and `F` a
-local price for `v` at width `W`. If `M = U · D · V` with `U ∈ GL_m(O_v)`, `V ∈ GL_n(O_v)` and `D`
+/-- README 10.2(a), forced values: let `F` be a local price for the (nonarchimedean) absolute
+value `v` of `K` at width `W`. If `M = U · D · V` with `U ∈ GL_m(O_v)`, `V ∈ GL_n(O_v)` and `D`
 the `m × n` matrix with diagonal `(d₁, …, d_r, 0, …, 0)`, `d_i ≠ 0`, then the matrix `M` at two
 sites `a ≠ b` has `F(M) = soft_g(log₂ v(d₁), …, log₂ v(d_r))` with `g = W {a, b}`. -/
-theorem IsLocalPrice.apply_ofMatrix {v : AbsoluteValue K ℝ} (hv : IsNonarchimedean v)
-    {W : Finset X → ℝ} {F : (S : Finset X) → CoordTensor K S → WithBot ℝ}
+theorem IsLocalPrice.apply_ofMatrix {v : AbsoluteValue K ℝ} {W : Finset X → ℝ} {F : (S : Finset X) → CoordTensor K S → WithBot ℝ}
     (hF : IsLocalPrice v W F) {a b : X} (hab : a ≠ b) {m n r : ℕ} (hrm : r ≤ m) (hrn : r ≤ n)
     (U : Matrix (Fin m) (Fin m) K) (V : Matrix (Fin n) (Fin n) K) (d : Fin r → K)
     (hU : (∀ i j, v (U i j) ≤ 1) ∧ v U.det = 1) (hV : (∀ i j, v (V i j) ≤ 1) ∧ v V.det = 1)
@@ -365,13 +366,6 @@ theorem exists_isSample_cutPrice {A : Type*} [Field A] (ι : K →+* A) (Y : Set
     (hg : 0 ≤ g) (v : HeightOneSpectrum (𝓞 K)) {e : ℝ} (he : 0 < e) (u : AbsoluteValue A ℝ)
     (hu : ∀ x, u (ι x) = GlobalNumberFields.normAbs (Sum.inl v) x ^ e) :
     ∃ P, IsSample ι (cutPrice Y g) (cutWidth Y g) v e u P := by
-  sorry
-
-/-- README 12.1: the cut prices over `K` have samples at every finite place `v` and every exponent
-`e > 0`, with `u = normAbs v ^ e`. -/
-theorem exists_isSample_cutPrice_self (Y : Set X) {g : ℝ} (hg : 0 ≤ g)
-    (v : HeightOneSpectrum (𝓞 K)) {e : ℝ} (he : 0 < e) :
-    ∃ u P, IsSample (RingHom.id K) (cutPrice Y g) (cutWidth Y g) v e u P := by
   sorry
 
 /-- README 12.2, the lower bound for every choice of samples on matrices: let `H` be a local
