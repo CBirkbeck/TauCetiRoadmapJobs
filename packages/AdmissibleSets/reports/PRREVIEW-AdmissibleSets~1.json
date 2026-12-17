@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdmissibleSets~1",
+  "head": "1286ef8b1fac0387c72aab34fc6e8200379f0405",
+  "pr": 6756,
+  "folder": "AdmissibleSets",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Sample of 15 targets: Jensen (Chapters 0-2), Marks (section 5), Marker (9.37, 11.9, 11.17) and Montalban (VI.15, VI.22, VI.23) read at their locators, one page number off; Barwise unreadable (Project Euclid bot-block), listed under Not verifiable. Every HigherRecursionTheory citation resolved at the head of its open pull request and InfinitaryModelExistence 2.3 on main. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 37 sorry warnings only. Scratch elaboration showed admissible boundedness, the Mostowski collapse and Sigma collection for models of KP are statable at the pins (R02). R01: the Summary's Scott-sentence statement lacks the admissible coding that the Check of 7.4 shows necessary.",
+  "text": "5d5a28e161a70989",
+  "supplier_gaps": "add"
+ }
+}
