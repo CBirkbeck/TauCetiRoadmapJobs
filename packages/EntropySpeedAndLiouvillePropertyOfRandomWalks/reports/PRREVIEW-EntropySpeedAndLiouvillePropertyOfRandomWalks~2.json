@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropySpeedAndLiouvillePropertyOfRandomWalks~2",
+  "head": "a7eeb709d14aa4aefbb1ea472a8d6c33f8e777ef",
+  "pr": 6619,
+  "folder": "EntropySpeedAndLiouvillePropertyOfRandomWalks",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 97 changed lines since 3554240. The previous review had no finding; its two small corrections (C01, C02) and two format notes (N01, N02) are all repaired. The rewritten route of 5.1 was recomputed step by step (mixture formula, entropy bounds on two instances, log-sum bound, limit h/2, speed for a general length); the 12 newly cited Mathlib and Tau Ceti declarations were opened at the pins; Lyons-Peres Proposition 14.12 and Lemma 14.19 were read in the authors' version; the Summary, Conventions and Scope rewordings were checked against 5.3, Suggested.lean and the source. Suggested.lean elaborates with 16 sorry warnings only (no statement changed); dependency check 0 problems; automatic checks all passed; nothing changed outside the folder; the pull request's text is not contradicted by this head.",
+  "text": "93cc289a5a167dac",
+  "supplier_gaps": "add"
+ }
+}
