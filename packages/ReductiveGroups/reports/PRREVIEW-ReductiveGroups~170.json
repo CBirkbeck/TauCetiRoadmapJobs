@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~170",
+  "head": "83f1db743592416e5067e68ae0ee54fa635bf095",
+  "pr": 6682,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 71 changed lines since 1d377aa. Checked: 19 Tau Ceti and 2 Mathlib declarations named by the new lines, opened at the pins with their hypotheses; Milne iAG2017 locators (section 19.b p. 400, 16.33, 17.94(a), 19.9, 19.11) and Dudas-Michel section 9 read in the texts; seeded sample where it falls in the change (6.1); biset convention computed on S3; dependency check 0 problems; Suggested.lean elaborates with 13 sorry warnings only; automatic checks all passed; trial merge with main conflicts at three places where main's side is the superset (C01); biset definition also in ArithmeticDynamics 5.36a-5.36b on main (C02).",
+  "text": "2ea3e8052084b7a8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "83f1db743592416e5067e68ae0ee54fa635bf095",
+   "head": "83f1db743592416e5067e68ae0ee54fa635bf095",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
