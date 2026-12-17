@@ -42,6 +42,8 @@ Stated here:
 * the product formula passes to subfields (README 2.3(a), `ProductFormulaAt.comp`) and, from the
   number fields containing `i`, to one geometric price over every field of characteristic `0`
   algebraic over `ℚ` (README 2.4(a), `exists_isGeometricPrice_forall_productFormulaAt`);
+* placewise choice for geometric prices with the obstruction at natural rates (README 3.1,
+  `IsGeometricPrice.placewise_choice`);
 * duality of `⪯₂` and modular functionals (README 5.2,
   `dyadicLE_iff_forall_isModularFunctional`);
 * the wire laws of prices (README 6.1, `IsPrice.isBusemannConvex_and_crossingInequality`);
@@ -66,9 +68,10 @@ places several legs of a tensor at one site: the convex combination `(1 - t) x +
 a dual-test price, and the midpoint placement of the midpoint rule may send distinct legs to one
 point. That is the grouping of legs of SpectralPointsOfPlacedTensors 1.1 (an encoding of products of
 index sets through `finPiFinEquiv`), which neither Mathlib nor Tau Ceti has. The statable parts of
-README 9.2(b), the obstruction, the height inequality, the upper-price bound and the product
-formula, are `exists_isGeometricPrice_hasArchObstruction` with
-`IsLocalPrice.heightInequality_of_hasArchObstruction` and `IsGeometricPrice.productFormulaAt`.
+README 9.2(b), the obstruction, the height inequality, the upper-price bound, the product formula
+and placewise choice, are `exists_isGeometricPrice_hasArchObstruction` with
+`IsLocalPrice.heightInequality_of_hasArchObstruction`, `IsGeometricPrice.productFormulaAt` and
+`IsGeometricPrice.placewise_choice`; residue recovery is the one clause that is not statable.
 The other targets of the README are not restated here.
 -/
 
@@ -392,6 +395,42 @@ theorem exists_isGeometricPrice_forall_productFormulaAt
   sorry
 
 end Limits
+
+/-! ## Layer 3: Placewise choice and residue recovery -/
+
+section PlacewiseChoice
+
+variable {K : Type*} [Field K] [NumberField K]
+
+/-- README 3.1, placewise choice: let `H` be a geometric price over a number field `K` with the
+obstruction at natural rates (`log₂ e`, `log₂ e`) at every nonzero integral tensor, and `T` a tensor
+over `K` on a nonempty finite set `S` of sites, with index set `X`. Let `ζ, h, p` be reals and
+`(a_v)` reals indexed by the places of `K`, almost all zero, with `0 < ζ ≤ 1`, `ζ h ≥ 16`,
+`ln #X ≤ ζ h / 8` and `Σ_v n_v a_v ≤ -ζ h / 2`. Suppose every entry of `T` has absolute value at
+most `e^(10 h)` at every infinite place and at most `1` at every finite place, and at every place
+`v` some tensor `Y_v` of the format of `T` has `H_e(Y_v) ≤ p` and `|(T - Y_v)_x|_v ≤ e^(a_v)` for
+all `x`. Then `H_e(T) ≤ p + 300 (V₁(S) + 1) / ζ`. The statement is in nats, `H_e = (ln 2) H`; with
+the degree-normalised `normAbs = |·|_v^(n_v)` the rates are `β_v = n_v a_v`. -/
+theorem IsGeometricPrice.placewise_choice [DecidableEq K]
+    {H : (S : Finset (EuclideanSpace ℝ (Fin 2))) → CoordTensor K S → WithBot ℝ}
+    (hH : IsGeometricPrice H)
+    (hobs : ∀ (S : Finset (EuclideanSpace ℝ (Fin 2))) (T : CoordTensor K S), IsNonzero T →
+      (∀ x, IsIntegral ℤ (T.coeff x)) →
+        HasArchObstruction H S T (Real.logb 2 (Real.exp 1)) (Real.logb 2 (Real.exp 1)))
+    (S : Finset (EuclideanSpace ℝ (Fin 2))) (hS : S.Nonempty) (T : CoordTensor K S)
+    (ζ h p : ℝ) (β : GlobalNumberFields.Place K → ℝ) (hβ : (Function.support β).Finite)
+    (hζ : 0 < ζ) (hζ₁ : ζ ≤ 1) (hh : 16 ≤ ζ * h)
+    (hX : Real.log (∏ s, (T.dim s : ℝ)) ≤ ζ * h / 8) (hmean : ∑ᶠ v, β v ≤ -(ζ * h) / 2)
+    (hinf : ∀ (w : InfinitePlace K) x, w (T.coeff x) ≤ Real.exp (10 * h))
+    (hfin : ∀ (v : HeightOneSpectrum (𝓞 K)) x,
+      GlobalNumberFields.normAbs (Sum.inl v) (T.coeff x) ≤ 1)
+    (hY : ∀ v, ∃ Y : (∀ s, Fin (T.dim s)) → K,
+      H S ⟨T.dim, Y⟩ ≤ ((p / Real.log 2 : ℝ) : WithBot ℝ) ∧
+        ∀ x, GlobalNumberFields.normAbs v (T.coeff x - Y x) ≤ Real.exp (β v)) :
+    H S T ≤ (((p + 300 * (firstIntrinsicVolume S + 1) / ζ) / Real.log 2 : ℝ) : WithBot ℝ) := by
+  sorry
+
+end PlacewiseChoice
 
 /-! ## Layer 5: The two-error comparison on many parties -/
 
