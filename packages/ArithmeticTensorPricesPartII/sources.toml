@@ -4,7 +4,7 @@ roadmap = "ArithmeticTensorPricesPartII"
 [[source]]
 id = "OAI26lib"
 locator_scheme = "section"
-locator = "lean/OAI folders NumberTheory/ExtendedRiemannHypothesis/Price, NumberTheory/ABC/HeightPrice, NumberTheory/ABC/Cost, NumberTheory/Beal/Mean, NumberTheory/Beal/Gauss, NumberTheory/Transcendence/Tensor, NumberTheory/Transcendence/Schanuel, NumberTheory/Transcendence/PeriodRelations/Score, LinearAlgebra/SpectralBooks; module paths per design section"
+locator = "lean/OAI folders NumberTheory/ExtendedRiemannHypothesis/Price, NumberTheory/ABC/HeightPrice, NumberTheory/ABC/Cost, NumberTheory/Beal/Mean, NumberTheory/Beal/Gauss, NumberTheory/Transcendence/Tensor, NumberTheory/Transcendence/Schanuel, NumberTheory/Transcendence/PeriodRelations/Score, LinearAlgebra/SpectralBooks; module paths per README section"
 url = "https://raw.githubusercontent.com/openai/math/main/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Global.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/main/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Global.lean"
 fetched_at = "2026-12-16T20:27:33Z"
@@ -16,7 +16,7 @@ cited_for = ["1.1", "1.2", "1.3", "2.1", "2.2", "2.3", "2.4", "3.1", "3.2", "3.3
 authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
 year = 2026
-version_note = "Machine-written Lean 4 development, unrefereed, not a pinned library: repository openai/math at commit d8a83e9 (2026-12-15), lean/LICENSE Apache-2.0, toolchain leanprover/lean4:v4.34.1 (pinned: v4.37.0-rc1). Natural logarithms throughout. Fetched file: ExtendedRiemannHypothesis/Price/Global.lean. Every module a design section cites is available through the sources service at the same commit, as a raw file or, for Transcendence/Tensor/Diagonal/SoupFast.lean, Diagonal/PatchLocal.lean, Diagonal/DSL.lean, Transcendence/Tensor/Flat/Upgrade.lean, Transcendence/Schanuel/TensorPrice/Mask.lean, Schanuel/Cube/Scaffold.lean and Schanuel/Cube/Plane.lean, as the repository page of the file. WireGeometry/Realize.lean is not cited. Each design section has a Route detail line naming the steps written out in the design and the modules whose theorems carry the other steps."
+version_note = "Machine-written Lean 4 development, unrefereed, not a pinned library: repository openai/math at commit d8a83e9 (2026-12-15), lean/LICENSE Apache-2.0, toolchain leanprover/lean4:v4.34.1 (pinned: v4.37.0-rc1). Natural logarithms throughout. Fetched file: ExtendedRiemannHypothesis/Price/Global.lean. Every module a README section cites is available through the sources service at the same commit, as a raw file or, for Transcendence/Tensor/Diagonal/SoupFast.lean, Diagonal/PatchLocal.lean, Diagonal/DSL.lean, Transcendence/Tensor/Flat/Upgrade.lean, Transcendence/Schanuel/TensorPrice/Mask.lean, Schanuel/Cube/Scaffold.lean and Schanuel/Cube/Plane.lean, as the repository page of the file. WireGeometry/Realize.lean is not cited. Each README section has a Route detail line naming the steps written out in the README and the modules whose theorems carry the other steps."
 
 [[source]]
 id = "ATG"
@@ -33,7 +33,7 @@ cited_for = ["5.1", "7.2"]
 authors = "OpenAI"
 title = "Arithmetic tensor geometry"
 year = 2026
-version_note = "December 11, 2026 edition (title page dated December 9, 2026) in the authors' own repository openai/math, folder preprints/Arithmetic-tensor-geometry-December-11-2026, Apache-2.0; OpenAI Math Release preprint, not peer reviewed. Printed page numbers equal the PDF page positions. Theorem 8.1 is a sharper two-error bound under the hypothesis that a modular spectral k-flat exists; it is not stated here and nothing rests on it. Lemma 5.2 states that the comparison of its Definition 5.1 (design ⪯₂) is a semiring preorder; design 5.1 cites it and writes its own route in full."
+version_note = "December 11, 2026 edition (title page dated December 9, 2026) in the authors' own repository openai/math, folder preprints/Arithmetic-tensor-geometry-December-11-2026, Apache-2.0; OpenAI Math Release preprint, not peer reviewed. Printed page numbers equal the PDF page positions. Theorem 8.1 is a sharper two-error bound under the hypothesis that a modular spectral k-flat exists; it is not stated here and nothing rests on it. Lemma 5.2 states that the comparison of its Definition 5.1 (README ⪯₂) is a semiring preorder; README 5.1 cites it and writes its own route in full."
 
 [[source]]
 id = "OAI26"
@@ -50,7 +50,7 @@ cited_for = ["6.1", "9.3"]
 authors = "OpenAI"
 title = "Euclidean geometry in the asymptotic spectrum of tensors"
 year = 2026
-version_note = "Preprint dated November 24, 2026, in the authors' own repository openai/math (folder preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026), Apache-2.0; not peer reviewed. Printed page numbers are the running-head numbers. Theorem 1.1 claims Euclidean prices over every field on every real Hilbert space, a stronger form of design 9.3(b); Theorem 1.2 claims spectral flats of every dimension over every field; Theorems 3.1 and 4.3 (insertion of a site, nonpositive curvature) are the manuscript form of design 6.1. Analogues only; no statement rests on the manuscript."
+version_note = "Preprint dated November 24, 2026, in the authors' own repository openai/math (folder preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026), Apache-2.0; not peer reviewed. Printed page numbers are the running-head numbers. Theorem 1.1 claims Euclidean prices over every field on every real Hilbert space, a stronger form of README 9.3(b); Theorem 1.2 claims spectral flats of every dimension over every field; Theorems 3.1 and 4.3 (insertion of a site, nonpositive curvature) are the manuscript form of README 6.1. Analogues only; no statement rests on the manuscript."
 
 [[source]]
 id = "ACT"
@@ -67,7 +67,7 @@ cited_for = ["4.3", "9.1", "9.2"]
 authors = "OpenAI"
 title = "Adelic comparison for tensors and Hodge filtrations"
 year = 2026
-version_note = "December 11, 2026 edition (title page dated December 9, 2026) in the authors' own repository openai/math, folder preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026, Apache-2.0; OpenAI Math Release preprint, not peer reviewed; natural logarithms. Cited for analogues only: Theorem A.1 (3), a product formula with probability measures on local functionals (design 4.3, 9.2), and Lemma A.6, a height estimate (design 9.1). No statement rests on it."
+version_note = "December 11, 2026 edition (title page dated December 9, 2026) in the authors' own repository openai/math, folder preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026, Apache-2.0; OpenAI Math Release preprint, not peer reviewed; natural logarithms. Cited for analogues only: Theorem A.1 (3), a product formula with probability measures on local functionals (README 4.3, 9.2), and Lemma A.6, a height estimate (README 9.1). No statement rests on it."
 
 [[source]]
 id = "FritzVS2"
@@ -84,6 +84,6 @@ sha256 = "586493756a09183a5ffa09b9d452b549650c0d1d7a0a901df397002440e77dc9"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-16"
-version_note = "arXiv v5 (24 February 2026); numbering and printed pages of this version. Theorem 2.4 (recalled from Part I, Theorem 7.15) characterises the spectral preorder of a preordered semiring with a power universal element by test homomorphisms to the nonnegative reals and the tropical reals. A lead for the separation step of design 5.2, whose route follows OAI26lib's own extension lemmas; it is not used for any statement."
+version_note = "arXiv v5 (24 February 2026); numbering and printed pages of this version. Theorem 2.4 (recalled from Part I, Theorem 7.15) characterises the spectral preorder of a preordered semiring with a power universal element by test homomorphisms to the nonnegative reals and the tropical reals. A lead for the separation step of README 5.2, whose route follows OAI26lib's own extension lemmas; it is not used for any statement."
 cited_for = ["5.2"]
 venue = "arXiv preprint (v5, 24 February 2026); Part I is SIAM J. Appl. Algebra Geom."
