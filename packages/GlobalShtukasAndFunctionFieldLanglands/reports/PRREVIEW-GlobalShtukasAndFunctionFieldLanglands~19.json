@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalShtukasAndFunctionFieldLanglands~19",
+  "head": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+  "pr": 7026,
+  "folder": "GlobalShtukasAndFunctionFieldLanglands",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 3102341. Checked the rewritten third Check of section 1.25. Recomputed the endomorphism ring of the constant sheaf on a countable disjoint union of points in the quotient of LO-II Remark 3.21 and Sun section 2.3: (prod Z_l)[1/l], tensored up to the union over E of (prod O_E)[1/lambda], the bounded families. Confirmed that (l^(1/n)) and (l^(-n)) are excluded. Checked that the untouched Remark of 1.25 stays consistent. Read the two source locators in the text. Resolved the four supplier citations of 1.25 on main and at the Mathlib pin. Compared the merge-base README layer by layer: nothing removed. Checked open PRs #6711 (identical README) and #5417 (merges cleanly). Read the three closest roadmaps' scope: nothing shared. Ran the automatic checks (all passed) and the dependency check (0 problems). Suggested.lean elaborates with no message. Venues of VL, LL and YZ-I verified via Crossref.",
+  "text": "c2357fddfa27d55f",
+  "supplier_gaps": "add"
+ }
+}
