@@ -61,9 +61,12 @@ moduli.
   §1.19, locally of finite type over K. It has affine geometric stabilisers when every stabiliser
   group of a K-point is affine (JOY06 Definition 2.4, p. 4). F(K) is the set of isomorphism classes
   of K-points.
-- **Euler characteristics.** χ(Y) of a finite-type K-scheme is Σ(−1)ⁱ dim H^i_c(Y, ℚ_ℓ), the
-  compactly supported étale cohomology of EtaleCohomologyFoundations F.2.5. Over ℂ it equals the
-  compactly supported and the ordinary topological Euler characteristic of Y^an.
+- **Euler characteristics.** χ(Y) of a separated finite-type K-scheme is Σ(−1)ⁱ dim H^i_c(Y, ℚ_ℓ),
+  the rational compactly supported étale cohomology of EtaleCohomologyFoundations F.4.5, where each
+  H^i_c(Y, ℚ_ℓ) is finite-dimensional and only finitely many are nonzero. It is the rationalisation of
+  the adic compactly supported cohomology of F.4.2–F.4.3, built from the lower-shriek functor of
+  F.2.5 on torsion coefficients. Over ℂ it equals the compactly supported and the ordinary
+  topological Euler characteristic of Y^an.
 - **Gradings.** Sheaf cohomology is graded cohomologically. Homology H_* and Borel–Moore homology are
   graded homologically, with H^BM_n = (H^n_c)^∨ (DAV24 §2.3, p. 15). A smooth stack 𝔛 has its
   fundamental class in H^BM_(2 dim 𝔛).
@@ -78,8 +81,9 @@ moduli.
 - **Quadratic normal forms.** The normal quadratic form q_UV of an embedding of critical charts is
   normalised so that z² has q = dz⊗dz, half its Hessian (JOY15 Proposition 2.25, (2.17), pp. 18–19).
 - **Square roots.** A square root of a line bundle L is a line bundle M with an isomorphism
-  M⊗M ≅ L. The principal ℤ/2-bundle comparing two square roots is the μ₂-torsor of
-  SchemeAndStackFoundations §2.11. Its rank-one local system L_Q is characterised by
+  M⊗M ≅ L. The principal ℤ/2-bundle comparing two square roots is a μ₂-torsor in the sense of
+  SchemeAndStackFoundations §1.15; §2.11 describes its class by a line bundle with a trivialised
+  square. Its rank-one local system L_Q is characterised by
   π_*ℚ_Q ≅ ℚ ⊕ L_Q (BBDJS15 Definition 2.9, p. 10).
 - **Euler forms.** χ(E, F) = Σ(−1)ⁱ dim Ext^i(E, F). For a quiver Q with a_ij arrows from i to j,
   χ_Q(γ, δ) = Σ_i γ_i δ_i − Σ_(i,j) a_ij γ_i δ_j (KS11 §2.2, p. 10).
@@ -126,7 +130,9 @@ Definition 4.8, pp. 14–15; Definition 5.1, pp. 19–20; Definition 5.5, p. 22)
   CF^na(ψ∘φ) = CF^na(ψ)∘CF^na(φ) (JOY06 Theorem 4.9, p. 15, cited).
 
 *Needs:* SchemeAndStackFoundations §§1.18–1.21 (algebraic stacks, points, stabilisers);
-EtaleCohomologyFoundations F.2.5, F.3 (compactly supported cohomology and its finiteness).
+EtaleCohomologyFoundations F.2.5 (the lower-shriek functor on torsion coefficients), F.4.2–F.4.3
+(adic compactly supported cohomology), F.4.5 (rational coefficients and finite-dimensional
+H^i_c(Y, ℚ_ℓ)).
 
 **Checks.**
 
@@ -388,8 +394,8 @@ Definition 2.26 with (2.27), p. 20; Theorem 2.28, p. 21; Definition 2.31, pp. 22
   canonical κ_x : K_(X,s)|_x ≅ (Λ^top T^*_x X)^⊗2 (JOY15 (2.31)).
 - **Orientations.** An orientation is a square root K^(1/2) of K_(X,s). For a chart, Q_(R,U,f,i) is
   the principal ℤ/2-bundle of local isomorphisms α : K^(1/2)|_(R_red) → i^*(K_U)|_(R_red) with
-  α⊗α = ι_(R,U,f,i). It is the μ₂-torsor of SchemeAndStackFoundations §2.11 comparing two square
-  roots.
+  α⊗α = ι_(R,U,f,i). It is the μ₂-torsor (SchemeAndStackFoundations §1.15) comparing two square
+  roots, whose class §2.11 describes by a line bundle with a trivialised square.
 - **The comparison Λ_Φ.** For an embedding Φ : (R, U, f, i) ↪ (S, V, g, j), the isomorphism of
   principal ℤ/2-bundles Λ_Φ : Q_(S,V,g,j)|_R ≅ P_Φ ⊗_(ℤ/2) Q_(R,U,f,i) sends the section given by β
   to the one given by (γ, α) exactly when β = γ∘α. Such a β exists, since
@@ -402,7 +408,8 @@ Definition 2.26 with (2.27), p. 20; Theorem 2.28, p. 21; Definition 2.31, pp. 22
   (JOY15 Definition 2.57).
 
 *Needs:* 2.2, 2.3 (the reduced substack X_red); SchemeAndStackFoundations §1.22 (quasi-coherent
-modules and line bundles on stacks), §2.11 (μ₂-torsors); AlgebraicVectorBundles §§3.1–3.2
+modules and line bundles on stacks), §1.15 (μ₂-torsors), §2.11 (their classes);
+AlgebraicVectorBundles §§3.1–3.2
 (determinant lines); ComplexManifolds §7.5 (holomorphic canonical bundles).
 
 **Checks.**
@@ -513,12 +520,12 @@ pp. 6–7; §2.2, pp. 7–10; Definition 2.9, p. 10; §2.6, p. 17).
   T ∈ Aut(P). Verdier duality 𝔻_X is that of MixedHodgeModulesAndIrregularHodgeTheory §1.2.
 - **Principal ℤ/2-bundles.** A principal ℤ/2-bundle is a proper surjective étale π : Q → X with a
   free involution whose orbits are the fibres. Over a scheme it is a μ₂-torsor in the sense of
-  SchemeAndStackFoundations §2.11. Its local system L_Q is characterised by π_*ℚ_Q ≅ ℚ_X ⊕ L_Q.
+  SchemeAndStackFoundations §1.15. Its local system L_Q is characterised by π_*ℚ_Q ≅ ℚ_X ⊕ L_Q.
 - **Twisting.** P ⊗_(ℤ/2) Q := P ⊗ L_Q. It is perverse when P is, and T ⊗ id twists the monodromy.
 
 *Needs:* MixedHodgeModulesAndIrregularHodgeTheory §§1.2–1.3 (constructible complexes, Verdier
 duality, perverse sheaves), §1.6 (the same on complex analytic spaces); SchemeAndStackFoundations
-§2.11 (μ₂-torsors).
+§1.15 (μ₂-torsors).
 
 **Checks.**
 
@@ -822,8 +829,10 @@ Let m, n, d ≥ 0 and A = k⟨x₁, …, x_m⟩ (REI05 Definition 1.1, p. 2; Lem
   for m = 0 and d ≥ 2, as k has no left ideal of codimension d ≥ 2.
 - NHilb_(1,d) ≅ 𝔸^d: a stable (v, X) is isomorphic to multiplication by t on k[t]/(χ_X) with
   v = 1, so it is classified by the characteristic polynomial. This agrees with
-  Hilb^d(𝔸¹) = 𝔸^d.
-- For m = 3, the commuting locus of NHilb_(3,d) is Hilb^d(𝔸³). Its identification with
+  Hilb^d(𝔸¹) = 𝔸^d, the open subscheme of Hilb^d(ℙ¹) = ℙ^d of length-d subschemes missing ∞.
+- For m = 3, the commuting locus of NHilb_(3,d) is Hilb^d(𝔸³), the open subscheme of the Hilbert
+  scheme Hilb^d(ℙ³) of SchemeAndStackFoundations §4.14 of length-d subschemes contained in 𝔸³
+  (§4.14 is stated for projective schemes, and 𝔸³ is not one). Its identification with
   Crit(Tr W) is cited (PT24C3 §2.10).
 
 ### 4.4 The moduli stack of perfect complexes
@@ -897,8 +906,15 @@ Definition 2.3, pp. 14–16; DM20 §2.2 with Propositions 2.16 and 2.17, pp. 20�
   étale covers Spec(B ⊗_A A′) → Spec B of the affine schemes over Spec A, identifies the
   realisation of P_A ×_(Spec A) colim Spec A′_• both with that of P_A and with (Spec A)^an. This
   covers the atlas S → [S/G] of a quotient stack, S a scheme and G an algebraic group, whose Čech
-  nerve is (G^n × S)_(n≥0); it gives (S^an × EG^an)/G^an. For a general Artin stack the fibre
-  products U ×_𝔛 U are algebraic spaces, and this description is not asserted.
+  nerve is (G^n × S)_(n≥0); it gives (S^an × EG^an)/G^an, for EG^an → BG^an the universal principal
+  bundle of the Hausdorff topological group G^an (CharacteristicClasses C1.1b). The principal charts
+  and the partition of unity of C1.1b, pulled back along (S^an × EG^an)/G^an → BG^an, give local
+  sections of S^an × EG^an → (S^an × EG^an)/G^an, whose Čech nerve is (G^n × S)^an × EG^an. As in the
+  route of EtaleHomotopyTypes §5.4, the barycentric construction of Orbifolds §4.3 identifies the fat
+  realisation of this nerve with (S^an × EG^an)/G^an. Its projection to (G^n × S)^an is a levelwise
+  weak equivalence, since EG^an has vanishing homotopy groups (C1.1b), and the fat realisation
+  preserves it (Orbifolds §4.9, the lemma on proper simplicial spaces). For a general Artin stack the
+  fibre products U ×_𝔛 U are algebraic spaces, and this description is not asserted.
 - **Homology.** H_*(𝔛) = H_*(𝔛^top; ℚ) and H^*(𝔛) = H^*(𝔛^top; ℚ), singular homology and
   cohomology.
 - **Chern classes.** A perfect complex E on 𝔛 is a map 𝔛 → Perf. Its realisation composed with
@@ -941,8 +957,10 @@ Definition 2.3, pp. 14–16; DM20 §2.2 with Propositions 2.16 and 2.17, pp. 20�
 
 *Needs:* 3.4 (perverse sheaves on stacks); 4.4 (the stack M_X); QuasicoherentSheavesOnPrestacks §2.1
 (points of a prestack); EtaleHomotopyTypes §5.2 (Betti realisation), §5.4 (Betti descent for smooth
-surjections); AlgebraicTopology Layers 2 and 6 (singular homology and cohomology), §8.8 (classifying
-spaces); CharacteristicClasses C3.2 (Chern classes), C5.2 (cohomology of BU(n)); TopologicalKTheory
+surjections); AlgebraicTopology Layers 2 and 6 (singular homology and cohomology); Orbifolds §4.3
+(realisation descent from local sections and a partition of unity), §4.9 (the lemma on proper
+simplicial spaces); CharacteristicClasses C1.1b (universal principal bundles of Hausdorff
+topological groups), C3.2 (Chern classes), C5.2 (cohomology of BU(n)); TopologicalKTheory
 T2 (BU × ℤ); MixedHodgeModulesAndIrregularHodgeTheory §1.2 (rational compactly supported cohomology
 of S^an, supports and proper pushforward), §1.3 (perverse cohomology), §1.7 (flat pullback, for
 operations on approximations).
@@ -951,6 +969,10 @@ operations on approximations).
 
 - B𝔾_m^top ≃ ℂP^∞, so H^*(B𝔾_m) = ℚ[t] with deg t = 2. H^*(BGL_n) = ℚ[x₁, …, x_n]^(S_n), the
   symmetric polynomials with deg x_i = 2.
+- The universal bundle must be that of the topological group ℂ^×: S¹ ⊂ ℂ^× is a homotopy
+  equivalence and C1.1b computes B_join(S¹) = ℂP^∞. The classifying space of ℂ^× as a discrete group
+  is a K(ℂ^×, 1), with H¹(−; ℚ) = Hom(ℂ^×, ℚ) ≠ 0, since ℂ^× = S¹ × ℝ_(>0) and ℝ_(>0) ≅ ℝ is a
+  nonzero ℚ-vector space; so it is not B𝔾_m^top.
 - For a variety S these are the usual homology and Borel–Moore homology of S^an. Spec ℂ[x]/(x²) has
   the realisation of a point.
 - For G connected, H^BM_n(BG) ≅ H^(−n−2 dim G)(BG): the approximation A′/G is smooth of dimension
@@ -980,7 +1002,7 @@ operations on approximations).
 Layer 4 depends on Layer 3, QuasicoherentSheavesOnPrestacks, EnhancedDerivedSheaves, DGAInfinity,
 DerivedModuleAlgebra, QuiverRepresentations, ZigzagPreprojective, SchemeAndStackFoundations,
 SchemeKTheoryOperations, AlgebraicModuliForArithmeticGeometry, ComplexComparisonPartII,
-EtaleHomotopyTypes, AlgebraicTopology, CharacteristicClasses, TopologicalKTheory,
+EtaleHomotopyTypes, AlgebraicTopology, Orbifolds, CharacteristicClasses, TopologicalKTheory,
 MixedHodgeModulesAndIrregularHodgeTheory and Tau Ceti.
 
 ## Layer 5: Stability and semistable moduli
@@ -1016,7 +1038,7 @@ the agreement Check).
   times the reduced Hilbert function of MinimalModelProgramDictionary §7.3, a constant independent
   of F. Both stabilities agree on torsion-free sheaves.
 - On a curve C with a point p, O_C ⊕ O_p is not pure. Its subsheaf O_p has τ = 1, of degree 0,
-  which is larger than τ(O_C ⊕ O_p), of degree 1. So O_p destabilises it.
+  which is larger than τ of the quotient O_C, of degree 1. So O_p destabilises it.
 - A line bundle L on an integral projective curve is stable. For 0 ≠ F ⊊ L, the quotient is a
   nonzero torsion sheaf, so χ(F(n)) < χ(L(n)) with equal leading coefficients.
 - For X integral, O_X ⊕ O_X is semistable and not stable. It is pure; a nonzero subsheaf of rank one
@@ -1224,7 +1246,8 @@ normalisers and Weyl groups of tori).
 - [(R, ρ)] ↦ χ^na(R), with χ^na of 0.1, is defined on S̲F̲(Spec K) but does not descend to
   K(St/K). The maps pt → B𝔾_m and 𝔾_m × B𝔾_m → B𝔾_m are Zariski fibrations with fibre 𝔾_m, so
   [pt] = [𝔾_m × B𝔾_m] in K(St/K), while χ^na gives 1 and 0. B𝔾_m → Spec K is not representable,
-  so these classes lie in S̲F̲(Spec K) and not in SF(Spec K).
+  so [𝔾_m × B𝔾_m] is a generator of S̲F̲(Spec K) and not of SF(Spec K), and the relation is not a
+  relation among generators of SF(Spec K).
 - For R = U × [Spec K/𝔾_m^k] with U quasi-projective, take X = U with trivial action and
   G = T_G = 𝔾_m^k. Then W = 1, X^t = U and C_G(t) = G for all t, so Π^vi_n[(R, ρ)] =
   μ_n(T_G)·[(R, ρ)], which is [(R, ρ)] for n = k and 0 otherwise.
@@ -2325,7 +2348,7 @@ quasi-projectivity (REI05 p. 2).
   stacks and line bundles with a section; §1.22 quasi-coherent modules on stacks; §1.22a flat base
   change of their pushforward (7.2).
 - §2.6 quasi-coherent cohomology, with flat base change and the fibre-dimension bound used in 7.2;
-  §2.11 μ_n-torsors; §2.18 derived categories.
+  §2.11 the Kummer sequence and the classes of μ_n-torsors; §2.18 derived categories.
 - §3.4 divisor classes; §4.14 Hilbert and Quot schemes.
 - §5.2 proper pushforward and degree; §5.4 Chern classes; §5.5 normal cones; §5.8 Chern character,
   Todd class and Riemann–Roch; §5.10 surfaces.
@@ -2365,8 +2388,7 @@ quasi-projectivity (REI05 p. 2).
 
 ### From TauCetiRoadmap.EtaleHomotopyTypes
 
-- §5.2 Betti realisation of simplicial varieties; §5.3a Betti descent for smooth surjections of
-  smooth quasi-projective varieties.
+- §5.2 Betti realisation of simplicial varieties.
 - §5.4 Betti descent along smooth surjections: for a smooth surjection U → V of complex schemes
   locally of finite type, with V separated and of finite type, the realisation of the Čech nerve of
   U^an → V^an is equivalent to V^an. Used by 4.5, whose targets are affine.
@@ -2385,7 +2407,10 @@ quasi-projectivity (REI05 p. 2).
 ### From TauCetiRoadmap.NashBlowups and TauCetiRoadmap.EtaleCohomologyFoundations
 
 - NashBlowups §2.1 the Nash blow-up and Nash cotangent bundle; §2.2 properness (0.2).
-- EtaleCohomologyFoundations F.2.5 compactly supported cohomology; F.3 finiteness (0.1).
+- EtaleCohomologyFoundations F.2.5 the lower-shriek functor and compactly supported cohomology on
+  torsion coefficients; F.4.2–F.4.3 adic compactly supported cohomology; F.4.5 rational
+  coefficients, with finite-dimensional H^i_c on separated schemes of finite type over a separably
+  closed field (0.1).
 
 ### From TauCetiRoadmap.ComplexComparisonPartII and TauCetiRoadmap.ComplexManifolds
 
@@ -2425,10 +2450,14 @@ quasi-projectivity (REI05 p. 2).
 
 ### From other roadmaps
 
-- AlgebraicTopology Layers 2 and 6 singular homology, cohomology, cap products and duality; §8.8
-  classifying spaces (4.5, 7.1, 11.3).
-- CharacteristicClasses C3.2 Chern classes, C5.2 Borel's theorem, C6.2 the Chern character (4.5,
-  9.2, 11.3).
+- AlgebraicTopology Layers 2 and 6 singular homology, cohomology, cap products and duality (4.5,
+  7.1, 11.3).
+- Orbifolds §4.3 realisation descent for a Čech nerve from local sections and a subordinate
+  partition of unity; §4.9 the lemma on proper simplicial spaces (4.5).
+- CharacteristicClasses C1.1b the universal principal bundle EG → B_join(G) of a Hausdorff
+  topological group, with vanishing homotopy groups of EG, principal charts and a partition of unity
+  on B_join(G) (4.5); C3.2 Chern classes, C5.2 Borel's theorem, C6.2 the Chern character (4.5, 9.2,
+  11.3).
 - TopologicalKTheory T2 K-rings and BU × ℤ, T3 relative K-theory (4.5, 11.3).
 - AlgebraicVectorBundles §§3.1–3.2 determinants (2.4, 10.3).
 - ComplexKahlerGeometry §1.3 the exterior derivative of type forms and their pullback along
