@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-UnipotentCharacterSheavesOverFiniteFields~2",
+  "head": "4da4f0bd5e90e78ee7cfc631c8e2effa377c23ff",
+  "pr": 6792,
+  "folder": "UnipotentCharacterSheavesOverFiniteFields",
+  "date": "2026-12-17",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "Full review. All 15 sampled sections and the headline theorems read against the TeX source and PDF text of arXiv:1006.2476v3 (all 52 distinct labels resolve); Boyarchenko 2010 Theorems 2.5 and 7.1 read in arXiv:0712.2614v4. Every cross-roadmap citation of the 18 sections resolved in 8 roadmaps (two do not state what is used). Dependency check: 0 problems. Suggested.lean elaborates with three sorry warnings and one deprecated-import warning; each of its three theorems closes with one simp on a scratch copy. Automatic checks: TeX syntax, a pull-request number and the import warning are real and reported as format notes or a small correction; none set aside. Findings: unowned inputs from Boyarchenko 2010 (R01), Lang's theorem re-planned against ReductiveGroupsPartII RG2.3.7 (R02), sections 0.1-0.2 and 3.3 re-plan the same pull request's supplier additions (R03), two citations to sections that do not state what is used (R04).",
+  "text": "1167a6433b06ecc7",
+  "supplier_gaps": "add"
+ }
+}
