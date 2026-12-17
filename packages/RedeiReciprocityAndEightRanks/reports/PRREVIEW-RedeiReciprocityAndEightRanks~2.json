@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RedeiReciprocityAndEightRanks~2",
+  "head": "56298b1552d55c0439dc9dbb883bc5140578badd",
+  "pr": 7019,
+  "folder": "RedeiReciprocityAndEightRanks",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 30 changed lines since cb36662; all six remarks of the previous review repaired (the Pell remark without its locator); the new negative-Pell paragraph of 5.2 recomputed (D = 505: period of sqrt(505) is 4, fundamental unit 809 + 36 sqrt(505) of norm 1, both quartic symbols 0, narrow class group cyclic of order 8) and the necessity claim tested on 126 radicands below 4000; the m = 1 case of 4.4, the renamed dyadic lemma of 3.2 and the 5.2 route without 3.5 checked; 28 locators of [St] checked against arXiv v3 (sample targets 3.2, 4.4, 5.2 and the whole References entry); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 13 sorry warnings only",
+  "text": "7dbcec446c3ddb4f",
+  "supplier_gaps": "add"
+ }
+}
