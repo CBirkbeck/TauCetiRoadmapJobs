@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GradedCentresAndHQFTComparison~1",
+  "head": "56fc70a8c92c7e4e711a6705234bed41e6ac32fd",
+  "pr": 6725,
+  "folder": "GradedCentresAndHQFTComparison",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. All eleven sampled sections checked against arXiv:1208.5696v1, 1202.6292v2, 1303.1331v1, 1911.10257v1 at their locators (46 locators); controls of 1.1, Gauss sums and the S3->C2 dimensions recomputed; 16 supplier citations resolved on main and at the open heads of #6675, #6681, #6718; overlap read against #6715 and #6794; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry the only warning and its one theorem closes by a one-line simp. Not read: Turaev's HQFT book Ch. VII, the Turaev-Virelizier monograph, Mueger Thm 1.2.",
+  "text": "c0a2e5e6295e60d6",
+  "supplier_gaps": "add"
+ }
+}
