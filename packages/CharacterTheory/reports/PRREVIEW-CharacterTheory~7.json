@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CharacterTheory~7",
+  "head": "9c01d3b76a049491d3581c679c1fd35e8501a34e",
+  "pr": 6792,
+  "folder": "RepresentationTheory/CharacterTheory",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 88 changed lines since 54914d7. Checked: the three added sections (3.9, 3.10, 4.7) against Boyarchenko arXiv:1006.2476v3 (Definitions 2.1-2.6, Remark 2.7, Example 2.8, Remark 1.11, Propositions A.7-A.9, A.11, A.12, identity (A.11)); the sampled targets 3.9 and 4.7 fall in the change, the other sampled sections are untouched; statements and Checks recomputed (S3 with an inner automorphism of order 3 fixes the twisted-conjugation convention); one cross-roadmap citation resolved (InductionRestriction 0.1 does not state what 4.7 uses; the pinned Tau Ceti monomiality theorem does); WeilConjectures 1.7 on main owns finite groupoid mass; dependency check 0 problems, also with the WeilConjectures citation added on a copy; Suggested.lean unchanged and elaborates with sorry warnings only; no layer or item removed. Automatic checks: the TeX hits and the two Lean form hits are real and are format notes (the Lean ones in untouched text); none set aside.",
+  "text": "1167a6433b06ecc7",
+  "supplier_gaps": "add"
+ }
+}
