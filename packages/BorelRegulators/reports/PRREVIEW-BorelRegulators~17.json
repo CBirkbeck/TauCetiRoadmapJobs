@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelRegulators~17",
+  "head": "07d4593f5b35e8840c0e7734e6af44fd6c506d0f",
+  "pr": 4856,
+  "folder": "BorelRegulators",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "incremental re-review of 50 changed lines since 05a3627: the change is the generated STATUS.md and PROGRESS.md from the merge of main; README and Suggested.lean unchanged. Checked: the five previous format notes (one repaired by the regenerated status page, four carried); the scope tests in full (the previous report had no Scope line); 7 cross-roadmap citations resolved at this head; two pinned Tau Ceti declarations opened, giving two small corrections (the leading-term theorem of 1.3 and the divisibility of gap:splitting-degree-index are proved at the pin); the title and quoted description against the diff (51 READMEs, 13 Lean files, 28 consumers hold; the count 182 against 187 removed contract paragraphs is a question for the author); adversarial rows with computed values for 5 statements; dependency check 0 problems; automatic checks all pass; Suggested.lean elaborates with four sorry warnings only. The seeded sample falls in no changed passage.",
+  "text": "eb3e68492acf729c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "07d4593f5b35e8840c0e7734e6af44fd6c506d0f",
+   "head": "8d7ec26df4be0702c40e520caf7993b847ba2989",
+   "findings": 2,
+   "lines": 51,
+   "folders": [
+    "BorelRegulators"
+   ],
+   "corrections": true
+  }
+ }
+}
