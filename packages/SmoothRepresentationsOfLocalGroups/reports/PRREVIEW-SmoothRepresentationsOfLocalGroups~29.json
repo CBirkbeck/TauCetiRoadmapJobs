@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroups~29",
+  "head": "1fc8d0f4efda64b98cbd628a74b8d7cc8e5fd848",
+  "pr": 4856,
+  "folder": "SmoothRepresentationsOfLocalGroups",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 97 changed lines since 7ca2867: the merge of main (its SR.5.4 with the generated progress and status files) and the renumbering of this pull request's two Layer SR.5 units to SR.5.5 and SR.5.6. Every occurrence of SR.5.4-SR.5.6 at this head, on main and at the open heads was read and matches its unit; SR.5.4 is main's text; no layer or item of main removed. Scope check made in full for the four added units (venues of Cas80 and BZ77 read on Numdam). No seeded-sample target lies in a changed passage. The pull request's title and description were read in full against this head and agree. Automatic checks passed; dependency check 0 problems; Suggested.lean elaborates with 12 sorry warnings and no error.",
+  "text": "eb3e68492acf729c",
+  "supplier_gaps": "add"
+ }
+}
