@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuantumCircuitsAndFaultTolerance~1",
+  "head": "d1860fdf049f3837c3b7454a6d624c82ea2d8d3d",
+  "pr": 6810,
+  "folder": "QuantumCircuitsAndFaultTolerance",
+  "date": "2026-12-17",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. All 14 sampled sections read against Aharonov-Ben-Or (arXiv quant-ph/9906129v1) and Dawson-Nielsen (arXiv quant-ph/0505030v2): 29 locators checked, statements agree, commutator sign correction confirmed. 15 supplier section citations resolved on main (6 QuantumErrorCorrection sections are qubit-only). Duplication found against OperatorIdeals OI-B47, TraceInequalitiesAndQuantumEntropy and TauCeti.matrixLpGauge. Suggested.lean elaborates (sorry only); one-tactic probe closes compilation_threshold_transfer; a Solovay-Kitaev statement elaborates on Mathlib carriers. Dependency check: 0 problems. Automatic checks all passed; none set aside.",
+  "text": "3095ed477136166d",
+  "supplier_gaps": "add"
+ }
+}
