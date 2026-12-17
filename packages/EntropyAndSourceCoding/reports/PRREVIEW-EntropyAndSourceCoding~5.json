@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropyAndSourceCoding~5",
+  "head": "578e74408747ffdecbb5817f5918375a12923a07",
+  "pr": 7099,
+  "folder": "EntropyAndSourceCoding",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 44 changed lines since 81c55ec. Checked the supplier addition §1.4 (the equality case of relabelling) and its declaration labelEntropy_comp_le_and_eq_iff: statement, both directions of the iff, route and three Checks recomputed (plus 20,000 random laws, no counterexample); placement and id at the end of Layer 1; supplier citation ProbabilisticAndMetricNumberTheory §5.1a resolved on main; no owner in Mathlib, Tau Ceti (only the injective case and the inequality half in partition-entropy form) or another roadmap; the consumer's use in EntropyProfilesAndGaussianModels 3.2 is covered. Elaboration: 16 sorry warnings only, and a probe merged with the open revision #6731 elaborates; one-tactic probe does not close the new theorem. Automatic checks all passed; dependency check 0 problems. Seeded sample: only 1.4 falls in changed text and it carries no locator; Polyanskiy-Wu not fetchable. Previous report concerned #6731's text, none of it in this head.",
+  "text": "85e5a3dc457f6861",
+  "supplier_gaps": "add"
+ }
+}
