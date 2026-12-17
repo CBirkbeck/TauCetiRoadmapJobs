@@ -252763,10 +252763,42 @@
    "reported": "2026-12-16",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36674#issuecomment-7789234165"
+  },
+  {
+   "kind": "error",
+   "source": "JOY15",
+   "locator": "Theorem 2.1 (a), pp. 8–9, with the conventions of p. 6",
+   "says": "the sheaf splits as constants plus the sections vanishing on the reduction over every algebraically closed field of characteristic not 2",
+   "should": "assume characteristic 0, since in characteristic p the function x^p on the affine line is a section outside the sum",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "REV-PKG-DonaldsonThomasTheoryDictionary~2",
+   "board_pr": 36674,
+   "head": "78615ff",
+   "reported": "2026-12-17",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36674#issuecomment-7791543084"
+  },
+  {
+   "kind": "gap",
+   "source": "JOY21",
+   "locator": "Definition 4.1, p. 68",
+   "says": "a graded vertex algebra satisfies the vacuum, creation and weak-commutativity axioms",
+   "should": "add translation covariance of the state-field map, which the three do not imply",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "REV-PKG-DonaldsonThomasTheoryDictionary~2",
+   "board_pr": 36674,
+   "head": "78615ff",
+   "reported": "2026-12-17",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36674#issuecomment-7791543084"
   }
  ],
- "scanned_to": "2026-12-16T23:30:02Z",
- "updated": "2026-12-16T23:36:14Z",
+ "scanned_to": "2026-12-17T01:20:54Z",
+ "updated": "2026-12-17T01:22:53Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
