@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LubinTateFormalModulesAndQuasiCanonicalLifts~25",
+  "head": "098b1a9539a4425be9504d65183ccab8993ce7ab",
+  "pr": 6704,
+  "folder": "LubinTateFormalModulesAndQuasiCanonicalLifts",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 251 changed lines since 2eed295. Checked the three new sections (4.2a, 4.2b, 4.3a) and the two repairs since the previous review: R02 repaired (FormalLagrangeInversion §3.2 cited, resolved on main), C01 repaired (PowerSeries.log and its two identities exist at the pin), R01 deferred (D01 stands). Seeded sample where it falls in the change: 4.2a reread against Haz79 (2.1)-(2.8). Adversarial table with computed values for p = 2, 3, 5; 8 supplier citations resolved on main. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks all passed; elaboration gives 8 sorry warnings only. One small correction: the description does not name the new supplier and says this folder's text is unchanged from #3027. K81 unread (human reviewers).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Once this merges, `main` has two owners for the Dieudonné–Dwork lemma in several variables, the corresponding case of the functional-equation lemma and the quasi-logarithm `g₀`: these new sections, an",
+    "where": "HodgeTateLatticesAndLubinTateLogarithms README, ownership line and items 3.2–3.4",
+    "raised": "PRREVIEW-LubinTateFormalModulesAndQuasiCanonicalLifts~24"
+   }
+  ],
+  "text": "35de10f3905d7d77",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "098b1a9539a4425be9504d65183ccab8993ce7ab",
+   "head": "098b1a9539a4425be9504d65183ccab8993ce7ab",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
