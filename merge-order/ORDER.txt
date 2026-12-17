@@ -3,6 +3,7 @@ RamificationOfCompleteDiscretelyValuedFields
 KacMoody
 LefschetzPencilsAndVanishingCyclesPartII
 VonNeumannAlgebras
+ContinuousRankLatticesAndFiltrations
 EllipticCohomology
 CStarAlgebras
 HilbertModules
