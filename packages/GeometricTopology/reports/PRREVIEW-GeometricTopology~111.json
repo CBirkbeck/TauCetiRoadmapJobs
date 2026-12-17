@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~111",
+  "head": "4c201a8fbdfe0956ec79f628d4f7187297a9a403",
+  "pr": 6794,
+  "folder": "GeometricTopology",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 151 changed lines since bca30b5. Checked the three added sections (1.7.3, 1.7.4, 9.3.1), their Checks and formulas against Andersen-Ueno, Andersen-Petersen, Gilmer-Masbaum and Bakalov-Kirillov (14 locators read), all 7 cross-roadmap citations, the record (no layer or line removed), the description, and the elaboration of Suggested.lean (exit 0, 38 sorry warnings). R01 (P2): the new sections cite AlgebraicTopology and CotangentLagrangian, both consumers of this roadmap (layer cycle Layer 1 <-> AlgebraicTopology Layer 6). R02 (P2): the 2-cell list of 9.3.1 omits the symmetry relation of the F-move. The seeded sample falls in no changed passage. Automatic checks all passed; one inherited gap (C04); the dependency check printed 0 problems.",
+  "text": "cc7a53c904214d78",
+  "supplier_gaps": "add"
+ }
+}
