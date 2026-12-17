@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WaveEquationsOnLorentzianManifolds~6",
+  "head": "1c0c435c5e22d04ea3ad03c448dbcec9b8cbb525",
+  "pr": 6692,
+  "folder": "WaveEquationsOnLorentzianManifolds",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 5 changed lines since 7c26380. Checked: the sentence added to Downstream consumers against EinsteinEvolutionAndBlackHolesDictionary at this head (Conventions and §1.3 in its Layers 1 and 3, §§10.2 and 10.4 in its §1.2, §§11.1–11.3 in its §§5.1 and 5.4; signs, the trace (1 − N/4)F² and the radiation-field factor recomputed); the one changed comment line of Suggested.lean (no declaration changed; elaborates with 20 sorry warnings only); the title and description against this head (no sentence contradicted, no change unstated; the five named suppliers are on main; nothing outside the two folders changes). The previous report had no finding; its C01 (consumers list) is repaired, its C02, C03, N01, N02 on untouched text are carried as C01, C02, N01, N02. Seeded sample checked where it meets the change (§§10.4, 11.1–11.3). Automatic checks all pass; dependency check 0 problems. Hawking–Ellis Ch. 4, §10.4's only locator, not readable.",
+  "text": "562c0d9b0e76b1fb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1c0c435c5e22d04ea3ad03c448dbcec9b8cbb525",
+   "head": "1c0c435c5e22d04ea3ad03c448dbcec9b8cbb525",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: a pull request that revises WaveEquationsOnLorentzianManifolds should make README §3.3 (line 483) cite Bär, Ginoux and Pfäffle, equation (2.13), for the partial-sum identity, and §6.3 (line 789) ",
+    "where": "a separate pull request revising WaveEquationsOnLorentzianManifolds §3.3 and §6.3 locators",
+    "raised": "PRREVIEW-WaveEquationsOnLorentzianManifolds~6"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: a pull request that revises WaveEquationsOnLorentzianManifolds should change three citations of Sbierski 2015.",
+    "where": "a separate pull request revising WaveEquationsOnLorentzianManifolds §§12.1–12.3 locators",
+    "raised": "PRREVIEW-WaveEquationsOnLorentzianManifolds~6"
+   }
+  ]
+ }
+}
