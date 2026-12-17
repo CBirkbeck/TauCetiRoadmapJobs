@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassFieldTheory~89",
+  "head": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+  "pr": 7026,
+  "folder": "ClassFieldTheory",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 37 changed lines since 3102341. Checked the changed passages of 7.2 and 11.3 and the supplier-table rows against the pinned Tau Ceti declarations (12 opened, with a scratch probe), 6 Milne locators of the seeded sample falling in the change, 8 cross-roadmap citations, the dependency check (0 problems), the elaboration of Suggested.lean (10 sorry warnings only) and the automatic checks (all passed). Head unchanged since the previous review; its small correction on the index hypothesis of hilbertSymbolHom stands.",
+  "text": "c2357fddfa27d55f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+   "head": "bd5bda22deefba7c06c387a9bbfad4b66a741db4",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "ClassFieldTheory"
+   ],
+   "corrections": true,
+   "onto": "4edfe06588ddb7240fda054f816678a25343be47"
+  }
+ }
+}
