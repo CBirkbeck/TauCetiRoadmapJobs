@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableHomotopyKTheory~30",
+  "head": "ecc8e16fea3c276f6b3b7bb15c2455fd8b675b8b",
+  "pr": 6704,
+  "folder": "StableHomotopyKTheory",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 27 changed lines since 2eed295. Checked §4.24a, its Dependencies, scope and contract sentences and the three new references; L_k and R_j recomputed for k, j <= 20; Cartan exposé 11 Théorème 2 and its new reference entry read against the Numdam text; sample 3.33 (Weibel IV Ex. 1.9) verified, the other sampled targets lie in unaffected text; five cross-roadmap citations resolved on main; previous N01 repaired, R01 deferred (D01 stands); automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 11 sorry warnings only; Arlettaz 2000 and 1991 not readable.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Once this pull request merges, `main` has two owners of the bound on the kernel of the Hurewicz map Kₘ(R) → Hₘ(GL(R);ℤ)",
+    "where": "BernoulliBoundsForClassGroupEigenspaces 9.8: cite StableHomotopyKTheory §4.24a for (a), in this pull request",
+    "raised": "PRREVIEW-StableHomotopyKTheory~29"
+   }
+  ],
+  "text": "6e8f0745a29713e4",
+  "supplier_gaps": "add"
+ }
+}
