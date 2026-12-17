@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~44",
+  "head": "907b156314ee281d960aa1d4ec0eb26f7e47d07c",
+  "pr": 6704,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 2eed295. Checked the three changed sentences (README §4.4, Layer 4 Dependencies, supplier contract) against PhiGammaModulesAndIwasawaCohomology §§6.0, 6.1, 6.4a at this head and against Berger 2004 Thm III.4.4 and Cor. III.4.5 (p. 22) and the errata as linked (9 December 2026); recomputed the filtration and Frobenius on Q_p(-h). Folder unchanged since the previous review's head; its one small correction is carried as C01; C02 and C03 (the second in untouched text) concern the errata's section numbers. No seeded-sample target lies in changed text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with one sorry warning; merges with main cleanly.",
+  "text": "306b3d0f73473d54",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "907b156314ee281d960aa1d4ec0eb26f7e47d07c",
+   "head": "5a1ec26038257d6534827e9e3ec5a250dee7d43f",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "PadicHodgeTheory"
+   ],
+   "corrections": true,
+   "onto": "d79607c4cfb0899920aa12f767f035f0a2ebc033"
+  }
+ }
+}
