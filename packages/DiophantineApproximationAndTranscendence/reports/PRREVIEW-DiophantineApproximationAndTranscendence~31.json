@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiophantineApproximationAndTranscendence~31",
+  "head": "750d48d95946c2896885005afa01b47932144e52",
+  "pr": 6706,
+  "folder": "DiophantineApproximationAndTranscendence",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 117 changed lines since 2eed295. Checked the three new sections (2.5a-2.5c) with their Checks and routes by computed instances, 8 of 8 changed locators in Roy-Thunder and Gaudron at the text (seeded targets 2.5a and 2.5c fall in the change), the four new Lean declarations (elaboration: sorry the only warning; #check of each; one-tactic probe leaves both theorems open), the Tau Ceti names at the pin, the two GlobalNumberFields citations, the dependency check (0 problems), the automatic checks (all passed) and the pull request's text. Previous R01 is deferred (D01, stands). Two small corrections: the description omits that section 1.3a of #3027 is left out; untouched text names a Tau Ceti lemma absent at the pin.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Each of the four new sections restates an object that a roadmap on `main` already owns, and this part does not change those owners",
+    "where": "AdelicHeightsAndSuccessiveMinima §2.5a and SlopesOfHermitianVectorBundles §§1.5, 1.6 cite §§2.5a–2.5c here",
+    "raised": "PRREVIEW-DiophantineApproximationAndTranscendence~30"
+   }
+  ],
+  "text": "49d2c2edcca1e412",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "750d48d95946c2896885005afa01b47932144e52",
+   "head": "750d48d95946c2896885005afa01b47932144e52",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
