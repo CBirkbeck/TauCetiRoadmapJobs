@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CotangentLagrangian~29",
+  "head": "4c201a8fbdfe0956ec79f628d4f7187297a9a403",
+  "pr": 6794,
+  "folder": "SymplecticGeometry/CotangentLagrangian",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "review of the change against main: 48 changed lines since bca30b5. Checked the new section 2.5 and the added reference line: the Maslov form, its symmetry, the Check, the four-term identity and the cocycle identity recomputed (4500 exact rational triples); Gilmer-Masbaum and Andersen-Ueno read at their locators; nine library declarations elaborated at the pins; the targeted build and the dependency check pass (0 problems). Two P2 findings: the index is the inertia index of WrappedFukayaCategoriesDictionary 9.4 on main (two owners, mu = tau computed), and the opening paragraph redefines Tau Ceti's linear Lagrangian predicates recorded in 2.3.",
+  "text": "cc7a53c904214d78",
+  "supplier_gaps": "add"
+ }
+}
