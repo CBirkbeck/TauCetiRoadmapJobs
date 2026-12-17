@@ -253067,10 +253067,26 @@
    "reported": "2026-12-17",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36674#issuecomment-7794753882"
+  },
+  {
+   "kind": "gap",
+   "source": "AAC26",
+   "locator": "LSD/ClosedSubmoduleSystem.lean, the scalar condition at ℓ",
+   "says": "the condition for an arbitrary natural number ℓ",
+   "should": "require ℓ prime, since for ℓ = 4 no closed system satisfies it",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "LatticeSystemsWithRealScalingAndPlaces",
+   "job": "REV-DESIGN-LatticeSystemsWithRealScalingAndPlaces",
+   "board_pr": 37153,
+   "head": "dd65404",
+   "reported": "2026-12-17",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/37153#issuecomment-7801338112"
   }
  ],
- "scanned_to": "2026-12-17T04:09:25Z",
- "updated": "2026-12-17T04:14:22Z",
+ "scanned_to": "2026-12-17T09:23:52Z",
+ "updated": "2026-12-17T09:29:02Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
