@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialsOverFiniteFields~4",
+  "head": "bf967db7215adaf251773f77f462eb64b9de14e5",
+  "pr": 7045,
+  "folder": "PolynomialsOverFiniteFields",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 7b4b437. Checked: the one changed sentence (Scope and ownership) against PolynomialGaloisGroupsPartIII 7.2 at this head, compared line by line with the 7.2 of SolvingPolynomialEquationsByRadicals at the merge base (identical except the Needs line's citation form); the folder is unchanged since the head of the previous review, which left no finding; no roadmap file at this head still cites the dissolved roadmap; dependency check 0 problems; Suggested.lean elaborates with 37 sorry warnings and nothing else. One small correction in untouched text (3.3 names a Tau Ceti Dickson declaration and file the pin does not have). The seeded sample lies in untouched text and its sources (Lidl-Niederreiter and others) have no legal copy to read. The human reviewers' decision on the removal of SolvingPolynomialEquationsByRadicals was applied.",
+  "text": "8803e2323101cb2b",
+  "supplier_gaps": "add"
+ }
+}
