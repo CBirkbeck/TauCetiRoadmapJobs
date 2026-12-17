@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GanGrossPrasadUnitaryGroups~24",
+  "head": "1fc8d0f4efda64b98cbd628a74b8d7cc8e5fd848",
+  "pr": 4856,
+  "folder": "GanGrossPrasadUnitaryGroups",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since 05a3627: the seven lines that renumber the citations of SmoothRepresentationsOfLocalGroups (SR.5.4 to SR.5.5, SR.5.5 to SR.5.6) were resolved against the supplier at this head, with every other item of the two changed Needs lines; the seeded sample falls in no changed locator; the worker's automatic checks all passed, Suggested.lean elaborates with exit 0, the dependency check shows 0 problems; title and description read against the head (one small correction: the description lists the two new supplier units under their former ids); the previous review had no remark to carry.",
+  "text": "47c7fd170c2ef7cd",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1fc8d0f4efda64b98cbd628a74b8d7cc8e5fd848",
+   "head": "1fc8d0f4efda64b98cbd628a74b8d7cc8e5fd848",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
