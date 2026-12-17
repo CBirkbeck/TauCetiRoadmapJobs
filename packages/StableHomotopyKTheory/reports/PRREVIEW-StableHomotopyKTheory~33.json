@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableHomotopyKTheory~33",
+  "head": "ffac6c45cb453f01a83872e4c78750940462fc7d",
+  "pr": 6704,
+  "folder": "StableHomotopyKTheory",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since ecc8e16; this round checked the pull request's title and description against the folder's change and the head: the count of 19 sections in twelve roadmaps, the bullet for 4.24a, the sentence on the Cartan reference (the folder differs from #3027 by that line alone), the count of thirteen roadmaps differing from #3027, and the paragraph on BernoulliBoundsForClassGroupEigenspaces 9.8 (a) against main and #3027; all agree. Recomputed L_k and R_j of 4.24a for k up to 12. Five supplier sections resolved on main. Automatic checks passed; depcheck 0 problems; Suggested.lean elaborates with 11 sorry warnings only. Seeded sample not checked (untouched text). D01 stands (deferred). Arlettaz 2000 and 1991 not readable.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Once this pull request merges, `main` has two owners of the bound on the kernel of the Hurewicz map Kₘ(R) → Hₘ(GL(R);ℤ)",
+    "where": "BernoulliBoundsForClassGroupEigenspaces 9.8: cite StableHomotopyKTheory §4.24a for (a), in this pull request",
+    "raised": "PRREVIEW-StableHomotopyKTheory~29"
+   }
+  ],
+  "text": "1381a6f1023bc85d",
+  "supplier_gaps": "add"
+ }
+}
