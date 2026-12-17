@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TriangulatedGenerationAndDecompositionsDictionary~1",
+  "head": "030ec59ff3338253838c73939d7316d08232e7c6",
+  "pr": 6850,
+  "folder": "TriangulatedGenerationAndDecompositionsDictionary",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "All 15 numbered sections and all 20 Lean declarations checked against the README, the sources and the pinned libraries; the 9 theorems are true as stated, and removing a hypothesis gives a counterexample in three cases. 52 Check bullets and 3 worked examples recomputed, none false. 24 of 24 references opened at about 100 locators; 9 supplier roadmaps and 47 contract bullets resolved on main or at the open heads of #6482, #6567 and #6633. Suggested.lean elaborates with sorry warnings only; the dependency check reports 0 problems; nothing changes outside the folder and the DGAInfinity supplier addition. Ownership compared with TiltingTheory (#6445), RealizationAndSimpleMindedCollections (#3787), LocalizationOfDGCategories (#3788), TensorTriangularGeometryDictionary and BridgelandStability; no duplicate. No copied prose. Corrections: DGAInfinity section 5.6 collides with #6567, the WrappedFukayaCategoriesDictionary consumer is outside 9.1's generality, and two locators. One source gap recorded (DHKK2014 Prop 2.2(a)). One automatic flag set aside (dropped binders on definitions).",
+  "text": "4710552f267bd2a7",
+  "supplier_gaps": "add"
+ }
+}
