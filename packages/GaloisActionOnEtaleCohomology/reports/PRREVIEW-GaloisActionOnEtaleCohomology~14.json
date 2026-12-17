@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisActionOnEtaleCohomology~14",
+  "head": "56298b1552d55c0439dc9dbb883bc5140578badd",
+  "pr": 7019,
+  "folder": "GaloisActionOnEtaleCohomology",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 10 changed lines since cb36662. Checked the five re-pointed citations (AdicSpacesPartIV §R4.3 holds proetale-site-functoriality on main and covers the uses in §§1.1 (b) and 1.2, including the non-finite-type pr_C), every cross-roadmap item of the two changed Needs lines (15, all on main), the scope and contract bullets, the seeded-sample targets 1.1 and 1.2 (dejongvanderput1996 §3.6, printed page 36), the previous review's remarks (N01 repaired at the named lines, three layer-level citations remain; N02 and D01 stand in untouched text; N03 not applicable), and the pull request's text against the head. Automatic checks all passed; Suggested.lean elaborates with one sorry warning; depcheck 0 problems; check_sections 0 errors; no change outside the pull request's own folders; #5417 touches only metadata.toml and merges cleanly. One small correction and two format notes, all on untouched text.",
+  "text": "d226f45519a16481",
+  "supplier_gaps": "add"
+ }
+}
