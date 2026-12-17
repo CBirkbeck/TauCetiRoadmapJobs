@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~157",
+  "head": "92bb0396bfb8468d01339513423dd3992cba26b3",
+  "pr": 2450,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 169 changed lines since 3102341. Checked in full: the added sections 1.28 and 1.29 with their Checks and route, the scope, consumer and contract text, the SGA 1 reference. Sample: SGA1 VIII Prop. 7.8 (p. 174) read in the text for the sampled 1.28; the other 14 sampled targets lie in untouched, unaffected text. 16 library declarations opened at the pins, 5 cross-roadmap citations resolved. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 66 sorry warnings and no error. Since the previous head the README changed only by the merge of main. Two small corrections (description sentence on WeightedBlowUps now merged; no locator in 1.29), one format note carried.",
+  "text": "63c1989404c19730",
+  "carried": {
+   "from": "92bb0396bfb8468d01339513423dd3992cba26b3",
+   "head": "917b9c003dd8a72eeeb68f5cca4145e3d0b1fc90",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true
+  }
+ }
+}
