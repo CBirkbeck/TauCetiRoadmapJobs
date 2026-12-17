@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionAndModularData~23",
+  "head": "c690a9feb262b8a4c93c72e462af56db7c858a7b",
+  "pr": 6762,
+  "folder": "BraidedFusionAndModularData",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 25 changed lines since 8cfa2e6. Read the added section 3.4 against DGNO Theorems 3.10, 3.13, 3.14, Corollaries 3.5, 3.11 and the proofs in DGNO 3.5-3.6; computed the four statements on Vec, Rep(C2), the toric code and Fib x Fib; resolved its two supplier citations on main; checked the locators of all eleven sampled sections in EGNO and DGNO; compared the merge-base README with the head (nothing removed); dependency check 0 problems; Suggested.lean elaborates with 15 sorry warnings only; automatic checks all passed. One P2: the Needs line of 3.4 omits the inputs of the FP centralizer identity (relative centre, Morita-dual FP invariance, centre FP square, join formula). Three small corrections (Corollary 3.11 locator; overlap with the open revisions adding 4.2 and 5.5-5.6; layer placement) and two format notes.",
+  "text": "a439eb13ad274633",
+  "supplier_gaps": "add"
+ }
+}
