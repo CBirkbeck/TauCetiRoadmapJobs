@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheory~35",
+  "head": "2e1b24c0bea8f5cc138e7ea07458aa9ce42c4418",
+  "pr": 6704,
+  "folder": "ArithmeticKTheory",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 28 changed lines since 9c74256: the previous C01 and C02 are repaired (the four Tau Ceti declarations the diff names opened at the pin and compared with the README's sentences; the comparison with the l1 bound and the reworded Check recomputed), N01 and N02 carried. Title and description read against the head and against the parent pull request's head: one small correction (eleven roadmaps stated, twelve named). Scope check made in full for the added Layer 9 (Soule, J. reine angew. Math. 517, 1999; venue from Crossref). Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged, elaborates with sorry the only warning. No seeded-sample target lies in the changed passages.",
+  "text": "28dfae17e45268f8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2e1b24c0bea8f5cc138e7ea07458aa9ce42c4418",
+   "head": "2e1b24c0bea8f5cc138e7ea07458aa9ce42c4418",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d69410d8ad9d9bd1",
+   "to": "28dfae17e45268f8"
+  }
+ }
+}
