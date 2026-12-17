@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalShtukasAndFunctionFieldLanglands~17",
+  "head": "4ea318e4d766a2e0e22947a78bd78f00caab5406",
+  "pr": 6711,
+  "folder": "GlobalShtukasAndFunctionFieldLanglands",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 184 changed lines since 4600424. Checked: every Check of the new sections 1.23-1.25, 2.4a, 3.2a recomputed; the edits to 1.4, 2.5, 5.7 and erratum E9; sampled sections 1.25, 2.5, 3.2a at their locators (LO-II, Sun, YZ, YZ-I, FYZ; 11 locators); 8 Mathlib and 5 Tau Ceti declarations at the pin; 13 supplier citations on main; dependency check 0 problems; Suggested.lean elaborates (no declarations, unchanged); automatic checks all passed. Two small corrections: the gloss of Check 3 of 1.25, and the description, which predates the merge of #6292 (main already carries this folder byte for byte, flagged to the human reviewers).",
+  "text": "fdda3e2622a9ce5f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4ea318e4d766a2e0e22947a78bd78f00caab5406",
+   "head": "6bcea1dcbcabbd2052fe8f77600f645955cde6c5",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "GlobalShtukasAndFunctionFieldLanglands"
+   ],
+   "corrections": true
+  }
+ }
+}
