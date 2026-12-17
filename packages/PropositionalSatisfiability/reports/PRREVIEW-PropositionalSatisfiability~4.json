@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PropositionalSatisfiability~4",
+  "head": "d4f0f67659698ec295a921f899e2a6dc0517aa57",
+  "pr": 6528,
+  "folder": "PropositionalSatisfiability",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 12 changed lines since ff1922b. Checked: the rewritten source paragraph of 1.4 and the new References entry against Beame-Impagliazzo-Pitassi-Segerlind (Section 2, Figure 3, journal data) read from an author's page; the linked list-based Lean file at its pinned commit (theorem at line 48, over Nat); the equality of 1.4 and its Checks recomputed by hand against the pinned CNF.restrict; the title and description against the head (README only, 35 insertions). Previous C01-C03 repaired; previous C04 and N01-N03 carried (untouched text and form). Automatic checks: one undeclared code-font name (format note); dependency check 0 problems; Suggested.lean elaborates with 30 sorry warnings only.",
+  "text": "261135f071bae2bb",
+  "supplier_gaps": "add"
+ }
+}
