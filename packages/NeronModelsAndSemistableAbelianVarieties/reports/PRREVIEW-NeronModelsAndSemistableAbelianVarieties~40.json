@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~40",
+  "head": "1fc8d0f4efda64b98cbd628a74b8d7cc8e5fd848",
+  "pr": 4856,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 20 changed lines since 3c041af: ten citation lines changed from AbelianSchemesAndArithmeticModuli A0.1–A1 to A0.1–A0.3, A1, identical to main's lines (merge of main); all ten resolved against the supplier at this head (A0.1–A0.3, A1.1, A1.2, A1.8 opened). Seeded sample falls in no changed passage. Automatic checks all passed; Suggested.lean elaborates with sorry warnings only; depcheck 0 problems; no change outside the pull request's own roadmap folders. Title and description read in full against this head (182 = 135 + 47; 106 units in 27 suppliers; 51 README and 13 Lean files): no contradiction. Scope check made in full for what the pull request adds (§6.15; Kisin, Math. Z. 230, 1999, venue verified by DOI metadata). The pull request's live head had moved past 1fc8d0f when the description was read; this review is of 1fc8d0f.",
+  "text": "949b6d0d3446a238",
+  "supplier_gaps": "add"
+ }
+}
