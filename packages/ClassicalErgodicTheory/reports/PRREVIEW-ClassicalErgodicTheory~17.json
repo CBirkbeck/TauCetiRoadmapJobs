@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalErgodicTheory~17",
+  "head": "092563eca3f02bc70484c5eb8b04fe9073971cb2",
+  "pr": 6543,
+  "folder": "ClassicalErgodicTheory",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 4 changed lines since 5d4a5d8: the new paragraph of §5.3 on the hypotheses 0 < p and 0 < b was computed case by case (p ≤ 0; b = 0 with k = 0; b = 0 with k > 0) and is true, repairing the previous C01; the two Checks of the escape bound recomputed; title and description read against the head, none contradicted; no supplier citation in the change; no file outside the folder; elaboration gives 39 sorry warnings and 3 deprecation warnings in untouched lines, no error; dependency check 0 problems, no UPWARD or CYCLE; seeded sample not in the changed passage; format notes N01-N04 carried over.",
+  "text": "09384ae8e0b41703",
+  "supplier_gaps": "add"
+ }
+}
