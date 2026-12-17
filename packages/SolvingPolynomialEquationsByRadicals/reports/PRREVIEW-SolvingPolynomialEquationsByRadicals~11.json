@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SolvingPolynomialEquationsByRadicals~11",
+  "head": "e4f3eacc39e41cfd9724dbe2ead745c6151b929a",
+  "pr": 7032,
+  "folder": "SolvingPolynomialEquationsByRadicals",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 327 changed lines since 7b4b437; checked that the head removes exactly what the human reviewers' decision names (Layer 6, 6.1-6.4, its convention, scope, contract, provenance and reference entries, nine Lean declarations) and nothing beyond; previous R01 settled by that decision, previous C01 partly repaired (one small correction remains, the Multiquadratic contract entry); adversarial rows computed for the kept Scope sentence against 3.2/3.3 at n=2, the Summary headlines and 5.4; Suggested.lean elaborates (13 sorry warnings, no error); dependency check 0 problems; automatic checks all passed; pull request text read at its live state and agrees with the head; seeded sample sections untouched, their book locators not re-read",
+  "text": "7fb37ce853d9a72f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e4f3eacc39e41cfd9724dbe2ead745c6151b929a",
+   "head": "a4e313f9cf8c5f4d39f270f217f9c8cb8d1ec600",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "SolvingPolynomialEquationsByRadicals"
+   ],
+   "corrections": true
+  }
+ }
+}
