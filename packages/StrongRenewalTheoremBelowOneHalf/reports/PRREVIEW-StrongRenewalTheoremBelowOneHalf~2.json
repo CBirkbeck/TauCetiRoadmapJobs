@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StrongRenewalTheoremBelowOneHalf~2",
+  "head": "6576fe1e3490b7fccdcaf203dd1bbea2a6f63ccc",
+  "pr": 6618,
+  "folder": "StrongRenewalTheoremBelowOneHalf",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 52 changed lines since 4299c99. Checked: the previous report's C01, C02, N01, N02, N03 are all applied correctly (mgf_sum₀ opened at the pinned Mathlib; Needs lines of 5.1 and 5.2 against their routes; RenewalTheoryInInfiniteMean §§3.2, 4.1, 4.2 on main); the half-open index set of 4.1 (d) recomputed on an instance; the window comparison with §4.2 squeezed in both directions; the Summary's counterexample bullet against 6.3 and its Lean statement; the PaperLib sentence against the repository file. Seeded sample checked where it falls in the change (1.1, 4.1, 5.1, 5.2, 6.3). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 15 sorry warnings only; no change outside the folder against the base; pull request text agrees with the head.",
+  "text": "fd994cfee261c9d0",
+  "supplier_gaps": "add"
+ }
+}
