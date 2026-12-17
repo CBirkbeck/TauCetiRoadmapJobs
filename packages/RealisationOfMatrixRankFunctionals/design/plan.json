@@ -524,7 +524,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SS/LatticeSystemsAndDegrees/GeneralPosition.lean"
+      "where": "TFR/GenDirectSumSubmodules.lean (rel bound, lattice words, every measured system); SS/LatticeSystemsAndDegrees/GeneralPosition.lean (rank-distance bound, subspace words, finite-mass systems); the rel bound for subspace words in every measured system is this roadmap's extension"
      },
      "prerequisites": [
       "target:2.1",
@@ -789,7 +789,7 @@
      "id": "5.2",
      "kind": "construction",
      "name": "universalModule",
-     "statement": "For T with ⊤: G = ∏ over (α : ℕ → T, S ≤ R^ℕ) of R^ℕ/S; V_τ = elements all of whose coordinates are classes of vectors supported on {n : α_n ≤ τ}. V is monotone with V_⊤ = G, and generic solutions exist: for a : ν → T and k (μ × ν) there is y ∈ 1[V∘a] with ky = 0 such that every z ∈ 1[V∘a′] has θ, label-increasing from a to a′, with sz = cy ⇒ sθ = c + lk for some l.",
+     "statement": "For T with ⊤: G = ∏ over (α : ℕ → T, S ≤ R^ℕ) of R^ℕ/S; V_τ = elements all of whose coordinates are classes of vectors supported on {n : α_n ≤ τ}. V is monotone with V_⊤ = G, and generic solutions exist: for a : ν → T and k (μ × ν) there is y ∈ 1[V∘a] with ky = 0 such that for every labelling a′ and every z ∈ 1[V∘a′] there is θ, label-increasing from a to a′, with, for all matrices s and c, sz = cy ⇒ sθ = c + lk for some l.",
      "hypotheses": [
       "T a preorder with ⊤",
       "R a commutative ring"
@@ -908,6 +908,32 @@
        "statement": "X(a, k, 0) = 0."
       }
      ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "MeasuredSystem.universe_bounds",
+     "statement": "The congruence quotient (ContinuousRankLatticesAndFiltrations 11.2) and the separation (11.3) of a system with module W can be taken with module in the larger universe of R and W; the product system of 11.5(a) of a family over I with modules in one universe has module ∏_i W_i and a strict complete quotient with module in the largest universe of R, I and the W_i; the completion (11.6) of a measured system with module W can be taken with module in the larger universe of R and W. Lifting a module to a higher universe gives an isomorphic system, so each bound may be raised. Belongs in Layer 11 of ContinuousRankLatticesAndFiltrations.",
+     "hypotheses": [
+      "R a commutative ring",
+      "M, M_i (measured) submodule systems over R; the M_i with modules in one universe",
+      "𝒰 an ultrafilter on I satisfying the hypothesis of ContinuousRankLatticesAndFiltrations 11.5"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "no source statement for arbitrary universes; derived from the outlined routes of ContinuousRankLatticesAndFiltrations 11.1-11.2, 11.5(a) and 11.6. SS/MeasuredSystems/LenEq.lean (final existence theorem) takes R, T and the realising system in the lowest universe"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.6",
+      "mathlib:Finsupp",
+      "mathlib:ULift.moduleEquiv"
+     ],
+     "api": [],
+     "tests": []
     }
    ]
   },
@@ -1086,9 +1112,11 @@
       "where": "SS/MeasuredSystems/PreorderMatrixRowFromRowsData.lean"
      },
      "prerequisites": [
+      "target:1.1",
       "target:6.1",
       "target:6.2",
       "target:6.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
       "mathlib:Matrix.rank",
       "mathlib:Matrix.map",
       "tauceti:Matrix.rank_le_iff_exists_mul_mul_eq"
@@ -1198,8 +1226,11 @@
      },
      "prerequisites": [
       "target:1.3",
+      "target:5.2",
+      "target:5.4",
       "target:6.3",
       "target:6.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
       "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
       "roadmap:ContinuousRankLatticesAndFiltrations §11.6"
      ],
@@ -1620,7 +1651,7 @@
      "id": "8.2",
      "kind": "theorem",
      "name": "TwoSidedFunctional.exists_realisation_finite",
-     "statement": "For finite P, Q there are a finite-mass system M and monotone U : P → Sub(1), K : Q → Sub(1) with rel(q[U∘a], {x : p_k·x ∈ K(b_k) ∀k}) = N(b, a, pq); the mass is N(id_Q, id_P, J).",
+     "statement": "For finite P, Q there are a finite-mass system M (module in the largest universe of R, P and Q) and monotone U : P → Sub(1), K : Q → Sub(1) with rel(q[U∘a], {x : p_k·x ∈ K(b_k) ∀k}) = N(b, a, pq); the mass is N(id_Q, id_P, J).",
      "hypotheses": [
       "P, Q finite preorders",
       "N a two-sided functional"
@@ -1670,7 +1701,7 @@
      "id": "8.3",
      "kind": "theorem",
      "name": "TwoSidedFunctional.exists_realisation",
-     "statement": "For every two-sided functional N on (P, Q) over R there are a complete strict measured system M and monotone U : P → Sub(1), K : Q → Sub(1) with rel(q[U∘a], p⁻¹(1[K∘b])) = N(b, a, pq) for all a, b, p, q. Conversely, in every measured system with monotone U, K and rel(U(c), K(d)) < ∞, N(b, a, m) = rel(m[U∘a], 1[K∘b]) is a two-sided functional.",
+     "statement": "For every two-sided functional N on (P, Q) over R there are a complete strict measured system M (module in the largest universe of R, P and Q) and monotone U : P → Sub(1), K : Q → Sub(1) with rel(q[U∘a], p⁻¹(1[K∘b])) = N(b, a, pq) for all a, b, p, q. Conversely, in every measured system with monotone U, K and rel(U(c), K(d)) < ∞, N(b, a, m) = rel(m[U∘a], 1[K∘b]) is a two-sided functional.",
      "hypotheses": [
       "P, Q preorders",
       "N a two-sided functional on (P, Q) over R"
@@ -1681,6 +1712,7 @@
      },
      "prerequisites": [
       "target:1.3",
+      "target:5.4",
       "target:7.2",
       "target:8.2",
       "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
@@ -1877,7 +1909,7 @@
      "id": "9.3",
      "kind": "theorem",
      "name": "ShiftPreorderFunctional.exists_level_realisation",
-     "statement": "For finite 𝓛 ⊆ T and real n there are a finite-mass system M and monotone U : T → Sub(1) with rank(v[U∘l]) = r_n(v, l) when 𝓛 ≠ ∅ and every l_i lies below 𝓛, and rel(v[U∘l], U(o_φ)^ρ) = r_φ(v, l) when φ ≤ n and o_φ and every l_i lie below 𝓛.",
+     "statement": "For finite 𝓛 ⊆ T and real n there are a finite-mass system M (module in the larger universe of R and T) and monotone U : T → Sub(1) with rank(v[U∘l]) = r_n(v, l) when 𝓛 ≠ ∅ and every l_i lies below 𝓛, and rel(v[U∘l], U(o_φ)^ρ) = r_φ(v, l) when φ ≤ n and o_φ and every l_i lie below 𝓛.",
      "hypotheses": [
       "a shift-preorder functional on T over R",
       "𝓛 finite",
@@ -1892,6 +1924,7 @@
       "target:6.6",
       "target:9.1",
       "target:9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
       "mathlib:WithTop"
      ],
      "api": [
@@ -1933,6 +1966,7 @@
      },
      "prerequisites": [
       "target:1.3",
+      "target:5.4",
       "target:9.3",
       "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
       "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
@@ -2035,26 +2069,28 @@
     "10.1",
     "10.2",
     "10.3",
+    "11.1",
+    "11.2",
     "11.3",
     "11.5",
     "11.6",
     "12.3"
    ],
-   "what": "Rank distance (1.2); submodule systems, direct sums, products, powers, column images, morphisms and generated families with the normal form 9.4(a) and the least system 9.4(b) (9.1-9.4); measured, complete, strict and finite-mass systems with axioms (i)-(iv), the derived inequalities, rank-nullity and rd = rel + rel (10.1-10.3); separation (11.3), products of measured systems over an ultrafilter (11.5(a), hypothesis satisfied when every factor is complete), completion (11.6); sub-quotients (12.3). Earlier in the merge order. Its routes for 11.2 (used through 11.3) and the diagonal choice of 11.5(a) are outlined; 6.6, 6.7, 8.2-8.4 and 9.3-9.5 rest on those statements."
+   "what": "Rank distance (1.2); submodule systems, direct sums, products, powers, column images, morphisms and generated families with the normal form 9.4(a) and the least system 9.4(b) (9.1-9.4); measured, complete, strict and finite-mass systems with axioms (i)-(iv), the derived inequalities, rank-nullity and rd = rel + rel (10.1-10.3); separation (11.3), products of measured systems over an ultrafilter (11.5(a), hypothesis satisfied when every factor is complete), completion (11.6); sub-quotients (12.3). Earlier in the merge order. Its routes for 11.2 (used through 11.3) and the diagonal choice of 11.5(a) are outlined; 6.6, 6.7, 8.2-8.4 and 9.3-9.5 rest on those statements, and on 5.4, which reads from the outlines of 11.1-11.2, 11.5(a) and 11.6 the universes of the modules they build (a statement belonging in Layer 11 there)."
   }
  ],
  "consumers": [
   {
    "roadmap": "RealisationOfMatrixRankFunctionalsPartII",
-   "what": "Closed-system realisation of shift-preorder functionals over ℤ, log indices of lattice words, dense generation. Filed numbering -> here: Notation -> 1.1-1.3; §5, §5 Checks -> 9.1-9.2; §5(c) -> 9.4; §6, §6(a) -> 2.1-2.2; §6(b) -> 2.3; §6(f) -> 3.4."
+   "what": "Planned, not stated. Would realise shift-preorder functionals by closed systems over ℤ, with log indices of lattice words and dense generation. Consumers' numbering -> here: Notation -> 1.1-1.3; §5, §5 Checks -> 9.1-9.2; §5(c) -> 9.4; §6, §6(a) -> 2.1-2.2; §6(b) -> 2.3; §6(f) -> 3.4."
   },
   {
    "roadmap": "EntropyProfilesAndGaussianModelsPartII",
-   "what": "Its shift-preorder functional from column functionals (§5 -> 9.1-9.2, §5(c) -> 9.4) and dense generation (§6(f) -> 3.4); its rigidity route can cite 2.3, 3.1 and 3.2 instead of re-deriving them from ContinuousRankLatticesAndFiltrations 9.4."
+   "what": "Planned, not stated. Its shift-preorder functional from column functionals (§5 -> 9.1-9.2, §5(c) -> 9.4) and dense generation (§6(f) -> 3.4); its rigidity route could cite 2.3, 3.1 and 3.2 instead of re-deriving them from ContinuousRankLatticesAndFiltrations 9.4."
   },
   {
    "roadmap": "EntropyProfilesAndGaussianModels",
-   "what": "Could cite 1.3 for its column span cs_v(U) of one-coordinate subspaces."
+   "what": "Planned, not stated. Could cite 1.3 for its column span cs_v(U) of one-coordinate subspaces."
   }
  ],
  "gaps": []

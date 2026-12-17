@@ -20,7 +20,7 @@ The headline statements:
   The system can be taken of finite mass when P and Q are finite. Conversely, these relative sizes form a two-sided functional whenever rel(U(c), K(d)) is finite for all c and d.
 - *Shift-preorder functionals.* A shift-preorder functional (r_φ) on T is realised at every level at once. In one complete strict measured system, rel(v[U∘l], U(o_φ)^ρ) = r_φ(v, l) for all φ, v and l.
 
-The roadmap builds on Mathlib's matrices, ranks and ultrafilters, on Tau Ceti's ranks of block matrices, and on ContinuousRankLatticesAndFiltrations for submodule systems, ultraproducts, completion and sub-quotients. RealisationOfMatrixRankFunctionalsPartII continues it with realisations by closed systems over ℤ.
+The roadmap builds on Mathlib's matrices, ranks and ultrafilters, on Tau Ceti's ranks of block matrices, and on ContinuousRankLatticesAndFiltrations for submodule systems, ultraproducts, completion and sub-quotients. A planned RealisationOfMatrixRankFunctionalsPartII would continue it with realisations by closed systems over ℤ, which this roadmap does not state.
 
 Guide to the layers below:
 
@@ -49,12 +49,12 @@ Guide to the layers below:
   - the systems of 8.2–8.4 lie in the largest of those of R, P and Q;
   - the systems of 9.3–9.4 lie in the larger of those of R and T.
 
-  A formalisation states each realisation with the system in that universe.
+  A formalisation states each realisation with the system in that universe. The quotients, ultraproducts and completions of ContinuousRankLatticesAndFiltrations that the routes pass through keep these universes by 5.4.
 - **Routes.** Every route is complete from Mathlib, Tau Ceti, the cited sections of ContinuousRankLatticesAndFiltrations and earlier sections. That roadmap outlines two of the routes cited here:
   - its congruence quotients (11.2), used through separation (11.3);
   - the diagonal choice in its ultraproducts of measured systems (11.5(a)).
 
-  The realisation theorems 6.6, 6.7, 8.2–8.4 and 9.3–9.5 rest on 11.3, 11.5(a) and 11.6 there.
+  The realisation theorems 6.6, 6.7, 8.2–8.4 and 9.3–9.5 rest on 11.3, 11.5(a) and 11.6 there, and on 5.4 for the universes of their systems.
 - **Generality.** The source states the two-sided theory (Layers 7–8 and 4) over ℚ, and the shift-preorder theory (Layer 9) over ℤ. Every step used here is one of four kinds:
   - a row or column operation with coefficients in R;
   - a block identity;
@@ -64,9 +64,9 @@ Guide to the layers below:
   None divides by a scalar, so the statements hold over every commutative ring. R = ℚ and R = ℤ are the instances that the consumers use.
 - **Sources.** AAC26 locates statements, with SS = P/Framework/SubmoduleSystems and TFR = P/Framework/GaussianModelRealization/TaggedFunctionalRealization under its folder projects/11-abc-roth-subspace-class-groups/src/. The terminology (labelled rank functionals, two-sided functionals, tags, shift-preorder functionals, lattice words) is the source's. None of its machine-made identifiers is used, and the statements here are self-contained. Li21 is a classical comparison.
 
-**Numbering used by the consumers.** RealisationOfMatrixRankFunctionalsPartII and EntropyProfilesAndGaussianModelsPartII cite this roadmap by the numbers in the left column. They correspond to the sections here as follows. The filed statements of §§2–4 over ℚ and of §5 over ℤ are the instances R = ℚ and R = ℤ.
+**Numbering used by the planned consumers.** The planned roadmaps RealisationOfMatrixRankFunctionalsPartII and EntropyProfilesAndGaussianModelsPartII would cite this roadmap by the numbers in the left column, the consumers' numbering. They correspond to the sections here as follows. The consumers' §§2–4 over ℚ and §5 over ℤ are the instances R = ℚ and R = ℤ.
 
-| Filed numbering | Here |
+| Consumers' numbering | Here |
 | --- | --- |
 | Notation: labellings, label-increasing matrices | 1.1 |
 | Notation: right-invertible matrices | 1.2 |
@@ -98,7 +98,7 @@ Guide to the layers below:
 | §6(f) | 3.4 |
 | §6 Checks | 3.1, 3.2, 3.4 |
 
-The relative realisation of one-sided functionals without a greatest element (7.3, 8.4) has no filed number.
+The relative realisation of one-sided functionals without a greatest element (7.3, 8.4) has no number in the consumers' numbering.
 
 ## Layer 1: Labelled matrices and column spans
 
@@ -341,7 +341,7 @@ In a finite-mass system, rd(A, B) = rel(A, B) + rel(B, A) (ContinuousRankLattice
 - *Repetitions are needed.* In the field system of K, take the lattice word g ⊕ g with U_g = K and V_g = 0. Then rel(K², 0) = 2 = 2·rel(K, 0). So the list (g, g) is needed, and the bound with g counted once fails.
 - The subspace word 0_ι has the empty list, and both sides vanish.
 
-(AAC26, SS/LatticeSystemsAndDegrees/GeneralPosition.lean.)
+(AAC26, TFR/GenDirectSumSubmodules.lean, for the rel bound for lattice words in every measured system; SS/LatticeSystemsAndDegrees/GeneralPosition.lean, for the rank-distance bound for subspace words in finite-mass systems.) The rel bound for subspace words in every measured system is this roadmap's own extension, by the route above.
 
 ### 3.4 Dense generation
 
@@ -398,7 +398,7 @@ In the situation of 4.1:
 - read(A^ι) = W_N^ι and read(B^ι) = 0;
 - let t be a ι′ × ι matrix acting on the first factor, S in [B^ι, A^ι] and S′ in [B^ι′, A^ι′]. Then read(tS + B^ι′) = t·read(S) and read(A^ι ∩ t⁻¹S′) = t⁻¹read(S′).
 
-The filed statement is the case κ = 1.
+The consumers' §4 is the case κ = 1.
 
 Route:
 
@@ -463,7 +463,7 @@ Let T be a preorder with a greatest element ⊤. Take all pairs (α, S) of a map
 The statement has two parts.
 
 - V : T → submodules of G is monotone, and V_⊤ = G.
-- *Generic solutions.* Let a : ν → T be a labelling and k a μ × ν matrix. There is y ∈ G^ν with y_j ∈ V_(a_j) and ky = 0 with the following property. For every z ∈ G^ν′ with z_j′ ∈ V_(a′_j′), there is a ν′ × ν matrix θ, label-increasing from a to a′, such that sz = cy implies sθ = c + lk for some l.
+- *Generic solutions.* Let a : ν → T be a labelling and k a μ × ν matrix. There is y ∈ G^ν with y_j ∈ V_(a_j) and ky = 0 with the following property. For every labelling a′ : ν′ → T and every z ∈ G^ν′ with z_j′ ∈ V_(a′_j′), there is a ν′ × ν matrix θ, label-increasing from a to a′, such that for all matrices s and c with the same rows and with ν′ and ν columns, sz = cy implies sθ = c + lk for some l.
 
 G lies in the larger of the universes of R and T.
 
@@ -505,13 +505,35 @@ The API, the closure formulas:
 
 (AAC26, SS/MeasuredSystems/FromColsFromRows.lean, SS/MeasuredSystems/GeneralPosition.lean.)
 
+### 5.4 Universes of quotients, ultraproducts and completions
+
+The systems built in Layer 11 of ContinuousRankLatticesAndFiltrations can be taken with their modules in the following universes.
+
+- (a) Let M be a submodule system over R with module W, and ≼ a congruence preorder on M. The quotient N of ContinuousRankLatticesAndFiltrations 11.2 can be taken with its module in the larger of the universes of R and W. So can the strict complete quotient of a complete measured system M (11.3).
+- (b) Let M_i (i ∈ I) be measured systems over R whose modules W_i lie in one universe, and 𝒰 an ultrafilter on I satisfying the hypothesis of ContinuousRankLatticesAndFiltrations 11.5. The product system of 11.5(a) there has module ∏_i W_i, in the larger of the universes of I and of the W_i. Its strict complete quotient can be taken with its module in the largest of the universes of R, I and the W_i.
+- (c) Let M be a measured system over R with module W. The strict complete system N of its completion (ContinuousRankLatticesAndFiltrations 11.6) can be taken with its module in the larger of the universes of R and W.
+
+In each case the morphism φ has the properties that the cited section states. Replacing a module by its lift to a higher universe (Mathlib `ULift.moduleEquiv`), with the corresponding distinguished subspaces, gives an isomorphic system with the same rel. So each of these universes may be replaced by any larger one.
+
+This statement belongs in Layer 11 of ContinuousRankLatticesAndFiltrations, beside 11.2, 11.3, 11.5 and 11.6. It is stated here because the realisation theorems 6.6, 8.3 and 9.4 pass through these constructions and name the universe of their systems.
+
+Route:
+
+- (a) In the construction outlined in 11.2, the module of N is a quotient of the free R-module F on the formal witnesses (11.1 with this F). A witness records natural numbers, a finite tuple of earlier witnesses, a distinguished subspace of a finite power of W and one of finitely many fresh coordinates. So the witnesses form a type in the universe of W, and F and its quotients lie in the larger of the universes of R and W. 11.3 applies 11.2 to M itself.
+- (b) A product, indexed by I, of modules of one universe lies in the larger of the universes of I and of that one. Apply (a) to the product system, as 11.5(a) does through 11.3.
+- (c) The route of 11.6 takes the ultrapower of M over an ultrafilter on ℕ. Its module W^ℕ lies in the universe of W. Apply (b) with I = ℕ. The closure of the image of the diagonal is a family of distinguished subspaces of the same module.
+
+*Needs:* ContinuousRankLatticesAndFiltrations 11.1, 11.2, 11.3, 11.5, 11.6; Mathlib `Finsupp`, `ULift.moduleEquiv`.
+
+(AAC26, SS/MeasuredSystems/LenEq.lean: its final existence theorem, the realisation of 6.6, takes R, T and the realising system all in the lowest universe.) The statement for arbitrary universes is this roadmap's.
+
 ### Examples
 
 Multiples of dimension as length functions; −dim as a non-example; generic solutions for k without rows and for k = (1); the universal system of a point as a least system.
 
 ### Dependencies
 
-5.1 uses ContinuousRankLatticesAndFiltrations 9.1, 9.2 and 10.1. 5.2 uses 1.1. 5.3 uses 1.3, 5.2 and ContinuousRankLatticesAndFiltrations 9.1 and 9.4.
+5.1 uses ContinuousRankLatticesAndFiltrations 9.1, 9.2 and 10.1. 5.2 uses 1.1. 5.3 uses 1.3, 5.2 and ContinuousRankLatticesAndFiltrations 9.1 and 9.4. 5.4 uses ContinuousRankLatticesAndFiltrations 11.1–11.3, 11.5 and 11.6.
 
 ## Layer 6: One-sided labelled functionals
 
@@ -603,7 +625,7 @@ Route:
 - (b) Let t have rank r. By Tau Ceti `Matrix.rank_le_iff_exists_mul_mul_eq`, applied in both directions, t = U′·1_r·U and 1_r = V′·t·V for some matrices. So N(t) = N(1_r) by (row) and (col). N(1_r) = r·N((1)) by equality in (diag) (6.2), and N(1_0) = 0 by (zero).
 - (c) K, with every subspace of every K^ι distinguished and rel(A, B) = dim(A/(A ∩ B)), is a finite-mass system of mass 1 over R through f. Apply 6.3 with U ≡ K. Then rank_ℚ((p)) = 1 and rank_(𝔽_p)((p)) = 0.
 
-*Needs:* 6.1, 6.2, 6.3; Mathlib `Matrix.rank`, `Matrix.map`; Tau Ceti `Matrix.rank_le_iff_exists_mul_mul_eq`.
+*Needs:* 1.1, 6.1, 6.2, 6.3; ContinuousRankLatticesAndFiltrations 10.1; Mathlib `Matrix.rank`, `Matrix.map`; Tau Ceti `Matrix.rank_le_iff_exists_mul_mul_eq`.
 
 **Checks.**
 
@@ -652,12 +674,12 @@ such that rank(t[U∘a]) = N(a, t) for all ι, κ, a and t. The mass of M is N((
 
 Route:
 
-- Completion (ContinuousRankLatticesAndFiltrations 11.6) gives a rel-preserving morphism φ from the measured universal system of 6.5 into a strict complete measured system.
+- Completion (ContinuousRankLatticesAndFiltrations 11.6) gives a rel-preserving morphism φ from the measured universal system of 6.5 into a strict complete measured system. By 5.4(c) its module can be taken in the larger of the universes of R and G, which is that of R and T (5.2).
 - There rel(W, 0) = ℓ(G) < ∞, so it is a finite-mass system, and rank(φX) = ℓ(X).
 - Put U(τ) = φ(V_τ). Morphisms preserve order, column spans (1.3) and W, so U is monotone and U(⊤) = W.
 - t[U∘a] = φ(t[V∘a]) has rank ℓ(t[V∘a]) = N(a, t).
 
-*Needs:* 1.3, 6.3, 6.5; ContinuousRankLatticesAndFiltrations 10.1, 11.6.
+*Needs:* 1.3, 5.2, 5.4, 6.3, 6.5; ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.6.
 
 **Checks.**
 
@@ -697,7 +719,7 @@ Rank over ℚ and over 𝔽_p on integer matrices; c·rank over a field and its 
 
 ### Dependencies
 
-6.1 uses 1.1. 6.2 uses 1.1 and 6.1. 6.3 uses 1.1, 1.3, 6.1 and ContinuousRankLatticesAndFiltrations 10.2. 6.4 uses 6.1–6.3. 6.5 uses 5.1–5.3 and 6.1–6.2. 6.6 uses 1.3, 6.3, 6.5 and ContinuousRankLatticesAndFiltrations 10.1 and 11.6. 6.7 uses 1.1, 6.1 and 6.6.
+6.1 uses 1.1. 6.2 uses 1.1 and 6.1. 6.3 uses 1.1, 1.3, 6.1 and ContinuousRankLatticesAndFiltrations 10.2. 6.4 uses 1.1, 6.1–6.3 and ContinuousRankLatticesAndFiltrations 10.1. 6.5 uses 5.1–5.3 and 6.1–6.2. 6.6 uses 1.3, 5.2, 5.4, 6.3, 6.5 and ContinuousRankLatticesAndFiltrations 9.3, 10.1 and 11.6. 6.7 uses 1.1, 6.1 and 6.6.
 
 ## Layer 7: Two-sided functionals and tags
 
@@ -879,7 +901,7 @@ Route:
 
 ### 8.2 Finite label sets
 
-Let P and Q be finite and N a two-sided functional on (P, Q). There are a finite-mass system M over R and monotone maps U : P → Sub_M(1) and K : Q → Sub_M(1) with the following property. For all labellings a : ι → P and b : κ → Q, all κ × μ matrices p and all μ × ι matrices q,
+Let P and Q be finite and N a two-sided functional on (P, Q). There are a finite-mass system M over R, whose module lies in the largest of the universes of R, P and Q, and monotone maps U : P → Sub_M(1) and K : Q → Sub_M(1) with the following property. For all labellings a : ι → P and b : κ → Q, all κ × μ matrices p and all μ × ι matrices q,
 
 rel(q[U∘a], {x ∈ W^μ : p_k·x ∈ K(b_k) for every k}) = N(b, a, pq),
 
@@ -887,7 +909,7 @@ where p_k·x = Σ_m p_km·x_m. The mass of M is N(id_Q, id_P, J), with J the Q �
 
 Route:
 
-- 6.6, applied to L on Aux (8.1), gives M and a monotone U′ : Aux → Sub_M(1) with rank(t[U′∘τ]) = L(τ, t).
+- 6.6, applied to L on Aux (8.1), gives M and a monotone U′ : Aux → Sub_M(1) with rank(t[U′∘τ]) = L(τ, t). Aux, a set of pairs of a vector in R^P and a Q × P matrix, lies in the largest of the universes of R, P and Q, and by 6.6 so does the module of M.
 - Put U(c) = U′(e_c, 0), with e_c the unit vector at c, and K(s) = U′(1, δ_s), with δ_s the Q × P matrix whose row s is all ones and whose other rows vanish.
 - U and K are monotone: take witnesses f = E_c′c, g = 0 for c ≤ c′, and f = 1, g = E_s′s for s ≤ s′.
 - *Key identity.* Write e_a = ((e_(a_i), 0))_i and σ_b = ((1, δ_(b_k)))_k. Then L(e_a ⊔ σ_b, [t 1]) = N(b, a, t) + L(σ_b, 1).
@@ -926,8 +948,8 @@ Conversely, let M be a measured system and U : P → Sub(1), K : Q → Sub(1) mo
 Route, existence:
 
 - Let I be the set of pairs (P_j, Q_j) of finite subsets of P and Q, ordered componentwise. Let 𝒰 be an ultrafilter on I containing every set {j : j ≥ j₀} (Mathlib `Ultrafilter.of` of `Filter.atTop`).
-- For j ∈ I, take the realisation (M_j, U_j, K_j) of 8.2 of the restriction of N to (P_j, Q_j) (7.2). Extend U_j by 0 outside P_j and K_j by W outside Q_j.
-- Every M_j is complete, so the hypothesis of ContinuousRankLatticesAndFiltrations 11.5 holds, with the family {I}. 11.5(a) makes the product system a complete measured system with rel the 𝒰-limit, and 11.3 gives a surjective morphism φ onto a strict complete quotient that preserves rel.
+- For j ∈ I, take the realisation (M_j, U_j, K_j) of 8.2 of the restriction of N to (P_j, Q_j) (7.2). Extend U_j by 0 outside P_j and K_j by W outside Q_j. By 8.2 the modules of all M_j lie in the largest of the universes of R, P and Q, so their product is formed in that universe.
+- Every M_j is complete, so the hypothesis of ContinuousRankLatticesAndFiltrations 11.5 holds, with the family {I}. 11.5(a) makes the product system a complete measured system with rel the 𝒰-limit, and 11.3 gives a surjective morphism φ onto a strict complete quotient that preserves rel. I lies in the larger of the universes of P and Q, so by 5.4(b) the quotient can be taken with its module in the largest of the universes of R, P and Q.
 - Put U(c) = φ(∏_j U_j(c)) and K(d) = φ(∏_j K_j(d)).
 - The operations of the product system are coordinatewise, and φ commutes with them (1.3, ContinuousRankLatticesAndFiltrations 9.3). So for given a, b, p and q, the left side is the 𝒰-limit of its values in the M_j. These equal N(b, a, pq) on the member {j : P_j ⊇ a(ι) and Q_j ⊇ b(κ)} of 𝒰.
 - If c ≤ c′, then U_j(c) ⊆ U_j(c′) on a member of 𝒰. So rel(U(c), U(c′)) = 0, and U(c) ⊆ U(c′) by strictness. Likewise for K.
@@ -942,7 +964,7 @@ Route, converse: put D = 1[K∘b].
   - The lower step is at least rel(t[U∘a] ⊕ 0, D ⊕ D′) = rel(t[U∘a], D).
 - *Finiteness.* rel(A + A′, D) ≤ rel(A, D) + rel(A′, D) and rel(A, D₁ ∩ D₂) ≤ rel(A, D₁) + rel(A, D₂). With (iv) these give N(b, a, m) ≤ Σ_k Σ_i rel(U(a_i), K(b_k)) < ∞.
 
-*Needs:* 1.3, 7.2, 8.2; ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3, 11.5; Mathlib `Ultrafilter`, `Ultrafilter.of`, `Filter.atTop`.
+*Needs:* 1.3, 5.4, 7.2, 8.2; ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3, 11.5; Mathlib `Ultrafilter`, `Ultrafilter.of`, `Filter.atTop`.
 
 **Checks.**
 
@@ -973,7 +995,7 @@ Rank on points realised by the field system; the one-coordinate formula rel(U(c)
 
 ### Dependencies
 
-8.1 uses 1.1, 6.1 and 7.1–7.2. 8.2 uses 1.3, 6.6, 8.1 and ContinuousRankLatticesAndFiltrations 10.1–10.2. 8.3 uses 1.3, 7.2, 8.2 and ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3 and 11.5. 8.4 uses 7.3 and 8.3.
+8.1 uses 1.1, 6.1 and 7.1–7.2. 8.2 uses 1.3, 6.6, 8.1 and ContinuousRankLatticesAndFiltrations 10.1–10.2. 8.3 uses 1.3, 5.4, 7.2, 8.2 and ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3 and 11.5. 8.4 uses 7.3 and 8.3.
 
 ## Layer 9: Shift-preorder functionals
 
@@ -1044,12 +1066,12 @@ Route:
 
 ### 9.3 Level realisation
 
-Let (o, sh, r) be a shift-preorder functional on T over R. For every finite set 𝓛 of tags and every real n, there are a finite-mass system M over R and a monotone U : T → Sub_M(1) with two properties:
+Let (o, sh, r) be a shift-preorder functional on T over R. For every finite set 𝓛 of tags and every real n, there are a finite-mass system M over R, whose module lies in the larger of the universes of R and T, and a monotone U : T → Sub_M(1) with two properties:
 
 - rank(v[U∘l]) = r_n(v, l) whenever 𝓛 is nonempty and each l_i lies below an element of 𝓛;
 - rel(v[U∘l], U(o_φ)^ρ) = r_φ(v, l) whenever φ ≤ n and o_φ and every l_i lie below elements of 𝓛.
 
-The filed form asks o_φ ∈ 𝓛 and every l_i ∈ 𝓛 in the second property. That is a special case.
+The consumers' §5(b) asks o_φ ∈ 𝓛 and every l_i ∈ 𝓛 in the second property. That is a special case.
 
 Route:
 
@@ -1060,11 +1082,11 @@ Route:
   - (row) holds by (r6), since the repetition of st is s·t̃;
   - (col) holds by (r5). Let t be label-increasing from a to b. For t_ki ≠ 0 and each m there is m′ with β(a_i, m) ≤ β(b_k, m′): take m′ = m if b_k lies below 𝓛 or a_i does not, and otherwise m′ an element of 𝓛 above a_i. The matrix with entry t_ki at ((k, m′), (i, m)) for this choice, and 0 elsewhere, is label-increasing and carries s̃ to the repetition of st.
   - (diag) and (tri) hold by (r4) and (r7), after a bijective reordering of columns (9.2).
-- 6.6 gives M and a monotone U on T ∪ {⊤}; restrict U to T.
+- 6.6 gives M and a monotone U on T ∪ {⊤}; restrict U to T. T ∪ {⊤} lies in the universe of T, so by 6.6 the module of M lies in the larger of the universes of R and T.
 - *First property.* If 𝓛 is nonempty and every l_i lies below 𝓛, then β(l_i, m) = l_i. So N(l, v) = r_n(v_π, l∘π) = r_n(v, l) by 9.2, since the projection π : κ × 𝓛 → κ is onto.
 - *Second property.* v[U∘l] + U(o_φ)^ρ = [v 1][U∘(l ⊔ c_φ)]. By the first property and (r2), it has rank r_n([v 1], l ⊔ c_φ) = r_φ(v, l) + card(ρ)·(n − φ). For κ empty, the same computation with (r1) gives rank(U(o_φ)^ρ) = card(ρ)·(n − φ). Subtract, using rel(X, Y) = rank(X + Y) − rank(Y).
 
-*Needs:* 1.3, 6.6, 9.1, 9.2; Mathlib `WithTop`.
+*Needs:* 1.3, 6.6, 9.1, 9.2; ContinuousRankLatticesAndFiltrations 10.2; Mathlib `WithTop`.
 
 **Checks.**
 
@@ -1079,13 +1101,13 @@ Let (o, sh, r) be a shift-preorder functional on T over R. There are a complete 
 
 Route:
 
-- Let I be the set of pairs (𝓛_j, n_j) of a finite set of tags and a natural number, ordered componentwise. Let 𝒰 be an ultrafilter on I containing every set {j : j ≥ j₀}. Let (M_j, U_j) be given by 9.3 for (𝓛_j, n_j).
-- Every M_j is complete, so ContinuousRankLatticesAndFiltrations 11.5(a) and 11.3 give a strict complete measured system M. They also give a surjective morphism φ from the product system with rel(φ∏_j S_j, φ∏_j T_j) = lim_𝒰 rel_j(S_j, T_j).
+- Let I be the set of pairs (𝓛_j, n_j) of a finite set of tags and a natural number, ordered componentwise. Let 𝒰 be an ultrafilter on I containing every set {j : j ≥ j₀}. Let (M_j, U_j) be given by 9.3 for (𝓛_j, n_j). By 9.3 the modules of all M_j lie in the larger of the universes of R and T, so their product is formed in that universe.
+- Every M_j is complete, so ContinuousRankLatticesAndFiltrations 11.5(a) and 11.3 give a strict complete measured system M. They also give a surjective morphism φ from the product system with rel(φ∏_j S_j, φ∏_j T_j) = lim_𝒰 rel_j(S_j, T_j). I lies in the universe of T, so by 5.4(b) the module of M can be taken in the larger of the universes of R and T.
 - Put U(x) = φ(∏_j U_j(x)). It is monotone, because every U_j is and φ preserves order.
 - Products and φ commute with column spans and powers (1.3). For given φ, v and l, the identity of 9.3 holds at every j with n_j ≥ φ and with o_φ and every l_i in 𝓛_j. These j form a member of 𝒰.
 - The masses of the M_j need not be bounded on a member of 𝒰, so ContinuousRankLatticesAndFiltrations 11.5(b) does not apply. M is complete and strict, and in general not of finite mass.
 
-*Needs:* 1.3, 9.3; ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3, 11.5; Mathlib `Ultrafilter`, `Ultrafilter.of`, `Filter.atTop`.
+*Needs:* 1.3, 5.4, 9.3; ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3, 11.5; Mathlib `Ultrafilter`, `Ultrafilter.of`, `Filter.atTop`.
 
 **Checks.**
 
@@ -1127,24 +1149,26 @@ The integral functional on ℝ, with r_φ((1), (x₀)) = max(0, φ + x₀); the 
 
 ### Dependencies
 
-9.1 uses 1.1. 9.2 uses 1.1 and 9.1. 9.3 uses 1.3, 6.6 and 9.1–9.2. 9.4 uses 1.3, 9.3 and ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3 and 11.5. 9.5 uses 9.1–9.2, 9.4 and ContinuousRankLatticesAndFiltrations 10.1.
+9.1 uses 1.1. 9.2 uses 1.1 and 9.1. 9.3 uses 1.3, 6.6, 9.1–9.2 and ContinuousRankLatticesAndFiltrations 10.2. 9.4 uses 1.3, 5.4, 9.3 and ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3 and 11.5. 9.5 uses 9.1–9.2, 9.4 and ContinuousRankLatticesAndFiltrations 10.1.
 
 ## Downstream consumers
 
-RealisationOfMatrixRankFunctionalsPartII realises shift-preorder functionals by closed systems over ℤ. It cites these sections:
+The consumers named here are planned roadmaps; none of them is stated, and nothing here rests on them.
+
+A planned RealisationOfMatrixRankFunctionalsPartII would realise shift-preorder functionals by closed systems over ℤ. It would cite these sections:
 
 - 9.1–9.5, with R = ℤ: the lattice system of a shift-preorder functional and its realisation at all levels;
 - 2.1–2.3 and 3.4: log indices of lattice words and dense generation;
 - 1.2 and 1.3: right-invertible matrices and column spans.
 
-EntropyProfilesAndGaussianModelsPartII builds a shift-preorder functional from column functionals on integer matrices. It cites these sections:
+A planned EntropyProfilesAndGaussianModelsPartII would build a shift-preorder functional from column functionals on integer matrices. It would cite these sections:
 
 - 9.1 and 9.4;
 - 3.4, for dense generation.
 
-Its rigidity route can cite 2.3, 3.1 and 3.2 for the normal forms, the rank formula and the convergence of ranks of subspace words, instead of deriving them from ContinuousRankLatticesAndFiltrations 9.4.
+Its rigidity route could cite 2.3, 3.1 and 3.2 for the normal forms, the rank formula and the convergence of ranks of subspace words, instead of deriving them from ContinuousRankLatticesAndFiltrations 9.4.
 
-EntropyProfilesAndGaussianModels uses the column span v[U] of one-coordinate subspaces under its own notation. It could cite 1.3 for it.
+A planned EntropyProfilesAndGaussianModels would use the column span v[U] of one-coordinate subspaces under its own notation. It could cite 1.3 for it.
 
 Later roadmaps of the same family, on Gaussian models from planar prices and on arithmetic Gaussian geometries, could cite Layers 7–8 and 4, and 3.2.
 
@@ -1156,13 +1180,14 @@ This roadmap owns:
 - subspace words and lattice words: their values, normal forms with data depending only on the word, the rank formula, convergence of ranks, Lipschitz bounds, and dense generation;
 - the read maps of an interval system;
 - the passage from a length function to a measured system, and the universal module and universal system of a preorder with a greatest element;
+- the universes of the modules of the quotients, ultraproducts and completions of measured systems (5.4), a statement that belongs in Layer 11 of ContinuousRankLatticesAndFiltrations and is stated here because that layer does not state it;
 - one-sided labelled functionals: their elementary laws, their characterisation as ranks of column spans in finite-mass systems, and the classification with one label over a field;
 - labelled rank functionals with row labels;
 - two-sided functionals: their elementary laws, ultralimits and transposition, tags with the exponential shift law, and their realisation as relative sizes, with the converse;
 - the relative realisation of one-sided functionals on any preorder;
 - shift-preorder functionals: their elementary laws, their level realisations, their realisation at all levels, and the consequences in every realisation.
 
-The later roadmaps of the source family own the following, which are not in this roadmap:
+The following are outside this roadmap. They belong to later roadmaps of the same family, which are planned and not stated:
 
 - lattice systems with a real shift and their log index, and closed systems with a real scaling (LatticeSystemsWithRealScalingAndPlaces);
 - the closed-system realisation of shift-preorder functionals, the rigidity of log indices of lattice words, and actions and scalar laws from dense generation (RealisationOfMatrixRankFunctionalsPartII);
@@ -1172,9 +1197,9 @@ The later roadmaps of the source family own the following, which are not in this
 Roadmaps and libraries that use nearby words own other objects.
 
 - ContinuousRankLatticesAndFiltrations owns submodule systems, measured and finite-mass systems, generated families and their normal form, ultraproducts, completion and sub-quotients. Its own "Downstream consumers" section places the realisation of labelled matrix rank functionals here. 2.3 is the uniform, word-level form of its 9.4(a), with data depending only on the word. 4.1–4.2 add only the read maps to its sub-quotients of 12.3.
-- Tau Ceti's rank functions of matroids, and its locally constant rank of projective modules, are other objects. Tau Ceti files that mention Sylvester concern the Sylvester equation.
+- Tau Ceti's rank functions of matroids, and its locally constant rank of projective modules, are other objects. Tau Ceti and Mathlib have no Sylvester rank functions; their uses of the name (the Sylvester equation, Sylvester's law of inertia, Sylvester matrices) are other objects.
 - PadicFamilies uses "open-submodule system" for a different notion.
-- Mathlib `Matrix.rank` is the rank over a commutative ring through the range of the matrix. Over a field, it is the one-label functional of 6.4(b) with N((1)) = 1.
+- Mathlib `Matrix.rank` is defined over any semiring, through the rank of the span of the columns. Over a field, it is the one-label functional of 6.4(b) with N((1)) = 1.
 
 Stated elsewhere and used here, not restated:
 
@@ -1197,6 +1222,7 @@ Stated elsewhere and used here, not restated:
 - `Topology/Compactness/Compact.lean`: `IsCompact.ultrafilter_le_nhds`; `Topology/Order/Compact.lean`: `isCompact_Icc`; used in 7.4.
 - `Topology/Algebra/Group/Defs.lean`: `Filter.Tendsto.sub`, used in 3.2.
 - `MeasureTheory/Integral/Bochner/Basic.lean`: `MeasureTheory.integral`, used in the Checks of 7.6 and 9.1.
+- `Data/Finsupp/Defs.lean`: `Finsupp`; `Algebra/Module/ULift.lean`: `ULift.moduleEquiv`; used in 5.4.
 - `ENNReal`, `Preorder`, `OrderDual`, `Monotone`, `Filter.Tendsto`.
 
 ### From Tau Ceti
@@ -1209,15 +1235,16 @@ Stated elsewhere and used here, not restated:
 - 1.2: the rank distance rd, used in 3.3.
 - 9.1–9.3: submodule systems, direct sums, products, powers and column images, morphisms. Used throughout, and for column spans in 1.3.
 - 9.4: the generated family, its normal form 9.4(a) and the least system 9.4(b), used in 2.2, 2.3 and 5.3.
-- 10.1: measured, complete, strict and finite-mass systems, the axioms (i)–(iv) and the derived inequalities, used in 3.3, 4.2, 5.1, 6.6, 8.2–8.3 and 9.4–9.5.
-- 10.2: rank–nullity, the rank of direct sums and powers, and rel as a difference of ranks, used in 3.1, 6.3 and 8.2.
+- 10.1: measured, complete, strict and finite-mass systems, the axioms (i)–(iv) and the derived inequalities, used in 3.3, 4.2, 5.1, 6.4, 6.6, 8.2–8.3 and 9.4–9.5.
+- 10.2: rank–nullity, the rank of direct sums and powers, and rel as a difference of ranks, used in 3.1, 6.3, 8.2 and 9.3.
 - 10.3: rd = rel + rel in the lattices of a finite-mass system, used in 3.3.
-- 11.3: separation, used in 8.3 and 9.4.
-- 11.5(a): the product of measured systems over an ultrafilter, under the hypothesis on complete factors that holds when every factor is complete. Used in 8.3 and 9.4.
-- 11.6: completion, used in 6.6.
+- 11.1 and 11.2: realising a family of submodules, and congruence quotients, whose outlined construction gives the universe of 5.4(a).
+- 11.3: separation, used in 5.4, 8.3 and 9.4.
+- 11.5(a): the product of measured systems over an ultrafilter, under the hypothesis on complete factors that holds when every factor is complete. Used in 5.4, 8.3 and 9.4.
+- 11.6: completion, used in 5.4 and 6.6.
 - 12.3: sub-quotients, used in 4.1–4.2.
 
-ContinuousRankLatticesAndFiltrations outlines the construction behind 11.3, its congruence quotients of 11.2, and the diagonal choice of 11.5(a). The realisation theorems here rest on those statements as stated.
+ContinuousRankLatticesAndFiltrations outlines the construction behind 11.3, its congruence quotients of 11.2, and the diagonal choice of 11.5(a). The realisation theorems here rest on those statements as stated, and on 5.4 for the universes of the modules those constructions build, which the statements there do not name.
 
 ## References
 
