@@ -1,0 +1,1809 @@
+{
+ "roadmap": "EntropyProfilesAndGaussianModels",
+ "title": "Entropy profiles and Gaussian models",
+ "parent": null,
+ "summary": "Partitions of the product sample space of a coordinate alphabet: coordinate partitions and supports with their join identities, the renaming group (local finiteness, conjugacy, permutations of coordinates) and the entropy H_I of partitions (monotone, strict on supported partitions, additive, invariant); partition filtrations on finite sets of coordinates with one-step and negative-step paths, dilations, sums, transports, lifts for every real shift, block copies, copies and weighted copy sums; entropy quantiles and profile measures, the profile pairing, distance and norm, independence of the support and the Gram formula for any two filtrations on a common chain; associativity of convolution of L² filtrations under a distributive law and along a chain; independent closed classes of distinguished subspaces over a commutative ring, with box sums and graded systems; column systems, row allocations and the axiom packages CA, PD and GF, with the bounds for systems without rows and for relabelling; the integrated column rank of a mass-one system over a commutative ring, its calculus, the box inequality and convergence of ranks; the Gaussian chain law, its consequences, and identification of limits by orthants on ℝⁿ.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The sample space of a coordinate alphabet",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "SizedAlphabet",
+     "statement": "A coordinate alphabet is a type N with sizes s(n) ≥ 2. Its sample space is Ω = ∏_n Fin s(n), with Ω_I = ∏_(n ∈ I) Fin s(n) for finite I, the restriction ω ↦ ω|_I and the extension by zero ext : Ω_I → Ω. The binary alphabet is ℕ with all sizes 2; the mixed alphabet is ℕ × ℕ with s(a, b) = a + 2, in which every size q ≥ 2 occurs at infinitely many coordinates.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean"
+     },
+     "prerequisites": [
+      "mathlib:Fin",
+      "mathlib:Finset"
+     ],
+     "api": [
+      {
+       "name": "padZero_restrict",
+       "role": "lemma",
+       "statement": "ext(a)|_I = a, so ext is injective, and #Ω_I = ∏_(n ∈ I) s(n)."
+      },
+      {
+       "name": "restrict_union",
+       "role": "lemma",
+       "statement": "For disjoint I, I′ restriction is a bijection Ω_(I ∪ I′) → Ω_I × Ω_(I′); for I ⊆ I′ it maps the uniform law of Ω_(I′) to that of Ω_I."
+      },
+      {
+       "name": "block_empty",
+       "role": "lemma",
+       "statement": "Ω_∅ has one point."
+      }
+     ],
+     "tests": [
+      {
+       "name": "binary_count",
+       "kind": "computation",
+       "statement": "Binary alphabet, I = {0, 1}: #Ω_I = 4."
+      },
+      {
+       "name": "mixed_sizes",
+       "kind": "computation",
+       "statement": "Mixed alphabet: s(0, b) = 2 and s(1, b) = 3 for every b."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "agreeOn",
+     "statement": "Partitions of Ω are Mathlib setoids with the refinement order (⊥ equality, ⊤ one class). π_I = Setoid.ker of ω ↦ ω|_I and π^I = Setoid.ker of the restriction off I; Y is supported on I if π_I ≤ Y. Then π_∅ = ⊤, π^∅ = ⊥, π_I ⊓ π^I = ⊥, π_I ⊔ π^I = ⊤, π_I ⊔ π_(I′) = π_(I ∩ I′), π^I ⊓ π^(I′) = π^(I ∩ I′), and Y ↦ (trace of Y on the slice) is an order isomorphism from the partitions supported on I onto the partitions of Ω_I.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Setoid.ker",
+      "mathlib:Setoid.comap",
+      "mathlib:Setoid.completeLattice"
+     ],
+     "api": [
+      {
+       "name": "agreeOn_antitone",
+       "role": "lemma",
+       "statement": "I ⊆ I′ implies π_(I′) ≤ π_I and π^I ≤ π^(I′)."
+      },
+      {
+       "name": "IsSupportedBy.inter",
+       "role": "lemma",
+       "statement": "Supported on I and on I′ implies supported on I ∩ I′; meets and joins of partitions supported on I are supported on I."
+      },
+      {
+       "name": "IsSupportedBy.eq_of_trace",
+       "role": "lemma",
+       "statement": "Two partitions supported on I with the same trace on the slice are equal; there are finitely many partitions supported on I."
+      }
+     ],
+     "tests": [
+      {
+       "name": "binary_join",
+       "kind": "computation",
+       "statement": "Binary alphabet: π_({0}) ⊔ π_({1}) = ⊤ and π^({0}) ⊓ π^({1}) = ⊥."
+      },
+      {
+       "name": "tail_relation",
+       "kind": "non-example",
+       "statement": "The tail relation of the binary alphabet lies above every π^I and is supported on no finite I."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "agreeOff_inf_sup_agreeOn",
+     "statement": "(a) For J ⊆ I and P supported on J, (P ⊓ π^J) ⊔ π_I = P ⊓ π_(I ∖ J); in particular (P ⊓ π^J) ⊔ π_J = P and π^J ⊔ π_I = π_(I ∖ J). (b) For P supported on I, P′ on I′, I ∩ I′ = ∅: (P ⊓ π^I) ⊔ (P′ ⊓ π^(I′)) = P ⊓ P′ ⊓ π^(I ∪ I′) and (P ⊓ π^I) ⊔ (P′ ⊓ π^(I′)) ⊔ π_(I ∪ I′) = P ⊓ P′. (c) For finitely many P_j supported on pairwise disjoint I_j, ⨆_j (P_j ⊓ π^(I_j)) = (⨅_j P_j) ⊓ π^(⋃_j I_j).",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates",
+      "supports as stated; disjointness in (b), (c)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean, PP/BlockCopies.lean"
+     },
+     "prerequisites": [
+      "target:1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "disjointness_needed",
+       "kind": "non-example",
+       "statement": "Binary, I = I′ = {0}, P = π_({0}), P′ = ⊤: left side of (b) is π^({0}), right side ⊥."
+      },
+      {
+       "name": "support_needed",
+       "kind": "non-example",
+       "statement": "Binary, J = I = {0}, P = ⊥: left side of (a) is π_({0}), right side ⊥."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The renaming group",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "IsRenamingOn",
+     "statement": "A renaming on I is a permutation g of Ω such that g(ω) agrees with ω off I and g(ω), g(ω′) agree on I whenever ω, ω′ do. The renaming group 𝒢 consists of the permutations that are renamings on some finite I. The transport of a partition is g·Y = Setoid.comap g⁻¹ Y, a left action by order automorphisms.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean, PP/RenamingGroup.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:Equiv.Perm",
+      "mathlib:Setoid.comap"
+     ],
+     "api": [
+      {
+       "name": "transport_mul",
+       "role": "lemma",
+       "statement": "1·Y = Y and g·(h·Y) = (gh)·Y."
+      },
+      {
+       "name": "transport_orderIso",
+       "role": "lemma",
+       "statement": "Y ↦ g·Y is an order automorphism; it preserves all meets and joins."
+      },
+      {
+       "name": "transport_ker",
+       "role": "lemma",
+       "statement": "g·(Setoid.ker f) = Setoid.ker (f ∘ g⁻¹); the classes of g·Y are the images of those of Y."
+      }
+     ],
+     "tests": [
+      {
+       "name": "size_three_witness",
+       "kind": "computation",
+       "statement": "One coordinate of size 3, g = (0 1 2), Y = {0, 1}, {2}: g·Y = {1, 2}, {0}; comap along g gives {0, 2}, {1}, a right action."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "renamingOn_mulEquiv_perm",
+     "statement": "(a) The renamings on I form a subgroup; a renaming on I is one on every finite I′ ⊇ I; 𝒢 is a subgroup. (b) g ↦ (a ↦ g(ext a)|_I) is a group isomorphism from the renamings on I onto the permutations of Ω_I. (c) 𝒢 is locally finite. (d) A renaming on I fixes π_J and π^J for every finite J containing I or disjoint from I, fixes every partition supported on a set disjoint from I, and preserves 'supported on I'.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/RenamingGroup.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:1.2"
+     ],
+     "api": [
+      {
+       "name": "renamingSubgroup_isLocallyFinite",
+       "role": "lemma",
+       "statement": "Every finitely generated subgroup of 𝒢 is finite."
+      }
+     ],
+     "tests": [
+      {
+       "name": "orders",
+       "kind": "computation",
+       "statement": "Binary: renamings on {0} have order 2, on {0, 1} order 24; 𝒢 is infinite."
+      },
+      {
+       "name": "flip_all",
+       "kind": "non-example",
+       "statement": "Flipping every coordinate of the binary alphabet is a permutation of Ω outside 𝒢."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "exists_renamingOn_comp_eq",
+     "statement": "Let f, f′ : Ω → C have kernels supported on I, and suppose that for every c as many a ∈ Ω_I have f(ext a) = c as have f′(ext a) = c. Then f′ ∘ g = f for a renaming g on I.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates",
+      "C a type"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/RenamingGroup.lean"
+     },
+     "prerequisites": [
+      "target:2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "swap",
+       "kind": "computation",
+       "statement": "Binary, I = {0, 1}, f = ω_0, f′ = ω_1: g is the coordinate swap."
+      },
+      {
+       "name": "count_needed",
+       "kind": "non-example",
+       "statement": "I ≠ ∅, f constant with value 0, and f′ the indicator of {ω : ω|_I = a} for one a ∈ Ω_I: both kernels are supported on I, the fibre counts on the slice are (#Ω_I − 1, 1) against (#Ω_I, 0), and no g exists."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "coordPermRenaming",
+     "statement": "(a) A size-preserving permutation σ of N moving only the coordinates of a finite S induces the renaming r_σ(ω) = ω ∘ σ⁻¹ on S, with r_σ·π_J = π_(σ(J)), r_σ·π^J = π^(σ(J)), and σ ↦ r_σ a homomorphism into 𝒢. (b) A size-preserving injection ι : N → N restricted to a finite I extends to a size-preserving permutation fixing every coordinate outside I ∪ ι(I).",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates",
+      "σ, ι size-preserving"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/RenamingGroup.lean, for (a) and the mixed-alphabet copies; (b) is this roadmap's"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "mathlib:Equiv.Perm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "size_needed",
+       "kind": "non-example",
+       "statement": "Mixed alphabet: exchanging (0, 0) (size 2) and (1, 0) (size 3) induces no map of Ω."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Entropy of partitions",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "blockEntropy",
+     "statement": "H_I(Y) is the label entropy (ProbabilisticAndMetricNumberTheory §5.1a, Tau Ceti labelEntropy) of the uniform law on Ω_I and the label sending a to its class in the trace of Y on the slice; H(I) = Σ_(n ∈ I) log s(n). Explicitly H_I(Y) = (1/#Ω_I) Σ_a −log(#{b : ext a ~_Y ext b}/#Ω_I), and H_I(⊥) = H_I(π_I) = H(I).",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean, PP/BlockCopies.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ProbabilisticAndMetricNumberTheory §5.1a",
+      "tauceti:TauCeti.labelEntropy",
+      "mathlib:ProbabilityTheory.uniformOn"
+     ],
+     "api": [
+      {
+       "name": "blockEntropy_of_trace",
+       "role": "lemma",
+       "statement": "H_I(Y) depends only on the trace of Y on the slice."
+      }
+     ],
+     "tests": [
+      {
+       "name": "binary_one",
+       "kind": "computation",
+       "statement": "Binary, I = {0}: H(I) = log 2 and H_I(π^({0})) = 0."
+      },
+      {
+       "name": "size_three",
+       "kind": "computation",
+       "statement": "One coordinate of size 3, trace {0, 1}, {2}: H = (2 log(3/2) + log 3)/3."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "eq_of_blockEntropy_le",
+     "statement": "0 ≤ H_I(Y) ≤ H(I) and H_I(⊤) = 0; Y ≤ Y′ implies H_I(Y′) ≤ H_I(Y); if moreover Y is supported on I and H_I(Y) ≤ H_I(Y′), then Y = Y′.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean, PP/BlockCopies.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:1.2",
+      "roadmap:EntropyAndSourceCoding §1.4",
+      "gap:entropy-coarsening-equality",
+      "tauceti:TauCeti.labelEntropy_nonneg",
+      "tauceti:TauCeti.labelEntropy_nonneg_le_log_card"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "strict_binary",
+       "kind": "computation",
+       "statement": "Binary, I = {0, 1}: π_({0, 1}) < π_({0}) with entropies 2 log 2 > log 2."
+      },
+      {
+       "name": "support_needed",
+       "kind": "non-example",
+       "statement": "Binary, I = {0}: ⊥ < π_({0}) but both have entropy log 2; ⊥ is not supported on {0}."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "blockEntropy_inf_of_disjoint",
+     "statement": "(a) Y supported on I ⊆ I′ gives H_(I′)(Y) = H_I(Y). (b) For disjoint I, I′ and Y, Y′ supported on them, H_(I ∪ I′)(Y ⊓ Y′) = H_I(Y) + H_(I′)(Y′). (c) A renaming on I preserves 'supported on I' and H_I; for g a renaming on J and Y supported on I, H_(I ∪ J)(g·Y) = H_I(Y). (d) H_(σ(I))(r_σ·Y) = H_I(Y) for σ as in 2.4(a).",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean, PP/BlockCopies.lean, PP/RenamingGroup.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:2.2",
+      "target:2.4",
+      "tauceti:TauCeti.labelEntropy_pair_of_indepFun",
+      "tauceti:TauCeti.labelEntropy_comp_of_injective"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "disjointness_needed",
+       "kind": "non-example",
+       "statement": "I = I′ = {0}, Y = Y′ = π_({0}): entropy log 2, not 2 log 2."
+      },
+      {
+       "name": "support_needed",
+       "kind": "non-example",
+       "statement": "Binary, π^({0}): H_({0}) = 0 but H_({0,1}) = log 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Partition filtrations on finite sets of coordinates",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "IsPathFiltration",
+     "statement": "A path is a map x : ℝ → partitions, with restriction x^I_t = x_t ⊔ π_I. It is a filtration on I if (i) it increases; (ii) it has finitely many values; (iii) it is left-constant; (iv) some x_t = ⊥; (v) some x_t = ⊤; (vi) x_t is supported on I for t > 0; (vii) x_t = x^I_t ⊓ π^I for t ≤ 0. Finitely supported: a filtration on some finite I; nonnegative: moreover x_t = ⊥ for t ≤ 0. Filtrations on I are on a common chain over I if all their restricted levels are pairwise comparable.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3"
+     ],
+     "api": [
+      {
+       "name": "finite_values_of_support",
+       "role": "lemma",
+       "statement": "(ii) follows from (vi) and (vii)."
+      },
+      {
+       "name": "restrict_supported",
+       "role": "lemma",
+       "statement": "Every x^I_t is supported on I; for a filtration on I, x^I runs through a finite chain from π_I to ⊤."
+      }
+     ],
+     "tests": [
+      {
+       "name": "vii_needed",
+       "kind": "non-example",
+       "statement": "Binary, I = {0}: ⊥, π_({1}), ⊤ on (−∞, −1], (−1, 0], (0, ∞) satisfies (i)–(vi) but not (vii)."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "construction",
+     "name": "liftPath",
+     "statement": "F(Y) (⊥, Y, ⊤ on t ≤ 0, 0 < t ≤ 1, t > 1); zero = F(⊤); N_I(Y) (⊥, Y ⊓ π^I, ⊤ on t ≤ −1, −1 < t ≤ 0, t > 0); D_ξ x : t ↦ x_(t/ξ) (ξ > 0); x + x′ (join for t ≤ 0, meet for t > 0) and finite sums; g·x : t ↦ g·x_t; L^I_ϱ x (x^I_(t−ϱ) ⊓ π^I for t ≤ 0, x^I_(t−ϱ) for t > 0), for every real ϱ. For every path x and every real ϱ the restriction of L^I_ϱ x at t is x^I_(t−ϱ).",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates",
+      "ξ > 0",
+      "ϱ real"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean, PP/BlockCopies.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:1.3",
+      "target:2.1"
+     ],
+     "api": [
+      {
+       "name": "restrict_liftPath",
+       "role": "lemma",
+       "statement": "(L^I_ϱ x)^I_t = x^I_(t−ϱ) for every path x."
+      }
+     ],
+     "tests": [
+      {
+       "name": "negstep_binary",
+       "kind": "computation",
+       "statement": "Binary, I = {0}: N_I(⊤) is ⊥, π^({0}), ⊤, with restricted levels π_({0}), ⊤."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "IsPathFiltration.inter",
+     "statement": "A filtration on I is a filtration on every finite I′ ⊇ I; a filtration on I and on I′ is one on I ∩ I′; finitely many finitely supported filtrations are filtrations on one finite set; the only filtration on ∅ is zero.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean, PP/BlockCopies.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "not_smaller",
+       "kind": "non-example",
+       "statement": "F(π_({0, 1})) is a filtration on {0, 1}, not on {0}."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "IsPathFiltration.liftPath",
+     "statement": "F(Y), N_I(Y) are filtrations on I for Y supported on I, F(Y) nonnegative, zero a filtration on every I; D_ξ, finite sums on pairwise disjoint sets, transports with g·π_I = π_(I′), g·π^I = π^(I′), and lifts L^I_ϱ for every real ϱ preserve filtrations; 𝒢 preserves finite support and nonnegativity; a renaming on I fixes the filtrations on sets disjoint from I; L^I_ϱ x is nonnegative for all large ϱ.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates",
+      "ϱ real"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/BlockCopies.lean, PP/PartitionPathsAndColumnAxioms.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "target:4.3",
+      "target:1.3",
+      "target:2.1",
+      "target:2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "negative_lift",
+       "kind": "computation",
+       "statement": "Binary, I = {0}: L^I_(−1) zero = N_I(⊤), not nonnegative; L^I_(−1) F(π_I) = zero."
+      },
+      {
+       "name": "negstep_not_nonneg",
+       "kind": "non-example",
+       "statement": "N_I(⊤) has value π^I ≠ ⊥ at t = 0."
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "theorem",
+     "name": "liftPath_sumPath",
+     "statement": "For all paths: the sum is commutative and associative with neutral zero; D_1 = id, D_ξ D_(ξ′) = D_(ξξ′), D_ξ zero = zero, D_ξ distributes over sums; transport by any permutation commutes with D_ξ and sums and g·F(Y) = F(g·Y). For x on I and x′ on I′ disjoint: (x + x′)^(I ∪ I′)_t = x^I_t ⊓ x′^(I′)_t. For x on I and all real ϱ, σ: L^I_0 x = x, L^I_σ L^I_ϱ x = L^I_(ϱ+σ) x, L^I_1 N_I(⊤) = zero, L^(I ∪ I′)_ϱ(x + x′) = L^I_ϱ x + L^(I′)_ϱ x′, D_ξ L^I_ϱ x = L^I_(ξϱ) D_ξ x, g·L^I_ϱ x = L^I_ϱ(g·x) for a renaming g on I.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates",
+      "ϱ, σ real"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/BlockCopies.lean, PP/PartitionPathsAndColumnAxioms.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "target:4.3",
+      "target:4.4",
+      "target:1.3",
+      "target:2.1",
+      "target:2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sum_law_negative",
+       "kind": "computation",
+       "statement": "Binary: L^({0,1})_(−1)(F(π_({0})) + F(π_({1}))) = L^({0,1})_(−1) F(π_({0,1})) = zero = zero + zero."
+      }
+     ]
+    },
+    {
+     "id": "4.6",
+     "kind": "theorem",
+     "name": "blockCopyPower",
+     "statement": "A block-copy datum c on any alphabet: pairwise disjoint finite I_j, integers q_j ≥ 1, g_jk ∈ 𝒢 and finite I′_jk with g_jk·π_(I_j) = π_(I′_jk), g_jk·π^(I_j) = π^(I′_jk), the I′_jk pairwise disjoint. pow_c(x) = Σ_j D_(1/√q_j)(Σ_k g_jk·x_j). If each x_j is a filtration on I_j, pow_c(x) is a filtration on ⋃ I′_jk and Σ_j x_j one on ⋃ I_j; pow_c and Σ commute with D_ξ and send the zero family to zero.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates",
+      "a block-copy datum c"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/BlockCopies.lean"
+     },
+     "prerequisites": [
+      "target:4.4",
+      "target:4.5",
+      "target:2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_datum",
+       "kind": "computation",
+       "statement": "All q_j = 1, g_j0 = 1, I′_j0 = I_j: pow_c(x) = Σ_j x_j."
+      }
+     ]
+    },
+    {
+     "id": "4.7",
+     "kind": "theorem",
+     "name": "weightedCopySum",
+     "statement": "For a size-preserving injection ι the copy C_ι x is the preimage of x_t under ω ↦ ω ∘ ι for t > 0, met with 'agree outside ι(N)' for t ≤ 0; on the mixed alphabet ι_c(a, b) = (a, ⟨c, b⟩) with Mathlib Nat.pairEquiv. For weights w_c > 0 (c ∈ S finite), Σ w_c² = 1, T_W x = Σ_c D_(w_c) C_(ι_c) x. For x a filtration on I: C_ι x = r·x for r ∈ 𝒢 carrying π_I, π^I to π_(ι(I)), π^(ι(I)); if (c, n) ↦ ι_c(n) is injective on S × I, T_W x is a filtration on ⋃ ι_c(I), T_W zero = zero, T_W D_ξ = D_ξ T_W, T_W is additive on disjoint supports with disjoint images, and T_W(g·x) = g′·T_W x for a renaming g on I and some g′ ∈ 𝒢; the mixed copies are injective for all S, I.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates",
+      "ι, ι_c size-preserving injections",
+      "S finite, w_c > 0, Σ w_c² = 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/BlockCopies.lean, PP/RenamingGroup.lean"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:4.4",
+      "target:4.5",
+      "mathlib:Nat.pairEquiv"
+     ],
+     "api": [
+      {
+       "name": "copyPath_eq_transport",
+       "role": "lemma",
+       "statement": "C_ι x = r_σ·x for σ extending ι restricted to I."
+      }
+     ],
+     "tests": [
+      {
+       "name": "injectivity_needed",
+       "kind": "non-example",
+       "statement": "ι_0 = ι_1 = id, w = (1/√2, 1/√2): T_W x = D_(1/√2) x, of norm ‖x‖/√2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Entropy profiles",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "profileQuantile",
+     "statement": "For a filtration x on I: h_x(t) = H_I(x^I_t); q_x(h) = sup {t : h_x(t) ≥ h} for 0 < h ≤ H(I); μ^I_x = image of Lebesgue measure on (0, H(I)] under q_x. h_x is decreasing, left-constant with finitely many values, H(I) for small t and 0 for large t, and q_x(h) ≥ t iff h_x(t) ≥ h.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates",
+      "x a filtration on I"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_step",
+       "kind": "computation",
+       "statement": "Binary, I = {0}: q_(F(π_I)) = 1 on (0, log 2], μ = (log 2)·δ_1."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "profileMeasure_Ici",
+     "statement": "q_x is a decreasing step function with finitely many values, ≥ 0 for nonnegative x; μ^I_x([t, ∞)) = h_x(t), so ∫_0^(H(I)) φ(q_x) dh = ∫ φ dμ^I_x; q_(F(π_I)) = 1 and q_(N_I(⊤)) = −1.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates",
+      "x a filtration on I"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean, PP/PartitionPathNorm.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:4.2",
+      "tauceti:MeasureTheory.Measure.upperQuantile",
+      "tauceti:MeasureTheory.Measure.map_quantile_volume_Ioo"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "upper_quantile",
+       "kind": "computation",
+       "statement": "q_x(h) = upperQuantile(μ^I_x/H(I), 1 − h/H(I)) for 0 < h < H(I)."
+      },
+      {
+       "name": "negstep",
+       "kind": "computation",
+       "statement": "Binary, I = {0}: q_(N_I(⊤)) = −1."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "profilePairing",
+     "statement": "⟨x, x′⟩_I = ∫_0^(H(I)) q_x q_(x′) dh and d_I(x, x′) = (∫ (q_x − q_(x′))²)^(1/2). (a) Symmetry, ⟨D_ξ x, D_(ξ′) x′⟩_I = ξξ′⟨x, x′⟩_I. (b) d_I² = ⟨x, x⟩ + ⟨x′, x′⟩ − 2⟨x, x′⟩ and Cauchy–Schwarz. (c) ⟨L^I_ϱ x, x′⟩_I = ϱ⟨F(π_I), x′⟩_I + ⟨x, x′⟩_I for every real ϱ, ⟨N_I(⊤), x′⟩_I = −⟨F(π_I), x′⟩_I, ⟨F(π_I), x′⟩_I = ∫ t dμ^I_(x′). (d) The common-chain relation is symmetric, holds with F(π_I), zero, N_I(⊤) and with D_ξ x, and is preserved by dilations and lifts for all real shifts; d_I(L^I_ϱ x, L^I_ϱ x′) = d_I(x, x′). (e) For Y supported on I and Y ≤ Y′: F(Y), F(Y′) are on a common chain and ⟨F(Y), F(Y′)⟩_I = H_I(Y′).",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates",
+      "x, x′ filtrations on I"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean, PP/PartitionPathNorm.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:4.4",
+      "target:4.5",
+      "mathlib:MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "binary_values",
+       "kind": "computation",
+       "statement": "Binary, I = {0}: ⟨F(π_I), F(π_I)⟩ = log 2, ⟨F(π_I), N_I(⊤)⟩ = −log 2, d² = 4 log 2."
+      },
+      {
+       "name": "wasserstein_form",
+       "kind": "compatibility",
+       "statement": "For I ≠ ∅, d_I(x, x′) = H(I)^(1/2)·W₂(μ^I_x/H(I), μ^I_(x′)/H(I)), by u = 1 − h/H(I), the quantile Check of 5.2 and TauCeti.WassersteinSpace.isometry_quantileLp; for F(π_I), N_I(⊤) on I = {0}: W₂(δ_1, δ_(−1)) = 2 and d_I = (log 2)^(1/2)·2."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "profilePairing_support_indep",
+     "statement": "If x, x′ are on a common chain over I and over I′, then ⟨x, x′⟩_I = ⟨x, x′⟩_(I′). The norm ‖x‖ = ⟨x, x⟩_I^(1/2) of a finitely supported filtration is independent of I; ‖x‖ = 0 for other paths (junk).",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates",
+      "x, x′ filtrations on I and on I′"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathNorm.lean"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "target:4.3",
+      "target:3.3",
+      "target:1.3"
+     ],
+     "api": [
+      {
+       "name": "pathNorm",
+       "role": "definition",
+       "statement": "‖x‖ = ⟨x, x⟩_I^(1/2) for any I on which x is a filtration, 0 otherwise."
+      }
+     ],
+     "tests": [
+      {
+       "name": "both_chains_needed",
+       "kind": "non-example",
+       "statement": "Binary, J = {0}, I = {0, 1}, x = F(π_J), x′ = N_J(⊤): ⟨x, x′⟩_J = −log 2, ⟨x, x′⟩_I = 0; over I the levels π_({0}), π_({1}) are incomparable."
+      },
+      {
+       "name": "norm_two_sets",
+       "kind": "computation",
+       "statement": "‖F(π_({0}))‖² = log 2 over {0} and over {0, 1}."
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "theorem",
+     "name": "pathNorm_eq_zero_iff",
+     "statement": "For finitely supported filtrations: ‖x‖² = ∫ t² dμ^I_x; ‖D_ξ x‖ = ξ‖x‖; ‖x‖ = 0 iff x = zero; ‖g·x‖ = ‖x‖ (g ∈ 𝒢) and ‖C_ι x‖ = ‖x‖; ‖Σ_j x_j‖² = Σ_j ‖x_j‖² on pairwise disjoint sets; d_I(D_ξ x, D_(ξ′) x) = abs(ξ − ξ′)‖x‖, d_I(x, zero) = ‖x‖; ‖pow_c(x)‖ = ‖Σ_j x_j‖ and ‖T_W x‖ = ‖x‖ under the injectivity of 4.7.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathNorm.lean, PP/BlockCopies.lean"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:5.3",
+      "target:5.4",
+      "target:4.6",
+      "target:4.7",
+      "target:3.2",
+      "target:3.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pow_two",
+       "kind": "computation",
+       "statement": "One block, q_0 = 2: ‖pow_c(x)‖² = 2·(1/2)·‖x‖²."
+      },
+      {
+       "name": "noninjective_copies",
+       "kind": "non-example",
+       "statement": "The witness of 4.7 has norm ‖x‖/√2."
+      }
+     ]
+    },
+    {
+     "id": "5.6",
+     "kind": "theorem",
+     "name": "profilePairing_eq_sum",
+     "statement": "For filtrations x, x′ on I on a common chain and any strict chain π_I = Y_0 < ⋯ < Y_r = ⊤ of partitions supported on I that contains every restricted level x^I_t and x′^I_t (one exists), put ξ_i = sup {t : x^I_t ≤ Y_i} and ξ′_i likewise (any sign); then ξ_0 ≤ ⋯ ≤ ξ_(r−1), x^I_t ≤ Y_i iff t ≤ ξ_i, and ⟨x, x′⟩_I = Σ ξ_i ξ′_i e_i with e_i = H_I(Y_i) − H_I(Y_(i+1)) > 0. For r ≥ 1, x is nonnegative iff ξ_0 ≥ 0.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "I, I′, J finite sets of coordinates",
+      "x, x′ filtrations on I on a common chain",
+      "the chain Y contains every restricted level of x and of x′"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/AntitoneCastSucc.lean"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:5.3",
+      "target:4.1",
+      "target:3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "binary_gram",
+       "kind": "computation",
+       "statement": "Binary, I = {0, 1}, chain π_I < π_({0}) < ⊤, e = (log 2, log 2): x = F(π_({0})) has ξ = (0, 1), ⟨x, x⟩ = log 2; x′ = N_I(⊤) has ξ′ = (−1, −1), ⟨x, x′⟩ = −log 2."
+      },
+      {
+       "name": "coarse_chain",
+       "kind": "non-example",
+       "statement": "The same x = F(π_({0})) on I = {0, 1} with the chain π_I < ⊤, which omits the level π_({0}): ξ_0 = 0 and the sum is 0, not ⟨x, x⟩_I = log 2."
+      },
+      {
+       "name": "empty_set",
+       "kind": "computation",
+       "statement": "r = 0 exactly when I = ∅; every pairing is 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Convolution along a chain",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "supConv_assoc_of_distrib",
+     "statement": "If z_b ⊓ ⨆_a (x_a ⊓ y_(e−a)) = ⨆_a (z_b ⊓ x_a ⊓ y_(e−a)) for all real b, e, then (x ∗ y) ∗ z = x ∗ (y ∗ z). Natural home: ContinuousRankLatticesAndFiltrations 7.2; stated here in a layer of its own.",
+     "hypotheses": [
+      "L a continuous rank lattice; x, y, z L² filtrations of L"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/StepsClosed.lean, SRI/AtTopGe.lean"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "three_lines",
+       "kind": "non-example",
+       "statement": "K², normalised dimension, distinct lines: (1_(ℓ₁) ∗ 1_(ℓ₂)) ∗ 1_(ℓ₃) = shift_1(1_(ℓ₃)) ≠ shift_1(1_(ℓ₁)) = 1_(ℓ₁) ∗ (1_(ℓ₂) ∗ 1_(ℓ₃)); the distributive hypothesis fails there."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "smul_add_supConv",
+     "statement": "(a) If every value of x is comparable with every value of y, then (x ∗ y) ∗ z = x ∗ (y ∗ z). (b) ((a + b)·z) ∗ y = (a·z) ∗ ((b·z) ∗ y) for a, b ≥ 0.",
+     "hypotheses": [
+      "L a continuous rank lattice; x, y, z L² filtrations of L",
+      "a, b ≥ 0 in (b)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/AtTopGe.lean, where the split of (b) occurs inside a proof; (a), and the derivation of (b) from it, are this roadmap's"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "comparability_needed",
+       "kind": "non-example",
+       "statement": "The three lines of 6.1, with incomparable values ℓ₁, ℓ₂."
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "z = const_c: both sides of (b) are shift_((a+b)c)(y)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Independent closed classes",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "IsClosedClass",
+     "statement": "A closed class 𝒲 assigns to each finite ι a set 𝒲(ι) ⊆ Sub(ι) containing 0 and closed under ∩, + and images and preimages under R-matrices (equivalently a submodule system on W inside M). 𝒲, 𝒲′ are independent if rank(S ⊠ T) = rank(S)·rank(T) for S ∈ 𝒲(ι), T ∈ 𝒲′(κ). (a) Generated families are the least closed classes containing their generators, their rank-distance closures are closed classes, and independence of generated classes is that of ContinuousRankLatticesAndFiltrations 13.3. (b) Closed classes contain W^ι, U^ι and the constructions of 9.2 there. (c) Independence is symmetric and forces W = 0 or mass 1.",
+     "hypotheses": [
+      "M a finite-mass system over a commutative ring R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/Closed.lean, GM/HSInf.lean, GM/LowSub.lean"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §13.3"
+     ],
+     "api": [
+      {
+       "name": "IsIndepClasses",
+       "role": "definition",
+       "statement": "rank(S ⊠ T) = rank(S)·rank(T) for all members."
+      },
+      {
+       "name": "stepsIn",
+       "role": "definition",
+       "statement": "An L² filtration has steps in 𝒲 if all its values lie in 𝒲(1)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "least_class",
+       "kind": "computation",
+       "statement": "The family generated by ∅ is the least closed class; Sub(·) is the largest."
+      },
+      {
+       "name": "mass_square",
+       "kind": "computation",
+       "statement": "Independence at S = T = W reads mass = mass²."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "rank_inf_pow_eq_mul",
+     "statement": "For 𝒲, 𝒲′ closed and independent, U ∈ 𝒲′(1), S, S′ ∈ 𝒲(ι), a κ × ι matrix t, V_i ∈ 𝒲(1) and a ρ × κ matrix v: rank(S ∩ U^ι) = rank(S)·rank(U); (S + S′) ∩ U^ι = S ∩ U^ι + S′ ∩ U^ι; tS ∩ U^κ = t(S ∩ U^ι); Σ_i v_i·(V_i ∩ U) = (Σ_i v_i·V_i) ∩ U^ρ.",
+     "hypotheses": [
+      "M a finite-mass system over a commutative ring R",
+      "𝒲, 𝒲′ closed and independent"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/Closed.lean"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "independence_needed",
+       "kind": "non-example",
+       "statement": "Field system of K² with normalised rank, all subspaces, S = U = ℓ: rank(ℓ ∩ ℓ) = 1/2 ≠ 1/4."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "jointRankMeasure_supConv_of_indep",
+     "statement": "Mass 1, 𝒲, 𝒲′ closed and independent, y, y′ steps in 𝒲, z, z′ steps in 𝒲′: (a) ν_(y∗z, y′∗z′) is the image of ν_(y,y′) ⊗ ν_(z,z′) under addition; (b) d(y ∗ z, y′ ∗ z′)² = d(y, y′)² + d(z, z′)² + 2(m(y) − m(y′))(m(z) − m(z′)); (c) (x ∗ y) ∗ z = x ∗ (y ∗ z) for x, y with steps in 𝒲 and z with steps in 𝒲′. Route of (a) outlined; (b), (c) complete.",
+     "hypotheses": [
+      "M a finite-mass system over a commutative ring R",
+      "mass 1",
+      "𝒲, 𝒲′ closed and independent"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/Closed.lean, GM/HSInf.lean, SRI/StepsClosed.lean"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.2",
+      "target:6.1",
+      "gap:convolution-associativity",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §6.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_z",
+       "kind": "computation",
+       "statement": "z = z′ = const_c: translate of ν_(y,y′) by (c, c), distance unchanged."
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "gradedClass_indep",
+     "statement": "For 𝒲, 𝒲′ closed and independent and a chain C : W = c_0 ⊇ ⋯ ⊇ c_n = 0 in 𝒲(1), with graded system gr_C(M) and lax morphism gr (ContinuousRankLatticesAndFiltrations 12.4(b)): the frames fr(S) of the families with all S_j ∈ 𝒲(ι) form a closed class of gr_C(M), the graded images of members of 𝒲′ form a closed class, the two are independent, and gr commutes with +, ∩, images and preimages on 𝒲′. Route outlined.",
+     "hypotheses": [
+      "M a finite-mass system over a commutative ring R",
+      "𝒲, 𝒲′ closed and independent",
+      "C a finite chain in 𝒲(1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/HSInf.lean, FM/FiniteMassSubmoduleSystemLaxHom.lean"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_step_chain",
+       "kind": "computation",
+       "statement": "n = 1: gr_C(M) = M and gr = id; the statements reduce to those of 𝒲, 𝒲′."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Column systems and the axiom packages",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "LabelledColumns",
+     "statement": "A column system of shape ρ × κ is s = (v, x, β): an integer matrix, labels x_i (paths) and shifts β_i ∈ ℝ. Q-admissible: labels satisfy Q and v has the unit-column condition. Constructions: [s u; 0 s′], s ⊕ s′, Id(x, β), relabelling, transport g·s, new shifts, D_ξ s, scaling a column by an integer q while raising its shift by c, and the two-column test T(x, x′, ϑ) (row (1 1), shifts 0, ϑ). A column functional is a real function on column systems of all finite shapes.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "Q a predicate on paths",
+      "ρ, κ finite types"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "mathlib:Matrix",
+      "mathlib:Matrix.fromBlocks"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "admissible_tests",
+       "kind": "computation",
+       "statement": "Id(x, β) is admissible iff its labels satisfy Q; T(x, x′, ϑ) is admissible when Q(x), Q(x′)."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "definition",
+     "name": "IsRowWeights",
+     "statement": "A row allocation of (v, sh) is a real matrix w ≥ 0 with w_ji = 0 where v_ji = 0, row sums 1 and column sums sh_i; E(v, w) = Σ (w_ji log abs(v_ji) + negMulLog(w_ji)). sh is a shift subgradient of J at s if J(s) + Σ_i sh_i(β_i − s.β_i) ≤ J(s with shifts β) for all β.",
+     "hypotheses": [
+      "v an integer ρ × κ matrix",
+      "sh ∈ ℝ^κ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "mathlib:Real.negMulLog"
+     ],
+     "api": [
+      {
+       "name": "rowWeightEntropy_le",
+       "role": "lemma",
+       "statement": "E(v, w) ≤ Σ_j log Σ_i abs(v_ji), with equality iff w_ji is proportional to abs(v_ji) (Gibbs)."
+      },
+      {
+       "name": "sum_shifts",
+       "role": "lemma",
+       "statement": "A row allocation has Σ_i sh_i = card ρ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_one",
+       "kind": "computation",
+       "statement": "v = (1 1): E = negMulLog λ + negMulLog(1 − λ) ≤ log 2."
+      },
+      {
+       "name": "two",
+       "kind": "computation",
+       "statement": "v = (2): w = (1), E = log 2."
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "definition",
+     "name": "ColumnAxiomsCA",
+     "statement": "CA(Q, f): (add) f(s ⊕ s′) = f(s) + f(s′); (diag) f(Id(x, β)) = Σ β_j; (mono) f(s′) ≤ f(s) when s′.v = p·s.v·q with p integer-invertible and q_ii′ ≠ 0 only between equally labelled columns with s′.β_i′ ≤ s.β_i; (triangular) f(s ⊕ s′) ≤ f([s u; 0 s′]); (move) f(g·s) = f(s) for g ∈ 𝒢; (context) replacing every label x of s supported on I by x + x′, for x′ with Q(x′) a filtration on I′ disjoint from I, leaves f unchanged; (raise) raising every shift by c adds card(ρ)·c. Systems s, s′, the identity system of diag and the block system of triangular are Q-admissible.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "Q a predicate on paths",
+      "f a column functional"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "diag_nonvacuous",
+       "kind": "non-example",
+       "statement": "The zero functional fails diag."
+      },
+      {
+       "name": "icr_example",
+       "kind": "computation",
+       "statement": "icr_F with F ≡ const_0 satisfies CA (9.6)."
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "definition",
+     "name": "GaussianAxiomsGF",
+     "statement": "PD(Q, J, Δ), Δ = (Δ_ℓ)_(ℓ ∈ ℕ), required at primes ℓ only; in (prime), (le), (star), (unit), (scale) and (convex) the system s is Q-admissible, and in (prime) and (unit) so is the modified system: CA(Q, Δ_ℓ); (prime) Δ_ℓ unchanged when a column is multiplied by ℓ and its shift raised by 1; (le) Δ_ℓ ≤ J; (star) for every Q-admissible s, finite set P of primes and ε > 0 there are a shift subgradient sh of J at s and a row allocation w of (s.v, sh) with Σ_(ℓ ∈ P) log ℓ·(J(s) − Δ_ℓ(s)) ≤ E(s.v, w) + ε. GF(Q, J, Δ): CA(Q, J), PD(Q, J, Δ), (unit) multiplying a column by a nonzero integer leaves J unchanged, (scale) J(D_ξ s) = ξJ(s), (convex) J convex in the shifts, (pair) J(T(x, x′, ϑ)) = ϑ + G(d_I(x, x′), ϑ) for Q(x), Q(x′) on a common chain, with G(d, ϑ) = E max(dZ − ϑ, 0). The remark on the axioms is recorded in prose, without a target.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "Q a predicate on paths",
+      "J, Δ_ℓ column functionals",
+      "the systems in (prime), (le), (star), (unit), (scale) and (convex) are Q-admissible"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean"
+     },
+     "prerequisites": [
+      "target:8.2",
+      "target:8.3",
+      "target:5.3",
+      "mathlib:ProbabilityTheory.gaussianReal",
+      "mathlib:ConvexOn",
+      "mathlib:Nat.Prime"
+     ],
+     "api": [
+      {
+       "name": "gaussPart_zero",
+       "role": "lemma",
+       "statement": "G(d, ϑ) = G(abs d, ϑ), G(0, ϑ) = max(−ϑ, 0), G(d, 0) = abs(d)/√(2π)."
+      },
+      {
+       "name": "gaussPart_convex",
+       "role": "lemma",
+       "statement": "ϑ ↦ ϑ + G(d, ϑ) = E max(dZ, ϑ) is increasing and convex."
+      }
+     ],
+     "tests": [
+      {
+       "name": "G_one_zero",
+       "kind": "computation",
+       "statement": "G(1, 0) = 1/√(2π) ≈ 0.399."
+      },
+      {
+       "name": "pair_at_zero",
+       "kind": "computation",
+       "statement": "At d = 0, pair reads J(T(x, x, ϑ)) = max(ϑ, 0), matching 9.3 for F ≡ const_0."
+      },
+      {
+       "name": "star_needs_admissible",
+       "kind": "non-example",
+       "statement": "v = (0) with one row and one column has no row allocation, so star asked of it fails for every J and Δ; it is not Q-admissible."
+      }
+     ]
+    },
+    {
+     "id": "8.5",
+     "kind": "theorem",
+     "name": "PathClosure.nonneg",
+     "statement": "Closure conditions on Q: Q(x) implies x finitely supported, Q(D_ξ x) and Q(g·x) (g ∈ 𝒢); Q(zero); Q(x), Q(x′) for filtrations on disjoint sets imply Q(x + x′). 'Nonnegative filtration' and 'finitely supported filtration' satisfy them.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "Q a predicate on paths"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/PartitionPathsAndColumnAxioms.lean, PP/BlockCopies.lean"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:4.4"
+     ],
+     "api": [
+      {
+       "name": "PathClosure",
+       "role": "definition",
+       "statement": "The closure conditions as a structure on Q."
+      }
+     ],
+     "tests": [
+      {
+       "name": "fixed_support_fails",
+       "kind": "non-example",
+       "statement": "'Filtration on {0}' is not 𝒢-stable: the swap of coordinates 0, 1 maps F(π_({0})) to F(π_({1}))."
+      }
+     ]
+    },
+    {
+     "id": "8.6",
+     "kind": "theorem",
+     "name": "columnAxioms_le_of_unitColumns",
+     "statement": "If CA(Q, f), then f(s) = 0 for every Q-admissible system with no rows, and Σ_(j ∈ ρ) β_(c(j)) ≤ f(s) for every Q-admissible s and columns c(j) equal to e_j.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "Q a predicate on paths",
+      "CA(Q, f)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/TendstoFstNormal.lean, for the diagonal bound; the clause on systems with no rows is this roadmap's"
+     },
+     "prerequisites": [
+      "target:8.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_equality",
+       "kind": "computation",
+       "statement": "For s = Id(x, β) the bound is diag."
+      },
+      {
+       "name": "one_row",
+       "kind": "computation",
+       "statement": "s = (1 1): max(β_1, β_2) ≤ f(s)."
+      }
+     ]
+    },
+    {
+     "id": "8.7",
+     "kind": "theorem",
+     "name": "columnAxioms_relabel_le",
+     "statement": "If CA(Q, f) and f ≤ J on Q-admissible systems, then f(s) − f(s′) ≤ Σ_i J(T(x_i, x′_i, 0)) for every Q-admissible s with labels x_i and every family x′_i with Q(x′_i), where s′ is s relabelled by x′. Route: triangular, diag and mono on C = [[1, 1, 0], [0, −v, E]], the row operation p = [[1, 0], [v, 1]], and mono, add, raise against s′ ⊕ ⊕_i T(x_i, x′_i, 0) raised by β_i.",
+     "hypotheses": [
+      "N a coordinate alphabet: sizes s(n) ≥ 2",
+      "Q a predicate on paths",
+      "CA(Q, f)",
+      "f ≤ J on admissible systems"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/CoordLeWithZero.lean, SRI/TendstoFstNormal.lean"
+     },
+     "prerequisites": [
+      "target:8.3",
+      "target:8.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "same_labels",
+       "kind": "computation",
+       "statement": "x′ = x: 0 ≤ Σ J(T(x_i, x_i, 0)), each term G(0, 0) = 0 under pair."
+      },
+      {
+       "name": "no_columns",
+       "kind": "computation",
+       "statement": "κ empty: both sides vanish."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Integrated column rank",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "intColumnRank",
+     "statement": "For an integer ρ × κ matrix v, L² filtrations y_i of M and β ∈ ℝ^κ: D_b = v[((y_i)_(b−β_i))_i] (RealisationOfMatrixRankFunctionals 1.3), icr(v, y, β) = ∫ (rank D_b − card(ρ)·1_(b<0)) db (junk 0 if not integrable), icr_F(s) = icr(s.v, (F x_i)_i, s.β) for F from paths to L² filtrations of M.",
+     "hypotheses": [
+      "M a mass-one system over a commutative ring R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/BinaryGaussianModel.lean, SRI/GaussianRealSub.lean"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_rows",
+       "kind": "computation",
+       "statement": "ρ empty: icr = 0."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "colFiltration_isL2",
+     "statement": "If v has the unit-column condition, D is an L² filtration of Sub(ρ) of total rank card(ρ) and icr(v, y, β) = m(D); for a lax morphism φ to a mass-one system, icr(v, (φ∘y_i), β) ≤ icr(v, y, β).",
+     "hypotheses": [
+      "M a mass-one system over a commutative ring R",
+      "v with the unit-column condition"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/BinaryGaussianModel.lean, SRI/BotLtStep.lean, FM/FiniteMassSubmoduleSystemLaxHom.lean, and SRI/AtTopGe.lean for the inequality under lax morphisms"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.4",
+      "roadmap:RealisationOfMatrixRankFunctionals §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unit_column_needed",
+       "kind": "non-example",
+       "statement": "v = (0): D ≡ 0, ⨆ D_b = 0 ≠ W, integrand −1 on (−∞, 0)."
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "intColumnRank_one_row",
+     "statement": "icr(1, y, β) = Σ_j (m(y_j) + β_j); icr((1 1), (y, y′), (0, ϑ)) = ∫ max(s, t + ϑ) dν_(y,y′), which is ≤ d(y, y′) when ϑ = 0 and m(y′) = 0.",
+     "hypotheses": [
+      "M a mass-one system over a commutative ring R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/GaussianRealSub.lean, SRI/CardIdentity.lean"
+     },
+     "prerequisites": [
+      "target:9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "y = y′ = const_0: icr((1 1), ·, (0, ϑ)) = max(0, ϑ)."
+      }
+     ]
+    },
+    {
+     "id": "9.4",
+     "kind": "theorem",
+     "name": "intColumnRank_convex",
+     "statement": "For v with the unit-column condition: abs(icr(v, y, β) − icr(v, y′, β)) ≤ Σ_i d(y_i, y′_i); icr(v, ξ·y, ξβ) = ξ·icr(v, y, β) for ξ ≥ 0; raising every shift by c adds card(ρ)·c; β ↦ icr(v, y, β) is convex.",
+     "hypotheses": [
+      "M a mass-one system over a commutative ring R",
+      "v with the unit-column condition"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/GaussianRealSub.lean, SRI/IntegralCongrAeOfForallEq.lean"
+     },
+     "prerequisites": [
+      "target:9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "raise_identity",
+       "kind": "computation",
+       "statement": "Identity matrix: raising by c adds c to each term of Σ_j (m(y_j) + β_j)."
+      }
+     ]
+    },
+    {
+     "id": "9.5",
+     "kind": "theorem",
+     "name": "intColumnRank_box_le",
+     "statement": "For v with the unit-column condition: icr(v, (z ∗ y_i)_i, β) ≤ icr(v, y, β) + card(ρ)·m(z), with equality when the steps of the y_i lie in a closed class independent of one containing the steps of z; if m(z) = 0, ϱ ↦ icr(v, (ϱ·z ∗ y_i)_i, β) is decreasing on [0, ∞).",
+     "hypotheses": [
+      "M a mass-one system over a commutative ring R",
+      "v with the unit-column condition"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/AtTopGe.lean"
+     },
+     "prerequisites": [
+      "target:9.2",
+      "target:7.2",
+      "target:6.2",
+      "gap:convolution-associativity",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_equality",
+       "kind": "computation",
+       "statement": "z = const_c: equality by the raise formula and m(const_c) = c."
+      }
+     ]
+    },
+    {
+     "id": "9.6",
+     "kind": "theorem",
+     "name": "intColumnRank_columnAxioms",
+     "statement": "On Q-admissible systems icr_F satisfies add, mono, triangular and raise and is convex in the shifts; it satisfies unit when R is a ℚ-algebra; diag holds iff m(F x) = 0 whenever Q(x); icr_F(D_ξ s) = ξ·icr_F(s) if F(D_ξ x) = ξ·F x for Q(x).",
+     "hypotheses": [
+      "M a mass-one system over a commutative ring R",
+      "Q a predicate on paths",
+      "F a map from paths to L² filtrations of M",
+      "R a ℚ-algebra for unit"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/GaussianRealSub.lean, GM/BinaryGaussianModel.lean"
+     },
+     "prerequisites": [
+      "target:9.3",
+      "target:9.4",
+      "target:8.3",
+      "target:8.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unit_needs_Q",
+       "kind": "non-example",
+       "statement": "R = ℤ, W = ℤ/2, rank = log₂ of the order: icr((1 1), (const_0, const_1), 0) = 1 but icr((1 2), ·, 0) = 0."
+      }
+     ]
+    },
+    {
+     "id": "9.7",
+     "kind": "theorem",
+     "name": "tendsto_rank_colSpan",
+     "statement": "M_i (along a filter), N mass-one systems, y_i(a), z(a) L² filtrations with no μ_(z(a)) atomic. If icr of every unit-column matrix, for every labelling of its columns by A or by const_0 and all shifts, converges from M_i to N, then the rank of every column span of steps (or of W) converges. Route outlined: one-sided shift derivatives of icr are ranks by rank–nullity, convexity gives their convergence where the limit is differentiable, and the absence of atoms gives differentiability and joint continuity of the ranks of column spans in N in the levels; the difficulty is recovering every column span at prescribed levels.",
+     "hypotheses": [
+      "M_i, N mass-one systems over R",
+      "no atoms"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/IntegralCongrAeOfForallEq.lean, SRI/AtTopGe.lean"
+     },
+     "prerequisites": [
+      "target:9.4",
+      "target:9.6",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "compose_rmrf",
+       "kind": "computation",
+       "statement": "Composes with RealisationOfMatrixRankFunctionals 3.2 (ranks of words)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "The Gaussian chain law",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "definition",
+     "name": "ChainLawGaussian",
+     "statement": "γ_(p,q,r) is the law of (pZ₁, qZ₁ + rZ₂), the centred Gaussian law with covariances p², pq, q² + r² (Mathlib multivariateGaussian). F has the Gaussian chain law for Q if for Q(x), Q(x′) on a common chain over I and p² = ⟨x, x⟩_I, pq = ⟨x, x′⟩_I, q² + r² = ⟨x′, x′⟩_I: rank((F x)_a ∩ (F x′)_b) = γ_(p,q,r)(Q(a, b)) for all a, b. Such p, q, r exist, and the condition depends only on the pairings.",
+     "hypotheses": [
+      "M a mass-one system over a commutative ring R",
+      "Q a predicate on paths",
+      "F a map from paths to L² filtrations of M"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/BinaryGaussianModel.lean, PP/PartitionPathsAndColumnAxioms.lean"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "target:5.4",
+      "mathlib:ProbabilityTheory.multivariateGaussian",
+      "mathlib:ProbabilityTheory.gaussianReal"
+     ],
+     "api": [
+      {
+       "name": "chainGaussian",
+       "role": "definition",
+       "statement": "γ_(p,q,r) as the image of the standard Gaussian on ℝ² under a linear map."
+      }
+     ],
+     "tests": [
+      {
+       "name": "diagonal",
+       "kind": "computation",
+       "statement": "x = x′: p = q = ‖x‖, r = 0, γ on the diagonal."
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "jointRankMeasure_eq_chainGaussian",
+     "statement": "Under γ_(p,q,r), z₁ − z₂ has the law of dZ, d² = (p − q)² + r², so ∫ max(z₁ − z₂ − ϑ, 0) dγ = G(d, ϑ) and ∫ (z₁ − z₂)² dγ = d². If rank(y_a ∩ y′_b) = γ_(p,q,r)(Q(a, b)) for all a, b, then ν_(y,y′) = γ_(p,q,r), ‖y‖² = p², ⟨y, y′⟩ = pq, ‖y′‖² = q² + r², d(y, y′)² = (p − q)² + r².",
+     "hypotheses": [
+      "M a mass-one system over a commutative ring R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/TendstoFstNormal.lean, CLM/MeasureEqProd.lean"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_case",
+       "kind": "computation",
+       "statement": "p = q = r = 0: γ = δ_0 and y = y′ = const_0."
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "chainLaw_consequences",
+     "statement": "If Q satisfies the closure conditions and F has the chain law for Q: F(zero) = const_0; for Q(x), m(F x) = 0, ‖F x‖ = ‖x‖, rank((F x)_b) = P(‖x‖Z ≥ b), F(D_ξ x) = ξ·F x; on a common chain, ⟨F x, F x′⟩ = ⟨x, x′⟩_I, d(F x, F x′) = d_I(x, x′), icr_F(T(x, x′, ϑ)) = ϑ + G(d_I(x, x′), ϑ).",
+     "hypotheses": [
+      "M a mass-one system over a commutative ring R",
+      "Q a predicate on paths",
+      "Q satisfies the closure conditions",
+      "F has the chain law for Q"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/BinaryGaussianModel.lean, SRI/TendstoFstNormal.lean, CLM/PowEqMatrix.lean"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:10.2",
+      "target:9.3",
+      "target:8.5",
+      "target:5.3",
+      "target:5.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §7.2",
+      "roadmap:GaussianTailsAndOrthantProbabilities §2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sheppard",
+       "kind": "computation",
+       "statement": "For ‖x‖, ‖x′‖ > 0: rank((F x)_0 ∩ (F x′)_0) = 1/4 + arcsin(ρ)/(2π), ρ = ⟨x, x′⟩_I/(‖x‖‖x′‖) (GaussianTailsAndOrthantProbabilities 2.4)."
+      },
+      {
+       "name": "wiener",
+       "kind": "computation",
+       "statement": "The joint step ranks are those of the Wiener integrals of q_x, q_(x′) on [0, H(I)]."
+      }
+     ]
+    },
+    {
+     "id": "10.4",
+     "kind": "theorem",
+     "name": "eq_of_tendsto_orthant",
+     "statement": "Finite Borel measures μ_i (nontrivial filter), ν, γ on ℝⁿ: if μ_i(Q(a)) → ν(Q(a)) for every closed upper orthant and ∫ f dμ_i → ∫ f dγ for every bounded continuous f, then ν = γ. The case n = 2 (quadrants) is the one the Gaussian models use.",
+     "hypotheses": [
+      "n ≥ 1",
+      "finite Borel measures"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/MeasureEqProd.lean, CLM/PowEqMatrix.lean"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.1",
+      "mathlib:MeasureTheory.tendsto_measure_of_null_frontier",
+      "mathlib:MeasureTheory.ProbabilityMeasure.le_liminf_measure_open_of_tendsto",
+      "mathlib:MeasureTheory.Measure.countable_meas_level_set_pos",
+      "mathlib:MeasureTheory.ext_of_generate_finite"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "boundary_atoms",
+       "kind": "non-example",
+       "statement": "μ_i = δ_(−1/i, 0) → δ_0 weakly, but μ_i(Q(0, 0)) = 0 while δ_0(Q(0, 0)) = 1."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "1.2",
+    "1.3",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "4.1",
+    "4.2",
+    "4.3",
+    "5.1",
+    "5.2",
+    "6.4",
+    "7.1",
+    "7.2",
+    "8.1",
+    "9.1",
+    "9.2",
+    "9.4",
+    "10.1",
+    "10.2",
+    "10.3",
+    "12.3",
+    "12.4",
+    "12.5",
+    "13.3"
+   ]
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartII",
+   "sections": [
+    "4.1",
+    "4.2",
+    "7.2"
+   ]
+  },
+  {
+   "roadmap": "RealisationOfMatrixRankFunctionals",
+   "sections": [
+    "1.3"
+   ]
+  },
+  {
+   "roadmap": "ProbabilisticAndMetricNumberTheory",
+   "sections": [
+    "5.1a"
+   ]
+  },
+  {
+   "roadmap": "EntropyAndSourceCoding",
+   "sections": [
+    "1.4"
+   ]
+  },
+  {
+   "roadmap": "GaussianTailsAndOrthantProbabilities",
+   "sections": [
+    "2.4"
+   ]
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "EntropyProfilesAndGaussianModelsPartII",
+   "what": "Binary, seed, represented and power-invariant Gaussian models, Gaussian geometries, the representation theorem, the lift limit and the weighted central limit theorem; cites all of filed §§1–7, table in the README (Numbering used by the consumers)."
+  },
+  {
+   "roadmap": "RealisationOfMatrixRankFunctionalsPartII",
+   "what": "Column systems, closure conditions, CA, PD, GF (filed §4 -> 8.1-8.5), the bound r ≥ 0 (filed §4(b) -> 8.6), transport and zero (2.1, 4.2)."
+  },
+  {
+   "roadmap": "GaussianModelsFromPlanarPrices",
+   "what": "Binary alphabet and paths (filed §§1-2 -> Layers 1-4); its Part II uses filed §§1-3, §3(e) -> 5.6, §4 -> Layer 8, §6, §6(a) -> 9.1-9.2, §6(e) -> 9.6, §7, §7(a) -> 10.1, 10.3."
+  },
+  {
+   "roadmap": "ArithmeticGaussianGeometries",
+   "what": "All layers; filed §2(e) -> 4.7, §3(b) -> 5.3, §4(a) -> 8.5, §5(c) -> 7.3, §6(a) -> 9.2, §7(b) -> 10.2; its Part II uses filed §§1-5, 7."
+  },
+  {
+   "roadmap": "ArakelovDegreesOnArithmeticGaussianGeometries",
+   "what": "Filed §1(a) -> 2.2 (local finiteness), §2 -> Layer 4, §4 -> 8.2 (row allocations); its Part II filed §§1-2."
+  },
+  {
+   "roadmap": "PrimePowerFiltrationSystems",
+   "what": "Filed §1 -> 1.1, §1(a) -> 2.3 (conjugacy), §2(b) -> 4.4; its Part II filed §1."
+  },
+  {
+   "roadmap": "HeightsOfFilteredBinaryFormsPartII",
+   "what": "Finitely supported filtrations on the mixed alphabet and 𝒢 (filed §§1-2 -> Layers 1-4)."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "entropy-coarsening-equality",
+   "title": "Equality case of entropy under relabelling",
+   "neededBy": [
+    "3.2"
+   ],
+   "detail": "For a probability measure and a label X with finitely many values, H(g ∘ X) ≤ H(X), with equality iff g is injective on the set of values that X takes with positive probability. Route: the chain rule H(X) = H(g ∘ X) + H(X | g ∘ X), each term p_ab log(p_b/p_ab) of the conditional entropy being ≥ 0 and = 0 only when the cell is a whole fibre. Neither ProbabilisticAndMetricNumberTheory §5.1a, EntropyAndSourceCoding 1.1 nor Tau Ceti (TauCeti/InformationTheory/LabelEntropy.lean) states the equality case; EntropyAndSourceCoding 1.1 has relabelling by injective maps and nonnegativity of conditional entropy.",
+   "needs": "The equality case of entropy under relabelling: H(g ∘ X) = H(X) iff g is injective on the values of positive probability.",
+   "supplier": "EntropyAndSourceCoding",
+   "section": "Layer 1: entropy of families of labels, as a new unit 1.4 at the end of the layer (after 1.3), beside the relabelling lemma of 1.1"
+  },
+  {
+   "slug": "convolution-associativity",
+   "title": "Associativity of convolution under a distributive law and along a chain",
+   "neededBy": [
+    "7.3",
+    "9.5"
+   ],
+   "detail": "If z_b ⊓ ⨆_a (x_a ⊓ y_(e−a)) = ⨆_a (z_b ⊓ x_a ⊓ y_(e−a)) for all b, e, then (x ∗ y) ∗ z = x ∗ (y ∗ z); this holds when all values of x and y are comparable, and gives ((a + b)·z) ∗ y = (a·z) ∗ ((b·z) ∗ y). Its natural home is ContinuousRankLatticesAndFiltrations 7.2 (laws of convolution), which does not state it; that roadmap is in an open pull request, so the statement is planned here, in Layer 6 (6.1–6.2), which uses nothing else in this roadmap.",
+   "needs": "Associativity of convolution of L² filtrations under a distributive law and along a chain, with the split ((a + b)·z) ∗ y = (a·z) ∗ ((b·z) ∗ y).",
+   "supplier": "EntropyProfilesAndGaussianModels",
+   "section": "Layer 6: Convolution along a chain (6.1, 6.2); belongs with ContinuousRankLatticesAndFiltrations 7.2"
+  }
+ ]
+}
