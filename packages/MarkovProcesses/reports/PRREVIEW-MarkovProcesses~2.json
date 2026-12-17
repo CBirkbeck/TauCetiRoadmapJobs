@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MarkovProcesses~2",
+  "head": "d59ab1d6ebfddbd028b3931ae057c0a2e390d583",
+  "pr": 6683,
+  "folder": "MarkovProcesses",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Sample: sections 1.1, 1.2, 1.3, 1.4, 3.1, 4.6, 6.9, 7.5, 8.2, 10.3, 11.6, 11.7, 11.10, 12.2, 12.6; every Check and worked example that could be recomputed was recomputed (28 rows of values). Sources read at their locators: Bierkens-Roberts-Zitt, Benaim-Le Borgne-Malrieu-Zitt 2012 and 2015, Durmus-Guillin-Monmarche 2020 and 2021, Hairer-Mattingly, Courrege; Ethier-Kurtz, Davis, Kolokoltsov and Stroock could not be read legally (listed as not verifiable). Suggested.lean elaborates with 8 sorry warnings only; all 24 signatures compared with the README; one-tactic probe leaves all 8 theorems open. Dependency check: 0 problems; 58 supplier citations resolved by hand; 38 library declarations opened at the pins. One finding: Doeblin's and Harris's theorems for kernels on a general state space are already owned by FiniteGibbsPointProcesses sections 7.2-7.3 on main and are not cited. Automatic checks: the TeX-subscript scan set aside as a false positive (code spans over a line end); the import of another roadmap's module kept as a format note.",
+  "text": "bc7bb74e8cd0edf2",
+  "supplier_gaps": "add"
+ }
+}
