@@ -497,3 +497,4 @@ ArithmeticTensorPrices
 ArithmeticTensorPricesPartII
 ContinuousRankLatticesAndFiltrationsPartII
 EntropyProfilesAndGaussianModels
+EntropyProfilesAndGaussianModelsPartII
