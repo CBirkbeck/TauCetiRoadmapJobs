@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPricesPartII~3",
+  "head": "e66ad7d4d6cc3b49e3f51cb58b8d9031f1b9a983",
+  "pr": 6991,
+  "folder": "ArithmeticTensorPricesPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since e66ad7d. Checked: the pull request's title and description against the head (21 sentences; two small corrections, on the curvature consumers and on the statement of the metric theorem); the previous small correction is repaired; automatic checks all pass; elaboration without error, 16 sorry warnings; dependency check 0 problems; nothing changed outside the folder; scope tests made (possibly out of scope: no refereed source for the headline theorems). No seeded-sample section changed, so the sample stands as in the previous review.",
+  "text": "a0e858e4d96872c7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e66ad7d4d6cc3b49e3f51cb58b8d9031f1b9a983",
+   "head": "e66ad7d4d6cc3b49e3f51cb58b8d9031f1b9a983",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "b9ae44b8d7b250c7",
+   "to": "a0e858e4d96872c7"
+  }
+ }
+}
