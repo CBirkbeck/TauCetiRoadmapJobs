@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SingularHermitianMetricsAndL2Methods~12",
+  "head": "750d48d95946c2896885005afa01b47932144e52",
+  "pr": 6706,
+  "folder": "RiemannHypothesisForDirichletLFunctions/SingularHermitianMetricsAndL2Methods",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 79 changed lines since 2eed295. Checked every pairing the new scope and contract text makes with ComplexComparisonPartII (C5.4a-C5.4j, C7.1-C7.18), ComplexKahlerGeometry (3.5a, 4.2a), PDE (3.2a, 3.4a) and ArakelovGeometryAndAbelianHeights (5.1a-5.1d) by reading both sections at this head; twelve seeded sections fall in the changed text through their pairings and were checked there, with the AMAG and CADG locators both sides give. The previous finding is repaired for three suppliers; one finding (P1) remains: ArakelovGeometryAndAbelianHeights 5.1a-5.1d are cited in three places and exist neither at this head nor on main. Three small corrections (description omits the README revision; four unqualified partial pairings; ids also added by #3027). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output and declares nothing.",
+  "text": "0a384090fa849b71",
+  "supplier_gaps": "add"
+ }
+}
