@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicCoefficientsAndComparisonsPartII~15",
+  "head": "b9f91cb617d461ba2d5af4ea21b9f5310a7ce36e",
+  "pr": 6668,
+  "folder": "AdicCoefficientsAndComparisonsPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 8768789: the reworded flattening step in the route of 1.6, checked against 0.6 (i), SchemeAndStackFoundations 4.12 and 4.12a at this head, Stacks 052A and temkin17 proof of Lemma 3.1.6, with computed instances over a non-noetherian valuation ring; previous C01 repaired, previous N01 carried; title and description read against the head (one small correction: the entry for this roadmap omits the 1.6 edit and the move of the 0.6 route); no sampled target lies in the changed passage; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry the only warning.",
+  "text": "9d407aeddfe96ca3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b9f91cb617d461ba2d5af4ea21b9f5310a7ce36e",
+   "head": "b9f91cb617d461ba2d5af4ea21b9f5310a7ce36e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "456f25b35658b2a9",
+   "to": "9d407aeddfe96ca3"
+  }
+ }
+}
