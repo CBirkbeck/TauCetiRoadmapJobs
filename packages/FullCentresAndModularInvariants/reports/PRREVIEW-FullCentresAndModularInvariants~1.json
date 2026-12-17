@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FullCentresAndModularInvariants~1",
+  "head": "35749890cbbe387c7fe7467b470917b491bda5f5",
+  "pr": 6689,
+  "folder": "FullCentresAndModularInvariants",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "Full review. Sampled targets 0.1, 0.2, 1.1, 1.2, 2.1, 2.2 checked against Kong-Runkel (arXiv 0708.1897v2) and Davydov (arXiv 0908.1250v2, 0908.1044v1) at their locators; EGNO section titles checked. 16 supplier citations resolved on main (TensorMoritaAndCentres, FiniteTensorAndExactModuleCategories, BraidedFusionAndModularData, PivotalSpherical). Dependency check: 0 problems. Automatic checks: one failure, the missing Suggested.lean, raised as R02 with a scratch statement that elaborates at the pins. R01: section 1.2 duplicates PivotalSpherical 6.5 (canonical algebra). Adversarial table with computed values in the report.",
+  "text": "128cc9d10e9e063e",
+  "supplier_gaps": "add"
+ }
+}
