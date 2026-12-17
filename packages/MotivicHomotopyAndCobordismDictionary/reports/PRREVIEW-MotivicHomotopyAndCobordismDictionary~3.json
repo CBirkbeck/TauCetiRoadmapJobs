@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MotivicHomotopyAndCobordismDictionary~3",
+  "head": "40a30ebb5ddde23abd56c944c0dade02c55652fc",
+  "pr": 6633,
+  "folder": "MotivicHomotopyAndCobordismDictionary",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 139 changed lines since 44e033d. Checked: the previous small correction (sphere identifications; repaired, DI13 Remarks 2.9-2.10 and Example 2.12 read at their printed pages), the two format notes (carried) and the open question on 7.2 (ii); the changed 2.1 with the move of the general height-ideal theorem to BordismFormalGroups §1.5 (cited section read in this pull request's revision; instances n = 0, 1, the additive law, G_m at p = 3, F_BP at p = 2 computed); renumbered item references; the supplier changes to EnhancedDerivedSheaves §E5:presentability.7 and MotivesAndAlgebraicCycles §4.21; the description against this head. Suggested.lean elaborates with sorry as the only warning; one-tactic probes fail; dependency check 0 problems. Automatic checks pass except the outside-folder check on the BordismFormalGroups revision, set aside as that folder is the pull request's own and reviewed separately. Two small corrections (the Lean theorem is now a BordismFormalGroups target declared only here; the description omits the BordismFormalGroups revision), none blocking.",
+  "text": "ad617d9808f126c7",
+  "supplier_gaps": "add"
+ }
+}
