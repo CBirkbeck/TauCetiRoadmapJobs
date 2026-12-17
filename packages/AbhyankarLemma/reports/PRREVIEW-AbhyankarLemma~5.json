@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbhyankarLemma~5",
+  "head": "b8ec068bd6f8988937079804f8d54a1a8348b734",
+  "pr": 6636,
+  "folder": "AbhyankarLemma",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 56bcacd. Checked: the pull request's title and full live description against the head and the folder's 15-line change against the base (no correction); the Tau Ceti instance isRegularRing_of_isRegularLocalRing at the pin; the 3 supplier citations of section 3.3; the record (4 layers kept); the dependency check (0 problems); elaboration of Suggested.lean (sorry the only warning); no change outside the pull request's 20 folders. One automatic check (TeX syntax inside a wrapped code span) set aside. C01 and N01 carried from the previous report; its human-reviewer bullet dropped since the goal lists are no longer in the change.",
+  "text": "d0a9e0c6214ad336",
+  "supplier_gaps": "add"
+ }
+}
