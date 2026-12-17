@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebra~40",
+  "head": "9c7425641623238fe38e7d613b3caadea62ce46f",
+  "pr": 6704,
+  "folder": "DeformationAndDerivedPatchingAlgebra",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 35 changed lines since 2eed295. Folder unchanged since the previous review's head. Recomputed the new section 3.12a (determinant form, prime sum, both Checks, route) on degenerate, non-reduced, ramified and inseparable instances; reopened the cited Tau Ceti and Mathlib declarations at the pins; checked the scope, Dependencies and contract lines, the record against main, overlaps and the pull-request text. None of the 15 seeded targets lies in changed or affected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. Three small corrections (Lean docstring Tau Ceti pin; untouched Mathlib commit; uncited Tau Ceti theorem for the route), two format notes, one question.",
+  "text": "21c6d8c742ca1044",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9c7425641623238fe38e7d613b3caadea62ce46f",
+   "head": "87694fe35b2100c6a4f0138a5332a17877414504",
+   "findings": 2,
+   "lines": 14,
+   "folders": [
+    "DeformationAndDerivedPatchingAlgebra"
+   ],
+   "corrections": true,
+   "onto": "7edeebf174d8d4f6970ddbb41b03a528f96f14d1"
+  }
+ }
+}
