@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralHeckeAndGaloisDeterminants~20",
+  "head": "b8ec068bd6f8988937079804f8d54a1a8348b734",
+  "pr": 6636,
+  "folder": "IntegralHeckeAndGaloisDeterminants",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 56bcacd. Checked: the pull request's title and description against the head and the folder's change against the merge base (2 README lines, 1216 and 1339, citing §0.2; 20 roadmap READMEs changed, nothing outside them; no heading, layer or Lean declaration removed or added); the 3 cross-roadmap citations on those lines resolved on main and at the head; adversarial rows computed for §0.2 and 3a.1; no seeded section in changed text. Automatic checks all passed; depcheck 38 roadmaps, 136 edges, 0 problems; Suggested.lean elaborates, exit 0, 20 sorry warnings only. Previous review had no finding.",
+  "text": "d0a9e0c6214ad336",
+  "supplier_gaps": "add"
+ }
+}
