@@ -1075,6 +1075,11 @@
        "statement": "Principal ultrapower of the tripod cone returns it."
       },
       {
+       "name": "cone_points_needed",
+       "kind": "non-example",
+       "statement": "X_i = ℝ, s_i = 1, nonprincipal 𝒰 on ℕ, o_i = i: x_i = i is admissible but x_i ⊞ x_i = 2i is not (distance i from o_i), so (b) needs o_i = 0_i; X_𝒰 ≅ ℝ via 𝒰-lim (x_i − i)."
+      },
+      {
        "name": "KL97",
        "kind": "compatibility",
        "statement": "κ = 0 case of KL97 Lemma 2.4.4, here for every ultrafilter."
@@ -1341,10 +1346,10 @@
      "id": "8.2",
      "kind": "theorem",
      "name": "L2Filtration.map_lipschitz",
-     "statement": "f : L → L′ monotone, val′∘f = val, f(⊤) = ⊤. (a) rel′(fu,fv) ≤ rel(u,v); x ↦ f∘x is 1-Lipschitz, preserves norms, const_0, dilations, does not decrease pairings. (b) If it preserves d(x,y), it preserves x ∗ y. (c) If f preserves ⊓: lattice embedding, isometry preserving ν and ∗, image = filtrations with values in f(L). (d) Rank-preserving morphisms of finite-mass systems and actions by rank-preserving automorphisms act isometrically on 𝔉(Sub(ι)), and Layer 2 applies. (e) Controlled f (constant C): C^(1/2)-Lipschitz.",
+     "statement": "f : L → L′ monotone, val′∘f = val, f(⊤) = ⊤. (a) rel′(fu,fv) ≤ rel(u,v); x ↦ f∘x is 1-Lipschitz, preserves norms, const_0, dilations, does not decrease pairings. (b) If it preserves d(x,y), it preserves x ∗ y. (c) If f preserves ⊓: lattice embedding, isometry preserving ν and ∗, image = filtrations with values in f(L). (d) Rank-preserving morphisms of finite-mass systems and actions by rank-preserving automorphisms act isometrically on 𝔉(Sub(ι)), and Layer 2 applies. (e) Controlled f (constant C ≥ 0): C^(1/2)-Lipschitz.",
      "hypotheses": [
       "L, L′ continuous rank lattices",
-      "(e) f(⊥) = ⊥, increments ≤ C"
+      "(e) f(⊥) = ⊥, C ≥ 0, increments ≤ C"
      ],
      "locator": {
       "source": "AAC26",

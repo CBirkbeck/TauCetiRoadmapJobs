@@ -13,7 +13,7 @@ The headline statements:
   - It is superadditive for the box sum x ⊞ y, which is twice the midpoint: ⟨z, x⟩ + ⟨z, y⟩ ≤ ⟨z, x ⊞ y⟩.
   - If x ⊞ x′ = 0, translation by x is an isometry of the set where ⟨z, x⟩ + ⟨z, x′⟩ = 0, with inverse the translation by x′.
   - A family of mutually compatible opposite pairs lies in one flat set.
-- *Ultralimits.* For every ultrafilter on every index set, a rescaled ultralimit of Hadamard spaces is a Hadamard space. Its geodesic points and box sums are taken coordinatewise.
+- *Ultralimits.* For every ultrafilter on every index set, a rescaled ultralimit of Hadamard spaces is a Hadamard space. Its geodesic points are taken coordinatewise. If the factors carry cone structures and the base points are their cone points, coordinatewise scaling is a cone structure on it, with the class of the cone points as its cone point, and its box sums are taken coordinatewise too.
 - *Three inequalities.*
   - The cube inequality of Enflo type 2 with constant 1 holds in every space with the quadrilateral inequality.
   - In a Hadamard space, inductive means of samples from a weighted finite family approach its barycentre in mean square at rate V/(n + 1), with V the variance.
@@ -63,6 +63,7 @@ Layers 7–10 use Layers 1, 2 and 4. No later layer uses Layers 5 and 6; they ar
 ## Conventions
 
 - **Spaces.** X is a metric space with distance d, unless a statement says pseudometric. A statement that survives replacing a point by one at distance 0 is made on pseudometric spaces where that is the natural generality (3.1, 5.1).
+- **Monotonicity.** "Increasing" and "decreasing" are weak, as in the base: a constant function or sequence is both. Strict monotonicity is always said explicitly.
 - **CAT(0).** CAT(0) means Tau Ceti `TauCeti.IsCATZeroSpace`: X is a geodesic space, and the CN inequality holds at every metric midpoint. Completeness is not part of it. A Hadamard space is a complete CAT(0) metric space.
   - The CN inequality of m for x, y at z is d(z, m)² ≤ (d(z, x)² + d(z, y)²)/2 − d(x, y)²/4.
   - A CN point of x, y satisfies it at every z.
@@ -737,6 +738,7 @@ Route:
 
 - *Euclidean space.* Constant X_i = ℝⁿ with s_i = 1/i and a nonprincipal 𝒰 on ℕ gives ℝⁿ, through [x] ↦ 𝒰-lim x_i/i. Its box sum is +, as (b) requires.
 - *The tripod cone.* Constant X_i = the tripod cone with s_i = 1 and a principal 𝒰 gives the tripod cone back. The coordinatewise box sum of 6.3(b) is that of 4.2, Checks.
+- *Base points at the cone points are needed in (b).* Take X_i = ℝ with a·x = ax, s_i = 1, a nonprincipal 𝒰 on ℕ and o_i = i. The family x_i = i is admissible, but x_i ⊞ x_i = 2·x_i = 2i lies at distance i from o_i, unbounded on every member of 𝒰. So neither [x] ⊞ [x] nor 2·[x] is given coordinatewise, and the cone points 0_i form no admissible family. Yet X_𝒰 is isometric to ℝ, through [x] ↦ 𝒰-lim (x_i − i).
 - *Classical counterpart.* KL97 §2.4.2, Lemma 2.4.2 and Lemma 2.4.4 (p. 132), treat nonprincipal ultrafilters on ℕ and spaces with curvature bounded above by κ. (a) extends their case κ = 0 to every ultrafilter on every index set and to all scales.
 
 (AAC26, MU/CAT0Ultralimits/MkCongr2.lean, MU/CAT0Ultralimits/CompleteSpace.lean, MU/UltraproductsAndIdempotents/SeparationQuotientZeroSmul.lean.)
@@ -886,7 +888,7 @@ Let f : L → L′ be a monotone map of continuous rank lattices with val′∘f
   - x ↦ f∘x is an isometry that preserves joint rank measures and ∗;
   - its image is the set of z ∈ 𝔉(L′) with every value in f(L).
 - (d) *Morphisms and actions.* A rank-preserving morphism of finite-mass systems (base 12.1) satisfies (c) on each lattice Sub(ι) of distinguished subspaces (base 10.3). A group G acting on a finite-mass system by rank-preserving automorphisms therefore acts on each 𝔉(Sub(ι)), by isometries that fix const_0 and commute with dilations and ∗. Layer 2 applies to this action.
-- (e) *Controlled maps.* Let f instead be monotone with f(⊤) = ⊤ and f(⊥) = ⊥, and with val′(f(u)) − val′(f(v)) ≤ C·(val(u) − val(v)) whenever v ≤ u. Then x ↦ f∘x is C^(1/2)-Lipschitz.
+- (e) *Controlled maps.* Let f instead be monotone with f(⊤) = ⊤ and f(⊥) = ⊥, and suppose there is C ≥ 0 with val′(f(u)) − val′(f(v)) ≤ C·(val(u) − val(v)) whenever v ≤ u. Then x ↦ f∘x is C^(1/2)-Lipschitz.
 
 Route:
 
@@ -1278,7 +1280,7 @@ Not in this roadmap:
 - `Mathlib/Algebra/Group/Action/Defs.lean`: `MulAction`; `Mathlib/Basic/NNReal/Defs.lean`: `NNReal`, used in 4.1.
 - `Mathlib/Geometry/Convex/Cone/Basic.lean`: `ConvexCone`, used in the Checks of 4.4.
 - `Mathlib/Analysis/Normed/Lp/PiLp.lean`: `PiLp`, `PiLp.dist_eq_sum` (for `0 < p.toReal`), `PiLp.completeSpace`, used in 6.1.
-- `Mathlib/Order/Filter/Ultrafilter/Defs.lean`: `Ultrafilter`; `Mathlib/Order/Filter/CountableInter.lean`: `CountableInterFilter`; `Mathlib/Topology/MetricSpace/Basic.lean`: `SeparationQuotient`, `SeparationQuotient.instMetricSpace`. Used in 6.2.
+- `Mathlib/Order/Filter/Ultrafilter/Defs.lean`: `Ultrafilter`; `Mathlib/Order/Filter/CountableInter.lean`: `CountableInterFilter`; `Mathlib/Topology/Defs/Filter.lean`: `SeparationQuotient`; `Mathlib/Topology/MetricSpace/Basic.lean`: `SeparationQuotient.instMetricSpace`. Used in 6.2.
 - `Mathlib/Topology/Compactness/Compact.lean`: `isCompact_iff_ultrafilter_le_nhds`; `Mathlib/Topology/Basic.lean`: `tendsto_nhds_limUnder`. Used in 6.2.
 - `Mathlib/Topology/MetricSpace/Cauchy.lean`: `Metric.complete_of_convergent_controlled_sequences`, used in 6.2.
 - `Mathlib/MeasureTheory/Integral/DominatedConvergence.lean`: `MeasureTheory.tendsto_integral_of_dominated_convergence`, used in 8.1.
