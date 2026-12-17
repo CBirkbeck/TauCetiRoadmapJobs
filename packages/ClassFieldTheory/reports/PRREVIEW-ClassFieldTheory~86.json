@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassFieldTheory~86",
+  "head": "abaf36a7882c3d56fa76388495e9b85cd8350eda",
+  "pr": 6714,
+  "folder": "ClassFieldTheory",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 5,
+  "notes": "review of the change against main: 263 changed lines since 4600424. Read in full: the new sections 7.2 and 11.3 and the scope, supplier-contract, Dependencies and Downstream consumers lines added for them. Seeded sample in changed text: 7.2 and 11.3, six Milne locators read in the text; 38 Tau Ceti and 4 Mathlib declarations opened at the pins; 14 cross-roadmap citations resolved; every Check recomputed (adversarial table in the report). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with ten sorry warnings only. Previous review's remarks (same head) not repaired and written again; two new small corrections (conductor wording in 11.3's closing paragraph; a description sentence the head contradicts). No finding.",
+  "text": "5fb6b48e7d01a617",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "abaf36a7882c3d56fa76388495e9b85cd8350eda",
+   "head": "9c25606b1b4bd5eeb71f6ebcc1ccb8b392d96945",
+   "findings": 4,
+   "lines": 37,
+   "folders": [
+    "ClassFieldTheory"
+   ],
+   "corrections": true,
+   "onto": "ad7be0dc0899b5d67a16c7a75712dd995f999d6b"
+  }
+ }
+}
