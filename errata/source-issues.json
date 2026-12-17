@@ -253035,10 +253035,42 @@
    "reported": "2026-12-17",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36674#issuecomment-7794509561"
+  },
+  {
+   "kind": "error",
+   "source": "JOY15",
+   "locator": "Theorem 2.1 (a), in its extension to K-schemes, printed pp. 8–9",
+   "says": "the sheaf splits as constants plus the reduced part over any algebraically closed field of characteristic not 2",
+   "should": "characteristic 0, since the p-th power of the coordinate on the affine line is a non-constant section",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "RT-DonaldsonThomasTheoryDictionary~2b",
+   "board_pr": 36674,
+   "head": "0ca2abc",
+   "reported": "2026-12-17",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36674#issuecomment-7794753882"
+  },
+  {
+   "kind": "misprint",
+   "source": "KS08",
+   "locator": "Proposition 7, §3.3, printed pp. 53–54",
+   "says": "the quadratic summand is half the second composition applied to the element twice",
+   "should": "half the pairing of the first composition of the element with the element",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "job": "RT-DonaldsonThomasTheoryDictionary~2b",
+   "board_pr": 36674,
+   "head": "0ca2abc",
+   "reported": "2026-12-17",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/36674#issuecomment-7794753882"
   }
  ],
- "scanned_to": "2026-12-17T03:56:03Z",
- "updated": "2026-12-17T04:03:50Z",
+ "scanned_to": "2026-12-17T04:09:25Z",
+ "updated": "2026-12-17T04:14:22Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
