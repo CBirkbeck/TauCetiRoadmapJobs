@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalGaloisDeformations~18",
+  "head": "9c7425641623238fe38e7d613b3caadea62ce46f",
+  "pr": 6704,
+  "folder": "GlobalGaloisDeformations",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 93 changed lines since 2eed295. Folder text identical to the head the previous review read; section 3.6a rechecked from the text: 5 DDT locators read (Theorem 2.36, Lemmas 2.39, 2.40, credits, Schur remark), 9 supplier citations resolved on main and at the pin, adversarial table with computed values (p = 2, n = 2 trace boundary; n = 1; level m = 1; limit), record compared with the merge base (one heading added, none removed). Of the seeded sample only 3.6a lies in the change. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only. One small correction (pinned Tau Ceti declarations to name in the Needs line of 3.6a, carried over), one question for the author, nothing for a human.",
+  "text": "21c6d8c742ca1044",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9c7425641623238fe38e7d613b3caadea62ce46f",
+   "head": "a1f9f6893bd1f838941ff5fb154b7bdf346facc5",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "GlobalGaloisDeformations"
+   ],
+   "corrections": true,
+   "onto": "87694fe35b2100c6a4f0138a5332a17877414504"
+  }
+ }
+}
