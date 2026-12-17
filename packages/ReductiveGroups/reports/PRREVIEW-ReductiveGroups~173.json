@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~173",
+  "head": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+  "pr": 6701,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 619 changed lines since ecfde0d. Previous remarks: C01, C02, N01, N02 repaired; C04 not repaired (C01 here); R01 deferred (D01 stands); D02 resolved (section is now 9D.11). Checked: Steinberg 1965 2.7-2.11 and SGA 1 II 4.6 at their printed pages; seven Tau Ceti declarations opened at the pin; ten cross-roadmap citations resolved on main; adversarial instances recomputed for the fourteen new sections; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with only sorry warnings (15).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The fourteen new sections take over objects that three roadmaps on `main` still own, and nothing in this pull request retires their ownership",
+    "where": "FiniteReductiveGroups, OrbitMeasuresOnAdelicGroups, HermitianFormsAndLattices must cite ReductiveGroups",
+    "raised": "PRREVIEW-ReductiveGroups~171"
+   }
+  ],
+  "text": "a1888bee803cacb0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+   "head": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
