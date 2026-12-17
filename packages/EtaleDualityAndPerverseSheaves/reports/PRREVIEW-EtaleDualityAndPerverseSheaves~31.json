@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheaves~31",
+  "head": "4da4f0bd5e90e78ee7cfc631c8e2effa377c23ff",
+  "pr": 6792,
+  "folder": "EtaleDualityAndPerverseSheaves",
+  "date": "2026-12-17",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 9c01d3b: the folder is identical to the head previously read (the one commit since changes another folder of the pull request), so R01-R03 are not repaired and are carried, with C01-C02 and N01-N03; supplier sections of R01/R02 resolved again on main; scope check made in full for the two added sections (Boyarchenko, Amer. J. Math. 135, 2013, venue verified); dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; automatic checks pass apart from two TeX subscripts (N03); no seeded-sample section lies in changed text.",
+  "text": "1167a6433b06ecc7",
+  "supplier_gaps": "add"
+ }
+}
