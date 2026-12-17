@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BernoulliBoundsForClassGroupEigenspaces~21",
+  "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/BernoulliBoundsForClassGroupEigenspaces",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 20 changed lines since 2eed295. Checked the CM proviso of 14.1, its first Check, the Layer 14 Example, headline (4), the KatoEulerSystems contract and the module docstring against KatoEulerSystems 4.4, 7.2, 7.9 on main and Kato 2004 Theorem 14.2 p. 235 (read on Numdam); of the seeded sample only 14.1 lies in the change. Elaboration: sorry warning only. Dependency check: 0 problems. Automatic checks all passed. One small correction (consumer gloss in UniformWildKernelBounds).",
+  "text": "4e7d0f0197f0c9ee",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d76762b4a1946bd435846adbb42f87934aa0d956",
+   "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in UniformWildKernelBounds, under \"From BernoulliBoundsForClassGroupEigenspaces, a sub-roadmap of this family\" (its README, line 4060), the gloss of §14.1 should be followed by \"for `f` without c",
+    "where": "UniformWildKernelBounds, the §14.1 gloss under From BernoulliBoundsForClassGroupEigenspaces",
+    "raised": "PRREVIEW-BernoulliBoundsForClassGroupEigenspaces~21"
+   }
+  ]
+ }
+}
