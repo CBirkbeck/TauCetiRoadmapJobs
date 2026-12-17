@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~17",
+  "head": "8a1a9900c454a858bad6df2859856d9a2d1c4fe3",
+  "pr": 6828,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-17",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 16 changed lines since bca30b5. Checked: new sections 10.8 and 10.9 against Ostrik arXiv:math/0509530 (sections 2.1, 2.4, 2.5) and Comes-Ostrik arXiv:1304.3491 (sections 2.3, 4.3.3); 11 supplier citations (BoundedTensorHomotopyCategories 0.1, 0.2, 1.1-1.3; TemperleyLieb 6.4, 6.5, 6.8, 7.1, 7.5) resolved; pinned Mathlib and Tau Ceti searched for the bounded derived category and its tensor product; README at the merge base kept in full; Suggested.lean unchanged, elaborates with 19 sorry warnings only; dependency check 0 problems; automatic checks all passed. The seeded sample falls in no changed passage. Findings: 10.8 narrower than its source (R01), unowned comodule comparison (R02), no tensor product on the derived side (R03), block description of 10.9 unstated (R04).",
+  "text": "574357622f7cae3b",
+  "supplier_gaps": "add"
+ }
+}
