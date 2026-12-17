@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NicholsObstructionsAndIntegralReduction~1",
+  "head": "613631eeda4922d7a013e2ca6dbe81c0fcccc1e2",
+  "pr": 6835,
+  "folder": "NicholsObstructionsAndIntegralReduction",
+  "date": "2026-12-17",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 7,
+  "format_notes": 4,
+  "notes": "Full review. All 14 sampled sections read against the seven sources (arXiv PDFs of AHV 2411.02304v1, HV2 1311.2881v2, HVS 1412.0857v2 incl. Figure 2.1 as a page image, WH2 1407.6817v3, W3 1505.07358v2, W4 1911.03555v1, HMV 2306.02989v3): 27 locators checked by content, since the README cites TeX labels. Adversarial table with computed values for every section and the Lean statement. Supplier citations resolved on main and at the heads of #6418 and #6822. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probes (simp, aesop) do not close its statement. Findings: 3.1 number-field model fails over a non-closed field (Q8 over the conic function field); Layer 0 re-plans T(V) and B(V) owned by CoalgebraFiltrationsAndChevalley 3.1; 1.2-1.3 cite HopfologicalAlgebra 7.3 for Radford splitting and bosonization owned by NonsymmetricTannakaReconstruction 5.4. Five source issues recorded for AHV.",
+  "text": "fff1b34be9a41104",
+  "supplier_gaps": "add"
+ }
+}
