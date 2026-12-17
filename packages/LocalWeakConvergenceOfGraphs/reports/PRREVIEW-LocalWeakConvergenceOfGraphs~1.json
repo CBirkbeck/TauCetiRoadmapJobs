@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocalWeakConvergenceOfGraphs~1",
+  "head": "e80dd676c2ceb836a4d96d79b27b80048fadd2c3",
+  "pr": 6677,
+  "folder": "LocalWeakConvergenceOfGraphs",
+  "date": "2026-12-16",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. All 15 sampled targets recomputed (degenerate cases and every README Check); 18 source locators read in [H], [A], [C], [G]; [J] read only in its arXiv version (published numbering not verifiable). Suggested.lean elaborates with sorry as the only warning; one-tactic probe closed none of the 35 sorried theorems; dependency check 0 problems; 6 supplier citations and 5 scope citations resolved on main. Finding: sections 4.1-4.2 duplicate the unordered local tree space and plane projection of MarkovBranchingTrees 5.1 and the ordering count of RungeKuttaOrderTheoryAndBSeries 2.2 without citing them. Automatic form checks (TeX delimiters, imports, choice in two defs) reported as format notes; none set aside.",
+  "text": "6fada711c26bb0ee",
+  "supplier_gaps": "add"
+ }
+}
