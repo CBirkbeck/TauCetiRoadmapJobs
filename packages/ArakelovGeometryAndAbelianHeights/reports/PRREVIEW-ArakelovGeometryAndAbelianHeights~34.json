@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeights~34",
+  "head": "f51d6366dcb627264407a76ae1e9a4b48d358af0",
+  "pr": 6706,
+  "folder": "ArakelovGeometryAndAbelianHeights",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 2eed295, then: the one changed line (the Faltings locator of 1.14, now §3, p. 354) read at its page in the GDZ scan and the replaced locator (Lemma 3, p. 356) confirmed to be a different statement; 1.14 recomputed on (2,4), (1,1), (1,0) over Q for the sup and Fubini-Study degrees and against Faltings' degree formula; the library declarations of its Needs line opened at the pins; previous review's R01-R03 repaired (the nineteen sections and the docstring bullet are no longer in the folder), its C05, N03, N04 carried as untouched-text remarks (C02, N01, N02); C01: the title and description still announce nineteen sections for this folder; none of the 15 seeded targets lies in changed or affected text; dependency check 38 roadmaps, 150 edges, no problem; Suggested.lean identical to main's and elaborates with no output; worker's automatic checks all passed; the branch tip has moved to 750d48d with this folder unchanged, and at that tip SingularHermitianMetricsAndL2Methods cites sections 5.1a-5.1d of this roadmap that the folder lacks (reported to the human reviewers, not a finding of this folder at this head).",
+  "text": "d212499293f2a47b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f51d6366dcb627264407a76ae1e9a4b48d358af0",
+   "head": "f51d6366dcb627264407a76ae1e9a4b48d358af0",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
