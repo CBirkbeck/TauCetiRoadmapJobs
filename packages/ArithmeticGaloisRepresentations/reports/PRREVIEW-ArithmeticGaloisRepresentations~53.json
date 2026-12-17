@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisRepresentations~53",
+  "head": "774c7447df87c8788dcae0ed17a8c7017b2f5169",
+  "pr": 6712,
+  "folder": "ArithmeticGaloisRepresentations",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 373 changed lines since 4600424. Checked every added passage of sections 1.18, 1.19, 2.8, 2.9, 2.10, 5.13a, the 7.4 remark and the added pointers; recomputed every statement and Check; opened 13 supplier citations on main; read 7 source locators (seeded sample where it falls in changed text: 1.2, 1.9, 1.18, 2.10); dependency check 0 problems; Suggested.lean elaborates with 20 sorry warnings only; automatic checks all passed. The same text reached main through #6292 (merged 2026-12-16), so a merge of this head changes no file: recorded as a small correction to the description and for the human reviewers.",
+  "text": "1a45f880f9e908d3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "774c7447df87c8788dcae0ed17a8c7017b2f5169",
+   "head": "cec651ebd82ff5402fa1bd1ed9d12e1a670506b6",
+   "findings": 3,
+   "lines": 6,
+   "folders": [
+    "ArithmeticGaloisRepresentations"
+   ],
+   "corrections": true
+  }
+ }
+}
