@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HigherLocalClassFieldTheoryPartII~3",
+  "head": "d1d9cf1cc3e898b73cb036cda2f5d6e4905a409e",
+  "pr": 1813,
+  "folder": "HigherLocalClassFieldTheoryPartII",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 95 changed lines since df51fdd: previous R01 and C01-C03 verified repaired (corestriction for every finite extension and its projection formula recomputed on both parts; Bloch-Kato 1986 section 5 read for the residue-field hypothesis; 8 supplier citations of the changed sections resolved); Suggested.lean elaborated (sorry the only warning) and the existence form of the degree-one statement probed; dependency check 0 problems; one finding: katoHpZeroEquiv is a def with sorry as its body; automatic checks: sorry-bodied def (R01), roadmap-module import (N01), TeX hits set aside as a multi-line code span",
+  "text": "ab80f709fe8f821e",
+  "supplier_gaps": "add"
+ }
+}
