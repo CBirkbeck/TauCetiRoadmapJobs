@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-InductionRestriction~21",
+  "head": "2428a6a61f612b9ce6b6a3698d2d47262c133398",
+  "pr": 6769,
+  "folder": "RepresentationTheory/InductionRestriction",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 143 changed lines since 8cfa2e6. Checked the new section 5.4, its three Lean targets and two examples, the changed overview, conventions, Layer 5 dependencies and references against the pinned Mathlib and Tau Ceti and the two cited papers (Simpson Lemma 8.2, Godfard 3.4 and Theorem 1.1, both read). One finding (P2): the pinned Tau Ceti already proves the ascent and the normal-core restriction and has the averaging operator; all three new targets were proved on a copy of the file from library declarations. Dependency check: 0 problems. Elaboration: 16 sorry warnings and two linter warnings in untouched text. Automatic checks: the two hits are in untouched text (format note).",
+  "text": "c274b4ef6c2df98d",
+  "supplier_gaps": "add"
+ }
+}
