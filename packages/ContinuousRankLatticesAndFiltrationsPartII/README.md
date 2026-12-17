@@ -5,7 +5,7 @@
 Its headline statements:
 
 - *Geodesic points and metric cones.* In a CAT(0) metric space, for x, y and t ∈ [0, 1], exactly one point p satisfies d(z, p)² ≤ (1 − t)·d(z, x)² + t·d(z, y)² − t(1 − t)·d(x, y)² for every z. With a cone structure, the pairing ⟨x, y⟩ = (‖x‖² + ‖y‖² − d(x, y)²)/2, ‖x‖ = d(x, 0), is homogeneous and superadditive: ⟨z, x⟩ + ⟨z, y⟩ ≤ ⟨z, x ⊞ y⟩. If x ⊞ x′ = 0, translation by x is an isometry of the cancellation set {z : ⟨z, x⟩ + ⟨z, x′⟩ = 0}, and compatible families of such pairs lie in one flat set, where every ⟨z, ·⟩ is additive.
-- *Ultralimits and three inequalities.* Along any ultrafilter on any index set, at any scales, rescaled ultralimits of Hadamard spaces are Hadamard, with coordinatewise geodesic points; if the factors carry cone structures and the base points are their cone points, coordinatewise scaling is a cone structure on the ultralimit, with coordinatewise box sums. Spaces with the quadrilateral inequality have Enflo type 2 with constant 1. In a CAT(0) metric space, inductive means of weighted samples approach every minimiser b of their weighted squared-distance sum V at mean-square rate V(b)/(n + 1). In a Hadamard space, d(y, C)² ≤ d(y, A)² + d(y, B)² when A is closed, convex and nonempty, B is nonempty and C ⊇ proj_A(B).
+- *Ultralimits and three inequalities.* Along any ultrafilter on any index set, at any scales, rescaled ultralimits of Hadamard spaces are Hadamard, with coordinatewise geodesic points; if the factors carry cone structures and the base points are their cone points, coordinatewise scaling is a cone structure on the ultralimit, with coordinatewise box sums. Spaces with the quadrilateral inequality have Enflo type 2 with constant 1. In a CAT(0) metric space, inductive means of weighted samples approach every minimiser b of their weighted squared-distance sum G at mean-square rate G(b)/(n + 1). In a Hadamard space, d(y, C)² ≤ d(y, A)² + d(y, B)² when A is closed, convex and nonempty, B is nonempty and C ⊇ proj_A(B).
 - *The cone theorem and opposite filtrations.* The L² filtrations 𝔉(L) form a Hadamard space, and const_0 with the dilations is a cone structure on it with x ⊞ y = x ∗ y and ⟨x, y⟩ = M(x, y), so M(z, x) + M(z, y) ≤ M(z, x ∗ y) for all filtrations. x ∗ x′ = const_0 exactly when the joint rank measure is carried by the antidiagonal, and then ⟨z, x⟩ + ⟨z, x′⟩ = 0 exactly when every value S of z satisfies S = (S ⊓ x_a) ⊔ (S ⊓ x′_(−a)) at every non-atom a of the rank measure of x.
 - *The canonical filtration.* Let P be a sublattice of L containing ⊥ and ⊤, and deg supermodular and closed on P with deg(⊥) = 0 and integrated degree ID_deg(y) ≤ B·‖y‖ for finite-step filtrations y with values in P. Then exactly one filtration h has its values in P, satisfies deg(S) ≤ ⟨1_S, h⟩ on P with equality at its values, and has deg(⊤) = m(h). Its norm ‖h‖ is the least nonnegative such B.
 
@@ -20,7 +20,7 @@ Layers 7–10 use Layers 1, 2 and 4. Layers 5 and 6 are final results of the met
 
 ## Conventions
 
-- **Spaces.** X is a metric space with distance d, unless a statement says pseudometric. A statement that survives replacing a point by one at distance 0 is made on pseudometric spaces where that is the natural generality (3.1, 5.1).
+- **Spaces.** X is a metric space with distance d, unless a statement says pseudometric. A statement that survives replacing a point by one at distance 0 is made on pseudometric spaces where that is the natural generality (3.1, 5.1, 6.2).
 - **Monotonicity.** "Increasing" and "decreasing" are weak, as in the base: a constant function or sequence is both. Strict monotonicity is always said explicitly.
 - **CAT(0).** CAT(0) means Tau Ceti `TauCeti.IsCATZeroSpace`: X is a geodesic space, and the CN inequality holds at every metric midpoint. Completeness is not part of it. A Hadamard space is a complete CAT(0) metric space.
   - The CN inequality of m for x, y at z is d(z, m)² ≤ (d(z, x)² + d(z, y)²)/2 − d(x, y)²/4.
@@ -640,7 +640,7 @@ Route:
 
 ### 6.2 Rescaled ultralimits
 
-Let I be any set, 𝒰 any ultrafilter on I, (X_i, o_i) pointed metric spaces and s_i real numbers.
+Let I be any set, 𝒰 any ultrafilter on I, (X_i, o_i) pointed pseudometric spaces and s_i real numbers.
 
 - A family x = (x_i) ∈ ∏_i X_i is admissible if abs(s_i)·d(x_i, o_i) is bounded on some member of 𝒰.
 - For admissible x, y put ρ(x, y) = 𝒰-lim abs(s_i)·d(x_i, y_i).
@@ -660,7 +660,7 @@ Route:
   - Put n(i) = sup{n : i ∈ B_n} ∈ ℕ ∪ {∞}. In the first case n(i) < ∞ for every i. In the second, n(i) = ∞ implies i ∈ A.
   - Define v_i as follows:
     - v_i = u^(n(i))_i when n(i) < ∞;
-    - v_i is the limit of the Cauchy sequence (u^n_i) in the complete X_i when n(i) = ∞ and s_i ≠ 0;
+    - v_i is a limit of the Cauchy sequence (u^n_i) in the complete X_i when n(i) = ∞ and s_i ≠ 0;
     - v_i = o_i when n(i) = ∞ and s_i = 0.
   - Then abs(s_i)·d(u^n_i, v_i) ≤ 2^(1−n) for every i ∈ B_n. So v is admissible, and ρ(u^n, v) ≤ 2^(1−n).
 
@@ -670,7 +670,7 @@ Lean: `AdmissibleFamily` is the type of admissible families, the subtype of the 
 
 **Checks.**
 
-- *Principal ultrafilters.* For the principal ultrafilter at i₀ with s_(i₀) = 1, every family is admissible, and X_𝒰 is isometric to X_(i₀). A principal ultrafilter is countably complete, so the completeness of the factors in the second case of (b) is needed: X_(i₀) = ℚ gives ℚ.
+- *Principal ultrafilters.* For the principal ultrafilter at i₀ with s_(i₀) = 1, every family is admissible, and X_𝒰 is isometric to X_(i₀), or to its metric quotient when X_(i₀) is only pseudometric. A principal ultrafilter is countably complete, so the completeness of the factors in the second case of (b) is needed: X_(i₀) = ℚ gives ℚ.
 - *Incomplete factors.* For X_i = ℚ, o_i = 0, s_i = 1 and a nonprincipal 𝒰 on ℕ, [x] ↦ 𝒰-lim x_i is an isometry of X_𝒰 onto ℝ: ρ(x, y) = abs(𝒰-lim x_i − 𝒰-lim y_i), and a rational sequence converging to r is sent to r. So X_𝒰 is complete although no factor is, as the first case of (b) says. This is the setting of KL97, Lemma 2.4.2 (p. 132): nonprincipal ultrafilters on ℕ, s_i = 1 and arbitrary pointed metric spaces.
 - *Asymptotic cone of ℝ.* For X_i = ℝ, o_i = 0, s_i = 1/i and a nonprincipal 𝒰 on ℕ, [x] ↦ 𝒰-lim x_i/i is an isometry of X_𝒰 onto ℝ.
 - *Zero scales.* If s_i = 0 on a member of 𝒰, X_𝒰 is one point.
@@ -683,10 +683,12 @@ Lean: `AdmissibleFamily` is the type of admissible families, the subtype of the 
 In the setting of 6.2:
 
 - (a) If every X_i is a Hadamard space, then X_𝒰 is a Hadamard space, and p_t([x], [y]) = [(p_t(x_i, y_i))_i].
-- (b) Let every X_i be a Hadamard space with a cone structure, with o_i = 0_i. Then a·[x] = [(a·x_i)] and the point [(0_i)] form a cone structure on X_𝒰, and:
+- (b) Let every X_i be a metric space with a cone structure, with o_i = 0_i. Then a·[x] = [(a·x_i)] and the point [(0_i)] form a cone structure on X_𝒰, and:
   - ‖[x]‖ = 𝒰-lim abs(s_i)·‖x_i‖;
   - ⟨[x], [y]⟩ = 𝒰-lim s_i²·⟨x_i, y_i⟩;
-  - [x] ⊞ [y] = [(x_i ⊞ y_i)].
+  - box sums are coordinatewise: if u_i = 2·m_i for every i in a member of 𝒰, where m_i satisfies the inequality of 1.1(a) at time 1/2 for x_i, y_i, then (m_i), with m_i = 0_i off that member, is admissible, [m] satisfies that inequality for [x], [y] in X_𝒰, and [u] = 2·[m].
+
+  Neither completeness nor CAT(0) of the X_i is used. When every X_i is a Hadamard space, the points m_i are the midpoints of 1.1, X_𝒰 is a Hadamard space by (a), and the last clause reads [x] ⊞ [y] = [(x_i ⊞ y_i)].
 
 Route:
 
@@ -694,9 +696,10 @@ Route:
 - (a) *The inequality.* Multiply the inequality of 1.1(a) in each coordinate by s_i² and take 𝒰-limits. So the class satisfies 1.1(a) in X_𝒰 at every [z]. In particular CN points exist.
 - (a) *Conclusion.* X_𝒰 is complete by 6.2(b), and CATZeroSpaces 1.1 makes it CAT(0). The uniqueness in 1.1(a) identifies the geodesic points.
 - (b) *Scaling.* a·x is admissible, since d(a·x_i, 0_i) = a‖x_i‖. Its class depends only on [x], since d(a·x_i, a·y_i) = a·d(x_i, y_i). The three axioms pass to 𝒰-limits.
-- (b) *Formulas.* The norm and pairing are polynomials in distances. The box sum follows from (a) and the scaling.
+- (b) *Formulas.* The norm and pairing are polynomials in distances.
+- (b) *Box sums.* The inequality of 1.1(a) at z = x_i gives d(x_i, m_i) ≤ d(x_i, y_i)/2, so (m_i) is admissible. Multiplying the inequality by s_i² and taking 𝒰-limits, as in (a), gives it at every [z]. The family (2·m_i) is the scaling of (m_i) and agrees with u on a member of 𝒰, so [u] = 2·[m] by 6.2(a). For Hadamard factors, the uniqueness in 1.1(a), applied in X_𝒰, makes [m] the midpoint of [x] and [y].
 
-Lean: `separationQuotient_admissibleFamily_hadamard` states (a) and `exists_isConeStructure_separationQuotient` states (b) without the two limit formulas, which follow from the distance formula. Both take the pseudometric on the admissible families as a hypothesis tied to the 𝒰-limit, so they do not depend on how 6.2(a) is proved.
+Lean: `separationQuotient_admissibleFamily_hadamard` states (a) and `exists_isConeStructure_separationQuotient` states (b) without the two limit formulas, which follow from the distance formula; there the factors are metric spaces with cone structures, and box sums are the predicate `IsBoxSum`. Both take the pseudometric on the admissible families as a hypothesis tied to the 𝒰-limit, so they do not depend on how 6.2(a) is proved.
 
 *Needs:* 1.1, 4.1, 4.2, 6.2; CATZeroSpaces 1.1, 2.1.
 
@@ -767,7 +770,7 @@ Route:
 
 Lean: `isCATZeroSpace_squareIntegrableFiltration` states (a) and `exists_isConeStructure_squareIntegrableFiltration` states (b), each for a metric on the L² filtrations given as a hypothesis equal to the distance of base 5.1. `constFiltration` is const_c and `filtrationDilation` is the dilation of base 3.3.
 
-*Needs:* 1.1, 1.2, 4.1, 7.1; base 3.3, 4.4, 5.1, 5.3, 6.2, 6.4; in the Checks only, base 1.4(b) and Tau Ceti `TauCeti.FiniteMeasuredSets`.
+*Needs:* 1.1, 1.2, 4.1, 4.2, 7.1; base 3.3, 4.4, 5.1, 5.3, 6.2, 6.4; in the Checks only, base 1.4(b) and Tau Ceti `TauCeti.FiniteMeasuredSets`.
 
 **Checks.**
 
@@ -807,7 +810,7 @@ The Hilbert space L² of a probability space; weighted flags and the vector buil
 
 ### Dependencies
 
-7.1 uses base 3.3, 4.4, 5.1, 7.1–7.2 and 8.3. 7.2 uses 1.1, 1.2, 4.1, 7.1 and base 3.3, 4.4, 5.1, 5.3, 6.2 and 6.4. 7.3 uses 4.2 and 7.1–7.2.
+7.1 uses base 3.3, 4.4, 5.1, 7.1–7.2 and 8.3. 7.2 uses 1.1, 1.2, 4.1–4.2, 7.1 and base 3.3, 4.4, 5.1, 5.3, 6.2 and 6.4. 7.3 uses 4.2 and 7.1–7.2.
 
 ## Layer 8: Functional calculus and maps of lattices
 
@@ -832,7 +835,7 @@ Route:
 - (e) d² = ∫ (s − max(−A, min(s, A)))² dμ_x ≤ ∫_(abs(s)>A) s² dμ_x, which tends to 0 by dominated convergence.
 - (f) x_a ≤ y_(a−δ) for every a. By base 4.3(c), ν_(x,y)([a, ∞) × (−∞, a − δ)) = rel(x_a, y_(a−δ)) = 0. The set {t < s − δ} is the union of these sets over rational a, so s − t ≤ δ for ν_(x,y)-almost every (s, t). Symmetrically t − s ≤ δ, and base 5.1(b) concludes.
 
-*Needs:* 4.2, 4.4, 7.2; base 3.3, 4.3, 4.4, 5.1; Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`; in the Checks only, base 6.4.
+*Needs:* 4.2, 4.4, 7.2; base 3.2, 3.3, 4.3, 4.4, 5.1; Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`; in the Checks only, base 6.4.
 
 **Checks.**
 
@@ -891,7 +894,7 @@ Functions of a random variable; the functional calculus of one flag as a flat se
 
 ### Dependencies
 
-8.1 uses 4.2, 4.4, 7.2 and base 3.3, 4.3, 4.4 and 5.1. 8.2 uses 1.1, 2.3, 7.2 and base 1.3, 3.1, 3.4, 4.2, 5.1, 10.3 and 12.1.
+8.1 uses 4.2, 4.4, 7.2 and base 3.2–3.3, 4.3, 4.4 and 5.1. 8.2 uses 1.1, 2.3, 7.2 and base 1.3, 3.1, 3.4, 4.2, 5.1, 10.3 and 12.1.
 
 ## Layer 9: Opposite filtrations
 
@@ -962,7 +965,7 @@ Route:
 
 Lean: `integral_mul_add_integral_mul_eq_zero_iff` states (a) and (b) together: ⟨z, x⟩ + ⟨z, x′⟩ = 0 exactly when every value of z satisfies the join condition of (a). There the condition μ_x({a}) = 0 is written val(x_a) = val(⨆_(c>a) x_c), its form by base 1.3(b) and 4.2.
 
-*Needs:* 4.5, 7.2, 9.1; base 1.3, 4.2, 4.3, 8.1; Mathlib `MeasureTheory.Measure.countable_meas_pos_of_disjoint_iUnion`.
+*Needs:* 4.5, 7.2, 9.1; base 1.3, 3.2, 4.2, 4.3, 8.1; Mathlib `MeasureTheory.Measure.countable_meas_pos_of_disjoint_iUnion`; in the Checks only, base 7.2.
 
 **Checks.**
 
@@ -985,7 +988,7 @@ Let (x_j, x′_j), j ∈ J, be opposite pairs in 𝔉(L), with D_j as in 9.2. Su
 
 Route: by 9.2(b) and (d), the hypothesis says x_k, x′_k ∈ E(x_j, x′_j) for all j, k. Then 4.6 gives K, and 9.2(d) translates its properties.
 
-*Needs:* 4.6, 9.2.
+*Needs:* 4.6, 9.2; in the Checks only, base 7.2.
 
 **Checks.**
 
@@ -1003,7 +1006,7 @@ X and −X in the measure algebra; the opposite pairs of a line in K² and their
 
 ### Dependencies
 
-9.1 uses 7.2 and base 4.2–4.3 and 7.1. 9.2 uses 4.5, 7.2, 9.1 and base 1.3, 4.2–4.3 and 8.1. 9.3 uses 4.6 and 9.2.
+9.1 uses 7.2 and base 4.2–4.3 and 7.1. 9.2 uses 4.5, 7.2, 9.1 and base 1.3, 3.2, 4.2–4.3 and 8.1. 9.3 uses 4.6 and 9.2.
 
 ## Layer 10: Slope maximisers and the canonical filtration
 
@@ -1198,7 +1201,7 @@ This roadmap owns:
   - squared Busemann limits of rays of any constant speed;
 - metric cone structures on CAT(0) spaces: their pairing, box sum, projections onto scaling-stable sets, flat sets, opposite pairs, cancellation sets, and flat sets through compatible opposite pairs;
 - three inequalities: the cube inequality in spaces with the quadrilateral inequality, inductive means, and projections onto three sets;
-- finite L² products and the CAT(0) property of rescaled spaces; rescaled ultralimits of pointed metric spaces along any ultrafilter, with their completeness for countably incomplete ultrafilters or complete factors; ultralimits of Hadamard spaces and of cones;
+- finite L² products and the CAT(0) property of rescaled spaces; rescaled ultralimits of pointed pseudometric spaces along any ultrafilter, with their completeness for countably incomplete ultrafilters or complete factors; ultralimits of Hadamard spaces and of cones;
 - in the space of L² filtrations of a continuous rank lattice:
   - the cone theorem and superadditivity of the mixed moment;
   - functional calculus and maps of lattices;
@@ -1240,7 +1243,7 @@ Neighbours that use nearby words own other objects.
   - Rescaled spaces as a separate type, with their completeness. 6.1(b) uses that carrier and adds only that rescaling preserves CAT(0) and geodesic points.
   - Asymptotic cones as Gromov–Hausdorff limits of proper pointed spaces.
 - ArithmeticTensorPricesPartII treats Busemann-convex price pseudometrics on finite sets. It shares only CATZeroSpaces as a supplier.
-- Tau Ceti `TauCeti.RankDegree` treats lattices with an ℕ-valued strictly monotone modular rank and their Harder–Narasimhan series. 10.3 recovers them in its Checks, without importing them.
+- Tau Ceti `TauCeti.RankDegree` treats lattices with an ℕ-valued strictly monotone modular rank and their Harder–Narasimhan series. 10.3 compares with them in one example of its Checks, without importing them.
 - Base 11.4 forms ultraproducts of continuous rank lattices, a lattice-specific construction. Its metric is an instance of 6.2 (6.2, Checks). No second general carrier is built. The ultralimits of filtrations that the base leaves to this roadmap are 6.3 for X_i = 𝔉(L_i), which are Hadamard spaces with cone structures by 7.2, and o_i = const_0: by 6.3(a) and (b), their rescaled ultralimit is a Hadamard space with a cone structure.
 - The name "radial action" of the source is not used: the action variable of IntegrableSystems has that name.
 
@@ -1310,11 +1313,11 @@ Not in this roadmap:
 - 3.1, 3.2: L² filtrations, constants, one-step, shifted and finite-step filtrations. Used in Layers 7–10.
 - 3.3: reparametrisations φ∘x, with dilation, truncation and discretisation among them. Used in 7.1, 7.2 and 8.1.
 - 3.4: images under maps of controlled rank, used in 8.2.
-- 4.2, 4.3: joint rank measures, marginals, rel and upper-set formulas, slice measures, and the moments m and M. Used in 8.1, Layer 9 and 10.3.
+- 4.2, 4.3: joint rank measures, marginals, rel and upper-set formulas, slice measures, and the moments m and M. Used in 8.1, Layer 9 and 10.3; 4.2 also in 8.2.
 - 4.4: ν_(φ∘x, ψ∘y) as the image of ν_(x,y), used in 7.1, 7.2, 8.1 and 10.1.
 - 5.1, 5.3: the distance d with d² = ∫ (s − t)² dν_(x,y) = M(x, x) + M(y, y) − 2M(x, y), and that d is a metric. Used in Layers 7–8.
 - 6.2, 6.4: completeness, and density of finite-step filtrations. Used in 7.2; 6.4 also in the Checks of 8.1.
-- 7.1, 7.2: the convolution, its rank measure, commutativity, x ∗ const_c = shift_c(x), and the moment identities of 7.2(c). Used in 7.1 and 9.1.
+- 7.1, 7.2: the convolution, its rank measure, commutativity, x ∗ const_c = shift_c(x), and the moment identities of 7.2(c). Used in 7.1 and 9.1; x ∗ const_c = shift_c(x) in the Checks of 9.2 and 9.3.
 - 8.1: supermodularity of S ↦ M(z, 1_S), the layer-cake identities M(1_S, x) = ∫ (val(S ⊓ x_a) − [a ≤ 0]·val(S)) da and M(z, x) = ID_deg(z), and the Hölder bound. Used in Layers 9 and 10.
 - 8.3: M(z, x) + M(z, y) ≤ M(z, x ∗ y) for finite-step x, y. Used in 7.1.
 - 10.3, 12.1: the lattices Sub(ι) of a finite-mass system, and rank-preserving morphisms and actions. Used in 8.2.

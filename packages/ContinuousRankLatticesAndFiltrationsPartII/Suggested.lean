@@ -241,12 +241,14 @@ theorem separationQuotient_admissibleFamily_hadamard {I : Type*} (𝒰 : Ultrafi
             (SeparationQuotient.mk p) := by
   sorry
 
-/-- README 6.3(b): if every factor is a Hadamard space with a cone structure whose cone point is
+/-- README 6.3(b): if every factor is a metric space with a cone structure whose cone point is
 the base point, coordinatewise scaling is a cone structure on the rescaled ultralimit, with the
-class of the cone points as its cone point, and box sums are taken coordinatewise. -/
+class of the cone points as its cone point, and a family of box sums of the factors, on a member
+of `𝒰`, is a box sum in the ultralimit. Neither completeness nor CAT(0) of the factors is needed;
+for Hadamard factors the box sums exist (README 4.2). -/
 theorem exists_isConeStructure_separationQuotient {I : Type*} (𝒰 : Ultrafilter I)
-    {X : I → Type*} [∀ i, MetricSpace (X i)] [∀ i, CompleteSpace (X i)]
-    [∀ i, IsCATZeroSpace (X i)] (o : ∀ i, X i) (s : I → ℝ) (smul : ∀ i, ℝ≥0 → X i → X i)
+    {X : I → Type*} [∀ i, MetricSpace (X i)]
+    (o : ∀ i, X i) (s : I → ℝ) (smul : ∀ i, ℝ≥0 → X i → X i)
     (hc : ∀ i, IsConeStructure (o i) (smul i)) [PseudoMetricSpace (AdmissibleFamily 𝒰 o s)]
     (hd : ∀ x y : AdmissibleFamily 𝒰 o s,
       Tendsto (fun i => |s i| * dist (x.val i) (y.val i)) (𝒰 : Filter I) (𝓝 (dist x y))) :
