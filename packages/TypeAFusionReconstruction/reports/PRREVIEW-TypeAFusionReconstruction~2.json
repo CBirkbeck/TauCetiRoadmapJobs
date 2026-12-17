@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TypeAFusionReconstruction~2",
+  "head": "4e36205229df9909d34bb6e27825595cc553c4ab",
+  "pr": 6695,
+  "folder": "TypeAFusionReconstruction",
+  "date": "2026-12-17",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 9,
+  "format_notes": 4,
+  "notes": "Full review. Sample: all seven sections (0.1, 0.2, 1.1, 1.2, 2.1, 2.2, 3.1) against FMR arXiv:2202.00121v2, CGY arXiv:2611.41450 (read in v2) and EGNO; 20 locators checked, Kazhdan-Wenzl 1993 not readable. Adversarial pass with computed values (pentagon and hexagons brute-forced for N<=9, counts at N=2,k=2 and N=3,k=2, counter-instance N=3,k=5 for R01). 22 supplier citations resolved on main; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings and one deprecated-import warning; one-tactic probe run. Automatic checks: TeX-syntax hits and the build warning both real (N01, C06); none set aside.",
+  "text": "25f1defdae611d56",
+  "supplier_gaps": "add"
+ }
+}
