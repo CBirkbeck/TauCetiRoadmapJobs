@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SpidersAndWebs~11",
+  "head": "a62a09960fcda9d2566c7656a8484fce7648f93b",
+  "pr": 6755,
+  "folder": "SpidersAndWebs",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 815df09: the folder is unchanged, so R01 (0.5 restates the base change of 0.3 and a Mathlib basis lemma), C01, N01 and N02 of the previous report were checked against this head and stand unrepaired; the Mathlib probe for 0.5 was elaborated again; the scope check was made in full on the two added sections (venues of Kuperberg 1994 and 1996 and Sikora-Westbury 2007 read in the Snyder-Spencer bibliography; Snyder-Spencer Definition 3.1 and Proposition 3.2 and Sikora-Westbury Theorem 7.2 read at their locators); Suggested.lean elaborates with sorry the only warning; dependency check 0 problems; automatic checks all passed; pull request text agrees with the head for this folder.",
+  "text": "7139e5b383f9d7e1",
+  "supplier_gaps": "add"
+ }
+}
