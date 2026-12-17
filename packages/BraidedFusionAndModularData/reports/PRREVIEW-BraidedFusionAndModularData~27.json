@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionAndModularData~27",
+  "head": "55505f699eedf81fcb7f5ab6189d65183e30a1bd",
+  "pr": 6418,
+  "folder": "BraidedFusionAndModularData",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "incremental re-review of 94 changed lines since 0508984. Checked: the previous finding R01 (not repaired, raised again) and format note N01 (carried); the added refinement of 4.1 and the new sections 4.4-4.6 against Gelaki-Nikshych (arXiv v2, sections 4 and 6) and EGNO 8.18, with computed instances (semion, Fibonacci, Ising, Z(Rep S3), Rep(C2)); 12 supplier citations resolved in BasedRingsAndFusionGradings and PivotalSpherical at this head; the pinned TauCeti.monoidalAutCharacterEquiv; seeded targets 4.1, 4.4, 4.5, 4.6. New finding R02: mutual supply with BasedRingsAndFusionGradings. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 17 sorry warnings only; description read against the head (two small corrections).",
+  "text": "9b9ee4014ca202f4",
+  "supplier_gaps": "add"
+ }
+}
