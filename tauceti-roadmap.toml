@@ -167,6 +167,11 @@ label = "ai-found-no-errors"
 dependency_label = "awaiting-dependencies"   # checks of an accepted head's text go first to the pull requests that wait for nothing
 approval_label = "awaiting-human-approval"   # kept by the same run as the dependency label: an accepted pull request that waits for nothing and needs only a human approval
 scope_label = "possibly-out-of-scope"   # a review whose `Scope:` line flags the roadmap (another field's subject, or no refereed source for the headline targets) puts it on the pull request; only a maintainer takes it off, and the worker then leaves it off
+# Decisions of the project's maintainers on scope: every review reads them at its scope check and
+# applies each to what it says and nothing more.
+scope_decisions = [
+  "Roadmaps whose headline targets and central notions are carried by one of two formal Lean developments, the OpenAI mathematics collection (github.com/openai/math: tensor geometry and what is built on it) or the Alpöge–Anonymous–Claude proofs (github.com/AndrewVSutherland/alpoge-anon-claude: arithmetic Gaussian geometry and what is built on it), are in scope although neither source is refereed: their statements are formalised in Lean, and they are the base of proofs of new results. This meets the tests of published mathematics, of personal mathematics and of importance and fit for what those developments carry, under whatever names a roadmap gives their notions, and nothing else: the test of the field applies as always, and a headline target or central notion that neither development carries needs a refereed source.",
+]
 per_run = 40   # eight Fable loops served reviews; 20 per sync left the newest pull requests unfiled behind the backlog (2026-11-04). It was 12 for some hours on 2026-11-24, while every repair of a pull request of 92 roadmap folders closed and re-filed all its queued rounds; the worker now keeps a queued round whose folder did not change, so the short queue is not needed.
 text_per_run = 5   #of per_run: checks of an accepted head's text; ten a run filled the review queue faster than the reviewers could clear it. A head a human has approved gets none (a repair's push would dismiss the approval)
 authors = []
