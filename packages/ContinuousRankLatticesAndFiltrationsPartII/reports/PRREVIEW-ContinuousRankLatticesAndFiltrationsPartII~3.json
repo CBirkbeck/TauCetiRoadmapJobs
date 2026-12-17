@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ContinuousRankLatticesAndFiltrationsPartII~3",
+  "head": "2b663c1c1046518f7edc1f555cb0be7758af99be",
+  "pr": 7002,
+  "folder": "ContinuousRankLatticesAndFiltrationsPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since f9de014: the changed consumer entry (README line 1182) checked against LatticeSystemsWithRealScalingAndPlaces 2.2, 2.4, 12.1 and its boundary paragraph at its open head, with computed values for 3.1 and 7.2(a) on both sides; previous C01 and C02 repaired, N01 and N02 carried over; title and description read against the head (one generated supplier block names a roadmap the README does not use); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 19 sorry warnings and no other message; the seeded source sample falls outside the changed line and was not rechecked; scope flagged as possibly out of scope, as in the previous review.",
+  "text": "8b52e5e8c4933827",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2b663c1c1046518f7edc1f555cb0be7758af99be",
+   "head": "6d5d3bcab646d14621b52df6764cea05d82c9f5f",
+   "findings": 2,
+   "lines": 7,
+   "folders": [
+    "ContinuousRankLatticesAndFiltrationsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
