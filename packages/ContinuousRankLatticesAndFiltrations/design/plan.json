@@ -1,0 +1,2554 @@
+{
+ "roadmap": "ContinuousRankLatticesAndFiltrations",
+ "title": "Continuous rank lattices and their filtrations",
+ "parent": null,
+ "summary": "Continuous rank lattices (lattices with a strictly monotone modular real rank having monotone sequential limits): modularity, the complete rank distance, directed joins and the classical examples (finite-length modules, measure algebras, projections of finite von Neumann algebras); the two-chain identity in modular lattices; square-integrable ℝ-indexed filtrations with their operations, bivariate survival functions and the joint rank measure, the L² distance and moments, completeness and density, sup-convolution and the superadditivity of integrated degrees; submodule systems over a commutative ring, measured and finite-mass systems with their rank laws, congruence quotients, separation, ultraproducts and completions, products, sub-quotients, graded systems, generated closures, the coordinate algebra and independent families.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Real-valued lattices and the rank distance",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "RealValuedLattice.isModularLattice",
+     "statement": "A real-valued lattice is a lattice L with val : L → ℝ such that (i) val(a ⊔ b) + val(a ⊓ b) = val(a) + val(b); (ii) a < b implies val(a) < val(b); (iii) every increasing sequence with val bounded above has an upper bound b with val(a_n) → val(b); (iv) dually for decreasing sequences bounded below. A continuous rank lattice is a real-valued lattice that is a bounded lattice with val(⊥) = 0. Every real-valued lattice is modular; val is monotone, rel(a, b) = val(a) − val(a ⊓ b) ≥ 0, and rel(a, b) = 0 exactly when a ≤ b.",
+     "hypotheses": [
+      "L a lattice",
+      "val : L → ℝ with (i)–(iv)",
+      "for continuous rank lattices: BoundedOrder L and val ⊥ = 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/RealValuedLattice.lean"
+     },
+     "prerequisites": [
+      "mathlib:IsModularLattice",
+      "mathlib:BoundedOrder"
+     ],
+     "api": [
+      {
+       "name": "RealValuedLattice",
+       "role": "definition",
+       "statement": "Lattice with val satisfying (i)–(iv)."
+      },
+      {
+       "name": "ContinuousRankLattice",
+       "role": "definition",
+       "statement": "Real-valued bounded lattice with val ⊥ = 0; completeness is the theorem 1.3(d)."
+      },
+      {
+       "name": "RealValuedLattice.rel",
+       "role": "definition",
+       "statement": "rel(a, b) = val(a) − val(a ⊓ b)."
+      },
+      {
+       "name": "RealValuedLattice.rd",
+       "role": "definition",
+       "statement": "rd(a, b) = val(a ⊔ b) − val(a ⊓ b)."
+      },
+      {
+       "name": "RealValuedLattice.isModularLattice",
+       "role": "lemma",
+       "statement": "A real-valued lattice is modular."
+      },
+      {
+       "name": "RealValuedLattice.rel_eq_zero_iff",
+       "role": "lemma",
+       "statement": "rel(a, b) = 0 ↔ a ≤ b."
+      }
+     ],
+     "tests": [
+      {
+       "name": "pentagon_no_val",
+       "kind": "non-example",
+       "statement": "On the pentagon 0 < a < c < 1, b, condition (i) forces val(a) = val(c), against (ii)."
+      },
+      {
+       "name": "int_subgroups_no_val",
+       "kind": "non-example",
+       "statement": "The subgroups of ℤ carry no val: (iv) along 2ⁿℤ and 3·2ⁿℤ and (i) for (3ℤ, 2ⁿℤ) force val(ℤ) = val(3ℤ)."
+      },
+      {
+       "name": "rationals_fail_iii",
+       "kind": "non-example",
+       "statement": "ℚ ∩ [0, 1] with val = id fails (iii) at 1/√2; [0, 1] is a continuous rank lattice."
+      },
+      {
+       "name": "rankDegree_rank",
+       "kind": "compatibility",
+       "statement": "The rank of a Tau Ceti RankDegree, cast to ℝ, makes its lattice a real-valued lattice: monotone sequences of bounded ℕ-valued strictly monotone rank are eventually constant."
+      },
+      {
+       "name": "one_point",
+       "kind": "degenerate",
+       "statement": "The one-point lattice with val = 0 is a continuous rank lattice of total rank 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "RealValuedLattice.rd_metric",
+     "statement": "In a real-valued lattice: rel(a, c) ≤ rel(a, b) + rel(b, c); rel(a, b) = val(a ⊔ b) − val(b) is increasing in a and decreasing in b; rd is a metric and val is 1-Lipschitz; rd(a ⊔ a′, b ⊔ b′) + rd(a ⊓ a′, b ⊓ b′) ≤ rd(a, b) + rd(a′, b′); for a ≤ b, rd(a, b) = val(b) − val(a).",
+     "hypotheses": [
+      "(L, val) a real-valued lattice"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/RealValuedLattice.lean; SS/L2Filtrations/AEqTop.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:MetricSpace"
+     ],
+     "api": [
+      {
+       "name": "RealValuedLattice.rel_triangle",
+       "role": "lemma",
+       "statement": "rel(a, c) ≤ rel(a, b) + rel(b, c)."
+      },
+      {
+       "name": "RealValuedLattice.toMetricSpace",
+       "role": "definition",
+       "statement": "The metric rd on L (as a type synonym or a structure field)."
+      },
+      {
+       "name": "RealValuedLattice.rd_sup_sup_add_rd_inf_inf_le",
+       "role": "lemma",
+       "statement": "The joint Lipschitz inequality."
+      }
+     ],
+     "tests": [
+      {
+       "name": "chain_rd_abs",
+       "kind": "computation",
+       "statement": "On [0, 1], rd(a, b) = abs(a − b)."
+      },
+      {
+       "name": "two_lines_rd",
+       "kind": "computation",
+       "statement": "Two distinct lines of K² are at rank distance 2 for val = dim."
+      },
+      {
+       "name": "measure_algebra_rd",
+       "kind": "compatibility",
+       "statement": "In the measure algebra rd agrees with TauCeti.FiniteMeasuredSets.dist_mk_mk."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "RealValuedLattice.completeLattice",
+     "statement": "In a real-valued lattice the bounds of (iii) and (iv) are the join and meet of the sequence; a nonempty directed subset with val bounded above has a join whose val is the supremum, dually for codirected sets; (L, rd) is complete. A continuous rank lattice is a complete lattice with b ⊓ ⨆ a_i = ⨆ (b ⊓ a_i) for directed families and the dual law for codirected families. Intervals [b, a] with val − val(b) are continuous rank lattices, and u ↦ (u ⊓ a) ⊔ b is a monotone 1-Lipschitz map onto [b, a] sending ⊤ to a and ⊥ to b.",
+     "hypotheses": [
+      "(L, val) a real-valued lattice; for the lattice statements a continuous rank lattice"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/DirectedPartialSups.lean; SS/MeasuredSystems/RealValuedLattice.lean; SS/L2Filtrations/AEqTop.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "mathlib:CompleteLattice",
+      "mathlib:CompleteSpace",
+      "mathlib:Metric.complete_of_cauchySeq_tendsto"
+     ],
+     "api": [
+      {
+       "name": "RealValuedLattice.isLUB_of_directed",
+       "role": "lemma",
+       "statement": "Nonempty directed D with val bounded above has a least upper bound s with val s = sup val(D)."
+      },
+      {
+       "name": "ContinuousRankLattice.toCompleteLattice",
+       "role": "definition",
+       "statement": "The complete lattice structure (a theorem-level construction from the bounded lattice)."
+      },
+      {
+       "name": "ContinuousRankLattice.inf_iSup_of_directed",
+       "role": "lemma",
+       "statement": "b ⊓ ⨆ a_i = ⨆ (b ⊓ a_i) for directed (a_i)."
+      },
+      {
+       "name": "RealValuedLattice.completeSpace",
+       "role": "lemma",
+       "statement": "rd is complete."
+      },
+      {
+       "name": "ContinuousRankLattice.Icc",
+       "role": "construction",
+       "statement": "The interval [b, a] as a continuous rank lattice with val − val(b)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "half_open_interval_join",
+       "kind": "computation",
+       "statement": "In [0, 1], D = [0, 1/2) has join 1/2 and sup val 1/2."
+      },
+      {
+       "name": "three_lines_not_directed",
+       "kind": "non-example",
+       "statement": "In K², ℓ₃ ⊓ (ℓ₁ ⊔ ℓ₂) = ℓ₃ but (ℓ₃ ⊓ ℓ₁) ⊔ (ℓ₃ ⊓ ℓ₂) = 0: directedness is needed."
+      },
+      {
+       "name": "nat_unbounded",
+       "kind": "non-example",
+       "statement": "In ℕ with val(n) = n the directed set ℕ has no join: the bound on val is needed."
+      },
+      {
+       "name": "interval_total_rank",
+       "kind": "computation",
+       "statement": "[1/4, 1/2] in [0, 1] has total rank 1/4."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "construction",
+     "name": "ContinuousRankLattice.examples",
+     "statement": "(a) The submodules of a module of finite length over a ring, with val = length, form a continuous rank lattice of total rank the length; over a division ring and finite dimension, val = dim. (b) For every measure μ the separation quotient of TauCeti.FiniteMeasuredSets μ with val = μ.real is a real-valued lattice whose rd is its metric; for finite μ the class of the whole space is ⊤ and it is a continuous rank lattice of total rank μ.real(univ). (c) The projections of a von Neumann algebra with a faithful normal tracial state τ, with val = τ, form a continuous rank lattice of total rank 1; for a II₁ factor val takes every value in [0, 1].",
+     "hypotheses": [
+      "(a) IsFiniteLength R V, R any ring",
+      "(b) any measure μ; finite μ for ⊤",
+      "(c) faithful normal tracial state τ on a von Neumann algebra M"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "no published source cited; statements and routes written here; (c) uses VonNeumannAlgebras Layers 2, 4 and 5"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "mathlib:Module.length",
+      "mathlib:Module.length_eq_add_of_exact",
+      "mathlib:Submodule.height_strictMono",
+      "mathlib:Submodule.finrank_sup_add_finrank_inf_eq",
+      "mathlib:MeasureTheory.measure_union_add_inter",
+      "tauceti:TauCeti.FiniteMeasuredSets",
+      "tauceti:TauCeti.FiniteMeasuredSets.mk_le_mk_iff",
+      "tauceti:TauCeti.FiniteMeasuredSets.mk_eq_mk_iff_ae_eq",
+      "tauceti:TauCeti.FiniteMeasuredSets.dist_mk_mk",
+      "roadmap:VonNeumannAlgebras Layer 2",
+      "roadmap:VonNeumannAlgebras V4.Normality",
+      "roadmap:VonNeumannAlgebras Layer 5"
+     ],
+     "api": [
+      {
+       "name": "Submodule.continuousRankLattice_length",
+       "role": "construction",
+       "statement": "Submodules of a finite-length module with length."
+      },
+      {
+       "name": "TauCeti.FiniteMeasuredSets.realValuedLattice",
+       "role": "construction",
+       "statement": "The measure algebra of sets of finite measure as a real-valued lattice."
+      },
+      {
+       "name": "TauCeti.FiniteMeasuredSets.continuousRankLattice",
+       "role": "construction",
+       "statement": "For finite μ, with ⊤ the class of the whole space."
+      },
+      {
+       "name": "VonNeumannAlgebra.projections_continuousRankLattice",
+       "role": "construction",
+       "statement": "Projections with a faithful normal tracial state."
+      }
+     ],
+     "tests": [
+      {
+       "name": "M2_lines",
+       "kind": "computation",
+       "statement": "M₂(ℂ) with normalised trace: lines have val 1/2, agreeing with (a) for ℂ²."
+      },
+      {
+       "name": "two_point_linfty",
+       "kind": "compatibility",
+       "statement": "ℓ∞({1, 2}) with the average trace is (b) for the uniform probability on two points."
+      },
+      {
+       "name": "lebesgue_interval",
+       "kind": "computation",
+       "statement": "Lebesgue on [0, 1]: val([0, a]) = a and rd([0, a], [0, b]) = abs(a − b)."
+      },
+      {
+       "name": "lebesgue_real_line_no_top",
+       "kind": "non-example",
+       "statement": "Lebesgue on ℝ gives a real-valued lattice without ⊤ of finite rank."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Two decreasing chains in a modular lattice",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "IsModularLattice.iSup_inf_eq_iInf_sup_staircase",
+     "statement": "In a modular lattice with ⊥, for m ≥ 1, u₁ ≥ ⋯ ≥ u_m and w₁ ≤ ⋯ ≤ w_m, with u_(m+1) = w₀ = ⊥: ⨆_(1≤i≤m) (u_i ⊓ w_i) = ⨅_(0≤i≤m) (u_(i+1) ⊔ w_i).",
+     "hypotheses": [
+      "IsModularLattice L",
+      "OrderBot L",
+      "u antitone, w monotone on Fin m"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/DirectedPartialSups.lean"
+     },
+     "prerequisites": [
+      "mathlib:IsModularLattice",
+      "mathlib:sup_inf_assoc_of_le"
+     ],
+     "api": [
+      {
+       "name": "IsModularLattice.iSup_inf_eq_iInf_sup_staircase",
+       "role": "lemma",
+       "statement": "The staircase identity."
+      }
+     ],
+     "tests": [
+      {
+       "name": "chain_numeric",
+       "kind": "computation",
+       "statement": "In [0, 1] with u = (0.8, 0.3), w = (0.5, 0.9) both sides are 0.5."
+      },
+      {
+       "name": "pentagon_fails",
+       "kind": "non-example",
+       "statement": "In the pentagon with u = (c, a), w = (b, 1): left side a, right side c."
+      },
+      {
+       "name": "m_one",
+       "kind": "degenerate",
+       "statement": "For m = 1 both sides are u₁ ⊓ w₁."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "IsModularLattice.inf_iSup_twoChains",
+     "statement": "Let L be modular with ⊥, P and Q linear orders, x : P → L and y : Q → L decreasing, e(p) = x(p₁) ⊓ y(p₂) and E(s) = ⨆_(p∈s) e(p) for finite s ⊆ P × Q. Then E(s) ⊓ E(t) = ⨆_((p,q)∈s×t) x(max(p₁, q₁)) ⊓ y(max(p₂, q₂)). Hence ↑s ↦ E(s) is a lattice homomorphism on the finitely generated upper sets of P × Q (componentwise order), with distributive image.",
+     "hypotheses": [
+      "IsModularLattice L",
+      "OrderBot L",
+      "LinearOrder P, LinearOrder Q",
+      "x, y antitone",
+      "s, t finite"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/DirectedPartialSups.lean; SS/MeasuredSystems/CardDistBoundCondition.lean"
+     },
+     "prerequisites": [
+      "target:2.1"
+     ],
+     "api": [
+      {
+       "name": "IsModularLattice.inf_iSup_twoChains",
+       "role": "lemma",
+       "statement": "The meet formula."
+      },
+      {
+       "name": "IsModularLattice.twoChainsHom",
+       "role": "construction",
+       "statement": "↑s ↦ E(s) as a lattice homomorphism from finitely generated upper sets of P × Q."
+      }
+     ],
+     "tests": [
+      {
+       "name": "quadrant_events",
+       "kind": "compatibility",
+       "statement": "In a measure algebra with x(a) = [X ≥ a], y(b) = [Y ≥ b] this is (∪ Q(p)) ∩ (∪ Q(q)) = ∪ Q(max(p, q))."
+      },
+      {
+       "name": "two_lines_flags",
+       "kind": "computation",
+       "statement": "x = (K², ℓ₁), y = (K², ℓ₂), s = {(2,1),(1,2)}, t = {(2,2)}: both sides 0."
+      },
+      {
+       "name": "empty_join",
+       "kind": "degenerate",
+       "statement": "If s is empty both sides are ⊥."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Square-integrable filtrations and their operations",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "IsL2Filtration",
+     "statement": "For a continuous rank lattice L, x : ℝ → L is an L² filtration if it is decreasing, x_a = ⨅_(b<a) x_b, ⨆_a x_a = ⊤, ⨅_a x_a = ⊥, a ↦ a·val(x_a) is integrable on (0, ∞) and a ↦ a·(val(⊤) − val(x_a)) is integrable on (−∞, 0). The levelwise order is a partial order, and a ↦ val(x_a) is decreasing, left-continuous, with limits val(⊤) at −∞ and 0 at +∞.",
+     "hypotheses": [
+      "L a continuous rank lattice"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/L2Filtration.lean; SS/L2Filtrations/AntiIoiSubsetIoi.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "mathlib:MeasureTheory.IntegrableOn"
+     ],
+     "api": [
+      {
+       "name": "IsL2Filtration",
+       "role": "definition",
+       "statement": "The predicate on functions ℝ → L."
+      },
+      {
+       "name": "L2Filtration",
+       "role": "definition",
+       "statement": "The subtype of functions satisfying it, with the levelwise partial order."
+      },
+      {
+       "name": "IsL2Filtration.tendsto_val_atBot",
+       "role": "lemma",
+       "statement": "val(x_a) → val(⊤) as a → −∞, and → 0 as a → +∞."
+      }
+     ],
+     "tests": [
+      {
+       "name": "random_variable_levels",
+       "kind": "compatibility",
+       "statement": "For square-integrable X, the classes [X ≥ a] form an L² filtration of the measure algebra; (5)–(6) are E[(X±)²] < ∞."
+      },
+      {
+       "name": "cauchy_fails",
+       "kind": "non-example",
+       "statement": "For Cauchy X, μ(X ≥ a) ~ 1/(πa) and (5) fails."
+      },
+      {
+       "name": "right_continuous_fails",
+       "kind": "non-example",
+       "statement": "[X > a] for X = 0 fails left-continuity at 0."
+      },
+      {
+       "name": "total_rank_zero",
+       "kind": "degenerate",
+       "statement": "If val(⊤) = 0 there is exactly one L² filtration."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "construction",
+     "name": "L2Filtration.const",
+     "statement": "const_c (⊤ for a ≤ c, ⊥ for a > c), 1_S (⊤ for a ≤ 0, S on (0, 1], ⊥ for a > 1) and shift_c(x)_a = x_(a−c) are L² filtrations. Finite-step filtrations are exactly those with levels β₁ < ⋯ < β_p and values ⊤ = S₁ ≥ ⋯ ≥ S_p, x_a = S_i on (β_(i−1), β_i], ⊤ below β₁ and ⊥ above β_p.",
+     "hypotheses": [
+      "L a continuous rank lattice",
+      "c ∈ ℝ, S ∈ L"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/CompStep.lean; SS/L2Filtrations/CellGt.lean"
+     },
+     "prerequisites": [
+      "target:3.1"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.const",
+       "role": "construction",
+       "statement": "const_c."
+      },
+      {
+       "name": "L2Filtration.oneStep",
+       "role": "construction",
+       "statement": "1_S."
+      },
+      {
+       "name": "L2Filtration.shift",
+       "role": "construction",
+       "statement": "shift_c."
+      },
+      {
+       "name": "L2Filtration.IsFiniteStep",
+       "role": "definition",
+       "statement": "Finitely many values; with its normal form."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_step_top_bot",
+       "kind": "computation",
+       "statement": "1_⊤ = const_1 and 1_⊥ = const_0."
+      },
+      {
+       "name": "shift_const",
+       "kind": "computation",
+       "statement": "shift_c(const_e) = const_(c+e)."
+      },
+      {
+       "name": "const_val",
+       "kind": "computation",
+       "statement": "val((const_c)_a) = val(⊤)·[a ≤ c]."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "construction",
+     "name": "L2Filtration.comp",
+     "statement": "For φ : ℝ → ℝ increasing with abs(φ(a)) ≤ C(1 + abs(a)), (φ∘x)_a = ⨆{x_b : a ≤ φ(b)} is an L² filtration, id∘x = x and ψ∘(φ∘x) = (ψ∘φ)∘x. shift, const, dilation t·x (t ≥ 0, with 0·x = 0), truncation at A ≥ 0 and discretisation with mesh δ > 0 and offset θ are φ∘x for s ↦ s + c, s ↦ c, s ↦ ts, s ↦ max(−A, min(s, A)) and s ↦ θ + δ⌊(s − θ)/δ⌋.",
+     "hypotheses": [
+      "φ monotone",
+      "abs(φ a) ≤ C·(1 + abs a)",
+      "x an L² filtration"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/CompStep.lean; SS/L2Filtrations/AntiIoiSubsetIoi.lean; SS/L2Filtrations/AddIdentity.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.1",
+      "target:3.2"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.comp",
+       "role": "construction",
+       "statement": "φ∘x."
+      },
+      {
+       "name": "L2Filtration.comp_comp",
+       "role": "lemma",
+       "statement": "ψ∘(φ∘x) = (ψ∘φ)∘x."
+      },
+      {
+       "name": "L2Filtration.dilate",
+       "role": "construction",
+       "statement": "t·x for t ≥ 0."
+      },
+      {
+       "name": "L2Filtration.truncate",
+       "role": "construction",
+       "statement": "Truncation at A."
+      },
+      {
+       "name": "L2Filtration.discretize",
+       "role": "construction",
+       "statement": "Discretisation with mesh δ and offset θ."
+      },
+      {
+       "name": "L2Filtration.discretize_eq_comp",
+       "role": "lemma",
+       "statement": "Discretisation is φ∘x for the floor step map."
+      }
+     ],
+     "tests": [
+      {
+       "name": "measure_algebra_phi",
+       "kind": "compatibility",
+       "statement": "In the measure algebra φ∘x is the filtration of φ(X)."
+      },
+      {
+       "name": "decreasing_phi_fails",
+       "kind": "non-example",
+       "statement": "φ(s) = −s gives ⊤ at every level, failing (4)."
+      },
+      {
+       "name": "cubic_fails",
+       "kind": "non-example",
+       "statement": "For X with density ∝ abs(s)^(−4) on abs(s) ≥ 1, s ↦ s³ gives no L² filtration."
+      },
+      {
+       "name": "dilate_compose",
+       "kind": "computation",
+       "statement": "2·(3·x) = 6·x."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "construction",
+     "name": "L2Filtration.map",
+     "statement": "For continuous rank lattices L, L′ and f : L → L′ monotone with f(⊤) = ⊤, f(⊥) = ⊥ and val′(f a) − val′(f b) ≤ C·(val a − val b) for b ≤ a, a ↦ f(x_a) is an L² filtration of L′. Cases: rank-preserving maps (C = 1), the interval filtration c ↦ (x_c ⊓ a) ⊔ b of [b, a] (C = 1), and U ↦ U^ι of a finite-mass system (10.3).",
+     "hypotheses": [
+      "f monotone",
+      "f ⊤ = ⊤, f ⊥ = ⊥",
+      "increment bound with constant C ≥ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/CompStep.lean; SS/L2Filtrations/IsClosedMembership.lean; SS/MeasuredSystems/FiniteMassSubmoduleSystemSub.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.1"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.map",
+       "role": "construction",
+       "statement": "Image under f."
+      },
+      {
+       "name": "L2Filtration.interval",
+       "role": "construction",
+       "statement": "The interval filtration of [b, a]."
+      }
+     ],
+     "tests": [
+      {
+       "name": "doubling",
+       "kind": "computation",
+       "statement": "U ↦ U × U from subspaces of K² to K⁴ has C = 2; the image of 1_ℓ is 1_(ℓ×ℓ)."
+      },
+      {
+       "name": "constant_top_fails",
+       "kind": "non-example",
+       "statement": "f ≡ ⊤ violates (4)."
+      },
+      {
+       "name": "sqrt_fails",
+       "kind": "non-example",
+       "statement": "f(u) = √u on [0, 1] with x_a = min(1, a^(−3)): ∫ a·a^(−3/2) da diverges."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Bivariate survival functions and the joint rank measure",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "MeasureTheory.exists_unique_measure_quadrant",
+     "statement": "Let G : ℝ × ℝ → ℝ be bounded, 2-increasing (G(a, b) − G(a′, b) − G(a, b′) + G(a′, b′) ≥ 0 for a ≤ a′, b ≤ b′), left-continuous in each variable, with sup_b G(a, b) → 0 as a → +∞ and sup_a G(a, b) → 0 as b → +∞. Then there is exactly one finite Borel measure ν on ℝ² with ν([a, ∞) × [b, ∞)) = G(a, b) for all a, b; its mass is sup G and its marginal survival functions are sup_b G(·, b) and sup_a G(a, ·). Conversely every finite Borel measure's quadrant function has these properties.",
+     "hypotheses": [
+      "G bounded",
+      "G 2-increasing",
+      "G left-continuous in each variable",
+      "marginal tails tend to 0 at +∞"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "no published source cited for the general statement; route written here; AAC26 SS/L2Filtrations/JointRankMeasure.lean and MemLpGtMeasure.lean treat the joint rank measure case"
+     },
+     "prerequisites": [
+      "mathlib:StieltjesFunction.measure",
+      "mathlib:MeasureTheory.Measure.ext_of_Ici",
+      "mathlib:MeasureTheory.Measure.rnDeriv",
+      "mathlib:MeasureTheory.Measure.rnDeriv_le_one_of_le",
+      "mathlib:MeasureTheory.Measure.withDensity_rnDeriv_eq",
+      "mathlib:MeasureTheory.Measure.prod",
+      "mathlib:MeasureTheory.Measure.map",
+      "mathlib:MeasureTheory.ext_of_generate_finite"
+     ],
+     "api": [
+      {
+       "name": "MeasureTheory.IsBivariateSurvival",
+       "role": "definition",
+       "statement": "The four conditions on G."
+      },
+      {
+       "name": "MeasureTheory.exists_unique_measure_quadrant",
+       "role": "lemma",
+       "statement": "∃! finite ν with ν(Q(a, b)) = G(a, b)."
+      },
+      {
+       "name": "MeasureTheory.isBivariateSurvival_quadrant",
+       "role": "lemma",
+       "statement": "The converse for finite measures."
+      }
+     ],
+     "tests": [
+      {
+       "name": "product",
+       "kind": "computation",
+       "statement": "G = F₁(a)·F₂(b) gives the product measure."
+      },
+      {
+       "name": "diagonal",
+       "kind": "computation",
+       "statement": "G = F(max(a, b)) gives the diagonal image of the measure of F."
+      },
+      {
+       "name": "not_two_increasing",
+       "kind": "non-example",
+       "statement": "G = [a + b ≤ 0, a ≤ 1, b ≤ 1] satisfies (a), (c), (d) and has rectangle sum −1 at (−1, 0), (0, 1)."
+      },
+      {
+       "name": "open_quadrant",
+       "kind": "non-example",
+       "statement": "G = [a < 0][b < 0] is not left-continuous; δ_(0,0) has [a ≤ 0][b ≤ 0]."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "construction",
+     "name": "L2Filtration.jointRankMeasure",
+     "statement": "For L² filtrations x, y of a continuous rank lattice there is exactly one finite Borel measure ν_(x,y) on ℝ² with ν_(x,y)([a, ∞) × [b, ∞)) = val(x_a ⊓ y_b). The rank measure μ_x, with μ_x([a, ∞)) = val(x_a), is its first marginal.",
+     "hypotheses": [
+      "x, y L² filtrations of a continuous rank lattice L"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/JointRankMeasure.lean; SS/L2Filtrations/Slice.lean; SS/L2Filtrations/MemLpGtMeasure.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.1",
+      "target:4.1"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.exists_unique_jointRankMeasure",
+       "role": "lemma",
+       "statement": "∃! ν with the quadrant values."
+      },
+      {
+       "name": "L2Filtration.rankMeasure",
+       "role": "definition",
+       "statement": "μ_x, the measure with survival function val(x_a) (via 4.1 or Mathlib's Stieltjes measure after reflection)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "joint_law",
+       "kind": "compatibility",
+       "statement": "In the measure algebra ν_(x,y) is the joint law of (X, Y)."
+      },
+      {
+       "name": "two_lines",
+       "kind": "computation",
+       "statement": "x = 1_(ℓ₁), y = 1_(ℓ₂) in K² (normalised): ν = (δ_(1,0) + δ_(0,1))/2."
+      },
+      {
+       "name": "same_line",
+       "kind": "computation",
+       "statement": "x = y = 1_ℓ: ν = (δ_(0,0) + δ_(1,1))/2."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "L2Filtration.jointRankMeasure_properties",
+     "statement": "ν_(x,y) has mass val(⊤) and marginals μ_x, μ_y; ν_(y,x) is its swap; ν_(x,x) is μ_x on the diagonal; ν_(x,y)([a, ∞) × (−∞, b)) = rel(x_a, y_b); ν_(x,y)(U × V) = val(⨆_(a∈U) x_a ⊓ ⨆_(b∈V) y_b) for upper sets U, V; slice measures σ_(x,S) with σ_(x,S)([a, ∞)) = val(S ⊓ x_a) exist, increase with S and σ_(x,⊤) = μ_x. m(x) = ∫ a dμ_x and M(x, y) = ∫ st dν_(x,y).",
+     "hypotheses": [
+      "x, y L² filtrations",
+      "U, V upper sets of ℝ",
+      "S ∈ L"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/JointRankMeasure.lean; SS/L2Filtrations/ComapAlgebraMap.lean; SS/L2Filtrations/PowEqMeasure.lean; SS/L2Filtrations/StepEqIndicator.lean"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:1.3"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.jointRankMeasure_swap",
+       "role": "lemma",
+       "statement": "Swap symmetry."
+      },
+      {
+       "name": "L2Filtration.jointRankMeasure_self",
+       "role": "lemma",
+       "statement": "Diagonal form of ν_(x,x)."
+      },
+      {
+       "name": "L2Filtration.jointRankMeasure_Ici_Iio",
+       "role": "lemma",
+       "statement": "ν([a, ∞) × (−∞, b)) = rel(x_a, y_b)."
+      },
+      {
+       "name": "L2Filtration.jointRankMeasure_upperSet_prod",
+       "role": "lemma",
+       "statement": "The upper-set formula."
+      },
+      {
+       "name": "L2Filtration.sliceMeasure",
+       "role": "definition",
+       "statement": "σ_(x,S)."
+      },
+      {
+       "name": "L2Filtration.firstMoment",
+       "role": "definition",
+       "statement": "m(x)."
+      },
+      {
+       "name": "L2Filtration.mixedMoment",
+       "role": "definition",
+       "statement": "M(x, y)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rel_two_lines",
+       "kind": "computation",
+       "statement": "For 1_(ℓ₁), 1_(ℓ₂): ν([1, ∞) × (−∞, 1)) = 1/2 = rel(ℓ₁, ℓ₂); M(x, y) = 0, M(x, x) = 1/2."
+      },
+      {
+       "name": "const_measure",
+       "kind": "computation",
+       "statement": "μ_(const_c) = val(⊤)·δ_c; μ_(1_S) = (val ⊤ − val S)·δ₀ + val(S)·δ₁."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "L2Filtration.jointRankMeasure_comp",
+     "statement": "For φ, ψ increasing with linear growth, ν_(φ∘x, ψ∘y) is the image of ν_(x,y) under (s, t) ↦ (φ(s), ψ(t)). In particular μ_(φ∘x) = φ_* μ_x, ν_(φ∘x, ψ∘x) = (φ, ψ)_* μ_x, ν_(a·x, a·y) is the scaling image of ν_(x,y) and ν_(a·x, b·x) is the image of μ_x under s ↦ (as, bs).",
+     "hypotheses": [
+      "φ, ψ monotone with linear growth",
+      "x, y L² filtrations",
+      "a, b ≥ 0 for the dilation cases"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/MixedMoment.lean; SS/L2Filtrations/IsClosedMembership.lean"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:4.2",
+      "target:4.3"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.jointRankMeasure_comp",
+       "role": "lemma",
+       "statement": "Image formula for two reparametrisations."
+      },
+      {
+       "name": "L2Filtration.rankMeasure_comp",
+       "role": "corollary",
+       "statement": "μ_(φ∘x) = φ_* μ_x."
+      },
+      {
+       "name": "L2Filtration.jointRankMeasure_comp_self",
+       "role": "corollary",
+       "statement": "ν_(φ∘x, ψ∘x) = (φ, ψ)_* μ_x."
+      }
+     ],
+     "tests": [
+      {
+       "name": "moment_dilate",
+       "kind": "computation",
+       "statement": "m(t·x) = t·m(x) and m(shift_c x) = m(x) + c·val(⊤)."
+      },
+      {
+       "name": "truncation_law",
+       "kind": "computation",
+       "statement": "μ of the truncation at A is the clamp image of μ_x."
+      },
+      {
+       "name": "filed_case",
+       "kind": "compatibility",
+       "statement": "y = x recovers ν_(φ∘x, ψ∘x) = (φ, ψ)_* μ_x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The L² distance and moments",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "L2Filtration.dist_sq_eq_integral",
+     "statement": "With I(x, y, r) = ∫ rel(x_a, y_(a−r)) da and d(x, y) = (2∫_0^∞ [I(x, y, r) + I(y, x, r)] dr)^(1/2): I(x, y, r) = ∫ max(s − t − r, 0) dν_(x,y) for r ≥ 0; d(x, y)² = ∫ (s − t)² dν_(x,y); ∫ a² dμ_x = 2∫_0^∞ a·val(x_a) da + 2∫_(−∞)^0 abs(a)·(val(⊤) − val(x_a)) da < ∞; m and M converge absolutely, M(x, x) = ∫ a² dμ_x and d² = M(x, x) + M(y, y) − 2M(x, y).",
+     "hypotheses": [
+      "x, y L² filtrations",
+      "r ≥ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/StrictMonoGtStep.lean; SS/L2Filtrations/MixedMoment.lean; SS/L2Filtrations/IntOfRealOfNonpos.lean; SS/L2Filtrations/DistIdentity.lean"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:4.3",
+      "mathlib:MeasureTheory.lintegral_prod",
+      "mathlib:MeasureTheory.integral_prod",
+      "mathlib:MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.integratedRelRank",
+       "role": "definition",
+       "statement": "I(x, y, r)."
+      },
+      {
+       "name": "L2Filtration.l2Dist",
+       "role": "definition",
+       "statement": "d(x, y)."
+      },
+      {
+       "name": "L2Filtration.l2Dist_sq_eq",
+       "role": "lemma",
+       "statement": "d² = ∫ (s − t)² dν_(x,y)."
+      },
+      {
+       "name": "L2Filtration.mixedMoment_self",
+       "role": "lemma",
+       "statement": "M(x, x) = ∫ a² dμ_x < ∞."
+      }
+     ],
+     "tests": [
+      {
+       "name": "const_dist",
+       "kind": "computation",
+       "statement": "d(const_c, const_e)² = val(⊤)(c − e)²; d(x, shift_c x)² = c²·val(⊤)."
+      },
+      {
+       "name": "random_variables",
+       "kind": "compatibility",
+       "statement": "d(x, y)² = E[(X − Y)²] in the measure algebra."
+      },
+      {
+       "name": "two_lines_dist",
+       "kind": "computation",
+       "statement": "d(1_(ℓ₁), 1_(ℓ₂))² = 1 = rd(ℓ₁, ℓ₂)."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "L2Filtration.integral_rd_le",
+     "statement": "∫ rd(x_a, y_a) da = ∫ abs(s − t) dν_(x,y) ≤ val(⊤)^(1/2)·d(x, y).",
+     "hypotheses": [
+      "x, y L² filtrations"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/DistIdentity.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "mathlib:MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.integral_rd_le",
+       "role": "lemma",
+       "statement": "The levelwise L¹ bound."
+      }
+     ],
+     "tests": [
+      {
+       "name": "const_equality",
+       "kind": "computation",
+       "statement": "x = const_0, y = const_c: both sides abs(c)·val(⊤)."
+      },
+      {
+       "name": "two_lines_equality",
+       "kind": "computation",
+       "statement": "For 1_(ℓ₁), 1_(ℓ₂): both sides 1."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "L2Filtration.l2Dist_metric",
+     "statement": "d is a metric on the L² filtrations of L; d(x, z)² ≤ d(x, y)²/s + d(y, z)²/t for s, t > 0 with s + t = 1.",
+     "hypotheses": [
+      "L a continuous rank lattice"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/StrictMonoGtStep.lean; SS/L2Filtrations/NormLePow.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:5.1"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.metricSpace",
+       "role": "definition",
+       "statement": "The metric space of L² filtrations with d (an instance on the subtype)."
+      },
+      {
+       "name": "L2Filtration.l2Dist_sq_le_weighted",
+       "role": "lemma",
+       "statement": "The two-weight inequality."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sharp_weights",
+       "kind": "computation",
+       "statement": "const_0, const_1, const_2 with val ⊤ = 1: 4 = 2 + 2 at s = t = 1/2."
+      },
+      {
+       "name": "self_zero",
+       "kind": "degenerate",
+       "statement": "d(x, x) = 0 since ν_(x,x) lies on the diagonal."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Completeness and density",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "L2Filtration.ae_tendsto_rd_of_tendsto",
+     "statement": "If d(x_n, y) → 0, a subsequence has rd((x_n)_a, y_a) → 0 for almost every a.",
+     "hypotheses": [
+      "x_n → y in d"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/TendstoGtAtTop.lean"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "mathlib:MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm_of_ne_top",
+      "mathlib:MeasureTheory.TendstoInMeasure.exists_seq_tendsto_ae"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.ae_tendsto_rd_of_tendsto",
+       "role": "lemma",
+       "statement": "Almost-everywhere levelwise convergence along a subsequence."
+      }
+     ],
+     "tests": [
+      {
+       "name": "const_minus_inv",
+       "kind": "non-example",
+       "statement": "const_(−1/n) → const_0 in d, but at a = 0 the values ⊥ do not converge to ⊤: not everywhere."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "L2Filtration.completeSpace",
+     "statement": "The L² filtrations of L form a complete metric space for d.",
+     "hypotheses": [
+      "L a continuous rank lattice"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/StrictMonoGtStep.lean; SS/L2Filtrations/TendstoGtAtTop.lean; SS/L2Filtrations/NormLePow.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:5.1",
+      "target:5.2",
+      "mathlib:MeasureTheory.lintegral_liminf_le",
+      "mathlib:Metric.complete_of_convergent_controlled_sequences"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.completeSpace",
+       "role": "lemma",
+       "statement": "Completeness of d."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constants_isometric",
+       "kind": "computation",
+       "statement": "d(const_c, const_e) = abs(c − e)·val(⊤)^(1/2)."
+      },
+      {
+       "name": "dyadic_cauchy",
+       "kind": "compatibility",
+       "statement": "Dyadic discretisations of x form a Cauchy sequence with limit x."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "L2Filtration.isClosed_le",
+     "statement": "The set of pairs (x, y) with x ≤ y is closed; for 𝒮 closed in (L, rd), the set of x with all values in 𝒮 is closed.",
+     "hypotheses": [
+      "𝒮 ⊆ L closed for rd"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/IsClosedMembership.lean; SS/L2Filtrations/IsClosedBound.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:6.1"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.isClosed_le",
+       "role": "lemma",
+       "statement": "Closedness of the levelwise order."
+      },
+      {
+       "name": "L2Filtration.isClosed_values_mem",
+       "role": "lemma",
+       "statement": "Closedness of values in a closed 𝒮."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constants_closed",
+       "kind": "computation",
+       "statement": "𝒮 = {⊥, ⊤} gives the constants, a closed set."
+      },
+      {
+       "name": "left_continuity_step",
+       "kind": "non-example",
+       "statement": "const_(−1/n) ≤ const_0: at a = 0 values do not converge; the relation at 0 comes from left-continuity."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "L2Filtration.dense_finiteStep",
+     "statement": "Every L² filtration is a d-limit of finite-step filtrations with values ⊤, ⊥ or values of x; for 𝒮 dense in (L, rd), closed under ⊔ and containing ⊥, ⊤, the finite-step filtrations with values in 𝒮 are dense.",
+     "hypotheses": [
+      "𝒮 dense, ⊔-closed, ⊥, ⊤ ∈ 𝒮"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/IntOfRealOfNonpos.lean; SS/FiniteMassSystems/LowStepFtopData.lean"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:4.4",
+      "target:5.1",
+      "target:5.2",
+      "target:1.2",
+      "mathlib:MeasureTheory.tendsto_integral_of_dominated_convergence"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.tendsto_discretize_truncate",
+       "role": "lemma",
+       "statement": "d(x, g∘x)² = ∫ (s − g s)² dμ_x → 0 for the step maps."
+      },
+      {
+       "name": "L2Filtration.dense_finiteStep_values",
+       "role": "lemma",
+       "statement": "Density with values in 𝒮."
+      }
+     ],
+     "tests": [
+      {
+       "name": "uniform_discretisation",
+       "kind": "computation",
+       "statement": "X uniform on [0, 1], δ = 1/n, θ = 0: d² = 1/(3n²)."
+      },
+      {
+       "name": "dyadic_sets",
+       "kind": "compatibility",
+       "statement": "Finite unions of dyadic intervals are dense, ⊔-closed and contain ⊥, ⊤ in the Lebesgue measure algebra."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Convolution",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "construction",
+     "name": "L2Filtration.conv",
+     "statement": "(x ∗ y)_c = ⨅_(c′<c) ⨆_b (x_b ⊓ y_(c′−b)) is an L² filtration; μ_(x∗y) is the image of ν_(x,y) under (s, t) ↦ s + t and ν_(x, x∗y) its image under (s, t) ↦ (s, s + t).",
+     "hypotheses": [
+      "x, y L² filtrations of L"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/CompStep.lean; SS/L2Filtrations/IsClosedMembership.lean; SS/L2Filtrations/JointRankMeasure.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.2",
+      "target:3.1",
+      "target:4.2",
+      "target:4.3",
+      "target:5.1"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.conv",
+       "role": "construction",
+       "statement": "The convolution as an L² filtration."
+      },
+      {
+       "name": "L2Filtration.jointRankMeasure_conv",
+       "role": "lemma",
+       "statement": "ν_(x, x∗y) = (s, s + t)_* ν_(x,y)."
+      },
+      {
+       "name": "L2Filtration.rankMeasure_conv",
+       "role": "corollary",
+       "statement": "μ_(x∗y) = (s + t)_* ν_(x,y)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sum_of_variables",
+       "kind": "compatibility",
+       "statement": "In the measure algebra x ∗ y is the filtration of X + Y."
+      },
+      {
+       "name": "two_lines_conv",
+       "kind": "computation",
+       "statement": "1_(ℓ₁) ∗ 1_(ℓ₂) = const_1 and 1_ℓ ∗ 1_ℓ = 2·1_ℓ in K²."
+      },
+      {
+       "name": "regularisation_needed",
+       "kind": "non-example",
+       "statement": "X uniform, Y = −X: the raw join at c = 0 is ⊥ but (x ∗ y)_0 = ⊤."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "L2Filtration.conv_laws",
+     "statement": "x ∗ y = y ∗ x; x ∗ const_c = shift_c(x); m(x ∗ y) = m(x) + m(y); m(shift_c x) = m(x) + c·val(⊤); M(x ∗ y, x ∗ y) = M(x, x) + M(y, y) + 2M(x, y); M(x, x ∗ y) = M(x, x) + M(x, y); for val(⊤) > 0 the shift by −m(y)/val(⊤) has first moment 0, and the shift by −m(y) has first moment m(y)(1 − val(⊤)); convolution is monotone in each argument.",
+     "hypotheses": [
+      "x, y, x′, y′ L² filtrations"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/CompStep.lean; SS/L2Filtrations/MulMemOfReal.lean; SS/L2Filtrations/AddIdentity.lean; SS/L2Filtrations/JointRankMeasure.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:4.3",
+      "target:5.1",
+      "target:7.1"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.conv_comm",
+       "role": "lemma",
+       "statement": "Commutativity."
+      },
+      {
+       "name": "L2Filtration.conv_const",
+       "role": "lemma",
+       "statement": "x ∗ const_c = shift_c x."
+      },
+      {
+       "name": "L2Filtration.firstMoment_conv",
+       "role": "lemma",
+       "statement": "Additivity of m."
+      },
+      {
+       "name": "L2Filtration.mixedMoment_conv_conv",
+       "role": "lemma",
+       "statement": "M(x∗y, x∗y) expansion."
+      },
+      {
+       "name": "L2Filtration.mixedMoment_conv_right",
+       "role": "lemma",
+       "statement": "M(x, x∗y) = M(x, x) + M(x, y)."
+      },
+      {
+       "name": "L2Filtration.centre",
+       "role": "construction",
+       "statement": "shift by −m(y)/val(⊤)."
+      },
+      {
+       "name": "L2Filtration.conv_mono",
+       "role": "lemma",
+       "statement": "Monotonicity."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_lines_moments",
+       "kind": "computation",
+       "statement": "m(1_(ℓ₁) ∗ 1_(ℓ₂)) = 1 = 1/2 + 1/2 and M(x∗y, x∗y) = 1 = 1/2 + 1/2 + 0."
+      },
+      {
+       "name": "centring_rank_two",
+       "kind": "computation",
+       "statement": "val ⊤ = 2, y = const_1: shift by −1 gives m = 0; shift by −2 gives m = −2 = 2(1 − 2)."
+      },
+      {
+       "name": "const_shift",
+       "kind": "degenerate",
+       "statement": "const_0 ∗ y = y."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Integrated degrees",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "L2Filtration.mixedMoment_oneStep",
+     "statement": "S ↦ M(z, 1_S) is supermodular; M(1_S, x) = ∫ (val(S ⊓ x_a) − [a ≤ 0]·val(S)) da; M(1_⊤, x) = m(x); M(z, x) = ID_deg(z) for deg(S) = M(1_S, x); d(1_S, 1_T)² = rd(S, T); abs(M(1_S, x) − M(1_T, x)) ≤ M(x, x)^(1/2)·rd(S, T)^(1/2); x ≤ y implies M(1_S, x) ≤ M(1_S, y); x ≤ y and m(y) ≤ m(x) imply x = y.",
+     "hypotheses": [
+      "x, y, z L² filtrations",
+      "S, T ∈ L"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/FiniteMassSystems/ShiftIsCompl.lean; SS/L2Filtrations/ProdIdentity.lean; SS/L2Filtrations/MixedMoment.lean; SS/L2Filtrations/DegIdentityTopIdentityGt.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:4.3",
+      "target:5.1",
+      "mathlib:MeasureTheory.integral_prod"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.integratedDegree",
+       "role": "definition",
+       "statement": "ID_deg(z)."
+      },
+      {
+       "name": "L2Filtration.mixedMoment_oneStep_supermodular",
+       "role": "lemma",
+       "statement": "Supermodularity of S ↦ M(z, 1_S)."
+      },
+      {
+       "name": "L2Filtration.mixedMoment_eq_integratedDegree",
+       "role": "lemma",
+       "statement": "M(z, x) = ID_deg(z)."
+      },
+      {
+       "name": "L2Filtration.eq_of_le_of_firstMoment_le",
+       "role": "lemma",
+       "statement": "x ≤ y and m(y) ≤ m(x) imply x = y."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_lines_pairings",
+       "kind": "computation",
+       "statement": "M(1_(ℓ₁), 1_(ℓ₁)) = 1/2, M(1_(ℓ₁), 1_(ℓ₂)) = 0, equality in supermodularity for z = 1_(ℓ₁)."
+      },
+      {
+       "name": "strict_supermodular",
+       "kind": "computation",
+       "statement": "z = 1_(ℓ₃): 0 + 0 < 1/2 + 0."
+      },
+      {
+       "name": "one_step_distance",
+       "kind": "computation",
+       "statement": "d(1_(ℓ₁), 1_(ℓ₂))² = 1 = rd(ℓ₁, ℓ₂)."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "L2Filtration.integratedDegree_conv_ge",
+     "statement": "For a sublattice P of L and deg : L → ℝ supermodular on P with deg(⊥) = 0, and finite-step x, y with all values in P: x ∗ y has values in P and ID_deg(x) + ID_deg(y) ≤ ID_deg(x ∗ y). No hypothesis ⊥, ⊤ ∈ P is needed.",
+     "hypotheses": [
+      "P a sublattice of L",
+      "deg supermodular on P",
+      "deg ⊥ = 0",
+      "x, y finite-step with values in P"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/FramePre.lean; SS/L2Filtrations/DisjointUnion.lean; SS/L2Filtrations/IsClosedMembership.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.2",
+      "target:7.1",
+      "tauceti:TauCeti.IsSubmodular"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.integratedDegree_add_le_conv",
+       "role": "lemma",
+       "statement": "Superadditivity of integrated degrees."
+      },
+      {
+       "name": "L2Filtration.conv_mem_sublattice",
+       "role": "lemma",
+       "statement": "Values of x ∗ y stay in P."
+      }
+     ],
+     "tests": [
+      {
+       "name": "modular_equality",
+       "kind": "computation",
+       "statement": "deg = val: ID_val = m is additive, equality."
+      },
+      {
+       "name": "non_supermodular_fails",
+       "kind": "non-example",
+       "statement": "deg = −val² on K²: −1/2 ≤ −1 fails for 1_(ℓ₁), 1_(ℓ₂)."
+      },
+      {
+       "name": "deg_bot_needed",
+       "kind": "non-example",
+       "statement": "deg ≡ 1: ID_deg diverges."
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "L2Filtration.mixedMoment_conv_ge",
+     "statement": "For finite-step x, y and every L² filtration z, M(z, x) + M(z, y) ≤ M(z, x ∗ y).",
+     "hypotheses": [
+      "x, y finite-step",
+      "z an L² filtration"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/MixedMoment.lean; SS/L2Filtrations/DegIdentityTopIdentityGt.lean"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:8.1",
+      "target:8.2"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.mixedMoment_add_le_conv",
+       "role": "lemma",
+       "statement": "Superadditivity of M(z, ·) on finite-step filtrations."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_lines_equality",
+       "kind": "computation",
+       "statement": "z = x = 1_(ℓ₁), y = 1_(ℓ₂): 1/2 + 0 = 1/2."
+      },
+      {
+       "name": "two_lines_strict",
+       "kind": "computation",
+       "statement": "z = 1_(ℓ₃): 0 + 0 < 1/2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Submodule systems",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "SubmoduleSystem",
+     "statement": "Over a commutative ring R, a submodule system is an R-module W with sets Sub(ι) of submodules of W^ι for finite ι, containing 0, closed under ∩ and +, and under images tA and preimages t⁻¹B for κ × ι matrices t acting by (t·x)_k = Σ_i t_ki·x_i. Then W^ι ∈ Sub(ι) and Sub(ι) is a bounded sublattice.",
+     "hypotheses": [
+      "R a commutative ring",
+      "W an R-module",
+      "ι, κ finite types"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/MatrixActionAndDirectSum.lean; SS/MeasuredSystems/SystemsOfSubmodules.lean"
+     },
+     "prerequisites": [
+      "mathlib:Submodule.map",
+      "mathlib:Submodule.comap",
+      "mathlib:LinearMap.pi",
+      "mathlib:LinearMap.proj",
+      "mathlib:Matrix"
+     ],
+     "api": [
+      {
+       "name": "Matrix.moduleAction",
+       "role": "definition",
+       "statement": "The R-linear map W^ι → W^κ of a κ × ι matrix, Σ_i t_ki • proj_i."
+      },
+      {
+       "name": "SubmoduleSystem",
+       "role": "definition",
+       "statement": "The structure."
+      },
+      {
+       "name": "SubmoduleSystem.top_mem",
+       "role": "lemma",
+       "statement": "W^ι ∈ Sub(ι)."
+      },
+      {
+       "name": "SubmoduleSystem.sublattice",
+       "role": "construction",
+       "statement": "Sub(ι) as a bounded sublattice."
+      }
+     ],
+     "tests": [
+      {
+       "name": "field_all_subspaces",
+       "kind": "computation",
+       "statement": "W = K with all subspaces of all K^ι is a submodule system."
+      },
+      {
+       "name": "images_forced",
+       "kind": "non-example",
+       "statement": "Sub(1) = {0, K}, Sub(2) = {0, K², diagonal} misses the line K·(1, 2), the image of K under (1, 2)."
+      },
+      {
+       "name": "noncommutative",
+       "kind": "non-example",
+       "statement": "Over ℍ, x ↦ i·x is not left ℍ-linear."
+      },
+      {
+       "name": "zero_module",
+       "kind": "degenerate",
+       "statement": "W = 0: every Sub(ι) = {0}."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "construction",
+     "name": "SubmoduleSystem.constructions",
+     "statement": "For A ∈ Sub(ι), B ∈ Sub(κ), A_j ∈ Sub(ι), U ∈ Sub(1), v ∈ R^ι, S ∈ Sub(ι), T ∈ Sub(κ): A ⊕ B ∈ Sub(ι ⊕ κ), ∏_j A_j ∈ Sub(ι × J), U^ι ∈ Sub(ι), v·U ∈ Sub(ι) and the rectangle product S ⊠ T ∈ Sub(ι × κ) (columns in S, rows in T).",
+     "hypotheses": [
+      "M a submodule system"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/MatrixActionAndDirectSum.lean; SS/MeasuredSystems/SizeBound.lean; P/Framework/GaussianModelRealization/GaussianModels/BinaryGaussianModel.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "mathlib:Submodule.pi"
+     ],
+     "api": [
+      {
+       "name": "SubmoduleSystem.sum_mem",
+       "role": "lemma",
+       "statement": "A ⊕ B distinguished."
+      },
+      {
+       "name": "SubmoduleSystem.pi_mem",
+       "role": "lemma",
+       "statement": "∏_j A_j distinguished."
+      },
+      {
+       "name": "SubmoduleSystem.pow",
+       "role": "construction",
+       "statement": "U^ι."
+      },
+      {
+       "name": "SubmoduleSystem.rect",
+       "role": "construction",
+       "statement": "S ⊠ T."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rect_diagonal",
+       "kind": "computation",
+       "statement": "S = T = K·(1, 1): S ⊠ T has dimension 1."
+      },
+      {
+       "name": "rect_mixed",
+       "kind": "computation",
+       "statement": "S = K², T = K·(1, 1): S ⊠ T has dimension 2."
+      },
+      {
+       "name": "column_image",
+       "kind": "computation",
+       "statement": "v·K for v = (1, 2) is K·(1, 2)."
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "definition",
+     "name": "SubmoduleSystem.Hom",
+     "statement": "A morphism is a family of bounded-lattice homomorphisms Sub_M(ι) → Sub_N(ι) commuting with images and preimages under matrices; surjective and injective morphisms and group actions are defined from it. A congruence preorder is a family of preorders on the Sub(ι) containing inclusion and preserved by ∩ C, + C, images and preimages; the kernel preorder of a morphism is one.",
+     "hypotheses": [
+      "M, N submodule systems over the same R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/SystemsOfSubmodules.lean; SS/MeasuredSystems/SurjectiveIff.lean; SS/MeasuredSystems/Congr.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "mathlib:BoundedLatticeHom"
+     ],
+     "api": [
+      {
+       "name": "SubmoduleSystem.Hom",
+       "role": "definition",
+       "statement": "Morphisms."
+      },
+      {
+       "name": "SubmoduleSystem.Action",
+       "role": "definition",
+       "statement": "Group actions."
+      },
+      {
+       "name": "SubmoduleSystem.CongruencePreorder",
+       "role": "definition",
+       "statement": "Congruence preorders."
+      },
+      {
+       "name": "SubmoduleSystem.Hom.kerPreorder",
+       "role": "construction",
+       "statement": "The kernel preorder of a morphism."
+      }
+     ],
+     "tests": [
+      {
+       "name": "induced_by_automorphism",
+       "kind": "computation",
+       "statement": "A linear automorphism g preserving the Sub(ι) induces A ↦ g^ι(A)."
+      },
+      {
+       "name": "rel_zero",
+       "kind": "compatibility",
+       "statement": "rel(A, B) = 0 is a congruence preorder in a measured system (10.1)."
+      }
+     ]
+    },
+    {
+     "id": "9.4",
+     "kind": "theorem",
+     "name": "SubmoduleSystem.generated_normalForm",
+     "statement": "The family generated by a set 𝒰 of one-coordinate distinguished subspaces is a submodule system whose members in W^ι are p(∏_(j∈J) U_j ∩ ker k), U_j ∈ 𝒰 ∪ {W}. The family generated by ∅ is the least submodule system on W; its members are the sets {x : a·x + b·y = 0 for some y ∈ W^J}.",
+     "hypotheses": [
+      "M a submodule system",
+      "𝒰 ⊆ Sub(1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/SystemsOfSubmodules.lean; SS/MeasuredSystems/SizeBound.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.2"
+     ],
+     "api": [
+      {
+       "name": "SubmoduleSystem.generate",
+       "role": "construction",
+       "statement": "The generated family as a submodule system."
+      },
+      {
+       "name": "SubmoduleSystem.mem_generate_iff",
+       "role": "lemma",
+       "statement": "The normal form."
+      },
+      {
+       "name": "SubmoduleSystem.least",
+       "role": "construction",
+       "statement": "The least submodule system on W."
+      },
+      {
+       "name": "SubmoduleSystem.mem_least_iff",
+       "role": "lemma",
+       "statement": "Members are the sets {x : ∃ y, a·x + b·y = 0}."
+      }
+     ],
+     "tests": [
+      {
+       "name": "Z4",
+       "kind": "computation",
+       "statement": "W = ℤ/4: the least system has Sub(1) = {0, {0, 2}, W}."
+      },
+      {
+       "name": "Z2Z4",
+       "kind": "non-example",
+       "statement": "W = ℤ/2 × ℤ/4: ℤ/2 × 0 is not in the least system (automorphism (a, b) ↦ (a, b + 2a))."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Measured and finite-mass systems",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "definition",
+     "name": "MeasuredSubmoduleSystem",
+     "statement": "A measured system has rel : Sub(ι) × Sub(ι) → [0, ∞] with (i) A ⊆ B ⇒ rel(A, B) = 0, (ii) rel(A, A ∩ B) = rel(A, B), (iii) C ⊆ B ⊆ A ⇒ rel(A, C) = rel(A, B) + rel(B, C), (iv) rel(tA + D, D) = rel(A, t⁻¹D). Complete, strict and finite-mass (complete, strict, rel(W, 0) < ∞) systems; rank(A) = rel(A, 0), mass = rank(W). In every measured system rel is monotone in both arguments, satisfies the triangle inequality and contracts under ∩ C, + C, images and preimages; rel = 0 is a congruence preorder.",
+     "hypotheses": [
+      "M a submodule system"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/MeasuredSubmoduleSystem.lean; SS/MeasuredSystems/RelIdentity.lean; SS/MeasuredSystems/Congr.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.3",
+      "mathlib:ENNReal"
+     ],
+     "api": [
+      {
+       "name": "MeasuredSubmoduleSystem",
+       "role": "definition",
+       "statement": "The structure with rel and (i)–(iv)."
+      },
+      {
+       "name": "MeasuredSubmoduleSystem.IsComplete",
+       "role": "definition",
+       "statement": "Completeness."
+      },
+      {
+       "name": "MeasuredSubmoduleSystem.IsStrict",
+       "role": "definition",
+       "statement": "Strictness."
+      },
+      {
+       "name": "FiniteMassSystem",
+       "role": "definition",
+       "statement": "Complete, strict, finite mass."
+      },
+      {
+       "name": "MeasuredSubmoduleSystem.rel_triangle",
+       "role": "lemma",
+       "statement": "The triangle inequality in [0, ∞]."
+      },
+      {
+       "name": "MeasuredSubmoduleSystem.relZero",
+       "role": "construction",
+       "statement": "rel = 0 as a congruence preorder."
+      }
+     ],
+     "tests": [
+      {
+       "name": "field_dim",
+       "kind": "computation",
+       "statement": "Field K, rel(A, B) = dim(A/(A ∩ B)): finite mass 1."
+      },
+      {
+       "name": "polynomial_infinite",
+       "kind": "non-example",
+       "statement": "K[x] with the same rel: (i)–(iv) hold, rel(W, 0) = ∞."
+      },
+      {
+       "name": "rel_zero_not_strict",
+       "kind": "non-example",
+       "statement": "rel ≡ 0 is complete and not strict unless W = 0."
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "FiniteMassSystem.rank_laws",
+     "statement": "In a finite-mass system rank is finite, strictly monotone and modular; rank(W^ι) = card(ι)·mass; rank(A) = rank(tA) + rank(A ∩ ker t); rank is additive on ⊕ and ∏; rank(U^ι) = card(ι)·rank(U); images and preimages do not increase rd; rel(A, B) = rank(A) − rank(A ∩ B).",
+     "hypotheses": [
+      "M a finite-mass system"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/OverValuationCondition.lean; SS/MeasuredSystems/FiniteMassSubmoduleSystemSub.lean; SS/LatticeSystemsAndDegrees/Length.lean"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:9.2"
+     ],
+     "api": [
+      {
+       "name": "FiniteMassSystem.rank",
+       "role": "definition",
+       "statement": "rank(A) = rel(A, 0) as a real number."
+      },
+      {
+       "name": "FiniteMassSystem.rank_add_rank_ker",
+       "role": "lemma",
+       "statement": "Rank–nullity."
+      },
+      {
+       "name": "FiniteMassSystem.rank_top",
+       "role": "lemma",
+       "statement": "rank(W^ι) = card(ι)·mass."
+      },
+      {
+       "name": "FiniteMassSystem.rank_pi",
+       "role": "lemma",
+       "statement": "Additivity on products."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rank_nullity_char",
+       "kind": "computation",
+       "statement": "A = K·(1, 1), t = (1 1): 1 = 1 + 0 in char ≠ 2, 1 = 0 + 1 in char 2."
+      },
+      {
+       "name": "rank_K3",
+       "kind": "computation",
+       "statement": "rank(K³) = 3 in the field system."
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "FiniteMassSystem.continuousRankLattice",
+     "statement": "In a finite-mass system each Sub(ι) with val = rank is a continuous rank lattice of total rank card(ι)·mass, whose rel is the relative size; images commute with arbitrary joins and preimages with arbitrary meets in these lattices.",
+     "hypotheses": [
+      "M a finite-mass system"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/FiniteMassSubmoduleSystemSub.lean; SS/MeasuredSystems/OverValuationCondition.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:10.2",
+      "mathlib:GaloisConnection"
+     ],
+     "api": [
+      {
+       "name": "FiniteMassSystem.subContinuousRankLattice",
+       "role": "construction",
+       "statement": "Sub(ι) as a continuous rank lattice."
+      },
+      {
+       "name": "FiniteMassSystem.map_sSup",
+       "role": "lemma",
+       "statement": "Images preserve joins."
+      },
+      {
+       "name": "FiniteMassSystem.comap_sInf",
+       "role": "lemma",
+       "statement": "Preimages preserve meets."
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite_length",
+       "kind": "compatibility",
+       "statement": "W of finite length with all submodules and length: the lattices of 1.4(a)."
+      },
+      {
+       "name": "power_filtration",
+       "kind": "compatibility",
+       "statement": "a ↦ (x_a)^ι is an L² filtration of Sub(ι) by 3.4 with C = card(ι)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "Quotients, ultraproducts and completions",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "construction",
+     "name": "SubmoduleSystem.realize",
+     "statement": "Given ψ_ι from Sub_M(ι) to submodules of F^ι with ψ(A ∩ B) = ψA ∩ ψB, ψ(t⁻¹B) = t⁻¹ψB and ψ(tA) ⊆ tψ(A) + ψ(0), put K = ψ₁(0). The images φ(A) of ψ(A) in (F/K)^ι form a submodule system N, φ : M → N is a surjective morphism, and φA ⊆ φB iff ψA ⊆ ψB.",
+     "hypotheses": [
+      "M a submodule system",
+      "F an R-module",
+      "ψ with the three properties"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/SubApp.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.2",
+      "target:9.3",
+      "mathlib:Submodule.mkQ"
+     ],
+     "api": [
+      {
+       "name": "SubmoduleSystem.realize",
+       "role": "construction",
+       "statement": "The submodule system N on F/K."
+      },
+      {
+       "name": "SubmoduleSystem.realize_le_iff",
+       "role": "lemma",
+       "statement": "φA ⊆ φB ↔ ψA ⊆ ψB."
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity_realisation",
+       "kind": "degenerate",
+       "statement": "F = W, ψ the inclusion: N = M."
+      },
+      {
+       "name": "constant_realisation",
+       "kind": "degenerate",
+       "statement": "ψ ≡ F^ι: N is the zero system."
+      }
+     ]
+    },
+    {
+     "id": "11.2",
+     "kind": "construction",
+     "name": "SubmoduleSystem.CongruencePreorder.quotient",
+     "statement": "For every congruence preorder ≼ on a submodule system M there are a submodule system N and a surjective morphism φ : M → N with φA ⊆ φB exactly when A ≼ B. The route is outlined: a free module on inductively defined witnesses, admissible sets of constraints, ψ(S) the vectors entailed to lie in S, and an elimination lemma for constraints of maximal depth.",
+     "hypotheses": [
+      "≼ a congruence preorder on M"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/SurjectiveIff.lean; SS/MeasuredSystems/DepthConj.lean; SS/MeasuredSystems/ElimInr.lean; SS/MeasuredSystems/SubApp.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.2",
+      "target:9.3",
+      "target:9.4",
+      "target:11.1",
+      "mathlib:Finsupp"
+     ],
+     "api": [
+      {
+       "name": "SubmoduleSystem.CongruencePreorder.quotient",
+       "role": "construction",
+       "statement": "The quotient system."
+      },
+      {
+       "name": "SubmoduleSystem.CongruencePreorder.mk_le_mk_iff",
+       "role": "lemma",
+       "statement": "φA ⊆ φB ↔ A ≼ B."
+      }
+     ],
+     "tests": [
+      {
+       "name": "kernel_quotient",
+       "kind": "compatibility",
+       "statement": "For the kernel preorder of a surjective ψ : M → P, N ≅ P."
+      },
+      {
+       "name": "inclusion_quotient",
+       "kind": "degenerate",
+       "statement": "For ≼ = ⊆, φ is injective."
+      },
+      {
+       "name": "total_quotient",
+       "kind": "degenerate",
+       "statement": "For the total preorder, N is the zero system."
+      }
+     ]
+    },
+    {
+     "id": "11.3",
+     "kind": "construction",
+     "name": "MeasuredSubmoduleSystem.separation",
+     "statement": "Every complete measured system has a surjective rel-preserving morphism onto a strict complete measured system.",
+     "hypotheses": [
+      "M complete"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/Congr.lean"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:11.2"
+     ],
+     "api": [
+      {
+       "name": "MeasuredSubmoduleSystem.separation",
+       "role": "construction",
+       "statement": "The strict quotient by rel = 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rel_zero_separation",
+       "kind": "degenerate",
+       "statement": "rel ≡ 0 separates to the zero system."
+      },
+      {
+       "name": "strict_identity",
+       "kind": "degenerate",
+       "statement": "A strict system is isomorphic to its separation."
+      }
+     ]
+    },
+    {
+     "id": "11.4",
+     "kind": "construction",
+     "name": "ContinuousRankLattice.ultraproduct",
+     "statement": "For continuous rank lattices L_i with total rank bounded on a member of an ultrafilter 𝒰, ∏ L_i modulo lim_𝒰 rd = 0, with val = lim_𝒰 val_i, is a continuous rank lattice; this holds for every ultrafilter.",
+     "hypotheses": [
+      "𝒰 any ultrafilter",
+      "total ranks bounded on a member of 𝒰"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/FiniteMassSystems/AppUltrafilter.lean; MU/UltraproductsAndIdempotents/TransitionMap.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "mathlib:Ultrafilter",
+      "mathlib:Filter.Germ",
+      "mathlib:CountableInterFilter",
+      "mathlib:le_nhds_lim"
+     ],
+     "api": [
+      {
+       "name": "ContinuousRankLattice.ultraproduct",
+       "role": "construction",
+       "statement": "The ultraproduct lattice."
+      },
+      {
+       "name": "ContinuousRankLattice.ultraproduct_val",
+       "role": "lemma",
+       "statement": "val is the 𝒰-limit."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant_family",
+       "kind": "compatibility",
+       "statement": "[0, 1] embeds into its ultrapowers by constant families."
+      },
+      {
+       "name": "diagonal_needed",
+       "kind": "non-example",
+       "statement": "a_(n,i) = [n ≥ i] in [0, 1]: coordinatewise join ⊤ has val 1, the diagonal choice gives ⊥ with val 0."
+      }
+     ]
+    },
+    {
+     "id": "11.5",
+     "kind": "construction",
+     "name": "MeasuredSubmoduleSystem.ultraproduct",
+     "statement": "If some countable family of members of 𝒰 has intersection consisting of indices with M_i complete, the product system (module ∏ W_i, products of distinguished subspaces, rel = lim_𝒰 rel_i) is a complete measured system with a strict complete quotient N, rel_N the 𝒰-limit. For finite-mass systems with mass bounded on a member of 𝒰, N is finite-mass for every ultrafilter, the surjections commute with all operations, rank is the 𝒰-limit and Sub_N(ι) is the ultraproduct lattice of 11.4. The diagonal choice for general measured systems is outlined.",
+     "hypotheses": [
+      "the countable-intersection hypothesis on 𝒰",
+      "for (b): finite-mass M_i, masses bounded on a member of 𝒰"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/UltrafilterSubmoduleSystemProduct.lean; SS/MeasuredSystems/ProductSubmodules.lean; SS/MeasuredSystems/SymPartialSups.lean; SS/MeasuredSystems/OverValuationCondition.lean; SS/FiniteMassSystems/AppUltrafilter.lean"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:10.2",
+      "target:10.3",
+      "target:11.3",
+      "target:11.4",
+      "mathlib:Ultrafilter",
+      "mathlib:Submodule.pi"
+     ],
+     "api": [
+      {
+       "name": "MeasuredSubmoduleSystem.ultraproduct",
+       "role": "construction",
+       "statement": "The product system and its separation."
+      },
+      {
+       "name": "FiniteMassSystem.ultraproduct",
+       "role": "construction",
+       "statement": "The finite-mass ultraproduct."
+      },
+      {
+       "name": "FiniteMassSystem.ultraproduct_rank",
+       "role": "lemma",
+       "statement": "rank is the 𝒰-limit."
+      }
+     ],
+     "tests": [
+      {
+       "name": "field_ultraproduct",
+       "kind": "computation",
+       "statement": "Field systems of mass 1: N has mass 1 and lines have rank 1 in Sub_N(2)."
+      },
+      {
+       "name": "unbounded_mass",
+       "kind": "non-example",
+       "statement": "Masses unbounded on every member of 𝒰 give rel(W, 0) = ∞."
+      }
+     ]
+    },
+    {
+     "id": "11.6",
+     "kind": "construction",
+     "name": "MeasuredSubmoduleSystem.completion",
+     "statement": "Every measured system M has a rel-preserving morphism φ into a strict complete system N with dense image; for ψ : M → P strict complete with rel_P(ψA, ψB) = c·rel_N(φA, φB), c ≥ 0, there is exactly one morphism χ : N → P with χ∘φ = ψ and rel_P(χA, χB) = c·rel_N(A, B).",
+     "hypotheses": [
+      "M a measured system"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/WittVector.lean; SS/MeasuredSystems/Congr.lean"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:11.3",
+      "target:11.5"
+     ],
+     "api": [
+      {
+       "name": "MeasuredSubmoduleSystem.completion",
+       "role": "construction",
+       "statement": "The completion."
+      },
+      {
+       "name": "MeasuredSubmoduleSystem.completion.lift",
+       "role": "construction",
+       "statement": "The universal morphism χ."
+      },
+      {
+       "name": "MeasuredSubmoduleSystem.completion.lift_unique",
+       "role": "lemma",
+       "statement": "Uniqueness of χ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "complete_strict_input",
+       "kind": "degenerate",
+       "statement": "For M complete and strict, φ is an isomorphism."
+      },
+      {
+       "name": "rel_zero_completion",
+       "kind": "degenerate",
+       "statement": "For rel ≡ 0 on a nonzero system, N is the zero system."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "12",
+   "title": "Constructions of finite-mass systems",
+   "targets": [
+    {
+     "id": "12.1",
+     "kind": "theorem",
+     "name": "FiniteMassSystem.Hom.IsRankPreserving",
+     "statement": "A rank-preserving morphism between finite-mass systems preserves rel, is injective, commutes with arbitrary joins and meets of the Sub(ι), and preserves mass; actions by rank-preserving morphisms are actions all of whose automorphisms preserve rank.",
+     "hypotheses": [
+      "M, N finite-mass systems",
+      "φ a morphism with rank(φA) = rank(A)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/FiniteMassSystems/FiniteMassSubmoduleSystemLaxHom.lean"
+     },
+     "prerequisites": [
+      "target:10.2",
+      "target:10.3",
+      "target:1.3"
+     ],
+     "api": [
+      {
+       "name": "FiniteMassSystem.Hom.IsRankPreserving",
+       "role": "definition",
+       "statement": "Rank-preserving morphisms."
+      },
+      {
+       "name": "FiniteMassSystem.Hom.IsRankPreserving.injective",
+       "role": "lemma",
+       "statement": "Injectivity."
+      },
+      {
+       "name": "FiniteMassSystem.RankPreservingAction",
+       "role": "definition",
+       "statement": "Actions by rank-preserving automorphisms."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_target",
+       "kind": "non-example",
+       "statement": "The morphism to the zero system is not rank-preserving."
+      },
+      {
+       "name": "general_linear",
+       "kind": "computation",
+       "statement": "GL(V) acts by rank-preserving automorphisms on all subspaces of the V^ι with rank dim/dim V."
+      }
+     ]
+    },
+    {
+     "id": "12.2",
+     "kind": "construction",
+     "name": "FiniteMassSystem.prod",
+     "statement": "For finitely many finite-mass systems M_i, the module ∏ W_i with products of distinguished subspaces and rel the sum is a finite-mass system of mass Σ mass_i.",
+     "hypotheses": [
+      "finitely many finite-mass systems over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/ProductSubmodules.lean"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:10.2"
+     ],
+     "api": [
+      {
+       "name": "FiniteMassSystem.pi",
+       "role": "construction",
+       "statement": "The finite product."
+      }
+     ],
+     "tests": [
+      {
+       "name": "product_two_fields",
+       "kind": "computation",
+       "statement": "K × K has mass 2 and Sub(1) = products A₁ × A₂; the diagonal is not distinguished."
+      }
+     ]
+    },
+    {
+     "id": "12.3",
+     "kind": "construction",
+     "name": "MeasuredSubmoduleSystem.subquotient",
+     "statement": "For M strict complete and B ⊆ A in Sub(κ) with rel(A, B) < ∞, the sub-quotient A/B, whose distinguished subspaces in ι coordinates have distinguished preimage in A^ι, is a finite-mass system of mass rel(A, B) with rank(S) = rel(S, B^ι); images correspond to tS + B^(ι′), preimages to t⁻¹S′ ∩ A^ι, and its one-coordinate lattice is [B, A] with val = rel(·, B).",
+     "hypotheses": [
+      "M strict and complete",
+      "B ⊆ A",
+      "rel(A, B) < ∞"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/FiniteMassSubmoduleSystemSub.lean; SS/FiniteMassSystems/IccSub.lean; SS/FiniteMassSystems/ComapSubmodule2.lean"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:10.2",
+      "target:10.3",
+      "target:9.2"
+     ],
+     "api": [
+      {
+       "name": "MeasuredSubmoduleSystem.subquotient",
+       "role": "construction",
+       "statement": "The sub-quotient A/B."
+      },
+      {
+       "name": "MeasuredSubmoduleSystem.subquotient_rank",
+       "role": "lemma",
+       "statement": "rank(S) = rel(S, B^ι)."
+      },
+      {
+       "name": "MeasuredSubmoduleSystem.subquotientIcc",
+       "role": "construction",
+       "statement": "Its one-coordinate lattice as the interval [B, A]."
+      }
+     ],
+     "tests": [
+      {
+       "name": "field_trivial",
+       "kind": "degenerate",
+       "statement": "A = K, B = 0 in the field system gives the field system."
+      },
+      {
+       "name": "polynomial_window",
+       "kind": "computation",
+       "statement": "K[x] with A = K[x]_(≤3), B = K[x]_(≤1): mass 2 from an infinite-mass ambient."
+      }
+     ]
+    },
+    {
+     "id": "12.4",
+     "kind": "construction",
+     "name": "FiniteMassSystem.graded",
+     "statement": "Lax morphisms: monotone φ_ι preserving rank and W^ι, with t(φA) ⊆ φ(tA), φ(t⁻¹B) ⊆ t⁻¹φ(B) and φ(A ⊕ B) = φA ⊕ φB. For a finite chain C in Sub(1), gr_C(M) is the sub-quotient (∏ c_j)/(∏ c_(j+1)); S ↦ ∏_j (S ∩ c_j^ι + c_(j+1)^ι) is a lax morphism M → gr_C(M); (S_j) ↦ ∏_j S_j is a rank-preserving morphism from the product of the c_j/c_(j+1) to gr_C(M) sending the images of S to the lax image of S.",
+     "hypotheses": [
+      "M finite-mass",
+      "C : W = c₀ ⊇ ⋯ ⊇ c_n = 0 in Sub(1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/FiniteMassSystems/FiniteMassSubmoduleSystemLaxHom.lean; MU/QuotientAndGradedSystems/SubBot.lean"
+     },
+     "prerequisites": [
+      "target:12.2",
+      "target:12.3",
+      "target:10.2"
+     ],
+     "api": [
+      {
+       "name": "FiniteMassSystem.LaxHom",
+       "role": "definition",
+       "statement": "Lax morphisms."
+      },
+      {
+       "name": "FiniteMassSystem.graded",
+       "role": "construction",
+       "statement": "gr_C(M)."
+      },
+      {
+       "name": "FiniteMassSystem.toGraded",
+       "role": "construction",
+       "statement": "The lax morphism M → gr_C(M)."
+      },
+      {
+       "name": "FiniteMassSystem.prodToGraded",
+       "role": "construction",
+       "statement": "The rank-preserving morphism from the product of graded pieces."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_step_chain",
+       "kind": "computation",
+       "statement": "V = K², C : V ⊇ ℓ ⊇ 0: gr_C has module V/ℓ × ℓ; ℓ′ ↦ V/ℓ × 0 and ℓ ↦ 0 × ℓ, rank 1 each."
+      },
+      {
+       "name": "lax_not_meet",
+       "kind": "non-example",
+       "statement": "For distinct lines ℓ′, ℓ″ ≠ ℓ the lax map sends ℓ′ ⊓ ℓ″ = 0 to 0 but the meet of images is V/ℓ × 0."
+      }
+     ]
+    },
+    {
+     "id": "12.5",
+     "kind": "construction",
+     "name": "FiniteMassSystem.genClosure",
+     "statement": "The rank-distance closure of the family generated by a set 𝒰 of one-coordinate distinguished subspaces of a finite-mass system M is, with the module and relative size of M, a finite-mass system.",
+     "hypotheses": [
+      "M finite-mass",
+      "𝒰 ⊆ Sub(1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/FiniteMassSystems/GenClosure.lean"
+     },
+     "prerequisites": [
+      "target:9.4",
+      "target:10.2",
+      "target:10.3",
+      "target:1.2",
+      "target:1.3"
+     ],
+     "api": [
+      {
+       "name": "FiniteMassSystem.genClosure",
+       "role": "construction",
+       "statement": "The closed generated system."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_generators",
+       "kind": "degenerate",
+       "statement": "𝒰 = ∅ in the field system: {0, K} in one coordinate."
+      },
+      {
+       "name": "one_line",
+       "kind": "computation",
+       "statement": "𝒰 = {ℓ} in K² normalised: {0, ℓ, K²}, ℓ of rank 1/2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "13",
+   "title": "The coordinate algebra and independence",
+   "targets": [
+    {
+     "id": "13.1",
+     "kind": "construction",
+     "name": "SubmoduleSystem.coordAlgebra",
+     "statement": "E(M), the R-linear endomorphisms of W with graph in Sub(2), is an R-subalgebra of End(W). Complementary A, B ∈ Sub(1) (A ∩ B = 0, A + B = W) give exactly one idempotent e ∈ E(M) with e(W) = A and (1 − e)(W) = B.",
+     "hypotheses": [
+      "M a submodule system"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/KillScalar.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.2",
+      "mathlib:Subalgebra"
+     ],
+     "api": [
+      {
+       "name": "SubmoduleSystem.coordAlgebra",
+       "role": "construction",
+       "statement": "E(M) as a subalgebra."
+      },
+      {
+       "name": "SubmoduleSystem.exists_unique_idempotent",
+       "role": "lemma",
+       "statement": "The idempotent of a complementary pair."
+      }
+     ],
+     "tests": [
+      {
+       "name": "full_endomorphisms",
+       "kind": "computation",
+       "statement": "W = Kⁿ with all subspaces: E(M) = End(Kⁿ)."
+      },
+      {
+       "name": "least_system_idempotent",
+       "kind": "non-example",
+       "statement": "ℤ/2 × ℤ/4 with the least system: the projection onto ℤ/2 × 0 is not in E(M)."
+      }
+     ]
+    },
+    {
+     "id": "13.2",
+     "kind": "theorem",
+     "name": "FiniteMassSystem.coordAlgebra_rank",
+     "statement": "In a finite-mass system, ρ(f) = rank(f(W)) is subadditive, ρ(fg) ≤ min(ρ f, ρ g), ρ(f) = 0 iff f = 0; a distinguished Γ ⊆ W² with first projection W and rank mass is a graph; rd(graph f, graph g) = 2ρ(f − g) and E(M) is complete for ρ(f − g); a rank-preserving morphism induces an injective ρ-preserving R-algebra homomorphism E(M) → E(N).",
+     "hypotheses": [
+      "M a finite-mass system"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/FiniteMassSystems/FinrankLeMinpoly.lean; SS/FiniteMassSystems/ExistsLimSig.lean"
+     },
+     "prerequisites": [
+      "target:13.1",
+      "target:10.2",
+      "target:10.3",
+      "target:12.1",
+      "target:1.3"
+     ],
+     "api": [
+      {
+       "name": "FiniteMassSystem.coordRank",
+       "role": "definition",
+       "statement": "ρ."
+      },
+      {
+       "name": "FiniteMassSystem.isGraph_of_rank_eq",
+       "role": "lemma",
+       "statement": "The graph criterion."
+      },
+      {
+       "name": "FiniteMassSystem.coordAlgebra_complete",
+       "role": "lemma",
+       "statement": "Completeness for ρ(f − g)."
+      },
+      {
+       "name": "FiniteMassSystem.Hom.coordAlgebraMap",
+       "role": "construction",
+       "statement": "The induced algebra embedding."
+      }
+     ],
+     "tests": [
+      {
+       "name": "matrices_rank_metric",
+       "kind": "computation",
+       "statement": "Kⁿ normalised: ρ(f) = rank(f)/n, the normalised rank metric."
+      },
+      {
+       "name": "idempotents_2x2",
+       "kind": "computation",
+       "statement": "ρ(e₁₁) = ρ(e₂₂) = 1/2, ρ(e₁₁ + e₂₂) = 1, ρ(e₁₁e₂₂) = 0."
+      }
+     ]
+    },
+    {
+     "id": "13.3",
+     "kind": "theorem",
+     "name": "FiniteMassSystem.Independent.mass_eq_one",
+     "statement": "Sets 𝒰, 𝒰′ of one-coordinate distinguished subspaces of a finite-mass system over a commutative ring are independent if rank(S ⊠ T) = rank(S)·rank(T) for S generated by 𝒰 and T generated by 𝒰′. If two families are independent then W = 0 or mass = 1; in one coordinate independence gives rank(S ∩ T) = rank(S)·rank(T).",
+     "hypotheses": [
+      "M finite-mass over a commutative ring"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P/Framework/BinaryFormFiltrations/LocalConditionsAtPoints/Indep.lean; P/Framework/GaussianModelRealization/GaussianModels/BinaryGaussianModel.lean"
+     },
+     "prerequisites": [
+      "target:9.2",
+      "target:9.4",
+      "target:10.2"
+     ],
+     "api": [
+      {
+       "name": "FiniteMassSystem.Independent",
+       "role": "definition",
+       "statement": "Independence of two families."
+      },
+      {
+       "name": "FiniteMassSystem.Independent.mass_eq_one",
+       "role": "lemma",
+       "statement": "W = 0 or mass = 1."
+      },
+      {
+       "name": "FiniteMassSystem.Independent.rank_inf",
+       "role": "corollary",
+       "statement": "rank(S ∩ T) = rank(S)·rank(T)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "tensor_product",
+       "kind": "computation",
+       "statement": "W = V ⊗ V′ with rank dim/(dim V·dim V′): {A ⊗ V′} and {V ⊗ B} are independent, S ⊠ T = A′ ⊗ B′."
+      },
+      {
+       "name": "mass_two",
+       "kind": "non-example",
+       "statement": "In a product of two mass-1 systems no two families are independent."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "VonNeumannAlgebras",
+   "sections": [
+    "Layer 2",
+    "V4.Normality",
+    "Layer 5"
+   ],
+   "what": "The complete projection lattice of a von Neumann algebra with Vigier's theorem and Kaplansky's parallelogram law (Layer 2), normal positive functionals and the tracial predicate (V4.Normality), and the faithful normal tracial state of a II₁ factor with every trace value in [0, 1] (Layer 5); used only in 1.4(c). On main, earlier in the merge order."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartII",
+   "what": "Builds on every layer: the CAT(0) cone of L² filtrations, functional calculus, opposite filtrations, canonical filtrations of supermodular degrees and ultralimits. Its statement cites the filed numbers; here: §6(a), §6(g) -> 12.1; §9 -> 3.1-3.4; §10 -> 4.2-4.3; §11(a) -> 5.1; §12(f) -> 4.4 (generalised to two filtrations); §13 -> 7.1-7.2; §13(a) -> 7.1; §14(a) -> 8.1; §14(c) -> 8.3; the identities M(x∗y, x∗y) = M(x,x) + M(y,y) + 2M(x,y) and M(x, x∗y) = M(x,x) + M(x,y) -> 7.2(c); ν_(a·x, a·y) and ν_(a·x, b·x) as images -> 4.4; §§1-14 -> the numbering table of the README."
+  },
+  {
+   "roadmap": "VonNeumannAlgebras",
+   "what": "Could cite 1.4(c): the projection lattice of a finite von Neumann algebra with a faithful normal tracial state is a continuous rank lattice."
+  },
+  {
+   "roadmap": "CopulasAndDependenceBounds",
+   "what": "Could cite 4.1, the measure of a bivariate survival function (grounded 2-increasing functions are outside its scope)."
+  }
+ ],
+ "gaps": []
+}
