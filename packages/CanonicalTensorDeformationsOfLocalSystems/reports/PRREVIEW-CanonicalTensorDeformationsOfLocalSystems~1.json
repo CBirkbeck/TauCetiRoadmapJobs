@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CanonicalTensorDeformationsOfLocalSystems~1",
+  "head": "7bfbea6e7fbf50bc952c0d81429554a3a7513d02",
+  "pr": 6771,
+  "folder": "CanonicalTensorDeformationsOfLocalSystems",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. All nine sampled sections checked against Godfard arXiv:2507.06318v2 §3, Simpson arXiv:1010.3363v1 §§5, 8, 9, Simpson 1992 §§1-3 (Numdam) and Wu-Zhang arXiv:2304.10800v1 §2; Corlette 1988 not readable. Supplier sections resolved on main (11 citations); dependency check 0 problems; Suggested.lean elaborates with sorry the only warning and its one declaration closes by a short algebraic proof on a scratch copy. Automatic checks: the two non-roadmap files are real (R02); the bare Mathlib import is not raised.",
+  "text": "1bf206ab4211c24c",
+  "supplier_gaps": "add"
+ }
+}
