@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IdelicReciprocityCountsAndCyclotomicClassGroups~38",
+  "head": "abaf36a7882c3d56fa76388495e9b85cd8350eda",
+  "pr": 6714,
+  "folder": "ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since 4600424. Checked the new sentence of 7.2 (the quadratic idele character of E/E+ is the character of ClassFieldTheory 11.3) on its kernel and on four ideles over Q(i) and Q(zeta_12), the affected 7.2 (b) and 7.3, and all 8 supplier citations of 7.2 at this head. No source locator was in the changed or affected text, so the seeded sample was not re-verified. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates (no declarations). The previous review had no finding; its one format note (supplier list does not name 11.3) is carried over. One question on untouched text (Weil 1956, not readable).",
+  "text": "d06df2ae8dd3f297",
+  "supplier_gaps": "add"
+ }
+}
