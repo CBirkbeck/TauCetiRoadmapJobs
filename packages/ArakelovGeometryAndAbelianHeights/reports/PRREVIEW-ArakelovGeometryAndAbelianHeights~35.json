@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeights~35",
+  "head": "912fdcdfc2058586de47a7183ebddc1b30ed8fa4",
+  "pr": 6719,
+  "folder": "ArakelovGeometryAndAbelianHeights",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 10 changed lines since 5f5a1c8. Checked: the three A1.6a citations of 5.0b against AbelianSchemesAndArithmeticModuli at this head (identical to main), the unchanged PELModuli and SchemeAndStackFoundations citations of its Needs line, pullbackToModulesBraided at the Tau Ceti pin, the adversarial table on the Hodge-degree criterion (constant, 2-torsion twist, Hesse pencil, g = 0), the description against the head (one small correction: the branch still conflicts with main in the supplier-contract paragraph), the dependency check (0 problems), the automatic checks (all passed) and the elaboration of Suggested.lean (clean). None of the seeded sample lies in changed or affected text. Faltings-Chai could not be read. One small correction and two format notes on untouched text.",
+  "text": "e39ad5b50582100a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "912fdcdfc2058586de47a7183ebddc1b30ed8fa4",
+   "head": "24604c481c5675b8a583e47758465ae863e09bc9",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "ArakelovGeometryAndAbelianHeights"
+   ],
+   "corrections": true,
+   "onto": "0c8e7088b23441f43eea6f45fecb1a66ed2c8eb4"
+  }
+ }
+}
