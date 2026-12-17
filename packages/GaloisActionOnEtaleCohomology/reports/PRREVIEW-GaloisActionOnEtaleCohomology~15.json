@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisActionOnEtaleCohomology~15",
+  "head": "635f4b144131821f6667db153c64411858555452",
+  "pr": 7019,
+  "folder": "GaloisActionOnEtaleCohomology",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 10 changed lines since cb36662. Checked: the five changed citations of AdicSpacesPartIV §R4.3 against that section on main (arbitrary f, nu-compatibility, composition); all 15 supplier citations of the changed Needs lines of 1.1 and 1.2; the sampled locator dejongvanderput1996 §3.6 for 1.1 and 1.2; the record against the merge base (nothing removed); the pull request's text; automatic checks all passed; Suggested.lean elaborates with the one sorry warning; dependency check 0 problems. One small correction and two format notes, all on untouched text.",
+  "text": "7dbcec446c3ddb4f",
+  "supplier_gaps": "add"
+ }
+}
