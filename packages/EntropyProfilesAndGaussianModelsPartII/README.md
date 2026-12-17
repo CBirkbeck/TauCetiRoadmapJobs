@@ -59,7 +59,7 @@ Guide to the layers below:
   - Layers 3–4 are stated over ℚ. Their definitions and routes apply verbatim to finite-mass systems over any commutative ℚ-algebra, the only ring hypothesis being the unit clause of base 9.6.
   - Layer 11 treats every multiplicative Følner sequence. The divisor sets of (i!)^i are the instance.
 - **Formal statements.** The companion Lean file states the headline theorems: 1.2 (`tendsto_integral_weightedLaw`), 4.3 (`Alphabet.IsSeedModel.exists_of_countable`), 7.2 (`Alphabet.exists_isRepresentation`), 8.3–8.5 (`Alphabet.IsRepresentation.tendsto_rel_wordValue`, `Alphabet.IsRepresentation.rel_colSpan_eq` and `Alphabet.IsRepresentation.exists_action`), 9.5 (`Alphabet.IsSeedModel.exists_isRepresentedModel`), 11.4 (`Alphabet.IsRepresentedModel.exists_isPowerInvariantModel`) and 11.5 (`Alphabet.IsPowerInvariantModel.exists_isGaussianGeometry`). Its conventions:
-  - The definitions of the base and of the supplier roadmaps that these statements use are restated there with the same bodies as in their companion files. From ContinuousRankLatticesAndFiltrations: rel (`relRank`, Conventions), L² filtrations (`IsSquareIntegrableFiltration`, 3.1), const_c and dilations (`constFiltration`, `filtrationDilation`, 3.2, 3.3), d (`filtrationDist`, 5.1), the sup-convolution (`supConv`, 7.1), matrices acting on W^ι (`matrixAct`, Conventions), submodule systems and their morphisms (`IsSubmoduleSystem`, `IsSystemHom`, 9.1, 9.3), and measured and finite-mass systems (`IsMeasuredSystem`, `IsFiniteMassSystem`, 10.1). From RealisationOfMatrixRankFunctionals: column spans (`colSpan`, 1.3). From the base: coordinate alphabets, Ω, Ω_I and extension by zero (`Alphabet`, `Alphabet.Space`, `Alphabet.Block`, `Alphabet.zeroExtend`, 1.1), π_I and π^I (`Alphabet.agreeOn`, `Alphabet.agreeOff`, 1.2), renamings on I (`Alphabet.IsRenamingOn`, 2.1), H(I) and H_I (`Alphabet.fullEntropy`, `Alphabet.traceEntropy`, 3.1), filtrations on I and common chains (`Alphabet.IsPartitionFiltration`, `Alphabet.IsOnCommonChain`, 4.1), zero, dilations and sums of paths (`Alphabet.zeroPath`, `Alphabet.pathDilation`, `Alphabet.pathSum`, 4.2), the entropy quantile, the profile pairing and the profile distance (`Alphabet.profileQuantile`, `Alphabet.profilePairing`, `Alphabet.profileDist`, 5.1, 5.3), rectangle products and independence (`rectangleProduct`, `AreIndependentClasses`, 7.1), the block matrices and column scalings of the column axioms (`upperBlockMatrix`, `columnScaled`, 8.1), G(d, ϑ) (`gaussianExcess`, 8.4), the closure conditions (`Alphabet.IsStablePathPredicate`, 8.5), icr (`colRankIntegral`, 9.1), the Gaussian chain law (`Alphabet.IsGaussianOnChains`, 10.1), and, from its Conventions, distinguished one-coordinate subspaces, their rank and the unit-column condition (`DistOneCoord`, `oneCoordRank`, `HasUnitColumns`). The base notions that the base states in prose only are given there too: transport by renamings (`Alphabet.pathTransport`), 𝒢 as the predicate `Alphabet.IsFiniteRenaming` on permutations of Ω, finitely supported and nonnegative filtrations (`Alphabet.IsFinitelySupported`, `Alphabet.IsNonnegFiltration`), F(Y) (`Alphabet.oneStepPath`), lifts (`Alphabet.pathLift`), finite sums of paths (`Alphabet.pathFamilySum`), block-copy data and pow_c (`Alphabet.BlockCopyDatum`, `Alphabet.BlockCopyDatum.blockPower`), column functionals (`Alphabet.ColumnMap`), Q-admissibility (`Alphabet.IsAdmissibleSystem`), CA, pair, scale, unit, PD and GF (`Alphabet.SatisfiesColumnAxioms`, `Alphabet.SatisfiesPair`, `Alphabet.SatisfiesScale`, `Alphabet.SatisfiesUnit`, `Alphabet.SatisfiesPrimeDefect`, `Alphabet.SatisfiesGaussianAxioms`), row allocations and E(v, w) (`IsRowAllocationOf`, `allocationEntropy`), icr_F (`Alphabet.colRankMap`) and Gaussian quadrant ranks (`HasGaussianQuadrants`). The binary and mixed alphabets are `Alphabet.binary` and `Alphabet.mixed`.
+  - The definitions of the base and of the supplier roadmaps that these statements use are restated there with the same bodies as in their companion files. From ContinuousRankLatticesAndFiltrations: rel (`relRank`, Conventions), L² filtrations (`IsSquareIntegrableFiltration`, 3.1), d (`filtrationDist`, 5.1), the sup-convolution (`supConv`, 7.1), matrices acting on W^ι (`matrixAct`, Conventions), submodule systems and their morphisms (`IsSubmoduleSystem`, `IsSystemHom`, 9.1, 9.3), and measured and finite-mass systems (`IsMeasuredSystem`, `IsFiniteMassSystem`, 10.1). From the companion file of ContinuousRankLatticesAndFiltrationsPartII: const_c and dilations (`constFiltration`, `filtrationDilation`), the notions of ContinuousRankLatticesAndFiltrations 3.2 and 3.3. From RealisationOfMatrixRankFunctionals: column spans (`colSpan`, 1.3). From the base: coordinate alphabets, Ω, Ω_I and extension by zero (`Alphabet`, `Alphabet.Space`, `Alphabet.Block`, `Alphabet.zeroExtend`, 1.1), π_I and π^I (`Alphabet.agreeOn`, `Alphabet.agreeOff`, 1.2), renamings on I (`Alphabet.IsRenamingOn`, 2.1), H(I) and H_I (`Alphabet.fullEntropy`, `Alphabet.traceEntropy`, 3.1), filtrations on I and common chains (`Alphabet.IsPartitionFiltration`, `Alphabet.IsOnCommonChain`, 4.1), zero, dilations and sums of paths (`Alphabet.zeroPath`, `Alphabet.pathDilation`, `Alphabet.pathSum`, 4.2), the entropy quantile, the profile pairing and the profile distance (`Alphabet.profileQuantile`, `Alphabet.profilePairing`, `Alphabet.profileDist`, 5.1, 5.3), rectangle products and independence (`rectangleProduct`, `AreIndependentClasses`, 7.1), G(d, ϑ) (`gaussianExcess`, 8.4), the closure conditions (`Alphabet.IsStablePathPredicate`, 8.5), icr (`colRankIntegral`, 9.1), the Gaussian chain law (`Alphabet.IsGaussianOnChains`, 10.1), and, from its Conventions, distinguished one-coordinate subspaces, their rank and the unit-column condition (`DistOneCoord`, `oneCoordRank`, `HasUnitColumns`). The base notions that the base states in prose only are given there too: transport by renamings (`Alphabet.pathTransport`), 𝒢 as the predicate `Alphabet.IsFiniteRenaming` on permutations of Ω, finitely supported and nonnegative filtrations (`Alphabet.IsFinitelySupported`, `Alphabet.IsNonnegFiltration`), F(Y) (`Alphabet.oneStepPath`), lifts (`Alphabet.pathLift`), finite sums of paths (`Alphabet.pathFamilySum`), block-copy data and pow_c (`Alphabet.BlockCopyDatum`, `Alphabet.BlockCopyDatum.blockPower`), column functionals (`Alphabet.ColumnMap`), Q-admissibility (`Alphabet.IsAdmissibleSystem`), the block matrices and column scalings of the column axioms (`upperBlockMatrix`, `columnScaled`, 8.1), CA, pair, scale, unit, PD and GF (`Alphabet.SatisfiesColumnAxioms`, `Alphabet.SatisfiesPair`, `Alphabet.SatisfiesScale`, `Alphabet.SatisfiesUnit`, `Alphabet.SatisfiesPrimeDefect`, `Alphabet.SatisfiesGaussianAxioms`), row allocations and E(v, w) (`IsRowAllocationOf`, `allocationEntropy`), icr_F (`Alphabet.colRankMap`) and Gaussian quadrant ranks (`HasGaussianQuadrants`). The binary and mixed alphabets are `Alphabet.binary` and `Alphabet.mixed`.
   - A system M is given by its distinguished subspaces and its relative size. Its lattice Sub(1) is taken, as in ContinuousRankLatticesAndFiltrations, as a complete lattice with an order isomorphism onto the distinguished subspaces in one coordinate. The step family is `Alphabet.stepSet`, generated families are `generatedFamily`, and "generated by its steps up to closure" is `IsRankDense` of the step family. These two, `IsRankPreservingAction`, `SubspaceWord` and `SubspaceWord.wordValue` formalise notions that the suppliers state in prose only (ContinuousRankLatticesAndFiltrations 9.4, 12.5, 12.1; RealisationOfMatrixRankFunctionals 2.1), so they have no companion definition to agree with.
   - A column system of shape ρ × κ is taken with ρ = {0, …, m − 1} and κ = {0, …, n − 1}. Every finite shape is one of these up to bijections of rows and columns, and mono makes a column functional invariant under them.
   - An action of 𝒢 is a map from permutations of Ω that acts by rank-preserving morphisms on the renamings on finite sets (`IsRankPreservingAction`).
@@ -224,7 +224,7 @@ The API:
 
 Lean: `Alphabet.IsSeedModel` and, for representing pairs, `Alphabet.IsRepresentation`.
 
-*Needs:* base 4.1, 7.1, 8.1, 8.4, 9.1, 10.1; ContinuousRankLatticesAndFiltrations 10.1, 13.3; RealisationOfMatrixRankFunctionals 1.3.
+*Needs:* base 4.1, 7.1, 8.1, 8.4, 9.1, 10.1, and 9.3, used by a Check only; ContinuousRankLatticesAndFiltrations 10.1, 13.3; RealisationOfMatrixRankFunctionals 1.3.
 
 **Checks.**
 
@@ -357,7 +357,7 @@ Route (outline):
 Prove: let m = (M, F, Δ) be a binary seed model.
 
 - (a) For every nonnegative filtration x on N, k ↦ F(pull_k x) is a Cauchy sequence for d. Let F∞(x) be its limit, and F∞(x) = const_0 for every other path.
-- (b) For ℓ prime and every admissible system s with nonnegative labels, Δ_ℓ(s with every label pulled by approx_k) converges as k → ∞, to Δ∞_ℓ(s).
+- (b) For ℓ prime and every admissible system s with nonnegative labels, Δ_ℓ(s with every label pulled by approx_k) converges as k → ∞, to Δ∞_ℓ(s); put Δ∞_ℓ = 0 for ℓ not prime.
 - (c) (M, F∞, Δ∞) is a seed model on N.
 
 Route:
@@ -417,7 +417,7 @@ The API: (chain) and (normal) agree on pairs on a common chain, and by base 10.2
 
 Lean: `Alphabet.IsGaussianGeometry`.
 
-*Needs:* base 2.2, 4.2, 4.6, 10.1, 10.2; ContinuousRankLatticesAndFiltrations 10.1, 12.1; ContinuousRankLatticesAndFiltrationsPartII 4.1, 4.2; RealisationOfMatrixRankFunctionals 1.3.
+*Needs:* base 2.2, 4.2, 4.6, 10.1, 10.2; ContinuousRankLatticesAndFiltrations 10.1, 12.1, and 13.3, used by a Check only; ContinuousRankLatticesAndFiltrationsPartII 4.1, 4.2; RealisationOfMatrixRankFunctionals 1.3.
 
 **Checks.**
 
@@ -478,12 +478,12 @@ Route:
 
 - (a) ‖F(F(Y))‖² = ‖F(Y)‖² = H_I(Y) by 5.3(a) and base 5.3(e). For Y ≤ Y′, F(Y) and F(Y′) are on a common chain with pairing H_I(Y′) (base 5.3(e)). So d² = H_I(Y) − H_I(Y′) = e_I(Y, Y′)² (2.1). In general, pass through Y ⊓ Y′, which is finer than both, and use the triangle inequality.
 - (b) The comparable cases are the computation above.
-- *The independent case.* Take a mixed-alphabet copy ι_c with ι_c(I) disjoint from I (base 4.7(e)), and the renaming r with r·π_I = π_(ι_c(I)) of base 4.7(a). Put Y″ = r·Y′, supported on ι_c(I).
+- *The independent case.* Take a mixed-alphabet copy ι_c with ι_c(I) disjoint from I: by the formula ι_c(a, b) = (a, ⟨c, b⟩) of base 4.7, any c larger than every second coordinate of a point of I will do, since ⟨c, b⟩ ≥ c (Mathlib `Nat.left_le_pair`). Take the renaming r with r·π_I = π_(ι_c(I)) of base 4.7(a). Put Y″ = r·Y′, supported on ι_c(I).
   - Under the uniform law of Ω_(I ∪ ι_c(I)), the labels (L_Y, L_(Y′)) and (L_Y, L_(Y″)) have the same joint law. The first pair is independent by `TauCeti.labelEntropy_pair_eq_add_iff_indepFun`, the second by base 3.3(b), and the marginals agree by base 3.3(c).
   - Equal joint laws under the uniform law give equal fibre counts. So base 2.3 gives a renaming g with g·Y = Y and g·Y′ = Y″.
   - By 5.2 the pairing is invariant: ⟨F(F(Y)), F(F(Y′))⟩ = ⟨F(F(Y)), F(F(Y″))⟩ = 0, by the disjoint clause of 5.3(b). Hence d² = H_I(Y) + H_I(Y′).
 
-*Needs:* 2.1, 5.2, 5.3; base 2.3, 3.3, 4.5, 4.7, 5.3; Tau Ceti `TauCeti.labelEntropy_pair_eq_add_iff_indepFun`.
+*Needs:* 2.1, 5.2, 5.3; base 2.3, 3.3, 4.5, 4.7, 5.3; Tau Ceti `TauCeti.labelEntropy_pair_eq_add_iff_indepFun`; Mathlib `Nat.left_le_pair`.
 
 **Checks.**
 
@@ -629,7 +629,7 @@ Route:
 - *Log index.* For a Q-admissible s, X = Σ_i s.v_i·scale_(−s.β_i)(U(s.x_i)) is closed, and ind(trunc_φ X) = f(s_φ) by 6.3(5). mono gives f(s) ≤ f(s_φ). Replacing the appended columns one at a time, with triangular, mono and add, gives f(s_φ) ≤ f(s) + Σ_j G(‖s.x_(c(j))‖, s.β_(c(j)) + φ) → f(s). Then X is a lattice with ind X = lim ind(trunc_φ X) = f(s) (LatticeSystemsWithRealScalingAndPlaces 4.3(c)).
 - *Dense generation.* The truncations of 6.3(4) are values of lattice words at the family scale_β(U(x)).
 
-*Needs:* 6.3; base 4.2, 5.3, 5.5, 8.1–8.6; LatticeSystemsWithRealScalingAndPlaces 4.1, 4.3; RealisationOfMatrixRankFunctionals 9.1; Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`.
+*Needs:* 6.3; base 4.2, 5.3, 5.5, 8.1–8.6; LatticeSystemsWithRealScalingAndPlaces 4.1, 4.3, and 3.2, used by a Check only; RealisationOfMatrixRankFunctionals 9.1; Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`.
 
 **Checks.**
 
@@ -647,11 +647,11 @@ Prove:
 
 Route: call a closed S scaled if q·S = scale_t(S).
 
-- (a) Scaled subspaces are stable under scale_s, sums, integer images, ⊕ and powers, since q·1 commutes with integer matrices and scale_t commutes with them on closed subspaces. A scaled S meets the kernel of q·1 only in 0: rank–nullity (LatticeSystemsWithRealScalingAndPlaces 3.3(a)) for q·1 on S + scale_φ(o^ι) ⊇ scale_φ(o^ι) leaves no room, for every φ. So scaled subspaces are stable under S ∩ g⁻¹B. Every value of a lattice word at V is therefore scaled. Lattices are δ-limits of such values, and closed subspaces are determined by their truncations (4.3(b) there).
-- (b) For x′ = x and β = β′ = 0, equality of the log indices gives q·scale_(−t)(U(x)) ⊆ U(x), since ind is strictly increasing on lattices. With the labels zero and x, it gives equal truncations, hence q·U(x) = scale_t(U(x)). For x = zero this reads q·o = scale_t(o). Then (a) applies to the generators scale_β(U(x)).
+- (a) Scaled subspaces are stable under scale_s, sums, integer images, ⊕ and powers, since q·1 commutes with integer matrices and scale_t commutes with them on closed subspaces (LatticeSystemsWithRealScalingAndPlaces 4.4(a), (b)). A scaled S meets the kernel of q·1 only in 0: rank–nullity (3.3(a) there) for q·1 on S + scale_φ(o^ι) ⊇ scale_φ(o^ι), with scale_t preserving rel (4.4(c) there), leaves no room, for every φ. So scaled subspaces are stable under S ∩ g⁻¹B. Every value of a lattice word at V is therefore scaled. Lattices are δ-limits of such values, and closed subspaces are determined by their truncations (4.3(b) there).
+- (b) For x′ = x and β = β′ = 0, equality of the log indices gives q·scale_(−t)(U(x)) ⊆ U(x), since ind is strictly increasing on lattices. With the labels zero and x, it gives equal truncations, hence q·U(x) = scale_t(U(x)) after applying scale_t, which inverts scale_(−t) and commutes with q·1 (4.4(a), (b) there). For x = zero this reads q·o = scale_t(o). Then (a) applies to the generators scale_β(U(x)).
 - (c) unit is the hypothesis of (b) with t = 0, for every q ≠ 0.
 
-*Needs:* 6.4; base 8.1, 8.4; LatticeSystemsWithRealScalingAndPlaces 3.2, 3.3, 4.1–4.3; RealisationOfMatrixRankFunctionals 3.4; ContinuousRankLatticesAndFiltrations 10.1.
+*Needs:* 6.4; base 8.1, 8.4; LatticeSystemsWithRealScalingAndPlaces 3.2, 3.3, 4.1–4.4; RealisationOfMatrixRankFunctionals 3.4; ContinuousRankLatticesAndFiltrations 10.1.
 
 **Checks.**
 
@@ -666,7 +666,7 @@ The closed system of real filtrations of ℚ with the functional of 6.3, Checks;
 
 ### Dependencies
 
-6.1 uses ContinuousRankLatticesAndFiltrations 10.1, LatticeSystemsWithRealScalingAndPlaces 3.1–3.3 and RealisationOfMatrixRankFunctionals 2.1–3.4. 6.2 uses 6.1 and RealisationOfMatrixRankFunctionals 9.1–9.5. 6.3 uses 6.2 and LatticeSystemsWithRealScalingAndPlaces 10.1; its Checks use 4.5 and 6.1 there. 6.4 uses 6.3 and base Layer 8. 6.5 uses 6.4.
+6.1 uses ContinuousRankLatticesAndFiltrations 10.1, LatticeSystemsWithRealScalingAndPlaces 3.1–3.3 and RealisationOfMatrixRankFunctionals 2.1–3.4. 6.2 uses 6.1 and RealisationOfMatrixRankFunctionals 9.1–9.5. 6.3 uses 6.2 and LatticeSystemsWithRealScalingAndPlaces 10.1; its Checks use 4.5 and 6.1 there. 6.4 uses 6.3 and base Layer 8. 6.5 uses 6.4 and the scaling flow of LatticeSystemsWithRealScalingAndPlaces 4.4.
 
 ## Layer 7: The representation theorem
 
@@ -699,7 +699,7 @@ Route (outline):
 
 - *1. Realisation.* 6.4 with f = J gives a closed realisation (C, U) of J for Q.
 - *2. Scalar law.* unit and 6.5(c) give the trivial scalar condition for C.
-- *3. Asymptotic steps.* For Q(x) and real β, the closed subspaces o ∩ scale_(ξβ)(U(D_ξ x)), ξ > 0, decrease in ξ, and the asymptotic step S_β(x) ⊆ o is their greatest closed lower bound (LatticeSystemsWithRealScalingAndPlaces 5.1(a)). For a Q-admissible s, S_b(s) = Σ_i s.v_i·S_(b−s.β_i)(s.x_i). Then S_β(x) is pure with local rank P(‖x‖Z ≥ β) (4.2, 5.3 there), using pair and scale.
+- *3. Asymptotic steps.* For Q(x) and real β, the closed subspaces o ∩ scale_(ξβ)(U(D_ξ x)), ξ > 0, decrease in ξ, and the asymptotic step S_β(x) ⊆ o is their greatest closed lower bound (LatticeSystemsWithRealScalingAndPlaces 5.1(a)). For a Q-admissible s, S_b(s) = Σ_i s.v_i·S_(b−s.β_i)(s.x_i), using that scale commutes with sums and integer images (4.4(a), (b) there). Then S_β(x) is pure with local rank P(‖x‖Z ≥ β) (4.2, 5.3 there), using pair and scale.
 - *4. Reduction.* LatticeSystemsWithRealScalingAndPlaces 9.1, 9.2 and 9.3(b) give a mass-one system M over ℚ with a reduction map red (written ρ there) that commutes with sums and integer images, with rank red(S) = lr(S). Put F(x)_b = red(S_b(x)) for Q(x), and F(x) = const_0 otherwise. F(x) is an L² filtration with rank((F x)_b) = P(‖x‖Z ≥ b). For x = zero these ranks are 1 for b ≤ 0 and 0 for b > 0, so F(zero) = const_0 by strict monotonicity of rank.
 - *5. Integrated ranks.* For Q-admissible s, two-sided bounds compare J(D_ξ s) with ξ·∫ (rank red(S_b(s)) − card(ρ)·1_(b<0)) db, up to an error that is o(ξ). By scale, J(D_ξ s) = ξ·J(s). Dividing by ξ and letting ξ → ∞ gives J(s) = ∫ (rank red(S_b(s)) − card(ρ)·1_(b<0)) db = icr_F(s), since red commutes with column spans (9.2 there).
 - *6. Generation.* 7.1 replaces M by the closure of its step family.
@@ -709,7 +709,7 @@ The route uses CA(Q, J) and pair in step 1, unit in step 2, and scale and pair i
 
 Lean: `Alphabet.exists_isRepresentation`.
 
-*Needs:* 6.4, 6.5, 7.1, 3.1; base 4.2, 8.3–8.5, 9.1, 10.1; LatticeSystemsWithRealScalingAndPlaces 4.2, 5.1, 5.3, 9.1–9.3; ContinuousRankLatticesAndFiltrations 10.1, 12.5.
+*Needs:* 6.4, 6.5, 7.1, 3.1; base 4.2, 8.3–8.5, 9.1, 10.1; LatticeSystemsWithRealScalingAndPlaces 4.2, 4.4, 5.1, 5.3, 9.1–9.3; ContinuousRankLatticesAndFiltrations 10.1, 12.5.
 
 **Checks.**
 
@@ -786,7 +786,7 @@ Route:
 
 Lean: `Alphabet.IsRepresentation.tendsto_rel_wordValue`.
 
-*Needs:* 8.1; base 9.7; RealisationOfMatrixRankFunctionals 1.3, 3.2.
+*Needs:* 8.1; base 9.7, and 9.3, 9.4, used by the Checks only; RealisationOfMatrixRankFunctionals 1.3, 3.2.
 
 **Checks.**
 
@@ -809,7 +809,7 @@ Route: apply base 9.7 to the constant filter, with M_i = N = M, the filtrations 
 
 Lean: `Alphabet.IsRepresentation.rel_colSpan_eq`.
 
-*Needs:* 8.1, 8.3; base 9.7, and 9.4, used by a Check only.
+*Needs:* 8.1, 8.3; base 9.7, and 5.5, 9.4, used by the Checks only.
 
 **Checks.**
 
@@ -832,7 +832,7 @@ Route:
 
 Lean: `Alphabet.IsRepresentation.exists_action`.
 
-*Needs:* 8.4; RealisationOfMatrixRankFunctionals 2.1, 3.1, 3.3; ContinuousRankLatticesAndFiltrations 9.3, 10.1, 12.1, 12.5; base 8.3.
+*Needs:* 8.4; RealisationOfMatrixRankFunctionals 2.1, 3.1, 3.3; ContinuousRankLatticesAndFiltrations 9.3, 10.1, 12.1, 12.5; base 8.3, and 4.4, used by a Check only.
 
 **Checks.**
 
@@ -1001,7 +1001,7 @@ Route:
 
 Prove: let (W_i) have vanishing weights, and let 𝒰 be an ultrafilter on ℕ finer than the cofinite filter.
 
-- (a) For f with CA(finitely supported, f), f ≤ J_P, and every admissible s with finitely supported labels, f(T_(W_i) s) is bounded in i. Hence J(s) = lim_𝒰 J_P(T_(W_i) s) and Δ_ℓ(s) = lim_𝒰 Δ_P,ℓ(T_(W_i) s), for ℓ prime, exist.
+- (a) For f with CA(finitely supported, f), f ≤ J_P, and every admissible s with finitely supported labels, f(T_(W_i) s) is bounded in i. Hence J(s) = lim_𝒰 J_P(T_(W_i) s) and Δ_ℓ(s) = lim_𝒰 Δ_P,ℓ(T_(W_i) s), for ℓ prime, exist; put Δ_ℓ = 0 for ℓ not prime.
 - (b) J(T(x, x′, ϑ)) = ϑ + G(d(F_P x, F_P x′), ϑ) for all finitely supported x, x′, on a common chain or not. Moreover GF(finitely supported, J, Δ) holds.
 
 Route:
@@ -1230,7 +1230,7 @@ Boundaries with neighbours:
 - `MeasureTheory.Measure.pi`, `ProbabilityTheory.iIndepFun`, `ProbabilityTheory.multivariateGaussian`, `ProbabilityTheory.IsGaussian`, `ProbabilityTheory.covarianceBilin`, `ProbabilityTheory.gaussianReal`, `MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto`; used in Layer 1.
 - `Real.binEntropy`, `Real.binEntropy_continuous`, `Setoid.comap`; used in 2.2 and 4.1.
 - `Real.continuous_negMulLog`, `IsCompact.ultrafilter_le_nhds`, `Ultrafilter.of`, `Filter.hyperfilter`, `Nat.cofinite_eq_atTop`; used in 3.4, 9.2, 10.2 and 11.4.
-- `Nat.pair`, `Nat.pair_eq_pair`, `Nat.divisors`, `padicValNat`; used in 4.1 and 11.2.
+- `Nat.pair`, `Nat.pair_eq_pair`, `Nat.left_le_pair`, `Nat.divisors`, `padicValNat`; used in 4.1, 5.4 and 11.2.
 - `IsFoelner` (`Mathlib/MeasureTheory/Group/FoelnerFilter.lean`), `Units.posSubgroup`, `MeasureTheory.Measure.count`; used in 11.2, whose multiplicative Følner sequences are Mathlib's Følner sequences for the positive rationals acting on ℚ.
 - `MeasureTheory.tendsto_integral_of_dominated_convergence`; used in 1.2 and 6.4.
 
@@ -1279,6 +1279,7 @@ Boundaries with neighbours:
 
 - 3.1–3.3: lattice systems, chain, tails, the log index and rank–nullity; used in Layer 6.
 - 4.1–4.3, 5.1, 5.3: closed systems, purity, local rank, scalar conditions, truncation and greatest closed lower bounds of decreasing families; used in Layer 6 and 7.2.
+- 4.4: the scaling flow, its group law, its commutation with sums, intersections, integer images and ⊕, and its preservation of rel; used in 6.5 and 7.2.
 - 4.5, 6.1: restriction of scalars and the closed system of a module of finite length; used in the Checks of 6.3.
 - 9.1–9.3: the reduction to a finite-mass system of mass 1 and the change of coefficient ring; used in 7.2.
 - 10.1: the closed system around a lattice system with chain and tails; used in 6.3.
