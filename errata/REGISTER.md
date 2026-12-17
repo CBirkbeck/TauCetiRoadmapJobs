@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15685 mistakes recorded on the board: 8810 misprints, 4134 errors, 2219 gaps, 522 unparsed bullets.
+15686 mistakes recorded on the board: 8810 misprints, 4134 errors, 2220 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -609,6 +609,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Définition et Proposition 4.4 (2), §4.1, pp. 443–444, proof on p. 444: the source says for strict normal crossings D the simplicial set Δ(D), built from a total order on the generic points of Supp(D), is independent of the order up to canonical isomorphism; it should be that Δ(D) depends on the chosen order; only its geometric realisation is independent of it, up to canonical homeomorphism; affects a stated result; in the plane the lines x = 0, y = 0, x = 1, ordered as listed or with the first two swapped, give non-isomorphic simplicial sets; the proof's gluing of the order-preserving permutations, said to be compatible with specialisation, fails there; 4.4 (4) involves the same order dependence; for strict D no later result is affected. Found by NormalizedLinksAndModelFunctions (target at #26497, 2026-12-07, target planning, each entry re-checked against the published text by an independent reader).
 - **Error** at Lemme 3.33 (1), §3.3, p. 442, and Définition et Proposition 4.6 (2), §4.1, pp. 445–446: the source says for étale V → U with simple toroidal pull-back, both projections of V ×_U V induce the same map of cones at stratum points where they agree; 4.6 (2) likewise for dual complexes; it should be that they agree only up to an automorphism of the cone permuting faces (resp. a vertex permutation of the dual complex), coinciding when the embedding downstairs is simple; affects a stated result; corrected for Lemme 3.33 in Abramovich–Caporaso–Payne, Ann. Sci. Éc. Norm. Supér. 48 (2015), Remark 6.1.6 and Example 6.1.7; 4.6 (2): same example, not named there; Corollaire 3.32 (1) also fails on it; as printed, 4.6 (3)–(4), 4.7, 4.8 and 4.10 are established only for strict divisors (4.6 (4) and 4.7 are incompatible in the example; 4.8 and 4.10 are not shown false). Found by NormalizedLinksAndModelFunctions (target at #26497, 2026-12-07, target planning, each entry re-checked against the published text by an independent reader).
+
+## AAC26
+
+- **Gap** at LSD/ClosedSubmoduleSystem.lean, the scalar condition at ℓ: the source says the condition for an arbitrary natural number ℓ; it should be require ℓ prime, since for ℓ = 4 no closed system satisfies it; affects nothing. Found by LatticeSystemsWithRealScalingAndPlaces (#37153 at dd65404, 2026-12-17, claude fable).
 
 ## AB07
 
