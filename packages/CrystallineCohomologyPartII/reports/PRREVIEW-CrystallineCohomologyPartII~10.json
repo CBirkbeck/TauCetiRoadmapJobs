@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomologyPartII~10",
+  "head": "b9f91cb617d461ba2d5af4ea21b9f5310a7ce36e",
+  "pr": 6668,
+  "folder": "CrystallineCohomologyPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 8768789. Checked: the pull request's title and description against the head (14 claims, all agree); §1.5's citation of SchemeAndStackFoundations §4.12a (i) against the supplier as repaired since 8768789 (statement unchanged, route gained locators); the 15 lines changed outside the folder; the dependency check (0 problems, no UPWARD or CYCLE); the automatic checks (all passed); elaboration of Suggested.lean (sorry the only warning). No seeded target lies in changed text. C01 and N01 carried from the previous review, in untouched text.",
+  "text": "7c7fff272f1c5caa",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b9f91cb617d461ba2d5af4ea21b9f5310a7ce36e",
+   "head": "a8e83b52bb873d5a0db5942429e729a424bab3c2",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "CrystallineCohomologyPartII"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "9d407aeddfe96ca3",
+   "to": "7c7fff272f1c5caa"
+  }
+ }
+}
