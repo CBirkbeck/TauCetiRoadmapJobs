@@ -1,0 +1,1432 @@
+{
+ "roadmap": "ExplicitConsequencesOfAbcPartII",
+ "title": "Explicit consequences of abc, part II",
+ "parent": "ExplicitConsequencesOfAbc",
+ "summary": "Consequences of the abc-type predicates of ExplicitConsequencesOfAbc with constants computed from theirs: k-full numbers and integers powerful outside an integer; linear relations between k-full numbers under Q, with 3-full numbers two apart and powerful numbers next to 3-full ones; the discriminant of a polynomial bounded by its Mahler measure, of ℚ(β) by the leading coefficient and the discriminant of a defining polynomial, a primitive element with small coefficients, and the discriminant of a field by heights of generators; the count of elements of bounded height in a number field, height gaps, and the radical bounded by heights; run-admissible functions and the run bound M_C; the local step at a prime and the run properties (R0)–(R4); powerful, power and square values of polynomials at consecutive integers and Büchi sequences, from P(C) and from S; asymptotic Fermat with coefficients over number fields of bounded degree from N, and Fermat's last theorem for large exponents from Q(1, K).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": 1,
+   "title": "k-full numbers and integers powerful outside an integer",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "IsKFull",
+     "statement": "A positive integer n is k-full when p^k ∣ n for every prime p ∣ n; 2-full numbers are powerful. (a) 1 is k-full, every positive integer is 1-full, k-full implies j-full for j ≤ k, products of k-full numbers are k-full and m^k is k-full for m ≥ 1. (b) If n is k-full, then rad(n)^k ≤ n.",
+     "hypotheses": [
+      "k a natural number",
+      "n a positive integer"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/ExplicitAbcConsequences.lean; P5/DiophantineApplications/AbcStatementSettings/QualitativeNaturalAbcPrimeCondition.lean"
+     },
+     "prerequisites": [
+      "mathlib:UniqueFactorizationMonoid.radical",
+      "mathlib:Nat.factorization"
+     ],
+     "api": [
+      {
+       "name": "IsKFull.mul",
+       "role": "lemma",
+       "statement": "Products of k-full numbers are k-full."
+      },
+      {
+       "name": "IsKFull.mono",
+       "role": "lemma",
+       "statement": "A k-full number is j-full for j ≤ k."
+      },
+      {
+       "name": "IsKFull.radical_pow_le",
+       "role": "lemma",
+       "statement": "rad(n)^k ≤ n for k-full n."
+      }
+     ],
+     "tests": [
+      {
+       "name": "seventy_two",
+       "kind": "computation",
+       "statement": "72 = 2³·3² is 2-full and not 3-full; rad(72)² = 36 ≤ 72."
+      },
+      {
+       "name": "eight_equality",
+       "kind": "degenerate",
+       "statement": "8 is 3-full with rad(8)³ = 8: equality in (b)."
+      },
+      {
+       "name": "twelve",
+       "kind": "non-example",
+       "statement": "12 is not 2-full: 3 divides 12 exactly once."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "IsPowerfulOutside",
+     "statement": "An integer m (0 and negatives allowed) is powerful outside an integer D when ℓ² ∣ m for every prime ℓ with ℓ ∣ m and ℓ ∤ D; powerful means powerful outside 1. (a) 0, ±1 are powerful outside every D, m is powerful outside D iff −m is, every m is powerful outside 0. (b) D ∣ D′ and m powerful outside D give m powerful outside D′. (c) For m ≠ 0, m is powerful iff abs(m) is 2-full. (d) If ord_ℓ(m) is even for every prime ℓ ∣ m with ℓ ∤ D, then m is powerful outside D; squares are powerful, and if c ≠ 0 and c·m is a square then m is powerful outside c.",
+     "hypotheses": [
+      "m, D integers"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/PowerfulValues.lean (powerful integers, 0 included); P5/CSV/SquareValueTests.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:IsSquare",
+      "mathlib:Int.natAbs"
+     ],
+     "api": [
+      {
+       "name": "IsPowerfulOutside.of_dvd",
+       "role": "lemma",
+       "statement": "Powerful outside D and D ∣ D′ give powerful outside D′."
+      },
+      {
+       "name": "IsPowerfulOutside.zero",
+       "role": "lemma",
+       "statement": "0 is powerful outside every D."
+      },
+      {
+       "name": "IsPowerfulOutside.of_isSquare_mul",
+       "role": "lemma",
+       "statement": "If c ≠ 0 and c·m is a square, m is powerful outside c."
+      }
+     ],
+     "tests": [
+      {
+       "name": "twelve_outside_three",
+       "kind": "computation",
+       "statement": "12 is powerful outside 3 but not powerful."
+      },
+      {
+       "name": "six_outside_two",
+       "kind": "non-example",
+       "statement": "6 is not powerful outside 2."
+      },
+      {
+       "name": "outside_zero",
+       "kind": "degenerate",
+       "statement": "Every integer is powerful outside 0; the statements below take D ≠ 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 2,
+   "title": "Sums of k-full numbers",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "kFull_linear_relation_bound",
+     "statement": "Under Q(ε, K) with ε > 0: if A, B, C, u, v, w are nonzero integers with gcd(u, v, w) = 1 and Au + Bv = Cw, and abs(u), abs(v), abs(w) are p-, q-, r-full with p, q, r ≥ 1, then X = max(abs(Au), abs(Bv), abs(Cw)) satisfies X^(1 − (1+ε)(1/p + 1/q + 1/r)) ≤ K·abs(ABC)^(2+ε).",
+     "hypotheses": [
+      "Q(ε, K) of ExplicitConsequencesOfAbc §2.2 with ε > 0",
+      "A, B, C, u, v, w nonzero integers, gcd(u, v, w) = 1, Au + Bv = Cw",
+      "p, q, r ≥ 1 with abs(u) p-full, abs(v) q-full, abs(w) r-full"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/IC/PrimeConditionCondition.lean, PowStrictBound.lean, ArithmeticExplicitInequalities2.lean, CastNonnegLeTrans.lean, NatAbsNatCast.lean; P5/DiophantineApplications/AbcStatementSettings/QualitativeNaturalAbcPrimeCondition.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ExplicitConsequencesOfAbc §2.2",
+      "mathlib:UniqueFactorizationMonoid.radical",
+      "mathlib:Int.gcd"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_eight_nine",
+       "kind": "compatibility",
+       "statement": "1 + 8 = 9 with (p, q, r) = (3, 100, 2): exponent 217/3000 and 9^(217/3000) ≈ 1.172 ≤ K, while Q(1/10, K) at the same triple gives K ≥ 9/6^1.1 ≈ 1.254."
+      },
+      {
+       "name": "gcd_needed",
+       "kind": "non-example",
+       "statement": "u = v = w = 2^(4N), A = B = 1, C = 2, (p, q, r) = (4, 4, 4), ε < 1/3: X = 2^(4N+1) is unbounded while abs(ABC) = 2."
+      },
+      {
+       "name": "all_one_full",
+       "kind": "degenerate",
+       "statement": "p = q = r = 1: the exponent −2 − 3ε is negative."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "threeFull_two_apart_le",
+     "statement": "Under Q(1/10, K): (a) if n ≥ 1 and n, n + 2 are 3-full, then n ≤ (5K)⁴; (b) if n ≥ 1 is powerful and m ≥ 1 is 3-full with abs(m − n) = 1, then n ≤ (K + 1)^14; (c) Q(1/10, K₉) gives (a) and (b) with K = K₉ = T₃(198) and with K = K′₉ = T₃(504), the published bounds (5·T₃(504))⁴ and (T₃(504) + 1)^14.",
+     "hypotheses": [
+      "Q(1/10, K) of ExplicitConsequencesOfAbc §2.2"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/ExplicitAbcConsequences.lean (the published bounds); P5/IC/PowStrictBound.lean, CastNonnegLeTrans.lean; P5/ExplicitAbcCorollaries/PrimrecConstants/ComputableGt.lean; P5/AbcPolynomialMethod/TowerConstants/AbcStatementTower.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:1.1",
+      "roadmap:ExplicitConsequencesOfAbc §2.1",
+      "roadmap:ExplicitConsequencesOfAbc §2.2"
+     ],
+     "api": [
+      {
+       "name": "powerful_next_to_threeFull_le",
+       "role": "lemma",
+       "statement": "Part (b)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "exponents",
+       "kind": "computation",
+       "statement": "767·4 = 3068 > 3000 and 217·14 = 3038 > 3000; 2^2.1 ≈ 4.287 < 5."
+      },
+      {
+       "name": "nine_eight",
+       "kind": "compatibility",
+       "statement": "n = 9, m = 8 satisfies (b) for every admissible K."
+      },
+      {
+       "name": "tower_values",
+       "kind": "computation",
+       "statement": "K₉ = T₃(12·9 + 90) = T₃(198) and K′₉ = T₃(36·9 + 180) = T₃(504)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 3,
+   "title": "Discriminants, Mahler measures and primitive elements",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "abs_discr_le_mahlerMeasure_pow",
+     "statement": "For every complex polynomial q of degree e ≥ 1: (a) abs(disc q) ≤ e^(2e)·𝓜(q)^(2e−2); (b) abs(disc q) ≤ 2^(e(e−1))·𝓜(q)^(2e−2). Both apply to q ∈ ℤ[X] through its image in ℂ[X].",
+     "hypotheses": [
+      "q ∈ ℂ[X] of degree e ≥ 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/CSV/CastRingHomMahlerMeasure.lean (the form (b)); the form (a) is ours"
+     },
+     "prerequisites": [
+      "mathlib:Polynomial.discr",
+      "mathlib:Polynomial.mahlerMeasure",
+      "mathlib:Polynomial.mahlerMeasure_eq_leadingCoeff_mul_prod_roots",
+      "mathlib:Matrix.det_vandermonde",
+      "tauceti:Polynomial.discr_eq_leadingCoeff_pow_mul_prod_roots_sub_sq",
+      "tauceti:Matrix.norm_det_le_prod_sum_norm_of_nonempty"
+     ],
+     "api": [
+      {
+       "name": "abs_discr_le_two_pow_mul_mahlerMeasure_pow",
+       "role": "lemma",
+       "statement": "The form (b)."
+      },
+      {
+       "name": "log_abs_discr_le",
+       "role": "lemma",
+       "statement": "log abs(disc q) ≤ 2e·log e + (2e − 2)·log 𝓜(q) for q ∈ ℤ[X] of degree e ≥ 1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "x_sq_add_one",
+       "kind": "computation",
+       "statement": "X² + 1: abs(disc) = 4 ≤ 16."
+      },
+      {
+       "name": "x_sq_sub_two",
+       "kind": "computation",
+       "statement": "X² − 2: 𝓜 = 2, abs(disc) = 8 ≤ 64."
+      },
+      {
+       "name": "degree_one",
+       "kind": "degenerate",
+       "statement": "e = 1: disc = 1 and both bounds equal 1."
+      },
+      {
+       "name": "x_sq_sub_one",
+       "kind": "compatibility",
+       "statement": "X² − 1: (b) gives 4 = abs(disc), an equality."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "log_abs_discr_adjoin_root_le",
+     "statement": "Let q ∈ ℤ[X] be primitive and irreducible of degree e ≥ 1 with leading coefficient a, and β a root of q in a number field F = ℚ(β). Then (a) D_F ≤ (e − 1)(e − 2)·log abs(a) + log abs(disc q), and (b) d_F ≤ e(e − 1)·h(β) + 2·log e.",
+     "hypotheses": [
+      "q ∈ ℤ[X] primitive, irreducible, of degree e ≥ 1, lc(q) = a",
+      "β ∈ F a root of q with F = ℚ(β)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/CSV/HboundIsIntegral.lean (the field discriminant against an integral power basis), CastRingHomMinpoly.lean; the route through the index formula is ours"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:DiophantineApproximationAndTranscendence §0.2",
+      "tauceti:TauCeti.NumberField.IntegralPrimitiveElement.discr_minpoly_eq_index_sq_mul_discr",
+      "tauceti:TauCeti.NumberField.IntegralPrimitiveElement.index_pos",
+      "tauceti:TauCeti.primitiveMinpoly_eq_of_irreducible",
+      "tauceti:TauCeti.log_mahlerMeasure_eq_mul_absLogHeight₁",
+      "mathlib:Polynomial.leadingCoeff_le_mahlerMeasure",
+      "mathlib:NumberField.discr"
+     ],
+     "api": [
+      {
+       "name": "discr_scaled_minpoly",
+       "role": "lemma",
+       "statement": "The monic minimal polynomial a^(e−1)·q(X/a) of aβ has discriminant a^((e−1)(e−2))·disc q."
+      }
+     ],
+     "tests": [
+      {
+       "name": "x_sq_add_one",
+       "kind": "computation",
+       "statement": "q = X² + 1: D_F = log 4 = log abs(disc q)."
+      },
+      {
+       "name": "two_x_sq_add_one",
+       "kind": "computation",
+       "statement": "q = 2X² + 1: disc q = −8 and F = ℚ(√−2) has discriminant −8: equality."
+      },
+      {
+       "name": "two_x_cube_sub_one",
+       "kind": "computation",
+       "statement": "q = 2X³ − 1: disc q = −108, the minimal polynomial X³ − 4 of 2β has discriminant −432, D_F = log 108 ≤ log 432."
+      },
+      {
+       "name": "degree_one",
+       "kind": "degenerate",
+       "statement": "e = 1: F = ℚ and D_F = 0."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "exists_primitive_element_add_mul_mem",
+     "statement": "Let L/K be a finite separable field extension of degree n with L = K(α, β), and S ⊆ K with more than n(n − 1)/2 elements. Then L = K(α + cβ) for some c ∈ S. In characteristic 0, if L = K(t₁, …, t_m), then L = K(t₁ + c₂t₂ + ⋯ + c_m·t_m) for some natural numbers c_k ≤ n(n − 1)/2.",
+     "hypotheses": [
+      "L/K finite separable of degree n",
+      "α, β ∈ L with L = K(α, β)",
+      "S ⊆ K with #S > n(n − 1)/2"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/CRH/HTcardExistsNatLeMulHeight.lean (the source's route to 3.4 through a primitive element with natural coefficients)"
+     },
+     "prerequisites": [
+      "mathlib:Field.primitive_element_iff_algHom_eq_of_eval'",
+      "mathlib:AlgHom.card",
+      "mathlib:IntermediateField.adjoin"
+     ],
+     "api": [
+      {
+       "name": "exists_primitive_element_sum_nat_mul",
+       "role": "lemma",
+       "statement": "The second statement, for m generators in characteristic 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sqrt_two_sqrt_three",
+       "kind": "computation",
+       "statement": "L = ℚ(√2, √3), α = √2, β = √3: c = 0 fails and c = 1 succeeds."
+      },
+      {
+       "name": "i_minus_i",
+       "kind": "characterisation",
+       "statement": "L = ℚ(i), α = i, β = −i: c = 1 is the one bad value, so S needs n(n − 1)/2 + 1 = 2 elements."
+      },
+      {
+       "name": "degree_one",
+       "kind": "degenerate",
+       "statement": "n = 1: S = {0} and L = K."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "log_abs_discr_le_of_logHeight₁_le",
+     "statement": "For a number field F of degree d, Σ ⊆ F generating F over ℚ and real J ≥ 1 with h_F(t) ≤ J on Σ: D_F ≤ c_gen(d)·J with c_gen(d) = d(d − 1)(2d³ − d² + d + 2); and c_gen(d) ≤ c_disc(d) = 2d²(d⁴ + d² + d) + d², so D_F ≤ c_disc(d)·J.",
+     "hypotheses": [
+      "a number field F of degree d ≥ 1",
+      "Σ ⊆ F with ℚ(Σ) = F",
+      "J ≥ 1 real with h_F(t) ≤ J for t ∈ Σ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/AsymptoticFermatCoefficients.lean (c_disc); P5/CRH/MvPolynomialNumberFieldCondition.lean, ArithmeticExplicitInequalities.lean, HTcardExistsNatLeMulHeight.lean, ComputableRange.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.3",
+      "roadmap:ExplicitConsequencesOfAbc §1.1",
+      "mathlib:IntermediateField.adjoin",
+      "mathlib:Height.logHeight₁",
+      "mathlib:Height.logHeight₁_add_le",
+      "mathlib:Height.logHeight₁_mul_le"
+     ],
+     "api": [
+      {
+       "name": "cGen_le_cDisc",
+       "role": "lemma",
+       "statement": "c_gen(d) ≤ c_disc(d) for every d."
+      },
+      {
+       "name": "exists_small_generating_subset",
+       "role": "lemma",
+       "statement": "Σ contains m ≤ log₂ d elements generating F."
+      }
+     ],
+     "tests": [
+      {
+       "name": "values",
+       "kind": "computation",
+       "statement": "c_gen(1), c_gen(2), c_gen(3) = 0, 32, 300 against c_disc = 7, 180, 1683."
+      },
+      {
+       "name": "gaussian",
+       "kind": "computation",
+       "statement": "F = ℚ(i), Σ = {i}, J = 1: D_F = log 4 ≤ 32."
+      },
+      {
+       "name": "j_ge_one_needed",
+       "kind": "non-example",
+       "statement": "J = 0 is allowed by the height condition at Σ = {i}, but D_F = log 4 > 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 4,
+   "title": "Elements of bounded height",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "ncard_setOf_logHeight₁_le",
+     "statement": "For a number field F of degree d and real J ≥ 0, {t ∈ F : h_F(t) ≤ J} is finite with at most B_TC(d, J) = d·(2⌊2^d·exp(J)⌋ + 1)^(d+1) elements; for natural J, B_TC(d, J) ≤ B(d, J) = 3^J·d·(2^(d+1)·9^(dJ) + 1)^(d+1).",
+     "hypotheses": [
+      "a number field F of degree d ≥ 1",
+      "J ≥ 0 real"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/AsymptoticFermatCoefficients.lean (B); P5/DC/CorollariesCondition2.lean, ComputableCondition.lean, LogHeightIcc.lean"
+     },
+     "prerequisites": [
+      "roadmap:DiophantineApproximationAndTranscendence §0.2",
+      "roadmap:DiophantineApproximationAndTranscendence §0.3",
+      "tauceti:TauCeti.finite_setOf_naiveHeight_le",
+      "tauceti:TauCeti.naiveHeight_le_two_pow_mul_mahlerMeasure",
+      "tauceti:TauCeti.log_mahlerMeasure_eq_mul_absLogHeight₁",
+      "tauceti:NumberField.absLogHeight₁_eq_div"
+     ],
+     "api": [
+      {
+       "name": "finite_setOf_logHeight₁_le",
+       "role": "lemma",
+       "statement": "The finiteness, stated with the bound (the cardinality of an infinite set is 0)."
+      },
+      {
+       "name": "countBound_le_sourceBound",
+       "role": "lemma",
+       "statement": "B_TC(d, J) ≤ B(d, J) for natural J."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rationals_one",
+       "kind": "computation",
+       "statement": "F = ℚ, J = 1: seven elements 0, ±1, ±2, ±1/2; B_TC(1, 1) = 121, B(1, 1) = 4107."
+      },
+      {
+       "name": "gaussian_zero",
+       "kind": "computation",
+       "statement": "F = ℚ(i), J = 0: five elements 0, ±1, ±i; B_TC(2, 0) = 1458 = B(2, 0)."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "le_absLogHeight₁_of_card_bound",
+     "statement": "(a) If every number field of degree e has at most B(e, 1) elements t with h_F(t) ≤ 1, then h(x) ≥ 1/g_B(d) with g_B(d) = (d + 1)(Σ_(e ≤ d) B(e, 1) + 1) for every nonzero x of infinite order in a number field of degree at most d. (b) For such x, h(x) ≥ λ(d)/d with λ(d) = log 2/(1 + Σ_(k ≤ d) k(2·4^k + 1)^k), Tau Ceti's constant for algebraic integers.",
+     "hypotheses": [
+      "B : ℕ → ℕ → ℕ bounding the counts at height 1 (for (a))",
+      "F a number field with [F : ℚ] ≤ d",
+      "x ∈ F, x ≠ 0, x not a root of unity"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/DC/CorollariesCondition2.lean, CorollariesCondition5.lean, ComputableCondition.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:ExplicitConsequencesOfAbc §1.1",
+      "tauceti:TauCeti.NumberField.Units.unitHeightLowerBound",
+      "tauceti:TauCeti.NumberField.Units.unitHeightLowerBound_le_logHeight₁_of_isIntegral",
+      "tauceti:TauCeti.exists_pos_forall_le_absLogHeight₁",
+      "mathlib:IsOfFinOrder"
+     ],
+     "api": [
+      {
+       "name": "le_absLogHeight₁_of_unitHeightLowerBound",
+       "role": "lemma",
+       "statement": "Part (b)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "source_gap_degree_one",
+       "kind": "computation",
+       "statement": "With the source's B, g_B(1) = 2·(0 + 4107 + 1) = 8216, against the true gap log 2 over ℚ."
+      },
+      {
+       "name": "lambda_one",
+       "kind": "computation",
+       "statement": "λ(1) = (log 2)/10."
+      },
+      {
+       "name": "no_uniform_gap",
+       "kind": "non-example",
+       "statement": "2^(1/n) has degree n and height (log 2)/n; 0 and roots of unity have height 0."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "radical_le_two_mul_sum_absLogHeight₁",
+     "statement": "Let x ∈ F ∖ {0, 1} and s a finite set of nonzero elements of F such that every v at which x or x − 1 is not a unit is one at which some z ∈ s is not a unit. Then rad_F(x) ≤ 2·Σ_(z ∈ s) h(z).",
+     "hypotheses": [
+      "F a number field",
+      "x ∈ F, x ≠ 0, 1",
+      "s ⊆ F finite, 0 ∉ s, covering the non-unit places of x and x − 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/CRH/MvPolynomialNumberFieldCondition.lean; P5/DC/CorollariesCondition2.lean"
+     },
+     "prerequisites": [
+      "roadmap:ExplicitConsequencesOfAbc §1.1",
+      "roadmap:ExplicitConsequencesOfAbc §1.2",
+      "roadmap:ExplicitConsequencesOfAbc §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "four",
+       "kind": "computation",
+       "statement": "F = ℚ, x = 4, s = {2, 3}: log 6 ≤ 2·log 6."
+      },
+      {
+       "name": "two",
+       "kind": "computation",
+       "statement": "F = ℚ, x = 2, s = {2}: log 2 ≤ 2·log 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 5,
+   "title": "Growth functions and the run bound",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "IsRunAdmissible",
+     "statement": "G : ℕ → ℕ is run-admissible when it is monotone and G(b) ≥ (b + 2)^(b+2); G′ lifts G when G is run-admissible and G′ ≥ G^[99]. For run-admissible G: (a) b < G(b); (b) G^[k] is run-admissible for k ≥ 1 and G^[i] ≤ G^[j] for i ≤ j; (c) every G′ lifting G satisfies G′ ≥ G^[2] ≥ G.",
+     "hypotheses": [
+      "G, G′ : ℕ → ℕ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/BuchiProblem.lean; P5/EffectiveFaltingsCosets/EffectiveSpecialisation/Bounded.lean"
+     },
+     "prerequisites": [
+      "mathlib:Nat.iterate",
+      "mathlib:Monotone"
+     ],
+     "api": [
+      {
+       "name": "Lifts",
+       "role": "definition",
+       "statement": "G′ lifts G."
+      },
+      {
+       "name": "IsRunAdmissible.iterate",
+       "role": "lemma",
+       "statement": "Iterates of positive order are run-admissible."
+      },
+      {
+       "name": "Lifts.iterate_two_le",
+       "role": "lemma",
+       "statement": "G′ ≥ G^[2] ≥ G."
+      }
+     ],
+     "tests": [
+      {
+       "name": "tower_function",
+       "kind": "computation",
+       "statement": "b ↦ (b + 2)^(b+2) is run-admissible."
+      },
+      {
+       "name": "identity",
+       "kind": "non-example",
+       "statement": "The identity G^[0] is not run-admissible."
+      },
+      {
+       "name": "iterate_99",
+       "kind": "characterisation",
+       "statement": "G^[99] lifts G."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "runBound",
+     "statement": "For C : ℕ⁴ → ℕ: step_C(b) = (b + 2)^(b+2) + (b + 1)·Σ_(e,H,d,n ≤ b) C(e, H, d, n), L_j = step_C^[99^j], M_C = L₅. (a) step_C is run-admissible; (b) L_j lifts L_i for i < j; (c) M_C is monotone and M_C(r) ≥ (r + 2)^(r+2) ≥ r + 1; (d) C ≤ C′ gives M_C ≤ M_C′.",
+     "hypotheses": [
+      "C : ℕ⁴ → ℕ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/BuchiProblem.lean (step_C and M_C as defined there); P5/CSV/NaiveHeightLE.lean; P5/NFB/CorollariesCondition3.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "mathlib:Nat.iterate"
+     ],
+     "api": [
+      {
+       "name": "runStep",
+       "role": "definition",
+       "statement": "step_C."
+      },
+      {
+       "name": "runLevel",
+       "role": "definition",
+       "statement": "L_j = step_C^[99^j]."
+      },
+      {
+       "name": "runLevel_lifts",
+       "role": "lemma",
+       "statement": "L_j lifts L_i for i < j."
+      },
+      {
+       "name": "runBound_mono",
+       "role": "lemma",
+       "statement": "C ≤ C′ gives M_C ≤ M_C′."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_constant",
+       "kind": "computation",
+       "statement": "C = 0: step_C(0) = 4, step_C(1) = 27."
+      },
+      {
+       "name": "at_two",
+       "kind": "computation",
+       "statement": "M_C(2) ≥ 4⁴ = 256."
+      },
+      {
+       "name": "box_at_zero",
+       "kind": "degenerate",
+       "statement": "The box sum at b = 0 is C(0, 0, 0, 0)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 6,
+   "title": "The local step and runs of values powerful outside an integer",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "valuation_eval_eq_valuation_sub",
+     "statement": "(a) For a discrete valuation ring R with fraction field K, p ∈ R[X] with lc(p)·disc(p) a unit and x ∈ K with p(x) = 0: x ∈ R, p′(x) is a unit, and ord p(y) = ord(y − x) for y ∈ R with ord(y − x) ≥ 1. (b) For a number field F, p ∈ ℤ[X], a root x ∈ F, D ≠ 0 with lc(p)·disc(p) ∣ D, v above ℓ ∤ D and an integer i with p(i) ≠ 0 powerful outside D: x is v-integral and ord_v(x − i) ≠ 1.",
+     "hypotheses": [
+      "R a discrete valuation ring with fraction field K (for (a))",
+      "F a number field, p ∈ ℤ[X], x ∈ F with p(x) = 0, D ≠ 0 with lc(p)·disc(p) ∣ D, v a finite prime of F above ℓ ∤ D (for (b))"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/CSV/ValuationValuationLeOne.lean, CorollariesCondition2.lean, SquareValueTests.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:IsDiscreteValuationRing",
+      "mathlib:Polynomial.resultant_deriv",
+      "mathlib:Polynomial.exists_mul_add_mul_eq_C_resultant",
+      "mathlib:Polynomial.binomExpansion",
+      "mathlib:IsDedekindDomain.HeightOneSpectrum"
+     ],
+     "api": [
+      {
+       "name": "isUnit_derivative_eval",
+       "role": "lemma",
+       "statement": "p′(x) is a unit when lc(p)·disc(p) is."
+      },
+      {
+       "name": "two_le_valuation_sub",
+       "role": "lemma",
+       "statement": "Part (b): ord_v(x − i) ≥ 1 implies ord_v(x − i) ≥ 2."
+      }
+     ],
+     "tests": [
+      {
+       "name": "gaussian_fifty",
+       "kind": "computation",
+       "statement": "p = X² + 1, x = i, D = 4, i = 7: p(7) = 50 is powerful outside 4 and ord_(2−i)(i − 7) = 2."
+      },
+      {
+       "name": "gaussian_five",
+       "kind": "non-example",
+       "statement": "p(2) = 5 is not powerful outside 4 and ord_(2−i)(i − 2) = 1."
+      },
+      {
+       "name": "nonintegral_root",
+       "kind": "non-example",
+       "statement": "p = 2X − 1, x = 1/2: lc(p) is not a unit at 2 and x is not 2-integral."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "RunProperty",
+     "statement": "(R0)_G: for g ≥ d ≥ 1, f ∈ ℤ[X] separable over ℚ with deg f ≤ g and coefficients ≤ g, F of degree d and x ∈ F with f(x) ≠ 0: (deg f − 1 − 1/(g + 1))·h(x) ≤ N_f(x) + d_F + G(g). (R1)_G: for g ≥ d ≥ 1, J ≤ g, F of degree d and x ∈ F with P_J(x) ≠ 0: (J − 2)·h(x) ≤ N_(P_J)(x) + d_F + G(g). (R2)_G: for J ≤ g, F with [F : ℚ] ≤ g, p ∈ ℤ[X], a root x ∈ F of p and D ≠ 0 with lc(p)·disc(p) ∣ D, if p(i) is nonzero and powerful outside D for all i < J, then (J/2 − 2)·h(x) ≤ log abs(D) + d_F + G(g).",
+     "hypotheses": [
+      "G : ℕ → ℕ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/CSV/NaiveHeightLE.lean, MaxIterateOne.lean, FinrankHcount.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:ExplicitConsequencesOfAbc §3.1",
+      "mathlib:NumberField.absLogHeight₁",
+      "mathlib:NumberField.discr"
+     ],
+     "api": [
+      {
+       "name": "RunProperty0",
+       "role": "definition",
+       "statement": "(R0)_G."
+      },
+      {
+       "name": "RunProperty1",
+       "role": "definition",
+       "statement": "(R1)_G."
+      },
+      {
+       "name": "RunProperty2",
+       "role": "definition",
+       "statement": "(R2)_G."
+      },
+      {
+       "name": "RunProperty2.mono",
+       "role": "lemma",
+       "statement": "Each property is monotone in G."
+      }
+     ],
+     "tests": [
+      {
+       "name": "short_runs",
+       "kind": "degenerate",
+       "statement": "(R1) with J ≤ 2 and (R2) with J ≤ 4 hold for every G."
+      },
+      {
+       "name": "instance_of_P",
+       "kind": "compatibility",
+       "statement": "(R0)_G is P(C) at H = n = g with G(g) in place of C(deg f, g, d, g)."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "runProperty1_of_polyValuePredicate",
+     "statement": "(a) P(C) and G ≥ step_C give (R0)_G. (b) (R0)_G and G′ lifting G give (R1)_(G′).",
+     "hypotheses": [
+      "C : ℕ⁴ → ℕ with P(C) of ExplicitConsequencesOfAbc §3.1 (for (a))",
+      "G run-admissible, G′ lifting G (for (b))"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/CSV/NaiveHeightLE.lean, MaxIterateOne.lean, RangeMemRange.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:6.2",
+      "roadmap:ExplicitConsequencesOfAbc §3.1"
+     ],
+     "api": [
+      {
+       "name": "runProperty0_of_polyValuePredicate",
+       "role": "lemma",
+       "statement": "Part (a)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "coefficients_P3",
+       "kind": "computation",
+       "statement": "P₃ = X³ − 3X² + 2X: 1 + 3 + 2 = 6 = 3!."
+      },
+      {
+       "name": "empty_product",
+       "kind": "degenerate",
+       "statement": "J = 0: P₀ = 1 and (R1) holds trivially."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "runProperty2_of_runProperty1",
+     "statement": "(R1)_G and G′ lifting G give (R2)_(G′).",
+     "hypotheses": [
+      "G run-admissible, G′ lifting G"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/CSV/CorollariesCondition2.lean, FinrankHcount.lean, SquareValueTests.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:6.1",
+      "target:6.2",
+      "roadmap:ExplicitConsequencesOfAbc §1.1",
+      "roadmap:ExplicitConsequencesOfAbc §1.2"
+     ],
+     "api": [
+      {
+       "name": "countingFunction_prod_le",
+       "role": "lemma",
+       "statement": "N_(P_J)(x) ≤ log abs(D) + Σ_(i<J) h(x − i)/2 under the hypotheses of (R2)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "linear_example",
+       "kind": "computation",
+       "statement": "p = 2X − 1, x = 1/2, D = 2, J = 2: N_(P₂)(1/2) = log 2 = log abs(D)."
+      },
+      {
+       "name": "absorption",
+       "kind": "computation",
+       "statement": "(g/2)·log(2g) ≤ g² ≤ G(g) for every g."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 7,
+   "title": "Mahler measures of polynomials with long runs",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "runProperty3_of_runProperty2",
+     "statement": "(R3)_G: for every r, primitive p ∈ ℤ[X] with deg p ≤ r and disc(p) ≠ 0 and nonzero c ∣ r!, if p(i) is nonzero and powerful outside c·lc(p)·disc(p) for all i < G(r), then 𝓜(p) ≤ G(r). (R2)_G and G′ lifting G give (R3)_(G′).",
+     "hypotheses": [
+      "G run-admissible, G′ lifting G"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/CSV/LiftCondition2.lean, CastRingHomMinpoly.lean, CastRingHomMahlerMeasure.lean, HboundIsIntegral.lean, SquareValueTests.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:5.1",
+      "target:6.2",
+      "roadmap:DiophantineApproximationAndTranscendence §0.2",
+      "mathlib:Polynomial.mahlerMeasure_mul",
+      "mathlib:Polynomial.leadingCoeff_le_mahlerMeasure",
+      "mathlib:Polynomial.IsPrimitive",
+      "mathlib:PerfectField.separable_iff_squarefree",
+      "mathlib:Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map",
+      "tauceti:TauCeti.primitiveMinpoly"
+     ],
+     "api": [
+      {
+       "name": "RunProperty3",
+       "role": "definition",
+       "statement": "(R3)_G."
+      },
+      {
+       "name": "log_mahlerMeasure_le_mul_absLogHeight₁",
+       "role": "lemma",
+       "statement": "log 𝓜(p) ≤ deg(p)·h(β) for a primitive squarefree p and a root β of largest height."
+      }
+     ],
+     "tests": [
+      {
+       "name": "r_one",
+       "kind": "computation",
+       "statement": "r = 1: J = 6r² + 6 = 12 ≤ 27 ≤ G(1), and the coefficient 3r² − 2r = 1 < J/2 − 2 = 4."
+      },
+      {
+       "name": "index_fits",
+       "kind": "computation",
+       "statement": "6r² + r + 6 ≤ (r + 2)^(r+2): 13 ≤ 27 at r = 1, 32 ≤ 256 at r = 2."
+      },
+      {
+       "name": "constant",
+       "kind": "degenerate",
+       "statement": "deg p = 0: p = ±1 and 𝓜 = 1."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "runProperty4_of_runProperty3",
+     "statement": "(R4)_G: for every r, primitive p ∈ ℤ[X] with 1 ≤ deg p ≤ r and disc(p) ≠ 0 and nonzero c ∣ r!, the values p(i), i < G(r), are not all powerful outside c·lc(p)·disc(p). (R3)_G and G′ lifting G give (R4)_(G′).",
+     "hypotheses": [
+      "G run-admissible, G′ lifting G"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/CSV/HdiscAddBound.lean, SquareValueTests.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:5.1",
+      "target:7.1",
+      "tauceti:Polynomial.discr_comp_X_add_C",
+      "mathlib:Polynomial.card_roots'",
+      "mathlib:Polynomial.mahlerMeasure_eq_leadingCoeff_mul_prod_roots"
+     ],
+     "api": [
+      {
+       "name": "RunProperty4",
+       "role": "definition",
+       "statement": "(R4)_G."
+      },
+      {
+       "name": "isPrimitive_comp_X_add_C",
+       "role": "lemma",
+       "statement": "Translation preserves primitivity, degree and leading coefficient."
+      }
+     ],
+     "tests": [
+      {
+       "name": "block_room",
+       "kind": "computation",
+       "statement": "r = 1, B = 27: (B + 2)³ = 24389 ≥ (r + 1)(3B + 1) = 164."
+      },
+      {
+       "name": "constant_excluded",
+       "kind": "non-example",
+       "statement": "p = 1 has only the powerful value 1, so 1 ≤ deg p is needed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 8,
+   "title": "Powerful, power and square values, and Büchi sequences",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "not_forall_isPowerful_eval",
+     "statement": "Under (R4)_G: for r ≥ 1 and f ∈ ℤ[X] monic of degree r and separable over ℚ, f(0), …, f(G(r) − 1) are not all powerful.",
+     "hypotheses": [
+      "G with (R4)_G",
+      "f ∈ ℤ[X] monic, separable over ℚ, of degree r ≥ 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/PowerfulValues.lean; P5/CSV/Corollaries.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:7.2",
+      "mathlib:Polynomial.Monic.isPrimitive"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "x_squared",
+       "kind": "non-example",
+       "statement": "X² has powerful values everywhere and is not separable."
+      },
+      {
+       "name": "x_sq_add_two",
+       "kind": "computation",
+       "statement": "X² + 2 already fails at 0."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "exists_sq_eq_add_sq_of_secondDiff",
+     "statement": "Under (R4)_G: for M ≥ G(2) and x : ℕ → ℤ with x(i + 2)² − 2x(i + 1)² + x(i)² = 2 for i + 2 < M, there is c ∈ ℤ with x(i)² = (i + c)² for i < M. If G(2) ≥ 2 and (x + i)² + a is a square for all i < G(2), then a = 0.",
+     "hypotheses": [
+      "G with (R4)_G",
+      "M ≥ G(2)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/SquareValues.lean; FC/BuchiBridge.lean (the second form); P5/CSV/Corollaries.lean, AddGt.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:8.1"
+     ],
+     "api": [
+      {
+       "name": "eq_zero_of_forall_isSquare_add",
+       "role": "lemma",
+       "statement": "The second form (Büchi's problem)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "buchi_run_four",
+       "kind": "computation",
+       "statement": "6², 23², 32², 39²: second differences 2, not (i + c)², so G(2) ≥ 5; quadratic X² + 492X + 36."
+      },
+      {
+       "name": "shifted_squares",
+       "kind": "compatibility",
+       "statement": "x(i) = i + 7 satisfies the recurrence with c = 7."
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "eq_X_add_C_pow_of_forall_eval_pow",
+     "statement": "Under (R4)_G: for r ≥ 1 and f ∈ ℤ[X] monic of degree r with f(i) an r-th power of an integer for every i < G(r), f = (X + c)^r for some c ∈ ℤ.",
+     "hypotheses": [
+      "G with (R4)_G",
+      "f ∈ ℤ[X] monic of degree r ≥ 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/MonicPowerValues.lean; P5/CSV/EqOrLtCoeff.lean, HpPrime.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:7.2",
+      "mathlib:Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map",
+      "mathlib:UniqueFactorizationMonoid.factors"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mixed_exponents",
+       "kind": "computation",
+       "statement": "f = X²(X + 1), r = 3: g = X(X + 1) with exponents 2, 1 < 3."
+      },
+      {
+       "name": "perfect_power",
+       "kind": "compatibility",
+       "statement": "f = (X + 3)^r takes r-th power values everywhere."
+      },
+      {
+       "name": "degree_one",
+       "kind": "degenerate",
+       "statement": "r = 1: every monic f of degree 1 is X + c."
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "theorem",
+     "name": "not_forall_isSquare_eval_of_separable",
+     "statement": "Let (R4)_G hold, G′ ≥ G and G′(r) ≥ r + 1 for all r. (a) For r ≥ 1 and f ∈ ℚ[X] separable of degree r, f(0), …, f(G′(r) − 1) are not all squares in ℚ. (b) For g ∈ ℚ[X] separable of degree 3 and a, b ∈ ℚ with b ≠ 0, the values g(a + bi), i < G′(3), are not all squares in ℚ.",
+     "hypotheses": [
+      "G with (R4)_G",
+      "G′ ≥ G with G′(r) ≥ r + 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/SeparableSquareValues.lean, CubicSquareProgressions.lean; P5/CSV/InjectiveAlgebraMap.lean, SeparableEvalComp.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:7.2",
+      "mathlib:IsFractionRing.exists_sq_mul_squarefree",
+      "mathlib:Rat.isSquare_intCast_iff",
+      "mathlib:Polynomial.card_roots'",
+      "tauceti:TauCeti.discr_C_mul"
+     ],
+     "api": [
+      {
+       "name": "not_forall_isSquare_eval_cubic_progression",
+       "role": "lemma",
+       "statement": "Part (b)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "linear",
+       "kind": "computation",
+       "statement": "f = X: squares at 0 and 1, not at 2."
+      },
+      {
+       "name": "square_polynomial",
+       "kind": "non-example",
+       "statement": "(X + 1)² is not separable and takes square values everywhere."
+      },
+      {
+       "name": "squarefree_part",
+       "kind": "computation",
+       "statement": "λ = 12 = 3·2² gives c = 3."
+      }
+     ]
+    },
+    {
+     "id": "8.5",
+     "kind": "theorem",
+     "name": "not_forall_isSquare_eval_of_not_isSquare",
+     "statement": "Let M : ℕ → ℕ be monotone with no separable f ∈ ℚ[X] of degree r ≥ 1 taking square values at all of 0, …, M(r) − 1. Then no f ∈ ℚ[X] of degree ≤ r that is not a square in ℚ[X] takes square values at all of 0, …, (r + 1)(M(r) + 1) − 1.",
+     "hypotheses": [
+      "M : ℕ → ℕ monotone with the conclusion of 8.4(a)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/SquareValues.lean; P5/CSV/Corollaries.lean"
+     },
+     "prerequisites": [
+      "target:8.4",
+      "mathlib:exists_sq_mul_squarefree",
+      "mathlib:PerfectField.separable_iff_squarefree"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant",
+       "kind": "degenerate",
+       "statement": "r = 0: a non-square constant fails at 0."
+      },
+      {
+       "name": "square_times_linear",
+       "kind": "computation",
+       "statement": "f = X²(X + 2): e = X and t = X + 2."
+      }
+     ]
+    },
+    {
+     "id": "8.6",
+     "kind": "definition",
+     "name": "IsBuchiSequence",
+     "statement": "For x ∈ ℤ and M ≥ 2, a Büchi sequence of length M for x is u : ℕ → ℤ with u(i) a square for i < M, u(1) − u(0) = 2x + 1 and u(i + 2) − 2u(i + 1) + u(i) = 2 for i + 2 < M. Under (R4)_G, for M ≥ max(G(2), 2) and x, y, z ∈ ℤ: (a) y = x² iff some Büchi sequence u of length M for x has u(0) = y; (b) xy = z iff there are Büchi sequences u, v, w of length M for x + y, x, y with u(0) = v(0) + w(0) + 2z.",
+     "hypotheses": [
+      "G with (R4)_G for the theorems",
+      "M ≥ max(G(2), 2)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/BuchiSquaringDefinable.lean, BuchiMultiplicationDefinable.lean; P5/DC/BuchiDefinesSquaring.lean, MaxCondition2.lean, LeRfl.lean"
+     },
+     "prerequisites": [
+      "target:8.2",
+      "mathlib:IsSquare"
+     ],
+     "api": [
+      {
+       "name": "eq_sq_iff_exists_isBuchiSequence",
+       "role": "lemma",
+       "statement": "Part (a)."
+      },
+      {
+       "name": "mul_eq_iff_exists_isBuchiSequence",
+       "role": "lemma",
+       "statement": "Part (b)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "squares_from_three",
+       "kind": "computation",
+       "statement": "x = 3: u(i) = (3 + i)² and u(0) = 9."
+      },
+      {
+       "name": "product",
+       "kind": "computation",
+       "statement": "x = 2, y = 3, z = 6: 25 = 4 + 9 + 2·6."
+      },
+      {
+       "name": "length_one",
+       "kind": "degenerate",
+       "statement": "M = 1 is excluded: the definition uses u(1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 9,
+   "title": "The run bound from the predicates",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "runBound_of_polyValuePredicate",
+     "statement": "If P(C) holds, then (R4) holds for every L_j with j ≥ 4, and with G = M_C: monic separable f ∈ ℤ[X] of degree r ≥ 1 has non-powerful values among 0, …, M_C(r) − 1; 8.2 and 8.6 hold for every M ≥ M_C(2); 8.3 holds with M_C; separable f ∈ ℚ[X] of degree r ≥ 1 has a non-square value among 0, …, M_C(r) − 1 and separable cubics on progressions of length M_C(3); non-squares of degree ≤ r have a non-square value among 0, …, (r + 1)(M_C(r) + 1) − 1.",
+     "hypotheses": [
+      "C : ℕ⁴ → ℕ with P(C) of ExplicitConsequencesOfAbc §3.1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/BuchiProblem.lean, PowerfulValues.lean, MonicPowerValues.lean, SeparableSquareValues.lean, CubicSquareProgressions.lean, SquareValues.lean; P5/NFB/ComputableJump.lean, CorollariesCondition3.lean"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:6.3",
+      "target:6.4",
+      "target:7.1",
+      "target:7.2",
+      "target:8.1",
+      "target:8.2",
+      "target:8.3",
+      "target:8.4",
+      "target:8.5",
+      "target:8.6",
+      "roadmap:ExplicitConsequencesOfAbc §3.1"
+     ],
+     "api": [
+      {
+       "name": "runProperty4_runLevel",
+       "role": "lemma",
+       "statement": "(R4) for L_j, j ≥ 4."
+      }
+     ],
+     "tests": [
+      {
+       "name": "length_at_least_two",
+       "kind": "computation",
+       "statement": "M_C(2) ≥ 256 ≥ 2."
+      },
+      {
+       "name": "source_length",
+       "kind": "compatibility",
+       "statement": "The source's length max(M_C(2), 2) equals M_C(2)."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "runBound_of_numberFieldPredicate",
+     "statement": "If S(d, 1/(t + 1), C₅(d, t)) holds for all d ≥ 1 and t, then P(C) holds with C(e, H, d, n) = C₅(d, D_pol(e, H, n)) + C_pol(e, H, n), and 9.1 applies to this C, the source's constant.",
+     "hypotheses": [
+      "S(d, 1/(t + 1), C₅(d, t)) of ExplicitConsequencesOfAbc §2.3 for all d ≥ 1 and t"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/BuchiProblem.lean (the constant and the run bound); P5/NFB/CorollariesCondition3.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "roadmap:ExplicitConsequencesOfAbc §2.1",
+      "roadmap:ExplicitConsequencesOfAbc §2.3",
+      "roadmap:ExplicitConsequencesOfAbc §3.2",
+      "roadmap:ExplicitConsequencesOfAbc §3.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "index",
+       "kind": "compatibility",
+       "statement": "The constant passed to S is C₅(d, D_pol(e, H, n)), at the index D_pol."
+      },
+      {
+       "name": "tower",
+       "kind": "computation",
+       "statement": "C₅(d, n) = T_(100(d+1))(d + n)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 10,
+   "title": "Asymptotic Fermat with coefficients",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "asymptoticFermat_coeff_of_N",
+     "statement": "Let d ≥ 1, A(e), c(e) ≥ 0 (0 ≤ e ≤ d) with N(e, 1, A(e)) and the bound of 3.4 with c(e) for 1 ≤ e ≤ d, and g(d) > 0 a height gap in degree ≤ d. With S_d = Σ_(e≤d)(A(e) + c(e)), R_d = 2(5 + S_d + S_d²·d), C_F(d) = R_d·g(d) + R_d + 1: for F with [F : ℚ] ≤ d, a, b ∈ F with ab ≠ 0, x, y ∈ F and n ≥ C_F(d)·(1 + h(a) + h(b)), a·xⁿ + b·yⁿ = 1 implies xy = 0 or x, y both roots of unity.",
+     "hypotheses": [
+      "d ≥ 1",
+      "A(e), c(e) ≥ 0 with N(e, 1, A(e)) of ExplicitConsequencesOfAbc §2.3 and D_F ≤ c(e)·J for generating sets of height ≤ J, 1 ≤ e ≤ d",
+      "g(d) > 0 with h(x) ≥ 1/g(d) for nonzero x of infinite order in degree ≤ d"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/AsymptoticFermatCoefficients.lean; P5/DC/CastNonneg.lean, CorollariesCondition2.lean, IccFilter2.lean, ComputableCondition.lean; P5/DiophantineApplications/ExplicitConsequences/MultiplesSquaresAndPowers.lean"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:4.3",
+      "roadmap:ExplicitConsequencesOfAbc §1.1",
+      "roadmap:ExplicitConsequencesOfAbc §2.3",
+      "mathlib:IntermediateField.adjoin",
+      "mathlib:IsOfFinOrder"
+     ],
+     "api": [
+      {
+       "name": "fermatConstant",
+       "role": "definition",
+       "statement": "C_F(d) from A, c and g."
+      }
+     ],
+     "tests": [
+      {
+       "name": "eisenstein_units",
+       "kind": "non-example",
+       "statement": "In ℚ(√−3), x = (1 + √−3)/2, y = (1 − √−3)/2 have xⁿ + yⁿ = 1 for n ≡ 1 (mod 6) and are roots of unity."
+      },
+      {
+       "name": "pythagorean",
+       "kind": "computation",
+       "statement": "(3/5)² + (4/5)² = 1 over ℚ has n = 2, below C_F(1)."
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "fermatLastTheoremFor_of_Q",
+     "statement": "(a) Under the hypotheses of 10.1, xⁿ + yⁿ = 1 in F with [F : ℚ] ≤ d and n ≥ C_F(d) implies xy = 0 or x, y both roots of unity. (b) If Q(1, K) holds, Fermat's last theorem holds for every n ≥ 3R + 1, R = 2(5 + L + L²), L = log max(1, K); in particular TauCeti.AsymptoticFermat holds.",
+     "hypotheses": [
+      "the hypotheses of 10.1 (for (a))",
+      "Q(1, K) of ExplicitConsequencesOfAbc §2.2 (for (b))"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/AsymptoticFermat.lean; P5/DC/CorollariesCondition2.lean"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "roadmap:ExplicitConsequencesOfAbc §2.2",
+      "roadmap:ExplicitConsequencesOfAbc §2.3",
+      "mathlib:FermatLastTheoremFor",
+      "mathlib:Rat.logHeight₁_eq_log_max",
+      "tauceti:TauCeti.AsymptoticFermat"
+     ],
+     "api": [
+      {
+       "name": "asymptoticFermat_of_Q",
+       "role": "lemma",
+       "statement": "Q(1, K) implies TauCeti.AsymptoticFermat."
+      }
+     ],
+     "tests": [
+      {
+       "name": "k_one",
+       "kind": "computation",
+       "statement": "K = 1: L = 0, R = 10, Fermat's last theorem for every n ≥ 31."
+      },
+      {
+       "name": "rational_roots_of_unity",
+       "kind": "characterisation",
+       "statement": "The roots of unity of ℚ are ±1, and xⁿ + yⁿ ∈ {0, ±2} for x, y ∈ {±1}."
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "asymptoticFermat_coeff_published",
+     "statement": "If N(e, 1, A₅(e, 0)) holds for every e ≥ 1, with A₅(e, 0) = T₂(5000·2^e), then 10.1 and 10.2(a) hold with A(e) = T₂(5000·2^e), c = c_disc and g = g_B for the B of 4.1.",
+     "hypotheses": [
+      "N(e, 1, A₅(e, 0)) of ExplicitConsequencesOfAbc §2.3 for every e ≥ 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/AsymptoticFermatCoefficients.lean, AsymptoticFermat.lean"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:4.1",
+      "target:4.2",
+      "target:10.1",
+      "target:10.2",
+      "roadmap:ExplicitConsequencesOfAbc §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_value",
+       "kind": "computation",
+       "statement": "A₅(e, 0) = T₂(2500·2^e·2) = T₂(5000·2^e)."
+      },
+      {
+       "name": "degree_zero_term",
+       "kind": "degenerate",
+       "statement": "c_disc(0) = 0, so the term e = 0 of S_d is A(0)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ExplicitConsequencesOfAbc",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§3.1",
+    "§3.2",
+    "§3.3"
+   ],
+   "what": "The parent: h_fin and h_∞ and the height inequalities, the norm sums of valuations, rad_F, the towers and the constants K_n, K′_n, C₅, A₅, the predicates Q, Q±, S, N and P(C) with N_f, the constants D_pol and C_pol, and the reduction from S to P."
+  },
+  {
+   "roadmap": "DiophantineApproximationAndTranscendence",
+   "sections": [
+    "§0.2",
+    "§0.3"
+   ],
+   "what": "The Mahler measure of an algebraic number, log M = deg·h, the comparison of the naive height with M, the independence of h from the field, and the count of algebraic numbers of bounded degree and naive height."
+  }
+ ],
+ "consumers": [],
+ "gaps": []
+}
