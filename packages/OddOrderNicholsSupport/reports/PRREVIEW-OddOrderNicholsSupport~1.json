@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-OddOrderNicholsSupport~1",
+  "head": "613631eeda4922d7a013e2ca6dbe81c0fcccc1e2",
+  "pr": 6835,
+  "folder": "OddOrderNicholsSupport",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. All 12 sampled sections checked against AHV arXiv:2411.02304v1 (PDF text); 16 supplier citations resolved on main or at open heads; adversarial table with computed values; Suggested.lean elaborated (three sorry warnings only) and one-tactic probe run (all three theorems close by simp); dependency check 0 problems; automatic checks all passed, none set aside. Scope flagged: headline source is an unpublished preprint.",
+  "text": "fff1b34be9a41104",
+  "supplier_gaps": "add"
+ }
+}
