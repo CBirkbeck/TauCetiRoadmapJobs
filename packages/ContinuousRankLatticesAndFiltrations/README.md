@@ -20,14 +20,14 @@ Guide to the layers below:
 - Layers 3–8 are the filtration strand: filtrations and their operations, bivariate survival functions and the joint rank measure, the distance and moments, completeness and density, convolution, and integrated degrees.
 - Layers 9–13 are the submodule-system strand: submodule systems, measured and finite-mass systems, quotients, ultraproducts and completions, constructions of finite-mass systems, and the coordinate algebra with independence.
 
-The two strands are independent. Each uses only Layers 1–2.
+The two strands are independent. Each uses only Layers 1–2, apart from one Check of 10.3, which applies 3.4 to power maps.
 
 ## Conventions
 
 - **Lattices.** ⊔ and ⊓ are join and meet, and ⊥ and ⊤ the least and greatest elements when they exist. "Increasing" and "decreasing" are weak. A family is directed if every two members have a common upper bound in it, and codirected dually.
 - **Rank quantities.** On a real-valued lattice, rel(a, b) = val(a) − val(a ⊓ b) and rd(a, b) = val(a ⊔ b) − val(a ⊓ b) = rel(a, b) + rel(b, a). On a continuous rank lattice, val(⊤) is the total rank.
 - **Index types and matrices.** ι, κ, ρ and J are finite types, and W^ι is the R-module of functions ι → W.
-  - A κ × ι matrix t over a commutative ring R acts by (t·x)_k = Σ_i t_ki·x_i. As an R-linear map W^ι → W^κ this is the sum over i of t_ki times the i-th projection, built from Mathlib `LinearMap.pi` and `LinearMap.proj`; in the Lean file it is `matrixAct`. Mathlib's `Matrix.mulVec` covers only W = R, where the two agree.
+  - A κ × ι matrix t over a commutative ring R acts by (t·x)_k = Σ_i t_ki·x_i. As an R-linear map W^ι → W^κ this is the sum over i of t_ki times the i-th projection, built from Mathlib `LinearMap.pi` and `LinearMap.proj`; in the Lean file it is `matrixAct`. Mathlib's `Matrix.mulVec` covers only W = R, where the two agree. For square matrices, κ = ι with decidable equality on ι, `matrixAct t` is the action of t through Mathlib's scoped instance `Matrix.Module.matrixModule` of ι × ι matrices on ι → W (`Matrix.Module.smul_apply`); the roadmap uses rectangular matrices, so it keeps `matrixAct`.
   - tA is the image of a submodule A, and t⁻¹B is the preimage of B.
   - A formalisation may index the families Sub(ι) by all types. Every axiom and theorem here concerns finite ones.
 - **Values.** Relative sizes take values in [0, ∞], with 0·∞ = 0. Ranks, val, moments and pairings are real.
@@ -44,7 +44,7 @@ The two strands are independent. Each uses only Layers 1–2.
   - a joint rank measure is a measure satisfying `IsJointRankMeasure`, and moments are integrals against it; the distance is `filtrationDist`, defined by the formula of 5.1, and the completeness statement takes a metric on the filtrations tied to it, whose existence is the theorem of 5.3;
   - a submodule system is a family D(ι) of sets of submodules of W^ι, indexed by all types ι of the lowest universe, with the axioms required for finite ι (`IsSubmoduleSystem`), and `distLattice` is the sublattice of distinguished subspaces of W^ι; morphisms and congruence preorders are families of maps and relations on all submodules, with the conditions required on distinguished ones (`IsSystemHom`, `IsCongruencePreorder`); a relative size is defined on all pairs of submodules, with its axioms required on distinguished ones (`IsMeasuredSystem`, `IsFiniteMassSystem`).
 
-  Every headline statement is in the Lean file. The other targets, their Checks and the worked examples are not restated there.
+  Every headline statement is in the Lean file, apart from rank–nullity in a measured system (10.2), which follows from three of the axioms of 10.1. The other targets, their Checks and the worked examples are not restated there.
 
 ## Layer 1: Real-valued lattices and the rank distance
 
@@ -137,7 +137,7 @@ Route:
 
 ### 1.4 Classical continuous rank lattices
 
-- (a) *Modules of finite length.* Let V be a module of finite length over a ring. Its submodules, with val(A) the length of A, form a continuous rank lattice of total rank the length of V. Over a division ring K and a finite-dimensional V, val is the dimension. Normalised dimension dim/dim V gives total rank 1.
+- (a) *Modules of finite length.* Let V be a module of finite length over a ring. Its submodules, with val(A) the length of A, form a continuous rank lattice of total rank the length of V. Over a division ring K and a finite-dimensional V, val is the dimension. For V ≠ 0, normalised dimension dim/dim V gives total rank 1.
 - (b) *Measure algebras.* For every measure μ, consider the separation quotient of Tau Ceti `TauCeti.FiniteMeasuredSets μ` with val the real measure. It is a real-valued lattice whose rank distance is its metric. If μ is finite, the class of the whole space is its greatest element, and it is a continuous rank lattice of total rank μ.real(univ).
 - (c) *Projections of a finite von Neumann algebra.* Let M be a von Neumann algebra with a faithful normal tracial state τ. Its projections, with val = τ, form a continuous rank lattice of total rank 1. For a II₁ factor and its trace, val takes every value in [0, 1].
 
@@ -145,11 +145,11 @@ Route:
 
 - (a) Modularity of length comes from the exact sequence 0 → A ∩ B → A × B → A + B → 0 and Mathlib `Module.length_eq_add_of_exact`. Strict monotonicity holds because a proper inclusion of submodules of finite length raises the length (`Submodule.height_strictMono`). Conditions (iii) and (iv) hold because monotone sequences of submodules of a module of finite length are eventually constant.
 - (b) The order on the quotient is inclusion up to null sets (`TauCeti.FiniteMeasuredSets.mk_le_mk_iff`), joins and meets are unions and intersections, and (i) is `MeasureTheory.measure_union_add_inter`. If [A] < [B] then μ(B ∖ A) > 0, which gives (ii). For (iii), replace A_n by A₀ ∪ ⋯ ∪ A_n, which is equal up to null sets. The union then has finite measure equal to the limit, by continuity from below. Condition (iv) holds by continuity from above.
-- (c) Condition (i) holds because p ∨ q − p and q − p ∧ q are Murray–von Neumann equivalent (Kaplansky's parallelogram law, VonNeumannAlgebras Layer 2) and τ is tracial. Condition (ii) is faithfulness. For (iii), the join of an increasing sequence of projections is its strong limit (Vigier's theorem, VonNeumannAlgebras Layer 2), and normality (VonNeumannAlgebras V4.Normality) gives τ(⨆ p_n) = sup τ(p_n). Condition (iv) follows by p ↦ 1 − p. For a II₁ factor, VonNeumannAlgebras Layer 5 supplies the faithful normal trace and every trace value in [0, 1].
+- (c) Condition (i) holds because p ∨ q − p and q − p ∧ q are Murray–von Neumann equivalent (Kaplansky's parallelogram law, VonNeumannAlgebras Layer 2) and τ is tracial (the tracial predicate of VonNeumannAlgebras V4.Normality). Condition (ii) is faithfulness. For (iii), the join of an increasing sequence of projections is its strong limit (Vigier's theorem, VonNeumannAlgebras Layer 2), and normality, which VonNeumannAlgebras V4.Core defines as preservation of bounded increasing nets, gives τ(⨆ p_n) = sup τ(p_n). Condition (iv) follows by p ↦ 1 − p. For a II₁ factor, VonNeumannAlgebras Layer 5 supplies the faithful normal trace and every trace value in [0, 1].
 
   Modularity of these projection lattices then follows from 1.1. The general statement, that the projections of M form a modular lattice exactly when M is finite, belongs to VonNeumannAlgebras V5.LatticeFinite.
 
-*Needs:* 1.1, 1.3; Mathlib `Module.length`, `Module.length_eq_add_of_exact`, `Submodule.height_strictMono`, `Submodule.finrank_sup_add_finrank_inf_eq`, `MeasureTheory.measure_union_add_inter`; Tau Ceti `TauCeti.FiniteMeasuredSets`, `TauCeti.FiniteMeasuredSets.mk_le_mk_iff`, `TauCeti.FiniteMeasuredSets.mk_eq_mk_iff_ae_eq`, `TauCeti.FiniteMeasuredSets.dist_mk_mk`; VonNeumannAlgebras Layer 2 (projection lattice, Vigier's theorem, Kaplansky's parallelogram law), V4.Normality, Layer 5 (the faithful normal trace of a II₁ factor, exists_faithful_tracialState there, and its values).
+*Needs:* 1.1, 1.3; Mathlib `Module.length`, `Module.length_eq_add_of_exact`, `Submodule.height_strictMono`, `Submodule.finrank_sup_add_finrank_inf_eq`, `MeasureTheory.measure_union_add_inter`; Tau Ceti `TauCeti.FiniteMeasuredSets`, `TauCeti.FiniteMeasuredSets.mk_le_mk_iff`, `TauCeti.FiniteMeasuredSets.mk_eq_mk_iff_ae_eq`, `TauCeti.FiniteMeasuredSets.dist_mk_mk`; VonNeumannAlgebras Layer 2 (projection lattice, Vigier's theorem, Kaplansky's parallelogram law), V4.Core (normality as preservation of bounded increasing nets), V4.Normality (the tracial predicate), Layer 5 (the faithful normal trace of a II₁ factor, exists_faithful_tracialState there, and its values).
 
 **Checks.**
 
@@ -157,6 +157,7 @@ Route:
 - *ℓ∞ on two points.* For ℓ∞({1, 2}) with τ(f) = (f(1) + f(2))/2, the projections are the subsets of {1, 2} with val half the cardinality. This is (b) for the uniform probability on two points.
 - *Lebesgue measure on [0, 1].* val([0, a]) = a, and rd([0, a], [0, b]) = abs(a − b). For Lebesgue measure on ℝ, (b) gives a real-valued lattice without ⊤: the classes of [0, n] have unbounded val, so (iii) does not apply to them.
 - *Finite length is needed in (a).* ℤ as a ℤ-module is not of finite length, and its submodule lattice carries no val at all (1.1, Checks).
+- *The zero space in (a).* For V = 0 the submodule lattice has one point, and val(⊥) = 0 forces total rank 0 (1.1, Checks). Normalised dimension would be 0/0 there, and no rescaling gives total rank 1.
 
 The routes of 1.4 rest only on the library and roadmap results named in its *Needs* line.
 
@@ -312,7 +313,7 @@ This covers three cases:
 
 - Every monotone f with val′∘f = val and f(⊤) = ⊤ (C = 1). Here f(⊥) = ⊥ follows from (ii), since val′(f(⊥)) = 0.
 - The interval filtration c ↦ (x_c ⊓ a) ⊔ b of [b, a] for b ≤ a, through 1.3(e) with C = 1.
-- The power map U ↦ U^ι of a finite-mass submodule system (10.3, Checks).
+- The power map U ↦ U^ι of a finite-mass submodule system. This case is a forward example: the Checks of 10.3 apply 3.4 to it, and the statement and route of 3.4 do not use it.
 
 Route:
 
@@ -404,7 +405,7 @@ For L² filtrations x, y of L:
 - (d) ν_(x,y)(U × V) = val(⨆_(a∈U) x_a ⊓ ⨆_(b∈V) y_b) for upper sets U, V of ℝ, with the empty join ⊥;
 - (e) *slice measures*: for S ∈ L there is a finite measure σ_(x,S) on ℝ with σ_(x,S)([a, ∞)) = val(S ⊓ x_a). It increases with S, and σ_(x,⊤) = μ_x.
 
-The first moment is m(x) = ∫ a dμ_x(a), and the mixed moment is M(x, y) = ∫ st dν_(x,y)(s, t). Both integrals converge absolutely (5.1).
+The first moment is m(x) = ∫ a dμ_x(a), and the mixed moment is M(x, y) = ∫ st dν_(x,y)(s, t). Both integrals converge absolutely by 5.1(c), whose proof of convergence uses only the marginals of (a). This is a forward reference, and (a)–(e) do not use the moments.
 
 Route:
 
@@ -465,7 +466,7 @@ Route:
 - (b) Use ∫_0^∞ max(u − r, 0) dr = max(u, 0)²/2, and the symmetry 4.3(b).
 - (c) By the layer-cake formula, ∫_0^∞ a·μ_x[a, ∞) da = ∫ (s⁺)²/2 dμ_x, and similarly on (−∞, 0). Then expand (s − t)² using the marginals.
 
-*Needs:* 4.2, 4.3; Mathlib `MeasureTheory.lintegral_prod`, `MeasureTheory.integral_prod`, `MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul`.
+*Needs:* 3.1, 4.2, 4.3; Mathlib `MeasureTheory.lintegral_prod`, `MeasureTheory.integral_prod`, `MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul`.
 
 **Checks.**
 
@@ -516,7 +517,7 @@ Constants and their distances; d² as E[(X − Y)²] in the measure algebra; the
 
 ### Dependencies
 
-5.1 uses 4.2–4.3 and Mathlib's Tonelli and layer-cake theorems. 5.2 uses 5.1. 5.3 uses 1.2 and 5.1.
+5.1 uses 3.1, 4.2–4.3 and Mathlib's Tonelli and layer-cake theorems. 5.2 uses 5.1. 5.3 uses 1.2 and 5.1.
 
 ## Layer 6: Completeness and density
 
@@ -549,7 +550,7 @@ Route:
 **Checks.**
 
 - The dyadic discretisations of an L² filtration form a Cauchy sequence whose limit is the filtration itself (6.4).
-- *Constants form a closed copy of ℝ.* d(const_c, const_e) = abs(c − e)·val(⊤)^(1/2).
+- *Constants.* d(const_c, const_e) = abs(c − e)·val(⊤)^(1/2). So when val(⊤) > 0 the constants form a closed copy of ℝ, and when val(⊤) = 0 they all coincide with the one L² filtration (3.1, Checks).
 
 (AAC26, SS/L2Filtrations/StrictMonoGtStep.lean, SS/L2Filtrations/TendstoGtAtTop.lean, SS/L2Filtrations/NormLePow.lean.)
 
@@ -581,7 +582,7 @@ Route:
   - Choose T_i ∈ 𝒮 near S_i, with T₁ = ⊤, and replace T_i by T_i ⊔ T_(i+1) ⊔ ⋯ ⊔ T_p. The new values are decreasing, lie in 𝒮, and are within Σ_(j≥i) rd(T_j, S_j) of S_i by 1.2(c).
   - For two filtrations equal to ⊤ below −A and to ⊥ above A, d² ≤ 2A·∫ rd da by 5.1(b) and 5.2.
 
-*Needs:* 3.3, 4.4, 5.1, 5.2, 1.2; Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`.
+*Needs:* 3.2, 3.3, 4.4, 5.1, 5.2, 1.2; Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`.
 
 **Checks.**
 
@@ -596,7 +597,7 @@ Constants converging to a constant; dyadic discretisations of a uniform variable
 
 ### Dependencies
 
-6.1 uses 5.2. 6.2 uses 1.2–1.3 and 5.1–5.2. 6.3 uses 6.1. 6.4 uses 3.3, 4.4 and 5.1–5.2.
+6.1 uses 5.2. 6.2 uses 1.2–1.3 and 5.1–5.2. 6.3 uses 6.1. 6.4 uses 3.2–3.3, 4.4, 5.1–5.2 and 1.2.
 
 ## Layer 7: Convolution
 
@@ -687,7 +688,7 @@ Route:
 - (c) The squared distance counts the mass of ν_(1_S,1_T) at (1, 0) and (0, 1), which is rel(S, T) + rel(T, S). For the bound: σ_(x,S) − σ_(x,T) has total variation at most σ_(x,S⊔T) − σ_(x,S⊓T), a measure of mass rd(S, T) below μ_x. Then apply Cauchy–Schwarz.
 - (d) The first claim is the formula (b). For the second, m(y) − m(x) = ∫ (val(y_a) − val(x_a)) da has a nonnegative integrand. So val(y_a) = val(x_a) almost everywhere, x_a = y_a there by (ii), and everywhere by left-continuity.
 
-*Needs:* 1.1, 4.3, 5.1; Mathlib `MeasureTheory.integral_prod`.
+*Needs:* 1.1, 3.2, 4.3, 5.1; Mathlib `MeasureTheory.integral_prod`.
 
 **Checks.**
 
@@ -739,7 +740,7 @@ One-step filtrations of the lines of K² and their pairings; the non-supermodula
 
 ### Dependencies
 
-8.1 uses 1.1, 4.3 and 5.1. 8.2 uses 2.2, 3.2 and 7.1. 8.3 uses 8.1–8.2 and 7.1.
+8.1 uses 1.1, 3.2, 4.3 and 5.1. 8.2 uses 2.2, 3.2 and 7.1. 8.3 uses 8.1–8.2 and 7.1.
 
 ## Layer 9: Submodule systems
 
@@ -890,7 +891,7 @@ Every step is an identity, or an inequality in [0, ∞] that uses no subtraction
 In a finite-mass system, rank is finite, strictly monotone and modular, and the following hold:
 
 - rank(W^ι) = card(ι)·mass;
-- rank–nullity, rank(A) = rank(tA) + rank(A ∩ ker t). It holds in every measured system, with values in [0, ∞], as rel(A, 0) = rel(tA, 0) + rel(A ∩ ker t, 0) for distinguished A and every matrix t (Lean: `IsMeasuredSystem.rel_map_bot_add_rel_inf_ker`); finite mass is only what makes the three terms real;
+- rank–nullity, rank(A) = rank(tA) + rank(A ∩ ker t). It holds in every measured system, with values in [0, ∞], as rel(A, 0) = rel(tA, 0) + rel(A ∩ ker t, 0) for distinguished A and every matrix t; finite mass is only what makes the three terms real;
 - rank(A ⊕ B) = rank(A) + rank(B) and rank(∏_j A_j) = Σ_j rank(A_j);
 - rank(U^ι) = card(ι)·rank(U);
 - A ↦ tA and B ↦ t⁻¹B do not increase rank distance;
@@ -1111,12 +1112,12 @@ Route:
 - Injectivity is strictness.
 - Arbitrary joins are rank-distance limits of directed finite joins (1.3(b)), and φ is isometric.
 
-*Needs:* 10.2, 10.3, 1.3.
+*Needs:* 9.3, 10.2, 10.3, 1.3.
 
 **Checks.**
 
 - *A non-example.* The morphism of a field system to the zero system is not rank-preserving.
-- *General linear groups.* For a finite-dimensional space V over K, take the system of all subspaces of the V^ι with rank dim/dim V, of mass 1. Then GL(V) acts on it by rank-preserving automorphisms A ↦ g^ι(A).
+- *General linear groups.* For a nonzero finite-dimensional space V over K, take the system of all subspaces of the V^ι with rank dim/dim V, of mass 1. Then GL(V) acts on it by rank-preserving automorphisms A ↦ g^ι(A).
 
 (AAC26, SS/MeasuredSystems/FiniteMassSubmoduleSystemSub.lean for rank-preserving morphisms, SS/FiniteMassSystems/ComapSubmodule2.lean for actions by them.)
 
@@ -1202,7 +1203,7 @@ Products of field systems; sub-quotients of K[x] of finite mass; the graded syst
 
 ### Dependencies
 
-12.1 uses 10.2–10.3 and 1.3. 12.2 uses 10.1–10.2. 12.3 uses 10.1–10.3 and 9.2. 12.4 uses 12.2–12.3. 12.5 uses 9.4, 10.2–10.3 and 1.2–1.3.
+12.1 uses 9.3, 10.2–10.3 and 1.3. 12.2 uses 10.1–10.2. 12.3 uses 10.1–10.3 and 9.2. 12.4 uses 12.2–12.3. 12.5 uses 9.4, 10.2–10.3 and 1.2–1.3.
 
 ## Layer 13: The coordinate algebra and independence
 
@@ -1244,7 +1245,7 @@ Route:
 
 **Checks.**
 
-- *Matrices.* For the field system of K^n with normalised dimension, ρ(f) = rank(f)/n. The metric ρ(f − g) is the normalised rank metric on matrices, which is complete because it is discrete.
+- *Matrices.* For n ≥ 1 and the field system of K^n with normalised dimension, ρ(f) = rank(f)/n. The metric ρ(f − g) is the normalised rank metric on matrices, which is complete because it is discrete.
 - *Rank-1 idempotents.* With n = 2, ρ(e₁₁) = ρ(e₂₂) = 1/2, ρ(e₁₁ + e₂₂) = 1 and ρ(e₁₁·e₂₂) = 0.
 
 (AAC26, SS/FiniteMassSystems/FinrankLeMinpoly.lean, SS/FiniteMassSystems/ExistsLimSig.lean.) E(M) with ρ parallels a rank function on a von Neumann regular ring, and the graph criterion parallels the coordinatisation of complemented modular lattices; no statement here uses the comparison.
@@ -1265,7 +1266,7 @@ Route:
 
 **Checks.**
 
-- *Tensor products.* For finite-dimensional spaces V, V′ over a field, W = V ⊗ V′ with all subspaces distinguished and rank = dim/(dim V·dim V′) is a finite-mass system of mass 1. The families {A ⊗ V′} and {V ⊗ B} are independent.
+- *Tensor products.* For nonzero finite-dimensional spaces V, V′ over a field, W = V ⊗ V′ with all subspaces distinguished and rank = dim/(dim V·dim V′) is a finite-mass system of mass 1. The families {A ⊗ V′} and {V ⊗ B} are independent.
   - Their generated subspaces in W^ι = V^ι ⊗ V′ and in W^κ = V ⊗ V′^κ are of the form A′ ⊗ V′ and V ⊗ B′.
   - S ⊠ T = A′ ⊗ B′ in V^ι ⊗ V′^κ, of rank (dim A′/dim V)·(dim B′/dim V′).
 - *Mass 2.* In the product of two copies of a mass-1 system (12.2), no two families are independent.
@@ -1314,7 +1315,7 @@ This roadmap owns:
 - rank-preserving and lax morphisms, finite products, sub-quotients, graded systems and generated closures;
 - the coordinate algebra, its rank metric, and independent families.
 
-Outside this roadmap, and belonging to ContinuousRankLatticesAndFiltrationsPartII, which continues it: Hadamard spaces and cones over them, the CAT(0) cone of L² filtrations, functional calculus, opposite filtrations, the canonical filtration of a supermodular degree, and ultralimits of filtrations. Outside this roadmap, and belonging to the later roadmaps of the source family (LatticeSystemsWithRealScalingAndPlaces for the first item, RealisationOfMatrixRankFunctionals for the second, ArithmeticGaussianGeometriesPartII for the third, EntropyProfilesAndGaussianModels and EntropyProfilesAndGaussianModelsPartII for the fourth):
+Outside this roadmap, and belonging to ContinuousRankLatticesAndFiltrationsPartII, which continues it: Hadamard spaces and cones over them, the CAT(0) cone of L² filtrations, functional calculus, opposite filtrations, the canonical filtration of a supermodular degree, and ultralimits of filtrations. Outside this roadmap, and planned for later roadmaps of the source family (LatticeSystemsWithRealScalingAndPlaces for the first item, RealisationOfMatrixRankFunctionals for the second, and roadmaps planned under the names ArithmeticGaussianGeometriesPartII for the third and EntropyProfilesAndGaussianModels with its Part II for the fourth):
 
 - shift lattices, lattice systems with a real shift, closed systems over ℤ and places;
 - the realisation of labelled matrix rank functionals by submodule systems;
@@ -1333,7 +1334,7 @@ Stated elsewhere and used here, not restated:
 
 - Mathlib: modular lattices, metric completeness, module length and dimension, Stieltjes measures, Radon–Nikodym derivatives, product and image measures, π-system uniqueness, Tonelli, Fubini and the layer-cake formula, convergence in measure, Fatou's lemma, dominated convergence, ultrafilters and filters closed under countable intersections.
 - Tau Ceti: the measure algebra of sets of finite measure with its lattice operations and metric, and the submodularity predicate.
-- VonNeumannAlgebras: the complete projection lattice with Vigier's theorem and Kaplansky's parallelogram law (Layer 2), normal functionals and the tracial predicate (V4.Normality), and the faithful normal trace of a II₁ factor with its values (Layer 5).
+- VonNeumannAlgebras: the complete projection lattice with Vigier's theorem and Kaplansky's parallelogram law (Layer 2), normal functionals (V4.Core) and the tracial predicate (V4.Normality), and the faithful normal trace of a II₁ factor with its values (Layer 5).
 
 ## Exact supplier contracts
 
@@ -1360,7 +1361,7 @@ Stated elsewhere and used here, not restated:
 - `Order/Sublattice.lean`: `Sublattice`, used in 8.2 and 10.3; `Order/BoundedOrder/Basic.lean`: `Subtype.boundedOrder`, used in 10.3.
 - `Topology/MetricSpace/Defs.lean`: `MetricSpace`, used in 1.2, 5.3 and 6.2; `Topology/Defs/Filter.lean`: `ContinuousWithinAt`, used in 4.1; `Analysis/Real/Sqrt.lean`: `Real.sqrt`, used in 5.1.
 - `MeasureTheory/Measure/Typeclasses/Finite.lean`: `MeasureTheory.IsFiniteMeasure`, used in 4.1–4.2; `MeasureTheory/Measure/Map.lean`: `MeasureTheory.Measure.map`, used in 4.4 and 7.1.
-- `Data/Matrix/Mul.lean`: `Matrix.mulVec`, which `matrixAct` agrees with for W = R, used in 9.1; `Algebra/Module/Submodule/Map.lean`: `Submodule.comap_zero`, used in 10.3.
+- `Data/Matrix/Mul.lean`: `Matrix.mulVec`, which `matrixAct` agrees with for W = R, used in 9.1; `LinearAlgebra/Matrix/Module.lean`: `Matrix.Module.matrixModule`, `Matrix.Module.smul_apply`, the action of square matrices on ι → W, which `matrixAct` agrees with for κ = ι, used in 9.1; `Algebra/Module/Submodule/Map.lean`: `Submodule.comap_zero`, used in 10.3.
 - `ENNReal`, `MeasureTheory.IntegrableOn`, `Finsupp`, `Matrix`.
 
 ### From Tau Ceti
@@ -1372,7 +1373,8 @@ Stated elsewhere and used here, not restated:
 ### From TauCetiRoadmap.VonNeumannAlgebras
 
 - Layer 2: the complete projection lattice of a von Neumann algebra, Vigier's monotone convergence theorem with identification of the supremum and the strong limit, and Kaplansky's parallelogram law p ∨ q − p ~ q − p ∧ q, used in 1.4(c).
-- V4.Normality: normal positive functionals and the tracial predicate, used in 1.4(c).
+- V4.Core: normality of a bounded positive functional as preservation of bounded increasing positive nets (IsNormalFunctional there), used in 1.4(c).
+- V4.Normality: the tracial predicate, used in 1.4(c).
 - Layer 5: the faithful normal tracial state of a II₁ factor (exists_faithful_tracialState there) and the theorem that every value in [0, 1] is the trace of a projection, used in 1.4(c).
 
 ## References

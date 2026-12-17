@@ -14,7 +14,10 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, with the few definitions
 they need. Section numbers refer to the README.
 
-Every headline of the README is statable at the pins and is stated here:
+Every headline of the README is statable at the pins and is stated here, apart from rank–nullity
+in a measured system (README 10.2). That statement follows from three fields of `IsMeasuredSystem`
+(`rel_image_sup` with `E = ⊥`, then `rel_inf_right` and `rel_chain`), so it is no test of the
+finished roadmap and is kept in the README only:
 
 * continuous rank lattices (1.1–1.3): `IsRealValuedLattice.isModularLattice`,
   `IsRealValuedLattice.exists_metricSpace`, `IsRealValuedLattice.completeSpace`,
@@ -26,9 +29,8 @@ Every headline of the README is statable at the pins and is stated here:
   `exists_metricSpace_filtrationDist`, `completeSpace_and_dense_finite_range`;
 * sup-convolution and superadditivity (7.1, 8.2, 8.3): `isSquareIntegrableFiltration_supConv`,
   `degreeIntegral_add_le`, `integral_mul_add_integral_mul_le`;
-* finite-mass systems, rank–nullity and congruence quotients (10.2, 10.3, 11.2):
-  `IsFiniteMassSystem.isContinuousRankLattice`, `IsMeasuredSystem.rel_map_bot_add_rel_inf_ker`,
-  `exists_surjective_isSystemHom`.
+* finite-mass systems and congruence quotients (10.3, 11.2):
+  `IsFiniteMassSystem.isContinuousRankLattice`, `exists_surjective_isSystemHom`.
 
 Conventions of the formal statements:
 
@@ -377,18 +379,6 @@ theorem IsFiniteMassSystem.isContinuousRankLattice {R : Type u} {W : Type v} [Co
       (rel ι ⊤ ⊥).toReal = Fintype.card ι * (rel Unit ⊤ ⊥).toReal ∧
       ∀ A ∈ D ι, ∀ B ∈ D ι,
         rel ι A B = ENNReal.ofReal ((rel ι A ⊥).toReal - (rel ι (A ⊓ B) ⊥).toReal) := by
-  sorry
-
-/-- README 10.2: rank–nullity holds in every measured system, with values in `[0, ∞]`:
-`rel(A, 0) = rel(tA, 0) + rel(A ∩ ker t, 0)` for every distinguished `A` and every matrix `t`. In a
-finite-mass system, where `rank(A) = rel(A, 0)` is real, it reads
-`rank(A) = rank(tA) + rank(A ∩ ker t)`. -/
-theorem IsMeasuredSystem.rel_map_bot_add_rel_inf_ker {R : Type u} {W : Type v} [CommRing R]
-    [AddCommGroup W] [Module R W] {D : (ι : Type) → Set (Submodule R (ι → W))}
-    {rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞}
-    (hM : IsMeasuredSystem D rel) {ι κ : Type} [Fintype ι] [Finite κ] (t : Matrix κ ι R)
-    {A : Submodule R (ι → W)} (hA : A ∈ D ι) :
-    rel κ (A.map (matrixAct t)) ⊥ + rel ι (A ⊓ LinearMap.ker (matrixAct t)) ⊥ = rel ι A ⊥ := by
   sorry
 
 /-! ## Layer 11: Quotients -/
