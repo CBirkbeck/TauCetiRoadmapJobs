@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RandomGraphConnectivity~1",
+  "head": "9b107e785c9b8746c9f86d9edaff708acfd5a946",
+  "pr": 6680,
+  "folder": "RandomGraphConnectivity",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. All 11 sampled sections and every statement recomputed (degenerate orders n=0..4, worked Checks, asymptotics of 2.3 and 3.1). Sources: [C] 6 locators read at printed pages, [T] and [M] read at cited revisions, [B] not readable (paywalled). Suppliers RandomGraphs 11.3, NormalAndPoissonApproximationForDependentSums 5.2, BernoulliPercolation 2.1 resolved on main; 18 library declarations opened at the pins, one ([M]) absent at the pin (C02). Dependency check 0 problems; Suggested.lean elaborates with sorry only; one-tactic probe closes 0 of 24. Automatic checks: TeX delimiters and layer heading form are real (format notes); none set aside.",
+  "text": "742a77cf941d4232",
+  "supplier_gaps": "add"
+ }
+}
