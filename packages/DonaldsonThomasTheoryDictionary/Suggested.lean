@@ -6,18 +6,18 @@ import Mathlib.RingTheory.Kaehler.Basic
 /-!
 # Donaldson–Thomas theory, a dictionary: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states, against the pinned Mathlib
-and Tau Ceti and with `sorry`, the headline theorem of the roadmap that is statable there, with the
-one definition it needs.
+The roadmap is `README.md`; this file is not the roadmap. Of the four headline statements of the
+README's summary, one is statable at the pinned Mathlib and Tau Ceti; this file states it, with
+`sorry`, together with the one definition it needs.
 
 Stated here:
 * the splitting of Joyce's sheaf `S_X` in characteristic `0` (README §2.1), in its affine form: for
   `X = Spec (A ⧸ I)`, the image of `S_X(X) = ker(A ⧸ I² → Ω[A⁄K] ⧸ I·Ω[A⁄K])` in the functions on
   `X_red` is the space of locally constant functions, the `K`-span of the idempotents of
   `A ⧸ √I`. The README states the affine form for `A` smooth over `K`; the theorem below holds for
-  every finitely generated `K`-algebra `A`, and its hypotheses `IsAlgClosed K` and `CharZero K`
-  are both needed. In characteristic `p`, `x ^ p` lies in `S_X` for `X = 𝔸¹` (README §2.1,
-  Checks); for `K = ℝ`, `A = ℂ` and `I = 0`, every element of `ℂ` lies in `S_X`, as
+  every commutative `K`-algebra `A`, finitely generated or not, and its hypotheses `IsAlgClosed K`
+  and `CharZero K` are both needed. In characteristic `p`, `x ^ p` lies in `S_X` for `X = 𝔸¹`
+  (README §2.1, Checks); for `K = ℝ`, `A = ℂ` and `I = 0`, every element of `ℂ` lies in `S_X`, as
   `Ω[ℂ⁄ℝ] = 0`, while the only idempotents of `ℂ` are `0` and `1`.
 
 Not statable at the pins:
@@ -63,12 +63,12 @@ noncomputable def sSections (K : Type*) {A : Type*} [Field K] [CommRing A] [Alge
       ((I • (⊤ : Submodule A Ω[A⁄K])).restrictScalars K))
 
 /-- **The splitting of `S_X` in characteristic `0`**, affine form. Let `K` be an algebraically
-closed field of characteristic `0`, `A` a finitely generated `K`-algebra and `I` an ideal of `A`.
+closed field of characteristic `0`, `A` a commutative `K`-algebra and `I` an ideal of `A`.
 The image of `S_X(X)` (`sSections`) under the reduction `A ⧸ I² → A ⧸ √I` to the functions on
 `X_red` is the `K`-span of the idempotents of `A ⧸ √I`, the locally constant functions on `X`.
 Together with `K ⊆ S_X` this is the splitting `S_X = K_X ⊕ S⁰_X` on global sections (README §2.1). -/
 theorem sSections_map_eq_span_idempotents (K : Type*) {A : Type*} [Field K] [IsAlgClosed K]
-    [CharZero K] [CommRing A] [Algebra K A] [Algebra.FiniteType K A] (I : Ideal A) :
+    [CharZero K] [CommRing A] [Algebra K A] (I : Ideal A) :
     (sSections K I).map
         (Ideal.Quotient.factorₐ K ((Ideal.pow_le_self two_ne_zero).trans I.le_radical)).toLinearMap =
       Submodule.span K {e : A ⧸ I.radical | IsIdempotentElem e} := by

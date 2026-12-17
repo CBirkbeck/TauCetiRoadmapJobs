@@ -95,7 +95,9 @@ moduli.
   BMT14 Definition 3.2.3 (p. 12) prints μ_(ω,B)(E/F) where ν_(ω,B)(E/F) is meant.
 - **Mukai pairing.** (v, w) = −∫ v^∨·w, so (v(E), v(F)) = −χ(E, F) (BM14 §5, p. 18).
 - **Descendents.** τ_k(γ) carries the sign (−1)^(k+1) and uses ch_(k+2) of the universal complex I,
-  not of the universal sheaf. For stable pairs the two differ by (−1)^k (11.3).
+  not of the universal sheaf. For stable pairs, τ_k(γ) and the operator built in the same way from
+  ch_(k+2) of the universal sheaf 𝔽 without the sign differ by (−1)^k, since
+  ch_(k+2)(I) = −ch_(k+2)(𝔽) (11.3).
 - **Notation.** Subscripts and superscripts with several symbols are written in parentheses, as
   K_(X,s) and q^(1/2).
 
@@ -286,10 +288,13 @@ or a complex analytic space (JOY15 Theorem 2.1, pp. 7–9, with the conventions 
 - **Affine form.** For X = Spec A/I with A smooth over K, the sections of S_X over X are
   ker(A/I² → Ω_A/I·Ω_A), with Ω_A the Kähler differentials; this kernel is `sSections`. In
   characteristic 0 its image in O(X_red) = A/√I is the K-span of the idempotents of A/√I, that is,
-  the locally constant functions on X. This holds for every finitely generated K-algebra A
-  (`sSections_map_eq_span_idempotents`). If df ∈ I·Ω_A, then d(f|_Z) = 0 on each irreducible
-  component Z of X_red, so f is constant on the smooth locus of Z, which is dense in Z.
-  Conversely, an idempotent of A/√I lifts to e ∈ A with e² − e ∈ I², since √I/I² is nil, and
+  the locally constant functions on X. This holds for every K-algebra A, finitely generated or not
+  (`sSections_map_eq_span_idempotents`). If df ∈ I·Ω_A, then at each prime P ⊇ I the image of df in
+  Ω_(κ(P)/K) vanishes; in characteristic 0 this makes the residue of f at P algebraic over K, hence
+  an element c_P of K. The sets V(I) ∩ V(f − c), c ∈ K, on which c_P = c, are closed and
+  constructible and cover V(I) disjointly, so by compactness of the constructible topology finitely
+  many are nonempty, each is open and closed, and f is the corresponding K-combination of
+  idempotents modulo √I. Conversely, an idempotent of A/√I lifts to e ∈ A with e² − e ∈ I², since √I/I² is nil, and
   (2e − 1)² = 1 + 4(e² − e) turns (2e − 1)de = d(e² − e) ∈ I·Ω_A into de ∈ I·Ω_A.
 
 *Needs:* 0.3; Mathlib `KaehlerDifferential`; ComplexComparisonPartII §C-1.1; ComplexManifolds §7.5
@@ -908,18 +913,29 @@ Definition 2.3, pp. 14–16; DM20 §2.2 with Propositions 2.16 and 2.17, pp. 20�
   covers the atlas S → [S/G] of a quotient stack, S a scheme and G an algebraic group, whose Čech
   nerve is (G^n × S)_(n≥0); it gives (S^an × EG^an)/G^an, for EG^an → BG^an the universal principal
   bundle of the Hausdorff topological group G^an (CharacteristicClasses C1.1b). The principal charts
-  and the partition of unity of C1.1b, pulled back along (S^an × EG^an)/G^an → BG^an, give local
-  sections of S^an × EG^an → (S^an × EG^an)/G^an, whose Čech nerve is (G^n × S)^an × EG^an. As in the
-  route of EtaleHomotopyTypes §5.4, the barycentric construction of Orbifolds §4.3 identifies the fat
-  realisation of this nerve with (S^an × EG^an)/G^an. Its projection to (G^n × S)^an is a levelwise
+  and the locally finite partition of unity of C1.1b, pulled back along (S^an × EG^an)/G^an → BG^an, give local
+  sections of S^an × EG^an → (S^an × EG^an)/G^an, whose Čech nerve is (G^n × S)^an × EG^an. The
+  topological descent statement of EtaleHomotopyTypes §5.4, for continuous surjections with local
+  sections and a subordinate locally finite partition of unity, identifies the fat realisation of
+  this nerve with (S^an × EG^an)/G^an; it is proved by the barycentric argument of Orbifolds §4.3,
+  which uses no manifold structure. Its projection to (G^n × S)^an is a levelwise
   weak equivalence, since EG^an has vanishing homotopy groups (C1.1b), and the fat realisation
   preserves it (Orbifolds §4.9, the lemma on proper simplicial spaces). For a general Artin stack the
   fibre products U ×_𝔛 U are algebraic spaces, and this description is not asserted.
 - **Homology.** H_*(𝔛) = H_*(𝔛^top; ℚ) and H^*(𝔛) = H^*(𝔛^top; ℚ), singular homology and
   cohomology.
 - **Chern classes.** A perfect complex E on 𝔛 is a map 𝔛 → Perf. Its realisation composed with
-  Blanc's equivalence Perf^top ≃ BU × ℤ (cited through BLM24 Definition 4.1) is a K-theory class,
-  and c_i(E) is its i-th Chern class.
+  Blanc's equivalence Perf^top ≃ BU × ℤ (cited through BLM24 Definition 4.1) is a map
+  𝔛^top → BU × ℤ, into the stable Grassmannian carrier of TopologicalKTheory T1.6a with the integer
+  components of T1.6d. Then c_i(E) ∈ H^(2i)(𝔛^top; ℤ) is the pullback along this map of the
+  universal class c_i ∈ H^(2i)(BU × ℤ; ℤ); its image in H^(2i)(𝔛) is also written c_i(E). On each
+  component {d} × BU, the colimit of the finite-rank stages BU(r), the universal class is the
+  unique class restricting on every BU(r) to c_i of the universal bundle: by CharacteristicClasses
+  C3.4, H^*(BU(r); ℤ) = ℤ[c₁, …, c_r] and these classes are compatible under stabilisation.
+  Existence and uniqueness come from the Milnor sequence of the restriction tower of the singular
+  cochains of the BU(r), applied as AlgebraicTopology §6.0 applies it to skeletal towers (a compact
+  subset of BU lies in some BU(r)): its lim¹ term vanishes because H^(2i−1)(BU(r); ℤ) = 0. No
+  compactness of 𝔛^top is used, and no comparison with K-groups of bundles.
 - **Borel–Moore homology.** Let 𝔛 be exhausted by global quotient stacks (DAV24 Definition 2.3).
   On a piece [Y/G], embed G in GL_r and let A′ ⊆ Hom(ℂ^M, ℂ^r) be the surjections. Then
   H^n_c(𝔛) = H^(n + 2rM)_c((Y × A′)/G) for M ≫ 0, and H^BM_n(𝔛) = H^n_c(𝔛)^∨ (DAV24 §2.3, p. 15).
@@ -957,11 +973,13 @@ Definition 2.3, pp. 14–16; DM20 §2.2 with Propositions 2.16 and 2.17, pp. 20�
 
 *Needs:* 3.4 (perverse sheaves on stacks); 4.4 (the stack M_X); QuasicoherentSheavesOnPrestacks §2.1
 (points of a prestack); EtaleHomotopyTypes §5.2 (Betti realisation), §5.4 (Betti descent for smooth
-surjections); AlgebraicTopology Layers 2 and 6 (singular homology and cohomology); Orbifolds §4.3
-(realisation descent from local sections and a partition of unity), §4.9 (the lemma on proper
-simplicial spaces); CharacteristicClasses C1.1b (universal principal bundles of Hausdorff
-topological groups), C3.2 (Chern classes), C5.2 (cohomology of BU(n)); TopologicalKTheory
-T2 (BU × ℤ); MixedHodgeModulesAndIrregularHodgeTheory §1.2 (rational compactly supported cohomology
+surjections, and its topological descent statement for maps with local sections); AlgebraicTopology
+Layers 2 and 6 (singular homology and cohomology), §6.0 (the Milnor sequence); Orbifolds §4.3
+(the barycentric method of realisation descent), §4.9 (the lemma on proper simplicial spaces);
+CharacteristicClasses C1.1b (universal principal bundles of Hausdorff topological groups), C3.2
+(Chern classes of bundles), C3.4 (H^*(BU(r); ℤ) and its stabilisation), C5.2 (rational cohomology of
+BU(n), for the first Check); TopologicalKTheory T1.6a and T1.6d (the carrier BU × ℤ with its
+finite-rank stages); MixedHodgeModulesAndIrregularHodgeTheory §1.2 (rational compactly supported cohomology
 of S^an, supports and proper pushforward), §1.3 (perverse cohomology), §1.7 (flat pullback, for
 operations on approximations).
 
@@ -1151,7 +1169,8 @@ pp. 2381–2382; TV07 introduction, pp. 8–9; BM14 §5, pp. 17–18).
 
 *Needs:* 4.4, 5.1, 5.2, 5.3; BridgelandStability §2.2 (pre-stability conditions), §3.1 (support
 property and stability conditions), §0.1 (slicings and phases), §1.2 (t-structures of a slicing);
-SchemeAndStackFoundations §1.33 (good moduli spaces).
+SchemeAndStackFoundations §1.33 (good moduli spaces); AlgebraicModuliForArithmeticGeometry §7.3
+(Picard stacks, for the Checks).
 
 **Checks.**
 
@@ -1801,7 +1820,8 @@ Theorem 4.3, p. 44, and Definition 4.4, pp. 44–45).
 - **Theorem (cited).** These data form a graded vertex algebra (JOY21 Theorem 4.6; BLM24 Theorem
   4.3).
 
-*Needs:* 4.4, 4.5, 9.1; CharacteristicClasses C3.2 (Chern classes).
+*Needs:* 4.4, 4.5, 9.1; CharacteristicClasses C3.2 (Chern classes of bundles and the normalisation
+of c₁ of a line bundle), C3.4 (the universal classes on BU(r) and their stabilisation, through 4.5).
 
 **Checks.**
 
@@ -2225,8 +2245,10 @@ A, p. 2, and §5.4, pp. 54–55; BLM24 §1.3, p. 7, and §2.2, pp. 16–18).
   since ch_(≥1)(O) = 0. Papers writing π_*(ch_(k+2)(𝔽)·π_X^*γ ∩ π^*c) differ from τ_k(γ) by (−1)^k.
 
 *Needs:* 4.5 (realisation, Chern classes, Borel–Moore homology of stacks, operations on
-approximations), 11.1; TopologicalKTheory T2 (BU × ℤ); CharacteristicClasses C3.2 (Chern
-classes), C6.2 (ch_k as the Newton polynomial in the Chern classes divided by k!);
+approximations), 11.1; TopologicalKTheory T1.6a and T1.6d (the carrier BU × ℤ);
+CharacteristicClasses C3.2 (Chern classes of bundles), C3.4 (the universal classes on BU(r) and
+their stabilisation, through 4.5), C6.2 (ch_k as the Newton polynomial in the Chern classes divided
+by k!);
 MixedHodgeModulesAndIrregularHodgeTheory §1.2 (dualizing complexes, supports and proper
 pushforward), §1.7 (flat pullback on Borel–Moore homology); AlgebraicTopology §4.5 (mapping
 cylinders and the mapping-cone comparison), Layer 6 (relative cohomology and cap products).
@@ -2402,7 +2424,10 @@ quasi-projectivity (REI05 p. 2).
 - §5.2 Betti realisation of simplicial varieties.
 - §5.4 Betti descent along smooth surjections: for a smooth surjection U → V of complex schemes
   locally of finite type, with V separated and of finite type, the realisation of the Čech nerve of
-  U^an → V^an is equivalent to V^an. Used by 4.5, whose targets are affine.
+  U^an → V^an is equivalent to V^an. Used by 4.5, whose targets are affine. Its topological step,
+  for a continuous surjection with continuous sections over the members of an open cover and a
+  subordinate locally finite partition of unity, makes the augmentation from the fat realisation of
+  the Čech nerve a homotopy equivalence; 4.5 applies it to the atlas of a quotient stack.
 
 ### From TauCetiRoadmap.QuasicoherentSheavesOnPrestacks
 
@@ -2462,14 +2487,20 @@ quasi-projectivity (REI05 p. 2).
 ### From other roadmaps
 
 - AlgebraicTopology Layers 2 and 6 singular homology, cohomology, cap products and duality (4.5,
-  7.1, 11.3); §4.5 mapping cylinders and the comparison of a pair with its mapping cone (11.3).
-- Orbifolds §4.3 realisation descent for a Čech nerve from local sections and a subordinate
-  partition of unity; §4.9 the lemma on proper simplicial spaces (4.5).
+  7.1, 11.3), with the Milnor sequence of §6.0 (4.5); §4.5 mapping cylinders and the comparison of
+  a pair with its mapping cone (11.3).
+- Orbifolds §4.3 the barycentric method of realisation descent for the Čech nerve of a numerable
+  surjective submersion, from local sections and a subordinate partition of unity, which
+  EtaleHomotopyTypes §5.4 states for continuous surjections; §4.9 the lemma on proper simplicial
+  spaces (4.5).
 - CharacteristicClasses C1.1b the universal principal bundle EG → B_join(G) of a Hausdorff
-  topological group, with vanishing homotopy groups of EG, principal charts and a partition of unity
-  on B_join(G) (4.5); C3.2 Chern classes, C5.2 Borel's theorem, C6.2 the Chern character (4.5, 9.2,
-  11.3).
-- TopologicalKTheory T2 K-rings and BU × ℤ (4.5, 11.3).
+  topological group, with vanishing homotopy groups of EG, principal charts and a locally finite
+  partition of unity on B_join(G) (4.5); C3.2 Chern classes of bundles and the normalisation of c₁,
+  C3.4 the universal rings H^*(BU(r); ℤ) = ℤ[c₁, …, c_r] and their stabilisation, which give the
+  universal classes on BU × ℤ, C5.2 Borel's theorem, C6.2 the Chern character (4.5, 9.2, 11.3).
+- TopologicalKTheory T1.6a the stable Grassmannian carrier BU with its finite-rank stages BU(r),
+  T1.6d its integer components, BU × ℤ (4.5, 11.3). The comparison of maps to BU × ℤ with K-groups
+  of bundles (T2.1, compact bases) is not used.
 - AlgebraicVectorBundles §§3.1–3.2 determinants (2.4, 10.3).
 - ComplexKahlerGeometry §1.3 the exterior derivative of type forms and their pullback along
   holomorphic maps, §2.5 the sheaves of holomorphic p-forms (2.5).
