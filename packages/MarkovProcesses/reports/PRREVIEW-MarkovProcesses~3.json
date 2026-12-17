@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovProcesses~3",
+  "head": "fc68a67ea100fb1616f20ddf1362fddf9674f62a",
+  "pr": 6683,
+  "folder": "MarkovProcesses",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 104 changed lines since d59ab1d. Checked: each of the 8 previous points at this head (R01 repaired: section 12.1 and the scope paragraph cite FiniteGibbsPointProcesses sections 7.2-7.3, compared with that roadmap's README and Lean signatures on main; the StochasticCalculus 10.2 edge removed on both sides); the changed passages and the citations they make (7 rows); the 24 Lean names against the README; the pull request's description against the head (one sentence out of date); scope check made in full, venues of 9 sources read in Crossref's records. Dependency check: 0 problems. Elaboration of Suggested.lean: 8 sorry warnings only. Seeded sample: no sampled section lies in a changed passage. Ethier-Kurtz and Davis not readable, as before.",
+  "text": "bc7bb74e8cd0edf2",
+  "supplier_gaps": "add"
+ }
+}
