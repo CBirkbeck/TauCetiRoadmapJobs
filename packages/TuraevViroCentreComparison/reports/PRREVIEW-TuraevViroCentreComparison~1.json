@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TuraevViroCentreComparison~1",
+  "head": "37baa516283a7c1828709b4fc18f8ca997785b46",
+  "pr": 6718,
+  "folder": "TuraevViroCentreComparison",
+  "date": "2026-12-17",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. All seven sampled targets checked against Turaev-Virelizier arXiv:1006.3501v5 (21 locators, none wrong; one misprint in the source). 18 supplier citations resolved on main or at the open heads of TuraevViroStateSum and ReshetikhinTuraevSurgeryInvariants. Dependency check: 0 problems. Suggested.lean elaborates with sorry only; a real body for imageEquiv was elaborated on a probe copy. The three failed automatic checks (TeX-style syntax, pull-request numbers, sorry'd definition) are real: N02, N01, R03. Turaev's book could not be read.",
+  "text": "b12d2c560518f1b7",
+  "supplier_gaps": "add"
+ }
+}
