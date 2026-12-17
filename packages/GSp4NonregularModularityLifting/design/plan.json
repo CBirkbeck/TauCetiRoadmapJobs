@@ -3738,38 +3738,14 @@
       "section": "G7 and R04.5–R04.6"
     },
     {
-      "slug": "gsp4-steinberg-u-eigenvalue",
-      "needs": "Compute the normalized GSp₄ Steinberg Ux,1 eigenvalue x^((j+k−6)/2) in weight (j,k), including finite unramified unit twists, in the Fourier-lattice normalization of CG20 Theorem 5.9.",
-      "supplier": "SmoothRepresentationsOfLocalGroups",
-      "section": "SR.4.5"
-    },
-    {
-      "slug": "gsp4-klingen-level-comparison",
-      "needs": "Prove the Klingen no-newforms result and compute the spherical-to-labelled-refinement pullback/trace constant for the regular residual block in CG20 Theorem 7.3, including its congruence to 1 at x≡1 modulo p.",
-      "supplier": "SmoothRepresentationsOfLocalGroups",
-      "section": "SR.4.5"
-    },
-    {
       "slug": "gsp4-paramodular-newvector",
       "needs": "For an irreducible admissible generic GSp₄(ℚ_ℓ)-representation over an algebraically closed characteristic-zero coefficient field with unramified central character, prove that its paramodular fixed space at the Artin conductor of its local parameter is one-dimensional and vanishes at smaller levels, with the normalization used in BCGP25 Proposition 7.5.1.",
       "supplier": "SmoothRepresentationsOfLocalGroups",
       "section": "SR.4.5"
     },
     {
-      "slug": "gsp4-ordinary-neat-refinement-lines",
-      "needs": "Prove one-dimensionality of the selected ordinary p-refinement and neat-prime Iwahori refinement lines under the regularity and distinct-root hypotheses in the proof of BCGP25 Lemma 7.5.8, pp.176–177, especially p.177 (BCGP25 line 8119), invoking BCGP21 Propositions 2.4.24 and 2.4.26, pp.26–27.",
-      "supplier": "SmoothRepresentationsOfLocalGroups",
-      "section": "SR.4.5"
-    },
-    {
       "slug": "gsp4-pure-monodromy-uniqueness",
       "needs": "Prove the local uniqueness of monodromy with the given semisimplification under purity and the adjoint holomorphy condition, in the geometric-Frobenius convention of BCGP25 Remark 1.8.20.",
-      "supplier": "SmoothRepresentationsOfLocalGroups",
-      "section": "SR.4.5"
-    },
-    {
-      "slug": "projective-finite-group-satake",
-      "needs": "Supply the regular residual GSp₄ Satake-block comparison of BCGP25 Lemmas 7.4.11–7.4.12 on projective finite-group modules, compatibly with the partial central condition and diamond augmentation, without dividing by 8.",
       "supplier": "SmoothRepresentationsOfLocalGroups",
       "section": "SR.4.5"
     },
