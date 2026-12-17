@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EigenvalueAndSingularValueInequalities~12",
+  "head": "b4361cc159b8a0c87f85d7f3fddb663b6921e36a",
+  "pr": 6682,
+  "folder": "EigenvalueAndSingularValueInequalities",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 146 changed lines since 83f1db7: the previous report had no finding; its C01 is partly repaired (two local definitions and twelve restatements dropped, nine remain), C02 stands, N01 is repaired. Recomputed the four statements moved onto TauCeti.IsWeaklyLogMajorizedBy and LinearMap.eigenvalueModuli, opened both definitions at the pin, checked the docstring's counts and the new README sentence, ran the one-tactic probe on the changed statements (none closes). Title and description read against the head: one omission (the fourteen declarations removed from Suggested.lean). Automatic checks all passed; Suggested.lean elaborates with 22 sorry warnings only; dependency check 0 problems. Seeded sample falls on untouched locators; the cited books could not be read.",
+  "text": "bc9252ea78abb6ce",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b4361cc159b8a0c87f85d7f3fddb663b6921e36a",
+   "head": "9723d311a2774303b67aa479cd22bd00af9384cf",
+   "findings": 3,
+   "lines": 131,
+   "folders": [
+    "EigenvalueAndSingularValueInequalities"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "a78bddf4b5d10b5d",
+   "to": "bc9252ea78abb6ce"
+  }
+ }
+}
