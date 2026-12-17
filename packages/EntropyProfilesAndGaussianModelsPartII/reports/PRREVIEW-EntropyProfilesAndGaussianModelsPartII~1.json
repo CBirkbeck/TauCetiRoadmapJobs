@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropyProfilesAndGaussianModelsPartII~1",
+  "head": "359863aa39f4021252ca6cf573494626a02da299",
+  "pr": 7129,
+  "folder": "EntropyProfilesAndGaussianModelsPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Scope: in scope by maintainers' decision 1 (AAC26 carries the headline targets; field mathematics; no author match). Seeded sample of 15 sections verified against 30 AAC26 files at commit 91ea0fd (1.1, 2.2, 3.1, 3.4, 4.2, 4.3, 5.1, 6.1, 6.2, 6.4, 6.5, 8.3, 9.3, 10.1, 11.1); no unverified locators flagged. Adversarial table over sampled targets and all 9 headline theorems. 202 supplier citations resolved (base, ContinuousRankLatticesAndFiltrations and Part II, RealisationOfMatrixRankFunctionals, LatticeSystemsWithRealScalingAndPlaces at their open heads; three on main). 38 restated definitions identical to companion files. Automatic checks all passed; elaboration of Suggested.lean: 9 sorry warnings only; #check binder comparison clean; Lean probes: existence chain composes, IsFoelner for positive rationals typechecks. Depcheck 0 problems. Ownership: the board's RealisationOfMatrixRankFunctionalsPartII design target defers 6.1-6.5 here. Corrections: PR description tense/CLT scope, dependencies paragraph, Suggested.lean module docstring on restated definitions. Format note: cite Tau Ceti IsFoelner.tendsto_card_smul_symmDiff_div_card in 11.2(b).",
+  "text": "a75bbd8a8e702158",
+  "supplier_gaps": "add"
+ }
+}
