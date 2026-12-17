@@ -200,7 +200,7 @@
      "id": "2.2",
      "kind": "theorem",
      "name": "GeometricPrice.productFormula_of_height",
-     "statement": "Let K be a number field and H a geometric price over K with the height inequality and H(T) ≤ UP_ℂ(T) for every placed tensor T with entries in ℤ. Then H satisfies the product formula at the identity of K.",
+     "statement": "Let K be a number field and H a geometric price over K with the height inequality and H(T) ≤ UP_ℂ(T) for every nonzero placed tensor T with entries in ℤ. Then H satisfies the product formula at the identity of K.",
      "hypotheses": [
       "K number field (no embedding needed)",
       "H ≤ UP over ℂ on integer tensors"
@@ -225,7 +225,7 @@
       {
        "name": "GeometricPrice.le_upperPrice_complex",
        "role": "lemma",
-       "statement": "Every geometric price over ℂ satisfies H(T) ≤ UP_ℂ(T) for every placed tensor T over ℂ in ℝ²: short supplies, the wire law and the sum bound."
+       "statement": "Every geometric price over ℂ satisfies H(T) ≤ UP_ℂ(T) for every nonzero placed tensor T over ℂ in ℝ²: short supplies, the wire law and the sum bound."
       }
      ],
      "tests": [
@@ -565,6 +565,11 @@
        "name": "units",
        "kind": "degenerate",
        "statement": "Both sides scale by log₂ e between nats and bits."
+      },
+      {
+       "name": "omega_closure",
+       "kind": "non-example",
+       "statement": "A = ℚ̄, K = ℚ, v₀ = 2: each Gauss extension in step 1 gives 2 the value 2^(−t) < 1 and P₀ gives 1, so the set of Gauss extensions is not closed and Ω must be its closure."
       }
      ]
     }
@@ -583,12 +588,13 @@
       "#J ≥ 2"
      ],
      "locator": {
-      "source": "OAI26lib",
-      "where": "no published source; written here in full. lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Trajectory.lean (Tx.trans) and Simulation.lean prove the analogue for simulations"
+      "source": "ATG",
+      "where": "Lemma 5.2 (p. 12), an unrefereed manuscript: ⪯₂ (there ⪯_M) is a semiring preorder; the route is written here in full and does not rest on it. OAI26lib, lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Trajectory.lean (Tx.trans) and Simulation.lean prove the analogue for simulations"
      },
      "prerequisites": [
       "roadmap:ArithmeticTensorPrices §3.1",
       "roadmap:ArithmeticTensorPrices §4.1",
+      "roadmap:ArithmeticTensorPrices §4.2",
       "roadmap:SpectralPointsOfPlacedTensors §1.4"
      ],
      "api": [
@@ -947,7 +953,7 @@
      "id": "7.2",
      "kind": "theorem",
      "name": "robustBound_of_blockObstruction",
-     "statement": "Assume the block obstruction in ℝ². For a hypergraph tensor Y with nominal price w, u, v ≥ 0 and g > 0, h ≥ 0 with uh < vg, for all large n no complex Z, D on I^n have UP_ℂ(Z) ≤ (w−g)n or Z = 0, UP_ℂ(D) ≤ (w+h)n, 2^(un)Z integral (ℤ), D ∈ 2^(vn)ℤ, and Σ abs(Y^⊗n − Z − D) ≤ 2^(−n).",
+     "statement": "Assume the block obstruction in ℝ². For a hypergraph tensor Y with nominal price w, u, v ≥ 0 and g > 0, h ≥ 0 with uh < vg, for all large n no complex Z, D on I^n have UP_ℂ(Z) ≤ (w−g)n or Z = 0, UP_ℂ(D) ≤ (w+h)n or D = 0, 2^(un)Z integral (ℤ), D ∈ 2^(vn)ℤ, and Σ abs(Y^⊗n − Z − D) ≤ 2^(−n).",
      "hypotheses": [
       "block obstruction",
       "uh < vg",
@@ -1035,7 +1041,7 @@
       {
        "name": "PatchRule",
        "role": "definition",
-       "statement": "Partition functions of small patches (four darts at each vertex) with s legs are sums of at most 2^(2w) terms 2^(e_j) times disk patches with at most 3s vertices and controlled widths."
+       "statement": "Partition functions of small patches (four darts at each vertex, ports read in cyclic order) with s legs are sums of at most 2^(2w) terms 2^(e_j) times connected patches that are disks with the legs on the boundary in order (the area identity of Diagonal/Disk.lean), with at most 3s vertices and controlled widths."
       },
       {
        "name": "Diagonal.Kit",
@@ -1116,7 +1122,7 @@
      "id": "8.3",
      "kind": "theorem",
      "name": "robustBound_and_multiplicity",
-     "statement": "(a) The conclusion of 7.2 holds unconditionally. (b) For Y of nominal price w with legs in a set of width 100, B ≥ 100 with #I ≤ 2^B, 0 < g ≤ d, 1 ≤ d ≤ h with UP_ℂ ≤ w + h on the format, 0 ≤ θ ≤ 1/2 with 2dθ + 400√θ ≤ g/2: for large n an integral f on I^n with entries ≤ 2^(10⁶B(h/g)n) pairs nonzero with Y^⊗n and makes t ↦ Σ f(x)(a + tb)^⊗n(x) vanish to order > θn for algebraic-integer a, b of house ≤ 2^B with UP_ℂ(σa) ≤ w − g and UP_ℂ(σb) ≤ w + d for all σ.",
+     "statement": "(a) The conclusion of 7.2 holds unconditionally. (b) For Y of nominal price w with legs in a set of width 100, B ≥ 100 with #I ≤ 2^B, 0 < g ≤ d, 1 ≤ d ≤ h with UP_ℂ ≤ w + h on the nonzero tensors of the format, 0 ≤ θ ≤ 1/2 with 2dθ + 400√θ ≤ g/2: for large n an integral f on I^n with entries ≤ 2^(10⁶B(h/g)n) pairs nonzero with Y^⊗n and makes t ↦ Σ f(x)(a + tb)^⊗n(x) vanish to order > θn for algebraic-integer a, b of house ≤ 2^B with a = 0 or UP_ℂ(σa) ≤ w − g, and b = 0 or UP_ℂ(σb) ≤ w + d, for all σ.",
      "hypotheses": [
       "as stated"
      ],
@@ -1228,7 +1234,7 @@
      "id": "9.0",
      "kind": "theorem",
      "name": "Profile.heightProperty_of_squareDevices",
-     "statement": "A profile is ρ ≥ 0 on placed tensors over ℂ in ℝ² with ρ(0) = 0, monotone under restriction, multiplicative, with a weak sum law on each finite set of sites; its overhead on s is log₂ ρ(Δ_s(2)); tight when the overhead on {a, b} is ‖a − b‖; conic when log₂ ρ(T placed by a·x + b·y) ≤ a·log₂ ρ(T placed by x) + b·log₂ ρ(T placed by y) for a, b ≥ 0. The height property over a number field K ⊆ ℂ is the condition of 9.1 with f(T^⊗n − E) ≤ 2^(−nδ)·f(T)^n. Square devices are outlines with good devices (sparse, lower, upper, rough) for arbitrarily large N. (a) ρ_p = 2^p is a profile with overhead w_p for a dual-test price p over ℂ, and log₂ of a tight conic profile is a geometric price over ℂ, at most UP_ℂ. (b) For every number field K and σ : K → ℂ there are a dual-test price H on ℝ² over K with Euclidean wire pseudometric and square devices and a tight conic profile ρ with ρ(σ(T)) = 2^(H(T)) for nonzero T. (c) Such an H, and every profile ρ with ρ = 2^H on nonzero tensors over K, has the height property over K ⊆ ℂ.",
+     "statement": "A profile is ρ ≥ 0 on placed tensors over ℂ in ℝ² with ρ(0) = 0, monotone under restriction, multiplicative, with a weak sum law on each finite set of sites; its overhead on s is log₂ ρ(Δ_s(2)); tight when the overhead on {a, b} is ‖a − b‖; conic when log₂ ρ(T placed by a·x + b·y) ≤ a·log₂ ρ(T placed by x) + b·log₂ ρ(T placed by y) for a, b ≥ 0, with log₂ 0 = −∞ and 0·(−∞) = 0. The height property over a number field K ⊆ ℂ is the condition of 9.1 with f(T^⊗n − E) ≤ 2^(−nδ)·f(T)^n. Square devices are outlines with good devices (sparse, lower, upper, rough) for arbitrarily large N. (a) ρ_p = 2^p is a profile with overhead w_p for a dual-test price p over ℂ, and log₂ of a tight conic profile is a geometric price over ℂ, at most UP_ℂ. (b) For every number field K and σ : K → ℂ there are a dual-test price H on ℝ² over K with Euclidean wire pseudometric and square devices and a tight conic profile ρ with ρ(σ(T)) = 2^(H(T)) for nonzero T. (c) Such an H, and every profile ρ with ρ = 2^H on nonzero tensors over K, has the height property over K ⊆ ℂ.",
      "hypotheses": [
       "K number field",
       "Euclidean wire pseudometric and square devices in (c)"

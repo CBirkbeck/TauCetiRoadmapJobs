@@ -21,7 +21,7 @@ version_note = "Machine-written Lean 4 development, unrefereed, not a pinned lib
 [[source]]
 id = "ATG"
 locator_scheme = "theorem"
-locator = "Theorem 8.1 (p. 27)"
+locator = "Theorem 8.1 (p. 27); Lemma 5.2 (p. 12)"
 url = "https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
 fetched_at = "2026-12-16T20:27:36Z"
@@ -29,11 +29,11 @@ sha256 = "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-16"
-cited_for = ["7.2"]
+cited_for = ["5.1", "7.2"]
 authors = "OpenAI"
 title = "Arithmetic tensor geometry"
 year = 2026
-version_note = "December 11, 2026 edition (title page dated December 9, 2026) in the authors' own repository openai/math, folder preprints/Arithmetic-tensor-geometry-December-11-2026, Apache-2.0; OpenAI Math Release preprint, not peer reviewed. Printed page numbers equal the PDF page positions. Theorem 8.1 is a sharper two-error bound under the hypothesis that a modular spectral k-flat exists; it is not stated here and nothing rests on it."
+version_note = "December 11, 2026 edition (title page dated December 9, 2026) in the authors' own repository openai/math, folder preprints/Arithmetic-tensor-geometry-December-11-2026, Apache-2.0; OpenAI Math Release preprint, not peer reviewed. Printed page numbers equal the PDF page positions. Theorem 8.1 is a sharper two-error bound under the hypothesis that a modular spectral k-flat exists; it is not stated here and nothing rests on it. Lemma 5.2 states that the comparison of its Definition 5.1 (design ⪯₂) is a semiring preorder; design 5.1 cites it and writes its own route in full."
 
 [[source]]
 id = "OAI26"
