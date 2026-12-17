@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ContinuousRankLatticesAndFiltrationsPartII~2",
+  "head": "f9de01435d13acfa95caa003c963da42bd468595",
+  "pr": 7002,
+  "folder": "ContinuousRankLatticesAndFiltrationsPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review at the head the previous review read (no change in the folder): its remarks are unrepaired; C01 and C02 (LatticeSystemsWithRealScalingAndPlaces wrongly presented as a consumer, in the README and in the description) and N01 are restated, its page-locator correction is kept as format note N02. Seeded sample of 15 sections (1.1, 1.2, 2.3, 4.1, 4.4, 4.5, 5.1, 5.3, 6.1, 6.2, 6.3, 7.3, 9.2, 10.3, 10.4) verified against 25 AAC26 files at commit 91ea0fd and KL97 p. 132; no locator is flagged unverified in the README. Adversarial pass recomputed the statements, routes and Checks of all 30 sections. Suggested.lean elaborates at the pins (19 sorry warnings, nothing else); one-tactic probe closed 0 of 19; two downstream Lean probes (7.3 from 7.2 and 4.2(b); ultralimit of the filtration cones from 7.2(b) and 6.3(b)) elaborate with no extra hypothesis. 32 library names resolved at the pins; 21 cross-roadmap citation rows resolved against CATZeroSpaces (main), LengthSpacesAndPointedLimitsDictionary and ContinuousRankLatticesAndFiltrations (open, earlier in the merge order); dependency check 0 problems; the automatic checks all passed. Overlap search by object over all open roadmaps and main found no second owner. Scope line in the second form: every headline is located only in the unrefereed AAC26 repository.",
+  "text": "91e56c7235396985",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f9de01435d13acfa95caa003c963da42bd468595",
+   "head": "2b663c1c1046518f7edc1f555cb0be7758af99be",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "ContinuousRankLatticesAndFiltrationsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
