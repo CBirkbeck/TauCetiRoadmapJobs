@@ -1082,7 +1082,7 @@
       {
        "name": "disjoint_renaming",
        "kind": "computation",
-       "statement": "g a renaming on I and x off I: g·x = x, so φ_g fixes the steps of F x."
+       "statement": "g a renaming on I and x off I with Q(x): g·x = x, so φ_g fixes the steps of F x."
       }
      ]
     }
