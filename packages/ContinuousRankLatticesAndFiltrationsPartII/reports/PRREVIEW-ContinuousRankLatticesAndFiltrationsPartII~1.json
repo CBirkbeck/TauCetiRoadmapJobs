@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ContinuousRankLatticesAndFiltrationsPartII~1",
+  "head": "f9de01435d13acfa95caa003c963da42bd468595",
+  "pr": 7002,
+  "folder": "ContinuousRankLatticesAndFiltrationsPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Seeded sample of 15 sections (1.1, 2.1, 2.3, 3.1, 4.2, 4.5, 4.6, 5.2, 7.2, 8.2, 9.1, 9.2, 9.3, 10.3, 10.4) verified against 16 AAC26 files at commit 91ea0fd; 6.2-6.3 checked against KL97 pp. 131-132; no locator is flagged unverified. Adversarial pass recomputed the Checks of all 30 sections. Suggested.lean elaborates at the pins (18 sorried theorems, no errors); one-tactic probe closed 0 of 19 goals; a downstream Lean probe derives 7.3 from 7.2 and 4.2(b). Every cited Mathlib and Tau Ceti name resolves; the citations of CATZeroSpaces (main), LengthSpacesAndPointedLimitsDictionary (#6314) and ContinuousRankLatticesAndFiltrations (#6941) were checked and are earlier in the merge order; the dependency check reports no problem. Overlap check against #6941, #3911, #6991, #6376, #7014 and CATZeroSpaces found no double statement. The automatic citation check's four IsConeStructure names were set aside: they are declared in Suggested.lean. Wording and arrangement were compared with AAC26 and KL97. Corrections: LatticeSystemsWithRealScalingAndPlaces is wrongly called a consumer in the README and the description; the KL97 page locator.",
+  "text": "91e56c7235396985",
+  "supplier_gaps": "add"
+ }
+}
