@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FactorRigidity~11",
+  "head": "b4361cc159b8a0c87f85d7f3fddb663b6921e36a",
+  "pr": 6682,
+  "folder": "FactorRigidity",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 37 changed lines since 83f1db7. Checked: the three repairs (3.4 locator, 8.1 condition (b), 4.1 In Tau Ceti line and the Lean theorem restated on TauCeti.HasHaagerupProperty) against the pinned Tau Ceti and Mathlib declarations; the previous report's C01-C05 and N01 accounted for (four repaired, two carried, non-blocking); title and description against the head and a trial merge with main (one unnamed conflict in another folder: C01); supplier citations of 3.4, 4.1, 8.1 on main; elaboration (sorry warnings only), one-tactic probe (not closed), dependency check (0 problems); automatic checks all passed. Source texts not re-read this round: the changed locators match the previous review's reading. Of the seeded sample only 4.1 and 8.1 fall in changed passages.",
+  "text": "a78bddf4b5d10b5d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b4361cc159b8a0c87f85d7f3fddb663b6921e36a",
+   "head": "7c56dfde5b9cea13d505ed7c5baf1ff5da1ec1d5",
+   "findings": 2,
+   "lines": 132,
+   "folders": [
+    "FactorRigidity"
+   ],
+   "corrections": true,
+   "onto": "9723d311a2774303b67aa479cd22bd00af9384cf"
+  },
+  "rewrote": {
+   "from": "bc9252ea78abb6ce",
+   "to": "b4a6f7f149cb6f2e"
+  }
+ }
+}
