@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealSemisimpleLieGroups~9",
+  "head": "dcb1c3c264827c0bd50e93359aa860a867923b10",
+  "pr": 6774,
+  "folder": "RealSemisimpleLieGroups",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 91 changed lines since 8cfa2e6. Checked the supplier addition §5.8 and its seven added list lines: the previous finding (no route for connectedness, centre, simplicity, Killing form) is repaired, with the eight cited Mathlib and Tau Ceti declarations opened at the pins and the embedding onto quaternionicUnitaryLieAlgebra, the Killing constant 4(m+2), the curvature and Ricci values recomputed. No seeded-sample target lies in changed text. Automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; depcheck 0 problems. One small correction on untouched text (old passages still end Layer 5 at §5.7).",
+  "text": "faeff4e2ff9a9211",
+  "supplier_gaps": "add"
+ }
+}
