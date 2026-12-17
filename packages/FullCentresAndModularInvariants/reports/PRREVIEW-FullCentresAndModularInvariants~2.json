@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FullCentresAndModularInvariants~2",
+  "head": "ab9864c45177e0975e9a98410d609ca6d46d4902",
+  "pr": 6689,
+  "folder": "FullCentresAndModularInvariants",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full re-review. Scope check passed (venues of Kong-Runkel and both Davydov papers verified). Previous R01 and R02 repaired; new R01: fullCentre_exists loses its ground-field binders (checked with #check; repaired signature elaborates). Seeded sample 0.1, 0.2, 1.1, 1.2, 2.1, 2.2 checked against [KR] and [D] at their locators; [EGNO] not read. 15 supplier citations resolved on main. Suggested.lean elaborates with sorry only; one-tactic probes fail; depcheck 0 problems; no change outside the folder.",
+  "text": "128cc9d10e9e063e",
+  "supplier_gaps": "add"
+ }
+}
