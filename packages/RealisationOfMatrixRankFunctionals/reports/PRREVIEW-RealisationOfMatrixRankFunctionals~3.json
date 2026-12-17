@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealisationOfMatrixRankFunctionals~3",
+  "head": "e4af49837045f64fe3cd2dd80d2befc3b9092d42",
+  "pr": 7014,
+  "folder": "RealisationOfMatrixRankFunctionals",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 25af71a: the two repaired locator lines (7.6, 9.2) checked against AAC26 TagPreorder.lean, Reindex.lean, Below.lean and ShiftPreorder.lean; previous C01 and C02 repaired, N01 carried as a format note; title and description checked against the head, no correction; automatic checks all passed; Suggested.lean elaborates with seven sorry warnings only; dependency check 0 problems; scope line repeated from the previous review (possibly out of scope, for the human reviewers).",
+  "text": "bd2ce3ec69740e7e",
+  "supplier_gaps": "add"
+ }
+}
