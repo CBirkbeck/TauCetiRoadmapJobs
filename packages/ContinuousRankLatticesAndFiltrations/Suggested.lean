@@ -27,13 +27,15 @@ Every headline of the README is statable at the pins and is stated here:
 * sup-convolution and superadditivity (7.1, 8.2, 8.3): `isSquareIntegrableFiltration_supConv`,
   `degreeIntegral_add_le`, `integral_mul_add_integral_mul_le`;
 * finite-mass systems, rank–nullity and congruence quotients (10.2, 10.3, 11.2):
-  `IsFiniteMassSystem.isContinuousRankLattice`, `IsFiniteMassSystem.rel_map_bot_add_rel_inf_ker`,
+  `IsFiniteMassSystem.isContinuousRankLattice`, `IsMeasuredSystem.rel_map_bot_add_rel_inf_ker`,
   `exists_surjective_isSystemHom`.
 
 Conventions of the formal statements:
 
 * A filtration lives in a complete lattice. Layer 1 proves that a continuous rank lattice is
-  complete (1.3(d)); the statements of Layers 3–8 take the complete-lattice structure as given.
+  complete (1.3(d)); the statements of Layers 3–8 take the complete-lattice structure as given. It
+  is the one whose order, `⊔`, `⊓`, `⊤` and `⊥` are the given ones, with suprema chosen by
+  `IsContinuousRankLattice.exists_isLUB`; README 1.3(d) describes it.
 * A metric on a type that already carries an order is stated twice: an existence statement for
   a `MetricSpace` with the given distance, and a statement under an instance binder with a
   hypothesis `hd` identifying `dist` with the formula.
@@ -370,18 +372,21 @@ theorem IsFiniteMassSystem.isContinuousRankLattice {R : Type u} {W : Type v} [Co
     {rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞}
     (hM : IsFiniteMassSystem D rel) (ι : Type) [Fintype ι] :
     IsContinuousRankLattice
-        (fun A : distLattice hM.toIsSubmoduleSystem ι => (rel ι (A : Submodule R (ι → W)) ⊥).toReal) ∧
+        (fun A : distLattice hM.toIsSubmoduleSystem ι =>
+          (rel ι (A : Submodule R (ι → W)) ⊥).toReal) ∧
       (rel ι ⊤ ⊥).toReal = Fintype.card ι * (rel Unit ⊤ ⊥).toReal ∧
       ∀ A ∈ D ι, ∀ B ∈ D ι,
         rel ι A B = ENNReal.ofReal ((rel ι A ⊥).toReal - (rel ι (A ⊓ B) ⊥).toReal) := by
   sorry
 
-/-- README 10.2: rank–nullity in a finite-mass system, `rank(A) = rank(tA) + rank(A ∩ ker t)` for
-every distinguished `A` and every matrix `t`, where `rank(A) = rel(A, 0)`. -/
-theorem IsFiniteMassSystem.rel_map_bot_add_rel_inf_ker {R : Type u} {W : Type v} [CommRing R]
+/-- README 10.2: rank–nullity holds in every measured system, with values in `[0, ∞]`:
+`rel(A, 0) = rel(tA, 0) + rel(A ∩ ker t, 0)` for every distinguished `A` and every matrix `t`. In a
+finite-mass system, where `rank(A) = rel(A, 0)` is real, it reads
+`rank(A) = rank(tA) + rank(A ∩ ker t)`. -/
+theorem IsMeasuredSystem.rel_map_bot_add_rel_inf_ker {R : Type u} {W : Type v} [CommRing R]
     [AddCommGroup W] [Module R W] {D : (ι : Type) → Set (Submodule R (ι → W))}
     {rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞}
-    (hM : IsFiniteMassSystem D rel) {ι κ : Type} [Fintype ι] [Finite κ] (t : Matrix κ ι R)
+    (hM : IsMeasuredSystem D rel) {ι κ : Type} [Fintype ι] [Finite κ] (t : Matrix κ ι R)
     {A : Submodule R (ι → W)} (hA : A ∈ D ι) :
     rel κ (A.map (matrixAct t)) ⊥ + rel ι (A ⊓ LinearMap.ker (matrixAct t)) ⊥ = rel ι A ⊥ := by
   sorry

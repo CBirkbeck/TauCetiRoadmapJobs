@@ -10,9 +10,9 @@ The headline statements:
 - *Continuous rank lattices.* If val : L → ℝ on a lattice L is modular and strictly monotone and has the monotone sequential limits, then L is a modular lattice and rd(a, b) = val(a ⊔ b) − val(a ⊓ b) is a complete metric on L. If moreover L has ⊥ and ⊤ and val(⊥) = 0, every subset of L has a join, and meets distribute over directed joins.
 - *Joint rank measures and the L² distance.* A bounded nonnegative function G on ℝ² that is 2-increasing, left-continuous in each variable and has vanishing marginal tails is ν([a, ∞) × [b, ∞)) for exactly one finite Borel measure ν on ℝ². Hence two square-integrable filtrations x, y of a continuous rank lattice have exactly one finite Borel measure ν_(x,y) on ℝ² with ν_(x,y)([a, ∞) × [b, ∞)) = val(x_a ⊓ y_b) for all real a, b. The distance d(x, y) = (∫ (s − t)² dν_(x,y))^(1/2) is a complete metric on these filtrations, in which the filtrations with finitely many values are dense.
 - *Convolution and superadditivity.* The sup-convolution (x ∗ y)_c = ⨅_(c′<c) ⨆_b (x_b ⊓ y_(c′−b)) of two square-integrable filtrations is again one, and its rank measure is the image of ν_(x,y) under (s, t) ↦ s + t. Let deg be supermodular on a sublattice P with deg(⊥) = 0. For filtrations x, y with finitely many values, all in P, the integrated degree is superadditive: ID_deg(x) + ID_deg(y) ≤ ID_deg(x ∗ y). In particular the mixed moments M(z, w) = ∫ st dν_(z,w) satisfy M(z, x) + M(z, y) ≤ M(z, x ∗ y) for every square-integrable filtration z.
-- *Finite-mass submodule systems.* If the relative size is complete, strict and of finite mass, each lattice of distinguished submodules of W^ι, ranked by relative size over 0, is a continuous rank lattice of total rank card(ι)·mass, and rank–nullity rank(A) = rank(tA) + rank(A ∩ ker t) holds for every matrix t. Every congruence preorder on a submodule system is the kernel of a surjective morphism onto another submodule system.
+- *Finite-mass submodule systems.* If the relative size is complete, strict and of finite mass, each lattice of distinguished submodules of W^ι, ranked by relative size over 0, is a continuous rank lattice of total rank card(ι)·mass, and rank–nullity rank(A) = rank(tA) + rank(A ∩ ker t) holds for every matrix t; in the form rel(A, 0) = rel(tA, 0) + rel(A ∩ ker t, 0), with values in [0, ∞], it holds in every measured system. Every congruence preorder on a submodule system is the kernel of a surjective morphism onto another submodule system.
 
-Four neighbours place the roadmap. Tau Ceti supplies the measure algebra of sets of finite measure, the second classical example, and lattices with an integer-valued modular rank, which are continuous rank lattices. VonNeumannAlgebras supplies the projection lattices, Vigier's theorem and the traces behind the third example. CopulasAndDependenceBounds treats copulas as laws and leaves aside the function-level description that the survival-function theorem gives. ContinuousRankLatticesAndFiltrationsPartII continues the filtration strand with the CAT(0) geometry of the space of filtrations.
+Four neighbours place the roadmap. Tau Ceti supplies the measure algebra of sets of finite measure, the second classical example, and lattices with an integer-valued modular rank, which are real-valued lattices. VonNeumannAlgebras supplies the projection lattices, Vigier's theorem and the traces behind the third example. CopulasAndDependenceBounds treats copulas as laws and leaves aside the function-level description that the survival-function theorem gives. ContinuousRankLatticesAndFiltrationsPartII continues the filtration strand with the CAT(0) geometry of the space of filtrations.
 
 Guide to the layers below:
 
@@ -37,7 +37,7 @@ The two strands are independent. Each uses only Layers 1–2.
 - **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of VonNeumannAlgebras and earlier sections, with two exceptions, which name the step that carries the difficulty:
   - 11.2 outlines the construction of congruence quotients;
   - 11.5(a) outlines the diagonal choice of representatives along a countable family of members of the ultrafilter with empty intersection; its remaining case, an ultrafilter closed under countable intersections, is complete.
-- **Sources.** AAC26 locates statements, with SS = P/Framework/SubmoduleSystems and MU = P/MetricUltralimits under its folder projects/11-abc-roth-subspace-class-groups/src/. The terminology (real-valued lattices, L² filtrations, submodule systems, measured and finite-mass systems) and the letters val and rel are the source's; none of its machine-made theorem names is used, no Lean name of the companion file is one of its identifiers, and the statements here are self-contained. Li21 and Loc10 are classical comparisons.
+- **Sources.** AAC26 locates statements, with SS = P/Framework/SubmoduleSystems and MU = P/MetricUltralimits under its folder projects/11-abc-roth-subspace-class-groups/src/. The terminology (real-valued lattices, L² filtrations, submodule systems, measured and finite-mass systems) and the letters val and rel are the source's; none of its machine-made theorem names is used, no declaration name of the companion file is one of its declaration names (a few field names that Mathlib's conventions dictate coincide), and the statements here are self-contained. Li21 and Loc10 are classical comparisons.
 - **Formal statements.** The headline statements are stated against the pinned Mathlib and Tau Ceti in the companion Lean file, in the namespace of this roadmap, and each declaration is named at its section below. There:
   - real-valued and continuous rank lattices are predicates on a function val on a lattice, `IsRealValuedLattice` and `IsContinuousRankLattice`, with rd and rel as `rankDist` and `relRank`;
   - the filtration strand takes a continuous rank lattice with its complete-lattice structure, which exists and is unique by 1.3(d), so that the joins and meets of 3.1 and 7.1 are those of the lattice; L² filtrations are the functions ℝ → L satisfying `IsSquareIntegrableFiltration`, and `SquareIntegrableFiltration` is their set as a type;
@@ -112,7 +112,7 @@ In a real-valued lattice:
 - (a) The bound in (iii) is the least upper bound of the sequence, and the bound in (iv) its greatest lower bound.
 - (b) Every nonempty directed subset D with val bounded above on D has a least upper bound s, and val(s) = sup of val over D. Dually, every nonempty codirected subset with val bounded below has a greatest lower bound, and val of it is the infimum.
 - (c) (L, rd) is a complete metric space. Lean: `IsRealValuedLattice.completeSpace`, for a metric on L whose distance is rd.
-- (d) A continuous rank lattice is a complete lattice. In it, b ⊓ ⨆_i a_i = ⨆_i (b ⊓ a_i) for every directed family (a_i), and b ⊔ ⨅_i a_i = ⨅_i (b ⊔ a_i) for every codirected family. Lean: `IsContinuousRankLattice.exists_isLUB` (every subset has a least upper bound), `IsContinuousRankLattice.isLUB_inf_image` and `IsContinuousRankLattice.isGLB_sup_image`, for directed and codirected subsets.
+- (d) A continuous rank lattice is a complete lattice. In it, b ⊓ ⨆_i a_i = ⨆_i (b ⊓ a_i) for every directed family (a_i), and b ⊔ ⨅_i a_i = ⨅_i (b ⊔ a_i) for every codirected family. Lean: `IsContinuousRankLattice.exists_isLUB` (every subset has a least upper bound), `IsContinuousRankLattice.isLUB_inf_image` and `IsContinuousRankLattice.isGLB_sup_image`, for directed and codirected subsets. The complete-lattice structure meant here, in the Conventions and in Layers 3–8, is the one whose order, ⊔, ⊓, ⊤ and ⊥ are the given ones, with the join of a subset S its least upper bound and the meet of S the least upper bound of its lower bounds. Mathlib's `CompleteLattice` extends a lattice with bounds by these two operations and their least-upper-bound and greatest-lower-bound properties, so a formalisation builds it from `IsContinuousRankLattice.exists_isLUB`, and this is how the lattices Sub(ι) of 10.3 receive their L² filtrations.
 - (e) For b ≤ a in a continuous rank lattice, the interval [b, a] with val − val(b) is a continuous rank lattice. The map u ↦ (u ⊓ a) ⊔ b from L onto [b, a] is monotone and 1-Lipschitz for rd, and sends ⊤ to a and ⊥ to b.
 
 Route:
@@ -185,7 +185,7 @@ Route: induction on m. For m = 1 both sides equal u₁ ⊓ w₁. For m ≥ 2, le
 - *A chain.* In [0, 1] with u = (0.8, 0.3) and w = (0.5, 0.9), the left side is max(0.5, 0.3) = 0.5 and the right side is min(0.8, max(0.3, 0.5), 0.9) = 0.5.
 - *Modularity is needed.* In the pentagon of 1.1 take u = (c, a) and w = (b, 1). The left side is (c ⊓ b) ⊔ a = a, but the right side is c ⊓ (a ⊔ b) ⊓ 1 = c.
 
-(AAC26, SS/MeasuredSystems/DirectedPartialSups.lean.)
+The staircase identity, and the route of 2.2 through it, are this roadmap's; AAC26 proves the meet formula of 2.2 directly, by induction on the sizes of s and t (2.2).
 
 ### 2.2 Meets of joins of two chains
 
@@ -890,7 +890,7 @@ Every step is an identity, or an inequality in [0, ∞] that uses no subtraction
 In a finite-mass system, rank is finite, strictly monotone and modular, and the following hold:
 
 - rank(W^ι) = card(ι)·mass;
-- rank–nullity, rank(A) = rank(tA) + rank(A ∩ ker t) (Lean: `IsFiniteMassSystem.rel_map_bot_add_rel_inf_ker`, with rank(A) = rel(A, 0));
+- rank–nullity, rank(A) = rank(tA) + rank(A ∩ ker t). It holds in every measured system, with values in [0, ∞], as rel(A, 0) = rel(tA, 0) + rel(A ∩ ker t, 0) for distinguished A and every matrix t (Lean: `IsMeasuredSystem.rel_map_bot_add_rel_inf_ker`); finite mass is only what makes the three terms real;
 - rank(A ⊕ B) = rank(A) + rank(B) and rank(∏_j A_j) = Σ_j rank(A_j);
 - rank(U^ι) = card(ι)·rank(U);
 - A ↦ tA and B ↦ t⁻¹B do not increase rank distance;
@@ -899,7 +899,7 @@ In a finite-mass system, rank is finite, strictly monotone and modular, and the 
 Route:
 
 - *Modularity.* (iv) with t the identity, and (ii), give rel(A + D, D) = rel(A, A ∩ D). Combined with (iii) for 0 ⊆ D ⊆ A + D and for 0 ⊆ A ∩ D ⊆ A, this gives modularity.
-- *Rank–nullity.* (iv) with D = 0 gives rank(tA) = rel(A, A ∩ ker t).
+- *Rank–nullity.* (iv) with D = 0 gives rel(tA, 0) = rel(A, ker t), which is rel(A, A ∩ ker t) by (ii). Then (iii) for 0 ⊆ A ∩ ker t ⊆ A gives the sum. Completeness, strictness and finite mass are not used.
 - *Strict monotonicity* is strictness.
 - *Card formulas.* They follow from rank–nullity for coordinate projections, by induction on card(ι). Finiteness follows from them.
 - *Rank distance.* This is the last two inequalities of 10.1.
@@ -985,7 +985,7 @@ Route, as an outline. By 11.1 it suffices to build a module F and maps ψ with t
 - *Easy properties.* Intersections, preimages and the image bound follow from the compatibility of ≼ with intersections, sums, images and preimages.
 - *The reflection.* The difficult step is the reverse direction: ψ(A) ⊆ ψ(B) implies A ≼ B. Introduce one constraint of depth 0 whose fresh witnesses form a generic point of A. If the resulting vector lies in ψ(B), an admissible set of constraints entails it. An elimination lemma then removes, one at a time, every constraint of maximal depth whose fresh witnesses do not occur in the conclusion. It uses that ≼ is preserved by images, the existential projection of the fresh coordinates. The process ends at A ≼ B.
 
-The elimination is an induction on depth (AAC26, SS/MeasuredSystems/DepthConj.lean, SS/MeasuredSystems/ElimInr.lean). Those files prove the statement for every commutative ring and every congruence preorder, with witnesses built from finite tuples and no countability assumption.
+The elimination is an induction on depth (AAC26, SS/MeasuredSystems/DepthConj.lean, SS/MeasuredSystems/ElimInr.lean). Those files prove the statement for every commutative ring in the lowest universe and every congruence preorder, with witnesses built from finite tuples and no countability assumption, and with the module of N in the universe of W; the universe generality of the Lean statement (R in any universe, the module of N in the larger of the universes of R and W) is this roadmap's, and the free module on witnesses gives it.
 
 *Needs:* 9.1–9.4, 11.1; Mathlib `Finsupp`.
 
@@ -1282,7 +1282,7 @@ Matrix algebras with the normalised rank metric; idempotents of complementary su
 
 ## Downstream consumers
 
-ContinuousRankLatticesAndFiltrationsPartII continues the filtration strand. It cites these sections:
+ContinuousRankLatticesAndFiltrationsPartII continues the filtration strand. It is planned to use these sections:
 
 - 1.3(b), (c) and 1.4(b): directed joins as rank-distance limits, completeness of rd, and the measure algebra;
 - 3.1–3.4: square-integrable filtrations, the finite-step ones, reparametrisations and images;
@@ -1292,7 +1292,7 @@ ContinuousRankLatticesAndFiltrationsPartII continues the filtration strand. It c
 - 8.1, 8.3: supermodularity of S ↦ M(z, 1_S), the layer-cake identities, and the mixed-moment inequality;
 - 10.3, 12.1 and 11.4: the lattices Sub(ι), rank-preserving morphisms and actions, and ultraproducts of continuous rank lattices.
 
-LatticeSystemsWithRealScalingAndPlaces states lattice systems with a real shift and places as submodule systems and L² filtrations over them. RealisationOfMatrixRankFunctionals realises matrix rank functionals by submodule systems. It cites 9.2, 9.4(a), 10.1, the outlined 11.5(a) and 11.6, and the sub-quotient of 12.3.
+LatticeSystemsWithRealScalingAndPlaces is planned to state lattice systems with a real shift and places as submodule systems and L² filtrations over them. RealisationOfMatrixRankFunctionals is planned to realise matrix rank functionals by submodule systems, using 1.2, 9.1–9.4, 10.1–10.3, 11.3, the outlined 11.5(a), 11.6 and the sub-quotient of 12.3.
 
 Existing roadmaps could cite results here:
 
@@ -1314,7 +1314,7 @@ This roadmap owns:
 - rank-preserving and lax morphisms, finite products, sub-quotients, graded systems and generated closures;
 - the coordinate algebra, its rank metric, and independent families.
 
-Outside this roadmap, and belonging to ContinuousRankLatticesAndFiltrationsPartII, which continues it: Hadamard spaces and cones over them, the CAT(0) cone of L² filtrations, functional calculus, opposite filtrations, the canonical filtration of a supermodular degree, and ultralimits of filtrations. Outside this roadmap, and belonging to the later roadmaps of the source family (LatticeSystemsWithRealScalingAndPlaces for the first item, RealisationOfMatrixRankFunctionals for the second):
+Outside this roadmap, and belonging to ContinuousRankLatticesAndFiltrationsPartII, which continues it: Hadamard spaces and cones over them, the CAT(0) cone of L² filtrations, functional calculus, opposite filtrations, the canonical filtration of a supermodular degree, and ultralimits of filtrations. Outside this roadmap, and belonging to the later roadmaps of the source family (LatticeSystemsWithRealScalingAndPlaces for the first item, RealisationOfMatrixRankFunctionals for the second, ArithmeticGaussianGeometriesPartII for the third, EntropyProfilesAndGaussianModels and EntropyProfilesAndGaussianModelsPartII for the fourth):
 
 - shift lattices, lattice systems with a real shift, closed systems over ℤ and places;
 - the realisation of labelled matrix rank functionals by submodule systems;
