@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IgusaVarietiesAndTorsionConcentrationPartII~20",
+  "head": "ce091b0317f0ee10f8d327831a71e6b30856b614",
+  "pr": 4629,
+  "folder": "IgusaVarietiesAndTorsionConcentrationPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 58 changed lines since 70f8b4d. Checked: the previous finding R01 (repaired: §10.7 states its four route inputs (a)-(d) with sources and providers) and the previous small corrections, format notes and questions; all 15 hunks of the README; source locators in CL99 (A.1.2, A.2.1, A.3.1, A.4.2, A.4.3, A.5.1, A.5.2), Bad08 (§4, Theorem 5.1), CS17 (Corollary 5.5.5) and Shin-BCU (Claim after (1.9)) read at their locators; Kot92a not readable (cited by locator only); 17 supplier citations of the changed sections resolved on main; one Tau Ceti declaration opened at the pin; seeded sample checked where it falls in the change (§§9.7, 10.4, 11.9, 11.10, 11.11); adversarial table with computed values for §10.7(a)-(d), §11.10, §11.9 and the description; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only; pull request description agrees with the head. One small correction and one format note, both on untouched text; one question for the author.",
+  "text": "0bd93cc1f69d7013",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ce091b0317f0ee10f8d327831a71e6b30856b614",
+   "head": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+   "findings": 1,
+   "lines": 99,
+   "folders": [
+    "IgusaVarietiesAndTorsionConcentrationPartII"
+   ],
+   "corrections": true,
+   "onto": "03981810d39f2bd71214119e61a61b87d26f187c"
+  }
+ }
+}
