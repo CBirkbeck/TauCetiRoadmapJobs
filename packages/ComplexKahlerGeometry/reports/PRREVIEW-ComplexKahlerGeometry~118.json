@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexKahlerGeometry~118",
+  "head": "45d8174a78c4177c2266cf7f57ea35a69d4bb697",
+  "pr": 6706,
+  "folder": "ComplexKahlerGeometry",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 167 changed lines since 2eed295. Checked: the previous review's C02, N01 and N02 are repaired (R01 and C01 are the deferred D01 and D02, both still standing); the added sections 3.5a and 4.2a with their Checks and the changed lines of 2.1, 2.3, 4.4 and 6.1 recomputed (adversarial table with values); 9 source locators read in Demailly's book, Demailly 1982, Skoda 1972 and Griffiths 1970; 2 library declarations opened at the pins; 6 cross-roadmap citations resolved on main; of the seeded sample only 6.1 falls in the change; the automatic checks all passed, the dependency check shows 0 problems, and Suggested.lean (unchanged) elaborates with sorry warnings only.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "After this change, SingularHermitianMetricsAndL2Methods §§3.2a and 3.4 plan the same theorems as the new §§4.2a and 3.5a, and neither roadmap cites the other",
+    "where": "SingularHermitianMetricsAndL2Methods §§3.2a, 3.4 and supplier list: cite ComplexKahlerGeometry §§4.2a, 3.5a, in this pull request",
+    "raised": "PRREVIEW-ComplexKahlerGeometry~117"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: ShimuraData Layer 3.1 should cite ComplexKahlerGeometry §4.2a(a) for the definition of a holomorphic sub-bundle, and keep only what is special to its Hodge filtrations.",
+    "where": "ShimuraData Layer 3.1: cite ComplexKahlerGeometry §4.2a for holomorphic sub-bundles, separate pull request",
+    "raised": "PRREVIEW-ComplexKahlerGeometry~117"
+   }
+  ],
+  "text": "49d2c2edcca1e412",
+  "supplier_gaps": "add"
+ }
+}
