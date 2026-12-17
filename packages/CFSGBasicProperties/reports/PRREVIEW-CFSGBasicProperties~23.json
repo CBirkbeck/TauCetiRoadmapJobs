@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CFSGBasicProperties~23",
+  "head": "1fc8d0f4efda64b98cbd628a74b8d7cc8e5fd848",
+  "pr": 4856,
+  "folder": "CFSGBasicProperties",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 41 changed lines since 86a2d65: all in the generated PROGRESS.md and STATUS.md, from the merge of main; README.md and Suggested.lean unchanged, the folder's own change against the merge base b7f7393 is still the README alone (27 added, 2 removed). Checked: the previous report's two format notes (carried), the title and live description against this head (178 = 135 + 43; 51 READMEs, 13 Lean files; the CFSGBasicProperties paragraph), formula (1) of Chenevier-Taibi reopened, scope check of the added unit 8.5 made in full, three numerical rows for statements the changed text cites, elaboration (10 sorry warnings only), automatic checks all pass, dependency check 0 problems, overlap report. The seeded sample lies in untouched text and was not reread.",
+  "text": "47c7fd170c2ef7cd",
+  "supplier_gaps": "add"
+ }
+}
