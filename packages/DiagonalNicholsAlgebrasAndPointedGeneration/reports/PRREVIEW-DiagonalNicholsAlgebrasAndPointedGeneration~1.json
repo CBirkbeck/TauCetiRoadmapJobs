@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DiagonalNicholsAlgebrasAndPointedGeneration~1",
+  "head": "e03c70e543fce0038aa6844e17fbdbae869554a5",
+  "pr": 6822,
+  "folder": "DiagonalNicholsAlgebrasAndPointedGeneration",
+  "date": "2026-12-17",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all 15 seeded sections read against Angiono arXiv:1104.0268v4 (Theorem 3.1 with its 29 equations, Lemma 3.2, Definition 2.6, Theorems 4.13 and 4.15) and Heckenberger arXiv:math/0412458 Theorem 4, math/0509145 Theorem 12, math/0605795 Theorem 16; worked examples of 4.1-4.3 recomputed. Ten supplier citations resolved on main and at the open head of CoalgebraFiltrationsAndChevalley. Dependency check: 0 problems. Suggested.lean elaborates (sorry only); one-tactic probe closes all five theorems; a probe statement of the pointed-generation headline elaborates at the pins. Findings: relation family of 2.1 not stated; algorithm target in 2.3; no headline in Suggested.lean; uncited overlap with QuantumEnvelopingAlgebras 1.0; HopfBraidingAndDoubles cited for conventions it does not state. One scanner hit (the word catalogue) set aside.",
+  "text": "9fab2f9c2d4d7658",
+  "supplier_gaps": "add"
+ }
+}
