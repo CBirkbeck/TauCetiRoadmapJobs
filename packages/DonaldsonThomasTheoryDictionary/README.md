@@ -2199,9 +2199,15 @@ A, p. 2, and §5.4, pp. 54–55; BLM24 §1.3, p. 7, and §2.2, pp. 16–18).
   proper on Z (MR24 §5.4). The logarithmic DT space is a proper Deligne–Mumford stack (MR24 Theorem
   A, cited); the operators below apply to it when it is exhausted by global quotient stacks and
   π_M is representable by separated schemes of finite type.
-- **Chern character with supports.** The pair (I, trivialisation) has a class in the K-theory of
-  (𝒳^top, (𝒳∖Z)^top) through the realisation of 4.5. Its Chern character gives
-  ch^Z_k(I) ∈ H^(2k)(𝒳, 𝒳∖Z; ℚ) for k ≥ 1, mapping to ch_k(I).
+- **Chern character with supports.** The realisation of 4.5 sends I to a map 𝒳^top → BU × ℤ, and
+  the trivialisation to a homotopy from its restriction to (𝒳∖Z)^top to the constant map at the
+  point of O. Together they give a based map from the homotopy cofibre C of (𝒳∖Z)^top → 𝒳^top
+  to (BU × ℤ, O), well defined up to based homotopy. Put H^*(𝒳, 𝒳∖Z; ℚ) = H̃^*(C; ℚ), the
+  relative cohomology of the mapping-cylinder pair (AlgebraicTopology §4.5); for 𝒳 a scheme it is
+  the relative singular cohomology of (𝒳^an, (𝒳∖Z)^an). For k ≥ 1, ch^Z_k(I) ∈ H^(2k)(𝒳, 𝒳∖Z; ℚ)
+  is the pullback of the universal ch_k ∈ H^(2k)(BU × ℤ; ℚ) = H^(2k)(BU × ℤ, O; ℚ) (a point has no
+  cohomology in positive degrees), the k-th Newton polynomial in the universal Chern classes of 4.5
+  divided by k!. It maps to ch_k(I) ∈ H^(2k)(𝒳; ℚ). No compactness of 𝒳^an or of Z is used.
 - **Descendent operators.** H_* is Borel–Moore homology with ℚ-coefficients. For γ ∈ H^*(X; ℚ) and
   k ≥ 0, τ_k(γ) : H_*(M) → H_*(M) sends c to
   (−1)^(k+1)(π_M|_Z)_*(ch^Z_(k+2)(I)·π_X^*γ ∩ π_M^*c). Here π_M^* is the flat pullback of Borel–Moore
@@ -2218,11 +2224,12 @@ A, p. 2, and §5.4, pp. 54–55; BLM24 §1.3, p. 7, and §2.2, pp. 16–18).
 - **Sign conventions.** For stable pairs, ch_(k+2)(I•) = −ch_(k+2)(𝔽) for the universal sheaf 𝔽,
   since ch_(≥1)(O) = 0. Papers writing π_*(ch_(k+2)(𝔽)·π_X^*γ ∩ π^*c) differ from τ_k(γ) by (−1)^k.
 
-*Needs:* 4.5 (Borel–Moore homology of stacks, operations on approximations), 11.1;
-TopologicalKTheory T3 (relative K-theory); CharacteristicClasses C6.2 (Chern character);
+*Needs:* 4.5 (realisation, Chern classes, Borel–Moore homology of stacks, operations on
+approximations), 11.1; TopologicalKTheory T2 (BU × ℤ); CharacteristicClasses C3.2 (Chern
+classes), C6.2 (ch_k as the Newton polynomial in the Chern classes divided by k!);
 MixedHodgeModulesAndIrregularHodgeTheory §1.2 (dualizing complexes, supports and proper
-pushforward), §1.7 (flat pullback on Borel–Moore homology); AlgebraicTopology Layer 6 (relative
-cohomology and cap products).
+pushforward), §1.7 (flat pullback on Borel–Moore homology); AlgebraicTopology §4.5 (mapping
+cylinders and the mapping-cone comparison), Layer 6 (relative cohomology and cap products).
 
 **Checks.**
 
@@ -2235,6 +2242,10 @@ cohomology and cap products).
   approximation B_N is a projective space ℙ and 𝒳_N = ℙ × X. Only the degree-6 part of
   ch_(k+2)(F)·γ survives the pushforward, so τ_k(γ) is multiplication by
   (−1)^(k+1)∫_X ch_(k+2)(F)·γ on H_*(B𝔾_m), the same for every approximation.
+- For M = 𝔸¹, 𝒳 = 𝔸¹ × X, Z = 𝒳 and I pulled back from a perfect complex F on X, neither
+  𝒳^an = ℂ × X^an nor Z is compact. Here 𝒳∖Z is empty, C is 𝒳^top with a disjoint base point, and
+  ch^Z_k(I) = ch_k(I) = pr_X^*ch_k(F). The class [𝔸¹] spans H^BM_2(𝔸¹) = ℚ (ordinary H_2(ℂ) is 0),
+  π_M^*[𝔸¹] = [𝔸¹ × X], and τ_k(γ) multiplies [𝔸¹] by (−1)^(k+1)∫_X ch_(k+2)(F)·γ.
 - Enlarging Z to a closed Z′ ⊇ Z, still proper over M, does not change τ_k(γ): ch^Z maps to ch^(Z′)
   under H^*(𝒳, 𝒳∖Z) → H^*(𝒳, 𝒳∖Z′), and the pushforwards from Z and Z′ agree.
 
@@ -2451,14 +2462,14 @@ quasi-projectivity (REI05 p. 2).
 ### From other roadmaps
 
 - AlgebraicTopology Layers 2 and 6 singular homology, cohomology, cap products and duality (4.5,
-  7.1, 11.3).
+  7.1, 11.3); §4.5 mapping cylinders and the comparison of a pair with its mapping cone (11.3).
 - Orbifolds §4.3 realisation descent for a Čech nerve from local sections and a subordinate
   partition of unity; §4.9 the lemma on proper simplicial spaces (4.5).
 - CharacteristicClasses C1.1b the universal principal bundle EG → B_join(G) of a Hausdorff
   topological group, with vanishing homotopy groups of EG, principal charts and a partition of unity
   on B_join(G) (4.5); C3.2 Chern classes, C5.2 Borel's theorem, C6.2 the Chern character (4.5, 9.2,
   11.3).
-- TopologicalKTheory T2 K-rings and BU × ℤ, T3 relative K-theory (4.5, 11.3).
+- TopologicalKTheory T2 K-rings and BU × ℤ (4.5, 11.3).
 - AlgebraicVectorBundles §§3.1–3.2 determinants (2.4, 10.3).
 - ComplexKahlerGeometry §1.3 the exterior derivative of type forms and their pullback along
   holomorphic maps, §2.5 the sheaves of holomorphic p-forms (2.5).

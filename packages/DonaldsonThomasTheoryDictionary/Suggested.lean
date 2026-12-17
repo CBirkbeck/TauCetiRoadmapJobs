@@ -41,9 +41,13 @@ Not statable at the pins:
   the categorical Hall product (README §7.2), the BPS sheaves (README §8.2), Joyce's vertex algebra
   (README §9.2) and the motivic DT invariants (README §10.4). They need algebraic stacks, d-critical
   structures, perverse sheaves on stacks, quasi-coherent sheaves on quotient stacks, the homology of
-  a stack of objects and Grothendieck rings of varieties; none is at the pins. Tau Ceti's formal
-  vertex algebras (`TauCeti.FormalVertexAxioms`) carry no Koszul signs, so they cover only the
-  evenly graded case of the graded vertex algebras of README §9.1.
+  a stack of objects and Grothendieck rings of varieties; none is at the pins. Tau Ceti has stacks
+  in groupoids for the fppf topology (`TauCeti.AlgebraicGeometry.StackInGroupoids`), fppf quotient
+  stacks `[X/G]` (`CategoryTheory.Over.actionQuotient`) and algebraic spaces
+  (`TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace`), but no algebraic stacks with their smooth
+  atlases, and nothing built on them. Tau Ceti's formal vertex algebras
+  (`TauCeti.FormalVertexAxioms`) carry no Koszul signs, so they cover only the evenly graded case
+  of the graded vertex algebras of README §9.1.
 -/
 
 namespace TauCetiRoadmap.DonaldsonThomasTheoryDictionary
