@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegrableSystems~39",
+  "head": "83f1db743592416e5067e68ae0ee54fa635bf095",
+  "pr": 6682,
+  "folder": "SymplecticGeometry/IntegrableSystems",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 17 changed lines since 1d377aa. Checked Convention 4, the free-particle sentence of 4.1, the scope paragraph and the Tau Ceti contract against the pinned theorems they name (hypotheses compared, instances computed for m = 2, m = -1, m = 0, t = 0); the Needs citation of 4.1 against CotangentLagrangian on main; the record against the merge base (nothing removed or retitled; the folder equals main's now); the pull request's text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with four sorry warnings only. The seeded source sample falls in untouched text except 4.1, whose changed sentence cites no source. Two format notes in untouched text (HamiltonianReduction layer ids), carried from the previous review.",
+  "text": "2ea3e8052084b7a8",
+  "supplier_gaps": "add"
+ }
+}
