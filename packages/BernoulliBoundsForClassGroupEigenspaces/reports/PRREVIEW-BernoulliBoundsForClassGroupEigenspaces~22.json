@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BernoulliBoundsForClassGroupEigenspaces~22",
+  "head": "1b74149287ee91567d84905a2d68775fb44dcebd",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/BernoulliBoundsForClassGroupEigenspaces",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since d76762b. Checked the pull request's title and description against the head and the whole diff against main (15 files): every sentence agrees. Re-resolved the citations of 14.1 in KatoEulerSystems on main; no change outside the pull request's own folders; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning. Previous C01 is deferred (D01, stands). The scope check was made for what the pull request adds (a correction, no target).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in UniformWildKernelBounds, under \"From BernoulliBoundsForClassGroupEigenspaces, a sub-roadmap of this family\" (its README, line 4060), the gloss of §14.1 should be followed by \"for `f` without c",
+    "where": "UniformWildKernelBounds, the §14.1 gloss under From BernoulliBoundsForClassGroupEigenspaces",
+    "raised": "PRREVIEW-BernoulliBoundsForClassGroupEigenspaces~21"
+   }
+  ],
+  "text": "a4467a421fa5e9b0",
+  "supplier_gaps": "add"
+ }
+}
