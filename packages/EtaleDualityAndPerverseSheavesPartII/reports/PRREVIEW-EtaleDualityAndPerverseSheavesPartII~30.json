@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheavesPartII~30",
+  "head": "b9f91cb617d461ba2d5af4ea21b9f5310a7ce36e",
+  "pr": 6668,
+  "folder": "EtaleDualityAndPerverseSheavesPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since 8768789: the Scope sentence naming SchemeAndStackFoundations 4.12a as owner of the flattening used in 0.3 checked against 4.12a, adic 0.6 and the route of 0.3 at this head (earlier C01 repaired); title and description read sentence by sentence against the head and the four-README diff, none contradicted; seeded sample falls outside the changed passage; gate rerun (all text checks 0, three own folders flagged as outside-folder set aside, 4 inherited gaps noted), depcheck 0 problems, Suggested.lean elaborates with nine sorry warnings only.",
+  "text": "9d407aeddfe96ca3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b9f91cb617d461ba2d5af4ea21b9f5310a7ce36e",
+   "head": "b9f91cb617d461ba2d5af4ea21b9f5310a7ce36e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
