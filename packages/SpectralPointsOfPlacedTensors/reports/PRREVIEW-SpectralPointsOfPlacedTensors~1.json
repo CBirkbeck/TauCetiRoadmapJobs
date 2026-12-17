@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpectralPointsOfPlacedTensors~1",
+  "head": "0f8f2e47424dff1e474a0a265f391dfa260967fc",
+  "pr": 6836,
+  "folder": "SpectralPointsOfPlacedTensors",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Seeded sample 1.1, 1.3, 2.1, 3.2, 3.5, 4.1, 4.4, 4.5, 6.1, 6.4, 7.1, 8.1, 8.3, 9.1, 9.2 checked against OAI26, Str87, Str88, Str91, Fri21, CHNVZ25, CVZ23, CVZ19, SS07 and two OAI26lib files; adversarial values computed for every sampled and headline target (2.1, 3.3, 3.4, 4.2, 6.4, 6.5, 7.2-7.4, 8.3, 9.2), all consistent. All 118 backticked README identifiers resolved in Mathlib, Lean core, Tau Ceti and supplier Suggested.lean files. Suggested.lean elaborates with nine sorry warnings only; the one-tactic probe closes none of the nine theorems. Depcheck 0 problems; outside-folder diff empty; automatic checks passed, two scanner leads set aside as false positives. Overlap with BilinearComplexityAndBorderRank, AsymptoticSpectra, IntegralGeometryOfConvexBodies: cited, not duplicated. Wording and arrangement compared with OAI26: independent. Corrections: PR description prose; 3.4 and 8.1 cite sorried roadmap targets that Tau Ceti already proves; 7.2 step 2 section pointer. Format note: two Needs/Dependencies omissions.",
+  "text": "7697462fd0a7fc82",
+  "supplier_gaps": "add"
+ }
+}
