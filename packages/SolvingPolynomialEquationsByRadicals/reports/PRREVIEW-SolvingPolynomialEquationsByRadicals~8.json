@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SolvingPolynomialEquationsByRadicals~8",
+  "head": "635f4b144131821f6667db153c64411858555452",
+  "pr": 7019,
+  "folder": "SolvingPolynomialEquationsByRadicals",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 26 changed lines since cb36662. Checked: the two renamed citations (Polynomial.natCard_gal_dvd_factorial_natDegree, Polynomial.isSolvable_gal_of_natDegree_le_four) resolve at the pinned Tau Ceti, and the old TauCeti.* names do not; all 24 TauCeti.* names in the folder resolve under the namespace they are cited with; the statements citing the two theorems (1.2 comparison, the 5.3 Check for n <= 4, Scope, the Abel-Ruffini docstring) were recomputed on instances; PolynomialGaloisGroupsPartIII 3.1-3.3 resolved on main; seeded sample where it falls in the change: Milne Prop. 2.7 p. 29 and Thm 5.34 p. 77 agree, Lang V Ex. 8 is paywalled; README at the merge base against the head: no layer or item removed; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 19 sorry warnings and no error. One small correction: the description counts 14 changed READMEs, and the head changes 15.",
+  "text": "7dbcec446c3ddb4f",
+  "supplier_gaps": "add"
+ }
+}
