@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebra~41",
+  "head": "2e1b24c0bea8f5cc138e7ea07458aa9ce42c4418",
+  "pr": 6704,
+  "folder": "DeformationAndDerivedPatchingAlgebra",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 14 changed lines since 9c74256: the new route sentence of §3.12a recomputed on six instances; Tau Ceti LinearMap.det_restrictScalars_lsmul_eq_norm_residue_pow_length and Algebra.norm_eq_finprod_norm_residue_pow_length opened at pin f98bd9c with their hypotheses; the docstring's claim that Tau Ceti has ArtinLocalAlg and IsHull and no obstruction theory checked at the pin; previous C01 and C03 repaired, C02 (Mathlib commit label) carried as C01, N01 and N02 carried; seeded sample: only §3.12a lies in changed text, Stacks 02MI read at the tag; title and description read against the head, all sentences on this folder agree; scope check made in full (venues verified in Crossref); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 18 sorry warnings only.",
+  "text": "8430f100f8a7a50e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2e1b24c0bea8f5cc138e7ea07458aa9ce42c4418",
+   "head": "cdbdb5aa83cd6cb64d428aad17af5af3935b0370",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "DeformationAndDerivedPatchingAlgebra"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "28dfae17e45268f8",
+   "to": "8430f100f8a7a50e"
+  }
+ }
+}
