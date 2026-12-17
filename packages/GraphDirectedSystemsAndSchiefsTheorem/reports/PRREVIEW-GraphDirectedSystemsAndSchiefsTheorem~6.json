@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GraphDirectedSystemsAndSchiefsTheorem~6",
+  "head": "56298b1552d55c0439dc9dbb883bc5140578badd",
+  "pr": 7019,
+  "folder": "GraphDirectedSystemsAndSchiefsTheorem",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 15 changed lines since cb36662. Checked the three edits, which apply the previous review's C02, N01 and N02. The new setting in the 4.2 locator was read against Mauldin-Williams pp. 811-812, Lemma I (p. 814) and the ratio setting (p. 826). The 5.2 docstring's 'finite by 5.1' was confirmed by a scratch term applying 5.1 under 5.2's hypotheses, which elaborates. All six Mathlib file attributions were opened at the pin. Previous C01 ('not a target' for 3.2) is not repaired; the description leaves it to a maintainer, so it is restated as an untouched-text correction. A second untouched-text correction: the 4.2 docstring lacks the locator's setting. Sample targets in the changed text (4.2, 5.2) were rechecked; the other sampled targets and headlines got spot values. Suggested.lean elaborates with 7 sorry warnings only; the one-tactic probe closes neither 4.2 nor 5.2. depcheck: 0 problems. Automatic checks all pass. No layer or item changed against the merge base.",
+  "text": "7dbcec446c3ddb4f",
+  "supplier_gaps": "add"
+ }
+}
