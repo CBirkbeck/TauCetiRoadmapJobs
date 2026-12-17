@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HodgeTateAndCanonicalSubgroups~12",
+  "head": "9edecfe2ef29098b45c44191602c3b23ebd82e9c",
+  "pr": 6888,
+  "folder": "HodgeTateAndCanonicalSubgroups",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since b7f7393. Checked: the single pin pair against lake-manifest.json; every declaration and file of the supplier contract at the pins (47 listed entries, 11 further-supplies names, 44 paths); TauCeti.CompactOpenSubgroups; AddValuation.fittingDegree with its additivity and base-change lemmas and their hypotheses; the description against the head; the README at the merge base (no layer or item removed or retitled). Seeded sample: no target lies in a changed or affected passage. Automatic checks all pass (rerun); dependency check 0 problems; Suggested.lean elaborates with only the sorry warning. Two small corrections: the new Fitting-degree sentence sits under 'not restated here' while 0.24 restates it without naming the library; untouched text: Tau Ceti proves the finite flat bound of 0.5 at every prime, so the Suggested.lean headline closes in one exact. One format note carried over (untouched text, line 1575).",
+  "text": "9f9a95f2fdeaea3b",
+  "supplier_gaps": "add"
+ }
+}
