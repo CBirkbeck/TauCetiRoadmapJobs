@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperbolicDynamicsAndThermodynamicFormalism~19",
+  "head": "56298b1552d55c0439dc9dbb883bc5140578badd",
+  "pr": 7019,
+  "folder": "HyperbolicDynamicsAndThermodynamicFormalism",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since cb36662. The one changed line adds to the route of section 8.16 the sentence that it follows no source, which repairs the previous review's format note N01; the sentence is true (0 source keys in 8.16) and is worded as in 8.14 and 8.15. The statements of 8.16 were recomputed on five instances (linear saddle, E^u = 0, non-transverse disc, the counterexample field, the cat map), and the Tau Ceti inclination lemma it cites was opened at the pin. The seeded sample falls outside the change, and the README flags no locator as unverified. Automatic checks all passed; Suggested.lean (unchanged) elaborates with 16 sorry warnings and nothing else; depcheck 42 roadmaps, 153 edges, 0 problems. No layer, item or declaration is removed or retitled, and nothing changes outside the pull request's folders. Title and description agree with the head. Overlap check: ClassicalErgodicTheory, PeriodicPointsOfHyperbolicToralAutomorphisms and PoincareBendixson share nothing with 8.16.",
+  "text": "d226f45519a16481",
+  "supplier_gaps": "add"
+ }
+}
