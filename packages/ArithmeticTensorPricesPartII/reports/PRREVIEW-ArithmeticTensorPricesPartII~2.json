@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPricesPartII~2",
+  "head": "e66ad7d4d6cc3b49e3f51cb58b8d9031f1b9a983",
+  "pr": 6991,
+  "folder": "ArithmeticTensorPricesPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review at e66ad7d. Previous finding (wording of 7.1 step 3) and both small corrections repaired. Sample: 1.2, 2.1, 2.3, 3.2, 3.3, 4.1, 4.3, 5.1, 5.4, 6.1, 7.1, 8.2, 8.3, 8.4, 9.3 read against OAI26lib, ATG, ACT, OAI26 and FritzVS2 at their locators. Adversarial table of 33 rows with computed values; 48 supplier citations resolved; 25 restated definitions compared with the suppliers' Lean files. Automatic checks all passed; elaboration exit 0 with 16 sorry warnings; one-tactic probe closes none; dependency check 0 problems; shared-run comparison with 136 source texts found no copied prose. One small correction, to the pull request's description.",
+  "text": "62b2ea2701b1fc73",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e66ad7d4d6cc3b49e3f51cb58b8d9031f1b9a983",
+   "head": "e66ad7d4d6cc3b49e3f51cb58b8d9031f1b9a983",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
