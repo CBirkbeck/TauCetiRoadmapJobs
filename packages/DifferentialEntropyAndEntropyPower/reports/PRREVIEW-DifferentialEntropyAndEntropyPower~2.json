@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DifferentialEntropyAndEntropyPower~2",
+  "head": "6703467aec8f5dd5d6e1ac3fc30db0227c1766c7",
+  "pr": 6732,
+  "folder": "DifferentialEntropyAndEntropyPower",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 209 changed lines since 5f5a1c8. Checked: the three imported Tau Ceti definitions and hasDerivAt_smoothedDensity_noise at the pin; the relation N1 = 2*pi*e*entropyPower and Lieb's form from 4.2 recomputed; 14 credited outside declarations read in their files; Polyanskiy-Wu Definition 2.6 and Theorem 2.7 (b); elaboration (11 sorry warnings only); one-tactic probe (1.2 closes from TauCeti.differentialEntropy_map_affine, C01); dependency check 0 problems; automatic checks all passed; conflict with the open pin bump in Suggested.lean (C02); two remarks on untouched text.",
+  "text": "30c725d232428ac3",
+  "supplier_gaps": "add"
+ }
+}
