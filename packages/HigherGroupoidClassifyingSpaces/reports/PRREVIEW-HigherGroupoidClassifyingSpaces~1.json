@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HigherGroupoidClassifyingSpaces~1",
+  "head": "42308638019655e1aec7fd4e9783e42f4b82a4ca",
+  "pr": 6817,
+  "folder": "HigherGroupoidClassifyingSpaces",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 8,
+  "format_notes": 1,
+  "notes": "Full review. All ten sampled sections (0.1-0.3, 1.1-1.4, 2.1-2.3) checked against Cegarra-Heredia arXiv:1203.3664v2 and ENO arXiv:0909.3140v2; every supplier citation resolved on main (AlgebraicTopology, StableHomotopyKTheory, ClassifyingSpaces) and FourManifolds 2.2, Foams Layer 3, StableHomotopyKTheory 3.18, GrCategoriesAndCrossedModules read for ownership. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no warning; one-tactic probe run on a scratch copy. R01: Hopf invariant and Whitehead bracket of 2.3 unowned, owner FourManifolds 2.2. R02: torsor statement of 2.2 lacks its source complex and the existence hypothesis.",
+  "text": "d34628ca5159f051",
+  "supplier_gaps": "add"
+ }
+}
