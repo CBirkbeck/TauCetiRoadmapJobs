@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-LatticeSystemsWithRealScalingAndPlaces~1",
+  "head": "f68dd28c8d2fae93cbb94ef402297510498d0d67",
+  "pr": 7030,
+  "folder": "LatticeSystemsWithRealScalingAndPlaces",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review: the published-mathematics test fails. The README's only reference is AAC26 (a machine-written, unrefereed GitHub Lean repository, December 2026, no paper named on its page), which locates every headline; 2.4, 4.5, 6.1, 6.2 and 12.5 have no source. A web search found no refereed source for shift lattices, lattice or closed systems, places or local heights of pure subspaces. No author or owner of AAC26 matches the pull request's author. The field is mathematics, and the lowest rung is close to Mathlib and Tau Ceti at the pin. The pull request has no maintainer scope clearance in its label history, and its AAC26 siblings in #7002 and #7014 still carry possibly-out-of-scope. The worker's automatic checks all passed; no other step (sample, adversarial pass, elaboration) was run.",
+  "text": "272c7a79b1a6c0f9",
+  "supplier_gaps": "add"
+ }
+}
