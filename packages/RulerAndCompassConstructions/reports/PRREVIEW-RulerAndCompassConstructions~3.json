@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RulerAndCompassConstructions~3",
+  "head": "9c80e3bdf38a6e50c56056d4b9a9bc8810be433e",
+  "pr": 7032,
+  "folder": "RulerAndCompassConstructions",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Previous R01, C01, C02, N01, N02 all repaired. Sample 1.1, 1.2, 2.1, 2.2: 8 Milne FT locators verified against the text; Stewart and Escofier not readable (not verifiable). Adversarial table computed for all statements and Checks; 9 library declarations opened at the pins; Suggested.lean elaborates with six sorry warnings only; one-tactic probe closes nothing; automatic checks all passed; dependency check 0 problems. R01 (P2): SolvingPolynomialEquationsByRadicals Layer 6 is still at this head (folder identical to main), so constructibility has two owners; the human reviewers' decision to move the layer is not yet applied. C01: description out of date.",
+  "text": "7fb37ce853d9a72f",
+  "supplier_gaps": "add"
+ }
+}
