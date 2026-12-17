@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups~19",
+  "head": "1fc8d0f4efda64b98cbd628a74b8d7cc8e5fd848",
+  "pr": 4856,
+  "folder": "QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "incremental re-review of 123 changed lines since 1b22acf: the five new sections (2.8, 4.7, 4.8, 5.11, 7.9) and the changed lines of 4.5, 5.2, 5.3, 6.3, 7.5, 7.7, 9.1, the scope paragraph and the contracts were read; 8 source locators checked (luo20 Lemma 2.3.2(1), Theorem 3.0.3, Corollary 3.0.7(1); nv21 arXiv v3 at sections 9.8, 14.1, 18, 24.1); seeded targets 5.3, 5.11 and 9.1 checked, the other 12 untouched; 16 supplier sections of 6 roadmaps resolved; 8 adversarial rows with computed values; previous C01 and C02 repaired, N01 carried; description read against the head (section 4.8 missing from its list); automatic checks all passed, depcheck 0 problems, lake env lean gives seven sorry warnings only; published nv21 text not readable",
+  "text": "949b6d0d3446a238",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1fc8d0f4efda64b98cbd628a74b8d7cc8e5fd848",
+   "head": "531e20d71999ea03bb16280d3c90ab42456ebd0c",
+   "findings": 5,
+   "lines": 36,
+   "folders": [
+    "QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups"
+   ],
+   "corrections": true,
+   "onto": "983de68160ffe7d832da3a2234209786fc091c1b"
+  }
+ }
+}
