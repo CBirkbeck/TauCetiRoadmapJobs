@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KatoEulerSystems~37",
+  "head": "cdbdb5aa83cd6cb64d428aad17af5af3935b0370",
+  "pr": 6704,
+  "folder": "KatoEulerSystems",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 9c74256; this round checked the pull request's title and description against the head: the counts (19 sections, twelve roadmaps, three more with citations, two Suggested.lean docstrings), the KatoEulerSystems bullet, the BernoulliBounds 13.1 sentence (previous C01, repaired) against main and the head of #3027, the comparison with #3027 (the folder differs from #3027 only by main's 72 lines of 4.10; exactly the four named READMEs changed on main between the two merge bases). No sampled target lies in a changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. Two format notes carried (N01 untouched text, N02).",
+  "text": "8430f100f8a7a50e",
+  "supplier_gaps": "add"
+ }
+}
