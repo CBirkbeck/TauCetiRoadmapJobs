@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrthogonalTamagawaAndLatticeMass~29",
+  "head": "3c6d6ec926bc686c0393f5cfe7fccb0f4cd3b0aa",
+  "pr": 5317,
+  "folder": "OrthogonalTamagawaAndLatticeMass",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 113 changed lines since 685601b: the pull request's own change is the single-pin revision of the README's library citations (36 lines), the others come with the merge of main. Checked at the pinned Tau Ceti f98bd9c3 and Mathlib 9a422c5b: all 12 line-number citations, every cited file path, 201 backticked names, and 14 corrected claims opened (non-zero-divisor hypothesis of isUnit_det_of_mem_isometryMatrices, Weyl group orders of D, E6, E7, E8, hypotheses of the local-density and binary declarations). Adversarial table of 4 rows with computed values. Depcheck 0 problems, automatic checks all passed, Suggested.lean unchanged and elaborates with sorry warnings only. Title and description read against the head: C01 (the README's citation revision is unstated). C02: section 4.1 should name the four Weyl-order declarations the contract now cites. N01 carried. No source locator in changed passages; seeded sample falls in none.",
+  "text": "d6741e5e9d68d2f4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3c6d6ec926bc686c0393f5cfe7fccb0f4cd3b0aa",
+   "head": "a4da20eb036bfabc85c72ac88d9e752a4efae741",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "OrthogonalTamagawaAndLatticeMass"
+   ],
+   "corrections": true
+  }
+ }
+}
