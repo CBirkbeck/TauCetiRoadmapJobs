@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TriangulatedGenerationAndDecompositionsDictionary~2",
+  "head": "030ec59ff3338253838c73939d7316d08232e7c6",
+  "pr": 6850,
+  "folder": "TriangulatedGenerationAndDecompositionsDictionary",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review of the same head as the previous round. All 15 sampled sections checked against their sources (about 60 locators in 24 references; one wrong, one misplaced); all 9 theorems and 11 definitions of Suggested.lean compared with the README and tested on degenerate cases; 33 supplier sections in 10 roadmaps resolved; the DGAInfinity §5.6 addition reviewed. Automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the theorems; dependency check 0 problems.",
+  "text": "4710552f267bd2a7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "030ec59ff3338253838c73939d7316d08232e7c6",
+   "head": "e4dd14481e72d1cc9171a7992beb581ebcdda6ed",
+   "findings": 4,
+   "lines": 19,
+   "folders": [
+    "TriangulatedGenerationAndDecompositionsDictionary"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the collision is real.",
+    "where": "DGAInfinity's §5.6 addition, renumbered §5.7 when rebased onto TensorTriangularGeometryDictionary's pull request",
+    "raised": "PRREVIEW-TriangulatedGenerationAndDecompositionsDictionary~2"
+   }
+  ]
+ }
+}
