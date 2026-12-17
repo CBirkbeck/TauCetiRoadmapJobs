@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialGaloisGroupsPartIII~8",
+  "head": "a2d7eadadfd8703cb64174795936e78c28fe6d2c",
+  "pr": 7045,
+  "folder": "PolynomialGaloisGroupsPartIII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2055 changed lines since 7b4b437. Both small corrections of the previous review are repaired (In Tau Ceti lines of 3.1-3.3 and 4.1-4.3, each declaration opened at the pin; the degree-six family in 1.3, 2.1, the contract and the docstring). Recomputed the adversarial table for 3.4 and Layers 5-7 (19 rows with values, the 7.2 proportions recounted over the 2262 primes below 20000). Elaboration exit 0 with 13 sorry warnings only; one-tactic probe closes none of the 13 targets; dependency check 0 problems. Seeded sample in changed text: 11 locators read in Milne FT, Conrad and Sutherland, all as stated; Escofier, Lang, Stewart, Pohst-Zassenhaus, Prasolov and the Stevenhagen-Lenstra preprint not readable. 10 cross-roadmap citations resolved on main. Pull request text checked against the head: nothing contradicted. The outside-folder check flagged only the decided removal of SolvingPolynomialEquationsByRadicals (set aside). One small correction on untouched text (1.1-1.3 realised at the pin, duplicate TransitiveSubgroupClass) and two format notes, none blocking.",
+  "text": "6a6cadea18e32eb9",
+  "supplier_gaps": "add"
+ }
+}
