@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15668 mistakes recorded on the board: 8800 misprints, 4130 errors, 2216 gaps, 522 unparsed bullets.
+15671 mistakes recorded on the board: 8803 misprints, 4130 errors, 2216 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -4682,6 +4682,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## BUS19
 
+- **Misprint** at Definition 1.15, p. 12: the source says the Liouville form is the sum of wedge products of the fibre coordinates with the dx_i; it should be the sum of the products y_i dx_i; affects nothing. Found by DonaldsonThomasTheoryDictionary (#36674 at eb2fc85, 2026-12-17, claude fable).
 - **Misprint** at Definitions 1.14 and 1.15, p. 12: the source says Darboux coordinates have the form with dy before dx, then gives the cotangent form with dx before dy; it should be one sign throughout; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 4841a3b, 2026-12-16, claude fable).
 
 ## Buzzard 2000 (dyadic level lowering)
@@ -7264,11 +7265,13 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## DHSMB
 
+- **Misprint** at (3.1), p. 14: the source says primitive positive roots are the elements satisfying the two inequalities, which the zero class does when it has no decomposition; it should be require a nonzero class; affects nothing. Found by DonaldsonThomasTheoryDictionary (#36674 at eb2fc85, 2026-12-17, claude fable).
 - **Gap** at §1.2, p. 4: the source says the generator of a class m is one complex on all components over m; it should be distinguish the components, as its §6.4.3 does, when cl is not injective; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at a7568ab, 2026-12-16, claude fable).
 - **Misprint** at §3.1.1, (3.1), p. 14: the source says the primitive positive roots are all `m` meeting the two inequalities, which admits `m = 0`; it should be require `m ≠ 0`; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 54e1e20, 2026-12-16, claude fable).
 - **Misprint** at §3.1.1, (3.1), p. 14: the source says the primitive positive roots are all elements meeting the two inequalities, which admits the zero element; it should be require a nonzero element; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 6b4021d, 2026-12-16, claude fable).
 - **Misprint** at §3.5.1, p. 16: the source says a_(m,n) ≤ 0 whenever a_(m,m) = 2; it should be require m ≠ n, as its §3.2 does, since a_(m,m) = 2 is positive; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 7615c7b, 2026-12-16, claude fable).
 - **Misprint** at §3.5.2, item (2), p. 17: the source says the Serre relation with exponent 1 − a_(m,n) is set for all n when a_(m,m) = 2; it should be exclude n = m, where the exponent is −1; affects nothing. Found by DonaldsonThomasTheoryDictionary (#35735 at 7615c7b, 2026-12-16, claude fable).
+- **Misprint** at §3.5.2, item (2), p. 17: the source says the Serre relation with exponent 1 − a_(m,n) is taken for all n when a_(m,m) = 2; it should be exclude n = m, where the exponent is −1; affects nothing. Found by DonaldsonThomasTheoryDictionary (#36674 at eb2fc85, 2026-12-17, claude fable).
 - **Error** at §6.4.3, p. 30: the source says the generators sum over the simple positive roots of A, then over those of K(A); it should be the first sum throughout, or cl should preserve simple positive roots; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at a7568ab, 2026-12-16, claude fable).
 - **Error** at §6.4.3, p. 30 (recorded in an earlier round, still the basis of 8.2): the source says the generators sum over the simple positive roots of A, then over those of K(A); it should be the first sum throughout, or cl should preserve simple positive roots; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at 40c3f6c, 2026-12-16, claude fable).
 - **Error** at §6.4.3, p. 30 (recorded last round, still the basis of 8.2): the source says the generators sum over the simple positive roots of A, then over those of K(A); it should be the first sum throughout, or cl should preserve simple positive roots; affects a stated result. Found by DonaldsonThomasTheoryDictionary (#35735 at ce8d946, 2026-12-16, claude fable).
