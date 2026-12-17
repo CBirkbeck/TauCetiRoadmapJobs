@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomologyPartII~9",
+  "head": "87687894197b4d2f57b345e56904a297340a60d5",
+  "pr": 6668,
+  "folder": "CrystallineCohomologyPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since 05dde72. Checked the five changed lines of the README (1.5 Needs, route step 3, Layer 1 Dependencies, two contract entries) and the removed adic contract against SchemeAndStackFoundations 4.12a as added by this pull request, Stacks 081R/0815 and BS17 Lemma 2.6; of the seeded sample only 1.6 lies in affected text (BS17 Theorem 11.40 verified; its locator slip is C01, untouched text). Six cross-roadmap citations of 1.5 resolved. Dependency check: 0 problems, no UPWARD or CYCLE. Automatic checks all passed; Suggested.lean elaborates with sorry warnings only. One small correction and one format note, both in untouched text; previous review of the same head had no finding.",
+  "text": "36b28552b8cab3b3",
+  "supplier_gaps": "add"
+ }
+}
