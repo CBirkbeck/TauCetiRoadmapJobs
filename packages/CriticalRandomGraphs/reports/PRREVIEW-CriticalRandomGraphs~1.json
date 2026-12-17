@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CriticalRandomGraphs~1",
+  "head": "2734bfad5424e6c34d2e1c7ac602db4e9ed2a683",
+  "pr": 6679,
+  "folder": "CriticalRandomGraphs",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample: all 15 sections 1.1-4.3 recomputed (walks, reflection identity, fluid ODE, critical bound, coupling variance, drift, late-mass bound, rank tail, excursion ranking, regularity, sampling). Curien arXiv:2412.19752v1 read at all 5 locators (agree); Aldous 1997 (6 locators) not readable legally, listed under Not verifiable. Suggested.lean elaborates with sorry the only warning; 24 theorem signatures compared with the README by #check; none of the 24 closes by simp or rfl. 18 pinned library declarations and 6 supplier sections on main opened. Dependency check: 37 roadmaps, 131 edges, 0 problems. Automatic checks: only the import-form check failed (import of a supplier roadmap's Lean module and bare import Mathlib), kept as a format note.",
+  "text": "0542d9f5e9ac1d6c",
+  "supplier_gaps": "add"
+ }
+}
