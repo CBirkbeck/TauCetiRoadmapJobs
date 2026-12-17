@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalRealizationsOfLinearSystems~5",
+  "head": "56298b1552d55c0439dc9dbb883bc5140578badd",
+  "pr": 7019,
+  "folder": "MinimalRealizationsOfLinearSystems",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since cb36662. The rewritten first Check of 2.2 was recomputed exactly and confirmed by a Lean probe on a copy of Suggested.lean (realization, rank 0, no A through Fin 0); it repairs C02 of the previous review. Ho's construction (524 random factorizations over F3 and Q, uniqueness by exhaustion in 122), 2.1 and 2.3 (all 33033 scalar triples over F2 of dimension at most 3), 1.2, 1.3, 3.2, 3.3 and 3.4 tested on fresh instances. README at the merge base against the head: 3 layers and 10 sections kept with their ids. Seeded sample lies outside the change (verified in the previous round, not re-read). Elaboration: 8 sorry warnings only; depcheck 0 problems; automatic checks all passed; overlap check against 8 closest roadmaps: nothing shared. One format note on untouched text (previous N01).",
+  "text": "7dbcec446c3ddb4f",
+  "supplier_gaps": "add"
+ }
+}
