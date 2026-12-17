@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-EntropyProfilesAndGaussianModels~1",
+  "head": "578e74408747ffdecbb5817f5918375a12923a07",
+  "pr": 7099,
+  "folder": "EntropyProfilesAndGaussianModels",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review. The published-mathematics test fails: the headline targets and central notions have AAC26 as their only source, a GitHub Lean repository (AndrewVSutherland/alpoge-anon-claude, commit 91ea0fd) that the README calls machine-written and unrefereed. Its repository page names no paper or preprint, and a web search found no refereed source for the notions. Field and personal-mathematics tests pass. The worker's automatic checks all passed. No later step was done: no locator sample, adversarial pass or elaboration.",
+  "text": "85e5a3dc457f6861",
+  "supplier_gaps": "add"
+ }
+}
