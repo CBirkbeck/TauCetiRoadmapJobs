@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchnirelmannDensityAndAdditiveBases~2",
+  "head": "2aa610886530848c0c71ef319ad575bc55db2e7a",
+  "pr": 6473,
+  "folder": "SchnirelmannDensityAndAdditiveBases",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled targets and every other statement recomputed at degenerate values (table in the report); 10 locators into Nathanson's arXiv paper (2407.12253v4) read at the text; Nathanson's Classical Bases (Chapter 7) and Nathanson 1987 not readable, listed as not verifiable. One supplier citation (SieveMethodsAndPrimePatterns 1.6) resolved on main and matches. 18 Mathlib declarations checked at the pin. Dependency check 0 problems; Suggested.lean elaborates with 25 sorry warnings only; one-tactic probe closes none of the 25 theorems. Automatic checks all passed; none set aside.",
+  "text": "b459fad90c57dc1b",
+  "supplier_gaps": "add"
+ }
+}
