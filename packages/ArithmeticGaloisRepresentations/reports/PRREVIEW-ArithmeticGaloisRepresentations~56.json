@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisRepresentations~56",
+  "head": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+  "pr": 7026,
+  "folder": "ArithmeticGaloisRepresentations",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 3102341. Checked: the new §1.19 finite-group sentence against ModularCharactersAndBlocks §2.4 on main (four groups computed), the rewritten Needs line of §5.13a's function-field target clause by clause, two source locators (Deligne 1973 1.1; Khare-Wintenberger (I) §5.1), the record (7 layers kept), the description; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry warnings only. Same head as the previous review; its two small corrections stand.",
+  "text": "c2357fddfa27d55f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+   "head": "4edfe06588ddb7240fda054f816678a25343be47",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "ArithmeticGaloisRepresentations"
+   ],
+   "corrections": true
+  }
+ }
+}
