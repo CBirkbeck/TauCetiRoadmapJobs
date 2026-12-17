@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldArithmetic~25",
+  "head": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+  "pr": 7026,
+  "folder": "FunctionFieldArithmetic",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 5 changed lines since 3102341. Checked: the rewritten FunctionFieldArithmeticPartII entry under Downstream consumers, against PartII sections 10.14 and 10.17 and against section 4.11; section 4.11's quadratic-character Checks and PartII 10.14's sign Checks, recomputed; the seeded sample where it falls in cited text (4.11: the Feng-Yun-Zhang section 2.1, p. 8 locator, read in the source; the other 14 targets lie in untouched, unaffected text); the merge-base README, with 8 layers and none removed or retitled; the automatic checks, all passed; the dependency check, 0 problems; lake env lean on Suggested.lean, which gives only sorry warnings; and #6714's copy of the folder, identical to this head. One format note: the consumer entry could also name PartII section 10.17.",
+  "text": "c2357fddfa27d55f",
+  "supplier_gaps": "add"
+ }
+}
