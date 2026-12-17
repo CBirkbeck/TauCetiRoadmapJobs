@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisRepresentations~55",
+  "head": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+  "pr": 7026,
+  "folder": "ArithmeticGaloisRepresentations",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 3102341; checked the new §1.19 sentence identifying the finite-group decomposition map with RepresentationTheory/ModularCharactersAndBlocks §2.4 (recomputed on C2, S3, C3 over a non-splitting system and the trivial group, against §2.4 on main) and the rewritten function-field Needs line of §5.13a (each item opened against the clause using it); seeded sample: 5.13a falls in the change (Khare–Wintenberger (I) §5.1 p. 7 read), the other fourteen fall in untouched, unaffected text; Deligne 1973 1.1 p. 507 read; record against the merge base intact (7 layers kept, no item or declaration removed); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 20 sorry warnings only; overlap with #6712 (identical text) and #5417 (merges cleanly) checked",
+  "text": "c2357fddfa27d55f",
+  "supplier_gaps": "add"
+ }
+}
