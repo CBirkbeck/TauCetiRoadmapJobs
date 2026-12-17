@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AffineLieAlgebras~7",
+  "head": "bc6a4c261a3ed852a113264d1dd8bb7bcb3b36e5",
+  "pr": 6778,
+  "folder": "AffineLieAlgebras",
+  "date": "2026-12-17",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 5ef8494: the folder is unchanged, so R01-R04, C01-C04, N01-N02 of the previous review were each checked against this head and none is repaired; the 12 citations of VertexOperatorAlgebrasAndTensorCategories were resolved again at this head (its text changed; sections 3.0 and 10.4 read in full, Layer 3 still needs AffineLieAlgebras A8.1); scope check made in full for the added A6.5-A6.6 (venues read from the arXiv records); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; the seeded sample lies in untouched text; description checked against the head (C03).",
+  "text": "61c0c8e8ab05e0dd",
+  "supplier_gaps": "add"
+ }
+}
