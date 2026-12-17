@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasicoherentSheavesOnPrestacks~8",
+  "head": "917b9c003dd8a72eeeb68f5cca4145e3d0b1fc90",
+  "pr": 2450,
+  "folder": "QuasicoherentSheavesOnPrestacks",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 3c18bfc; this round checked the pull request's title and description against the head: every sentence of the prose and of the summary block was compared with the diff of the three folders from the merge base and with the README, and the live description equals the text read; scope check made in full (mainstream); cross-roadmap citations of the description resolved on main and at this head; 12 Tau Ceti files and 13 declaration names found at the unchanged pins; BZFN Corollary 3.22 read again; automatic checks all passed; depcheck 38 roadmaps, 127 edges, 0 problems; Suggested.lean elaborates with sorry as the only warning; adversarial rows for 8.6 and the 8.4 contract with computed values; previous report had no remark to account for.",
+  "text": "89d64d96f8da558e"
+ }
+}
