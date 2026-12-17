@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSurfacesModularity~36",
+  "head": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+  "pr": 4629,
+  "folder": "AbelianSurfacesModularity",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 37ab830; this round read the pull request's title and full description against the head. Checked: the entry for this roadmap sentence by sentence (lines 841, 843, 854, 856, 1056, 1072, 1196, 1238), the two changed citations (AutomorphicGaloisRepresentationsPartII AG2.0.4 and AG2.P.2) resolved at this head, the count of READMEs (91, the previous C01 repaired), the section-checker line (C01: overtaken by the head, one new cycle line in EllipticCurveModularity), cited units of the three cited roadmaps changed since 37ab830. Automatic checks pass for the folder; depcheck 0 problems; Suggested.lean elaborates with no output (no declaration). Seeded sample falls in no changed passage. D01 (ten inherited supplier gaps) stands, deferred.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the ten \"must provide\" contracts at lines 1081, 1083, 1085, 1118, 1124, 1152, 1154, 1160, 1174 and 1180 each have to be replaced by a citation: of a new section at the end of the supplier's layer",
+    "where": "pull request #4856, which closes the ten gap contracts of this README",
+    "raised": "PRREVIEW-AbelianSurfacesModularity~30"
+   }
+  ],
+  "text": "8841117d06aac7d6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+   "head": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "0bd93cc1f69d7013",
+   "to": "8841117d06aac7d6"
+  }
+ }
+}
