@@ -524,7 +524,7 @@
      "id": "4.1",
      "kind": "definition",
      "name": "tameExponent",
-     "statement": "m = localMinimalDiscriminantValuation R W; e = (v(Δ) − m)/12; on a minimal model α = v(c₄), β = v(c₆); f = 0, 1, 2 by good, multiplicative, additive reduction of W.minimal R; o = v(1728), s = v(6); γ = min(3α, 2β, m + o) when c₄c₆ ≠ 0. α = v(c₄(W)) − 4e, β = v(c₆(W)) − 6e; f = 0 ⇔ m = 0; f = 1 ⇔ m > 0 ∧ α = 0; f ≤ m; f = min(f_alg, 2) for a perfect residue field; invariance under changes of variables; 0 ≤ o ≤ 6s.",
+     "statement": "m = localMinimalDiscriminantValuation R W; e = (v(Δ) − m)/12; on a minimal model α = v(c₄), β = v(c₆); f = 0, 1, 2 by good, multiplicative, additive reduction of W.minimal R; o = v(1728), s = v(6); γ = min(3α, 2β, m + o) when c₄c₆ ≠ 0. α = v(c₄(W)) − 4e, β = v(c₆(W)) − 6e; f = 0 ⇔ m = 0; f = 1 ⇔ m > 0 ∧ α = 0; f ≤ m (no perfect residue field needed: m = 1 excludes additive reduction); f = min(f_alg, 2) for a perfect residue field; invariance under changes of variables; 0 ≤ o ≤ 6s.",
      "hypotheses": [
       "R a discrete valuation ring with fraction field K in which 6 ≠ 0; W a Weierstrass equation over K with Δ ≠ 0"
      ],
@@ -543,7 +543,6 @@
       "tauceti:WeierstrassCurve.algorithmicOggExponent_eq_zero_iff",
       "tauceti:WeierstrassCurve.algorithmicOggExponent_eq_one_iff",
       "tauceti:WeierstrassCurve.two_le_algorithmicOggExponent_iff",
-      "tauceti:WeierstrassCurve.algorithmicOggExponent_le_localMinimalDiscriminantValuation",
       "roadmap:EllipticCurves §4.1",
       "roadmap:EllipticCurves §4.4"
      ],
@@ -1044,7 +1043,7 @@
      "id": "6.3",
      "kind": "theorem",
      "name": "discJHeight_le_of_logDiscAbcBound",
-     "statement": "If N(d, 1/(36m + 41), A) with A ≥ 0: δ(W), h(j), n(W) ≤ (6 + 1/(m+1))·φ(W) + 7(A + 8)(1 + D_F) (published: 7(A(d, 36m + 40) + 12)(1 + D_F)). Under N(d, 1/41, A), good reduction outside a finite Σ gives h(j) ≤ (14/d)·Σ_(v ∈ Σ) log N(v) + 7(A + 8)(1 + D_F).",
+     "statement": "If N(d, 1/(36m + 41), A) with A ≥ 0: δ(W), h(j), n(W) ≤ (6 + 1/(m+1))·φ(W) + 7(A + 8)(1 + D_F) (published: 7(A(d, 36m + 40) + 12)(1 + D_F)). Under N(d, 1/41, A), good reduction outside a finite Σ gives h(j) ≤ (14/d)·Σ_(v ∈ Σ) log N(v) + 7(A + 8)(1 + D_F) (published: 7(A(d, 40) + 12)(1 + D_F)).",
      "hypotheses": [
       "d ≥ 1, m ∈ ℕ, A ≥ 0 real"
      ],
@@ -1167,14 +1166,14 @@
      "id": "7.2",
      "kind": "theorem",
      "name": "faltingsHeight_le_discJHeight",
-     "statement": "For W with Δ ≠ 0 over a number field F, 12·h_Fal(E/F) ≤ n(W) + log 1729, with h_Fal written as the lattice expression of EllipticCurvePeriodsAndModularParametrizations §5.2.",
+     "statement": "For W with Δ ≠ 0 over a number field F, 12·h_Fal(E/F) ≤ n(W) + log 1729, with h_Fal written as the lattice expression of EllipticCurvePeriodsAndModularParametrizations §5.2 (the source states the bound for its height built from the area integral).",
      "hypotheses": [
       "F a number field of degree d = [F:ℚ] ≥ 1",
       "W over F with Δ ≠ 0"
      ],
      "locator": {
       "source": "AAC26",
-      "where": "ST/SzpiroConjectureSharp.lean"
+      "where": "P5/MD/TwoCubic.lean; ST/SzpiroConjectureSharp.lean"
      },
      "prerequisites": [
       "target:5.1",
@@ -1205,7 +1204,7 @@
      "id": "7.3",
      "kind": "theorem",
      "name": "faltingsHeight_le_of_rootDiscAbcBound",
-     "statement": "Under S(d, 1/(3m + 8), C), C ≥ 0: h_Fal(E/F) ≤ (1/2 + 1/(m+1))(φ(W) + d_F) + (4/3)C + 13 ≤ … + 2C + 15. Under N(d, 1/(3m + 8), A), A ≥ 0: h_Fal(E/F) ≤ (1/2 + 1/(m+1))·φ(W) + 2(A + 7)(1 + D_F).",
+     "statement": "Under S(d, 1/(3m + 8), C), C ≥ 0: h_Fal(E/F) ≤ (1/2 + 1/(m+1))(φ(W) + d_F) + (4/3)C + 13 ≤ … + 2C + 15. Under N(d, 1/(3m + 8), A), A ≥ 0: h_Fal(E/F) ≤ (1/2 + 1/(m+1))·φ(W) + 2(A + 7)(1 + D_F) ≤ … + 2(A(d, 3m + 7) + 12)(1 + D_F). The source states the particular forms for its height built from the area integral.",
      "hypotheses": [
       "d ≥ 1, m ∈ ℕ"
      ],
@@ -1340,7 +1339,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "P10/MD/CRelationKey.lean, P10/MD/OnePosFindGreatest.lean, P10/MD/LeOfDvdPosOfDvdOfPos.lean; P10/SzpiroConjecture/LSeriesBounds/SizeRoot.lean; P5/AS/SzpiroIndex.lean"
+      "where": "P10/MD/CRelationKey.lean, P10/MD/OnePosFindGreatest.lean, P10/MD/LeOfDvdPosOfDvdOfPos.lean; P10/SzpiroConjecture/LSeriesBounds/SizeRoot.lean; P5/AS/SzpiroIndex.lean, P5/SA/CorollariesCondition.lean"
      },
      "prerequisites": [
       "target:2.2",
@@ -1392,7 +1391,7 @@
      "id": "9.1",
      "kind": "theorem",
      "name": "valuation_Δ_le_of_isTateTerminal",
-     "statement": "For p prime, R = ℤ_p or ℤ_(p), W over R with Δ ≠ 0 and IsTateTerminal W p s with s not of the form I_n: p ∣ c₄ and componentCount(s) + 1 ≤ ord_p Δ ≤ componentCount(s) + 1 + ord_p 1728.",
+     "statement": "For p prime, R = ℤ_p or ℤ_(p), W over R with Δ ≠ 0 and IsTateTerminal W p s with s not of the form I_n: p ∣ c₄ and componentCount(s) + 1 ≤ ord_p Δ ≤ componentCount(s) + 1 + ord_p 1728. For p ≥ 5 the upper bound is the equality of TameSzpiro §1.2; the bounds at p = 2 and p = 3 are the source's theorem.",
      "hypotheses": [
       "p prime",
       "R = ℤ_p or ℤ_(p)"
@@ -1407,7 +1406,11 @@
       "tauceti:WeierstrassCurve.isTateTerminal_map_iff",
       "tauceti:TauCeti.ReductionSymbol.componentCount",
       "mathlib:PadicInt",
-      "roadmap:EllipticCurves §4.4"
+      "roadmap:EllipticCurves §4.4",
+      "tauceti:WeierstrassCurve.IsTateTerminal.isMinimal_baseChange",
+      "tauceti:WeierstrassCurve.reductionSymbol_eq_of_isTateTerminal",
+      "tauceti:WeierstrassCurve.forall_reductionSymbol_ne_I_iff",
+      "roadmap:TameSzpiro §1.2"
      ],
      "api": [],
      "tests": [
@@ -1432,7 +1435,7 @@
      "id": "9.2",
      "kind": "theorem",
      "name": "algorithmicOggExponent_le_two_add",
-     "statement": "For W globally minimal over ℤ and p prime: f_p = 0 if p ∤ Δ; f_p = 1 if p ∣ Δ, p ∤ c₄; 2 ≤ f_p ≤ 2 + ord_p 1728 if p ∣ Δ and p ∣ c₄. Hence T(W) ∣ N(W) ∣ 1728·T(W).",
+     "statement": "For W globally minimal over ℤ and p prime: f_p = 0 if p ∤ Δ; f_p = 1 if p ∣ Δ, p ∤ c₄; 2 ≤ f_p ≤ 2 + ord_p 1728 if p ∣ Δ and p ∣ c₄. At p ≥ 5 the exponent at additive reduction is 2 (TameSzpiro §1.2). Hence T(W) ∣ N(W) ∣ 1728·T(W).",
      "hypotheses": [
       "W a Weierstrass equation over ℚ with Δ ≠ 0, globally minimal over ℤ (Tau Ceti IsGlobalMinimal ℤ)"
      ],
@@ -1450,7 +1453,8 @@
       "tauceti:WeierstrassCurve.IsGlobalMinimal.dvd_absNorm_algorithmicConductor_iff",
       "tauceti:WeierstrassCurve.IsGlobalMinimal.sq_dvd_absNorm_algorithmicConductor_iff",
       "roadmap:EllipticCurves §4.4",
-      "roadmap:EllipticCurves Layer 8"
+      "roadmap:EllipticCurves Layer 8",
+      "roadmap:TameSzpiro §1.2"
      ],
      "api": [
       {
@@ -1610,7 +1614,7 @@
       {
        "name": "sqrt_bound",
        "kind": "compatibility",
-       "statement": "At k = 2 the bound d(n) ≤ 2√n is sharper."
+       "statement": "At k = 2, Tau Ceti Nat.card_divisors_le_two_mul_sqrt gives the sharper d(n) ≤ 2·⌊√n⌋."
       }
      ]
     },
@@ -1668,6 +1672,13 @@
    "what": "Reduction predicates and local minimal discriminants (4.1), E₀ (4.2), Tate's algorithm, stopping conditions, reduction symbols, component counts and the algorithmic Ogg exponent (4.4), minimal discriminant ideals and global minimality (4.5a), global minimal equations over ℤ (4.5b), minimal pairs, the algorithmic conductor and the qualitative abc and modified Szpiro statements (Layer 8); all implemented in Tau Ceti at the pin."
   },
   {
+   "roadmap": "TameSzpiro",
+   "sections": [
+    "1.2"
+   ],
+   "what": "Over a discrete valuation ring with perfect residue field in which 2 and 3 are units: the algorithmic exponent at additive reduction is exactly 2, i.e. v(Δ) = componentCount(s) + 1 on a minimal equation (9.1, 9.2 at p ≥ 5)."
+  },
+  {
    "roadmap": "EllipticCurvePeriodsAndModularParametrizations",
    "sections": [
     "Layer 1",
@@ -1702,11 +1713,11 @@
  "consumers": [
   {
    "roadmap": "ExplicitConsequencesOfAbcPartII",
-   "what": "Heights, the radical, the predicates Q, Q±, S, N and P, the constants of Layers 2–3 and 6.2–6.4, cited by the filed numbering (README table)."
+   "what": "Planned as Part II under this name: heights, the radical, the predicates Q, Q±, S, N and P and the constants of 1.1–1.3, 2.1–2.3 and 3.1–3.3, cited by the section numbers of this README."
   },
   {
    "roadmap": "EffectiveAbcInequalities",
-   "what": "Q(ε, K), K_n, K′_n and the towers (2.1–2.2), and 2.2(c) for comparison; a proof of Q(1/(n+1), K_n) there instantiates 8.3 and Layer 10."
+   "what": "Planned under this name: Q(ε, K), K_n, K′_n and the towers (2.1–2.2), and 2.2(c) for comparison; a proof of Q(1/(n+1), K_n) there instantiates 8.3 and Layer 10."
   }
  ],
  "gaps": [
@@ -1716,7 +1727,7 @@
    "neededBy": [
     "7.1"
    ],
-   "detail": "For an elliptic W over ℂ, abs(4z³ + b₂z² + 2b₄z + b₆)⁻¹ is Lebesgue integrable on ℂ and covol(periodLattice W) = 2·∫_ℂ abs(4z³ + b₂z² + 2b₄z + b₆)⁻¹ dλ(z). Route: z ↦ ℘(z) − b₂/12 maps a fundamental parallelogram minus the 2-torsion two-to-one onto ℂ minus the three roots (Tau Ceti PeriodPair.weierstrassPoint_surjective), with Jacobian abs(℘′)² and ℘′² equal to the cubic at ℘; change of variables (Mathlib MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul) on each sheet. Integrability: O(1/distance) near each simple root, O(abs(z)⁻³) at infinity. It is the complex analogue of the real-period integral of that roadmap's 1.6; neither EllipticCurvePeriodsAndModularParametrizations nor Tau Ceti states it.",
+   "detail": "For an elliptic W over ℂ, abs(4z³ + b₂z² + 2b₄z + b₆)⁻¹ is Lebesgue integrable on ℂ and covol(periodLattice W) = 2·∫_ℂ abs(4z³ + b₂z² + 2b₄z + b₆)⁻¹ dλ(z). Route: z ↦ ℘(z) − b₂/12 maps a fundamental parallelogram minus the 2-torsion two-to-one onto ℂ minus the three roots (Tau Ceti PeriodPair.weierstrassPoint_surjective), with Jacobian abs(℘′)² and ℘′² equal to the cubic at ℘; change of variables (Mathlib MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul) on each sheet. Integrability: O(1/distance) near each simple root, O(abs(z)⁻³) at infinity. It is the complex analogue of the real-period integral of that roadmap's 1.6; neither EllipticCurvePeriodsAndModularParametrizations nor Tau Ceti states it. The source (AAC26, P5/MD/TwoCubic.lean) states the identity for the area abs(Im(ω₁·conj ω₂)) of a period pair with g₂ = c₄/12 and g₃ = c₆/216.",
    "needs": "The identity covol(periodLattice W) = 2·∫_ℂ abs(4z³ + b₂z² + 2b₄z + b₆)⁻¹ dλ(z), with the integrand integrable, for every elliptic W over ℂ.",
    "supplier": "EllipticCurvePeriodsAndModularParametrizations",
    "section": "Layer 1: the period lattice of a complex Weierstrass equation (a new section after 1.6: the covolume as an area integral)"

@@ -32,38 +32,11 @@ Guide to the layers:
 - **Names.** The quantity n(W) = δ(W) + h_∞(j) of 5.1 has no name here. EllipticCurves Layer 8 uses "naive height" for another quantity, the height of the minimal pair. The predicate N is called "the predicate with the discriminant outside the bracket". It is not a relative statement over an extension L/K.
 - **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of the supplier roadmaps and earlier sections, with three exceptions:
   - the one-field statement of 3.3 is the source's theorem, proved there by an induction on the number of non-rational complex roots of f;
-  - the upper bound of 9.1 is the source's theorem, proved there by a case analysis of the stopping conditions over ℤ₂ and ℤ₃;
+  - the upper bound of 9.1 at p = 2 and p = 3 is the source's theorem, proved there by a case analysis of the stopping conditions over ℤ₂ and ℤ₃;
   - 7.1 rests on the identity "covolume = area integral", which EllipticCurvePeriodsAndModularParametrizations Layer 1 states as an addition (Scope and ownership).
 
   Where a route is not the source's, the section says so.
 - **Sources.** AAC26 locates the statements. Write P5 = projects/05-szpiro-fueter-polya-faltings-cosets/src/P and P10 = projects/10-szpiro-over-rationals/src/P. Below them, MD = SzpiroConjecture/MinimalDiscriminants, SA = SzpiroConjecture/SzpiroFromAbc, AS = AbcPolynomialMethod/AbcStatements and PVR = DiophantineApplications/PolynomialValueRadicals. ST = statements and FS = further/statements. The statements here are self-contained, and none of the source's machine-made identifiers is used.
-
-**Numbering used by the consumers.** ExplicitConsequencesOfAbcPartII and other consumers cite the filed numbering in the left column. It corresponds to the sections here as follows.
-
-| Filed numbering | Here |
-| --- | --- |
-| §1 heights and radicals | 1.1–1.3 |
-| §2 the predicate over ℚ, K_n, K′_n | 2.1, 2.2 |
-| §3 the predicates over number fields, C₁, C₂, C₅, A₅ | 2.1, 2.3 |
-| §4 the predicate for radicals of polynomial values | 3.1 |
-| §5(a) signed triples | 2.2 |
-| §5(b), (c) S ⇒ N, C₂ ≤ C₁ | 2.3 |
-| §5(d) from S to radicals of polynomial values | 3.2, 3.3 |
-| §6 local invariants | 4.1, 4.2, 5.1 |
-| §7 a minimal model is not divisible | 4.3 |
-| §8 the local inequality | 4.4, 5.2 |
-| §9 ultrametric bounds | 4.5, 5.3 |
-| §10 the cases j = 0 and j = 1728 | 4.6, 5.2 |
-| §11 the core inequalities | 6.1 |
-| §12 slope 6 + 1/(m+1) | 6.2–6.4 |
-| §13 area over ℂ and slope 1/2 | 7.1–7.3 |
-| §14 x³ − y² on minimal pairs | 8.1, 8.2 |
-| §15 modified Szpiro in terms of T(W) | 8.3 |
-| §16 the conductor | 9.1, 9.2 |
-| §17 modified Szpiro with the conductor, the period-area height | 10.1 |
-| §18 the Tamagawa product | 10.2–10.4 |
-
-The filed §15(a), u ≤ 6, is Tau Ceti `WeierstrassCurve.IsGlobalMinimal.dvd_six_of_pow_dvd`. The filed "conductor through normal forms" is the algorithmic conductor (9.2). The filed "period-area height" h_A(W) is the Faltings height h_Fal(E/ℚ) on a globally minimal W (10.1).
 
 ## Layer 1: Heights and radicals on a number field
 
@@ -85,7 +58,7 @@ Route. (a) Mathlib `NumberField.logHeight₁_eq` splits logHeight₁ into the in
 - x = i in ℚ(i): h_fin(i) = h_∞(i) = 0.
 - x = 1 + i: h_∞ = (1/2)·2·log √2 = (1/2)·log 2 and h_fin = 0. A version without the multiplicity 2 at the complex place would give (1/4)·log 2.
 
-(AAC26, P5/MD/JInvHxdef.lean (the decomposition of the height by places); P5/AS/NaturalAndRelativeAbc.lean.)
+(AAC26, P5/MD/JInvHxdef.lean (the finite-place sums bounded by the height through Mathlib's decomposition by places); P5/AS/NaturalAndRelativeAbc.lean.)
 
 ### 1.2 Norm sums of valuations
 
@@ -334,9 +307,9 @@ Theorems:
 - (d) m, α, β and f are invariant under changes of variables over K, and a change with scaling u replaces e by e − v(u).
 - (e) 0 ≤ o ≤ 6s.
 
-Route. (a) Every model is u-scaled from W, so its discriminant differs by u⁻¹²; on a minimal model v(u) = e. (b) Tau Ceti `WeierstrassCurve.localMinimalDiscriminantValuation_eq_zero_iff`; multiplicative reduction is v(Δ) > 0 with v(c₄) = 0 (Mathlib `WeierstrassCurve.HasMultiplicativeReduction`); f ≤ m from Tau Ceti `WeierstrassCurve.algorithmicOggExponent_le_localMinimalDiscriminantValuation` and the iff statements in (c). (c) Tau Ceti `WeierstrassCurve.algorithmicOggExponent_eq_zero_iff`, `WeierstrassCurve.algorithmicOggExponent_eq_one_iff`, `WeierstrassCurve.two_le_algorithmicOggExponent_iff`. (d) Minimal models of C • W are minimal models of W. (e) 27·1728 = 6⁶.
+Route. (a) Every model is u-scaled from W, so its discriminant differs by u⁻¹²; on a minimal model v(u) = e. (b) Tau Ceti `WeierstrassCurve.localMinimalDiscriminantValuation_eq_zero_iff`; multiplicative reduction is v(Δ) > 0 with v(c₄) = 0 (Mathlib `WeierstrassCurve.HasMultiplicativeReduction`). For f ≤ m it suffices that m = 1 excludes additive reduction, which needs no perfect residue field. Let a minimal integral model have v(Δ) = 1 and v(c₄) > 0. Then c₄³ − c₆² = 1728Δ gives v(1728) ≥ 1, since otherwise v(c₆²) = 1 would be odd. In residue characteristic 3, c₄ = b₂² − 24b₄ gives v(b₂) > 0, and every term of Δ = −b₂²b₈ − 8b₄³ − 27b₆² + 9b₂b₄b₆ other than 8b₄³ has valuation at least 2, so v(Δ) is 0 or at least 2. In residue characteristic 2, c₄ = b₂² − 24b₄ and b₂ = a₁² + 4a₂ give v(a₁) > 0; then v(a₃) > 0, since otherwise v(Δ) = v(27b₆²) = 0; and then all four terms have valuation at least 4. (c) Tau Ceti `WeierstrassCurve.algorithmicOggExponent_eq_zero_iff`, `WeierstrassCurve.algorithmicOggExponent_eq_one_iff`, `WeierstrassCurve.two_le_algorithmicOggExponent_iff`. (d) Minimal models of C • W are minimal models of W. (e) 27·1728 = 6⁶.
 
-*Needs:* EllipticCurves §4.1, §4.4; Mathlib `WeierstrassCurve.IsMinimal`, `WeierstrassCurve.minimal`, `WeierstrassCurve.HasGoodReduction`, `WeierstrassCurve.HasMultiplicativeReduction`, `WeierstrassCurve.HasAdditiveReduction`; Tau Ceti `WeierstrassCurve.localMinimalDiscriminantValuation`, `WeierstrassCurve.algorithmicOggExponent`.
+*Needs:* EllipticCurves §4.1; Mathlib `WeierstrassCurve.IsMinimal`, `WeierstrassCurve.minimal`, `WeierstrassCurve.HasGoodReduction`, `WeierstrassCurve.HasMultiplicativeReduction`, `WeierstrassCurve.HasAdditiveReduction`; Tau Ceti `WeierstrassCurve.localMinimalDiscriminantValuation`; for (c) only, EllipticCurves §4.4 and Tau Ceti `WeierstrassCurve.algorithmicOggExponent`.
 
 **Checks.**
 
@@ -577,7 +550,7 @@ Route. 6.1 with ε = 1/(36m + 41) and B′ = (1 + ε)·d_F + C ≥ 0. Then 6(1 +
 - (a) Let A ≥ 0 be real with N(d, 1/(36m + 41), A). Then each of δ(W), h(j) and n(W) is at most (6 + 1/(m+1))·φ(W) + 7(A + 8)(1 + D_F). In particular, if A : ℕ² → ℕ satisfies N(d, 1/(t+1), A(d, t)) for all d and t, each is at most (6 + 1/(m+1))·φ(W) + 7(A(d, 36m + 40) + 12)·(1 + D_F).
 - (b) Under N(d, 1/41, A) with A ≥ 0, if W has good reduction at every v outside a finite set Σ of finite primes, then h(j) ≤ (14/d)·Σ_(v ∈ Σ) log N(v) + 7(A + 8)(1 + D_F).
 
-Route (ours). (a) 6.1 with B′ = A(1 + D_F) ≥ 0, and 56 ≤ 56(1 + D_F). (b) f_v ≤ 2, and f_v = 0 where m_v = 0 (4.1(b)), so φ(W) ≤ (2/d)·Σ_(v ∈ Σ) log N(v); then (a) at m = 0.
+Route (ours). (a) 6.1 with B′ = A(1 + D_F) ≥ 0, and 56 ≤ 56(1 + D_F). (b) f_v ≤ 2, and f_v = 0 where m_v = 0 (4.1(b)), so φ(W) ≤ (2/d)·Σ_(v ∈ Σ) log N(v); then (a) at m = 0. The source states the particular form of (a), and (b) with the constant 7(A(d, 40) + 12)(1 + D_F); the constant 7(A + 8) for a real A is this roadmap's.
 
 *Needs:* 2.3, 4.1, 6.1.
 
@@ -622,7 +595,7 @@ For an elliptic Weierstrass equation W over ℂ,
 
 covol(periodLattice W) ≥ max(abs(c₄)³, abs(c₆)²)^(−1/6).
 
-Route. By the addition to EllipticCurvePeriodsAndModularParametrizations Layer 1, covol(periodLattice W) = 2·∫_ℂ abs(4z³ + b₂z² + 2b₄z + b₆)⁻¹ dλ(z), with the integrand integrable. With u = z + b₂/12 the cubic is 4u³ − (c₄/12)u − c₆/216. Put S = max(abs(c₄)³, abs(c₆)²) > 0 and R = S^(1/6). On the disc abs(u) < R the cubic has modulus ≤ 4R³ + R³/12 + R³/216 ≤ 5R³. So the integral over the disc is ≥ πR²/(5R³), and 2π/5 ≥ 1. The source works with the area integral itself; the identification with the covolume is not the source's.
+Route. By the addition to EllipticCurvePeriodsAndModularParametrizations Layer 1, covol(periodLattice W) = 2·∫_ℂ abs(4z³ + b₂z² + 2b₄z + b₆)⁻¹ dλ(z), with the integrand integrable. With u = z + b₂/12 the cubic is 4u³ − (c₄/12)u − c₆/216. Put S = max(abs(c₄)³, abs(c₆)²) > 0 and R = S^(1/6). On the disc abs(u) < R the cubic has modulus ≤ 4R³ + R³/12 + R³/216 ≤ 5R³. So the integral over the disc is ≥ πR²/(5R³), and 2π/5 ≥ 1. The source states the lower bound for the area integral, and the equality of the area integral with the area abs(Im(ω₁·conj ω₂)) of a period pair with g₂ = c₄/12 and g₃ = c₆/216. The statement for Tau Ceti's `WeierstrassCurve.periodLattice` is this roadmap's.
 
 *Needs:* EllipticCurvePeriodsAndModularParametrizations Layer 1, with its addition; Tau Ceti `WeierstrassCurve.periodLattice`; Mathlib `ZLattice.covolume`.
 
@@ -632,13 +605,13 @@ Route. By the addition to EllipticCurvePeriodsAndModularParametrizations Layer 1
 - [0, −1, 1, −10, −20]: covol ≈ 1.8515 against max(496³, 20008²)^(−1/6) ≈ 0.0368.
 - Scaling: W ↦ C • W multiplies covol by abs(u)² and the bound by abs(u)², so both sides scale alike.
 
-(AAC26, P5/MD/TwoCubic.lean; P10/MD/NotLtLeAntisymm.lean, P10/MD/ClosedBallIndicator.lean, P10/MD/HComp.lean.)
+(AAC26, P5/MD/TwoCubic.lean (the lower bound for the area integral, and its equality with the area of a period pair); P10/MD/NotLtLeAntisymm.lean, P10/MD/ClosedBallIndicator.lean, P10/MD/HComp.lean.)
 
 ### 7.2 The Faltings height and n(W)
 
 For every Weierstrass equation W with Δ ≠ 0 over a number field F, 12·h_Fal(E/F) ≤ n(W) + log 1729.
 
-Route (ours). By EllipticCurvePeriodsAndModularParametrizations §5.2, 12·h_Fal(E/F) = δ(W) − (1/d)·Σ_σ log(abs(σΔ)·covol(Λ_σ(W))⁶). By 7.1, abs(σΔ)·covol⁶ ≥ abs(σΔ)/S_σ. Moreover S_σ/abs(σΔ) = max(abs(σj), abs(σj − 1728)) ≤ 1729·max(1, abs(σj)), since c₆²/Δ = j − 1728.
+Route. By EllipticCurvePeriodsAndModularParametrizations §5.2, 12·h_Fal(E/F) = δ(W) − (1/d)·Σ_σ log(abs(σΔ)·covol(Λ_σ(W))⁶). By 7.1, abs(σΔ)·covol⁶ ≥ abs(σΔ)/S_σ. Moreover S_σ/abs(σΔ) = max(abs(σj), abs(σj − 1728)) ≤ 1729·max(1, abs(σj)), since c₆²/Δ = j − 1728. The source states the same bound for its height built from the area integral in place of the covolume. The statement for the Faltings height of ArakelovGeometryAndAbelianHeights §3.1, through the lattice expression of EllipticCurvePeriodsAndModularParametrizations §5.2, is this roadmap's.
 
 *Needs:* 5.1, 7.1; EllipticCurvePeriodsAndModularParametrizations §5.2; ArakelovGeometryAndAbelianHeights §3.1.
 
@@ -648,14 +621,14 @@ Route (ours). By EllipticCurvePeriodsAndModularParametrizations §5.2, 12·h_Fal
 - j = 1728: max(abs(σj), abs(σj − 1728)) = 1728 ≤ 1729·1728.
 - Non-minimal equations: the lattice expression is invariant under changes of variables (EllipticCurvePeriodsAndModularParametrizations §5.2), and so is n(W) (5.1(a)).
 
-(AAC26, ST/SzpiroConjectureSharp.lean (the period area and the height built from it).)
+(AAC26, P5/MD/TwoCubic.lean (the bound for the height built from the area integral); ST/SzpiroConjectureSharp.lean (the period area and the height built from it over ℤ).)
 
 ### 7.3 Slope 1/2 + 1/(m+1) for the Faltings height
 
 - (a) If S(d, 1/(3m + 8), C) with C ≥ 0, then h_Fal(E/F) ≤ (1/2 + 1/(m+1))·(φ(W) + d_F) + (4/3)·C + 13. In particular, under S(d, 1/(t+1), C(d, t)) for all d and t, h_Fal(E/F) ≤ (1/2 + 1/(m+1))·(φ(W) + d_F) + 2·C(d, 3m + 7) + 15.
 - (b) If N(d, 1/(3m + 8), A) with A ≥ 0, then h_Fal(E/F) ≤ (1/2 + 1/(m+1))·φ(W) + 2(A + 7)(1 + D_F). In particular h_Fal(E/F) ≤ (1/2 + 1/(m+1))·φ(W) + 2·(A(d, 3m + 7) + 12)·(1 + D_F).
 
-Route (ours). 7.2 and 6.1 with ε = 1/(3m + 8): (1 + ε)/(2(1 − 5ε)) = 1/2 + 1/(m+1) ≤ 3/2 and 1/(2(1 − 5ε)) = (3m + 8)/(6m + 6) ≤ 4/3. The constant is then 8·(3/2) + (log 1729)/12 < 12.63.
+Route (ours). 7.2 and 6.1 with ε = 1/(3m + 8): (1 + ε)/(2(1 − 5ε)) = 1/2 + 1/(m+1) ≤ 3/2 and 1/(2(1 − 5ε)) = (3m + 8)/(6m + 6) ≤ 4/3. The constant is then 8·(3/2) + (log 1729)/12 < 12.63. The source states the particular forms of (a) and (b) for its height built from the area integral. The constants (4/3)·C + 13 and 2(A + 7), and the statements for the Faltings height, are this roadmap's.
 
 *Needs:* 6.1, 7.2.
 
@@ -732,7 +705,7 @@ For 0 < ε < 1/5, K > 0 and N ≥ 1 put B(ε, K, N) = 6·(K·(36N)^(1+ε))^(1/(2
 - (a) If Q(ε, K) with 0 < ε < 1/5 and K ≥ 1, then max(abs(c₄)³, c₆², 1728·abs(Δ)) ≤ B(ε, K, N)¹² for every positive integer N divisible by T(W).
 - (b) If K : ℕ → ℕ satisfies Q(1/(t+1), K(t)) for every t, then for every m, max(abs(c₄)³, c₆², abs(Δ)) ≤ 6¹²·36⁷·max(K(36m + 40), 1)⁷·T(W)^(6 + 1/(m+1)).
 
-Route. (a) Let u be the largest integer with u⁴ ∣ c₄ and u⁶ ∣ c₆; u ∣ 6 by Tau Ceti `WeierstrassCurve.IsGlobalMinimal.dvd_six_of_pow_dvd`. Put x = c₄/u⁴ and y = c₆/u⁶. The pair is minimal (otherwise pu would qualify), and x³ − y² = 1728Δ/u¹² ≠ 0. By 8.1, T(x, x³ − y²) ≤ T(c₄, 1728Δ) ≤ T(c₄, 1728)·T(c₄, Δ) ≤ 36·T(W). Apply 8.2(b) and multiply by u¹² ≤ 6¹². (b) 2.2(a) gives Q with max(K, 1). Take ε = 1/(36m + 41) in (a): 6(1 + ε)/(1 − 5ε) = 6 + 1/(m+1) ≤ 7 and 6/(1 − 5ε) ≤ 7. The route of (b) is ours.
+Route. (a) Let u be the largest integer with u⁴ ∣ c₄ and u⁶ ∣ c₆; u ∣ 6 by Tau Ceti `WeierstrassCurve.IsGlobalMinimal.dvd_six_of_pow_dvd`. Put x = c₄/u⁴ and y = c₆/u⁶. The pair is minimal (otherwise pu would qualify), and x³ − y² = 1728Δ/u¹² ≠ 0. By 8.1, T(x, x³ − y²) ≤ T(c₄, 1728Δ) ≤ T(c₄, 1728)·T(c₄, Δ) ≤ 36·T(W). Apply 8.2(b) and multiply by u¹² ≤ 6¹². (b) 2.2(a) gives Q with max(K, 1). Take ε = 1/(36m + 41) in (a): 6(1 + ε)/(1 − 5ε) = 6 + 1/(m+1) ≤ 7 and 6/(1 − 5ε) ≤ 7. The source states (b) with the same constant; the route of (b) is ours.
 
 *Needs:* 2.2, 5.1, 8.1, 8.2; EllipticCurves Layers 4.5a, 4.5b; Tau Ceti `WeierstrassCurve.IsGlobalMinimal`, `WeierstrassCurve.IsGlobalMinimal.dvd_six_of_pow_dvd`.
 
@@ -742,7 +715,7 @@ Route. (a) Let u be the largest integer with u⁴ ∣ c₄ and u⁶ ∣ c₆; u 
 - [0, −1, 1, −10, −20]: u = 1, and the pair (496, 20008) is the one of 8.2.
 - (b) with T(W) ≤ N(W) (9.2) gives Tau Ceti `TauCeti.AbcConjecture.algorithmicModifiedSzpiroConjecture` again, with the exponent 6 + 1/(m+1) for any m.
 
-(AAC26, P10/MD/CRelationKey.lean, P10/MD/OnePosFindGreatest.lean, P10/MD/LeOfDvdPosOfDvdOfPos.lean; P10/SzpiroConjecture/LSeriesBounds/SizeRoot.lean; P5/AS/SzpiroIndex.lean.)
+(AAC26, P10/MD/CRelationKey.lean, P10/MD/OnePosFindGreatest.lean, P10/MD/LeOfDvdPosOfDvdOfPos.lean; P10/SzpiroConjecture/LSeriesBounds/SizeRoot.lean; P5/AS/SzpiroIndex.lean, P5/SA/CorollariesCondition.lean (the statement of (b)).)
 
 ### Examples
 
@@ -760,9 +733,9 @@ Let p be a prime number and let R be ℤ_p (Mathlib `PadicInt`) or the localisat
 
 componentCount(s) + 1 ≤ ord_p Δ ≤ componentCount(s) + 1 + ord_p 1728.
 
-Route. The lower bound is Tau Ceti `WeierstrassCurve.IsTateTerminal.pow_componentCount_add_one_dvd_Δ`. The upper bound over ℤ_p is the source's theorem. Its stopping conditions agree with Tau Ceti's at every symbol other than I_n. Its proof is a case analysis by symbol; the work is at p = 2 and p = 3, where it is carried out on the quotients ℤ_p/p^k ≅ ℤ/p^k. The difficulty of this section lies there, and it is not outlined here. Over ℤ_(p), map to ℤ_p: the map detects divisibility by powers of p, so Tau Ceti `WeierstrassCurve.isTateTerminal_map_iff` transports the stopping condition and ord_p Δ is unchanged.
+Route. The lower bound is Tau Ceti `WeierstrassCurve.IsTateTerminal.pow_componentCount_add_one_dvd_Δ`. For p ≥ 5, ord_p 1728 = 0 and the upper bound is the equality ord_p Δ = componentCount(s) + 1 of TameSzpiro §1.2, over R itself. It applies because 2 and 3 are units of R and its residue field 𝔽_p is perfect, W is minimal (Tau Ceti `WeierstrassCurve.IsTateTerminal.isMinimal_baseChange`), and s is the reduction symbol of W (Tau Ceti `WeierstrassCurve.reductionSymbol_eq_of_isTateTerminal`), not of the form I_n, so the reduction is additive (Tau Ceti `WeierstrassCurve.forall_reductionSymbol_ne_I_iff`). For p = 2 and p = 3 the upper bound over ℤ_p is the source's theorem. Its stopping conditions agree with Tau Ceti's at every symbol other than I_n. Its proof is a case analysis by symbol, carried out on the quotients ℤ_p/p^k ≅ ℤ/p^k. The difficulty of this section lies there, and it is not outlined here. Over ℤ_(p), map to ℤ_p: the map detects divisibility by powers of p, so Tau Ceti `WeierstrassCurve.isTateTerminal_map_iff` transports the stopping condition and ord_p Δ is unchanged.
 
-*Needs:* EllipticCurves §4.4; Tau Ceti `WeierstrassCurve.IsTateTerminal`, `TauCeti.ReductionSymbol.componentCount`, `WeierstrassCurve.isTateTerminal_map_iff`; Mathlib `PadicInt`.
+*Needs:* EllipticCurves §4.4; TameSzpiro §1.2; Tau Ceti `WeierstrassCurve.IsTateTerminal`, `TauCeti.ReductionSymbol.componentCount`, `WeierstrassCurve.isTateTerminal_map_iff`, `WeierstrassCurve.IsTateTerminal.isMinimal_baseChange`, `WeierstrassCurve.reductionSymbol_eq_of_isTateTerminal`, `WeierstrassCurve.forall_reductionSymbol_ne_I_iff`; Mathlib `PadicInt`.
 
 **Checks.**
 
@@ -782,9 +755,9 @@ Let W be globally minimal over ℤ with Δ ≠ 0, and for a prime p let f_p be t
 
 Hence T(W) ∣ N(W) ∣ 1728·T(W), where N(W) is the norm of the algorithmic conductor (Tau Ceti `WeierstrassCurve.algorithmicConductor`). In particular the tame conductor and the algorithmic conductor have the same exponent at every p ≥ 5.
 
-Route. Tate's algorithm stops on an equation obtained from W by a change of variables over ℤ_(p) (Tau Ceti `WeierstrassCurve.exists_isTateTerminal_reductionSymbol`); it has the same ord_p Δ and the same divisibility of c₄ by p. On it, f_p = ord_p Δ − componentCount(s) + 1. The first two cases and the lower bound are 4.1(b), (c). The upper bound is 9.1. The divisibility T(W) ∣ N(W) is also Tau Ceti `WeierstrassCurve.IsGlobalMinimal.dvd_absNorm_algorithmicConductor_iff` and `WeierstrassCurve.IsGlobalMinimal.sq_dvd_absNorm_algorithmicConductor_iff`.
+Route. Tate's algorithm stops on an equation obtained from W by a change of variables over ℤ_(p) (Tau Ceti `WeierstrassCurve.exists_isTateTerminal_reductionSymbol`); it has the same ord_p Δ and the same divisibility of c₄ by p. On it, f_p = ord_p Δ − componentCount(s) + 1. The first two cases and the lower bound are 4.1(b), (c). The upper bound is 9.1; at a prime p ≥ 5 of additive reduction it is the equality f_p = 2 of TameSzpiro §1.2 at R = ℤ_(p). The divisibility T(W) ∣ N(W) is also Tau Ceti `WeierstrassCurve.IsGlobalMinimal.dvd_absNorm_algorithmicConductor_iff` and `WeierstrassCurve.IsGlobalMinimal.sq_dvd_absNorm_algorithmicConductor_iff`.
 
-*Needs:* 4.1, 8.1, 9.1; EllipticCurves §4.4, Layer 8; Tau Ceti `WeierstrassCurve.algorithmicOggExponent`, `WeierstrassCurve.algorithmicConductor`, `WeierstrassCurve.exists_isTateTerminal_reductionSymbol`.
+*Needs:* 4.1, 8.1, 9.1; EllipticCurves §4.4, Layer 8; TameSzpiro §1.2; Tau Ceti `WeierstrassCurve.algorithmicOggExponent`, `WeierstrassCurve.algorithmicConductor`, `WeierstrassCurve.exists_isTateTerminal_reductionSymbol`.
 
 **Checks.**
 
@@ -800,7 +773,7 @@ At p ≥ 5 the exponent at additive reduction is exactly 2, so N(W) and T(W) dif
 
 ### Dependencies
 
-Layers 4 and 8; EllipticCurves §4.4 and Layer 8; the source's proof of 9.1.
+Layers 4 and 8; EllipticCurves §4.4 and Layer 8; TameSzpiro §1.2 at p ≥ 5; the source's proof of 9.1 at p = 2 and p = 3.
 
 ## Layer 10: Conductor, Faltings height and Tamagawa product over ℚ
 
@@ -815,7 +788,7 @@ If Q(ε, K), then:
 
 With ε = 1/(n+6) and K = K_(n+5) = T₃(12n + 150), that is Q at index n + 5 with the constant of 2.1, B¹² = 6¹²·K^(6(n+6)/(n+1))·(36·N(W))^(6 + 36/(n+1)).
 
-Route. (a) 8.3(a) with N = N(W), divisible by T(W) by 9.2. (b) By EllipticCurvePeriodsAndModularParametrizations §§2.6, 5.1, h_Fal(E/ℚ) = −(1/2)·log covol of the period lattice of a globally minimal equation. By 7.1 this is ≤ (1/12)·log max(abs(c₄)³, c₆²); then 8.3(a). The exponent: 6(1 + ε)/(1 − 5ε) = 6 + 36/(n+1) at ε = 1/(n+6). The bound with T(W) does not use Layer 9.
+Route. (a) 8.3(a) with N = N(W), divisible by T(W) by 9.2. (b) By EllipticCurvePeriodsAndModularParametrizations §§2.6, 5.1, h_Fal(E/ℚ) = −(1/2)·log covol of the period lattice of a globally minimal equation; by the addition cited in 7.1 this is the source's height −(1/2)·log of the area integral. By 7.1 this is ≤ (1/12)·log max(abs(c₄)³, c₆²); then 8.3(a). The exponent: 6(1 + ε)/(1 − 5ε) = 6 + 36/(n+1) at ε = 1/(n+6). The bound with T(W) does not use Layer 9.
 
 *Needs:* 2.1, 7.1, 8.3, 9.2; EllipticCurvePeriodsAndModularParametrizations §§2.6, 5.1.
 
@@ -858,7 +831,7 @@ Route. AnalyticNumberTheoryPartI §3.1c with exponent 1/k, D = 2k and B = 2^k. F
 
 - k = 1: d(n) ≤ 4n.
 - k = 2, n = 720: d(720) = 30 ≤ 256·√720.
-- Tau Ceti's d(n) ≤ 2√n is sharper at k = 2; the bound here serves every k.
+- Tau Ceti `Nat.card_divisors_le_two_mul_sqrt` gives d(n) ≤ 2·⌊√n⌋, sharper at k = 2; the bound here serves every k.
 
 (AAC26, P10/SA/EqZeroOrPosDivisorsZero.lean.)
 
@@ -900,8 +873,8 @@ The curve y² = x³ − 2x: conductor 256 = 2^(2 + ord₂ 1728).
 
 ## Downstream consumers
 
-- ExplicitConsequencesOfAbcPartII: sums of k-full numbers, powerful, power and square values of polynomials at consecutive integers, Büchi sequences and asymptotic Fermat over fields of bounded degree. It uses the heights, the radical, the predicates Q, Q±, S, N and P, the constants of Layers 2–3, and 6.2–6.4, under the filed numbering (table above).
-- EffectiveAbcInequalities: it uses Q(ε, K), the constants K_n, K′_n and the towers of 2.1–2.2, and 2.2(c) for comparison. A proof of Q(1/(n+1), K_n) there makes 8.3 and Layer 10 hold with that constant.
+- A Part II of this roadmap, planned under the name ExplicitConsequencesOfAbcPartII: sums of k-full numbers, powerful, power and square values of polynomials at consecutive integers, Büchi sequences and asymptotic Fermat over fields of bounded degree. It uses the heights, the radical, the predicates Q, Q±, S, N and P and the constants of 1.1–1.3, 2.1–2.3 and 3.1–3.3, cited by the section numbers above.
+- A roadmap on proofs of abc-type inequalities, planned under the name EffectiveAbcInequalities: it uses Q(ε, K), the constants K_n, K′_n and the towers of 2.1–2.2, and 2.2(c) for comparison. A proof of Q(1/(n+1), K_n) there makes 8.3 and Layer 10 hold with that constant.
 - Future abc-type inequalities over number fields of fixed degree state S or N of 2.3 and obtain Layers 3, 6 and 7.
 
 ## Scope and ownership
@@ -915,26 +888,27 @@ This roadmap owns:
 - the tame conductor, the weighted sums δ, φ, ᾱ, β̄, γ̄ and n(W), and their inequalities;
 - the Szpiro-type bounds over number fields under S and N, including those for the Faltings height;
 - the lower bound for the covolume of the period lattice;
-- over ℚ: T(x, k), the inequality for x³ − y² on minimal pairs, the modified Szpiro inequality in terms of T(W) and of the algorithmic conductor, the bound for the algorithmic conductor exponent, and the bounds for Tamagawa numbers and their product.
+- over ℚ: T(x, k), the inequality for x³ − y² on minimal pairs, the modified Szpiro inequality in terms of T(W) and of the algorithmic conductor, the bound for the algorithmic conductor exponent at p = 2 and p = 3 and its assembly over all primes (9.2), and the bounds for Tamagawa numbers and their product.
 
 A statement placed elsewhere, as an addition:
 
-- *The covolume as an area integral* belongs to EllipticCurvePeriodsAndModularParametrizations Layer 1, after the real-period integral of its 1.6. For an elliptic W over ℂ, the integrand abs(4z³ + b₂z² + 2b₄z + b₆)⁻¹ is Lebesgue integrable on ℂ, and covol(periodLattice W) = 2·∫_ℂ abs(4z³ + b₂z² + 2b₄z + b₆)⁻¹ dλ(z). Route: z ↦ ℘(z) − b₂/12 maps a fundamental parallelogram, minus the four 2-torsion points, two-to-one onto ℂ minus the three roots, by Tau Ceti `PeriodPair.weierstrassPoint_surjective`. Its Jacobian is abs(℘′(z))², and ℘′(z)² is the cubic at ℘(z). The change of variables (Mathlib `MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul`) on each of the two sheets gives covol = 2·∫. Integrability follows: near each simple root the integrand is O(1/distance), and at infinity it is O(abs(z)⁻³). 7.1 cites it.
+- *The covolume as an area integral* belongs to EllipticCurvePeriodsAndModularParametrizations Layer 1, after the real-period integral of its 1.6. For an elliptic W over ℂ, the integrand abs(4z³ + b₂z² + 2b₄z + b₆)⁻¹ is Lebesgue integrable on ℂ, and covol(periodLattice W) = 2·∫_ℂ abs(4z³ + b₂z² + 2b₄z + b₆)⁻¹ dλ(z). Route: z ↦ ℘(z) − b₂/12 maps a fundamental parallelogram, minus the four 2-torsion points, two-to-one onto ℂ minus the three roots, by Tau Ceti `PeriodPair.weierstrassPoint_surjective`. Its Jacobian is abs(℘′(z))², and ℘′(z)² is the cubic at ℘(z). The change of variables (Mathlib `MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul`) on each of the two sheets gives covol = 2·∫. Integrability follows: near each simple root the integrand is O(1/distance), and at infinity it is O(abs(z)⁻³). 7.1 cites it. The source states the identity in the form "the area integral equals the area abs(Im(ω₁·conj ω₂)) of a period pair with g₂ = c₄/12 and g₃ = c₆/216" (AAC26, P5/MD/TwoCubic.lean).
 
 Not here:
 
-- The proofs of abc-type inequalities belong to EffectiveAbcInequalities and later roadmaps.
+- The proofs of abc-type inequalities are outside this roadmap; they are planned under the name EffectiveAbcInequalities.
 - The uniform-in-degree shape of abc over number fields and its relative shape over an extension L/K are not stated.
-- The radical inequality for values of binary forms belongs to EffectiveRothRidoutAndSubspaceTheorems.
+- The radical inequality for values of binary forms is outside this roadmap; it is planned under the name EffectiveRothRidoutAndSubspaceTheorems.
 - The qualitative Szpiro, modified Szpiro and abc statements and the implications between them stay in EllipticCurves Layer 8. 8.3 and 10.1 give its implication "abc implies modified Szpiro" with explicit constants; EllipticCurves supplies this roadmap and does not cite it.
-- Applications to k-full numbers, polynomial values, Büchi sequences and asymptotic Fermat belong to ExplicitConsequencesOfAbcPartII.
-- The bound f ≤ 2 + v(1728) for the conductor exponent over a general discrete valuation ring would need the identification of the algorithmic exponent with the Artin conductor, which EllipticCurves §4.4 names as a separate project. 9.1 states it over ℤ_p and ℤ_(p).
+- Applications to k-full numbers, polynomial values, Büchi sequences and asymptotic Fermat are outside this roadmap; they are planned as its Part II, under the name ExplicitConsequencesOfAbcPartII.
+- Over a general discrete valuation ring of residue characteristic 2 or 3, the bound f ≤ 2 + v(1728) for the conductor exponent is not stated here. The source's case analysis is made over ℤ₂ and ℤ₃ only, and the route through the Artin conductor needs the identification of the algorithmic exponent with it, which EllipticCurves §4.4 names as a separate project. 9.1 states the bound over ℤ_p and ℤ_(p). When 2 and 3 are units, v(1728) = 0 and the bound is the equality of TameSzpiro §1.2 (below).
 
 Stated elsewhere and used here, not restated:
 
-- Mathlib: heights on number fields, the product formula, discriminants, Weierstrass equations and their changes of variables, minimal models and reduction types over a discrete valuation ring, radicals, ℤ_p, covolumes of lattices, the Lebesgue integral and the change of variables, primitive recursive and computable functions.
+- Mathlib: heights on number fields, discriminants, Weierstrass equations and their changes of variables, minimal models and reduction types over a discrete valuation ring, radicals, ℤ_p, covolumes of lattices, the Lebesgue integral and the change of variables, primitive recursive and computable functions.
 - Tau Ceti: the abc conjecture over ℤ, the absolute height on a number field, local minimal discriminants, minimal discriminant ideals, global minimality and the divisibility of minimal models, Tate's algorithm with its stopping conditions, reduction symbols and component counts, the algorithmic Ogg exponent and the algorithmic conductor, Tamagawa numbers and the index bound, minimal pairs, the qualitative modified Szpiro theorem, and the period lattice.
-- EllipticCurves, EllipticCurvePeriodsAndModularParametrizations, ArakelovGeometryAndAbelianHeights, DiophantineApproximationAndTranscendence and AnalyticNumberTheoryPartI: the sections listed below.
+- TameSzpiro §1.2: over every discrete valuation ring with perfect residue field in which 2 and 3 are units, the algorithmic exponent at additive reduction is exactly 2. 9.1 and 9.2 take their case p ≥ 5 from it, with R = ℤ_p or ℤ_(p).
+- EllipticCurves, EllipticCurvePeriodsAndModularParametrizations, ArakelovGeometryAndAbelianHeights, DiophantineApproximationAndTranscendence, TameSzpiro and AnalyticNumberTheoryPartI: the sections listed below.
 
 Neighbouring vocabulary that names other objects:
 
@@ -948,7 +922,6 @@ Neighbouring vocabulary that names other objects:
 
 - `Mathlib/NumberTheory/Height/NumberField.lean`: `NumberField.absLogHeight₁`, `NumberField.logHeight₁_eq`, `NumberField.totalWeight_eq_finrank`, `Rat.logHeight₁_eq_log_max`; used in Layer 1.
 - `Mathlib/NumberTheory/Height/Basic.lean`: `Height.logHeight₁`, `Height.logHeight₁_mul_le`, `Height.logHeight₁_add_le`, `Height.logHeight₁_inv`, `Height.logHeight₁_pow`; used in 1.1 and 5.3.
-- `Mathlib/NumberTheory/NumberField/ProductFormula.lean`: `NumberField.prod_abs_eq_one`; used in 1.1.
 - `Mathlib/NumberTheory/NumberField/Discriminant/Defs.lean`: `NumberField.discr`; used in 2.3.
 - `Mathlib/RingTheory/Ideal/Norm/AbsNorm.lean`: `Ideal.absNorm`, `Ideal.absNorm_span_singleton`; used in 1.2 and 5.1.
 - `Mathlib/AlgebraicGeometry/EllipticCurve/Weierstrass.lean`: `WeierstrassCurve`, `WeierstrassCurve.c₄`, `WeierstrassCurve.c₆`, `WeierstrassCurve.Δ`, `WeierstrassCurve.c_relation`, `WeierstrassCurve.IsElliptic`; used throughout.
@@ -973,14 +946,16 @@ Neighbouring vocabulary that names other objects:
 - `TauCeti/AlgebraicGeometry/EllipticCurve/MinimalModel/Reduced.lean`: `WeierstrassCurve.reducedMinimalModel`, `WeierstrassCurve.IsReducedMinimal`; used in Layer 10 (the reduced minimal model is globally minimal).
 - `TauCeti/AlgebraicGeometry/EllipticCurve/MinimalModel/AdicCompletion.lean`: `WeierstrassCurve.IsGlobalMinimal.isMinimal_adicCompletion`, `WeierstrassCurve.localMinimalDiscriminantValuation_baseChange_adicCompletion`; used in 10.2.
 - `TauCeti/AlgebraicGeometry/EllipticCurve/TateAlgorithm/Terminal.lean`: `WeierstrassCurve.IsTateTerminal`, `WeierstrassCurve.isTateTerminal_map_iff`, `WeierstrassCurve.exists_isTateTerminal`, `WeierstrassCurve.IsTateTerminal.pow_componentCount_add_one_dvd_Δ`; used in Layer 9 and 10.2.
+- `TauCeti/AlgebraicGeometry/EllipticCurve/TateAlgorithm/Invariance.lean`: `WeierstrassCurve.IsTateTerminal.isMinimal_baseChange`; used in 9.1.
 - `TauCeti/AlgebraicGeometry/EllipticCurve/TateAlgorithm/Reduction/Symbol.lean`: `TauCeti.ReductionSymbol`, `TauCeti.ReductionSymbol.componentCount`; used in Layer 9 and 10.2.
-- `TauCeti/AlgebraicGeometry/EllipticCurve/TateAlgorithm/Reduction/Curve.lean`: `WeierstrassCurve.algorithmicOggExponent`, `WeierstrassCurve.reductionSymbol`, `WeierstrassCurve.exists_isTateTerminal_reductionSymbol`, `WeierstrassCurve.algorithmicOggExponent_eq_zero_iff`, `WeierstrassCurve.algorithmicOggExponent_eq_one_iff`, `WeierstrassCurve.two_le_algorithmicOggExponent_iff`, `WeierstrassCurve.algorithmicOggExponent_le_localMinimalDiscriminantValuation`; used in 4.1 and 9.2.
+- `TauCeti/AlgebraicGeometry/EllipticCurve/TateAlgorithm/Reduction/Curve.lean`: `WeierstrassCurve.algorithmicOggExponent`, `WeierstrassCurve.reductionSymbol`, `WeierstrassCurve.exists_isTateTerminal_reductionSymbol`, `WeierstrassCurve.reductionSymbol_eq_of_isTateTerminal`, `WeierstrassCurve.forall_reductionSymbol_ne_I_iff`, `WeierstrassCurve.algorithmicOggExponent_eq_zero_iff`, `WeierstrassCurve.algorithmicOggExponent_eq_one_iff`, `WeierstrassCurve.two_le_algorithmicOggExponent_iff`; used in 4.1(c), 9.1 and 9.2. These stand under the hypothesis that the residue field is perfect.
 - `TauCeti/AlgebraicGeometry/EllipticCurve/TateAlgorithm/Reduction/Conductor.lean`: `WeierstrassCurve.algorithmicConductor`, `WeierstrassCurve.IsGlobalMinimal.dvd_absNorm_algorithmicConductor_iff`, `WeierstrassCurve.IsGlobalMinimal.sq_dvd_absNorm_algorithmicConductor_iff`, `WeierstrassCurve.algorithmicConductor_dvd_minimalDiscriminantIdeal`; used in 5.1 and 9.2.
 - `TauCeti/AlgebraicGeometry/EllipticCurve/Tamagawa/Local.lean`: `WeierstrassCurve.tamagawaNumber`, `WeierstrassCurve.tamagawaNumber_pos`, `WeierstrassCurve.tamagawaNumber_smul`, `WeierstrassCurve.tamagawaNumber_eq_index`; used in 10.2.
 - `TauCeti/AlgebraicGeometry/EllipticCurve/Tamagawa/Product.lean`: `WeierstrassCurve.tamagawaNumberAt`, `WeierstrassCurve.tamagawaProduct`, `WeierstrassCurve.tamagawaProduct_eq_prod`; used in 10.2 and 10.4.
 - `TauCeti/AlgebraicGeometry/EllipticCurve/Affine/Point/Index/Bound.lean`: `WeierstrassCurve.Affine.index_nonsingularReduction_le_componentCount`; used in 10.2.
 - `TauCeti/AlgebraicGeometry/EllipticCurve/MinimalPairModel.lean`: `WeierstrassCurve.IsMinimalPairNF`; used in 8.2.
 - `TauCeti/AlgebraicGeometry/EllipticCurve/Szpiro.lean`: `TauCeti.AlgorithmicModifiedSzpiroConjecture`, `TauCeti.AbcConjecture.algorithmicModifiedSzpiroConjecture`; used in the Checks of 8.3.
+- `TauCeti/NumberTheory/Divisors.lean`: `Nat.card_divisors_le_two_mul_sqrt`; used in the Checks of 10.3.
 - `TauCeti/Analysis/SpecialFunctions/Elliptic/Period/Lattice.lean`: `WeierstrassCurve.periodLattice`, `WeierstrassCurve.covolume_variableChange_periodLattice`; used in Layer 7 and 10.1.
 - `TauCeti/Analysis/SpecialFunctions/Elliptic/Uniformization.lean`: `PeriodPair.weierstrassPoint`, `PeriodPair.weierstrassPoint_surjective`; used in the addition to EllipticCurvePeriodsAndModularParametrizations.
 
@@ -992,6 +967,10 @@ Neighbouring vocabulary that names other objects:
 - Layer 4.5a, minimal discriminant ideals, obstruction exponents and global minimality; used in Layers 5 and 8.
 - Layer 4.5b, global minimal equations over ℤ; used in 8.3.
 - Layer 8, the minimal pair, the algorithmic conductor and the qualitative abc and modified Szpiro statements; used in 8.2, 8.3 and 9.2.
+
+### From TauCetiRoadmap.TameSzpiro
+
+- §1.2, over a discrete valuation ring with perfect residue field in which 2 and 3 are units, not assumed complete: on a minimal integral equation with additive reduction, v(Δ) = componentCount(s) + 1 for its reduction symbol s, so the algorithmic exponent is exactly 2; used in 9.1 and 9.2 at p ≥ 5, over ℤ_p and ℤ_(p).
 
 ### From TauCetiRoadmap.EllipticCurvePeriodsAndModularParametrizations
 
