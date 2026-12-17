@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BraidImageFiniteness~1",
+  "head": "1d82da15304fd9ab04ae3cedb4d720388fbb8b9b",
+  "pr": 6687,
+  "folder": "BraidImageFiniteness",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. All six sampled targets recomputed (table in the report); 12 ERW/NR locators plus GN, LR, ABCP-T, EGNO 8.27.8 read against the texts; 8 supplier citations resolved on main; dependency check 0 problems; five library declarations opened at the pin. The one failed automatic check (no Suggested.lean) is real and is R01: three results elaborate at the pins in a scratch file. Published ERW not readable (arXiv v1 read).",
+  "text": "56d157e184b4acb8",
+  "supplier_gaps": "add"
+ }
+}
