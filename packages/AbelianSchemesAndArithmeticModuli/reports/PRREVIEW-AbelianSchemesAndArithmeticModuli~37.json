@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~37",
+  "head": "0c8e7088b23441f43eea6f45fecb1a66ed2c8eb4",
+  "pr": 6719,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 1282 changed lines since 5f5a1c8. Previous R01 repaired: README.md and Suggested.lean are identical to main's, trial merge has no conflict in this folder. Read the whole change (A0.4, A1.6a, A6.39a, A6.41-A6.43, Layer A7 and the altered sections), recomputed their Checks (19 table rows), resolved the supplier citations of the changed sections on main, checked 22 locators in Deligne Hodge III, Lan and Illusie against the texts (seeded sample where it falls in changed text), opened 21 library declarations at the pins; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry the only warning. One small correction (description sentences about the Arakelov and FiniteFlatGroups folders do not hold at this head), one format note on untouched text (A6.40).",
+  "text": "58cff4871dca5c95",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0c8e7088b23441f43eea6f45fecb1a66ed2c8eb4",
+   "head": "0c8e7088b23441f43eea6f45fecb1a66ed2c8eb4",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
