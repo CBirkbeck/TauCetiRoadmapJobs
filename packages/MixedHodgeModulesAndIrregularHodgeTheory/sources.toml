@@ -353,3 +353,40 @@ licence_class = "publisher-open"
 status = "certified"
 accessed = "2026-11-04"
 cited_for = ["Layer 12"]
+
+[[source]]
+id = "BBDJS15"
+authors = "Christopher Brav, Vittoria Bussi, Delphine Dupont, Dominic Joyce, Balazs Szendroi"
+title = "Symmetries and stabilization for sheaves of vanishing cycles"
+year = 2015
+venue = "Journal of Singularities 11 (2015), 85-151"
+doi = "10.5427/jsing.2015.11e"
+arxiv = "1211.3259v4"
+locator_scheme = "section"
+locator = "§2.6"
+url = "https://arxiv.org/abs/1211.3259v4"
+fetched_from = "https://arxiv.org/pdf/1211.3259v4"
+fetched_at = "2026-12-17T06:25:47Z"
+sha256 = "feab426fc48ebbb477d944c1e925e12f8b18a5c46a0ee6491e09837579bad455"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-17"
+version_note = "arXiv v4; the README cites the journal version by its section and printed page"
+cited_for = ["1.6"]
+
+[[source]]
+id = "VER76"
+authors = "Jean-Louis Verdier"
+title = "Classe d'homologie associée à un cycle"
+year = 1976
+venue = "Astérisque 36-37 (1976), 101-151"
+locator_scheme = "theorem"
+locator = "Théorème 3.1.3"
+url = "http://www.numdam.org/item/AST_1976__36-37__101_0/"
+fetched_from = "https://www.numdam.org/item/AST_1976__36-37__101_0.pdf"
+fetched_at = "2026-12-17T06:25:52Z"
+sha256 = "2ce160bee42753eb35c39a3912175d062a07140fb869abcb4de5740189f62304"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-17"
+cited_for = ["1.7"]
