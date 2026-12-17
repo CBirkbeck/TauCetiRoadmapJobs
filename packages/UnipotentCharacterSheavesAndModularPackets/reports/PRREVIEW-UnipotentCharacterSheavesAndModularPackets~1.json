@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-UnipotentCharacterSheavesAndModularPackets~1",
+  "head": "31eb8d8814feb855f606bab670ddcfeaf6e1afed",
+  "pr": 6721,
+  "folder": "UnipotentCharacterSheavesAndModularPackets",
+  "date": "2026-12-17",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. All seven seeded sections checked against Boyarchenko-Drinfeld arXiv:0810.0794v3, Deshpande arXiv:0907.3344v2 and Datta arXiv:0809.5082v2 (53 locators); 23 supplier citations resolved on main; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings, one on a definition (R01); one-tactic probe run on a scratch copy; the automatic check on sorry'd data is a real failure, none set aside. Findings: sorry'd definition; Fourier-Deligne transform and Artin-Schreier sheaf owned by FourierDeligneTransform on main and not cited; FiniteTensorAndExactModuleCategories 1.1-1.2 cited for what its Layer 0 states.",
+  "text": "8c1d73b731ee7d6d",
+  "supplier_gaps": "add"
+ }
+}
