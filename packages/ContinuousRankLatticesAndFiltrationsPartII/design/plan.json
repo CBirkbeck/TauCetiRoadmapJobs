@@ -16,7 +16,7 @@
      "id": "1.1",
      "kind": "theorem",
      "name": "IsCATZeroSpace.existsUnique_geodesicPoint",
-     "statement": "In a CAT(0) metric space, for x, y and t ∈ [0,1]: (a) exactly one p_t(x,y) satisfies d(z,p)² ≤ (1−t)d(z,x)² + t d(z,y)² − t(1−t)d(x,y)² for all z; (b) it is the time-t point of every geodesic segment, with d(p_s,p_t) = |s−t| d(x,y); (c) it is the only p with d(x,p) ≤ t d(x,y) and d(p,y) ≤ (1−t) d(x,y); (d) a 1-Lipschitz map between CAT(0) metric spaces preserving d(x,y) sends p_t(x,y) to p_t(f x, f y).",
+     "statement": "In a CAT(0) metric space, for x, y and t ∈ [0,1]: (a) exactly one p_t(x,y) satisfies d(z,p)² ≤ (1−t)d(z,x)² + t d(z,y)² − t(1−t)d(x,y)² for all z; (b) it is the time-t point of every geodesic segment (two segments with the same ends agree on [0,1]: Tau Ceti IsGeodesicSegment.eqOn_of_isCATZeroSpace), with d(p_s,p_t) = |s−t| d(x,y); (c) it is the only p with d(x,p) ≤ t d(x,y) and d(p,y) ≤ (1−t) d(x,y); (d) a 1-Lipschitz map between CAT(0) metric spaces preserving d(x,y) sends p_t(x,y) to p_t(f x, f y).",
      "hypotheses": [
       "X a CAT(0) metric space (no completeness)",
       "t ∈ [0,1]",
@@ -29,6 +29,7 @@
      "prerequisites": [
       "tauceti:TauCeti.IsCATZeroSpace",
       "tauceti:TauCeti.IsGeodesicSegment.dist_sq_le",
+      "tauceti:TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace",
       "tauceti:TauCeti.IsGeodesicSpace"
      ],
      "api": [
@@ -618,7 +619,7 @@
       {
        "name": "convex_cone",
        "kind": "compatibility",
-       "statement": "Every convex cone of an inner product space is flat."
+       "statement": "Every convex cone containing 0 of an inner product space is flat; the open half-line (0,∞) ⊆ ℝ, a Mathlib ConvexCone, is not (no 0)."
       },
       {
        "name": "tripod_not_flat",
@@ -904,10 +905,10 @@
      "id": "6.1",
      "kind": "theorem",
      "name": "isCATZeroSpace_piLp_two",
-     "statement": "(a) For finite ι and CAT(0) metric spaces X_i, PiLp 2 X is CAT(0) with coordinatewise geodesic points, and Hadamard if each X_i is. (b) For c > 0, the same set with distance c·d is CAT(0) (Hadamard if X is) with the same geodesic points.",
+     "statement": "(a) For finite ι and CAT(0) metric spaces X_i, PiLp 2 X is CAT(0) with coordinatewise geodesic points, and Hadamard if each X_i is. (b) For c > 0, the rescaled space of X by c of LengthSpacesAndPointedLimitsDictionary 2.1 (distance c·d) is CAT(0) with the same geodesic points, and Hadamard if X is (completeness by 2.1 there).",
      "hypotheses": [
       "ι finite",
-      "c > 0"
+      "(b) X a CAT(0) metric space, c > 0"
      ],
      "locator": {
       "source": "AAC26",
@@ -916,6 +917,7 @@
      "prerequisites": [
       "target:1.1",
       "roadmap:CATZeroSpaces §6.1",
+      "roadmap:LengthSpacesAndPointedLimitsDictionary §2.1",
       "mathlib:PiLp",
       "mathlib:PiLp.dist_eq_sum",
       "mathlib:PiLp.completeSpace"
@@ -929,7 +931,7 @@
       {
        "name": "isCATZeroSpace_of_dist_eq_mul",
        "role": "theorem",
-       "statement": "(b), stated for a second metric structure with dist = c·dist."
+       "statement": "(b), on the rescaled space of LengthSpacesAndPointedLimitsDictionary 2.1."
       }
      ],
      "tests": [
@@ -959,11 +961,11 @@
      "id": "6.2",
      "kind": "construction",
      "name": "RescaledUltralimit",
-     "statement": "For any index set I, ultrafilter 𝒰, pointed metric spaces (X_i,o_i) and reals s_i: admissible families have |s_i| d(x_i,o_i) bounded on a member of 𝒰; ρ(x,y) = 𝒰-lim |s_i| d(x_i,y_i); X_𝒰 is the separation quotient. (a) ρ is a pseudometric and X_𝒰 a metric space; families agreeing on a member of 𝒰 coincide. (b) If every X_i is complete, X_𝒰 is complete, for every ultrafilter.",
+     "statement": "For any index set I, ultrafilter 𝒰, pointed metric spaces (X_i,o_i) and reals s_i: admissible families have |s_i| d(x_i,o_i) bounded on a member of 𝒰; ρ(x,y) = 𝒰-lim |s_i| d(x_i,y_i); X_𝒰 is the separation quotient. (a) ρ is a pseudometric and X_𝒰 a metric space; families agreeing on a member of 𝒰 coincide. (b) X_𝒰 is complete if 𝒰 is countably incomplete (not a CountableInterFilter), or if X_i is complete for every i in a member of 𝒰.",
      "hypotheses": [
       "I any type",
       "𝒰 any ultrafilter",
-      "(b) X_i complete"
+      "(b) 𝒰 countably incomplete, or X_i complete on a member of 𝒰"
      ],
      "locator": {
       "source": "AAC26",
@@ -971,6 +973,7 @@
      },
      "prerequisites": [
       "mathlib:Ultrafilter",
+      "mathlib:CountableInterFilter",
       "mathlib:SeparationQuotient",
       "mathlib:SeparationQuotient.instMetricSpace",
       "mathlib:isCompact_iff_ultrafilter_le_nhds",
@@ -996,14 +999,19 @@
       {
        "name": "RescaledUltralimit.completeSpace",
        "role": "theorem",
-       "statement": "Completeness for every ultrafilter."
+       "statement": "Completeness when 𝒰 is countably incomplete or the factors are complete on a member of 𝒰."
       }
      ],
      "tests": [
       {
        "name": "principal",
        "kind": "compatibility",
-       "statement": "Principal at i₀, s = 1: X_(i₀); X_(i₀) = ℚ shows factor completeness is needed."
+       "statement": "Principal at i₀, s = 1: X_(i₀); a principal ultrafilter is countably complete, and X_(i₀) = ℚ shows factor completeness is needed in the second case."
+      },
+      {
+       "name": "incomplete_factors",
+       "kind": "computation",
+       "statement": "X_i = ℚ, s_i = 1, nonprincipal 𝒰 on ℕ: X_𝒰 ≅ ℝ via 𝒰-lim, complete (KL97 Lemma 2.4.2 setting)."
       },
       {
        "name": "asymptotic_cone_line",
@@ -1736,6 +1744,11 @@
        "statement": "K², deg(ℓ₀) = 1, other lines −1: h = K², ℓ₀, 0 with jumps −2, 2; m(h) = 0; ‖h‖ = 2."
       },
       {
+       "name": "values_in_P",
+       "kind": "non-example",
+       "statement": "Rank-two deg with P = {0, K²}: h = const_0, B = 0; the rank-two h′ (value ℓ₀ ∉ P) meets the other conditions with ‖h′‖ = 2, so the clause h_a ∈ P is needed."
+      },
+      {
        "name": "bound_needed",
        "kind": "non-example",
        "statement": "Chain [0,1], deg = u^(1/2): h_a = 1/(4a²) for a ≥ 1/2, not L²."
@@ -1806,7 +1819,7 @@
     "§11.4",
     "§12.1"
    ],
-   "what": "The parent design, not yet in the merge order: continuous rank lattices, L² filtrations and their reparametrisations, joint rank measures and moments, the distance, completeness and density, convolution, integrated degrees and their superadditivity, distinguished lattices of finite-mass systems, ultraproducts of lattices (Checks of 6.2) and rank-preserving morphisms. This roadmap must follow it in the merge order."
+   "what": "The base roadmap: continuous rank lattices, L² filtrations and their reparametrisations, joint rank measures and moments, the distance, completeness and density, convolution, integrated degrees and their superadditivity, distinguished lattices of finite-mass systems, ultraproducts of lattices (Checks of 6.2) and rank-preserving morphisms."
   },
   {
    "roadmap": "CATZeroSpaces",
@@ -1823,6 +1836,13 @@
     "§6.1"
    ],
    "what": "The midpoint characterisation, Reshetnyak's and the quadrilateral inequality, Busemann convexity, convex sets, minimisers with the variance inequality, projections with Pythagoras and the 1-Lipschitz remark, barycentre bounds, circumcentres and the fixed point theorem, binary L² products. On main, earlier in the merge order."
+  },
+  {
+   "roadmap": "LengthSpacesAndPointedLimitsDictionary",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "Rescaled spaces (a copy of X with distance c·d, c > 0), complete exactly when X is; the carrier of 6.1(b). Earlier in the merge order."
   }
  ],
  "consumers": [

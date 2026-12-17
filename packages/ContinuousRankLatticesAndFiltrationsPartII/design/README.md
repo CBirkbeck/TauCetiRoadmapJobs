@@ -16,8 +16,8 @@ The headline statements:
 - *Ultralimits.* For every ultrafilter on every index set, a rescaled ultralimit of Hadamard spaces is a Hadamard space. Its geodesic points and box sums are taken coordinatewise.
 - *Three inequalities.*
   - The cube inequality of Enflo type 2 with constant 1 holds in every space with the quadrilateral inequality.
-  - Inductive means of samples from a weighted finite family approach its barycentre in mean square at rate V/(n + 1), with V the variance.
-  - d(y, C)² ≤ d(y, A)² + d(y, B)² whenever the projection of B to A lies in C.
+  - In a Hadamard space, inductive means of samples from a weighted finite family approach its barycentre in mean square at rate V/(n + 1), with V the variance.
+  - In a Hadamard space, d(y, C)² ≤ d(y, A)² + d(y, B)² for closed convex nonempty A and B, whenever the projection of B to A lies in C.
 - *The cone theorem.* Let L be a continuous rank lattice and 𝔉(L) its L² filtrations with the distance d of ContinuousRankLatticesAndFiltrations.
   - 𝔉(L) is a Hadamard space, and const_0 with the dilations is a cone structure on it.
   - x ⊞ y = x ∗ y and ⟨x, y⟩ = M(x, y).
@@ -25,7 +25,7 @@ The headline statements:
 - *Opposite filtrations.* x ∗ x′ = const_0 exactly when the joint rank measure ν_(x,x′) is carried by the antidiagonal. Then ⟨z, x⟩ + ⟨z, x′⟩ = 0 exactly when every value S of z satisfies S = (S ⊓ x_a) ⊔ (S ⊓ x′_(−a)) at every a with μ_x({a}) = 0.
 - *The canonical filtration.* Let P be a sublattice of L containing ⊥ and ⊤. Let deg : L → ℝ be supermodular and closed on P, with deg(⊥) = 0. Suppose ID_deg(y) ≤ B·‖y‖ for every finite-step filtration y with values in P. Then there is exactly one filtration h such that:
   - deg(S) ≤ ⟨1_S, h⟩ on P;
-  - equality holds at every value of h;
+  - every value of h lies in P, and equality holds there;
   - deg(⊤) = m(h).
 
   Its values are the greatest maximisers of deg − a·val on P, and ‖h‖ is the least nonnegative such B.
@@ -39,6 +39,7 @@ The roadmap builds on the following.
   - convex sets, minimisers, projections, barycentres and circumcentres;
   - L² products.
 - *Tau Ceti:* its CAT(0) class, geodesic segments and Busemann functions.
+- *LengthSpacesAndPointedLimitsDictionary:* rescaled metric spaces.
 - *Mathlib:* ultrafilters, separation quotients, L^p products and the Lebesgue integral.
 - *ContinuousRankLatticesAndFiltrations:* everything about filtrations.
 
@@ -86,14 +87,14 @@ Layers 7–10 use Layers 1, 2 and 4. No later layer uses Layers 5 and 6; they ar
 - **Partial objects.** Geodesic points, projections, barycentres, circumcentres, ultralimit distances and the canonical filtration are given by existence and uniqueness statements. A formalisation may define them by choice. No statement depends on values outside its hypotheses.
 - **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of CATZeroSpaces and ContinuousRankLatticesAndFiltrations, and earlier sections.
 - **Sources.** AAC26 locates statements, with SS = P/Framework/SubmoduleSystems and MU = P/MetricUltralimits under its folder projects/11-abc-roth-subspace-class-groups/src/.
-  - The statements here are self-contained and reuse none of its identifiers.
+  - The terms geodesic point, box sum (with its symbol ⊞) and opposite are the source's. None of its machine-made theorem names is used, and the statements here are self-contained.
   - Its own CAT(0) class bundles completeness and a chosen midpoint; every statement here is made on Tau Ceti's class instead.
   - Its "radial action" is the cone structure here.
   - KL97 is a classical comparison.
 
-**Numbering of the filed statement.** The filed statement numbers its material §§15–22. Its sections correspond to the sections here as follows.
+**The numbering §§15–22.** This material is also numbered §§15–22, continuing the numbering §§1–14 that ContinuousRankLatticesAndFiltrations translates in its own table. Those numbers correspond to the sections here as follows.
 
-| Filed | Here |
+| §§15–22 | Here |
 | --- | --- |
 | §15(a) | 1.2 |
 | §15(b) | 1.1 |
@@ -125,7 +126,7 @@ Layers 7–10 use Layers 1, 2 and 4. No later layer uses Layers 5 and 6; they ar
 Let X be a CAT(0) metric space, x, y ∈ X and t ∈ [0, 1]. Write D = d(x, y).
 
 - (a) There is exactly one point p_t(x, y) with d(z, p)² ≤ (1 − t)·d(z, x)² + t·d(z, y)² − t(1 − t)·D² for every z ∈ X.
-- (b) p_t(x, y) is the point at time t of every geodesic segment from x to y. In particular d(p_s(x, y), p_t(x, y)) = abs(s − t)·D, and p_(1/2)(x, y) is the unique metric midpoint of x, y.
+- (b) p_t(x, y) is the point at time t of every geodesic segment from x to y. This links (a) to the uniqueness of geodesic segments: two geodesic segments from x to y agree on [0, 1], Tau Ceti `TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace`. In particular d(p_s(x, y), p_t(x, y)) = abs(s − t)·D, and p_(1/2)(x, y) is the unique metric midpoint of x, y.
 - (c) p_t(x, y) is the only point p with d(x, p) ≤ t·D and d(p, y) ≤ (1 − t)·D.
 - (d) Let Y be a CAT(0) metric space and f : X → Y 1-Lipschitz with d(f(x), f(y)) = D. Then f(p_t(x, y)) = p_t(f(x), f(y)).
 
@@ -133,11 +134,11 @@ Route:
 
 - (a) *Existence.* X is geodesic. For a geodesic segment γ from x to y, the point γ(t) satisfies the inequality by `TauCeti.IsGeodesicSegment.dist_sq_le`.
 - (a) *Uniqueness.* Let p, p′ both satisfy it. Put z = x and z = y in the inequality of p′: d(x, p′)² ≤ t²D² and d(y, p′)² ≤ (1 − t)²D². Now put z = p′ in the inequality of p. The right side is at most (1 − t)t²D² + t(1 − t)²D² − t(1 − t)D² = 0.
-- (b) Every segment point γ(t) satisfies (a), so it is p_t. Then d(γ(s), γ(t)) = abs(s − t)·D for one segment γ gives the distance formula.
+- (b) Every segment point γ(t) satisfies (a), so it is p_t. (So two segments from x to y agree on [0, 1], which is the Tau Ceti declaration cited in (b).) Then d(γ(s), γ(t)) = abs(s − t)·D for one segment γ gives the distance formula.
 - (c) p_t satisfies both bounds by (b). For any p with both bounds, put z = p in (a). The right side is at most (1 − t)t²D² + t(1 − t)²D² − t(1 − t)D² = 0.
 - (d) d(f(x), f(p_t)) ≤ t·D and d(f(p_t), f(y)) ≤ (1 − t)·D. Since d(f(x), f(y)) = D, (c) in Y concludes.
 
-*Needs:* Tau Ceti `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSegment.dist_sq_le`.
+*Needs:* Tau Ceti `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSegment.dist_sq_le`, `TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace`.
 
 **Checks.**
 
@@ -468,7 +469,7 @@ Route:
 
 **Checks.**
 
-- *Inner product spaces.* Every convex cone is flat.
+- *Inner product spaces.* Every convex cone containing 0 is flat. The open half-line (0, ∞) ⊆ ℝ is a convex cone in Mathlib's sense (`ConvexCone` asks only for positive scalars) and is not flat, since it lacks 0.
 - *The tripod cone.* The union of two legs is flat: it is isometric to ℝ with its cone structure. The whole tripod is not: for x, y, z at distance 1 on the three legs, x ⊞ y = 0, but ⟨z, x⟩ + ⟨z, y⟩ = −2 ≠ 0.
 
 (AAC26, SS/CAT0Geometry/RadialMetricAction.lean, SS/CAT0Geometry/BoxMatrixIdentityEq.lean.)
@@ -634,7 +635,7 @@ Route:
 
 - *Coordinate axes.* In ℝ² take A the first axis, B the second, and C = {0} = proj_A(B). For y = (a, e), both sides equal a² + e².
 - *The lemma for u ∈ A.* It reads d(u, proj_A(v)) ≤ d(u, v), since proj_A fixes u and is 1-Lipschitz.
-- *The filed family form.* For a family K(S) indexed by finite sets, take A = K(S), B = K(T) and C = K(S ∩ T). The hypothesis K(S) ∩ K(T) = K(S ∩ T) is not used, only proj_(K(S))(K(T)) ⊆ K(S ∩ T).
+- *The family form.* For a family K(S) indexed by finite sets, take A = K(S), B = K(T) and C = K(S ∩ T). The hypothesis K(S) ∩ K(T) = K(S ∩ T) is not used, only proj_(K(S))(K(T)) ⊆ K(S ∩ T).
 
 (AAC26, SS/CAT0Geometry/DistLePow.lean.)
 
@@ -651,7 +652,7 @@ Squares and cubes in ℝ and in ultrametric spaces; the ℓ¹ plane as a non-exa
 ### 6.1 Finite products and rescaled spaces
 
 - (a) Let ι be a finite type and X_i CAT(0) metric spaces. Then the L² product `PiLp 2 X`, with d(x, y)² = Σ_i d(x_i, y_i)², is CAT(0). Its geodesic points are coordinatewise, and it is a Hadamard space if every X_i is.
-- (b) Let X be CAT(0) and c > 0. Then the metric space with the same points and distance c·d is CAT(0), with the same geodesic points. It is a Hadamard space if X is.
+- (b) Let X be CAT(0) and c > 0. Then the rescaled space of X by c of LengthSpacesAndPointedLimitsDictionary 2.1 (a copy of X with distance c·d) is CAT(0), with the same geodesic points. It is a Hadamard space if X is, by the completeness statement of 2.1 there.
 
 Real inner product spaces (`TauCeti.instIsCATZeroSpace`), binary L² products and convex subsets (CATZeroSpaces 6.1 and its remark) are imported, not restated.
 
@@ -661,9 +662,9 @@ Route:
 - (a) *Geodesics.* The family of geodesic segments of the factors is a geodesic segment of the product, since d² = (s − t)²·Σ_i d(x_i, y_i)².
 - (a) *Midpoints.* A metric midpoint of the product is a metric midpoint in each coordinate. Let d_i be the coordinate distances of the two points and a_i, b_i those to the midpoint. Then Σ a_i² = Σ b_i² = d²/4 and d_i ≤ a_i + b_i. So d² ≤ Σ(a_i + b_i)² ≤ d², and equality forces a_i = b_i = d_i/2. The CN inequality is the sum of those of the factors.
 - (a) *Completeness.* `PiLp.completeSpace`.
-- (b) Geodesic segments and metric midpoints are the same for c·d, and the CN inequality is homogeneous of degree 2 in the distance.
+- (b) The identification with X is a dilation of ratio c (LengthSpacesAndPointedLimitsDictionary 2.1). So geodesic segments and metric midpoints correspond, and the CN inequality is homogeneous of degree 2 in the distance. The rescaled space is complete exactly when X is (2.1 there).
 
-*Needs:* 1.1; CATZeroSpaces 6.1; Mathlib `PiLp`, `PiLp.dist_eq_sum`, `PiLp.completeSpace`.
+*Needs:* 1.1; CATZeroSpaces 6.1; LengthSpacesAndPointedLimitsDictionary 2.1; Mathlib `PiLp`, `PiLp.dist_eq_sum`, `PiLp.completeSpace`.
 
 **Checks.**
 
@@ -685,25 +686,27 @@ Let I be any set, 𝒰 any ultrafilter on I, (X_i, o_i) pointed metric spaces an
 Statements:
 
 - (a) ρ is a well-defined pseudometric, so X_𝒰 is a metric space. Families that agree on a member of 𝒰 have the same class.
-- (b) If every X_i is complete, then X_𝒰 is complete. This holds for every ultrafilter on every index set.
+- (b) X_𝒰 is complete if 𝒰 is countably incomplete (some sequence of members of 𝒰 has empty intersection, that is, 𝒰 is not a Mathlib `CountableInterFilter`), or if X_i is complete for every i in some member of 𝒰. Every nonprincipal ultrafilter on a countable set is countably incomplete, and every ultrafilter on every index set is covered when the factors are complete.
 
 Route:
 
 - (a) abs(s_i)·d(x_i, y_i) ≤ abs(s_i)·d(x_i, o_i) + abs(s_i)·d(o_i, y_i) is bounded on a member of 𝒰. A real family bounded on a member of 𝒰 has a 𝒰-limit, since closed intervals are compact (`isCompact_iff_ultrafilter_le_nhds`, `tendsto_nhds_limUnder`). The triangle inequality passes to 𝒰-limits.
 - (b) By `Metric.complete_of_convergent_controlled_sequences`, it is enough to show that every sequence [u^n] with ρ(u^n, u^(n+1)) < 2^(−n) converges.
   - Let B_n be the set of i with abs(s_i)·d(u^k_i, u^(k+1)_i) < 2^(−k) for all k < n. This is a finite intersection of members of 𝒰, decreasing in n, with B_0 = I.
-  - Put n(i) = sup{n : i ∈ B_n} ∈ ℕ ∪ {∞}.
+  - If 𝒰 is countably incomplete, choose decreasing members U_n of 𝒰 with U_0 = I and empty intersection, and replace each B_n by B_n ∩ U_n. Otherwise let A ∈ 𝒰 be a member on which the X_i are complete, and replace B_n by B_n ∩ A for n ≥ 1. The B_n stay decreasing members of 𝒰 with B_0 = I.
+  - Put n(i) = sup{n : i ∈ B_n} ∈ ℕ ∪ {∞}. In the first case n(i) < ∞ for every i. In the second, n(i) = ∞ implies i ∈ A.
   - Define v_i as follows:
     - v_i = u^(n(i))_i when n(i) < ∞;
     - v_i is the limit of the Cauchy sequence (u^n_i) in the complete X_i when n(i) = ∞ and s_i ≠ 0;
     - v_i = o_i when n(i) = ∞ and s_i = 0.
   - Then abs(s_i)·d(u^n_i, v_i) ≤ 2^(1−n) for every i ∈ B_n. So v is admissible, and ρ(u^n, v) ≤ 2^(1−n).
 
-*Needs:* Mathlib `Ultrafilter`, `SeparationQuotient`, `SeparationQuotient.instMetricSpace`, `isCompact_iff_ultrafilter_le_nhds`, `tendsto_nhds_limUnder`, `Metric.complete_of_convergent_controlled_sequences`.
+*Needs:* Mathlib `Ultrafilter`, `CountableInterFilter`, `SeparationQuotient`, `SeparationQuotient.instMetricSpace`, `isCompact_iff_ultrafilter_le_nhds`, `tendsto_nhds_limUnder`, `Metric.complete_of_convergent_controlled_sequences`.
 
 **Checks.**
 
-- *Principal ultrafilters.* For the principal ultrafilter at i₀ with s_(i₀) = 1, every family is admissible, and X_𝒰 is isometric to X_(i₀). So the completeness of the factors in (b) is needed: X_(i₀) = ℚ gives ℚ.
+- *Principal ultrafilters.* For the principal ultrafilter at i₀ with s_(i₀) = 1, every family is admissible, and X_𝒰 is isometric to X_(i₀). A principal ultrafilter is countably complete, so the completeness of the factors in the second case of (b) is needed: X_(i₀) = ℚ gives ℚ.
+- *Incomplete factors.* For X_i = ℚ, o_i = 0, s_i = 1 and a nonprincipal 𝒰 on ℕ, [x] ↦ 𝒰-lim x_i is an isometry of X_𝒰 onto ℝ: ρ(x, y) = abs(𝒰-lim x_i − 𝒰-lim y_i), and a rational sequence converging to r is sent to r. So X_𝒰 is complete although no factor is, as the first case of (b) says. This is the setting of KL97, Lemma 2.4.2 (p. 132): nonprincipal ultrafilters on ℕ, s_i = 1 and arbitrary pointed metric spaces.
 - *Asymptotic cone of ℝ.* For X_i = ℝ, o_i = 0, s_i = 1/i and a nonprincipal 𝒰 on ℕ, [x] ↦ 𝒰-lim x_i/i is an isometry of X_𝒰 onto ℝ.
 - *Zero scales.* If s_i = 0 on a member of 𝒰, X_𝒰 is one point.
 - *Base ultraproducts.* Base 11.4 forms an ultraproduct of continuous rank lattices with bounded total ranks. Its metric space (L, rd) is the rescaled ultralimit with s_i = 1 and o_i = ⊥, where every family is admissible. The lattice structure is the base's; the general metric carrier is the one here.
@@ -740,11 +743,11 @@ Route:
 
 ### Examples
 
-Euclidean spaces as L² products; rescaled lines; the asymptotic cone of ℝ; principal ultrapowers; the ultraproduct metric of base 11.4.
+Euclidean spaces as L² products; rescaled lines; the asymptotic cone of ℝ; principal ultrapowers; the ultrapower of ℚ along a nonprincipal ultrafilter, which is ℝ; the ultraproduct metric of base 11.4.
 
 ### Dependencies
 
-6.1 uses 1.1 and CATZeroSpaces 6.1. 6.2 uses Mathlib's ultrafilters and separation quotients. 6.3 uses 1.1, 4.1–4.2, 6.2 and CATZeroSpaces 1.1 and 2.1.
+6.1 uses 1.1, CATZeroSpaces 6.1 and LengthSpacesAndPointedLimitsDictionary 2.1. 6.2 uses Mathlib's ultrafilters and separation quotients. 6.3 uses 1.1, 4.1–4.2, 6.2 and CATZeroSpaces 1.1 and 2.1.
 
 ## Layer 7: The cone of L² filtrations
 
@@ -1126,6 +1129,7 @@ Route: take h_a from 10.2.
   - Refine the partition and let a_0 → −∞ and a_K → ∞.
 - (b) *The top.* deg(⊤) ≤ ⟨1_⊤, h⟩ = m(h). Conversely, h_b → ⊤ as b → −∞, and deg(h_b) = ⟨1_(h_b), h⟩ → m(h) by the Hölder bound of base 8.1(c). Closedness gives deg(⊤) ≥ m(h).
 - (b) *Uniqueness.* Let h, h′ both have the three properties. By base 8.1(b), ID_deg(h′) = ⟨h′, h′⟩, because deg agrees with ⟨1_·, h′⟩ on the values of h′ and at ⊤. Also ID_deg(h′) ≤ ⟨h′, h⟩, because deg ≤ ⟨1_·, h⟩ on P with equality at ⊤. So ‖h′‖² ≤ ⟨h′, h⟩, symmetrically ‖h‖² ≤ ⟨h, h′⟩, and d(h, h′)² ≤ 0.
+- (b) *Values of any such h, by 10.1.* Let h have the first two properties. For S ∈ P, F_a(S) ≤ ⟨1_S, h⟩ − a·val(S) ≤ ⟨1_(h_a), h⟩ − a·val(h_a) = F_a(h_a), by 10.1 and because h_a ∈ P. A maximiser S of F_a on P makes both inequalities equalities, so S ≤ h_a by the equality case of 10.1. So h_a is the greatest maximiser of 10.2 at every a, which gives the uniqueness a second time.
 - (c) *Converse.* ID_deg(y) ≤ ⟨y, h⟩ ≤ ‖y‖·‖h‖ for finite-step y with values in P, by the same comparison and 4.1(c).
 - (c) *Sign of B.* For val(⊤) > 0, the filtrations y = const_1 and y = const_(−1) give ±deg(⊤) ≤ B·val(⊤)^(1/2).
 
@@ -1144,6 +1148,9 @@ Route: take h_a from 10.2.
   - ⟨1_(ℓ₀), h⟩ = 1 = deg(ℓ₀), and ⟨1_ℓ, h⟩ = −1 = deg(ℓ) for ℓ ≠ ℓ₀.
   - ‖h‖ = 2, the least admissible B, and deg(ℓ₀) = 1 ≤ 2·(1/2)^(1/2).
   - The jumps ±2 are rank(⊤) = 2 times the Harder–Narasimhan slopes ±1 of the series 0 ⊂ ℓ₀ ⊂ K² for the rank dim. This is Tau Ceti `TauCeti.RankDegree.DegreeMaxAttained.existsUnique_isHNSeries`.
+- *The values must lie in P.* Keep the deg of the rank-two example but take P = {0, K²}, on which deg is still supermodular and closed. The finite-step filtrations with values in P are the const_c, with ID_deg(const_c) = c·deg(K²) = 0, so B = 0 is admissible, and (b) gives h = const_0 with ‖h‖ = 0.
+  - The filtration h′ of the rank-two example also satisfies deg ≤ ⟨1_·, h′⟩ on P (both sides 0 at 0 and at K²), equality at its values 0, ℓ₀ and K² (⟨1_(ℓ₀), h′⟩ = 1 = deg(ℓ₀)), and deg(K²) = 0 = m(h′).
+  - So without the clause h_a ∈ P of (b), h would not be unique and the least B would not be the norm: ‖h′‖ = 2. The clause excludes h′, whose value ℓ₀ is not in P.
 - *The bound is needed.* On the chain [0, 1] with val the identity, deg(u) = u^(1/2) is supermodular (any function on a chain is), closed and bounded. F_a(u) = u^(1/2) − a·u is maximised at u = 1 for a ≤ 1/2 and at u = 1/(4a²) for a ≥ 1/2. So h_a = 1/(4a²) for a ≥ 1/2, and ∫ a·val(h_a) da diverges: h is not an L² filtration. Accordingly, ID_deg(y)/‖y‖ is unbounded over the discretisations y of h.
 
 (AAC26, SS/CAT0Geometry/FilterEqLim.lean, SS/CAT0Geometry/MaxBound.lean, P/CellFunctionalCalculus/SlopeMaximisers/IioBotMem.lean.)
@@ -1213,7 +1220,7 @@ This roadmap owns:
   - squared Busemann limits of rays of any constant speed;
 - metric cone structures on CAT(0) spaces: their pairing, box sum, projections onto scaling-stable sets, flat sets, opposite pairs, cancellation sets, and flat sets through compatible opposite pairs;
 - three inequalities: the cube inequality in spaces with the quadrilateral inequality, inductive means, and projections onto three sets;
-- finite L² products and rescaled CAT(0) spaces; rescaled ultralimits of pointed metric spaces along any ultrafilter, with their completeness; ultralimits of Hadamard spaces and of cones;
+- finite L² products and the CAT(0) property of rescaled spaces; rescaled ultralimits of pointed metric spaces along any ultrafilter, with their completeness for countably incomplete ultrafilters or complete factors; ultralimits of Hadamard spaces and of cones;
 - in the space of L² filtrations of a continuous rank lattice:
   - the cone theorem and superadditivity of the mixed moment;
   - functional calculus and maps of lattices;
@@ -1224,6 +1231,7 @@ Stated elsewhere and used here, not restated:
 
 - *Tau Ceti:*
   - the CAT(0) class and the strong convexity inequality along geodesic segments;
+  - the uniqueness of geodesic segments in CAT(0) metric spaces;
   - the instance for real inner product spaces;
   - geodesic segments and geodesic spaces;
   - Busemann functions of isometric rays;
@@ -1238,8 +1246,9 @@ Stated elsewhere and used here, not restated:
   - the Lipschitz bound for barycentres (3.4);
   - circumcentres and the fixed point theorem (4.1–4.2);
   - binary L² products and convex subsets (6.1).
+- *LengthSpacesAndPointedLimitsDictionary:* rescaled spaces and their completeness (2.1).
 - *ContinuousRankLatticesAndFiltrations:* everything about continuous rank lattices and their filtrations. In particular:
-  - the joint rank measures of reparametrised filtrations (base 4.4), which is the first clause of the filed §18(a);
+  - the joint rank measures of reparametrised filtrations (base 4.4), which is the first clause of §18(a) in the numbering §§15–22;
   - dilation, truncation and discretisation as reparametrisations (base 3.3);
   - superadditivity of the mixed moment for finite-step filtrations (base 8.3);
   - ultraproducts of continuous rank lattices (base 11.4).
@@ -1248,7 +1257,7 @@ Neighbours that use nearby words own other objects.
 
 - LengthSpacesAndPointedLimitsDictionary treats three things. A cone structure here is instead an abstract action on a given CAT(0) space, and the ultralimits here assume no properness.
   - The Euclidean cone over a metric space. The Euclidean plane with its dilations, which 4.1 checks, is such a cone.
-  - Rescaled spaces as a separate type. 6.1(b) only states that rescaling preserves CAT(0) and completeness.
+  - Rescaled spaces as a separate type, with their completeness. 6.1(b) uses that carrier and adds only that rescaling preserves CAT(0) and geodesic points.
   - Asymptotic cones as Gromov–Hausdorff limits of proper pointed spaces.
 - ArithmeticTensorPricesPartII treats Busemann-convex price pseudometrics on finite sets. It shares only CATZeroSpaces as a supplier.
 - Tau Ceti `TauCeti.RankDegree` treats lattices with an ℕ-valued strictly monotone modular rank and their Harder–Narasimhan series. 10.3 recovers them in its Checks, without importing them.
@@ -1267,8 +1276,9 @@ Not in this roadmap:
 - `Mathlib/Topology/UniformSpace/Cauchy.lean`: `cauchySeq_tendsto_of_complete`, used in 1.2.
 - `Mathlib/Topology/MetricSpace/IsometricSMul.lean`: `IsIsometricSMul`, `isometry_smul`, used in 2.3 and 8.2.
 - `Mathlib/Algebra/Group/Action/Defs.lean`: `MulAction`; `Mathlib/Basic/NNReal/Defs.lean`: `NNReal`, used in 4.1.
+- `Mathlib/Geometry/Convex/Cone/Basic.lean`: `ConvexCone`, used in the Checks of 4.4.
 - `Mathlib/Analysis/Normed/Lp/PiLp.lean`: `PiLp`, `PiLp.dist_eq_sum` (for `0 < p.toReal`), `PiLp.completeSpace`, used in 6.1.
-- `Mathlib/Order/Filter/Ultrafilter/Defs.lean`: `Ultrafilter`; `Mathlib/Topology/MetricSpace/Basic.lean`: `SeparationQuotient`, `SeparationQuotient.instMetricSpace`. Used in 6.2.
+- `Mathlib/Order/Filter/Ultrafilter/Defs.lean`: `Ultrafilter`; `Mathlib/Order/Filter/CountableInter.lean`: `CountableInterFilter`; `Mathlib/Topology/MetricSpace/Basic.lean`: `SeparationQuotient`, `SeparationQuotient.instMetricSpace`. Used in 6.2.
 - `Mathlib/Topology/Compactness/Compact.lean`: `isCompact_iff_ultrafilter_le_nhds`; `Mathlib/Topology/Basic.lean`: `tendsto_nhds_limUnder`. Used in 6.2.
 - `Mathlib/Topology/MetricSpace/Cauchy.lean`: `Metric.complete_of_convergent_controlled_sequences`, used in 6.2.
 - `Mathlib/MeasureTheory/Integral/DominatedConvergence.lean`: `MeasureTheory.tendsto_integral_of_dominated_convergence`, used in 8.1.
@@ -1280,6 +1290,7 @@ Not in this roadmap:
 ### From Tau Ceti
 
 - `TauCeti/Topology/MetricSpace/CATZero.lean`: `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSegment.dist_sq_le` (for a geodesic segment from x to y, every z and t ∈ [0, 1], d(z, γ(t))² ≤ (1 − t)·d(z, x)² + t·d(z, y)² − t(1 − t)·d(x, y)²), `TauCeti.instIsCATZeroSpace`. Used throughout and in 6.1.
+- `TauCeti/Topology/MetricSpace/CATZero/Geodesic.lean`: `TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace` (two geodesic segments with the same ends in a CAT(0) metric space agree on [0, 1]), cited in 1.1(b).
 - `TauCeti/Topology/MetricSpace/Length.lean`: `TauCeti.IsGeodesicSegment`, `TauCeti.IsGeodesicSpace`, used in the Conventions and 1.1.
 - `TauCeti/Topology/MetricSpace/Busemann.lean`: `TauCeti.busemann`, `TauCeti.busemannApprox`, `TauCeti.tendsto_busemannApprox`, `TauCeti.lipschitzWith_busemann` (pseudometric spaces, isometric rays γ : Ici 0 → X), used in 3.1.
 - `TauCeti/Analysis/GradientFlow/GeodesicConvex.lean`: `TauCeti.ConvexAlongGeodesics`, `TauCeti.convexAlongGeodesics_dist_sq`, used in the Conventions and 3.1.
@@ -1298,9 +1309,11 @@ Not in this roadmap:
 - 4.1–4.2: existence and uniqueness of circumcentres of nonempty bounded sets, and the fixed point theorem. Used in 2.3.
 - 6.1: binary L² products and the remark on convex subsets, used in 6.1.
 
-### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrations
+### From TauCetiRoadmap.LengthSpacesAndPointedLimitsDictionary
 
-This is the parent design, which this roadmap must follow in the merge order.
+- 2.1: for c > 0, the rescaled space of a metric space X, a copy of X with distance c·d whose identification with X is a dilation of ratio c, and which is complete exactly when X is. Used in 6.1(b).
+
+### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrations
 
 - 1.3 (b), (c): directed joins and codirected meets as rank-distance limits, and completeness of (L, rd). Used in 8.2, 9.2 and 10.2–10.3.
 - 1.4(b): the measure algebra as a continuous rank lattice, used in the Checks of 7.2.
@@ -1320,4 +1333,4 @@ This is the parent design, which this roadmap must follow in the merge order.
 ## References
 
 - [AAC26] L. Alpöge, Anonymous and Claude, readable edition by A. V. Sutherland, *Lean proofs*, project 11-abc-roth-subspace-class-groups, GitHub repository AndrewVSutherland/alpoge-anon-claude, commit 91ea0fd, 2026; machine-written and unrefereed. Folders P/Framework/SubmoduleSystems (CAT0Geometry, L2Filtrations, FiniteMassSystems) and P/MetricUltralimits, and the file P/CellFunctionalCalculus/SlopeMaximisers/IioBotMem.lean. Locators only.
-- [KL97] B. Kleiner and B. Leeb, *Rigidity of quasi-isometries for symmetric spaces and Euclidean buildings*, Publ. Math. IHÉS 86 (1997), 115–197. §2.4.2, Lemma 2.4.2 and Lemma 2.4.4 (p. 132); comparison for 6.3.
+- [KL97] B. Kleiner and B. Leeb, *Rigidity of quasi-isometries for symmetric spaces and Euclidean buildings*, Publ. Math. IHÉS 86 (1997), 115–197. §2.4.2, Lemma 2.4.2 and Lemma 2.4.4 (p. 132); comparison for 6.2 and 6.3.
