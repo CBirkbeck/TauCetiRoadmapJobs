@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SemimartingaleIntegration~6",
+  "head": "50b31be0c633d0e2b2492277b384a736e52f37c8",
+  "pr": 6410,
+  "folder": "SemimartingaleIntegration",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 45 changed lines since be55eb2: the eight changed passages (Conventions, 3.3, 4.7, 5.2, 6.5, 7.3, provenance example, References) read in full and recomputed (six table rows); previous C01-C03, N03, N04 repaired, N02 partly, N01 carried; of the seeded sample 3.3 and 5.2 fall in the change (no source locator touched); Protter II.2/II.4 not verifiable; supplier citations of the changed sections resolved at this head; Suggested.lean elaborates (exit 0, sorry only); dependency check 0 problems; no change outside the pull request's folders; three automatic checks set aside as false positives; pull-request text agrees with the head.",
+  "text": "ef2552171c602ccc",
+  "supplier_gaps": "add"
+ }
+}
