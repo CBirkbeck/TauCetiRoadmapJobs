@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeligneInterpolationCategories~8",
+  "head": "5e204473c8fdb85398aeb1d2affb3b818d0b2e02",
+  "pr": 6419,
+  "folder": "DeligneInterpolationCategories",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 101 changed lines since 30018ba. Checked: the new paragraphs and Checks of section 2.1 (Frobenius equations, specialness, triangles, loop, canonical-trace comparison) by computation on k x k, the dual numbers, the unit and zero objects; the eight new declarations of Suggested.lean against the README, with elaborated types, a one-tactic probe (none closes) and scratch proofs of triangle_left and dimension_loop; the Comes-Ostrik locator before Definition 6.7 read in arXiv v2; duplication against Mathlib, Tau Ceti and the closest roadmaps; the pull request's text. Automatic checks all passed; dependency check 0 problems; elaboration shows only sorry warnings. The previous review had no findings to account for. Deligne 2007 section 8.3 not read.",
+  "text": "66b1f1f6041a920a",
+  "supplier_gaps": "add"
+ }
+}
