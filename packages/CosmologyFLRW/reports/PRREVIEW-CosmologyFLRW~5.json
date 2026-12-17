@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CosmologyFLRW~5",
+  "head": "cf75c60059b0d3bcdcd50128479668adb66be4b4",
+  "pr": 6394,
+  "folder": "CosmologyFLRW",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 119 changed lines since c9fd30f. Checked: the two previous findings (Einstein static relation recomputed with a0 = 2; barotropic scaling with c != 0 in README and Lean) and the three corrections and one format note, all repaired but one closing sentence; the new Lambda-folding equivalence proved pointwise on a copy of the file for every c; age-bound and de Sitter hypotheses on c compared between README and Lean; title and description against the head; scope citations of HorizonThermodynamicsAndUnruh, TightBindingAlphaModel 2.2 and LorentzianGeometry resolved, and no roadmap cites the removed section 3.1. Seeded sample: 0 of 12 book locators readable (Wald, O'Neill, Peebles, Weinberg), listed as not verifiable; Physlib files read for the changed statements. Automatic checks all passed on rerun; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning (13).",
+  "text": "be24eb769ce65487",
+  "supplier_gaps": "add"
+ }
+}
