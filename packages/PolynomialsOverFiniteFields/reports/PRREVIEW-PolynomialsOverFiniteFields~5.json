@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialsOverFiniteFields~5",
+  "head": "4f5790e376867567bbfc15b8b6533e1f9dcfdcf2",
+  "pr": 7019,
+  "folder": "PolynomialsOverFiniteFields",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 16 changed lines since cb36662. Checked: the renamed Tau Ceti declaration Polynomial.dickson_one_eval_add and its file TauCeti/RingTheory/Polynomial/Dickson.lean, Mathlib's Polynomial.map_dickson and FiniteField.finrank_extension, each opened with #check at the pins (the old name and file are absent); a probe proving the route step of 3.3 (D_k(y + a/y, a) = y^k + (a/y)^k over an extension, y nonzero) from map_dickson and dickson_one_eval_add; adversarial rows for the rewritten contract, the added Needs item, the route of 3.3 and the Dickson criterion over F2, F3, F5 (k = 0, 2, 3, 4, 5, 7; a = 0 control); merge base against head layer by layer (nothing removed or renumbered); the other open pull requests changing the folder (#7045, #5417: disjoint lines, clean merges); the pull request's row for this roadmap. Seeded sample: only 3.3 is affected, and its Lidl-Niederreiter locators are not readable (Cambridge Core paywall); the rest lies in untouched text. Depcheck 39 roadmaps, 129 edges, 0 problems; elaboration 37 sorry warnings, no errors. Automatic checks set aside: the own-name rule on Mathlib's Polynomial.map_dickson, and the Fintype rule on the Layer 3 section that sums over K.",
+  "text": "b74aec1b285146c3",
+  "supplier_gaps": "add"
+ }
+}
