@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralIwasawaTheory~38",
+  "head": "c6f779a37727a0e5145b34b74d8285feaa8c4c71",
+  "pr": 6704,
+  "folder": "IntegralIwasawaTheory",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 52 changed lines since 2eed295. Checked the two added sections (10.5a, 12.3a), the ArithmeticKTheory consumer sentence and two reference entries: 8 source locators read (Schneider 1979, Kolster-Movahhedi 2000, Kolster 2009), twist direction, chi-inverse convention, i != 1 and all four Checks recomputed; 3 cross-roadmap citations resolved; seeded sample target 10.5a in full, the other fourteen lie in untouched unaffected text. Automatic checks all passed; elaboration gives 16 sorry warnings and no error; dependency check 0 problems. No finding; C01 (route of 12.3a cites 10.4 for a fact 2.6 proves), C02 (description omits that UniformWildKernelBounds 1.1 and BernoulliBounds 12.1 on main state the same results), N01, N02. One source misprint recorded; one question for the human reviewers (host of Kolster 2009).",
+  "text": "e0ad112a8ae48c0d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c6f779a37727a0e5145b34b74d8285feaa8c4c71",
+   "head": "d79607c4cfb0899920aa12f767f035f0a2ebc033",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "IntegralIwasawaTheory"
+   ],
+   "corrections": true,
+   "onto": "a1f9f6893bd1f838941ff5fb154b7bdf346facc5"
+  }
+ }
+}
