@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmoothBundlesConnections~23",
+  "head": "7bfbea6e7fbf50bc952c0d81429554a3a7513d02",
+  "pr": 6771,
+  "folder": "SmoothBundlesConnections",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since 8cfa2e6. Checked the one new B5.0 bullet (transport smooth in a finite-dimensional family of principal connections): computed on the circle bundle, the frame-change law, a two-piece path and a polynomial family; its inputs are in B5.0's Needs line; 2 supplier citations and the consumer citation resolved; no duplicate on main or at open heads. Seeded sample falls outside the change. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only. C01 untouched text (stale Tau Ceti name and file pointers), C02 compactness sentence, N01 wording.",
+  "text": "1bf206ab4211c24c",
+  "supplier_gaps": "add"
+ }
+}
