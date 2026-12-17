@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GenericQuantumGroupTensorCategories~17",
+  "head": "04c6b6f8b11c5fa9ebf064b43339599fa0874439",
+  "pr": 6789,
+  "folder": "GenericQuantumGroupTensorCategories",
+  "date": "2026-12-17",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 38 changed lines since 54914d7. Read the added section 0.3 in full: its 9 supplier citations resolved on main (all found; the commutant is already owned by TypeAHeckeAlgebras 4.7 and DAHAQuantumInvariants 2.3, R01), its one source locator (Pinzari-Roberts Lemma 8.1) read at the text, the Hecke relation and both scalars recomputed (N=2 by hand). Findings: dual ownership of the commutant (R01), complex-only statement below the roadmap's generality (R02), undefined delta and determinant-block scalar (R03). Dependency check 0 problems; elaboration clean (file unchanged, no declarations); automatic checks: one form hit (TeX braces, N01). Sampled targets 0.1, 0.2, 1.1, 1.2, 2.1, 2.2 untouched.",
+  "text": "50ccc65df295058e",
+  "supplier_gaps": "add"
+ }
+}
