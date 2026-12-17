@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SingularHermitianMetricsAndL2Methods~13",
+  "head": "e8bfcafa84872229ba66ac3a0a7cbae5567a9203",
+  "pr": 6706,
+  "folder": "RiemannHypothesisForDirichletLFunctions/SingularHermitianMetricsAndL2Methods",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 37 changed lines since 750d48d. Checked: the previous R01 (citations of ArakelovGeometryAndAbelianHeights 5.1a-5.1d removed in all three places, 0 occurrences left) and C01-C03; every qualifier the change adds to a pairing (0.3a, 0.4, 0.5, 2.1, 2.4, 3.2, 3.3, 3.8, 6.3(c), 6.4-6.6, 7.1(d), 7.3) against ComplexComparisonPartII C5.4b, C5.4c, C5.4f, C5.4h, C7.2-C7.4, C7.10-C7.13, C7.15 and PDE 3.4a read at this head, each with a computed instance; seeded sections 0.4, 2.4, 6.3, 6.5, 6.6, 7.3 fall in the changed bullets; three source locators reread (Guedj-Zeriahi Prop. 1.7, Demailly 1982 Th. 1.5/Prop. 1.6, AMAG (15.1)-(15.2)); the PDE changes outside the folder leave 3.2a/3.4a statements unchanged; scope check made in full (mainstream); title and description agree with the head; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no output (no declarations). One small correction carried (ids also added by #3027).",
+  "text": "886850047aa8146e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e8bfcafa84872229ba66ac3a0a7cbae5567a9203",
+   "head": "e8bfcafa84872229ba66ac3a0a7cbae5567a9203",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: #3027 has to stop carrying its own copies of ComplexKahlerGeometry §§3.5a and 4.2a, ComplexComparisonPartII §C7.12 and PDE §3.2a once this pull request is merged and `main` is merged into it.",
+    "where": "#3027 drops its copies of these four sections when main merges there",
+    "raised": "PRREVIEW-SingularHermitianMetricsAndL2Methods~13"
+   }
+  ]
+ }
+}
