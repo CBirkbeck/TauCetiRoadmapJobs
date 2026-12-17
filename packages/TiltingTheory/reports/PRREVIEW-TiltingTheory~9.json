@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TiltingTheory~9",
+  "head": "a136676ae5e1ec0617492287b02412368e4b808d",
+  "pr": 6445,
+  "folder": "RepresentationTheory/TiltingTheory",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 76 changed lines since fc44360. Checked: the previous report had no finding to account for; the changed passages (T0.0a self-duality, new T0.0e and T3.8, the T2.1 sentence, scope and conventions lines) recomputed: duality differential and biduality signs, opposite-ring bookkeeping against T3.0a, dual Miyashita degrees, order of the dual torsion pairs against T3.5-T3.6; cotiltingStalk_iff on eight instances; the three new Lean declarations compared with the README and probed with one tactic (not closed); 6 library declarations opened at the pin; 4 ArtinAlgebras citations resolved on main; ownership searched on main, in open pull requests and in the pinned libraries. No seeded sample target lies in a changed passage. Elaboration: 21 sorry warnings only. Automatic checks all passed; dependency check 0 problems; nothing changed outside the folder. One small correction: the module docstring does not say T3.8 has no signature.",
+  "text": "a40fe2234ef66073",
+  "supplier_gaps": "add"
+ }
+}
