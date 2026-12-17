@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RulerAndCompassConstructions~2",
+  "head": "8ddf6afa254011b9b2f613c2600f9cbab5518f69",
+  "pr": 7045,
+  "folder": "RulerAndCompassConstructions",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Folder unchanged since the previous review (it is #7032's first commit dbb838a); none of the previous remarks is repaired at this head, all are repaired at #7032's current head e4f3eac. Seeded sample 1.1, 1.2, 2.1, 2.2: 8 Milne FT locators checked against the text, all correct; Stewart and Escofier not legally readable. Adversarial pass recomputed (counting Check by sieve: 147). Elaboration: 6 sorry warnings only; one-tactic probe closes nothing. Dependency check: 0 problems. Carry-over from SolvingPolynomialEquationsByRadicals Layer 6 verified word for word (human reviewers' decision applied). The only failed automatic check (changes outside the folder) is the decided deletion of SolvingPolynomialEquationsByRadicals, set aside.",
+  "text": "fef59f0909dcda8b",
+  "supplier_gaps": "add"
+ }
+}
