@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EigenvalueAndSingularValueInequalities~13",
+  "head": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+  "pr": 7026,
+  "folder": "EigenvalueAndSingularValueInequalities",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 273 changed lines since 3102341. Checked: each of the 21 theorems and 3 definitions removed from Suggested.lean against the Tau Ceti declaration (f98bd9c) named on its README item, all identical or more general; all 25 In Tau Ceti names resolve; 7.2 on SimpleGraph.IsChordal (same body as PerfectAndChordalGraphs 1.1); changed statements recomputed (7.2, 5.3, 5.4, two sanity checks, 4.1 and 4.2 names); docstring counts; record against the merge base (no layer or item removed); the three repairs of the previous review; the description's row and its identity claim against the part pull request's head; supplier citations of PerfectAndChordalGraphs on main. Automatic checks all passed; elaboration exit 0 with 13 sorry warnings only; depcheck 0 problems. Seeded-sample locators untouched by the change and the books unreadable (Not verifiable).",
+  "text": "c2357fddfa27d55f",
+  "supplier_gaps": "add"
+ }
+}
