@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitNumberFields~24",
+  "head": "7ef63cc29b68b5bea6380e855e1a9ce353502216",
+  "pr": 6696,
+  "folder": "ExplicitNumberFields",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 2e47445. Checked: the title and description against the head, sentence by sentence for this folder (gap contracts replaced by citations of ExplicitPrimeCounting 1.6, 1.8, 4.10, 6.8 and ExplicitZetaBounds 0.4b; the two records in Suggested.lean; the three verifications in 3.5 and 3.6; the new contract for Completed/NumberFieldArithmetic; byte-identity with #3027's files; counts of files, roadmaps and sections), all true, and the previous C02 is repaired in the description; every citation into AnalyticNumberTheoryPartI and ZerosOfLFunctions, which changed outside the folder since 2e47445, resolved again at this head (41 section ids, none of the five sections that left the part is cited); D01 stands (GeneralizedRiemannHypothesisFromWindowBounds 6.27 on main unchanged). Seeded sample: no target in changed text. Automatic checks passed for the folder; depcheck 0 problems; Suggested.lean elaborates with 16 sorry warnings only. Two format notes carried over.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: GeneralizedRiemannHypothesisFromWindowBounds §6.27 (`TauCetiRoadmap/RiemannHypothesisForDirichletLFunctions/GeneralizedRiemannHypothesisFromWindowBounds/README.md`, line 2137 on main) has to add ",
+    "where": "GeneralizedRiemannHypothesisFromWindowBounds §6.27 on main: its givens gain ZetaLogDerivRecord, EulerGammaEnclosure",
+    "raised": "PRREVIEW-ExplicitNumberFields~23"
+   }
+  ],
+  "text": "899261bd65b1531a",
+  "supplier_gaps": "add"
+ }
+}
