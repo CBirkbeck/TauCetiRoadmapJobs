@@ -44,10 +44,10 @@ Layers 7–10 use Layers 1, 2 and 4. Layers 5 and 6 are final results of the met
 
   F_a(S) = deg(S) − a·val(S) is the slope functional at level a.
 - **Partial objects.** Geodesic points, projections, barycentres, circumcentres, ultralimit distances and the canonical filtration are given by existence and uniqueness statements. A formalisation may define them by choice. No statement depends on values outside its hypotheses.
-- **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of CATZeroSpaces and ContinuousRankLatticesAndFiltrations, and earlier sections.
+- **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of CATZeroSpaces, LengthSpacesAndPointedLimitsDictionary and ContinuousRankLatticesAndFiltrations, and earlier sections.
 - **Sources.** AAC26 locates statements, with SS = P/Framework/SubmoduleSystems and MU = P/MetricUltralimits under its folder projects/11-abc-roth-subspace-class-groups/src/.
-  - The terms geodesic point, box sum (with its symbol ⊞) and opposite are the source's. None of its machine-made theorem names is used, and the statements here are self-contained.
-  - Its own CAT(0) class bundles completeness and a chosen midpoint; every statement here is made on Tau Ceti's class instead.
+  - The terms geodesic point and opposite are the source's, and its box, written ⊞₂ there, is the box sum ⊞ here. None of its machine-made theorem names is used, and the statements here are self-contained.
+  - Its own CAT(0) class bundles completeness and the existence of CN points for all pairs; every statement here is made on Tau Ceti's class instead.
   - Its "radial action" is the cone structure here.
   - KL97 is a classical comparison.
 - **Formal statements.** The headline statements are stated against the pinned Mathlib and Tau Ceti in the companion Lean file, in the namespace of this roadmap, and each declaration is named at its section below. There:
@@ -127,10 +127,10 @@ Real inner product spaces, with p_t the affine combination; ℚ² ⊆ ℝ² as a
 
 ### 2.1 Equivariance and monotone limits of projections
 
-Let X be a Hadamard space, x ∈ X, and K, K_n ⊆ X closed, convex and nonempty.
+Let X be a Hadamard space, x ∈ X, and K_n ⊆ X closed, convex and nonempty.
 
-- (a) Let f : X → Y be distance-preserving into a metric space Y. Then f(proj_K(x)) is the unique point of f(K) nearest to f(x). If Y is a Hadamard space, f(K) is closed and convex, and f(proj_K(x)) = proj_(f(K))(f(x)).
-- (b) Let K_n be decreasing, with K = ⋂_n K_n, and put p_n = proj_(K_n)(x). Then K is nonempty exactly when d(x, p_n) is bounded, and then p_n → proj_K(x).
+- (a) Let K ⊆ X be closed, convex and nonempty, and f : X → Y distance-preserving into a metric space Y. Then f(proj_K(x)) is the unique point of f(K) nearest to f(x). If Y is a Hadamard space, f(K) is closed and convex, and f(proj_K(x)) = proj_(f(K))(f(x)).
+- (b) Let K_n be decreasing, and put K = ⋂_n K_n, which is closed and convex but may be empty, and p_n = proj_(K_n)(x). Then K is nonempty exactly when d(x, p_n) is bounded, and then p_n → proj_K(x).
 - (c) Let K_n be increasing, and let C be the closure of ⋃_n K_n. Then C is closed, convex and nonempty, and proj_(K_n)(x) → proj_C(x).
 
 (b) and (c) hold verbatim for families (K_α) indexed by a directed set, decreasing or increasing along it, with nets in place of sequences: the routes below use no countability, and Cauchy nets converge in X.
@@ -191,13 +191,13 @@ Route:
 Let a group G act on X by isometries, and write Fix(G) for its fixed set.
 
 - (a) If X is CAT(0), Fix(G) is closed and convex.
-- (b) Let X be a Hadamard space, x ∈ X and r ≥ 0 with d(g·x, x) ≤ r for every g ∈ G. Then G has a fixed point q with d(q, x) ≤ r, lying in every closed convex set that contains the orbit G·x.
+- (b) Let X be a Hadamard space, x ∈ X and r ≥ 0 with d(g·x, x) ≤ r for every g ∈ G. Then G has a fixed point q with d(q, x) ≤ r, lying in every closed convex set that contains the orbit G·x. The existence of a fixed point is the fixed point theorem CATZeroSpaces 4.2; new here are the bound d(q, x) ≤ r and the location of q, both of which hold for the circumcentre of the orbit.
 - (c) Let X be a Hadamard space, G finite, and y ∈ X. The barycentre of the family (g·y)_(g∈G) with uniform weights is proj_(Fix(G))(y).
 
 Route:
 
 - (a) Fix(G) is an intersection of closed sets. For fixed points x, y and g ∈ G, 1.1(d) gives g·p_t(x, y) = p_t(g·x, g·y) = p_t(x, y).
-- (b) The orbit is nonempty and bounded. Let c be its circumcentre (CATZeroSpaces 4.1). Each g is an isometry and permutes the orbit, so g·c is again a circumcentre of it, and g·c = c by the uniqueness in CATZeroSpaces 4.1. Its circumradius is at most the circumradius at x, which is at most r. Since x lies in the orbit, d(c, x) ≤ r.
+- (b) The orbit is nonempty and bounded. Let c be its circumcentre (CATZeroSpaces 4.1). Each g is an isometry and permutes the orbit, so g·c is again a circumcentre of it, and g·c = c by the uniqueness in CATZeroSpaces 4.1; this is the route of CATZeroSpaces 4.2. Its circumradius is at most the circumradius at x, which is at most r. Since x lies in the orbit, d(c, x) ≤ r.
   - For a closed convex C containing the orbit, proj_C(c) has circumradius at most that of c, because projections are 1-Lipschitz and fix the orbit.
   - So proj_C(c) is also a circumcentre, and equals c by uniqueness.
 - (c) Write b for the barycentre.
@@ -205,7 +205,7 @@ Route:
   - For q ∈ Fix(G), (1/#G)·Σ_g d(q, g·y)² = (1/#G)·Σ_g d(g⁻¹·q, y)² = d(q, y)².
   - So b minimises d(·, y)² over Fix(G), and b = proj_(Fix(G))(y).
 
-*Needs:* 1.1, 2.2; CATZeroSpaces 3.3, 4.1; Mathlib `IsIsometricSMul`, `isometry_smul`.
+*Needs:* 1.1, 2.2; CATZeroSpaces 3.3, 4.1, 4.2; Mathlib `IsIsometricSMul`, `isometry_smul`.
 
 **Checks.**
 
@@ -222,7 +222,7 @@ Nested discs and half-planes in ℝ²; weighted means in ℝⁿ; the tripod; fin
 
 ### Dependencies
 
-2.1 uses 1.1 and CATZeroSpaces 2.1, 3.1 and 3.3. 2.2 uses 2.1 and CATZeroSpaces 3.2–3.4. 2.3 uses 1.1, 2.2 and CATZeroSpaces 3.3 and 4.1.
+2.1 uses 1.1 and CATZeroSpaces 2.1, 3.1 and 3.3. 2.2 uses 2.1 and CATZeroSpaces 3.2–3.4. 2.3 uses 1.1, 2.2 and CATZeroSpaces 3.3, 4.1 and 4.2.
 
 ## Layer 3: Busemann limits in squared form
 
@@ -415,7 +415,7 @@ Route:
 
 Lean: `IsFlatSet` is the definition.
 
-*Needs:* 4.1, 4.2.
+*Needs:* 4.1, 4.2; in the Checks only, Mathlib `ConvexCone`.
 
 **Checks.**
 
@@ -488,7 +488,7 @@ Route:
 
 Lean: `IsConeStructure.exists_isFlatSet_of_compatible` states the existence of such a flat set.
 
-*Needs:* 4.4, 4.5.
+*Needs:* 4.1, 4.2, 4.4, 4.5.
 
 **Checks.**
 
@@ -503,7 +503,7 @@ Real inner product spaces; the half-line; the tripod cone with infinite legs, wh
 
 ### Dependencies
 
-4.1 uses 1.1, 3.1 and CATZeroSpaces 1.3. 4.2 uses 1.1, 4.1 and CATZeroSpaces 2.1. 4.3 uses 1.1, 4.1–4.2 and CATZeroSpaces 2.1, 3.3. 4.4 and 4.5 use 4.1–4.2. 4.6 uses 4.4–4.5.
+4.1 uses 1.1, 3.1 and CATZeroSpaces 1.3. 4.2 uses 1.1, 4.1 and CATZeroSpaces 2.1. 4.3 uses 1.1, 4.1–4.2 and CATZeroSpaces 2.1, 3.3. 4.4 and 4.5 use 4.1–4.2. 4.6 uses 4.1–4.2 and 4.4–4.5.
 
 ## Layer 5: Three inequalities
 
@@ -666,7 +666,7 @@ Route:
 
 Lean: `AdmissibleFamily` is the type of admissible families, the subtype of the product cut out by Mathlib `Filter.IsBoundedUnder` along 𝒰, and `exists_pseudoMetricSpace_admissibleFamily` states (a): some pseudometric on it is the 𝒰-limit of the rescaled distances.
 
-*Needs:* Mathlib `Ultrafilter`, `CountableInterFilter`, `SeparationQuotient`, `SeparationQuotient.instMetricSpace`, `isCompact_iff_ultrafilter_le_nhds`, `tendsto_nhds_limUnder`, `Metric.complete_of_convergent_controlled_sequences`.
+*Needs:* Mathlib `Ultrafilter`, `CountableInterFilter`, `SeparationQuotient`, `SeparationQuotient.instMetricSpace`, `isCompact_iff_ultrafilter_le_nhds`, `tendsto_nhds_limUnder`, `Metric.complete_of_convergent_controlled_sequences`; in the Checks only, base 11.4.
 
 **Checks.**
 
@@ -767,7 +767,7 @@ Route:
 
 Lean: `isCATZeroSpace_squareIntegrableFiltration` states (a) and `exists_isConeStructure_squareIntegrableFiltration` states (b), each for a metric on the L² filtrations given as a hypothesis equal to the distance of base 5.1. `constFiltration` is const_c and `filtrationDilation` is the dilation of base 3.3.
 
-*Needs:* 1.1, 1.2, 4.1, 7.1; base 3.3, 4.4, 5.1, 6.2, 6.4.
+*Needs:* 1.1, 1.2, 4.1, 7.1; base 3.3, 4.4, 5.1, 5.3, 6.2, 6.4; in the Checks only, base 1.4(b) and Tau Ceti `TauCeti.FiniteMeasuredSets`.
 
 **Checks.**
 
@@ -807,7 +807,7 @@ The Hilbert space L² of a probability space; weighted flags and the vector buil
 
 ### Dependencies
 
-7.1 uses base 3.3, 4.4, 5.1, 7.1–7.2 and 8.3. 7.2 uses 1.1, 1.2, 4.1, 7.1 and base 3.3, 4.4, 5.1, 6.2 and 6.4. 7.3 uses 4.2 and 7.1–7.2.
+7.1 uses base 3.3, 4.4, 5.1, 7.1–7.2 and 8.3. 7.2 uses 1.1, 1.2, 4.1, 7.1 and base 3.3, 4.4, 5.1, 5.3, 6.2 and 6.4. 7.3 uses 4.2 and 7.1–7.2.
 
 ## Layer 8: Functional calculus and maps of lattices
 
@@ -824,7 +824,7 @@ Let φ and ψ be increasing functions ℝ → ℝ with linear growth (base 3.3),
 
 Route:
 
-- (a) Base 4.4, 5.1(b) and 7.2(b).
+- (a) Base 4.4 and 5.1(b), and 7.2(b) here.
 - (b) (φ(s) − φ(t))² ≤ K²(s − t)².
 - (c) *Box sum.* Apply the criterion 4.2(f) with w = (φ + ψ)∘x. By (a), ‖w‖² = ∫ (φ + ψ)² dμ_x = ‖φ∘x‖² + ‖ψ∘x‖² + 2⟨φ∘x, ψ∘x⟩, which is ‖(φ∘x) ⊞ (ψ∘x)‖² by 4.2(a). Also ⟨w, φ∘x⟩ + ⟨w, ψ∘x⟩ = ∫ (φ + ψ)² dμ_x.
 - (c) *Flat set.* The set contains const_0 = 0∘x and is closed under scaling (base 3.3(a)) and ⊞. The pairing ⟨χ∘x, (φ + ψ)∘x⟩ = ∫ χ·(φ + ψ) dμ_x is additive.
@@ -832,7 +832,7 @@ Route:
 - (e) d² = ∫ (s − max(−A, min(s, A)))² dμ_x ≤ ∫_(abs(s)>A) s² dμ_x, which tends to 0 by dominated convergence.
 - (f) x_a ≤ y_(a−δ) for every a. By base 4.3(c), ν_(x,y)([a, ∞) × (−∞, a − δ)) = rel(x_a, y_(a−δ)) = 0. The set {t < s − δ} is the union of these sets over rational a, so s − t ≤ δ for ν_(x,y)-almost every (s, t). Symmetrically t − s ≤ δ, and base 5.1(b) concludes.
 
-*Needs:* 4.2, 4.4, 7.2; base 3.3, 4.3, 4.4, 5.1; Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`.
+*Needs:* 4.2, 4.4, 7.2; base 3.3, 4.3, 4.4, 5.1; Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`; in the Checks only, base 6.4.
 
 **Checks.**
 
@@ -910,7 +910,7 @@ x, x′ ∈ 𝔉(L) are opposite if x ∗ x′ = const_0, that is, if x ⊞ x′
 
 Route:
 
-- (a) ‖x ∗ x′‖² = ∫ (s + t)² dν_(x,x′), by base 7.1 and 7.2(b).
+- (a) ‖x ∗ x′‖² = ∫ (s + t)² dν_(x,x′), by base 7.1, and 7.2(b) here.
 - (b) ν_(x,x′) is the image of μ_x under s ↦ (s, −s). Its second marginal is μ_(x′) (base 4.3(a)), and ν_(x,x′)(Q(a, −b)) = μ_x([a, b]).
 - (c) *The pair x_a, x′_(−a).* By (b), val(x_a ⊓ x′_(−a)) = μ_x({a}). By modularity, val(x_a ⊔ x′_(−a)) = μ_x([a, ∞)) + μ_x((−∞, a]) − μ_x({a}) = val(⊤). Strict monotonicity concludes.
 - (c) *The regularised pair.* Base 4.3(d) with U = [a, ∞) and V = (−a, ∞) gives val(x_a ⊓ ⨆_(b>−a) x′_b) = μ_x(∅) = 0. The join has full rank as before.
@@ -962,7 +962,7 @@ Route:
 
 Lean: `integral_mul_add_integral_mul_eq_zero_iff` states (a) and (b) together: ⟨z, x⟩ + ⟨z, x′⟩ = 0 exactly when every value of z satisfies the join condition of (a). There the condition μ_x({a}) = 0 is written val(x_a) = val(⨆_(c>a) x_c), its form by base 1.3(b) and 4.2.
 
-*Needs:* 4.5, 7.2, 9.1; base 1.3, 4.3, 8.1; Mathlib `MeasureTheory.Measure.countable_meas_pos_of_disjoint_iUnion`.
+*Needs:* 4.5, 7.2, 9.1; base 1.3, 4.2, 4.3, 8.1; Mathlib `MeasureTheory.Measure.countable_meas_pos_of_disjoint_iUnion`.
 
 **Checks.**
 
@@ -1003,7 +1003,7 @@ X and −X in the measure algebra; the opposite pairs of a line in K² and their
 
 ### Dependencies
 
-9.1 uses 7.2 and base 4.2–4.3 and 7.1. 9.2 uses 4.5, 7.2, 9.1 and base 1.3, 4.3 and 8.1. 9.3 uses 4.6 and 9.2.
+9.1 uses 7.2 and base 4.2–4.3 and 7.1. 9.2 uses 4.5, 7.2, 9.1 and base 1.3, 4.2–4.3 and 8.1. 9.3 uses 4.6 and 9.2.
 
 ## Layer 10: Slope maximisers and the canonical filtration
 
@@ -1102,7 +1102,7 @@ Route: take h_a from 10.2.
 - (b) *The integral of f.* A maximiser S at a gives the subgradient −val(S) of f there. So on a partition of [b, c], f(a_k) − f(a_(k+1)) lies between the lower and upper Riemann sums of the decreasing function a ↦ val(h_a) (`AntitoneOn.integral_le_sum`, `AntitoneOn.sum_le_integral`). Then f(b) − f(c) = ∫_b^c val(h_a) da, and f(c) → 0 by 10.2(d).
 - (b) *Equality on values.* By base 8.1(b), ⟨1_(h_b), h⟩ = ∫_b^∞ val(h_a) da + b·val(h_b) = f(b) + b·val(h_b) = deg(h_b).
 - (b) *The upper bound on P.* For S ∈ P and any a, supermodularity at S and h_a, with F_a(S ⊔ h_a) ≤ F_a(h_a), gives deg(S) ≤ deg(S ⊓ h_a) + a·(val(S) − val(S ⊓ h_a)).
-  - Iterate along a partition a_0 < ⋯ < a_K, starting at a_0 < 0, where the first step costs nothing.
+  - Iterate along a partition a_0 < ⋯ < a_K, starting at a_0 < 0. The first step contributes a_0·(val(S) − val(S ⊓ h_(a_0))) = a_0·σ_(h,S)((−∞, a_0)), the term of the upper sum on (−∞, a_0); it lies between ∫_(t<a_0) t dσ_(h,S)(t) and 0.
   - The result is an upper Riemann–Stieltjes sum of ∫ t dσ_(h,S)(t) = ⟨1_S, h⟩ (base 8.1(b)), plus deg(S ⊓ h_(a_K)) ≤ max(B, 0)·val(h_(a_K))^(1/2).
   - Refine the partition and let a_0 → −∞ and a_K → ∞.
 - (b) *The top, for any h with the first two properties.* deg(⊤) ≤ ⟨1_⊤, h⟩ = m(h). Conversely, h_b ∈ P tends to ⊤ in rank distance as b → −∞ (base 3.1), and deg(h_b) = ⟨1_(h_b), h⟩ → m(h) by the Hölder bound of base 8.1(c). Closedness gives deg(⊤) ≥ m(h).
@@ -1113,7 +1113,7 @@ Route: take h_a from 10.2.
 
 Lean: `oneStepFiltration` is 1_S, and `filtrationPairing` is the pairing of 7.2 written through distances to const_0. `existsUnique_canonicalFiltration` states (b) with the bound of (c), and `degreeIntegral_le_mul_of_canonical` states the converse of (c).
 
-*Needs:* 4.1, 7.2, 10.1, 10.2; base 1.3, 3.1, 3.2, 8.1; Mathlib `MeasureTheory.lintegral_iSup`, `AntitoneOn.integral_le_sum`, `AntitoneOn.sum_le_integral`.
+*Needs:* 4.1, 7.2, 10.1, 10.2; base 1.3, 3.1, 3.2, 4.3, 8.1; Mathlib `MeasureTheory.lintegral_iSup`, `AntitoneOn.integral_le_sum`, `AntitoneOn.sum_le_integral`; in the Checks only, Tau Ceti `TauCeti.RankDegree.DegreeMaxAttained.existsUnique_isHNSeries`.
 
 **Checks.**
 
@@ -1171,7 +1171,7 @@ const_c as the canonical filtration of c·val; the rank-two example with slopes 
 
 ### Dependencies
 
-10.1 uses 7.2 and base 3.2, 4.4 and 8.1. 10.2 uses base 1.3. 10.3 uses 4.1, 7.2, 10.1–10.2 and base 1.3, 3.1, 3.2 and 8.1. 10.4 uses 10.3.
+10.1 uses 7.2 and base 3.2, 4.4 and 8.1. 10.2 uses base 1.3. 10.3 uses 4.1, 7.2, 10.1–10.2 and base 1.3, 3.1, 3.2, 4.3 and 8.1. 10.4 uses 10.3.
 
 ## Downstream consumers
 
@@ -1241,13 +1241,14 @@ Neighbours that use nearby words own other objects.
   - Asymptotic cones as Gromov–Hausdorff limits of proper pointed spaces.
 - ArithmeticTensorPricesPartII treats Busemann-convex price pseudometrics on finite sets. It shares only CATZeroSpaces as a supplier.
 - Tau Ceti `TauCeti.RankDegree` treats lattices with an ℕ-valued strictly monotone modular rank and their Harder–Narasimhan series. 10.3 recovers them in its Checks, without importing them.
-- Base 11.4 forms ultraproducts of continuous rank lattices, a lattice-specific construction. Its metric is an instance of 6.2 (6.2, Checks). No second general carrier is built.
+- Base 11.4 forms ultraproducts of continuous rank lattices, a lattice-specific construction. Its metric is an instance of 6.2 (6.2, Checks). No second general carrier is built. The ultralimits of filtrations that the base leaves to this roadmap are 6.3 for X_i = 𝔉(L_i), which are Hadamard spaces with cone structures by 7.2, and o_i = const_0: by 6.3(a) and (b), their rescaled ultralimit is a Hadamard space with a cone structure.
 - The name "radial action" of the source is not used: the action variable of IntegrableSystems has that name.
 
 Not in this roadmap:
 
 - the boundary at infinity and Alexandrov angles;
 - laws of large numbers for random samples, which Tau Ceti treats as the strong consistency of empirical Fréchet barycentres;
+- a comparison of the ultralimit of the cones 𝔉(L_i) with the cone 𝔉 of the ultraproduct lattice of base 11.4, which neither this roadmap nor the base states;
 - the objects of the later roadmaps of the source family: shift lattices and places, the realisation of matrix rank functionals, base change, partition paths and Gaussian models.
 
 ## Exact supplier contracts
@@ -1295,6 +1296,7 @@ Not in this roadmap:
 - 3.3: existence and uniqueness of nearest points, the Pythagoras inequality, and the remark that nearest points move by at most the distance of the points projected. Used in 2.1–2.3, 4.3 and 5.3.
 - 3.4: the Lipschitz bound for weighted barycentres, used in 2.2.
 - 4.1: existence and uniqueness of circumcentres of nonempty bounded sets in Hadamard spaces. Used in 2.3.
+- 4.2: a group acting by isometries on a Hadamard space with a bounded orbit has a fixed point. Used in 2.3(b), as its existence half.
 - 6.1: binary L² products and the remark on convex subsets, used in 6.1.
 
 ### From TauCetiRoadmap.LengthSpacesAndPointedLimitsDictionary
@@ -1308,10 +1310,10 @@ Not in this roadmap:
 - 3.1, 3.2: L² filtrations, constants, one-step, shifted and finite-step filtrations. Used in Layers 7–10.
 - 3.3: reparametrisations φ∘x, with dilation, truncation and discretisation among them. Used in 7.1, 7.2 and 8.1.
 - 3.4: images under maps of controlled rank, used in 8.2.
-- 4.2, 4.3: joint rank measures, marginals, rel and upper-set formulas, slice measures, and the moments m and M. Used in 8.1 and Layer 9.
+- 4.2, 4.3: joint rank measures, marginals, rel and upper-set formulas, slice measures, and the moments m and M. Used in 8.1, Layer 9 and 10.3.
 - 4.4: ν_(φ∘x, ψ∘y) as the image of ν_(x,y), used in 7.1, 7.2, 8.1 and 10.1.
 - 5.1, 5.3: the distance d with d² = ∫ (s − t)² dν_(x,y) = M(x, x) + M(y, y) − 2M(x, y), and that d is a metric. Used in Layers 7–8.
-- 6.2, 6.4: completeness, and density of finite-step filtrations. Used in 7.2.
+- 6.2, 6.4: completeness, and density of finite-step filtrations. Used in 7.2; 6.4 also in the Checks of 8.1.
 - 7.1, 7.2: the convolution, its rank measure, commutativity, x ∗ const_c = shift_c(x), and the moment identities of 7.2(c). Used in 7.1 and 9.1.
 - 8.1: supermodularity of S ↦ M(z, 1_S), the layer-cake identities M(1_S, x) = ∫ (val(S ⊓ x_a) − [a ≤ 0]·val(S)) da and M(z, x) = ID_deg(z), and the Hölder bound. Used in Layers 9 and 10.
 - 8.3: M(z, x) + M(z, y) ≤ M(z, x ∗ y) for finite-step x, y. Used in 7.1.
