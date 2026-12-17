@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SLTypeTensorReconstruction~1",
+  "head": "04c6b6f8b11c5fa9ebf064b43339599fa0874439",
+  "pr": 6789,
+  "folder": "SLTypeTensorReconstruction",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. All 15 sampled sections checked: 11 locators read in Neshveyev-Yamashita 1305.6949v2, Pinzari-Roberts 1007.4480v2, Jordans 1404.4204v2 and EGNO; Kazhdan-Wenzl not readable. Parameter conventions, determinant scalar, classification and braiding criterion recomputed. 14 supplier citations resolved on main, at this head and at the head of SUTypeUnitaryReconstruction. Dependency check 0 problems; Suggested.lean elaborates (sorry only), one-tactic probe run. Automatic checks: only the TeX exponents failed (format note). R01: cocycle-twisted category duplicates pinned Tau Ceti, SUTypeUnitaryReconstruction 2.1, TemperleyLieb 8.3. R02: normalized antisymmetrizers E_r undefined and not in the cited supplier sections.",
+  "text": "50ccc65df295058e",
+  "supplier_gaps": "add"
+ }
+}
