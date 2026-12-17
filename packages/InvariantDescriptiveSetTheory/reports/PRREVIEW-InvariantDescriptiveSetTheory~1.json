@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InvariantDescriptiveSetTheory~1",
+  "head": "10364916d63dfc5bd64344786f6418c2f96aed88",
+  "pr": 6757,
+  "folder": "InvariantDescriptiveSetTheory",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "Full review. Sample of 15 targets: BK93 and Tserunyan10 read and matched (9 locators); CBER and KTD could not be read legally, so their locators are listed as not verifiable. Every statement recomputed (adversarial table, 23 rows); 20 supplier sections resolved, all state what is used; dependency check 0 problems; Suggested.lean elaborates with 25 sorry warnings only; one automatic check (TeX in a code span broken over a line) set aside; the other (a Tau Ceti name without namespace) is format note N01.",
+  "text": "231a72b59a1d9b49",
+  "supplier_gaps": "add"
+ }
+}
