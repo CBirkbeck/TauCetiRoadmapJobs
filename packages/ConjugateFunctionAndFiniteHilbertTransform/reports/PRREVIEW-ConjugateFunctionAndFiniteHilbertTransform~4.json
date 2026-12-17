@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConjugateFunctionAndFiniteHilbertTransform~4",
+  "head": "635f4b144131821f6667db153c64411858555452",
+  "pr": 7019,
+  "folder": "ConjugateFunctionAndFiniteHilbertTransform",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since cb36662; the folder is unchanged since the last reviewed head. Checked: the changed contract line against HilbertTransformOnTheLine §1.3 on main (states Lp convergence of the truncations, 1 < p < infinity) and against the 1.3 route that uses it, with values recomputed (4 table rows); record check (4 layers kept); dependency check 0 problems; overlaps none; Suggested.lean elaborates, 29 sorry warnings only; automatic checks all passed. Seeded-sample locators not verifiable: King, Grafakos, Pichorides unreadable legally.",
+  "text": "b74aec1b285146c3",
+  "supplier_gaps": "add"
+ }
+}
