@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DonaldsonThomasTheoryDictionary~2",
+  "head": "d76d56bef96151f7b316d107cba6d6d996d0e6dc",
+  "pr": 6898,
+  "folder": "DonaldsonThomasTheoryDictionary",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Previous review's finding R01 and corrections C01-C04, N01 checked against the head: all repaired. Whole README read; 15 sampled sections (0.2, 2.1, 2.5, 3.1, 3.2, 4.4, 5.1, 5.2, 6.1, 7.1, 8.2, 9.1, 9.2, 10.4, 11.1) verified against their sources at the cited locators, about 85 locators in 24 sources; about 90 Checks recomputed; all cross-roadmap citations resolved on main, at this head or at the open heads of QuasicoherentSheavesOnPrestacks and MinimalModelProgramDictionary; five supplier additions read. Suggested.lean elaborates with sorry as the only warning and the one-tactic probe does not close its theorem. Automatic checks all passed; dependency check 0 problems. One small correction (the description names no open prerequisite although two cited roadmaps are not on main), one format note, two questions for the human reviewers.",
+  "text": "e8ecb92b1f8c95f2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d76d56bef96151f7b316d107cba6d6d996d0e6dc",
+   "head": "d76d56bef96151f7b316d107cba6d6d996d0e6dc",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
