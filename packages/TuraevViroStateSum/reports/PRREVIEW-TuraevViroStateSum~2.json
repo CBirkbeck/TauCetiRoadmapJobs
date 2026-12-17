@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TuraevViroStateSum~2",
+  "head": "708c8cc42d922539c6517a198f0089c15a2340ea",
+  "pr": 6681,
+  "folder": "TuraevViroStateSum",
+  "date": "2026-12-17",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. All seven sampled sections checked against Turaev-Virelizier arXiv:1006.3501v5 sections 2-9 (sphere projector blocks, normalisations, moves and gluing recomputed). 11 supplier citations resolved on main. Dependency check: 0 problems. Suggested.lean elaborates with sorry warnings only; one sorry'd definition (real, R04); one-tactic probes close every theorem (C01). Not read: Barrett-Westbury, Matveev, Turaev-Viro 1992.",
+  "text": "0614d746675a0ad4",
+  "supplier_gaps": "add"
+ }
+}
