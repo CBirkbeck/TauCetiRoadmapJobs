@@ -69,7 +69,7 @@ Route. (a) Every prime divides 0, with ℓ² ∣ 0. No prime is prime to 0. (b) 
 - 6 is not powerful outside 2, since 3 divides 6 exactly once.
 - D = 0 is a degenerate case: every integer is powerful outside 0. The statements below take D ≠ 0.
 
-(AAC26, FS/PowerfulValues.lean (powerful integers, 0 included); P5/CSV/SquareValueTests.lean.)
+(AAC26, FS/PowerfulValues.lean (powerful integers, 0 included); P5/CSV/CorollariesCondition2.lean (powerful outside D), CoprimeConditionCondition.lean and HpPrime.lean (the square case of (d)).)
 
 ### Examples
 
@@ -87,7 +87,7 @@ Prove: suppose Q(ε, K) holds with ε > 0 (ExplicitConsequencesOfAbc §2.2). Let
 
 X^(1 − (1+ε)(1/p + 1/q + 1/r)) ≤ K·abs(ABC)^(2+ε).
 
-Route. Let g = gcd(Au, Bv). Then g divides Cw. For a prime ℓ, one of u, v, w is prime to ℓ, so ord_ℓ(g) is at most ord_ℓ of A, B or C, and g ≤ abs(ABC). Apply Q± (ExplicitConsequencesOfAbc §2.2(c)) to Au + Bv = Cw: X ≤ K·g·rad(Au·Bv·Cw/g³)^(1+ε). The reduced product divides AuBvCw, so its radical is at most abs(ABC)·rad(u)·rad(v)·rad(w). By 1.1(b) this is at most abs(ABC)·abs(u)^(1/p)·abs(v)^(1/q)·abs(w)^(1/r) ≤ abs(ABC)·X^(1/p + 1/q + 1/r), as X ≥ abs(u), abs(v), abs(w). So X ≤ K·abs(ABC)^(2+ε)·X^((1+ε)(1/p + 1/q + 1/r)). Divide by the last factor. The route is the filer's.
+Route. Let g = gcd(Au, Bv). Then g divides Cw. For a prime ℓ, one of u, v, w is prime to ℓ, so ord_ℓ(g) is at most ord_ℓ of A, B or C, and g ≤ abs(ABC). Apply Q± (ExplicitConsequencesOfAbc §2.2(c)) to Au + Bv = Cw: X ≤ K·g·rad(Au·Bv·Cw/g³)^(1+ε). The reduced product divides AuBvCw, so its radical is at most abs(ABC)·rad(u)·rad(v)·rad(w). By 1.1(b) this is at most abs(ABC)·abs(u)^(1/p)·abs(v)^(1/q)·abs(w)^(1/r) ≤ abs(ABC)·X^(1/p + 1/q + 1/r), as X ≥ abs(u), abs(v), abs(w). So X ≤ K·abs(ABC)^(2+ε)·X^((1+ε)(1/p + 1/q + 1/r)). Divide by the last factor. The route is the source's, which also derives 2.1 from the gcd form Q±.
 
 *Needs:* 1.1; ExplicitConsequencesOfAbc §2.2(c); Mathlib `UniqueFactorizationMonoid.radical`, `Int.gcd`.
 
@@ -95,7 +95,7 @@ Route. Let g = gcd(Au, Bv). Then g divides Cw. For a prime ℓ, one of u, v, w i
 
 - 1 + 8 = 9 with u = 8 (3-full), v = 1, w = 9 (2-full) and (p, q, r) = (3, 100, 2). The exponent is 1 − (11/10)(253/300) = 217/3000, and the bound asks 9^(217/3000) ≈ 1.172 ≤ K. Q(1/10, K) at the same triple gives K ≥ 9/6^1.1 ≈ 1.254, so the two agree.
 - Without gcd(u, v, w) = 1 the bound fails. u = v = w = 2^(4N) are 4-full and 2^(4N) + 2^(4N) = 2·2^(4N). With (p, q, r) = (4, 4, 4) and ε < 1/3 the exponent is positive, X = 2^(4N+1) is unbounded, and abs(ABC) = 2.
-- p = q = r = 1: the exponent is −2 − 3ε < 0, and (a) says little.
+- p = q = r = 1: the exponent is −2 − 3ε < 0, and the bound says nothing. X ≥ 2, since ±1 ± 1 ≠ ±1, so the left side is at most 2^(−2−3ε) < 2^(−ε) ≤ K (ExplicitConsequencesOfAbc §2.2(b)).
 
 (AAC26, P5/IC/PrimeConditionCondition.lean, PowStrictBound.lean, ArithmeticExplicitInequalities2.lean, CastNonnegLeTrans.lean, NatAbsNatCast.lean; P5/DiophantineApplications/AbcStatementSettings/QualitativeNaturalAbcPrimeCondition.lean.)
 
@@ -107,7 +107,7 @@ Prove: suppose Q(1/10, K) holds.
 - (b) If n ≥ 1 is powerful and m ≥ 1 is 3-full with abs(m − n) = 1, then n ≤ (K + 1)^14.
 - (c) Q(1/10, K₉) implies (a) and (b) with K = K₉ = T₃(198), and also with K = K′₉ = T₃(504). The latter gives the published bounds (5·T₃(504))⁴ and (T₃(504) + 1)^14.
 
-Route. (a) Apply 2.1 to 1·n + 2·1 = 1·(n + 2) with (p, q, r) = (3, 100, 3); abs(v) = 1 is q-full for every q. The exponent is 1 − (11/10)(203/300) = 767/3000 > 1/4, abs(ABC) = 2 and 2^2.1 < 5. So (n + 2)^(767/3000) ≤ 5K. Since 5K ≥ 1 (ExplicitConsequencesOfAbc §2.2(b)), n < (5K)^(3000/767) ≤ (5K)⁴. (b) If m = n + 1, apply 2.1 to n + 1 = m with (2, 100, 3). If n = m + 1, apply it to m + 1 = n with (3, 100, 2). The exponent is 217/3000 > 1/14 and abs(ABC) = 1, so n ≤ K^(3000/217) ≤ max(1, K)^14 ≤ (K + 1)^14. (c) K₉ ≤ K′₉ (ExplicitConsequencesOfAbc §2.1(b)) and monotonicity (ExplicitConsequencesOfAbc §2.2(a)). The route is the filer's; the auxiliary exponent 100 is the filer's choice.
+Route. (a) Apply 2.1 to 1·n + 2·1 = 1·(n + 2) with (p, q, r) = (3, 100, 3); abs(v) = 1 is q-full for every q. The exponent is 1 − (11/10)(203/300) = 767/3000 > 1/4, abs(ABC) = 2 and 2^2.1 < 5. So (n + 2)^(767/3000) ≤ 5K. Since 5K ≥ 1 (ExplicitConsequencesOfAbc §2.2(b)), n < (5K)^(3000/767) ≤ (5K)⁴. (b) If m = n + 1, apply 2.1 to n + 1 = m with (2, 100, 3). If n = m + 1, apply it to m + 1 = n with (3, 100, 2). The exponent is 217/3000 > 1/14 and abs(ABC) = 1, so n ≤ K^(3000/217) ≤ max(1, K)^14 ≤ (K + 1)^14. (c) K₉ ≤ K′₉ (ExplicitConsequencesOfAbc §2.1(b)) and monotonicity (ExplicitConsequencesOfAbc §2.2(a)). The route is the source's, auxiliary exponent 100 included; the source writes each relation with the term 1 last, so its triples list 100 last.
 
 *Needs:* 1.1, 2.1; ExplicitConsequencesOfAbc §2.1(b), §2.2(a), (b).
 
@@ -160,7 +160,7 @@ Prove: let q ∈ ℤ[X] be primitive and irreducible of degree e ≥ 1, with lea
 
 Route. (a) θ = aβ is an algebraic integer with monic minimal polynomial a^(e−1)·q(X/a) ∈ ℤ[X]. Its roots are the aαᵢ, so by the root formula its discriminant is a^((e−1)(e−2))·disc q. θ generates F, and Tau Ceti `TauCeti.NumberField.IntegralPrimitiveElement.discr_minpoly_eq_index_sq_mul_discr` writes that discriminant as the square of the index of ℤ[θ] in 𝒪_F times disc F, with a positive index (`TauCeti.NumberField.IntegralPrimitiveElement.index_pos`). So abs(disc F) ≤ abs(a)^((e−1)(e−2))·abs(disc q). (b) ±q is the primitive minimal polynomial of β (Tau Ceti `TauCeti.primitiveMinpoly_eq_of_irreducible`), so log 𝓜(q) = log M(β) = e·h(β), and log abs(a) ≤ log 𝓜(q) (Mathlib `Polynomial.leadingCoeff_le_mahlerMeasure`). With 3.1, D_F ≤ ((e − 1)(e − 2) + 2e − 2)·e·h(β) + 2e·log e = e²(e − 1)·h(β) + 2e·log e. Divide by e. The route is ours.
 
-*Needs:* 3.1; DiophantineApproximationAndTranscendence §0.2; Tau Ceti `TauCeti.NumberField.IntegralPrimitiveElement.discr_minpoly_eq_index_sq_mul_discr`, `TauCeti.primitiveMinpoly_eq_of_irreducible`, `TauCeti.log_mahlerMeasure_eq_mul_absLogHeight₁`; Mathlib `NumberField.discr`.
+*Needs:* 3.1; DiophantineApproximationAndTranscendence §0.2; Tau Ceti `TauCeti.NumberField.IntegralPrimitiveElement.discr_minpoly_eq_index_sq_mul_discr`, `TauCeti.NumberField.IntegralPrimitiveElement.index_pos`, `TauCeti.primitiveMinpoly_eq_of_irreducible`, `TauCeti.log_mahlerMeasure_eq_mul_absLogHeight₁`; Mathlib `NumberField.discr`, `Polynomial.leadingCoeff_le_mahlerMeasure`.
 
 **Checks.**
 
@@ -247,7 +247,7 @@ Prove:
 
 Route. (a) Let e = [F : ℚ] ≤ d and suppose h(x) < 1/g_B(d). For 1 ≤ k ≤ B(e, 1) + 1, h_F(x^k) = e·k·h(x) < e·(B(e, 1) + 1)/g_B(d) < 1. So B(e, 1) + 1 powers of x lie in a set of at most B(e, 1) elements; two coincide, and x^j = 1 for some j ≥ 1. (b) If x is integral, Tau Ceti `TauCeti.NumberField.Units.unitHeightLowerBound_le_logHeight₁_of_isIntegral` gives h_F(x) ≥ λ(e), so h(x) ≥ λ(e)/e ≥ λ(d)/d, as λ decreases in e. Otherwise ord_v x < 0 at some v, and h(x) ≥ h_fin(x) ≥ (log N(v))/e ≥ (log 2)/d ≥ λ(d)/d (ExplicitConsequencesOfAbc §1.1(a)).
 
-The library has other gaps, and Layer 10 takes the gap as a hypothesis, so any of them can be substituted there. Tau Ceti `TauCeti.exists_pos_forall_le_absLogHeight₁` is the ineffective gap in bounded degree, owned by HeightsAndUnits §1.3. ClassicalArithmeticCompletion §6.49 and §6.60 (Dobrowolski) give far sharper explicit gaps. g_B is the source's constant, kept because 10.3 publishes it; it is not the library's best gap.
+The library has other gaps, and Layer 10 takes the gap as a hypothesis, so any of them can be substituted there. Tau Ceti `TauCeti.exists_pos_forall_le_absLogHeight₁` is the ineffective gap in bounded degree, owned by HeightsAndUnits §1.3. ClassicalArithmeticCompletion §6.49 (Dobrowolski's house bound) with §6.6 (the house is at most the Mahler measure) gives h(α) > (1/δ)·log(1 + 1/(4e·δ²)) for a nonzero algebraic integer α of degree δ that is not a root of unity. The right side decreases in δ, and a non-integral x has h(x) ≥ (log 2)/d as in (b), so h(x) ≥ (1/d)·log(1 + 1/(4e·d²)) for every x as in (a): in every degree a sharper explicit gap than (b) and than (a) with the B of 4.1. ClassicalArithmeticCompletion §6.60 (Dobrowolski's bound for the Mahler measure) is stated for degree at least 2 and its bound is below 1 in degree 2, so it gives a gap in each fixed degree at least 3 and none in degrees 1 and 2. g_B is the source's constant, kept because 10.3 publishes it; it is not the library's best gap.
 
 *Needs:* 4.1; ExplicitConsequencesOfAbc §1.1; Tau Ceti `TauCeti.NumberField.Units.unitHeightLowerBound`, `TauCeti.NumberField.Units.unitHeightLowerBound_le_logHeight₁_of_isIntegral`; Mathlib `IsOfFinOrder`.
 
@@ -299,7 +299,7 @@ Route. (a) (b + 2)^(b+2) > b. (b) Induction on k: G^[k](b) ≥ G(b) because G^[k
 **Checks.**
 
 - b ↦ (b + 2)^(b+2) is run-admissible; the identity G^[0] is not.
-- G^[99] lifts G; G^[2] lifts G only when G^[2] ≥ G^[99].
+- G^[99] lifts G; G^[2] does not: by (a) and (b), G^[99](b) = G^[97](G^[2](b)) > G^[2](b) at every b.
 
 (AAC26, FS/BuchiProblem.lean; P5/EffectiveFaltingsCosets/EffectiveSpecialisation/Bounded.lean.)
 
@@ -347,7 +347,7 @@ Prove:
 - (a) Let R be a discrete valuation ring with fraction field K and normalised valuation ord, let p ∈ R[X] be such that lc(p)·disc(p) is a unit of R, and let x ∈ K with p(x) = 0. Then x ∈ R, p′(x) is a unit, and ord p(y) = ord(y − x) for every y ∈ R with ord(y − x) ≥ 1.
 - (b) Let F be a number field, p ∈ ℤ[X], x ∈ F with p(x) = 0, and D a nonzero integer divisible by lc(p)·disc(p). Let v be a finite prime of F above a prime ℓ ∤ D, and i an integer such that p(i) ≠ 0 is powerful outside D. Then x is v-integral, and ord_v(x − i) ≠ 1.
 
-Route. (a) The leading coefficient is a unit, so x is integral over R, and R is integrally closed. lc(p)·disc(p) = ±(U·p + V·p′) with U, V ∈ R[X] (Mathlib `Polynomial.resultant_deriv`, `Polynomial.exists_mul_add_mul_eq_C_resultant`); at x this makes p′(x) a unit. Taylor's formula (Mathlib `Polynomial.binomExpansion`) gives p(y) = (y − x)·(p′(x) + (y − x)·r) with r ∈ R, and the second factor is a unit. (b) Apply (a) in the localisation of 𝒪_F at v, a discrete valuation ring in which lc(p)·disc(p) is a unit. If ord_v(x − i) ≥ 1, then ord_v p(i) = ord_v(x − i) ≥ 1, so ℓ divides p(i), hence ℓ² divides p(i), and ord_v(x − i) = ord_v p(i) ≥ 2. The route is the filer's.
+Route. (a) The leading coefficient is a unit, so x is integral over R, and R is integrally closed. lc(p)·disc(p) = ±(U·p + V·p′) with U, V ∈ R[X] (Mathlib `Polynomial.resultant_deriv`, `Polynomial.exists_mul_add_mul_eq_C_resultant`); at x this makes p′(x) a unit. Taylor's formula (Mathlib `Polynomial.binomExpansion`) gives p(y) = (y − x)·(p′(x) + (y − x)·r) with r ∈ R, and the second factor is a unit. (b) Apply (a) in the localisation of 𝒪_F at v, a discrete valuation ring in which lc(p)·disc(p) is a unit. If ord_v(x − i) ≥ 1, then ord_v p(i) = ord_v(x − i) ≥ 1, so ℓ divides p(i), hence ℓ² divides p(i), and ord_v(x − i) = ord_v p(i) ≥ 2. The route is the source's.
 
 *Needs:* 1.2; Mathlib `IsDiscreteValuationRing`, `Polynomial.resultant_deriv`, `Polynomial.exists_mul_add_mul_eq_C_resultant`, `Polynomial.binomExpansion`.
 
@@ -394,13 +394,13 @@ Route. (a) Apply P with H = n = g. C(deg f, g, d, g) is a summand of step_C(g), 
 - P₃ = X³ − 3X² + 2X: 1 + 3 + 2 = 6 = 3!.
 - J = 0: P₀ = 1 and (R1) reads −2·h(x) ≤ N_1(x) + d_F + G′(g), which holds.
 
-(AAC26, P5/CSV/NaiveHeightLE.lean, MaxIterateOne.lean, RangeMemRange.lean.)
+(AAC26, P5/CSV/NaiveHeightLE.lean, MaxIterateOne.lean.)
 
 ### 6.4 From runs of radicals to values powerful outside an integer
 
 Prove: if (R1)_G holds and G′ lifts G, then (R2)_(G′) holds.
 
-Route. Let d = [F : ℚ] ≤ g. Every p(i) is nonzero, so x ≠ i, P_J(x) ≠ 0 and (R1)_G applies. By 6.1(b), every v counted in N_(P_J)(x) lies above a prime dividing D or has ord_v(x − i) ≥ 2 for some i < J. By ExplicitConsequencesOfAbc §1.2(a), (b), N_(P_J)(x) ≤ log abs(D) + Σ_(i<J) h(x − i)/2. Then h(x − i) ≤ h(x) + log(2J) (ExplicitConsequencesOfAbc §1.1(c)), so (J/2 − 2)·h(x) ≤ log abs(D) + d_F + G(g) + (g/2)·log(2g). Finally G(g) + (g/2)·log(2g) ≤ 2·G(g) ≤ G(G(g)) ≤ G′(g). The route is the filer's.
+Route. Let d = [F : ℚ] ≤ g. Every p(i) is nonzero, so x ≠ i, P_J(x) ≠ 0 and (R1)_G applies. By 6.1(b), every v counted in N_(P_J)(x) lies above a prime dividing D or has ord_v(x − i) ≥ 2 for some i < J. By ExplicitConsequencesOfAbc §1.2(a), (b), N_(P_J)(x) ≤ log abs(D) + Σ_(i<J) h(x − i)/2. Then h(x − i) ≤ h(x) + log(2J) (ExplicitConsequencesOfAbc §1.1(c)), so (J/2 − 2)·h(x) ≤ log abs(D) + d_F + G(g) + (g/2)·log(2g). Finally G(g) + (g/2)·log(2g) ≤ 2·G(g) ≤ G(G(g)) ≤ G′(g). The route is the source's, which bounds the sum of the logarithms by g(g + 1) instead.
 
 *Needs:* 5.1, 6.1, 6.2; ExplicitConsequencesOfAbc §1.1(c), §1.2.
 
@@ -409,11 +409,11 @@ Route. Let d = [F : ℚ] ≤ g. Every p(i) is nonzero, so x ≠ i, P_J(x) ≠ 0 
 - p = 2X − 1, x = 1/2, D = 2, J = 2: p(0) = −1 and p(1) = 1 are powerful, and N_(P₂)(1/2) = log 2 = log abs(D).
 - (g/2)·log(2g) ≤ g² ≤ G(g) for every g.
 
-(AAC26, P5/CSV/CorollariesCondition2.lean, FinrankHcount.lean, SquareValueTests.lean.)
+(AAC26, P5/CSV/CorollariesCondition2.lean, RangeMemRange.lean (the bound of N_(P_J)(x)), FinrankHcount.lean, SquareValueTests.lean.)
 
 ### Examples
 
-At a root x with h(x) > 0, (R2)_G bounds the length of a run of values powerful outside D: J ≤ 4 + 2·(log abs(D) + d_F + G(g))/h(x). At a root of height 0, such as i for X² + 1, it says nothing. This is why 7.1 works at a root of largest height.
+At a root x with h(x) > 0, (R2)_G gives J ≤ 4 + 2·(log abs(D) + d_F + G(g))/h(x) for a run of values powerful outside D. Since J ≤ g anyway, this restricts the length of a run only when g > 4 and h(x) > 2·(log abs(D) + d_F + G(g))/(g − 4), a very large height when G is run-admissible (5.1). 7.1 uses the other reading: a run of length J ≥ 5 bounds h(x) by (log abs(D) + d_F + G(g))/(J/2 − 2). At a root of height 0, such as i for X² + 1, it says nothing. This is why 7.1 works at a root of largest height.
 
 ### Dependencies
 
@@ -432,9 +432,9 @@ Route. If deg p = 0, then p = ±1 and 𝓜(p) = 1. Otherwise r ≥ 1, and p = ±
 - log abs(disc p) ≤ 2r·log r + (2r − 2)·r·h(β) by 3.1;
 - d_F ≤ r(r − 1)·h(β) + 2·log r by 3.2(b) for q.
 
-The coefficient of h(β) on the right is 3r² − 2r, and J/2 − 2 = 3r² + 1, so (2r + 1)·h(β) ≤ log r! + (2r + 2)·log r + G(6r² + r + 6). As 6r² + r + 6 ≤ G(r), log 𝓜(p) ≤ r·h(β) ≤ r·(log r! + (2r + 2)·log r + G(G(r))). With a = G(G(r)), the right side is at most a·(r + 2)^(r+2) ≤ (a + 2)·log(a + 2), so 𝓜(p) ≤ G(a) = G^[3](r) ≤ G′(r). The route is ours: the filed route leaves the two discriminant bounds and the absorption to the source, and its larger J = 6r³(r + 1) + 6 also works.
+The coefficient of h(β) on the right is 3r² − 2r, and J/2 − 2 = 3r² + 1, so (2r + 1)·h(β) ≤ log r! + (2r + 2)·log r + G(6r² + r + 6). As 6r² + r + 6 ≤ G(r), log 𝓜(p) ≤ r·h(β) ≤ r·(log r! + (2r + 2)·log r + G(G(r))). With a = G(G(r)), the right side is at most a·(r + 2)^(r+2) ≤ (a + 2)·log(a + 2), so 𝓜(p) ≤ G(a) = G^[3](r) ≤ G′(r). The route is ours; the source's route takes the larger J = 6r³(r + 1) + 6, which also works.
 
-*Needs:* 3.1, 3.2, 5.1, 6.2; DiophantineApproximationAndTranscendence §0.2; Mathlib `Polynomial.mahlerMeasure_mul`, `Polynomial.leadingCoeff_le_mahlerMeasure`, `Polynomial.IsPrimitive`.
+*Needs:* 3.1, 3.2, 5.1, 6.2; DiophantineApproximationAndTranscendence §0.2; Mathlib `Polynomial.mahlerMeasure_mul`, `Polynomial.leadingCoeff_le_mahlerMeasure`, `Polynomial.IsPrimitive`, `PerfectField.separable_iff_squarefree`, `Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map`.
 
 **Checks.**
 
@@ -446,9 +446,9 @@ The coefficient of h(β) on the right is 3r² − 2r, and J/2 − 2 = 3r² + 1, 
 
 ### 7.2 No long run
 
-Define (R4)_G: for every r, every primitive p ∈ ℤ[X] with 1 ≤ deg p ≤ r and disc(p) ≠ 0, and every nonzero integer c dividing r!, the values p(i), i < G(r), are not all powerful outside c·lc(p)·disc(p). Since 0 is powerful outside every integer (1.2(a)), this is the filed property with "zero or powerful". Prove: if (R3)_G holds and G′ lifts G, then (R4)_(G′) holds.
+Define (R4)_G: for every r, every primitive p ∈ ℤ[X] with 1 ≤ deg p ≤ r and disc(p) ≠ 0, and every nonzero integer c dividing r!, the values p(i), i < G(r), are not all powerful outside c·lc(p)·disc(p). Since 0 is powerful outside every integer (1.2(a)), this is the source's property, which reads "zero or powerful outside". Prove: if (R3)_G holds and G′ lifts G, then (R4)_(G′) holds.
 
-Route. Put B = G(r) and L = 3B + 1. Then G′(r) ≥ G(G(r)) ≥ (B + 2)³ ≥ (r + 1)·L, as B ≥ r. Suppose the values p(i), i < G′(r), are all powerful outside D = c·lc(p)·disc(p). One of the r + 1 blocks [bL, (b + 1)L) with b ≤ r contains no integer root of p. For j ∈ {0, 2B + 1}, the translate p_j(X) = p(X + bL + j) is primitive, with the same degree, leading coefficient and discriminant (Tau Ceti `Polynomial.discr_comp_X_add_C`). Its values at i < B are values of p in that block, nonzero and powerful outside D. By (R3)_G, 𝓜(p_j) ≤ B, so every complex root of p_j has absolute value at most B, as 𝓜(p_j) ≥ abs(lc)·max(1, abs z) ≥ abs z. For a root z of p, abs(z − bL) ≤ B and abs(z − bL − 2B − 1) ≤ B, so 2B + 1 ≤ 2B. The route is the filer's.
+Route. Put B = G(r) and L = 3B + 1. Then G′(r) ≥ G(G(r)) ≥ (B + 2)³ ≥ (r + 1)·L, as B ≥ r. Suppose the values p(i), i < G′(r), are all powerful outside D = c·lc(p)·disc(p). One of the r + 1 blocks [bL, (b + 1)L) with b ≤ r contains no integer root of p. For j ∈ {0, 2B + 1}, the translate p_j(X) = p(X + bL + j) is primitive, with the same degree, leading coefficient and discriminant (Tau Ceti `Polynomial.discr_comp_X_add_C`). Its values at i < B are values of p in that block, nonzero and powerful outside D. By (R3)_G, 𝓜(p_j) ≤ B, so every complex root of p_j has absolute value at most B, as 𝓜(p_j) ≥ abs(lc)·max(1, abs z) ≥ abs z. For a root z of p, abs(z − bL) ≤ B and abs(z − bL − 2B − 1) ≤ B, so 2B + 1 ≤ 2B. The route is the source's.
 
 *Needs:* 1.2, 5.1, 7.1; Tau Ceti `Polynomial.discr_comp_X_add_C`; Mathlib `Polynomial.card_roots'`, `Polynomial.mahlerMeasure_eq_leadingCoeff_mul_prod_roots`.
 
@@ -488,7 +488,7 @@ Route. f is primitive with lc(f) = 1 and disc(f) ≠ 0. Powerful values are powe
 
 ### 8.2 Sequences whose squares have second differences 2
 
-Prove: for every M ≥ G(2) and every x : ℕ → ℤ with x(i + 2)² − 2·x(i + 1)² + x(i)² = 2 whenever i + 2 < M, there is c ∈ ℤ with x(i)² = (i + c)² for all i < M. In particular, if G(2) ≥ 2 and x, a ∈ ℤ are such that (x + i)² + a is a square for every i < G(2), then a = 0.
+Prove: let M ≥ G(2), and let x : ℕ → ℤ be such that the squares x(0)², …, x(M − 1)² have all their second differences equal to 2, that is, x(i)² − 2·x(i + 1)² + x(i + 2)² = 2 for each i with i + 2 < M. Then some c ∈ ℤ has x(i)² = (i + c)² for every i < M. In particular, let G(2) ≥ 2, and let x, a ∈ ℤ be such that every one of (x + i)², i < G(2), becomes a square when a is added; then a = 0. The condition G(2) ≥ 2 always holds here (the first Check gives G(2) ≥ 5); it is kept for agreement with the source, whose second form takes the larger of its run bound and 2 as the length.
 
 Route. For M ≤ 1 take c = x(0). For M ≥ 2, induction gives x(i)² = i² + a·i + b for i < M, with a = x(1)² − x(0)² − 1 and b = x(0)². If a² ≠ 4b, X² + aX + b is monic and separable with square, hence powerful, values at all i < M, against 8.1 at r = 2. So a² = 4b, a = 2c and b = c². For the second form, y_i² = (x + i)² + a satisfies the recurrence, so (x + i)² + a = (i + c)² for i = 0 and 1. Hence x = c and a = 0.
 
@@ -499,13 +499,13 @@ Route. For M ≤ 1 take c = x(0). For M ≥ 2, induction gives x(i)² = i² + a�
 - 6², 23², 32², 39² have second differences 2 (493, 495, 497) and are not of the form (i + c)². So every G with (R4)_G has G(2) ≥ 5. The quadratic is X² + 492X + 36, with discriminant 492² − 144 ≠ 0.
 - x(i) = i + 7 satisfies the recurrence with c = 7.
 
-(AAC26, FS/SquareValues.lean; FC/BuchiBridge.lean (the second form is the formal-conjectures statement of Büchi's problem); P5/CSV/Corollaries.lean, AddGt.lean.)
+(AAC26, FS/BuchiProblem.lean; FC/BuchiBridge.lean (the second form is the formal-conjectures statement of Büchi's problem); P5/CSV/Corollaries.lean.)
 
 ### 8.3 Power values
 
 Prove: for r ≥ 1 and f ∈ ℤ[X] monic of degree r such that f(i) is the r-th power of an integer for every i < G(r), f = (X + c)^r for some c ∈ ℤ.
 
-Route. For r = 1 there is nothing to prove. Write f = ∏ g_k^(e_k) with distinct monic irreducible g_k ∈ ℤ[X] (Gauss's lemma), and let g = ∏ g_k, monic with disc(g) ≠ 0. If deg g = 1, then f = (X + c)^r. Otherwise every e_k < r. Let i < G(r) with g(i) ≠ 0, and let ℓ divide g(i) exactly once. Then exactly one g_k(i) is divisible by ℓ, exactly once, so ord_ℓ f(i) = e_k is not a multiple of r, although f(i) ≠ 0 is an r-th power. So every g(i) with i < G(r) is powerful (0 included), hence powerful outside disc(g), against (R4)_G for g with c = 1. The route is the filer's.
+Route. For r = 1 there is nothing to prove. Write f = ∏ g_k^(e_k) with distinct monic irreducible g_k ∈ ℤ[X] (Gauss's lemma), and let g = ∏ g_k, monic with disc(g) ≠ 0. If deg g = 1, then f = (X + c)^r. Otherwise every e_k < r. Let i < G(r) with g(i) ≠ 0, and let ℓ divide g(i) exactly once. Then exactly one g_k(i) is divisible by ℓ, exactly once, so ord_ℓ f(i) = e_k is not a multiple of r, although f(i) ≠ 0 is an r-th power. So every g(i) with i < G(r) is powerful (0 included), hence powerful outside disc(g), against (R4)_G for g with c = 1. The route is the source's.
 
 *Needs:* 1.2, 7.2; Mathlib `Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map`, `UniqueFactorizationMonoid.factors`.
 
@@ -514,7 +514,7 @@ Route. For r = 1 there is nothing to prove. Write f = ∏ g_k^(e_k) with distinc
 - f = X²(X + 1) with r = 3: g = X(X + 1), e = (2, 1), both < 3.
 - f = (X + 3)^r takes r-th power values everywhere.
 
-(AAC26, FS/MonicPowerValues.lean; P5/CSV/EqOrLtCoeff.lean, HpPrime.lean.)
+(AAC26, FS/MonicPowerValues.lean; P5/CSV/EqOrLtCoeff.lean, InjectiveAlgebraMap.lean (the separable monic g with g ∣ f ∣ g^r).)
 
 ### 8.4 Square values of separable polynomials
 
@@ -523,7 +523,7 @@ Let G′ ≥ G with G′(r) ≥ r + 1 for every r; a G′ lifting G is an instan
 - (a) For r ≥ 1 and f ∈ ℚ[X] separable of degree r, the values f(0), …, f(G′(r) − 1) are not all squares in ℚ.
 - (b) For g ∈ ℚ[X] separable of degree 3 and a, b ∈ ℚ with b ≠ 0, the values g(a + bi), i < G′(3), are not all squares in ℚ.
 
-Route. (a) Write f = λ·g₀ with g₀ ∈ ℤ[X] primitive, and λ = c·s² with c a squarefree integer and s ∈ ℚ^× (Mathlib `IsFractionRing.exists_sq_mul_squarefree`). If every f(i) with i < G′(r) is a square in ℚ, then every c·g₀(i) is a square in ℤ (Mathlib `Rat.isSquare_intCast_iff`). A prime ℓ dividing c then divides every such g₀(i). If ℓ > r, the r + 1 ≤ G′(r) residues 0, …, r would be roots modulo ℓ of g₀, which is nonzero modulo ℓ and of degree at most r. So c divides r!. By 1.2(d) every g₀(i) is powerful outside c, hence outside c·lc(g₀)·disc(g₀) (1.2(b)). g₀ is primitive of degree r with disc(g₀) ≠ 0 (Tau Ceti `TauCeti.discr_C_mul`), and G(r) ≤ G′(r), against (R4)_G. (b) Apply (a) to g(a + bX), separable of degree 3. The route is the filer's.
+Route. (a) Write f = λ·g₀ with g₀ ∈ ℤ[X] primitive, and λ = c·s² with c a squarefree integer and s ∈ ℚ^× (Mathlib `IsFractionRing.exists_sq_mul_squarefree`). If every f(i) with i < G′(r) is a square in ℚ, then every c·g₀(i) is a square in ℤ (Mathlib `Rat.isSquare_intCast_iff`). A prime ℓ dividing c then divides every such g₀(i). If ℓ > r, the r + 1 ≤ G′(r) residues 0, …, r would be roots modulo ℓ of g₀, which is nonzero modulo ℓ and of degree at most r. So c divides r!. By 1.2(d) every g₀(i) is powerful outside c, hence outside c·lc(g₀)·disc(g₀) (1.2(b)). g₀ is primitive of degree r with disc(g₀) ≠ 0 (Tau Ceti `TauCeti.discr_C_mul`), and G(r) ≤ G′(r), against (R4)_G. (b) Apply (a) to g(a + bX), separable of degree 3. The route is the source's.
 
 *Needs:* 1.2, 7.2; Mathlib `IsFractionRing.exists_sq_mul_squarefree`, `Rat.isSquare_intCast_iff`, `Polynomial.card_roots'`; Tau Ceti `TauCeti.discr_C_mul`.
 
@@ -533,13 +533,13 @@ Route. (a) Write f = λ·g₀ with g₀ ∈ ℤ[X] primitive, and λ = c·s² wi
 - f = (X + 1)² is not separable and takes square values everywhere; 8.5 treats it.
 - λ = 12 = 3·2² gives c = 3.
 
-(AAC26, FS/SeparableSquareValues.lean, CubicSquareProgressions.lean; P5/CSV/InjectiveAlgebraMap.lean, SeparableEvalComp.lean.)
+(AAC26, FS/SeparableSquareValues.lean, CubicSquareProgressions.lean; P5/CSV/HpPrime.lean, SeparableEvalComp.lean.)
 
 ### 8.5 Square values of non-squares
 
 Prove: let M : ℕ → ℕ be monotone and such that, for every r ≥ 1, no separable f ∈ ℚ[X] of degree r takes square values at all of 0, …, M(r) − 1. Then for every r and every f ∈ ℚ[X] of degree at most r that is not a square in ℚ[X], the values f(0), …, f((r + 1)(M(r) + 1) − 1) are not all squares in ℚ.
 
-Route. A counterexample f is nonzero, as 0 is a square. Write f = e²·t with t squarefree (Mathlib `exists_sq_mul_squarefree`). One of the r + 1 blocks [b(M(r) + 1), (b + 1)(M(r) + 1)) contains no root of e, and on it t takes square values. If t is constant, f is a square in ℚ[X]. Otherwise t is separable of degree r′ ∈ [1, r], and its translate by b(M(r) + 1) takes square values at 0, …, M(r), against the hypothesis at r′, since M(r′) ≤ M(r). The route is the filer's.
+Route. A counterexample f is nonzero, as 0 is a square. Write f = e²·t with t squarefree (Mathlib `exists_sq_mul_squarefree`). One of the r + 1 blocks [b(M(r) + 1), (b + 1)(M(r) + 1)) contains no root of e, and on it t takes square values. If t is constant, f is a square in ℚ[X]. Otherwise t is separable of degree r′ ∈ [1, r], and its translate by b(M(r) + 1) takes square values at 0, …, M(r), against the hypothesis at r′, since M(r′) ≤ M(r). The route is the source's.
 
 *Needs:* 8.4; Mathlib `exists_sq_mul_squarefree`, `PerfectField.separable_iff_squarefree`.
 
@@ -548,14 +548,16 @@ Route. A counterexample f is nonzero, as 0 is a square. Write f = e²·t with t 
 - r = 0: f is a non-square constant, and f(0) is not a square.
 - f = X²(X + 2): e = X, t = X + 2.
 
-(AAC26, FS/SquareValues.lean; P5/CSV/Corollaries.lean.)
+(AAC26, FS/SquareValues.lean; P5/CSV/AddGt.lean.)
 
 ### 8.6 Büchi sequences
 
-Define, for x ∈ ℤ and M ≥ 2, a *Büchi sequence of length M for x* to be a map u : ℕ → ℤ such that u(i) is a square for every i < M, u(1) − u(0) = 2x + 1, and u(i + 2) − 2·u(i + 1) + u(i) = 2 whenever i + 2 < M. Prove: for every M ≥ max(G(2), 2) and all x, y, z ∈ ℤ,
+Define, for x ∈ ℤ and M ≥ 2, a *Büchi sequence of length M for x* to be a map u : ℕ → ℤ such that u(i) is a square for every i < M, u(1) − u(0) = 2x + 1, and u(i + 2) − 2·u(i + 1) + u(i) = 2 whenever i + 2 < M. Prove: let M ≥ max(G(2), 2) and x, y, z ∈ ℤ. Then
 
-- (a) y = x² if and only if some Büchi sequence u of length M for x has u(0) = y;
-- (b) xy = z if and only if there are Büchi sequences u, v, w of length M for x + y, x and y with u(0) = v(0) + w(0) + 2z.
+- (a) y = x² exactly when y = u(0) for some Büchi sequence u of length M for x;
+- (b) the product xy equals z exactly when three Büchi sequences of length M, u for x + y, v for x and w for y, can be chosen with u(0) − v(0) − w(0) = 2z.
+
+Under (R4)_G the maximum is G(2), since G(2) ≥ 5 (8.2); it is kept for agreement with the source, which states the length max(M_C(2), 2).
 
 Route. (a) If y = x², take u(i) = (x + i)². Conversely, write u(i) = s(i)² for i < M. By 8.2 there is c with u(i) = (i + c)² for i < M, so 2x + 1 = u(1) − u(0) = 2c + 1, c = x and u(0) = x². (b) Büchi sequences for x + y, x and y exist, and by (a) their values at 0 are (x + y)², x² and y². So the condition reads (x + y)² = x² + y² + 2z. The route is the source's; the source states (b) for the single length max(M_C(2), 2), and it holds for every M ≥ max(G(2), 2).
 
@@ -643,7 +645,7 @@ Route. Let K = ℚ(a, b, x, y) ⊆ F, of degree e ≤ d; heights do not change. 
 - n·h(x) = h(t/a) ≤ h(t) + h(a) and n·h(y) = h((1 − t)/b) ≤ h(t) + log 2 + h(b). With μ = max(h(x), h(y)), n·μ ≤ (R_d/2)·(1 + σ).
 - σ ≤ β + 2μ with β = h(a) + h(b), so μ·(n − R_d) ≤ (R_d/2)·(1 + β). As n − R_d ≥ (R_d·g(d) + 1)(1 + β), μ ≤ R_d/(2(R_d·g(d) + 1)) < 1/g(d).
 
-If x or y is not a root of unity, μ ≥ 1/g(d), a contradiction. The route is the filer's.
+If x or y is not a root of unity, μ ≥ 1/g(d), a contradiction. The route is the source's.
 
 *Needs:* 3.4, 4.3; ExplicitConsequencesOfAbc §1.1(c), §2.3; Mathlib `IntermediateField.adjoin`, `IsOfFinOrder`.
 
@@ -676,7 +678,7 @@ Route. (a) 10.1 with a = b = 1, as h(1) = 0. (b) Q(1, K) gives Q(1, exp(L)) (Exp
 
 Prove: if N(e, 1, A₅(e, 0)) holds for every e ≥ 1, where A₅(e, 0) = T₂(5000·2^e) (ExplicitConsequencesOfAbc §2.1), then 10.1 and 10.2(a) hold with A(e) = T₂(5000·2^e) for 0 ≤ e ≤ d, c = c_disc and g = g_B for the B of 4.1. This is the source's published constant.
 
-Route. 3.4 gives the discriminant bound with c_gen ≤ c_disc, and 4.2(a) with 4.1 gives the gap g_B. Smaller constants follow by substitution: c = c_gen, and the gap of 4.2(b) or of ClassicalArithmeticCompletion §6.60.
+Route. 3.4 gives the discriminant bound with c_gen ≤ c_disc, and 4.2(a) with 4.1 gives the gap g_B. Smaller constants follow by substitution: c = c_gen, and g(d) = d/λ(d) from 4.2(b), or g(d) = d/log(1 + 1/(4e·d²)) from ClassicalArithmeticCompletion §6.49 with the non-integral case of 4.2(b) (see 4.2). ClassicalArithmeticCompletion §6.60 supplies no g(d) by itself, as it gives no gap in degrees 1 and 2.
 
 *Needs:* 3.4, 4.1, 4.2, 10.1, 10.2; ExplicitConsequencesOfAbc §2.1.
 
@@ -726,7 +728,7 @@ Stated elsewhere and used here, not restated:
 
 For comparison only:
 
-- ClassicalArithmeticCompletion §6.49 and §6.60 (Dobrowolski's bounds) give sharper height gaps than 4.2.
+- ClassicalArithmeticCompletion §6.49 (Dobrowolski's house bound), with the non-integral case of 4.2(b), gives a sharper gap than 4.2 in every degree; §6.60 (Dobrowolski's bound for the Mahler measure) gives a gap in each fixed degree at least 3 and none in degrees 1 and 2.
 - HeightsAndUnits §1.3 owns Kronecker's theorem and the ineffective height gap in bounded degree. 4.2 gives explicit gaps, by another route.
 - EllipticCurves Layer 8 derives asymptotic Fermat over ℤ from Szpiro's conjecture (Tau Ceti `TauCeti.AlgorithmicSzpiroConjecture.asymptoticFermat`). 10.2(b) derives it from Q(1, K) with an explicit bound.
 - LogicAndDefinabilityInNumberTheory §4.15–§4.16 (the MRDP theorem and Hilbert's tenth problem). The definability remark of 8.6 is not a claim about decidability.
@@ -766,7 +768,7 @@ Neighbouring vocabulary: "admissible" in ExplicitConsequencesOfAbc §3.3 is info
 - `Mathlib/Algebra/Group/Even.lean`: `IsSquare`; used in Layers 1 and 8.
 - `Mathlib/GroupTheory/OrderOfElement.lean`: `IsOfFinOrder`; used in 4.2 and Layer 10.
 - `Mathlib/NumberTheory/FLT/Basic.lean`: `FermatLastTheoremFor`, `FermatLastTheoremWith`; used in 10.1 and 10.2.
-- `Mathlib/RingTheory/Polynomial/GaussLemma.lean`: `Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map`; used in 7.1 and 8.3.
+- `Mathlib/RingTheory/Polynomial/GaussLemma.lean`: `Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map`, used in 7.1; `Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map`, used in 8.3.
 - `Mathlib/RingTheory/UniqueFactorizationDomain/Defs.lean`: `UniqueFactorizationMonoid.factors`; used in 8.3.
 - `Mathlib/Data/Nat/Factorization/Defs.lean`: `Nat.factorization`; used in 1.1.
 - `Mathlib/RingTheory/DedekindDomain/Ideal/Lemmas.lean`: `IsDedekindDomain.HeightOneSpectrum`; used in Conventions and 6.1.

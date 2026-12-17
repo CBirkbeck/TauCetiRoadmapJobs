@@ -74,7 +74,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "FS/PowerfulValues.lean (powerful integers, 0 included); P5/CSV/SquareValueTests.lean"
+      "where": "FS/PowerfulValues.lean (powerful integers, 0 included); P5/CSV/CorollariesCondition2.lean (powerful outside D), CoprimeConditionCondition.lean and HpPrime.lean (the square case of (d))"
      },
      "prerequisites": [
       "target:1.1",
@@ -157,7 +157,7 @@
       {
        "name": "all_one_full",
        "kind": "degenerate",
-       "statement": "p = q = r = 1: the exponent −2 − 3ε is negative."
+       "statement": "p = q = r = 1: the exponent −2 − 3ε is negative and the bound says nothing, as X ≥ 2 and K ≥ 2^(−ε)."
       }
      ]
     },
@@ -600,7 +600,7 @@
       {
        "name": "iterate_99",
        "kind": "characterisation",
-       "statement": "G^[99] lifts G."
+       "statement": "G^[99] lifts G; G^[2] does not, as G^[99](b) = G^[97](G^[2](b)) > G^[2](b) at every b."
       }
      ]
     },
@@ -781,7 +781,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "P5/CSV/NaiveHeightLE.lean, MaxIterateOne.lean, RangeMemRange.lean"
+      "where": "P5/CSV/NaiveHeightLE.lean, MaxIterateOne.lean"
      },
      "prerequisites": [
       "target:5.1",
@@ -819,7 +819,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "P5/CSV/CorollariesCondition2.lean, FinrankHcount.lean, SquareValueTests.lean"
+      "where": "P5/CSV/CorollariesCondition2.lean, RangeMemRange.lean (the bound of N_(P_J)(x)), FinrankHcount.lean, SquareValueTests.lean"
      },
      "prerequisites": [
       "target:5.1",
@@ -876,7 +876,7 @@
       "mathlib:Polynomial.leadingCoeff_le_mahlerMeasure",
       "mathlib:Polynomial.IsPrimitive",
       "mathlib:PerfectField.separable_iff_squarefree",
-      "mathlib:Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map",
+      "mathlib:Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map",
       "tauceti:TauCeti.primitiveMinpoly"
      ],
      "api": [
@@ -996,14 +996,14 @@
      "id": "8.2",
      "kind": "theorem",
      "name": "exists_sq_eq_add_sq_of_secondDiff",
-     "statement": "Under (R4)_G: for M ≥ G(2) and x : ℕ → ℤ with x(i + 2)² − 2x(i + 1)² + x(i)² = 2 for i + 2 < M, there is c ∈ ℤ with x(i)² = (i + c)² for i < M. If G(2) ≥ 2 and (x + i)² + a is a square for all i < G(2), then a = 0.",
+     "statement": "Under (R4)_G: let M ≥ G(2) and x : ℕ → ℤ with every second difference x(i)² − 2x(i + 1)² + x(i + 2)², i + 2 < M, equal to 2; then some c ∈ ℤ has x(i)² = (i + c)² for every i < M. Second form: with G(2) ≥ 2 (always true, as G(2) ≥ 5; kept as in the source), if adding a to each (x + i)², i < G(2), gives a square, then a = 0.",
      "hypotheses": [
       "G with (R4)_G",
       "M ≥ G(2)"
      ],
      "locator": {
       "source": "AAC26",
-      "where": "FS/SquareValues.lean; FC/BuchiBridge.lean (the second form); P5/CSV/Corollaries.lean, AddGt.lean"
+      "where": "FS/BuchiProblem.lean; FC/BuchiBridge.lean (the second form); P5/CSV/Corollaries.lean"
      },
      "prerequisites": [
       "target:1.2",
@@ -1040,7 +1040,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "FS/MonicPowerValues.lean; P5/CSV/EqOrLtCoeff.lean, HpPrime.lean"
+      "where": "FS/MonicPowerValues.lean; P5/CSV/EqOrLtCoeff.lean, InjectiveAlgebraMap.lean (the separable monic g with g ∣ f ∣ g^r)"
      },
      "prerequisites": [
       "target:1.2",
@@ -1078,7 +1078,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "FS/SeparableSquareValues.lean, CubicSquareProgressions.lean; P5/CSV/InjectiveAlgebraMap.lean, SeparableEvalComp.lean"
+      "where": "FS/SeparableSquareValues.lean, CubicSquareProgressions.lean; P5/CSV/HpPrime.lean, SeparableEvalComp.lean"
      },
      "prerequisites": [
       "target:1.2",
@@ -1123,7 +1123,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "FS/SquareValues.lean; P5/CSV/Corollaries.lean"
+      "where": "FS/SquareValues.lean; P5/CSV/AddGt.lean"
      },
      "prerequisites": [
       "target:8.4",
@@ -1148,7 +1148,7 @@
      "id": "8.6",
      "kind": "definition",
      "name": "IsBuchiSequence",
-     "statement": "For x ∈ ℤ and M ≥ 2, a Büchi sequence of length M for x is u : ℕ → ℤ with u(i) a square for i < M, u(1) − u(0) = 2x + 1 and u(i + 2) − 2u(i + 1) + u(i) = 2 for i + 2 < M. Under (R4)_G, for M ≥ max(G(2), 2) and x, y, z ∈ ℤ: (a) y = x² iff some Büchi sequence u of length M for x has u(0) = y; (b) xy = z iff there are Büchi sequences u, v, w of length M for x + y, x, y with u(0) = v(0) + w(0) + 2z.",
+     "statement": "For x ∈ ℤ and M ≥ 2, a Büchi sequence of length M for x is u : ℕ → ℤ with u(i) a square for i < M, u(1) − u(0) = 2x + 1 and u(i + 2) − 2u(i + 1) + u(i) = 2 for i + 2 < M. Under (R4)_G, let M ≥ max(G(2), 2) (the maximum is G(2), kept as in the source) and x, y, z ∈ ℤ: (a) y = x² exactly when y = u(0) for some Büchi sequence u of length M for x; (b) xy = z exactly when Büchi sequences of length M, u for x + y, v for x and w for y, can be chosen with u(0) − v(0) − w(0) = 2z.",
      "hypotheses": [
       "G with (R4)_G for the theorems",
       "M ≥ max(G(2), 2)"
