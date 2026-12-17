@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicCoefficientsAndComparisonsPartII~14",
+  "head": "87687894197b4d2f57b345e56904a297340a60d5",
+  "pr": 6668,
+  "folder": "AdicCoefficientsAndComparisonsPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 18 changed lines since 05dde72. Checked the rewritten 0.6 against SchemeAndStackFoundations 4.12a and Stacks 0815/081R, the new 4.12 citation of 1.6 against Stacks 052A, the scope and contract sentences, and the affected passages 0.7, 1.6, 5.6. Seeded sample: 5.6 falls in affected text (temkin17 Theorem 4.2.1 read); the other fourteen are untouched and unaffected. 7 source locators read; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with only the two sorry warnings. One small correction (finite presentation in 1.6 comes from Stacks 052A, not from 4.12), one format note (leftover Dependencies item).",
+  "text": "36b28552b8cab3b3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "87687894197b4d2f57b345e56904a297340a60d5",
+   "head": "25868a8b3a3041a33743200923648ed5c4962b80",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "AdicCoefficientsAndComparisonsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
