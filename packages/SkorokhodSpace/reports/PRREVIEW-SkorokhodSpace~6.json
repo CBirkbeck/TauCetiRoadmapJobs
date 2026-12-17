@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SkorokhodSpace~6",
+  "head": "d59ab1d6ebfddbd028b3931ae057c0a2e390d583",
+  "pr": 6683,
+  "folder": "SkorokhodSpace",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 290 changed lines since 36dba3e. Checked the new sections 2.8-2.10 and 3.5, their nine Lean declarations and the edited overview, conventions, dependency and scope lines; adversarial table with computed values for every added statement and Check; Suggested.lean elaborates (sorry the only warning), #check of the nine new declarations compared with the README; dependency check 0 problems; record comparison: no layer or item removed. Of the seeded sample only 3.5 lies in the change; Ethier-Kurtz is not legally readable, so its 31 new locators are under Not verifiable and flagged to the human reviewers. Automatic checks: TeX hit set aside (inside a code span); undeclared backticked names and the inherited imports are format notes.",
+  "text": "bc7bb74e8cd0edf2",
+  "supplier_gaps": "add"
+ }
+}
