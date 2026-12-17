@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicGaloisRepresentations~25",
+  "head": "9c7425641623238fe38e7d613b3caadea62ce46f",
+  "pr": 6704,
+  "folder": "AutomorphicGaloisRepresentations",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 12 changed lines since 2eed295. Six lines add PhiGammaModulesAndIwasawaCohomology §6.4a to citations of §§6.0–6.1; checked against that supplier at this head, against Berger-Wach-2004 Thm III.4.4 and Cor III.4.5 (p. 22), with computed instances (Q_p(-1); p=2 with ramified coefficients; T against pT). 11 cross-roadmap citations resolved; depcheck 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry the only warning. Folder and supplier unchanged since the previous review's head; its small correction C01 (prose of §5.2 names only §§6.0–6.1) is not repaired and is carried over. No seeded sample target lies in changed or affected text. One ownership question on untouched text for the human reviewers.",
+  "text": "d200114c2fc55138",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9c7425641623238fe38e7d613b3caadea62ce46f",
+   "head": "7edeebf174d8d4f6970ddbb41b03a528f96f14d1",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "AutomorphicGaloisRepresentations"
+   ],
+   "corrections": true,
+   "onto": "9d70f0301c612386ca251332686f3a0b142f1259"
+  }
+ }
+}
