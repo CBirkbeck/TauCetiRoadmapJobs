@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~112",
+  "head": "108139c0124f6e1ef59ef65f9bfd19fc022220c5",
+  "pr": 6794,
+  "folder": "GeometricTopology",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 4c201a8. Checked: both previous findings against this head (R01 mutual supplier citations with AlgebraicTopology and CotangentLagrangian, R02 missing symmetry-of-F relation in 9.3.1, re-read in Bakalov-Kirillov 4.7) - neither repaired; the 7 cross-roadmap citations of the added sections resolved again; scope check made in full (venues of Bakalov-Kirillov and Gilmer-Masbaum verified); pull request text against the head; automatic checks all passed (one inherited supplier gap); dependency check 40 roadmaps, 141 edges, 0 problems; Suggested.lean elaborates with sorry warnings only. The seeded sample falls in no changed passage.",
+  "text": "cc7a53c904214d78",
+  "supplier_gaps": "add"
+ }
+}
