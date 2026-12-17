@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TopologicalQuantumOrderAndSpectralStability~2",
+  "head": "9684c7a93099b54e32f6c79e9ea0ffc175473a9f",
+  "pr": 6798,
+  "folder": "TopologicalQuantumOrderAndSpectralStability",
+  "date": "2026-12-17",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets checked against arXiv:1001.0344v1 (Theorem 1, sections 2-7); Bravyi-Poulin-Terhal arXiv:0909.5200 read for the geometric bound; supplier sections resolved in QuantumErrorCorrection (main), OperatorAlgebraDynamics (this head) and FiniteGroupLatticeAnyons (open head). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry only; one-tactic probes run (two declarations close with one Mathlib lemma); the spectral-band headline was written against the pins as a trial and elaborates. Findings: headline absent from Suggested.lean; double ownership and a definitional cycle with OperatorAlgebraDynamics D9; unstated and mis-sourced geometric bound in 1.2; unowned code distance in 1.2.",
+  "text": "3b1736d1a8464814",
+  "supplier_gaps": "add"
+ }
+}
