@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InductionRestriction~20",
+  "head": "9fa97cc8c285fb351548931ab39fc355829a8a75",
+  "pr": 6696,
+  "folder": "RepresentationTheory/InductionRestriction",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 102 changed lines since 2eed295. Checked the new §6.2 (statement, rewritten route through Tau Ceti's degree-zero theorem, both Checks recomputed on S3; trivial group and C2 instances), the §5.2 record line, the supplier-contract additions and cliffordObstruction_eq_native; 12 declarations opened at the pins by #check, a probe statement of §6.2 elaborated; Suggested.lean elaborates with 13 sorry warnings only; dependency check 38 roadmaps, 135 edges, 0 problems; automatic checks all passed. Previous R01 is deferred (D01 stands); previous C01 and C02 repaired; C03 and N01 are untouched-text remarks. Seeded sample falls in changed text only at §6.2, whose source Deligne 1973 is uncertified and not verifiable. The branch tip has moved past this head, changing only ZerosOfLFunctions.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "After this part merges, Brauer's theorem in degree zero has two owners on `main`: §6.2 here and BaseChangeAndGaloisRepresentationsForUnitaryGroups 10.0a",
+    "where": "BaseChangeAndGaloisRepresentationsForUnitaryGroups 10.0a and its ownership paragraph cite InductionRestriction §6.2",
+    "raised": "PRREVIEW-InductionRestriction~19"
+   }
+  ],
+  "text": "073b0afb7c7bdda3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9fa97cc8c285fb351548931ab39fc355829a8a75",
+   "head": "9fa97cc8c285fb351548931ab39fc355829a8a75",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
