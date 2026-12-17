@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-UniversalAbelianTensorFactorizations~1",
+  "head": "55c9e68c7c6d166a6248311a09abf85b2a6fcd3b",
+  "pr": 6766,
+  "folder": "UniversalAbelianTensorFactorizations",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 5,
+  "notes": "Full review. All nine sampled sections checked against Terenzi arXiv:2401.13583v1 (Thm 1.2, Def 1.8, Prop 1.10, Lemma 1.13, Props 2.5, 3.4, Cors 3.8-3.9, Props 4.3, 4.6, Section 6) and Galindo-Rowell-Ruan arXiv:2611.27972v2 (Section 5.3, Prop 5.5); Mathlib RightFreyd, Homotopy, SerreClass.Localization, Simple opened at the pin; Freyd 1966 not readable. Suggested.lean elaborates with no warning; dependency check 0 problems; automatic checks: TeX subscripts only (real, a format note). One finding: Suggested.lean states no headline theorem although the free-hull universal property is statable at the pin (scratch statement elaborated).",
+  "text": "c8d027feaef9b248",
+  "supplier_gaps": "add"
+ }
+}
