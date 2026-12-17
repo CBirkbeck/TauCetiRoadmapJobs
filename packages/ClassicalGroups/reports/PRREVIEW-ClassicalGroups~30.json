@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalGroups~30",
+  "head": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+  "pr": 6701,
+  "folder": "RepresentationTheory/ClassicalGroups",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 146 changed lines since ecfde0d. Both findings of the previous review are repaired (6.6a-6.6b now record theorems the pinned Tau Ceti proves, with the declarations named; the scope no longer claims them). Checked every clause of 6.6a-6.6b against the eleven pinned declarations and by exact computation (n=2 by hand, k=n=3 by machine: all true); the seeded sample where it falls in the change (4.2 Needs, 6.6a, 6.6b) with locators in molev2002, Molev's Yangian survey, MNO and Caracciolo-Sokal-Sportiello (Howe-Umeda and Capelli 1887 paywalled, not read); the README at the merge base as the record (nothing removed); ownership against the pinned libraries, main and open pull requests; dependency check (0 problems); elaboration (exit 0, sorry warnings only); automatic checks (all passed); the description. Small corrections: the description still calls this README byte-identical to #3027's and does not say the two sections are not targets; #3027 adds the same ids with other text; two on untouched text (0.4, 6.6). One format note.",
+  "text": "aa16cf4ee93d16c6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+   "head": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
