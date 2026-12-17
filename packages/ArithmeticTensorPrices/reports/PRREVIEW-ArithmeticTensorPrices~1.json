@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~1",
+  "head": "01c16099abddbdf5558d9b308523bc5edb3cbb34",
+  "pr": 6881,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Checked the seeded sample of 15 targets (2.4, 3.1, 3.4, 4.2, 5.1, 5.2, 6.1, 7.1, 7.3, 8.2, 8.4, 8.5, 9.2, 11.3, 12.3) against ATG and ACT at their locators where they cite one, with every Check recomputed. All ten headline theorems were recomputed and compared with their Lean statements; a one-tactic padding probe closes none of them. Suggested.lean elaborates against the pins with sorry as the only warning; there is no set_option and no sorried data. The depcheck reports 38 roadmaps, 136 edges and 0 problems. All 24 cross-roadmap section ids and the Tau Ceti declarations of the supplier contracts were resolved at the pins. The overlap audit found no object owned twice. The pull-request text agrees with the head, and a shared-wording scan against the sources finds only bibliographic titles. Of the automatic checks, the gate passed, three citation-scan names and five signature leads were set aside as false positives, and the overlap and library-match scans were empty. Two small corrections: the k-dependent alphabet in the 7.1 Check, and two scope items handed to ArithmeticTensorPricesPartII, which excludes them. One format note: the (Z/17) notation in 1.5. Two questions for the human reviewers: the unrefereed sources, and the structural parallel with OAI26lib.",
+  "text": "601ee5bd13e69667",
+  "supplier_gaps": "add"
+ }
+}
