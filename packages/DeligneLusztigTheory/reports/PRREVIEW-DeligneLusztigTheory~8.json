@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DeligneLusztigTheory~8",
+  "head": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+  "pr": 6701,
+  "folder": "DeligneLusztigTheory",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Earlier findings: R01 (double ownership with FiniteReductiveGroups on main) not repaired; R02, R03, C01, C02, N01 repaired. New R02: the rest of 2.12 (a) and the isometry of 2.12 (b) are proved in pinned Tau Ceti (twisted roots), confirmed by two probes against the pin. Sample: 15 seeded sections; 26 locators read in DudasMichel2015, FulmanGuralnick2012 and Geck2017, all agree; 64 dagger locators and the other sources unreadable. Suggested.lean elaborates with 20 sorry warnings only; one-tactic probe closes none. Dependency check: 0 problems. Automatic checks all passed; 51 cross-roadmap citations resolved.",
+  "text": "543ae7502e2b4b96",
+  "supplier_gaps": "add"
+ }
+}
