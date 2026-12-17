@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StochasticCalculus~20",
+  "head": "fc68a67ea100fb1616f20ddf1362fddf9674f62a",
+  "pr": 6683,
+  "folder": "StochasticCalculus",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 57 changed lines since d59ab1d: previous R01 (mutual supply with MarkovProcesses) repaired, C01 and C02 repaired, C03 carried as a small correction; restated martingale problem, well-posedness and resolvent-density statements of §10.2 checked with computed instances; §3.2 Needs line and Downstream consumers sentence checked against MarkovProcesses §§6.9, 7.5, 10.1; no seeded-sample section is in the diff; the one new locator (Ethier–Kurtz, Corollary 5.3.4) is unreadable; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with 40 sorry warnings only; description checked against the head (two small corrections).",
+  "text": "bc7bb74e8cd0edf2",
+  "supplier_gaps": "add"
+ }
+}
