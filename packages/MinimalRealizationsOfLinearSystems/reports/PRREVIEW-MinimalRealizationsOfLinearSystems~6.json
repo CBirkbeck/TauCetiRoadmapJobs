@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalRealizationsOfLinearSystems~6",
+  "head": "635f4b144131821f6667db153c64411858555452",
+  "pr": 7019,
+  "folder": "MinimalRealizationsOfLinearSystems",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since cb36662. The folder is identical to the head the previous review read. Recomputed the changed first Check of 2.2 by hand (sequence 0,1,0,...; H = [0], H+ = [1]; no A through Fin 0) with the control N = 2, and read it against the Lean signature; opened the three Tau Ceti inputs of the route at the pin; elaboration gives 8 sorry warnings only; depcheck 0 problems; automatic checks all passed. One small correction on the description (it lists PolynomialsOverFiniteFields as changed and SolvingPolynomialEquationsByRadicals as left out; the head does the reverse); one format note on untouched text carried over. Seeded-sample locators lie outside the change and were not re-read.",
+  "text": "0eb52e8b101eaa9f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "635f4b144131821f6667db153c64411858555452",
+   "head": "635f4b144131821f6667db153c64411858555452",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
