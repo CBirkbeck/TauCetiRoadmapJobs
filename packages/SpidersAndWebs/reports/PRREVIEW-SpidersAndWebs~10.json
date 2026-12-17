@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SpidersAndWebs~10",
+  "head": "815df09c67dc545f5ca2860318cb9863a9a5266f",
+  "pr": 6755,
+  "folder": "SpidersAndWebs",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 89 changed lines since 7971f07. Read the added sections 0.5 and 7.4 and the added reference line; of the seeded sample only 7.4 lies in the change (0.3, 7.2, 7.3 read where it relies on them). Checked Snyder-Spencer Def 3.1/Prop 3.2, Sikora-Westbury Def 7.1/Thm 7.2, Kuperberg section 4 and Thm 6.10 against the texts; recomputed circle, bigon, triangle, square and pentagon coefficients (capping) and the box sizes 1,0,1,1,4,10. One finding (P2): 0.5 restates the base change of 0.3 and a basis lemma that Mathlib has (LinearIndependent.of_comp, restrict_scalars, Module.Basis.mk, baseChange; probe example elaborates). Automatic checks all passed; Suggested.lean elaborates with sorry the only warning; depcheck 0 problems.",
+  "text": "7139e5b383f9d7e1",
+  "supplier_gaps": "add"
+ }
+}
