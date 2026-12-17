@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteGroupInvariants~22",
+  "head": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+  "pr": 6701,
+  "folder": "FiniteGroupInvariants",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 31 changed lines since ecfde0d. Checked the new section 10.2a (statement on degenerate and boundary instances, Schur's bound against serre-bounds §2.2 Theorem 2′ p. 9, the route, six Mathlib names at the pin, both Checks recomputed), the consumer clause against HermitianFormsAndLattices on main and at #3027, the contract and reference additions, and the proof fix in Suggested.lean (elaborates, 53 sorry warnings only). Folder unchanged since the previous review; its three small corrections and one format note stand (two on untouched text). Automatic checks all passed; dependency check 0 problems; no seeded-sample target lies in changed or affected text.",
+  "text": "a1888bee803cacb0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+   "head": "74160cd663f8d765d2398ed7bb1a3bc94eb61627",
+   "findings": 2,
+   "lines": 9,
+   "folders": [
+    "FiniteGroupInvariants"
+   ],
+   "corrections": true,
+   "onto": "53bb6563dac13c016c3d85ce73abd19564f897de"
+  }
+ }
+}
