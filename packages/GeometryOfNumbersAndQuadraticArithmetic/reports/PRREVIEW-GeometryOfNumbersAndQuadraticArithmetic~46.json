@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometryOfNumbersAndQuadraticArithmetic~46",
+  "head": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+  "pr": 6701,
+  "folder": "GeometryOfNumbersAndQuadraticArithmetic",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 30 changed lines since ecfde0d. Checked: the previous review's finding (repaired: the hermitian sections and Lean declarations duplicating HermitianFormsAndLattices are removed; the folder is main's text plus citation repairs), all fifteen changed lines (gap tokens replaced by GeometricTopology Layer 4.3.1, resolved on main; nine sharpened Needs lines), sampled sections 2.9 and 3.2 where the change falls (KSS Lemma 3.1 and §3.2 read at their locators), three Mathlib declarations at the pin, the elaboration (21 sorry warnings, no error), the automatic checks (all passed) and the dependency check (0 problems). Two small corrections (description still announces twenty sections here; 2.9.3 Needs) and one format note in untouched text; one licence question for the human reviewers.",
+  "text": "9cf8af6fcb10b77e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "11b3c3e2fa12fa01db2a5efea3f312d7456ed694",
+   "head": "9df4afbe0f926416f58f85fd01cf349003c015ea",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "GeometryOfNumbersAndQuadraticArithmetic"
+   ],
+   "corrections": true
+  }
+ }
+}
