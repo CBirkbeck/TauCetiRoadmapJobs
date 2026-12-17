@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisDuality~32",
+  "head": "9c7425641623238fe38e7d613b3caadea62ce46f",
+  "pr": 6704,
+  "folder": "ArithmeticGaloisDuality",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 91 changed lines since 2eed295. Checked: section D7.6a (a)-(d) and both Checks recomputed; Milne I.4 (P^r_S, Lemma 4.8, Theorem 4.10, Corollary 4.15), Lim Theorem 4.2.6 and Kolster-Movahhedi p. 41 read at their locators (seeded targets Restricted products, Poitou-Tate nine-term sequence and Finiteness, which the change cites); the five cited sections opened, DerivedModuleAlgebra 1.M.1 on main; automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged, elaborates with 12 sorry warnings only. One small correction (the description omits that HeckeIdealsAndTaylorWilesRelations 10.1 on main states the same duality until #3027 merges), two format notes (a page off by one; untouched tower names without namespace).",
+  "text": "fca4cc810bb1b8eb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9c7425641623238fe38e7d613b3caadea62ce46f",
+   "head": "9c7425641623238fe38e7d613b3caadea62ce46f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
