@@ -1,0 +1,1758 @@
+{
+ "roadmap": "EntropyProfilesAndGaussianModelsPartII",
+ "title": "Entropy profiles and Gaussian models, part II",
+ "parent": "EntropyProfilesAndGaussianModels",
+ "summary": "Gaussian models on the entropy profiles of EntropyProfilesAndGaussianModels: a weighted multivariate central limit theorem with quadratic growth, the entropy distance and inner estimate, seed and binary models with the lift identity and the passage of the star axiom to limits, the limit seed model on every countable alphabet, Gaussian geometries over a commutative ring, closed systems realising a column functional (a layer belonging with RealisationOfMatrixRankFunctionalsPartII), the representation theorem under CA, pair, scale and unit, its consequences (laws, relabelling bound, rigidity of ranks of words, equal ranks from equal functionals, the renaming action), represented Gaussian models and the lift limit, weighted copy sums and ultralimit models, multiplicative Følner sequences, power invariance, and power-invariant models as Gaussian geometries over ℚ.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": 1,
+   "title": "A weighted central limit theorem",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "weightedLaw",
+     "statement": "For weights w = (w_c)_(c ∈ S), w_c > 0, Σ_c w_c² = 1, μ_w is the image of μ^(⊗S) under (ξ_c) ↦ Σ_c w_c ξ_c; μ_W is μ_w for the weights of a weighted copy datum W; (W_i) has vanishing weights if max_c w_(i,c) → 0. μ_w is centred with covariance S and ∫ ‖z‖² dμ_w = ∫ ‖z‖² dμ.",
+     "hypotheses": [
+      "μ a Borel probability measure on a finite-dimensional real inner product space E with ∫ ‖z‖² dμ < ∞ and ∫ z dμ = 0; S its covariance"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/OfNormedAddCommGroupContinuous.lean"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModels §4.7",
+      "mathlib:MeasureTheory.Measure.pi",
+      "mathlib:ProbabilityTheory.iIndepFun"
+     ],
+     "api": [
+      {
+       "name": "weightedLaw_covariance",
+       "role": "lemma",
+       "statement": "μ_w is centred with covariance S, so ∫ ‖z‖² dμ_w = tr S."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rademacher_two",
+       "kind": "computation",
+       "statement": "w = (1/√2, 1/√2), μ = (δ_(−1) + δ_1)/2: μ_w = (δ_(−√2) + 2δ_0 + δ_(√2))/4, of variance 1."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "tendsto_weightedLaw_of_vanishingWeights",
+     "statement": "If (W_i) has vanishing weights, then μ_(W_i) → N(0, S) weakly, and ∫ f dμ_(W_i) → ∫ f dN(0, S) for every continuous f with abs(f(z)) ≤ C(1 + ‖z‖²).",
+     "hypotheses": [
+      "μ a Borel probability measure on a finite-dimensional real inner product space E with ∫ ‖z‖² dμ < ∞ and ∫ z dμ = 0; S its covariance",
+      "(W_i) weighted copy data with vanishing weights"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/TendstoGtAtTop.lean, CLM/MemLpStrongDual.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:MathematicalStatisticsAsymptotic §1.2",
+      "tauceti:TauCeti.tendstoInDistribution_sum_of_lindeberg",
+      "tauceti:TauCeti.exists_setLIntegral_le_of_tendsto_lintegral",
+      "tauceti:TauCeti.tendsto_lintegral_of_forall_exists_setLIntegral_le",
+      "mathlib:ProbabilityTheory.multivariateGaussian",
+      "mathlib:MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto",
+      "mathlib:MeasureTheory.tendsto_integral_of_dominated_convergence"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "second_moment_exact",
+       "kind": "computation",
+       "statement": "f(z) = ‖z‖² has ∫ f dμ_(W_i) = tr S for every i."
+      },
+      {
+       "name": "cubic_growth_fails",
+       "kind": "non-example",
+       "statement": "μ on ℝ with density ∝ (1 + abs(z))^(−4): finite variance, ∫ abs(z)³ dμ_W = ∞ for every W."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "weightedLaw_planar_tendsto",
+     "statement": "For E = ℝ² there are p, q, r with p² = S₁₁, pq = S₁₂, q² + r² = S₂₂, and for all of them N(0, S) = γ_(p,q,r); so ∫ f dμ_(W_i) → ∫ f dγ_(p,q,r) for continuous f of at most quadratic growth.",
+     "hypotheses": [
+      "μ a Borel probability measure on a finite-dimensional real inner product space E with ∫ ‖z‖² dμ < ∞ and ∫ z dμ = 0; S its covariance",
+      "E = ℝ² Euclidean",
+      "(W_i) with vanishing weights"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/CastGtNeSec.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:EntropyProfilesAndGaussianModels §10.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degenerate_first",
+       "kind": "computation",
+       "statement": "S₁₁ = 0: p = 0, q = S₂₂^(1/2), r = 0 is admissible."
+      },
+      {
+       "name": "diagonal",
+       "kind": "computation",
+       "statement": "S = [[1, 1], [1, 1]]: p = q = 1, r = 0, and γ_(1,1,0) is the law of (Z, Z)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 2,
+   "title": "The entropy distance and the inner estimate",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "entropyDist",
+     "statement": "For Y, Y′ supported on finite J, e_J(Y, Y′) = (H_J(Y ⊓ Y′) − H_J(Y′))^(1/2) + (H_J(Y ⊓ Y′) − H_J(Y))^(1/2). It is symmetric, vanishes iff Y = Y′, equals (H_J(Y) − H_J(Y′))^(1/2) for Y ≤ Y′, does not depend on J ⊇ supports, is renaming invariant, and its terms are conditional label entropies H(L_Y | L_Y′)^(1/2), H(L_Y′ | L_Y)^(1/2).",
+     "hypotheses": [
+      "N a coordinate alphabet",
+      "Y, Y′ supported on a finite J"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/IoiIicInterIoi.lean"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModels §3.1",
+      "roadmap:EntropyProfilesAndGaussianModels §3.2",
+      "roadmap:EntropyProfilesAndGaussianModels §3.3",
+      "roadmap:ProbabilisticAndMetricNumberTheory §5.1a",
+      "tauceti:TauCeti.labelEntropy_pair_eq_add",
+      "tauceti:TauCeti.condLabelEntropy"
+     ],
+     "api": [
+      {
+       "name": "entropyDist_eq_zero_iff",
+       "role": "lemma",
+       "statement": "e_J(Y, Y′) = 0 iff Y = Y′."
+      },
+      {
+       "name": "entropyDist_of_le",
+       "role": "lemma",
+       "statement": "Y ≤ Y′ gives e_J(Y, Y′) = (H_J(Y) − H_J(Y′))^(1/2)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_bits",
+       "kind": "computation",
+       "statement": "Binary, J = {0, 1}, Y = π_({0}), Y′ = π_({1}): e_J = 2(log 2)^(1/2)."
+      },
+      {
+       "name": "comparable",
+       "kind": "computation",
+       "statement": "Y = π_J, Y′ = ⊤: e_J = (2 log 2)^(1/2)."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "entropyDist_comap_le_of_disagree",
+     "statement": "For finite I ⊆ N and ε > 0 there is δ > 0 such that for every finite J ⊆ N′ and maps A, A′ : Ω(N′) → Ω(N) whose I-coordinates depend only on the J-coordinates and which differ on I for at most a fraction δ of the assignments on J, e_J(A⁻¹Y, A′⁻¹Y) ≤ ε for every Y supported on I.",
+     "hypotheses": [
+      "N, N′ coordinate alphabets",
+      "I ⊆ N finite"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/IoiIicInterIoi.lean, SRI/SetoidComap.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:EntropyAndSourceCoding §1.3",
+      "mathlib:Real.binEntropy",
+      "mathlib:Real.binEntropy_continuous",
+      "mathlib:Setoid.comap"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quarter_disagreement",
+       "kind": "computation",
+       "statement": "A′ flips ω_0 = 1 to 0 when ω_1 = 1 (fraction 1/4): H(L | L′) ≈ 0.477 and H(L′ | L) ≈ 0.347, below Fano's bound h(1/4) ≈ 0.562."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 3,
+   "title": "Seed models",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "IsSeedModel",
+     "statement": "A seed model on N is (M, F, Δ): M a mass-one system over ℚ, F from paths to L² filtrations of M, Δ = (Δ_ℓ)_(ℓ ∈ ℕ) column functionals, with, on nonnegative filtrations: (move) rank Σ_i v_i·(F(g·x_i))_(a_i) = rank Σ_i v_i·(F x_i)_(a_i) for integer v and g ∈ 𝒢; (normal) the Gaussian chain law; (add) F(x + x′) = F x ∗ F x′ on disjoint supports; (prod) step sets of filtrations on disjoint sets are independent; (prime defect) PD(nonnegative, icr_F, Δ). A binary model is a seed model on the binary alphabet. (M, F) represents J for Q if M is a mass-one system over ℚ, F(zero) = const_0 and icr_F(s) = J(s) for Q-admissible s.",
+     "hypotheses": [
+      "N a coordinate alphabet"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/RepresentsColumnFunctional.lean, GM/BinaryGaussianModel.lean"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModels §4.1",
+      "roadmap:EntropyProfilesAndGaussianModels §7.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "roadmap:EntropyProfilesAndGaussianModels §9.1",
+      "roadmap:EntropyProfilesAndGaussianModels §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §13.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §1.3"
+     ],
+     "api": [
+      {
+       "name": "IsRepresentingPair",
+       "role": "definition",
+       "statement": "(M, F) represents J for Q: mass one over ℚ, F(zero) = const_0, icr_F = J on Q-admissible systems."
+      }
+     ],
+     "tests": [
+      {
+       "name": "diag_iff_mean_zero",
+       "kind": "computation",
+       "statement": "For a representing pair, J(Id(x, β)) = Σ_j (m(F x_j) + β_j), so diag holds iff m(F x) = 0 on Q."
+      },
+      {
+       "name": "move_zero_matrix",
+       "kind": "computation",
+       "statement": "(move) with v = (0) gives rank 0 on both sides."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "seedModel_lift_eq",
+     "statement": "For a seed model, x nonnegative on I and ϱ ≥ 0: L^I_ϱ x is nonnegative and F(L^I_ϱ x) = ϱ·F(F(π_I)) ∗ F x.",
+     "hypotheses": [
+      "m = (M, F, Δ) a seed model on a coordinate alphabet N (3.1)",
+      "x a nonnegative filtration on I",
+      "ϱ ≥ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/RepresentsColumnFunctional.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:EntropyProfilesAndGaussianModels §4.2",
+      "roadmap:EntropyProfilesAndGaussianModels §5.3",
+      "roadmap:EntropyProfilesAndGaussianModels §10.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rho_zero",
+       "kind": "computation",
+       "statement": "ϱ = 0: const_0 ∗ F x = F x."
+      },
+      {
+       "name": "lift_of_zero",
+       "kind": "computation",
+       "statement": "x = zero: L^I_ϱ zero = D_ϱ F(π_I), and F(D_ϱ F(π_I)) = ϱ·F(F(π_I))."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "seedModel_gaussianFunctionalAxioms",
+     "statement": "For a seed model, (M, F) represents icr_F for the nonnegative filtrations and GF(nonnegative, icr_F, Δ) holds.",
+     "hypotheses": [
+      "m = (M, F, Δ) a seed model on a coordinate alphabet N (3.1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/RepresentsColumnFunctional.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.3",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "roadmap:EntropyProfilesAndGaussianModels §8.5",
+      "roadmap:EntropyProfilesAndGaussianModels §9.5",
+      "roadmap:EntropyProfilesAndGaussianModels §9.6",
+      "roadmap:EntropyProfilesAndGaussianModels §10.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pair_diagonal",
+       "kind": "computation",
+       "statement": "icr_F(T(x, x, ϑ)) = max(ϑ, 0)."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "star_of_tendsto",
+     "statement": "Along a nontrivial filter, with J_i → J′ pointwise on ℝ^κ and d_i → d′: if eventually, for every ε > 0, some shift subgradient sh of J_i at β₀ and row allocation w of (v, sh) satisfy d_i ≤ E(v, w) + ε, then some sh, w satisfy the subgradient inequality for J′ at β₀ and d′ ≤ E(v, w).",
+     "hypotheses": [
+      "v an integer ρ × κ matrix",
+      "β₀ ∈ ℝ^κ",
+      "a nontrivial filter"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/TendstoFstNormal.lean"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModels §8.2",
+      "mathlib:IsCompact.ultrafilter_le_nhds",
+      "mathlib:Real.continuous_negMulLog"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_row_allocations",
+       "kind": "computation",
+       "statement": "v = (1 1): allocations (λ, 1 − λ), λ ∈ [0, 1], with E continuous and E(0) = 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 4,
+   "title": "From the binary alphabet to other alphabets",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "construction",
+     "name": "dyadicApprox",
+     "statement": "For bin : N × ℕ → ℕ injective, d_k(ω, n) = Σ_(j<k) ω(bin(n, j))·2^(k−1−j), approx_k(ω)(n) = ⌊s(n)·d_k(ω, n)/2^k⌋, x∘A (⊥ for t ≤ 0, comap of x_t for t > 0) and pull_k x = x∘approx_k. Then: approx_k on I reads only B_k(I) = bin(I × [0, k)); pull_k maps nonnegative filtrations on I to nonnegative filtrations on B_k(I) and commutes with sums; approx_k and approx_(k′) (k ≤ k′) differ on I for a fraction ≤ Σ_(n ∈ I) s(n)/2^k; on the mixed alphabet bin(n, j) = Nat.pair (Nat.pair n₁ n₂) j, and each letter has ⌊2^k/s(n)⌋ or ⌈2^k/s(n)⌉ dyadic preimages.",
+     "hypotheses": [
+      "N a coordinate alphabet",
+      "bin : N × ℕ → ℕ injective"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/ApproxDivLeDivRight.lean, PP/Coord.lean, SRI/TendstoGtDist.lean"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModels §1.1",
+      "roadmap:EntropyProfilesAndGaussianModels §1.2",
+      "roadmap:EntropyProfilesAndGaussianModels §4.1",
+      "mathlib:Nat.pair",
+      "mathlib:Nat.pair_eq_pair",
+      "mathlib:Setoid.comap"
+     ],
+     "api": [
+      {
+       "name": "pull_add",
+       "role": "lemma",
+       "statement": "pull_k(x + x′) = pull_k x + pull_k x′."
+      },
+      {
+       "name": "approx_disagree",
+       "role": "lemma",
+       "statement": "approx_k and approx_(k′) differ on I for a fraction at most Σ_(n ∈ I) s(n)/2^k."
+      }
+     ],
+     "tests": [
+      {
+       "name": "size_two_leading_digit",
+       "kind": "computation",
+       "statement": "s(n) = 2: approx_k returns ω(bin(n, 0)) for every k ≥ 1."
+      },
+      {
+       "name": "size_three",
+       "kind": "computation",
+       "statement": "s(n) = 3, k = 2, k′ = 3: one of 8 assignments disagrees, 1/8 ≤ 3/4."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "seedModel_dist_comap_le",
+     "statement": "For a seed model m on N′, a nonnegative filtration x on finite I ⊆ N and ε > 0, there is δ > 0 with d(m.F(x∘A), m.F(x∘A′)) ≤ ε for all J, A, A′ as in 2.2. Route outlined: the input lemma d(m.F x, m.F x′) ≤ T·ε for nonnegative x, x′ agreeing after T ≥ 0 with e_I(x_t, x′_t) ≤ ε.",
+     "hypotheses": [
+      "m = (M, F, Δ) a seed model on a coordinate alphabet N′ (3.1)",
+      "x a nonnegative filtration on finite I ⊆ N"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/ExistsContContinuous.lean, SRI/IoiIicInterIoi.lean, SRI/IsHomogeneousSubalgebraCondition.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.1",
+      "target:4.1",
+      "roadmap:EntropyProfilesAndGaussianModels §5.3",
+      "roadmap:EntropyProfilesAndGaussianModels §10.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equal_maps",
+       "kind": "computation",
+       "statement": "A = A′ gives distance 0."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "limitSeedModel",
+     "statement": "For a binary seed model m and a coordinate alphabet N with bin: k ↦ m.F(pull_k x) is Cauchy for nonnegative x, with limit F∞(x); Δ_ℓ(pulled s) converges for ℓ prime, to Δ∞_ℓ(s); and (m.M, F∞, Δ∞) is a seed model on N.",
+     "hypotheses": [
+      "m a binary seed model",
+      "N a coordinate alphabet with an injection bin : N × ℕ → ℕ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/TendstoGtDist.lean, SRI/LimValid.lean, SRI/NonemptyMixedAlphabetSeedOfBinary.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.4",
+      "target:4.1",
+      "target:4.2",
+      "roadmap:EntropyProfilesAndGaussianModels §5.3",
+      "roadmap:EntropyProfilesAndGaussianModels §8.7",
+      "roadmap:EntropyProfilesAndGaussianModels §9.3",
+      "roadmap:EntropyProfilesAndGaussianModels §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §6.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §13.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §3.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "binary_identity",
+       "kind": "computation",
+       "statement": "N binary with bin(n, 0) = n: pull_k x = x and F∞ = F on nonnegative filtrations."
+      },
+      {
+       "name": "odd_uniform",
+       "kind": "non-example",
+       "statement": "No event of probability 1/3 depends on finitely many binary coordinates; the mixed alphabet has coordinates of size 3."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 5,
+   "title": "Gaussian geometries",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "IsStepGaussianGeometry",
+     "statement": "A Gaussian geometry over a commutative ring R: a finite-mass system M over R of mass 1, F from mixed-alphabet paths to L² filtrations of M, and a 𝒢-action on M by rank-preserving morphisms, with, on finitely supported filtrations: equivariance φ_g((F x)_a) = (F(g·x))_a; the chain law; (normal) Gaussian quadrant ranks for all pairs; scale; add; lift F(L^I_ϱ x) = ϱ·F(F(π_I)) ∗ F x (ϱ ≥ 0); dist lift; (power) rank Σ_i v_i·(F(pow_c(x_i)))_(a_i) = rank Σ_i v_i·(F(Σ_j x_ij))_(a_i) for block-copy data c and matrices v over R.",
+     "hypotheses": [
+      "R a commutative ring",
+      "paths on the mixed alphabet"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/GaussianGeometry.lean"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModels §4.6",
+      "roadmap:EntropyProfilesAndGaussianModels §10.1",
+      "roadmap:EntropyProfilesAndGaussianModels §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.2"
+     ],
+     "api": [
+      {
+       "name": "normal_moments",
+       "role": "lemma",
+       "statement": "The p, q, r of (normal) satisfy ‖F x‖² = p², ⟨F x, F x′⟩ = pq, ‖F x′‖² = q² + r²."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_block_copy",
+       "kind": "computation",
+       "statement": "All q_j = 1, g_j0 = 1: pow_c(x) = Σ_j x_j and (power) is trivial."
+      },
+      {
+       "name": "mass_one_forced",
+       "kind": "computation",
+       "statement": "Two independent step families force mass 1, so W ≠ 0."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "stepGaussianGeometry_action",
+     "statement": "g·y = (a ↦ φ_g(y_a)) is an action of 𝒢 on L² filtrations by isometries fixing every const_c, commuting with ∗, dilations and shifts, preserving first moments, pairings and joint rank measures, with g·F(x) = F(g·x) for finitely supported x; it maps the step family onto itself.",
+     "hypotheses": [
+      "a Gaussian geometry over R (5.1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/GaussianGeometry.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "roadmap:EntropyProfilesAndGaussianModels §4.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §8.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants_fixed",
+       "kind": "computation",
+       "statement": "const_c has steps W and 0, fixed by rank-preserving morphisms."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "stepGaussianGeometry_pairing",
+     "statement": "F(zero) = const_0; for finitely supported x, x′: m(F x) = 0, ‖F x‖ = ‖x‖, rank((F x)_b) = P(‖x‖Z ≥ b); ⟨F x, F x′⟩ = ⟨x, x′⟩_I on a common chain and = 0 on disjoint supports; F(F(π_I)) ∗ F(N_I(⊤)) = const_0; and ⟨F(x + x′), F(F(π_I))⟩ + ⟨F(x + x′), F(N_I(⊤))⟩ = 0 for x on I, x′ off I.",
+     "hypotheses": [
+      "a Gaussian geometry over R (5.1)",
+      "x, x′ finitely supported"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/GaussianGeometry.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "roadmap:EntropyProfilesAndGaussianModels §4.5",
+      "roadmap:EntropyProfilesAndGaussianModels §5.3",
+      "roadmap:EntropyProfilesAndGaussianModels §5.5",
+      "roadmap:EntropyProfilesAndGaussianModels §8.5",
+      "roadmap:EntropyProfilesAndGaussianModels §10.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §9.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §9.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "opposite_one_coordinate",
+       "kind": "computation",
+       "statement": "I = {(0, 0)}: norms² log 2, pairing −log 2, so ‖F(F(π_I)) ∗ F(N_I(⊤))‖² = 0."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "stepGaussianGeometry_entropy",
+     "statement": "For Y, Y′ supported on I: ‖F(F(Y))‖² = H_I(Y); d(F(F(Y)), F(F(Y′))) ≤ e_I(Y, Y′); and d(F(F(Y)), F(F(Y′)))² = 2H_I(Y ⊓ Y′) − H_I(Y) − H_I(Y′) when Y ≤ Y′, Y′ ≤ Y, or H_I(Y ⊓ Y′) = H_I(Y) + H_I(Y′).",
+     "hypotheses": [
+      "a Gaussian geometry over R (5.1)",
+      "Y, Y′ supported on finite I"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/GaussianGeometry.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:5.2",
+      "target:5.3",
+      "roadmap:EntropyProfilesAndGaussianModels §2.3",
+      "roadmap:EntropyProfilesAndGaussianModels §3.3",
+      "roadmap:EntropyProfilesAndGaussianModels §4.5",
+      "roadmap:EntropyProfilesAndGaussianModels §4.7",
+      "roadmap:EntropyProfilesAndGaussianModels §5.3",
+      "tauceti:TauCeti.labelEntropy_pair_eq_add_iff_indepFun"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "independent_bits",
+       "kind": "computation",
+       "statement": "Two size-2 coordinates, Y = π_({(0,0)}), Y′ = π_({(0,1)}): d² = 2 log 2 ≤ e_I² = 4 log 2."
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "theorem",
+     "name": "stepGaussianGeometry_fixed_eq_const",
+     "statement": "If the geometry has (prod) on finitely supported filtrations and its step family is dense in Sub(1) for rank distance, every L² filtration fixed by 𝒢 is const_(m(y)).",
+     "hypotheses": [
+      "a Gaussian geometry over R (5.1)",
+      "(prod) for finitely supported filtrations",
+      "step family dense in Sub(1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/GaussianGeometry.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "roadmap:EntropyProfilesAndGaussianModels §2.4",
+      "roadmap:EntropyProfilesAndGaussianModels §7.1",
+      "roadmap:EntropyProfilesAndGaussianModels §7.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §6.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §13.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "const_c is fixed and has m = c."
+      },
+      {
+       "name": "variance",
+       "kind": "computation",
+       "statement": "d(z, const_(m(z)))² = ‖z‖² − m(z)², which vanishes exactly for constants."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 6,
+   "title": "Closed systems realising a column functional",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "flowingFamily_latticeSystem",
+     "statement": "For a complete strict measured system with A ∋ a₀, G : A → Sub(1) and σ_s satisfying (f1)–(f5), the δ-closure L of the values of lattice words at G carries unique continuous shifts with shift_s(e(G)) = e(G∘σ_s), and (M, o = G(a₀), L, shift) is a lattice system with chain in which G generates the lattices densely; under (f6) it has tails.",
+     "hypotheses": [
+      "M a complete strict measured system over a commutative ring R",
+      "(f1)–(f5) for (A, a₀, G, σ)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/InstCompleteSpaceSub.lean, TFR/Isomorphic.lean, TFR/Shift.lean, TFR/GenDirectSumSubmodules.lean"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §2.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §3.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "flow_needed",
+       "kind": "non-example",
+       "statement": "A = {a₀}, σ_s = id, G(a₀) = o violates (f5) for s > 0."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "shiftPreorder_latticeSystem",
+     "statement": "For a shift-preorder functional (o, sh, r) over ℤ on T there are a lattice system N over ℤ with chain and tails and a monotone U : T → Sub_N(1) with U(o_φ) = shift_(−φ)(o), G(x, φ) = U(x) + O_φ generating the lattices densely, shift_ϑ(G(x, φ)) = G(sh_ϑ(x), φ − ϑ), and ind(v[U∘l] + O_φ^ρ) = r_φ(v, l) − card(ρ)·φ.",
+     "hypotheses": [
+      "(o, sh, r) a shift-preorder functional over ℤ on a preorder T"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/IsomRelIdentity.lean, TFR/SubmoduleSystemSub.lean, TFR/ShiftPreorder.lean, TFR/MonoLevel.lean"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §2.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §9.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §9.4",
+      "roadmap:RealisationOfMatrixRankFunctionals §9.5",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_columns",
+       "kind": "computation",
+       "statement": "κ empty: the lattice is O_φ^ρ of log index −card(ρ)·φ, matching (r1)."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "shiftPreorder_closedRealisation",
+     "statement": "For a shift-preorder functional over ℤ on T there are a closed system C over ℤ and U from T to closed one-coordinate subspaces with (1) U monotone, (2) U(o) = o, (3) U(sh_ϑ x) = scale_(−ϑ)(U(x)), (4) truncations trunc_φ U(x) lattices generating densely, (5) ind(trunc_φ(v[U∘l])) = r_φ(v, l) − card(ρ)·φ; in every such pair rel(v[U∘l], U(o_φ)^ρ) = r_φ(v, l).",
+     "hypotheses": [
+      "(o, sh, r) a shift-preorder functional over ℤ on a preorder T"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/LocalResolutionDataNeZero.lean, TFR/ShiftPreorder.lean, TFR/SubEqApp.lean"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §9.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "real_line",
+       "kind": "computation",
+       "statement": "T = ℝ, r_φ((1), (x)) = max(0, φ + x): the closed system of real filtrations of ℚ with U(x) = ℚ up to x gives log index max(0, x) at φ = 0."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "exists_closedRealisation",
+     "statement": "If Q has the closure conditions, J has pair for Q, f has CA(Q, f) and f ≤ J on Q-admissible systems, there are a closed system C over ℤ and U from paths to Sub_C(1) with U(zero) = o, U(x) closed with lattices scale_β U(x) for Q(x), the scale_β U(x) generating the lattices densely, and ind(Σ_i s.v_i·scale_(−s.β_i)(U(s.x_i))) = f(s) for Q-admissible s (a closed realisation of f for Q).",
+     "hypotheses": [
+      "Q with the closure conditions",
+      "J with pair for Q",
+      "f with CA(Q, f) and f ≤ J"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/SubUZero.lean, SRI/AevalIffMonotone.lean, SRI/UZeroMem.lean, SRI/PiecewiseReplicateCol.lean, SRI/CoordLeWithZero.lean"
+     },
+     "prerequisites": [
+      "target:6.3",
+      "roadmap:EntropyProfilesAndGaussianModels §4.2",
+      "roadmap:EntropyProfilesAndGaussianModels §5.3",
+      "roadmap:EntropyProfilesAndGaussianModels §5.5",
+      "roadmap:EntropyProfilesAndGaussianModels §8.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.2",
+      "roadmap:EntropyProfilesAndGaussianModels §8.3",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "roadmap:EntropyProfilesAndGaussianModels §8.5",
+      "roadmap:EntropyProfilesAndGaussianModels §8.6",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §9.1",
+      "mathlib:MeasureTheory.tendsto_integral_of_dominated_convergence"
+     ],
+     "api": [
+      {
+       "name": "IsClosedRealisation",
+       "role": "definition",
+       "statement": "(C, U) with the four properties of the statement for Q and f."
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity_system",
+       "kind": "computation",
+       "statement": "s = Id((zero), (β)): ind(scale_(−β)(o)) = β by diag."
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "theorem",
+     "name": "closedRealisation_scalar",
+     "statement": "(a) If q·o = scale_t(o) and q·V(a) = scale_t(V(a)) for a densely generating family V, then q·S = scale_t(S) for all closed S. (b) For a closed realisation of f for Q with Q(zero), if f is unchanged from (1 1) to (1 q) with the second shift raised by t on one-row systems, then q·S = scale_t(S) for all closed S. (c) unit for J gives the trivial scalar condition for a closed realisation of J.",
+     "hypotheses": [
+      "C a closed system over ℤ",
+      "q an integer, t real"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/DirectSumSubmodules2.lean, SRI/CoordLeWithZero.lean"
+     },
+     "prerequisites": [
+      "target:6.4",
+      "roadmap:EntropyProfilesAndGaussianModels §8.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §3.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_scalar",
+       "kind": "computation",
+       "statement": "q = 1, t = 0: every closed S is scaled."
+      },
+      {
+       "name": "zero_scalar",
+       "kind": "non-example",
+       "statement": "0·o = scale_t(o) never holds, since scale_t(o) ≠ 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 7,
+   "title": "The representation theorem",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "represents_stepClosure",
+     "statement": "If (M, F) represents J for Q, the rank-distance closure M′ of the step family, with F′ = F on Q and const_0 elsewhere, represents J for Q and is generated by its steps up to closure.",
+     "hypotheses": [
+      "Q with the closure conditions",
+      "(M, F) represents J for Q"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FM/GenClosure.lean, SRI/SubEqApp.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.5",
+      "roadmap:EntropyProfilesAndGaussianModels §9.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "only_zero",
+       "kind": "computation",
+       "statement": "Q = {zero}: M′ is the least system with Sub(1) = {0, W}."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "exists_represents_of_columnAxioms",
+     "statement": "If Q has the closure conditions and J satisfies CA(Q, J), pair, scale and unit, some mass-one system M over ℚ, generated by its steps up to closure, and some F represent J for Q; in particular under GF(Q, J, Δ). Route outlined in steps 3 (purity of asymptotic steps) and 5 (two-sided bounds for J(D_ξ s)).",
+     "hypotheses": [
+      "Q with the closure conditions",
+      "J with CA(Q, J), pair, scale and unit"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/IdealBound.lean, SRI/AevalIffMonotone.lean, SRI/SubUZero.lean, SRI/UZeroMem.lean, SRI/CoordLeWithZero.lean, SRI/SubmoduleSystemIdentity2.lean, SRI/LocalResolutionDataNeZero.lean, SRI/InrBoundBound.lean, FM/Lift.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:6.4",
+      "target:6.5",
+      "target:7.1",
+      "gap:closed-system-realisation",
+      "roadmap:EntropyProfilesAndGaussianModels §4.2",
+      "roadmap:EntropyProfilesAndGaussianModels §8.3",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "roadmap:EntropyProfilesAndGaussianModels §8.5",
+      "roadmap:EntropyProfilesAndGaussianModels §9.1",
+      "roadmap:EntropyProfilesAndGaussianModels §10.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §9.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §9.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §9.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "only_zero",
+       "kind": "computation",
+       "statement": "Q = {zero}, J = icr with const_0 labels: the field system ℚ with F ≡ const_0 represents J."
+      },
+      {
+       "name": "local_rank_at_zero",
+       "kind": "computation",
+       "statement": "The local rank of S_0(x) is 1/2 for x ≠ zero and 1 for x = zero."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 8,
+   "title": "Consequences of representation",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "represents_law",
+     "statement": "For Q(x), Q(x′): J(T(x, x′, ϑ)) = ϑ + ∫ max(s − t − ϑ, 0) dν_(F x, F x′); μ_(F x) is the law of ‖x‖Z (no atom unless x = zero), m(F x) = 0, ‖F x‖ = ‖x‖; d(F x, F x′)² = 2∫_0^∞ [(J(T(x, x′, ϑ)) − ϑ) + (J(T(x′, x, ϑ)) − ϑ)] dϑ; d(F x, F x′) = d_I(x, x′) on a common chain and J(T(x, x′, 0)) ≤ d(F x, F x′); F(D_ξ x) = ξ·F x; J convex in the shifts.",
+     "hypotheses": [
+      "Q with the closure conditions; J with CA(Q, J) and pair for Q; (M, F) represents J for Q"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/SubEqApp.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:EntropyProfilesAndGaussianModels §5.3",
+      "roadmap:EntropyProfilesAndGaussianModels §5.5",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "roadmap:EntropyProfilesAndGaussianModels §9.3",
+      "roadmap:EntropyProfilesAndGaussianModels §9.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_zero",
+       "kind": "computation",
+       "statement": "x = x′ = zero: J(T(zero, zero, ϑ)) = max(ϑ, 0)."
+      },
+      {
+       "name": "bound_value",
+       "kind": "computation",
+       "statement": "G(1, 0) ≈ 0.399 ≤ 1 = d."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "represents_relabel_lipschitz",
+     "statement": "If CA(Q, f) and f ≤ J on Q-admissible systems, then abs(f(s) − f(s′)) ≤ Σ_i d(F x_i, F x′_i) for Q-admissible s, s′ differing only in their labels.",
+     "hypotheses": [
+      "Q with the closure conditions; J with CA(Q, J) and pair for Q; (M, F) represents J for Q",
+      "f with CA(Q, f) and f ≤ J"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/SubEqApp.lean"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "same_system",
+       "kind": "computation",
+       "statement": "s = s′: both sides vanish."
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "represents_rank_word_tendsto",
+     "statement": "If Q′ ⊆ Q contains zero and mass-one systems (M_i, F_i) over ℚ along a filter have F_i(zero) = const_0 and icr_(F_i)(s) → J(s) for Q′-admissible s, then ranks of subspace words in the steps (F_i x)_a, Q′(x), converge to those in the steps (F x)_a.",
+     "hypotheses": [
+      "Q with the closure conditions; J with CA(Q, J) and pair for Q; (M, F) represents J for Q",
+      "Q′ ⊆ Q with Q′(zero)",
+      "(M_i, F_i) along a filter"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/SubEqApp.lean"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "roadmap:EntropyProfilesAndGaussianModels §9.7",
+      "roadmap:RealisationOfMatrixRankFunctionals §1.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_filter",
+       "kind": "computation",
+       "statement": "(M_i, F_i) = (M, F): the conclusion is trivial."
+      },
+      {
+       "name": "quadrant_word",
+       "kind": "computation",
+       "statement": "The word (x, a) ∩ (x′, b) has rank ν_(F x, F x′)(Q(a, b))."
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "theorem",
+     "name": "represents_rank_eq_of_eq",
+     "statement": "For families (x_a), (x′_a) of Q-paths, zero at the same indices and both zero at some a₀, with J equal on corresponding unit-column systems, rank Σ_i v_i·(F x′_(a_i))_(b_i) = rank Σ_i v_i·(F x_(a_i))_(b_i) for every rational matrix v.",
+     "hypotheses": [
+      "Q with the closure conditions; J with CA(Q, J) and pair for Q; (M, F) represents J for Q",
+      "families (x_a), (x′_a) as stated"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/CoordLeWithZero.lean"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:8.3",
+      "roadmap:EntropyProfilesAndGaussianModels §9.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tautology",
+       "kind": "computation",
+       "statement": "x′_a = x_a: hypothesis and conclusion are tautologies."
+      },
+      {
+       "name": "renamed_family",
+       "kind": "computation",
+       "statement": "x′_a = g·x_a: v = (1) gives equal step ranks P(‖x_a‖Z ≥ b)."
+      }
+     ]
+    },
+    {
+     "id": "8.5",
+     "kind": "theorem",
+     "name": "represents_renaming_action",
+     "statement": "If moreover M is generated by its steps up to closure, 𝒢 acts on M by rank-preserving morphisms with φ_g((F x)_b) = (F(g·x))_b for Q(x).",
+     "hypotheses": [
+      "Q with the closure conditions; J with CA(Q, J) and pair for Q; (M, F) represents J for Q",
+      "M generated by its steps up to closure"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/SubEqApp.lean, SRI/CoordLeWithZero.lean"
+     },
+     "prerequisites": [
+      "target:8.4",
+      "roadmap:RealisationOfMatrixRankFunctionals §2.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §3.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.5",
+      "roadmap:EntropyProfilesAndGaussianModels §8.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "disjoint_renaming",
+       "kind": "computation",
+       "statement": "g a renaming on I and x off I: g·x = x, so φ_g fixes the steps of F x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 9,
+   "title": "Represented Gaussian models and the lift limit",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "IsRepresentedStepModel",
+     "statement": "A represented Gaussian model (J, Δ, M, F) on the mixed alphabet: GF(finitely supported, J, Δ); (M, F) represents J for finitely supported filtrations; M generated by its steps up to closure; prod, add, lift and dist lift on finitely supported filtrations.",
+     "hypotheses": [
+      "paths on the mixed alphabet"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/RepresentedGaussianModel.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:5.1",
+      "target:8.5",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "roadmap:EntropyProfilesAndGaussianModels §8.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "opposite_pair",
+       "kind": "computation",
+       "statement": "lift at N_I(⊤), ϱ = 1 gives F(F(π_I)) ∗ F(N_I(⊤)) = const_0."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "liftLimit",
+     "statement": "For a seed model m on the mixed alphabet and admissible s with finitely supported labels on I: ϱ ↦ icr_m(s with labels L^I_ϱ x_i) decreases on [ϱ₀, ∞) and is bounded below; its limit J(s) does not depend on I; J ≤ icr_m on nonnegative labels with equality on identity systems and on two-column tests on a common chain; with Δ_ℓ the ultrafilter limits at primes, GF(finitely supported, J, Δ) holds.",
+     "hypotheses": [
+      "m = (M, F, Δ) a seed model on the mixed alphabet (3.1)",
+      "𝒱 an ultrafilter on ℝ finer than ϱ → +∞"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/ChainLiftValidData.lean, SRI/UpTopStart.lean, SRI/ValidValid.lean, SRI/GaussianSeedModelTop.lean, SRI/AtTopGe.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.3",
+      "target:3.4",
+      "roadmap:EntropyProfilesAndGaussianModels §4.4",
+      "roadmap:EntropyProfilesAndGaussianModels §4.5",
+      "roadmap:EntropyProfilesAndGaussianModels §5.3",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "roadmap:EntropyProfilesAndGaussianModels §8.5",
+      "roadmap:EntropyProfilesAndGaussianModels §8.6",
+      "roadmap:EntropyProfilesAndGaussianModels §9.5",
+      "mathlib:IsCompact.ultrafilter_le_nhds",
+      "mathlib:Ultrafilter.of"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_constant",
+       "kind": "computation",
+       "statement": "icr_m(Id(L^I_ϱ x, β)) = Σ_j β_j for every ϱ."
+      },
+      {
+       "name": "zero_test",
+       "kind": "computation",
+       "statement": "icr_m(T(L^I_ϱ zero, L^I_ϱ zero, ϑ)) = max(ϑ, 0) for every ϱ."
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "liftLimit_add_lift",
+     "statement": "If (M, F) represents the J of 9.2 for finitely supported filtrations: d(m.F(L^I_ϱ x), m.F(L^I_ϱ x′)) → d(F x, F x′), and F satisfies dist lift, lift and add.",
+     "hypotheses": [
+      "m = (M, F, Δ) a seed model on the mixed alphabet (3.1)",
+      "(M, F) represents J of 9.2"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/StepsClosed.lean, SRI/ExistsLogCard.lean, SRI/EvalSub.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:8.1",
+      "target:9.2",
+      "roadmap:EntropyProfilesAndGaussianModels §4.5",
+      "roadmap:EntropyProfilesAndGaussianModels §5.3",
+      "roadmap:EntropyProfilesAndGaussianModels §5.5",
+      "roadmap:EntropyProfilesAndGaussianModels §7.3",
+      "roadmap:EntropyProfilesAndGaussianModels §10.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "add_zero",
+       "kind": "computation",
+       "statement": "x′ = zero: F x ∗ const_0 = F x."
+      },
+      {
+       "name": "lift_zero",
+       "kind": "computation",
+       "statement": "σ = 0: const_0 ∗ F x = F x."
+      }
+     ]
+    },
+    {
+     "id": "9.4",
+     "kind": "theorem",
+     "name": "liftLimit_prod",
+     "statement": "In the setting of 9.3, F satisfies prod. Route outlined: separating the shared summand ϱ·m.F(F(π_K)) of lifted filtrations by two-piece graded systems and a thin-layer estimate.",
+     "hypotheses": [
+      "m = (M, F, Δ) a seed model on the mixed alphabet (3.1)",
+      "(M, F) represents J of 9.2"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/CardBound2.lean, SRI/SubLeCard.lean, SRI/InfiniteExistsNotMemFinset.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:8.3",
+      "target:9.3",
+      "roadmap:EntropyProfilesAndGaussianModels §7.1",
+      "roadmap:EntropyProfilesAndGaussianModels §7.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §13.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "with_zero",
+       "kind": "computation",
+       "statement": "x′ = zero: the steps W, 0 of const_0 lie in every closed class."
+      }
+     ]
+    },
+    {
+     "id": "9.5",
+     "kind": "theorem",
+     "name": "exists_representedStepModel_of_seed",
+     "statement": "Every seed model on the mixed alphabet yields a represented Gaussian model with the J, Δ of 9.2.",
+     "hypotheses": [
+      "m = (M, F, Δ) a seed model on the mixed alphabet (3.1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/NonemptyRepresentedGaussianModelOfSeed.lean, SRI/RepresentedGaussianModel.lean"
+     },
+     "prerequisites": [
+      "target:7.2",
+      "target:9.1",
+      "target:9.2",
+      "target:9.3",
+      "target:9.4",
+      "roadmap:EntropyProfilesAndGaussianModels §8.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pair_survives",
+       "kind": "computation",
+       "statement": "J(T(x, x′, ϑ)) = ϑ + G(d_I(x, x′), ϑ) on common chains, by 9.2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 10,
+   "title": "Weighted copy sums and ultralimit models",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "representedStepModel_weightedCopy_law",
+     "statement": "For finitely supported x, x′ and a weighted copy datum W, ν_(F_P(T_W x), F_P(T_W x′)) is the weighted law (ν_(F_P x, F_P x′))_W.",
+     "hypotheses": [
+      "P = (J_P, Δ_P, M_P, F_P) a represented Gaussian model (9.1)",
+      "W a weighted copy datum with mixed-alphabet copies"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/DoubleModel.lean, CLM/MatrixEqUniv.lean, CLM/MeasureEqProd.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:8.1",
+      "target:8.5",
+      "target:9.1",
+      "roadmap:EntropyProfilesAndGaussianModels §4.7",
+      "roadmap:EntropyProfilesAndGaussianModels §7.1",
+      "roadmap:EntropyProfilesAndGaussianModels §7.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §8.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_copy",
+       "kind": "computation",
+       "statement": "S = {c}, w_c = 1: T_W x = C_(ι_c) x and both sides agree."
+      },
+      {
+       "name": "diagonal",
+       "kind": "computation",
+       "statement": "x = x′: the diagonal law of ‖x‖Z is its own weighted law."
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "ultralimitFunctional",
+     "statement": "For (W_i) with vanishing weights and 𝒰 finer than the cofinite filter: f(T_(W_i) s) is bounded for f with CA and f ≤ J_P, so J = lim_𝒰 J_P ∘ T_(W_i) and Δ_ℓ = lim_𝒰 Δ_P,ℓ ∘ T_(W_i) exist; J(T(x, x′, ϑ)) = ϑ + G(d(F_P x, F_P x′), ϑ) for all finitely supported x, x′; GF(finitely supported, J, Δ).",
+     "hypotheses": [
+      "P = (J_P, Δ_P, M_P, F_P) a represented Gaussian model (9.1)",
+      "(W_i) with vanishing weights",
+      "𝒰 an ultrafilter on ℕ finer than the cofinite filter"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/LimValid.lean, CLM/DoubleModel.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.4",
+      "target:8.1",
+      "target:8.2",
+      "target:10.1",
+      "roadmap:EntropyProfilesAndGaussianModels §4.7",
+      "roadmap:EntropyProfilesAndGaussianModels §5.5",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "roadmap:EntropyProfilesAndGaussianModels §8.5",
+      "roadmap:EntropyProfilesAndGaussianModels §8.6",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "mathlib:Filter.hyperfilter",
+      "mathlib:IsCompact.ultrafilter_le_nhds"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "diagonal_pair",
+       "kind": "computation",
+       "statement": "x = x′: J(T(x, x, ϑ)) = max(ϑ, 0)."
+      },
+      {
+       "name": "common_chain",
+       "kind": "computation",
+       "statement": "On a common chain d(F_P x, F_P x′) = d_I(x, x′), so the formula is pair."
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "ultralimitModel_normal",
+     "statement": "If (M, F) represents the J of 10.2: ν_(F x, F x′) = γ_(p,q,r) with p² = ‖x‖², pq = ⟨F_P x, F_P x′⟩, q² + r² = ‖x′‖², d(F x, F x′) = d(F_P x, F_P x′); F satisfies normal for all pairs, prod, add, lift and dist lift; with (M, F) from 7.2, (J, Δ, M, F) is a represented Gaussian model with normal.",
+     "hypotheses": [
+      "P = (J_P, Δ_P, M_P, F_P) a represented Gaussian model (9.1)",
+      "J, Δ as in 10.2",
+      "(M, F) represents J"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/PowerInvariantGaussianModel.lean, CLM/LimValid.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:7.2",
+      "target:8.1",
+      "target:8.3",
+      "target:10.1",
+      "target:10.2",
+      "roadmap:EntropyProfilesAndGaussianModels §4.7",
+      "roadmap:EntropyProfilesAndGaussianModels §10.2",
+      "roadmap:EntropyProfilesAndGaussianModels §10.4",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "same_path",
+       "kind": "computation",
+       "statement": "x′ = x: p = q = ‖x‖, r = 0, distance 0."
+      },
+      {
+       "name": "with_zero",
+       "kind": "computation",
+       "statement": "x′ = zero: ν is the law of (‖x‖Z, 0)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": 11,
+   "title": "Power invariance",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "theorem",
+     "name": "exists_renaming_disjoint_blocks",
+     "statement": "For finite sets A_p (pairwise disjoint) and B_p (pairwise disjoint) and g_p ∈ 𝒢 with g_p·π_(A_p) = π_(B_p) and g_p·π^(A_p) = π^(B_p), some h ∈ 𝒢 has h·x = g_p·x for every p and every filtration x on A_p.",
+     "hypotheses": [
+      "N a coordinate alphabet",
+      "a finite index set of blocks"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/MemInjInjectiveUnpairData.lean, CLM/MoveMulCarry.lean"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModels §1.2",
+      "roadmap:EntropyProfilesAndGaussianModels §2.1",
+      "roadmap:EntropyProfilesAndGaussianModels §2.2",
+      "roadmap:EntropyProfilesAndGaussianModels §4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_block",
+       "kind": "computation",
+       "statement": "One block: h = g_p."
+      },
+      {
+       "name": "targets_disjoint",
+       "kind": "non-example",
+       "statement": "Two disjoint blocks sent to one B would need h·π_(A_1) = h·π_(A_2), impossible since transport is injective."
+      }
+     ]
+    },
+    {
+     "id": "11.2",
+     "kind": "definition",
+     "name": "MulFolner",
+     "statement": "A multiplicative Følner sequence: nonempty finite D_i ⊆ ℕ_(>0) whose images in ℚ are Følner (Mathlib IsFoelner along atTop) for the multiplication action of Units.posSubgroup ℚ on ℚ with the counting measure. W(D_i) has copies ι_(Nat.pair d k), d ∈ D_i, k < d, with weights (#D_i·d)^(−1/2). Then (a) Σ w² = 1 and weights ≤ (#D_i)^(−1/2); (b) (D_i) is multiplicative Følner iff for every q ≥ 1 and δ > 0 eventually at most δ·#D_i elements d have dq ∉ D_i; (c) #D_i → ∞, so the weights vanish; (d) the divisor sets of (i!)^i form such a sequence, the proportion failing for a prime p ≤ i being 1/(v_p((i!)^i) + 1) ≤ 1/(i + 1).",
+     "hypotheses": [
+      "paths on the mixed alphabet"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/ExistsUltrafilterFilter.lean, CLM/ExistsSubalgebraAlgebraicIndependent.lean"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModels §4.7",
+      "mathlib:IsFoelner",
+      "mathlib:Units.posSubgroup",
+      "mathlib:MeasureTheory.Measure.count",
+      "mathlib:Nat.divisors",
+      "mathlib:Nat.pair",
+      "mathlib:padicValNat"
+     ],
+     "api": [
+      {
+       "name": "mulFolner_iff_proportion",
+       "role": "lemma",
+       "statement": "Multiplicative Følner iff, for every integer q ≥ 1 and δ > 0, eventually #{d ∈ D_i : dq ∉ D_i} ≤ δ·#D_i."
+      },
+      {
+       "name": "mulFolner_card_tendsto",
+       "role": "lemma",
+       "statement": "#D_i → ∞ for every multiplicative Følner sequence."
+      }
+     ],
+     "tests": [
+      {
+       "name": "divisors_of_four",
+       "kind": "computation",
+       "statement": "D_2 = {1, 2, 4}: exactly 1/3 has 2d ∉ D_2, and the symmetric difference of 2·D_2 and D_2 is {1, 8}, of count 2 = 2·1."
+      },
+      {
+       "name": "weights_of_four",
+       "kind": "computation",
+       "statement": "Square weights 1/3 + 2/6 + 4/12 = 1."
+      },
+      {
+       "name": "bounded_sets_fail",
+       "kind": "non-example",
+       "statement": "The constant sequence D_i = {1}: 2·{1} ∆ {1} = {1, 2} has count 2 = 2·#D_i, so the ratio does not tend to 0."
+      }
+     ]
+    },
+    {
+     "id": "11.3",
+     "kind": "theorem",
+     "name": "ultralimit_powerInvariant",
+     "statement": "f is power invariant if f(v, (pow_c(x_i))_i, β) = f(v, (Σ_j x_ij)_i, β) for block-copy data c, unit-column integer v, labels x_ij on I_j and shifts β. For a multiplicative Følner sequence and 𝒰 finer than the cofinite filter, the ultralimits J and Δ_ℓ (ℓ prime) of 10.2 for W(D_i) are power invariant.",
+     "hypotheses": [
+      "P = (J_P, Δ_P, M_P, F_P) a represented Gaussian model (9.1)",
+      "(D_i) a multiplicative Følner sequence",
+      "𝒰 finer than the cofinite filter"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/PowerInvariantGaussianModel.lean, CLM/MemInjInjectiveUnpairData.lean, CLM/MoveMulCarry.lean"
+     },
+     "prerequisites": [
+      "target:8.2",
+      "target:10.2",
+      "target:11.1",
+      "target:11.2",
+      "roadmap:EntropyProfilesAndGaussianModels §4.5",
+      "roadmap:EntropyProfilesAndGaussianModels §4.6",
+      "roadmap:EntropyProfilesAndGaussianModels §4.7",
+      "roadmap:EntropyProfilesAndGaussianModels §5.5",
+      "roadmap:EntropyProfilesAndGaussianModels §8.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.2"
+     ],
+     "api": [
+      {
+       "name": "IsPowerInvariant",
+       "role": "definition",
+       "statement": "Invariance of a column functional under pow_c versus Σ_j on labels."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_datum",
+       "kind": "computation",
+       "statement": "All q_j = 1: power invariance is trivial."
+      },
+      {
+       "name": "unmatched_share",
+       "kind": "computation",
+       "statement": "One block, q_0 = 2, divisors of (i!)^i: unmatched proportion 1/(v_2((i!)^i) + 1) ≤ 1/(i + 1)."
+      }
+     ]
+    },
+    {
+     "id": "11.4",
+     "kind": "theorem",
+     "name": "exists_powerInvariantStepModel",
+     "statement": "A power-invariant Gaussian model is a represented Gaussian model with normal for all pairs and power-invariant J and Δ_ℓ (ℓ prime). Every represented Gaussian model yields one.",
+     "hypotheses": [
+      "P = (J_P, Δ_P, M_P, F_P) a represented Gaussian model (9.1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/NonemptyPowerInvariantGaussianModel.lean, CLM/PowerInvariantGaussianModel.lean"
+     },
+     "prerequisites": [
+      "target:7.2",
+      "target:10.2",
+      "target:10.3",
+      "target:11.2",
+      "target:11.3",
+      "mathlib:Filter.hyperfilter",
+      "mathlib:Nat.cofinite_eq_atTop"
+     ],
+     "api": [
+      {
+       "name": "IsPowerInvariantStepModel",
+       "role": "definition",
+       "statement": "A represented Gaussian model with normal for all pairs and power-invariant J, Δ_ℓ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "hyperfilter_cofinite",
+       "kind": "computation",
+       "statement": "Filter.hyperfilter ℕ is finer than the cofinite filter, which is atTop on ℕ."
+      }
+     ]
+    },
+    {
+     "id": "11.5",
+     "kind": "theorem",
+     "name": "powerInvariantStepModel_gaussianGeometry",
+     "statement": "For a power-invariant Gaussian model Z = (J, Δ, M, F): F has the Gaussian chain law for finitely supported filtrations, (power) holds for rational matrices, and (M, F) with the action of 8.5 is a Gaussian geometry over ℚ.",
+     "hypotheses": [
+      "Z a power-invariant Gaussian model (11.4)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/MassRep.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:8.1",
+      "target:8.4",
+      "target:8.5",
+      "target:11.4",
+      "roadmap:EntropyProfilesAndGaussianModels §4.6",
+      "roadmap:EntropyProfilesAndGaussianModels §5.5",
+      "roadmap:EntropyProfilesAndGaussianModels §10.1",
+      "roadmap:EntropyProfilesAndGaussianModels §10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_datum",
+       "kind": "computation",
+       "statement": "Trivial block-copy datum: (power) has equal sides."
+      },
+      {
+       "name": "zero_family",
+       "kind": "computation",
+       "statement": "pow_c of the zero family is zero, so the zero labels of 8.4 agree."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "EntropyProfilesAndGaussianModels",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§4.1",
+    "§4.2",
+    "§4.4",
+    "§4.5",
+    "§4.6",
+    "§4.7",
+    "§5.3",
+    "§5.5",
+    "§7.1",
+    "§7.3",
+    "§7.4",
+    "§8.1",
+    "§8.2",
+    "§8.3",
+    "§8.4",
+    "§8.5",
+    "§8.6",
+    "§8.7",
+    "§9.1",
+    "§9.3",
+    "§9.4",
+    "§9.5",
+    "§9.6",
+    "§9.7",
+    "§10.1",
+    "§10.2",
+    "§10.3",
+    "§10.4"
+   ],
+   "what": "The base and parent: alphabets, partitions, renamings and 𝒢, the entropy H_I, paths and filtrations with their operations, lifts, block copies and weighted copy sums, profiles and the norm, closed classes and box sums, column systems with CA, PD, GF and the closure conditions, the integrated column rank and the convergence of ranks, and the Gaussian chain law."
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "§4.1",
+    "§5.1",
+    "§5.2",
+    "§6.2",
+    "§6.4",
+    "§9.3",
+    "§9.4",
+    "§10.1",
+    "§10.2",
+    "§12.1",
+    "§12.4",
+    "§12.5",
+    "§13.3"
+   ],
+   "what": "Measured and finite-mass systems, the rank distance and levelwise L¹ bound, completeness and density of finite-step filtrations, morphisms, actions and generated families, rank-preserving actions, graded systems, generated closures and independent families. Earlier in the merge order."
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartII",
+   "sections": [
+    "§4.1",
+    "§4.2",
+    "§7.2",
+    "§8.2",
+    "§9.1",
+    "§9.2"
+   ],
+   "what": "Cone structures, the box sum with its laws, continuity and criterion, the cone theorem (box sum = convolution), maps of lattices, opposite filtrations and the cancellation set. Earlier in the merge order."
+  },
+  {
+   "roadmap": "RealisationOfMatrixRankFunctionals",
+   "sections": [
+    "§1.3",
+    "§2.1",
+    "§2.3",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§9.1",
+    "§9.4",
+    "§9.5"
+   ],
+   "what": "Column spans, subspace and lattice words and normal forms, the rank formula, convergence of ranks of words, Lipschitz bounds, dense generation, shift-preorder functionals and their realisation at all levels. Earlier in the merge order."
+  },
+  {
+   "roadmap": "LatticeSystemsWithRealScalingAndPlaces",
+   "sections": [
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§5.1",
+    "§5.3",
+    "§6.1",
+    "§9.1",
+    "§9.2",
+    "§9.3",
+    "§10.1"
+   ],
+   "what": "Lattice systems with chain and tails, the log index, closed systems, purity, local rank, scalar conditions, truncation, monotone families, the closed system of a finite-length module, the reduction and the closed system around a lattice system. Earlier in the merge order."
+  },
+  {
+   "roadmap": "ProbabilisticAndMetricNumberTheory",
+   "sections": [
+    "§5.1a"
+   ],
+   "what": "Finite-label entropy and its chain rule (§5.1a), through Tau Ceti labelEntropy. On main."
+  },
+  {
+   "roadmap": "EntropyAndSourceCoding",
+   "sections": [
+    "§1.3"
+   ],
+   "what": "Fano's inequality (§1.3). On main."
+  },
+  {
+   "roadmap": "MathematicalStatisticsAsymptotic",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "The multivariate Lindeberg–Feller theorem (§1.2), with singular limit covariance allowed. On main."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArithmeticGaussianGeometries",
+   "what": "Representing pairs, prod, add (filed §8 -> 3.1), Gaussian geometries (§10 -> 5.1), laws of represented maps (§12, §12(a) -> 8.1), the renaming action (§12(d) -> 8.5), represented and power-invariant models (§§13, 17 -> 9.1, 11.2-11.4)."
+  },
+  {
+   "roadmap": "ArithmeticGaussianGeometriesPartII",
+   "what": "The existence chain (filed §§8, 9(c), 11, 13(d), 16, 17(c), 18 -> 3.1, 4.3, 7.1-7.2, 9.5, 10.2-10.3, 11.4, 11.5), Gaussian geometries over F_P and its algebraic closure (§§10, 10(b), 10(c) -> 5.1, 5.2, 5.5), §12(d) -> 8.5."
+  },
+  {
+   "roadmap": "ArakelovDegreesOnArithmeticGaussianGeometries",
+   "what": "Seed models (filed §8 -> 3.1), Gaussian geometries (§10 -> 5.1) and the action (§10(b) -> 5.2); its Part II §§10, 10(a), 10(b) -> 5.1-5.4."
+  },
+  {
+   "roadmap": "PrimePowerFiltrationSystems",
+   "what": "Gaussian geometries over an algebraic closure of F_p (filed §§10, 10(a), 10(b) -> 5.1-5.4); its Part II §10 -> 5.1."
+  },
+  {
+   "roadmap": "GaussianModelsFromPlanarPricesPartII",
+   "what": "The definition of a binary model (filed §8 -> 3.1), of which it constructs an instance."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "closed-system-realisation",
+   "title": "Closed systems realising a column functional",
+   "neededBy": [
+    "7.2"
+   ],
+   "detail": "Flowing families and their lattice systems, the lattice system of a shift-preorder functional, the closed-system realisation of a shift-preorder functional, closed realisations of a column functional f with CA(Q, f) and f ≤ J for J with pair, and scalar laws from dense generation, including the trivial scalar condition under unit. Their natural home is RealisationOfMatrixRankFunctionalsPartII (filed §§1(b), 3, 4, 5, 8(a), 8(c)), which has no design; so they are planned here, in Layer 6 (6.1-6.5), which uses only the base and the supplier roadmaps.",
+   "needs": "A closed system over ℤ with a map U from paths to one-coordinate subspaces whose column spans of scaled values have log index f(s) on Q-admissible systems, densely generating, with U(zero) = o, and the trivial scalar condition when f = J satisfies unit.",
+   "supplier": "EntropyProfilesAndGaussianModelsPartII",
+   "section": "Layer 6: Closed systems realising a column functional (6.1-6.5); belongs with RealisationOfMatrixRankFunctionalsPartII"
+  }
+ ]
+}
