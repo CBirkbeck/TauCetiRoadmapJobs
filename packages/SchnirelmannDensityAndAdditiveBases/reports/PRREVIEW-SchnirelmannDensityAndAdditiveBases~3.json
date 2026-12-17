@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchnirelmannDensityAndAdditiveBases~3",
+  "head": "84c1ad5d4bdaec35fc058e4af4b42e7447b04b64",
+  "pr": 6473,
+  "folder": "SchnirelmannDensityAndAdditiveBases",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 2aa6108. Checked: the rewritten Prior work entry on Mann's theorem (title of the Mathlib proposal confirmed, Mann's theorem absent from the pinned Mathlib, no number or future tense left); previous C01 and N01 both repaired; description and title against this head; scope check made in full (the previous report had no Scope line), mainstream mathematics; adversarial rows recomputed for 3.2 and 3.3, which the changed text cites. Seeded sample: no sampled target lies in the changed passage. Automatic checks all passed, none set aside; dependency check 0 problems; Suggested.lean elaborates with 25 sorry warnings only. Nathanson's Classical Bases still not readable.",
+  "text": "0de1d8291a85f233",
+  "supplier_gaps": "add"
+ }
+}
