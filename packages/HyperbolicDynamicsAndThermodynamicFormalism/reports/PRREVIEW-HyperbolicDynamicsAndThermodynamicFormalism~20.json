@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperbolicDynamicsAndThermodynamicFormalism~20",
+  "head": "635f4b144131821f6667db153c64411858555452",
+  "pr": 7019,
+  "folder": "HyperbolicDynamicsAndThermodynamicFormalism",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since cb36662. The one changed sentence (the route of 8.16 says it follows no source) was checked against the section (no source key; same wording as 8.14 and 8.15); the Checks of 8.16 were recomputed; five library declarations opened at the pin; merge-base README compared with the head (nothing removed or retitled); description row read against the head; no change outside the pull request's own folders. Automatic checks all passed; Suggested.lean elaborates with 16 sorry warnings only; depcheck 0 problems. No seeded target lies in the changed passage, so no source locator was read.",
+  "text": "7dbcec446c3ddb4f",
+  "supplier_gaps": "add"
+ }
+}
