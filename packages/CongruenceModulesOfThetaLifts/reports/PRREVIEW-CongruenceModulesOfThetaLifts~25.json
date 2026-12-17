@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruenceModulesOfThetaLifts~25",
+  "head": "1b74149287ee91567d84905a2d68775fb44dcebd",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/CongruenceModulesOfThetaLifts",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since d76762b; this round checked the pull request's title and description against the head (all sentences about this folder hold). Re-opened MetaplecticAutomorphicForms §3.14 and ThetaKernelsForUnitaryDualPairs §3.21a (iii) on main and at the head for the one changed gloss; three Tau Ceti declarations opened at the pin (C01, carried); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates (exit 0, declares nothing). Seeded sample lies outside the change and was not re-read. Previous review had no finding; its C01 and N01 on untouched text are carried.",
+  "text": "42d6feb592b54ff2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1b74149287ee91567d84905a2d68775fb44dcebd",
+   "head": "cbd2df3fb8ca5cc941aa2d1abf57100633680054",
+   "findings": 1,
+   "lines": 14,
+   "folders": [
+    "RiemannHypothesisForDirichletLFunctions/CongruenceModulesOfThetaLifts"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "a4467a421fa5e9b0",
+   "to": "42d6feb592b54ff2"
+  }
+ }
+}
