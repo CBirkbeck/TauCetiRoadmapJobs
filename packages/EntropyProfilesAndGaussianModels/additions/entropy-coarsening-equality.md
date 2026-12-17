@@ -6,7 +6,8 @@ measurable label into a finite type and `g : A → C` any map into a finite type
 `H(g ∘ X) ≤ H(X)`,
 
 with equality if and only if `g` is injective on the set of values `a` with `μ (X = a) > 0`.
-Relabelling by an injective map (1.1) is the case where `g` is injective on all of `A`.
+Relabelling (1.1) is the case where `g` is injective on the values of `X`; here injectivity is
+needed only on the values of positive probability.
 
 Route: write `p_a = μ (X = a)`. The label `a ↦ (a, g a)` is injective, so relabelling (1.1) gives
 `H(X) = H(X, g ∘ X)`, and the chain rule gives `H(X) = H(g ∘ X) + H(X | g ∘ X)`. Every term of the
@@ -24,5 +25,6 @@ Conversely, under that injectivity every term vanishes.
 - For `X` uniform on three values and `g` merging two of them,
   `H(g ∘ X) = log 3 − (2/3) log 2 ≈ 0.6365 < log 3 ≈ 1.0986`.
 
-*Needs:* 1.1 (relabelling by an injective map, nonnegativity of conditional entropy);
+*Needs:* 1.1 (relabelling by a map injective on the values of the label, nonnegativity of
+conditional entropy);
 ProbabilisticAndMetricNumberTheory §5.1a (the chain rule).

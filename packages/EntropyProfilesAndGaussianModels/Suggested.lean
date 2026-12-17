@@ -192,6 +192,13 @@ def colSpan {R W : Type*} [CommRing R] [AddCommGroup W] [Module R W] {ι κ : Ty
     (U : ι → Submodule R W) (v : Matrix κ ι R) : Submodule R (κ → W) :=
   ⨆ i, (U i).map (LinearMap.pi fun k => v k i • LinearMap.id)
 
+/-! ## Conventions: index types and matrices -/
+
+/-- README, Conventions: an integer `ρ × κ` matrix has the unit-column condition if every unit
+vector `e_j`, `j ∈ ρ`, is one of its columns. -/
+def HasUnitColumns {ρ κ : Type*} [DecidableEq ρ] (v : Matrix ρ κ ℤ) : Prop :=
+  ∀ j, ∃ i, (fun k => v k i) = Pi.single j 1
+
 /-! ## Layer 1: The sample space of a coordinate alphabet -/
 
 /-- README 1.1: a coordinate alphabet: a type of coordinates with an alphabet `Fin (card n)` of at
@@ -229,6 +236,13 @@ def agreeOn (A : Alphabet.{u}) (I : Finset A.Coord) : Setoid A.Space :=
 /-- README 1.2: the partition `π^I`: two points are related when they agree off `I`. -/
 def agreeOff (A : Alphabet.{u}) (I : Finset A.Coord) : Setoid A.Space :=
   Setoid.ker fun (ω : A.Space) (n : {n // n ∉ I}) => ω n
+
+/-! ## Layer 2: The renaming group -/
+
+/-- README 2.1: a renaming on `I`: a permutation of `Ω` that fixes the coordinates off `I` and
+maps points that agree on `I` to points that agree on `I`. -/
+def IsRenamingOn (A : Alphabet.{u}) (I : Finset A.Coord) (g : Equiv.Perm A.Space) : Prop :=
+  (∀ ω n, n ∉ I → g ω n = ω n) ∧ ∀ ω ω', (∀ n ∈ I, ω n = ω' n) → ∀ n ∈ I, g ω n = g ω' n
 
 /-! ## Layer 3: Entropy of partitions -/
 
@@ -278,11 +292,6 @@ def pathDilation (A : Alphabet.{u}) (ξ : ℝ) (x : ℝ → Setoid A.Space) : �
 def pathSum (A : Alphabet.{u}) (x x' : ℝ → Setoid A.Space) : ℝ → Setoid A.Space :=
   fun t => if t ≤ 0 then x t ⊔ x' t else x t ⊓ x' t
 
-/-- README 2.1: a renaming on `I`: a permutation of `Ω` that fixes the coordinates off `I` and
-maps points that agree on `I` to points that agree on `I`. -/
-def IsRenamingOn (A : Alphabet.{u}) (I : Finset A.Coord) (g : Equiv.Perm A.Space) : Prop :=
-  (∀ ω n, n ∉ I → g ω n = ω n) ∧ ∀ ω ω', (∀ n ∈ I, ω n = ω' n) → ∀ n ∈ I, g ω n = g ω' n
-
 /-! ## Layer 5: Entropy profiles -/
 
 /-- README 5.1: the entropy quantile `q_x(h) = sup {t : H_I(x_t ⊔ π_I) ≥ h}`. -/
@@ -313,20 +322,6 @@ theorem profilePairing_eq_sum (A : Alphabet.{u}) (I : Finset A.Coord)
         (A.traceEntropy I (Y i.castSucc) - A.traceEntropy I (Y i.succ)) := by
   sorry
 
-/-! ## Layer 8: Column systems and the axiom packages -/
-
-/-- README 8.5: the closure conditions on a predicate `Q` on paths: `Q(x)` implies that `x` is
-finitely supported; `Q` is stable under dilations `D_ξ` for `ξ > 0` and under transport by
-renamings; `Q(zero)`; and `Q(x)`, `Q(x')` for filtrations on disjoint sets imply `Q(x + x')`. -/
-structure IsStablePathPredicate (A : Alphabet.{u}) (Q : (ℝ → Setoid A.Space) → Prop) : Prop where
-  exists_filtration : ∀ x, Q x → ∃ I, A.IsPartitionFiltration I x
-  dilation : ∀ x (ξ : ℝ), 0 < ξ → Q x → Q (A.pathDilation ξ x)
-  transport : ∀ x (I : Finset A.Coord) (g : Equiv.Perm A.Space), A.IsRenamingOn I g → Q x →
-    Q fun t => (x t).comap g.symm
-  zeroPath : Q A.zeroPath
-  sum : ∀ x x' (I I' : Finset A.Coord), Disjoint I I' → A.IsPartitionFiltration I x →
-    A.IsPartitionFiltration I' x' → Q x → Q x' → Q (A.pathSum x x')
-
 end Alphabet
 
 /-! ## Layer 6: Convolution along a chain -/
@@ -351,19 +346,6 @@ theorem supConv_filtrationDilation_add {L : Type*} [CompleteLattice L] {val : L 
 
 /-! ## Layer 7: Independent closed classes -/
 
-/-- README, Conventions: the distinguished one-coordinate subspaces of a submodule system, the
-submodules `V` of `W` whose power `V^1` is distinguished, ordered by inclusion. -/
-abbrev DistOneCoord {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W] [Module R W]
-    (D : (ι : Type) → Set (Submodule R (ι → W))) : Type v :=
-  {V : Submodule R W // Submodule.pi Set.univ (fun _ : Unit => V) ∈ D Unit}
-
-/-- README, Conventions: the rank `rel(V^1, 0)` of a one-coordinate subspace `V`, as a real
-number. -/
-def oneCoordRank {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W] [Module R W]
-    (rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞) (V : Submodule R W) :
-    ℝ :=
-  (rel Unit (Submodule.pi Set.univ fun _ : Unit => V) ⊥).toReal
-
 /-- README 7.1 (with ContinuousRankLatticesAndFiltrations 9.2): the rectangle product
 `S ⊠ T ⊆ W^(ι × κ)` of `S ⊆ W^ι` and `T ⊆ W^κ`, the arrays all of whose columns lie in `S` and all
 of whose rows lie in `T`. -/
@@ -386,12 +368,39 @@ def AreIndependentClasses {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W
   ∀ (ι κ : Type) [Finite ι] [Finite κ], ∀ S ∈ 𝒲 ι, ∀ T ∈ 𝒲' κ,
     rel (ι × κ) (rectangleProduct S T) ⊥ = rel ι S ⊥ * rel κ T ⊥
 
+/-! ## Layer 8: Column systems and the axiom packages -/
+
+/-- README 8.4: `G(d, ϑ) = E max(dZ − ϑ, 0)` for a standard normal variable `Z`. -/
+def gaussianExcess (d ϑ : ℝ) : ℝ :=
+  ∫ z, max (d * z - ϑ) 0 ∂(gaussianReal 0 1)
+
+/-- README 8.5: the closure conditions on a predicate `Q` on paths: `Q(x)` implies that `x` is
+finitely supported; `Q` is stable under dilations `D_ξ` for `ξ > 0` and under transport by
+renamings; `Q(zero)`; and `Q(x)`, `Q(x')` for filtrations on disjoint sets imply `Q(x + x')`. -/
+structure Alphabet.IsStablePathPredicate (A : Alphabet.{u}) (Q : (ℝ → Setoid A.Space) → Prop) :
+    Prop where
+  exists_filtration : ∀ x, Q x → ∃ I, A.IsPartitionFiltration I x
+  dilation : ∀ x (ξ : ℝ), 0 < ξ → Q x → Q (A.pathDilation ξ x)
+  transport : ∀ x (I : Finset A.Coord) (g : Equiv.Perm A.Space), A.IsRenamingOn I g → Q x →
+    Q fun t => (x t).comap g.symm
+  zeroPath : Q A.zeroPath
+  sum : ∀ x x' (I I' : Finset A.Coord), Disjoint I I' → A.IsPartitionFiltration I x →
+    A.IsPartitionFiltration I' x' → Q x → Q x' → Q (A.pathSum x x')
+
 /-! ## Layer 9: Integrated column rank -/
 
-/-- README, Conventions: an integer `ρ × κ` matrix has the unit-column condition if every unit
-vector `e_j`, `j ∈ ρ`, is one of its columns. -/
-def HasUnitColumns {ρ κ : Type*} [DecidableEq ρ] (v : Matrix ρ κ ℤ) : Prop :=
-  ∀ j, ∃ i, (fun k => v k i) = Pi.single j 1
+/-- README, Conventions: the distinguished one-coordinate subspaces of a submodule system, the
+submodules `V` of `W` whose power `V^1` is distinguished, ordered by inclusion. -/
+abbrev DistOneCoord {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W] [Module R W]
+    (D : (ι : Type) → Set (Submodule R (ι → W))) : Type v :=
+  {V : Submodule R W // Submodule.pi Set.univ (fun _ : Unit => V) ∈ D Unit}
+
+/-- README, Conventions: the rank `rel(V^1, 0)` of a one-coordinate subspace `V`, as a real
+number. -/
+def oneCoordRank {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W] [Module R W]
+    (rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞) (V : Submodule R W) :
+    ℝ :=
+  (rel Unit (Submodule.pi Set.univ fun _ : Unit => V) ⊥).toReal
 
 /-- README 9.1: the integrated column rank
 `icr(v, U, β) = ∫ (rank v[(U_i(b − β_i))_i] − card(ρ) · 1_(b < 0)) db` of an integer `ρ × κ`
@@ -459,10 +468,6 @@ theorem antitone_colRankIntegral_supConv_filtrationDilation {R : Type u} {W : Ty
 
 /-! ## Layer 10: The Gaussian chain law -/
 
-/-- README 8.4: `G(d, ϑ) = E max(dZ − ϑ, 0)` for a standard normal variable `Z`. -/
-def gaussianExcess (d ϑ : ℝ) : ℝ :=
-  ∫ z, max (d * z - ϑ) 0 ∂(gaussianReal 0 1)
-
 /-- README 10.1: a map `F` from paths to filtrations of a lattice with rank `val` has the Gaussian
 chain law for `Q` if, for all `x, x'` with `Q(x)`, `Q(x')` that are filtrations on `I` on a common
 chain over `I`, and all reals `p, q, r` with `p² = ⟨x, x⟩_I`, `pq = ⟨x, x'⟩_I` and
@@ -513,12 +518,13 @@ theorem Alphabet.IsGaussianOnChains.single {A : Alphabet.{u}}
       ∀ ξ : ℝ≥0, 0 < ξ → F (A.pathDilation ξ x) = filtrationDilation ξ (F x) := by
   sorry
 
-/-- README 10.3, pairs: under the hypotheses of `IsGaussianOnChains.apply_zeroPath`, for `Q(x)`,
-`Q(x')` with `x, x'` filtrations on `I` on a common chain over `I`: the mixed moment
-`∫ st dν_(F x, F x')` is `⟨x, x'⟩_I`, `d(F x, F x') = d_I(x, x')`, and the integrated column rank
-of the two-column test is `icr((1 1), (F x, F x'), (0, ϑ)) = ϑ + G(d_I(x, x'), ϑ)`. -/
+/-- README 10.3, pairs: under the hypotheses of `IsGaussianOnChains.apply_zeroPath` other than the
+closure conditions, for `Q(x)`, `Q(x')` with `x, x'` filtrations on `I` on a common chain over `I`:
+the mixed moment `∫ st dν_(F x, F x')` is `⟨x, x'⟩_I`, `d(F x, F x') = d_I(x, x')`, and the
+integrated column rank of the two-column test is
+`icr((1 1), (F x, F x'), (0, ϑ)) = ϑ + G(d_I(x, x'), ϑ)`. -/
 theorem Alphabet.IsGaussianOnChains.pair {A : Alphabet.{u}}
-    {Q : (ℝ → Setoid A.Space) → Prop} (hQ : A.IsStablePathPredicate Q) {R W : Type*} [CommRing R]
+    {Q : (ℝ → Setoid A.Space) → Prop} {R W : Type*} [CommRing R]
     [AddCommGroup W] [Module R W]
     {D : (ι : Type) → Set (Submodule R (ι → W))}
     {rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞}

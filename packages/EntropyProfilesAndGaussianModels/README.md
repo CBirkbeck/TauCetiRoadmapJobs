@@ -39,7 +39,7 @@ Guide to the layers below:
 - **Two norms.** ‖x‖ for a path is the profile norm of 5.4. ‖y‖ for an L² filtration is the norm of the cone structure above. The letters make the distinction.
 - **Partial objects.** Integrals, suprema and limits exist under the hypotheses stated. A formalisation may give junk values outside them, such as the norm of a path that is not a finitely supported filtration or the integrated column rank of a matrix without the unit-column condition. No statement depends on such values.
 - **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of the supplier roadmaps and earlier sections, with three exceptions. Each names the step that carries the difficulty:
-  - the measure identity of 7.3(a), in its passage from finite-step filtrations to all filtrations;
+  - the measure identity of 7.3(a), in its inclusion–exclusion over finite unions of quadrants;
   - the graded systems of 7.4;
   - the convergence of ranks of 9.7.
 
@@ -47,9 +47,9 @@ Guide to the layers below:
 - **Generality.**
   - Layers 1–5 hold on every coordinate alphabet. The binary alphabet (N = ℕ, all sizes 2) and the mixed alphabet (N = ℕ × ℕ, s(a, b) = a + 2) are the instances the consumers use.
   - Lifts are stated for every real shift ϱ. The Gram formula is stated for every pair on a common chain, with negative times allowed.
-  - Layers 7 and 9 hold over every commutative ring. Only the unit clause of 9.6 needs the nonzero integers to act invertibly on distinguished subspaces, which holds over a ℚ-algebra. The instance R = ℚ is the one the consumers use.
+  - Layers 7, 9 and 10 hold over every commutative ring. Only the unit clause of 9.6 needs the nonzero integers to act invertibly on distinguished subspaces, which holds over a ℚ-algebra. The instance R = ℚ is the one the consumers use.
   - Layer 6 holds in every continuous rank lattice.
-- **Sources.** AAC26 locates statements, with PP = P/Framework/GaussianModelRealization/PartitionPaths, GM = P/Framework/GaussianModelRealization/GaussianModels, SRI = P/Framework/GaussianModels/StepRankIntegrals, CLM = P/Framework/GaussianModels/CentralLimitModels and FM = P/Framework/SubmoduleSystems/FiniteMassSystems under its folder projects/11-abc-roth-subspace-class-groups/src/. The words column system, row allocation, prime-defect axioms, closed class and Gaussian chain law are the source's. None of its machine-made identifiers is used, no declaration or field name of the companion Lean file is one of its declaration or field names, and the statements here are self-contained.
+- **Sources.** AAC26 locates statements, with PP = P/Framework/GaussianModelRealization/PartitionPaths, GM = P/Framework/GaussianModelRealization/GaussianModels, SRI = P/Framework/GaussianModels/StepRankIntegrals, CLM = P/Framework/GaussianModels/CentralLimitModels and FM = P/Framework/SubmoduleSystems/FiniteMassSystems under its folder projects/11-abc-roth-subspace-class-groups/src/. The words column system, row allocation, prime-defect axioms, closed class and Gaussian chain law are the source's, and so are the axiom labels add, diag, mono, triangular, move, context, raise, prime, le, star, unit, scale, convex and pair, which are its field names. No declaration name of the companion Lean file is one of the source's. Two field names there, strict and val_bot, come with the definitions restated from ContinuousRankLatticesAndFiltrations and are also field names of the source, and several short definition bodies coincide with the source's where the mathematics leaves one way to write them. The statements here are self-contained.
 - **Formal statements.** The headline statements are stated against the pinned Mathlib and Tau Ceti in the companion Lean file, in the namespace of this roadmap, and each declaration is named at its section below. There:
   - a coordinate alphabet is the structure `Alphabet`, partitions are Mathlib's `Setoid` with its complete lattice, a path is a map from ℝ to partitions, and finite sets of coordinates are finsets;
   - the definitions of ContinuousRankLatticesAndFiltrations that the statements use are restated from that roadmap's companion file with the same bodies: `IsRealValuedLattice`, `IsContinuousRankLattice`, `relRank`, `IsSquareIntegrableFiltration`, `IsJointRankMeasure`, `filtrationDist`, `supConv`, `degreeIntegral`, `matrixAct`, `IsSubmoduleSystem`, `IsMeasuredSystem` and `IsFiniteMassSystem`. So are const_c and the dilation, as `constFiltration` and `filtrationDilation`, from the companion file of ContinuousRankLatticesAndFiltrationsPartII, and the column span of RealisationOfMatrixRankFunctionals 1.3, as `colSpan`. As there, a continuous rank lattice carries its complete-lattice structure, and the first moment m(z) is the integrated degree of z with the rank as degree (ContinuousRankLatticesAndFiltrations 8.1(b));
@@ -401,9 +401,9 @@ Route:
 **Checks.**
 
 - *A negative lift.* Binary alphabet, I = {0}: L^I_(−1) zero = N_I(⊤), a filtration on I that is not nonnegative, and L^I_(−1) F(π_I) = zero.
-- N_I(Y) is not nonnegative when Y ⊓ π^I ≠ ⊥, as for Y = ⊤.
+- N_I(Y) is not nonnegative when Y ⊓ π^I ≠ ⊥, as for Y = ⊤ and I ≠ ∅. For I = ∅, π^∅ = ⊥, and N_∅(Y) = zero for every Y.
 
-(AAC26, PP/BlockCopies.lean, PP/PartitionPathsAndColumnAxioms.lean.)
+(AAC26, PP/BlockCopies.lean, PP/PartitionPathsAndColumnAxioms.lean; the source proves the clause on lifts for ϱ ≥ 0, and its form for every real ϱ is this roadmap's.)
 
 ### 4.5 Laws of the operations
 
@@ -428,7 +428,7 @@ Route:
 - *The sum law at ϱ = −1.* Binary alphabet, x = F(π_({0})) and x′ = F(π_({1})): x + x′ = F(π_({0, 1})), and L^({0, 1})_(−1) F(π_({0, 1})) = zero = zero + zero = L^({0})_(−1) x + L^({1})_(−1) x′.
 - L^I_(−1) and L^I_1 exchange zero and N_I(⊤).
 
-(AAC26, PP/BlockCopies.lean, PP/PartitionPathsAndColumnAxioms.lean.)
+(AAC26, PP/BlockCopies.lean, PP/PartitionPathsAndColumnAxioms.lean; the source proves the sum law of lifts for ϱ ≥ 0, and its form for every real ϱ is this roadmap's.)
 
 ### 4.6 Block copies
 
@@ -445,7 +445,7 @@ Route: 4.4 for transports and sums on disjoint sets, and 4.5 for the laws.
 - With all q_j = 1, g_j0 = 1 and I′_j0 = I_j, pow_c(x) = Σ_j x_j.
 - The mixed alphabet, where every size occurs infinitely often, has block-copy data with q_j > 1 for every family of blocks (2.4(b)).
 
-(AAC26, PP/BlockCopies.lean.)
+(AAC26, PP/BlockCopies.lean, on the mixed alphabet; the form on every coordinate alphabet is this roadmap's.)
 
 ### 4.7 Copies and weighted copy sums
 
@@ -472,7 +472,7 @@ Route:
 - *Injectivity is needed.* S = {0, 1} with ι_0 = ι_1 = id and w_0 = w_1 = 1/√2: T_W x = D_(1/√2) x + D_(1/√2) x = D_(1/√2) x, since the sum of a path with itself is the path. Its norm is ‖x‖/√2, not ‖x‖ (5.5, a later section, used by this Check only).
 - For the mixed alphabet, ι_c(0, 0) = (0, ⟨c, 0⟩), and the coordinates (0, ⟨c, 0⟩), c ∈ S, are pairwise distinct.
 
-(AAC26, PP/BlockCopies.lean, PP/RenamingGroup.lean.)
+(AAC26, PP/BlockCopies.lean, PP/RenamingGroup.lean, for the mixed-alphabet copies ι_c and their weighted sums; copies along every size-preserving injection, and weighted copy data on every coordinate alphabet, are this roadmap's.)
 
 ### Examples
 
@@ -549,7 +549,7 @@ Route:
 - Binary alphabet, I = {0}: ⟨F(π_I), F(π_I)⟩_I = log 2, ⟨F(π_I), N_I(⊤)⟩_I = −log 2, and d_I(F(π_I), N_I(⊤))² = log 2 + log 2 + 2 log 2 = 4 log 2 = ∫_0^(log 2) (1 − (−1))² dh.
 - *Wasserstein form.* For I ≠ ∅, d_I(x, x′) = H(I)^(1/2)·W₂(μ^I_x/H(I), μ^I_(x′)/H(I)). Substitute u = 1 − h/H(I): for almost every u, u ↦ q_x(H(I)(1 − u)) is the quantile function of μ^I_x/H(I) (Check of 5.2), and the 2-Wasserstein distance of two laws on ℝ is the L² distance of their quantile functions on (0, 1) (Tau Ceti `TauCeti.WassersteinSpace.isometry_quantileLp`). In the example above the laws are δ_1 and δ_(−1), with W₂ = 2, and d_I = (4 log 2)^(1/2) = (log 2)^(1/2)·2. Without the factor H(I)^(1/2) the two sides would differ.
 
-(AAC26, PP/PartitionPathsAndColumnAxioms.lean, PP/PartitionPathNorm.lean.)
+(AAC26, PP/PartitionPathsAndColumnAxioms.lean, PP/PartitionPathNorm.lean; the source proves the clauses of (c) and (d) on lifts for nonnegative shifts, and their form for every real shift is this roadmap's.)
 
 ### 5.4 Independence of the support and the norm
 
@@ -598,7 +598,7 @@ Route:
 - The witness of 4.7 without injectivity has norm ‖x‖/√2.
 - One block with q_0 = 2: ‖pow_c(x)‖² = 2·(1/2)·‖x‖².
 
-(AAC26, PP/PartitionPathNorm.lean, PP/BlockCopies.lean.)
+(AAC26, PP/PartitionPathNorm.lean, PP/BlockCopies.lean; the source states the clauses on block copies and weighted copy sums on the mixed alphabet, and their form on every coordinate alphabet, with ‖C_ι x‖ = ‖x‖ for every size-preserving injection ι, is this roadmap's.)
 
 ### 5.6 The Gram formula
 
@@ -624,7 +624,7 @@ Route:
 - *The chain must contain every restricted level.* The same x on the chain π_I < ⊤, which omits its level π_({0}): x^I_t ≤ π_I iff t ≤ 0, so ξ_0 = 0, and the sum would be 0·0·2 log 2 = 0, not ⟨x, x⟩_I = log 2.
 - r = 0 exactly when I = ∅. Then every pairing is 0.
 
-(AAC26, PP/AntitoneCastSucc.lean.)
+(AAC26, PP/AntitoneCastSucc.lean, on the binary alphabet for filtrations that are ⊥ at times t ≤ 0, with all ξ_i ≥ 0; the form on every coordinate alphabet with negative times is this roadmap's.)
 
 ### Examples
 
@@ -636,7 +636,7 @@ On the binary alphabet: the profiles of F(Y) for the partitions Y supported on {
 
 ## Layer 6: Convolution along a chain
 
-Throughout, L is a continuous rank lattice with its complete-lattice structure (ContinuousRankLatticesAndFiltrations 1.3(d)), and x, y, z are L² filtrations of L. Write N_c(x, y) = ⨆_b (x_b ⊓ y_(c−b)), so that (x ∗ y)_c = ⨅_(c′<c) N_(c′)(x, y) (7.1 there). This layer belongs with the laws of convolution, ContinuousRankLatticesAndFiltrations 7.2, which does not state it. It is stated here in a layer of its own and depends on nothing else in this roadmap.
+Throughout, L is a continuous rank lattice with its complete-lattice structure (ContinuousRankLatticesAndFiltrations 1.3(d)), and x, y, z are L² filtrations of L. Write N_c(x, y) = ⨆_b (x_b ⊓ y_(c−b)), so that (x ∗ y)_c = ⨅_(c′<c) N_(c′)(x, y) (7.1 there). This layer belongs with the laws of convolution, ContinuousRankLatticesAndFiltrations 7.2, which does not state it. It is stated here in a layer of its own, depends on nothing else in this roadmap, and rests on ContinuousRankLatticesAndFiltrations alone.
 
 ### 6.1 Associativity under a distributive law
 
@@ -671,9 +671,9 @@ Lean: `supConv_assoc_of_comparable` for (a) and `supConv_filtrationDilation_add`
 Route:
 
 - (a) The family a ↦ x_a ⊓ y_(e−a) lies in the chain formed by the values of x and y, so it is directed. The meet with z_b distributes over its join (ContinuousRankLatticesAndFiltrations 1.3(d)), and 6.1 applies.
-- (b) The values of a·z and b·z are values of z, or ⊤ and ⊥ when a scalar is 0 (3.3(b) there). So they are pairwise comparable, and (a) gives ((a·z) ∗ (b·z)) ∗ y = (a·z) ∗ ((b·z) ∗ y). Finally (a·z) ∗ (b·z) = (a + b)·z, by ContinuousRankLatticesAndFiltrationsPartII 4.2(d) with ⊞ = ∗ (7.2(b) there).
+- (b) The values of a·z and b·z are values of z, or ⊤ and ⊥ when a scalar is 0 (3.3(b) there). So they are pairwise comparable, and (a) gives ((a·z) ∗ (b·z)) ∗ y = (a·z) ∗ ((b·z) ∗ y). Finally (a·z) ∗ (b·z) = (a + b)·z. For a, b > 0, (a·z)_s ⊓ (b·z)_(c−s) = z_(max(s/a, (c−s)/b)), since z decreases. The maximum is at least c/(a + b), with equality at s = ac/(a + b). So the join over s is z_(c/(a+b)), and the meet over c′ < c of the z_(c′/(a+b)) is z_(c/(a+b)) by left-continuity (3.1 there). If a scalar is 0, its dilation is const_0, and const_0 ∗ w = w (7.2(a) there).
 
-*Needs:* 6.1; ContinuousRankLatticesAndFiltrations 1.3, 3.3; ContinuousRankLatticesAndFiltrationsPartII 4.2, 7.2.
+*Needs:* 6.1; ContinuousRankLatticesAndFiltrations 1.3, 3.1, 3.3, 7.1, 7.2.
 
 **Checks.**
 
@@ -688,7 +688,7 @@ Filtrations of the measure algebra of a probability space, where x ∗ y is the 
 
 ### Dependencies
 
-6.1 uses ContinuousRankLatticesAndFiltrations 1.3, 7.1, 7.2 and 8.1. 6.2 uses 6.1 and ContinuousRankLatticesAndFiltrationsPartII 4.2 and 7.2.
+6.1 uses ContinuousRankLatticesAndFiltrations 1.3, 7.1, 7.2 and 8.1. 6.2 uses 6.1 and ContinuousRankLatticesAndFiltrations 1.3, 3.1, 3.3, 7.1 and 7.2.
 
 ## Layer 7: Independent closed classes
 
@@ -738,7 +738,7 @@ Route:
 - U = W gives S ∩ W^ι = S and rank(S)·1 at mass 1, and U = 0 gives 0.
 - *Independence is needed.* In the field system of K² over K with normalised rank (mass 1), take 𝒲 = 𝒲′ = all subspaces and S = U = a line ℓ: rank(ℓ ∩ ℓ) = 1/2, but rank(ℓ)·rank(ℓ) = 1/4.
 
-(AAC26, GM/Closed.lean.)
+(AAC26, GM/Closed.lean for the first and fourth identities, GM/HSInf.lean for the second and third.)
 
 ### 7.3 Box sums of filtrations with independent steps
 
@@ -750,11 +750,16 @@ Prove: let M have mass 1, and let 𝒲, 𝒲′ be closed and independent. For L
 
 Route:
 
-- (a) (outline) For finite-step filtrations, the steps of y ∗ z are finite joins of meets y_a ∩ z_b (ContinuousRankLatticesAndFiltrations 7.1). By 7.2, meets with members of 𝒲′ distribute over sums in 𝒲. So the rank of the meet of a step of y ∗ z with a step of y′ ∗ z′ follows by inclusion–exclusion from the products rank(y_a ∩ y′_(a′))·rank(z_b ∩ z′_(b′)) that independence gives. These are the quadrant masses of the product measure, and quadrants determine finite measures (4.1 there). General filtrations follow by density (6.4(a) there): the approximants take only the values ⊤, ⊥ and values of the filtration, and W and 0 lie in every closed class. The step that carries the difficulty is the inclusion–exclusion bookkeeping over the quadrant unions, with the passage to the limit in ν (4.2–4.3 there).
+- (a) (outline) Put n_c = ⨆ {y_b ⊓ z_(c₁) : b, c₁ ∈ ℚ, b + c₁ > c}. Every such term lies below y_b ⊓ z_(c−b), and for c″ < c every y_b ⊓ z_(c−b) lies below a term of n_(c″). So (y ∗ z)_c = ⨅_(c′<c) n_(c′) (ContinuousRankLatticesAndFiltrations 7.1), and likewise for n′_e, built from y′ and z′.
+  - *Finite joins.* For finite sets F, F′ of such pairs, the partial joins n_F of n_c and n′_(F′) of n′_e are joins of meets of members of 𝒲(1) with members of 𝒲′(1). By 7.2, meets with members of 𝒲′ distribute over sums in 𝒲. So the rank of n_F ⊓ n′_(F′) follows by inclusion–exclusion from the products rank(y_b ∩ y′_(b′))·rank(z_(c₁) ∩ z′_(e₁)) that independence gives. It is the mass, under ν_(y,y′) ⊗ ν_(z,z′), of the union of the products Q(b, b′) × Q(c₁, e₁) over the pairs (b, c₁) ∈ F and (b′, e₁) ∈ F′.
+  - *Countable joins.* As F and F′ grow along enumerations, these joins form directed families. Meets distribute over directed joins, and val passes to their joins (1.3(b), (d) there), while the measure is continuous from below. So val(n_c ⊓ n′_e) is the mass of {s + u > c, t + w > e}.
+  - *Regularisation.* The meets over c′ < c and e′ < e are codirected (1.3(b) there), and the measure is continuous from above. So val((y ∗ z)_c ⊓ (y′ ∗ z′)_e) is the mass of {s + u ≥ c, t + w ≥ e}, the quadrant mass of the image measure, and quadrants determine finite measures (4.1 there).
+
+  The step that carries the difficulty is the inclusion–exclusion bookkeeping over the finite unions of quadrants.
 - (b) Integrate ((s + u) − (t + w))² against the product of two measures of mass 1, with ∫ (s − t) dν_(y,y′) = m(y) − m(y′) (4.3(a), 5.1 there).
 - (c) x_a ⊓ y_(e−a) ∈ 𝒲(1) for every a. Finite partial joins of these form a directed family. By 7.2 the meet with z_b ∈ 𝒲′(1) distributes over each finite join, and by ContinuousRankLatticesAndFiltrations 1.3(d) over the directed join. So 6.1 applies.
 
-*Needs:* 7.1, 7.2, 6.1; ContinuousRankLatticesAndFiltrations 1.3, 4.1–4.3, 5.1, 6.4, 7.1, 7.2.
+*Needs:* 7.1, 7.2, 6.1; ContinuousRankLatticesAndFiltrations 1.3, 4.1–4.3, 5.1, 7.1, 7.2.
 
 **Checks.**
 
@@ -787,7 +792,7 @@ The field system of K^n with normalised rank, where the full class is not indepe
 
 ### Dependencies
 
-7.1 uses ContinuousRankLatticesAndFiltrations 9.1–9.4, 10.2, 12.5 and 13.3. 7.2 uses 7.1. 7.3 uses 7.2, 6.1 and Layers 4–7 of ContinuousRankLatticesAndFiltrations. 7.4 uses 7.2 and 12.3–12.4 there.
+7.1 uses ContinuousRankLatticesAndFiltrations 9.1–9.4, 10.2, 12.5 and 13.3. 7.2 uses 7.1. 7.3 uses 7.2, 6.1 and ContinuousRankLatticesAndFiltrations 1.3, 4.1–4.3, 5.1, 7.1 and 7.2. 7.4 uses 7.2 and 12.3–12.4 there.
 
 ## Layer 8: Column systems and the axiom packages
 
@@ -956,7 +961,7 @@ Both are Q-admissible: the first block of C and the second block of C′ consist
 - x′ = x: the bound reads 0 ≤ Σ_i J(T(x_i, x_i, 0)). For J satisfying pair on a common chain each term is G(0, 0) = 0.
 - κ empty: both sides vanish (8.6).
 
-(AAC26, SRI/CoordLeWithZero.lean, SRI/TendstoFstNormal.lean.)
+(AAC26, SRI/CoordLeWithZero.lean, SRI/TendstoFstNormal.lean; the source proves the bound under the Gaussian functional axioms and further hypotheses on f, and its form under CA(Q, f) and f ≤ J alone is this roadmap's.)
 
 ### Examples
 
@@ -968,7 +973,7 @@ Column systems on the binary alphabet labelled by F(π_({0})), zero and N_({0})(
 
 ## Layer 9: Integrated column rank
 
-Throughout, M is a mass-one system over a commutative ring R, and integer matrices act through ℤ → R.
+Throughout, M is a mass-one system over a commutative ring R, and integer matrices act through ℤ → R. The source's files on column filtrations and integrated column ranks (SRI and GM/BinaryGaussianModel.lean) work over a field; the statements over a commutative ring are this roadmap's.
 
 ### 9.1 Column filtrations and the integrated column rank
 
@@ -1023,7 +1028,7 @@ Route:
 
 - y = y′ = const_0: icr((1 1), (const_0, const_0), (0, ϑ)) = max(0, ϑ). Directly, D_b = W for b ≤ max(0, ϑ) and 0 after.
 
-(AAC26, SRI/IntegralCongrAeOfForallEq.lean, SRI/GaussianRealSub.lean, SRI/CardIdentity.lean.)
+(AAC26, SRI/IntegralCongrAeOfForallEq.lean, SRI/GaussianRealSub.lean.)
 
 ### 9.4 Lipschitz bound, homogeneity, raise and convexity
 
@@ -1064,7 +1069,7 @@ Route:
 - Under the independence hypothesis, 7.2 gives z_b^ρ ∩ D_c = Σ_i v_i·((y_i)_(c−β_i) ∩ z_b) ⊆ E_(b+c). So z^ρ ∗ D ≤ E levelwise, and equality holds.
 - *Decrease.* For ϱ, η ≥ 0, (ϱ + η)·z ∗ y_i = η·z ∗ (ϱ·z ∗ y_i) by 6.2(b). Apply the inequality to η·z, whose first moment is η·m(z) = 0.
 
-*Needs:* 9.2, 7.2, 6.2; ContinuousRankLatticesAndFiltrations 3.3, 3.4, 7.1, 7.2, 8.1, 10.3; ContinuousRankLatticesAndFiltrationsPartII 7.2.
+*Needs:* 9.2, 7.2, 6.2; ContinuousRankLatticesAndFiltrations 3.3, 3.4, 7.1, 7.2, 8.1, 10.2, 10.3.
 
 **Checks.**
 
@@ -1105,10 +1110,10 @@ Route (outline):
 
 - Append identity columns labelled const_0 to v, so that the unit-column condition holds.
 - By rank–nullity, the one-sided derivatives of icr in the shift of the identity column j are 1 + rank(pr_j D) − rank(D) at the corresponding level, where pr_j deletes the coordinate j and D is the column filtration of the other columns.
-- icr is convex in the shifts (9.4). Pointwise convergence of convex functions gives convergence of the one-sided derivatives wherever the limit is differentiable (the three-slope inequality). The absence of atoms makes the limit differentiable in N. It also makes the ranks of column spans in N jointly continuous in the levels: each b ↦ z(a)_b is then continuous for the rank distance (4.2 there), and column images and sums do not increase rank distance (1.2, 10.2 there).
+- icr is convex in the shifts (9.4). Pointwise convergence of convex functions gives convergence of the one-sided derivatives wherever the limit is differentiable (the three-slope inequality, Mathlib `ConvexOn.slope_mono_adjacent`). The absence of atoms makes the limit differentiable in N. It also makes the ranks of column spans in N jointly continuous in the levels: each b ↦ z(a)_b is then continuous for the rank distance (4.2 there), and column images and sums do not increase rank distance (1.2, 10.2 there).
 - The step that carries the difficulty is the recovery of the rank of every column span, at prescribed levels, from these derivatives. It is an induction on the number of rows, with the shifts of the remaining identity columns placed far below or above the level.
 
-*Needs:* 9.4, 9.6; ContinuousRankLatticesAndFiltrations 1.2, 4.2, 10.2.
+*Needs:* 9.4, 9.6; ContinuousRankLatticesAndFiltrations 1.2, 4.2, 10.2; Mathlib `ConvexOn.slope_mono_adjacent`.
 
 **Checks.**
 
@@ -1126,7 +1131,7 @@ The field system of K^n with normalised rank and filtrations of flags; identity 
 
 ## Layer 10: The Gaussian chain law
 
-Throughout, M is a mass-one system over a commutative ring R, Q a predicate on paths and F a map from paths to L² filtrations of M.
+Throughout, M is a mass-one system over a commutative ring R, Q a predicate on paths and F a map from paths to L² filtrations of M. The source's files on the chain law (GM/BinaryGaussianModel.lean and SRI/TendstoFstNormal.lean) work over a field; the statements over a commutative ring are this roadmap's.
 
 ### 10.1 The Gaussian chain law
 
@@ -1169,7 +1174,9 @@ Prove: if Q satisfies the closure conditions (8.5) and F has the Gaussian chain 
 - for Q(x): m(F x) = 0, ‖F x‖ = ‖x‖, rank((F x)_b) = P(‖x‖Z ≥ b) for all b, and F(D_ξ x) = ξ·F x for ξ > 0;
 - for Q(x), Q(x′) on a common chain over I: ⟨F x, F x′⟩ = ⟨x, x′⟩_I, d(F x, F x′) = d_I(x, x′), and icr_F(T(x, x′, ϑ)) = ϑ + G(d_I(x, x′), ϑ).
 
-Lean: `Alphabet.IsGaussianOnChains.apply_zeroPath`, `Alphabet.IsGaussianOnChains.single` and `Alphabet.IsGaussianOnChains.pair`, for x a filtration on I. There ‖F x‖ is d(F x, const_0), ⟨F x, F x′⟩ is the mixed moment ∫ st dν_(F x, F x′), and the two-column test is the integer row (1 1) with the filtrations F x, F x′ and the shifts 0, ϑ.
+The third item, and every clause of the second except the dilation, follow from the chain law alone. The closure conditions enter only through Q(zero) and Q(D_ξ x).
+
+Lean: `Alphabet.IsGaussianOnChains.apply_zeroPath`, `Alphabet.IsGaussianOnChains.single` and `Alphabet.IsGaussianOnChains.pair`, for x a filtration on I; `pair` does not assume the closure conditions. There ‖F x‖ is d(F x, const_0), ⟨F x, F x′⟩ is the mixed moment ∫ st dν_(F x, F x′), and the two-column test is the integer row (1 1) with the filtrations F x, F x′ and the shifts 0, ϑ.
 
 Route:
 
@@ -1251,7 +1258,7 @@ This roadmap owns:
 
 Statements placed here whose natural home is elsewhere:
 
-- *Layer 6* belongs with the laws of convolution, ContinuousRankLatticesAndFiltrations 7.2. It is stated here in a layer of its own, and uses nothing else in this roadmap.
+- *Layer 6* belongs with the laws of convolution, ContinuousRankLatticesAndFiltrations 7.2. It is stated here in a layer of its own, uses nothing else in this roadmap, and rests on ContinuousRankLatticesAndFiltrations alone.
 - *The equality case of entropy under relabelling* belongs to EntropyAndSourceCoding, Layer 1 (entropy of families of labels), beside the relabelling lemma of its 1.1. For a probability measure and a label X with finitely many values, H(g ∘ X) ≤ H(X), with equality iff g is injective on the values that X takes with positive probability. It is EntropyAndSourceCoding §1.4, the last section of that layer, and 3.2 cites it. The route is the chain rule H(X) = H(g ∘ X) + H(X | g ∘ X), with each term p_ab·log(p_b/p_ab) of the conditional entropy ≥ 0 and = 0 only when the cell is a whole fibre.
 
 The following are planned for later roadmaps of the family and are not in this roadmap:
@@ -1291,6 +1298,7 @@ Stated elsewhere and used here, not restated:
 - `LinearAlgebra/Matrix/Notation.lean`: the notation for explicit matrices; used in 10.3 for the row (1 1).
 - `Analysis/SpecialFunctions/Log/NegMulLog.lean`: `Real.negMulLog`; used in 8.2.
 - `Analysis/Convex/Function.lean`: `ConvexOn`; used in 8.4 and 9.4.
+- `Analysis/Convex/Slope.lean`: `ConvexOn.slope_mono_adjacent`, the three-slope inequality; used in 9.7.
 - `Data/Nat/Prime/Defs.lean`: `Nat.Prime`; used in 8.4.
 - `Probability/UniformOn.lean`: `ProbabilityTheory.uniformOn`; used in 3.1.
 - `Probability/Distributions/Gaussian/Real.lean`: `ProbabilityTheory.gaussianReal`; used in the Conventions, 8.4 and Layer 10.
@@ -1303,7 +1311,7 @@ Stated elsewhere and used here, not restated:
 
 ### From Tau Ceti
 
-- `TauCeti/InformationTheory/LabelEntropy.lean`: `TauCeti.labelEntropy`, `TauCeti.condLabelEntropy`, `TauCeti.labelEntropy_nonneg`, `TauCeti.labelEntropy_nonneg_le_log_card`, `TauCeti.labelEntropy_comp_of_injective`, `TauCeti.labelEntropy_pair_eq_add` (the chain rule), `TauCeti.labelEntropy_pair_of_indepFun`, `TauCeti.condLabelEntropy_nonneg`; used in Layer 3, and in EntropyAndSourceCoding §1.4, whose statement is on this carrier.
+- `TauCeti/InformationTheory/LabelEntropy.lean`: `TauCeti.labelEntropy`, `TauCeti.condLabelEntropy`, `TauCeti.labelEntropy_nonneg`, `TauCeti.labelEntropy_nonneg_le_log_card`, `TauCeti.labelEntropy_comp_of_injective`, `TauCeti.labelEntropy_pair_eq_add` (the chain rule), `TauCeti.labelEntropy_pair_of_indepFun`, `TauCeti.condLabelEntropy_nonneg`; used in Layer 3. EntropyAndSourceCoding §1.4 is stated on that roadmap's finite-label entropy, whose body is that of `TauCeti.labelEntropy`, so 3.2 applies it to `TauCeti.labelEntropy`.
 - `TauCeti/Analysis/MeanInequalities/LogSum.lean`: `TauCeti.sum_mul_log_div_le_of_nonneg` (the log-sum inequality for nonnegative weights) and `TauCeti.sum_mul_log_div_eq_iff` (its equality case for positive weights); used in 8.2.
 - `TauCeti/InformationTheory/PartitionEntropy.lean`: `TauCeti.countablePartitionEntropy`; named in Scope and ownership as a neighbouring carrier.
 - `TauCeti/Probability/Quantile.lean`: `MeasureTheory.Measure.quantile`, `MeasureTheory.Measure.upperQuantile`, `MeasureTheory.Measure.map_quantile_volume_Ioo`; used in the Checks of 5.2.
@@ -1313,14 +1321,13 @@ Stated elsewhere and used here, not restated:
 
 - 1.2, 1.3: the rank distance, directed joins, and the complete lattice with meet-distributivity over directed families (1.3(d)); used in Layer 6, 7.3, 9.2, 9.4 and 9.7.
 - 3.1–3.4: L² filtrations, const_c and shift_c, reparametrisation and dilation, image filtrations including the power map; used in Layer 6 and Layers 9–10.
-- 4.1–4.3: bivariate survival functions with uniqueness, the joint rank measure ν_(x,y), the rank measure μ_x, m and M; used in 7.3, 9.3, 9.7, 10.2 and 10.4.
-- 5.1, 5.2: the distance d and the levelwise L¹ bound; used in 7.3, 9.3, 9.4 and 10.2.
-- 6.4: density of finite-step filtrations with values ⊤, ⊥ and values of x; used in 7.3.
+- 4.1–4.3: bivariate survival functions with uniqueness, the joint rank measure ν_(x,y), the rank measure μ_x, m and M; used in 7.3, 9.2, 9.3, 9.7 and Layer 10.
+- 5.1, 5.2: the distance d and the levelwise L¹ bound; used in 7.3, 9.3, 9.4, 10.2 and 10.3.
 - 7.1, 7.2: convolution, its rank measure and its laws; used in Layers 6, 7 and 9.
 - 8.1(b): m(x) is the integrated degree of x with the rank as degree; used in the Conventions (Formal statements).
 - 8.1(d): x ≤ y and m(y) ≤ m(x) imply x = y; used in 6.1, 9.4 and 9.5.
 - 9.1, 9.2, 9.4: submodule systems, their constructions (direct sums, products, powers, column images, rectangle products) and generated families; used in Layer 7.
-- 10.1–10.3: finite-mass systems, rank laws and rank–nullity, the distinguished lattices as continuous rank lattices with images commuting with joins; used in Layers 7 and 9.
+- 10.1–10.3: finite-mass systems, rank laws and rank–nullity, the distinguished lattices as continuous rank lattices with images commuting with joins; used in Layers 7, 9 and 10.
 - 12.3, 12.4, 12.5: sub-quotients, lax morphisms and graded systems, generated closures; used in 7.1, 7.4 and 9.2.
 - 13.3: independent families, mass 0 or 1, and S ⊠ T = S ∩ T in one coordinate; used in 7.1.
 - The definitions of that roadmap's companion Lean file for real-valued and continuous rank lattices, relative rank, L² filtrations, joint rank measures, the distance, convolution, the integrated degree, the matrix action, and submodule, measured and finite-mass systems, restated in the companion Lean file here with the same bodies as `IsRealValuedLattice`, `IsContinuousRankLattice`, `relRank`, `IsSquareIntegrableFiltration`, `IsJointRankMeasure`, `filtrationDist`, `supConv`, `degreeIntegral`, `matrixAct`, `IsSubmoduleSystem`, `IsMeasuredSystem` and `IsFiniteMassSystem` (Conventions, Formal statements).
@@ -1328,8 +1335,7 @@ Stated elsewhere and used here, not restated:
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrationsPartII
 
 - 4.1: cone structures, norm and pairing, with ⟨a·x, b·y⟩ = ab⟨x, y⟩; used in 10.3.
-- 4.2(d): (a·x) ⊞ (b·x) = (a + b)·x; used in 6.2.
-- 7.2: the cone theorem, with ⊞ = ∗, ⟨x, y⟩ = M(x, y) and ‖x‖² = M(x, x); used in the Conventions, 6.2, 9.5 and Layer 10.
+- 7.2: the cone theorem, with ⊞ = ∗, ⟨x, y⟩ = M(x, y) and ‖x‖² = M(x, x); used in the Conventions and Layer 10.
 - 4.4(a): associativity on flat sets; named in Scope and ownership for comparison only.
 - The definitions of const_c and of the dilation in that roadmap's companion Lean file, restated in the companion Lean file here with the same bodies as `constFiltration` and `filtrationDilation` (Conventions, Formal statements).
 
