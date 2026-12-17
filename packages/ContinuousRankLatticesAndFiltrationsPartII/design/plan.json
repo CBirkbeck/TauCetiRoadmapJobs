@@ -374,7 +374,7 @@
       {
        "name": "tripod",
        "kind": "computation",
-       "statement": "Tripod: b = −s on other legs, +s on γ's leg; concave along a segment through the centre."
+       "statement": "Tripod: b = −s on other legs, +s on γ's leg; linear from −s to s along a segment from another leg to γ's leg, concave with a kink along a segment between two other legs."
       },
       {
        "name": "constant_ray",
@@ -537,7 +537,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SS/CAT0Geometry/BoxMatrixIdentityEq.lean; SS/CAT0Geometry/ShiftConst.lean"
+      "where": "SS/CAT0Geometry/TendstoLimUnderEqGe2.lean (a); SS/CAT0Geometry/BoxMatrixIdentityEq.lean (b)"
      },
      "prerequisites": [
       "target:1.1",
@@ -587,7 +587,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SS/CAT0Geometry/RadialMetricAction.lean; SS/CAT0Geometry/BoxMatrixIdentityEq.lean"
+      "where": "SS/CAT0Geometry/RadialMetricAction.lean; SS/CAT0Geometry/BoxMatrixIdentityEq.lean (the definition and (a))"
      },
      "prerequisites": [
       "target:4.1",
@@ -752,7 +752,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SS/CAT0Geometry/DistLePow.lean"
+      "where": "SS/CAT0Geometry/DistLePow.lean (for its complete CAT(0) spaces)"
      },
      "prerequisites": [
       "roadmap:CATZeroSpaces §1.3"
@@ -804,7 +804,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SS/CAT0Geometry/DistLePow.lean"
+      "where": "SS/CAT0Geometry/DistLePow.lean (the group-orbit form)"
      },
      "prerequisites": [
       "target:1.1",
@@ -858,7 +858,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SS/CAT0Geometry/DistLePow.lean"
+      "where": "SS/CAT0Geometry/DistLePow.lean (the lemma and the family form)"
      },
      "prerequisites": [
       "roadmap:CATZeroSpaces §1.3",
@@ -969,7 +969,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "MU/CAT0Ultralimits/SeparationQuotientMetricSpace.lean; MU/CAT0Ultralimits/CompleteSpace.lean; MU/CAT0Ultralimits/MkCongr2.lean"
+      "where": "MU/CAT0Ultralimits/SeparationQuotientMetricSpace.lean; MU/CAT0Ultralimits/CompleteSpace.lean; MU/CAT0Ultralimits/MkCongr2.lean ((a) and completeness when every factor is complete)"
      },
      "prerequisites": [
       "mathlib:Ultrafilter",
@@ -1221,7 +1221,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SS/L2Filtrations/MixedMoment.lean; SS/L2Filtrations/TopComapBoundConstData.lean"
+      "where": "SS/L2Filtrations/MixedMoment.lean; SS/L2Filtrations/TopComapBoundConstData.lean (the finite-step case and the cone structure)"
      },
      "prerequisites": [
       "target:4.2",
@@ -1592,7 +1592,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SS/CAT0Geometry/MaxBound.lean; SS/FiniteMassSystems/ShiftIsCompl.lean"
+      "where": "SS/CAT0Geometry/MaxBound.lean; SS/FiniteMassSystems/ShiftIsCompl.lean (the inequality and the upper bound S ≤ x_a of the equality case)"
      },
      "prerequisites": [
       "target:7.2",
@@ -1682,7 +1682,7 @@
      "id": "10.3",
      "kind": "theorem",
      "name": "existsUnique_canonicalFiltration",
-     "statement": "P, deg as in 10.2 with deg(⊥) = 0 and ID_deg(y) ≤ B‖y‖ for finite-step y with values in P. (a) deg(S) ≤ B val(S)^(1/2) on P. (b) Exactly one h ∈ 𝔉(L) with deg ≤ ⟨1_·,h⟩ on P, h_a ∈ P and deg(h_a) = ⟨1_(h_a),h⟩, deg(⊤) = m(h); its values are the greatest maximisers and f(b) = ∫_b^∞ val(h_a) da. (c) ‖h‖ ≤ max(B,0); conversely h gives the bound with B = ‖h‖; admissible B ≥ 0 when val(⊤) > 0.",
+     "statement": "P, deg as in 10.2 with deg(⊥) = 0 and ID_deg(y) ≤ B‖y‖ for finite-step y with values in P. (a) deg(S) ≤ B val(S)^(1/2) on P. (b) Exactly one h ∈ 𝔉(L) with deg ≤ ⟨1_·,h⟩ on P, h_a ∈ P and deg(h_a) = ⟨1_(h_a),h⟩, deg(⊤) = m(h); the first two already determine h and imply the third; its values are the greatest maximisers and f(b) = ∫_b^∞ val(h_a) da. (c) ‖h‖ ≤ max(B,0); conversely h gives the bound with B = ‖h‖; admissible B ≥ 0 when val(⊤) > 0.",
      "hypotheses": [
       "P sublattice with ⊥, ⊤",
       "deg supermodular and closed on P, deg(⊥) = 0",
@@ -1690,7 +1690,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SS/CAT0Geometry/FilterEqLim.lean; SS/CAT0Geometry/MaxBound.lean; P/CellFunctionalCalculus/SlopeMaximisers/IioBotMem.lean"
+      "where": "SS/CAT0Geometry/FilterEqLim.lean; SS/CAT0Geometry/MaxBound.lean; P/CellFunctionalCalculus/SlopeMaximisers/IioBotMem.lean ((a), existence with the first two properties of (b) and the norm bound, the integral of f)"
      },
      "prerequisites": [
       "target:4.1",

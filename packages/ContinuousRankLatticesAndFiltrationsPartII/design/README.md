@@ -28,7 +28,7 @@ The headline statements:
   - every value of h lies in P, and equality holds there;
   - deg(⊤) = m(h).
 
-  Its values are the greatest maximisers of deg − a·val on P, and ‖h‖ is the least nonnegative such B.
+  The first two conditions already determine h. Its values are the greatest maximisers of deg − a·val on P, and ‖h‖ is the least nonnegative such B.
 
 The roadmap builds on the following.
 
@@ -92,7 +92,7 @@ Layers 7–10 use Layers 1, 2 and 4. No later layer uses Layers 5 and 6; they ar
   - Its "radial action" is the cone structure here.
   - KL97 is a classical comparison.
 
-**The numbering §§15–22.** This material is also numbered §§15–22, continuing the numbering §§1–14 that ContinuousRankLatticesAndFiltrations translates in its own table. Those numbers correspond to the sections here as follows.
+**The numbering §§15–22.** The statement this roadmap was planned from numbers its material §§15–22, continuing the numbering §§1–14 of the statement ContinuousRankLatticesAndFiltrations was planned from, which that roadmap translates in its own table. Those numbers correspond to the sections here as follows.
 
 | §§15–22 | Here |
 | --- | --- |
@@ -313,8 +313,8 @@ Route:
 - *The line.* On ℝ with γ(t) = t, f_t(n) = (2nt − n²)/(2t) → n. So b_γ(n) = n, and the inequality of (c) is (n − 1)² ≤ n² + 1 − 2n, an equality.
 - *Speed.* On ℝ with γ(t) = 2t, f_t(n) = (4nt − n²)/(2t) → 2n = c·β(n) with c = 2 and β(n) = n.
 - *The plane.* In ℝ² with γ(t) = (t, 0) and n = (a, e): b_γ(n) = a, and (c) reads (a − 1)² + e² ≤ a² + e² + 1 − 2a, an equality.
-- *The tripod.* Let γ run out along one leg from the centre o, with c = 1. For n at distance s on another leg, d(n, γ(t)) = s + t, so b_γ(n) = −s. For n at distance s on γ's leg, b_γ(n) = s. Along a segment from s on the first leg through o to γ's leg, b_γ is −s then +s, a concave (piecewise linear) function. The inequality of (c) at n on another leg reads (s + 1)² ≤ s² + 1 + 2s, an equality.
-- *Sign convention.* b_γ increases along γ: b_γ(γ(s)) = cs. Under the other common convention the limit would be −cs.
+- *The tripod.* Let γ run out along one leg from the centre o, with c = 1. For n at distance s on another leg, d(n, γ(t)) = s + t, so b_γ(n) = −s. For n at distance s on γ's leg, b_γ(n) = s. Along the segment from the point at distance s on a leg other than γ's, through o, to the point at distance s on γ's leg, b_γ runs linearly from −s to s. Along a segment between two legs other than γ's, b_γ is minus the distance to o, a concave function with a kink at o. The inequality of (c) at n on another leg reads (s + 1)² ≤ s² + 1 + 2s, an equality.
+- *Sign convention.* b_γ increases along γ: b_γ(γ(s)) = c²s, since f_t(γ(s)) = (c²t² − c²(t − s)²)/(2t) = c²s − c²s²/(2t). Under the other common convention the limit would be −c²s. For γ(t) = 2t on ℝ this is b_γ(2s) = 4s, as in the Check "Speed".
 
 (AAC26, SS/CAT0Geometry/HstTendstoCoeAtTop.lean, SS/CAT0Geometry/LeOfTendstoOfTendstoConstMul.lean, SS/CAT0Geometry/IsClosedConvexNonempty.lean.)
 
@@ -440,7 +440,7 @@ Route:
   - For t ≥ 1, both lie at distance t − 1 on leg 3, so the distance is 0.
 - *Half-line.* On [0, ∞) with K = [0, ∞) and z = 3, p = 3 and ⟨z, p⟩ = 9 = ‖p‖².
 
-(AAC26, SS/CAT0Geometry/BoxMatrixIdentityEq.lean, SS/CAT0Geometry/ShiftConst.lean.)
+(AAC26, SS/CAT0Geometry/TendstoLimUnderEqGe2.lean for (a), SS/CAT0Geometry/BoxMatrixIdentityEq.lean for (b).)
 
 ### 4.4 Flat sets
 
@@ -472,7 +472,7 @@ Route:
 - *Inner product spaces.* Every convex cone containing 0 is flat. The open half-line (0, ∞) ⊆ ℝ is a convex cone in Mathlib's sense (`ConvexCone` asks only for positive scalars) and is not flat, since it lacks 0.
 - *The tripod cone.* The union of two legs is flat: it is isometric to ℝ with its cone structure. The whole tripod is not: for x, y, z at distance 1 on the three legs, x ⊞ y = 0, but ⟨z, x⟩ + ⟨z, y⟩ = −2 ≠ 0.
 
-(AAC26, SS/CAT0Geometry/RadialMetricAction.lean, SS/CAT0Geometry/BoxMatrixIdentityEq.lean.)
+(AAC26, SS/CAT0Geometry/RadialMetricAction.lean, SS/CAT0Geometry/BoxMatrixIdentityEq.lean, which have the definition and (a); (b) and (c) follow by the route above.)
 
 ### 4.5 Opposite pairs and their cancellation sets
 
@@ -583,7 +583,7 @@ Route: induction on q.
 - *The ℓ¹ plane.* The quadrilateral inequality is needed. In ℝ² with the ℓ¹ norm and x_s = s, the left side is 4·2² = 16, and the right side is 4·2·1 = 8. The ℓ¹ plane also fails the quadrilateral inequality for the unit square: 4 + 4 > 1 + 1 + 1 + 1.
 - *Ultrametric.* Take the three-point space {a, b, c} with all distances 1, and x_(0,0) = x_(1,1) = a, x_(1,0) = b, x_(0,1) = c. The left side is 0 + 0 + 1 + 1 = 2, and the right side is 8.
 
-(AAC26, SS/CAT0Geometry/DistLePow.lean.)
+(AAC26, SS/CAT0Geometry/DistLePow.lean, for its complete CAT(0) spaces; the form for spaces with the quadrilateral inequality follows by the route above.)
 
 ### 5.2 Inductive means
 
@@ -614,7 +614,7 @@ Route:
 - *Reflection.* G = {±1} on ℝ, y = 3, p = 0. At n = 1 the means are 3, 0, 0, −3, with average square 9/2 = d(y, p)²/2.
 - *n = 0.* The bound is the definition of V.
 
-(AAC26, SS/CAT0Geometry/DistLePow.lean.)
+(AAC26, SS/CAT0Geometry/DistLePow.lean, which has the group-orbit form; the weighted bound for a finite family follows by the route above.)
 
 ### 5.3 Projections onto three sets
 
@@ -637,7 +637,7 @@ Route:
 - *The lemma for u ∈ A.* It reads d(u, proj_A(v)) ≤ d(u, v), since proj_A fixes u and is 1-Lipschitz.
 - *The family form.* For a family K(S) indexed by finite sets, take A = K(S), B = K(T) and C = K(S ∩ T). The hypothesis K(S) ∩ K(T) = K(S ∩ T) is not used, only proj_(K(S))(K(T)) ⊆ K(S ∩ T).
 
-(AAC26, SS/CAT0Geometry/DistLePow.lean.)
+(AAC26, SS/CAT0Geometry/DistLePow.lean, which has the lemma and the family form of the Checks.)
 
 ### Examples
 
@@ -711,7 +711,7 @@ Route:
 - *Zero scales.* If s_i = 0 on a member of 𝒰, X_𝒰 is one point.
 - *Base ultraproducts.* Base 11.4 forms an ultraproduct of continuous rank lattices with bounded total ranks. Its metric space (L, rd) is the rescaled ultralimit with s_i = 1 and o_i = ⊥, where every family is admissible. The lattice structure is the base's; the general metric carrier is the one here.
 
-(AAC26, MU/CAT0Ultralimits/SeparationQuotientMetricSpace.lean, MU/CAT0Ultralimits/CompleteSpace.lean, MU/CAT0Ultralimits/MkCongr2.lean.)
+(AAC26, MU/CAT0Ultralimits/SeparationQuotientMetricSpace.lean, MU/CAT0Ultralimits/CompleteSpace.lean, MU/CAT0Ultralimits/MkCongr2.lean, which have (a) and the completeness when every factor is complete; the countably incomplete case follows by the route above.)
 
 ### 6.3 Ultralimits of Hadamard spaces and of cones
 
@@ -827,7 +827,7 @@ Route: 4.2(b) with the identifications of 7.2(b). Equivalently: by 7.2(a) the me
 - *Measure algebra.* E[ZX] + E[ZY] = E[Z(X + Y)], an equality.
 - *Not finite-step.* In the measure algebra of Lebesgue measure on [0, 1], take X(ω) = ω and Y(ω) = ω². Both filtrations have infinitely many values, which base 8.3 does not cover. For Z = X, M(z, x) + M(z, y) = 1/3 + 1/4 = M(z, x ∗ y).
 
-(AAC26, SS/L2Filtrations/MixedMoment.lean, SS/L2Filtrations/TopComapBoundConstData.lean.)
+(AAC26, SS/L2Filtrations/MixedMoment.lean, SS/L2Filtrations/TopComapBoundConstData.lean, which have the finite-step case and the cone structure of 7.2; the general case follows by the route above.)
 
 ### Examples
 
@@ -868,7 +868,7 @@ Route:
 - *Sharp sandwich.* x = const_0 and y = const_δ satisfy the hypotheses of (f), and d(x, y) = δ·val(⊤)^(1/2).
 - *Uniform variable.* For X uniform on [0, 1] with δ = 1/n and θ = 0, d² = 1/(3n²) ≤ 1/n² = δ²·val(⊤) (base 6.4, Checks).
 - *Sharp Lipschitz constant.* φ(s) = 2s gives the dilation by 2, which multiplies distances by exactly 2.
-- *A flat set in the two-line plane.* For x = 1_ℓ, the functional calculus of x consists of the filtrations with values ⊤ ⊇ ℓ ⊇ 0 at two increasing levels. It is isometric to {(u, v) ∈ ℝ² : u ≤ v} with the normalised Euclidean metric ((u − u′)² + (v − v′)²)/2.
+- *A flat set in the two-line plane.* For x = 1_ℓ, the functional calculus of x consists of the filtrations with values ⊤ ⊇ ℓ ⊇ 0 at two increasing levels. It is isometric to {(u, v) ∈ ℝ² : u ≤ v} with the Euclidean metric divided by √2, whose squared distance is ((u − u′)² + (v − v′)²)/2.
 
 (AAC26, SS/L2Filtrations/MixedMoment.lean, SS/L2Filtrations/IsClosedMembership.lean, SS/FiniteMassSystems/ShiftIsCompl.lean.)
 
@@ -1057,7 +1057,7 @@ Route:
 - *Two lines.* For x = 1_ℓ and a = 1/2, the values of ⟨1_S, x⟩ − val(S)/2 at S = 0, ℓ, ℓ′, K² are 0, 1/4, −1/4, 0. The maximum is at ℓ = x_(1/2).
 - *An atom.* At a = 1, where μ_x({1}) = 1/2, the maximisers are 0 and ℓ, the interval [x_(1+), x_1], both with value 0.
 
-(AAC26, SS/CAT0Geometry/MaxBound.lean, SS/FiniteMassSystems/ShiftIsCompl.lean.)
+(AAC26, SS/CAT0Geometry/MaxBound.lean, SS/FiniteMassSystems/ShiftIsCompl.lean, which have the inequality and the upper bound S ≤ x_a of the equality case; the lower bound and uniqueness at non-atoms follow by the route above.)
 
 ### 10.2 Maximisers of a closed supermodular degree
 
@@ -1108,7 +1108,7 @@ Let P and deg be as in 10.2 with deg(⊥) = 0, but with the upper bound replaced
   - every value h_a lies in P, with deg(h_a) = ⟨1_(h_a), h⟩;
   - deg(⊤) = m(h).
 
-  Its values are the greatest maximisers h_a of 10.2, and f(b) = ∫_b^∞ val(h_a) da for every b.
+  The first two properties already determine h and imply the third. Its values are the greatest maximisers h_a of 10.2, and f(b) = ∫_b^∞ val(h_a) da for every b.
 - (c) ‖h‖ ≤ max(B, 0). Conversely, if a filtration h with the three properties of (b) exists, then the bound holds with B = ‖h‖. So ‖h‖ is the least nonnegative admissible B. If val(⊤) > 0, every admissible B is nonnegative.
 
 Route: take h_a from 10.2.
@@ -1127,9 +1127,9 @@ Route: take h_a from 10.2.
   - Iterate along a partition a_0 < ⋯ < a_K, starting at a_0 < 0, where the first step costs nothing.
   - The result is an upper Riemann–Stieltjes sum of ∫ t dσ_(h,S)(t) = ⟨1_S, h⟩ (base 8.1(b)), plus deg(S ⊓ h_(a_K)) ≤ max(B, 0)·val(h_(a_K))^(1/2).
   - Refine the partition and let a_0 → −∞ and a_K → ∞.
-- (b) *The top.* deg(⊤) ≤ ⟨1_⊤, h⟩ = m(h). Conversely, h_b → ⊤ as b → −∞, and deg(h_b) = ⟨1_(h_b), h⟩ → m(h) by the Hölder bound of base 8.1(c). Closedness gives deg(⊤) ≥ m(h).
+- (b) *The top, for any h with the first two properties.* deg(⊤) ≤ ⟨1_⊤, h⟩ = m(h). Conversely, h_b ∈ P tends to ⊤ in rank distance as b → −∞ (base 3.1), and deg(h_b) = ⟨1_(h_b), h⟩ → m(h) by the Hölder bound of base 8.1(c). Closedness gives deg(⊤) ≥ m(h).
 - (b) *Uniqueness.* Let h, h′ both have the three properties. By base 8.1(b), ID_deg(h′) = ⟨h′, h′⟩, because deg agrees with ⟨1_·, h′⟩ on the values of h′ and at ⊤. Also ID_deg(h′) ≤ ⟨h′, h⟩, because deg ≤ ⟨1_·, h⟩ on P with equality at ⊤. So ‖h′‖² ≤ ⟨h′, h⟩, symmetrically ‖h‖² ≤ ⟨h, h′⟩, and d(h, h′)² ≤ 0.
-- (b) *Values of any such h, by 10.1.* Let h have the first two properties. For S ∈ P, F_a(S) ≤ ⟨1_S, h⟩ − a·val(S) ≤ ⟨1_(h_a), h⟩ − a·val(h_a) = F_a(h_a), by 10.1 and because h_a ∈ P. A maximiser S of F_a on P makes both inequalities equalities, so S ≤ h_a by the equality case of 10.1. So h_a is the greatest maximiser of 10.2 at every a, which gives the uniqueness a second time.
+- (b) *Values of any such h, by 10.1.* Let h have the first two properties. For S ∈ P, F_a(S) ≤ ⟨1_S, h⟩ − a·val(S) ≤ ⟨1_(h_a), h⟩ − a·val(h_a) = F_a(h_a), by 10.1 and because h_a ∈ P. A maximiser S of F_a on P makes both inequalities equalities, so S ≤ h_a by the equality case of 10.1. So h_a is the greatest maximiser of 10.2 at every a, which gives the uniqueness a second time, among filtrations with the first two properties.
 - (c) *Converse.* ID_deg(y) ≤ ⟨y, h⟩ ≤ ‖y‖·‖h‖ for finite-step y with values in P, by the same comparison and 4.1(c).
 - (c) *Sign of B.* For val(⊤) > 0, the filtrations y = const_1 and y = const_(−1) give ±deg(⊤) ≤ B·val(⊤)^(1/2).
 
@@ -1153,7 +1153,7 @@ Route: take h_a from 10.2.
   - So without the clause h_a ∈ P of (b), h would not be unique and the least B would not be the norm: ‖h′‖ = 2. The clause excludes h′, whose value ℓ₀ is not in P.
 - *The bound is needed.* On the chain [0, 1] with val the identity, deg(u) = u^(1/2) is supermodular (any function on a chain is), closed and bounded. F_a(u) = u^(1/2) − a·u is maximised at u = 1 for a ≤ 1/2 and at u = 1/(4a²) for a ≥ 1/2. So h_a = 1/(4a²) for a ≥ 1/2, and ∫ a·val(h_a) da diverges: h is not an L² filtration. Accordingly, ID_deg(y)/‖y‖ is unbounded over the discretisations y of h.
 
-(AAC26, SS/CAT0Geometry/FilterEqLim.lean, SS/CAT0Geometry/MaxBound.lean, P/CellFunctionalCalculus/SlopeMaximisers/IioBotMem.lean.)
+(AAC26, SS/CAT0Geometry/FilterEqLim.lean, SS/CAT0Geometry/MaxBound.lean, P/CellFunctionalCalculus/SlopeMaximisers/IioBotMem.lean, which have (a), the existence of h with the first two properties of (b) and ‖h‖ ≤ abs(B), and the integral of f; uniqueness, the third property and the converse of (c) follow by the route above.)
 
 ### 10.4 Degrees with values in [−∞, ∞)
 
