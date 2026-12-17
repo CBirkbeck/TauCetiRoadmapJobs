@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AffineLieAlgebras~6",
+  "head": "5ef84940747c53dfcfceaafe194a8dbdfba1ed2e",
+  "pr": 6778,
+  "folder": "AffineLieAlgebras",
+  "date": "2026-12-17",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 41 changed lines since 8cfa2e6. Read the two added sections A6.5-A6.6 against the 12 cited sections of VertexOperatorAlgebrasAndTensorCategories at this head and against Arakawa (arXiv 1211.7124v3) and Arakawa-van Ekeren (arXiv 1612.09100v2); the seeded sample falls in untouched text. Automatic checks all passed; dependency check 0 problems, but reading the Needs lines shows a layer loop A6 -> VOATC 3.0 -> A8.1 -> A6 and mutual supply of the two roadmaps (R01). R02: no vertex superalgebra carrier for the ghosts. R03: A6.5 reduction theorems unstated and unsourced. R04: fusion rules need gcd(v,N)=1 in the source. Suggested.lean unchanged and elaborates with sorry only. Previous review's two remarks are in untouched text (C04, N02).",
+  "text": "61c0c8e8ab05e0dd",
+  "supplier_gaps": "add"
+ }
+}
