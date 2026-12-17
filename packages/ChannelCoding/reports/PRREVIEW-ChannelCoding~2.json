@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChannelCoding~2",
+  "head": "86d3484aaf0d227233875059cab78f7231c731ed",
+  "pr": 6730,
+  "folder": "ChannelCoding",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 218 changed lines since 5f5a1c8. Checked: the changed definition finiteMutualInformation is equal by rfl to its body on main; the 7 Tau Ceti declarations the change names, opened at the pin; all 24 outside-library declarations of the Prior formalization paragraph, read at the commits the description lists (15 files, 5 repositories); the 5 cross-roadmap citations of the changed sections, on main; the dependency check (0 problems); elaboration of Suggested.lean (sorry the only warning, 11 declarations); the automatic checks (all passed); the pull request text against the head. No source locator is added or altered; the Polyanskiy-Wu locators lie in untouched text and were not read. The previous review's two small corrections are not repaired and are carried as remarks on untouched text.",
+  "text": "cac143e99249463d",
+  "supplier_gaps": "add"
+ }
+}
