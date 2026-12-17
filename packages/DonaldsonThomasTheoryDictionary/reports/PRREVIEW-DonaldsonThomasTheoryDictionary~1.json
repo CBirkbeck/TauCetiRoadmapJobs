@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DonaldsonThomasTheoryDictionary~1",
+  "head": "53b9c920ea8269a41f60323123836cb65d48e4d5",
+  "pr": 6898,
+  "folder": "DonaldsonThomasTheoryDictionary",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "R01 (P2): 'permissible weak stability condition' (JOY07C Defs 4.1-4.3, 4.7) is the hypothesis of 6.3 and of 5.1's cited theorem, and feeds DT-bar in 6.4, but is never defined; state it in 5.1. Corrections: tilt-stability 'phase' undefined in 5.4; KS08 Theorem 7 cited without its integral-identity hypothesis in 10.4; two inaccurate description sentences. 15/15 sampled targets, all four headlines and Suggested.lean verified; depcheck 0 problems; no overlap; no copied prose.",
+  "text": "bce6496c0a54a084",
+  "supplier_gaps": "add"
+ }
+}
