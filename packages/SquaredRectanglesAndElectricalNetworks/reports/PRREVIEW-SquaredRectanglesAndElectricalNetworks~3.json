@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SquaredRectanglesAndElectricalNetworks~3",
+  "head": "56298b1552d55c0439dc9dbb883bc5140578badd",
+  "pr": 7019,
+  "folder": "SquaredRectanglesAndElectricalNetworks",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 12 changed lines since cb36662. All three remarks of the previous review are repaired: Quot, Quot.lift, Quot.sound credited to Lean core (checked in the toolchain's Init/Prelude.lean; Quot.finite, Fintype.ofFinite, Classical.decEq in Mathlib at the pin); 1.5 cites step 3 of 1.3, the covering step; the new Pu address serves the cited note (cached from it). Sampled targets 1.1-3.4 recomputed in exact arithmetic on Moron 33x32 and its quarter turn, 69x61, 65x47, the 2x2 grid, the 3.1 tiling and the single tiles: every worked value and Check holds, and Kirchhoff's count holds for every ordered pair. Pu and An locators read; BSST (Project Euclid) and BL (unclassified host) not readable. Supplier citations of 1.1 resolved on main, copies identical. Suggested.lean elaborates with 8 sorry warnings only; one-tactic probe (simp, aesop, rfl) closes none. Dependency check: 0 problems; automatic checks all passed; nothing changed outside the pull request's own folders.",
+  "text": "7dbcec446c3ddb4f",
+  "supplier_gaps": "add"
+ }
+}
