@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~39",
+  "head": "0c8e7088b23441f43eea6f45fecb1a66ed2c8eb4",
+  "pr": 6719,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 20 changed lines since 5f5a1c8. Checked: the ten narrowed citations of AbelianSchemesAndArithmeticModuli (A0.1-A0.3, A1) resolved against the supplier at this head, each stating what the citing section uses; the folder is byte-identical to main; previous round had no finding, its four small corrections stand (description bullet, Tau Ceti carrier not named, Needs line of 6.5, untouched 3.13 and A0.4). Adversarial table with computed values (discriminant-37 curve, field base). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. The seeded sample lies outside the changed passages and was not checked.",
+  "text": "58cff4871dca5c95",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0c8e7088b23441f43eea6f45fecb1a66ed2c8eb4",
+   "head": "24620479e7a5d165136dbbc8e31c6db08d18d8e9",
+   "findings": 3,
+   "lines": 7,
+   "folders": [
+    "NeronModelsAndSemistableAbelianVarieties"
+   ],
+   "corrections": true,
+   "onto": "24604c481c5675b8a583e47758465ae863e09bc9"
+  }
+ }
+}
