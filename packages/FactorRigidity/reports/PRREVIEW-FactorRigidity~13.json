@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FactorRigidity~13",
+  "head": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+  "pr": 7026,
+  "folder": "FactorRigidity",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 161 changed lines since 3102341. Checked: the 19 library declarations of the new In Tau Ceti lines and the Tau Ceti row at the pin; 10 source locators against Anantharaman-Popa and Popa Strong rigidity I (sampled targets 3.2, 3.3, 4.1, 8.1 in changed passages); 7 supplier citations on main; the record (10 layers, no item removed); Suggested.lean elaborates with one sorry, one-tactic probes fail; depcheck 0 problems; automatic checks all passed. C01: primeness of L(F_n) is statable at the pins (inherited claim from main).",
+  "text": "dcb62e7bd5f15e65",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+   "head": "a8402bc06dac9d8b1c5b534e27c4d0829e940695",
+   "findings": 1,
+   "lines": 43,
+   "folders": [
+    "FactorRigidity"
+   ],
+   "corrections": true,
+   "onto": "bd5bda22deefba7c06c387a9bbfad4b66a741db4"
+  }
+ }
+}
