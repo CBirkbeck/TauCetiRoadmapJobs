@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-LatticeSystemsWithRealScalingAndPlaces~2",
+  "head": "f68dd28c8d2fae93cbb94ef402297510498d0d67",
+  "pr": 7030,
+  "folder": "LatticeSystemsWithRealScalingAndPlaces",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 only, made independently of the previous round: the README's References and Sources convention, its per-section locators, the source manifest, the AAC26 repository page and a web search for the central notions. The published-mathematics test fails (sole source AAC26, an unrefereed Lean repository; five sections with no source), so no other step was run. The automatic checks passed on this head and were not re-examined.",
+  "text": "272c7a79b1a6c0f9",
+  "supplier_gaps": "add"
+ }
+}
