@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InductionRestriction~23",
+  "head": "7ef63cc29b68b5bea6380e855e1a9ce353502216",
+  "pr": 6696,
+  "folder": "RepresentationTheory/InductionRestriction",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 9fa97cc. Checked the pull request's title and description against this head: every sentence about this folder holds (the added §6.2, the §5.2 record line and its six declarations at the pin, the [Nontrivial V] binder, the comparison with #3027's files, the counts 4 theorems / three roadmaps / 9 files); the previous review's two points about the description are repaired. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 13 sorry warnings only; five Tau Ceti declarations of §6.2 opened by #check; S3 Check of §6.2 recomputed. One small correction and one format note carried over, both on untouched text. D01 stands (deferred). Deligne 1973 not readable (paywall).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "After this part merges, Brauer's theorem in degree zero has two owners on `main`: §6.2 here and BaseChangeAndGaloisRepresentationsForUnitaryGroups 10.0a",
+    "where": "BaseChangeAndGaloisRepresentationsForUnitaryGroups 10.0a and its ownership paragraph cite InductionRestriction §6.2",
+    "raised": "PRREVIEW-InductionRestriction~19"
+   }
+  ],
+  "text": "a803067675850ebd",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7ef63cc29b68b5bea6380e855e1a9ce353502216",
+   "head": "37276d21493cea4530ec24dbbc0c11065eacd61e",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "RepresentationTheory/InductionRestriction"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "9dbbb698fce555b8",
+   "to": "a803067675850ebd"
+  }
+ }
+}
