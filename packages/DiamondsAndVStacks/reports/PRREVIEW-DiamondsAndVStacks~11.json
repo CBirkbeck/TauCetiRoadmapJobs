@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiamondsAndVStacks~11",
+  "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+  "pr": 6707,
+  "folder": "DiamondsAndVStacks",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 3 changed lines since 2eed295. The one change adds PerfectoidSpaces §P2.5 to the Needs line of D2.7; all five PerfectoidSpaces sections of that line were resolved on main (91df085) and state what is used; adversarial table with computed values (residue maps, injectivity on K×K and K[ε]/ε², Galois Check, empty-cover non-example). Automatic checks all passed (bare import Mathlib noted, form only); Suggested.lean unchanged and elaborates with 21 sorry warnings only; dependency check 0 problems; no change outside the pull request's own folders; description matches the change. Seeded sample lies outside the changed passage; no locator added. Two small corrections (injectivity inputs §P1.1/§P1.12 uncited; untouched Suggested.lean restates theorems the pin proves) and one format note on untouched text.",
+  "text": "065586633c86bc90",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d76762b4a1946bd435846adbb42f87934aa0d956",
+   "head": "f3d2abb3b1cfc6ce719472fccc81ee53c7ff5f8e",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "DiamondsAndVStacks"
+   ],
+   "corrections": true
+  }
+ }
+}
