@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DeligneAbelianEnvelopesAndTensorIdeals~1",
+  "head": "8a1a9900c454a858bad6df2859856d9a2d1c4fe3",
+  "pr": 6828,
+  "folder": "DeligneAbelianEnvelopesAndTensorIdeals",
+  "date": "2026-12-17",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled sections checked against Comes-Ostrik 2013 (arXiv v1) and 2011 (arXiv v2), Deligne 1990 (8.13-8.17) and Deligne 2007 (8.10, 8.20, Appendix B); 18 supplier citations resolved (4 do not state what is used); Suggested.lean elaborated (three sorry warnings only) and each sorry closed by one Mathlib term on a scratch copy; dependency check 0 problems; automatic checks all passed. Findings: Deligne 1990 Theoreme 8.17 unowned (4.4); Martin's Loewy structure unstated and unsourced (0.2); 0.2 Needs line omits the Temperley-Lieb block quiver (QuantumGroupsAtRootsOfUnity 10.9); Suggested.lean restates Mathlib and names no headline.",
+  "text": "574357622f7cae3b",
+  "supplier_gaps": "add"
+ }
+}
