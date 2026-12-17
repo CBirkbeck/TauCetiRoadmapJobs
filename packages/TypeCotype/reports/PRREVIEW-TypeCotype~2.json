@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TypeCotype~2",
+  "head": "dcacb795550a1943de96cca6133180fa3295b204",
+  "pr": 6632,
+  "folder": "TypeCotype",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. The previous review's three small corrections and two format notes are repaired at this head. Adversarial table of 28 rows covering the 15 sampled targets and the 8 headline theorems, with computed values; 33 supplier citations resolved on main, all found and stating what is used; shared definitions identical to the suppliers' files. Automatic checks all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 123 sorry warnings only; one-tactic probe closes none of the sorried statements. Source locators: 0 of 64 checked (the one cited book is paywalled and the authors' corrections page timed out); listed under Not verifiable and for the human reviewers. One question for the author on the proof sketch of dyadic_geometry (the statement itself was verified).",
+  "text": "fe54f42c43d53e78",
+  "supplier_gaps": "add"
+ }
+}
