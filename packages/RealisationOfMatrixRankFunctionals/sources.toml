@@ -1,0 +1,39 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RealisationOfMatrixRankFunctionals"
+
+[[source]]
+id = "AAC26"
+authors = "Levent Alpöge; Andrew V. Sutherland (readable edition)"
+title = "Readable edition of the Alpöge–Anonymous–Claude Lean proofs, project 11-abc-roth-subspace-class-groups"
+year = 2026
+locator_scheme = "section"
+locator = "projects/11-abc-roth-subspace-class-groups/src/: folder P/Framework/GaussianModelRealization/TaggedFunctionalRealization, and files in the folders P/Framework/SubmoduleSystems/MeasuredSystems, P/Framework/SubmoduleSystems/FiniteMassSystems and P/Framework/SubmoduleSystems/LatticeSystemsAndDegrees; the file names are given per final target in target.md"
+version_note = "Machine-written Lean 4 development over Mathlib, unrefereed, not a pinned library: GitHub repository AndrewVSutherland/alpoge-anon-claude at commit 91ea0fd (2026-12-16), Apache-2.0 (NOTICE: original release Levent Alpöge, readable edition Andrew V. Sutherland). The edition's identifiers are machine-made; no identifier or line of it is reused. Fetched file: TaggedFunctionalRealization/ShiftPreorder.lean; the other 22 files that the filed target names were read through the service at the same commit, and all of these paths exist there. Cited for definitions and proof routes. The source states the two-sided theory over the rationals and the shift-preorder theory over the integers; the triage brief generalises both to any commutative ring (target.md, G1 and G2)."
+url = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/GaussianModelRealization/TaggedFunctionalRealization/ShiftPreorder.lean"
+fetched_from = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/GaussianModelRealization/TaggedFunctionalRealization/ShiftPreorder.lean"
+fetched_at = "2026-12-17T03:57:56Z"
+sha256 = "ed3079cac63bd8dd4df65aee758eae0e0c7ef808cc0791d6bc521957e731a2ba"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-17"
+cited_for = ["T1", "T2", "T3", "T4", "T5", "T6"]
+
+[[source]]
+id = "Li21"
+authors = "Hanfeng Li"
+title = "Bivariant and extended Sylvester rank functions"
+year = 2019
+venue = "J. Lond. Math. Soc. (2) 103 (2021), no. 1, 222-249"
+doi = "10.1112/jlms.12372"
+arxiv = "1901.07158v2"
+locator_scheme = "theorem"
+locator = "Definition 2.2, Theorem 2.4, Definition 3.1, Theorem 3.3"
+url = "https://arxiv.org/abs/1901.07158v2"
+fetched_from = "https://arxiv.org/pdf/1901.07158v2"
+fetched_at = "2026-12-17T03:58:18Z"
+sha256 = "420de2626a47da57aa799c639189dce9525347420b8011ea3186f14c40650a81"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-17"
+version_note = "arXiv v2 (20 July 2020). Numbering was read in that version and was not checked against the published version. Classical comparison only, and no statement or route rests on it. For T1: Sylvester matrix rank functions (Definition 2.2, printed p. 4) are the one-label functionals with the normalisation rk(1) = 1, and Theorem 2.4 (pp. 4-5) gives Malcolmson's correspondence with Sylvester module rank functions. For T3: bivariant Sylvester module rank functions (Definition 3.1 and Theorem 3.3, pp. 5-6)."
+cited_for = ["T1", "T3"]
