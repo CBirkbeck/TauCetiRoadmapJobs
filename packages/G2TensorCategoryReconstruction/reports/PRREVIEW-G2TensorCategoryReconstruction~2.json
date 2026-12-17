@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-G2TensorCategoryReconstruction~2",
+  "head": "b92a213305bc9d6e78499862f3a5edfe725d72b0",
+  "pr": 6762,
+  "folder": "G2TensorCategoryReconstruction",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled sections checked against Martirosyan-Wenzl (arXiv v1 and v3), the path-rigidity paper, Tuba-Wenzl with erratum, Ostrik, Rowell, DGNO and Snyder-Spencer; small-level fusion tables, determinants, rank-two braiding data, k=-2 dimensions and counts recomputed. 21 supplier citations resolved on main and at the open heads of the two declared suppliers. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; one-tactic probe run. Findings: double ownership with CubicBraidAlgebrasAndPathRigidity (sections 0.2, 1.2, 4.2); section 5.2 equivalence criteria lack a locator in the cited version and omit the k=9 identifications of arXiv v3 Lemma 6.8.",
+  "text": "a439eb13ad274633",
+  "supplier_gaps": "add"
+ }
+}
