@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiscreteSeriesCoefficientsAndAutomorphicMetrics~15",
+  "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/DiscreteSeriesCoefficientsAndAutomorphicMetrics",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 27 changed lines since 2eed295. Checked: the new hypothesis of 10.1-10.2 and the Conventions paragraph on K_inf^1, recomputed on GL2, X(3)-X(7) and their products, Hilbert modular and unitary data; Mumford 1977 at Theorem 1.4, Main Theorem 3.1, Theorem 3.2, Proposition 3.4 a) (printed pages confirmed); Mueller 1989 Corollary 8.8; the 16 supplier citations of 10.1-10.2 opened on main; the description against the head. Sampled targets outside the change are untouched and were not re-read against sources. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with no output (no declarations). Small corrections: routes cite Mumford's adjoint-group theorems for the wider hypothesis; 10.1 Needs omits AutomorphicBundles 0.5; untouched text, Mueller's Corollary 8.8 scope. One format note.",
+  "text": "4e7d0f0197f0c9ee",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d76762b4a1946bd435846adbb42f87934aa0d956",
+   "head": "f8a709a9d54946008d7cce726ac0b4d3712244f3",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "RiemannHypothesisForDirichletLFunctions/DiscreteSeriesCoefficientsAndAutomorphicMetrics"
+   ],
+   "corrections": true,
+   "onto": "f3d2abb3b1cfc6ce719472fccc81ee53c7ff5f8e"
+  }
+ }
+}
