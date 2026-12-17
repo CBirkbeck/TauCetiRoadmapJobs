@@ -43,11 +43,11 @@ The two strands are independent. Each uses only Layers 1–2.
 - **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of VonNeumannAlgebras and earlier sections, with two exceptions, which name the step that carries the difficulty:
   - 11.2 outlines the construction of congruence quotients;
   - 11.5 outlines the diagonal choice for measured systems that are neither strict nor of finite mass.
-- **Sources.** AAC26 locates statements, with SS = P/Framework/SubmoduleSystems and MU = P/MetricUltralimits under its folder projects/11-abc-roth-subspace-class-groups/src/. The statements here are self-contained and reuse none of its identifiers. Li21 and Loc10 are classical comparisons.
+- **Sources.** AAC26 locates statements, with SS = P/Framework/SubmoduleSystems and MU = P/MetricUltralimits under its folder projects/11-abc-roth-subspace-class-groups/src/. The terminology (real-valued lattices, L² filtrations, submodule systems, measured and finite-mass systems) and the letters val and rel are the source's; none of its machine-made theorem names is used, and the statements here are self-contained. Li21 and Loc10 are classical comparisons.
 
-**Numbering of the filed statement.** The filed statement numbers its material §§1–14, and ContinuousRankLatticesAndFiltrationsPartII cites it by those numbers. Its sections correspond to the sections here as follows.
+**Numbering used by ContinuousRankLatticesAndFiltrationsPartII.** ContinuousRankLatticesAndFiltrationsPartII cites this roadmap by the numbers §§1–14 of the left column, which correspond to the sections here as follows.
 
-| Filed | Here |
+| Part II's numbering | Here |
 | --- | --- |
 | §1 (definitions, (a)) | 1.1 |
 | §1(b) | 1.2, and completeness of rd in 1.3 |
@@ -110,12 +110,12 @@ Route: let x ≤ z and y be given, and put u = x ⊔ (y ⊓ z) and v = (x ⊔ y)
 **Checks.**
 
 - *Pentagon.* Take 0 < a < c < 1 together with b, where a ⊔ b = c ⊔ b = 1 and a ⊓ b = c ⊓ b = 0. Here (i) forces val(a) = val(1) + val(0) − val(b) = val(c), against (ii). So no val exists, as modularity predicts.
-- *Subgroups of ℤ.* This lattice is modular but carries no val. Suppose it did. The chains 2ⁿℤ and 3·2ⁿℤ both have meet 0, so (iv) gives val(2ⁿℤ) → val(0) and val(3·2ⁿℤ) → val(0). Condition (i) for 3ℤ and 2ⁿℤ reads val(ℤ) + val(3·2ⁿℤ) = val(3ℤ) + val(2ⁿℤ). In the limit this gives val(ℤ) = val(3ℤ), against (ii). So (iv) is not implied by (i) and (ii).
+- *Subgroups of ℤ.* This lattice is modular but carries no val. Suppose it did. The chains 2ⁿℤ and 3·2ⁿℤ both have meet 0, so (iv) gives val(2ⁿℤ) → val(0) and val(3·2ⁿℤ) → val(0). Condition (i) for 3ℤ and 2ⁿℤ reads val(ℤ) + val(3·2ⁿℤ) = val(3ℤ) + val(2ⁿℤ). In the limit this gives val(ℤ) = val(3ℤ), against (ii). Conditions (i)–(iii) alone do hold for one function here: val(0) = 0 and val(nℤ) = Σ_p 2^(−p)·2^(−v_p(n)) for n ≥ 1, summed over the primes p, with v_p the p-adic valuation. It is modular because gcd and lcm take the minimum and the maximum of each v_p. It is strictly monotone because nℤ ⊊ mℤ means that m properly divides n, so v_p(n) ≥ v_p(m) for every p with strict inequality for some p, and every nonzero subgroup has positive val. It satisfies (iii) because increasing chains of subgroups of ℤ are stationary. On the chain 2ⁿℤ its values tend to Σ_(p≠2) 2^(−p) > 0 = val(0), the value at the only lower bound. So (iv) is not implied by (i)–(iii).
 - *Chains.* [0, 1] with val the identity is a continuous rank lattice. ℚ ∩ [0, 1] is not: the increasing rational approximations of 1/√2 have no upper bound b with val(b) = 1/√2. ℕ with val(n) = n is a real-valued lattice without ⊤.
 - *Integer ranks.* For a Tau Ceti `TauCeti.RankDegree` on L, its rank cast to ℝ makes L a real-valued lattice. Conditions (i) and (ii) are its modularity and strict monotonicity. For (iii) and (iv), the ranks along a monotone sequence form a bounded monotone sequence in ℕ, so they are eventually constant. Then the sequence itself is eventually constant by (ii), and its final value is the required bound.
 - *Degenerate.* The one-point lattice with val = 0 is a continuous rank lattice of total rank 0.
 
-(AAC26, SS/MeasuredSystems/RealValuedLattice.lean.) Classical comparison: valuations and positive valuations on lattices (Loc10, Definition 3).
+(AAC26, SS/MeasuredSystems/RealValuedLattice.lean for the definitions, SS/MeasuredSystems/DirectedPartialSups.lean for modularity and the facts on rel.) Classical comparison: valuations and positive valuations on lattices (Loc10, Definition 3).
 
 ### 1.2 The rank distance
 
@@ -143,9 +143,9 @@ Route:
 - On [0, 1] with val the identity, rd(a, b) = abs(a − b).
 - In the subspaces of K² with val the dimension, two distinct lines are at rank distance 2 − 0 = 2, and a line is at distance 1 from 0 and from K².
 - In the measure algebra (1.4(b)), rd([A], [B]) = μ(A △ B), the Tau Ceti distance `TauCeti.FiniteMeasuredSets.dist_mk_mk`.
-- *Equality in (c).* In a chain, take a = a′ and b = b′. Then both sides equal 2·rd(a, b).
+- *Sharpness and strictness in (c).* In [0, 1] with a = 0.1, a′ = 0.6, b = 0.3 and b′ = 0.9, both sides equal 0.3 + 0.2 = 0.5, so the sum on the right cannot be replaced by its larger term. In the subspaces of K² with val the dimension, take a = b′ = ℓ₁ and a′ = b = ℓ₂ for distinct lines. The left side is rd(K², K²) + rd(0, 0) = 0 and the right side is 2 + 2 = 4.
 
-(AAC26, SS/MeasuredSystems/RealValuedLattice.lean, SS/L2Filtrations/AEqTop.lean.) Classical comparison: the valuation metric on a distributive lattice (Loc10, Lemma 4).
+(AAC26, SS/MeasuredSystems/RealValuedLattice.lean, SS/MeasuredSystems/DirectedPartialSups.lean, SS/L2Filtrations/AEqTop.lean.) Classical comparison: the valuation metric on a distributive lattice (Loc10, Lemma 4).
 
 ### 1.3 Directed joins, completeness and intervals
 
@@ -200,7 +200,7 @@ Route:
 - *Lebesgue measure on [0, 1].* val([0, a]) = a, and rd([0, a], [0, b]) = abs(a − b). For Lebesgue measure on ℝ, (b) gives a real-valued lattice without ⊤: the classes of [0, n] have unbounded val, so (iii) does not apply to them.
 - *Finite length is needed in (a).* ℤ as a ℤ-module is not of finite length, and its submodule lattice carries no val at all (1.1, Checks).
 
-No source is cited for 1.4. Its statements and routes are written here from the cited library and roadmap results.
+The routes of 1.4 rest only on the library and roadmap results named in its *Needs* line.
 
 ### Examples
 
@@ -245,7 +245,7 @@ Route:
 - By 2.1 again, E(s) ⊓ E(t) = ⨆_i (u_i ⊓ w_i(s) ⊓ w_i(t)). Each term of this join is ⊥ or lies below e(p) ⊓ e(q) for some p ∈ s and q ∈ t.
 - ↑s ∩ ↑t = ↑{max(p, q) : p ∈ s, q ∈ t}, since r ≥ p and r ≥ q exactly when r ≥ max(p, q). This gives the statement on upper sets.
 
-The source development argues by induction on the sizes of s and t instead.
+An induction on the sizes of s and t gives another route.
 
 *Needs:* 2.1.
 
@@ -385,7 +385,7 @@ Level sets of square-integrable random variables; weighted flags in K²; const_c
 
 Let G : ℝ × ℝ → ℝ satisfy four conditions:
 
-- (a) G is bounded;
+- (a) G is bounded and nonnegative;
 - (b) G is 2-increasing: G(a, b) − G(a′, b) − G(a, b′) + G(a′, b′) ≥ 0 for a ≤ a′ and b ≤ b′;
 - (c) G is left-continuous in each variable separately;
 - (d) sup_b G(a, b) → 0 as a → +∞, and sup_a G(a, b) → 0 as b → +∞.
@@ -394,8 +394,8 @@ Then there is exactly one finite Borel measure ν on ℝ² with ν(Q(a, b)) = G(
 
 Route:
 
-- *Consequences of (b) and (d).* G ≥ 0, G is decreasing in each variable, and F(a) = sup_b G(a, b) is decreasing and left-continuous, as a supremum of left-continuous decreasing functions.
-- *Slice measures.* Let m_b and μ be the measures on ℝ with survival functions G(·, b) and F. Since a ↦ G(a, b) − G(a, c) is again a left-continuous survival function for b ≤ c, it gives m_c ≤ m_b ≤ μ. The decreasing limit of m_c as c ↑ b is a measure that agrees with m_b on every [a, ∞). So b ↦ m_b(A) is left-continuous for every Borel A, by `MeasureTheory.Measure.ext_of_Ici`.
+- *Consequences of G ≥ 0, (b) and (d).* 0 ≤ G(a′, b) ≤ sup_b G(a′, b) → 0 as a′ → +∞, so letting a′ → +∞ in (b) gives G(a, b) ≥ G(a, b′) for b ≤ b′; likewise in a. So G is decreasing in each variable, each G(·, b) is a left-continuous survival function with limit 0 at +∞, and F(a) = sup_b G(a, b) = lim_(b→−∞) G(a, b) is decreasing.
+- *Slice measures.* Let m_b be the measure on ℝ with survival function G(·, b). Since a ↦ G(a, b) − G(a, c) is again a left-continuous survival function for b ≤ c, decreasing by (b), it gives m_c ≤ m_b. As b → −∞ the m_b increase to a finite measure μ with μ([a, ∞)) = F(a), so F is left-continuous and m_b ≤ μ. A supremum of left-continuous decreasing functions alone need not be left-continuous (the indicators of (−∞, −1/n] increase to that of (−∞, 0)); (b) is what makes F one here. The decreasing limit of m_c as c ↑ b is a measure that agrees with m_b on every [a, ∞). So b ↦ m_b(A) is left-continuous for every Borel A, by `MeasureTheory.Measure.ext_of_Ici`.
 - *Coupling.* For rational q, choose versions g_q of the Radon–Nikodym derivatives dm_q/dμ with values in [0, 1] that decrease in q. By monotone convergence and (d), they tend to 1 as q → −∞ and to 0 as q → +∞, μ-almost everywhere. On ℝ × (0, 1) with μ ⊗ Leb put Y(s, u) = sup {q ∈ ℚ : u < g_q(s)}, and let ν be the law of (s, Y). Then {Y ≥ b} = ⋂_(c<b, c∈ℚ) {u < g_c(s)}, so ν(A × [b, ∞)) = ∫_A inf_(c<b) g_c dμ = m_b(A), by monotone convergence and left-continuity in b. With A = [a, ∞) this gives ν(Q(a, b)) = G(a, b).
 - *Uniqueness.* The quadrants form a π-system generating the Borel sets of ℝ², and the total masses agree (`MeasureTheory.ext_of_generate_finite`).
 - *Converse.* Inclusion–exclusion, and continuity of measures along decreasing quadrants.
@@ -408,8 +408,9 @@ Route:
 - *Diagonal.* G(a, b) = F(max(a, b)) gives the image of the measure of F under s ↦ (s, s).
 - *2-increasing is needed.* Let G(a, b) = 1 when a + b ≤ 0, a ≤ 1 and b ≤ 1, and 0 otherwise. It satisfies (a), (c) and (d): each slice is the indicator of a closed half-line (−∞, c], and sup_b G(a, b) is 1 for a ≤ 1 and 0 for a > 1. But its rectangle sum is G(−1, 0) − G(0, 0) − G(−1, 1) + G(0, 1) = 1 − 1 − 1 + 0 = −1, so no measure has it as quadrant function.
 - *Left-continuity is needed.* G(a, b) = 1 for a < 0 and b < 0, and 0 otherwise, has limit 1 as a ↑ 0 at b = −1 but value 0 at a = 0. The measure δ_(0,0) has the quadrant function 1 for a ≤ 0 and b ≤ 0 instead.
+- *Nonnegativity is needed.* With σ(t) = 1/(1 + e^(−t)), G(a, b) = 1 − σ(a) − σ(b) is bounded and continuous, every rectangle sum in (b) is 0, and sup_b G(a, b) = 1 − σ(a) → 0 as a → +∞, and symmetrically in b. But G(3, 3) = 1 − 2σ(3) ≈ −0.905 < 0, so no measure has it as quadrant function.
 
-(AAC26, SS/L2Filtrations/JointRankMeasure.lean, SS/L2Filtrations/MemLpGtMeasure.lean.) No other roadmap owns bivariate distribution or survival functions. CopulasAndDependenceBounds works with copulas and does not treat grounded 2-increasing functions.
+(AAC26, SS/L2Filtrations/JointRankMeasure.lean for the existence in the case of the joint rank measure of 4.2, SS/L2Filtrations/MemLpGtMeasure.lean for the uniqueness of a finite measure on ℝ² with given quadrant values; the statement for a general G is this roadmap's.) No other roadmap owns bivariate distribution or survival functions. CopulasAndDependenceBounds works with copulas and does not treat grounded 2-increasing functions.
 
 ### 4.2 The joint rank measure
 
@@ -417,12 +418,12 @@ Let x, y be L² filtrations of a continuous rank lattice L. There is exactly one
 
 Route: apply 4.1 to G(a, b) = val(x_a ⊓ y_b), checking each hypothesis.
 
-- G is bounded by val(⊤).
+- 0 ≤ G ≤ val(⊤), by 1.1.
 - *2-increasing.* For a ≤ a′ and b ≤ b′, the elements x_(a′) ⊓ y_b and x_a ⊓ y_(b′) have their join below x_a ⊓ y_b and their meet equal to x_(a′) ⊓ y_(b′). So (i) and monotonicity give the rectangle inequality.
 - *Left-continuity.* It comes from (2) and the codirected law of 1.3(d): x_a ⊓ y_b = ⨅_(c<a) (x_c ⊓ y_b), whose val is the limit.
 - *Marginal tails.* By (3) and the directed law, sup_b val(x_a ⊓ y_b) = val(x_a), which tends to 0 by (4).
 
-*Needs:* 1.3, 3.1, 4.1.
+*Needs:* 1.1, 1.3, 3.1, 4.1.
 
 **Checks.**
 
@@ -478,7 +479,7 @@ Route: (φ∘x)_a and (ψ∘y)_b are the joins of x over the upper set U = {c : 
 
 - m(t·x) = t·m(x), and m(shift_c(x)) = m(x) + c·val(⊤).
 - *Truncation.* μ of the truncation at A is the image of μ_x under s ↦ max(−A, min(s, A)).
-- *Comparison with the filed case.* With y = x this is the filed §12(f), ν_(φ∘x, ψ∘x) = (φ, ψ)_* μ_x.
+- *The case y = x.* ν_(φ∘x, ψ∘x) = (φ, ψ)_* μ_x is the statement ContinuousRankLatticesAndFiltrationsPartII cites as §12(f). For x = 1_ℓ in K² with normalised dimension, φ(s) = 2s and ψ the identity, it gives ν_(2·x, x) = (δ_(0,0) + δ_(2,1))/2.
 
 (AAC26, SS/L2Filtrations/MixedMoment.lean, SS/L2Filtrations/IsClosedMembership.lean.)
 
@@ -488,7 +489,7 @@ Joint laws of random variables; products and diagonals as survival functions; th
 
 ### Dependencies
 
-4.1 uses Mathlib's Stieltjes measures, Radon–Nikodym derivatives and π-system uniqueness. 4.2 uses 4.1, 3.1 and 1.3. 4.3 uses 4.2. 4.4 uses 3.3 and 4.3.
+4.1 uses Mathlib's Stieltjes measures, Radon–Nikodym derivatives and π-system uniqueness. 4.2 uses 4.1, 3.1, 1.1 and 1.3. 4.3 uses 4.2. 4.4 uses 3.3 and 4.3.
 
 ## Layer 5: The L² distance and moments
 
@@ -686,7 +687,7 @@ For L² filtrations x, x′, y, y′ of L:
 
 Route:
 
-- (a) Commutativity is the substitution b ↦ c′ − b. In x ∗ const_c, the inner join is over b ≥ c′ − c and equals x_(c′−c). Left-continuity then gives x_(c−c′) in the limit, so the result is shift_c(x).
+- (a) Commutativity is the substitution b ↦ c′ − b. In (x ∗ const_c)_a, the inner join for c′ < a is over b ≥ c′ − c and equals x_(c′−c). Left-continuity then gives ⨅_(c′<a) x_(c′−c) = x_(a−c), which is shift_c(x)_a.
 - (b) and (c) follow from 7.1 by integrating s + t and its squares against ν_(x,y), with the marginals of 4.3(a). The constants come from μ_(const_c) = val(⊤)·δ_c.
 - (d) Apply (b).
 - (e) The formula is monotone in each argument.
@@ -867,7 +868,7 @@ Route:
 - *ℤ/4.* For W = ℤ/4 over ℤ, the least system has Sub(1) = {0, {0, 2}, W}: 2W = W[2] = {0, 2}. These are all subgroups of W.
 - *A subgroup outside the least system.* For W = ℤ/2 × ℤ/4, the subgroup ℤ/2 × 0 is not in the least system. The automorphism (a, b) ↦ (a, b + 2a) preserves every member of the least system, but it moves (1, 0) to (1, 2).
 
-(AAC26, SS/MeasuredSystems/SystemsOfSubmodules.lean, SS/MeasuredSystems/SizeBound.lean.)
+(AAC26, SS/MeasuredSystems/SystemsOfSubmodules.lean, SS/MeasuredSystems/SizeBound.lean, for the inductively generated family; the normal form (a) and the description (b) are this roadmap's.)
 
 ### Examples
 
@@ -903,15 +904,18 @@ In every measured system, for A, B, C ∈ Sub(ι), a κ × ι matrix t and A′,
 
 In particular, rel(A, B) = 0 is a congruence preorder (9.3).
 
+In a strict complete measured system, each Sub(ι) is a complete extended metric space for δ(A, B) = rel(A, B) + rel(B, A), whose values lie in [0, ∞].
+
 Route:
 
 - (iv) with t the identity gives rel(A, B) = rel(A + B, B), and (iii) makes rel(X, B) increasing in X ⊇ B. This gives monotonicity in the first argument. Monotonicity in the second follows from (ii), and from (iii) applied to A ∩ B ⊆ A ∩ B″ ⊆ A.
 - *Triangle.* rel(A, C) = rel(A + C, C) ≤ rel(A + B + C, C) = rel(A + B + C, B + C) + rel(B + C, C) ≤ rel(A, B) + rel(B, C).
 - *Contractions.* rel(A ∩ C, B ∩ C) = rel(A ∩ C, B) and rel(A + C, B + C) = rel(A, B + C). Also rel(tA, tB) = rel(A, t⁻¹(tB)), and rel(t⁻¹A′, t⁻¹B′) = rel(t(t⁻¹A′) + B′, B′).
+- *Metric completeness.* δ is symmetric, satisfies the triangle inequality, and vanishes only on the diagonal by strictness. Take a δ-Cauchy sequence and a subsequence (u_n) with Σ_n δ(u_n, u_(n+1)) < ∞. For each N the partial sums J_k = u_N + ⋯ + u_(N+k) satisfy rel(J_(k+1), J_k) = rel(u_(N+k+1), J_k) ≤ rel(u_(N+k+1), u_(N+k)), by (iv) with t the identity and monotonicity. So (iii) bounds rel(J_k, u_N) by Σ_(j≥N) δ(u_j, u_(j+1)), and completeness gives v_N with J_k ⊆ v_N for all k (by strictness) and rel(v_N, J_k) → 0. Then v_N is the least upper bound of the J_k, δ(u_N, v_N) ≤ Σ_(j≥N) δ(u_j, u_(j+1)), and the v_N decrease with sup_N rel(v_0, v_N) < ∞. Completeness for this decreasing sequence gives w ⊆ v_N with rel(v_N, w) → 0, so δ(u_N, w) → 0 and the Cauchy sequence converges to w. This is the argument of 1.3(c), with rel in place of differences of val.
 
 Every step is an identity, or an inequality in [0, ∞] that uses no subtraction.
 
-*Needs:* 9.1, 9.3; Mathlib `ENNReal`.
+*Needs:* 9.1, 9.3; Mathlib `ENNReal`, `EMetricSpace`, `CompleteSpace`.
 
 **Checks.**
 
@@ -964,7 +968,7 @@ Arbitrary joins in Sub(ι) are rank-distance limits of finite sums, not sums of 
 
 **Checks.**
 
-- *Finite length.* For W of finite length over any ring, with all submodules of all W^ι distinguished and rel(A, B) the length of A/(A ∩ B), the system is finite-mass of mass length(W). Its lattices are those of 1.4(a).
+- *Finite length.* For W of finite length over any commutative ring, with all submodules of all W^ι distinguished and rel(A, B) the length of A/(A ∩ B), the system is finite-mass of mass length(W). Its lattices are those of 1.4(a).
 - *Powers.* For a finite-mass system, U ↦ U^ι from Sub(1) to Sub(ι) is monotone and preserves ⊤ and ⊥, and multiplies rank increments by card(ι). By 3.4, a ↦ (x_a)^ι is an L² filtration of Sub(ι) for every L² filtration x of Sub(1).
 
 (AAC26, SS/MeasuredSystems/FiniteMassSubmoduleSystemSub.lean, SS/MeasuredSystems/OverValuationCondition.lean.)
@@ -1021,7 +1025,7 @@ Route, as an outline. By 11.1 it suffices to build a module F and maps ψ with t
 - *Easy properties.* Intersections, preimages and the image bound follow from the compatibility of ≼ with intersections, sums, images and preimages.
 - *The reflection.* The difficult step is the reverse direction: ψ(A) ⊆ ψ(B) implies A ≼ B. Introduce one constraint of depth 0 whose fresh witnesses form a generic point of A. If the resulting vector lies in ψ(B), an admissible set of constraints entails it. An elimination lemma then removes, one at a time, every constraint of maximal depth whose fresh witnesses do not occur in the conclusion. It uses that ≼ is preserved by images, the existential projection of the fresh coordinates. The process ends at A ≼ B.
 
-The source development carries out the elimination by an induction on depth (AAC26, SS/MeasuredSystems/DepthConj.lean, SS/MeasuredSystems/ElimInr.lean).
+The elimination is an induction on depth (AAC26, SS/MeasuredSystems/DepthConj.lean, SS/MeasuredSystems/ElimInr.lean). Those files prove the statement for every commutative ring and every congruence preorder, with witnesses built from finite tuples and no countability assumption.
 
 *Needs:* 9.1–9.4, 11.1; Mathlib `Finsupp`.
 
@@ -1103,7 +1107,7 @@ Route:
 - *Construction.* Take the ultrapower of M over a nonprincipal ultrafilter on ℕ, which is not closed under countable intersections. By 11.5(a) it has a strict complete quotient, and the diagonal map is rel-preserving. Let N be the closure of the image of the diagonal.
   - The operations do not increase the distance (10.1), so the closure is closed under them.
   - A closed subfamily of a complete system is complete.
-- *Universal property.* Define χ on the dense image by χ(φA) = ψA. This is well defined by strictness of P, and c-Lipschitz. Extend it by continuity into the complete P.
+- *Universal property.* Define χ on the dense image by χ(φA) = ψA. This is well defined by strictness of P, and c-Lipschitz. Extend it by continuity into P, whose lattices Sub_P(ι) are complete for δ (10.1).
   - The morphism laws pass to limits.
   - Uniqueness holds because two such χ agree on a dense set and limits in P are unique.
   - For c = 0, strictness forces P to be the zero system.
@@ -1115,7 +1119,7 @@ Route:
 - *Complete strict input.* For M complete and strict, φ is an isomorphism onto N.
 - *Relative size 0.* For rel ≡ 0 on a nonzero system, rel_N(φA, φB) = 0 forces φ(W) = φ(0) by strictness, so N is the zero system.
 
-(AAC26, SS/MeasuredSystems/WittVector.lean, SS/MeasuredSystems/Congr.lean.) Classical comparison: completion of a regular ring in its rank metric.
+(AAC26, SS/MeasuredSystems/WittVector.lean, SS/MeasuredSystems/Congr.lean.) The construction parallels the completion of a von Neumann regular ring in the metric of a rank function; no statement here uses the comparison.
 
 ### Examples
 
@@ -1164,7 +1168,7 @@ Route: the axioms and completeness hold coordinatewise.
 
 - The product of the field systems of K and K has mass 2. Its Sub(1) consists of the products A₁ × A₂ of subspaces, not all subspaces of K²: the diagonal is not distinguished.
 
-(AAC26, SS/MeasuredSystems/ProductSubmodules.lean.)
+(AAC26, SS/MeasuredSystems/ProductSubmodules.lean, for the product submodule system of a family; the relative size and the finite-mass statement are this roadmap's.)
 
 ### 12.3 Sub-quotients
 
@@ -1211,7 +1215,7 @@ Route:
 - *Two-step chain.* Take the system of all subspaces of the powers of V = K², with rank the dimension (mass 2), and C : V ⊇ ℓ ⊇ 0. Then gr_C has module V/ℓ × ℓ, of mass 2. The lax map sends S to ((S + ℓ)/ℓ) × (S ∩ ℓ). So it sends a line ℓ′ ≠ ℓ to V/ℓ × 0 and sends ℓ to 0 × ℓ, both of rank 1.
 - *Lax, not a morphism.* For distinct lines ℓ′, ℓ″, both different from ℓ, the lax map sends ℓ′ ⊓ ℓ″ = 0 to 0, while the meet of the images of ℓ′ and ℓ″ is V/ℓ × 0. So it does not preserve meets.
 
-(AAC26, SS/FiniteMassSystems/FiniteMassSubmoduleSystemLaxHom.lean, MU/QuotientAndGradedSystems/SubBot.lean.) Classical counterpart: the associated graded object of a filtered object.
+(AAC26, SS/FiniteMassSystems/FiniteMassSubmoduleSystemLaxHom.lean, MU/QuotientAndGradedSystems/SubBot.lean.) gr_C(M) is the analogue of the associated graded module of a filtered module; no statement here uses the comparison.
 
 ### 12.5 Generated closures
 
@@ -1279,7 +1283,7 @@ Route:
 - *Matrices.* For the field system of K^n with normalised dimension, ρ(f) = rank(f)/n. The metric ρ(f − g) is the normalised rank metric on matrices, which is complete because it is discrete.
 - *Rank-1 idempotents.* With n = 2, ρ(e₁₁) = ρ(e₂₂) = 1/2, ρ(e₁₁ + e₂₂) = 1 and ρ(e₁₁·e₂₂) = 0.
 
-(AAC26, SS/FiniteMassSystems/FinrankLeMinpoly.lean, SS/FiniteMassSystems/ExistsLimSig.lean.) Classical comparison: rank functions on von Neumann regular rings and the coordinatisation of complemented modular lattices.
+(AAC26, SS/FiniteMassSystems/FinrankLeMinpoly.lean, SS/FiniteMassSystems/ExistsLimSig.lean.) E(M) with ρ parallels a rank function on a von Neumann regular ring, and the graph criterion parallels the coordinatisation of complemented modular lattices; no statement here uses the comparison.
 
 ### 13.3 Independent families
 
@@ -1314,7 +1318,7 @@ Matrix algebras with the normalised rank metric; idempotents of complementary su
 
 ## Downstream consumers
 
-ContinuousRankLatticesAndFiltrationsPartII builds on every layer. Its own statement cites this roadmap by the filed numbers, which correspond here as follows (see the numbering table):
+ContinuousRankLatticesAndFiltrationsPartII builds on every layer. It cites this roadmap by the numbers §§1–14 of the table in the Conventions, which correspond here as follows:
 
 - §6(a) → 12.1, §6(g) → 12.1, §9 → 3.1–3.4, §10 → 4.2–4.3, §11(a) → 5.1, §12(f) → 4.4, §13 → 7.1–7.2, §13(a) → 7.1, §14(a) → 8.1, §14(c) → 8.3.
 - The identities M(x ∗ y, x ∗ y) = M(x, x) + M(y, y) + 2M(x, y) and M(x, x ∗ y) = M(x, x) + M(x, y) are 7.2(c).
@@ -1370,6 +1374,7 @@ Stated elsewhere and used here, not restated:
 - `Order/ModularLattice.lean`: `IsModularLattice`, `sup_inf_assoc_of_le`, used in 1.1 and Layer 2.
 - `Order/CompleteLattice/Defs.lean`: `CompleteLattice`; `Order/GaloisConnection/Defs.lean`: `GaloisConnection`; used in 1.3 and 10.3.
 - `Topology/MetricSpace/Cauchy.lean`: `Metric.complete_of_cauchySeq_tendsto`, `Metric.complete_of_convergent_controlled_sequences`, used in 1.3 and 6.2.
+- `Topology/EMetricSpace/Defs.lean`: `EMetricSpace`; `Topology/UniformSpace/Cauchy.lean`: `CompleteSpace`; used in 1.3 and 10.1.
 - `RingTheory/Length.lean`: `Module.length`, `Module.length_eq_add_of_exact`, `Submodule.height_strictMono`; `LinearAlgebra/FiniteDimensional/Lemmas.lean`: `Submodule.finrank_sup_add_finrank_inf_eq`, `Submodule.finrank_lt_finrank_of_lt`; used in 1.4(a) and 10.3.
 - `MeasureTheory/Measure/Basic.lean`: `MeasureTheory.measure_union_add_inter`, used in 1.4(b).
 - `MeasureTheory/Measure/Stieltjes.lean`: `StieltjesFunction`, `StieltjesFunction.measure`; `MeasureTheory/Constructions/BorelSpace/Order.lean`: `MeasureTheory.Measure.ext_of_Ici`; used in 4.1.
@@ -1380,7 +1385,7 @@ Stated elsewhere and used here, not restated:
 - `MeasureTheory/Integral/Bochner/Basic.lean`: `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`, used in 5.2 and 8.1.
 - `MeasureTheory/Function/ConvergenceInMeasure.lean`: `MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm_of_ne_top`, `MeasureTheory.TendstoInMeasure.exists_seq_tendsto_ae`, used in 6.1.
 - `MeasureTheory/Integral/Lebesgue/Add.lean`: `MeasureTheory.lintegral_liminf_le`, used in 6.2; `MeasureTheory/Integral/DominatedConvergence.lean`: `MeasureTheory.tendsto_integral_of_dominated_convergence`, used in 6.4.
-- `LinearAlgebra/Pi.lean`: `LinearMap.pi`, `LinearMap.proj`, `Submodule.pi`; `Algebra/Module/Submodule/Map.lean`: `Submodule.map`, `Submodule.comap`; `LinearAlgebra/Quotient/Defs.lean`: `Submodule.mkQ`; used in Layers 9–13.
+- `Algebra/Module/Pi.lean`: `LinearMap.pi`, `LinearMap.proj`; `LinearAlgebra/Pi.lean`: `Submodule.pi`; `Algebra/Module/Submodule/Map.lean`: `Submodule.map`, `Submodule.comap`; `LinearAlgebra/Quotient/Defs.lean`: `Submodule.mkQ`; used in Layers 9–13.
 - `Order/Hom/BoundedLattice.lean`: `BoundedLatticeHom`, used in 9.3; `Algebra/Algebra/Subalgebra/Basic.lean`: `Subalgebra`, used in 13.1.
 - `Order/Filter/Ultrafilter/Defs.lean`: `Ultrafilter`; `Order/Filter/Germ/Basic.lean`: `Filter.Germ`; `Order/Filter/CountableInter.lean`: `CountableInterFilter`; `Topology/Basic.lean`: `le_nhds_lim`; used in 11.4–11.6.
 - `ENNReal`, `MeasureTheory.IntegrableOn`, `Finsupp`, `Matrix`.

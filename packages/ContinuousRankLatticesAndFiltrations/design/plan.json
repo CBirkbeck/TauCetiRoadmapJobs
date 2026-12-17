@@ -24,7 +24,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SS/MeasuredSystems/RealValuedLattice.lean"
+      "where": "SS/MeasuredSystems/RealValuedLattice.lean (definitions); SS/MeasuredSystems/DirectedPartialSups.lean (modularity, facts on rel)"
      },
      "prerequisites": [
       "mathlib:IsModularLattice",
@@ -71,7 +71,7 @@
       {
        "name": "int_subgroups_no_val",
        "kind": "non-example",
-       "statement": "The subgroups of ℤ carry no val: (iv) along 2ⁿℤ and 3·2ⁿℤ and (i) for (3ℤ, 2ⁿℤ) force val(ℤ) = val(3ℤ)."
+       "statement": "The subgroups of ℤ carry no val: (iv) along 2ⁿℤ and 3·2ⁿℤ and (i) for (3ℤ, 2ⁿℤ) force val(ℤ) = val(3ℤ). val(nℤ) = Σ_p 2^(−p)·2^(−v_p(n)) (n ≥ 1), val(0) = 0 satisfies (i)–(iii) and fails (iv) on 2ⁿℤ, so (iv) is not implied by (i)–(iii)."
       },
       {
        "name": "rationals_fail_iii",
@@ -100,7 +100,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SS/MeasuredSystems/RealValuedLattice.lean; SS/L2Filtrations/AEqTop.lean"
+      "where": "SS/MeasuredSystems/RealValuedLattice.lean; SS/MeasuredSystems/DirectedPartialSups.lean; SS/L2Filtrations/AEqTop.lean"
      },
      "prerequisites": [
       "target:1.1",
@@ -138,6 +138,11 @@
        "name": "measure_algebra_rd",
        "kind": "compatibility",
        "statement": "In the measure algebra rd agrees with TauCeti.FiniteMeasuredSets.dist_mk_mk."
+      },
+      {
+       "name": "joint_lipschitz_sharp_strict",
+       "kind": "computation",
+       "statement": "(c) on [0, 1] with a = 0.1, a′ = 0.6, b = 0.3, b′ = 0.9: both sides 0.5 (the sum is not a maximum); in K² with a = b′ = ℓ₁, a′ = b = ℓ₂: left side 0, right side 4."
       }
      ]
     },
@@ -222,7 +227,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "no published source cited; statements and routes written here; (c) uses VonNeumannAlgebras Layers 2, 4 and 5"
+      "where": "no source cited; the routes rest on the cited library results; (c) uses VonNeumannAlgebras Layers 2, 4 and 5"
      },
      "prerequisites": [
       "target:1.1",
@@ -634,16 +639,16 @@
      "id": "4.1",
      "kind": "theorem",
      "name": "MeasureTheory.exists_unique_measure_quadrant",
-     "statement": "Let G : ℝ × ℝ → ℝ be bounded, 2-increasing (G(a, b) − G(a′, b) − G(a, b′) + G(a′, b′) ≥ 0 for a ≤ a′, b ≤ b′), left-continuous in each variable, with sup_b G(a, b) → 0 as a → +∞ and sup_a G(a, b) → 0 as b → +∞. Then there is exactly one finite Borel measure ν on ℝ² with ν([a, ∞) × [b, ∞)) = G(a, b) for all a, b; its mass is sup G and its marginal survival functions are sup_b G(·, b) and sup_a G(a, ·). Conversely every finite Borel measure's quadrant function has these properties.",
+     "statement": "Let G : ℝ × ℝ → ℝ be bounded and nonnegative, 2-increasing (G(a, b) − G(a′, b) − G(a, b′) + G(a′, b′) ≥ 0 for a ≤ a′, b ≤ b′), left-continuous in each variable, with sup_b G(a, b) → 0 as a → +∞ and sup_a G(a, b) → 0 as b → +∞. Then there is exactly one finite Borel measure ν on ℝ² with ν([a, ∞) × [b, ∞)) = G(a, b) for all a, b; its mass is sup G and its marginal survival functions are sup_b G(·, b) and sup_a G(a, ·). Conversely every finite Borel measure's quadrant function has these properties.",
      "hypotheses": [
-      "G bounded",
+      "G bounded and nonnegative",
       "G 2-increasing",
       "G left-continuous in each variable",
       "marginal tails tend to 0 at +∞"
      ],
      "locator": {
       "source": "AAC26",
-      "where": "no published source cited for the general statement; route written here; AAC26 SS/L2Filtrations/JointRankMeasure.lean and MemLpGtMeasure.lean treat the joint rank measure case"
+      "where": "AAC26 SS/L2Filtrations/JointRankMeasure.lean gives the existence for the joint rank measure (4.2) and SS/L2Filtrations/MemLpGtMeasure.lean the uniqueness of a finite measure on ℝ² with given quadrant values; the statement for a general G is this roadmap's"
      },
      "prerequisites": [
       "mathlib:StieltjesFunction.measure",
@@ -692,6 +697,11 @@
        "name": "open_quadrant",
        "kind": "non-example",
        "statement": "G = [a < 0][b < 0] is not left-continuous; δ_(0,0) has [a ≤ 0][b ≤ 0]."
+      },
+      {
+       "name": "nonnegativity_needed",
+       "kind": "non-example",
+       "statement": "G = 1 − σ(a) − σ(b) with σ(t) = 1/(1 + e^(−t)) is bounded, continuous, has every rectangle sum 0 and marginal tails 1 − σ → 0, but G(3, 3) ≈ −0.905 < 0."
       }
      ]
     },
@@ -708,6 +718,7 @@
       "where": "SS/L2Filtrations/JointRankMeasure.lean; SS/L2Filtrations/Slice.lean; SS/L2Filtrations/MemLpGtMeasure.lean"
      },
      "prerequisites": [
+      "target:1.1",
       "target:1.3",
       "target:3.1",
       "target:4.1"
@@ -858,9 +869,9 @@
        "statement": "μ of the truncation at A is the clamp image of μ_x."
       },
       {
-       "name": "filed_case",
+       "name": "case_y_eq_x",
        "kind": "compatibility",
-       "statement": "y = x recovers ν_(φ∘x, ψ∘x) = (φ, ψ)_* μ_x."
+       "statement": "y = x gives ν_(φ∘x, ψ∘x) = (φ, ψ)_* μ_x (Part II's §12(f)); for x = 1_ℓ in K², φ(s) = 2s, ψ = id: ν_(2·x, x) = (δ_(0,0) + δ_(2,1))/2."
       }
      ]
     }
@@ -1650,7 +1661,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SS/MeasuredSystems/SystemsOfSubmodules.lean; SS/MeasuredSystems/SizeBound.lean"
+      "where": "SS/MeasuredSystems/SystemsOfSubmodules.lean; SS/MeasuredSystems/SizeBound.lean (the inductively generated family; the normal form and the least system are this roadmap's)"
      },
      "prerequisites": [
       "target:9.1",
@@ -1701,7 +1712,7 @@
      "id": "10.1",
      "kind": "definition",
      "name": "MeasuredSubmoduleSystem",
-     "statement": "A measured system has rel : Sub(ι) × Sub(ι) → [0, ∞] with (i) A ⊆ B ⇒ rel(A, B) = 0, (ii) rel(A, A ∩ B) = rel(A, B), (iii) C ⊆ B ⊆ A ⇒ rel(A, C) = rel(A, B) + rel(B, C), (iv) rel(tA + D, D) = rel(A, t⁻¹D). Complete, strict and finite-mass (complete, strict, rel(W, 0) < ∞) systems; rank(A) = rel(A, 0), mass = rank(W). In every measured system rel is monotone in both arguments, satisfies the triangle inequality and contracts under ∩ C, + C, images and preimages; rel = 0 is a congruence preorder.",
+     "statement": "A measured system has rel : Sub(ι) × Sub(ι) → [0, ∞] with (i) A ⊆ B ⇒ rel(A, B) = 0, (ii) rel(A, A ∩ B) = rel(A, B), (iii) C ⊆ B ⊆ A ⇒ rel(A, C) = rel(A, B) + rel(B, C), (iv) rel(tA + D, D) = rel(A, t⁻¹D). Complete, strict and finite-mass (complete, strict, rel(W, 0) < ∞) systems; rank(A) = rel(A, 0), mass = rank(W). In every measured system rel is monotone in both arguments, satisfies the triangle inequality and contracts under ∩ C, + C, images and preimages; rel = 0 is a congruence preorder. In a strict complete measured system each Sub(ι) is a complete extended metric space for rel(A, B) + rel(B, A).",
      "hypotheses": [
       "M a submodule system"
      ],
@@ -1712,7 +1723,9 @@
      "prerequisites": [
       "target:9.1",
       "target:9.3",
-      "mathlib:ENNReal"
+      "mathlib:ENNReal",
+      "mathlib:EMetricSpace",
+      "mathlib:CompleteSpace"
      ],
      "api": [
       {
@@ -1744,6 +1757,11 @@
        "name": "MeasuredSubmoduleSystem.relZero",
        "role": "construction",
        "statement": "rel = 0 as a congruence preorder."
+      },
+      {
+       "name": "MeasuredSubmoduleSystem.completeSpace_sub",
+       "role": "lemma",
+       "statement": "In a strict complete measured system each Sub(ι) is a complete extended metric space for δ(A, B) = rel(A, B) + rel(B, A)."
       }
      ],
      "tests": [
@@ -1854,7 +1872,7 @@
       {
        "name": "finite_length",
        "kind": "compatibility",
-       "statement": "W of finite length with all submodules and length: the lattices of 1.4(a)."
+       "statement": "W of finite length over a commutative ring, with all submodules and length: the lattices of 1.4(a)."
       },
       {
        "name": "power_filtration",
@@ -2209,7 +2227,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SS/MeasuredSystems/ProductSubmodules.lean"
+      "where": "SS/MeasuredSystems/ProductSubmodules.lean (the product submodule system of a family; the relative size and the finite-mass statement are this roadmap's)"
      },
      "prerequisites": [
       "target:10.1",
@@ -2539,7 +2557,7 @@
  "consumers": [
   {
    "roadmap": "ContinuousRankLatticesAndFiltrationsPartII",
-   "what": "Builds on every layer: the CAT(0) cone of L² filtrations, functional calculus, opposite filtrations, canonical filtrations of supermodular degrees and ultralimits. Its statement cites the filed numbers; here: §6(a), §6(g) -> 12.1; §9 -> 3.1-3.4; §10 -> 4.2-4.3; §11(a) -> 5.1; §12(f) -> 4.4 (generalised to two filtrations); §13 -> 7.1-7.2; §13(a) -> 7.1; §14(a) -> 8.1; §14(c) -> 8.3; the identities M(x∗y, x∗y) = M(x,x) + M(y,y) + 2M(x,y) and M(x, x∗y) = M(x,x) + M(x,y) -> 7.2(c); ν_(a·x, a·y) and ν_(a·x, b·x) as images -> 4.4; §§1-14 -> the numbering table of the README."
+   "what": "Builds on every layer: the CAT(0) cone of L² filtrations, functional calculus, opposite filtrations, canonical filtrations of supermodular degrees and ultralimits. It cites this roadmap by the numbers §§1–14 of the README table; here: §6(a), §6(g) -> 12.1; §9 -> 3.1-3.4; §10 -> 4.2-4.3; §11(a) -> 5.1; §12(f) -> 4.4 (generalised to two filtrations); §13 -> 7.1-7.2; §13(a) -> 7.1; §14(a) -> 8.1; §14(c) -> 8.3; the identities M(x∗y, x∗y) = M(x,x) + M(y,y) + 2M(x,y) and M(x, x∗y) = M(x,x) + M(x,y) -> 7.2(c); ν_(a·x, a·y) and ν_(a·x, b·x) as images -> 4.4; §§1-14 -> the numbering table of the README."
   },
   {
    "roadmap": "VonNeumannAlgebras",
