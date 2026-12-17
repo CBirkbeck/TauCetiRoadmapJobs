@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TensorEndomorphismLocalizations~2",
+  "head": "ac909ef4803204be035a8928ad6bee231a563032",
+  "pr": 6764,
+  "folder": "TensorEndomorphismLocalizations",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 6,
+  "format_notes": 4,
+  "notes": "Full review. All ten seeded sections (0.1-4.1) checked against Galindo-Rowell-Ruan arXiv:2611.27972v2 Sections 2-3, EGNO Lemma 3.5.6, Galindo Theorem 3.2 and Galindo-Hong-Rowell Proposition 4.12; adversarial table of 17 rows computed on pointed, Ising and Fibonacci instances; 5 supplier citations resolved (2 on main, 3 at open heads); dependency check 0 problems; Suggested.lean elaborates with sorry only; one-tactic probe run; two automatic form checks failed and are real (format notes). One P2: Suggested.lean states only the first isomorphism theorem and names no headline as not statable.",
+  "text": "881fe4ad088bf360",
+  "supplier_gaps": "add"
+ }
+}
