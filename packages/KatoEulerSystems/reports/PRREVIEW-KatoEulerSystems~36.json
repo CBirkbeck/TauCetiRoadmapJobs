@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KatoEulerSystems~36",
+  "head": "9c7425641623238fe38e7d613b3caadea62ce46f",
+  "pr": 6704,
+  "folder": "KatoEulerSystems",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 56 changed lines since 2eed295. Checked the new 4.1a (statement against Brown-Ghate Thm 3.3.1 and Ribet 1981 Thm 6, the commutant proof, the three Checks with coefficients confirmed on LMFDB 38.3.b.a), the Layer 4 Dependencies and References entries, the citation of AutomorphicGaloisRepresentations 5.1, the record against the merge base, and the description. The folder is unchanged since the previously reviewed head. No seeded-sample target lies in or cites changed text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. One small correction: the description omits that BernoulliBoundsForClassGroupEigenspaces 13.1 on main already covers the ordinary case of 4.1a. Two format notes (one on untouched text).",
+  "text": "fca4cc810bb1b8eb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9c7425641623238fe38e7d613b3caadea62ce46f",
+   "head": "9c7425641623238fe38e7d613b3caadea62ce46f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
