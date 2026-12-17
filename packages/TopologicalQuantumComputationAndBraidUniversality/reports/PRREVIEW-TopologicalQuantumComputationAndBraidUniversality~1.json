@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TopologicalQuantumComputationAndBraidUniversality~1",
+  "head": "d1860fdf049f3837c3b7454a6d624c82ea2d8d3d",
+  "pr": 6810,
+  "folder": "TopologicalQuantumComputationAndBraidUniversality",
+  "date": "2026-12-17",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets checked against the four arXiv sources (FLW 2000 and 2001, Aharonov-Ben-Or, Dawson-Nielsen), read in full or at the cited places; 21 supplier citations resolved on main, at the open head of ModularFunctorsAndAnomalyReconstruction and in this pull request's own folders; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry only; one-tactic probes close both theorems; the joint density theorem was written and elaborated against pinned Tau Ceti (BraidGroup, jones, pathAlgebraRep) and Mathlib. Findings: unstated locality assumptions in 4.2; statable headline absent; Layer 0 duplicates pinned Tau Ceti; Layer 1 double-owned with LieGroups 7.13/7.14; 0.1 uncited modular-functor sections and missing modularity target.",
+  "text": "3095ed477136166d",
+  "supplier_gaps": "add"
+ }
+}
