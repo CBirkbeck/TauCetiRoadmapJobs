@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CharacterTheory~10",
+  "head": "4da4f0bd5e90e78ee7cfc631c8e2effa377c23ff",
+  "pr": 6792,
+  "folder": "RepresentationTheory/CharacterTheory",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since 9c01d3b. Checked: the folder is identical to the head the previous review read, so R01 (3.9 does not cite WeilConjectures 1.7 for finite groupoid mass) and R02 (4.7 cites InductionRestriction 0.1, which does not state what the route uses; monomiality and the norm-p element unnamed) are not repaired and are raised again, with C01-C04 and N01-N03; both cited sections re-read on main and the Tau Ceti monomiality theorem and Wedderburn names re-opened at the pin; values recomputed for 3.9 and 4.7; the one line changed outside the folder is in the pull request's own UnipotentCharacterSheavesOverFiniteFields/Suggested.lean and bears on nothing here; scope check made in full for the three added sections (Boyarchenko, Amer. J. Math. 135 (2013)); dependency check 0 problems; Suggested.lean elaborates, 19 sorry warnings only; description agrees with the head for this folder. Automatic checks: the three TeX hits (N02) and the Lean form hits in untouched text (N03) are real format notes; none set aside. The seeded sample falls in no changed passage.",
+  "text": "1167a6433b06ecc7",
+  "supplier_gaps": "add"
+ }
+}
