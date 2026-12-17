@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovDiffusionOperators~19",
+  "head": "72ea733151429688789d0bff71cb917420d8c898",
+  "pr": 6683,
+  "folder": "MarkovDiffusionOperators",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 3 changed lines since 36dba3e. Checked: the two changed scope sentences against MarkovProcesses (this pull request: sections 2.1, Layers 4, 6, 8, scope and consumers) and ContinuousTimeMarkovChains, MarkovChainsAndRenewal on main; no cycle; layers, headings and Lean declarations unchanged against the merge base; Suggested.lean elaborates with 14 sorry warnings only; automatic checks all passed; depcheck 0 problems; description agrees with the head. Seeded sample lies in untouched text and its source BGL is uncertified and unread (Not verifiable).",
+  "text": "bc7bb74e8cd0edf2",
+  "supplier_gaps": "add"
+ }
+}
