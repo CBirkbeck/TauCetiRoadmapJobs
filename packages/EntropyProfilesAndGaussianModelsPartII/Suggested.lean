@@ -35,7 +35,10 @@ Conventions of the formal statements:
   of ContinuousRankLatticesAndFiltrations, ContinuousRankLatticesAndFiltrationsPartII and
   RealisationOfMatrixRankFunctionals that the statements use, since this file cannot import
   another roadmap. `IsSystemHom` is restated from the companion file of
-  ContinuousRankLatticesAndFiltrations.
+  ContinuousRankLatticesAndFiltrations. Five notions that the suppliers state in prose only have
+  no companion definition and are formalised here from that prose: `generatedFamily`,
+  `IsRankDense` and `IsRankPreservingAction` (ContinuousRankLatticesAndFiltrations 9.4, 12.5,
+  12.1), and `SubspaceWord` with `SubspaceWord.wordValue` (RealisationOfMatrixRankFunctionals 2.1).
 * The lattice Sub(1) of a finite-mass system is stated, as in that companion file, through a
   complete lattice `L` with an order isomorphism `e : L ≃o DistOneCoord D`; the rank on `L` is
   `S ↦ oneCoordRank rel (e S)`.
