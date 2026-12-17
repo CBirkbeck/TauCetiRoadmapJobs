@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StochasticCalculus~19",
+  "head": "d59ab1d6ebfddbd028b3931ae057c0a2e390d583",
+  "pr": 6683,
+  "folder": "StochasticCalculus",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 67 changed lines since 36dba3e. Checked: every added or changed passage (the Needs lines of 0.6 and 3.2-3.5, the rewritten sentences of 10.2, the Downstream consumers, Scope and supplier-contract sentences) with computed instances; the ten cross-roadmap citations of the changed sections resolved on main and in this pull request's MarkovProcesses and SkorokhodSpace; the seeded sample where it falls in the change (3.4); the automatic checks (all passed) and the elaboration (sorry warnings only); the dependency check, which reports StochasticCalculus -> MarkovProcesses as upward once MarkovProcesses is placed after its suppliers (R01, P2); the section checker (no cycle); the trial merge with #6410 (conflict, C03). Ethier-Kurtz could not be read (not verifiable; C01 asks for its reference entry).",
+  "text": "bc7bb74e8cd0edf2",
+  "supplier_gaps": "add"
+ }
+}
