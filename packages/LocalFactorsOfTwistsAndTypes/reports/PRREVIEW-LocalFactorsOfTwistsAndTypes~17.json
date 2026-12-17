@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalFactorsOfTwistsAndTypes~17",
+  "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/LocalFactorsOfTwistsAndTypes",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 20 changed lines since 2eed295. Re-read the corrected locators in the sources: 4.1 (iii) (Zelevinsky 1980 §3.1 and Proposition 3.4, pp. 180-181) and 6.4 (Henniart 1993 Théorème 1.1, Corollaire, Remarque, §3.5 with Lemme 3.5, pp. 340 and 347-348; Henniart 2002 §§1.4 and 1.9); all agree with the head, as does the gloss of ThetaKernelsForUnitaryDualPairs §3.47. Also checked: 6.5 as affected text, the supplier citations of 4.1 and 6.4 on main, base against head (7 layers kept, Suggested.lean unchanged), the description against the head (the previous small correction on the order against #3027 is settled by its shared-folders paragraph). Automatic checks all passed, dependency check 0 problems, elaboration with only the sorry warning. The seeded sample falls in the change at 4.1 and 6.4 and in affected text at 6.5. Two format notes.",
+  "text": "4e7d0f0197f0c9ee",
+  "supplier_gaps": "add"
+ }
+}
