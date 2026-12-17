@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicLFunctionsAndLocalFactors~62",
+  "head": "1fc8d0f4efda64b98cbd628a74b8d7cc8e5fd848",
+  "pr": 4856,
+  "folder": "AutomorphicLFunctionsAndLocalFactors",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 22 changed lines since 86a2d65: the new AL.4.1.3 (Asai factors and the factorization of L^S(s, mu x mu^c)) and its reference entry, both main's text brought in by the merge of main. Recomputed the inert and split Asai factors, the factorization and the three Checks (m=1; alpha=1; alpha=(2,3)), and their agreement with AL.4.2.5; read Mok arXiv 1206.0882v5 (2.5.9), printed p. 35; resolved the citation of ReductiveGroupsPartII RG2.5.2 and the four internal Needs items. The seeded sample (theta-Mellin Check of AL.3.5.1) lies outside the changed passages and stands as verified before. Pull request text: 178 = 135 + 43, 51 README files and 13 Lean files exact. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 14 sorry warnings only. Previous report had no finding; format note N01 and the Rudnick-Sarnak question carried; deferred D02 stands.",
+  "deferred": [
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "N04: the same prefix range \"§§F.0–F.6\" also stands in four further old lines, besides the line 2107 the note names: 2050, 2111 (as \"§§F.4–F.6\"), 2645 and 2821.",
+    "where": "a separate pull request revising AutomorphicLFunctionsAndLocalFactors on main",
+    "raised": "PRREVIEW-AutomorphicLFunctionsAndLocalFactors~48"
+   }
+  ],
+  "text": "47c7fd170c2ef7cd",
+  "supplier_gaps": "add"
+ }
+}
