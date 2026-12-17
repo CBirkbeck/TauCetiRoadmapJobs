@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~156",
+  "head": "a8e83b52bb873d5a0db5942429e729a424bab3c2",
+  "pr": 6668,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 11 changed lines since 8768789. Checked: the repair of the previous round's C01 (the five Stacks locators added to the route of §4.12a, 04II, 080A, 080F, 080G, 080I, each read at its tag and compared with the README's clause, with the hypotheses of 080I computed for the product ideal); the previous C02 and N01, on untouched text, carried over as one small correction and one format note; the pull request's title and description against the diff of all four folders at this head, none contradicted; no change outside the four folders; the README at the merge base against the head (no layer or item removed). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 66 sorry warnings and no error. Seeded sample: no sampled target lies in the changed passage.",
+  "text": "f4a986c73dee8688",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a8e83b52bb873d5a0db5942429e729a424bab3c2",
+   "head": "801713d8164266a53e711e16fb877d5ebae5dcbd",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "7c7fff272f1c5caa",
+   "to": "f4a986c73dee8688"
+  }
+ }
+}
