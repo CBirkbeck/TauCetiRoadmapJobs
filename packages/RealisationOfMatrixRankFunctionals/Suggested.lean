@@ -37,8 +37,8 @@ Conventions of the formal statements:
   `Submodule.pi Set.univ (fun _ : Unit => V)` lies in `D Unit`.
 * Index types of matrices and labellings are finite types of the lowest universe. Every finite
   type is in bijection with some `Fin n`, and the functionals are invariant under bijective
-  reindexing (README 6.2, 7.2), so nothing is lost. Functionals are total functions on all such
-  types, and their axioms are required for finite ones.
+  reindexing (README 6.2, 7.2, 9.2), so nothing is lost. Functionals are total functions on all
+  such types, and their axioms are required for finite ones.
 * Each realising system has its module in the largest of the universes of `R` and the preorders,
   as README 5.4 shows.
 

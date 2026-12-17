@@ -25,7 +25,7 @@ Guide to the layers below:
   - R is a commutative ring. Commutativity is forced: the matrix action on W^ι is linear only for central entries (ContinuousRankLatticesAndFiltrations 9.1, Checks). So the noncommutative Sylvester theory of Li21 is a comparison only.
   - "System" means a submodule system over R with module W (ContinuousRankLatticesAndFiltrations 9.1). Sub_M(ι), or Sub(ι), is the set of distinguished subspaces of W^ι.
   - Measured, complete, strict and finite-mass systems, rel, rank and mass are those of ContinuousRankLatticesAndFiltrations 10.1. In a finite-mass system, rel(A, B) = rank(A) − rank(A ∩ B) = rank(A + B) − rank(B) (10.2).
-- **Index types and matrices.** ι, κ, μ, ν, ρ and their primes are finite types, possibly empty, and ι ⊔ ι′ is the disjoint union. Every finite type is in bijection with some {1, …, n}, and every functional here is unchanged by a bijective reindexing of its rows and columns that carries the labels along (6.2, 7.2). So nothing is lost when the index types are taken in the lowest universe, as ContinuousRankLatticesAndFiltrations takes the coordinate types of its submodule systems. A finite label set such as P, Q or 𝓛 is then used as an index type through a bijection with some {1, …, n} (8.1, 8.2, 9.3), and no value depends on the bijection chosen.
+- **Index types and matrices.** ι, κ, μ, ν, ρ and their primes are finite types, possibly empty, and ι ⊔ ι′ is the disjoint union. Every finite type is in bijection with some {1, …, n}, and every one-sided, two-sided and shift-preorder functional is unchanged by a bijective reindexing of its rows and columns that carries the labels along (6.2, 7.2; for shift-preorder functionals, 9.2 on columns and (r6) with a permutation matrix and its inverse on rows). So nothing is lost when the index types are taken in the lowest universe, as ContinuousRankLatticesAndFiltrations takes the coordinate types of its submodule systems. A finite label set such as P, Q or 𝓛 is then used as an index type through a bijection with some {1, …, n} (8.1, 8.2, 9.3), and no value depends on the bijection chosen.
   - A κ × ι matrix t over R acts on W^ι as in ContinuousRankLatticesAndFiltrations (Conventions there). tA is the image, t⁻¹B the preimage and ker t = t⁻¹0. A matrix with an empty index type is the zero matrix.
   - diag(t, t′) is the block-diagonal matrix and [[t, w], [0, t′]] the block upper-triangular one (Mathlib `Matrix.fromBlocks`).
   - [k; p] stacks the rows of k above those of p (`Matrix.fromRows`). [p p′] places the columns of p before those of p′, and [t 1] places the columns of t before those of an identity matrix (`Matrix.fromCols`).
@@ -137,7 +137,7 @@ Label-increasing matrices on {0 < 1} and on ℕ ordered by equality; (2) over �
 
 ### Dependencies
 
-1.1 and 1.2 use Mathlib's matrices and preorders. 1.3 uses 1.1–1.2 and ContinuousRankLatticesAndFiltrations 9.1–9.3.
+1.1 and 1.2 use Mathlib's matrices and preorders. 1.3 uses 1.1–1.2 and ContinuousRankLatticesAndFiltrations 9.1–9.3. The third Check of 1.1 only points ahead to 7.5.
 
 ## Layer 2: Words and their normal forms
 
@@ -241,7 +241,7 @@ Constant families, where every lattice word gives a power; kernels as lattice wo
 
 ### Dependencies
 
-2.1 uses 1.2 and ContinuousRankLatticesAndFiltrations 9.1–9.3. 2.2 uses 1.2–1.3, 2.1 and ContinuousRankLatticesAndFiltrations 9.2 and 9.4. 2.3 uses 1.2–1.3, 2.1–2.2 and ContinuousRankLatticesAndFiltrations 9.4.
+2.1 uses 1.2 and ContinuousRankLatticesAndFiltrations 9.1–9.3. 2.2 uses 1.2–1.3, 2.1 and ContinuousRankLatticesAndFiltrations 9.2 and 9.4. 2.3 uses 1.2–1.3, 2.1–2.2 and ContinuousRankLatticesAndFiltrations 9.4. The first Check of 2.1 also uses 1.3.
 
 ## Layer 3: Ranks, distances and dense generation of words
 
@@ -273,7 +273,7 @@ Route: by 3.1, with the data of 2.3, which do not depend on the system, rank(w(U
 **Checks.**
 
 - Over ℚ the hypothesis needs to be tested only on integer matrices, since v[U] = (dv)[U] for nonzero integers d (1.3).
-- *Labels by ∗ are needed.* Let I be a point, M_i the field system of K, and M′ the same system with rel doubled, a finite-mass system of mass 2. Take Λ = {g} with U_g = 0 and V_g = 0. Column spans labelled by Λ alone are 0 in both systems. The word 0⁻¹0_1, whose value is W, has rank 1 in M and rank 2 in M′.
+- *Labels by ∗ are needed.* Let I be a point with F its principal filter, M_i the field system of K, and M′ the same system with rel doubled, a finite-mass system of mass 2. Take Λ = {g} with U_g = 0 and V_g = 0. Column spans labelled by Λ alone are 0 in both systems. The word 0⁻¹0_1, whose value is W, has rank 1 in M_i and rank 2 in M′.
 
 (AAC26, SS/LatticeSystemsAndDegrees/GeneralPosition.lean.)
 
@@ -347,7 +347,7 @@ The API:
 
 *Needs:* ContinuousRankLatticesAndFiltrations 9.2, 10.1, 12.3.
 
-(AAC26, TFR/Reindex.lean.)
+(AAC26, TFR/Reindex.lean, for κ = 1 over ℚ.) The read maps for A and B in κ coordinates are this roadmap's, by ContinuousRankLatticesAndFiltrations 12.3.
 
 ### 4.2 Laws of the read maps
 
@@ -372,7 +372,7 @@ Route:
 - For κ = 1, A = K and B = 0 in the field system of K, N is the field system again and read_ι(S) = S.
 - *The interval is needed.* In the field system of K, take κ = 2, A = K² and B = K·(1, 0). Let ℓ′ = K·(0, 1) and ℓ″ = K·(1, 1). Then read_1(ℓ′) = read_1(ℓ″) = W_N, since ℓ′ + B = ℓ″ + B = K². But read_1(ℓ′ ∩ ℓ″) = read_1(0) = 0. So read does not preserve intersections outside the interval, and it is not a morphism of systems.
 
-(AAC26, TFR/Reindex.lean.)
+(AAC26, TFR/Reindex.lean, for κ = 1 over ℚ.) The laws for A and B in κ coordinates are this roadmap's, by the route above.
 
 ### Examples
 
@@ -547,7 +547,7 @@ Route:
 - *One label, N((1)) = 0.* On a point, N((1)) = 0 forces N ≡ 0 by the entry bound.
 - The entry bound is not an equality: over a field, rank of the 2 × 2 matrix J is 1, while the bound is 4.
 
-(AAC26, SS/MeasuredSystems/PreorderMatrixRowFromRowsData.lean, for the axioms, and TFR/Reindex2.lean, for reindexing, subadditivity and the entry bound of two-sided functionals over ℚ, as in 7.2.) The one-sided forms are this roadmap's, by the route above.
+(AAC26, SS/MeasuredSystems/PreorderMatrixRowFromRowsData.lean, for the axioms, and TFR/Reindex2.lean, for reindexing along the labellings b∘f and a∘e, subadditivity and the entry bound of two-sided functionals over ℚ.) The one-sided forms are this roadmap's, by the route above.
 
 ### 6.3 Ranks of column spans
 
@@ -681,7 +681,7 @@ Rank over ℚ and over 𝔽_p on integer matrices; c·rank over a field and its 
 
 ### Dependencies
 
-6.1 uses 1.1. 6.2 uses 1.1 and 6.1. 6.3 uses 1.1, 1.3, 6.1 and ContinuousRankLatticesAndFiltrations 10.1–10.2. 6.4 uses 1.1, 6.1–6.3 and ContinuousRankLatticesAndFiltrations 10.1. 6.5 uses 5.1–5.3 and 6.1–6.2. 6.6 uses 1.3, 5.2, 5.4, 6.1, 6.3, 6.5 and ContinuousRankLatticesAndFiltrations 9.3, 10.1 and 11.6. 6.7 uses 1.1, 6.1 and 6.6.
+6.1 uses 1.1. 6.2 uses 1.1 and 6.1. 6.3 uses 1.1, 1.3, 6.1 and ContinuousRankLatticesAndFiltrations 10.1–10.2. 6.4 uses 1.1, 6.1–6.3 and ContinuousRankLatticesAndFiltrations 10.1. 6.5 uses 5.1–5.3 and 6.1–6.2. 6.6 uses 1.3, 5.2, 5.4, 6.1, 6.3, 6.5 and ContinuousRankLatticesAndFiltrations 9.3, 10.1 and 11.6. 6.7 uses 1.1, 6.1 and 6.6. Some Checks use sections that the statements and routes do not need: the second Check of 6.1 uses 6.3, the second Check of 6.6 points ahead to 8.4, and the Checks of 6.7 use 6.3 and 6.4.
 
 ## Layer 7: Two-sided functionals and tags
 
@@ -733,7 +733,7 @@ Route:
 - *Subadditivity can be strict.* Over a field on points, rank((1)) + rank((−1)) = 2, while rank((1) + (−1)) = 0.
 - Over a field on points, rank(J) = 1 for the 2 × 2 matrix J of ones, while the entry bound is 4.
 
-(AAC26, TFR/Reindex2.lean, TFR/Reindex.lean.)
+(AAC26, TFR/Reindex2.lean and TFR/Reindex.lean, for reindexing along the labellings b∘f and a∘e, subadditivity and the entry bound, over ℚ; TFR/TagPreorder.lean, for the pull-back.) Reindexing under the inequalities a′_i′ ≤ a_e(i′) and b_f(k′) ≤ b′_k′ is this roadmap's, by the route above.
 
 ### 7.3 One-sided functionals as two-sided functionals
 
@@ -820,7 +820,7 @@ Rank on points; n·rank as an unbounded family; the columns labelled 1 on {0 < 1
 
 ### Dependencies
 
-7.1 uses 1.1. 7.2 uses 1.1 and 7.1. 7.3 uses 6.1–6.2 and 7.1. 7.4 uses 7.1–7.2. 7.5 uses 1.1 and 7.1–7.2. 7.6 uses 7.1, 7.2 and 7.5.
+7.1 uses 1.1. 7.2 uses 1.1 and 7.1. 7.3 uses 6.1–6.2 and 7.1. 7.4 uses 7.1–7.2. 7.5 uses 1.1 and 7.1–7.2. 7.6 uses 7.1, 7.2 and 7.5. Some Checks use earlier sections that the statements and routes do not need: those of 7.1 use 6.4(c) and 6.7, those of 7.3 use 6.4 and the second Check of 6.6, and the second Check of 7.5 uses 6.3 and 7.3.
 
 ## Layer 8: Realisation of two-sided functionals
 
@@ -961,7 +961,7 @@ Rank on points realised by the field system; the one-coordinate formula rel(U(c)
 
 ### Dependencies
 
-8.1 uses 1.1, 6.1 and 7.1–7.2. 8.2 uses 1.3, 6.6, 7.1–7.2, 8.1 and ContinuousRankLatticesAndFiltrations 10.1–10.2. 8.3 uses 1.3, 5.4, 7.1, 7.2, 8.2 and ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3 and 11.5. 8.4 uses 1.3, 6.1, 7.3, 8.3 and ContinuousRankLatticesAndFiltrations 10.1.
+8.1 uses 1.1, 6.1 and 7.1–7.2. 8.2 uses 1.3, 6.6, 7.1–7.2, 8.1 and ContinuousRankLatticesAndFiltrations 10.1–10.2. 8.3 uses 1.3, 5.4, 7.1, 7.2, 8.2 and ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3 and 11.5. 8.4 uses 1.3, 6.1, 7.3, 8.3 and ContinuousRankLatticesAndFiltrations 10.1. The closing remark of the statement of 8.4 uses 6.6, and its first Check uses the second Check of 6.6.
 
 ## Layer 9: Shift-preorder functionals
 
@@ -1115,7 +1115,7 @@ The integral functional on ℝ, with r_φ((1), (x₀)) = max(0, φ + x₀); the 
 
 ### Dependencies
 
-9.1 uses 1.1. 9.2 uses 1.1 and 9.1. 9.3 uses 1.1, 1.3, 6.1, 6.6, 9.1–9.2 and ContinuousRankLatticesAndFiltrations 10.1–10.2. 9.4 uses 1.3, 5.4, 9.1, 9.3 and ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3 and 11.5. 9.5 uses 1.3, 9.1–9.2, 9.4 and ContinuousRankLatticesAndFiltrations 10.1.
+9.1 uses 1.1. 9.2 uses 1.1 and 9.1. 9.3 uses 1.1, 1.3, 6.1, 6.6, 9.1–9.2 and ContinuousRankLatticesAndFiltrations 10.1–10.2. 9.4 uses 1.3, 5.4, 9.1, 9.3 and ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3 and 11.5. 9.5 uses 1.3, 9.1–9.2, 9.4 and ContinuousRankLatticesAndFiltrations 10.1. The first Check of 9.1 uses 6.4(c). The last route step of 9.4 and its second Check point ahead to 9.5 for the masses; the realisation of 9.4 does not use 9.5.
 
 ## Downstream consumers
 
@@ -1166,7 +1166,7 @@ Roadmaps and libraries that use nearby words own other objects.
 - Tau Ceti's rank functions of matroids, and its locally constant rank of projective modules, are other objects. Tau Ceti and Mathlib have no Sylvester rank functions; their uses of the name (the Sylvester equation, Sylvester's law of inertia, Sylvester matrices) are other objects.
 - PadicFamilies uses "open-submodule system" for a different notion.
 - Mathlib `Matrix.rank` is defined over any semiring, through the rank of the span of the columns. Over a field, it is the one-label functional of 6.4(b) with N((1)) = 1.
-- Mathlib `Matrix.BlockTriangular` asks of a square matrix M and one labelling b of its rows and columns that M i j = 0 whenever b j < b i. A square matrix label-increasing from b to b (1.1) is block-triangular for b read in the opposite order (Mathlib `OrderDual`), and on a linear order the two conditions agree. On other preorders they differ: for two incomparable labels every 2 × 2 matrix is block-triangular, while only the diagonal ones are label-increasing. Label-increasing matrices, rectangular and with separate labellings of rows and columns, are the notion of 1.1.
+- Mathlib `Matrix.BlockTriangular` asks of a square matrix M and one labelling b of its rows and columns that M i j = 0 whenever b j < b i. A square matrix label-increasing from b to b (1.1) is block-triangular for b read in the opposite order (Mathlib `OrderDual`). When any two labels are comparable, as on a total preorder, the two conditions agree. They differ as soon as two labels are incomparable: for b = (x, y) with x and y incomparable, every 2 × 2 matrix is block-triangular, while only the diagonal ones are label-increasing. Label-increasing matrices, rectangular and with separate labellings of rows and columns, are the notion of 1.1.
 
 Stated elsewhere and used here, not restated:
 
