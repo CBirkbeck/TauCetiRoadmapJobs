@@ -25,7 +25,7 @@ Every headline of the README is statable at the pins and is stated here:
   `IsClosedSystem.scalingRate_sup_add_scalingRate_inf`,
   `IsClosedSystem.scalingRate_eq_add_scalingRate_inf_ker`, `IsClosedSystem.exists_saturation`,
   `IsClosedSystem.rel_coordPower_map_eq`;
-* the real filtrations of a module of finite length (6.1, 6.2, 12.5):
+* the real filtrations of a module of finite positive length (6.1, 6.2, 12.5):
   `isClosedSystem_finiteLength`, `isRealisation_unitStep_and_unitBracket`;
 * filtrations into the Hadamard space (11.2, 11.4): `IsClosedSystem.exists_isFiltrationLattice`,
   `IsClosedSystem.latticeDist_le_filtrationDist`;
@@ -59,7 +59,9 @@ Conventions of the formal statements:
 * The finite-length system of README 6.1 is written out: a submodule of `ι → ℝ → E` is read
   levelwise through `levelEval`, and `[V]` is `levelBracket V`.
 
-Targets other than the headlines are not restated here; README.md states them.
+Targets other than the headlines are not restated here; README.md states them. They include the
+closed system around a lattice system (README 10.1) and the computation of the pairing by local
+heights (README 13.5), which serve later roadmaps and are not headlines.
 -/
 
 @[expose] public section
@@ -201,14 +203,14 @@ of two L² points. -/
 def shiftDist {L : Type*} [Lattice L] (val : L → ℝ) (shift : ℝ → L → L) (F G : L) : ℝ :=
   Real.sqrt (2 * ∫ r in Ioi 0, (relRank val F (shift r G) + relRank val G (shift r F)))
 
-/-! ## Layer 2: The Hadamard space of L² points -/
-
 /-- README 1.4(b): the distance of README 1.4 is a metric on the L² points of a shift lattice. -/
 theorem IsShiftLattice.exists_metricSpace {L : Type*} [Lattice L] {val : L → ℝ} {rank : ℝ}
     {shift : ℝ → L → L} {base : L} (h : IsShiftLattice val rank shift base) :
     ∃ m : MetricSpace {F // IsSquareIntegrablePoint val shift base F},
       ∀ F G, m.dist F G = shiftDist val shift F.1 G.1 := by
   sorry
+
+/-! ## Layer 2: The Hadamard space of L² points -/
 
 /-- README 2.2(a): the L² points of a shift lattice, with the distance of README 1.4, form a
 complete CAT(0) metric space: a Hadamard space. -/
@@ -346,6 +348,30 @@ theorem IsLatticeSystem.isShiftLattice {R : Type u} {W : Type v} [CommRing R] [A
           ENNReal.ofReal (latticeLogIndex rel o ι A - latticeLogIndex rel o ι (A ⊓ B)) := by
   sorry
 
+/-- README 3.4: `F` is a point of `X`: a one-coordinate lattice with `F ⊆ shift_s(F)` for
+`s ≥ 0` such that `r ↦ rel(F, shift_r o)` and `r ↦ rel(o, shift_r F)` are integrable on
+`(0, ∞)`. -/
+structure IsSquareIntegrableLattice {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W]
+    [Module R W] (L : (ι : Type) → Set (Submodule R (ι → W)))
+    (rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞)
+    (o : Submodule R W) (shift : (ι : Type) → ℝ → Submodule R (ι → W) → Submodule R (ι → W))
+    (F : Submodule R (Unit → W)) : Prop where
+  mem_lattices : F ∈ L Unit
+  le_shift : ∀ s : ℝ, 0 ≤ s → F ≤ shift Unit s F
+  integrableOn_rel_shift_unit :
+    IntegrableOn (fun r => (rel Unit F (shift Unit r (coordPower o Unit))).toReal) (Ioi 0)
+  integrableOn_rel_unit_shift :
+    IntegrableOn (fun r => (rel Unit (coordPower o Unit) (shift Unit r F)).toReal) (Ioi 0)
+
+/-- README 3.4 and 1.4: the distance of `X`,
+`d(F, G) = (2 ∫_0^∞ (rel(F, shift_r G) + rel(G, shift_r F)) dr)^(1/2)`. -/
+def latticeDist {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W] [Module R W]
+    (rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞)
+    (shift : (ι : Type) → ℝ → Submodule R (ι → W) → Submodule R (ι → W))
+    (F G : Submodule R (Unit → W)) : ℝ :=
+  Real.sqrt (2 * ∫ r in Ioi 0,
+    ((rel Unit F (shift Unit r G)).toReal + (rel Unit G (shift Unit r F)).toReal))
+
 /-! ## Layer 4: Closed systems -/
 
 /-- README 4.1: a closed system over `R` is a lattice system with sublattices `C ι` of closed
@@ -411,6 +437,16 @@ def scalingRate {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W] [Module 
     (scale : (ι : Type) → ℝ → Submodule R (ι → W) → Submodule R (ι → W))
     (ι : Type) (S : Submodule R (ι → W)) : ℝ :=
   (rel ι S (scale ι 1 S)).toReal
+
+/-- README 4.2: the `v`-scalar condition: `v` is additive on nonzero integers, and
+`q · S = scale_(v(q))(S)` for every closed `S` and every integer `q ≠ 0`, acting through
+`ℤ → R`. -/
+def IsScalarCondition {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W] [Module R W]
+    (C : (ι : Type) → Set (Submodule R (ι → W)))
+    (scale : (ι : Type) → ℝ → Submodule R (ι → W) → Submodule R (ι → W)) (v : ℤ → ℝ) : Prop :=
+  (∀ q q' : ℤ, q ≠ 0 → q' ≠ 0 → v (q * q') = v q + v q') ∧
+    ∀ (ι : Type) [Finite ι] (q : ℤ), q ≠ 0 → ∀ S ∈ C ι,
+      S.map ((q : R) • (LinearMap.id : (ι → W) →ₗ[R] (ι → W))) = scale ι (v q) S
 
 /-! ## Layer 5: Monotone families, rate, purity and saturation -/
 
@@ -534,16 +570,6 @@ theorem isClosedSystem_finiteLength {R : Type u} {E : Type v} [CommRing R] [AddC
 
 /-! ## Layer 7: Scalar conditions and determinants -/
 
-/-- README 4.2: the `v`-scalar condition: `v` is additive on nonzero integers, and
-`q · S = scale_(v(q))(S)` for every closed `S` and every integer `q ≠ 0`, acting through
-`ℤ → R`. -/
-def IsScalarCondition {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W] [Module R W]
-    (C : (ι : Type) → Set (Submodule R (ι → W)))
-    (scale : (ι : Type) → ℝ → Submodule R (ι → W) → Submodule R (ι → W)) (v : ℤ → ℝ) : Prop :=
-  (∀ q q' : ℤ, q ≠ 0 → q' ≠ 0 → v (q * q') = v q + v q') ∧
-    ∀ (ι : Type) [Finite ι] (q : ℤ), q ≠ 0 → ∀ S ∈ C ι,
-      S.map ((q : R) • (LinearMap.id : (ι → W) →ₗ[R] (ι → W))) = scale ι (v q) S
-
 /-- README 7.2: under the `v`-scalar condition, an integer matrix `p` with `det p ≠ 0` satisfies
 `rel(o^ι, p·o^ι) = v(det p)` and `rel(o^ι, pY) = v(det p) + rel(o^ι, Y)` for closed `Y ⊆ o^ι`. -/
 theorem IsClosedSystem.rel_coordPower_map_eq {R : Type u} {W : Type v} [CommRing R]
@@ -583,30 +609,6 @@ def IsFiltrationLattice {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W] 
     {𝔏 : Type*} (r : 𝔏 → Submodule R (Unit → W)) (s : ℝ → 𝔏)
     (n : Submodule R (Unit → W)) : Prop :=
   IsLeast {U | U ∈ C Unit ∧ ∀ β : ℝ, scale Unit (-β) (r (s β)) ≤ U} n
-
-/-- README 3.4: `F` is a point of `X`: a one-coordinate lattice with `F ⊆ shift_s(F)` for
-`s ≥ 0` such that `r ↦ rel(F, shift_r o)` and `r ↦ rel(o, shift_r F)` are integrable on
-`(0, ∞)`. -/
-structure IsSquareIntegrableLattice {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W]
-    [Module R W] (L : (ι : Type) → Set (Submodule R (ι → W)))
-    (rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞)
-    (o : Submodule R W) (shift : (ι : Type) → ℝ → Submodule R (ι → W) → Submodule R (ι → W))
-    (F : Submodule R (Unit → W)) : Prop where
-  mem_lattices : F ∈ L Unit
-  le_shift : ∀ s : ℝ, 0 ≤ s → F ≤ shift Unit s F
-  integrableOn_rel_shift_unit :
-    IntegrableOn (fun r => (rel Unit F (shift Unit r (coordPower o Unit))).toReal) (Ioi 0)
-  integrableOn_rel_unit_shift :
-    IntegrableOn (fun r => (rel Unit (coordPower o Unit) (shift Unit r F)).toReal) (Ioi 0)
-
-/-- README 3.4 and 1.4: the distance of `X`,
-`d(F, G) = (2 ∫_0^∞ (rel(F, shift_r G) + rel(G, shift_r F)) dr)^(1/2)`. -/
-def latticeDist {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W] [Module R W]
-    (rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞)
-    (shift : (ι : Type) → ℝ → Submodule R (ι → W) → Submodule R (ι → W))
-    (F G : Submodule R (Unit → W)) : ℝ :=
-  Real.sqrt (2 * ∫ r in Ioi 0,
-    ((rel Unit F (shift Unit r G)).toReal + (rel Unit G (shift Unit r F)).toReal))
 
 /-- ContinuousRankLatticesAndFiltrations 3.2: the constant filtration `const_c`, equal to `⊤` for
 `a ≤ c` and to `⊥` for `a > c`. -/
