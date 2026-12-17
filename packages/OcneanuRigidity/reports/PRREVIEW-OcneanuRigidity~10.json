@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-OcneanuRigidity~10",
+  "head": "909aba870da8d6fc82642e20c5354c2cc95cf7bc",
+  "pr": 6785,
+  "folder": "OcneanuRigidity",
+  "date": "2026-12-17",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 32 changed lines since 1508465. The added unit 9.2 read against ENO Theorem 2.31 and section 9.1, GHS Definition 3.3 and Corollary 3.18, the layers it cites, PivotalSpherical 6.2 on main, the pinned Frobenius-Perron file and its consumer (AccessibleTensorTowersAndCompactReconstruction 5.3). R01 (P2): the fermion statement has no hypotheses and no owner for the free action on simples. R02 (P2): finiteness of tensor functors stated over the complex numbers only, below its inputs and ENO 9.1. Four small corrections (scope exclusion contradicts 9.2; unit placed inside the supplier contracts; second paragraph re-plans 3.1/4.1/9.1; Needs line), one format note. None of the 15 seeded sample targets falls in the changed passage. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 5 sorry warnings only; no change outside the pull request's own folders.",
+  "text": "d3644dfc875544ec",
+  "supplier_gaps": "add"
+ }
+}
