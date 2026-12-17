@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropyAndSourceCoding~4",
+  "head": "6a90e22c2b2491a21050a48d3f57e3592f780254",
+  "pr": 6731,
+  "folder": "EntropyAndSourceCoding",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 242 changed lines since 5f5a1c8. Checked: the imported definitions against the pinned Tau Ceti bodies; the 12 pinned declarations the README now names, by #check and by reading; subLabel = Finset.restrict by rfl; one-tactic probe (three Layer 1 theorems close from the pin: small correction C01); 4 source locators of the changed sections 1.1 and 1.2 (Polyanskiy-Wu 1.6, 1.8; Galvin 2.8, 2.9); 7 cross-roadmap citations on main; 10 outside declarations in 3 repositories; record against the merge base (nothing removed or renumbered); elaboration (15 sorry warnings only); dependency check 0 problems; automatic checks all passed; no change outside the folder.",
+  "text": "32f936d45217c860",
+  "supplier_gaps": "add"
+ }
+}
