@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussManinAndKatzPCurvature~5",
+  "head": "56298b1552d55c0439dc9dbb883bc5140578badd",
+  "pr": 7019,
+  "folder": "GaussManinAndKatzPCurvature",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since cb36662. Checked: the previous review's C01 is repaired (SchemeAndStackFoundations §2.18 moved from the Needs line of §0.1 to that of §4.1) and its C02-C03 are moot; all 13 supplier citations on the two rewritten Needs lines resolve on main and state what is used; Stacks Lemma 36.22.5 (08IB) behind §2.18 was checked against §4.1(3); dependency check 0 problems; Suggested.lean elaborates cleanly (unchanged); the seeded sample falls on no changed locator; the 466 TeX-syntax reports are false positives inside code spans that wrap a line end. One small correction: §0.1's Needs line omits the pinned Tau Ceti differentialForms declarations.",
+  "text": "7dbcec446c3ddb4f",
+  "supplier_gaps": "add"
+ }
+}
