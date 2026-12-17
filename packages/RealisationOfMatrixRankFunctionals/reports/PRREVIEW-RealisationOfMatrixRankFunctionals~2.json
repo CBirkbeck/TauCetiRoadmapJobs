@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealisationOfMatrixRankFunctionals~2",
+  "head": "25af71ad2c64a1c096ab1cb35c8447f688b034dc",
+  "pr": 7014,
+  "folder": "RealisationOfMatrixRankFunctionals",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review at the head the previous review read (no change in the folder); its two small corrections are unrepaired and carried. Checked: the 15 sampled targets and all headlines against 15 AAC26 files at commit 91ea0fd and Li21 (arXiv v2); routes of 6.2, 6.3, 7.5, 8.1-8.3 and 9.2-9.4 recomputed over a general commutative ring; all supplier sections of ContinuousRankLatticesAndFiltrations read at its open head; 32 Mathlib and 2 Tau Ceti declarations opened at the pins; Suggested.lean elaborated (sorry the only warning), one-tactic probe closes nothing, downstream probe of 9.5 elaborates over general R; automatic checks all passed; dependency check 0 problems. Scope flagged as possibly out of scope (headlines carried only by an unrefereed formalisation repository).",
+  "text": "d39c6bced6b0e413",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "25af71ad2c64a1c096ab1cb35c8447f688b034dc",
+   "head": "e4af49837045f64fe3cd2dd80d2befc3b9092d42",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "RealisationOfMatrixRankFunctionals"
+   ],
+   "corrections": true
+  }
+ }
+}
