@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~150",
+  "head": "87687894197b4d2f57b345e56904a297340a60d5",
+  "pr": 6668,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 81 changed lines since 05dde72. Checked the new §4.12a (parts (i) and (ii) against Stacks 081R and 0815, the strict-transform definition against 080D/080E, the admissible blow-up against 080K, the comparison with §4.11, the deduction of §4.12's case, the route against the proof of 081R with 080F/080G/080I/04II, all five Checks recomputed), the sentence added to §4.12, and the downstream-consumer and scope lines against CrystallineCohomologyPartII §1.5 and AdicCoefficientsAndComparisonsPartII §0.6 at this head; StableReduction Layer 4 resolved on main; ownership of flattening searched on main and the open heads (single owner); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates (66 sorry warnings, no error, no Lean change). Of the seeded sample only §4.12a lies in changed text. The previous review had no finding. Two small corrections (route facts without locators; untouched §4.12 module clause lacks flatness of F over U), one format note; one Stacks misprint recorded.",
+  "text": "36b28552b8cab3b3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "87687894197b4d2f57b345e56904a297340a60d5",
+   "head": "b9f91cb617d461ba2d5af4ea21b9f5310a7ce36e",
+   "findings": 1,
+   "lines": 11,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "7e6daa82ab1e28a6a2a70d5fd2ee72f6c56e25ce"
+  }
+ }
+}
