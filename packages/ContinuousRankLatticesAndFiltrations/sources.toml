@@ -1,0 +1,57 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ContinuousRankLatticesAndFiltrations"
+
+[[source]]
+id = "AAC26"
+authors = "Levent Alpöge; Andrew V. Sutherland (readable edition)"
+title = "Readable edition of the Alpöge–Anonymous–Claude Lean proofs, project 11-abc-roth-subspace-class-groups"
+year = 2026
+locator_scheme = "section"
+locator = "projects/11-abc-roth-subspace-class-groups/src/: folders P/Framework/SubmoduleSystems/(MeasuredSystems, FiniteMassSystems, LatticeSystemsAndDegrees, L2Filtrations) and P/MetricUltralimits; files P/Framework/GaussianModelRealization/GaussianModels/BinaryGaussianModel.lean and P/Framework/BinaryFormFiltrations/LocalConditionsAtPoints/Indep.lean"
+version_note = "Machine-written Lean 4 development over Mathlib, unrefereed, not a pinned library: GitHub repository AndrewVSutherland/alpoge-anon-claude at commit 91ea0fd (2026-12-16), Apache-2.0 (NOTICE: original release Levent Alpöge, readable edition Andrew V. Sutherland). The edition's identifiers are machine-made; no identifier or line of it is reused. Fetched file: MeasuredSystems/RealValuedLattice.lean; the other 58 files, under the folders and files of the locator and named per final target in the brief, were read through the service at the same commit, and all 59 paths the filed target names exist there. Cited for definitions and for the routes of the parts of status T2 and T3 (T5, T6, T7)."
+url = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/SubmoduleSystems/MeasuredSystems/RealValuedLattice.lean"
+fetched_from = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/SubmoduleSystems/MeasuredSystems/RealValuedLattice.lean"
+fetched_at = "2026-12-17T00:37:18Z"
+sha256 = "761b4263f84be72a9949ebaecdd027874d7ed6a924045ae9d09276914a208115"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-17"
+cited_for = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14"]
+
+[[source]]
+id = "Li21"
+authors = "Hanfeng Li"
+title = "Bivariant and extended Sylvester rank functions"
+year = 2019
+venue = "J. Lond. Math. Soc. (2) 103 (2021), no. 1, 222-249"
+doi = "10.1112/jlms.12372"
+arxiv = "1901.07158v2"
+locator_scheme = "theorem"
+locator = "Definitions 2.1-2.3, Theorem 2.4, Definition 3.1, Theorem 3.3"
+url = "https://arxiv.org/abs/1901.07158v2"
+fetched_from = "https://arxiv.org/pdf/1901.07158v2"
+fetched_at = "2026-12-17T00:42:29Z"
+sha256 = "420de2626a47da57aa799c639189dce9525347420b8011ea3186f14c40650a81"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-17"
+version_note = "arXiv v2 (July 2020); numbering read in that version, not checked against the published version. Classical comparison for T4 (Sylvester module rank functions and their bivariant extension); no statement or route rests on it."
+cited_for = ["T4"]
+
+[[source]]
+id = "Loc10"
+authors = "Andreas Lochmann"
+title = "Irreducible Elements in Metric Lattices"
+year = 2010
+arxiv = "1005.5155v1"
+locator_scheme = "theorem"
+locator = "Definition 3; Lemma 4"
+url = "https://arxiv.org/abs/1005.5155v1"
+fetched_from = "https://arxiv.org/pdf/1005.5155v1"
+fetched_at = "2026-12-17T00:43:30Z"
+sha256 = "76895db218de6e9c96a97ef0912a1e2e479167f066b7abff315427f5c0fc8ad5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-17"
+version_note = "arXiv v1 (May 2010), unpublished preprint. Definition 3 (valuations, positive valuations) and Lemma 4 (the valuation metric on a distributive lattice); the text before Lemma 4 attributes the general statement to Birkhoff, Lattice Theory, Theorem X.1 and §X.2, which has no legal copy and is not cited. Classical comparison for T1; no route rests on it."
+cited_for = ["T1"]
