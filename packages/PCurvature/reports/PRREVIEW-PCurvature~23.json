@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PCurvature~23",
+  "head": "56298b1552d55c0439dc9dbb883bc5140578badd",
+  "pr": 7019,
+  "folder": "PCurvature",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 5 changed lines since cb36662. The added consumer sentence was checked against K3Surfaces §0.2 on main (its Needs line and supplier row take PCurvature §§0.1–0.3), and repairs the previous review's open correction. Sampled locators of 0.1, 0.3, 1.1, 1.2, 1.5 and 2.1 were checked against Katz 1970; 0.2's Jacobson 1941 is unreadable (AMS 403); the other sampled targets lie outside the change. Adversarial rows were computed for 0.1 (p = 2, 3), 0.3 (pPow, Hochschild, ad, additivity, zero ring) and the cited consumers. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 11 sorry warnings only. Three small corrections: DiophantineApproximationAndTranscendence §5.8 missing from Downstream consumers; untouched text: the supplier paragraph denies, and Suggested.lean restates, what the pinned Tau Ceti now proves of Layers 0-1. One source issue: the sign in Katz 1970 (5.3.0).",
+  "text": "7dbcec446c3ddb4f",
+  "supplier_gaps": "add"
+ }
+}
