@@ -1,0 +1,2097 @@
+{
+ "roadmap": "RealisationOfMatrixRankFunctionals",
+ "title": "Realisation of matrix rank functionals",
+ "parent": null,
+ "summary": "Functionals on matrices over a commutative ring with columns, and sometimes rows, labelled by a preorder, vanishing at 0, decreasing under label-increasing products, additive on block-diagonal and superadditive on block-triangular matrices: label-increasing and right-invertible matrices and column spans; subspace and lattice words with normal forms, the rank formula, convergence, Lipschitz bounds and dense generation; read maps of interval systems; length functions and the universal module; one-sided functionals realised as ranks of column spans in finite-mass systems (with the converse and the one-label classification over fields, comparing with Sylvester matrix rank functions); row-labelled functionals; two-sided functionals with reindexing, ultralimits, transposition and tags with the exponential shift law, realised as relative sizes rel(q[U∘a], p⁻¹1[K∘b]) in complete strict measured systems, with the converse and the relative realisation of one-sided functionals; shift-preorder functionals realised level by level and at all levels.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Labelled matrices and column spans",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "IsLabelIncreasing",
+     "statement": "For a preorder T and labellings a : ι → T, b : κ → T, a κ × ι matrix t over R is label-increasing from a to b if t_ki ≠ 0 implies a_i ≤ b_k.",
+     "hypotheses": [
+      "T a preorder",
+      "R a commutative ring",
+      "ι, κ finite types"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/GeneralPosition.lean"
+     },
+     "prerequisites": [
+      "mathlib:Matrix",
+      "mathlib:Preorder"
+     ],
+     "api": [
+      {
+       "name": "IsLabelIncreasing.zero",
+       "role": "lemma",
+       "statement": "The zero matrix is label-increasing between any labellings."
+      },
+      {
+       "name": "IsLabelIncreasing.mul",
+       "role": "lemma",
+       "statement": "t from a to b and s from b to c give st from a to c."
+      },
+      {
+       "name": "IsLabelIncreasing.fromBlocks",
+       "role": "lemma",
+       "statement": "diag(t, t′) from a ⊔ a′ to b ⊔ b′; [[t, w], [0, t′]] when also w is from a′ to b."
+      },
+      {
+       "name": "IsLabelIncreasing.selection",
+       "role": "lemma",
+       "statement": "S_f from b to b′ when b_f(k′) ≤ b′_k′; S_eᵀ from a′ to a when a′_i′ ≤ a_e(i′)."
+      },
+      {
+       "name": "IsLabelIncreasing.one",
+       "role": "lemma",
+       "statement": "The identity is label-increasing from a′ to a when a′ ≤ a pointwise."
+      },
+      {
+       "name": "IsLabelIncreasing.comp_monotone",
+       "role": "lemma",
+       "statement": "Monotone g : T → T′ keeps the condition."
+      },
+      {
+       "name": "IsLabelIncreasing.of_top",
+       "role": "lemma",
+       "statement": "Every matrix is label-increasing into a labelling constant at ⊤, and on a one-point preorder."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_point",
+       "kind": "computation",
+       "statement": "On {0 < 1} over ℤ, (1) is label-increasing from (0) to (1), not from (1) to (0); [1 1] from (0, 1) to (1), not to (0)."
+      },
+      {
+       "name": "discrete_order",
+       "kind": "characterisation",
+       "statement": "On ℕ ordered by equality, t is label-increasing from a to b iff t_ki ≠ 0 implies a_i = b_k (block-diagonal after grouping by label)."
+      },
+      {
+       "name": "transpose_reverses",
+       "kind": "non-example",
+       "statement": "The transpose (1) is label-increasing from (1) to (0) only in the opposite order of {0 < 1}."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "IsRightInvertible",
+     "statement": "A ρ × κ matrix v over R is right-invertible if vs = 1 for some κ × ρ matrix s; equivalently v maps R^κ onto R^ρ.",
+     "hypotheses": [
+      "R a commutative ring",
+      "ρ, κ finite types"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/LatticeSystemsAndDegrees/GeneralPosition.lean; TFR/GenDirectSumSubmodules.lean"
+     },
+     "prerequisites": [
+      "mathlib:Matrix",
+      "mathlib:Matrix.mulVec_surjective_iff_exists_right_inverse"
+     ],
+     "api": [
+      {
+       "name": "isRightInvertible_iff_surjective",
+       "role": "lemma",
+       "statement": "Right-invertible iff mulVec is surjective."
+      },
+      {
+       "name": "IsRightInvertible.mul",
+       "role": "lemma",
+       "statement": "Closed under products."
+      },
+      {
+       "name": "IsRightInvertible.fromBlocks",
+       "role": "lemma",
+       "statement": "Closed under block-diagonal sums."
+      },
+      {
+       "name": "isRightInvertible_fromCols_one",
+       "role": "lemma",
+       "statement": "[t 1] is right-invertible with right inverse [0; 1]."
+      },
+      {
+       "name": "isRightInvertible_selection",
+       "role": "lemma",
+       "statement": "S_f is right-invertible for injective f."
+      },
+      {
+       "name": "IsRightInvertible.map_top",
+       "role": "lemma",
+       "statement": "A right-invertible v maps W^κ onto W^ρ for every module W."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_over_integers",
+       "kind": "non-example",
+       "statement": "Over ℤ, (2) is not right-invertible although its rank over ℚ is 1; over ℚ it is."
+      },
+      {
+       "name": "field_rank",
+       "kind": "characterisation",
+       "statement": "Over a field, v is right-invertible iff rank v = card ρ."
+      },
+      {
+       "name": "empty_rows",
+       "kind": "degenerate",
+       "statement": "The 0 × 1 matrix is right-invertible; over a nonzero ring the 1 × 0 matrix is not."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "columnSpan",
+     "statement": "For one-coordinate distinguished subspaces U_i (i ∈ κ) of a submodule system and a ρ × κ matrix v, the column span is v[U] = Σ_i v_i·U_i = v(U_1 × ⋯ × U_κ) ∈ Sub(ρ). For U from labels to Sub(1) and a labelling a, v[U∘a] is the span of the U(a_i), and 1[U∘a] = U(a_1) × ⋯ × U(a_κ).",
+     "hypotheses": [
+      "M a submodule system over R",
+      "U_i ∈ Sub(1)",
+      "v a ρ × κ matrix"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/LatticeSystemsAndDegrees/GeneralPosition.lean; TFR/IsomRelIdentity.lean; TFR/RelEqENNReal.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
+      "mathlib:Matrix.rank"
+     ],
+     "api": [
+      {
+       "name": "columnSpan_mul",
+       "role": "lemma",
+       "statement": "(sv)[U] = s(v[U]) and v[U] = v(1[U])."
+      },
+      {
+       "name": "columnSpan_fromCols",
+       "role": "lemma",
+       "statement": "[v v′][U ⊔ U′] = v[U] + v′[U′]."
+      },
+      {
+       "name": "columnSpan_fromBlocks",
+       "role": "lemma",
+       "statement": "diag(v, v′)[U ⊔ U′] = v[U] ⊕ v′[U′]."
+      },
+      {
+       "name": "columnSpan_mono",
+       "role": "lemma",
+       "statement": "Monotone in U; v[U] = 0 for κ empty."
+      },
+      {
+       "name": "columnSpan_const",
+       "role": "lemma",
+       "statement": "1[V, …, V] = V^ρ, and v[V, …, V] = V^ρ for right-invertible v."
+      },
+      {
+       "name": "columnSpan_le_of_isLabelIncreasing",
+       "role": "lemma",
+       "statement": "For monotone U and q label-increasing from a′ to a, (vq)[U∘a′] ⊆ v[U∘a]."
+      },
+      {
+       "name": "columnSpan_map",
+       "role": "lemma",
+       "statement": "φ(v[U]) = v[φ∘U] for every morphism φ of systems."
+      },
+      {
+       "name": "columnSpan_field",
+       "role": "lemma",
+       "statement": "In the field system of K with U_i = K, v[U] is the column space of v, of dimension Matrix.rank v."
+      }
+     ],
+     "tests": [
+      {
+       "name": "depends_on_U",
+       "kind": "computation",
+       "statement": "Field system, v = [[1, 1], [1, 2]]: v[K, 0] = K·(1, 1) and v[K, K] = K²."
+      },
+      {
+       "name": "rational_scaling",
+       "kind": "compatibility",
+       "statement": "Over ℚ, v[U] = (dv)[U] for every nonzero integer d."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Words and their normal forms",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "SubspaceWord",
+     "statement": "Subspace words in ι coordinates over generators Λ: generators (one coordinate), 0_ι, w ∩ w′, w + w′, t·w, t⁻¹w. Lattice words: generators, e ⊕ e′, t·e for right-invertible t, e ∩ t⁻¹e′ for any t. Values w(U) ∈ Sub(ι) in a system M for a family U = (U_g) of one-coordinate distinguished subspaces, with U_∗ = W.",
+     "hypotheses": [
+      "Λ a set",
+      "M a submodule system over R",
+      "U : Λ → Sub(1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/LatticeSystemsAndDegrees/GeneralPosition.lean; TFR/GenDirectSumSubmodules.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.3"
+     ],
+     "api": [
+      {
+       "name": "SubspaceWord",
+       "role": "definition",
+       "statement": "The inductive type of subspace words in a finite type of coordinates."
+      },
+      {
+       "name": "LatticeWord",
+       "role": "definition",
+       "statement": "The inductive type of lattice words."
+      },
+      {
+       "name": "SubspaceWord.eval",
+       "role": "definition",
+       "statement": "The value w(U)."
+      },
+      {
+       "name": "LatticeWord.toSubspaceWord",
+       "role": "construction",
+       "statement": "Every lattice word as a subspace word with the same value; e ⊕ e′ = π₁⁻¹e ∩ π₂⁻¹e′."
+      },
+      {
+       "name": "SubspaceWord.eval_mono",
+       "role": "lemma",
+       "statement": "Values are monotone in U."
+      },
+      {
+       "name": "SubspaceWord.rename",
+       "role": "construction",
+       "statement": "Renaming generators along f : Λ → Λ′, with value w(V∘f)."
+      },
+      {
+       "name": "SubspaceWord.eval_map",
+       "role": "lemma",
+       "statement": "φ(w(U)) = w(φ∘U) for every morphism φ, both kinds of words."
+      },
+      {
+       "name": "SubspaceWord.generators",
+       "role": "definition",
+       "statement": "The list of occurrences of generators, depending only on the word."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant_family",
+       "kind": "computation",
+       "statement": "With U_g = V for all g, every lattice word in ι coordinates has value V^ι, while the subspace word t⁻¹0_1 (t = [1 1]) has value {(x, −x)}."
+      },
+      {
+       "name": "empty_generators",
+       "kind": "degenerate",
+       "statement": "With Λ empty there are no lattice words."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "SubspaceWord.eval_range",
+     "statement": "(a) The values of subspace words at U are exactly the members of the family generated by the U_g (CRL 9.4). (b) A family containing every U_g and closed under ⊕, right-invertible images and (S, S′) ↦ S ∩ t⁻¹S′ contains every value of a lattice word. (c) e + e′, t·e + e″, e ∩ e′ and U_g^ι′ are values of lattice words, by the same words in every system.",
+     "hypotheses": [
+      "M a submodule system over R",
+      "U : Λ → Sub(1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/LatticeSystemsAndDegrees/GeneralPosition.lean; TFR/GenDirectSumSubmodules.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4"
+     ],
+     "api": [
+      {
+       "name": "SubspaceWord.eval_mem_generated",
+       "role": "lemma",
+       "statement": "Values lie in the generated family, and every member is a value."
+      },
+      {
+       "name": "LatticeWord.eval_mem_of_closed",
+       "role": "lemma",
+       "statement": "Closure property (b)."
+      },
+      {
+       "name": "LatticeWord.add",
+       "role": "construction",
+       "statement": "A lattice word for e + e′, namely [1 1](e ⊕ e′)."
+      },
+      {
+       "name": "LatticeWord.mapAdd",
+       "role": "construction",
+       "statement": "A lattice word for t·e + e″, namely [t 1](e ⊕ e″)."
+      },
+      {
+       "name": "LatticeWord.inter",
+       "role": "construction",
+       "statement": "e ∩ e′ = e ∩ 1⁻¹e′."
+      },
+      {
+       "name": "LatticeWord.pow",
+       "role": "construction",
+       "statement": "U_g^ι′ as a lattice word (empty ι′: the image under the matrix with no rows)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "least_system",
+       "kind": "compatibility",
+       "statement": "Λ empty: values are the members of the least system (CRL 9.4(b)); W = ℤ/4 gives Sub(1) = {0, {0, 2}, W}."
+      },
+      {
+       "name": "kernels_field",
+       "kind": "computation",
+       "statement": "Field system with U_g = K, U_h = 0: ker t = U_g^ι ∩ t⁻¹U_h^κ, so every subspace of K^ι is a lattice-word value."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "SubspaceWord.normalForm",
+     "statement": "Every subspace word w in ι coordinates determines n, m, symbols g_1, …, g_n ∈ Λ ∪ {∗}, an m × n matrix k and a ι × n matrix p with w(U) = p(U_(g_1) × ⋯ × U_(g_n) ∩ ker k) in every system and for every U. For lattice words every g_j ∈ Λ and [k; p] is right-invertible.",
+     "hypotheses": [
+      "M a submodule system over R",
+      "U : Λ → Sub(1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/LatticeSystemsAndDegrees/DirectSumSubmodules.lean; SS/LatticeSystemsAndDegrees/GeneralPosition.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.1",
+      "target:2.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4"
+     ],
+     "api": [
+      {
+       "name": "SubspaceWord.nfData",
+       "role": "definition",
+       "statement": "The data (g; k; p) defined by recursion on the word."
+      },
+      {
+       "name": "SubspaceWord.eval_eq_nf",
+       "role": "lemma",
+       "statement": "w(U) = p(1[U∘g] ∩ ker k)."
+      },
+      {
+       "name": "LatticeWord.nf_isRightInvertible",
+       "role": "lemma",
+       "statement": "For lattice words, g_j ∈ Λ and [k; p] is right-invertible."
+      }
+     ],
+     "tests": [
+      {
+       "name": "intersection_data",
+       "kind": "computation",
+       "statement": "g ∩ g′ has data (g, g′; [1 −1]; [1 0])."
+      },
+      {
+       "name": "preimage_data",
+       "kind": "computation",
+       "statement": "t⁻¹0_1 with t = [1 1] has data (∗, ∗; [1 1]; 1₂)."
+      },
+      {
+       "name": "direct_sum_data",
+       "kind": "computation",
+       "statement": "g ⊕ g has data (g, g; no rows; 1₂), right-invertible."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Ranks, distances and dense generation of words",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "SubspaceWord.rank_eval",
+     "statement": "With the data (g; k; p) of a subspace word w, in every finite-mass system and for every U, rank(w(U)) = rank([k; p][U∘g]) − rank(k[U∘g]).",
+     "hypotheses": [
+      "M a finite-mass system over R",
+      "U : Λ → Sub(1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/LatticeSystemsAndDegrees/GeneralPosition.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [
+      {
+       "name": "SubspaceWord.rank_eval",
+       "role": "lemma",
+       "statement": "The rank formula."
+      }
+     ],
+     "tests": [
+      {
+       "name": "modular_law",
+       "kind": "compatibility",
+       "statement": "For g ∩ g′: rank(U ∩ U′) = rank U + rank U′ − rank(U + U′)."
+      },
+      {
+       "name": "antidiagonal",
+       "kind": "computation",
+       "statement": "Field system, t⁻¹0_1 with t = [1 1]: 2 − 1 = 1 = rank of the antidiagonal."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "SubspaceWord.tendsto_rank_eval",
+     "statement": "Let F be a filter on I and M_i, M′ finite-mass systems with families U^i, V indexed by Λ. If rank(v[U^i∘g]) → rank(v[V∘g]) along F for every matrix v and every labelling g by Λ ∪ {∗}, then rank(w(U^i)) → rank(w(V)) for every subspace word w.",
+     "hypotheses": [
+      "F a filter on I",
+      "M_i, M′ finite-mass systems over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/LatticeSystemsAndDegrees/GeneralPosition.lean"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:3.1",
+      "mathlib:Filter.Tendsto",
+      "mathlib:Filter.Tendsto.sub"
+     ],
+     "api": [
+      {
+       "name": "SubspaceWord.tendsto_rank_eval",
+       "role": "lemma",
+       "statement": "Convergence of ranks of word values."
+      }
+     ],
+     "tests": [
+      {
+       "name": "integer_matrices",
+       "kind": "compatibility",
+       "statement": "Over ℚ the hypothesis needs only integer matrices (v[U] = (dv)[U])."
+      },
+      {
+       "name": "star_labels_needed",
+       "kind": "non-example",
+       "statement": "Field system and its double (mass 2), U_g = V_g = 0: spans labelled by Λ agree, but the word 0⁻¹0_1 (value W) has ranks 1 and 2."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "SubspaceWord.rel_eval_le",
+     "statement": "For every subspace or lattice word w with generator list g_1, …, g_r, in every measured system rel(w(U), w(V)) ≤ Σ_j rel(U_(g_j), V_(g_j)); in every finite-mass system rd(w(U), w(V)) ≤ Σ_j rd(U_(g_j), V_(g_j)).",
+     "hypotheses": [
+      "M a measured system over R",
+      "U, V : Λ → Sub(1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/GenDirectSumSubmodules.lean (rel bound, lattice words, every measured system); SS/LatticeSystemsAndDegrees/GeneralPosition.lean (rank-distance bound, subspace words, finite-mass systems); the rel bound for subspace words in every measured system is this roadmap's extension"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3"
+     ],
+     "api": [
+      {
+       "name": "SubspaceWord.rel_eval_le",
+       "role": "lemma",
+       "statement": "The rel bound in measured systems."
+      },
+      {
+       "name": "SubspaceWord.rankDist_eval_le",
+       "role": "lemma",
+       "statement": "The rd bound in finite-mass systems."
+      }
+     ],
+     "tests": [
+      {
+       "name": "repetitions_needed",
+       "kind": "computation",
+       "statement": "Field system, g ⊕ g with U_g = K, V_g = 0: rel(K², 0) = 2 = 2·rel(K, 0)."
+      },
+      {
+       "name": "zero_word",
+       "kind": "degenerate",
+       "statement": "0_ι has the empty list and both sides vanish."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "GeneratesDensely",
+     "statement": "In a measured system, U = (U_g) generates a family 𝓛 (𝓛(ι) ⊆ Sub(ι)) densely if every U_g ∈ 𝓛(1) and for every ι, S ∈ 𝓛(ι) and ε > 0 there is a lattice word e in ι coordinates with rel(S, e(U)) + rel(e(U), S) < ε.",
+     "hypotheses": [
+      "M a measured system over R",
+      "𝓛(ι) ⊆ Sub(ι)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/LatticeSystemsAndDegrees/GeneralPosition.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [
+      {
+       "name": "GeneratesDensely.mono",
+       "role": "lemma",
+       "statement": "Passes to subfamilies containing the U_g."
+      },
+      {
+       "name": "GeneratesDensely.map",
+       "role": "lemma",
+       "statement": "Transported by rel-preserving morphisms."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_generators",
+       "kind": "degenerate",
+       "statement": "Λ empty: dense generation iff every 𝓛(ι) is empty."
+      },
+      {
+       "name": "field_all_subspaces",
+       "kind": "computation",
+       "statement": "Field system: U_g = K, U_h = 0 generate all subspaces densely."
+      },
+      {
+       "name": "field_constant",
+       "kind": "non-example",
+       "statement": "U_g = K alone does not: rel(K², ℓ) + rel(ℓ, K²) = 1 for ℓ = K·(1, 1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Interval systems",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "construction",
+     "name": "readMap",
+     "statement": "For a strict complete measured system M, B ⊆ A in Sub_M(κ) with rel(A, B) < ∞ and N = A/B (CRL 12.3), read_ι : Sub_M(ι × κ) → Sub_N(ι) sends S to the subspace corresponding to (S ∩ A^ι) + B^ι.",
+     "hypotheses": [
+      "M a strict complete measured system over R",
+      "B ⊆ A in Sub(κ)",
+      "rel(A, B) < ∞"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/Reindex.lean"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.3"
+     ],
+     "api": [
+      {
+       "name": "readMap",
+       "role": "definition",
+       "statement": "The read map."
+      },
+      {
+       "name": "readMap_of_mem_interval",
+       "role": "lemma",
+       "statement": "On [B^ι, A^ι], read is the correspondence of CRL 12.3."
+      },
+      {
+       "name": "readMap_inf_sup",
+       "role": "lemma",
+       "statement": "read(S) = read((S ∩ A^ι) + B^ι)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_interval",
+       "kind": "degenerate",
+       "statement": "A = B: N is the zero system and read is 0."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "readMap_laws",
+     "statement": "read_ι is monotone and onto; on [B^ι, A^ι] it preserves rel, sums and intersections; read(A^ι) = W_N^ι and read(B^ι) = 0; read(tS + B^ι′) = t·read(S) and read(A^ι ∩ t⁻¹S′) = t⁻¹read(S′) for S, S′ in the intervals.",
+     "hypotheses": [
+      "as in 4.1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/Reindex.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.3"
+     ],
+     "api": [
+      {
+       "name": "readMap_mono",
+       "role": "lemma",
+       "statement": "Monotone."
+      },
+      {
+       "name": "readMap_surjective",
+       "role": "lemma",
+       "statement": "Onto."
+      },
+      {
+       "name": "readMap_rel",
+       "role": "lemma",
+       "statement": "rel preserved on the interval."
+      },
+      {
+       "name": "readMap_sup_inf",
+       "role": "lemma",
+       "statement": "Sums and intersections preserved on the interval."
+      },
+      {
+       "name": "readMap_top_bot",
+       "role": "lemma",
+       "statement": "End points."
+      },
+      {
+       "name": "readMap_image_preimage",
+       "role": "lemma",
+       "statement": "Images and preimages."
+      }
+     ],
+     "tests": [
+      {
+       "name": "field_identity",
+       "kind": "computation",
+       "statement": "κ = 1, A = K, B = 0 in the field system: read(S) = S."
+      },
+      {
+       "name": "interval_needed",
+       "kind": "non-example",
+       "statement": "Field system, A = K², B = K·(1, 0), ℓ′ = K·(0, 1), ℓ″ = K·(1, 1): read(ℓ′) = read(ℓ″) = W_N, read(ℓ′ ∩ ℓ″) = 0."
+      },
+      {
+       "name": "zero_interval",
+       "kind": "degenerate",
+       "statement": "A = B gives the zero system."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Length functions and the universal module",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "IsLengthFunction.isMeasuredSystem",
+     "statement": "Let ℓ : Sub(ι) → ℝ be monotone with ℓ(A) = ℓ(A ∩ ker t) + ℓ(tA) for all A and t. Then ℓ(0) = 0, ℓ(A ⊕ B) = ℓ(A) + ℓ(B), ℓ(tA + B) + ℓ(A ∩ t⁻¹B) = ℓ(A) + ℓ(B), and rel(A, B) = ℓ(A) − ℓ(A ∩ B) makes M a measured system with rel(A, 0) = ℓ(A).",
+     "hypotheses": [
+      "M a submodule system over R",
+      "ℓ monotone with the length identity"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/DirectSumSubmodules.lean"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [
+      {
+       "name": "IsLengthFunction",
+       "role": "definition",
+       "statement": "Monotone plus the length identity."
+      },
+      {
+       "name": "IsLengthFunction.bot",
+       "role": "lemma",
+       "statement": "ℓ(0) = 0."
+      },
+      {
+       "name": "IsLengthFunction.directSum",
+       "role": "lemma",
+       "statement": "Additivity on direct sums."
+      },
+      {
+       "name": "IsLengthFunction.map_add_inf_comap",
+       "role": "lemma",
+       "statement": "ℓ(tA + B) + ℓ(A ∩ t⁻¹B) = ℓ(A) + ℓ(B)."
+      },
+      {
+       "name": "IsLengthFunction.isMeasuredSystem",
+       "role": "lemma",
+       "statement": "The measured system."
+      }
+     ],
+     "tests": [
+      {
+       "name": "scaled_field",
+       "kind": "computation",
+       "statement": "ℓ = c·dim gives the field system of mass c; ℓ ≡ 0 gives the non-strict rel ≡ 0."
+      },
+      {
+       "name": "monotone_needed",
+       "kind": "non-example",
+       "statement": "ℓ = −dim satisfies the length identity but rel(K, 0) = −1."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "construction",
+     "name": "universalModule",
+     "statement": "For T with ⊤: G = ∏ over (α : ℕ → T, S ≤ R^ℕ) of R^ℕ/S; V_τ = elements all of whose coordinates are classes of vectors supported on {n : α_n ≤ τ}. V is monotone with V_⊤ = G, and generic solutions exist: for a : ν → T and k (μ × ν) there is y ∈ 1[V∘a] with ky = 0 such that for every labelling a′ and every z ∈ 1[V∘a′] there is θ, label-increasing from a to a′, with, for all matrices s and c, sz = cy ⇒ sθ = c + lk for some l.",
+     "hypotheses": [
+      "T a preorder with ⊤",
+      "R a commutative ring"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/GeneralPosition.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Submodule",
+      "mathlib:Submodule.mkQ",
+      "mathlib:Submodule.pi",
+      "mathlib:Function.extend",
+      "mathlib:Fintype.equivFin"
+     ],
+     "api": [
+      {
+       "name": "universalModule",
+       "role": "definition",
+       "statement": "The module G, in universe max of R and T."
+      },
+      {
+       "name": "universalSub",
+       "role": "definition",
+       "statement": "V_τ."
+      },
+      {
+       "name": "universalSub_mono",
+       "role": "lemma",
+       "statement": "V monotone, V_⊤ = G."
+      },
+      {
+       "name": "exists_generic",
+       "role": "lemma",
+       "statement": "Generic solutions."
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_rows",
+       "kind": "computation",
+       "statement": "k without rows: the coordinate (α, S) is R^ν and y its standard basis."
+      },
+      {
+       "name": "k_one",
+       "kind": "degenerate",
+       "statement": "k = (1): y = 0 and l = sθ − c."
+      },
+      {
+       "name": "not_finitely_generated",
+       "kind": "non-example",
+       "statement": "For R nonzero, G has R^ℕ as a factor, so it is not finitely generated even for T a point."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "construction",
+     "name": "universalSystem",
+     "statement": "X(a, k, p) = p(1[V∘a] ∩ ker k) ⊆ G^ι. These are exactly the members of the family generated by the V_τ in the system of all submodules of the G^ι (CRL 9.4(a)), so they form a submodule system on G.",
+     "hypotheses": [
+      "T a preorder with ⊤"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/FromColsFromRows.lean; SS/MeasuredSystems/GeneralPosition.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:5.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4"
+     ],
+     "api": [
+      {
+       "name": "universalSystem",
+       "role": "definition",
+       "statement": "The submodule system on G."
+      },
+      {
+       "name": "universalX_map",
+       "role": "lemma",
+       "statement": "tX(a, k, p) = X(a, k, tp); X ∩ ker t = X(a, [k; tp], p)."
+      },
+      {
+       "name": "universalX_sup",
+       "role": "lemma",
+       "statement": "Sum formula."
+      },
+      {
+       "name": "universalX_inf",
+       "role": "lemma",
+       "statement": "Intersection formula."
+      },
+      {
+       "name": "universalX_comap",
+       "role": "lemma",
+       "statement": "Preimage X(⊤ ⊔ a, [[0 k]; [t −p]], [1 0])."
+      },
+      {
+       "name": "universalX_columnSpan",
+       "role": "lemma",
+       "statement": "t[V∘a] = X(a, k₀, t) and G^ι = X(⊤, k₀, 1)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "point_least_system",
+       "kind": "compatibility",
+       "statement": "T a point: X(a, k, p) = p(ker k), the least system on G."
+      },
+      {
+       "name": "p_zero",
+       "kind": "degenerate",
+       "statement": "X(a, k, 0) = 0."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "MeasuredSystem.universe_bounds",
+     "statement": "The congruence quotient (ContinuousRankLatticesAndFiltrations 11.2) and the separation (11.3) of a system with module W can be taken with module in the larger universe of R and W; the product system of 11.5(a) of a family over I with modules in one universe has module ∏_i W_i and a strict complete quotient with module in the largest universe of R, I and the W_i; the completion (11.6) of a measured system with module W can be taken with module in the larger universe of R and W. Lifting a module to a higher universe gives an isomorphic system, so each bound may be raised. Belongs in Layer 11 of ContinuousRankLatticesAndFiltrations.",
+     "hypotheses": [
+      "R a commutative ring",
+      "M, M_i (measured) submodule systems over R; the M_i with modules in one universe",
+      "𝒰 an ultrafilter on I satisfying the hypothesis of ContinuousRankLatticesAndFiltrations 11.5"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "no source statement for arbitrary universes; derived from the outlined routes of ContinuousRankLatticesAndFiltrations 11.1-11.2, 11.5(a) and 11.6. SS/MeasuredSystems/LenEq.lean (final existence theorem) takes R, T and the realising system in the lowest universe"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.6",
+      "mathlib:Finsupp",
+      "mathlib:ULift.moduleEquiv"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "One-sided labelled functionals",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "OneSidedFunctional",
+     "statement": "A one-sided labelled functional on T over R: N(a, t) ∈ ℝ with (zero) N(a, 0) = 0; (row) N(a, st) ≤ N(a, t); (col) N(a, st) ≤ N(b, s) for t label-increasing from a to b; (diag) N(a ⊔ a′, diag(t, t′)) ≤ N(a, t) + N(a′, t′); (tri) N(a, t) + N(a′, t′) ≤ N(a ⊔ a′, [[t, w], [0, t′]]) for every w.",
+     "hypotheses": [
+      "T a preorder",
+      "R a commutative ring"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/PreorderMatrixRowFromRowsData.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Matrix.fromBlocks",
+      "mathlib:Matrix.fromRows"
+     ],
+     "api": [
+      {
+       "name": "OneSidedFunctional",
+       "role": "definition",
+       "statement": "The structure."
+      },
+      {
+       "name": "OneSidedFunctional.of_isEmpty",
+       "role": "lemma",
+       "statement": "N vanishes for empty ι or κ."
+      },
+      {
+       "name": "OneSidedFunctional.comap",
+       "role": "construction",
+       "statement": "Pull-back along monotone g : T′ → T."
+      },
+      {
+       "name": "OneSidedFunctional.add_smul",
+       "role": "construction",
+       "statement": "Sums and nonnegative multiples."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_functional",
+       "kind": "degenerate",
+       "statement": "N ≡ 0 is a functional."
+      },
+      {
+       "name": "column_order",
+       "kind": "computation",
+       "statement": "On {0 < 1}, rank of columns labelled 1: (col) with t = s = (1), a = (0), b = (1) reads 0 ≤ 1; exchanged it would read 1 ≤ 0."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "OneSidedFunctional.laws",
+     "statement": "N ≥ 0 and (diag) is an equality; reindexing along e with a′_i′ ≤ a_e(i′) and any f does not increase N, with equality for bijections and a′ = a∘e; N(a, t + t′) ≤ N(a, t) + N(a, t′); N(a, t) ≤ Σ_(t_ki ≠ 0) N((a_i), (1)); N(a′, t) ≤ N(a, t) for a′ ≤ a.",
+     "hypotheses": [
+      "N a one-sided functional on T"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/PreorderMatrixRowFromRowsData.lean; TFR/Reindex2.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:6.1"
+     ],
+     "api": [
+      {
+       "name": "OneSidedFunctional.nonneg",
+       "role": "lemma",
+       "statement": "N ≥ 0."
+      },
+      {
+       "name": "OneSidedFunctional.diag_eq",
+       "role": "lemma",
+       "statement": "Equality in (diag)."
+      },
+      {
+       "name": "OneSidedFunctional.submatrix_le",
+       "role": "lemma",
+       "statement": "Reindexing."
+      },
+      {
+       "name": "OneSidedFunctional.add_le",
+       "role": "lemma",
+       "statement": "Subadditivity."
+      },
+      {
+       "name": "OneSidedFunctional.le_sum_entries",
+       "role": "lemma",
+       "statement": "Entry bound."
+      },
+      {
+       "name": "OneSidedFunctional.mono_labels",
+       "role": "lemma",
+       "statement": "Monotone in labels."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_label_zero",
+       "kind": "degenerate",
+       "statement": "On a point, N((1)) = 0 forces N ≡ 0."
+      },
+      {
+       "name": "entry_bound_strict",
+       "kind": "computation",
+       "statement": "rank of the 2 × 2 matrix of ones is 1 < 4."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "OneSidedFunctional.ofColumnSpan",
+     "statement": "For every finite-mass system M and monotone U : T → Sub(1), N(a, t) = rank(t[U∘a]) is a one-sided labelled functional on T with N((x), (1)) = rank U(x); no greatest element is needed.",
+     "hypotheses": [
+      "M a finite-mass system over R",
+      "U monotone"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/FiniteMassSystems/PreorderMatrixRankBoundElimLamData.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:6.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [
+      {
+       "name": "OneSidedFunctional.ofColumnSpan",
+       "role": "construction",
+       "statement": "The functional of (M, U)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_index",
+       "kind": "degenerate",
+       "statement": "t[U∘a] = 0 for empty ι or κ."
+      },
+      {
+       "name": "field_rank",
+       "kind": "compatibility",
+       "statement": "Field system with U ≡ K on a point: N = rank."
+      },
+      {
+       "name": "two_point_columns",
+       "kind": "computation",
+       "statement": "On {0 < 1} with U(0) = 0, U(1) = K: N = rank of the columns labelled 1."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "OneSidedFunctional.eq_smul_rank",
+     "statement": "On a point: (a) the axioms are those of a Sylvester matrix rank function without normalisation; (b) over a field K, N = N((1))·rank; (c) for every ring homomorphism R → K to a field, rank over K is a one-label functional with N((1)) = 1, and over ℤ rank over ℚ and over 𝔽_p differ.",
+     "hypotheses": [
+      "T a point"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/PreorderMatrixRowFromRowsData.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:6.1",
+      "target:6.2",
+      "target:6.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "mathlib:Matrix.rank",
+      "mathlib:Matrix.map",
+      "tauceti:Matrix.rank_le_iff_exists_mul_mul_eq"
+     ],
+     "api": [
+      {
+       "name": "OneSidedFunctional.eq_smul_rank",
+       "role": "lemma",
+       "statement": "Over a field, N(t) = N((1))·rank t."
+      },
+      {
+       "name": "OneSidedFunctional.rankMap",
+       "role": "construction",
+       "statement": "rank of t mapped along R → K."
+      }
+     ],
+     "tests": [
+      {
+       "name": "integers_not_unique",
+       "kind": "non-example",
+       "statement": "Over ℤ, rank_ℚ((2)) = 1 and rank_(𝔽_2)((2)) = 0, both with value 1 at (1)."
+      },
+      {
+       "name": "normal_form",
+       "kind": "compatibility",
+       "statement": "Mathlib exists_rank_normal_form gives the same conclusion for square matrices."
+      },
+      {
+       "name": "zero_ring",
+       "kind": "degenerate",
+       "statement": "Over the zero ring every functional vanishes."
+      },
+      {
+       "name": "sylvester",
+       "kind": "compatibility",
+       "statement": "With N((1)) = 1, the Sylvester matrix rank functions of Li21 Definition 2.2."
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "theorem",
+     "name": "OneSidedFunctional.universalLength",
+     "statement": "For T with ⊤ and N one-sided, ℓ(X(a, k, p)) = N(a, [k; p]) − N(a, k) is well defined, monotone and satisfies ℓ(X) = ℓ(X ∩ ker t) + ℓ(tX); so the universal system is measured, ℓ(G) = N((⊤), (1)) and ℓ(t[V∘a]) = N(a, t).",
+     "hypotheses": [
+      "T a preorder with ⊤",
+      "N a one-sided functional"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/LenEq.lean; SS/MeasuredSystems/GeneralPosition.lean; SS/MeasuredSystems/PreorderMatrixRowFromRowsData.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "target:6.1",
+      "target:6.2"
+     ],
+     "api": [
+      {
+       "name": "universalLength",
+       "role": "definition",
+       "statement": "ℓ on the universal system."
+      },
+      {
+       "name": "universalLength_mono",
+       "role": "lemma",
+       "statement": "Well defined and monotone."
+      },
+      {
+       "name": "universalLength_isLengthFunction",
+       "role": "lemma",
+       "statement": "The length identity."
+      },
+      {
+       "name": "universalLength_columnSpan",
+       "role": "lemma",
+       "statement": "ℓ(t[V∘a]) = N(a, t), ℓ(G) = N((⊤), (1))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "point_field",
+       "kind": "computation",
+       "statement": "R = K, T a point, N = rank: X depends only on S = p(ker k) ⊆ K^ι and ℓ(X) = dim S, with ℓ(G) = 1."
+      },
+      {
+       "name": "p_zero",
+       "kind": "degenerate",
+       "statement": "ℓ(X(a, k, 0)) = 0."
+      }
+     ]
+    },
+    {
+     "id": "6.6",
+     "kind": "theorem",
+     "name": "OneSidedFunctional.exists_realisation",
+     "statement": "For T with ⊤ and N a one-sided functional over R, there are a finite-mass system M (module in the larger universe of R and T) and monotone U : T → Sub(1) with U(⊤) = W and rank(t[U∘a]) = N(a, t) for all a, t; the mass is N((⊤), (1)). With 6.3 this characterises the one-sided functionals.",
+     "hypotheses": [
+      "T a preorder with ⊤",
+      "N a one-sided functional on T over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/MeasuredSystems/LenEq.lean; SS/FiniteMassSystems/PreorderMatrixRankBoundElimLamData.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:5.2",
+      "target:5.4",
+      "target:6.3",
+      "target:6.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.6"
+     ],
+     "api": [
+      {
+       "name": "OneSidedFunctional.exists_realisation",
+       "role": "lemma",
+       "statement": "The realisation."
+      },
+      {
+       "name": "OneSidedFunctional.mass_realisation",
+       "role": "lemma",
+       "statement": "The mass N((⊤), (1))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_label_field",
+       "kind": "computation",
+       "statement": "N = c·rank over K: subspaces of the K^ι with rank c·dim (mass c); c = 0: the zero system."
+      },
+      {
+       "name": "top_needed",
+       "kind": "non-example",
+       "statement": "On ℕ ordered by equality, N(a, t) = Σ_n n·rank(t_n) is a functional but needs rank U(n) = n, impossible with finite mass."
+      },
+      {
+       "name": "converse",
+       "kind": "characterisation",
+       "statement": "6.3 gives the converse."
+      }
+     ]
+    },
+    {
+     "id": "6.7",
+     "kind": "theorem",
+     "name": "RowLabelledFunctional.realisation",
+     "statement": "A labelled rank functional with row labels rk(b, a, t) ≥ 0 satisfies rk(b, a, 0) = 0, both halves of the product law along label-increasing s and t, and diag additivity and triangular superadditivity on label-increasing blocks. If T has ⊤, rk(⊤, a, t) is a one-sided functional, realised by 6.6; nothing is asserted for other row labels.",
+     "hypotheses": [
+      "T a preorder with ⊤"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/FiniteMassSystems/PreorderMatrixRankBoundElimLamData.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:6.1",
+      "target:6.6"
+     ],
+     "api": [
+      {
+       "name": "RowLabelledFunctional",
+       "role": "definition",
+       "statement": "The structure."
+      },
+      {
+       "name": "RowLabelledFunctional.toOneSided",
+       "role": "construction",
+       "statement": "rk(⊤, ·, ·) as a one-sided functional."
+      }
+     ],
+     "tests": [
+      {
+       "name": "column_span",
+       "kind": "compatibility",
+       "statement": "rank(t[U∘a]), ignoring b, satisfies the axioms."
+      },
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "On a point it is a one-label functional."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Two-sided functionals and tags",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "TwoSidedFunctional",
+     "statement": "A two-sided functional on (P, Q) over R: N(b, a, m) ∈ [0, ∞) with (zero), (col) N(b, a′, tq) ≤ N(b, a, t) for q label-increasing from a′ to a, (row) N(b′, a, pt) ≤ N(b, a, t) for p label-increasing from b to b′, (block) diag additivity and triangular superadditivity with no label condition.",
+     "hypotheses": [
+      "P, Q preorders",
+      "R a commutative ring"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/TagPreorder.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Matrix.fromBlocks"
+     ],
+     "api": [
+      {
+       "name": "TwoSidedFunctional",
+       "role": "definition",
+       "statement": "The structure."
+      },
+      {
+       "name": "TwoSidedFunctional.of_isEmpty",
+       "role": "lemma",
+       "statement": "Vanishes for empty index types."
+      },
+      {
+       "name": "TwoSidedFunctional.add_smul",
+       "role": "construction",
+       "statement": "Sums and nonnegative multiples."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rank_points",
+       "kind": "computation",
+       "statement": "P, Q points, rank over a field K via R → K is a two-sided functional."
+      },
+      {
+       "name": "row_labelled",
+       "kind": "compatibility",
+       "statement": "Every two-sided functional on (T, T) is a labelled rank functional with row labels (6.7)."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "TwoSidedFunctional.laws",
+     "statement": "Reindexing along e, f with a′_i′ ≤ a_e(i′), b_f(k′) ≤ b′_k′ does not increase N (equality for bijections with a′ = a∘e, b′ = b∘f); N(b, a, m + m′) ≤ N(b, a, m) + N(b, a, m′); N(b, a, m) ≤ Σ_k Σ_i N((b_k), (a_i), (1)); pull-back along monotone maps gives a two-sided functional.",
+     "hypotheses": [
+      "N a two-sided functional on (P, Q)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/Reindex2.lean; TFR/Reindex.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:7.1"
+     ],
+     "api": [
+      {
+       "name": "TwoSidedFunctional.submatrix_le",
+       "role": "lemma",
+       "statement": "Reindexing."
+      },
+      {
+       "name": "TwoSidedFunctional.add_le",
+       "role": "lemma",
+       "statement": "Subadditivity."
+      },
+      {
+       "name": "TwoSidedFunctional.le_sum_entries",
+       "role": "lemma",
+       "statement": "Entry bound."
+      },
+      {
+       "name": "TwoSidedFunctional.comap",
+       "role": "construction",
+       "statement": "Pull-back and restriction."
+      }
+     ],
+     "tests": [
+      {
+       "name": "subadditivity_strict",
+       "kind": "computation",
+       "statement": "rank((1)) + rank((−1)) = 2 > rank(0) = 0."
+      },
+      {
+       "name": "entry_bound",
+       "kind": "computation",
+       "statement": "rank of the 2 × 2 matrix of ones is 1 ≤ 4."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "OneSidedFunctional.equivTwoSided",
+     "statement": "For every preorder T, N ↦ ((b, a, m) ↦ N(a, m)) is a bijection from one-sided functionals on T over R onto two-sided functionals on (T, point).",
+     "hypotheses": [
+      "T a preorder"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/TagPreorder.lean; SS/MeasuredSystems/PreorderMatrixRowFromRowsData.lean"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "target:7.1"
+     ],
+     "api": [
+      {
+       "name": "OneSidedFunctional.equivTwoSided",
+       "role": "construction",
+       "statement": "The bijection."
+      }
+     ],
+     "tests": [
+      {
+       "name": "discrete_naturals",
+       "kind": "computation",
+       "statement": "Σ_n n·rank(t_n) on ℕ ordered by equality is two-sided on (ℕ, point)."
+      },
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "On a point both are the one-label functionals."
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "TwoSidedFunctional.ultralimit",
+     "statement": "If N_σ are two-sided functionals on (P, Q) and 𝒰 an ultrafilter on the index set with each N_σ((d), (c), (1)) bounded on a member of 𝒰, then N(b, a, m) = lim_𝒰 N_σ(b, a, m) exists and is a two-sided functional.",
+     "hypotheses": [
+      "𝒰 an ultrafilter",
+      "boundedness of N_σ((d), (c), (1)) on a member of 𝒰"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/Reindex2.lean; TFR/Reindex.lean"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.2",
+      "mathlib:Ultrafilter",
+      "mathlib:isCompact_Icc",
+      "mathlib:IsCompact.ultrafilter_le_nhds"
+     ],
+     "api": [
+      {
+       "name": "TwoSidedFunctional.ultralimit",
+       "role": "construction",
+       "statement": "The limit functional."
+      }
+     ],
+     "tests": [
+      {
+       "name": "unbounded",
+       "kind": "non-example",
+       "statement": "N_n = n·rank on points with a nonprincipal ultrafilter: no limit."
+      },
+      {
+       "name": "principal",
+       "kind": "degenerate",
+       "statement": "Principal ultrafilter at σ₀ gives N_(σ₀)."
+      }
+     ]
+    },
+    {
+     "id": "7.5",
+     "kind": "theorem",
+     "name": "TwoSidedFunctional.transpose",
+     "statement": "N^T(b, a, m) = N(a, b, mᵀ) is a two-sided functional on (Q^op, P^op).",
+     "hypotheses": [
+      "N a two-sided functional on (P, Q)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/TagPreorder.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:7.1",
+      "target:7.2",
+      "mathlib:Matrix.transpose",
+      "mathlib:OrderDual"
+     ],
+     "api": [
+      {
+       "name": "TwoSidedFunctional.transpose",
+       "role": "construction",
+       "statement": "N^T."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rank_transpose",
+       "kind": "compatibility",
+       "statement": "Over a field on points, the transpose of rank is rank (Matrix.rank_transpose)."
+      },
+      {
+       "name": "op_needed",
+       "kind": "non-example",
+       "statement": "P = {0 < 1}, Q a point, N = rank of columns labelled 1: N^T((1), a, (1)) = 1 > 0 = N^T((0), a, (1)), so (row) fails on (Q, P)."
+      }
+     ]
+    },
+    {
+     "id": "7.6",
+     "kind": "definition",
+     "name": "TagFunctional",
+     "statement": "Tag(C) = C × ℝ with (c, h) ≤ (c′, h′) iff c = c′ and h ≤ h′. A tag functional for (C, D) is a two-sided functional on (Tag(C), Tag(D)); the exponential shift law: raising column labels by u multiplies N by e^u, raising row labels by u multiplies it by e^(−u). N′(b, a, m) = N(−a, −b, mᵀ) is a tag functional for (D, C), with the shift law if N has it.",
+     "hypotheses": [
+      "C, D sets"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/TagPreorder.lean"
+     },
+     "prerequisites": [
+      "target:7.2",
+      "target:7.5"
+     ],
+     "api": [
+      {
+       "name": "Tag",
+       "role": "definition",
+       "statement": "The preorder Tag(C)."
+      },
+      {
+       "name": "Tag.raise",
+       "role": "definition",
+       "statement": "Raising by u."
+      },
+      {
+       "name": "Tag.neg",
+       "role": "definition",
+       "statement": "−(c, h) = (c, −h), order-reversing."
+      },
+      {
+       "name": "TagFunctional.ShiftLaw",
+       "role": "definition",
+       "statement": "The exponential shift law."
+      },
+      {
+       "name": "TagFunctional.swap",
+       "role": "construction",
+       "statement": "N′, with the shift law preserved."
+      }
+     ],
+     "tests": [
+      {
+       "name": "integral_witness",
+       "kind": "computation",
+       "statement": "On Tag(point) = ℝ, N(b, a, m) = ∫∫ rank_K(m_(y,x)) e^(x−y) dx dy has the shift law; N((0), (0), (1)) = 1, N((0), (1), (1)) = e, N((1), (0), (1)) = e^(−1); N′((d), (c), (1)) = e^(c−d)."
+      },
+      {
+       "name": "rank_no_shift",
+       "kind": "non-example",
+       "statement": "rank ignoring labels is a tag functional without the shift law."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Realisation of two-sided functionals",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "construction",
+     "name": "auxPreorder",
+     "statement": "For finite P, Q and N two-sided: Aux = pairs (v ∈ R^P, π a Q × P matrix), τ ≤ τ′ iff v′f = v and π′f = gπ for label-increasing f, g; greatest element (1, 0). With Π(τ) block-diagonal and E(τ, t) the matrix with entries t_ki·v(τ_i)_c, L(τ, t) = N([Π(τ); E(τ, t)]) − N(Π(τ)) is a one-sided functional on Aux.",
+     "hypotheses": [
+      "P, Q finite preorders",
+      "N a two-sided functional on (P, Q)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/Length.lean; TFR/ElimBound.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:6.1",
+      "target:7.1",
+      "target:7.2"
+     ],
+     "api": [
+      {
+       "name": "AuxLabel",
+       "role": "definition",
+       "statement": "The preorder of pairs (v, π)."
+      },
+      {
+       "name": "AuxLabel.top",
+       "role": "lemma",
+       "statement": "(1, 0) is greatest, via f = diag(v), g = 0."
+      },
+      {
+       "name": "auxLength",
+       "role": "definition",
+       "statement": "L(τ, t)."
+      },
+      {
+       "name": "TwoSidedFunctional.exchange_le",
+       "role": "lemma",
+       "statement": "N([p; mf]) + N(p′) ≤ N(p) + N([p′; m]) for label-increasing f, g with p′f = gp."
+      },
+      {
+       "name": "auxLength_isOneSided",
+       "role": "lemma",
+       "statement": "L is a one-sided functional."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rank_points",
+       "kind": "computation",
+       "statement": "P, Q points, N = rank: L(⊤, (1)) = 1."
+      },
+      {
+       "name": "empty_columns",
+       "kind": "degenerate",
+       "statement": "P empty: L ≡ 0."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "TwoSidedFunctional.exists_realisation_finite",
+     "statement": "For finite P, Q there are a finite-mass system M (module in the largest universe of R, P and Q) and monotone U : P → Sub(1), K : Q → Sub(1) with rel(q[U∘a], {x : p_k·x ∈ K(b_k) ∀k}) = N(b, a, pq); the mass is N(id_Q, id_P, J).",
+     "hypotheses": [
+      "P, Q finite preorders",
+      "N a two-sided functional"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/Matrix.lean; TFR/TagPreorder.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:6.6",
+      "target:8.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [
+      {
+       "name": "auxLength_key_identity",
+       "role": "lemma",
+       "statement": "L(e_a ⊔ σ_b, [t 1]) = N(b, a, t) + L(σ_b, 1)."
+      },
+      {
+       "name": "TwoSidedFunctional.exists_realisation_finite",
+       "role": "lemma",
+       "statement": "The realisation, of mass N(id_Q, id_P, J)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_coordinate",
+       "kind": "computation",
+       "statement": "rel(Σ_i U(a_i), ⋂_k K(b_k)) = N(b, a, J); rel(U(c), K(d)) = N((d), (c), (1))."
+      },
+      {
+       "name": "empty_labels",
+       "kind": "degenerate",
+       "statement": "P or Q empty: mass 0, zero system."
+      },
+      {
+       "name": "rank_points",
+       "kind": "computation",
+       "statement": "N = rank on points: mass 1."
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "TwoSidedFunctional.exists_realisation",
+     "statement": "For every two-sided functional N on (P, Q) over R there are a complete strict measured system M (module in the largest universe of R, P and Q) and monotone U : P → Sub(1), K : Q → Sub(1) with rel(q[U∘a], p⁻¹(1[K∘b])) = N(b, a, pq) for all a, b, p, q. Conversely, in every measured system with monotone U, K and rel(U(c), K(d)) < ∞, N(b, a, m) = rel(m[U∘a], 1[K∘b]) is a two-sided functional.",
+     "hypotheses": [
+      "P, Q preorders",
+      "N a two-sided functional on (P, Q) over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/HcolsMatrix.lean; TFR/MvPolynomialIdentity.lean; SS/FiniteMassSystems/AppUltrafilter.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:5.4",
+      "target:7.2",
+      "target:8.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.5",
+      "mathlib:Ultrafilter",
+      "mathlib:Ultrafilter.of",
+      "mathlib:Filter.atTop"
+     ],
+     "api": [
+      {
+       "name": "TwoSidedFunctional.exists_realisation",
+       "role": "lemma",
+       "statement": "The realisation."
+      },
+      {
+       "name": "TwoSidedFunctional.ofRel",
+       "role": "construction",
+       "statement": "The converse: rel(m[U∘a], 1[K∘b]) as a two-sided functional."
+      },
+      {
+       "name": "rel_directSum",
+       "role": "lemma",
+       "statement": "rel(A ⊕ A′, D ⊕ D′) = rel(A, D) + rel(A′, D′) in every measured system."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rank_points",
+       "kind": "computation",
+       "statement": "N = rank: W = K, U = W, K = 0, rel(qK^ι, ker p) = rank(pq)."
+      },
+      {
+       "name": "empty_index",
+       "kind": "degenerate",
+       "statement": "κ empty or μ empty: both sides 0."
+      },
+      {
+       "name": "finiteness_needed",
+       "kind": "non-example",
+       "statement": "K[x] with U = W, K = 0: rel(W, 0) = ∞."
+      },
+      {
+       "name": "bivariant_sylvester",
+       "kind": "compatibility",
+       "statement": "Comparison with bivariant Sylvester module rank functions (Li21 Definition 3.1, Theorem 3.3)."
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "theorem",
+     "name": "OneSidedFunctional.exists_relative_realisation",
+     "statement": "For every preorder T and one-sided functional N over R there are a complete strict measured system, a monotone U : T → Sub(1) and K ∈ Sub(1) with rel(t[U∘a], K^κ) = N(a, t).",
+     "hypotheses": [
+      "T a preorder",
+      "N a one-sided functional on T over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/HcolsMatrix.lean"
+     },
+     "prerequisites": [
+      "target:7.3",
+      "target:8.3"
+     ],
+     "api": [
+      {
+       "name": "OneSidedFunctional.exists_relative_realisation",
+       "role": "lemma",
+       "statement": "The relative realisation."
+      }
+     ],
+     "tests": [
+      {
+       "name": "discrete_naturals",
+       "kind": "computation",
+       "statement": "Σ_n n·rank(t_n) on ℕ: rel(U(n), K) = n, unbounded, so not of finite mass."
+      },
+      {
+       "name": "rank_point",
+       "kind": "compatibility",
+       "statement": "rank on a point: W = K, U = W, K = 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Shift-preorder functionals",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "ShiftPreorderFunctional",
+     "statement": "A shift-preorder functional on T over R: base tag o, maps sh_ϑ (ϑ ∈ ℝ), reals r_φ(v, l), with o_φ = sh_(−φ)(o) and (s1) sh_ϑ monotone, (s2) sh_σ∘sh_ϑ ≈ sh_(ϑ+σ), (s3) sh_0 ≤ id, (s4) id ≤ sh_ϑ for ϑ ≥ 0, (r1) empty columns give 0, (r2) r_φ′([v 1], l ⊔ c_φ) = r_φ(v, l) + card(ρ)·(φ′ − φ) for φ ≤ φ′, (r3) r_(φ−ϑ)(v, sh_ϑ∘l) = r_φ(v, l), (r4) diag additivity, (r5) r_φ(vq, l′) ≤ r_φ(v, l) for q label-increasing from l′ to l, (r6) r_φ(pv, l) ≤ r_φ(v, l), (r7) triangular superadditivity, (r8) r_φ((1), (x)) → 0 as φ → −∞.",
+     "hypotheses": [
+      "T a preorder",
+      "R a commutative ring (ℤ for the consumers)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/ShiftPreorder.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Filter.Tendsto",
+      "mathlib:Filter.atBot"
+     ],
+     "api": [
+      {
+       "name": "ShiftPreorderFunctional",
+       "role": "definition",
+       "statement": "The structure."
+      },
+      {
+       "name": "ShiftPreorderFunctional.level",
+       "role": "definition",
+       "statement": "o_φ = sh_(−φ)(o)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "real_line",
+       "kind": "computation",
+       "statement": "T = ℝ, o = 0, sh_ϑ = +ϑ, r_φ(v, l) = ∫_(−∞)^φ rank_K(v_x) dx: r_φ((1), (x₀)) = max(0, φ + x₀), r_1((1), (0)) = 1, r_(−1)((1), (0)) = 0."
+      },
+      {
+       "name": "sign_of_level",
+       "kind": "non-example",
+       "statement": "Labelling by sh_φ(o) instead of o_φ would give max(0, φ′ + φ) = 3 ≠ 1 for φ = 1, φ′ = 2."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "ShiftPreorderFunctional.laws",
+     "statement": "r_φ(v, l) ≥ 0 and r_φ(0, l) = 0; r_φ(v_f, l′) ≤ r_φ(v, l) when l′_j ≤ l_f(j), with equality for f onto and l′ = l∘f; equivalent tags give equal values; o_φ′ ≤ o_φ for φ ≤ φ′.",
+     "hypotheses": [
+      "a shift-preorder functional on T"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/Below.lean; TFR/ShiftPreorder.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:9.1"
+     ],
+     "api": [
+      {
+       "name": "ShiftPreorderFunctional.nonneg",
+       "role": "lemma",
+       "statement": "r ≥ 0."
+      },
+      {
+       "name": "ShiftPreorderFunctional.zero",
+       "role": "lemma",
+       "statement": "r_φ(0, l) = 0."
+      },
+      {
+       "name": "ShiftPreorderFunctional.reindex_le",
+       "role": "lemma",
+       "statement": "Column reindexing."
+      },
+      {
+       "name": "ShiftPreorderFunctional.congr_equiv",
+       "role": "lemma",
+       "statement": "Equivalent tags."
+      },
+      {
+       "name": "ShiftPreorderFunctional.level_anti",
+       "role": "lemma",
+       "statement": "o_φ decreasing."
+      }
+     ],
+     "tests": [
+      {
+       "name": "equivalent_levels",
+       "kind": "non-example",
+       "statement": "If o_φ ≈ o_φ″ with φ < φ″ (e.g. T a point) no functional exists: φ′ − φ = φ′ − φ″."
+      },
+      {
+       "name": "real_line_levels",
+       "kind": "computation",
+       "statement": "In the example of 9.1, o_φ = −φ decreases."
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "ShiftPreorderFunctional.exists_level_realisation",
+     "statement": "For finite 𝓛 ⊆ T and real n there are a finite-mass system M (module in the larger universe of R and T) and monotone U : T → Sub(1) with rank(v[U∘l]) = r_n(v, l) when 𝓛 ≠ ∅ and every l_i lies below 𝓛, and rel(v[U∘l], U(o_φ)^ρ) = r_φ(v, l) when φ ≤ n and o_φ and every l_i lie below 𝓛.",
+     "hypotheses": [
+      "a shift-preorder functional on T over R",
+      "𝓛 finite",
+      "n ∈ ℝ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/Below.lean; TFR/RelEqENNReal.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:6.6",
+      "target:9.1",
+      "target:9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "mathlib:WithTop"
+     ],
+     "api": [
+      {
+       "name": "ShiftPreorderFunctional.levelFunctional",
+       "role": "construction",
+       "statement": "The one-sided functional r_n(t̃, ã) on T ∪ {⊤}."
+      },
+      {
+       "name": "ShiftPreorderFunctional.exists_level_realisation",
+       "role": "lemma",
+       "statement": "The level realisation."
+      }
+     ],
+     "tests": [
+      {
+       "name": "real_line_level",
+       "kind": "computation",
+       "statement": "Example of 9.1 with 𝓛 = {0}, n = 1: rank U(0) = 1, rank U(−1) = 0."
+      },
+      {
+       "name": "empty_columns",
+       "kind": "degenerate",
+       "statement": "κ empty, ρ a point: rel(0, U(o_φ)) = 0 = r_φ(empty)."
+      }
+     ]
+    },
+    {
+     "id": "9.4",
+     "kind": "theorem",
+     "name": "ShiftPreorderFunctional.exists_realisation",
+     "statement": "There are a complete strict measured system M over R (module in the larger universe of R and T) and monotone U : T → Sub(1) with rel(v[U∘l], U(o_φ)^ρ) = r_φ(v, l) for all φ, v, l.",
+     "hypotheses": [
+      "a shift-preorder functional on T over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/MonoLevel.lean; SS/FiniteMassSystems/AppUltrafilter.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:5.4",
+      "target:9.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.5",
+      "mathlib:Ultrafilter",
+      "mathlib:Ultrafilter.of",
+      "mathlib:Filter.atTop"
+     ],
+     "api": [
+      {
+       "name": "ShiftPreorderFunctional.exists_realisation",
+       "role": "lemma",
+       "statement": "Realisation at all levels."
+      }
+     ],
+     "tests": [
+      {
+       "name": "real_line_rel",
+       "kind": "computation",
+       "statement": "Example of 9.1: rel(U(0), U(−1)) = 1, rel(U(0), U(1)) = 0."
+      },
+      {
+       "name": "infinite_mass",
+       "kind": "non-example",
+       "statement": "Example of 9.1: rel(O_φ, O_φ′) = φ′ − φ is unbounded, so M is not of finite mass."
+      }
+     ]
+    },
+    {
+     "id": "9.5",
+     "kind": "theorem",
+     "name": "ShiftPreorderFunctional.realisation_laws",
+     "statement": "In every realisation as in 9.4, with O_φ = U(o_φ): O_φ decreases; rel(O_φ^ρ, O_φ′^ρ) = card(ρ)·(φ′ − φ) and rel(v[U∘l] + O_φ^ρ, O_φ′^ρ) = r_φ(v, l) + card(ρ)·(φ′ − φ) for φ ≤ φ′; rel(U(x), O_φ) → 0 as φ → −∞; equivalent tags have equal images.",
+     "hypotheses": [
+      "(M, U) a realisation as in 9.4"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/IsomRelIdentity.lean; TFR/ShiftPreorder.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.2",
+      "target:9.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [
+      {
+       "name": "realisation_level_anti",
+       "role": "lemma",
+       "statement": "O_φ decreasing."
+      },
+      {
+       "name": "realisation_rel_levels",
+       "role": "lemma",
+       "statement": "rel(O_φ^ρ, O_φ′^ρ) = card(ρ)·(φ′ − φ)."
+      },
+      {
+       "name": "realisation_rel_add_levels",
+       "role": "lemma",
+       "statement": "The shifted formula."
+      },
+      {
+       "name": "realisation_tendsto",
+       "role": "lemma",
+       "statement": "rel(U(x), O_φ) → 0."
+      },
+      {
+       "name": "realisation_congr",
+       "role": "lemma",
+       "statement": "Equivalent tags."
+      }
+     ],
+     "tests": [
+      {
+       "name": "real_line_levels",
+       "kind": "computation",
+       "statement": "Example of 9.1, ρ a point: rel(O_0, O_1) = 1, rel(U(x), O_φ) = max(0, φ + x)."
+      },
+      {
+       "name": "equal_levels",
+       "kind": "degenerate",
+       "statement": "φ = φ′: both formulas reduce to 9.4 and 0."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "1.2",
+    "9.1",
+    "9.2",
+    "9.3",
+    "9.4",
+    "10.1",
+    "10.2",
+    "10.3",
+    "11.1",
+    "11.2",
+    "11.3",
+    "11.5",
+    "11.6",
+    "12.3"
+   ],
+   "what": "Rank distance (1.2); submodule systems, direct sums, products, powers, column images, morphisms and generated families with the normal form 9.4(a) and the least system 9.4(b) (9.1-9.4); measured, complete, strict and finite-mass systems with axioms (i)-(iv), the derived inequalities, rank-nullity and rd = rel + rel (10.1-10.3); separation (11.3), products of measured systems over an ultrafilter (11.5(a), hypothesis satisfied when every factor is complete), completion (11.6); sub-quotients (12.3). Earlier in the merge order. Its routes for 11.2 (used through 11.3) and the diagonal choice of 11.5(a) are outlined; 6.6, 6.7, 8.2-8.4 and 9.3-9.5 rest on those statements, and on 5.4, which reads from the outlines of 11.1-11.2, 11.5(a) and 11.6 the universes of the modules they build (a statement belonging in Layer 11 there)."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RealisationOfMatrixRankFunctionalsPartII",
+   "what": "Planned, not stated. Would realise shift-preorder functionals by closed systems over ℤ, with log indices of lattice words and dense generation. Consumers' numbering -> here: Notation -> 1.1-1.3; §5, §5 Checks -> 9.1-9.2; §5(c) -> 9.4; §6, §6(a) -> 2.1-2.2; §6(b) -> 2.3; §6(f) -> 3.4."
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModelsPartII",
+   "what": "Planned, not stated. Its shift-preorder functional from column functionals (§5 -> 9.1-9.2, §5(c) -> 9.4) and dense generation (§6(f) -> 3.4); its rigidity route could cite 2.3, 3.1 and 3.2 instead of re-deriving them from ContinuousRankLatticesAndFiltrations 9.4."
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModels",
+   "what": "Planned, not stated. Could cite 1.3 for its column span cs_v(U) of one-coordinate subspaces."
+  }
+ ],
+ "gaps": []
+}
