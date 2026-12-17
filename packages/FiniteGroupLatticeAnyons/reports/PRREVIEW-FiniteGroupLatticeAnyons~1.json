@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteGroupLatticeAnyons~1",
+  "head": "d9e233c66d427a75b96d8386ac3b76920b3b8f16",
+  "pr": 6729,
+  "folder": "FiniteGroupLatticeAnyons",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "All ten sampled sections checked against Kitaev quant-ph/9707021 at formulas (1)-(59); S3, C2 and C3 Checks recomputed; six supplier citations resolved on main; Mathlib centre and Tau Ceti QuantumSpin declarations opened at the pins; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry only, both theorems close by simp on a probe copy. One finding: the tau of 3.1 is stated as a functional on the ribbon algebra, for which the integral identities fail.",
+  "text": "b090708f42128428",
+  "supplier_gaps": "add"
+ }
+}
