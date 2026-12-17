@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldArithmeticPartII~16",
+  "head": "abaf36a7882c3d56fa76388495e9b85cd8350eda",
+  "pr": 6714,
+  "folder": "FunctionFieldArithmeticPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since 4600424. Checked the four changed passages (10.14 sentence and Needs line, Layer 10 Dependencies, FunctionFieldArithmetic supplier note), FunctionFieldArithmetic 4.11 at this head, and the affected 10.17; recomputed the split, inert and ramified values on s^2=t over F_3 and the reciprocity products on three principal ideles; YZ19 A.3.4 and Proposition A.12 read at p. 525. None of the 15 seeded sample targets lies in changed or affected text. Automatic checks all pass (five inherited gaps reported as one untouched-text correction); dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only. The description's correction sentences describe the branch tip a028666, which leaves this folder unchanged.",
+  "text": "151aa11e40a13ec0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "abaf36a7882c3d56fa76388495e9b85cd8350eda",
+   "head": "b30ba5f5d2704e9bbb0ae0279eed7dcc176258ee",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "FunctionFieldArithmeticPartII"
+   ],
+   "corrections": true,
+   "onto": "a028666059b4c6a5452f33fa4b33d92ab96752ac"
+  }
+ }
+}
