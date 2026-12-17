@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealisationOfMatrixRankFunctionals~1",
+  "head": "25af71ad2c64a1c096ab1cb35c8447f688b034dc",
+  "pr": 7014,
+  "folder": "RealisationOfMatrixRankFunctionals",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Seeded sample of 15 targets (1.3, 2.2, 3.4, 4.1, 4.2, 5.1, 5.2, 5.3, 6.1, 7.1, 7.3, 7.5, 7.6, 8.1, 9.2) checked against AAC26 at commit 91ea0fd (20 files) and Li21 Definitions 2.2, 3.1, Theorems 2.4, 3.3 (arXiv v2); adversarial table of 32 rows with computed values, including headlines 6.3, 6.4(b), 6.6, 8.2, 8.3, 9.4; 51 supplier citations to 13 sections of ContinuousRankLatticesAndFiltrations resolved; downstream-use check of 9.4 (R = Z), 6.6 and 8.3 with probe statements elaborated; Suggested.lean elaborates with sorry warnings only, #check of 16 declarations matches the README, one-tactic probes on 7 theorems all fail; depcheck 0 problems; no change outside the folder; overlap check against #6941 and #7002, nothing shared; corrections: locators of 7.6 and 9.2, and the route sentence of the description.",
+  "text": "d39c6bced6b0e413",
+  "supplier_gaps": "add"
+ }
+}
