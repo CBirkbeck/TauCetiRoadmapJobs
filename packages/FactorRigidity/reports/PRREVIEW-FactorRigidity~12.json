@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FactorRigidity~12",
+  "head": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+  "pr": 7026,
+  "folder": "FactorRigidity",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 161 changed lines since 3102341. Checked: every passage the diff changes (overview sentence, 3.1, 3.2, 3.3 bullet, 3.4 locator, 4.1, 8.1, Tau Ceti and AmenableGroups contract rows, Suggested.lean); every Tau Ceti name on the new In Tau Ceti lines elaborated at the pin; seeded-sample targets in changed passages (3.1, 3.3, 3.4, 4.1, 8.1) against Anantharaman-Popa (author's page) and Popa Strong rigidity I (arXiv v13); supplier citations of changed sections on main; record audit against the merge base (no layer, item, Check or tag lost); description against the head and the part pull request's files; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with one sorry warning; probe shows primeness of L(F_n) statable at the pins (C01, predates the change). Previous review's C02 repaired, N01 and N02 carried.",
+  "text": "c2357fddfa27d55f",
+  "supplier_gaps": "add"
+ }
+}
