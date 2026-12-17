@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialsOverFiniteFields~3",
+  "head": "8ddf6afa254011b9b2f613c2600f9cbab5518f69",
+  "pr": 7045,
+  "folder": "PolynomialsOverFiniteFields",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 7b4b437. Checked: the repointed Scope citation against PolynomialGaloisGroupsPartIII 7.2 at this head and SolvingPolynomialEquationsByRadicals 7.2 at the merge base (statement identical); citations of the deleted roadmap on main and at the open heads (only this README, now repointed, and #5417's copy of main's line); the previous review (no remarks to repair); depcheck 39 roadmaps, 129 edges, 0 problems; elaboration 37 sorry warnings and no errors; adversarial rows for 7.2, 6.1 and 3.3. The seeded sample lies in untouched text and was not re-read (no legal copies). Automatic checks: the Fintype rule (sums over K need Fintype) and the outside-folder rule (deletion of SolvingPolynomialEquationsByRadicals, sent to the human reviewers) were set aside. One untouched-text correction: the Dickson identity of 3.3 is renamed and moved at the Tau Ceti pin.",
+  "text": "fef59f0909dcda8b",
+  "supplier_gaps": "add"
+ }
+}
