@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~51",
+  "head": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+  "pr": 7026,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 3102341. The one change adds ArithmeticGaloisRepresentations §5.13a to the citation of §3.8's descent clause; §5.13a's coefficient-extension invariance supplies the geometric case. Checked: the five supplier citations of §3.8 (AGR §§1.5, 2.2, 2.10, 5.13a; ReductiveGroups Layer 1) on main and at head; the Milne Cor. 4.13 and Thm. 4.14 locator (pp. 88-89) on the changed line; the record against the merge base (10 layers, none removed or retitled); overlaps (#6712 identical; #4629's conflict is the same as its conflict with main); the dependency check (0 problems); elaboration of Suggested.lean (sorry warning only); all automatic checks passed. The seeded sample lies outside the changed text.",
+  "text": "c2357fddfa27d55f",
+  "supplier_gaps": "add"
+ }
+}
