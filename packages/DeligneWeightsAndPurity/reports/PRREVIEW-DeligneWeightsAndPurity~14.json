@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeligneWeightsAndPurity~14",
+  "head": "b8ec068bd6f8988937079804f8d54a1a8348b734",
+  "pr": 6636,
+  "folder": "DeligneWeightsAndPurity",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since b8ec3cd; this round checked the pull request's title and description against the head: 20 roadmap folders changed, this folder's change is the NewtonPolygons citation of 5.13 (3 insertions, 3 deletions, one supplier-contract heading retitled, 11 layers kept, no Lean declaration changed), nothing changed outside the pull request's folders; NewtonPolygons 0.1 and 0.6 resolved on main; description sentences on PadicHodgeTheory 8.4 and FiniteFlatGroups R07.4.3 checked against the head, goal counts not recomputable; previous review had no finding; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 5 sorry warnings and no error; seeded sample falls in no changed passage",
+  "text": "d0a9e0c6214ad336",
+  "supplier_gaps": "add"
+ }
+}
