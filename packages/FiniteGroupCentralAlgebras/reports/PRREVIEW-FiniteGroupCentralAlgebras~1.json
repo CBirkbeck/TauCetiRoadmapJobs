@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteGroupCentralAlgebras~1",
+  "head": "cc4684538f038c84e6f11c8c122de401e357fe11",
+  "pr": 6691,
+  "folder": "FiniteGroupCentralAlgebras",
+  "date": "2026-12-17",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. All six sampled targets (0.1, 0.2, 1.1, 1.2, 2.1, 2.2) checked against Davydov arXiv:0908.1044 at 14 numbered statements; every identity, Check and the S3 values recomputed (adversarial table). 12 supplier citations resolved on main; dependency check clean (0 problems). The one failed automatic check (no Suggested.lean in the folder) is real and is R01. Mathlib and Tau Ceti carriers opened at the pins; a scratch definition of the commuting-pair character elaborated. EGNO section headings and 8.27.11 read; Willerton has no locator to check. Five source errata recorded.",
+  "text": "8a28ad2f5200b90b",
+  "supplier_gaps": "add"
+ }
+}
