@@ -10,7 +10,7 @@ The headline statements:
 - *Modularity of flattening ranks.* If X ⪯₂ Y for tensors with dyadic entries, the flattening rank of X across every cut is at most that of Y.
 - *Forced values.* A local price for v at width W gives a matrix at two sites a ≠ b the value soft_g of log₂ of the absolute values of its elementary divisors over the valuation ring, with g = W({a, b}).
 - *Product-formula bounds.* Let H be a local price for the trivial absolute value of a number field K. Every choice of samples P_v of H at exponents t_v > 0, at the places v of a finite set s of finite places, gives Σ_(v∈s) n_v(P_v(M) − H(M))/t_v + arch(M) ≥ (1/2)·log₂ r for every nonzero integral matrix M of rank r at two sites; for one exponent t this is Σ_(v∈s) n_v(P_v(M) − H(M)) + t·arch(M) ≥ (t/2)·log₂ r. H has the archimedean obstruction on such matrices and satisfies the height inequality there with the bound (1/2)·log₂ r.
-- *Cut prices.* g·log₂ of the flattening rank across a fixed set of sites is a local price for the trivial absolute value at the cut width, and it has samples at every finite place and every exponent, built from the elementary divisors of flattenings.
+- *Cut prices.* g·log₂ of the flattening rank across a fixed set of sites, with the value −∞ at zero tensors, is a local price for the trivial absolute value at the cut width, and it has samples at every finite place and every exponent, built from the elementary divisors of flattenings.
 
 No geometric price is constructed below, and samples are constructed only for the cut prices.
 
@@ -175,12 +175,12 @@ Let R_v be reals indexed by the places of K, zero at almost all v, with 2^(R_v) 
 
 then some a ∈ K^× has |a|_v ≤ 2^(R_v) at every place v. Locator: Cassels1967 §§13–15 (the adelic Minkowski lemma; background). With > in place of ≥ this is the last item of GlobalFields 4.2, applied to the idele whose normalised absolute value at v is 2^(R_v·n_v·[K:ℚ]) and read with D_K = |d_K| for a number field (an earlier item of GlobalFields 4.2); GlobalFields 3.3 has the lemma with an unspecified constant. 2.3 adds the case of equality (step 4) and a route through Mathlib's Minkowski bound for ideals (steps 1–3).
 
-*Needs:* 2.1; Mathlib `NumberField.mixedEmbedding.exists_ne_zero_mem_ideal_lt`, `NumberField.mixedEmbedding.minkowskiBound`, `NumberField.mixedEmbedding.convexBodyLT_volume`, `NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis`, `FractionalIdeal.absNorm`.
+*Needs:* 2.1; Mathlib `NumberField.mixedEmbedding.exists_ne_zero_mem_ideal_lt`, `NumberField.mixedEmbedding.minkowskiBound`, `NumberField.mixedEmbedding.convexBodyLT_volume`, `NumberField.mixedEmbedding.volume_fundamentalDomain_fractionalIdealLatticeBasis`, `NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis`, `FractionalIdeal.absNorm`.
 
 Route:
 
 1. The finite conditions say that a lies in the fractional ideal 𝔞 = Π_v 𝔭_v^(k_v), where k_v = −[K_v : ℚ_p]·R_v/log₂ N(𝔭_v) is an integer by the value-group hypothesis. So N(𝔞) = 2^(−[K:ℚ]·Σ_(v∤∞) n_v R_v).
-2. The box at infinity, |σ_w(a)| < 2^(R_w), has volume 2^(r₁)·π^(r₂)·2^([K:ℚ]·Σ_(w|∞) n_w R_w) (`convexBodyLT_volume`). The fundamental domain of 𝔞 has volume 2^(−r₂)·|d_K|^(1/2)·N(𝔞) (`volume_fundamentalDomain_latticeBasis`), and `minkowskiBound` multiplies it by 2^[K:ℚ].
+2. The box at infinity, |σ_w(a)| < 2^(R_w), has volume 2^(r₁)·π^(r₂)·2^([K:ℚ]·Σ_(w|∞) n_w R_w) (`convexBodyLT_volume`). The fundamental domain of 𝔞 has volume N(𝔞) times that of O_K (`volume_fundamentalDomain_fractionalIdealLatticeBasis`), which is 2^(−r₂)·|d_K|^(1/2) (`volume_fundamentalDomain_latticeBasis`), and `minkowskiBound` multiplies it by 2^[K:ℚ].
 3. Since [K : ℚ] − r₁ − r₂ = r₂, the condition of `exists_ne_zero_mem_ideal_lt` reads (2/π)^(r₂)·|d_K|^(1/2) < 2^([K:ℚ]·Σ_v n_v R_v), the strict form of the hypothesis.
 4. For the closed bound, raise every R_w at infinity by 1/m. The solutions a_m lie in the finite set of points of 𝔞 in a fixed bounded box, so one of them occurs for infinitely many m and satisfies the closed bounds.
 
@@ -259,7 +259,7 @@ Proved here:
 
 - (a) *Divisible minors.* Let p ≥ 2, b ≥ 0, q ≥ 1 and R ≥ 0 be integers, Z₀ ∈ p^(−b)·M_s(ℤ) of rank at most R, and G₀ ∈ p^q·M_s(ℤ). Then det(Z₀ + G₀) ∈ p^(q(s−R)−bR)·ℤ.
 - (b) *Unit determinants.* A square matrix over ℤ[i] that is congruent to the identity modulo 2 has a nonzero determinant, of absolute value at least 1. If an N × N complex matrix A is Z + E with rank Z ≤ k ≤ N, then |det A| ≤ ‖A‖^k·‖E‖^(N−k) in spectral norms; so ‖A‖^k·‖E‖^(N−k) ≥ 1 when |det A| ≥ 1.
-- (c) *Frobenius norm and determinant.* An r × r complex matrix B satisfies ‖B‖_F ≥ √r·|det B|^(1/r).
+- (c) *Frobenius norm and determinant.* An r × r complex matrix B with r ≥ 1 satisfies ‖B‖_F ≥ √r·|det B|^(1/r).
 
 No published source is cited for these statements, which are standard consequences of the cited library facts. The proof of ATG Theorem 2.1 (p. 6) uses (a), and it bounds a minor above by the root mean square of its singular values, which is (c).
 
@@ -307,7 +307,7 @@ Route: across a cut A, after deleting zero rows and columns and permuting, the f
 ### 3.5 Sharpness and the role of b
 
 - (a) For m dividing N, the block-diagonal matrix Z with N/m blocks (p^(q(i−j)))_(i,j<m) has rank N/m, lies in p^(−q(m−1))·M_N(ℤ), and I_N − Z is the sum of a matrix in p^q·M_N(ℤ) and a matrix with entries of absolute value at most p^(−q). As q → ∞ the bound of 3.3(a) tends to N/m.
-- (b) For every c ≥ 1 and N, the rank-one matrix (p^(c(i−j)))_(i,j<N) has the entry 1 at (i, i), a multiple of p^c at (i, j) for i > j, and an entry of absolute value at most p^(−c) at (i, j) for i < j. So no lower bound on R that ignores b holds.
+- (b) For every c ≥ 1 and N ≥ 1, the rank-one matrix (p^(c(i−j)))_(i,j<N) has the entry 1 at (i, i), a multiple of p^c at (i, j) for i > j, and an entry of absolute value at most p^(−c) at (i, j) for i < j. So no lower bound on R that ignores b holds.
 
 Locator: ATG, the example after Theorem 6.1 (p. 19), is (b) with p replaced by a power.
 
@@ -318,7 +318,7 @@ Routes: by inspection. In (a), the entries below the diagonal of each block are 
 **Checks.**
 
 - For p = 2, m = 2, N = 8 and q = 40, ‖E‖_F² = 4·2^(−80), so ε = 2^(−40)/√2 and the bound of 3.3(b) is (1 − ε²)·8·(40 − log₂(1 + ε/√(1 − ε²)))/80, which equals the rank 4 to four decimals.
-- In (b), Z lies in p^(−c(N−1))·M_N(ℤ), so b = c(N − 1) and q + b = cN. When ε₁ = Σ_(k=1)^(N−1) (N − k)·p^(−ck) < 1, the bound of 3.3(a) is (cN − ε₁·log_p e)/(cN) < 1, consistent with rank 1.
+- In (b), Z lies in p^(−c(N−1))·M_N(ℤ), so b = c(N − 1) and q + b = cN. When ε₁ = Σ_(k=1)^(N−1) (N − k)·p^(−ck) < 1, the bound of 3.3(a) is (cN − ε₁·log_p e)/(cN) ≤ 1, consistent with rank 1. It is below 1 exactly when N ≥ 2, where ε₁ > 0 (≈ 0.639 for p = 2, c = 1 and N = 2, with ε₁ = 1/2); for N = 1 the matrix is (1), ε₁ = 0 and the bound is 1.
 
 ### Examples
 
@@ -715,7 +715,7 @@ Let F be a local price for v at width W on X.
 
 - (a) For a matrix M at two sites a ≠ b with elementary divisors d₁, …, d_r over O_v and g = W({a, b}), F(M) = soft_g(log₂ v(d₁), …, log₂ v(d_r)). For g > 0 this is g·log₂ Σ_i v(d_i)^(1/g).
 - (b) For a diagonal tensor D_S(c) on a nonempty finite S, F(D_S(c)) = soft_(W(S))(log₂ v(c₁), …, log₂ v(c_q)).
-- (c) For the trivial absolute value, F(M) = g·log₂ rank M, and F(D_S(c)) = W(S)·log₂ q when all c_j are nonzero.
+- (c) For the trivial absolute value, F(M) = g·log₂ rank M for M ≠ 0, and F(D_S(c)) = W(S)·log₂ q when q ≥ 1 and all c_j are nonzero.
 
 Locator: ACT, the paragraph before Theorem A.1 (p. 6), for the geometric value of a matrix, and the paragraph after it (p. 7) for the value of diag(1, p^m) at a finite place. Lean: `IsLocalPrice.apply_ofMatrix`, for (a), with the factorisation M = U·D·V of 10.1 as hypothesis.
 
@@ -782,7 +782,7 @@ Routes:
 
 ### 11.3 Diagonal tensors
 
-Let H be a local price for the trivial absolute value of K at width W on X, and S ⊆ X finite with two sites a ≠ b in S such that W(S) = W({a, b}). For a diagonal tensor T = D_S(c) with q nonzero integral entries c_j, H has the archimedean obstruction at T. It satisfies the height inequality at T with the bound (1/2)·log₂ q. For the width V₁ of ℝ², the condition W(S) = W({a, b}) says exactly that S lies on the segment [a, b].
+Let H be a local price for the trivial absolute value of K at width W on X, and S ⊆ X finite with two sites a ≠ b in S such that W(S) = W({a, b}). For a diagonal tensor T = D_S(c) with q ≥ 1 nonzero integral entries c_j, H has the archimedean obstruction at T. It satisfies the height inequality at T with the bound (1/2)·log₂ q. For the width V₁ of ℝ², the condition W(S) = W({a, b}) says exactly that S lies on the segment [a, b].
 
 *Needs:* 2.1, 10.2(c), 11.1, 11.2; SpectralPointsOfPlacedTensors 8.1 (V₁ is monotone, and its value on a triangle).
 
@@ -844,7 +844,7 @@ In the setting of 12.1, let s be a finite set of finite places of K, t_v > 0 for
 
 - ≥ 0 for nonzero integral T with all legs at one site;
 - ≥ (1/2)·log₂ r for nonzero integral matrices of rank r at two sites a ≠ b;
-- ≥ (1/2)·log₂ q for diagonal tensors D_S(c) with q nonzero integral c_j, on any nonempty finite S.
+- ≥ (1/2)·log₂ q for diagonal tensors D_S(c) with q ≥ 1 nonzero integral c_j, on any nonempty finite S.
 
 For one exponent t at every v ∈ s, multiplying by t gives Σ_(v∈s) n_v·(P_v(ιT) − H(ιT)) + t·arch(T) ≥ 0, ≥ (t/2)·log₂ r and ≥ (t/2)·log₂ q. No published source is cited; ACT Theorem A.1 (3) (p. 6) is an averaged analogue for the functionals it claims, not used. Lean: `sum_div_add_arch_ge_of_isSample`, for matrices.
 
@@ -917,7 +917,7 @@ This roadmap owns:
 
 Not in this roadmap, and treated in ArithmeticTensorPricesPartII: wires extracted from grids of triangle labels; the multiplicity obstruction; transitivity and duality of ⪯₂; the crossing rule against modular prices on four sites; block discounts on more than two points; tree decompositions; convexity and translation invariance of geometric prices; implications among the predicates of Layers 11 and 12; residue prices; field change; dual-test prices; point counts of adelic balls. Also not treated, and owned by no roadmap: the existence claims of ACT (its Theorem A.1 as a whole and its Lemma A.6) and the conditional theorems of ATG Sections 6–16. No geometric price is constructed here, so every statement about geometric prices holds as stated but may be vacuous. The proved cases of Layer 11 have instances, the cut prices of 8.4, and those of Layer 12 have the cut prices with the cut samples of 12.1.
 
-Roadmaps that use nearby words do not own these objects. GeometryOfNumbersAndQuadraticArithmetic 4.4 owns Banaszczyk's transference for lattices, and 1.2 is the weaker, elementary bound for subgroups that need not be discrete. DiophantineApproximationAndTranscendence 0.4 owns qualitative Kronecker approximation. Tau Ceti owns the dual of ℤ-submodules and the qualitative density criterion. StructuredBlockOperators and ReinforcementLearningConvergence use softmax functions on vectors, an object different from the soft maxima of 8.1. On nonempty real families and for w > 0, the soft maximum of 8.1 is the Tau Ceti log-sum-exp `TauCeti.softMaximum` at the scale (ln 2)/w, and its two bounds and its shift law are already in the library (cited in 8.1); this roadmap owns only the extension to entries −∞ and to w = 0 and the other laws of 8.1. GlobalFields 3.3 states the adelic Minkowski lemma with an unspecified constant and strong approximation for a general global field, and the last item of GlobalFields 4.2 states the lemma for the strict inequality with the constant (2/π)^(r₂)·D_K^(1/2), where D_K = |d_K| for a number field. 2.3 is the closed form of that bound for number fields, and 2.5 is strong approximation for number fields with explicit radii; both are proved from Mathlib and GlobalNumberFields without GlobalFields. SpectralPointsOfPlacedTensors 6.1 calls a number a width of a set of sites; the width functions of 8.4 are functions on finite sets.
+Roadmaps that use nearby words do not own these objects. GeometryOfNumbersAndQuadraticArithmetic 4.4 owns Banaszczyk's transference for lattices, and 1.2 is the weaker, elementary bound for subgroups that need not be discrete. DiophantineApproximationAndTranscendence 0.4 owns qualitative Kronecker approximation. Tau Ceti owns the dual of ℤ-submodules and the qualitative density criterion. StructuredBlockOperators and ReinforcementLearningConvergence use softmax functions on vectors, an object different from the soft maxima of 8.1. On nonempty real families and for w > 0, the soft maximum of 8.1 is the Tau Ceti log-sum-exp `TauCeti.softMaximum` at the scale (ln 2)/w, and its two bounds and its shift law are already in the library (cited in 8.1); this roadmap owns only the extension to entries −∞ and to w = 0 and the other laws of 8.1. GlobalFields 3.3 states the adelic Minkowski lemma with an unspecified constant and strong approximation for a general global field, and the last item of GlobalFields 4.2 states the lemma for the strict inequality with the constant (2/π)^(r₂)·D_K^(1/2), where D_K = |d_K| for a number field. 2.3 is the closed form of that bound for number fields, and 2.5 is strong approximation for number fields with explicit radii; both are proved from Mathlib, GlobalNumberFields and, for 2.5, GeometryOfNumbersAndQuadraticArithmetic 4.4, without GlobalFields. SpectralPointsOfPlacedTensors 6.1 calls a number a width of a set of sites; the width functions of 8.4 are functions on finite sets.
 
 Stated elsewhere and used here, not restated:
 
@@ -933,7 +933,7 @@ Stated elsewhere and used here, not restated:
 
 ### From Mathlib
 
-- `NumberTheory/NumberField/CanonicalEmbedding/ConvexBody.lean`: `NumberField.mixedEmbedding.exists_ne_zero_mem_ideal_lt` (strict box), `NumberField.mixedEmbedding.minkowskiBound`, `NumberField.mixedEmbedding.convexBodyLT_volume`, used in 2.3.
+- `NumberTheory/NumberField/CanonicalEmbedding/ConvexBody.lean`: `NumberField.mixedEmbedding.exists_ne_zero_mem_ideal_lt` (strict box), `NumberField.mixedEmbedding.minkowskiBound`, `NumberField.mixedEmbedding.convexBodyLT_volume`, `NumberField.mixedEmbedding.volume_fundamentalDomain_fractionalIdealLatticeBasis` (the factor N(𝔞)), used in 2.3.
 - `NumberTheory/NumberField/Discriminant/Basic.lean`: `NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis`, used in 2.3.
 - `MeasureTheory/Group/GeometryOfNumbers.lean`: `MeasureTheory.exists_pair_mem_lattice_not_disjoint_vadd` (Blichfeldt), `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure` (Minkowski), used in 1.2.
 - `MeasureTheory/Measure/Haar/InnerProductSpace.lean`: `OrthonormalBasis.measurePreserving_repr`, used in 1.2.

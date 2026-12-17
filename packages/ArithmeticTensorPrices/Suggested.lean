@@ -271,8 +271,9 @@ def rectDiagonal (m n : ℕ) {r : ℕ} (d : Fin r → K) : Matrix (Fin m) (Fin n
 value `v` of `K` at width `W`. If `M = U · D · V` with `U ∈ GL_m(O_v)`, `V ∈ GL_n(O_v)` and `D`
 the `m × n` matrix with diagonal `(d₁, …, d_r, 0, …, 0)`, `d_i ≠ 0`, then the matrix `M` at two
 sites `a ≠ b` has `F(M) = soft_g(log₂ v(d₁), …, log₂ v(d_r))` with `g = W {a, b}`. -/
-theorem IsLocalPrice.apply_ofMatrix {v : AbsoluteValue K ℝ} {W : Finset X → ℝ} {F : (S : Finset X) → CoordTensor K S → WithBot ℝ}
-    (hF : IsLocalPrice v W F) {a b : X} (hab : a ≠ b) {m n r : ℕ} (hrm : r ≤ m) (hrn : r ≤ n)
+theorem IsLocalPrice.apply_ofMatrix {v : AbsoluteValue K ℝ} {W : Finset X → ℝ}
+    {F : (S : Finset X) → CoordTensor K S → WithBot ℝ} (hF : IsLocalPrice v W F) {a b : X}
+    (hab : a ≠ b) {m n r : ℕ} (hrm : r ≤ m) (hrn : r ≤ n)
     (U : Matrix (Fin m) (Fin m) K) (V : Matrix (Fin n) (Fin n) K) (d : Fin r → K)
     (hU : (∀ i j, v (U i j) ≤ 1) ∧ v U.det = 1) (hV : (∀ i j, v (V i j) ≤ 1) ∧ v V.det = 1)
     (hd : ∀ i, d i ≠ 0) :
@@ -360,8 +361,9 @@ structure IsSample {A : Type*} [Field A] (ι : K →+* A)
   le : ∀ (S : Finset X) (T : CoordTensor A S), (∀ x, u (T.coeff x) ≤ 1) → P S T ≤ H S T
 
 /-- README 12.1, cut samples: for the cut price across `Y ⊆ X` with value `g ≥ 0` over a field `A`
-containing `K`, every absolute value `u` on `A` with `u(ι x) = normAbs v x ^ e` carries a sample;
-its price is `soft_g` of `log₂ u` of the elementary divisors of the flattening across `Y`. -/
+containing `K`, every absolute value `u` on `A` with `u(ι x) = normAbs v x ^ e` carries a sample.
+The README's witness `P` is `soft_g` of `log₂ u` of the elementary divisors of the flattening
+across `Y`. -/
 theorem exists_isSample_cutPrice {A : Type*} [Field A] (ι : K →+* A) (Y : Set X) {g : ℝ}
     (hg : 0 ≤ g) (v : HeightOneSpectrum (𝓞 K)) {e : ℝ} (he : 0 < e) (u : AbsoluteValue A ℝ)
     (hu : ∀ x, u (ι x) = GlobalNumberFields.normAbs (Sum.inl v) x ^ e) :
