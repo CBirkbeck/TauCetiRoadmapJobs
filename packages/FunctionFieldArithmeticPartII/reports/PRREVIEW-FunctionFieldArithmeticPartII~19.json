@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldArithmeticPartII~19",
+  "head": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+  "pr": 7026,
+  "folder": "FunctionFieldArithmeticPartII",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 3102341. Checked the one changed sentence of §10.17: FunctionFieldArithmetic §4.11 and §10.14 exist and state what is credited, build order 10.14 -> 10.17 acyclic, YZ19 A.3.4 p. 525 read at its locator, values computed on s²=t over F_3. Same head as the previous review (no findings). No seeded-sample target falls in the changed or affected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. One small correction (untouched text: five inherited supplier gaps) and two format notes.",
+  "text": "dcb62e7bd5f15e65",
+  "supplier_gaps": "add"
+ }
+}
