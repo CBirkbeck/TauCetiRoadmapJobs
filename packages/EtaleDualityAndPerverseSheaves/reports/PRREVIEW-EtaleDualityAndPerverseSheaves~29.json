@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheaves~29",
+  "head": "9c01d3b76a049491d3581c679c1fd35e8501a34e",
+  "pr": 6792,
+  "folder": "EtaleDualityAndPerverseSheaves",
+  "date": "2026-12-17",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 84 changed lines since 54914d7. Read new sections 5.11 and 5.12 against Boyarchenko arXiv:1006.2476v3 (Lemmas 5.1, 5.3, 6.5, sections 5.3-5.4, Proposition 4.18), resolved all 8 supplier citations on main, and read the affected scope paragraph, section 5.1 and the supplier lists. Three P2: equivariant derived category already owned by GlobalShtukasAndFunctionFieldLanglands 1.4 (and built again in open #6721); unipotent-group inputs uncited; compatibility notion of 5.12 ambiguous for complexes with Fujiwara's theorem unread. No seeded-sample section lies in the change. Dependency check 0 problems; automatic checks pass except TeX subscripts on line 6156; Suggested.lean unchanged and its targeted build passed.",
+  "text": "1167a6433b06ecc7",
+  "supplier_gaps": "add"
+ }
+}
