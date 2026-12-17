@@ -496,3 +496,4 @@ SpectralPointsOfPlacedTensors
 ArithmeticTensorPrices
 ArithmeticTensorPricesPartII
 ContinuousRankLatticesAndFiltrationsPartII
+EntropyProfilesAndGaussianModels
