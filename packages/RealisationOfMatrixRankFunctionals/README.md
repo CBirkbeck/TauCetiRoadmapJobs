@@ -51,7 +51,7 @@ Guide to the layers below:
   - an ultraproduct.
 
   None divides by a scalar, so the statements hold over every commutative ring. R = ℚ and R = ℤ are the instances that the planned consumers use (Downstream consumers, below).
-- **Sources.** AAC26 locates statements, with SS = P/Framework/SubmoduleSystems and TFR = P/Framework/GaussianModelRealization/TaggedFunctionalRealization under its folder projects/11-abc-roth-subspace-class-groups/src/. The terminology (labelled rank functionals, two-sided functionals, tags, shift-preorder functionals, lattice words) is the source's. None of its machine-made identifiers is used, no declaration name of the companion Lean file is one of its declaration names, and the statements here are self-contained. Li21 is a classical comparison.
+- **Sources.** AAC26 locates statements, with SS = P/Framework/SubmoduleSystems and TFR = P/Framework/GaussianModelRealization/TaggedFunctionalRealization under its folder projects/11-abc-roth-subspace-class-groups/src/. Tags and the shift of a preorder occur in the source's names of structures and files; the other terms (labelled rank functionals, two-sided functionals, shift-preorder functionals, lattice words) are this roadmap's. None of its machine-made identifiers is used, no declaration name of the companion Lean file is one of its declaration names, and the statements here are self-contained. Li21 is a classical comparison.
 - **Formal statements.** The headline statements are stated against the pinned Mathlib and Tau Ceti in the companion Lean file, in the namespace of this roadmap, and each declaration is named at its section below. There:
   - the matrix action, submodule systems and measured systems of ContinuousRankLatticesAndFiltrations 9.1 and 10.1 are restated from that roadmap's companion file with the same bodies, as `matrixAct`, `IsSubmoduleSystem` and `IsMeasuredSystem`; completeness and strictness are the predicate `IsStrictCompleteSystem`, and a finite-mass system is a strict complete system with rel(W, 0) < ∞;
   - a one-coordinate subspace is a submodule V of W, and it is distinguished when V^1 lies in Sub(1);
@@ -214,7 +214,7 @@ In every system and for every family U, w(U) = p(U_(g_1) × ⋯ × U_(g_n) ∩ k
 Route: induction on words, as in the route of ContinuousRankLatticesAndFiltrations 9.4(a). The data are written (g; k; p).
 
 - *Subspace words.*
-  - g gives (g; the matrix with no rows; (1)), and 0_ι gives n = 0 and p = 0.
+  - g gives (g; the matrix with no rows; (1)), and 0_ι gives n = 0 and m = 0, with k the matrix with no rows and no columns and p = 0.
   - t·w gives (g; k; tp).
   - w + w′ gives (g ⊔ g′; diag(k, k′); [p p′]).
   - w ∩ w′ gives (g ⊔ g′; [diag(k, k′); [p −p′]]; [p 0]).
@@ -253,7 +253,7 @@ rank(w(U)) = rank([k; p][U∘g]) − rank(k[U∘g]).
 
 Route: let X = 1[U∘g] and Y = [k; p]X. Apply rank–nullity (ContinuousRankLatticesAndFiltrations 10.2) to the projection onto the first m coordinates. It maps Y onto kX = k[U∘g]. Its kernel meets Y in {(0, px) : x ∈ X ∩ ker k}, and the projection onto the last ι coordinates maps this injectively onto p(X ∩ ker k) = w(U).
 
-*Needs:* 1.3, 2.3; ContinuousRankLatticesAndFiltrations 10.2.
+*Needs:* 1.3, 2.3; ContinuousRankLatticesAndFiltrations 10.1, 10.2.
 
 **Checks.**
 
@@ -268,7 +268,7 @@ Let F be a filter on a set I. Let M_i (i ∈ I) and M′ be finite-mass systems 
 
 Route: by 3.1, with the data of 2.3, which do not depend on the system, rank(w(U^i)) is a difference of two ranks of column spans. Take limits (Mathlib `Filter.Tendsto.sub`).
 
-*Needs:* 2.3, 3.1; Mathlib `Filter.Tendsto`, `Filter.Tendsto.sub`.
+*Needs:* 1.3, 2.1, 2.3, 3.1; ContinuousRankLatticesAndFiltrations 10.1; Mathlib `Filter.Tendsto`, `Filter.Tendsto.sub`.
 
 **Checks.**
 
@@ -332,7 +332,7 @@ The modular law; the antidiagonal; doubling rel to show that labels by ∗ are n
 
 ### Dependencies
 
-3.1 uses 1.3, 2.3 and ContinuousRankLatticesAndFiltrations 10.2. 3.2 uses 2.3 and 3.1. 3.3 uses 2.1 and ContinuousRankLatticesAndFiltrations 1.2, 10.1 and 10.3. 3.4 uses 2.1–2.2 and ContinuousRankLatticesAndFiltrations 10.1.
+3.1 uses 1.3, 2.3 and ContinuousRankLatticesAndFiltrations 10.1–10.2. 3.2 uses 1.3, 2.1, 2.3, 3.1 and ContinuousRankLatticesAndFiltrations 10.1. 3.3 uses 2.1 and ContinuousRankLatticesAndFiltrations 1.2, 10.1 and 10.3. 3.4 uses 2.1–2.2 and ContinuousRankLatticesAndFiltrations 10.1.
 
 ## Layer 4: Interval systems
 
@@ -345,7 +345,7 @@ The API:
 - on the interval [B^ι, A^ι], read_ι is the correspondence of 12.3;
 - read_ι(S) = read_ι((S ∩ A^ι) + B^ι).
 
-*Needs:* ContinuousRankLatticesAndFiltrations 9.2, 12.3.
+*Needs:* ContinuousRankLatticesAndFiltrations 9.2, 10.1, 12.3.
 
 (AAC26, TFR/Reindex.lean.)
 
@@ -380,7 +380,7 @@ The zero interval; the field system as its own interval system; two lines that r
 
 ### Dependencies
 
-4.1 uses ContinuousRankLatticesAndFiltrations 9.2 and 12.3. 4.2 uses 4.1 and ContinuousRankLatticesAndFiltrations 10.1 and 12.3.
+4.1 uses ContinuousRankLatticesAndFiltrations 9.2, 10.1 and 12.3. 4.2 uses 4.1 and ContinuousRankLatticesAndFiltrations 10.1 and 12.3.
 
 ## Layer 5: Length functions and the universal module
 
@@ -481,7 +481,7 @@ Route:
 - (b) A product, indexed by I, of modules of one universe lies in the larger of the universes of I and of that one. Apply (a) to the product system, as 11.5(a) does through 11.3.
 - (c) The route of 11.6 takes the ultrapower of M over an ultrafilter on ℕ. Its module W^ℕ lies in the universe of W. Apply (b) with I = ℕ. The closure of the image of the diagonal is a family of distinguished subspaces of the same module.
 
-*Needs:* ContinuousRankLatticesAndFiltrations 11.2, 11.3, 11.5, 11.6; Mathlib `ULift.moduleEquiv`.
+*Needs:* ContinuousRankLatticesAndFiltrations 10.1, 11.2, 11.3, 11.5, 11.6; Mathlib `ULift.moduleEquiv`.
 
 (AAC26, SS/MeasuredSystems/LenEq.lean: its final existence theorem, the realisation of 6.6, takes R, T and the realising system all in the lowest universe.) The statement for arbitrary universes is this roadmap's.
 
@@ -491,7 +491,7 @@ Multiples of dimension as length functions; −dim as a non-example; generic sol
 
 ### Dependencies
 
-5.1 uses ContinuousRankLatticesAndFiltrations 9.1, 9.2 and 10.1. 5.2 uses 1.1. 5.3 uses 1.3, 5.2 and ContinuousRankLatticesAndFiltrations 9.1 and 9.4. 5.4 uses ContinuousRankLatticesAndFiltrations 11.2, 11.3, 11.5 and 11.6.
+5.1 uses ContinuousRankLatticesAndFiltrations 9.1, 9.2 and 10.1. 5.2 uses 1.1. 5.3 uses 1.3, 5.2 and ContinuousRankLatticesAndFiltrations 9.1 and 9.4. 5.4 uses ContinuousRankLatticesAndFiltrations 10.1, 11.2, 11.3, 11.5 and 11.6.
 
 ## Layer 6: One-sided labelled functionals
 
@@ -547,7 +547,7 @@ Route:
 - *One label, N((1)) = 0.* On a point, N((1)) = 0 forces N ≡ 0 by the entry bound.
 - The entry bound is not an equality: over a field, rank of the 2 × 2 matrix J is 1, while the bound is 4.
 
-(AAC26, SS/MeasuredSystems/PreorderMatrixRowFromRowsData.lean, TFR/Reindex2.lean.)
+(AAC26, SS/MeasuredSystems/PreorderMatrixRowFromRowsData.lean, for the axioms, and TFR/Reindex2.lean, for reindexing, subadditivity and the entry bound of two-sided functionals over ℚ, as in 7.2.) The one-sided forms are this roadmap's, by the route above.
 
 ### 6.3 Ranks of column spans
 
@@ -571,7 +571,7 @@ Route:
 - On T = {0 < 1} in the field system of K, with U(0) = 0 and U(1) = K, N(a, t) is the rank of the columns of t labelled 1.
 - *Finite mass is what makes ranks real.* In the measured system K[x] with every subspace distinguished and rel(A, B) = dim(A/(A ∩ B)), of infinite mass, U ≡ W on a point gives rank(1[U]) = ∞, which no one-sided functional takes. The constant U ≡ K[x]_(<d), the polynomials of degree below d, still gives N = d·rank over K, so the hypothesis rel(W, 0) < ∞ is sufficient and not necessary.
 
-(AAC26, SS/FiniteMassSystems/PreorderMatrixRankBoundElimLamData.lean.) The statement for measured systems of finite mass, beyond finite-mass systems, is this roadmap's.
+(AAC26, SS/FiniteMassSystems/PreorderMatrixRankBoundElimLamData.lean, which states the row labels of 6.7 and the realisation of 6.6, of which 6.3 is the converse.) The statement of 6.3 is this roadmap's, by the route above.
 
 ### 6.4 One label: Sylvester rank functions and fields
 
@@ -595,7 +595,7 @@ Route:
 - Over a field, Mathlib `Matrix.exists_rank_normal_form` gives the same conclusion for square matrices. Invertible V and U bring t to diag(1_r, 0) up to a permutation of rows and columns, and N is unchanged by invertible factors.
 - Over the zero ring, (1) = 0 and every one-label functional vanishes.
 
-(AAC26, SS/MeasuredSystems/PreorderMatrixRowFromRowsData.lean.) Classical comparison: Malcolmson's correspondence between Sylvester matrix rank functions and Sylvester module rank functions (Li21, Theorem 2.4). With one label, 6.6 realises a normalised functional by a finite-mass system of mass 1 instead; no statement here uses the comparison.
+(AAC26, SS/MeasuredSystems/PreorderMatrixRowFromRowsData.lean, for the axioms read in (a).) (b) and (c) are this roadmap's, by the route above. Classical comparison: Malcolmson's correspondence between Sylvester matrix rank functions and Sylvester module rank functions (Li21, Theorem 2.4). With one label, 6.6 realises a normalised functional by a finite-mass system of mass 1 instead; no statement here uses the comparison.
 
 ### 6.5 The length of a functional on the universal system
 
@@ -641,7 +641,7 @@ Route:
 - Put U(τ) = φ(V_τ). Morphisms preserve order, column spans (1.3) and W, so U is monotone and U(⊤) = W.
 - t[U∘a] = φ(t[V∘a]) has rank ℓ(t[V∘a]) = N(a, t).
 
-*Needs:* 1.3, 5.2, 5.4, 6.3, 6.5; ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.6.
+*Needs:* 1.3, 5.2, 5.4, 6.1, 6.3, 6.5; ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.6.
 
 **Checks.**
 
@@ -681,7 +681,7 @@ Rank over ℚ and over 𝔽_p on integer matrices; c·rank over a field and its 
 
 ### Dependencies
 
-6.1 uses 1.1. 6.2 uses 1.1 and 6.1. 6.3 uses 1.1, 1.3, 6.1 and ContinuousRankLatticesAndFiltrations 10.1–10.2. 6.4 uses 1.1, 6.1–6.3 and ContinuousRankLatticesAndFiltrations 10.1. 6.5 uses 5.1–5.3 and 6.1–6.2. 6.6 uses 1.3, 5.2, 5.4, 6.3, 6.5 and ContinuousRankLatticesAndFiltrations 9.3, 10.1 and 11.6. 6.7 uses 1.1, 6.1 and 6.6.
+6.1 uses 1.1. 6.2 uses 1.1 and 6.1. 6.3 uses 1.1, 1.3, 6.1 and ContinuousRankLatticesAndFiltrations 10.1–10.2. 6.4 uses 1.1, 6.1–6.3 and ContinuousRankLatticesAndFiltrations 10.1. 6.5 uses 5.1–5.3 and 6.1–6.2. 6.6 uses 1.3, 5.2, 5.4, 6.1, 6.3, 6.5 and ContinuousRankLatticesAndFiltrations 9.3, 10.1 and 11.6. 6.7 uses 1.1, 6.1 and 6.6.
 
 ## Layer 7: Two-sided functionals and tags
 
@@ -752,7 +752,7 @@ Route:
 - The functional Σ_n n·rank(t_n) on ℕ ordered by equality (6.6, Checks) is a two-sided functional on (ℕ, point).
 - On a point, both sides are the one-label functionals of 6.4.
 
-(AAC26, TFR/TagPreorder.lean, SS/MeasuredSystems/PreorderMatrixRowFromRowsData.lean.)
+(AAC26, TFR/TagPreorder.lean and SS/MeasuredSystems/PreorderMatrixRowFromRowsData.lean, for the two definitions.) The bijection is this roadmap's, by the route above.
 
 ### 7.4 Ultralimits
 
@@ -788,7 +788,7 @@ Route:
 - Over a field on points, the transpose of rank is rank, by Mathlib `Matrix.rank_transpose`.
 - *The opposite orders are needed.* Let P = {0 < 1}, Q a point, and N(b, a, m) the rank of the columns of m labelled 1, over a field (6.3, 7.3). Then N^T((1), a, (1)) = 1 and N^T((0), a, (1)) = 0. In the order of P, (1) is label-increasing from (0) to (1), so (row) on (Q, P) would require 1 ≤ 0. On (Q, P^op) the same matrix is not label-increasing.
 
-(AAC26, TFR/TagPreorder.lean.)
+(AAC26, TFR/TagPreorder.lean, which states transposition for tag functionals, composed with the negation of tags as in 7.6, and the comparison of the two block-triangular forms used for (block).) The statement on (Q^op, P^op) for all preorders is this roadmap's, by the route above.
 
 ### 7.6 Tags and the exponential shift law
 
@@ -802,7 +802,7 @@ Route:
 - h ↦ −h is an order-reversing bijection of Tag(C). So 7.5 and the pull-back of 7.2 give N′.
 - Raising the column labels of N′ by u lowers the row labels of N by u. Raising its row labels by u lowers the column labels of N by u. This gives the shift law.
 
-*Needs:* 7.2, 7.5.
+*Needs:* 7.1, 7.2, 7.5.
 
 **Checks.**
 
@@ -820,7 +820,7 @@ Rank on points; n·rank as an unbounded family; the columns labelled 1 on {0 < 1
 
 ### Dependencies
 
-7.1 uses 1.1. 7.2 uses 1.1 and 7.1. 7.3 uses 6.1–6.2 and 7.1. 7.4 uses 7.1–7.2. 7.5 uses 1.1 and 7.1–7.2. 7.6 uses 7.2 and 7.5.
+7.1 uses 1.1. 7.2 uses 1.1 and 7.1. 7.3 uses 6.1–6.2 and 7.1. 7.4 uses 7.1–7.2. 7.5 uses 1.1 and 7.1–7.2. 7.6 uses 7.1, 7.2 and 7.5.
 
 ## Layer 8: Realisation of two-sided functionals
 
@@ -930,7 +930,7 @@ Route, converse: put D = 1[K∘b].
   - The lower step is at least rel(t[U∘a] ⊕ 0, D ⊕ D′) = rel(t[U∘a], D).
 - *Finiteness.* rel(A + A′, D) ≤ rel(A, D) + rel(A′, D) and rel(A, D₁ ∩ D₂) ≤ rel(A, D₁) + rel(A, D₂). With (iv) these give N(b, a, m) ≤ Σ_k Σ_i rel(U(a_i), K(b_k)) < ∞.
 
-*Needs:* 1.3, 5.4, 7.2, 8.2; ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3, 11.5; Mathlib `Ultrafilter`, `Ultrafilter.of`, `Filter.atTop`.
+*Needs:* 1.3, 5.4, 7.1, 7.2, 8.2; ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3, 11.5; Mathlib `Ultrafilter`, `Ultrafilter.of`, `Filter.atTop`.
 
 **Checks.**
 
@@ -938,7 +938,7 @@ Route, converse: put D = 1[K∘b].
 - *Empty index sets.* For κ empty the second argument is W^μ and both sides vanish. For μ empty, q[U∘a] = 0 and pq = 0.
 - *The converse needs finiteness.* In the measured system K[x] of infinite mass, with every subspace distinguished, U = W and K = 0 give rel(W, 0) = ∞, which is not a value of a two-sided functional.
 
-(AAC26, TFR/HcolsMatrix.lean, TFR/MvPolynomialIdentity.lean, SS/FiniteMassSystems/AppUltrafilter.lean.) Classical comparison: bivariant Sylvester module rank functions (Li21, Definition 3.1, Theorem 3.3).
+(AAC26, TFR/HcolsMatrix.lean, TFR/MvPolynomialIdentity.lean, SS/FiniteMassSystems/AppUltrafilter.lean, for the existence.) The converse is this roadmap's, by the route above. Classical comparison: bivariant Sylvester module rank functions (Li21, Definition 3.1, Theorem 3.3).
 
 ### 8.4 Relative realisation of one-sided functionals
 
@@ -946,14 +946,14 @@ Let T be any preorder and N a one-sided labelled functional on T over R. There a
 
 Route: by 7.3, N is a two-sided functional on (T, point). Apply 8.3 with p = 1 and q = t; then p⁻¹(1[K∘b]) = K^κ.
 
-*Needs:* 7.3, 8.3.
+*Needs:* 1.3, 6.1, 7.3, 8.3; ContinuousRankLatticesAndFiltrations 10.1.
 
 **Checks.**
 
 - The functional Σ_n n·rank(t_n) on ℕ ordered by equality (6.6, Checks) is realised here, with rel(U(n), K) = n. These values are unbounded, so M does not have finite mass.
 - For rank over a field on a point, W = K, U = W and K = 0 realise N.
 
-(AAC26, TFR/HcolsMatrix.lean.)
+(AAC26, TFR/HcolsMatrix.lean, for the two-sided realisation applied.) The one-sided statement is this roadmap's, by the route above.
 
 ### Examples
 
@@ -961,7 +961,7 @@ Rank on points realised by the field system; the one-coordinate formula rel(U(c)
 
 ### Dependencies
 
-8.1 uses 1.1, 6.1 and 7.1–7.2. 8.2 uses 1.3, 6.6, 7.1–7.2, 8.1 and ContinuousRankLatticesAndFiltrations 10.1–10.2. 8.3 uses 1.3, 5.4, 7.2, 8.2 and ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3 and 11.5. 8.4 uses 7.3 and 8.3.
+8.1 uses 1.1, 6.1 and 7.1–7.2. 8.2 uses 1.3, 6.6, 7.1–7.2, 8.1 and ContinuousRankLatticesAndFiltrations 10.1–10.2. 8.3 uses 1.3, 5.4, 7.1, 7.2, 8.2 and ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3 and 11.5. 8.4 uses 1.3, 6.1, 7.3, 8.3 and ContinuousRankLatticesAndFiltrations 10.1.
 
 ## Layer 9: Shift-preorder functionals
 
@@ -1052,7 +1052,7 @@ Route:
 - *First property.* If 𝓛 is nonempty and every l_i lies below 𝓛, then β(l_i, m) = l_i. So N(l, v) = r_n(v_π, l∘π) = r_n(v, l) by 9.2, since the projection π : κ × 𝓛 → κ is onto.
 - *Second property.* v[U∘l] + U(o_φ)^ρ = [v 1][U∘(l ⊔ c_φ)]. By the first property and (r2), it has rank r_n([v 1], l ⊔ c_φ) = r_φ(v, l) + card(ρ)·(n − φ). For κ empty, the same computation with (r1) gives rank(U(o_φ)^ρ) = card(ρ)·(n − φ). Subtract, using rel(X, Y) = rank(X + Y) − rank(Y).
 
-*Needs:* 1.1, 1.3, 6.1, 6.6, 9.1, 9.2; ContinuousRankLatticesAndFiltrations 10.2; Mathlib `WithTop`.
+*Needs:* 1.1, 1.3, 6.1, 6.6, 9.1, 9.2; ContinuousRankLatticesAndFiltrations 10.1, 10.2; Mathlib `WithTop`.
 
 **Checks.**
 
@@ -1071,14 +1071,14 @@ Route:
 - Every M_j is complete, so ContinuousRankLatticesAndFiltrations 11.5(a) and 11.3 give a strict complete measured system M. They also give a surjective morphism φ from the product system with rel(φ∏_j S_j, φ∏_j T_j) = lim_𝒰 rel_j(S_j, T_j). I lies in the universe of T, so by 5.4(b) the module of M can be taken in the larger of the universes of R and T.
 - Put U(x) = φ(∏_j U_j(x)). It is monotone, because every U_j is and φ preserves order.
 - Products and φ commute with column spans and powers (1.3). For given φ, v and l, the identity of 9.3 holds at every j with n_j ≥ φ and with o_φ and every l_i in 𝓛_j. These j form a member of 𝒰.
-- The masses of the M_j need not be bounded on a member of 𝒰, so ContinuousRankLatticesAndFiltrations 11.5(b) does not apply. M is complete and strict, and in general not of finite mass.
+- The masses of the M_j are unbounded on every member of 𝒰: by 9.3 and (r2) with κ empty, rel(U_j(o_ψ), U_j(o_φ)) = φ − ψ whenever ψ ≤ φ ≤ n_j and o_ψ, o_φ ∈ 𝓛_j. So ContinuousRankLatticesAndFiltrations 11.5(b) does not apply. M is complete and strict, and never of finite mass (9.5).
 
-*Needs:* 1.3, 5.4, 9.3; ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3, 11.5; Mathlib `Ultrafilter`, `Ultrafilter.of`, `Filter.atTop`.
+*Needs:* 1.3, 5.4, 9.1, 9.3; ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3, 11.5; Mathlib `Ultrafilter`, `Ultrafilter.of`, `Filter.atTop`.
 
 **Checks.**
 
 - In the example of 9.1, rel(U(x), U(−φ)) = r_φ((1), (x)) = max(0, φ + x). So rel(U(0), U(−1)) = 1 and rel(U(0), U(1)) = 0.
-- *Unbounded mass.* In the example of 9.1, rel(U(o_φ), U(o_φ′)) = φ′ − φ is unbounded (9.5). So M does not have finite mass.
+- *Unbounded mass.* For every shift-preorder functional, rel(U(o_φ), U(o_φ′)) = φ′ − φ for φ ≤ φ′ (9.5), which is unbounded. So M never has finite mass. In the example of 9.1, rel(U(0), U(−2)) = 2.
 
 (AAC26, TFR/MonoLevel.lean, SS/FiniteMassSystems/AppUltrafilter.lean.)
 
@@ -1100,7 +1100,7 @@ Route:
 - 9.4 for v = (1), together with (r8), gives rel(U(x), O_φ) → 0.
 - Equivalent tags have equal images by monotonicity.
 
-*Needs:* 9.1, 9.2, 9.4; ContinuousRankLatticesAndFiltrations 10.1.
+*Needs:* 1.3, 9.1, 9.2, 9.4; ContinuousRankLatticesAndFiltrations 10.1.
 
 **Checks.**
 
@@ -1115,7 +1115,7 @@ The integral functional on ℝ, with r_φ((1), (x₀)) = max(0, φ + x₀); the 
 
 ### Dependencies
 
-9.1 uses 1.1. 9.2 uses 1.1 and 9.1. 9.3 uses 1.1, 1.3, 6.1, 6.6, 9.1–9.2 and ContinuousRankLatticesAndFiltrations 10.2. 9.4 uses 1.3, 5.4, 9.3 and ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3 and 11.5. 9.5 uses 9.1–9.2, 9.4 and ContinuousRankLatticesAndFiltrations 10.1.
+9.1 uses 1.1. 9.2 uses 1.1 and 9.1. 9.3 uses 1.1, 1.3, 6.1, 6.6, 9.1–9.2 and ContinuousRankLatticesAndFiltrations 10.1–10.2. 9.4 uses 1.3, 5.4, 9.1, 9.3 and ContinuousRankLatticesAndFiltrations 9.3, 10.1, 11.3 and 11.5. 9.5 uses 1.3, 9.1–9.2, 9.4 and ContinuousRankLatticesAndFiltrations 10.1.
 
 ## Downstream consumers
 
@@ -1166,6 +1166,7 @@ Roadmaps and libraries that use nearby words own other objects.
 - Tau Ceti's rank functions of matroids, and its locally constant rank of projective modules, are other objects. Tau Ceti and Mathlib have no Sylvester rank functions; their uses of the name (the Sylvester equation, Sylvester's law of inertia, Sylvester matrices) are other objects.
 - PadicFamilies uses "open-submodule system" for a different notion.
 - Mathlib `Matrix.rank` is defined over any semiring, through the rank of the span of the columns. Over a field, it is the one-label functional of 6.4(b) with N((1)) = 1.
+- Mathlib `Matrix.BlockTriangular` asks of a square matrix M and one labelling b of its rows and columns that M i j = 0 whenever b j < b i. A square matrix label-increasing from b to b (1.1) is block-triangular for b read in the opposite order (Mathlib `OrderDual`), and on a linear order the two conditions agree. On other preorders they differ: for two incomparable labels every 2 × 2 matrix is block-triangular, while only the diagonal ones are label-increasing. Label-increasing matrices, rectangular and with separate labellings of rows and columns, are the notion of 1.1.
 
 Stated elsewhere and used here, not restated:
 
@@ -1202,7 +1203,7 @@ Stated elsewhere and used here, not restated:
 - 1.2: the rank distance rd, used in 3.3.
 - 9.1–9.3: submodule systems, direct sums, products, powers and column images, morphisms. Used throughout, and for column spans in 1.3.
 - 9.4: the generated family, its normal form 9.4(a) and the least system 9.4(b), used in 2.2, 2.3 and 5.3.
-- 10.1: measured, complete, strict and finite-mass systems, the axioms (i)–(iv) and the derived inequalities, used in 3.3, 4.2, 5.1, 6.3, 6.4, 6.6, 8.2–8.3 and 9.4–9.5.
+- 10.1: measured, complete, strict and finite-mass systems, the axioms (i)–(iv) and the derived inequalities, used in 3.1–3.4, 4.1–4.2, 5.1, 5.4, 6.3, 6.4, 6.6, 8.2–8.4 and 9.3–9.5.
 - 10.2: rank–nullity, which holds in every measured system, the rank of direct sums and powers, and rel as a difference of ranks, used in 3.1, 6.3, 8.2 and 9.3.
 - 10.3: rd = rel + rel in the lattices of a finite-mass system, used in 3.3.
 - 11.2: congruence quotients, with the module of the quotient in the larger of the universes of R and W, used in 5.4(a) through 11.3.
