@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SolvingPolynomialEquationsByRadicals~10",
+  "head": "dbb838ac8cc8fdc5109e521e9e70360c26c326a9",
+  "pr": 7032,
+  "folder": "SolvingPolynomialEquationsByRadicals",
+  "date": "2026-12-17",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 326 changed lines since 7b4b437. Checked: the README and Suggested.lean at the merge base against the head, layer by layer (Layer 6, sections 6.1-6.4 and nine declarations removed: R01); the moved text against RulerAndCompassConstructions line by line (only ids, layer headings and one Dependencies block differ); every Check of the moved layer recomputed (totient list to 10^5, X^4+X+1, cos(2pi/9), constructions from {0,1}); the References against every locator left in the body; citations of the removed ids on main, at open heads and in board packages (none); the other open pull request on this roadmap (does not touch Layer 6); the Multiquadratic boundary for Layer 3 (C01); elaboration of Suggested.lean (13 sorry warnings, no error); dependency check (0 problems); the worker's checks (all passed; a rerun's flags on the sibling folder set aside). Seeded sample not re-read: untouched by the change.",
+  "text": "9ce54dcab052306b",
+  "supplier_gaps": "add"
+ }
+}
