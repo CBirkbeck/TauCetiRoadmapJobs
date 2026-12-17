@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeightsForLogSingularMetrics~18",
+  "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/HeightsForLogSingularMetrics",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 2eed295. The one changed line (References: Maillot, Un calcul de Schubert arithmetique, Duke Math. J. 80 (1995), as background for 14.2) was checked against the Crossref record and Tamvakis's bibliography and text (arXiv alg-geom/9611006v1); every value in the Checks of 14.2 and the Examples value -8 were recomputed from the incidence divisor in P2 x P2; the four supplier citations of 14.2 were resolved on main at b7f7393; the README differs from main only in line 275, with no layer, item or Lean declaration changed. Of the seeded sample only 14.2 lies in affected text. Automatic checks: all passed for the worker; my run flagged only the pull request's own other folders (set aside as a false positive); dependency check 0 problems; Suggested.lean elaborates with no message. One source error recorded (Tamvakis section 9.2 table; the README's values are correct). Two facts for the human reviewers.",
+  "text": "4e7d0f0197f0c9ee",
+  "supplier_gaps": "add"
+ }
+}
