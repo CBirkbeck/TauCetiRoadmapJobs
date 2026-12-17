@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~176",
+  "head": "92bb0396bfb8468d01339513423dd3992cba26b3",
+  "pr": 2450,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 335 changed lines since 3102341. The pull request's own change equals the text the previous review read plus the repair of its C01 (repaired; N01 kept). Checked: §3A.8 with its route, six Checks and 13 Milne locators; the reworded orbit-theorem passages against the variable blocks of the pinned files; 34 Tau Ceti declarations and one Mathlib declaration at the pins; the sampled §§7.1 and 7.3 (the other sampled targets are untouched); the dependency check (0 problems); elaboration (12 sorry warnings only); the automatic checks all passed; the description against the head.",
+  "text": "63c1989404c19730"
+ }
+}
