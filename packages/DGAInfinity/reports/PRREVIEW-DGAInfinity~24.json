@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGAInfinity~24",
+  "head": "030ec59ff3338253838c73939d7316d08232e7c6",
+  "pr": 6850,
+  "folder": "DGAInfinity",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 33 changed lines since ecfde0d. Checked the one added section, DGAInfinity 5.6 (the triangulated homotopy category of A-infinity twisted objects, a supplier addition cited from TriangulatedGenerationAndDecompositionsDictionary 9.1): each clause, the route and the Check, against Keller's Introduction Sections 4.2, 7.2, 7.5 Theorem and 7.6 and against the pinned Tau Ceti Yoneda lemma over a commutative ring; all hold. It duplicates nothing on main, in the open heads, in Mathlib or in Tau Ceti. Seeded sample targets lie in untouched, unaffected text. Small corrections: the same id 5.6 is added by the TensorTriangularGeometryDictionary pull request, which merges first, so this section and its five citations are renumbered; the description says 'new sections'; a pointer to 2.4 for strictly unital modules (5.1). Automatic checks all passed; Suggested.lean (unchanged) elaborates with sorry warnings only; dependency check 0 problems; no outside-folder change beyond the pull request's own roadmap.",
+  "text": "4710552f267bd2a7",
+  "supplier_gaps": "add"
+ }
+}
