@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorProductCombinatorics~22",
+  "head": "3c6d6ec926bc686c0393f5cfe7fccb0f4cd3b0aa",
+  "pr": 5317,
+  "folder": "TensorProductCombinatorics",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 255 changed lines since 54914d7. Checked: every changed passage against SchurWeyl 7.1, 7.2, 7.5, 7.10, 7.11 at this head, ClassicalGroups Layer 6A and RootSystems 3.2 on main (16 citation rows); the six Tau Ceti declarations the change cites, at the pin; the three small corrections of the previous review (all repaired); the README at the merge base against the head (no layer or item removed); the title and description against the head. Sampled targets 2.6, 2.7, 6.5, 8.2 fall in changed sections, where only supplier citations changed; Buch section 3 and Fulton could not be read. Automatic checks all passed; dependency check 0 problems; elaboration 18 sorry warnings and no error. Two small corrections: the new root model of 2.3 does not name the type-A models of the pinned Tau Ceti; untouched text, five more Suggested.lean statements are proved at the pin.",
+  "text": "49686a959cf9baed",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3c6d6ec926bc686c0393f5cfe7fccb0f4cd3b0aa",
+   "head": "c884bf3f3e25b851c617fbba10dfeeb3fa45a6da",
+   "findings": 1,
+   "lines": 20,
+   "folders": [
+    "TensorProductCombinatorics"
+   ],
+   "corrections": true,
+   "onto": "a4da20eb036bfabc85c72ac88d9e752a4efae741"
+  }
+ }
+}
