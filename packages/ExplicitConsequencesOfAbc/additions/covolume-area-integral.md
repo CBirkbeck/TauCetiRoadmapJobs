@@ -14,18 +14,21 @@ Proof. Let `L` be a period pair with `L.lattice = periodLattice W`, `L.g₂ = c�
 `PeriodPair.derivWeierstrassP_sq`). On a fundamental parallelogram `P` of the lattice, with the
 lattice point and the three half-periods removed, `X` is holomorphic with real Jacobian
 `|℘′_L(z)|²` and takes every value of `ℂ` outside the three roots of `F_W` exactly twice, at `z`
-and at the representative of `−z`: `℘_L` is even, its values are all of `ℂ` (Tau Ceti
-`PeriodPair.weierstrassPoint_surjective`), and it has degree two on `ℂ / L.lattice`. Split `P` into
+and at the representative of `−z`: its values are all of `ℂ` (Tau Ceti
+`PeriodPair.weierstrassPoint_surjective`), and for `z`, `w` off the lattice `℘_L(z) = ℘_L(w)` exactly
+when `z − w` or `z + w` is a period (Tau Ceti `PeriodPair.weierstrassP_eq_weierstrassP_iff`). Split `P` into
 two measurable halves exchanged by `z ↦ −z`, on each of which `X` is injective, and apply the
 change of variables (Mathlib `MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul`) on
 each half to `|F_W|⁻¹`. The integrand on `P` becomes `|℘′_L|² · |℘′_L|⁻² = 1`, so the left side is
-the area of `P`, which is `covol (periodLattice W)`, and the right side is `2 ∫_ℂ |F_W|⁻¹ dλ`.
+the area of `P`, which is `covol (periodLattice W)` (Mathlib
+`ZLattice.covolume_eq_measure_fundamentalDomain`), and the right side is `2 ∫_ℂ |F_W|⁻¹ dλ`.
 Integrability: near each simple root of `F_W` the integrand is `O(1/distance)`, and as `|z| → ∞`
 it is `O(|z|⁻³)`.
 
 *Needs:* 1.1, 1.3; Mathlib `PeriodPair.derivWeierstrassP_sq`, `ZLattice.covolume`,
+`ZLattice.covolume_eq_measure_fundamentalDomain`,
 `MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul`; Tau Ceti
-`PeriodPair.weierstrassPoint_surjective`.
+`PeriodPair.weierstrassPoint_surjective`, `PeriodPair.weierstrassP_eq_weierstrassP_iff`.
 
 **Checks.**
 
