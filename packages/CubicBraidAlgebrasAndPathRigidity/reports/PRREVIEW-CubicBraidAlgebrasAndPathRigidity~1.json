@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CubicBraidAlgebrasAndPathRigidity~1",
+  "head": "833bfafd4ce1ceee797ffc4d8aa2b0b74672f718",
+  "pr": 6759,
+  "folder": "CubicBraidAlgebrasAndPathRigidity",
+  "date": "2026-12-17",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. All 13 sampled sections checked against Marin arXiv:1110.6621v1, Martirosyan-Wenzl arXiv:2510.09928v1 and 2510.09922 (v1 and v3), Rowell 0710.1621v3 and Ostrik math/0203255; adversarial table computed (ranks 24 and 648, central scalars, Theorem 3.4 at n = 1, 2 and on the K3 block, the four-object ring and its scalars). Automatic checks all passed; Suggested.lean elaborates with sorry only; dependency check 0 problems; one-tactic probe does not close the theorem; scratch probe shows the rank and generation headlines are statable. Findings: no headline in Suggested.lean; section 2.2 matrices not in the cited source; sections 5.1-5.2 dependencies without citation; objects shared with G2TensorCategoryReconstruction (#6762).",
+  "text": "11c21137cdd69454",
+  "supplier_gaps": "add"
+ }
+}
