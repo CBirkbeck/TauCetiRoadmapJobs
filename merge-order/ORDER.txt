@@ -154,6 +154,7 @@ MotivicEtaleKTheory
 K3BlochGroups
 ColemanIntegration
 ArakelovGeometryAndAbelianHeights
+ExplicitConsequencesOfAbc
 HeightsRationalPointsAndObstructions
 EisensteinIdealAndRationalTorsion
 ArithmeticStatisticsPartVI
