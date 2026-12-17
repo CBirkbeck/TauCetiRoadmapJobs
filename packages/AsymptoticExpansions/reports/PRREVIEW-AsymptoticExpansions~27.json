@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticExpansions~27",
+  "head": "f51d6366dcb627264407a76ae1e9a4b48d358af0",
+  "pr": 6706,
+  "folder": "AsymptoticExpansions",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 129 changed lines since 2eed295. Checked: 4.1a and 13.6a with their Checks recomputed (16 table rows); the derivation of 4.1a from the four Tau Ceti lemmas compiled at the pins and a 13.6a signature elaborated; DLMF 1.14.18, 1.14.19, 1.14.23 and Flajolet-Sedgewick Theorem IV.10 (p. 258) read at their locators; Widder 1941 not readable (no legal copy). Of the seeded sample only 4.1a is in the change. Suggested.lean unchanged and elaborates (48 sorry warnings only); dependency check 0 problems; no layer or id removed; no change outside the pull request's own folders. The TeX scan's 19 hits are in indented fenced code blocks of untouched text and were set aside. The folder is unchanged since the previously reviewed head. One format note (13.6a has no Lean form), not blocking.",
+  "text": "baa59682232ec4fd",
+  "supplier_gaps": "add"
+ }
+}
