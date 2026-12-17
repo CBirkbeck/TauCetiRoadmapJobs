@@ -5,8 +5,8 @@
 The headline theorems:
 
 - *Log indices of lattice words.* In every lattice system, if (g; k; p) are normal-form data of a lattice word e and U is a family of one-coordinate lattices, then ind(e(U)) = ind([k; p][U∘g]) − ind(k[U∘g]).
-- *Comparison.* Let C and C′ be closed systems over R with families V and V′, indexed by one set, that generate their lattices densely. Suppose that some index carries o and o′, that the index set is closed under the scaling flows, and that ind′(v[V′∘α]) = ind(v[V∘α]) for every right-invertible matrix v. Then a unique isomorphism C → C′ carries V to V′.
-- *Uniqueness and symmetries.* Two closed realisations of one shift-preorder datum are isomorphic by a unique isomorphism matching the realising maps. So are two closed realisations of a column functional f for a predicate Q. When Q is stable under renamings and f satisfies move, the renaming group acts on each.
+- *Comparison.* Let C and C′ be closed systems over R with families V and V′, indexed by one set, that generate their lattices densely. Suppose that some index carries o and o′, that for every index a and real t one index carries scale_t(V(a)) and scale′_t(V′(a)), and that ind′(v[V′∘α]) = ind(v[V∘α]) for every right-invertible matrix v and every labelling α. Then a unique isomorphism C → C′ carries V to V′.
+- *Uniqueness and symmetries.* Two closed realisations of one shift-preorder datum are isomorphic by a unique isomorphism matching the realising maps. So are two closed realisations of a column functional f for a predicate Q, by a unique isomorphism matching the realising maps at the paths that satisfy Q. When Q is stable under renamings and f satisfies move, the renaming group acts on each.
 - *Scalar conditions at a prime.* If a prime ℓ acts on every closed subspace as scale_t for some t > 0, then every nonzero integer q acts as scale_(t·v_ℓ(q)). Every closed realisation of a column functional with the prime law at ℓ satisfies the scalar condition at ℓ.
 
 RealisationOfMatrixRankFunctionals, the base, supplies column spans, lattice words with their normal forms, dense generation and shift-preorder functionals. LatticeSystemsWithRealScalingAndPlaces supplies lattice and closed systems, truncation, scalar conditions and actions. ContinuousRankLatticesAndFiltrations supplies measured systems and the distance δ. EntropyProfilesAndGaussianModels supplies column systems and their axioms, and its Part II the existence of closed realisations.
@@ -193,7 +193,7 @@ An isomorphism is a morphism that is bijective in every ι. The automorphisms of
 
 Prove:
 
-- (a) Identities are automorphisms, composites of morphisms are morphisms, and the inverse of an isomorphism is a morphism. Every morphism is injective, preserves and reflects inclusion, fixes 0, commutes with ∩ and with every trunc_φ, and fixes every scale_t(o^ι).
+- (a) Identities are automorphisms, composites of morphisms are morphisms, and the inverse of an isomorphism is a morphism. Every morphism is injective, preserves and reflects inclusion, maps 0 to 0, commutes with ∩ and with every trunc_φ, and maps every scale_t(o^ι) to scale′_t(o′^ι).
 - (b) A morphism maps L(ι) into L′(ι) and preserves ind. On L(1) it preserves ∩, ind, the shifts and o, so it maps X isometrically into X′.
 - (c) If C′ satisfies the v-scalar condition and there is a morphism C → C′, then C satisfies the v-scalar condition.
 - (d) An action of a group Γ on C (LatticeSystemsWithRealScalingAndPlaces 8.1), restricted to the closed subspaces, is a homomorphism Γ → Aut(C). Conversely, a homomorphism Γ → Aut(C), extended by the identity to the other distinguished subspaces, is an action. The two passages are inverse to each other on closed subspaces, the only place where an action is constrained.
@@ -224,7 +224,7 @@ Prove:
 
 Route:
 
-- *Operations on lattices.* A + B = [1 1](A ⊕ B), tA + B = [t 1](A ⊕ B) and A ∩ B = A ∩ 1⁻¹B, with [1 1] and [t 1] right-invertible (RealisationOfMatrixRankFunctionals 1.2). So λ commutes with these operations. It preserves and reflects inclusion, by axiom (i) and strictness, and it fixes every scale_u(o^ι) = shift_(−u)(o^ι).
+- *Operations on lattices.* A + B = [1 1](A ⊕ B), tA + B = [t 1](A ⊕ B) and A ∩ B = A ∩ 1⁻¹B, with [1 1] and [t 1] right-invertible (RealisationOfMatrixRankFunctionals 1.2). So λ commutes with these operations. It preserves and reflects inclusion, by axiom (i) and strictness, and it maps every scale_u(o^ι) = shift_(−u)(o^ι) to scale′_u(o′^ι).
 - *Closed subspaces.* For closed S, the lattices S_n = trunc_n(S) satisfy S_n = S_(n+1) + scale_n(o^ι), and so do their images W_n = λ(S_n) in C′. (C6) gives a closed Φ(S) with trunc_n(Φ S) = W_n for every n ∈ ℕ, unique by LatticeSystemsWithRealScalingAndPlaces 4.3(b). For a lattice S, Φ(S) = λ(S); for every real u, trunc_u(Φ S) = λ(trunc_u S).
 - *Laws.* By 4.3(a) there, rel on closed subspaces is the supremum over truncations, so Φ preserves rel. It preserves and reflects inclusion (4.3(b) there), and the same construction applied to the inverse bijections gives an inverse.
   - Φ commutes with + and ⊕, which act on truncations level by level.
@@ -285,7 +285,7 @@ Route:
 - *(c1) separates the ℚ and 𝔽_2 systems.* In both, the family V(c) = shift_c(o), c ∈ ℝ, generates the lattices densely: every lattice is the value of a lattice word at it. (c2) holds with a₀ = 0 and (c3) with a′ = c − t. The matrix v = (1 2) is right-invertible over ℤ, with right inverse (1, 0)ᵀ. With labels (0, 1), v[V∘α] = o + 2·shift_1(o) is shift_1(o), of log index 1, in the ℚ system, and o, of log index 0, in the 𝔽_2 system. By 3.1, Checks, the two systems are not isomorphic.
 - *Dense generation is needed.* In the ℚ² system the family V(c) = shift_c(o) has the same log indices of column spans as in the ℚ system: every level of every value is ℚ² ⊗ W for a subspace W of ℚ^ρ, and rel is divided by len E = 2. It does not generate densely. The lattice equal to ℚ² on (−∞, 0], to a line on (0, 1] and to 0 after is at distance at least 1/2 from every value. And the systems are not isomorphic: the closed one-coordinate subspaces of the ℚ system are totally ordered, while two distinct lines on (−∞, 0] are incomparable in the ℚ² system.
 
-(AAC26, TFR/Isomorphic.lean, which compares two families in one complete system over ℤ and extends by completeness; SRI/DirectSumSubmodules3.lean.)
+(AAC26, TFR/Isomorphic.lean, which compares two families in one complete system over a commutative ring and extends by completeness; SRI/DirectSumSubmodules3.lean, over ℤ.)
 
 ### 4.2 Actions from dense generation
 
@@ -294,15 +294,16 @@ Prove: let V = (V(a))_(a ∈ A) generate the lattices of C densely, let Γ be a 
 - (a1) V∘ψ_1 = V and V∘ψ_(gh) = V∘ψ_g∘ψ_h for all g, h ∈ Γ;
 - for every g, (c1)–(c3) of 4.1 hold for C′ = C and V′ = V∘ψ_g.
 
-Then there is a unique homomorphism g ↦ Φ_g from Γ to Aut(C) with Φ_g(V(a)) = V(ψ_g(a)) for all g and a. The corresponding action (3.1(d)) gives an action of Γ on X by isometries fixing o (LatticeSystemsWithRealScalingAndPlaces 8.2). Conversely, every homomorphism Γ → Aut(C) arises in this way.
+Then there is a unique homomorphism g ↦ Φ_g from Γ to Aut(C) with Φ_g(V(a)) = V(ψ_g(a)) for all g and a. The corresponding action (3.1(d)) gives an action of Γ on X by isometries fixing o (LatticeSystemsWithRealScalingAndPlaces 8.2). Conversely, every homomorphism g ↦ Φ_g from Γ to Aut(C) arises in this way: there are an index set, a family on it that generates the lattices of C densely and maps ψ_g satisfying (a1) and (c1)–(c3) whose homomorphism is g ↦ Φ_g.
 
 Route:
 
 - By (a1), V(a) = V(ψ_g(ψ_(g⁻¹)(a))). So every value of a lattice word at V is the value at V∘ψ_g of the word with generators renamed along ψ_(g⁻¹) (RealisationOfMatrixRankFunctionals 2.1), and V∘ψ_g generates densely.
 - 4.1 gives Φ_g. Its uniqueness gives Φ_1 = id, from V∘ψ_1 = V, and Φ_g∘Φ_h = Φ_(gh), since both carry V(a) to V(ψ_(gh)(a)).
-- *Converse.* Given g ↦ Φ_g, take the index set A × Γ, the family V′(a, h) = Φ_h(V(a)) and ψ_g(a, h) = (a, gh). V′ contains V, so it generates densely, and (a1) is the group law. Φ_g preserves ind, commutes with column spans and with scale_t, and fixes o, which gives (c1)–(c3) with the index (a₀, 1). By uniqueness the homomorphism produced is g ↦ Φ_g.
+- *Enlargement.* Let A⁺ = (A ⊔ {∗}) × ℝ, V⁺((a, t)) = scale_t(V(a)) and V⁺((∗, t)) = scale_t(o). Its members are lattices: the V(a) are (RealisationOfMatrixRankFunctionals 3.4), and scale_t = shift_(−t) on lattices by (C2) of LatticeSystemsWithRealScalingAndPlaces 4.1. It contains V, as scale_0 is the identity on closed subspaces (4.4(a) there), so it generates densely. It carries o at (∗, 0), and the flow law scale_t∘scale_s = scale_(t+s) makes it closed under every scale_t.
+- *Converse.* Given g ↦ Φ_g, take the index set A⁺ × Γ, the family V′(b, h) = Φ_h(V⁺(b)) and ψ_g(b, h) = (b, gh). V′ contains V⁺, so it generates densely, and (a1) is the group law. V′∘ψ_g = Φ_g∘V′, and Φ_g preserves ind, commutes with column spans and with scale_t, and fixes o. This gives (c1), (c2) with the index ((∗, 0), 1), and (c3) with the index ((c, s + t), h) for ((c, s), h). By uniqueness the homomorphism produced is g ↦ Φ_g.
 
-*Needs:* 3.1, 4.1; RealisationOfMatrixRankFunctionals 2.1, 3.4; LatticeSystemsWithRealScalingAndPlaces 8.1, 8.2.
+*Needs:* 3.1, 4.1; RealisationOfMatrixRankFunctionals 2.1, 3.4; LatticeSystemsWithRealScalingAndPlaces 4.1, 4.4, 8.1, 8.2.
 
 **Checks.**
 
@@ -313,11 +314,11 @@ Route:
 
 ### Examples
 
-The ℚ and 𝔽_2 systems with the family of shifted unit lattices, separated by the column span of (1 2); the ℚ² system, where the same family does not generate densely; the action built from a given action on the index set A × Γ.
+The ℚ and 𝔽_2 systems with the family of shifted unit lattices, separated by the column span of (1 2); the ℚ² system, where the same family does not generate densely; the action built from a given action on the index set A⁺ × Γ.
 
 ### Dependencies
 
-4.1 uses 1.2, 2.2, 3.1, 3.2, RealisationOfMatrixRankFunctionals 2.1, 2.2 and 3.4, LatticeSystemsWithRealScalingAndPlaces 3.1, 3.2, 4.1 and 4.3, and ContinuousRankLatticesAndFiltrations 10.1. 4.2 uses 3.1, 4.1, RealisationOfMatrixRankFunctionals 2.1 and 3.4, and LatticeSystemsWithRealScalingAndPlaces 8.1 and 8.2.
+4.1 uses 1.2, 2.2, 3.1, 3.2, RealisationOfMatrixRankFunctionals 2.1, 2.2 and 3.4, LatticeSystemsWithRealScalingAndPlaces 3.1, 3.2, 4.1 and 4.3, and ContinuousRankLatticesAndFiltrations 10.1. 4.2 uses 3.1, 4.1, RealisationOfMatrixRankFunctionals 2.1 and 3.4, and LatticeSystemsWithRealScalingAndPlaces 4.1, 4.4, 8.1 and 8.2.
 
 ## Layer 5: Closed realisations of shift-preorder data
 
@@ -367,7 +368,7 @@ Route: apply 4.1 with A = T × ℝ, V(x, φ) = trunc_φ(U(x)), V′ defined from
 - *(c1).* For α = ((l_i, φ_i))_i, v[V∘α] = [v v][U∘(l ⊔ (o_(φ_i))_i)] by 5.1(a). It is a lattice, and its log index is the limit, as φ → +∞, of the log indices of its truncations (LatticeSystemsWithRealScalingAndPlaces 4.3(c)). By (5) these are r_φ([v v], l ⊔ (o_(φ_i))_i) − card(ρ)·φ, the same numbers in C′.
 - 4.1 gives Φ with Φ(V(a)) = V′(a). Φ commutes with truncations, so trunc_n(Φ U(x)) = trunc_n(U′(x)) for every n, and Φ(U(x)) = U′(x) by 4.3(b) there. Conversely, an isomorphism with Φ(U(x)) = U′(x) carries V to V′, so Φ is unique.
 
-*Needs:* 4.1, 5.1; LatticeSystemsWithRealScalingAndPlaces 4.1, 4.3.
+*Needs:* 4.1, 5.1; LatticeSystemsWithRealScalingAndPlaces 4.1, 4.3; EntropyProfilesAndGaussianModelsPartII 6.3.
 
 **Checks.**
 
@@ -409,7 +410,7 @@ The integral functional on ℝ, realised by the ℚ system, with the discrete or
 
 ### Dependencies
 
-5.1 uses 3.1, LatticeSystemsWithRealScalingAndPlaces 3.2, 4.1 and 4.4, RealisationOfMatrixRankFunctionals 1.3, 3.4 and 9.1, and ContinuousRankLatticesAndFiltrations 10.1. 5.2 uses 4.1, 5.1 and LatticeSystemsWithRealScalingAndPlaces 4.1 and 4.3. 5.3 uses 4.2, 5.1, 5.2 and LatticeSystemsWithRealScalingAndPlaces 4.3 and 8.2. The Checks of 5.1 use EntropyProfilesAndGaussianModelsPartII 6.3.
+5.1 uses 3.1, LatticeSystemsWithRealScalingAndPlaces 3.2, 4.1 and 4.4, RealisationOfMatrixRankFunctionals 1.3, 3.4 and 9.1, and ContinuousRankLatticesAndFiltrations 10.1. 5.2 uses 4.1, 5.1, LatticeSystemsWithRealScalingAndPlaces 4.1 and 4.3, and EntropyProfilesAndGaussianModelsPartII 6.3. 5.3 uses 4.2, 5.1, 5.2 and LatticeSystemsWithRealScalingAndPlaces 4.3 and 8.2. The Checks of 5.1 use EntropyProfilesAndGaussianModelsPartII 6.3.
 
 ## Layer 6: Closed realisations of a column functional
 
@@ -426,7 +427,7 @@ and f(s^φ) → f(s) as φ → +∞.
 Route:
 
 - *Lower bound.* mono, with p = 1 and q the inclusion of the columns of s.
-- *The pair bound.* For a label x with Q(x), shift β and real φ, let P be the one-row system with matrix (1 1), labels x and zero, and shifts β and −φ. x and zero are on a common chain, with d_I(x, zero) = ‖x‖ (EntropyProfilesAndGaussianModels 5.3(d), 5.5). raise, f ≤ J and pair give f(P) ≤ J(P) = β + E max(‖x‖Z, −φ − β). Since E Z = 0 and G(−d, ϑ) = G(d, ϑ), E max(dZ, −ϑ) = G(d, ϑ). So f(P) ≤ β + G(‖x‖, φ + β).
+- *The pair bound.* For a label x with Q(x), shift β and real φ, let P be the one-row system with matrix (1 1), labels x and zero, and shifts β and −φ. x and zero are on a common chain, with d_I(x, zero) = ‖x‖ (EntropyProfilesAndGaussianModels 5.3(d), 5.5). raise for f, f ≤ J and pair give f(P) = β + f(T(x, zero, −φ − β)) ≤ β + J(T(x, zero, −φ − β)) = β + E max(‖x‖Z, −φ − β). Since E Z = 0 and G(−d, ϑ) = G(d, ϑ), E max(dZ, −ϑ) = G(d, ϑ). So f(P) ≤ β + G(‖x‖, φ + β).
 - *One appended column.* Let s′ be s with one column e_j appended, labelled zero with shift −φ. Write c = c(j), and let P be as above with x = x_c and β = β_c.
   - Let M have rows {0} ⊔ ρ and columns a ⊔ κ ⊔ a′. Row 0 of M is 1 at a and at a′ and 0 elsewhere. The rows in ρ are 0 at a, s.v on κ and e_j at a′. Column a has label x and shift β, and column a′ has label zero and shift −φ.
   - M is block upper-triangular, with diagonal blocks Id((x), (β)) and s′. So triangular, add and diag give β + f(s′) ≤ f(M).
@@ -478,7 +479,7 @@ Route:
 
 **Checks.**
 
-- *The tag datum of J at zero.* For f = J with pair, r_φ((1), ((zero, β))) = J(Id((zero), (β))^φ) + φ = max(β + φ, 0). This is the integral functional of RealisationOfMatrixRankFunctionals 9.1, Checks, at the tag β. And V(o_φ) = V((zero, −φ)) = scale_φ(o), as 5.1(a) requires.
+- *The tag datum of J at zero.* For f = J with CA(Q, J) and pair, r_φ((1), ((zero, β))) = J(Id((zero), (β))^φ) + φ = max(β + φ, 0). This is the integral functional of RealisationOfMatrixRankFunctionals 9.1, Checks, at the tag β. And V(o_φ) = V((zero, −φ)) = scale_φ(o), as 5.1(a) requires.
 - *Values off Q are free.* Changing U at a path outside Q changes no condition of a closed realisation, so (c) holds only on Q.
 
 (AAC26, SRI/SubUZero.lean, SRI/UZeroMem.lean, SRI/PiecewiseReplicateCol.lean; SRI/CoordLeWithZero.lean, for the tag form of the existence statement.)
@@ -523,7 +524,7 @@ The bound of 6.1 with equality for s = Id((zero), (β)); the tag datum of J at z
 
 ### Dependencies
 
-6.1 uses EntropyProfilesAndGaussianModels 5.3, 5.5, 8.1, 8.3 and 8.4. 6.2 uses 5.1, 6.1, LatticeSystemsWithRealScalingAndPlaces 3.2, 4.1, 4.3 and 4.4, RealisationOfMatrixRankFunctionals 2.2 and 3.3, and EntropyProfilesAndGaussianModelsPartII 6.4. 6.3 uses 3.1, 5.2 and 6.2. 6.4 uses 5.3, 6.2 and EntropyProfilesAndGaussianModels 2.1, 4.2 and 8.3.
+6.1 uses EntropyProfilesAndGaussianModels 5.3, 5.5, 8.1, 8.3 and 8.4. 6.2 uses 5.1, 6.1, LatticeSystemsWithRealScalingAndPlaces 3.2, 4.1, 4.3 and 4.4, RealisationOfMatrixRankFunctionals 2.2 and 3.3, EntropyProfilesAndGaussianModels 8.1 and 8.3, and EntropyProfilesAndGaussianModelsPartII 6.4. 6.3 uses 3.1, 5.2 and 6.2. 6.4 uses 5.3, 6.2, EntropyProfilesAndGaussianModels 2.1, 4.2 and 8.3, and LatticeSystemsWithRealScalingAndPlaces 8.2.
 
 ## Layer 7: Scalar conditions at a prime
 
@@ -572,7 +573,7 @@ Route:
 
 **Checks.**
 
-- *A functional without the prime law.* Take the ℚ system, Q = {zero} and U(zero) = o. The scale_β(o) generate the lattices densely, so (C, U) is a closed realisation of f(s) = ind(U[s]). With labels zero, zero and t = 1, U[P] = o has log index 0, while U[P′] = o + ℓ·scale_(−1)(o) = shift_1(o) has log index 1. So f(P′) ≠ f(P), in line with the failure of the scalar condition at ℓ in the ℚ system (LatticeSystemsWithRealScalingAndPlaces 6.1, Checks).
+- *A functional without the prime law.* Take the ℚ system, Q = {zero} and U(zero) = o. The scale_β(o) generate the lattices densely, so (C, U) is a closed realisation of f(s) = ind(U[s]). With labels zero, zero, shifts 0, 0 and t = 1, U[P] = o has log index 0, while U[P′] = o + ℓ·scale_(−1)(o) = shift_1(o) has log index 1. So f(P′) ≠ f(P), in line with the failure of the scalar condition at ℓ in the ℚ system (LatticeSystemsWithRealScalingAndPlaces 6.1, Checks).
 - *Under the scalar condition.* If C satisfies the scalar condition at ℓ, then ℓ·scale_(−1)(o) = scale_0(o) = o, and U[P′] = o has log index 0 = f(P).
 
 (AAC26, SRI/CoordLeWithZero.lean, for the scalar conditions of closed realisations of J and of Δ_ℓ; SRI/DirectSumSubmodules2.lean.) The source assumes the Gaussian functional axioms; (a) and (b) use only the stated law and Q(zero).

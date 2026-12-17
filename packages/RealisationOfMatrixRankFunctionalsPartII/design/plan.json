@@ -84,8 +84,7 @@
      "prerequisites": [
       "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
       "mathlib:continuous_of_le_add_edist",
-      "mathlib:PseudoEMetricSpace",
-      "target:1.1"
+      "mathlib:PseudoEMetricSpace"
      ],
      "api": [
       {
@@ -237,7 +236,7 @@
      "id": "3.1",
      "kind": "definition",
      "name": "ClosedSystemHom",
-     "statement": "A morphism Φ : C → C′ of closed systems over R is a family of maps C(ι) → C′(ι) preserving rel, sending o^ι to o′^ι and commuting with +, S ↦ tS, (S, B) ↦ S ∩ t⁻¹B (B closed), ⊕ and every scale_t; an isomorphism is bijective in every ι. Then: composites and inverses; every morphism is injective, preserves and reflects inclusion, fixes 0, commutes with ∩ and trunc_φ, maps L(ι) into L′(ι) preserving ind, and maps X isometrically into X′; a morphism into a system with the v-scalar condition forces it on the source; LatticeSystemsWithRealScalingAndPlaces 8.1 actions are exactly homomorphisms Γ → Aut(C) on closed subspaces.",
+     "statement": "A morphism Φ : C → C′ of closed systems over R is a family of maps C(ι) → C′(ι) preserving rel, sending o^ι to o′^ι and commuting with +, S ↦ tS, (S, B) ↦ S ∩ t⁻¹B (B closed), ⊕ and every scale_t; an isomorphism is bijective in every ι. Then: composites and inverses; every morphism is injective, preserves and reflects inclusion, maps 0 to 0 and every scale_t(o^ι) to scale′_t(o′^ι), commutes with ∩ and trunc_φ, maps L(ι) into L′(ι) preserving ind, and maps X isometrically into X′; a morphism into a system with the v-scalar condition forces it on the source; LatticeSystemsWithRealScalingAndPlaces 8.1 actions are exactly homomorphisms Γ → Aut(C) on closed subspaces.",
      "hypotheses": [
       "C, C′ closed systems over a commutative ring R"
      ],
@@ -372,7 +371,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "TFR/Isomorphic.lean (two families in one complete system over ℤ, extension by completeness); SRI/DirectSumSubmodules3.lean"
+      "where": "TFR/Isomorphic.lean (two families in one complete system over a commutative ring, extension by completeness); SRI/DirectSumSubmodules3.lean (over ℤ)"
      },
      "prerequisites": [
       "target:1.2",
@@ -426,7 +425,7 @@
      "id": "4.2",
      "kind": "theorem",
      "name": "exists_unique_action_of_denseGeneration",
-     "statement": "Let V generate the lattices of C densely and ψ_g : A → A (g ∈ Γ) satisfy V∘ψ_1 = V, V∘ψ_(gh) = V∘ψ_g∘ψ_h and (c1)–(c3) of 4.1 for V′ = V∘ψ_g. Then a unique homomorphism g ↦ Φ_g from Γ to Aut(C) has Φ_g(V(a)) = V(ψ_g(a)); Γ acts on X by isometries fixing o. Every homomorphism Γ → Aut(C) arises so.",
+     "statement": "Let V generate the lattices of C densely and ψ_g : A → A (g ∈ Γ) satisfy V∘ψ_1 = V, V∘ψ_(gh) = V∘ψ_g∘ψ_h and (c1)–(c3) of 4.1 for V′ = V∘ψ_g. Then a unique homomorphism g ↦ Φ_g from Γ to Aut(C) has Φ_g(V(a)) = V(ψ_g(a)); Γ acts on X by isometries fixing o. Conversely, every homomorphism Γ → Aut(C) arises so from some index set, densely generating family and maps ψ_g with (a1) and (c1)–(c3).",
      "hypotheses": [
       "C a closed system over R",
       "Γ a group"
@@ -440,6 +439,8 @@
       "target:4.1",
       "roadmap:RealisationOfMatrixRankFunctionals §2.1",
       "roadmap:RealisationOfMatrixRankFunctionals §3.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
       "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.1",
       "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.2"
      ],
@@ -464,7 +465,7 @@
       {
        "name": "every_action_arises",
        "kind": "characterisation",
-       "statement": "For a given action, the family V′(a, h) = Φ_h V(a) on A × Γ with ψ_g(a, h) = (a, gh) returns it."
+       "statement": "For a given homomorphism g ↦ Φ_g, enlarge V to V⁺ on A⁺ = (A ⊔ {∗}) × ℝ (all scale_t V(a) and scale_t o); the family V′(b, h) = Φ_h V⁺(b) on A⁺ × Γ with ψ_g(b, h) = (b, gh) satisfies (a1), (c1)–(c3) and returns g ↦ Φ_g."
       }
      ]
     }
@@ -548,7 +549,8 @@
       "target:4.1",
       "target:5.1",
       "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
-      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3"
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §6.3"
      ],
      "api": [
       {
@@ -714,7 +716,7 @@
       {
        "name": "tag_datum_at_zero",
        "kind": "computation",
-       "statement": "f = J with pair: r_φ((1), ((zero, β))) = max(β + φ, 0), the integral functional; V((zero, −φ)) = scale_φ o."
+       "statement": "f = J with CA(Q, J) and pair: r_φ((1), ((zero, β))) = max(β + φ, 0), the integral functional; V((zero, −φ)) = scale_φ o."
       },
       {
        "name": "off_Q_free",
@@ -894,7 +896,7 @@
       {
        "name": "no_prime_law",
        "kind": "non-example",
-       "statement": "ℚ system, Q = {zero}, f(s) = ind(U[s]): U[P] = o (ind 0), U[P′] = shift_1 o (ind 1)."
+       "statement": "ℚ system, Q = {zero}, f(s) = ind(U[s]), labels zero, zero, shifts 0, 0, t = 1: U[P] = o (ind 0), U[P′] = shift_1 o (ind 1)."
       },
       {
        "name": "under_scalar_condition",
