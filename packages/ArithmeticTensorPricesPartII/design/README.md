@@ -8,11 +8,11 @@ The headline statements:
 - *Implications.* For a local price H of the trivial absolute value of a number field, at any width function: the archimedean obstruction at any fixed rates implies the height inequality. A geometric price with the height inequality, bounded by the upper price over ℂ on integer tensors, satisfies the product formula. The product formula passes to subfields and, by an ultralimit, to one price over every algebraic field of characteristic 0.
 - *Duality and the crossing rule.* ⪯₂ is transitive, and on 0/1 tensors it is dual to the modular functionals defined here. Tree-like modular functionals, or tree-like spectral points over ℚ, would give the two-error crossing rule.
 - *Wire geometry.* Wire pseudometrics of prices over every field are Busemann convex and satisfy a crossing inequality that ℓ¹ distances fail. A closed class of such pseudometrics that contains a non-tree member contains every finite Euclidean planar configuration.
-- *Existence.* The two-error crossing rule fails. There is a geometric price over ℂ with a height obstruction, and over every number field one geometric price has the obstruction at all rates, the height inequality, the bound by the upper price, the product formula, placewise choice and residue recovery. Over every field of characteristic 0 the crossing tensor has no cheap resolutions.
+- *Existence.* The two-error crossing rule fails. Over every field of characteristic 0 some dual-test price on ℝ² has the Euclidean distance as wire pseudometric. There is a geometric price over ℂ with a height obstruction, and over every number field one geometric price has the obstruction at all rates, the height inequality, the bound by the upper price, the product formula, placewise choice and residue recovery. Over every field of characteristic 0 the crossing tensor has no cheap resolutions.
 
-The roadmap sits on ArithmeticTensorPrices and SpectralPointsOfPlacedTensors, with AsymptoticSpectra (Strassen duality), CATZeroSpaces (Busemann convexity, normed spaces), GlobalNumberFields and SubspaceTheorem (places above a place). Its routes follow the formal library OAI26lib, to the depth each section records.
+The roadmap sits on ArithmeticTensorPrices and SpectralPointsOfPlacedTensors, with AsymptoticSpectra (Strassen duality), CATZeroSpaces (Busemann convexity, normed spaces), GlobalNumberFields and SubspaceTheorem (places above a place). Every route is written here; where a step is a theorem of the formal library OAI26lib, the section names the module that proves it.
 
-Layer guide. Layer 1 treats local prices as functions of the placement, and residue prices. Layer 2 relates the arithmetic predicates of one price and moves them between fields. Layers 3 and 4 give placewise choice, residue recovery and means of samples. Layer 5 treats ⪯₂ on many parties and the crossing rule on four, and Layer 6 the wire geometry of prices. Layer 7 routes wires from grids of triangle labels and proves the conditional robust two-error bound. Layer 8 proves the existence statements on four parties and in the plane, and Layer 9 the arithmetic ones.
+Layer guide. Layer 1 treats local prices as functions of the placement, and residue prices. Layer 2 relates the arithmetic predicates of one price and moves them between fields. Layers 3 and 4 give placewise choice, residue recovery and means of samples. Layer 5 treats ⪯₂ on many parties, trajectory functionals and the crossing rule on four, and Layer 6 the wire geometry of prices. Layer 7 routes wires from grids of triangle labels and proves the conditional robust two-error bound. Layer 8 proves the existence statements on four parties and in the plane, and introduces dual-test prices. Layer 9 passes from dual-test prices to profiles and proves the arithmetic existence statements.
 
 ## Conventions
 
@@ -20,8 +20,8 @@ Layer guide. Layer 1 treats local prices as functions of the placement, and resi
 - **Units.** Logarithms are to base 2 and prices are in bits, except in 3.1–3.3 and 4.2–4.3, which keep the natural-unit constants of their route. There H_e = (ln 2)·H, logarithms are natural, and a one-sided price is in nats.
 - **Rates.** A flexible price for the trivial absolute value of a number field has the obstruction at rates (α, γ) at T if it has the archimedean obstruction of ArithmeticTensorPrices 11.1 at T at rates (α, γ). It has the obstruction at natural rates if it has it at rates (log₂ e, log₂ e) at every nonzero integral T. The obstruction at rates (α, γ) implies the obstruction at rates (α′, γ′) whenever α′ ≥ α and γ′ ≥ γ, since every decomposition admitted at the larger rates is admitted at the smaller ones.
 - **Upper prices over ℂ.** UP_ℂ is the upper price of SpectralPointsOfPlacedTensors 6.1 over ℂ. A tensor with entries in ℤ is a tensor over every field, so UP_ℂ(T) is defined for it whatever field T is read over. For a subfield K of ℂ and a tensor T over K, UP_ℂ(T) ≤ UP_K(T), because restrictions over K are restrictions over ℂ.
-- **Modular functionals.** These are defined in 5.2. Every modular price of ArithmeticTensorPrices 4.2, restricted to nonzero tensors with entries 0 and 1, is a modular functional. The statements of Layers 5 and 8 about modular objects are stated for modular functionals, because the library's separation and existence steps produce functionals on 0/1 tensors and no extension to all rational tensors.
-- **Reading the library.** OAI26lib uses natural logarithms. The translations used below are as follows; each is checked where it is used.
+- **Modular functionals.** These are defined in 5.2. Every modular price of ArithmeticTensorPrices 4.2, restricted to nonzero tensors with entries 0 and 1, is a modular functional. The statements of Layers 5 and 8 about modular objects are stated for modular functionals, because the library's separation and existence steps produce trajectory functionals (5.4), whose restrictions to rays are functionals on 0/1 tensors, and no extension to all rational tensors.
+- **Reading the library.** OAI26lib uses natural logarithms. The translations used below are as follows; each is justified where it is used.
   - Its prices are in nats.
   - Its soft maximum at w is the soft_w of ArithmeticTensorPrices 8.1 with e in place of 2.
   - Its flexible and local prices on an arbitrary site type are those of ArithmeticTensorPrices 8.3–8.4.
@@ -31,10 +31,12 @@ Layer guide. Layer 1 treats local prices as functions of the placement, and resi
   - Its samples and product formula are those of ArithmeticTensorPrices 12.1.
   - Its modular-mode simulations of 0/1 objects are the comparison ⪯₂ (5.2).
   - Its robust bound has integer errors (7.2).
+  - Its tropical prices on trajectories are the trajectory functionals of 5.4.
+  - Its tensor prices of the folder Transcendence/Schanuel are the dual-test prices of 8.4, in bits, and its profiles are those of 9.0.
 
   Module paths are under lean/OAI/NumberTheory unless they say otherwise.
-- **Junk values.** As in ArithmeticTensorPrices (Conventions): prices of Layers 1–4 and 9 take −∞ exactly at zero tensors, and they are read with the value 0 there where a price or price system of SpectralPointsOfPlacedTensors is meant.
-- **Sources and depth.** Every statement below has its route written here. Where the route follows OAI26lib, the section says how deeply the library was followed: "in full" means the route is written out here step by step; "at head level" means the decomposition into lemmas and their statements were read and checked, but not the proofs of the lemmas; "as a statement" means only the statement was read. The library is machine-written and unrefereed. ATG, ACT and OAI26 are unrefereed manuscripts. They are cited only as analogues, and no statement rests on them. FritzVS2 is a lead for 5.2.
+- **Junk values.** As in ArithmeticTensorPrices (Conventions): prices of Layers 1–4 and 9 take −∞ exactly at zero tensors, and they are read with the value 0 there where a price or price system of SpectralPointsOfPlacedTensors is meant. Dual-test prices (8.4) and profiles (9.0) take the value 0 at zero tensors.
+- **Sources and route detail.** Every statement below has its route written here. Each section has a line "Route detail" after its route: "in full" means that every step is written out here; otherwise the line names the steps written out here and the OAI26lib modules whose theorems carry the remaining steps, each of which the route states. The library is machine-written and unrefereed. ATG, ACT and OAI26 are unrefereed manuscripts. They are cited only as analogues, and no statement rests on them. FritzVS2 is a lead for 5.2.
 
 ## Layer 1: Local prices in the placement
 
@@ -51,7 +53,7 @@ Route:
 3. *Dichotomy.* If the price difference is at least W({x_i, y_i}) times the log-dimension of the leg, the moving-leg bound (ArithmeticTensorPrices 9.2(c)) gives the inequality. Otherwise use the exterior decomposition of the doubled wire into two cut summands. By the sum bound with m = 2 (ArithmeticTensorPrices 9.2(a)) one summand stays expensive, and placing its output along the segment gives one of two shifted affine bounds.
 4. Let n → ∞.
 
-Depth: at head level (the coupling lemma and the dichotomy step were read as statements with their assembly).
+Route detail: the steps are written here; the coupling lemma of step 1 and the dichotomy of step 3 are theorems of Joint/Coupling.lean and Joint/Split.lean, with the cut decomposition of Joint/Cut.lean and Joint/Exterior.lean.
 
 API, proved here:
 
@@ -80,7 +82,7 @@ Route:
 3. With all legs at one point, F(T; y) is the entry size e_v(T), and e_v(T) ≤ F(T; x) by the entry bound (ArithmeticTensorPrices 9.1). Hence F(T; (1 − t)x + c) ≤ F(T; x). Let t → 0 by step 1, and apply the result to −c as well.
 4. (b) H(T; x + y) = 2·H(T; (x + y)/2) by homogeneity, and 1.1 at t = 1/2 gives at most H(T; x) + H(T; y).
 
-Depth: in full.
+Route detail: in full.
 
 **Checks.**
 
@@ -100,7 +102,7 @@ Route:
 3. *Descent.* If T and T′ have j(T) = j(T′), then j(T − T′) = 0. The sum bound gives f_T′(a) ≤ soft_(a·V₁(S))(f_T(a), f_(T′−T)(a)), and soft_(aw)(c)/a = soft_w(c/a) (ArithmeticTensorPrices 8.1). In the limit the right side tends to soft_w(J, −∞) = J, so the limit depends only on j(T). Define J on tensors over k through lifts.
 4. *Laws.* Lift k-matrices to R-matrices; their images under ι have v-integral entries. Lift block families entrywise, with 0 lifted to 0, which keeps supports. Lift nonzero scalars to elements r with v(ι(r)) = 1. Then additivity, invariance under nonzero scaling, monotonicity under restriction, the direct-sum law and positive homogeneity pass to the limit.
 
-Depth: in full for the route above; the library's descent of the limit to residue tensors was followed at head level.
+Route detail: in full; OAI26lib also proves the descent of step 3 in Residue.lean.
 
 **Checks.**
 
@@ -133,7 +135,7 @@ Route. Suppose the height inequality fails at T. Then for some finite s, reals a
 
 Generality. The route uses only invariance under nonzero scaling, additivity under ⊗, monotonicity under restriction and the sum bound at W. So it holds for local prices at any width function on any set of sites. The fixed rates of the library (one nat for each) are absorbed by the amplifications, so any fixed α, γ > 0 work.
 
-Depth: at head level (Gluing, stability, both amplifications and the assembly read as statements, with the rate bookkeeping checked).
+Route detail: the assembly and the rate bookkeeping are written here; gluing, stability and the two amplifications are theorems of Height/Arithmetic.lean, Height/Obstruction.lean and Height/Amp.lean.
 
 **Checks.**
 
@@ -148,21 +150,25 @@ Prove: let K be a number field and H a geometric price over K that satisfies the
 
 Route:
 
-1. *Admissible prices.* For a finite place v and t > 0, the flexible prices for |·|_v^t on ℝ² below H on |·|_v^t-integral tensors and above the entry size form a compact space in the product topology. ArithmeticTensorPrices 9.1 gives the lower bound and H the upper one.
-2. *Tight wires.* By the height inequality, an admissible price can be chosen that is tight on wires.
-3. *Upgrade.* Take a maximal admissible element and upgrade it to a local price at V₁ by comparison with the shared-bit law. The upper-price hypothesis enters only through relay kernels, which are placed tensors with entries in ℤ. Their value under H is bounded by their upper price over ℂ.
+1. *Admissible prices.* Fix a finite place v and t > 0. A flexible price for |·|_v^t on ℝ² is admissible when it is at most H on |·|_v^t-integral tensors and at least the entry size. The admissible prices form a compact space in the product topology; ArithmeticTensorPrices 9.1 gives the lower bound and H the upper one.
+2. *Tight wires.* An admissible price P is tight on wires when P(E_ab(q)) = ‖a − b‖·log₂ q, which is H(E_ab(q)), for all a, b and q. By the height inequality, some admissible price is tight on wires.
+3. *Upgrade.* Take a maximal admissible element P that is tight on wires. A relay from a placed tensor A to a placed tensor B at cost r is a placed tensor R with entries in ℤ and UP_ℂ(R) ≤ r such that B is a restriction of A ⊗ R. Then P(B) ≤ P(A) + P(R) ≤ P(A) + H(R) ≤ P(A) + r, since R is integral; the upper-price hypothesis enters only here, through the relay kernels R. Planar relays show that P is also tight on labels: P(Δ_S(q)) = V₁(S)·log₂ q, the shared-bit law of geometric prices. This makes P a local price at V₁.
 4. *The inequality.* Collecting the samples over a finite set s gives the product formula at T.
 
 The library takes K as a subfield of ℂ only to read the hypothesis through an embedding. On tensors with entries in ℤ the embedding plays no role, so it is dropped here.
 
 Open, and not claimed: whether UP_K, or UP over ℚ, can replace UP_ℂ. Both are larger than UP_ℂ on integer tensors, so the hypothesis would become weaker.
 
-Depth: at head level (Close.lean and Relay.lean read with the statements of the admissible, wire and upgrade steps; where the upper price enters was checked).
+API, proved here:
+
+- *Upper price.* Every geometric price H over ℂ satisfies H(T) ≤ UP_ℂ(T) for every placed tensor T over ℂ in ℝ². Route: let T have legs in S, put p = UP_ℂ(T) and fix ε > 0. A short supply (SpectralPointsOfPlacedTensors 6.1) writes T^⊗n, for large n, as a sum of at most 2^(εn) restrictions of tensors of wire systems of cost at most (p + ε)n. The wire law and additivity under ⊗ give each of these tensors H at most (p + ε)n, restriction keeps the bound, and the sum bound (ArithmeticTensorPrices 9.2(a)) adds at most V₁(S)·εn. So H(T) ≤ p + ε(1 + V₁(S)); let ε → 0.
+
+Route detail: the assembly and the entry of the upper price are written here; steps 1–3 are theorems of Envelope/Admissible.lean, Envelope/Wire.lean and Envelope/Relay.lean. The API is written here in full.
 
 **Checks.**
 
 - *One point.* With all legs at one point, H(T) = 0 for every nonzero T, and samples at (id, t, v) give T the entry size t·log₂ max_x|T_x|_v. For K = ℚ and T = 30, Σ_(p∈{2,3,5}) log₂|30|_p = −log₂ 30 ≈ −4.907 and arch(30) = log₂ 30. So the product formula at T is the product formula for 30.
-- *The upper-price bound is satisfied by a geometric price over ℂ.* A short supply writes T^⊗n as a sum of 2^(εn) restrictions of wire-system tensors of cost (p + ε)n. The wire law and the sum bound (ArithmeticTensorPrices 9.2) give H(T) ≤ p + ε(1 + V₁(S)).
+- *The upper-price bound on a wire.* For E_ab(4) with ‖a − b‖ = 3, the wire itself is a supply of cost 3·log₂ 4 = 6, so UP_ℂ(E_ab(4)) ≤ 6, while H(E_ab(4)) = 6 by the wire law. The bound of the API holds with equality, and UP_ℂ(E_ab(4)) = 6.
 
 ### 2.3 Subfields and residue prices
 
@@ -182,7 +188,7 @@ Route:
 3. Σ_(w|v) n_w = n_v (GlobalNumberFields Layer 0, local degrees). For each v ∈ s keep a w above v with the largest P_w(ικT) − H(ικT). Its term n_v·(P_w − H) is at least Σ_(w|v) n_w·(P_w − H).
 4. (b) ker ρ is a maximal ideal 𝔭 of O_K. Applying the product formula at any nonzero T, with s = {𝔭} and t = 1, gives a sample (u, P) at (ι, 1, 𝔭). Then u(ι(r)) = |r|_𝔭 ≤ 1 on O_K, and ρ(r) = 0 exactly when |r|_𝔭 < 1. Apply 1.3 with R = O_K, j = ρ and F = P. For every tensor T over O_K, ι(T) is u-integral, so J(ρT; x) ≤ P(ιT; x) ≤ H(ιT; x).
 
-Depth: in full.
+Route detail: in full.
 
 **Checks.**
 
@@ -198,17 +204,17 @@ Prove:
 
 Locator: OAI26lib, ExtendedRiemannHypothesis/Price/Global.lean (Price.localProductFormula, ColdPrice.exists_pf) and Limit.lean, for (a) with geometric prices. (b) is proved here.
 
-*Needs:* 2.3(a); ArithmeticTensorPrices 8.3–8.5, 9.1, 9.3(a), 12.1; AsymptoticSpectra 3.1 (`tensorRank`); Mathlib `Ultrafilter`.
+*Needs:* 2.3(a); ArithmeticTensorPrices 8.3–8.5, 9.1, 9.3(a), 12.1; AsymptoticSpectra 3.1; Mathlib `Ultrafilter`; Tau Ceti `TauCeti.CoordTensor.tensorRank`.
 
 Route:
 
-1. *Directed system.* For (a), fix an embedding σ : A → ℂ, which exists since A is algebraic over ℚ. The number fields F ⊆ A form a directed set, and 𝒰 is an ultrafilter on it containing every tail {F : F ⊇ F₀}. For each F choose a price H_F over F: the given price for σ(F)(i), restricted to σ(F). By 2.3(a) it has the product formula at the inclusions of the number fields contained in F.
+1. *Directed system.* For (a), fix an embedding σ : A → ℂ, which exists since A is algebraic over ℚ. The number fields F ⊆ A form a directed set, and 𝒰 is an ultrafilter on it containing every tail {F : F ⊇ F₀}. For each F choose a price H_F over F: the given price for σ(F)(i), restricted to tensors over σ(F) and read on F through σ. By 2.3(a) the given price has the product formula at the embedding into σ(F)(i) of every number field contained in F. Restricting its samples, absolute values and local prices from σ(F)(i) to σ(F) gives samples of H_F with the same inequality at each tensor, so H_F has the product formula at the inclusions of the number fields contained in F.
 2. *Compactness.* For a tensor T over A with legs in S, eventually F contains its entries and a tensor-rank decomposition over A. Then 0 ≤ H_F(T) ≤ W(S)·log₂ R_S(T) (ArithmeticTensorPrices 9.3(a)), so H(T) = lim_𝒰 H_F(T) exists in ℝ for T ≠ 0. Put H(0) = −∞.
 3. *Laws.* Additivity, invariance under scaling, monotonicity under a restriction (eventually defined over F), the direct-sum law (soft_w is continuous) and homogeneity are conditions on finitely many values, so they pass to the ultralimit.
 4. *Samples.* Fix ι : K → A, a nonzero integral T, s and t. For each F take samples (u_(F,v), P_(F,v)) of H_F with the inequality at T. For x ∈ A, u_(F,v)(x) takes finitely many values, those of the places of ℚ(x) above v raised to t, so u_v = lim_𝒰 u_(F,v) is an absolute value on A extending |·|_v^t. P_(F,v)(T′) lies between the entry size and H_F(cT′) − log₂ u(c) for a c ∈ K making T′ integral, so P_v = lim_𝒰 P_(F,v) exists. It is a local price for u_v at W, and P_v ≤ H on u_v-integral tensors. The inequality at T passes to the limit.
 5. (b) Choose for every finitely generated subfield F ⊆ A an embedding σ_F : F → ℂ; one exists because F is countable of finite transcendence degree. Take an ultrafilter on these subfields containing every tail, and put H_A(T) = lim H(σ_F(T)). Steps 2 and 3 apply verbatim, and σ_F fixes ℚ.
 
-Depth: in full for the route above; the library's ultralimit (Limit.lean) was followed at head level.
+Route detail: in full; OAI26lib proves (a) in Global.lean and Limit.lean.
 
 **Checks.**
 
@@ -221,7 +227,7 @@ The scalar 3 at one place; the scalar 30 under the product formula; ℚ(i) over 
 
 ### Dependencies
 
-2.1 uses ArithmeticTensorPrices 2.1, 2.3, 2.5, 8.1, 9.1, 9.2(a) and 11.1. 2.2 uses SpectralPointsOfPlacedTensors 6.1–6.4 and ArithmeticTensorPrices 8.3–8.5, 9.2, 11.1, 12.1. 2.3 uses 1.3, ArithmeticTensorPrices 2.1, 2.2, 12.1, SubspaceTheorem 0.1 and GlobalNumberFields Layer 0. 2.4 uses 2.3, ArithmeticTensorPrices 8.3–8.5, 9.1, 9.3(a), 12.1, AsymptoticSpectra 3.1 and Mathlib's ultrafilters.
+2.1 uses ArithmeticTensorPrices 2.1, 2.3, 2.5, 8.1, 9.1, 9.2(a) and 11.1. 2.2 uses SpectralPointsOfPlacedTensors 6.1–6.4 and ArithmeticTensorPrices 8.3–8.5, 9.2, 11.1, 12.1. 2.3 uses 1.3, ArithmeticTensorPrices 2.1, 2.2, 12.1, SubspaceTheorem 0.1 and GlobalNumberFields Layer 0. 2.4 uses 2.3, ArithmeticTensorPrices 8.3–8.5, 9.1, 9.3(a), 12.1, AsymptoticSpectra 3.1, Mathlib's ultrafilters and Tau Ceti's tensor rank.
 
 ## Layer 3: Placewise choice and residue recovery
 
@@ -239,9 +245,9 @@ Route: suppose H_e(T) is larger than the bound.
 
 The constants 16, 1/8, 10, 1/2 and 300 are the library's and are kept.
 
-Not claimed: the general form for local prices at any width function. The library proves the statement for geometric prices, and whether its route uses homogeneity was not followed.
+Not claimed: the general form for local prices at any width function. The library proves the statement for geometric prices.
 
-Depth: at head level (the specification and the assembly of Menu.lean were read; the constants were checked against the specification).
+Route detail: the outline is written here; the gluing, power and contradiction steps are theorems of Menu.lean, with the constants of its specification Spec.lean.
 
 **Checks.**
 
@@ -259,7 +265,7 @@ Define, in natural units: a one-sided price over a field k is a set of pairs (T,
 - a sum of m tensors of one format with legs in S, each affordable at b, is affordable at b + V₁(S)·ln m;
 - the wire E_ab(q) is affordable at ‖a − b‖·ln q.
 
-A one-sided price has the midpoint rule for (w, N) when the following holds for every T with at most N entries. If T is affordable at u in a placement x and at u′ in a placement y, and both placements lie in a set S with V₁(S) ≤ w, then T is affordable at (u + u′ + V₁(S)·ln 2)/2 in the placement (x + y)/2. Locator: OAI26lib, ABC/Cost/UpperDefs.lean (UpperPrice, HasMid).
+A one-sided price has the midpoint rule for (w, N) when the following holds for every T with at most N entries. If T is affordable at u in a placement x and at u′ in a placement y, and the legs of T in the placement y lie in a set S with V₁(S) ≤ w, then T is affordable at (u + u′ + V₁(S)·ln 2)/2 in the placement (x + y)/2. The placement x is not restricted. Locator: OAI26lib, ABC/Cost/UpperDefs.lean (UpperPrice, HasMid).
 
 *Needs:* 1.1; ArithmeticTensorPrices 8.5, 9.2; SpectralPointsOfPlacedTensors 1.2, 1.4.
 
@@ -267,10 +273,12 @@ API, proved here:
 
 - For a geometric price H over k, the set {(T, b) : H_e(T) ≤ b} is a one-sided price: these are the laws of ArithmeticTensorPrices 9.1–9.2 in nats. By 1.1 at t = 1/2 it has the midpoint rule for every (w, N), even without the term V₁(S)·ln 2.
 
+Route detail: the definitions are those of UpperDefs.lean; the API is written here in full.
+
 **Checks.**
 
 - *Wire budget.* E_ab(q) with ‖a − b‖ = 3 and q = 4 is affordable at 3·ln 4 ≈ 4.159 nats, which is 6 bits.
-- *Degenerate.* The set of pairs with T = 0 or b ≥ 0 is a one-sided price, the most generous one, since every budget in the axioms is nonnegative.
+- *Degenerate.* The set of pairs with T = 0 or b ≥ 0 is a one-sided price, and so is the set of all pairs, since each axiom only asserts affordability. So the axioms bound no budget from below; (recover) of 3.3 does.
 - *Non-example.* The set of pairs with T = 0 or b ≥ 1 is not one: the scalar 1 is not affordable at 0.
 
 ### 3.3 Residue recovery
@@ -292,7 +300,7 @@ Route:
 3. *Recover.* Comparing two lifts of one reduction costs at most V₁(S)·ln 2, by the sum bound with m = 2. The bound #X·q² ≤ p^D keeps the lifts in the range where the sample is close.
 4. *Mid.* The midpoint rule comes from the convexity of the sample in the placement (1.1), with the same comparison of lifts.
 
-Depth: at head level (UpperDefs.lean in full as definitions; UpperRecovery.lean and UpperLift.lean at the level of their lemmas).
+Route detail: the definitions are those of UpperDefs.lean; steps 1–4 are theorems of UpperRecovery.lean and UpperLift.lean.
 
 **Checks.**
 
@@ -321,7 +329,7 @@ Route:
 2. *A sublinear functional.* Put p(f) = inf_(c∈C) sup(f + c). Then p(f) ≤ sup f, p is subadditive and positively homogeneous, and p(0) = 0 by step 1, so p is finite.
 3. *Extension.* Extend the zero functional on the zero subspace to a linear M ≤ p (`exists_extension_of_le_sublinear`). Then M ≤ sup gives M(f) ≥ 0 for f ≥ 0 and M(1) = 1. For c ∈ C, M(−c) ≤ p(−c) ≤ sup(−c + c) = 0.
 
-Depth: in full.
+Route detail: in full.
 
 **Checks.**
 
@@ -333,17 +341,17 @@ Depth: in full.
 
 Prove, in natural units: let A be a field of characteristic 0, and B the field of fractions of the polynomial ring over A in variables X_(s,m), s ∈ ℝ, m ∈ ℕ. There are injections m_J : J → ℕ, one for each finite set J, such that the following holds. Let P be a local price on ℝ² at V₁ over A, for an absolute value v whose logarithms on A^× are dense in ℝ. Then P extends to a local price on ℝ² over B for an absolute value extending v with value e^(−s) at X_(s,m). The extension agrees with P on tensors over A and satisfies the coefficient bound. The coefficient bound says: for a finite set J and reals w_j (j ∈ J), take a placed tensor with legs in a finite S ⊂ ℝ² whose entries are polynomials over A in the variables X_(w_j, m_J(j)), with at most N monomials in all. Then the coefficient tensor of the monomial Π_j X_(w_j, m_J(j))^(d_j) costs at most Σ_j d_j·w_j + V₁(S)·ln N more than the tensor. Locator: OAI26lib, Beal/Gauss/Lift.lean, Core.lean and ConstantTensors.lean.
 
-*Needs:* 1.1; ArithmeticTensorPrices 8.1, 8.3, 8.4, 9.2; Mathlib `Polynomial.gaussNorm`, `MvPowerSeries.gaussNorm`; Tau Ceti `AddMonoidAlgebra.gaussNorm`, `AddMonoidAlgebra.gaussNorm_mul`.
+*Needs:* 1.1; ArithmeticTensorPrices 8.1, 8.3, 8.4, 9.2; Mathlib `Polynomial.gaussNorm`, `Polynomial.gaussNorm_mul`, `Polynomial.gaussNorm_isAbsoluteValue`, `MvPowerSeries.gaussNorm`.
 
 Route:
 
-1. *The absolute value.* The Gauss norm with weights e^(−s) on the variables is multiplicative for a nonarchimedean v (`AddMonoidAlgebra.gaussNorm_mul`). It extends to B.
+1. *The absolute value.* For a ring with a nonarchimedean absolute value, the Gauss norm of radius c > 0 on the polynomials in one variable is multiplicative and is again a nonarchimedean absolute value (Mathlib `Polynomial.gaussNorm_mul`, `Polynomial.gaussNorm_isAbsoluteValue`). Adjoining the finitely many variables of a polynomial one at a time, with radius e^(−s) at X_(s,m), gives the Gauss norm with weights e^(−s): the largest value of v(coefficient)·Π e^(−s·d) over the monomials. It is multiplicative and extends to B.
 2. *Approximation.* Density of the value group lets every variable be approximated by elements of A of nearby absolute value.
 3. *Price of a polynomial tensor.* Price a tensor with polynomial entries by the soft maximum of its monomial coefficient tensors, shifted by Σ_j d_j·w_j (the library's lift). Check the laws against those of P, and the coefficient bound from the sum bound over at most N monomials.
 
-Not settled: whether characteristic 0 is needed. The hypothesis on v already forces A to be infinite. The library assumes characteristic 0, and its route was not followed far enough to drop it.
+Not settled: whether characteristic 0 is needed. The hypothesis on v already forces A to be infinite. The library assumes characteristic 0, and the statement keeps that hypothesis.
 
-Depth: at head level (Lift.lean and Core.lean read with their specifications).
+Route detail: step 1 is written here from Mathlib; steps 2 and 3 are theorems of Lift.lean and Core.lean.
 
 **Checks.**
 
@@ -366,16 +374,16 @@ These satisfy:
 
 Locator: OAI26lib, Beal/Gauss/Core.lean (Core), ConstantTensors.lean (exists_core) and MeanFormula.lean (core_of_prices). ACT Theorem A.1 (3) (p. 6) is a manuscript analogue with probability measures; it is not used.
 
-*Needs:* 1.1, 2.3(a), 4.1, 4.2; ArithmeticTensorPrices 2.1, 2.2, 8.3, 8.4, 9.2, 12.1.
+*Needs:* 1.1, 2.3(a), 2.4, 4.1, 4.2; ArithmeticTensorPrices 2.1, 2.2, 8.3, 8.4, 9.2, 12.1.
 
 Route:
 
-1. P₀ is the Gauss extension (4.2) of H for the trivial absolute value; it exists because the value group of the trivial absolute value on B is generated by the e^(−s).
+1. *P₀.* Fix a finite place v₀ of K. For 0 < t ≤ 1 the samples of H at (i, t, v₀) are local prices for absolute values on A whose logarithms on A^× are dense, since A is algebraically closed; so 4.2 extends them to B. Let Ω be the space of these Gauss extensions for all such t, compact in the product topology by the bounds of 2.4. For a tensor T over A with algebraic-integer entries, the loss P ↦ H(T) − P(T) is nonnegative and continuous on Ω, and additive under ⊗. Its zero set Z(T) is closed, and Z(T ⊗ T′) ⊆ Z(T) ∩ Z(T′), so these sets are directed. Each is nonempty: for every t ≤ 1 the product formula at i with s = {v₀} gives a point where n_(v₀) times the loss is at most t times a constant depending on T, so the minimum of the loss, attained on Ω, is at most 0. By compactness some P₀ ∈ Ω lies in every Z(T), so P₀ = H on tensors over A with algebraic-integer entries. At one site this gives P₀ the absolute value 1 at every nonzero algebraic integer, and every nonzero element of A is an algebraic integer divided by a nonzero integer; so the absolute value of P₀ is trivial on A. Its values at the variables are those of every point of Ω.
 2. Ω_(v,t) is the closure of the Gauss extensions of the samples of H at (i, t, v), in the product topology; it is compact by the bounds of 2.4.
 3. For each T the product formula gives, at every finite V, samples with the averaged inequality. The functions P ↦ P₀(T) − P(T) − (correction) satisfy the hypotheses of 4.1 on Ω_(v,t), with the closure under sums coming from the products of tensors. So one mean M_(v,t) works for all T at once.
 4. Embeddings of K into ℂ are averaged through the embeddings τ of A, which gives the factor 1/[K:ℚ].
 
-Depth: at head level (the structure Core and the statements of exists_core and core_of_prices; the mean step was checked against 4.1).
+Route detail: steps 1 and 3 are written here, step 3 against 4.1; steps 2 and 4 are theorems of MeanFormula.lean, ConstantTensors.lean and Core.lean.
 
 **Checks.**
 
@@ -388,7 +396,7 @@ Point masses on two points; monomial tensors over B.
 
 ### Dependencies
 
-4.1 uses Mathlib's extension theorem. 4.2 uses 1.1, ArithmeticTensorPrices 8.1, 8.3, 8.4, 9.2, and the Gauss norms of Mathlib and Tau Ceti. 4.3 uses 1.1, 2.3, 4.1, 4.2 and ArithmeticTensorPrices 2.1, 2.2, 8.3, 8.4, 9.2, 12.1.
+4.1 uses Mathlib's extension theorem. 4.2 uses 1.1, ArithmeticTensorPrices 8.1, 8.3, 8.4, 9.2, and the Gauss norms of Mathlib. 4.3 uses 1.1, 2.3, 2.4, 4.1, 4.2 and ArithmeticTensorPrices 2.1, 2.2, 8.3, 8.4, 9.2, 12.1.
 
 ## Layer 5: The two-error comparison on many parties
 
@@ -400,11 +408,12 @@ Prove: let J be a finite set of at least two parties. ⪯₂ (ArithmeticTensorPr
 
 Route:
 
-1. *Transitivity.* Let X ⪯₂ Y and Y ⪯₂ Z, and fix ε > 0 and c ≥ 1. From X ⪯₂ Y with ε/2 and c + 1 obtain C, so X^⊗n = Σ_(i≤2^(εn/2)) A_i·Y^⊗n + 2^((c+1)n)G + E. Here the A_i are Kronecker products of dyadic matrices of height Cn. Then choose c′ = c + 1 + |J|C + log₂ d_Y + 1, with d_Y the number of entries of Y, and from Y ⪯₂ Z with ε/2 and c′ obtain C′.
+1. *Transitivity.* Let X ⪯₂ Y and Y ⪯₂ Z, and fix ε > 0 and c ≥ 1. From X ⪯₂ Y with ε/2 and c + 1 obtain C, so X^⊗n = Σ_(i≤2^(εn/2)) A_i·Y^⊗n + 2^((c+1)n)G + E. Here the A_i are Kronecker products of dyadic matrices of height Cn. Then choose the integer c′ = ⌈c + 2 + |J|C + log₂ d_Y⌉, with d_Y the number of entries of Y, and from Y ⪯₂ Z with ε/2 and c′ obtain C′. Since ⪯₂ at some ε implies it at every larger ε, assume ε ≤ 2.
 2. Substitute: A_i·Y^⊗n = Σ_j A_i B_j·Z^⊗n + A_i(2^(c′n)G′ + E′). The products A_i B_j have dyadic height at most (C + C′)n + n·log₂ d_Y. A_i·2^(c′n)G′ lies in 2^((c′ − |J|C)n)·ℤ[i], since the denominators of A_i are at most 2^(|J|Cn). And Σ_i A_i E′ is at most 2^(εn/2)·d_Y^n·2^(|J|Cn)·2^(−c′n) ≤ 2^(−(c+1)n). Add the two closenesses (ArithmeticTensorPrices 3.1).
-3. *Products and sums.* Multiply, or take direct sums of, the two approximations. The cross terms with an error factor are handled as in step 2. The Gaussian-integer parts are bounded by 2^(O(n)), because they are differences of bounded tensors divided by 2^(cn). So choosing the second precision after the first height absorbs them.
+3. *Products.* Multiply the two approximations. The cross terms with an error factor are handled as in step 2. The Gaussian-integer parts are bounded by 2^(O(n)), because they are differences of bounded tensors divided by 2^(cn). So choosing the second precision after the first height absorbs them.
+4. *Sums.* Up to reordering factors, (X ⊕ X′)^⊗n is the direct sum, over the 2ⁿ words in two letters, of X^⊗k ⊗ X′^⊗(n−k), where k counts the letters X; likewise for Y ⊕ Y′ with the same words. Restrictions by block-diagonal matrices act on each block separately, so it suffices to approximate every block with at most 2^(εn) terms and heights and errors uniform in the word. Let d_X, d_X′ count entries and fix θ > 0 with θ·log₂(d_X·d_X′) ≤ ε/4. For θn ≤ k ≤ (1 − θ)n, apply the two hypotheses at entropy ε/4 and precision ⌈c/θ⌉ + 1, and multiply as in step 3. For k < θn, write X^⊗k as the sum of its at most d_X^(θn) ≤ 2^(εn/4) nonzero entries z times basis tensors. Fix a nonzero entry y = 2^a·m of Y with m odd, an integer b with 2^b·X integral, N = cn + kb and an integer u with u·m^k ≡ 1 modulo 2^N. Then z times a basis tensor is, up to an element of 2^(cn)·ℤ, the restriction of Y^⊗k to the index of y^k, moved to the place of z and scaled by z·u·2^(−ak); these matrices have height O(n) (as in ArithmeticTensorPrices 5.3(c)). Multiply by the approximation of X′^⊗(n−k) as in step 3. The words with k > (1 − θ)n are symmetric.
 
-Depth: in full.
+Route detail: in full.
 
 **Checks.**
 
@@ -415,6 +424,8 @@ Depth: in full.
 
 Define: a modular functional on J is a real function φ on nonzero tensors on J with entries in {0, 1}, taken up to relabelling of indices, with φ(X ⊗ Y) = φ(X) + φ(Y), and φ(X) ≤ φ(Y) whenever X ⪯₂ Y. Its wire pseudometric is d_φ(a, b) = φ(E_ab(2)) for a ≠ b, with d_φ(a, a) = 0.
 
+Define also the trajectories used in the route below, in 5.4 and in 8.2. Fix a nonempty finite set S of sites and a mode, modular or strict. A trajectory x assigns to every n a nonempty set x(n) of placed tensors over ℂ with legs in S, with entries 0 and 1 in the modular mode, such that for some k and all large n every tensor of x(n) has at most 2^(kn) entries, all of absolute value at most 2^(kn) and one of absolute value at least 2^(−kn). Products and unions are taken termwise: (x·y)(n) = {T ⊗ U : T ∈ x(n), U ∈ y(n)} and (x ∨ y)(n) = x(n) ∪ y(n). The unit trajectory is n ↦ {⟨1⟩}, and the ray of a tensor T (with entries 0 and 1 in the modular mode) is n ↦ {T^⊗n}. The transaction preorder sets x ≤ y when for all integers P, d ≥ 1 there is an integer k such that, for all large n, every tensor of x(n) is, entry by entry, (Pn)-close to a sum of at most 2^⌊n/d⌋ restrictions of tensors of y(n) by matrices with entries of absolute value at most 2^(kn). Here (Pn)-close means equal in the strict mode, and within 2^(−Pn) of an element of 2^(Pn)·ℤ[i] in the modular mode.
+
 Prove: d_φ is a pseudometric. For nonzero tensors X, Y on J with entries 0 and 1, X ⪯₂ Y if and only if φ(X) ≤ φ(Y) for every modular functional φ on J. Locator: OAI26lib, Transcendence/Tensor/Tropical/Separation.lean (IsPrice, CancelOrder, BadDirected) and Trajectory.lean (Tx). FritzVS2 Theorem 2.4 (p. 10) is a published duality of the same shape, for preordered semirings tested against homomorphisms to ℝ₊ and to the tropical reals; it is a lead for step 3.
 
 *Needs:* 5.1; ArithmeticTensorPrices 3.1, 4.1, 4.2; SpectralPointsOfPlacedTensors 1.2, 1.4, 4.1.
@@ -423,12 +434,12 @@ Route:
 
 1. *Pseudometric.* φ(⟨1⟩) = 0 by additivity. E_ac(2) ≤ E_ab(2) ⊗ E_bc(2) by a covector with entries 0 and 1, and restriction by such matrices implies ⪯₂ (ArithmeticTensorPrices 4.1). So d_φ satisfies the triangle inequality.
 2. *Only if.* This is the definition.
-3. *If.* Suppose X ⋠₂ Y. On trajectories of finite sets of 0/1 tensors, the library's transaction preorder is a preorder compatible with ⊗ and with unions (5.1), and it has a power unit, a binary wire. Extend it by Zorn's lemma to a total preorder that still avoids the comparison of the powers of X with those of Y. The forbidden comparisons are directed, so a union of a chain of compatible preorders avoiding them avoids them. The extension gives a real function v, additive under ⊗ and monotone, with v(X) > v(Y). Its restriction to the trajectories n ↦ {T^⊗n} is a modular functional.
-4. *Translation.* On such trajectories the library's simulations in modular mode are ⪯₂: they use complex kernels bounded by 2^(kn) and P-closeness with Gaussian-integer multiples. Kernels are rounded to dyadic ones of height (3 + 3|J|)·k (library: Realizes.round_factors). For real X the real part of a complex approximation is a sum of 2^(|J|−1) restrictions by real matrices with the same heights. The real part of a Gaussian-integer multiple of 2^P is an integer multiple.
+3. *If.* Suppose X ⋠₂ Y. On trajectories of the modular mode, the transaction preorder is a preorder compatible with products and unions (5.1). The unit trajectory lies below every trajectory, because a restriction by matrices with entries at most 2^(kn) scales an entry of absolute value at least 2^(−kn) to 1. The ray of the star at a site a, the product of the wires E_ab(2) over b ∈ S, is a power unit: every trajectory lies below one of its powers. Extend it by Zorn's lemma to a total preorder that still avoids the comparison of the powers of X with those of Y. The forbidden comparisons are directed, so a union of a chain of compatible preorders avoiding them avoids them. The extension gives a real function v, additive under ⊗ and monotone, with v(X) > v(Y). Its restriction to rays, T ↦ v(ray of T), is a modular functional by step 4.
+4. *Translation.* On such trajectories the library's simulations in modular mode are ⪯₂: they use complex kernels bounded by 2^(kn) and P-closeness with Gaussian-integer multiples. Kernels are rounded to dyadic ones of height (3 + 3|J|)·k (library: Realizes.round_factors). For real X the real part of a complex approximation is a sum of 2^(|J|−1) restrictions by real matrices with the same heights. The real part of a Gaussian-integer multiple of 2^P is an integer multiple. Conversely X ⪯₂ Y gives ray X ≤ ray Y, since dyadic matrices of height Cn have entries of absolute value at most 2^(Cn).
 
 Not claimed: the same duality against the modular prices of ArithmeticTensorPrices 4.2. Those are prices over ℚ on all rational tensors, and the separating functional of step 3 is defined only on 0/1 tensors. Whether every modular functional extends to a modular price is open. Every modular price restricts to a modular functional, so "only if" holds for them.
 
-Depth: at head level (Separation.lean's extension lemmas and Trajectory.lean's transaction preorder as statements; the translation of step 4 checked against Simulation.lean).
+Route detail: steps 1, 2 and 4 are written here in full; the extension lemma of step 3 is a theorem of Separation.lean (CancelOrder, BadDirected), and the rounding of step 4 is Realizes.round_factors in Simulation.lean.
 
 **Checks.**
 
@@ -450,24 +461,55 @@ Route:
 
 1. (b) Given D, fix k with log₂(2(k + 1))/k < 1/(2D), and let Z_k be the direct sum over u + v = k of Y₁^⊗u ⊗ Y₂^⊗v. Under the hypothesis, every spectral point over ℚ gives F(X_k) ≤ F(Z_k) < F(Z_k ⊕ Z_k), as in step 2 of SpectralPointsOfPlacedTensors 9.2. So SpectralPointsOfPlacedTensors 2.2 gives K₀ with X_k^⊗m ≤ K₀·(Z_k ⊕ Z_k)^⊗m over ℚ for every m ≥ 1.
 2. Fix m with log₂ K₀/(km) < 1/(2D), and fix the rational matrices of that one restriction; their numerators and denominators are at most 2^(h₀). Its r-th tensor power writes X_(kmr) as an exact rational sum of K₀^r·(2(k + 1))^(mr) ≤ 2^(kmr/D) square terms of load kmr. Their tables are integral after clearing denominators and bounded by 2^(r·h₀), which is linear in w = kmr. For w = kmr + s with s < km, multiply by the exact resolution of X_s. This is the hypothesis of ArithmeticTensorPrices 5.3(c), which gives the rule.
-3. (a) By 5.2, the hypothesis makes X_w ⪯₂-below a basket of square terms in the sense of the library's comparison, and the same bookkeeping ends with ArithmeticTensorPrices 5.3(c).
+3. (a) Given A and D, fix k and ε > 0 with (k + 1)·2^ε ≤ 2^(k/(2D)), and Z_k as in step 1. For a modular functional φ on four parties with tree-like wire pseudometric d, φ(X_k) = k·(d(1, 3) + d(2, 4)) ≤ max(φ(Y₁^⊗k), φ(Y₂^⊗k)) ≤ φ(Z_k), since each Y_i^⊗k is a restriction of Z_k. So X_k ⪯₂ Z_k by 5.2. Unfold ⪯₂ at ε and c = max(Ak, 1): for all large m, X_km = X_k^⊗m is (Akm)-close to a sum of at most 2^(εm) restrictions of Z_k^⊗m by dyadic matrices of height Cm. Z_k^⊗m is a direct sum of (k + 1)^m blocks Y₁^⊗u ⊗ Y₂^⊗v with u + v = km, and the restriction of one block by four matrices is a square term of load km with those matrices as tables. Clearing their denominators into the exponent gives at most 2^(km/(2D)) terms of height ⌈4C/k⌉ at width km. For w = km + s with s < k, multiply by the exact resolution of X_s. This is the rule of ArithmeticTensorPrices 5.1.
 
 Remark (not a target): the converse of (a), that the rule makes every modular functional on four parties tree-like, has a hypothesis that 8.1 refutes.
 
-Depth: (b) in full; (a) at head level.
+Route detail: in full.
 
 **Checks.**
 
 - *The Euclidean square is not tree-like.* For the corners of a unit square in cyclic order, d(1, 3) + d(2, 4) = 2√2 ≈ 2.828, against d(1, 2) + d(3, 4) = d(2, 3) + d(1, 4) = 2.
 - *Cut pseudometrics are tree-like.* For A = {1, 2} the three sums are 2, 0 and 2, so the largest is attained twice.
 
+### 5.4 Trajectory functionals
+
+Define: a trajectory functional on a nonempty finite set S of sites, in a mode, is a real function v on the trajectories on S in that mode (5.2) with v(x) ≤ v(y) whenever x ≤ y in the transaction preorder, v(x·y) = v(x) + v(y), and v(x ∨ y) = max(v(x), v(y)). Its wire pseudometric is d_v(a, b) = v(ray of E_ab(2)) for a ≠ b, with d_v(a, a) = 0. Trajectory functionals carry the product topology; a map of finite sets of sites transports trajectories and pulls trajectory functionals back. The star at a site a is the product of the wires E_ab(2) over b ∈ S.
+
+Prove: let S be a nonempty finite set of sites.
+
+- (a) For a trajectory functional v of the modular mode, φ(T) = v(ray of T) is a modular functional on S (5.2) with d_φ = d_v.
+- (b) Every trajectory functional v of the modular mode extends to a trajectory functional w of the strict mode with w = v on the trajectories of the modular mode, so d_w = d_v. For a trajectory functional w of the strict mode, F(T) = w(ray of T) on nonzero placed tensors over ℂ with legs in S is monotone under restriction and additive under ⊗, F(E_ab(q)) = d_w(a, b)·log₂ q, and F(Σ_(i∈I) T_i) ≤ max_i F(T_i) + c·log₂ #I for nonzero T_i of one format with nonzero sum, where c = Σ_(b∈S) d_w(a, b) for any fixed a ∈ S.
+- (c) For every real R and a ∈ S, the trajectory functionals of a mode whose value at the ray of the star at a is at most R form a compact set. Hence, for every closed condition C on trajectory functionals, the set of wire pseudometrics d_v of the functionals v satisfying C is closed in ℝ^(S×S).
+- (d) For a trajectory functional v, sites a, b ∈ S and t ∈ [0, 1], there is a trajectory functional v′ on S ⊔ {∗} that pulls back to v along the inclusion, with d_v′(a, ∗) = t·d_v(a, b) and d_v′(∗, b) = (1 − t)·d_v(a, b).
+
+Locator: OAI26lib, Transcendence/Tensor/Tropical/Trajectory.lean (Traj, Tx, ray, IsPrice.extend_strict, IsPrice.site_extend), Tropical/Laws.lean (distOf, logPrice, closed_distOf, IsPrice.insert) and Tropical/Separation.lean (IsPrice, Compatible.isCompact_price, Compatible.extend_image).
+
+*Needs:* 5.1, 5.2; ArithmeticTensorPrices 3.1, 4.1; SpectralPointsOfPlacedTensors 1.2, 1.4.
+
+Route:
+
+1. (a) Rays multiply, ray(T ⊗ U) = ray(T)·ray(U), so φ is additive. By step 4 of 5.2, X ⪯₂ Y gives ray X ≤ ray Y, so φ is monotone for ⪯₂. d_φ = d_v by the definitions.
+2. (b) *Extension.* Reading a trajectory of the modular mode in the strict mode preserves products and unions, and a strict comparison is a modular one. The ray of the star at a site is a power unit in both modes. So the extension lemma for compatible preorders with a power unit, as in step 3 of 5.2, extends v.
+3. (b) *The laws of F.* A restriction U of T gives ray U ≤ ray T, with one restriction at each n. Rays multiply. E_ab(q)^⊗n lies between E_ab(2)^⊗⌊n·log₂ q⌋ and E_ab(2)^⊗⌈n·log₂ q⌉ by restrictions, which gives the wire values. A sum Σ_i T_i is a restriction of the product of the union of the rays of the T_i with the star at a of #I-valued wires, which carries the choice of summand to every leg; the union contributes the maximum and the star c·log₂ #I.
+4. (c) Every trajectory lies above the unit trajectory and below some power of the ray of the star at a, so 0 ≤ v(x) ≤ n_x·R for an integer n_x depending only on x. The three laws are closed conditions, and Tychonoff's theorem gives compactness. If d_(v_j) → d with C(v_j), the values at the star, Σ_b d_(v_j)(a, b), are bounded, so a subnet of (v_j) converges to some v with C(v) and d_v = d.
+5. (d) Extend v to S ⊔ {∗} with v′(x) ≤ (1 − t)·v(x moved by ∗ ↦ a) + t·v(x moved by ∗ ↦ b), by the extension lemma of step 2 with this convex bound. On the wires this gives d_v′(a, ∗) ≤ t·d_v(a, b) and d_v′(∗, b) ≤ (1 − t)·d_v(a, b). The triangle inequality, from the restriction of E_a∗(2) ⊗ E_∗b(2) to E_ab(2) as in step 1 of 5.2, gives d_v(a, b) ≤ d_v′(a, ∗) + d_v′(∗, b), so both bounds are equalities.
+
+Route detail: in full, with the extension lemma of step 3 of 5.2; OAI26lib proves (a)–(d) in Tropical/Trajectory.lean and Tropical/Laws.lean.
+
+**Checks.**
+
+- *Nonnegativity.* The unit trajectory lies below every trajectory (step 3 of 5.2), and v of it is 0 by additivity, so every trajectory functional is nonnegative.
+- *Insertion.* For d_v(a, b) = 2 and t = 1/4, (d) gives d_v′(a, ∗) = 1/2 and d_v′(∗, b) = 3/2, and the triangle inequality 2 ≤ 1/2 + 3/2 is an equality.
+- *Sum constant.* On S = {a, b, c} with d_w(a, b) = 1, d_w(a, c) = 2 and d_w(b, c) = 2, the constant of (b) is 3 for the base a, 3 for the base b and 4 for the base c; the smallest may be used.
+
 ### Examples
 
-I₂ against ⟨1⟩ on two parties; cut functionals on four parties; the unit square.
+I₂ against ⟨1⟩ on two parties; cut functionals on four parties; the unit square; insertion on a segment.
 
 ### Dependencies
 
-5.1 uses ArithmeticTensorPrices 3.1, 4.1 and SpectralPointsOfPlacedTensors 1.4. 5.2 uses 5.1, ArithmeticTensorPrices 3.1, 4.1, 4.2 and SpectralPointsOfPlacedTensors 1.2, 1.4, 4.1. 5.3 uses 5.1, 5.2, SpectralPointsOfPlacedTensors 2.2, 4.3, 9.1, 9.2, ArithmeticTensorPrices 4.1, 4.2, 5.1–5.3 and AsymptoticSpectra 1.2, 3.1.
+5.1 uses ArithmeticTensorPrices 3.1, 4.1 and SpectralPointsOfPlacedTensors 1.4. 5.2 uses 5.1, ArithmeticTensorPrices 3.1, 4.1, 4.2 and SpectralPointsOfPlacedTensors 1.2, 1.4, 4.1. 5.3 uses 5.1, 5.2, SpectralPointsOfPlacedTensors 2.2, 4.3, 9.1, 9.2, ArithmeticTensorPrices 4.1, 4.2, 5.1–5.3 and AsymptoticSpectra 1.2, 3.1. 5.4 uses 5.1, 5.2, ArithmeticTensorPrices 3.1, 4.1 and SpectralPointsOfPlacedTensors 1.2, 1.4.
 
 ## Layer 6: Wire geometry of prices
 
@@ -492,7 +534,11 @@ Route:
 
 Generality. Over ℂ in the library. The integral identity is field-independent, and steps 2 and 3 use only the laws of a price, so the statement holds over every field.
 
-Depth: the derivation of the two laws from the decomposition (steps 2 and 3) in full; the decomposition (step 1) at head level; its integral identity (the truncated Laurent crossing identity in SpectralBooks) as a statement.
+API, proved here:
+
+- *Wire-law functions.* Let F be a real function on nonzero placed tensors on a finite set J over a field that is monotone under restriction and additive under ⊗, put d(a, b) = F(E_ab(2)), and suppose F(E_ab(q)) = d(a, b)·log₂ q and F(T + U) ≤ max(F(T), F(U)) + c for a constant c ≥ 0 whenever T, U and T + U are nonzero of one format. Then d satisfies the two laws above. Steps 2 and 3 use only these properties, and OAI26lib states the theorem in this form (WireGeometry/LogPrice.lean, PriceGeometry).
+
+Route detail: steps 2 and 3 and the API are written here in full; the decomposition of step 1 is a theorem of WireGeometry/Crossing.lean, and its integral identity, the truncated Laurent crossing identity, of SpectralBooks/Theorem.lean.
 
 **Checks.**
 
@@ -511,7 +557,7 @@ Prove: let 𝒞 be a class of pseudometrics on nonempty finite sets with these p
 Then:
 
 - (a) if some member violates the four-point condition, every finite subset of ℝ² with the Euclidean distance lies in 𝒞;
-- (b) *Kirszbraun-type extension:* let C be a family of conditions on members marked by a fixed set, closed, stable under pull-back and insertion of points, and implying membership in 𝒞. If a member d on I satisfies C and d ≤ s·‖p(·) − p(·)‖ for an injective map f : I → J of finite sets, a map p from J to a finite-dimensional real inner product space E and s ≥ 0, then d extends along f to a member on J that satisfies C and the same domination.
+- (b) *Kirszbraun-type extension:* let C be a family of conditions on members marked by a fixed set, closed, stable under pull-back and insertion of points, and implying membership in 𝒞. If a member d on I satisfies C and d(x, y) ≤ s·‖p(f(x)) − p(f(y))‖ for all x, y ∈ I, for an injective map f : I → J of finite sets, a map p from J to a finite-dimensional real inner product space E and s ≥ 0, then d extends along f to a member on J that satisfies C and the same domination.
 
 Locator: OAI26lib, Transcendence/Tensor/WireGeometry/Kirsz.lean (MetricResults.assemblyStep, extend) and WireGeometry/Comparison.lean (Family.cat, Family.plane).
 
@@ -526,7 +572,7 @@ Route:
 
 Generality. The library states (b) with E = ℝ² in its interface, and proves the extension step for every finite-dimensional real inner product space; (b) is stated so.
 
-Depth: in full.
+Route detail: in full.
 
 **Checks.**
 
@@ -570,7 +616,7 @@ Route:
 3. *Prices.* The output wires are long and leave the patch in both directions. Per output copy, the connectors save twice the triangle cost and the auxiliary triangles cost it once. The output wire price pays for everything up to ε, by the half-perimeter widths of SpectralPointsOfPlacedTensors 6.5.
 4. *Products.* Pack single-label grids and wires into one amplifier for Y.
 
-Depth: at head level (AmplifierSpec.lean and Grid.lean read in full as statements, with the grid combinatorics checked by the computation below; Final.lean's cost accounting at the level of its lemmas).
+Route detail: the grid combinatorics are written here, with the computation of the Checks; the cost accounting of steps 3 and 4 is a theorem of Robust/Final.lean.
 
 **Checks.**
 
@@ -598,7 +644,7 @@ Route:
 
 Integrality. The library uses ℤ, which is fixed here. The form with ℤ[i], consistent with P-closeness (ArithmeticTensorPrices 3.1), follows. Replace Z and D by their real parts. These are (Z + Z̄)/2 and (D + D̄)/2; complex conjugation preserves the upper price, and the sum bound of the upper price adds a constant. Apply the statement with g − ε and h + ε for small ε, which keeps u·h < v·g.
 
-Depth: at head level (Spec.lean and BlockSpec.lean read in full as statements; the table and amplification steps at the level of their lemmas).
+Route detail: the outline and the integrality are written here; the statement is that of Robust/Spec.lean and Robust/BlockSpec.lean, and the amplification and table steps are theorems of Robust/Final.lean.
 
 **Checks.**
 
@@ -619,22 +665,40 @@ One triangle label on an equilateral triangle; a single wire.
 
 Prove: there are integers A ≥ 0 and D ≥ 1 such that, for every integer C ≥ 0, X_w is not (Aw)-close to any sum of at most 2^⌊w/D⌋ terms of height C at width w and load at most w, for infinitely many w. This is the negation of the two-error crossing rule (ArithmeticTensorPrices 5.1). Locator: OAI26lib, Transcendence/Tensor/Diagonal/PatchCrossing.lean and Diagonal/Final.lean (NoCrossing.assemblyStep), assembled in ExtendedRiemannHypothesis/Price/TensorHeight.lean.
 
+Define, for the inputs (a)–(e) below. Every constant is a parameter of these definitions, and no statement involves a computation.
+
+- *Scales.* A scale consists of integers T and f with 10^5000 ≤ f < T and T^f < 2^T. Put B(i) = 2^(iT), L = B(10⁶), N = 2^L, n = B(10^1000) and D = N². A processor is a word p ∈ {0, 1}^L, and an input x assigns a bit x(p) to every processor.
+- *Hosts.* A host F at a scale assigns an integer F(p, β, i, c) to a processor p, a bit β, a pin i ∈ {0, …, D} and cable contents c ∈ {0, 1}^(L×n). A wiring assigns cable contents c_p to every processor such that c_p(j, k) = c_p′(j, n − 1 − k) whenever p′ is the neighbour of p across the coordinate j: each cable is shared by two processors in reverse order. The value of F at an input x is F(x) = Σ_i 2^(−i)·Σ_c Π_p F(p, x(p), i, c_p), the inner sum over the wirings. F is fast when |F| ≤ 1 and its table is derivable with width B(50) and cost B(10^1200) in the bit-derivation calculus of Transcendence/Tensor/Diagonal/DSL.lean.
+- *Soups.* A soup at a scale has finite sets of rows, coordinates and keys; integer charges q(r, ·) of the rows and q′(p, β, ·) of the processors with their bits on the coordinates; a threshold 0 or 1 at each coordinate; for each row an integer exponent e(r), a weight in {−1, 0, 1} and a key; and a cap. A multiset m of rows is valid at an input x when it has at most cap elements, −D ≤ Σ_(r∈m) e(r) ≤ 0, and at each coordinate Σ_(r∈m) q(r, ·) + Σ_p q′(p, x(p), ·) is at most the threshold. The value S(x) is the sum over the valid m of 2^(Σ e(r)) times the product of the weights. S is small of type A when its cap is at most N·B(10^1000 + 10^20) and every valid multiset has group sparsity (the number of nonempty key groups plus, in each, the number of coordinates with nonzero net charge) at most N·B(10^1000 − 10^900) and key groups of at most B(10^950) rows; it is small of type B when its cap is at most N·B(10^1000 − 10^899). S is fast of type A, or of type B, when its row, key and coordinate alphabets and its thresholds, weights, exponents and charges are derivable with width B(1000) and cost B(10^200), or with width B(30000) and cost B(10^600), in that calculus (Diagonal/SoupFast.lean).
+- *Nearness.* Reals u and u′ are ε-near modulo 2 when |u − u′ − 2z| ≤ ε for some integer z.
+- *Patch rule.* A patch is a finite map, given by darts at the vertices and an involution pairing darts into edges (a dart fixed by it is a stub), with a local rule at each vertex: finitely many states, each with a weight in {−1, 0, 1} and a pair of natural numbers on each dart of the vertex. A rule is small at width w when it has at most 2^w states and its numbers are below 2^w. The partition function at designated stubs, the legs, is the sum of the products of the weights over the states whose pairs are swapped across every edge, are fixed by the swap on the other stubs and are prescribed on the legs. The patch rule says: for every K there is M > 0 such that for all L, H > 2M and all large w, every patch with at most K vertices and rules small at width w, with s > 0 distinct legs, has partition function Σ_j 2^(e_j)·(partition function of P_j) for at most 2^(2w) connected disk patches P_j with at most 3s vertices and the legs in order on the boundary, with −Lw ≤ e_j ≤ (H + M)w, rules small at width 1000(K + 1)w, and rules small at width 1000w when (−L + M)w < e_j < Hw (Diagonal/PatchSpec.lean, Diagonal/PatchLocal.lean).
+- *Compression.* A slab with b terminals is a patch without legs in which each state of b marked vertices carries a bit; its value at x ∈ {0, 1}^b is the partition function over the states whose bits at the terminals are x. A compression of a family of slabs at a scale, with parameters z and t, assigns to every slab a kit, a set of at most 2^(B(t+100)) records with charges of absolute value at most 2^(B(1)) on a common set of at most B(1) coordinates, and fixes a cost gate on those coordinates. For every tuple of slabs with at most N·B(z) terminals in all, every choice of their terminal bits and every integer j ≤ 0, 2^j times the product of the slab values is 2^(−N·B(z)·B(1))-near modulo 2 to the bundle value of the kits, and every configuration of records accepted by the gate has at most N·B(z)·B(1) records and exponent in [−D, 0]. The compression property says: for all integers p, z ≥ 0 and t ≥ 100 there is T₀ such that at every scale with T ≥ T₀ every family of slabs with at most B(p) vertices and rules small at width B(t) has a compression (Diagonal/GrammarSpec.lean: Compression, with its kits, cost gates and bundle values).
+
+Prove, as the inputs of the route:
+
+- (a) *Host diagonal.* At every scale there is a fast host F such that every soup S that is small and fast of type B has an input x with F(x) = 1 + S(x). Locator: Diagonal/Host.lean (HostDiagonal).
+- (b) *Crossing implies patch.* The two-error crossing rule with integer errors in place of Gaussian-integer ones implies the patch rule. Locator: Diagonal/PatchCrossing.lean (CrossingRule) and Diagonal/PatchSpec.lean (CrossingImpliesPatch).
+- (c) *Patch implies compression.* The patch rule implies the compression property. Locator: Diagonal/GrammarSpec.lean (PatchImpliesCompression).
+- (d) *Phase A.* The compression property implies: there is T₀ such that at every scale with T ≥ T₀ every fast host F has a soup A, small and fast of type A, with F(x) and A(x) 1/4-near modulo 2 at every input x. Locator: Diagonal/Final.lean (PhaseA, CompressionImpliesPhaseA) and Diagonal/PhaseA.lean.
+- (e) *Phase B.* The compression property implies: there is T₀ such that at every scale with T ≥ T₀ every soup A that is small and fast of type A has a soup B, small and fast of type B, with A(x) and B(x) 1/4-near modulo 2 at every input x. Locator: Diagonal/SoupFast.lean (PhaseB) and Diagonal/PhaseBOutput.lean.
+
+The proofs of (a)–(e) are the assembly steps that ExtendedRiemannHypothesis/Price/TensorHeight.lean combines (Host.assemblyStep, CrossingImpliesPatch.assemblyStep, PatchImpliesCompression.assemblyStep, CompressionImpliesPhaseA.assemblyStep and Recut.assemblyStep), from modules of the folder Transcendence/Tensor/Diagonal.
+
 *Needs:* ArithmeticTensorPrices 3.1, 5.1–5.3; SpectralPointsOfPlacedTensors 9.1.
 
 Route:
 
-1. *Diagonal argument.* Suppose the rule holds. A resolution of X_w by few terms of bounded height yields a patch: a local certificate on a host configuration.
-2. *Compression.* The patch compresses, and the compression yields two phases.
-3. *Contradiction.* The two phases contradict a host diagonal built from the crossing tensor. The assembly takes four inputs: the host diagonal, crossing implies patch, patch implies compression, and compression implies each phase.
+1. *The rule gives compression.* Suppose the crossing rule holds. For the real tensor X_w, closeness with Gaussian-integer errors gives closeness with integer errors by taking real parts (ArithmeticTensorPrices 3.1), so the rule with integer errors holds. By (b) the patch rule holds, and by (c) the compression property.
+2. *Two phases.* Scales with arbitrarily large T exist: take f = 10^5000 and T large, so that T^f < 2^T. Take a scale with T beyond the thresholds of (d) and (e), and the host F of (a). By (d) some soup A, small and fast of type A, has F(x) and A(x) 1/4-near modulo 2, and by (e) some soup B, small and fast of type B, has A(x) and B(x) 1/4-near modulo 2, at every input. So F(x) and B(x) are 1/2-near modulo 2 at every input.
+3. *Diagonal.* By (a) some input x has F(x) = 1 + B(x). Then |1 − 2z| ≤ 1/2 for an integer z, which is impossible.
 
-The constants reach about 10^5000, and some side conditions are decided by kernel evaluation.
-
-Depth: at head level for the assembly; about 30 % of the roughly 24,100 lines of the folder were followed.
+Route detail: the assembly from (a)–(e) is written here in full; (a)–(e) are theorems of the folder Transcendence/Tensor/Diagonal, at the locators given with them.
 
 **Checks.**
 
 - *Quantifier order.* For each fixed w one term of unbounded height suffices (ArithmeticTensorPrices 5.2(a)), so the bound C must be chosen before w.
 - *D = 1 holds.* The exact resolution of SpectralPointsOfPlacedTensors 9.1 has 2^w terms with tables of entries 0 and ±1, so the clause D = 1 of the rule holds with C = 1. The failure needs D ≥ 2.
+- *Nearness.* Two 1/4-nearnesses modulo 2 compose to a 1/2-nearness, and 1 is not 1/2-near 0 modulo 2, since |1 − 2z| ≥ 1 for every integer z.
 
 ### 8.2 Non-tree modular functionals and the block obstruction
 
@@ -646,16 +710,16 @@ Prove:
 
 Locator: OAI26lib, Transcendence/Tensor/Tropical/Laws.lean (IsPrice.wireLaws, IsPrice.extend_plane), Tropical/Crossing.lean (assemblyStepBlock) and Tropical/Block.lean.
 
-*Needs:* 5.2, 5.3(a), 6.1, 6.2, 8.1; ArithmeticTensorPrices 7.1–7.3.
+*Needs:* 5.2, 5.3(a), 5.4, 6.1, 6.2, 8.1; ArithmeticTensorPrices 7.1–7.3; SpectralPointsOfPlacedTensors 6.1.
 
 Route:
 
 1. (a) Contrapose 5.3(a) with 8.1.
-2. (b) The wire pseudometrics of the library's modular-mode functionals on finite sets of sites form a class 𝒞 as in 6.2 (library: wireFamily, IsPrice.insert, closed_distOf). The class is closed, because the functionals form a compact set. It is stable under pull-back and scaling and allows insertion of points. Its members satisfy the laws of 6.1 through the price laws on strict trajectories. The proof of (a) produces such a functional, so 𝒞 has a non-tree member, and 6.2(a) gives every finite Euclidean S. Restricting to rays gives modular functionals with the same wire pseudometrics.
-3. (c) Suppose a wire system 𝒱 and δ > 0 have block discounts at every precision and arbitrarily small entropy. Pass through the discount's alphabet as an intermediate supply. The cheaper basket of wires reaches it by a strict transaction, using the Euclidean functional of (b) and the tropical comparison. This gives a modular transaction from a product of wires to a strictly cheaper basket, against the functional of (b).
-4. *Integer errors.* ArithmeticTensorPrices 7.1 uses Gaussian-integer errors. Taking real parts, as in 5.2, passes to the integer errors of the library.
+2. (b) Let 𝒞 be the class of the wire pseudometrics d_v of trajectory functionals v of the modular mode on nonempty finite sets of sites (5.4; library: wireFamily). It is closed by 5.4(c), stable under pull-back along maps of finite sets and under multiplication by positive reals, and allows insertion of points by 5.4(d). Its members satisfy the laws of 6.1: extend v to the strict mode by 5.4(b), whose function F is a wire-law function (6.1, API) with the same wire pseudometric. Some member is not tree-like: otherwise the restriction to rays of every trajectory functional would be tree-like, and these restrictions are the only modular functionals that the route of 5.3(a) uses, through step 3 of 5.2; the crossing rule would then hold, against 8.1. So 6.2(a) gives every finite Euclidean S, and restriction to rays (5.4(a)) gives modular functionals with the same wire pseudometrics.
+3. (c) Suppose a wire system 𝒱 in ℝ² and δ > 0 have block discounts at every precision and arbitrarily small entropy. Place the endpoints of 𝒱 at distinct sites of a finite set S; by (b) some trajectory functional v of the modular mode on S has the Euclidean distance as wire pseudometric, so v(ray of the tensor of 𝒱) = cost(𝒱). A basket is a finite family of tensors, its letters, with positive weights; its trajectory at n consists of the products of powers of the letters whose exponents, weighted, sum to at most n. A trajectory functional is at most L on a basket when it is at most L times the weight on the ray of each letter (library: Basket.price_le). Put P = cost(𝒱) − δ/2 and let W be the basket of the wires E_ab(2), a ≠ b in S, with weights ‖a − b‖/P; then v(W) ≤ P. The discount's alphabet is a basket of complex tensors whose upper price over ℂ is at most P times their weights. For a trajectory functional w of the strict mode, the wire pseudometric is at most w(W)/P times the Euclidean distance, so on rays w is at most w(W)/P times the upper price over ℂ, by the route of the API of 2.2 with the laws of 5.4(b). Hence w(alphabet) ≤ w(W) for every such w, and the separation of step 3 of 5.2, in the strict mode, puts the alphabet below W in the transaction preorder (library: budget_tx). The discounts at every precision give modular simulations of the powers of the tensor of 𝒱 that pass through the alphabet, and composing them with this strict comparison puts the ray of the tensor of 𝒱 below W in the modular mode (library: Discount.tx). So cost(𝒱) ≤ v(W) ≤ P = cost(𝒱) − δ/2, a contradiction.
+4. *Integer errors.* ArithmeticTensorPrices 7.1 uses Gaussian-integer errors, and the library integer errors. Group the letters of a discount into blocks of r and take as new letters the real parts, the imaginary parts and the negated imaginary parts of the products of the r letters of a block. The real part of a product of m blocks is the sum, over the sets E of an even number of blocks, of (−1)^(#E/2) times the product of the imaginary parts over E and of the real parts elsewhere; each term is one word in the new letters, with one imaginary part negated when #E/2 is odd. So at most 2^(m−1) words replace one, the alphabet grows by a factor 3 per block, and each new letter costs at most the upper price of the block plus the sum constant of the upper price, since complex conjugation preserves the upper price. Per original letter these losses are at most 1/r bits of entropy, (log₂ 3)/r bits of alphabet and a constant divided by r of price, which tend to 0 as r grows; so η and δ change by as little as wanted.
 
-Depth: at head level.
+Route detail: the assembly is written here from 5.4, 6.1 and 6.2; the comparison steps of (c) are theorems of Tropical/Block.lean.
 
 **Checks.**
 
@@ -680,22 +744,99 @@ Route:
 3. *Transference.* Mesh separation and transference (ArithmeticTensorPrices 1.1–1.5) turn this into a small integral f that annihilates the subspace and pairs nonzero with Y^⊗n.
 4. The conditions 100 ≤ B and 2dθ + 400√θ ≤ g/2 pay for the word count and for the symmetric extraction.
 
-Depth: (a) in full given 7.2 and 8.2(c); (b) as a statement for the specification, and at head level for Multiplicity.lean.
+Route detail: (a) in full given 7.2 and 8.2(c); for (b) the statement is that of Dual/Spec.lean, and steps 1–4 are theorems of Dual/Multiplicity.lean.
 
 **Checks.**
 
 - *An admissible θ.* For g = d = 1 the condition 2θ + 400√θ ≤ 1/2 holds for θ = 1.5×10⁻⁶: 3×10⁻⁶ + 400×0.0012247 ≈ 0.4899 ≤ 0.5.
 - *Size of the test.* For B = 100 and h = g the entry bound is 2^(10⁸·n).
 
+### 8.4 Dual-test prices
+
+Define: fix a field K and a set S of sites. Objects are placed tensors over K with legs in S, up to relabelling of indices, with restriction, ⊗ and the transport of legs along maps of sites as in SpectralPointsOfPlacedTensors 1.2 and 1.4. An element x of K is c-short when, if K is a number field, x is an algebraic integer with |σ(x)| ≤ 2^c for every embedding σ : K → ℂ; if K is not a number field, every element is c-short. For a set A of objects, a tensor t with index set X is dual-tested by A at precision c and entropy b when some set Q of at most 2^b tensors with index set X, each an object of A in the placement of t, has the following property: every vector f on X with c-short entries and Σ_x f(x)·w(x) = 0 for all w ∈ Q has Σ_x f(x)·t(x) = 0. For a finite set 𝒜 of pairs (ℓ, a) with ℓ ≥ 1, a word of length n over 𝒜 is a product of objects a_i with (ℓ_i, a_i) ∈ 𝒜 and Σ_i ℓ_i = n. An object x is asymptotically spanned by a set U of objects when for every c and every ε > 0 there is a finite set 𝒜 of pairs (ℓ, a), each a a restriction of a product of ℓ elements of U, such that for all large n the tensor x^⊗n is dual-tested by the words of length n over 𝒜 at precision cn and entropy εn. A set U is asymptotically below a set V when for every map f of S to a finite nonempty set, every m ≥ 1, every product x of m transported elements of U and all objects s and z with z a restriction of s ⊗ x, the object z is asymptotically spanned by the products of s with m transported elements of V. A set is live when it contains a nonzero object.
+
+A dual-test price on S over K is a function p ≥ 0 on objects with p(0) = 0, p(x ⊗ y) = p(x) + p(y) for nonzero x and y, p(y) ≤ p(x) when y is a restriction of x, and the transaction law: if {x} is asymptotically below a finite live set V, then p(x) ≤ p(y) for some y ∈ V. Its wire pseudometric is d_p(a, b) = p(E_ab(2)), and its width at a finite family g of sites is w_p(g) = p(Δ_g(2)), the price of the binary label shared by the sites of g. Dual-test prices carry the product topology.
+
+Prove: let K be a field and S a set of sites.
+
+- (a) *Laws.* Every dual-test price p on S over K has p(E_ab(q)) = d_p(a, b)·log₂ q and p(Δ_g(q)) = w_p(g)·log₂ q, d_p(g_i, g_j) ≤ w_p(g) ≤ Σ_i d_p(a, g_i) for every site a, and w_p monotone under inclusion of the sets of sites. For tensors t_j, j in a finite nonempty J, of one placement with legs among the sites of g, p(Σ_j t_j) ≤ p(t_j) + w_p(g)·log₂ #J for some j. A tensor with index set X and legs among the sites of g costs at most w_p(g)·log₂ #X; a tensor with all legs at one site costs 0; and moving the legs of a tensor with index set X from a placement f to a placement f′ adds at most Σ_i d_p(f(i), f′(i))·log₂ #X, the sum over the sites i of its legs. The wire pseudometric d_p satisfies the two laws of 6.1.
+- (b) *Separation gives transactions.* Let S be finite and nonempty, and U, V finite live sets of objects. If every dual-test price p on S over K has, for each x ∈ U, some y ∈ V with p(x) ≤ p(y), then U is asymptotically below V.
+- (c) *Compactness, insertion and change of field.* For every D : S × S → ℝ the dual-test prices with d_p ≤ D form a compact set. For finite nonempty S and T, a map i : S → T with left inverses f, g : T → S and t ∈ [0, 1], every dual-test price p on S over K extends along i to a dual-test price q on T with q(x) ≤ (1 − t)·p(x moved by f) + t·p(x moved by g) for every object x on T. For a field embedding σ : K → K′, every dual-test price over K has a dual-test price over K′ with the same value at σ(x) for every object x.
+- (d) *The plane.* Over every field K of characteristic 0 some dual-test price on ℝ² has the Euclidean distance as wire pseudometric.
+
+Locator: OAI26lib, Transcendence/Schanuel/TensorPrice/Basic.lean (ShortEntry, DualBound, AsymptoticSpan, AsymptoticOrder, IsPrice, Price, Laws), TensorPrice/Extension.lean (stretch), TensorPrice/Mask.lean (extend_field, wirelaws) and TensorPrice/Square.lean (Square.buy, Square.nonTree, plane, of_estimates), with Schanuel/Cube/Geodesic.lean (Geometry, family, plane).
+
+*Needs:* 5.2, 6.1, 6.2, 8.3(a); ArithmeticTensorPrices 1.1–1.5, 3.1; SpectralPointsOfPlacedTensors 1.2, 1.4, 6.1, 8.1.
+
+Route:
+
+1. (a) *Laws.* E_ab(q)^⊗n and Δ_g(q)^⊗n lie between powers of E_ab(2) and Δ_g(2) by restrictions, which gives the wire and label values. E_(g_i g_j)(2) is a restriction of Δ_g(2), and Δ_g(2) a restriction of the product of the wires from a to the sites of g. For sums, Σ_j t_j is asymptotically below the set of the tensors t_j ⊗ Δ_g(#J), the label carrying the choice of summand to every leg, and the transaction law gives the bound. The format bound, colocation and motion come from restrictions of labels, of the unit and of products with wires. On a finite set of sites, p is then a wire-law function (6.1, API) with constant the width of that set, so d_p satisfies the two laws of 6.1 on every finite set of sites, and hence on S.
+2. (b) *Separation.* As in step 3 of 5.2: the asymptotic order is a preorder compatible with ⊗, unions and restrictions, with a power unit, and an extension by Zorn's lemma that avoids the comparison gives a dual-test price separating U from V (library: Laws.compare, discharged by AsymptoticOrder.of_prices in the proof of of_estimates in TensorPrice/Square.lean).
+3. (c) *Compactness.* The laws are closed conditions in the product topology, and by (a) every value is bounded in terms of D through the format bound. *Insertion.* Extend p along i by the extension lemma of step 2 with the convex bound (library: stretch). *Change of field.* Restrictions in dual tests can be taken by matrices with entries 0 and 1, which are defined over every field; with them the extension lemma of step 2 extends p on each finite set of sites, and compactness glues the finite sets (library: extend_field).
+4. (d) *A non-tree price over ℚ.* Take as four sites the corners (0, 0), (3, 0), (3, 4), (0, 4) of a rectangle in ℝ², with sides 3 and 4 and diagonals 5. Suppose every dual-test price on them over ℚ has a tree-like wire pseudometric. Then every such price gives the crossing E_13(2) ⊗ E_24(2) at most the larger of its values at the side pairings E_12(2) ⊗ E_34(2) and E_14(2) ⊗ E_23(2), so the crossing is asymptotically spanned by the side pairings, by (b). The crossing has nominal price 10, and the rectangle has V₁ = 7. For all large n the dual tests of the span give at most 2^(n/8) words of side pairings with integer entries of absolute value at most 2^(4n) and upper price over ℂ at most 8n, so the tensors in their span over ℂ have upper price at most 8n + 7·(n/8) ≤ 9n. The robust bound 8.3(a) with u = 22, v = 400, g = 1 and h = 18, where u·h = 396 < 400 = v·g, keeps that span away from the n-th power of the crossing in the two-error sense. Mesh separation (ArithmeticTensorPrices 1.1–1.5) then gives a vector f with integer entries of absolute value at most 2^(413n) that annihilates the span and pairs nonzero with the n-th power of the crossing. As f is a dual test, this contradicts the span. So some dual-test price over ℚ on four sites is not tree-like.
+5. (d) *The plane.* By (a) and (c), the wire pseudometrics of dual-test prices over ℚ on finite sets of sites form a class as in 6.2: closed by compactness, stable under pull-back and scaling, with insertion of points, and with the laws of 6.1. By step 4 it has a member that is not tree-like, so 6.2(a) gives every finite planar Euclidean configuration, and compactness over the finite subsets of ℝ² gives a dual-test price on ℝ² over ℚ with Euclidean wire pseudometric. For K of characteristic 0, change the field along ℚ → K by (c), which keeps the values on objects over ℚ and so the wire pseudometric.
+
+Route detail: the outline of (a)–(c) and the bookkeeping of (d) are written here; the laws of (a), the separation of (b) and the extensions of (c) are theorems of TensorPrice/Basic.lean, Extension.lean and Mask.lean, and the steps of (d) are theorems of Square.lean and Cube/Geodesic.lean.
+
+**Checks.**
+
+- *The rectangle is not tree-like.* With the corners numbered 1 to 4 in cyclic order, d(1, 3) + d(2, 4) = 10, d(1, 4) + d(2, 3) = 8 and d(1, 2) + d(3, 4) = 6 for the Euclidean distance, so the largest sum is attained once. The margins of step 4: 8n + 7n/8 = 8.875n ≤ 9n = (10 − 1)n, and 22·18 = 396 < 400·1.
+- *Short elements.* Over ℚ, the 0-short elements are −1, 0 and 1, and 1/2 is not c-short for any c. Over ℝ every element is short, so a dual test over ℝ asks about all vectors f.
+- *One site.* For g a single site, w_p(g) = 0 by colocation, and the format bound gives price 0 to every tensor with all legs at that site.
+
 ### Examples
 
-The square on four parties; a triangle label of width 100.
+The square on four parties; a triangle label of width 100; the rectangle with sides 3 and 4.
 
 ### Dependencies
 
-8.1 uses ArithmeticTensorPrices 3.1, 5.1–5.3 and SpectralPointsOfPlacedTensors 9.1. 8.2 uses 5.2, 5.3, 6.1, 6.2, 8.1 and ArithmeticTensorPrices 7.1–7.3. 8.3 uses 7.2, 8.2, SpectralPointsOfPlacedTensors 3.1, 6.1 and ArithmeticTensorPrices 1.1–1.5.
+8.1 uses ArithmeticTensorPrices 3.1, 5.1–5.3 and SpectralPointsOfPlacedTensors 9.1. 8.2 uses 5.2, 5.3, 5.4, 6.1, 6.2, 8.1, ArithmeticTensorPrices 7.1–7.3 and SpectralPointsOfPlacedTensors 6.1. 8.3 uses 7.2, 8.2, SpectralPointsOfPlacedTensors 3.1, 6.1 and ArithmeticTensorPrices 1.1–1.5. 8.4 uses 5.2, 6.1, 6.2, 8.3, ArithmeticTensorPrices 1.1–1.5, 3.1 and SpectralPointsOfPlacedTensors 1.2, 1.4, 6.1, 8.1.
 
 ## Layer 9: Arithmetic geometric prices
+
+### 9.0 Profiles and the height property
+
+Define:
+
+- *Profiles.* A profile assigns a real ρ(T) ≥ 0 to every placed tensor T over ℂ with legs in ℝ² and a nonempty finite index set, with ρ(0) = 0, ρ(U) ≤ ρ(T) when U is a restriction of T, ρ(T ⊗ U) = ρ(T)·ρ(U), and the weak sum law: for every finite s ⊂ ℝ² some c ≥ 0 has, for all tensors T_j, j in a finite nonempty set J, of one placement with legs in s, ρ(Σ_j T_j) ≤ ρ(T_j)·2^(c·log₂ #J) for some j. Its overhead on a finite s ⊂ ℝ² is log₂ ρ(Δ_s(2)). It is good when its overhead on {a, b} is at most ‖a − b‖ for all a, b ∈ ℝ², and tight when it equals ‖a − b‖. It is conic when log₂ ρ(T placed by a·x + b·y) ≤ a·log₂ ρ(T placed by x) + b·log₂ ρ(T placed by y) for every T, all placements x and y of its sites in ℝ² and all reals a, b ≥ 0, with log₂ 0 = −∞.
+- *Prices as profiles.* For a dual-test price p on ℝ² over a field, ρ_p(T) = 2^(p(T)) for T ≠ 0 and ρ_p(0) = 0. For a function H with values in ℝ ∪ {−∞}, 2^H is read with 2^(−∞) = 0.
+- *The height property.* Let K ⊆ ℂ be a number field. A function f ≥ 0 on placed tensors over K in ℝ² has the height property over K when the following holds. Let T be a nonzero integral tensor over K placed in ℝ², a_σ reals indexed by the embeddings σ : K → ℂ, and b and δ > 0 reals with Σ_σ (a_σ + b) < 0. Then it is false that, for all large n, both (i) for every σ some E over K has f(T^⊗n − E) ≤ 2^(−nδ)·f(T)^n and ‖σ(E)‖ ≤ 2^(n·a_σ), and (ii) some E over K has f(T^⊗n − E) ≤ 2^(−nδ)·f(T)^n, and 2^(−k)·E is integral at every place above 2 for an integer k with 2^(−k) ≤ 2^(nb). A function on placed tensors over ℂ is read on tensors over K through the inclusion. A function H with values in ℝ ∪ {−∞} has the height property when 2^H has it, and a dual-test price p when ρ_p has it. For a geometric price H over ℂ the property is the one stated in 9.1.
+- *Square devices.* Let H be a dual-test price on ℝ² over a field K. For a map g of sets of sites, g_*x is the object x with its legs moved by g, and p∘g is the dual-test price x ↦ p(g_*x). An outline for H consists of a finite nonempty set B, a map b : B → ℝ² with two points of b(B) at distance 1, a neighbourhood U of H∘b in the dual-test prices on B, a real β ≥ 0 and an integer C ≥ 0. A device over B consists of integers N, J ≥ 1, a finite set X of hidden sites, N·J maps t_i : S → X, the tiles, and a nonzero tensor Σ on B ⊔ X with entries 0 and 1, the scaffold. For a finite nonempty set S, a placement s : S → ℝ², an object T on S and a finite set L of objects on S, the device is good when:
+  - (sparse) Σ has at most 2^(CJ) nonzero entries;
+  - (lower) every dual-test price q on B ⊔ X whose restriction to B lies in U has J·(β + H(s_*T) − 1) ≤ q(Σ) + Σ_i q((t_i)_*T);
+  - (upper) for every map f of B to a finite set B′ and every dual-test price p on B′ with p∘f ∈ U, some dual-test price q′ on B′ ⊔ X that restricts to p on B′ has, for q = q′∘(f ⊔ id), q(Σ) ≤ J·(β + 1) and reals e_i ≥ 0 with Σ_i e_i ≤ N·J and N·q((t_i)_*W) ≤ H(s_*W) + e_i for every tile and every W ∈ L;
+  - (rough) for every map f of B to a set B′ and every dual-test price p on B′, some such q′ has q(Σ) ≤ C·J·w_p(f(B)) and q((t_i)_*W) = 0 for every tile and every W.
+
+  H has square devices when for all S, s, T and L some outline has good devices with arbitrarily large N.
+
+Prove:
+
+- (a) *Prices and profiles.* For a dual-test price p on ℝ² over ℂ, ρ_p is a profile with overhead w_p(s) on every finite s. For a tight conic profile ρ, log₂ ρ is a geometric price over ℂ (ArithmeticTensorPrices 8.5), and log₂ ρ ≤ UP_ℂ.
+- (b) *Existence.* For every number field K and every embedding σ : K → ℂ there are a dual-test price H on ℝ² over K whose wire pseudometric is the Euclidean distance and which has square devices, and a tight conic profile ρ with ρ(σ(T)) = 2^(H(T)) for every nonzero placed tensor T over K in ℝ².
+- (c) *The height property.* Let K ⊆ ℂ be a number field. A dual-test price H on ℝ² over K whose wire pseudometric is the Euclidean distance and which has square devices has the height property over K. So does every profile ρ with ρ(T) = 2^(H(T)) for every nonzero placed tensor T over K.
+
+Locator: OAI26lib, Transcendence/Tensor/Flat/Profile.lean (Profile, overhead, Good, Tight, direct) and Flat/Upgrade.lean (Profile.Tight.overhead); Transcendence/PeriodRelations/Score/Sectors.lean (Conic); Transcendence/Schanuel/Cube/Basic.lean (Outline, Device, Good, Square, Amplification), Cube/Plane.lean, Cube/Scaffold.lean and Cube/Amplification.lean (of_estimates); Transcendence/Schanuel/TensorHeight/Defect.lean (PriceDefect, fence_of_no_discount), TensorHeight/Comparison.lean (Finance), TensorHeight/Amplification.lean (fence_square), TensorHeight/Plane.lean (fence_plane, height_of_fence) and TensorHeight/Existence.lean; Transcendence/Schanuel/ThermalPrice/Height.lean (Height); ExtendedRiemannHypothesis/Price/HeightProfile.lean.
+
+*Needs:* 2.2, 6.2, 8.4; ArithmeticTensorPrices 2.1–2.5, 8.1, 8.3–8.5; SpectralPointsOfPlacedTensors 1.2, 1.4, 6.1, 8.1.
+
+Route:
+
+1. (a) *ρ_p is a profile.* Nonnegativity, ρ_p(0) = 0, monotonicity and multiplicativity are laws of a dual-test price, a product with a zero tensor being zero. The weak sum law on s holds with c = w_p(s), by the sum bound of 8.4(a), and the overhead on s is log₂ ρ_p(Δ_s(2)) = w_p(s).
+2. (a) *log₂ ρ is a geometric price.* Let ρ be tight and conic, and F = log₂ ρ. Tightness gives ρ(E_ab(2)) = 2^‖a − b‖ > 0, so ρ(1) = 1 by multiplicativity, and F ≥ F(1) = 0 on nonzero tensors, since every nonzero tensor restricts to 1. So F is a flexible price for the trivial absolute value: it is −∞ exactly at 0, additive under ⊗, invariant under nonzero scaling (cT and T restrict to each other) and monotone. For a block family on a finite s with overhead o > 0, ρ(Σ_i T_i)^(1/o) = Σ_i ρ(T_i)^(1/o), the exact direct-sum law at width o: the upper bound comes from the weak sum law applied to tensor powers and the lower bound from expanding tensor powers by types of words (library: direct); at overhead 0 the law is the maximum. A tight profile has overhead V₁(s) on every finite s (library: Profile.Tight.overhead), so F is a local price at V₁. The conic inequality with b = 0 gives F(T; a·x) ≤ a·F(T; x) for a > 0, and applied to 1/a the reverse. So F is a geometric price over ℂ, and F ≤ UP_ℂ by the API of 2.2.
+3. (b) *A minimal price.* By 8.4(c) and (d), the dual-test prices on ℝ² over K whose wire pseudometric is the Euclidean distance form a nonempty compact set, and by Zorn's lemma it has a pointwise minimal element H. Dilating the placement by a > 0 and dividing by a maps this set to itself. With insertion (8.4(c)) and colocation (8.4(a)), a minimal element is homogeneous and convex in the placement (library: Cube/Plane.lean, with Cube/Geodesic.lean).
+4. (b) *The profile.* Change the field along σ by 8.4(c) and take a minimal element among the dual-test prices over ℂ that extend H in this way; it is again homogeneous and convex, so ρ = ρ_(H_ℂ) is conic: for a homogeneous convex function, the value at a·x + b·y is (a + b) times the value at the convex combination, which is at most a times the value at x plus b times the value at y. On the label Δ_(a,b)(2) = E_ab(2) the overhead is ‖a − b‖, so ρ is tight, and ρ(σ(T)) = 2^(H(T)) for nonzero T.
+5. (b) *Square devices.* For s, T and L, a good device is obtained from a challenge on a cubical grid of hidden sites, which is won with motion and colocation (8.4(a)), the chord inequality in a CAT(0) realisation of the Euclidean pseudometric (6.2) and a sparse scaffold with entries 0 and 1 (library: reduction in Cube/Plane.lean, wins in Cube/Amplification.lean, the scaffold of Cube/Scaffold.lean).
+6. (c) *A discounted tile.* Suppose the height property fails for H at T, first on a finite set of sites. For large n each local condition, at an embedding σ or at the places above 2, splits T^⊗n into T^⊗n − E and E with the local bounds of (i) and (ii), and Σ_σ (a_σ + b) < 0. With the sum bound of 8.4(a) and the heights and small scalars of ArithmeticTensorPrices 2.1–2.5, this gives a discounted tile: T^⊗n with the pieces and the shared bit as tests, such that every family of prices bounded by multiples of H on the tests, up to errors, is bounded on the powers of T^⊗n by the same multiples of H(T^⊗n) − 20, up to twice the errors (library: PriceDefect, fence_of_no_discount).
+7. (c) *Amplification.* Take square devices for the tile and its pieces. The unit pair of the outline has wire price 1, as d_H is the Euclidean distance, and with U this gives finite menus of objects with a fixed price gap (library: coupons). In a good device with N large, (lower) bounds the scaffold times the placed tiles from below, and (upper) prices each placed tile within the discount; the sparse scaffold costs at most C·J bits, and the errors average at most 1. The discount on N·J tiles then outweighs the scaffold, so the menus are financed at every map of B, which gives a transaction across the gap and a price inequality that contradicts it (library: grid_finance, Finance.tx, Price.pay_tx).
+8. (c) *The plane and the profile.* The property on every finite set of sites gives it on ℝ², since a tensor has finitely many sites (library: fence_plane). If ρ(T) = 2^(H(T)) for nonzero T over K, then ρ = ρ_H on tensors over K, so ρ has the property; the library states it with natural logarithms and e in place of 2, which rescales a_σ, b and δ by one positive factor (library: height_of_fence).
+
+Route detail: (a) is written here, with the exact direct-sum law a theorem of Flat/Profile.lean and the overhead identity a theorem of Flat/Upgrade.lean. Steps 3–5 of (b) are theorems of Cube/Plane.lean, Cube/Scaffold.lean and Cube/Amplification.lean. Steps 6–8 of (c) are theorems of TensorHeight/Defect.lean, TensorHeight/Amplification.lean and TensorHeight/Plane.lean.
+
+**Checks.**
+
+- *Overhead on three points.* For the three corners (0, 0), (1, 0), (0, 1) of the unit square, a tight profile has overhead V₁ = (1 + 1 + √2)/2 ≈ 1.707 on them, between the largest pair distance √2 ≈ 1.414 and the sum 2 of the two distances from (0, 0).
+- *Conic on a wire.* Let ρ be tight and T = E_ab(2), with placements x and y of a and b such that x(a) − x(b) = (1, 0) and y(a) − y(b) = (0, 1). Then log₂ ρ(T) is the distance of the two legs: 1 at x, 1 at y, and ‖(2, 3)‖ = √13 ≈ 3.606 at 2·x + 3·y, which is at most 2·1 + 3·1 = 5, as the conic inequality requires.
+- *Base of the logarithms.* Writing e^(n·a_σ), e^(nb) and e^(−nδ) for the powers of 2 in (i) and (ii) is the same as replacing a_σ, b and δ by (log₂ e)·a_σ, (log₂ e)·b and (log₂ e)·δ. This keeps δ > 0 and Σ_σ (a_σ + b) < 0, so the property in natural units is the same property; a rate of −1 nat is −1.443 bits.
 
 ### 9.1 A height obstruction
 
@@ -706,17 +847,16 @@ Prove: for every number field K ⊆ ℂ there is a geometric price H over ℂ wi
 
 Locator: OAI26lib, Transcendence/Schanuel/TensorHeight/Obstruction.lean (HeightObstruction) and Transcendence/Schanuel/ThermalPrice/Height.lean (Height, DyadicNormBound), with Transcendence/Schanuel/TensorPrice and Transcendence/Schanuel/Cube. The assembly is Price.Height.heightObstruction in ExtendedRiemannHypothesis/Price/TensorHeight.lean, and the passage from a profile to a price is ExtendedRiemannHypothesis/Price/HeightProfile.lean. ACT Lemma A.6 (p. 12) is a manuscript estimate of this kind; it is not used.
 
-*Needs:* 6.1, 6.2, 8.2, 8.3; ArithmeticTensorPrices 1.5, 2.1–2.5, 8.5, 9.2.
+*Needs:* 8.4, 9.0; ArithmeticTensorPrices 2.1, 8.5.
 
 Route:
 
-1. *A profile.* For K containing i, the library builds a tight conic profile with the height property. Its ingredients are the robust bound and the multiplicity obstruction (8.3), the Euclidean modular functionals (8.2(b)) and the wire geometry (Layer 6).
-2. *The price.* H = log₂ of the profile's tensor function, which is a geometric price over ℂ.
-3. *Other K.* For general K, use K(i): a tensor over K is a tensor over K(i). The embeddings of K(i) restrict to those of K, each embedding of K having two extensions. Integrality at the places above 2 is the same. So the sum condition for K gives that for K(i) with every a_σ repeated.
+1. *A profile.* By 9.0(b), with σ the inclusion of K, there are a dual-test price H_K on ℝ² over K with the Euclidean distance as wire pseudometric and with square devices, and a tight conic profile ρ with ρ(T) = 2^(H_K(T)) for every nonzero placed tensor T over K. By 9.0(c), ρ has the height property over K.
+2. *The price.* H = log₂ ρ is a geometric price over ℂ by 9.0(a). On tensors over K, 2^H = ρ, so H has the height property over K, which is the property claimed.
 
-Units. The library states the property in natural units. Scaling a_σ, b and δ by one positive factor preserves the condition Σ_σ (a_σ + b) < 0, so the statement in bits is equivalent.
+Units. The library states the property in natural units. Scaling a_σ, b and δ by one positive factor preserves the condition Σ_σ (a_σ + b) < 0, so the statement in bits is equivalent (third Check of 9.0).
 
-Depth: at head level for the assembly and the statements of the bridge and height inputs; the folder Transcendence/Schanuel was followed only in part.
+Route detail: in full, given 8.4 and 9.0.
 
 **Checks.**
 
@@ -739,11 +879,11 @@ Route:
 
 1. (a) Let H be the price of 9.1 for σ(K)(i), read on tensors over K through σ. It is a geometric price over K.
 2. *Obstruction.* Suppose the obstruction at rates (α, γ) fails at T: for every n, T^⊗n = E + Z with ‖E‖_w ≤ 2^(−αn) at every infinite place and H(Z) ≤ n(H(T) − γ). Take a_σ = −α for every σ, b = 0 and δ = γ. The first condition of 9.1 holds with E, and the second with E = T^⊗n and k = 0. As Σ_σ(a_σ + b) = −α·[K:ℚ] < 0, this contradicts 9.1.
-3. *Upper price.* A geometric price over ℂ is at most UP_ℂ, by the second Check of 2.2. Then UP_ℂ(σT) ≤ UP_K(T) (Conventions).
+3. *Upper price.* A geometric price over ℂ is at most UP_ℂ, by the API of 2.2. Then UP_ℂ(σT) ≤ UP_K(T) (Conventions).
 4. (b) Take the H of (a) for any embedding. 2.1 gives the height inequality, and 2.2 the product formula, since H ≤ UP_ℂ on integer tensors. 3.1 gives placewise choice, and 3.3 residue recovery.
 5. (c) By (b) the hypothesis of 2.4(a) holds with geometric prices; then apply 4.3.
 
-Depth: (a)–(c) in full, given 9.1, 2.1–2.4, 3.1, 3.3 and 4.3.
+Route detail: in full, given 9.1, 2.1–2.4, 3.1, 3.3 and 4.3.
 
 **Checks.**
 
@@ -758,7 +898,7 @@ Prove:
 - (b) For every field A of characteristic 0 there is a price system on ℝ² over A (SpectralPointsOfPlacedTensors 5.1) whose wire pseudometric is the Euclidean distance and whose shared-bit price is V₁. On the corners of a unit square it gives a spectral point on four parties over A whose wire pseudometric is half the Euclidean distance. For a subfield of ℂ the restriction of the system over ℂ is such a system.
 - (c) For every field A of characteristic 0 the crossing tensor has no cheap resolutions over A (SpectralPointsOfPlacedTensors 9.2).
 
-Locator: elementary from earlier sections. OAI26 Theorem 1.1 (p. 2) claims (b) over every field and on every real Hilbert space, and its Theorem 1.2 (p. 3) claims spectral flats of every dimension over every field. They are unrefereed and not used. lean/OAI/LinearAlgebra/SpectralBooks proves statements that take a spectral flat as input, and no existence of flats over every field was found there.
+Locator: elementary from earlier sections. OAI26 Theorem 1.1 (p. 2) claims (b) over every field and on every real Hilbert space, and its Theorem 1.2 (p. 3) claims spectral flats of every dimension over every field. They are unrefereed and not used. lean/OAI/LinearAlgebra/SpectralBooks proves statements that take a spectral flat as input, and none of them gives the existence of flats over every field.
 
 *Needs:* 2.4(b), 5.3(b), 8.1, 9.1; SpectralPointsOfPlacedTensors 2.2, 4.1–4.4, 5.1, 9.2; ArithmeticTensorPrices 9.3.
 
@@ -770,7 +910,7 @@ Route:
 
 Not claimed: (b) and (c) in positive characteristic.
 
-Depth: in full, given 2.4, 5.3, 8.1 and 9.1.
+Route detail: in full, given 2.4, 5.3, 8.1 and 9.1.
 
 **Checks.**
 
@@ -779,11 +919,11 @@ Depth: in full, given 2.4, 5.3, 8.1 and 9.1.
 
 ### Examples
 
-The scalar case of the height obstruction; the W-tensor on three points; the unit square.
+The scalar case of the height obstruction; the W-tensor on three points; the unit square; a wire under a conic profile.
 
 ### Dependencies
 
-9.1 uses 6.1, 6.2, 8.2, 8.3 and ArithmeticTensorPrices 1.5, 2.1–2.5, 8.5, 9.2. 9.2 uses 2.1, 2.2, 2.4, 3.1, 3.3, 4.3, 9.1 and ArithmeticTensorPrices 8.5, 9.2, 11.1. 9.3 uses 2.4, 5.3, 8.1, 9.1, SpectralPointsOfPlacedTensors 2.2, 4.1–4.4, 5.1, 9.2 and ArithmeticTensorPrices 9.3.
+9.0 uses 2.2, 6.2, 8.4, ArithmeticTensorPrices 2.1–2.5, 8.1, 8.3–8.5 and SpectralPointsOfPlacedTensors 1.2, 1.4, 6.1, 8.1. 9.1 uses 8.4, 9.0 and ArithmeticTensorPrices 2.1, 8.5. 9.2 uses 2.1, 2.2, 2.4, 3.1, 3.3, 4.3, 9.1 and ArithmeticTensorPrices 8.5, 9.2, 11.1. 9.3 uses 2.4, 5.3, 8.1, 9.1, SpectralPointsOfPlacedTensors 2.2, 4.1–4.4, 5.1, 9.2 and ArithmeticTensorPrices 9.3.
 
 ## Downstream consumers
 
@@ -804,8 +944,9 @@ This roadmap owns:
 - the implications among the arithmetic predicates of one price, their transport between fields, and the transfer of geometric prices to fields of characteristic 0 (Layer 2);
 - placewise choice, one-sided prices, residue recovery and means of samples (Layers 3–4);
 - transitivity of ⪯₂, modular functionals with their duality, and the crossing rule on four parties against modular functionals and spectral points (Layer 5);
-- the wire laws and the tensor-free metric theorem (Layer 6), which no other roadmap states;
+- the wire laws and the tensor-free metric theorem (Layer 6), which no other roadmap states. SpectralPointsOfPlacedTensors lists convexity of prices along segments, the shifted crossing decomposition and the tensor-free metric theorem as owned by no roadmap, for a continuation of its own; they are owned here, and that continuation cites 6.1 and 6.2;
 - wires from grids of triangle labels and the robust two-error bound (Layer 7);
+- trajectory functionals (5.4), dual-test prices with their laws, separation, compactness and change of field (8.4), and profiles, square devices and the height property (9.0);
 - the existence statements of Layers 8 and 9.
 
 Not restated here:
@@ -817,16 +958,17 @@ Not restated here:
 
 Not in this roadmap, and owned by no roadmap:
 
-- prices of tensors over a number field defined by integral dual tests, which appear only inside the route of 9.1;
 - the one-step transfer criterion and the sharp entropy form of the two-error bound (ATG Theorem 8.1 is such a form, conditional);
 - point counts of adelic balls;
 - archimedean local functionals and pressures of graded arrays;
 - tree decompositions under the crossing rule;
-- insertion of a party on a segment and the curvature of price spaces beyond 6.1–6.2, with geodesic and CAT(0) extensions of price systems;
+- insertion of a party on a segment for the prices and price systems of SpectralPointsOfPlacedTensors (insertion is proved here only for trajectory functionals, 5.4, and dual-test prices, 8.4), and the curvature of price spaces beyond 6.1–6.2, with geodesic and CAT(0) extensions of price systems;
 - the extension of modular functionals to modular prices (5.2) and the duality against modular prices;
 - the upper-price hypothesis of 2.2 over K or ℚ instead of ℂ;
 - Gauss extensions in positive characteristic (4.2) and the general-width form of 3.1;
 - geometric prices and the crossing tensor in positive characteristic (9.3).
+
+ArithmeticTensorPrices lists tree decompositions, dual-test prices and point counts of adelic balls as planned for this roadmap. Dual-test prices are owned here (8.4). Tree decompositions under the crossing rule and point counts of adelic balls are not taken up, and stay in the list above.
 
 No overlap: ArithmeticTensorPrices proves the archimedean obstruction, the height inequality and the product formula only on matrices, diagonal tensors and cut prices (its 11.2–11.3, 12.2), and constructs no geometric price. Here they are related for every price and realised by one geometric price over every number field.
 
@@ -837,23 +979,23 @@ No overlap: ArithmeticTensorPrices proves the archimedean obstruction, the heigh
 - `exists_extension_of_le_sublinear` and `riesz_extension` (`Mathlib/Analysis/Convex/Cone/Extension.lean`): extension of a linear functional dominated by a sublinear one (4.1).
 - `InnerProductSpace.ofNorm` (`Mathlib/Analysis/InnerProductSpace/OfNorm.lean`): the Jordan–von Neumann theorem (6.2).
 - `Ultrafilter` (`Mathlib/Order/Filter/Ultrafilter/Defs.lean`) and limits along it (2.4, 6.2).
-- `Polynomial.gaussNorm` (`Mathlib/RingTheory/Polynomial/GaussNorm.lean`) and `MvPowerSeries.gaussNorm` (`Mathlib/RingTheory/MvPowerSeries/GaussNorm.lean`): Gauss norms (4.2).
+- `Polynomial.gaussNorm`, `Polynomial.gaussNorm_mul` and `Polynomial.gaussNorm_isAbsoluteValue` (`Mathlib/RingTheory/Polynomial/GaussNorm.lean`) and `MvPowerSeries.gaussNorm` (`Mathlib/RingTheory/MvPowerSeries/GaussNorm.lean`): Gauss norms; for a nonarchimedean absolute value and radius c > 0 the Gauss norm on polynomials in one variable is multiplicative and an absolute value (4.2).
 - `AbsoluteValue`, `IsNonarchimedean`, `EuclideanSpace`, `GaussianInt`: the carriers of ArithmeticTensorPrices.
 
 ### From Tau Ceti
 
 - `TauCeti.CoordTensor`, `TauCeti.CoordTensor.restrictLE` and `TauCeti.asymptoticSpectrum`: the tensors and spectral points of the suppliers.
 - `TauCeti.softMaximum` (`TauCeti/Analysis/SpecialFunctions/Log/SoftMaximum.lean`): soft maxima, through ArithmeticTensorPrices 8.1.
-- `AddMonoidAlgebra.gaussNorm` and `AddMonoidAlgebra.gaussNorm_mul` (`TauCeti/Algebra/MonoidAlgebra/GaussNorm.lean`): the weighted Gauss norm, multiplicative for a nonarchimedean absolute value (4.2).
+- `TauCeti.CoordTensor.tensorRank` (`TauCeti/LinearAlgebra/CoordTensor/Basic.lean`): tensor rank (2.4).
 - `TauCeti.IsCATZeroSpace` (`TauCeti/Topology/MetricSpace/CATZero.lean`) and `TauCeti.IsGeodesicSegment.dist_le_of_isCATZeroSpace` (`TauCeti/Topology/MetricSpace/CATZero/Geodesic.lean`): CAT(0) spaces and Busemann convexity (6.2).
 
 ### From TauCetiRoadmap.ArithmeticTensorPrices
 
-- 1.1–1.5 transference and mesh separation (8.3); 2.1–2.5 places, heights, small scalars and adelic covering (Layer 2, 3.1, 9.1); 3.1 and 3.3 P-closeness and ranks under two errors (Layers 5, 7); 4.1–4.2 ⪯₂ and modular prices (Layer 5); 5.1–5.3 the crossing rule (5.3, 8.1); 6.1–6.2 tables and trimming, 7.1–7.3 block discounts (7.2, 8.2); 8.1–8.5 soft maxima, block families, flexible, local and geometric prices; 9.1–9.3 their laws; 10.2 forced values (Checks of 1.3); 11.1 the predicates; 12.1 and 12.3 samples, the product formula and places without a close sample.
+- 1.1–1.5 transference and mesh separation (8.3, 8.4); 2.1–2.5 places, heights, small scalars and adelic covering (Layer 2, 3.1, 9.0, 9.1); 3.1 and 3.3 P-closeness and ranks under two errors (Layers 5, 7, 8.1, 8.4); 4.1–4.2 ⪯₂ and modular prices (Layer 5); 5.1–5.3 the crossing rule (5.3, 8.1); 6.1–6.2 tables and trimming, 7.1–7.3 block discounts (7.2, 8.2); 8.1–8.5 soft maxima, block families, flexible, local and geometric prices; 9.1–9.3 their laws; 10.2 forced values (Checks of 1.3); 11.1 the predicates; 12.1 and 12.3 samples, the product formula and places without a close sample.
 
 ### From TauCetiRoadmap.SpectralPointsOfPlacedTensors
 
-- 1.2, 1.4 labels, wires and the restriction calculus; 2.2 strict comparison (5.3, 9.3); 3.1 the span lemma (8.3); 4.1–4.4 prices and the normalisation lemma (5.2, 6.1, 9.3); 5.1 price systems (6.1, 9.3); 6.1–6.5 wire systems, the upper price and half-perimeter widths (2.2, Layer 7, 8.3); 8.1 V₁; 9.1–9.3 the crossing tensor, the four-point criterion and three sites (5.3, 8.1, 8.2, 9.3).
+- 1.2, 1.4 labels, wires and the restriction calculus; 2.2 strict comparison (5.3, 9.3); 3.1 the span lemma (8.3); 4.1–4.4 prices and the normalisation lemma (5.2, 6.1, 9.3); 5.1 price systems (6.1, 9.3); 6.1–6.5 wire systems, the upper price and half-perimeter widths (2.2, Layer 7, 8.2–8.4, 9.0); 8.1 V₁; 9.1–9.3 the crossing tensor, the four-point criterion and three sites (5.3, 8.1, 8.2, 9.3).
 
 ### From TauCetiRoadmap.AsymptoticSpectra
 
@@ -875,6 +1017,6 @@ No overlap: ArithmeticTensorPrices proves the archimedean obstruction, the heigh
 
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository openai/math, folder lean/OAI, commit d8a83e9, 2026. Machine-written, unrefereed, Apache-2.0. Module paths per section.
 - [ATG] OpenAI, *Arithmetic tensor geometry*, preprint, 11 December 2026. Theorem 8.1 (p. 27). Unrefereed; analogue only.
-- [ACT] OpenAI, *Adelic comparison for tensors and Hodge filtrations*, preprint, 11 December 2026. Theorem A.1 (pp. 6), Lemma A.6 (p. 12). Unrefereed; analogues only.
+- [ACT] OpenAI, *Adelic comparison for tensors and Hodge filtrations*, preprint, 11 December 2026. Theorem A.1 (p. 6), Lemma A.6 (p. 12). Unrefereed; analogues only.
 - [OAI26] OpenAI, *Euclidean geometry in the asymptotic spectrum of tensors*, preprint, 24 November 2026. Theorems 1.1 (p. 2), 1.2 (p. 3), 3.1 and 4.3 (Section 1.3, pp. 3–4). Unrefereed; analogues only.
 - [FritzVS2] T. Fritz, *Abstract Vergleichsstellensätze for preordered semifields and semirings II*, arXiv:2112.05949v5. Theorem 2.4 (p. 10). Lead for 5.2.

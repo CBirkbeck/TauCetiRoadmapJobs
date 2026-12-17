@@ -2,7 +2,7 @@
  "roadmap": "ArithmeticTensorPricesPartII",
  "title": "Arithmetic tensor prices, part II",
  "parent": "ArithmeticTensorPrices",
- "summary": "Convexity and translation invariance of local prices in the placement and residue prices; implications among the archimedean obstruction, the height inequality and the product formula for one price at any width, their transport to subfields and algebraic fields, and the transfer of geometric prices to fields of characteristic 0; placewise choice, residue recovery and means of samples; transitivity of ⪯₂, modular functionals and their duality, the crossing rule against modular functionals and spectral points; Busemann convexity and the crossing inequality for wire pseudometrics of prices over every field and the tensor-free metric theorem; wires from grids of triangle labels and the robust two-error bound; failure of the crossing rule, non-tree modular functionals and the block obstruction; a height obstruction, arithmetic geometric prices over every number field, and no cheap resolutions of the crossing over every field of characteristic 0.",
+ "summary": "Convexity and translation invariance of local prices in the placement and residue prices; implications among the archimedean obstruction, the height inequality and the product formula for one price at any width, their transport to subfields and algebraic fields, and the transfer of geometric prices to fields of characteristic 0; placewise choice, residue recovery and means of samples; transitivity of ⪯₂, modular functionals and their duality, trajectory functionals, the crossing rule against modular functionals and spectral points; Busemann convexity and the crossing inequality for wire pseudometrics of prices over every field and the tensor-free metric theorem; wires from grids of triangle labels and the robust two-error bound; failure of the crossing rule, non-tree modular functionals, the block obstruction and dual-test prices with Euclidean wire pseudometric; profiles with the height property, a height obstruction, arithmetic geometric prices over every number field, and no cheap resolutions of the crossing over every field of characteristic 0.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -23,7 +23,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Joint/Split.lean (Price.real_between), with Joint/Coupling.lean, Joint/Cut.lean, Joint/Exterior.lean; depth: at head level"
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Joint/Split.lean (Price.real_between), with Joint/Coupling.lean, Joint/Cut.lean, Joint/Exterior.lean; route detail: the steps are written here; the coupling lemma of step 1 and the dichotomy of step 3 are theorems of Joint/Coupling.lean and Joint/Split.lean, with the cut decomposition of Joint/Cut.lean and Joint/Exterior.lean"
      },
      "prerequisites": [
       "roadmap:ArithmeticTensorPrices §8.1",
@@ -66,7 +66,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Joint/Convex.lean (translation, continuity in the placement), plane prices; depth: in full"
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Joint/Convex.lean (translation, continuity in the placement), plane prices; route detail: in full"
      },
      "prerequisites": [
       "target:1.1",
@@ -106,7 +106,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Tangent.lean and Residue.lean; depth: in full for the route, descent at head level"
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Tangent.lean and Residue.lean; route detail: in full; OAI26lib also proves the descent of step 3 in Residue.lean"
      },
      "prerequisites": [
       "target:1.1",
@@ -165,7 +165,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Height/Obstruction.lean (archOnly_height), Height/Arithmetic.lean, Height/Amp.lean; depth: at head level"
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Height/Obstruction.lean (archOnly_height), Height/Arithmetic.lean, Height/Amp.lean; route detail: the assembly and the rate bookkeeping are written here; gluing, stability and the two amplifications are theorems of Height/Arithmetic.lean, Height/Obstruction.lean and Height/Amp.lean"
      },
      "prerequisites": [
       "roadmap:ArithmeticTensorPrices §2.1",
@@ -207,7 +207,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean (Envelope.thermalize), Envelope/Relay.lean, Envelope/Admissible.lean, Envelope/Wire.lean; depth: at head level"
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean (Envelope.thermalize), Envelope/Relay.lean, Envelope/Admissible.lean, Envelope/Wire.lean; route detail: the assembly and the entry of the upper price are written here; steps 1–3 are theorems of Envelope/Admissible.lean, Envelope/Wire.lean and Envelope/Relay.lean. The API is written here in full"
      },
      "prerequisites": [
       "roadmap:SpectralPointsOfPlacedTensors §6.1",
@@ -225,7 +225,7 @@
       {
        "name": "GeometricPrice.le_upperPrice_complex",
        "role": "lemma",
-       "statement": "A geometric price over ℂ is at most UP over ℂ."
+       "statement": "Every geometric price over ℂ satisfies H(T) ≤ UP_ℂ(T) for every placed tensor T over ℂ in ℝ²: short supplies, the wire law and the sum bound."
       }
      ],
      "tests": [
@@ -235,9 +235,9 @@
        "statement": "All legs at one point, K = ℚ, T = 30: Σ_(p∈{2,3,5}) log₂|30|_p = −4.907 = −arch(30)."
       },
       {
-       "name": "upper_bound_satisfied",
+       "name": "upper_bound_on_wire",
        "kind": "computation",
-       "statement": "Short supplies give H(T) ≤ p + ε(1 + V₁(S)) for a geometric price over ℂ."
+       "statement": "E_ab(4) with ‖a − b‖ = 3: the wire is a supply of cost 3·log₂ 4 = 6, so UP_ℂ(E_ab(4)) = 6 = H(E_ab(4)); the API bound holds with equality."
       }
      ]
     },
@@ -252,7 +252,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Descent.lean (ProductFormulaAt.from_subfield) and Residue.lean (ProductFormulaAt.exists_reduction); depth: in full"
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Descent.lean (ProductFormulaAt.from_subfield) and Residue.lean (ProductFormulaAt.exists_reduction); route detail: in full"
      },
      "prerequisites": [
       "target:1.3",
@@ -293,7 +293,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Global.lean (Price.localProductFormula, ColdPrice.exists_pf) and Limit.lean for (a) with geometric prices; (b) written here; depth: in full for the route, Limit.lean at head level"
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Global.lean (Price.localProductFormula, ColdPrice.exists_pf) and Limit.lean for (a) with geometric prices; (b) written here; route detail: in full; OAI26lib proves (a) in Global.lean and Limit.lean"
      },
      "prerequisites": [
       "target:2.3",
@@ -304,7 +304,8 @@
       "roadmap:ArithmeticTensorPrices §9.3",
       "roadmap:ArithmeticTensorPrices §12.1",
       "roadmap:AsymptoticSpectra §3.1",
-      "mathlib:Ultrafilter"
+      "mathlib:Ultrafilter",
+      "tauceti:TauCeti.CoordTensor.tensorRank"
      ],
      "api": [
       {
@@ -343,7 +344,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/ABC/HeightPrice/Menu.lean (HeightPrice.menu) and Spec.lean (Menu); depth: at head level"
+      "where": "lean/OAI/NumberTheory/ABC/HeightPrice/Menu.lean (HeightPrice.menu) and Spec.lean (Menu); route detail: the outline is written here; the gluing, power and contradiction steps are theorems of Menu.lean, with the constants of its specification Spec.lean"
      },
      "prerequisites": [
       "target:2.1",
@@ -373,11 +374,11 @@
      "id": "3.2",
      "kind": "definition",
      "name": "OneSidedPrice",
-     "statement": "Natural units. A one-sided price over k: upward-closed affordability, 0 affordable at every budget and 1 at 0, products add budgets, restrictions keep them, sums of m tensors on S add V₁(S)·ln m, E_ab(q) affordable at ‖a − b‖·ln q. The midpoint rule for (w, N): affordable at u in x and u′ in y within S with V₁(S) ≤ w gives affordable at (u + u′ + V₁(S)·ln 2)/2 in (x + y)/2, for T with at most N entries.",
+     "statement": "Natural units. A one-sided price over k: upward-closed affordability, 0 affordable at every budget and 1 at 0, products add budgets, restrictions keep them, sums of m tensors on S add V₁(S)·ln m, E_ab(q) affordable at ‖a − b‖·ln q. The midpoint rule for (w, N): T with at most N entries, affordable at u in a placement x and at u′ in a placement y whose legs lie in S with V₁(S) ≤ w, is affordable at (u + u′ + V₁(S)·ln 2)/2 in (x + y)/2; x is not restricted.",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/ABC/Cost/UpperDefs.lean (UpperPrice, HasMid); depth: in full as definitions"
+      "where": "lean/OAI/NumberTheory/ABC/Cost/UpperDefs.lean (UpperPrice, HasMid); route detail: the definitions are those of UpperDefs.lean; the API is written here in full"
      },
      "prerequisites": [
       "roadmap:ArithmeticTensorPrices §8.5",
@@ -400,9 +401,9 @@
        "statement": "‖a − b‖ = 3, q = 4: 3·ln 4 ≈ 4.159 nats = 6 bits."
       },
       {
-       "name": "most_generous",
+       "name": "degenerate_prices",
        "kind": "degenerate",
-       "statement": "Pairs with T = 0 or b ≥ 0 form a one-sided price."
+       "statement": "Pairs with T = 0 or b ≥ 0 form a one-sided price, and so do all pairs: the axioms bound no budget from below; (recover) of 3.3 does."
       },
       {
        "name": "unit_not_free",
@@ -421,7 +422,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/ABC/Cost/UpperDefs.lean (Recovery), UpperRecovery.lean (recovery_of_productFormulaAt), UpperLift.lean; depth: at head level"
+      "where": "lean/OAI/NumberTheory/ABC/Cost/UpperDefs.lean (Recovery), UpperRecovery.lean (recovery_of_productFormulaAt), UpperLift.lean; route detail: the definitions are those of UpperDefs.lean; steps 1–4 are theorems of UpperRecovery.lean and UpperLift.lean"
      },
      "prerequisites": [
       "target:1.1",
@@ -465,7 +466,7 @@
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Beal/Mean/Solve.lean (solve); depth: in full"
+      "where": "lean/OAI/NumberTheory/Beal/Mean/Solve.lean (solve); route detail: in full"
      },
      "prerequisites": [
       "mathlib:exists_extension_of_le_sublinear",
@@ -501,7 +502,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Beal/Gauss/Lift.lean, Core.lean, ConstantTensors.lean; depth: at head level"
+      "where": "lean/OAI/NumberTheory/Beal/Gauss/Lift.lean, Core.lean, ConstantTensors.lean; route detail: step 1 is written here from Mathlib; steps 2 and 3 are theorems of Lift.lean and Core.lean"
      },
      "prerequisites": [
       "target:1.1",
@@ -510,9 +511,9 @@
       "roadmap:ArithmeticTensorPrices §8.4",
       "roadmap:ArithmeticTensorPrices §9.2",
       "mathlib:Polynomial.gaussNorm",
-      "mathlib:MvPowerSeries.gaussNorm",
-      "tauceti:AddMonoidAlgebra.gaussNorm",
-      "tauceti:AddMonoidAlgebra.gaussNorm_mul"
+      "mathlib:Polynomial.gaussNorm_mul",
+      "mathlib:Polynomial.gaussNorm_isAbsoluteValue",
+      "mathlib:MvPowerSeries.gaussNorm"
      ],
      "api": [],
      "tests": [
@@ -539,7 +540,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Beal/Gauss/Core.lean (Core), ConstantTensors.lean (exists_core), MeanFormula.lean (core_of_prices); depth: at head level"
+      "where": "lean/OAI/NumberTheory/Beal/Gauss/Core.lean (Core), ConstantTensors.lean (exists_core), MeanFormula.lean (core_of_prices); route detail: steps 1 and 3 are written here, step 3 against 4.1; steps 2 and 4 are theorems of MeanFormula.lean, ConstantTensors.lean and Core.lean"
      },
      "prerequisites": [
       "target:1.1",
@@ -626,7 +627,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Separation.lean (IsPrice, CancelOrder, BadDirected) and Trajectory.lean (Tx), with Simulation.lean (Realizes.round_factors); depth: at head level"
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Separation.lean (IsPrice, CancelOrder, BadDirected) and Trajectory.lean (Tx), with Simulation.lean (Realizes.round_factors); route detail: steps 1, 2 and 4 are written here in full; the extension lemma of step 3 is a theorem of Separation.lean (CancelOrder, BadDirected), and the rounding of step 4 is Realizes.round_factors in Simulation.lean"
      },
      "prerequisites": [
       "target:5.1",
@@ -647,6 +648,11 @@
        "name": "ModularPrice.toModularFunctional",
        "role": "construction",
        "statement": "Restriction of a modular price of ArithmeticTensorPrices 4.2."
+      },
+      {
+       "name": "Trajectory",
+       "role": "definition",
+       "statement": "Trajectories on S in the modular and strict modes, with products, unions, the unit trajectory, rays and the transaction preorder."
       }
      ],
      "tests": [
@@ -672,7 +678,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "(a) lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Crossing.lean (assemblyStepBlock), depth at head level; (b) written here in full"
+      "where": "(a) lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Crossing.lean (assemblyStepBlock); (b) written here in full"
      },
      "prerequisites": [
       "target:5.1",
@@ -702,6 +708,61 @@
        "statement": "A = {1,2}: sums 2, 0, 2, maximum attained twice."
       }
      ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "TrajectoryFunctional.laws",
+     "statement": "A trajectory functional on a nonempty finite set S of sites in a mode is a real function v on trajectories, monotone for the transaction preorder, additive on products and the maximum on unions; d_v(a, b) = v(ray of E_ab(2)). (a) In the modular mode T ↦ v(ray of T) is a modular functional with wire pseudometric d_v. (b) Every modular one extends to a strict one; for a strict w, F(T) = w(ray of T) on nonzero tensors over ℂ is monotone under restriction, additive under ⊗, F(E_ab(q)) = d_w(a, b)·log₂ q and F(Σ_i T_i) ≤ max_i F(T_i) + c·log₂ #I with c = Σ_b d_w(a, b). (c) The functionals bounded by R at the ray of a star form a compact set, so the wire pseudometrics of the functionals with a closed condition form a closed set. (d) A site can be inserted at every fraction t ∈ [0, 1] of a segment.",
+     "hypotheses": [
+      "S nonempty and finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Trajectory.lean (Traj, Tx, ray, IsPrice.extend_strict, IsPrice.site_extend), Tropical/Laws.lean (distOf, logPrice, closed_distOf, IsPrice.insert), Tropical/Separation.lean (IsPrice, Compatible.isCompact_price, Compatible.extend_image); route detail: in full, with the extension lemma of step 3 of 5.2; OAI26lib proves (a)–(d) in Tropical/Trajectory.lean and Tropical/Laws.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "roadmap:ArithmeticTensorPrices §3.1",
+      "roadmap:ArithmeticTensorPrices §4.1",
+      "roadmap:SpectralPointsOfPlacedTensors §1.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.4"
+     ],
+     "api": [
+      {
+       "name": "TrajectoryFunctional",
+       "role": "definition",
+       "statement": "Monotone for the transaction preorder, additive on products, the maximum on unions; with the product topology and pull-back along maps of sites."
+      },
+      {
+       "name": "TrajectoryFunctional.extendStrict",
+       "role": "construction",
+       "statement": "Extension of a trajectory functional of the modular mode to the strict mode with the same values on modular trajectories."
+      },
+      {
+       "name": "TrajectoryFunctional.insert",
+       "role": "construction",
+       "statement": "Insertion of a site ∗ at fraction t of the segment from a to b, pulling back to the given functional."
+      }
+     ],
+     "tests": [
+      {
+       "name": "nonnegative",
+       "kind": "degenerate",
+       "statement": "The unit trajectory lies below every trajectory and has value 0, so every trajectory functional is nonnegative."
+      },
+      {
+       "name": "insertion_quarter",
+       "kind": "computation",
+       "statement": "d_v(a, b) = 2, t = 1/4: d_v′(a, ∗) = 1/2, d_v′(∗, b) = 3/2, and 2 = 1/2 + 3/2."
+      },
+      {
+       "name": "sum_constant",
+       "kind": "computation",
+       "statement": "S = {a, b, c}, d(a, b) = 1, d(a, c) = d(b, c) = 2: the constant of (b) is 3, 3 and 4 for the bases a, b and c."
+      }
+     ]
     }
    ]
   },
@@ -719,7 +780,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean (PriceGeometry.assemblyStep, shifted, crossing) and Defs.lean (WireLaws); lean/OAI/LinearAlgebra/SpectralBooks/Theorem.lean (Fermion.asymptoticFactorizations); depth: laws in full, decomposition at head level, integral identity as a statement"
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean (PriceGeometry.assemblyStep, shifted, crossing) and Defs.lean (WireLaws); lean/OAI/LinearAlgebra/SpectralBooks/Theorem.lean (Fermion.asymptoticFactorizations); route detail: steps 2 and 3 and the API are written here in full; the decomposition of step 1 is a theorem of WireGeometry/Crossing.lean, and its integral identity, the truncated Laurent crossing identity, of SpectralBooks/Theorem.lean"
      },
      "prerequisites": [
       "roadmap:SpectralPointsOfPlacedTensors §1.2",
@@ -735,6 +796,11 @@
        "name": "shiftedCrossing",
        "role": "lemma",
        "statement": "Integral cut decompositions of a product of two wires with cut sizes tending to √(t²+u²±δ)."
+      },
+      {
+       "name": "wireLaws_of_logPrice",
+       "role": "lemma",
+       "statement": "A real function F on nonzero placed tensors on a finite set, monotone under restriction and additive under ⊗, with F(E_ab(q)) = d(a, b)·log₂ q and F(T + U) ≤ max(F(T), F(U)) + c, has a wire pseudometric d with the two laws."
       }
      ],
      "tests": [
@@ -760,7 +826,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Kirsz.lean (MetricResults.assemblyStep, extend) and Comparison.lean (Family.cat, Family.plane); depth: in full"
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Kirsz.lean (MetricResults.assemblyStep, extend) and Comparison.lean (Family.cat, Family.plane); route detail: in full"
      },
      "prerequisites": [
       "target:6.1",
@@ -802,7 +868,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Robust/AmplifierSpec.lean (HasAmplifiers, Amplifier, IsRoute), Robust/Grid.lean (integrate, rigid, cover), Robust/Labels.lean, Robust/Final.lean; depth: at head level"
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Robust/AmplifierSpec.lean (HasAmplifiers, Amplifier, IsRoute), Robust/Grid.lean (integrate, rigid, cover), Robust/Labels.lean, Robust/Final.lean; route detail: the grid combinatorics are written here, with the computation of the Checks; the cost accounting of steps 3 and 4 is a theorem of Robust/Final.lean"
      },
      "prerequisites": [
       "roadmap:SpectralPointsOfPlacedTensors §1.2",
@@ -851,7 +917,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Robust/BlockSpec.lean (BlockObstruction), Robust/Spec.lean (RobustPrice), Robust/Final.lean; depth: at head level"
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Robust/BlockSpec.lean (BlockObstruction), Robust/Spec.lean (RobustPrice), Robust/Final.lean; route detail: the outline and the integrality are written here; the statement is that of Robust/Spec.lean and Robust/BlockSpec.lean, and the amplification and table steps are theorems of Robust/Final.lean"
      },
      "prerequisites": [
       "target:7.1",
@@ -898,7 +964,7 @@
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchCrossing.lean and Diagonal/Final.lean (NoCrossing.assemblyStep), assembled in ExtendedRiemannHypothesis/Price/TensorHeight.lean; depth: at head level, about 30 % of the folder"
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchCrossing.lean and Diagonal/Final.lean (NoCrossing.assemblyStep), assembled in ExtendedRiemannHypothesis/Price/TensorHeight.lean; route detail: the assembly from (a)–(e) is written here in full; (a)–(e) are theorems of the folder Transcendence/Tensor/Diagonal, at the locators given with them"
      },
      "prerequisites": [
       "roadmap:ArithmeticTensorPrices §3.1",
@@ -907,7 +973,38 @@
       "roadmap:ArithmeticTensorPrices §5.3",
       "roadmap:SpectralPointsOfPlacedTensors §9.1"
      ],
-     "api": [],
+     "api": [
+      {
+       "name": "Diagonal.Scale",
+       "role": "definition",
+       "statement": "Integers T, f with 10^5000 ≤ f < T and T^f < 2^T; B(i) = 2^(iT), L = B(10⁶), N = 2^L, n = B(10^1000), D = N²; processors are words in {0, 1}^L."
+      },
+      {
+       "name": "Diagonal.Host",
+       "role": "definition",
+       "statement": "Integer tables F(p, β, i, c) with value Σ_i 2^(−i)·Σ_wirings Π_p F(p, x(p), i, c_p); fast when |F| ≤ 1 and derivable with width B(50) and cost B(10^1200)."
+      },
+      {
+       "name": "Diagonal.Soup",
+       "role": "definition",
+       "statement": "Rows with charges, exponents, weights and keys, thresholds and a cap; value the weighted sum over valid multisets; small and fast of types A and B."
+      },
+      {
+       "name": "PatchRule",
+       "role": "definition",
+       "statement": "Partition functions of small patches with s legs are sums of at most 2^(2w) terms 2^(e_j) times disk patches with at most 3s vertices and controlled widths."
+      },
+      {
+       "name": "CompressionProperty",
+       "role": "definition",
+       "statement": "Families of small slabs have kits and cost gates whose bundle values are 2^(−N·B(z)·B(1))-near modulo 2 to products of slab values."
+      },
+      {
+       "name": "Diagonal.inputs",
+       "role": "lemma",
+       "statement": "(a) host diagonal; (b) crossing rule with integer errors ⇒ patch rule; (c) patch rule ⇒ compression; (d) compression ⇒ phase A; (e) compression ⇒ phase B."
+      }
+     ],
      "tests": [
       {
        "name": "quantifier_order",
@@ -918,6 +1015,11 @@
        "name": "d_one",
        "kind": "degenerate",
        "statement": "D = 1 holds with C = 1 by the exact resolution."
+      },
+      {
+       "name": "near_composition",
+       "kind": "computation",
+       "statement": "Two 1/4-nearnesses modulo 2 compose to a 1/2-nearness, and |1 − 2z| ≥ 1 for every integer z, so 1 is not 1/2-near 0 modulo 2."
       }
      ]
     },
@@ -929,17 +1031,19 @@
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Laws.lean (IsPrice.wireLaws, IsPrice.extend_plane), Tropical/Crossing.lean (assemblyStepBlock), Tropical/Block.lean; depth: at head level"
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Tropical/Laws.lean (IsPrice.wireLaws, IsPrice.extend_plane), Tropical/Crossing.lean (assemblyStepBlock), Tropical/Block.lean; route detail: the assembly is written here from 5.4, 6.1 and 6.2; the comparison steps of (c) are theorems of Tropical/Block.lean"
      },
      "prerequisites": [
       "target:5.2",
       "target:5.3",
+      "target:5.4",
       "target:6.1",
       "target:6.2",
       "target:8.1",
       "roadmap:ArithmeticTensorPrices §7.1",
       "roadmap:ArithmeticTensorPrices §7.2",
-      "roadmap:ArithmeticTensorPrices §7.3"
+      "roadmap:ArithmeticTensorPrices §7.3",
+      "roadmap:SpectralPointsOfPlacedTensors §6.1"
      ],
      "api": [],
      "tests": [
@@ -965,7 +1069,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "(a) 7.2 with 8.2(c); (b) lean/OAI/NumberTheory/Transcendence/Tensor/Dual/Spec.lean (Multiplicity, Multiplicity.exists_sep) and Dual/Multiplicity.lean; depth: (a) in full given 7.2, 8.2; (b) as a statement and at head level"
+      "where": "(a) 7.2 with 8.2(c); (b) lean/OAI/NumberTheory/Transcendence/Tensor/Dual/Spec.lean (Multiplicity, Multiplicity.exists_sep) and Dual/Multiplicity.lean; route detail: (a) in full given 7.2 and 8.2(c); for (b) the statement is that of Dual/Spec.lean, and steps 1–4 are theorems of Dual/Multiplicity.lean"
      },
      "prerequisites": [
       "target:7.2",
@@ -991,6 +1095,75 @@
        "statement": "B = 100, h = g: entries ≤ 2^(10⁸n)."
       }
      ]
+    },
+    {
+     "id": "8.4",
+     "kind": "theorem",
+     "name": "DualTestPrice.exists_euclidean",
+     "statement": "A dual-test price on a set S of sites over a field K is a function p ≥ 0 on placed tensors with p(0) = 0, additive under ⊗ on nonzero tensors, monotone under restriction, with the transaction law for the asymptotic order defined by dual tests with c-short entries. (a) Wire and label values, d_p(g_i, g_j) ≤ w_p(g) ≤ Σ_i d_p(a, g_i), the sum bound p(Σ_j t_j) ≤ p(t_j) + w_p(g)·log₂ #J for some j, the format bound, colocation and motion; d_p satisfies the laws of 6.1. (b) For finite S, separation by all dual-test prices gives the asymptotic order. (c) Compactness of {d_p ≤ D}, insertion along a map with two left inverses, and change of field along σ : K → K′. (d) Over every field of characteristic 0 some dual-test price on ℝ² has the Euclidean distance as wire pseudometric.",
+     "hypotheses": [
+      "char K = 0 in (d)",
+      "S finite and nonempty in (b) and for insertion in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Basic.lean (ShortEntry, DualBound, AsymptoticSpan, AsymptoticOrder, IsPrice, Price, Laws), TensorPrice/Extension.lean (stretch), TensorPrice/Mask.lean (extend_field, wirelaws), TensorPrice/Square.lean (Square.buy, Square.nonTree, plane, of_estimates), Schanuel/Cube/Geodesic.lean (Geometry, family, plane); route detail: the outline of (a)–(c) and the bookkeeping of (d) are written here; the laws of (a), the separation of (b) and the extensions of (c) are theorems of TensorPrice/Basic.lean, Extension.lean and Mask.lean, and the steps of (d) are theorems of Square.lean and Cube/Geodesic.lean"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:6.1",
+      "target:6.2",
+      "target:8.3",
+      "roadmap:ArithmeticTensorPrices §1.1",
+      "roadmap:ArithmeticTensorPrices §1.2",
+      "roadmap:ArithmeticTensorPrices §1.3",
+      "roadmap:ArithmeticTensorPrices §1.4",
+      "roadmap:ArithmeticTensorPrices §1.5",
+      "roadmap:ArithmeticTensorPrices §3.1",
+      "roadmap:SpectralPointsOfPlacedTensors §1.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.4",
+      "roadmap:SpectralPointsOfPlacedTensors §6.1",
+      "roadmap:SpectralPointsOfPlacedTensors §8.1"
+     ],
+     "api": [
+      {
+       "name": "DualTestPrice",
+       "role": "definition",
+       "statement": "c-short elements, dual tests, words, asymptotic span and order, live sets, and the dual-test prices with d_p and w_p; product topology."
+      },
+      {
+       "name": "DualTestPrice.laws",
+       "role": "lemma",
+       "statement": "The wire, label, sum, format, colocation and motion laws of (a)."
+      },
+      {
+       "name": "DualTestPrice.asymptoticOrder_of_separation",
+       "role": "lemma",
+       "statement": "Separation by all dual-test prices on a finite set gives the asymptotic order."
+      },
+      {
+       "name": "DualTestPrice.extendField",
+       "role": "construction",
+       "statement": "A dual-test price over K gives one over K′ with the same values at σ(x)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rectangle_not_tree",
+       "kind": "computation",
+       "statement": "Rectangle with sides 3 and 4: pairing sums 10, 8, 6, largest attained once; 8n + 7n/8 = 8.875n ≤ 9n and 22·18 = 396 < 400."
+      },
+      {
+       "name": "short_elements",
+       "kind": "degenerate",
+       "statement": "Over ℚ the 0-short elements are −1, 0, 1 and 1/2 is never short; over ℝ every element is short."
+      },
+      {
+       "name": "one_site",
+       "kind": "degenerate",
+       "statement": "For a single site w_p = 0 by colocation, and every tensor with all legs there costs 0."
+      }
+     ]
     }
    ]
   },
@@ -998,6 +1171,82 @@
    "key": "9",
    "title": "Arithmetic geometric prices",
    "targets": [
+    {
+     "id": "9.0",
+     "kind": "theorem",
+     "name": "Profile.heightProperty_of_squareDevices",
+     "statement": "A profile is ρ ≥ 0 on placed tensors over ℂ in ℝ² with ρ(0) = 0, monotone under restriction, multiplicative, with a weak sum law on each finite set of sites; its overhead on s is log₂ ρ(Δ_s(2)); tight when the overhead on {a, b} is ‖a − b‖; conic when log₂ ρ(T placed by a·x + b·y) ≤ a·log₂ ρ(T placed by x) + b·log₂ ρ(T placed by y) for a, b ≥ 0. The height property over a number field K ⊆ ℂ is the condition of 9.1 with f(T^⊗n − E) ≤ 2^(−nδ)·f(T)^n. Square devices are outlines with good devices (sparse, lower, upper, rough) for arbitrarily large N. (a) ρ_p = 2^p is a profile with overhead w_p for a dual-test price p over ℂ, and log₂ of a tight conic profile is a geometric price over ℂ, at most UP_ℂ. (b) For every number field K and σ : K → ℂ there are a dual-test price H on ℝ² over K with Euclidean wire pseudometric and square devices and a tight conic profile ρ with ρ(σ(T)) = 2^(H(T)) for nonzero T. (c) Such an H, and every profile ρ with ρ = 2^H on nonzero tensors over K, has the height property over K ⊆ ℂ.",
+     "hypotheses": [
+      "K number field",
+      "Euclidean wire pseudometric and square devices in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/NumberTheory/Transcendence/Tensor/Flat/Profile.lean (Profile, overhead, Good, Tight, direct), Flat/Upgrade.lean (Profile.Tight.overhead), Transcendence/PeriodRelations/Score/Sectors.lean (Conic), Transcendence/Schanuel/Cube/Basic.lean (Outline, Device, Good, Square, Amplification), Cube/Plane.lean, Cube/Scaffold.lean, Cube/Amplification.lean (of_estimates), Schanuel/TensorHeight/Defect.lean (PriceDefect, fence_of_no_discount), TensorHeight/Comparison.lean (Finance), TensorHeight/Amplification.lean (fence_square), TensorHeight/Plane.lean (fence_plane, height_of_fence), TensorHeight/Existence.lean, Schanuel/ThermalPrice/Height.lean (Height), ExtendedRiemannHypothesis/Price/HeightProfile.lean; route detail: (a) written here, with the direct-sum law of Flat/Profile.lean and the overhead identity of Flat/Upgrade.lean; (b) theorems of Cube/Plane.lean, Cube/Scaffold.lean and Cube/Amplification.lean; (c) theorems of TensorHeight/Defect.lean, TensorHeight/Amplification.lean and TensorHeight/Plane.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:6.2",
+      "target:8.4",
+      "roadmap:ArithmeticTensorPrices §2.1",
+      "roadmap:ArithmeticTensorPrices §2.2",
+      "roadmap:ArithmeticTensorPrices §2.3",
+      "roadmap:ArithmeticTensorPrices §2.4",
+      "roadmap:ArithmeticTensorPrices §2.5",
+      "roadmap:ArithmeticTensorPrices §8.1",
+      "roadmap:ArithmeticTensorPrices §8.3",
+      "roadmap:ArithmeticTensorPrices §8.4",
+      "roadmap:ArithmeticTensorPrices §8.5",
+      "roadmap:SpectralPointsOfPlacedTensors §1.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.4",
+      "roadmap:SpectralPointsOfPlacedTensors §6.1",
+      "roadmap:SpectralPointsOfPlacedTensors §8.1"
+     ],
+     "api": [
+      {
+       "name": "Profile",
+       "role": "definition",
+       "statement": "Profiles, overhead, good, tight and conic profiles."
+      },
+      {
+       "name": "HeightProperty",
+       "role": "definition",
+       "statement": "The height property over a number field K ⊆ ℂ for functions f ≥ 0, for 2^H and for ρ_p."
+      },
+      {
+       "name": "SquareDevices",
+       "role": "definition",
+       "statement": "Outlines, devices and good devices for a dual-test price on ℝ²."
+      },
+      {
+       "name": "Profile.toGeometricPrice",
+       "role": "construction",
+       "statement": "log₂ of a tight conic profile as a geometric price over ℂ, at most UP_ℂ."
+      },
+      {
+       "name": "exists_tightConic_profile",
+       "role": "lemma",
+       "statement": "Statement (b)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "overhead_three_corners",
+       "kind": "computation",
+       "statement": "Corners (0, 0), (1, 0), (0, 1): a tight profile has overhead V₁ ≈ 1.707, between √2 ≈ 1.414 and 2."
+      },
+      {
+       "name": "conic_wire",
+       "kind": "computation",
+       "statement": "E_ab(2) with leg differences (1, 0) and (0, 1), a = 2, b = 3: √13 ≈ 3.606 ≤ 5."
+      },
+      {
+       "name": "base_of_logarithms",
+       "kind": "degenerate",
+       "statement": "Natural units rescale a_σ, b and δ by log₂ e, which keeps δ > 0 and Σ_σ (a_σ + b) < 0."
+      }
+     ]
+    },
     {
      "id": "9.1",
      "kind": "theorem",
@@ -1008,21 +1257,13 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Obstruction.lean (HeightObstruction), Schanuel/ThermalPrice/Height.lean (Height, DyadicNormBound), Schanuel/TensorPrice, Schanuel/Cube; assembled in ExtendedRiemannHypothesis/Price/TensorHeight.lean and HeightProfile.lean; depth: at head level"
+      "where": "lean/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Obstruction.lean (HeightObstruction), Schanuel/ThermalPrice/Height.lean (Height, DyadicNormBound), Schanuel/TensorPrice, Schanuel/Cube; assembled in ExtendedRiemannHypothesis/Price/TensorHeight.lean and HeightProfile.lean; route detail: in full, given 8.4 and 9.0"
      },
      "prerequisites": [
-      "target:6.1",
-      "target:6.2",
-      "target:8.2",
-      "target:8.3",
-      "roadmap:ArithmeticTensorPrices §1.5",
+      "target:8.4",
+      "target:9.0",
       "roadmap:ArithmeticTensorPrices §2.1",
-      "roadmap:ArithmeticTensorPrices §2.2",
-      "roadmap:ArithmeticTensorPrices §2.3",
-      "roadmap:ArithmeticTensorPrices §2.4",
-      "roadmap:ArithmeticTensorPrices §2.5",
-      "roadmap:ArithmeticTensorPrices §8.5",
-      "roadmap:ArithmeticTensorPrices §9.2"
+      "roadmap:ArithmeticTensorPrices §8.5"
      ],
      "api": [],
      "tests": [
@@ -1046,7 +1287,7 @@
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/HeightProfile.lean (exists_of_heightObstruction), Global.lean (Price.localProductFormula, ColdPrice.exists_pf), ABC/HeightPrice/Close.lean (exists_price), ABC/Cost/Main.lean (prices); depth: in full given 9.1, 2.1–2.4, 3.1, 3.3, 4.3"
+      "where": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/HeightProfile.lean (exists_of_heightObstruction), Global.lean (Price.localProductFormula, ColdPrice.exists_pf), ABC/HeightPrice/Close.lean (exists_price), ABC/Cost/Main.lean (prices); route detail: in full, given 9.1, 2.1–2.4, 3.1, 3.3 and 4.3"
      },
      "prerequisites": [
       "target:2.1",
@@ -1084,7 +1325,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "written here from 2.4(b), 5.3(b), 8.1, 9.1; lean/OAI/LinearAlgebra/SpectralBooks takes spectral flats as input and gives no existence over every field; depth: in full"
+      "where": "written here from 2.4(b), 5.3(b), 8.1, 9.1; lean/OAI/LinearAlgebra/SpectralBooks takes spectral flats as input and gives no existence over every field; route detail: in full, given 2.4, 5.3, 8.1 and 9.1"
      },
      "prerequisites": [
       "target:2.4",
