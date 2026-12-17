@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantIntersectionTheory~28",
+  "head": "9dacfd17901842b9e7e243e1b644e2922e13f9c6",
+  "pr": 6706,
+  "folder": "EquivariantIntersectionTheory",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 168 changed lines since 2eed295. Previous R01 repaired (§1.5 left out; ProjectiveModelsAndPeriodBoundsOnShimuraVarieties §9.1 sole owner of Kempf's descent), C02 and N02 repaired, C01 and N01 settled with §1.5. The 25 Tau Ceti declarations on the Layer 0 record lines and the two named in the docstring elaborate at the pin and cover the README's statements; the downstream-consumers sentence matches the seven citing roadmaps on main; headings identical to the merge base; Suggested.lean elaborates with no warning and declares nothing; dependency check 0 problems; automatic checks all pass; the changed passages cite no source, so the seeded sample had no locator to check in them.",
+  "text": "49d2c2edcca1e412",
+  "supplier_gaps": "add"
+ }
+}
