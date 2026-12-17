@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~42",
+  "head": "1fc8d0f4efda64b98cbd628a74b8d7cc8e5fd848",
+  "pr": 4856,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 126 changed lines since 86a2d65: the repair of the previous small correction (route of CR.3.6) verified; the CR.6 passages merged from main (weak formal schemes, products, differentials, log structures, blow-ups, two new Checks) computed and their citations of AdicSpacesPartIV F1.5, F1.9, F1.17, F1.18 opened; scope check made in full (mainstream); pull request text read against the head (counts 135+43=178, 106 units in 27 roadmaps, 51 README and 13 Lean files); automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with two sorry warnings only; none of the 15 seeded sample targets lies in the changed passages.",
+  "text": "47c7fd170c2ef7cd",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1fc8d0f4efda64b98cbd628a74b8d7cc8e5fd848",
+   "head": "4f999bf2ed696f88781a9ef85fb1069e392298f3",
+   "findings": 2,
+   "lines": 3,
+   "folders": [
+    "CrystallineCohomology"
+   ],
+   "corrections": true
+  }
+ }
+}
