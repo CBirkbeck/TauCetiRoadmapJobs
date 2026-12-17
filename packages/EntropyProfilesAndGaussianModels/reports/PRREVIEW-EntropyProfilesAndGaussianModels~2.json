@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropyProfilesAndGaussianModels~2",
+  "head": "578e74408747ffdecbb5817f5918375a12923a07",
+  "pr": 7099,
+  "folder": "EntropyProfilesAndGaussianModels",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Scope: in scope by the maintainers' decision 1 (AAC26 is the only source). Sample: the 15 seeded targets and the four headlines checked against 16 files of AAC26 at commit 91ea0fd; every statement, Check and example of Layers 1-10 recomputed (adversarial table, 24 rows); 23 supplier citations resolved at main and at the open heads; 26 library declarations opened at the pins; the 15 restated supplier definitions compared with the suppliers' Lean files (identical); Suggested.lean and the EntropyAndSourceCoding addition elaborated (sorry the only warning); one-tactic probe on the nine theorems (none closes); dependency check 0 problems; automatic checks all passed, none set aside. Supplier addition EntropyAndSourceCoding 1.4 reviewed: true, placed at the end of Layer 1, not in the pinned libraries.",
+  "text": "85e5a3dc457f6861",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "578e74408747ffdecbb5817f5918375a12923a07",
+   "head": "ab2688a78ea985d4403b63c92dc36aa513331428",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "EntropyProfilesAndGaussianModels"
+   ],
+   "corrections": true
+  }
+ }
+}
