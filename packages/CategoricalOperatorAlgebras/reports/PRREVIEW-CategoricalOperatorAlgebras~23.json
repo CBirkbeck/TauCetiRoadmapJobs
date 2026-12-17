@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CategoricalOperatorAlgebras~23",
+  "head": "909aba870da8d6fc82642e20c5354c2cc95cf7bc",
+  "pr": 6785,
+  "folder": "CategoricalOperatorAlgebras",
+  "date": "2026-12-17",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 71 changed lines since 1508465. Checked the two added sections CA2c and CA2d statement by statement (adversarial table with computed values), their 9 supplier citations (all resolve on main and state what is used), 5 of the 6 new source locators against the text (Doplicher-Roberts paywalled, not read; the seeded sample named no target), ownership against RelativisticQuantumFieldTheory 4.6 and QuantumGroups 6.1, the record (no layer or id removed), the description, the dependency check (0 problems) and the elaboration of Suggested.lean (clean, declares nothing). All automatic checks passed. Three P2 findings: missing hypotheses in the crossed-product paragraph of CA2c, double ownership of the compact-group reconstruction, compact-group representation theory attributed to Mathlib.",
+  "text": "d3644dfc875544ec",
+  "supplier_gaps": "add"
+ }
+}
