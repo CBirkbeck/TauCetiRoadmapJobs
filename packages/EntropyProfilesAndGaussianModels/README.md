@@ -286,7 +286,7 @@ Route:
 - (c) g induces a permutation of Ω_I (2.2(b)), which preserves the uniform law. The second clause follows with (a), since Y is supported on I ∪ J (2.2(d)).
 - (d) r_σ is a renaming on the finite set S that σ moves, and σ(I) ⊆ I ∪ S. Apply (c) on I ∪ S, then (a) twice.
 
-*Needs:* 3.1, 2.2, 2.4; Tau Ceti `TauCeti.labelEntropy_pair_of_indepFun`, `TauCeti.labelEntropy_comp_of_injective`.
+*Needs:* 3.1, 1.1, 2.2, 2.4; Tau Ceti `TauCeti.labelEntropy_pair_of_indepFun`, `TauCeti.labelEntropy_comp_of_injective`.
 
 **Checks.**
 
@@ -301,7 +301,7 @@ Entropies of π_I, π^I and their meets on the binary alphabet; a coordinate of 
 
 ### Dependencies
 
-3.1 uses Layer 1 and ProbabilisticAndMetricNumberTheory §5.1a. 3.2 uses 3.1 and EntropyAndSourceCoding §1.4. 3.3 uses 3.1 and Layer 2.
+3.1 uses Layer 1 and ProbabilisticAndMetricNumberTheory §5.1a. 3.2 uses 3.1 and EntropyAndSourceCoding §1.4. 3.3 uses 3.1, 1.1 and Layer 2.
 
 ## Layer 4: Partition filtrations on finite sets of coordinates
 
@@ -370,7 +370,7 @@ Route:
 - *Unions.* A filtration on I_j is one on the union, by the first clause.
 - *The empty set.* (vi) gives x_t = ⊤ for t > 0, and (vii) gives x_t = π_∅ ⊓ π^∅ = ⊥ for t ≤ 0, by (iv) and monotonicity.
 
-*Needs:* 4.1, 1.3.
+*Needs:* 4.1, 1.2, 1.3.
 
 **Checks.**
 
@@ -480,7 +480,7 @@ On the binary alphabet: F(π_({0})), N_({0})(⊤), zero, their sums on disjoint 
 
 ### Dependencies
 
-4.1 uses Layer 1. 4.2 uses 4.1 and 2.1. 4.3 uses 4.1. 4.4 and 4.5 use 4.1–4.3 and Layer 2. 4.6 and 4.7 use 4.4, 4.5 and 2.4.
+4.1 uses Layer 1. 4.2 uses 4.1 and 2.1. 4.3 uses 4.1, 1.2 and 1.3. 4.4 and 4.5 use 4.1–4.3 and Layer 2. 4.6 and 4.7 use 4.4, 4.5 and 2.4.
 
 ## Layer 5: Entropy profiles
 
@@ -542,7 +542,7 @@ Route:
 - (d) Restricted levels of the lifts and dilations are those of x, x′, and F(π_I), zero and N_I(⊤) have the restricted levels π_I and ⊤, comparable with every partition supported on I.
 - (e) The restricted levels of F(Y) are π_I, Y, ⊤, with entropies H(I), H_I(Y), 0. So q_(F(Y)) is 1 on (0, H_I(Y)] and 0 after.
 
-*Needs:* 5.1, 5.2, 4.4, 4.5; Mathlib `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`.
+*Needs:* 5.1, 5.2, 4.2, 4.4, 4.5; Mathlib `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`.
 
 **Checks.**
 
@@ -591,7 +591,7 @@ Route:
 - *Zero.* ‖x‖ = 0 forces μ^I_x = H(I)·δ_0. Then h_x(t) = 0 for t > 0 and H(I) for t ≤ 0. Strictness (3.2) gives x^I_t = ⊤ for t > 0 and x^I_t = π_I for t ≤ 0, so x = zero.
 - *Copies.* Combine additivity, invariance and ‖D_ξ x‖ = ξ‖x‖: ‖pow_c(x)‖² = Σ_j q_j·q_j⁻¹·‖x_j‖² and ‖T_W x‖² = Σ_c w_c²·‖x‖².
 
-*Needs:* 5.2–5.4, 4.6, 4.7, 3.2, 3.3.
+*Needs:* 5.2–5.4, 4.5–4.7, 3.2, 3.3.
 
 **Checks.**
 
@@ -632,7 +632,7 @@ On the binary alphabet: the profiles of F(Y) for the partitions Y supported on {
 
 ### Dependencies
 
-5.1 uses Layer 4 and 3.2. 5.2 and 5.3 use 5.1. 5.4 uses 5.3 and 3.3. 5.5 uses 5.2–5.4 and 4.6–4.7. 5.6 uses 5.2, 5.3, 4.1 and 3.2.
+5.1 uses Layer 4 and 3.2. 5.2 uses 5.1 and 4.2. 5.3 uses 5.1, 5.2, 4.2, 4.4 and 4.5. 5.4 uses 5.3 and 3.3. 5.5 uses 5.2–5.4, 4.5–4.7, 3.2 and 3.3. 5.6 uses 5.2, 5.3, 4.1 and 3.2.
 
 ## Layer 6: Convolution along a chain
 
@@ -751,7 +751,7 @@ Prove: let M have mass 1, and let 𝒲, 𝒲′ be closed and independent. For L
 Route:
 
 - (a) (outline) Put n_c = ⨆ {y_b ⊓ z_(c₁) : b, c₁ ∈ ℚ, b + c₁ > c}. Every such term lies below y_b ⊓ z_(c−b), and for c″ < c every y_b ⊓ z_(c−b) lies below a term of n_(c″). So (y ∗ z)_c = ⨅_(c′<c) n_(c′) (ContinuousRankLatticesAndFiltrations 7.1), and likewise for n′_e, built from y′ and z′.
-  - *Finite joins.* For finite sets F, F′ of such pairs, the partial joins n_F of n_c and n′_(F′) of n′_e are joins of meets of members of 𝒲(1) with members of 𝒲′(1). By 7.2, meets with members of 𝒲′ distribute over sums in 𝒲. So the rank of n_F ⊓ n′_(F′) follows by inclusion–exclusion from the products rank(y_b ∩ y′_(b′))·rank(z_(c₁) ∩ z′_(e₁)) that independence gives. It is the mass, under ν_(y,y′) ⊗ ν_(z,z′), of the union of the products Q(b, b′) × Q(c₁, e₁) over the pairs (b, c₁) ∈ F and (b′, e₁) ∈ F′.
+  - *Finite joins.* For finite sets F, F′ of such pairs, the partial joins n_F of n_c and n′_(F′) of n′_e are joins of meets of members of 𝒲(1) with members of 𝒲′(1). Finite joins of meets of the two decreasing chains y, y′ in 𝒲(1), and likewise of z, z′ in 𝒲′(1), form distributive lattices on which joins and meets are those of the corresponding finite unions of quadrants (ContinuousRankLatticesAndFiltrations 2.2). By 7.2, meets with members of 𝒲′ distribute over sums in 𝒲. So the rank of n_F ⊓ n′_(F′) follows by inclusion–exclusion from the products rank(y_b ∩ y′_(b′))·rank(z_(c₁) ∩ z′_(e₁)) that independence gives. It is the mass, under ν_(y,y′) ⊗ ν_(z,z′), of the union of the products Q(b, b′) × Q(c₁, e₁) over the pairs (b, c₁) ∈ F and (b′, e₁) ∈ F′.
   - *Countable joins.* As F and F′ grow along enumerations, these joins form directed families. Meets distribute over directed joins, and val passes to their joins (1.3(b), (d) there), while the measure is continuous from below. So val(n_c ⊓ n′_e) is the mass of {s + u > c, t + w > e}.
   - *Regularisation.* The meets over c′ < c and e′ < e are codirected (1.3(b) there), and the measure is continuous from above. So val((y ∗ z)_c ⊓ (y′ ∗ z′)_e) is the mass of {s + u ≥ c, t + w ≥ e}, the quadrant mass of the image measure, and quadrants determine finite measures (4.1 there).
 
@@ -759,7 +759,7 @@ Route:
 - (b) Integrate ((s + u) − (t + w))² against the product of two measures of mass 1, with ∫ (s − t) dν_(y,y′) = m(y) − m(y′) (4.3(a), 5.1 there).
 - (c) x_a ⊓ y_(e−a) ∈ 𝒲(1) for every a. Finite partial joins of these form a directed family. By 7.2 the meet with z_b ∈ 𝒲′(1) distributes over each finite join, and by ContinuousRankLatticesAndFiltrations 1.3(d) over the directed join. So 6.1 applies.
 
-*Needs:* 7.1, 7.2, 6.1; ContinuousRankLatticesAndFiltrations 1.3, 4.1–4.3, 5.1, 7.1, 7.2.
+*Needs:* 7.1, 7.2, 6.1; ContinuousRankLatticesAndFiltrations 1.3, 2.2, 4.1–4.3, 5.1, 7.1, 7.2.
 
 **Checks.**
 
@@ -792,7 +792,7 @@ The field system of K^n with normalised rank, where the full class is not indepe
 
 ### Dependencies
 
-7.1 uses ContinuousRankLatticesAndFiltrations 9.1–9.4, 10.2, 12.5 and 13.3. 7.2 uses 7.1. 7.3 uses 7.2, 6.1 and ContinuousRankLatticesAndFiltrations 1.3, 4.1–4.3, 5.1, 7.1 and 7.2. 7.4 uses 7.2 and 12.3–12.4 there.
+7.1 uses ContinuousRankLatticesAndFiltrations 9.1, 9.2, 9.4, 10.2, 12.5 and 13.3. 7.2 uses 7.1. 7.3 uses 7.1, 7.2, 6.1 and ContinuousRankLatticesAndFiltrations 1.3, 2.2, 4.1–4.3, 5.1, 7.1 and 7.2. 7.4 uses 7.2 and 12.3–12.4 there.
 
 ## Layer 8: Column systems and the axiom packages
 
@@ -852,11 +852,11 @@ Define CA(Q, f) for a predicate Q and a column functional f. In the axioms the s
 - (context) If s is supported on I, Q(x′) and x′ is a filtration on I′ disjoint from I, replacing every label x by x + x′ does not change f.
 - (raise) Raising every shift by c adds card(ρ)·c.
 
-*Needs:* 8.1, 4.2.
+*Needs:* 8.1, 2.1, 4.1, 4.2.
 
 **Checks.**
 
-- diag excludes the zero functional: for a label x with Q(x), which the closure conditions of 8.5 provide through Q(zero), one column with β = (1) has f(Id(x, β)) = 1. A nonzero β may still give 0, as β = (1, −1) does.
+- diag excludes the zero functional: for a label x with Q(x), which the closure conditions of 8.5 (a later section, used by this Check only) provide through Q(zero), one column with β = (1) has f(Id(x, β)) = 1. A nonzero β may still give 0, as β = (1, −1) does.
 - The integrated column rank of 9.6 (a later section, used by this Check only) with F constant equal to const_0 satisfies CA.
 
 (AAC26, PP/PartitionPathsAndColumnAxioms.lean.)
@@ -867,8 +867,9 @@ Define, for column functionals J and Δ = (Δ_ℓ)_(ℓ ∈ ℕ), the prime-defe
 
 - CA(Q, Δ_ℓ);
 - (prime) Δ_ℓ(s with column i multiplied by ℓ and β_i raised by 1) = Δ_ℓ(s);
-- (le) Δ_ℓ(s) ≤ J(s);
-- (star) for every Q-admissible s, finite set P of primes and ε > 0, there are a shift subgradient sh of J at s and a row allocation w of (s.v, sh) with Σ_(ℓ ∈ P) log ℓ·(J(s) − Δ_ℓ(s)) ≤ E(s.v, w) + ε.
+- (le) Δ_ℓ(s) ≤ J(s).
+
+PD(Q, J, Δ) also asks, for finitely many primes at once, (star): for every Q-admissible s, finite set P of primes and ε > 0, there are a shift subgradient sh of J at s and a row allocation w of (s.v, sh) with Σ_(ℓ ∈ P) log ℓ·(J(s) − Δ_ℓ(s)) ≤ E(s.v, w) + ε.
 
 Define the Gaussian functional axioms GF(Q, J, Δ): CA(Q, J), PD(Q, J, Δ), and:
 
@@ -969,7 +970,7 @@ Column systems on the binary alphabet labelled by F(π_({0})), zero and N_({0})(
 
 ### Dependencies
 
-8.1 uses Layer 4. 8.2 uses 8.1. 8.3 uses 8.1 and Layer 2. 8.4 uses 8.2, 8.3 and 5.3. 8.5 uses 8.1 and 4.4. 8.6 and 8.7 use 8.3.
+8.1 uses Layer 4. 8.2 uses 8.1. 8.3 uses 8.1, Layer 2, 4.1 and 4.2. 8.4 uses 8.2, 8.3 and 5.3. 8.5 uses 8.1 and 4.4. 8.6 and 8.7 use 8.3.
 
 ## Layer 9: Integrated column rank
 
@@ -1045,7 +1046,7 @@ Route:
 - The column filtration of (ξ·y, ξβ) is ξ·D, and that of the raised system is shift_c D (3.3, 7.2(a) there).
 - *Convexity.* For shifts λβ + (1 − λ)β′ with 0 < λ < 1, the term v_i·(y_i)_u at level b, with u = b − λβ_i − (1 − λ)β′_i, lies in D^β_(a/λ) ∩ D^(β′)_((b−a)/(1−λ)) for a = λ(u + β_i). So the column filtration lies levelwise below (λ·D^β) ∗ ((1 − λ)·D^(β′)), with left limits by 1.3 there. m is monotone (8.1(d) there) and additive on convolutions (7.2(b) there).
 
-*Needs:* 9.2; ContinuousRankLatticesAndFiltrations 1.2, 1.3, 3.3, 5.2, 7.1, 7.2, 8.1.
+*Needs:* 9.2; 9.3, used by a Check only; ContinuousRankLatticesAndFiltrations 1.2, 1.3, 3.3, 5.2, 7.1, 7.2, 8.1.
 
 **Checks.**
 
@@ -1069,7 +1070,7 @@ Route:
 - Under the independence hypothesis, 7.2 gives z_b^ρ ∩ D_c = Σ_i v_i·((y_i)_(c−β_i) ∩ z_b) ⊆ E_(b+c). So z^ρ ∗ D ≤ E levelwise, and equality holds.
 - *Decrease.* For ϱ, η ≥ 0, (ϱ + η)·z ∗ y_i = η·z ∗ (ϱ·z ∗ y_i) by 6.2(b). Apply the inequality to η·z, whose first moment is η·m(z) = 0.
 
-*Needs:* 9.2, 7.2, 6.2; ContinuousRankLatticesAndFiltrations 3.3, 3.4, 7.1, 7.2, 8.1, 10.2, 10.3.
+*Needs:* 9.2, 7.1, 7.2, 6.2; ContinuousRankLatticesAndFiltrations 3.3, 3.4, 7.1, 7.2, 8.1, 10.2, 10.3.
 
 **Checks.**
 
@@ -1127,7 +1128,7 @@ The field system of K^n with normalised rank and filtrations of flags; identity 
 
 ### Dependencies
 
-9.1 uses 8.1 and RealisationOfMatrixRankFunctionals 1.3. 9.2–9.4 use 9.1. 9.5 uses 9.2, 7.2 and 6.2. 9.6 uses 9.3, 9.4 and Layer 8. 9.7 uses 9.4 and 9.6.
+9.1 uses 8.1 and RealisationOfMatrixRankFunctionals 1.3. 9.2–9.4 use 9.1. 9.5 uses 9.2, 7.1, 7.2 and 6.2. 9.6 uses 9.3, 9.4 and Layer 8. 9.7 uses 9.4 and 9.6.
 
 ## Layer 10: The Gaussian chain law
 
@@ -1183,9 +1184,9 @@ Route:
 - *One filtration.* x is on a common chain with itself. With p = q = ‖x‖ and r = 0, the quadrant masses are those of the image on the diagonal of the law of ‖x‖Z. So μ_(F x) is that law: m = 0, ‖F x‖² = ‖x‖², and the step ranks are as stated.
 - *zero.* ‖zero‖ = 0 (5.5), so the steps of F(zero) have rank 1 for a ≤ 0 and 0 for a > 0. F(zero) = const_0 by strict monotonicity of rank.
 - *Pairs.* 10.2 gives ν_(F x, F x′) = γ_(p,q,r), hence the pairing and d² = ⟨x, x⟩ + ⟨x′, x′⟩ − 2⟨x, x′⟩ = d_I² (5.3(b)). By 9.3, icr_F(T(x, x′, ϑ)) = ∫ max(s, t + ϑ) dγ = ∫ t dγ + ϑ + G(d, ϑ), with ∫ t dγ = 0.
-- *Dilation.* x and D_ξ x are on a common chain, with pairing ξ‖x‖² and ‖D_ξ x‖ = ξ‖x‖ (5.3, 5.5). So ⟨F(D_ξ x), ξ·F x⟩ = ξ²‖x‖² (ContinuousRankLatticesAndFiltrationsPartII 4.1(b)), and d(F(D_ξ x), ξ·F x)² = ξ²‖x‖² + ξ²‖x‖² − 2ξ²‖x‖² = 0.
+- *Dilation.* x and D_ξ x are on a common chain, with pairing ξ‖x‖² and ‖D_ξ x‖ = ξ‖x‖ (5.3, 5.5). So ⟨F(D_ξ x), ξ·F x⟩ = ξ²‖x‖² (ContinuousRankLatticesAndFiltrationsPartII 4.1(b)), and d(F(D_ξ x), ξ·F x)² = ξ²‖x‖² + ξ²‖x‖² − 2ξ²‖x‖² = 0. Since d is a metric on L² filtrations (ContinuousRankLatticesAndFiltrations 5.3), F(D_ξ x) = ξ·F x.
 
-*Needs:* 10.1, 10.2, 9.3, 8.5, 5.3, 5.5; ContinuousRankLatticesAndFiltrations 4.3, 5.1, 10.2; ContinuousRankLatticesAndFiltrationsPartII 4.1, 7.2.
+*Needs:* 10.1, 10.2, 9.3, 8.1, 8.4, 8.5, 5.3, 5.5; ContinuousRankLatticesAndFiltrations 4.3, 5.1, 5.3, 10.2; ContinuousRankLatticesAndFiltrationsPartII 4.1, 7.2.
 
 **Checks.**
 
@@ -1200,16 +1201,16 @@ Prove: let μ_i (along a nontrivial filter), ν and γ be finite Borel measures 
 
 Route:
 
-- *Normalisation.* f = 1 gives μ_i(ℝⁿ) → γ(ℝⁿ). If γ = 0, every orthant mass tends to 0, so ν vanishes on orthants and, by continuity from below, ν = 0. Otherwise the normalised measures μ_i/μ_i(ℝⁿ) converge weakly to γ/γ(ℝⁿ), and the open-set bound holds (Mathlib `MeasureTheory.ProbabilityMeasure.le_liminf_measure_open_of_tendsto`).
-- *Orthants with null boundary.* The boundary of Q(a) lies in the union of the hyperplanes {x_k = a_k}. For each k only countably many a_k give a hyperplane of positive γ-mass (Mathlib `MeasureTheory.Measure.countable_meas_level_set_pos`). For the other a, the portmanteau theorem (Mathlib `MeasureTheory.tendsto_measure_of_null_frontier`) gives μ_i(Q(a)) → γ(Q(a)). So ν(Q(a)) = γ(Q(a)) for a outside a countable union of hyperplanes.
+- *Weak convergence.* The hypothesis on bounded continuous f says that μ_i → γ in the space of finite measures (Mathlib `MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto`). The limit γ = 0 is allowed.
+- *Orthants with null boundary.* The boundary of Q(a) lies in the union of the hyperplanes {x_k = a_k}. For each k only countably many a_k give a hyperplane of positive γ-mass (Mathlib `MeasureTheory.Measure.countable_meas_level_set_pos`). For the other a, the portmanteau theorem for finite measures, which covers the zero limit (Tau Ceti `MeasureTheory.FiniteMeasure.tendsto_measure_of_null_frontier_of_tendsto`), gives μ_i(Q(a)) → γ(Q(a)). So ν(Q(a)) = γ(Q(a)) for a outside a countable union of hyperplanes.
 - *All orthants.* Q(a) is the decreasing intersection of the Q(a^m) along a sequence a^m ↑ a outside these hyperplanes, so continuity from above gives ν(Q(a)) = γ(Q(a)) for every a.
 - *Uniqueness.* The closed upper orthants form a π-system generating the Borel σ-algebra, and the total masses agree as limits of orthant masses. Mathlib `MeasureTheory.ext_of_generate_finite` gives ν = γ. For n = 2 this is the uniqueness of ContinuousRankLatticesAndFiltrations 4.1.
 
-*Needs:* ContinuousRankLatticesAndFiltrations 4.1; Mathlib `MeasureTheory.tendsto_measure_of_null_frontier`, `MeasureTheory.ProbabilityMeasure.le_liminf_measure_open_of_tendsto`, `MeasureTheory.Measure.countable_meas_level_set_pos`, `MeasureTheory.ext_of_generate_finite`.
+*Needs:* ContinuousRankLatticesAndFiltrations 4.1; Mathlib `MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto`, `MeasureTheory.Measure.countable_meas_level_set_pos`, `MeasureTheory.ext_of_generate_finite`; Tau Ceti `MeasureTheory.FiniteMeasure.tendsto_measure_of_null_frontier_of_tendsto`.
 
 **Checks.**
 
-- *Orthant masses need not converge to those of γ.* μ_i = δ_(−1/i, 0) tends weakly to δ_0, but μ_i(Q(0, 0)) = 0 for every i while δ_0(Q(0, 0)) = 1. The route uses the orthants with γ-null boundary and continuity from above.
+- *Orthant masses need not converge to those of γ.* μ_i = δ_(−1/i, 0) tends weakly to δ_0, but μ_i(Q(0, 0)) = 0 for every i while δ_0(Q(0, 0)) = 1. This sequence satisfies the second hypothesis and not the first. Its orthant masses converge, to 1 when a₁ < 0 and a₂ ≤ 0 and to 0 otherwise; but this limit is 1 along (−1/m, 0) ↑ (0, 0) and 0 at (0, 0), so by continuity from above it is the orthant function of no finite measure. So the first hypothesis does not follow from weak convergence, and the route uses the portmanteau theorem only on orthants with γ-null boundary, then continuity from above.
 
 (AAC26, CLM/MeasureEqProd.lean, CLM/PowEqMatrix.lean, for the plane with quadrants; the form on ℝⁿ with orthants is this roadmap's.)
 
@@ -1219,7 +1220,7 @@ F with the chain law for the finitely supported filtrations of the binary alphab
 
 ### Dependencies
 
-10.1 uses Layer 5. 10.2 uses 10.1 and ContinuousRankLatticesAndFiltrations 4.1–5.1. 10.3 uses 10.2, 9.3, 8.5 and 5.5. 10.4 uses Mathlib's portmanteau theorem and ContinuousRankLatticesAndFiltrations 4.1.
+10.1 uses Layer 5. 10.2 uses 10.1 and ContinuousRankLatticesAndFiltrations 4.1–5.1. 10.3 uses 10.2, 9.3, 8.1, 8.4, 8.5, 5.3 and 5.5. 10.4 uses the portmanteau theorem for finite measures of Tau Ceti and ContinuousRankLatticesAndFiltrations 4.1.
 
 ## Downstream consumers
 
@@ -1259,7 +1260,6 @@ This roadmap owns:
 Statements placed here whose natural home is elsewhere:
 
 - *Layer 6* belongs with the laws of convolution, ContinuousRankLatticesAndFiltrations 7.2. It is stated here in a layer of its own, uses nothing else in this roadmap, and rests on ContinuousRankLatticesAndFiltrations alone.
-- *The equality case of entropy under relabelling* belongs to EntropyAndSourceCoding, Layer 1 (entropy of families of labels), beside the relabelling lemma of its 1.1. For a probability measure and a label X with finitely many values, H(g ∘ X) ≤ H(X), with equality iff g is injective on the values that X takes with positive probability. It is EntropyAndSourceCoding §1.4, the last section of that layer, and 3.2 cites it. The route is the chain rule H(X) = H(g ∘ X) + H(X | g ∘ X), with each term p_ab·log(p_b/p_ab) of the conditional entropy ≥ 0 and = 0 only when the cell is a whole fibre.
 
 The following are planned for later roadmaps of the family and are not in this roadmap:
 
@@ -1280,9 +1280,10 @@ Roadmaps and libraries that use nearby words own other objects:
 
 Stated elsewhere and used here, not restated:
 
-- Mathlib: partitions as equivalence relations and their lattice, permutations, finite products, the pairing bijection of ℕ, matrices and block matrices, the Lebesgue and interval integrals, convex functions, negMulLog, the real and multivariate Gaussian laws, the portmanteau theorem and π-system uniqueness.
-- Tau Ceti: finite-label entropy with its chain rule, alphabet bound and additivity; the log-sum inequality with its equality case; quantile functions; the quantile isometry of the Wasserstein space on ℝ.
+- Mathlib: partitions as equivalence relations and their lattice, permutations, finite products, the pairing bijection of ℕ, matrices and block matrices, the Lebesgue and interval integrals, convex functions, negMulLog, the real and multivariate Gaussian laws, weak convergence of finite measures and π-system uniqueness.
+- Tau Ceti: finite-label entropy with its chain rule, alphabet bound and additivity; the log-sum inequality with its equality case; quantile functions; the quantile isometry of the Wasserstein space on ℝ; the portmanteau theorem for finite measures.
 - ContinuousRankLatticesAndFiltrations, ContinuousRankLatticesAndFiltrationsPartII, RealisationOfMatrixRankFunctionals, ProbabilisticAndMetricNumberTheory, EntropyAndSourceCoding and GaussianTailsAndOrthantProbabilities: the sections listed below.
+- EntropyAndSourceCoding §1.4, the last section of its Layer 1: the equality case of entropy under relabelling. For a probability measure and a label X with finitely many values, H(g ∘ X) ≤ H(X), with equality iff g is injective on the values that X takes with positive probability. Used in 3.2.
 
 ## Exact supplier contracts
 
@@ -1305,7 +1306,7 @@ Stated elsewhere and used here, not restated:
 - `Probability/Distributions/Gaussian/Multivariate.lean`: `ProbabilityTheory.multivariateGaussian`; used in 10.1.
 - `MeasureTheory/Measure/Prod.lean`: `MeasureTheory.Measure.prod`; used in 10.1 for the law of (Z₁, Z₂).
 - `MeasureTheory/Integral/Bochner/Basic.lean`: `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`; used in 5.3.
-- `MeasureTheory/Measure/Portmanteau.lean`: `MeasureTheory.tendsto_measure_of_null_frontier`, `MeasureTheory.ProbabilityMeasure.le_liminf_measure_open_of_tendsto`; used in 10.4.
+- `MeasureTheory/Measure/FiniteMeasure.lean`: `MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto`, weak convergence of finite measures through bounded continuous functions; used in 10.4.
 - `MeasureTheory/Measure/Typeclasses/SFinite.lean`: `MeasureTheory.Measure.countable_meas_level_set_pos`; used in 10.4.
 - `MeasureTheory/Measure/Typeclasses/Finite.lean`: `MeasureTheory.ext_of_generate_finite`; used in 10.4.
 
@@ -1316,13 +1317,15 @@ Stated elsewhere and used here, not restated:
 - `TauCeti/InformationTheory/PartitionEntropy.lean`: `TauCeti.countablePartitionEntropy`; named in Scope and ownership as a neighbouring carrier.
 - `TauCeti/Probability/Quantile.lean`: `MeasureTheory.Measure.quantile`, `MeasureTheory.Measure.upperQuantile`, `MeasureTheory.Measure.map_quantile_volume_Ioo`; used in the Checks of 5.2.
 - `TauCeti/MeasureTheory/OptimalTransport/Wasserstein/Quantile/Isometry.lean`: `TauCeti.WassersteinSpace.isometry_quantileLp`; used in a Check of 5.3: d_I(x, x′) = H(I)^(1/2)·W₂(μ^I_x/H(I), μ^I_(x′)/H(I)) for I ≠ ∅.
+- `TauCeti/MeasureTheory/Measure/Portmanteau.lean`: `MeasureTheory.FiniteMeasure.tendsto_measure_of_null_frontier_of_tendsto`, the portmanteau theorem for finite measures on sets whose boundary the limit does not charge, the zero limit included; used in 10.4.
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrations
 
 - 1.2, 1.3: the rank distance, directed joins, and the complete lattice with meet-distributivity over directed families (1.3(d)); used in Layer 6, 7.3, 9.2, 9.4 and 9.7.
+- 2.2: meets of joins of two decreasing chains in a modular lattice, and the distributive sublattice they generate; used in 7.3.
 - 3.1–3.4: L² filtrations, const_c and shift_c, reparametrisation and dilation, image filtrations including the power map; used in Layer 6 and Layers 9–10.
 - 4.1–4.3: bivariate survival functions with uniqueness, the joint rank measure ν_(x,y), the rank measure μ_x, m and M; used in 7.3, 9.2, 9.3, 9.7 and Layer 10.
-- 5.1, 5.2: the distance d and the levelwise L¹ bound; used in 7.3, 9.3, 9.4, 10.2 and 10.3.
+- 5.1–5.3: the distance d, the levelwise L¹ bound, and that d is a metric (5.3); used in 7.3, 9.3, 9.4, 10.2 and 10.3.
 - 7.1, 7.2: convolution, its rank measure and its laws; used in Layers 6, 7 and 9.
 - 8.1(b): m(x) is the integrated degree of x with the rank as degree; used in the Conventions (Formal statements).
 - 8.1(d): x ≤ y and m(y) ≤ m(x) imply x = y; used in 6.1, 9.4 and 9.5.
