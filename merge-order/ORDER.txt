@@ -4,6 +4,7 @@ KacMoody
 LefschetzPencilsAndVanishingCyclesPartII
 VonNeumannAlgebras
 ContinuousRankLatticesAndFiltrations
+RealisationOfMatrixRankFunctionals
 EllipticCohomology
 CStarAlgebras
 HilbertModules
