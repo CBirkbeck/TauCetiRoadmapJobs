@@ -32,9 +32,7 @@ How it sits in Tau Ceti. EllipticCurves supplies minimal models, Tate's algorith
   - The tame conductor 𝔣(W) of 5.1 has exponent 0, 1 or 2 at a prime, according to the reduction type there. It divides the algorithmic conductor. Over ℚ its norm is T(W) = T(c₄, Δ) on a globally minimal equation, and the two conductors agree at every p ≥ 5 (9.2).
 - **The Faltings height.** h_Fal(E/F) is the Faltings height of ArakelovGeometryAndAbelianHeights §3.1. EllipticCurvePeriodsAndModularParametrizations §5.2 writes it for every equation W as (1/d)·(−(1/12)·log(abs(N_(F/ℚ) Δ)/N(𝔇)) − (1/2)·Σ_σ log covol Λ_σ(W)), where 𝔇 is the minimal discriminant ideal and Λ_σ(W) is the period lattice of σW (Tau Ceti `WeierstrassCurve.periodLattice`, covolume Mathlib `ZLattice.covolume`). This lattice expression is what Layers 7 and 10 bound.
 - **Names.** The quantity n(W) = δ(W) + h_∞(j) of 5.1 has no name here. EllipticCurves Layer 8 uses "naive height" for another quantity, the height of the minimal pair. The predicate N is called "the predicate with the discriminant outside the bracket". It is not a relative statement over an extension L/K.
-- **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of the supplier roadmaps and earlier sections, with one exception: the one-field statement of 3.3 is the source's theorem, and 3.3 outlines its induction, saying what each of the functions q₁, …, q₁₅ of 3.2 bounds, while their explicit values are the source's computations.
-
-  Where a route is not the source's, the section says so.
+- **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of the supplier roadmaps and earlier sections, with one exception: the one-field statement of 3.3 is the source's theorem, and 3.3 outlines its induction, saying what each of the functions q₁, …, q₁₅ of 3.2 bounds, while their explicit values are the source's computations. Where a route is not the source's, the section says so.
 - **Formal statements.** `Suggested.lean` states the headline theorems 6.2, 7.1, 9.2 and 10.1(a), with the definitions of 1.1, 1.3, 2.2, 2.3, 4.1, 5.1 and 8.1 that they need; the Lean names are given at those sections. The Faltings-height bounds of 7.2, 7.3 and 10.1(b) are not stated there: neither Mathlib nor Tau Ceti has the Faltings height of an elliptic curve at the pins, and no formula-defined height is put in its place. Their analytic input, the covolume bound 7.1, is stated. The other targets are stated in this README only: they are steps toward these theorems or short consequences of them, not headline theorems. Among them, the reduction of 3.3 is what the Part II of this roadmap consumes, and the Tamagawa bounds 10.2 and 10.4 follow in a few lines from 8.3(a), 9.1, the divisor bound 10.3 and Tau Ceti's index bound.
 - **Sources.** AAC26 locates the statements. Write P5 = projects/05-szpiro-fueter-polya-faltings-cosets/src/P and P10 = projects/10-szpiro-over-rationals/src/P. Below them, MD = SzpiroConjecture/MinimalDiscriminants, SA = SzpiroConjecture/SzpiroFromAbc, AS = AbcPolynomialMethod/AbcStatements and PVR = DiophantineApplications/PolynomialValueRadicals. ST = statements and FS = further/statements. The statements here are self-contained, and none of the source's machine-made identifiers is used.
 
@@ -221,7 +219,7 @@ Route. (a) h ≥ 0. (b) ord_v x < 0 exactly when ord_v(x − 1) < 0, and then ne
 
 - f = X² + 1 over ℚ, x = 2: N_f(2) = log 5, and the inequality reads (1 − 1/(n+1))·log 2 ≤ log 5 + C.
 - f = X(X − 1), x = 1/9: N_f = log 6 = rad_ℚ(1/9).
-- f = X² is not separable and is excluded. With it, x = 2^k would give N_f = log 2 against h = k·log 2.
+- f = X² is not separable and is excluded. With it, x = 2^k would give N_f = log 2 against h = k·log 2, so for n ≥ 1 the inequality (n/(n+1))·k·log 2 ≤ log 2 + C would fail for large k; at n = 0 its left side is 0.
 
 (AAC26, P5/PVR/CastRingHomSeparableCondition.lean; P5/ExplicitAbcCorollaries/PowerFreeValueCounts/CastRingHomSeparableCondition.lean.)
 
@@ -278,7 +276,7 @@ The one-field statement is the source's theorem, proved by the induction outline
 
 - *The induction statement.* For k ≥ 0 and s = (e, H, n), let g ∈ ℚ[X] be separable with bounds (e, H) and r(g) ≤ k, and let F be a number field and B a real number with h(y) ≤ (1 + 1/(Φ_k(s) + 1))·(rad_F(y) + B) for all y ∈ F with y ≠ 0, 1. Then (deg g − 1 − ε)·h(x) ≤ N_g(x) + B + Ψ_k(s) for every x ∈ F with g(x) ≠ 0. The one-field statement is the case k = deg f and s = (deg f, H + 1, n), since r(f) ≤ deg f and f has the bounds (deg f, H + 1). The hypothesis at y = −1 gives B ≥ −log 2 by 1.3(b), which the steps below use.
 - *All roots rational, r(g) = 0.* Then g = c·∏_(i ≤ m)(X − αᵢ) with distinct rational αᵢ and m ≤ e, and for m ≤ 1 the left side is ≤ 0. For m ≥ 2 let b₁, …, b_m be the coprime integers proportional to 1/∏_(j ≠ i)(αᵢ − α_j), all nonzero, so that Σᵢ bᵢ·αᵢ^l = 0 for 0 ≤ l ≤ m − 2. Put A = ∏(X − αᵢ)^max(bᵢ, 0), C = ∏(X − αᵢ)^max(−bᵢ, 0) and E = A − C. Then A and C are coprime, deg A = deg C, E ≠ 0, and deg E ≤ deg A + 1 − m, since A/C = exp(−Σ_(l ≥ 1) (Σᵢ bᵢαᵢ^l)/(l·X^l)) = 1 + O(X^(1−m)) at infinity. The bᵢ are at most q₁(e, H) in absolute value, and A, C and E have bounds (q₆(e, H), q₇(e, H)). If E(x) = 0, then h(x) ≤ q₃(q₆, q₇). Otherwise y = A(x)/C(x) lies in F ∖ {0, 1} and h(y) ≥ deg A·h(x) − q₃(q₆, q₇). A prime at which y or y − 1 = E(x)/C(x) is not a unit is a pole of x, a zero of g(x) or of E(x), or divides an integer n₀ ≤ q₇·(H·q₅(e, H))^e, the product of the denominators of E, of the X − αᵢ and of the cofactors g/(X − αᵢ). So rad_F(y) ≤ N_g(x) + deg E·h(x) + q₃(q₆, q₇) + log n₀, by 1.2 and the height comparison for E. As Φ₀(s) + 1 > (n + 1)(deg A + 1), the hypothesis holds with exponent 1 + ε/(deg A + 1), and with deg E ≤ deg A + 1 − m the two bounds give (m − 1 − ε)·h(x) ≤ N_g(x) + B + Ψ₀(s). Thus Φ₀ is the index this step needs, and Ψ₀ = q₈ collects the two height comparisons, the case E(x) = 0, log n₀ and log 2.
-- *Descent, r(g) ≥ 1.* Write g = c·g₁·p, where g₁ is the product of X − l over the rational roots l of g and p ∈ ℚ[X], of degree r(g), carries the other roots. Let a be the product of X, of a linear polynomial with root p(l) for each rational root l, and of a polynomial whose roots are the critical values of p, the values of p at the roots of p′ (Tau Ceti `Polynomial.criticalValues`). Let g⁺ be a rational multiple of the squarefree part of a. The non-rational roots of g⁺ are critical values of p, at most deg p′ = r(g) − 1 of them, so r(g⁺) < r(g). Every critical value of p is a simple root of g⁺, so g⁺∘p = p′·G for some G ∈ ℚ[X], and g⁺∘p divides a power of G. Every root of g is a root of g⁺∘p (the roots of p go to 0, a rational root l to p(l)), hence of G, so g divides G. Here deg p ≤ e, deg g⁺ ≤ 2e + 1 and deg G = deg p·(deg g⁺ − 1) + 1 ≤ (2e + 1)², and p, g⁺ and G have bounds ((2e + 1)², q₁₅(e, H)): these are the first two coordinates of s⁺.
+- *Descent, r(g) ≥ 1.* Write g = c·g₁·p, where g₁ is the product of X − l over the rational roots l of g and p ∈ ℚ[X], of degree r(g), carries the other roots. Let a be the product of X, of a linear polynomial with root p(l) for each rational root l, and of a polynomial whose roots are the critical values of p, the values of p at the roots of p′ (Tau Ceti `Polynomial.criticalValues`). Let g⁺ be a rational multiple of the squarefree part of a. The non-rational roots of g⁺ are critical values of p, at most deg p′ = r(g) − 1 of them, so r(g⁺) < r(g). Every critical value of p is a root of g⁺, and at a root z of p′ of multiplicity k, p − p(z) vanishes to order k + 1, so p′ divides g⁺∘p: g⁺∘p = p′·G for some G ∈ ℚ[X]. As the roots of g⁺ are simple, G vanishes to order exactly 1 at every root of g⁺∘p and nowhere else, so g⁺∘p divides a power of G. Every root of g is a root of g⁺∘p (the roots of p go to 0, a rational root l to p(l)), hence of G, so g divides G. Here deg p ≤ e, deg g⁺ ≤ 2e + 1 and deg G = deg p·(deg g⁺ − 1) + 1 ≤ (2e + 1)², and p, g⁺ and G have bounds ((2e + 1)², q₁₅(e, H)): these are the first two coordinates of s⁺.
 - *Transfer to G and to g.* Put (e′, H′) = ((2e + 1)², q₁₅(e, H)). Since Φ_(k+1)(s) ≥ Φ_k(s⁺), the induction hypothesis applies to g⁺ at s⁺, with exponent 1/(e(n + 1) + 1) ≤ ε/deg p; this is what the third coordinate e(n + 1) of s⁺ ensures. Take y = p(x). If p′(x) = 0, then h(x) ≤ q₃(e′, e′H′). Otherwise h(p(x)) ≥ deg p·h(x) − q₃(e′, H′); a prime counted in N_(g⁺)(p(x)) is a pole of x, a zero of G(x), or a divisor of an integer of logarithm at most (e′ + 1)H′·((e′ + 1)H′ + 1)^(e′); and deg G − 1 = deg p·(deg g⁺ − 1). So G satisfies the conclusion with exponent ε and constant B + Ψ_k(s⁺) + q₁₀(e′, H′). Passing from G to its factor g costs q₉(e′, H′ + H), for the bounds (e′, H′ + H) of G and g: with G = g·u, N_G(x) ≤ N_g(x) + deg u·h(x) + q₃ at the bounds of u, by 1.2(b) and the height comparison for u, and a root x of u has h(x) at most that q₃. These two costs are the additive term of Ψ_(k+1).
 
 The height comparison under a rational map is Mathlib `Height.logHeight_eval_le` and `Height.logHeight_eval_ge`, applied to the pair of forms Y^N·P(X/Y), Y^N·Q(X/Y) with N = max(deg P, deg Q) at (x, 1), the second through a Bézout relation between the two forms; the height of a root is bounded by Tau Ceti `Polynomial.rootMultiplicity_mul_logHeight₁_le`. The explicit values q₁, …, q₁₅ of the bounds named above are the source's computations.
@@ -288,7 +286,7 @@ The height comparison under a rational map is Mathlib `Height.logHeight_eval_le`
 **Checks.**
 
 - deg f ≤ 1: the conclusion is 3.1(a), whatever B.
-- f = X(X − 1), H = 1: P gives (1 − 1/(n+1))·h(x) ≤ rad_F(x) + d_F + C(2, 1, d, n), an abc-type inequality with exponent 1 + 1/n.
+- f = X(X − 1), H = 1: P gives (1 − 1/(n+1))·h(x) ≤ rad_F(x) + d_F + C(2, 1, d, n), for n ≥ 1 an abc-type inequality with exponent 1 + 1/n; at n = 0 it reads 0 ≤ rad_F(x) + d_F + C.
 - The constant passed to S is C′(d, D_pol(e, H, n)), at the index D_pol and not at n.
 - The descent for f = X³ − 2: p = f, whose only critical value is p(0) = −2, so a = X·(X + 2) and g⁺ = X(X + 2) has no non-rational root. Then g⁺∘p = (X³ − 2)·X³ = p′·X(X³ − 2)/3, so G = X(X³ − 2)/3 is divisible by f and has degree 4 = 3·(2 − 1) + 1. The case of rational roots for g⁺ takes b = (1, −1) at the roots 0 and −2, A = X, C = X + 2 and E = −2, of degree 0 = 1 + 1 − 2, so the hypothesis is used at y = (x³ − 2)/x³.
 
@@ -436,7 +434,7 @@ The curve [0, −1, 1, −10, −20] (c₄ = 496, c₆ = 20008, Δ = −11⁵) r
 
 ### Dependencies
 
-Mathlib minimal models and reduction types over a discrete valuation ring; EllipticCurves §§4.1, 4.4; Tau Ceti's divisibility of minimal models.
+Mathlib minimal models and reduction types over a discrete valuation ring; EllipticCurves §§4.1, 4.4; Tau Ceti local minimal discriminants and the algorithmic Ogg exponent.
 
 ## Layer 5: Weighted sums over a number field
 
@@ -607,7 +605,7 @@ A proof of S(d, 1/(t+1), C₂(d, t)) for all d and t gives, for every elliptic c
 
 ### Dependencies
 
-Layers 2 and 5.
+Layers 2, 4 and 5.
 
 ## Layer 7: The covolume of the period lattice and the Faltings height
 
@@ -670,7 +668,7 @@ Under S(d, 1/(t+1), C₂(d, t)), every elliptic curve over a number field of deg
 
 ### Dependencies
 
-Layers 5 and 6; EllipticCurvePeriodsAndModularParametrizations §§1.7, 5.2; ArakelovGeometryAndAbelianHeights §3.1.
+Layers 5 and 6; EllipticCurvePeriodsAndModularParametrizations §§1.1, 1.7, 5.2; ArakelovGeometryAndAbelianHeights §3.1.
 
 ## Layer 8: Minimal pairs and modified Szpiro over ℚ
 
@@ -837,7 +835,7 @@ Let c_p be the Tamagawa number of W at p, Tau Ceti `WeierstrassCurve.tamagawaNum
 - (a) 1 ≤ c_p ≤ max(1, ord_p Δ) for every p;
 - (b) tam(W) ≤ d(abs(Δ)).
 
-Route (complete from Tau Ceti; the source's route is not used). (a) W is minimal over ℤ_p (Tau Ceti `WeierstrassCurve.IsGlobalMinimal.isMinimal_adicCompletion`). Take the stopping equation of 9.2 over ℤ_(p) and map it to ℤ_p (`WeierstrassCurve.isTateTerminal_map_iff`). The Tamagawa number is invariant under the change of variables (`WeierstrassCurve.tamagawaNumber_smul`) and is the index on a minimal equation (`WeierstrassCurve.tamagawaNumber_eq_index`). That index is at most componentCount(s) (`WeierstrassCurve.Affine.index_nonsingularReduction_le_componentCount`). At s = I_n, componentCount = max(1, n) with n = ord_p Δ. At the other symbols, componentCount(s) ≤ ord_p Δ − 1 by 9.1. Positivity is `WeierstrassCurve.tamagawaNumber_pos`. (b) c_p = 1 for p ∤ Δ, and ∏_(p ∣ Δ) max(1, ord_p Δ) ≤ ∏_(p ∣ Δ) (ord_p Δ + 1) = d(abs(Δ)).
+Route (complete from Tau Ceti; the source's route is not used). Here ℤ_p is the valuation ring of the completion of ℚ at p that Tau Ceti uses, Mathlib `IsDedekindDomain.HeightOneSpectrum.adicCompletion` at the prime (p), over which `WeierstrassCurve.tamagawaNumberAt` is defined; it is not Mathlib's `PadicInt`, and 9.1 is used only over ℤ_(p). (a) W is minimal over ℤ_p (Tau Ceti `WeierstrassCurve.IsGlobalMinimal.isMinimal_adicCompletion`). Take the stopping equation of 9.2 over ℤ_(p) and map it to ℤ_p (`WeierstrassCurve.isTateTerminal_map_iff`). The Tamagawa number is invariant under the change of variables (`WeierstrassCurve.tamagawaNumber_smul`) and is the index on a minimal equation (`WeierstrassCurve.tamagawaNumber_eq_index`). That index is at most componentCount(s) (`WeierstrassCurve.Affine.index_nonsingularReduction_le_componentCount`). At s = I_n, componentCount = max(1, n) with n = ord_p Δ. At the other symbols, componentCount(s) ≤ ord_p Δ − 1 by 9.1. Positivity is `WeierstrassCurve.tamagawaNumber_pos`. (b) c_p = 1 for p ∤ Δ, and ∏_(p ∣ Δ) max(1, ord_p Δ) ≤ ∏_(p ∣ Δ) (ord_p Δ + 1) = d(abs(Δ)).
 
 *Needs:* 9.1, 9.2; EllipticCurves §4.2, §4.4; Tau Ceti `WeierstrassCurve.tamagawaNumberAt`, `WeierstrassCurve.tamagawaProduct`, `WeierstrassCurve.Affine.index_nonsingularReduction_le_componentCount`.
 
@@ -887,7 +885,7 @@ For W semistable, T(W) = N(W) = rad(Δ). 10.4 with k = 1 gives tam(W) ≤ 4·B(�
 
 ### Dependencies
 
-Layers 7–9; EllipticCurves §4.2; AnalyticNumberTheoryPartI §3.1c.
+Layers 2 and 7–9; EllipticCurves §§4.2, 4.4; EllipticCurvePeriodsAndModularParametrizations §§1.7, 2.6, 5.1; AnalyticNumberTheoryPartI §3.1c; Tau Ceti Tamagawa numbers and the index bound.
 
 ## Worked examples
 
@@ -930,6 +928,7 @@ Not here:
 - Over a general discrete valuation ring of residue characteristic 2 or 3, the bound f ≤ 2 + v(1728) for the algorithmic exponent is not stated here. 9.1 states the bound over ℤ_p and ℤ_(p), which is what Layers 9 and 10 use. When 2 and 3 are units, v(1728) = 0 and the bound is the equality of TameSzpiro §1.2 (below).
 - The Artin conductor exponent f(E) of an elliptic curve over a local field and its bounds are NeronModelsAndSemistableAbelianVarieties's: Ogg's formula v(Δ_min) = f(E) + m − 1 with m the component count of the symbol (§§5.3b, 5.3e), the bounds f(E) ≤ 2 + 6v(2) over finite extensions of ℚ₂ and f(E) ≤ 2 + 3v(3) over finite extensions of ℚ₃, and, for E over ℚ, N_E ∣ 2⁸·3⁵·∏ p², the product over the primes p ≥ 5 dividing N_E (§5.3g). Together they give 9.1 at p = 2, 3 and the upper bound of 9.2 for the Artin conductor. This roadmap's statements are about the algorithmic exponent; 9.1 takes from §§5.3b, 5.3e and 5.3g only its upper bound at p = 2 and p = 3, by identifying the algorithmic exponent ord_p Δ − componentCount(s) + 1 with f(E) through Ogg's formula.
 - TameSzpiro §§2.2 and 3.1 bound the same height max(abs(c₄)³, c₆², 1728·abs(Δ)) of a globally minimal equation over ℚ from the signed form of abc with K ≥ 1, through the triple (c₆², 1728Δ, c₄³) divided by its common factor, as 8.2(a), 8.2(b) and 8.3(a) do through the minimal pair. The two bounds differ and neither replaces the other. TameSzpiro §3.1 weights each prime p ≥ 5 by its reduction type and is the finer bound there: type I₀* contributes the exponent 6, where p² ∣ T(W) contributes 12(1 + ε)/(1 − 5ε) in 8.3(a). 8.3 is the bound in terms of T(W) alone, at all primes, with the factors 2 and 3 entering through the factor 36 of T(c₄, 1728).
+- ArakelovGeometryAndAbelianHeights §5.9 bounds the stable Faltings height of an elliptic curve by h(j)/12 + 3, through its identity for the stable height of a semistable curve and a positive lower bound for U(τ) = max(1, abs(j(τ)))·abs(Δ(τ))·(Im τ)⁶ on the fundamental domain. 7.2 bounds h_Fal(E/F) of every equation W over a number field by (δ(W) + h_∞(j) + log 1729)/12, through the covolume bound 7.1; for the lattice ω(ℤ + τℤ), abs(Δ_W)·covol⁶ = (2π)¹²·abs(Δ(τ))·(Im τ)⁶, so 7.1 gives U ≥ (2π)⁻¹²/1729. When E is semistable over F, δ(W) = h_fin(j) and h_Fal(E/F) is the stable height, and 7.2 gives the inequality of §5.9 with the constant (log 1729)/12 < 0.63 in place of 3. The two statements differ and neither replaces the other: §5.9 has the identity and the bound for U, 7.2 the bound for an equation that need not be semistable, with δ(W) in place of h_fin(j).
 
 Stated elsewhere and used here, not restated:
 
@@ -966,6 +965,7 @@ Neighbouring vocabulary that names other objects:
 - `Mathlib/Data/Nat/PrimeFin.lean`: `Nat.primeFactors`; used in 8.1.
 - `Mathlib/NumberTheory/Divisors.lean`: `Nat.divisors`; used in 10.2–10.3.
 - `Mathlib/NumberTheory/Padics/PadicIntegers.lean`: `PadicInt`; used in 9.1.
+- `Mathlib/RingTheory/DedekindDomain/AdicValuation/Completion.lean`: `IsDedekindDomain.HeightOneSpectrum.adicCompletion`; used in 10.2.
 - `Mathlib/Algebra/Module/ZLattice/Covolume.lean`: `ZLattice.covolume`; used in Layer 7 and 10.1.
 - `Mathlib/Computability/Primrec/Basic.lean`: `Primrec`, `Primrec₂`, `Primrec.nat_iterate`, `Primrec.nat_rec`; used in 2.1, 3.2 and 6.4.
 - `Mathlib/Computability/Partrec.lean`: `Computable`, `Computable₂`; used in 6.4.

@@ -1,5 +1,3 @@
-import Mathlib
-
 /-- **1.7** The covolume as an area integral: for an elliptic Weierstrass equation `W` over `ℂ`,
 the function `z ↦ |4z³ + b₂z² + 2b₄z + b₆|⁻¹`, the inverse modulus of the cubic whose square root
 is `2y + a₁x + a₃` on the curve, is Lebesgue integrable on `ℂ`, and the covolume of the period
