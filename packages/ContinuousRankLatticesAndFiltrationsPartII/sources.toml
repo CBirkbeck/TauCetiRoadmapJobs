@@ -8,7 +8,7 @@ title = "Readable edition of the Alpöge–Anonymous–Claude Lean proofs, proje
 year = 2026
 locator_scheme = "section"
 locator = "projects/11-abc-roth-subspace-class-groups/src/: folders P/Framework/SubmoduleSystems/(CAT0Geometry, L2Filtrations, FiniteMassSystems), P/MetricUltralimits/(CAT0Ultralimits, UltraproductsAndIdempotents) and file P/CellFunctionalCalculus/SlopeMaximisers/IioBotMem.lean"
-version_note = "Machine-written Lean 4 development over Mathlib, unrefereed, not a pinned library: GitHub repository AndrewVSutherland/alpoge-anon-claude at commit 91ea0fd (2026-12-16), Apache-2.0 (NOTICE: original release Levent Alpöge, readable edition Andrew V. Sutherland). Same work and key as in the base roadmap ContinuousRankLatticesAndFiltrations. Fetched file: CAT0Geometry/RadialMetricAction.lean; ten more files (among them MU/CAT0Ultralimits/CompleteSpace.lean, CAT0Geometry/MaxBound.lean, DistLePow.lean and SlopeMaximisers/IioBotMem.lean) were read through the service at the same commit, and all 33 paths the filed target names exist there; per-target file names are in the brief. No identifier or line of it is reused. Cited for definitions and for the routes of the parts of status T2."
+version_note = "Machine-written Lean 4 development over Mathlib, unrefereed, not a pinned library: GitHub repository AndrewVSutherland/alpoge-anon-claude at commit 91ea0fd (2026-12-16), Apache-2.0 (NOTICE: original release Levent Alpöge, readable edition Andrew V. Sutherland). Same work and key as in the base roadmap ContinuousRankLatticesAndFiltrations. Fetched file: CAT0Geometry/RadialMetricAction.lean; the 33 further files the design README names as locators were read through the service at the same commit. Per-target file names are in the design README. No identifier or line of it is reused. Cited as a locator for definitions and routes; every statement is restated and every route is checked independently."
 url = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/SubmoduleSystems/CAT0Geometry/RadialMetricAction.lean"
 fetched_from = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/SubmoduleSystems/CAT0Geometry/RadialMetricAction.lean"
 fetched_at = "2026-12-17T01:03:28Z"
@@ -16,7 +16,7 @@ sha256 = "081e85f313b4f34b2cf847606dbbab611668ed99f785aaa08b9aaadc05c571c3"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-17"
-cited_for = ["T15", "T16", "T17", "T18", "T19", "T20", "T21", "T22"]
+cited_for = ["1.1", "1.2", "2.1", "2.2", "2.3", "3.1", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "5.1", "5.2", "5.3", "6.1", "6.2", "6.3", "7.1", "7.2", "7.3", "8.1", "8.2", "9.1", "9.2", "9.3", "10.1", "10.2", "10.3", "10.4"]
 
 [[source]]
 id = "KL97"
@@ -33,5 +33,5 @@ sha256 = "3ed86c08a22c019adea4fe51df494d6e3c99406a9cd6522063b8468c2c2e1a64"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-17"
-version_note = "Published version on Numdam; the page number is the printed one (running head 132). Section 2.4.2 defines ultralimits of pointed metric spaces along nonprincipal ultrafilters on the natural numbers; Lemma 2.4.2 proves completeness and Lemma 2.4.4 that ultralimits of CAT(kappa) spaces are CAT(kappa). Classical counterpart of T21(b), which takes any ultrafilter and rescaling factors; no route depends on it."
-cited_for = ["T21"]
+version_note = "Published version on Numdam; the page number is the printed one (running head 132). Section 2.4.2 defines ultralimits of pointed metric spaces along nonprincipal ultrafilters on the natural numbers; Lemma 2.4.2 proves completeness and Lemma 2.4.4 that ultralimits of CAT(kappa) spaces are CAT(kappa). Classical counterpart of 6.3(a), which takes any ultrafilter on any index set and any rescaling factors (Lemma 2.4.2 there is the case of the completeness in 6.2(b) that 6.3(a) uses); no route depends on it."
+cited_for = ["6.3"]

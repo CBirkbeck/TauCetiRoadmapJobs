@@ -1,0 +1,1843 @@
+{
+ "roadmap": "ContinuousRankLatticesAndFiltrationsPartII",
+ "title": "Continuous rank lattices and their filtrations, part II",
+ "parent": "ContinuousRankLatticesAndFiltrations",
+ "summary": "Geodesic points by strong convexity and a dense criterion for Hadamard spaces; equivariance and monotone limits of projections, barycentres in convex sets, fixed points near orbits and orbit barycentres; squared Busemann limits; metric cone structures on CAT(0) spaces with their pairing, box sum, flat sets, opposite pairs, cancellation sets and flat sets through compatible pairs; the cube inequality in quadrilateral spaces, inductive means and projections onto three sets; finite L² products, rescaling and rescaled ultralimits along any ultrafilter; the cone theorem for L² filtrations of a continuous rank lattice (box sum = convolution, pairing = mixed moment); functional calculus and maps of lattices; opposite filtrations; slope maximisers and the canonical filtration of a closed supermodular degree.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Geodesic points and a dense criterion",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "IsCATZeroSpace.existsUnique_geodesicPoint",
+     "statement": "In a CAT(0) metric space, for x, y and t ∈ [0,1]: (a) exactly one p_t(x,y) satisfies d(z,p)² ≤ (1−t)d(z,x)² + t d(z,y)² − t(1−t)d(x,y)² for all z; (b) it is the time-t point of every geodesic segment, with d(p_s,p_t) = |s−t| d(x,y); (c) it is the only p with d(x,p) ≤ t d(x,y) and d(p,y) ≤ (1−t) d(x,y); (d) a 1-Lipschitz map between CAT(0) metric spaces preserving d(x,y) sends p_t(x,y) to p_t(f x, f y).",
+     "hypotheses": [
+      "X a CAT(0) metric space (no completeness)",
+      "t ∈ [0,1]",
+      "(d): f 1-Lipschitz into a CAT(0) metric space with d(f x, f y) = d(x, y)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/IsClosedConvexNonempty.lean; SS/CAT0Geometry/LeOfSqLeSqInterLeft.lean; SS/CAT0Geometry/PriorityNormedAddCommGroup.lean"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.IsCATZeroSpace",
+      "tauceti:TauCeti.IsGeodesicSegment.dist_sq_le",
+      "tauceti:TauCeti.IsGeodesicSpace"
+     ],
+     "api": [
+      {
+       "name": "geodesicPoint",
+       "role": "construction",
+       "statement": "p_t(x, y), chosen as the time-t point of a geodesic segment."
+      },
+      {
+       "name": "dist_sq_geodesicPoint_le",
+       "role": "lemma",
+       "statement": "The strong convexity inequality at p_t(x, y) for every z."
+      },
+      {
+       "name": "eq_geodesicPoint_of_dist_le",
+       "role": "lemma",
+       "statement": "d(x,p) ≤ t d(x,y) and d(p,y) ≤ (1−t) d(x,y) force p = p_t(x,y)."
+      },
+      {
+       "name": "LipschitzWith.map_geodesicPoint",
+       "role": "corollary",
+       "statement": "1-Lipschitz maps preserving d(x,y) preserve p_t(x,y)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "euclidean",
+       "kind": "computation",
+       "statement": "ℝⁿ: p_t = (1−t)x + ty and (a) is an identity."
+      },
+      {
+       "name": "degenerate_pair",
+       "kind": "degenerate",
+       "statement": "x = y gives p_t = x."
+      },
+      {
+       "name": "projection_not_isometry",
+       "kind": "compatibility",
+       "statement": "Projection ℝ² → ℝ preserves d((0,0),(2,0)) and sends (1,0) to 1."
+      },
+      {
+       "name": "tripod_collapse",
+       "kind": "non-example",
+       "statement": "Collapsing a tripod leg is 1-Lipschitz, does not preserve d(x,y) = 2, and moves p_(1/4)."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "isCATZeroSpace_of_dense",
+     "statement": "Let X be a complete metric space and D ⊆ X dense. If any x, y ∈ D have m ∈ X with d(z,m)² ≤ (d(z,x)² + d(z,y)²)/2 − d(x,y)²/4 for every z ∈ D, then X is CAT(0).",
+     "hypotheses": [
+      "X complete metric space",
+      "D dense"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/IsCompleteCAT0.lean; SS/CAT0Geometry/PriorityNormedAddCommGroup.lean"
+     },
+     "prerequisites": [
+      "roadmap:CATZeroSpaces §1.1",
+      "mathlib:cauchySeq_tendsto_of_complete"
+     ],
+     "api": [
+      {
+       "name": "cnPoint_of_dense",
+       "role": "lemma",
+       "statement": "Every pair of X has a CN point, as a limit of CN points of approximants in D."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rational_plane",
+       "kind": "computation",
+       "statement": "D = ℚ² ⊆ ℝ² with midpoints."
+      },
+      {
+       "name": "rational_plane_incomplete",
+       "kind": "non-example",
+       "statement": "X = ℚ²: CN points exist, X is not geodesic."
+      },
+      {
+       "name": "circle",
+       "kind": "non-example",
+       "statement": "Circle of length 4: CN fails at the antipode of any candidate for 0, 2: 4 ≤ 1 is false."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Projections, barycentres and fixed points",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "metricProj_isometry_tendsto",
+     "statement": "X Hadamard, K, K_n closed convex nonempty. (a) For distance-preserving f into any metric space, f(proj_K x) is the unique nearest point of f(K) to f x; into a Hadamard space f(K) is closed convex and f ∘ proj_K = proj_(f K) ∘ f. (b) K_n decreasing: ⋂ K_n ≠ ∅ iff d(x, proj_(K_n) x) is bounded, and then proj_(K_n) x → proj_(⋂K_n) x. (c) K_n increasing: the closure C of ⋃ K_n is closed convex and proj_(K_n) x → proj_C x.",
+     "hypotheses": [
+      "X Hadamard",
+      "K, K_n closed, convex, nonempty"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/UnivEqProj.lean; SS/CAT0Geometry/ClosureGtProj.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:CATZeroSpaces §2.1",
+      "roadmap:CATZeroSpaces §3.1",
+      "roadmap:CATZeroSpaces §3.3"
+     ],
+     "api": [
+      {
+       "name": "metricProj",
+       "role": "construction",
+       "statement": "proj_K y, the nearest point of CATZeroSpaces 3.3, chosen."
+      },
+      {
+       "name": "metricProj_map_isometry",
+       "role": "lemma",
+       "statement": "Equivariance under distance-preserving maps."
+      },
+      {
+       "name": "tendsto_metricProj_antitone",
+       "role": "lemma",
+       "statement": "Decreasing families."
+      },
+      {
+       "name": "tendsto_metricProj_monotone",
+       "role": "lemma",
+       "statement": "Increasing families, with closure of the union convex."
+      }
+     ],
+     "tests": [
+      {
+       "name": "half_planes",
+       "kind": "non-example",
+       "statement": "K_n = {v ≥ n} in ℝ²: empty intersection, unbounded projections of 0."
+      },
+      {
+       "name": "discs",
+       "kind": "computation",
+       "statement": "Discs of radius 1 + 1/n, x = (3,0): projections (1 + 1/n, 0) → (1, 0)."
+      },
+      {
+       "name": "segments",
+       "kind": "computation",
+       "statement": "K_n = [−n,n]×{0}, x = (5,1): projections (min(n,5), 0) → (5,0)."
+      },
+      {
+       "name": "arc_target",
+       "kind": "compatibility",
+       "statement": "Isometric arc in the circle of length 4: nearest points correspond."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "finiteBarycenter_mem_map",
+     "statement": "X Hadamard, x_1..x_k, w a probability vector, b_w(x) the minimiser of Σ w_i d(·,x_i)². (a) b_w(x) lies in every closed convex set containing all x_i. (b) b_w(f x) = f(b_w x) for every distance-preserving f into a Hadamard space.",
+     "hypotheses": [
+      "X Hadamard",
+      "w_i ≥ 0, Σ w_i = 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/UnivEqProj.lean; SS/CAT0Geometry/IsClosedConvexNonempty.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:CATZeroSpaces §3.2",
+      "roadmap:CATZeroSpaces §3.3",
+      "roadmap:CATZeroSpaces §3.4"
+     ],
+     "api": [
+      {
+       "name": "finiteBarycenter",
+       "role": "construction",
+       "statement": "b_w(x), the unique minimiser given by CATZeroSpaces 3.2."
+      },
+      {
+       "name": "finiteBarycenter_mem",
+       "role": "lemma",
+       "statement": "Membership in closed convex sets containing the points."
+      },
+      {
+       "name": "finiteBarycenter_map_isometry",
+       "role": "lemma",
+       "statement": "Equivariance under distance-preserving maps."
+      }
+     ],
+     "tests": [
+      {
+       "name": "euclidean_mean",
+       "kind": "computation",
+       "statement": "ℝⁿ: b_w = Σ w_i x_i, in the convex hull."
+      },
+      {
+       "name": "dirac_weight",
+       "kind": "degenerate",
+       "statement": "w = (1,0,…,0): b_w = x_1."
+      },
+      {
+       "name": "tripod_centre",
+       "kind": "computation",
+       "statement": "Tripod ends with weights 1/3: value 1 at the centre, 1 + (2s + 3s²)/3 at distance s."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "fixedPoints_isClosed_convex_barycenter",
+     "statement": "G acting by isometries. (a) In a CAT(0) metric space Fix(G) is closed and convex. (b) X Hadamard, d(g·x, x) ≤ r for all g: a fixed point within r of x exists in every closed convex set containing G·x. (c) X Hadamard, G finite: the uniform barycentre of (g·y)_g is proj_(Fix G) y.",
+     "hypotheses": [
+      "[Group G] [MulAction G X] [IsIsometricSMul G X]",
+      "(b), (c): X Hadamard",
+      "(c): G finite"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/UnivEqProj.lean; SS/CAT0Geometry/UnivEqProj2.lean; SS/CAT0Geometry/PriorityNormedAddCommGroup.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.2",
+      "roadmap:CATZeroSpaces §3.3",
+      "roadmap:CATZeroSpaces §4.1",
+      "roadmap:CATZeroSpaces §4.2",
+      "mathlib:IsIsometricSMul",
+      "mathlib:isometry_smul"
+     ],
+     "api": [
+      {
+       "name": "fixedPoints_isGeodesicallyConvex",
+       "role": "lemma",
+       "statement": "Fix(G) is closed and convex."
+      },
+      {
+       "name": "exists_fixed_dist_le",
+       "role": "theorem",
+       "statement": "A fixed point within r, inside every closed convex set containing the orbit."
+      },
+      {
+       "name": "finiteBarycenter_orbit_eq_metricProj",
+       "role": "theorem",
+       "statement": "Orbit barycentre = projection onto Fix(G)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "reflection",
+       "kind": "computation",
+       "statement": "{±1} on ℝ, y = 3: barycentre 0 = proj onto {0}."
+      },
+      {
+       "name": "rotation",
+       "kind": "computation",
+       "statement": "Rotation by π/2 on ℝ², y = (1,0): barycentre 0."
+      },
+      {
+       "name": "translations",
+       "kind": "non-example",
+       "statement": "ℤ translating ℝ: no bound r, no fixed point."
+      },
+      {
+       "name": "nonconvex",
+       "kind": "non-example",
+       "statement": "{3, −3} is closed, not convex, and misses the fixed point 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Busemann limits in squared form",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "tendsto_squaredBusemann",
+     "statement": "Pseudometric X, c ≥ 0, γ : [0,∞) → X with d(γ s, γ t) = c|s−t|, f_t(n) = (d(γ0,γt)² − d(n,γt)²)/(2t). (a) f_t(n) → b_γ(n) = c·busemann(s ↦ γ(s/c))(n) for c > 0, and 0 for c = 0. (b) b_γ is c-Lipschitz, b_γ(γ0) = 0, and t ↦ γ(ξt) has limit ξ b_γ. (c) In a CAT(0) metric space b_γ is geodesically concave and d(n,γ1)² ≤ d(n,γ0)² + c² − 2 b_γ(n).",
+     "hypotheses": [
+      "X pseudometric; (c) CAT(0) metric",
+      "c ≥ 0, ξ > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/HstTendstoCoeAtTop.lean; SS/CAT0Geometry/LeOfTendstoOfTendstoConstMul.lean; SS/CAT0Geometry/IsClosedConvexNonempty.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "tauceti:TauCeti.busemann",
+      "tauceti:TauCeti.busemannApprox",
+      "tauceti:TauCeti.tendsto_busemannApprox",
+      "tauceti:TauCeti.lipschitzWith_busemann",
+      "tauceti:TauCeti.convexAlongGeodesics_dist_sq"
+     ],
+     "api": [
+      {
+       "name": "squaredBusemann",
+       "role": "definition",
+       "statement": "b_γ, defined as c times Tau Ceti's busemann of the unit-speed ray (0 if c = 0)."
+      },
+      {
+       "name": "tendsto_squaredBusemann",
+       "role": "lemma",
+       "statement": "The squared-distance quotient converges to b_γ."
+      },
+      {
+       "name": "squaredBusemann_concave",
+       "role": "lemma",
+       "statement": "Geodesic concavity in CAT(0)."
+      },
+      {
+       "name": "dist_sq_le_squaredBusemann",
+       "role": "lemma",
+       "statement": "d(n,γ1)² ≤ d(n,γ0)² + c² − 2 b_γ(n)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "line",
+       "kind": "computation",
+       "statement": "ℝ, γ t = t: b(n) = n; (c) is an equality."
+      },
+      {
+       "name": "speed_two",
+       "kind": "computation",
+       "statement": "ℝ, γ t = 2t: b(n) = 2n."
+      },
+      {
+       "name": "plane",
+       "kind": "computation",
+       "statement": "ℝ², γ t = (t,0), n = (a,e): b = a; (c) is an equality."
+      },
+      {
+       "name": "tripod",
+       "kind": "computation",
+       "statement": "Tripod: b = −s on other legs, +s on γ's leg; concave along a segment through the centre."
+      },
+      {
+       "name": "constant_ray",
+       "kind": "degenerate",
+       "statement": "c = 0: b_γ = 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Metric cone structures",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "IsMetricCone",
+     "statement": "A cone structure on a metric space: 0 ∈ X and an action of (ℝ≥0, ·) with 0·x = 0, d(a·x,a·y) = a d(x,y), d(a·x,b·x) = |a−b| d(x,0). On a CAT(0) metric space with a cone structure: (a) a·x = p_a(0,x) for a ∈ [0,1]; (b) ⟨a·x,b·y⟩ = ab⟨x,y⟩; (c) |⟨x,y⟩| ≤ ‖x‖‖y‖; (d) ⟨z,·⟩ is ‖z‖-Lipschitz and geodesically concave; (e) the squared Busemann limit of t ↦ t·z is ⟨z,·⟩.",
+     "hypotheses": [
+      "X a CAT(0) metric space (no completeness)",
+      "MulAction ℝ≥0 X"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/RadialMetricAction.lean; SS/CAT0Geometry/TendstoLimUnderEqGe2.lean; SS/CAT0Geometry/PowEqMatrix.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.1",
+      "roadmap:CATZeroSpaces §1.3",
+      "mathlib:MulAction",
+      "mathlib:NNReal"
+     ],
+     "api": [
+      {
+       "name": "IsMetricCone",
+       "role": "definition",
+       "statement": "A point 0 and MulAction ℝ≥0 X with 0·x = 0, d(a·x,a·y) = a d(x,y), d(a·x,b·x) = |a−b| d(x,0)."
+      },
+      {
+       "name": "coneNorm",
+       "role": "definition",
+       "statement": "‖x‖ = d(x, 0)."
+      },
+      {
+       "name": "conePairing",
+       "role": "definition",
+       "statement": "⟨x,y⟩ = (‖x‖² + ‖y‖² − d(x,y)²)/2."
+      },
+      {
+       "name": "conePairing_smul_smul",
+       "role": "lemma",
+       "statement": "Homogeneity ⟨a·x, b·y⟩ = ab⟨x,y⟩."
+      },
+      {
+       "name": "abs_conePairing_le",
+       "role": "lemma",
+       "statement": "Cauchy–Schwarz."
+      },
+      {
+       "name": "conePairing_lipschitz_concave",
+       "role": "lemma",
+       "statement": "⟨z,·⟩ is ‖z‖-Lipschitz and geodesically concave."
+      },
+      {
+       "name": "squaredBusemann_smul_ray",
+       "role": "lemma",
+       "statement": "b_(t ↦ t·z) = ⟨z,·⟩."
+      }
+     ],
+     "tests": [
+      {
+       "name": "inner_product",
+       "kind": "compatibility",
+       "statement": "Inner product space: pairing = inner product."
+      },
+      {
+       "name": "half_line",
+       "kind": "computation",
+       "statement": "[0,∞) with multiplication: ⟨x,y⟩ = xy."
+      },
+      {
+       "name": "sup_norm",
+       "kind": "non-example",
+       "statement": "(ℝ², sup), x = (1,0), y = (1,1): ⟨x,y⟩ = 1/2, ⟨x/2,y⟩ = 1/8 ≠ 1/4."
+      },
+      {
+       "name": "bad_actions",
+       "kind": "non-example",
+       "statement": "Trivial action and a·x = a²x violate the axioms."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "boxSum_laws",
+     "statement": "x ⊞ y = 2·p_(1/2)(x,y). (a) ‖x⊞y‖² = ‖x‖² + ‖y‖² + 2⟨x,y⟩, d(x, x⊞y) = ‖y‖, ⟨x, x⊞y⟩ = ‖x‖² + ⟨x,y⟩; (b) ⟨z,x⟩ + ⟨z,y⟩ ≤ ⟨z, x⊞y⟩; (c) p_t(x,y) = ((1−t)·x) ⊞ (t·y); (d) commutative, x ⊞ 0 = x, a·(x⊞y) = a·x ⊞ a·y, a·x ⊞ b·x = (a+b)·x; (e) d(x⊞y, x′⊞y′) ≤ d(x,x′) + d(y,y′); (f) ‖w‖ ≤ ‖x⊞y‖ and ‖x⊞y‖² ≤ ⟨w,x⟩ + ⟨w,y⟩ imply w = x⊞y.",
+     "hypotheses": [
+      "X a CAT(0) metric space with a cone structure"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/RadialMetricAction.lean; SS/CAT0Geometry/BoxMatrixIdentityEq.lean; SS/CAT0Geometry/PriorityNormedAddCommGroup.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:4.1",
+      "roadmap:CATZeroSpaces §2.1"
+     ],
+     "api": [
+      {
+       "name": "boxSum",
+       "role": "definition",
+       "statement": "x ⊞ y = 2·p_(1/2)(x,y)."
+      },
+      {
+       "name": "coneNorm_boxSum_sq",
+       "role": "lemma",
+       "statement": "The norm identity of (a)."
+      },
+      {
+       "name": "conePairing_add_le_boxSum",
+       "role": "lemma",
+       "statement": "Superadditivity (b)."
+      },
+      {
+       "name": "geodesicPoint_eq_boxSum",
+       "role": "lemma",
+       "statement": "(c)."
+      },
+      {
+       "name": "eq_boxSum_of_le",
+       "role": "lemma",
+       "statement": "The criterion (f)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "inner_product",
+       "kind": "compatibility",
+       "statement": "⊞ = +, (b) an equality."
+      },
+      {
+       "name": "tripod_cone",
+       "kind": "computation",
+       "statement": "x, y at 1, 2 on different legs: x⊞y at 1 on y's leg; norms 1 = 1 + 4 − 4; z on the third leg: −3 ≤ −1."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "metricProj_cone_and_boxSum_antitone",
+     "statement": "(a) X Hadamard with a cone structure, K closed convex nonempty scaling-stable, p = proj_K z: ⟨z,p⟩ = ‖p‖² and ⟨z,u⟩ ≤ ⟨p,u⟩ for u ∈ K. (b) In a CAT(0) metric space with a cone structure, t ↦ d(x ⊞ t·v, y ⊞ t·v) is antitone on [0,∞).",
+     "hypotheses": [
+      "(a) X complete",
+      "(b) X CAT(0) metric"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/BoxMatrixIdentityEq.lean; SS/CAT0Geometry/ShiftConst.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:4.1",
+      "target:4.2",
+      "target:2.1",
+      "roadmap:CATZeroSpaces §2.1",
+      "roadmap:CATZeroSpaces §3.3"
+     ],
+     "api": [
+      {
+       "name": "conePairing_metricProj",
+       "role": "lemma",
+       "statement": "(a)."
+      },
+      {
+       "name": "antitoneOn_dist_boxSum_smul",
+       "role": "lemma",
+       "statement": "(b), via x ⊞ t·v = (1+t)·p_(t/(1+t))(x,v)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "inner_product",
+       "kind": "compatibility",
+       "statement": "Moreau's characterisation; constant distance in (b)."
+      },
+      {
+       "name": "tripod_decrease",
+       "kind": "computation",
+       "statement": "x, y on legs 1, 2, v on leg 3: distance 2(1−t) for t ≤ 1, then 0."
+      },
+      {
+       "name": "half_line",
+       "kind": "computation",
+       "statement": "K = [0,∞), z = 3: ⟨z,p⟩ = 9 = ‖p‖²."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "IsFlatSet.boxSum_assoc",
+     "statement": "A flat set K contains 0, is closed under scaling and ⊞, and ⟨z, x⊞y⟩ = ⟨z,x⟩ + ⟨z,y⟩ on K. On a flat set: (a) ⊞ is associative; (b) d(x⊞z, y⊞z) = d(x,y); (c) the closure is flat.",
+     "hypotheses": [
+      "X a CAT(0) metric space with a cone structure"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/RadialMetricAction.lean; SS/CAT0Geometry/BoxMatrixIdentityEq.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2"
+     ],
+     "api": [
+      {
+       "name": "IsFlatSet",
+       "role": "definition",
+       "statement": "The flat-set predicate."
+      },
+      {
+       "name": "IsFlatSet.boxSum_assoc",
+       "role": "lemma",
+       "statement": "Associativity."
+      },
+      {
+       "name": "IsFlatSet.dist_boxSum_right",
+       "role": "lemma",
+       "statement": "Translation is an isometry."
+      },
+      {
+       "name": "IsFlatSet.closure",
+       "role": "lemma",
+       "statement": "Closures of flat sets are flat."
+      }
+     ],
+     "tests": [
+      {
+       "name": "convex_cone",
+       "kind": "compatibility",
+       "statement": "Every convex cone of an inner product space is flat."
+      },
+      {
+       "name": "tripod_not_flat",
+       "kind": "non-example",
+       "statement": "Three legs: x⊞y = 0 but ⟨z,x⟩ + ⟨z,y⟩ = −2; two legs are flat (ℝ)."
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "theorem",
+     "name": "IsOpposite.cancelSet",
+     "statement": "x, x′ opposite if x ⊞ x′ = 0; E(x,x′) = {z : ⟨z,x⟩ + ⟨z,x′⟩ = 0}. (a) Opposite iff 0 is the midpoint; then ‖x′‖ = ‖x‖, ⟨x,x′⟩ = −‖x‖²; conversely ‖x′‖ = ‖x‖ and ⟨x,x′⟩ ≤ −‖x‖² imply opposite. (b) ⟨z,x⟩ + ⟨z,x′⟩ ≤ 0; E is closed, convex, scaling- and ⊞-stable, contains 0, x, x′; ⟨·,x⟩, ⟨·,x′⟩ are additive on E; (z⊞x)⊞x′ = z, d(z⊞x, w⊞x) = d(z,w) and ⟨z, w⊞x⟩ = ⟨z,w⟩ + ⟨z,x⟩ on E. (c) If y, y′ ∈ E(x,x′) for opposite (y,y′): x, x′ ∈ E(y,y′), x⊞y and x′⊞y′ are opposite, and E(x,x′) ∩ E(y,y′) ⊆ E(x⊞y, x′⊞y′).",
+     "hypotheses": [
+      "X a CAT(0) metric space with a cone structure"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/ProdMkLeftHn.lean; SS/CAT0Geometry/BoxMatrixIdentityEq.lean; SS/L2Filtrations/TopComapBoundConstData.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2"
+     ],
+     "api": [
+      {
+       "name": "IsOpposite",
+       "role": "definition",
+       "statement": "x ⊞ x′ = 0."
+      },
+      {
+       "name": "cancelSet",
+       "role": "definition",
+       "statement": "E(x, x′)."
+      },
+      {
+       "name": "IsOpposite.boxSum_boxSum_cancel",
+       "role": "lemma",
+       "statement": "(z⊞x)⊞x′ = z on E."
+      },
+      {
+       "name": "IsOpposite.dist_boxSum",
+       "role": "lemma",
+       "statement": "Translation by x is an isometry of E."
+      },
+      {
+       "name": "IsOpposite.boxSum",
+       "role": "lemma",
+       "statement": "Composition (c)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "inner_product",
+       "kind": "compatibility",
+       "statement": "Opposite of x is −x; E = whole space."
+      },
+      {
+       "name": "half_line",
+       "kind": "degenerate",
+       "statement": "Only 0 has an opposite."
+      },
+      {
+       "name": "tripod_opposites",
+       "kind": "computation",
+       "statement": "Leg-1 point has opposites on legs 2 and 3; E(x,x′) = legs 1 ∪ 2; g = −2s on leg 3."
+      }
+     ]
+    },
+    {
+     "id": "4.6",
+     "kind": "theorem",
+     "name": "exists_flatSet_of_compatible",
+     "statement": "For opposite pairs (x_j,x′_j) with x_k, x′_k ∈ E(x_j,x′_j) for all j,k, put E_J = ⋂ E(x_j,x′_j) and K = {y ∈ E_J : ∃ opposite y′ ∈ E_J, E_J ⊆ E(y,y′)}. Then K is a flat set containing all x_j, x′_j, and K ⊆ E_J.",
+     "hypotheses": [
+      "X a CAT(0) metric space with a cone structure",
+      "J any index set"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/FiniteMassSystems/ExistsTopComapBound.lean; SS/CAT0Geometry/ProdMkLeftHn.lean"
+     },
+     "prerequisites": [
+      "target:4.4",
+      "target:4.5"
+     ],
+     "api": [
+      {
+       "name": "flatSetOfCompatible",
+       "role": "construction",
+       "statement": "The set K."
+      },
+      {
+       "name": "flatSetOfCompatible_isFlatSet",
+       "role": "lemma",
+       "statement": "K is flat."
+      },
+      {
+       "name": "mem_flatSetOfCompatible",
+       "role": "lemma",
+       "statement": "x_j, x′_j ∈ K."
+      }
+     ],
+     "tests": [
+      {
+       "name": "inner_product",
+       "kind": "compatibility",
+       "statement": "Every family is compatible; K is the whole space."
+      },
+      {
+       "name": "tripod_incompatible",
+       "kind": "non-example",
+       "statement": "Pairs on legs 1–2 and 1–3 are incompatible; a single pair gives K = legs 1 ∪ 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Three inequalities",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "sum_dist_sq_antipode_le",
+     "statement": "In a pseudometric space with the quadrilateral inequality d(w,y)² + d(x,z)² ≤ d(w,x)² + d(x,y)² + d(y,z)² + d(z,w)², for q ≥ 0 and s ↦ x_s on {0,1}^q: Σ_s d(x_s, x_(s̄))² ≤ Σ_s Σ_i d(x_s, x_(s⊕e_i))².",
+     "hypotheses": [
+      "X pseudometric with the quadrilateral inequality (every CAT(0) space, every ultrametric space)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/DistLePow.lean"
+     },
+     "prerequisites": [
+      "roadmap:CATZeroSpaces §1.3"
+     ],
+     "api": [
+      {
+       "name": "HasQuadrilateralIneq",
+       "role": "definition",
+       "statement": "The four-point inequality as a predicate on a pseudometric space."
+      },
+      {
+       "name": "sum_dist_sq_antipode_le",
+       "role": "theorem",
+       "statement": "The cube inequality."
+      }
+     ],
+     "tests": [
+      {
+       "name": "flat_square",
+       "kind": "computation",
+       "statement": "ℝ, q = 2, x_s = s_1 + s_2: 8 = 8."
+      },
+      {
+       "name": "l1_plane",
+       "kind": "non-example",
+       "statement": "(ℝ², ℓ¹), x_s = s: 16 > 8; the unit square violates the quadrilateral inequality."
+      },
+      {
+       "name": "ultrametric",
+       "kind": "computation",
+       "statement": "Three points at distance 1, q = 2: 2 ≤ 8."
+      },
+      {
+       "name": "small_q",
+       "kind": "degenerate",
+       "statement": "q = 0: 0 = 0; q = 1: equality."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "inductiveMean_dist_sq_le",
+     "statement": "X Hadamard, z_1..z_N, w a probability vector, b the barycentre, V = Σ w_j d(z_j,b)²; inductive mean m_0 = y_0, m_(k+1) = p_(1/(k+2))(m_k, y_(k+1)). The w-weighted average over (j_0..j_n) of d(m_n(z_(j_0),…,z_(j_n)), b)² is ≤ V/(n+1). Corollary: for a finite group acting by isometries, the uniform average over G^(n+1) of d(m_n(g_0·y,…,g_n·y), p)² ≤ d(y,p)²/(n+1), p = proj_(Fix G) y.",
+     "hypotheses": [
+      "X Hadamard",
+      "w probability vector",
+      "corollary: G finite acting by isometries"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/DistLePow.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.2",
+      "target:2.3"
+     ],
+     "api": [
+      {
+       "name": "inductiveMean",
+       "role": "definition",
+       "statement": "The inductive mean of a finite sequence."
+      },
+      {
+       "name": "inductiveMean_dist_sq_le",
+       "role": "theorem",
+       "statement": "The weighted bound V/(n+1)."
+      },
+      {
+       "name": "inductiveMean_orbit_dist_sq_le",
+       "role": "corollary",
+       "statement": "The group-orbit form."
+      }
+     ],
+     "tests": [
+      {
+       "name": "running_average",
+       "kind": "computation",
+       "statement": "ℝ, z = (0,1), equal weights, n = 1: average 1/8 = V/2 (equality)."
+      },
+      {
+       "name": "reflection",
+       "kind": "computation",
+       "statement": "{±1} on ℝ, y = 3, n = 1: 9/2 = d(y,p)²/2."
+      },
+      {
+       "name": "n_zero",
+       "kind": "degenerate",
+       "statement": "n = 0: the definition of V."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "infDist_sq_le_of_metricProj_subset",
+     "statement": "X Hadamard, A, B closed convex nonempty, C ⊇ proj_A(B): d(y,C)² ≤ d(y, proj_A y)² + d(y, proj_B y)². Lemma: d(u, proj_A v)² ≤ d(u, proj_A u)² + d(u,v)².",
+     "hypotheses": [
+      "X Hadamard",
+      "A, B closed, convex, nonempty",
+      "C any set with proj_A(B) ⊆ C"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/DistLePow.lean"
+     },
+     "prerequisites": [
+      "roadmap:CATZeroSpaces §1.3",
+      "roadmap:CATZeroSpaces §3.3",
+      "target:2.1"
+     ],
+     "api": [
+      {
+       "name": "dist_metricProj_sq_le",
+       "role": "lemma",
+       "statement": "d(u, proj_A v)² ≤ d(u, proj_A u)² + d(u,v)²."
+      },
+      {
+       "name": "infDist_sq_le_of_metricProj_subset",
+       "role": "theorem",
+       "statement": "The three-set inequality."
+      }
+     ],
+     "tests": [
+      {
+       "name": "axes",
+       "kind": "computation",
+       "statement": "Axes of ℝ², C = {0}: a² + e² = e² + a²."
+      },
+      {
+       "name": "lemma_on_A",
+       "kind": "degenerate",
+       "statement": "u ∈ A: 1-Lipschitz projection."
+      },
+      {
+       "name": "family_form",
+       "kind": "compatibility",
+       "statement": "A = K(S), B = K(T), C = K(S ∩ T) without K(S) ∩ K(T) = K(S ∩ T)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Products, rescaling and ultralimits",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "isCATZeroSpace_piLp_two",
+     "statement": "(a) For finite ι and CAT(0) metric spaces X_i, PiLp 2 X is CAT(0) with coordinatewise geodesic points, and Hadamard if each X_i is. (b) For c > 0, the same set with distance c·d is CAT(0) (Hadamard if X is) with the same geodesic points.",
+     "hypotheses": [
+      "ι finite",
+      "c > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MU/CAT0Ultralimits/MetricSpaceDist.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:CATZeroSpaces §6.1",
+      "mathlib:PiLp",
+      "mathlib:PiLp.dist_eq_sum",
+      "mathlib:PiLp.completeSpace"
+     ],
+     "api": [
+      {
+       "name": "isCATZeroSpace_piLp_two",
+       "role": "theorem",
+       "statement": "(a)."
+      },
+      {
+       "name": "isCATZeroSpace_of_dist_eq_mul",
+       "role": "theorem",
+       "statement": "(b), stated for a second metric structure with dist = c·dist."
+      }
+     ],
+     "tests": [
+      {
+       "name": "euclidean",
+       "kind": "computation",
+       "statement": "PiLp 2 (Fin n → ℝ) = Euclidean ℝⁿ."
+      },
+      {
+       "name": "empty_index",
+       "kind": "degenerate",
+       "statement": "ι empty: one point."
+      },
+      {
+       "name": "l1_product",
+       "kind": "non-example",
+       "statement": "ℓ¹ product of two lines is not CAT(0) (CATZeroSpaces 6.1 Checks)."
+      },
+      {
+       "name": "rescaled_line",
+       "kind": "computation",
+       "statement": "c·d on ℝ is isometric to ℝ via x ↦ cx."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "construction",
+     "name": "RescaledUltralimit",
+     "statement": "For any index set I, ultrafilter 𝒰, pointed metric spaces (X_i,o_i) and reals s_i: admissible families have |s_i| d(x_i,o_i) bounded on a member of 𝒰; ρ(x,y) = 𝒰-lim |s_i| d(x_i,y_i); X_𝒰 is the separation quotient. (a) ρ is a pseudometric and X_𝒰 a metric space; families agreeing on a member of 𝒰 coincide. (b) If every X_i is complete, X_𝒰 is complete, for every ultrafilter.",
+     "hypotheses": [
+      "I any type",
+      "𝒰 any ultrafilter",
+      "(b) X_i complete"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MU/CAT0Ultralimits/SeparationQuotientMetricSpace.lean; MU/CAT0Ultralimits/CompleteSpace.lean; MU/CAT0Ultralimits/MkCongr2.lean"
+     },
+     "prerequisites": [
+      "mathlib:Ultrafilter",
+      "mathlib:SeparationQuotient",
+      "mathlib:SeparationQuotient.instMetricSpace",
+      "mathlib:isCompact_iff_ultrafilter_le_nhds",
+      "mathlib:tendsto_nhds_limUnder",
+      "mathlib:Metric.complete_of_convergent_controlled_sequences"
+     ],
+     "api": [
+      {
+       "name": "RescaledUltralimit.Admissible",
+       "role": "definition",
+       "statement": "Admissible families."
+      },
+      {
+       "name": "RescaledUltralimit",
+       "role": "construction",
+       "statement": "The separation quotient of admissible families for ρ."
+      },
+      {
+       "name": "RescaledUltralimit.dist_mk",
+       "role": "lemma",
+       "statement": "dist [x] [y] = 𝒰-lim |s_i| d(x_i, y_i)."
+      },
+      {
+       "name": "RescaledUltralimit.completeSpace",
+       "role": "theorem",
+       "statement": "Completeness for every ultrafilter."
+      }
+     ],
+     "tests": [
+      {
+       "name": "principal",
+       "kind": "compatibility",
+       "statement": "Principal at i₀, s = 1: X_(i₀); X_(i₀) = ℚ shows factor completeness is needed."
+      },
+      {
+       "name": "asymptotic_cone_line",
+       "kind": "computation",
+       "statement": "X_i = ℝ, s_i = 1/i, nonprincipal: ℝ."
+      },
+      {
+       "name": "zero_scales",
+       "kind": "degenerate",
+       "statement": "s_i = 0 on a member: one point."
+      },
+      {
+       "name": "base_ultraproduct",
+       "kind": "compatibility",
+       "statement": "Base 11.4 metric (L, rd) = ultralimit with s_i = 1, o_i = ⊥."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "RescaledUltralimit.isCATZeroSpace",
+     "statement": "(a) If every X_i is Hadamard, X_𝒰 is Hadamard and p_t([x],[y]) = [(p_t(x_i,y_i))]. (b) With cone structures and o_i = 0_i: a·[x] = [(a·x_i)] and [(0_i)] form a cone structure, ‖[x]‖ = 𝒰-lim |s_i|‖x_i‖, ⟨[x],[y]⟩ = 𝒰-lim s_i²⟨x_i,y_i⟩, [x]⊞[y] = [(x_i⊞y_i)].",
+     "hypotheses": [
+      "X_i Hadamard",
+      "(b) cone structures with base points 0_i"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MU/CAT0Ultralimits/MkCongr2.lean; MU/CAT0Ultralimits/CompleteSpace.lean; MU/UltraproductsAndIdempotents/SeparationQuotientZeroSmul.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:4.1",
+      "target:4.2",
+      "target:6.2",
+      "roadmap:CATZeroSpaces §1.1",
+      "roadmap:CATZeroSpaces §2.1"
+     ],
+     "api": [
+      {
+       "name": "RescaledUltralimit.geodesicPoint_mk",
+       "role": "lemma",
+       "statement": "Coordinatewise geodesic points."
+      },
+      {
+       "name": "RescaledUltralimit.isMetricCone",
+       "role": "theorem",
+       "statement": "The coordinatewise cone structure with its norm, pairing and box sum."
+      }
+     ],
+     "tests": [
+      {
+       "name": "euclidean_cone",
+       "kind": "computation",
+       "statement": "Constant ℝⁿ, s_i = 1/i: ℝⁿ with ⊞ = +."
+      },
+      {
+       "name": "tripod_ultrapower",
+       "kind": "compatibility",
+       "statement": "Principal ultrapower of the tripod cone returns it."
+      },
+      {
+       "name": "KL97",
+       "kind": "compatibility",
+       "statement": "κ = 0 case of KL97 Lemma 2.4.4, here for every ultrafilter."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "The cone of L² filtrations",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "L2Filtration.dist_dilate_half_conv",
+     "statement": "For x, y ∈ 𝔉(L) and m = (1/2)·(x ∗ y): (a) d(x,m) = d(m,y) = d(x,y)/2; (b) RHS − LHS of the CN inequality at z equals M(z, x∗y) − M(z,x) − M(z,y); (c) for finite-step x, y, m is a CN point.",
+     "hypotheses": [
+      "L a continuous rank lattice",
+      "(c) x, y finite-step"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/DistIdentity.lean; SS/L2Filtrations/MixedMoment.lean"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.3"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.dist_dilate_half_conv",
+       "role": "lemma",
+       "statement": "(a)."
+      },
+      {
+       "name": "L2Filtration.cn_gap_eq",
+       "role": "lemma",
+       "statement": "(b)."
+      },
+      {
+       "name": "L2Filtration.cn_of_isFiniteStep",
+       "role": "lemma",
+       "statement": "(c)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_lines",
+       "kind": "computation",
+       "statement": "K², x = 1_ℓ₁, y = 1_ℓ₂: m = const_(1/2), d(x,m)² = 1/4; at z = 1_ℓ₃: 1/4 ≤ 3/4, gap 1/2 = m(z)."
+      },
+      {
+       "name": "measure_algebra",
+       "kind": "compatibility",
+       "statement": "m is the filtration of (X+Y)/2; CN is an equality."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "L2Filtration.isCATZeroSpace",
+     "statement": "(a) (𝔉(L), d) is a complete CAT(0) metric space. (b) const_0 and dilation form a cone structure with x ⊞ y = x ∗ y, ⟨x,y⟩ = M(x,y), ‖x‖² = ∫ a² dμ_x.",
+     "hypotheses": [
+      "L a continuous rank lattice"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/DistIdentity.lean; SS/L2Filtrations/TopComapBoundConstData.lean; SS/L2Filtrations/IsClosedMembership.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:4.1",
+      "target:7.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §6.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §6.4"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.isCATZeroSpace",
+       "role": "theorem",
+       "statement": "(a)."
+      },
+      {
+       "name": "L2Filtration.isMetricCone",
+       "role": "theorem",
+       "statement": "The dilation cone structure."
+      },
+      {
+       "name": "L2Filtration.boxSum_eq_conv",
+       "role": "lemma",
+       "statement": "x ⊞ y = x ∗ y."
+      },
+      {
+       "name": "L2Filtration.conePairing_eq_mixedMoment",
+       "role": "lemma",
+       "statement": "⟨x,y⟩ = M(x,y)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "measure_algebra",
+       "kind": "compatibility",
+       "statement": "L²(P) ≅ 𝔉(L): + ↦ ∗, E[XY] ↦ pairing."
+      },
+      {
+       "name": "two_lines",
+       "kind": "computation",
+       "statement": "‖1_ℓ‖² = 1/2, ⟨1_ℓ₁,1_ℓ₂⟩ = 0, 1_ℓ₁ ⊞ 1_ℓ₂ = const_1 of norm² 1."
+      },
+      {
+       "name": "not_hilbert",
+       "kind": "non-example",
+       "statement": "⟨1_ℓ₃, 1_ℓ₁ ⊞ 1_ℓ₂⟩ = 1/2 > 0 + 0."
+      },
+      {
+       "name": "weighted_flags",
+       "kind": "compatibility",
+       "statement": "Kⁿ: d² = (1/n)Σ(λ_i − λ′_i)² in a common adapted basis."
+      },
+      {
+       "name": "total_rank_zero",
+       "kind": "degenerate",
+       "statement": "val(⊤) = 0: one point."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "L2Filtration.mixedMoment_add_le_conv",
+     "statement": "For all x, y, z ∈ 𝔉(L): M(z,x) + M(z,y) ≤ M(z, x ∗ y).",
+     "hypotheses": [
+      "L a continuous rank lattice"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/MixedMoment.lean; SS/L2Filtrations/TopComapBoundConstData.lean"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:7.1",
+      "target:7.2"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.mixedMoment_add_le_conv",
+       "role": "theorem",
+       "statement": "Superadditivity for all filtrations."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_lines",
+       "kind": "computation",
+       "statement": "z = 1_ℓ₃: 0 + 0 < 1/2."
+      },
+      {
+       "name": "measure_algebra",
+       "kind": "compatibility",
+       "statement": "Equality E[ZX] + E[ZY] = E[Z(X+Y)]."
+      },
+      {
+       "name": "not_finite_step",
+       "kind": "computation",
+       "statement": "Lebesgue [0,1], X = ω, Y = ω², Z = X: 1/3 + 1/4 = M(z, x∗y)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Functional calculus and maps of lattices",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "L2Filtration.dist_comp_comp",
+     "statement": "φ, ψ increasing with linear growth. (a) d(φ∘x, ψ∘y)² = ∫(φ(s) − ψ(t))² dν_(x,y), ⟨φ∘x,ψ∘y⟩ = ∫ φ(s)ψ(t) dν_(x,y); (b) K-Lipschitz φ gives a K-Lipschitz map; (c) (φ∘x) ⊞ (ψ∘x) = (φ+ψ)∘x and {φ∘x} is flat; (d) discretisation within δ val(⊤)^(1/2); (e) truncations converge; (f) x ≤ shift_δ y and y ≤ shift_δ x imply d(x,y) ≤ δ val(⊤)^(1/2).",
+     "hypotheses": [
+      "φ, ψ increasing, |φ(a)| ≤ C(1 + |a|)",
+      "δ > 0 in (d), δ ≥ 0 in (f)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/L2Filtrations/MixedMoment.lean; SS/L2Filtrations/IsClosedMembership.lean; SS/FiniteMassSystems/ShiftIsCompl.lean"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:4.4",
+      "target:7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "mathlib:MeasureTheory.tendsto_integral_of_dominated_convergence"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.dist_comp_comp",
+       "role": "lemma",
+       "statement": "(a)."
+      },
+      {
+       "name": "L2Filtration.lipschitzWith_comp",
+       "role": "lemma",
+       "statement": "(b)."
+      },
+      {
+       "name": "L2Filtration.boxSum_comp",
+       "role": "lemma",
+       "statement": "(c), with the flat set of the functional calculus."
+      },
+      {
+       "name": "L2Filtration.dist_discretize_le",
+       "role": "lemma",
+       "statement": "(d)."
+      },
+      {
+       "name": "L2Filtration.tendsto_truncate",
+       "role": "lemma",
+       "statement": "(e)."
+      },
+      {
+       "name": "L2Filtration.dist_le_of_shift_sandwich",
+       "role": "lemma",
+       "statement": "(f)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "measure_algebra",
+       "kind": "compatibility",
+       "statement": "φ∘x = filtration of φ(X)."
+      },
+      {
+       "name": "sharp_sandwich",
+       "kind": "computation",
+       "statement": "const_0, const_δ: d = δ val(⊤)^(1/2)."
+      },
+      {
+       "name": "uniform",
+       "kind": "computation",
+       "statement": "X uniform, δ = 1/n: 1/(3n²) ≤ 1/n²."
+      },
+      {
+       "name": "flat_sector",
+       "kind": "computation",
+       "statement": "x = 1_ℓ: functional calculus ≅ {u ≤ v} with metric ((Δu)² + (Δv)²)/2."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "L2Filtration.map_lipschitz",
+     "statement": "f : L → L′ monotone, val′∘f = val, f(⊤) = ⊤. (a) rel′(fu,fv) ≤ rel(u,v); x ↦ f∘x is 1-Lipschitz, preserves norms, const_0, dilations, does not decrease pairings. (b) If it preserves d(x,y), it preserves x ∗ y. (c) If f preserves ⊓: lattice embedding, isometry preserving ν and ∗, image = filtrations with values in f(L). (d) Rank-preserving morphisms of finite-mass systems and actions by rank-preserving automorphisms act isometrically on 𝔉(Sub(ι)), and Layer 2 applies. (e) Controlled f (constant C): C^(1/2)-Lipschitz.",
+     "hypotheses": [
+      "L, L′ continuous rank lattices",
+      "(e) f(⊥) = ⊥, increments ≤ C"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/DistBound.lean; SS/FiniteMassSystems/ComapSubmodule2.lean; SS/L2Filtrations/MixedMoment.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.3",
+      "target:7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.1"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.lipschitzWith_map",
+       "role": "lemma",
+       "statement": "(a)."
+      },
+      {
+       "name": "L2Filtration.map_conv_of_dist_eq",
+       "role": "lemma",
+       "statement": "(b)."
+      },
+      {
+       "name": "L2Filtration.isometry_map_of_inf",
+       "role": "theorem",
+       "statement": "(c), with the range."
+      },
+      {
+       "name": "FiniteMassSystem.Hom.IsRankPreserving.filtrationIsometry",
+       "role": "construction",
+       "statement": "(d), the induced isometry and action."
+      },
+      {
+       "name": "L2Filtration.lipschitzWith_map_controlled",
+       "role": "lemma",
+       "statement": "(e)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "three_lines",
+       "kind": "non-example",
+       "statement": "Three-point measure algebra → three lines in a plane: d² 2/3 ↦ 0; pairing 1/3 ↦ 2/3."
+      },
+      {
+       "name": "doubling",
+       "kind": "computation",
+       "statement": "U ↦ U × U, C = 2: d² 2 ↦ 4."
+      },
+      {
+       "name": "general_linear",
+       "kind": "compatibility",
+       "statement": "GL(V) acts isometrically on weighted flags of V^ι."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Opposite filtrations",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "L2Filtration.isOpposite_iff",
+     "statement": "x, x′ opposite (x ∗ x′ = const_0). (a) Opposite iff s + t = 0 ν_(x,x′)-a.e. (b) Then μ_x′ is the reflection of μ_x and val(x_a ⊓ x′_(−b)) = μ_x([a,b]). (c) x_a ⊔ x′_(−a) = ⊤, x_a ⊓ x′_(−a) = ⊥ iff μ_x({a}) = 0; x_a and ⨆_(b>−a) x′_b are complements. (d) Complements on a dense set imply opposite.",
+     "hypotheses": [
+      "L a continuous rank lattice"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/ValueEqZero.lean; SS/FiniteMassSystems/ShiftIsCompl.lean; SS/L2Filtrations/TopComapBoundConstData.lean"
+     },
+     "prerequisites": [
+      "target:7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.1",
+      "mathlib:Dense.exists_countable_dense_subset"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.IsOpposite",
+       "role": "definition",
+       "statement": "x ∗ x′ = const_0."
+      },
+      {
+       "name": "L2Filtration.isOpposite_iff_ae",
+       "role": "lemma",
+       "statement": "(a)."
+      },
+      {
+       "name": "L2Filtration.IsOpposite.isCompl",
+       "role": "lemma",
+       "statement": "(c)."
+      },
+      {
+       "name": "L2Filtration.isOpposite_of_isCompl_dense",
+       "role": "lemma",
+       "statement": "(d)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "measure_algebra",
+       "kind": "compatibility",
+       "statement": "Opposite of X is −X; {X = a} null iff P(X = a) = 0."
+      },
+      {
+       "name": "two_lines",
+       "kind": "computation",
+       "statement": "x = 1_ℓ, x′ = shift_(−1) 1_ℓ′: ν = (δ_(1,−1) + δ_(0,0))/2; opposites not unique."
+      },
+      {
+       "name": "same_line",
+       "kind": "non-example",
+       "statement": "ℓ′ = ℓ: ν(Q(1,0)) = 1/2, not opposite."
+      },
+      {
+       "name": "atom",
+       "kind": "computation",
+       "statement": "μ_x({0}) = 1/2 = val(x_0 ⊓ x′_0)."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "L2Filtration.oppositeDefect",
+     "statement": "For opposite x, x′, D(S) = ⟨1_S,x⟩ + ⟨1_S,x′⟩. (a) D ≤ 0, D(⊥) = D(⊤) = 0, D supermodular, D(S) = 0 iff S = (S ⊓ x_a) ⊔ (S ⊓ x′_(−a)) at every non-atom a of μ_x. (b) ⟨z,x⟩ + ⟨z,x′⟩ = ∫ D(z_a) da, zero iff D(z_a) = 0 for every a. (c) Z(D) is an rd-closed sublattice containing ⊥, ⊤. (d) E(x,x′) = filtrations with values in Z(D), with (z∗x)∗x′ = z, d(z∗x, w∗x) = d(z,w), M(z, w∗x) = M(z,w) + M(z,x) there.",
+     "hypotheses": [
+      "x, x′ opposite"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/ShiftConst.lean; SS/CAT0Geometry/BoxMatrixIdentityEq.lean; SS/FiniteMassSystems/ShiftIsCompl.lean; SS/L2Filtrations/TopComapBoundConstData.lean"
+     },
+     "prerequisites": [
+      "target:4.5",
+      "target:7.2",
+      "target:9.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1",
+      "mathlib:MeasureTheory.Measure.countable_meas_pos_of_disjoint_iUnion"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.oppositeDefect",
+       "role": "definition",
+       "statement": "D."
+      },
+      {
+       "name": "L2Filtration.oppositeDefect_eq_zero_iff",
+       "role": "lemma",
+       "statement": "(a)."
+      },
+      {
+       "name": "L2Filtration.mixedMoment_add_eq_integral",
+       "role": "lemma",
+       "statement": "(b)."
+      },
+      {
+       "name": "L2Filtration.cancelSet_eq",
+       "role": "theorem",
+       "statement": "(c), (d)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_lines",
+       "kind": "computation",
+       "statement": "D(ℓ) = D(ℓ′) = 0, D(ℓ″) = −1/2, Z(D) = {0, ℓ, ℓ′, K²}."
+      },
+      {
+       "name": "measure_algebra",
+       "kind": "degenerate",
+       "statement": "D ≡ 0 in a distributive lattice."
+      },
+      {
+       "name": "translation",
+       "kind": "computation",
+       "statement": "1_ℓ′ ∗ 1_ℓ = const_1, const_1 ∗ x′ = 1_ℓ′."
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "L2Filtration.exists_flatSet_of_compatible",
+     "statement": "For opposite pairs (x_j, x′_j) with every D_j vanishing on every value of every x_k, x′_k, there is a flat set K ∋ x_j, x′_j whose members have values in the closed sublattice ⋂ Z(D_j), with ⟨z,x_j⟩ + ⟨z,x′_j⟩ = 0 on K.",
+     "hypotheses": [
+      "opposite pairs indexed by any J"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/FiniteMassSystems/ExistsTopComapBound.lean; SS/L2Filtrations/TopComapBoundConstData.lean"
+     },
+     "prerequisites": [
+      "target:4.6",
+      "target:9.2"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.exists_flatSet_of_compatible",
+       "role": "theorem",
+       "statement": "The lattice form of 4.6."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_pair",
+       "kind": "computation",
+       "statement": "K² pair: K contains constants and 1_ℓ′; values in {0, ℓ, ℓ′, K²}; ⟨1_ℓ, 1_ℓ ⊞ 1_ℓ′⟩ = 1/2."
+      },
+      {
+       "name": "incompatible",
+       "kind": "non-example",
+       "statement": "A second pair through ℓ″ has D(ℓ″) = −1/2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Slope maximisers and the canonical filtration",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "L2Filtration.slope_le_level",
+     "statement": "⟨1_S,x⟩ − a val(S) ≤ ⟨1_(x_a),x⟩ − a val(x_a), with equality iff ⨆_(b>a) x_b ≤ S ≤ x_a; x_a is the unique maximiser when μ_x({a}) = 0.",
+     "hypotheses": [
+      "x ∈ 𝔉(L)",
+      "a ∈ ℝ",
+      "S ∈ L"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/MaxBound.lean; SS/FiniteMassSystems/ShiftIsCompl.lean"
+     },
+     "prerequisites": [
+      "target:7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1"
+     ],
+     "api": [
+      {
+       "name": "L2Filtration.slope_le_level",
+       "role": "theorem",
+       "statement": "The inequality and its equality case."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_lines",
+       "kind": "computation",
+       "statement": "x = 1_ℓ, a = 1/2: values 0, 1/4, −1/4, 0, maximised at ℓ."
+      },
+      {
+       "name": "atom",
+       "kind": "computation",
+       "statement": "a = 1: maximisers 0 and ℓ, value 0."
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "exists_isMaxOn_slope",
+     "statement": "P ⊆ L sublattice ∋ ⊥, ⊤; deg supermodular on P, bounded above on P, closed. f(a) = sup_P (deg − a val). (a) f finite, convex, decreasing; F_a attains f(a). (b) Maximisers form an rd-closed sublattice with greatest element h_a; unique where f is differentiable. (c) S max at a < b, T max at b: S ⊔ T max at a, S ⊓ T max at b; h_b ≤ h_a. (d) h_a → ⊤ (a → −∞), h_a → ⊥ and f(a) → deg(⊥) (a → ∞).",
+     "hypotheses": [
+      "P sublattice with ⊥, ⊤",
+      "deg supermodular, bounded above, closed on P"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P/CellFunctionalCalculus/SlopeMaximisers/IioBotMem.lean; SS/CAT0Geometry/FilterEqLim.lean"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "mathlib:Monotone.ae_differentiableAt",
+      "mathlib:ConvexOn.continuousOn"
+     ],
+     "api": [
+      {
+       "name": "IsClosedDegree",
+       "role": "definition",
+       "statement": "The closedness hypothesis."
+      },
+      {
+       "name": "exists_isMaxOn_slope",
+       "role": "theorem",
+       "statement": "(a)."
+      },
+      {
+       "name": "greatestSlopeMaximiser",
+       "role": "construction",
+       "statement": "h_a."
+      },
+      {
+       "name": "greatestSlopeMaximiser_antitone",
+       "role": "lemma",
+       "statement": "(c)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_degree",
+       "kind": "computation",
+       "statement": "deg = 0: f(a) = max(0, −a val(⊤)), h_a = ⊤ for a ≤ 0, ⊥ after."
+      },
+      {
+       "name": "not_closed",
+       "kind": "non-example",
+       "statement": "Chain [0,1], deg = u on [0,1), deg(1) = 0: sup 1 not attained."
+      },
+      {
+       "name": "kink",
+       "kind": "degenerate",
+       "statement": "deg = c·val: every S maximises at a = c."
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "existsUnique_canonicalFiltration",
+     "statement": "P, deg as in 10.2 with deg(⊥) = 0 and ID_deg(y) ≤ B‖y‖ for finite-step y with values in P. (a) deg(S) ≤ B val(S)^(1/2) on P. (b) Exactly one h ∈ 𝔉(L) with deg ≤ ⟨1_·,h⟩ on P, h_a ∈ P and deg(h_a) = ⟨1_(h_a),h⟩, deg(⊤) = m(h); its values are the greatest maximisers and f(b) = ∫_b^∞ val(h_a) da. (c) ‖h‖ ≤ max(B,0); conversely h gives the bound with B = ‖h‖; admissible B ≥ 0 when val(⊤) > 0.",
+     "hypotheses": [
+      "P sublattice with ⊥, ⊤",
+      "deg supermodular and closed on P, deg(⊥) = 0",
+      "the integral bound with constant B"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/FilterEqLim.lean; SS/CAT0Geometry/MaxBound.lean; P/CellFunctionalCalculus/SlopeMaximisers/IioBotMem.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:7.2",
+      "target:10.1",
+      "target:10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1",
+      "mathlib:MeasureTheory.lintegral_iSup",
+      "mathlib:AntitoneOn.integral_le_sum",
+      "mathlib:AntitoneOn.sum_le_integral"
+     ],
+     "api": [
+      {
+       "name": "canonicalFiltration",
+       "role": "construction",
+       "statement": "h, with h_a the greatest slope maximiser."
+      },
+      {
+       "name": "canonicalFiltration_spec",
+       "role": "theorem",
+       "statement": "The three properties."
+      },
+      {
+       "name": "canonicalFiltration_unique",
+       "role": "theorem",
+       "statement": "Uniqueness."
+      },
+      {
+       "name": "norm_canonicalFiltration_le",
+       "role": "lemma",
+       "statement": "‖h‖ ≤ max(B, 0) and minimality."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_degree",
+       "kind": "degenerate",
+       "statement": "deg = 0, B = 0: h = const_0."
+      },
+      {
+       "name": "modular_degree",
+       "kind": "computation",
+       "statement": "deg = c·val: h = const_c, ‖h‖ = |c| val(⊤)^(1/2)."
+      },
+      {
+       "name": "rank_two",
+       "kind": "computation",
+       "statement": "K², deg(ℓ₀) = 1, other lines −1: h = K², ℓ₀, 0 with jumps −2, 2; m(h) = 0; ‖h‖ = 2."
+      },
+      {
+       "name": "bound_needed",
+       "kind": "non-example",
+       "statement": "Chain [0,1], deg = u^(1/2): h_a = 1/(4a²) for a ≥ 1/2, not L²."
+      }
+     ]
+    },
+    {
+     "id": "10.4",
+     "kind": "theorem",
+     "name": "existsUnique_canonicalFiltration_ereal",
+     "statement": "deg : L → [−∞,∞) with deg(⊥) = 0, deg(⊤) > −∞, supermodular on L, upper semicontinuous for rd, and the bound for finite-step y with finite-degree values. With P = {deg > −∞}, the h of 10.3 satisfies deg ≤ ⟨1_·,h⟩ on L, deg(h_a) = ⟨1_(h_a),h⟩ finite, ‖h‖ ≤ max(B,0), deg(⊤) = m(h).",
+     "hypotheses": [
+      "deg with values in [−∞, ∞)",
+      "upper semicontinuous"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SS/CAT0Geometry/FilterEqLim.lean; SS/CAT0Geometry/PolynomialMvPolynomial.lean"
+     },
+     "prerequisites": [
+      "target:10.3"
+     ],
+     "api": [
+      {
+       "name": "existsUnique_canonicalFiltration_ereal",
+       "role": "theorem",
+       "statement": "Reduction to 10.3."
+      }
+     ],
+     "tests": [
+      {
+       "name": "restricted",
+       "kind": "computation",
+       "statement": "−∞ off {0, ℓ₀, K²}: the h of 10.3."
+      },
+      {
+       "name": "not_usc",
+       "kind": "non-example",
+       "statement": "Chain with deg = u on [0,1/2), −∞ on [1/2,1), deg(1) = 0: F_0 does not attain 1/2."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "§1.3",
+    "§1.4",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§5.1",
+    "§5.3",
+    "§6.2",
+    "§6.4",
+    "§7.1",
+    "§7.2",
+    "§8.1",
+    "§8.3",
+    "§10.3",
+    "§11.4",
+    "§12.1"
+   ],
+   "what": "The parent design, not yet in the merge order: continuous rank lattices, L² filtrations and their reparametrisations, joint rank measures and moments, the distance, completeness and density, convolution, integrated degrees and their superadditivity, distinguished lattices of finite-mass systems, ultraproducts of lattices (Checks of 6.2) and rank-preserving morphisms. This roadmap must follow it in the merge order."
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§2.1",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§4.1",
+    "§4.2",
+    "§6.1"
+   ],
+   "what": "The midpoint characterisation, Reshetnyak's and the quadrilateral inequality, Busemann convexity, convex sets, minimisers with the variance inequality, projections with Pythagoras and the 1-Lipschitz remark, barycentre bounds, circumcentres and the fixed point theorem, binary L² products. On main, earlier in the merge order."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "CATZeroSpaces",
+   "what": "A continuation (boundary at infinity, laws of large numbers) could cite 2.1–2.3, 3.1, Layer 4, Layer 5 and Layer 6, which carry no lattice hypothesis."
+  },
+  {
+   "roadmap": "SlopesOfHermitianVectorBundles",
+   "what": "Comparison only: its §§3.1–3.3 are finite-dimensional Harder–Narasimhan filtrations, of which 10.3 is the lattice form; it precedes this roadmap and does not consume it."
+  },
+  {
+   "roadmap": "DiophantineApproximationAndTranscendence",
+   "what": "Comparison only: §2.5 (subspace weights) is a finite-dimensional form of 10.3; it does not consume this roadmap."
+  }
+ ],
+ "gaps": []
+}
