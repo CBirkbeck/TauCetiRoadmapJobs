@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VonNeumannAlgebras~71",
+  "head": "3d2c188e84eb437505c422629fc79dbea9b607e2",
+  "pr": 6704,
+  "folder": "VonNeumannAlgebras",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 19 changed lines since e6904e6: the previous C01, C02 and C04 are repaired, C03 and N01 carried (untouched text); the six Tau Ceti declarations the change names opened at the pin and their hypotheses compared; the changed hypothesis and the adjoint law recomputed on S¹, ℝ, S₃, ℤ/2; BanachAlgebras §§7.2–7.3 resolved on main; title and description read against the head and against #3027's head, no correction; seeded sample lies outside the change; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry warnings only; Barnes 1980 and Goodman–de la Harpe–Jones not readable.",
+  "text": "1381a6f1023bc85d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3d2c188e84eb437505c422629fc79dbea9b607e2",
+   "head": "ffac6c45cb453f01a83872e4c78750940462fc7d",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "VonNeumannAlgebras"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "f3790a3d73521070",
+   "to": "1381a6f1023bc85d"
+  }
+ }
+}
