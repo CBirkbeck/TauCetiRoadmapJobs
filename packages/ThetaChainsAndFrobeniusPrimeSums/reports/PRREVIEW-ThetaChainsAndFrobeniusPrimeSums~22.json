@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaChainsAndFrobeniusPrimeSums~22",
+  "head": "d76762b4a1946bd435846adbb42f87934aa0d956",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/ThetaChainsAndFrobeniusPrimeSums",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 2eed295. Recomputed the corrected U_F of 10.4 as the sum of the four brackets of its route (9.1 (d), GluedTargetAndDivisionInequality 8.23 (a) and (b), 9.4 (c), E7) and the bound U_F <= C(12y+5)E+1 <= 13CyE+1 in the route of 10.5 (needs y >= 5; hypotheses give y >= 400); conclusion of 10.5 unchanged. Seeded sample: 10.4 and 10.5 checked in the changed text; the rest untouched. Nine supplier citations resolved on main. Dependency check: 0 problems. Suggested.lean unchanged, elaborates with only the two sorry warnings. Automatic checks all passed. Description matches the head. One format note on untouched text (Gross uncited in References).",
+  "text": "23ae279659e0949a",
+  "supplier_gaps": "add"
+ }
+}
