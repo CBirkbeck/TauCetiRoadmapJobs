@@ -1,0 +1,39 @@
+{
+  "additions": [
+    {
+      "slug": "segre-class-of-cone",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 5: intersection theory and Riemann–Roch",
+      "id": "5.14",
+      "title": "Segre classes of cones and of closed subschemes"
+    },
+    {
+      "slug": "good-moduli-space",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 1: descent, algebraic spaces and stacks",
+      "id": "1.33",
+      "title": "Good moduli spaces"
+    },
+    {
+      "slug": "analytic-constructible-complexes",
+      "supplier": "MixedHodgeModulesAndIrregularHodgeTheory",
+      "layer": "Layer 1: Betti constructibility and regular Riemann–Hilbert",
+      "id": "1.6",
+      "title": "Analytically constructible complexes on complex analytic spaces"
+    },
+    {
+      "slug": "betti-descent-smooth-surjections",
+      "supplier": "EtaleHomotopyTypes",
+      "layer": "Layer 5: Betti realization and analytic descent",
+      "id": "5.4",
+      "title": "Betti descent for smooth surjections onto separated schemes"
+    },
+    {
+      "slug": "flat-pullback-borel-moore",
+      "supplier": "MixedHodgeModulesAndIrregularHodgeTheory",
+      "layer": "Layer 1: Betti constructibility and regular Riemann–Hilbert",
+      "id": "1.7",
+      "title": "Flat pullback on Borel–Moore homology"
+    }
+  ]
+}
