@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SubcriticalBooleanPercolation~2",
+  "head": "42aab534d3e957d7219b00a7552499948d26bb04",
+  "pr": 6620,
+  "folder": "SubcriticalBooleanPercolation",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 108 changed lines since 3fd91dc. Checked: the previous C01, C02, N01, N02 are repaired (N03, N04 were offers, carried as format notes); every changed passage recomputed (1.1 support example, 2.3 event {A > a} for a < 0, 3.1 stationarity and measurability of G(x, α) against the Lean RenormEvent, 3.3 control at d = 0, the hypotheses of 3.2 in the route of 4.5, the connection indicator in Prior formalization); changed locators read in the text (GT18 p. 6, LP Theorem 16.4 p. 169); SpatialPointProcessFoundations §§5.1, 5.2, 6.1 and RandomClosedSetsAndBooleanModels §4.1 resolved on main; Suggested.lean unchanged and elaborates with sorry the only warning (13); automatic checks all passed; depcheck 0 problems; no change outside the folder; title and description agree with the head.",
+  "text": "e1a4e964e4188d3b",
+  "supplier_gaps": "add"
+ }
+}
