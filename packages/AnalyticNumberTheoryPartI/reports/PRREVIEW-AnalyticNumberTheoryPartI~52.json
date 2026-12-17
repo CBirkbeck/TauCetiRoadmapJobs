@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartI~52",
+  "head": "abaf36a7882c3d56fa76388495e9b85cd8350eda",
+  "pr": 6714,
+  "folder": "AnalyticNumberTheoryPartI",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 6 changed lines since 4600424. Checked the sentence added to §2.7 and the Needs lines of §§2.7 and 2.17a against ClassFieldTheory §11.3 at this head (7 supplier citations resolved); computed the factorization and residue quotient for Q(i)/Q, Q(sqrt(-3))/Q and Q(zeta_8)/Q(sqrt 2); Tsimerman p. 384 read; none of the 15 sampled targets lies in changed or affected text; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 63 sorry warnings only. One small correction (finite part of the conductor in §2.7), two format notes.",
+  "text": "a890c2a9dda797dc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "abaf36a7882c3d56fa76388495e9b85cd8350eda",
+   "head": "ad7be0dc0899b5d67a16c7a75712dd995f999d6b",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "AnalyticNumberTheoryPartI"
+   ],
+   "corrections": true
+  }
+ }
+}
