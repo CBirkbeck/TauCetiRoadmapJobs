@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ShimuraCompactifications~26",
+  "head": "1fc8d0f4efda64b98cbd628a74b8d7cc8e5fd848",
+  "pr": 4856,
+  "folder": "ShimuraCompactifications",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 236 changed lines since b7f7393. Checked sections 7.35 and 7.36 (statements, routes, Checks, with computed instances), every added list line, 28 supplier citations resolved at this head, 12 MP19 locators and 2 Stacks tags against the text, the record against the merge base, the pull request's text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with one sorry warning. The change is line for line the one the previous review read, apart from the merge of main. Seeded sample lies in untouched text. D01 stands; D02 resolved by the merge of main.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: ShimuraVarietiesPartII's README, line 1474 (unchanged at the pull request's tip `9a2c997`), should restate §7.36(c) as it stands: the bijections are over the completions `O_{F_w}` and `O_Ĕ`, with",
+    "where": "ShimuraVarietiesPartII's supplier-contract paragraph on ShimuraCompactifications §7.36",
+    "raised": "PRREVIEW-ShimuraCompactifications~14"
+   }
+  ],
+  "text": "949b6d0d3446a238",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1fc8d0f4efda64b98cbd628a74b8d7cc8e5fd848",
+   "head": "1fc8d0f4efda64b98cbd628a74b8d7cc8e5fd848",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
