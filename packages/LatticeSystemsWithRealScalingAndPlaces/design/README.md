@@ -1,6 +1,6 @@
 # Roadmap: lattice systems with a real scaling, and places
 
-**Summary.** A shift lattice is a real-valued lattice L (a lattice with a modular, strictly monotone rank val) with a real flow of order automorphisms shift_s that raises val by s times a constant rank, and a base point o with o ≤ shift_s(o) for s ≥ 0. Its L² points are the F with F ≤ shift_s(F) for s ≥ 0 whose relative ranks to the shifted base are square-integrable in the shift parameter. This roadmap builds their geometry, the submodule systems over a commutative ring R that carry such a flow, and maps from filtrations into that geometry.
+**Summary.** A shift lattice is a real-valued lattice L (a lattice with a modular, strictly monotone rank val, under which every monotone sequence with bounded val has a bound at which val is the limit) with a real flow of order automorphisms shift_s that raises val by s times a constant rank, and a base point o with o ≤ shift_s(o) for s ≥ 0. Its L² points are the F with F ≤ shift_s(F) for s ≥ 0 whose relative ranks to the shifted base are square-integrable in the shift parameter. This roadmap builds their geometry, the submodule systems over a commutative ring R that carry such a flow, and maps from filtrations into that geometry.
 
 The headline statements:
 
@@ -27,9 +27,9 @@ Layers 1–2 are the geometry of shift lattices, Layers 3–10 the systems, and 
 - **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of ContinuousRankLatticesAndFiltrations and CATZeroSpaces, and earlier sections, except where a section names the step that carries the difficulty and outlines it: 2.1(b) (the grid estimate), 10.1 (the closedness of the image and the limits of decreasing towers), 13.3(a), (b) (the finiteness bookkeeping in the limit comparisons) and 13.5 (the local identity).
 - **Sources.** AAC26 locates statements, in the folder projects/11-abc-roth-subspace-class-groups/src/ unless a locator names project 14, with these abbreviations: SS = P/Framework/SubmoduleSystems, CG = SS/CAT0Geometry, LSD = SS/LatticeSystemsAndDegrees, FMS = SS/FiniteMassSystems, SRI = P/Framework/GaussianModels/StepRankIntegrals, FH = P/Framework/ArakelovDegreeBounds/FiltrationHeights, TFR = P/Framework/GaussianModelRealization/TaggedFunctionalRealization, GBE = P/GaloisGaussianGeometry/BaseGeometryExistence. The terminology (shift lattices, L² points, lattice and closed systems, places) is the source's; none of its machine-made identifiers is used, and the statements here are self-contained.
 
-**Numbering of the filed statement.** The statement this roadmap was planned from numbers its material §§1–12; its consumers cite those numbers. They correspond to the sections here as follows.
+**Numbering used by the planned consumers.** The planned roadmaps RealisationOfMatrixRankFunctionalsPartII and EntropyProfilesAndGaussianModelsPartII would cite this roadmap by the numbers §§1–12 in the left column, the consumers' numbering. They correspond to the sections here as follows.
 
-| Filed | Here |
+| Consumers' numbering | Here |
 | --- | --- |
 | §1 (definitions, (a)) | 1.1, 1.2 |
 | §1(b) | 1.3 |
@@ -183,10 +183,11 @@ Route:
 **Checks.**
 
 - *Euclidean space.* (a) is an equality: (max(f, g) − h)² + (min(f, g) − h)² = (f − h)² + (g − h)² in each coordinate.
-- *The base must be preserved.* On the flow in one direction of 1.1, the swap (a, b) ↦ (b, a) preserves ⊓, val and the base, but not the shifts; it sends the L² point (1, 0) to (0, 1), which is not an L² point.
+- *The shifts must be preserved.* On the flow in one direction of 1.1, the swap (a, b) ↦ (b, a) preserves ⊓, val and the base, but not the shifts; it sends the L² point (1, 0) to (0, 1), which is not an L² point.
+- *The base must be preserved.* On the same lattice, f(a, b) = (a + 1, b − 1) preserves ⊓, val and every shift, but moves the base to (1, −1); it sends the L² point (0, 0) to (1, −1), which is not an L² point.
 - *A morphism.* a ↦ (a, 0) from ℝ, with val the identity, rank 1 and shift_s(a) = a + s, to the flow in one direction preserves all four structures, and it is an isometry onto the L² points.
 
-(AAC26, CG/L2Point.lean for (b), CG/AddBound2.lean and CG/SubmoduleEqTop.lean for (a).)
+(AAC26, CG/L2Point.lean for (b), CG/SubmoduleEqTop.lean for (a).)
 
 ### Examples
 
@@ -222,7 +223,7 @@ Route:
 - *Euclidean space.* In ℝⁿ, P_s = min(F + τs, G − (1 − τ)s) coordinatewise, maximal at s = G_i − F_i in coordinate i. So M_τ = (1 − τ)F + τG, and (b) is the parallelogram identity, with equality.
 - *Comparable points.* If F ≤ G in the flow in one direction of 1.1, say F = (a, 0) and G = (a′, 0) with a ≤ a′, then M_τ = ((1 − τ)a + τa′, 0).
 
-(AAC26, CG/IsLUBLeDist.lean for (a) and the assembly of (b), CG/OfApply.lean for grid joins, CG/AddBound2.lean for the grid estimate, CG/IntegralIdentityIdentity.lean for the mean-value lemma.)
+(AAC26, CG/IsLUBLeDist.lean for (a) and the assembly of (b), CG/OfApply.lean for grid joins and the stepwise bound of the grid estimate, CG/AddBound2.lean for the telescoping mean-value lemma that completes it.)
 
 ### 2.2 The L² points form a Hadamard space
 
@@ -239,10 +240,10 @@ Route:
 **Checks.**
 
 - *Euclidean space.* The L² points of ℝⁿ form Euclidean space, a Hadamard space whose geodesics are affine segments.
-- *Shift lines.* For an L² point F, s ↦ shift_s(F) satisfies d(shift_s F, shift_t F) = rank^(1/2)·abs(s − t) by 1.4(c). So it is a geodesic line when rank > 0, and its range is a convex set (CATZeroSpaces 3.1, Checks).
+- *Shift lines.* For an L² point F, s ↦ shift_s(F) satisfies d(shift_s F, shift_t F) = rank^(1/2)·abs(s − t) by 1.4(c). So it has speed rank^(1/2): when rank > 0, s ↦ shift_(s·rank^(−1/2))(F) is a geodesic line, an isometry from ℝ to the L² points, and its range is a convex set (CATZeroSpaces 3.1, Checks).
 - *The space is not flat.* In the L² filtrations of K² with normalised dimension (2.4), take three distinct lines, F = 1_(ℓ₁), G = 1_(ℓ₂) and H = 1_(ℓ₃). Then M_(1/2) = const_(1/2) (2.4, Checks), d(H, M_(1/2))² = 1/4, and the right side of 2.1(b) is 1/2 + 1/2 − 1/4 = 3/4. In Euclidean space the two sides are equal.
 
-(AAC26, CG/IsLUBLeDist.lean, CG/InstCompleteSpaceSub.lean, CG/SubmoduleEqTop.lean.)
+(AAC26, CG/IntegralIdentityIdentity.lean for the CAT(0) property and for M_τ as the geodesic point, CG/InstCompleteSpaceSub.lean for completeness, CG/IsLUBLeDist.lean, CG/SubmoduleEqTop.lean.)
 
 ### 2.3 The rank along geodesics and its level sets
 
@@ -261,7 +262,7 @@ Route:
 - *Euclidean space.* The level sets are the affine hyperplanes of constant coordinate sum.
 - *Rank 0.* The space of L² points is the single point o, with val 0, and the level set at c ≠ 0 is empty.
 
-(AAC26, CG/IsLUBLeDist.lean, CG/IsClosedConvexNonempty.lean.)
+(AAC26, CG/IntegralIdentityIdentity.lean for (a) and for the level sets, which it assumes nonempty; the sublevel sets and the nonemptiness for rank > 0 are added here by the route above.)
 
 ### 2.4 Example: the filtrations of a continuous rank lattice
 
@@ -284,7 +285,7 @@ Route:
 - *Two lines.* In K² with normalised dimension, d(1_(ℓ₁), 1_(ℓ₂))² = 1, and the midpoint of 1_(ℓ₁) and 1_(ℓ₂) is the least upper bound of the shifted meets. For s > 0 the meet is ⊤ up to −s/2, ℓ₂ on (−s/2, min(s/2, 1 − s/2)] and 0 after, and symmetrically with ℓ₁ for s < 0. So the join over s is ⊤ on (−∞, 1/2] and 0 after, which is const_(1/2). Its squared distance to each end is (1/2)·(1/2)² + (1/2)·(1/2)² = 1/4, so the distance is 1/2, half of d(1_(ℓ₁), 1_(ℓ₂)) = 1.
 - *Non-L² elements.* Take 𝔏 = [0, 1] with val the identity and y_a = 1 − F(a) for a distribution function F with density proportional to abs(a)^(−3) for abs(a) ≥ 1, made left-continuous. Then y ∈ L_𝔏, since the first moment is finite, but y is not an L² point, since the second moment is infinite.
 
-(AAC26, CG/L2Point.lean for the shift-lattice structure; the identification with L² filtrations is checked against ContinuousRankLatticesAndFiltrations 3.1 and 5.1.)
+(No source: the source treats abstract shift lattices only. The identification with L² filtrations is checked against ContinuousRankLatticesAndFiltrations 3.1 and 5.1.)
 
 ### Examples
 
@@ -420,7 +421,7 @@ Only the values of scale on closed subspaces enter the statements below.
 Let S be closed in ι coordinates.
 
 - S is *pure* if S ⊆ o^ι and S ∩ scale_t(o^ι) = scale_t(S) for all t ≥ 0. For every closed S ⊆ o^ι, the *local rank* is lr(S) = rel(S, scale_1(o^ι)); it is mostly used for pure S.
-- For S ⊆ o^ι: N_S(φ) = rel(S, scale_φ(o^ι)) for φ ≥ 0; the *rate* rate(S) = rel(S, scale_1(S)); and the *saturation* sat(S), the least closed upper bound of the family o^ι ∩ scale_(−t)(S), t ≥ 0 (it exists by 5.4).
+- For S ⊆ o^ι: N_S(φ) = rel(S, scale_φ(o^ι)) for φ ≥ 0; the *rate* rate(S) = rel(S, scale_1(S)), a formula that defines the rate of every closed S; and the *saturation* sat(S), the least closed upper bound of the family o^ι ∩ scale_(−t)(S), t ≥ 0 (it exists by 5.4).
 - *Scalar conditions.* Let v be a function from the nonzero integers to ℝ with v(qq′) = v(q) + v(q′). A closed system satisfies the *v-scalar condition* if q·S = scale_(v(q))(S) for every closed S and every integer q ≠ 0, where q acts through ℤ → R. The *scalar condition at a prime ℓ* is the case v = v_ℓ, the ℓ-adic valuation (Mathlib `padicValInt`), and the *trivial scalar condition* is the case v = 0.
 
 Statement: if a closed system satisfies the v-scalar condition, then v(1) = v(−1) = 0 and v(q) ≥ 0 for every q ≠ 0.
@@ -535,6 +536,7 @@ Let S, S′ ⊆ o^ι.
 - (a) N_S is finite, increasing, continuous and convex on [0, ∞), with N_S(φ) ≤ φ·card ι.
 - (b) rel(S, scale_t S) = t·rate(S) for t ≥ 0, rate(S) ≤ card ι, and N_S(φ + t) − N_S(φ) increases to t·rate(S) as φ → ∞. In particular N_S(φ)/φ → rate(S) and N_S(φ) ≤ φ·rate(S).
 - (c) rate is increasing, rate(S + S′) + rate(S ∩ S′) = rate(S) + rate(S′), and rate(S) = rate(gS) + rate(S ∩ ker g).
+- (d) rate(scale_t S) = rate(S) for every closed S and real t. So the bound rate ≤ card ι and (c) hold for closed S, S′ ⊆ scale_(−t)(o^ι), for every real t.
 
 Route:
 
@@ -542,6 +544,7 @@ Route:
 - (a) Increasing increments of size at most t·card ι give continuity and convexity.
 - (b) The first step gives rel(S, scale_t S) ≤ t·card ι. Additivity in t comes from (iii) for scale_(a+b)(S) ⊆ scale_a(S) ⊆ S and 4.4(c), and an additive increasing function on [0, ∞) is linear. Increments converging to t·rate(S) give the limit of N_S(φ)/φ, and increasing increments give the bound.
 - (c) Monotonicity: the increment rel(S ∩ scale_φ o^ι, scale_(φ+t) o^ι) increases with S. Modularity: for distinguished B ⊆ A and B′ ⊆ A′, rel(A + A′, B + B′) + rel(A ∩ A′, B ∩ B′) = rel(A, B) + rel(A′, B′) in [0, ∞], by axiom (iii) along B + B′ ⊆ A + B′ ⊆ A + A′ and the modular law for submodules. Apply it to scale_1(S) ⊆ S and scale_1(S′) ⊆ S′ with 4.4(b). Rank–nullity: 3.3(a) for scale_1(S) ⊆ S, with g·scale_1(S) = scale_1(gS) and scale_1(S) ∩ ker g = scale_1(S ∩ ker g) by 4.4(b).
+- (d) scale_t commutes with scale_1 and preserves rel on closed subspaces (4.4(a), (c)), so rel(scale_t S, scale_1(scale_t S)) = rel(S, scale_1 S). For S ⊆ scale_(−t)(o^ι), scale_t(S) ⊆ o^ι, and scale_t commutes with +, ∩, images and kernels (4.4(b)), which carries the bound and (c) over.
 
 *Needs:* 3.3, 4.1–4.4; ContinuousRankLatticesAndFiltrations 10.1; Mathlib `ConvexOn`.
 
@@ -587,7 +590,7 @@ Let S, S′ ⊆ o^ι.
 
 Route:
 
-- (a) Existence is 5.1(b) for the increasing family D_t = o^ι ∩ scale_(−t)(S), bounded by o^ι, and D_0 = S. For pure P ⊇ S, D_t ⊆ o^ι ∩ scale_(−t)(P) = P. *Purity.* For n ≥ 0 the modular law gives trunc_n(o^ι ∩ X) = o^ι ∩ trunc_n(X). By 5.1(c) and the distributivity of meets over directed least upper bounds in L(ι) (the route of ContinuousRankLatticesAndFiltrations 1.3(d), which uses only 1.2(c) and 1.3(b) there), trunc_n(o^ι ∩ scale_(−t) sat S) is the least upper bound of the trunc_n(D_(t+u)), u ≥ 0, which is trunc_n(sat S). So o^ι ∩ scale_(−t)(sat S) = sat(S), which is purity after applying scale_t. *Local rank.* rate(D_t) = rate(S): by modularity, rate(o^ι ∩ X) + rate(o^ι + X) = rate(o^ι) + rate(X) for X = scale_(−t)(S), where rate(o^ι + X) = card ι because o^ι ⊆ o^ι + X ⊆ scale_(−t)(o^ι) (the rate of a closed subspace of scale_(−t)(o^ι) is defined by scaling). So lr(sat S) = rate(sat S) ≥ rate(S). Conversely N_(sat S)(φ) ≤ rel(sat S, trunc_φ D_t) + N_(D_t)(φ), whose first term tends to 0 by 5.1(b) and whose second is at most φ·rate(S) by 5.2(b).
+- (a) Existence is 5.1(b) for the increasing family D_t = o^ι ∩ scale_(−t)(S), bounded by o^ι, and D_0 = S. For pure P ⊇ S, D_t ⊆ o^ι ∩ scale_(−t)(P) = P. *Purity.* For n ≥ 0 the modular law gives trunc_n(o^ι ∩ X) = o^ι ∩ trunc_n(X). By 5.1(c) and the distributivity of meets over directed least upper bounds in L(ι) (the route of ContinuousRankLatticesAndFiltrations 1.3(d), which uses only 1.2(c) and 1.3(b) there), trunc_n(o^ι ∩ scale_(−t) sat S) is the least upper bound of the trunc_n(D_(t+u)), u ≥ 0, which is trunc_n(sat S). So o^ι ∩ scale_(−t)(sat S) = sat(S), which is purity after applying scale_t. *Local rank.* rate(D_t) = rate(S): by modularity (5.2(c), (d)), rate(o^ι ∩ X) + rate(o^ι + X) = rate(o^ι) + rate(X) for X = scale_(−t)(S), where rate(X) = rate(S) by 5.2(d), and rate(o^ι + X) = card ι because o^ι ⊆ o^ι + X ⊆ scale_(−t)(o^ι). So lr(sat S) = rate(sat S) ≥ rate(S). Conversely N_(sat S)(φ) ≤ rel(sat S, trunc_φ D_t) + N_(D_t)(φ), whose first term tends to 0 by 5.1(b) and whose second is at most φ·rate(S) by 5.2(b).
 - (b) sat(S) ∩ sat(S′) is pure and contains S ∩ S′, and its local rank is rate(S) + rate(S′) − rate(sat S + sat S′) ≤ rate(S ∩ S′) by modularity and monotonicity of rate; 5.3(e) gives equality. For the second identity, gS ⊆ g·sat(S) gives one inclusion, and sat(S) ⊆ o^ι ∩ g⁻¹(sat gS), a pure subspace containing S (5.3(d)), gives the other.
 - (c) lr ∘ sat = rate by (a), and 5.2(c).
 
@@ -631,16 +634,16 @@ Statements:
 
 Route:
 
-- (a) The filed verification, with length for dimension. Decreasing chains of submodules of E^ι stabilise, so a left-continuous decreasing family is locally constant from the left, and pointwise images tV_ω and preimages t⁻¹V′_ω are again left-continuous. Axiom (iv) is len((tV + D)/D) = len(V/(V ∩ t⁻¹D)) at each ω, integrated. Strictness: rel([V], [V′]) = 0 gives V_ω ⊆ V′_ω for almost every ω, hence for all ω by local constancy from the left. Completeness: take pointwise unions or intersections, which are eventually constant at each ω, regularise on the left, and use monotone convergence. (L4) holds because lengths are integers: an integrable decreasing integer-valued function vanishes eventually. (C3) is the identity E^ι·1_(ω+t ≤ t−φ) = E^ι·1_(ω ≤ −φ). (C5) is monotone convergence, (C6) glues the S_n on (−n, ∞), and (C7) holds because every lattice is squeezed between two shifts of o^ι.
-- (b) q·[V] = [qV_ω] by pointwise choice. If q is bijective on E it is bijective on every submodule of E^ι, an injective endomorphism of a module of finite length being bijective. Conversely q·o = o forces qE = E. If v(q) > 0, then q·o = scale_(v(q))(o) would need qE = E on (−v(q), 0] and qE = 0 on (−∞, −v(q)], so E = 0.
+- (a) Length plays the part of dimension throughout. Decreasing chains of submodules of E^ι stabilise, so a left-continuous decreasing family is locally constant from the left, and pointwise images tV_ω and preimages t⁻¹V′_ω are again left-continuous. Axiom (iv) is len((tV + D)/D) = len(V/(V ∩ t⁻¹D)) at each ω, integrated. Strictness: rel([V], [V′]) = 0 gives V_ω ⊆ V′_ω for almost every ω, hence for all ω by local constancy from the left. Completeness: take pointwise unions or intersections, which are eventually constant at each ω, regularise on the left, and use monotone convergence. (L4) holds because lengths are integers: an integrable decreasing integer-valued function vanishes eventually. (C3) is the identity E^ι·1_(ω+t ≤ t−φ) = E^ι·1_(ω ≤ −φ). (C5) is monotone convergence, (C6) glues the S_n on (−n, ∞), and (C7) holds because every lattice is squeezed between two shifts of o^ι.
+- (b) q·[V] = [qV_ω] by pointwise choice. If q is bijective on E it is bijective on every submodule of E^ι, an injective endomorphism of a module of finite length being bijective. Conversely q·o = o forces qE = E. If v(q) > 0, then q·o = scale_(v(q))(o) would need qE = E on (−∞, −v(q)] and qE = 0 on (−v(q), 0], so E = 0.
 - (c) S ∩ scale_t(o^ι) = scale_t(S) for all t ≥ 0 says V_ω = V_(ω+t) for ω ≤ −t, that is, V is constant on (−∞, 0]. lr is the integral over (−1, 0]. For the rate, rel([V], scale_1[V]) = (1/len E)·∫ (len V_ω − len V_(ω+1)) dω, which telescopes to len(V_(−∞))/len E. The family o^ι ∩ scale_(−t)[V] is V_(ω−t) on (−∞, 0], which equals V_(−∞) there once t ≥ −ω₀.
 
 *Needs:* 3.1, 4.1, 4.2; ContinuousRankLatticesAndFiltrations 1.4(a), 9.1, 10.1; Mathlib `Module.length`, `Module.length_eq_add_of_exact`, `IsArtinian`, `IsNoetherian`, `MeasureTheory.lintegral_iSup`.
 
 **Checks.**
 
-- *The filed case.* For R = K a field and E = K^N, len is the dimension, and the trivial scalar condition holds exactly when K has characteristic 0.
-- *ℚ over ℤ.* For R = E = ℚ the system satisfies the trivial scalar condition, and by 4.5 it is a closed system over ℤ with the same data: the case RealisationOfMatrixRankFunctionalsPartII uses.
+- *Vector spaces.* For R = K a field and E = K^N, len is the dimension, and the trivial scalar condition holds exactly when K has characteristic 0.
+- *ℚ over ℤ.* For R = E = ℚ the system satisfies the trivial scalar condition, and by 4.5 it is a closed system over ℤ with the same data: the case the planned RealisationOfMatrixRankFunctionalsPartII would use.
 - *Torsion.* For R = ℤ and E = ℤ/4, of length 2, multiplication by 2 is neither injective nor surjective, so the trivial scalar condition fails, and by (b) so does every other scalar condition. The submodule lattice is the chain 0 ⊂ 2ℤ/4 ⊂ ℤ/4 with val 0, 1/2, 1.
 - *The scalar condition at a prime fails in characteristic 0.* For E = ℚ and ℓ prime, ℓ·o = o ≠ scale_1(o).
 
@@ -691,7 +694,7 @@ Route: t has a rational left inverse; clearing denominators gives an integer ι 
 - *Injectivity is needed.* For t = (1, −1), o² ∩ ker t is the diagonal copy of o, which is not 0.
 - *The scalar condition is needed.* In the system of 6.1 with E = F₂ over ℤ, which satisfies no scalar condition (6.1(b)), t = 2 is injective on ℤ but o ∩ ker t = o.
 
-(AAC26, GBE/RelEqPadicValInt.lean. The closed subspaces named X and Y in the filed statement are S and S′ here.)
+(AAC26, GBE/RelEqPadicValInt.lean. The consumers' §9(a) names these closed subspaces X and Y.)
 
 ### 7.2 Determinants
 
@@ -1007,7 +1010,7 @@ Route:
 - *The real line.* For X = ℝ and γ(t) = ct with c > 0, f_t(n) = (c²t² − (ct − n)²)/(2t) = cn − n²/(2t) → cn, and (c) reads (n − c)² ≤ n² + c² − 2cn, an equality.
 - *Affine in the plane, not in a tree.* In ℝ² with γ(t) = (t, 0), f_t(x, y) = x − (x² + y²)/(2t) → x. In the tripod of three half-lines glued at a point O, a CAT(0) space, with γ the unit-speed ray along the first leg from O, b_γ is the distance to O on the first leg and minus the distance to O on the other two. Along the geodesic between points of the second and third legs it is concave with a kink at O.
 
-(AAC26, CG/HstTendstoCoeAtTop.lean. This statement belongs to the metric theory of CAT(0) spaces beside the Tau Ceti Busemann functions. It is stated here because no roadmap earlier in the merge order states it: CATZeroSpaces excludes the boundary at infinity, and ContinuousRankLatticesAndFiltrationsPartII, which states it, is not earlier in the merge order.)
+(AAC26, CG/HstTendstoCoeAtTop.lean. This statement belongs to the metric theory of CAT(0) spaces beside the Tau Ceti Busemann functions. CATZeroSpaces leaves the boundary at infinity out of its scope, and Tau Ceti has the Busemann function of an isometric ray only; 12.1 is the form the pairing of 12.3 needs: any speed c ≥ 0, c = 0 included, the squared normalisation and inequality (c).)
 
 ### 12.2 Places and the point ev(y)
 
@@ -1071,9 +1074,9 @@ Route: Λ ∘ σ and g ∘ Λ are continuous and agree on the dense finite-step 
 **Checks.**
 
 - *Automorphisms of E.* For the place of 12.5 and an automorphism h of E, g = a_h on X (8.2) and σ(y) = h·y satisfy the hypotheses, so b_(h·y)(a_h n) = b_y(n).
-- *The identity.* g and σ the identities give nothing new, as they should.
+- *Λ-equivariance alone is not enough.* σ = shift_c and g = shift_c with c ≠ 0 satisfy Λ(σ(y)) = g(Λ(y)) (11.4(c)), but satisfy neither σ(y°) = σ(y)° nor the dilation law. The conclusion fails: ev(shift_c y) = ev(y) has log index 0, while g(ev y) = shift_c(ev y) has log index c.
 
-(AAC26, SRI/GeometryPlace.lean. The self-map called γ in the filed statement is σ here.)
+(AAC26, SRI/GeometryPlace.lean. The consumers' §7(d) calls the self-map γ.)
 
 ### 12.5 The place of real filtrations
 
@@ -1165,9 +1168,9 @@ Route:
 
 **Checks.**
 
-- *Equality in (a).* For S = S′ = S″, (a) reads 2h(S, n) ≤ 2h(S, n).
+- *Three lines.* In 6.1 with E = K², take distinct lines ℓ₁, ℓ₂, S = r(ℓ₁), S′ = r(ℓ₂), S″ = o, and n = ev(1_(ℓ′)) for the place of 12.5, of log index 0. Then S + S′ = o and S ∩ S′ = 0, so rel(S″, S + S′) = 0. By 13.1, Checks, the left side of (a) is 1/4 − 1/4 = 0 if ℓ′ is ℓ₁ or ℓ₂, and −1/4 − 1/4 = −1/2 otherwise; the right side is h(o, n) + h(0, n) = ind(n) = 0. A bracket of the opposite sign would give 1/2 on the left, and (a) would fail.
 - *(b) for a projection.* For S = o² in two coordinates and t the first coordinate projection, S ∩ ker t = 0 ⊕ o and tS = o, and (b) reads 2·ind(n) ≤ ind(n) + ind(n), by 13.2(a).
-- *(c) for a permutation.* Swapping coordinates preserves h(S, n), as the formula for h(o², n) = 2·ind(n) shows.
+- *(c) for the diagonal.* For t = (1, 1)ᵀ from one coordinate to two, with s = (1, 0), t·o is the diagonal copy of o in o², pure with lr 1, and h(t·o, shift_c o) = h(o, shift_c o) = c, while h(o², shift_c o) = 2c (13.2(a)). A height that counted the coordinates of the target would give 2c for t·o.
 
 (AAC26, FH/BoundedDegree.lean.)
 
@@ -1191,7 +1194,7 @@ Route:
 
 - *Sharpness of (d).* 4φ² = 2φ·2φ for x = scale_φ(o), x′ = scale_(−φ)(o).
 - *Equality in (c).* For x = shift_c(o) and x′ = o with c ≥ 0, rel(x, x′) = c = d(x, x′).
-- *The filed constant.* The filed statement has 4φ in (d), which holds but is not sharp.
+- *The constant of the source.* The source has 4φ in place of 2φ in (d); that bound holds but is not sharp.
 
 (AAC26, FH/BoundedDegree.lean.)
 
@@ -1199,7 +1202,7 @@ Route:
 
 For a place, a finite-step L² filtration y and n ∈ X with ind n = 0, b_y(n) = ∫ h(r(y_β), n) dβ. The integrand vanishes outside a bounded interval.
 
-The integrand vanishes where y_β = ⊤ or ⊥, since h(o, n) = ind n = 0 and h(0, n) = 0 (13.2(a)), and abs(h(S, n)) ≤ max(card ι·rel(n, o), rel(o, n)) by 13.2(a), (d).
+The integrand vanishes where y_β = ⊤ or ⊥, since h(o, n) = ind n = 0 and h(0, n) = 0 (13.2(a)). It is bounded: abs(h(S, n)) ≤ card ι·max(rel(n, o), rel(o, n)) for S pure in ι coordinates by 13.2(a), (d), and here S = r(y_β) has one coordinate.
 
 Route, outlined in five steps.
 
@@ -1215,6 +1218,7 @@ Route, outlined in five steps.
 
 - *Two lines.* For the place of 12.5 with E = K², y = 1_ℓ and n = ev(1_(ℓ′)): b_y(n) = M(y°, (1_(ℓ′))°), which is 1/4 if ℓ′ = ℓ and −1/4 if not (12.3, Checks), and ∫ h(r(y_β), n) dβ = h(r(ℓ), n) is the same value (13.1, Checks).
 - *Constants.* For y = const_c, both sides are 0.
+- *The bound on the integrand.* For S = o² and n = scale_c(o) with c > 0, h(S, n) = 2·ind(n) = −2c (13.2(a)), while rel(n, o) = 0 and rel(o, n) = c. So the factor card ι is needed on both terms, and for S = o in one coordinate the bound c is attained.
 
 (AAC26, SRI/GeometryPlace.lean, SRI/GrpOverStep.lean.)
 
@@ -1228,26 +1232,28 @@ In the place of real filtrations of K²: h(r(ℓ), ev 1_(ℓ′)) = ±1/4 accord
 
 ## Downstream consumers
 
-- **RealisationOfMatrixRankFunctionalsPartII** builds closed systems that realise shift-preorder functionals. It uses lattice systems with chain and tails, the log index and the shift lattice of lattices (3.1–3.3), closed systems with truncation, the scaling flow, rate, purity and saturation (4.1–4.4, 5.1–5.4), both named scalar conditions (4.2), actions (8.1–8.2), the closed system around a lattice system (10.1), and, for its Checks, the finite-length system over ℤ by restriction of scalars (4.5, 6.1). It cites the filed numbering, translated by the table in the Conventions.
-- **EntropyProfilesAndGaussianModelsPartII** uses lattice and closed systems (Layers 3–5), the reduction to a finite-mass system of mass 1 under the trivial scalar condition (9.1–9.3) for its representation theorem, and the closed system around a lattice system (10.1).
-- Later roadmaps of the same family use places, the pairing b and local heights (Layers 11–13), determinants under scalar conditions (Layer 7) and the reduction over F_P (9.3–9.4).
+The consumers named here are planned roadmaps; none of them is stated, and nothing here rests on them.
+
+- **RealisationOfMatrixRankFunctionalsPartII** would build closed systems that realise shift-preorder functionals. It would use lattice systems with chain and tails, the log index and the shift lattice of lattices (3.1–3.3), closed systems with truncation, the scaling flow, rate, purity and saturation (4.1–4.4, 5.1–5.4), both named scalar conditions (4.2), actions (8.1–8.2), the closed system around a lattice system (10.1), and, for its Checks, the finite-length system over ℤ by restriction of scalars (4.5, 6.1). It would cite the consumers' numbering, translated by the table in the Conventions.
+- **EntropyProfilesAndGaussianModelsPartII** would use lattice and closed systems (Layers 3–5), the reduction to a finite-mass system of mass 1 under the trivial scalar condition (9.1–9.3) for its representation theorem, and the closed system around a lattice system (10.1).
+- Later roadmaps of the same family would use places, the pairing b and local heights (Layers 11–13), determinants under scalar conditions (Layer 7) and the reduction over F_P (9.3–9.4).
 
 ## Scope and ownership
 
-**Owned here.** Shift lattices, their L² points and the Hadamard space they form (Layers 1–2); lattice systems, closed systems, scalar conditions, actions, the reduction to mass 1 and the closed system around a lattice system (Layers 3–5 and 7–10); the closed system of real filtrations of a module of finite length (Layer 6); the lattice of a filtration, places, the pairing b and local heights of pure subspaces (Layers 11–13). Squared Busemann limits of constant-speed rays in a CAT(0) space (12.1) are owned here as well: they belong to the metric theory of CAT(0) spaces, but no roadmap earlier in the merge order states them, and CATZeroSpaces excludes the boundary at infinity.
+**Owned here.** Shift lattices, their L² points and the Hadamard space they form (Layers 1–2); lattice systems, closed systems, scalar conditions, actions, the reduction to mass 1 and the closed system around a lattice system (Layers 3–5 and 7–10); the closed system of real filtrations of a module of finite length (Layer 6); the lattice of a filtration, places, the pairing b and local heights of pure subspaces (Layers 11–13). Squared Busemann limits of constant-speed rays in a CAT(0) space (12.1) are owned here as well, although they belong to the metric theory of CAT(0) spaces: CATZeroSpaces leaves the boundary at infinity out of its scope, Tau Ceti has the Busemann function of an isometric ray only, and 12.1 is the form the pairing of 12.3 needs (any speed c ≥ 0, c = 0 included, the squared normalisation and inequality (c)).
 
 **Imported, not restated.** From ContinuousRankLatticesAndFiltrations: real-valued and continuous rank lattices (1.1–1.4), L² filtrations, their reparametrisations, moments, distance and density (3.1–3.3, 4.2–4.4, 5.1, 5.3, 6.4, 7.2), submodule systems and their morphisms (9.1–9.3), measured and finite-mass systems (10.1–10.3), completion (11.6), rank-preserving actions (12.1) and sub-quotients (12.3). From CATZeroSpaces: the midpoint criterion (1.1) and geodesically convex sets (3.1). From Tau Ceti: the CAT(0) class, geodesic segments and their uniqueness, the CAT(0) comparison inequality, Reshetnyak's inequality and Busemann functions. From Mathlib: Stieltjes measures, convex functions of a real variable, Lebesgue integration and Fatou's lemma, module length, Smith normal form over ℤ and the p-adic valuation on ℤ.
 
 **Not here.**
 
 - RealisationOfMatrixRankFunctionals owns the realisation theorems for matrix rank functionals in measured systems; it neither uses nor is used by this roadmap.
-- RealisationOfMatrixRankFunctionalsPartII owns the realisation of shift-preorder functionals by closed systems.
+- The realisation of shift-preorder functionals by closed systems is outside this roadmap; it is planned for RealisationOfMatrixRankFunctionalsPartII.
 - Saturated realisations of finite-mass systems, local systems at primes, arithmetic Gaussian geometries with a place at every prime, the asymptotic place of a degree and Arakelov degrees on them belong to later roadmaps of the family. Exactness r(S + S′) = r(S) + r(S′) of a realisation is a hypothesis here (11.4(b)), never a theorem.
 - No statement concerns tensors, Gaussian laws or arithmetic applications.
 
-**Boundaries with neighbours.** None of these is a second owner.
+**Boundaries with neighbours.** Apart from the two statements named in the first item, none of these is a second owner.
 
-- *ContinuousRankLatticesAndFiltrationsPartII* owns the cone structure on the L² filtrations of a continuous rank lattice, with its geodesic points, cone norms and pairings, and the cone theorem. Layer 2 is the general theorem for shift lattices; the filtrations are an instance (2.4), and no statement here plans the cone structure. That roadmap is not earlier in the merge order, so nothing here depends on it: the routes use the distance and the moments of ContinuousRankLatticesAndFiltrations instead.
+- *ContinuousRankLatticesAndFiltrationsPartII* owns the cone structure on the L² filtrations of a continuous rank lattice, with its geodesic points, cone norms and pairings, and the cone theorem. Layer 2 is the general theorem for shift lattices; the filtrations are an instance (2.4), and no statement here plans the cone structure. Two of its statements are also made here: that the L² filtrations form a Hadamard space, which here is 2.2 for the shift lattice of 2.4, and the squared Busemann limits of its 3.1, which 12.1 states for rays in a CAT(0) metric space (that roadmap states the convergence, the Lipschitz bound and the scaling for rays in any pseudometric space). That roadmap is not earlier in the merge order, so nothing here depends on it: the routes use the distance and the moments of ContinuousRankLatticesAndFiltrations instead.
 - *ReductiveGroupsPartII* owns the Bruhat–Tits building. Its ℓ-adic lattices have an integral flow only, so they are not a shift lattice (1.1, Checks), and there is no edge.
 - *Local heights elsewhere.* ArithmeticDynamics, AnabelianGeometryAndNonabelianChabauty and TropicalAndBerkovichArithmetic own Weil and canonical local heights of points, and SlopesOfHermitianVectorBundles owns Arakelov slopes. The local height of 13.1 is an index of a pure subspace of a closed system against a one-coordinate lattice.
 - *ClassicalArithmeticCompletion* 3.3 and 3.40 give the Smith decomposition of an integer matrix; 7.2 uses Mathlib's full-rank Smith normal form, and the comparison carries no edge.

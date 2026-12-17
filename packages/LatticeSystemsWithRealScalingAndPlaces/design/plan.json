@@ -242,7 +242,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "CG/L2Point.lean; CG/AddBound2.lean; CG/SubmoduleEqTop.lean"
+      "where": "CG/L2Point.lean; CG/SubmoduleEqTop.lean"
      },
      "prerequisites": [
       "target:1.4"
@@ -273,7 +273,12 @@
       {
        "name": "swap_map",
        "kind": "non-example",
-       "statement": "The coordinate swap on the one-direction flow sends (1,0) to (0,1), not an L² point."
+       "statement": "Shifts must be preserved: the coordinate swap on the one-direction flow fixes the base and sends (1,0) to (0,1), not an L² point."
+      },
+      {
+       "name": "base_translate",
+       "kind": "non-example",
+       "statement": "The base must be preserved: (a,b) ↦ (a+1, b−1) preserves ⊓, val and the shifts, moves the base to (1,−1) and sends the L² point (0,0) to (1,−1), not an L² point."
       },
       {
        "name": "line_embedding",
@@ -300,7 +305,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "CG/IsLUBLeDist.lean; CG/OfApply.lean; CG/AddBound2.lean; CG/IntegralIdentityIdentity.lean"
+      "where": "CG/IsLUBLeDist.lean; CG/OfApply.lean; CG/AddBound2.lean (the telescoping mean-value lemma)"
      },
      "prerequisites": [
       "target:1.5",
@@ -343,7 +348,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "CG/IsLUBLeDist.lean; CG/InstCompleteSpaceSub.lean; CG/SubmoduleEqTop.lean"
+      "where": "CG/IntegralIdentityIdentity.lean; CG/InstCompleteSpaceSub.lean; CG/IsLUBLeDist.lean; CG/SubmoduleEqTop.lean"
      },
      "prerequisites": [
       "target:2.1",
@@ -376,7 +381,7 @@
       {
        "name": "shift_lines",
        "kind": "computation",
-       "statement": "d(shift_s F, shift_t F) = rank^(1/2) abs(s − t)."
+       "statement": "d(shift_s F, shift_t F) = rank^(1/2) abs(s − t); for rank > 0, s ↦ shift_(s·rank^(−1/2)) F is a geodesic line."
       },
       {
        "name": "not_flat",
@@ -396,7 +401,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "CG/IsLUBLeDist.lean; CG/IsClosedConvexNonempty.lean"
+      "where": "CG/IntegralIdentityIdentity.lean (level sets, assumed nonempty there; the sublevel sets and nonemptiness for rank > 0 are added by the design's route)"
      },
      "prerequisites": [
       "target:2.2",
@@ -442,7 +447,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "CG/L2Point.lean"
+      "where": "no source cited; the nearest place is CG/L2Point.lean, which treats abstract shift lattices with no filtration instance; the route in the design README rests on ContinuousRankLatticesAndFiltrations 1.1, 1.3, 3.1, 4.2, 4.3 and 5.1"
      },
      "prerequisites": [
       "target:1.2",
@@ -742,7 +747,7 @@
      "id": "4.2",
      "kind": "definition",
      "name": "ClosedSystem.IsPure",
-     "statement": "Pure: S ⊆ o^ι and S ∩ scale_t o^ι = scale_t S for t ≥ 0. lr(S) = rel(S, scale_1 o^ι); N_S(φ) = rel(S, scale_φ o^ι); rate(S) = rel(S, scale_1 S); sat(S) the least closed upper bound of o^ι ∩ scale_(−t) S. The v-scalar condition: q·S = scale_(v(q)) S for closed S and integers q ≠ 0, for v additive on nonzero integers; at a prime ℓ (v = padicValInt ℓ) and trivial (v = 0). Under it, v(±1) = 0 and v ≥ 0.",
+     "statement": "Pure: S ⊆ o^ι and S ∩ scale_t o^ι = scale_t S for t ≥ 0. lr(S) = rel(S, scale_1 o^ι); N_S(φ) = rel(S, scale_φ o^ι); rate(S) = rel(S, scale_1 S) (the formula defines it for every closed S); sat(S) the least closed upper bound of o^ι ∩ scale_(−t) S. The v-scalar condition: q·S = scale_(v(q)) S for closed S and integers q ≠ 0, for v additive on nonzero integers; at a prime ℓ (v = padicValInt ℓ) and trivial (v = 0). Under it, v(±1) = 0 and v ≥ 0.",
      "hypotheses": [
       "T a closed system over R",
       "v : ℤ∖{0} → ℝ with v(qq′) = v(q) + v(q′)"
@@ -988,7 +993,7 @@
      "id": "5.2",
      "kind": "theorem",
      "name": "ClosedSystem.rate_add_rate_inf",
-     "statement": "For closed S, S′ ⊆ o^ι: N_S is finite, increasing, continuous, convex, ≤ φ card ι; rel(S, scale_t S) = t·rate(S), rate ≤ card ι, N_S(φ+t) − N_S(φ) ↑ t·rate(S), N_S(φ)/φ → rate(S); rate is increasing, modular, and rate(S) = rate(gS) + rate(S ∩ ker g).",
+     "statement": "For closed S, S′ ⊆ o^ι: N_S is finite, increasing, continuous, convex, ≤ φ card ι; rel(S, scale_t S) = t·rate(S), rate ≤ card ι, N_S(φ+t) − N_S(φ) ↑ t·rate(S), N_S(φ)/φ → rate(S); rate is increasing, modular, and rate(S) = rate(gS) + rate(S ∩ ker g). rate(scale_t S) = rate(S) for every closed S, so the bound and the last three laws hold for closed subspaces of scale_(−t) o^ι.",
      "hypotheses": [
       "T a closed system over R",
       "S, S′ ⊆ o^ι closed",
@@ -1024,6 +1029,11 @@
        "name": "ClosedSystem.rate_eq_rate_map_add_rate_ker",
        "role": "lemma",
        "statement": "Rank–nullity."
+      },
+      {
+       "name": "ClosedSystem.rate_scale",
+       "role": "lemma",
+       "statement": "rate(scale_t S) = rate(S) for closed S and real t."
       }
      ],
      "tests": [
@@ -2071,9 +2081,9 @@
        "statement": "h ∈ Aut(E) on the place of 12.5."
       },
       {
-       "name": "identity",
-       "kind": "degenerate",
-       "statement": "g, σ identities."
+       "name": "shifts_excluded",
+       "kind": "non-example",
+       "statement": "σ = g = shift_c (c ≠ 0): Λ-equivariant but not centring-compatible; ev(σ y) = ev y has log index 0, g(ev y) has log index c."
       }
      ]
     },
@@ -2255,9 +2265,9 @@
      ],
      "tests": [
       {
-       "name": "equal",
-       "kind": "degenerate",
-       "statement": "S = S′ = S″."
+       "name": "three_lines",
+       "kind": "computation",
+       "statement": "E = K², S = r(ℓ1), S′ = r(ℓ2), S″ = o, n = ev(1_ℓ′): left side 0 (ℓ′ ∈ {ℓ1, ℓ2}) or −1/2, right side ind n = 0; the opposite sign gives 1/2 > 0."
       },
       {
        "name": "projection",
@@ -2265,9 +2275,9 @@
        "statement": "o² and a projection: 2 ind n ≤ ind n + ind n."
       },
       {
-       "name": "swap",
-       "kind": "compatibility",
-       "statement": "A permutation preserves h."
+       "name": "diagonal",
+       "kind": "computation",
+       "statement": "t = (1,1)ᵀ, s = (1,0): h(t·o, shift_c o) = c = h(o, shift_c o), while h(o², shift_c o) = 2c."
       }
      ]
     },
@@ -2317,9 +2327,9 @@
        "statement": "rel(shift_c o, o) = c = d."
       },
       {
-       "name": "filed_constant",
+       "name": "source_constant",
        "kind": "compatibility",
-       "statement": "4φ holds, not sharp."
+       "statement": "The source's constant 4φ holds, not sharp."
       }
      ]
     },
@@ -2365,6 +2375,11 @@
        "name": "constants",
        "kind": "degenerate",
        "statement": "y = const_c: both sides 0."
+      },
+      {
+       "name": "integrand_bound",
+       "kind": "computation",
+       "statement": "S = o², n = scale_c o (c > 0): abs h(S, n) = 2c = card ι·rel(o, n), so card ι multiplies both terms of the bound; for S = o the bound c is attained."
       }
      ]
     }
@@ -2413,11 +2428,11 @@
  "consumers": [
   {
    "roadmap": "RealisationOfMatrixRankFunctionalsPartII",
-   "what": "Lattice systems with chain and tails, the log index (3.1–3.3), closed systems, truncation, scaling, rate, purity, saturation (4.1–4.4, 5.1–5.4), the two named scalar conditions (4.2), actions (8.1–8.2), the closed system around a lattice system (10.1), and for Checks the finite-length system over ℤ (4.5, 6.1). Filed numbering → here: §3 → 3.1–3.3, §3(a),(b) → 3.2, §3(d) → 3.3, §4 → 4.1–4.2, §4(a) → 4.4, §4(b) → 4.3, §5 → 8.1, §5(b) → 8.2, §11 → 10.1, §12 → 6.1–6.2."
+   "what": "Planned. Would use lattice systems with chain and tails, the log index (3.1–3.3), closed systems, truncation, scaling, rate, purity, saturation (4.1–4.4, 5.1–5.4), the two named scalar conditions (4.2), actions (8.1–8.2), the closed system around a lattice system (10.1), and for Checks the finite-length system over ℤ (4.5, 6.1). Consumers' numbering → here: §3 → 3.1–3.3, §3(a),(b) → 3.2, §3(d) → 3.3, §4 → 4.1–4.2, §4(a) → 4.4, §4(b) → 4.3, §5 → 8.1, §5(b) → 8.2, §11 → 10.1, §12 → 6.1–6.2."
   },
   {
    "roadmap": "EntropyProfilesAndGaussianModelsPartII",
-   "what": "Lattice and closed systems (Layers 3–5), the reduction to mass 1 under the trivial scalar condition (9.1–9.3; filed §10(a) → 9.1, 9.3), and the closed system around a lattice system (10.1; filed §11)."
+   "what": "Planned. Would use lattice and closed systems (Layers 3–5), the reduction to mass 1 under the trivial scalar condition (9.1–9.3; consumers' §10(a) → 9.1, 9.3), and the closed system around a lattice system (10.1; consumers' §11)."
   }
  ],
  "gaps": []
