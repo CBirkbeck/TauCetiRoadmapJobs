@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LieGroups~28",
+  "head": "3c6d6ec926bc686c0393f5cfe7fccb0f4cd3b0aa",
+  "pr": 5317,
+  "folder": "RepresentationTheory/LieGroups",
+  "date": "2026-12-17",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since 9a0f7e4: the one changed line (the Needs line of 7.5, CotangentLagrangian C2.0 -> §2.0, main's own text arriving by the merge) resolved against CotangentLagrangian §2.0 and its former-numbering paragraph; three Tau Ceti declarations opened at the pin; polar factorisation recomputed on two instances; description re-read against the head (nothing wrong); no seeded-sample target lies in the change; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; previous review had no finding, its two format notes carried.",
+  "text": "49686a959cf9baed",
+  "supplier_gaps": "add"
+ }
+}
