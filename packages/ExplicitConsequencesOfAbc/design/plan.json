@@ -1,0 +1,1736 @@
+{
+ "roadmap": "ExplicitConsequencesOfAbc",
+ "title": "Explicit consequences of abc",
+ "parent": null,
+ "summary": "abc-type inequalities with explicit constants as named predicates (Q and its signed form over ℚ; S and N over number fields of fixed degree, with the root discriminant inside or the log discriminant outside the bracket; P for radicals of values of separable integer polynomials), the towers and named constants, the implications between the predicates and the reduction from S to P; the finite and archimedean parts of the height and the radical on a number field; the local theory of a Weierstrass equation over a discrete valuation ring with 6 ≠ 0 in the fraction field (tame exponent, indivisibility of minimal models, the local inequality, ultrametric bounds, j = 0 and 1728) and its weighted sums with the tame conductor; Szpiro-type bounds of slope 6 + 1/(m+1) over number fields under S and N, and of slope 1/2 + 1/(m+1) for the Faltings height through a lower bound for the covolume of the period lattice; over ℚ, x³ − y² on minimal pairs, modified Szpiro in terms of T(W) and of the algorithmic conductor, the bound 2 + ord_p 1728 for the algorithmic conductor exponent, and bounds for Tamagawa numbers and their product. Every theorem using an abc-type inequality is an implication from a predicate.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Heights and radicals on a number field",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "finiteLogHeight",
+     "statement": "h_∞(x) = (1/d)·Σ_σ log⁺ abs(σx) and h_fin(x) = (1/d)·Σ_v max(0, −ord_v x)·log N(v). Then h = h_fin + h_∞ with both parts ≥ 0; h_fin(x) = 0 iff x is integral; h_fin(m) = 0 and h_∞(m) = log abs(m) for a nonzero integer m; h_fin and h_∞ are subadditive on products, h_fin on sums, and h_∞(x + y) ≤ h_∞(x) + h_∞(y) + log 2.",
+     "hypotheses": [
+      "F a number field of degree d = [F:ℚ] ≥ 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/MD/JInvHxdef.lean; P5/AS/NaturalAndRelativeAbc.lean"
+     },
+     "prerequisites": [
+      "mathlib:NumberField.logHeight₁_eq",
+      "mathlib:NumberField.absLogHeight₁",
+      "mathlib:NumberField.totalWeight_eq_finrank",
+      "tauceti:NumberField.absLogHeight₁_eq_div",
+      "roadmap:DiophantineApproximationAndTranscendence §0.2"
+     ],
+     "api": [
+      {
+       "name": "archLogHeight",
+       "role": "definition",
+       "statement": "h_∞(x) = (1/d)·Σ over infinite places w of mult(w)·log⁺ w(x)."
+      },
+      {
+       "name": "absLogHeight₁_eq_finiteLogHeight_add",
+       "role": "lemma",
+       "statement": "h(x) = h_fin(x) + h_∞(x)."
+      },
+      {
+       "name": "archLogHeight_mul_intCast_le",
+       "role": "lemma",
+       "statement": "h_∞(cx) ≤ log abs(c) + h_∞(x) for an integer c ≠ 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "three_halves",
+       "kind": "computation",
+       "statement": "x = 3/2 in ℚ: h_fin = log 2, h_∞ = log(3/2), sum log 3."
+      },
+      {
+       "name": "one_add_i",
+       "kind": "computation",
+       "statement": "x = 1 + i in ℚ(i): h_∞ = (1/2)·log 2 (complex place of multiplicity 2), h_fin = 0."
+      },
+      {
+       "name": "root_of_unity",
+       "kind": "degenerate",
+       "statement": "x = i in ℚ(i): h_fin = h_∞ = 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "sum_ord_mul_log_norm_intCast",
+     "statement": "(a) For a nonzero integer m, Σ_v ord_v(m)·log N(v) = d·log abs(m). (b) For y ≠ 0, Σ_v max(0, ord_v y)·log N(v) = d·h_fin(1/y) ≤ d·h(y).",
+     "hypotheses": [
+      "F a number field of degree d = [F:ℚ] ≥ 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/MD/JInvHxdef.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Ideal.absNorm",
+      "mathlib:Ideal.absNorm_span_singleton"
+     ],
+     "api": [
+      {
+       "name": "sum_pos_ord_mul_log_norm_le",
+       "role": "lemma",
+       "statement": "(b) as an inequality with d·h(y)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "gaussian_two",
+       "kind": "computation",
+       "statement": "F = ℚ(i), m = 2: ord 2 at (1 + i) of norm 2 gives 2·log 2."
+      },
+      {
+       "name": "sqrt_two_six",
+       "kind": "computation",
+       "statement": "F = ℚ(√2), m = 6: 2·log 2 + log 9 = 2·log 6."
+      },
+      {
+       "name": "half",
+       "kind": "degenerate",
+       "statement": "y = 1/2 over ℚ: the left side of (b) is 0."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "logRadical",
+     "statement": "For x ∈ F ∖ {0, 1}, rad_F(x) = (1/d)·Σ log N(v) over the v at which x or x − 1 is not a unit. rad_F ≥ 0; rad_F is invariant under x ↦ 1/x and x ↦ 1 − x; rad_F(−1) ≤ log 2; over ℚ, rad_ℚ(a/c) = log rad(a(c − a)c) and h(a/c) = log max(abs a, c) for coprime a, c with c > 0, a ∉ {0, c}.",
+     "hypotheses": [
+      "F a number field of degree d = [F:ℚ] ≥ 1",
+      "x ∈ F, x ≠ 0, x ≠ 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "ST/AbcInequalityFields.lean; P5/AS/NaturalAndRelativeAbc.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:Rat.logHeight₁_eq_log_max",
+      "mathlib:UniqueFactorizationMonoid.radical"
+     ],
+     "api": [
+      {
+       "name": "logRadical_inv",
+       "role": "lemma",
+       "statement": "rad_F(1/x) = rad_F(x)."
+      },
+      {
+       "name": "logRadical_one_sub",
+       "role": "lemma",
+       "statement": "rad_F(1 − x) = rad_F(x)."
+      },
+      {
+       "name": "logRadical_neg_one_le",
+       "role": "lemma",
+       "statement": "rad_F(−1) ≤ log 2."
+      },
+      {
+       "name": "logRadical_rat",
+       "role": "lemma",
+       "statement": "rad_ℚ(a/c) = log rad(a(c − a)c) for coprime a, c, c > 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_ninth",
+       "kind": "computation",
+       "statement": "rad_ℚ(1/9) = log 6 and h(1/9) = log 9."
+      },
+      {
+       "name": "neg_one_gaussian",
+       "kind": "computation",
+       "statement": "rad_ℚ(i)(−1) = (1/2)·log 2; rad_ℚ(−1) = log 2, so the bound is attained."
+      },
+      {
+       "name": "symmetry",
+       "kind": "compatibility",
+       "statement": "x = 2 and 1 − x = −1 both have rad_ℚ = log 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "abc-type predicates with explicit constants",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "tower",
+     "statement": "T₀(x) = x, T_(k+1)(x) = 2^(T_k(x)). K_n = T₃(12n + 90), K′_n = T₃(36n + 180), C₁(d, n) = T₃(((d+3)!)^(80(d+1))·(n+2)^(d+1)), C₂(d, n) = T₂(((d+3)!)^160·(n+2)²), C₅(d, n) = T_(100(d+1))(d + n), A₅(d, n) = T₂(2500·2^d·(n+2)). T_k(x) is increasing in k and x; K_n ≤ K′_n; C₂ ≤ C₁ for all d, n; all are primitive recursive.",
+     "hypotheses": [
+      "k, x, n, d natural numbers"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "ST/AbcInequalityRationals.lean, ST/AbcInequalityFields.lean; P5/AbcPolynomialMethod/TowerConstants/AbcStatementTower.lean, AbcInequality.lean; P5/SzpiroConjecture/ExplicitConstants/IntegerConstant.lean"
+     },
+     "prerequisites": [
+      "mathlib:Primrec",
+      "mathlib:Primrec₂",
+      "mathlib:Primrec.nat_iterate"
+     ],
+     "api": [
+      {
+       "name": "tower_mono",
+       "role": "lemma",
+       "statement": "T_k(x) ≤ T_k′(x′) for k ≤ k′, x ≤ x′."
+      },
+      {
+       "name": "rationalAbcConst_le",
+       "role": "lemma",
+       "statement": "K_n ≤ K′_n."
+      },
+      {
+       "name": "sharpConstTwo_le_sharpConstOne",
+       "role": "lemma",
+       "statement": "C₂(d, n) ≤ C₁(d, n): M₂ ≤ M₁² ≤ 2^M₁."
+      },
+      {
+       "name": "primrec_tower",
+       "role": "lemma",
+       "statement": "(k, x) ↦ T_k(x) is Primrec₂."
+      }
+     ],
+     "tests": [
+      {
+       "name": "small_towers",
+       "kind": "computation",
+       "statement": "T₁(3) = 8, T₂(3) = 256, T₂(0) = 2, T₃(0) = 4."
+      },
+      {
+       "name": "equal_exponents",
+       "kind": "computation",
+       "statement": "d = 1, n = 0: M₁ = M₂ = 24^160·4 and C₂ = T₂(M₂) < T₃(M₁) = C₁."
+      },
+      {
+       "name": "degree_zero",
+       "kind": "degenerate",
+       "statement": "d = 0: M₂ > M₁, but M₂ ≤ M₁² ≤ 2^M₁ still gives C₂ ≤ C₁."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "RationalAbcBound",
+     "statement": "Q(ε, K): c ≤ K·rad(abc)^(1+ε) for coprime positive a, b and c = a + b. Q±(ε, K): max(abs a, abs b, abs c) ≤ K·g·rad((a/g)(b/g)(c/g))^(1+ε) for nonzero a + b = c with g = gcd(a, b). Q is monotone; Q(ε, K) ⇒ K ≥ 2^(−ε); Q(ε, K) ⇒ Q±(ε, K) for all real ε, K; Tau Ceti's AbcConjecture ⇔ ∀ ε > 0 ∃ K, Q(ε, K).",
+     "hypotheses": [
+      "ε, K real"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "ST/AbcInequalityRationals.lean; P5/AS/NaturalAndRelativeAbc.lean; P10/MD/GcdGcdPosOfNeZeroLeft.lean"
+     },
+     "prerequisites": [
+      "mathlib:UniqueFactorizationMonoid.radical",
+      "tauceti:TauCeti.AbcConjecture",
+      "tauceti:TauCeti.abcConjecture_iff_nat"
+     ],
+     "api": [
+      {
+       "name": "SignedAbcBound",
+       "role": "definition",
+       "statement": "Q±(ε, K) on signed triples with the gcd."
+      },
+      {
+       "name": "RationalAbcBound.mono",
+       "role": "lemma",
+       "statement": "Q(ε, K) ⇒ Q(ε′, K′) for ε ≤ ε′, K ≤ K′."
+      },
+      {
+       "name": "RationalAbcBound.two_rpow_neg_le",
+       "role": "lemma",
+       "statement": "Q(ε, K) ⇒ 2^(−ε) ≤ K."
+      },
+      {
+       "name": "RationalAbcBound.signed",
+       "role": "theorem",
+       "statement": "Q(ε, K) ⇒ Q±(ε, K)."
+      },
+      {
+       "name": "abcConjecture_iff_rationalAbcBound",
+       "role": "theorem",
+       "statement": "AbcConjecture ⇔ ∀ ε > 0, ∃ K, Q(ε, K)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "signed_twelve",
+       "kind": "computation",
+       "statement": "12 + (−3) = 9: g = 3, reduced 4, −1, 3, and 12 ≤ K·3·6^(1+ε) from Q at 1 + 3 = 4."
+      },
+      {
+       "name": "one_plus_one",
+       "kind": "degenerate",
+       "statement": "Q(ε, 2^(−ε)) holds with equality at 1 + 1 = 2."
+      },
+      {
+       "name": "exponent_zero_fails",
+       "kind": "non-example",
+       "statement": "Q(0, K) fails for every K: a = 1, b = 3^(2^n) − 1 has 2^(n+2) ∣ b, so c/rad(abc) ≥ 2^(n+1)/3."
+      },
+      {
+       "name": "tauceti_abc",
+       "kind": "characterisation",
+       "statement": "AbcConjecture ⇔ ∀ ε > 0 ∃ K, Q(ε, K) (Tau Ceti abcConjecture_iff_nat)."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "RootDiscAbcBound",
+     "statement": "S(d, ε, C): h(x) ≤ (1 + ε)(rad_F(x) + d_F) + C for all F of degree d and x ∈ F ∖ {0, 1}. N(d, ε, A): h(x) ≤ (1 + ε)·rad_F(x) + A(1 + D_F). Monotone in ε and the constant; positivity at x = −1 for ε > −1; S(d, ε, C) ⇒ N(d, ε, A) for ε ≥ −1 and A ≥ max(C, (1 + ε)/d), so N(d, ε, max(C, 2)) for 0 ≤ ε ≤ 1; S(d, 1/(n+1), C₂(d, n)) ⇒ S(d, 1/(n+1), C₁(d, n)); S(1, ε, C) ⇔ N(1, ε, C) ⇔ Q(ε, e^C).",
+     "hypotheses": [
+      "d ≥ 1",
+      "ε, C, A real"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "ST/AbcInequalityFields.lean; P5/AS/NaturalAndRelativeAbc.lean, SharpInequalityAt.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:2.1",
+      "target:2.2",
+      "mathlib:NumberField.discr",
+      "tauceti:NumberField.absLogHeight₁_map"
+     ],
+     "api": [
+      {
+       "name": "LogDiscAbcBound",
+       "role": "definition",
+       "statement": "N(d, ε, A), with the discriminant term A(1 + D_F)."
+      },
+      {
+       "name": "RootDiscAbcBound.nonneg_const",
+       "role": "lemma",
+       "statement": "S(d, ε, C) with ε > −1 ⇒ (1 + ε)(log 2 + d_F) + C ≥ 0 for every F of degree d."
+      },
+      {
+       "name": "RootDiscAbcBound.logDisc",
+       "role": "theorem",
+       "statement": "S(d, ε, C) ⇒ N(d, ε, A) for ε ≥ −1 and A ≥ max(C, (1 + ε)/d)."
+      },
+      {
+       "name": "rootDiscAbcBound_one_iff",
+       "role": "theorem",
+       "statement": "S(1, ε, C) ⇔ Q(ε, e^C), and N(1, ε, C) ⇔ Q(ε, e^C)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_ninth_instance",
+       "kind": "compatibility",
+       "statement": "S(1, ε, C) at x = 1/9 reads log 9 ≤ (1 + ε)·log 6 + C, which is Q at 1 + 8 = 9."
+      },
+      {
+       "name": "gaussian_positivity",
+       "kind": "computation",
+       "statement": "F = ℚ(i), x = −1: rad = (1/2)·log 2."
+      },
+      {
+       "name": "degree_one",
+       "kind": "characterisation",
+       "statement": "Over ℚ the three predicates coincide: S(1, ε, C) ⇔ N(1, ε, C) ⇔ Q(ε, e^C)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Radicals of values of polynomials",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "PolyValueRadicalBound",
+     "statement": "N_f(x) = (1/d)·Σ log N(v) over v with ord_v x < 0 or ord_v f(x) > 0. P(C): for f ∈ ℤ[X] separable over ℚ with coefficients of absolute value ≤ H, d ≥ 1, n, F of degree d and x ∈ F with f(x) ≠ 0, (deg f − 1 − 1/(n+1))·h(x) ≤ N_f(x) + d_F + C(deg f, H, d, n). Trivial for deg f ≤ 1; N_f = rad_F for f = X(X − 1).",
+     "hypotheses": [
+      "C : ℕ⁴ → ℕ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/PVR/CastRingHomSeparableCondition.lean; P5/ExplicitAbcCorollaries/PowerFreeValueCounts/CastRingHomSeparableCondition.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "mathlib:Polynomial.Separable"
+     ],
+     "api": [
+      {
+       "name": "polyValueRadical",
+       "role": "definition",
+       "statement": "N_f(x)."
+      },
+      {
+       "name": "polyValueRadical_X_mul_X_sub_one",
+       "role": "lemma",
+       "statement": "N_(X(X−1))(x) = rad_F(x) for x ≠ 0, 1."
+      },
+      {
+       "name": "polyValueRadicalBound_of_natDegree_le_one",
+       "role": "lemma",
+       "statement": "The inequality holds for deg f ≤ 1 and every C."
+      }
+     ],
+     "tests": [
+      {
+       "name": "x_sq_add_one",
+       "kind": "computation",
+       "statement": "f = X² + 1, x = 2 over ℚ: N_f = log 5."
+      },
+      {
+       "name": "abc_instance",
+       "kind": "compatibility",
+       "statement": "f = X(X − 1), x = 1/9: N_f = log 6 = rad_ℚ(1/9)."
+      },
+      {
+       "name": "not_separable",
+       "kind": "non-example",
+       "statement": "f = X², x = 2^k: N_f = log 2 against h = k·log 2; separability is needed."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "descentConstD",
+     "statement": "The functions q₁, …, q₁₅ of (e, H), the descent step s⁺ = ((2e + 1)², q₁₅(e, H), e(n + 1)), Φ_k and Ψ_k on triples, D_pol(e, H, n) = Φ_e(e, H + 1, n), C_pol(e, H, n) = Ψ_e(e, H + 1, n). Closed forms Φ_k(s) = max_(i ≤ k) Φ₀(s^(+i)) and Ψ_k(s) = max_(i ≤ k)(Ψ₀(s^(+i)) + Σ_(j<i) c(s^(+j))); both increasing in k; D_pol and C_pol primitive recursive.",
+     "hypotheses": [
+      "e, H, n natural numbers"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FS/BuchiProblem.lean; P5/PVR/Corollaries6.lean, P5/PVR/DescendedBlowupData.lean"
+     },
+     "prerequisites": [
+      "mathlib:Primrec",
+      "mathlib:Primrec.nat_iterate",
+      "mathlib:Primrec.nat_rec"
+     ],
+     "api": [
+      {
+       "name": "descentConstC",
+       "role": "definition",
+       "statement": "C_pol."
+      },
+      {
+       "name": "descentStep",
+       "role": "definition",
+       "statement": "s ↦ s⁺."
+      },
+      {
+       "name": "descentConstD_closed",
+       "role": "lemma",
+       "statement": "The closed forms of Φ_k and Ψ_k."
+      },
+      {
+       "name": "primrec_descentConst",
+       "role": "lemma",
+       "statement": "D_pol and C_pol are primitive recursive."
+      }
+     ],
+     "tests": [
+      {
+       "name": "small_values",
+       "kind": "computation",
+       "statement": "q₁(1, 1) = 3, q₂(1, 1) = 108, q₄(1, 1) = 4, q₆(1, 1) = 4."
+      },
+      {
+       "name": "e_zero",
+       "kind": "degenerate",
+       "statement": "D_pol(0, H, n) = n + 1."
+      },
+      {
+       "name": "step",
+       "kind": "computation",
+       "statement": "s⁺ of (1, 1, 0) is (9, q₁₅(1, 1), 1)."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "polyValueRadicalBound_of_rootDiscAbcBound",
+     "statement": "One-field statement: for f separable over ℚ with coefficients ≤ H, n, F and real B, if h(y) ≤ (1 + 1/(D_pol(deg f, H, n) + 1))(rad_F(y) + B) for all y ∈ F ∖ {0, 1}, then (deg f − 1 − 1/(n+1))·h(x) ≤ N_f(x) + B + C_pol(deg f, H, n) for x ∈ F with f(x) ≠ 0. Reduction: if S(d, 1/(t+1), C′(d, t)) for all d ≥ 1 and t, then P(C) with C(e, H, d, n) = C′(d, D_pol(e, H, n)) + C_pol(e, H, n).",
+     "hypotheses": [
+      "C′ : ℕ² → ℕ with S(d, 1/(t+1), C′(d, t)) for all d ≥ 1, t"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/PVR/Corollaries6.lean (one-field statement), P5/PVR/Corollaries12.lean (reduction); proof in P5/PVR/Corollaries4.lean, Corollaries9.lean, DescendedBlowupData.lean, QualitativeNaturalAbcCondition.lean, ExplicitConstantsFormLamIdentity.lean"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:3.1",
+      "target:3.2"
+     ],
+     "api": [
+      {
+       "name": "polyValueRadical_oneField",
+       "role": "theorem",
+       "statement": "The one-field statement (the source's induction on the non-rational roots of f)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "linear",
+       "kind": "degenerate",
+       "statement": "deg f ≤ 1: the conclusion is 3.1(a)."
+      },
+      {
+       "name": "abc_shape",
+       "kind": "compatibility",
+       "statement": "f = X(X − 1), H = 1: (1 − 1/(n+1))·h(x) ≤ rad_F(x) + d_F + C(2, 1, d, n)."
+      },
+      {
+       "name": "index_shift",
+       "kind": "computation",
+       "statement": "The constant passed to S is C′(d, D_pol(e, H, n)), at the index D_pol."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "A Weierstrass equation over a discrete valuation ring",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "tameExponent",
+     "statement": "m = localMinimalDiscriminantValuation R W; e = (v(Δ) − m)/12; on a minimal model α = v(c₄), β = v(c₆); f = 0, 1, 2 by good, multiplicative, additive reduction of W.minimal R; o = v(1728), s = v(6); γ = min(3α, 2β, m + o) when c₄c₆ ≠ 0. α = v(c₄(W)) − 4e, β = v(c₆(W)) − 6e; f = 0 ⇔ m = 0; f = 1 ⇔ m > 0 ∧ α = 0; f ≤ m (no perfect residue field needed: m = 1 excludes additive reduction); f = min(f_alg, 2) for a perfect residue field; invariance under changes of variables; 0 ≤ o ≤ 6s.",
+     "hypotheses": [
+      "R a discrete valuation ring with fraction field K in which 6 ≠ 0; W a Weierstrass equation over K with Δ ≠ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/MD/WeierstrassCurveHeightOneSpectrum.lean, P5/MD/HWMinDiscOrd.lean, P5/MD/IsModelAtDivAt.lean"
+     },
+     "prerequisites": [
+      "mathlib:WeierstrassCurve.IsMinimal",
+      "mathlib:WeierstrassCurve.minimal",
+      "mathlib:WeierstrassCurve.HasGoodReduction",
+      "mathlib:WeierstrassCurve.HasMultiplicativeReduction",
+      "mathlib:WeierstrassCurve.HasAdditiveReduction",
+      "tauceti:WeierstrassCurve.localMinimalDiscriminantValuation",
+      "tauceti:WeierstrassCurve.localMinimalDiscriminantValuation_eq_zero_iff",
+      "tauceti:WeierstrassCurve.algorithmicOggExponent_eq_zero_iff",
+      "tauceti:WeierstrassCurve.algorithmicOggExponent_eq_one_iff",
+      "tauceti:WeierstrassCurve.two_le_algorithmicOggExponent_iff",
+      "roadmap:EllipticCurves §4.1",
+      "roadmap:EllipticCurves §4.4"
+     ],
+     "api": [
+      {
+       "name": "minimalC4Valuation",
+       "role": "definition",
+       "statement": "α on a minimal model."
+      },
+      {
+       "name": "tameExponent_eq_zero_iff",
+       "role": "lemma",
+       "statement": "f = 0 ⇔ m = 0."
+      },
+      {
+       "name": "tameExponent_eq_one_iff",
+       "role": "lemma",
+       "statement": "f = 1 ⇔ m > 0 ∧ α = 0."
+      },
+      {
+       "name": "tameExponent_eq_min_algorithmicOggExponent",
+       "role": "lemma",
+       "statement": "f = min(f_alg, 2) when the residue field is perfect."
+      },
+      {
+       "name": "tameExponent_smul",
+       "role": "lemma",
+       "statement": "f(C • W) = f(W)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cremona_11a1_at_11",
+       "kind": "computation",
+       "statement": "[0, −1, 1, −10, −20] over ℤ_(11): m = 5, α = β = 0, f = 1."
+      },
+      {
+       "name": "cremona_11a1_at_2",
+       "kind": "computation",
+       "statement": "Over ℤ_(2): m = 0, α = 4, β = 3, s = 1, o = 6, f = 0."
+      },
+      {
+       "name": "x3_sub_x_at_2",
+       "kind": "computation",
+       "statement": "y² = x³ − x over ℤ_(2): m = 6, α = 4, β = ∞, f = 2."
+      },
+      {
+       "name": "large_residue_char",
+       "kind": "degenerate",
+       "statement": "Residue characteristic ≥ 5: s = o = 0."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "minimum_attained_twice",
+     "statement": "If c₄c₆ ≠ 0: x − 1 = c₆²/(1728Δ), v(x) = 3α − m − o, v(x − 1) = 2β − m − o, and min(3α, 2β, m + o) is attained at least twice.",
+     "hypotheses": [
+      "R a discrete valuation ring with fraction field K in which 6 ≠ 0; W a Weierstrass equation over K with Δ ≠ 0",
+      "c₄c₆ ≠ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/MD/WeierstrassCurveHeightOneSpectrum.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "mathlib:WeierstrassCurve.c_relation"
+     ],
+     "api": [
+      {
+       "name": "valuation_jDiv1728",
+       "role": "lemma",
+       "statement": "v(x) = 3α − m − o."
+      },
+      {
+       "name": "valuation_jDiv1728_sub_one",
+       "role": "lemma",
+       "statement": "v(x − 1) = 2β − m − o."
+      }
+     ],
+     "tests": [
+      {
+       "name": "at_two",
+       "kind": "computation",
+       "statement": "11a1 at 2: 12, 6, 6; v(x) = 6, v(x − 1) = 0."
+      },
+      {
+       "name": "at_three",
+       "kind": "computation",
+       "statement": "11a1 at 3: 0, 0, 3."
+      },
+      {
+       "name": "at_eleven",
+       "kind": "computation",
+       "statement": "11a1 at 11: 0, 0, 5; v(x) = −5."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "le_valuation_six_of_minimal",
+     "statement": "For a minimal model W′ and t ≥ 0 with v(c₄(W′)) ≥ 4t, v(c₆(W′)) ≥ 6t: t ≤ s. In particular min(⌊α/4⌋, ⌊β/6⌋) ≤ s.",
+     "hypotheses": [
+      "R a discrete valuation ring with fraction field K in which 6 ≠ 0; W a Weierstrass equation over K with Δ ≠ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/MD/HWMinDiscOrd.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "tauceti:WeierstrassCurve.IsGlobalMinimal.dvd_six_of_pow_dvd"
+     ],
+     "api": [
+      {
+       "name": "min_floor_le_valuation_six",
+       "role": "lemma",
+       "statement": "min(⌊α/4⌋, ⌊β/6⌋) ≤ s."
+      }
+     ],
+     "tests": [
+      {
+       "name": "x3_sub_x",
+       "kind": "computation",
+       "statement": "y² = x³ − x over ℤ_(2): t = 1 ≤ s = 1."
+      },
+      {
+       "name": "j_zero",
+       "kind": "computation",
+       "statement": "y² = x³ + 5⁵ over ℤ_(5): β = 5, t = 0."
+      },
+      {
+       "name": "not_minimal",
+       "kind": "non-example",
+       "statement": "y² = x³ − 625x over ℤ_(5): t = 1 > s = 0, and it is y² = x³ − x scaled by 5."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "local_tame_inequality",
+     "statement": "If c₄c₆ ≠ 0 and b = 1 when x or x − 1 is not a unit of R (b = 0 otherwise): γ + b ≤ α + β + f + 4s.",
+     "hypotheses": [
+      "R a discrete valuation ring with fraction field K in which 6 ≠ 0; W a Weierstrass equation over K with Δ ≠ 0",
+      "c₄c₆ ≠ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/MD/IsModelAtDivAt.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "target:4.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cremona_11a1",
+       "kind": "computation",
+       "statement": "At 2: 7 ≤ 11; at 3: 1 ≤ 4; at 11: 1 ≤ 1."
+      },
+      {
+       "name": "four_s_needed",
+       "kind": "non-example",
+       "statement": "Without 4s: 11a1 at 3 has γ + b = 1 > α + β + f = 0; so has y² + xy + y = x³ − x² at 2."
+      },
+      {
+       "name": "equality_multiplicative",
+       "kind": "degenerate",
+       "statement": "Equality at a multiplicative prime with b = 1 (11a1 at 11)."
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "theorem",
+     "name": "ultrametric_bounds",
+     "statement": "If c₄c₆ ≠ 0: m + o ≤ max(0, −v(x)) + γ; 3α ≤ max(0, v(x)) + γ; 2β ≤ max(0, v(x − 1)) + γ.",
+     "hypotheses": [
+      "R a discrete valuation ring with fraction field K in which 6 ≠ 0; W a Weierstrass equation over K with Δ ≠ 0",
+      "c₄c₆ ≠ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/MD/JInvHxdef.lean, P5/MD/WeierstrassCurveHeightOneSpectrum.lean"
+     },
+     "prerequisites": [
+      "target:4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equality_two_eleven",
+       "kind": "computation",
+       "statement": "11a1: (i) is an equality at 2 (6 ≤ 6) and at 11 (5 ≤ 5)."
+      },
+      {
+       "name": "second_at_two",
+       "kind": "computation",
+       "statement": "11a1 at 2: 12 ≤ 6 + 6."
+      },
+      {
+       "name": "third_at_three",
+       "kind": "degenerate",
+       "statement": "11a1 at 3: 0 ≤ 0."
+      }
+     ]
+    },
+    {
+     "id": "4.6",
+     "kind": "theorem",
+     "name": "valuation_minimal_le_of_c4_mul_c6_eq_zero",
+     "statement": "If c₄ = 0 or c₆ = 0: m ≤ 5f + 12s.",
+     "hypotheses": [
+      "R a discrete valuation ring with fraction field K in which 6 ≠ 0; W a Weierstrass equation over K with Δ ≠ 0",
+      "c₄c₆ = 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/MD/HeightOneSpectrumLog.lean"
+     },
+     "prerequisites": [
+      "target:4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equality_p5",
+       "kind": "computation",
+       "statement": "y² = x³ + 5⁵ over ℤ_(5): m = 10 = 5·2 + 0."
+      },
+      {
+       "name": "x3_sub_x",
+       "kind": "computation",
+       "statement": "y² = x³ − x over ℤ_(2): 6 ≤ 22."
+      },
+      {
+       "name": "x3_add_one",
+       "kind": "computation",
+       "statement": "y² = x³ + 1: m = 3 at 3 and m = 4 at 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Weighted sums over a number field",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "tameConductor",
+     "statement": "δ(W) = (1/d)·log N(minimalDiscriminantIdeal); tame conductor 𝔣(W) = ∏_v v^(f_v), φ(W) = (1/d)·log N(𝔣(W)); ᾱ, β̄, γ̄ weighted sums when c₄c₆ ≠ 0; n(W) = δ(W) + h_∞(j). δ, φ, n invariant under changes of variables; 𝔣 ∣ algorithmicConductor ∣ minimal discriminant ideal; over ℚ for globally minimal W, δ = log abs(Δ), 𝔣 = (T(c₄, Δ)), φ = log T(c₄, Δ).",
+     "hypotheses": [
+      "F a number field of degree d = [F:ℚ] ≥ 1",
+      "W over F with Δ ≠ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/MD/WeierstrassCurveHeightOneSpectrum.lean; P5/MD/TwoCubic.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:4.1",
+      "tauceti:WeierstrassCurve.minimalDiscriminantIdeal",
+      "tauceti:WeierstrassCurve.algorithmicConductor",
+      "tauceti:WeierstrassCurve.algorithmicConductor_dvd_minimalDiscriminantIdeal",
+      "tauceti:WeierstrassCurve.IsGlobalMinimal",
+      "roadmap:EllipticCurves Layer 4.5a"
+     ],
+     "api": [
+      {
+       "name": "minimalDiscriminantHeight",
+       "role": "definition",
+       "statement": "δ(W)."
+      },
+      {
+       "name": "tameConductorHeight",
+       "role": "definition",
+       "statement": "φ(W)."
+      },
+      {
+       "name": "discJHeight",
+       "role": "definition",
+       "statement": "n(W) = δ(W) + h_∞(j)."
+      },
+      {
+       "name": "tameConductor_dvd_algorithmicConductor",
+       "role": "lemma",
+       "statement": "𝔣(W) ∣ algorithmicConductor."
+      },
+      {
+       "name": "tameConductor_rat",
+       "role": "lemma",
+       "statement": "Over ℚ, globally minimal: 𝔣(W) = (T(c₄, Δ))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cremona_11a1",
+       "kind": "computation",
+       "statement": "δ = 5·log 11, φ = log 11, n(W) = log 122023936."
+      },
+      {
+       "name": "x3_sub_x",
+       "kind": "computation",
+       "statement": "δ = 6·log 2, φ = log 4; algorithmic conductor 32."
+      },
+      {
+       "name": "invariance",
+       "kind": "compatibility",
+       "statement": "δ, φ, n(W) agree on W and C • W."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "logRadical_add_le",
+     "statement": "If c₄c₆ ≠ 0: rad_F(x) + γ̄ ≤ ᾱ + β̄ + φ + 4·log 6. If c₄c₆ = 0: δ ≤ 5φ + 12·log 6.",
+     "hypotheses": [
+      "F a number field of degree d = [F:ℚ] ≥ 1",
+      "W over F with Δ ≠ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/MD/HeightOneSpectrumLog.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:4.4",
+      "target:4.6",
+      "target:5.1"
+     ],
+     "api": [
+      {
+       "name": "minimalDiscriminantHeight_le_of_c4_mul_c6_eq_zero",
+       "role": "lemma",
+       "statement": "δ ≤ 5φ + 12·log 6 when c₄c₆ = 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cremona_11a1",
+       "kind": "computation",
+       "statement": "log 5117046 + 6·log 2 ≈ 19.61 ≤ 25.68."
+      },
+      {
+       "name": "x3_sub_x",
+       "kind": "computation",
+       "statement": "6·log 2 ≤ 10·log 2 + 12·log 6."
+      },
+      {
+       "name": "x3_add_5_pow_5",
+       "kind": "computation",
+       "statement": "δ ≈ 22.16 ≤ 55.51 with φ = log 900."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "discJHeight_le",
+     "statement": "If c₄c₆ ≠ 0 and H = h(x) + γ̄: δ + log 1728 ≤ h_fin(x) + γ̄; δ ≤ H; 3ᾱ ≤ H; 2β̄ ≤ H + log 2; h(j) − log 1728 ≤ h(x); n(W) ≤ H. For every W: h_fin(j) ≤ δ, so h(j) ≤ n(W) and δ ≤ n(W).",
+     "hypotheses": [
+      "F a number field of degree d = [F:ℚ] ≥ 1",
+      "W over F with Δ ≠ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/MD/JInvHxdef.lean, P5/MD/TwoCubic.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:4.5",
+      "target:5.1",
+      "mathlib:Height.logHeight₁_mul_le",
+      "mathlib:Height.logHeight₁_add_le"
+     ],
+     "api": [
+      {
+       "name": "finiteLogHeight_j_le",
+       "role": "lemma",
+       "statement": "h_fin(j) ≤ δ(W)."
+      },
+      {
+       "name": "absLogHeight₁_j_le_discJHeight",
+       "role": "lemma",
+       "statement": "h(j) ≤ n(W)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cremona_11a1",
+       "kind": "computation",
+       "statement": "h_fin(j) = δ = 5·log 11; h(j) = n(W) ≈ 18.62; H ≈ 19.45."
+      },
+      {
+       "name": "j_1728",
+       "kind": "degenerate",
+       "statement": "j = 1728: h_fin(j) = 0 ≤ δ."
+      },
+      {
+       "name": "h_of_x",
+       "kind": "computation",
+       "statement": "11a1: x = −1906624/4348377, h(x) ≈ 15.29."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Szpiro-type bounds over number fields",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "discJHeight_le_of_logRadical",
+     "statement": "Let 0 < ε < 1/5, W over F with Δ ≠ 0, and B′ ≥ −(1 + ε)·log 2 with h(x) ≤ (1 + ε)·rad_F(x) + B′ when c₄c₆ ≠ 0. Then ((1 − 5ε)/6)·n(W) ≤ (1 + ε)(φ(W) + 8) + B′, and the same for δ(W) and h(j).",
+     "hypotheses": [
+      "F a number field of degree d = [F:ℚ] ≥ 1",
+      "0 < ε < 1/5",
+      "B′ ≥ −(1 + ε)·log 2"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/MD/TwoCubic.lean, P5/MD/WeierstrassCurveHeightOneSpectrum.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cremona_11a1",
+       "kind": "computation",
+       "statement": "ε = 1/100, B′ = 0: 2.95 ≤ 10.50."
+      },
+      {
+       "name": "constant",
+       "kind": "computation",
+       "statement": "(log 2)/2 + 4·log 6 = 7.5136 < 8; case c₄c₆ = 0: 4.826 ≤ 7.307."
+      },
+      {
+       "name": "epsilon_fifth",
+       "kind": "degenerate",
+       "statement": "At ε = 1/5 the left side vanishes."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "discJHeight_le_of_rootDiscAbcBound",
+     "statement": "If S(d, 1/(36m + 41), C) with C ≥ 0, then for every F of degree d and W with Δ ≠ 0, δ(W), h(j), n(W) ≤ (6 + 1/(m+1))(φ(W) + d_F) + 7C + 56; under S(d, 1/(t+1), C(d, t)) for all d, t this gives the published (6 + 1/(m+1))(φ + d_F) + 7·C(d, 36m + 40) + 72.",
+     "hypotheses": [
+      "d ≥ 1, m ∈ ℕ, C ≥ 0 real"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "ST/SzpiroConjecture.lean; P5/SA/KeyNumberField.lean, P5/SA/CorollariesCondition.lean; P5/AS/SzpiroIndex.lean"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "slope_m0",
+       "kind": "computation",
+       "statement": "m = 0: ε = 1/41, slope 7."
+      },
+      {
+       "name": "cremona_11a1",
+       "kind": "computation",
+       "statement": "18.62 ≤ 72.79 + 7C."
+      },
+      {
+       "name": "epsilon_arith",
+       "kind": "computation",
+       "statement": "1 + ε = (36m + 42)/(36m + 41), 1 − 5ε = (36m + 36)/(36m + 41)."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "discJHeight_le_of_logDiscAbcBound",
+     "statement": "If N(d, 1/(36m + 41), A) with A ≥ 0: δ(W), h(j), n(W) ≤ (6 + 1/(m+1))·φ(W) + 7(A + 8)(1 + D_F) (published: 7(A(d, 36m + 40) + 12)(1 + D_F)). Under N(d, 1/41, A), good reduction outside a finite Σ gives h(j) ≤ (14/d)·Σ_(v ∈ Σ) log N(v) + 7(A + 8)(1 + D_F) (published: 7(A(d, 40) + 12)(1 + D_F)).",
+     "hypotheses": [
+      "d ≥ 1, m ∈ ℕ, A ≥ 0 real"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/SA/CorollariesCondition.lean; P5/AS/SzpiroIndex.lean"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:4.1",
+      "target:6.1"
+     ],
+     "api": [
+      {
+       "name": "absLogHeight₁_j_le_of_goodReduction",
+       "role": "theorem",
+       "statement": "The bound for h(j) under good reduction outside Σ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "over_Q",
+       "kind": "degenerate",
+       "statement": "F = ℚ: n(W) ≤ (6 + 1/(m+1))·φ + 7A + 56."
+      },
+      {
+       "name": "cremona_11a1",
+       "kind": "computation",
+       "statement": "Σ = {11}: 18.62 ≤ 14·log 11 + 7A + 56."
+      },
+      {
+       "name": "bad_outside",
+       "kind": "non-example",
+       "statement": "Without good reduction outside Σ, φ is not bounded by the primes of Σ."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "computable_szpiroBound",
+     "statement": "C = C₅ gives 7·T_(100(d+1))(d + 36m + 40) + 72; C = C₂ gives 7·2^2^(((d+3)!)^160·(36m + 42)²) + 72; A = A₅ gives 7·(T₂(2500·2^d·(36m + 42)) + 12). (d, m) ↦ 7·C₅(d, 36m + 40) + 72 is primitive recursive, and Computable₂ C ⇒ (d, m) ↦ 7·C(d, 36m + 40) + 72 is computable.",
+     "hypotheses": [
+      "d ≥ 1, m ∈ ℕ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "ST/SzpiroConjecture.lean, ST/SzpiroConjectureSharp.lean; P5/SA/ComputableSzpiroIndex.lean; P5/SzpiroConjecture/ExplicitConstants/IntegerConstant.lean, SzpiroConjectureConstantComputable.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:6.2",
+      "target:6.3",
+      "mathlib:Computable₂",
+      "mathlib:Primrec₂"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "c2_exponent",
+       "kind": "computation",
+       "statement": "C₂(d, 36m + 40) has M₂ = ((d+3)!)^160·(36m + 42)²."
+      },
+      {
+       "name": "a5_value",
+       "kind": "computation",
+       "statement": "A₅(1, 40) = T₂(210000)."
+      },
+      {
+       "name": "c5_value",
+       "kind": "computation",
+       "statement": "C₅(1, 40) = T₂₀₀(41)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "The covolume of the period lattice and the Faltings height",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "covolume_periodLattice_ge",
+     "statement": "For an elliptic Weierstrass equation W over ℂ, covol(periodLattice W) ≥ max(abs(c₄)³, abs(c₆)²)^(−1/6).",
+     "hypotheses": [
+      "W : WeierstrassCurve ℂ elliptic"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/MD/TwoCubic.lean; P10/MD/NotLtLeAntisymm.lean, P10/MD/ClosedBallIndicator.lean, P10/MD/HComp.lean"
+     },
+     "prerequisites": [
+      "gap:covolume-area-integral",
+      "tauceti:WeierstrassCurve.periodLattice",
+      "mathlib:ZLattice.covolume",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations Layer 1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lemniscatic",
+       "kind": "computation",
+       "statement": "y² = x³ − x: covol = ϖ² ≈ 6.8752 ≥ 48^(−1/2) ≈ 0.144."
+      },
+      {
+       "name": "cremona_11a1",
+       "kind": "computation",
+       "statement": "covol ≈ 1.8515 ≥ 0.0368."
+      },
+      {
+       "name": "scaling",
+       "kind": "compatibility",
+       "statement": "Under C • W both sides are multiplied by abs(u)²."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "faltingsHeight_le_discJHeight",
+     "statement": "For W with Δ ≠ 0 over a number field F, 12·h_Fal(E/F) ≤ n(W) + log 1729, with h_Fal written as the lattice expression of EllipticCurvePeriodsAndModularParametrizations §5.2 (the source states the bound for its height built from the area integral).",
+     "hypotheses": [
+      "F a number field of degree d = [F:ℚ] ≥ 1",
+      "W over F with Δ ≠ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P5/MD/TwoCubic.lean; ST/SzpiroConjectureSharp.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:7.1",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §5.2",
+      "roadmap:ArakelovGeometryAndAbelianHeights §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cremona_11a1",
+       "kind": "computation",
+       "statement": "12·h_Fal ≈ −3.70 ≤ 26.08."
+      },
+      {
+       "name": "j_1728",
+       "kind": "degenerate",
+       "statement": "max(abs(σj), abs(σj − 1728)) = 1728 ≤ 1729·1728."
+      },
+      {
+       "name": "non_minimal",
+       "kind": "compatibility",
+       "statement": "Both sides are invariant under changes of variables."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "faltingsHeight_le_of_rootDiscAbcBound",
+     "statement": "Under S(d, 1/(3m + 8), C), C ≥ 0: h_Fal(E/F) ≤ (1/2 + 1/(m+1))(φ(W) + d_F) + (4/3)C + 13 ≤ … + 2C + 15. Under N(d, 1/(3m + 8), A), A ≥ 0: h_Fal(E/F) ≤ (1/2 + 1/(m+1))·φ(W) + 2(A + 7)(1 + D_F) ≤ … + 2(A(d, 3m + 7) + 12)(1 + D_F). The source states the particular forms for its height built from the area integral.",
+     "hypotheses": [
+      "d ≥ 1, m ∈ ℕ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "ST/SzpiroConjectureSharp.lean; P5/AS/SzpiroIndex.lean; P5/SA/CorollariesCondition.lean"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "m0",
+       "kind": "computation",
+       "statement": "m = 0: ε = 1/8, slope 3/2."
+      },
+      {
+       "name": "m1",
+       "kind": "computation",
+       "statement": "m = 1: ε = 1/11 and (1 + ε)/(2(1 − 5ε)) = 1."
+      },
+      {
+       "name": "limit",
+       "kind": "degenerate",
+       "statement": "m → ∞: slope → 1/2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Minimal pairs and modified Szpiro over ℚ",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "primeSquareDivisor",
+     "statement": "T(x, k) = ∏_(p ∣ k) p^(1 + [p ∣ x]) for x ∈ ℤ, k ≠ 0. rad(k) ∣ T(x, k) ∣ rad(k)²; T(x, kk′) ∣ T(x, k)T(x, k′); monotone in the primes of x and k; T(x, 1728) ∣ 36; T(W) = T(c₄, Δ).",
+     "hypotheses": [
+      "x, k integers, k ≠ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "ST/SzpiroConjecture.lean; P10/SzpiroConjecture/LSeriesBounds/SizeRoot.lean"
+     },
+     "prerequisites": [
+      "mathlib:UniqueFactorizationMonoid.radical"
+     ],
+     "api": [
+      {
+       "name": "primeSquareDivisor_mul_dvd",
+       "role": "lemma",
+       "statement": "T(x, kk′) ∣ T(x, k)·T(x, k′)."
+      },
+      {
+       "name": "primeSquareDivisor_1728_dvd",
+       "role": "lemma",
+       "statement": "T(x, 1728) ∣ 36."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cremona_pair",
+       "kind": "computation",
+       "statement": "T(496, −1728·11⁵) = 132."
+      },
+      {
+       "name": "lemniscatic",
+       "kind": "computation",
+       "statement": "T(48, 64) = 4."
+      },
+      {
+       "name": "zero_one",
+       "kind": "degenerate",
+       "statement": "T(0, k) = rad(k)² and T(1, k) = rad(k)."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "minimalPair_rpow_le",
+     "statement": "(a) For a minimal pair (no p with p⁴ ∣ x and p⁶ ∣ y) with xy ≠ 0, x³ ≠ y², g = gcd(x³, y²): g·rad((x³/g)(y²/g)((x³ − y²)/g)) ∣ abs(x)·abs(y)·T(x, x³ − y²). (b) Under Q(ε, K) with 0 < ε < 1/5 and K ≥ 1, M^((1−5ε)/6) ≤ K·T(x, x³ − y²)^(1+ε) for every minimal pair with x³ ≠ y², M = max(abs(x)³, y², abs(x³ − y²)).",
+     "hypotheses": [
+      "(x, y) a minimal pair"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P10/MD/WeierstrassCurveHeightOneSpectrum.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:8.1",
+      "tauceti:WeierstrassCurve.IsMinimalPairNF",
+      "roadmap:EllipticCurves Layer 8"
+     ],
+     "api": [
+      {
+       "name": "minimalPair_dvd",
+       "role": "lemma",
+       "statement": "The divisibility (a)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cremona_pair",
+       "kind": "computation",
+       "statement": "(496, 20008): g = 2⁶, g·rad = 327490944, abs(x)·abs(y)·T = 1309963776."
+      },
+      {
+       "name": "y_zero",
+       "kind": "degenerate",
+       "statement": "(3, 0): T = 9, M = 27 ≤ T⁵."
+      },
+      {
+       "name": "not_minimal",
+       "kind": "non-example",
+       "statement": "(80, 704): g·rad = 450560 does not divide 225280."
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "modifiedSzpiro_le_of_rationalAbcBound",
+     "statement": "B(ε, K, N) = 6·(K·(36N)^(1+ε))^(1/(2(1−5ε))). (a) Under Q(ε, K) with 0 < ε < 1/5 and K ≥ 1, max(abs(c₄)³, c₆², 1728·abs(Δ)) ≤ B(ε, K, N)¹² for every positive N divisible by T(W). (b) If Q(1/(t+1), K(t)) for all t, then max(abs(c₄)³, c₆², abs(Δ)) ≤ 6¹²·36⁷·max(K(36m + 40), 1)⁷·T(W)^(6 + 1/(m+1)).",
+     "hypotheses": [
+      "W a Weierstrass equation over ℚ with Δ ≠ 0, globally minimal over ℤ (Tau Ceti IsGlobalMinimal ℤ)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P10/MD/CRelationKey.lean, P10/MD/OnePosFindGreatest.lean, P10/MD/LeOfDvdPosOfDvdOfPos.lean; P10/SzpiroConjecture/LSeriesBounds/SizeRoot.lean; P5/AS/SzpiroIndex.lean, P5/SA/CorollariesCondition.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:5.1",
+      "target:8.1",
+      "target:8.2",
+      "tauceti:WeierstrassCurve.IsGlobalMinimal.dvd_six_of_pow_dvd",
+      "tauceti:WeierstrassCurve.IsGlobalMinimal",
+      "roadmap:EllipticCurves Layer 4.5a",
+      "roadmap:EllipticCurves Layer 4.5b"
+     ],
+     "api": [
+      {
+       "name": "szpiroBase",
+       "role": "definition",
+       "statement": "B(ε, K, N)."
+      },
+      {
+       "name": "szpiroBase_mono",
+       "role": "lemma",
+       "statement": "B is increasing in N."
+      }
+     ],
+     "tests": [
+      {
+       "name": "lemniscatic",
+       "kind": "computation",
+       "statement": "y² = x³ − x: u = 2, (3, 0), 4096·27 = 110592 = 48³ = 1728·64."
+      },
+      {
+       "name": "cremona_11a1",
+       "kind": "computation",
+       "statement": "u = 1 and the pair (496, 20008)."
+      },
+      {
+       "name": "qualitative",
+       "kind": "compatibility",
+       "statement": "(b) with T(W) ≤ N(W) gives Tau Ceti AbcConjecture.algorithmicModifiedSzpiroConjecture."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "The algorithmic conductor exponent over ℚ",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "valuation_Δ_le_of_isTateTerminal",
+     "statement": "For p prime, R = ℤ_p or ℤ_(p), W over R with Δ ≠ 0 and IsTateTerminal W p s with s not of the form I_n: p ∣ c₄ and componentCount(s) + 1 ≤ ord_p Δ ≤ componentCount(s) + 1 + ord_p 1728. For p ≥ 5 the upper bound is the equality of TameSzpiro §1.2; the bounds at p = 2 and p = 3 are the source's theorem.",
+     "hypotheses": [
+      "p prime",
+      "R = ℤ_p or ℤ_(p)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "ST/SzpiroConjecture.lean; P10/SzpiroConjecture/TamagawaNumbers/NonsingularPoints.lean, HcoverHsing2.lean"
+     },
+     "prerequisites": [
+      "tauceti:WeierstrassCurve.IsTateTerminal",
+      "tauceti:WeierstrassCurve.IsTateTerminal.pow_componentCount_add_one_dvd_Δ",
+      "tauceti:WeierstrassCurve.isTateTerminal_map_iff",
+      "tauceti:TauCeti.ReductionSymbol.componentCount",
+      "mathlib:PadicInt",
+      "roadmap:EllipticCurves §4.4",
+      "tauceti:WeierstrassCurve.IsTateTerminal.isMinimal_baseChange",
+      "tauceti:WeierstrassCurve.reductionSymbol_eq_of_isTateTerminal",
+      "tauceti:WeierstrassCurve.forall_reductionSymbol_ne_I_iff",
+      "roadmap:TameSzpiro §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "type_III_equality",
+       "kind": "computation",
+       "statement": "y² = x³ − 2x over ℤ₂: III, 3 ≤ 9 ≤ 9."
+      },
+      {
+       "name": "type_IIstar",
+       "kind": "computation",
+       "statement": "y² = x³ + 5⁵ over ℤ₅: II*, 10 ≤ 10 ≤ 10."
+      },
+      {
+       "name": "twelve_fails",
+       "kind": "non-example",
+       "statement": "ord_p 12 in place of ord_p 1728 fails at y² = x³ − 2x (9 > 5)."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "algorithmicOggExponent_le_two_add",
+     "statement": "For W globally minimal over ℤ and p prime: f_p = 0 if p ∤ Δ; f_p = 1 if p ∣ Δ, p ∤ c₄; 2 ≤ f_p ≤ 2 + ord_p 1728 if p ∣ Δ and p ∣ c₄. At p ≥ 5 the exponent at additive reduction is 2 (TameSzpiro §1.2). Hence T(W) ∣ N(W) ∣ 1728·T(W).",
+     "hypotheses": [
+      "W a Weierstrass equation over ℚ with Δ ≠ 0, globally minimal over ℤ (Tau Ceti IsGlobalMinimal ℤ)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "ST/SzpiroConjecture.lean; P10/SzpiroConjecture/TamagawaNumbers/CorollariesCondition2.lean; P10/SzpiroConjecture/ConductorCounting/PrimeConditionConductorCondition.lean, ExistsComputableNcardCondition.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:8.1",
+      "target:9.1",
+      "tauceti:WeierstrassCurve.algorithmicOggExponent",
+      "tauceti:WeierstrassCurve.algorithmicConductor",
+      "tauceti:WeierstrassCurve.exists_isTateTerminal_reductionSymbol",
+      "tauceti:WeierstrassCurve.IsGlobalMinimal.dvd_absNorm_algorithmicConductor_iff",
+      "tauceti:WeierstrassCurve.IsGlobalMinimal.sq_dvd_absNorm_algorithmicConductor_iff",
+      "roadmap:EllipticCurves §4.4",
+      "roadmap:EllipticCurves Layer 8",
+      "roadmap:TameSzpiro §1.2"
+     ],
+     "api": [
+      {
+       "name": "absNorm_algorithmicConductor_dvd",
+       "role": "theorem",
+       "statement": "N(W) ∣ 1728·T(W)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cremona_11a1",
+       "kind": "computation",
+       "statement": "N = 11 = T(W)."
+      },
+      {
+       "name": "lemniscatic",
+       "kind": "computation",
+       "statement": "T(W) = 4, N(W) = 32 ∣ 6912."
+      },
+      {
+       "name": "attained",
+       "kind": "computation",
+       "statement": "y² = x³ − 2x: f₂ = 8, N = 256."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Conductor, Faltings height and Tamagawa product over ℚ",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "modifiedSzpiro_le_conductor_of_rationalAbcBound",
+     "statement": "Under Q(ε, K) with 0 < ε < 1/5 and K ≥ 1: max(abs(c₄)³, c₆², 1728·abs(Δ)) ≤ B(ε, K, N(W))¹², and h_Fal(E/ℚ) = −(1/2)·log covol(periodLattice W) ≤ log B(ε, K, T(W)) ≤ log B(ε, K, N(W)). At ε = 1/(n+6), K = K_(n+5): B¹² = 6¹²·K^(6(n+6)/(n+1))·(36N(W))^(6 + 36/(n+1)).",
+     "hypotheses": [
+      "W a Weierstrass equation over ℚ with Δ ≠ 0, globally minimal over ℤ (Tau Ceti IsGlobalMinimal ℤ)",
+      "0 < ε < 1/5, K ≥ 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P10/SzpiroConjecture/ExplicitConstants/SzpiroOverRationals.lean; ST/SzpiroConjecture.lean, ST/SzpiroConjectureSharp.lean; P10/MD/CastRingHomHsize.lean, P10/MD/TwoCubic.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:7.1",
+      "target:8.3",
+      "target:9.2",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §2.6",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §5.1"
+     ],
+     "api": [
+      {
+       "name": "faltingsHeight_le_of_rationalAbcBound",
+       "role": "theorem",
+       "statement": "The Faltings height bound over ℚ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "n_zero",
+       "kind": "computation",
+       "statement": "n = 0: B¹² = 6¹²·K₅^36·(36N)^42."
+      },
+      {
+       "name": "cremona_11a1",
+       "kind": "computation",
+       "statement": "h_Fal ≈ −0.308 ≤ log B, as B ≥ 6."
+      },
+      {
+       "name": "lemniscatic",
+       "kind": "computation",
+       "statement": "110592 ≤ B(ε, K, 32)¹²."
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "tamagawaNumberAt_le",
+     "statement": "For W globally minimal over ℤ and every p: 1 ≤ c_p ≤ max(1, ord_p Δ), c_p = tamagawaNumberAt; tam(W) = tamagawaProduct ≤ d(abs(Δ)).",
+     "hypotheses": [
+      "W a Weierstrass equation over ℚ with Δ ≠ 0, globally minimal over ℤ (Tau Ceti IsGlobalMinimal ℤ)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "ST/SzpiroConjectureSharp.lean; P10/SzpiroConjecture/TamagawaNumbers/NonsingularPoints.lean, HcoverHsing2.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.2",
+      "tauceti:WeierstrassCurve.tamagawaNumberAt",
+      "tauceti:WeierstrassCurve.tamagawaProduct",
+      "tauceti:WeierstrassCurve.tamagawaNumber_smul",
+      "tauceti:WeierstrassCurve.tamagawaNumber_eq_index",
+      "tauceti:WeierstrassCurve.tamagawaNumber_pos",
+      "tauceti:WeierstrassCurve.Affine.index_nonsingularReduction_le_componentCount",
+      "tauceti:WeierstrassCurve.IsGlobalMinimal.isMinimal_adicCompletion",
+      "roadmap:EllipticCurves §4.2",
+      "roadmap:EllipticCurves §4.4"
+     ],
+     "api": [
+      {
+       "name": "tamagawaProduct_le_card_divisors",
+       "role": "theorem",
+       "statement": "tam(W) ≤ d(abs(Δ))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cremona_11a1",
+       "kind": "computation",
+       "statement": "c₁₁ = 5 = ord₁₁ Δ, tam = 5 ≤ d(11⁵) = 6."
+      },
+      {
+       "name": "lemniscatic",
+       "kind": "computation",
+       "statement": "c₂ = 2, tam = 2 ≤ d(64) = 7."
+      },
+      {
+       "name": "type_IIstar",
+       "kind": "computation",
+       "statement": "y² = x³ + 5⁵: c₅ = 1."
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "card_divisors_le_rpow",
+     "statement": "For k ≥ 1 and n ≥ 1, d(n) ≤ (2k)^(2^k)·n^(1/k).",
+     "hypotheses": [
+      "k ≥ 1, n ≥ 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P10/SA/EqZeroOrPosDivisorsZero.lean"
+     },
+     "prerequisites": [
+      "roadmap:AnalyticNumberTheoryPartI §3.1c",
+      "mathlib:Nat.divisors"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "k_one",
+       "kind": "degenerate",
+       "statement": "k = 1: d(n) ≤ 4n."
+      },
+      {
+       "name": "n_720",
+       "kind": "computation",
+       "statement": "k = 2: d(720) = 30 ≤ 256·√720."
+      },
+      {
+       "name": "sqrt_bound",
+       "kind": "compatibility",
+       "statement": "At k = 2, Tau Ceti Nat.card_divisors_le_two_mul_sqrt gives the sharper d(n) ≤ 2·⌊√n⌋."
+      }
+     ]
+    },
+    {
+     "id": "10.4",
+     "kind": "theorem",
+     "name": "tamagawaProduct_le_of_rationalAbcBound",
+     "statement": "Under Q(ε, K) with 0 < ε < 1/5 and K ≥ 1, for every k ≥ 1: tam(W) ≤ (2k)^(2^k)·B(ε, K, T(W))^(12/k) ≤ (2k)^(2^k)·B(ε, K, N(W))^(12/k).",
+     "hypotheses": [
+      "W a Weierstrass equation over ℚ with Δ ≠ 0, globally minimal over ℤ (Tau Ceti IsGlobalMinimal ℤ)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "ST/SzpiroConjectureSharp.lean; P10/MD/LeOfDvdPosOfDvdOfPos.lean"
+     },
+     "prerequisites": [
+      "target:8.3",
+      "target:10.1",
+      "target:10.2",
+      "target:10.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "k_12",
+       "kind": "computation",
+       "statement": "k = 12: tam(W) ≤ 24^4096·B."
+      },
+      {
+       "name": "cremona_11a1",
+       "kind": "computation",
+       "statement": "tam = 5 is below the bound for every k."
+      },
+      {
+       "name": "semistable",
+       "kind": "compatibility",
+       "statement": "For semistable W, T(W) = N(W) and the two bounds agree."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "EllipticCurves",
+   "sections": [
+    "4.1",
+    "4.2",
+    "4.4",
+    "Layer 4.5a",
+    "Layer 4.5b",
+    "Layer 8"
+   ],
+   "what": "Reduction predicates and local minimal discriminants (4.1), E₀ (4.2), Tate's algorithm, stopping conditions, reduction symbols, component counts and the algorithmic Ogg exponent (4.4), minimal discriminant ideals and global minimality (4.5a), global minimal equations over ℤ (4.5b), minimal pairs, the algorithmic conductor and the qualitative abc and modified Szpiro statements (Layer 8); all implemented in Tau Ceti at the pin."
+  },
+  {
+   "roadmap": "TameSzpiro",
+   "sections": [
+    "1.2"
+   ],
+   "what": "Over a discrete valuation ring with perfect residue field in which 2 and 3 are units: the algorithmic exponent at additive reduction is exactly 2, i.e. v(Δ) = componentCount(s) + 1 on a minimal equation (9.1, 9.2 at p ≥ 5)."
+  },
+  {
+   "roadmap": "EllipticCurvePeriodsAndModularParametrizations",
+   "sections": [
+    "Layer 1",
+    "2.6",
+    "5.1",
+    "5.2"
+   ],
+   "what": "The period lattice (Layer 1) with the addition 'covolume = area integral'; the Néron lattice over ℚ (2.6); the lattice formulas for the Faltings height over ℚ (5.1) and over a number field (5.2)."
+  },
+  {
+   "roadmap": "ArakelovGeometryAndAbelianHeights",
+   "sections": [
+    "3.1"
+   ],
+   "what": "The Faltings height of an abelian variety over a number field."
+  },
+  {
+   "roadmap": "DiophantineApproximationAndTranscendence",
+   "sections": [
+    "0.2"
+   ],
+   "what": "The absolute height and its independence of the field."
+  },
+  {
+   "roadmap": "AnalyticNumberTheoryPartI",
+   "sections": [
+    "3.1c"
+   ],
+   "what": "Divisor bounds from local factors (10.3)."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ExplicitConsequencesOfAbcPartII",
+   "what": "Planned as Part II under this name: heights, the radical, the predicates Q, Q±, S, N and P and the constants of 1.1–1.3, 2.1–2.3 and 3.1–3.3, cited by the section numbers of this README."
+  },
+  {
+   "roadmap": "EffectiveAbcInequalities",
+   "what": "Planned under this name: Q(ε, K), K_n, K′_n and the towers (2.1–2.2), and 2.2(c) for comparison; a proof of Q(1/(n+1), K_n) there instantiates 8.3 and Layer 10."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "covolume-area-integral",
+   "title": "The covolume of the period lattice as an area integral",
+   "neededBy": [
+    "7.1"
+   ],
+   "detail": "For an elliptic W over ℂ, abs(4z³ + b₂z² + 2b₄z + b₆)⁻¹ is Lebesgue integrable on ℂ and covol(periodLattice W) = 2·∫_ℂ abs(4z³ + b₂z² + 2b₄z + b₆)⁻¹ dλ(z). Route: z ↦ ℘(z) − b₂/12 maps a fundamental parallelogram minus the 2-torsion two-to-one onto ℂ minus the three roots (Tau Ceti PeriodPair.weierstrassPoint_surjective), with Jacobian abs(℘′)² and ℘′² equal to the cubic at ℘; change of variables (Mathlib MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul) on each sheet. Integrability: O(1/distance) near each simple root, O(abs(z)⁻³) at infinity. It is the complex analogue of the real-period integral of that roadmap's 1.6; neither EllipticCurvePeriodsAndModularParametrizations nor Tau Ceti states it. The source (AAC26, P5/MD/TwoCubic.lean) states the identity for the area abs(Im(ω₁·conj ω₂)) of a period pair with g₂ = c₄/12 and g₃ = c₆/216.",
+   "needs": "The identity covol(periodLattice W) = 2·∫_ℂ abs(4z³ + b₂z² + 2b₄z + b₆)⁻¹ dλ(z), with the integrand integrable, for every elliptic W over ℂ.",
+   "supplier": "EllipticCurvePeriodsAndModularParametrizations",
+   "section": "Layer 1: the period lattice of a complex Weierstrass equation (a new section after 1.6: the covolume as an area integral)"
+  }
+ ]
+}
