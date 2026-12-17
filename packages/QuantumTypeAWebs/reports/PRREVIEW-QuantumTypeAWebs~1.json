@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuantumTypeAWebs~1",
+  "head": "8aadf14e52dd815f8f8a0fc9f38e5ee5a1003fb2",
+  "pr": 6767,
+  "folder": "QuantumTypeAWebs",
+  "date": "2026-12-17",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. All 15 sampled targets checked: about 120 source locators read in Brundan (arXiv v4; the published version is not readable), CKM, TVW, Elias, Queffelec-Sartori, LTV (HAL), Baumann, Stacks 00MT and Wang-Wojciechowski; 37 supplier citations resolved on main; 33 library declarations opened at the pin f98bd9c. Relation 7, the crossings, their inverses, the pitchfork and twist identities and the interchange sign were verified in exact arithmetic for N = 2, 3, 4. Suggested.lean elaborates with sorry warnings only; one-tactic probes close nothing. Dependency check: 0 problems. Automatic checks: the set_option (R02), sorry in two definitions (R03) and the admitted example (C02) are real; none set aside. R01 is a false sentence in the Summary (skew Howe functor stated on U-dot instead of its N-bounded quotient).",
+  "text": "8cdb3317d46122ab",
+  "supplier_gaps": "add"
+ }
+}
