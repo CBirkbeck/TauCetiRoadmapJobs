@@ -5,7 +5,7 @@
 Its headline statements:
 
 - *Geodesic points and metric cones.* In a CAT(0) metric space, for x, y and t ∈ [0, 1], exactly one point p satisfies d(z, p)² ≤ (1 − t)·d(z, x)² + t·d(z, y)² − t(1 − t)·d(x, y)² for every z. With a cone structure, the pairing ⟨x, y⟩ = (‖x‖² + ‖y‖² − d(x, y)²)/2, ‖x‖ = d(x, 0), is homogeneous and superadditive: ⟨z, x⟩ + ⟨z, y⟩ ≤ ⟨z, x ⊞ y⟩. If x ⊞ x′ = 0, translation by x is an isometry of the cancellation set {z : ⟨z, x⟩ + ⟨z, x′⟩ = 0}, and compatible families of such pairs lie in one flat set, where every ⟨z, ·⟩ is additive.
-- *Ultralimits and three inequalities.* Along any ultrafilter on any index set, at any scales, rescaled ultralimits of Hadamard spaces are Hadamard, with coordinatewise geodesic points and cone structures. Spaces with the quadrilateral inequality have Enflo type 2 with constant 1. In a CAT(0) metric space, inductive means of weighted samples approach every minimiser b of their weighted squared-distance sum V at mean-square rate V(b)/(n + 1). In a Hadamard space, d(y, C)² ≤ d(y, A)² + d(y, B)² when A is closed, convex and nonempty, B is nonempty and C ⊇ proj_A(B).
+- *Ultralimits and three inequalities.* Along any ultrafilter on any index set, at any scales, rescaled ultralimits of Hadamard spaces are Hadamard, with coordinatewise geodesic points; if the factors carry cone structures and the base points are their cone points, coordinatewise scaling is a cone structure on the ultralimit, with coordinatewise box sums. Spaces with the quadrilateral inequality have Enflo type 2 with constant 1. In a CAT(0) metric space, inductive means of weighted samples approach every minimiser b of their weighted squared-distance sum V at mean-square rate V(b)/(n + 1). In a Hadamard space, d(y, C)² ≤ d(y, A)² + d(y, B)² when A is closed, convex and nonempty, B is nonempty and C ⊇ proj_A(B).
 - *The cone theorem and opposite filtrations.* The L² filtrations 𝔉(L) form a Hadamard space, and const_0 with the dilations is a cone structure on it with x ⊞ y = x ∗ y and ⟨x, y⟩ = M(x, y), so M(z, x) + M(z, y) ≤ M(z, x ∗ y) for all filtrations. x ∗ x′ = const_0 exactly when the joint rank measure is carried by the antidiagonal, and then ⟨z, x⟩ + ⟨z, x′⟩ = 0 exactly when every value S of z satisfies S = (S ⊓ x_a) ⊔ (S ⊓ x′_(−a)) at every non-atom a of the rank measure of x.
 - *The canonical filtration.* Let P be a sublattice of L containing ⊥ and ⊤, and deg supermodular and closed on P with deg(⊥) = 0 and integrated degree ID_deg(y) ≤ B·‖y‖ for finite-step filtrations y with values in P. Then exactly one filtration h has its values in P, satisfies deg(S) ≤ ⟨1_S, h⟩ on P with equality at its values, and has deg(⊤) = m(h). Its norm ‖h‖ is the least nonnegative such B.
 
@@ -197,7 +197,7 @@ Let a group G act on X by isometries, and write Fix(G) for its fixed set.
 Route:
 
 - (a) Fix(G) is an intersection of closed sets. For fixed points x, y and g ∈ G, 1.1(d) gives g·p_t(x, y) = p_t(g·x, g·y) = p_t(x, y).
-- (b) The orbit is nonempty and bounded. Let c be its circumcentre (CATZeroSpaces 4.1). It is fixed (CATZeroSpaces 4.2). Its circumradius is at most the circumradius at x, which is at most r. Since x lies in the orbit, d(c, x) ≤ r.
+- (b) The orbit is nonempty and bounded. Let c be its circumcentre (CATZeroSpaces 4.1). Each g is an isometry and permutes the orbit, so g·c is again a circumcentre of it, and g·c = c by the uniqueness in CATZeroSpaces 4.1. Its circumradius is at most the circumradius at x, which is at most r. Since x lies in the orbit, d(c, x) ≤ r.
   - For a closed convex C containing the orbit, proj_C(c) has circumradius at most that of c, because projections are 1-Lipschitz and fix the orbit.
   - So proj_C(c) is also a circumcentre, and equals c by uniqueness.
 - (c) Write b for the barycentre.
@@ -205,7 +205,7 @@ Route:
   - For q ∈ Fix(G), (1/#G)·Σ_g d(q, g·y)² = (1/#G)·Σ_g d(g⁻¹·q, y)² = d(q, y)².
   - So b minimises d(·, y)² over Fix(G), and b = proj_(Fix(G))(y).
 
-*Needs:* 1.1, 2.2; CATZeroSpaces 3.3, 4.1, 4.2; Mathlib `IsIsometricSMul`, `isometry_smul`.
+*Needs:* 1.1, 2.2; CATZeroSpaces 3.3, 4.1; Mathlib `IsIsometricSMul`, `isometry_smul`.
 
 **Checks.**
 
@@ -222,7 +222,7 @@ Nested discs and half-planes in ℝ²; weighted means in ℝⁿ; the tripod; fin
 
 ### Dependencies
 
-2.1 uses 1.1 and CATZeroSpaces 2.1, 3.1 and 3.3. 2.2 uses 2.1 and CATZeroSpaces 3.2–3.4. 2.3 uses 1.1, 2.2 and CATZeroSpaces 3.3, 4.1–4.2.
+2.1 uses 1.1 and CATZeroSpaces 2.1, 3.1 and 3.3. 2.2 uses 2.1 and CATZeroSpaces 3.2–3.4. 2.3 uses 1.1, 2.2 and CATZeroSpaces 3.3 and 4.1.
 
 ## Layer 3: Busemann limits in squared form
 
@@ -529,7 +529,7 @@ Route: induction on q.
 - *Sides.* The sides along the last coordinate give Σ_s d(x_s, x_(s⊕e_(q+1)))².
 - *Inductive hypothesis.* The other sides are the diagonal sums of the two q-cubes s′ ↦ x_(s′,0) and s′ ↦ x_(s′,1). By the inductive hypothesis they are bounded by the edge sums along the first q coordinates.
 
-Lean: `sum_dist_sq_compl_le`, with the quadrilateral inequality as a hypothesis.
+Lean: `sum_dist_sq_compl_le`, with the quadrilateral inequality as a hypothesis. There a vertex s is the set of its coordinates equal to 1, so s̄ is its complement and s ⊕ e_i its symmetric difference with {i} (Mathlib `symmDiff`).
 
 *Needs:* CATZeroSpaces 1.3.
 
@@ -664,7 +664,7 @@ Route:
     - v_i = o_i when n(i) = ∞ and s_i = 0.
   - Then abs(s_i)·d(u^n_i, v_i) ≤ 2^(1−n) for every i ∈ B_n. So v is admissible, and ρ(u^n, v) ≤ 2^(1−n).
 
-Lean: `AdmissibleFamily` is the type of admissible families, and `exists_pseudoMetricSpace_admissibleFamily` states (a): some pseudometric on it is the 𝒰-limit of the rescaled distances.
+Lean: `AdmissibleFamily` is the type of admissible families, the subtype of the product cut out by Mathlib `Filter.IsBoundedUnder` along 𝒰, and `exists_pseudoMetricSpace_admissibleFamily` states (a): some pseudometric on it is the 𝒰-limit of the rescaled distances.
 
 *Needs:* Mathlib `Ultrafilter`, `CountableInterFilter`, `SeparationQuotient`, `SeparationQuotient.instMetricSpace`, `isCompact_iff_ultrafilter_le_nhds`, `tendsto_nhds_limUnder`, `Metric.complete_of_convergent_controlled_sequences`.
 
@@ -1175,9 +1175,9 @@ const_c as the canonical filtration of c·val; the rank-two example with slopes 
 
 ## Downstream consumers
 
-- *The later roadmaps of the source family.* Two of them build on the base and on CATZeroSpaces directly, and cite nothing here:
-  - LatticeSystemsWithRealScalingAndPlaces proves a cone theorem for its shift lattices, with the L² filtrations of a continuous rank lattice as an instance;
-  - RealisationOfMatrixRankFunctionals realises matrix rank functionals by submodule systems.
+- *The later roadmaps of the source family.*
+  - LatticeSystemsWithRealScalingAndPlaces is planned to treat shift lattices and their L² points, with the L² filtrations of a continuous rank lattice as an instance; where it needs geodesic points, squared Busemann limits, cone structures or the cone of L² filtrations, it would cite 1.1, 3.1, 4.1, 7.1 and 7.2.
+  - RealisationOfMatrixRankFunctionals realises matrix rank functionals by submodule systems. Of the roadmaps it builds on the base alone, and it cites nothing here.
 
   For the other topics of the source family, the statements here that apply are the cone of Layer 7 and the canonical filtration of 10.3. These topics are entropy profiles and Gaussian models, arithmetic Gaussian geometries and their degrees, heights of filtered binary forms, and the comparison of ranks with dimensions of polynomial spaces.
 - *A continuation of CATZeroSpaces.* Its README names the boundary at infinity and laws of large numbers among the topics it does not treat. Such a continuation could cite 2.1–2.3, 3.1, Layer 4, Layer 5 and Layer 6, which carry no lattice hypothesis.
@@ -1260,6 +1260,8 @@ Not in this roadmap:
 - `Mathlib/Algebra/Group/Action/Defs.lean`: `MulAction`; `Mathlib/Basic/NNReal/Defs.lean`: `NNReal`, used in 4.1.
 - `Mathlib/Geometry/Convex/Cone/Basic.lean`: `ConvexCone`, used in the Checks of 4.4.
 - `Mathlib/Analysis/Normed/Lp/PiLp.lean`: `PiLp`, `PiLp.dist_eq_sum` (for `0 < p.toReal`), `PiLp.completeSpace`, used in 6.1.
+- `Mathlib/Order/SymmDiff.lean`: `symmDiff`, in the formal statement of 5.1.
+- `Mathlib/Order/Filter/Defs.lean`: `Filter.IsBoundedUnder`, in the formal definition of admissible families in 6.2.
 - `Mathlib/Order/Filter/Ultrafilter/Defs.lean`: `Ultrafilter`; `Mathlib/Order/Filter/CountableInter.lean`: `CountableInterFilter`; `Mathlib/Topology/Defs/Filter.lean`: `SeparationQuotient`; `Mathlib/Topology/MetricSpace/Basic.lean`: `SeparationQuotient.instMetricSpace`. Used in 6.2.
 - `Mathlib/Topology/Compactness/Compact.lean`: `isCompact_iff_ultrafilter_le_nhds`; `Mathlib/Topology/Basic.lean`: `tendsto_nhds_limUnder`. Used in 6.2.
 - `Mathlib/Topology/MetricSpace/Cauchy.lean`: `Metric.complete_of_convergent_controlled_sequences`, used in 6.2.
@@ -1292,7 +1294,7 @@ Not in this roadmap:
 - 3.2: the variance inequality for a minimiser of a midpoint strongly convex function on a geodesically convex subset of a geodesic space, with no completeness, and existence of minimisers of such functions that are lower semicontinuous on complete convex sets. Used in 2.2 and 5.2.
 - 3.3: existence and uniqueness of nearest points, the Pythagoras inequality, and the remark that nearest points move by at most the distance of the points projected. Used in 2.1–2.3, 4.3 and 5.3.
 - 3.4: the Lipschitz bound for weighted barycentres, used in 2.2.
-- 4.1–4.2: existence and uniqueness of circumcentres of nonempty bounded sets, and the fixed point theorem. Used in 2.3.
+- 4.1: existence and uniqueness of circumcentres of nonempty bounded sets in Hadamard spaces. Used in 2.3.
 - 6.1: binary L² products and the remark on convex subsets, used in 6.1.
 
 ### From TauCetiRoadmap.LengthSpacesAndPointedLimitsDictionary

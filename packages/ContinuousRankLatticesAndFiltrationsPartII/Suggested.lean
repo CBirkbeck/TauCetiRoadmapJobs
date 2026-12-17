@@ -162,14 +162,15 @@ theorem IsConeStructure.exists_isFlatSet_of_compatible {X : Type*} [MetricSpace 
 /-! ## Layer 5: Three inequalities -/
 
 /-- README 5.1, the cube inequality (Enflo type 2 with constant 1): in a pseudometric space with
-the quadrilateral inequality, for every map `x` from the vertices of the cube `{0, 1}^q`, the sum
-of the squared diagonals is at most the sum over vertices of the squared edges at them. -/
+the quadrilateral inequality, let `v` be a map from the vertices of the cube `{0, 1}^q`, a vertex
+written as the set `A` of its coordinates equal to 1. Then the sum of the squared diagonals
+`d(v A, v Aᶜ)²` is at most the sum over vertices of the squared edges `d(v A, v (A ∆ {k}))²` at
+them. -/
 theorem sum_dist_sq_compl_le {X : Type*} [PseudoMetricSpace X]
     (hquad : ∀ w x y z : X, dist w y ^ 2 + dist x z ^ 2 ≤
       dist w x ^ 2 + dist x y ^ 2 + dist y z ^ 2 + dist z w ^ 2)
-    (q : ℕ) (x : (Fin q → Bool) → X) :
-    ∑ s, dist (x s) (x fun i => !s i) ^ 2 ≤
-      ∑ s, ∑ i, dist (x s) (x (Function.update s i (!s i))) ^ 2 := by
+    (q : ℕ) (v : Finset (Fin q) → X) :
+    ∑ A, dist (v A) (v Aᶜ) ^ 2 ≤ ∑ A, ∑ k, dist (v A) (v (symmDiff A {k})) ^ 2 := by
   sorry
 
 /-- README 5.2, inductive means: in a CAT(0) metric space let `b` minimise
@@ -208,14 +209,12 @@ theorem infDist_sq_le_add_of_nearest_mem {X : Type*} [MetricSpace X] [CompleteSp
 
 /-! ## Layer 6: Products, rescaling and ultralimits -/
 
-/-- README 6.2: the admissible families for an ultrafilter `𝒰`, base points `o` and scales `s`:
-families `x` with `|s i|·d(x i, o i)` bounded on a member of `𝒰`. -/
-structure AdmissibleFamily {I : Type*} {X : I → Type*} [∀ i, PseudoMetricSpace (X i)]
-    (𝒰 : Ultrafilter I) (o : ∀ i, X i) (s : I → ℝ) where
-  /-- The family of points. -/
-  val : ∀ i, X i
-  /-- The rescaled distances to the base points are bounded on a member of `𝒰`. -/
-  isBounded : ∃ C, ∀ᶠ i in (𝒰 : Filter I), |s i| * dist (val i) (o i) ≤ C
+/-- README 6.2: the admissible families for an ultrafilter `𝒰`, base points `o` and scales `s`,
+as a subtype of the product: the families `x` along which `|s i|·d(x i, o i)` is bounded above
+with respect to `𝒰`, that is, bounded on a member of `𝒰`. -/
+def AdmissibleFamily {I : Type*} {X : I → Type*} [∀ i, PseudoMetricSpace (X i)]
+    (𝒰 : Ultrafilter I) (o : ∀ i, X i) (s : I → ℝ) : Type _ :=
+  {x : ∀ i, X i // IsBoundedUnder (· ≤ ·) (𝒰 : Filter I) fun i => |s i| * dist (x i) (o i)}
 
 /-- README 6.2(a): `ρ(x, y) = 𝒰-lim |s i|·d(x i, y i)` exists and is a pseudometric on the
 admissible families. -/
