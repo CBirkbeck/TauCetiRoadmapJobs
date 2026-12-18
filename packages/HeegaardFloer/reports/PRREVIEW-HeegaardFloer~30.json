@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeegaardFloer~30",
+  "head": "fa179e24b297bafee97c30fbe7a1b291fd0da41f",
+  "pr": 7146,
+  "folder": "HeegaardFloer",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 37 changed lines since 84200f8. Checked the four changed passages (suppliers sentence of Scope and ownership, new From TauCetiRoadmap.CerfTheory contract, M.5 paragraph on Cerf events, M.5 Needs) against CerfTheory at this head: §2.2 family normal form, §2.5 birth-death genericity, generic approximation, joining and the closed-manifold item, Conventions 7; recomputed the conversion of c(t)+x1^3+sigma(t)x1+Q_k to M.5's halved fold on m=2, k=1 and k=0 (critical points, values, indices, birth/death sign agree); A2 conditions against IsBirthDeathPoint/IsTransverseBirthDeath on three families; residual-to-dense change harmless (generic paths open and dense, no other use). Affected untouched passages read: Layer 1 Dependencies (CerfTheory absent, C02), F4.A citing M.5's Cerf comparisons (C03), F0.S still used by M.0c; other roadmaps citing M.5 (InstantonFloerTheory unaffected; MorseNovikov, GaugeQuiltFieldTheory repointed at this head; open PseudoIsotopy still cites §1.5 for jet transversality, C04). Contract misplaces the conversion in §2.2 (C01). Record: 9 layers kept; Suggested.lean unchanged. Seeded sample: no target in a changed or affected passage. Automatic checks: worker run all passed; own run flagged the PR's own CerfTheory, GaugeQuiltFieldTheory, MorseNovikov folders as changes outside the roadmap folder (set aside: they are this pull request's own roadmaps). depcheck 40 roadmaps, 134 edges, 0 problems; CerfTheory no longer consumes HeegaardFloer, no cycle. lake env lean: six sorry warnings only.",
+  "text": "6c6d847330d80b3c",
+  "supplier_gaps": "add"
+ }
+}
