@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GenusOneCurvesAndJacobians~16",
+  "head": "ef6514f48ed86f407fd9b852f0fbad6063ae290f",
+  "pr": 7157,
+  "folder": "GenusOneCurvesAndJacobians",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 443 changed lines since 84200f8. Checked the new sections 1.7, 3.6 and 4.5 and the rewritten parts of 1.1, 1.3, 1.6, 3.4, 3.5, 4.3-4.4 and 7.3. Recomputed every identity and Check: ternary cubic invariants (25 and 103 terms), the projection quartic, the covariance, Hessian relation, syzygy and resultant of g4 and g6, and the 3.4/3.5 Checks. Checked the sampled targets that fall in changed text (1.1, 1.3, 1.7, 3.5, 4.4, 7.3) and the [Fi], [CF], [CFS], [BH], [CFONSS1] and [Fi5I] locators. Resolved 11 supplier citations on main; depcheck shows 0 problems; all automatic checks passed; Suggested.lean elaborates with only sorry warnings. Findings: for n = 5 the determinant-one stabilizer is a double cover of the theta group, not the theta group (3.6 and the summary); the group scheme E[n] is cited to EllipticCurves Layer 2, which excludes group schemes.",
+  "text": "94e1928d38afd176",
+  "supplier_gaps": "add"
+ }
+}
