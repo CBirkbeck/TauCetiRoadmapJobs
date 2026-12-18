@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KhovanovHomology~10",
+  "head": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+  "pr": 7229,
+  "folder": "KhovanovHomology",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 1264 changed lines since 992c940. Checked: the README at the merge base against the head, layer by layer (Layers 1 and 8, sections 4.3, 5.10 and 7.1-7.4 and the planar move relation of 4.2 removed, cited by five open roadmaps: R01, P1); every LinkDiagrams, GeometricTopology and AlgebraicTopology citation of the changed sections (31 rows, all found and stating what is used); the repository's citation reader on the mixed Dependencies lists (LinkDiagrams 2.8 dropped at line 706: R02, P2); seeded sample in changed text (4.5, 4.6, 6.2, 6.5, 7.6, with 2.2-2.4, 2.6, 3.3, 3.7, 5.4, 5.8, 6.3 and 7.9 recomputed), 10 source locators in Kho99, Bar-Natan 2005 and Jacobsson; the previous review's corrections (two not applicable, two carried as C03 and C04); automatic checks all passed; dependency check 0 problems; check_sections 0 CYCLE; elaboration with five sorry warnings only.",
+  "text": "622155f98648e9fa",
+  "supplier_gaps": "add"
+ }
+}
