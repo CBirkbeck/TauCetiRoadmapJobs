@@ -32,10 +32,11 @@ Every headline theorem is statable at the pins. A roadmap's Lean file cannot imp
 so the carriers of (38) and (53) that the base roadmap EntireCurvesAndGeneralType defines (its
 §§4.1–4.5: cones with their points, tangent vectors and frames, the Fubini–Study length, Gram
 determinants, the Levi form, curvature fields, scale-invariant functions, the forms `ω_(δ,φ)` and
-`Φ_(δ,φ)`, the energy and the Green integral) are restated here with real bodies, followed by the
-definitions of this roadmap that the two statements use: supersolutions, the derivative bound, the
-envelope condition, admissible discs, the functional `J_ε` and its maximisers. Points and vectors
-of `ℂ^N` live in `EuclideanSpace ℂ (Fin N)`.
+`Φ_(δ,φ)`, the energy and the Green integral) are restated first, with real bodies. The
+definitions of this roadmap that the two statements use stand in the layers that define them:
+admissible discs (Layer 7), supersolutions, the derivative bound and the envelope condition
+(Layer 8), the functional `J_ε` and its maximisers (Layer 9). Points and vectors of `ℂ^N` live in
+`EuclideanSpace ℂ (Fin N)`.
 -/
 
 noncomputable section
@@ -47,62 +48,9 @@ namespace TauCetiRoadmap.EntireCurvesAndGeneralTypePartII
 
 universe u
 
-/-! ## Layer 7: Holomorphic discs and their energy -/
+/-! ## Carriers restated from EntireCurvesAndGeneralType Layer 4
 
-/-- **(33)** Small energy controls the logarithmic derivative: for every `L` there is `c > 0` such
-that for every complex normed space `𝕍`, every disc `B(a, s)` and every holomorphic
-`X : B(a, s) → 𝕍 ∖ {0}` with energy `∫_(B(a,s)) ‖X′‖²/‖X‖² ≤ L`,
-`s² ‖X′(a)‖²/‖X(a)‖² ≤ c · ∫_(B(a,s)) ‖X′‖²/‖X‖²`. The constant does not depend on `𝕍`.
-(AAC26, step 33, stated there for `ℂ^N`.) -/
-theorem exists_sq_mul_norm_deriv_sq_div_le (L : ℝ) :
-    ∃ c > 0, ∀ (𝕍 : Type u) [NormedAddCommGroup 𝕍] [NormedSpace ℂ 𝕍] (X : ℂ → 𝕍) (a : ℂ)
-      (s : ℝ), 0 < s → DifferentiableOn ℂ X (ball a s) → (∀ z ∈ ball a s, X z ≠ 0) →
-      IntegrableOn (fun z => ‖deriv X z‖ ^ 2 / ‖X z‖ ^ 2) (ball a s) →
-      ∫ z in ball a s, ‖deriv X z‖ ^ 2 / ‖X z‖ ^ 2 ≤ L →
-      s ^ 2 * (‖deriv X a‖ ^ 2 / ‖X a‖ ^ 2) ≤
-        c * ∫ z in ball a s, ‖deriv X z‖ ^ 2 / ‖X z‖ ^ 2 := by
-  sorry
-
-/-- **(35)(i)** The Bezout identity in the disc algebra: functions `f_1, …, f_m` continuous on the
-closed unit disc and holomorphic inside, with no common zero on the closed disc, generate the unit
-ideal: `Σ c_i f_i = 1` for some `c_i` in the disc algebra. -/
-theorem exists_sum_mul_eq_one {m : ℕ} (f : Fin m → TauCeti.discAlgebra 0 1)
-    (hf : ∀ z : closedBall (0 : ℂ) 1, ∃ i, (f i : C(closedBall (0 : ℂ) 1, ℂ)) z ≠ 0) :
-    ∃ c : Fin m → TauCeti.discAlgebra 0 1, ∑ i, c i * f i = 1 := by
-  sorry
-
-/-- **(40)** Splitting on the circle: a function `f : ℂ → ℂ` real-analytic at every point of the
-unit circle is `a + conj b` there, with `a`, `b` holomorphic near the closed unit disc; the pair is
-unique up to `(a + κ, b - conj κ)` for a constant `κ`. -/
-theorem exists_add_conj_eq_on_sphere (f : ℂ → ℂ) (hf : AnalyticOnNhd ℝ f (sphere 0 1)) :
-    ∃ a b : ℂ → ℂ, AnalyticOnNhd ℂ a (closedBall 0 1) ∧ AnalyticOnNhd ℂ b (closedBall 0 1) ∧
-      (∀ z ∈ sphere (0 : ℂ) 1, f z = a z + conj (b z)) ∧
-      ∀ a' b' : ℂ → ℂ, AnalyticOnNhd ℂ a' (closedBall 0 1) → AnalyticOnNhd ℂ b' (closedBall 0 1) →
-        (∀ z ∈ sphere (0 : ℂ) 1, f z = a' z + conj (b' z)) →
-        ∃ κ : ℂ, ∀ z ∈ closedBall (0 : ℂ) 1, a' z = a z + κ ∧ b' z = b z - conj κ := by
-  sorry
-
-/-- **(41)** Factorisation on the circle: if `H` is a `k × k` matrix function whose entries are
-real-analytic at every point of the unit circle and `H(z)` is positive definite there, then
-`H = U* U` on the circle for some `U` holomorphic near the closed unit disc with `det U` nowhere
-zero on the closed disc; `U` is unique up to `U ↦ Q U` with `Q` a constant unitary matrix. -/
-theorem exists_conjTranspose_mul_self_eq_on_sphere (k : ℕ) (H : ℂ → Matrix (Fin k) (Fin k) ℂ)
-    (hH : ∀ i j, AnalyticOnNhd ℝ (fun z => H z i j) (sphere 0 1))
-    (hpos : ∀ z ∈ sphere (0 : ℂ) 1, (H z).PosDef) :
-    ∃ U : ℂ → Matrix (Fin k) (Fin k) ℂ,
-      (∀ i j, AnalyticOnNhd ℂ (fun z => U z i j) (closedBall 0 1)) ∧
-      (∀ z ∈ closedBall (0 : ℂ) 1, (U z).det ≠ 0) ∧
-      (∀ z ∈ sphere (0 : ℂ) 1, (U z)ᴴ * U z = H z) ∧
-      ∀ U' : ℂ → Matrix (Fin k) (Fin k) ℂ,
-        (∀ i j, AnalyticOnNhd ℂ (fun z => U' z i j) (closedBall 0 1)) →
-        (∀ z ∈ closedBall (0 : ℂ) 1, (U' z).det ≠ 0) →
-        (∀ z ∈ sphere (0 : ℂ) 1, (U' z)ᴴ * U' z = H z) →
-        ∃ Q ∈ Matrix.unitaryGroup (Fin k) ℂ, ∀ z ∈ closedBall (0 : ℂ) 1, U' z = Q * U z := by
-  sorry
-
-/-! ## Cones, frames and the forms of the base roadmap
-
-Restated from EntireCurvesAndGeneralType §§4.1–4.5. -/
+Cones, frames and the forms of EntireCurvesAndGeneralType §§4.1–4.5. -/
 
 /-- A cone of dimension `n` in `ℂ^N`, `N = n + 1 + c` (EntireCurvesAndGeneralType §4.1): homogeneous
 polynomials `G_1, …, G_r` such that at every common zero `y ≠ 0` some `c` of them have linearly
@@ -193,6 +141,72 @@ def greenIntegral {N : ℕ} (n : ℕ) (K : EuclideanSpace ℂ (Fin N) → Matrix
     (δ : ℝ) (φ : EuclideanSpace ℂ (Fin N) → ℝ) (X : ℂ → EuclideanSpace ℂ (Fin N)) : ℝ :=
   ∫ z in ball (0 : ℂ) 1, 2 / Real.pi * Real.log (1 / ‖z‖) * omega n K δ φ (X z) (deriv X z)
 
+/-! ## Layer 7: Holomorphic discs and their energy -/
+
+/-- **(33)** Small energy controls the logarithmic derivative: for every `L` there is `c > 0` such
+that for every complex normed space `𝕍`, every disc `B(a, s)` and every holomorphic
+`X : B(a, s) → 𝕍 ∖ {0}` with energy `∫_(B(a,s)) ‖X′‖²/‖X‖² ≤ L`,
+`s² ‖X′(a)‖²/‖X(a)‖² ≤ c · ∫_(B(a,s)) ‖X′‖²/‖X‖²`. The constant does not depend on `𝕍`.
+(AAC26, step 33, stated there for `ℂ^N`.) -/
+theorem exists_sq_mul_norm_deriv_sq_div_le (L : ℝ) :
+    ∃ c > 0, ∀ (𝕍 : Type u) [NormedAddCommGroup 𝕍] [NormedSpace ℂ 𝕍] (X : ℂ → 𝕍) (a : ℂ)
+      (s : ℝ), 0 < s → DifferentiableOn ℂ X (ball a s) → (∀ z ∈ ball a s, X z ≠ 0) →
+      IntegrableOn (fun z => ‖deriv X z‖ ^ 2 / ‖X z‖ ^ 2) (ball a s) →
+      ∫ z in ball a s, ‖deriv X z‖ ^ 2 / ‖X z‖ ^ 2 ≤ L →
+      s ^ 2 * (‖deriv X a‖ ^ 2 / ‖X a‖ ^ 2) ≤
+        c * ∫ z in ball a s, ‖deriv X z‖ ^ 2 / ‖X z‖ ^ 2 := by
+  sorry
+
+/-- **(35)(i)** The Bezout identity in the disc algebra: functions `f_1, …, f_m` continuous on the
+closed unit disc and holomorphic inside, with no common zero on the closed disc, generate the unit
+ideal: `Σ c_i f_i = 1` for some `c_i` in the disc algebra. -/
+theorem exists_sum_mul_eq_one {m : ℕ} (f : Fin m → TauCeti.discAlgebra 0 1)
+    (hf : ∀ z : closedBall (0 : ℂ) 1, ∃ i, (f i : C(closedBall (0 : ℂ) 1, ℂ)) z ≠ 0) :
+    ∃ c : Fin m → TauCeti.discAlgebra 0 1, ∑ i, c i * f i = 1 := by
+  sorry
+
+/-- **(40)** Splitting on the circle: a function `f : ℂ → ℂ` real-analytic at every point of the
+unit circle is `a + conj b` there, with `a`, `b` holomorphic near the closed unit disc; the pair is
+unique up to `(a + κ, b - conj κ)` for a constant `κ`. -/
+theorem exists_add_conj_eq_on_sphere (f : ℂ → ℂ) (hf : AnalyticOnNhd ℝ f (sphere 0 1)) :
+    ∃ a b : ℂ → ℂ, AnalyticOnNhd ℂ a (closedBall 0 1) ∧ AnalyticOnNhd ℂ b (closedBall 0 1) ∧
+      (∀ z ∈ sphere (0 : ℂ) 1, f z = a z + conj (b z)) ∧
+      ∀ a' b' : ℂ → ℂ, AnalyticOnNhd ℂ a' (closedBall 0 1) → AnalyticOnNhd ℂ b' (closedBall 0 1) →
+        (∀ z ∈ sphere (0 : ℂ) 1, f z = a' z + conj (b' z)) →
+        ∃ κ : ℂ, ∀ z ∈ closedBall (0 : ℂ) 1, a' z = a z + κ ∧ b' z = b z - conj κ := by
+  sorry
+
+/-- **(41)** Factorisation on the circle: if `H` is a `k × k` matrix function whose entries are
+real-analytic at every point of the unit circle and `H(z)` is positive definite there, then
+`H = U* U` on the circle for some `U` holomorphic near the closed unit disc with `det U` nowhere
+zero on the closed disc; `U` is unique up to `U ↦ Q U` with `Q` a constant unitary matrix. -/
+theorem exists_conjTranspose_mul_self_eq_on_sphere (k : ℕ) (H : ℂ → Matrix (Fin k) (Fin k) ℂ)
+    (hH : ∀ i j, AnalyticOnNhd ℝ (fun z => H z i j) (sphere 0 1))
+    (hpos : ∀ z ∈ sphere (0 : ℂ) 1, (H z).PosDef) :
+    ∃ U : ℂ → Matrix (Fin k) (Fin k) ℂ,
+      (∀ i j, AnalyticOnNhd ℂ (fun z => U z i j) (closedBall 0 1)) ∧
+      (∀ z ∈ closedBall (0 : ℂ) 1, (U z).det ≠ 0) ∧
+      (∀ z ∈ sphere (0 : ℂ) 1, (U z)ᴴ * U z = H z) ∧
+      ∀ U' : ℂ → Matrix (Fin k) (Fin k) ℂ,
+        (∀ i j, AnalyticOnNhd ℂ (fun z => U' z i j) (closedBall 0 1)) →
+        (∀ z ∈ closedBall (0 : ℂ) 1, (U' z).det ≠ 0) →
+        (∀ z ∈ sphere (0 : ℂ) 1, (U' z)ᴴ * U' z = H z) →
+        ∃ Q ∈ Matrix.unitaryGroup (Fin k) ℂ, ∀ z ∈ closedBall (0 : ℂ) 1, U' z = Q * U z := by
+  sorry
+
+namespace Cone
+
+variable {N n : ℕ}
+
+/-- **7.6(c)** The admissible discs through `x`: holomorphic on the unit disc with values in the
+cone, `X(0) = c x` for some `c`, and finite energy. -/
+def IsAdmissible (C : Cone N n) (x : EuclideanSpace ℂ (Fin N))
+    (X : ℂ → EuclideanSpace ℂ (Fin N)) : Prop :=
+  DifferentiableOn ℂ X (ball 0 1) ∧ (∀ z ∈ ball (0 : ℂ) 1, X z ∈ C.pts) ∧
+    (∃ c : ℂ, X 0 = c • x) ∧ IntegrableOn (fun z => ‖deriv X z‖ ^ 2 / ‖X z‖ ^ 2) (ball 0 1)
+
+end Cone
+
 /-! ## Layer 8: Supersolutions and conditions at a point -/
 
 namespace Cone
@@ -228,16 +242,9 @@ def EnvelopeCondition (C : Cone N n) (δ : ℝ) (x : EuclideanSpace ℂ (Fin N))
     (∀ z ∈ closedBall (0 : ℂ) 1, C.IsFrame (X z) (B z)) →
     potential n δ 0 x (B 0) - A ≤ Real.circleAverage (fun z => potential n δ 0 (X z) (B z)) 0 1
 
-/-! ## Layer 9: Extremal discs -/
-
-/-- **7.6(c)** The admissible discs through `x`: holomorphic on the unit disc with values in the
-cone, `X(0) = c x` for some `c`, and finite energy. -/
-def IsAdmissible (C : Cone N n) (x : EuclideanSpace ℂ (Fin N))
-    (X : ℂ → EuclideanSpace ℂ (Fin N)) : Prop :=
-  DifferentiableOn ℂ X (ball 0 1) ∧ (∀ z ∈ ball (0 : ℂ) 1, X z ∈ C.pts) ∧
-    (∃ c : ℂ, X 0 = c • x) ∧ IntegrableOn (fun z => ‖deriv X z‖ ^ 2 / ‖X z‖ ^ 2) (ball 0 1)
-
 end Cone
+
+/-! ## Layer 9: Extremal discs -/
 
 /-- **9.1** The functional `J_ε(X) = FS(X(0); X′(0)) - I_(δ,φ)(X) - ε E(X)`. -/
 def functionalJ {N : ℕ} (n : ℕ) (K : EuclideanSpace ℂ (Fin N) → Matrix (Fin N) (Fin N) ℂ)
