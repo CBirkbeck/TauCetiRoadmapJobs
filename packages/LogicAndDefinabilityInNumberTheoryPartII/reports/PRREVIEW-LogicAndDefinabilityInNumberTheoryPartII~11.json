@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LogicAndDefinabilityInNumberTheoryPartII~11",
+  "head": "30b2650208eae44b5343f4d5c4ce4d4b96cdeff5",
+  "pr": 7211,
+  "folder": "LogicAndDefinabilityInNumberTheoryPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since f50dae0. Checked the three changed passages: the Needs of 1.3, now NormResidueIsomorphism §7.3, against Kerz-Saito Lemma 7.3 and the descent step of Theorem 8.3; 1.6(b) and its Needs, now SeveriBrauerVarietiesAndMerkurjevSuslin §§1.5 and 3.4, against Pop 2017 §2C(2); and the contract paragraph, with the adversarial table and the citation table. Also checked the affected Layer 1 Dependencies, Scope and supplier lists (C01) and the inherited gaps, one of which LefschetzPencilsAndVanishingCycles §3.10 now supplies on main (C02). Seeded sample: no target lies in changed or affected text. Automatic checks all passed; dependency check 43 roadmaps, 165 edges, 0 problems; Suggested.lean unchanged and elaborates with 9 sorry warnings only. Previous review had no finding.",
+  "text": "117272d4ff7464dd",
+  "supplier_gaps": "add"
+ }
+}
