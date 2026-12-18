@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~179",
+  "head": "e1411a3b6b8042bd686e8ab0667d45de9ecf66d8",
+  "pr": 6701,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 11b3c3e. Checked: the pull request's title and description against the head (section counts 45 and 14, the two new layers, the Layer 9E title, the two new Suggested.lean theorems, the new suppliers, the §7a.6 and §9D.11 sentences, the file counts), all in agreement; the two previous small corrections, both repaired in the description; overlaps at the open heads (#7144 gives §7.5 to a different section: one small correction; §7a.6 shared with #3027 is now stated). Automatic checks all passed; depcheck 42 roadmaps, 143 edges, 0 problems; Suggested.lean elaborates with 15 sorry warnings only. No change outside the pull request's own folders. Deferred finding D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The fourteen new sections take over objects that three roadmaps on `main` still own, and nothing in this pull request retires their ownership",
+    "where": "FiniteReductiveGroups, OrbitMeasuresOnAdelicGroups, HermitianFormsAndLattices must cite ReductiveGroups",
+    "raised": "PRREVIEW-ReductiveGroups~171"
+   }
+  ],
+  "text": "0953de6f90e1cd6e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e1411a3b6b8042bd686e8ab0667d45de9ecf66d8",
+   "head": "e1411a3b6b8042bd686e8ab0667d45de9ecf66d8",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "30c9072022e3f7d2",
+   "to": "0953de6f90e1cd6e"
+  }
+ }
+}
