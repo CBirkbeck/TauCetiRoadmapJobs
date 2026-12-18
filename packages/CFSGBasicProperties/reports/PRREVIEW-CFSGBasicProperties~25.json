@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CFSGBasicProperties~25",
+  "head": "032aee9ec68c7325a0101619fbb3be682e9cd5da",
+  "pr": 7216,
+  "folder": "CFSGBasicProperties",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 50 changed lines since f50dae0. Checked (S1)-(S3), the route, the new Check and the perfectness sentence of §5.1 against the pinned Tau Ceti Ree G2 carrier (braid relation, Steinberg action, fixed torus) and FiniteTwoTransitiveGroups §3.5, with computed values at m = 0 and m = 1. One P2: the change makes the untouched m = 0 Check false ([H,H] = L2(8) is perfect; the bridge H+ = [H,H] is what fails). Seeded sample: §5.1 checked (no source locator); the other fourteen lie in untouched, unaffected text. Automatic checks all passed; Suggested.lean (unchanged) elaborates with ten sorry warnings only; depcheck 0 problems; nothing changed outside the folder; overlaps with the two other open pull requests on this roadmap leave §5.1 untouched.",
+  "text": "d6ec44acfc00debb",
+  "supplier_gaps": "add"
+ }
+}
