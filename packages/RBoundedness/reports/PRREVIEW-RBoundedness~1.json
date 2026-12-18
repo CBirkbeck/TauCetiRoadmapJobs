@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RBoundedness~1",
+  "head": "029931a72a03ddd37ca2210c8e3f692a2b861db6",
+  "pr": 7177,
+  "folder": "RBoundedness",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 5,
+  "notes": "Full review. Scope passed (Springer 2017 and Ark. Mat. 2016, verified in Crossref). Every statement of the 21 README sections recomputed (adversarial table with values). The book carrying all 41 main locators is paywalled and the authors' corrections page did not answer, so the fifteen sampled locators are under Not verifiable; 2.2, 5.2 and 5.3 were checked against arXiv:1404.7328v3 and arXiv:0804.3313v3 (9 locators). 35 supplier citations resolved on main; 33 shared definitions identical to the suppliers'. Elaboration: 89 sorry warnings, no error; one-tactic probe closed none. Dependency check: 0 problems. Automatic checks all passed. One source error recorded (Hytonen-Veraar Prop. 4.6).",
+  "text": "5d0d2345457a424e",
+  "supplier_gaps": "add"
+ }
+}
