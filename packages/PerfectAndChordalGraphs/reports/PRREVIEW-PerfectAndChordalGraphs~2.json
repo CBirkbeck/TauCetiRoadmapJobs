@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PerfectAndChordalGraphs~2",
+  "head": "44427b425941cbd16ae59c34b8bfafa61338a0c9",
+  "pr": 7215,
+  "folder": "PerfectAndChordalGraphs",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 16 changed lines since f50dae0; the change inserts 'nonempty' into the reduction of the 4.2 route, checked by hand and by brute force (fails only on the empty graph; holds on all 1087 perfect graphs on 1-5 vertices and 30824 on 6; replicated graph and clique removal checked on all perfect graphs up to 5 vertices); seeded sample: 4.2 falls in the changed text, the other targets recomputed on small graphs as table rows; Diestel Chapter 5 not readable (encrypted), Vandenberghe-Andersen 5.3 read; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with ten sorry warnings; earlier remarks C01, N01, N02 unrepaired in untouched text and carried as untouched-text remarks; pinned Tau Ceti now proves 1.2, 1.3, 1.4, 3.2, 4.1 (untouched-text remark).",
+  "text": "d379dc538829a1da",
+  "supplier_gaps": "add"
+ }
+}
