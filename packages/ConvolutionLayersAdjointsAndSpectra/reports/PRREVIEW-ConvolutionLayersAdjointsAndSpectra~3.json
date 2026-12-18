@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConvolutionLayersAdjointsAndSpectra~3",
+  "head": "78f175a41e4353cbf0104bf5963fa7e7ac42fc31",
+  "pr": 7134,
+  "folder": "ConvolutionLayersAdjointsAndSpectra",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 7 changed lines since 5cf9e1b. Checked: the two rewritten sentences of Scope and ownership against EquivariantLayersAndConvolutionalNetworks and SoftmaxCrossEntropyAndAttention on main and at this head (the group-convolution remark recomputed for Z/n x Z/n'); no layer, item or declaration removed; the description's row against the diff; the dependency check (0 problems); the automatic checks (all passed); elaboration of Suggested.lean (11 sorry warnings only). The seeded sample does not fall in the change. One small correction on untouched text (AddMonoidAlgebra is not single-channel), carried over from the previous review.",
+  "text": "af3ead6fb4bd8c5d",
+  "supplier_gaps": "add"
+ }
+}
