@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BMWAlgebras~1",
+  "head": "af6150d050793ed7728de29e46814535f92f69d4",
+  "pr": 7188,
+  "folder": "BMWAlgebras",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample of 15 targets (1.1, 1.2, 2.1, 2.2, 2.3, 3.2, 3.3, 4.1, 4.2, 5.1, 6.1, 7.1, 7.3, 7.4, 8.1) checked against Morton-Wassermann arXiv 1012.3116v1, Enyang-Goodman arXiv 1106.5339v7, Hu arXiv 0708.3009v3 and Sartori-Tubbenhauer arXiv 1701.02932v2; venues verified on Crossref and arXiv. Automatic checks all passed; depcheck 0 problems. Suggested.lean elaborates (sorry only); #check pass on all declarations; one-tactic probe closed nothing. The independence of the reversed tangle relation was certified by Knuth-Bendix completion (24 vs 15 elements at n=3, lambda=1, z=0, delta=1) with a checked action on normal forms. A pinned cellularity statement was elaborated as a probe. All supplier sections were resolved on main; the overlap with SchurWeyl (main and #7178) was confirmed.",
+  "text": "1032e59c259a3a9f",
+  "supplier_gaps": "add"
+ }
+}
