@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SeifertFiberedSpaces~2",
+  "head": "d7b7c65af22180c356f08c6adf00a27f755f7d06",
+  "pr": 7165,
+  "folder": "SeifertFiberedSpaces",
+  "date": "2026-12-18",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. All 16 findings and corrections of the previous review are repaired. Sample of 15 targets checked: 28 locators read in Hatcher, Calegari-Freedman-Walker and Agol; Scott 1983, Scott 1978 and Waldhausen 1967 could not be read (paywalled). 29 cross-roadmap citation rows resolved against main and the open heads of ResidualFinitenessAndSubgroupSeparability and GeometricTopologyPartII. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 8 sorry warnings; one-tactic probe closed none. Findings: R01 (P1) not_isOrbifoldCover_of_sphere false without compactness of the cover; R02 sufficiently large vs the pinned Haken predicate (solid torus); R03 sign of 5.1 undefined on classes for K x S1; R04 Nielsen realization step of 6.1 fails for a torus semi-bundle; R05 cohomological dimension in 6.1 has no cited supplier (FinitenessAndDualityOfGroups owns it).",
+  "text": "4b333aecaa6f9116",
+  "supplier_gaps": "add"
+ }
+}
