@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PCurvature~26",
+  "head": "4905b705d566eb2b54dd1248693aa7eee4c1bd21",
+  "pr": 7019,
+  "folder": "PCurvature",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 3 changed lines since 635f4b1: the added Downstream consumers sentence checked against DiophantineApproximationAndTranscendence §5.8 on main (Needs line, route, Check), with the rank-one and dual values of 1.3–1.4 recomputed; previous C01 repaired, previous C02 and C03 (untouched text against the Tau Ceti pin, 11 declarations reopened) carried as small corrections; title and description read against the head and the change, no contradiction; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only",
+  "text": "420a01eca7c7f950",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4905b705d566eb2b54dd1248693aa7eee4c1bd21",
+   "head": "9d49247531d7e6fdf759d4cd273d82079605324d",
+   "findings": 2,
+   "lines": 143,
+   "folders": [
+    "PCurvature"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "3f7953cca4cceb34",
+   "to": "420a01eca7c7f950"
+  }
+ }
+}
