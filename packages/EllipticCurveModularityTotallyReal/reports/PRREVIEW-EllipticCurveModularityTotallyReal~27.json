@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityTotallyReal~27",
+  "head": "13f16e0a583692cddcff593042c637f65c7509b6",
+  "pr": 7218,
+  "folder": "EllipticCurveModularityTotallyReal",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 6898535: the added sentence of the Silverman94 reference entry checked against §4.3 and against ComplexMultiplicationAndExplicitReciprocity §4.1 on main (nonmaximal orders covered); a_p computed for a curve with CM by Z[2i] against y^2=x^3-x; previous report had no finding and its question is answered; Silverman94 itself not readable (cited by locator); pull request text checked against the head; automatic checks passed (one outside-folder report of my own run set aside: the folder is the pull request's own); depcheck 0 problems; Suggested.lean elaborates with sorry the only warning.",
+  "text": "db1c1a83209fa270",
+  "supplier_gaps": "add"
+ }
+}
