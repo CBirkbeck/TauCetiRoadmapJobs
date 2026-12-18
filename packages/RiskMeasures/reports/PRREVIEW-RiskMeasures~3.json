@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RiskMeasures~3",
+  "head": "78f175a41e4353cbf0104bf5963fa7e7ac42fc31",
+  "pr": 7134,
+  "folder": "RiskMeasures",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 11 changed lines since 5cf9e1b. Checked: the one rewritten boundary bullet of Scope and ownership (certainty-equivalent equation for the entropic risk measure) computed on three instances and written as a Lean probe that elaborates; README layers and headings unchanged against the merge base; no cross-roadmap citation in the changed text and the formerly named roadmap found nowhere; dependency check 0 problems; Suggested.lean elaborates with 12 sorry warnings only; automatic checks all passed; venues of the four sources verified by DOI; pull request text agrees with the head. No seeded-sample target falls in the change; source locators not re-read. One format note on untouched text (5.1 has no locators).",
+  "text": "af3ead6fb4bd8c5d",
+  "supplier_gaps": "add"
+ }
+}
