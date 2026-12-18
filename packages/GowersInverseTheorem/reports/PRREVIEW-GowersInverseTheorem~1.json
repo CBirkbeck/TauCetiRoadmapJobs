@@ -2,15 +2,16 @@
  "review": {
   "status": "needs_changes",
   "reviewer": "independent-review-PRREVIEW-GowersInverseTheorem~1",
-  "head": "0cd5f16db46170575276909465ff769b03ba55b3",
+  "head": "3f4338ffeb2296d1f94340e7236c2d155b4f45e8",
   "pr": 3273,
   "folder": "GowersInverseTheorem",
-  "date": "2026-11-30",
-  "findings": 7,
-  "blocking": 7,
-  "corrections": 3,
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
   "format_notes": 3,
-  "notes": "Full review. Seeded sample (0.1, 0.3, 1.1, 1.3, 1.4, 2.1, 2.2, 3.1, 3.2, 4.1, 4.3, 7.1, 7.3, 8.1, 8.3) read against Leng-Sah-Sawhney arXiv:2402.17994v3 and Green-Tao-Ziegler arXiv:1009.3998v5 (31 and 14 locators). Adversarial pass computed: bounds at delta = 1/2 (R01), sign instance for 4.3 (R02), residue partition counts (R03), S without nonzero frequency (R04). Supplier sections and names resolved at the heads of #3191, #3266, #3267, #3269-#3272 and on main; dependency check 0 problems; Suggested.lean elaborates with 10 sorry warnings, one of them inside the definition weightedFiltration (R06). One automatic check set aside as a false positive (a supplier's name sharing a prefix with a restated definition). Not opened: Green-Tao U^3 paper, openai/math.",
-  "text": "ae09518a9ac0bccc"
+  "notes": "Full review. Scope check passed (GTZ, Ann. of Math. 176 (2012), verified through Crossref; LSS is an arXiv preprint counted with it). Seeded sample of 15 targets and all sampled locators read against LSS (arXiv:2402.17994v3, 31 locators), GTZ (arXiv:1009.3998v5, 12), Green-Tao U^3 (arXiv v4, 5) and Leng arXiv:2212.09635 Theorem 8. Findings: bounds uniform in the dimension are cited from NilmanifoldsAndNilsequences sections whose exponents depend on d (R01); the embedding bullet of 1.3 is false without a bound on the frequency height and K >= 1 (R02, instance computed); the Needs lines cite supplier sections as bare lists, and the content repository's citation reader drops 15 of 127 citations (R03). 37 supplier citations resolved on main and at the open heads of the three open suppliers. Dependency check 0 problems, no UPWARD or CYCLE. The automatic targeted build of the head passed; the package cache for the branch pins was absent for my own run, so Suggested.lean was elaborated at main's pins (nine sorry warnings, all theorems; one-tactic probe closes none). One automatic-check hit (a supplier's declaration name in code font) set aside as a false positive. Not opened: GTZ U^4 paper, Green-Tao Linear equations in primes, Sanders 2012, openai/math.",
+  "text": "82420b5c308f6e17",
+  "supplier_gaps": "add"
  }
 }
