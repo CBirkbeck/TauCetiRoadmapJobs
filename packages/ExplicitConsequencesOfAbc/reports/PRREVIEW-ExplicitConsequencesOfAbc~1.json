@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitConsequencesOfAbc~1",
+  "head": "7562b7cd21e0a546e62f038bb481d0ab98dfaf1c",
+  "pr": 7171,
+  "folder": "ExplicitConsequencesOfAbc",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Scope met by maintainers' decision 1 (AAC26 carries every headline and central notion). Sample 1.1, 1.2, 1.3, 2.1, 3.2, 4.4, 4.5, 5.1, 6.2, 6.3, 6.4, 7.2, 8.1, 9.2, 10.3 checked against 23 AAC26 files; only 8.1's first locator misses (C01). Adversarial table with computed values for every sampled target, the headlines 6.2, 7.1-7.3, 9.2, 10.1 and the supplier addition EllipticCurvePeriodsAndModularParametrizations 1.7 (correct, placed and numbered by the rule, elaborates). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; 89 cited library names and the 13 declarations #check'd at the pins; one-tactic probes close none of the 4 theorems; 14 supplier citations resolved; no duplication found in Mathlib, Tau Ceti or other roadmaps.",
+  "text": "41833205dfbbb51e",
+  "supplier_gaps": "add"
+ }
+}
