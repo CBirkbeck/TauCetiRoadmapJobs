@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PolynomialPartitioningAndIncidences~1",
+  "head": "68762347d4e9f4272e0836c6937890e791873974",
+  "pr": 7221,
+  "folder": "PolynomialPartitioningAndIncidences",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 1.1-3.3 checked against Guth-Katz arXiv v3 (Thm 4.1, 4.3, Cor 4.4), Kaplan-Matousek-Sharir arXiv v1 (Thm 1.2, Lemmas 2.1-2.2, Thms 2.3-2.6, Thm 4.1, Lemma 4.2, section 4) and Guth 18.S997 lecture 18 (Thms 1.1, 5.1), 16 locators. Adversarial table over every target. Suggested.lean elaborates with only sorry warnings; one-tactic probe closes volume_zeroSet with pinned Tau Ceti MvPolynomial.volume_setOfPred_eval_eq_zero (R01). Depcheck: 0 problems. Supplier TopologicalCombinatorics 5.1 verified; downstream uses by DistinctDistances traced, with a scratch derivation of the lines case of 3.2. Overlap: IncidenceGeometryAndTheCrossingLemma (open) also owns the planar incidence count and Szemeredi-Trotter (R02). Gate: undeclared backticked names are a format note; import Mathlib note not raised.",
+  "text": "27aa75a3196bc1dd",
+  "supplier_gaps": "add"
+ }
+}
