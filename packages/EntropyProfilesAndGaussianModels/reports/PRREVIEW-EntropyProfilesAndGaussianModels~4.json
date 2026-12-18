@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropyProfilesAndGaussianModels~4",
+  "head": "2b2586256083e8b27f2bf055f185245cafa4a3c1",
+  "pr": 7099,
+  "folder": "EntropyProfilesAndGaussianModels",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 84 changed lines since 578e744: the new complete route of 9.7 recomputed (encoding, identity block, secants, limits, continuity) and checked against three AAC26 files at commit 91ea0fd; the filtration hypothesis of pair (8.4) and of the chain law (10.1) compared with the Lean definition; the new Checks of 4.7, 5.5, 8.4, 8.7, 9.7, 10.3 and the Layer 7 example recomputed; 18 supplier citations resolved at the open heads and on main; previous C01 repaired, N01 carried; pull request text read against the head; automatic checks all pass, dependency check 0 problems, Suggested.lean elaborates with sorry as the only warning",
+  "text": "85e5a3dc457f6861",
+  "supplier_gaps": "add"
+ }
+}
