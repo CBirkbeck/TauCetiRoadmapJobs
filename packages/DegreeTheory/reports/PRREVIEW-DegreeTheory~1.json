@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DegreeTheory~1",
+  "head": "f0e2637d47482cc57c189a32228422d3a35c1032",
+  "pr": 6896,
+  "folder": "DegreeTheory",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed (mainstream mathematics). Seeded sample: 0.1, 0.2, 0.3, 1.1, 1.2, 1.4, 1.5, 2.1, 2.3, 3.5, 4.2, 4.3 checked against Shore's 2015 draft (31 locators) and Lempp-Lerman's preprint (17 locators, p. 19 from the page image); 3.1, 3.2, 4.4 and the Soare locators of 4.1 and 4.2 not verifiable (Miller's notes and Soare 1976 unreadable legally). Adversarial table of 22 rows with computed values; supplier-citation table of 15 rows, all resolved against ComputabilityTheory on main. Dependency check: 43 roadmaps, 144 edges, 0 problems. Suggested.lean elaborated: 17 sorry warnings, nothing else; 194 elaborated types compared; one-step probes run on a scratch copy. One finding (P2): a mixed layer-and-section citation of ComputabilityTheory in the Dependencies of Layer 0. Automatic checks set aside: three choice-in-definition hits, the resolver's missing-layer and missing-name leads.",
+  "text": "7266d8dc63a078cb",
+  "supplier_gaps": "add"
+ }
+}
