@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropyProfilesAndGaussianModelsPartII~4",
+  "head": "7cc4237c73cf1209e14cc5a9596d26bb0ca1f57f",
+  "pr": 7129,
+  "folder": "EntropyProfilesAndGaussianModelsPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full review after 203 changed README lines since 25ecefc (Suggested.lean unchanged). Recomputed the rewritten routes of 4.2, 5.5, 9.4, the Layer 10 example and the Checks; read 15 sampled targets and the 9 new locators of 9.4 against AAC26 at 91ea0fd (34 files); opened 41 supplier sections at the present open heads for 4.2, 5.5 and 9.4, and resolved all 251 supplier citations of the Needs lines (94 distinct sections of 8 roadmaps), reading each cited statement against its use; compared 64 restated definitions with the suppliers' companion files (identical); elaborated Suggested.lean (9 sorry warnings, no error); one-tactic probe closes none of the 9 theorems; depcheck 0 problems; nothing changed outside the folder; title and description agree with the head. Two format notes of the previous review repeated (Foelner lemma citation in 11.2; Countable instance for the mixed alphabet). One licence question for the human reviewers.",
+  "text": "d453948951c7437b",
+  "supplier_gaps": "add"
+ }
+}
