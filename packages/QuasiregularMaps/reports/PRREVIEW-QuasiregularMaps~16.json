@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiregularMaps~16",
+  "head": "1f1951850ca0901800e9e227054e0cc2111fe9ea",
+  "pr": 7223,
+  "folder": "QuasiregularMaps",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since f50dae0. Same head as the previous review (no finding to repair). The one added Scope bullet was checked attribution by attribution against PlanarQuasiconformalMaps (Layer 1, 2.1, 4.1, 4.2, Layer 6) and TeichmullerGeometry 7.4 at this head, with computed instances; section 2.10 of the seeded sample checked against MartioRickmanVaisala1969 2.20 (printed p. 14); the rest of the sample lies in untouched, unaffected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with five sorry warnings only; one-tactic probe closes line 181 (small correction, untouched text). Four small corrections (one in affected text, three titled Untouched text), no format notes.",
+  "text": "e415a0cf68d821d7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1f1951850ca0901800e9e227054e0cc2111fe9ea",
+   "head": "d7e422902af0dbc0840e2305247a80c0a24203c6",
+   "findings": 1,
+   "lines": 7,
+   "folders": [
+    "QuasiregularMaps"
+   ],
+   "corrections": true
+  }
+ }
+}
