@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MinimalSurfacesInThreeManifolds~1",
+  "head": "c18b23c519e9447bbc0baeb0127c25176935fe60",
+  "pr": 7158,
+  "folder": "MinimalSurfacesInThreeManifolds",
+  "date": "2026-12-18",
+  "findings": 8,
+  "blocking": 8,
+  "corrections": 8,
+  "format_notes": 2,
+  "notes": "Full review of a new roadmap. Scope passes (Annals, Invent. Math., Trans. AMS sources; no cited author is the PR author). Seeded sample of 15 sections: checked against the text for 9.1, 9.2, 10.1, 10.3 (CHMR, CdL, DLP, Ketover on arXiv), plus CFW §5.3/§7.2 and CHR; 3.2, 3.3, 4.1, 6.1, 6.3, 6.4, 7.3 not verifiable (JSTOR/Springer); 1.2, 1.4, 2.2, 5.1 carry no source and were checked mathematically. Findings: §1.4 flaring extension false for unstable minimal boundary (P1); §8.2(iii) parallel components; §10.3 genus bound vs DLP/Ketover; §9.1 principle (I) vs CHMR Prop 7; false Check in §4.3; Suggested.lean: C1 metrics in the Simon–Smith statements, no orientability in the cusped theorem, statable closed case of CHMR Theorem B absent. Automatic checks: dependency check 0 problems; Suggested.lean elaborates with only sorry warnings; #check of all 8 declarations compared; probes for Theorem B and smooth-metric variants elaborate; PR-number scanner real (format note); letI flags set aside; 8-gram copy check against six cached sources clean.",
+  "text": "09e6fb64f2f85f22",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "Question 2: the bound is not obtained from the cited section.",
+    "where": "GeometricTopology Layer 8: Kneser's sphere finiteness without the separation hypothesis",
+    "raised": "PRREVIEW-MinimalSurfacesInThreeManifolds~1"
+   }
+  ]
+ }
+}
