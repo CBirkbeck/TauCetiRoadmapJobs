@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ScalarCurvatureAndHyperbolicVolume~2",
+  "head": "c29732cb591d3ffffa3018c1836912c059ce22b1",
+  "pr": 7237,
+  "folder": "ScalarCurvatureAndHyperbolicVolume",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample: 1.1, 1.4, 2.1, 2.2, 4.1, 4.3, 5.5, 7.2, 7.3, 7.5, 8.2, 8.4, 8.8, 9.1, 9.2, checked against AST, Miao, CFW, Leeb, Bucher et al., Gromov, Frigerio and Greene-Wu; Simon, Manning, BCG 1996 and Miyamoto were not readable (paywalled). 75 cross-roadmap citations resolved on main and at the open heads. Suggested.lean elaborates with sorry warnings only; one-tactic probe closes nothing; two absent headline statements elaborate in scratch. Dependency check: 0 problems. Process-word scanner hit ('so far' in 7.2) set aside as a false positive. Findings: pared acylindricity definition (P0 x I counterexample to 8.5/8.8), bare-section citations on Needs lines of 3.2/4.2/6.1, two statable headlines absent from Suggested.lean, false Check in 5.3.",
+  "text": "f07031feeb0c3833",
+  "supplier_gaps": "add"
+ }
+}
