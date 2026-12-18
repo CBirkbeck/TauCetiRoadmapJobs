@@ -1,0 +1,36 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AutomorphismsOfTheAffinePlane"
+
+[[source]]
+id = "dgl2020"
+authors = "Amartya Kumar Dutta, Neena Gupta, Animesh Lahiri"
+title = "On Separable $\\A^2$ and $\\A^3$-forms"
+year = 2018
+doi = "10.1017/nmj.2018.45"
+arxiv = "1802.03777v2"
+locator_scheme = "theorem"
+locator = "Theorem 2.8; Theorem 2.9"
+url = "https://arxiv.org/abs/1802.03777v2"
+fetched_from = "https://arxiv.org/pdf/1802.03777v2"
+fetched_at = "2026-12-18T16:34:29Z"
+sha256 = "a2651e3ad86d81eb0bd368906cc2751b72d08199b09f667f5dfd57622c707f2a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2, read for the numbering of Theorems 2.8 and 2.9; the README also cites the Nagoya Math. J. 239 (2020) version, whose numbering was not compared"
+cited_for = ["4.4"]
+
+[[source]]
+id = "kambayashi1975"
+authors = "T Kambayashi"
+title = "On the absence of nontrivial separable forms of the affine plane"
+year = 1975
+venue = "Journal of Algebra 35"
+doi = "10.1016/0021-8693(75)90058-7"
+locator_scheme = "theorem"
+locator = "§2, Theorem 1; §4, Lemma 2 and Theorem 3"
+url = "https://doi.org/10.1016/0021-8693(75)90058-7"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.3"]

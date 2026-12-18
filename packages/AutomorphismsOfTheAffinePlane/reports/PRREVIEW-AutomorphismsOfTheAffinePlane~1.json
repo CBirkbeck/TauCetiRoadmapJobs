@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AutomorphismsOfTheAffinePlane~1",
+  "head": "b3cbc184dafcc715984058f2f34690a741e2923c",
+  "pr": 7212,
+  "folder": "AutomorphismsOfTheAffinePlane",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (commutative algebra; Kambayashi J. Algebra 1975, Dutta-Gupta-Lahiri Nagoya 2020, Kraft Asterisque 1996; author of no cited source). Seeded sample 1.1-4.4 checked mathematically. Locators read in the text: Kraft (Section 3 Theorem 3 with footnote, Section 5 Theorem 7 with footnote and the bounded-subgroup paragraph, Remark 4), Dutta-Gupta-Lahiri Theorems 2.8 and 2.9, Das Example 2. Not legally readable: Kambayashi 1975, Dicks 1983 (repository returned not found), Freudenburg, van den Essen, Makar-Limanov notes, Serre. Automatic checks all passed; Suggested.lean elaborates with only sorry warnings; #check types compared; one-tactic probe closes nothing; depcheck 0 problems. Lean probes: Tau Ceti isPushout_fixedPoints applies to finite Galois K/k (proved); amalgam and H1 headlines can be stated at the pins. Worked examples recomputed by machine.",
+  "text": "c4facafaa2476051",
+  "supplier_gaps": "add"
+ }
+}
