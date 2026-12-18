@@ -1,0 +1,996 @@
+{
+ "roadmap": "RealisationOfMatrixRankFunctionalsPartII",
+ "title": "Realisation of matrix rank functionals, part II",
+ "parent": "RealisationOfMatrixRankFunctionals",
+ "summary": "Closed systems over a commutative ring compared through densely generating families: additivity and continuity of rel, log indices of lattice words and their rigidity, morphisms of closed systems, the comparison theorem and actions from dense generation; uniqueness and symmetries of closed realisations of shift-preorder data and of column functionals (tag form, action of the renaming group); scalar conditions from one prime and for closed realisations with a prime law, in particular of Δ_ℓ.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Relative size on direct sums, and its continuity",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "relRank_coordSum",
+     "statement": "In every measured system over R, rel(A ⊕ C, B ⊕ C′) = rel(A, B) + rel(C, C′) in [0, ∞] for A, B ∈ Sub(ι), C, C′ ∈ Sub(κ). Hence rel(∏_j A_j, ∏_j B_j) = Σ_j rel(A_j, B_j) for finite J, rel(U^ι, V^ι) = card(ι)·rel(U, V), δ(A ⊕ C, B ⊕ C′) = δ(A, B) + δ(C, C′) and rel(A ⊕ C, 0) = rel(A, 0) + rel(C, 0).",
+     "hypotheses": [
+      "M a measured system over a commutative ring R (no completeness, strictness or finite mass)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MS/RelIdentity.lean (products and powers); TFR/GenDirectSumSubmodules.lean (direct-sum step of the Lipschitz bound)"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "mathlib:ENNReal"
+     ],
+     "api": [
+      {
+       "name": "relRank_pi",
+       "role": "lemma",
+       "statement": "rel of finite products is the sum of the rel of the factors; 0 for an empty index type."
+      },
+      {
+       "name": "relRank_coordPower",
+       "role": "lemma",
+       "statement": "rel(U^ι, V^ι) = card(ι)·rel(U, V), with 0·∞ = 0."
+      },
+      {
+       "name": "relDist_coordSum",
+       "role": "lemma",
+       "statement": "δ(A ⊕ C, B ⊕ C′) = δ(A, B) + δ(C, C′)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "field_two_blocks",
+       "kind": "computation",
+       "statement": "Field system of K: rel(K ⊕ K, 0 ⊕ K) = 1 = rel(K, 0) + rel(K, K)."
+      },
+      {
+       "name": "sum_not_max",
+       "kind": "characterisation",
+       "statement": "rel(K ⊕ K, 0 ⊕ 0) = 2 = 1 + 1, not the maximum 1."
+      },
+      {
+       "name": "infinite_mass",
+       "kind": "degenerate",
+       "statement": "K[x] system: rel(K[x] ⊕ 0, 0 ⊕ 0) = ∞ = ∞ + 0."
+      },
+      {
+       "name": "empty_power",
+       "kind": "degenerate",
+       "statement": "ι empty: U^ι = V^ι = 0 and both sides are 0, also when rel(U, V) = ∞."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "relRank_continuous",
+     "statement": "(a) rel(A, B) ≤ rel(A′, B′) + δ(A, A′) + δ(B, B′) in every measured system; hence rel : Sub(ι) × Sub(ι) → [0, ∞] is continuous for the extended pseudometric δ. (b) In a strict measured system, if A_n ⊆ B_n for all n, A_n → A and B_n → B for δ, then A ⊆ B: inclusion is a closed relation.",
+     "hypotheses": [
+      "M a measured system over R; strictness for (b) only; completeness not used"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/InstCompleteSpaceSub.lean (both, for complete strict systems)"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "mathlib:continuous_of_le_add_edist",
+      "mathlib:PseudoEMetricSpace"
+     ],
+     "api": [
+      {
+       "name": "relDist_pseudoEMetric",
+       "role": "definition",
+       "statement": "δ = rel + rel is an extended pseudometric on Sub(ι) in every measured system, an extended metric when the system is strict."
+      },
+      {
+       "name": "isClosed_le_of_strict",
+       "role": "lemma",
+       "statement": "In a strict measured system, {(A, B) : A ⊆ B} is closed in Sub(ι) × Sub(ι) for δ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "non_strict",
+       "kind": "non-example",
+       "statement": "rel ≡ 0 is complete, not strict: δ ≡ 0, constant 0 ⊆ 0 converges to W and to 0, and W ⊄ 0 when W ≠ 0."
+      },
+      {
+       "name": "shifted_unit",
+       "kind": "computation",
+       "statement": "ℚ system: δ(shift_(1/n) o, o) = 1/n and rel(shift_(1/n) o, scale_1 o) = 1 + 1/n → 1 = rel(o, scale_1 o)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Log indices of lattice words",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "latticeLogIndex_wordValue",
+     "statement": "In a lattice system N over R, for a family U of one-coordinate lattices: (a) every lattice-word value e(U) is a lattice; (b) for normal-form data (g; k; p) of a lattice word e in ι coordinates (k of size m × n), k and [k; p] are right-invertible, [k; p][U∘g] and k[U∘g] are lattices, and ind(e(U)) = ind([k; p][U∘g]) − ind(k[U∘g]).",
+     "hypotheses": [
+      "N a lattice system over a commutative ring R (mass may be infinite)",
+      "U(g) ∈ L(1) for every generator g"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/GeneralPosition.lean (normal form with right-invertible stacked matrix, the identity); LSD/DirectSumSubmodules.lean; LSD/LatticeSystem.lean"
+     },
+     "prerequisites": [
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §1.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §1.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §2.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §2.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §2.3",
+      "mathlib:Matrix.fromRows"
+     ],
+     "api": [
+      {
+       "name": "wordValue_mem_lattices",
+       "role": "lemma",
+       "statement": "Values of lattice words at lattices are lattices."
+      },
+      {
+       "name": "rightInvertible_of_fromRows",
+       "role": "lemma",
+       "statement": "If [k; p] is right-invertible then so is k."
+      }
+     ],
+     "tests": [
+      {
+       "name": "modularity",
+       "kind": "compatibility",
+       "statement": "g ∩ 1⁻¹g′ with data (g, g′; [1 −1]; [1 0]), stacked matrix of determinant 1: ind(U ∩ U′) = ind U + ind U′ − ind(U + U′), the modular law of LatticeSystemsWithRealScalingAndPlaces 3.2(b)."
+      },
+      {
+       "name": "shifted_units",
+       "kind": "computation",
+       "statement": "ℚ system, U(g) = shift_a o, U(g′) = shift_b o: value shift_min(a,b) o and a + b − max(a, b) = min(a, b)."
+      },
+      {
+       "name": "not_lattice_word",
+       "kind": "non-example",
+       "statement": "2·g over ℤ in the 𝔽_2 system at U(g) = o: value 0 with rel(o, 0) = ∞, not a lattice."
+      },
+      {
+       "name": "constant_family",
+       "kind": "degenerate",
+       "statement": "U ≡ o: every value is o^ι and all three log indices are 0."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "latticeLogIndex_wordValue_eq_of_colSpan",
+     "statement": "Let N, N′ be lattice systems over R, U, U′ families of one-coordinate lattices indexed by Λ, and c, b real with ind′(v[U′∘g]) = c·ind(v[U∘g]) + b·card(ρ) for every right-invertible ρ × κ matrix v and g : κ → Λ. Then ind′(e(U′)) = c·ind(e(U)) + b·card(ι) and rel′(e(U′), e′(U′)) = c·rel(e(U), e′(U)) for all lattice words e, e′ in ι coordinates; for c > 0, e(U) ↦ e(U′) is well defined, injective and preserves and reflects inclusion; for c < 0 all values at U (and at U′) in ι coordinates coincide.",
+     "hypotheses": [
+      "N, N′ lattice systems over R",
+      "U, U′ indexed by the same Λ",
+      "c, b ∈ ℝ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/GeneralPosition.lean (two systems, c ≥ 0, no b-term)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §2.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [
+      {
+       "name": "relRank_wordValue_eq_mul",
+       "role": "lemma",
+       "statement": "rel′(e(U′), e′(U′)) = c·rel(e(U), e′(U))."
+      },
+      {
+       "name": "wordValue_le_iff",
+       "role": "lemma",
+       "statement": "For c > 0, e(U) ⊆ e′(U) iff e(U′) ⊆ e′(U′)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "shifted_family",
+       "kind": "computation",
+       "statement": "U′ = shift_s∘U in N′ = N: c = 1, b = s."
+      },
+      {
+       "name": "rescaled_system",
+       "kind": "compatibility",
+       "statement": "c > 0: subspaces with c·rel and shifts shift_(s/c) form a lattice system with ind′ = c·ind; U′ = U, b = 0."
+      },
+      {
+       "name": "constant_families",
+       "kind": "degenerate",
+       "statement": "U ≡ o, U′ ≡ o′ satisfy the hypothesis for every c with b = 0; the collapse that c < 0 forces."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Morphisms of closed systems",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "ClosedSystemHom",
+     "statement": "A morphism Φ : C → C′ of closed systems over R is a family of maps C(ι) → C′(ι) preserving rel, sending o^ι to o′^ι and commuting with +, S ↦ tS, (S, B) ↦ S ∩ t⁻¹B (B closed), ⊕ and every scale_t; an isomorphism is bijective in every ι. Then: composites and inverses; every morphism is injective, preserves and reflects inclusion, maps 0 to 0 and every scale_t(o^ι) to scale′_t(o′^ι), commutes with ∩ and trunc_φ, maps L(ι) into L′(ι) preserving ind, and maps X isometrically into X′; a morphism into a system with the v-scalar condition forces it on the source; LatticeSystemsWithRealScalingAndPlaces 8.1 actions are exactly homomorphisms Γ → Aut(C) on closed subspaces.",
+     "hypotheses": [
+      "C, C′ closed systems over a commutative ring R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/ClosedSubmoduleSystemAction.lean (actions with integer matrices on one system)"
+     },
+     "prerequisites": [
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §1.5",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [
+      {
+       "name": "ClosedSystemHom",
+       "role": "definition",
+       "statement": "The structure: maps on C(ι) for every finite ι with the listed laws."
+      },
+      {
+       "name": "ClosedSystemHom.injective",
+       "role": "lemma",
+       "statement": "Morphisms are injective and preserve and reflect inclusion."
+      },
+      {
+       "name": "ClosedSystemHom.mapsTo_lattices",
+       "role": "lemma",
+       "statement": "Morphisms map lattices to lattices and preserve ind."
+      },
+      {
+       "name": "ClosedSystemHom.isScalarCondition",
+       "role": "lemma",
+       "statement": "A morphism into a system with the v-scalar condition forces it on the source."
+      },
+      {
+       "name": "closedSystemAction_equiv_hom",
+       "role": "lemma",
+       "statement": "Actions (LatticeSystemsWithRealScalingAndPlaces 8.1) restricted to closed subspaces are homomorphisms Γ → Aut(C), and conversely after extension by the identity."
+      }
+     ],
+     "tests": [
+      {
+       "name": "automorphism_of_E",
+       "kind": "computation",
+       "statement": "Finite-length system: an R-automorphism h of E gives [V] ↦ [hV], an automorphism."
+      },
+      {
+       "name": "scale_not_morphism",
+       "kind": "non-example",
+       "statement": "scale_t, t ≠ 0, preserves rel and commutes with the operations but ind(scale_t o) = −t ≠ 0."
+      },
+      {
+       "name": "Q_versus_F2",
+       "kind": "non-example",
+       "statement": "No morphism between the ℚ and 𝔽_2 systems: 2·o = o in ℚ forces o′ = 2·o′ = 0; the converse is excluded by the scalar-condition clause."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "exists_unique_closedSystemIso_of_lattices",
+     "statement": "(a) Bijections λ_ι : L(ι) → L′(ι) preserving rel, o^ι ↦ o′^ι, commuting with shifts, right-invertible images, (A, B) ↦ A ∩ t⁻¹B and ⊕ extend to a unique isomorphism C → C′. (b) For a lattice system N with chain and tails, two closed systems with comparison maps as in LatticeSystemsWithRealScalingAndPlaces 10.1 are isomorphic by a unique isomorphism compatible with the comparison maps.",
+     "hypotheses": [
+      "C, C′ closed systems over R",
+      "for (b): N a lattice system with chain and tails"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/DirectSumSubmodules3.lean (truncations over ℤ); TFR/Isomorphic.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §10.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §1.2"
+     ],
+     "api": [
+      {
+       "name": "closedSystemIso_trunc",
+       "role": "lemma",
+       "statement": "The extension satisfies trunc_u(Φ S) = λ(trunc_u S) for every real u."
+      },
+      {
+       "name": "closedAround_unique",
+       "role": "lemma",
+       "statement": "Uniqueness of the closed system around a lattice system with chain and tails."
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "C′ = C, λ the identity: Φ is the identity."
+      },
+      {
+       "name": "shift_excluded",
+       "kind": "non-example",
+       "statement": "shift_1 on lattices has every property except o^ι ↦ o^ι; its extension would be scale_(−1), not a morphism."
+      },
+      {
+       "name": "around_itself",
+       "kind": "compatibility",
+       "statement": "The lattice system of a finite-length system with T = T′ that system and e = e′ = id: Φ = id."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Comparison through densely generating families",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "exists_unique_closedSystemIso_of_denseGeneration",
+     "statement": "Let V, V′ : A → one-coordinate subspaces generate the lattices of closed systems C, C′ over R densely. If (c1) ind′(v[V′∘α]) = ind(v[V∘α]) for every right-invertible v and α, (c2) some a₀ has V(a₀) = o and V′(a₀) = o′, and (c3) for every a and t some a′ has V(a′) = scale_t V(a) and V′(a′) = scale′_t V′(a), then a unique isomorphism Φ : C → C′ has Φ(V(a)) = V′(a) for all a. Conversely (c1) holds whenever a morphism carries V to V′.",
+     "hypotheses": [
+      "C, C′ closed systems over a commutative ring R",
+      "V, V′ indexed by the same set A, each generating the lattices densely"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/Isomorphic.lean (two families in one complete system over a commutative ring, extension by completeness); SRI/DirectSumSubmodules3.lean (over ℤ)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.2",
+      "target:3.1",
+      "target:3.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §2.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §2.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §3.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "mathlib:Isometry.isUniformInducing",
+      "mathlib:uniformly_extend_spec",
+      "mathlib:uniformContinuous_uniformly_extend",
+      "mathlib:uniformly_extend_unique"
+     ],
+     "api": [
+      {
+       "name": "latticeIsometry_of_denseGeneration",
+       "role": "lemma",
+       "statement": "e(V) ↦ e(V′) extends to a rel-preserving bijection L(ι) → L′(ι) commuting with the lattice operations and shifts."
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "C′ = C, V′ = V: the identity."
+      },
+      {
+       "name": "shifted_family",
+       "kind": "non-example",
+       "statement": "V′ = shift_1∘V: (c1) fails by card(ρ) and (c2) fails."
+      },
+      {
+       "name": "Q_versus_F2",
+       "kind": "non-example",
+       "statement": "V(c) = shift_c o in the ℚ and 𝔽_2 systems: (c2), (c3) hold; v = (1 2) with labels (0, 1) gives ind 1 versus 0."
+      },
+      {
+       "name": "Q2_not_dense",
+       "kind": "non-example",
+       "statement": "ℚ² system with V(c) = shift_c o: same column-span indices as in the ℚ system, not dense (a line on (0, 1] is at δ ≥ 1/2), not isomorphic."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "exists_unique_action_of_denseGeneration",
+     "statement": "Let V generate the lattices of C densely and ψ_g : A → A (g ∈ Γ) satisfy V∘ψ_1 = V, V∘ψ_(gh) = V∘ψ_g∘ψ_h and (c1)–(c3) of 4.1 for V′ = V∘ψ_g. Then a unique homomorphism g ↦ Φ_g from Γ to Aut(C) has Φ_g(V(a)) = V(ψ_g(a)); Γ acts on X by isometries fixing o. Conversely, every homomorphism Γ → Aut(C) arises so from some index set, densely generating family and maps ψ_g with (a1) and (c1)–(c3).",
+     "hypotheses": [
+      "C a closed system over R",
+      "Γ a group"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/ClosedSubmoduleSystemAction.lean (action theorem, integer matrices, one system over ℤ)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:4.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §2.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §3.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.2"
+     ],
+     "api": [
+      {
+       "name": "denseGeneration_comp",
+       "role": "lemma",
+       "statement": "Under the group law on V∘ψ, V∘ψ_g generates densely."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_group",
+       "kind": "degenerate",
+       "statement": "Γ = {1}: Φ_1 = id."
+      },
+      {
+       "name": "shifts_not_action",
+       "kind": "non-example",
+       "statement": "ℚ system, V(c) = shift_c o, ψ_s(c) = c + s: (a1) holds, (c2) fails for s ≠ 0."
+      },
+      {
+       "name": "every_action_arises",
+       "kind": "characterisation",
+       "statement": "For a given homomorphism g ↦ Φ_g, enlarge V to V⁺ on A⁺ = (A ⊔ {∗}) × ℝ (all scale_t V(a) and scale_t o); the family V′(b, h) = Φ_h V⁺(b) on A⁺ × Γ with ψ_g(b, h) = (b, gh) satisfies (a1), (c1)–(c3) and returns g ↦ Φ_g."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Closed realisations of shift-preorder data",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "IsClosedRealisation",
+     "statement": "A closed realisation of a shift-preorder datum (o, sh, r) on a preorder T over R (no axioms asked) is a closed system C over R with U : T → closed one-coordinate subspaces such that (1) U is monotone, (2) U(o) = o, (3) U(sh_ϑ x) = scale_(−ϑ) U(x), (4) the trunc_φ U(x) generate the lattices densely, (5) trunc_φ(v[U∘l]) is a lattice of log index r_φ(v, l) − card(ρ)·φ. Then equivalent tags have equal images, U(o_φ) = scale_φ(o), rel(v[U∘l], U(o_φ)^ρ) = r_φ(v, l), r depends on l only through U∘l and vanishes for κ empty, and realisations transport along isomorphisms.",
+     "hypotheses": [
+      "T a preorder; (o, sh, r) data as in RealisationOfMatrixRankFunctionals 9.1 without its axioms; R a commutative ring"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/ShiftPreorder.lean; TFR/SubEqApp.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
+      "roadmap:RealisationOfMatrixRankFunctionals §1.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §3.4",
+      "roadmap:RealisationOfMatrixRankFunctionals §9.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §6.3"
+     ],
+     "api": [
+      {
+       "name": "IsClosedRealisation",
+       "role": "definition",
+       "statement": "The predicate (1)–(5) on (C, U) for a datum."
+      },
+      {
+       "name": "IsClosedRealisation.relRank_colSpan",
+       "role": "lemma",
+       "statement": "rel(v[U∘l], U(o_φ)^ρ) = r_φ(v, l)."
+      },
+      {
+       "name": "IsClosedRealisation.map_iso",
+       "role": "lemma",
+       "statement": "(C′, Φ∘U) is a closed realisation for every isomorphism Φ : C → C′."
+      }
+     ],
+     "tests": [
+      {
+       "name": "integral_functional",
+       "kind": "computation",
+       "statement": "T = ℝ, integral functional, ℚ system with U(x) = shift_x o: ind(trunc_0 U(x)) = max(x, 0) = r_0((1), (x))."
+      },
+      {
+       "name": "discrete_order",
+       "kind": "characterisation",
+       "statement": "The same data and U with the discrete order on ℝ satisfy (1)–(5) though (s4) fails: realisation does not force the axioms."
+      },
+      {
+       "name": "point",
+       "kind": "non-example",
+       "statement": "T = {o}: (2), (3) give 0 = ind(o) = ϑ for all ϑ; no closed realisation."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "IsClosedRealisation.exists_unique_iso",
+     "statement": "Two closed realisations (C, U), (C′, U′) of the same datum over R are isomorphic by a unique isomorphism Φ with Φ(U(x)) = U′(x) for every tag x. In particular the closed realisation of EntropyProfilesAndGaussianModelsPartII 6.3 is unique up to unique isomorphism.",
+     "hypotheses": [
+      "(C, U), (C′, U′) closed realisations of one datum over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/SubEqApp.lean (comparison of realising families in one system)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:5.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §6.3"
+     ],
+     "api": [
+      {
+       "name": "truncFamily",
+       "role": "definition",
+       "statement": "V(x, φ) = trunc_φ U(x) on T × ℝ, with v[V∘α] = [v v][U∘(l ⊔ (o_(φ_i)))]."
+      }
+     ],
+     "tests": [
+      {
+       "name": "same_twice",
+       "kind": "degenerate",
+       "statement": "(C′, U′) = (C, U): the identity."
+      },
+      {
+       "name": "Q2_not_dense",
+       "kind": "non-example",
+       "statement": "Integral functional in the ℚ² system with U(x) = shift_x o: (1)–(3), (5) hold, (4) fails, not isomorphic to the ℚ system."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "IsClosedRealisation.exists_unique_action",
+     "statement": "Let (C, U) be a closed realisation of (o, sh, r) and ψ_g : T → T (g ∈ Γ) with ψ_1(x) ≈ x, ψ_(gh)(x) ≈ ψ_g(ψ_h(x)), ψ_g(o) ≈ o, ψ_g(sh_ϑ x) ≈ sh_ϑ(ψ_g x) and r_φ(v, ψ_g∘l) = r_φ(v, l). Then a unique homomorphism g ↦ Φ_g from Γ to Aut(C) has Φ_g(U(x)) = U(ψ_g(x)); Γ acts on X by isometries fixing o. Conversely such a homomorphism forces the invariance of r.",
+     "hypotheses": [
+      "(C, U) a closed realisation over R",
+      "Γ a group"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TFR/SubEqApp.lean (action on a realising system)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:5.1",
+      "target:5.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.2"
+     ],
+     "api": [
+      {
+       "name": "IsClosedRealisation.r_invariant_of_action",
+       "role": "lemma",
+       "statement": "An action matching U and ψ forces r_φ(v, ψ_g∘l) = r_φ(v, l)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_group",
+       "kind": "degenerate",
+       "statement": "Γ = {1}: the identity."
+      },
+      {
+       "name": "integral_rigid",
+       "kind": "characterisation",
+       "statement": "Integral functional on ℝ: only ψ = id commutes with sh and fixes 0."
+      },
+      {
+       "name": "translation",
+       "kind": "non-example",
+       "statement": "ψ(x) = x + 1: r_0((1), (ψ x)) = max(0, x + 1) ≠ max(0, x) for x > −1; no matching automorphism."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Closed realisations of a column functional",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "colFunctional_appendUnitCols_le",
+     "statement": "Suppose Q(zero), every x with Q(x) is finitely supported, J satisfies pair for Q, CA(Q, f) and f ≤ J on Q-admissible systems. For Q-admissible s of shape ρ × κ with columns c(j) = e_j, and real φ: f(s) ≤ f(s^φ) ≤ f(s) + Σ_j G(‖x_(c(j))‖, φ + β_(c(j))); hence f(s^φ) → f(s) as φ → +∞.",
+     "hypotheses": [
+      "coordinate alphabet; Q(zero) and Q(x) ⇒ x finitely supported",
+      "pair for J; CA(Q, f); f ≤ J on Q-admissible systems"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/PiecewiseReplicateCol.lean; SRI/UZeroMem.lean"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModels §5.3",
+      "roadmap:EntropyProfilesAndGaussianModels §5.5",
+      "roadmap:EntropyProfilesAndGaussianModels §8.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.3",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "mathlib:MeasureTheory.tendsto_integral_of_dominated_convergence"
+     ],
+     "api": [
+      {
+       "name": "appendUnitCols",
+       "role": "definition",
+       "statement": "s^φ: matrix [s.v 1], labels of s then zero, shifts of s then −φ."
+      },
+      {
+       "name": "gaussianExcess_tendsto_zero",
+       "role": "lemma",
+       "statement": "G(d, ϑ) → 0 as ϑ → +∞."
+      },
+      {
+       "name": "expect_max_eq_gaussianExcess",
+       "role": "lemma",
+       "statement": "E max(dZ, −ϑ) = G(d, ϑ)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "equality_for_J",
+       "kind": "computation",
+       "statement": "f = J with CA and pair, s = Id((zero), (β)): f(s) = β, f(s^φ) = max(β, −φ), the upper bound."
+      },
+      {
+       "name": "no_rows",
+       "kind": "degenerate",
+       "statement": "ρ empty: s^φ = s and the sum is empty."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "isClosedRealisation_tagDatum_iff",
+     "statement": "Tag datum of f for Q: tags (x, β) with Q(x), (x, β) ≤ (x, β′) iff β ≤ β′, base (zero, 0), sh_ϑ(x, β) = (x, β + ϑ), r_φ(v, l) = f(s(v, l)^φ) + card(ρ)·φ. (a) A closed realisation (C, U) of f for Q gives the closed realisation V(x, β) = scale_(−β) U(x) of the tag datum (nothing of f used). (b) Under the hypotheses of 6.1, a closed realisation V of the tag datum gives the closed realisation U(x) = V(x, 0) on Q. (c) The passages are mutually inverse on Q.",
+     "hypotheses": [
+      "coordinate alphabet; Q(zero)",
+      "for (b): the hypotheses of 6.1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/SubUZero.lean, SRI/UZeroMem.lean, SRI/PiecewiseReplicateCol.lean; SRI/CoordLeWithZero.lean (tag form of the existence statement)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:6.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
+      "roadmap:RealisationOfMatrixRankFunctionals §2.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §3.3",
+      "roadmap:EntropyProfilesAndGaussianModels §8.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.3",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §6.4"
+     ],
+     "api": [
+      {
+       "name": "tagDatum",
+       "role": "construction",
+       "statement": "The shift-preorder datum of f for Q."
+      },
+      {
+       "name": "colSpanAt",
+       "role": "definition",
+       "statement": "U[s] = Σ_i s.v_i·scale_(−s.β_i) U(s.x_i), with U[s^φ] = trunc_φ U[s] when U(zero) = o."
+      }
+     ],
+     "tests": [
+      {
+       "name": "tag_datum_at_zero",
+       "kind": "computation",
+       "statement": "f = J with CA(Q, J) and pair: r_φ((1), ((zero, β))) = max(β + φ, 0), the integral functional; V((zero, −φ)) = scale_φ o."
+      },
+      {
+       "name": "off_Q_free",
+       "kind": "degenerate",
+       "statement": "Values of U outside Q are unconstrained; (c) holds on Q only."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "IsColumnRealisation.exists_unique_iso",
+     "statement": "For every column functional f and Q with Q(zero), two closed realisations (C, U), (C′, U′) of f for Q are isomorphic by a unique isomorphism Φ with Φ(U(x)) = U′(x) whenever Q(x).",
+     "hypotheses": [
+      "Q(zero); no hypothesis on f"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/CoordLeWithZero.lean (setting)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:5.2",
+      "target:6.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "moved_realisation",
+       "kind": "compatibility",
+       "statement": "For an automorphism Φ of C, (C, Φ∘U) realises f and the isomorphism of 6.3 is Φ."
+      },
+      {
+       "name": "rigid_for_zero",
+       "kind": "characterisation",
+       "statement": "Q = {zero}: the condition is Φ(o) = o′, so between two realisations there is exactly one isomorphism and Aut(C) is trivial."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "IsColumnRealisation.exists_unique_renamingAction",
+     "statement": "If Q(g·x) for g ∈ 𝒢 and Q(x), and f satisfies move, then for every closed realisation (C, U) of f for Q a unique homomorphism g ↦ Φ_g from 𝒢 to Aut(C) has Φ_g(U(x)) = U(g·x) whenever Q(x); 𝒢 acts on X by isometries fixing o.",
+     "hypotheses": [
+      "Q(zero) and Q stable under 𝒢",
+      "f satisfies move"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/CoordLeWithZero.lean (action under the column axioms)"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "target:6.2",
+      "roadmap:EntropyProfilesAndGaussianModels §2.1",
+      "roadmap:EntropyProfilesAndGaussianModels §4.2",
+      "roadmap:EntropyProfilesAndGaussianModels §8.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.2"
+     ],
+     "api": [
+      {
+       "name": "transport_zeroPath",
+       "role": "lemma",
+       "statement": "g·zero = zero for every permutation g."
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "g = 1: Φ_1 = id."
+      },
+      {
+       "name": "unstable_Q",
+       "kind": "non-example",
+       "statement": "Q = filtration on {0}: the swap of 0 and 1 moves F(π_{0}) outside Q, where U may be 0; no automorphism sends the lattice U(x) to 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Scalar conditions at a prime",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "isScalarCondition_of_prime_smul_eq_scale",
+     "statement": "Let C be a closed system over R, ℓ prime and t > 0. If ℓ·S = scale_t(S) for every closed S, then q·S = scale_(t·v_ℓ(q))(S) for every closed S and integer q ≠ 0: the (t·v_ℓ)-scalar condition; for t = 1 the scalar condition at ℓ.",
+     "hypotheses": [
+      "C a closed system over a commutative ring R",
+      "ℓ prime",
+      "t > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/DirectSumSubmodules2.lean (t = 1 over ℤ)"
+     },
+     "prerequisites": [
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "mathlib:padicValInt",
+      "mathlib:padicValInt_dvd",
+      "mathlib:padicValInt_dvd_iff",
+      "mathlib:padicValInt.mul",
+      "mathlib:IsCoprime.pow_right",
+      "mathlib:Prime.coprime_iff_not_dvd",
+      "mathlib:Nat.prime_iff_prime_int"
+     ],
+     "api": [
+      {
+       "name": "smul_eq_self_of_coprime",
+       "role": "lemma",
+       "statement": "Under the hypothesis, q·S = S for q prime to ℓ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "t_zero",
+       "kind": "non-example",
+       "statement": "𝔽_p system, ℓ ≠ p: ℓ·S = S = scale_0 S but p·o = 0; no v-scalar condition."
+      },
+      {
+       "name": "t_negative",
+       "kind": "degenerate",
+       "statement": "ℓ·o ⊆ o forces −t = ind(scale_t o) ≤ 0."
+      },
+      {
+       "name": "twelve",
+       "kind": "computation",
+       "statement": "ℓ = 2, t = 1: 12·S = scale_2 S, matching rel(o², diag(2, 6)·o²) = v_2(12) = 2."
+      },
+      {
+       "name": "four_not_prime",
+       "kind": "non-example",
+       "statement": "ℓ = 4: 2 and 4^k are not coprime, and the multiplicity of 4 is not additive."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "IsColumnRealisation.isScalarCondition_prime",
+     "statement": "Let (C, U) be a closed realisation of f for Q with Q(zero), ℓ prime. (a) If f(P′) = f(P) for P = (1 1), labels x, x′, shifts β, β′ and P′ = (1 ℓ), shifts β, β′ + t (t > 0), for all x, x′ in Q, then C has the (t·v_ℓ)-scalar condition. (b) The prime law at ℓ gives the scalar condition at ℓ. (c) Under the closure conditions, pair for J and PD(Q, J, Δ), closed realisations of Δ_ℓ exist, are unique up to unique isomorphism, satisfy the scalar condition at ℓ and carry an action of 𝒢.",
+     "hypotheses": [
+      "Q(zero); f a column functional; ℓ prime",
+      "(c): closure conditions, pair for J, PD(Q, J, Δ)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/CoordLeWithZero.lean (scalar conditions for realisations of J and Δ_ℓ); SRI/DirectSumSubmodules2.lean"
+     },
+     "prerequisites": [
+      "target:6.3",
+      "target:6.4",
+      "target:7.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.3",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "roadmap:EntropyProfilesAndGaussianModels §8.5",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §6.4",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §6.5"
+     ],
+     "api": [
+      {
+       "name": "SatisfiesPrimeLaw",
+       "role": "definition",
+       "statement": "The prime law at ℓ for f and Q: (prime) of EntropyProfilesAndGaussianModels 8.4 asked of f."
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_prime_law",
+       "kind": "non-example",
+       "statement": "ℚ system, Q = {zero}, f(s) = ind(U[s]), labels zero, zero, shifts 0, 0, t = 1: U[P] = o (ind 0), U[P′] = shift_1 o (ind 1)."
+      },
+      {
+       "name": "under_scalar_condition",
+       "kind": "computation",
+       "statement": "Under the scalar condition at ℓ, U[P′] = o + scale_0 o = o, ind 0 = f(P)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "RealisationOfMatrixRankFunctionals",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§3.3",
+    "§3.4",
+    "§9.1"
+   ],
+   "what": "Right-invertible matrices, column spans, lattice words with values, renaming and normal forms, Lipschitz bounds, dense generation, shift-preorder data and the integral functional."
+  },
+  {
+   "roadmap": "LatticeSystemsWithRealScalingAndPlaces",
+   "sections": [
+    "§1.5",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§4.5",
+    "§6.1",
+    "§7.2",
+    "§8.1",
+    "§8.2",
+    "§10.1"
+   ],
+   "what": "Lattice systems, the log index, split exact sequences, X, closed systems, scalar conditions, truncation, scaling flow, restriction of scalars, the finite-length system, determinants (Checks), actions, the closed system around a lattice system."
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "§9.2",
+    "§10.1"
+   ],
+   "what": "Direct sums, products and powers; measured, complete and strict systems, axioms (i)–(iv), contraction inequalities, completeness of δ, and the systems of the Checks."
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModels",
+   "sections": [
+    "§2.1",
+    "§2.2",
+    "§4.1",
+    "§4.2",
+    "§5.3",
+    "§5.5",
+    "§8.1",
+    "§8.3",
+    "§8.4",
+    "§8.5"
+   ],
+   "what": "Renamings and 𝒢, paths and zero, common chains and norms, column systems, CA, PD with (prime) and pair, G(d, ϑ), closure conditions."
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModelsPartII",
+   "sections": [
+    "§6.3",
+    "§6.4",
+    "§6.5"
+   ],
+   "what": "The closed-system realisation of a shift-preorder functional over ℤ (existence, consequences, Checks), closed realisations of a column functional and their existence, and the law q·S = scale_t(S) from one-row systems."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArithmeticGaussianGeometries",
+   "what": "Planned. Additivity of rel on products (filed §1(a) → 1.1), rigidity with c = 1 (§2(b) → 2.2), uniqueness and the 𝒢-action for closed realisations (§7(b) → 6.4; uniqueness 6.3), the scalar condition at ℓ for Δ_ℓ (§8(c) at ℓ → 7.2); §5 for Δ_ℓ → EntropyProfilesAndGaussianModelsPartII 6.4."
+  },
+  {
+   "roadmap": "ArithmeticGaussianGeometriesPartII",
+   "what": "Planned. §1(a) → 1.1; §§7(b), 8(c) → 6.4, 7.2; §5 → EntropyProfilesAndGaussianModelsPartII 6.4; §8 Checks → EntropyProfilesAndGaussianModelsPartII 6.5, Checks."
+  },
+  {
+   "roadmap": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII",
+   "what": "Planned. §4 → EntropyProfilesAndGaussianModelsPartII 6.3; §6 → 4.2, for an action on X by isometries."
+  }
+ ],
+ "gaps": []
+}
