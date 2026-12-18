@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricKLRAlgebras~1",
+  "head": "aec89ba8a43307979dabda4efe0813a59b88e4ed",
+  "pr": 7184,
+  "folder": "GeometricKLRAlgebras",
+  "date": "2026-12-18",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. Scope passes (Crelle 2011, JAMS 1991, Compositio 2015). Seeded sample of 15 targets checked against the arXiv texts of Varagnolo-Vasserot v2, Schiffmann v2, Rouquier v1, Webster wKLR v4 and Webster Canonical bases v5. 34 supplier section citations resolved on main. Dependency check: 0 problems. Suggested.lean elaborates with sorry and 5 deprecation warnings; #check of all 9 declarations; one-tactic probes: finrank_repSpace closes by simp, geometricParameters_Q does not. Automatic checks: the roadmap-module import (format note) and the deprecation warnings (small correction) are both real; the bare import Mathlib note is not raised. Findings: pairing indexing (2.5), lambda and forms (3.2), reversed arrow exponent (4.2), polynomial representation mismatch (4.3), basis claim (0.4), shift sign in the mixedness gloss (4.5 and docstring).",
+  "text": "9215e7bcb8429436",
+  "supplier_gaps": "add"
+ }
+}
