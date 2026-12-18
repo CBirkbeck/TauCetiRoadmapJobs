@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TriangularHopfClassification~1",
+  "head": "1cd6dd9b2f05a9e2ca99748791dda0b199395170",
+  "pr": 6876,
+  "folder": "TriangularHopfClassification",
+  "date": "2026-12-18",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Scope check passed (refereed sources, venues verified). All 15 sampled targets read against the three arXiv PDFs (AEG math/0008232v2, Etingof-Gelaki math/0101049v1 and math/0202258v3) and EGNO; 27 locators checked. 16 supplier citations resolved (12 on main, 4 at the head of #6418). Pinned Mathlib opened for IsNilpotent.exp and Module.Basis.ExteriorAlgebra. Suggested.lean elaborates (sorry only); scratch statements of two headline theorems elaborate. Dependency check: 0 problems. Automatic checks all passed. Not read: Etingof-Gelaki IMRN 2000, Movshev 1994, Kostant 1977, Deligne 2002.",
+  "text": "4e2b8fd4c8275835",
+  "supplier_gaps": "add"
+ }
+}
