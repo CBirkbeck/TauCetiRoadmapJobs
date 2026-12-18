@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SemisimpleAlgebras~14",
+  "head": "6b972dcd9330f676a11c455c601adce3612103eb",
+  "pr": 7101,
+  "folder": "RepresentationTheory/SemisimpleAlgebras",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 67 changed lines since 81c55ec. Checked the new section 6.5, its two Lean declarations and the sentences announcing it: adversarial table with computed period/index values; Etingof-Gelaki Theorems 4.3 and 4.4 read at the locator; nine pinned declarations opened; duplication audit found the same theorem as RealSurfacePeriodIndex 0.12 on main (R01); 6.5 has no locator to a statement of the theorem and no usable input (R02). Automatic checks all passed, dependency check 0 problems, elaboration with sorry warnings only. The previous report is of another revision of the folder and had no finding.",
+  "text": "cf4863a15076ead8",
+  "supplier_gaps": "add"
+ }
+}
