@@ -51,7 +51,7 @@ This layer is §17 of the family. It proves the cone form of Brody's lemma: on a
 - The family in the second bullet must be nonempty: the intersection of the empty family of subsets of ℂ^N is ℂ^N, which contains 0. For a nonempty family (S_i), 0 ∉ S_(i_0) gives 0 ∉ ⋂ S_i, and (⋂ S_i) ∪ {0} = ⋂ (S_i ∪ {0}) is closed. The empty union, ∅, is a closed homogeneous set.
 - The plane cubic V given by Y²Z − 4X³ + g₂XZ² + g₃Z³ (coordinates X, Y, Z): S(V) is a closed homogeneous set (first bullet) that carries an entire curve. With σ and ℘ the Weierstrass functions of a lattice with invariants g₂, g₃, the map f(z) = σ(z)³·(℘(z), ℘′(z), 1) is entire and nowhere zero (at a lattice point the triple zero of σ³ cancels the triple pole of ℘′), its values satisfy the cubic, f(0) = (0, −2, 0) and f′(0) = (1, 0, 0), so FS(f(0); f′(0)) = 4/16 = 1/4 > 0 and f′(0) is not a multiple of f(0).
 
-Remark (the projective reading, used in no statement). y ↦ [y] maps the closed homogeneous subsets of ℂ^N bijectively onto the closed subsets of ℙ^(N−1)(ℂ): the quotient map ℂ^N ∖ {0} → ℙ^(N−1)(ℂ) is open and S is saturated. FS(y; V) is the squared length of the image of V in the tangent space at [y] for the Fubini–Study metric, in the normalisation of EntireCurvesAndGeneralType (Conventions). So (59) below is Brody's lemma for compact subsets of ℙ^(N−1)(ℂ), read on the cone.
+Remark (the projective reading, used in no statement). y ↦ [y] maps the closed homogeneous subsets of ℂ^N bijectively onto the closed subsets of ℙ^(N−1)(ℂ): the quotient map ℂ^N ∖ {0} → ℙ^(N−1)(ℂ) is open and S is saturated. FS(y; V) is the squared length of the image of V in the tangent space at [y] for the Fubini–Study metric, in the normalisation of EntireCurvesAndGeneralType (Conventions). So (59) below is Brody's lemma for compact subsets of ℙ^(N−1)(ℂ), read on the cone: if a compact Y ⊆ ℙ^(N−1)(ℂ) contains the image of no nonconstant holomorphic map ℂ → ℙ^(N−1)(ℂ), the Fubini–Study lengths of the derivatives at 0 of the holomorphic maps 𝔻 → Y are bounded. Holomorphic maps from ℂ to ℙ^(N−1)(ℂ) lift to ℂ^N ∖ {0} (Remark of EntireCurvesAndGeneralType §1.2), and maps from 𝔻 by the same argument, as holomorphic line bundles on 𝔻 are trivial.
 
 **(d)** Prove: let S ⊆ ℂ^N be a closed homogeneous set, R > 1, and X : ℂ → ℂ^N holomorphic on {|z| < R} with X(z) ∈ S ∪ {0} for |z| < R and X not identically 0 there. There are R′ ∈ (1, R], a polynomial p ∈ ℂ[z] whose zeros are exactly the zeros of X in 𝔻̄, and X̃ : ℂ → ℂ^N holomorphic on {|z| < R′} with X = p·X̃ and X̃(z) ∈ S for every |z| < R′. If X(0) ≠ 0, then FS(X̃(0); X̃′(0)) = FS(X(0); X′(0)). This clause is this roadmap's own. (AAC26, AH/AnalyticStepProofs/SpaceMvPolynomial.lean, the division of a disc with values in S ∪ {0} by its zeros on a smaller disc, inside the proof of step 60.)
 
@@ -63,6 +63,7 @@ Route (T1). The zeros of X are isolated (Mathlib `AnalyticOnNhd.eqOn_zero_of_pre
 
 - X(z) = (z, z²) in S = ℂ² ∖ {0}: the zero 0 has order 1, the least order of the coordinates, p = z and X̃ = (1, z). Dividing by z², the largest order, gives (1/z, 1), which is not holomorphic at 0.
 - X(z) = (z − 1/2)·(1, z) has p = z − 1/2 and X̃ = (1, z); FS(X̃(0); X̃′(0)) = FS((1, 0); (0, 1)) = 1, and directly X(0) = (−1/2, 0), X′(0) = (1, −1/2), FS = (|X(0)|²|X′(0)|² − |⟪X(0), X′(0)⟫|²)/|X(0)|⁴ = ((1/4)(5/4) − 1/4)/(1/16) = 1.
+- Stability under scalars is needed. S = {(w, w²) : w ≠ 0} misses 0 and S ∪ {0} is closed, but (2, 2) ∉ S. X(z) = (z, z²) has values in S ∪ {0} and the single zero 0; so p = c·z^k with c ≠ 0 and k ≥ 1, X/p is holomorphic at 0 only for k = 1, and X̃(z) = (1/c, z/c) lies in S only at z = 1/c. No pair (p, X̃) exists.
 
 ### 17.2 Reparametrisation of a disc with a large derivative
 
@@ -130,7 +131,7 @@ This layer is §18 of the family. A derivative bound that holds uniformly near a
 
 ### 18.1 Local derivative bounds
 
-Let C be a cone in ℂ^N (EntireCurvesAndGeneralType §4.1). Define: a point y ∈ pts has a local derivative bound if there are D ∈ ℝ and a neighbourhood W of y in ℂ^N such that every x ∈ W ∩ pts has derivative bound D (EntireCurvesAndGeneralTypePartII §8.4(c)). (AAC26, AH/HyperbolicCones/Brody.lean and AH/HyperbolicCones/Chain.lean, the conclusions of steps 60 and 63: a derivative bound on a neighbourhood of y, a condition that is empty at points off pts.) Lean: `Cone.HasLocalDerivativeBound`.
+Let C be a cone in ℂ^N (EntireCurvesAndGeneralType §4.1). Define: a point y ∈ pts has a local derivative bound if there are D ∈ ℝ and a neighbourhood W of y in ℂ^N such that every x ∈ W ∩ pts has derivative bound D (EntireCurvesAndGeneralTypePartII §8.4(c)). (AAC26, AH/HyperbolicCones/Brody.lean and AH/HyperbolicCones/Chain.lean, the conclusions of steps 60 and 63: a derivative bound on a neighbourhood of y.) Lean: `Cone.HasLocalDerivativeBound`, a predicate at every y ∈ ℂ^N that holds vacuously at points y ≠ 0 off pts, as pts ∪ {0} is closed, and that the statements use only at points of pts.
 
 - The points of pts with a local derivative bound form an open subset of pts, stable under nonzero scalars: x has derivative bound D exactly when cx has (EntireCurvesAndGeneralTypePartII §8.4(c)), and c·W is a neighbourhood of cy.
 - A local derivative bound at y gives a derivative bound at y; the bound D is one for all points of W ∩ pts, which is what (62) uses near the points of a branch.
@@ -164,7 +165,7 @@ Route (T1). Let D_S be the bound of (59) for S.
 
 **(b)** [step 63] Prove: let C be a cone in ℂ^N, S ⊆ ℂ^N′ a closed homogeneous set, Δ ⊆ ℂ^N′ any subset such that S is hyperbolic modulo Δ, e ≥ 1 and e′ ≥ 0, a : ℂ^N → ℂ^N′ a polynomial map whose coordinates are homogeneous of degree e′, b : ℂ^N′ → ℂ^N a polynomial map whose coordinates are homogeneous of degree e, and h a polynomial on ℂ^N, such that a(y) ∈ S ∪ {0} and b(a(y)) = h(y)·y for every y ∈ pts. Then every y ∈ pts with h(y) ≠ 0 and a(y) ∉ Δ has a local derivative bound. (AAC26, AH/HyperbolicCones/Chain.lean, the statement of step 63; proof in AH/HyperbolicCones/SpaceMvPolynomial.lean.)
 
-Route (T1). (59) is not used. On pts, a(cq) = c^(e′)·a(q) and h(cq) = c^(ee′−1)·h(q) (18.2, Checks); a(q) ≠ 0 wherever h(q) ≠ 0, as in step 1 of 18.2.
+Route (T1). (59) is not used. For q ∈ pts and c ≠ 0, cq ∈ pts (EntireCurvesAndGeneralType §4.3(b)(iii)), a(cq) = c^(e′)·a(q), and h(cq)·cq = b(a(cq)) = c^(ee′)·h(q)·q, so h(cq) = c^(ee′−1)·h(q). And a(q) ≠ 0 wherever h(q) ≠ 0, since b(0) = 0 (e ≥ 1) while b(a(q)) = h(q)·q ≠ 0.
 
 1. Local chains: for q ∈ pts with a(q) ≠ 0 and η > 0 there is a neighbourhood W of q with d_S(a(q), a(x′)) < η for x′ ∈ W ∩ pts. By EntireCurvesAndGeneralType §§4.3(b)(iv) and 4.3(b)(v) we have χ, analytic on a polydisc B(0, ρ) with χ(0) = q, values in pts and a ≠ 0 there; by EntireCurvesAndGeneralType §4.3(b)(vi), every point of pts near q is c·χ(t) with ‖t‖_∞ as small as we like. For x′ = c·χ(t), t ≠ 0, and s = (‖t‖_∞/ρ)^(1/2) < 1, the disc z ↦ a(χ(z·t/s)) lies in S, starts at a(q) and reaches a(χ(t)) at z = s; with the scalar c^(e′) it is a chain of length log((1 + s)/(1 − s)) from a(q) to a(x′) (EntireCurvesAndGeneralType §1.2(c)).
 2. The cone around y: for x ≠ 0 put ν(x) = |⟪y, x⟫|²/(|y|²·|x|²) ∈ [0, 1], equal to 1 exactly on ℂy, and for ε ∈ (0, 1) let Γ_ε = {x ∈ pts : ν(x) ≥ 1 − ε}. The unit slices of the Γ_ε are compact (EntireCurvesAndGeneralType §4.3(b)(i)), decrease as ε decreases, and meet in the circle of the e^(iθ)·y/|y|, where h and a do not vanish. So for some ε, h ≠ 0 and a ≠ 0 on the unit slice of Γ_ε, hence on Γ_ε by homogeneity; fix it.
@@ -184,11 +185,11 @@ Route (T1). (59) is not used. On pts, a(cq) = c^(e′)·a(q) and h(cq) = c^(ee�
 
 Let k have ι and x = (x_0, …, x_M) be a model of K over k (EntireCurvesAndGeneralType §2.1). Define S_x as the set of y ∈ ℂ^(M+1), y ≠ 0, with G^ι(y) = 0 for every homogeneous G ∈ k[Y_0, …, Y_M] with G(x) = 0. (AAC26, AH/ModelsAndBlowups/Dominates.lean, the condition on the points of the cone of a model.) Lean: `modelPoints`.
 
-- Let I_x be the kernel of the map k[Y] → K[T], Y_i ↦ x_i·T: a prime ideal containing the homogeneous components of its elements and not containing Y_0 (x_0 = 1), whose homogeneous elements are the homogeneous G with G(x) = 0. So V_x = (M, I_x) is a projective variety (EntireCurvesAndGeneralType §1.1(a)) with function field K, generated by the x_i/x_0 = x_i, and S_x = S(V_x). In particular S_x is a closed homogeneous set (17.1).
+- Let I_x be the kernel of the map k[Y] → K[T], Y_i ↦ x_i·T, the ideal of the Remark of EntireCurvesAndGeneralType §2.2: a prime ideal containing the homogeneous components of its elements and not containing Y_0 (x_0 = 1), whose homogeneous elements are the homogeneous G with G(x) = 0. So V_x = (M, I_x) is a projective variety (EntireCurvesAndGeneralType §1.1(a)) with function field K, generated by the x_i/x_0 = x_i, and S_x = S(V_x). In particular S_x is a closed homogeneous set (17.1).
 - For a smooth model, the cones of x of EntireCurvesAndGeneralType §4.7(g) are the cones C with pts = S_x.
 - For homogeneous G ∈ k[Y] and y ∈ S_x, G(x) = 0 implies G^ι(y) = 0; this is how relations in K among quotients of homogeneous polynomials of one degree in x pass to the points of S_x (19.3).
 
-*Needs:* EntireCurvesAndGeneralType §§1.1(a), 2.1 and 4.7(g); EntireCurvesAndGeneralType §§4.3(b)(iv) and 4.3(b)(vii) (Checks only).
+*Needs:* EntireCurvesAndGeneralType §§1.1(a), 2.1, 2.2 and 4.7(g); EntireCurvesAndGeneralType §§4.3(b)(iv) and 4.3(b)(vii) (Checks only).
 
 **Checks.**
 
@@ -225,7 +226,7 @@ Route (T1). Fix an index r with X_r ∉ I and let v_i ∈ k(V) be the class of X
 
 ### Dependencies
 
-Layer 17 (17.1, (59)); EntireCurvesAndGeneralType §§1.1(a), 1.2(c), 2.1, 4.1, 4.2(a), 4.3(b) and 4.7(g); EntireCurvesAndGeneralTypePartII §8.4(c); Mathlib (homogeneous polynomials, Euler's identity, the Cauchy estimate, compactness).
+Layer 17 (17.1, (59)); EntireCurvesAndGeneralType §§1.1(a), 1.2(c), 2.1, 2.2, 4.1, 4.2(a), 4.3(b) and 4.7(g); EntireCurvesAndGeneralTypePartII §8.4(c); Mathlib (homogeneous polynomials, Euler's identity, the Cauchy estimate, compactness).
 
 ## Layer 19: The envelope condition from a section
 
@@ -294,7 +295,7 @@ Route (T1). Write E = (n + 2)m, and S_0, …, S_M ∈ k[X][T] for the polynomial
 
 **Checks.**
 
-- K = k(t), x = (1, t), ξ = t, the presentation (t, T − X, 1) with Z.pts = {(ξ, ξ)}, and the adapted framed map u(p) = (1, ξ), u_1 = (0, 1) (EntireCurvesAndGeneralType §6.5, Examples). The sections at (3m, j) are the polynomials in t of degree at most j − 3m (EntireCurvesAndGeneralType §5.2, Checks), so a nonzero one exists exactly for j ≥ 3m, and then j ≤ (1 + δ)m forces δ ≥ 2. The conclusion, the envelope condition at level δ ≥ 2 at every point, agrees with 19.2, Checks, and with EntireCurvesAndGeneralTypePartII §8.4, Checks.
+- K = k(t), x = (1, t), ξ = t, the presentation (t, T − X, 1) with Z.pts = {(ξ, ξ)}, and the adapted framed map u(p) = (1, ξ), u_1 = (0, 1) (EntireCurvesAndGeneralType Layer 6, Examples). The sections at (3m, j) are the polynomials in t of degree at most j − 3m (EntireCurvesAndGeneralType §5.2, Checks), so a nonzero one exists exactly for j ≥ 3m, and then j ≤ (1 + δ)m forces δ ≥ 2. The conclusion, the envelope condition at level δ ≥ 2 at every point, agrees with 19.2, Checks, and with EntireCurvesAndGeneralTypePartII §8.4, Checks.
 
 ### Examples
 
@@ -325,11 +326,11 @@ For every curvature field K of C, one may take w(p) = Φ_(δ, φ_min,δ)(u(p), F
 Route (T1). Let K be a curvature field of C (EntireCurvesAndGeneralType §4.4(c)) and w as stated. By the comparison of the framed map, |u(p)|²·Gram(F(p)) ≤ B·|P_l(u(p); F(p))|²·(1 + |ξ|²) with Gram(F(p)) > 0, so P_l(u(p); F(p)) ≠ 0 and, Z.pts being nonempty (EntireCurvesAndGeneralType §6.2(a)(i)), B > 0.
 
 1. (W2): by (43)(i) of EntireCurvesAndGeneralTypePartII §8.3 (n ≥ 1) a constant γ is a supersolution at level δ, so φ_min,δ ≤ γ. With 1 + δ ≥ 0 and the comparison, w(p) ≤ (1 + δ)·(log B + ℓ(ξ) − log|u(p)|²) − (n + 1 − δ)·log|u(p)|² + γ, which is (W2) with A = (1 + δ)·log B + γ.
-2. A lower bound near each point, uniform in the supersolution: let (U, β) be a branch, ξ_0 ∈ U, and χ(ξ) = u(ξ, β(ξ)), holomorphic on U with values in pts. (H1) at (ξ_0, β(ξ_0)) gives D and a neighbourhood W of χ(ξ_0); let U′ = U ∩ χ^(−1)(W). Let φ be a supersolution at level δ. By (43)(ii) of EntireCurvesAndGeneralTypePartII §8.3 it is a supersolution at some level δ′ > δ, and (H2) gives q for δ′. At every ξ ∈ U′ with q(ξ) ≠ 0, χ(ξ) has derivative bound D and satisfies the envelope condition at level δ′ ≥ 0, so (53) of EntireCurvesAndGeneralTypePartII §11.2 gives φ(χ(ξ)) ≥ −D. A nonzero polynomial does not vanish on an open set (Mathlib `MvPolynomial.funext`), and φ ∘ χ is continuous on U′, so φ(χ(ξ)) ≥ −D on all of U′. D does not depend on φ.
+2. A lower bound near each point, uniform in the supersolution: let (U, β) be a branch, ξ_0 ∈ U, and χ(ξ) = u(ξ, β(ξ)), holomorphic on U with values in pts. (H1) at (ξ_0, β(ξ_0)) gives D and a neighbourhood of χ(ξ_0), which contains an open neighbourhood W of χ(ξ_0); let U′ = U ∩ χ^(−1)(W), an open set containing ξ_0, as χ is continuous. Let φ be a supersolution at level δ. By (43)(ii) of EntireCurvesAndGeneralTypePartII §8.3 it is a supersolution at some level δ′ > δ, and (H2) gives q for δ′. At every ξ ∈ U′ with q(ξ) ≠ 0, χ(ξ) has derivative bound D and satisfies the envelope condition at level δ′ ≥ 0, so (53) of EntireCurvesAndGeneralTypePartII §11.2 gives φ(χ(ξ)) ≥ −D. A nonzero polynomial does not vanish on an open set (Mathlib `MvPolynomial.funext`), and φ ∘ χ is continuous on U′, so φ(χ(ξ)) ≥ −D on all of U′. D does not depend on φ.
 3. The viscosity bound along a branch: on U, F_χ(ξ) = (χ(ξ), ∂_1χ(ξ), …, ∂_nχ(ξ)) = F(ξ, β(ξ)) by the derivative condition of the framed map, a frame through χ(ξ); g(ξ) = P_l(χ(ξ); F_χ(ξ)) is holomorphic and nowhere zero; and step 2 gives the lower bound near every point of U. (58) of EntireCurvesAndGeneralTypePartIII §12.6 makes φ_min,δ finite on χ(U), and w ∘ β = Φ_(δ, φ_min,δ)(χ, F_χ) − (1 + δ)·log|g|² of class P on U, with det ≥ c in the viscosity sense on a polydisc about each point of U. This is (W1).
 4. Every p ∈ Z.pts lies on a branch (EntireCurvesAndGeneralType §6.2(a)(iii)), so φ_min,δ(u(p)) is finite.
 
-*Needs:* 18.1, 19.1; EntireCurvesAndGeneralType §§4.4, 6.1, 6.2(a)(i), 6.2(a)(iii) and 6.5; EntireCurvesAndGeneralTypePartII §§8.2(b), 8.3, 8.4(c), 8.4(d) and 11.2; EntireCurvesAndGeneralTypePartIII §§12.1, 12.6 and 16.1(b); EntireCurvesAndGeneralTypePartIII §16.6 (Checks only); Mathlib `MvPolynomial.funext`.
+*Needs:* 18.1, 19.1; EntireCurvesAndGeneralType §§4.4, 4.5, 6.1, 6.2(a)(i), 6.2(a)(iii) and 6.5; EntireCurvesAndGeneralTypePartII §§8.2(b), 8.3, 8.4(c), 8.4(d) and 11.2; EntireCurvesAndGeneralTypePartIII §§12.1, 12.6 and 16.1(b); EntireCurvesAndGeneralTypePartIII §16.6 (Checks only); Mathlib `MvPolynomial.funext`.
 
 **Checks.**
 
@@ -342,7 +343,7 @@ Route (T1). Let K be a curvature field of C (EntireCurvesAndGeneralType §4.4(c)
 
 ### Dependencies
 
-Layers 18 and 19 (18.1, 19.1); EntireCurvesAndGeneralType §§4.4, 6.1, 6.2(a)(i), 6.2(a)(iii) and 6.5; EntireCurvesAndGeneralTypePartII §§8.2, 8.3, 8.4 and 11.2; EntireCurvesAndGeneralTypePartIII §§12.1, 12.6 and 16.1(b); EntireCurvesAndGeneralTypePartIII §16.6 (Checks only); Mathlib (polynomial functions).
+Layers 18 and 19 (18.1, 19.1); EntireCurvesAndGeneralType §§4.4, 4.5, 6.1, 6.2(a)(i), 6.2(a)(iii) and 6.5; EntireCurvesAndGeneralTypePartII §§8.2, 8.3, 8.4 and 11.2; EntireCurvesAndGeneralTypePartIII §§12.1, 12.6 and 16.1(b); EntireCurvesAndGeneralTypePartIII §16.6 (Checks only); Mathlib (polynomial functions).
 
 ## Layer 21: Counting sections and the two theorems
 
@@ -420,7 +421,7 @@ Layers 17–20; EntireCurvesAndGeneralType §§1.1(a), 1.2(b), 1.2(c), 1.4(e), 2
 - EffectiveBombieriLangAndLangVojta and its Parts III and IV, planned, are to use Theorems A and B (21.2, 21.3): height bounds on varieties whose complex cone carries no entire curve or is hyperbolic modulo a hypersurface section, and finiteness of rational points when the complex points carry no entire curve.
 - A roadmap on logarithmic general type from hyperbolicity modulo a hypersurface with boundary, the logarithmic analogue of Theorem B, could reuse (59), 18.2, 18.3 and 19.2, which are stated for arbitrary closed homogeneous sets and framed maps.
 - A roadmap on Kobayashi hyperbolicity or on Brody's theorem for compact complex manifolds would compare its Brody lemma with (59), as the Remark of EntireCurvesAndGeneralType §1.2 compares the chain pseudo-distance with the Kobayashi pseudo-distance.
-- 17.1(d), 17.2 and 17.3 are statements about holomorphic discs in any subset of ℂ^N ∖ {0}.
+- 17.2 and 17.3 are statements about holomorphic discs in any subset of ℂ^N ∖ {0}, and 17.1(d) about discs in any closed homogeneous set.
 
 ## Scope and ownership
 
@@ -434,14 +435,14 @@ This roadmap owns:
 
 Stated elsewhere and used here, not restated (the few carriers the formal statements need are written out again in `Suggested.lean`, with the same mathematical content, because a roadmap's Lean file cannot import another's):
 
-- EntireCurvesAndGeneralType, the base of the family: §1.1(a) (projective varieties, k(V), S(V)), §1.2(b) and §1.2(c) (entire curves, chains, d_S, hyperbolicity modulo a set), §1.3(d) (pluricanonical forms and their regularity), §1.4(e) (general type in dimension n), §2.1 (models), §2.4(d) (smooth models), §3.1(b)(i) (the Green formula), §3.2(c)(iii) (normal families), §4.1–§4.5 (cones, Gram and FS, the geometry of a cone, curvature fields, Φ), §4.7(g) (the cone of a smooth model), §5.1–§5.6 (domination, data, sections, general type from sections, the count), §6.1–§6.5 (branched covers, branches, presentations, domination and bounds on the cover, framed maps with (h) and (i)).
+- EntireCurvesAndGeneralType, the base of the family: §1.1(a) (projective varieties, k(V), S(V)), §1.2(b) and §1.2(c) (entire curves, chains, d_S, hyperbolicity modulo a set), §1.3(d) (pluricanonical forms and their regularity), §1.4(e) (general type in dimension n), §2.1 (models), the Remark of §2.2 (the ideal I_x of a model), §2.4(d) (smooth models), §3.1(b)(i) (the Green formula), §3.2(c)(iii) (normal families), §4.1–§4.5 (cones, Gram and FS, the geometry of a cone, curvature fields, Φ), §4.7(g) (the cone of a smooth model), §5.1–§5.6 (domination, data, sections, general type from sections, the count), §6.1–§6.5 (branched covers, branches, presentations, domination and bounds on the cover, framed maps with (h) and (i)).
 - EntireCurvesAndGeneralTypePartII: §8.2 (supersolutions and their infimum), §8.3 ((43)(i), (ii)), §8.4(c) and §8.4(d) (the derivative bound and the envelope condition at a point), §11.2 ((53)).
 - EntireCurvesAndGeneralTypePartIII: §12.1 (class P, det ≥ c), §12.6 ((58)), §16.1(b) (local determinant bounds along the branches), §16.6 ((29)).
 - Mathlib and Tau Ceti, as listed in the supplier contracts below: the Borel–Carathéodory theorem, harmonic functions on discs as real parts, Jensen's formula, power series and locally uniform limits, isolated zeros and removable singularities, the Cauchy estimate, Euler's identity; the Dirichlet problem on balls, the weak maximum principle, the Levi form and Gram determinants.
 
 Boundaries with neighbours:
 
-- *Kobayashi theory.* The general Kobayashi theory of complex spaces is not planned here, as in EntireCurvesAndGeneralType. (59) is Brody's lemma for compact subsets of projective space, read on the cone (Remark of 17.1); Brody's theorem for compact complex manifolds is not stated. BlochLandauAndSchottky excludes Zalcman's rescaling lemma, the spherical derivative and Kobayashi hyperbolicity, and its Ahlfors lemma is a one-variable curvature statement. BallQuotientsAndComplexHyperbolicLattices §10.1 has distance-decreasing maps between balls and ball quotients, and GeometricFreyMazur uses the Kobayashi metric inside one route; neither states a Brody lemma.
+- *Kobayashi theory.* The general Kobayashi theory of complex spaces is not planned here, as in EntireCurvesAndGeneralType. (59) is Brody's lemma for compact subsets of projective space, read on the cone (Remark of 17.1); Brody's theorem for compact complex manifolds is not stated. BlochLandauAndSchottky excludes Zalcman's rescaling lemma, the spherical derivative and Kobayashi hyperbolicity, and its Ahlfors lemma is a one-variable curvature statement. BallQuotientsAndComplexHyperbolicLattices §10.1 states that holomorphic maps from the disc and from the punctured disc to the quotient of a ball by a torsion-free lattice are distance-decreasing and that the quotient is hyperbolically embedded in its compactification, and GeometricFreyMazur uses the Kobayashi metric inside one route; neither states a Brody lemma.
 - *The logarithmic variant.* The development's logarithmic general type (AAC26, AH/LogGeneralType/IsLogGeneralType.lean) is not restated, as in EntireCurvesAndGeneralType.
 
 ## Exact supplier contracts
@@ -466,6 +467,7 @@ Boundaries with neighbours:
 - §1.2(b): sets without entire curve; §1.2(c): chains, d_S with its invariance under scalars, symmetry and triangle inequality, and hyperbolicity modulo a set. Used in (59), 18.3, 21.2, 21.3.
 - §1.3(d): the pluricanonical forms P_m = (Λ^n Ω_(K/k))^(⊗m) and their regularity on a subset of K, through which §1.4(e) is stated; §1.4(e): general type in dimension n, and the general type of algebraic extensions in dimension 0. Used in 21.1–21.3.
 - §2.1: models of a finitely generated field; §2.4(d): smooth models in characteristic 0. Used in 18.4, 21.2, 21.3.
+- §2.2, its Remark: the kernel I_x of k[Y] → K[T], Y_i ↦ x_i·T, is homogeneous prime, and (M, I_x) is a projective variety with function field K. Used in 18.4.
 - §3.1(b)(i): m(u) − u(0) = ∫_𝔻 G·Lev(u; z; 1) dA for u of class C² near 𝔻̄. Used in 19.2.
 - §3.2(c)(iii): normal families in eventual form. Used in (59).
 - §4.1: cones, pts, T_y and frames; §4.2(a): FS(cy; cV + ay) = FS(y; V), FS ≤ |V|²/|y|², the Levi form of log|·|² is FS, Gram(MB) = |det M|²·Gram(B). Used in Layers 17–20.
