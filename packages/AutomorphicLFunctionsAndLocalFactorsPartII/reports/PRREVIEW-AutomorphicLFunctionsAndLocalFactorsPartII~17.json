@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicLFunctionsAndLocalFactorsPartII~17",
+  "head": "07d4593f5b35e8840c0e7734e6af44fd6c506d0f",
+  "pr": 4856,
+  "folder": "AutomorphicLFunctionsAndLocalFactorsPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 45 changed lines since 05a3627. The change is PROGRESS.md and STATUS.md only, generated files identical to main's, arrived by a merge of main; README.md and Suggested.lean unchanged. Scope check made in full (no earlier Scope line): mainstream, venues of EHLS and HEN02 read on the papers, CFK from the manifest's DOI. Checked that the supplier sections the README cites survive the merge (SmoothRepresentationsOfLocalGroups renumbered SR.5.4-SR.5.5, none cited here; 14 citations resolved). Pull request text against this head: 51 README files agrees, 13 Lean files against the description's fourteen (C01); the title's 183 against 181 slugs counted is a question for the author. Two adversarial rows computed (section 1.1 covariance against the library's compact-picture factor: 2^(-1-2s) and 2^(1+2s), inverse conventions; section 0.2 modulus 1/4 against 4). Seeded sample lies in untouched text. Automatic checks all passed; depcheck 41 roadmaps, 145 edges, 0 problems; Suggested.lean elaborates with no output. N01 (extraction line numbers, untouched text) carried; D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "With §10.8, two roadmaps on main own the local converse theorem for generic `GL_n`: this one and LocalFactorsOfTwistsAndTypes (§6.4)",
+    "where": "RiemannHypothesisForDirichletLFunctions/LocalFactorsOfTwistsAndTypes §6.4 must cite §10.8",
+    "raised": "PRREVIEW-AutomorphicLFunctionsAndLocalFactorsPartII~4"
+   }
+  ],
+  "text": "17da43e1e015f4a2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "07d4593f5b35e8840c0e7734e6af44fd6c506d0f",
+   "head": "07d4593f5b35e8840c0e7734e6af44fd6c506d0f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
