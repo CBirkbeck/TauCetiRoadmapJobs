@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocalRigidityOfRepresentations~1",
+  "head": "e2bcf6f8181461822489a09505fc93b55db91df9",
+  "pr": 7194,
+  "folder": "LocalRigidityOfRepresentations",
+  "date": "2026-12-18",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 8,
+  "format_notes": 3,
+  "notes": "Full review. Scope passes (first form): venues of Weil 1964, Raghunathan 1972, Lubotzky-Magid 1985 and Goldman 1984 checked on Crossref; no author matches kim-em. Sample: all fifteen sampled targets checked mathematically. No source text was legally readable (JSTOR, AMS 403, Springer paywall, the author-page URL was not accepted), so 0 locators were checked against a text; all are listed under Not verifiable. Automatic checks: only the pull-request-number scan failed (3 real hits, N01). Dependency check: 42 roadmaps, 139 edges, 0 problems. Suggested.lean elaborates with six sorry warnings only. #check @ of all 13 declarations matches the README. One-tactic probes close nothing. The 3.4 rationality statement and the Cor. 7.66 vanishing statement elaborate at the pins (R04). Supplier citations resolved on main and at the GeometricTopologyPartII and LatticesInLieGroups heads; Tau Ceti and Mathlib declarations opened at the pins.",
+  "text": "60f197b62dc9622e",
+  "supplier_gaps": "add"
+ }
+}
