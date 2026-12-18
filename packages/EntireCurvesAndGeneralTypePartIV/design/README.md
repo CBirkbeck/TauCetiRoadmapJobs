@@ -27,7 +27,7 @@ Below, Layer 17 proves Brody's lemma on a cone by reparametrising discs and norm
 - **Partial objects.** Logarithms of Gram determinants, φ_min,δ where it is infinite, quotients and circle means are asserted only under the hypotheses that make them defined; a formalisation may give junk values elsewhere, and no statement depends on them.
 - **Route status.** As in EntireCurvesAndGeneralType: T1, the route written is complete from Mathlib, Tau Ceti, the cited sections of other roadmaps and earlier statements (a cited statement may itself rest on outlines in its own roadmap); T2, the statement is exact and an outline is given. Every route of this roadmap is T1; 21.4 lists the outlines of the earlier parts on which the two theorems rest.
 - **Sources.** AAC26 is the readable edition of the Alpöge–Anonymous–Claude Lean development; files are cited relative to its folder projects/04-bombieri-lang-heights-hypersurfaces/src/, with AH = P/ArithmeticHyperbolicity, and "step k" is the k-th field of the structure in AH/AnalyticStepProofs/BirationalData.lean. Files and steps locate the material; none of the development's identifiers is used as a mathematical name.
-- **Formal statements.** `Suggested.lean` states Theorems A and B as the family's acceptance test, with (59), 18.2, 18.3, 18.5 and 21.1, and with 19.2, 19.3 and (62) as far as the carriers allow. A roadmap's Lean file cannot import another's, so it restates the carriers of the earlier parts that these statements need, unchanged.
+- **Formal statements.** `Suggested.lean` is the family's acceptance test for Theorems A and B, (59), 18.2, 18.3, 18.5, 21.1, 19.2, 19.3 and (62), each stated only where its carriers can be written at the pins. A roadmap's Lean file cannot import another's, so the carriers of the earlier parts that a stated theorem needs are restated there, unchanged, as definitions with real bodies; a statement one of whose carriers cannot be given such a body at the pins is not stated, and the file's docstring names the statement and the missing carrier.
 
 ## Layer 17: Derivative bounds from the absence of entire curves
 
@@ -38,7 +38,7 @@ This layer is §17 of the family. It proves the cone form of Brody's lemma: on a
 **(a)** Define: a set S ⊆ ℂ^N is a closed homogeneous set if 0 ∉ S, S ∪ {0} is closed in ℂ^N, and c·y ∈ S for every y ∈ S and every c ∈ ℂ ∖ {0}. (AAC26, AH/HyperbolicCones/Brody.lean, the condition on the sets of step 59.)
 
 - For a projective variety V over k with ι, S(V) is a closed homogeneous set (EntireCurvesAndGeneralType §1.1(a), second bullet).
-- Arbitrary intersections and finite unions of closed homogeneous sets are closed homogeneous sets; S is one exactly when it misses 0, is stable under nonzero scalars and is closed in ℂ^N ∖ {0}.
+- Intersections of nonempty families and finite unions of closed homogeneous sets are closed homogeneous sets; S is one exactly when it misses 0, is stable under nonzero scalars and is closed in ℂ^N ∖ {0}.
 - If X is a disc in S and λ is holomorphic and nowhere zero near 0, then FS((λX)(0); (λX)′(0)) = FS(X(0); X′(0)), since (λX)′(0) = λ(0)·X′(0) + λ′(0)·X(0) and FS(cy; cV + ay) = FS(y; V) for c ≠ 0.
 
 *Needs:* EntireCurvesAndGeneralType §§1.1(a) and 4.2(a).
@@ -46,6 +46,7 @@ This layer is §17 of the family. It proves the cone form of Brody's lemma: on a
 **Checks.**
 
 - ℂ^N ∖ {0} and a punctured line {c·v : c ≠ 0} are closed homogeneous sets. The unit sphere of ℂ² is not: it contains e_1 and not 2e_1. The set {y ∈ ℂ² : y_0 ≠ 0} misses 0 and is stable under scalars, but (0, 1) lies in the closure of its union with {0}, so that union is not closed.
+- The family in the second bullet must be nonempty: the intersection of the empty family of subsets of ℂ^N is ℂ^N, which contains 0. For a nonempty family (S_i), 0 ∉ S_(i_0) gives 0 ∉ ⋂ S_i, and (⋂ S_i) ∪ {0} = ⋂ (S_i ∪ {0}) is closed. The empty union, ∅, is a closed homogeneous set.
 - The plane cubic V given by Y²Z − 4X³ + g₂XZ² + g₃Z³ (coordinates X, Y, Z): S(V) is a closed homogeneous set (first bullet) that carries an entire curve. With σ and ℘ the Weierstrass functions of a lattice with invariants g₂, g₃, the map f(z) = σ(z)³·(℘(z), ℘′(z), 1) is entire and nowhere zero (at a lattice point the triple zero of σ³ cancels the triple pole of ℘′), its values satisfy the cubic, f(0) = (0, −2, 0) and f′(0) = (1, 0, 0), so FS(f(0); f′(0)) = 4/16 = 1/4 > 0 and f′(0) is not a multiple of f(0).
 
 Remark (the projective reading, used in no statement). y ↦ [y] maps the closed homogeneous subsets of ℂ^N bijectively onto the closed subsets of ℙ^(N−1)(ℂ): the quotient map ℂ^N ∖ {0} → ℙ^(N−1)(ℂ) is open and S is saturated. FS(y; V) is the squared length of the image of V in the tangent space at [y] for the Fubini–Study metric, in the normalisation of EntireCurvesAndGeneralType (Conventions). So (59) below is Brody's lemma for compact subsets of ℙ^(N−1)(ℂ), read on the cone.
@@ -185,13 +186,13 @@ Let k have ι and x = (x_0, …, x_M) be a model of K over k (EntireCurvesAndGen
 - For a smooth model, the cones of x of EntireCurvesAndGeneralType §4.7(g) are the cones C with pts = S_x.
 - For homogeneous G ∈ k[Y] and y ∈ S_x, G(x) = 0 implies G^ι(y) = 0; this is how relations in K among quotients of homogeneous polynomials of one degree in x pass to the points of S_x (19.3).
 
-*Needs:* EntireCurvesAndGeneralType §§1.1(a), 2.1 and 4.7(g).
+*Needs:* EntireCurvesAndGeneralType §§1.1(a), 2.1 and 4.7(g); EntireCurvesAndGeneralType §§4.3(b)(iv) and 4.3(b)(vii) (Checks only).
 
 **Checks.**
 
 - x = (1, t) for K = k(t): no nonzero homogeneous G vanishes at x, so S_x = ℂ² ∖ {0}. x = (1, t, t²): I_x = (Y_0Y_2 − Y_1²) and S_x is the punctured cone of the conic, the points of the cone of EntireCurvesAndGeneralType §4.7, Checks.
 - The homogeneity in the definition is needed: asking G^ι(y) = 0 for every G with G(x) = 0, homogeneous or not, would add for x = (1, t, t²) the equation y_2 = y_1², and the resulting set contains (1, 1, 1) but not (2, 2, 2) (y_2 = 2 ≠ 4 = y_1²): it is not stable under scalars.
-- The cuspidal model x = (1, u², u³) of k(u) (EntireCurvesAndGeneralType §2.1, Checks) has S_x = {y ≠ 0 : y_0y_2² = y_1³}. No cone of dimension 1 has these points: the vanishing ideal is generated by y_0y_2² − y_1³, whose gradient (y_2², 2y_0y_2, −3y_1²) vanishes at (1, 0, 0) ∈ S_x, so by EntireCurvesAndGeneralType §4.3(b)(vii) the tangent space there would be ℂ³, of dimension 3 ≠ 2. This is why Theorems A and B pass to a smooth model.
+- The cuspidal model x = (1, u², u³) of k(u) (EntireCurvesAndGeneralType §2.1, Checks) has S_x = {y ≠ 0 : y_0y_2² = y_1³}. No cone of dimension 1 has these points: the vanishing ideal is generated by y_0y_2² − y_1³, whose gradient (y_2², −3y_1², 2y_0y_2) vanishes at (1, 0, 0) ∈ S_x, so by EntireCurvesAndGeneralType §4.3(b)(vii) the tangent space there would be ℂ³, of dimension 3 ≠ 2. This is why Theorems A and B pass to a smooth model.
 
 ### 18.5 Maps between the cone of a model and S(V)
 
@@ -201,10 +202,10 @@ Let k have ι and x = (x_0, …, x_M) be a model of K over k (EntireCurvesAndGen
 
 (AAC26, AH/ModelsAndBlowups/Dominates.lean, the statement of step 69, which also records that S(V) is a closed homogeneous set, 17.1 here; proof in AH/LogGeneralType/MvPolynomialIsHomogeneousCondition.lean.)
 
-Route (T1). Fix b_0 with X_(b_0) ∉ I and let v_i ∈ k(V) be the class of X_i/X_(b_0), so v_(b_0) = 1 and the v_i generate k(V) (EntireCurvesAndGeneralType §1.1(a), third bullet); for homogeneous P of degree s, P(v) is the class of P/X_(b_0)^s, zero exactly when P ∈ I.
+Route (T1). Fix an index r with X_r ∉ I and let v_i ∈ k(V) be the class of X_i/X_r, so v_r = 1 and the v_i generate k(V) (EntireCurvesAndGeneralType §1.1(a), third bullet); for homogeneous P of degree s, P(v) is the class of P/X_r^s, zero exactly when P ∈ I.
 
 1. Each v_i lies in k(x_1, …, x_M) = k(V): v_i = A_i(x)/A(x) with polynomials A_i, A over k, A(x) ≠ 0. Homogenise the A_i to a common degree d with the variable Y_0, so A_i^hom(x) = A_i(x) as x_0 = 1, and multiply by Y_0: a_i = Y_0·A_i^hom, homogeneous of degree e′ = d + 1, with a(x) = A(x)·v.
-2. Each x_j lies in k(v): x_j = B_j(v)/T(v) with B_j, T homogeneous over k of a common degree e ≥ 1 (homogenise with X_(b_0), and raise the degree by a power of X_(b_0) if needed), T(v) ≠ 0, and B_0 = T. Put b_j = B_j and h = Y_0^(e−1)·T(A_0^hom, …, A_(M_V)^hom), homogeneous of degree (e − 1) + ed = ee′ − 1.
+2. Each x_j lies in k(v): x_j = B_j(v)/T(v) with B_j, T homogeneous over k of a common degree e ≥ 1 (homogenise with X_r, and raise the degree by a power of X_r if needed), T(v) ≠ 0, and B_0 = T. Put b_j = B_j and h = Y_0^(e−1)·T(A_0^hom, …, A_(M_V)^hom), homogeneous of degree (e − 1) + ed = ee′ − 1.
 3. At x: b_j(a(x)) = A(x)^e·B_j(v) = A(x)^e·T(v)·x_j = h(x)·x_j, and h(x) = A(x)^e·T(v) ≠ 0; G(a(x)) = A(x)^(deg G)·G(v) ≠ 0 as G ∉ I.
 4. On S_x: b_j(a(Y)) − h(Y)·Y_j is homogeneous of degree ee′ and vanishes at x, and for homogeneous P ∈ I, P(a(Y)) is homogeneous and P(a(x)) = A(x)^(deg P)·P(v) = 0. By the definition of S_x (18.4) their images under ι vanish on S_x; as I is generated by its homogeneous elements, a^ι(y) is a common zero of the P^ι, P ∈ I.
 
@@ -255,7 +256,7 @@ with minor_α(Q) = det(Q_a(α(b)))_(a,b) (EntireCurvesAndGeneralType, Convention
 
 Then u(p) satisfies the envelope condition at level δ for every p ∈ Z.pts with f(u(p))·g(u(p)) ≠ 0. (AAC26, AH/HyperbolicCones/Brody.lean, the statement of step 61; proof in AH/LogGeneralType/HboundCompare.lean.)
 
-Route (T1). Put E = (n + 2)m and t = (1 + δ)m − j ≥ 0; c > 0 by (ii) at a point where f(u(p)) ≠ 0.
+Route (T1). Put E = (n + 2)m and r = (1 + δ)m − j ≥ 0; c > 0 by (ii) at a point where f(u(p)) ≠ 0.
 
 1. The bound on the cone: for every y ∈ pts with g(y) ≠ 0 and every frame Q at y,
 
@@ -264,8 +265,8 @@ Route (T1). Put E = (n + 2)m and t = (1 + δ)m − j ≥ 0; c > 0 by (ii) at a p
    By (i), y = y_0·u(p′) with y_0 ≠ 0; f(y) = y_0^d·f(u(p′)) and g(y) = y_0^d·g(u(p′)) for the common degree d; (ii) at p′ and the frame-free comparison of 19.1 give the bound.
 2. Fix p = (ξ, t) with f(u(p))·g(u(p)) ≠ 0 and x = u(p), so x_0 = 1. Let X and Q be holomorphic near 𝔻̄ with X(0) = x and Q(z) a frame at X(z) for z ∈ 𝔻̄; these conditions persist on a neighbourhood of 𝔻̄, as in the route of EntireCurvesAndGeneralType §4.5(d)(iv). Put Ψ = f(X)·P_l(X; Q)^j/(g(X)·X_0^E). By (i), X_0 ≠ 0 where g(X) ≠ 0, and the zeros of g ∘ X are isolated since g(x) ≠ 0; by step 1, |Ψ|² ≤ c·B^j·(|X|²·Gram(Q))^j/|X|^(2E), a continuous function on 𝔻̄. So Ψ extends holomorphically near 𝔻̄ (Mathlib `Complex.differentiableOn_update_limUnder_of_bddAbove`), and Ψ(0) ≠ 0: f(x), g(x) ≠ 0, and P_l(x; Q(0)) ≠ 0 by the frame-free comparison.
 3. Sub-mean values: log|Ψ(0)|² ≤ m(log|Ψ|²) by Jensen's formula (Mathlib `AnalyticOnNhd.circleAverage_log_norm`, all of whose zero terms are nonnegative); log|X(0)|² ≤ m(log|X|²) and log Gram(Q(0)) ≤ m(log Gram(Q)) by EntireCurvesAndGeneralType §3.1(b)(i), because (n + 1)!·Gram(Q) = Σ_α |minor_α(Q)|² (Tau Ceti `Matrix.factorial_mul_det_mul_diagonal_mul_conjTranspose`) and the logarithm of the squared norm of a nowhere vanishing holomorphic map has Levi form FS ≥ 0 (EntireCurvesAndGeneralType §4.2(a), Tau Ceti `TauCeti.leviForm_comp_apply`).
-4. On the circle, off the finitely many zeros of (fg) ∘ X, step 1 in logarithmic form gives m·Φ_(δ,0)(X, Q) ≥ log|Ψ|² + t·(log Gram(Q) + log|X|²) − log(c·B^j).
-5. At the centre, the frame-free comparison of 19.1 at y = x gives m·Φ_(δ,0)(x, Q(0)) ≤ log|Ψ(0)|² + t·(log Gram(Q(0)) + log|x|²) + A_1 with A_1 = j·log(B·(1 + |ξ|²)) − log|f(x)|² + log|g(x)|² − E·log|x|², which depends on p only.
+4. On the circle, off the finitely many zeros of (fg) ∘ X, step 1 in logarithmic form gives m·Φ_(δ,0)(X, Q) ≥ log|Ψ|² + r·(log Gram(Q) + log|X|²) − log(c·B^j).
+5. At the centre, the frame-free comparison of 19.1 at y = x gives m·Φ_(δ,0)(x, Q(0)) ≤ log|Ψ(0)|² + r·(log Gram(Q(0)) + log|x|²) + A_1 with A_1 = j·log(B·(1 + |ξ|²)) − log|f(x)|² + log|g(x)|² − E·log|x|², which depends on p only.
 6. Steps 3–5 give Φ_(δ,0)(x, Q(0)) − (A_1 + log(c·B^j))/m ≤ m(Φ_(δ,0)(X, Q)), the envelope condition with the constant (A_1 + log(c·B^j))/m.
 
 *Needs:* 19.1; EntireCurvesAndGeneralType §§3.1(b)(i), 4.2(a), 4.3(b)(iii), 4.3(b)(iv), 4.5, 6.1 and 6.5; EntireCurvesAndGeneralTypePartII §8.4(d); Tau Ceti `Matrix.factorial_mul_det_mul_diagonal_mul_conjTranspose`, `TauCeti.leviForm_comp_apply`; Mathlib `AnalyticOnNhd.circleAverage_log_norm`, `Complex.differentiableOn_update_limUnder_of_bddAbove`.
@@ -273,7 +274,7 @@ Route (T1). Put E = (n + 2)m and t = (1 + δ)m − j ≥ 0; c > 0 by (ii) at a p
 **Checks.**
 
 - C = ℂ², the trivial cover P = t, Δ = 1, and the framed map u(ξ, 0) = (1, ξ), u_1 = (0, 1) with P_l = 1 (19.1, Checks): Gram(u_0, u_1) = (1 + |ξ|²) − |ξ|² = 1, so the comparison holds with B = 1. Hypothesis (i) forces g to vanish where y_0 = 0, and (ii) reads |f(1, ξ)|²·(1 + |ξ|²)^(3m) ≤ c·|g(1, ξ)|²·(1 + |ξ|²)^j; for g = y_0^d it forces j ≥ 3m + deg f(1, ·), so j ≤ (1 + δ)m gives δ ≥ 2. Directly, on ℂ² with K = 0 the envelope condition holds everywhere at every level δ ≥ 2 and nowhere at levels δ < 2 (EntireCurvesAndGeneralTypePartII §8.4, Checks: the disc (1, Rz) with the frame ((1, Rz), (0, R)) has Gram = R² and m(Φ_(δ,0)) − Φ_(δ,0)(centre) = −(2 − δ)·log(1 + R²)).
-- The sign t ≥ 0 of step 4 is j ≤ (1 + δ)m. For t < 0 the term t·(log Gram(Q) + log|X|²), whose circle mean is at least its value at the centre, would enter with the wrong sign.
+- The sign r ≥ 0 of step 4 is j ≤ (1 + δ)m. For r < 0 the term r·(log Gram(Q) + log|X|²), whose circle mean is at least its value at the centre, would enter with the wrong sign.
 
 ### 19.3 The envelope condition from a nonzero section
 
@@ -287,7 +288,7 @@ Route (T1). Write E = (n + 2)m, and S_0, …, S_M ∈ k[X][T] for the polynomial
 4. The hypersurface: EntireCurvesAndGeneralType §6.3 writes the inverse of (fg)(x) as R(ξ, t)/q_0(ξ) with R ∈ k[X][T] and q_0 ∈ k[X] ∖ {0}, so (fg)(S(ξ, t))·R(ξ, t) − Δ(ξ)^(2(e+1))·q_0(ξ) vanishes in K, is a multiple of P, and vanishes on Z.pts. Put q = q_0^ι: where q(ξ) ≠ 0, (fg)^ι(u(p)) ≠ 0.
 5. (a) applied to f^ι, g^ι gives the envelope condition at level δ at u(p) wherever q(ξ) ≠ 0.
 
-*Needs:* 18.4, 19.2; EntireCurvesAndGeneralType §§5.1, 5.2, 6.1, 6.3, 6.4(e) and 6.5.
+*Needs:* 18.4, 19.2; EntireCurvesAndGeneralType §§5.1, 5.2, 6.1, 6.3, 6.4(e) and 6.5; EntireCurvesAndGeneralTypePartII §8.4 (Checks only).
 
 **Checks.**
 
@@ -326,7 +327,7 @@ Route (T1). Let K be a curvature field of C (EntireCurvesAndGeneralType §4.4(c)
 3. The viscosity bound along a branch: on U, F_χ(ξ) = (χ(ξ), ∂_1χ(ξ), …, ∂_nχ(ξ)) = F(ξ, β(ξ)) by the derivative condition of the framed map, a frame through χ(ξ); g(ξ) = P_l(χ(ξ); F_χ(ξ)) is holomorphic and nowhere zero; and step 2 gives the lower bound near every point of U. (58) of EntireCurvesAndGeneralTypePartIII §12.6 makes φ_min,δ finite on χ(U), and w ∘ β = Φ_(δ, φ_min,δ)(χ, F_χ) − (1 + δ)·log|g|² of class P on U, with det ≥ c in the viscosity sense on a polydisc about each point of U. This is (W1).
 4. Every p ∈ Z.pts lies on a branch (EntireCurvesAndGeneralType §6.2(a)(iii)), so φ_min,δ(u(p)) is finite.
 
-*Needs:* 18.1, 19.1; EntireCurvesAndGeneralType §§4.4, 6.1, 6.2(a)(iii) and 6.5; EntireCurvesAndGeneralTypePartII §§8.2(b), 8.3, 8.4(c), 8.4(d) and 11.2; EntireCurvesAndGeneralTypePartIII §§12.1, 12.6 and 16.1(b); Mathlib `MvPolynomial.funext`.
+*Needs:* 18.1, 19.1; EntireCurvesAndGeneralType §§4.4, 6.1, 6.2(a)(iii) and 6.5; EntireCurvesAndGeneralTypePartII §§8.2(b), 8.3, 8.4(c), 8.4(d) and 11.2; EntireCurvesAndGeneralTypePartIII §§12.1, 12.6 and 16.1(b); EntireCurvesAndGeneralTypePartIII §16.6 (Checks only); Mathlib `MvPolynomial.funext`.
 
 **Checks.**
 
@@ -339,7 +340,7 @@ Route (T1). Let K be a curvature field of C (EntireCurvesAndGeneralType §4.4(c)
 
 ### Dependencies
 
-Layers 18 and 19 (18.1, 19.1); EntireCurvesAndGeneralType §§4.4, 6.1, 6.2(a)(iii) and 6.5; EntireCurvesAndGeneralTypePartII §§8.2, 8.3, 8.4 and 11.2; EntireCurvesAndGeneralTypePartIII §§12.1, 12.6 and 16.1(b); Mathlib (polynomial functions).
+Layers 18 and 19 (18.1, 19.1); EntireCurvesAndGeneralType §§4.4, 6.1, 6.2(a)(iii) and 6.5; EntireCurvesAndGeneralTypePartII §§8.2, 8.3, 8.4 and 11.2; EntireCurvesAndGeneralTypePartIII §§12.1, 12.6 and 16.1(b); EntireCurvesAndGeneralTypePartIII §16.6 (Checks only); Mathlib (polynomial functions).
 
 ## Layer 21: Counting sections and the two theorems
 
@@ -374,7 +375,7 @@ The order of the choices is part of the route: C_1 depends on x, ξ and a; then 
 
 Route (T1). For n = 0, k(V) is algebraic over k (EntireCurvesAndGeneralType §1.4(e), second bullet). Let n ≥ 1.
 
-1. A smooth model: k(V) is generated over k by the classes v_i of X_i/X_(b_0) (EntireCurvesAndGeneralType §1.1(a)), so (1, v′_0, …, v′_(M_V)), with v′_i = v_i where v_i ≠ 0 and v′_i = 1 otherwise, is a model (EntireCurvesAndGeneralType §2.1). k has characteristic 0, and EntireCurvesAndGeneralType §2.4(d) gives a smooth model x, and EntireCurvesAndGeneralType §4.7(g) a cone C of dimension n with pts = S_x.
+1. A smooth model: for an index r with X_r ∉ I, k(V) is generated over k by the classes v_i of X_i/X_r (EntireCurvesAndGeneralType §1.1(a)), so (1, v′_0, …, v′_(M_V)), with v′_i = v_i where v_i ≠ 0 and v′_i = 1 otherwise, is a model (EntireCurvesAndGeneralType §2.1). k has characteristic 0, and EntireCurvesAndGeneralType §2.4(d) gives a smooth model x, and EntireCurvesAndGeneralType §4.7(g) a cone C of dimension n with pts = S_x.
 2. Transport: 18.5 with G = 1, homogeneous of degree 0 and not in the proper ideal I, gives e, e′, a, b and h with h(x) ≠ 0, a^ι(y) ∈ S(V) ∪ {0} and b^ι(a^ι(y)) = h^ι(y)·y on S_x. S(V) is a closed homogeneous set without entire curve (17.1), so 18.2 makes every y ∈ pts with h^ι(y) ≠ 0 a point with a local derivative bound.
 3. 21.1 with x, C and h.
 
@@ -399,9 +400,9 @@ Route (T1). For n = 0 as in Theorem A. For n ≥ 1, take x and C as in step 1 of
 Remark (the assembly, used in no statement). Theorems A and B rest on the following statements, each T1 in its roadmap unless marked T2.
 
 - This roadmap: (59) with 17.2 and 17.3; 18.2 (for A) or 18.3 (for B); 18.5; 19.2 and 19.3; (62); 21.1.
-- EntireCurvesAndGeneralType: §1.1(a), §1.2(b) and (c), §1.4(e), §2.1, §2.4(d), §3.1(b)(i), §3.2(c)(iii), §4.2(a), §4.3(b), §4.4(c) (T2), §4.7(g) (T2), §5.1, §5.3(b) (resting on §5.3(a), T2), §5.4(c), §5.6(e) ((ii) T2), §6.2(a)(iii) (T2), §6.3, §6.4(e), §6.5(h) and §6.5(i).
-- EntireCurvesAndGeneralTypePartII: (43)(i) and (ii), and (53), which rests on (41) for k ≥ 2, (44), (45), (46), (48) and (50) (T2).
-- EntireCurvesAndGeneralTypePartIII: (58), which rests on EntireCurvesAndGeneralType §4.6(f) (T2), and (29), which rests on (21), (16) and the other T2 statements of that roadmap upstream of (27).
+- EntireCurvesAndGeneralType: §1.1(a), §1.2(b) and (c), §1.4(e), §2.1, §2.4(d), §3.1(b)(i), §3.2(c)(iii), §4.2(a), §4.3(b), §4.4(c) (T2), §4.7(g) (T2), §5.1, §5.3(b) (resting on §5.3(a), T2), §5.4(c), §5.6(e) ((ii) T2), §6.2(a)(iii) (T2), §6.3, §6.4(e), §6.5(h) and §6.5(i) (the latter resting, through §6.4(g), on §6.4(f), T2).
+- EntireCurvesAndGeneralTypePartII: (43)(i) and (ii), and (53), which rests on (41) for k ≥ 2, (44), (45), (46), (48) and (50) (T2), with (48) resting on EntireCurvesAndGeneralType §4.6(e) (T2).
+- EntireCurvesAndGeneralTypePartIII: (58), which rests on EntireCurvesAndGeneralType §4.6(f) (T2), and (29), which rests on (21), (16) and the other T2 statements of that roadmap upstream of (27), and, through (25), on EntireCurvesAndGeneralType §6.2(b) (T2).
 
 ### Examples
 

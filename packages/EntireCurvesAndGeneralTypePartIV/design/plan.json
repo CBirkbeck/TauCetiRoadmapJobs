@@ -38,7 +38,7 @@
       {
        "name": "inter_union",
        "role": "structure",
-       "statement": "Arbitrary intersections and finite unions of closed homogeneous sets are closed homogeneous; S is one exactly when it misses 0, is stable under nonzero scalars and is closed in ℂ^N ∖ {0}."
+       "statement": "Intersections of nonempty families and finite unions of closed homogeneous sets are closed homogeneous; S is one exactly when it misses 0, is stable under nonzero scalars and is closed in ℂ^N ∖ {0}."
       },
       {
        "name": "fs_smul_disc",
@@ -61,6 +61,11 @@
        "name": "open_half",
        "kind": "non-example",
        "statement": "{y ∈ ℂ² : y_0 ≠ 0} misses 0 and is stable under scalars, but (0, 1) is in the closure of its union with {0}."
+      },
+      {
+       "name": "empty_family",
+       "kind": "non-example",
+       "statement": "The intersection of the empty family of subsets of ℂ^N is ℂ^N, which contains 0: the intersection clause needs a nonempty family. The empty union ∅ is a closed homogeneous set."
       },
       {
        "name": "cubic_cone_entire_curve",
@@ -526,9 +531,9 @@
        "statement": "C = ℂ², P = t, Δ = 1, u = (1, ξ), B = 1, g = y_0^d: (ii) forces j ≥ 3m + deg f(1, ·), so δ ≥ 2; directly the envelope condition holds at δ ≥ 2 and fails at δ < 2 (disc (1, Rz): −(2 − δ)log(1 + R²))."
       },
       {
-       "name": "sign_of_t",
+       "name": "sign_of_r",
        "kind": "characterisation",
-       "statement": "t = (1 + δ)m − j ≥ 0 is exactly j ≤ (1 + δ)m; with t < 0 the subharmonic term would enter with the wrong sign."
+       "statement": "r = (1 + δ)m − j ≥ 0 is exactly j ≤ (1 + δ)m; with r < 0 the subharmonic term would enter with the wrong sign."
       }
      ]
     },
