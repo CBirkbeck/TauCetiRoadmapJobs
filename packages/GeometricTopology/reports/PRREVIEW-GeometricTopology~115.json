@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~115",
+  "head": "f9f2f930efd11675fcd4095e43c1f9ad2273112d",
+  "pr": 7224,
+  "folder": "GeometricTopology",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 31 changed lines since f50dae0; checked the rewritten passages of the overview, Layers 5.3 and 8.1 and Scope and ownership against DehnSurgeryIntersectionGraphs 6.2 and 6.5 at this head (both found, both state what is used), GeometricTopologyPartII at its open head, Gordon-Luecke 1989 Theorems 1-2 (p. 371) and Kronheimer-Mrowka p. 296; the untouched passages the change contradicts (8.5.2, the Suggested.lean module docstring); the seeded sample lies outside the change and was not rechecked; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with sorry warnings only; one P2: the open-complement to exterior step of gordon_luecke, now deduced in 8.1, is unowned",
+  "text": "41403edba191d9d3",
+  "supplier_gaps": "add"
+ }
+}
