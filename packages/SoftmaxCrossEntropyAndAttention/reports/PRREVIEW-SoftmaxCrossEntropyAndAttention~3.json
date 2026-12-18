@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SoftmaxCrossEntropyAndAttention~3",
+  "head": "78f175a41e4353cbf0104bf5963fa7e7ac42fc31",
+  "pr": 7134,
+  "folder": "SoftmaxCrossEntropyAndAttention",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 3 changed lines since 5cf9e1b. The change removes one clause of a Scope bullet (the remark on ReinforcementLearningConvergence, which is neither on main nor an open pull request); no statement, Needs line, source locator or Lean declaration changes. Checked: the remaining sentence against HopfieldNetworks and EquivariantLayersAndConvolutionalNetworks on main; permutation equivariance of self-attention on a two-token instance; layers and headings against the merge base (none removed or retitled); the pull request's title and description against the diff; Suggested.lean elaborates with sorry the only warning; automatic checks all passed; dependency check 0 problems. The seeded sample's targets lie outside the changed and affected passages, so no source locator was opened.",
+  "text": "af3ead6fb4bd8c5d",
+  "supplier_gaps": "add"
+ }
+}
