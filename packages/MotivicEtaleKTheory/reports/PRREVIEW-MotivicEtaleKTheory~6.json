@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MotivicEtaleKTheory~6",
+  "head": "30b2650208eae44b5343f4d5c4ce4d4b96cdeff5",
+  "pr": 7211,
+  "folder": "MotivicEtaleKTheory",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since f50dae0. Checked the one rewritten ownership sentence against KTheoryFiniteLocalFields §§3.0a, 3.0b, 6.10 and NormResidueIsomorphism §§7.3-7.4 at this head, and the untouched passages citing the revised KTheoryFiniteLocalFields §3.0a and SchemeKTheoryOperations §6.9; no sampled target lies in the change (one locator read: Levine94 Theorem 3.1); layers compared with the merge base (none removed or retitled); automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with no output and has no declaration. Three small corrections on the changed sentence and the description, one small correction and one format note on untouched text.",
+  "text": "531769e0d72196b1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "30b2650208eae44b5343f4d5c4ce4d4b96cdeff5",
+   "head": "b31d645d18707d002ebdcfbae9bacd05b3b66f6d",
+   "findings": 3,
+   "lines": 2,
+   "folders": [
+    "MotivicEtaleKTheory"
+   ],
+   "corrections": true
+  }
+ }
+}
