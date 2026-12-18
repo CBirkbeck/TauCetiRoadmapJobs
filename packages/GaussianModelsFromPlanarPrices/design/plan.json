@@ -37,7 +37,7 @@
       {
        "name": "preorders",
        "role": "API",
-       "statement": "Restriction, integer restriction and polynomial degeneration are preorders compatible with ⊗ and ⊠; degrees add."
+       "statement": "Restriction, integer restriction and polynomial degeneration are preorders compatible with ⊗ and ⊠. Composites of restrictions, and of a polynomial degeneration of degree e with a restriction on either side, have the product matrices and degree e; two polynomial degenerations of degrees e (by A_v) and f (by B_v) compose by A_v(X)·B_v(X^(e+1)) to degree (e + 1)·f + e; under ⊗ (Kronecker products) and ⊠ (matrices side by side) degrees add."
       },
       {
        "name": "equality tensor laws",
@@ -60,6 +60,11 @@
        "name": "W3 from <2>",
        "kind": "computation",
        "statement": "(e₀ + X e₁)^⊗3 − e₀^⊗3 = X·W₃ + X²(…) + X³ e₁^⊗3: W₃ is a degree-1 polynomial degeneration of ⟨2⟩ with integer coefficients, and not a restriction of ⟨2⟩ (tensor rank 3 > 2)."
+      },
+      {
+       "name": "product matrices fail",
+       "kind": "non-example",
+       "statement": "One leg, U = (1) on one letter, T = S = e₀ on {0, 1}: B = (X, X²) gives X·e₀ + X²·e₁ (degree 1), A = diag(X², 1) gives X²·e₀ (degree 2); A·B = (X³, X²) gives X³·e₀ + X²·e₁, a degeneration of no degree; A·B(X³) = (X⁵, X⁶) gives X⁵·e₀ + X⁶·e₁, of degree 5 = 3·1 + 2."
       }
      ]
     },
@@ -716,7 +721,7 @@
      "id": "6.2",
      "kind": "definition",
      "name": "IsLiouvilleCertificate",
-     "statement": "A Liouville flat certificate is (K,F) with K a closed set of positively homogeneous flats, F ∈ K, minimality (G ∈ K, G ≤ F ⇒ G = F) and the Liouville clause: for every finite list L of labelled tensors with labels of norm ≤ 1 and all δ, κ > 0 there is C such that for integral nonzero x with labels of norm ≤ 1, N ≥ 1 bounding the log-size of a support box, a finite set S of primes and reals u, s, B: if u ≤ G(x) for every G ∈ K with G(l) ≤ F(l) + δ on L, and F has S-adic approximations of x with parameters (s,B,C·N), then u − κN ≤ max(s,0).",
+     "statement": "A Liouville flat certificate is (𝒦,F) with 𝒦 a closed set of positively homogeneous flats, F ∈ 𝒦, minimality (G ∈ 𝒦, G ≤ F ⇒ G = F) and the Liouville clause: for every finite list L of labelled tensors with labels of norm ≤ 1 and all δ, κ > 0 there is C such that for integral nonzero x with labels of norm ≤ 1, N ≥ 1 bounding the log-size of a support box, a finite set S of primes and reals u, s, B: if u ≤ G(x) for every G ∈ 𝒦 with G(l) ≤ F(l) + δ on L, and F has S-adic approximations of x with parameters (s,B,C·N), then u − κN ≤ max(s,0).",
      "hypotheses": [
       "flats over ℚ"
      ],
@@ -747,9 +752,9 @@
      "id": "6.3",
      "kind": "theorem",
      "name": "exists_lowerBound_of_minimal",
-     "statement": "For (K,F) with (i)–(iv) and N(L,δ) = {G ∈ K : G(l) ≤ F(l) + δ, l ∈ L}: (a) each N(L,δ) is compact, contains F, and N(L⊔L′, min(δ,δ′)) ⊆ N(L,δ) ∩ N(L′,δ′); (b) for every x and ε > 0 there are L, δ with F(x) − ε ≤ G(x) on N(L,δ).",
+     "statement": "For (𝒦,F) with (i)–(iv) and N(L,δ) = {G ∈ 𝒦 : G(l) ≤ F(l) + δ, l ∈ L}: (a) each N(L,δ) is compact, contains F, and N(L⊔L′, min(δ,δ′)) ⊆ N(L,δ) ∩ N(L′,δ′); (b) for every x and ε > 0 there are L, δ with F(x) − ε ≤ G(x) on N(L,δ).",
      "hypotheses": [
-      "(K,F) satisfies (i)–(iv) of 6.2",
+      "(𝒦,F) satisfies (i)–(iv) of 6.2",
       "L with labels of norm ≤ 1, δ > 0"
      ],
      "locator": {
@@ -766,7 +771,7 @@
       {
        "name": "one flat",
        "kind": "degenerate",
-       "statement": "K = {F}: every N(L,δ) = {F}."
+       "statement": "𝒦 = {F}: every N(L,δ) = {F}."
       },
       {
        "name": "scaling",

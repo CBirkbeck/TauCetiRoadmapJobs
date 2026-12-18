@@ -7,7 +7,7 @@ The headline theorems:
 - *The shared bit of a flat.* If val is a tensor valuation over a field K on a real inner product space E whose pair distance is the distance of E, then a label of M letters held by a finite family y has value W(y)·log M, where W is the first intrinsic volume of the convex hull of the points; in the plane W(y) = (1/2)∫₀^(2π) max_v ⟨y_v, (cos θ, sin θ)⟩ dθ.
 - *Extension and curvature.* A tensor valuation on P extends to P ⊔ Z below every convex combination of its pull-backs along maps Z → P, and its pair distance satisfies the CN inequality d(c, z)² ≤ (1 − r)·d(x, z)² + r·d(v, z)² − r(1 − r)·d(x, v)² whenever c lies at fraction r between x and v.
 - *Certificates.* If H is a geometric price over ℚ with the height inequality, then F = (ln 2)·H is a positively homogeneous flat and ({F}, F) is a Liouville flat certificate: a nonzero integral tensor x whose support lies in a box of log-size N ≥ 1 has no approximations at the primes of a finite set S, of congruence precision outweighing e^N per power, by integral tensors of value s < F(x) per power. Such prices exist, so a certificate exists.
-- *The Gaussian pair limit.* For every flat over a field K, the exponential value of the pair contraction at height 1 of two product families P_j(ζ) and P_j(ξ), whose legs lie on the horizontal axis and converge to the origin as j grows, tends to exp(‖ξ − ζ‖²/2) when the alphabet sizes satisfy log n_r(j)/2^j → e_r > 0.
+- *The Gaussian pair limit.* For every flat over a field K, the exponential value e_1, the exponential of the value itself, of the pair contraction at height 1 of two product families P_j(ζ) and P_j(ξ), whose legs lie on the horizontal axis and converge to the origin as j grows, tends to exp(‖ξ − ζ‖²/2) when the alphabet sizes satisfy log n_r(j)/2^j → e_r > 0.
 
 SpectralPointsOfPlacedTensors supplies placed tensors, prices, price systems, their laws and the five-law characterisation of W; ArithmeticTensorPrices supplies local and geometric prices and the height inequality; ArithmeticTensorPricesPartII supplies convexity of local prices in the placement, the wire laws and the tensor-free metric theorem, and an arithmetic geometric price over ℚ; EntropyProfilesAndGaussianModels supplies partitions, filtrations and their entropies; LargeDeviations supplies the method of types.
 
@@ -25,7 +25,7 @@ Below, Layers 1–2 write placed tensors in leg form and prove the dictionary; L
 - **Values at zero tensors.** A tensor valuation, like a price system of SpectralPointsOfPlacedTensors 5.1, takes the value 0 at zero tensors. The flexible, local and geometric prices of ArithmeticTensorPrices take the value −∞ there. Each passage between the two is stated where it is used (2.2, 3.5, 4.1, 6.4).
 - **Partial objects.** Suprema, integrals and limits are asserted to exist under the hypotheses stated. A formalisation may give them junk values elsewhere, and no statement depends on such values.
 - **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of the supplier roadmaps and earlier sections, with two exceptions, both in Layer 5 and named there. In 5.1 the finite extension step of the extension theorem, an extension lemma for monotone multiplicative functionals below a submultiplicative majorant, is outlined, and its compactness argument is the source's. The route of 5.2 repeats steps 1–2 of the route of ArithmeticTensorPricesPartII 6.2, which that roadmap writes as an outline. Nothing outside Layer 5 rests on 5.1 or 5.2.
-- **Sources.** AAC26 locates statements, with these abbreviations under its folder projects/11-abc-roth-subspace-class-groups/src/: TV = P/Framework/TensorValuations, LSG = TV/LabelSpaceGeometry, PT = P/Framework/GaussianModelRealization/PlanarTensorFamilies, FE = P/Framework/GaussianModelRealization/FlatEvaluations, PP = P/Framework/GaussianModelRealization/PartitionPaths, PV = P/Framework/FlatPrimeFunctionals/PadicTensorValuations, CH = P/Framework/FlatPrimeFunctionals/ConvexHullPerimeters and TVM = Q/WittVectorsAndTensors/TensorValuationMetrics. The terms tensor valuation, flat, leg valuation, planar tensor family, uniform dyadic sample and Liouville flat certificate are the source's; the last is the readable edition's name, and no attribution is meant by it. None of the source's identifiers is a name of this roadmap. The dictionary with price systems and local prices (2.2, 4.1), the statements over every field of Layers 1–5 and 7–9, and the routes through sections of the supplier roadmaps are this roadmap's; the source states its results over ℚ, in its own normal form.
+- **Sources.** AAC26 locates statements, with these abbreviations under its folder projects/11-abc-roth-subspace-class-groups/src/: TV = P/Framework/TensorValuations, LSG = TV/LabelSpaceGeometry, PT = P/Framework/GaussianModelRealization/PlanarTensorFamilies, FE = P/Framework/GaussianModelRealization/FlatEvaluations, PP = P/Framework/GaussianModelRealization/PartitionPaths, PV = P/Framework/FlatPrimeFunctionals/PadicTensorValuations, CH = P/Framework/FlatPrimeFunctionals/ConvexHullPerimeters and TVM = Q/WittVectorsAndTensors/TensorValuationMetrics. The terms tensor valuation, flat, planar tensor family, uniform dyadic sample and Liouville flat certificate are the source's; the last is the readable edition's name, and no attribution is meant by it. Leg valuation is this roadmap's name for the structure that PV/GNonnegSSup.lean defines. None of the source's identifiers is a name of this roadmap. The dictionary with price systems and local prices (2.2, 4.1), the statements over every field of Layers 1–5 and 7–9, and the routes through sections of the supplier roadmaps are this roadmap's; the source states its results over ℚ, in its own normal form.
 
 ## Layer 1: Placed tensors in leg form
 
@@ -44,7 +44,7 @@ Locator: AAC26, TV/LabelledTensors/LabelledTensor.lean (restriction by maps at t
 
 API, proved here:
 
-- Restriction, integer restriction and polynomial degeneration with coefficients in K[X] are preorders on the tensors on V, compatible with ⊗ and ⊠: the matrices of a composite are the products of the matrices, those of a product their Kronecker products, and degrees add.
+- Restriction, integer restriction and polynomial degeneration with coefficients in K[X] are preorders on the tensors on V, compatible with ⊗ and ⊠. A composite of restrictions, or of integer restrictions, is the restriction by the products of the matrices. A polynomial degeneration of degree e by matrices A_v, composed on either side with a restriction by matrices B_v over K, is a polynomial degeneration of degree e by the products of the matrices. The products of the matrices of two polynomial degenerations need not give one (Checks); they compose by a substitution: if S is a polynomial degeneration of T of degree e by matrices A_v and T one of U of degree f by matrices B_v, then S is a polynomial degeneration of U of degree (e + 1)·f + e by the matrices A_v(X)·B_v(X^(e+1)), since the polynomial of B_v(X^(e+1)) and U is X^((e+1)·f) times T plus terms at X^((e+1)·(f+1)) and above. Under ⊗ the matrices are the Kronecker products leg by leg, under ⊠ the two families of matrices side by side, and in both cases degrees add.
 - Δ_S(M) ⊗ Δ_S(M′) and Δ_S(M × M′) are integer restrictions of each other (relabel the letters), and Δ_S(M) is an integer restriction of Δ_(S′)(M) for nonempty S ⊆ S′ (sum the letters of the legs of S′ ∖ S against the all-ones covector).
 - An integral tensor stays integral under integer restrictions and under polynomial degenerations with integer coefficients.
 
@@ -52,6 +52,7 @@ API, proved here:
 
 - *Integer and rational restrictions differ.* Over ℚ, or any field of characteristic 0, with one leg and a one-letter alphabet, the tensor (2) is an integer restriction of (1), by the matrix (2), and (1) is a restriction of (2) by the matrix (1/2), but not an integer restriction, since 1 ∉ 2ℤ. Over 𝔽₃, by contrast, (1) is an integer restriction of (2), by the matrix (2), since 2·2 = 1 there.
 - *A degeneration that is no restriction.* On three legs with alphabet {0, 1}, let ⟨2⟩ = e₀ ⊗ e₀ ⊗ e₀ + e₁ ⊗ e₁ ⊗ e₁ and W₃ = e₁ ⊗ e₀ ⊗ e₀ + e₀ ⊗ e₁ ⊗ e₀ + e₀ ⊗ e₀ ⊗ e₁. The matrices that send the letters 0 and 1 of ⟨2⟩ to e₀ + X·e₁ and e₀ at the second and third legs, and to e₀ + X·e₁ and −e₀ at the first, give (e₀ + X·e₁)^⊗3 − e₀^⊗3 = X·W₃ + X²·(…) + X³·e₁^⊗3. So W₃ is a polynomial degeneration of ⟨2⟩ of degree 1 with integer coefficients. It is not a restriction of ⟨2⟩: its tensor rank is 3, and restrictions of ⟨2⟩ have rank at most 2.
+- *Degenerations do not compose by the products of their matrices.* With one leg, let U = (1) on a one-letter alphabet and T = S = e₀ on the alphabet {0, 1}. The column B = (X, X²) gives the polynomial X·e₀ + X²·e₁, so T is a polynomial degeneration of U of degree 1, and A = diag(X², 1) gives X²·e₀, so S is one of T of degree 2. The product A·B = (X³, X²) gives X³·e₀ + X²·e₁: the letter 0 forces the degree 3, and the coefficient e₁ ≠ 0 at X² rules it out, so the product matrices exhibit S as a polynomial degeneration of U of no degree. The substituted matrix A·B(X³) = (X⁵, X⁶) gives X⁵·e₀ + X⁶·e₁, a polynomial degeneration of degree 5 = 3·1 + 2.
 
 ### 1.2 Grouping the leg operations
 
@@ -77,7 +78,7 @@ Routes: (a), (b) and (d) are the API of SpectralPointsOfPlacedTensors 1.1 and 1.
 
 ### Examples
 
-Equality tensors on legs and their groupings into labels and wires; the scalar 2 as an integer restriction of 1; the tensor W₃ as a polynomial degeneration of ⟨2⟩.
+Equality tensors on legs and their groupings into labels and wires; the scalar 2 as an integer restriction of 1; the tensor W₃ as a polynomial degeneration of ⟨2⟩; two polynomial degenerations whose product matrices give none.
 
 ### Dependencies
 
@@ -300,7 +301,7 @@ Locator: AAC26, LSG/VleftIdentity.lean (the statement for flats in the plane, th
 
 *Needs:* 2.3(b), 2.3(c), 4.2; SpectralPointsOfPlacedTensors 8.1, 8.3.
 
-Route: by 2.3(b), F(Δ_V(M); y) = δ(y)·log card M, and both sides vanish when V is empty. On the finite subsets of E, δ is monotone and intersecting submodular and at most half the perimeter on triples (2.3(c)), and it equals ‖a − b‖ on pairs. It is jointly convex: for a finite leg set K and points p_k, p′_k, the convexity of 4.2 for the label Δ_K(2), whose value is (ln 2)·δ of the set of its positions, gives δ({(1 − t)p_k + t·p′_k}) ≤ (1 − t)·δ({p_k}) + t·δ({p′_k}). SpectralPointsOfPlacedTensors 8.3 with C = E then gives δ = W on nonempty finite sets.
+Route: by 2.3(b), F(Δ_V(M); y) = δ(y)·log card M, and both sides vanish when V is empty. On the finite subsets of E, δ is monotone and intersecting submodular and at most half the perimeter on triples (2.3(c)), and it equals ‖a − b‖ on pairs. It is jointly convex: for a finite leg set V′ and points p_v, p′_v (v ∈ V′), the convexity of 4.2 for the label Δ_(V′)(2), whose value is (ln 2)·δ of the set of its positions, gives δ({(1 − t)p_v + t·p′_v}) ≤ (1 − t)·δ({p_v}) + t·δ({p′_v}). SpectralPointsOfPlacedTensors 8.3 with C = E then gives δ = W on nonempty finite sets.
 
 **Checks.**
 
@@ -409,13 +410,13 @@ API, proved here: S-adic approximations with parameters (s, B, c) are S-adic app
 
 ### 6.2 Liouville flat certificates
 
-Define: a Liouville flat certificate is a pair (K, F) of a set K of flats and a flat F such that:
+Define: a Liouville flat certificate is a pair (𝒦, F) of a set 𝒦 of flats and a flat F such that:
 
-- (i) K is closed;
-- (ii) every member of K is positively homogeneous;
-- (iii) F ∈ K;
-- (iv) minimality: G ∈ K and G ≤ F imply G = F;
-- (v) the Liouville clause: for every finite list L of labelled tensors over ℝ² whose labels have norm at most 1, and all δ, κ > 0, there is a real C with the following property. Let x = (T; y) be integral and nonzero with labels of norm at most 1, N ≥ 1 real with the support of T contained in a box ∏_v A_v (A_v ⊆ X_v) with Σ_v log card A_v ≤ N, S a finite set of primes and u, s, B real. If u ≤ G(x) for every G ∈ K with G(l) ≤ F(l) + δ for all l ∈ L, and F has S-adic approximations of x with parameters (s, B, C·N), then u − κ·N ≤ max(s, 0).
+- (i) 𝒦 is closed;
+- (ii) every member of 𝒦 is positively homogeneous;
+- (iii) F ∈ 𝒦;
+- (iv) minimality: G ∈ 𝒦 and G ≤ F imply G = F;
+- (v) the Liouville clause: for every finite list L of labelled tensors over ℝ² whose labels have norm at most 1, and all δ, κ > 0, there is a real C with the following property. Let x = (T; y) be integral and nonzero with labels of norm at most 1, N ≥ 1 real with the support of T contained in a box ∏_v A_v (A_v ⊆ X_v) with Σ_v log card A_v ≤ N, S a finite set of primes and u, s, B real. If u ≤ G(x) for every G ∈ 𝒦 with G(l) ≤ F(l) + δ for all l ∈ L, and F has S-adic approximations of x with parameters (s, B, C·N), then u − κ·N ≤ max(s, 0).
 
 Locator: AAC26, LSG/FlatAndLiouvilleCertificate.lean.
 
@@ -428,7 +429,7 @@ Locator: AAC26, LSG/FlatAndLiouvilleCertificate.lean.
 
 ### 6.3 Near-minimality
 
-Prove: let (K, F) satisfy (i)–(iv) of 6.2. For a finite list L of labelled tensors with labels of norm at most 1 and δ > 0, put N(L, δ) = {G ∈ K : G(l) ≤ F(l) + δ for all l ∈ L}.
+Prove: let (𝒦, F) satisfy (i)–(iv) of 6.2. For a finite list L of labelled tensors with labels of norm at most 1 and δ > 0, put N(L, δ) = {G ∈ 𝒦 : G(l) ≤ F(l) + δ for all l ∈ L}.
 
 - (a) Each N(L, δ) is compact and contains F, and N(L ⊔ L′, min(δ, δ′)) ⊆ N(L, δ) ∩ N(L′, δ′).
 - (b) For every labelled tensor x and every ε > 0 there are L and δ with F(x) − ε ≤ G(x) for every G ∈ N(L, δ).
@@ -439,11 +440,11 @@ Locator: AAC26, LSG/FlatHG.lean.
 
 *Needs:* 3.1, 3.2, 6.2.
 
-Route: (a) the N(L, δ) are closed subsets of the compact space of flats (3.2). (b) A flat G in every N(L, δ) satisfies G(l) ≤ F(l) on every labelled tensor l with labels of norm at most 1. Dividing the labels of any (T; y) by 1 + Σ_v ‖y_v‖ and using the homogeneity of G and F gives G ≤ F everywhere, so G = F by minimality. Hence the compact set {G ∈ K : G(x) ≤ F(x) − ε} misses the intersection of the closed, downward directed family (a), and so misses one of its members.
+Route: (a) the N(L, δ) are closed subsets of the compact space of flats (3.2). (b) A flat G in every N(L, δ) satisfies G(l) ≤ F(l) on every labelled tensor l with labels of norm at most 1. Dividing the labels of any (T; y) by 1 + Σ_v ‖y_v‖ and using the homogeneity of G and F gives G ≤ F everywhere, so G = F by minimality. Hence the compact set {G ∈ 𝒦 : G(x) ≤ F(x) − ε} misses the intersection of the closed, downward directed family (a), and so misses one of its members.
 
 **Checks.**
 
-- *Degenerate.* For K = {F} every N(L, δ) is {F}, and (b) holds with L empty and any δ.
+- *Degenerate.* For 𝒦 = {F} every N(L, δ) is {F}, and (b) holds with L empty and any δ.
 - *Homogeneity enters only through scaling.* For a labelled tensor l with labels of norm 2, the bound G(l) ≤ F(l) follows from the bound at l/2, whose labels have norm 1, since G(l) = 2·G(l/2) and F(l) = 2·F(l/2).
 
 ### 6.4 A certificate from an arithmetic geometric price
@@ -457,7 +458,7 @@ Locator: AAC26, LSG/FlatAndLiouvilleCertificate.lean (the clause); geometric pri
 Route:
 
 1. *Certificate fields.* F is a positively homogeneous flat (3.5), and (i)–(iv) hold (6.2, Checks).
-2. *Reduction.* For the clause with C = 1, the only member of K is F, so u ≤ F(x), and it suffices to show s ≥ F(x) whenever F has S-adic approximations of x with parameters (s, B, N). Suppose s < F(x), and let M ≥ 1 be the largest abs(T(z)).
+2. *Reduction.* For the clause with C = 1, the only member of 𝒦 is F, so u ≤ F(x), and it suffices to show s ≥ F(x) whenever F has S-adic approximations of x with parameters (s, B, N). Suppose s < F(x), and let M ≥ 1 be the largest abs(T(z)).
 3. *S is nonempty.* Otherwise the last condition at an index where abs(T^⊗m) = M^m reads M^m·e^(N·m) ≤ 1, false for m ≥ 1 since N ≥ 1.
 4. *Exponents.* At that index, Σ_p b_p·log p ≥ m·(log M + N). Replacing each b_p by min(b_p, ⌈m·(log M + N)/log p⌉) keeps the congruences and this sum, and makes b_p·log p/m bounded. Along a subsequence, b_p·log p/m → r_p with Σ_p r_p ≥ log M + N.
 5. *The height inequality.* Fix η > 0 and put δ′ = (F(x) − s)/ln 2 > 0. For large m in the subsequence, each y_p has H(y_p) ≤ m·s/ln 2 = m·(H(x) − δ′), or is 0, of price −∞, and the entries of T^⊗m − y_p have p-adic absolute value at most p^(−b_p) ≤ e^(−m·(r_p − η)) = 2^(m·a_p) with a_p = −(r_p − η)/ln 2. The height inequality over ℚ, where each place has weight 1 and arch is log₂ of the Euclidean norm of the entries, gives Σ_p (r_p − η) ≤ log ‖T‖.
