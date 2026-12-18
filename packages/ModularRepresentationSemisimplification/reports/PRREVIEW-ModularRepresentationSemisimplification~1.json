@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularRepresentationSemisimplification~1",
+  "head": "df389878ef9102d4392aaa2c222e1b9c141edbf1",
+  "pr": 7046,
+  "folder": "ModularRepresentationSemisimplification",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Scope check passed (Etingof-Ostrik venue verified on Crossref). All 13 sampled targets checked against arXiv:1801.04409v4 (15 locators) and Harman arXiv:1601.03426v2 Theorem 1.1; Alperin and Green 1959 not readable. 8 cross-roadmap citations resolved on main or at open heads. Dependency check: 0 problems. Suggested.lean elaborates with no warning; a scratch probe shows 0.2, 0.3, 0.4 statable at the pins. One automatic check failed (pull-request numbers in the README), real, raised as a format note. Findings: missing algebraically-closed hypothesis (counterexamples over F_2), no headline theorem in Suggested.lean, unowned prerequisites in Layers 2-4.",
+  "text": "4270d6984579bac6",
+  "supplier_gaps": "add"
+ }
+}
