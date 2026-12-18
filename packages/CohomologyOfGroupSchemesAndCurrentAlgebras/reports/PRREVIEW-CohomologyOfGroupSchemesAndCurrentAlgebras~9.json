@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfGroupSchemesAndCurrentAlgebras~9",
+  "head": "3de13b1b31385d46434686e707f5ebaf756fbba8",
+  "pr": 7144,
+  "folder": "CohomologyOfGroupSchemesAndCurrentAlgebras",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 115 changed lines since 84200f8. Checked: the new cohomological form of 4.4 with coefficients in finite type (duality sign, Chevalley twist, contravariant dual, recomputed on A1, sl3 with J empty and J={1}, and J=I) and its new Check; the move of Kostant's theorem from ArithmeticLocallySymmetricSpaces ALS.4.5 and the supplier rewiring, against ALS at this head and KacMoody 0.2, 1.1, 1.4 and 3.4 on main; the claims about the pinned Tau Ceti (the Chevalley-Eilenberg, relative and continuous files are at the pin, and so is every declaration still listed as later than it); the Suggested.lean docstring, with a probe showing that the relative vanishing H^n(g[t], g; k) = 0 elaborates at the pin (R01). Dependency check clean (0 problems); Suggested.lean elaborates with four sorry warnings; automatic checks all passed. The seeded sample lies in text the change does not touch or affect, and its locators were not re-read; Kostant 1961 is paywalled.",
+  "text": "9d0ad79a413ccc43",
+  "supplier_gaps": "add"
+ }
+}
