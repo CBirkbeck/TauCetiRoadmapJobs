@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecompositionGroupsOfNumberFields~10",
+  "head": "455922e66b4b3f461e3f593865ad7a99a2541605",
+  "pr": 6684,
+  "folder": "DecompositionGroupsOfNumberFields",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since 951e41b: the reworded sentence of the second Check of §4.2 compared with Ishii's note (Theorem 1.3 and the page of NSW it cites), the reflowed module docstring of Suggested.lean (line lengths, content unchanged); previous C01 and N01 repaired, C02 (Hoshi–Nishio Lemma 2.4, unreadable) carried as C01; the §4.2 Needs citations resolved on main; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning; no file outside the folder; title and description agree with the head.",
+  "text": "0f5c1b73582181ae",
+  "supplier_gaps": "add"
+ }
+}
