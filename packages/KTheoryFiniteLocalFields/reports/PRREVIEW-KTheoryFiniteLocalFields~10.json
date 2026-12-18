@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KTheoryFiniteLocalFields~10",
+  "head": "30b2650208eae44b5343f4d5c4ce4d4b96cdeff5",
+  "pr": 7211,
+  "folder": "KTheoryFiniteLocalFields",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "review of the change against main: 58 changed lines since f50dae0. Checked: every added or changed passage of 3.0a (Gersten paragraph, motivic-to-K tower over every field, etale cycle class map), the new 3.0b and its Checks (values recomputed: coniveau indexing, vanishing above the diagonal, factorization through the truncation, range p<=i and p=i+1, R and separably closed Checks, perfect-field agreement), 3.4, Layer 3 Dependencies, 6.5a, 6.6, 6.10, 6.12, the consumer, scope and contract paragraphs and the two new references; 16 supplier citations resolved (NormResidueIsomorphism 7.3-7.4, SeveriBrauerVarietiesAndMerkurjevSuslin 1.2 and 3.2, MotivesAndAlgebraicCycles 0.5a-0.5b and 4.17, EtaleCohomologyFoundations F.0.3, F.0.4, F.2.2, 0.9, 0.10, F.6, SchemeAndStackFoundations 2.11); GeisserSurvey 1.2.5-1.2.10 and K-book V.11.11, V.11.13, VI.4.1-4.3, VI.7.1 read; GL01 has no legal copy. One finding: 6.10's Needs omits 3.0b. Previous C01 repaired. Automatic checks all passed; depcheck 0 problems; repository section check 0 cycles, nothing new; lake env lean: 5 sorry warnings only. Seeded sample lies in untouched text; one untouched-text remark on 3.2's Needs line. Human questions: two-way supply with MotivesAndAlgebraicCycles (sections acyclic), GL01 link licence.",
+  "text": "117272d4ff7464dd",
+  "supplier_gaps": "add"
+ }
+}
