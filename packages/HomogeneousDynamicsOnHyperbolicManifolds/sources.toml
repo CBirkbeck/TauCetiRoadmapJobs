@@ -1,0 +1,152 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "HomogeneousDynamicsOnHyperbolicManifolds"
+
+[[source]]
+id = "KW2021"
+authors = "Jeremy Kahn, Alex Wright"
+title = "Nearly Fuchsian surface subgroups of finite covolume Kleinian groups"
+year = 2018
+venue = "Duke Math. J. 170, no. 3 (2021), 503-573"
+doi = "10.1215/00127094-2020-0049"
+arxiv = "1809.07211v2"
+locator_scheme = "theorem"
+locator = "Theorem 3.2"
+url = "https://arxiv.org/abs/1809.07211v2"
+fetched_from = "https://arxiv.org/pdf/1809.07211v2"
+fetched_at = "2026-12-18T03:22:33Z"
+sha256 = "72b086ca8fcdfe4fb50fdcefdaccbd0f75d11173d41086d562b4f2879869d2ff"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2"
+cited_for = ["7.5"]
+
+[[source]]
+id = "KM2012"
+authors = "Jeremy Kahn, Vladimir Markovic"
+title = "Immersing almost geodesic surfaces in a closed hyperbolic three manifold"
+year = 2009
+arxiv = "0910.5501v5"
+locator_scheme = "theorem"
+locator = "Theorem 4.2"
+url = "https://arxiv.org/abs/0910.5501v5"
+fetched_from = "https://arxiv.org/pdf/0910.5501v5"
+fetched_at = "2026-12-18T03:36:10Z"
+sha256 = "4dd90bc55868d01c51670451ab5c4163991141ff4ae91058900a1932e4d5e319"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v5"
+cited_for = ["6.2"]
+
+[[source]]
+id = "KM2015"
+authors = "Jeremy Kahn, Vladimir Markovic"
+title = "The good pants homology and the Ehrenpreis conjecture"
+year = 2011
+arxiv = "1101.1330v4"
+locator_scheme = "theorem"
+locator = "Theorem 3.2"
+url = "https://arxiv.org/abs/1101.1330v4"
+fetched_from = "https://arxiv.org/pdf/1101.1330v4"
+fetched_at = "2026-12-18T03:36:19Z"
+sha256 = "edba0cdcd6ad96d6f396ce774af6c5d98265038ff74a8233cd7005ac056fb928"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v4"
+cited_for = ["7.4"]
+
+[[source]]
+id = "CF2019"
+authors = "Daryl Cooper, David Futer"
+title = "Ubiquitous quasi-Fuchsian surfaces in cusped hyperbolic 3-manifolds"
+year = 2017
+venue = "Geom. Topol. 23 (2019) 241-298"
+doi = "10.2140/gt.2019.23.241"
+arxiv = "1705.02890v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.5"
+url = "https://arxiv.org/abs/1705.02890v3"
+fetched_from = "https://arxiv.org/pdf/1705.02890v3"
+fetched_at = "2026-12-18T03:36:28Z"
+sha256 = "a7e5608434365e40adfc2179d6a5a3b68a48f595759b5ec0ff72d2cfc55d155e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v3"
+cited_for = ["6.2"]
+
+[[source]]
+id = "LaxPhillips1982"
+authors = "Peter D Lax, Ralph S Phillips"
+title = "The asymptotic distribution of lattice points in Euclidean and non-Euclidean spaces"
+year = 1982
+venue = "Journal of Functional Analysis 46"
+doi = "10.1016/0022-1236(82)90050-7"
+locator_scheme = "page"
+locator = "280–350"
+url = "https://doi.org/10.1016/0022-1236(82)90050-7"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.7"]
+
+[[source]]
+id = "Mozes1992"
+authors = "Shahar Mozes"
+title = "Mixing of all orders of Lie groups actions"
+year = 1992
+venue = "Inventiones Mathematicae 107"
+doi = "10.1007/BF01231889"
+locator_scheme = "page"
+locator = "235–241"
+url = "https://doi.org/10.1007/BF01231889"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.2"]
+
+[[source]]
+id = "Moore1987"
+authors = "C. C. Moore"
+title = "Exponential Decay of Correlation Coefficients for Geodesic Flows"
+year = 1987
+venue = "Mathematical Sciences Research Institute Publications"
+doi = "10.1007/978-1-4612-4722-7_6"
+locator_scheme = "page"
+locator = "163–181"
+url = "https://doi.org/10.1007/978-1-4612-4722-7_6"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["6.2"]
+
+[[source]]
+id = "EinsiedlerWard2011"
+authors = "Manfred Einsiedler, Thomas Ward"
+title = "Ergodic Theory"
+year = 2011
+doi = "10.1007/978-0-85729-021-2"
+locator_scheme = "chapter"
+locator = "Chapter 11"
+url = "https://doi.org/10.1007/978-0-85729-021-2"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.1"]
+
+[[source]]
+id = "Margulis2004"
+authors = "Grigoriy A. Margulis"
+title = "On Some Aspects of the Theory of Anosov Systems"
+year = 2004
+venue = "Springer Monographs in Mathematics"
+doi = "10.1007/978-3-662-09070-1"
+locator_scheme = "section"
+locator = "closed geodesics"
+url = "https://doi.org/10.1007/978-3-662-09070-1"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["7.7"]
