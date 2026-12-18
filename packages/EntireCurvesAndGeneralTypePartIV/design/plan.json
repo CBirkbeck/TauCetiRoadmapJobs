@@ -1,0 +1,820 @@
+{
+ "roadmap": "EntireCurvesAndGeneralTypePartIV",
+ "title": "Entire curves and general type, part IV",
+ "parent": "EntireCurvesAndGeneralType",
+ "summary": "Brody's lemma on a cone (a uniform Fubini-Study derivative bound for discs in closed homogeneous sets without entire curve), local derivative bounds and their transport through polynomial maps b∘a = h·id from sets without entire curve or hyperbolic modulo a subset, the set S_x of a model and its maps to S(V), the envelope condition from a comparison of polynomials and from one nonzero section, the weight at the threshold, general type from local derivative bounds off a hypersurface, and the family's Theorems A and B.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "17",
+   "title": "Derivative bounds from the absence of entire curves",
+   "targets": [
+    {
+     "id": "17.a",
+     "kind": "definition",
+     "name": "IsClosedHomogeneous",
+     "statement": "S ⊆ ℂ^N is a closed homogeneous set if 0 ∉ S, S ∪ {0} is closed in ℂ^N, and c·y ∈ S for every y ∈ S and c ≠ 0.",
+     "hypotheses": [
+      "N : ℕ",
+      "S ⊆ ℂ^N"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Brody.lean, the condition on the sets of step 59"
+     },
+     "prerequisites": [
+      "roadmap:EntireCurvesAndGeneralType §1.1(a)",
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)"
+     ],
+     "api": [
+      {
+       "name": "of_complexCone",
+       "role": "constructor",
+       "statement": "For a projective variety V over k with ι, S(V) is a closed homogeneous set (EntireCurvesAndGeneralType §1.1(a), second bullet)."
+      },
+      {
+       "name": "inter_union",
+       "role": "structure",
+       "statement": "Arbitrary intersections and finite unions of closed homogeneous sets are closed homogeneous; S is one exactly when it misses 0, is stable under nonzero scalars and is closed in ℂ^N ∖ {0}."
+      },
+      {
+       "name": "fs_smul_disc",
+       "role": "compatibility",
+       "statement": "For a disc X in S and λ holomorphic and nowhere zero near 0, FS((λX)(0); (λX)′(0)) = FS(X(0); X′(0))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "punctured_plane_and_line",
+       "kind": "computation",
+       "statement": "ℂ^N ∖ {0} and a punctured line {c·v : c ≠ 0} are closed homogeneous sets."
+      },
+      {
+       "name": "unit_sphere",
+       "kind": "non-example",
+       "statement": "The unit sphere of ℂ² contains e_1 but not 2e_1: not stable under scalars."
+      },
+      {
+       "name": "open_half",
+       "kind": "non-example",
+       "statement": "{y ∈ ℂ² : y_0 ≠ 0} misses 0 and is stable under scalars, but (0, 1) is in the closure of its union with {0}."
+      },
+      {
+       "name": "cubic_cone_entire_curve",
+       "kind": "computation",
+       "statement": "For the cubic Y²Z = 4X³ − g₂XZ² − g₃Z³, f = σ³·(℘, ℘′, 1) is entire, nowhere zero, in S(V), with f(0) = (0, −2, 0), f′(0) = (1, 0, 0) and FS(f(0); f′(0)) = 1/4 > 0."
+      }
+     ]
+    },
+    {
+     "id": "17.d",
+     "kind": "theorem",
+     "name": "IsClosedHomogeneous.exists_eq_mul_of_disc",
+     "statement": "Let S be closed homogeneous, R > 1, X holomorphic on {|z| < R} with values in S ∪ {0}, not identically 0. There are R′ ∈ (1, R], a polynomial p whose zeros are exactly the zeros of X in the closed unit disc, and X̃ holomorphic on {|z| < R′} with X = p·X̃ and X̃(z) ∈ S for |z| < R′; if X(0) ≠ 0 then FS(X̃(0); X̃′(0)) = FS(X(0); X′(0)).",
+     "hypotheses": [
+      "S closed homogeneous",
+      "R > 1",
+      "X holomorphic on {|z| < R}",
+      "X(z) ∈ S ∪ {0} for |z| < R",
+      "X not identically 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/AnalyticStepProofs/SpaceMvPolynomial.lean, the division of a disc with values in S ∪ {0} by its zeros on a smaller disc, inside the proof of step 60"
+     },
+     "prerequisites": [
+      "target:17.a",
+      "mathlib:AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero",
+      "mathlib:AnalyticAt.exists_eventuallyEq_pow_smul_ne_zero_iff",
+      "mathlib:Complex.differentiableOn_update_limUnder_of_bddAbove"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "least_order",
+       "kind": "non-example",
+       "statement": "X = (z, z²) in ℂ² ∖ {0}: p = z and X̃ = (1, z); dividing by z², the largest order, gives (1/z, 1), not holomorphic."
+      },
+      {
+       "name": "fs_preserved",
+       "kind": "computation",
+       "statement": "X = (z − 1/2)·(1, z): p = z − 1/2, X̃ = (1, z), and FS(X(0); X′(0)) = ((1/4)(5/4) − 1/4)/(1/16) = 1 = FS((1, 0); (0, 1))."
+      }
+     ]
+    },
+    {
+     "id": "17.b",
+     "kind": "theorem",
+     "name": "exists_reparametrisation",
+     "statement": "Let 0 ∉ S ⊆ ℂ^N, R > 0 and X : 𝔻 → S holomorphic with FS(X(0); X′(0)) > 4R². There is Y holomorphic on {|ζ| < R} with values in S, FS(Y(0); Y′(0)) = 1 and FS(Y(ζ); Y′(ζ)) ≤ 16/9 for |ζ| < R.",
+     "hypotheses": [
+      "0 ∉ S",
+      "R > 0",
+      "X holomorphic on 𝔻 with X(𝔻) ⊆ S",
+      "FS(X(0); X′(0)) > 4R²"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicCurveEstimates/SpaceEqBall.lean (hypothesis 64R², bound 16)"
+     },
+     "prerequisites": [
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)",
+      "mathlib:IsCompact.exists_isMaxOn"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "automorphism_identity",
+       "kind": "computation",
+       "statement": "For φ(w) = (w + 1/2)/(1 + w/2) at w = 1/2: φ = 4/5, φ′ = 12/25 and (1 − 1/4)·12/25 = 9/25 = 1 − 16/25."
+      },
+      {
+       "name": "affine_discs",
+       "kind": "computation",
+       "statement": "In ℂ² ∖ {0}, X = (1, Mz), M > 2R: λ = 2R at z_0 = 0 and Y(ζ) = (1, ζ) with FS(Y; Y′) = (1 + |ζ|²)^(−2) ≤ 1."
+      }
+     ]
+    },
+    {
+     "id": "17.c",
+     "kind": "theorem",
+     "name": "exists_normalised_lift",
+     "statement": "Let 0 ∉ S ⊆ ℂ^N, 0 < r < R, Λ ≥ 0 and Y holomorphic on {|z| < R} with values in S and FS(Y(z); Y′(z)) ≤ Λ. There is θ holomorphic on {|z| < r} with Im θ(0) = 0 and e^(−(Λ+1)r²) ≤ |e^θ·Y|² ≤ 1 on {|z| < r}.",
+     "hypotheses": [
+      "0 ∉ S",
+      "0 < r < R",
+      "Λ ≥ 0",
+      "Y holomorphic on {|z| < R} with values in S",
+      "FS(Y; Y′) ≤ Λ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/PlurisubharmonicWeights/DifferentiableOnEqBall.lean (upper bound N there)"
+     },
+     "prerequisites": [
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)",
+      "tauceti:TauCeti.leviForm_comp_apply",
+      "tauceti:TauCeti.exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere",
+      "tauceti:TauCeti.le_of_laplacian_nonneg_le_frontier",
+      "mathlib:InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_ball_re_eq"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "affine_disc",
+       "kind": "computation",
+       "statement": "Y = (1, z), Λ = 1: H = log(1 + r′²) and |e^θ Y|² = (1 + |z|²)/(1 + r′²) ∈ [1/(1 + r′²), 1] ⊆ [e^(−2r²), 1] for r′² ≤ 2r²."
+      },
+      {
+       "name": "lambda_zero",
+       "kind": "degenerate",
+       "statement": "Λ = 0, Y = e^z·v_0: v is harmonic, H = v and |e^θ Y|² ≡ 1."
+      }
+     ]
+    },
+    {
+     "id": "17.59",
+     "kind": "theorem",
+     "name": "exists_fs_deriv_le_of_noEntireCurve",
+     "statement": "(59) For every N and every closed homogeneous S ⊆ ℂ^N without entire curve there is D ≥ 0 with FS(X(0); X′(0)) ≤ D for every holomorphic X : 𝔻 → S; D depends on S only.",
+     "hypotheses": [
+      "S ⊆ ℂ^N closed homogeneous",
+      "S has no entire curve (EntireCurvesAndGeneralType §1.2(b))"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Brody.lean, step 59; proof AH/HolomorphicCurveEstimates/BrodyCondition.lean and SpaceNeDeriv.lean"
+     },
+     "prerequisites": [
+      "target:17.a",
+      "target:17.b",
+      "target:17.c",
+      "roadmap:EntireCurvesAndGeneralType §1.2(b)",
+      "roadmap:EntireCurvesAndGeneralType §3.2(c)",
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)",
+      "mathlib:Complex.borelCaratheodory",
+      "mathlib:TendstoLocallyUniformlyOn.deriv",
+      "mathlib:DifferentiableOn.hasFPowerSeriesOnBall",
+      "mathlib:HasFPowerSeriesOnBall.tendstoUniformlyOn",
+      "mathlib:Complex.differentiableOn_tsum_of_summable_norm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dimension_one",
+       "kind": "degenerate",
+       "statement": "N = 1: FS ≡ 0, so D = 0 for every S."
+      },
+      {
+       "name": "punctured_plane",
+       "kind": "non-example",
+       "statement": "S = ℂ² ∖ {0} carries (1, z), and the discs (1, Rz) have FS = R², unbounded; likewise f(Rz) on the cubic cone gives R²/4."
+      },
+      {
+       "name": "punctured_line",
+       "kind": "degenerate",
+       "statement": "A punctured line has no entire curve and every disc in it has FS = 0 at the centre: D = 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "18",
+   "title": "Transport of derivative bounds",
+   "targets": [
+    {
+     "id": "18.1",
+     "kind": "definition",
+     "name": "Cone.HasLocalDerivativeBound",
+     "statement": "y ∈ pts has a local derivative bound if there are D and a neighbourhood W of y in ℂ^N such that every x ∈ W ∩ pts has derivative bound D (EntireCurvesAndGeneralTypePartII §8.4(c)).",
+     "hypotheses": [
+      "C a cone in ℂ^N (EntireCurvesAndGeneralType §4.1)",
+      "y ∈ pts"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Brody.lean and AH/HyperbolicCones/Chain.lean, the conclusions of steps 60 and 63"
+     },
+     "prerequisites": [
+      "roadmap:EntireCurvesAndGeneralType §4.1",
+      "roadmap:EntireCurvesAndGeneralTypePartII §8.4(c)"
+     ],
+     "api": [
+      {
+       "name": "isOpen_smul",
+       "role": "structure",
+       "statement": "The points with a local derivative bound form an open subset of pts stable under nonzero scalars."
+      },
+      {
+       "name": "hasDerivativeBound",
+       "role": "compatibility",
+       "statement": "A local derivative bound at y gives a derivative bound at y, with one D on W ∩ pts."
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane",
+       "kind": "non-example",
+       "statement": "C = ℂ²: no point has a derivative bound (discs x + Rz·v, v ⊥ x, FS = R²|v|²/|x|²)."
+      },
+      {
+       "name": "axes",
+       "kind": "degenerate",
+       "statement": "The cone y_1y_2 = 0 of dimension 0: discs stay in one punctured axis, FS = 0, so D = 0 at every point."
+      }
+     ]
+    },
+    {
+     "id": "18.a",
+     "kind": "theorem",
+     "name": "Cone.hasLocalDerivativeBound_of_noEntireCurve",
+     "statement": "[step 60] Let C be a cone in ℂ^N, S ⊆ ℂ^N′ closed homogeneous without entire curve, e ≥ 1, a : ℂ^N → ℂ^N′ polynomial, b : ℂ^N′ → ℂ^N polynomial with coordinates homogeneous of degree e, h a polynomial, with a(y) ∈ S ∪ {0} and b(a(y)) = h(y)·y on pts. Then every y ∈ pts with h(y) ≠ 0 has a local derivative bound.",
+     "hypotheses": [
+      "C cone in ℂ^N",
+      "S closed homogeneous without entire curve",
+      "e ≥ 1",
+      "b_l homogeneous of degree e",
+      "a(y) ∈ S ∪ {0} and b(a(y)) = h(y)·y for y ∈ pts"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Brody.lean, step 60; proof AH/AnalyticStepProofs/SpaceMvPolynomial.lean"
+     },
+     "prerequisites": [
+      "target:17.d",
+      "target:17.59",
+      "target:18.1",
+      "roadmap:EntireCurvesAndGeneralType §4.1",
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)",
+      "roadmap:EntireCurvesAndGeneralTypePartII §8.4(c)",
+      "mathlib:MvPolynomial.IsHomogeneous.sum_X_mul_pderiv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "veronese_degrees",
+       "kind": "computation",
+       "statement": "a = (y_0², y_0y_1, y_1²), b = (w_0, w_1), h = y_0 on ℂ²: b(a(y)) = y_0·y and h(cy) = c^(ee′−1)h(y) with ee′ − 1 = 1."
+      },
+      {
+       "name": "transport_inequality",
+       "kind": "computation",
+       "statement": "At x = (1, 1), V = (0, 1): FS(x; V) = 1/4, FS(a(x); Da(x)V) = 2/3, κ = 3/2, and 1/4 ≤ 1; at x = (1, 0) both sides are 1."
+      }
+     ]
+    },
+    {
+     "id": "18.b",
+     "kind": "theorem",
+     "name": "Cone.hasLocalDerivativeBound_of_hyperbolicModulo",
+     "statement": "[step 63] Let C be a cone in ℂ^N, S ⊆ ℂ^N′ closed homogeneous, Δ ⊆ ℂ^N′ with S hyperbolic modulo Δ, e ≥ 1, e′ ≥ 0, a with coordinates homogeneous of degree e′, b with coordinates homogeneous of degree e, h a polynomial, with a(y) ∈ S ∪ {0} and b(a(y)) = h(y)·y on pts. Then every y ∈ pts with h(y) ≠ 0 and a(y) ∉ Δ has a local derivative bound.",
+     "hypotheses": [
+      "C cone in ℂ^N",
+      "S closed homogeneous",
+      "S hyperbolic modulo Δ (EntireCurvesAndGeneralType §1.2(c))",
+      "e ≥ 1, e′ ≥ 0",
+      "a_i homogeneous of degree e′, b_l homogeneous of degree e",
+      "a(y) ∈ S ∪ {0} and b(a(y)) = h(y)·y for y ∈ pts"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Chain.lean, step 63; proof AH/HyperbolicCones/SpaceMvPolynomial.lean"
+     },
+     "prerequisites": [
+      "target:17.a",
+      "target:17.d",
+      "target:18.1",
+      "roadmap:EntireCurvesAndGeneralType §1.2(c)",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)",
+      "roadmap:EntireCurvesAndGeneralTypePartII §8.4(c)",
+      "mathlib:Complex.norm_deriv_le_of_forall_mem_sphere_norm_le",
+      "mathlib:IsCompact"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "affine_chart",
+       "kind": "computation",
+       "statement": "y = (1, 0), x = (1, s): ν(x) = 1/(1 + |s|²), Y = (0, s), |Y|² = |s|² = |y|²(1/ν − 1)."
+      },
+      {
+       "name": "delta_everything",
+       "kind": "degenerate",
+       "statement": "Δ = S: the conclusion is empty since a(y) ∈ Δ; Δ = ∅ fails for S = ℂ² ∖ {0}, consistently with 18.1."
+      }
+     ]
+    },
+    {
+     "id": "18.4",
+     "kind": "definition",
+     "name": "modelPoints",
+     "statement": "For a model x = (x_0, …, x_M) of K over k with ι, S_x is the set of y ∈ ℂ^(M+1), y ≠ 0, with G^ι(y) = 0 for every homogeneous G ∈ k[Y_0, …, Y_M] with G(x) = 0.",
+     "hypotheses": [
+      "k with ι : k → ℂ",
+      "x a model of K over k (EntireCurvesAndGeneralType §2.1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/ModelsAndBlowups/Dominates.lean, the condition on the points of the cone of a model"
+     },
+     "prerequisites": [
+      "roadmap:EntireCurvesAndGeneralType §1.1(a)",
+      "roadmap:EntireCurvesAndGeneralType §2.1",
+      "roadmap:EntireCurvesAndGeneralType §4.7(g)"
+     ],
+     "api": [
+      {
+       "name": "eq_complexCone",
+       "role": "compatibility",
+       "statement": "S_x = S(V_x) for the projective variety V_x = (M, I_x), I_x the kernel of Y_i ↦ x_i·T, with function field K; so S_x is a closed homogeneous set."
+      },
+      {
+       "name": "smooth_model_cone",
+       "role": "compatibility",
+       "statement": "For a smooth model the cones of x of EntireCurvesAndGeneralType §4.7(g) are the cones with pts = S_x."
+      },
+      {
+       "name": "relations_pass",
+       "role": "structure",
+       "statement": "Homogeneous relations of x vanish on S_x; relations among quotients of homogeneous polynomials of one degree pass to points of S_x."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rational_curve",
+       "kind": "computation",
+       "statement": "x = (1, t): S_x = ℂ² ∖ {0}; x = (1, t, t²): S_x is the punctured conic cone."
+      },
+      {
+       "name": "nonhomogeneous_variant",
+       "kind": "non-example",
+       "statement": "Using all G with G(x) = 0 adds y_2 = y_1² for (1, t, t²): (1, 1, 1) lies in the set and (2, 2, 2) does not."
+      },
+      {
+       "name": "cusp",
+       "kind": "non-example",
+       "statement": "x = (1, u², u³): S_x = {y_0y_2² = y_1³} ∖ {0} is the point set of no cone of dimension 1, the gradient vanishing at (1, 0, 0)."
+      }
+     ]
+    },
+    {
+     "id": "18.c",
+     "kind": "theorem",
+     "name": "exists_transport_maps",
+     "statement": "[step 69] Let V = (M_V, I) be a projective variety over k with ι, x a model of k(V) and G ∉ I homogeneous. There are e ≥ 1, e′ ≥ 0, a_i ∈ k[Y] homogeneous of degree e′, b_j ∈ k[X] homogeneous of degree e and h ∈ k[Y] with h(x)·G(a(x)) ≠ 0 and, for y ∈ S_x, a^ι(y) ∈ S(V) ∪ {0} and b^ι(a^ι(y)) = h^ι(y)·y.",
+     "hypotheses": [
+      "k with ι",
+      "V projective variety over k",
+      "x model of k(V) over k",
+      "G homogeneous, G ∉ I"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/ModelsAndBlowups/Dominates.lean, step 69; proof AH/LogGeneralType/MvPolynomialIsHomogeneousCondition.lean"
+     },
+     "prerequisites": [
+      "target:17.a",
+      "target:18.4",
+      "roadmap:EntireCurvesAndGeneralType §1.1(a)",
+      "roadmap:EntireCurvesAndGeneralType §2.1",
+      "mathlib:MvPolynomial.IsHomogeneous",
+      "mathlib:MvPolynomial.homogeneousComponent"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coordinate_model",
+       "kind": "degenerate",
+       "statement": "If no X_i lies in I, x = (1, v_1, …, v_(M_V)) has S_x = S(V) and a = b = id, h = 1, e = e′ = 1 work for every G ∉ I."
+      },
+      {
+       "name": "line_and_conic",
+       "kind": "computation",
+       "statement": "V the projective line, x = (1, t, t²): a = (Y_0², Y_0Y_1), b = (X_0², X_0X_1, X_1²), h = Y_0³ of degree ee′ − 1 = 3, and b(a(Y)) − h·Y = (0, 0, Y_0²(Y_1² − Y_0Y_2)) ∈ I_x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "19",
+   "title": "The envelope condition from a section",
+   "targets": [
+    {
+     "id": "19.1",
+     "kind": "definition",
+     "name": "frameForm",
+     "statement": "For numbers l_(i,α), y ∈ ℂ^(M+1) and Q ∈ (ℂ^(M+1))^(n+1), P_l(y; Q) = Σ_i Σ_α l_(i,α)·y_i·minor_α(Q); P_l(cy; ΛQ) = c·det Λ·P_l(y; Q).",
+     "hypotheses": [
+      "C cone of dimension n in ℂ^(M+1)",
+      "l_(i,α) ∈ ℂ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Brody.lean, the form P_l and the framed polynomial maps"
+     },
+     "prerequisites": [
+      "roadmap:EntireCurvesAndGeneralType §4.1",
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)",
+      "roadmap:EntireCurvesAndGeneralType §6.5",
+      "mathlib:Matrix.det_mul"
+     ],
+     "api": [
+      {
+       "name": "scaling",
+       "role": "structure",
+       "statement": "P_l(c·y; ΛQ) = c·det Λ·P_l(y; Q); linear in y, multilinear alternating in Q."
+      },
+      {
+       "name": "ratio_frame_independent",
+       "role": "structure",
+       "statement": "For frames Q, Q′ at y, |P_l(y; Q′)|²/Gram(Q′) = |P_l(y; Q)|²/Gram(Q)."
+      },
+      {
+       "name": "frame_free_comparison",
+       "role": "compatibility",
+       "statement": "For a framed map with constant B, p = (ξ, t) ∈ Z.pts, y = c·u(p) with c ≠ 0 and any frame Q at y: |y|²Gram(Q) ≤ B|P_l(y; Q)|²(1 + |ξ|²) and |P_l(y; Q)|²(1 + |ξ|²) ≤ B|y|²Gram(Q)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane_scaling",
+       "kind": "computation",
+       "statement": "C = ℂ², y = (1, ξ), Q = ((1, ξ), (0, 1)), l_(0,(0,1)) = 1: P_l = 1; with c = 2, Λ = diag(1, 3), P_l = 6 = 2·3·1, while the variant without y_i gives 3."
+      }
+     ]
+    },
+    {
+     "id": "19.a",
+     "kind": "theorem",
+     "name": "envelopeCondition_of_bound",
+     "statement": "[step 61] Let u be a framed map from Z to a cone C of dimension n in ℂ^(M+1) with numbers l and constant B; m ≥ 1, j ≥ 0, δ with j ≤ (1 + δ)m; f, g homogeneous of one degree; c real; (i) every y ∈ pts with g(y) ≠ 0 is y_0·u(p) for some p ∈ Z.pts; (ii) |f(u(p))|²|u(p)|^(2(n+2)m) ≤ c|g(u(p))|²(1 + |ξ|²)^j on Z.pts. Then u(p) satisfies the envelope condition at level δ for every p ∈ Z.pts with f(u(p))g(u(p)) ≠ 0.",
+     "hypotheses": [
+      "u framed map from Z to C (EntireCurvesAndGeneralType §6.5)",
+      "m ≥ 1, j ≥ 0, j ≤ (1 + δ)m",
+      "f, g homogeneous of one degree",
+      "(i) and (ii)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Brody.lean, step 61; proof AH/LogGeneralType/HboundCompare.lean"
+     },
+     "prerequisites": [
+      "target:19.1",
+      "roadmap:EntireCurvesAndGeneralType §3.1(b)",
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)",
+      "roadmap:EntireCurvesAndGeneralType §4.5",
+      "roadmap:EntireCurvesAndGeneralType §6.1",
+      "roadmap:EntireCurvesAndGeneralType §6.5",
+      "roadmap:EntireCurvesAndGeneralTypePartII §8.4(d)",
+      "tauceti:Matrix.factorial_mul_det_mul_diagonal_mul_conjTranspose",
+      "tauceti:TauCeti.leviForm_comp_apply",
+      "mathlib:AnalyticOnNhd.circleAverage_log_norm",
+      "mathlib:Complex.differentiableOn_update_limUnder_of_bddAbove"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_cover_threshold",
+       "kind": "computation",
+       "statement": "C = ℂ², P = t, Δ = 1, u = (1, ξ), B = 1, g = y_0^d: (ii) forces j ≥ 3m + deg f(1, ·), so δ ≥ 2; directly the envelope condition holds at δ ≥ 2 and fails at δ < 2 (disc (1, Rz): −(2 − δ)log(1 + R²))."
+      },
+      {
+       "name": "sign_of_t",
+       "kind": "characterisation",
+       "statement": "t = (1 + δ)m − j ≥ 0 is exactly j ≤ (1 + δ)m; with t < 0 the subharmonic term would enter with the wrong sign."
+      }
+     ]
+    },
+    {
+     "id": "19.b",
+     "kind": "theorem",
+     "name": "envelopeCondition_of_section",
+     "statement": "[step 81] Let ξ be a transcendence basis of K/k, x a model, C a cone of dimension n with pts = S_x, (t, P, Δ) a presentation with branched cover Z, u a framed map adapted to x and (t, P, Δ), m ≥ 1, j ≥ 0, j ≤ (1 + δ)m, and s ≠ 0 a section at ((n + 2)m, j). There is a nonzero q ∈ ℂ[ξ] such that u(p) satisfies the envelope condition at level δ for every p = (ξ, t) ∈ Z.pts with q(ξ) ≠ 0.",
+     "hypotheses": [
+      "k with ι",
+      "ξ transcendence basis",
+      "x model, pts = S_x",
+      "(t, P, Δ) presentation (EntireCurvesAndGeneralType §6.3)",
+      "u adapted framed map (EntireCurvesAndGeneralType §6.5)",
+      "s ≠ 0 section at ((n + 2)m, j) (EntireCurvesAndGeneralType §5.2)",
+      "j ≤ (1 + δ)m"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/ModelsAndBlowups/Dominates.lean, step 81; proof AH/ModelsAndBlowups/HbmaxHcons.lean"
+     },
+     "prerequisites": [
+      "target:18.4",
+      "target:19.a",
+      "roadmap:EntireCurvesAndGeneralType §5.1",
+      "roadmap:EntireCurvesAndGeneralType §5.2",
+      "roadmap:EntireCurvesAndGeneralType §6.1",
+      "roadmap:EntireCurvesAndGeneralType §6.3",
+      "roadmap:EntireCurvesAndGeneralType §6.4(e)",
+      "roadmap:EntireCurvesAndGeneralType §6.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rational_function_field",
+       "kind": "computation",
+       "statement": "K = k(t), x = (1, t), presentation (t, T − X, 1), u = (1, ξ): sections at (3m, j) are polynomials of degree ≤ j − 3m, so j ≥ 3m and δ ≥ 2, where the envelope condition holds everywhere."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "20",
+   "title": "The weight at the threshold",
+   "targets": [
+    {
+     "id": "20.62",
+     "kind": "theorem",
+     "name": "exists_threshold_weight",
+     "statement": "(62) Let n ≥ 1, δ ≥ 0, u a framed map from Z to a cone C of dimension n with numbers l and constant B. If (H1) every u(p) has a local derivative bound and (H2) for every δ′ > δ a nonzero q ∈ ℂ[ξ] gives the envelope condition at level δ′ at u(p) where q(ξ) ≠ 0, then there are w and A with (W1) local determinant bounds along the branches and (W2) w(p) ≤ A + (1 + δ)ℓ(ξ) − (n + 2)log|u(p)|² on Z.pts; for every curvature field K one may take w = Φ_(δ,φ_min,δ)(u, F) − (1 + δ)log|P_l(u; F)|² on Z.pts and 0 elsewhere.",
+     "hypotheses": [
+      "n ≥ 1",
+      "δ ≥ 0",
+      "u framed map from Z to C",
+      "(H1)",
+      "(H2)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Brody.lean, step 62; branch condition AH/HyperbolicCones/EqnRoot.lean; proof AH/AnalyticStepProofs/FrameSpace.lean"
+     },
+     "prerequisites": [
+      "target:18.1",
+      "target:19.1",
+      "roadmap:EntireCurvesAndGeneralType §4.4",
+      "roadmap:EntireCurvesAndGeneralType §6.1",
+      "roadmap:EntireCurvesAndGeneralType §6.2(a)",
+      "roadmap:EntireCurvesAndGeneralType §6.5",
+      "roadmap:EntireCurvesAndGeneralTypePartII §8.2(b)",
+      "roadmap:EntireCurvesAndGeneralTypePartII §8.3",
+      "roadmap:EntireCurvesAndGeneralTypePartII §8.4(c)",
+      "roadmap:EntireCurvesAndGeneralTypePartII §8.4(d)",
+      "roadmap:EntireCurvesAndGeneralTypePartII §11.2",
+      "roadmap:EntireCurvesAndGeneralTypePartIII §12.1",
+      "roadmap:EntireCurvesAndGeneralTypePartIII §12.6",
+      "roadmap:EntireCurvesAndGeneralTypePartIII §16.1(b)",
+      "mathlib:MvPolynomial.funext"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "H1_needed",
+       "kind": "non-example",
+       "statement": "C = ℂ², K = 0, δ = 2, trivial cover, u = (1, ξ): (H2) holds with q = 1, (H1) fails, φ_min,2 = −∞, and no w exists: (W2) gives w ≤ A on ℂ, and a bounded-above function with det ≥ c > 0 would be constant."
+      },
+      {
+       "name": "W2_bound",
+       "kind": "computation",
+       "statement": "For u = (1, ξ) on ℂ² with Gram = P_l = B = 1: w = −(2 − δ)ℓ(ξ) + φ_min,δ(1, ξ) and the right side of (W2) is A − (2 − δ)ℓ(ξ)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "21",
+   "title": "Counting sections and the two theorems",
+   "targets": [
+    {
+     "id": "21.a",
+     "kind": "theorem",
+     "name": "isGeneralType_of_localDerivativeBounds",
+     "statement": "[step 83] Let K/k have transcendence degree n, x a model, C a cone of dimension n with pts = S_x, and h ∈ k[Y] with h(x) ≠ 0. If every y ∈ pts with h^ι(y) ≠ 0 has a local derivative bound, then K/k is of general type in dimension n.",
+     "hypotheses": [
+      "k with ι",
+      "trdeg K/k = n",
+      "x model of K over k (not necessarily smooth)",
+      "C cone of dimension n with pts = S_x",
+      "h(x) ≠ 0",
+      "local derivative bounds off h^ι = 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/ModelsAndBlowups/Dominates.lean, step 83 (n ≥ 1); inputs AH/ModelsAndBlowups/HyperbolicFiniteCondition.lean; proof AH/LogGeneralType/AddSubOfLe.lean"
+     },
+     "prerequisites": [
+      "target:18.1",
+      "target:18.4",
+      "target:19.b",
+      "target:20.62",
+      "roadmap:EntireCurvesAndGeneralType §1.4(e)",
+      "roadmap:EntireCurvesAndGeneralType §5.2",
+      "roadmap:EntireCurvesAndGeneralType §5.3(b)",
+      "roadmap:EntireCurvesAndGeneralType §5.4(c)",
+      "roadmap:EntireCurvesAndGeneralType §5.6(e)",
+      "roadmap:EntireCurvesAndGeneralType §6.5(h)",
+      "roadmap:EntireCurvesAndGeneralType §6.5(i)",
+      "roadmap:EntireCurvesAndGeneralTypePartIII §16.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "count_arithmetic",
+       "kind": "computation",
+       "statement": "a = 1, τ = 1/2, E_1 = 3, m = 10: j_0 = 9, j_1 = 18, i = 9 ∈ [4, 10), i < 2mτ = 10, j_1 + 1 = 19 < 20."
+      },
+      {
+       "name": "plane_cubic",
+       "kind": "non-example",
+       "statement": "Classical reading: a = 1 attained, dim H(3m, j) = 9(j − m) within the count with C′ = 9; the hypothesis fails as the cone carries entire curves; κ = 0."
+      },
+      {
+       "name": "genus_two",
+       "kind": "computation",
+       "statement": "Classical reading, degree d: a = 3d/(3d + 2) < 1, so the supposition of the route fails, as it must for general type."
+      }
+     ]
+    },
+    {
+     "id": "21.b",
+     "kind": "theorem",
+     "name": "theoremA",
+     "statement": "Theorem A [step 84]: let k have a ring homomorphism ι : k → ℂ and V be a projective variety over k of dimension n. If S(V) has no entire curve, then k(V)/k is of general type in dimension n.",
+     "hypotheses": [
+      "k with ι",
+      "V projective variety over k (EntireCurvesAndGeneralType §1.1(a))",
+      "S(V) has no entire curve (EntireCurvesAndGeneralType §1.2(b))"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/ModelsAndBlowups/Dominates.lean, step 84 (n ≥ 1); final theorem AH/AnalyticStepProofs/IntegralFilter.lean; route AH/AnalyticStepProofs/CharZeroRingHom.lean with RelevantCoord.lean"
+     },
+     "prerequisites": [
+      "target:17.a",
+      "target:18.a",
+      "target:18.c",
+      "target:21.a",
+      "roadmap:EntireCurvesAndGeneralType §1.1(a)",
+      "roadmap:EntireCurvesAndGeneralType §1.2(b)",
+      "roadmap:EntireCurvesAndGeneralType §1.4(e)",
+      "roadmap:EntireCurvesAndGeneralType §2.1",
+      "roadmap:EntireCurvesAndGeneralType §2.4(d)",
+      "roadmap:EntireCurvesAndGeneralType §4.7(g)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "projective_line",
+       "kind": "non-example",
+       "statement": "V = ℙ¹: S(V) = ℂ² ∖ {0} carries (1, z); k(t)/k has κ = −∞, not of general type."
+      },
+      {
+       "name": "dimension_zero",
+       "kind": "degenerate",
+       "statement": "n = 0: S(V) is a finite union of punctured lines without entire curve, and k(V) is algebraic, of general type in dimension 0."
+      }
+     ]
+    },
+    {
+     "id": "21.c",
+     "kind": "theorem",
+     "name": "theoremB",
+     "statement": "Theorem B [step 85]: with k, ι, V, n as in Theorem A and G ∉ I homogeneous, if S(V) is hyperbolic modulo {G^ι = 0}, then k(V)/k is of general type in dimension n.",
+     "hypotheses": [
+      "k with ι",
+      "V projective variety over k",
+      "G homogeneous, G ∉ I",
+      "S(V) hyperbolic modulo {y : G^ι(y) = 0} (EntireCurvesAndGeneralType §1.2(c))"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/ModelsAndBlowups/Dominates.lean, step 85 (n ≥ 1); final theorem AH/AnalyticStepProofs/IntegralFilter.lean; route AH/AnalyticStepProofs/CharZeroRingHom.lean"
+     },
+     "prerequisites": [
+      "target:17.a",
+      "target:18.b",
+      "target:18.c",
+      "target:21.a",
+      "roadmap:EntireCurvesAndGeneralType §1.1(a)",
+      "roadmap:EntireCurvesAndGeneralType §1.2(c)",
+      "roadmap:EntireCurvesAndGeneralType §1.4(e)",
+      "roadmap:EntireCurvesAndGeneralType §2.1",
+      "roadmap:EntireCurvesAndGeneralType §2.4(d)",
+      "roadmap:EntireCurvesAndGeneralType §4.7(g)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "projective_line_modulo",
+       "kind": "non-example",
+       "statement": "V = ℙ¹: d_S vanishes on all pairs of ℂ² ∖ {0}, so it is hyperbolic modulo no proper zero set, consistently with κ(k(t)/k) = −∞."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "EntireCurvesAndGeneralType",
+   "sections": [
+    "§1.1(a)",
+    "§1.2(b)",
+    "§1.2(c)",
+    "§1.4(e)",
+    "§2.1",
+    "§2.4(d)",
+    "§3.1(b)",
+    "§3.2(c)",
+    "§4.1",
+    "§4.2(a)",
+    "§4.3(b)",
+    "§4.4",
+    "§4.5",
+    "§4.7(g)",
+    "§5.1",
+    "§5.2",
+    "§5.3(b)",
+    "§5.4(c)",
+    "§5.6(e)",
+    "§6.1",
+    "§6.2(a)",
+    "§6.3",
+    "§6.4(e)",
+    "§6.5"
+   ],
+   "what": "Base of the family: projective varieties, S(V), entire curves, chains and hyperbolicity modulo a set, general type, models and smooth models, the Green formula and normal families, cones with Gram, FS, geometry and curvature fields, Phi, the cone of a smooth model, domination, data and sections, general type from sections and the count, branched covers, branches, presentations, domination bounds on the cover, framed maps with (h) and (i)."
+  },
+  {
+   "roadmap": "EntireCurvesAndGeneralTypePartII",
+   "sections": [
+    "§8.2",
+    "§8.3",
+    "§8.4(c)",
+    "§8.4(d)",
+    "§11.2"
+   ],
+   "what": "Supersolutions and their infimum, (43)(i)-(ii), the derivative bound and the envelope condition at a point, and the supersolution bound (53)."
+  },
+  {
+   "roadmap": "EntireCurvesAndGeneralTypePartIII",
+   "sections": [
+    "§12.1",
+    "§12.6",
+    "§16.1(b)",
+    "§16.6"
+   ],
+   "what": "Class P and det >= c in the viscosity sense, the viscosity bound of the envelope (58), local determinant bounds along the branches, and polynomials with growth bounds (29)."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "EffectiveBombieriLangAndLangVojta",
+   "what": "Theorems A and B (21.2, 21.3), with its Parts III and IV (planned): height bounds and finiteness of rational points when the complex cone has no entire curve or is hyperbolic modulo a hypersurface section."
+  }
+ ],
+ "gaps": []
+}
