@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexKahlerGeometry~121",
+  "head": "11ff0407730c879c45150162605b005dee7cad8e",
+  "pr": 6706,
+  "folder": "ComplexKahlerGeometry",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 45d8174. Checked: the pull request's title and description against the head and the folder's change against main (one omission, C01: edits to existing 2.1, 2.3, 4.4, 6.1 unstated); the scope check in full for the two added sections (venues of Demailly 1982, Skoda 1972, Griffiths 1970 read from the Numdam title pages); the deferred points (D01 resolved by SingularHermitianMetricsAndL2Methods at this head, D02 stands); recomputed 4.2a Check 1 and the coverage of SingularHermitianMetricsAndL2Methods 3.4 and 3.2a (a), (b) by 3.5a and 4.2a; the automatic checks (all passed), the dependency check (0 problems) and the elaboration of Suggested.lean (27 sorry warnings only).",
+  "deferred": [
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: ShimuraData Layer 3.1 should cite ComplexKahlerGeometry §4.2a(a) for the definition of a holomorphic sub-bundle, and keep only what is special to its Hodge filtrations.",
+    "where": "ShimuraData Layer 3.1: cite ComplexKahlerGeometry §4.2a for holomorphic sub-bundles, separate pull request",
+    "raised": "PRREVIEW-ComplexKahlerGeometry~117"
+   }
+  ],
+  "text": "dd3a68612add02e2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "11ff0407730c879c45150162605b005dee7cad8e",
+   "head": "11ff0407730c879c45150162605b005dee7cad8e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "213e8b2f3375bd6a",
+   "to": "dd3a68612add02e2"
+  }
+ }
+}
