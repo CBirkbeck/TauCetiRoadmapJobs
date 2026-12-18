@@ -1,0 +1,1567 @@
+{
+ "roadmap": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII",
+ "title": "Arakelov degrees on arithmetic Gaussian geometries, part II",
+ "parent": "ArakelovDegreesOnArithmeticGaussianGeometries",
+ "summary": "For a fixed Arakelov degree on an arithmetic Gaussian geometry: the calculus of degree defects of rational matrices (cocycle identity, upper bounds from the axioms, controlled left inverses, column joins, the join inequality with log 24, linear forms, row towers), filtration heights and changes of integral structure with one-prime forms, preimages, the Gaussian step estimate D(T) <= kappa ||x|| + delta log 2, the box-sum inequality with C >= 24 log 24 and its lattice core, the invariance estimate with the factor 3 on rich alphabets, and the asymptotic place along an ultrafilter.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Lattice and metric lemmas",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "sum_le_sum_gridConv_add_of_supermodularUpTo",
+     "statement": "For a modular lattice L with bottom, a sublattice P containing bottom, chi : L -> R with chi(bot) = 0 supermodular up to e on P, r in N and decreasing Y, Z : Z -> P with Y_(-r) = Z_(-r) above all Y_j, Z_j and Y_j = Z_j = bot for j > r, every q with 2r <= 2^q gives sum_(-r<i<=r) (chi Y_i + chi Z_i) - 2^q (q+1) e <= sum_(-2r<i<=2r) chi((Y * Z)_i), where (Y * Z)_i = sup_(-r<=j<=r) (Y_j inf Z_(i-j)).",
+     "hypotheses": [
+      "L modular with a least element",
+      "P a sublattice containing bot",
+      "chi(bot) = 0",
+      "chi supermodular up to e on P",
+      "Y, Z decreasing in P with equal first term and vanishing beyond r",
+      "2r <= 2^q"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/InfLeOfRightLeInfLeOfLeftLe.lean"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §2.1",
+      "mathlib:IsModularLattice",
+      "gap:grid-lemma-approximately-supermodular"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rZero",
+       "kind": "degenerate",
+       "statement": "For r = 0 both sums are empty and the claim is -2^q (q+1) e <= 0."
+      },
+      {
+       "name": "chainEquality",
+       "kind": "computation",
+       "statement": "In [0,1] with chi = id, Y = (1, 0.5, 0.2), Z = (1, 0.4, 0) both sides equal 1.1."
+      },
+      {
+       "name": "errorNeeded",
+       "kind": "non-example",
+       "statement": "In the subspaces of K^2 with chi = -val^2 (e = 1/2), Y = (K^2, l1, 0), Z = (K^2, l2, 0): left -1/2, right -1, so e = 0 fails while the error 2 suffices."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "IsOnGrid.supConv_apply_grid",
+     "statement": "For a continuous rank lattice and 0 < delta <= R, r = floor(R/delta): filtrations on the grid (delta, R) are finite-step and constant on cells; y * z is on the grid (delta, 2R) with (y*z)_(i delta) = sup_(-r<=j<=r) y_(j delta) inf z_((i-j) delta); integrals of chi with chi(top) = chi(bot) = 0 are delta times grid sums; for finite-step y some offset theta in [0, delta) has int chi(disc y) <= int chi(y); at total rank 1, ||y deg-centred|| <= R.",
+     "hypotheses": [
+      "L a continuous rank lattice",
+      "0 < delta <= R",
+      "chi(top) = chi(bot) = 0 for (c), (d)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/DivRightStep.lean, FH/StepBound.lean, FH/MaxLeRange.lean"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.2",
+      "mathlib:MeasureTheory.exists_le_setAverage",
+      "gap:grid-filtrations-convolution-and-offsets"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "twoLines",
+       "kind": "computation",
+       "statement": "1_l1 * 1_l2 at the grid points is K^2 at 1 and 0 at 2, so it is const_1."
+      },
+      {
+       "name": "chiTopNeeded",
+       "kind": "non-example",
+       "statement": "For chi = 1 the integral diverges while the grid sum is finite."
+      },
+      {
+       "name": "normBound",
+       "kind": "computation",
+       "statement": "For 1_l in K^2 on the grid (1,1), the centred norm is 1/2 <= 1."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "IsOnGrid.integral_halves_add",
+     "statement": "For total rank 1, delta > 0, r >= 1 and w on the grid (delta, 2r delta), the halves u1 = disc(1/2 w), u2 = disc(shift_(delta/2)(1/2 w)) have values w_(2 delta ceil(a/delta)) and w_((2 ceil(a/delta) - 1) delta), lie on the grid (delta, r delta), satisfy int chi(u1) + int chi(u2) = int chi(w) and ||u_k centred|| <= ||(1/2 w) centred|| + delta; for finite-step y, z on the grid (delta, R) with delta <= R, such u has ||u centred||^2 <= (||y c||^2 + ||z c||^2)/2 - d(y c, z c)^2/4 + 3 R delta.",
+     "hypotheses": [
+      "total rank 1",
+      "delta > 0",
+      "r >= 1",
+      "w on the grid (delta, 2 r delta)",
+      "chi(top) = chi(bot) = 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/MaxLeRange.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §7.1",
+      "gap:halving-a-convolution"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant",
+       "kind": "degenerate",
+       "statement": "For w = const_0 both halves are const_0."
+      },
+      {
+       "name": "twoLines",
+       "kind": "computation",
+       "statement": "For w = const_1 = 1_l1 * 1_l2 the halves are const_0 and const_1."
+      },
+      {
+       "name": "bothHalves",
+       "kind": "non-example",
+       "statement": "For w = 1_S on the grid (1,2), u1 = const_0 and u2 = 1_S, so neither half alone carries int chi(w) = chi(S)."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "exists_nearMaximiser_of_midpointConcaveUpTo",
+     "statement": "If Psi on a nonempty set F with pi : F -> X metric is bounded above and for all y, z some u has (Psi y + Psi z)/2 + Lambda d(pi y, pi z)^2/8 - eps <= Psi u (Lambda, eps > 0), then some y has Psi z <= Psi y + eps and Psi z <= Psi y + 4 eps - Lambda d^2/4 for all z; equal values are within 4 sqrt(eps/Lambda); two such near-maximisers of Psi, Psi' with a-Lipschitz difference are within 2a/Lambda + 4 sqrt(eps/Lambda).",
+     "hypotheses": [
+      "F nonempty",
+      "X a metric space",
+      "Lambda > 0",
+      "eps > 0",
+      "Psi bounded above and midpoint-concave up to eps with defect Lambda",
+      "a >= 0 in (c)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/MetricSpaceMemElimFixData.lean"
+     },
+     "prerequisites": [
+      "mathlib:Real.le_sqrt_of_sq_le",
+      "gap:near-maximisers-of-midpoint-concave-functions"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quadratic",
+       "kind": "computation",
+       "statement": "Psi(y) = -Lambda y^2/2 on R is midpoint-concave with equality; the mirror point of a near-maximiser is within 2 sqrt(2 eps/Lambda)."
+      },
+      {
+       "name": "defectNeeded",
+       "kind": "non-example",
+       "statement": "Psi = 0 with Lambda = 0 has all points as maximisers, so Lambda > 0 is required."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "dist_proj_iInter_sq_le_sum",
+     "statement": "In a Hadamard space, d(u, P_K y)^2 <= d(u, P_K u)^2 + d(u, y)^2 and d(p, P_K p) <= d(p, q) + d(q, P_K q); for a family K(J) of closed convex nonempty sets indexed by a family closed under intersections with P_(K(I))(K(J)) inside K(I inter J), d(p, P_(K(J_1 inter ... inter J_m)) p)^2 <= sum_i d(p, P_(K(J_i)) p)^2.",
+     "hypotheses": [
+      "X a Hadamard space",
+      "K(J) closed convex nonempty",
+      "P_(K(I))(K(J)) subset K(I inter J)",
+      "m >= 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CG/DistLePow.lean"
+     },
+     "prerequisites": [
+      "roadmap:CATZeroSpaces §1.1",
+      "roadmap:CATZeroSpaces §1.3",
+      "roadmap:CATZeroSpaces §3.3",
+      "gap:compatible-projections-in-hadamard-spaces"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coordinateSubspaces",
+       "kind": "computation",
+       "statement": "Coordinate subspaces of R^3 at p = (1,1,1), I = {1,2}, J = {2,3}: 2 <= 1 + 1, equality."
+      },
+      {
+       "name": "compatibilityNeeded",
+       "kind": "non-example",
+       "statement": "Two lines at angle theta < pi/2 with K(I inter J) = {0}: |p|^2 > 2 |p|^2 sin^2(theta/2)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Degree defects of matrices",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.rationalDegreeDefect",
+     "statement": "delta(S, t) = deg S - deg(S inter ker t) - deg(tS) + gdef(t, S) for integer t and step-generated S; delta_Q(S, t) = delta(S, den(t) t) - rank(tS) log den(t). Denominators may be any q with q t integral; scaling, unit, zero image, restriction, direct sums, coordinates, G-invariance, the determinant law and the cocycle identity hold, and delta(S, t) = deg S - deg(tS) when st = 1.",
+     "hypotheses": [
+      "deg an Arakelov degree on an arithmetic Gaussian geometry",
+      "S step-generated",
+      "t rational"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/ScalarColumnImage.lean, MDD/AddBound.lean, MDD/KerCongr.lean, MDD/LogSum.lean"
+     },
+     "prerequisites": [
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §1.4",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.2",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.3",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.3",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "mathlib:Rat.den",
+      "mathlib:Matrix.det"
+     ],
+     "api": [
+      {
+       "name": "rationalDegreeDefect_eq_of_smul_integral",
+       "role": "denominators",
+       "statement": "delta_Q(S, t) = delta(S, q t) - rank(tS) log |q| for every integer q != 0 with q t integral."
+      },
+      {
+       "name": "rationalDegreeDefect_smul",
+       "role": "scaling",
+       "statement": "delta_Q(S, q t) = delta_Q(S, t) + rank(tS) log |q| for rational q != 0."
+      },
+      {
+       "name": "rationalDegreeDefect_cocycle",
+       "role": "cocycle",
+       "statement": "delta_Q(S, s t) + delta_Q(S inter ker(st), t) = delta_Q(S, t) + delta_Q(tS, s)."
+      },
+      {
+       "name": "rationalDegreeDefect_mul_det",
+       "role": "determinant",
+       "statement": "delta_Q(S, p t) = delta_Q(S, t) + log |det p| if tS = W^kappa and det p != 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "scalar",
+       "kind": "computation",
+       "statement": "delta(W, (q)) = log |q|; delta_Q(W, (1/2)) = -log 2."
+      },
+      {
+       "name": "line",
+       "kind": "compatibility",
+       "statement": "delta(W, (q,1)^T) = -deg(L_q), within 2 log 2 of log |q| by the estimate for lines."
+      },
+      {
+       "name": "determinantSign",
+       "kind": "non-example",
+       "statement": "delta_Q(W^2, diag(2,1)) = log 2; the law with -log |det p| would give -log 2."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.degreeDefect_le_of_injective",
+     "statement": "delta(S, g) <= rank S log max(g) + cost(g) for g injective on integer vectors; delta(X, pr) and delta(X, [0|1]) are at most card log 2; for rational left-invertible t with entries <= N > 0, delta_Q(S, t) <= rank S log N + cost(t) <= rank S log N + lambda(card iota + card kappa).",
+     "hypotheses": [
+      "g integer, injective on integer vectors",
+      "X in Sub(iota + kappa) step-generated",
+      "t rational with a rational left inverse, entries <= N, N > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/DegBound2.lean, FH/Swap.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.2",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scalar",
+       "kind": "computation",
+       "statement": "For g = (q): log|q| <= log|q| + log 2."
+      },
+      {
+       "name": "line",
+       "kind": "compatibility",
+       "statement": "For X = L_q the projection bound is the upper estimate for lines, deg(L_q) <= -log|q| + 2 log 2."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.rationalDegreeDefect_le_of_entries_le",
+     "statement": "If |t_ki| <= N for N > 0 then delta_Q(S, t) <= rank(tS) log N + 2 lambda(card iota + card kappa); if s t = c 1 with c != 0 and |s_ik| <= M, M > 0, then rank S log(|c|/M) - 2 lambda(card iota + card kappa) <= delta_Q(S, t).",
+     "hypotheses": [
+      "t rational kappa x iota",
+      "N > 0",
+      "s rational iota x kappa with st = c 1, c != 0",
+      "|s_ik| <= M, M > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/AddBound.lean, MDD/DegBound2.lean, MDD/Matrix.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "mathlib:Matrix.fromRows"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scalars",
+       "kind": "computation",
+       "statement": "For t = (q), s = (1), c = q, M = 1 both bounds are sharp up to 2 lambda(2)."
+      },
+      {
+       "name": "boundOnLeftInverse",
+       "kind": "non-example",
+       "statement": "Bounding the entries of t instead of s (t = (1/q), M = 1/q) would claim rank S log q - 2 lambda(2) <= -rank S log q, false at S = W for q > 16."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.rationalDegreeDefect_fromCols_le",
+     "statement": "Column joins: if t'S' subset tS then delta_Q(S + S', [t|t']) + delta_Q(K, [0|1]) = delta_Q(S, t). Comparison: if |g_ij| <= N, gS' subset S, t' = t g on S' and t'S' = tS then delta_Q(S', t') <= delta_Q(S, t) + rank(tS) log N + 2 lambda(card iota + card iota'). Raising: if t'S' subset tS and |x| >= 1 then delta_Q(S + S', [t | x t']) <= delta_Q(S + S', [t|t']) + rank S' log|x| + lambda(card iota + card iota').",
+     "hypotheses": [
+      "S, S' step-generated",
+      "t, t' rational",
+      "K = (S + S') inter ker[t|t']",
+      "N > 0",
+      "|x| >= 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/AddBound.lean, MDD/FromColsHS.lean, FH/Swap.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §1.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §1.2",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §1.4",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.2",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.3",
+      "roadmap:ArithmeticGaussianGeometriesPartII §3.2",
+      "roadmap:ArithmeticGaussianGeometries §2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "mathlib:Matrix.fromCols"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "noSecondBlock",
+       "kind": "degenerate",
+       "statement": "For S' = 0 the column-join identity reduces to restriction and the coordinate law."
+      },
+      {
+       "name": "lines",
+       "kind": "compatibility",
+       "statement": "For S = S' = W, t = t' = (1), x = q, both sides of the raising bound meet at log|q| + 2 log 2 through the estimate for lines."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.deg_add_deg_add_joinDefect_le",
+     "statement": "deg S + deg S' + jdef(S, S') - card iota log 24 <= deg(S + S') + deg(S inter S'); hence with 4 card iota.",
+     "hypotheses": [
+      "S, S' step-generated in Sub(iota)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/DegBound2.lean, MDD/AddBound.lean"
+     },
+     "prerequisites": [
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §1.4",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equal",
+       "kind": "degenerate",
+       "statement": "For S = S' the claim is 2 deg S - card iota log 24 <= 2 deg S."
+      },
+      {
+       "name": "joinDefect",
+       "kind": "computation",
+       "statement": "For W + 0 and (1, l) W: deg((1,l)W) + log l - 2 log 24 <= 0 holds by the estimate for lines."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.abs_degreeDefect_linearForm_sub_le",
+     "statement": "For e in N, nonzero p in Z^2 and step-generated S on e coordinates, |delta(S, m_p) - rank S ht p| <= 2 lambda(2e + 1), where m_p is multiplication by p2 X - p1.",
+     "hypotheses": [
+      "p != 0",
+      "S step-generated"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/AddBound.lean, MDD/Matrix.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.3",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coordinate",
+       "kind": "computation",
+       "statement": "p = (0,1), e = 1: m_p = (0,1)^T, delta = 0 = rank S ht p."
+      },
+      {
+       "name": "commonFactor",
+       "kind": "characterisation",
+       "statement": "m_(2p) = 2 m_p shifts delta and rank S ht p by rank S log 2 alike; no coprimality is needed."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.rationalDegreeDefect_rowTower_le",
+     "statement": "Step lemma: with |g_ij| <= 1, gV subset S and |x| >= 1, delta_Q(S + V, [t | x (t g)]) <= delta_Q(S, t) + rank V log|x| + 3 lambda(2 card iota + card iota'). Tower: delta_Q(prod_(i<=n) U_i, (r_0 ... r_n)) <= rank U_0 log|r_0| + (sum_(1<=i<=n) rank U_i) log|x| + 3n lambda(2n+1) for decreasing U_i and r_i = x^i r_0. For fsg z with integer steps within R: delta_Q(S0(z,R), t_R(x)) <= m(z) log|x| + 120 R^2 log(2R); the source's 4 lambda and 160 R^2 are consequences.",
+     "hypotheses": [
+      "g rational with entries <= 1",
+      "gV subset S",
+      "|x| >= 1",
+      "U_0 >= U_1 >= ... step-generated",
+      "r_0 != 0",
+      "z fsg with integer steps within R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/Row.lean, MDD/FromColsHS.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coefficientSharp",
+       "kind": "computation",
+       "statement": "For S = V = W, t = g = (1), x = q the left side is at least log|q| - 2 log 2, so the coefficient rank V of log|x| cannot be lowered."
+      },
+      {
+       "name": "rZero",
+       "kind": "degenerate",
+       "statement": "z = const_0, R = 0: both sides are 0."
+      },
+      {
+       "name": "oneStep",
+       "kind": "computation",
+       "statement": "For z = 1_U, m(1_U) = rank U = sum_(-1<i<=1) rank z_i - 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Filtration heights and changes of integral structure",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.filtrationHeight",
+     "statement": "D(y) = - int deg(y_a) da for fsg y; D = -ID_deg, D >= 0, D(const_c) = 0, invariant under shifts and G, homogeneous under dilations, D(1_S) = -deg S, decreasing under truncation, and some offset makes the discretisation no larger; for integer steps within R, D(y) = - sum_(-R<i<=R) deg(y_i).",
+     "hypotheses": [
+      "y fsg"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/ScalarColumnImage.lean, FH/MvPolynomialLog.lean, FH/StepBound.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.2",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1"
+     ],
+     "api": [
+      {
+       "name": "filtrationHeight_nonneg",
+       "role": "sign",
+       "statement": "0 <= D(y)."
+      },
+      {
+       "name": "filtrationHeight_oneStep",
+       "role": "evaluation",
+       "statement": "D(1_S) = -deg S."
+      },
+      {
+       "name": "filtrationHeight_truncate_le",
+       "role": "monotonicity",
+       "statement": "D(trunc_A y) <= D(y) for A >= 0."
+      },
+      {
+       "name": "exists_filtrationHeight_disc_le",
+       "role": "discretisation",
+       "statement": "Some theta in [0, delta) has D(disc_(delta,theta) y) <= D(y)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "D(1_W) = D(const_1) = 0; D(1_U) = -deg U in [0, h(rank U)] for a step subspace."
+      },
+      {
+       "name": "dilationZero",
+       "kind": "degenerate",
+       "statement": "0 y = const_0 and D(const_0) = 0."
+      },
+      {
+       "name": "truncationLowers",
+       "kind": "computation",
+       "statement": "For y = 1_U with deg U < 0, D(trunc_(1/2) y) = -deg(U)/2 < D(y)."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "IsSaturatedRealisation.localHeight_le_add_imageDefect",
+     "statement": "For a saturated realisation r of a mass-one system in a closed system over A and a one-coordinate lattice n, h_r(S, n) = h(r S, n) is additive on direct sums and products, h_r(0, n) = 0, h_r(W^iota, n) = card iota ind n; h_r(S, n) <= h_r(S inter ker t, n) + h_r(tS, n) + ldef_r(t, S); h_r(S) + h_r(S') - jdef_r(S, S') <= h_r(S + S') + h_r(S inter S'); and h_r(g S, a_g n) = h_r(S, n) for compatible actions.",
+     "hypotheses": [
+      "A a commutative ring",
+      "M of mass 1 read over A",
+      "T a closed system over A",
+      "r a saturated realisation",
+      "n a one-coordinate lattice"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/BoundedDegree.lean, FH/MvPolynomialLog.lean"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticGaussianGeometriesPartII §1.1",
+      "roadmap:ArithmeticGaussianGeometries §2.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unitLattice",
+       "kind": "computation",
+       "statement": "h_r(W, shift_c o) = c, so h_r(W, n) = 0 needs ind n = 0."
+      },
+      {
+       "name": "identityAndZero",
+       "kind": "degenerate",
+       "statement": "t = 1 and t = 0 give equalities in (b)."
+      },
+      {
+       "name": "nested",
+       "kind": "degenerate",
+       "statement": "S subset S' gives equality in (c)."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.changedDeg",
+     "statement": "A change of integral structure nu is a finite set of primes and points n_l in X_l of index 0; deg_nu(S) = deg S + sum_(l in supp) log l h_(r_l)(S, n_l) and D_nu(y) = D(y) - sum_(l in supp) log l b^l_y(n_l); D_nu = - int deg_nu, deg_nu is additive with deg_nu(0) = deg_nu(W^iota) = 0, and the trivial change gives deg and D.",
+     "hypotheses": [
+      "nu a change of integral structure",
+      "S step-generated",
+      "y fsg"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/ScalarColumnImage.lean, FH/MvPolynomialLog.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.1",
+      "target:3.2",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.5"
+     ],
+     "api": [
+      {
+       "name": "changedFiltrationHeight_eq_neg_integral",
+       "role": "integral formula",
+       "statement": "D_nu(y) = - int deg_nu(y_a) da."
+      },
+      {
+       "name": "changedDeg_directSum",
+       "role": "additivity",
+       "statement": "deg_nu(S + S') = deg_nu S + deg_nu S'."
+      },
+      {
+       "name": "changedDeg_trivial",
+       "role": "normalisation",
+       "statement": "For the trivial change deg_nu = deg and D_nu = D."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "The trivial change gives back deg and D."
+      },
+      {
+       "name": "indexZeroNeeded",
+       "kind": "non-example",
+       "statement": "A point shift_c(o_l) with c != 0 would give deg_nu(W) = c log l != 0 and break the integral formula on a <= 0."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.changedDeg_image_le_degreeDefect",
+     "statement": "For integer t and a finite set s of primes disjoint from supp nu: deg_nu S - deg_nu(S inter ker t) - deg_nu(tS) + sum_(l in s) log l ldef_l(t, S) <= delta(S, t); deg_(g nu)(g S) = deg_nu S and D_(g nu)(g y) = D_nu(y); -D_nu(y) <= (sum log l d(n_l, o_l)) ||y centred||; and the difference D - D_nu is Lipschitz in y centred with that constant.",
+     "hypotheses": [
+      "t integer",
+      "s finite, disjoint from supp nu",
+      "g in G",
+      "y, z fsg"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/MvPolynomialLog.lean, FH/PsiLeSupp.lean, FH/BoundedDegree.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.3",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "For the trivial change (a) is sum_(l in s) log l ldef_l <= gdef and (c) is -D(y) <= 0."
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "For y = const_c both sides of (c) vanish."
+      },
+      {
+       "name": "shifts",
+       "kind": "degenerate",
+       "statement": "For z = shift_c y both sides of (d) vanish."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Preimages",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.changedDeg_preimage_ge",
+     "statement": "For step-generated Lambda in Sub(kappa), integer t with entries <= N, N >= 1, E = [t | -1], X = W^iota + Lambda, a change nu and s disjoint from supp nu: deg_nu(Lambda) - deg_nu(t W^iota + Lambda) + sum_(l in s) log l ldef_l(E, X) - card kappa log N - 3 lambda(card iota + 2 card kappa) <= deg_nu(t^(-1) Lambda).",
+     "hypotheses": [
+      "Lambda step-generated",
+      "|t_ki| <= N, N >= 1",
+      "s disjoint from supp nu"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/Swap.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:3.3",
+      "target:3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "wholeSpace",
+       "kind": "degenerate",
+       "statement": "Lambda = W^kappa: the claim reads -card kappa log N - 3 lambda <= 0."
+      },
+      {
+       "name": "zeroMap",
+       "kind": "degenerate",
+       "statement": "t = 0: every deg_nu term cancels and ldef_l([0|-1], X) = 0."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsResidueData.rank_preimage_sub_le_imageDefect",
+     "statement": "For every prime P: rank(tbar^(-1) red_P(Lambda)) - rank(t^(-1) Lambda) <= ldef_P(E, W^iota + Lambda).",
+     "hypotheses": [
+      "Lambda step-generated",
+      "t integer",
+      "P prime"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/PowLeAdd.lean"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticGaussianGeometriesPartII §4.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivialCases",
+       "kind": "degenerate",
+       "statement": "t = 0 or Lambda = W^kappa: both preimages are W^iota."
+      },
+      {
+       "name": "jump",
+       "kind": "computation",
+       "statement": "Lambda = 0, t = (q) with P | q: left side 1, right side v_P(q) >= 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The Gaussian step estimate",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "sum_le_integral_add_of_unimodal",
+     "statement": "For integrable f >= 0 increasing on (-inf, m] and decreasing on [m, inf): delta sum_k f(theta + k delta) <= int f + delta f(m).",
+     "hypotheses": [
+      "f integrable, nonnegative and unimodal with peak m",
+      "delta > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LDP/PrimeWeightedDegrees/HpSumLeSum2.lean (coarser bound)"
+     },
+     "prerequisites": [
+      "mathlib:MonotoneOn.sum_le_integral",
+      "mathlib:AntitoneOn.sum_le_integral"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "extraTermNeeded",
+       "kind": "non-example",
+       "statement": "A tent of height 1 and width eta: the sum is 1 while int f = eta/2."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.filtrationHeight_gaussianStep_le",
+     "statement": "For finitely supported x, delta > 0, theta and A >= 0, T = trunc_A(disc_(delta,theta)(F x)) is fsg and D(T) <= kappa ||x|| + delta log 2 with kappa = int h(P(Z >= u)) du; log 2 <= kappa <= 2 log 2 + 4 sqrt 3, so D(T) <= C(||x|| + delta) for every C >= kappa, in particular C >= (3 + 4 sqrt 3) pi.",
+     "hypotheses": [
+      "x finitely supported",
+      "delta > 0",
+      "A >= 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/ScalarColumnImage.lean, FH/GaussianReal.lean, LDP/PrimeWeightedDegrees/HpSumLeSum2.lean, BSF/DoubleFactorialLePow.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:5.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.2",
+      "roadmap:EntropyProfilesAndGaussianModels §4.1",
+      "roadmap:EntropyProfilesAndGaussianModels §4.3",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "mathlib:ProbabilityTheory.gaussianReal",
+      "mathlib:Real.binEntropy",
+      "mathlib:Real.binEntropy_strictMonoOn",
+      "mathlib:Real.binEntropy_strictAntiOn",
+      "mathlib:Real.binEntropy_one_sub",
+      "mathlib:Real.binEntropy_le_log_two",
+      "mathlib:MeasureTheory.mul_meas_ge_le_integral_of_nonneg",
+      "tauceti:TauCeti.Probability.integral_sub_pow_four_gaussianReal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degenerate",
+       "kind": "degenerate",
+       "statement": "x = zero or A = 0 give T = const_0 and D(T) = 0."
+      },
+      {
+       "name": "kappaValue",
+       "kind": "computation",
+       "statement": "kappa = 1.806..., inside [log 2, 8.31]."
+      },
+      {
+       "name": "scaling",
+       "kind": "characterisation",
+       "statement": "Doubling ||x|| doubles the main term kappa ||x|| and leaves delta log 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "The box-sum inequality",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.boxDefect",
+     "statement": "iota_l(c) = inf over finite s of rel_l(r_l((y box z)_c), sup_(a in s) r_l(y_a inter z_(c-a))) and sci_l(y, z) = int iota_l. On grid filtrations iota_l is constant on cells with the grid join, valued pairs (S, (K_l)) form a sublattice of Sub(1) x prod_l C_l(1) through the identity rel(r(S+S'), K+K') + rel(r(S inter S'), K inter K') = rel(r S, K) + rel(r S', K') + jdef_l(S, S'), sum_l log l sci_l < inf, and sci is shift-invariant and homogeneous.",
+     "hypotheses": [
+      "y, z fsg on the grid (delta, R) for (a), (c)",
+      "K subset r_l(S), K' subset r_l(S') closed"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/ScalarColumnImage.lean, MDD/DivRightStep.lean, MDD/WordSupInfLeAssocOfLe.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §1.2",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §1.4",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.1",
+      "roadmap:ArithmeticGaussianGeometries §2.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "mathlib:IsModularLattice"
+     ],
+     "api": [
+      {
+       "name": "boxDefect_eq_grid_sum",
+       "role": "evaluation",
+       "statement": "sci_l(y, z) = delta sum_(-2r<i<=2r) iota_l(i delta) on the grid (delta, R)."
+      },
+      {
+       "name": "summable_log_mul_boxDefect",
+       "role": "finiteness",
+       "statement": "sum_l log l sci_l(y, z) < infinity on grid filtrations."
+      },
+      {
+       "name": "boxDefect_smul",
+       "role": "homogeneity",
+       "statement": "sci_l(xi y, xi z) = xi sci_l(y, z)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "degenerate",
+       "statement": "sci_l(const_0, const_0) = 0."
+      },
+      {
+       "name": "nestedPairs",
+       "kind": "degenerate",
+       "statement": "S subset S' with K = r(S), K' = r(S'): every term of the identity is 0."
+      },
+      {
+       "name": "exactRealisation",
+       "kind": "characterisation",
+       "statement": "If r_l(S + S') = r_l(S) + r_l(S'), then sci_l = 0."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.integral_add_boxDefect_le_of_supermodularUpTo",
+     "statement": "If chi(0) = 0, |w_l| <= c' log l, e >= 0 and chi(S) + chi(S') + sum_l w_l jdef_l(S, S') - e <= chi(S + S') + chi(S inter S') for step-generated S, S', then for fsg y, z on the grid (delta, R): delta sum (chi(y_(i delta)) + chi(z_(i delta))) + sum_l w_l sci_l(y, z) - 24 R log(2R/delta) e <= delta sum chi((y box z)_(i delta)); if also chi(W) = 0, the same with integrals.",
+     "hypotheses": [
+      "0 < delta <= R",
+      "y, z fsg on the grid (delta, R)",
+      "chi(0) = 0",
+      "|w_l| <= c' log l",
+      "e >= 0",
+      "approximate supermodularity hypothesis",
+      "chi(W) = 0 for (b)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/WordSupInfLeAssocOfLe.lean, MDD/MulLeLog.lean, FH/StepBound.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:6.1",
+      "roadmap:ArithmeticGaussianGeometries §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "degenerate",
+       "statement": "y = z = const_0: the claim is -24 R log(2R/delta) e <= 0."
+      },
+      {
+       "name": "oneCell",
+       "kind": "computation",
+       "statement": "R = delta: the error is 24 delta log 2 e."
+      },
+      {
+       "name": "exact",
+       "kind": "compatibility",
+       "statement": "e = 0, w = 0: (b) is ContinuousRankLatticesAndFiltrations 8.2 on grid filtrations."
+      },
+      {
+       "name": "chiWNeeded",
+       "kind": "non-example",
+       "statement": "chi = 1 off 0 (e = 1, w = 0) satisfies (a) but the integrals of (b) diverge."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.filtrationHeight_box_add_boxDefect_le",
+     "statement": "For fsg y, z on the grid (delta, R) and C >= 24 log 24: D(y box z) + sum_l log l sci_l(y, z) <= D(y) + D(z) + C R log(2R/delta); in particular for C >= 96.",
+     "hypotheses": [
+      "0 < delta <= R",
+      "y, z fsg on the grid (delta, R)",
+      "C >= 24 log 24"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LDP/PrimeWeightedDegrees/HpSumLeSum2.lean"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:3.1",
+      "target:6.2",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "oneCell",
+       "kind": "computation",
+       "statement": "R = delta gives the error C delta log 2."
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "24 log 24 = 76.27 < 96."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "IsSaturatedRealisation.pairing_add_pairing_sub_boxDefect_le",
+     "statement": "One prime: for a saturated realisation r with the place of B = X, a sublattice P with finite join defects containing 0 and W, finite-step y, z on the grid (delta, R) with values in P and n of index 0: b_y(n) + b_z(n) - sci_r(y, z) <= b_(y box z)(n). Changed structures: D_nu(y box z) <= D_nu(y) + D_nu(z) + C R log(2R/delta) for C >= 24 log 24.",
+     "hypotheses": [
+      "r saturated realisation of a mass-one system in a closed system over A",
+      "P sublattice with jdef_r finite",
+      "ind n = 0",
+      "nu a change of integral structure",
+      "C >= 24 log 24"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/MvPolynomialLog.lean, MDD/DivRightStep.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:3.2",
+      "target:3.3",
+      "target:6.1",
+      "target:6.2",
+      "target:6.3",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exactRealisation",
+       "kind": "characterisation",
+       "statement": "If r(S + S') = r(S) + r(S') on P, sci_r = 0 and (a) is superadditivity of the pairing."
+      },
+      {
+       "name": "trivialChange",
+       "kind": "degenerate",
+       "statement": "For the trivial change (b) is 6.3 without its box defects."
+      },
+      {
+       "name": "constants",
+       "kind": "degenerate",
+       "statement": "y = const_0: b_y = 0 and y box z = z."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "The invariance estimate",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "Alphabet.coordinateFixSubgroup.proj_fixedPoints_mem_inter",
+     "statement": "Fix(I) = {g in G : g(omega) agrees with omega on I} is a subgroup, Fix(empty) = G, Fix antitone in I. For an isometric action of G on a Hadamard space with a fixed point, on a rich alphabet the projection onto X^(Fix I) maps X^(Fix J) into X^(Fix(I inter J)); hence X_I inter X_J = X_(I inter J) and d(p, P_(J_1 inter ... inter J_m) p)^2 <= sum_i d(p, P_(J_i) p)^2; and an orbit radius rho bounds d(p, P_I p).",
+     "hypotheses": [
+      "a rich coordinate alphabet",
+      "G acts by isometries on a Hadamard space with a fixed point",
+      "I, J finite"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/AIdentity.lean, PP/MvPolynomialIffMatrix.lean, PP/RenamingGroup.lean, CG/DistLePow.lean"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "roadmap:EntropyProfilesAndGaussianModels §1.1",
+      "roadmap:EntropyProfilesAndGaussianModels §2.1",
+      "roadmap:EntropyProfilesAndGaussianModels §2.2",
+      "roadmap:EntropyProfilesAndGaussianModels §2.4",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §2.3",
+      "mathlib:Subgroup"
+     ],
+     "api": [
+      {
+       "name": "coordinateFixSubgroup",
+       "role": "definition",
+       "statement": "Fix(I), the renamings that keep the coordinates of I."
+      },
+      {
+       "name": "coordinateFixSubgroup_antitone",
+       "role": "monotonicity",
+       "statement": "I subset J implies Fix(J) <= Fix(I)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "binary",
+       "kind": "computation",
+       "statement": "On the binary alphabet Fix({0}) contains the flip of coordinate 1 and not that of coordinate 0."
+      },
+      {
+       "name": "disjoint",
+       "kind": "characterisation",
+       "statement": "For I inter J empty, X_I inter X_J is the fixed set of G."
+      },
+      {
+       "name": "trivialAction",
+       "kind": "degenerate",
+       "statement": "For the trivial action every P_I is the identity."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.exists_midpoint_changedHeight",
+     "statement": "For nu, delta > 0, r >= 1, R = r delta, Lambda >= 0, C >= 24 log 24 and F the fsg filtrations on the grid (delta, R), Psi = -D_nu - (Lambda/2) ||(.) centred||^2: F contains const_0, is G-stable, and every y, z in F have u in F with (Psi y + Psi z)/2 + Lambda d(y c, z c)^2/8 - eps0 <= Psi u, eps0 = C R log(2r)/2 + (3/2) Lambda R delta.",
+     "hypotheses": [
+      "nu a change",
+      "delta > 0",
+      "r >= 1",
+      "Lambda >= 0",
+      "C >= 24 log 24"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/MaxLeRange.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:3.3",
+      "target:6.4",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "degenerate",
+       "statement": "y = z = const_0: the claim is -eps0 <= 0."
+      },
+      {
+       "name": "trivialChange",
+       "kind": "compatibility",
+       "statement": "Trivial change and Lambda = 0: the claim follows from 6.3 and the halving identity."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.neg_changedHeight_le_core",
+     "statement": "With B >= 1, pairwise disjoint I_i, nu with n_l fixed by Fix(I_c(l)) and class sizes <= a, delta, Lambda, eps > 0, r >= 1, C >= 24 log 24 and eps >= C R log(2r)/2 + (3/2) Lambda R delta: every fsg z on the grid (delta, r delta) has t >= 0 with t^2 <= B (2a/Lambda + 8 sqrt(eps/Lambda))^2 and -D_nu(z) <= (Lambda/2)||z c||^2 + eps + B a t.",
+     "hypotheses": [
+      "rich alphabet with constant invariant filtrations",
+      "B >= 1",
+      "I_i pairwise disjoint",
+      "(i') and (ii)",
+      "eps large enough"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/PsiLeSupp.lean, FH/MetricSpaceMemElimFixData.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.5",
+      "target:3.4",
+      "target:7.1",
+      "target:7.2",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivialChange",
+       "kind": "degenerate",
+       "statement": "a = 0, t = 0: the claim follows from D >= 0."
+      },
+      {
+       "name": "oneClass",
+       "kind": "degenerate",
+       "statement": "B = 1: the neighbour step compares with the G-invariant near-maximiser."
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.neg_changedHeight_le_invariance",
+     "statement": "With B in N, pairwise disjoint finite I_i, g in G, nu, c, a satisfying (i) (g h g^(-1)) n_l = n_l for h in Fix(I_c(l)) and (ii) class sizes <= a, C0 >= 24 log 24 and C >= 18 C0 + 33: for every R and fsg y with integer steps within R, -D_nu(y) <= 3 B^(3/4) a ||y c|| + C B^(3/2) R log(2 + R B a); hence with 5 for C >= 1761.",
+     "hypotheses": [
+      "rich alphabet with constant invariant filtrations",
+      "I_i pairwise disjoint",
+      "(i), (ii)",
+      "C >= 18 C0 + 33 with C0 >= 24 log 24"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LDP/PrimeWeightedDegrees/ArithmeticBox2.lean, MDD/ScalarColumnImage.lean, PP/RenamingGroup.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.4",
+      "target:7.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "smallCases",
+       "kind": "degenerate",
+       "statement": "B = 1 with a <= 1, or R = 0: the bound follows from 3.4(c) and ||y c|| <= R."
+      },
+      {
+       "name": "improvement",
+       "kind": "computation",
+       "statement": "The main term 3 B^(3/4) a ||y c|| beats B a ||y c|| only for B > 81 (B > 625 with 5)."
+      },
+      {
+       "name": "trivialChange",
+       "kind": "degenerate",
+       "statement": "Left side -D(y) <= 0 <= right side."
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "18 * 24 log 24 + 33 = 1405.9 < 1761."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "The asymptotic place",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "construction",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.wordFunctional",
+     "statement": "Words (m_J, S_J, t_J) with m_J^3 <= c s_J and entries <= exp(c s_J) along U, s_J = lam_J log u_J, ordered by controlled comparison matrices, shifted by e_J(theta), with base word (1, W, (1)), and r_phi(v, l) = card rho phi + lim_U delta_Q(X_J, T_J)/s_J form a shift-preorder functional over Z, invariant under sequences of renamings.",
+     "hypotheses": [
+      "U an ultrafilter on N finer than the cofinite filter",
+      "lam_J -> infinity",
+      "lam_J^2 <= c0 log u_J eventually"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LDP/WordMatrices/WordDiag.lean, LDP/WordMatrices/ExpNonnegHalfPos.lean, LDP/WordMatrices/SignIdentityWittVectorCondition.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:2.3",
+      "target:2.4",
+      "roadmap:RealisationOfMatrixRankFunctionals §9.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.3",
+      "mathlib:Ultrafilter",
+      "mathlib:Filter.Tendsto"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "baseWord",
+       "kind": "computation",
+       "statement": "r_phi((1), (o)) = max(0, phi), the model value of RealisationOfMatrixRankFunctionals 9.1."
+      },
+      {
+       "name": "kappaEmpty",
+       "kind": "degenerate",
+       "statement": "kappa empty: delta_Q(W^rho, e_J(-phi) 1) = -card rho phi s_J + O(1), so r_phi = 0 as (r1) requires."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.exists_asymptoticPlace",
+     "statement": "There are a continuous rank lattice of total rank 1, a place (T, r, B, Lambda) for it, a map cls and a homomorphism mu from sequences in G to isometries of X preserving B and ind and fixing o, such that for admissible sequences pairings, first moments, box sums and distances pass to the limit, ev and b are equivariant, a(y_J, z_J; R'_J, R_J, x_J)/(lam_J^2 log u_J) -> b_(cls y)(ev(xi cls z)), and box deficits pl <= kappa' lam_J^2 log u_J give b_(cls y)(n) + b_(cls z)(n) - kappa' <= b_(cls y box cls z)(n) for n in B of index 0.",
+     "hypotheses": [
+      "the data of 8.1",
+      "admissible sequences with constant c"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/ScalarColumnImage.lean, LDP/FinrankAndSaturationBounds/LamTendstoAtTopMono.lean, LDP/FinrankAndSaturationBounds/IdealInclusionBound.lean, LDP/WordMatrices/Points.lean"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:6.2",
+      "target:6.4",
+      "target:8.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §6.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.5",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §6.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §6.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.5",
+      "roadmap:RealisationOfMatrixRankFunctionalsPartII §4.2",
+      "roadmap:RealisationOfMatrixRankFunctionalsPartII §5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constantSequences",
+       "kind": "degenerate",
+       "statement": "y_J = const_0 for all J gives cls y = const_0."
+      },
+      {
+       "name": "dilations",
+       "kind": "degenerate",
+       "statement": "xi = 1, z = y: (iii) reads 0 -> 0."
+      },
+      {
+       "name": "exactDefects",
+       "kind": "compatibility",
+       "statement": "If every pl(y_J, z_J) <= 0, (vi) is the limit form of 6.4(a)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArakelovDegreesOnArithmeticGaussianGeometries",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§2.1",
+    "§2.2",
+    "§2.3"
+   ],
+   "what": "image and join defects and their global calculus; Arakelov degrees (D1)-(D8), first consequences, the estimate for lines (Checks)"
+  },
+  {
+   "roadmap": "ArithmeticGaussianGeometriesPartII",
+   "sections": [
+    "§1.1",
+    "§3.2",
+    "§4.1",
+    "§5.1",
+    "§5.2",
+    "§5.3"
+   ],
+   "what": "systems read over a ring; the direct-sum law of image defects; residue data; arithmetic Gaussian geometries and their places; equivariance and constant invariant filtrations; product formula and residue laws"
+  },
+  {
+   "roadmap": "ArithmeticGaussianGeometries",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "saturated realisations with meets, kernels and r(W^iota) = o^iota"
+  },
+  {
+   "roadmap": "LatticeSystemsWithRealScalingAndPlaces",
+   "sections": [
+    "§3.3",
+    "§4.1",
+    "§8.1",
+    "§8.2",
+    "§11.4",
+    "§12.2",
+    "§12.3",
+    "§12.4",
+    "§13.1",
+    "§13.2",
+    "§13.3",
+    "§13.5"
+   ],
+   "what": "rank-nullity for nested subspaces, closed systems, actions, places, ev, the pairing b, local heights"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "§2.1",
+    "§3.2",
+    "§3.3",
+    "§4.3",
+    "§4.4",
+    "§5.1",
+    "§7.1",
+    "§7.2",
+    "§8.1",
+    "§9.1",
+    "§9.2",
+    "§9.4",
+    "§10.1",
+    "§10.2",
+    "§10.3",
+    "§11.4",
+    "§11.5"
+   ],
+   "what": "the staircase identity, L2 filtrations and their operations, moments, distance, convolution, integrated degrees, submodule and measured systems, ultraproducts"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartII",
+   "sections": [
+    "§2.1",
+    "§2.3",
+    "§6.2",
+    "§6.3",
+    "§7.1",
+    "§7.2"
+   ],
+   "what": "projections and fixed points in Hadamard spaces, ultralimits, convolution midpoints and the cone theorem"
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModels",
+   "sections": [
+    "§1.1",
+    "§2.1",
+    "§2.2",
+    "§2.4",
+    "§4.1",
+    "§4.3"
+   ],
+   "what": "coordinate alphabets, renamings, finitely supported filtrations"
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModelsPartII",
+   "sections": [
+    "§5.2",
+    "§5.3",
+    "§6.3"
+   ],
+   "what": "the action of G on filtrations, the Gaussian law of steps, the closed-system realisation of a shift-preorder functional"
+  },
+  {
+   "roadmap": "RealisationOfMatrixRankFunctionals",
+   "sections": [
+    "§9.1"
+   ],
+   "what": "shift-preorder functionals"
+  },
+  {
+   "roadmap": "RealisationOfMatrixRankFunctionalsPartII",
+   "sections": [
+    "§4.2",
+    "§5.3"
+   ],
+   "what": "actions from dense generation and symmetries of closed realisations"
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§3.3"
+   ],
+   "what": "Hadamard spaces, the quadrilateral inequality and projections"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "HeightsOfFilteredBinaryForms",
+   "what": "the degree calculus, preimages, the three estimates and the asymptotic place (Layers 2-8)"
+  },
+  {
+   "roadmap": "HeightsOfFilteredBinaryFormsPartII",
+   "what": "the degree calculus, row towers, the three estimates and the asymptotic place (2.7, 5.2, 6.3, 7.4, 8.2)"
+  },
+  {
+   "roadmap": "PrimePowerFiltrationSystemsPartII",
+   "what": "filtration heights (3.1)"
+  },
+  {
+   "roadmap": "RankDimensionComparisonAndPrimeVanishingPartIII",
+   "what": "filtration heights and changed degrees (3.1, 3.3, 3.4)"
+  },
+  {
+   "roadmap": "FrobeniusPrimeSumBoundsFromArithmeticGaussianGeometry",
+   "what": "filtration heights, changes of integral structure, the box-sum inequality and the one-prime forms (3.1-3.4, 6.3, 6.4)"
+  },
+  {
+   "roadmap": "FrobeniusPrimeSumBoundsFromArithmeticGaussianGeometryPartII",
+   "what": "changes of integral structure and the one-prime forms (3.2-3.4, 6.4)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "grid-lemma-approximately-supermodular",
+   "title": "The grid lemma for functions supermodular up to a constant",
+   "neededBy": [
+    "1.1",
+    "6.2",
+    "6.4",
+    "8.2"
+   ],
+   "detail": "ContinuousRankLatticesAndFiltrations 8.2 proves exact superadditivity of integrated degrees for exactly supermodular degrees, but has no version with an error per use of the inequality on two decreasing chains on a grid. That roadmap is still in a pull request, so the lemma is planned here as 1.1, a section of its own.",
+   "needs": "For chi supermodular up to e on a sublattice of a modular lattice, the grid sums of two decreasing chains are bounded by the grid sum of their convolution up to 2^q (q+1) e.",
+   "supplier": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII",
+   "section": "1.1 (a section of its own; belongs with ContinuousRankLatticesAndFiltrations Layer 8: Integrated degrees)"
+  },
+  {
+   "slug": "grid-filtrations-convolution-and-offsets",
+   "title": "Grid filtrations: convolution at grid points, grid sums and averaging over offsets",
+   "neededBy": [
+    "1.2",
+    "1.3",
+    "3.1",
+    "6.1",
+    "6.2"
+   ],
+   "detail": "ContinuousRankLatticesAndFiltrations 3.3 and 7.1 define discretisations and convolution, but give neither the convolution formula at grid points, nor integrals as grid sums, nor an offset at which a discretisation does not increase an integral. That roadmap is still in a pull request, so these are planned here as 1.2, a section of its own.",
+   "needs": "For filtrations on a grid: the convolution formula at grid points, integrals as grid sums, the averaging over offsets and the bound on the centred norm.",
+   "supplier": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII",
+   "section": "1.2 (a section of its own; belongs with ContinuousRankLatticesAndFiltrations Layer 3: Square-integrable filtrations and their operations, and Layer 7: Convolution)"
+  },
+  {
+   "slug": "halving-a-convolution",
+   "title": "Halving a convolution on a grid",
+   "neededBy": [
+    "1.3",
+    "7.2"
+   ],
+   "detail": "ContinuousRankLatticesAndFiltrationsPartII 7.1 shows that half the convolution is a CN midpoint, but does not split it into two grid filtrations whose integrals add up to that of the convolution. That roadmap is still in a pull request, so this is planned here as 1.3, a section of its own.",
+   "needs": "The two halves of a grid convolution, their grid, the additivity of integrals and the bound on their centred norms.",
+   "supplier": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII",
+   "section": "1.3 (a section of its own; belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 7: The cone of L2 filtrations)"
+  },
+  {
+   "slug": "near-maximisers-of-midpoint-concave-functions",
+   "title": "Near-maximisers of approximately midpoint-concave functions",
+   "neededBy": [
+    "1.4",
+    "7.3"
+   ],
+   "detail": "ContinuousRankLatticesAndFiltrationsPartII Layer 2 has projections, barycentres and fixed points, but no statement on near-maximisers of a function that is midpoint-concave up to an error. That roadmap is still in a pull request, so this is planned here as 1.4, a section of its own.",
+   "needs": "Existence of near-maximisers with quadratic decay, and distance bounds between them, for every bounded function midpoint-concave up to eps with defect Lambda.",
+   "supplier": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII",
+   "section": "1.4 (a section of its own; belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 2: Projections, barycentres and fixed points)"
+  },
+  {
+   "slug": "compatible-projections-in-hadamard-spaces",
+   "title": "Projections onto compatible families of convex sets",
+   "neededBy": [
+    "1.5",
+    "7.1",
+    "7.3"
+   ],
+   "detail": "CATZeroSpaces 3.3 and ContinuousRankLatticesAndFiltrationsPartII 2.1 give projections and their limits, but not the bound of the squared distance to an intersection by the sum of squared distances for a compatible family. ContinuousRankLatticesAndFiltrationsPartII is still in a pull request, so this is planned here as 1.5, a section of its own.",
+   "needs": "d(u, P_K y)^2 <= d(u, P_K u)^2 + d(u, y)^2, and the sum bound for families with P_(K(I))(K(J)) inside K(I inter J).",
+   "supplier": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII",
+   "section": "1.5 (a section of its own; belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 2: Projections, barycentres and fixed points)"
+  }
+ ]
+}
