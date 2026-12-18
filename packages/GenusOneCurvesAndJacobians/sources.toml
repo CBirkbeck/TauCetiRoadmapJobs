@@ -129,3 +129,42 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-07"
 cited_for = ["3.4", "4.3"]
+
+[[source]]
+id = "BH"
+authors = "Manjul Bhargava, Wei Ho"
+title = "Coregular spaces and genus one curves"
+year = 2013
+doi = "10.4310/CJM.2016.v4.n1.a1"
+arxiv = "1306.4424v1"
+locator_scheme = "theorem"
+locator = "Theorems 4.1, 4.5, 4.11 and 4.14"
+url = "https://arxiv.org/abs/1306.4424v1"
+fetched_from = "https://arxiv.org/pdf/1306.4424v1"
+fetched_at = "2026-12-18T02:24:14Z"
+sha256 = "67c56b274b9676a186d18783482a3d455ab7e9022928ad9812cc58c7efb668ae"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["3.6"]
+
+[[source]]
+id = "CFONSS1"
+authors = "John Cremona, Tom Fisher, Cathy O'Neil, Denis Simon, Michael Stoll"
+title = "Explicit n-descent on elliptic curves, I. Algebra"
+year = 2006
+venue = "J. reine angew. Math. 615, 121-155 (2008)"
+doi = "10.1515/CRELLE.2008.012"
+arxiv = "math/0606580v1"
+locator_scheme = "theorem"
+locator = "Lemma 1.8"
+url = "https://arxiv.org/abs/math/0606580v1"
+fetched_from = "https://arxiv.org/pdf/math/0606580v1"
+fetched_at = "2026-12-18T02:30:14Z"
+sha256 = "86f5b9a156c9afffdb3434670012b48bbfdb058ca22f4b2fefac493d5d7d1e01"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["3.6"]
