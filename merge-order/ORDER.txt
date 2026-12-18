@@ -507,3 +507,4 @@ ArithmeticGaussianGeometries
 ArithmeticGaussianGeometriesPartII
 EntireCurvesAndGeneralTypePartII
 EntireCurvesAndGeneralTypePartIII
+EntireCurvesAndGeneralTypePartIV
