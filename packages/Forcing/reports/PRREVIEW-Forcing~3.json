@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-Forcing~3",
+  "head": "c77810d1df43b4f254d88f3e45b59dbac20be18a",
+  "pr": 7225,
+  "folder": "Forcing",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 7 changed lines since f50dae0. Checked: the new scope paragraph against the TransitiveModelsAndAbsoluteness README (8 citations resolved) and against the pinned Tau Ceti; IsDeltaZero, realize_val_comp, truth_eq_ite_of_isDeltaZero, Language.set, Theory.zfc, instStructureCoe opened. R01 (P2): the paragraph gives absoluteness to TransitiveModelsAndAbsoluteness, whose scope gives bounded formulas and their absoluteness for transitive sets back to Forcing Layer 4 item 1, which does not state them. Record check: 10 layers at merge base and head, none removed. Seeded sample empty (targets are list items); no source cited by the change. Dependency check 0 problems; Suggested.lean unchanged, elaborates with 20 sorry warnings only. One form check (targets as list items) kept as an untouched-text format note.",
+  "text": "dbb8091b6a37d029",
+  "supplier_gaps": "add"
+ }
+}
