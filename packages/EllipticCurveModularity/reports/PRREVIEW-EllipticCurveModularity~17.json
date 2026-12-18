@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularity~17",
+  "head": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+  "pr": 4629,
+  "folder": "EllipticCurveModularity",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 22 changed lines since 161049f: the README sentence on the definitions of Suggested.lean and the six Lean statements restated on the pinned WeierstrassCurve.IsNewformOf (previous C01 repaired; previous N01, N02 carried as format notes). Opened the pinned Tau Ceti module and Mathlib's LFunction; Suggested.lean elaborates with 12 sorry warnings only; dependency check 0 problems; all automatic checks passed. Title and description checked against the head (entry for this roadmap, merge base, count of changed READMEs, the reported cycle); the check_sections counts and the description past the cut were not verified. Scope checked in full (the previous report had no Scope line). No seeded-sample target lies in the changed passages.",
+  "text": "89095ce21ca1465f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+   "head": "f08a4f25d7526129256dc1d6793fe4eeb6ff2c9d",
+   "findings": 1,
+   "lines": 17,
+   "folders": [
+    "EllipticCurveModularity"
+   ],
+   "corrections": true
+  }
+ }
+}
