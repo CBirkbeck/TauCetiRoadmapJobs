@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~27",
+  "head": "032c14c52847ffc05d9bfc861143cd6ba1855801",
+  "pr": 7222,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 13 changed lines since f50dae0. Checked the overview, the route and Needs line of section 5.3, the scope sentence, the ClassicalSerreModularity contract and the Suggested.lean docstring against Skinner-Wiles 1999 (Theorems A and B, pp. 74-75; proofs, pp. 75-79; introduction Theorem, p. 6), read on Numdam, and against ClassicalSerreModularity at this head. Section 5.3 is in the seeded sample; the other sampled targets fall in untouched text. R01 (P2): the contract's good-pair clause drops Theorem A's hypothesis that the splitting field of chi is abelian over Q. C01, C02: untouched sentences made out of date (Theorem A ownership; build order of 5.1a before 5.3). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with four sorry warnings only; the head merges cleanly with main.",
+  "text": "94745f6f9376a985",
+  "supplier_gaps": "add"
+ }
+}
