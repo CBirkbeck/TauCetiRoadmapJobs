@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeneralTheoryOfProcesses~7",
+  "head": "01303b0c432f9c457d564059964fa4e124233d7a",
+  "pr": 6410,
+  "folder": "GeneralTheoryOfProcesses",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 39 changed lines since 50b31be: the scope check made in full (the previous report had no Scope line; venues of the four headline sources verified); the changed statements recomputed (Lévy upward in Lp fails at p = ∞ on the dyadic filtration; domination by one L∞ function is not uniformly integrable; the condExp domination needs a finite measure; the new grid route of §2.4 target 12 on a two-point example, with P(Ω) = 2, and the density of the grids in [⊥, T]); Tau Ceti MemLp.tendsto_eLpNorm_condExp and the Positivity and NullAugmentation modules opened at the pin; no sampled section falls in the change; previous C01 carried, one new small correction (a stale needs item in §2.4); Suggested.lean elaborates with 144 sorry warnings only; dependency check 0 problems; no change outside the pull request's four folders; title and description agree with the head; the automatic checks read, two set aside as false positives.",
+  "text": "ef2552171c602ccc",
+  "supplier_gaps": "add"
+ }
+}
