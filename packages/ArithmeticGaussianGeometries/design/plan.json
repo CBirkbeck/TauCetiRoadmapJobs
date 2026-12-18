@@ -1,0 +1,1358 @@
+{
+ "roadmap": "ArithmeticGaussianGeometries",
+ "title": "Arithmetic Gaussian geometries",
+ "parent": null,
+ "summary": "Pure subspaces of a closed system as a continuous rank lattice and the lattice of a decreasing family of them; saturated realisations of finite-mass systems in closed systems over a commutative ring, their existence and uniqueness from generators, fractions and equivariance; asymptotic steps of a closed realisation of a column functional; for a normal represented Gaussian model and a functional below J with bounded defect (the prime-defect functionals Δ_ℓ): two-column tests, integrated saturated local ranks, ranks of saturated column spans, power invariance, local data, the defect lattice and two step subspaces; the prime defect bound.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Rank lattices of pure subspaces",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "IsRealValuedLattice.existsUnique_rankDistNonexpanding_extension",
+     "statement": "(a) A monotone f : L → L′ between real-valued lattices with val(f a) − val(f b) ≤ val(a) − val(b) for b ≤ a is rd-nonexpanding. (b) Two rd-nonexpanding maps agreeing on an rd-dense set agree. (c) Meet form: a relation R ⊆ L × L′ with val(a′) = val(a) on R, closed under componentwise ⊓, with rd-dense first components, is extended by exactly one rd-nonexpanding f; f preserves val, ⊓ and ⊔ and is an injective lattice homomorphism and rd-isometry. (d) Join form: the same with ⊔ in the closure hypothesis.",
+     "hypotheses": [
+      "L, L′ real-valued lattices (ContinuousRankLatticesAndFiltrations 1.1)",
+      "(c): val(a′) = val(a) on R; R closed under ⊓; first components rd-dense",
+      "(d): R closed under ⊔ instead"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/AppEqRel.lean (a, b and existence in the meet form)"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "mathlib:uniformly_extend_spec",
+      "mathlib:uniformly_extend_unique",
+      "mathlib:OrderDual"
+     ],
+     "api": [
+      {
+       "name": "rankDistNonexpanding",
+       "role": "definition",
+       "statement": "f is rd-nonexpanding if rd(f a, f b) ≤ rd(a, b) for all a, b."
+      },
+      {
+       "name": "joinForm",
+       "role": "theorem",
+       "statement": "(L^op, −val) is real-valued with the same rd, so (d) is (c) on duals."
+      }
+     ],
+     "tests": [
+      {
+       "name": "monotone_needed",
+       "kind": "non-example",
+       "statement": "In the subspaces of 𝔽₂², f fixing K², ℓ₁, ℓ₃, with 0 ↦ ℓ₁ and ℓ₂ ↦ ℓ₂, satisfies the val inequalities but rd(f 0, f ℓ₂) = 2 > 1."
+      },
+      {
+       "name": "val_needed",
+       "kind": "non-example",
+       "statement": "On [0, 1], R = {(q, min(2q, 1))} is ⊓-closed with dense first components but has no rd-nonexpanding extension: rd(f 0, f(1/4)) = 1/2 > 1/4."
+      },
+      {
+       "name": "inf_closure_needed",
+       "kind": "non-example",
+       "statement": "On the subspaces of 𝔽₂², the val-preserving relation fixing 0, K², ℓ₁, ℓ₃ and sending ℓ₂ ↦ ℓ₁ gives an rd-nonexpanding map with f(ℓ₁ ⊓ ℓ₂) = 0 ≠ ℓ₁."
+      },
+      {
+       "name": "density_needed",
+       "kind": "non-example",
+       "statement": "On [0, 1], R = {(0, 0)} is extended by the identity and by the zero map."
+      },
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "L = L′ = [0, 1] and R the rational diagonal give the identity."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "IsClosedSystem.isContinuousRankLattice_pureSubspaces",
+     "statement": "(a) The pure subspaces 𝒫_T(ι) of a closed system over R, with ∩, join sat(S + S′), 0 and o^ι, form a continuous rank lattice with val = lr, of total rank card ι. (b) Monotone sequences have closed bounds, which are pure joins/meets with lr the limit. (c) rel(S′, trunc_φ S) = φ(lr S′ − lr S) for pure S ⊆ S′, φ ≥ 0. (d) lr(S) = lr(sat(tS)) + lr(S ∩ ker t); S ↦ sat(tS) is monotone, join-preserving and rd-nonexpanding; S ↦ S ∩ t⁻¹B preserves meets. (e) Actions act by lr-preserving lattice automorphisms.",
+     "hypotheses": [
+      "T a closed system over a commutative ring R; ι finite",
+      "(c): S ⊆ S′ pure, φ ≥ 0",
+      "(d): t a κ × ι matrix over R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/SubCarrier.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §6.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [
+      {
+       "name": "pureSubspaces",
+       "role": "definition",
+       "statement": "𝒫_T(ι): pure subspaces in ι coordinates, ordered by inclusion."
+      },
+      {
+       "name": "join_eq_saturation",
+       "role": "theorem",
+       "statement": "S ⊔ S′ = sat(S + S′) and S ⊓ S′ = S ∩ S′."
+      },
+      {
+       "name": "rel_trunc_eq",
+       "role": "theorem",
+       "statement": "Truncation identity (c)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite_length",
+       "kind": "compatibility",
+       "statement": "In the finite-length system of E, 𝒫_T(ι) is the submodule lattice of E^ι with len/len E; for E = K² two lines have join o and meet 0: 1 + 0 = 1/2 + 1/2."
+      },
+      {
+       "name": "trunc_witness",
+       "kind": "computation",
+       "statement": "S = 0 ⊆ S′ = o: rel(o, scale_φ o) = φ = φ(1 − 0)."
+      },
+      {
+       "name": "rank_nullity",
+       "kind": "computation",
+       "statement": "E = K, S = o², t = (1 1): 2 = 1 + 1, also in characteristic 2."
+      },
+      {
+       "name": "saturation_needed",
+       "kind": "non-example",
+       "statement": "Under the scalar condition at ℓ, ℓ·o = scale_1(o) is not pure (N(φ) = max(φ − 1, 0)); sat(ℓ·o) = o and lr(o ∩ ker ℓ) = 0."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "IsClosedSystem.exists_leastClosedUpperBound_pureFamily",
+     "statement": "For a decreasing family (Y_β) in 𝒫_T(ι) with β ↦ lr(Y_β) − card ι·1_(β<0) integrable: (a) windows N_a(c) (least closed upper bound of scale_(−a)(o^ι) and scale_(−b)(Y_b), b ≤ c) are lattices with ind N_a(c) = a·card ι + ∫_a^c lr(Y_b) db; (b) the scale_(−β)(Y_β) have a least closed upper bound n(Y) ∈ L(ι) with ind n(Y) = ∫ (lr(Y_β) − card ι·1_(β<0)) dβ; (c) n is monotone and n(Y_(·−c)) = scale_(−c) n(Y).",
+     "hypotheses": [
+      "T a closed system over R; ι finite",
+      "Y decreasing in 𝒫_T(ι)",
+      "β ↦ lr(Y_β) − card ι·1_(β<0) Lebesgue integrable"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/AlgebraMapIff.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "gap:pure-subspace-rank-lattice",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "mathlib:Antitone.intervalIntegrable",
+      "mathlib:MeasureTheory.intervalIntegral_tendsto_integral_Ioi"
+     ],
+     "api": [
+      {
+       "name": "filtrationLatticeOfPure",
+       "role": "definition",
+       "statement": "n(Y), the least closed upper bound of the scale_(−β)(Y_β)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_coordinate",
+       "kind": "compatibility",
+       "statement": "ι = 1, Y_β = r(s(β)) for a realisation r: (b) is LatticeSystemsWithRealScalingAndPlaces 11.2(a)."
+      },
+      {
+       "name": "step",
+       "kind": "computation",
+       "statement": "Y = o^ι up to c: n = shift_c(o^ι), ind c·card ι on both sides; c = 0 gives 0 = 0."
+      },
+      {
+       "name": "integrability_needed",
+       "kind": "non-example",
+       "statement": "The constant family o^ι has no closed upper bound."
+      },
+      {
+       "name": "window",
+       "kind": "computation",
+       "statement": "Y ≡ o^ι up to c, a ≤ c: N_a(c) = scale_(−c)(o^ι), a·card ι + (c − a)·card ι = c·card ι."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Saturated realisations",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "IsSaturatedRealisation",
+     "statement": "A saturated realisation of a finite-mass system M in a closed system T, both over a commutative ring A, is a family of monotone maps r : Sub_M(ι) → C(ι) with (R1) r(S) pure, lr(r S) = rank S; (R2) r(S ⊕ S′) = r S ⊕ r S′; (R3) r(S ∩ t⁻¹S″) = r S ∩ t⁻¹ r S″; (R4) t·r(S) ⊆ r(tS). Calculus: r(0) = 0, r preserves ∩, r(S ∩ ker t) = r S ∩ ker t, r(tS) = sat(t·r S), r(S + S′) = sat(r S + r S′); r is an injective val-preserving lattice homomorphism into 𝒫_T(ι), an rd-isometry; rel(r S, trunc_φ r S′) ≤ φ·rel(S, S′); at mass 1, r(W^ι) = o^ι and r(t⁻¹B) = o^ι ∩ t⁻¹ r(B); existence forces mass ≤ 1.",
+     "hypotheses": [
+      "A a commutative ring; M a finite-mass system over A; T a closed system over A; matrices over A",
+      "φ ≥ 0 in the rel inequality"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/ClosedSubPurePureData.lean (definition, for M over ℚ, T over ℤ)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "gap:pure-subspace-rank-lattice",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §6.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3"
+     ],
+     "api": [
+      {
+       "name": "map_eq_saturation",
+       "role": "theorem",
+       "statement": "r(tS) = sat(t·r(S)) and r(S + S′) = sat(r S + r S′)."
+      },
+      {
+       "name": "isometry",
+       "role": "theorem",
+       "statement": "r is an injective lattice homomorphism into 𝒫_T(ι) carrying rank to lr."
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite_length_realisation",
+       "kind": "computation",
+       "statement": "V ↦ [V on (−∞, 0]] realises the normalised submodule system of E^ι in the finite-length system; r(tV) = t·r(V) and the rel bound is an equality."
+      },
+      {
+       "name": "non_saturated",
+       "kind": "non-example",
+       "statement": "The realisation of the lines of K² through a fixed line ℓ₀ violates (R3): r(ℓ₁ ∩ ℓ₂) = 0 ≠ [ℓ₀]."
+      },
+      {
+       "name": "mass_two",
+       "kind": "non-example",
+       "statement": "The field system with rel doubled (mass 2) has no saturated realisation."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "IsSaturatedRealisation.existsUnique_of_generators",
+     "statement": "Let M have mass 1. If one-coordinate subspaces U_a of M have an rd-dense generated family (matrices over A), the V_a are pure with U_(a₀) = W, V_(a₀) = o, and lr(sat(Σ_i v_i·V_(α_i))) = rank(Σ_i v_i·U_(α_i)) for all v over A and α, then exactly one saturated realisation r has r(U_a) = V_a; it is computed on the generated family by r(S ∩ S′) = r S ∩ r S′, r(S + S′) = sat(r S + r S′), r(tS) = sat(t r S), r(t⁻¹B) = o^ι ∩ t⁻¹ r B. Fractions: for a domain A with fraction field K and M over K read over A, the A- and K-generated families coincide, and column spans of v and dv agree.",
+     "hypotheses": [
+      "M of mass 1 over A, T closed over A",
+      "(g1) dense generation",
+      "(g2) V_a pure, U_(a₀) = W, V_(a₀) = o",
+      "(g3) the rank condition on column spans",
+      "(c): A a domain, K = Frac A, M over K read over A"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/ClosedSubPurePureData.lean (statement), LSD/EvalEvalBound.lean (inputs)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.1",
+      "gap:rank-distance-extension-lemma",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §1.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §2.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §3.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.5",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.4"
+     ],
+     "api": [
+      {
+       "name": "generated_rules",
+       "role": "theorem",
+       "statement": "The computation rules (b) on the generated family."
+      },
+      {
+       "name": "fractions",
+       "role": "theorem",
+       "statement": "The A- and K-generated families agree (c)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_generator",
+       "kind": "computation",
+       "statement": "Field system of ℚ read over ℤ, T the ℚ system, U = W ↦ o: (g3) is lr(sat(v·o^κ)) = dim(v ℚ^κ); r(V) = [V on (−∞, 0]]."
+      },
+      {
+       "name": "g3_needed",
+       "kind": "non-example",
+       "statement": "A second index with U_b = W and V_b = 0 keeps (g1), (g2) but breaks (g3) at v = (1); no saturated realisation sends W to 0."
+      },
+      {
+       "name": "denominators",
+       "kind": "computation",
+       "statement": "Over ℤ, the column span of (1/2)·v equals that of v."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "IsSaturatedRealisation.action_apply_eq",
+     "statement": "Let M have mass 1, r a saturated realisation, Γ act on M by rank-preserving morphisms φ_γ and on T by a_γ, and 𝒰 a set of one-coordinate subspaces with rd-dense generated family. If a_γ(r U) = r(φ_γ U) for U ∈ 𝒰, then a_γ(r S) = r(φ_γ S) for all S in all coordinates.",
+     "hypotheses": [
+      "M of mass 1; r saturated",
+      "Γ acts on M by rank-preserving morphisms and on T by an action of LatticeSystemsWithRealScalingAndPlaces 8.1",
+      "𝒰 has dense generated family"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/ClosedSubPurePureData.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.1",
+      "target:2.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "automorphisms_of_E",
+       "kind": "computation",
+       "statement": "In the finite-length realisation, h ∈ Aut(E): r(hV) = [hV] = a_h(r V)."
+      },
+      {
+       "name": "trivial_group",
+       "kind": "degenerate",
+       "statement": "Γ = 1 gives a tautology."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "IsRealisation.apply_sup_le_of_latticeLogIndex_eq",
+     "statement": "For a realisation r of a continuous rank lattice 𝔏 of total rank 1 in a closed system, and L² filtrations y, y′ of 𝔏 with lattices n(y), n(y′): (a) n(y ⊔ const_0) = n(y) + o, ind(n(y) ∩ o) = m(y ⊓ const_0); (b) n(y) + n(y′) ⊆ n(y ⊔ y′), n(y ⊓ y′) ⊆ n(y) ∩ n(y′); (c) if ind(n(y) + n(y′)) = m(y ⊔ y′) then n(y ⊓ y′) = n(y) ∩ n(y′), (n(y) ∩ o) + (n(y′) ∩ o) = n(y ⊔ y′) ∩ o, and r(y_0 ⊔ y′_0) ⊆ (n(y) ∩ o) + (n(y′) ∩ o).",
+     "hypotheses": [
+      "𝔏 a continuous rank lattice of total rank 1",
+      "r a realisation (LatticeSystemsWithRealScalingAndPlaces 11.1)",
+      "y, y′ L² filtrations; ⊔, ⊓ levelwise"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/InfMemTerm.lean"
+     },
+     "prerequisites": [
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §2.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "comparable",
+       "kind": "compatibility",
+       "statement": "Comparable values give n(y ⊔ y′) = n(y) + n(y′) (11.3(c) there), so the hypothesis holds."
+      },
+      {
+       "name": "hypothesis_needed",
+       "kind": "non-example",
+       "statement": "Non-exact realisation of K² lines, y = shift_(−1/2)(1_ℓ₁), y′ = shift_(−1/2)(1_ℓ₂): ind(n y + n y′) = 0 < 1/2 = m(y ⊔ y′), and r(ℓ₁ + ℓ₂) = o is not in (n y ∩ o) + (n y′ ∩ o)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Asymptotic steps of a closed realisation",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "Alphabet.IsColumnRealisation.mem_squareIntegrableLattices",
+     "statement": "If f has CA(Q, f) and f(T(x, x′, ϑ)) ≤ ϑ + G(d_I(x, x′), ϑ) on common chains, then for Q(x), Q(x′): U(x) ∈ X with ind U(x) = 0; rel(U(x), scale_(−ϑ) U(x′)) = f(T(x, x′, ϑ)) − ϑ; d(U(x), U(x′))² = 2∫_0^∞ c_f(x, x′); under pair, d(U(x), U(x′)) = d_I(x, x′) on common chains.",
+     "hypotheses": [
+      "Q with the closure conditions",
+      "CA(Q, f)",
+      "the pair bound for f on common chains",
+      "(T, U) a closed realisation of f for Q"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/CoordLeWithZero.lean, SRI/NormIdentity.lean"
+     },
+     "prerequisites": [
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §1.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §1.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
+      "roadmap:EntropyProfilesAndGaussianModels §5.3",
+      "roadmap:EntropyProfilesAndGaussianModels §5.5",
+      "roadmap:EntropyProfilesAndGaussianModels §8.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.3",
+      "roadmap:EntropyProfilesAndGaussianModels §8.6",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §6.4"
+     ],
+     "api": [
+      {
+       "name": "completionDefect",
+       "role": "definition",
+       "statement": "c_f(x, x′)(ϑ) = (f(T(x, x′, ϑ)) − ϑ) + (f(T(x′, x, ϑ)) − ϑ), decreasing and nonnegative."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "U(zero) = o and c_f(zero, zero) = 0 on ϑ ≥ 0 under pair."
+      },
+      {
+       "name": "against_zero",
+       "kind": "computation",
+       "statement": "Under pair, d(U(x), o)² = 4∫_0^∞ G(‖x‖, ϑ) dϑ = ‖x‖²."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsColumnRealisation.isPure_asymptoticStep",
+     "statement": "Under CA and pair for f: V_t(x, β) = o ∩ scale_(e^t β)(U(D_(e^t) x)) has N_(V_t)(φ) = G(e^t‖x‖, e^t β − φ) − G(e^t‖x‖, e^t β); t ↦ V_t is decreasing; its greatest closed lower bound A_β(x) is pure with lr = P(‖x‖Z ≥ β), and rel(V_t, trunc_φ A_β(x)) → 0. β ↦ A_β(x) decreases; A_(ξβ)(D_ξ x) = A_β(x); A_β(x) ⊆ o ∩ scale_β U(x); A_β(zero) = o for β ≤ 0 and 0 after.",
+     "hypotheses": [
+      "Q with the closure conditions",
+      "CA(Q, f) and pair for Q",
+      "(T, U) a closed realisation of f",
+      "Q(x)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/NormIdentity.lean, SRI/SubmoduleSystemIdentity2.lean, SRI/SubUZero.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §2.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §2.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.3",
+      "roadmap:EntropyProfilesAndGaussianModels §5.3",
+      "roadmap:EntropyProfilesAndGaussianModels §5.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "tauceti:TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace",
+      "mathlib:ProbabilityTheory.gaussianReal"
+     ],
+     "api": [
+      {
+       "name": "asymptoticStep",
+       "role": "definition",
+       "statement": "A_β(x), the greatest closed lower bound of the V_t(x, β)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "computed_value",
+       "kind": "computation",
+       "statement": "‖x‖ = 1, β = 0, t = 0, φ = 1: N = G(1, −1) − G(1, 0) ≈ 1.0833 − 0.3989 = 0.6844 ≥ 1/2 = N_(A_0(x))(1)."
+      },
+      {
+       "name": "half",
+       "kind": "computation",
+       "statement": "lr(A_0(x)) = 1/2 for x ≠ zero, 1 for x = zero."
+      },
+      {
+       "name": "zero_convention",
+       "kind": "degenerate",
+       "statement": "P(0·Z ≥ β) = 1_(β≤0) matches A_β(zero)."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "Alphabet.IsColumnRealisation.isLeastClosedUpperBound_asymptoticSteps",
+     "statement": "Under CA and pair for f, for Q(x): U(x) is the least closed upper bound of the scale_(−β)(A_β(x)), i.e. U(x) = n(β ↦ A_β(x)); and for an action a of 𝒢 on T with a_g(U y) = U(g·y), a_g(A_β x) = A_β(g·x).",
+     "hypotheses": [
+      "as in 3.2",
+      "for the action: Q stable under 𝒢"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/SubmoduleSystemIdentity2.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.1",
+      "target:3.2",
+      "gap:pure-family-lattice",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.1",
+      "roadmap:EntropyProfilesAndGaussianModels §4.5",
+      "roadmap:RealisationOfMatrixRankFunctionalsPartII §6.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "The family A_β(zero) has lattice o = U(zero)."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "Alphabet.IsColumnRealisation.integral_bounds",
+     "statement": "With A_b[s] = Σ_i s.v_i·A_(b − s.β_i)(s.x_i) for Q-admissible s of shape ρ × κ: A_b[s] decreases in b, A_b[D_ξ s] = A_(b/ξ)[s], the integrands below are integrable, and for φ > 0: ∫ (N_(A_b[s])(φ)/φ − card ρ·1_(b<0)) db − card ρ·φ ≤ f(s) ≤ ∫ (lr(sat A_b[s]) − card ρ·1_(b<0)) db.",
+     "hypotheses": [
+      "as in 3.2",
+      "s Q-admissible",
+      "φ > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/IdealBound.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:3.2",
+      "target:3.3",
+      "gap:pure-family-lattice",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.1"
+     ],
+     "api": [
+      {
+       "name": "asymptoticColSpan",
+       "role": "definition",
+       "statement": "A_b[s] = Σ_i s.v_i·A_(b − s.β_i)(s.x_i)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity_zero",
+       "kind": "computation",
+       "statement": "s = Id((zero), (β)): β − φ ≤ β ≤ β."
+      },
+      {
+       "name": "identity_x",
+       "kind": "computation",
+       "statement": "s = Id((x), (0)): both integrals are E(‖x‖Z) = 0 and f(s) = 0."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "Alphabet.IsColumnRealisation.relScale_transport",
+     "statement": "For families x_a, x′_a in Q with a common zero index and c > 0 such that f(v, D_ξ x′_a, cβ) = c·f(v, D_ξ x_a, β) on all unit-column systems, N_(Σ_i v_i A_(c b_i)(x′_(a_i)))(cφ) = c·N_(Σ_i v_i A_(b_i)(x_(a_i)))(φ) for every integer v, levels b and φ ≥ 0.",
+     "hypotheses": [
+      "as in 3.2",
+      "x_(a₀) = x′_(a₀) = zero",
+      "c > 0",
+      "the scaling hypothesis on unit-column systems"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/SubmoduleSystemIdentity2.lean, SRI/CoordLeWithZero.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "roadmap:RealisationOfMatrixRankFunctionalsPartII §2.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §2.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §6.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tautology",
+       "kind": "degenerate",
+       "statement": "c = 1, x′ = x."
+      },
+      {
+       "name": "scaling_purity",
+       "kind": "characterisation",
+       "statement": "If f has scale, x′ = D_c x gives N_S(cφ) = c·N_S(φ): every A_b[s] is pure."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Functionals below J at a normal represented model",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "Alphabet.IsNormalRepresentedModel",
+     "statement": "A normal represented model is a represented Gaussian model (J, Δ, M, F) with (normal) for all pairs of finitely supported filtrations. f is J-dominated with bounded defect if CA(Q, f), f ≤ J on Q-admissible systems, and J − f ≤ B(v) on Q-admissible systems with matrix v. Power-invariant models are normal; J has defect 0; Δ_ℓ has defect ≤ Σ_j log(Σ_i abs(v_ji))/log ℓ; f(D_ξ s)/ξ → J(s); closed realisations exist and are unique; every f with CA has f(T(x, x′, ϑ)) = ϑ + f(T(x′, x, −ϑ)).",
+     "hypotheses": [
+      "mixed alphabet; Q = finitely supported filtrations",
+      "(c): PD(Q, J, Δ), ℓ prime",
+      "(d): scale for J"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/DetGtFromBlocks.lean (defect bound), SRI/SubUZero.lean (functionals below J)"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModels §8.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.2",
+      "roadmap:EntropyProfilesAndGaussianModels §8.3",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "roadmap:EntropyProfilesAndGaussianModels §8.5",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §6.4",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §9.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §11.4",
+      "roadmap:RealisationOfMatrixRankFunctionalsPartII §6.3"
+     ],
+     "api": [
+      {
+       "name": "IsDominatedWithBoundedDefect",
+       "role": "definition",
+       "statement": "CA, f ≤ J and J − f bounded per matrix."
+      },
+      {
+       "name": "defect_prime",
+       "role": "theorem",
+       "statement": "J − Δ_ℓ ≤ Σ_j log(Σ_i abs(v_ji))/log ℓ."
+      },
+      {
+       "name": "twoColumn_reflect",
+       "role": "theorem",
+       "statement": "f(T(x, x′, ϑ)) = ϑ + f(T(x′, x, −ϑ)) under CA."
+      }
+     ],
+     "tests": [
+      {
+       "name": "defect_per_matrix",
+       "kind": "computation",
+       "statement": "Matrix (1 ℓ^k), labels zero, shifts 0, k: J = k, Δ_ℓ = 0, defect k ∈ (k, k + 1] bound log(1 + ℓ^k)/log ℓ."
+      },
+      {
+       "name": "two_column_bound",
+       "kind": "computation",
+       "statement": "v = (1 1): log 2/log ℓ, 1 at ℓ = 2, ≈ 0.631 at ℓ = 3."
+      },
+      {
+       "name": "reflection_J",
+       "kind": "compatibility",
+       "statement": "G(d, −ϑ) − G(d, ϑ) = ϑ, so (f) holds for J."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsNormalRepresentedModel.twoColumnTest_eq",
+     "statement": "For a normal represented model and f J-dominated with bounded defect: f(T(x, x′, ϑ)) = J(T(x, x′, ϑ)) = ϑ + G(d(F x, F x′), ϑ) for all finitely supported x, x′ and real ϑ; in particular f satisfies pair.",
+     "hypotheses": [
+      "𝔐 a normal represented model",
+      "f J-dominated with bounded defect"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/DetGtFromBlocks.lean, CLM/InrBoundEqStep.lean, CLM/AevalEqRange.lean, CLM/LimConstAddLe.lean, CG/DistLePow.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:4.1",
+      "roadmap:EntropyProfilesAndGaussianModels §4.7",
+      "roadmap:EntropyProfilesAndGaussianModels §7.1",
+      "roadmap:EntropyProfilesAndGaussianModels §7.3",
+      "roadmap:EntropyProfilesAndGaussianModels §8.3",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "roadmap:EntropyProfilesAndGaussianModels §10.2",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §3.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §8.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §9.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §5.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §2.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equal_paths",
+       "kind": "degenerate",
+       "statement": "x = x′: both sides max(ϑ, 0)."
+      },
+      {
+       "name": "against_zero",
+       "kind": "computation",
+       "statement": "x′ = zero, ‖x‖ = 1, ϑ = 0: 1/√(2π) ≈ 0.399."
+      },
+      {
+       "name": "prime_defect_zero",
+       "kind": "characterisation",
+       "statement": "The defect of Δ_ℓ on two-column tests is 0, below log 2/log ℓ."
+      },
+      {
+       "name": "cube_k1",
+       "kind": "degenerate",
+       "statement": "k = 1 gives an equality without information."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "Alphabet.IsNormalRepresentedModel.integral_localRank_saturation_eq",
+     "statement": "In the closed realisation of f: ∫ (lr(sat A_b[s]) − card ρ·1_(b<0)) db = J(s) for every Q-admissible s; if f satisfies scale (e.g. f = J), every A_b[s] is pure and the saturation can be dropped.",
+     "hypotheses": [
+      "as in 4.2",
+      "(T, U) a closed realisation of f; s Q-admissible"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/AevalEqRange.lean, SRI/IdealBound.lean"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:3.5",
+      "target:4.1",
+      "target:4.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.4",
+      "mathlib:MeasureTheory.integral_tendsto_of_tendsto_of_monotone"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "computation",
+       "statement": "Id((x), (β)): E(‖x‖Z) + β = β = J."
+      },
+      {
+       "name": "one_row",
+       "kind": "compatibility",
+       "statement": "T(x, x′, ϑ): E max(s, t + ϑ) = ϑ + G(d, ϑ) = J."
+      },
+      {
+       "name": "J_steps",
+       "kind": "compatibility",
+       "statement": "For f = J, (b) is the purity and identity used in steps 3 and 5 of EntropyProfilesAndGaussianModelsPartII 7.2."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "Alphabet.IsNormalRepresentedModel.localRank_saturation_colSpan_eq",
+     "statement": "lr(sat(Σ_i v_i·A_(b_i)(x_i))) = rank(Σ_i v_i·(F x_i)_(b_i)) for every integer matrix v (no unit-column condition), finitely supported x_i and reals b_i.",
+     "hypotheses": [
+      "as in 4.3"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CLM/AevalEqRange.lean, CLM/InrBoundEqStep.lean, CLM/LimConstAddLe.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.2",
+      "target:4.3",
+      "roadmap:EntropyProfilesAndGaussianModels §9.1",
+      "roadmap:EntropyProfilesAndGaussianModels §9.2",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §8.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §9.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_column",
+       "kind": "compatibility",
+       "statement": "v = (1): P(‖x‖Z ≥ b) on both sides."
+      },
+      {
+       "name": "zero_matrix",
+       "kind": "degenerate",
+       "statement": "v = (0): 0 = 0."
+      },
+      {
+       "name": "repeated",
+       "kind": "computation",
+       "statement": "v = (1 1), equal labels and levels: both P(‖x‖Z ≥ b)."
+      },
+      {
+       "name": "saturation_needed",
+       "kind": "non-example",
+       "statement": "f = Δ_2 with the scalar condition at 2, v = (2): lr(2·A_b(x)) = lr(scale_1 A_b(x)) = 0 ≠ P(‖x‖Z ≥ b) = rank(2·(F x)_b); the saturation restores A_b(x)."
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "theorem",
+     "name": "Alphabet.IsNormalRepresentedModel.relScale_blockPower_eq",
+     "statement": "If f is power invariant (J and every Δ_ℓ of a power-invariant model are), then rel(Σ_i v_i A_(a_i)(pow_c x_i), scale_φ o^ρ) = rel(Σ_i v_i A_(a_i)(Σ_j x_ij), scale_φ o^ρ) for every block-copy datum c, integer v, x_ij on I_j, reals a_i and φ ≥ 0.",
+     "hypotheses": [
+      "as in 4.3",
+      "f power invariant",
+      "φ ≥ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/SubmoduleSystemIdentity.lean (φ = 1)"
+     },
+     "prerequisites": [
+      "target:3.5",
+      "target:4.2",
+      "roadmap:EntropyProfilesAndGaussianModels §4.6",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §11.3",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §11.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_datum",
+       "kind": "degenerate",
+       "statement": "q_j = 1: pow_c = Σ_j, a tautology."
+      },
+      {
+       "name": "phi_zero",
+       "kind": "degenerate",
+       "statement": "φ = 0: both sides 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Local data",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "Alphabet.IsNormalRepresentedModel.exists_localData",
+     "statement": "Local data (T, U, a, r) of f: a closed realisation, a 𝒢-action with a_g(U x) = U(g·x), and a saturated realisation r of M in T with r((F x)_b) = A_b(x). They exist; a and r are unique given (T, U); any two are uniquely isomorphic; a_g(r S) = r(φ_g S); for Δ_ℓ the scalar condition at ℓ holds, for J the trivial one; U(x) = n(F x) and d(U x, U x′) = d(F x, F x′).",
+     "hypotheses": [
+      "𝔐 a normal represented model",
+      "f J-dominated with bounded defect",
+      "M read over ℤ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/Local.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:2.4",
+      "target:3.1",
+      "target:3.2",
+      "target:3.3",
+      "target:4.1",
+      "target:4.2",
+      "target:4.4",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §6.5",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §8.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §8.5",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §9.1",
+      "roadmap:RealisationOfMatrixRankFunctionalsPartII §3.1",
+      "roadmap:RealisationOfMatrixRankFunctionalsPartII §6.3",
+      "roadmap:RealisationOfMatrixRankFunctionalsPartII §6.4",
+      "roadmap:RealisationOfMatrixRankFunctionalsPartII §7.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.3"
+     ],
+     "api": [
+      {
+       "name": "localData",
+       "role": "definition",
+       "statement": "The quadruple (T, U, a, r)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "scalar_at_l",
+       "kind": "computation",
+       "statement": "f = Δ_ℓ: ℓ·o = scale_1(o), ℓ^k·o = scale_k(o); f = J: q·o = o."
+      },
+      {
+       "name": "step_at_zero",
+       "kind": "degenerate",
+       "statement": "r((F zero)_b) = o for b ≤ 0 and 0 after, matching A_b(zero)."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsNormalRepresentedModel.rel_defectLattice_eq",
+     "statement": "For local data and Q-admissible s with column filtration D, the lattice B_s of b ↦ r(D_b) has ind B_s = J(s), contains U[s], and rel(B_s, U[s]) = J(s) − f(s); U[s] = B_s iff f(s) = J(s).",
+     "hypotheses": [
+      "(T, U, a, r) local data of f",
+      "s Q-admissible"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/Low.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.1",
+      "target:3.3",
+      "target:5.1",
+      "gap:pure-family-lattice",
+      "roadmap:EntropyProfilesAndGaussianModels §9.1",
+      "roadmap:EntropyProfilesAndGaussianModels §9.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1"
+     ],
+     "api": [
+      {
+       "name": "defectLattice",
+       "role": "definition",
+       "statement": "B_s, the lattice of b ↦ r(D_b)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "computed_defect",
+       "kind": "computation",
+       "statement": "Δ_ℓ, matrix (1 ℓ^k), zero labels, shifts 0, k: U[s] = o, B_s = shift_k(o), rel = k."
+      },
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "Identity systems: U[s] = B_s."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "Alphabet.IsNormalRepresentedModel.saturatedRealisation_add_step",
+     "statement": "r((F x)_b + (F x′)_(b′)) = r((F x)_b) + r((F x′)_(b′)) = A_b(x) + A_(b′)(x′) for local data, finitely supported x, x′ and reals b, b′; nothing for three steps or several coordinates.",
+     "hypotheses": [
+      "(T, U, a, r) local data of f"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/SubmoduleSystemIdentity.lean, SRI/InfMemTerm.lean"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.2",
+      "target:4.2",
+      "target:5.1",
+      "gap:realisation-sum-criterion",
+      "roadmap:EntropyProfilesAndGaussianModels §9.2",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §8.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "comparable",
+       "kind": "degenerate",
+       "statement": "Nested steps: the larger step on both sides."
+      },
+      {
+       "name": "consistency",
+       "kind": "compatibility",
+       "statement": "It is the hypothesis of LatticeSystemsWithRealScalingAndPlaces 11.4(b), giving d(n(F x), n(F x′)) = d(F x, F x′), as 5.1(d)."
+      },
+      {
+       "name": "same_path",
+       "kind": "computation",
+       "statement": "x = x′, b ≤ b′: A_b(x) + A_(b′)(x) = A_b(x)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "The prime defect bound",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "IsClosedSystem.sum_rel_trunc_le_rel",
+     "statement": "For pure P_0 ⊆ ⋯ ⊆ P_n, closed V_i ⊆ P_(i+1), ϑ ≥ 0 and closed B ⊇ scale_(kϑ)(P_k): Σ_(i<n) rel(P_(i+1), trunc_ϑ(P_i + V_i)) ≤ rel(B, P_0 + Σ_i scale_((i+1)ϑ)(V_i) + scale_((n+1)ϑ)(o^ρ)).",
+     "hypotheses": [
+      "T a closed system over R",
+      "P_k pure, increasing",
+      "V_i ⊆ P_(i+1) closed",
+      "ϑ ≥ 0",
+      "scale_(kϑ)(P_k) ⊆ B"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/Low.lean"
+     },
+     "prerequisites": [
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [
+      {
+       "name": "one_step",
+       "role": "theorem",
+       "statement": "rel(P′, trunc_ϑ(P + V)) = rel(scale_φ P′, P + scale_φ V + scale_(φ+ϑ) o^ρ) for pure P."
+      }
+     ],
+     "tests": [
+      {
+       "name": "n_one",
+       "kind": "compatibility",
+       "statement": "n = 1 with B = P_0 + scale_ϑ P_1 is the one-step identity."
+      },
+      {
+       "name": "computed",
+       "kind": "computation",
+       "statement": "ℚ system, P_0 = P_1 = 0, P_2 = o, V = 0, B = scale_(2ϑ)(o): ϑ ≤ ϑ."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "colRankIntegral_shiftSubgradient_le",
+     "statement": "For a mass-one system, a unit-column integer v, L² filtrations y_i, shifts β and a shift subgradient sh of β′ ↦ icr(v, y, β′) at β: if (h1) v_k·(y_k)_(a−δ−β_k) ⊆ D_a for a ≤ c and (h2) rank(D_a + v_k(y_k)_(a−δ−β_k)) − rank(D_a) ≤ g(a − δ) − g(a) for a > c, with g ≥ 0 decreasing and δ > 0, then sh_k ≤ g(c − δ).",
+     "hypotheses": [
+      "M a mass-one system over R",
+      "v with the unit-column condition",
+      "δ > 0; g decreasing, nonnegative",
+      "(h1), (h2)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/IntervalIntegralHanti.lean"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModels §8.2",
+      "roadmap:EntropyProfilesAndGaussianModels §9.1",
+      "roadmap:EntropyProfilesAndGaussianModels §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "mathlib:intervalIntegral.integral_comp_sub_right"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_column",
+       "kind": "computation",
+       "statement": "v = (1), y = const_0: sh = 1 and the bound g(β − δ) = 1 is sharp."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "Alphabet.IsNormalRepresentedModel.sum_log_mul_rel_le_allocationEntropy",
+     "statement": "For local data at every prime, steps U_j = (F x_j)_(b_j), integer v with S_0 = ∏ U_j, S_(i+1) = S_i + v_i·W, S_n = W^ρ: row allocations of [1 | v] with column sums rank U_j and rank S_(i+1) − rank S_i exist, and Σ_ℓ log ℓ·Σ_i rel_ℓ(r_ℓ S_(i+1), r_ℓ S_i + v_i·o_ℓ) ≤ max_w E([1 | v], w); the identity block of w is diag(rank U_j), and the bound is at most Σ_j log(1 + Σ_i abs(v_ji)).",
+     "hypotheses": [
+      "𝔐 a normal represented model with local data at every prime",
+      "U_j steps of F",
+      "S_n = W^ρ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/MatrixLeENNReal.lean (statement); SRI/HpurePure.lean, SRI/Low.lean, SRI/IntervalIntegralHanti.lean, SRI/Matrix.lean (route)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:5.1",
+      "target:5.2",
+      "target:6.1",
+      "target:6.2",
+      "gap:shift-subgradient-shares",
+      "roadmap:EntropyProfilesAndGaussianModels §8.2",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "roadmap:EntropyProfilesAndGaussianModels §9.1",
+      "roadmap:EntropyProfilesAndGaussianModels §9.2",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §8.1",
+      "roadmap:RealisationOfMatrixRankFunctionalsPartII §1.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "mathlib:Real.negMulLog",
+      "mathlib:Real.negMulLog_nonneg",
+      "mathlib:Real.continuous_negMulLog",
+      "mathlib:IsCompact.tendsto_subseq",
+      "mathlib:IsCompact.exists_isMaxOn",
+      "mathlib:ENNReal.tsum_eq_iSup_sum",
+      "mathlib:padicValInt",
+      "mathlib:Matrix.permanent"
+     ],
+     "api": [
+      {
+       "name": "allocationSet",
+       "role": "definition",
+       "statement": "Row allocations of [1 | v] with the prescribed column sums, a compact set."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_row",
+       "kind": "computation",
+       "statement": "U of rank u, v = (q): left (1 − u)·log abs(q), right exceeds by the binary entropy of u; u = 0 gives log abs(q) = log abs(q)."
+      },
+      {
+       "name": "degenerate",
+       "kind": "degenerate",
+       "statement": "ρ empty: 0 = 0; n = 0: U_j = W, w = 1, 0 = 0; a column with v_i W ⊆ S_i contributes 0."
+      },
+      {
+       "name": "full_needed",
+       "kind": "non-example",
+       "statement": "Without S_n = W^ρ the targets sum to less than card ρ and no allocation exists."
+      },
+      {
+       "name": "classical_analogue",
+       "kind": "computation",
+       "statement": "v = [[2, 1], [1, 3]]: det 5, permanent 7, w = [[6/7, 1/7], [1/7, 6/7]], total ≈ 2.356 ≥ log 7 ≈ 1.946 ≥ log 5; v = [[1, 1], [1, −1]] needs the entropy term."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§3.1",
+    "§4.3",
+    "§9.2",
+    "§9.3",
+    "§9.4",
+    "§10.1",
+    "§10.2",
+    "§10.3",
+    "§12.1"
+   ],
+   "what": "Real-valued lattices, rd and completeness; L² filtrations and moments; column images, morphisms, generated families and normal forms; finite-mass systems, rank–nullity and Sub_M(ι); rank-preserving actions."
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartII",
+   "sections": [
+    "§5.1"
+   ],
+   "what": "The cube inequality in a CAT(0) space."
+  },
+  {
+   "roadmap": "LatticeSystemsWithRealScalingAndPlaces",
+   "sections": [
+    "§1.2",
+    "§1.4",
+    "§2.1",
+    "§2.2",
+    "§2.4",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§4.5",
+    "§5.1",
+    "§5.2",
+    "§5.3",
+    "§5.4",
+    "§6.1",
+    "§8.1",
+    "§11.1",
+    "§11.2",
+    "§11.3",
+    "§11.4"
+   ],
+   "what": "L² points, distance, geodesic points and X; levelwise operations on filtrations; lattice and closed systems, purity, local rank, rate, saturation, scalar conditions, truncation, scaling flow, restriction of scalars; the finite-length system (Checks); actions; realisations and the lattice of a filtration."
+  },
+  {
+   "roadmap": "RealisationOfMatrixRankFunctionals",
+   "sections": [
+    "§1.3",
+    "§2.2",
+    "§2.3",
+    "§3.1"
+   ],
+   "what": "Column spans, values of lattice words, normal-form data and the rank formula."
+  },
+  {
+   "roadmap": "RealisationOfMatrixRankFunctionalsPartII",
+   "sections": [
+    "§1.1",
+    "§2.2",
+    "§3.1",
+    "§6.3",
+    "§6.4",
+    "§7.2"
+   ],
+   "what": "Additivity of rel on direct sums; rigidity of log indices (c > 0, b = 0); morphisms of closed systems; uniqueness of closed realisations and the 𝒢-action; the scalar condition at ℓ."
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModels",
+   "sections": [
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§4.5",
+    "§4.6",
+    "§4.7",
+    "§5.3",
+    "§5.4",
+    "§5.5",
+    "§7.1",
+    "§7.3",
+    "§8.1",
+    "§8.2",
+    "§8.3",
+    "§8.4",
+    "§8.5",
+    "§8.6",
+    "§9.1",
+    "§9.2",
+    "§10.2"
+   ],
+   "what": "Paths, block copies and mixed-alphabet copies; profile pairing and norm; closed classes and box sums; column systems, row allocations, CA, PD, GF, closure conditions, diagonal bound; column filtrations and icr; Gaussian quadrant ranks."
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModelsPartII",
+   "sections": [
+    "§3.1",
+    "§5.1",
+    "§6.4",
+    "§6.5",
+    "§8.1",
+    "§8.5",
+    "§9.1",
+    "§11.3",
+    "§11.4"
+   ],
+   "what": "(normal); closed realisations of a column functional and their existence; the trivial scalar condition under unit; laws of a representing map; the 𝒢-action on M; represented and power-invariant models."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArithmeticGaussianGeometriesPartII",
+   "what": "Planned. Filed §1(a) join form → 1.1(d); §2, §2(a) → 2.1, 2.2; §3, §3(g) → 3.2, 4.5; §3(e) → 5.1; §3(f) → 5.3; §4 → 6.3."
+  },
+  {
+   "roadmap": "ArakelovDegreesOnArithmeticGaussianGeometries",
+   "what": "Planned. Filed §4 → 6.3."
+  },
+  {
+   "roadmap": "FrobeniusPrimeSumBoundsFromArithmeticGaussianGeometry",
+   "what": "Planned. Saturated realisations over 𝓞_L (filed §2 over 𝓞_L) → 2.1, 2.2 with 2.2(c); §3(f) → 5.3 through ArithmeticGaussianGeometriesPartII."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "rank-distance-extension-lemma",
+   "title": "Extension of val-preserving meet-closed relations between real-valued lattices",
+   "neededBy": [
+    "2.2",
+    "2.3"
+   ],
+   "detail": "ContinuousRankLatticesAndFiltrations Layer 1 has rd and its completeness but no extension lemma; that roadmap is still in a pull request, so the statement is planned here as 1.1, in a section of its own.",
+   "needs": "An rd-dense, val-preserving, ⊓-closed relation between real-valued lattices extends uniquely to an rd-nonexpanding lattice homomorphism.",
+   "supplier": "ArithmeticGaussianGeometries",
+   "section": "1.1 (a section of its own; belongs with ContinuousRankLatticesAndFiltrations Layer 1: Real-valued lattices and the rank distance)"
+  },
+  {
+   "slug": "pure-subspace-rank-lattice",
+   "title": "Pure subspaces of a closed system as a continuous rank lattice",
+   "neededBy": [
+    "1.3",
+    "2.1",
+    "2.2"
+   ],
+   "detail": "LatticeSystemsWithRealScalingAndPlaces 5.1–5.4 has the parts but not the lattice; that roadmap is still in a pull request, so the statement is planned here as 1.2.",
+   "needs": "The pure subspaces in ι coordinates, with ∩, sat of sums and lr, form a continuous rank lattice of total rank card ι with rank–nullity for saturated images.",
+   "supplier": "ArithmeticGaussianGeometries",
+   "section": "1.2 (a section of its own; belongs with LatticeSystemsWithRealScalingAndPlaces Layer 5: Monotone families, rate, purity and saturation)"
+  },
+  {
+   "slug": "pure-family-lattice",
+   "title": "The lattice of a decreasing integrable family of pure subspaces",
+   "neededBy": [
+    "3.3",
+    "3.4",
+    "5.2"
+   ],
+   "detail": "LatticeSystemsWithRealScalingAndPlaces 11.2 treats one coordinate through a realisation; the form in ι coordinates for families of pure subspaces is planned here as 1.3.",
+   "needs": "A decreasing integrable family Y_β of pure subspaces has a least closed upper bound of the scale_(−β)(Y_β), a lattice of log index ∫ (lr(Y_β) − card ι·1_(β<0)) dβ.",
+   "supplier": "ArithmeticGaussianGeometries",
+   "section": "1.3 (a section of its own; belongs with LatticeSystemsWithRealScalingAndPlaces Layer 11: The lattice of a filtration)"
+  },
+  {
+   "slug": "realisation-sum-criterion",
+   "title": "The sum criterion for lattices of filtrations through a realisation",
+   "neededBy": [
+    "5.3"
+   ],
+   "detail": "LatticeSystemsWithRealScalingAndPlaces 11.3–11.4 has monotonicity and joins of n(y) but not the criterion; planned here as 2.4.",
+   "needs": "If ind(n(y) + n(y′)) = m(y ⊔ y′), then r(y_0 ⊔ y′_0) ⊆ (n(y) ∩ o) + (n(y′) ∩ o).",
+   "supplier": "ArithmeticGaussianGeometries",
+   "section": "2.4 (a section of its own; belongs with LatticeSystemsWithRealScalingAndPlaces Layer 11: The lattice of a filtration)"
+  },
+  {
+   "slug": "shift-subgradient-shares",
+   "title": "Shares of a shift subgradient of the integrated column rank",
+   "neededBy": [
+    "6.3"
+   ],
+   "detail": "EntropyProfilesAndGaussianModels Layer 9 has icr, its convexity and raise, but no bound on the components of a shift subgradient; planned here as 6.2.",
+   "needs": "A shift subgradient of β ↦ icr(v, y, β) has its k-th component bounded by g(c − δ) under the increment conditions (h1), (h2).",
+   "supplier": "ArithmeticGaussianGeometries",
+   "section": "6.2 (a section of its own; belongs with EntropyProfilesAndGaussianModels Layer 9: Integrated column rank)"
+  }
+ ]
+}
