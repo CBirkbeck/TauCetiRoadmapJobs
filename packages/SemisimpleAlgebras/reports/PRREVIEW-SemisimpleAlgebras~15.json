@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SemisimpleAlgebras~15",
+  "head": "20dcf4c7320b84caca81c5278a132816b2e2d209",
+  "pr": 7101,
+  "folder": "RepresentationTheory/SemisimpleAlgebras",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 6b972dc; the folder is unchanged, so the two previous findings (second owner of the period-index theorem against RealSurfacePeriodIndex §0.12 on main; §6.5 without a locator or a proving input) and the two small corrections were verified again at this head and carried; checked: RealSurfacePeriodIndex §0.12 on main, Etingof-Gelaki Theorems 4.3 and 4.4 in the arXiv text, three pinned Tau Ceti declarations, the one-line change outside the folder, the pull request text; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry as the only warning",
+  "text": "cf4863a15076ead8",
+  "supplier_gaps": "add"
+ }
+}
