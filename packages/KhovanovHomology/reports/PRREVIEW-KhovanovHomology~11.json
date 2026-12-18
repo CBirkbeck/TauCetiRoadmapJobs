@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KhovanovHomology~11",
+  "head": "da62248b27ee5ea9af635e8c48988495bbc6cefa",
+  "pr": 7143,
+  "folder": "KhovanovHomology",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since a97f99c. Checked: the four small corrections of the previous review (three repaired, the koszulBraiding name not, carried as C01); the changed passages of sections 7.5, 7.6, 7.7, the Layer 7 Dependencies and the KnottedSurfaceMovies supplier contract against KnottedSurfaceMovies 4.1, 4.2, 4.5 at this head and Jacobsson section 3.2 Remark; no cycle through the new edge 7.6 -> KnottedSurfaceMovies 4.2; the title and description against the head, including the section dictionary for pull request 7229 against the LinkDiagrams headings at its head. Automatic checks all passed; depcheck rerun 0 problems; section check 0 new cycles; Suggested.lean elaborates with five sorry warnings only. C02: the Layer 8 Dependencies line in untouched text keeps the unsigned section list form.",
+  "text": "3845328ed9882cd8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "da62248b27ee5ea9af635e8c48988495bbc6cefa",
+   "head": "bd9167a79abedbd539430732c836fde88efd5c68",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "KhovanovHomology"
+   ],
+   "corrections": true
+  }
+ }
+}
