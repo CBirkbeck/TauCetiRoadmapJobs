@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BunGAndNewtonStrata~23",
+  "head": "7bbc75aa0602f1afec858cf677789209ca83afb9",
+  "pr": 4629,
+  "folder": "BunGAndNewtonStrata",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since d6ad8f0. Checked: the pull request's title and the full description against this head, sentence by sentence for this folder (list entry, paragraph on the two rewritten passages, list of folders): all hold and cover the 8 changed lines against the merge base; the 4 section citations of VectorBundlesAndIsocrystals (§4.2, §6.1) and the 7 unit titles of the contract's Layer 5 and 6 lists resolved at this head; no layer or id removed; overlaps read (nothing shared, no dropped id); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with two sorry warnings only. The previous review had no finding; its format note N01 (Needs lines of 1.46 and 1.47) is carried, not blocking. Seeded sample falls in no changed line.",
+  "text": "47f838eda4c1430d",
+  "supplier_gaps": "add"
+ }
+}
