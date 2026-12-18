@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GromovHyperbolicGroups~2",
+  "head": "c9e85cc74fb52b8ba3d7439ed18d1dea79c83f2d",
+  "pr": 7168,
+  "folder": "GromovHyperbolicGroups",
+  "date": "2026-12-18",
+  "findings": 9,
+  "blocking": 9,
+  "corrections": 10,
+  "format_notes": 3,
+  "notes": "Full review. Scope passes (geometric group theory; DK18 AMS Coll. 63, GMRS Trans. AMS 350, Mitra Proc. Indian Acad. Sci. 114; no personal sources). Seeded sample of 15 sections checked: 51 locators read in DK18 (author's file), AGM09, AGM16, Agol, Mitra, Gitik, Halder-Sardar; BH, GdlH, GMRS, Bow12, Kap01, Tukia94, Bow99 not readable legally. Suggested.lean elaborates (45 sorry warnings only); a probe copy with five extra statements elaborates. Dependency check: 0 problems. Findings: 2.1 Lean bound lacks IsGeodesicSpace; 2.1/3.4 false for negative Rips constant; sorry'd instance; false Checks in 1.2 and 11.5; four statable headlines absent (local-to-global, boundary of H^n, FP_infinity/FL, Bowditch identification); double ownership with HyperbolicGroups/QuasiIsometries; linear-isoperimetric converse cited by RelativelyHyperbolicGroupsAndDehnFilling 8.2 is unowned; FinitenessAndDualityOfGroups 4.4 cited for the Euler characteristic (it is 8.4). Gate: TeX hits inside code spans and five Dictionary declaration names set aside as false positives; PR numbers and letI kept as format notes; sorry instance kept as a finding.",
+  "text": "41999711f3f80255",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The theorems of Layers 1, 3, 5 and 6 have a second owner in two open roadmaps, and calling those roadmaps superseded does not settle ownership",
+    "where": "HyperbolicGroups and QuasiIsometries narrow the shared objects to citations of GromovHyperbolicGroups",
+    "raised": "PRREVIEW-GromovHyperbolicGroups~2"
+   }
+  ]
+ }
+}
