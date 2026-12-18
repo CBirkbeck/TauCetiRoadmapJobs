@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TopologicalCombinatorics~5",
+  "head": "68762347d4e9f4272e0836c6937890e791873974",
+  "pr": 7221,
+  "folder": "TopologicalCombinatorics",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since f50dae0. Checked: the added scope bullet naming PolynomialPartitioningAndIncidences Layer 1 as owner of the polynomial ham sandwich theorem, resolved at this head (its 1.3 Needs, Dependencies, scope and supplier contract cite 5.1 correctly); the Veronese derivation recomputed (n=2 D=2 gives M=5 and conics, n=1 D=1 the median, D=0 or n=0 gives M=0 with 5.1 not invoked); the interface of ham_sandwich elaborated in a scratch probe on EuclideanSpace R (Fin M) via finrank_euclideanSpace_fin; 5.1 and its Checks recomputed; 3 locators into Roldan-Pensado-Soberon read (Thm 1.2.2 p. 4, proof p. 5, Thm 4.3.1 p. 26, which gives the Stone-Tukey attribution; Duke 1942 venue via Crossref). Suggested.lean elaborates with nine sorry warnings only; depcheck 0 problems; automatic checks all passed (a hand run flags only the PR's own four folders as outside, set aside). Layers 1-5 kept line for line. Earlier format note (rank for finrank, untouched text) not repaired, repeated as N01. One small correction to the PR description (Borsuk-Ulam named where 5.1 is consumed).",
+  "text": "27aa75a3196bc1dd",
+  "supplier_gaps": "add"
+ }
+}
