@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticSurfacesAndUniruledness~9",
+  "head": "7db45d18e2f836f614d273c24e1c86d4874b1c75",
+  "pr": 7139,
+  "folder": "EllipticSurfacesAndUniruledness",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since 84200f8. Checked the new Downstream-consumers bullet and the revised Corollaries paragraph against HilbertModularSurfaces at this head and against Convention 4, sections 0.3, 1.2-1.4 and their Suggested.lean signatures; adversarial table with computed values (blowups of P2, a K3 and an abelian surface; m = 0 for the rational-surface gloss); Stacks Lemmas 54.17.1-54.17.2 read; Kollar IV.1.11 and Hartshorne II.8.19 not readable. Automatic checks all passed; depcheck 0 problems on both folders, no cycle; Suggested.lean unchanged and elaborates with sorry warnings only; description agrees with the head. Same head as the previous review: its two small corrections (one on untouched text) and one format note stand.",
+  "text": "e48dea75d5a2de22",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7db45d18e2f836f614d273c24e1c86d4874b1c75",
+   "head": "abf5e08d37b69282037a01e01cfb9fe7377497d1",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "EllipticSurfacesAndUniruledness"
+   ],
+   "corrections": true
+  }
+ }
+}
