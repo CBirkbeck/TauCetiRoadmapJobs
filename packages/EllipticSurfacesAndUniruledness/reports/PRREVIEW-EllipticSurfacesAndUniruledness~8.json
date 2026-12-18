@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticSurfacesAndUniruledness~8",
+  "head": "7db45d18e2f836f614d273c24e1c86d4874b1c75",
+  "pr": 7139,
+  "folder": "EllipticSurfacesAndUniruledness",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since 84200f8. Checked the new Downstream-consumers bullet and the revised Corollaries paragraph against HilbertModularSurfaces at this head and against README Convention 4, §§0.3, 1.2-1.4 and the Suggested.lean declarations they name; a Lean probe instantiates the four invariance and Hodge-symmetry theorems at k = C; Stacks 54.17.1-54.17.2 (tags 0C5R, 0C5S) read for the §1.4 route; seeded sample checked where it falls in the affected text (0.3, 1.3, 1.4; Kollar and Hartshorne not readable). Automatic checks all passed; the two inherited gap tokens set aside as false positives (they name other roadmaps' requests that this roadmap proves); depcheck 0 problems, no cycle with the new consumer; elaboration 19 sorry warnings only; previous review's format note on Scheme.IsRationalOver still open (untouched text).",
+  "text": "e48dea75d5a2de22",
+  "supplier_gaps": "add"
+ }
+}
