@@ -1,0 +1,1197 @@
+{
+ "roadmap": "ArakelovDegreesOnArithmeticGaussianGeometries",
+ "title": "Arakelov degrees on arithmetic Gaussian geometries",
+ "parent": null,
+ "summary": "Arakelov degrees on arithmetic Gaussian geometries: the cocycle identity for image defects of saturated realisations and their join defects, the definition of an Arakelov degree by (D1)–(D8) with the two-sided estimate on lines, elimination chains bounded by the prime defect bound, domination of step-generated subspaces and finiteness of global image defects, separation theorems over ℤ, consistency of the degree inequalities, existence of a degree on every arithmetic Gaussian geometry, unconditional existence of one geometry with a degree, and convexity.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Image and join defects",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "IsSaturatedRealisation.imageDefect_cocycle",
+     "statement": "For S ∈ Sub_M(ι), κ × ι matrices t, t′ and a μ × κ matrix s: (a) if S ⊆ ker(t − t′) then ldef_r(t, S) = ldef_r(t′, S); (b) ldef_r(st, S) + ldef_r(t, S ∩ ker(st)) = ldef_r(s, tS) + ldef_r(t, S) in [0, ∞], where ldef_r(t, S) = rel_T(r(tS), t·r(S)).",
+     "hypotheses": [
+      "A commutative ring A, an A-algebra K, a system M over K of mass 1 read over A, a closed system T over A and a saturated realisation r of M in T; matrices over A."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/RedBound.lean (cocycle identity), MDD/LogSum.lean (restriction), for the realisations of an arithmetic Gaussian geometry"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticGaussianGeometriesPartII §1.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §3.2",
+      "roadmap:ArithmeticGaussianGeometries §2.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "gap:defect-calculus-of-saturated-realisations"
+     ],
+     "api": [
+      {
+       "name": "subadditivity",
+       "role": "consequence",
+       "statement": "ldef_r(st, S) ≤ ldef_r(s, tS) + ldef_r(t, S), the subadditivity of ArithmeticGaussianGeometriesPartII §3.2(b)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero matrix",
+       "kind": "degenerate",
+       "statement": "For s = 0 both sides of (b) reduce to ldef_r(t, S), since ldef_r(0, ·) = 0 and ker 0 is everything."
+      },
+      {
+       "name": "correction term",
+       "kind": "computation",
+       "statement": "Under the scalar condition at ℓ with t = diag(1, ℓ), s = (1 0), S = W²: ldef(st, W²) = 0, ldef(s, tW²) = 0, ldef(t, W²) = 1 and ldef(t, 0 ⊕ W) = 1, so (b) reads 0 + 1 = 0 + 1 while subadditivity is strict."
+      },
+      {
+       "name": "scalars",
+       "kind": "compatibility",
+       "statement": "For s = (q), t = (q′) under a v-scalar condition, both sides are (v(q) + v(q′))·rank S, agreeing with ArithmeticGaussianGeometriesPartII §3.2(e)."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "IsSaturatedRealisation.imageDefect_split_eq",
+     "statement": "(a) If E′E = 1 for matrices over A and F has a left inverse over A, then ldef_r(F t E′, ES) = ldef_r(t, S); in particular ldef_r(P_f t P_e⁻¹, e·S) = ldef_r(t, S) for bijections e, f. (b) The join defect jdef_r(S, S′) = rel_T(r(S + S′), r(S) + r(S′)) equals ldef_r([1 | 1], S ⊕ S′) = jdef_r(S′, S), and is 0 when S ⊆ S′.",
+     "hypotheses": [
+      "A commutative ring A, an A-algebra K, a system M over K of mass 1 read over A, a closed system T over A and a saturated realisation r of M in T; matrices over A."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/RedBound.lean (permutations and joins)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §3.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §3.2",
+      "roadmap:ArithmeticGaussianGeometries §2.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §7.2",
+      "gap:defect-calculus-of-saturated-realisations"
+     ],
+     "api": [
+      {
+       "name": "join defect",
+       "role": "definition",
+       "statement": "jdef_r(S, S′) = rel_T(r(S + S′), r(S) + r(S′)) ∈ [0, ∞], defined since r is monotone."
+      }
+     ],
+     "tests": [
+      {
+       "name": "integral left inverse needed",
+       "kind": "non-example",
+       "statement": "F = (ℓ) has a left inverse only over ℚ, and ldef_r(ℓ, S) = rank S ≠ 0 = ldef_r(1, S) under the scalar condition at ℓ."
+      },
+      {
+       "name": "a join defect",
+       "kind": "computation",
+       "statement": "Under the scalar condition at ℓ, S = W ⊕ 0 and S′ = (1, ℓ)·W have jdef_r(S, S′) = rel(o², o ⊕ ℓ·o) = 1 although S ∩ S′ = 0."
+      },
+      {
+       "name": "permutations",
+       "kind": "computation",
+       "statement": "ldef_r(diag(ℓ, 1), W²) = ldef_r(diag(1, ℓ), W²) = 1 under the scalar condition at ℓ."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "IsSaturatedRealisation.rel_elimination_eq_imageDefect",
+     "statement": "For ι = {k} ⊔ κ, u ∈ A^κ, the elimination map M_u : x ↦ (x_j − u_j x_k)_j, the inclusion R and e(u) = (1, u): (a) rel_T(r(S + e(u)·W), r(S) + e(u)·o) = ldef_r(M_u, S); (b) rel_T(r(M_u⁻¹Y′), r(M_u⁻¹Y) + Ru′·o) = rel_T(r(Y′), r(Y) + u′·o); (c) rank(M_u⁻¹Y) = rank(Y) + 1.",
+     "hypotheses": [
+      "A commutative ring A, an A-algebra K, a system M over K of mass 1 read over A, a closed system T over A and a saturated realisation r of M in T; matrices over A.",
+      "S ∈ Sub_M(ι), Y, Y′ ∈ Sub_M(κ), u′ ∈ A^κ."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/Index.lean, MDD/ArithmeticCondition.lean"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticGaussianGeometries §2.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "gap:defect-calculus-of-saturated-realisations"
+     ],
+     "api": [
+      {
+       "name": "elimination map",
+       "role": "definition",
+       "statement": "M_u R = 1, M_u e(u) = 0 and ker M_u = e(u)·W."
+      }
+     ],
+     "tests": [
+      {
+       "name": "nothing left",
+       "kind": "degenerate",
+       "statement": "For κ empty both sides of (a) are 0."
+      },
+      {
+       "name": "one elimination",
+       "kind": "computation",
+       "statement": "Under a v-scalar condition, ι = {1, 2}, u = (q), S = W ⊕ 0: both sides of (a) equal v(q)."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.globalDefect_cocycle",
+     "statement": "On 𝔄, with gdef(t, S) = Σ_ℓ log ℓ·ldef_ℓ(t, S) and jdef(S, S′) = Σ_ℓ log ℓ·jdef_ℓ(S, S′): (a) 1.1 and 1.2 hold for gdef and jdef; (b) gdef is additive on block-diagonal matrices and direct sums, 𝒢-invariant, and 0 on matrices with integral left inverses; (c) the sums over ℓ of 1.3(a), (b) hold, so that the first equals gdef(M_u, S).",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ.",
+      "integer matrices."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/LogSum.lean, MDD/RedBound.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:ArithmeticGaussianGeometriesPartII §3.2",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.3",
+      "mathlib:tsum_add",
+      "mathlib:Nat.Primes"
+     ],
+     "api": [
+      {
+       "name": "product formula",
+       "role": "used with",
+       "statement": "gdef(q·t, S) = gdef(t, S) + rank(tS)·log abs(q) for q ≠ 0 (ArithmeticGaussianGeometriesPartII §5.3(a))."
+      },
+      {
+       "name": "real form",
+       "role": "consequence",
+       "statement": "Where all terms are finite, the identities hold in ℝ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "global join defect",
+       "kind": "computation",
+       "statement": "jdef(W ⊕ 0, (1, ℓ)·W) = log ℓ, since jdef_p = v_p(ℓ) at every prime p."
+      },
+      {
+       "name": "lines",
+       "kind": "computation",
+       "statement": "gdef((q, 1)ᵀ, W) = 0 and gdef((q), W) = log abs(q)."
+      },
+      {
+       "name": "projection of a line",
+       "kind": "computation",
+       "statement": "The cocycle identity gives gdef(pr, (q, 1)·W) = log abs(q)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Arakelov degrees",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree",
+     "statement": "An Arakelov degree on 𝔄 is a family deg_ι : Sub(ι) → ℝ with, for step-generated S, S′ and step subspaces U: (D1) gdef(t, S) < ∞; (D2) deg S ≤ 0; (D3) deg(S ⊕ S′) = deg S + deg S′; (D4) deg(e·S) = deg S; (D5) deg(g·S) = deg S for g ∈ 𝒢; (D6) deg U ≥ −h(rank U); (D7) deg(gS) ≥ deg S + gdef(g, S) − rank S·log max(g) − cost(g) for g injective on integer vectors; (D8) deg(flat S) + deg(pr S) ≥ deg S + gdef(pr, S) − card(ι ⊔ κ)·log 2.",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ.",
+      "No condition off the step-generated subspaces; no continuity."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/ArakelovDegree.lean (a structure bundling the function with its eight conditions, mixed alphabet)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.3",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.2",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4",
+      "mathlib:Real.binEntropy"
+     ],
+     "api": [
+      {
+       "name": "first consequences",
+       "role": "API",
+       "statement": "2.2: vanishing on 0, W^ι and Sub(∅); additivity on products; −log 2 ≤ deg U ≤ 0."
+      },
+      {
+       "name": "lines",
+       "role": "API",
+       "statement": "2.3: two-sided bounds on v·W."
+      },
+      {
+       "name": "convexity",
+       "role": "API",
+       "statement": "7.3: the degrees form a closed convex set."
+      }
+     ],
+     "tests": [
+      {
+       "name": "signs",
+       "kind": "characterisation",
+       "statement": "For g = (q) on W, (D7) reads deg W ≥ deg W − log 2; for S = W ⊕ W, (D8) reads 2 deg W ≥ deg(W ⊕ W) − 2 log 2."
+      },
+      {
+       "name": "zero family",
+       "kind": "non-example",
+       "statement": "The zero family satisfies (D2)–(D6) but violates (D8) at (5, 1)·W: 0 ≥ log 5 − 2 log 2 fails."
+      },
+      {
+       "name": "zero family fails (D7)",
+       "kind": "non-example",
+       "statement": "For q ≥ 7, S = (1, q)·W and g = [[q, −1], [0, q]] (det q², injective on integer vectors): gS = 0 ⊕ W, gdef(g, S) = 2 log q by the cocycle identity and the product formula, max(g) = q, cost(g) = log 6, so (D7) for the zero family would read 0 ≥ log(q/6), false."
+      },
+      {
+       "name": "multiples of rank",
+       "kind": "non-example",
+       "statement": "c·rank satisfies (D2) and (D6) at W only for c = 0, the zero family, which fails (D7) and (D8)."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.deg_pi",
+     "statement": "For an Arakelov degree: (a) deg = 0 on Sub(∅), and deg 0 = deg W^ι = 0; (b) deg(∏_j S_j) = Σ_j deg S_j for step-generated S_j ∈ Sub(ι), in particular deg(U^ι) = card ι·deg U; (c) −log 2 ≤ −h(rank U) ≤ deg U ≤ 0.",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ.",
+      "deg an Arakelov degree (2.1)."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/KerCongr.lean, MDD/AddBound.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "mathlib:Fintype.induction_empty_option",
+      "mathlib:Real.binEntropy_le_log_two"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty products",
+       "kind": "degenerate",
+       "statement": "For J empty, ∏_j S_j ∈ Sub(∅) has degree 0, the empty sum."
+      },
+      {
+       "name": "steps of rank 1/2",
+       "kind": "computation",
+       "statement": "deg U ∈ [−log 2, 0] and deg(U^ι) ∈ [−card ι·log 2, 0]."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.deg_columnImage_mem_Icc",
+     "statement": "For an Arakelov degree and nonzero v ∈ ℤ^n with gcd d, m = max abs(v_i) and z nonzero entries: −log(m/d) − z·log 2 ≤ deg(v·W) ≤ −log(m/d) + n·log 2.",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ.",
+      "deg an Arakelov degree; v ≠ 0."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/AddBound.lean (bounds for the degree defect of a rational matrix: above by the size of its entries, below for the multiplication matrix of a coprime pair); the estimate for deg(v·W) is derived here from (D4), (D7), (D8) and 1.4"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.1",
+      "target:2.2",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "mathlib:Finset.gcd",
+      "mathlib:Finset.gcd_eq_sum_mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lines L_q",
+       "kind": "computation",
+       "statement": "For v = (q, 1), q ≠ 0, deg(L_q) is within 2 log 2 of −log abs(q); for q = 0, deg(0 ⊕ W) = 0 ∈ [−log 2, 2 log 2]."
+      },
+      {
+       "name": "coprime pairs",
+       "kind": "computation",
+       "statement": "For coprime nonzero (a, b), deg is within 2 log 2 of −log max(abs a, abs b)."
+      },
+      {
+       "name": "unit vectors",
+       "kind": "degenerate",
+       "statement": "v = e_1 gives deg(W ⊕ 0) = 0 ∈ [−log 2, n log 2]."
+      },
+      {
+       "name": "rescaling",
+       "kind": "characterisation",
+       "statement": "v and d′v give the same subspace and the same bounds."
+      },
+      {
+       "name": "two degrees",
+       "kind": "characterisation",
+       "statement": "Two degrees differ on v·W by at most (n + z) log 2."
+      },
+      {
+       "name": "zero family",
+       "kind": "non-example",
+       "statement": "For abs(q) ≥ 5 the upper bound log(4/abs q) < 0, so no degree vanishes on L_q. At the (D7) instance of 2.1 on (1, q)·W with q ≥ 7, the upper bound makes the right side of (D7) at most log(2/3) < 0 = deg(0 ⊕ W)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Elimination chains",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsEliminationChain",
+     "statement": "Ch(ι, S, a, c, X, y) is the least relation with (E0) Ch(∅, S, a, c, 0, 0) and (E1): for k ∈ ι, ι′ = ι ∖ {k}, v ∈ ℤ^(ι′) with log abs(v_j) ≤ a_k − a_j when v_j ≠ 0, c′ = c raised by 1 where v_j ≠ 0, Ch(ι′, M_v S, a|ι′, c′, X, y) gives Ch(ι, S, a, c, gdef(M_v, S) + X, y + a_k(rank S − rank M_v S) − log(1 + c_k)). Laws: relabelling, shifting weights (y + α·rank S), raising counters (cost Σ log(1 + c″_j)), constant weights (Ch(ι, S, α, 0, X, α·rank S) for some X).",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ.",
+      "S ∈ Sub(ι), a ∈ ℝ^ι, c ∈ ℕ^ι."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/Count.lean (the relation, relabelling, shift, counters), MDD/Matrix2.lean (constant weights)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ArithmeticGaussianGeometries §1.2",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "mathlib:Fintype.induction_empty_option"
+     ],
+     "api": [
+      {
+       "name": "relabelling",
+       "role": "law",
+       "statement": "Ch(κ, e·S, a ∘ e⁻¹, c ∘ e⁻¹, X, y) for bijections e."
+      },
+      {
+       "name": "shift",
+       "role": "law",
+       "statement": "Ch(ι, S, a + α, c, X, y + α·rank S)."
+      },
+      {
+       "name": "counters",
+       "role": "law",
+       "statement": "Ch(ι, S, a, c + c″, X, y′) with y′ ≥ y − Σ_j log(1 + c″_j)."
+      },
+      {
+       "name": "constant weights",
+       "role": "law",
+       "statement": "Ch(ι, S, α, 0, X, α·rank S) for some X."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one coordinate",
+       "kind": "computation",
+       "statement": "The chains on {k} for U are exactly Ch({k}, U, a, c, 0, a_k rank U − log(1 + c_k))."
+      },
+      {
+       "name": "two coordinates",
+       "kind": "computation",
+       "statement": "For S = W ⊕ U, eliminating 1 with v = (q): X = (1 − u) log abs(q) and y = a₁u + a₂ − log 2."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsEliminationChain.exists_flag",
+     "statement": "A chain Ch(ι, S, a, c, X, y) unfolds into an integer ι × n matrix v (n = card ι), a flag S = T_0 ⊆ … ⊆ T_n = W^ι with T_(i+1) = T_i + v_i·W and reals λ_i with log abs(v_ji) ≤ λ_i − a_j on nonzero entries, such that X = Σ_ℓ log ℓ Σ_i rel_ℓ(r_ℓ(T_(i+1)), r_ℓ(T_i) + v_i·o_ℓ) and y = Σ_j a_j − Σ_i λ_i(rank T_(i+1) − rank T_i) − Σ_j log(c_j + n_j(v)), with n_j(v) ≥ 1.",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/Index.lean, MDD/ArithmeticCondition.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one coordinate",
+       "kind": "computation",
+       "statement": "v = (1), T_1 = W, λ_0 = a_k reproduce X = 0 and y = a_k rank U − log(1 + c_k)."
+      },
+      {
+       "name": "two coordinates",
+       "kind": "compatibility",
+       "statement": "v = [[1, 0], [q, 1]] reproduces X = (1 − u) log abs(q) and y = a₁u + a₂ − log 2."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "allocationEntropy_fromCols_le",
+     "statement": "For a row allocation w of ([1 | v], (u, sh)), weights a, λ with log abs(v_ji) ≤ λ_i − a_j on nonzero entries and counters c with c_j + n_j(v) ≥ 1: u ∈ [0, 1]^ρ and E([1 | v], w) ≤ Σ_i λ_i sh_i − Σ_j a_j + Σ_j (a_j u_j + h(u_j)) + Σ_j log(c_j + n_j(v)).",
+     "hypotheses": [
+      "ρ, κ finite, v an integer ρ × κ matrix, row allocations as in EntropyProfilesAndGaussianModels §8.2."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/RelBound.lean"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModels §8.2",
+      "mathlib:Real.negMulLog",
+      "mathlib:Real.concaveOn_negMulLog",
+      "mathlib:ConcaveOn.le_map_sum",
+      "mathlib:Real.binEntropy",
+      "gap:entropy-estimate-for-row-allocations"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sharpness",
+       "kind": "computation",
+       "statement": "For v = (q), c = 0 and λ − a = log abs(q), both sides equal h(u) + (1 − u) log abs(q)."
+      },
+      {
+       "name": "support term",
+       "kind": "non-example",
+       "statement": "For v = (1 1), u = 0 and w = (0, 1/2, 1/2), E = log 2 equals the bound; without log(c_j + n_j(v)) the bound would be 0."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsEliminationChain.add_le_entropy",
+     "statement": "If U_j (j ∈ ι) are step subspaces and Ch(ι, ∏_j U_j, a, c, X, y), then X < ∞ and X + y ≤ E(U, a) = Σ_j (a_j rank U_j + h(rank U_j)).",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/Count.lean (statement); MDD/Index.lean, MDD/RelBound.lean, SRI/ArithmeticGaussianGeometry.lean (route)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.3",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.2",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one coordinate",
+       "kind": "degenerate",
+       "statement": "X = 0 and y = a u − log(1 + c) ≤ a u + h(u)."
+      },
+      {
+       "name": "two coordinates",
+       "kind": "computation",
+       "statement": "The bound reads (1 − u)(log abs(q) − a₁ + a₂) ≤ log 2 + h(u), with slack log 2 + h(u) when log abs(q) = a₁ − a₂."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsEliminationChain.join_cut",
+     "statement": "(a) Chains Ch(ι, pr S, a, c, X, y) and Ch(κ, flat S, a′, c′, X′, y′) give Ch(ι ⊔ κ, S, (a, a′), (c, c′), X″, y + y′) with X″ ≥ X + X′ + gdef(pr, S). (b) For g injective on integer vectors with log abs(g_ki) ≤ a_i − b_k on nonzero entries, a chain Ch(κ ⊔ μ, gS ⊕ S′, (b, a′), 0, X, y) gives Ch((ι ⊔ κ) ⊔ μ, (S ⊕ 0) ⊕ S′, ((a, b), a′), 0, X′, y′) with X′ ≥ X + gdef(g, S) and y′ ≥ y − cost(g).",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/ToFunElim2.lean (a); MDD/Matrix2.lean, MDD/EvalDistinctElim.lean, MDD/Reindex.lean (b)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "direct sums",
+       "kind": "degenerate",
+       "statement": "For S = S₁ ⊕ S₂, gdef(pr, S) = 0 and (a) concatenates chains."
+      },
+      {
+       "name": "a scalar",
+       "kind": "computation",
+       "statement": "For g = (q), S = W: X′ ≥ log abs(q) and y′ ≥ −log 2, matching the direct chain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Domination of step-generated subspaces",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "generatedFamily_induction",
+     "statement": "In a submodule system over ℚ, for a set 𝒰 of one-coordinate subspaces with W ∈ 𝒰 and its generated family 𝒮: a property holding on 𝒰 and passing to S ⊕ S′, to e·S, to gS for integer g injective on integer vectors, and from S ∈ Sub(ι ⊔ κ) to flat S and pr S, holds on all of 𝒮. For the step family of 𝔄 this is the induction principle for step-generated subspaces.",
+     "hypotheses": [
+      "A submodule system over ℚ; W ∈ 𝒰."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/SubHI.lean, LSD/SubTopSumPermData.lean"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.3",
+      "mathlib:Matrix.fromRows",
+      "mathlib:Matrix.fromBlocks",
+      "mathlib:Fintype.induction_empty_option",
+      "gap:induction-principle-for-generated-families"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "images are needed",
+       "kind": "non-example",
+       "statement": "Relabelled products of members of 𝒰 satisfy (i)–(iii) and (v) but not (iv): the diagonal (1, 1)·W is not a product."
+      },
+      {
+       "name": "steps",
+       "kind": "compatibility",
+       "statement": "For 𝔄, 𝒰 is the set of step subspaces (containing W = (F zero)_0) and 𝒮 the step family."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.exists_isDominated",
+     "statement": "With transports (S, a) ⇒_d (S′, a′) and domination of S with constant B by step subspaces U and weights a⁰: (a) a step subspace U has constant h(rank U), Sub(∅) constant 0; (b) e·S, flat S and pr S keep B; (c) S ⊕ S′ has B + B′ and S^N has N·B; (d) gS has B + r·rank S + cost(g); (e) every step-generated S is dominated.",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/Bound.lean, MDD/Reindex.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.5",
+      "target:4.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4"
+     ],
+     "api": [
+      {
+       "name": "transport",
+       "role": "definition",
+       "statement": "Every chain Ch(ι, S, a, 0, X, y) has Ch(κ, S′, a′, 0, X′, y′) with X ≤ X′ and y + d ≤ y′."
+      },
+      {
+       "name": "domination",
+       "role": "definition",
+       "statement": "(S ⊕ S′, (0, a′)) ⇒_(E(U, a⁰) − B) (∏ U ⊕ S′, (a⁰, a′)) for all S′, a′."
+      }
+     ],
+     "tests": [
+      {
+       "name": "a step subspace",
+       "kind": "characterisation",
+       "statement": "For U dominated by itself with weight 0, the identity transport requires E((U), (0)) − B ≤ 0, so h(rank U) is the least constant for this choice; for W it is 0."
+      },
+      {
+       "name": "a scalar",
+       "kind": "computation",
+       "statement": "W has constant 0; (d) gives qW = W the constant log abs(q) + log 2, not the least one."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.globalImageDefect_ne_top",
+     "statement": "If S is dominated with constant B, every chain Ch(ι ⊔ m, S ⊕ ∏_j V_j, (0, b), 0, X, y) has X < ∞ and X + y − E(V, b) ≤ B. Hence gdef(t, S) < ∞ for every step-generated S and integer t: (D1) holds in every 𝔄.",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/Bound.lean, MDD/AddNeTopNeTopOfLeNeTop.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:3.1",
+      "target:3.4",
+      "target:3.5",
+      "target:4.2",
+      "target:2.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "columns",
+       "kind": "computation",
+       "statement": "gdef(v, W) = log gcd(v) < ∞ (2.3)."
+      },
+      {
+       "name": "steps",
+       "kind": "compatibility",
+       "statement": "For S = U the bound is 3.4 for (U, V) with weights (0, b)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Separation over the integers",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "exists_addMonoidHom_le_of_addSubmonoid",
+     "statement": "For an abelian group V and a submonoid M₀ ⊆ V × ℝ with (H1) (0, t) ∈ M₀ ⇒ t ≤ 0 and (H2) every v has some (v, t) ∈ M₀, there is a homomorphism f : V → ℝ with t ≤ f(v) for all (v, t) ∈ M₀.",
+     "hypotheses": [
+      "V an abelian group; (H1); (H2)."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/AddSubmonoidMaximal.lean"
+     },
+     "prerequisites": [
+      "mathlib:zorn_le_nonempty₀",
+      "mathlib:AddSubmonoid",
+      "mathlib:AddMonoidHom"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "computed family",
+       "kind": "computation",
+       "statement": "V = ℤ, M₀ = ℕ(1, 0) + ℕ(−1, −1): the solutions are f(n) = c·n with c ∈ [0, 1], none largest."
+      },
+      {
+       "name": "torsion",
+       "kind": "degenerate",
+       "statement": "V = ℤ/2: f = 0 works since 2(v, t) = (0, 2t) forces t ≤ 0."
+      },
+      {
+       "name": "(H1) needed",
+       "kind": "non-example",
+       "statement": "M₀ = ℕ(0, 1) on V = 0 has no f."
+      },
+      {
+       "name": "(H2) needed",
+       "kind": "non-example",
+       "statement": "On ℤ, the (0, t) with t ≤ 0 and the (n, t) with n ≥ 1 form a submonoid with (H1) and no f."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "exists_invariant_le_of_locallyFinite",
+     "statement": "Let G have finite finitely generated subgroups and act on sets 𝒞, ℬ; c : 𝒞 → ℤ^(ℬ) equivariant, γ : 𝒞 → ℝ invariant, with (K) Σ n_p c(p) = 0 ⇒ Σ n_p γ(p) ≤ 0 and (Sp) every ±e_b an ℕ-combination of values of c. Then some G-invariant f : ℬ → ℝ has γ(p) ≤ Σ_b c(p)(b) f(b) for all p.",
+     "hypotheses": [
+      "G locally finite; (K); (Sp)."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/GramEqDet.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "mathlib:Finsupp",
+      "mathlib:Finsupp.mapDomain",
+      "mathlib:AddSubgroup.closure",
+      "mathlib:Subgroup.closure"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial group",
+       "kind": "compatibility",
+       "statement": "For G trivial this is 5.1 on the image monoid; (K) is (H1), (Sp) gives (H2)."
+      },
+      {
+       "name": "one basis element",
+       "kind": "characterisation",
+       "statement": "c(p_±) = ±e_b, γ = (x, y): (K) is x + y ≤ 0 and the solutions are f(b) ∈ [x, −y]."
+      },
+      {
+       "name": "invariance",
+       "kind": "computation",
+       "statement": "ℤ/2 swapping two basis elements with bounds 0 ≤ f_i ≤ 1: (0, 1) is a non-invariant solution, (1/2, 1/2) an invariant one."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Consistency of the degree inequalities",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.degreeInequalities",
+     "statement": "𝔅 is the commutative monoid of classes [S] of step-generated subspaces up to bijections of coordinates, with [S] + [S′] = [S ⊕ S′] and a 𝒢-action; 𝔇 ⊆ ℤ^(𝔅) × ℝ consists of the pairs (neg), (step), (add), (sub), (image), (cut). 𝔇 is 𝒢-stable, its γ are real, and f : 𝔅 → ℝ satisfies γ ≤ Σ c·f on 𝔇 exactly when S ↦ f([S]) satisfies (D2), (D3), (D6), (D7), (D8).",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/IdealInclusion.lean, LSD/FinsuppLinearCombinationsInCompletion.lean, LSD/NonemptyArakelovDegree.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.1",
+      "target:4.3",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.2",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
+      "mathlib:Finsupp"
+     ],
+     "api": [
+      {
+       "name": "dictionary",
+       "role": "characterisation",
+       "statement": "Inequalities of 𝔇 for f ⇔ (D2), (D3), (D6)–(D8) for S ↦ f([S]); (D4) automatic; (D5) ⇔ invariance."
+      }
+     ],
+     "tests": [
+      {
+       "name": "classes finer than ranks",
+       "kind": "non-example",
+       "statement": "[W ⊕ 0] ≠ [(1, 1)·W] though both have rank 1."
+      },
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "[S] + [W^∅] = [S]."
+      },
+      {
+       "name": "balanced pair",
+       "kind": "computation",
+       "statement": "(step) of W plus (neg) of [W] is (0, 0)."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.IsComposite",
+     "statement": "A composite (S, g, R) has source [S], target [pr gS] + [flat gS] and value gdef(g, S) + gdef(pr, gS) − rank S·log R − cost(g); a ⇝_v b if some composite from a to b has value ≥ v. (a) (image) and (b) (cut) pairs are composites; (c) ⇝ is closed under sums, hence k·a ⇝_(kv) k·b and 0 ⇝_0 0; (d) a ⇝_w a for some w.",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ.",
+      "g injective on integer vectors, abs(g_ki) ≤ R."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/WordOneLe.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:4.3",
+      "target:6.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "a line",
+       "kind": "computation",
+       "statement": "The composite of g = (q, 1)ᵀ on W has value −log abs(q) − 2 log 2."
+      },
+      {
+       "name": "rescaling",
+       "kind": "characterisation",
+       "statement": "(S, g, R) and (S, 2g, 2R) have the same value."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.composite_value_le_entropy",
+     "statement": "Amplification lemma: for step-generated S, g (κ₁ ⊔ κ₂) × ι injective on integer vectors with log abs(g_ki) ≤ r on nonzero entries, step subspaces U_j and T, if (pr gS ⊕ flat gS) ⊕ ∏_j U_j is a relabelling of S ⊕ T, then gdef(g, S) + gdef(pr, gS) − r·rank S − cost(g) ≤ Σ_j h(rank U_j). Route through certificates Cert(S, α, s) and their laws (i)–(vi).",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/MvPolynomial.lean, MDD/AddNeTopNeTopOfLeNeTop.lean, MDD/SumSumSumCommFlat.lean, MDD/BlockDiagonalApplyToRealNatCast.lean, MDD/SubS.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:3.1",
+      "target:3.5",
+      "target:4.2",
+      "target:4.3",
+      "target:6.2",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "mathlib:one_add_mul_le_pow",
+      "mathlib:Real.binEntropy_nonneg"
+     ],
+     "api": [
+      {
+       "name": "certificate",
+       "role": "definition",
+       "statement": "Cert(S, α, s): step subspaces V, weights b and a chain for S ⊕ ∏V with weights (α, b) and X = ∞ or s ≤ X + y − E(V, b)."
+      },
+      {
+       "name": "certificate laws",
+       "role": "API",
+       "statement": "(i) base; (ii) cuts; (iii) injective images; (iv) step factors; (v) sums, relabelling, monotonicity; (vi) domination bound s ≤ N·B on S^N."
+      }
+     ],
+     "tests": [
+      {
+       "name": "a scalar on a step",
+       "kind": "computation",
+       "statement": "S = U, g = (q): the left side is −log 2."
+      },
+      {
+       "name": "a line",
+       "kind": "computation",
+       "statement": "S = W, g = (q, 1)ᵀ cut after the first row: the left side is −2 log 2, the two log abs(q) cancelling."
+      },
+      {
+       "name": "base certificate",
+       "kind": "degenerate",
+       "statement": "Cert(W, α, α) holds and Cert(W^N, 0, s) forces s ≤ 0."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.degreeInequalities_consistent",
+     "statement": "Every finitely supported n : 𝔇 → ℕ with Σ_p n_p·c(p) = 0 has Σ_p n_p·γ(p) ≤ 0.",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/GrothendieckAddGroupSuccNsmul.lean, LSD/FinsuppLinearCombinationsInCompletion.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:6.1",
+      "target:6.2",
+      "target:6.3",
+      "mathlib:Algebra.GrothendieckAddGroup",
+      "mathlib:AddSubmonoid.LocalizationMap.eq_iff_exists",
+      "mathlib:Finsupp.linearCombination"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "step and sign",
+       "kind": "computation",
+       "statement": "(step) + (neg) of U: c = 0, γ = −h(rank U) ≤ 0."
+      },
+      {
+       "name": "cut and addition",
+       "kind": "computation",
+       "statement": "(cut) of W ⊕ W plus (add) of [W], [W]: γ = −2 log 2."
+      },
+      {
+       "name": "a line",
+       "kind": "computation",
+       "statement": "(image) of (q, 1)ᵀ on W, (cut) of L_q and (neg) of [0]: γ = −4 log 2, the logarithms of q cancelling."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Existence and convexity of Arakelov degrees",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.exists_isArakelovDegree",
+     "statement": "Every arithmetic Gaussian geometry, on every coordinate alphabet, has an Arakelov degree.",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/NonemptyArakelovDegree.lean (mixed alphabet), LSD/FinsuppLinearCombinationsInCompletion.lean"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:4.1",
+      "target:4.3",
+      "target:5.2",
+      "target:6.1",
+      "target:6.4",
+      "roadmap:EntropyProfilesAndGaussianModels §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lines",
+       "kind": "compatibility",
+       "statement": "The degree constructed lies in the interval of 2.3 on every line."
+      },
+      {
+       "name": "off the step family",
+       "kind": "characterisation",
+       "statement": "Values off the step-generated subspaces are free."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "exists_isArithmeticGaussianGeometry_isArakelovDegree",
+     "statement": "There is an arithmetic Gaussian geometry on the mixed alphabet with an Arakelov degree.",
+     "hypotheses": [
+      "None."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/NonemptyArakelovDegree.lean (last step); earlier steps at the cited sections"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "roadmap:GaussianModelsFromPlanarPricesPartII §5.2",
+      "roadmap:GaussianModelsFromPlanarPricesPartII §11.2",
+      "roadmap:GaussianModelsFromPlanarPricesPartII §11.3",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §3.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §6.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §13.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the chain",
+       "kind": "compatibility",
+       "statement": "Binary model → binary seed model → … → arithmetic Gaussian geometry → degree, each arrow a cited statement."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.convex_setOf_isArakelovDegree",
+     "statement": "The Arakelov degrees of 𝔄 form a nonempty convex subset of ∏_(ι, S) ℝ, closed in the product topology, in particular under pointwise limits.",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry on a coordinate alphabet, with Gaussian geometry (M, F, ·) over ℚ."
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSD/ArakelovDegree.lean (the eight conditions, each linear in deg)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.3",
+      "target:7.1",
+      "mathlib:Convex",
+      "mathlib:IsClosed"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "midpoints",
+       "kind": "computation",
+       "statement": "The midpoint of two degrees satisfies (D1)–(D8)."
+      },
+      {
+       "name": "not a cone",
+       "kind": "non-example",
+       "statement": "0 is not a degree, and deg(L_5) ≤ log(4/5) < 0 for every degree."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArithmeticGaussianGeometriesPartII",
+   "sections": [
+    "§1.1",
+    "Layer 3",
+    "§3.1",
+    "§3.2",
+    "§5.1",
+    "§5.3",
+    "§6.2"
+   ],
+   "what": "systems read over A; image defects and their laws; arithmetic Gaussian geometries with (A5), (A13), (A14), ldef_ℓ, gdef; the product formula; a geometry from a binary seed model"
+  },
+  {
+   "roadmap": "ArithmeticGaussianGeometries",
+   "sections": [
+    "§1.2",
+    "§2.1"
+   ],
+   "what": "saturated realisations with the kernel law and preimages at mass 1; the truncation identity (Checks)"
+  },
+  {
+   "roadmap": "LatticeSystemsWithRealScalingAndPlaces",
+   "sections": [
+    "§3.1",
+    "§3.3",
+    "§4.1",
+    "§4.2",
+    "§7.2"
+   ],
+   "what": "closed systems as lattice systems; rank–nullity for nested subspaces; scalar conditions; determinants (Checks)"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "§9.1",
+    "§9.2",
+    "§9.3",
+    "§9.4",
+    "§10.1",
+    "§10.2",
+    "§13.3"
+   ],
+   "what": "submodule systems, direct sums, products, morphisms, generated families; measured and finite-mass systems; independence"
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModels",
+   "sections": [
+    "§1.1",
+    "§2.2",
+    "§8.2"
+   ],
+   "what": "coordinate alphabets; local finiteness of the renaming group; row allocations and E(v, w)"
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModelsPartII",
+   "sections": [
+    "§3.1",
+    "§5.1",
+    "§5.2",
+    "§5.3"
+   ],
+   "what": "seed models; Gaussian geometries, the action of 𝒢, F(zero) = const_0"
+  },
+  {
+   "roadmap": "GaussianModelsFromPlanarPricesPartII",
+   "sections": [
+    "§5.2",
+    "§11.2",
+    "§11.3"
+   ],
+   "what": "the model clauses; binary models and the existence of one"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII",
+   "what": "join and global defects, the definition, lines, chains, domination and existence (1.2, 1.4, 2.1–2.3, Layers 3–4, 7.1, 7.2)"
+  },
+  {
+   "roadmap": "RankDimensionComparisonAndPrimeVanishingPartIII",
+   "what": "degrees and their existence, one geometry with a degree (2.1, 7.1, 7.2)"
+  },
+  {
+   "roadmap": "PrimePowerFiltrationSystemsPartII",
+   "what": "the definition and existence for the residue log bound (2.1, 7.1, 7.2)"
+  },
+  {
+   "roadmap": "FrobeniusPrimeSumBoundsFromArithmeticGaussianGeometry",
+   "what": "the definition, vanishing on 0 and W^ι, existence (2.1, 2.2, 7.1, 7.2)"
+  },
+  {
+   "roadmap": "HeightsOfFilteredBinaryForms",
+   "what": "the definition and (D2) (2.1), mostly through the Part II"
+  },
+  {
+   "roadmap": "HeightsOfFilteredBinaryFormsPartII",
+   "what": "the definition and (D2) (2.1), mostly through the Part II"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "defect-calculus-of-saturated-realisations",
+   "title": "Restriction, cocycle identity, split maps, joins and elimination maps for saturated realisations",
+   "neededBy": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4"
+   ],
+   "detail": "ArithmeticGaussianGeometriesPartII Layer 3 has products, split images and the subadditivity, direct-sum, invariance, scalar and determinant laws of image defects, but not the restriction law, the cocycle identity, invariance under matrices with left inverses, join defects or the transport identities of elimination maps. That roadmap is still in a pull request, so these statements are planned here as 1.1–1.3, sections of their own.",
+   "needs": "The restriction law, the cocycle identity, split-map invariance, join defects and the elimination-map identities for image defects of every saturated realisation over a commutative ring.",
+   "supplier": "ArakelovDegreesOnArithmeticGaussianGeometries",
+   "section": "1.1–1.3 (sections of their own; belong with ArithmeticGaussianGeometriesPartII Layer 3: Image defects of a saturated realisation)"
+  },
+  {
+   "slug": "entropy-estimate-for-row-allocations",
+   "title": "An entropy estimate for row allocations of [1 | v]",
+   "neededBy": [
+    "3.3",
+    "3.4"
+   ],
+   "detail": "EntropyProfilesAndGaussianModels §8.2 bounds E(v, w) by the Gibbs inequality Σ_j log Σ_i abs(v_ji), but not by weights a, λ with log abs(v_ji) ≤ λ_i − a_j and the support term. That roadmap is still in a pull request, so the estimate is planned here as 3.3, a section of its own.",
+   "needs": "A bound of E([1 | v], w) for a row allocation w by Σ λ_i sh_i − Σ a_j + Σ (a_j u_j + h(u_j)) + Σ log(c_j + n_j(v)).",
+   "supplier": "ArakelovDegreesOnArithmeticGaussianGeometries",
+   "section": "3.3 (a section of its own; belongs with EntropyProfilesAndGaussianModels Layer 8: Column systems and the axiom packages)"
+  },
+  {
+   "slug": "induction-principle-for-generated-families",
+   "title": "An induction principle for generated families over ℚ",
+   "neededBy": [
+    "4.1",
+    "4.2",
+    "7.1"
+   ],
+   "detail": "ContinuousRankLatticesAndFiltrations §9.4 defines generated families and gives their normal form, but no induction principle through direct sums, bijections, injective integer images, flats and projections. That roadmap is still in a pull request, so the principle is planned here as 4.1, a section of its own.",
+   "needs": "For a generated family over ℚ whose generators contain W, a property holding on the generators and passing to direct sums, bijections of coordinates, injective integer images, flats and projections holds on the whole family.",
+   "supplier": "ArakelovDegreesOnArithmeticGaussianGeometries",
+   "section": "4.1 (a section of its own; belongs with ContinuousRankLatticesAndFiltrations Layer 9: Submodule systems)"
+  }
+ ]
+}
