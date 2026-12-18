@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FourManifolds~25",
+  "head": "8e9b8ed7f37f9aaf6e253b41600cf793aade339e",
+  "pr": 7220,
+  "folder": "FourManifolds",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 160 changed lines since f50dae0. Checked the new section 5.4 (statement, route, four forms, derived statements, Checks), the Conventions paragraph on the cohomological form, the edits to 5.3, the Layer 5 Dependencies, the Summary, the supplier contracts and the References, and the two new Lean declarations; Bauer-Furuta Corollary 3.9 and Elkies' theorem read at their locators; Donaldson 1987 not readable; no seeded-sample target lies in a changed or affected passage. Automatic checks all passed (bare import Mathlib noted); dependency check 0 problems, but it misses the mutual citation of FourManifolds 5.4 and BauerFurutaInvariants 3.2 (R01); Suggested.lean elaborates with sorry the only warning; two probe statements show the homotopy classification and form realisation statable on the cup pairing (R02).",
+  "text": "babaf5e78e110c9f",
+  "supplier_gaps": "add"
+ }
+}
