@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantGlNLinkHomology~14",
+  "head": "cd2ae56150c2544a51e416190d72316bdbc3a946",
+  "pr": 7156,
+  "folder": "EquivariantGlNLinkHomology",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 84200f8. Checked the added clause of Layer 7's opening against GeometricTopology §6.6 at this head: it states the definition, the Milnor theorem and the consequences, in the normalization of §7.2. Adversarial rows computed: torus values, Milnor on T(2,5) and T(3,4), the -σ negative control on T(3,7), the braid consequences, and §7.1 j_r. Checked the affected passages (Summary, Owned elsewhere, Downstream consumers), the supplier-citation table, the pull request text, overlaps (GlNLinkHomologyFunctoriality §9.3 also proves the Milnor deduction; GeometricTopology on main is the owner, so the open roadmap is the one to change), and the venues of the headline sources. Automatic checks all passed; depcheck 0 problems; elaboration gives only 2 sorry warnings; Suggested.lean unchanged. Seeded sample outside Layer 7 untouched and not reopened.",
+  "text": "aa0f9e0247136d8a",
+  "supplier_gaps": "add"
+ }
+}
