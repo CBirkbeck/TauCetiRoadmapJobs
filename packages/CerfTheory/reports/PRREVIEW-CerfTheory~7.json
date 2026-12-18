@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CerfTheory~7",
+  "head": "fa179e24b297bafee97c30fbe7a1b291fd0da41f",
+  "pr": 7146,
+  "folder": "CerfTheory",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 267 changed lines since 84200f8. Checked every changed passage: the sampled targets of Layers 1-5 that the change touches (1.2 absolute statement, 2.2 family normal form and smooth chart, 2.3, 2.5 birth-death genericity, generic approximation and closed manifolds, 3.2 discs, 3.3, 3.5 connected level sets); 17 Tau Ceti declarations opened at the pin; 11 locators read in Cerf 1970, Laudenbach 2014 and Gay-Kirby (arXiv v5); 7 supplier citations resolved on main; consumer citations at this head; record kept (no layer or item removed). Depcheck 0 problems; the worker's automatic checks all passed; elaboration gives 5 sorry warnings only; #check @ types match the README. Findings: R01 false derivative count in the 2.2 route (the chart loses about half the derivatives); R02 3.2's embedded discs double-owned with HeegaardFloer M.0a while the scope paragraph disclaims them. Whitney 1943 not readable.",
+  "text": "6c6d847330d80b3c",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§3.2 now owns the embedding of the descending and ascending discs, which HeegaardFloer M.0a also owns",
+    "where": "HeegaardFloer §1.0a (M.0a), its sentence on global embedding for a Morse gradient",
+    "raised": "PRREVIEW-CerfTheory~7"
+   }
+  ]
+ }
+}
