@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DehnSurgeryIntersectionGraphs~1",
+  "head": "f9f2f930efd11675fcd4095e43c1f9ad2273112d",
+  "pr": 7224,
+  "folder": "DehnSurgeryIntersectionGraphs",
+  "date": "2026-12-18",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample (1.3, 2.2, 3.1-3.5, 4.2, 4.3, 5.1, 5.4, 6.1-6.4) checked against Gordon, Combinatorial methods (arXiv) and Gordon-Luecke 1989 (publisher open archive), and 6.5 against Kronheimer-Mrowka p. 296; CGLS 1987, Gordon-Luecke 1987/1996, Parry, Gabai, Glass and Waldhausen not readable legally. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 9 sorry warnings; one-tactic probe closes nothing; probe statement of 6.3 elaborates (R02). Supplier sections of GeometricTopology, Poincare3D, CerfTheory, MorseTheory resolved; GeometricTopology section 11.2 does not state tameness (R03). Findings: preferred framing missing (R01), 6.3 headline absent (R02), unsupported tameness citation (R03), Parry orthant form (R04), parallel-family criterion (R05).",
+  "text": "41403edba191d9d3",
+  "supplier_gaps": "add"
+ }
+}
