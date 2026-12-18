@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArithmeticGaussianGeometries"
+
+[[source]]
+id = "AAC26"
+authors = "Levent Alpöge; Andrew V. Sutherland (readable edition)"
+title = "Readable edition of the Alpöge–Anonymous–Claude Lean proofs, project 11-abc-roth-subspace-class-groups"
+year = 2026
+locator_scheme = "section"
+locator = "projects/11-abc-roth-subspace-class-groups/src/: files in the folders P/Framework/ArakelovDegreeBounds/FiltrationHeights, P/Framework/SubmoduleSystems/LatticeSystemsAndDegrees, P/Framework/SubmoduleSystems/CAT0Geometry, P/Framework/GaussianModels/StepRankIntegrals and P/Framework/GaussianModels/CentralLimitModels (abbreviated FH, LSD, CG, SRI and CLM in the brief); the file names are given at each target of the brief"
+version_note = "Machine-written Lean 4 development over Mathlib, unrefereed, not a pinned library: GitHub repository AndrewVSutherland/alpoge-anon-claude at commit 91ea0fd (still the head on 2026-12-18), Apache-2.0 (NOTICE: original release Levent Alpöge, readable edition Andrew V. Sutherland). Same work and key as in LatticeSystemsWithRealScalingAndPlaces, RealisationOfMatrixRankFunctionalsPartII and EntropyProfilesAndGaussianModelsPartII. Fetched file: StepRankIntegrals/HpurePure.lean; the other 23 files that the filed target names were read through the service at the same commit, all exist there and none contains sorry or an axiom. No identifier or line of it is reused. Cited for definitions and proof routes. The source states saturated realisations for systems over the rationals in closed systems over the integers, and local systems for power-invariant models; the brief widens both."
+url = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/GaussianModels/StepRankIntegrals/HpurePure.lean"
+fetched_from = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/GaussianModels/StepRankIntegrals/HpurePure.lean"
+fetched_at = "2026-12-18T02:04:19Z"
+sha256 = "f5dd04dc4df2515b424440c06f543b17de1961801a35621f7f0f2274345f3d1a"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["T1", "T2", "T3", "T4"]
