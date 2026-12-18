@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DistinguishedObjectsAndQuasiHopfIntegrals~7",
+  "head": "831061e3e07ee2583d324a8c44fcdd33da31a75d",
+  "pr": 6418,
+  "folder": "DistinguishedObjectsAndQuasiHopfIntegrals",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 8f5d515; the previous review had no finding. Checked: the pull request's title and description against this head and the folder's change (none contradicted); the two README files changed outside the folder since 8f5d515 (PivotalSpherical 6.5-6.7 as cited here untouched); all cross-roadmap citations re-resolved; four pinned declarations located; Suggested.lean elaborates with two sorry warnings only; dependency check 0 problems; automatic checks all passed; two adversarial rows computed on Sweedler's algebra and k[C_2].",
+  "text": "7d1453fa5f4dfad5",
+  "supplier_gaps": "add"
+ }
+}
