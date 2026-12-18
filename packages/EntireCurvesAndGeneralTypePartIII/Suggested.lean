@@ -13,6 +13,7 @@ import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.Topology.Semicontinuity.Basic
 import TauCeti.Analysis.Complex.LeviForm.Basic
 import TauCeti.Analysis.Complex.Wirtinger.Basic
+import TauCeti.Analysis.InnerProductSpace.FubiniStudy
 
 /-!
 # Entire curves and general type, part III: target signatures
@@ -94,9 +95,10 @@ def IsFrame (C : Cone N n) (y : EuclideanSpace ℂ (Fin N))
 
 end Cone
 
-/-- The Fubini–Study length `FS(y; V) = (|y|² |V|² - |⟪y, V⟫|²)/|y|⁴`, with no factor `1/π`. -/
+/-- The Fubini–Study length `FS(y; V) = (|y|² |V|² - |⟪y, V⟫|²)/|y|⁴`, with no factor `1/π`:
+`π` times the real part of Tau Ceti's homogeneous Fubini–Study form at `y`, evaluated on `V`. -/
 def fsLength {N : ℕ} (y V : EuclideanSpace ℂ (Fin N)) : ℝ :=
-  (‖y‖ ^ 2 * ‖V‖ ^ 2 - ‖⟪y, V⟫_ℂ‖ ^ 2) / ‖y‖ ^ 4
+  Real.pi * (TauCeti.fubiniStudyHermitian ℂ y V V).re
 
 /-- The Gram determinant `Gram(B) = det(⟪B_a, B_b⟫)`, a real number. -/
 def gramDet {N k : ℕ} (B : Fin k → EuclideanSpace ℂ (Fin N)) : ℝ :=
