@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CoalgebraProjectionCocycleDeformations~2",
+  "head": "48162f5ebf703078cd27c8c3ead463713570763d",
+  "pr": 6854,
+  "folder": "CoalgebraProjectionCocycleDeformations",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. Scope passed (Ardizzoni-Beattie-Menini, J. Algebra 2010, venue read from the arXiv record). All eleven sampled sections compared with arXiv:0906.0239v3 by statement (37 labels); formulas agree, six source slips recorded. Findings: Gaussian binomials of 4.1 already in Tau Ceti at the pin; coradical filtration and Nichols/PBW inputs unowned; bijective-antipode narrowing of Layers 1-3; Suggested.lean states no theorem though statements of 1.2 and 2.2 elaborate at the pins (scratch probe). Seven supplier citations resolved on main; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with no warning.",
+  "text": "e2dc9017b84e3ec5",
+  "supplier_gaps": "add"
+ }
+}
