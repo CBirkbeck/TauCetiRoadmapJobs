@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldArithmetic~26",
+  "head": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+  "pr": 7026,
+  "folder": "FunctionFieldArithmetic",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 5 changed lines since 3102341. Checked the rewritten FunctionFieldArithmeticPartII entry under Downstream consumers against PartII 10.14 and 10.17 at head and against 4.11; recomputed 4.11's quadratic-character Checks (constant extension, F(sqrt t) at q = 3, 5, 7, split algebra); read the Feng-Yun-Zhang 2.1 locator (printed p. 8); confirmed ClassFieldTheory 7.2 as reworded in this pull request still supplies 4.11. Seeded sample: only 4.11 lies in text the change cites; the other 14 targets are untouched and unaffected. Merge-base layers: 8, none removed or retitled. Automatic checks all passed; depcheck 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with 16 sorry warnings and no other message. One format note (the entry could also name PartII 10.17). The previous review had no findings.",
+  "text": "462ce38f05c6374b",
+  "supplier_gaps": "add"
+ }
+}
