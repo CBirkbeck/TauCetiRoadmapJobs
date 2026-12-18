@@ -621,7 +621,8 @@ theorem IsEuclideanGaussianFunctional.exists_isRayStep_rel_eq {R : Type u} [Comm
     (hN : IsEuclideanGaussianFunctional N) {W : Type w} [AddCommGroup W] [Module R W]
     {D : (ι : Type) → Set (Submodule R (ι → W))}
     {rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞}
-    {U K : HeightTag E → Submodule R W} (hreal : IsTwoSidedRealisation N D rel U K) (ξ : E) (b : ℝ) :
+    {U K : HeightTag E → Submodule R W} (hreal : IsTwoSidedRealisation N D rel U K)
+    (ξ : E) (b : ℝ) :
     ∃ S : Submodule R W, IsRayStep D U K ξ b S ∧
       rel Unit (Submodule.pi Set.univ fun _ => S) (Submodule.pi Set.univ fun _ => K ⟨0, 0⟩) =
         ENNReal.ofReal (gaussianTail ‖ξ‖ b) := by
@@ -639,7 +640,8 @@ theorem IsEuclideanGaussianFunctional.rel_inf_eq_of_isRayStep {R : Type u} [Comm
     (hN : IsEuclideanGaussianFunctional N) {W : Type w} [AddCommGroup W] [Module R W]
     {D : (ι : Type) → Set (Submodule R (ι → W))}
     {rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞}
-    {U K : HeightTag E → Submodule R W} (hreal : IsTwoSidedRealisation N D rel U K) {ξ η : E} {a b : ℝ}
+    {U K : HeightTag E → Submodule R W} (hreal : IsTwoSidedRealisation N D rel U K)
+    {ξ η : E} {a b : ℝ}
     {S S' : Submodule R W} (hS : IsRayStep D U K ξ a S) (hS' : IsRayStep D U K η b S')
     {p q r : ℝ} (hp : p ^ 2 = ‖ξ‖ ^ 2) (hpq : p * q = inner ℝ ξ η)
     (hqr : q ^ 2 + r ^ 2 = ‖η‖ ^ 2) :

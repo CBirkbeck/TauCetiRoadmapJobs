@@ -623,39 +623,41 @@ Define, for a nonzero tensor T:
 - the soft value soft_ℓ(T), the infimum over decompositions T = Σ_(j < J) t_j into nonzero tensors of the format of T, with integers m_j such that every value of t_j has ℓ-adic absolute value at most ℓ^(−m_j), of G·log Σ_j exp((val(t_j; y) − m_j)/G), the soft maximum of the numbers val(t_j; y) − m_j at scale 1/G (Tau Ceti `TauCeti.softMaximum`);
 - the regularised value reg_ℓ(T) = inf over n ≥ 1 of soft_ℓ(T^⊗n)/n;
 - equality products Z = ⊗_(i < k) Δ_(S_i)(n_i + 1), Kronecker products on V of equality tensors on subsets S_i ⊆ V with n_i + 1 letters (base 1.1); for k = 0, Z is the tensor 1 with one-letter alphabets;
-- the smoothed value smoothed_ℓ(T), the infimum over equality products Z of reg_ℓ(T ⊗ Z) − val(Z; y).
+- the smoothed value smoothed_ℓ(T), the infimum over equality products Z of reg_ℓ(T ⊗ Z) − val(Z; y). It is at most reg_ℓ(T) (take Z = 1). It is finite, and has the scalar, restriction and product laws of soft_ℓ and reg_ℓ, under the hypothesis of 9.2 (9.2(a), (c), (d)); without that hypothesis the infimum can be −∞ (Checks).
 
 Prove, for nonzero T:
 
-- (a) *Scalars.* soft_ℓ(c·T) = soft_ℓ(T) − v_ℓ(c) for rational c ≠ 0, with v_ℓ = `padicValRat` ℓ; the same holds for reg_ℓ and smoothed_ℓ.
+- (a) *Scalars.* soft_ℓ(c·T) = soft_ℓ(T) − v_ℓ(c) for rational c ≠ 0, with v_ℓ = `padicValRat` ℓ; the same holds for reg_ℓ.
 - (b) *Bounds.* −ν_ℓ(T) ≤ soft_ℓ(T) ≤ val(T; y) − ν_ℓ(T), and the same bounds hold for reg_ℓ(T).
-- (c) *Integer restrictions.* If S ≠ 0 is an integer restriction of T, then soft_ℓ(S) ≤ soft_ℓ(T), reg_ℓ(S) ≤ reg_ℓ(T) and smoothed_ℓ(S) ≤ smoothed_ℓ(T).
-- (d) *Products.* soft_ℓ(S ⊗ T) ≤ soft_ℓ(S) + soft_ℓ(T), and the same for reg_ℓ and smoothed_ℓ.
+- (c) *Integer restrictions.* If S ≠ 0 is an integer restriction of T, then soft_ℓ(S) ≤ soft_ℓ(T) and reg_ℓ(S) ≤ reg_ℓ(T).
+- (d) *Products.* soft_ℓ(S ⊗ T) ≤ soft_ℓ(S) + soft_ℓ(T) for nonzero S, and the same for reg_ℓ.
 
 Locator: AAC26, PV/SInfIntegral.lean (the definitions over ℚ).
 
-*Needs:* base 1.1, 2.1; Mathlib `padicNorm`, `padicValRat`, `padicValRat.mul`, `Nat.Prime`; Tau Ceti `TauCeti.softMaximum`, `TauCeti.sup'_le_softMaximum`.
+*Needs:* base 1.1, 2.1; Mathlib `padicNorm`, `padicValRat`, `padicValRat.mul`, `Nat.Prime`, `Subadditive.lim`, `Subadditive.tendsto_lim`; Tau Ceti `TauCeti.softMaximum`, `TauCeti.sup'_le_softMaximum`.
 
-Routes: (a) multiply every term of a decomposition by c, which shifts every m_j by v_ℓ(c) and keeps every value (base 2.1, API: val(c·t; y) = val(t; y)); for reg_ℓ use (c·T)^⊗n = c^n·T^⊗n, and for smoothed_ℓ use (c·T) ⊗ Z = c·(T ⊗ Z). (b) The lower bound: at a value T(x) with v_ℓ(T(x)) = ν_ℓ(T), T(x) = Σ_j t_j(x) forces min_j m_j ≤ ν_ℓ(T), and G·log Σ_j exp((val(t_j; y) − m_j)/G) ≥ max_j (−m_j), since val ≥ 0. The upper bound is the decomposition with one term t_0 = T and m_0 = ν_ℓ(T). For reg_ℓ, ν_ℓ(T^⊗n) = n·ν_ℓ(T) and val(T^⊗n; y) = n·val(T; y) (base 2.3(a)). (c) The integer restriction of a decomposition of T is a decomposition of S after dropping zero terms: integer matrices do not lower ℓ-adic valuations, val does not increase under restrictions (base 2.1, (mono)), and dropping terms lowers the soft maximum. For smoothed_ℓ use that S ⊗ Z is an integer restriction of T ⊗ Z. (d) The Kronecker products s_i ⊗ t_j of the terms of two decompositions decompose S ⊗ T with exponents m_i + m′_j, val is additive (base 2.1, (mul)), and the soft maximum of the sums is the sum of the soft maxima; for smoothed_ℓ, Z ⊗ Z′ is an equality product and val(Z ⊗ Z′; y) = val(Z; y) + val(Z′; y).
+Routes: (a) multiply every term of a decomposition by c, which shifts every m_j by v_ℓ(c) and keeps every value (base 2.1, API: val(c·t; y) = val(t; y)); for reg_ℓ use (c·T)^⊗n = c^n·T^⊗n. (b) The lower bound: at a value T(x) with v_ℓ(T(x)) = ν_ℓ(T), T(x) = Σ_j t_j(x) forces min_j m_j ≤ ν_ℓ(T), and G·log Σ_j exp((val(t_j; y) − m_j)/G) ≥ max_j (−m_j), since val ≥ 0. The upper bound is the decomposition with one term t_0 = T and m_0 = ν_ℓ(T). For reg_ℓ, ν_ℓ(T^⊗n) = n·ν_ℓ(T) and val(T^⊗n; y) = n·val(T; y) (base 2.3(a)). (c) The integer restriction of a decomposition of T is a decomposition of S after dropping zero terms: integer matrices do not lower ℓ-adic valuations, val does not increase under restrictions (base 2.1, (mono)), and dropping terms lowers the soft maximum. For reg_ℓ, S^⊗n is an integer restriction of T^⊗n. (d) The Kronecker products s_i ⊗ t_j of the terms of two decompositions decompose S ⊗ T with exponents m_i + m′_j, val is additive (base 2.1, (mul)), and the soft maximum of the sums is the sum of the soft maxima. For reg_ℓ, an infimum of sums is not the sum of the infima, and the law needs Fekete's lemma: (S ⊗ T)^⊗n is S^⊗n ⊗ T^⊗n up to a reordering of letters, an integer restriction both ways, so soft_ℓ((S ⊗ T)^⊗n) ≤ a_n + b_n with a_n = soft_ℓ(S^⊗n) and b_n = soft_ℓ(T^⊗n). Both sequences are subadditive by the law for soft_ℓ, and a_n ≥ −n·ν_ℓ(S), b_n ≥ −n·ν_ℓ(T) by (b), so a_n/n and b_n/n converge to their infima reg_ℓ(S) and reg_ℓ(T) (Mathlib `Subadditive.tendsto_lim` for `Subadditive.lim`), and reg_ℓ(S ⊗ T) ≤ lim (a_n + b_n)/n = reg_ℓ(S) + reg_ℓ(T).
 
 **Checks.**
 
 - *Scalars and the exponent convention.* On one leg with a one-letter alphabet, or with all labels equal, val vanishes, and for T = (n) with n ∈ ℤ ∖ {0} the bounds (b) coincide: soft_ℓ((n)) = reg_ℓ((n)) = −v_ℓ(n). So soft_ℓ((ℓ)) = −1, not −log ℓ.
 - *A decomposition that does not help.* For T = (2) and ℓ = 2, the decomposition 2 = 1 + 1 with m = (0, 0) gives G·log 2 > −1 = soft_2((2)).
+- *The smoothed value can be −∞.* Let V be two legs with δ(y) = 1, as for a flat at two points at distance 1 (base 4.3), G = 1/2, T the tensor 1 and Z_M = Δ_V(M). The M terms of Z_M with one nonzero entry 1 are restrictions of the tensor 1, of value 0; with m_j = 0 they give soft_ℓ(Z_M) ≤ (log M)/2, while val(Z_M; y) = log M (base 2.3(b)). So reg_ℓ(T ⊗ Z_M) − val(Z_M; y) ≤ −(log M)/2 for every M, and smoothed_ℓ(T) = −∞; the same holds for ℓ·T, so with a junk value 0 for both infima the scalar law at c = ℓ would read 0 = 0 − 1. The hypothesis of 9.2 fails here: for M ≥ 2, val(Z_M; y) = log M > (log M)/2 ≥ reg_ℓ(Z_M).
 
 ### 9.2 Finiteness, bounds and the shift law
 
-Prove: assume val(Z; y) ≤ reg_ℓ(Z) for every equality product Z on V. Then for every nonzero tensor T:
+Prove: assume val(Z; y) ≤ reg_ℓ(Z) for every equality product Z on V. Then for all nonzero tensors S and T:
 
 - (a) soft_ℓ(T), reg_ℓ(T) and smoothed_ℓ(T) are finite, and smoothed_ℓ(T) ≥ −ν_ℓ(T);
 - (b) smoothed_ℓ(T) ≤ val(T; y) if T is integral;
-- (c) smoothed_ℓ(ℓ·T) = smoothed_ℓ(T) − 1.
+- (c) smoothed_ℓ(c·T) = smoothed_ℓ(T) − v_ℓ(c) for rational c ≠ 0; in particular smoothed_ℓ(ℓ·T) = smoothed_ℓ(T) − 1;
+- (d) smoothed_ℓ(S) ≤ smoothed_ℓ(T) if S is an integer restriction of T, and smoothed_ℓ(S ⊗ T) ≤ smoothed_ℓ(S) + smoothed_ℓ(T).
 
-Locator: AAC26, PV/SInfIntegral.lean (the hypothesis on equality products), PV/VleftIdentityLeRfl2.lean (finiteness and the bounds).
+Locator: AAC26, PV/SInfIntegral.lean (the hypothesis on equality products), PV/VleftIdentityLeRfl2.lean (finiteness, the bounds, and the shift, restriction and product laws under the hypothesis).
 
 *Needs:* 9.1; base 1.1, 2.1.
 
-Route: (a) soft_ℓ and reg_ℓ are finite by 9.1(b). smoothed_ℓ(T) ≤ reg_ℓ(T) by Z = 1, of value 0 (base 2.1, (const)). For the lower bound, let x be an index with v_ℓ(T(x)) = ν_ℓ(T); T(x)·Z is an integer restriction of T ⊗ Z (covectors at the letters x_v), so reg_ℓ(T ⊗ Z) ≥ reg_ℓ(T(x)·Z) = reg_ℓ(Z) − ν_ℓ(T) by 9.1(c), (a), and reg_ℓ(Z) − val(Z; y) ≥ 0 by hypothesis. (b) smoothed_ℓ(T) ≤ reg_ℓ(T) ≤ val(T; y) − ν_ℓ(T) ≤ val(T; y), since ν_ℓ(T) ≥ 0 for integral T. (c) is 9.1(a) with c = ℓ.
+Route: (a) soft_ℓ and reg_ℓ are finite by 9.1(b). smoothed_ℓ(T) ≤ reg_ℓ(T) by Z = 1, of value 0 (base 2.1, (const)). For the lower bound, let x be an index with v_ℓ(T(x)) = ν_ℓ(T); T(x)·Z is an integer restriction of T ⊗ Z (covectors at the letters x_v), so reg_ℓ(T ⊗ Z) ≥ reg_ℓ(T(x)·Z) = reg_ℓ(Z) − ν_ℓ(T) by 9.1(c), (a), and reg_ℓ(Z) − val(Z; y) ≥ 0 by hypothesis. (b) smoothed_ℓ(T) ≤ reg_ℓ(T) ≤ val(T; y) − ν_ℓ(T) ≤ val(T; y), since ν_ℓ(T) ≥ 0 for integral T. (c) (c·T) ⊗ Z = c·(T ⊗ Z), so by 9.1(a) for reg_ℓ every term of the infimum shifts by −v_ℓ(c), and v_ℓ(ℓ) = 1. (d) S ⊗ Z is an integer restriction of T ⊗ Z, so 9.1(c) for reg_ℓ compares the terms at each Z. For products, Z ⊗ Z′ is an equality product with val(Z ⊗ Z′; y) = val(Z; y) + val(Z′; y) (base 2.1, (mul)), and (S ⊗ T) ⊗ (Z ⊗ Z′) is (S ⊗ Z) ⊗ (T ⊗ Z′) up to a reordering of letters, so 9.1(c), (d) for reg_ℓ give reg_ℓ((S ⊗ T) ⊗ (Z ⊗ Z′)) − val(Z ⊗ Z′; y) ≤ (reg_ℓ(S ⊗ Z) − val(Z; y)) + (reg_ℓ(T ⊗ Z′) − val(Z′; y)); take the infimum over Z and Z′, all values being finite by (a).
 
 **Checks.**
 
@@ -670,7 +672,7 @@ Locator: AAC26, PV/VleftIdentityLeRfl.lean and PV/VleftIdentityLeRfl2.lean (the 
 
 *Needs:* 9.1, 9.2; base 2.3, 7.1; Mathlib `Subadditive.lim`.
 
-Route: w_S = δ(y|_S) ∈ [0, G], since δ is nonnegative and monotone (base 2.3(c)) and δ(y) ≤ G. (mono) is 9.1(c) and (sub) is 9.1(d). (pow): reg_ℓ(T^⊗n) = n·reg_ℓ(T), since n ↦ soft_ℓ(T^⊗n) is subadditive by 9.1(d) and reg_ℓ is its limit rate (`Subadditive.lim`); smoothed_ℓ inherits it. (sum): concatenating decompositions of the T_i decomposes Σ_i T_i, and the soft maximum at temperature G gives the constant G·log card ι. (eq): an equality tensor Δ_S(M) is absorbed into the equality products of the infimum, which makes w_S = δ(y|_S) through the label law of val (base 2.3(b)). (deg): polynomial degenerations with integer coefficients pass to decompositions, as in base 2.3(g). Route detail: (mono), (sub) and the bound on w_S are complete; (pow) for smoothed_ℓ, (sum), (eq) and (deg) are the source's (PV/VleftIdentityLeRfl.lean, PV/VleftIdentityLeRfl2.lean) and are outlined here.
+Route: w_S = δ(y|_S) ∈ [0, G], since δ is nonnegative and monotone (base 2.3(c)) and δ(y) ≤ G. (mono) and (sub) are 9.2(d). (pow): reg_ℓ(T^⊗n) = n·reg_ℓ(T), since n ↦ soft_ℓ(T^⊗n) is subadditive by 9.1(d) and reg_ℓ is its limit rate (`Subadditive.lim`); smoothed_ℓ inherits it. (sum): concatenating decompositions of the T_i decomposes Σ_i T_i, and the soft maximum at temperature G gives the constant G·log card ι. (eq): an equality tensor Δ_S(M) is absorbed into the equality products of the infimum, which makes w_S = δ(y|_S) through the label law of val (base 2.3(b)). (deg): polynomial degenerations with integer coefficients pass to decompositions, as in base 2.3(g). Route detail: (mono), (sub) and the bound on w_S are complete; (pow) for smoothed_ℓ, (sum), (eq) and (deg) are the source's (PV/VleftIdentityLeRfl.lean, PV/VleftIdentityLeRfl2.lean) and are outlined here.
 
 **Checks.**
 
@@ -683,7 +685,7 @@ Scalars and their ℓ-adic exponents; integral tensors at one point.
 
 ### Dependencies
 
-9.1 uses base 1.1 and 2.1, Mathlib's ℓ-adic valuations and Tau Ceti's soft maximum. 9.2 uses 9.1 and base 1.1 and 2.1. 9.3 uses 9.1, 9.2 and base 2.3 and 7.1.
+9.1 uses base 1.1 and 2.1, Mathlib's ℓ-adic valuations and Fekete's lemma, and Tau Ceti's soft maximum; its last Check uses base 2.3(b) and 4.3, which the statements do not need. 9.2 uses 9.1 and base 1.1 and 2.1. 9.3 uses 9.1, 9.2 and base 2.3 and 7.1.
 
 ## Layer 10: The product-formula inequality
 
@@ -869,7 +871,7 @@ Nearby objects. The tag functionals here are the two-sided functionals of Realis
 - `MeasureTheory/Integral/DominatedConvergence.lean`: `MeasureTheory.tendsto_integral_filter_of_dominated_convergence`, in 2.1; `MeasureTheory.Integrable` and `Real.log`, in 2.1 and 7.2.
 - `GroupTheory/MonoidLocalization/GrothendieckGroup.lean`: `Algebra.GrothendieckAddGroup`, and `Analysis/Convex/Cone/Extension.lean`: `exists_extension_of_le_sublinear` (Hahn–Banach), in 3.2; `AddCommMonoid` and `AddMonoidHom`, in Layer 3.
 - `NumberTheory/Padics/PadicNorm.lean`: `padicNorm`; `NumberTheory/Padics/PadicVal/Basic.lean`: `padicValRat`, `padicValRat.mul`; `Data/Nat/Prime/Defs.lean`: `Nat.Prime`; in Layers 9–11.
-- `Analysis/Subadditive.lean`: `Subadditive.lim`, in 9.3.
+- `Analysis/Subadditive.lean`: `Subadditive.lim` and `Subadditive.tendsto_lim` (Fekete's lemma), in 9.1 and 9.3.
 - `LinearAlgebra/Matrix/Kronecker.lean`: `Matrix.kroneckerMap`, in 6.2; `Analysis/InnerProductSpace/PiL2.lean`: `EuclideanSpace`, in 1.4; `Analysis/InnerProductSpace/Defs.lean`: `InnerProductSpace` and `inner`, in Layer 1.
 - `Analysis/SpecialFunctions/Pow/Real.lean`: `Real.rpow`, in the log-convexity of 1.2; `Data/Matrix/Block.lean`: `Matrix.fromBlocks`, in the block laws of two-sided functionals and in the column axioms; `Order/CompleteLattice/Defs.lean` and `Order/Hom/Basic.lean`: `CompleteLattice` and `OrderIso`, for the lattice Sub(1); `Probability/UniformOn.lean`: `ProbabilityTheory.uniformOn`, through the entropies of EntropyProfilesAndGaussianModels 3.1; `Analysis/SpecialFunctions/Log/NegMulLog.lean`: `Real.negMulLog`, in the entropy of row allocations.
 
@@ -884,7 +886,7 @@ Nearby objects. The tag functionals here are the two-sided functionals of Realis
 - Conventions and 1.1: legs, alphabets, restrictions, Kronecker products, juxtapositions, equality tensors, integral tensors and integer restrictions; used throughout and in Layers 9–10.
 - 2.1, 2.3: tensor valuations, their axioms, the shared bit and the laws in natural units; used in Layers 9–10.
 - 3.1, 3.2, 3.3, 3.4: flats, positive homogeneity, compactness, the mirror flat and W in the plane; used in 4.1, 6.3, 10.1–10.3.
-- 4.2, 4.3: translation invariance of flats and the shared bit W of a flat; used in 10.1–10.3 and 11.1.
+- 4.2, 4.3: translation invariance of flats and the shared bit W of a flat; used in a Check of 9.1, in 10.1–10.3 and in 11.1.
 - 6.1, 6.2, 6.3, 6.5: S-adic approximations, Liouville flat certificates with the clauses (i)–(v), near-minimality and the existence of a certificate; used in 10.2, 10.3, 11.1–11.3.
 - 7.1, 7.2, 7.4: leg valuations, weighted type-class values Ψ_φ, placed weighted tensors, Φ_F and e_G; used in Layers 4, 7, 9 and 11.
 - 8.1–8.6: local restriction, planar tensor families, contractions, products and labels, the sum, copying and block bounds, log-convexity and symmetries; used in Layer 4, 6.3 and 7.3, and the values of equality tensors (8.4(b)) in 10.2 and 10.3.
