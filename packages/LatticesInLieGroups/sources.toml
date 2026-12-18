@@ -1,0 +1,69 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LatticesInLieGroups"
+
+[[source]]
+id = "Morris"
+authors = "Dave Witte Morris"
+title = "Introduction to Arithmetic Groups"
+year = 2001
+arxiv = "math/0106063v6"
+locator_scheme = "theorem"
+locator = "Proposition 4.4.6"
+url = "https://arxiv.org/abs/math/0106063v6"
+fetched_from = "https://arxiv.org/pdf/math/0106063v6"
+fetched_at = "2026-12-18T21:48:16Z"
+sha256 = "4c0936b5321dc09338730b411ef62e6fffc9060d0146f30a24e65a5ada47df77"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v6"
+cited_for = ["1.2"]
+
+[[source]]
+id = "Shah1994"
+locator_scheme = "theorem"
+locator = "Lemma 2.1"
+url = "https://people.math.osu.edu/shah.595/shah-phd.pdf"
+fetched_from = "https://people.math.osu.edu/shah.595/shah-phd.pdf"
+fetched_at = "2026-12-18T21:48:22Z"
+sha256 = "f4234db5d4367c3adbad88eeb864f0b5827b937a7a4c8984676cebc99fba8ed3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["1.2"]
+
+[[source]]
+id = "Chabauty1950"
+authors = "Claude Chabauty"
+title = "Limite d'ensembles et géométrie des nombres"
+year = 1950
+venue = "Bulletin de la Soci&amp;#233;t&amp;#233; math&amp;#233;matique de France 2"
+doi = "10.24033/bsmf.1412"
+locator_scheme = "theorem"
+locator = "Théorème 1"
+url = "https://doi.org/10.24033/bsmf.1412"
+fetched_from = "https://www.numdam.org/item/10.24033/bsmf.1412.pdf"
+fetched_at = "2026-12-18T21:48:25Z"
+sha256 = "9be5d6cfa7b9f20c88374d5b5e24e7c5b0d27f3a096df6bee46b90786a77a8ec"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["2.3"]
+
+[[source]]
+id = "delaHarpe2008"
+authors = "Pierre de la Harpe"
+title = "Spaces of closed subgroups of locally compact groups"
+year = 2008
+arxiv = "0807.2030v2"
+locator_scheme = "theorem"
+locator = "Proposition 2"
+url = "https://arxiv.org/abs/0807.2030v2"
+fetched_from = "https://arxiv.org/pdf/0807.2030v2"
+fetched_at = "2026-12-18T21:59:53Z"
+sha256 = "eb05f1a5f8abbd0a2d71ef640b2c023a48593afcfeba30fbfaa3068e69b1862d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2"
+cited_for = ["2.1", "2.2"]

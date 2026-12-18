@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LatticesInLieGroups~1",
+  "head": "e13ed234ffe97e0a1ef2b84448d1d42f83cb91ee",
+  "pr": 7217,
+  "folder": "LatticesInLieGroups",
+  "date": "2026-12-18",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 8,
+  "format_notes": 3,
+  "notes": "Full review of sections 1.1-5.4 (whole seeded sample). Locators checked against Morris (arXiv v6, 12 locators), Shah's thesis (author page, Lemmas 2.1, 2.2, proof of Thm 1.14) and Chabauty 1950 (Numdam, Theoreme 1); Raghunathan, Borel, Kazhdan-Margulis, Mostow, Auslander, Fell, Furstenberg, KSS, Benedetti-Petronio, Mal'cev, Siegel, Zassenhaus not readable. Suggested.lean elaborates with sorry warnings only; #check @ of all 15 declarations compared with the README; probe statements of Kazhdan-Margulis, Borel density, Auslander, Chabauty 2.3, the normal-subgroup criterion and the Lie-group radical elaborate at the pins. Dependency check: 0 problems, no UPWARD or CYCLE. All automatic checks passed. Overlaps found: RandomClosedSetsAndBooleanModels 1.1 (main) and GeometricConvergenceOfHyperbolicManifolds 1.1-1.2 (open). Source error recorded in Shah 1994 Lemma 2.2.",
+  "text": "ea8f04e517f16dfa",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Layer 2's topology on closed sets is already owned by RandomClosedSetsAndBooleanModels §1.1 on main, and the Chabauty space of closed subgroups is planned a second time by GeometricConvergenceOfHyperb",
+    "where": "GeometricConvergenceOfHyperbolicManifolds §§1.1–1.2 should cite this roadmap's §2.2",
+    "raised": "PRREVIEW-LatticesInLieGroups~1"
+   }
+  ]
+ }
+}
