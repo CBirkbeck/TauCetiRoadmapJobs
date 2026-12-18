@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~45",
+  "head": "453ffe39cc4c5b58b150358d891f8d787b491f97",
+  "pr": 4856,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 43 changed lines since 1fc8d0f. The 43 lines are all in the generated PROGRESS.md and STATUS.md, brought in by a merge of main and identical to main's files; README.md and Suggested.lean are unchanged. Checked: the folder's diff against 1fc8d0f, the merge base and main's tip; the supplier headings that 1.8 and 1.9a cite, in three suppliers whose folders changed; the pull request's title and description against this head (187 = 140 + 47, 106 new units in 27 suppliers, 51 README and 14 Lean files, the §6.15 line); one adversarial row computed for 1.9a, which the changed text cites. The seeded sample falls in no changed passage. Automatic checks all passed; Suggested.lean elaborates with sorry warnings only; dependency check 0 problems.",
+  "text": "8c7e65c92d21124c",
+  "supplier_gaps": "add"
+ }
+}
