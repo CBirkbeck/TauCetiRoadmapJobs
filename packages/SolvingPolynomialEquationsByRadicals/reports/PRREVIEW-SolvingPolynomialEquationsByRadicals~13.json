@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SolvingPolynomialEquationsByRadicals~13",
+  "head": "f094abbebc49d92f76ec346fc41b7d3bedccb87f",
+  "pr": 7032,
+  "folder": "SolvingPolynomialEquationsByRadicals",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since a4e313f: the five changed passages (citations of Escofier in the Check of 2.2, in 5.2 and 5.3, the References entry, two docstrings); the mathematics of the changed Check recomputed (conjugate alpha^2 - 2, resolvent product 9); References entry against the body; Suggested.lean elaborated (13 sorry warnings, no error); dependency check 0 problems; automatic checks all passed; title and description against the head (one small correction: the citation changes are unstated). Escofier's text is paywalled, so the new locators are listed as not verifiable.",
+  "text": "bacce58e20d6f907",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f094abbebc49d92f76ec346fc41b7d3bedccb87f",
+   "head": "f094abbebc49d92f76ec346fc41b7d3bedccb87f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
