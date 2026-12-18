@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KnottedSurfaceMovies~10",
+  "head": "a97f99c3c3feba2267b2c43d9a15bd1a3b32ac0c",
+  "pr": 7143,
+  "folder": "KnottedSurfaceMovies",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 128 changed lines since 84200f8. Checked the changed sections 4.1, 4.2, 4.3 (needs), 4.5, the Summary, downstream consumers, scope and supplier contracts; Jacobsson 3.2 and 5 (move 7 is the quadruple-point move) and Bar-Natan 8.3 (MM10) read at their locators, Graham Theorem 1.7 read; every changed citation of KhovanovHomology resolved at this head; depcheck 0 problems and the repository section check 0 cycles on KhovanovHomology and KnottedSurfaceMovies; automatic checks all passed; Suggested.lean elaborates with no warning. No finding; small corrections: the 'if' half of completeness for the schemata lost its route, the transported planar-isotopy relation should name the disc's diffeomorphisms, the description's references sentence, and an untouched Needs line of 3.1 omitting KhovanovHomology 8.6.",
+  "text": "b6ed3c5cabf2960b",
+  "supplier_gaps": "add"
+ }
+}
