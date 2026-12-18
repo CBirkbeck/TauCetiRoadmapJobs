@@ -505,3 +505,4 @@ EntropyProfilesAndGaussianModelsPartII
 RealisationOfMatrixRankFunctionalsPartII
 ArithmeticGaussianGeometries
 ArithmeticGaussianGeometriesPartII
+EntireCurvesAndGeneralTypePartII
