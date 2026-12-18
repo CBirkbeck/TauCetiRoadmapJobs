@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FusionExtensionsAndBrauerPicard~11",
+  "head": "93fc6e5609083cc0ccbdc183f55bb411cdd8b8e9",
+  "pr": 6862,
+  "folder": "FusionExtensionsAndBrauerPicard",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 192 changed lines since 0d4dfa0; sections 1.7-1.10 recomputed and checked against Davydov-Nikshych arXiv v1 (14 locators), supplier citations resolved, Suggested.lean elaborated (sorry only) and probed with one tactic, dependency check clean (0 problems), overlaps read. Findings: 1.7-1.10 cite own sections 0.4, 0.5, 1.4-1.6 that this head lacks (P1); 1.10 specifies a computational procedure (P2). The automatic check on pull-request numbers in the README is a real format note.",
+  "text": "1d9dc10bbaadc4e3",
+  "supplier_gaps": "add"
+ }
+}
