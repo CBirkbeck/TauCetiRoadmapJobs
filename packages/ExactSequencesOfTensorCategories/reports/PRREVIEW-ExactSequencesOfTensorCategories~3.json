@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ExactSequencesOfTensorCategories~3",
+  "head": "c07e8d33406d23f82e8ac36a6c5dcdcde85384a8",
+  "pr": 6942,
+  "folder": "ExactSequencesOfTensorCategories",
+  "date": "2026-12-18",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 6,
+  "format_notes": 4,
+  "notes": "Full review. Scope check passed (venues of the three headline sources verified from Crossref). All eleven sampled sections checked against arXiv:1006.0569v1, arXiv:1112.3135v1 and arXiv:1504.01300v1: 39 locators found as cited. 16 supplier citations resolved on main or at open heads. Dependency check: 0 problems. Automatic checks all passed; Suggested.lean elaborates with no warning and no sorry. Probes in scratch: Proposition 3.10 is statable at the pins (R01); the unit lies in the kernel without product preservation (C04). Journal versions of the sources not read.",
+  "text": "6493d2a12fd5be00",
+  "supplier_gaps": "add"
+ }
+}
