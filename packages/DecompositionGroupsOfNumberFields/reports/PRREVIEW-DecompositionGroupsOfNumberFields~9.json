@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecompositionGroupsOfNumberFields~9",
+  "head": "54e744dee0b026898db78310919d2d2907ad8641",
+  "pr": 6839,
+  "folder": "DecompositionGroupsOfNumberFields",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since 9e4db37: the reworded Check of 4.2 read against Ishii's note (Theorem 1.3 and its citation of NSW p. 422) and found accurate; the docstring line break checked (no line over 100 characters); previous C01 (uniqueness clause of existsUnique_le_stabilizer) not repaired and carried as a small correction, previous N01 repaired; the 4 supplier citations of 4.2 resolved on main and at the pin; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry the only warning; title and description read against the head; Hoshi-Nishio Lemma 2.4 and NSW not readable.",
+  "text": "cb33fb2360640935",
+  "supplier_gaps": "add"
+ }
+}
