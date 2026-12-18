@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~160",
+  "head": "042160b82be161f3c6a90b6ac6c4201413f19759",
+  "pr": 7182,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 29 changed lines since 328cbd6, all of them the supplier addition §1.33 (tensor structure on Stacks.QCoh, strong symmetric monoidal pullback) and one downstream-consumer sentence for TannakaDualityForStacks. Checked: placement and id of §1.33 (next free; DonaldsonThomasTheoryDictionary's open pull request also adds a §1.33), its Stacks locators 06WV (4)-(5) and 0781 against the text, Hall-Rydh Example 3.3 and its venue, the Tau Ceti and Mathlib declarations of its Needs line at the pins, duplication against main, open pull requests and Tau Ceti (none), the consumer sentence against TannakaDualityForStacks at this head, adversarial instances (Spec k, B G_m, empty stack, Spec Z, BG comodules). The seeded sample lies outside the change. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only.",
+  "text": "ea46ba45e0cfdd21",
+  "supplier_gaps": "add"
+ }
+}
