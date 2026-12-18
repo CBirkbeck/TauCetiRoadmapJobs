@@ -56,7 +56,7 @@ Route:
 - (b) A ⊕ C and ∏_j A_j are intersections of preimages under coordinate matrices over K (ContinuousRankLatticesAndFiltrations 9.2), which B preserves by (B1) and (B3). rel = rank − rank of the meet (10.2 there) with (B1) and (B2). The rest is ContinuousRankLatticesAndFiltrations 12.1 for the morphism of (a).
 - (c) Multiplication by x ∈ K on K has the 1 × 1 matrix (x) in every basis (c).
 
-*Needs:* ContinuousRankLatticesAndFiltrations 9.2, 9.3, 10.1, 10.2, 12.1; LatticeSystemsWithRealScalingAndPlaces 4.5; Mathlib `Algebra.leftMulMatrix`, `IntermediateField`, `Module.Basis`.
+*Needs:* ContinuousRankLatticesAndFiltrations §§9.2, 9.3, 10.1, 10.2, 12.1; LatticeSystemsWithRealScalingAndPlaces §4.5; Mathlib `Algebra.leftMulMatrix`, `IntermediateField`, `Module.Basis`.
 
 **Checks.**
 
@@ -83,9 +83,9 @@ Route:
 
 - (a) Two bases differ by an invertible matrix P over K, and the coordinate images differ by the invertible K-matrix 1_ι ⊗ P, which maps Sub_M(ι × n) onto itself and preserves rank (rank–nullity, ContinuousRankLatticesAndFiltrations 10.2). Images and preimages under an E-matrix t are images and preimages under the K-matrix λ_b(t), and they keep E-subspaces E-stable, since λ_b is a K-algebra homomorphism on blocks (Mathlib `Algebra.leftMulMatrix`, an algebra homomorphism) and E is commutative. The axioms (i)–(iv) of 10.1 there are those of M divided by card(n). Stability under λ_b(c·1_ι) is closed for rd: X is stable exactly when rel(λ_b(c·1_ι)·X, X) = 0, and images do not increase rd (10.2 there). So limits of stable subspaces are stable, M_E is complete, and strictness and finite mass come from M, with rank(E ⊗_K W) = rank_M(W^n)/card(n) = mass.
 - (b) A^n is stable and rank(A^n) = card(n)·rank(A) (10.2 there), which gives (B1)–(B3), a matrix t over K acting as t ⊗ 1_n. For the last claim, t·(e ⊗ x) = e·x for e ∈ E and x ∈ C_b read in (E ⊗_K W)^ι, so t·(E ⊗_K C_b) is the E-span of C, which is C. (B4) for an intermediate field E₀ ⊆ E is (c) and the definition of M_(E₀).
-- (c) Choose an E₀-basis e = (e_k), k ∈ d, of E and a K-basis b₀ of E₀ with n₀ elements; then (b₀_m·e_k) is a K-basis of E. In its coordinates E ⊗_(E₀) Y is the product of card(d) copies of Y_(b₀), distinguished in M with rank card(d)·rank_M(Y_(b₀)), and card(d)·card(n₀) = card(n). Images and preimages commute with E ⊗_(E₀) − because E is flat over E₀ (Mathlib `Module.Flat`).
+- (c) Choose an E₀-basis e = (e_k), k ∈ d, of E and a K-basis b₀ of E₀ with n₀ elements; then (b₀_m·e_k) is a K-basis of E. In its coordinates E ⊗_(E₀) Y is the product of card(d) copies of Y_(b₀), distinguished in M with rank card(d)·rank_M(Y_(b₀)), and card(d)·card(n₀) = card(n). Images and preimages commute with E ⊗_(E₀) − because E is flat over E₀ (Mathlib `Module.Flat`). This gives the rank identity, which is all that (b) and 1.5 use of (c). For (B4) and (B5) along E/E₀: an E-subspace of (E ⊗_K W)^ι is E₀-stable, and its coordinates in the basis (b₀_m·e_k) are its coordinates in e read in b₀; with card(d)·card(n₀) = card(n), M_E is the system (M_(E₀))_E of M_(E₀) along E/E₀ in the basis e, with the same distinguished subspaces, ranks and relative sizes, and Y ↦ E ⊗_(E₀) Y is its map of (b). So (b), applied to the system M_(E₀) over E₀ (a system by (a)), gives (B1)–(B5) along E/E₀.
 
-*Needs:* 1.1; ContinuousRankLatticesAndFiltrations 9.2, 10.1, 10.2; Mathlib `Algebra.leftMulMatrix`, `TensorProduct`, `Module.Basis`, `Module.Flat`.
+*Needs:* 1.1; ContinuousRankLatticesAndFiltrations §§9.2, 10.1, 10.2; Mathlib `Algebra.leftMulMatrix`, `TensorProduct`, `Module.Basis`, `Module.Flat`.
 
 **Checks.**
 
@@ -95,7 +95,7 @@ Route:
 - *Base change of a field read over a subfield.* Let L = ℚ(i), σ its conjugation, and M the field system of L read over ℚ (all L-subspaces of every L^ι, rank dim_L). Then M_L is the product of two field systems of L: J = [[0, −1], [1, 0]] has the eigenlines V₊ = L·(1, −i) and V₋ = L·(1, i) for the eigenvalues i and −i, the J-stable L-subspaces of (L²)^ι are X₊ ⊕ X₋ with X_± ⊆ V_±^ι, c ∈ L acts on them by c and σ(c), and rank = (dim X₊ + dim X₋)/2.
 - *(B4) is a condition.* In the previous Check, give the two factors the weights α and 1 − α with α ≠ 1/2 instead of 1/2 and 1/2. Then A ↦ E ⊗_ℚ A, which is A ↦ A × A, still satisfies (B1)–(B3) and (B5), since rank(A × A) = α·dim A + (1 − α)·dim A. But for t = (1, i) and A = L·(1, −i), t·B(A) = L × 0: on the first factor u + i(−iu) = 2u, on the second σ(t) = (1, −i) gives u − u = 0. So card(n)·rank(t·B(A)) = 2α, while rank(λ_b(t)·A²) = dim_L{(p + iq, −i(p + iq))} = 1. (B4) holds only for α = 1/2.
 
-(AAC26, FMS/Length.lean and FMS/ComapSubmodule.lean, for the system over an extension field.) The explicit system along a finite extension, its independence of the basis and the towers are this roadmap's.
+(AAC26, FMS/Length.lean and FMS/ComapSubmodule.lean, for the system over an extension field; FH/Matrix.lean, for the matrices λ_b(t) and for the invariance of rank(λ_b(t)·A^n) under a change of basis and in towers.) The system M_E as a finite-mass system over E, and (b), (c) as base changes, are this roadmap's.
 
 ### 1.3 Congruence and Galois invariance
 
@@ -111,13 +111,13 @@ Route:
 - (a) Σ_i t_i·B(U_(α_i)) = t·B(∏_i U_(α_i)) by 1.1(b), the product being in κ coordinates. The entries of t are algebraic over K, so they generate a finite intermediate field E (Mathlib `IntermediateField.finiteDimensional_adjoin`); fix a K-basis b of E. By (B4), card(n)·rank(t·B(A)) = rank(λ_b(t)·A^n) for A = ∏_i U_(α_i), and λ_b(t)·A^n = Σ_((i,m)) λ_b(t)_((i,m))·U_(α_i) is a column span over K with labels α_i, whose rank is the same for U′ by hypothesis. The same holds for B′ with the same E and b.
 - (b) Let E and b be as in (a). Then σ(E) is an intermediate field (Mathlib `IntermediateField.map`), σ restricts to a K-linear isomorphism E → σ(E) (`IntermediateField.equivMap`), and σ∘b is a K-basis of σ(E) (`Module.Basis.map`). Since σ fixes K, σ(c)·σ(b_m) = σ(c·b_m) has in σ∘b the coordinates of c·b_m in b, so λ_(σ∘b)(σ(c)) = λ_b(c) and λ_(σ∘b)(σ(t)) = λ_b(t). (B4) for E and for σ(E) gives card(n)·rank(σ(t)·B(X)) = rank(λ_b(t)·X^n) = card(n)·rank(t·B(X)).
 
-*Needs:* 1.1, and 1.2 in a Check; ContinuousRankLatticesAndFiltrations 9.2; Mathlib `IntermediateField.finiteDimensional_adjoin`, `IntermediateField.map`, `IntermediateField.equivMap`, `Module.Basis.map`, `Algebra.leftMulMatrix`.
+*Needs:* 1.1, and 1.2 in a Check; ContinuousRankLatticesAndFiltrations §9.2; Mathlib `IntermediateField.finiteDimensional_adjoin`, `IntermediateField.map`, `IntermediateField.equivMap`, `Module.Basis.map`, `Algebra.leftMulMatrix`.
 
 **Checks.**
 
 - *Matrices over the base field.* If t has entries in K, then σ(t) = t and (b) is trivial. In particular, for K = F_P and the Frobenius σ(c) = c^P of K′ = F̄_P, σ(t) = t^(P), the matrix of P-th powers, and (b) is trivial for t over F_P.
 - *Ranks, not subspaces.* In the last two Checks of 1.2 (L = ℚ(i), weights 1/2), σ(t)·B(A) = 0 × L for t = (1, i) and A = L·(1, −i), while t·B(A) = L × 0. The subspaces differ and the ranks are both 1/2.
-- *(a) does not use (B5).* The map B₂ : A ↦ (K′ ⊗_K A)² into the system N₂ of all K′-subspaces of the (K′²)^ι with rank dim_(K′)/2 (the system of the Checks of 1.4) satisfies (B1)–(B4) but not (B5), and the conclusion of (a) holds for it: a matrix over K′ acts on both coordinate slices, so Σ_i t_i·B₂(U_(α_i)) = (Σ_i t_i·(K′ ⊗ U_(α_i)))², whose rank dim_(K′) Σ_i t_i·(K′ ⊗ U_(α_i)) is the rank of the same column span under the base change into the field system of K′. So (a) rests on (B1)–(B4), as its route says.
+- *(a) does not use (B5).* For M the field system of K, the map B₂ : A ↦ (K′ ⊗_K A)² into the system N₂ of all K′-subspaces of the (K′²)^ι with rank dim_(K′)/2 (the system of the Checks of 1.4) satisfies (B1)–(B4) but not (B5), and the conclusion of (a) holds for it: a matrix over K′ acts on both coordinate slices, so Σ_i t_i·B₂(U_(α_i)) = (Σ_i t_i·(K′ ⊗ U_(α_i)))², whose rank dim_(K′) Σ_i t_i·(K′ ⊗ U_(α_i)) is the rank of the same column span under the base change into the field system of K′. So (a) rests on (B1)–(B4), as its route says.
 
 (AAC26, FMS/BaseChange.lean, for (a); P14 GGG/AppRange.lean, for (b) with K = F_P, K′ = F̄_P and σ the Frobenius.) The route of (b) through the image field σ(E) and the statement for every automorphism are this roadmap's.
 
@@ -139,14 +139,14 @@ Route:
 - (b) Apply (a) to M′ = M, B′ = B and ψ = ψ_γ; uniqueness gives χ_γ χ_δ = χ_(γδ) and χ_1 = id.
 - (c) Apply (a) to ψ = id in both directions; uniqueness makes the two composites identities.
 
-*Needs:* 1.1, 1.3, and 1.2 in a Check; ArithmeticGaussianGeometries 1.1; ContinuousRankLatticesAndFiltrations 9.3, 10.2, 10.3, 12.1.
+*Needs:* 1.1, 1.3, and 1.2 in a Check; ArithmeticGaussianGeometries §1.1; ContinuousRankLatticesAndFiltrations §§9.3, 10.2, 10.3, 12.1.
 
 **Checks.**
 
 - *Extending the conjugation.* Let L = ℚ(i), σ its conjugation, M the field system of L read over ℚ and M_L its base change (1.2, Checks). σ acts on M by the rank-preserving automorphisms A ↦ σ(A), σ applied to every coordinate. Its extension (b) to M_L applies σ to every coordinate of W^(ι × 2): this carries L-subspaces to L-subspaces of the same dimension, commutes with the rational matrices λ_b(c), and sends B(A) = A² to σ(A)² = B(σ(A)). Since σ(V₊) = V₋, it exchanges the two factors of M_L. The identity of M_L is not the extension: for A = L·(1, i) ⊆ L², σ(A) = L·(1, −i) ≠ A, so B(σ(A)) ≠ B(A), B being injective (1.1(b)).
 - *(B5) is needed for uniqueness.* Let M be the field system of K, and N₂ the system over K′ of all K′-subspaces of the (K′²)^ι with rank dim_(K′)/2, mass 1. The map A ↦ (K′ ⊗_K A)², the subspaces whose two coordinate slices lie in K′ ⊗_K A, satisfies (B1)–(B4): rank((K′ ⊗ A)²) = dim A and rank(t·(K′ ⊗ A)²) = dim_(K′)(t·(K′ ⊗ A)), as for the field system of K′ in 1.1, Checks. It fails (B5): every t·B(A) in one coordinate is 0 or K′², while the line K′·(1, 0) ⊆ K′² has rank 1/2. And N₂ is not isomorphic to the field system of K′, whose one-coordinate subspaces are 0 and K′, of ranks 0 and 1.
 
-(AAC26, FMS/BaseChange.lean, for (a) and (b); FH/Matrix.lean and FH/AppIdentity.lean, for the extension lemma in its join form.) Uniqueness of base change (c) is this roadmap's.
+(AAC26, FMS/BaseChange.lean, for (a) and (b); FH/AppIdentity.lean, for the extension lemma in its join form.) Uniqueness of base change (c) is this roadmap's.
 
 ### 1.5 Existence along algebraic extensions
 
@@ -161,7 +161,7 @@ Route:
 - *Completion.* ContinuousRankLatticesAndFiltrations 11.6 gives a strict complete system N with a rel-preserving morphism φ : N₀ → N of dense image; N has finite mass, since φ(W) = W. Put B(A) = φ(K′ ⊗_K A).
 - *The axioms.* (B1)–(B3) hold on N₀ and pass through φ. (B4): for t over a finite E, t·B(A) = φ(K′ ⊗_E (t·(E ⊗_K A))), of rank rank_(M_E)(t·(E ⊗_K A)), and 1.2(b) gives (B4) for M_E. (B5): every member of N₀ is K′ ⊗_E X = t·(K′ ⊗_K X_b) for the matrix t of 1.2(b), and φ has dense image.
 
-*Needs:* 1.1, 1.2; ContinuousRankLatticesAndFiltrations 10.1, 11.6; Mathlib `IntermediateField.finiteDimensional_adjoin`, `Submodule.baseChange`, `Submodule.baseChangeOrderEmbedding`, `Module.Flat`, `Algebra.IsAlgebraic`.
+*Needs:* 1.1, 1.2; ContinuousRankLatticesAndFiltrations §§10.1, 11.6; Mathlib `IntermediateField.finiteDimensional_adjoin`, `Submodule.baseChange`, `Submodule.baseChangeOrderEmbedding`, `Module.Flat`, `Algebra.IsAlgebraic`.
 
 **Checks.**
 
@@ -176,7 +176,7 @@ The field system of K, whose base change along K′/K is the field system of K�
 
 ### Dependencies
 
-1.1 uses ContinuousRankLatticesAndFiltrations 9.2, 9.3, 10.1, 10.2 and 12.1 and LatticeSystemsWithRealScalingAndPlaces 4.5. 1.2 uses 1.1 and ContinuousRankLatticesAndFiltrations 10.1 and 10.2. 1.3 uses 1.1. 1.4 uses 1.1, 1.3, ArithmeticGaussianGeometries 1.1 and ContinuousRankLatticesAndFiltrations 10.3 and 12.1. 1.5 uses 1.1, 1.2 and ContinuousRankLatticesAndFiltrations 11.6.
+1.1 uses ContinuousRankLatticesAndFiltrations §§9.2, 9.3, 10.1, 10.2 and 12.1 and LatticeSystemsWithRealScalingAndPlaces §4.5. 1.2 uses 1.1 and ContinuousRankLatticesAndFiltrations §§9.2, 10.1 and 10.2. 1.3 uses 1.1, 1.2 (in a Check) and ContinuousRankLatticesAndFiltrations §9.2. 1.4 uses 1.1, 1.3, 1.2 (in a Check), ArithmeticGaussianGeometries §1.1 and ContinuousRankLatticesAndFiltrations §§9.3, 10.2, 10.3 and 12.1. 1.5 uses 1.1, 1.2 and ContinuousRankLatticesAndFiltrations §§10.1 and 11.6.
 
 ## Layer 2: Gaussian geometries along maps and field extensions
 
@@ -204,7 +204,7 @@ Route:
 
 Nothing divides, so R and R′ may be any commutative rings.
 
-*Needs:* EntropyProfilesAndGaussianModelsPartII 5.1; EntropyProfilesAndGaussianModels 4.6; ContinuousRankLatticesAndFiltrations 4.2, 5.1; ContinuousRankLatticesAndFiltrationsPartII 8.2.
+*Needs:* EntropyProfilesAndGaussianModelsPartII §5.1; EntropyProfilesAndGaussianModels §4.6; ContinuousRankLatticesAndFiltrations §§4.2, 5.1; ContinuousRankLatticesAndFiltrationsPartII §8.2.
 
 **Checks.**
 
@@ -222,9 +222,9 @@ Route: apply 2.1 to f = B_1.
 - f is monotone and rank-preserving with f(W) = W by 1.1, and equivariant by 1.4(b).
 - (pair): B preserves ∩ and rank.
 - (power): fix c. Index the families U_(x,a) = (F(pow_c(x)))_a and U′_(x,a) = (F(Σ_j x_j))_a by the pairs (x, a) of a family x = (x_j) of filtrations on the I_j and a real a. (power) of M is the hypothesis of 1.3(a) for M′ = M and B′ = B, and its conclusion is (power) for matrices over K′.
-- *Generation.* N is the closure of the t·B(A) (B5); a step-generated A is a limit of members A_k of the step family, and t·B(A_k) lies in the family generated by the B((F x)_a), since B commutes with the operations over K.
+- *Generation.* N is the closure of the t·B(A) (B5). Since M is generated by its steps up to closure, every A ∈ Sub_M(κ) is an rd-limit of members A_k of the step family of M. Each t·B(A_k) lies in the family generated by the steps B((F x)_a) of N, since B commutes with the operations over K ((B1), (B3), 1.1(b)), and t·B(A_k) converges to t·B(A), since B is an rd-isometry (1.1(b)) and images do not increase rd (ContinuousRankLatticesAndFiltrations 10.2).
 
-*Needs:* 1.1, 1.3, 1.4, 2.1; EntropyProfilesAndGaussianModelsPartII 5.1; ContinuousRankLatticesAndFiltrations 9.4.
+*Needs:* 1.1, 1.3, 1.4, 2.1; EntropyProfilesAndGaussianModelsPartII §5.1; ContinuousRankLatticesAndFiltrations §§9.4, 10.2.
 
 **Checks.**
 
@@ -239,7 +239,7 @@ The identity transport; Gaussian geometries over F̄_P obtained from geometries 
 
 ### Dependencies
 
-2.1 uses EntropyProfilesAndGaussianModelsPartII 5.1, ContinuousRankLatticesAndFiltrations 4.2 and 5.1 and ContinuousRankLatticesAndFiltrationsPartII 8.2. 2.2 uses 1.1, 1.3, 1.4 and 2.1.
+2.1 uses EntropyProfilesAndGaussianModelsPartII §5.1, EntropyProfilesAndGaussianModels §4.6, ContinuousRankLatticesAndFiltrations §§4.2 and 5.1 and ContinuousRankLatticesAndFiltrationsPartII §8.2. 2.2 uses 1.1, 1.3, 1.4, 2.1, EntropyProfilesAndGaussianModelsPartII §5.1 and ContinuousRankLatticesAndFiltrations §§9.4 and 10.2.
 
 ## Layer 3: Image defects of a saturated realisation
 
@@ -259,14 +259,14 @@ Route:
 - (b) r(tS) = sat(t·r(S)) (2.1(a) there), and t·r(S) is pure when t has a left inverse over A (LatticeSystemsWithRealScalingAndPlaces 13.3(c)).
 - (c) diag(t, t₁)·(S ⊕ S₁) = tS ⊕ t₁S₁, then (R2).
 
-*Needs:* 1.1(a) (M read over A); ArithmeticGaussianGeometries 2.1; LatticeSystemsWithRealScalingAndPlaces 13.3, and 5.3(b) in a Check.
+*Needs:* 1.1(a) (M read over A); ArithmeticGaussianGeometries §2.1; LatticeSystemsWithRealScalingAndPlaces §13.3, and §5.3(b) in a Check.
 
 **Checks.**
 
 - *The left inverse must be integral.* Let A = ℤ, K = ℚ and T satisfy the scalar condition at ℓ, and t = (ℓ). Over ℚ, ℓ is invertible, so ℓS = S and r(ℓS) = r(S). But ℓ·r(S) = scale_1(r(S)), and rel(r(S), scale_1 r(S)) = lr(r(S)) = rank(S) (LatticeSystemsWithRealScalingAndPlaces 5.3(b)). So r(ℓS) ≠ ℓ·r(S) when rank(S) > 0, although t has the left inverse 1/ℓ over ℚ.
 - *Empty products.* For J empty both sides of (a) are the zero subspace of the zero module.
 
-(AAC26, MDD/RedBound.lean, LSD/SubHI.lean, for the saturated realisations of an arithmetic Gaussian geometry.)
+(AAC26, MDD/RedBound.lean, for the saturated realisations of an arithmetic Gaussian geometry.)
 
 ### 3.2 Laws of the image defect
 
@@ -291,7 +291,7 @@ Route:
 - (e) q acts bijectively on the K-module W, so q·tS = tS. By the scalar condition, q·t·r(S) = scale_(v(q))(t·r(S)), a closed subspace inside t·r(S) since v(q) ≥ 0 (4.2 there). Axiom (iii) of 10.1 along scale_(v(q))(t·r(S)) ⊆ t·r(S) ⊆ r(tS), and rel(X, scale_u X) = u·rate(X) with rate(t·r(S)) = lr(sat(t·r(S))) = lr(r(tS)) = rank(tS) (LatticeSystemsWithRealScalingAndPlaces 5.2(b), 5.4(a); ArithmeticGaussianGeometries 2.1(a)).
 - (f) det p is a unit of K, so p·W^κ = W^κ and r(p·tS) = r(W^κ) = o^κ = r(tS). Then LatticeSystemsWithRealScalingAndPlaces 7.2 with Y = t·r(S) gives rel(o^κ, p·t·r(S)) = v(det p) + rel(o^κ, t·r(S)).
 
-*Needs:* 1.1(a) (M read over A), 3.1; ArithmeticGaussianGeometries 2.1; LatticeSystemsWithRealScalingAndPlaces 4.2, 5.2, 5.4, 7.2, 8.1; RealisationOfMatrixRankFunctionalsPartII 1.1; ContinuousRankLatticesAndFiltrations 10.1.
+*Needs:* 1.1(a) (M read over A), 3.1; ArithmeticGaussianGeometries §2.1; LatticeSystemsWithRealScalingAndPlaces §§4.2, 5.2, 5.4, 7.2, 8.1; RealisationOfMatrixRankFunctionalsPartII §1.1; ContinuousRankLatticesAndFiltrations §10.1.
 
 **Checks.**
 
@@ -300,7 +300,7 @@ Route:
 - *Subadditivity and scalars agree.* For s = q·1 and t = q′·1, (b) reads (v(q) + v(q′))·rank(S) ≤ v(q)·rank(q′S) + v(q′)·rank(S), an equality since q′S = S.
 - *A determinant.* For κ = 2, p = diag(2, 3) and the scalar condition at 2, (f) adds v_2(6) = 1; for p = [[1, 1], [1, −1]] it adds v_2(−2) = 1 at 2 and 0 at 3.
 
-(AAC26, MDD/RedBound.lean, LSD/SubHI.lean, for the image defects of an arithmetic Gaussian geometry.) The statements for every saturated realisation, and (d) for every group, are this roadmap's. This layer belongs with ArithmeticGaussianGeometries Layer 2; it is stated here in a layer of its own.
+(AAC26, MDD/RedBound.lean, for the image defects of an arithmetic Gaussian geometry.) The statements for every saturated realisation, and (d) for every group, are this roadmap's. This layer belongs with ArithmeticGaussianGeometries Layer 2; it is stated here in a layer of its own.
 
 ### Examples
 
@@ -308,7 +308,7 @@ The finite-length realisation over ℚ, all of whose image defects vanish; the s
 
 ### Dependencies
 
-3.1 uses 1.1(a), ArithmeticGaussianGeometries 2.1 and LatticeSystemsWithRealScalingAndPlaces 13.3. 3.2 uses 1.1(a), 3.1, ArithmeticGaussianGeometries 2.1, LatticeSystemsWithRealScalingAndPlaces 4.2, 5.2, 5.4, 7.2 and 8.1, and RealisationOfMatrixRankFunctionalsPartII 1.1.
+3.1 uses 1.1(a), ArithmeticGaussianGeometries §2.1 and LatticeSystemsWithRealScalingAndPlaces §13.3, and in a Check LatticeSystemsWithRealScalingAndPlaces §5.3(b). 3.2 uses 1.1(a), 3.1, ArithmeticGaussianGeometries §2.1, LatticeSystemsWithRealScalingAndPlaces §§4.2, 5.2, 5.4, 7.2 and 8.1, RealisationOfMatrixRankFunctionalsPartII §1.1 and ContinuousRankLatticesAndFiltrations §10.1.
 
 ## Layer 4: Residue data
 
@@ -345,7 +345,7 @@ Route:
 - (d) Put D = red(S) and δ = ldef_r(t, S). By (N5), rd(red(tS), t̄·D) ≤ δ. By (c) with S″ = 0, red(S ∩ ker t) ⊆ D ∩ ker t̄, and rank–nullity in N and in M gives rank(D ∩ ker t̄) − rank(red(S ∩ ker t)) = rank(tS) − rank(t̄·D) ≤ δ. Rank–nullity and modularity give rd(t̄·D, t̄·X) + rd(D ∩ ker t̄, X ∩ ker t̄) ≤ rd(D, X) in any system, because (D ∩ ker t̄) + (X ∩ ker t̄) ⊆ (D + X) ∩ ker t̄. Add.
 - (e) red is monotone, preserves rank and red(W) = W, so ContinuousRankLatticesAndFiltrationsPartII 8.2(a) applies. A monotone rank-preserving map preserves the joins and meets of chains, since the ranks of both sides are the limits of the ranks (ContinuousRankLatticesAndFiltrations 1.3) and rank is strictly monotone; the values of a reparametrisation are such joins (3.3 there). Centring is a shift by the first moment, which is preserved. 𝒢 by (N3), and F x by (N2).
 
-*Needs:* 1.1(a) (M read over ℤ); Layer 3 (the image defect ldef_r of its opening; 3.2(a) in a Check); ArithmeticGaussianGeometries 2.1; EntropyProfilesAndGaussianModelsPartII 5.1, 5.2; ContinuousRankLatticesAndFiltrations 1.3, 3.2, 3.3, 10.2; ContinuousRankLatticesAndFiltrationsPartII 8.2.
+*Needs:* 1.1(a) (M read over ℤ); Layer 3 (the image defect ldef_r of its opening; 3.2(a) in a Check); ArithmeticGaussianGeometries §2.1; EntropyProfilesAndGaussianModelsPartII §§5.1, 5.2; ContinuousRankLatticesAndFiltrations §§1.3, 3.2, 3.3, 10.2; ContinuousRankLatticesAndFiltrationsPartII §8.2.
 
 **Checks.**
 
@@ -376,7 +376,7 @@ Route:
   - (pair): rank(ρA ∩ ρB) = lr(A) + lr(B) − lr(A + B) by modularity in N_P and ρ(A + B) = ρA + ρB. For A = r(U) and B = r(U′), (H3) makes A + B = r(U + U′), so the right side is rank(U) + rank(U′) − rank(U + U′) = rank(U ∩ U′).
   - (power): a matrix over F_P lifts to an integer matrix v, and Σ_i v̄_i·ρ(r(U_i)) = ρ(Σ_i v_i·r(U_i)), of rank rel_T(Σ_i v_i·r(U_i), scale_1(o^μ)) for a matrix with μ rows. (H4) equates these for the two families.
 
-*Needs:* 2.1, 3.1, 4.1; ArithmeticGaussianGeometries 2.1; EntropyProfilesAndGaussianModels 4.6 (in (H4)), and 4.2, 4.3 in a Check; LatticeSystemsWithRealScalingAndPlaces 8.1, 9.1–9.4, and 6.1 in a Check; ContinuousRankLatticesAndFiltrations 10.1, 10.2, and 3.1 in a Check; EntropyProfilesAndGaussianModelsPartII 5.3 in a Check.
+*Needs:* 2.1, 3.1, 4.1; ArithmeticGaussianGeometries §2.1; EntropyProfilesAndGaussianModels §4.6 (in (H4)), and §§4.2, 4.3 in a Check; LatticeSystemsWithRealScalingAndPlaces §§8.1, 9.1–9.4, and §6.1 in a Check; ContinuousRankLatticesAndFiltrations §§10.1, 10.2, and §3.1 in a Check; EntropyProfilesAndGaussianModelsPartII §5.3 in a Check.
 
 **Checks.**
 
@@ -399,7 +399,7 @@ Route:
 - (b) 4.2, then (a) with B from 1.5.
 - (c) 1.3(b) with X = red(S).
 
-*Needs:* 1.1, 1.3, 1.4, 1.5, 2.2, 4.1, 4.2; Mathlib `IsAlgClosed`, `Algebra.IsAlgebraic`, `AlgebraicClosure`, `ZMod`, `FiniteField.frobeniusAlgEquivOfAlgebraic`.
+*Needs:* 1.1, 1.3, 1.4, 1.5, 2.2, 4.1, 4.2; RealisationOfMatrixRankFunctionalsPartII §3.1 (for (H2) in the Lean statement); Mathlib `IsAlgClosed`, `Algebra.IsAlgebraic`, `AlgebraicClosure`, `ZMod`, `FiniteField.frobeniusAlgEquivOfAlgebraic`.
 
 **Checks.**
 
@@ -423,7 +423,7 @@ Route:
 - (a) "≤": let Y = (S ⊕ W^κ) ∩ ker[t | −P·1_κ] ∈ Sub_M(ι ⊕ κ) and p₁ the projection to the first block, so p₁Y = S over ℚ. By 4.1(a), (c), and because [t | −P·1_κ] reduces to [t̄ | 0], red(Y) ⊆ (red(S) ⊕ W^κ) ∩ ker[t̄ | 0] = (red(S) ∩ ker t̄) ⊕ W^κ, so p̄₁·red(Y) ⊆ red(S) ∩ ker t̄, and (N5) for p₁ gives rank(red(S) ∩ ker t̄) ≥ rank(S) − ldef_r(p₁, Y). Now r(Y) = (r(S) ⊕ o^κ) ∩ ker[t | −P·1] (ArithmeticGaussianGeometries 2.1(a)), so r(p₁Y) = r(S) and p₁·r(Y) = r(S) ∩ t⁻¹(P·o^κ) = r(S) ∩ t⁻¹(scale_1(o^κ)). Axioms (ii) and (iv) give ldef_r(p₁, Y) = rel_T(r(S), t⁻¹ scale_1(o^κ)) = rel_T(t·r(S), scale_1(o^κ)). Rank–nullity in N concludes.
 - (b) rank(red S ∩ red S‴) = rank(S) + rank(S‴) − rank([1 1]·red(S ⊕ S‴)), and (a) for [1 1] gives rel_T(r(S) + r(S‴), scale_1(o^ι)). On the interval between scale_1(o^ι) and o^ι, rel(·, scale_1(o^ι)) is modular (the sub-quotient of ContinuousRankLatticesAndFiltrations 12.3), and lr(X) = rel(trunc_1 X, scale_1(o^ι)) for closed X ⊆ o^ι.
 
-*Needs:* 4.1; ArithmeticGaussianGeometries 2.1; LatticeSystemsWithRealScalingAndPlaces 4.2, and 4.4(c) in a Check; ContinuousRankLatticesAndFiltrations 10.1, 10.2, 12.3.
+*Needs:* 4.1; ArithmeticGaussianGeometries §2.1; LatticeSystemsWithRealScalingAndPlaces §4.2, and §4.4(c) in a Check; ContinuousRankLatticesAndFiltrations §§10.1, 10.2, 12.3.
 
 **Checks.**
 
@@ -451,10 +451,10 @@ Let T be a closed system over a commutative ring R and S pure in one coordinate 
 
 Route:
 
-- (a) G lies between o and scale_(−m)(o), so it is a lattice (4.3(c) there) and h(S, G) = m·lr(S) − rel(scale_(−m)(S), G) (13.1(a), (b) there). Put G_j = G + scale_(−j)(S), so G_0 = G; axiom (iii) of ContinuousRankLatticesAndFiltrations 10.1 along G_0 ⊆ ⋯ ⊆ G_m, and rel(scale_(−j) S, scale_(−(j−1)) S) = lr(S) (5.3(b) there), write m·lr(S) − rel(G_m, G) as Σ_j rel(scale_(−j)(S) ∩ G_(j−1), scale_(−(j−1))(S)). Applying scale_j and the modular law, the j-th term is rel(S ∩ scale_j(G), scale_1(S)). Now scale_j(G) ⊆ scale_1(o) + scale_(−(m−j))(Y_j), because the Y_k decrease and scale_u(Y_k) ⊆ scale_1(o) for u ≥ 1; and o ∩ (scale_1(o) + scale_(−u)(Y_j)) = scale_1(o) + Y_j = trunc_1 Y_j for u ≥ 0, by the modular law and purity of Y_j. So S ∩ scale_j(G) ⊆ S ∩ trunc_1 Y_j, and since S ∩ scale_1(o) = scale_1(S) by purity of S, the j-th term is at most rel(S ∩ trunc_1 Y_j, scale_1(o)) ≤ rel(trunc_1 S ∩ trunc_1 Y_j, scale_1(o)).
-- (b) The form of n(z) is the finite-step case of 11.2(a) there, since r(⊤) = o and r(⊥) = 0 (11.1 there). Let z′ = shift_(−k₀)(z). Then n(z′) = scale_(k₀)(n(z)) (11.3(b) there) has the form of (a) with Y_k = r(z_(k+k₀)), and h(S, n(z)) = h(S, n(z′)) + k₀·lr(S) (13.2(b) there). The terms with z_k = ⊤ are lr(S) − lr(S)·1_(k≤0), since trunc_1 S ∩ o = trunc_1 S, and those with z_k = ⊥ vanish, since r(⊥) = 0.
+- (a) G lies between o and scale_(−m)(o), so it is a lattice (4.3(c) there) and h(S, G) = m·lr(S) − rel(scale_(−m)(S), G) (13.1(a), (b) there). Put G_j = G + scale_(−j)(S), so G_0 = G; axiom (iii) of ContinuousRankLatticesAndFiltrations 10.1 along G_0 ⊆ ⋯ ⊆ G_m, and rel(scale_(−j) S, scale_(−(j−1)) S) = lr(S) (LatticeSystemsWithRealScalingAndPlaces 5.3(b)), write m·lr(S) − rel(G_m, G) as Σ_j rel(scale_(−j)(S) ∩ G_(j−1), scale_(−(j−1))(S)). Applying scale_j and the modular law, the j-th term is rel(S ∩ scale_j(G), scale_1(S)). Now scale_j(G) ⊆ scale_1(o) + scale_(−(m−j))(Y_j), because the Y_k decrease and scale_u(Y_k) ⊆ scale_1(o) for u ≥ 1; and o ∩ (scale_1(o) + scale_(−u)(Y_j)) = scale_1(o) + Y_j = trunc_1 Y_j for u ≥ 0, by the modular law and purity of Y_j. So S ∩ scale_j(G) ⊆ S ∩ trunc_1 Y_j, and since S ∩ scale_1(o) = scale_1(S) by purity of S, the j-th term is at most rel(S ∩ trunc_1 Y_j, scale_1(o)) ≤ rel(trunc_1 S ∩ trunc_1 Y_j, scale_1(o)).
+- (b) The form of n(z) is the finite-step case of LatticeSystemsWithRealScalingAndPlaces 11.2(a), since r(⊤) = o and r(⊥) = 0 (11.1 there). Let z′ = shift_(−k₀)(z). Then n(z′) = scale_(k₀)(n(z)) (11.3(b) there) has the form of (a) with Y_k = r(z_(k+k₀)), and h(S, n(z)) = h(S, n(z′)) + k₀·lr(S) (13.2(b) there). The terms with z_k = ⊤ are lr(S) − lr(S)·1_(k≤0), since trunc_1 S ∩ o = trunc_1 S, and those with z_k = ⊥ vanish, since r(⊥) = 0.
 
-*Needs:* LatticeSystemsWithRealScalingAndPlaces 4.2, 4.3, 4.4, 5.3, 11.1, 11.2, 11.3, 13.1, 13.2, and 6.1 in a Check; ContinuousRankLatticesAndFiltrations 3.2, 10.1.
+*Needs:* LatticeSystemsWithRealScalingAndPlaces §§4.2, 4.3, 4.4, 5.3, 11.1, 11.2, 11.3, 13.1, 13.2, and §6.1 in a Check; ContinuousRankLatticesAndFiltrations §§3.2, 10.1.
 
 **Checks.**
 
@@ -481,7 +481,7 @@ Route:
 - *Integration.* m(w) = 0, so M(1_⊤, w) = 0, and 8.1(b) there gives ∫ M(1_((red∘y)_β), w) dβ = M(red∘y, w) = M((red∘y)°, w).
 - *General y.* Finite-step filtrations are dense (ContinuousRankLatticesAndFiltrations 6.4(a)). y ↦ b_y(ev z) is continuous, since abs(b_y(n) − b_(y′)(n)) ≤ d(y°, y′°)·d(n, o) (LatticeSystemsWithRealScalingAndPlaces 12.3(c) with n′ = o). y ↦ ⟨(red∘y)°, w⟩ is continuous by 4.1(e), the Lipschitz bound of the pairing (ContinuousRankLatticesAndFiltrationsPartII 4.1(d)) and d(y°, y′°) ≤ 2·d(y, y′).
 
-*Needs:* 4.1, 4.4, 4.5; LatticeSystemsWithRealScalingAndPlaces 11.1, 12.2, 12.3, 13.2, 13.5; ContinuousRankLatticesAndFiltrations 5.1, 6.4, 8.1; ContinuousRankLatticesAndFiltrationsPartII 4.1, 7.2.
+*Needs:* 4.1, 4.4, 4.5; LatticeSystemsWithRealScalingAndPlaces §§11.1, 12.2, 12.3, 13.2, 13.5, and §§3.4, 11.2, 12.1 for the Lean statement; ContinuousRankLatticesAndFiltrations §§4.3, 5.1, 6.4, 8.1; ContinuousRankLatticesAndFiltrationsPartII §§4.1, 7.2.
 
 **Checks.**
 
@@ -497,7 +497,7 @@ The residue data of the local data of a power-invariant model over F_P and F̄_P
 
 ### Dependencies
 
-4.1 uses 1.1(a), Layer 3 (the image defect; 3.2(a) in a Check), ArithmeticGaussianGeometries 2.1, EntropyProfilesAndGaussianModelsPartII 5.1, ContinuousRankLatticesAndFiltrations 3.3 and 10.2 and ContinuousRankLatticesAndFiltrationsPartII 8.2. 4.2 uses 2.1, 3.1, 4.1, ArithmeticGaussianGeometries 2.1 and LatticeSystemsWithRealScalingAndPlaces 8.1 and 9.1–9.4. 4.3 uses 1.1, 1.3, 1.4, 1.5, 2.2, 4.1 and 4.2. 4.4 uses 4.1, ArithmeticGaussianGeometries 2.1 and ContinuousRankLatticesAndFiltrations 12.3. 4.5 uses LatticeSystemsWithRealScalingAndPlaces 4.3, 5.3, 11.2, 11.3, 13.1 and 13.2. 4.6 uses 4.1, 4.4, 4.5, LatticeSystemsWithRealScalingAndPlaces 12.2, 12.3 and 13.5, and ContinuousRankLatticesAndFiltrations 6.4 and 8.1.
+4.1 uses 1.1(a), Layer 3 (the image defect; 3.2(a) in a Check), ArithmeticGaussianGeometries §2.1, EntropyProfilesAndGaussianModelsPartII §§5.1 and 5.2, ContinuousRankLatticesAndFiltrations §§1.3, 3.2, 3.3 and 10.2 and ContinuousRankLatticesAndFiltrationsPartII §8.2. 4.2 uses 2.1, 3.1, 4.1, ArithmeticGaussianGeometries §2.1, EntropyProfilesAndGaussianModels §4.6, LatticeSystemsWithRealScalingAndPlaces §§8.1 and 9.1–9.4 and ContinuousRankLatticesAndFiltrations §§10.1 and 10.2, and in its Checks EntropyProfilesAndGaussianModels §§4.2 and 4.3, LatticeSystemsWithRealScalingAndPlaces §6.1, ContinuousRankLatticesAndFiltrations §3.1 and EntropyProfilesAndGaussianModelsPartII §5.3. 4.3 uses 1.1, 1.3, 1.4, 1.5, 2.2, 4.1 and 4.2, and in its Lean statement RealisationOfMatrixRankFunctionalsPartII §3.1. 4.4 uses 4.1, ArithmeticGaussianGeometries §2.1, LatticeSystemsWithRealScalingAndPlaces §4.2 and ContinuousRankLatticesAndFiltrations §§10.1, 10.2 and 12.3, and in a Check LatticeSystemsWithRealScalingAndPlaces §4.4(c). 4.5 uses LatticeSystemsWithRealScalingAndPlaces §§4.2, 4.3, 4.4, 5.3, 11.1, 11.2, 11.3, 13.1 and 13.2 and ContinuousRankLatticesAndFiltrations §§3.2 and 10.1, and in a Check LatticeSystemsWithRealScalingAndPlaces §6.1. 4.6 uses 4.1, 4.4, 4.5, LatticeSystemsWithRealScalingAndPlaces §§11.1, 12.2, 12.3, 13.2 and 13.5, ContinuousRankLatticesAndFiltrations §§4.3, 5.1, 6.4 and 8.1 and ContinuousRankLatticesAndFiltrationsPartII §§4.1 and 7.2, and in its Lean statement LatticeSystemsWithRealScalingAndPlaces §§3.4, 11.2 and 12.1.
 
 ## Layer 5: Arithmetic Gaussian geometries
 
@@ -538,7 +538,7 @@ The API:
 
 Lean: `Alphabet.IsArithmeticGaussianGeometry`, on any coordinate alphabet, with ρ = {0, …, m − 1} in (A14) and the place at ℓ not carried as data, since (A3), (A4) and (A7) determine it from T_ℓ and r_ℓ (first API bullet).
 
-*Needs:* 4.1; EntropyProfilesAndGaussianModelsPartII 5.1, 5.2; ContinuousRankLatticesAndFiltrationsPartII 8.2 (the action on L² filtrations on every coordinate alphabet); EntropyProfilesAndGaussianModels 7.1, 8.2; ArithmeticGaussianGeometries 2.1, and 6.3 in a Check; LatticeSystemsWithRealScalingAndPlaces 4.2, 8.1, 8.2, 11.4, 12.2, 12.3, and 7.2 in a Check; ContinuousRankLatticesAndFiltrations 9.4, 10.3; Mathlib `padicValInt`, `Nat.Primes`, `IsAlgClosed`, `Algebra.IsAlgebraic`, `ZMod`.
+*Needs:* 4.1; EntropyProfilesAndGaussianModelsPartII §§5.1, 5.2; ContinuousRankLatticesAndFiltrationsPartII §8.2 (the action on L² filtrations on every coordinate alphabet); EntropyProfilesAndGaussianModels §§7.1, 8.2; ArithmeticGaussianGeometries §2.1, and §6.3 in a Check; LatticeSystemsWithRealScalingAndPlaces §§4.2, 8.1, 8.2, 11.4, 12.2, 12.3, and §7.2 in a Check; ContinuousRankLatticesAndFiltrations §§9.4, 10.3; Mathlib `padicValInt`, `Nat.Primes`, `IsAlgClosed`, `Algebra.IsAlgebraic`, `ZMod`.
 
 **Checks.**
 
@@ -553,14 +553,14 @@ Lean: `Alphabet.IsArithmeticGaussianGeometry`, on any coordinate alphabet, with 
 For an arithmetic Gaussian geometry 𝔄, every prime ℓ, g ∈ 𝒢, L² filtrations y, z of Sub_M(1) and n ∈ X_ℓ:
 
 - (a) ev_ℓ(g·y) = g·ev_ℓ(y) and b^ℓ_(g·z)(g·n) = b^ℓ_z(n);
-- (b) if g·y = y for every g ∈ 𝒢, then y = const_(m(y)).
+- (b) on the mixed alphabet, if g·y = y for every g ∈ 𝒢, then y = const_(m(y)).
 
 Route:
 
 - (a) LatticeSystemsWithRealScalingAndPlaces 12.4 with σ(y) = g·y and g acting on X_ℓ through a^ℓ (8.2 there). σ is an isometry commuting with dilations and centring (EntropyProfilesAndGaussianModelsPartII 5.2; on every coordinate alphabet ContinuousRankLatticesAndFiltrationsPartII 8.2(c), (d), as in the Conventions). For finite-step y, Λ_ℓ(y) is the least closed upper bound of the scale_(−β)(r_ℓ(y_β)); a^ℓ_g commutes with scale and preserves least closed upper bounds (LatticeSystemsWithRealScalingAndPlaces 8.1), and a^ℓ_g(r_ℓ(y_β)) = r_ℓ(g·y_β) by (A13), so Λ_ℓ(g·y) = a^ℓ_g(Λ_ℓ(y)).
 - (b) EntropyProfilesAndGaussianModelsPartII 5.5, whose hypotheses are (A1) and (A2) in one coordinate.
 
-*Needs:* 5.1; LatticeSystemsWithRealScalingAndPlaces 8.1, 8.2, 12.2, 12.4; EntropyProfilesAndGaussianModelsPartII 5.2, 5.5; ContinuousRankLatticesAndFiltrationsPartII 8.2.
+*Needs:* 5.1; LatticeSystemsWithRealScalingAndPlaces §§8.1, 8.2, 12.2, 12.4; EntropyProfilesAndGaussianModelsPartII §§5.2, 5.5; ContinuousRankLatticesAndFiltrationsPartII §8.2.
 
 **Checks.**
 
@@ -577,9 +577,9 @@ For an arithmetic Gaussian geometry 𝔄, S, S‴ ∈ Sub_M(ι) and integer κ �
 - (c) *Rank identity.* At every P, rank(t̄·red_P(S)) = rel_P(t·r_P(S), scale_1(o_P^κ)), and rank(red_P(S) ∩ red_P(S‴)) = rel_P(trunc_1 r_P(S) ∩ trunc_1 r_P(S‴), scale_1(o_P^ι)).
 - (d) *Pairing bound.* At every P, b^P_y(ev_P(z)) ≤ ⟨(red_P∘y)°, (red_P∘z)°⟩ for L² filtrations y, z of Sub_M(1) with z finite-step with integer jumps.
 
-Route: (a) is 3.1 and 3.2 with A = ℤ, K = ℚ and the scalar condition (A5), and Σ_ℓ v_ℓ(q)·log ℓ = log abs(q) (Mathlib `Real.log_nat_eq_sum_factorization`, `Nat.factorization_def`). (b) is 4.1. (c) is 4.4 with (A5) at P and the field F̄_P of characteristic P. (d) is 4.6 for the place of (A3), (A4), (A7), which is that of 12.2(a) there.
+Route: (a) is 3.1 and 3.2 with A = ℤ, K = ℚ and the scalar condition (A5), and Σ_ℓ v_ℓ(q)·log ℓ = log abs(q) (Mathlib `Real.log_nat_eq_sum_factorization`, `Nat.factorization_def`). (b) is 4.1. (c) is 4.4 with (A5) at P and the field F̄_P of characteristic P. (d) is 4.6 for the place of (A3), (A4), (A7), which is that of LatticeSystemsWithRealScalingAndPlaces 12.2(a).
 
-*Needs:* 3.1, 3.2, 4.1, 4.4, 4.6, 5.1; Mathlib `Real.log_nat_eq_sum_factorization`, `Nat.factorization_def`.
+*Needs:* 3.1, 3.2, 4.1, 4.4, 4.6, 5.1; LatticeSystemsWithRealScalingAndPlaces §12.2; Mathlib `Real.log_nat_eq_sum_factorization`, `Nat.factorization_def`.
 
 **Checks.**
 
@@ -594,7 +594,7 @@ The arithmetic Gaussian geometries of power-invariant models (6.1); the defect o
 
 ### Dependencies
 
-5.1 uses 4.1, EntropyProfilesAndGaussianModelsPartII 5.1, ArithmeticGaussianGeometries 2.1 and LatticeSystemsWithRealScalingAndPlaces 12.2. 5.2 uses 5.1, LatticeSystemsWithRealScalingAndPlaces 12.4 and EntropyProfilesAndGaussianModelsPartII 5.5. 5.3 uses 3.1, 3.2, 4.1, 4.4, 4.6 and 5.1.
+5.1 uses 4.1, EntropyProfilesAndGaussianModelsPartII §§5.1 and 5.2, ContinuousRankLatticesAndFiltrationsPartII §8.2, EntropyProfilesAndGaussianModels §§7.1 and 8.2, ArithmeticGaussianGeometries §2.1, LatticeSystemsWithRealScalingAndPlaces §§4.2, 8.1, 8.2, 11.4, 12.2 and 12.3 and ContinuousRankLatticesAndFiltrations §§9.4 and 10.3, and in its Checks ArithmeticGaussianGeometries §6.3 and LatticeSystemsWithRealScalingAndPlaces §7.2. 5.2 uses 5.1, LatticeSystemsWithRealScalingAndPlaces §§8.1, 8.2, 12.2 and 12.4, EntropyProfilesAndGaussianModelsPartII §§5.2 and 5.5 and ContinuousRankLatticesAndFiltrationsPartII §8.2. 5.3 uses 3.1, 3.2, 4.1, 4.4, 4.6, 5.1 and LatticeSystemsWithRealScalingAndPlaces §12.2.
 
 ## Layer 6: Arithmetic Gaussian geometries from Gaussian models
 
@@ -618,7 +618,7 @@ Route:
 - (c) ArithmeticGaussianGeometries 5.3 for the local data at ℓ.
 - (d) 4.3(c) for red_P = B∘ρ∘r_P.
 
-*Needs:* 4.2, 4.3, 5.1; ArithmeticGaussianGeometries 2.1, 4.1, 4.5, 5.1, 5.3, 6.3; EntropyProfilesAndGaussianModelsPartII 8.5, 9.1, 11.4, 11.5; LatticeSystemsWithRealScalingAndPlaces 11.1, 11.4, 12.2; RealisationOfMatrixRankFunctionalsPartII 3.1.
+*Needs:* 4.2, 4.3, 5.1; ArithmeticGaussianGeometries §§2.1, 4.1, 4.5, 5.1, 5.3, 6.3; EntropyProfilesAndGaussianModelsPartII §§8.5, 9.1, 11.4, 11.5; LatticeSystemsWithRealScalingAndPlaces §§8.1, 11.1, 11.4, 12.2; RealisationOfMatrixRankFunctionalsPartII §3.1.
 
 **Checks.**
 
@@ -632,7 +632,7 @@ Route:
 
 Each of the following gives an arithmetic Gaussian geometry with the properties (c) and (d) of 6.1:
 
-- (a) a represented Gaussian model, through EntropyProfilesAndGaussianModelsPartII 11.4 and 6.1;
+- (a) a represented Gaussian model, through EntropyProfilesAndGaussianModelsPartII 11.4 and then 6.1 above;
 - (b) a seed model on the mixed alphabet, through EntropyProfilesAndGaussianModelsPartII 9.5 and (a);
 - (c) a binary seed model, through EntropyProfilesAndGaussianModelsPartII 4.3, for the mixed alphabet with bin(n, j) = ⟨⟨n₁, n₂⟩, j⟩, and (b).
 
@@ -642,9 +642,9 @@ Lean: `Alphabet.IsRepresentedModel.exists_isArithmeticGaussianGeometry` for (a),
 
 Route: each item is one composition, as listed.
 
-*Needs:* 6.1; EntropyProfilesAndGaussianModelsPartII 4.3, 9.5, 11.4.
+*Needs:* 6.1; EntropyProfilesAndGaussianModelsPartII §§4.3, 9.5, 11.4.
 
-(AAC26, GGE/Diophantine/BinaryGaussianModel.lean and SRI/SurjectiveIffValuation.lean; P14 GGE14/Analytic/BinaryGaussianModel.lean.)
+(AAC26, SRI/SurjectiveIffValuation.lean and P14 GGE14/Analytic/BinaryGaussianModel.lean, for the chain from a binary model, the latter with exact two-step joins; P14 GGG/PrimesEqRed.lean, for its last step with (c), and (d) for the Frobenius. GGE/Diophantine/BinaryGaussianModel.lean states the existence of a binary model, which is outside this roadmap.)
 
 ### Examples
 
@@ -652,7 +652,7 @@ The chain binary seed model → seed model on the mixed alphabet → represented
 
 ### Dependencies
 
-6.1 uses 4.2, 4.3, 5.1, ArithmeticGaussianGeometries 2.1, 4.1, 4.5, 5.1, 5.3 and 6.3, EntropyProfilesAndGaussianModelsPartII 8.5, 9.1, 11.4 and 11.5, LatticeSystemsWithRealScalingAndPlaces 11.1, 11.4 and 12.2 and RealisationOfMatrixRankFunctionalsPartII 3.1. 6.2 uses 6.1 and EntropyProfilesAndGaussianModelsPartII 4.3, 9.5 and 11.4.
+6.1 uses 4.2, 4.3, 5.1, ArithmeticGaussianGeometries §§2.1, 4.1, 4.5, 5.1, 5.3 and 6.3, EntropyProfilesAndGaussianModelsPartII §§8.5, 9.1, 11.4 and 11.5, LatticeSystemsWithRealScalingAndPlaces §§8.1, 11.1, 11.4 and 12.2 and RealisationOfMatrixRankFunctionalsPartII §3.1. 6.2 uses 6.1 and EntropyProfilesAndGaussianModelsPartII §§4.3, 9.5 and 11.4.
 
 ## Downstream consumers
 
@@ -694,7 +694,7 @@ Boundaries with neighbours:
 
 - *The change of coefficient ring of LatticeSystemsWithRealScalingAndPlaces 9.3* changes the ring over which one reduced system is read; it is not base change, which changes the system.
 - *Lax morphisms.* A residue map satisfies the laws of ContinuousRankLatticesAndFiltrations 12.4 for integer matrices, but between systems over different rings, and preimages enter only through 4.1(c); it is not a lax morphism there.
-- *Fixed filtrations.* 5.2(b) is EntropyProfilesAndGaussianModelsPartII 5.5 for the geometry of an arithmetic Gaussian geometry, and has no route of its own.
+- *Fixed filtrations.* 5.2(b) is EntropyProfilesAndGaussianModelsPartII 5.5 for the geometry of an arithmetic Gaussian geometry on the mixed alphabet, and has no route of its own.
 - *ArakelovDegreesOnArithmeticGaussianGeometries* is planned to state the cocycle identity ldef_ℓ(st, S) + ldef_ℓ(t, S ∩ ker(st)) = ldef_ℓ(s, tS) + ldef_ℓ(t, S), which implies the subadditivity of 3.2(b); this roadmap keeps the subadditivity, which its routes use, and no statement is shared.
 - *FrobeniusPrimeSumBoundsFromArithmeticGaussianGeometry* is planned to build, for a number field L with an integral basis, the system on W^(n_L) of the L-subspaces whose underlying ℚ-subspace is distinguished, with rank rank_M/n_L; this is the explicit base change M_L of 1.2.
 - *Nearby names.* "Base change" of modules in Mathlib (`Submodule.baseChange`) is extension of scalars of one submodule; it is the module-level step of 1.2 and 1.5, not a base change of systems. "Residue field" elsewhere is the residue field of a local ring; here F_P and F̄_P are fields of characteristic P only.
@@ -732,9 +732,11 @@ No pinned Tau Ceti declaration states a target here: Tau Ceti has no submodule s
 
 - 1.3, 3.1–3.3: directed joins, L² filtrations, one-step filtrations and reparametrisations; used in 4.1, and 3.1 in a Check of 4.2.
 - 4.2, 5.1, 6.4, 8.1: joint rank measures, the distance, density of finite-step filtrations and the layer-cake identities for one-step filtrations; used in 2.1 and 4.6.
+- 4.3: the first moment and the mixed moment M(y, z), which is the pairing ⟨y, z⟩ of the Conventions; used in the Conventions and 4.6.
 - 9.2–9.4, 10.1–10.3: products and direct sums, morphisms, generated families, measured and finite-mass systems, rank–nullity and the lattices Sub(ι); used throughout.
 - 11.6: completion of a measured system with its universal property; used in 1.5.
 - 12.1, 12.3: rank-preserving morphisms and actions, and sub-quotients; used in Layer 1, 2.1 and 4.4.
+- 7.1, 9.1, 12.5: the sup-convolution, submodule systems and generated closures; restated in Suggested.lean, where the Gaussian geometries and the density condition (A2) are written with them.
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrationsPartII
 
@@ -749,13 +751,19 @@ No pinned Tau Ceti declaration states a target here: Tau Ceti has no submodule s
 - 8.1, 8.2: actions and the induced action on X; used in 3.2, 4.2, 5.2 and 6.1.
 - 9.1–9.4: the reduction, the reduction map, the change of coefficient ring and induced actions; used in 4.2.
 - 3.4: the space X of points and its distance; used in 4.6.
-- 11.1–11.4, 12.2–12.4: realisations, the lattice of a filtration, places, ev, the pairing b and equivariance; used in 4.5, 4.6, 5.1, 5.2 and 6.1.
+- 11.1–11.4, 12.2–12.4: realisations, the lattice of a filtration, places, ev, the pairing b and equivariance; used in 4.5, 4.6, 5.1–5.3 and 6.1.
 - 13.1, 13.2, 13.5: local heights, their normalisations and the computation of b by local heights; used in 4.5 and 4.6.
+- 12.1: squared Busemann limits of constant-speed rays; used in the Lean statement of 4.6, where b_y is written as such a limit.
+- 1.4, 3.1: the distance of lattices, and lattice systems; restated in Suggested.lean, the first for the distance of X in 4.6, the second as the base of closed systems.
+
+### From TauCetiRoadmap.RealisationOfMatrixRankFunctionals
+
+- 1.3: column spans v[U] = Σ_i v_i·U_i; restated in Suggested.lean as `colSpan`, in which the restated Gaussian geometries and the prime defect bound (A14) are written.
 
 ### From TauCetiRoadmap.RealisationOfMatrixRankFunctionalsPartII
 
 - 1.1: additivity of rel on direct sums; used in 3.2.
-- 3.1(d): actions on a closed system as homomorphisms to its automorphisms; used in 6.1.
+- 3.1: morphisms and isomorphisms of closed systems, restated in Suggested.lean, and in (d) actions on a closed system as homomorphisms to its automorphisms; used in 6.1 and in the Lean statement of 4.3.
 
 ### From TauCetiRoadmap.EntropyProfilesAndGaussianModels
 
@@ -763,12 +771,14 @@ No pinned Tau Ceti declaration states a target here: Tau Ceti has no submodule s
 - 4.6: block-copy data and pow_c; used in 2.1 and 4.2.
 - 7.1: closed classes and independence; used in 5.1.
 - 8.2: row allocations and E(v, w); used in 5.1.
+- 1.2, 3.1, 5.1, 5.3, 8.1, 8.3, 8.4, 9.1, 10.2: coordinate partitions, the entropy of a partition, entropy profiles with their pairing and distance, column systems, the column, prime-defect and Gaussian functional axioms, the integrated column rank and Gaussian quadrant ranks; restated in Suggested.lean, where the Gaussian geometries and the models of Layer 6 are written with them.
 
 ### From TauCetiRoadmap.EntropyProfilesAndGaussianModelsPartII
 
 - 4.3, 9.1, 9.5, 11.4, 11.5: the limit seed model, represented models, seed models yield represented models, power-invariant models and their Gaussian geometries; used in Layer 6.
 - 5.1, 5.2, 5.3, 5.5: Gaussian geometries over a commutative ring on the mixed alphabet, the action on L² filtrations, F(zero) = const_0 and fixed filtrations; used throughout (5.3 in a Check of 4.2), and on every other coordinate alphabet read as the Conventions say.
 - 8.5: the action of 𝒢 on a step-generated system; used in 6.1.
+- 3.1, 11.3: seed models, binary models and representing pairs, and power-invariant column functionals; used in the Conventions and Layer 6, and restated in Suggested.lean.
 
 ## References
 
