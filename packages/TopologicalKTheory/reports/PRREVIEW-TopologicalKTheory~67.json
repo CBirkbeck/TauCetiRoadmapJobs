@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TopologicalKTheory~67",
+  "head": "8e9b8ed7f37f9aaf6e253b41600cf793aade339e",
+  "pr": 7220,
+  "folder": "TopologicalKTheory",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 55 changed lines since f50dae0. Checked the added item T6.10 (K-theoretic degree): definition, functoriality, linear-inclusion formula, restriction identity, character formula and its five Checks recomputed on S1, Pin(2) and trivial-group instances, all true; definition and character formula read against Bryan section 3.3, Theorem 3.3 (arXiv), which uses the lambda_-1(V) convention (C02); Furuta 2001 and tom Dieck LNM 766 not readable. Internal Needs citations T2.5, T4, T5, T6.2, T6.7 resolved; no cross-roadmap citation in the changed text; no other owner of the object on main, in open pull requests or at the pins. Record kept (no heading, item or declaration removed). Automatic checks all pass (one gap inherited from main, C04); depcheck 0 problems; Suggested.lean unchanged and elaborates with only the sorry warning. Seeded targets T2.0 and T7.0 lie in untouched text and were not re-sampled.",
+  "text": "babaf5e78e110c9f",
+  "supplier_gaps": "add"
+ }
+}
