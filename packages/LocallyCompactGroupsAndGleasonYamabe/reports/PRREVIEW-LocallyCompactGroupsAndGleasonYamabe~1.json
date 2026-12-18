@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocallyCompactGroupsAndGleasonYamabe~1",
+  "head": "5e144d195abbf675dfac58bd7c66deea851c05ed",
+  "pr": 7210,
+  "folder": "LocallyCompactGroupsAndGleasonYamabe",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 8,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample: all 15 sections 0.1-4.2 checked against Tao's preliminary version (author's blog, with the AMS's permission); 36 numbered results located; published-book numbering not readable (publisher pages 403). Elaboration of Suggested.lean: sorry warnings only. Dependency check: 0 problems. Lean probes: padding (Lie implies NSS, Cartan, isomorphism invariance), compact case and unitary embedding already in Tau Ceti, dimension clause statable, and an S4 counterexample to the 2.1 commutator identity checked by kernel decide. Automatic checks: one undeclared-name hit is a namespace-less Tau Ceti name (false positive); the other three are format notes.",
+  "text": "fdeb6e63c3b312aa",
+  "supplier_gaps": "add"
+ }
+}
