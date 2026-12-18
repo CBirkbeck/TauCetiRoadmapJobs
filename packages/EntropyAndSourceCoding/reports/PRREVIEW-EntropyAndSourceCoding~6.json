@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropyAndSourceCoding~6",
+  "head": "578e74408747ffdecbb5817f5918375a12923a07",
+  "pr": 7099,
+  "folder": "EntropyAndSourceCoding",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 44 changed lines since 81c55ec. Checked the added section 1.4 (statement, route, three Checks, placement and numbering) by computation (exact values and 20,000 random laws, no violation), its Lean signature (elaborated type, one-tactic probe, 16 sorry warnings only, merged probe with the other open revision elaborates), its citation of ProbabilisticAndMetricNumberTheory 5.1a on main, six Tau Ceti declarations at the pin, duplication across main and open heads, the dependency check (0 problems) and the pull request's text. Automatic checks all passed. Seeded sample falls in changed text only at 1.4, which has no locator. Same head as the previous review; its two small corrections and one format note stand.",
+  "text": "85e5a3dc457f6861",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "578e74408747ffdecbb5817f5918375a12923a07",
+   "head": "a69fee5627ddefbf1206018f2d438267c27c551e",
+   "findings": 2,
+   "lines": 5,
+   "folders": [
+    "EntropyAndSourceCoding"
+   ],
+   "corrections": true,
+   "onto": "2b2586256083e8b27f2bf055f185245cafa4a3c1"
+  }
+ }
+}
