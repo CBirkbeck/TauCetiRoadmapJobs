@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SU2ModularInvariantClassification~2",
+  "head": "5e8397d48afacebecfca86905a84ebe1b9e63d7c",
+  "pr": 6867,
+  "folder": "SU2ModularInvariantClassification",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous R01, C01-C03, N01-N03 all repaired. All 15 sampled targets checked against Gannon arXiv:math/9902064v2 (14 locators) and EGNO Proposition 8.13.8; candidates, selection rules, Galois covariance, counts, Cartan eigenvalue multisets and Layer 4 formulas recomputed (n up to 60; vacuum_admissible_iff for 3 <= n < 1200); 11 cross-roadmap citations resolved on main and at the head of the FullCentresAndModularInvariants pull request; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with three sorry warnings, no theorem closes in one tactic.",
+  "text": "b50b57dc5d842088",
+  "supplier_gaps": "add"
+ }
+}
