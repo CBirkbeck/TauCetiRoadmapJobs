@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdmissibleSets~2",
+  "head": "1286ef8b1fac0387c72aab34fc6e8200379f0405",
+  "pr": 6756,
+  "folder": "AdmissibleSets",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 1286ef8; the files are unchanged and the title and description were rewritten. Checked: each previous remark against the head (R01, R02, C01-C04, N01, N02 all not repaired, raised again; R02 without the Mostowski collapse); the rewritten description claim by claim against the head (agrees except the page of Jensen's Claim); the scope check in full (passes; venues from Crossref records); the overlap with TransitiveModelsAndAbsoluteness, which main gained since the previous review and which owns the collapse and H_kappa (new small correction C05), ConstructibleUniverse (open, a consumer) and InfinitaryLogic; a probe copy with boundedness and Sigma collection in a model of KP appended elaborates (39 sorry warnings, nothing else). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 37 sorry warnings only. No source locator re-read.",
+  "text": "d0cfdd1e5e7f40dc",
+  "supplier_gaps": "add"
+ }
+}
