@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FunctionFieldArithmeticPartII~21",
+  "head": "f86d71a994eda3eaf06726a70b326f3ebe70e432",
+  "pr": 7026,
+  "folder": "FunctionFieldArithmeticPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 4bedce6; the folder's files are byte-identical to those reviewed. Checked the pull request's title and description against the head (commit list, the table row for this folder, the count of changed READMEs, the stated conflict with #6714): nothing contradicted or left unstated for this folder. Recomputed one instance for §10.17 (s²=t(t−1) over F_5(t)). No seeded-sample target falls in changed text. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with three sorry warnings only. One small correction and two format notes carried from the previous review, none blocking.",
+  "text": "67dbf97d632eb1e4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f86d71a994eda3eaf06726a70b326f3ebe70e432",
+   "head": "683a78b9f62165c6b01b45b454507a93b59f17c4",
+   "findings": 1,
+   "lines": 24,
+   "folders": [
+    "FunctionFieldArithmeticPartII"
+   ],
+   "corrections": true,
+   "onto": "9429691cc3434aeb4c8983efe1b2026f1414399c"
+  },
+  "rewrote": {
+   "from": "4a12c902ada8153c",
+   "to": "b4673dce4d06b016"
+  }
+ }
+}
