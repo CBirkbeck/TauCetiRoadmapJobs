@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GlobalFields~3",
+  "head": "01b395a28afd12091fe0d9997cb4a97b31fa9c95",
+  "pr": 7167,
+  "folder": "GlobalFields",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 8 changed lines since 7920d6c. Checked the corrected sentence of §4.3 and the changed AnalyticNumberTheoryPartII contract against this head's AnalyticNumberTheoryPartII §§5.3f, 5.3g, 5.3j, 5.3k and AdelicAlgebraicGroups §0.4, with computed values for Q, Q(i), Q(sqrt2), Q(sqrt-3) and F_3(t); the affected Check, bullet and Conventions of §4.3 and the AdelicAlgebraicGroups contract (stale factor: C01). README at merge base vs head: no layer or item removed. Automatic checks: only the change outside the roadmap folders failed (R01: regenerated GRH lists). Dependency check: 0 problems. Elaboration: 35 sorry warnings only. Seeded sample lies outside the change; no source text readable.",
+  "text": "8d51fdc41dd9400d",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The pull request commits regenerated copies of `goals/GRH-items.md` and `umbrellas/GRH-targets.md`, which lie outside every roadmap folder",
+    "where": "goals/GRH-items.md and umbrellas/GRH-targets.md at the repository root: revert their regeneration",
+    "raised": "PRREVIEW-GlobalFields~3"
+   }
+  ]
+ }
+}
