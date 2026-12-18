@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropyProfilesAndGaussianModels~5",
+  "head": "a69fee5627ddefbf1206018f2d438267c27c551e",
+  "pr": 7099,
+  "folder": "EntropyProfilesAndGaussianModels",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 2b25862. Checked: the pull request's title and description against this head and the diff against the base (one small correction: the validation line says 0 paths outside the folder, while the supplier addition changes two files of EntropyAndSourceCoding); the 5 lines changed in the route of EntropyAndSourceCoding 1.4 and the citation of that section from 3.2, with three recomputed instances and three Tau Ceti declarations opened at the pin; the two format notes of the previous review, not repaired and carried; the automatic checks (all pass), the dependency check (0 problems), elaboration of Suggested.lean (nine sorry warnings only). No seeded target falls in a changed passage.",
+  "text": "ba59c0bf29b5c874",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a69fee5627ddefbf1206018f2d438267c27c551e",
+   "head": "a69fee5627ddefbf1206018f2d438267c27c551e",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "bbbb689cc408b811",
+   "to": "ba59c0bf29b5c874"
+  }
+ }
+}
