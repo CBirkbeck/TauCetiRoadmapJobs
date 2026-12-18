@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-OddUnimodularLatticesAndShadows~1",
+  "head": "8e9b8ed7f37f9aaf6e253b41600cf793aade339e",
+  "pr": 7220,
+  "folder": "OddUnimodularLatticesAndShadows",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample 1.1-5.2 checked against Elkies 1995a, Elkies 1995b and Rains-Sloane 1998 (arXiv texts); Conway-Sloane and Serre not readable (books). Venues verified on the arXiv journal references. Dependency check clean (44 roadmaps, 151 edges, 0 problems). Suggested.lean elaborates with sorry warnings only; elaborated types of all 28 declarations compared with the README; statements for the rank<12 classification, the Hecke shadow clause and Rains-Sloane with n != 23 elaborate. The TeX-syntax scanner hits in 2.3 were set aside as false positives (already code). Findings: Rains-Sloane stated for n = 23 where it is false (P1); theta constants and the 1.2 laws duplicate pinned Tau Ceti (P2); statable headlines absent from Suggested.lean (P2).",
+  "text": "babaf5e78e110c9f",
+  "supplier_gaps": "add"
+ }
+}
