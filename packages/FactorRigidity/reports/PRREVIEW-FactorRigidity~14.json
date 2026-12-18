@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FactorRigidity~14",
+  "head": "69515a305a85c7076dcb7e3e2b80321cae03849b",
+  "pr": 7026,
+  "folder": "FactorRigidity",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 43 changed lines since 4bedce6. Checked: the new Suggested.lean theorem (primeness of L(F_n)) against README 10.3 and the four Tau Ceti carriers at the pin (IsFactor, IsFinite, spatialTensor, groupVonNeumannAlgebra), with degenerate instances and one-tactic probes; the corrected docstring reasons and the overview and supplier-row sentences against the pin; the 10.3 citation of VonNeumannAlgebras Layers 12-13 on main; the pull request's title and description against this head (accurate). Previous C01 repaired; C02, N01, N02 carried, none blocking. Elaboration: two sorry warnings only. Automatic checks all passed; dependency check 0 problems. Seeded sample: 10.3 in the changed passage, the rest untouched.",
+  "text": "67dbf97d632eb1e4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "69515a305a85c7076dcb7e3e2b80321cae03849b",
+   "head": "f86d71a994eda3eaf06726a70b326f3ebe70e432",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "FactorRigidity"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "716681043601d999",
+   "to": "67dbf97d632eb1e4"
+  }
+ }
+}
