@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovProcesses~4",
+  "head": "09cbac8b8f86b608c88e37729dd759e04c004012",
+  "pr": 6683,
+  "folder": "MarkovProcesses",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 27 changed lines since fc68a67. Checked: the four points of the previous report (2 repaired, 1 partly, 1 not, form only); the changed comparison paragraph of §12.1 against FiniteGibbsPointProcesses §§7.2–7.3 on main, with a two-point computation; the changed docstring list, by two probe statements (strong Markov property of §4.3, convergence theorem of §4.2) that elaborate against the file; StochasticCalculus §§1.2, 2.2, 2.3, 2.4 at this head after the merge of main; the pull request's text against the head; no change outside the pull request's four folders. Dependency check: 0 problems. Elaboration: sorry the only warning. Automatic checks: 22 TeX-subscript hits set aside (inside code spans); the import of another roadmap's module is a format note. Seeded sample: no section in a changed passage. Ethier–Kurtz and Davis not readable.",
+  "text": "8f674ffea70c178e",
+  "supplier_gaps": "add"
+ }
+}
