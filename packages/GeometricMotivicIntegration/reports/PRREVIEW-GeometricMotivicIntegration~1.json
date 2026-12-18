@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricMotivicIntegration~1",
+  "head": "6e38269c610a4b50dc197a4a02b880ef8782630d",
+  "pr": 7175,
+  "folder": "GeometricMotivicIntegration",
+  "date": "2026-12-18",
+  "findings": 9,
+  "blocking": 9,
+  "corrections": 4,
+  "format_notes": 4,
+  "notes": "Full review. Scope passed (first form; venues verified via Crossref and Numdam). Seeded sample of 15 targets (0.3, 1.1, 1.4, 1.6, 2.1-2.4, 3.2, 4.2, 4.4-4.6, 5.2, 5.4) checked against 11 sources read from arXiv and Numdam (about 85 locators). Adversarial pass with computed values on every layer; 45 supplier citations resolved on main, plus DonaldsonThomasTheoryDictionary at its open head; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only, signatures checked with #check, one-tactic probes fail; Betti-number headline shown statable by a scratch probe. Automatic checks: two form failures (TeX-style sub/superscripts, import of another roadmap's module), both real, reported as format notes.",
+  "text": "3041259ff8726753",
+  "supplier_gaps": "add"
+ }
+}
