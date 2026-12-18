@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticLocallySymmetricSpaces~28",
+  "head": "3de13b1b31385d46434686e707f5ebaf756fbba8",
+  "pr": 7144,
+  "folder": "ArithmeticLocallySymmetricSpaces",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "review of the change against main: 117 changed lines since 84200f8. Checked the new derivation of ALS.4.5 step by step (computed on GL_2, GL_3, SL_2, PGL_2 and a torus), its Checks, the ALS.F.5 Tau Ceti record line at the pin, and every supplier citation of the changed sections: CohomologyOfGroupSchemesAndCurrentAlgebras 4.4 at this head; KacMoody 0.2, 0.3, 1.1, 2.1, 2.2, 3.1; ReductiveGroups 6.2, 7.2, 7.3, 10B; TauCeti.serreLiftEquiv; LieGroups Layer 2; DifferentialGeometry Layers 0 and 6. Also checked the record against the merge base, the overlap with the open revision that adds ALS.4.14, the description, and the HR15 4.2.3 locator. Automatic checks all passed; dependency check 41 roadmaps, 141 edges, 0 problems; Suggested.lean elaborates with sorry warnings only. The seeded sample lies in untouched, unaffected text and was not re-verified. One P2: ReductiveGroups 7.2/7.3 do not state the Lie-algebra facts and the root description of standard parabolics that steps 1-2 use.",
+  "text": "09402ab23ecd9231",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: on rebase, #4856's ALS.4.14 has to cite ALS.4.5's derivation from CohomologyOfGroupSchemesAndCurrentAlgebras §4.4 instead of \"ALS.4.5's descent\".",
+    "where": "#4856's ALS.4.14 proof, to cite ALS.4.5's derivation when rebased",
+    "raised": "PRREVIEW-ArithmeticLocallySymmetricSpaces~28"
+   }
+  ]
+ }
+}
