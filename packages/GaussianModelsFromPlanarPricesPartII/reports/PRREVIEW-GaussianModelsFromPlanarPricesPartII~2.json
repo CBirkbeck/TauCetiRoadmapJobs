@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussianModelsFromPlanarPricesPartII~2",
+  "head": "7e633d154875995f4d4882c7450ba9234d6a2ebb",
+  "pr": 7258,
+  "folder": "GaussianModelsFromPlanarPricesPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review of the head the previous review read (no change in the folder); that review had no finding, and its two small corrections are unrepaired and repeated. Scope in by maintainers' decision 1 (AAC26 carries every headline and central notion; its authors do not match the pull request's author). Sample: all 15 seeded targets and 9 further ones checked against 24 AAC26 files at commit 91ea0fd, each at the file that carries its statement; all match. Automatic checks all passed; dependency check 43 roadmaps, 150 edges, 0 problems; nothing changed outside the folder. Suggested.lean elaborates with 4 sorry warnings only; the one-tactic probe leaves all four theorems open; 48 restated supplier definitions have the same bodies as the supplier companion files. All 50 cross-roadmap Needs citations resolve and state what is used, the base ones against the accepted design of GaussianModelsFromPlanarPrices; 28 Mathlib and 4 Tau Ceti names found at the pins. The double statement of binary models with EntropyProfilesAndGaussianModelsPartII 3.1, settled as not actionable at the design stage, was re-tested: citing it still gives UPWARD plus CYCLE; left to the human reviewers. Corrections: the description's prerequisite sentence (base roadmap neither on main nor in a pull request); attribution and undefined symbol in the second Check of 4.4.",
+  "text": "6a5b950ebaed2c4c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7e633d154875995f4d4882c7450ba9234d6a2ebb",
+   "head": "48076e19a6c78d6fa770b78636ec584aba1f1e71",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "GaussianModelsFromPlanarPricesPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
