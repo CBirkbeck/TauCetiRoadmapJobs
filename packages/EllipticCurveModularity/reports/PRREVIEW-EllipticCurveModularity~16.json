@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularity~16",
+  "head": "071cac8a836567e8cc59fcd64d8fc68dbf949e7b",
+  "pr": 7218,
+  "folder": "EllipticCurveModularity",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "review of the change against main: 621 changed lines since f50dae0. Checked Layer R29.7 (eight sections), the changed existence section of R29.3, supplier contracts and references, and the four new Lean declarations. Recomputed every R29.7 computation and Check: subgroup classification by enumerating all 55 and 466 subgroups of GL2(F3) and GL2(F5); quartic discriminant, invariants, Jacobian, rational points and j-values for X0(45)/w9; s^2 values and point counts showing the two X0(75)/w25 models agree at 12 primes. Read locators in FLHS, CDT, BCDT, Elkies, Zywina and Skinner-Wiles; seeded Hauptmodul relations and 15-isogeny boundary verified (Barrios, DDT); the other seeded targets lie in untouched text. Supplier citations resolved (18 rows). depcheck: 0 problems. Suggested.lean elaborates with 15 sorry warnings only; all automatic checks passed. Findings: a false Check sentence in R29.7.5 (P2); R29.7.6 statable at the pins but missing from Suggested.lean (P2; the statement elaborates at the pins).",
+  "text": "db1c1a83209fa270",
+  "supplier_gaps": "add"
+ }
+}
