@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticSystemsAndElasticity~3",
+  "head": "78f175a41e4353cbf0104bf5963fa7e7ac42fc31",
+  "pr": 7134,
+  "folder": "EllipticSystemsAndElasticity",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 14 changed lines since 5cf9e1b. Checked: the replaced sentence of §4.4 (Kelvin's displacement at d = 3, recomputed against the Poisson-ratio form), the flux Check and the d = 2 normalisation, the Lean signature of kelvin_fundamentalSolution, the removed scope bullet (HalfSpaceElasticityAndHertzContact is on neither main nor an open head; no other owner of Kelvin's solution), the record (10 layers, nothing removed), the description against the head. Sample: only §4.4 falls in the change; its sources (McLean, Love) could not be read. Automatic checks: dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; the import of PDE's module is on main too (format note, untouched text).",
+  "text": "af3ead6fb4bd8c5d",
+  "supplier_gaps": "add"
+ }
+}
