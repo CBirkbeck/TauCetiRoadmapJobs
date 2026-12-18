@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WeaklyGroupTheoreticalCompositionSeries~2",
+  "head": "4d254015f46930c0ada3589bcb8d3ed51071ff8a",
+  "pr": 6976,
+  "folder": "WeaklyGroupTheoreticalCompositionSeries",
+  "date": "2026-12-18",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (Natale, Math. Z. 283 (2016), venue verified in Crossref). All 13 sampled targets checked against Natale arXiv:1506.00250v2 at their locators; 25 cross-roadmap citations resolved on main and at the open heads of FusionArithmeticAndLifting and ExactSequencesOfTensorCategories; Tau Ceti group composition-series declarations opened at the pin; Suggested.lean elaborates with no warning and no sorry; one-tactic probe run on a scratch copy; dependency check 0 problems; the one failed automatic check (pull-request numbers in the README) is real and raised as a format note. Findings: trivial-group steps falsify the simple-factor criterion of 0.1; ENO Theorem 1.3 unowned; open-PR suppliers missing from Needs lines; Hopf composition factors and bicrossed products unowned in 3.2; twisted doubles cited to the wrong supplier in 3.3.",
+  "text": "a39ce06311cf6564",
+  "supplier_gaps": "add"
+ }
+}
