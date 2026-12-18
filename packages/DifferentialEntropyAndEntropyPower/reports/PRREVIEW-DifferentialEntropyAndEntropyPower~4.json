@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DifferentialEntropyAndEntropyPower~4",
+  "head": "3dbcc8181a2301f284d596e41b311d9141fdaa5e",
+  "pr": 6732,
+  "folder": "DifferentialEntropyAndEntropyPower",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 13 changed lines since a4a5da0: the four changed sentences (second Check of 1.4, Examples of Layer 1, last Check of 4.2, Examples of Layer 4) recomputed in dimension 0 and in positive dimension against the declared entropyPower and the Conventions; previous format note N01 (dated bullet) not repaired and carried; the seeded sample falls in the changed passages only at the Checks of 1.4 and 4.2, which carry no locator; description read against the head; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 10 sorry warnings only; nothing outside the folder, clean trial merge with main.",
+  "text": "cf15b63fc0b36f4c",
+  "supplier_gaps": "add"
+ }
+}
