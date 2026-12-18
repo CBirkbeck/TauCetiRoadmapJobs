@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumTypeAWebs~2",
+  "head": "92a989d3b5192b52cabddc0b203001938b30d7b3",
+  "pr": 6767,
+  "folder": "QuantumTypeAWebs",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 131 changed lines since 8aadf14. Checked: the three earlier findings (R01 Summary skew Howe domain, R02 set_option, R03 sorry in two definitions), all repaired; the four earlier small corrections and two format notes, all repaired; the changed Lean statements (Oq.comulFree_rel, Oq.counitFree_rel, Oq.normalMonomial and the two basis theorems, the proved Hopf-link example, jimboTrace_one_colour) with computed instances at n = 0, 1, 2 and Brundan (3.10), (3.14) read in arXiv v4; the changed supplier citations (SpidersAndWebs 2.3 and 5.2, QuantumGroupsAtRootsOfUnity 1.1, EquivariantGlNLinkHomology 2.2 and 2.4) resolved on main; the scope check made in full with venues verified from DOI records; the pull request's text against the head. Suggested.lean elaborates with eight sorry warnings only; one-tactic probe closes none; automatic checks pass; dependency check 0 problems; nothing changed outside the folder. One small correction: the docstring of Oq.comulFree_rel cites an identity that section 3.2 does not state.",
+  "text": "67896caeba166c52",
+  "supplier_gaps": "add"
+ }
+}
