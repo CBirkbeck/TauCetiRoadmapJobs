@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartII~21",
+  "head": "b01a100c539ef4e70a98337a2842caef522d4184",
+  "pr": 7157,
+  "folder": "ArithmeticStatisticsPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 24 changed lines since ef6514f. Checked: the repair of R01 (degree-five double cover of the theta group in 1.14, recomputed and compared with GenusOneCurvesAndJacobians 3.6 and 1.1 at this head), the repairs of C01-C04 and N01, the nine supplier citations of the changed passages, the [8] Lemma 3 locator against the text, the pull request's text against the head; previous C05 (untouched text) carried as a small correction. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only.",
+  "text": "293df54fac0d7136",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b01a100c539ef4e70a98337a2842caef522d4184",
+   "head": "6fbd415cb87ac7fb517ccc6f0f8d00e335cd8af5",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ArithmeticStatisticsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
