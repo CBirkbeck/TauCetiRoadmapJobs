@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GarsideTheory~1",
+  "head": "df0b47e0a19e6521508080cc0948728189dfc692",
+  "pr": 7219,
+  "folder": "GarsideTheory",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all 15 seeded sections (1.1-1.3, 2.1, 2.2, 3.1-3.3, 4.2, 5.2-5.4, 6.1-6.3); 59 locators verified against Dehornoy 2002, Paris survey, Paris 2002, Franco-Gonzalez-Meneses, Gebhardt-Gonzalez-Meneses, Godelle, Mortada; Dehornoy-Digne-Godelle-Krammer-Michel book, Michel 1999 and Dehornoy-Paris 1999 not legally readable. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; trial statements show the omitted headlines are statable at the pins and that IsMulTorsionFree at the pin follows from torsion freeness.",
+  "text": "cc2a6a79943e0fa4",
+  "supplier_gaps": "add"
+ }
+}
