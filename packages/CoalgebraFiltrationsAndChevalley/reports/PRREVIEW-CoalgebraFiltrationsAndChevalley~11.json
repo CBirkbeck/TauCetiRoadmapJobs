@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CoalgebraFiltrationsAndChevalley~11",
+  "head": "831061e3e07ee2583d324a8c44fcdd33da31a75d",
+  "pr": 6418,
+  "folder": "CoalgebraFiltrationsAndChevalley",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 8f5d515; checked: the pull request's title and description sentence by sentence against the head (one small correction carried: Layer 4 and the suppliers are not named); the previous C01 and N01 (both not repaired, neither blocking); the three statements the description cites recomputed against Mathlib's Coalgebra.IsSkewPrimitiveElem at the pin; automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; no change outside the pull request's own roadmap folders; the two files changed since 8f5d515 are in other folders this roadmap does not cite. Seeded sample falls in no changed passage.",
+  "text": "7d1453fa5f4dfad5",
+  "supplier_gaps": "add"
+ }
+}
