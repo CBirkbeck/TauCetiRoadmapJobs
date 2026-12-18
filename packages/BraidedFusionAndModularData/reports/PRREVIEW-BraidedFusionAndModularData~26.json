@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionAndModularData~26",
+  "head": "6603bb812e141d54c798f82ff78d79939ccdbb09",
+  "pr": 6845,
+  "folder": "BraidedFusionAndModularData",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 64 changed lines since bca30b5. Checked: scope of the added Layer 5 (passes); sample targets 5.1-5.7 against Shimizu arXiv 1602.06534v2 and Laugwitz-Walton arXiv 2010.11872v2 at their theorem numbers (24 TeX labels resolved), 6 EGNO locators; 12 supplier citations against main; adversarial table with computed values for 5.1-5.7; record comparison with the merge base (no id removed); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry only; scratch probe of the double-centralizer statement elaborates. Findings: R01 characteristic-zero narrowing of Layer 5, R02 PivotalSpherical 10.1 cited in 5.6 for a statement it does not make, R03 no Layer 5 statement or docstring mention in Suggested.lean although the double centralizer is statable.",
+  "text": "4cae5232ed938d06",
+  "supplier_gaps": "add"
+ }
+}
