@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MorseNovikov~28",
+  "head": "fa179e24b297bafee97c30fbe7a1b291fd0da41f",
+  "pr": 7146,
+  "folder": "MorseNovikov",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 18 changed lines since 84200f8; checked the repointed citations of 6.1 (CerfTheory 2.2 and 2.5, HeegaardFloer M.5 and F0, DifferentialGeometry) and the two rewritten contract paragraphs against CerfTheory and HeegaardFloer at this head and DifferentialGeometry on main; 6 pinned Tau Ceti Cerf declarations opened; rt3 Definition 2.6 (p. 220) and Lemma 2.11(a) with (2.1) (pp. 222-223) checked against the text; no seeded sample target lies in a changed or affected passage; scope: the change adds no section, target or source; dependency check 0 problems; automatic checks all passed; Suggested.lean (unchanged) elaborates with sorry the only warning; the previous review's one format note is not repaired and is carried as an untouched-text note; R01 (P2): CerfTheory 2.5 states genericity for global functions only, not for the local potentials of a non-exact closed one-form",
+  "text": "6c6d847330d80b3c",
+  "supplier_gaps": "add"
+ }
+}
