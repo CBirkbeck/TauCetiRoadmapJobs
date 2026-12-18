@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ResidualFinitenessAndSubgroupSeparability~1",
+  "head": "ecd9cca4491894e582eec09c0b2ca4c70a71ca8f",
+  "pr": 7164,
+  "folder": "ResidualFinitenessAndSubgroupSeparability",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 6,
+  "format_notes": 4,
+  "notes": "Full review. Scope passes (refereed sources, venues verified by DOI). Sample checked against Wilton, MMP, Minasyan, AFW, WZ and AGM (arXiv texts): 27 locators; Scott 1978, Serre, Segal and other books not openly available. Automatic checks: the targeted build elaborates with sorry-only warnings; the dependency check reports 0 problems; the pull-request-number scan hits are real (format note N01). Findings: the Moreover clause of 9.2 is false (one-vertex 2-adic counterexample); the 5.2 Check claiming the conclusion for an infinitely generated fibre is false; Hempel's criterion, 9.1 and the 1.6 completion criterion are statable at the pins (scratch statements elaborate) but absent from Suggested.lean; the Layer 2 example's quotient is Z, not Z/2 x Z.",
+  "text": "38045c01fd964504",
+  "supplier_gaps": "add"
+ }
+}
