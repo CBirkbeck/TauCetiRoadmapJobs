@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexComparisonPartII~65",
+  "head": "27aa4b154a257da8d6ff7c036f7b3333a9d2d3b5",
+  "pr": 6706,
+  "folder": "ComplexComparisonPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 45d8174; this round checked the pull request's title and description against the head: the 31 sections and the 45-in-eight count, the changed Needs line of C3.2d.3 (Mathlib's valuative criterion opened at the pin), the semicolon of C7.12, the new supplier ComplexHessianEquations and its place in the merge order, the file counts, and a locator in each added section. One small correction (the description names §7.1 but not §5.4 of ComplexHessianEquations), one format note (C7.12 also added by #3027). Deferred finding D01 resolved: SingularHermitianMetricsAndL2Methods at this head defers section by section to C5.4a-C5.4j and Layer C7. Scope check made in full (no earlier Scope line): mainstream mathematics. No seeded source locator falls in a changed passage. Automatic checks all passed; depcheck 42 roadmaps, 143 edges, 0 problems; Suggested.lean elaborates with sorry the only warning.",
+  "text": "63afef6d8d65fb60",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "27aa4b154a257da8d6ff7c036f7b3333a9d2d3b5",
+   "head": "27aa4b154a257da8d6ff7c036f7b3333a9d2d3b5",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "cf466ffac1e534bd",
+   "to": "213e8b2f3375bd6a"
+  }
+ }
+}
