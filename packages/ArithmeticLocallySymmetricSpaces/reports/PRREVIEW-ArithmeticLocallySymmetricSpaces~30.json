@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticLocallySymmetricSpaces~30",
+  "head": "e8feaffd835c2042f0d3348a4b61ac0b93ea7cf3",
+  "pr": 4856,
+  "folder": "ArithmeticLocallySymmetricSpaces",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 05a3627; this round read the title and the full live description against the head: the ALS.0.1 paragraph, the three new units, KTheoryLowDegrees as first-time citation and the count of 51 README and 15 Lean files all agree with the head. C01: the description's prose does not state the conflict with #7144 in this README (four hunks in a three-way merge over the common base) nor that #7144 replaces the descent ALS.4.14 cites. N01, N02 carried. Automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; depcheck 0 problems; scope check made on the three added units (venues verified by DOI records); adversarial rows computed for ALS.4.14's Checks. No seeded-sample target falls in a changed passage.",
+  "text": "8117c0de75e7dc04",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e8feaffd835c2042f0d3348a4b61ac0b93ea7cf3",
+   "head": "a9a8991824c310eb8330bc895838e8a709baf3bf",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "ArithmeticLocallySymmetricSpaces"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "7e0d442bcecc1326",
+   "to": "8117c0de75e7dc04"
+  }
+ }
+}
