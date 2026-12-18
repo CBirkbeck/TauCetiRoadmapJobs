@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SeveriBrauerVarietiesAndMerkurjevSuslin~1",
+  "head": "30b2650208eae44b5343f4d5c4ce4d4b96cdeff5",
+  "pr": 7211,
+  "folder": "SeveriBrauerVarietiesAndMerkurjevSuslin",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of 15 sections: Gille-Szamuely locators not verifiable (no legal copy); Haesemeyer-Weibel (authors' version, Weibel's page) and Merkurjev-Suslin 1982 (Math-Net.ru, Russian original) locators checked, 8 in all. Findings: cyclic supply with NormResidueIsomorphism via section 3.4 (P1); unowned Hochschild-Serre and inertia input in section 1.3 (P2); duplication of pinned Tau Ceti symbol algebra and Brauer symbol in section 1.5 and Suggested.lean (P2); false Checks on injectivity of the field norm (P2). Automatic checks: dependency check 43 roadmaps, 151 edges, 0 problems (NormResidueIsomorphism not placed); elaboration of Suggested.lean with sorry warnings only; #check of all declarations; one-tactic probe closes none; scratch statement against brauerSymbolMod elaborates. Two scanner hits set aside as false positives (TeX inside fenced code; docstring word read as a declaration).",
+  "text": "e983cc4982a55f73",
+  "supplier_gaps": "add"
+ }
+}
