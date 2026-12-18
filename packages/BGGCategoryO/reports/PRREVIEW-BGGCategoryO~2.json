@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BGGCategoryO~2",
+  "head": "64da79b0422ae7e5dd96f169f6d05c44891be887",
+  "pr": 7170,
+  "folder": "BGGCategoryO",
+  "date": "2026-12-18",
+  "findings": 11,
+  "blocking": 11,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Sample checked against legal texts: BGS (13 locators), Bernstein-Gelfand (6), Elias-Williamson (2), Soergel 2007 and Mazorchuk's lectures consulted; Humphreys, Soergel 1990, Kumar, Kac-Kazhdan and Cline-Parshall-Scott unreadable (listed as not verifiable). Adversarial pass with computed sl2/sl3/B2/S4 instances found five false stated results (sections 4.3, 3.1, 3.3, 0.1/7.1, 6.3). Supplier citations resolved on main and at the SoergelBimodules head (22 rows); ownership defects with KacMoody 1.3, LocallyAnalyticRepresentationsOfLocalGroups 4.2/4.4, SpringerResolutionAndCharacteristicCycles 11.3. Dependency check: 0 problems. Suggested.lean elaborates with only sorry warnings; #check of all 15 declarations and one-tactic probes run; EnoughProjectives of category O shown statable via TauCeti.LieModuleCat. TeX-syntax scanner hits at lines 296-297 set aside (inside a code span).",
+  "text": "1e05e8b8d102dd93",
+  "supplier_gaps": "add"
+ }
+}
