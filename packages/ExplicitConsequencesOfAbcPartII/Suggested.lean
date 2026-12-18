@@ -190,8 +190,8 @@ def IsBuchiSequence (M : ℕ) (x : ℤ) (u : ℕ → ℤ) : Prop :=
 
 /-! ## Layer 9: The run bound from the predicates -/
 
-/-- **9.1(a)** Powerful values: if `P(C)` holds, a monic integer polynomial of degree `r ≥ 1`
-that is separable over `ℚ` does not take powerful values at all of `0, …, M_C(r) − 1`
+/-- **9.1(a)** Powerful values: if `P(C)` holds, `r ≥ 1` and `f ∈ ℤ[X]` is monic of degree `r`
+and separable over `ℚ`, then the values `f(0), …, f(M_C(r) − 1)` are not all powerful
 (`README.md`, Layer 9, 9.1). -/
 theorem not_forall_lt_runBound_isPowerful {C : ℕ → ℕ → ℕ → ℕ → ℕ}
     (hP : PolynomialValueBound.{u} C) {r : ℕ} (hr : 1 ≤ r) {f : ℤ[X]} (hf : f.Monic)
@@ -228,8 +228,8 @@ theorem eq_X_add_C_pow_of_forall_lt_runBound {C : ℕ → ℕ → ℕ → ℕ �
     ∃ c : ℤ, f = (X + Polynomial.C c) ^ r :=
   sorry
 
-/-- **9.1(d)** Square values of separable polynomials: if `P(C)` holds, a separable `f ∈ ℚ[X]`
-of degree `r ≥ 1` does not take square values at all of `0, …, M_C(r) − 1`
+/-- **9.1(d)** Square values of separable polynomials: if `P(C)` holds, `r ≥ 1` and `f ∈ ℚ[X]` is
+separable of degree `r`, then the values `f(0), …, f(M_C(r) − 1)` are not all squares in `ℚ`
 (`README.md`, Layer 9, 9.1). -/
 theorem not_forall_lt_runBound_isSquare {C : ℕ → ℕ → ℕ → ℕ → ℕ}
     (hP : PolynomialValueBound.{u} C) {r : ℕ} (hr : 1 ≤ r) {f : ℚ[X]} (hdeg : f.natDegree = r)
@@ -246,9 +246,9 @@ theorem not_forall_lt_runBound_isSquare_add_mul {C : ℕ → ℕ → ℕ → ℕ
     ¬ ∀ i < runBound C 3, IsSquare (g.eval (a + b * i)) :=
   sorry
 
-/-- **9.1(e)** Square values of non-squares: if `P(C)` holds, an `f ∈ ℚ[X]` of degree at most
-`r` that is not a square in `ℚ[X]` does not take square values at all of
-`0, …, (r + 1)(M_C(r) + 1) − 1` (`README.md`, Layer 9, 9.1). -/
+/-- **9.1(e)** Square values of non-squares: if `P(C)` holds and `f ∈ ℚ[X]` has degree at most
+`r` and is not a square in `ℚ[X]`, then the values `f(0), …, f((r + 1)(M_C(r) + 1) − 1)` are not
+all squares in `ℚ` (`README.md`, Layer 9, 9.1). -/
 theorem not_forall_lt_isSquare_of_not_isSquare {C : ℕ → ℕ → ℕ → ℕ → ℕ}
     (hP : PolynomialValueBound.{u} C) (r : ℕ) {f : ℚ[X]} (hdeg : f.natDegree ≤ r)
     (hf : ¬ IsSquare f) :
@@ -274,7 +274,8 @@ def fermatExponentBound (d : ℕ) (A : ℕ → ℝ) : ℝ :=
 suppose `N(e, 1, A(e))` holds for `1 ≤ e ≤ d`. For every number field `F` of degree at most `d`,
 all `a, b ∈ F` with `ab ≠ 0`, all `x, y ∈ F` and every `n ≥ C_F(d)·(1 + h(a) + h(b))`, if
 `a·xⁿ + b·yⁿ = 1`, then `xy = 0` or `x` and `y` are both roots of unity. With
-`A(e) = T₂(5000·2^e)` this is the published statement (`README.md`, Layer 10, 10.3). -/
+`A(e) = T₂(5000·2^e)` the conclusion is the source's published statement, which the source
+asserts without the hypothesis `N` (`README.md`, Layer 10, 10.3). -/
 theorem mul_eq_zero_or_isOfFinOrder_of_discrOutsideAbcBound {d : ℕ} (hd : 1 ≤ d) {A : ℕ → ℝ}
     (hA : ∀ e ≤ d, 0 ≤ A e) (hN : ∀ e, 1 ≤ e → e ≤ d → DiscrOutsideAbcBound.{u} e 1 (A e))
     (F : Type u) [Field F] [NumberField F] (hF : Module.finrank ℚ F ≤ d) {a b : F} (ha : a ≠ 0)
