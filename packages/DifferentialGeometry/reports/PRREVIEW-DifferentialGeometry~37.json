@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DifferentialGeometry~37",
+  "head": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+  "pr": 7229,
+  "folder": "DifferentialGeometry",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 992c940. Checked the one changed Downstream-consumers line against every DifferentialGeometry citation of LinkDiagrams and KhovanovHomology at this head (KhovanovHomology now cites none; LinkDiagrams uses 2, 3.2, 3.3, 3.5 and also Layers 3 and 5: C01); consumers on main missing from untouched text (C02); the #334 overlap (C03); record check against the merge base (nothing removed or renamed); adversarial rows for cited 3.2, 3.3, 3.5 and 5.1 against Tau Ceti at the pin; the pull request's text; scope redone (no Scope line in the previous report), mainstream. Seeded sample not in changed or affected text. Automatic checks all pass; depcheck 0 problems; lake env lean: 36 sorry warnings only.",
+  "text": "622155f98648e9fa",
+  "supplier_gaps": "add"
+ }
+}
