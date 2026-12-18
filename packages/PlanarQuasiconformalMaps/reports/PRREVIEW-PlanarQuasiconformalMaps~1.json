@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PlanarQuasiconformalMaps~1",
+  "head": "1f1951850ca0901800e9e227054e0cc2111fe9ea",
+  "pr": 7223,
+  "folder": "PlanarQuasiconformalMaps",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 8,
+  "format_notes": 6,
+  "notes": "Full review. Seeded sample of 15 targets: the locators of 2.1, 2.4, 3.3 (Tao 246C notes 2, read on the author's page), 6.2 (Douady-Hubbard 1985, Numdam) and 4.3's uncited Shishikura lemma were verified against the text; 2.2, 2.3, 3.2, 4.1, 4.2, 5.1, 5.2, 6.3, 7.1 and 7.2 rest on paywalled books or on McMullen's notes, which the sources service refused, and are listed as not verifiable; Milnor B.4/B.5 and Bhayo-Vuorinen section 1 were also checked. Every Check and worked example was recomputed by hand; no mathematical error was found. Suggested.lean elaborates with sorry warnings only; no theorem closes by one tactic; five absent headlines (regularity, sigma-finite removability, simply connected solutions, boundary values / Beurling-Ahlfors, annulus modulus) were shown statable by elaborating probe statements. The dependency check with the candidate order reports 0 problems. The gate failures (TeX on a code span spanning two lines, a ~ctm URL read as a machine path, not-in-order against another order file, the outside-folder count of the pull request's own folders) were set aside as false positives. Findings: statable headlines absent from Suggested.lean; duplicate ownership with GeometricallyFiniteKleinianGroups section 10.4 (#7236) and SurfaceSubgroupsOfHyperbolicThreeManifolds section 3.6 (#7242); the Groetzsch/Teichmueller extremal rings used by the 2.5 route are owned nowhere.",
+  "text": "bdacaa8b4244a68d",
+  "supplier_gaps": "add"
+ }
+}
