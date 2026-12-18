@@ -1,0 +1,1134 @@
+{
+ "roadmap": "ArithmeticGaussianGeometriesPartII",
+ "title": "Arithmetic Gaussian geometries, part II",
+ "parent": "ArithmeticGaussianGeometries",
+ "summary": "Base change of finite-mass systems along field extensions (explicit along finite extensions, existence and uniqueness along algebraic ones, Galois invariance of ranks); transport of Gaussian geometries along rank-preserving maps over rings; image defects of saturated realisations; residue data of a saturated realisation, their construction over every algebraic extension of F_P, the rank identity and the pairing bound at one prime; arithmetic Gaussian geometries and their construction from power-invariant models and along the existence chain.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Base change of finite-mass systems",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "IsSystemBaseChange",
+     "statement": "A base change from a finite-mass system M over K to one N over K′, along K′/K, is a family B_ι : Sub_M(ι) → Sub_N(ι) with (B1) ∩, +, 0, W^ι preserved; (B2) rank(B A) = rank A; (B3) B(tA) = t·B(A), B(t⁻¹C) = t⁻¹B(C) for t over K; (B4) card(n)·rank(t·B(A)) = rank(λ_b(t)·A^n) for every intermediate E with finite K-basis b, t over E; (B5) every C ∈ Sub_N(ι) is an rd-limit of t·B(A), t over K′. (a) N read over K is a system over K and (B1)–(B3) say B is a rank-preserving morphism into it. (b) B commutes with ⊕ and products, preserves rel, is injective, commutes with arbitrary joins and meets; N has the mass of M. (c) For E = K, (B4) is (B2)+(B3).",
+     "hypotheses": [
+      "K′/K a field extension",
+      "M a finite-mass system over K, N one over K′",
+      "λ_b(t) the block matrix of Algebra.leftMulMatrix b of the entries of t"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FMS/BaseChange.lean (structure with fields app, rank, map, comap, the leftMulMatrix rank identity and density)"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.5",
+      "mathlib:Algebra.leftMulMatrix",
+      "mathlib:IntermediateField",
+      "mathlib:Module.Basis"
+     ],
+     "api": [
+      {
+       "name": "restrictScalarsSystem",
+       "role": "construction",
+       "statement": "N read over K: the same distinguished subspaces, rel, rank and mass, matrices over K acting through K → K′."
+      },
+      {
+       "name": "IsSystemBaseChange.map_directSum",
+       "role": "theorem",
+       "statement": "B(A ⊕ C) = B(A) ⊕ B(C) and B(∏_j A_j) = ∏_j B(A_j)."
+      },
+      {
+       "name": "IsSystemBaseChange.relSize_map_eq",
+       "role": "theorem",
+       "statement": "rel_N(B A, B A′) = rel_M(A, A′); B is injective; mass N = mass M."
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "K′ = K: the identity is a base change; the only E is K and λ_(c)(t) = t."
+      },
+      {
+       "name": "field_systems",
+       "kind": "compatibility",
+       "statement": "The field system of K base-changes to the field system of K′ by A ↦ K′ ⊗_K A: rank(λ_b(t)·A^n) = dim_K(t·(E ⊗ A)) = card(n)·dim_(K′)(t·(K′ ⊗ A)); a line K′·Σ c_j w_j is t·B(K·(w_j)_j) with t_(i,(i′,j)) = δ_ii′ c_j."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "construction",
+     "name": "extendScalarsSystem",
+     "statement": "For E/K finite with K-basis b (n elements), M_E has module E ⊗_K W, distinguished subspaces the E-subspaces X ⊆ (E ⊗_K W)^ι whose coordinate image X_b ⊆ W^(ι×n) is distinguished in M (equivalently the λ_b(c·1)-stable members of Sub_M(ι×n)), and rank rank_M(X_b)/card(n). (a) Independent of b; M_E is a system over E of the mass of M. (b) A ↦ E ⊗_K A (A^n in coordinates) is a base change along E/K, and every C equals t·(E ⊗_K C_b) for t_(i,(i′,m)) = δ_ii′·b_m. (c) Towers: for K ⊆ E₀ ⊆ E, Y ↦ E ⊗_(E₀) Y is a base change from M_(E₀) to M_E preserving rank.",
+     "hypotheses": [
+      "E/K a finite field extension with a K-basis b = (b_m)_(m∈n)",
+      "M a finite-mass system over K"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FMS/Length.lean, FMS/ComapSubmodule.lean (the measured system on the extended module)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "mathlib:Algebra.leftMulMatrix",
+      "mathlib:TensorProduct",
+      "mathlib:Module.Basis",
+      "mathlib:Module.Flat"
+     ],
+     "api": [
+      {
+       "name": "extendScalarsSystem.rank_eq",
+       "role": "theorem",
+       "statement": "rank_(M_E)(E ⊗_K A) = rank_M(A)."
+      },
+      {
+       "name": "extendScalarsSystem.isSystemBaseChange",
+       "role": "theorem",
+       "statement": "A ↦ E ⊗_K A is a base change, with (B5) attained exactly."
+      },
+      {
+       "name": "extendScalarsSystem.baseChange_trans",
+       "role": "theorem",
+       "statement": "E ⊗_(E₀) − is a rank-preserving base change from M_(E₀) to M_E."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_extension",
+       "kind": "degenerate",
+       "statement": "E = K, b = (1): M_K = M and the base change is the identity."
+      },
+      {
+       "name": "gaussian_integers",
+       "kind": "computation",
+       "statement": "E = ℚ(i), b = (1, i): λ_b(i) = [[0, −1], [1, 0]]; one-coordinate subspaces of M_E are the X ∈ Sub_M(2) stable under (w₁, w₂) ↦ (−w₂, w₁)."
+      },
+      {
+       "name": "inseparable",
+       "kind": "computation",
+       "statement": "K = F_2(s), E = K(√s), b = (1, √s): λ_b(√s) = [[0, s], [1, 0]]; no separability is used."
+      },
+      {
+       "name": "field_read_over_subfield",
+       "kind": "computation",
+       "statement": "M = field system of L = ℚ(i) read over ℚ: M_L is the product of two field systems of L, c acting by (c, σ(c)), rank (dim X₊ + dim X₋)/2."
+      },
+      {
+       "name": "B4_is_a_condition",
+       "kind": "non-example",
+       "statement": "Weighting the two factors α, 1 − α with α ≠ 1/2 keeps (B1)–(B3), (B5) but at t = (1, i), A = L·(1, −i): t·B(A) = L × 0, card(n)·rank = 2α while rank(λ_b(t)·A²) = 1."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "IsSystemBaseChange.rank_map_algEquiv_eq",
+     "statement": "Let K′/K be algebraic and B : M → N, B′ : M′ → N′ base changes. (a) Congruence: if one-coordinate families U, U′ in M, M′ indexed by 𝒜 have rank(Σ t_i·U_(α_i)) = rank(Σ t_i·U′_(α_i)) for all t over K and α, the same holds for B(U), B′(U′) and all t over K′. (b) Galois invariance: rank(σ(t)·B(X)) = rank(t·B(X)) for every K-automorphism σ of K′, every matrix t over K′ and X ∈ Sub_M(κ).",
+     "hypotheses": [
+      "K′/K algebraic",
+      "B, B′ base changes along K′/K",
+      "(b): σ ∈ Aut_K(K′)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FMS/BaseChange.lean (congruence); P14 GGG/AppRange.lean (Frobenius case F_P → F̄_P)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "mathlib:IntermediateField.finiteDimensional_adjoin",
+      "mathlib:IntermediateField.map",
+      "mathlib:IntermediateField.equivMap",
+      "mathlib:Module.Basis.map",
+      "mathlib:Algebra.leftMulMatrix"
+     ],
+     "api": [
+      {
+       "name": "leftMulMatrix_map_algEquiv",
+       "role": "theorem",
+       "statement": "λ_(σ∘b)(σ(c)) = λ_b(c) for σ fixing K, b a K-basis of E and σ∘b of σ(E)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "base_field_matrices",
+       "kind": "degenerate",
+       "statement": "t over K: σ(t) = t; for K = F_P, K′ = F̄_P and Frobenius, σ(t) = t^(P) and t over F_P is fixed."
+      },
+      {
+       "name": "ranks_not_subspaces",
+       "kind": "computation",
+       "statement": "For the field system of ℚ(i) read over ℚ, t = (1, i), A = L·(1, −i): t·B(A) = L × 0 and σ(t)·B(A) = 0 × L, both of rank 1/2."
+      },
+      {
+       "name": "self_congruence",
+       "kind": "degenerate",
+       "statement": "M′ = M, B′ = B, U′ = U: hypothesis and conclusion are tautologies."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "IsSystemBaseChange.existsUnique_extend_hom",
+     "statement": "Let K′/K be algebraic and B : M → N, B′ : M′ → N′ base changes. (a) Every rank-preserving morphism ψ : M → M′ has exactly one rank-preserving morphism χ : N → N′ with χ∘B = B′∘ψ. (b) An action of a group on M by rank-preserving morphisms extends uniquely to N, with B(γ·A) = γ·B(A). (c) Two base changes of M along K′/K are related by exactly one rank-preserving isomorphism compatible with them.",
+     "hypotheses": [
+      "K′/K algebraic",
+      "ψ a rank-preserving morphism (ContinuousRankLatticesAndFiltrations 12.1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FMS/BaseChange.lean (extension of morphisms and of actions); FH/Matrix.lean, FH/AppIdentity.lean (extension lemma in join form)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "roadmap:ArithmeticGaussianGeometries §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.1"
+     ],
+     "api": [
+      {
+       "name": "IsSystemBaseChange.extendAction",
+       "role": "construction",
+       "statement": "The extension of a rank-preserving action of Γ on M to N."
+      },
+      {
+       "name": "IsSystemBaseChange.uniqueIso",
+       "role": "theorem",
+       "statement": "Uniqueness of base change up to a unique compatible rank-preserving isomorphism."
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity_hom",
+       "kind": "degenerate",
+       "statement": "ψ = id and B′ = B give χ = id."
+      },
+      {
+       "name": "B5_needed",
+       "kind": "non-example",
+       "statement": "M the field system of K, N₂ all K′-subspaces of (K′²)^ι with rank dim/2, A ↦ (K′ ⊗ A)²: (B1)–(B4) hold, (B5) fails (K′·(1, 0) has rank 1/2, every t·B(A) in one coordinate is 0 or K′²), and N₂ is not isomorphic to the field system of K′."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "exists_isSystemBaseChange_of_isAlgebraic",
+     "statement": "If K′/K is algebraic, every finite-mass system M over K has a base change B : M → N along K′/K. One N is the completion (ContinuousRankLatticesAndFiltrations 11.6) of the system N₀ on K′ ⊗_K W of the K′ ⊗_E X, E finite intermediate, X ∈ Sub_(M_E), with rank_(N₀)(K′ ⊗_E X) = rank_(M_E)(X); B(A) is the image of K′ ⊗_K A. For K′/K finite, N₀ = M_(K′) is complete.",
+     "hypotheses": [
+      "K′/K algebraic (Mathlib Algebra.IsAlgebraic)",
+      "M a finite-mass system over K"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FMS/BaseChange.lean (existence statement); FMS/Length.lean, FMS/ComapSubmodule.lean (construction)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §11.6",
+      "mathlib:IntermediateField.finiteDimensional_adjoin",
+      "mathlib:Submodule.baseChange",
+      "mathlib:Submodule.baseChangeOrderEmbedding",
+      "mathlib:Module.Flat",
+      "mathlib:Algebra.IsAlgebraic"
+     ],
+     "api": [
+      {
+       "name": "unionSystem",
+       "role": "construction",
+       "statement": "N₀, the measured system of the K′ ⊗_E X over finite intermediate E."
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite_extension",
+       "kind": "degenerate",
+       "statement": "K′/K finite: the base change is M_(K′) of 1.2, no completion."
+      },
+      {
+       "name": "finite_fields",
+       "kind": "computation",
+       "statement": "M the field system of F_P, K′ = F̄_P: N₀ is the field system of F̄_P (every finite-dimensional subspace is defined over some F_(P^k)), already complete."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Gaussian geometries along maps and field extensions",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "Alphabet.IsGaussianGeometry.of_transport",
+     "statement": "Let (M, F, ·) be a Gaussian geometry over a commutative ring R, N a system over a commutative ring R′ with an action b of 𝒢 by rank-preserving morphisms, and f : Sub_M(1) → Sub_N(1) monotone with rank∘f = rank, f(W) = W and b_g(f((F x)_a)) = f((F(g·x))_a). If (pair) rank(f((F x)_a) ∩ f((F x′)_(a′))) = rank((F x)_a ∩ (F x′)_(a′)) and (power) rank Σ_i v_i·f((F pow_c(x_i))_(a_i)) = rank Σ_i v_i·f((F Σ_j x_ij)_(a_i)) for every block-copy datum c and every matrix v over R′, then (N, f∘F, b) is a Gaussian geometry over R′, whose joint rank measures, norms, pairings and distances agree with those of F.",
+     "hypotheses": [
+      "R, R′ commutative rings",
+      "f monotone, rank-preserving, f(W) = W, equivariant on step subspaces",
+      "(pair) for finitely supported x, x′",
+      "(power) for every block-copy datum, matrix over R′ and labels"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/CardIdentity2.lean (over two fields)"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.1",
+      "roadmap:EntropyProfilesAndGaussianModels §4.6",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §8.2"
+     ],
+     "api": [
+      {
+       "name": "transportGeometry",
+       "role": "construction",
+       "statement": "(N, x ↦ f∘F(x), b), with step f((F x)_a) at (x, a)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity_transport",
+       "kind": "degenerate",
+       "statement": "R′ = R, N = M, f = id: (M, F, ·) back."
+      },
+      {
+       "name": "morphism_transport",
+       "kind": "compatibility",
+       "statement": "f the one-coordinate part of a rank-preserving equivariant morphism ψ : M → N over R: (pair) and (power) hold automatically."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsGaussianGeometry.baseChange",
+     "statement": "Let K′/K be algebraic, (M, F, ·) a Gaussian geometry over K and B : M → N a base change with the action of 1.4(b). Then (N, x ↦ B∘F(x), ·) is a Gaussian geometry over K′ with steps B((F x)_a); if M is generated by its steps up to closure, so is N.",
+     "hypotheses": [
+      "K′/K algebraic",
+      "B a base change along K′/K",
+      "the action of 𝒢 on N extended by 1.4(b)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/AppEqRel.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:1.4",
+      "target:2.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_base_change",
+       "kind": "degenerate",
+       "statement": "K′ = K with the identity: (M, F, ·) back."
+      },
+      {
+       "name": "galois_step_spans",
+       "kind": "compatibility",
+       "statement": "For σ ∈ Aut_K(K′) and v over K′: rank Σ σ(v)_i·B((F x_i)_(a_i)) = rank Σ v_i·B((F x_i)_(a_i)) by 1.3(b)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Image defects of a saturated realisation",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "IsSaturatedRealisation.apply_pi_eq",
+     "statement": "For a saturated realisation r of a mass-one system M over an A-algebra K, read over A, in a closed system T over A: (a) r(∏_j V_j) = ∏_j r(V_j); (b) if st = 1 for a matrix s over A, t·r(S) is pure and r(tS) = t·r(S); (c) r(diag(t, t₁)(S ⊕ S₁)) = r(tS) ⊕ r(t₁S₁).",
+     "hypotheses": [
+      "A a commutative ring, K a commutative A-algebra",
+      "M of mass 1 over K read over A",
+      "T a closed system over A",
+      "(b): st = 1 over A"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/RedBound.lean, LSD/SubHI.lean (for an arithmetic Gaussian geometry)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticGaussianGeometries §2.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.3",
+      "gap:image-defects-of-saturated-realisations"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "integral_left_inverse",
+       "kind": "non-example",
+       "statement": "A = ℤ, K = ℚ, scalar condition at ℓ, t = (ℓ): r(ℓS) = r(S) but ℓ·r(S) = scale_1(r S), with rel(r S, scale_1 r S) = rank S > 0; the left inverse 1/ℓ is not integral."
+      },
+      {
+       "name": "empty_product",
+       "kind": "degenerate",
+       "statement": "J empty: both sides of (a) are the zero subspace of the zero module."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "IsSaturatedRealisation.imageDefect_mul_le",
+     "statement": "With ldef_r(t, S) = rel_T(r(tS), t·r(S)) ∈ [0, ∞]: (a) ldef = 0 iff r(tS) = t·r(S), in particular for st = 1; (b) ldef(st, S) ≤ ldef(s, tS) + ldef(t, S); (c) ldef(diag(t, t₁), S ⊕ S₁) = ldef(t, S) + ldef(t₁, S₁); (d) ldef(t, γ·S) = ldef(t, S) for compatible actions. If A = ℤ, K is a ℚ-algebra and T has a v-scalar condition: (e) ldef(q·t, S) = ldef(t, S) + v(q)·rank(tS) for q ≠ 0; (f) if tS = W^κ and det p ≠ 0, ldef(p·t, S) = ldef(t, S) + v(det p).",
+     "hypotheses": [
+      "setting of 3.1",
+      "(d): a_γ(r S) = r(γ·S) for an action on M and on T",
+      "(e), (f): A = ℤ, K a ℚ-algebra, T with a v-scalar condition"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/RedBound.lean, LSD/SubHI.lean (for an arithmetic Gaussian geometry)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:ArithmeticGaussianGeometries §2.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §7.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.1",
+      "roadmap:RealisationOfMatrixRankFunctionalsPartII §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "gap:image-defects-of-saturated-realisations"
+     ],
+     "api": [
+      {
+       "name": "imageDefect",
+       "role": "definition",
+       "statement": "ldef_r(t, S) = rel_T(r(tS), t·r(S)) in [0, ∞]."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_condition",
+       "kind": "computation",
+       "statement": "Finite-length realisation of the field system of ℚ read over ℤ in the ℚ system: r(tV) = t·r(V), all defects 0, (e), (f) read 0 = 0 + 0."
+      },
+      {
+       "name": "one_prime",
+       "kind": "computation",
+       "statement": "Scalar condition at ℓ, S in one coordinate: ldef(ℓ·1, S) = rank(S); ldef(q·1, S) = 0 for q prime to ℓ."
+      },
+      {
+       "name": "subadditivity_consistent",
+       "kind": "computation",
+       "statement": "s = q·1, t = q′·1: (v(q) + v(q′))·rank S ≤ v(q)·rank(q′S) + v(q′)·rank S, an equality."
+      },
+      {
+       "name": "determinant",
+       "kind": "computation",
+       "statement": "p = diag(2, 3) at 2 adds v_2(6) = 1; p = [[1, 1], [1, −1]] adds 1 at 2 and 0 at 3."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Residue data",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "Alphabet.IsResidueData",
+     "statement": "Residue data of (M, F, ·; T, r) over a field K′: a Gaussian geometry (N, Φ, ·) over K′ and monotone red_ι : Sub_M(ι) → Sub_N(ι) with (N1) rank∘red = rank; (N2) red((F x)_a) = (Φ x)_a; (N3) red(g·S) = g·red(S); (N4) red(S ⊕ S′) = red S ⊕ red S′; (N5) t̄·red(S) ⊆ red(tS) and rel_N(red(tS), t̄·red S) ≤ ldef_r(t, S). Consequences: (a) red(W^ι) = W^ι, red(0) = 0; (b) red(∏ V_j) = ∏ red(V_j); (c) red(S ∩ t⁻¹S″) ⊆ red S ∩ t̄⁻¹ red S″; (d) if ldef_r(t, S) < ∞, rd(red(tS), t̄X) + rd(red(S ∩ ker t), X ∩ ker t̄) ≤ rd(red S, X) + 2·ldef_r(t, S); (e) y ↦ red∘y maps L² filtrations to L² filtrations, preserves rank measures, first moments, norms, commutes with reparametrisations, centring and 𝒢, sends 1_V to 1_(red V) and F x to Φ x, is 1-Lipschitz with ⟨y, z⟩ ≤ ⟨red∘y, red∘z⟩.",
+     "hypotheses": [
+      "(M, F, ·) a Gaussian geometry over ℚ",
+      "T a closed system over ℤ",
+      "r a saturated realisation of M read over ℤ in T",
+      "K′ a field; integer matrices act as t̄"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/NumberFieldFinrankCondition.lean (definition over any field); MDD/RedBound.lean, LSD/SubHI.lean (consequences)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "gap:image-defects-of-saturated-realisations",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §8.2"
+     ],
+     "api": [
+      {
+       "name": "Alphabet.IsResidueData.residueFiltration",
+       "role": "construction",
+       "statement": "red∘y, the reduced filtration of an L² filtration y of Sub_M(1)."
+      },
+      {
+       "name": "Alphabet.IsResidueData.map_pi",
+       "role": "theorem",
+       "statement": "red(∏_j V_j) = ∏_j red(V_j)."
+      },
+      {
+       "name": "Alphabet.IsResidueData.rankDist_le",
+       "role": "theorem",
+       "statement": "The distance inequality (d)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "distance_t_one_zero",
+       "kind": "degenerate",
+       "statement": "t = 1: (d) reads rd(red S, X) ≤ rd(red S, X); t = 0: ldef(0, S) = 0 and (d) reads rd(red S, X) ≤ rd(red S, X)."
+      },
+      {
+       "name": "one_step",
+       "kind": "computation",
+       "statement": "red∘1_V = 1_(red V), first moment rank(V) on both sides."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsResidueData.exists_zmod",
+     "statement": "Let P be prime with (H1) the scalar condition at P on T; (H2) an action a of 𝒢 on T with a_g(r S) = r(g·S); (H3) r(U + U′) = r(U) + r(U′) for one-coordinate step subspaces; (H4) rel_T(Σ_i v_i·r((F pow_c x_i)_(a_i)), scale_1(o^ρ)) = rel_T(Σ_i v_i·r((F Σ_j x_ij)_(a_i)), scale_1(o^ρ)) for block-copy data c and integer v. Then the reduction N_P of T over F_P, Φ(x) = (a ↦ ρ(r((F x)_a))), the induced action and red = ρ∘r are residue data over F_P.",
+     "hypotheses": [
+      "setting of 4.1",
+      "(H1)–(H4)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/IntCastSurjectiveAct.lean, SRI/DepSubalgebraEndDegreeDepData.lean (for local data of a power-invariant model)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:4.1",
+      "roadmap:ArithmeticGaussianGeometries §2.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §9.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §9.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §9.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §9.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "H1_needed",
+       "kind": "non-example",
+       "statement": "Under the trivial scalar condition, LatticeSystemsWithRealScalingAndPlaces 9.3(b) puts the reduction over ℚ (the field system of ℚ for the finite-length system of ℚ over ℤ): no system over F_P."
+      },
+      {
+       "name": "step_at_zero",
+       "kind": "degenerate",
+       "statement": "(F zero)_a is W for a ≤ 0 and 0 after, so Φ(zero) = const_0."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "Alphabet.IsResidueData.baseChange",
+     "statement": "(a) Residue data over K and a base change B : N → N′ along algebraic K′/K (action of 1.4(b)) give residue data (N′, B∘Φ, ·; B∘red) over K′. (b) Under (H1)–(H4), residue data exist over every algebraic extension of F_P, in particular F̄_P, with red′ = B∘ρ∘r. (c) For red′ = B∘red and σ ∈ Aut_K(K′): rank(σ(t)·red′(S)) = rank(t·red′(S)); for F̄_P every σ ∈ Gal(F̄_P/F_P), the Frobenius giving rank(t^(P)·red′(S)) = rank(t·red′(S)).",
+     "hypotheses": [
+      "K′/K algebraic",
+      "(b): (H1)–(H4) of 4.2",
+      "(c): σ a K-automorphism of K′"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/AppEqRel.lean (a); SRI/SurjectiveEqCone.lean (F̄_P); P14 GGG/AppRange.lean, GGG/PrimesEqRed.lean (Frobenius)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:2.2",
+      "target:4.1",
+      "target:4.2",
+      "mathlib:AlgebraicClosure",
+      "mathlib:ZMod",
+      "mathlib:FiniteField.frobeniusAlgEquivOfAlgebraic"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_extension",
+       "kind": "degenerate",
+       "statement": "K′ = K with the identity base change: the same residue data."
+      },
+      {
+       "name": "fp_matrices",
+       "kind": "degenerate",
+       "statement": "t over F_P: σ(t) = t, (c) trivial."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "Alphabet.IsResidueData.rank_map_eq_rel",
+     "statement": "Let T satisfy the scalar condition at P and the residue data be over a field of characteristic P. Then (a) rank(t̄·red(S)) = rel_T(t·r(S), scale_1(o^κ)) for every integer κ × ι matrix t; (b) rank(red S ∩ red S‴) = rel_T(trunc_1 r(S) ∩ trunc_1 r(S‴), scale_1(o^ι)).",
+     "hypotheses": [
+      "T with the scalar condition at P",
+      "residue data over a field of characteristic P"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P14 ISS/ResRed.lean, ISS/SupIdem.lean; P14 RPA/PrimesSubCondition.lean (meet form)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:ArithmeticGaussianGeometries §2.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "t_one_zero",
+       "kind": "degenerate",
+       "statement": "t = 1: rank(red S) = lr(r S) = rank S; t = 0: 0 = 0."
+      },
+      {
+       "name": "t_P",
+       "kind": "computation",
+       "statement": "t = P·1: left side 0 (P̄ = 0); right side rel(scale_1 r S, scale_1 o^ι) = rel(r S, o^ι) = 0."
+      },
+      {
+       "name": "characteristic_needed",
+       "kind": "non-example",
+       "statement": "If P̄ ≠ 0, t = P·1 would give rank(red S) = 0 for every S."
+      },
+      {
+       "name": "q_prime_to_P",
+       "kind": "computation",
+       "statement": "t = q·1, q prime to P: both sides rank(S), since q·r(S) = scale_0(r S)."
+      },
+      {
+       "name": "meet_diagonal",
+       "kind": "degenerate",
+       "statement": "S‴ = S: rank(red S) = rel(trunc_1 r S, scale_1 o^ι) = lr(r S)."
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "theorem",
+     "name": "IsClosedSystem.localHeight_le_sum_rel",
+     "statement": "In a closed system over R with S pure in one coordinate: (a) for pure Y_1 ⊇ ⋯ ⊇ Y_m and G = o + Σ_(k≤m) scale_(−k)(Y_k), G is a lattice between o and scale_(−m)(o) and h(S, G) ≤ Σ_k rel(trunc_1 S ∩ trunc_1 Y_k, scale_1(o)); (b) for a realisation r of a continuous rank lattice of total rank 1 and z finite-step with integer jumps, n(z) = scale_(−k₀)(o) + Σ_(k>k₀) scale_(−k)(r(z_k)) and h(S, n(z)) ≤ Σ_k (rel(trunc_1 S ∩ trunc_1 r(z_k), scale_1 o) − lr(S)·1_(k≤0)).",
+     "hypotheses": [
+      "T a closed system over a commutative ring R",
+      "S, Y_k pure in one coordinate, Y_k decreasing",
+      "(b): z_a = z_⌈a⌉, finitely many values; k₀ the largest k with z_k = ⊤"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P14 RPA/StepIntegrals/IntegralIdentityRes.lean (for the place of an arithmetic Gaussian geometry)"
+     },
+     "prerequisites": [
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "gap:local-height-integer-jump-lattice"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "extreme_families",
+       "kind": "computation",
+       "statement": "All Y_k = o: h = m·lr(S) = right side; all Y_k = 0: G = o and both sides 0."
+      },
+      {
+       "name": "two_lines",
+       "kind": "computation",
+       "statement": "Finite-length system of K², S = r(ℓ), m = 1, Y_1 = r(ℓ′): both sides 1/2 if ℓ′ = ℓ, both 0 if ℓ′ ≠ ℓ."
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "z = const_0: both sides 0; z = const_1: n(z) = shift_1(o), h = lr(S), the only nonzero term (k = 1) is lr(S)."
+      }
+     ]
+    },
+    {
+     "id": "4.6",
+     "kind": "theorem",
+     "name": "Alphabet.IsResidueData.sqBusemann_le_pairing",
+     "statement": "With T at P, residue data over a field of characteristic P, and the place (T, r₁, X, Λ) of the one-coordinate part of r with ev and b: for L² filtrations y, z of Sub_M(1) with z finite-step with integer jumps, b_y(ev z) ≤ ⟨(red∘y)°, (red∘z)°⟩; with LatticeSystemsWithRealScalingAndPlaces 12.3(d), ⟨y°, z°⟩ ≤ b_y(ev z) ≤ ⟨(red∘y)°, (red∘z)°⟩.",
+     "hypotheses": [
+      "hypotheses of 4.4",
+      "the place of LatticeSystemsWithRealScalingAndPlaces 12.2(a) for r₁",
+      "z finite-step, z_a = z_⌈a⌉"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "P14 RPA/StepIntegrals/IntegralIdentityRes.lean, RPA/StepIntegrals/PrimesSubCondition.lean; P14 GRE/PrimeDigitCones/DigitsCore.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.4",
+      "target:4.5",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.3",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §6.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "z_zero",
+       "kind": "degenerate",
+       "statement": "z = const_0: ev z = o, b_y(o) = 0, right side 0."
+      },
+      {
+       "name": "y_equals_z",
+       "kind": "computation",
+       "statement": "y = z: b_z(ev z) = ‖z°‖² and ⟨(red∘z)°, (red∘z)°⟩ = ‖z°‖²; both ends of the sandwich agree."
+      },
+      {
+       "name": "constant_y",
+       "kind": "degenerate",
+       "statement": "y = const_c: b_y = 0 and (red∘y)° = const_0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Arithmetic Gaussian geometries",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "Alphabet.IsArithmeticGaussianGeometry",
+     "statement": "A Gaussian geometry (M, F, ·) over ℚ with (A1) independent step classes on disjoint coordinates; (A2) step-generated subspaces dense in every Sub_M(ι); at every prime ℓ (A3) a place (T_ℓ, 𝔯_ℓ, B_ℓ, Λ_ℓ) for Sub_M(1), T_ℓ over ℤ; (A4) B_ℓ = X_ℓ; (A5) scalar condition at ℓ; (A6) monotone r_ℓ; (A7) r_ℓ = 𝔯_ℓ in one coordinate; (A8)–(A11) (R1)–(R4); (A12) an action a^ℓ of 𝒢 on T_ℓ; (A13) a^ℓ_g(r_ℓ S) = r_ℓ(g·S); (A14) the prime defect bound with one row allocation of [1 | v] with the prescribed column sums; at every prime P (A15)–(A21) residue data (Res_P, red_P) of (M, F, ·; T_P, r_P) over F̄_P. Derived: ldef_ℓ, gdef = Σ_ℓ log ℓ·ldef_ℓ in [0, ∞], reduced filtrations, finitely step-generated filtrations, actions on X_ℓ and on L² filtrations.",
+     "hypotheses": [
+      "ℓ, P range over all primes",
+      "F̄_P = AlgebraicClosure (ZMod P)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/ArithmeticGaussianGeometry.lean (definition, derived notions); SRI/SurjectiveIffValuation.lean (place)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.2",
+      "roadmap:EntropyProfilesAndGaussianModels §7.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.2",
+      "roadmap:ArithmeticGaussianGeometries §2.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3",
+      "mathlib:padicValInt",
+      "mathlib:Nat.Primes",
+      "mathlib:AlgebraicClosure",
+      "mathlib:ZMod"
+     ],
+     "api": [
+      {
+       "name": "Alphabet.IsArithmeticGaussianGeometry.primeImageDefect",
+       "role": "definition",
+       "statement": "ldef_ℓ(t, S) = rel_ℓ(r_ℓ(tS), t·r_ℓ(S))."
+      },
+      {
+       "name": "Alphabet.IsArithmeticGaussianGeometry.totalImageDefect",
+       "role": "definition",
+       "statement": "gdef(t, S) = Σ_ℓ log ℓ·ldef_ℓ(t, S) in [0, ∞]."
+      },
+      {
+       "name": "Alphabet.IsArithmeticGaussianGeometry.HasStepGeneratedFiniteValues",
+       "role": "definition",
+       "statement": "L² filtrations with finitely many values, all step-generated."
+      }
+     ],
+     "tests": [
+      {
+       "name": "A5_at_ell",
+       "kind": "computation",
+       "statement": "rel_ℓ(o_ℓ, ℓ·o_ℓ) = 1, so no T_ℓ is the ℚ system; q = −1 gives −C = C."
+      },
+      {
+       "name": "no_coordinates",
+       "kind": "degenerate",
+       "statement": "ι empty: conditions trivial; ρ empty: both sides of (A14) are 0."
+      },
+      {
+       "name": "one_step_A14",
+       "kind": "computation",
+       "statement": "ρ = {∗}, v = (q): left side (1 − u)·log abs(q), below η(u) + (1 − u) log abs(q) + η(1 − u)."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.ev_smul_eq",
+     "statement": "(a) ev_ℓ(g·y) = g·ev_ℓ(y) and b^ℓ_(g·z)(g·n) = b^ℓ_z(n); (b) a 𝒢-fixed L² filtration of Sub_M(1) is const_(m(y)) (EntropyProfilesAndGaussianModelsPartII 5.5 with (A1), (A2)).",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry",
+      "g ∈ 𝒢, n ∈ X_ℓ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/ArithmeticGaussianGeometry.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §8.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.4",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.2",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "g_one",
+       "kind": "degenerate",
+       "statement": "g = 1: tautologies."
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "const_c is fixed with m = c; ev_ℓ(const_c) = o_ℓ is fixed by every a^ℓ_g."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "Alphabet.IsArithmeticGaussianGeometry.totalImageDefect_smul",
+     "statement": "For an arithmetic Gaussian geometry: (a) the laws of Layer 3 for every r_ℓ with v = v_ℓ, and gdef(q·t, S) = gdef(t, S) + rank(tS)·log abs(q); (b) the laws of 4.1 for every red_P; (c) the rank identity of 4.4 at every P; (d) the pairing bound of 4.6 at every P.",
+     "hypotheses": [
+      "𝔄 an arithmetic Gaussian geometry",
+      "integer matrices t, q ≠ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/RedBound.lean, LSD/SubHI.lean; P14 ISS/ResRed.lean, ISS/SupIdem.lean; P14 RPA/StepIntegrals/IntegralIdentityRes.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:4.1",
+      "target:4.4",
+      "target:4.6",
+      "target:5.1",
+      "gap:image-defects-of-saturated-realisations",
+      "mathlib:Real.log_nat_eq_sum_factorization",
+      "mathlib:Nat.factorization_def"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_coordinate",
+       "kind": "computation",
+       "statement": "ldef_ℓ(ℓ·1, S) = rank S; gdef(q·1, W) = log abs(q), 0 for q = ±1."
+      },
+      {
+       "name": "rank_identity_P",
+       "kind": "computation",
+       "statement": "t = P·1: both sides of (c) vanish."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Arithmetic Gaussian geometries from Gaussian models",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "Alphabet.IsPowerInvariantModel.exists_isArithmeticGaussianGeometry",
+     "statement": "For a power-invariant Gaussian model Z = (J, Δ, M, F) with its Gaussian geometry (EntropyProfilesAndGaussianModelsPartII 11.5): (a) local data of Z at P satisfy (H1)–(H4), so residue data exist over every algebraic extension of F_P; (b) local data at every prime, their places and residue data over F̄_P form an arithmetic Gaussian geometry with the same M, F and action; (c) such a geometry has r_ℓ(U + U′) = r_ℓ(U) + r_ℓ(U′) for step subspaces; (d) with the residue data of 4.3(b), rank(σ(t)·red_P(S)) = rank(t·red_P(S)) for every σ ∈ Gal(F̄_P/F_P).",
+     "hypotheses": [
+      "Z a power-invariant Gaussian model (EntropyProfilesAndGaussianModelsPartII 11.4)",
+      "choices at every prime (axiom of choice)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SRI/SurjectiveIffValuation.lean (b); P14 GGG/ExistsArithmeticGeometryWithFrobeniusAndStepJoins.lean, GGG/PrimesEqRed.lean, GGG/Pair.lean, GGG/AppRange.lean (c), (d)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:4.3",
+      "target:5.1",
+      "roadmap:ArithmeticGaussianGeometries §2.1",
+      "roadmap:ArithmeticGaussianGeometries §4.1",
+      "roadmap:ArithmeticGaussianGeometries §4.5",
+      "roadmap:ArithmeticGaussianGeometries §5.1",
+      "roadmap:ArithmeticGaussianGeometries §5.3",
+      "roadmap:ArithmeticGaussianGeometries §6.3",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §8.5",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §9.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §11.4",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §11.5",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.2",
+      "roadmap:RealisationOfMatrixRankFunctionalsPartII §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "comparable_steps",
+       "kind": "degenerate",
+       "statement": "U ⊆ U′: (c) reads r_ℓ(U′) = r_ℓ(U′)."
+      },
+      {
+       "name": "fp_matrices",
+       "kind": "degenerate",
+       "statement": "t over F_P: (d) trivial."
+      },
+      {
+       "name": "step_at_zero",
+       "kind": "compatibility",
+       "statement": "r_ℓ(W) = o_ℓ = A_0(zero) and red_P(W) = W."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "Alphabet.IsSeedModel.exists_isArithmeticGaussianGeometry",
+     "statement": "Each of (a) a represented Gaussian model (through EntropyProfilesAndGaussianModelsPartII 11.4), (b) a seed model on the mixed alphabet (through 9.5 there), (c) a binary seed model (through 4.3 there) gives an arithmetic Gaussian geometry with the properties (c), (d) of 6.1. In particular an arithmetic Gaussian geometry exists as soon as a binary seed model does.",
+     "hypotheses": [
+      "the model of (a), (b) or (c)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GGE/Diophantine/BinaryGaussianModel.lean, SRI/SurjectiveIffValuation.lean; P14 GGE14/Analytic/BinaryGaussianModel.lean"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §4.3",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §9.5",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §11.4"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArithmeticGaussianGeometries",
+   "sections": [
+    "§1.1",
+    "§2.1",
+    "§4.1",
+    "§4.5",
+    "§5.1",
+    "§5.3",
+    "§6.3"
+   ],
+   "what": "The extension lemma (uniqueness, join form), saturated realisations, normal represented models and Δ_ℓ with bounded defect, power invariance of local ranks, local data with equivariance and the scalar condition, two step subspaces, the prime defect bound."
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "§1.3",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§4.2",
+    "§5.1",
+    "§6.4",
+    "§8.1",
+    "§9.2",
+    "§9.3",
+    "§9.4",
+    "§10.1",
+    "§10.2",
+    "§10.3",
+    "§11.6",
+    "§12.1",
+    "§12.3"
+   ],
+   "what": "Directed joins, L² filtrations and reparametrisations, joint rank measures, distance, density, layer-cake identities; submodule, measured and finite-mass systems, morphisms, generated families; completion; rank-preserving morphisms and sub-quotients."
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartII",
+   "sections": [
+    "§4.1",
+    "§7.2",
+    "§8.2"
+   ],
+   "what": "The pairing of the cone of L² filtrations and its Lipschitz bound; maps of lattices and the box sum at preserved distance."
+  },
+  {
+   "roadmap": "LatticeSystemsWithRealScalingAndPlaces",
+   "sections": [
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§4.5",
+    "§5.2",
+    "§5.3",
+    "§5.4",
+    "§7.2",
+    "§8.1",
+    "§8.2",
+    "§9.1",
+    "§9.2",
+    "§9.3",
+    "§9.4",
+    "§11.1",
+    "§11.2",
+    "§11.3",
+    "§11.4",
+    "§12.2",
+    "§12.3",
+    "§12.4",
+    "§13.1",
+    "§13.2",
+    "§13.3",
+    "§13.5"
+   ],
+   "what": "Closed systems, purity, rate, saturation, scalar conditions, restriction of scalars, determinants, actions, the reduction over F_P, realisations and the lattice of a filtration, places, ev and b, local heights."
+  },
+  {
+   "roadmap": "RealisationOfMatrixRankFunctionalsPartII",
+   "sections": [
+    "§1.1",
+    "§3.1"
+   ],
+   "what": "Additivity of rel on direct sums; actions as homomorphisms to automorphisms of a closed system."
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModels",
+   "sections": [
+    "§4.6",
+    "§7.1",
+    "§8.2"
+   ],
+   "what": "Block-copy data, independent closed classes, row allocations and E(v, w)."
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModelsPartII",
+   "sections": [
+    "§4.3",
+    "§5.1",
+    "§5.2",
+    "§5.3",
+    "§5.5",
+    "§8.5",
+    "§9.1",
+    "§9.5",
+    "§11.4",
+    "§11.5"
+   ],
+   "what": "Gaussian geometries over a commutative ring, the action on L² filtrations, fixed filtrations; the action of 𝒢 on a step-generated system; represented, seed and power-invariant models and the existence chain."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArakelovDegreesOnArithmeticGaussianGeometries",
+   "what": "Planned. Filed §7 → 5.1; §7(c) → 3.2, 5.3(a); §8(b) → 6.2 (binary seed model as hypothesis)."
+  },
+  {
+   "roadmap": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII",
+   "what": "Planned. Filed §7, §7(a)–(d) → 5.1–5.3."
+  },
+  {
+   "roadmap": "HeightsOfFilteredBinaryForms",
+   "what": "Planned, with its Part II. Filed §7, §7(c), §7(d) → 5.1, 5.3(a), (b)."
+  },
+  {
+   "roadmap": "PrimePowerFiltrationSystems",
+   "what": "Planned, with its Part II. Filed §7 residue geometries, (A2), reduced filtrations → 5.1, 4.1(e)."
+  },
+  {
+   "roadmap": "RankDimensionComparisonAndPrimeVanishingPartIII",
+   "what": "Planned. Filed §§6–8 → Layers 4–6."
+  },
+  {
+   "roadmap": "FrobeniusPrimeSumBoundsFromArithmeticGaussianGeometry",
+   "what": "Planned. Filed §5 → 1.1, 1.2; §6(a) → 2.1; §7, §7(c), §7(e) → 5.1, 5.3(a), (c); §8 → 6.2; §9, §9(i) → 6.1; its Part II §9(ii) → 4.3(c), 6.1(d)."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "image-defects-of-saturated-realisations",
+   "title": "Image defects of a saturated realisation",
+   "neededBy": [
+    "4.1",
+    "5.3"
+   ],
+   "detail": "ArithmeticGaussianGeometries Layer 2 states the calculus of saturated realisations but not products, split images or the laws of image defects under scalar conditions; that roadmap is a board package, not on main, so the statements are planned here as Layer 3, a layer of its own.",
+   "needs": "Products, split images and the subadditivity, direct-sum, invariance, scalar and determinant laws of the image defect of a saturated realisation.",
+   "supplier": "ArithmeticGaussianGeometriesPartII",
+   "section": "Layer 3 (a layer of its own; belongs with ArithmeticGaussianGeometries Layer 2: Saturated realisations)"
+  },
+  {
+   "slug": "local-height-integer-jump-lattice",
+   "title": "Local heights at the lattice of a filtration with integer jumps",
+   "neededBy": [
+    "4.6"
+   ],
+   "detail": "LatticeSystemsWithRealScalingAndPlaces Layer 13 has local heights and their normalisations but no bound at the lattice of a filtration with integer jumps; that roadmap is still in a pull request, so the bound is planned here as 4.5, a section of its own.",
+   "needs": "A bound of the local height of a pure subspace at the lattice o + Σ_k scale_(−k)(Y_k) of a decreasing family of pure subspaces by Σ_k rel(trunc_1 S ∩ trunc_1 Y_k, scale_1(o)).",
+   "supplier": "ArithmeticGaussianGeometriesPartII",
+   "section": "4.5 (a section of its own; belongs with LatticeSystemsWithRealScalingAndPlaces Layer 13: Local heights of pure subspaces)"
+  }
+ ]
+}
