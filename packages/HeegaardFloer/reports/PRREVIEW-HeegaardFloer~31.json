@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeegaardFloer~31",
+  "head": "f4c3671791c88a0d53fdc64b5c7431e9dafa9692",
+  "pr": 7146,
+  "folder": "HeegaardFloer",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 37 changed lines since 84200f8. Checked the four changed passages (Scope and ownership suppliers sentence, the new CerfTheory contract, M.5's Cerf paragraph and Needs line) against CerfTheory §§2.2, 2.5 and Conventions 7 at this head; recomputed the fold conversion (values, indices, birth/death sign); the folder is identical to the head the previous review read, so its four small corrections stand. No seeded-sample target lies in a changed or affected passage. Automatic checks passed; depcheck 0 problems; Suggested.lean elaborates with six sorry warnings only.",
+  "text": "5155f486c1573920",
+  "supplier_gaps": "add"
+ }
+}
