@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~44",
+  "head": "f86d71a994eda3eaf06726a70b326f3ebe70e432",
+  "pr": 7026,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 9 changed lines since 4bedce6: the previous report had no finding and its two small corrections (pin line, A1.6 in the contract) are repaired; the changed pin line checked against lake-manifest.json, the two relocated Tau Ceti files and their declarations opened at the pin, every full library path in the contracts checked to exist, AbelianSchemesAndArithmeticModuli A1.6 read on main; the pull request's title and description checked against this head, no contradiction; no seeded target falls in the changed passages; automatic checks all passed, Suggested.lean elaborates with sorry warnings only, dependency check 0 problems; one small correction on the form of the 6.5 Needs citation",
+  "text": "4a12c902ada8153c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f86d71a994eda3eaf06726a70b326f3ebe70e432",
+   "head": "9429691cc3434aeb4c8983efe1b2026f1414399c",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "NeronModelsAndSemistableAbelianVarieties"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "67dbf97d632eb1e4",
+   "to": "4a12c902ada8153c"
+  }
+ }
+}
