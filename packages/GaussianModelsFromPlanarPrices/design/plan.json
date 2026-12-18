@@ -1,0 +1,1494 @@
+{
+ "roadmap": "GaussianModelsFromPlanarPrices",
+ "title": "Gaussian models from planar prices",
+ "parent": null,
+ "summary": "Tensor valuations (ln 2 times the price systems of SpectralPointsOfPlacedTensors, written on labelled legs) over every field, their laws in natural units, flats on real inner product spaces and their compactness, joint convexity in the placement through local prices, the shared bit of a flat equal to the first intrinsic volume, the extension theorem and the CN inequality, Liouville flat certificates and their construction from arithmetic geometric prices, leg valuations and weighted type-class values, planar tensor families with their monotonicity, sum, copying, block and convexity laws, uniform dyadic samples and partition paths, and the Gaussian pair limit.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Placed tensors in leg form",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "IsIntegerRestriction",
+     "statement": "For tensors over a field K on a finite set V of legs with finite alphabets: the equality tensor Δ_S(M) (S ⊆ V, M finite nonempty; alphabet M on S, one letter elsewhere, value 1 when the legs of S carry one letter); integral tensors (values in ℤ·1); integer restrictions (restrictions by leg matrices with entries in ℤ·1); polynomial degenerations of degree e with coefficients in K[X] (leg matrices over K[X] whose image of T has coefficient S at X^e and 0 below), with integer coefficients when the matrices come from ℤ[X].",
+     "hypotheses": [
+      "K a field",
+      "V finite, alphabets X_v finite",
+      "S ⊆ V, M finite nonempty"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TV/LabelledTensors/LabelledTensor.lean (restrictions over ℚ and ℤ, Kronecker products, powers, equality tensors, integral tensors, the coefficient condition); PV/GNonnegSSup.lean"
+     },
+     "prerequisites": [
+      "roadmap:SpectralPointsOfPlacedTensors §1.4",
+      "roadmap:SpectralPointsOfPlacedTensors §3.4",
+      "mathlib:Matrix",
+      "mathlib:Polynomial",
+      "mathlib:Polynomial.coeff"
+     ],
+     "api": [
+      {
+       "name": "preorders",
+       "role": "API",
+       "statement": "Restriction, integer restriction and polynomial degeneration are preorders compatible with ⊗ and ⊠. Composites of restrictions, and of a polynomial degeneration of degree e with a restriction on either side, have the product matrices and degree e; two polynomial degenerations of degrees e (by A_v) and f (by B_v) compose by A_v(X)·B_v(X^(e+1)) to degree (e + 1)·f + e; under ⊗ (Kronecker products) and ⊠ (matrices side by side) degrees add."
+      },
+      {
+       "name": "equality tensor laws",
+       "role": "API",
+       "statement": "Δ_S(M) ⊗ Δ_S(M′) and Δ_S(M × M′) are integer restrictions of each other; Δ_S(M) is an integer restriction of Δ_S′(M) for nonempty S ⊆ S′."
+      },
+      {
+       "name": "integrality",
+       "role": "API",
+       "statement": "Integer restrictions and integer polynomial degenerations preserve integral tensors."
+      }
+     ],
+     "tests": [
+      {
+       "name": "integer versus rational",
+       "kind": "non-example",
+       "statement": "Over ℚ, or any field of characteristic 0, with one leg and a one-letter alphabet, (2) is an integer restriction of (1), and (1) is a restriction of (2) by (1/2) but not an integer one; over 𝔽₃ it is one, by (2), since 2·2 = 1."
+      },
+      {
+       "name": "W3 from <2>",
+       "kind": "computation",
+       "statement": "(e₀ + X e₁)^⊗3 − e₀^⊗3 = X·W₃ + X²(…) + X³ e₁^⊗3: W₃ is a degree-1 polynomial degeneration of ⟨2⟩ with integer coefficients, and not a restriction of ⟨2⟩ (tensor rank 3 > 2)."
+      },
+      {
+       "name": "product matrices fail",
+       "kind": "non-example",
+       "statement": "One leg, U = (1) on one letter, T = S = e₀ on {0, 1}: B = (X, X²) gives X·e₀ + X²·e₁ (degree 1), A = diag(X², 1) gives X²·e₀ (degree 2); A·B = (X³, X²) gives X³·e₀ + X²·e₁, a degeneration of no degree; A·B(X³) = (X⁵, X⁶) gives X⁵·e₀ + X⁶·e₁, of degree 5 = 3·1 + 2."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "restrictLE_grouped_of_legRestriction",
+     "statement": "For labelled tensors (S; y), (T; y) over P with legs V: (a) a leg restriction by A_v gives a restriction of grouped tensors by the Kronecker products of the A_v at each site, with entries in ℤ·1 for an integer restriction; (b) (S ⊗ T)_y ≈ S_y ⊗ T_y and the juxtaposition groups to the Kronecker product of the paddings; (c) the grouping of (Δ_S(M); y) is ≈ the label Δ_(y(S))(card M) padded to y(V), ≈ ⟨1⟩ for S empty; (d) (σ_*T)_(y′) ≈ T_(y′∘σ) padded; (e) a polynomial degeneration with coefficients in K[X] groups to a degeneration of the same degree in the sense of SpectralPointsOfPlacedTensors 3.4.",
+     "hypotheses": [
+      "K a field",
+      "y : V → P",
+      "σ : V → V′, y′ : V′ → P"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TV/LabelledTensors/LabelledTensor.lean (grouping along maps of legs); PV/GNonnegSSup.lean; proved here"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:SpectralPointsOfPlacedTensors §1.1",
+      "roadmap:SpectralPointsOfPlacedTensors §1.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.3",
+      "roadmap:SpectralPointsOfPlacedTensors §3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equality tensor at two sites",
+       "kind": "computation",
+       "statement": "Two legs at a and one at b with S = V, M = {0,1}: the grouped tensor has value 1 exactly at ((m,m),m) and is ≈ E_ab(2)."
+      },
+      {
+       "name": "Kronecker versus juxtaposition",
+       "kind": "compatibility",
+       "statement": "E ⊗ E on two legs groups to E_ab(4); E ⊠ E on four legs groups to E_ab(2) ⊗ E_ab(2); both ≈ E_ab(4)."
+      },
+      {
+       "name": "padding",
+       "kind": "degenerate",
+       "statement": "For σ an inclusion, (d) is padding by one-letter legs."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Tensor valuations",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "IsTensorValuation",
+     "statement": "A tensor valuation on a set P over K is a real function val on labelled tensors over P with (zero) val(0;y)=0, (mono) val(S;y) ≤ val(T;y) for S ≠ 0 a restriction of T, (mul) val(S⊗T;y) = val(S;y)+val(T;y) for S,T ≠ 0, (group) val(σ_*T;y′) = val(T;y′∘σ) for T ≠ 0, (sum) val(S+T;y) ≤ max(val(S;y),val(T;y)) + val(Δ_V(2);y) for S,T,S+T ≠ 0 of one format, (const) val(T;y) = 0 when all labels agree. Shared bit δ(y) = val(Δ_V(2);y)/ln 2; pair distance d(p,q) = δ of (p,q). Pull-backs along f : Q → P and nonnegative multiples are tensor valuations.",
+     "hypotheses": [
+      "K a field",
+      "P a set"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TV/LabelledTensors/LabelledTensor.lean (the axioms over ℚ, shared bit, pair distance); LSG/ComapSubmodule.lean (pull-backs, multiples)"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [
+      {
+       "name": "nonnegativity",
+       "role": "API",
+       "statement": "val(1;y) = 0, val ≥ 0 and val(cT;y) = val(T;y) for c ≠ 0."
+      },
+      {
+       "name": "pull-back",
+       "role": "API",
+       "statement": "val_f(T;y) = val(T;f∘y) is a tensor valuation with pair distance d(f·,f·); c·val has pair distance c·d."
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit witness",
+       "kind": "computation",
+       "statement": "On two points, log rank(T_y) has pair distance 1; log₂ rank(T_y) has pair distance 1/ln 2 ≈ 1.443."
+      },
+      {
+       "name": "zero valuation",
+       "kind": "degenerate",
+       "statement": "The zero function is a tensor valuation with pair distance 0."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "tensorValuationEquivPriceSystem",
+     "statement": "For a tensor valuation val on P over K: (a) the pair distance d is a pseudometric and δ(y) depends only on y(V); (b) H_S(T) = val(T;ι_S)/ln 2 on tensors on finite S ⊆ P with at least two points, zero on single points, is a price system on (P,d) over K with shared-bit price δ; (c) conversely (ln 2)·H(T;y) is a tensor valuation with pair distance d for every price system H on a pseudometric space (P,d) over K; (d) the two constructions are mutually inverse.",
+     "hypotheses": [
+      "K a field",
+      "(P,d) a pseudometric space in (c)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TV/LabelledTensors/LabelledTensor.lean (the axioms); the dictionary with price systems is proved here"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "roadmap:SpectralPointsOfPlacedTensors §1.1",
+      "roadmap:SpectralPointsOfPlacedTensors §1.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.3",
+      "roadmap:SpectralPointsOfPlacedTensors §4.1",
+      "roadmap:SpectralPointsOfPlacedTensors §4.2",
+      "roadmap:SpectralPointsOfPlacedTensors §4.3",
+      "roadmap:SpectralPointsOfPlacedTensors §4.4",
+      "roadmap:SpectralPointsOfPlacedTensors §5.1"
+     ],
+     "api": [
+      {
+       "name": "triangle inequality",
+       "role": "API",
+       "statement": "d(a,c) ≤ d(a,b) + d(b,c) via grouping two legs at b and the covector equating their letters."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two points",
+       "kind": "computation",
+       "statement": "On {a,b} at distance ℓ the only tensor valuation is ℓ·log rank; for I₂ and ℓ = 1, log 2 ≈ 0.693."
+      },
+      {
+       "name": "degenerate spaces",
+       "kind": "degenerate",
+       "statement": "On one point, or two points at distance 0, only the zero valuation."
+      },
+      {
+       "name": "sum constant",
+       "kind": "characterisation",
+       "statement": "log rank on two points at distance 1 needs the sum constant log 2: e₀⊗e₀ and e₁⊗e₁ have value 0 and their sum log 2."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "IsTensorValuation.laws",
+     "statement": "For a tensor valuation over K: (a) val(T^⊗n;y) = n·val(T;y), val ≥ 0; (b) val(T⊗Δ_S(M);y) = val(T;y) + δ(y|_S)·log card M; (c) δ is monotone, intersecting submodular, between the diameter and every tree length, and 2δ({a,b,c}) ≤ d(a,b)+d(b,c)+d(c,a); (d) copying a marked letter to z costs at most (δ(I∪{z}) − δ(I))·log card M; (e) transport abs(val(T;y) − val(T;y′)) ≤ Σ_v d(y_v,y′_v)·log card X_v; (f) val(Σ T_i;y) ≤ δ(y)·log Σ exp(val(T_i;y)/δ(y)) ≤ max + δ(y)·log n when δ(y) > 0, and val vanishes when δ(y) = 0; (g) val(S;y) ≤ val(T;y) for S ≠ 0 a polynomial degeneration of T over K[X].",
+     "hypotheses": [
+      "K a field",
+      "T ≠ 0 where stated",
+      "T_i nonzero of one format with nonzero sum in (f)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TV/LabelledTensors/MulLeAdd.lean (label law, submodularity, triangle bound); LSG/ComapSubmodule.lean (nonnegativity, transport); PV/PolynomialGNonneg.lean (degenerations)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "target:2.2",
+      "roadmap:SpectralPointsOfPlacedTensors §3.4",
+      "roadmap:SpectralPointsOfPlacedTensors §4.2",
+      "roadmap:SpectralPointsOfPlacedTensors §4.3",
+      "roadmap:SpectralPointsOfPlacedTensors §4.4",
+      "roadmap:SpectralPointsOfPlacedTensors §5.1",
+      "roadmap:SpectralPointsOfPlacedTensors §7.2",
+      "roadmap:SpectralPointsOfPlacedTensors §7.3",
+      "roadmap:SpectralPointsOfPlacedTensors §7.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "temperature witness",
+       "kind": "computation",
+       "statement": "For I₂ at distance 1, (f) is attained: log 2 = 1·log(e⁰ + e⁰); with temperature (ln 2)·δ the bound would be (ln 2)² ≈ 0.480 < 0.693."
+      },
+      {
+       "name": "labels",
+       "kind": "computation",
+       "statement": "At distance ℓ, Δ_V(M) with legs at a and b, or two at a and one at b, has value ℓ·log card M."
+      },
+      {
+       "name": "free copying",
+       "kind": "characterisation",
+       "statement": "A copy to a point z on a segment between two points of I costs nothing."
+      },
+      {
+       "name": "one summand",
+       "kind": "degenerate",
+       "statement": "With n = 1, (f) is an equality."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Flats",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "IsFlatOn",
+     "statement": "For a real inner product space E, an E-flat over K is a tensor valuation over K on E with pair distance ‖p − q‖; a flat over K is an ℝ²-flat over K, and a flat is one over ℚ. Positive homogeneity F(T;t·y) = t·F(T;y) for t ≥ 0; the pointwise order; the topology of pointwise convergence. E-flats are ln 2 times the price systems on E with its distance; positive homogeneity for t > 0 is that of ArithmeticTensorPrices 8.5. Every E-flat gives E_ab(q) the value ‖a − b‖·log q.",
+     "hypotheses": [
+      "K a field",
+      "E a real inner product space"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSG/FlatAndLiouvilleCertificate.lean (flats, homogeneity, topology); LSG/FlatHG.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "roadmap:ArithmeticTensorPrices §8.5",
+      "mathlib:EuclideanSpace",
+      "mathlib:TopologicalSpace.induced"
+     ],
+     "api": [
+      {
+       "name": "wire value",
+       "role": "API",
+       "statement": "F(E_ab(q);(a,b)) = ‖a − b‖·log q."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cut price is no flat",
+       "kind": "non-example",
+       "statement": "The cut price across {p₁ < 0} at g = 1 gives pair distances 1 and 0 to pairs at Euclidean distance 2."
+      },
+      {
+       "name": "t = 0",
+       "kind": "degenerate",
+       "statement": "At t = 0 all legs sit at the origin and both sides vanish."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "isCompact_setOf_isFlatOn",
+     "statement": "The space of E-flats over K is compact Hausdorff, evaluations are continuous, positively homogeneous E-flats form a closed subset, and 0 ≤ F(T;y) ≤ Σ_v ‖y_v − y_(v₀)‖·log card X_v.",
+     "hypotheses": [
+      "K a field",
+      "E a real inner product space"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSG/FlatHG.lean (continuity, compactness, closedness)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.3",
+      "mathlib:isCompact_univ_pi",
+      "mathlib:IsClosed",
+      "mathlib:T2Space"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bound attained",
+       "kind": "computation",
+       "statement": "For E_ab(q) the bound from v₀ at a is ‖a − b‖·log q, the value."
+      },
+      {
+       "name": "no legs",
+       "kind": "degenerate",
+       "statement": "No legs: bound 0, value 0."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "IsFlatOn.comp_similarity",
+     "statement": "If ‖f(p) − f(q)‖ = c·‖p − q‖ with c > 0, then F(T;f∘y)/c is an E-flat over K, positively homogeneous when F is and f is linear; the mirror flat F(T;ȳ) in ℝ² is a flat.",
+     "hypotheses": [
+      "F an E-flat over K",
+      "f : E → E a similarity of ratio c > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSG/FlatHG.lean (similarities); PT/ExpMulReflTransGen.lean (mirror flat)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dilation",
+       "kind": "computation",
+       "statement": "For f = 2·id and homogeneous F, F_f = F."
+      },
+      {
+       "name": "mirror of a wire",
+       "kind": "compatibility",
+       "statement": "Reflection preserves distances, so wires keep their values."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "firstIntrinsicVolume_eq_half_integral",
+     "statement": "For a nonempty finite family y in ℝ², W(y) = (1/2)∫₀^(2π) max_v ⟨y_v,e(θ)⟩ dθ: half the perimeter of a hull with interior, the length of a segment, 0 for a point.",
+     "hypotheses": [
+      "y : V → ℝ², V nonempty finite"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSG/FlatAndLiouvilleCertificate.lean (the integral); CH/ExistsFlat.lean"
+     },
+     "prerequisites": [
+      "roadmap:SpectralPointsOfPlacedTensors §8.1",
+      "roadmap:IntegralGeometryOfConvexBodies §1.4",
+      "roadmap:MeanWidthAndCauchyFormulas §4.3",
+      "mathlib:intervalIntegral"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "segment",
+       "kind": "computation",
+       "statement": "Segment from 0 to e₁: (1/2)·2 = 1; the mean normalisation gives 1/π ≈ 0.318 instead."
+      },
+      {
+       "name": "square",
+       "kind": "computation",
+       "statement": "Unit square: 2."
+      },
+      {
+       "name": "triangle",
+       "kind": "computation",
+       "statement": "Equilateral triangle of side 1: 3/2."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "isFlatOn_of_geometricPrice",
+     "statement": "For a geometric price H over K, (ln 2)·H with 0 at zero tensors is a positively homogeneous flat over K with δ(y) = W(y).",
+     "hypotheses": [
+      "K a field",
+      "H a geometric price over K (ArithmeticTensorPrices 8.5)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSG/FlatHG.lean, LSG/FlatAndLiouvilleCertificate.lean (homogeneous flats); proved here"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.1",
+      "roadmap:ArithmeticTensorPrices §8.5",
+      "roadmap:ArithmeticTensorPrices §9.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "wire and dilation",
+       "kind": "computation",
+       "statement": "F(E_ab(q)) = ‖a − b‖·log q, doubled by dilation by 2."
+      },
+      {
+       "name": "satisfiable",
+       "kind": "compatibility",
+       "statement": "ArithmeticTensorPricesPartII 9.2(b) supplies such H over every number field."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Convexity in the placement and the shared bit of a flat",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "IsTensorValuation.jointConvex",
+     "statement": "If d(y_v,z_v) = r·d(y_v,y′_v) and d(z_v,y′_v) = (1 − r)·d(y_v,y′_v) at every leg, then val(T;z) ≤ (1 − r)·val(T;y) + r·val(T;y′).",
+     "hypotheses": [
+      "val a tensor valuation on P over K",
+      "r ∈ [0,1]"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSG/EvalLePow.lean (over ℚ, through 5.1 and 5.3); the route through local prices is this roadmap's"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "gap:price-systems-are-local-prices",
+      "roadmap:ArithmeticTensorPricesPartII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "wire in the plane",
+       "kind": "computation",
+       "statement": "y = ((0,0),(1,0)), y′ = ((0,0),(0,1)), r = 1/2: (√2/2)·log q ≤ log q."
+      },
+      {
+       "name": "r = 0",
+       "kind": "degenerate",
+       "statement": "r = 0 forces d(y_v,z_v) = 0 and both sides equal val(T;y)."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "IsFlatOn.convexOn_translate",
+     "statement": "For an E-flat F over K and every T, y ↦ F(T;y) is convex on E^V and F(T;y + c) = F(T;y) for c ∈ E.",
+     "hypotheses": [
+      "F an E-flat over K"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSG/FlatHG.lean (convexity, translation invariance)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.1",
+      "target:4.1",
+      "gap:price-systems-are-local-prices",
+      "roadmap:ArithmeticTensorPricesPartII §1.2",
+      "mathlib:ConvexOn"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "norm hypothesis needed",
+       "kind": "non-example",
+       "statement": "The cut valuation of 3.1 gives the wire at (−1,0),(1,0) the value log 2 and its translate by (2,0) the value 0."
+      },
+      {
+       "name": "labels",
+       "kind": "compatibility",
+       "statement": "For Δ_V(2), translation invariance is that of W."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "IsFlatOn.sharedBit_eq_firstIntrinsicVolume",
+     "statement": "For every E-flat F over K, F(Δ_V(M);y) = W(y)·log card M; equivalently δ(y) = W(y).",
+     "hypotheses": [
+      "F an E-flat over K",
+      "y : V → E finite",
+      "M finite nonempty"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSG/VleftIdentity.lean (planar route) with LSG/ConvexHullLeSum.lean, PT/ProductSubmodules.lean, PV/Pattern.lean; the route through the five laws is this roadmap's"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:4.2",
+      "roadmap:SpectralPointsOfPlacedTensors §8.1",
+      "roadmap:SpectralPointsOfPlacedTensors §8.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "triangle and square",
+       "kind": "computation",
+       "statement": "Equilateral triangle of side 1: δ = 3/2; unit square: δ = 2."
+      },
+      {
+       "name": "star tree",
+       "kind": "non-example",
+       "statement": "The star-tree length 1 + 1/√3 ≈ 1.577 on a triangle and its centre meets the other four laws, W = 3/2: it is the shared bit of no E-flat."
+      },
+      {
+       "name": "tetrahedron",
+       "kind": "computation",
+       "statement": "Regular tetrahedron of side 1 in ℝ³: δ = 6(π − arccos(1/3))/(2π) ≈ 1.8245 < 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Extension below convex combinations and the CN inequality",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "IsTensorValuation.exists_extension_le",
+     "statement": "For a tensor valuation val on P over K, weights w_ω ≥ 0 summing to 1 on a finite Ω and maps σ_ω : Z → P, there is a tensor valuation G on P ⊔ Z over K whose pull-back to P is val and with G ≤ Σ_ω w_ω·val_ω, val_ω the pull-back along id ⊔ σ_ω.",
+     "hypotheses": [
+      "K a field",
+      "Ω finite, w_ω ≥ 0, Σ w_ω = 1",
+      "Z a set"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSG/ComapComapSubmoduleInlToRightData.lean (finite step, reduction, ultralimit); LSG/SubMul.lean (extension lemma); TVM/Cone.lean; LSG/ComapSubmodule.lean; TV/LabelledTensors/LogMatrixPush.lean; LSG/EvalLePow.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "target:2.3",
+      "target:3.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.4",
+      "roadmap:SpectralPointsOfPlacedTensors §1.5",
+      "roadmap:ArithmeticTensorPrices §8.1",
+      "mathlib:Ultrafilter",
+      "mathlib:isCompact_univ_pi"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one weight",
+       "kind": "degenerate",
+       "statement": "For Ω a point the pull-back along id ⊔ σ is such a G; for Z empty, G = val."
+      },
+      {
+       "name": "insertion",
+       "kind": "computation",
+       "statement": "P = {a,b} at distance ℓ, weights 1 − t, t, σ₁(∗) = a, σ₂(∗) = b: d_G(a,∗) = tℓ and d_G(∗,b) = (1 − t)ℓ."
+      },
+      {
+       "name": "minimum fails",
+       "kind": "non-example",
+       "statement": "With t = 1/2, G ≤ min_ω val_ω would force ℓ ≤ 0."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "cn_inequality_of_wireMetricClass",
+     "statement": "For a class 𝒞 of pseudometrics on nonempty finite sets meeting the hypotheses of ArithmeticTensorPricesPartII 6.2 (closed, stable under pull-back and positive multiples, insertion at every fraction, Busemann convexity and the crossing inequality), every member d, o at fraction t between x and y and every z satisfy d(o,z)² ≤ (1 − t)·d(x,z)² + t·d(y,z)² − t(1 − t)·d(x,y)².",
+     "hypotheses": [
+      "𝒞 meets the hypotheses of ArithmeticTensorPricesPartII 6.2",
+      "d(o,x) = t·d(x,y), d(o,y) = (1 − t)·d(x,y), t ∈ [0,1]"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TVM/CommIcc.lean (the CN inequality for the class of TVM/Spec.lean); TVM/Spec.lean"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §6.1",
+      "roadmap:ArithmeticTensorPricesPartII §6.2",
+      "roadmap:CATZeroSpaces §1.1",
+      "mathlib:InnerProductSpace.ofNorm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Euclidean equality",
+       "kind": "computation",
+       "statement": "x = (0,0), y = (2,0), o = (1,0), t = 1/2, z = (0,1): 2 = 1/2 + 5/2 − 1."
+      },
+      {
+       "name": "ℓ¹ fails",
+       "kind": "non-example",
+       "statement": "ℓ¹ on the unit square, x = (0,0), y = (1,1), o = (1,0), z = (0,1): 4 > 0."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "IsTensorValuation.cn_inequality",
+     "statement": "If d(x,c) = r·d(x,v) and d(c,v) = (1 − r)·d(x,v), then d(c,z)² ≤ (1 − r)·d(x,z)² + r·d(v,z)² − r(1 − r)·d(x,v)² for every z, d the pair distance of a tensor valuation over K.",
+     "hypotheses": [
+      "val a tensor valuation on P over K",
+      "r ∈ [0,1]"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSG/TensorValuationSpec.lean (over ℚ); TVM/Spec.lean, TVM/CommIcc.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:2.3",
+      "target:5.1",
+      "target:5.2",
+      "gap:cn-inequality-wire-metric-classes",
+      "roadmap:ArithmeticTensorPricesPartII §6.1",
+      "mathlib:isCompact_univ_pi"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "flats",
+       "kind": "compatibility",
+       "statement": "For a flat the inequality is the Euclidean equality."
+      },
+      {
+       "name": "ℓ¹ is no pair distance",
+       "kind": "non-example",
+       "statement": "The ℓ¹ distance on the corners of the unit square violates it, so it is the pair distance of no tensor valuation over any field."
+      },
+      {
+       "name": "r = 0",
+       "kind": "degenerate",
+       "statement": "r = 0: d(c,z) = d(x,z) and the inequality is an equality."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Liouville flat certificates",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "HasAdicApproxAt",
+     "statement": "A flat F has S-adic approximations of x = (T;y) with parameters (s,B,c) if for infinitely many m there are integers b_p ≥ 0 and integral y_p (p ∈ S) of the format of T^⊗m with abs(y_p(z)) ≤ e^(Bm), T^⊗m − y_p ∈ p^(b_p)ℤ entrywise, F(y_p;y) ≤ s·m when y_p ≠ 0, and abs(T^⊗m(z))·e^(cm) ≤ ∏_p p^(b_p) at every z.",
+     "hypotheses": [
+      "F a flat (over ℚ)",
+      "S a finite set of primes",
+      "s, B, c real"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSG/FlatAndLiouvilleCertificate.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "mathlib:Nat.Prime"
+     ],
+     "api": [
+      {
+       "name": "monotone parameters",
+       "role": "API",
+       "statement": "Approximations with (s,B,c) are approximations with (s′,B′,c′) for s′ ≥ s, B′ ≥ B, c′ ≤ c."
+      }
+     ],
+     "tests": [
+      {
+       "name": "no prime",
+       "kind": "non-example",
+       "statement": "S empty and c > 0: impossible for nonzero integral T, as M^m e^(cm) > 1."
+      },
+      {
+       "name": "the scalar 1",
+       "kind": "computation",
+       "statement": "T = 1, S = {2}, b₂ = ⌈cm/log 2⌉, y₂ = 1: approximations with (0,0,c)."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "IsLiouvilleCertificate",
+     "statement": "A Liouville flat certificate is (𝒦,F) with 𝒦 a closed set of positively homogeneous flats, F ∈ 𝒦, minimality (G ∈ 𝒦, G ≤ F ⇒ G = F) and the Liouville clause: for every finite list L of labelled tensors with labels of norm ≤ 1 and all δ, κ > 0 there is C such that for integral nonzero x with labels of norm ≤ 1, N ≥ 1 bounding the log-size of a support box, a finite set S of primes and reals u, s, B: if u ≤ G(x) for every G ∈ 𝒦 with G(l) ≤ F(l) + δ on L, and F has S-adic approximations of x with parameters (s,B,C·N), then u − κN ≤ max(s,0).",
+     "hypotheses": [
+      "flats over ℚ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSG/FlatAndLiouvilleCertificate.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one flat",
+       "kind": "characterisation",
+       "statement": "({F},F) satisfies (i)–(iv) for every positively homogeneous flat F."
+      },
+      {
+       "name": "no legs",
+       "kind": "degenerate",
+       "statement": "For x with no legs the box condition holds for every N ≥ 1."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "exists_lowerBound_of_minimal",
+     "statement": "For (𝒦,F) with (i)–(iv) and N(L,δ) = {G ∈ 𝒦 : G(l) ≤ F(l) + δ, l ∈ L}: (a) each N(L,δ) is compact, contains F, and N(L⊔L′, min(δ,δ′)) ⊆ N(L,δ) ∩ N(L′,δ′); (b) for every x and ε > 0 there are L, δ with F(x) − ε ≤ G(x) on N(L,δ).",
+     "hypotheses": [
+      "(𝒦,F) satisfies (i)–(iv) of 6.2",
+      "L with labels of norm ≤ 1, δ > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSG/FlatHG.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:6.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one flat",
+       "kind": "degenerate",
+       "statement": "𝒦 = {F}: every N(L,δ) = {F}."
+      },
+      {
+       "name": "scaling",
+       "kind": "computation",
+       "statement": "For labels of norm 2, G(l) = 2G(l/2) ≤ 2F(l/2) = F(l)."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "isLiouvilleCertificate_of_heightInequality",
+     "statement": "For a geometric price H over ℚ with the height inequality at every nonzero integral tensor, F = (ln 2)·H (0 at zero) is a positively homogeneous flat and ({F},F) is a Liouville flat certificate whose clause holds with C = 1; more precisely s ≥ F(x) whenever F has S-adic approximations with parameters (s,B,N) of a nonzero integral x whose support lies in a box of log-size at most N, N ≥ 1.",
+     "hypotheses": [
+      "H a geometric price over ℚ (ArithmeticTensorPrices 8.5)",
+      "H satisfies the height inequality (ArithmeticTensorPrices 11.1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LSG/FlatAndLiouvilleCertificate.lean (the clause); proved here"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.5",
+      "target:6.1",
+      "target:6.2",
+      "roadmap:ArithmeticTensorPrices §8.5",
+      "roadmap:ArithmeticTensorPrices §11.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scalar 1",
+       "kind": "compatibility",
+       "statement": "x = (1;∅): F(x) = 0 and the approximations of 6.1 have s = 0."
+      },
+      {
+       "name": "last step",
+       "kind": "computation",
+       "statement": "card S = 1, η = 1/4: N ≤ 1/2, contradicting N ≥ 1."
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "theorem",
+     "name": "exists_isLiouvilleCertificate",
+     "statement": "A Liouville flat certificate exists.",
+     "hypotheses": [],
+     "locator": {
+      "source": "AAC26",
+      "where": "TV/LiouvilleFlats/NonemptyLiouvilleFlatCertificate.lean with GetIntegral.lean and EuclideanSpaceSingle.lean (another route, from the dyadic-cycle lower bound, a hypothesis of the theorem there that TV/DyadicCycleApproximation/DyadicCycleLowerBound.lean proves); the route through 6.4 is this roadmap's"
+     },
+     "prerequisites": [
+      "target:6.4",
+      "roadmap:ArithmeticTensorPricesPartII §9.2"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Leg valuations and weighted type-class values",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "IsLegValuation",
+     "statement": "A leg valuation on V is (val, w, (w_S)) with w_S ∈ [0,w] and (mono) for integer restrictions, (sub), (pow), (sum) with s + w·log card ι, (deg) for integer polynomial degenerations, (eq) val(T⊗Δ_S(M)) = val(T) + w_S·log card M. For a tensor valuation over K and y : V → P, (T ↦ val(T;y), δ(y), (δ(y|_S))_S) is a leg valuation, monotone under all restrictions over K and degenerations over K[X] and additive under ⊗.",
+     "hypotheses": [
+      "tensors over a field K",
+      "V finite"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PV/GNonnegSSup.lean (leg valuations); PV/PolynomialGNonneg.lean (of a tensor valuation)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "2-adic entry size",
+       "kind": "non-example",
+       "statement": "Over ℚ: log of the largest 2-adic absolute value of a value (T ≠ 0), w = w_S = 0, is a leg valuation but (1/2) ≤ (1) by a rational restriction while val((1/2)) = log 2 > 0."
+      },
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "The zero tensor valuation gives val = 0, w = w_S = 0."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "typeClassValue",
+     "statement": "Type classes T^⊗n|τ; for T ≠ 0, Ψ_φ(T,wt) = sup over n ≥ 1, τ with T^⊗n|τ ≠ 0 of (val(T^⊗n|τ) + wt·τ)/n. (a) finite and val(T^⊗n|τ) + wt·τ ≤ nΨ; (b) Ψ(T,0) = val(T); (c) weight comparison on the support; (d) Ψ(T^⊗n,wt^(n)) = nΨ(T,wt), Ψ(S⊗T) ≤ Ψ(S) + Ψ(T) with equality when val is ⊗-additive; (e) a_(nm) ≥ m·a_n.",
+     "hypotheses": [
+      "φ a leg valuation",
+      "T ≠ 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PV/GNonnegSSup.lean (type classes, the value); PV/PolynomialGNonneg.lean (zero weights, comparison, products, powers)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:7.1",
+      "mathlib:Finset.sum_pow_eq_sum_piAntidiag"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "largest weight",
+       "kind": "characterisation",
+       "statement": "One leg, val = 0, T = (1,1), wt = (0,1): Ψ = 1; the average weight 1/2 is smaller."
+      },
+      {
+       "name": "zero weights",
+       "kind": "compatibility",
+       "statement": "Leg valuation of a flat over K at distance 1: Ψ(I₂,0) = log 2."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "typeClassValue_le_of_restriction",
+     "statement": "If S ≠ 0 is an integer restriction, or an integer polynomial degeneration, of T by A_v and Σ_v ws_v(x_v) ≤ Σ_v wt_v(z_v) whenever T(z) ≠ 0 and all A_v(x_v,z_v) ≠ 0, then Ψ_φ(S,ws) ≤ Ψ_φ(T,wt); likewise for restrictions over K and degenerations over K[X] when val is monotone under them.",
+     "hypotheses": [
+      "φ a leg valuation on V"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PV/PolynomialGNonneg.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:7.1",
+      "target:7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "weight condition needed",
+       "kind": "non-example",
+       "statement": "S = T with ws = wt + 1 at one leg: Ψ(S,ws) = Ψ(T,wt) + 1."
+      },
+      {
+       "name": "projection",
+       "kind": "computation",
+       "statement": "T = (1,1), wt = (0,1), S = (1,0), ws = 0: Ψ(S,0) = 0 ≤ 1."
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "definition",
+     "name": "weightedValue",
+     "statement": "A placed weighted tensor (T;y,wt,c), T over K, over ℝ²; Φ_F = Ψ_(φ_y)(T,wt) + c for T ≠ 0, e_G = exp(Φ_F/G), 0 for T = 0. (a) Φ_F unchanged by grouping legs at one position; (b) constants and one-leg weight shifts add; (c) e_G = e_(G′)^(G′/G).",
+     "hypotheses": [
+      "F a flat over K",
+      "G > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PT/ProductSubmodules3.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:7.1",
+      "target:7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity matrix",
+       "kind": "computation",
+       "statement": "Φ_F(I₂;(a,b),0,c) = ‖a − b‖·log 2 + c."
+      },
+      {
+       "name": "no legs",
+       "kind": "degenerate",
+       "statement": "No legs and a nonzero scalar: Φ_F = c."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Planar tensor families",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "expWeightedValue_mono_of_localRestriction",
+     "statement": "Local restrictions a ≼₁ b (places with positions, legs assigned at their positions, coefficients in K per place, the tensor equation and wt_a + c_a ≤ wt_b + c_b where b.T ≠ 0 and all coefficients are nonzero), their reflexive transitive closure ≼ and local degenerations over K[X]: if a ≼ b or a is a local degeneration of b, then e_G(a) ≤ e_G(b) and Φ_F(a) ≤ Φ_F(b) when a.T ≠ 0.",
+     "hypotheses": [
+      "F a flat over K",
+      "G > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PT/ProductSubmodules3.lean (local restriction); PT/ExpMulReflTransGen.lean"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.3",
+      "target:7.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rank one below I₂",
+       "kind": "computation",
+       "statement": "e₀⊗e₀ ≼₁ I₂ at distance 1: e_G = 1 ≤ 2^(1/G)."
+      },
+      {
+       "name": "weight condition needed",
+       "kind": "non-example",
+       "statement": "a = b = I₂ with c_a = c_b + 1: e_G(a) = e^(1/G)·e_G(b) > e_G(b)."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "definition",
+     "name": "PlanarFamily",
+     "statement": "Planar tensor families over a finite index set (tensors on common legs with common positions, weights and constant) and their operations: raising the constant, scaling, reflecting, reindexing, the trivial family, products and assemblies; local restriction of families and equivalence.",
+     "hypotheses": [
+      "tensors over a field K, positions in ℝ²"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PT/ProductSubmodules3.lean; PT/ProductSubmodules.lean"
+     },
+     "prerequisites": [
+      "target:7.4",
+      "target:8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial family on a point",
+       "kind": "degenerate",
+       "statement": "Over a one-point set: the one-leg tensor (1) at the origin, of value 0."
+      },
+      {
+       "name": "products of trivial families",
+       "kind": "compatibility",
+       "statement": "Trivial families over A and B multiply to a family equivalent to the trivial family over A × B."
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "definition",
+     "name": "PlanarFamily.contraction",
+     "statement": "The contraction of families t over B and u over A by a matrix k over K at height s (legs of t translated by (0,s), tensor Σ k_(βα) t_β(x) u_α(x′), weights kept, constants added); the contraction of rows and columns over one A with a matrix m over K, and the pair contraction, both with constant lowered by s·log card A.",
+     "hypotheses": [
+      "s real",
+      "A, B finite"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PT/ProductSubmodules3.lean; FE/ExpNonnegRangeCons.lean"
+     },
+     "prerequisites": [
+      "target:8.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial families",
+       "kind": "computation",
+       "statement": "Pair contraction of trivial families over A at height s ≥ 0: s·log card A − s·log card A = 0."
+      },
+      {
+       "name": "A empty",
+       "kind": "degenerate",
+       "statement": "For A empty the pair contraction is 0."
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "theorem",
+     "name": "expWeightedValue_juxtapose",
+     "statement": "(a) e_G of a juxtaposition is the product of the e_G; raising the constant by c multiplies e_G by e^(c/G). (b) Φ_F(Δ_V(M);y,0,0) = W(y)·log card M.",
+     "hypotheses": [
+      "F a flat over K",
+      "G > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PT/ProductSubmodules.lean; PT/ExpMulReflTransGen.lean; FE/SumEqSubmodule.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:4.3",
+      "target:7.2",
+      "target:7.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two wires",
+       "kind": "computation",
+       "statement": "E_ab(2) ⊠ E_cd(2): 2^((‖a − b‖ + ‖c − d‖)/G)."
+      },
+      {
+       "name": "triangle label",
+       "kind": "computation",
+       "statement": "Δ_V(2) at an equilateral triangle of side 1: (3/2)·log 2."
+      }
+     ]
+    },
+    {
+     "id": "8.5",
+     "kind": "theorem",
+     "name": "expWeightedValue_sum_le",
+     "statement": "(a) If W(y) ≤ G, e_G(Σ_i T_i;y,wt,c) ≤ Σ_i e_G(T_i;y,wt,c). (b) Copying a colour visible on a set S of legs to positions q multiplies e_G by at most exp((W(y|_S ∪ q) − W(y|_S))·log card C/G). (c) If 0 < G ≤ W(y|_S), Σ_γ e_G(T^γ) ≤ e_G(T) for the colour blocks T^γ.",
+     "hypotheses": [
+      "F a flat over K",
+      "G > 0",
+      "colour maps consistent on S on the support of T"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PT/ExpMulReflTransGen.lean; PV/PolynomialGNonneg.lean"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:4.3",
+      "target:7.2",
+      "target:7.3",
+      "target:7.4",
+      "roadmap:ArithmeticTensorPrices §8.1",
+      "roadmap:LargeDeviations §6.1",
+      "mathlib:Nat.multinomial"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sum bound attained",
+       "kind": "computation",
+       "statement": "I₂ at distance 1, G = 1: 2 = 1 + 1."
+      },
+      {
+       "name": "W(y) ≤ G needed",
+       "kind": "non-example",
+       "statement": "Same with G = 1/2: e_(1/2)(I₂) = 4 > 2."
+      },
+      {
+       "name": "block bound",
+       "kind": "computation",
+       "statement": "I₂ coloured by its letters, G = 1: 1 + 1 = 2 = e₁(I₂); with G = 2: 2 > √2."
+      },
+      {
+       "name": "copying",
+       "kind": "computation",
+       "statement": "A copy of I₂'s letter at the midpoint is free; at the apex of the equilateral triangle it costs (1/2)·log 2, attained."
+      }
+     ]
+    },
+    {
+     "id": "8.6",
+     "kind": "theorem",
+     "name": "expWeightedValue_logConvex",
+     "statement": "(a) e_G at the convex combination of positions, weights and constants is at most the weighted geometric mean of the e_G. (b) Φ_F is translation invariant; for positively homogeneous F, scaling by t ≥ 0 multiplies Φ_F by t and e_(tG) of the scaled tensor equals e_G for t > 0; Φ_(F′)(a) = Φ_F(ā) for the mirror flat.",
+     "hypotheses": [
+      "F a flat over K",
+      "θ ∈ [0,1]",
+      "G > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PT/ExpMulReflTransGen.lean"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:4.2",
+      "target:7.2",
+      "target:7.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "wire",
+       "kind": "computation",
+       "statement": "E_ab(2) at y = ((0,0),(1,0)), y′ = ((0,0),(0,1)), θ = 1/2: 2^((√2/2)/G) ≤ 2^(1/G)."
+      },
+      {
+       "name": "scaling",
+       "kind": "computation",
+       "statement": "I₂ at distance 1 scaled by 2: Φ_F = 2·log 2 and e_2 = 2 = e_1(I₂)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Uniform dyadic samples, partition paths and the Gaussian pair limit",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "abs_dyadicCount_sub_le",
+     "statement": "Uniform dyadic samples (sequences of length 2^j of points of {0,1}^I, each point equally often), [ω]_Y and λ_j(Y) = log of the number of values of [ω]_Y. For j ≥ card I, abs(λ_j(Y) − 2^j·H_I(Y)) ≤ 2^(card I)·log(2^j + 1), hence ≤ C·(j + 1).",
+     "hypotheses": [
+      "I finite",
+      "j ≥ card I",
+      "Y a partition of the binary sample space"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/UniformDyadicSamples.lean"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModels §1.1",
+      "roadmap:EntropyProfilesAndGaussianModels §1.2",
+      "roadmap:EntropyProfilesAndGaussianModels §3.1",
+      "roadmap:LargeDeviations §6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one coordinate",
+       "kind": "computation",
+       "statement": "I = {0}, Y = ⊥: λ_1 = log 2 vs 2 log 2; λ_10 = log C(1024,512) ≈ 706.09 vs 709.78, within 13.86."
+      },
+      {
+       "name": "top",
+       "kind": "degenerate",
+       "statement": "λ_j(⊤) = 0 = 2^j·H_I(⊤)."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "definition",
+     "name": "pathFamily",
+     "statement": "Jump sets, the least jump set E(x), the cost c_j(x) = (w_j/2)∫₀^∞ λ_j(x_t) dt and the family of x at stage j (index set the samples, a leg at the origin carrying ω, a leg at (e·w_j,0) carrying [ω]_(x_e) for e ∈ E(x), weights 0, constant −c_j(x)). Every finitely supported filtration jumps only at a finite set of positive reals, E(x) is one of them, and c_j(x) exists.",
+     "hypotheses": [
+      "j ≥ card I",
+      "x a finitely supported filtration on I"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PT/UltrafilterRec.lean (the family); PP/UniformDyadicSamples.lean (the cost)"
+     },
+     "prerequisites": [
+      "target:8.2",
+      "target:9.1",
+      "roadmap:EntropyProfilesAndGaussianModels §4.1",
+      "roadmap:EntropyProfilesAndGaussianModels §4.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one-step path",
+       "kind": "computation",
+       "statement": "E(F(Y)) = {1} for Y ≠ ⊤ and c_j(F(Y)) = (w_j/2)·λ_j(Y); zero has E = ∅."
+      },
+      {
+       "name": "positive times only",
+       "kind": "non-example",
+       "statement": "F(Y) also changes at 0, which is not in E(F(Y))."
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "exists_sample_product_decomposition",
+     "statement": "Product families (legs at p₀ carrying ω and at p_r carrying ω_r, indicator tensors, weights 0, constant c). For j ≥ card I and Y_0 ≤ ⋯ ≤ Y_q = ⊤ with Y_0 ≤ π_I there are n_r ≥ 1 with log n_r = λ_j(Y_r) − λ_j(Y_(r+1)) and a bijection e from the samples onto ∏_r {0,…,n_r − 1} with [ω]_(Y_m) = [ω′]_(Y_m) iff e(ω)_r = e(ω′)_r for all r ≥ m.",
+     "hypotheses": [
+      "j ≥ card I",
+      "Y_0 ≤ π_I",
+      "Y_q = ⊤"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PP/UniformDyadicSamples.lean (permutations of samples); FE/SumEqSubmodule.lean (product families)"
+     },
+     "prerequisites": [
+      "target:8.2",
+      "target:9.1",
+      "roadmap:EntropyProfilesAndGaussianModels §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "small samples",
+       "kind": "computation",
+       "statement": "I = {0}, chain ⊥ ≤ ⊤: n_0 = 2 at j = 1 and n_0 = 6 at j = 2."
+      },
+      {
+       "name": "q = 0",
+       "kind": "degenerate",
+       "statement": "q = 0 forces I empty, with one sample."
+      }
+     ]
+    },
+    {
+     "id": "9.4",
+     "kind": "theorem",
+     "name": "weightedValue_pairContraction",
+     "statement": "For every flat F over a field K, the pair contraction at height s of the product families (n,p₀′,p′,c′) (rows) and (n,p₀,p,c) (columns) has Φ_F = c′ + c + Σ_r (W(p₀,p_r,p₀′ + (0,s),p′_r + (0,s)) − s)·log n_r.",
+     "hypotheses": [
+      "F a flat over a field K",
+      "n_r ≥ 1",
+      "s, c, c′ real"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FE/SumEqSubmodule.lean; FE/TagCondition.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.3",
+      "target:4.3",
+      "target:7.2",
+      "target:7.4",
+      "target:8.3",
+      "target:9.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equal points",
+       "kind": "degenerate",
+       "statement": "All four points equal: Φ_F = c + c′ − s·Σ_r log n_r."
+      },
+      {
+       "name": "unit square",
+       "kind": "computation",
+       "statement": "q = 1, p₀ = p₀′ = (0,0), p₁ = p′₁ = (1,0), s = 1: W = 2 and Φ_F = c + c′ + log n₁."
+      }
+     ]
+    },
+    {
+     "id": "9.5",
+     "kind": "theorem",
+     "name": "tendsto_expWeightedValue_pairContraction",
+     "statement": "If log n_r(j)/2^j → e_r > 0 and P_j(ξ) is the product family with p₀ = (−w_j^(1/2),0), p_r = (w_j ξ_r/e_r^(1/2),0) and constant −(w_j/2)Σ_r (ξ_r/e_r^(1/2)) log n_r(j) − (w_j^(1/2)/2)Σ_r log n_r(j), then e_1 of the pair contraction at height 1 of P_j(ζ) and P_j(ξ) tends to exp(‖ξ − ζ‖²/2) for every flat over a field K.",
+     "hypotheses": [
+      "F a flat over a field K",
+      "n_r(j) ≥ 1",
+      "log n_r(j)/2^j → e_r > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FE/TagCondition.lean (the families and the limit); FE/ExpNonnegRangeCons.lean"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:9.4",
+      "mathlib:Filter.Tendsto",
+      "mathlib:Real.sqrt"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cancellation",
+       "kind": "computation",
+       "statement": "j = 8, e₀ = 0.9, ξ = 0.7, ζ = −0.3: W = 1.318101 by both formulas and the exponent is 0.498920 = ((1 + Δ²)^(1/2) − 1)/2·log n₀."
+      },
+      {
+       "name": "convergence",
+       "kind": "computation",
+       "statement": "q = 1, ξ − ζ = 1, n₀(j) = 2^(2^j): e_1 = 1.6149, 1.6397, 1.6481, 1.6487 at j = 4, 6, 10, 14; exp(1/2) ≈ 1.6487."
+      },
+      {
+       "name": "ξ = ζ",
+       "kind": "degenerate",
+       "statement": "Δ_r = 0 and e_1 = 1."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SpectralPointsOfPlacedTensors",
+   "sections": [
+    "Conventions",
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§3.4",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§5.1",
+    "§7.1",
+    "§7.2",
+    "§7.3",
+    "§7.4",
+    "§8.1",
+    "§8.3"
+   ],
+   "what": "placed tensors, grouping, labels, the restriction calculus, multiplexing, degenerations, prices, price systems, the shared-bit laws, W and its five-law characterisation"
+  },
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "sections": [
+    "Conventions",
+    "§8.1",
+    "§8.4",
+    "§8.5",
+    "§9.3",
+    "§11.1",
+    "§9.4 (addition)"
+   ],
+   "what": "soft maxima, local and geometric prices, the price system of a local price, the height inequality; §9.4, price systems as local prices for the trivial absolute value, a new section at the end of its Layer 9"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§6.1",
+    "§6.2",
+    "§9.2"
+   ],
+   "what": "joint convexity and translation invariance of local prices, the wire laws, the hypotheses and route of the tensor-free metric theorem, arithmetic geometric prices over number fields"
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModels",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§3.1",
+    "§4.1",
+    "§4.2",
+    "§4.3"
+   ],
+   "what": "the binary alphabet, partitions, coordinate partitions, entropies of partitions, paths and finitely supported filtrations"
+  },
+  {
+   "roadmap": "IntegralGeometryOfConvexBodies",
+   "sections": [
+    "§1.4"
+   ],
+   "what": "surface area in dimension 2 (half-perimeter form of W)"
+  },
+  {
+   "roadmap": "MeanWidthAndCauchyFormulas",
+   "sections": [
+    "§4.3"
+   ],
+   "what": "Cauchy's perimeter formula (alternative route in 3.4)"
+  },
+  {
+   "roadmap": "LargeDeviations",
+   "sections": [
+    "§6.1"
+   ],
+   "what": "the method of types: size of a type class"
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "the form of the CN inequality"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "GaussianModelsFromPlanarPricesPartII",
+   "what": "planned; uses 2.3, 3.3, 4.3, Layer 6, Layer 7, 8.1, 8.5, 8.6, 9.3, 9.5 (filed §§2(b), 3(d), 5–12(b)); filed-number table in the README, Downstream consumers"
+  },
+  {
+   "roadmap": "ArithmeticGaussianGeometriesPartII",
+   "what": "planned; uses 6.2, 6.4, 6.5 (filed §§6, 8)"
+  },
+  {
+   "roadmap": "RankDimensionComparisonAndPrimeVanishingPartIII",
+   "what": "planned; uses 6.5 (filed §6)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "price-systems-are-local-prices",
+   "title": "Price systems as local prices for the trivial absolute value",
+   "neededBy": [
+    "4.1",
+    "4.2"
+   ],
+   "detail": "Let H be a price system on a pseudometric space (X,d) over a field K with shared-bit price δ, and F = H on nonzero placed tensors, −∞ at 0. Then δ is a width function with pair values d and F is a local price for the trivial absolute value of K at width δ (ArithmeticTensorPrices 8.4); with 9.3(b) this identifies such local prices with price systems. Route: flexible-price laws from SpectralPointsOfPlacedTensors 1.3, 4.1, 5.1; a block-family sum is ≈ the direct sum of its grouped members; SpectralPointsOfPlacedTensors 4.4 writes H on S as δ(S)·log₂ of a spectral point, additive under ⊕; δ(S) = 0 or one point gives the maximum (4.2, 4.3 there). Unit: a `### 9.4 Price systems as local prices` section in that roadmap's form, with *Needs:* 8.1–8.4, 9.3; SpectralPointsOfPlacedTensors Conventions (spectral points), 1.3, 4.1–4.4, 5.1. Written in the README under Exact supplier contracts, From TauCetiRoadmap.ArithmeticTensorPrices.",
+   "needs": "ArithmeticTensorPrices proves that a local price for the trivial absolute value gives a price system (9.3(b)) but not the converse, that every price system with −∞ at zero tensors is a local price at its shared-bit price.",
+   "supplier": "ArithmeticTensorPrices",
+   "section": "Layer 9: Laws of local prices (new section 9.4 at its end)"
+  },
+  {
+   "slug": "cn-inequality-wire-metric-classes",
+   "title": "The CN inequality in a wire-metric class",
+   "neededBy": [
+    "5.3"
+   ],
+   "detail": "Every member of a class of pseudometrics meeting the hypotheses of ArithmeticTensorPricesPartII 6.2 satisfies the CN inequality at every point at a fraction of a segment. Step 2 of the route of ArithmeticTensorPricesPartII 6.2 proves it, and 6.2 does not state it. ArithmeticTensorPricesPartII is a roadmap pull request, not on main, so the statement is planned here as 5.2, which says that it belongs with ArithmeticTensorPricesPartII 6.2.",
+   "needs": "A stated form of the CN inequality for the members of a class satisfying the hypotheses of the tensor-free metric theorem.",
+   "supplier": "GaussianModelsFromPlanarPrices",
+   "section": "Layer 5: Extension below convex combinations and the CN inequality, section 5.2 (belongs with ArithmeticTensorPricesPartII Layer 6: Wire geometry of prices, as a further part of 6.2)"
+  }
+ ]
+}
