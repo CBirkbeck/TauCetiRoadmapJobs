@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SeifertFiberedSpaces~1",
+  "head": "ecc9bd8b462e465eb0088c311fd5816cf1b953e7",
+  "pr": 7165,
+  "folder": "SeifertFiberedSpaces",
+  "date": "2026-12-18",
+  "findings": 9,
+  "blocking": 9,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 1.4, 1.5, 2.1, 2.2, 3.1, 3.2, 3.3, 4.2, 5.1, 5.3, 5.5, 6.1, 6.2, 7.2, 7.3. Locators checked in CFW (arXiv 0802.3208v3; 14), Hatcher's notes (11) and Agol (Theorem 9.1); Scott 1983, Scott 1978 and Waldhausen 1967 not legally readable. Every cross-roadmap citation resolved against main and the open heads of ResidualFinitenessAndSubgroupSeparability, DiffeomorphismGroupsOfThreeManifolds and GeometricTopologyPartII; GeometrizationViaRicciFlow exists nowhere. Dependency check: 0 problems. Suggested.lean elaborates with 7 sorry warnings and no errors; one-tactic probe closed nothing; three statable headline probes (LERF, finite manifold covers, fibre-loop subgroup) elaborate. Automatic checks: only the pull-request-number scan failed (real; format note N01). Adversarial table of 32 rows; CFW corrections (Hantzsche-Wendt, divisible base class) verified by computation.",
+  "text": "6355aecc758b05c5",
+  "supplier_gaps": "add"
+ }
+}
