@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~114",
+  "head": "cd2ae56150c2544a51e416190d72316bdbc3a946",
+  "pr": 7156,
+  "folder": "GeometricTopology",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "review of the change against main: 177 changed lines since 84200f8. Checked the new section 6.6 in full (definition, cobordism distance and slice genus, g_s <= u, the Milnor theorem, Livingston's and Lewark's consequences, both Checks) with computed instances, the rewritten sentences of 4.8.3, 6.5, Downstream consumers and Scope and ownership, and the two new Suggested.lean theorems against the pinned TauCeti definitions (torusKnot, sliceGenus, KnotCobordism, cobordismDistance). 14 Livingston and Lewark locators read at the arXiv texts, all as cited; none of the seeded sample falls in the changed passages. Elaboration exit 0 with 40 sorry warnings only; one-tactic probe closes neither new theorem; dependency check 0 problems; automatic checks all passed, one supplier gap inherited from main (a remark on untouched text). Six small corrections and one format note, none blocking; the previous review read the same head and had no finding.",
+  "text": "1dfa16b7bf84f010",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cd2ae56150c2544a51e416190d72316bdbc3a946",
+   "head": "4fca7de2ae433383c8cf795b1942e7a57a165b7a",
+   "findings": 5,
+   "lines": 30,
+   "folders": [
+    "GeometricTopology"
+   ],
+   "corrections": true,
+   "onto": "c31dffbcf94913e1e9928605dee641caa9abb902"
+  }
+ }
+}
