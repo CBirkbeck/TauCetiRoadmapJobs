@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialsOverFiniteFields~7",
+  "head": "ce4dbea4511156f38d6d72ece9b4b22b35293472",
+  "pr": 7045,
+  "folder": "PolynomialsOverFiniteFields",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since bf967db. This round read the pull request's title and description against the head: the section table, the counts (11 to 23 sections, 863/833 lines, 13 sorry, 12+17+2 statements and 4 definitions), the named Tau Ceti declarations at the pin, the Escofier and Stewart citations, the imports, the needs on other roadmaps and the absence of the old roadmap's name were each recomputed; one sentence is missing (the old folder is deleted here). Folder unchanged; Suggested.lean elaborates with 37 sorry warnings only; dependency check 0 problems; two automatic checks set aside as false positives; the earlier small correction on untouched text stands; Lidl-Niederreiter not readable.",
+  "text": "a65eef246a190031",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ce4dbea4511156f38d6d72ece9b4b22b35293472",
+   "head": "6b2a95502e246e4990ed6393a1a4d29a45e00153",
+   "findings": 2,
+   "lines": 35,
+   "folders": [
+    "PolynomialsOverFiniteFields"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "c4a17f63376a74a4",
+   "to": "a65eef246a190031"
+  }
+ }
+}
