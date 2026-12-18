@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EllipticKTheory~7",
+  "head": "30b2650208eae44b5343f4d5c4ce4d4b96cdeff5",
+  "pr": 7211,
+  "folder": "EllipticKTheory",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 12 changed lines since f50dae0. Checked: the rewritten ownership bullet and the SchemeKTheoryOperations and KTheoryFiniteLocalFields contracts against KTheoryFiniteLocalFields 3.0a-3.0b and NormResidueIsomorphism 7.3-7.4 at this head; every section citing KTheoryFiniteLocalFields 3.0a (4.5, 4.6, 5.7, 5.9, Layer 5 Dependencies). Finding R01: 5.7 and 5.9 still take the etale comparison from 3.0a, which now proves no bijectivity. Sampled targets in affected text checked against weibel (4.6, 5.6, 5.8; VI.4.1-4.3.2, VI.6.1-6.7). Depcheck 0 problems; elaboration has only six sorry warnings; the check on files changed outside the folder flagged 26 files, set aside because they lie in the pull request's own folders; previous review had no findings.",
+  "text": "531769e0d72196b1",
+  "supplier_gaps": "add"
+ }
+}
