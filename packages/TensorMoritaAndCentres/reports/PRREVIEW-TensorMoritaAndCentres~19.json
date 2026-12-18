@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorMoritaAndCentres~19",
+  "head": "8400cfa47f7640be1911e8b7e7c59ca7d7dd1ab0",
+  "pr": 6631,
+  "folder": "TensorMoritaAndCentres",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 81 changed lines since 7222026: the six small corrections and two format notes of the previous review verified repaired (0.3, 4.1, 4.4, 4.5, contracts, References, description); seeded sample checked where it falls in the change (0.3, 4.1, 4.4, 4.5); 8 EGNO locators read at the text; TauCeti.IsProjectiveRep.tensorProduct and .comp opened at the pin; 5 supplier citations resolved on main; automatic checks all passed; depcheck 0 problems; Suggested.lean unchanged and elaborates with no warning and no sorry; title and description read against the head.",
+  "text": "d00394be14c37ca8",
+  "supplier_gaps": "add"
+ }
+}
