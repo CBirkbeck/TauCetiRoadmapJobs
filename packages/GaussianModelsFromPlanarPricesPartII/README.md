@@ -19,7 +19,7 @@ Below, Layer 1 treats Euclidean Gaussian functionals and Gaussian charts, Layer 
 ## Conventions
 
 - **The base.** "Base k.l" is section k.l of GaussianModelsFromPlanarPrices in statements, routes and Checks (the needs lines and the Dependencies paragraphs write the roadmap's full name), and its notation is used unchanged: labelled tensors (T; y), restrictions, Kronecker products ⊗, juxtapositions ⊠, equality tensors Δ_S(M), integral tensors and integer restrictions (base Conventions, 1.1); tensor valuations val, the shared bit δ and the pair distance (base 2.1); flats and positive homogeneity (base 3.1), the mirror flat F′ (base 3.3) and W, the first intrinsic volume of the convex hull (base Conventions, 3.4); S-adic approximations and Liouville flat certificates (𝒦, F), with the clauses (i)–(v) of base 6.2; leg valuations φ = (val, w, (w_S)) and weighted type-class values Ψ_φ (base 7.1, 7.2); placed weighted tensors, their values Φ_F and exponential values e_G (base 7.4); planar tensor families, contractions and product families (base 8.2, 8.3, 9.3); uniform dyadic samples, w_j = (2/2^j)^(1/2), the costs c_j and the family of a path at stage j (base 9.1, 9.2).
-- **Fields and rings.** Layers 1, 2, 3, 5, 6.1, 6.2, 6.4, 7.1 and 7.2 involve no flat. Layer 1, Layer 5, 6.1, 6.2, 6.4, 7.1 and 7.2 hold for tag functionals over every commutative ring R, with realisations over R. Layer 4 holds for flats over every field K, as base Layers 7–9 do, and its tag functionals are over K. From 6.3 on, flats are flats over ℚ and realisations are over ℚ: certificates read integrality and ℓ-adic divisibility of rational tensors (base Layer 6), and the routes of 6.3 and 7.3 count multiplicities of tensors.
+- **Fields and rings.** Layers 1, 2, 3, 5, 6.1, 6.2, 6.4, 7.1 and 7.2 involve no flat. Layer 1, Layer 5, 6.1, 6.2, 6.4, 7.1 and 7.2 hold for tag functionals over every commutative ring R, with realisations over R. Layer 4 holds for flats over every field K, as base Layers 7–9 do, and its tag functionals are over K; the definition of (D) in 4.4 is made over every commutative ring R. From 6.3 on, flats are flats over ℚ and realisations are over ℚ: certificates read integrality and ℓ-adic divisibility of rational tensors (base Layer 6), and the routes of 6.3 and 7.3 count multiplicities of tensors.
 - **Paths.** Paths are those of EntropyProfilesAndGaussianModels on the binary alphabet (its 1.1, 4.1): maps from ℝ to partitions of {0, 1}^ℕ. Filtrations on a finite set I, nonnegative filtrations, zero, dilations D_ξ, sums x + x′, renamings and the renaming group 𝒢, the profile pairing ⟨x, x′⟩_I, the profile distance d_I(x, x′), the norm ‖x‖ and common chains are those of its 2.1, 4.1–4.3, 5.3 and 5.4. For y ∈ ℝ, x·y is D_y x when y > 0 and zero when y ≤ 0. Q_I(x) says that x is a nonnegative filtration and a filtration on I. The binary alphabet is the general case here: the passage to every countable alphabet starts from a binary model (Downstream consumers).
 - **Systems and filtrations.** Submodule systems, complete strict measured systems, finite-mass and mass-one systems, distinguished subspaces Sub(ι), the relative size rel and rank are those of ContinuousRankLatticesAndFiltrations 9.1, 10.1 and 10.2. L² filtrations, their steps, joint rank measures ν_(y,y′), rank measures μ_y, moments, const_c and the convolution y ∗ y′ are those of its 3.1, 3.2, 4.2 and 7.1; by ContinuousRankLatticesAndFiltrationsPartII 7.2 the convolution is the box sum of the cone of L² filtrations, with pairing ⟨y, y′⟩ = ∫ st dν_(y,y′) and norm ‖y‖ = d(y, const_0). Independent families are those of ContinuousRankLatticesAndFiltrations 13.3. Column spans v[U] are those of RealisationOfMatrixRankFunctionals 1.3.
 - **Tag functionals.** For a set C, Tag(C) = C × ℝ, with (c, h) ≤ (c′, h′) when c = c′ and h ≤ h′, and a tag functional for (C, D) is a two-sided functional on (Tag(C), Tag(D)) (RealisationOfMatrixRankFunctionals 7.1, 7.6). Its value N(b, a, m) ≥ 0 is taken at row tags b_k = (r_k, h_k) ∈ Tag(D) (k ∈ κ), column tags a_i = (c_i, h_i) ∈ Tag(C) (i ∈ ι) and a κ × ι matrix m. The exponential shift law says that raising every column height by u multiplies N by e^u and raising every row height by u multiplies it by e^(−u). (1) is the 1 × 1 identity matrix and (1 1) the 1 × 2 row of ones.
@@ -48,7 +48,7 @@ Locator: AAC26, TF/TagPreorder.lean (the step of a ray, as a greatest lower boun
 
 Lean: `IsRayStep` is the step of the ray y ↦ y·ξ of a real inner product space at height c = 0 with r₀ = 0, the case 1.3 uses, given as the greatest lower bound among the distinguished one-coordinate subspaces.
 
-*Needs:* RealisationOfMatrixRankFunctionals §8.3; ContinuousRankLatticesAndFiltrations §§1.3, 10.1, 10.3 and 12.3.
+*Needs:* RealisationOfMatrixRankFunctionals §§7.6 and 8.3; ContinuousRankLatticesAndFiltrations §§1.3, 10.1, 10.3 and 12.3.
 
 Route: every Y_y contains K(r₀, 0), and rel(Y_0, K(r₀, 0)) = rel(U(γ(0), c), K(r₀, 0)) is a value of N, hence finite (axiom (iv) of ContinuousRankLatticesAndFiltrations 10.1 with t the identity, and the realisation formula). The interval [K(r₀, 0), Y_0] is the one-coordinate lattice of the sub-quotient Y_0/K(r₀, 0), a finite-mass system (ContinuousRankLatticesAndFiltrations 12.3), so it is a complete lattice (10.3, 1.3(d) there). The greatest lower bound S of the Y_y ∩ Y_0 in the interval is the greatest lower bound of the family in Sub(1): a distinguished Z below every Y_y has Z + K(r₀, 0) in the interval and below every Y_y ∩ Y_0. (b) holds because c − y·b decreases in b and increases in c for y ≥ 0, and U is monotone. (c) is monotonicity of rel in its first argument with the realisation formula.
 
@@ -106,7 +106,7 @@ Route:
 2. *The rank measure.* b ↦ rel(St_b(ξ), B) is decreasing with values in [0, 1] (1.1(b)). Its left-continuous version is the survival function of a finite measure ν_ξ on ℝ of mass at most 1 (the one-variable case of ContinuousRankLatticesAndFiltrations 4.1). A decreasing function that agrees with a continuous one on a dense set agrees with it everywhere, so identifying ν_ξ identifies every rel(St_b(ξ), B) when ξ ≠ 0; ξ = 0 is the first Check.
 3. *The moment generating function on [0, ∞).* ∫ e^(y·x) dν_ξ(x) = N(((0, 0)), ((y·ξ, 0)), (1)) = exp(y²‖ξ‖²/2) for y ≥ 0. The subspaces U(y·ξ, h) + B, whose relative sizes over B are e^(h + y²‖ξ‖²/2) by the realisation formula and 1.2(a), contain the steps St_b(ξ) with b ≥ −h/y (1.1(a)), and log-convexity of N in the height of a column turns these inclusions into the identity of a layer-cake integral.
 4. *Reflection and scaling.* Rescaling the infimum gives ν_(tξ) = (x ↦ t·x)_*ν_ξ for t > 0, and the log-convexity (i)–(ii) of 1.2 applied at ξ and −ξ gives ν_(−ξ) = (x ↦ −x)_*ν_ξ. So the moment generating function of ν_ξ is exp(t²‖ξ‖²/2) for every real t, that of N(0, ‖ξ‖²) (`ProbabilityTheory.mgf_gaussianReal`), and moment generating functions finite on a neighbourhood of 0 determine a probability law (`ProbabilityTheory.eqOn_complexMGF_of_mgf`, `MeasureTheory.Measure.ext_of_complexMGF_eq`). This is (a).
-5. *Two rays.* Log-convexity of N in a row places the meet St_a(ξ) ∩ St_b(η) inside a step along the ray of ξ + η. With the vanishing first moments of step 4, this gives the joint rank measure of the two step families (ContinuousRankLatticesAndFiltrations 4.2) normal marginals and a normal law of each combination along a ray of the plane they span, which identifies it as γ_(p,q,r) (EntropyProfilesAndGaussianModels 10.1). This is (b).
+5. *Two rays.* The log-convexity of N in a column and in a row ((i) and (ii) of 1.2), through a limit in the height of the base row, places the meet St_a(ξ) ∩ St_b(η) inside a step along the ray of ξ + η. With the vanishing first moments of step 4, this gives the joint rank measure of the two step families (ContinuousRankLatticesAndFiltrations 4.2) normal marginals and a normal law of each combination along a ray of the plane they span, which identifies it as γ_(p,q,r) (EntropyProfilesAndGaussianModels 10.1). This is (b).
 6. *(c)* By the realisation formula (RealisationOfMatrixRankFunctionals 8.2, first Check, at J = (1 1)), the value in (c) is rel(U(ξ, β) + U(0, β′), B), and the comparison of step 3 for this sum gives E exp(max(‖ξ‖Z + β, β′)).
 
 Route detail: steps 3, 5 and 6, which turn the inequalities of the functional into identities of measures, and the reflection of step 4, are the source's (TF/MeasureIdentity.lean, TF/GaussianRealReal.lean) and are outlined here; steps 1 and 2 and the identification of the law in step 4 are complete.
@@ -145,7 +145,7 @@ Rays at ξ = 0, whose steps are the two ends of the interval; orthogonal and opp
 
 ### Dependencies
 
-1.1 uses RealisationOfMatrixRankFunctionals §8.3 and ContinuousRankLatticesAndFiltrations §§1.3, 10.1, 10.3 and 12.3. 1.2 uses RealisationOfMatrixRankFunctionals §§7.1, 7.2, 7.6 and 8.3. 1.3 uses 1.1, 1.2, RealisationOfMatrixRankFunctionals §§8.2 and 8.3, ContinuousRankLatticesAndFiltrations §§1.3, 4.1, 4.2, 10.3 and 12.3, EntropyProfilesAndGaussianModels §10.1 and Mathlib's Gaussian laws and moment generating functions. 1.4 uses 1.1–1.3 and RealisationOfMatrixRankFunctionals §8.3.
+1.1 uses RealisationOfMatrixRankFunctionals §§7.6 and 8.3 and ContinuousRankLatticesAndFiltrations §§1.3, 10.1, 10.3 and 12.3. 1.2 uses RealisationOfMatrixRankFunctionals §§7.1, 7.2, 7.6 and 8.3. 1.3 uses 1.1, 1.2, RealisationOfMatrixRankFunctionals §§8.2 and 8.3, ContinuousRankLatticesAndFiltrations §§1.3, 4.1, 4.2, 10.3 and 12.3, EntropyProfilesAndGaussianModels §10.1 and Mathlib's Gaussian laws and moment generating functions. 1.4 uses 1.1–1.3 and RealisationOfMatrixRankFunctionals §8.3. The sentence on existence after 1.2 uses GaussianModelsFromPlanarPrices §§3.5 and 6.5, which the statements do not need.
 
 ## Layer 2: Exponential transforms of bounded functions
 
@@ -267,7 +267,7 @@ Route detail: only (col), (row) and the upper half of the equality in (block) ca
 
 **Checks.**
 
-- *Degenerate.* With C and D points, u(σ) = t(σ) the trivial family over a one-point set (base 8.2) and s = 1, every contraction with matrix m sits at the origin and at (0, 1) with one letter per index leg, and N((h′), (h), (1)) = e^(h − h′). The pair contraction has e_1 = 1, as in the first Check of base 8.3.
+- *Degenerate.* With C and D points, u(σ) = t(σ) the trivial family over a one-point set (base 8.2) and s = 1, every contraction sits at the origin and at (0, 1), with one letter per index leg when m is 1 × 1, and N((h′), (h), (1)) = e^(h − h′). The pair contraction has e_1 = 1, as in the first Check of base 8.3.
 - *Boundedness is needed.* Constants c(σ) → ∞ on the column families of the previous Check make e_1 = e^(c(σ)) unbounded, and no limit exists in [0, ∞) (the first Check of RealisationOfMatrixRankFunctionals 7.4).
 
 ### 4.2 Euclidean Gaussian functionals from product families
@@ -293,7 +293,7 @@ Prove: every flat over K has a limit functional with the exponential shift law. 
 
 Locator: AAC26, FE/TagKroneckerMap.lean (the contraction values at stage j, their limits for each I and the passage to all I); PT/UltrafilterRec.lean (the family of a path).
 
-*Needs:* 4.1; GaussianModelsFromPlanarPrices §§7.4(a), 8.1, 8.5(b) and 9.1–9.4; RealisationOfMatrixRankFunctionals §7.4; EntropyProfilesAndGaussianModels §§4.1, 4.3, 5.3 and 5.6; Mathlib `Filter.hyperfilter`, `Ultrafilter`.
+*Needs:* 4.1; GaussianModelsFromPlanarPrices §§7.4(a), 8.1, 8.3, 8.5(b) and 9.1–9.4; RealisationOfMatrixRankFunctionals §7.4; EntropyProfilesAndGaussianModels §§4.1, 4.3, 5.3 and 5.6; Mathlib `Filter.hyperfilter`, `Ultrafilter`.
 
 Route:
 
@@ -309,10 +309,10 @@ Route detail: the bound of step 1 for pairs that are not on a common chain and t
 
 ### 4.4 Renaming invariance and Gaussian charts
 
-Define: a tag functional r for (paths, paths) has (D) if:
+Define, over every commutative ring R: a tag functional r for (paths, paths) over R has (D) if:
 
 - (move) r(b, a, m) is unchanged when every label, assumed a nonnegative filtration, is transported by one element g of the renaming group 𝒢 (EntropyProfilesAndGaussianModels 2.1);
-- (chain) for nonnegative filtrations x₀, x₁ on a common chain over I, the maps y ↦ x_j·y (j = 0, 1), as column maps and as row maps, form a Gaussian chart (1.4) with Γ_jj′ = ⟨x_j, x_j′⟩_I;
+- (chain) for nonnegative filtrations x₀, x₁ on a common chain over I, the maps y ↦ x_i·y (i = 0, 1), as column maps and as row maps, form a Gaussian chart (1.4) with Γ_ii′ = ⟨x_i, x_i′⟩_I;
 - (add) for x on I and x′ on I′ disjoint from I with Q_I(x) and Q_I′(x′), the maps y ↦ x·y, y ↦ x′·y and y ↦ (x + x′)·y form a Gaussian chart with Γ = ((α, 0, α), (0, β, β), (α, β, α + β)), where α = ‖x‖² and β = ‖x′‖².
 
 Prove: every limit functional of F has (D).
@@ -324,8 +324,8 @@ Locator: AAC26, FE/TagMove.lean (move), FE/HyperfilterLeAtTopFinSumFinEquiv.lean
 Route:
 
 1. *(move).* A renaming g on a finite set J and labels on I give filtrations on I ∪ J (EntropyProfilesAndGaussianModels 4.4); g permutes the points of the cube {0, 1}^(I ∪ J), hence the uniform dyadic samples and the sequences of subsets, and carries the family at stage j of x to that of g·x up to reindexing the index set and relabelling letters (base 8.2). Contractions of equivalent families have equal values at every stage.
-2. *(chain): product decomposition.* For x₀, x₁ on a common chain over I, take a strict chain π_I = Y_0 < ⋯ < Y_q = ⊤ containing all their restricted levels, with times ξ_(j,r) and gaps e_r = H_I(Y_r) − H_I(Y_(r+1)) > 0 (EntropyProfilesAndGaussianModels 5.6). Base 9.3 gives integers n_r(j) with log n_r(j) = λ_j(Y_r) − λ_j(Y_(r+1)), so log n_r(j)/2^j → e_r by base 9.1, and a bijection of the samples with ∏_r {0, …, n_r(j) − 1} under which the leg at time e of the family of x_j carries the components r with x_j(e) ≤ Y_r, that is with e ≤ ξ_(j,r).
-3. *(chain): hull and base-leg comparisons.* Each component r is read by the base leg and by the legs at times up to ξ_(j,r), all on the segment from the origin to ξ_(j,r)·y·w_j for the label x_j·y. Copying a component to positions inside this segment costs nothing (base 8.5(b), W unchanged) and grouping legs at one position does not change values (base 7.4(a)), so the contraction values of families at stage j of labels x_j·y equal those of the product families with legs at y·ξ_(j,r)·w_j and the base leg at the origin. Moving the base legs to (−w_j^(1/2), 0) and adjusting the constants turns these into the families P_j(y·ξ_j) of base 9.5 with ξ_j = (ξ_(j,r)·e_r^(1/2))_r and ρ_r = e_r. 4.2 then gives the chart, and its Gram matrix is ⟨ξ_j, ξ_j′⟩ = Σ_r ξ_(j,r)·ξ_(j′,r)·e_r = ⟨x_j, x_j′⟩_I by the Gram formula.
+2. *(chain): product decomposition.* For x₀, x₁ on a common chain over I, take a strict chain π_I = Y_0 < ⋯ < Y_q = ⊤ containing all their restricted levels, with times ξ_(i,r) of x_i (i = 0, 1) and gaps e_r = H_I(Y_r) − H_I(Y_(r+1)) > 0 (EntropyProfilesAndGaussianModels 5.6); the letter j is the stage throughout. Base 9.3 gives integers n_r(j) with log n_r(j) = λ_j(Y_r) − λ_j(Y_(r+1)), so log n_r(j)/2^j → e_r by base 9.1, and a bijection of the samples with ∏_r {0, …, n_r(j) − 1} under which the leg at time e of the family at stage j of x_i carries the components r with x_i(e) ≤ Y_r, that is with e ≤ ξ_(i,r).
+3. *(chain): hull and base-leg comparisons.* Each component r is read by the base leg and by the legs at times up to ξ_(i,r), all on the segment from the origin to ξ_(i,r)·y·w_j for the label x_i·y. Copying a component to positions inside this segment costs nothing (base 8.5(b), W unchanged) and grouping legs at one position does not change values (base 7.4(a)), so the contraction values of families at stage j of labels x_i·y equal those of the product families with legs at y·ξ_(i,r)·w_j and the base leg at the origin. Moving the base legs to (−w_j^(1/2), 0) and adjusting the constants turns these into the families P_j(y·ξ_i) of base 9.5 with ξ_i = (ξ_(i,r)·e_r^(1/2))_r and ρ_r = e_r. 4.2 then gives the chart, and its Gram matrix is ⟨ξ_i, ξ_i′⟩ = Σ_r ξ_(i,r)·ξ_(i′,r)·e_r = ⟨x_i, x_i′⟩_I by the Gram formula.
 4. *(add).* The chain of x + x′ on I ∪ I′ refines the chains of x and of x′ (EntropyProfilesAndGaussianModels 1.3(b)), and the same comparison places x, x′ and x + x′ on the rays of (ξ, 0), (0, ξ′) and (ξ, ξ′) in ℝ^(q + q′), whose Gram matrix is Γ.
 
 Route detail: steps 1 and 2 and the hull comparison of step 3 are complete: copying adds legs at no cost, and the reverse passage is a local restriction at each leg by the map from a tuple of components to one component (base 8.1), so the two contraction values are equal at every stage. The base-leg comparison of step 3, with its constants, and the form of the comparison for x + x′ in step 4 are the source's (FE/HyperfilterLeAtTopFinSumFinEquiv.lean) and are outlined here.
@@ -342,7 +342,7 @@ Trivial families and their contractions; product families converging to a Euclid
 
 ### Dependencies
 
-4.1 uses GaussianModelsFromPlanarPrices §§3.4, 7.4 and 8.1–8.6, and RealisationOfMatrixRankFunctionals §§7.1, 7.2, 7.4 and 7.6. 4.2 uses 1.2, 4.1 and GaussianModelsFromPlanarPrices §§8.2, 8.3, 8.6 and 9.5. 4.3 uses 4.1, GaussianModelsFromPlanarPrices §§7.4, 8.1, 8.5 and 9.1–9.4, RealisationOfMatrixRankFunctionals §7.4 and EntropyProfilesAndGaussianModels §§4.1, 4.3, 5.3 and 5.6. 4.4 uses 1.4, 4.2, 4.3, GaussianModelsFromPlanarPrices §§7.4, 8.1, 8.2, 8.5 and 9.1–9.5, and EntropyProfilesAndGaussianModels §§1.3, 2.1, 4.4 and 5.3–5.6.
+4.1 uses GaussianModelsFromPlanarPrices §§3.4, 7.4 and 8.1–8.6, and RealisationOfMatrixRankFunctionals §§7.1, 7.2, 7.4 and 7.6. 4.2 uses 1.2, 4.1 and GaussianModelsFromPlanarPrices §§8.2, 8.3, 8.6 and 9.5. 4.3 uses 4.1, GaussianModelsFromPlanarPrices §§7.4, 8.1, 8.3, 8.5 and 9.1–9.4, RealisationOfMatrixRankFunctionals §7.4 and EntropyProfilesAndGaussianModels §§4.1, 4.3, 5.3 and 5.6. 4.4 uses 1.4, 4.2, 4.3, GaussianModelsFromPlanarPrices §§7.4, 8.1, 8.2, 8.5 and 9.1–9.5, and EntropyProfilesAndGaussianModels §§1.3, 2.1, 4.4 and 5.3–5.6. The first Check of 4.4 uses EntropyProfilesAndGaussianModels §4.2, which the statements do not need.
 
 ## Layer 5: Reading filtrations off a realisation
 
@@ -359,7 +359,7 @@ The pair (N, Θ) is the reading data of the realisation.
 
 Locator: AAC26, GM/AevalIff.lean (the reading data as a structure, the step of a path), GM/GramRead.lean (mass one).
 
-*Needs:* 1.1, 1.4; RealisationOfMatrixRankFunctionals §§4.1 and 4.2; ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 10.3 and 12.3; EntropyProfilesAndGaussianModels §§4.3, 5.4 and 5.5.
+*Needs:* 1.1, 1.3, 1.4, 4.4; RealisationOfMatrixRankFunctionals §§4.1 and 4.2; ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 10.3 and 12.3; EntropyProfilesAndGaussianModels §§4.3, 5.4 and 5.5.
 
 Route: x is a filtration on some finite I (EntropyProfilesAndGaussianModels 4.3), on a common chain with itself, and ⟨x, x⟩_I = ‖x‖² (5.4 there). (chain) with x₀ = x₁ = x is a Gaussian chart with Γ = (‖x‖²) whose maps send 0 to zero. 1.4(a) at y = 0 gives rel(A, B) = r(((zero, 0)), ((zero, 0)), (1)) = 1, so N has mass 1 (ContinuousRankLatticesAndFiltrations 12.3). The steps lie in [B, A] (1.1(a) at y = 0), on which read is an order isomorphism preserving rel (RealisationOfMatrixRankFunctionals 4.2), so the rank of the read step is tail(‖x‖, b) by 1.4(b) at c = 0. The read steps decrease in b (1.1(b)). For b′ ↑ b their meet contains the step at b and has rank lim tail(‖x‖, b′) = tail(‖x‖, b), by continuity of tail when ‖x‖ > 0 and by the first Check of 1.3 when ‖x‖ = 0, which happens only for x = zero (5.5 there); strictness makes the two equal, so the filtration is left-continuous. Its ranks tend to 1 and 0 at ∓∞, and the Gaussian tails give the integrability conditions of ContinuousRankLatticesAndFiltrations 3.1. For x = zero the steps are A for b ≤ 0 and B for b > 0, so Θ(zero) = const_0.
 
@@ -383,7 +383,7 @@ Lean: `SatisfiesModelClauses`, over every commutative ring R, for a mass-one sys
 
 Locator: AAC26, GM/AevalIff.lean, GM/GramRead.lean (move, through the ranks of column spans of steps); GM/BinaryGaussianModel.lean (the clauses).
 
-*Needs:* 1.4, 5.1; RealisationOfMatrixRankFunctionals §§1.3, 2.3, 3.1, 4.2 and 8.3; ContinuousRankLatticesAndFiltrations §§4.2, 10.1 and 13.3; ContinuousRankLatticesAndFiltrationsPartII §§4.2(f) and 7.2; EntropyProfilesAndGaussianModels §§10.1 and 10.2.
+*Needs:* 1.4, 4.4, 5.1; RealisationOfMatrixRankFunctionals §§1.3, 2.3, 3.1, 4.2 and 8.3; ContinuousRankLatticesAndFiltrations §§4.2, 7.1, 10.1 and 13.3; ContinuousRankLatticesAndFiltrationsPartII §§4.2(f) and 7.2; EntropyProfilesAndGaussianModels §§10.1 and 10.2.
 
 Routes:
 
@@ -395,7 +395,7 @@ Route detail: (normal) and (add) are complete given 1.4; the expression of the r
 
 **Checks.**
 
-- *Opposite steps do not occur.* Nonnegative filtrations on a common chain have ⟨x, x′⟩_I ≥ 0, since all their times are ≥ 0 (EntropyProfilesAndGaussianModels 5.6), so the chain law gives rank((Θx)_0 ∩ (Θx′)_0) ≥ 1/4. When both norms are positive the rank is above 1/4: the times do not decrease along the chain, so the last times of x and of x′ are then positive, and by the Gram formula ⟨x, x′⟩_I is at least their product times the last gap of the chain, which is positive. The value 1/4 occurs for filtrations on disjoint coordinates (6.4, Checks).
+- *Opposite steps do not occur.* Nonnegative filtrations on a common chain have ⟨x, x′⟩_I ≥ 0, since all their times are ≥ 0 (EntropyProfilesAndGaussianModels 5.6), so the chain law gives rank((Θx)_0 ∩ (Θx′)_0) ≥ 1/4. When both norms are positive the rank is above 1/4: the times do not decrease along the chain, so the last times of x and of x′ are then positive, and by the Gram formula ⟨x, x′⟩_I is at least their product times the last gap of the chain, which is positive; Sheppard's formula (GaussianTailsAndOrthantProbabilities §2.4) gives the rank 1/4 + arcsin(ρ)/(2π) with ρ = ⟨x, x′⟩_I/(‖x‖·‖x′‖), above 1/4 exactly when ρ > 0. The value 1/4 occurs for filtrations on disjoint coordinates (6.4, Checks).
 - *(add) at x′ = zero.* Θx ∗ const_0 = Θx (ContinuousRankLatticesAndFiltrations 7.2(a)), as Θ(x + zero) = Θx requires.
 - *(move) and (add) do not fix the ranks of steps.* The constant map Θ = const_0 on every path satisfies (move) and (add): its step at a level is the whole space or zero whatever the label, so both sides of (move) are the same rank, and const_0 ∗ const_0 = const_0 (ContinuousRankLatticesAndFiltrations 7.2(a)). It fails (normal) at the one-step path x = F(π_({0})), of norm² log 2: the chain law asks the step at level 0 to have rank tail(‖x‖, 0) = 1/2, and const_0 gives rank 1.
 
@@ -405,7 +405,7 @@ The one-step path and its Gaussian steps; the zero path and const_0; sums on dis
 
 ### Dependencies
 
-5.1 uses 1.1, 1.4, RealisationOfMatrixRankFunctionals §§4.1–4.2, ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 10.3 and 12.3, and EntropyProfilesAndGaussianModels §§4.3, 5.4 and 5.5. 5.2 uses 1.4, 5.1, RealisationOfMatrixRankFunctionals §§1.3, 2.3, 3.1, 4.2 and 8.3, ContinuousRankLatticesAndFiltrations §§4.2, 10.1 and 13.3, ContinuousRankLatticesAndFiltrationsPartII §§4.2 and 7.2, and EntropyProfilesAndGaussianModels §§10.1–10.2. The Checks of 5.2 use EntropyProfilesAndGaussianModels §5.6 and ContinuousRankLatticesAndFiltrations §7.2(a), which the statements do not need.
+5.1 uses 1.1, 1.3, 1.4, the definition of (D) in 4.4, RealisationOfMatrixRankFunctionals §§4.1–4.2, ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 10.3 and 12.3, and EntropyProfilesAndGaussianModels §§4.3, 5.4 and 5.5. 5.2 uses 1.4, the definition of (D) in 4.4, 5.1, RealisationOfMatrixRankFunctionals §§1.3, 2.3, 3.1, 4.2 and 8.3, ContinuousRankLatticesAndFiltrations §§4.2, 7.1, 10.1 and 13.3, ContinuousRankLatticesAndFiltrationsPartII §§4.2 and 7.2, and EntropyProfilesAndGaussianModels §§10.1–10.2. The Checks of 5.2 use EntropyProfilesAndGaussianModels §5.6, ContinuousRankLatticesAndFiltrations §7.2(a) and GaussianTailsAndOrthantProbabilities §2.4, which the statements do not need.
 
 ## Layer 6: Enlargements and independence on disjoint coordinates
 
@@ -446,7 +446,7 @@ Locator: AAC26, GM/AevalIff.lean (the product enlargement as a structure), GM/Ae
 
 **Checks.**
 
-- *I′ = ∅.* 𝔅 is then an enlargement over ∅, whose only label of norm 0 is zero, and (agree) reads r″((pr_𝔄 x, pr_𝔅 zero), …) = r(x + zero, …) = r(x, …): the enlargement 𝔄 over I is recovered.
+- *I′ = ∅.* 𝔅 is then an enlargement over ∅, the only filtration on ∅ being zero (6.1, Checks), and (agree) reads r″((pr_𝔄 x, pr_𝔅 zero), …) = r(x + zero, …) = r(x, …): the enlargement 𝔄 over I is recovered.
 - *(mul) at one entry.* For 1 × 1 matrices (1) and (1), the Kronecker product is (1), and (mul) multiplies the two pair values: at zero labels both are 1.
 
 ### 6.3 Existence of product enlargements
@@ -455,7 +455,7 @@ Prove: let F be a positively homogeneous flat over ℚ, r a limit functional of 
 
 Locator: AAC26, PT/HFExistsFlat.lean, PT/Target.lean and PT/DualNumberFilterCondition.lean (the enlargement and its limit), PT/UltrafilterRec.lean, PT/ElimDistinctLeP.lean, PT/CardElim.lean and PT/AdjoinIdentity.lean (the tilted families and their counting), PT/FlatEvaluationAsymptotics.lean (the kill and mass bounds of tilted families), PT/CardLeN.lean (products of copies of families and their limits), CH/ExistsFlat.lean.
 
-*Needs:* 4.1, 4.3, 4.4; GaussianModelsFromPlanarPrices §§3.3, 8.1–8.6 and 9.2–9.5.
+*Needs:* 4.1, 4.3, 4.4, 6.2; GaussianModelsFromPlanarPrices §§3.3, 8.1–8.6 and 9.2–9.5.
 
 Route:
 
@@ -492,7 +492,7 @@ Enlargements over the empty set; product enlargements with one empty side; tilte
 
 ### Dependencies
 
-6.1 uses 1.1, RealisationOfMatrixRankFunctionals §§7.1 and 7.6, and EntropyProfilesAndGaussianModels §§4.1 and 5.4. 6.2 uses 6.1. 6.3 uses 4.1, 4.3, 4.4 and GaussianModelsFromPlanarPrices §§3.3, 8.1–8.6 and 9.2–9.5. 6.4 uses 5.1, 5.2, 6.1, 6.2, RealisationOfMatrixRankFunctionals §§4.2 and 8.3, and ContinuousRankLatticesAndFiltrations §§9.2, 9.4 and 13.3. The first Check of 6.1 uses EntropyProfilesAndGaussianModels §4.3, which the statements do not need.
+6.1 uses 1.1, RealisationOfMatrixRankFunctionals §§7.1 and 7.6, and EntropyProfilesAndGaussianModels §§4.1 and 5.4. 6.2 uses 6.1. 6.3 uses 4.1, 4.3, 4.4, 6.2 and GaussianModelsFromPlanarPrices §§3.3, 8.1–8.6 and 9.2–9.5. 6.4 uses 5.1, 5.2, 6.1, 6.2, RealisationOfMatrixRankFunctionals §§4.2 and 8.3, and ContinuousRankLatticesAndFiltrations §§9.2, 9.4 and 13.3. The first Check of 6.1 uses EntropyProfilesAndGaussianModels §4.3, which the statements do not need.
 
 ## Layer 7: The exponential transform of column systems and the link
 
@@ -560,7 +560,7 @@ Identity systems on the zero label; two-column tests of one path; the encoding a
 
 ### Dependencies
 
-7.1 uses 1.1, 5.1, 6.1, RealisationOfMatrixRankFunctionals §§1.3, 4.2 and 8.3, ContinuousRankLatticesAndFiltrations §10.2, EntropyProfilesAndGaussianModels §§8.1, 9.1 and 9.2, and Mathlib's Chernoff bound and Gaussian moment generating function. 7.2 uses 2.1, 7.1, EntropyProfilesAndGaussianModels §§9.1–9.2 and ContinuousRankLatticesAndFiltrations §§3.1 and 10.2. 7.3 uses 4.3 and GaussianModelsFromPlanarPrices §§7.1, 7.2, 7.4, 8.1, 8.3, 8.6, 9.1 and 9.2. Some Checks use EntropyProfilesAndGaussianModels §§9.3 and 10.3, which the statements do not need.
+7.1 uses 1.1, 5.1, 6.1, RealisationOfMatrixRankFunctionals §§1.3, 4.2 and 8.3, ContinuousRankLatticesAndFiltrations §10.2, EntropyProfilesAndGaussianModels §§8.1, 9.1 and 9.2, and Mathlib's Chernoff bound and Gaussian moment generating function. 7.2 uses 2.1, 7.1, EntropyProfilesAndGaussianModels §§9.1–9.2 and ContinuousRankLatticesAndFiltrations §§3.1 and 10.2. 7.3 uses 4.3 and GaussianModelsFromPlanarPrices §§7.1, 7.2, 7.4, 8.1, 8.3, 8.6, 9.1 and 9.2. Some Checks use RealisationOfMatrixRankFunctionals §7.1 and EntropyProfilesAndGaussianModels §§9.3 and 10.3, which the statements do not need.
 
 ## Layer 8: Realisations of flats
 
@@ -634,7 +634,7 @@ Prove, for nonzero T:
 
 Locator: AAC26, PV/SInfIntegral.lean (the definitions over ℚ).
 
-*Needs:* GaussianModelsFromPlanarPrices §§1.1 and 2.1; Mathlib `padicNorm`, `padicValRat`, `padicValRat.mul`, `Nat.Prime`, `Subadditive.lim`, `Subadditive.tendsto_lim`; Tau Ceti `TauCeti.softMaximum`, `TauCeti.sup'_le_softMaximum`.
+*Needs:* GaussianModelsFromPlanarPrices §§1.1, 2.1 and 2.3; Mathlib `padicNorm`, `padicValRat`, `padicValRat.mul`, `Nat.Prime`, `Subadditive.lim`, `Subadditive.tendsto_lim`; Tau Ceti `TauCeti.softMaximum`, `TauCeti.sup'_le_softMaximum`.
 
 Routes: (a) multiply every term of a decomposition by c, which shifts every m_j by v_ℓ(c) and keeps every value (base 2.1, API: val(c·t; y) = val(t; y)); for reg_ℓ use (c·T)^⊗n = c^n·T^⊗n. (b) The lower bound: at a value T(x) with v_ℓ(T(x)) = ν_ℓ(T), T(x) = Σ_j t_j(x) forces min_j m_j ≤ ν_ℓ(T), and G·log Σ_j exp((val(t_j; y) − m_j)/G) ≥ max_j (−m_j), since val ≥ 0. The upper bound is the decomposition with one term t_0 = T and m_0 = ν_ℓ(T). For reg_ℓ, ν_ℓ(T^⊗n) = n·ν_ℓ(T) and val(T^⊗n; y) = n·val(T; y) (base 2.3(a)). (c) The integer restriction of a decomposition of T is a decomposition of S after dropping zero terms: integer matrices do not lower ℓ-adic valuations, val does not increase under restrictions (base 2.1, (mono)), and dropping terms lowers the soft maximum. For reg_ℓ, S^⊗n is an integer restriction of T^⊗n. (d) The Kronecker products s_i ⊗ t_j of the terms of two decompositions decompose S ⊗ T with exponents m_i + m′_j, val is additive (base 2.1, (mul)), and the soft maximum of the sums is the sum of the soft maxima. For reg_ℓ, an infimum of sums is not the sum of the infima, and the law needs Fekete's lemma: (S ⊗ T)^⊗n is S^⊗n ⊗ T^⊗n up to a reordering of letters, an integer restriction both ways, so soft_ℓ((S ⊗ T)^⊗n) ≤ a_n + b_n with a_n = soft_ℓ(S^⊗n) and b_n = soft_ℓ(T^⊗n). Both sequences are subadditive by the law for soft_ℓ, and a_n ≥ −n·ν_ℓ(S), b_n ≥ −n·ν_ℓ(T) by (b), so a_n/n and b_n/n converge to their infima reg_ℓ(S) and reg_ℓ(T) (Mathlib `Subadditive.tendsto_lim` for `Subadditive.lim`), and reg_ℓ(S ⊗ T) ≤ lim (a_n + b_n)/n = reg_ℓ(S) + reg_ℓ(T).
 
@@ -666,17 +666,17 @@ Route: (a) soft_ℓ and reg_ℓ are finite by 9.1(b). smoothed_ℓ(T) ≤ reg_�
 
 ### 9.3 Smoothed values as a leg valuation
 
-Prove: assume δ(y) ≤ G and val(Z; y) ≤ reg_ℓ(Z) for every equality product Z on V. Then T ↦ smoothed_ℓ(T), on the nonzero tensors on V, is a leg valuation on V (base 7.1) with w = G and w_S = δ(y|_S) for S ⊆ V.
+Prove: assume val(Z; y) ≤ reg_ℓ(Z) for every equality product Z on V. Then δ(y) ≤ G, and T ↦ smoothed_ℓ(T), on the nonzero tensors on V, is a leg valuation on V (base 7.1) with w = G and w_S = δ(y|_S) for S ⊆ V.
 
 Locator: AAC26, PV/VleftIdentityLeRfl.lean and PV/VleftIdentityLeRfl2.lean (the leg-valuation laws).
 
-*Needs:* 9.1, 9.2; GaussianModelsFromPlanarPrices §§2.3 and 7.1; Mathlib `Subadditive.lim`.
+*Needs:* 9.1, 9.2; GaussianModelsFromPlanarPrices §§2.1, 2.3 and 7.1; Mathlib `Subadditive.lim`.
 
-Route: w_S = δ(y|_S) ∈ [0, G], since δ is nonnegative and monotone (base 2.3(c)) and δ(y) ≤ G. (mono) and (sub) are 9.2(d). (pow): reg_ℓ(T^⊗n) = n·reg_ℓ(T), since n ↦ soft_ℓ(T^⊗n) is subadditive by 9.1(d) and reg_ℓ is its limit rate (`Subadditive.lim`); smoothed_ℓ inherits it. (sum): concatenating decompositions of the T_i decomposes Σ_i T_i, and the soft maximum at temperature G gives the constant G·log card ι. (eq): an equality tensor Δ_S(M) is absorbed into the equality products of the infimum, which makes w_S = δ(y|_S) through the label law of val (base 2.3(b)). (deg): polynomial degenerations with integer coefficients pass to decompositions, as in base 2.3(g). Route detail: (mono), (sub) and the bound on w_S are complete; (pow) for smoothed_ℓ, (sum), (eq) and (deg) are the source's (PV/VleftIdentityLeRfl.lean, PV/VleftIdentityLeRfl2.lean) and are outlined here.
+Route: δ(y) ≤ G. For V empty, δ(y) = 0 (base 2.3(b)). Otherwise Z = Δ_V(2) is an equality product with val(Z; y) = δ(y)·log 2 (base 2.1), and Z is the sum of its two tensors with a single entry 1, each a restriction of the tensor 1 and so of value 0 (base 2.1, (mono) and API); with exponents 0 they give reg_ℓ(Z) ≤ soft_ℓ(Z) ≤ G·log 2, so the hypothesis at Z gives δ(y)·log 2 ≤ G·log 2. Then w_S = δ(y|_S) ∈ [0, G], since δ is nonnegative and monotone (base 2.3(c)). (mono) and (sub) are 9.2(d). (pow): reg_ℓ(T^⊗n) = n·reg_ℓ(T), since n ↦ soft_ℓ(T^⊗n) is subadditive by 9.1(d) and reg_ℓ is its limit rate (`Subadditive.lim`); smoothed_ℓ inherits it. (sum): concatenating decompositions of the T_i decomposes Σ_i T_i, and the soft maximum at temperature G gives the constant G·log card ι. (eq): an equality tensor Δ_S(M) is absorbed into the equality products of the infimum, which makes w_S = δ(y|_S) through the label law of val (base 2.3(b)). (deg): polynomial degenerations with integer coefficients pass to decompositions, as in base 2.3(g). Route detail: (mono), (sub) and the bound on w_S are complete; (pow) for smoothed_ℓ, (sum), (eq) and (deg) are the source's (PV/VleftIdentityLeRfl.lean, PV/VleftIdentityLeRfl2.lean) and are outlined here.
 
 **Checks.**
 
-- *Where δ(y) ≤ G enters.* It is what makes w_S ≤ w: at two points at distance 1 for a flat, δ(y) = W(y) = 1, so G must be at least 1.
+- *Where δ(y) ≤ G enters.* It is what makes w_S ≤ w, and the hypothesis on equality products implies it, at Z = Δ_V(2): at two points at distance 1 for a flat, δ(y) = W(y) = 1, so the hypothesis forces G ≥ 1, and it fails at G = 1/2, as in the third Check of 9.1.
 - *(eq) at one point.* With all labels equal, δ = 0, and smoothed_ℓ(T ⊗ Δ_S(M)) = smoothed_ℓ(T): for T = (n) on one leg and Δ the all-ones vector of length M, both sides are −v_ℓ(n).
 
 ### Examples
@@ -685,7 +685,7 @@ Scalars and their ℓ-adic exponents; integral tensors at one point.
 
 ### Dependencies
 
-9.1 uses GaussianModelsFromPlanarPrices §§1.1 and 2.1, Mathlib's ℓ-adic valuations and Fekete's lemma, and Tau Ceti's soft maximum; its last Check uses GaussianModelsFromPlanarPrices §§2.3(b) and 4.3, which the statements do not need. 9.2 uses 9.1 and GaussianModelsFromPlanarPrices §§1.1 and 2.1. 9.3 uses 9.1, 9.2 and GaussianModelsFromPlanarPrices §§2.3 and 7.1.
+9.1 uses GaussianModelsFromPlanarPrices §§1.1, 2.1 and 2.3, Mathlib's ℓ-adic valuations and Fekete's lemma, and Tau Ceti's soft maximum; its last Check uses GaussianModelsFromPlanarPrices §4.3, which the statements do not need. 9.2 uses 9.1 and GaussianModelsFromPlanarPrices §§1.1 and 2.1. 9.3 uses 9.1, 9.2 and GaussianModelsFromPlanarPrices §§2.1, 2.3 and 7.1.
 
 ## Layer 10: The product-formula inequality
 
@@ -714,9 +714,9 @@ Prove: let (𝒦, F) be a Liouville flat certificate (base 6.2), V nonempty, y :
 
 Locator: AAC26, PV/VleftIdentityLeRfl.lean, PV/PosNode.lean.
 
-*Needs:* 9.1; GaussianModelsFromPlanarPrices §§2.3(f), 3.1, 3.2, 4.3, 6.1–6.3 and 8.4(b).
+*Needs:* 9.1, 9.2, 9.3, 10.1; GaussianModelsFromPlanarPrices §§2.3(f), 3.1, 3.2, 4.3, 6.1–6.3 and 8.4(b).
 
-Route: suppose reg_ℓ(Z) < F(Z; y). A decomposition of a power Z^⊗n with small soft value splits into the terms divisible by a high power of ℓ and the rest; the rest is an integral approximation of Z^⊗n at the prime ℓ, congruent modulo that power, whose value under F is bounded through the ordinary-sum law (base 2.3(f)), the values of the equality tensors being those of base 8.4(b). These give S-adic approximations (base 6.1) with S = {ℓ}, and near-minimality (base 6.3(b)), the compactness of base 6.3(a) and the Liouville clause (v) of base 6.2 contradict them. Route detail: the construction of the approximations and the contradiction are the source's (PV/VleftIdentityLeRfl.lean, PV/PosNode.lean) and are outlined here; it is the case of the one-letter tensor and S = {ℓ} of the argument of 10.3.
+Route: suppose reg_ℓ(Z) < F(Z; y). A decomposition of a power Z^⊗n with small soft value splits into the terms divisible by a high power of ℓ and the rest; the rest is an integral approximation of Z^⊗n at the prime ℓ, congruent modulo that power, whose value under F is bounded through the ordinary-sum law (base 2.3(f)), the values of the equality tensors being those of base 8.4(b). These give S-adic approximations (base 6.1) with S = {ℓ}, and near-minimality (base 6.3(b)), the compactness of base 6.3(a) and the Liouville clause (v) of base 6.2 contradict them. Route detail: the construction of the approximations and the contradiction are the source's (PV/VleftIdentityLeRfl.lean, PV/PosNode.lean) and are outlined here. They are the case T = 1 (the tensor with one-letter alphabets), A its one letter, h = j = 0 and S = {ℓ} of the key lemma of step 3 of 10.3, which, for given equality products, uses neither 10.2 nor the finiteness of smoothed values: the spreading it asks is that at rate 0 (10.1), and 1 ⊗ Z and Z are integer restrictions of each other. 10.3 then follows from that lemma and 10.2.
 
 **Checks.**
 
@@ -734,13 +734,13 @@ Then for every finite set S of primes, Σ_(ℓ ∈ S) log ℓ·(F(T; y) − smoo
 
 Locator: AAC26, PV/VleftIdentityLeRfl.lean, PV/LogBound.lean, PV/OrdPsum.lean, PV/LogCard.lean and PV/DetGtFromBlocks.lean (the steps of the argument), CH/EquivPermRangeChainData.lean (spreading and the equivalent causal tensor).
 
-*Needs:* 9.2, 10.1, 10.2; GaussianModelsFromPlanarPrices §§2.3(f), 3.1, 3.2, 4.3, 6.1–6.3 and 8.4(b).
+*Needs:* 9.2, 10.1, 10.2; GaussianModelsFromPlanarPrices §§2.1, 2.3(f), 3.1, 3.2, 4.3, 6.1–6.3 and 8.4(b).
 
 Route:
 
-1. *Near-optimal equality products.* By 10.2 the smoothed values are finite (9.2). For each ℓ ∈ S choose an equality product Z_ℓ near the infimum defining smoothed_ℓ(T), and merge the Z_ℓ into one.
+1. *Near-optimal equality products.* By 10.2 the smoothed values are finite (9.2). For each ℓ ∈ S choose an equality product Z_ℓ near the infimum defining smoothed_ℓ(T).
 2. *A causal tensor.* Pass to an equivalent tensor of causal ℓ¹ height h that spreads at the given rate.
-3. *The key lemma.* Bound the defects F(T; y) − smoothed_ℓ(T), weighted by log ℓ, by contradiction: near-minimality (base 6.3(b)), tile tensors, the compactness of base 6.3(a) and the Liouville clause (v) of base 6.2, with S-adic approximations (base 6.1) built from the decompositions near the regularised values, their values bounded through the ordinary-sum law (base 2.3(f)).
+3. *The key lemma.* For any equality products Z_ℓ (ℓ ∈ S), merged into one, bound Σ_(ℓ ∈ S) log ℓ·(F(T ⊗ Z_ℓ; y) − reg_ℓ(T ⊗ Z_ℓ)) by h + j, by contradiction: near-minimality (base 6.3(b)), tile tensors, the compactness of base 6.3(a) and the Liouville clause (v) of base 6.2, with S-adic approximations (base 6.1) built from the decompositions near the regularised values, their values bounded through the ordinary-sum law (base 2.3(f)). This bound uses neither 10.2 nor the finiteness of smoothed values. At the Z_ℓ of step 1, F(T ⊗ Z_ℓ; y) − reg_ℓ(T ⊗ Z_ℓ) is within any given ε > 0 of F(T; y) − smoothed_ℓ(T), by (mul) of base 2.1, which gives the conclusion.
 
 Route detail: the tile construction, the existence of the near-optimal equality products and approximations, the equivalence with a causal tensor and the merging of the Z_ℓ are the source's (the files named in the locator) and are outlined here.
 
@@ -755,7 +755,7 @@ Integers as one-letter tensors, where the inequality is the product formula; one
 
 ### Dependencies
 
-10.1 uses GaussianModelsFromPlanarPrices §§1.1, 2.1, 3.1, 4.2 and 4.3. 10.2 uses 9.1 and GaussianModelsFromPlanarPrices §§2.3(f), 3.1, 3.2, 4.3, 6.1–6.3 and 8.4. 10.3 uses 9.2, 10.1, 10.2 and GaussianModelsFromPlanarPrices §§2.3(f), 3.1, 3.2, 4.3, 6.1–6.3 and 8.4.
+10.1 uses GaussianModelsFromPlanarPrices §§1.1, 2.1, 3.1, 4.2 and 4.3. 10.2 uses 9.1, 9.2, 9.3, 10.1 and GaussianModelsFromPlanarPrices §§2.3(f), 3.1, 3.2, 4.3, 6.1–6.3 and 8.4. 10.3 uses 9.2, 10.1, 10.2 and GaussianModelsFromPlanarPrices §§2.1, 2.3(f), 3.1, 3.2, 4.3, 6.1–6.3 and 8.4. The first Check of 10.2 uses GaussianModelsFromPlanarPrices §2.1, which the statement of 10.2 does not need.
 
 ## Layer 11: Prime functionals and the binary Gaussian model
 
@@ -825,7 +825,7 @@ The binary model of the certificate of an arithmetic geometric price (base 6.4, 
 
 ## Downstream consumers
 
-- *ArithmeticGaussianGeometriesPartII*, a planned roadmap, takes the existence of a binary model (11.3), through the binary model of a certificate (11.2) and its prime functionals (11.1), for the existence of an arithmetic Gaussian geometry.
+- *ArithmeticGaussianGeometriesPartII* takes the existence of a binary model (11.3), a binary seed model in its terms, as the hypothesis of its 6.2(c), which gives an arithmetic Gaussian geometry; the binary model comes from the binary model of a certificate (11.2) and its prime functionals (11.1).
 - *RankDimensionComparisonAndPrimeVanishingPartIII*, a planned roadmap, takes the existence of a binary model (11.3) as one of its existence inputs.
 - *FrobeniusPrimeSumBoundsFromArithmeticGaussianGeometry*, a planned roadmap, takes the existence of a binary model (11.3).
 
@@ -857,7 +857,7 @@ Not in this roadmap:
 - two-sided functionals, tags, ultralimits, realisations, read maps, words and the rank formula: stated by RealisationOfMatrixRankFunctionals (its 2.3, 3.1, 4.1–4.2, 7.1–7.6, 8.1–8.3);
 - submodule systems, measured and finite-mass systems, sub-quotients, L² filtrations, joint rank measures, convolution and independent families: stated by ContinuousRankLatticesAndFiltrations; the cone of L² filtrations and its box sum: stated by ContinuousRankLatticesAndFiltrationsPartII (its 4.2, 7.2);
 - paths, renamings, profile pairings, the Gram formula, column systems, the prime-defect axioms, integrated column ranks and the Gaussian chain law: stated by EntropyProfilesAndGaussianModels; seed models on other alphabets and the passage from a binary model to Gaussian geometries: stated by EntropyProfilesAndGaussianModelsPartII (its 3.1, 4.3, 9.5, 11.4, 11.5);
-- the integral structure of Gaussian geometries at primes and arithmetic Gaussian geometries, which the planned ArithmeticGaussianGeometries and its Part II treat;
+- the integral structure of Gaussian geometries at primes and arithmetic Gaussian geometries, which ArithmeticGaussianGeometries and its Part II treat;
 - the source's route to a certificate through dyadic four-cycle tensors, which the source composes with 11.2 in GGE/Diophantine/BinaryGaussianModel.lean; 11.3 composes 11.2 with GaussianModelsFromPlanarPrices 6.5 instead.
 
 Nearby objects. The tag functionals here are the two-sided functionals of RealisationOfMatrixRankFunctionals on tags; a Euclidean Gaussian functional is the tag-functional counterpart of the Gaussian kernel exp(‖ξ − ζ‖²/2), and its realisations carry Gaussian rank measures (Layer 1). The sandwich theorem of 3.2 is a Hahn–Banach separation (Mathlib `exists_extension_of_le_sublinear`) on a Grothendieck group; neither Mathlib nor Tau Ceti has it for subadditive doubling functionals on commutative monoids. The ℓ-adic quantities of Layer 9 use Mathlib's `padicNorm` and `padicValRat`; leg valuations are not valuations of rings (Mathlib `Valuation`).
@@ -886,6 +886,7 @@ Nearby objects. The tag functionals here are the two-sided functionals of Realis
 - Conventions and 1.1: legs, alphabets, restrictions, Kronecker products, juxtapositions, equality tensors, integral tensors and integer restrictions; used throughout and in Layers 9–10.
 - 2.1, 2.3: tensor valuations, their axioms, the shared bit and the laws in natural units; used in Layers 9–10.
 - 3.1, 3.2, 3.3, 3.4: flats, positive homogeneity, compactness, the mirror flat and W in the plane; used in 4.1, 6.3, 10.1–10.3.
+- 3.5, 6.4: flats from geometric prices and the certificate of an arithmetic geometric price; used in the sentence on existence after 1.2 and in the Examples of Layers 8 and 11.
 - 4.2, 4.3: translation invariance of flats and the shared bit W of a flat; used in a Check of 9.1, in 10.1–10.3 and in 11.1.
 - 6.1, 6.2, 6.3, 6.5: S-adic approximations, Liouville flat certificates with the clauses (i)–(v), near-minimality and the existence of a certificate; used in 10.2, 10.3, 11.1–11.3.
 - 7.1, 7.2, 7.4: leg valuations, weighted type-class values Ψ_φ, placed weighted tensors, Φ_F and e_G; used in Layers 4, 7, 9 and 11.
@@ -894,6 +895,7 @@ Nearby objects. The tag functionals here are the two-sided functionals of Realis
 
 ### From TauCetiRoadmap.RealisationOfMatrixRankFunctionals
 
+- 1.1: labellings and label-increasing matrices; used in the laws (col) and (row) in the route of 4.1.
 - 1.3: column spans; used in the Conventions, in (move) of 5.2 and in 7.1.
 - 2.3, 3.1: normal forms of subspace words and the rank formula; used in 5.2.
 - 4.1, 4.2: read maps of an interval system and their laws; used in 5.1, 5.2, 6.4 and 7.1.
@@ -903,9 +905,10 @@ Nearby objects. The tag functionals here are the two-sided functionals of Realis
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrations
 
 - 1.3: completeness of continuous rank lattices; used in 1.1, 1.3 and 5.1.
-- 3.1, 4.1, 4.2: L² filtrations, bivariate survival functions and joint rank measures; used in 1.3, 5.1, 5.2 and 7.2.
+- 3.1, 3.2, 4.1, 4.2: L² filtrations, their steps and the constants const_c, bivariate survival functions and joint rank measures; used in the Conventions, 1.3, 5.1, 5.2 and 7.2.
+- 7.1: the sup-convolution y ∗ y′ and its measure; used in (add) of 5.2 and the Conventions.
 - 7.2(a): convolution with constants; used in a Check of 5.2.
-- 9.2, 9.4: constructions in submodule systems and the normal form of generated families; used in 6.4.
+- 9.1, 9.2, 9.4: submodule systems, constructions in them and the normal form of generated families; used in the Conventions and 6.4.
 - 10.1–10.3, 12.3: measured and finite-mass systems, rank, distinguished lattices as continuous rank lattices and sub-quotients; used in 1.1, 1.3, 5.1, 5.2, 7.1 and 7.2.
 - 13.3: independent families; used in (prod) of 5.2 and in 6.4.
 
@@ -916,10 +919,17 @@ Nearby objects. The tag functionals here are the two-sided functionals of Realis
 
 ### From TauCetiRoadmap.EntropyProfilesAndGaussianModels
 
-- 1.1, 1.3, 2.1, 4.1–4.4: the binary alphabet, joins of coordinate partitions, renamings, paths, filtrations and their operations; used throughout, in 4.4 and 5.1.
+- 1.1–1.3, 2.1, 4.1–4.4: the binary alphabet, partitions and coordinate partitions, joins of coordinate partitions, renamings, paths, filtrations and their operations; used throughout, in 4.4 and 5.1.
+- 3.1, 5.1: the entropy H_I of a partition and the entropy profile of a filtration, on which profile pairings rest; used through the Conventions.
 - 5.3–5.6: profile pairings, the norm and the Gram formula; used in 4.4, 5.1, 6.1 and the Checks of 5.2.
+- 7.1: closed classes, rectangle products and independent classes; used through the clause (prod) of 5.2 in the companion Lean file.
 - 8.1–8.4, 9.1, 9.2, 9.6: column systems, row allocations, the column and prime-defect axioms, integrated column ranks, the column filtration and integrated column ranks as column functionals; used in Layers 7, 8 and 11.
+- 9.3: identity and one-row systems; used in Checks of Layer 7.
 - 10.1–10.3: the Gaussian chain law, Gaussian quadrant ranks and their consequences; used in 1.3, 5.2 and 11.1.
+
+### From TauCetiRoadmap.GaussianTailsAndOrthantProbabilities
+
+- 2.4: Sheppard's quadrant formula; used in a Check of 5.2 only.
 
 ## References
 
