@@ -43,18 +43,17 @@ Not statable at the pins:
 * the product-formula inequality (README 10.3). Its hypothesis, spreading (README 10.1), evaluates
   flats at the copies of `T` whose legs sit at the points `y_v + k_b`, and these points coincide
   for some shifts `k`. Evaluating a flat there needs the grouping of the legs at one point
-  (SpectralPointsOfPlacedTensors 1.1), which neither Mathlib nor Tau Ceti has; the companion file
-  of GaussianModelsFromPlanarPrices records the same lack for its 5.1 and 9.5.
+  (SpectralPointsOfPlacedTensors 1.1), which neither Mathlib nor Tau Ceti has.
 
 Conventions of the formal statements:
 
 * Submodule systems, measured, strict complete and finite-mass systems, column spans,
   label-increasing matrices and two-sided functionals restate, with the same bodies, the companion
   files of ContinuousRankLatticesAndFiltrations and RealisationOfMatrixRankFunctionals; L²
-  filtrations, convolution, constant filtrations, coordinate alphabets, partitions, paths,
-  filtrations on finite sets, common chains, renamings, profile pairings, distinguished
-  one-coordinate subspaces, rectangle products, independent families, the unit-column condition,
-  integrated column ranks and the Gaussian chain law restate the companion file of
+  filtrations, convolution, coordinate alphabets, partitions, paths, filtrations on finite sets,
+  common chains, renamings, profile pairings, distinguished one-coordinate subspaces, rectangle
+  products, independent families, the unit-column condition, integrated column ranks and the
+  Gaussian chain law restate the companion file of
   EntropyProfilesAndGaussianModels, since this file cannot import another roadmap.
 * The notions that EntropyProfilesAndGaussianModels and ContinuousRankLatticesAndFiltrations state
   in prose only are formalised here from that prose: the binary alphabet (1.1 there), transport of
@@ -105,11 +104,6 @@ structure IsSquareIntegrableFiltration {L : Type*} [CompleteLattice L] (val : L 
 `(x ∗ y)_c = ⨅_(c' < c) ⨆_b (x_b ⊓ y_(c' − b))`. -/
 def supConv {L : Type*} [CompleteLattice L] (x y : ℝ → L) : ℝ → L :=
   fun c => ⨅ c' ∈ Iio c, ⨆ b, x b ⊓ y (c' - b)
-
-/-- ContinuousRankLatticesAndFiltrations 3.2: the constant filtration `const_c`, which is `⊤` for
-`a ≤ c` and `⊥` for `a > c`. -/
-def constFiltration {L : Type*} [Lattice L] [BoundedOrder L] (c : ℝ) : ℝ → L :=
-  fun a => if a ≤ c then ⊤ else ⊥
 
 /-- ContinuousRankLatticesAndFiltrations, Conventions: a `κ × ι` matrix `t` over `R` acts on
 `W^ι` by `(t · x)_k = Σ_i t_(k i) • x_i`. -/
@@ -178,8 +172,9 @@ structure IsFiniteMassSystem {R : Type u} {W : Type v} [CommRing R] [AddCommGrou
   strict : ∀ {ι : Type} [Finite ι] {A B}, A ∈ D ι → B ∈ D ι → rel ι A B = 0 → A ≤ B
   mass_lt_top : rel Unit ⊤ ⊥ < ∞
 
-/-- README 1.1: a `κ × ι` matrix `t` is label-increasing from the labelling `a` of its columns to
-the labelling `b` of its rows if `t_(k i) ≠ 0` implies `a i ≤ b k`. -/
+/-- RealisationOfMatrixRankFunctionals 1.1: a `κ × ι` matrix `t` is label-increasing from the
+labelling `a` of its columns to the labelling `b` of its rows if `t_(k i) ≠ 0` implies
+`a i ≤ b k`. -/
 def IsLabelIncreasing {T : Type*} [Preorder T] {R : Type*} [Zero R] {ι κ : Type*} (a : ι → T)
     (b : κ → T) (t : Matrix κ ι R) : Prop :=
   ∀ k i, t k i ≠ 0 → a i ≤ b k
@@ -192,11 +187,12 @@ def colSpan {R W : Type*} [CommRing R] [AddCommGroup W] [Module R W] {ι κ : Ty
     (U : ι → Submodule R W) (v : Matrix κ ι R) : Submodule R (κ → W) :=
   ⨆ i, (U i).map (LinearMap.pi fun k => v k i • LinearMap.id)
 
-/-- README 7.1: a two-sided functional on preorders `(P, Q)` over `R` assigns `N b a m ∈ [0, ∞)`
-to every `κ × ι` matrix `m` with labellings `b : κ → Q` of its rows and `a : ι → P` of its
-columns, subject to (zero); (col) `N(b, a', tq) ≤ N(b, a, t)` for `q` label-increasing from `a'`
-to `a`; (row) `N(b', a, pt) ≤ N(b, a, t)` for `p` label-increasing from `b` to `b'`; and (block)
-additivity on block-diagonal and superadditivity on block upper-triangular matrices. -/
+/-- RealisationOfMatrixRankFunctionals 7.1: a two-sided functional on preorders `(P, Q)` over `R`
+assigns `N b a m ∈ [0, ∞)` to every `κ × ι` matrix `m` with labellings `b : κ → Q` of its rows
+and `a : ι → P` of its columns, subject to (zero); (col) `N(b, a', tq) ≤ N(b, a, t)` for `q`
+label-increasing from `a'` to `a`; (row) `N(b', a, pt) ≤ N(b, a, t)` for `p` label-increasing
+from `b` to `b'`; and (block) additivity on block-diagonal and superadditivity on block
+upper-triangular matrices. -/
 structure IsTwoSidedFunctional {R : Type u} [CommRing R] {P : Type v} {Q : Type w} [Preorder P]
     [Preorder Q] (N : ∀ {ι κ : Type}, (κ → Q) → (ι → P) → Matrix κ ι R → ℝ≥0) : Prop where
   apply_zero : ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (b : κ → Q) (a : ι → P),

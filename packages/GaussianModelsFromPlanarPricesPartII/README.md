@@ -1,11 +1,11 @@
 # Roadmap: gaussian models from planar prices, part II
 
-**Summary.** This roadmap continues GaussianModelsFromPlanarPrices, which ends with the Gaussian pair limit of planar product families, and builds from a flat a binary Gaussian model: a mass-one system over ℚ with a map from partition paths of the binary alphabet to its L² filtrations and a family of prime functionals, subject to renaming invariance, the Gaussian chain law, additivity and independence on disjoint coordinates, and the prime-defect axioms. A flat is a tensor valuation on the Euclidean plane whose pair distance is the Euclidean distance, and a tag functional assigns a nonnegative number to every matrix whose rows and columns carry labels with real heights. The exponential values of a flat on contractions of the planar families that encode paths converge, along the hyperfilter on ℕ, to a tag functional on paths, and the filtrations are read off its realisations; ℓ-adically smoothed values of the flat measure how cheaply a tensor splits into pieces divisible by powers of a prime ℓ.
+**Summary.** This roadmap continues GaussianModelsFromPlanarPrices, which ends with the Gaussian pair limit of planar product families, and builds from a flat a binary Gaussian model: a mass-one system over ℚ with a map from partition paths of the binary alphabet to its L² filtrations and a family of prime functionals, subject, on nonnegative filtrations, to renaming invariance, the Gaussian chain law, additivity and independence on disjoint coordinates, and the prime-defect axioms. A flat is a tensor valuation on the Euclidean plane whose pair distance is the Euclidean distance, and a tag functional assigns a nonnegative number to every matrix whose rows and columns carry labels with real heights. The exponential values of a flat on contractions of the planar families that encode paths converge, along the hyperfilter on ℕ, to a tag functional on paths, and the filtrations are read off its realisations; ℓ-adically smoothed values of the flat measure how cheaply a tensor splits into pieces divisible by powers of a prime ℓ.
 
 The headline theorems:
 
 - *Gaussian functionals.* Let N be a tag functional on a real inner product space E with the exponential shift law, log-convex in each extra row and column, with N(((ζ, 0)), ((ξ, 0)), (1)) = exp(‖ξ − ζ‖²/2). In every realisation of N, the step of the ray y ↦ y·ξ at level b, the meet over y ≥ 0 of the realising subspaces of the tags (y·ξ, −y·b) together with the base subspace, has relative size P(‖ξ‖Z ≥ b) over the base subspace, and the meet of the steps of two rays has the bivariate normal quadrant probability with the Gram matrix of the two directions.
-- *Realisation.* Every positively homogeneous flat over ℚ has a realisation: a mass-one system over ℚ with a map from paths of the binary alphabet to its L² filtrations that is renaming invariant, has the Gaussian chain law, sends sums on disjoint coordinates to box sums with independent steps, and whose integrated column ranks are the normalised limits of weighted type-class values of the flat at encoded tensors.
+- *Realisation.* Every positively homogeneous flat over ℚ has a realisation: a mass-one system over ℚ with a map from paths of the binary alphabet to its L² filtrations that, on nonnegative filtrations, is renaming invariant, has the Gaussian chain law, sends sums on disjoint coordinates to box sums with independent steps, and whose integrated column ranks are the normalised limits of weighted type-class values of the flat at encoded tensors.
 - *Product-formula inequality.* Let (𝒦, F) be a Liouville flat certificate, T a nonzero integral tensor at positions y, t a leg of T, A a set of letters of t containing every letter that t carries where T is nonzero, j ≥ 0, and G > 0 at least W(y), the first intrinsic volume of the convex hull of the positions. If, for some ε₀ > 0, every flat whose value at (T; y) is at least F(T; y) − ε₀ spreads (T; y) at the rate log card A − j, and the slices of T at the letters of t have ℓ¹ norm at most e^h, then Σ_(ℓ ∈ S) log ℓ·(F(T; y) − smoothed_ℓ(T)) ≤ h + j for every finite set S of primes, the smoothed values taken at the parameter G.
 - *Sandwich theorem.* Let M be a commutative monoid, q_ℓ (ℓ in a finite set L) subadditive functions on M with q_ℓ(a + a) = 2·q_ℓ(a), w_ℓ > 0, and B a submonoid of M × ℝ whose members (x, t) satisfy t ≤ Σ_ℓ w_ℓ·q_ℓ(x), such that every a has some d and r with (d, (Σ_ℓ w_ℓ)·r) ∈ B, q_ℓ(d) ≤ r and q_ℓ(d + u) ≤ q_ℓ(a + u) for all u and ℓ. Then there are additive Δ_ℓ that respect every comparison q_ℓ(a + u) ≤ q_ℓ(b + u) + c (for all u) as Δ_ℓ(a) ≤ Δ_ℓ(b) + c, and with t ≤ Σ_ℓ w_ℓ·Δ_ℓ(x) on B.
 - *Binary models.* A realisation of the flat of a Liouville flat certificate carries prime functionals with the prime-defect axioms, and is then a binary model. Since a certificate exists, a binary model exists.
@@ -29,7 +29,7 @@ Below, Layer 1 treats Euclidean Gaussian functionals and Gaussian charts, Layer 
 - **Units.** Logarithms are natural, tensor valuations are in nats (base Conventions), and ℓ-adic exponents enter smoothed values as plain integers: smoothed_ℓ(ℓT) = smoothed_ℓ(T) − 1, not − log ℓ (9.2). The weight log ℓ appears in the product-formula inequality (10.3), as in the prime-defect axioms of EntropyProfilesAndGaussianModels 8.4.
 - **Partial objects.** Infima, integrals and limits along filters are asserted to exist under the hypotheses stated. Ultralimits, enlargements and realisations are given by existence statements. A formalisation may give junk values elsewhere, and no statement depends on them.
 - **Routes.** Every route below is complete from Mathlib, the cited sections of the supplier roadmaps and earlier sections, except where a route names a step as outlined and as the source's: such a step is located in AAC26, at the file named, and the difficulty it carries is named there. The routes of 1.1, 1.2, 2.1, 3.1, 4.2, 5.1, 7.2, 8.2, 9.1, 9.2, 10.1, 11.2 and 11.3 are complete given the sections they cite; the other routes outline at least one step.
-- **Formal statements.** The companion Lean file states, against the pinned Mathlib and Tau Ceti and in the namespace of this roadmap, the tail and two-step laws of 1.3, the sandwich theorem of 3.2 and the existence of a binary model of 11.3; each declaration is named at its section. Its own definitions are those these statements need: tags `HeightTag` with their order, realisations `IsTwoSidedRealisation` (the conclusion of RealisationOfMatrixRankFunctionals 8.3 as a property), `IsEuclideanGaussianFunctional`, the Gaussian tail `gaussianTail`, steps of rays `IsRayStep`, `IsSubadditiveDoubling`, `LeWithin`, the model clauses `SatisfiesModelClauses` and binary models `IsBinaryModel`. It restates, with the same bodies, the definitions of the supplier roadmaps that these use: `matrixAct`, `IsSubmoduleSystem`, `IsMeasuredSystem`, `IsStrictCompleteSystem`, `IsFiniteMassSystem`, `IsLabelIncreasing`, `colSpan` and `IsTwoSidedFunctional` of ContinuousRankLatticesAndFiltrations and RealisationOfMatrixRankFunctionals; `IsSquareIntegrableFiltration`, `supConv`, `constFiltration`, `Alphabet` with `Alphabet.Space`, `Alphabet.Block`, `Alphabet.zeroExtend`, `Alphabet.agreeOn`, `Alphabet.agreeOff`, `Alphabet.fullEntropy`, `Alphabet.traceEntropy`, `Alphabet.IsPartitionFiltration`, `Alphabet.IsOnCommonChain`, `Alphabet.pathSum`, `Alphabet.IsRenamingOn`, `Alphabet.profileQuantile` and `Alphabet.profilePairing`, and `DistOneCoord`, `oneCoordRank`, `rectangleProduct`, `AreIndependentClasses`, `HasUnitColumns`, `colRankIntegral` and `Alphabet.IsGaussianOnChains` of EntropyProfilesAndGaussianModels. The notions that EntropyProfilesAndGaussianModels and ContinuousRankLatticesAndFiltrations state in prose only are formalised there from that prose: `Alphabet.binary`, `Alphabet.pathTransport`, `Alphabet.IsFiniteRenaming`, `Alphabet.IsFinitelySupported`, `Alphabet.IsNonnegFiltration`, `Alphabet.ColumnMap`, `Alphabet.IsAdmissibleSystem`, `upperBlockMatrix`, `columnScaled`, `Alphabet.SatisfiesColumnAxioms`, `IsRowAllocationOf`, `allocationEntropy`, `Alphabet.SatisfiesPrimeDefect`, `Alphabet.colRankMap`, `generatedFamily` and `Alphabet.stepSet`. The file does not state the realisation theorem 8.2, nor 11.1 and the first part of 11.2, whose datum is a realisation of a flat: the clause (link) of 8.1 evaluates the weighted type-class values of base 7.2 at encoded tensors, a supremum over the type classes of Kronecker powers, and neither Mathlib nor Tau Ceti splits the powers of a coordinate tensor into type classes or has the uniform dyadic samples of base 9.1. It does not state the product-formula inequality 10.3: spreading evaluates flats at copies whose legs coincide for some shifts, which needs the grouping of legs at one point, and neither library has it (the companion file of GaussianModelsFromPlanarPrices records the same for its 5.1 and 9.5). The other targets of this README are not restated there.
+- **Formal statements.** The companion Lean file states, against the pinned Mathlib and Tau Ceti and in the namespace of this roadmap, the tail and two-step laws of 1.3, the sandwich theorem of 3.2 and the existence of a binary model of 11.3; each declaration is named at its section. Its own definitions are those these statements need: tags `HeightTag` with their order, realisations `IsTwoSidedRealisation` (the conclusion of RealisationOfMatrixRankFunctionals 8.3 as a property), `IsEuclideanGaussianFunctional`, the Gaussian tail `gaussianTail`, steps of rays `IsRayStep`, `IsSubadditiveDoubling`, `LeWithin`, the model clauses `SatisfiesModelClauses` and binary models `IsBinaryModel`. It restates, with the same bodies, the definitions of the supplier roadmaps that these use: `matrixAct`, `IsSubmoduleSystem`, `IsMeasuredSystem`, `IsStrictCompleteSystem`, `IsFiniteMassSystem`, `IsLabelIncreasing`, `colSpan` and `IsTwoSidedFunctional` of ContinuousRankLatticesAndFiltrations and RealisationOfMatrixRankFunctionals; `IsSquareIntegrableFiltration`, `supConv`, `Alphabet` with `Alphabet.Space`, `Alphabet.Block`, `Alphabet.zeroExtend`, `Alphabet.agreeOn`, `Alphabet.agreeOff`, `Alphabet.fullEntropy`, `Alphabet.traceEntropy`, `Alphabet.IsPartitionFiltration`, `Alphabet.IsOnCommonChain`, `Alphabet.pathSum`, `Alphabet.IsRenamingOn`, `Alphabet.profileQuantile` and `Alphabet.profilePairing`, and `DistOneCoord`, `oneCoordRank`, `rectangleProduct`, `AreIndependentClasses`, `HasUnitColumns`, `colRankIntegral` and `Alphabet.IsGaussianOnChains` of EntropyProfilesAndGaussianModels. The notions that EntropyProfilesAndGaussianModels and ContinuousRankLatticesAndFiltrations state in prose only are formalised there from that prose: `Alphabet.binary`, `Alphabet.pathTransport`, `Alphabet.IsFiniteRenaming`, `Alphabet.IsFinitelySupported`, `Alphabet.IsNonnegFiltration`, `Alphabet.ColumnMap`, `Alphabet.IsAdmissibleSystem`, `upperBlockMatrix`, `columnScaled`, `Alphabet.SatisfiesColumnAxioms`, `IsRowAllocationOf`, `allocationEntropy`, `Alphabet.SatisfiesPrimeDefect`, `Alphabet.colRankMap`, `generatedFamily` and `Alphabet.stepSet`. The file does not state the realisation theorem 8.2, nor 11.1 and the first part of 11.2, whose datum is a realisation of a flat: the clause (link) of 8.1 evaluates the weighted type-class values of base 7.2 at encoded tensors, a supremum over the type classes of Kronecker powers, and neither Mathlib nor Tau Ceti splits the powers of a coordinate tensor into type classes or has the uniform dyadic samples of base 9.1. It does not state the product-formula inequality 10.3: spreading evaluates flats at copies whose legs coincide for some shifts, which needs the grouping of legs at one point (SpectralPointsOfPlacedTensors 1.1), and neither library has it. The other targets of this README are not restated there.
 - **Sources.** AAC26 locates statements, with these abbreviations under its folder projects/11-abc-roth-subspace-class-groups/src/: TF = P/Framework/GaussianModelRealization/TaggedFunctionalRealization, PT = P/Framework/GaussianModelRealization/PlanarTensorFamilies, FE = P/Framework/GaussianModelRealization/FlatEvaluations, GM = P/Framework/GaussianModelRealization/GaussianModels, CH = P/Framework/FlatPrimeFunctionals/ConvexHullPerimeters, PV = P/Framework/FlatPrimeFunctionals/PadicTensorValuations, UL = P/Framework/FlatPrimeFunctionals/UltrafilterLimits and GGE = P/GaussianGeometryExistence. The source states its results over ℚ. The terms flat, Liouville flat certificate and binary model are the source's; Euclidean Gaussian functional, Gaussian chart, limit functional, the model clauses, step-label and product enlargement, smoothed value and spreading are this roadmap's names for structures the source defines. Apart from the one-word clause labels, such as (move), (chain) and (agree), which are the source's, none of the source's identifiers is a name of this roadmap. The statements over every commutative ring in Layer 1, Layer 5, 6.1, 6.2, 6.4, 7.1 and 7.2, and over every field in Layer 4, are this roadmap's.
 
 ## Layer 1: Euclidean Gaussian functionals and Gaussian charts
@@ -588,7 +588,7 @@ Prove: every positively homogeneous flat over ℚ has a realisation.
 
 Locator: AAC26, FE/MoveHcolsMatrix.lean.
 
-*Needs:* 4.3, 4.4, 5.1, 5.2, 6.3, 6.4, 7.2, 7.3, 8.1; RealisationOfMatrixRankFunctionals 8.3; Mathlib `Filter.eventually_curry_iff`.
+*Needs:* 4.3, 4.4, 5.1, 5.2, 6.2, 6.3, 6.4, 7.2, 7.3, 8.1; RealisationOfMatrixRankFunctionals 8.3; Mathlib `Filter.eventually_curry_iff`.
 
 Route:
 
@@ -610,7 +610,7 @@ The realisation of the flat of an arithmetic geometric price (base 3.5); its ste
 
 ### Dependencies
 
-8.1 uses 5.2, 7.3, base 7.1–7.2 and 9.1–9.2, and EntropyProfilesAndGaussianModels 8.1 and 9.1. 8.2 uses 4.3, 4.4, 5.1, 5.2, 6.3, 6.4, 7.2, 7.3, 8.1 and RealisationOfMatrixRankFunctionals 8.3.
+8.1 uses 5.2, 7.3, base 7.1–7.2 and 9.1–9.2, and EntropyProfilesAndGaussianModels 8.1 and 9.1. 8.2 uses 4.3, 4.4, 5.1, 5.2, 6.2, 6.3, 6.4, 7.2, 7.3, 8.1 and RealisationOfMatrixRankFunctionals 8.3.
 
 ## Layer 9: ℓ-adically smoothed values
 
@@ -620,7 +620,7 @@ Throughout, val is a tensor valuation over ℚ on a set P (base 2.1), ℓ a prim
 
 Define, for a nonzero tensor T:
 
-- the soft value soft_ℓ(T), the infimum over decompositions T = Σ_(j < J) t_j into nonzero tensors of the format of T, with integers m_j such that every value of t_j has ℓ-adic absolute value at most ℓ^(−m_j), of G·log Σ_j exp((val(t_j; y) − m_j)/G);
+- the soft value soft_ℓ(T), the infimum over decompositions T = Σ_(j < J) t_j into nonzero tensors of the format of T, with integers m_j such that every value of t_j has ℓ-adic absolute value at most ℓ^(−m_j), of G·log Σ_j exp((val(t_j; y) − m_j)/G), the soft maximum of the numbers val(t_j; y) − m_j at scale 1/G (Tau Ceti `TauCeti.softMaximum`);
 - the regularised value reg_ℓ(T) = inf over n ≥ 1 of soft_ℓ(T^⊗n)/n;
 - equality products Z = ⊗_(i < k) Δ_(S_i)(n_i + 1), Kronecker products on V of equality tensors on subsets S_i ⊆ V with n_i + 1 letters (base 1.1); for k = 0, Z is the tensor 1 with one-letter alphabets;
 - the smoothed value smoothed_ℓ(T), the infimum over equality products Z of reg_ℓ(T ⊗ Z) − val(Z; y).
@@ -634,7 +634,7 @@ Prove, for nonzero T:
 
 Locator: AAC26, PV/SInfIntegral.lean (the definitions over ℚ).
 
-*Needs:* base 1.1, 2.1; Mathlib `padicNorm`, `padicValRat`, `padicValRat.mul`, `Nat.Prime`.
+*Needs:* base 1.1, 2.1; Mathlib `padicNorm`, `padicValRat`, `padicValRat.mul`, `Nat.Prime`; Tau Ceti `TauCeti.softMaximum`, `TauCeti.sup'_le_softMaximum`.
 
 Routes: (a) multiply every term of a decomposition by c, which shifts every m_j by v_ℓ(c) and keeps every value (base 2.1, API: val(c·t; y) = val(t; y)); for reg_ℓ use (c·T)^⊗n = c^n·T^⊗n, and for smoothed_ℓ use (c·T) ⊗ Z = c·(T ⊗ Z). (b) The lower bound: at a value T(x) with v_ℓ(T(x)) = ν_ℓ(T), T(x) = Σ_j t_j(x) forces min_j m_j ≤ ν_ℓ(T), and G·log Σ_j exp((val(t_j; y) − m_j)/G) ≥ max_j (−m_j), since val ≥ 0. The upper bound is the decomposition with one term t_0 = T and m_0 = ν_ℓ(T). For reg_ℓ, ν_ℓ(T^⊗n) = n·ν_ℓ(T) and val(T^⊗n; y) = n·val(T; y) (base 2.3(a)). (c) The integer restriction of a decomposition of T is a decomposition of S after dropping zero terms: integer matrices do not lower ℓ-adic valuations, val does not increase under restrictions (base 2.1, (mono)), and dropping terms lowers the soft maximum. For smoothed_ℓ use that S ⊗ Z is an integer restriction of T ⊗ Z. (d) The Kronecker products s_i ⊗ t_j of the terms of two decompositions decompose S ⊗ T with exponents m_i + m′_j, val is additive (base 2.1, (mul)), and the soft maximum of the sums is the sum of the soft maxima; for smoothed_ℓ, Z ⊗ Z′ is an equality product and val(Z ⊗ Z′; y) = val(Z; y) + val(Z′; y).
 
@@ -683,7 +683,7 @@ Scalars and their ℓ-adic exponents; integral tensors at one point.
 
 ### Dependencies
 
-9.1 uses base 1.1 and 2.1 and Mathlib's ℓ-adic valuations. 9.2 uses 9.1 and base 1.1 and 2.1. 9.3 uses 9.1, 9.2 and base 2.3 and 7.1.
+9.1 uses base 1.1 and 2.1, Mathlib's ℓ-adic valuations and Tau Ceti's soft maximum. 9.2 uses 9.1 and base 1.1 and 2.1. 9.3 uses 9.1, 9.2 and base 2.3 and 7.1.
 
 ## Layer 10: The product-formula inequality
 
@@ -695,7 +695,7 @@ Define: for a tensor T on legs V, a finite nonempty set B and k : B → ℝ², t
 
 Prove: every flat spreads every labelled tensor at rate 0, and spreading at rate c implies spreading at every rate c′ ≤ c.
 
-Locator: AAC26, CH/EquivPermRangeChainData.lean (the copy over a set of shifts and the spreading condition), PV/LogCard.lean.
+Locator: AAC26, CH/EquivPermRangeChainData.lean (the copy over a set of shifts and the spreading condition). The two facts proved here, spreading at rate 0 and the monotonicity in the rate, are this roadmap's, by the route below.
 
 *Needs:* base 1.1, 2.1, 3.1, 4.2, 4.3.
 
@@ -712,9 +712,9 @@ Prove: let (𝒦, F) be a Liouville flat certificate (base 6.2), V nonempty, y :
 
 Locator: AAC26, PV/VleftIdentityLeRfl.lean, PV/PosNode.lean.
 
-*Needs:* 9.1; base 3.1, 3.2, 4.3, 6.1–6.3, 8.4(b).
+*Needs:* 9.1; base 2.3(f), 3.1, 3.2, 4.3, 6.1–6.3, 8.4(b).
 
-Route: suppose reg_ℓ(Z) < F(Z; y). A decomposition of a power Z^⊗n with small soft value splits into the terms divisible by a high power of ℓ and the rest; the rest is an integral approximation of Z^⊗n at the prime ℓ, congruent modulo that power, whose value under F is bounded through the sum law (base 8.4(b), 2.3(f)). These give S-adic approximations (base 6.1) with S = {ℓ}, and near-minimality (base 6.3(b)), the compactness of base 6.3(a) and the Liouville clause (v) of base 6.2 contradict them. Route detail: the construction of the approximations and the contradiction are the source's (PV/VleftIdentityLeRfl.lean, PV/PosNode.lean) and are outlined here; it is the case of the one-letter tensor and S = {ℓ} of the argument of 10.3.
+Route: suppose reg_ℓ(Z) < F(Z; y). A decomposition of a power Z^⊗n with small soft value splits into the terms divisible by a high power of ℓ and the rest; the rest is an integral approximation of Z^⊗n at the prime ℓ, congruent modulo that power, whose value under F is bounded through the ordinary-sum law (base 2.3(f)), the values of the equality tensors being those of base 8.4(b). These give S-adic approximations (base 6.1) with S = {ℓ}, and near-minimality (base 6.3(b)), the compactness of base 6.3(a) and the Liouville clause (v) of base 6.2 contradict them. Route detail: the construction of the approximations and the contradiction are the source's (PV/VleftIdentityLeRfl.lean, PV/PosNode.lean) and are outlined here; it is the case of the one-letter tensor and S = {ℓ} of the argument of 10.3.
 
 **Checks.**
 
@@ -732,13 +732,13 @@ Then for every finite set S of primes, Σ_(ℓ ∈ S) log ℓ·(F(T; y) − smoo
 
 Locator: AAC26, PV/VleftIdentityLeRfl.lean, PV/LogBound.lean, PV/OrdPsum.lean, PV/LogCard.lean and PV/DetGtFromBlocks.lean (the steps of the argument), CH/EquivPermRangeChainData.lean (spreading and the equivalent causal tensor).
 
-*Needs:* 9.2, 10.1, 10.2; base 3.1, 3.2, 4.3, 6.1–6.3, 8.4(b).
+*Needs:* 9.2, 10.1, 10.2; base 2.3(f), 3.1, 3.2, 4.3, 6.1–6.3, 8.4(b).
 
 Route:
 
 1. *Near-optimal equality products.* By 10.2 the smoothed values are finite (9.2). For each ℓ ∈ S choose an equality product Z_ℓ near the infimum defining smoothed_ℓ(T), and merge the Z_ℓ into one.
 2. *A causal tensor.* Pass to an equivalent tensor of causal ℓ¹ height h that spreads at the given rate.
-3. *The key lemma.* Bound the defects F(T; y) − smoothed_ℓ(T), weighted by log ℓ, by contradiction: near-minimality (base 6.3(b)), tile tensors, the compactness of base 6.3(a) and the Liouville clause (v) of base 6.2, with S-adic approximations (base 6.1) built from the decompositions near the regularised values.
+3. *The key lemma.* Bound the defects F(T; y) − smoothed_ℓ(T), weighted by log ℓ, by contradiction: near-minimality (base 6.3(b)), tile tensors, the compactness of base 6.3(a) and the Liouville clause (v) of base 6.2, with S-adic approximations (base 6.1) built from the decompositions near the regularised values, their values bounded through the ordinary-sum law (base 2.3(f)).
 
 Route detail: the tile construction, the existence of the near-optimal equality products and approximations, the equivalence with a causal tensor and the merging of the Z_ℓ are the source's (the files named in the locator) and are outlined here.
 
@@ -753,13 +753,13 @@ Integers as one-letter tensors, where the inequality is the product formula; one
 
 ### Dependencies
 
-10.1 uses base 1.1, 2.1, 3.1, 4.2 and 4.3. 10.2 uses 9.1 and base 3.1, 3.2, 4.3, 6.1–6.3 and 8.4. 10.3 uses 9.2, 10.1, 10.2 and base 3.1, 3.2, 4.3, 6.1–6.3 and 8.4.
+10.1 uses base 1.1, 2.1, 3.1, 4.2 and 4.3. 10.2 uses 9.1 and base 2.3(f), 3.1, 3.2, 4.3, 6.1–6.3 and 8.4. 10.3 uses 9.2, 10.1, 10.2 and base 2.3(f), 3.1, 3.2, 4.3, 6.1–6.3 and 8.4.
 
 ## Layer 11: Prime functionals and the binary Gaussian model
 
 ### 11.1 Prime functionals of a realisation of a certificate's flat
 
-Prove: let (𝒦, F) be a Liouville flat certificate and (M, Θ) a realisation of F (8.1); F is positively homogeneous by the clauses (i) and (ii) of base 6.2, so a realisation exists (8.2). Then there are column functionals Δ = (Δ_ℓ)_(ℓ ∈ ℕ) with PD(nonnegative filtrations, icr_Θ, Δ), the prime-defect axioms of EntropyProfilesAndGaussianModels 8.4.
+Prove: let (𝒦, F) be a Liouville flat certificate and (M, Θ) a realisation of F (8.1); F is positively homogeneous by the clauses (ii) and (iii) of base 6.2, so a realisation exists (8.2). Then there are column functionals Δ = (Δ_ℓ)_(ℓ ∈ ℕ) with PD(nonnegative filtrations, icr_Θ, Δ), the prime-defect axioms of EntropyProfilesAndGaussianModels 8.4.
 
 Locator: AAC26, UL/ExistsPrimeFunctionalsOfFlatRealization.lean (the statement), UL/ExistsUltrafilterMatrix.lean, UL/FlatIdentity.lean, UL/Matrix.lean, UL/UltrafilterFlat.lean, UL/ExistsLogLogPos.lean, UL/Below.lean, UL/SValid.lean, UL/MonoHs.lean and PV/InlInrIdentity.lean (the steps).
 
@@ -794,7 +794,7 @@ Locator: AAC26, GM/BinaryGaussianModel.lean (binary models as a structure); UL/E
 
 *Needs:* 5.2, 8.1, 8.2, 11.1; base 6.2; EntropyProfilesAndGaussianModels 8.1, 8.4, 9.1.
 
-Route: the first four clauses are those of the realisation (8.1), and (prime defect) is 11.1. For the consequence, F is positively homogeneous (base 6.2, (i) and (ii)), 8.2 gives a realisation, and 11.1 the prime functionals.
+Route: the first four clauses are those of the realisation (8.1), and (prime defect) is 11.1. For the consequence, F is positively homogeneous (base 6.2, (ii) and (iii)), 8.2 gives a realisation, and 11.1 the prime functionals.
 
 **Checks.**
 
@@ -877,6 +877,7 @@ Nearby objects. The tag functionals here are the two-sided functionals of Realis
 
 - `InformationTheory/LabelEntropy.lean`: `TauCeti.labelEntropy`, the entropy H_I of EntropyProfilesAndGaussianModels 3.1, through the profile pairings of the Gaussian chain law in the model clauses (5.2, 11.2).
 - Through GaussianModelsFromPlanarPrices, `TauCeti.CoordTensor` carries the tensors.
+- `Analysis/SpecialFunctions/Log/SoftMaximum.lean`: `TauCeti.softMaximum`, which at scale 1/G is the quantity G·log Σ_j exp(x_j/G) of the soft values (9.1), and `TauCeti.sup'_le_softMaximum`: at positive scale the soft maximum is at least the largest x_j (the lower bound of 9.1(b)).
 
 ### From TauCetiRoadmap.GaussianModelsFromPlanarPrices
 
@@ -886,7 +887,7 @@ Nearby objects. The tag functionals here are the two-sided functionals of Realis
 - 4.2, 4.3: translation invariance of flats and the shared bit W of a flat; used in 10.1–10.3 and 11.1.
 - 6.1, 6.2, 6.3, 6.5: S-adic approximations, Liouville flat certificates with the clauses (i)–(v), near-minimality and the existence of a certificate; used in 10.2, 10.3, 11.1–11.3.
 - 7.1, 7.2, 7.4: leg valuations, weighted type-class values Ψ_φ, placed weighted tensors, Φ_F and e_G; used in Layers 4, 7, 9 and 11.
-- 8.1–8.6: local restriction, planar tensor families, contractions, products and labels, the sum, copying and block bounds, log-convexity and symmetries; used in Layer 4, 6.3 and 7.3.
+- 8.1–8.6: local restriction, planar tensor families, contractions, products and labels, the sum, copying and block bounds, log-convexity and symmetries; used in Layer 4, 6.3 and 7.3, and the values of equality tensors (8.4(b)) in 10.2 and 10.3.
 - 9.1–9.5: uniform dyadic samples and λ_j, the family of a path at stage j and its cost, product families and the product decomposition of samples, the exact value of pair contractions and the Gaussian pair limit; used in Layer 4, 6.3, 7.3 and 8.1.
 
 ### From TauCetiRoadmap.RealisationOfMatrixRankFunctionals
