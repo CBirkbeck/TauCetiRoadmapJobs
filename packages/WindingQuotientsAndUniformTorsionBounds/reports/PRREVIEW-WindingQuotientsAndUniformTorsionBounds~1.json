@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WindingQuotientsAndUniformTorsionBounds~1",
+  "head": "8c84dc335a6f3686526cc097a9579cc0aa58495a",
+  "pr": 7206,
+  "folder": "WindingQuotientsAndUniformTorsionBounds",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Sample: 0.2, 0.4, 1.4, 2.4, 3.2, 3.3, 3.4, 4.1, 4.2, 4.4, 4.5, 4.6, 5.5, 6.1, 6.2 checked against DKSS (arXiv v2), Parent 1999 (arXiv), Parent 2000 (Numdam), Merel 1996 (author page), Kamienny-Mazur (Numdam), Abramovich (arXiv), Milne JV (author page); Rebolledo not legally readable. Depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; one TeX hit set aside as a false positive (code span across a line break). Computations: Prop 6.11 vs chord+Merel formula, Merel Lemme 3, Lemma 6.7, Oesterle table for all u (minimal primes), all 87 rank claims of 5.3, 5.4 polynomials, interval brute force, dyadic Kloosterman bound k<=14. Findings: false Check on IsElliptic (6.5); three false arithmetic sentences (4.4 Check, 4.5 Check, 6.3 proof).",
+  "text": "ecaf1b70a6a7ea1b",
+  "supplier_gaps": "add"
+ }
+}
