@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialsOverFiniteFields~6",
+  "head": "4f5790e376867567bbfc15b8b6533e1f9dcfdcf2",
+  "pr": 7019,
+  "folder": "PolynomialsOverFiniteFields",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 16 changed lines since cb36662. Head unchanged since the previous review; all checks rerun. The three library declarations of the changed 3.3 Needs line opened at the pins with #check; the route step of 3.3 elaborated from map_dickson and dickson_one_eval_add; Dickson criterion recomputed over F2, F3, F5 with k = 0 and a = 0 controls; record kept (no layer or item removed); dependency check 0 problems; Suggested.lean elaborates with 37 sorry warnings only; two automatic checks set aside as false positives; Lidl-Niederreiter not readable (paywalled), seeded sample outside the changed text not re-read.",
+  "text": "893daed5445b8d97",
+  "supplier_gaps": "add"
+ }
+}
