@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteGroupDoubleSubcategories~3",
+  "head": "277de91f7cfd7ad50c04eecaf5ed4906dd2641e1",
+  "pr": 6847,
+  "folder": "FiniteGroupDoubleSubcategories",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 7,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (mainstream; NNW in IMRN 2009 verified in Crossref). All 15 sampled targets and the remaining 11 sections checked against Naidu-Nikshych-Witherspoon arXiv v2 (60 locators: 53 NNW, 2 Zhou, 5 Gelaki-Nikshych; TeX labels resolved to theorem numbers). Adversarial table with computed values (C2 twisted and ordinary, C3, S3, D4, Q8, Rep(Z/4)). 38 supplier citations resolved on main or at the open revision of BraidedFusionAndModularData; one finding: the double-centralizer theorem and dimension formula are cited to sections that do not state them. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry only; one-tactic probe closes inverse_transpose_involutive by simp. EGNO not read (no layer statement cited to it).",
+  "text": "ec9883e5782261e9",
+  "supplier_gaps": "add"
+ }
+}
