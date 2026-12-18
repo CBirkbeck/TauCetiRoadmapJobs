@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PseudoIsotopy~1",
+  "head": "2d449bbc60070747009aec99267fd34c0cb7ac5e",
+  "pr": 7162,
+  "folder": "PseudoIsotopy",
+  "date": "2026-12-18",
+  "findings": 11,
+  "blocking": 11,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "Full review. Scope passes (Cerf, Publ. IHES 39, 1970; Hatcher-Wagoner, Asterisque 6, 1973; Igusa, LNM 1046, 1984; no author match). Seeded sample: all 14 sections checked against the Cerf and Hatcher-Wagoner numdam scans and Singh arXiv:2111.15658v3 (about 62 locators); Igusa 1984 not readable (no legal source). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with only sorry; #check of both declarations matches the README; probes show the disc corollary is statable at the pins and the boundary product manifold instance exists. Findings: Wh1+ definition (P1), Cerf Theoreme 1 misstated (P1), Probable Theorem 4.1, HW Lemma 1.1, Theoreme 2 hypotheses, Corollaire 2 3rd clause, two false Checks, K2(Z) supplier drift (owner K2SymbolsBrauer 12.10), disc corollary absent from Suggested.lean, chi and realisation map unprovided (P2).",
+  "text": "8e6d72a4fc39d793",
+  "supplier_gaps": "add"
+ }
+}
