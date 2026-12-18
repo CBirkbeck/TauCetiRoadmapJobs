@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MotivicEtaleKTheory~5",
+  "head": "30b2650208eae44b5343f4d5c4ce4d4b96cdeff5",
+  "pr": 7211,
+  "folder": "MotivicEtaleKTheory",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since f50dae0. The one rewritten ownership sentence in Scope and ownership was checked against KTheoryFiniteLocalFields 3.0-3.0b and NormResidueIsomorphism 7.3-7.4 at this head. Two small corrections on that sentence: 'field diagonal' clashes with the 6.10 Chern map of the same name, and KTheoryFiniteLocalFields 3.0b is omitted; the description line for this roadmap follows from the second. The passages citing KTheoryFiniteLocalFields 3.0a and SchemeKTheoryOperations 6.9, both revised by this pull request, were checked and all hold. Seeded sample: no target lies in the changed text; its supplier citations were rechecked and two locators spot-checked. Two untouched-text corrections for a separate pull request: the inherited supplier gaps and the extraction line-number locators. Dependency check: 0 problems. Gate: all checks pass; the flags on the pull request's fourteen other folders were set aside as false positives. Suggested.lean elaborates cleanly, with no declarations. Overlap check against Polylogarithms, SchemeKTheoryOperations and MotivesAndAlgebraicCycles: nothing shared.",
+  "text": "531769e0d72196b1",
+  "supplier_gaps": "add"
+ }
+}
