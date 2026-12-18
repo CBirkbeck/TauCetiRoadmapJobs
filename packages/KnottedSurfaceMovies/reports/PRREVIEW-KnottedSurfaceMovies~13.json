@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KnottedSurfaceMovies~13",
+  "head": "da62248b27ee5ea9af635e8c48988495bbc6cefa",
+  "pr": 7143,
+  "folder": "KnottedSurfaceMovies",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 13 changed lines since a97f99c: the route added to 4.2 for the 'if' half of completeness (checked on a Reidemeister-only schema and on Jacobsson's move 9, Euler counts 0 on both sides; extension by the identity; reduction of interchanges and planar-isotopy relations to the relations of 2.4) and the parenthesis added to 4.5 (two-circle revolving loop, disc against plane). Previous report had no finding; of its five small corrections and one note, four are repaired and two carried (C03, N01). Title and description read against this head and against the head of #7229: one omission (KhovanovHomology 7.6 now needs 4.2), also missing from this README's consumer lines. Of the seeded sample only 4.2 and 4.5 changed, with no new locator. Automatic checks all passed; dependency check 0 problems; section check 0 cycles; Suggested.lean unchanged and elaborates with no warning.",
+  "text": "71d2f7369b28a838",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "da62248b27ee5ea9af635e8c48988495bbc6cefa",
+   "head": "ff7e29e44c46375c95555727215f854e6e569000",
+   "findings": 3,
+   "lines": 9,
+   "folders": [
+    "KnottedSurfaceMovies"
+   ],
+   "corrections": true,
+   "onto": "bd9167a79abedbd539430732c836fde88efd5c68"
+  },
+  "rewrote": {
+   "from": "3845328ed9882cd8",
+   "to": "71d2f7369b28a838"
+  }
+ }
+}
