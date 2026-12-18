@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantGlNLinkHomology~16",
+  "head": "cd2ae56150c2544a51e416190d72316bdbc3a946",
+  "pr": 7156,
+  "folder": "EquivariantGlNLinkHomology",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since 84200f8. Checked the one added clause of the Layer 7 opening against GeometricTopology §6.6 at this head (axioms, Milnor theorem, consequences; values computed on T(2,3), T(2,5), T(3,4), T(3,7), 10_139) and against the normalization of §7.2; the affected Summary and ownership passages; the two cross-roadmap citations of the changed sentence; the overlaps with the two open pull requests that change this folder (both merge cleanly, the LinkDiagrams extraction rewrites its own dropped ids here). Dependency check 0 problems, automatic checks all passed, Suggested.lean elaborates with sorry warnings only. Sampled targets outside Layer 7 lie in untouched text and were not reopened. One format note (ownership list does not name GeometricTopology), carried from the previous review of the same head.",
+  "text": "1dfa16b7bf84f010",
+  "supplier_gaps": "add"
+ }
+}
