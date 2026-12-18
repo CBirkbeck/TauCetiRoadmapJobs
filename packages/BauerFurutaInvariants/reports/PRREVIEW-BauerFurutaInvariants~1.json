@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BauerFurutaInvariants~1",
+  "head": "8e9b8ed7f37f9aaf6e253b41600cf793aade339e",
+  "pr": 7220,
+  "folder": "BauerFurutaInvariants",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "Full review. Scope passes (Bauer-Furuta Invent. Math. 155, Furuta MRL 8, Bryan MRL 5, Kuiper Topology 3; venues via Crossref; no source by the PR author). Seeded sample 1.1-4.4 checked: BF04 (arXiv v1) Lemmas 2.2, 2.3, 2.5, Thm 2.6, Thm 1.1, Prop 3.1, Cor 3.2, Prop 3.3, Lemma 3.8, Cor 3.9, section 3; Bryan Thm 1.1, Thm 3.1, Thm 3.3, section 3.4; Furuta-Kametani Cor 3 and section 10. Furuta 2001 unreadable (publisher 403), Kuiper paywalled. Findings: stabilisation bijection of 1.3 false without a universe hypothesis (G = Z/2 counterexample); equivariant real K-theory and the real representation ring unowned (TopologicalKTheory T6 is complex); Layer 2 Dependencies cites SeibergWittenTheory sections without the roadmap's name. Automatic checks: Suggested.lean elaborates with only sorry warnings; one-tactic probe closes nothing; candidate-order depcheck 0 problems; section-cycle check clean; gate FAIL lines (sibling folders of the PR, merge-order file, TeX inside code) set aside as false positives. Two-way citation with FourManifolds 5.4 left to the human reviewers.",
+  "text": "babaf5e78e110c9f",
+  "supplier_gaps": "add"
+ }
+}
