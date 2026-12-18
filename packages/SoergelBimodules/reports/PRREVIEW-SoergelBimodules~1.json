@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SoergelBimodules~1",
+  "head": "e2a5444421a1bc4b40d16fc560b5aa9eabe7a089",
+  "pr": 7172,
+  "folder": "SoergelBimodules",
+  "date": "2026-12-18",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample of 15 targets checked against the arXiv texts of EW-SC, EW-Hodge, Hazi (v1-v3), Soergel, Elias-Khovanov, Elias-Krasner, Hogancamp, Jensen, Jensen-Williamson, Khovanov, Krasner, Libedinsky-Williamson, Rouquier and Elias (about 70 locators). Hazi's published BLMS version could not be read. Suggested.lean elaborates at the pins with only sorry warnings (14 declarations); one-tactic probes run on a scratch copy. Dependency check: 42 roadmaps, 139 edges, 0 problems. Demazure braid-relation ratios computed for four m=3 Cartan pairs; Layer 6 identities evaluated exactly. 18 supplier citations resolved. Automatic checks: the PR-number scanner hit is real (format note); the bare import Mathlib note is not a finding.",
+  "text": "94a7df261738fc12",
+  "supplier_gaps": "add"
+ }
+}
