@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-SpectralPointsOfPlacedTensors~4",
+  "head": "811058e5a67a4b01d1a2d14053c3059eb5123790",
+  "pr": 6836,
+  "folder": "SpectralPointsOfPlacedTensors",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 66 changed lines since 4b144f0: the diff only adds section signs to supplier citations (the README is identical once the signs are removed) and nothing changed outside the folder. The previous reports carry no Scope line, so step 0 was made in full and stopped the review: the upper price (6.1, 6.4, 6.5) and the four-point criterion (9.2), two headline targets and a central notion, cite no source (README Conventions, Sources) and were not found in OAI26 or the fetched OAI26lib file, so maintainers' decision 1 does not cover them. No other step was done; the automatic checks had all passed.",
+  "text": "f1914e118d00ac25",
+  "supplier_gaps": "add"
+ }
+}
