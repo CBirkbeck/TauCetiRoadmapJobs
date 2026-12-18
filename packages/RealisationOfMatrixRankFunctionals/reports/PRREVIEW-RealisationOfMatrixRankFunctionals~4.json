@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealisationOfMatrixRankFunctionals~4",
+  "head": "dda98bc51170a7a4754164903ade49ea1e3dc15e",
+  "pr": 7014,
+  "folder": "RealisationOfMatrixRankFunctionals",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 130 changed lines since e4af498: the diff only inserts section signs before citations of ContinuousRankLatticesAndFiltrations (65 lines, read word by word; none falls on this roadmap's own sections); all 12 cited supplier sections opened at the supplier's open head and each states what is used (55-row citation table); four cited statements recomputed on instances; title and description still agree with the head; automatic checks all passed; Suggested.lean elaborates with seven sorry warnings only; dependency check 0 problems; no overlaps. Previous format note N01 carried; scope line rewritten in the third form under maintainers' decision 1 (AAC26).",
+  "text": "bd2ce3ec69740e7e",
+  "supplier_gaps": "add"
+ }
+}
