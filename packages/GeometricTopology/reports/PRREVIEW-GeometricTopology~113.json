@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~113",
+  "head": "cd2ae56150c2544a51e416190d72316bdbc3a946",
+  "pr": 7156,
+  "folder": "GeometricTopology",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 177 changed lines since 84200f8. Checked the new §6.6 in full (slice-torus definition, cobordism distance = slice genus, Milnor theorem from a sharp slice bound, Livingston/Lewark consequences, both Checks with computed values) and the rewritten 4.8.3, 6.5 Check, Downstream consumers and Scope sentences; 14 locators of Livingston (Geom. Topol. 8, 2004) and Lewark (arXiv 1310.3100v3) checked against the text; Tau Ceti torusKnot, sliceGenus, cobordismDistance, unknot, BraidWord.closure opened at the pin; Suggested.lean elaborates (exit 0, only sorry warnings), one-tactic probe closes nothing; depcheck 0 problems; worker's automatic checks all passed, one inherited gap (C04). Sample: no sampled target lies in a changed passage; 4.11 read as the in-roadmap supplier of 6.6. Previous review on file concerned another pull request's sections, absent here. Ownership overlap with open GlNLinkHomologyFunctoriality §9.3 noted (C01): GeometricTopology §6.6 is the earlier owner.",
+  "text": "aa0f9e0247136d8a",
+  "supplier_gaps": "add"
+ }
+}
