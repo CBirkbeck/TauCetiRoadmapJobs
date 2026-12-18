@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LatticeSystemsWithRealScalingAndPlaces~5",
+  "head": "6b5aa90e85cef4be010b87357ea6a68ee8314a88",
+  "pr": 7030,
+  "folder": "LatticeSystemsWithRealScalingAndPlaces",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review of the head after a form-only change (section signs on cross-roadmap citations). Seeded sample of 15 sections checked against 18 files of AAC26 (2.4 has no source; checked against the supplier's 3.1 and 5.1); 66 supplier citations resolved (63 in ContinuousRankLatticesAndFiltrations at head 6bd1b31, 3 in CATZeroSpaces on main); 10 Tau Ceti and 12 Mathlib declarations opened at the pins; adversarial table of 26 rows with computed values; elaboration exit 0 with sorry the only warning (17); one-tactic probe closes 0 of 17; dependency check 0 problems; automatic checks all passed; no change outside the folder. Scope line in the second form (the finite-length headline has no source); a maintainer has ruled the pull request in scope. One small correction (Downstream consumers says no consumer is stated; EntropyProfilesAndGaussianModelsPartII is), one format note (Needs line of 5.4 lacks 3.2).",
+  "text": "1f2c468a2d706856",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6b5aa90e85cef4be010b87357ea6a68ee8314a88",
+   "head": "48696c9f035e1635192626a609dfafb1ad4981bc",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "LatticeSystemsWithRealScalingAndPlaces"
+   ],
+   "corrections": true
+  }
+ }
+}
