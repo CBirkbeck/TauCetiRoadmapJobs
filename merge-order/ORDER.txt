@@ -502,3 +502,4 @@ EntropyProfilesAndGaussianModels
 GaussianModelsFromPlanarPrices
 EntropyProfilesAndGaussianModelsPartII
 RealisationOfMatrixRankFunctionalsPartII
+ArithmeticGaussianGeometries
