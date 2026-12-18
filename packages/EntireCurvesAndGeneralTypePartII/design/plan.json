@@ -1,0 +1,1356 @@
+{
+ "roadmap": "EntireCurvesAndGeneralTypePartII",
+ "title": "Entire curves and general type, part II",
+ "parent": "EntireCurvesAndGeneralType",
+ "summary": "On a smooth cone with a curvature field: function theory on the closed disc (small-energy bound for the logarithmic derivative in any complex normed space, Bezout identities, idempotent and positive definite matrix functions on the circle), discs with frames and their normalisation; supersolutions at a level with the derivative bound and the envelope condition at a point, the adapted metric and boundary frames; extremal discs for J_eps; deformations and second variations; and the supersolution bound phi(x) >= -D.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "7",
+   "title": "Holomorphic discs and their energy",
+   "targets": [
+    {
+     "id": "7.a",
+     "kind": "definition",
+     "name": "discDirichletClass",
+     "statement": "For a finite-dimensional complex normed space V: D(V) is the set of f : C -> V continuous on the closed unit disc, holomorphic on the open disc, with integral over the disc of ||f'||^2 finite; for real T, A_T(V) is the set of f holomorphic near the closed disc with sup-norm (max modulus of a coordinate) at most T on the closed disc and integral of ||f'||_inf^2 over the disc at most T (empty for T < 0).",
+     "hypotheses": [
+      "V finite-dimensional complex normed space",
+      "T real"
+     ],
+     "prerequisites": [
+      "tauceti:TauCeti.discAlgebra",
+      "tauceti:TauCeti.mem_discAlgebra_iff",
+      "mathlib:MeasureTheory.IntegrableOn",
+      "mathlib:Matrix.adjugate",
+      "mathlib:Matrix.mul_adjugate",
+      "mathlib:IsCompact.uniformContinuousOn_of_continuous"
+     ],
+     "api": [
+      {
+       "name": "mul_mem",
+       "role": "algebra",
+       "statement": "D is closed under sums, products and constants, with the product-rule energy bound."
+      },
+      {
+       "name": "inv_mem",
+       "role": "inverse-closed",
+       "statement": "f in D(C) without zero on the closed disc has 1/f in D(C); a matrix function in D with invertible values has its inverse in D."
+      },
+      {
+       "name": "dilate_mem",
+       "role": "dilation",
+       "statement": "f_r in D for 0 <= r <= 1 with energy at most that of f; f_r in A_T for r < 1 with T independent of r; r -> f_r continuous in the sup norm."
+      },
+      {
+       "name": "boundedClass_subset",
+       "role": "inclusion",
+       "statement": "A_T(V) is contained in D(V) and increases with T."
+      },
+      {
+       "name": "toDiscAlgebra",
+       "role": "comparison",
+       "statement": "Restriction to the closed disc embeds D(C) as a subalgebra of TauCeti.discAlgebra 0 1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "pow_mem_boundedClass",
+       "kind": "computation",
+       "statement": "z^k has energy pi*k, so lies in A_T exactly for T >= max(1, pi*k)."
+      },
+      {
+       "name": "norm_convention",
+       "kind": "non-example",
+       "statement": "(z, z) has sup-norm energy pi but Euclidean energy 2*pi; it lies in A_pi."
+      },
+      {
+       "name": "lacunary_not_mem",
+       "kind": "non-example",
+       "statement": "sum_j z^(2^j)/j^2 lies in the disc algebra but has infinite energy pi*sum 2^j/j^4, so is not in D(C)."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Cone.lean, the two classes of maps on the closed disc"
+     }
+    },
+    {
+     "id": "7.33",
+     "kind": "theorem",
+     "name": "sq_norm_deriv_div_le_of_discEnergy_le",
+     "statement": "For every L >= 0 there is c(L) > 0 such that for every complex normed space V, a in C, s > 0 and X holomorphic on B(a, s) with values in V minus {0} and E(X; B(a,s)) = integral of ||X'||^2/||X||^2 over B(a,s) at most L: s^2*||X'(a)||^2/||X(a)||^2 <= c(L)*E(X; B(a,s)); c(L) = 2*pi*4^(k+2)/(k log 2) with k the least integer >= 1 with k log 2 >= 32*pi*L.",
+     "hypotheses": [
+      "L >= 0",
+      "V complex normed space",
+      "s > 0",
+      "X holomorphic on B(a, s), nowhere zero there",
+      "E(X; B(a,s)) <= L"
+     ],
+     "prerequisites": [
+      "mathlib:exists_dual_vector",
+      "mathlib:Complex.norm_deriv_le_of_forall_mem_sphere_norm_le",
+      "mathlib:DiffContOnCl.circleAverage",
+      "mathlib:integral_comp_polarCoord_symm",
+      "mathlib:MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "conic_disc",
+       "kind": "computation",
+       "statement": "X = (1, z) in C^2: E = pi log 2, left side 1, and c(L) >= 2*pi*64/log 2 for every L."
+      },
+      {
+       "name": "constant_grows",
+       "kind": "non-example",
+       "statement": "X_R = (1, Rz): E = pi log(1 + R^2), left side R^2; the ratio is unbounded, so no constant independent of L works."
+      },
+      {
+       "name": "degenerate_constant",
+       "kind": "degenerate",
+       "statement": "A constant X gives 0 on both sides; X -> lambda X changes neither side."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 33 (constant depending on N and L there); proof AH/AnalyticStepProofs/LogLogPos.lean"
+     }
+    },
+    {
+     "id": "7.35",
+     "kind": "theorem",
+     "name": "exists_sum_mul_eq_one_of_dirichletClass",
+     "statement": "(i) Finitely many elements of TauCeti.discAlgebra 0 1 with no common zero on the closed disc generate the unit ideal. (ii) If f in D(C^m) has f(z) != 0 for every z in the closed disc, there is g in D(C^m) with sum_i g_i f_i = 1 on the closed disc.",
+     "hypotheses": [
+      "f_i in the disc algebra without common zero on the closed disc",
+      "f in D(C^m) nowhere zero on the closed disc"
+     ],
+     "prerequisites": [
+      "target:7.a",
+      "roadmap:BanachAlgebras §3.1",
+      "tauceti:TauCeti.discAlgebra",
+      "tauceti:TauCeti.isClosed_discAlgebra",
+      "mathlib:Ideal.exists_le_maximal",
+      "mathlib:Ideal.toCharacterSpace",
+      "mathlib:Ideal.toCharacterSpace_apply_eq_zero_of_mem"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bezout_pair",
+       "kind": "computation",
+       "statement": "f = (z, 1 - z): g = (1, 1)."
+      },
+      {
+       "name": "boundary_zero",
+       "kind": "non-example",
+       "statement": "f = (1 - z) has no zero on the open disc but vanishes at 1; no continuous g has g(1 - z) = 1."
+      },
+      {
+       "name": "coordinate_spectrum",
+       "kind": "compatibility",
+       "statement": "z - lambda is invertible in the disc algebra exactly for |lambda| > 1, as BanachAlgebras §3.1 says the coordinate has spectrum the closed disc."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 35; proof AH/AnalyticStepProofs/EvalSumGt.lean"
+     }
+    },
+    {
+     "id": "7.36",
+     "kind": "theorem",
+     "name": "exists_conj_idempotent_dirichletClass",
+     "statement": "(i) is BanachAlgebras §2.3 (added). (ii) If P in D(M_m(C)) with P(z)^2 = P(z) on the closed disc, there are U, W in D(M_m(C)) with W(z)U(z) = 1 and P(z)U(z) = U(z)P(0) on the closed disc.",
+     "hypotheses": [
+      "P in D(M_m(C))",
+      "P(z) idempotent for z in the closed disc"
+     ],
+     "prerequisites": [
+      "target:7.a",
+      "gap:similar-nearby-idempotents",
+      "roadmap:BanachAlgebras §2.3",
+      "mathlib:Units.oneSub"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "conjugator_identity",
+       "kind": "characterisation",
+       "statement": "For idempotents p, q: qu = up and u = 1 - (p - q)(2p - 1) with u = qp + (1 - q)(1 - p)."
+      },
+      {
+       "name": "upper_triangular",
+       "kind": "computation",
+       "statement": "P = [[1, z], [0, 0]]: one step gives U = [[1, -z], [0, 1]], PU = UP(0) = [[1, 0], [0, 0]], W = [[1, z], [0, 1]]."
+      },
+      {
+       "name": "rank_constant",
+       "kind": "degenerate",
+       "statement": "trace P(z) = rank P(z) is constant on the closed disc (1 in the example)."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 36; proof AH/AnalyticStepProofs/NormedRingMatrix.lean"
+     }
+    },
+    {
+     "id": "7.40",
+     "kind": "theorem",
+     "name": "exists_add_conj_eq_on_circle",
+     "statement": "If f : C -> C is real-analytic at every point of the unit circle, there are a, b holomorphic near the closed disc with f = a + conj(b) on the circle; (a, b) is unique up to (a + k, b - conj(k)), k constant.",
+     "hypotheses": [
+      "f real-analytic (AnalyticOnNhd R) on the unit circle"
+     ],
+     "prerequisites": [
+      "tauceti:AnalyticOnNhd.exists_complexification_pi",
+      "tauceti:IsCompact.exists_eqOn_add_tendsto_cocompact",
+      "mathlib:isOpen_analyticAt",
+      "mathlib:IsCompact.exists_cthickening_subset_open",
+      "mathlib:Complex.differentiableOn_compl_singleton_and_continuousAt_iff",
+      "mathlib:Complex.norm_le_of_forall_mem_frontier_norm_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "real_part",
+       "kind": "computation",
+       "statement": "f = Re z: a = b = z/2."
+      },
+      {
+       "name": "interior_pole",
+       "kind": "computation",
+       "statement": "f = 1/(z - 1/2): a = 0, b(w) = 2w/(2 - w); no a alone works since it would carry the pole."
+      },
+      {
+       "name": "uniqueness_shift",
+       "kind": "characterisation",
+       "statement": "(z/2 + 1, z/2 - 1) also splits Re z."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 40; proof AH/AnalyticStepProofs/SphereContinuousOn.lean"
+     }
+    },
+    {
+     "id": "7.41",
+     "kind": "theorem",
+     "name": "exists_conjTranspose_mul_self_eq_on_circle",
+     "statement": "If k >= 1 and H : C -> M_k(C) is real-analytic at every point of the unit circle with H(z) positive definite on the circle, there is U holomorphic near the closed disc with det U(z) != 0 on the closed disc and U(z)*U(z) = H(z) on the circle; U is unique up to a constant unitary left factor. T1 for k = 1, T2 (Wiener-Hopf with block Toeplitz operators) for k >= 2.",
+     "hypotheses": [
+      "k >= 1",
+      "H real-analytic at every point of the circle",
+      "H(z) positive definite for z on the circle"
+     ],
+     "prerequisites": [
+      "target:7.40",
+      "tauceti:TauCeti.BlockHardySpace",
+      "tauceti:TauCeti.blockToeplitz",
+      "tauceti:TauCeti.norm_blockToeplitz_le",
+      "tauceti:TauCeti.inner_blockToeplitz_apply",
+      "tauceti:IsCompact.exists_eqOn_add_tendsto_cocompact",
+      "mathlib:Matrix.PosDef",
+      "mathlib:Matrix.IsHermitian.eigenvalues",
+      "mathlib:Units.oneSub"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scalar_outer",
+       "kind": "non-example",
+       "statement": "k = 1, H = |1 + z/2|^2: U = 1 + z/2; z + 1/2 has the same modulus on the circle but vanishes at -1/2."
+      },
+      {
+       "name": "two_by_two",
+       "kind": "computation",
+       "statement": "H = [[1 + |z|^2, conj z], [z, 1]]: U = [[1, 0], [z, 1]], det 1, U*U = H, while UU* = [[1, conj z], [z, 2]] on the circle."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 41; proof AH/HolomorphicCurveEstimates/SphereMatrix.lean"
+     }
+    },
+    {
+     "id": "7.b",
+     "kind": "definition",
+     "name": "IsBoundedFramedDisc",
+     "statement": "T-bounded data (X, B, L): maps holomorphic near the closed disc, in A_T, with (X(z), B_1(z), ..., B_n(z)) a frame through X(z) and L_a(z).F_b(z) = delta_ab (bilinear pairing) for z in the closed disc.",
+     "hypotheses": [
+      "(C, K) a cone of dimension n in C^N",
+      "T real"
+     ],
+     "prerequisites": [
+      "target:7.a",
+      "roadmap:EntireCurvesAndGeneralType §4.1",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)(iii)",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)(iv)"
+     ],
+     "api": [
+      {
+       "name": "norm_ge",
+       "role": "bound",
+       "statement": "|X(z)| >= ||X(z)||_inf >= 1/(N T) and |X(z)| <= sqrt(N) T on the closed disc."
+      },
+      {
+       "name": "dual_on_tangent",
+       "role": "structure",
+       "statement": "v -> L_a(z).v restricted to T_X(z) is the dual basis of the frame; V = sum_a (L_a.V) F_a for tangent V."
+      },
+      {
+       "name": "scale",
+       "role": "functoriality",
+       "statement": "(e^h X, B, (e^-h L_0, L_1, ...)) satisfies the frame and duality conditions."
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane_disc",
+       "kind": "computation",
+       "statement": "C = C^2, X = (1, z), B_1 = (0, 1), L_0 = (1, 0), L_1 = (-z, 1) are pi-bounded data; |X| >= 1 >= 1/(2 pi)."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Cone.lean, framed discs with bounded duals"
+     }
+    },
+    {
+     "id": "7.c",
+     "kind": "definition",
+     "name": "admissibleDiscs",
+     "statement": "Adm(x): X holomorphic on the open disc with values in pts, X(0) in C.x and finite energy; for X in Adm(x), G.omega(X; X') is integrable on the disc.",
+     "hypotheses": [
+      "x in C^N"
+     ],
+     "prerequisites": [
+      "target:7.a",
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)",
+      "roadmap:EntireCurvesAndGeneralType §4.5(d)(ii)"
+     ],
+     "api": [
+      {
+       "name": "smul",
+       "role": "functoriality",
+       "statement": "Adm(x) = Adm(c x) for c != 0 and is stable under X -> lambda X, which changes neither E nor I."
+      },
+      {
+       "name": "integrable",
+       "role": "convergence",
+       "statement": "z -> G(z) omega(X(z); X'(z)) is integrable on the disc for X in Adm(x)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "infinite_energy",
+       "kind": "non-example",
+       "statement": "X = (1, 1/(1 - z)) is holomorphic into C^2 minus 0 but its energy density is not integrable near 1, so X is not admissible."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Cone.lean, admissible discs"
+     }
+    },
+    {
+     "id": "7.34",
+     "kind": "theorem",
+     "name": "admissibleDiscs_dilate",
+     "statement": "For X in Adm(x) and 0 < r < 1: X_r in Adm(x), E(X_r) = E(X; B(0, r)) and |I(X) - I(X_r)| <= c_phi E(X) log(1/r), c_phi = 2b/pi with b from EntireCurvesAndGeneralType §4.5(d)(ii).",
+     "hypotheses": [
+      "(C, K) cone with curvature field",
+      "delta real",
+      "phi scale-invariant",
+      "X in Adm(x)",
+      "0 < r < 1"
+     ],
+     "prerequisites": [
+      "target:7.c",
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)",
+      "roadmap:EntireCurvesAndGeneralType §4.5(d)(i)",
+      "roadmap:EntireCurvesAndGeneralType §4.5(d)(ii)",
+      "mathlib:MeasureTheory.Measure.integral_comp_smul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "plane_values",
+       "kind": "computation",
+       "statement": "C^2, K = 0, delta = phi = 0, X = (1, z): I(X_r) = -2 log(1 + r^2), E(X; B(0,r)) = pi log(1 + r^2); at r = 1/2, 0.940 <= 1.922."
+      },
+      {
+       "name": "limit_r_one",
+       "kind": "computation",
+       "statement": "As r -> 1 the left side is about 2(1 - r) and the right side about 2.77(1 - r)."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 34; proof AH/AnalyticStepProofs/MaxHdiff.lean"
+     }
+    },
+    {
+     "id": "7.d",
+     "kind": "theorem",
+     "name": "exists_tangentProjectorFamily",
+     "statement": "For every cone there are polynomials m_i and polynomial N x N matrices Q_i such that at every y in pts some m_i(y) != 0, Q_i(y) maps C^N into T_y and Q_i(y)V = m_i(y)V for V in T_y.",
+     "hypotheses": [
+      "C a cone of dimension n in C^N"
+     ],
+     "prerequisites": [
+      "roadmap:EntireCurvesAndGeneralType §4.1",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)(iv)",
+      "mathlib:Matrix.adjugate",
+      "mathlib:Matrix.mul_adjugate",
+      "mathlib:MvPolynomial.pderiv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "conic_projector",
+       "kind": "computation",
+       "statement": "Conic cone, I = {3}: Q = y_1(y_1 - e_3 J); at (1, 0, 0), Q = diag(1, 1, 0), the projection onto T_y = {V_3 = 0}."
+      },
+      {
+       "name": "codim_zero",
+       "kind": "degenerate",
+       "statement": "c = 0: mu = 1 and Q = 1."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Matrix.lean, the projector family of a cone"
+     }
+    },
+    {
+     "id": "7.37",
+     "kind": "theorem",
+     "name": "exists_boundedFramedDisc_dilate",
+     "statement": "If X in D(C^N) with X(z) in pts for z in the closed disc, there is T such that for every r in (0, 1) some B, L make (X_r, B, L) T-bounded data.",
+     "hypotheses": [
+      "X in D(C^N)",
+      "X(closed disc) in pts"
+     ],
+     "prerequisites": [
+      "target:7.d",
+      "target:7.a",
+      "target:7.35",
+      "target:7.36",
+      "target:7.b",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)(iv)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "plane_route",
+       "kind": "computation",
+       "statement": "C^2, X = (1, z): a = (1, 0), P = [[0, 0], [-z, 1]], U = [[1, 0], [z, 1]] with PU = UP(0); the route returns B_1 = (0, 1), L_0 = (1, 0), L_1 = (-z, 1)."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 37; proof AH/HyperbolicCones/ClosedBallEqnCondition.lean"
+     }
+    },
+    {
+     "id": "7.42",
+     "kind": "theorem",
+     "name": "exists_unitNormalisation",
+     "statement": "For every T there is T' (depending on N, T) such that every T-bounded (X, B, L) has h holomorphic near the closed disc and L' with (e^h X, B, L') T'-bounded, |e^h X| = 1 on the circle and E(e^h X) = E(X) - integral |dH|^2 <= E(X), H = 2 Re h.",
+     "hypotheses": [
+      "T real",
+      "(X, B, L) T-bounded data"
+     ],
+     "prerequisites": [
+      "target:7.40",
+      "target:7.a",
+      "target:7.b",
+      "roadmap:EntireCurvesAndGeneralType §3.1(b)(iii)",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)(iii)",
+      "mathlib:Complex.norm_le_of_forall_mem_frontier_norm_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "line_exact",
+       "kind": "degenerate",
+       "statement": "N = 1: h = -log X, e^h X = 1 has energy 0 and integral |dH|^2 = E(X)."
+      },
+      {
+       "name": "golden_ratio",
+       "kind": "computation",
+       "statement": "X = (1, 1 + z): |X|^2 = |g + z/g|^2 on the circle with g the golden ratio, e^h = 1/(g + z/g), energy loss pi log(g^4/(g^4 - 1)) ~ 0.495."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 42 (the inequality); proof AH/AnalyticStepProofs/SqrtMax.lean"
+     }
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Supersolutions and conditions at a point",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "fsDet",
+     "statement": "For y in pts: the quotient T_y/C y of dimension n, on which FS(y; .) and omega(y; .) descend for scale-invariant phi; det_FS(v) = det(FS(y; v_i, v_j)) and det_FS omega(y) the determinant of omega in an FS-orthonormal basis.",
+     "hypotheses": [
+      "y in pts",
+      "phi scale-invariant"
+     ],
+     "prerequisites": [
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)",
+      "roadmap:EntireCurvesAndGeneralType §4.5(d)(ii)",
+      "tauceti:Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection",
+      "mathlib:Matrix.gram"
+     ],
+     "api": [
+      {
+       "name": "fs_posDef",
+       "role": "structure",
+       "statement": "FS(y; V) = |V - p y|^2/|y|^2, positive definite on the quotient."
+      },
+      {
+       "name": "gram_eq",
+       "role": "evaluation",
+       "statement": "Gram(y, V_1..V_n) = |y|^(2(n+1)) det_FS(V) for all V_j."
+      },
+      {
+       "name": "frame_iff",
+       "role": "characterisation",
+       "statement": "(y, V) is a frame through y iff det_FS(V) != 0 (V_j tangent)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "gram_witness",
+       "kind": "computation",
+       "statement": "C^2, y = 2 e_1, V = e_2: Gram 4 = 16 * 1/4."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Cone.lean, the Gram determinant and the Fubini-Study length"
+     }
+    },
+    {
+     "id": "8.f",
+     "kind": "theorem",
+     "name": "continuousOn_tangentProjection",
+     "statement": "The orthogonal projection of C^N onto T_y is continuous in y in pts.",
+     "hypotheses": [
+      "C a cone"
+     ],
+     "prerequisites": [
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)(ii)",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)(iv)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "conic_projection",
+       "kind": "computation",
+       "statement": "Conic cone at (1, 0, 0): the projection is diag(1, 1, 0)."
+      },
+      {
+       "name": "flat_constant",
+       "kind": "degenerate",
+       "statement": "C = C^(n+1): the projection is the identity."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/LogGeneralType/PtsCondition.lean, proof of step 43 (the development moves witnessing frames by the local charts of EntireCurvesAndGeneralType §4.3(b)(v)-(vi) instead)"
+     }
+    },
+    {
+     "id": "8.a",
+     "kind": "definition",
+     "name": "IsSupersolutionAt",
+     "statement": "phi of class C^2 near y in pts is a supersolution at level delta at y if some frame (y, V_1..V_n) through y has sum_j omega(y; V_j) < n and Gram(y, V) > e^(-phi(y)) |y|^(2(n+1)); a supersolution at level delta is a scale-invariant phi that is one at every point of pts.",
+     "hypotheses": [
+      "(C, K) cone with curvature field",
+      "delta real",
+      "phi C^2 near y"
+     ],
+     "prerequisites": [
+      "target:8.1",
+      "roadmap:EntireCurvesAndGeneralType §4.5"
+     ],
+     "api": [
+      {
+       "name": "n_zero",
+       "role": "degenerate",
+       "statement": "For n = 0 nothing is a supersolution (0 < 0)."
+      },
+      {
+       "name": "local",
+       "role": "structure",
+       "statement": "The condition at y involves phi only through phi(y) and Lev(phi; y; .) on T_y."
+      }
+     ],
+     "tests": [],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Cone.lean, supersolutions at a point and on the cone"
+     }
+    },
+    {
+     "id": "8.b",
+     "kind": "definition",
+     "name": "supersolutionInf",
+     "statement": "phi_min,delta(y) = inf of psi(y) over supersolutions psi at level delta, in [-inf, +inf].",
+     "hypotheses": [
+      "delta real"
+     ],
+     "prerequisites": [
+      "target:8.a"
+     ],
+     "api": [
+      {
+       "name": "scale_invariant",
+       "role": "structure",
+       "statement": "phi_min,delta(c y) = phi_min,delta(y) and phi_min,delta <= every supersolution."
+      },
+      {
+       "name": "finite",
+       "role": "bound",
+       "statement": "For n >= 1, phi_min,delta < +inf (43)(i)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane_minus_infinity",
+       "kind": "computation",
+       "statement": "C^2, K = 0, delta = 0: every constant is a supersolution, so phi_min,0 = -inf."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Cone.lean, the infimum of supersolutions (taken in R with junk value 0 there)"
+     }
+    },
+    {
+     "id": "8.e",
+     "kind": "theorem",
+     "name": "isSupersolutionAt_iff",
+     "statement": "For n >= 1, phi scale-invariant, y in pts: phi is a supersolution at level delta at y iff not (omega(y; .) >= 0 on the quotient and det_FS omega(y) >= e^(phi(y))); for n = 1, iff omega(y; V) < e^(phi(y)) FS(y; V) for V in T_y minus C y.",
+     "hypotheses": [
+      "n >= 1",
+      "phi scale-invariant",
+      "y in pts"
+     ],
+     "prerequisites": [
+      "target:8.1",
+      "target:8.a",
+      "mathlib:Matrix.IsHermitian.eigenvalues",
+      "mathlib:Matrix.IsHermitian.det_eq_prod_eigenvalues",
+      "mathlib:Real.geom_mean_le_arith_mean_weighted"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs_n_pos",
+       "kind": "non-example",
+       "statement": "n = 0: left side false, right side true where phi > 0."
+      },
+      {
+       "name": "plane_constants",
+       "kind": "computation",
+       "statement": "C^2, K = 0, constant gamma: supersolution at level delta iff delta < 2 + e^gamma; at delta = 3 iff gamma > 0."
+      },
+      {
+       "name": "conic_point",
+       "kind": "computation",
+       "statement": "Conic cone at (1, 0, 0): omega_(delta,0)(y; e_2) = 2 + 5 delta, so gamma is a supersolution at y iff 2 + 5 delta < e^gamma."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Cone.lean, the definition of supersolutions (the pointwise reading is this roadmap's own)"
+     }
+    },
+    {
+     "id": "8.43",
+     "kind": "theorem",
+     "name": "isSupersolution_stability",
+     "statement": "Let n >= 1. (i) Every constant gamma with e^gamma > max(b, 1)^n is a supersolution at level delta. (ii) A supersolution at level delta is one at all levels in a neighbourhood of delta. (iii) Supersolutions at y are supersolutions at c y; omega(y; V) < 0 for some tangent V forces one at y. (iv) Uniform stability on a compact S in pts under perturbations psi with psi(y) >= phi(y) - eta and Lev psi <= Lev phi + eta FS on T_y.",
+     "hypotheses": [
+      "n >= 1",
+      "phi scale-invariant",
+      "S compact in pts for (iv)"
+     ],
+     "prerequisites": [
+      "target:8.e",
+      "target:8.f",
+      "gap:tangent-projection-continuity",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)(i)",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)(iii)",
+      "roadmap:EntireCurvesAndGeneralType §4.4",
+      "roadmap:EntireCurvesAndGeneralType §4.5(d)(i)",
+      "roadmap:EntireCurvesAndGeneralType §4.5(d)(ii)",
+      "mathlib:IsCompact.elim_finite_subcover"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sharp_constant",
+       "kind": "computation",
+       "statement": "C^2, K = 0, delta = 3: b = 1, (i) gives gamma > 0, exactly the constant supersolutions."
+      },
+      {
+       "name": "open_levels",
+       "kind": "computation",
+       "statement": "The constant 1 is a supersolution exactly at levels delta' < 2 + e ~ 4.72."
+      },
+      {
+       "name": "empty_compact",
+       "kind": "degenerate",
+       "statement": "(iv) with S empty: U empty and any eta."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Brody.lean, step 43; proof AH/LogGeneralType/PtsCondition.lean"
+     }
+    },
+    {
+     "id": "8.c",
+     "kind": "definition",
+     "name": "HasDerivativeBound",
+     "statement": "x in pts has derivative bound D if FS(x; X'(0)) <= D for every X holomorphic on the disc with values in pts and X(0) = x.",
+     "hypotheses": [
+      "x in pts",
+      "D real"
+     ],
+     "prerequisites": [
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)"
+     ],
+     "api": [
+      {
+       "name": "nonneg",
+       "role": "bound",
+       "statement": "D >= 0; the bound holds for every X in Adm(x); x has derivative bound D iff c x does."
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane_none",
+       "kind": "non-example",
+       "statement": "In C^2 no point has a derivative bound: X = x + R z v with v orthogonal to x gives FS = R^2 |v|^2/|x|^2."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Cone.lean, the derivative bound at a point"
+     }
+    },
+    {
+     "id": "8.d",
+     "kind": "definition",
+     "name": "SatisfiesEnvelopeCondition",
+     "statement": "x in pts satisfies the envelope condition at level delta if there is A with Phi_(delta,0)(x, B(0)) - A <= m(Phi_(delta,0)(X, B)) for all X, B holomorphic near the closed disc with X(0) = x and B(z) a frame at X(z) on the closed disc.",
+     "hypotheses": [
+      "x in pts",
+      "delta real"
+     ],
+     "prerequisites": [
+      "target:7.c",
+      "roadmap:EntireCurvesAndGeneralType §4.4",
+      "roadmap:EntireCurvesAndGeneralType §4.5(d)(iv)"
+     ],
+     "api": [
+      {
+       "name": "jensen_form",
+       "role": "characterisation",
+       "statement": "Equivalently I_(delta,0)(X) >= -A for all such X."
+      },
+      {
+       "name": "monotone",
+       "role": "functoriality",
+       "statement": "If it holds at level delta it holds at every delta' >= delta with the same A."
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane_levels",
+       "kind": "computation",
+       "statement": "C^2, K = 0: holds at level 2 with A = 0 (omega_(2,0) = 0); fails at level 0 since I_(0,0)((1, Rz)) = -2 log(1 + R^2)."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Cone.lean, the envelope condition"
+     }
+    },
+    {
+     "id": "8.45",
+     "kind": "theorem",
+     "name": "leviForm_log_hermitianLength_ge",
+     "statement": "Let c be smooth on C^N minus 0 with values in R x R matrices, c(a y) = c(y) for a != 0, S compact in C^N minus 0 with c positive definite on S. There is beta >= 0 with Lev(log Re(eta* c(X) eta); z; 1) >= -beta FS(X(z); X'(z)) for X, eta analytic at z, eta(z) != 0, a X(z) in S.",
+     "hypotheses": [
+      "c smooth and complex-scale-invariant",
+      "S compact, 0 not in S",
+      "c(y) positive definite on S"
+     ],
+     "prerequisites": [
+      "tauceti:TauCeti.leviForm_comp_apply",
+      "tauceti:TauCeti.leviForm_scalar_comp_apply",
+      "tauceti:TauCeti.wirtingerDeriv",
+      "tauceti:TauCeti.conjWirtingerDeriv",
+      "mathlib:Matrix.PosDef",
+      "mathlib:IsCompact.exists_isMinOn"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity_metric",
+       "kind": "degenerate",
+       "statement": "c = 1: Lev log |eta|^2 = FS(eta; eta') >= 0, beta = 0."
+      },
+      {
+       "name": "beta_needed",
+       "kind": "non-example",
+       "statement": "c(y) = |y_1|^2/|y|^2, X = (1, t), eta = 1: Lev log f = -FS(X; X'), so beta >= 1."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 45; proof AH/HolomorphicCurveEstimates/UnfoldContDiffOn.lean"
+     }
+    },
+    {
+     "id": "8.44",
+     "kind": "theorem",
+     "name": "exists_adaptedMetric",
+     "statement": "For a supersolution phi at level delta there are e >= 0, homogeneous polynomial fields sigma_1..sigma_R of degree e and an R x R matrix c(y) of polynomials in y_p conj(y_q) such that on the unit slice: sigma_i(y) span T_y, c(y) is positive definite, and every frame (y, b) through y with sum_j |xi.b_j|^2 = sum conj(xi.sigma_i) c_ik (xi.sigma_k) for xi.y = 0 has sum omega(y; b_j) <= n and Gram(y, b) >= e^(-phi(y)).",
+     "hypotheses": [
+      "phi a supersolution at level delta"
+     ],
+     "prerequisites": [
+      "target:8.a",
+      "target:8.f",
+      "gap:tangent-projection-continuity",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)(i)",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)(ii)",
+      "mathlib:PartitionOfUnity.exists_isSubordinate",
+      "mathlib:ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "plane_constant_metric",
+       "kind": "computation",
+       "statement": "C^2, K = 0, delta = 0, phi = gamma: e = 0, sigma = (e_1, e_2), c = e^-gamma 1; then omega = -2 e^-gamma <= 1 and Gram = e^-gamma."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 44, with the adapted metric of AH/HyperbolicCones/Cone.lean; proof AH/HolomorphicCurveEstimates/FormHeightHspan.lean"
+     }
+    },
+    {
+     "id": "8.46",
+     "kind": "theorem",
+     "name": "exists_boundaryFrame",
+     "statement": "For a supersolution phi at level delta there is A46 such that for every T there is T' with: every T-bounded (X, B, L) with |X| = 1 on the circle has b in A_T'((C^N)^n), (X, b) a frame through X on the closed disc, on the circle sum omega(X; b_j) <= n, sum FS(X; b_j) <= A46, e^(-phi(X)) <= Gram(X, b), and sum_j integral Lev_z FS(X; z b_j) <= A46 (1 + E(X)).",
+     "hypotheses": [
+      "phi a supersolution at level delta",
+      "quantifier order: A46, then T, then T'"
+     ],
+     "prerequisites": [
+      "target:7.41",
+      "target:8.44",
+      "target:8.45",
+      "target:7.a",
+      "target:7.b",
+      "roadmap:EntireCurvesAndGeneralType §3.1(b)",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)(i)",
+      "mathlib:Complex.norm_le_of_forall_mem_frontier_norm_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "plane_frame",
+       "kind": "computation",
+       "statement": "C^2, K = 0, delta = 0, phi = gamma, X = (1, z)/sqrt 2: b_1 = (0, s) with s^2 = 2 e^-gamma has Gram = e^-gamma, FS = e^-gamma on the circle and interior Levi integral 0."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 46; proof AH/FrameWeightBounds/WeightBoundToCone.lean with DetIdentityBound.lean, BallBound2.lean, SpaceLeAdd.lean, SphereEqAnalyticOnNhd.lean"
+     }
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Extremal discs",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "extremalFunctional",
+     "statement": "J_eps(X) = FS(X(0); X'(0)) - I(X) - eps E(X) on Adm(x); M(eps) its supremum; maximisers and theta-near-maximisers through x.",
+     "hypotheses": [
+      "x in pts",
+      "eps > 0"
+     ],
+     "prerequisites": [
+      "target:7.c",
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)",
+      "roadmap:EntireCurvesAndGeneralType §4.5(d)(ii)"
+     ],
+     "api": [
+      {
+       "name": "gauge_invariant",
+       "role": "structure",
+       "statement": "FS at the centre and I are unchanged by X -> g X (g holomorphic without zeros, g X admissible)."
+      },
+      {
+       "name": "monotone",
+       "role": "bound",
+       "statement": "M(eps) >= 0, M nonincreasing, M(eps') >= M(eps) + (eps - eps') E(X) for a maximiser X of J_eps."
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane_unbounded",
+       "kind": "computation",
+       "statement": "C^2, K = 0, delta = phi = 0: J_eps((1, Rz)) = R^2 + (2 - eps pi) log(1 + R^2) -> inf."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Cone.lean, the functional on admissible discs and its maximisers"
+     }
+    },
+    {
+     "id": "9.38",
+     "kind": "theorem",
+     "name": "exists_extremalDisc",
+     "statement": "If x has derivative bound D and satisfies the envelope condition at level delta, then for every eta > 0 there are eps > 0 and a maximiser X of J_eps through x with eps(1 + E(X)) <= eta and I(X) <= D.",
+     "hypotheses": [
+      "x in pts with derivative bound D",
+      "x satisfies the envelope condition at level delta",
+      "eta > 0"
+     ],
+     "prerequisites": [
+      "target:9.1",
+      "target:7.c",
+      "target:7.33",
+      "target:7.34",
+      "target:7.37",
+      "target:8.c",
+      "target:8.d",
+      "roadmap:EntireCurvesAndGeneralType §3.2(c)(iii)",
+      "roadmap:EntireCurvesAndGeneralType §4.5(d)(ii)",
+      "roadmap:EntireCurvesAndGeneralType §4.5(d)(iv)",
+      "mathlib:TendstoLocallyUniformlyOn.deriv",
+      "mathlib:MeasureTheory.lintegral_liminf_le",
+      "mathlib:MeasureTheory.tendsto_integral_of_dominated_convergence"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs_derivative_bound",
+       "kind": "non-example",
+       "statement": "On C^2, M(eps) = inf for every eps: no maximiser."
+      },
+      {
+       "name": "telescoping",
+       "kind": "computation",
+       "statement": "eps_k - eps_(k+1) = eps_k/2, so M(eps_(k+1)) - M(eps_k) >= (eps_k/2) E(X_k) and the sum is at most D + A_1."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 38; proof AH/HolomorphicCurveEstimates/HlowerEqExistsHXCDistinct.lean"
+     }
+    },
+    {
+     "id": "9.39",
+     "kind": "theorem",
+     "name": "extremalDisc_extends",
+     "statement": "Every maximiser of J_eps (eps > 0) through x is the restriction of a map in D(C^N) with values in pts on the closed disc.",
+     "hypotheses": [
+      "eps > 0",
+      "X a maximiser of J_eps through x"
+     ],
+     "prerequisites": [
+      "target:9.1",
+      "target:7.33",
+      "target:7.34",
+      "target:7.a",
+      "mathlib:uniformly_extend_spec"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "log_disc",
+       "kind": "non-example",
+       "statement": "(1, log(1 - z)) is admissible in C^2 but unbounded near 1: the maximising property is needed."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 39; proof AH/AnalyticStepProofs/IsClosedSpace.lean"
+     }
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Second variation",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "definition",
+     "name": "IsDiscDeformation",
+     "statement": "A deformation of X along V with bounds (rho, T): Y analytic in (t, z) on {|t| < rho} x closed disc with values in pts, Y_t = X + tV + t^2 W + t^3 R_t with W, R_t in A_T, Y_t(0) = X(0), Y_t'(0) = X'(0) + t V'(0). Q(X, V, a) = integral of (|V' - a'X - pX'|^2 - FS(X; V)|X'|^2)/|X|^2 with p = <X, V>/|X|^2.",
+     "hypotheses": [
+      "rho > 0",
+      "X, V, a holomorphic near the closed disc",
+      "X without zero on the closed disc"
+     ],
+     "prerequisites": [
+      "target:7.a",
+      "roadmap:EntireCurvesAndGeneralType §4.1",
+      "tauceti:TauCeti.wirtingerDeriv",
+      "tauceti:TauCeti.conjWirtingerDeriv"
+     ],
+     "api": [
+      {
+       "name": "gauge",
+       "role": "functoriality",
+       "statement": "Q(X, V + gX, a) = Q(X, V, a - g) for g holomorphic near the closed disc."
+      },
+      {
+       "name": "pointwise_identity",
+       "role": "evaluation",
+       "statement": "The integrand of Q equals Lev F + |dbar p|^2 + |d p - a'|^2 + 2 Re(dF dbar w), F = FS(X; V), w = log|X|^2, with dbar p = <X', V - pX>/|X|^2 and |dbar p|^2 <= F FS(X; X')."
+      },
+      {
+       "name": "first_order",
+       "role": "structure",
+       "statement": "d/dt Y_t at t = 0 is V, so V(z) is tangent at X(z)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "line_case",
+       "kind": "degenerate",
+       "statement": "N = 1: Q = integral |(V/X)' - a'|^2, zero for a = V/X."
+      },
+      {
+       "name": "pointwise_witness",
+       "kind": "computation",
+       "statement": "X = (1, z), V = (1, 0), a = 0, s = |z|^2: both sides (1 - s)/(1 + s)^3."
+      },
+      {
+       "name": "inner_order",
+       "kind": "non-example",
+       "statement": "With <V, X> in place of <X, V>: for V = i z X, a = i z the integrand becomes 4 (Re z)^2/(1 + |z|^2) instead of 0."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Cone.lean, deformations of a framed disc; AH/HyperbolicCones/Regular.lean, the form Q"
+     }
+    },
+    {
+     "id": "10.48",
+     "kind": "theorem",
+     "name": "exists_discDeformation",
+     "statement": "For every T there are rho > 0 and T' such that every T-bounded (X, B, L) and V in A_T with V(0) = 0 and V(z) in T_X(z) on the closed disc has a deformation of X along V with bounds (rho, T').",
+     "hypotheses": [
+      "T real",
+      "(X, B, L) T-bounded",
+      "V in A_T, V(0) = 0, V tangent along X"
+     ],
+     "prerequisites": [
+      "target:10.1",
+      "target:7.a",
+      "target:7.b",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)(iv)",
+      "roadmap:EntireCurvesAndGeneralType §4.6(e)",
+      "mathlib:AnalyticAt.comp",
+      "mathlib:Complex.norm_deriv_le_of_forall_mem_sphere_norm_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "flat_deformation",
+       "kind": "computation",
+       "statement": "C = C^(n+1): Y_t = X + tV with W = R_t = 0 for |t| < 1/(N^(3/2) T^2)."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 48; proof AH/HyperbolicCones/SpaceField.lean"
+     }
+    },
+    {
+     "id": "10.49",
+     "kind": "theorem",
+     "name": "circleAverage_greenIntegral_deformation_le",
+     "statement": "For rho > 0, T, eta > 0 there is s0 in (0, rho] such that for 0 < s < s0, all T-bounded (X, B, L), V in A_T and deformations Y with bounds (rho, T): m_s(I(Y_t)) <= I(X) + s^2 (m(omega(X; V)) + eta).",
+     "hypotheses": [
+      "(C, K) with curvature field",
+      "delta real",
+      "phi scale-invariant",
+      "rho > 0",
+      "eta > 0"
+     ],
+     "prerequisites": [
+      "target:10.1",
+      "target:7.b",
+      "target:7.c",
+      "roadmap:EntireCurvesAndGeneralType §3.1(b)",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)(ii)",
+      "roadmap:EntireCurvesAndGeneralType §4.5(d)(i)",
+      "roadmap:EntireCurvesAndGeneralType §4.5(d)(iii)",
+      "tauceti:TauCeti.leviForm_comp_apply",
+      "mathlib:hasFDerivAt_integral_of_dominated_of_fderiv_le",
+      "mathlib:Real.circleAverage"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "plane_deformation",
+       "kind": "computation",
+       "statement": "X = (1, 0), V = (0, z), Y_t = (1, tz): -2 log(1 + s^2) <= s^2(-2 + eta) for s^2 <= eta; fails for eta = 0."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 49; proof AH/LogGeneralType/ToConeHform.lean with SpaceIdentity.lean and SphereLeAdd.lean"
+     }
+    },
+    {
+     "id": "10.50",
+     "kind": "theorem",
+     "name": "circleAverage_energy_deformation_le",
+     "statement": "For rho > 0, T, eta > 0 there is s0 in (0, rho] such that for 0 < s < s0, all (X, B, L), V, Y as in 10.49 and a holomorphic near the closed disc with integral |a'|^2 <= T: m_s(E(e^(-ta) Y_t)) <= E(X) + s^2 (Q(X, V, a) + eta).",
+     "hypotheses": [
+      "rho > 0",
+      "eta > 0",
+      "integral |a'|^2 <= T"
+     ],
+     "prerequisites": [
+      "target:10.1",
+      "target:7.a",
+      "target:7.b",
+      "mathlib:Real.circleAverage",
+      "mathlib:MeasureTheory.integral_mono"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "plane_energy",
+       "kind": "computation",
+       "statement": "X = (1, 0), V = (0, z), a = 0: pi log(1 + s^2) <= s^2(pi + eta), Q = pi."
+      },
+      {
+       "name": "line_expansion",
+       "kind": "computation",
+       "statement": "N = 1, Y_t = X + tV: the mean is E(X) + s^2 Q + O(s^3)."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 50; proof AH/HolomorphicCurveEstimates/MaxMulPos.lean"
+     }
+    },
+    {
+     "id": "10.51",
+     "kind": "theorem",
+     "name": "exists_gauge_secondVariation_le",
+     "statement": "For every N and T there is T' such that for X, V in A_T(C^N) and A with T||X||_inf >= 1, |X| = 1 and FS(X; V) <= A on the circle, some a holomorphic near the closed disc has integral |a'|^2 <= T' and Q(X, V, a) <= integral Lev_z FS(X; V) + 2A E(X).",
+     "hypotheses": [
+      "X, V in A_T(C^N)",
+      "T ||X||_inf >= 1 on the closed disc",
+      "|X| = 1 and FS(X; V) <= A on the circle"
+     ],
+     "prerequisites": [
+      "target:7.40",
+      "target:7.a",
+      "target:10.1",
+      "roadmap:EntireCurvesAndGeneralType §3.1(b)(ii)",
+      "roadmap:EntireCurvesAndGeneralType §3.1(b)(iii)",
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)",
+      "mathlib:Complex.norm_le_of_forall_mem_frontier_norm_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "line_case",
+       "kind": "degenerate",
+       "statement": "N = 1: a = V/X gives Q = 0 <= 2A E(X) for A >= 0."
+      },
+      {
+       "name": "plane_value",
+       "kind": "computation",
+       "statement": "X = (1, z)/sqrt 2, V = (1, 0), A = 1/2: Q = pi/2 = 0 + pi/3 + pi/6 <= pi log 2."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 51; proof AH/PlurisubharmonicWeights/ClosedBall.lean"
+     }
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "The supersolution bound",
+   "targets": [
+    {
+     "id": "11.52",
+     "kind": "theorem",
+     "name": "supersolution_ge_of_nearMaximiser",
+     "statement": "For delta >= 0 and phi a supersolution at level delta, with A = (2n + 1) max(A46, 0): for all T, eps > 0, eta > 0 there is theta > 0 such that for every x and T-bounded (X, B, L) with X in Adm(x) a theta-near-maximiser of J_eps through x, phi(x) >= -I(X) - A eps (1 + E(X)) - eta.",
+     "hypotheses": [
+      "delta >= 0",
+      "phi a supersolution at level delta"
+     ],
+     "prerequisites": [
+      "target:9.1",
+      "target:7.42",
+      "target:8.46",
+      "target:10.48",
+      "target:10.49",
+      "target:10.50",
+      "target:10.51",
+      "target:7.b",
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)",
+      "roadmap:EntireCurvesAndGeneralType §4.4",
+      "roadmap:EntireCurvesAndGeneralType §4.5(d)(iv)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_A",
+       "kind": "computation",
+       "statement": "eps(A46(1 + E) + 2n A46 E) <= (2n + 1) A46 eps (1 + E) for A46 >= 0."
+      },
+      {
+       "name": "amgm_equality",
+       "kind": "degenerate",
+       "statement": "At S = n: (S/n)^n = 1 and n log(S/n) = 0 = S - n."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 52; proof AH/LogGeneralType/FormHeightMax.lean with SpaceLeBallLog.lean, CircleAverageLeN.lean, PowLeAdd.lean"
+     }
+    },
+    {
+     "id": "11.53",
+     "kind": "theorem",
+     "name": "supersolution_ge_neg_derivativeBound",
+     "statement": "For delta >= 0, phi a supersolution at level delta and x in pts with derivative bound D satisfying the envelope condition at level delta: phi(x) >= -D.",
+     "hypotheses": [
+      "delta >= 0",
+      "phi a supersolution at level delta",
+      "x in pts with derivative bound D",
+      "envelope condition at level delta at x"
+     ],
+     "prerequisites": [
+      "target:7.34",
+      "target:7.37",
+      "target:9.38",
+      "target:9.39",
+      "target:11.52"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "plane_control",
+       "kind": "non-example",
+       "statement": "C^2, K = 0, delta = 0: all constants are supersolutions, so a point with both conditions would force gamma >= -D for all gamma; no point of C^2 has a derivative bound."
+      },
+      {
+       "name": "local_model",
+       "kind": "computation",
+       "statement": "n = 1 local model: maximiser rz with 1 - r^2 = 2/lambda, I = 2 log(lambda/2) <= D = lambda, phi(0) = log(2/lambda) >= -lambda."
+      }
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Regular.lean, step 53; proof AH/AnalyticStepProofs/LeOfForallPosLeAdd.lean"
+     }
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "EntireCurvesAndGeneralType",
+   "sections": [
+    "§3.1(b)",
+    "§3.2(c)(iii)",
+    "§4.1",
+    "§4.2(a)",
+    "§4.3(b)",
+    "§4.4",
+    "§4.5",
+    "§4.6(e)"
+   ],
+   "what": "Base of the family: disc formulas, normal families, cones, frames, Gram/FS inequalities, the geometry of a cone, curvature fields, Phi, omega, I with the Jensen identity, uniform charts."
+  },
+  {
+   "roadmap": "BanachAlgebras",
+   "sections": [
+    "§3.1",
+    "§2.3 (added by this roadmap)"
+   ],
+   "what": "Characters of the disc algebra are evaluations on the closed disc; similarity of nearby idempotents and along paths of idempotents (planned addition)."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "EntireCurvesAndGeneralTypePartIII",
+   "what": "§8(a), §8(b), 8.1 notation, (43)(i), (43)(iv)."
+  },
+  {
+   "roadmap": "EntireCurvesAndGeneralTypePartIV",
+   "what": "§8(b)-(e), (43)(i), (43)(ii), (53)."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "similar-nearby-idempotents",
+   "title": "Similarity of nearby idempotents in a unital Banach algebra",
+   "neededBy": [
+    "7.36"
+   ],
+   "detail": "BanachAlgebras develops idempotents (Riesz idempotents, their continuity under perturbation, lifting modulo the radical) but states no similarity of nearby idempotents; StableHomotopyKTheory §4.29 uses that similarity only inside a route. Planned as a section added at the end of BanachAlgebras Layer 2 (§2.3): (a) idempotents p, q with ||(p - q)(2p - 1)|| < 1 are conjugate by u = qp + (1 - q)(1 - p), invertible with qu = up; (b) the ends of a continuous path of idempotents on [0, 1] are conjugate by a finite product of such u, from a partition along which the hypothesis of (a) holds.",
+   "needs": "The statement that nearby idempotents of a unital complex Banach algebra, and the two ends of a continuous path of idempotents, are similar by explicit elements u = qp + (1 - q)(1 - p).",
+   "supplier": "BanachAlgebras",
+   "section": "Layer 2: Holomorphic functional calculus (a new §2.3 at its end)"
+  },
+  {
+   "slug": "tangent-projection-continuity",
+   "title": "Continuity of the orthogonal projection onto the tangent spaces of a cone",
+   "neededBy": [
+    "8.43",
+    "8.44"
+   ],
+   "detail": "EntireCurvesAndGeneralType uses the continuity of the projection onto T_y inside the route of its §4.4(c) but states no clause for it, and that roadmap is not a roadmap on main on which an addition can be made; the statement is planned here as 8.1(f), in a clause of its own.",
+   "needs": "The statement that the orthogonal projection of C^N onto the tangent space T_y of a cone depends continuously on y in pts.",
+   "supplier": "EntireCurvesAndGeneralTypePartII",
+   "section": "8.1(f) (a clause of its own; belongs with EntireCurvesAndGeneralType Layer 4: Smooth cones, §4.3)"
+  }
+ ]
+}
