@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HostKraSeminormsAndCubeMeasures~1",
+  "head": "5e144d195abbf675dfac58bd7c66deea851c05ed",
+  "pr": 7210,
+  "folder": "HostKraSeminormsAndCubeMeasures",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Sample: all 14 seeded targets (0.1-4.1); 15 Host-Kra locators checked in the authors' version, 4 Bergelson-Tao-Ziegler Appendix A locators in arXiv v2; 16 supplier sections resolved; Suggested.lean elaborates with only sorry warnings; dependency check 0 problems; one-tactic probe found hostKraFactor_le; scratch probes show five omitted headline statements are statable at the pins; TeX-syntax scanner hits in multi-line code spans set aside as false positives.",
+  "text": "fdeb6e63c3b312aa",
+  "supplier_gaps": "add"
+ }
+}
