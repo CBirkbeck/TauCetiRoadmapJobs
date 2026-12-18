@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BoundedTensorHomotopyCategories~3",
+  "head": "f617d642bb4dec13f2c3261c50172ea0ffb07e45",
+  "pr": 6828,
+  "folder": "BoundedTensorHomotopyCategories",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 46 changed lines since 8a1a990. Previous findings: R01-R03 repaired, R04 (no Suggested.lean) not repaired and raised again as R01 (P2); section 1.2 now points at declarations in a file that is absent; both statements elaborate in a scratch probe after building three Tau Ceti modules. Changed passages checked: every library name cited in 0.1, 0.2, 1.1, 1.3, 1.4 and the Tau Ceti contract opened at the pins; instance search shows finite biproducts and IsTriangulated on the bounded carrier and the replete-closure equivalence already exist (small correction). New section 1.4 checked by computation (tensor with a bounded complex preserves acyclics under biexactness) and against the pins (no monoidal instance on the derived category). Sample: sections 0.1-1.3 against Comes-Ostrik arXiv:1304.3491 section 4.1, Propositions 4.1 and 4.4, Corollary 4.3; 1.4 has no locator (format note). Scope check made in full: passes, Algebra and Number Theory 8 (2014). Dependency check: 0 problems. Automatic checks: one failed (folder lacks Suggested.lean), real; none set aside. Pull request text checked: one small correction.",
+  "text": "9ba38c28dfa88c32",
+  "supplier_gaps": "add"
+ }
+}
