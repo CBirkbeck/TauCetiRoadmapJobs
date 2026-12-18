@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticExpansions~29",
+  "head": "9f2dad633b759cb30ad562a08585e74e52032561",
+  "pr": 6706,
+  "folder": "AsymptoticExpansions",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since f51d636. Checked: the folder is identical to the head the previous review read; the pull request's title and description against the head and the folder's change against main (one small correction: the changed Needs line of 4.4 is not stated); the scope check in full for what the change adds (Flajolet-Sedgewick, CUP 2009, copyright page and Theorem IV.10 read; DLMF 1.14(iii)); fresh computed rows for 4.1a, 4.4 and 13.6a; the cited Tau Ceti and Mathlib declarations opened at the pins; ZerosOfLFunctions 1.2 resolved on main; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry the only warning (48), no set_option; the TeX scan's hits set aside as false positives (fenced blocks under list items). Of the seeded sample nothing lies in changed text. Widder 1941 not readable.",
+  "text": "23549af6dd840dec",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9f2dad633b759cb30ad562a08585e74e52032561",
+   "head": "86e0a63d49864320e8847cdd52afd2382a0a5daa",
+   "findings": 1,
+   "lines": 18,
+   "folders": [
+    "AsymptoticExpansions"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "4c0ad433b0a04092",
+   "to": "23549af6dd840dec"
+  }
+ }
+}
