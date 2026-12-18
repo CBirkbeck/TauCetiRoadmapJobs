@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RiemannHypothesisStatementsAndConsequences~29",
+  "head": "3f4cb235146ada204ee528f803f226da911d6fc6",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/RiemannHypothesisStatementsAndConsequences",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since d76762b. Checked: the title and description against the head and the change against main (5 replacements of ratFiniteModulus by Modulus.spanNat; nothing removed or renumbered; 16 files, three Suggested.lean and five Needs lines as the description says); the pinned declarations of 11.1 (14 opened); the 11.1 Checks recomputed; 5 cross-roadmap citation rows resolved on main and at the pin; of the seeded sample only 11.1 lies in changed passages; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 13 sorry warnings only. Two small corrections carried on untouched text.",
+  "text": "dd43ecb3249dbec1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3f4cb235146ada204ee528f803f226da911d6fc6",
+   "head": "9a7f3462260d0f6d2307ecb55f526037d02afbb8",
+   "findings": 2,
+   "lines": 104,
+   "folders": [
+    "RiemannHypothesisForDirichletLFunctions/RiemannHypothesisStatementsAndConsequences"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "c588446f68f73db0",
+   "to": "dd43ecb3249dbec1"
+  }
+ }
+}
