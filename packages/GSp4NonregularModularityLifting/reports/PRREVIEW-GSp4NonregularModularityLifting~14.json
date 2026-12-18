@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GSp4NonregularModularityLifting~14",
+  "head": "8a7eb9318a50e53b42fb405a2ad19b1a5322132e",
+  "pr": 4856,
+  "folder": "GSp4NonregularModularityLifting",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 36 changed lines since 1fc8d0f: the four statements moved into the roadmap (2.2 Steinberg eigenvalue, 6.2 Klingen no-newforms, 10.6 Satake-block comparison, 11.3 refinement lines) checked against CG20 Theorem 5.9, Assumption 7.1, Theorem 7.3 and Proposition 6.8, BCGP21 Propositions 2.4.3-2.4.6, 2.4.24, 2.4.26 and BCGP25 Lemmas 7.4.11-7.4.12, 7.5.8, with computed instances; seven supplier citations of the changed sections resolved at this head (one fails: 6.2 cites AG2.5 for a GSp4 comparison stated in AG2.6.42, R01); the seeded sample falls in no changed passage; title and description checked against the head (counts 12 contracts, 51 README and 15 Lean files hold; one question on whether the cut part states the added 2.9); worker's automatic checks all passed, Suggested.lean elaborates with no output, dependency check 0 problems; D01 and D02 stand; C01 carried (12 inherited contracts).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§2.9's proof route needs a regular-weight ordinary diagonal over F⁺ that no cited section or roadmap states",
+    "where": "AutomorphicGaloisRepresentationsPartII Layer AG2.6, a regular-weight ordinary GSp₄ unit over totally real F⁺",
+    "raised": "PRREVIEW-GSp4NonregularModularityLifting~5"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: §2.5 (l.339–355) works over a totally real F⁺ and keeps \"the four ordered ordinary characters\".",
+    "where": "AutomorphicGaloisRepresentationsPartII Layer AG2.6, the regular-weight ordinary GSp₄ unit over totally real F⁺",
+    "raised": "PRREVIEW-GSp4NonregularModularityLifting~7"
+   },
+   {
+    "id": "D03",
+    "severity": "",
+    "title": "C01: each of the twelve inherited \"What … must provide\" paragraphs needs a new section at the end of its supplier's layer, cited from here.",
+    "where": "new sections at the ends of the supplier layers assigned to the twelve contracts",
+    "raised": "PRREVIEW-GSp4NonregularModularityLifting~14"
+   }
+  ],
+  "text": "ae0ad2f0268138b1",
+  "supplier_gaps": "add"
+ }
+}
