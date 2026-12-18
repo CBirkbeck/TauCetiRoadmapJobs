@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CFSGBasicProperties~24",
+  "head": "07d4593f5b35e8840c0e7734e6af44fd6c506d0f",
+  "pr": 4856,
+  "folder": "CFSGBasicProperties",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 41 changed lines since 1fc8d0f: all in the generated PROGRESS.md and STATUS.md, identical to main's at the merge base 5cf9e1b; README.md and Suggested.lean unchanged since 1fc8d0f. Checked: the previous report (no finding; two format notes carried over), three numerical statements of the README that the changed text cites (recomputed), the title and description against this head (they describe 8d7ec26, one commit later, which changes only BorelRegulators), elaboration of Suggested.lean (10 sorry warnings only), the automatic checks (all passed), the dependency check (0 problems), the overlap report. The seeded sample lies in unchanged text and was not reread.",
+  "text": "17da43e1e015f4a2",
+  "supplier_gaps": "add"
+ }
+}
