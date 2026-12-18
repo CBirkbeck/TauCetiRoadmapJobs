@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SuturedManifoldsAndTautFoliations~1",
+  "head": "b8b2a40c7f7b470d4972befb3b93ee36f9065f15",
+  "pr": 7152,
+  "folder": "SuturedManifoldsAndTautFoliations",
+  "date": "2026-12-18",
+  "findings": 7,
+  "blocking": 7,
+  "corrections": 12,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample of 15 targets checked against Yazdi, Gabai-Yazdi, Agol, Kitayama, Juhasz and Li (arXiv texts); Gabai I-III, Scharlemann, Tollefson-Wang, Penner, Farb-Margalit and Cantwell-Conlon not readable, checked through restatements where possible. Gate: all checks passed (form note on import Mathlib only). Dependency check: 41 roadmaps, 135 edges, 0 problems. Suggested.lean elaborates with four sorry warnings; #check of all nine declarations shows every binder; one-tactic probe closes none. Supplier citations resolved on main (GeometricTopology, AlgebraicTopology, CharacteristicClasses) and at open heads (GeometricTopologyPartII, SeifertFiberedSpaces); HyperbolizationOfHakenManifolds, GeometrizationAndItsConsequences, VirtualFibering found nowhere. Findings: P1 unowned hyperbolization (9.6), P1 false chi_- clause (2.4), P1 Reeb stability with tangent boundary refuted by 4.1 Check (4.2), P2 closed rational homology spheres (3.1/5.2/2.1), P2 tautness of S in 2.3, P2 wild solid-torus neighbourhoods (7.5), P2 redundant-hypothesis Check (5.3).",
+  "text": "d8952ce6611af5a7",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "Note 1 for the human reviewers: GeometricTopology on main still assigns the proofs of `yazdi_infinite_family`, Gabai's realization theorem and the singular norm to its Part II, which declines them.",
+    "where": "GeometricTopology on main, §10.3 and its scope table",
+    "raised": "PRREVIEW-SuturedManifoldsAndTautFoliations~1"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "Note 2 for the human reviewers: after H01 this roadmap no longer needs constructive hyperbolization: §9.6 uses GeometricTopology §8.6.",
+    "where": "a roadmap for Thurston's hyperbolization of Haken manifolds",
+    "raised": "PRREVIEW-SuturedManifoldsAndTautFoliations~1"
+   }
+  ]
+ }
+}
