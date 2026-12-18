@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaKernelsForUnitaryDualPairs~19",
+  "head": "6e1b7e679fb6f636e4895508bd61e0a9443b6fd7",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/ThetaKernelsForUnitaryDualPairs",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since d76762b. Checked the pull request's title and description against the head: the six sentences naming this roadmap, the count of six corrected Needs lines, the no-section-added sentence and the states of the other parts of #3027; the 5.7c citation of AutomorphicLFunctionsAndLocalFactors AL.1.2.1 re-resolved on main with a computed value; dependency check 0 problems; Suggested.lean elaborates with no output (no declarations); automatic checks all pass. No seeded-sample target lies in changed text. One small correction on the description (bare section id 3.3b), one small correction and one format note carried on untouched text, one carried question.",
+  "text": "7982160963117c36",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6e1b7e679fb6f636e4895508bd61e0a9443b6fd7",
+   "head": "28ce34e69f98b5b13248af296c4131620e28f99c",
+   "findings": 2,
+   "lines": 11,
+   "folders": [
+    "RiemannHypothesisForDirichletLFunctions/ThetaKernelsForUnitaryDualPairs"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "8288fdf0ea637412",
+   "to": "7982160963117c36"
+  }
+ }
+}
