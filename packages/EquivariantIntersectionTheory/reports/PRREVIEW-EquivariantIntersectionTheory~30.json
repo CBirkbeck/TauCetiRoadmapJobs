@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantIntersectionTheory~30",
+  "head": "11ff0407730c879c45150162605b005dee7cad8e",
+  "pr": 6706,
+  "folder": "EquivariantIntersectionTheory",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 9dacfd1. Checked: the pull request's title and description against the head and the diff against main (file, section and Lean-file counts; the sentences on this roadmap); the previous finding R01 (repaired, unchanged); the nine roadmaps on main that cite this one against the consumers list (two merged since the branch was cut are not named: C01); one pinned Tau Ceti declaration opened and computed for m = 2, 3; the dependency check (0 problems); the automatic checks (all pass); elaboration of Suggested.lean (no message); scope checked in full for what the revision adds (no target). No source locator re-read: no passage changed.",
+  "text": "ad91b1faaa67c59e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "11ff0407730c879c45150162605b005dee7cad8e",
+   "head": "e91680b708800b6e2612f5f01b05e6bc34bbc0fe",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "EquivariantIntersectionTheory"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "dd3a68612add02e2",
+   "to": "ad91b1faaa67c59e"
+  }
+ }
+}
