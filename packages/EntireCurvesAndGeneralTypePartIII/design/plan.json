@@ -1,0 +1,1361 @@
+{
+ "roadmap": "EntireCurvesAndGeneralTypePartIII",
+ "title": "Entire curves and general type, part III",
+ "parent": "EntireCurvesAndGeneralType",
+ "summary": "Functions of class P and the bound det >= c for the complex Monge-Ampère determinant at a point and in the viscosity sense, with the viscosity bound of the envelope of supersolutions on a smooth cone; plurisubharmonic functions in disc and viscosity form, circled mollifiers and second-order control; uniform integrability, the weighted a priori inequality, Weyl's lemma for dbar and L2 existence theorems; peak functions with Gaussian decay, packing and the bump property; functions holomorphic on a branched cover, their polynomiality, and many independent polynomials with growth bounds.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "12",
+   "title": "Monge-Ampère bounds in the viscosity sense and the envelope of supersolutions",
+   "targets": [
+    {
+     "id": "12.a",
+     "kind": "definition",
+     "name": "IsClassP",
+     "statement": "w : E -> R is of class P on Omega if it is upper semicontinuous on Omega and locally bounded below at every point of Omega (E a complex normed space).",
+     "hypotheses": [
+      "E complex normed space",
+      "Omega subset of E"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, the class of usc functions locally bounded below"
+     },
+     "prerequisites": [
+      "mathlib:UpperSemicontinuousOn"
+     ],
+     "api": [
+      {
+       "name": "closure",
+       "role": "structure",
+       "statement": "Kept by sums, nonnegative multiples, finite max/min, restriction and composition with continuous maps."
+      },
+      {
+       "name": "bounded_on_compact",
+       "role": "structure",
+       "statement": "On an open Omega, bounded on every compact subset and Borel measurable."
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "12.b",
+     "kind": "definition",
+     "name": "DetGeAt",
+     "statement": "f satisfies det >= c at y if sum_j Lev(f; y; M_j) >= n for every complex n x n matrix M with c |det M|^2 > 1, M_j its rows.",
+     "hypotheses": [
+      "n >= 0",
+      "c real"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, the determinant condition at a point"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.leviForm"
+     ],
+     "api": [
+      {
+       "name": "trivial_cases",
+       "role": "degenerate",
+       "statement": "Holds for every f when c <= 0 or n = 0."
+      },
+      {
+       "name": "mono",
+       "role": "structure",
+       "statement": "det >= c implies det >= c' for c' <= c."
+      }
+     ],
+     "tests": [
+      {
+       "name": "n_one",
+       "kind": "computation",
+       "statement": "For n = 1 and c > 0 the condition reads Lev(f; y; 1) >= c."
+      }
+     ]
+    },
+    {
+     "id": "12.c",
+     "kind": "definition",
+     "name": "DetGeViscosity",
+     "statement": "w satisfies det >= c in the viscosity sense on Omega if every smooth psi with w - psi locally maximal at y in Omega satisfies det >= c at y.",
+     "hypotheses": [
+      "Omega subset of C^n"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, the viscosity form of the determinant condition"
+     },
+     "prerequisites": [
+      "target:12.b",
+      "mathlib:IsLocalMax"
+     ],
+     "api": [
+      {
+       "name": "local",
+       "role": "structure",
+       "statement": "Passes to subsets and to smaller c; holds on unions of open sets where it holds."
+      },
+      {
+       "name": "C2",
+       "role": "compatibility",
+       "statement": "For w of class C^2 on an open set it is equivalent to det >= c at every point."
+      }
+     ],
+     "tests": [
+      {
+       "name": "side_of_contact",
+       "kind": "non-example",
+       "statement": "|z| on the disc of radius 1/(4c) satisfies it; with test functions from below psi = 0 at 0 would reject it."
+      }
+     ]
+    },
+    {
+     "id": "12.d",
+     "kind": "theorem",
+     "name": "detGeAt_iff",
+     "statement": "(i) For n >= 1, c > 0 and W Hermitian: tr(M*WM) >= n for all M with c|det M|^2 > 1 iff W >= 0 and det W >= c. (ii) For f C^2 near y, det >= c at y iff the Levi matrix H at y is psd with det H >= c.",
+     "hypotheses": [
+      "n >= 1",
+      "c > 0",
+      "f of class C^2 near y"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, the determinant condition at a point"
+     },
+     "prerequisites": [
+      "target:12.b",
+      "tauceti:TauCeti.toMatrix₂_leviForm",
+      "mathlib:Matrix.IsHermitian.det_eq_prod_eigenvalues",
+      "mathlib:Real.geom_mean_le_arith_mean_weighted"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "diag_2_quarter",
+       "kind": "non-example",
+       "statement": "W = diag(2, 1/4), c = 1: M = diag(sqrt 0.4, sqrt 3.2) has |det M|^2 = 1.28 and trace 1.6 < 2; det W = 1/2."
+      },
+      {
+       "name": "identity",
+       "kind": "computation",
+       "statement": "W = I_n, c = 1: tr(M*M) > n when |det M|^2 > 1."
+      },
+      {
+       "name": "c_zero",
+       "kind": "degenerate",
+       "statement": "For c = 0 the left side holds for every W, also -I."
+      }
+     ]
+    },
+    {
+     "id": "12.e",
+     "kind": "theorem",
+     "name": "phiMin_upperSemicontinuous",
+     "statement": "For n >= 1, phi_min,delta is upper semicontinuous on C^N \\ {0} with values in [-inf, +inf).",
+     "hypotheses": [
+      "(C, K) cone with curvature field",
+      "n >= 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Cone.lean, the infimum of supersolutions"
+     },
+     "prerequisites": [
+      "roadmap:EntireCurvesAndGeneralTypePartII §8.2(b)",
+      "roadmap:EntireCurvesAndGeneralTypePartII §8.3",
+      "mathlib:upperSemicontinuousOn_iInf"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "delta_zero_plane",
+       "kind": "degenerate",
+       "statement": "C = C^2, K = 0, delta = 0: every constant is a supersolution, phi_min = -inf."
+      }
+     ]
+    },
+    {
+     "id": "12.54",
+     "kind": "theorem",
+     "name": "exists_const_regular",
+     "statement": "For a cone C, f scale-invariant and eta > 0 there is a scale-invariant g (a constant works) with |g| <= eta, |Lev g| <= eta FS, such that at every y in pts with (f+g)(y) = 0 some V in T_y has D(f+g)(y)V != 0.",
+     "hypotheses": [
+      "C cone of any dimension",
+      "f scale-invariant",
+      "eta > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Brody.lean, step 54; proof AH/HyperbolicCones/Shift.lean"
+     },
+     "prerequisites": [
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)",
+      "roadmap:EntireCurvesAndGeneralType §4.5",
+      "tauceti:TauCeti.addHaar_image_criticalPoints_eq_zero",
+      "mathlib:IsCompact.elim_nhds_subcover"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fs_ratio",
+       "kind": "non-example",
+       "statement": "C = C^2, f = |y1|^2/|y|^2: g = 0 fails at (0,1); constants other than 0, -1 work."
+      },
+      {
+       "name": "n_zero_axes",
+       "kind": "degenerate",
+       "statement": "Cone y1 y2 = 0: the constant must avoid -a1, -a2."
+      }
+     ]
+    },
+    {
+     "id": "12.55",
+     "kind": "theorem",
+     "name": "exists_smoothMin",
+     "statement": "n >= 1, eta > 0, phi supersolution, psi scale-invariant and a supersolution wherever psi <= phi + eta on pts: there is a supersolution chi <= phi and chi <= psi + eta on pts.",
+     "hypotheses": [
+      "n >= 1",
+      "eta > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Brody.lean, step 55; proof AH/AnalyticStepProofs/FormHeightToCone.lean"
+     },
+     "prerequisites": [
+      "target:12.54",
+      "roadmap:EntireCurvesAndGeneralTypePartII §8.3",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)",
+      "roadmap:EntireCurvesAndGeneralType §4.5",
+      "tauceti:TauCeti.leviForm_scalar_comp_apply"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "phi = 2, psi = 1 on C^2, delta = 3: chi = 1 - w log(1 + e^(-1/w)) in (1 - w log 2, 1)."
+      }
+     ]
+    },
+    {
+     "id": "12.56",
+     "kind": "theorem",
+     "name": "exists_lt_of_phiMin_le",
+     "statement": "n >= 1, psi scale-invariant and a supersolution at y in pts, phi_min <= psi on pts near y: some supersolution phi has phi(y) < psi(y).",
+     "hypotheses": [
+      "n >= 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Brody.lean, step 56; proof AH/AnalyticStepProofs/FormHeightPts.lean"
+     },
+     "prerequisites": [
+      "target:12.55",
+      "roadmap:EntireCurvesAndGeneralTypePartII §8.2(b)",
+      "roadmap:EntireCurvesAndGeneralTypePartII §8.3",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)",
+      "roadmap:EntireCurvesAndGeneralType §4.5",
+      "mathlib:Real.smoothTransition"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant",
+       "kind": "computation",
+       "statement": "C^2, delta = 3, psi = gamma > 0: gamma/2 is a supersolution below psi."
+      }
+     ]
+    },
+    {
+     "id": "12.58",
+     "kind": "theorem",
+     "name": "envelope_viscosity_bound",
+     "statement": "n >= 1, chi, g holomorphic on open U in C^n, F_chi(t) frames through chi(t), g != 0, supersolutions bounded below by -D near each chi(t): phi_min finite on chi(U), w = Phi_(delta, phi_min)(chi, F_chi) - (1 + delta) log|g|^2 is of class P on U, and each t has a polydisc B(t, r) in U and c > 0 with det >= c in the viscosity sense there.",
+     "hypotheses": [
+      "n >= 1",
+      "U open",
+      "chi, g holomorphic on U",
+      "F_chi(t) a frame through chi(t)",
+      "g(t) != 0",
+      "local lower bound -D on supersolutions along chi"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/Brody.lean, step 58; proof AH/AnalyticStepProofs/SpaceField.lean"
+     },
+     "prerequisites": [
+      "target:12.a",
+      "target:12.c",
+      "target:12.e",
+      "target:12.56",
+      "roadmap:EntireCurvesAndGeneralTypePartII §8.2",
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)",
+      "roadmap:EntireCurvesAndGeneralType §4.3(b)",
+      "roadmap:EntireCurvesAndGeneralType §4.5",
+      "roadmap:EntireCurvesAndGeneralType §4.6(f)",
+      "tauceti:TauCeti.leviForm_comp_apply",
+      "tauceti:TauCeti.leviForm_re_eq_zero",
+      "tauceti:Matrix.det_gram_sum_smul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "chart_plane",
+       "kind": "computation",
+       "statement": "chi(t) = (1, t) in C^2: Gram(F_chi) = 1, c = 1/(2 e^D (1 + |t|^2)^2), witness frame ((1,s),(0,m)) with Gram |m|^2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "13",
+   "title": "Plurisubharmonic functions in disc form and in viscosity form",
+   "targets": [
+    {
+     "id": "13.a",
+     "kind": "definition",
+     "name": "IsPshDisc",
+     "statement": "w of class P on open Omega is plurisubharmonic in disc form if w(y) <= circle mean of zeta -> w(y + zeta v) whenever the closed disc y + zeta v lies in Omega.",
+     "hypotheses": [
+      "E complex normed space",
+      "Omega open"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, the disc form"
+     },
+     "prerequisites": [
+      "target:12.a",
+      "mathlib:Real.circleAverage"
+     ],
+     "api": [
+      {
+       "name": "closure",
+       "role": "structure",
+       "statement": "Kept by sums, nonnegative multiples, finite maxima and complex-affine maps."
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "13.b",
+     "kind": "definition",
+     "name": "IsPshViscosity",
+     "statement": "w is plurisubharmonic in viscosity form on open Omega if Lev(psi; y; v) >= 0 whenever psi is smooth and w - psi has a local maximum at y in Omega.",
+     "hypotheses": [
+      "Omega open"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, the viscosity form"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.leviForm"
+     ],
+     "api": [
+      {
+       "name": "from_det",
+       "role": "compatibility",
+       "statement": "For n >= 1, c > 0, det >= c in the viscosity sense implies the viscosity form (12.d)."
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "13.d",
+     "kind": "theorem",
+     "name": "isPshDisc_iff_ereal",
+     "statement": "For w of class P on open Omega in C^n: disc form iff (w : EReal) is plurisubharmonic in the sense of SingularHermitianMetricsAndL2Methods §0.1.",
+     "hypotheses": [
+      "Omega open in C^n",
+      "w of class P"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, the disc form (comparison: this roadmap's own)"
+     },
+     "prerequisites": [
+      "target:13.a",
+      "roadmap:SingularHermitianMetricsAndL2Methods §0.1",
+      "roadmap:PDE §3.2a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "log_pole",
+       "kind": "non-example",
+       "statement": "log|z1| is psh in §0.1 but not of class P."
+      }
+     ]
+    },
+    {
+     "id": "13.e",
+     "kind": "theorem",
+     "name": "isPsh_iff_levi_nonneg",
+     "statement": "For w of class C^2 on open Omega in C^n: disc form iff viscosity form iff Lev(w; y; v) >= 0 everywhere.",
+     "hypotheses": [
+      "Omega open in C^n",
+      "w of class C^2"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, the two forms (the criterion is this roadmap's own)"
+     },
+     "prerequisites": [
+      "roadmap:EntireCurvesAndGeneralType §3.1(b)",
+      "tauceti:TauCeti.leviForm_comp_apply"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "laplacian_only",
+       "kind": "non-example",
+       "statement": "|z1|^2 - |z2|^2/2 has positive Laplacian but Lev(e2) = -1/2."
+      }
+     ]
+    },
+    {
+     "id": "13.4",
+     "kind": "theorem",
+     "name": "isPshViscosity_iff_isPshDisc",
+     "statement": "For w of class P on open Omega in C^n: viscosity form iff disc form.",
+     "hypotheses": [
+      "Omega open in C^n",
+      "w of class P"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 4; proof AH/HolomorphicPeakFunctions/EqOrNeCircleAverageConst.lean"
+     },
+     "prerequisites": [
+      "target:13.a",
+      "target:13.b",
+      "target:13.e",
+      "roadmap:EntireCurvesAndGeneralType §3.1(b)",
+      "mathlib:AddCircle.span_fourier_closure_eq_top",
+      "mathlib:UpperSemicontinuousOn.exists_isMaxOn"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "abs_z1",
+       "kind": "computation",
+       "statement": "|z1| on C^2 satisfies both forms; no test function touches at z1 = 0."
+      },
+      {
+       "name": "penalty",
+       "kind": "computation",
+       "statement": "psi_K = -eps|z1|^2 + K|z2|^2 has Lev(e1) = -eps while its Laplacian is 4(K - eps) > 0."
+      }
+     ]
+    },
+    {
+     "id": "13.6",
+     "kind": "theorem",
+     "name": "le_setAverage_of_viscosity_laplacian_nonneg",
+     "statement": "E finite-dimensional real inner product space, w usc and bounded below on a closed ball, Laplacian of every smooth test function touching from above at interior points >= 0: w(centre) <= ball average, and w is subharmonic in the sense of PDE §3.2a on the open ball.",
+     "hypotheses": [
+      "E finite-dimensional real inner product space",
+      "r > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 6; proof AH/PlurisubharmonicWeights/VolumeBall.lean"
+     },
+     "prerequisites": [
+      "roadmap:PDE §3.2a",
+      "tauceti:TauCeti.exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere",
+      "tauceti:InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq_of_continuousOn",
+      "mathlib:ContDiffBump"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "abs_x",
+       "kind": "computation",
+       "statement": "|x| on [-1,1]: 0 <= 1/2; -|x| fails the hypothesis with psi = -K x^2."
+      },
+      {
+       "name": "norm_sq",
+       "kind": "computation",
+       "statement": "|x|^2 on R^d: average d/(d+2)."
+      }
+     ]
+    },
+    {
+     "id": "13.c",
+     "kind": "definition",
+     "name": "CircledMollifier",
+     "statement": "A smooth rho >= 0 with compact support in B(0,1), integral 1 and rho(a zeta) = rho(zeta) for |a| = 1; w_s(y) = integral of rho(zeta) w(y + s zeta).",
+     "hypotheses": [],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, circled mollifiers and the mollification"
+     },
+     "prerequisites": [
+      "mathlib:ContDiffBump",
+      "mathlib:MeasureTheory.convolution"
+     ],
+     "api": [
+      {
+       "name": "radial",
+       "role": "structure",
+       "statement": "Radial bumps in the Euclidean unit ball are circled; first moment 0."
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "13.5",
+     "kind": "theorem",
+     "name": "mollify_psh",
+     "statement": "Circled mollifiers exist; for w psh in disc form on Omega: w_s(y) -> w(y), and if the closed polydisc B(y, s) lies in Omega then w_s is smooth near y, w(y) <= w_s(y) and Lev(w_s; y; .) >= 0.",
+     "hypotheses": [
+      "Omega open",
+      "w psh in disc form"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 5; proof AH/AnalyticStepProofs/ExistsSpaceHball.lean"
+     },
+     "prerequisites": [
+      "target:13.a",
+      "target:13.c",
+      "target:13.e",
+      "mathlib:HasCompactSupport.contDiff_convolution_left"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "norm_sq",
+       "kind": "computation",
+       "statement": "|z|^2: w_s = w + s^2 m_2."
+      },
+      {
+       "name": "not_circled",
+       "kind": "non-example",
+       "statement": "first moment a != 0: w_s(-a) - w(-a) = -2s|a|^2 + s^2 m_2 < 0."
+      }
+     ]
+    },
+    {
+     "id": "13.7",
+     "kind": "theorem",
+     "name": "mollify_detGe",
+     "statement": "w of class P with det >= c in the viscosity sense on Omega, rho circled, closed polydisc B(y, s) in Omega: w_s satisfies det >= c at y.",
+     "hypotheses": [
+      "Omega open",
+      "w of class P"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 7; proof AH/PlurisubharmonicWeights/EqZeroOrPosBBound.lean"
+     },
+     "prerequisites": [
+      "target:13.5",
+      "target:13.6",
+      "target:12.c",
+      "tauceti:TauCeti.leviForm_comp_apply"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quadratic",
+       "kind": "computation",
+       "statement": "c^(1/n)|z|^2 has Levi determinant c, unchanged by mollification."
+      }
+     ]
+    },
+    {
+     "id": "13.8",
+     "kind": "theorem",
+     "name": "levi_bounds_of_detGe",
+     "statement": "n >= 1, c > 0, f C^2 with det >= c at y: 0 <= Lev(f;y;v) <= tr Lev f(y) |v|^2, and every Lambda >= tr Lev f(y) is positive with Lev(f;y;v) >= (c/Lambda^(n-1)) |v|^2.",
+     "hypotheses": [
+      "n >= 1",
+      "c > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 8; proof AH/AnalyticStepProofs/HdetMatrix.lean"
+     },
+     "prerequisites": [
+      "target:12.d",
+      "mathlib:Matrix.IsHermitian.eigenvalues"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exponent",
+       "kind": "non-example",
+       "statement": "H = diag(t, 1/t): lambda_1 = 1/t >= t/(t^2+1) but < 1 = c."
+      }
+     ]
+    },
+    {
+     "id": "13.9",
+     "kind": "theorem",
+     "name": "exists_good_set",
+     "statement": "w psh in disc form with |w| <= b on B(y0, r), rho circled: there is Lambda such that the y in B(y0, r/2) with w_s(y) <= w(y) + Lambda s^2 and tr Lev w_s <= Lambda on B(y, 10s) for all s in (0, r/100) form a set of positive outer measure.",
+     "hypotheses": [
+      "r > 0",
+      "|w| <= b"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 9; proof AH/HolomorphicCurveEstimates/HconvBall.lean"
+     },
+     "prerequisites": [
+      "target:13.5",
+      "target:13.e",
+      "roadmap:EntireCurvesAndGeneralType §3.1(b)",
+      "mathlib:Vitali.exists_disjoint_subfamily_covering_enlargement_ball",
+      "mathlib:MeasureTheory.tendsto_measure_iUnion_atTop"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "norm_sq",
+       "kind": "computation",
+       "statement": "|z|^2: Lambda = 1 and every point qualifies."
+      },
+      {
+       "name": "cone_point",
+       "kind": "non-example",
+       "statement": "|z|: 0 qualifies for no Lambda since w_s(0) = s m_1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "14",
+   "title": "L2 estimates for dbar",
+   "targets": [
+    {
+     "id": "14.10",
+     "kind": "theorem",
+     "name": "lintegral_exp_neg_le",
+     "statement": "There are kappa > 0 and C depending on n with integral over B(0,1) of e^(-k) <= C for k psh in disc form on B(0,4), k <= 0 there, k(0) >= -kappa.",
+     "hypotheses": [
+      "polydiscs"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 10; proof AH/PlurisubharmonicWeights/BallBoundToNNReal.lean"
+     },
+     "prerequisites": [
+      "target:13.a",
+      "target:13.d",
+      "roadmap:SingularHermitianMetricsAndL2Methods §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quadratic",
+       "kind": "computation",
+       "statement": "kappa(|z|^2/16 - 1): bound pi e^kappa."
+      },
+      {
+       "name": "truncated_log",
+       "kind": "non-example",
+       "statement": "max(log(|z|^2/16), -kappa): 16 pi (1 + kappa - 2 log 4), unbounded in kappa."
+      }
+     ]
+    },
+    {
+     "id": "14.11",
+     "kind": "theorem",
+     "name": "apriori_dbar",
+     "statement": "For phi smooth and alpha smooth compactly supported: int Lev(phi; y; alpha) e^-phi <= int (|sum_j (d_j alpha_j - d_j phi alpha_j)|^2 + 1/2 sum |dbar_j alpha_k - dbar_k alpha_j|^2) e^-phi.",
+     "hypotheses": [],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 11; proof AH/HolomorphicPeakFunctions/ContDiffHasCompactSupport.lean"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.wirtingerDeriv",
+      "tauceti:TauCeti.conjWirtingerDeriv",
+      "mathlib:integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "phi_zero",
+       "kind": "degenerate",
+       "statement": "n = 1, phi = 0: int |d alpha|^2 = int |dbar alpha|^2."
+      },
+      {
+       "name": "sign",
+       "kind": "non-example",
+       "statement": "phi = a|z|^2, alpha = e^((a-c)|z|^2): a(2c-a) <= c^2; the opposite sign fails at c = 2a."
+      }
+     ]
+    },
+    {
+     "id": "14.12",
+     "kind": "theorem",
+     "name": "apriori_dbar_L2",
+     "statement": "The inequality of 14.11 for L2 data vanishing outside a bounded set with beta = sum d_j alpha_j and gamma_jk = dbar_j alpha_k - dbar_k alpha_j weakly.",
+     "hypotheses": [
+      "data in L2 vanishing for ||y|| > R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 12; proof AH/HolomorphicCurveEstimates/HbasicHsupp.lean"
+     },
+     "prerequisites": [
+      "target:14.11",
+      "mathlib:MeasureTheory.Lp",
+      "mathlib:ContDiffBump"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "14.13",
+     "kind": "theorem",
+     "name": "weyl_dbar",
+     "statement": "u locally integrable on open Omega in C^n with int u dbar_j theta = 0 for all test theta and j agrees a.e. with a holomorphic function.",
+     "hypotheses": [
+      "Omega open"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 13; proof AH/PlurisubharmonicWeights/IndicatorClosedBall.lean"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq",
+      "mathlib:differentiableAt_iff_restrictScalars"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n_one",
+       "kind": "compatibility",
+       "statement": "n = 1 is TauCeti.HasWeakConjWirtingerDerivOn.exists_differentiableOn_ae_eq."
+      },
+      {
+       "name": "all_j",
+       "kind": "non-example",
+       "statement": "conj(z2) on C^2 has dbar_1 = 0 only."
+      }
+     ]
+    },
+    {
+     "id": "14.a",
+     "kind": "definition",
+     "name": "IsAdmissibleTriple",
+     "statement": "(g, F, phi) on open Omega: g, phi smooth on Omega, F continuous >= 0, Lev(phi) >= 0 and |dbar g(y)(v)|^2 <= F(y) Lev(phi; y; v).",
+     "hypotheses": [
+      "Omega open"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, admissible data"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.conjWirtingerDeriv",
+      "tauceti:TauCeti.leviForm"
+     ],
+     "api": [
+      {
+       "name": "dual_norm",
+       "role": "compatibility",
+       "statement": "Admissible iff F >= the norm |dbar g|^2_(i dd^c phi) of SingularHermitianMetricsAndL2Methods §3.8."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zbar",
+       "kind": "computation",
+       "statement": "g = conj z, phi = |z|^2: F = 1 admissible, F = 1/2 not."
+      }
+     ]
+    },
+    {
+     "id": "14.14",
+     "kind": "theorem",
+     "name": "exists_holomorphic_cutoff",
+     "statement": "Hörmander's three-weight theorem on arbitrary open Omega with weights phi - 2psi, phi - psi, phi, Lev phi0 + 2|d psi|^2|v|^2 <= Lev phi, cut-offs with ||D eta_k||^2 <= b e^psi: h holomorphic with int |g - h|^2 e^-(phi-2psi) <= 2 int F e^-(phi-2psi).",
+     "hypotheses": [
+      "Omega open",
+      "(g, F, phi0) admissible",
+      "cut-offs eta_k",
+      "finiteness of the two integrals of g"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 14; proof AH/PlurisubharmonicWeights/DifferentiableOnConstHM.lean (statement read in Space.lean)"
+     },
+     "prerequisites": [
+      "target:14.a",
+      "target:14.11",
+      "target:14.12",
+      "target:14.13",
+      "mathlib:InnerProductSpace.toDual"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "plane",
+       "kind": "computation",
+       "statement": "Omega = C, psi = 0, phi = |z|^2, g = conj z: h = 0 gives pi <= 2 pi."
+      }
+     ]
+    },
+    {
+     "id": "14.15",
+     "kind": "theorem",
+     "name": "exists_holomorphic_pseudoconvex",
+     "statement": "Omega pseudoconvex, (g, F, phi) admissible: h holomorphic on Omega with int |g - h|^2 e^-phi <= int F e^-phi (constant 1; the development states 2 on interiors of compacts).",
+     "hypotheses": [
+      "Omega pseudoconvex (EntireCurvesAndGeneralType §3.3(d))"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 15; proof AH/PlurisubharmonicWeights/ContDiffOnDetIdentity.lean"
+     },
+     "prerequisites": [
+      "target:14.13",
+      "target:14.a",
+      "roadmap:EntireCurvesAndGeneralType §3.3(d)",
+      "roadmap:SingularHermitianMetricsAndL2Methods §0.1",
+      "roadmap:SingularHermitianMetricsAndL2Methods §3.1",
+      "roadmap:SingularHermitianMetricsAndL2Methods §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sharp",
+       "kind": "computation",
+       "statement": "Omega = C, phi = |z|^2, g = conj z, F = 1: every holomorphic h gives >= pi, h = 0 gives pi."
+      }
+     ]
+    },
+    {
+     "id": "14.16",
+     "kind": "theorem",
+     "name": "exists_holomorphic_psh_weight",
+     "statement": "Omega pseudoconvex, w psh in disc form, (g, F, phi) admissible: h holomorphic with int |g - h|^2 e^-(w+phi) <= int F e^-(w+phi).",
+     "hypotheses": [
+      "Omega pseudoconvex",
+      "w psh in disc form"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 16; proof AH/AnalyticStepProofs/DifferentiableOnConstENNReal.lean"
+     },
+     "prerequisites": [
+      "target:14.13",
+      "target:14.15",
+      "target:13.d",
+      "target:14.a",
+      "roadmap:EntireCurvesAndGeneralType §3.3(d)",
+      "roadmap:SingularHermitianMetricsAndL2Methods §0.3",
+      "roadmap:SingularHermitianMetricsAndL2Methods §3.8",
+      "mathlib:MeasureTheory.lintegral_liminf_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "w_zero",
+       "kind": "degenerate",
+       "statement": "w = 0 is 14.15."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "15",
+   "title": "Peak functions and the bump property",
+   "targets": [
+    {
+     "id": "15.17",
+     "kind": "theorem",
+     "name": "re_eq_and_dbar_le",
+     "statement": "v smooth on B(0,r) with |Lev v| <= Lambda: P(y) = v(0) + 2 sum_j y_j int_0^1 d_j v(ty) dt has Re P = v and |dbar P(y)(u)| <= Lambda |y||u| <= n Lambda ||y|| ||u||.",
+     "hypotheses": [
+      "r > 0",
+      "|Lev(v; y; u)| <= Lambda |u|^2"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 17; proof AH/PlurisubharmonicWeights/ContDiffFderiv.lean"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.wirtingerDeriv",
+      "tauceti:TauCeti.conjWirtingerDeriv",
+      "mathlib:hasFDerivAt_integral_of_dominated_of_fderiv_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "norm_sq",
+       "kind": "computation",
+       "statement": "v = |z|^2: P = |y|^2, dbar P(y)(u) = y conj(u); without the factor 2 Re P = (v + v(0))/2."
+      },
+      {
+       "name": "re_sq",
+       "kind": "computation",
+       "statement": "v = (Re z)^2: Lambda = 1/2, P = y Re y."
+      }
+     ]
+    },
+    {
+     "id": "15.19",
+     "kind": "theorem",
+     "name": "exists_peak",
+     "statement": "n >= 1, l > 0, Lambda: there is C such that for R >= 3 and v smooth on B(0,R) with l|u|^2 <= Lev v <= Lambda |u|^2 some h holomorphic on B(0,R) has int_B(0,1) |h|^2 e^-v >= 1 and |h(y)|^2 e^-v(y) <= C e^(-(l/8)||y||^2) on B(0, R-1).",
+     "hypotheses": [
+      "n >= 1",
+      "l > 0",
+      "R >= 3"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 19; proof AH/AnalyticStepProofs/ExpENNReal.lean"
+     },
+     "prerequisites": [
+      "target:15.17",
+      "target:14.13",
+      "roadmap:EntireCurvesAndGeneralType §3.3(d)",
+      "roadmap:SingularHermitianMetricsAndL2Methods §3.7",
+      "roadmap:SingularHermitianMetricsAndL2Methods §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "gaussian",
+       "kind": "computation",
+       "statement": "v = l|z|^2, n = 1: constant h with c^2 = l/(pi(1 - e^-l))."
+      },
+      {
+       "name": "rate",
+       "kind": "non-example",
+       "statement": "a decay rate beta > l is impossible (normal families and Liouville)."
+      }
+     ]
+    },
+    {
+     "id": "15.20",
+     "kind": "theorem",
+     "name": "exists_packing",
+     "statement": "G of positive outer measure: there is c > 0 such that for every eps > 0 and small s there are y_i in G with k s^(2n) >= c, disjoint polydiscs B(y_i, s), every point of which is within eps s of G.",
+     "hypotheses": [
+      "lambda(G) > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 20; proof AH/AnalyticStepProofs/EqZeroOrPosNonemptyOfMeasureNeZero.lean"
+     },
+     "prerequisites": [
+      "mathlib:MeasureTheory.toMeasurable",
+      "mathlib:MeasureTheory.Measure.measure_toMeasurable_inter_of_sfinite",
+      "mathlib:IsUnifLocDoublingMeasure.ae_tendsto_measure_inter_div",
+      "mathlib:MeasureTheory.tendstoUniformlyOn_of_ae_tendsto"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "disc",
+       "kind": "computation",
+       "statement": "G the closed unit disc: about pi/(36 s^2) lattice points, k s^2 about pi/36."
+      },
+      {
+       "name": "null",
+       "kind": "non-example",
+       "statement": "a point: k s^2 -> 0."
+      }
+     ]
+    },
+    {
+     "id": "15.a",
+     "kind": "definition",
+     "name": "HasBumpProperty",
+     "statement": "(U, w, psi): for every C >= 0 there is tau in (0,1] such that for large m there are k >= C tau m^n smooth g_i with disjoint compact supports in U, each in a polydisc of radius (tau m)^(-1/2), with C int |dbar g_i|^2 e^-m(w + tau psi) < tau m int |g_i|^2 e^-m(w + tau psi).",
+     "hypotheses": [
+      "U open"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, the bump property"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.conjWirtingerDeriv",
+      "mathlib:MeasureTheory.lintegral"
+     ],
+     "api": [
+      {
+       "name": "constants",
+       "role": "structure",
+       "statement": "Unchanged when constants are added to w or psi; passes to larger U."
+      }
+     ],
+     "tests": [
+      {
+       "name": "w_zero",
+       "kind": "non-example",
+       "statement": "w = 0 on a disc fails for C = 1: Dirichlet bound j0,1^2/4 tau m forces C < 0.69."
+      }
+     ]
+    },
+    {
+     "id": "15.21",
+     "kind": "theorem",
+     "name": "hasBumpProperty_of_detGe",
+     "statement": "n >= 1, w of class P with |w| <= b and det >= c > 0 in the viscosity sense on B(y0, r): (B(y0, r), w, 0) has the bump property.",
+     "hypotheses": [
+      "n >= 1",
+      "c > 0",
+      "|w| <= b"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 21; proof AH/PlurisubharmonicWeights/HlengthBall.lean"
+     },
+     "prerequisites": [
+      "target:13.4",
+      "target:13.5",
+      "target:13.7",
+      "target:13.8",
+      "target:13.9",
+      "target:14.10",
+      "target:15.19",
+      "target:15.20",
+      "target:15.a",
+      "target:12.d",
+      "target:13.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "15.22",
+     "kind": "theorem",
+     "name": "hasBumpProperty_twist",
+     "statement": "psi smooth: bump property for (B(y0, r), w, 0) implies it for (B(y0, r), w, psi).",
+     "hypotheses": [
+      "psi smooth on C^n"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HolomorphicPeakFunctions/Space.lean, step 22; proof AH/AnalyticStepProofs/BallNonnegToNNReal.lean"
+     },
+     "prerequisites": [
+      "target:15.a",
+      "tauceti:TauCeti.wirtingerDeriv",
+      "mathlib:taylor_mean_remainder_lagrange"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pluriharmonic",
+       "kind": "computation",
+       "statement": "psi = Re(a z): twisted functions e^(m tau a (z - y_i)/2) g_i have the same ratios."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "16",
+   "title": "Holomorphic functions on a branched cover",
+   "targets": [
+    {
+     "id": "16.a",
+     "kind": "definition",
+     "name": "IsHolomorphicOnCover",
+     "statement": "h : C^n x C -> C is holomorphic on Z if h o beta is holomorphic on U for every branch (U, beta).",
+     "hypotheses": [
+      "Z branched-cover data"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/EqnRoot.lean, functions holomorphic along the branches"
+     },
+     "prerequisites": [
+      "roadmap:EntireCurvesAndGeneralType §6.1"
+     ],
+     "api": [
+      {
+       "name": "ring",
+       "role": "structure",
+       "statement": "Polynomials and S/Delta^e are holomorphic on Z; a ring."
+      }
+     ],
+     "tests": [
+      {
+       "name": "sqrt",
+       "kind": "computation",
+       "statement": "P = t^2 - xi, Delta = 4 xi: h = t is holomorphic on Z."
+      }
+     ]
+    },
+    {
+     "id": "16.b",
+     "kind": "definition",
+     "name": "BranchConditions",
+     "statement": "(i) psh along the branches: w o beta of class P and psh in viscosity form on U; (ii) local determinant bounds along the branches: w o beta of class P and det >= c > 0 in the viscosity sense on polydiscs B(xi, r) in U.",
+     "hypotheses": [
+      "Z branched-cover data"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/EqnRoot.lean, the two branch conditions"
+     },
+     "prerequisites": [
+      "target:12.a",
+      "target:12.c",
+      "target:13.b"
+     ],
+     "api": [
+      {
+       "name": "ii_implies_i",
+       "role": "structure",
+       "statement": "For n >= 1, (ii) implies (i) by 12.d."
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "16.c",
+     "kind": "definition",
+     "name": "IsL2Along",
+     "statement": "h is L2 for (a, W) if there is B with int_U rho_a |h o beta|^2 e^-(W o beta) <= B for every branch (U, beta).",
+     "hypotheses": [
+      "a in N"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/EqnRoot.lean, the L2 condition along the branches"
+     },
+     "prerequisites": [
+      "roadmap:EntireCurvesAndGeneralType §6.1",
+      "mathlib:MeasureTheory.lintegral"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "16.25",
+     "kind": "theorem",
+     "name": "exists_correction",
+     "statement": "For every Z there is a such that for every branch and closed polydisc in it there is C, for all w psh along the branches, l > 0 and g smooth compactly supported in the polydisc: h holomorphic on Z, L2 for (a, w + l ell), with l int |g - h o beta|^2 e^-(w o beta + l ell) <= C int |dbar g|^2 e^-(w o beta + l ell).",
+     "hypotheses": [
+      "quantifier order a, branch, polydisc, C, then w, l, g"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/EqnRoot.lean, step 25; proof AH/HolomorphicCurveEstimates/RootHdisc.lean"
+     },
+     "prerequisites": [
+      "target:13.4",
+      "target:14.16",
+      "target:14.a",
+      "target:16.a",
+      "target:16.b",
+      "target:16.c",
+      "roadmap:EntireCurvesAndGeneralType §3.2(c)",
+      "roadmap:EntireCurvesAndGeneralType §4.2(a)",
+      "roadmap:EntireCurvesAndGeneralType §6.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "levi_ell",
+       "kind": "computation",
+       "statement": "Lev(ell; (1,0); e1) = 1/4 = |v|^2/(1+|xi|^2)^2, Lev(ell; (1,0); e2) = 1/2."
+      }
+     ]
+    },
+    {
+     "id": "16.26",
+     "kind": "theorem",
+     "name": "eq_div_pow_of_polynomial_growth",
+     "statement": "There is e (e = deg_t P) such that every h holomorphic on Z with |h| <= B(1 + |xi|^2)^a on Z.pts agrees there with S/Delta^e, S in C[xi][t], deg_t S < deg_t P.",
+     "hypotheses": [
+      "Z branched-cover data"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/EqnRoot.lean, step 26; proof AH/PlurisubharmonicWeights/NormIdentityKey.lean (statement read in EqnRoot.lean)"
+     },
+     "prerequisites": [
+      "target:16.a",
+      "roadmap:EntireCurvesAndGeneralType §6.1",
+      "roadmap:EntireCurvesAndGeneralType §6.2",
+      "tauceti:TauCeti.exists_analyticOnNhd_eqOn_sdiff_setOf_forall_eq_zero",
+      "mathlib:Differentiable.exists_eq_polynomial_eval_of_isBigO_pow",
+      "mathlib:Matrix.det_vandermonde",
+      "mathlib:Algebra.norm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "crossing",
+       "kind": "non-example",
+       "statement": "P = t(t - xi), Delta = xi^2: h = t/xi needs e >= 1; Delta h = xi t."
+      },
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "P = t, Delta = 1: Liouville with polynomial growth."
+      }
+     ]
+    },
+    {
+     "id": "16.27",
+     "kind": "theorem",
+     "name": "exists_many_independent",
+     "statement": "n >= 1, w with local determinant bounds along the branches: there is a such that for every C there is tau in (0,1] such that for large m there are k >= C tau m^n functions holomorphic on Z, L2 for (a, m w + tau m ell), linearly independent on Z.pts.",
+     "hypotheses": [
+      "n >= 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/EqnRoot.lean, step 27; proof AH/AnalyticStepProofs/ArithmeticHyperbolic2.lean"
+     },
+     "prerequisites": [
+      "target:15.21",
+      "target:15.22",
+      "target:16.25",
+      "target:12.d",
+      "target:16.b",
+      "roadmap:EntireCurvesAndGeneralType §6.2",
+      "mathlib:LinearMap.ker_ne_bot_of_finrank_lt"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "monomials",
+       "kind": "computation",
+       "statement": "Trivial cover, n = 1, w = |xi|^2: all monomials qualify."
+      }
+     ]
+    },
+    {
+     "id": "16.28",
+     "kind": "theorem",
+     "name": "sup_le_of_L2",
+     "statement": "For X with X_0 = Delta^e there are E, E' such that for every h holomorphic on Z, L2 for (a, w), every w, i, j, A with w <= A + j ell - i log|X/Delta^e|^2: |Delta^E h|^2 |X/Delta^e|^(2i) <= B (1 + |xi|^2)^(j + E').",
+     "hypotheses": [
+      "E, E' independent of h, w, i, j, A"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/EqnRoot.lean, step 28; proof AH/AnalyticStepProofs/AndEventuallyGeAtTop.lean"
+     },
+     "prerequisites": [
+      "target:16.a",
+      "target:16.c",
+      "roadmap:EntireCurvesAndGeneralType §3.2(c)",
+      "roadmap:EntireCurvesAndGeneralType §6.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "monomial",
+       "kind": "computation",
+       "statement": "Trivial cover, n = 1, a = 0, h = xi^q, w = j ell: L2 iff j >= q + 2."
+      }
+     ]
+    },
+    {
+     "id": "16.29",
+     "kind": "theorem",
+     "name": "exists_many_polynomials",
+     "statement": "n >= 1, a >= 0, X_0 = Delta^e, w with local determinant bounds and w <= A + a ell - b log|X/Delta^e|^2: for every C there are tau in (0,1] and E such that for large m there are k >= C tau m^n linearly independent S_i in C[xi][t], deg_t S_i < deg_t P, with |S_i|^2 |X/Delta^e|^(2bm) <= B_i (1 + |xi|^2)^(ceil(m(a + tau)) + E) on Z.pts.",
+     "hypotheses": [
+      "n >= 1",
+      "a >= 0",
+      "quantifier order C, tau, E, m"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/HyperbolicCones/EqnRoot.lean, step 29; implication in AH/PlurisubharmonicWeights/ConeConditionPtsConditionCondition.lean; proof AH/AnalyticStepProofs/TotalDegr.lean"
+     },
+     "prerequisites": [
+      "target:16.26",
+      "target:16.27",
+      "target:16.28",
+      "target:16.b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_count",
+       "kind": "computation",
+       "statement": "Trivial cover, w = a ell: binom(D + n, n) >= (ma)^n/n! >= C tau m^n for tau <= a^n/(C n!)."
+      },
+      {
+       "name": "growth_needed",
+       "kind": "non-example",
+       "statement": "a = 0, b = 0 is impossible on the trivial cover (Liouville for psh functions)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "EntireCurvesAndGeneralType",
+   "sections": [
+    "§3.1(b)",
+    "§3.2(c)",
+    "§3.3(d)",
+    "§4.1",
+    "§4.2(a)",
+    "§4.3(b)",
+    "§4.5",
+    "§4.6(f)",
+    "§6.1",
+    "§6.2"
+   ],
+   "what": "Base of the family: disc formulas, polydisc sub-mean value and normal families, pseudoconvex open sets, cones with frames, Gram and FS, the geometry of a cone, Phi and omega with their Levi forms, invariant extensions, branched-cover data, branches and the pseudoconvex neighbourhood with a holomorphic root."
+  },
+  {
+   "roadmap": "EntireCurvesAndGeneralTypePartII",
+   "sections": [
+    "§8.2",
+    "§8.3"
+   ],
+   "what": "Supersolutions at a level, their infimum, and (43): constants, scaling, stability."
+  },
+  {
+   "roadmap": "SingularHermitianMetricsAndL2Methods",
+   "sections": [
+    "§0.1",
+    "§0.3",
+    "§1.2",
+    "§3.1",
+    "§3.7",
+    "§3.8"
+   ],
+   "what": "Plurisubharmonic functions with values in [-inf, inf), radial regularisation, Skoda's uniform integrability, pseudoconvexity, the weighted sub-mean value inequality and Hörmander's estimate with the datum measured by the Levi form."
+  },
+  {
+   "roadmap": "PDE",
+   "sections": [
+    "§3.2a"
+   ],
+   "what": "Upper semicontinuous subharmonic functions defined by sphere means."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "EntireCurvesAndGeneralTypePartIV",
+   "what": "12.1(a)-(c), (58), 16.1(b) and (29): the weight at the threshold and the count of sections."
+  }
+ ],
+ "gaps": []
+}
