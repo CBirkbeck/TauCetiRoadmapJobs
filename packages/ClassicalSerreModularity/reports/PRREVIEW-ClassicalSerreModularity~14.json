@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalSerreModularity~14",
+  "head": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+  "pr": 4629,
+  "folder": "ClassicalSerreModularity",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 70f8b4d. Checked: the folder is unchanged (empty diff); the pull request's title and the description's opening paragraph and entry for this folder against the head and the folder's diff against the merge base 05dde72 (one small correction: sections do not all close on their Needs paragraph); the scope check made in full (the previous report had no Scope line), with four venues read; Lemma 8.2 and auxiliaryPrimes recomputed at p = 5 (q = 409, 13, 49); the dependency check (0 problems), the automatic checks (all pass for this folder) and the elaboration of Suggested.lean (two sorry warnings only); the two other open pull requests that touch this folder merge cleanly in it. No seeded-sample target lies in a changed passage. [Ri] not readable; the description's whole-tree counts and its cut-off tail not checked.",
+  "text": "e3f06f3911120acb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+   "head": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "8841117d06aac7d6",
+   "to": "e3f06f3911120acb"
+  }
+ }
+}
