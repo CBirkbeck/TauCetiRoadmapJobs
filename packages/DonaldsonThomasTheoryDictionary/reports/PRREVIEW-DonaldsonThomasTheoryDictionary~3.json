@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DonaldsonThomasTheoryDictionary~3",
+  "head": "5bc8f57e5f09a34ee753b4d10868ca4e9b901d4f",
+  "pr": 6898,
+  "folder": "DonaldsonThomasTheoryDictionary",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since d76d56b; this round checked the pull request's title and description against the head: every sentence of the prose and the summary block compared with the README, the three supplier folders' diffs and the open heads of QuasicoherentSheavesOnPrestacks, MinimalModelProgramDictionary and the other adder of SchemeAndStackFoundations §1.33. Two small corrections on the description (merge-order block contradicts the dependencies paragraph; SchemeAndStackFoundations §5.14 not named), one format note carried. Supplier text changed since d76d56b (EtaleHomotopyTypes §5.4 Checks and lists, MixedHodgeModulesAndIrregularHodgeTheory 1.6 adjunction sentence) read and its new Check recomputed. Scope check made in full (the previous report had no Scope line): five headline venues verified on Crossref. Gate: every check passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning. No source locator reopened: the folder has no changed passage.",
+  "text": "ecae54dadfa71831",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5bc8f57e5f09a34ee753b4d10868ca4e9b901d4f",
+   "head": "5bc8f57e5f09a34ee753b4d10868ca4e9b901d4f",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "2faafbd47088142d",
+   "to": "ecae54dadfa71831"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the generated `merge-order` block has to name #2450 (QuasicoherentSheavesOnPrestacks) and #6482 (MinimalModelProgramDictionary) as merging before this pull request, in place of \"No open pull requ",
+    "where": "the generated merge-order block of the pull request's description",
+    "raised": "PRREVIEW-DonaldsonThomasTheoryDictionary~3"
+   }
+  ]
+ }
+}
