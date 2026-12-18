@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SelmerIwasawaCohomologyPartII~13",
+  "head": "453ffe39cc4c5b58b150358d891f8d787b491f97",
+  "pr": 4856,
+  "folder": "SelmerIwasawaCohomologyPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 40 changed lines since c55486b. The change is the generated STATUS.md and PROGRESS.md only, identical to main's; README.md and Suggested.lean unchanged. Scope check made in full (the previous report had no Scope line): passes, Invent. Math. 228 (2022) verified on the article's first page. Recomputed the mathematics of the changed passages (completions at a special inert prime, X^4+6X^2+7 with discriminant 2^10*7, residues at 17 and 103, threshold l>4n) against README 1.5 and 1.6; seeded sample 1.5 read at ltxzz-published Definitions 3.3.1-3.3.4, p. 147; 5 cross-roadmap citations resolved on main. Automatic checks all pass; depcheck 0 problems; Suggested.lean elaborates with exit 0 and no output. Changes outside the folder are all in the pull request's 51 roadmap folders. One small correction: the description counts fifteen changed Lean files, the head changes fourteen. One format note carried on untouched text (extraction line locators).",
+  "text": "ae0ad2f0268138b1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "453ffe39cc4c5b58b150358d891f8d787b491f97",
+   "head": "453ffe39cc4c5b58b150358d891f8d787b491f97",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
