@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SieveMethodsAndPrimePatterns~14",
+  "head": "e93baedde476c6d224a8055897a8f11775cf47a5",
+  "pr": 7214,
+  "folder": "SieveMethodsAndPrimePatterns",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since f50dae0. Checked the new §2.4 paragraph against PrimeDetectingSieves §§0.2-0.3 at this head (both found, in the stated order), against the rest of this README (neither identity stated elsewhere) and against main and the 416 open heads (no other owner). Computed Vaughan's identity (12 736 triples), Heath-Brown's identity (952 cases) and Buchstab's identity (201 cases): 0 failures. Dependency check: 0 problems, no cycle with PrimeDetectingSieves. lake env lean on Suggested.lean: exit 0, 43 sorry warnings only. Automatic checks rerun: all pass except the outside-folder check, which flags the two sibling roadmaps this pull request adds (set aside). Pull request text matches the head. No seeded target lies in the changed passage. Previous review: no findings. Two format notes: name PrimeDetectingSieves in Scope and ownership, and add it to Downstream consumers.",
+  "text": "fe6a8a7c14288913",
+  "supplier_gaps": "add"
+ }
+}
