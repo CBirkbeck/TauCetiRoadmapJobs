@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaussianGeometriesPartII~1",
+  "head": "7864ba0d7f81af5489bb31bb377246591221c2fa",
+  "pr": 7255,
+  "folder": "ArithmeticGaussianGeometriesPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review at 7864ba0. Scope: in scope by maintainers' decision 1 (AAC26 carries every headline). Seeded sample of 15 targets (1.2-1.4, 2.1, 3.2, 4.2-4.6, 5.1-5.3, 6.1, 6.2) plus 1.1, 1.5, 3.1, 5.3 checked against 25 AAC26 files at commit 91ea0fd fetched through the sources service; all 49 locators hold. Adversarial pass over every headline and Check with computed values. Supplier citations: 133 Needs-line citations resolved at the open heads of six suppliers and the board design READMEs of ArithmeticGaussianGeometries and RealisationOfMatrixRankFunctionalsPartII. Worker's automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 12 sorry warnings only; #check of all theorems and own structures agrees with the README; one-tactic probe closes none; 84 restated definitions identical to supplier companion files; downstream probe of 5.3(a) elaborates. Corrections: description omits two unopened suppliers (C01), two truncated description sentences (C02), 4.2 Needs line misread after a bracketed aside (C03); format note on restated definitions not named in the README (N01).",
+  "text": "81c740124267bce9",
+  "supplier_gaps": "add"
+ }
+}
