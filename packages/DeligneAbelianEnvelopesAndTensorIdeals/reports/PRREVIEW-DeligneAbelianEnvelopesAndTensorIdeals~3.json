@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeligneAbelianEnvelopesAndTensorIdeals~3",
+  "head": "f617d642bb4dec13f2c3261c50172ea0ffb07e45",
+  "pr": 6828,
+  "folder": "DeligneAbelianEnvelopesAndTensorIdeals",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 93 changed lines since 8a1a990. Checked: the four previous findings (all repaired) and six previous minor remarks (all repaired); the Martin Loewy statement and its ranges against Comes-Ostrik 2011 section 6.3; Deligne 1990 8.1, 5.17, 8.15, 8.17 and Deligne 2007 8.3, 8.10, 8.19, 8.20, B1 against the texts; the renumbered Comes-Ostrik locators; ten supplier citations of the changed sections resolved on main and at the open heads; the pull request text against the head; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no message. One small correction (the Temperley-Lieb comparison of 0.2 over fields without a cube root of unity relies on the descent of 3.2), two format notes.",
+  "text": "9ba38c28dfa88c32",
+  "supplier_gaps": "add"
+ }
+}
