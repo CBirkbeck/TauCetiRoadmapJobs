@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LamplighterGroups~3",
+  "head": "64d44c95ec2c5013b316473d59b3a240fe728ab0",
+  "pr": 6807,
+  "folder": "LamplighterGroups",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 134 changed lines since 0c903bd. Checked: R01 and R02 repaired (matrix model stated; subgroup and group axioms proved; Suggested.lean elaborates, sorry only in the ten theorems); the four added locators into clearyTaback05 read in arXiv math/0309344v1 (Def. 3.1, Prop. 3.2, Def. 4.2, Thm 4.3) and the depth convention recomputed; the new supplier citation CoarseGeometryOfGroupsDictionary 1.4 resolved on main; ThompsonGroupF consumer bullet resolved at its open head; dependency check 0 problems; pull request text agrees with the head. Two automatic hits on Mathlib names set aside as false positives. clayMargalit17 still not readable legally.",
+  "text": "692cc3601505dcda",
+  "supplier_gaps": "add"
+ }
+}
