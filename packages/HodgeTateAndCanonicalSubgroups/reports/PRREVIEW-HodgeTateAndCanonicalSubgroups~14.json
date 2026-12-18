@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HodgeTateAndCanonicalSubgroups~14",
+  "head": "1fd2c9411f3c88790efb62be0935df37816a31e8",
+  "pr": 6888,
+  "folder": "HodgeTateAndCanonicalSubgroups",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 9edecfe: the eight declarations of the new *In Tau Ceti:* line of 0.24 opened and #check-ed at the pinned Tau Ceti and compared bullet by bullet with 0.24; the contract sentence of line 3141; previous C01 repaired, previous C02 and N01 (untouched text) carried as C01 and N01; title and description checked against the head, every sentence holds; gate rerun (all pass), depcheck 0 problems, Suggested.lean elaborates with sorry as the only warning; seeded sample falls outside the changed passages",
+  "text": "fc306d216183d6d8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1fd2c9411f3c88790efb62be0935df37816a31e8",
+   "head": "848f340d40d3591cb809805800c1e595066080da",
+   "findings": 1,
+   "lines": 54,
+   "folders": [
+    "HodgeTateAndCanonicalSubgroups"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "c82bb960d917b87c",
+   "to": "fc306d216183d6d8"
+  }
+ }
+}
