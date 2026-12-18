@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SurfacesInFourManifolds~13",
+  "head": "a97f99c3c3feba2267b2c43d9a15bd1a3b32ac0c",
+  "pr": 7143,
+  "folder": "SurfacesInFourManifolds",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 6 changed lines since 84200f8. Head unchanged since the previous review. Checked the rewritten ownership item of Scope and ownership against KhovanovHomology Layer 7 and KnottedSurfaceMovies Layer 4 at this head; the affected untouched passages (overview, 7.3, not-treated list, KhovanovHomology contract); 8 cross-roadmap citations resolved; of the seeded sample only 7.3 is affected and it cites no source; dependency check 0 problems; repository section check: one cycle already on main (untouched text, C02), none new; elaboration of Suggested.lean: five sorry warnings only; automatic checks all passed. Small corrections: two out-of-date sentences, the inherited cycle, one sentence of the description. Hirsch 1976 unread (uncertified).",
+  "text": "46bd1f0e18a83500",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a97f99c3c3feba2267b2c43d9a15bd1a3b32ac0c",
+   "head": "da62248b27ee5ea9af635e8c48988495bbc6cefa",
+   "findings": 2,
+   "lines": 11,
+   "folders": [
+    "SurfacesInFourManifolds"
+   ],
+   "corrections": true,
+   "onto": "ab6b182b29acde9a2e481067582011b7da7afbbf"
+  }
+ }
+}
