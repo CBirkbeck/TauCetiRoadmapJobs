@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SherringtonKirkpatrickModel~2",
+  "head": "df6effdfe77e9262ca36a7aafda99764d45d1260",
+  "pr": 6866,
+  "folder": "SherringtonKirkpatrickModel",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 148 changed lines since 9833f30. Previous R01, C01, C02 and N01 all repaired: the instance of 4.1 has a real body over the new theorem measurable_rankedPoints (elaborated; one-tactic probe with measurability, fun_prop, simp does not close it); the N = 6 value of 2.7 recomputed as 1.1391 +/- 0.0002 against the README's 1.139; the reduction of 4.5 from arbitrary q to strictly increasing q checked against the Lean definition of the identities and on r = 1, n = 2 with arbitrary values; the namespaces of 9 Tau Ceti declarations read at the pin. The sentence added to 3.3 checked against arXiv:0905.1524v1 Lemma 4. The rewritten 'Related formal work' checked against the repository tree at the cited revision (paths exist, 6 files without sorry, the universality bound as stated). 3 supplier citations on changed lines resolved on main; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry as the only warning (22). Title and description agree with the head. Scope line carried over (no section, target or headline source added). Book locators remain not verifiable (paywalled). One format note: the article cited in 3.3 is not in the References.",
+  "text": "e99de6f0f2048afe",
+  "supplier_gaps": "add"
+ }
+}
