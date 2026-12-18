@@ -1,0 +1,80 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "HilbertCubeManifolds"
+
+[[source]]
+id = "Torunczyk1980"
+authors = "H. Toruńczyk"
+title = "On CE-images of the Hilbert cube and characterization of Q-manifolds"
+year = 1980
+venue = "Fundamenta Mathematicae 106"
+doi = "10.4064/fm-106-1-31-40"
+locator_scheme = "section"
+locator = "§1 (E); §2 Theorem 1, Lemma 1, Remarks 2-3"
+url = "https://eudml.org/doc/211103"
+fetched_from = "https://matwbn.icm.edu.pl/ksiazki/fm/fm106/fm10614.pdf"
+fetched_at = "2026-12-18T11:01:25Z"
+sha256 = "4e4215c0ef843133502e5c2a4b352a4361b4b49c63140cea2379a28b7dcc8c1c"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["2.2", "3.1", "5.1", "5.2"]
+
+[[source]]
+id = "Keller1931"
+authors = "Ott-Heinrich Keller"
+title = "Die Homoiomorphie der kompakten konvexen Mengen im Hilbertschen Raum"
+year = 1931
+venue = "Mathematische Annalen 105"
+doi = "10.1007/BF01455844"
+locator_scheme = "page"
+locator = "748-758"
+url = "https://doi.org/10.1007/BF01455844"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["6.2"]
+
+[[source]]
+id = "West1975"
+authors = "J. E. West"
+title = "Mapping cylinders of Hilbert cube factors II. the relative case"
+year = 1975
+venue = "General Topology and its Applications 5"
+doi = "10.1016/0016-660x(75)90010-0"
+locator_scheme = "page"
+locator = "35-44"
+url = "https://doi.org/10.1016/0016-660x(75)90010-0"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.1"]
+
+[[source]]
+id = "West1971"
+authors = "J. E. West"
+title = "Mapping cylinders of Hilbert cube factors"
+year = 1971
+venue = "General Topology and its Applications 1"
+doi = "10.1016/0016-660x(71)90117-6"
+locator_scheme = "page"
+locator = "111-125"
+url = "https://doi.org/10.1016/0016-660x(71)90117-6"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.1"]
+
+[[source]]
+id = "Sakai2020"
+authors = "Katsuro Sakai"
+title = "Topology of Infinite-Dimensional Manifolds"
+year = 2020
+venue = "Springer Monographs in Mathematics"
+doi = "10.1007/978-981-15-7575-4"
+locator_scheme = "section"
+locator = "2.10-2.11, 3.2, 3.7-3.9"
+url = "https://doi.org/10.1007/978-981-15-7575-4"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.3", "3.1", "6.1", "6.2"]
