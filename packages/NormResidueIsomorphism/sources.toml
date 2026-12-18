@@ -1,0 +1,54 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "NormResidueIsomorphism"
+
+[[source]]
+id = "HW"
+authors = "Christian Haesemeyer; Charles Weibel"
+title = "The Norm Residue Theorem in Motivic Cohomology"
+year = 2019
+version_note = "authors' version of 27 June 2018 of the book published as Annals of Mathematics Studies 200; the README cites the numbering of this version"
+locator_scheme = "theorem"
+locator = "Proposition 6.23"
+url = "https://sites.math.rutgers.edu/~weibel/papers-dir/BK.pdf"
+fetched_from = "https://sites.math.rutgers.edu/~weibel/papers-dir/BK.pdf"
+fetched_at = "2026-12-18T15:28:17Z"
+sha256 = "f7077f1e6414fb063985f4e211a3ea4707630d7ddfd9d3a05f0aa51cadbcdc39"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["4.4"]
+
+[[source]]
+id = "Voe11"
+authors = "Vladimir Voevodsky"
+title = "On motivic cohomology with Z/l coefficients"
+year = 2008
+arxiv = "0805.4430v2"
+locator_scheme = "theorem"
+locator = "Proposition 3.4"
+url = "https://arxiv.org/abs/0805.4430v2"
+fetched_from = "https://arxiv.org/pdf/0805.4430v2"
+fetched_at = "2026-12-18T15:29:56Z"
+sha256 = "9f4b7ed2624a8b412bcc9baea75b32dd5f72f9035267a77f6115c6d6c0234d0a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2; published in Ann. of Math. 174 (2011); HW cites its Lemma 3.1 and Proposition 3.4 by these numbers"
+cited_for = ["5.1"]
+
+[[source]]
+id = "MVW"
+authors = "Carlo Mazza; Vladimir Voevodsky; Charles Weibel"
+title = "Lecture notes on motivic cohomology"
+year = 2006
+version_note = "final version of the notes, published as Clay Mathematics Monographs 2"
+locator_scheme = "theorem"
+locator = "Proposition 6.12"
+url = "https://sites.math.rutgers.edu/~weibel/MVWnotes/prova-hyperlink.pdf"
+fetched_from = "https://sites.math.rutgers.edu/~weibel/MVWnotes/prova-hyperlink.pdf"
+fetched_at = "2026-12-18T15:30:34Z"
+sha256 = "bb07651d8cc1b38f2552204e6c777cc7570c19e35d779987907a44efc2669486"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["0.1"]

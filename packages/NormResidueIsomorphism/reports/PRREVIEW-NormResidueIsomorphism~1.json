@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NormResidueIsomorphism~1",
+  "head": "30b2650208eae44b5343f4d5c4ce4d4b96cdeff5",
+  "pr": 7211,
+  "folder": "NormResidueIsomorphism",
+  "date": "2026-12-18",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 0.1, 0.3, 1.1, 1.2, 2.3, 3.1-3.3, 4.1-4.4, 6.3, 6.4, 7.3 checked against Haesemeyer-Weibel (authors' version 27 June 2018, Weibel's page) and Mazza-Voevodsky-Weibel (Weibel's page); Voevodsky arXiv 0805.4430 and 0805.4431 read for R02, R03 and C03. Automatic checks all passed; the dependency check reported 0 problems but cannot see the two-way supply with SeveriBrauerVarietiesAndMerkurjevSuslin and NormVarietiesAndRostVarieties (R01) because those roadmaps are not in the merge order. Suggested.lean elaborates with only the sorry warning; one-tactic probe fails; carriers checked with #check at the Tau Ceti pin. Scope: mainstream (HW, Annals of Math. Studies 200, PUP 2019).",
+  "text": "5e6b07b56a31e023",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "This roadmap and two of its suppliers supply each other, so supply between them has no single direction",
+    "where": "NormVarietiesAndRostVarieties §§1.2, 1.4 and SeveriBrauerVarietiesAndMerkurjevSuslin §3.4",
+    "raised": "PRREVIEW-NormResidueIsomorphism~1"
+   }
+  ]
+ }
+}
