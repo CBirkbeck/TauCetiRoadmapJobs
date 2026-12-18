@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SUTypeUnitaryReconstruction~3",
+  "head": "aa69ae5b6381a65ef24a9c8778a00290b6afd48e",
+  "pr": 6723,
+  "folder": "SUTypeUnitaryReconstruction",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 7,
+  "format_notes": 4,
+  "notes": "Full review. Scope passed (Jordans, Internat. J. Math. 2014; Neshveyev-Yamashita, J. Math. Soc. Japan 2015; EGNO 2015). All nine sampled targets checked against Jordans arXiv v2, Neshveyev-Yamashita arXiv v2 and Pinzari-Roberts at their locators (31 locators); conventions recomputed at d=2, mu=1/2 and at Q=1; the README's three departures from the printed source verified. Eighteen supplier-citation rows resolved on main, each section read. Dependency check: 0 problems. Suggested.lean elaborates with two sorry warnings and one deprecated-import warning (the one failed automatic check, real, raised as finding R01); one-tactic probe and a hypothesis probe run on a scratch copy. Not read: Kazhdan-Wenzl 1993, Fulton-Harris, the published version of Jordans.",
+  "text": "7f64a2a5a967e2c0",
+  "supplier_gaps": "add"
+ }
+}
