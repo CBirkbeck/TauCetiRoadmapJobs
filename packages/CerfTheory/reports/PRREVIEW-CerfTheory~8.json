@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CerfTheory~8",
+  "head": "f4c3671791c88a0d53fdc64b5c7431e9dafa9692",
+  "pr": 7146,
+  "folder": "CerfTheory",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 290 changed lines since 84200f8. Checked every changed passage: the previous R01 (derivative loss in 2.2) is repaired, R02 is repaired inside the folder and its remainder is the deferred D01 (stands), C01-C04 and N01 repaired. Seeded sample checked where it falls in changed text (2.5, 3.2, 3.3, 3.5): Cerf 1970 Ch. I 3.1 p. 24, Laudenbach 2014 1.2 and 2, Gay-Kirby arXiv v5 Thm 1.4, Defs 2.11-2.12, Lemmas 2.13, 4.10, Thm 4.5 read at their locators; 9 Tau Ceti declarations opened at the pin; 8 supplier citations resolved on main; dependency check 0 problems; automatic checks all passed; elaboration gives only the five sorry warnings. Whitney 1943 not readable. One small correction (downstream sentence on MorseNovikov omits its use of 2.5 on closed manifolds) and one format note on untouched text (2.7 locator).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§3.2 now owns the embedding of the descending and ascending discs, which HeegaardFloer M.0a also owns",
+    "where": "HeegaardFloer §1.0a (M.0a), its sentence on global embedding for a Morse gradient",
+    "raised": "PRREVIEW-CerfTheory~7"
+   }
+  ],
+  "text": "5155f486c1573920",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f4c3671791c88a0d53fdc64b5c7431e9dafa9692",
+   "head": "8947126ff7b450bcb9f76f2e1549f30ecfd85d35",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "CerfTheory"
+   ],
+   "corrections": true
+  }
+ }
+}
