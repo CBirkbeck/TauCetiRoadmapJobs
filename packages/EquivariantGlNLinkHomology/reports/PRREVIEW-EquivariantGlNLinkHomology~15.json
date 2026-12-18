@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantGlNLinkHomology~15",
+  "head": "e2a5444421a1bc4b40d16fc560b5aa9eabe7a089",
+  "pr": 7172,
+  "folder": "EquivariantGlNLinkHomology",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 3 changed lines since 99921d7; the rewritten clause of the triply graded homology item in 'Outside this roadmap' was checked against SoergelBimodules Layer 6 (sections 6.1-6.5) and its Scope and ownership at this head, and against Lewark arXiv:1310.3100v3 Theorems 1-4; Euler characteristic values of the unknot recomputed from sigma_1 and its inverse; seeded sample lies in untouched, unaffected text and was not reopened; depcheck 42 roadmaps, 142 edges, 0 problems; worker's automatic checks all passed (a hand run's outside-folder hits on the pull request's own SoergelBimodules folder set aside); elaboration gives two sorry warnings only; overlap with #7156 merges cleanly; no findings, one small correction (the reason covers only the Soergel construction), one format note (consumers list lacks SoergelBimodules)",
+  "text": "94a7df261738fc12",
+  "supplier_gaps": "add"
+ }
+}
