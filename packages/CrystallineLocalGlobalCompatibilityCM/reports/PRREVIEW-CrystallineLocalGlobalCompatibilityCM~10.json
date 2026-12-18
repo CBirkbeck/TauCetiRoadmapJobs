@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineLocalGlobalCompatibilityCM~10",
+  "head": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+  "pr": 4629,
+  "folder": "CrystallineLocalGlobalCompatibilityCM",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since c60dbbb. Checked: the new supplier-contract paragraph for SmoothRepresentationsOfLocalGroups SR.3.4 and SR.5.2 against the three supplier targets on main (borel-casselman-block and steinberg, stable-operator, segment-representations) and against this README's uses in Layers 1 and 4; previous small correction C01 repaired; scope check made in full (first form); title and whole description read against the head (one small correction: no entry for this folder); automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning. The seeded source sample lies in untouched text and was not rechecked.",
+  "text": "89095ce21ca1465f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+   "head": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "e3f06f3911120acb",
+   "to": "89095ce21ca1465f"
+  }
+ }
+}
