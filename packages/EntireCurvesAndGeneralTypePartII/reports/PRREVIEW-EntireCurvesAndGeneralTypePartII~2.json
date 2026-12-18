@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntireCurvesAndGeneralTypePartII~2",
+  "head": "dee4234ac6f4ddea51c2fec52c78c7e859571fc4",
+  "pr": 7261,
+  "folder": "EntireCurvesAndGeneralTypePartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full re-review at an unchanged head. Previous R01 is deferred (D01, stands: EntireCurvesAndGeneralType is still not on main, not an open pull request, not in the merge order); previous C01 repaired in the description. Seeded sample of 15 targets (7.2, 7.3, 7.4, 7.6, 7.7, 7.8, 7.9, 8.2, 8.3, 8.6, 10.2, 10.3, 10.5, 11.1, 11.2) read against AAC26 at commit 91ea0fd (Regular.lean, Cone.lean, Brody.lean, Matrix.lean, step numbers against the field order of BirationalData.lean): all match. Every Check and worked example recomputed; routes of (33), (40), (41), (37), (42), (38), (39), (51), (52), (53) followed step by step. All 64 library names of the README are declared at the pins; no pinned declaration states a target. Suggested.lean elaborates with six sorry warnings only; one-tactic probe (simp, rfl, infer_instance) leaves all six theorems open. Automatic checks all pass; depcheck 44 roadmaps, 150 edges, 0 problems (it cannot see the EntireCurvesAndGeneralType edge). The 15 cited sections of EntireCurvesAndGeneralType exist in its board design and state what is used. One small correction: the description's 'outside-folder diff has 0 path(s)' against the BanachAlgebras addition. Scope: decision 1, by source (AAC project 04).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "Every layer rests on EntireCurvesAndGeneralType, which is neither on main, nor a roadmap pull request, nor in the merge order, so the roadmap's supplier citations resolve nowhere in the repository",
+    "where": "EntireCurvesAndGeneralType must become a roadmap pull request, ordered and merged first",
+    "raised": "PRREVIEW-EntireCurvesAndGeneralTypePartII~1"
+   }
+  ],
+  "text": "eeef8366ec1768c9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "dee4234ac6f4ddea51c2fec52c78c7e859571fc4",
+   "head": "dee4234ac6f4ddea51c2fec52c78c7e859571fc4",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
