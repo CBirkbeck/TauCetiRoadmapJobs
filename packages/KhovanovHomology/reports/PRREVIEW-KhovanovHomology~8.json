@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KhovanovHomology~8",
+  "head": "a97f99c3c3feba2267b2c43d9a15bd1a3b32ac0c",
+  "pr": 7143,
+  "folder": "KhovanovHomology",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 125 changed lines since 84200f8. Checked the restated §7.5, the §7.7 and §8.4 edits, the scope bullet, the supplier contract and the references against KnottedSurfaceMovies §§4.1, 4.2, 4.5 at this head (8 supplier citations resolved). Computed the disc reduction of the planar-isotopy relations and the two-circle loop clause. Verified with a transitive closure of needs lines that the new two-way citation leaves the sections acyclic. Sample targets in the change: 8.4, 7.4 and 7.8, with Jacobsson §§3.2, 4.2 and Bar-Natan 2005 §§8.1, 8.3 read at their locators. Record: 8 layers, 62 sections and 3 anchors kept. Automatic checks all passed; depcheck 0 problems; lake env lean gives 5 sorry warnings only. Three small corrections, one in untouched text (TauCeti.koszulBraiding is not at the pin); two facts left to the human reviewers (two-way supply, longer chain behind §7.5).",
+  "text": "b6ed3c5cabf2960b",
+  "supplier_gaps": "add"
+ }
+}
