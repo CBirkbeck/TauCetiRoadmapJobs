@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussianModelsFromPlanarPricesPartII~1",
+  "head": "7e633d154875995f4d4882c7450ba9234d6a2ebb",
+  "pr": 7258,
+  "folder": "GaussianModelsFromPlanarPricesPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Scope in by maintainers' decision 1 (AAC26 carries every headline and central notion; author no match). Sample: all 15 seeded targets checked against 22 AAC26 files at 91ea0fd plus the cached FE/Local.lean; all match. Automatic checks all passed; depcheck 43 roadmaps, 150 edges, 0 problems. Suggested.lean elaborates with 4 sorry warnings only; #check @ of 12 declarations matches the README; the 46 restated supplier definitions have the same bodies as the supplier companion files. All 48 cross-roadmap Needs citations resolve, the base ones against the accepted board design of GaussianModelsFromPlanarPrices. The design-stage double ownership of binary models with EntropyProfilesAndGaussianModelsPartII 3.1 was re-tested: citing it still gives UPWARD plus CYCLE, and this roadmap is earlier in the merge order; left to the human reviewers. Corrections: description prerequisite sentence (base not on main or in a PR); attribution of a closed form in the 4.4 Check.",
+  "text": "6a5b950ebaed2c4c",
+  "supplier_gaps": "add"
+ }
+}
