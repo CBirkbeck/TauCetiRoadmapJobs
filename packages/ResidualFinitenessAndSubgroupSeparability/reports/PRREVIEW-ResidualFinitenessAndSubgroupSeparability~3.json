@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ResidualFinitenessAndSubgroupSeparability~3",
+  "head": "23710fbcd72fd4fa6fea317a5bd0cf85a97f88be",
+  "pr": 7164,
+  "folder": "ResidualFinitenessAndSubgroupSeparability",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 80 changed lines since eb0bb8e: previous R01 (Burns–Romanovskii vertex stabilizer, §8.2), C01, C02, N01, N02, N04 repaired, N03 partly (carried as N01); changed Checks of §§3.3 and 4.2 recomputed; AFW (G.7) read at its locator; the six named consumers and their cited sections checked at their open heads; dependency check 0 problems; automatic checks all passed; Suggested.lean unchanged and elaborates with sorry the only warning; title and description consistent with the head.",
+  "text": "4386018a4754649e",
+  "supplier_gaps": "add"
+ }
+}
