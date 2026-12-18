@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionWittAndCores~12",
+  "head": "bbe311410be36b4c43d28b184ace9a577c040726",
+  "pr": 6418,
+  "folder": "BraidedFusionWittAndCores",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 21 changed lines since 871301d. Checked: the previous small correction C01 and format note N01, both repaired; the four changed locators read in their sources (Natale arXiv:1110.1686v1 Theorem 5.5; DGNO Example 6.9, Theorem 6.16, Corollary 6.18 in section 6.3) and the venue of the added reference (Crossref); three adversarial rows with computed values; the seven supplier citations of section 4.3 resolved at this head or on main; dependency check 0 problems; automatic checks all passed; Suggested.lean unchanged and elaborates with no message; pull request description agrees with the head.",
+  "text": "3ab2e2881787ac4f",
+  "supplier_gaps": "add"
+ }
+}
