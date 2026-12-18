@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuasiconformalDeformationsOfRationalMaps~1",
+  "head": "1f1951850ca0901800e9e227054e0cc2111fe9ea",
+  "pr": 7223,
+  "folder": "QuasiconformalDeformationsOfRationalMaps",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 5,
+  "notes": "Full review. Seeded sample 1.1-5.5 checked: Douady-Hubbard (Numdam), Milnor (arXiv), Zakeri (author page), Bergweiler, Shishikura (Numdam), Ye, Li-Luo read at their locators; McMullen course notes, McMullen-Sullivan and Sullivan 1985 not legally readable. Adversarial pass recomputed every Check. 63 supplier citations resolved. Dependency check 0 problems; Suggested.lean elaborates with only sorry warnings; #check of all 11 declarations; scratch witnesses for the absent headlines elaborate. Machine-path scanner hit on the McMullen URL set aside as a false positive.",
+  "text": "bdacaa8b4244a68d",
+  "supplier_gaps": "add"
+ }
+}
