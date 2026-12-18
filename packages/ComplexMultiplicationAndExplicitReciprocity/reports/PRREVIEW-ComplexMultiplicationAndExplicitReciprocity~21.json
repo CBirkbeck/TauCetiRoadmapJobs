@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ComplexMultiplicationAndExplicitReciprocity~21",
+  "head": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+  "pr": 4629,
+  "folder": "ComplexMultiplicationAndExplicitReciprocity",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since c60dbbb; this round read the pull request's title and description against the folder's change (7 citations of AutomorphicGaloisRepresentationsPartII now naming §AG2.0.4) and the head: they agree. Checked: §AG2.0.4 and its three cited names on main; the README's citations of EllipticCurves Layer 3 (divided here) are layer citations; 91 changed READMEs and merge base 05dde72 as the description says; no change outside the pull request's own folders; scope check made in full (venues verified through Crossref and Numdam); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. Two format notes carried on untouched text.",
+  "text": "e3f06f3911120acb",
+  "supplier_gaps": "add"
+ }
+}
