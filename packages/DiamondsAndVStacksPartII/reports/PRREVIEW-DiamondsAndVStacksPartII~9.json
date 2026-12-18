@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DiamondsAndVStacksPartII~9",
+  "head": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+  "pr": 4629,
+  "folder": "DiamondsAndVStacksPartII",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 76 changed lines since 161049f: the repair of the seven inherited supplier gaps (new D7.12; citations of SchemeAndStackFoundations 0.32-0.34, AdicSpacesPartII R0.18(a) and R0.23, AdicSpacesPartIII R2.15 and F0.11, DiamondsAndVStacks D1.9 and D6.4) checked section by section at this head; D7.12 recomputed on the Gauss point and on Q_p(sqrt p); R01 (P2): D9.7 cites R2.15 for a fully faithful functor it does not state. Sample checked where it falls in the change (SW20 10.2; SW13 2.2.1). Scope check made in full (venues via Crossref). Title and full description read against the head. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning.",
+  "text": "89095ce21ca1465f",
+  "supplier_gaps": "add"
+ }
+}
