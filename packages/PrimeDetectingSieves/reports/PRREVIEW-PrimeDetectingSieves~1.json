@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PrimeDetectingSieves~1",
+  "head": "e93baedde476c6d224a8055897a8f11775cf47a5",
+  "pr": 7214,
+  "folder": "PrimeDetectingSieves",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 7,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample (0.1-0.3, 1.1-1.4, 2.1-2.3, 3.1, 3.2, 3.4-3.6) checked against Fan arXiv:2306.03347v6, Maynard arXiv:1604.01041v2, Maier-Rassias arXiv:2006.07873 and Baier arXiv:1609.08745. Harman's book, Iwaniec-Kowalski, Tenenbaum, Heath-Brown 1982 and de Bruijn 1950 are not readable legally. Numerics: Heath-Brown identity tested for K<=4, z<=5; Buchstab values computed; the Harman decomposition brute-forced; Nat.roughNumbersUpTo counts checked by native_decide. Suggested.lean elaborates with sorry warnings only; 11/11 one-tactic probes fail; a scratch statement of the 3.4 headline elaborates. Dependency check: 0 problems. Citation-sign check: 0 problems. Two scanner hits set aside: TeX flags on lines 227-228 (inside a code span) and the Classical.choose flag on buchstab (it chooses a unique function).",
+  "text": "fe6a8a7c14288913",
+  "supplier_gaps": "add"
+ }
+}
