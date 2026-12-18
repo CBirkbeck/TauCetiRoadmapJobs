@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeneralEllipticBoundaryProblems~3",
+  "head": "78f175a41e4353cbf0104bf5963fa7e7ac42fc31",
+  "pr": 7134,
+  "folder": "GeneralEllipticBoundaryProblems",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 3 changed lines since 5cf9e1b. The change deletes one Scope bullet naming HalfSpaceElasticityAndHertzContact, a roadmap found neither on main nor at any open head nor in the merge order; no statement, Needs line, layer or Lean declaration changes and nothing in the folder depended on the bullet. Checked: the Layer 2 Checks the bullet cited (Poisson kernel integral for d = 2, 3; Neumann kernel derivative; homogeneity degrees) recomputed; dependency check 0 problems; Suggested.lean elaborates with 20 sorry warnings and no error; the pull request's text agrees with the head; no seeded-sample target lies in the changed text. Automatic checks: one form hit (section comment above the #check block) and the nine sibling folders reported as outside the folder, both set aside. Two format notes on untouched text carried from the previous review.",
+  "text": "af3ead6fb4bd8c5d",
+  "supplier_gaps": "add"
+ }
+}
