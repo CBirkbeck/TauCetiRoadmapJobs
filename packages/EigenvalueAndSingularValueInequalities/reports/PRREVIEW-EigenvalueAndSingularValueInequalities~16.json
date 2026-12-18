@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EigenvalueAndSingularValueInequalities~16",
+  "head": "69515a305a85c7076dcb7e3e2b80321cae03849b",
+  "pr": 7026,
+  "folder": "EigenvalueAndSingularValueInequalities",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 4bedce6. Checked: the folder is identical to 4bedce6; the pull request's title and description against the head for this folder (table row, twelve cherry-picked commits plus five described later commits, Suggested.lean identical to the part pull request's, 24 declarations removed and none added, no heading or layer removed); 7.2 and 7.3 recomputed on the path graph; automatic checks all passed (one note on import Mathlib, not raised); elaboration exit 0 with 13 sorry warnings only; depcheck 0 problems; overlaps read (no dropped id, no conflict in this folder). Seeded sample falls on unchanged text; the cited books are not readable. Two format notes carried from the previous round.",
+  "text": "716681043601d999",
+  "supplier_gaps": "add"
+ }
+}
