@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGAInfinity~26",
+  "head": "0ce4487dc8b41c12d357a185776ad5e673c06cdc",
+  "pr": 6850,
+  "folder": "DGAInfinity",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 33 changed lines since 10e0092. Checked the one added section, 5.7 (statement, route, Check), against KellerIntro2001 Sections 4.2 and 7.2-7.6 and the pinned Tau Ceti (A-infinity Yoneda lemma, one-sided DG twisted objects); its five internal citations and the consumer's five citations of 5.7; placement and id after main's 5.6; no layer or item removed; duplication search of main and the open heads found no other owner. None of the seeded sample lies in the changed text. Earlier review: renumbering remark repaired, its other two corrections and two notes carried over. Automatic checks pass for the folder; Suggested.lean elaborates with sorry warnings only; depcheck 0 problems; clean trial merge with main.",
+  "text": "e3aef692dd044fd5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0ce4487dc8b41c12d357a185776ad5e673c06cdc",
+   "head": "3b71ffd9f8ced278553e1c79297ef8c721ca6196",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "DGAInfinity"
+   ],
+   "corrections": true
+  }
+ }
+}
