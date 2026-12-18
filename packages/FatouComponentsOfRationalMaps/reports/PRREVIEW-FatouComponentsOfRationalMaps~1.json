@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FatouComponentsOfRationalMaps~1",
+  "head": "1f1951850ca0901800e9e227054e0cc2111fe9ea",
+  "pr": 7223,
+  "folder": "FatouComponentsOfRationalMaps",
+  "date": "2026-12-18",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample (0.2, 1.2, 1.3, 2.1-2.3, 3.2, 3.3, 4.1, 4.2, 4.4, 4.6, 4.7, 5.1, 5.2) checked against Milnor arXiv v1, Zakeri 2002 and Bergweiler 1993; McMullen course notes (no legal copy reachable) and McMullen-Sullivan (paywalled) not verifiable. Dependency check: 0 problems. Suggested.lean elaborates with only sorry warnings; probe statements for README 2.1 and 4.6 elaborate. Supplier citations to ArithmeticDynamics and ConformalMappingPartII resolved on main. One machine-path flag (a public URL) set aside as a false positive. Scope: mainstream.",
+  "text": "bdacaa8b4244a68d",
+  "supplier_gaps": "add"
+ }
+}
