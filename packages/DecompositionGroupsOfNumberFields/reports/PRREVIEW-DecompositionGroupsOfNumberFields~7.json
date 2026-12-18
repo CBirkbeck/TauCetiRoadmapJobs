@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecompositionGroupsOfNumberFields~7",
+  "head": "9e4db37d38dd11166ae40b5fadb55292e46a3e1a",
+  "pr": 6839,
+  "folder": "DecompositionGroupsOfNumberFields",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 101 changed lines since 92d87a8: the six previous findings (R01-R06) verified repaired and recomputed (2.5 hypothesis, 2.3 finiteness for l = p and l != p, 0.3, 0.2 Check, the 0.6 proof against Saidi-Tamagawa Lemma 1.8 in arXiv v2, the universe of the Lean equivalence); the eight earlier small corrections and two format notes repaired; 11 supplier citations of the changed sections resolved on main; Ishii's note read, Hoshi-Nishio Lemma 2.4 not readable (paywalled); automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry the only warning; one probe elaborated (stronger uniqueness form, C01); title and description read against the head.",
+  "text": "cb33fb2360640935",
+  "supplier_gaps": "add"
+ }
+}
