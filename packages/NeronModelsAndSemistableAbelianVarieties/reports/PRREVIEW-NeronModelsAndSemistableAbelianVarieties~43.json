@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~43",
+  "head": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+  "pr": 7026,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 7 changed lines since 3102341. Checked: the new Needs entries of 6.5 (AbelianSchemesAndArithmeticModuli A0.1, A1.6) on main and at the open heads that revise that roadmap; the added contract sentence against TauCeti.AlgebraicGeometry.AbelianScheme at the pin; 6.5 computed on y^2+y=x^3-x at p=37, p!=37 and p=2; the seeded sample only where it falls in the change (6.5; its source is paywalled); automatic checks all passed; Suggested.lean elaborates with sorry warnings only; depcheck 0 problems; pull-request text agrees with the head. Two small corrections (stale pin line, contract omits A1.6).",
+  "text": "462ce38f05c6374b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+   "head": "5b7969eb25a8c19724ef6f574033c23357e6ca02",
+   "findings": 2,
+   "lines": 9,
+   "folders": [
+    "NeronModelsAndSemistableAbelianVarieties"
+   ],
+   "corrections": true,
+   "onto": "a8402bc06dac9d8b1c5b534e27c4d0829e940695"
+  }
+ }
+}
