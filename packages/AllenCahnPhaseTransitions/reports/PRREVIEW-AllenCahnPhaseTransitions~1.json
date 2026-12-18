@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AllenCahnPhaseTransitions~1",
+  "head": "d33daa9c8892b93df99e2d341eb2188993ced1d5",
+  "pr": 7207,
+  "folder": "AllenCahnPhaseTransitions",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review. Sample 1.1-5.6 checked by computation; only Berestycki-Caffarelli-Nirenberg 1997 legally readable (Theorems 1.7-1.9 verified), the other sources listed as not verifiable. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; scratch probes show the Modica-Mortola, monotonicity and decay headlines statable at the pins.",
+  "text": "44047fcbc1fdef8a",
+  "supplier_gaps": "add"
+ }
+}
