@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PrimeDetectingSieves"
+
+[[source]]
+id = "fan2023"
+authors = "Steve Fan"
+title = "Numerically explicit estimates for the distribution of rough numbers"
+year = 2023
+arxiv = "2306.03347v6"
+locator_scheme = "section"
+locator = "Section 1, Section 3, Corollary 1.2"
+url = "https://arxiv.org/abs/2306.03347v6"
+fetched_from = "https://arxiv.org/pdf/2306.03347v6"
+fetched_at = "2026-12-18T17:41:14Z"
+sha256 = "6f59b07072dab6c49db65560355abcede9d894135009b0bfe29db09f164df15d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v6"
+cited_for = ["1.1", "1.2"]
+
+[[source]]
+id = "maynard2019"
+authors = "James Maynard"
+title = "Primes with restricted digits"
+year = 2016
+arxiv = "1604.01041v2"
+locator_scheme = "theorem"
+locator = "Proposition 6.1, Proposition 6.2, Proposition 7.2, Lemma 7.3, Lemma 7.4"
+url = "https://arxiv.org/abs/1604.01041v2"
+fetched_from = "https://arxiv.org/pdf/1604.01041v2"
+fetched_at = "2026-12-18T17:41:54Z"
+sha256 = "d77407ee9abed7b735870b67d88cf8be86d677908396b0bc5aacd86fbf7f0d2a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2"
+cited_for = ["3.1-3.5"]
