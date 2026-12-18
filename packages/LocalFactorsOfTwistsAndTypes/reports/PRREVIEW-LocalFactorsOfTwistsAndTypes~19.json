@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalFactorsOfTwistsAndTypes~19",
+  "head": "5004c1ef7aa3b9721fb0869726dd1a6b2d3fd4e4",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/LocalFactorsOfTwistsAndTypes",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since d76762b. Checked the pull request's title and description against the folder's change (20 lines against main: 4.1 (iii) locator, 6.4 attribution, the gloss of ThetaKernelsForUnitaryDualPairs §3.47, two References entries) and against this head: every sentence about this folder agrees, no section added or renumbered, the other parts' states (#6696 merged; #6701, #6704, #6706 open) and the stated order against #3027 are right, and the folder's added lines stand in #3027's head. Scope check made (a revision adding no section, target or source; venues of Zelevinsky 1980, Henniart 1993, Tadić 1986 read). Automatic checks all passed, dependency check 0 problems, elaboration with only the sorry warning. No sampled target lies in a changed passage. Two format notes carried over.",
+  "text": "da1c135c9197347a",
+  "supplier_gaps": "add"
+ }
+}
