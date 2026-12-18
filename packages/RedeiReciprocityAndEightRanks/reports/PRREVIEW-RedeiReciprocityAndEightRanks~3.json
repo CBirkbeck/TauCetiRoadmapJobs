@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RedeiReciprocityAndEightRanks~3",
+  "head": "635f4b144131821f6667db153c64411858555452",
+  "pr": 7019,
+  "folder": "RedeiReciprocityAndEightRanks",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 30 changed lines since cb36662. Folder unchanged since the previously reviewed head. Recomputed the changed passages (4.4 row m = 1; 3.2 norm identity; 5.2 remark at D = 505: h+ = 8, fundamental solution 809, 36 of norm +1, both quartic symbols 0); 14 locators of St checked against arXiv v3; ArithmeticStatisticsPartIV 3.10 resolved on main; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 13 sorry warnings only. Previous C01 (description) and N01 (locator in 5.2) not repaired and raised again, non-blocking.",
+  "text": "893daed5445b8d97",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "635f4b144131821f6667db153c64411858555452",
+   "head": "635f4b144131821f6667db153c64411858555452",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
