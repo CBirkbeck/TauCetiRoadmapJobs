@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeightsForLogSingularMetrics~21",
+  "head": "5004c1ef7aa3b9721fb0869726dd1a6b2d3fd4e4",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/HeightsForLogSingularMetrics",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since d76762b; this round checked the pull request's title and description against the head: the folder's bullet (Maillot entry in References), 'no section added, renumbered or relabelled', the wording against #3027's head (identical line), the counts of changed Suggested.lean files (3) and corrected Needs lines (5); one small correction (the list of other parts of #3027 omits #6706; #6696 is merged). Recomputed the 14.2 Check for N = 3 (41/2). Automatic checks: all passed at the worker; own gate run reports only the pull request's other folders (set aside); depcheck 0 problems, no UPWARD or CYCLE; lake env lean on Suggested.lean exits 0 with no message; head merges into main without conflict. Scope check made in full (the previous report had no Scope line): passes, the revision adds no target.",
+  "text": "da1c135c9197347a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5004c1ef7aa3b9721fb0869726dd1a6b2d3fd4e4",
+   "head": "5004c1ef7aa3b9721fb0869726dd1a6b2d3fd4e4",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "37d3fb9221a3bbbb",
+   "to": "da1c135c9197347a"
+  }
+ }
+}
