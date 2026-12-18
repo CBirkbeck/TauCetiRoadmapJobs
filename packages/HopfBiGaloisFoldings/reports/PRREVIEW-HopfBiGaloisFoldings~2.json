@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HopfBiGaloisFoldings~2",
+  "head": "5bd951b9dbbc4efd482743fd64c650dc04c20a10",
+  "pr": 6838,
+  "folder": "HopfBiGaloisFoldings",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Scope passes (venues verified in Crossref). All 15 sampled targets checked against ALS arXiv:2206.10726v1, Lentner arXiv:1306.5684v3 and FMM arXiv:1402.2955v1; Lentner's thesis not readable. R01: sign error in the folded grading of 3.2 (Heisenberg group of order 27 witness), also a source error in ALS Theorem 3.6. R02: Nichols algebras over nonabelian groups cited to HopfologicalAlgebra 7.3 instead of CoalgebraFiltrationsAndChevalley 3.1. R03: central quotient shared with HopfCentralQuotients 0.1. 18 supplier citations resolved (4 on main, 2 at open heads). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probes run.",
+  "text": "c2c9132f398843d4",
+  "supplier_gaps": "add"
+ }
+}
