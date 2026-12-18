@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineCohomology~43",
+  "head": "07d4593f5b35e8840c0e7734e6af44fd6c506d0f",
+  "pr": 4856,
+  "folder": "CrystallineCohomology",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 34 changed lines since 1fc8d0f. Checked: the three previous remarks (C01 and C02 repaired, N01 partly, carried as a format note); the six changed hunks, four of them main's text arrived by merging main; the Tau Ceti declaration AlgebraicGeometry.Scheme.Hom.unramifiedAt_iff_stalkMap at the pin; PurityOfBranchLocus 2.1-2.2, SchemeAndStackFoundations 0.30 and 2.18-2.19, AdicSpacesPartIV F1.9 as cited; Stacks Lemmas 50.11.3-50.11.4 read; the pull request description against this head (one stale sentence, C01). None of the 15 seeded sample targets lies in the changed passages. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with the two sorry warnings only.",
+  "text": "17da43e1e015f4a2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "07d4593f5b35e8840c0e7734e6af44fd6c506d0f",
+   "head": "07d4593f5b35e8840c0e7734e6af44fd6c506d0f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
