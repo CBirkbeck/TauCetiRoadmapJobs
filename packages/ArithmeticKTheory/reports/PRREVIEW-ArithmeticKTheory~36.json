@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheory~36",
+  "head": "30b2650208eae44b5343f4d5c4ce4d4b96cdeff5",
+  "pr": 7211,
+  "folder": "ArithmeticKTheory",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 37 changed lines since f50dae0. Checked: the norm-residue citations of §5.2, the overview, the ownership paragraphs and the two supplier contracts against KTheoryFiniteLocalFields §§3.0a-3.0b and NormResidueIsomorphism §§7.3-7.4 at this head; every citation of §3.0a in the README; the sampled target 5.2's K-book (VI.4.1-4.2, VI.4.2.1, VI.8.2-8.3, VI.9.1-9.4) and Feng-Galatius-Venkatesh (Prop. 2.9) locators with printed pages; the other fourteen sampled targets lie in unaffected untouched text. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with sorry warnings only. One small correction (the contract gives NormResidueIsomorphism §7.4 the sheaf comparison over every field; §7.4 states it over perfect fields) and two format notes. A roadmap-level, section-acyclic cycle through K2SymbolsBrauerPartII is reported to the human reviewers.",
+  "text": "531769e0d72196b1",
+  "supplier_gaps": "add"
+ }
+}
