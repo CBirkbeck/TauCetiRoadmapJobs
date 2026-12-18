@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SU2ModuleCategoriesAndFullCentreRealization~1",
+  "head": "31609074f4035078ab432d3bb98ed5a734516c01",
+  "pr": 6919,
+  "folder": "SU2ModuleCategoriesAndFullCentreRealization",
+  "date": "2026-12-18",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Scope check passed (Ostrik, Transformation Groups 8 (2003); Etingof-Ostrik, Math. Res. Lett. 11 (2004); venues from Crossref). All 15 sampled targets read against Ostrik math/0111139v1 sections 5-6 and Etingof-Ostrik math/0302130v1 sections 2-3 (11 locators); Layer 3 has no citable source (R01). Adversarial pass computed in exact integers on A, D, E and tadpole graphs (fused matrices, cutoffs, internal-End supports, spectra, projector traces): no statement refuted. 18 supplier citations resolved on main and at the open heads; one mis-pointed (R05). Duplication against the pinned Tau Ceti (Perron-Frobenius), LineSystemsAndSwitching, FiniteTensorAndExactModuleCategories and TemperleyLieb (R03). Suggested.lean elaborates, states no theorem; a scratch statement of the section 0.2 classification elaborates at the pins (R04). Automatic checks all passed; dependency check 0 problems.",
+  "text": "d70bcb1aaa78dc3f",
+  "supplier_gaps": "add"
+ }
+}
