@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartII~18",
+  "head": "ef6514f48ed86f407fd9b852f0fbad6063ae290f",
+  "pr": 7157,
+  "folder": "ArithmeticStatisticsPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 180 changed lines since 84200f8. Checked every changed passage (§§1.5–1.7, 1.14, new §1.17, Supporting descent) with computed adversarial rows; 14 GenusOneCurvesAndJacobians/EllipticCurves/ArithmeticStatisticsPartI citations resolved at this head; sampled targets in the change verified against [8] (§1 p.2, Lemma 3 p.3, Theorem 13 p.10, Remark 3 p.11), [12] (§4 p.24, Theorem 4.1 and Remark 4.3 p.26), [9] (Theorems 3.4, 3.8); §1.14 char-5 narrowing matches Bhargava–Ho §4 and no consumer needs char 5; Suggested.lean elaborates with sorry warnings only, new defs checked by #check and Lean probes of the syzygy and covering equation; automatic checks all passed; depcheck 0 problems; 8-gram copy check clean.",
+  "text": "94e1928d38afd176",
+  "supplier_gaps": "add"
+ }
+}
