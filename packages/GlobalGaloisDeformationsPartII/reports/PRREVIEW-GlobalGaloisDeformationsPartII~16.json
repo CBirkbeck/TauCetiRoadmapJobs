@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalGaloisDeformationsPartII~16",
+  "head": "032c14c52847ffc05d9bfc861143cd6ba1855801",
+  "pr": 7222,
+  "folder": "GlobalGaloisDeformationsPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 4 changed lines since f50dae0. Checked: the two changed lines (scope bullet and the ClassicalSerreModularity supplier contract) against SW99 (Introduction Theorem p. 6, Theorem A p. 74, Theorem B p. 75, proofs pp. 75-78) and against ClassicalSerreModularity I.1 and OrdinaryAutomorphicFormsAndModularityLifting 5.3 at this head and on main; the affected sections 8.5 and 8.7; 7 cross-roadmap citations resolved; the earlier review's remarks (C01 repaired, N01 not, in untouched text); README record at the merge base (no layer or heading removed); dependency check 0 problems; elaboration exit 0 with sorry only; all automatic checks passed; the description against the head (one mismatch, C01). The seeded sample lies outside the changed and affected text and was not rechecked.",
+  "text": "94745f6f9376a985",
+  "supplier_gaps": "add"
+ }
+}
