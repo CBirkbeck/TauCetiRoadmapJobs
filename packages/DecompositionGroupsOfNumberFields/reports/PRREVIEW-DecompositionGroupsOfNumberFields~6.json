@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DecompositionGroupsOfNumberFields~6",
+  "head": "92d87a8396c43223a0762869c562be6ed81e5be6",
+  "pr": 6839,
+  "folder": "DecompositionGroupsOfNumberFields",
+  "date": "2026-12-18",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 8,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since a8ccb21. Checked: each of the six previous findings against the text at this head (none repaired; all six recomputed and written again: 2.5 injectivity for l = 2, 2.3 finiteness for l = p, 0.3 largest/smallest, 0.2 Check value, 0.6 proof sketch, universe of E in isSolvablyClosed_iff_forall_finrank_ne_prime); the change outside the folder (NeukirchUchida, the pull request's own) for what bears on this roadmap, which gives one new small correction (the Check of 4.2 cites NSW VII 5 for Out(G_Qp) != 1 while NeukirchUchida 3.3 now says that construction is mistaken); the description against the head (one stale sentence on the commits). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; three probes elaborated on a copy. No seeded-sample target falls in a changed passage; no source locator opened this round.",
+  "text": "3f6e499051713cdd",
+  "supplier_gaps": "add"
+ }
+}
