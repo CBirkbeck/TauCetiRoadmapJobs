@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitConsequencesOfAbcPartII~2",
+  "head": "6ac4690b74fcb9e4b107ba48a2164a8b4f0ab52e",
+  "pr": 7201,
+  "folder": "ExplicitConsequencesOfAbcPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review at the same head as the previous one. Scope in scope by maintainers' decision 1 (AAC26 carries 2.1, 2.2, 3.4, 9.1, 10.3). Seeded sample 2.1, 3.2, 3.4, 4.2, 5.2, 6.1, 6.2, 6.3, 8.1, 8.3, 8.6, 9.2, 10.1, 10.2, 10.3 (plus 2.2, 4.1, 4.3) checked against 17 cached AAC26 files: all match. Every route and Check recomputed; C_F(1) = 1002475 confirmed by norm_num on the Lean definition. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry-only warnings; one-tactic probe closed none of 13 theorems; 24 elaborated signatures compared with the README; downstream probes (10.3 at F = Q, 10.2(b) to TauCeti.AsymptoticFermat) elaborate. Cross-roadmap citations resolved (ExplicitConsequencesOfAbc open head, DAT, CAC, HeightsAndUnits, EllipticCurves, LogicAndDefinability, Habiro). Previous C01 and C02 unrepaired and carried; previous question on 10.2(b) raised as C03 (direct argument gives n >= 6 + L/log 3); previous N01 withdrawn (the EllipticCurves item has no id on main). Licence point on source-identical Lean definitions for humans.",
+  "text": "b0a93a9391136e3f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6ac4690b74fcb9e4b107ba48a2164a8b4f0ab52e",
+   "head": "62c241279f31742ee53643ff352ac05c5549e55a",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "ExplicitConsequencesOfAbcPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
