@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CurvesOverFiniteFields~16",
+  "head": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+  "pr": 4629,
+  "folder": "CurvesOverFiniteFields",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 161049f: the previous report had no remark to account for; the pull request's title and quoted description were read against the folder's change against main (six citations of EllipticCurves Layer 3 now naming §3.2, §3.3, §3.5; no heading or declaration changed) and against this head, with no contradiction (91 changed READMEs confirmed; nothing changed outside TauCetiRoadmap/); the six cited sections were re-opened at this head; scope check made in full (mainstream; venues of Waterhouse, Serre 1983 and Ihara 1981 checked); automatic checks all passed; depcheck 42 roadmaps, 138 edges, 0 problems; Suggested.lean elaborates with 22 sorry warnings only; one adversarial row computed (trace recursion and supersingularity criteria on two curves); the seeded sample lies in unchanged text and was not re-checked against sources.",
+  "text": "e3f06f3911120acb",
+  "supplier_gaps": "add"
+ }
+}
