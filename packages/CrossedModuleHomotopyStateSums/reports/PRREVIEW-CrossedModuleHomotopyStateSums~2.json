@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CrossedModuleHomotopyStateSums~2",
+  "head": "0d8b1f1596081bce5f51885d8fc371559d6b3348",
+  "pr": 6715,
+  "folder": "CrossedModuleHomotopyStateSums",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (Sozer-Virelizier, Adv. Math. 428 (2023), venue verified by Crossref). All eight sampled sections read against [SV] arXiv v3 at their locators (46 locators), plus EGNO 8.27.4 and the second Sozer-Virelizier survey 7.3. R01 (P1): Z(S1xS2,g)=1 for every class is false, counterexample (C2->1)-vect by the roadmap's own 3.1 formula. R02 (P2): finite E,H and a field are narrower than the source; GradedCentresAndHQFTComparison 3.3 rebuilds the arbitrary-G state sum for that reason. R03 (P2): classifying space of the 2-group also owned by HigherGroupoidClassifyingSpaces 1.1-1.4 (open). 34 supplier section citations resolved (6 roadmaps on main, 2 open), all found and stating what is used. Dependency check: 0 problems. Suggested.lean elaborates with sorry as the only warning; probes: CommRing variant elaborates, one-tactic probes do not close degree_unique. Automatic checks that failed (TeX-style syntax, pull-request numbers) are real and reported as format notes; none set aside. One source misprint recorded ([SV] Lemma 9.4).",
+  "text": "477e3236baa4e61a",
+  "supplier_gaps": "add"
+ }
+}
