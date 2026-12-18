@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CharacterSumsOverFiniteFields~24",
+  "head": "8c84dc335a6f3686526cc097a9579cc0aa58495a",
+  "pr": 7206,
+  "folder": "CharacterSumsOverFiniteFields",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 25 changed lines since f50dae0. Checked the dyadic Kloosterman bound added to 7.5 (computed for every odd mn and k <= 14, constant 2*sqrt2 sharp), each step of its stationary-phase proof by hand, the four Check values and two ratio claims, the new signature (elaboration exit 0, 36 sorry warnings; elaborated type matches the README; one-tactic probe fails), the affected 7.6 sentence, and the description's sentence on this folder. Locators: Dabrowski-Fisher Acta Arith. 80 (1997) (3.5) p. 35 and Example 1.15, Knightly-Li Props 9.7-9.8; the seeded sample has no target in the changed text. Pinned Tau Ceti opened for Kloosterman sums (no 2^k bound there). Depcheck 0 problems; automatic checks all passed; nothing changed outside the pull request's two folders. Corrections: a locator for the bound, 7.3 missing from the 7.5 Needs line, and one untouched-text remark (Tau Ceti now has kloostermanSum and the 5.1 identities).",
+  "text": "ecaf1b70a6a7ea1b",
+  "supplier_gaps": "add"
+ }
+}
