@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~116",
+  "head": "df0b47e0a19e6521508080cc0948728189dfc692",
+  "pr": 7219,
+  "folder": "GeometricTopology",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 9 changed lines since f50dae0. Checked: the new paragraph and extended Needs line of 4.12 against GarsideTheory sections 3.2, 3.3, 6.1, 6.2 and 6.3 at this head (all exist and state what 4.12 uses, with hypotheses covering n >= 2 and n >= 3); the untouched passages the change affects (the Layer 4 scope bullet, Layer 4 Dependencies, Exact supplier contracts); the seeded target 4.12 (its four locators not legally readable, bibliographic data corroborated in two cached bibliographies, super summit content read at Franco-Gonzalez-Meneses Props 3.5 and 3.7); the adversarial table on B_2, B_3, B_4; overlap search for Garside and braid-monoid owners on main and the open heads; depcheck 45 roadmaps, 161 edges, 0 problems; every automatic check passed; Suggested.lean elaborates with 38 sorry warnings only. The previous report reviewed another pull request; only its inherited-gap remark applies here (C04).",
+  "text": "cc2a6a79943e0fa4",
+  "supplier_gaps": "add"
+ }
+}
