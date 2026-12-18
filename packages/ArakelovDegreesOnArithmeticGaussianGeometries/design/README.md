@@ -8,7 +8,7 @@ The headline theorems:
 
 - *Cocycle identity.* Let r be a saturated realisation of a mass-one system in a closed system over a commutative ring A. Then for all matrices s, t over A and every distinguished S, the image defects satisfy ldef(st, S) + ldef(t, S ∩ ker(st)) = ldef(s, tS) + ldef(t, S) in [0, ∞].
 - *Lines.* Let deg be an Arakelov degree and v ∈ ℤ^n a nonzero vector, with gcd d, largest absolute entry m and z nonzero entries. Then −log(m/d) − z·log 2 ≤ deg(v·W) ≤ −log(m/d) + n·log 2.
-- *Separation over ℤ.* Let V be an abelian group and M₀ ⊆ V × ℝ a submonoid such that (0, t) ∈ M₀ forces t ≤ 0 and every v has some (v, t) ∈ M₀. Then some homomorphism f : V → ℝ satisfies t ≤ f(v) for all (v, t) ∈ M₀. When a group whose finitely generated subgroups are finite acts compatibly, f can be chosen invariant.
+- *Separation over ℤ.* Let V be an abelian group and M₀ ⊆ V × ℝ a submonoid such that (0, t) ∈ M₀ forces t ≤ 0 and every v has some (v, t) ∈ M₀. Then some homomorphism f : V → ℝ satisfies t ≤ f(v) for all (v, t) ∈ M₀. Invariantly: let a group whose finitely generated subgroups are finite act on a set ℬ and on constraints p, each with an equivariant c(p) ∈ ℤ^(ℬ) and an invariant γ(p) ∈ ℝ. If Σ n_p·c(p) = 0 with n_p ∈ ℕ forces Σ n_p·γ(p) ≤ 0, and every ±e_b is some Σ n_p·c(p) with n_p ∈ ℕ, then some invariant f : ℬ → ℝ has γ(p) ≤ Σ_b c(p)(b)·f(b) for all p.
 - *Existence.* Every arithmetic Gaussian geometry, on every coordinate alphabet, has an Arakelov degree, and its Arakelov degrees form a convex set closed under pointwise limits. An arithmetic Gaussian geometry with an Arakelov degree exists unconditionally.
 
 Neighbouring roadmaps provide these inputs:
@@ -57,7 +57,7 @@ The layers below build the theory in this order:
 
   The matrix g is *injective on integer vectors* if x ↦ gx is injective on ℤ^ι. Equivalently g has a rational left inverse. Then S ∩ ker g = 0 and rank(gS) = rank(S) for every S ∈ Sub(ι). If such a g has ι nonempty, then max(g) ≥ 1. In every statement below max(g) enters only as rank(S)·log max(g) with S ∈ Sub(ι), and this term is 0 when ι is empty. Witness: g = [[2, 0], [1, −3]] has n = (1, 2), cost(g) = log 2 + log 3 = log 6 and max(g) = 3. The identity matrix of ι has cost card(ι)·log 2 and max 1. The column (1, 2)ᵀ is injective on integer vectors, and the row (1 −1) is not.
 - **Entropy.** h is the binary entropy (Mathlib `Real.binEntropy`): h(p) = −p·log p − (1 − p)·log(1 − p), with h(0) = h(1) = 0, h(1/2) = log 2 and 0 ≤ h ≤ log 2 on [0, 1]. η(x) = −x·log x is Mathlib `Real.negMulLog`. For step subspaces U_j (j ∈ ι) and weights a ∈ ℝ^ι, E(U, a) = Σ_j (a_j·rank U_j + h(rank U_j)). Row allocations w of a pair (v, sh) and the entropy E(v, w) are those of EntropyProfilesAndGaussianModels §8.2. Witness: E((W), (a)) = a, and E((U), (0)) = h(rank U).
-- **Values.** Relative sizes and image defects lie in [0, ∞], with 0·∞ = 0. A sum over all primes of terms in [0, ∞] is the supremum of its finite partial sums (Mathlib `ENNReal.tsum_eq_iSup_sum`). Identities stated in [0, ∞] use no subtraction; where all their terms are finite, they are identities of real numbers.
+- **Values.** Relative sizes and image defects lie in [0, ∞], with 0·∞ = 0. A sum over all primes of terms in [0, ∞] is the supremum of its finite partial sums (Mathlib `tsum_eq_iSup_sum`). Identities stated in [0, ∞] use no subtraction; where all their terms are finite, they are identities of real numbers.
 - **Names.** "Arakelov degree" here names the object of Layer 2. It is not the Arakelov degree of a hermitian vector bundle (ArakelovGeometryAndAbelianHeights §1.3): no infinite place and no metric enters, and the archimedean absolute value appears only through the sizes of integer entries and the product formula. A formalisation gives the predicate a name qualified by arithmetic Gaussian geometries, distinct from the classical notion and from the source's identifiers.
 - **Partial objects.** The degree of 7.1 depends on a maximal submonoid chosen by Zorn's lemma, and the geometry of 7.2 on ultrafilters and on choices at every prime. No statement depends on such a choice.
 - **Routes.** Every route below is complete from Mathlib, the cited sections of the supplier roadmaps and earlier sections. The longest are the joining of chains (3.5), the domination of step-generated subspaces (4.2) and the amplification lemma (6.3); each names its steps.
@@ -176,9 +176,9 @@ For an arithmetic Gaussian geometry 𝔄, put ldef_ℓ = ldef_(r_ℓ) and jdef_�
 
 Where the terms are finite, these are identities of real numbers. With the product formula gdef(q·t, S) = gdef(t, S) + rank(tS)·log abs(q) for integers q ≠ 0 (ArithmeticGaussianGeometriesPartII §5.3(a)), they are the calculus of global defects used below.
 
-Route: each claim holds prime by prime by 1.1–1.3 and ArithmeticGaussianGeometriesPartII §3.2. The direct-sum law is §3.2(c) there, 𝒢-invariance is §3.2(d) with (A13), and left inverses are §3.2(a). Multiply by log ℓ ≥ 0 and sum: sums of functions with values in [0, ∞] add (Mathlib `ENNReal.tsum_add`).
+Route: each claim holds prime by prime by 1.1–1.3 and ArithmeticGaussianGeometriesPartII §3.2. The direct-sum law is §3.2(c) there, 𝒢-invariance is §3.2(d) with (A13), and left inverses are §3.2(a). Multiply by log ℓ ≥ 0 and sum: sums of functions with values in [0, ∞] add (Mathlib `tsum_add`).
 
-*Needs:* 1.1, 1.2, 1.3; ArithmeticGaussianGeometriesPartII §§3.2, 5.1, 5.3; Mathlib `ENNReal.tsum_add`, `Nat.Primes`.
+*Needs:* 1.1, 1.2, 1.3; ArithmeticGaussianGeometriesPartII §§3.2, 5.1, 5.3; Mathlib `tsum_add`, `Nat.Primes`.
 
 **Checks.**
 
@@ -215,15 +215,19 @@ Define an *Arakelov degree* on 𝔄 as a family deg = (deg_ι) of functions deg_
 
 Nothing is asked of deg off the step-generated subspaces, and no continuity is asked. By (D1), the defects in (D7) and (D8) are real numbers. (D1) does not involve deg. It holds in every arithmetic Gaussian geometry (4.3), and it is kept as a clause so that this layer does not depend on Layers 3 and 4.
 
-*Needs:* ArithmeticGaussianGeometriesPartII §5.1; EntropyProfilesAndGaussianModelsPartII §§5.1, 5.2; ContinuousRankLatticesAndFiltrations §§9.2, 9.4; Mathlib `Real.binEntropy`; and 1.4 in a Check.
+*Needs:* ArithmeticGaussianGeometriesPartII §5.1; EntropyProfilesAndGaussianModelsPartII §§5.1, 5.2; ContinuousRankLatticesAndFiltrations §§9.2, 9.4; Mathlib `Real.binEntropy`; and 1.4, ArithmeticGaussianGeometriesPartII §5.3 and EntropyProfilesAndGaussianModelsPartII §5.3 in Checks.
 
 **Checks.**
 
 - *Signs.* For g = (q) with q ≠ 0 and S = W, (D7) reads deg(W) ≥ deg(W) + log abs(q) − log abs(q) − log 2. For S = W ⊕ W ∈ Sub(1 ⊔ 1), where flat S = pr S = W and gdef(pr, S) = 0, (D8) reads 2·deg(W) ≥ deg(W ⊕ W) − 2·log 2. Both hold with room for any degree, by (D3).
 - *The zero family is not a degree.* The zero family satisfies (D2)–(D6). It violates (D8) at the line S = (5, 1)·W ∈ Sub({1} ⊔ {2}). There flat S = 0, pr S = W and gdef(pr, S) = log 5 (1.4, Checks), so (D8) would read 0 ≥ log 5 − 2·log 2 = log(5/4).
-- *No multiple of the rank is a degree.* For deg = c·rank, (D2) at W gives c ≤ 0 and (D6) at W gives c ≥ 0. So c = 0, which the previous Check excludes.
+- *The zero family fails (D7) too.* Take an integer q ≥ 7, S = (1, q)·W ∈ Sub(2) and g = [[q, −1], [0, q]]. Then det g = q², so g is injective on integer vectors, and g·(1, q)ᵀ = (0, q²)ᵀ, so gS = 0 ⊕ W.
+  - The cocycle identity (1.4(a)) with s = g, t = (1, q)ᵀ and W reads gdef((0, q²)ᵀ, W) + 0 = gdef(g, S) + gdef((1, q)ᵀ, W). The kernel term is 0 because W ∩ ker((0, q²)ᵀ) = 0.
+  - The column (1, q)ᵀ has the integral left inverse (1 0), so its defect is 0. The product formula (ArithmeticGaussianGeometriesPartII §5.3(a)) gives gdef((0, q²)ᵀ, W) = 2·log q. Hence gdef(g, S) = 2·log q.
+  - With rank S = 1, max(g) = q and cost(g) = log 3 + log 2, (D7) would read 0 ≥ 2·log q − log q − log 6 = log(q/6), which is false.
+- *No multiple of the rank is a degree.* For deg = c·rank, (D2) at W gives c ≤ 0 and (D6) at W gives c ≥ 0. So c = 0, the zero family, which the two previous Checks exclude.
 
-(AAC26, LSD/ArakelovDegree.lean, where the definition is a structure with eight fields, on the mixed alphabet.) The definition on every coordinate alphabet is this roadmap's.
+(AAC26, LSD/ArakelovDegree.lean, where the definition is a structure bundling the function with its eight conditions, on the mixed alphabet.) The definition on every coordinate alphabet is this roadmap's.
 
 ### 2.2 First consequences
 
@@ -271,17 +275,17 @@ Route: v·W, the image of W under the column v, is step-generated.
 - *Unit vectors.* For v = e_1 ∈ ℤ^n, v·W = W ⊕ 0 has degree 0 by 2.2. The bounds are −log 2 ≤ 0 ≤ n·log 2.
 - *Rescaling.* v and d′·v give the same subspace for every nonzero integer d′. Since m/d and z are unchanged, they give the same bounds.
 - *Two degrees.* Two Arakelov degrees of 𝔄 differ on v·W by at most (n + z)·log 2.
-- *The zero family again.* For abs(q) ≥ 5, the upper bound at L_q is log(4/abs(q)) < 0. So no degree vanishes on L_q, in agreement with 2.1, Checks.
+- *The zero family again.* For abs(q) ≥ 5, the upper bound at L_q is log(4/abs(q)) < 0. So no degree vanishes on L_q, in agreement with 2.1, Checks. At the (D7) instance of 2.1, Checks, the line (1, q)·W with q ≥ 7, the same bound makes the right side of (D7) at most (−log q + 2·log 2) + log q − log 6 = log(2/3) < 0 = deg(0 ⊕ W), so every degree passes it.
 
-(AAC26, MDD/AddBound.lean and LSD/ArakelovDegree.lean, for the lines L_q and coprime pairs.) The estimate for every nonzero integer column, with the gcd, is this roadmap's.
+(AAC26, MDD/AddBound.lean, which bounds the degree defect of a rational matrix on a step-generated subspace above by the size of its entries, and below for the multiplication matrix of a coprime pair; the cited files state no bound for deg(v·W) itself.) The estimate for the lines v·W, for every nonzero integer column and with the gcd, is this roadmap's, derived from (D4), (D7), (D8) and 1.4.
 
 ### Examples
 
-The zero family, which satisfies every condition except (D8). Step subspaces, whose degrees lie in [−log 2, 0]. The lines L_q, whose degrees lie within 2·log 2 of −log abs(q).
+The zero family, which satisfies (D2)–(D6) and fails (D7) and (D8). Step subspaces, whose degrees lie in [−log 2, 0]. The lines L_q, whose degrees lie within 2·log 2 of −log abs(q).
 
 ### Dependencies
 
-2.1 uses ArithmeticGaussianGeometriesPartII §5.1, EntropyProfilesAndGaussianModelsPartII §§5.1 and 5.2 and ContinuousRankLatticesAndFiltrations §§9.2 and 9.4, and 1.4 in a Check. 2.2 uses 2.1, EntropyProfilesAndGaussianModelsPartII §5.3 and ContinuousRankLatticesAndFiltrations §9.2. 2.3 uses 1.4, 2.1, 2.2, ArithmeticGaussianGeometriesPartII §5.3 and ContinuousRankLatticesAndFiltrations §9.2.
+2.1 uses ArithmeticGaussianGeometriesPartII §5.1, EntropyProfilesAndGaussianModelsPartII §§5.1 and 5.2 and ContinuousRankLatticesAndFiltrations §§9.2 and 9.4, and 1.4, ArithmeticGaussianGeometriesPartII §5.3 and EntropyProfilesAndGaussianModelsPartII §5.3 in Checks. 2.2 uses 2.1, EntropyProfilesAndGaussianModelsPartII §5.3 and ContinuousRankLatticesAndFiltrations §9.2. 2.3 uses 1.4, 2.1, 2.2, ArithmeticGaussianGeometriesPartII §5.3 and ContinuousRankLatticesAndFiltrations §9.2.
 
 ## Layer 3: Elimination chains
 
@@ -396,7 +400,7 @@ Route:
 - Apply 3.3 with u_j = rank U_j, sh_i = rank T_(i+1) − rank T_i and the λ_i of 3.2. Since n_j(v) ≥ 1, it bounds X by Σ_i λ_i·sh_i − Σ_j a_j + E(U, a) + Σ_j log(c_j + n_j(v)).
 - Adding the formula of 3.2 for y gives the claim.
 
-*Needs:* 3.2, 3.3, and 3.1 in a Check; ArithmeticGaussianGeometriesPartII §5.1; EntropyProfilesAndGaussianModels §8.2.
+*Needs:* 3.2, 3.3, and 3.1 in a Check; ArithmeticGaussianGeometriesPartII §5.1; EntropyProfilesAndGaussianModels §8.2; EntropyProfilesAndGaussianModelsPartII §5.3 in a Check.
 
 **Checks.**
 
@@ -440,7 +444,7 @@ The chains on one coordinate. The chain on W ⊕ U that eliminates with (q), who
 
 ### Dependencies
 
-3.1 uses 1.3, 1.4, ContinuousRankLatticesAndFiltrations §10.2 and Mathlib, and ArithmeticGaussianGeometries §1.2 and ArithmeticGaussianGeometriesPartII §5.1 in a Check. 3.2 uses 1.3, 1.4, 3.1 and ContinuousRankLatticesAndFiltrations §§9.2 and 10.2. 3.3 uses EntropyProfilesAndGaussianModels §8.2 and Mathlib. 3.4 uses 3.2, 3.3, ArithmeticGaussianGeometriesPartII §5.1 and EntropyProfilesAndGaussianModels §8.2, and 3.1 in a Check. 3.5 uses 1.4, 3.1 and ContinuousRankLatticesAndFiltrations §§9.2 and 10.2.
+3.1 uses 1.3, 1.4, ContinuousRankLatticesAndFiltrations §10.2 and Mathlib, and ArithmeticGaussianGeometries §1.2 and ArithmeticGaussianGeometriesPartII §5.1 in a Check. 3.2 uses 1.3, 1.4, 3.1 and ContinuousRankLatticesAndFiltrations §§9.2 and 10.2. 3.3 uses EntropyProfilesAndGaussianModels §8.2 and Mathlib. 3.4 uses 3.2, 3.3, ArithmeticGaussianGeometriesPartII §5.1 and EntropyProfilesAndGaussianModels §8.2, and 3.1 and EntropyProfilesAndGaussianModelsPartII §5.3 in Checks. 3.5 uses 1.4, 3.1 and ContinuousRankLatticesAndFiltrations §§9.2 and 10.2.
 
 ## Layer 4: Domination of step-generated subspaces
 
@@ -465,7 +469,7 @@ Route: show that the members with P contain 0 in every Sub(ι) and are closed un
 - *Sums.* S + S′ = [1 | 1](S ⊕ S′).
 - *Rational matrices.* A rational matrix is q⁻¹ times an integer matrix with q a nonzero integer, and q acts invertibly on W.
 
-*Needs:* ContinuousRankLatticesAndFiltrations §§9.1, 9.2, 9.4; Mathlib `Matrix.fromRows`, `Matrix.fromBlocks`, `Fintype.induction_empty_option`.
+*Needs:* ContinuousRankLatticesAndFiltrations §§9.1, 9.2, 9.4; Mathlib `Matrix.fromRows`, `Matrix.fromBlocks`, `Fintype.induction_empty_option`; and EntropyProfilesAndGaussianModelsPartII §5.3 for the step family.
 
 **Checks.**
 
@@ -540,7 +544,7 @@ A step subspace, dominated by itself. The scalar q on W, whose constant from 4.2
 
 ### Dependencies
 
-4.1 uses ContinuousRankLatticesAndFiltrations §§9.1, 9.2 and 9.4 and Mathlib. 4.2 uses 3.1, 3.5, 4.1, EntropyProfilesAndGaussianModelsPartII §5.3 and ContinuousRankLatticesAndFiltrations §§9.2 and 9.4. 4.3 uses 1.4, 3.1, 3.4, 3.5, 4.2, 2.3 (in a Check) and ContinuousRankLatticesAndFiltrations §9.4.
+4.1 uses ContinuousRankLatticesAndFiltrations §§9.1, 9.2 and 9.4 and Mathlib, and EntropyProfilesAndGaussianModelsPartII §5.3 for the step family. 4.2 uses 3.1, 3.5, 4.1, EntropyProfilesAndGaussianModelsPartII §5.3 and ContinuousRankLatticesAndFiltrations §§9.2 and 9.4. 4.3 uses 1.4, 3.1, 3.4, 3.5, 4.2, 2.3 (in a Check) and ContinuousRankLatticesAndFiltrations §9.4.
 
 ## Layer 5: Separation over the integers
 
@@ -639,7 +643,7 @@ Route:
 
   [e·S] = [S] gives (D4), and g·[S] = [g·S] gives (D5) from invariance.
 
-*Needs:* 1.4, 2.1, 4.3; EntropyProfilesAndGaussianModelsPartII §§5.1, 5.2; ContinuousRankLatticesAndFiltrations §§9.2, 9.3; Mathlib `Finsupp`.
+*Needs:* 1.4, 2.1, 4.3; EntropyProfilesAndGaussianModelsPartII §§5.1, 5.2, and §5.3 in a Check; ContinuousRankLatticesAndFiltrations §§9.2, 9.3; Mathlib `Finsupp`.
 
 **Checks.**
 
@@ -710,7 +714,7 @@ Route of the laws:
 
 - (i) 3.1(d) with no V.
 - (ii) Regroup S ⊕ (Y ⊕ Z) in W^((ι ⊔ μ) ⊔ (κ ⊔ ν)), so that its projection is pr S ⊕ Y and its flat is flat S ⊕ Z. Its projection defect is at least gdef(pr, S): defects add over direct sums and are invariant under bijections of coordinates (1.4). Join the two chains along this cut (3.5(a)), carrying the step subspaces of both certificates.
-- (iii) 3.5(b), with the weights α on ι and α − r on κ. The κ coordinates of S ⊕ 0 become step subspaces 0 with weight α − r, which add nothing to E.
+- (iii) 3.5(b), with the weights α on ι and α − r on κ. The κ coordinates of S ⊕ 0 become step subspaces 0 (EntropyProfilesAndGaussianModelsPartII §5.3) with weight α − r, which add nothing to E.
 - (iv) The U_j join the step subspaces of the certificate.
 - (v) Sums are (ii) for the cut of S ⊕ S′, whose projection defect is 0. The rest is 3.1(a).
 - (vi) 4.2(e) and 4.2(c) dominate S^N with constant N·B, and 4.3 bounds s.
@@ -724,7 +728,7 @@ Route of the amplification lemma. Put I = pr gS, K = flat gS, H = Σ_j h(rank U_
 - *Step B, iteration.* If val ≥ 0, then for all k ∈ ℕ, L ≥ 1 and real α, Cert(S^(L^k), α, α·L^k·rank S + val·Σ_(j<k) (L − 1)^j·L^(k−j)). Induction on k: k = 0 is (i). For k + 1, apply Step A with N = L^k, q = L − 1 and the certificate for α − r. Its value exceeds the claimed one by L^k·H ≥ 0, and (v) lowers it.
 - *Step C, conclusion.* Suppose val > 0, and take B from (vi). For k ≥ 1 and L = 2k, every term satisfies (L − 1)^j·L^(k−j) = L^k·(1 − 1/L)^j ≥ L^k·(1 − j/L) ≥ L^k/2 for j < k (Mathlib `one_add_mul_le_pow`). So Step B at α = 0 and (vi) give val·k·L^k/2 ≤ L^k·B, that is, val·k/2 ≤ B for every k. This is impossible, so val ≤ 0.
 
-*Needs:* 1.4, 3.1, 3.5, 4.2, 4.3, 6.2; ContinuousRankLatticesAndFiltrations §§9.2, 10.2; Mathlib `one_add_mul_le_pow`, `Real.binEntropy_nonneg`.
+*Needs:* 1.4, 3.1, 3.5, 4.2, 4.3, 6.2; EntropyProfilesAndGaussianModelsPartII §5.3; ContinuousRankLatticesAndFiltrations §§9.2, 10.2; Mathlib `one_add_mul_le_pow`, `Real.binEntropy_nonneg`.
 
 **Checks.**
 
@@ -772,7 +776,7 @@ The classes [W ⊕ 0] and [(1, 1)·W] of equal rank. The composite of a line, wh
 
 ### Dependencies
 
-6.1 uses 1.4, 2.1, 4.3, EntropyProfilesAndGaussianModelsPartII §§5.1 and 5.2, ContinuousRankLatticesAndFiltrations §§9.2 and 9.3 and Mathlib. 6.2 uses 1.4, 4.3, 6.1, ArithmeticGaussianGeometriesPartII §5.3 and ContinuousRankLatticesAndFiltrations §10.2. 6.3 uses 1.4, 3.1, 3.5, 4.2, 4.3, 6.2, ContinuousRankLatticesAndFiltrations §§9.2 and 10.2 and Mathlib. 6.4 uses 6.1–6.3 and Mathlib, and 1.4 in a Check.
+6.1 uses 1.4, 2.1, 4.3, EntropyProfilesAndGaussianModelsPartII §§5.1 and 5.2, ContinuousRankLatticesAndFiltrations §§9.2 and 9.3 and Mathlib, and EntropyProfilesAndGaussianModelsPartII §5.3 in a Check. 6.2 uses 1.4, 4.3, 6.1, ArithmeticGaussianGeometriesPartII §5.3 and ContinuousRankLatticesAndFiltrations §10.2. 6.3 uses 1.4, 3.1, 3.5, 4.2, 4.3, 6.2, EntropyProfilesAndGaussianModelsPartII §5.3, ContinuousRankLatticesAndFiltrations §§9.2 and 10.2 and Mathlib. 6.4 uses 6.1–6.3 and Mathlib, and 1.4 in a Check.
 
 ## Layer 7: Existence and convexity of Arakelov degrees
 
@@ -810,11 +814,11 @@ There is an arithmetic Gaussian geometry on the mixed alphabet that has an Arake
 Route:
 
 - *A binary model.* GaussianModelsFromPlanarPricesPartII §11.3 gives a binary model (M, Θ, Δ) in the sense of GaussianModelsFromPlanarPricesPartII §11.2.
-- *It is a binary seed model.* A binary seed model is a seed model on the binary alphabet (EntropyProfilesAndGaussianModelsPartII §3.1). The two definitions have the same data: a mass-one system over ℚ, a map from paths on the binary alphabet to its L² filtrations, and a family of column functionals Δ_ℓ. They also have the same clauses, each asked for nonnegative filtrations: (move), (normal), (add), (prod) and (prime defect). In both, (prod) is the independence of the step families of disjoint sets of coordinates in the sense of ContinuousRankLatticesAndFiltrations §13.3. So the binary model is a binary seed model, clause by clause.
+- *It is a binary seed model.* A binary seed model is a seed model on the binary alphabet (EntropyProfilesAndGaussianModelsPartII §3.1). The two definitions have the same data: a mass-one system over ℚ, a map from paths on the binary alphabet to its L² filtrations, and a family of column functionals Δ_ℓ. They also have the same clauses, each asked for nonnegative filtrations: (move), (normal), (add) and (prod), defined in GaussianModelsFromPlanarPricesPartII §5.2, and (prime defect). In both, (prod) is the independence of the step families of disjoint sets of coordinates in the sense of ContinuousRankLatticesAndFiltrations §13.3. So the binary model is a binary seed model, clause by clause.
 - *A geometry.* ArithmeticGaussianGeometriesPartII §6.2(c) gives an arithmetic Gaussian geometry on the mixed alphabet.
 - *A degree.* 7.1 gives the degree.
 
-*Needs:* 7.1; GaussianModelsFromPlanarPricesPartII §§11.2, 11.3; EntropyProfilesAndGaussianModelsPartII §3.1; ArithmeticGaussianGeometriesPartII §6.2; ContinuousRankLatticesAndFiltrations §13.3.
+*Needs:* 7.1; GaussianModelsFromPlanarPricesPartII §§5.2, 11.2, 11.3; EntropyProfilesAndGaussianModelsPartII §3.1; ArithmeticGaussianGeometriesPartII §6.2; ContinuousRankLatticesAndFiltrations §13.3.
 
 **Checks.**
 
@@ -843,7 +847,7 @@ The degree of 7.1 for the geometry of 7.2. Averages of two degrees.
 
 ### Dependencies
 
-7.1 uses 4.1, 4.3, 5.2, 6.1, 6.4 and EntropyProfilesAndGaussianModels §2.2, and 2.3 in a Check. 7.2 uses 7.1, GaussianModelsFromPlanarPricesPartII §§11.2 and 11.3, EntropyProfilesAndGaussianModelsPartII §3.1, ArithmeticGaussianGeometriesPartII §6.2 and ContinuousRankLatticesAndFiltrations §13.3. 7.3 uses 2.1, 7.1 and Mathlib, and 2.3 in a Check.
+7.1 uses 4.1, 4.3, 5.2, 6.1, 6.4 and EntropyProfilesAndGaussianModels §2.2, and 2.3 in a Check. 7.2 uses 7.1, GaussianModelsFromPlanarPricesPartII §§5.2, 11.2 and 11.3, EntropyProfilesAndGaussianModelsPartII §3.1, ArithmeticGaussianGeometriesPartII §6.2 and ContinuousRankLatticesAndFiltrations §13.3. 7.3 uses 2.1, 7.1 and Mathlib, and 2.3 in a Check.
 
 ## Downstream consumers
 
@@ -886,11 +890,11 @@ Stated elsewhere and used here, not restated:
 - ContinuousRankLatticesAndFiltrations: submodule systems, direct sums and products, morphisms and generated families (9.1–9.4); measured and finite-mass systems with rank–nullity (10.1, 10.2); independence (13.3).
 - EntropyProfilesAndGaussianModels: coordinate alphabets (1.1), the local finiteness of 𝒢 (2.2) and row allocations with their entropy (8.2).
 - EntropyProfilesAndGaussianModelsPartII: seed models (3.1), Gaussian geometries, the action of 𝒢 and F(zero) = const_0 (5.1–5.3).
-- GaussianModelsFromPlanarPricesPartII: binary models and their existence (11.2, 11.3).
+- GaussianModelsFromPlanarPricesPartII: the model clauses (5.2), binary models and their existence (11.2, 11.3).
 
 Not in this roadmap:
 
-- the degree calculus (integral and rational degree defects), changed integral structures, preimages, the estimates for filtration heights and the asymptotic place. These are ArakelovDegreesOnArithmeticGaussianGeometriesPartII;
+- the degree calculus (integral and rational degree defects), changed integral structures, preimages, the estimates for filtration heights and the asymptotic place. These lie outside this roadmap and are planned for ArakelovDegreesOnArithmeticGaussianGeometriesPartII;
 - heights of filtered binary forms, prime-power filtration systems and the comparison of ranks with dimensions of polynomial spaces, which belong to later roadmaps of the family;
 - uniqueness of an Arakelov degree. No statement compares two degrees of one geometry beyond the bounds of 2.3, and the construction of 7.1 depends on choices;
 - the Arakelov degree of a hermitian vector bundle (ArakelovGeometryAndAbelianHeights §1.3), and any metric at an infinite place;
@@ -913,7 +917,7 @@ Boundaries with neighbours:
 - `Mathlib/GroupTheory/MonoidLocalization/GrothendieckGroup.lean`: `Algebra.GrothendieckAddGroup`; `Mathlib/GroupTheory/MonoidLocalization/Basic.lean`: `AddSubmonoid.LocalizationMap.eq_iff_exists`; used in 6.4.
 - `Mathlib/RingTheory/PrincipalIdealDomain.lean`: `Finset.gcd_eq_sum_mul`, Bézout for finite families; `Finset.gcd`; used in 2.3.
 - `Mathlib/Algebra/Order/Ring/Pow.lean`: `one_add_mul_le_pow`, Bernoulli's inequality; used in 6.3.
-- `Mathlib/Topology/Algebra/InfiniteSum/ENNReal.lean`: `ENNReal.tsum_add`; `ENNReal.tsum_eq_iSup_sum`; `Nat.Primes`; used in 1.4.
+- `Mathlib/Topology/Algebra/InfiniteSum/Order.lean`: `tsum_add`, `tsum_eq_iSup_sum`, for complete lattices such as [0, ∞]; `Nat.Primes`; used in the Conventions and 1.4.
 - `Finsupp`, `Finsupp.mapDomain`, `Finsupp.linearCombination`, `AddSubgroup.closure`, `Subgroup.closure`; used in Layers 5 and 6.
 - `Matrix.fromRows`, `Matrix.fromCols`, `Matrix.fromBlocks`, `Fintype.induction_empty_option`; used in Layers 2–4.
 - `Convex`, `IsClosed`; used in 7.3. `riesz_extension`, `exists_extension_of_le_sublinear`: boundary of 5.1 only.
@@ -927,7 +931,7 @@ No pinned Tau Ceti declaration states a target here. Tau Ceti has no submodule s
 - 1.1: systems over an A-algebra read over A; used in Layer 1.
 - Layer 3 (3.1, 3.2): the image defect and its laws for products, split images, subadditivity, direct sums, invariance, scalars and determinants; used in Layer 1.
 - 5.1: arithmetic Gaussian geometries, the scalar condition (A5), equivariance (A13), the prime defect bound (A14), and ldef_ℓ and gdef; used throughout, and (A14) in 3.4.
-- 5.3: the product formula gdef(q·t, S) = gdef(t, S) + rank(tS)·log abs(q) and the determinant law; used in 1.4, 2.3 and 6.2.
+- 5.3: the product formula gdef(q·t, S) = gdef(t, S) + rank(tS)·log abs(q) and the determinant law; used in 1.4, 2.3 and 6.2, and in a Check of 2.1.
 - 6.2: an arithmetic Gaussian geometry from a binary seed model, on the mixed alphabet; used in 7.2.
 - Sections this roadmap adds for it: 1.1–1.3, the restriction law, the cocycle identity, matrices with left inverses, join defects and elimination maps for every saturated realisation. They are stated here, in sections of their own, and belong with its Layer 3.
 
@@ -961,10 +965,11 @@ No pinned Tau Ceti declaration states a target here. Tau Ceti has no submodule s
 
 - 3.1: seed models and binary seed models; used in 7.2.
 - 5.1, 5.2: Gaussian geometries, the action of 𝒢 on L² filtrations and on the step family; used in Layers 2 and 6.
-- 5.3: F(zero) = const_0, so W and 0 are step subspaces; used in 2.2 and 4.2.
+- 5.3: F(zero) = const_0, so W and 0 are step subspaces; used in 2.2, 4.1, 4.2 and 6.3, and in Checks of 2.1, 3.4 and 6.1.
 
 ### From TauCetiRoadmap.GaussianModelsFromPlanarPricesPartII
 
+- 5.2: the model clauses (move), (normal), (add) and (prod); used in 7.2.
 - 11.2, 11.3: binary models and the existence of one; used in 7.2.
 
 ## References

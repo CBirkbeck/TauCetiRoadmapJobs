@@ -167,7 +167,7 @@
       "roadmap:ArithmeticGaussianGeometriesPartII §3.2",
       "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
       "roadmap:ArithmeticGaussianGeometriesPartII §5.3",
-      "mathlib:ENNReal.tsum_add",
+      "mathlib:tsum_add",
       "mathlib:Nat.Primes"
      ],
      "api": [
@@ -217,13 +217,15 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "LSD/ArakelovDegree.lean (a structure with eight fields, mixed alphabet)"
+      "where": "LSD/ArakelovDegree.lean (a structure bundling the function with its eight conditions, mixed alphabet)"
      },
      "prerequisites": [
       "target:1.4",
       "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.3",
       "roadmap:EntropyProfilesAndGaussianModelsPartII §5.1",
       "roadmap:EntropyProfilesAndGaussianModelsPartII §5.2",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.3",
       "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
       "roadmap:ContinuousRankLatticesAndFiltrations §9.4",
       "mathlib:Real.binEntropy"
@@ -257,9 +259,14 @@
        "statement": "The zero family satisfies (D2)–(D6) but violates (D8) at (5, 1)·W: 0 ≥ log 5 − 2 log 2 fails."
       },
       {
+       "name": "zero family fails (D7)",
+       "kind": "non-example",
+       "statement": "For q ≥ 7, S = (1, q)·W and g = [[q, −1], [0, q]] (det q², injective on integer vectors): gS = 0 ⊕ W, gdef(g, S) = 2 log q by the cocycle identity and the product formula, max(g) = q, cost(g) = log 6, so (D7) for the zero family would read 0 ≥ log(q/6), false."
+      },
+      {
        "name": "multiples of rank",
        "kind": "non-example",
-       "statement": "c·rank satisfies (D2) and (D6) at W only for c = 0, which fails (D8)."
+       "statement": "c·rank satisfies (D2) and (D6) at W only for c = 0, the zero family, which fails (D7) and (D8)."
       }
      ]
     },
@@ -308,7 +315,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "MDD/AddBound.lean and LSD/ArakelovDegree.lean, for the lines (q, 1) and coprime pairs"
+      "where": "MDD/AddBound.lean (bounds for the degree defect of a rational matrix: above by the size of its entries, below for the multiplication matrix of a coprime pair); the estimate for deg(v·W) is derived here from (D4), (D7), (D8) and 1.4"
      },
      "prerequisites": [
       "target:1.4",
@@ -349,7 +356,7 @@
       {
        "name": "zero family",
        "kind": "non-example",
-       "statement": "For abs(q) ≥ 5 the upper bound log(4/abs q) < 0, so no degree vanishes on L_q."
+       "statement": "For abs(q) ≥ 5 the upper bound log(4/abs q) < 0, so no degree vanishes on L_q. At the (D7) instance of 2.1 on (1, q)·W with q ≥ 7, the upper bound makes the right side of (D7) at most log(2/3) < 0 = deg(0 ⊕ W)."
       }
      ]
     }
@@ -499,7 +506,8 @@
       "target:3.2",
       "target:3.3",
       "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
-      "roadmap:EntropyProfilesAndGaussianModels §8.2"
+      "roadmap:EntropyProfilesAndGaussianModels §8.2",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.3"
      ],
      "api": [],
      "tests": [
@@ -569,6 +577,7 @@
       "roadmap:ContinuousRankLatticesAndFiltrations §9.1",
       "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
       "roadmap:ContinuousRankLatticesAndFiltrations §9.4",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.3",
       "mathlib:Matrix.fromRows",
       "mathlib:Matrix.fromBlocks",
       "mathlib:Fintype.induction_empty_option",
@@ -777,6 +786,7 @@
       "target:4.3",
       "roadmap:EntropyProfilesAndGaussianModelsPartII §5.1",
       "roadmap:EntropyProfilesAndGaussianModelsPartII §5.2",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.3",
       "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
       "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
       "mathlib:Finsupp"
@@ -859,6 +869,7 @@
       "target:4.2",
       "target:4.3",
       "target:6.2",
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.3",
       "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
       "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
       "mathlib:one_add_mul_le_pow",
@@ -989,6 +1000,7 @@
      },
      "prerequisites": [
       "target:7.1",
+      "roadmap:GaussianModelsFromPlanarPricesPartII §5.2",
       "roadmap:GaussianModelsFromPlanarPricesPartII §11.2",
       "roadmap:GaussianModelsFromPlanarPricesPartII §11.3",
       "roadmap:EntropyProfilesAndGaussianModelsPartII §3.1",
@@ -1108,10 +1120,11 @@
   {
    "roadmap": "GaussianModelsFromPlanarPricesPartII",
    "sections": [
+    "§5.2",
     "§11.2",
     "§11.3"
    ],
-   "what": "binary models and the existence of one"
+   "what": "the model clauses; binary models and the existence of one"
   }
  ],
  "consumers": [
