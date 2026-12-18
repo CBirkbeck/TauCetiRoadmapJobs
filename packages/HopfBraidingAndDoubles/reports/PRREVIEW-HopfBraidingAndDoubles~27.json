@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HopfBraidingAndDoubles~27",
+  "head": "832b11f6079578b3119d1ded7cd21a1f1007414f",
+  "pr": 5469,
+  "folder": "HopfBraidingAndDoubles",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 832b11f; the files are unchanged and the rewritten title and description were checked claim by claim against the head (four members' (k, alpha, r) recomputed by enumeration, the ten-group alpha=3 table counted, two Mathlib declarations opened at the pin, QuasiHopfAlgebrasAndTwists 4.3-4.4 resolved on main). R01 of the previous review (complete L9 and the 33-group theorem without the alpha=5,6,7 entries) is not repaired and is carried; S3 wr C2 and SL2(F5) recomputed. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only. VLsocle86, VLproperties86, Landauer, VL85, VL86 not readable.",
+  "text": "7d1fa86100f21b71",
+  "supplier_gaps": "add"
+ }
+}
