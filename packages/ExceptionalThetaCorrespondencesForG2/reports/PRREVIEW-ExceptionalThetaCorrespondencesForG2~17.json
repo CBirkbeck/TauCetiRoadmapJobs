@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExceptionalThetaCorrespondencesForG2~17",
+  "head": "8a7eb9318a50e53b42fb405a2ad19b1a5322132e",
+  "pr": 4856,
+  "folder": "ExceptionalThetaCorrespondencesForG2",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 5,
+  "notes": "incremental re-review of 0 changed lines since 86a2d65. Checked: the folder is unchanged; the supplier section its change cites (AutomorphicFormsOnReductiveGroups §2.18) is unchanged and its Check C_G=5 recomputed for C3 and G2; the title and description against this head (106 units in 27 suppliers, 29 consumers, 51 README and 15 Lean files agree; 187 recounted as 188 or 189, raised as a question); scope check made in full (venues of GS, SW, LL verified); no seeded-sample target lies in a changed passage; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with no output; N01-N05 of the previous review carried as format notes.",
+  "text": "99356d49de8646ba",
+  "supplier_gaps": "add"
+ }
+}
