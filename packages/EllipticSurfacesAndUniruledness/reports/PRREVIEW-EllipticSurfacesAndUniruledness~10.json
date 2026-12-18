@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticSurfacesAndUniruledness~10",
+  "head": "d8b9ce3aa1995a5a251e5be7a08c341b66bd1f1b",
+  "pr": 7139,
+  "folder": "EllipticSurfacesAndUniruledness",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 7db45d1: the changed consumer bullet (the previous C01, now repaired: P_m = 0 for m >= 1) checked against README 1.3, the Check of 0.1, the Lean statement plurigenus_eq_zero_of_isSeparablyUniruled and HilbertModularSurfaces 5.1-5.2 and Conventions 10-11 at this head; title and description read against the head (one small correction: the description omits m >= 1); dependency check 0 problems, no UPWARD or CYCLE; automatic checks passed; Suggested.lean elaborates with 19 sorry warnings only; no seeded-sample target falls in the changed passage; previous C02 and N01 on untouched text carried.",
+  "text": "565b8b798faf63a1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d8b9ce3aa1995a5a251e5be7a08c341b66bd1f1b",
+   "head": "9861add08e1759cadc90085cb926292c7936d219",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "EllipticSurfacesAndUniruledness"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "500ec9ddffc65cc4",
+   "to": "565b8b798faf63a1"
+  }
+ }
+}
