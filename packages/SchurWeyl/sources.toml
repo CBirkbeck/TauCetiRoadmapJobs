@@ -160,3 +160,40 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["10.10"]
+
+[[source]]
+id = "DotyHu2009"
+authors = "Stephen Doty, Jun Hu"
+title = "Schur-Weyl duality for orthogonal groups"
+year = 2007
+doi = "10.1112/plms/pdn044"
+arxiv = "0712.0944v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.2(b)"
+url = "https://arxiv.org/abs/0712.0944v3"
+fetched_from = "https://arxiv.org/pdf/0712.0944v3"
+fetched_at = "2026-12-18T07:43:42Z"
+sha256 = "b2323296117f482a9baf310a0d557addfad3cdcae9d28a4da1ff29110122ea69"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v3"
+cited_for = ["9.3"]
+
+[[source]]
+id = "DipperDotyHu2008"
+authors = "Richard Dipper, Stephen Doty, Jun Hu"
+title = "Brauer algebras, symplectic Schur algebras and Schur-Weyl duality"
+year = 2005
+arxiv = "math/0503545v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.4"
+url = "https://arxiv.org/abs/math/0503545v2"
+fetched_from = "https://arxiv.org/pdf/math/0503545v2"
+fetched_at = "2026-12-18T07:43:53Z"
+sha256 = "0ecefe2d0b05a0a7f8eeec7d76b46c39667941bb37758ce20c1d648f37d279a0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2"
+cited_for = ["9.3"]
