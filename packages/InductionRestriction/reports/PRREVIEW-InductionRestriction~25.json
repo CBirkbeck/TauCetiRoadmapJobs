@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-InductionRestriction~25",
+  "head": "277de91f7cfd7ad50c04eecaf5ed4906dd2641e1",
+  "pr": 6847,
+  "folder": "RepresentationTheory/InductionRestriction",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 6,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since 8acedea. The folder is unchanged, so R01 (P2, unspecified maps and comparisons in 7.9 and 7.10) is not repaired and is raised again; C01-C05 and N01-N04 carried. New C06: the description's target counts and its sentence on central-series formulas are contradicted by the Layer 6 the two later commits add to FiniteGroupDoubleSubcategories. Recomputed the 7.9/7.10 identities on C4 over C2 and the gauge transport; re-resolved the SemisimpleAlgebras citations on main and the consumer's citations of this roadmap. Automatic checks: the letI in a statement and two linter warnings are real (N04, untouched text); dependency check 0 problems; Suggested.lean elaborates, exit 0, 13 sorry warnings; head merges cleanly with main. Seeded sample falls in no changed passage.",
+  "text": "ec9883e5782261e9",
+  "supplier_gaps": "add"
+ }
+}
