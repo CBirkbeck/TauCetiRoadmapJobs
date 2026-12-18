@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ExactModuleCategoriesForFiniteSupergroupsAndTaftAlgebras~1",
+  "head": "8b9b87235e229d4bdd67452a4ec23fa32d4597b8",
+  "pr": 7016,
+  "folder": "ExactModuleCategoriesForFiniteSupergroupsAndTaftAlgebras",
+  "date": "2026-12-18",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (Etingof-Ostrik, Moscow Math. J. 4 (2004)). All 13 sampled targets read against Etingof-Ostrik arXiv v2 section 4 (pp. 19-25); every statement recomputed at G = C2, W a line and at l = 2. Supplier citations resolved on main and at the open heads of TensorMoritaAndCentres and TriangularHopfClassification; dependency check 43 roadmaps, 146 edges, 0 problems; Suggested.lean elaborates with no message. The one automatic check that failed (pull-request numbers in the README) is real: two of its hits are part of a finding, the rest a format note.",
+  "text": "7a4f4e1a77d13531",
+  "supplier_gaps": "add"
+ }
+}
