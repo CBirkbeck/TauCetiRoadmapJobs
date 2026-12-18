@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TannakianCategories~11",
+  "head": "4fc3cfbcd3a689f5ce3abb362d84933213cc8aa7",
+  "pr": 6890,
+  "folder": "TannakianCategories",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 256 changed lines since 65685a0. Read the new Layer 6 (6.1-6.3), the scope and supplier paragraphs and the four new Lean declarations against the pinned Tau Ceti (f98bd9c), ReductiveGroups, JetSchemesAndArcSpaces and NonsymmetricTannakaReconstruction on main, and EGNO Examples 2.3.5, 2.3.13, 5.1.4; recomputed every Check. Seeded sample: 6.3 is the only sampled target in changed text. Two P2 findings: 6.1 and 6.2 restate what the pinned Tau Ceti proves and what ReductiveGroups Layer 1 and JetSchemesAndArcSpaces own. Automatic checks all passed, targeted build passes, dependency check 0 problems; scratch elaboration of a probe copy: sorry the only warning. SGA 4 IX not opened.",
+  "text": "66c98b062235e9b4",
+  "supplier_gaps": "add"
+ }
+}
