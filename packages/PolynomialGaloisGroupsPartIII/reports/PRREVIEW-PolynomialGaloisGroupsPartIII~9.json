@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialGaloisGroupsPartIII~9",
+  "head": "f5d3c160591263c64941304a76c90682e82e45f0",
+  "pr": 7045,
+  "folder": "PolynomialGaloisGroupsPartIII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "incremental re-review of 20 changed lines since a2d7ead: the changed passages are citations of Escofier in 5.2, 6.3, 6.4, the References and two docstrings; no statement changed. Recomputed the Check of 5.2 the new citation annotates (X^3-3X+1: alpha^2-2 is a root, resolvent cube 27*omega or 27*omega^2); compared README and Lean generality of 6.3 and 6.4; elaboration exit 0 with 13 sorry warnings only; dependency check 0 problems; overlaps and pull request text read against the head (one outdated sentence, C01). The Escofier locators are paywalled and listed as not verifiable. Previous report had no finding; its small correction is carried as C02 and its two format notes stand. Automatic check on changes outside the folder set aside: the removal of SolvingPolynomialEquationsByRadicals is decided by the human reviewers.",
+  "text": "6a6cadea18e32eb9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f5d3c160591263c64941304a76c90682e82e45f0",
+   "head": "ce4dbea4511156f38d6d72ece9b4b22b35293472",
+   "findings": 2,
+   "lines": 53,
+   "folders": [
+    "PolynomialGaloisGroupsPartIII"
+   ],
+   "corrections": true
+  }
+ }
+}
