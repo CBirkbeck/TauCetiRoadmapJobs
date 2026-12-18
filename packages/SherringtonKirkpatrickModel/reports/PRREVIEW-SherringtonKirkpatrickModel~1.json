@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SherringtonKirkpatrickModel~1",
+  "head": "9833f305a6c0d998a7466be2e375fe6d8b4414b8",
+  "pr": 6866,
+  "folder": "SherringtonKirkpatrickModel",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Scope check passed (venues of both books and of the Annals paper verified from Crossref). Seeded sample of 15 targets: the book locators could not be read (both books paywalled, listed as not verifiable); the statements were recomputed or derived, and those of 3.2-3.3, 3.5, 5.2-5.4, 6.1, 6.3, 8.3, 8.4 compared with arXiv:0905.1524, arXiv:1112.1003, arXiv:1211.1094. All numerical Checks recomputed (one third decimal off, C01). 45 library declarations opened at the pins, 7 supplier citations resolved on main, dependency check 0 problems, Suggested.lean elaborates with sorry as the only warning, one-tactic probe closes none of the 22 admitted declarations. Finding: a sorry'd instance (line 288) under the cascade definitions; the repair was elaborated in scratch. TeX scanner hits set aside as false positives (code spans continued over a line end).",
+  "text": "5b5c09ff6421c5f8",
+  "supplier_gaps": "add"
+ }
+}
