@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitConsequencesOfAbcPartII~1",
+  "head": "6ac4690b74fcb9e4b107ba48a2164a8b4f0ab52e",
+  "pr": 7201,
+  "folder": "ExplicitConsequencesOfAbcPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Scope in scope by maintainers' decision 1 (AAC26 carries 2.1, 2.2, 3.4, 9.1, 10.3; Oesterlé 1988 Astérisque 161-162 read for abc => asymptotic Fermat). Seeded sample 2.2, 3.1-3.4, 4.3, 5.2, 8.1-8.4, 8.6, 9.1, 9.2, 10.3 (plus 2.1, 4.1, 5.1, 10.2(a)) checked against 30 cached AAC26 files: all match. Every route and Check recomputed; C_F(1) = 1002475 confirmed by norm_num on the Lean definition. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry-only warnings; one-tactic probe closed none of 13 theorems; 24 elaborated signatures compared with the README. Cross-roadmap citations resolved (ExplicitConsequencesOfAbc open head, DAT, CAC, HeightsAndUnits, EllipticCurves, LogicAndDefinability, Habiro). Copy scan: formula-forced fragments only; licence point on IsBuchiSequence for humans.",
+  "text": "b0a93a9391136e3f",
+  "supplier_gaps": "add"
+ }
+}
