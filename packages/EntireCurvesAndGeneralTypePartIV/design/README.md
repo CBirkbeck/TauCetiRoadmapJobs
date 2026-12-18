@@ -7,7 +7,7 @@ The headline theorems:
 - *Theorem A.* If V has dimension n and S(V) carries no entire curve (every holomorphic map ℂ → ℂ^(M+1) with values in S(V) has pairwise proportional values), then k(V) is of general type over k in dimension n: there are m ≥ 0 and pluricanonical forms ω_0 ≠ 0, ω_1, …, ω_n of weight m, regular at every valuation ring of k(V) containing k, with ω_i = g_i·ω_0 for some g_1, …, g_n algebraically independent over k.
 - *Theorem B.* The same conclusion holds if S(V) is hyperbolic modulo the zero set of a homogeneous form G not vanishing on V: two points of S(V) at chain pseudo-distance 0 are proportional unless both lie on G = 0.
 - *Brody's lemma on a cone.* If S ⊆ ℂ^N ∖ {0} is stable under nonzero scalars, S ∪ {0} is closed and S carries no entire curve, there is D with FS(X(0); X′(0)) ≤ D for every holomorphic map X from the unit disc into S, FS being the Fubini–Study length.
-- *General type from local derivative bounds.* Let x = (1, x_1, …, x_M) generate K over k, of transcendence degree n, and let C be a smooth cone of dimension n whose points are the nonzero common zeros of the homogeneous relations of x. If, off the zero set of a polynomial h with h(x) ≠ 0, every point of C has a neighbourhood on which the discs in C centred there have uniformly bounded Fubini–Study derivative at the centre, then K is of general type over k in dimension n.
+- *General type from local derivative bounds.* Let x = (1, x_1, …, x_M), with nonzero entries, generate K over k, of transcendence degree n, and let C be a smooth cone of dimension n whose points are the nonzero common zeros of the homogeneous relations of x. If, off the zero set of a polynomial h with h(x) ≠ 0, every point of C has a neighbourhood on which the discs in C centred there have uniformly bounded Fubini–Study derivative at the centre, then K is of general type over k in dimension n.
 
 EntireCurvesAndGeneralType, the base, supplies projective varieties, entire curves, chains, general type, models, smooth cones, sections of a model and framed maps from branched covers to cones; EntireCurvesAndGeneralTypePartII the derivative bound and the envelope condition at a point and the supersolution bound; EntireCurvesAndGeneralTypePartIII the viscosity Monge–Ampère bound of the infimum of supersolutions and many polynomials with growth bounds from a weight; Mathlib and Tau Ceti the Borel–Carathéodory theorem, the Dirichlet problem and the maximum principle on discs, and Jensen's formula.
 
@@ -96,7 +96,7 @@ Route (T1). v = log|Y|² is smooth on {|z| < R}, and Lev(v; z; 1) = FS(Y(z); Y�
 
 **(59)** [step 59] Prove: for every N and every closed homogeneous set S ⊆ ℂ^N without entire curve there is D ≥ 0 such that FS(X(0); X′(0)) ≤ D for every holomorphic X : 𝔻 → S. D depends on S only. (AAC26, AH/HyperbolicCones/Brody.lean, the statement of step 59; proof in AH/HolomorphicCurveEstimates/BrodyCondition.lean, with the gluing in AH/HolomorphicCurveEstimates/SpaceNeDeriv.lean.)
 
-Route (T1). D ≥ 0 holds for any bound, by the constant discs. Suppose that no D works, and put Λ = 16/9.
+Route (T1). A bound D may be replaced by max(D, 0), so it suffices to find some real bound; when S is nonempty every bound is ≥ 0, by the constant discs, and when S = ∅ every real number is a bound. Suppose that no D works, and put Λ = 16/9.
 
 1. Reparametrisation: for every k ∈ ℕ there is X_k with FS(X_k(0); X_k′(0)) > 4(k + 1)², and (b) gives Y_k holomorphic on {|z| < k + 1} with values in S, FS(Y_k(0); Y_k′(0)) = 1 and FS(Y_k; Y_k′) ≤ Λ.
 2. Normalised lifts: for m < k, (c) with r = m + 1 and R = k + 1 gives θ_(m,k) holomorphic on {|z| < m + 1} with Im θ_(m,k)(0) = 0, and G_(m,k) = e^(θ_(m,k))·Y_k has values in S with e^(−(Λ+1)(m+1)²) ≤ |G_(m,k)|² ≤ 1 there.
@@ -320,14 +320,14 @@ Then there are w : ℂ^n × ℂ → ℝ and A ∈ ℝ such that
 
 For every curvature field K of C, one may take w(p) = Φ_(δ, φ_min,δ)(u(p), F(p)) − (1 + δ)·log|P_l(u(p); F(p))|² for p ∈ Z.pts, with φ_min,δ the infimum of the supersolutions at level δ for (C, K), finite at every u(p), and w = 0 off Z.pts. (AAC26, AH/HyperbolicCones/Brody.lean, the statement of step 62; the branch condition in AH/HyperbolicCones/EqnRoot.lean; proof in AH/AnalyticStepProofs/FrameSpace.lean.)
 
-Route (T1). Let K be a curvature field of C (EntireCurvesAndGeneralType §4.4(c)) and w as stated. By the comparison of the framed map, |u(p)|²·Gram(F(p)) ≤ B·|P_l(u(p); F(p))|²·(1 + |ξ|²) with Gram(F(p)) > 0, so P_l(u(p); F(p)) ≠ 0 and B > 0.
+Route (T1). Let K be a curvature field of C (EntireCurvesAndGeneralType §4.4(c)) and w as stated. By the comparison of the framed map, |u(p)|²·Gram(F(p)) ≤ B·|P_l(u(p); F(p))|²·(1 + |ξ|²) with Gram(F(p)) > 0, so P_l(u(p); F(p)) ≠ 0 and, Z.pts being nonempty (EntireCurvesAndGeneralType §6.2(a)(i)), B > 0.
 
 1. (W2): by (43)(i) of EntireCurvesAndGeneralTypePartII §8.3 (n ≥ 1) a constant γ is a supersolution at level δ, so φ_min,δ ≤ γ. With 1 + δ ≥ 0 and the comparison, w(p) ≤ (1 + δ)·(log B + ℓ(ξ) − log|u(p)|²) − (n + 1 − δ)·log|u(p)|² + γ, which is (W2) with A = (1 + δ)·log B + γ.
 2. A lower bound near each point, uniform in the supersolution: let (U, β) be a branch, ξ_0 ∈ U, and χ(ξ) = u(ξ, β(ξ)), holomorphic on U with values in pts. (H1) at (ξ_0, β(ξ_0)) gives D and a neighbourhood W of χ(ξ_0); let U′ = U ∩ χ^(−1)(W). Let φ be a supersolution at level δ. By (43)(ii) of EntireCurvesAndGeneralTypePartII §8.3 it is a supersolution at some level δ′ > δ, and (H2) gives q for δ′. At every ξ ∈ U′ with q(ξ) ≠ 0, χ(ξ) has derivative bound D and satisfies the envelope condition at level δ′ ≥ 0, so (53) of EntireCurvesAndGeneralTypePartII §11.2 gives φ(χ(ξ)) ≥ −D. A nonzero polynomial does not vanish on an open set (Mathlib `MvPolynomial.funext`), and φ ∘ χ is continuous on U′, so φ(χ(ξ)) ≥ −D on all of U′. D does not depend on φ.
 3. The viscosity bound along a branch: on U, F_χ(ξ) = (χ(ξ), ∂_1χ(ξ), …, ∂_nχ(ξ)) = F(ξ, β(ξ)) by the derivative condition of the framed map, a frame through χ(ξ); g(ξ) = P_l(χ(ξ); F_χ(ξ)) is holomorphic and nowhere zero; and step 2 gives the lower bound near every point of U. (58) of EntireCurvesAndGeneralTypePartIII §12.6 makes φ_min,δ finite on χ(U), and w ∘ β = Φ_(δ, φ_min,δ)(χ, F_χ) − (1 + δ)·log|g|² of class P on U, with det ≥ c in the viscosity sense on a polydisc about each point of U. This is (W1).
 4. Every p ∈ Z.pts lies on a branch (EntireCurvesAndGeneralType §6.2(a)(iii)), so φ_min,δ(u(p)) is finite.
 
-*Needs:* 18.1, 19.1; EntireCurvesAndGeneralType §§4.4, 6.1, 6.2(a)(iii) and 6.5; EntireCurvesAndGeneralTypePartII §§8.2(b), 8.3, 8.4(c), 8.4(d) and 11.2; EntireCurvesAndGeneralTypePartIII §§12.1, 12.6 and 16.1(b); EntireCurvesAndGeneralTypePartIII §16.6 (Checks only); Mathlib `MvPolynomial.funext`.
+*Needs:* 18.1, 19.1; EntireCurvesAndGeneralType §§4.4, 6.1, 6.2(a)(i), 6.2(a)(iii) and 6.5; EntireCurvesAndGeneralTypePartII §§8.2(b), 8.3, 8.4(c), 8.4(d) and 11.2; EntireCurvesAndGeneralTypePartIII §§12.1, 12.6 and 16.1(b); EntireCurvesAndGeneralTypePartIII §16.6 (Checks only); Mathlib `MvPolynomial.funext`.
 
 **Checks.**
 
@@ -340,7 +340,7 @@ Route (T1). Let K be a curvature field of C (EntireCurvesAndGeneralType §4.4(c)
 
 ### Dependencies
 
-Layers 18 and 19 (18.1, 19.1); EntireCurvesAndGeneralType §§4.4, 6.1, 6.2(a)(iii) and 6.5; EntireCurvesAndGeneralTypePartII §§8.2, 8.3, 8.4 and 11.2; EntireCurvesAndGeneralTypePartIII §§12.1, 12.6 and 16.1(b); EntireCurvesAndGeneralTypePartIII §16.6 (Checks only); Mathlib (polynomial functions).
+Layers 18 and 19 (18.1, 19.1); EntireCurvesAndGeneralType §§4.4, 6.1, 6.2(a)(i), 6.2(a)(iii) and 6.5; EntireCurvesAndGeneralTypePartII §§8.2, 8.3, 8.4 and 11.2; EntireCurvesAndGeneralTypePartIII §§12.1, 12.6 and 16.1(b); EntireCurvesAndGeneralTypePartIII §16.6 (Checks only); Mathlib (polynomial functions).
 
 ## Layer 21: Counting sections and the two theorems
 
@@ -400,9 +400,9 @@ Route (T1). For n = 0 as in Theorem A. For n ≥ 1, take x and C as in step 1 of
 Remark (the assembly, used in no statement). Theorems A and B rest on the following statements, each T1 in its roadmap unless marked T2.
 
 - This roadmap: (59) with 17.2 and 17.3; 18.2 (for A) or 18.3 (for B); 18.5; 19.2 and 19.3; (62); 21.1.
-- EntireCurvesAndGeneralType: §1.1(a), §1.2(b) and (c), §1.4(e), §2.1, §2.4(d), §3.1(b)(i), §3.2(c)(iii), §4.2(a), §4.3(b), §4.4(c) (T2), §4.7(g) (T2), §5.1, §5.3(b) (resting on §5.3(a), T2), §5.4(c), §5.6(e) ((ii) T2), §6.2(a)(iii) (T2), §6.3, §6.4(e), §6.5(h) and §6.5(i) (the latter resting, through §6.4(g), on §6.4(f), T2).
+- EntireCurvesAndGeneralType: §1.1(a), §1.2(b) and (c), §1.4(e), §2.1, §2.4(d), §3.1(b)(i), §3.2(c)(iii), §4.2(a), §4.3(b), §4.4(c) (T2), §4.7(g) (T2), §5.1, §5.3(b) (resting on §5.3(a), T2), §5.4(c), §5.6(e) ((ii) T2), §6.2(a)(i), §6.2(a)(iii) (T2), §6.3, §6.4(e), §6.5(h) and §6.5(i) (the latter resting, through §6.4(g), on §6.4(f), T2).
 - EntireCurvesAndGeneralTypePartII: (43)(i) and (ii), and (53), which rests on (41) for k ≥ 2, (44), (45), (46), (48) and (50) (T2), with (48) resting on EntireCurvesAndGeneralType §4.6(e) (T2).
-- EntireCurvesAndGeneralTypePartIII: (58), which rests on EntireCurvesAndGeneralType §4.6(f) (T2), and (29), which rests on (21), (16) and the other T2 statements of that roadmap upstream of (27), and, through (25), on EntireCurvesAndGeneralType §6.2(b) (T2).
+- EntireCurvesAndGeneralTypePartIII: (58), which rests on EntireCurvesAndGeneralType §4.6(f) (T2), and (29), which rests on (21), (16) and the other T2 statements of that roadmap upstream of (27), and, through (25), on EntireCurvesAndGeneralType §6.2(b) (T2), and, through (25) and (28), on EntireCurvesAndGeneralType §3.2(c)(ii) (T2).
 
 ### Examples
 
@@ -469,7 +469,7 @@ Boundaries with neighbours:
 - §4.3(b): (i) the compact unit slice, (iii) invariance under scalars, (iv) T_y of dimension n + 1 spanned by every frame, (v) analytic charts through frames, (vi) their local surjectivity, (vii) tangent spaces from the vanishing ideal. Used in 18.3, 18.4, 19.1.
 - §4.4: curvature fields and (c) their existence; §4.5: Φ_(δ,φ); §4.7(g): the cone of a smooth model. Used in 19.2, (62), 21.2, 21.3.
 - §5.1: domination and its invariance under a common factor; §5.2: data and sections H(E, j); §5.3(b): data exist in characteristic 0; §5.4(c): a nonzero section with j < m gives general type; §5.6(e): (i) sections exist, (ii) the count bound. Used in 19.3 and 21.1.
-- §6.1: branched-cover data; §6.2(a)(iii): branches through every point; §6.3: presentations; §6.4(e): domination gives bounds on the cover; §6.5: framed maps with their comparison constant, (h) adapted framed maps with h^ι ∘ u ≠ 0, (i) sections from polynomials with growth bounds. Used in Layers 19–21.
+- §6.1: branched-cover data; §6.2(a)(i): Z.pts is nonempty; §6.2(a)(iii): branches through every point; §6.3: presentations; §6.4(e): domination gives bounds on the cover; §6.5: framed maps with their comparison constant, (h) adapted framed maps with h^ι ∘ u ≠ 0, (i) sections from polynomials with growth bounds. Used in Layers 19–21.
 
 ### From TauCetiRoadmap.EntireCurvesAndGeneralTypePartII
 
