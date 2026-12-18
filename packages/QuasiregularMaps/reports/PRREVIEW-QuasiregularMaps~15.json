@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiregularMaps~15",
+  "head": "1f1951850ca0901800e9e227054e0cc2111fe9ea",
+  "pr": 7223,
+  "folder": "QuasiregularMaps",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since f50dae0. Checked the added Scope and ownership bullet against PlanarQuasiconformalMaps at this head (Layer 1, 2.1, 4.1, 4.2, Layer 6), against this README's 2.10 and Part II list, and against TeichmullerGeometry 7.4: every attribution is true. Affected text: Downstream consumers omits PlanarQuasiconformalMaps (C01). Untouched-text remarks: six stale supplier-gap paragraphs (C02), four Suggested.lean theorems proved in the pinned Tau Ceti (C03, with a one-tactic probe), no In Tau Ceti lines (C04). Automatic checks all passed; depcheck 42 roadmaps, 137 edges, 0 problems; Suggested.lean elaborates with five sorry warnings only. The seeded sample lies in untouched, unaffected text and was not re-read. Scope: mainstream; venues of MRV 1969, Prywes 2019 and Heikkila-Pankka 2025 verified.",
+  "text": "e415a0cf68d821d7",
+  "supplier_gaps": "add"
+ }
+}
