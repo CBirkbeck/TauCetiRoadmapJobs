@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AbsoluteRetractsAndExtensors~1",
+  "head": "f0552b36f81e80d6acafb323e99f1022953fd8d0",
+  "pr": 7209,
+  "folder": "AbsoluteRetractsAndExtensors",
+  "date": "2026-12-18",
+  "findings": 7,
+  "blocking": 7,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample of 15 targets (1.2-5.2): 12 locators verified in Dugundji 1951 (Th 4.1, 4.2, 5.1, 7.1) and Dugundji 1958 (Th 3.2, 5.1, 9.1, 12.1, 12.4, 14.3, 15.1, 15.2); Sakai, van Mill, Hanner and Toruńczyk not legally readable. Automatic checks all passed. Suggested.lean elaborates (26 sorry, nothing else). Lean probes: the ANR/ANE definitions exclude the empty space, making 4 theorems false (ENR, finite-dimensional LCn, Hanner open cover, charted space); Dugundji's theorem false for empty A; adjunction-space headline statable but absent. Depcheck: 0 problems; no changes outside the PR's folders. Second owner of Dugundji-LC and Hanner: DiffeomorphismGroupsOfThreeManifolds section 1.1 (open PR 4019).",
+  "text": "2df4eaccf193e9bf",
+  "supplier_gaps": "add"
+ }
+}
