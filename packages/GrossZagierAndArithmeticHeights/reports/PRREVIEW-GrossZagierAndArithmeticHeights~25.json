@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GrossZagierAndArithmeticHeights~25",
+  "head": "01b395a28afd12091fe0d9997cb4a97b31fa9c95",
+  "pr": 7167,
+  "folder": "GrossZagierAndArithmeticHeights",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 7920d6c. Checked the rewritten Local measures paragraph against Cai-Shu-Tian section 2 (pp. 13-14, completed local factors, U_v volumes) and section 3.2 (p. 23), and against AnalyticNumberTheoryPartII 5.3j at this head; computed the local factor N(D_v)^(-1/2), the real-place agreement and the global factor |d_F|^(-1/2) on Q, Q(sqrt2), Q(sqrt5) with Q(i) as a control. Also checked the affected following sentences, the one supplier citation, the overlap with the other open pull requests on this roadmap (4629, 5417: line 29 untouched), the dependency check (0 problems), the elaboration of Suggested.lean (sorry only), the generators in check mode (GRH lists in sync), and the pull request text. Seeded sample not in the changed or affected text. Set aside as false positive: the regenerated GRH lists outside the roadmap folders.",
+  "text": "8d51fdc41dd9400d",
+  "supplier_gaps": "add"
+ }
+}
