@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FlatLevelSetsInPhaseTransitions~1",
+  "head": "d33daa9c8892b93df99e2d341eb2188993ced1d5",
+  "pr": 7207,
+  "folder": "FlatLevelSetsInPhaseTransitions",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. All 15 sampled targets checked against Savin 2009 and the Savin survey (author's copies on his own page), Savin 2010 and Birindelli-Demengel (arXiv); AAC 2001 uncertified (paywalled); CC93/95, BHM, BBG, Farina not read. Suggested.lean elaborates with sorry warnings only; scratch probe confirms that the touching hypotheses of 1.1 exclude the harmonic function 0 and that the 4.3 headline is statable. Depcheck: 0 problems. The only failed automatic check (imports of other roadmaps' modules) is kept as format note N01. Supplier citations resolved against main (PDE, GeometricMeasureTheory) and this PR (AllenCahnPhaseTransitions, MinimalConesAndBernsteinProblem, GeometricCurrents).",
+  "text": "44047fcbc1fdef8a",
+  "supplier_gaps": "add"
+ }
+}
