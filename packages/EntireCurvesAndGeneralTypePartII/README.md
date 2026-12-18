@@ -1,6 +1,6 @@
 # Roadmap: entire curves and general type, part II
 
-**Summary.** This roadmap is the second part of a four-part family whose goal is one theorem: a projective variety over a field with an embedding in ℂ whose punctured complex cone carries no entire curve has function field of general type. It proves the analytic estimate at the centre of that argument. Throughout, C ⊆ ℂ^N is a smooth cone of dimension n (the punctured affine cone over a smooth projective variety) with a curvature field K, δ is a real level and φ a smooth function on ℂ^N ∖ {0} invariant under nonzero scalars. The objects are holomorphic discs in the cone with finite energy E(X) = ∫ |X′|²/|X|² over the unit disc, with their frames; supersolutions at level δ, the φ for which at every point y some frame makes the trace of the form ω_(δ,φ) less than n while its Gram determinant, divided by |y|^(2(n+1)), exceeds e^(−φ(y)); the derivative bound and the envelope condition at a point; and the functional J_ε(X) = FS(X(0); X′(0)) − I(X) − ε·E(X) on the discs through a point, I being the Green integral of ω_(δ,φ).
+**Summary.** This roadmap is the second part of a four-part family whose goal is one theorem: a projective variety over a field with an embedding in ℂ whose punctured complex cone carries no entire curve has function field of general type; and the variant in which the punctured cone is hyperbolic modulo the zero set of a homogeneous form not vanishing on the variety. It proves the analytic estimate at the centre of that argument. Throughout, C ⊆ ℂ^N is a smooth cone of dimension n (the punctured affine cone over a smooth projective variety) with a curvature field K, δ is a real level and φ a smooth function on ℂ^N ∖ {0} invariant under nonzero scalars. The objects are holomorphic discs in the cone with finite energy E(X) = ∫ |X′|²/|X|² over the unit disc, with their frames; supersolutions at level δ, the φ for which at every point y some frame makes the trace of the form ω_(δ,φ) less than n while its Gram determinant, divided by |y|^(2(n+1)), exceeds e^(−φ(y)); the derivative bound and the envelope condition at a point; and the functional J_ε(X) = FS(X(0); X′(0)) − I(X) − ε·E(X) on the discs through a point, I being the Green integral of ω_(δ,φ).
 
 The headline theorems:
 
@@ -36,7 +36,7 @@ This layer is §7 of the family. It develops the function theory on the closed d
 - 𝒟 is inverse-closed: if f ∈ 𝒟(ℂ) has no zero on 𝔻̄ then 1/f ∈ 𝒟(ℂ), because |f| is bounded below on the compact 𝔻̄ and (1/f)′ = −f′/f²; if P ∈ 𝒟(M_m(ℂ)) has invertible values on 𝔻̄ then z ↦ P(z)⁻¹ lies in 𝒟(M_m(ℂ)), being the adjugate of P divided by det P.
 - Dilations: for f ∈ 𝒟(𝕍) and 0 ≤ r ≤ 1, f_r ∈ 𝒟(𝕍) and ∫_𝔻 ‖f_r′‖² dA = ∫_(B(0,r)) ‖f′‖² dA ≤ ∫_𝔻 ‖f′‖² dA; for 0 ≤ r < 1, f_r is holomorphic near 𝔻̄, so f_r ∈ 𝒜_T with T = max(sup_𝔻̄ ‖f‖_∞, ∫_𝔻 ‖f′‖_∞² dA), independent of r; and r ↦ f_r is continuous from [0, 1] to the continuous maps on 𝔻̄ with the supremum norm, f being uniformly continuous on 𝔻̄.
 - 𝒜_T(𝕍) ⊆ 𝒟(𝕍), and 𝒜_T(𝕍) ⊆ 𝒜_T′(𝕍) for T ≤ T′.
-- Restriction to 𝔻̄ embeds 𝒟(ℂ) as a subalgebra of Tau Ceti's disc algebra `TauCeti.discAlgebra 0 1`, the continuous functions on 𝔻̄ holomorphic on 𝔻 (`TauCeti.mem_discAlgebra_iff`).
+- Restriction to 𝔻̄ maps 𝒟(ℂ) onto a subalgebra of Tau Ceti's disc algebra `TauCeti.discAlgebra 0 1`, the continuous functions on 𝔻̄ holomorphic on 𝔻 (`TauCeti.mem_discAlgebra_iff`).
 
 *Needs:* Tau Ceti `TauCeti.discAlgebra`, `TauCeti.mem_discAlgebra_iff`; Mathlib `MeasureTheory.IntegrableOn`, `Matrix.adjugate`, `Matrix.mul_adjugate`, `IsCompact.uniformContinuousOn_of_continuous`.
 
@@ -99,7 +99,7 @@ Route of (ii) (T1). Work in the unital Banach algebra of continuous maps from �
 
 ### 7.5 Splitting and factorisation on the circle
 
-**(40)** [step 40] Prove: if f : ℂ → ℂ is real-analytic at every point of 𝕋 (Mathlib `AnalyticOnNhd ℝ f` on the unit circle, ℂ read as a real normed space), there are a, b : ℂ → ℂ holomorphic near 𝔻̄ with f(z) = a(z) + conj(b(z)) for z ∈ 𝕋. The pair is unique up to (a + κ, b − conj(κ)) for a constant κ. (AAC26, AH/HyperbolicCones/Regular.lean, step 40; proof in AH/AnalyticStepProofs/SphereContinuousOn.lean.)
+**(40)** [step 40] Prove: if f : ℂ → ℂ is real-analytic at every point of 𝕋 (Mathlib `AnalyticOnNhd ℝ f` on the unit circle, ℂ read as a real normed space), there are a, b : ℂ → ℂ holomorphic near 𝔻̄ with f(z) = a(z) + conj(b(z)) for z ∈ 𝕋. The pair is unique up to (a + κ, b − conj(κ)) for a constant κ. (AAC26, AH/HyperbolicCones/Regular.lean, step 40, which states existence; the uniqueness is this roadmap's addition; proof of existence in AH/AnalyticStepProofs/SphereContinuousOn.lean.)
 
 Route (T1). The set where f is real-analytic is open (`isOpen_analyticAt`) and contains 𝕋. Read (Re f, Im f) as a real-analytic map on an open subset of ℝ² containing the unit circle; `AnalyticOnNhd.exists_complexification_pi` extends it to a holomorphic F on an open W ⊆ ℂ² containing those real points. The map Ψ(z) = ((z + 1/z)/2, (z − 1/z)/(2i)) is holomorphic on ℂ ∖ {0} and sends z ∈ 𝕋 to the real point (Re z, Im z), so F̃ = F_1∘Ψ + i·F_2∘Ψ is holomorphic on the open set Ψ⁻¹(W) ∖ {0}, which contains 𝕋 and hence (compactness of 𝕋) an annulus r < |z| < R with r < 1 < R; and F̃ = f on 𝕋. `IsCompact.exists_eqOn_add_tendsto_cocompact`, with K = the closed disc of radius r′ ∈ (r, 1) and V = B(0, R), writes F̃ = g + h on r′ < |z| < R with g holomorphic on B(0, R) and h holomorphic on |z| > r′, tending to 0 at infinity. Put a = g and b(w) = conj(h(1/conj(w))) for w ≠ 0, b(0) = 0: b is holomorphic on 0 < |w| < 1/r′ and continuous at 0, hence holomorphic there (removable singularity), and conj(b(z)) = h(z) on 𝕋, where 1/conj(z) = z. Uniqueness: if a + conj(b) = 0 on 𝕋, then Re(a + b) and Re(−i(a − b)) are real parts of functions holomorphic near 𝔻̄ that vanish on 𝕋; by the maximum modulus principle applied to their exponentials both vanish on 𝔻̄, so a + b and a − b are constant. Lean: `exists_add_conj_eq_on_sphere` states existence and uniqueness.
 
@@ -111,21 +111,21 @@ Route (T1). The set where f is real-analytic is open (`isOpen_analyticAt`) and c
 - f(z) = 1/(z − 1/2), holomorphic near 𝕋 but with a pole inside: a = 0 and b(w) = 2w/(2 − w), holomorphic on |w| < 2; on 𝕋, conj(b(z)) = 2z̄/(2 − z̄) = 2/(2z − 1) = f(z). No a holomorphic near 𝔻̄ alone agrees with f on 𝕋, since a − f would vanish on 𝕋 and so a = f near 𝕋, forcing the pole.
 - Uniqueness up to κ: (z/2 + 1, z/2 − 1) also splits Re z.
 
-**(41)** [step 41] Prove: if H : ℂ → M_k(ℂ) is real-analytic at every point of 𝕋 with H(z) positive definite for z ∈ 𝕋, there is U : ℂ → M_k(ℂ) holomorphic near 𝔻̄ with det U(z) ≠ 0 for z ∈ 𝔻̄ and U(z)*·U(z) = H(z) for z ∈ 𝕋. U is unique up to U ↦ QU with Q a constant unitary matrix. For k = 0 there is nothing to prove (the empty matrix). (AAC26, AH/HyperbolicCones/Regular.lean, step 41; proof in AH/HolomorphicCurveEstimates/SphereMatrix.lean.)
+**(41)** [step 41] Prove: if H : ℂ → M_k(ℂ) is real-analytic at every point of 𝕋 with H(z) positive definite for z ∈ 𝕋, there is U : ℂ → M_k(ℂ) holomorphic near 𝔻̄ with det U(z) ≠ 0 for z ∈ 𝔻̄ and U(z)*·U(z) = H(z) for z ∈ 𝕋. U is unique up to U ↦ QU with Q a constant unitary matrix. For k = 0 there is nothing to prove (the empty matrix). (AAC26, AH/HyperbolicCones/Regular.lean, step 41, which states existence; the uniqueness is this roadmap's addition; proof of existence in AH/HolomorphicCurveEstimates/SphereMatrix.lean.)
 
 Route. k = 1 (T1): log H is real-analytic near 𝕋 and real, so (40) gives log H = a + conj(b) = Re(a + b) on 𝕋, and U = exp((a + b)/2). k ≥ 2 (T2), a Wiener–Hopf argument:
 
 1. As in (40), applied entrywise, H agrees on 𝕋 with a map G holomorphic on an annulus r < |z| < R, r < 1 < R.
 2. On 𝕋 the eigenvalues of H lie in [λ, Λ] with 0 < λ ≤ Λ, so with κ = 2/(λ + Λ) the operator norm of 1 − κH(z) is at most (Λ − λ)/(Λ + λ) < 1. By continuity there are ρ ∈ (1, R) and q < 1 with ‖1 − κG(ρz)‖ ≤ q for z ∈ 𝕋.
 3. On the block Hardy space of ℂ^k-valued functions, the block Toeplitz operator of the continuous symbol Σ(z) = κG(ρz) is 1 minus the Toeplitz operator of 1 − Σ, of norm at most q (`TauCeti.blockToeplitz`, `TauCeti.norm_blockToeplitz_le`), hence invertible. Let V_ρ be the matrix whose j-th column is its inverse applied to the constant e_j, and V(z) = V_ρ(z/ρ), holomorphic on |z| < ρ.
-4. The Laurent coefficients of κGV − 1 of nonnegative index vanish (they are the Fourier modes on |z| = ρ annihilated by the Toeplitz equation), so κGV − 1 = Y with Y holomorphic on |z| > r and Y(∞) = 0 (uniqueness in `IsCompact.exists_eqOn_add_tendsto_cocompact`).
+4. The Laurent coefficients of κGV − 1 of nonnegative index vanish (they are the Fourier modes on |z| = ρ annihilated by the Toeplitz equation), so κGV − 1 = Y with Y holomorphic on |z| > r and Y(∞) = 0. Entrywise: `IsCompact.exists_eqOn_add_tendsto_cocompact` splits κGV − 1 on the annulus into a part holomorphic on |z| < ρ and a part Y holomorphic on |z| > r′ with Y(∞) = 0, for each r′ ∈ (r, 1), and the uniqueness of such a splitting (`IsCompact.eqOn_zero_of_eqOn_of_tendsto_cocompact`) identifies the first part with the Laurent part of nonnegative index, which is 0, and makes Y independent of r′.
 5. On 𝕋, V*·κH·V = V*·(1 + Y) has only Fourier modes of index ≤ 0 and is Hermitian, so it is the constant V(0)*. Hence V(0) is Hermitian and positive semidefinite; it is positive definite, since V(0)ξ = 0 would give V(z)ξ = 0 on 𝕋, so Vξ = 0, while the Toeplitz equation gives the value ξ. So V(z) is invertible on 𝕋.
 6. If V(z_0)ξ = 0 with |z_0| < 1 and ξ ≠ 0, then v(z) = V(z)ξ/(z − z_0) is a nonzero Hardy function with κHv = (1 + Y)ξ/(z − z_0) having only negative Fourier modes, so the block Toeplitz operator of the positive definite symbol κH annihilates v, contradicting ⟪v, T v⟫ = ∫_𝕋 ⟪v, κHv⟫ > 0 (`TauCeti.inner_blockToeplitz_apply`). So V is invertible on 𝔻̄, hence near it.
 7. U = κ^(−1/2)·V(0)^(1/2)·V⁻¹ satisfies U*U = κ⁻¹·(V*)⁻¹·V(0)·V⁻¹ = H on 𝕋.
 
 Uniqueness: if U*U = Ũ*Ũ on 𝕋, Q = ŨU⁻¹ is holomorphic near 𝔻̄ and unitary on 𝕋; Q and Q⁻¹ have operator norm at most 1 on 𝔻̄ by the maximum modulus principle, so Q is unitary on 𝔻̄, and Σ_(i,j) |Q_ij|² = k forces Q′ = 0. Lean: `exists_conjTranspose_mul_self_eq_on_sphere` states existence and uniqueness.
 
-*Needs:* (40); Tau Ceti `TauCeti.BlockHardySpace`, `TauCeti.blockToeplitz`, `TauCeti.norm_blockToeplitz_le`, `TauCeti.inner_blockToeplitz_apply`, `IsCompact.exists_eqOn_add_tendsto_cocompact`; Mathlib `Matrix.PosDef`, `Matrix.IsHermitian.eigenvalues`, `Units.oneSub`, `Complex.norm_le_of_forall_mem_frontier_norm_le`.
+*Needs:* (40); Tau Ceti `TauCeti.BlockHardySpace`, `TauCeti.blockToeplitz`, `TauCeti.norm_blockToeplitz_le`, `TauCeti.inner_blockToeplitz_apply`, `IsCompact.exists_eqOn_add_tendsto_cocompact`, `IsCompact.eqOn_zero_of_eqOn_of_tendsto_cocompact`; Mathlib `Matrix.PosDef`, `Matrix.IsHermitian.eigenvalues`, `Units.oneSub`, `Complex.norm_le_of_forall_mem_frontier_norm_le`.
 
 **Checks.**
 
@@ -226,7 +226,7 @@ For y ∈ pts define 𝒯_y = T_y/ℂy, of dimension n. For scale-invariant φ t
 
 *Needs:* EntireCurvesAndGeneralType §§4.2(a) and 4.5(d)(ii); Tau Ceti `Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection`; Mathlib `Matrix.gram`.
 
-**(f)** Prove: the orthogonal projection π_y of ℂ^N onto T_y depends continuously on y ∈ pts. This property of cones belongs with EntireCurvesAndGeneralType Layer 4, beside its §4.3 on the geometry of a cone, and is stated here in a clause of its own.
+**(f)** Prove: the orthogonal projection π_y of ℂ^N onto T_y depends continuously on y ∈ pts. This property of cones belongs with EntireCurvesAndGeneralType Layer 4, beside EntireCurvesAndGeneralType §4.3 on the geometry of a cone, and is stated here in a clause of its own.
 
 Route (T1). Near y_0 ∈ pts choose n + 1 of the polynomial fields σ_i of EntireCurvesAndGeneralType §4.3(b)(ii) that are independent at y_0. They stay independent at nearby y, lie in T_y and so span it (dimension n + 1, EntireCurvesAndGeneralType §4.3(b)(iv)); with F(y) the N × (n + 1) matrix of these fields, π_y = F(F*F)⁻¹F* near y_0, a continuous expression.
 
@@ -283,7 +283,7 @@ Remark (a classical reading, used in no statement). For the cone over a smooth p
 
 Route (T1). (i) Lev of a constant vanishes, so ω_(δ,γ) = ω_(δ,0), whose FS-eigenvalues lie in [−b, b]; where ω_(δ,0) ≥ 0, det_FS ω_(δ,0) ≤ b^n < e^γ, and (e) applies at every point. In particular the infimum φ_min,δ of 8.2(b) is < +∞ everywhere when n ≥ 1. (iii) The first part: T_(cy) = T_y (EntireCurvesAndGeneralType §4.3(b)(iii)), ω_(δ,φ)(cy; cV) = ω_(δ,φ)(y; V) (EntireCurvesAndGeneralType §4.5(d)(ii)) and Gram(cy, cV_1, …, cV_n) = |c|^(2(n+1))·Gram(y, V), so (cy, cV) is a witness at cy. The second part is the negative case of the route of (e). (ii) At y in the unit slice S_1 = {y ∈ pts : |y| = 1}, take a witness (y, V) with its strict inequalities. For y′ ∈ pts near y and δ′ near δ, (y′, π_(y′)V_1, …, π_(y′)V_n) is a frame through y′ ((f), independence being open), and both inequalities hold for it at level δ′, since ω_(δ′,φ) = ω_(δ,φ) + (δ′ − δ)·(K + FS), and K, FS, ω_(δ,φ) (EntireCurvesAndGeneralType §4.5(d)(i)), Gram and φ are continuous on pts. Compactness of S_1 (EntireCurvesAndGeneralType §4.3(b)(i)) gives one ε for all of S_1, and the first part of (iii) extends it to pts. (iv) For ψ as stated and V ∈ T_(y′), ω_(δ,ψ)(y′; V) ≤ ω_(δ,φ)(y′; V) + η·FS(y′; V) and e^(−ψ(y′)) ≤ e^(η)·e^(−φ(y′)); the witnesses at points of S, moved by (f) as in (ii), keep their strict inequalities for y′ near y and η small, and compactness of S gives η and U.
 
-*Needs:* (e), (f); EntireCurvesAndGeneralType §§4.3(b)(i), 4.3(b)(iii), 4.4, 4.5(d)(i) and 4.5(d)(ii); Mathlib `IsCompact.elim_finite_subcover`.
+*Needs:* 8.1, 8.2(a), 8.2(b), (e), (f); EntireCurvesAndGeneralType §§4.3(b)(i), 4.3(b)(iii), 4.4, 4.5(d)(i) and 4.5(d)(ii); Mathlib `IsCompact.elim_finite_subcover`.
 
 **Checks.**
 
@@ -340,7 +340,7 @@ The right side of (iii) is a positive definite Hermitian form g* on the dual of 
 
 Route (T2). Take σ_i from EntireCurvesAndGeneralType §4.3(b)(ii). At y in the unit slice, for a metric g on 𝒯_y with orthonormal basis b, Σ_j ω_(δ,φ)(y; b_j) is the contraction of ω_(δ,φ)(y; ·) with g*, linear in g*, and det_FS(b) = det(FS)·det(g*) in dual bases, with log det concave; so the g* whose orthonormal bases satisfy the two strict inequalities of (a) form an open convex set Γ_y, nonempty because φ is a supersolution at y (the metric making a witness orthonormal), and open in (y, g*) by (f) and continuity. Local choices of c realising points of Γ_y, glued by a partition of unity (convexity), and averaged over y ↦ e^(iθ)y, under which Γ_y does not change, give a continuous phase-invariant c; approximating it uniformly on the compact unit slice by polynomials in y and conj(y) (Stone–Weierstrass) and averaging again over the phase leaves polynomials in the y_p·conj(y_q) and keeps the strict inequalities, which become the inequalities of (iii).
 
-*Needs:* (a), (f); EntireCurvesAndGeneralType §§4.3(b)(i) and 4.3(b)(ii); Mathlib `PartitionOfUnity.exists_isSubordinate`, `ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints`, `Matrix.PosDef`.
+*Needs:* 8.1, (a), (f); EntireCurvesAndGeneralType §§4.3(b)(i) and 4.3(b)(ii); Mathlib `PartitionOfUnity.exists_isSubordinate`, `ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints`, `Matrix.PosDef`.
 
 **Checks.**
 
@@ -357,7 +357,7 @@ The order of the quantifiers is part of the statement: A₄₆ depends only on (
 
 Route (T2). Let g be the metric of (44) made scale-invariant along the cone. In the frame (B_1, …, B_n) of 𝒯_X along X, the matrix (g(B_i, B_j)) is real-analytic near 𝕋 and positive definite on 𝕋, so (41) writes it there as U*U with U holomorphic near 𝔻̄ and invertible on 𝔻̄. Then b_j = Σ_i (U⁻¹)_ij·B_i is holomorphic near 𝔻̄, (X, b) is a frame on 𝔻̄, and b is g-orthonormal on 𝕋, where |X| = 1; (44)(iii) gives the first and third conditions on 𝕋, and the second holds because FS(y; ·) is bounded by a multiple of g on the compact unit slice. The interior bound: (45) applied to the dual metric makes log(|X|^(2β)·g*(η)) subharmonic along X for holomorphic η; for η the constant combinations of the dual frame of b, the maximum principle gives Σ_j FS(X; b_j) ≥ |X|^(2β)·tr_g FS(X; ·) on 𝔻 with equality on 𝕋, so the outward normal derivatives on 𝕋 compare the other way; EntireCurvesAndGeneralType §3.1(b), in the form ∫_𝔻 Lev_z u dA = (π/2)·m(∂_r u) for u of class C² near 𝔻̄, converts the integrals into these normal derivatives, and |X| ≤ 1 on 𝔻 (maximum modulus) bounds the right side by A₄₆·(1 + E(X)). This outline does not derive the uniformity of T′ over all T-bounded data, which (41) alone does not give; the development draws it from the interior inequality (AH/FrameWeightBounds/SphereEqAnalyticOnNhd.lean).
 
-*Needs:* (41), (44), (45), 7.1, 7.6(b); EntireCurvesAndGeneralType §§3.1(b) and 4.3(b)(i); Mathlib `Complex.norm_le_of_forall_mem_frontier_norm_le`.
+*Needs:* 8.1, 8.2(a), (41), (44), (45), 7.1, 7.6(b); EntireCurvesAndGeneralType §§3.1(b) and 4.3(b)(i); Mathlib `Complex.norm_le_of_forall_mem_frontier_norm_le`.
 
 ### Examples
 
@@ -398,7 +398,7 @@ Route (T1). Let b be the constant of EntireCurvesAndGeneralType §4.5(d)(ii) and
 4. Small energy cost: with ε_k = η·2^(−k−1) and maximisers X_k of J_(ε_k), M(ε_(k+1)) ≥ M(ε_k) + (ε_k/2)·E(X_k) (9.1); as M stays in [0, D + A₁], Σ_k ε_k·E(X_k) ≤ 2(D + A₁), so ε_k·E(X_k) ≤ η/2 for some k, and then ε_k·(1 + E(X_k)) ≤ η.
 5. As J_ε(X) = M(ε) ≥ 0, I(X) ≤ FS(X(0); X′(0)) − ε·E(X) ≤ D.
 
-*Needs:* 9.1, 7.6(c), (33), (34), (37), 8.4(c), 8.4(d); EntireCurvesAndGeneralType §§3.2(c)(iii), 4.5(d)(ii) and 4.5(d)(iv); Mathlib `TendstoLocallyUniformlyOn.deriv`, `MeasureTheory.lintegral_liminf_le`, `MeasureTheory.tendsto_integral_of_dominated_convergence`.
+*Needs:* 9.1, 7.6(c), (33), (34), (37), 8.4(c), 8.4(d); EntireCurvesAndGeneralType §§3.2(c)(iii), 4.5(d)(i), 4.5(d)(ii) and 4.5(d)(iv); Mathlib `TendstoLocallyUniformlyOn.deriv`, `MeasureTheory.lintegral_liminf_le`, `MeasureTheory.tendsto_integral_of_dominated_convergence`.
 
 **Checks.**
 
@@ -424,7 +424,7 @@ Route (T1). Let F₀ = FS(X(0); X′(0)) and c_φ be the constant of (34). For 1
 
 ### Dependencies
 
-Layer 7 ((33), (34), (37), 7.1, 7.6); Layer 8 (8.4); EntireCurvesAndGeneralType §§3.2(c)(iii), 4.2(a), 4.5(d)(ii) and 4.5(d)(iv); Mathlib (Fatou's lemma, dominated convergence, locally uniform limits of holomorphic maps).
+Layer 7 ((33), (34), (37), 7.1, 7.6); Layer 8 (8.4); EntireCurvesAndGeneralType §§3.2(c)(iii), 4.2(a), 4.5(d)(i), 4.5(d)(ii) and 4.5(d)(iv); Mathlib (Fatou's lemma, dominated convergence, locally uniform limits of holomorphic maps).
 
 ## Layer 10: Second variation
 
@@ -537,18 +537,18 @@ This layer is §11 of the family. A near-maximiser of J_ε that carries T-bounde
 Route (T1). Fix T, ε, η; for n = 0 there is no supersolution on a cone with a point and nothing is to prove.
 
 1. Normalisation: (42) gives X̂ = e^h·X with (X̂, B, L′) T₁-bounded, |X̂| = 1 on 𝕋 and E(X̂) ≤ E(X). FS(X̂(0); X̂′(0)) = FS(X(0); X′(0)) and I(X̂) = I(X) (9.1), so X̂ ∈ Adm(x) is again a θ-near-maximiser, and the conclusion for X̂ gives it for X (A ≥ 0).
-2. Boundary frame: (46) gives b = (b_1, …, b_n) ∈ 𝒜_(T₂) with, on 𝕋, Σ_j ω_(δ,φ)(X̂; b_j) ≤ n, FS(X̂; b_j) ≤ A₄₆ and e^(−φ(X̂)) ≤ Gram(X̂, b), and Σ_j ∫_𝔻 Lev_z FS(X̂; z·b_j) ≤ A₄₆·(1 + E(X̂)).
-3. Choices: V_j(z) = z·b_j(z) lies in 𝒜_(T₃), with V_j(0) = 0, V_j′(0) = b_j(0) and V_j(z) ∈ T_(X̂(z)). (48) gives deformations Y^j of X̂ along V_j with bounds (ρ, T₄); (51), applicable since |X̂| = 1, FS(X̂; V_j) = FS(X̂; b_j) ≤ max(A₄₆, 0) on 𝕋 and N·T₁·‖X̂‖_∞ ≥ 1, gives a_j with ∫_𝔻 |a_j′|² ≤ T₅ and Q_j = Q(X̂, V_j, a_j) ≤ ∫_𝔻 Lev_z FS(X̂; V_j) + 2·max(A₄₆, 0)·E(X̂). With T₆ the largest of T₁, …, T₅, choose η′ > 0 with n(1 + ε)η′ ≤ η/2, then s ∈ (0, ρ) below the s₀ of (49) and (50) for (ρ, T₆, η′), and θ = s²·η/(2n). All of these depend only on T, ε, η and (C, K, δ, φ).
+2. Boundary frame: (46) gives b = (b_1, …, b_n) ∈ 𝒜_(T₂) with, on 𝕋, Σ_j ω_(δ,φ)(X̂; b_j) ≤ n, Σ_j FS(X̂; b_j) ≤ A₄₆ and e^(−φ(X̂)) ≤ Gram(X̂, b), and Σ_j ∫_𝔻 Lev_z FS(X̂; z·b_j) ≤ A₄₆·(1 + E(X̂)).
+3. Choices: V_j(z) = z·b_j(z) lies in 𝒜_(T₃), with V_j(0) = 0, V_j′(0) = b_j(0) and V_j(z) ∈ T_(X̂(z)). (48) gives deformations Y^j of X̂ along V_j with bounds (ρ, T₄); (51), applicable since |X̂| = 1, FS(X̂; V_j) = FS(X̂; b_j) ≤ Σ_i FS(X̂; b_i) ≤ max(A₄₆, 0) on 𝕋 (the terms are ≥ 0) and N·T₁·‖X̂‖_∞ ≥ 1, gives a_j with ∫_𝔻 |a_j′|² ≤ T₅ and Q_j = Q(X̂, V_j, a_j) ≤ ∫_𝔻 Lev_z FS(X̂; V_j) + 2·max(A₄₆, 0)·E(X̂). With T₆ the largest of T₁, …, T₅, choose η′ > 0 with n(1 + ε)η′ ≤ η/2, then s ∈ (0, ρ) below the s₀ of (49) and (50) for (ρ, T₆, η′), and θ = s²·η/(2n). All of these depend only on T, ε, η and (C, K, δ, φ).
 4. Comparison: for |t| = s, Z_t = e^(−t·a_j)·Y^j_t ∈ Adm(x), so J_ε(Z_t) ≤ J_ε(X̂) + θ. Average over |t| = s. The centre term: FS(Z_t(0); Z_t′(0)) = FS(X̂(0); X̂′(0) + t·b_j(0)) (9.1), and as FS(X̂(0); ·) is a Hermitian form its mean is FS(X̂(0); X̂′(0)) + s²·FS(X̂(0); b_j(0)). The Green integral: I(Z_t) = I(Y^j_t) (9.1) and (49). The energy: (50). As ω_(δ,φ)(X̂; z·b_j) = ω_(δ,φ)(X̂; b_j) on 𝕋, subtracting J_ε(X̂) and dividing by s² gives FS(X̂(0); b_j(0)) ≤ m(ω_(δ,φ)(X̂; b_j)) + ε·Q_j + (1 + ε)η′ + θ/s².
-5. Summing over j with steps 2 and 3: S = Σ_j FS(X̂(0); b_j(0)) ≤ n + ε·(A₄₆·(1 + E) + 2n·A₄₆·E) + η ≤ n + A·ε·(1 + E(X̂)) + η.
+5. Summing over j with steps 2 and 3: S = Σ_j FS(X̂(0); b_j(0)) ≤ n + ε·(A₄₆·(1 + E) + 2n·max(A₄₆, 0)·E) + η ≤ n + A·ε·(1 + E(X̂)) + η, with E = E(X̂).
 6. Jensen: with F = (X̂, b_1, …, b_n), Φ_(0,φ)(X̂, F) = log Gram(X̂, b) − (n + 1)·log|X̂|² + φ(X̂) ≥ 0 on 𝕋 by step 2, so the Jensen identity at level 0 (EntireCurvesAndGeneralType §4.5(d)(iv)) gives I_(0,φ)(X̂) ≥ −log(Gram(X̂(0), b(0))/|X̂(0)|^(2(n+1))) − φ(x), as φ(X̂(0)) = φ(x). As ω_(δ,φ) − ω_(0,φ) = δ·(K + FS) ≥ 0 and G ≥ 0, I(X̂) ≥ I_(0,φ)(X̂).
 7. By EntireCurvesAndGeneralType §4.2(a), Gram(X̂(0), b(0))/|X̂(0)|^(2(n+1)) ≤ (S/n)^n, and n·log(S/n) ≤ S − n. Hence φ(x) ≥ n − S − I_(0,φ)(X̂) ≥ −I(X̂) − A·ε·(1 + E(X̂)) − η.
 
-*Needs:* 9.1, (42), (46), (48), (49), (50), (51), 7.6(b); EntireCurvesAndGeneralType §§4.2(a), 4.4 and 4.5(d)(iv).
+*Needs:* 8.2(a), 9.1, (42), (46), (48), (49), (50), (51), 7.6(b); EntireCurvesAndGeneralType §§4.2(a), 4.4 and 4.5(d)(iv).
 
 **Checks.**
 
-- The sum in step 5: ε·(A₄₆·(1 + E) + 2n·A₄₆·E) ≤ (2n + 1)·A₄₆·ε·(1 + E) for A₄₆ ≥ 0, which is where A = (2n + 1)·max(A₄₆, 0) comes from.
+- The sum in step 5: ε·(A₄₆·(1 + E) + 2n·max(A₄₆, 0)·E) ≤ (2n + 1)·max(A₄₆, 0)·ε·(1 + E), since A₄₆ ≤ max(A₄₆, 0) and 0 ≤ E ≤ 1 + E, which is where A = (2n + 1)·max(A₄₆, 0) comes from.
 - Step 7 at S = n: (S/n)^n = 1 and n·log(S/n) = 0 = S − n, the equality case of log u ≤ u − 1.
 
 ### 11.2 The supersolution bound
@@ -557,7 +557,7 @@ Route (T1). Fix T, ε, η; for n = 0 there is no supersolution on a cone with a 
 
 Route (T1). Let A be the constant of (52) and c_φ that of (34); fix η > 0. (38) gives ε > 0 and a maximiser X of J_ε through x with ε·(1 + E(X)) ≤ η/(3(A + 1)) and I(X) ≤ D; by (39), X extends to a map in 𝒟(ℂ^N) with values in pts on 𝔻̄, and (37) gives T with (X_r, B, L) T-bounded for every r ∈ (0, 1) and suitable B, L. Let θ be given by (52) for (T, ε, η/3). For 0 < r < 1, X_r ∈ Adm(x), E(X_r) ≤ E(X) and, by (34), J_ε(X_r) ≥ J_ε(X) − (1 − r²)·FS(X(0); X′(0)) − c_φ·E(X)·log(1/r); take r so close to 1 that this loss is at most min(θ, η/3). Then X_r is a θ-near-maximiser, and (52) gives φ(x) ≥ −I(X_r) − A·ε·(1 + E(X_r)) − η/3 ≥ −I(X) − η ≥ −D − η. As η is arbitrary, φ(x) ≥ −D.
 
-*Needs:* (34), (37), (38), (39), (52).
+*Needs:* 8.2(a), 8.4(c), 8.4(d), (34), (37), (38), (39), (52).
 
 **Checks.**
 
@@ -573,7 +573,7 @@ Remark (a local model, used in no statement). For n = 1, on 𝔻 with coordinate
 
 ### Dependencies
 
-Layer 7 ((34), (37), (42), 7.6); Layer 8 ((46)); Layer 9 ((38), (39), 9.1); Layer 10 ((48)–(51)); EntireCurvesAndGeneralType §§4.2(a), 4.4 and 4.5(d)(iv).
+Layer 7 ((34), (37), (42), 7.6); Layer 8 (8.2(a), 8.4, (46)); Layer 9 ((38), (39), 9.1); Layer 10 ((48)–(51)); EntireCurvesAndGeneralType §§4.2(a), 4.4 and 4.5(d)(iv).
 
 ## Downstream consumers
 
@@ -602,8 +602,8 @@ Stated elsewhere and used here, not restated:
 
 Boundaries with neighbours:
 
-- *Idempotents in Banach algebras.* StableHomotopyKTheory §4.29 uses the same conjugation of nearby idempotents inside the route of its theorem on projective modules over function rings and states no separate result. The conjugating element is Tau Ceti's intertwiner, with its algebraic relation; its invertibility under a norm bound and the conjugacy along a path are BanachAlgebras §2.3, in the roadmap of Banach-algebra theory.
-- *Toeplitz operators.* Block Toeplitz operators with matrix symbols are owned by ToeplitzOperators (its §2.3) and are in Tau Ceti; (41) uses them in its route and states no Toeplitz theory. PositiveDefiniteSequencesAndToeplitzForms §4.1 owns the scalar Fejér–Riesz theorem and excludes matrix coefficients; (41) is a different statement (real-analytic positive definite matrix functions, a factor holomorphic and invertible on the closed disc) and is owned here.
+- *Idempotents in Banach algebras.* StableHomotopyKTheory §4.29 uses the same conjugation of nearby idempotents inside the route of its theorem on projective modules over function rings and states no separate result. The conjugating element is Tau Ceti's intertwiner, with its algebraic relation; its invertibility under a norm bound and the conjugacy along a path are BanachAlgebras §2.3, in the roadmap of Banach-algebra theory. NoncommutativeGeometry N2, in its proof that the cyclic pairings are invariant under smooth homotopies, conjugates a smooth path of idempotents to its starting point by the solution of a linear differential equation, solvable in every Banach algebra; that argument needs a smooth path, gives no norm criterion and is not stated as a result of its own, while the path of dilations in (36)(ii) is only continuous.
+- *Toeplitz operators.* Block Toeplitz operators with matrix symbols are owned by ToeplitzOperators §2.3 and are in Tau Ceti; (41) uses them in its route and states no Toeplitz theory. PositiveDefiniteSequencesAndToeplitzForms §4.1 owns the scalar Fejér–Riesz theorem and excludes matrix coefficients; (41) is a different statement (real-analytic positive definite matrix functions, a factor holomorphic and invertible on the closed disc) and is owned here.
 - *Plurisubharmonicity and Monge–Ampère equations.* SingularHermitianMetricsAndL2Methods owns plurisubharmonic functions and L² estimates; no statement here uses them. The equation (θ_δ + i∂∂̄φ)^n = e^φ·ω_FS^n behind supersolutions enters only the classical reading of 8.2; no roadmap's Monge–Ampère theory is used.
 - *The later parts.* The infimum φ_min,δ is defined here (8.2(b)) and nothing is proved about it beyond φ_min,δ < +∞ for n ≥ 1 ((43)(i)); it can be −∞ (8.2, Checks). Its Monge–Ampère bound is outside this roadmap; it is the subject of the family's planned third part, EntireCurvesAndGeneralTypePartIII. The derivative bound and the envelope condition are defined here; their derivation from the absence of entire curves and from sections, and the family's two theorems, are outside this roadmap and are the subject of the planned fourth part, EntireCurvesAndGeneralTypePartIV. No statement here depends on those theorems.
 
@@ -621,7 +621,7 @@ Boundaries with neighbours:
 
 - `TauCeti.discAlgebra`, `TauCeti.mem_discAlgebra_iff`, `TauCeti.isClosed_discAlgebra` and its completeness instance (`TauCeti/Analysis/Complex/HolomorphicFunctions/DiscAlgebra.lean`): the continuous functions on a closed disc holomorphic inside, a closed subalgebra of the continuous functions with the supremum norm; used in 7.1 and (35).
 - `AnalyticOnNhd.exists_complexification_pi` (`TauCeti/Analysis/Analytic/Complexification/Neighborhood.lean`): a real-analytic map on an open subset of ℝ^ι extends to a holomorphic map on an open subset of ℂ^ι whose real points are those of the given set; used in (40) and (41).
-- `IsCompact.exists_eqOn_add_tendsto_cocompact` (`TauCeti/Analysis/Complex/SeparationOfSingularities.lean`): for K ⊆ V compact in open, a function holomorphic on V ∖ K is g + h with g holomorphic on V and h holomorphic off K tending to 0 at infinity; used in (40) and (41).
+- `IsCompact.exists_eqOn_add_tendsto_cocompact` (`TauCeti/Analysis/Complex/SeparationOfSingularities.lean`): for K ⊆ V compact in open, a function holomorphic on V ∖ K is g + h with g holomorphic on V and h holomorphic off K tending to 0 at infinity; used in (40) and (41). `IsCompact.eqOn_zero_of_eqOn_of_tendsto_cocompact` (same file): the decomposition is unique, since g holomorphic on V and h holomorphic off K, tending to 0 at infinity, with g = h on V ∖ K, vanish on V and off K respectively; used in (41).
 - `TauCeti.BlockHardySpace`, `TauCeti.blockToeplitz`, `TauCeti.norm_blockToeplitz_le`, `TauCeti.inner_blockToeplitz_apply` (`TauCeti/Analysis/Fourier/Hardy/Block/Basic.lean`, `TauCeti/Analysis/Fourier/Hardy/Block/Toeplitz.lean`): the block Hardy space of ℂ^r-valued functions on the circle and the block Toeplitz operator of an essentially bounded matrix symbol, of norm at most the symbol's; used in (41).
 - `TauCeti.leviForm`, `TauCeti.leviForm_comp_apply`, `TauCeti.leviForm_scalar_comp_apply`, `TauCeti.wirtingerDeriv`, `TauCeti.conjWirtingerDeriv` (`TauCeti/Analysis/Complex/LeviForm/Basic.lean`, `TauCeti/Analysis/Complex/Wirtinger/Basic.lean`), as fixed in EntireCurvesAndGeneralType (Conventions): Lev(f; y; v) is the real part of `TauCeti.leviForm f y v v`, which is (D²f(y)(v, v) + D²f(y)(iv, iv))/4 with no smoothness assumption (`TauCeti.re_leviForm_apply`); used in Layers 8 and 10 and in the restated carriers of `Suggested.lean`.
 - `TauCeti.intertwiner` and `IsIdempotentElem.intertwiner_mul` (`TauCeti/Algebra/Ring/Idempotent/Pair.lean`): the intertwiner qp + (1 − q)(1 − p) of two elements of a ring, and up = qu when p and q are idempotents; used in 7.4.
