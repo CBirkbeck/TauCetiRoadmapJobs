@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LinesOnSurfacesInThreeSpace~1",
+  "head": "68762347d4e9f4272e0836c6937890e791873974",
+  "pr": 7221,
+  "folder": "LinesOnSurfacesInThreeSpace",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. All 15 seeded sections (1.1-5.3) checked against Guth's MIT lecture notes (lectures 13, 14, 15, 23, 24, author page), Guth-Katz arXiv v3, Kaplan-Matousek-Sharir, Katz and Kollar; adversarial pass with computed instances, three README Checks machine-checked in Lean. Suggested.lean elaborates with sorry warnings only; #check of all 24 declarations compared; one-tactic probe on line_subset_zeroLocus_iff fails (not padding); the 3.2 headline was stated in a scratch copy and elaborates. Dependency check clean (0 problems). Automatic checks: three undeclared backticked names taken as a format note; the import note not remarked. Findings: false necessity claim in a 5.2 Check; statable 3.2 headline absent from Suggested.lean; plane line count and line-zero-set bound owned both here and in PolynomialPartitioningAndIncidences 2.4.",
+  "text": "27aa75a3196bc1dd",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The count of lines of a plane inside a zero set has two owners in this pull request, and each roadmap's scope hands it to the other; the line–zero-set bound is duplicated the same way",
+    "where": "PolynomialPartitioningAndIncidences §2.4 to cite LinesOnSurfacesInThreeSpace §1.2 and Tau Ceti",
+    "raised": "PRREVIEW-LinesOnSurfacesInThreeSpace~1"
+   }
+  ]
+ }
+}
