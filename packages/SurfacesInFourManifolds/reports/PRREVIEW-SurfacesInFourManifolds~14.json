@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SurfacesInFourManifolds~14",
+  "head": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+  "pr": 7229,
+  "folder": "SurfacesInFourManifolds",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 108 changed lines since 992c940. Checked every repointed citation: LinkDiagrams §§3.1-3.4 word-diffed against KhovanovHomology §§7.1-7.4 at the merge base (identical apart from numbering), KhovanovHomology 7.5-7.6 at this head, and the two conventions now credited to LinkDiagrams. Also checked the ownership sentences against the scope sections of LinkDiagrams, KhovanovHomology and KnottedSurfaceMovies; the record (no layer, item or heading removed); the supply direction (LinkDiagrams is added by the same pull request and does not consume this roadmap); and the dependency check (0 problems). The repository section check shows one cycle, on main and untouched (3.2/3.3), none new. Suggested.lean elaborates with five sorry warnings only. Seeded sample: only 6.2 and 7.3 lie in changed text, with no source locators. Automatic checks all passed. Small corrections: a downstream-consumers sentence still credits KhovanovHomology Layer 7 with link cobordisms; the description states no order against #7143; and two untouched-text remarks (the cycle, and GeometricTopology lists without a section sign). One format note: a range without a section sign.",
+  "text": "622155f98648e9fa",
+  "supplier_gaps": "add"
+ }
+}
