@@ -1,0 +1,50 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CellLikeMapsAndNearHomeomorphisms"
+
+[[source]]
+id = "Torunczyk1985"
+authors = "H. Toruńczyk"
+title = "A correction of two papers concerning Hilbert manifolds"
+year = "1985"
+locator_scheme = "section"
+locator = "Appendix"
+url = "https://eudml.org/doc/211592"
+fetched_from = "https://matwbn.icm.edu.pl/ksiazki/fm/fm125/fm12519.pdf"
+fetched_at = "2026-12-18T10:26:53Z"
+sha256 = "783f52de2e8f432aa2794be5419139ce48bb02e7cc1db8581b373cec12060f08"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["1.3"]
+
+[[source]]
+id = "Torunczyk1981"
+authors = "H. Toruńczyk"
+title = "Characterizing Hilbert space topology"
+year = "1981"
+locator_scheme = "theorem"
+locator = "Theorem 1.5"
+url = "https://eudml.org/doc/211244"
+fetched_from = "https://matwbn.icm.edu.pl/ksiazki/fm/fm111/fm11135.pdf"
+fetched_at = "2026-12-18T10:28:50Z"
+sha256 = "3594221c57ba6438e10ad7be28e68f8bbaf3cab306c5904ebc4f666a4cae31a0"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["1.3"]
+
+[[source]]
+id = "Torunczyk1978"
+authors = "H. Toruńczyk"
+title = "Concerning locally homotopy negligible sets and characterization of l2-manifolds"
+year = "1978"
+locator_scheme = "theorem"
+locator = "6.1"
+url = "https://eudml.org/doc/210996"
+fetched_from = "https://matwbn.icm.edu.pl/ksiazki/fm/fm101/fm10117.pdf"
+fetched_at = "2026-12-18T10:29:29Z"
+sha256 = "ed9fcb9e2fa3e104fc59350a7675c63ad795a8526fa9905861420d361bb037f8"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["4.2"]
