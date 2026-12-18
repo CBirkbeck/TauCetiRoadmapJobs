@@ -1,0 +1,255 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AffineLieAlgebraTensorCategories"
+
+[[source]]
+id = "Zhang07"
+authors = "Lin Zhang"
+title = "Vertex tensor category structure on a category of Kazhdan--Lusztig"
+year = 2007
+arxiv = "math/0701260v1"
+locator_scheme = "theorem"
+locator = "Theorem 5.12"
+url = "https://arxiv.org/abs/math/0701260v1"
+fetched_from = "https://arxiv.org/pdf/math/0701260v1"
+fetched_at = "2026-12-18T10:20:26Z"
+sha256 = "d2de910e85414631d7d2975f9bd887922f793e8fa66aa8ab2988174bc12ab0df"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["2.1"]
+
+[[source]]
+id = "Huang17"
+authors = "Yi-Zhi Huang"
+title = "On the applicability of logarithmic tensor category theory"
+year = 2017
+arxiv = "1702.00133v1"
+locator_scheme = "theorem"
+locator = "Proposition 4.1"
+url = "https://arxiv.org/abs/1702.00133v1"
+fetched_from = "https://arxiv.org/pdf/1702.00133v1"
+fetched_at = "2026-12-18T10:20:32Z"
+sha256 = "f909b927f0332560f44d948a70894b439e6baca695414c05126a6f8d0117801b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["2.1"]
+
+[[source]]
+id = "HLZ7"
+authors = "Yi-Zhi Huang, James Lepowsky, Lin Zhang"
+title = "Logarithmic tensor category theory, VII: Convergence and extension properties and applications to expansion for intertwining maps"
+year = 2011
+arxiv = "1110.1929v2"
+locator_scheme = "theorem"
+locator = "Theorem 11.8"
+url = "https://arxiv.org/abs/1110.1929v2"
+fetched_from = "https://arxiv.org/pdf/1110.1929v2"
+fetched_at = "2026-12-18T10:20:38Z"
+sha256 = "6f5ddce56c42dc2180c3ff4a024393aa9619ee87320d95e25ae1bc99192e1577"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2"
+cited_for = ["2.1"]
+
+[[source]]
+id = "Huang18"
+authors = "Yi-Zhi Huang"
+title = "Affine Lie algebras and tensor categories"
+year = 2018
+arxiv = "1811.05123v1"
+locator_scheme = "theorem"
+locator = "Theorem 4.1"
+url = "https://arxiv.org/abs/1811.05123v1"
+fetched_from = "https://arxiv.org/pdf/1811.05123v1"
+fetched_at = "2026-12-18T10:20:44Z"
+sha256 = "3e873a24280806ad4031dfd3efab0ada8a7faed243e27f7c5696c0af33a56b09"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["4.1"]
+
+[[source]]
+id = "Huang04"
+authors = "Yi-Zhi Huang"
+title = "Vertex operator algebras and the Verlinde conjecture"
+year = 2004
+arxiv = "math/0406291v3"
+locator_scheme = "section"
+locator = "§5"
+url = "https://arxiv.org/abs/math/0406291v3"
+fetched_from = "https://arxiv.org/pdf/math/0406291v3"
+fetched_at = "2026-12-18T10:20:51Z"
+sha256 = "c4b61c405fafdb24cb3a7e9f711b65048fda3bc0f2e2bf198fc10a6976e8fb8d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v3"
+cited_for = ["3.4"]
+
+[[source]]
+id = "Huang05"
+authors = "Yi-Zhi Huang"
+title = "Rigidity and modularity of vertex tensor categories"
+year = 2005
+arxiv = "math/0502533v2"
+locator_scheme = "theorem"
+locator = "Theorem 4.6"
+url = "https://arxiv.org/abs/math/0502533v2"
+fetched_from = "https://arxiv.org/pdf/math/0502533v2"
+fetched_at = "2026-12-18T10:20:56Z"
+sha256 = "353fd0c0a3fd41234b60455f866818da6f424924f2db5f4cac9fafad21f60632"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2"
+cited_for = ["2.2"]
+
+[[source]]
+id = "DLM95"
+authors = "Chongying Dong, Haisheng Li, Geoffrey Mason"
+title = "Regularity of rational vertex operator algebras"
+year = 1995
+arxiv = "q-alg/9508018v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.7"
+url = "https://arxiv.org/abs/q-alg/9508018v1"
+fetched_from = "https://arxiv.org/pdf/q-alg/9508018v1"
+fetched_at = "2026-12-18T10:21:02Z"
+sha256 = "973e8b43d3a31b5e07fb1e7490d409b2f9e9c6a8d9bb61196d7183c6b7537ad2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["1.3"]
+
+[[source]]
+id = "Li98"
+authors = "Haisheng Li"
+title = "Some finiteness properties of regular vertex operator algebras"
+year = 1998
+arxiv = "math/9807077v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.8"
+url = "https://arxiv.org/abs/math/9807077v1"
+fetched_from = "https://arxiv.org/pdf/math/9807077v1"
+fetched_at = "2026-12-18T10:21:08Z"
+sha256 = "d640747aa59339aecd6cdc605843d94ab73065ceb4f56701ed6a7437df71de0b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["1.3"]
+
+[[source]]
+id = "DGNO09"
+authors = "Vladimir Drinfeld, Shlomo Gelaki, Dmitri Nikshych, Victor Ostrik"
+title = "On braided fusion categories I"
+year = 2009
+arxiv = "0906.0620v3"
+locator_scheme = "theorem"
+locator = "Corollary B.16"
+url = "https://arxiv.org/abs/0906.0620v3"
+fetched_from = "https://arxiv.org/pdf/0906.0620v3"
+fetched_at = "2026-12-18T10:21:28Z"
+sha256 = "ac52274d8a94fcd0f346a3ac7d0cff6e97aca14eec6ec0a7c0825722c69d0587"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v3"
+cited_for = ["5.2"]
+
+[[source]]
+id = "KrauelMiyamoto15"
+authors = "Matthew Krauel, Masahiko Miyamoto"
+title = "A modular invariance property of multivariable trace functions for regular vertex operator algebras"
+year = 2014
+venue = "J. Algebra. Volume 444, pp 124-142, (2015)"
+arxiv = "1501.00124v2"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/1501.00124v2"
+fetched_from = "https://arxiv.org/pdf/1501.00124v2"
+fetched_at = "2026-12-18T10:21:32Z"
+sha256 = "cc6150da6f31d2fb6489293a1165acd5079f9ea56d43b2137299fd98805ba431"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2"
+cited_for = ["3.4"]
+
+[[source]]
+id = "ChenFu21"
+authors = "Lin Chen, Yuchen Fu"
+title = "An Extension of the Kazhdan-Lusztig Equivalence"
+year = 2021
+arxiv = "2111.14606v1"
+locator_scheme = "section"
+locator = "§1.1"
+url = "https://arxiv.org/abs/2111.14606v1"
+fetched_from = "https://arxiv.org/pdf/2111.14606v1"
+fetched_at = "2026-12-18T10:21:41Z"
+sha256 = "954c9736e624ad4bd4640834db1b4fed443111aaf6f9645e90ba42d1d8ed45b6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["4.1"]
+
+[[source]]
+id = "Pinzari26"
+authors = "Claudia Pinzari"
+title = "The braided Doplicher-Roberts program and the Finkelberg-Kazhdan-Lusztig equivalence: A historical perspective, recent progress, and future directions"
+year = 2026
+arxiv = "2602.08348v4"
+locator_scheme = "section"
+locator = "§3"
+url = "https://arxiv.org/abs/2602.08348v4"
+fetched_from = "https://arxiv.org/pdf/2602.08348v4"
+fetched_at = "2026-12-18T10:21:45Z"
+sha256 = "a650acff049d83f0411f958b41fcb562c8dcbaff01cce64bfd3cba9e9839b26b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v4"
+cited_for = ["5.1"]
+
+[[source]]
+id = "CiamproneGiannonePinzari26"
+authors = "Sergio Ciamprone, Marco Valerio Giannone, Claudia Pinzari"
+title = "A direct construction of the Kazhdan--Lusztig--Finkelberg equivalence"
+year = 2026
+arxiv = "2612.19159v1"
+locator_scheme = "section"
+locator = "§1"
+url = "https://arxiv.org/abs/2612.19159v1"
+fetched_from = "https://arxiv.org/pdf/2612.19159v1"
+fetched_at = "2026-12-18T10:21:50Z"
+sha256 = "2f54bb7f9c09c1542d2c196102c4b5573383740487407f42d138c5c524b3cafd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["5.1"]
+
+[[source]]
+id = "Miyamoto00"
+authors = "Masahiko Miyamoto"
+title = "A modular invariance on the theta functions defined on vertex operator algebras"
+year = 1998
+arxiv = "math/9809168v1"
+locator_scheme = "theorem"
+locator = "Theorem A"
+url = "https://arxiv.org/abs/math/9809168v1"
+fetched_from = "https://arxiv.org/pdf/math/9809168v1"
+fetched_at = "2026-12-18T10:21:56Z"
+sha256 = "13e0e27641a6c6d1365749d7dd02f2a21094d7c0eef38201306fd9116fc5a181"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["3.4"]
