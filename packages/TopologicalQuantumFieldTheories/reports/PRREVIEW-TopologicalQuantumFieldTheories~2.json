@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TopologicalQuantumFieldTheories~2",
+  "head": "36414ee719d7b2cee5b2d3ab020f29f48ac41207",
+  "pr": 7151,
+  "folder": "TopologicalQuantumFieldTheories",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 7,
+  "format_notes": 3,
+  "notes": "Full review at 36414ee. Previous findings checked one by one: sorry'd Bord instances and dagger not repaired (R01, P1); two statable headlines still absent (R02, P2); the unowned 3-manifold inputs are settled, the two supplier roadmaps now being open pull requests that state them. New R03 (P2): GeometricTopology 5.1 covers links in the 3-sphere only, not the knot exteriors of 11.4. Sample: 15 targets, 19 locators read in 5 sources; Kock, Turaev and Milnor not readable. Suggested.lean elaborates with sorry warnings only; probes for the generic Layer 2 forms and the lens-space and Frobenius-Mednykh statements elaborate; dependency check 0 problems; 23 cross-roadmap citations resolved; three scanner hits set aside as false positives.",
+  "text": "d1d611517c1c4253",
+  "supplier_gaps": "add"
+ }
+}
