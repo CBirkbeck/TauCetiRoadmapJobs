@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricBraidedFunctorsAndSemisimplicity~2",
+  "head": "8853f1a02463cfa39c895815adc47ea4a878555a",
+  "pr": 6773,
+  "folder": "GeometricBraidedFunctorsAndSemisimplicity",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 8,
+  "format_notes": 2,
+  "notes": "Full review. Scope passed (preprint counted with refereed literature). All eleven sampled sections checked against arXiv:2507.06318v2 and arXiv:2406.07459v2 (14 locators). Eleven supplier citations resolved on main or at the heads of #6418, #6769, #6771. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; its one declaration was proved in a scratch copy from two Mathlib lemmas; the Layer 4 headline was written and elaborated in scratch. Findings: rigidity of the extracted category needs Etingof-Penneys with no owner (P2); braid action on tensor powers constructed nowhere (P2); statable headline absent from Suggested.lean (P2).",
+  "text": "96ceaf7ea42e464a",
+  "supplier_gaps": "add"
+ }
+}
