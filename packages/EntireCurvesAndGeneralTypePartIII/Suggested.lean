@@ -18,7 +18,8 @@ import TauCeti.Analysis.Complex.Wirtinger.Basic
 # Entire curves and general type, part III: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states, against the pinned Mathlib
-and Tau Ceti and each with `sorry`, the headline theorems of the roadmap:
+and Tau Ceti and each with `sorry`, the four headline theorems of the roadmap, (4), (58), (21)
+and (29), and the peak functions (19), the L² step on which the bump property (21) rests:
 
 * (4) for a function of class P on an open subset of `ℂ^n` (upper semicontinuous and locally
   bounded below), plurisubharmonicity in viscosity form (smooth functions touching from above
@@ -248,7 +249,8 @@ a curvature field, `δ` real, `U ⊆ ℂ^n` open, and `χ`, `g` holomorphic on `
 `≥ -D` along `χ` near `t` for some `D`. Then `φ_min,δ` is finite on `χ(U)`, the weight
 `Φ_(δ, φ_min,δ)(χ, F_χ) - (1 + δ) log |g|²` is of class P on `U`, and every `t ∈ U` has a polydisc
 `B(t, r) ⊆ U` on which it satisfies `det ≥ c` in the viscosity sense for some `c > 0`.
-(AAC26, step 58.) -/
+(AAC26, step 58, which states the last two conclusions; the finiteness of `φ_min,δ` is this
+roadmap's.) -/
 theorem Cone.envelope_viscosity_bound {N n : ℕ} (hn : 1 ≤ n) (C : Cone N n)
     (K : EuclideanSpace ℂ (Fin N) → Matrix (Fin N) (Fin N) ℂ) (hK : C.IsCurvatureField K) (δ : ℝ)
     (U : Set (EuclideanSpace ℂ (Fin n))) (hU : IsOpen U)
