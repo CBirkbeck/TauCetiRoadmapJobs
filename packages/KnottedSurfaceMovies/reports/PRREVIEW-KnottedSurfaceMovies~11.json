@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KnottedSurfaceMovies~11",
+  "head": "a97f99c3c3feba2267b2c43d9a15bd1a3b32ac0c",
+  "pr": 7143,
+  "folder": "KnottedSurfaceMovies",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 128 changed lines since 84200f8. Head unchanged since the previous review; checked again the changed sections 4.1, 4.2, 4.3 (needs), 4.5, the Summary, downstream consumers, scope and supplier contracts; Jacobsson 3.2, 4.2 and 5 and Bar-Natan 8.3 read at their locators; KhovanovHomology 7.1, 7.3-7.5, 8.4-8.6 read at this head; depcheck 0 problems, repository section check 0 cycles; Suggested.lean elaborates with no warning (three definitions, no theorem to probe), Euler counts evaluated in Lean; automatic checks all passed. The previous four small corrections and format note stand; one new small correction: the description states no order against #7229, which conflicts in this README and moves the cited KhovanovHomology sections to a new LinkDiagrams roadmap. Smale 1959, Roseman 1998, Carter-Saito 1993 and Carter-Rieger-Saito 1997 not read.",
+  "text": "b6ed3c5cabf2960b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a97f99c3c3feba2267b2c43d9a15bd1a3b32ac0c",
+   "head": "04a0690e7ba3f4d1ebc7f214b8db390a35e71e5d",
+   "findings": 4,
+   "lines": 13,
+   "folders": [
+    "KnottedSurfaceMovies"
+   ],
+   "corrections": true
+  }
+ }
+}
