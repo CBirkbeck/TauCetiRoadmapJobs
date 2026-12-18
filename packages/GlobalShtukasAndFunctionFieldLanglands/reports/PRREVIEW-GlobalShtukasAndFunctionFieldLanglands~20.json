@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalShtukasAndFunctionFieldLanglands~20",
+  "head": "4bedce6004e5f81339a758af4220c2d6119a3eff",
+  "pr": 7026,
+  "folder": "GlobalShtukasAndFunctionFieldLanglands",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 3102341. The one changed passage, the third Check of §1.25, was recomputed (endomorphisms of the constant sheaf on a countable disjoint union of points in the quotient by torsion: (∏O_E)[1/λ], union over E; both named families excluded) and read against LO-II Remark 3.21 (p. 16) and Sun §2.3 (p. 6); the four supplier citations of §1.25 resolved on main; 8 layers kept, nothing removed; folder identical at the head of #6711; the previous review of this head had no findings. Automatic checks all passed; depcheck 0 problems; Suggested.lean (no declarations) elaborates with no message.",
+  "text": "462ce38f05c6374b",
+  "supplier_gaps": "add"
+ }
+}
