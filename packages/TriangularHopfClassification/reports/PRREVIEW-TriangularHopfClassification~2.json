@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TriangularHopfClassification~2",
+  "head": "d467ae0e2b033fad99aa3588174131d94a9d69f1",
+  "pr": 6876,
+  "folder": "TriangularHopfClassification",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous findings: five of six repaired, the two-owner finding partly (R01). Seeded sample of 15 sections and all others checked against AEG, the three Etingof-Gelaki papers and EGNO (31 locators); 22 cross-roadmap citations resolved (16 on main, 6 at open heads); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes no admitted theorem; a scratch statement of the Chevalley headline elaborates against the pinned Tau Ceti (R04). Movshev 1994 and Larson-Radford 1988 not read.",
+  "text": "30cba0040274f65c",
+  "supplier_gaps": "add"
+ }
+}
