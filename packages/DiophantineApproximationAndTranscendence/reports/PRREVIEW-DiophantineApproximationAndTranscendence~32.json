@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiophantineApproximationAndTranscendence~32",
+  "head": "27aa4b154a257da8d6ff7c036f7b3333a9d2d3b5",
+  "pr": 6706,
+  "folder": "DiophantineApproximationAndTranscendence",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 750d48d; this round checked the pull request's title and description against the head: 9 statements about this roadmap (section and file counts, the folder's difference from the head of #3027, SlopesOfHermitianVectorBundles 6.6 on main, the shared-folder order), all true, so the previous C01 is repaired; previous C02 (untouched text, a Tau Ceti name absent at the pin) carried as C01; D01 stands. Scope check made in full for the three added sections (Roy-Thunder 1996, Gaudron 2008, venues verified). Elaboration: 48 sorry warnings, no error; depcheck 0 problems; automatic checks all passed; one adversarial row computed (adelicSubspaceHeight_top).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Each of the four new sections restates an object that a roadmap on `main` already owns, and this part does not change those owners",
+    "where": "AdelicHeightsAndSuccessiveMinima §2.5a and SlopesOfHermitianVectorBundles §§1.5, 1.6 cite §§2.5a–2.5c here",
+    "raised": "PRREVIEW-DiophantineApproximationAndTranscendence~30"
+   }
+  ],
+  "text": "cf466ffac1e534bd",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "27aa4b154a257da8d6ff7c036f7b3333a9d2d3b5",
+   "head": "11ff0407730c879c45150162605b005dee7cad8e",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "DiophantineApproximationAndTranscendence"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "63afef6d8d65fb60",
+   "to": "cf466ffac1e534bd"
+  }
+ }
+}
