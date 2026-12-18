@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~117",
+  "head": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+  "pr": 7229,
+  "folder": "GeometricTopology",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 992c940. Checked the rewritten Downstream consumers bullet against LinkDiagrams and KhovanovHomology at this head (their Needs lines and GeometricTopology contracts) and the orientation remark against 6.5 and LinkDiagrams 3.1 on the product cylinder. No seeded target lies in the changed or affected text; the Checks of 1.3 and 6.5, which the changed text cites, were recomputed. Depcheck 45 roadmaps, 161 edges, 0 problems; all automatic checks passed; Suggested.lean (unchanged) elaborates with 38 sorry warnings only. Five other open pull requests that change this folder were compared. Corrections: KhovanovHomology's remaining consumption of Layer 1.3 is no longer recorded (C01); the inherited gap token in untouched text (C02).",
+  "text": "622155f98648e9fa",
+  "supplier_gaps": "add"
+ }
+}
