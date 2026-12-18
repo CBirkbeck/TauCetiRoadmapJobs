@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalModelProgramDictionary~4",
+  "head": "d562eea6f96d596d13955adb67ee16e96f185347",
+  "pr": 6482,
+  "folder": "MinimalModelProgramDictionary",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 4bd8ed6: the one changed line (Layer 1 Dependencies, citation of AlgebraicModuliForArithmeticGeometryPartII Layer 1, §3.1, §3.3) resolved against main and against the Needs lines of 1.3 and 1.4 (one small correction: §3.2 omitted); the previous report had no finding to account for; scope check made in full (the previous report had no Scope line), venues read from bibliographies of cached texts; automatic checks rerun, all pass; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning; title and description read against the head; no seeded-sample target falls in the change.",
+  "text": "493776243f4abd98",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d562eea6f96d596d13955adb67ee16e96f185347",
+   "head": "392e33b5fbbbbfc99901e51851ee1fad22686de9",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "MinimalModelProgramDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
