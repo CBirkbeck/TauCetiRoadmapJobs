@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPricesPartII~4",
+  "head": "571f6d5b35bfb37d81e95108731ba4dc5d2b1873",
+  "pr": 6991,
+  "folder": "ArithmeticTensorPricesPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "Full review at 571f6d5 (the change since e66ad7d is 121 README lines of section signs on supplier citations). Previous review: both small corrections (description) repaired, its format note on preprint dates carried. Sample: 1.2, 2.1, 2.2, 2.4, 3.1, 4.3, 5.1, 5.2, 5.3, 5.4, 6.1, 7.2, 8.2, 8.4, 9.1 read against OAI26lib, ATG, ACT, OAI26 and FritzVS2 at their locators; all 156 cited declaration names located; one cited module (norm rigidity of 6.2) not readable. Adversarial table of 28 rows with computed values; 48 supplier citations resolved against main and the present head of SpectralPointsOfPlacedTensors; 25 restated definitions equal the suppliers'. Automatic checks all passed; elaboration without error, 16 sorry warnings; one-tactic probe closes none; dependency check 0 problems; shared-run comparison with 125 source texts found no copied prose. Scope: in scope by maintainers' decision 1.",
+  "text": "a0e858e4d96872c7",
+  "supplier_gaps": "add"
+ }
+}
