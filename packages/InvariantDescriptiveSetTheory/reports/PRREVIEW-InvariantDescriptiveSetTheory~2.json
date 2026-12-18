@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InvariantDescriptiveSetTheory~2",
+  "head": "10364916d63dfc5bd64344786f6418c2f96aed88",
+  "pr": 6757,
+  "folder": "InvariantDescriptiveSetTheory",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 4,
+  "notes": "incremental re-review of 0 changed lines since 1036491; this round checked the pull request's title and description against the head (layer paragraphs, out-of-scope list, proof-status list against the 25 sorried declarations, pins, section count, supplier edges): one stray locator (C04). Previous review had no findings; its C01-C03 and N01-N04 are unrepaired and carried. Scope check made in full (venues read on publishers' pages): mainstream mathematics. Dependency check 0 problems; Suggested.lean elaborates with 25 sorry warnings only; no change outside the folder. CBER and KTD locators remain unverifiable (no legal copy).",
+  "text": "9e6c0e29ff8327a9",
+  "supplier_gaps": "add"
+ }
+}
