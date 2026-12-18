@@ -1,0 +1,89 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "OddUnimodularLatticesAndShadows"
+
+[[source]]
+id = "Elkies95a"
+authors = "Noam D. Elkies"
+title = "A characterization of the Z^n lattice"
+year = 1999
+venue = "Math. Research Letters 2 (1995), 321-326"
+arxiv = "math/9906019v1"
+locator_scheme = "theorem"
+locator = "Theorem"
+url = "https://arxiv.org/abs/math/9906019v1"
+fetched_from = "https://arxiv.org/pdf/math/9906019v1"
+fetched_at = "2026-12-18T20:03:28Z"
+sha256 = "7e022da1a43a52297492d159317ac2bcf36b29133a6418d868c6db49c78f7ceb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["1.1", "2.1", "2.2", "2.3", "3.1", "4.1"]
+
+[[source]]
+id = "Elkies95b"
+authors = "Noam D. Elkies"
+title = "Lattices and codes with long shadows"
+year = 1999
+venue = "Math. Research Letters 2 (1995), 643-651"
+arxiv = "math/9906086v1"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/math/9906086v1"
+fetched_from = "https://arxiv.org/pdf/math/9906086v1"
+fetched_at = "2026-12-18T20:03:34Z"
+sha256 = "a91874ef7a5eaf70b767eb7b6f561cdaf62a860516a96e24c6f602609e407094"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["4.2", "4.3"]
+
+[[source]]
+id = "RainsSloane98"
+authors = "E. M. Rains, N. J. A. Sloane"
+title = "The Shadow Theory of Modular and Unimodular Lattices"
+year = 2002
+venue = "J. Number Theory, 73 (1998), 359-389"
+arxiv = "math/0207294v1"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/math/0207294v1"
+fetched_from = "https://arxiv.org/pdf/math/0207294v1"
+fetched_at = "2026-12-18T20:03:40Z"
+sha256 = "2d4ad9a88811f022c0a9991441a76ddd704fa2425314fccdd7b860e9b203a93e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["2.2", "2.3", "3.2", "5.2"]
+
+[[source]]
+id = "ConwaySloane93"
+authors = "J. H. Conway, N. J. A. Sloane"
+title = "Sphere Packings, Lattices and Groups"
+year = 1993
+venue = "Grundlehren der mathematischen Wissenschaften 290, 2nd ed."
+doi = "10.1007/978-1-4757-2249-9"
+locator_scheme = "chapter"
+locator = "Chapter 7, Theorem 7"
+url = "https://doi.org/10.1007/978-1-4757-2249-9"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.2"]
+
+[[source]]
+id = "Serre73"
+authors = "Jean-Pierre Serre"
+title = "A Course in Arithmetic"
+year = 1973
+venue = "Graduate Texts in Mathematics"
+doi = "10.1007/978-1-4684-9884-4"
+locator_scheme = "chapter"
+locator = "Chapter V"
+url = "https://doi.org/10.1007/978-1-4684-9884-4"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.2"]
