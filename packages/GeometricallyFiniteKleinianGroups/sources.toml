@@ -1,0 +1,101 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GeometricallyFiniteKleinianGroups"
+
+[[source]]
+id = "Sullivan1979"
+locator_scheme = "theorem"
+locator = "formula (6), Theorem 1, Corollary 2, Proposition 3, Corollary 4, Theorems 7 and 8"
+url = "http://www.numdam.org/item/PMIHES_1979__50__171_0/"
+fetched_from = "https://www.numdam.org/item/PMIHES_1979__50__171_0.pdf"
+fetched_at = "2026-12-18T23:28:04Z"
+sha256 = "e918fea19410b4b1d7d50e11f777c4a532ba4c557014d723c0b90ff1c58f4493"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["11.1", "11.2", "11.3"]
+
+[[source]]
+id = "Bowen1979"
+locator_scheme = "theorem"
+locator = "Theorem 2"
+url = "http://www.numdam.org/item/PMIHES_1979__50__11_0/"
+fetched_from = "https://www.numdam.org/item/PMIHES_1979__50__11_0.pdf"
+fetched_at = "2026-12-18T23:28:04Z"
+sha256 = "0fe9f51b21a19a28235293a192723ee870c73620591b373d09f78ed2bdc7f84b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["11.5"]
+
+[[source]]
+id = "KapovichLiu2019"
+authors = "Michael Kapovich, Beibei Liu"
+title = "Geometric finiteness in negatively pinched Hadamard manifolds"
+year = 2018
+arxiv = "1801.08239v3"
+locator_scheme = "theorem"
+locator = "Theorems 1.1 and 1.4; §1, p. 2 and footnote 2"
+url = "https://arxiv.org/abs/1801.08239v3"
+fetched_from = "https://arxiv.org/pdf/1801.08239v3"
+fetched_at = "2026-12-18T23:28:08Z"
+sha256 = "6fd888e535cf11cc13b9212a1f677c28c41f11ea820fcd32808d92c2e60e54e3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v3"
+cited_for = ["4.1", "4.2", "4.3"]
+
+[[source]]
+id = "ManeSadSullivan1983"
+authors = "R. Mañé, P. Sad, D. Sullivan"
+title = "On the dynamics of rational maps"
+year = 1983
+venue = "Annales scientifiques de l'École normale supérieure 16"
+doi = "10.24033/asens.1446"
+locator_scheme = "section"
+locator = "λ-lemma, §I, p. 193; proof in §II"
+url = "https://doi.org/10.24033/asens.1446"
+fetched_from = "https://www.numdam.org/item/10.24033/asens.1446.pdf"
+fetched_at = "2026-12-18T23:28:11Z"
+sha256 = "9ae5222a441b4eae94828668ef028082509b79da05d906ded01a870cf0c1043a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["9.2"]
+
+[[source]]
+id = "GrovesManning2008"
+authors = "Daniel Groves, Jason Fox Manning"
+title = "Dehn filling in relatively hyperbolic groups"
+year = 2006
+venue = "Israel Journal of Mathematics 168 (2008) 317--429"
+arxiv = "math/0601311v4"
+locator_scheme = "theorem"
+locator = "Definition 3.1; §1"
+url = "https://arxiv.org/abs/math/0601311v4"
+fetched_from = "https://arxiv.org/pdf/math/0601311v4"
+fetched_at = "2026-12-18T23:28:16Z"
+sha256 = "1c7223fa3c34cf31d33099c66a1678a21a8c4ac84d924399cd79911956642e90"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v4"
+cited_for = ["5.3"]
+
+[[source]]
+id = "BishopJones1997"
+authors = "Christopher J. Bishop, Peter Jones"
+title = "Hausdorff dimension and Kleinian groups"
+year = 1994
+arxiv = "math/9403222v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/math/9403222v1"
+fetched_from = "https://arxiv.org/pdf/math/9403222v1"
+fetched_at = "2026-12-18T23:28:23Z"
+sha256 = "8371e398e46a4b4a366dbe728f58b8a585ea2b9f75690b9d2cee234283dea098"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["11.4"]
