@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "WhiteheadTorsionAndSCobordism"
+
+[[source]]
+id = "BassHellerSwan1964"
+authors = "Hyman Bass; Alex Heller; Richard G. Swan"
+title = "The Whitehead group of a polynomial extension"
+year = 1964
+venue = "Publications Mathématiques de l'IHÉS 22"
+locator_scheme = "theorem"
+locator = "Theorem 1, p. 62; Theorem 2 and corollaries, p. 63; Theorem 3, p. 69; Theorem 6, p. 78"
+url = "https://www.numdam.org/item/PMIHES_1964__22__61_0.pdf"
+fetched_from = "https://www.numdam.org/item/PMIHES_1964__22__61_0.pdf"
+fetched_at = "2026-12-18T02:49:07Z"
+sha256 = "7c1fabeb2f4d996f4dc2a61b4fa69cb31651efddb4853ded447126b99cb6a2e6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["1.3"]
+
+[[source]]
+id = "MoragaFerrandiz2013"
+authors = "Carlos Moraga Ferrandiz"
+title = "The s-cobordism theorem seen as a particular case of Latour's theorem"
+year = 2013
+arxiv = "1312.2564v2"
+locator_scheme = "theorem"
+locator = "§1, Theorem 1 and footnote 1, p. 1"
+url = "https://arxiv.org/abs/1312.2564v2"
+fetched_from = "https://arxiv.org/pdf/1312.2564v2"
+fetched_at = "2026-12-18T02:49:11Z"
+sha256 = "417c7be5b1acbbc7e14873fac5acd19a98ab3ed5f8e50bcbe123db922f7f8ca3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2"
+cited_for = ["5.4"]

@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WhiteheadTorsionAndSCobordism~1",
+  "head": "60b8755d26d8dd30b9558858f71fb7cebef9aeb7",
+  "pr": 7153,
+  "folder": "WhiteheadTorsionAndSCobordism",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 10,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 1.1-1.4, 2.2, 2.3, 3.1-3.3, 4.2, 4.3, 5.1-5.4 checked: 16 locators read in Milnor's Whitehead torsion (Bull. AMS open archive), Bass-Heller-Swan (Numdam) and Moraga Ferrandiz (arXiv); Milnor's h-cobordism lectures, Cohen, Kervaire, Chapman, Anderson, West not readable. Suggested.lean elaborates with only sorry warnings; #check of all 7 declarations matches the README; statability probe for non-product h-cobordisms elaborated; padding probe: Wh(1)=0 is the T=1 case. Dependency check: 0 problems. 33 supplier citations resolved on main. Dropped-name scanner hits on HomotopySpheres partly set aside (no supplier citation), partly C05.",
+  "text": "bc9f1da4ae938c4a",
+  "supplier_gaps": "add"
+ }
+}
