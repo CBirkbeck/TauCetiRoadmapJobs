@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReducedYetterDrinfeldPrimeRibbonCategories~2",
+  "head": "96879a639468535e3ee634eb3b3d928135adce7e",
+  "pr": 6852,
+  "folder": "ReducedYetterDrinfeldPrimeRibbonCategories",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. All 15 sampled sections read against Zhou arXiv:2403.02643v2 and Andruskiewitsch-Radford-Schneider arXiv:1001.3977v1 (PDF text and TeX labels matched to printed numbers); the arithmetic of Layer 4 and the worked examples recomputed (n=2, n=5, general n); 23 supplier citations resolved on main or at the open heads, one failing (FiniteTensorAndExactModuleCategories 1.1, 2.1). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry only; the three theorems close in the one-tactic probe; a scratch statement of dim H(omega,n) on the presented algebra elaborates at the pins. Scope: mainstream (J. Algebra 2010 and 2025).",
+  "text": "20a284ca045d8eff",
+  "supplier_gaps": "add"
+ }
+}
