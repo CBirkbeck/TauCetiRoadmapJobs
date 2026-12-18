@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~56",
+  "head": "453ffe39cc4c5b58b150358d891f8d787b491f97",
+  "pr": 4856,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since 07d4593. The 14 lines are main's text taken in by a merge of main (Berger's errata cited by the title of the article instead of a section number; the filtered Wach reduction cited as PhiGammaModulesAndIwasawaCohomology §6.4a instead of §6.0). Checked: the four changed errata locators against the errata read from the author's page (pages 3 and 4, entries for Theorems III.4.4, I.3.3 and III.2.3); the changed citations of PhiGammaModulesAndIwasawaCohomology §§6.0, 6.1 and 6.4a against that README (identical to main); the Check of §6.4a recomputed on Q_p(-1); the pull request's text against this head (51 README files, 14 Lean files); the automatic checks (all passed), the dependency check (0 problems, no UPWARD or CYCLE line) and the elaboration of Suggested.lean (one sorry warning). Seeded sample: no target of it lies in a changed passage. Deferred finding D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in `TauCetiRoadmap/ReductiveGroupsPartIII/README.md`, three places must cite §8.5 for the absolute Hodge tensors: - the *Needs:* of §5.11 (lines 1715–1716, \"PadicHodgeTheory §§8.3–8.4 (… and the ",
+    "where": "ReductiveGroupsPartIII §5.11 Needs, Dependencies and PadicHodgeTheory supplier contract",
+    "raised": "PRREVIEW-PadicHodgeTheory~30"
+   }
+  ],
+  "text": "8c7e65c92d21124c",
+  "supplier_gaps": "add"
+ }
+}
