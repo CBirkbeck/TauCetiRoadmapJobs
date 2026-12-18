@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CharacterTheory~9",
+  "head": "e8d403a06a48319a7cd1f47661c8b5b1364d4f41",
+  "pr": 6841,
+  "folder": "RepresentationTheory/CharacterTheory",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 8 changed lines since bca30b5. Checked the one added section (4.8) statement by statement with computed instances (S3 at p=2,3,5; C3 at p=2,7; order 21; Q8; trivial group), the roadmap as a record (12 layers kept), duplication against ModularCharactersAndBlocks 1.1, 2.3, 2.4, 4.2 on main and the pinned Tau Ceti finrank_dvd_card (CharZero only), the dependency check (0 problems), the description. R01 (P2): the bijection of 4.8 is owned by ModularCharactersAndBlocks 2.4. The seeded sample falls in the change only at 4.8, which cites no source; the automatic checks' two hits are in untouched Suggested.lean (N02); the targeted build passed and was not rerun (file unchanged).",
+  "text": "ad27c6bb23ba704b",
+  "supplier_gaps": "add"
+ }
+}
