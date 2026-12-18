@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FullCentresAndModularInvariants~5",
+  "head": "6ce8110618b16fd3c00d6fcd4a4f45e6bf521a91",
+  "pr": 6689,
+  "folder": "FullCentresAndModularInvariants",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 18 changed lines since f9c28b1: the four changed reference entries ([FFRS], [FRS1], [M1], [M2]) checked against the arXiv text of [FFRS] at (3.9), section 3.5 and Appendix A, the arXiv records of both papers, and the two cited Lean files at their revisions; previous C01, N01, N02 repaired; no section, target or Lean statement changed; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry as its only warning; pull request text read against the head.",
+  "text": "b446c1d1e7267a8e",
+  "supplier_gaps": "add"
+ }
+}
