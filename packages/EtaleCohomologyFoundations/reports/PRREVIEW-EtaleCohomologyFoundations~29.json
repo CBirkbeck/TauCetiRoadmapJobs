@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleCohomologyFoundations~29",
+  "head": "74160cd663f8d765d2398ed7bb1a3bc94eb61627",
+  "pr": 6701,
+  "folder": "EtaleCohomologyFoundations",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 11b3c3e. Checked: the pull request's title and description against the head and against the folder's change from main (two small corrections: the README is not byte-identical to its version in #3027, compared at that head; the description omits the supplier-contract changes); the previous points (all repaired or deferred, D01 stands, FiniteReductiveGroups on main re-read); the automatic checks (all passed); the dependency check (41 roadmaps, 134 edges, 0 problems); elaboration of Suggested.lean (six sorry warnings only); pin labels against the manifest; overlaps. The seeded sample (0.5-0.11) lies in no changed passage and was not re-read.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§§F.2.5a and F.10.4a restate results that FiniteReductiveGroups on main owns as its §3.2 (c), (d), and this pull request leaves that roadmap unchanged",
+    "where": "FiniteReductiveGroups README in this pull request: §3.2 (c), (d), §4.1, scope",
+    "raised": "PRREVIEW-EtaleCohomologyFoundations~26"
+   }
+  ],
+  "text": "0e816a9fe0efd6f4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "74160cd663f8d765d2398ed7bb1a3bc94eb61627",
+   "head": "74160cd663f8d765d2398ed7bb1a3bc94eb61627",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d780be49358363c8",
+   "to": "0e816a9fe0efd6f4"
+  }
+ }
+}
