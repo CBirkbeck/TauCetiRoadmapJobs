@@ -1,0 +1,114 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ScalarCurvatureAndHyperbolicVolume"
+
+[[source]]
+id = "Leeb95"
+authors = "Bernhard Leeb"
+title = "3-manifolds with(out) metrics of nonpositive curvature"
+year = 1994
+doi = "10.1007/BF01231445"
+arxiv = "dg-ga/9410002v1"
+locator_scheme = "theorem"
+locator = "Proposition 2.3"
+url = "https://arxiv.org/abs/dg-ga/9410002v1"
+fetched_from = "https://arxiv.org/pdf/dg-ga/9410002v1"
+fetched_at = "2026-12-18T23:37:29Z"
+sha256 = "377d19276eb8a8b98d1ff125880bb7b7df5fb59e830e7395267af651b5785535"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["1.4"]
+
+[[source]]
+id = "BBFIPP14"
+authors = "Michelle Bucher, Marc Burger, Roberto Frigerio, Alessandra Iozzi, Cristina Pagliantini, Maria Beatrice Pozzetti"
+title = "Isometric Embeddings in Bounded Cohomology"
+year = 2013
+arxiv = "1305.2612v1"
+locator_scheme = "theorem"
+locator = "Theorem 3"
+url = "https://arxiv.org/abs/1305.2612v1"
+fetched_from = "https://arxiv.org/pdf/1305.2612v1"
+fetched_at = "2026-12-18T23:37:41Z"
+sha256 = "e7bdf2809ed4c319e247e6dd991f6d4a42cabb29bab84c82981cfaafd2100efd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["4.3"]
+
+[[source]]
+id = "GreeneWu79"
+locator_scheme = "theorem"
+locator = "Proposition 2.2"
+url = "https://www.numdam.org/item/10.24033/asens.1361.pdf"
+fetched_from = "https://www.numdam.org/item/10.24033/asens.1361.pdf"
+fetched_at = "2026-12-18T23:37:42Z"
+sha256 = "1c63d08f4ba16abd9e0622a8faed8d27c41f6eff1d3c149ce14440e849c68da3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["1.1"]
+
+[[source]]
+id = "Gromov82"
+locator_scheme = "section"
+locator = "§3.5"
+url = "https://www.numdam.org/item/PMIHES_1982__56__5_0.pdf"
+fetched_from = "https://www.numdam.org/item/PMIHES_1982__56__5_0.pdf"
+fetched_at = "2026-12-18T23:37:44Z"
+sha256 = "c5993672a5eb058d2efd3f2fd40f4d055d159c94493a227665c8533f2f061f07"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["4.1", "4.2", "4.3"]
+
+[[source]]
+id = "Bourguignon75"
+locator_scheme = "theorem"
+locator = "Proposition VIII.4"
+url = "https://www.numdam.org/item/CM_1975__30_1_1_0.pdf"
+fetched_from = "https://www.numdam.org/item/CM_1975__30_1_1_0.pdf"
+fetched_at = "2026-12-18T23:37:44Z"
+sha256 = "ba5193e0fe4011d200b77f76e06a6c8c2137efa09faec7614c710b706d101f69"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["6.1"]
+
+[[source]]
+id = "Anderson06"
+authors = "Michael T. Anderson"
+title = "Canonical metrics on 3-manifolds and 4-manifolds"
+year = 2005
+arxiv = "math/0511034v1"
+locator_scheme = "equation"
+locator = "(2.6)"
+url = "https://arxiv.org/abs/math/0511034v1"
+fetched_from = "https://arxiv.org/pdf/math/0511034v1"
+fetched_at = "2026-12-18T23:37:48Z"
+sha256 = "abf50af2e4a6218cfc5ce281b3fd0d9dbbc17f24e2c652ba2bad0fcc42b71867"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["6.2"]
+
+[[source]]
+id = "Lackenby04"
+authors = "Marc Lackenby"
+title = "The volume of hyperbolic alternating link complements"
+year = 2000
+arxiv = "math/0012185v2"
+locator_scheme = "section"
+locator = "§5"
+url = "https://arxiv.org/abs/math/0012185v2"
+fetched_from = "https://arxiv.org/pdf/math/0012185v2"
+fetched_at = "2026-12-18T23:37:54Z"
+sha256 = "187958ba57195d57cfa2b85a7854104d9687cd6337c99018b234dfa060c42596"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2"
+cited_for = ["8.3"]
