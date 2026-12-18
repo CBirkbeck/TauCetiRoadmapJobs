@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~155",
+  "head": "ff443dc118fd81a22e5bfc52bdc6841d5e71c2aa",
+  "pr": 6898,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 102 changed lines since 8643c41. Checked that the head repairs R01-R03 and C01-C02 of the previous review (all repaired); §1.33 and §5.14 against Alper 2013 at 7 locators and Stacks 0GR5/0GR6; adversarial table with computed values; consumer citations from DonaldsonThomasTheoryDictionary resolved; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; no seeded-sample target in the changed text. One small correction: #7182 also adds a §1.33.",
+  "text": "7d9424ffb04b5c63",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ff443dc118fd81a22e5bfc52bdc6841d5e71c2aa",
+   "head": "ff443dc118fd81a22e5bfc52bdc6841d5e71c2aa",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
