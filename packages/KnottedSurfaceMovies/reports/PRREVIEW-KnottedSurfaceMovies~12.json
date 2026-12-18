@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KnottedSurfaceMovies~12",
+  "head": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+  "pr": 7229,
+  "folder": "KnottedSurfaceMovies",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 70 changed lines since 992c940; every repointed citation resolved at this head (LinkDiagrams §§1.5-1.6, 2.1-2.2, 2.4-2.6, 3.1, 3.3-3.4 and Conventions; KhovanovHomology §§7.5-7.6) and compared with the sections it replaces on main (word diff: moved unchanged); the seeded sample checked where the change touches it (§§3.1-3.2, 4.1-4.3, 4.5, Conventions 4-5), with 11 locators read in Graham, Bar-Natan, Jacobsson, Ehrig-Tubbenhauer-Wedrich and Queffelec-Wedrich; dependency check 0 problems; automatic checks all passed; Suggested.lean unchanged, elaborates cleanly; no layer, item or Check removed; conflict with #7143 (opposite direction for §4.5 and KhovanovHomology §7.5) left to the humans",
+  "text": "622155f98648e9fa",
+  "supplier_gaps": "add"
+ }
+}
