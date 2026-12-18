@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DifferentialEntropyAndEntropyPower~3",
+  "head": "a4a5da0f4d56b2e08952eb4077591305089b68d9",
+  "pr": 6732,
+  "folder": "DifferentialEntropyAndEntropyPower",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 133 changed lines since 6703467. Checked: the previous report's three small corrections and two format notes (four repaired, one partly, now N01); the seven Tau Ceti declarations named in the changed passages, opened at the pin; the Checks of 1.1 and 1.2 recomputed; the positivity argument of 3.3; the comparison with MathematicalStatisticsFoundations 4.3 and its counterexample; Rioul (5), (17a), (17c) at their locators; DenoisingDiffusion 3.1 and 3.3 on main; the pull request's text against the head. Suggested.lean elaborates with 10 sorry warnings and nothing else; dependency check 0 problems; all automatic checks passed; scope check made in full (mainstream mathematics).",
+  "text": "8da0bafcdf45978e",
+  "supplier_gaps": "add"
+ }
+}
