@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SphereSystemsInThreeManifolds~1",
+  "head": "12cd1797935edfb999243c8a7ccb098e8034adb8",
+  "pr": 7149,
+  "folder": "SphereSystemsInThreeManifolds",
+  "date": "2026-12-18",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 12,
+  "format_notes": 2,
+  "notes": "Full review. Sample checked against the texts: CFW (Defs 3.11, 3.15, Thms 3.13, 3.16, Lemma 3.14, Remark 3.17, Fig. 4), BBP (Sec. 1, Thm A, Lemma 5.1, Remark 1.1), Hatcher-Wahl Sec. 2 (I), Hatcher-Vogtmann 2004 (Prop. 1, Thms 1-6, Cors 1-2), HVW erratum, Hatcher 1995 (Props 1.1-1.2, Thm 2.1, Prop 3.1, Lemmas 3.3, 3.5, Appendix), Culler-Vogtmann 1986 (Secs 0, 1.1, 6), Laudenbach Asterisque 12 (III.1.3, III.4.3, V.4.2); Quillen, Spanier, Brown, Culler-Morgan, Vogtmann survey not readable legally. Suggested.lean elaborates with sorry warnings only; #check of all theorems; one-tactic probe failed on all 11; orientability repair elaborates. Dependency check: 0 problems. Automatic checks: TeX hits at lines 1015-1016 set aside (code span across a line break); import Mathlib note not a finding. Scope: mainstream mathematics.",
+  "text": "e520df74cd70bba4",
+  "supplier_gaps": "add"
+ }
+}
