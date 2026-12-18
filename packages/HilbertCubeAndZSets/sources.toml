@@ -1,0 +1,100 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "HilbertCubeAndZSets"
+
+[[source]]
+id = "BP70"
+authors = "C. Bessaga; A. Pełczyński"
+title = "The estimated extension theorem, homogeneous collections and skeletons, and their applications to the topological classification of linear metric spaces and convex sets"
+year = 1970
+venue = "Fundamenta Mathematicae 69 (1970), 153–190"
+locator_scheme = "theorem"
+locator = "Proposition 6.5"
+url = "https://eudml.org/doc/214240"
+fetched_from = "https://matwbn.icm.edu.pl/ksiazki/fm/fm69/fm69112.pdf"
+fetched_at = "2026-12-18T11:24:59Z"
+sha256 = "af11a5989690edf8a9346b8fccb3838f3643757cf421ef74d24884eb5faf679a"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["Conventions", "2.2", "3.1", "4.2"]
+
+[[source]]
+id = "DvM92"
+authors = "Jan J. Dijkstra; Jan van Mill"
+title = "Topological classification of infinite-dimensional spaces with absorbers"
+year = 1992
+venue = "Recent Progress in General Topology (M. Hušek, J. van Mill, eds.), Elsevier, Chapter 3"
+locator_scheme = "section"
+locator = "§1, pp. 147–148"
+url = "https://staff.science.uva.nl/j.vanmill/papers/papers1992/dijkstra-vanmill.pdf"
+fetched_from = "https://staff.science.uva.nl/j.vanmill/papers/papers1992/dijkstra-vanmill.pdf"
+fetched_at = "2026-12-18T11:24:59Z"
+sha256 = "27d37a31b9ed310bf24980357913c58f7ab35ecd9532c58df1ed538f79ad9779"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["2.1", "4.2"]
+
+[[source]]
+id = "TOR78"
+authors = "H. Toruńczyk"
+title = "Concerning locally homotopy negligible sets and characterization of l2-manifolds"
+year = 1978
+venue = "Fundamenta Mathematicae 101 (1978), 93–110"
+locator_scheme = "theorem"
+locator = "Corollary 3.3"
+url = "https://eudml.org/doc/210996"
+fetched_from = "https://matwbn.icm.edu.pl/ksiazki/fm/fm101/fm10117.pdf"
+fetched_at = "2026-12-18T11:25:41Z"
+sha256 = "ed9fcb9e2fa3e104fc59350a7675c63ad795a8526fa9905861420d361bb037f8"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["2.2"]
+
+[[source]]
+id = "TOR85"
+authors = "H. Toruńczyk"
+title = "A correction of two papers concerning Hilbert manifolds"
+year = 1985
+venue = "Fundamenta Mathematicae 125 (1985), 89–93"
+locator_scheme = "theorem"
+locator = "Example A2"
+url = "https://matwbn.icm.edu.pl/ksiazki/fm/fm125/fm12519.pdf"
+fetched_from = "https://matwbn.icm.edu.pl/ksiazki/fm/fm125/fm12519.pdf"
+fetched_at = "2026-12-18T11:25:52Z"
+sha256 = "783f52de2e8f432aa2794be5419139ce48bb02e7cc1db8581b373cec12060f08"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["2.2"]
+
+[[source]]
+id = "KEL31"
+authors = "Ott-Heinrich Keller"
+title = "Die Homoiomorphie der kompakten konvexen Mengen im Hilbertschen Raum"
+year = 1931
+venue = "Mathematische Annalen 105"
+doi = "10.1007/BF01455844"
+locator_scheme = "section"
+locator = "main theorem"
+url = "https://doi.org/10.1007/BF01455844"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.2"]
+
+[[source]]
+id = "SAK20"
+authors = "Katsuro Sakai"
+title = "Topology of Infinite-Dimensional Manifolds"
+year = 2020
+venue = "Springer Monographs in Mathematics"
+doi = "10.1007/978-981-15-7575-4"
+locator_scheme = "section"
+locator = "§2.8, §2.10"
+url = "https://doi.org/10.1007/978-981-15-7575-4"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.2", "3.1"]
