@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PivotalSpherical~17",
+  "head": "831061e3e07ee2583d324a8c44fcdd33da31a75d",
+  "pr": 6418,
+  "folder": "PivotalSpherical",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 33 changed lines since 55505f6: the braided paragraph of 6.8, its Needs line, Layer 6 Dependencies and the EGNO reference entry. Previous C01-C04 and N01 all repaired. Checked EGNO Definition 8.23.6, Theorem 8.18.1 and Corollary 8.18.2, HPT Proposition A.4 at their locators; library names of the changed text at the pin; hypotheses of 10.1 against what 6.8 proves; Vec(C3) witness for the braiding, twist and double braiding. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 20 sorry warnings only; description agrees with the head. Two small corrections: finite order is Corollary 8.18.2(i); TauCeti.leftDim_ne_zero_of_simple is not at the pin (leftDim_ne_zero_of_surjective is).",
+  "text": "7d1453fa5f4dfad5",
+  "supplier_gaps": "add"
+ }
+}
