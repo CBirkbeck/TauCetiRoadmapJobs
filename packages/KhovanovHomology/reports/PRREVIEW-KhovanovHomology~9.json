@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KhovanovHomology~9",
+  "head": "a97f99c3c3feba2267b2c43d9a15bd1a3b32ac0c",
+  "pr": 7143,
+  "folder": "KhovanovHomology",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 125 changed lines since 84200f8. Checked the restated 7.5 against KnottedSurfaceMovies 4.1, 4.2, 4.5 at this head and Jacobsson 3.2 and 4.2; recomputed the disc reduction and the loop clause; traced section needs across both roadmaps and their third-party suppliers (no cycle); sampled 7.7, 7.9, 8.5 and the changed sentence of 8.4; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with five sorry warnings only. Four small corrections (variants list in 7.5, normal forms pointer in 7.6, untouched TauCeti.koszulBraiding, no stated order against pull request 7229 which conflicts); no format notes; previous review of the same head raised no finding.",
+  "text": "b6ed3c5cabf2960b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a97f99c3c3feba2267b2c43d9a15bd1a3b32ac0c",
+   "head": "ab6b182b29acde9a2e481067582011b7da7afbbf",
+   "findings": 3,
+   "lines": 19,
+   "folders": [
+    "KhovanovHomology"
+   ],
+   "corrections": true,
+   "onto": "04a0690e7ba3f4d1ebc7f214b8db390a35e71e5d"
+  }
+ }
+}
