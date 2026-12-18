@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocallyNilpotentDerivationsAndExponentialMaps~1",
+  "head": "b3cbc184dafcc715984058f2f34690a741e2923c",
+  "pr": 7212,
+  "folder": "LocallyNilpotentDerivationsAndExponentialMaps",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 7,
+  "format_notes": 3,
+  "notes": "Full review. Scope passes (commutative algebra; headline sources J. Algebra, PAMS, JAG, JPAA, JAA, Osaka J. Math.; no author overlap with kim-em). All 15 sampled targets checked against Kuroda, Crachiola-Makar-Limanov 2005, Crachiola 2006 (Koras-Russell and Danielewski), Sai Krishna and Saha; CML 2008, Crachiola 2009, Bhatwadekar-Gupta and Freudenburg unreadable (paywall), checked as quoted. Dependency check: 0 problems. Suggested.lean elaborates with only sorry warnings; 17 signatures compared with README. Probes: Koras-Russell, Danielewski and trdeg-one statements elaborate (R03); the Fin 1 cancellation variant closes by one exact (C01). Gate: one real form hit (undeclared backticked name, N01); bare import Mathlib not raised. Findings: R01 geometrically-factorial definition omits A factorial (Rees algebra counterexample); R02 additive-polynomial classification uncited (AdditivePolynomialsAndWoundUnipotentGroups 1.1); R03 statable headlines absent from Suggested.lean; R04 false Check in 3.2 (missing nontrivial).",
+  "text": "c4facafaa2476051",
+  "supplier_gaps": "add"
+ }
+}
