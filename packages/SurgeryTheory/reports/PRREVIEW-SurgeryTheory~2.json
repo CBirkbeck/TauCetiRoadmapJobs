@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SurgeryTheory~2",
+  "head": "2b7bc3cefefee15c75d6f1d3b3c0372916f05464",
+  "pr": 7227,
+  "folder": "SurgeryTheory",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 8,
+  "format_notes": 4,
+  "notes": "Full review. Seeded sample of 15 targets: Wall and Ranicki texts not legally readable (paywall or refused host), so their locators are listed as not verifiable; Kirby-Taylor (arXiv) and Haefliger-Poenaru (Numdam) checked (6 locators). Adversarial pass with computed values on every sampled target, headline and remarked target. 84 cross-roadmap section ids resolved on main and at #7153, 25 read. Dependency check: 45 roadmaps, 156 edges, 0 problems. Suggested.lean elaborates (sorry warnings only); #check of 15 declarations matched the README; one-tactic probes failed. Automatic-check hits reviewed: PR number (format note), sorry in three definitions (finding), roadmap-module import (format note), HomotopySpheres name (left to human reviewers). Findings: kink Euler-number change false in odd dimensions; corrected mu(xa) formula wrong for nonabelian pi; duplication of GeometricTopology 2.1 local flatness; sorried proofs inside definitions.",
+  "text": "e44cfed065dd89b9",
+  "supplier_gaps": "add"
+ }
+}
