@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HilbertModularSurfaces~13",
+  "head": "7db45d18e2f836f614d273c24e1c86d4874b1c75",
+  "pr": 7139,
+  "folder": "HilbertModularSurfaces",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 39 changed lines since 84200f8. Checked Convention 10, sections 5.1-5.2, the Layer 5 dependencies, the supplier table row and contract against EllipticSurfacesAndUniruledness Convention 4, 0.3, 1.2-1.4 (README and Suggested.lean), SchemeAndStackFoundations 5.9-5.10 and NeronModelsAndSemistableAbelianVarietiesPartII 6.1 on main; affected Convention 11, 4.6, 4.8 read. Adversarial table with computed values (12 rows), citation table (10 rows). Assaf et al. Table 1 checked at its locator; the seeded sample lies in untouched, unaffected text. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only. Same head as the previous review: its three small corrections and one format note stand.",
+  "text": "e48dea75d5a2de22",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7db45d18e2f836f614d273c24e1c86d4874b1c75",
+   "head": "d8b9ce3aa1995a5a251e5be7a08c341b66bd1f1b",
+   "findings": 3,
+   "lines": 28,
+   "folders": [
+    "HilbertModularSurfaces"
+   ],
+   "corrections": true,
+   "onto": "abf5e08d37b69282037a01e01cfb9fe7377497d1"
+  }
+ }
+}
