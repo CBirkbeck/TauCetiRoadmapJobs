@@ -177,3 +177,22 @@ status = "certified"
 accessed = "2026-12-11"
 version_note = "arXiv v1"
 cited_for = ["5.17"]
+
+[[source]]
+id = "Riou"
+authors = "Joël Riou"
+title = "Algebraic K-theory, A^1-homotopy and Riemann-Roch theorems"
+year = 2009
+doi = "10.1112/jtopol/jtq005"
+arxiv = "0907.2710v2"
+locator_scheme = "theorem"
+locator = "Theorem 0.2"
+url = "https://arxiv.org/abs/0907.2710v2"
+fetched_from = "https://arxiv.org/pdf/0907.2710v2"
+fetched_at = "2026-12-18T16:08:24Z"
+sha256 = "4cc98488dd7482a96af54c9f03ffd4a250022ba75aa4e1889e09343d937bfd8c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2"
+cited_for = ["6.9"]
