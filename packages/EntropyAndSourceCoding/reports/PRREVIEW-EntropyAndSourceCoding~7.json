@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropyAndSourceCoding~7",
+  "head": "a69fee5627ddefbf1206018f2d438267c27c551e",
+  "pr": 7099,
+  "folder": "EntropyAndSourceCoding",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 5 changed lines since 578e744: the new route sentence of 1.4 checked against the two pinned Tau Ceti theorems it names (a scratch proof of the inequality from them elaborates without sorry); previous C01 and C02 repaired, N01 carried; title and description checked against the head (47 insertions, one section, one declaration, nothing outside the two roadmap folders); automatic checks all passed; Suggested.lean elaborates with 16 sorry warnings only; depcheck 0 problems; clean trial merges with main and the other open revision. Seeded sample: only 1.4 falls in changed text and it has no locator.",
+  "text": "ba59c0bf29b5c874",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a69fee5627ddefbf1206018f2d438267c27c551e",
+   "head": "e54258b845f0072e29c57e1ae3b0aef0199ce2d5",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "EntropyAndSourceCoding"
+   ],
+   "corrections": true
+  }
+ }
+}
