@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HilbertCubeManifolds~1",
+  "head": "f0552b36f81e80d6acafb323e99f1022953fd8d0",
+  "pr": 7209,
+  "folder": "HilbertCubeManifolds",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 1.1-6.3 checked by computation; Toruńczyk 1980 (Fund. Math. 106, scan via EuDML) read for the locators of 2.2, 3.1, 5.1, 5.2; van Mill, Sakai, West 1977, Chapman and the Trans. AMS papers not readable. Suggested.lean elaborates with sorry warnings only; #check of all 18 signatures compared with the README; probes: the empty Q-manifold refutes the ANR theorem under the imported definition, the 1.2 corollary closes in one term, four absent headlines elaborate. Automatic checks: one form failure (imports of roadmap modules), real; dependency check clean (0 problems). Overlap: WhiteheadTorsionAndSCobordism shares Q-manifolds and Chapman's cell-like theorem.",
+  "text": "9eb55ff7eca37912",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Q-manifolds and Chapman's cell-like approximation theorem have a second owner in WhiteheadTorsionAndSCobordism",
+    "where": "WhiteheadTorsionAndSCobordism §§4.1–4.2 should cite this roadmap, not plan Q-manifolds",
+    "raised": "PRREVIEW-HilbertCubeManifolds~1"
+   }
+  ]
+ }
+}
