@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FusionArithmeticAndLifting"
+
+[[source]]
+id = "Ostrik03"
+authors = "Viktor Ostrik"
+title = "Fusion categories of rank 2"
+year = 2002
+arxiv = "math/0203255v1"
+locator_scheme = "theorem"
+locator = "Theorem 2.1"
+url = "https://arxiv.org/abs/math/0203255v1"
+fetched_from = "https://arxiv.org/pdf/math/0203255v1"
+fetched_at = "2026-12-18T10:36:57Z"
+sha256 = "c2de14642bc554ab02bf8430da1588c04b544ef6754cf2b8e3f3d79634711fb9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["2.5"]
