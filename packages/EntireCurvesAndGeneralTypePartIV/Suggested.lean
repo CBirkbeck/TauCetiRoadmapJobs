@@ -100,7 +100,7 @@ holomorphic disc `X : 𝔻 → S`, `|a| < 1` and `c ≠ 0`. -/
 inductive HasChain {N : ℕ} (S : Set (EuclideanSpace ℂ (Fin N))) (p : EuclideanSpace ℂ (Fin N)) :
     EuclideanSpace ℂ (Fin N) → ℝ → Prop
   | scalar (c : ℂ) (hc : c ≠ 0) : HasChain S p (c • p) 0
-  | step {L : ℝ} {X : ℂ → EuclideanSpace ℂ (Fin N)} (h : HasChain S p (X 0) L)
+  | disc {L : ℝ} {X : ℂ → EuclideanSpace ℂ (Fin N)} (h : HasChain S p (X 0) L)
       (hX : DifferentiableOn ℂ X (ball 0 1)) (hXS : ∀ z ∈ ball (0 : ℂ) 1, X z ∈ S)
       {a : ℂ} (ha : ‖a‖ < 1) {c : ℂ} (hc : c ≠ 0) :
       HasChain S p (c • X a) (L + Real.log ((1 + ‖a‖) / (1 - ‖a‖)))
