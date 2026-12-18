@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArakelovDegreesOnArithmeticGaussianGeometries"
+
+[[source]]
+id = "AAC26"
+authors = "Levent Alpöge; Andrew V. Sutherland (readable edition)"
+title = "Readable edition of the Alpöge–Anonymous–Claude Lean proofs, project 11-abc-roth-subspace-class-groups"
+year = 2026
+locator_scheme = "section"
+locator = "projects/11-abc-roth-subspace-class-groups/src/P/: files in Framework/ArakelovDegreeBounds/MapDegreeDefects and Framework/SubmoduleSystems/LatticeSystemsAndDegrees, and Framework/GaussianModels/StepRankIntegrals/ArithmeticGaussianGeometry.lean; the file names are given at each target of the brief"
+version_note = "Machine-written Lean 4 development over Mathlib, unrefereed, not a pinned library: GitHub repository AndrewVSutherland/alpoge-anon-claude at commit 91ea0fd (still the head on 2026-12-18), Apache-2.0 (NOTICE: original release Levent Alpöge, readable edition Andrew V. Sutherland). Same work and key as in ArithmeticGaussianGeometries, ArithmeticGaussianGeometriesPartII, LatticeSystemsWithRealScalingAndPlaces and EntropyProfilesAndGaussianModelsPartII. Fetched file: LatticeSystemsAndDegrees/ArakelovDegree.lean; the 30 other cited files were read through the service at the same commit, all exist there and none contains sorry or an axiom. No identifier or line of it is reused. Cited for definitions and proof routes. The source works on the mixed alphabet and for the realisations of an arithmetic Gaussian geometry; the brief widens the defect calculus to every saturated realisation and the line estimate to every integer column, and both are the roadmap's own."
+url = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/SubmoduleSystems/LatticeSystemsAndDegrees/ArakelovDegree.lean"
+fetched_from = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/SubmoduleSystems/LatticeSystemsAndDegrees/ArakelovDegree.lean"
+fetched_at = "2026-12-18T18:22:47Z"
+sha256 = "acf473e97c72ec589cadefd8bf7c9c51e3636b1ac454b32447266b7f5daa185e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["T1", "T2", "T3", "T4", "T5", "T6", "T7"]
