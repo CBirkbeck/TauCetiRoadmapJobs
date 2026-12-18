@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StochasticCalculus~21",
+  "head": "09cbac8b8f86b608c88e37729dd759e04c004012",
+  "pr": 6683,
+  "folder": "StochasticCalculus",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 29 changed lines since e96a68d. Checked: every added passage of §10.2 (martingale problem, time-dependent form, equivalence with weak SDE laws, well-posedness and strong Markov target, explosion counterexample) by computation; the new Needs line (one small correction: Layers 3 and 5 omitted); the two supplier citations and the MarkovProcesses consumer sentence resolved at this head; record comparison with the merge base (11 layers, no heading or declaration changed); the description against the head; previous review's two corrections repaired. Seeded sample: none of its sections is changed. Ethier-Kurtz Corollary 5.3.4 not readable (not verifiable). Automatic checks all passed; depcheck 0 problems; elaboration 41 sorry warnings only.",
+  "text": "8f674ffea70c178e",
+  "supplier_gaps": "add"
+ }
+}
