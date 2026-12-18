@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SemisimpleCentralDoubleQuotients~1",
+  "head": "4a01deda9b0801c6df977e63bb54da791359b2e3",
+  "pr": 6849,
+  "folder": "SemisimpleCentralDoubleQuotients",
+  "date": "2026-12-18",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "Full review. Scope check passed (Zhou arXiv:2403.02643v2; Crossref record J. Algebra 662 (2025) 832-851 read, published text not read). All 14 sampled targets checked against the arXiv text (14 locators) and recomputed; adversarial table with values; 22 supplier-citation rows resolved on main and at the open heads of HopfCentralQuotients and FiniteGroupDoubleSubcategories. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe and a scratch statement of the 3.2 obstruction elaborated at the pins. Findings: Gauss sum factor (2.4), target of the 2.2 isomorphism, no headline in Suggested.lean, centralizer theorems cited to sections that lack them, supplier over C used at general k, group double-owned with FiniteGroupDoubleSubcategories 4.3.",
+  "text": "8a02ca70b1e3503f",
+  "supplier_gaps": "add"
+ }
+}
