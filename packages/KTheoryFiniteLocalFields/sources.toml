@@ -37,3 +37,21 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-13"
 cited_for = ["3.1"]
+
+[[source]]
+id = "GeisserSurvey"
+authors = "Thomas Geisser"
+title = "Motivic cohomology, K-theory and topological cyclic homology"
+year = 2005
+venue = "Handbook of K-theory, Vol. 1, Springer, Berlin, 2005, Chapter II.1, pp. 193--234"
+doi = "10.1007/978-3-540-27855-9_6"
+locator_scheme = "section"
+locator = "§1.2.5; §§1.2.8–1.2.10"
+url = "https://www2.rikkyo.ac.jp/web/geisser/Handbook.pdf"
+fetched_from = "https://www2.rikkyo.ac.jp/web/geisser/Handbook.pdf"
+fetched_at = "2026-12-18T15:15:18Z"
+sha256 = "b4d98fdd7b029ba0f8ad60fae7d4a9409f28b46bbb3c846038d703eb3951d26d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["3.0a", "3.0b"]
