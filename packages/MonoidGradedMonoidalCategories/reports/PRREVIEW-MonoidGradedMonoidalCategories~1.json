@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MonoidGradedMonoidalCategories~1",
+  "head": "25846d1b2d3f93c57e3cafba42a90b143c005489",
+  "pr": 6884,
+  "folder": "MonoidGradedMonoidalCategories",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Scope passed (EGNO, AMS 2015). All nine sampled targets checked against EGNO (authors' final version) at Examples 2.3.6, 2.3.8, 2.5.2, 2.5.6, 2.10.14, Exercise 2.3.9, Remarks 2.6.2-2.6.3, Proposition 2.6.1; cocycle, unitor, normalization and gauge formulas recomputed. Pinned Tau Ceti opened: VecTwisted, MonoidalAut, Twisted/Basic, Twisted/Equivalence, FiniteSupport, Total (R01: uncited duplication). Scratch elaboration: monoidal instance on graded modules resolves at the Mathlib pin; four headline statements elaborate (R02); proofs for the admitted definition fields elaborate (R03). Three supplier citations resolved on main; dependency check 0 problems; one automatic check failed (sorry in definition bodies), real.",
+  "text": "1384ae84afd35605",
+  "supplier_gaps": "add"
+ }
+}
