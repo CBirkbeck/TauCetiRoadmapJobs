@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovGeometryAndAbelianHeights~37",
+  "head": "e8bfcafa84872229ba66ac3a0a7cbae5567a9203",
+  "pr": 6706,
+  "folder": "ArakelovGeometryAndAbelianHeights",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since f51d636; checked the pull request's title and description against the head (this folder's bullet, the sections not carried, the counts of sections, files and Suggested.lean files: all agree); scope check made in full; previous C01 (description) repaired, C02/N01/N02 carried on untouched text; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with no output; adversarial rows recomputed for 1.14; seeded sample not in changed text.",
+  "text": "4c0ad433b0a04092",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e8bfcafa84872229ba66ac3a0a7cbae5567a9203",
+   "head": "9f2dad633b759cb30ad562a08585e74e52032561",
+   "findings": 1,
+   "lines": 12,
+   "folders": [
+    "ArakelovGeometryAndAbelianHeights"
+   ],
+   "corrections": true,
+   "onto": "209d9b488aa929d47efc61b0a6926dafbbdd18a7"
+  },
+  "rewrote": {
+   "from": "886850047aa8146e",
+   "to": "4c0ad433b0a04092"
+  }
+ }
+}
