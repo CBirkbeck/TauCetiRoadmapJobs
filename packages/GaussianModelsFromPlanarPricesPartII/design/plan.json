@@ -1,0 +1,1479 @@
+{
+ "roadmap": "GaussianModelsFromPlanarPricesPartII",
+ "title": "Gaussian models from planar prices, part II",
+ "parent": "GaussianModelsFromPlanarPrices",
+ "summary": "Euclidean Gaussian functionals and Gaussian charts; the logarithmic limit of exponential transforms; a sandwich theorem for additive functionals between subadditive doubling functionals; the limit functional of a flat as a hyperfilter limit of contracted planar families, with renaming invariance and Gaussian charts; reading off L² filtrations from a realisation and the model clauses; step-label and product enlargements and independence; the layer-cake identity and the link with weighted type-class values; the realisation theorem for positively homogeneous flats; ℓ-adically smoothed values; the product-formula inequality for certificates; prime functionals, binary models, the binary model of a certificate and the existence of a binary model.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Euclidean Gaussian functionals and Gaussian charts",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "construction",
+     "name": "rayStep",
+     "statement": "For a realisation (M, U, K) of a tag functional N for (C, D) over a commutative ring R, r₀ ∈ D, γ : [0, ∞) → C and c, b ∈ ℝ, the step St(γ, c, b) is the greatest lower bound in Sub(1) of the subspaces Y_y = U(γ(y), c − y·b) + K(r₀, 0), y ≥ 0. It exists; K(r₀, 0) ⊆ St ⊆ Y_y for every y; St decreases in b and increases in c; rel(St, K(r₀, 0)) ≤ inf_y N(((r₀, 0)), ((γ(y), c − y·b)), (1)).",
+     "hypotheses": [
+      "R a commutative ring",
+      "(M, U, K) a realisation of N (RealisationOfMatrixRankFunctionals 8.3)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/Step.lean (the step of a ray and its bounds); TF/GaussianRealReal.lean"
+     },
+     "prerequisites": [
+      "roadmap:RealisationOfMatrixRankFunctionals §8.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.3"
+     ],
+     "api": [
+      {
+       "name": "bounds",
+       "role": "API",
+       "statement": "K(r₀, 0) ⊆ St(γ, c, b) ⊆ U(γ(y), c − y·b) + K(r₀, 0) for every y ≥ 0"
+      },
+      {
+       "name": "monotone",
+       "role": "API",
+       "statement": "St(γ, c, b) decreases in b and increases in c"
+      },
+      {
+       "name": "chernoff",
+       "role": "API",
+       "statement": "rel(St, K(r₀, 0)) ≤ inf over y ≥ 0 of N(((r₀, 0)), ((γ(y), c − y·b)), (1))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "points",
+       "kind": "degenerate",
+       "statement": "C, D points, N = ∫∫ rank(m_(y,x)) e^(x−y): members have rel e^(c − y·b); St = K(r₀, 0) for b > 0 and St = Y_0, of rel e^c, for b ≤ 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "IsEuclideanGaussianFunctional",
+     "statement": "A Euclidean Gaussian functional on a real inner product space E is a tag functional N for (E, E) over R with the exponential shift law, log-convex in the tag (position and height) of one extra column and of one extra row, with N(((ζ, 0)), ((ξ, 0)), (1)) = exp(‖ξ − ζ‖²/2). Then N(((ζ, d)), ((ξ, c)), (1)) = exp(c − d + ‖ξ − ζ‖²/2); pull-backs along affine isometric maps and the transposed functional N′(b, a, m) = N(−a, −b, mᵀ) are Euclidean Gaussian functionals; every one has a realisation.",
+     "hypotheses": [
+      "E a real inner product space",
+      "R a commutative ring"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TF/TagMatrixIccData.lean (the conditions, the pair value with heights, transposition)"
+     },
+     "prerequisites": [
+      "roadmap:RealisationOfMatrixRankFunctionals §7.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §7.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §7.6",
+      "roadmap:RealisationOfMatrixRankFunctionals §8.3"
+     ],
+     "api": [
+      {
+       "name": "pairWithHeights",
+       "role": "API",
+       "statement": "N(((ζ, d)), ((ξ, c)), (1)) = exp(c − d + ‖ξ − ζ‖²/2)"
+      },
+      {
+       "name": "comp",
+       "role": "API",
+       "statement": "pull-back along an affine map f : E′ → E with ‖f u − f u′‖ = ‖u − u′‖ is a Euclidean Gaussian functional on E′"
+      },
+      {
+       "name": "transpose",
+       "role": "API",
+       "statement": "N′(b, a, m) = N(−a, −b, mᵀ) is a Euclidean Gaussian functional"
+      },
+      {
+       "name": "realisation",
+       "role": "API",
+       "statement": "every Euclidean Gaussian functional has a realisation (RealisationOfMatrixRankFunctionals 8.3)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "heights",
+       "kind": "computation",
+       "statement": "N(((0, 0)), ((0, 1)), (1)) = e ≈ 2.718 and N(((0, 1)), ((0, 0)), (1)) = e^(−1): (iii) is asked at height 0 only"
+      },
+      {
+       "name": "zeroSpace",
+       "kind": "degenerate",
+       "statement": "on E = 0 the conditions are N(((0,0)),((0,0)),(1)) = 1 and log-convexity in heights"
+      },
+      {
+       "name": "normalisation",
+       "kind": "non-example",
+       "statement": "the pair value exp(‖ξ − ζ‖²) instead of exp(‖ξ − ζ‖²/2) would give variance 2‖ξ‖² in 1.3"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "rel_rayStep_eq_gaussianTail",
+     "statement": "Let N be a Euclidean Gaussian functional on E with a realisation (M, U, K), B = K(0, 0), St_b(ξ) = St(y ↦ y·ξ, 0, b). Then rel(St_b(ξ), B) = tail(‖ξ‖, b) = P(‖ξ‖Z ≥ b); rel(St_a(ξ) ∩ St_b(η), B) = γ_(p,q,r)(Q(a, b)) whenever p² = ‖ξ‖², pq = ⟨ξ, η⟩, q² + r² = ‖η‖²; and N(((0, 0)), ((ξ, β), (0, β′)), (1 1)) = E exp(max(‖ξ‖Z + β, β′)).",
+     "hypotheses": [
+      "N a Euclidean Gaussian functional on E",
+      "(M, U, K) a realisation of N"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TF/GaussianRealReal.lean (the three identities), TF/MeasureIdentity.lean, TF/TagMatrixIccData.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §8.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §8.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.3",
+      "roadmap:EntropyProfilesAndGaussianModels §10.1",
+      "mathlib:ProbabilityTheory.gaussianReal",
+      "mathlib:ProbabilityTheory.multivariateGaussian",
+      "mathlib:ProbabilityTheory.mgf_gaussianReal",
+      "mathlib:MeasureTheory.Measure.ext_of_complexMGF_eq",
+      "mathlib:ProbabilityTheory.eqOn_complexMGF_of_mgf"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "xiZero",
+       "kind": "degenerate",
+       "statement": "St_b(0) = A for b ≤ 0 and B for b > 0, rel = tail(0, b)"
+      },
+      {
+       "name": "chernoff",
+       "kind": "computation",
+       "statement": "‖ξ‖ = 1, b = 1: tail(1, 1) ≈ 0.1587 ≤ inf_y exp(−y + y²/2) = e^(−1/2) ≈ 0.6065"
+      },
+      {
+       "name": "twoRays",
+       "kind": "computation",
+       "statement": "orthonormal ξ, η at a = b = 0: 1/4; η = −ξ: 0; η = ξ: 1/2"
+      },
+      {
+       "name": "expMax",
+       "kind": "computation",
+       "statement": "ξ = 0 gives exp(max(β, β′)); ‖ξ‖ = 1, β = β′ = 0 gives 1/2 + e^(1/2)·P(Z ≤ 1) ≈ 1.887 ≥ e^(1/2)"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "IsGaussianChart",
+     "statement": "Maps pc_j : [0, ∞) → C, pr_j : [0, ∞) → D (j ∈ J) and a real J × J matrix Γ form a Gaussian chart for a tag functional N for (C, D) if there are q ∈ ℕ, ξ_j ∈ ℝ^q with ⟨ξ_j, ξ_j′⟩ = Γ_jj′ and a Euclidean Gaussian functional N′ on ℝ^q with N = N′ on all finite families of tags (pr_j(y), h), (pc_j(y), h), y ≥ 0, read at (y·ξ_j, h). For a chart with pc_j(0) = c₀, pr_j(0) = r₀: N(((r₀, d)), ((pc_j(y), c)), (1)) = exp(c − d + y²Γ_jj/2); in every realisation rel(St(pc_j, c, b), K(r₀, 0)) = e^c·tail(Γ_jj^(1/2), b) and rel(St(pc_j, 0, a) ∩ St(pc_j′, 0, b), K(r₀, 0)) = γ_(p,q,r)(Q(a, b)) whenever p² = Γ_jj, pq = Γ_jj′, q² + r² = Γ_j′j′.",
+     "hypotheses": [
+      "N a tag functional over R",
+      "a Gaussian chart with common base labels"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "TF/BelowKillAckMembershipKillData.lean, TF/GaussianRealReal.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §8.3",
+      "mathlib:EuclideanSpace"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "yZero",
+       "kind": "degenerate",
+       "statement": "y = 0 gives e^(c − d)"
+      },
+      {
+       "name": "oneRay",
+       "kind": "compatibility",
+       "statement": "a chart of one ray of a Euclidean Gaussian functional on ℝ^q, Γ_11 = ‖ξ‖², recovers 1.3(a)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Exponential transforms of bounded functions",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "tendsto_mul_log_expTransform",
+     "statement": "Let f : ℝ → ℝ be measurable, m > 0, 0 ≤ f ≤ m, m − f integrable on (−∞, 0), and e^(aβ)·f integrable with V(a) = ∫ a·e^(aβ)·f(β) dβ for every a > 0. Then V(a) > 0 and m·L·(log V(1/L) − log m) → ∫ (f(β) − m·[β < 0]) dβ as L → ∞ through the positive integers.",
+     "hypotheses": [
+      "f measurable",
+      "0 ≤ f ≤ m, m > 0",
+      "m − f integrable on (−∞, 0)",
+      "e^(aβ) f integrable for a > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/TendstoGtLog.lean"
+     },
+     "prerequisites": [
+      "mathlib:MeasureTheory.tendsto_integral_filter_of_dominated_convergence",
+      "mathlib:Real.log",
+      "mathlib:MeasureTheory.Integrable"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "step",
+       "kind": "computation",
+       "statement": "f = m·[β < c]: V(a) = m e^(ac), the expression equals m·c for every L, and ∫ (f − m[β<0]) = m·c"
+      },
+      {
+       "name": "integrabilityNeeded",
+       "kind": "non-example",
+       "statement": "f = (m/2)[β < 0]: m − f not integrable on (−∞,0) and the expression is −m L log 2 → −∞"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "A sandwich theorem for additive functionals",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "IsSubadditiveDoubling",
+     "statement": "On a commutative monoid M, q : M → ℝ is subadditive doubling if q(a + b) ≤ q(a) + q(b) and q(a + a) = 2q(a); a ≤_(q, c) b if q(a + u) ≤ q(b + u) + c for all u. Then q(0) = 0, q(n·a) = n·q(a), and ≤_(q, ·) is reflexive at 0, transitive with added constants, additive, translation invariant, and implies q(a) ≤ q(b) + c.",
+     "hypotheses": [
+      "M a commutative monoid"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "UL/GrothendieckAddGroupAddSubmonoid.lean"
+     },
+     "prerequisites": [
+      "mathlib:AddCommMonoid"
+     ],
+     "api": [
+      {
+       "name": "nsmul",
+       "role": "API",
+       "statement": "q(n·a) = n·q(a) for n ∈ ℕ"
+      },
+      {
+       "name": "calculus",
+       "role": "API",
+       "statement": "reflexivity, transitivity, additivity and translation invariance of ≤_(q, c)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "nat",
+       "kind": "characterisation",
+       "statement": "on ℕ every subadditive doubling q is linear"
+      },
+      {
+       "name": "max",
+       "kind": "computation",
+       "statement": "q = max on ℕ² is subadditive doubling, not additive; (1,1) ≤_(q,1) 0 with no smaller c"
+      },
+      {
+       "name": "doublingNeeded",
+       "kind": "non-example",
+       "statement": "q(n) = min(n, 1) on ℕ is subadditive with q(2) = 1 ≠ 2"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "exists_addMonoidHom_between",
+     "statement": "Let w_ℓ > 0 (ℓ ∈ L finite), q_ℓ subadditive doubling on M, B a submonoid of M × ℝ with t ≤ Σ w_ℓ q_ℓ(x) on B, and for every a some d, r with (d, (Σ w_ℓ) r) ∈ B, q_ℓ(d) ≤ r and d ≤_(ℓ,0) a for all ℓ. Then there are additive Δ_ℓ : M → ℝ with a ≤_(ℓ, c) b ⇒ Δ_ℓ(a) ≤ Δ_ℓ(b) + c, and t ≤ Σ w_ℓ Δ_ℓ(x) on B.",
+     "hypotheses": [
+      "L finite, w_ℓ > 0",
+      "q_ℓ subadditive doubling",
+      "(H1) the bound on B",
+      "(H2) lower elements in B"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "UL/AddSubmonoid.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "mathlib:Algebra.GrothendieckAddGroup",
+      "mathlib:exists_extension_of_le_sublinear",
+      "mathlib:AddMonoidHom"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nat",
+       "kind": "characterisation",
+       "statement": "on ℕ the conclusion forces Δ_ℓ = q_ℓ"
+      },
+      {
+       "name": "max",
+       "kind": "computation",
+       "statement": "ℕ², q = max, B generated by ((1,0),1/2), ((0,1),1/2): Δ(a) = (a₁ + a₂)/2 is the unique solution"
+      },
+      {
+       "name": "H1needed",
+       "kind": "non-example",
+       "statement": "ℕ, q(n) = n, B generated by (1, 2): (H2) holds, (H1) fails, conclusion impossible"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The limit functional of a flat",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "exists_tagFunctional_of_contractions",
+     "statement": "For a flat F over a field K, an ultrafilter 𝒰 on Σ, s > 0 and planar tensor families u_c(σ), t_r(σ) over finite A(σ) whose leg positions tend to 0 along 𝒰 and whose pair contractions at height s have e_s bounded on a member of 𝒰, there is a tag functional N for (C, D) over K with the shift law whose values are the 𝒰-limits of e_s of the contractions at height s with rows t_(r_k)(σ) lowered by s·h_k, columns u_(c_i)(σ) raised by s·h_i and matrix m.",
+     "hypotheses": [
+      "F a flat over a field K",
+      "leg positions → 0 along 𝒰",
+      "pair contractions bounded"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PT/ComapSubmodule.lean, PT/ScalarColumnImage2.lean (the limit and its laws); PT/RecLoc.lean, PT/ExpIdentity.lean (the finite-stage inequalities)"
+     },
+     "prerequisites": [
+      "roadmap:GaussianModelsFromPlanarPrices §3.4",
+      "roadmap:GaussianModelsFromPlanarPrices §7.4",
+      "roadmap:GaussianModelsFromPlanarPrices §8.1",
+      "roadmap:GaussianModelsFromPlanarPrices §8.2",
+      "roadmap:GaussianModelsFromPlanarPrices §8.3",
+      "roadmap:GaussianModelsFromPlanarPrices §8.4",
+      "roadmap:GaussianModelsFromPlanarPrices §8.5",
+      "roadmap:GaussianModelsFromPlanarPrices §8.6",
+      "roadmap:RealisationOfMatrixRankFunctionals §7.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §7.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §7.4",
+      "roadmap:RealisationOfMatrixRankFunctionals §7.6",
+      "mathlib:Ultrafilter"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "trivial families over a one-point set: N((h′),(h),(1)) = e^(h − h′)"
+      },
+      {
+       "name": "boundedNeeded",
+       "kind": "non-example",
+       "statement": "constants → ∞ give unbounded values and no limit"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "isEuclideanGaussianFunctional_productFamilyLimit",
+     "statement": "For a flat F over K and integers n_r(j) with log n_r(j)/2^j → ρ_r > 0, the hyperfilter limits of e_1 of the contractions at height 1 of the product families P_j(ζ_k) (rows, lowered by h_k) and P_j(ξ_i) (columns, raised by h_i) of base 9.5 form a Euclidean Gaussian functional on ℝ^q.",
+     "hypotheses": [
+      "F a flat over a field K",
+      "log n_r(j)/2^j → ρ_r > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FE/TendstoBound.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:4.1",
+      "roadmap:GaussianModelsFromPlanarPrices §8.2",
+      "roadmap:GaussianModelsFromPlanarPrices §8.3",
+      "roadmap:GaussianModelsFromPlanarPrices §8.6",
+      "roadmap:GaussianModelsFromPlanarPrices §9.5",
+      "mathlib:Filter.hyperfilter",
+      "mathlib:Nat.hyperfilter_le_atTop"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equal",
+       "kind": "degenerate",
+       "statement": "equal positions and heights give 1"
+      },
+      {
+       "name": "normalisation",
+       "kind": "computation",
+       "statement": "q = 1, ξ − ζ = 1: limit e^(1/2) ≈ 1.6487, as base 9.5 computes"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "exists_isFlatLimitFunctional",
+     "statement": "A tag functional r for (paths, paths) over K is a limit functional of a flat F over K if for every finite I and tags with labels satisfying Q_I, e_1 of the contraction at height 1 of the families at stage j of the labels (rows lowered, columns raised by the heights) with matrix m tends to r(b, a, m) along the hyperfilter in j. Every flat over K has a limit functional with the exponential shift law; it is determined by F on labels satisfying some Q_I.",
+     "hypotheses": [
+      "F a flat over a field K"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FE/TagKroneckerMap.lean, PT/UltrafilterRec.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:GaussianModelsFromPlanarPrices §7.4",
+      "roadmap:GaussianModelsFromPlanarPrices §8.1",
+      "roadmap:GaussianModelsFromPlanarPrices §8.5",
+      "roadmap:GaussianModelsFromPlanarPrices §9.1",
+      "roadmap:GaussianModelsFromPlanarPrices §9.2",
+      "roadmap:GaussianModelsFromPlanarPrices §9.3",
+      "roadmap:GaussianModelsFromPlanarPrices §9.4",
+      "roadmap:RealisationOfMatrixRankFunctionals §7.4",
+      "roadmap:EntropyProfilesAndGaussianModels §4.3",
+      "mathlib:Filter.hyperfilter",
+      "mathlib:Ultrafilter"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero",
+       "kind": "computation",
+       "statement": "r(((zero, 0)), ((zero, 0)), (1)) = 1, from the trivial families over the samples"
+      },
+      {
+       "name": "heights",
+       "kind": "computation",
+       "statement": "r(((zero, d)), ((zero, c)), (1)) = e^(c − d)"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "isFlatLimitFunctional_hasCharts",
+     "statement": "A tag functional r for (paths, paths) has (D) if it is invariant under transport of all nonnegative labels by one renaming; for nonnegative x₀, x₁ on a common chain over I the maps y ↦ x_j·y form a Gaussian chart with Γ = (⟨x_j, x_j′⟩_I); for x on I, x′ on I′ disjoint with Q_I(x), Q_I′(x′) the maps y ↦ x·y, x′·y, (x + x′)·y form a Gaussian chart with Γ = ((α,0,α),(0,β,β),(α,β,α+β)), α = ‖x‖², β = ‖x′‖². Every limit functional of a flat over K has (D).",
+     "hypotheses": [
+      "r a limit functional of a flat over K"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FE/TagMove.lean, FE/HyperfilterLeAtTopFinSumFinEquiv.lean, FE/TendstoBound.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:4.2",
+      "target:4.3",
+      "roadmap:GaussianModelsFromPlanarPrices §7.4",
+      "roadmap:GaussianModelsFromPlanarPrices §8.1",
+      "roadmap:GaussianModelsFromPlanarPrices §8.2",
+      "roadmap:GaussianModelsFromPlanarPrices §8.5",
+      "roadmap:GaussianModelsFromPlanarPrices §9.1",
+      "roadmap:GaussianModelsFromPlanarPrices §9.2",
+      "roadmap:GaussianModelsFromPlanarPrices §9.3",
+      "roadmap:GaussianModelsFromPlanarPrices §9.4",
+      "roadmap:GaussianModelsFromPlanarPrices §9.5",
+      "roadmap:EntropyProfilesAndGaussianModels §1.3",
+      "roadmap:EntropyProfilesAndGaussianModels §2.1",
+      "roadmap:EntropyProfilesAndGaussianModels §4.4",
+      "roadmap:EntropyProfilesAndGaussianModels §5.3",
+      "roadmap:EntropyProfilesAndGaussianModels §5.4",
+      "roadmap:EntropyProfilesAndGaussianModels §5.5",
+      "roadmap:EntropyProfilesAndGaussianModels §5.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pairValue",
+       "kind": "computation",
+       "statement": "x₀ = x₁ = F(π_({0})): r(((zero,0)),((x,0)),(1)) = exp(log 2/2) ≈ 1.414"
+      },
+      {
+       "name": "exactStage",
+       "kind": "computation",
+       "statement": "for x₀ = x₁ = x the stage-j pair value is Σ_r ((1 + 0)^(1/2) − 1)/2·log n_r = 0, e_1 = 1"
+      },
+      {
+       "name": "addZero",
+       "kind": "degenerate",
+       "statement": "x′ = zero: β = 0 and x + zero = x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Reading filtrations off a realisation",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "construction",
+     "name": "readingData",
+     "statement": "For a tag functional r for (paths, paths) over R with the shift law and (D) and a realisation (M, U, K), with B = K(zero, 0) and A = U(zero, 0) + B: rel(A, B) = 1, N = A/B is a mass-one system over R with read maps, and for every nonnegative filtration x, b ↦ read_1(St(y ↦ x·y, 0, b)) is an L² filtration Θx of N with step ranks tail(‖x‖, b); Θx = const_0 for other paths, and Θ(zero) = const_0.",
+     "hypotheses": [
+      "R a commutative ring",
+      "r with the shift law and (D)",
+      "(M, U, K) a realisation of r"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/AevalIff.lean, GM/GramRead.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "roadmap:RealisationOfMatrixRankFunctionals §4.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.3",
+      "roadmap:EntropyProfilesAndGaussianModels §4.3",
+      "roadmap:EntropyProfilesAndGaussianModels §5.4",
+      "roadmap:EntropyProfilesAndGaussianModels §5.5"
+     ],
+     "api": [
+      {
+       "name": "massOne",
+       "role": "API",
+       "statement": "rel(A, B) = 1 and N has mass 1"
+      },
+      {
+       "name": "stepRank",
+       "role": "API",
+       "statement": "rank (Θx)_b = tail(‖x‖, b)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "gaussianSteps",
+       "kind": "computation",
+       "statement": "x = F(π_({0})), ‖x‖² = log 2: rank at level 0 is 1/2, at level (log 2)^(1/2) ≈ 0.833 is ≈ 0.1587"
+      },
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "Θ(zero) = const_0, ranks tail(0, b)"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "readingData_modelClauses",
+     "statement": "The model clauses for a mass-one system M over R and a map Θ from paths to L² filtrations of M, asked for nonnegative filtrations only: (move) ranks of column spans of steps are invariant under renamings g ∈ 𝒢; (normal) Θ has the Gaussian chain law (EntropyProfilesAndGaussianModels 10.1); (add) Θ(x + x′) = Θx ∗ Θx′ for x on I and x′ on I′ disjoint; (prod) for disjoint finite I, I′ the steps of nonnegative filtrations on I and on I′ form independent families (ContinuousRankLatticesAndFiltrations 13.3). The step map Θ of the reading data satisfies (move), (normal) and (add).",
+     "hypotheses": [
+      "as in 5.1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/AevalIff.lean, GM/GramRead.lean; GM/BinaryGaussianModel.lean (the clauses)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:5.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §1.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §2.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §3.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §4.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §8.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §13.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §7.2",
+      "roadmap:EntropyProfilesAndGaussianModels §10.1",
+      "roadmap:EntropyProfilesAndGaussianModels §10.2"
+     ],
+     "api": [
+      {
+       "name": "modelClauses",
+       "role": "definition",
+       "statement": "the clauses (move), (normal), (add) and (prod) for (M, Θ), on nonnegative filtrations only"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constZero",
+       "kind": "non-example",
+       "statement": "Θ = const_0 on every path satisfies (move) and (add) but fails (normal) at x = F(π_({0})): rank 1 at level 0 instead of tail(‖x‖, 0) = 1/2"
+      },
+      {
+       "name": "nonnegativePairs",
+       "kind": "computation",
+       "statement": "nonnegative filtrations on a common chain have ⟨x, x′⟩_I ≥ 0, so rank((Θx)_0 ∩ (Θx′)_0) ≥ 1/4, and above 1/4 when both norms are positive, since the last times and the last gap of the chain are then positive; 1/4 occurs for filtrations on disjoint coordinates (6.4)"
+      },
+      {
+       "name": "addZero",
+       "kind": "degenerate",
+       "statement": "Θx ∗ const_0 = Θx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Enlargements and independence on disjoint coordinates",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "IsStepLabelEnlargement",
+     "statement": "Domination of labels; a step-label enlargement of r over a finite I: sets C, D, a tag functional r′ for (C, D) with the shift law, maps pc, pr from paths with c₀ = pc(zero), r₀* = pr(zero), and labels u(x, b), τ(x, b) with (agree), (source), (target), (column layer cake) and (row layer cake).",
+     "hypotheses": [
+      "r over R with the shift law and (D)",
+      "I finite"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/AevalIff.lean, TF/BelowKillAckMembershipKillData.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §7.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §7.6",
+      "roadmap:EntropyProfilesAndGaussianModels §4.1",
+      "roadmap:EntropyProfilesAndGaussianModels §5.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "emptyI",
+       "kind": "degenerate",
+       "statement": "I = ∅: (source), (target) vacuous; with ι empty the column layer cake reads card ρ = card ρ"
+      },
+      {
+       "name": "sourceAtZero",
+       "kind": "computation",
+       "statement": "at y = 0 and b ≤ 0 the base value of u(x, b) lies in [tail(‖x‖, b), 1] ⊆ [1/2, 1]"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "IsProductEnlargement",
+     "statement": "A product enlargement of r over disjoint finite I, I′: enlargements 𝔄 over I and 𝔅 over I′ and a tag functional r″ on the products with the shift law, with (mul) for Kronecker products, (agree) with r at x + x′, and the dominations.",
+     "hypotheses": [
+      "r over R with the shift law and (D)",
+      "I, I′ disjoint finite"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/AevalIff.lean, GM/AevalIff2.lean"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "mathlib:Matrix.kroneckerMap"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "emptySide",
+       "kind": "degenerate",
+       "statement": "I′ = ∅ recovers the enlargement over I through (agree)"
+      },
+      {
+       "name": "mulOneEntry",
+       "kind": "computation",
+       "statement": "1 × 1 matrices: r″ multiplies the two pair values, 1 at zero labels"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "exists_isProductEnlargement",
+     "statement": "Let F be a positively homogeneous flat over ℚ and r a limit functional of F with the shift law, I, I′ disjoint finite sets (I′ possibly empty). Then r has a product enlargement over (I, I′).",
+     "hypotheses": [
+      "F positively homogeneous flat over ℚ",
+      "r a limit functional of F with the shift law"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PT/HFExistsFlat.lean, PT/Target.lean, PT/DualNumberFilterCondition.lean, PT/UltrafilterRec.lean, PT/ElimDistinctLeP.lean, PT/CardElim.lean, PT/AdjoinIdentity.lean, PT/FlatEvaluationAsymptotics.lean, PT/CardLeN.lean, CH/ExistsFlat.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.3",
+      "target:4.4",
+      "roadmap:GaussianModelsFromPlanarPrices §3.3",
+      "roadmap:GaussianModelsFromPlanarPrices §8.1",
+      "roadmap:GaussianModelsFromPlanarPrices §8.2",
+      "roadmap:GaussianModelsFromPlanarPrices §8.3",
+      "roadmap:GaussianModelsFromPlanarPrices §8.4",
+      "roadmap:GaussianModelsFromPlanarPrices §8.5",
+      "roadmap:GaussianModelsFromPlanarPrices §8.6",
+      "roadmap:GaussianModelsFromPlanarPrices §9.2",
+      "roadmap:GaussianModelsFromPlanarPrices §9.3",
+      "roadmap:GaussianModelsFromPlanarPrices §9.4",
+      "roadmap:GaussianModelsFromPlanarPrices §9.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "count",
+       "kind": "computation",
+       "statement": "‖x‖ = 1, b = 0, Ξ = 4: ⌊e^8/4⌋ = 745 copies"
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "independent_steps_of_productEnlargements",
+     "statement": "Let (M, U, K) be a realisation of r with reading data (N, Θ), and suppose r has product enlargements over every pair of disjoint finite sets. Then Θ satisfies (prod) (5.2): the steps of nonnegative filtrations on I and on I′ (disjoint) are independent families.",
+     "hypotheses": [
+      "r over R with the shift law and (D)",
+      "product enlargements over all disjoint pairs"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/InfiniteExistsNotMemFinset.lean, GM/SubSumMatrixCases.lean, GM/SingleIdentityCondition.lean, GM/AevalIff2.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:6.1",
+      "target:6.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §4.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §8.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §13.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "massOne",
+       "kind": "compatibility",
+       "statement": "independence forces mass 0 or 1; N has mass 1"
+      },
+      {
+       "name": "oneCoordinate",
+       "kind": "computation",
+       "statement": "rank((Θx)_0 ∩ (Θx′)_0) = 1/2·1/2 = 1/4 for positive norms"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "The exponential transform of column systems and the link",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "tagValue_eq_integral_columnRank",
+     "statement": "With r(s; a) = r(one row (zero, 0) per row; columns (x_i·a, a·β_i); v): if r has a step-label enlargement over I and s is Q_I-admissible, then for f(β) = rank Σ_i v_i·(Θx_i)_(β − β_i), e^(aβ)·f is integrable and r(s; a) = ∫ a·e^(aβ)·f(β) dβ for every a > 0.",
+     "hypotheses": [
+      "r over R with the shift law and (D)",
+      "a realisation with reading data (N, Θ)",
+      "a step-label enlargement over I",
+      "s Q_I-admissible"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/Step.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:5.1",
+      "target:6.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §1.3",
+      "roadmap:RealisationOfMatrixRankFunctionals §4.2",
+      "roadmap:RealisationOfMatrixRankFunctionals §8.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:EntropyProfilesAndGaussianModels §8.1",
+      "roadmap:EntropyProfilesAndGaussianModels §9.1",
+      "roadmap:EntropyProfilesAndGaussianModels §9.2",
+      "mathlib:ProbabilityTheory.measure_ge_le_exp_mul_mgf",
+      "mathlib:ProbabilityTheory.mgf_gaussianReal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "computation",
+       "statement": "s = Id(zero, (β)): both sides e^(aβ)"
+      },
+      {
+       "name": "noRows",
+       "kind": "degenerate",
+       "statement": "ρ empty: both sides 0"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "tendsto_mul_log_tagValue",
+     "statement": "Under 7.1, for s with nonempty rows ρ, card ρ·L·(log r(s; 1/L) − log card ρ) → icr_Θ(s) as L → ∞ through the positive integers.",
+     "hypotheses": [
+      "as in 7.1",
+      "ρ nonempty"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/TendstoGtCard.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:7.1",
+      "roadmap:EntropyProfilesAndGaussianModels §9.1",
+      "roadmap:EntropyProfilesAndGaussianModels §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "computation",
+       "statement": "Id(zero, (β)): icr = β and the expression is β for every L"
+      },
+      {
+       "name": "pairTest",
+       "kind": "compatibility",
+       "statement": "T(x, x, 0): the limit is E(‖x‖Z) = 0 = ϑ + G(0, ϑ) at ϑ = 0"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "tendsto_encodedValue",
+     "statement": "For a positively homogeneous flat F over ℚ, a limit functional r of F and a column system s with the unit-column condition, ρ nonempty and labels nonnegative filtrations on I jumping only at E: r(s; 1/L) > 0 and Ψ(T_(s,j), wt_(s,j)) − L·log(#samples of I at stage j) → L·log r(s; 1/L) along the hyperfilter in j, Ψ for the leg valuation of F at y_(j,L).",
+     "hypotheses": [
+      "F positively homogeneous flat over ℚ",
+      "r a limit functional of F",
+      "s with unit columns, ρ nonempty, labels jumping only at E"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FE/Local.lean, FE/TagMove.lean, FE/FlatEvaluationComparison.lean"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "roadmap:GaussianModelsFromPlanarPrices §7.1",
+      "roadmap:GaussianModelsFromPlanarPrices §7.2",
+      "roadmap:GaussianModelsFromPlanarPrices §7.4",
+      "roadmap:GaussianModelsFromPlanarPrices §8.1",
+      "roadmap:GaussianModelsFromPlanarPrices §8.3",
+      "roadmap:GaussianModelsFromPlanarPrices §8.6",
+      "roadmap:GaussianModelsFromPlanarPrices §9.1",
+      "roadmap:GaussianModelsFromPlanarPrices §9.2",
+      "mathlib:Filter.hyperfilter"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "emptyI",
+       "kind": "computation",
+       "statement": "s = Id(zero, (β)), I = ∅: one sample, Ψ = β = L·log r(s; 1/L)"
+      },
+      {
+       "name": "sampleCount",
+       "kind": "computation",
+       "statement": "I = {0}, j = 1: 2 samples, correction L·log 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Realisations of flats",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "IsFlatRealisation",
+     "statement": "A realisation of a flat F over ℚ is (M, Θ): M a mass-one system over ℚ, Θ from paths to L² filtrations of M with the model clauses (move), (normal), (add), (prod) of 5.2, and (link): card ρ·(Ψ(T_(s,j), wt_(s,j)) − L·(log card ρ + log #samples)) → icr_Θ(s) along atTop.curry hyperfilter on (L, j), for admissible s.",
+     "hypotheses": [
+      "F a flat over ℚ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FE/Local.lean"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:7.3",
+      "roadmap:GaussianModelsFromPlanarPrices §7.1",
+      "roadmap:GaussianModelsFromPlanarPrices §7.2",
+      "roadmap:GaussianModelsFromPlanarPrices §9.1",
+      "roadmap:GaussianModelsFromPlanarPrices §9.2",
+      "roadmap:EntropyProfilesAndGaussianModels §8.1",
+      "roadmap:EntropyProfilesAndGaussianModels §9.1",
+      "mathlib:Filter.curry",
+      "mathlib:Filter.hyperfilter"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "emptyRows",
+       "kind": "degenerate",
+       "statement": "ρ empty: both sides 0"
+      },
+      {
+       "name": "filter",
+       "kind": "characterisation",
+       "statement": "the curried filter is finer than the product filter (Filter.curry_le_prod)"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "exists_isFlatRealisation",
+     "statement": "Every positively homogeneous flat over ℚ has a realisation.",
+     "hypotheses": [
+      "F positively homogeneous flat over ℚ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FE/MoveHcolsMatrix.lean"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "target:4.4",
+      "target:5.1",
+      "target:5.2",
+      "target:6.3",
+      "target:6.4",
+      "target:7.2",
+      "target:7.3",
+      "target:8.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §8.3",
+      "mathlib:Filter.eventually_curry_iff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "massOne",
+       "kind": "computation",
+       "statement": "the mass is r(((zero,0)),((zero,0)),(1)) = 1"
+      },
+      {
+       "name": "steps",
+       "kind": "computation",
+       "statement": "steps of Θ(F(π_({0}))) have rank 1/2 at level 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "ℓ-adically smoothed values",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "smoothedValue",
+     "statement": "For a tensor valuation val over ℚ, a prime ℓ, G > 0 and y : V → P: soft_ℓ(T) = inf over decompositions T = Σ t_j (nonzero, same format) with integers m_j, padicNorm ℓ of every value of t_j ≤ ℓ^(−m_j), of G·log Σ exp((val(t_j; y) − m_j)/G); reg_ℓ(T) = inf_n soft_ℓ(T^⊗n)/n; equality products Z = ⊗ Δ_(S_i)(n_i + 1); smoothed_ℓ(T) = inf_Z reg_ℓ(T ⊗ Z) − val(Z; y). Scalars shift by v_ℓ; −ν_ℓ(T) ≤ soft, reg ≤ val(T; y) − ν_ℓ(T); integer restrictions and Kronecker products are respected.",
+     "hypotheses": [
+      "val a tensor valuation over ℚ",
+      "ℓ prime",
+      "G > 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PV/SInfIntegral.lean"
+     },
+     "prerequisites": [
+      "roadmap:GaussianModelsFromPlanarPrices §1.1",
+      "roadmap:GaussianModelsFromPlanarPrices §2.1",
+      "roadmap:GaussianModelsFromPlanarPrices §2.3",
+      "mathlib:padicNorm",
+      "mathlib:padicValRat",
+      "mathlib:padicValRat.mul",
+      "mathlib:Nat.Prime"
+     ],
+     "api": [
+      {
+       "name": "scalar",
+       "role": "API",
+       "statement": "soft_ℓ(cT) = soft_ℓ(T) − v_ℓ(c), likewise reg and smoothed"
+      },
+      {
+       "name": "bounds",
+       "role": "API",
+       "statement": "−ν_ℓ(T) ≤ soft_ℓ(T) ≤ val(T; y) − ν_ℓ(T), likewise reg"
+      },
+      {
+       "name": "mono",
+       "role": "API",
+       "statement": "integer restrictions do not raise soft, reg, smoothed"
+      },
+      {
+       "name": "sub",
+       "role": "API",
+       "statement": "soft, reg, smoothed are subadditive under ⊗"
+      }
+     ],
+     "tests": [
+      {
+       "name": "scalars",
+       "kind": "computation",
+       "statement": "T = (n): soft_ℓ = reg_ℓ = −v_ℓ(n); soft_ℓ((ℓ)) = −1, not −log ℓ"
+      },
+      {
+       "name": "noHelp",
+       "kind": "computation",
+       "statement": "T = (2), ℓ = 2: 2 = 1 + 1 gives G·log 2 > −1"
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "smoothedValue_bounds",
+     "statement": "If val(Z; y) ≤ reg_ℓ(Z) for every equality product Z on V, then for nonzero T: soft, reg and smoothed are finite and smoothed_ℓ(T) ≥ −ν_ℓ(T); smoothed_ℓ(T) ≤ val(T; y) for integral T; smoothed_ℓ(ℓT) = smoothed_ℓ(T) − 1.",
+     "hypotheses": [
+      "val(Z; y) ≤ reg_ℓ(Z) for every equality product Z"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PV/SInfIntegral.lean, PV/VleftIdentityLeRfl2.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "roadmap:GaussianModelsFromPlanarPrices §1.1",
+      "roadmap:GaussianModelsFromPlanarPrices §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scalars",
+       "kind": "computation",
+       "statement": "smoothed_ℓ((n)) = −v_ℓ(n): n = 12, ℓ = 2 gives −2, and (24) gives −3"
+      },
+      {
+       "name": "integralityNeeded",
+       "kind": "non-example",
+       "statement": "T = (1/ℓ): smoothed = 1 > 0 = val"
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "smoothedValue_isLegValuation",
+     "statement": "If δ(y) ≤ G and val(Z; y) ≤ reg_ℓ(Z) for every equality product Z, then T ↦ smoothed_ℓ(T) is a leg valuation on V with w = G and w_S = δ(y|_S).",
+     "hypotheses": [
+      "δ(y) ≤ G",
+      "val(Z; y) ≤ reg_ℓ(Z) for every equality product Z"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PV/VleftIdentityLeRfl.lean, PV/VleftIdentityLeRfl2.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.2",
+      "roadmap:GaussianModelsFromPlanarPrices §2.3",
+      "roadmap:GaussianModelsFromPlanarPrices §7.1",
+      "mathlib:Subadditive.lim"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Gbound",
+       "kind": "computation",
+       "statement": "two points at distance 1, a flat: δ = W = 1, so G ≥ 1"
+      },
+      {
+       "name": "eqOnePoint",
+       "kind": "degenerate",
+       "statement": "all labels equal: smoothed(T ⊗ Δ_S(M)) = smoothed(T) = −v_ℓ(n) for T = (n)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "The product-formula inequality",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "definition",
+     "name": "SpreadsAt",
+     "statement": "The copy of T over a finite nonempty B with shifts k : B → ℝ² has legs V × B, value T(x) when all copies of each leg agree; a flat G′ spreads (T; y) at rate c if G′(T; y) + c·W(k) ≤ G′(copy; (v, b) ↦ y_v + k_b) for all B, k; Spr(T, y, f₀, c) for all flats with G′(T; y) ≥ f₀. Every flat spreads at rate 0; spreading is monotone in the rate.",
+     "hypotheses": [
+      "flats over ℚ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "CH/EquivPermRangeChainData.lean, PV/LogCard.lean"
+     },
+     "prerequisites": [
+      "roadmap:GaussianModelsFromPlanarPrices §1.1",
+      "roadmap:GaussianModelsFromPlanarPrices §2.1",
+      "roadmap:GaussianModelsFromPlanarPrices §3.1",
+      "roadmap:GaussianModelsFromPlanarPrices §4.2",
+      "roadmap:GaussianModelsFromPlanarPrices §4.3"
+     ],
+     "api": [
+      {
+       "name": "rateZero",
+       "role": "API",
+       "statement": "every flat spreads every labelled tensor at rate 0"
+      },
+      {
+       "name": "monotone",
+       "role": "API",
+       "statement": "spreading at rate c implies rate c′ ≤ c"
+      }
+     ],
+     "tests": [
+      {
+       "name": "oneLeg",
+       "kind": "computation",
+       "statement": "one-leg all-ones tensor with q letters spreads at rate log q and no larger"
+      },
+      {
+       "name": "onePoint",
+       "kind": "degenerate",
+       "statement": "one-point B: W(k) = 0, every rate"
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "value_le_regValue_of_isFlatCertificate",
+     "statement": "For a Liouville flat certificate (𝒦, F), V nonempty, y : V → ℝ², ℓ prime and G > 0 with W(y) ≤ G: F(Z; y) ≤ reg_ℓ(Z) for every equality product Z on V; so 9.2 and 9.3 apply to F at y.",
+     "hypotheses": [
+      "(𝒦, F) a Liouville flat certificate",
+      "W(y) ≤ G"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PV/VleftIdentityLeRfl.lean, PV/PosNode.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "roadmap:GaussianModelsFromPlanarPrices §2.3",
+      "roadmap:GaussianModelsFromPlanarPrices §3.1",
+      "roadmap:GaussianModelsFromPlanarPrices §3.2",
+      "roadmap:GaussianModelsFromPlanarPrices §4.3",
+      "roadmap:GaussianModelsFromPlanarPrices §6.1",
+      "roadmap:GaussianModelsFromPlanarPrices §6.2",
+      "roadmap:GaussianModelsFromPlanarPrices §6.3",
+      "roadmap:GaussianModelsFromPlanarPrices §8.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "degenerate",
+       "statement": "y constant: F(Z) = 0 ≤ reg_ℓ(Z), reg ≥ −ν = 0"
+      },
+      {
+       "name": "label",
+       "kind": "computation",
+       "statement": "Z = Δ_V(2) at distance 1: F(Z) = log 2, attained by the one-term decomposition"
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "sum_log_mul_sub_smoothedValue_le",
+     "statement": "For a Liouville flat certificate (𝒦, F), a nonzero integral T with labels y, a leg t, A ⊇ letters carried at nonzero values, ε₀ > 0, j ≥ 0, h, G > 0 with W(y) ≤ G, Spr(T, y, F(T; y) − ε₀, log card A − j) and every slice Σ_(x_t = a) |T(x)| ≤ e^h: Σ_(ℓ ∈ S) log ℓ·(F(T; y) − smoothed_ℓ(T)) ≤ h + j for every finite set S of primes.",
+     "hypotheses": [
+      "(𝒦, F) a Liouville flat certificate",
+      "T integral nonzero",
+      "spreading hypothesis",
+      "slice bound e^h",
+      "W(y) ≤ G"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PV/VleftIdentityLeRfl.lean, PV/LogBound.lean, PV/OrdPsum.lean, PV/LogCard.lean, PV/DetGtFromBlocks.lean, CH/EquivPermRangeChainData.lean"
+     },
+     "prerequisites": [
+      "target:9.2",
+      "target:10.1",
+      "target:10.2",
+      "roadmap:GaussianModelsFromPlanarPrices §3.1",
+      "roadmap:GaussianModelsFromPlanarPrices §3.2",
+      "roadmap:GaussianModelsFromPlanarPrices §4.3",
+      "roadmap:GaussianModelsFromPlanarPrices §6.1",
+      "roadmap:GaussianModelsFromPlanarPrices §6.2",
+      "roadmap:GaussianModelsFromPlanarPrices §6.3",
+      "roadmap:GaussianModelsFromPlanarPrices §8.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "productFormula",
+       "kind": "computation",
+       "statement": "T = (n) on one leg with one letter: Σ_(ℓ∈S) v_ℓ(n) log ℓ ≤ log |n| + j, equality for S ⊇ primes of n, j = 0"
+      },
+      {
+       "name": "Sempty",
+       "kind": "degenerate",
+       "statement": "S empty: 0 ≤ h + j, true since h ≥ 0 for integral nonzero T"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "Prime functionals and the binary Gaussian model",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "theorem",
+     "name": "exists_primeDefect_of_isFlatRealisation",
+     "statement": "For a Liouville flat certificate (𝒦, F) and a realisation (M, Θ) of F there are column functionals Δ = (Δ_ℓ)_(ℓ ∈ ℕ) with PD(nonnegative filtrations, icr_Θ, Δ) (EntropyProfilesAndGaussianModels 8.4).",
+     "hypotheses": [
+      "(𝒦, F) a Liouville flat certificate",
+      "(M, Θ) a realisation of F"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "UL/ExistsPrimeFunctionalsOfFlatRealization.lean, UL/ExistsUltrafilterMatrix.lean, UL/FlatIdentity.lean, UL/Matrix.lean, UL/UltrafilterFlat.lean, UL/ExistsLogLogPos.lean, UL/Below.lean, UL/SValid.lean, UL/MonoHs.lean, PV/InlInrIdentity.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:7.3",
+      "target:8.1",
+      "target:9.2",
+      "target:9.3",
+      "target:10.2",
+      "target:10.3",
+      "roadmap:GaussianModelsFromPlanarPrices §4.3",
+      "roadmap:GaussianModelsFromPlanarPrices §6.2",
+      "roadmap:GaussianModelsFromPlanarPrices §7.1",
+      "roadmap:GaussianModelsFromPlanarPrices §7.2",
+      "roadmap:EntropyProfilesAndGaussianModels §8.2",
+      "roadmap:EntropyProfilesAndGaussianModels §8.3",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "roadmap:EntropyProfilesAndGaussianModels §9.6",
+      "roadmap:EntropyProfilesAndGaussianModels §10.3",
+      "mathlib:Ultrafilter",
+      "mathlib:Nat.Prime"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "primeConvention",
+       "kind": "compatibility",
+       "statement": "for an admissible pair such as ((1 1), (zero, zero), (0, 0)) and ((ℓ 1), (zero, zero), (1, 0)), multiplying the column by ℓ lowers the smoothed value of its part of the encoded tensor by 1, and raising its shift by 1 compensates, as (prime) asks"
+      },
+      {
+       "name": "weight",
+       "kind": "compatibility",
+       "statement": "the star inequality weighs defects by log ℓ, as 10.3 does"
+      }
+     ]
+    },
+    {
+     "id": "11.2",
+     "kind": "theorem",
+     "name": "isBinaryModel_of_isFlatCertificate",
+     "statement": "A binary model is (M, Θ, Δ): M a mass-one system over ℚ, Θ from paths on the binary alphabet to L² filtrations of M, Δ = (Δ_ℓ)_(ℓ ∈ ℕ) column functionals (EntropyProfilesAndGaussianModels 8.1), with the model clauses of 5.2 and PD(nonnegative filtrations, icr_Θ, Δ) (EntropyProfilesAndGaussianModels 8.4, 9.1). For (𝒦, F), (M, Θ) and Δ as in 11.1, (M, Θ, Δ) is a binary model; consequently every Liouville flat certificate gives a binary model.",
+     "hypotheses": [
+      "(𝒦, F) a Liouville flat certificate"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "GM/BinaryGaussianModel.lean (binary models as a structure); UL/ExistsPrimeFunctionalsOfFlatRealization.lean"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:8.1",
+      "target:8.2",
+      "target:11.1",
+      "roadmap:GaussianModelsFromPlanarPrices §6.2",
+      "roadmap:EntropyProfilesAndGaussianModels §8.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.4",
+      "roadmap:EntropyProfilesAndGaussianModels §9.1"
+     ],
+     "api": [
+      {
+       "name": "binaryModel",
+       "role": "definition",
+       "statement": "binary models: the model clauses of 5.2 and the prime-defect axioms for icr_Θ, over ℚ, on the binary alphabet"
+      }
+     ],
+     "tests": [
+      {
+       "name": "nonnegativeOnly",
+       "kind": "compatibility",
+       "statement": "the axioms constrain Θ only on nonnegative filtrations; Θ = const_0 elsewhere is admissible"
+      },
+      {
+       "name": "deltaNotIcr",
+       "kind": "non-example",
+       "statement": "Δ_ℓ = icr_Θ satisfies (le) but not (prime): ((1 1), (zero, zero), (0, 0)) has icr_Θ = 0, and with the first column multiplied by ℓ and its shift raised to 1 icr_Θ = 1"
+      }
+     ]
+    },
+    {
+     "id": "11.3",
+     "kind": "theorem",
+     "name": "exists_binaryModel",
+     "statement": "A binary model exists.",
+     "hypotheses": [],
+     "locator": {
+      "source": "AAC26",
+      "where": "GGE/Diophantine/BinaryGaussianModel.lean (through the source's own certificate)"
+     },
+     "prerequisites": [
+      "target:11.2",
+      "roadmap:GaussianModelsFromPlanarPrices §6.5"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "GaussianModelsFromPlanarPrices",
+   "sections": [
+    "Conventions",
+    "§1.1",
+    "§2.1",
+    "§2.3",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§4.2",
+    "§4.3",
+    "§6.1",
+    "§6.2",
+    "§6.3",
+    "§6.5",
+    "§7.1",
+    "§7.2",
+    "§7.4",
+    "§8.1",
+    "§8.2",
+    "§8.3",
+    "§8.4",
+    "§8.5",
+    "§8.6",
+    "§9.1",
+    "§9.2",
+    "§9.3",
+    "§9.4",
+    "§9.5"
+   ],
+   "what": "labelled tensors, tensor valuations, flats, certificates and their existence, leg valuations and Ψ, planar tensor families, contractions, uniform dyadic samples, product families and the Gaussian pair limit (the base)"
+  },
+  {
+   "roadmap": "RealisationOfMatrixRankFunctionals",
+   "sections": [
+    "§1.3",
+    "§2.3",
+    "§3.1",
+    "§4.1",
+    "§4.2",
+    "§7.1",
+    "§7.2",
+    "§7.4",
+    "§7.6",
+    "§8.2",
+    "§8.3"
+   ],
+   "what": "column spans, normal forms and the rank formula, read maps, two-sided and tag functionals, ultralimits, the shift law, realisation"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "§1.3",
+    "§3.1",
+    "§3.2",
+    "§4.1",
+    "§4.2",
+    "§7.1",
+    "§7.2",
+    "§9.1",
+    "§9.2",
+    "§9.4",
+    "§10.1",
+    "§10.2",
+    "§10.3",
+    "§12.3",
+    "§13.3"
+   ],
+   "what": "continuous rank lattices, L² filtrations, joint rank measures, convolution, submodule systems, finite-mass systems, sub-quotients, normal forms, independent families"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartII",
+   "sections": [
+    "§4.2",
+    "§7.2"
+   ],
+   "what": "the box-sum criterion and the cone of L² filtrations with box sum the convolution"
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModels",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§2.1",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§5.3",
+    "§5.4",
+    "§5.5",
+    "§5.6",
+    "§8.1",
+    "§8.2",
+    "§8.3",
+    "§8.4",
+    "§9.1",
+    "§9.2",
+    "§9.6",
+    "§10.1",
+    "§10.2",
+    "§10.3"
+   ],
+   "what": "paths and filtrations on the binary alphabet, renamings, profile pairings, the Gram formula, column systems, the prime-defect axioms, integrated column ranks, the Gaussian chain law"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArithmeticGaussianGeometriesPartII",
+   "what": "planned; the existence of a binary model (11.3) through 11.1–11.2 (filed §22, §22(a)–(c))"
+  },
+  {
+   "roadmap": "RankDimensionComparisonAndPrimeVanishingPartIII",
+   "what": "planned; the existence of a binary model (11.3) (filed §22, §22(c))"
+  },
+  {
+   "roadmap": "FrobeniusPrimeSumBoundsFromArithmeticGaussianGeometry",
+   "what": "planned; the existence of a binary model (11.3) (filed §22(c))"
+  }
+ ],
+ "gaps": []
+}
