@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TensorCategorySemisimplificationFunctoriality~1",
+  "head": "4acce29397f15bbbdd69c75279a573d65d422818",
+  "pr": 7028,
+  "folder": "TensorCategorySemisimplificationFunctoriality",
+  "date": "2026-12-18",
+  "findings": 9,
+  "blocking": 9,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. Scope passed (first form). All 14 sampled targets checked against Etingof-Ostrik arXiv:1801.04409v4 at their locators and the cited Andre-Kahn theorems at their statements; adversarial table with computed instances for every section and Lean declaration. Supplier citations resolved on main (one roadmap name does not exist; Nichols-Zoeller has no owner). Dependency check: 0 problems, no UPWARD or CYCLE. Suggested.lean elaborated (no sorry, two unused-variable warnings); one-tactic and statability probes run in scratch. No change outside the folder. Published venue of Etingof-Ostrik and EGNO locators not verified.",
+  "text": "2c8d6fa32826f8a2",
+  "supplier_gaps": "add"
+ }
+}
