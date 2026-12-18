@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomologyPartII~21",
+  "head": "d6ad8f023f81e1f8e6f8266c87d53c1a0a1d0046",
+  "pr": 4629,
+  "folder": "ClassicalAdicEtaleCohomologyPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 140 changed lines since c60dbbb: the diff drops 91 extraction line numbers from locators and rewrites one citation of AdicCoefficientsAndComparisons by section id; no statement changed. Checked: the 15 seeded sections' locators against Z (theorem numbers and printed pages), the rewritten citation against the supplier's sections L2.4 and L2.5, the title and description against the head, scope (made in full: Zavyalov, Annals 201 (2025) verified), the automatic checks (all passed), the dependency check (0 problems), elaboration of Suggested.lean (sorry the only warning). Previous C03 repaired, C02 partly, C01 inherited gaps stand.",
+  "text": "8841117d06aac7d6",
+  "supplier_gaps": "add"
+ }
+}
