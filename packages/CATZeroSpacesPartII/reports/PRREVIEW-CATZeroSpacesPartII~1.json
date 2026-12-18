@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CATZeroSpacesPartII~1",
+  "head": "e083e348059472f93c6ab1e8acf9a3f2339effa5",
+  "pr": 7160,
+  "folder": "CATZeroSpacesPartII",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "Full review. Sample: 15 seeded targets; Bridson-Haefliger is paywalled (uncertified), so its locators are listed as not verifiable; Leary (12 locators) and Agol (3) checked against arXiv texts; Alexander-Kapovitch-Petrunin read for the arrangement repair. Suppliers resolved: CATZeroSpaces, CoarseGeometryOfGroupsDictionary, GraphsOfSpaces, FreeGroupsAndLimitGroups, RiemannianGeometry, SmoothBundlesConnections, ContinuumRandomTrees on main; PolyhedralAndCubicalComplexesDictionary, LengthSpacesAndPointedLimitsDictionary, GromovHyperbolicGroups at their open heads. Dependency check: 0 problems. Suggested.lean elaborates with sorry warnings only; all 27 signatures checked; three absent headline statements (flat plane, solvable subgroup, sectional-to-Alexandrov curvature) elaborated in a scratch probe. Automatic checks: TeX and undeclared-name hits are real format notes; two resolver leads were the file's own declarations.",
+  "text": "9c957784fd92050b",
+  "supplier_gaps": "add"
+ }
+}

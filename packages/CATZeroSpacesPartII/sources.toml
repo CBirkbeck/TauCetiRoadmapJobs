@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CATZeroSpacesPartII"
+
+[[source]]
+id = "AKP19"
+authors = "Stephanie Alexander, Vitali Kapovitch, Anton Petrunin"
+title = "Alexandrov geometry: foundations"
+year = 2019
+arxiv = "1903.08539v6"
+locator_scheme = "theorem"
+locator = "Theorems 9.39, 9.65, 9.67, 11.7(a), 12.2(a), 12.10"
+url = "https://arxiv.org/abs/1903.08539v6"
+fetched_from = "https://arxiv.org/pdf/1903.08539v6"
+fetched_at = "2026-12-18T03:22:59Z"
+sha256 = "1097db0a6c01fa991f9b7c8a6a338e5b08a6c0ded7bcfafdc67f64b3af7e474d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v6"
+cited_for = ["5.3", "6.3", "9.1", "9.3", "13.2"]
