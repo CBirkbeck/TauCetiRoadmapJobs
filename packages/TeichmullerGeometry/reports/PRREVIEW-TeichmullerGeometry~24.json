@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TeichmullerGeometry~24",
+  "head": "1f1951850ca0901800e9e227054e0cc2111fe9ea",
+  "pr": 7223,
+  "folder": "TeichmullerGeometry",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 1 changed lines since f50dae0. Checked the added Downstream consumers line (README line 996) against section 7.4 and against PlanarQuasiconformalMaps at this head (scope, supplier contract, 18 citations of section 7.4), and against QuasiregularMaps, PseudoholomorphicCurveAnalysis, GeometricallyFiniteKleinianGroups and HyperbolizationOfHakenManifolds, all of which cite 7.4 only for what the line says it keeps. Adversarial table: 6 rows with computed values. Record: 12 layers kept, no heading or declaration changed. Seeded sample: only 7.4 is cited by the change; its locators (Ahlfors-Bers 1960, Imayoshi-Taniguchi) are uncertified and paywalled. Automatic checks: the worker's run passed; depcheck 0 problems; lake env lean gives 21 sorry warnings and nothing else. One small correction: the line's summary phrase gives PlanarQuasiconformalMaps more than its scope claims.",
+  "text": "bdacaa8b4244a68d",
+  "supplier_gaps": "add"
+ }
+}
