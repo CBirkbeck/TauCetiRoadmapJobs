@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DigitalFunctionsAndPrimes~1",
+  "head": "e93baedde476c6d224a8055897a8f11775cf47a5",
+  "pr": 7214,
+  "folder": "DigitalFunctionsAndPrimes",
+  "date": "2026-12-18",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 7,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample (0.2, 1.3, 2.1, 3.1, 3.2, 3.4, 4.2, 4.3, 4.4, 5.1, 5.2, 5.3, 5.4, 5.6, 6.2) checked against Maynard 2019 (arXiv v2), Maynard 2022 (arXiv v1) and Gelfond 1968 (Acta Arith. scan); 31 locators in all. Independent computations: window-matrix Perron eigenvalues for a0=4 and a0=0, one- and two-sided (README enclosures reproduced, two-sided values above both thresholds); L(D) for every a0; four of the nine Buchstab integrals; all exact rational margins. Suggested.lean elaborates with sorry warnings only; #check of all 51 declarations agrees with the README except gelfond_digitSum. Dependency check: 0 problems. Automatic checks: the sorry-in-definition hit is real (R01); the roadmap-module import is real and graded as form (N01); TeX hits are real except line 1123 (inside a code block, set aside); the bare Mathlib import got no remark. Findings: sorry'd proof fields in digitFamily; gelfond_digitSum weaker than README; Type I headline absent from Lean; computational procedures and run record in 4.1/6.2; Maynard's nine numerical values reproduced in 6.2.",
+  "text": "fe6a8a7c14288913",
+  "supplier_gaps": "add"
+ }
+}

@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "DigitalFunctionsAndPrimes"
+
+[[source]]
+id = "Maynard2019"
+authors = "James Maynard"
+title = "Primes with restricted digits"
+year = 2016
+arxiv = "1604.01041v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1604.01041v2"
+fetched_from = "https://arxiv.org/pdf/1604.01041v2"
+fetched_at = "2026-12-18T17:23:31Z"
+sha256 = "d77407ee9abed7b735870b67d88cf8be86d677908396b0bc5aacd86fbf7f0d2a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2"
+cited_for = ["6.3", "4.1", "5.5", "6.2"]
+
+[[source]]
+id = "Maynard2022"
+authors = "James Maynard"
+title = "Primes and polynomials with restricted digits"
+year = 2015
+arxiv = "1510.07711v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1510.07711v1"
+fetched_from = "https://arxiv.org/pdf/1510.07711v1"
+fetched_at = "2026-12-18T17:23:36Z"
+sha256 = "e549120e511748b3d0abecdff4aaf8583d9fa2b9f5ca1aa8b26a6450e360dd95"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["3.4", "1.2", "Layer 3"]
