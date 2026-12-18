@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussianModelsFromPlanarPricesPartII~3",
+  "head": "48076e19a6c78d6fa770b78636ec584aba1f1e71",
+  "pr": 7258,
+  "folder": "GaussianModelsFromPlanarPricesPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 7e633d1. Checked: the changed Check of 4.4 recomputed against GaussianModelsFromPlanarPrices 9.4 and 9.5 (accepted design) and against the limit of 4.2; both small corrections of the previous review repaired; the pull request's title and description read against the head (two small corrections: the phrase on the source's route to existence, a dangling sentence); no seeded-sample target lies in the changed passage; automatic checks rerun, all passed; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with sorry the only warning; no change outside the folder.",
+  "text": "9e4e9565b916c007",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "48076e19a6c78d6fa770b78636ec584aba1f1e71",
+   "head": "48076e19a6c78d6fa770b78636ec584aba1f1e71",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d017c475ff456e59",
+   "to": "9e4e9565b916c007"
+  }
+ }
+}
