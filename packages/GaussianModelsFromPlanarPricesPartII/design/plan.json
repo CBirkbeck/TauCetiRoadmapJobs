@@ -353,9 +353,10 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "PT/UltrafilterRec.lean, PT/RecLoc.lean, PT/ComapSubmodule.lean, PT/ScalarColumnImage2.lean, PT/ExpIdentity.lean"
+      "where": "PT/ComapSubmodule.lean, PT/ScalarColumnImage2.lean (the limit and its laws); PT/RecLoc.lean, PT/ExpIdentity.lean (the finite-stage inequalities)"
      },
      "prerequisites": [
+      "roadmap:GaussianModelsFromPlanarPrices §3.4",
       "roadmap:GaussianModelsFromPlanarPrices §7.4",
       "roadmap:GaussianModelsFromPlanarPrices §8.1",
       "roadmap:GaussianModelsFromPlanarPrices §8.2",
@@ -614,7 +615,7 @@
       {
        "name": "nonnegativePairs",
        "kind": "computation",
-       "statement": "nonnegative filtrations on a common chain have ⟨x, x′⟩_I ≥ 0, so rank((Θx)_0 ∩ (Θx′)_0) ≥ 1/4, = 1/4 for orthogonal profiles"
+       "statement": "nonnegative filtrations on a common chain have ⟨x, x′⟩_I ≥ 0, so rank((Θx)_0 ∩ (Θx′)_0) ≥ 1/4, and above 1/4 when both norms are positive, since the last times and the last gap of the chain are then positive; 1/4 occurs for filtrations on disjoint coordinates (6.4)"
       },
       {
        "name": "addZero",
@@ -795,11 +796,15 @@
       "target:1.1",
       "target:5.1",
       "target:6.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §1.3",
       "roadmap:RealisationOfMatrixRankFunctionals §4.2",
       "roadmap:RealisationOfMatrixRankFunctionals §8.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
       "roadmap:EntropyProfilesAndGaussianModels §8.1",
       "roadmap:EntropyProfilesAndGaussianModels §9.1",
-      "roadmap:EntropyProfilesAndGaussianModels §9.2"
+      "roadmap:EntropyProfilesAndGaussianModels §9.2",
+      "mathlib:ProbabilityTheory.measure_ge_le_exp_mul_mgf",
+      "mathlib:ProbabilityTheory.mgf_gaussianReal"
      ],
      "api": [],
      "tests": [
@@ -1276,7 +1281,7 @@
       {
        "name": "primeConvention",
        "kind": "compatibility",
-       "statement": "multiplying a one-column system by ℓ lowers smoothed values by 1, raising the shift by 1 compensates, as (prime) asks"
+       "statement": "for an admissible pair such as ((1 1), (zero, zero), (0, 0)) and ((ℓ 1), (zero, zero), (1, 0)), multiplying the column by ℓ lowers the smoothed value of its part of the encoded tensor by 1, and raising its shift by 1 compensates, as (prime) asks"
       },
       {
        "name": "weight",
