@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartII~20",
+  "head": "7bbc75aa0602f1afec858cf677789209ca83afb9",
+  "pr": 4629,
+  "folder": "ArithmeticStatisticsPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since d6ad8f0; checked: folder identical to d6ad8f0; the title and the live description's paragraph on this roadmap, sentence by sentence against the diff from main (merge base 05dde72); three-way merge of the README with the head of #7157 (one conflict, the EllipticCurves bullet of Scope and ownership: C01, description only); EllipticCurves §8.1 citation resolved; three library declarations at the pins; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with nine sorry warnings only; adversarial rows recomputed for the §1.6 unit and its two Checks.",
+  "text": "47f838eda4c1430d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7bbc75aa0602f1afec858cf677789209ca83afb9",
+   "head": "7bbc75aa0602f1afec858cf677789209ca83afb9",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "47f838eda4c1430d",
+   "to": "47f838eda4c1430d"
+  }
+ }
+}
