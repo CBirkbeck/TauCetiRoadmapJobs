@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FusionCategoriesOverArbitraryFields~2",
+  "head": "20dcf4c7320b84caca81c5278a132816b2e2d209",
+  "pr": 7101,
+  "folder": "FusionCategoriesOverArbitraryFields",
+  "date": "2026-12-18",
+  "findings": 8,
+  "blocking": 8,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "Full review. Scope passed (Etingof-Gelaki IMRN 2012 no. 13 and EGNO AMS 2015, venues checked by DOI record). All 14 sampled targets read against EG (arXiv v2) and EGNO (authors' final version); 13 cross-roadmap citations resolved on main, at this head and at the head of the open BasedRingsAndFusionGradings pull request. Adversarial pass: weight symmetry refuted for infinite bases (R01, P1), split-unit hypothesis missing in 1.3 (R02), m = 0 in 4.2 (R08). Suggested.lean elaborates with sorry as the only warning; #check on every declaration, one-tactic probes (none closes), and a scratch statement of the fourth-power headline, which elaborates at the pins (R03). Dependency check: 0 problems. Automatic checks all passed; the lost-binder leads were false. CatLib not located (licence question for a human).",
+  "text": "cf4863a15076ead8",
+  "supplier_gaps": "add"
+ }
+}
