@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-GeneralizedReliabilityTheory~1",
+  "head": "4cb46516f147b05353ef44d4747bffdabcb6cf2d",
+  "pr": 7198,
+  "folder": "GeneralizedReliabilityTheory",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review: published-mathematics and field tests fail and no maintainers' decision covers them. Checked: README and Suggested.lean header at the head; venues of [N] (Crossref: Wiley monograph, 2011) and [M] (OSTI record: technical report, 1974); the HOL4 FT_deep file header; suppliers AgeingClassesAndCoherentSystems, StandardDistributions, ContinuousTimeMarkovChains on main; the imported Tau Ceti reliability modules are absent at the pin. No other review step was made.",
+  "text": "22cf2b697cc38a46",
+  "supplier_gaps": "add"
+ }
+}
