@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeukirchUchida~3",
+  "head": "9e4db37d38dd11166ae40b5fadb55292e46a3e1a",
+  "pr": 6839,
+  "folder": "NeukirchUchida",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 92d87a8. Checked: the pull request's title and description sentence by sentence against this head (nothing to correct; the two repository scripts it names were run and pass); the roadmap's citations of DecompositionGroupsOfNumberFields §§0.1, 0.6, 1.3, 4.1, 4.3 against that supplier as changed at this head (all still state what is used), FiniteGroupInvariants §7.4 and InverseGaloisAndArithmeticFundamentalGroups §IG.4.3 on main; dependency check 0 problems; elaboration and targeted build succeed with sorry the only warning. Automatic checks: the import of another roadmap's module is real (format note N01); the outside-folder flags on the stacked supplier folder set aside. Previous C01 and N01 carried, not repaired; no source re-read this round.",
+  "text": "cb33fb2360640935",
+  "supplier_gaps": "add"
+ }
+}
