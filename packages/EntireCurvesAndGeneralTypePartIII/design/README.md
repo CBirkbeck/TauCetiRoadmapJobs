@@ -9,7 +9,7 @@ The headline theorems:
 - *The bump property.* Let n ≥ 1 and let w be of class P and bounded on a polydisc B ⊆ ℂ^n, with det ≥ c > 0 in the viscosity sense on B. For every C ≥ 0 there is τ ∈ (0, 1] such that for all large m there are at least C·τ·m^n smooth functions on ℂ^n with pairwise disjoint compact supports in B, each supported in a polydisc of radius (τm)^(−1/2), with C·∫|∂̄g|²·e^(−mw) < τm·∫|g|²·e^(−mw).
 - *Polynomials with growth bounds.* Let Z = (P, Δ) be branched-cover data in n ≥ 1 variables, X = (Δ^e, X_1, …, X_N) polynomials, a ≥ 0, b ∈ ℕ, and w a weight with local determinant bounds along the branches and w ≤ A + a·log(1 + |ξ|²) − b·log|X/Δ^e|² on the points of Z. For every C ≥ 0 there are τ ∈ (0, 1] and E such that for all large m there are at least C·τ·m^n linearly independent polynomials S ∈ ℂ[ξ][t] of t-degree below that of P with |S|²·|X/Δ^e|^(2bm) ≤ B_S·(1 + |ξ|²)^(⌈m(a+τ)⌉+E) on the points of Z.
 
-EntireCurvesAndGeneralType, the first part, supplies the disc formulas, pseudoconvex open sets, smooth cones with frames and the forms ω_(δ,φ), and branched-cover data with their branches and a pseudoconvex neighbourhood carrying a holomorphic root. EntireCurvesAndGeneralTypePartII supplies supersolutions at a level, their infimum and their stability. SingularHermitianMetricsAndL2Methods supplies plurisubharmonic functions with values in [−∞, ∞), their regularisation, Skoda's uniform integrability and Hörmander's estimate with the datum measured by the Levi form. Tau Ceti supplies the Levi form, Weyl's lemma, harmonic extension on balls, the Morse–Sard theorem and the Riemann extension theorem. The fourth part consumes the viscosity bound of the envelope and the polynomials with growth bounds.
+EntireCurvesAndGeneralType, the first part, supplies the disc formulas, pseudoconvex open sets, smooth cones with frames and the forms ω_(δ,φ), and branched-cover data with their branches and a pseudoconvex neighbourhood carrying a holomorphic root. EntireCurvesAndGeneralTypePartII supplies supersolutions at a level, their infimum and their stability. SingularHermitianMetricsAndL2Methods supplies plurisubharmonic functions with values in [−∞, ∞), their regularisation, Skoda's uniform integrability and Hörmander's estimate with the datum measured by the Levi form. Tau Ceti supplies the Levi form, Weyl's lemma, harmonic extension on balls, the Morse–Sard theorem and the Riemann extension theorem. The fourth part of the family is planned to consume the viscosity bound of the envelope and the polynomials with growth bounds, and to prove the family's two theorems, which lie outside this roadmap.
 
 Below, Layer 12 defines the determinant bounds, reads them through the Levi matrix and proves the viscosity bound of the envelope of supersolutions on a cone; Layer 13 develops plurisubharmonic functions in disc and viscosity form, circled mollifiers and the second-order control of mollifications; Layer 14 proves the L² estimates for ∂̄; Layer 15 builds peak functions and proves the bump property; Layer 16 turns the bump property into holomorphic functions and polynomials on a branched cover.
 
@@ -79,23 +79,23 @@ Route (T1). (ii) from (i): Σ_j Lev(f; y; M_j) = Σ_j ⟪M_j, HM_j⟫ = tr(N*HN)
 
 ### 12.3 The envelope of supersolutions
 
-**(e)** Prove: let n ≥ 1. Then φ_min,δ is upper semicontinuous on ℂ^N ∖ {0} as a function with values in [−∞, +∞). With EntireCurvesAndGeneralTypePartII §8.2(b), φ_min,δ(ay) = φ_min,δ(y) for a ≠ 0 and φ_min,δ < +∞. (AAC26, AH/HyperbolicCones/Cone.lean, the infimum of supersolutions, taken there in ℝ with the value 0 where it is not finite, a value no statement uses; its semicontinuity enters the proof of step 58, AH/AnalyticStepProofs/SpaceField.lean.)
+**(e)** Prove: let n ≥ 1. Then φ_min,δ is upper semicontinuous on ℂ^N ∖ {0} as a function with values in [−∞, +∞). By EntireCurvesAndGeneralTypePartII §8.2(b), φ_min,δ(ay) = φ_min,δ(y) for a ≠ 0, and by (43)(i) of EntireCurvesAndGeneralTypePartII §8.3, φ_min,δ < +∞. (AAC26, AH/HyperbolicCones/Cone.lean, the infimum of supersolutions, taken there in ℝ with the value 0 where it is not finite, a value no statement uses; its semicontinuity enters the proof of step 58, AH/AnalyticStepProofs/SpaceField.lean.)
 
-Route (T1). Every supersolution at level δ is smooth, hence continuous, on ℂ^N ∖ {0}, and an infimum of continuous functions is upper semicontinuous. The value +∞ does not occur by EntireCurvesAndGeneralTypePartII §8.2(b), which uses (43)(i) of EntireCurvesAndGeneralTypePartII §8.3.
+Route (T1). Every supersolution at level δ is smooth, hence continuous, on ℂ^N ∖ {0}, and an infimum of continuous functions is upper semicontinuous. The value +∞ does not occur: by (43)(i) of EntireCurvesAndGeneralTypePartII §8.3 some constant is a supersolution at level δ, and φ_min,δ is at most that constant.
 
 *Needs:* EntireCurvesAndGeneralTypePartII §§8.2(b) and 8.3; Mathlib `upperSemicontinuousOn_iInf`.
 
 **Checks.**
 
-- C = ℂ², K = 0, δ = 0: every constant is a supersolution at level 0 (EntireCurvesAndGeneralTypePartII §8.2, Checks: a constant γ is one exactly when δ < 2 + e^γ), so φ_min,0 ≡ −∞, which is upper semicontinuous; the finiteness in (58) comes from its lower-bound hypothesis, not from (e).
+- C = ℂ², K = 0, δ = 0: every constant is a supersolution at level 0 (EntireCurvesAndGeneralTypePartII §8.2, Checks: a constant γ is one exactly when δ < 2 + e^γ), so φ_min,0 ≡ −∞, which is upper semicontinuous; the bound φ_min,δ > −∞ in (58)(i) comes from its lower-bound hypothesis, not from (e), which gives only φ_min,δ < +∞.
 
 ### 12.4 Regular zero sets on a cone
 
 **(54)** [step 54] Prove: let C be a cone of any dimension n, f : ℂ^N → ℝ scale-invariant and η > 0. There is a scale-invariant g with |g(y)| ≤ η and |Lev(g; y; V)| ≤ η·FS(y; V) for all y ≠ 0 and V ∈ ℂ^N, such that every y ∈ pts with f(y) + g(y) = 0 has a V ∈ T_y with D(f + g)(y)V ≠ 0, D the real derivative. A constant g works. (AAC26, AH/HyperbolicCones/Brody.lean, step 54; proof in AH/HyperbolicCones/Shift.lean.)
 
-Route (T1). Let S = {y ∈ pts : |y| = 1}, compact by EntireCurvesAndGeneralType §4.3(b)(i). At each y ∈ S choose a frame through y and, by EntireCurvesAndGeneralType §4.3(b)(v), χ_y : ℂ^n → ℂ^N analytic at 0 with F_(χ_y)(t) a frame through χ_y(t) for t in an open W_y ∋ 0; by EntireCurvesAndGeneralType §4.3(b)(vi), every point of pts near y is a·χ_y(t) with t ∈ W_y and a ∈ ℂ. By compactness finitely many y_1, …, y_q serve, every point of pts being a multiple of a point near some y_i. The maps f∘χ_(y_i) : W_(y_i) → ℝ are smooth, so by the Morse–Sard theorem their critical values form a null set (`TauCeti.addHaar_image_criticalPoints_eq_zero`, with E = ℂ^n of real dimension 2n and F = ℝ). Choose c ∈ [−η, η] outside the union of these q null sets and put g = c, which is scale-invariant with Lev(g) = 0. If y′ ∈ pts has f(y′) = −c, write y′ = a·χ_(y_i)(t); then f(χ_(y_i)(t)) = −c by scale invariance, so t is not critical and some u ∈ ℂ^n has D f(χ_(y_i)(t))(V) ≠ 0 for V = Σ_j u_j·∂_jχ_(y_i)(t) ∈ T_(χ_(y_i)(t)). Differentiating f(az) = f(z) gives Df(y′)(aV) = Df(χ_(y_i)(t))(V), and aV ∈ T_(y′) by EntireCurvesAndGeneralType §4.3(b)(iii). For n = 0 every point of W_(y_i) is critical, the critical values are the q values f(y_i), and the conclusion says that f + c has no zero on pts.
+Route (T1). Let S = {y ∈ pts : |y| = 1}, compact by EntireCurvesAndGeneralType §4.3(b)(i). At each y ∈ S choose a frame through y and, by EntireCurvesAndGeneralType §4.3(b)(v), χ_y : ℂ^n → ℂ^N analytic at 0 with F_(χ_y)(t) a frame through χ_y(t) for t in an open W_y ∋ 0; by EntireCurvesAndGeneralType §4.3(b)(vi), every point of pts near y is a·χ_y(t) with t ∈ W_y and a ∈ ℂ. By compactness finitely many y_1, …, y_q serve, every point of pts being a multiple of a point near some y_i. The maps f∘χ_(y_i) : W_(y_i) → ℝ are smooth, so by the Morse–Sard theorem their critical values form a null set (`TauCeti.addHaar_image_criticalPoints_eq_zero`, with E = ℂ^n of real dimension 2n and F = ℝ). Choose c ∈ [−η, η] with −c outside the union of these q null sets (x ↦ −x sends null sets to null sets) and put g = c, which is scale-invariant with Lev(g) = 0. If y′ ∈ pts has f(y′) = −c, write y′ = a·χ_(y_i)(t); then f(χ_(y_i)(t)) = −c by scale invariance, so t is not critical and some u ∈ ℂ^n has D f(χ_(y_i)(t))(V) ≠ 0 for V = Σ_j u_j·∂_jχ_(y_i)(t) ∈ T_(χ_(y_i)(t)). Differentiating f(az) = f(z) gives Df(y′)(aV) = Df(χ_(y_i)(t))(V), and aV ∈ T_(y′) by EntireCurvesAndGeneralType §4.3(b)(iii). For n = 0 every point of W_(y_i) is critical, the critical values are the q values f(y_i), and the conclusion says that f + c has no zero on pts.
 
-*Needs:* EntireCurvesAndGeneralType §§4.3(b)(i), 4.3(b)(iii), 4.3(b)(v), 4.3(b)(vi) and 4.5; Tau Ceti `TauCeti.addHaar_image_criticalPoints_eq_zero`; Mathlib `IsCompact.elim_nhds_subcover`.
+*Needs:* EntireCurvesAndGeneralType §§4.3(b)(i), 4.3(b)(iii), 4.3(b)(iv), 4.3(b)(v), 4.3(b)(vi) and 4.5; Tau Ceti `TauCeti.addHaar_image_criticalPoints_eq_zero`; Mathlib `IsCompact.elim_nhds_subcover`.
 
 **Checks.**
 
@@ -116,7 +116,7 @@ Route (T1). Let S = {y ∈ pts : |y| = 1}.
 4. Smooth minimum: with κ_w(s) = w·log(1 + e^(s/w)) put χ = φ − κ_w∘t. Since 0 ≤ κ_w(s) and s ≤ κ_w(s), χ ≤ φ and χ ≤ ψ_1 ≤ ψ + η. With λ = κ_w′(t(y)) = e^(t/w)/(1 + e^(t/w)) ∈ (0, 1) and κ_w″ = λ(1 − λ)/w, `TauCeti.leviForm_scalar_comp_apply` gives ω_(δ,χ)(y; V) = (1 − λ)·ω_(δ,φ)(y; V) + λ·ω_(δ,ψ_1)(y; V) − (λ(1 − λ)/w)·|∂t(y)(V)|².
 5. Fix ε = min(1/4, min(ε_1, ε_2)/(2(B + 1))) and then w ≤ min(ε_1, ε_2)/4 so small that w·log((1 − ε)/ε) < τ_0 and B·F_0 < ε·m_0/(2w). Where λ ≤ ε: t ≤ 0, χ ≥ φ − w·log 2 and Lev(χ) ≤ Lev(φ) + λ·|Lev(φ) − Lev(ψ_1)| ≤ Lev(φ) + 2εB·FS, so χ is a supersolution by step 1 for φ. Where λ ≥ 1 − ε: t ≥ 0, so ψ − φ ≤ −g ≤ η_1 and y ∈ K; χ ≥ ψ_1 − w·log 2 ≥ ψ − ε_2 and, g being constant, Lev(χ) ≤ Lev(ψ) + 2εB·FS, so step 1 for ψ applies. Where ε < λ < 1 − ε: |t(y)| < w·log((1 − ε)/ε) < τ_0, so P(y) ≥ m_0, λ(1 − λ) ≥ ε/2 and Σ_i ω_(δ,χ)(y; σ_i(y)) ≤ B·F_0 − (ε/(2w))·m_0 < 0; some ω_(δ,χ)(y; σ_i(y)) is negative and χ is a supersolution at y by (43)(iii) of EntireCurvesAndGeneralTypePartII §8.3. The first part of (43)(iii) extends the conclusion from S to pts.
 
-*Needs:* (54); EntireCurvesAndGeneralTypePartII §8.3; EntireCurvesAndGeneralType §§4.3(b)(i), 4.3(b)(ii), 4.3(b)(iii) and 4.5(d)(ii); Tau Ceti `TauCeti.leviForm_scalar_comp_apply`; Mathlib `IsCompact.exists_isMinOn`.
+*Needs:* (54); EntireCurvesAndGeneralTypePartII §§8.2(a) and 8.3; EntireCurvesAndGeneralType §§4.3(b)(i), 4.3(b)(ii), 4.3(b)(iii) and 4.5(d)(ii); Tau Ceti `TauCeti.leviForm_scalar_comp_apply`; Mathlib `IsCompact.exists_isMinOn`.
 
 **Checks.**
 
@@ -149,7 +149,7 @@ Route (T1). Let d(z) = 1 − |⟪y, z⟫|²/(|y|²|z|²), scale-invariant, smoot
 
 One may take c = Gram(F_χ(t))/(2e^D·|χ(t)|^(2(n+1))) with D the constant at t. (AAC26, Brody.lean, step 58, without the condition B(t, r) ⊆ U, which shrinking r provides; proof in AH/AnalyticStepProofs/SpaceField.lean.)
 
-Route (T1). Write w = L + φ_min,δ∘χ with L(t) = (1 + δ)·log Gram(F_χ(t)) − (n + 1 − δ)·log|χ(t)|² − (1 + δ)·log|g(t)|², smooth on U. (i): φ_min,δ(χ(t)) ≥ −D, and φ_min,δ < +∞ by EntireCurvesAndGeneralTypePartII §8.2(b). (ii): φ_min,δ∘χ is upper semicontinuous by (e), and ≥ −D near each t. (iii): choose r with B(t, r) ⊆ U, the bound −D valid on B(t, r), and c·e^D·|χ(s)|^(2(n+1)) < Gram(F_χ(s)) for s ∈ B(t, r). Let s ∈ B(t, r), ψ a test function with w − ψ maximal at s, and suppose Σ_j Lev(ψ; s; M_j) < n for some M with c·|det M|² > 1.
+Route (T1). Write w = L + φ_min,δ∘χ with L(t) = (1 + δ)·log Gram(F_χ(t)) − (n + 1 − δ)·log|χ(t)|² − (1 + δ)·log|g(t)|², smooth on U. (i): φ_min,δ(χ(t)) ≥ −D, and φ_min,δ < +∞ by (e). (ii): φ_min,δ∘χ is upper semicontinuous by (e), and ≥ −D near each t. (iii): choose r with B(t, r) ⊆ U, the bound −D valid on B(t, r), and c·e^D·|χ(s)|^(2(n+1)) < Gram(F_χ(s)) for s ∈ B(t, r). Let s ∈ B(t, r), ψ a test function with w − ψ maximal at s, and suppose Σ_j Lev(ψ; s; M_j) < n for some M with c·|det M|² > 1.
 
 1. Put ψ′ = ψ + w(s) − ψ(s) ≥ w near s, and Ψ = ψ′ − L. By EntireCurvesAndGeneralType §4.6(f) there is a scale-invariant φ′ with φ′(χ(σ)) = Ψ(σ) for σ near s. Then φ′(χ(s)) = φ_min,δ(χ(s)) and φ′(χ(σ)) ≥ φ_min,δ(χ(σ)) for σ near s; by EntireCurvesAndGeneralType §4.3(b)(vi) every point of pts near y = χ(s) is a multiple of such a χ(σ), and both functions are scale-invariant, so φ_min,δ ≤ φ′ on pts near y.
 2. φ′ is a supersolution at level δ at y, with the frame (y, V_1, …, V_n), V_j = Σ_k M_jk·∂_kχ(s). Its Gram determinant is |det M|²·Gram(F_χ(s)) (EntireCurvesAndGeneralType §4.2(a), `Matrix.det_gram_sum_smul`), which exceeds Gram(F_χ(s))/c > e^D·|y|^(2(n+1)) ≥ e^(−φ′(y))·|y|^(2(n+1)). Near s, Φ_(δ,φ′)(χ, F_χ) = ψ′ + (1 + δ)·log|g|², and log|g|² has vanishing Levi form (`TauCeti.leviForm_re_eq_zero` on a local logarithm of g); EntireCurvesAndGeneralType §4.5(d)(iii) along the lines ζ ↦ s + ζM_j, with `TauCeti.leviForm_comp_apply`, gives ω_(δ,φ′)(y; V_j) = Lev(ψ; s; M_j), so Σ_j ω_(δ,φ′)(y; V_j) < n.
@@ -170,7 +170,7 @@ Remark (a classical reading, used in no statement). For the cone over a smooth p
 
 ### Dependencies
 
-EntireCurvesAndGeneralType §§4.1, 4.2(a), 4.3(b)(i)–(vi), 4.5 and 4.6(f); EntireCurvesAndGeneralTypePartII §§8.2 and 8.3; Tau Ceti (Levi form, Gram determinants, the Morse–Sard theorem); Mathlib (eigenvalues of Hermitian matrices, the inequality of arithmetic and geometric means, compactness).
+EntireCurvesAndGeneralType §§4.1, 4.2(a), 4.3(b)(i)–(vi), 4.4, 4.5 and 4.6(f); EntireCurvesAndGeneralTypePartII §§8.2 and 8.3; Tau Ceti (Levi form, Gram determinants, the Morse–Sard theorem); Mathlib (eigenvalues of Hermitian matrices, the inequality of arithmetic and geometric means, compactness).
 
 ## Layer 13: Plurisubharmonic functions in disc form and in viscosity form
 
@@ -227,9 +227,9 @@ Route (T2).
 
 ### 13.3 Viscosity subharmonic functions
 
-**(6)** [step 6] Prove: let E be a finite-dimensional real inner product space, c ∈ E, r > 0, and w : E → ℝ upper semicontinuous on B̄_e(c, r) and bounded below there, such that Δψ(y) ≥ 0 for every y ∈ B_e(c, r) and every smooth ψ : E → ℝ for which w − ψ has a local maximum at y (Δ the Laplacian). Then w(c) ≤ ⨍_(B_e(c,r)) w dλ, and w(x) is at most the mean of w over the sphere ∂B_e(x, t) for every closed ball B̄_e(x, t) ⊆ B̄_e(c, r), t > 0: the restriction of w to B_e(c, r) is subharmonic in the sense of PDE §3.2a. (AAC26, Space.lean, step 6, for the unit ball of ℝ^d; proof in AH/PlurisubharmonicWeights/VolumeBall.lean.)
+**(6)** [step 6] Prove: let E be a finite-dimensional real inner product space, c ∈ E, r > 0, and w : E → ℝ upper semicontinuous on B̄_e(c, r) and bounded below there, such that Δψ(y) ≥ 0 for every y ∈ B_e(c, r) and every smooth ψ : E → ℝ for which w − ψ has a local maximum at y (Δ the Laplacian). Then w(c) ≤ ⨍_(B_e(c,r)) w dλ; and, when dim E ≥ 1, w(x) is at most the mean of w over the sphere ∂B_e(x, t) for every closed ball B̄_e(x, t) ⊆ B̄_e(c, r), t > 0: the restriction of w to B_e(c, r) is subharmonic in the sense of PDE §3.2a. (AAC26, Space.lean, step 6, for the unit ball of ℝ^d; proof in AH/PlurisubharmonicWeights/VolumeBall.lean.)
 
-Route (T2). Let B̄_e(x, t) ⊆ B̄_e(c, r). On the sphere ∂B_e(x, t), w is upper semicontinuous and bounded, so Lipschitz functions g_k decrease to it, as in step 3 of (4). Tau Ceti's `TauCeti.exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere` gives H_k harmonic on B_e(x, t), continuous on B̄_e(x, t) and equal to g_k on the sphere. For ε > 0 the upper semicontinuous w − H_k + ε|z − x|² attains its maximum over B̄_e(x, t). Not at an interior point z_0: there ψ = H_k − ε|z − x|², made smooth on all of E by a cut-off away from z_0 (Mathlib `ContDiffBump`), would touch w from above with Δψ(z_0) = −2ε·dim E < 0. So the maximum is on the sphere, where w − g_k ≤ 0, and w(x) ≤ H_k(x) + εt². H_k(x) is the sphere mean of g_k (`InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq_of_continuousOn`); let ε → 0 and k → ∞ by monotone convergence. Averaging the sphere means over the radii (polar coordinates) gives the ball mean. For dim E = 0 the ball is a point and both sides are w(c).
+Route (T2). Let B̄_e(x, t) ⊆ B̄_e(c, r). On the sphere ∂B_e(x, t), w is upper semicontinuous and bounded, so Lipschitz functions g_k decrease to it, as in step 3 of (4). Tau Ceti's `TauCeti.exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere` gives H_k harmonic on B_e(x, t), continuous on B̄_e(x, t) and equal to g_k on the sphere. For ε > 0 the upper semicontinuous w − H_k + ε|z − x|² attains its maximum over B̄_e(x, t). Not at an interior point z_0: there ψ = H_k − ε|z − x|², made smooth on all of E by a cut-off away from z_0 (Mathlib `ContDiffBump`), would touch w from above with Δψ(z_0) = −2ε·dim E < 0. So the maximum is on the sphere, where w − g_k ≤ 0, and w(x) ≤ H_k(x) + εt². H_k(x) is the sphere mean of g_k (`InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq_of_continuousOn`); let ε → 0 and k → ∞ by monotone convergence. Averaging the sphere means over the radii (polar coordinates) gives the ball mean. For dim E = 0 the ball B_e(c, r) is the point c and both sides of the ball-mean inequality are w(c); the spheres ∂B_e(x, t) are then empty, and the sphere clause is asserted only for dim E ≥ 1.
 
 *Needs:* PDE §3.2a; Tau Ceti `TauCeti.exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere`, `InnerProductSpace.HarmonicOnNhd.integral_toSphere_eq_of_continuousOn`; Mathlib `ContDiffBump`, `MeasureTheory.Measure.toSphere`, `UpperSemicontinuousOn.exists_isMaxOn`.
 
@@ -269,10 +269,10 @@ Route (T1). Existence: a normalised radial bump. (ii): B̄(y, s) is compact in �
 Route (T2). Only c > 0 and n ≥ 1 need proof. Let c·|det M|² > 1, so M is invertible, and let L(ξ) = Σ_j ξ_j·M_j, a complex-linear isomorphism of ℂ^n. Put u(ξ) = w(y + Lξ) − |ξ|² on L^(−1)(Ω − y).
 
 1. u satisfies the hypothesis of (6) on every closed ball inside L^(−1)(Ω − y): if u − φ has a local maximum at ξ_0, then w − ψ with ψ(z) = φ(L^(−1)(z − y)) + |L^(−1)(z − y)|² has a local maximum at y + Lξ_0, so Σ_j Lev(ψ; y + Lξ_0; M_j) ≥ n; by `TauCeti.leviForm_comp_apply`, Lev(ψ; y + Lξ_0; M_j) = Lev(φ; ξ_0; e_j) + 1, and Σ_j Lev(φ; ξ_0; e_j) = Δφ(ξ_0)/4. So Δφ(ξ_0) ≥ 0, and by (6) u and its translates satisfy the ball sub-mean-value inequality on small balls.
-2. w_s(y + Lξ) = ∫ρ(ζ)·[u(ξ + sL^(−1)ζ) + |ξ + sL^(−1)ζ|²] dλ(ζ) = U(ξ) + Q(ξ), with Q a quadratic polynomial with ΔQ = 4n. U is of class C² near 0, since w_s is smooth near y by (5), and satisfies the ball sub-mean-value inequality on small balls about 0 (Fubini). For a C² function on ℝ^(2n), ⨍_(B_e(0,t)) U − U(0) = t²·ΔU(0)/(4n + 4) + o(t²), so ΔU(0) ≥ 0.
+2. w_s(y + Lξ) = ∫ρ(ζ)·[u(ξ + sL^(−1)ζ) + |ξ + sL^(−1)ζ|²] dλ(ζ) = U(ξ) + Q(ξ), with Q a quadratic polynomial with ΔQ = 4n. U is of class C² near 0, since w_s is smooth near y: B̄(y, s′) ⊆ Ω for some s′ > s, w is bounded and Borel there (12.1(a)), and near y, w_s is the convolution of w restricted to B̄(y, s′), extended by 0, with a smooth compactly supported kernel (13.4(c), Mathlib `HasCompactSupport.contDiff_convolution_left`). U satisfies the ball sub-mean-value inequality on small balls about 0 (Fubini). For a C² function on ℝ^(2n), ⨍_(B_e(0,t)) U − U(0) = t²·ΔU(0)/(4n + 4) + o(t²), so ΔU(0) ≥ 0.
 3. Σ_j Lev(w_s; y; M_j) = Δ(w_s∘(y + L·))(0)/4 = ΔU(0)/4 + n ≥ n.
 
-*Needs:* (5), (6), 12.1(b), 12.1(c), 13.4(c); Tau Ceti `TauCeti.leviForm_comp_apply`, `TauCeti.re_leviForm_apply`.
+*Needs:* (6), 12.1(a), 12.1(b), 12.1(c), 13.4(c); Tau Ceti `TauCeti.leviForm_comp_apply`, `TauCeti.re_leviForm_apply`; Mathlib `HasCompactSupport.contDiff_convolution_left`.
 
 **Checks.**
 
@@ -349,7 +349,7 @@ Route (T1). Iterating the circle sub-mean inequality in each coordinate and aver
 
     ∫ Lev(φ; y; α(y))·e^(−φ) dλ ≤ ∫ ( |Σ_j (∂_jα_j − ∂_jφ·α_j)|² + ½·Σ_(j,k) |∂̄_jα_k − ∂̄_kα_j|² )·e^(−φ) dλ.
 
-(AAC26, Space.lean, step 11; proof in AH/HolomorphicPeakFunctions/ContDiffHasCompactSupport.lean.)
+(AAC26, Space.lean, step 11; proof in AH/HolomorphicPeakFunctions/ContDiffHasCompactSupport.lean. The classical statement is the Bochner–Kodaira–Nakano identity and inequality, DemaillyCADG, Chapter VII, Theorem 1.2 and (2.1), pp. 330–332, and Chapter VIII, (4.2), p. 370, read in bidegree (n, 1) on ℂ^n with the Euclidean metric and the trivial line bundle with the metric e^(−φ).)
 
 Route (T2). Put δ_jf = e^φ·∂_j(e^(−φ)f) = ∂_jf − ∂_jφ·f, the formal adjoint of −∂̄_j in L²(e^(−φ)dλ): ∫ ∂̄_jf·conj(g)·e^(−φ) = −∫ f·conj(δ_jg)·e^(−φ) for compactly supported smooth f, g (Mathlib `integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable`). Expanding the squares, integrating by parts twice and using the commutator δ_j∂̄_k − ∂̄_kδ_j = ∂_j∂̄_kφ gives the Morrey–Kohn–Hörmander identity
 
@@ -391,7 +391,7 @@ Route (T1). For a real test function φ, Δφ = 4·Σ_j ∂̄_j(∂_jφ), so ∫
 
 ### 14.4 Admissible triples and the cut-off existence theorem
 
-**(a)** Let Ω ⊆ ℂ^n be open. Define: (g, F, φ) is an admissible triple on Ω if g : ℂ^n → ℂ and φ : ℂ^n → ℝ are smooth on Ω, F : ℂ^n → ℝ is continuous and nonnegative on Ω, and for y ∈ Ω and v ∈ ℂ^n, Lev(φ; y; v) ≥ 0 and |∂̄g(y)(v)|² ≤ F(y)·Lev(φ; y; v). (AAC26, Space.lean, admissible data; the definition of filed §14.)
+**(a)** Let Ω ⊆ ℂ^n be open. Define: (g, F, φ) is an admissible triple on Ω if g : ℂ^n → ℂ and φ : ℂ^n → ℝ are smooth on Ω, F : ℂ^n → ℝ is continuous and nonnegative on Ω, and for y ∈ Ω and v ∈ ℂ^n, Lev(φ; y; v) ≥ 0 and |∂̄g(y)(v)|² ≤ F(y)·Lev(φ; y; v). (AAC26, Space.lean, admissible data.)
 
 - F(y) bounds the norm |∂̄g(y)|²_(i∂∂̄φ) = sup over v of |∂̄g(y)(v)|²/Lev(φ; y; v) of SingularHermitianMetricsAndL2Methods §3.8, with 0/0 = 0: the triple is admissible exactly when F is at least that norm. If Lev(φ; y; ·) ≥ λ(y)·|·|² with λ > 0 continuous, F = |∂̄g|²/λ is admissible.
 - (g, F, φ) admissible implies (g, F, φ + φ′) admissible for smooth φ′ with Lev(φ′) ≥ 0, and (g, F/t, tφ) admissible for t > 0.
@@ -410,7 +410,7 @@ Suppose there are b and functions η_k : ℂ^n → [0, 1] (k ∈ ℕ), smooth wi
 
 (AAC26, Space.lean, step 14; proof in AH/PlurisubharmonicWeights/DifferentiableOnConstHM.lean, a file of the development the sources service does not read; the statement is read in Space.lean.)
 
-Route (T2), Hörmander's three-weight method. Let H_1 = L²(Ω, e^(−(φ−2ψ))), H_2 the (0,1)-forms in L²(Ω, e^(−(φ−ψ))), H_3 the (0,2)-forms in L²(Ω, e^(−φ)), and T : H_1 → H_2, S : H_2 → H_3 the weak ∂̄, closed and densely defined.
+Route (T2), Hörmander's three-weight method (named, and attributed to Hörmander, in DemaillyCADG, Chapter VIII, §6, p. 376, which proves its estimates by complete metrics instead); steps 3 and 4 are the abstract existence theorem for T and S with S∘T = 0, DemaillyCADG, Chapter VIII, Theorem 1.2, p. 364, in the form of the proof of Theorem 4.5 there, p. 371. Let H_1 = L²(Ω, e^(−(φ−2ψ))), H_2 the (0,1)-forms in L²(Ω, e^(−(φ−ψ))), H_3 the (0,2)-forms in L²(Ω, e^(−φ)), and T : H_1 → H_2, S : H_2 → H_3 the weak ∂̄, closed and densely defined.
 
 1. Density: the cut-offs η_k make the compactly supported smooth forms dense in Dom T* ∩ Dom S for the graph norm; the bound ‖Dη_k‖² ≤ b·e^ψ is exactly what the weights φ − 2ψ, φ − ψ, φ absorb.
 2. For compactly supported smooth f, T*f = −e^(−ψ)·(Σ_j δ_jf_j + Σ_j ∂_jψ·f_j) with δ_j for the weight φ, so ‖T*f‖² = ∫|Σ_j δ_jf_j + Σ_j ∂_jψ·f_j|²e^(−φ), and (11), with (a + b)² ≤ 2a² + 2b² and the hypothesis on Lev(φ), gives ∫ Lev(φ_0; y; f(y))e^(−φ) ≤ 2‖T*f‖² + ‖Sf‖², and by 1 for every f ∈ Dom T* ∩ Dom S.
@@ -441,9 +441,9 @@ Route (T1). If ∫_Ω F·e^(−φ) = ∞, h = 0 works. Otherwise: a smooth exhau
 
 (AAC26, Space.lean, step 16, with the constant 2; proof in AH/AnalyticStepProofs/DifferentiableOnConstENNReal.lean.)
 
-Route (T2). Let ρ_Ω be the exhaustion of EntireCurvesAndGeneralType §3.3(d); for a real c, Ω_c = {ρ_Ω < c} is relatively compact in Ω and pseudoconvex, with the exhaustion ρ_Ω − log(c − ρ_Ω). By 13.1(d) and SingularHermitianMetricsAndL2Methods §0.3(a), the radial regularisations w_ε are smooth and plurisubharmonic on a neighbourhood of the closure of Ω_c for small ε and decrease to w as ε ↓ 0. The weight w_ε + φ is plurisubharmonic of class C² with Lev(w_ε + φ) ≥ Lev(φ), so |∂̄g|²_(i∂∂̄(w_ε+φ)) ≤ F, and SingularHermitianMetricsAndL2Methods §3.8 on Ω_c gives u_ε with ∂̄u_ε = ∂̄g and ∫_(Ω_c) |u_ε|²e^(−(w_ε+φ)) ≤ ∫_(Ω_c) F·e^(−(w_ε+φ)) ≤ ∫_Ω F·e^(−(w+φ)). For ε ≤ ε_1, e^(−w_ε) ≥ e^(−w_(ε_1)), so the u_ε are bounded in L²(Ω_c, e^(−(w_(ε_1)+φ))); a weak limit u_c solves ∂̄u_c = ∂̄g with ∫_(Ω_c) |u_c|²e^(−(w_(ε_1)+φ)) at most the same bound for every ε_1, hence, by monotone convergence as ε_1 → 0, with the weight e^(−(w+φ)). A diagonal weak limit as c → ∞ gives u on Ω, and (13) gives h = g − u holomorphic.
+Route (T2). Let ρ_Ω be the exhaustion of EntireCurvesAndGeneralType §3.3(d); for a real c, Ω_c = {ρ_Ω < c} is relatively compact in Ω and pseudoconvex, with the exhaustion ρ_Ω − log(c − ρ_Ω), hence pseudoconvex in the sense of SingularHermitianMetricsAndL2Methods §3.1, as in the route of (15). By 13.1(d) and SingularHermitianMetricsAndL2Methods §0.3(a), the radial regularisations w_ε are smooth and plurisubharmonic on a neighbourhood of the closure of Ω_c for small ε and decrease to w as ε ↓ 0. The weight w_ε + φ is plurisubharmonic of class C² (SingularHermitianMetricsAndL2Methods §0.1, the C² criterion) with Lev(w_ε + φ) ≥ Lev(φ), so |∂̄g|²_(i∂∂̄(w_ε+φ)) ≤ F, and SingularHermitianMetricsAndL2Methods §3.8 on Ω_c gives u_ε with ∂̄u_ε = ∂̄g and ∫_(Ω_c) |u_ε|²e^(−(w_ε+φ)) ≤ ∫_(Ω_c) F·e^(−(w_ε+φ)) ≤ ∫_Ω F·e^(−(w+φ)). For ε ≤ ε_1, e^(−w_ε) ≥ e^(−w_(ε_1)), so the u_ε are bounded in L²(Ω_c, e^(−(w_(ε_1)+φ))); a weak limit u_c solves ∂̄u_c = ∂̄g with ∫_(Ω_c) |u_c|²e^(−(w_(ε_1)+φ)) at most the same bound for every ε_1, hence, by monotone convergence as ε_1 → 0, with the weight e^(−(w+φ)). A diagonal weak limit as c → ∞ gives u on Ω, and (13) gives h = g − u holomorphic.
 
-*Needs:* (13), (15), 13.1(d), 14.4(a); EntireCurvesAndGeneralType §3.3(d); SingularHermitianMetricsAndL2Methods §§0.3 and 3.8; Mathlib `MeasureTheory.lintegral_liminf_le`.
+*Needs:* (13), 13.1(d), 14.4(a); EntireCurvesAndGeneralType §3.3(d); SingularHermitianMetricsAndL2Methods §§0.1, 0.3, 3.1 and 3.8; Mathlib `MeasureTheory.lintegral_liminf_le`.
 
 **Checks.**
 
@@ -500,7 +500,7 @@ Route (T2), a local form with Gaussian decay of the peak-section construction.
 **Checks.**
 
 - v = l|z|² on ℂ (n = 1): the constant h = c with c² = l/(π(1 − e^(−l))) has ∫_(B(0,1)) |h|²e^(−v) = c²·π(1 − e^(−l))/l = 1 and |h(y)|²e^(−v(y)) = c²·e^(−l|y|²) ≤ c²·e^(−(l/8)|y|²).
-- The decay rate cannot exceed l: for v = l|z|² and a rate β > l in place of l/8, the h obtained for R → ∞ would have, by normal families (EntireCurvesAndGeneralType §3.2(c)), a limit h_∞ entire with |h_∞(y)|² ≤ C·e^((l−β)|y|²) → 0 at infinity, so h_∞ = 0 by Liouville's theorem, against ∫_(B(0,1)) |h_∞|²e^(−v) ≥ 1.
+- The decay rate cannot exceed l: for n = 1 (where ‖y‖_∞ = |y|), v = l|z|² and a rate β > l in place of l/8, the h obtained for R → ∞ would have, by normal families (EntireCurvesAndGeneralType §3.2(c)), a limit h_∞ entire with |h_∞(y)|² ≤ C·e^((l−β)|y|²) → 0 at infinity, so h_∞ = 0 by Liouville's theorem, against ∫_(B(0,1)) |h_∞|²e^(−v) ≥ 1. For n ≥ 2 the bound is C·e^(l|y|² − β‖y‖_∞²), which tends to 0 as y_1 → ∞ with the other coordinates fixed, and Liouville's theorem in y_1 gives h_∞ = 0 again.
 
 ### 15.3 Packing near a set of positive outer measure
 
@@ -512,7 +512,7 @@ Route (T2), a local form with Gaussian decay of the peak-section construction.
 
 (AAC26, Space.lean, step 20; proof in AH/AnalyticStepProofs/EqZeroOrPosNonemptyOfMeasureNeZero.lean.)
 
-Route (T1). Replace G by G ∩ B(0, R) with R so large that its outer measure μ_0 is positive and finite, and let G′ = `MeasureTheory.toMeasurable` of it: a measurable set with λ(G′) = μ_0 and λ(G′ ∩ A) = λ(G ∩ A) for every measurable A (`MeasureTheory.measure_toMeasurable`, `MeasureTheory.Measure.measure_toMeasurable_inter_of_sfinite`). Put c = μ_0/(2·9^n). Given ε ≤ 1/2, let θ = (ε/(12√n))^(2n)/(1 + λ(B_e(0, 1))). By the Lebesgue density theorem (`IsUnifLocDoublingMeasure.ae_tendsto_measure_inter_div`, for Euclidean balls) and Egorov's theorem (`MeasureTheory.tendstoUniformlyOn_of_ae_tendsto`) along the radii 2^(−j), there are a measurable A ⊆ G′ with λ(A) ≥ μ_0/2 and t_0 > 0 with λ(B_e(x, t) ∖ G′) ≤ θ·λ(B_e(x, t)) for x ∈ A and t < t_0. For s < t_0/(6√n), partition ℂ^n = ℝ^(2n) into the cubes of side 3s centred on the lattice 3s·ℤ^(2n), and call a lattice point q good if its cube meets A. At most λ(A)/(3s)^(2n) cubes are needed to cover A, so there are at least μ_0/(2·9^n·s^(2n)) good points. For good q, a point x ∈ A in its cube has B(q, 3s) ⊆ B_e(x, 6√n·s); if some z ∈ B(q, 2s) had no point of G within ε·s, then B(z, εs) ⊆ B_e(x, 6√n·s) would meet G′ in a null set, so λ(B_e(x, 6√n·s) ∖ G′) ≥ (π·ε²s²)^n, contradicting the choice of θ. So G is εs-dense in B(q, 2s); choose y_q ∈ G with ‖y_q − q‖_∞ < εs. The polydiscs B(y_q, s) ⊆ B(q, 3s/2) are pairwise disjoint and every point of B(y_q, s) ⊆ B(q, 2s) is within εs of G. For ε > 1/2 use the points for ε = 1/2.
+Route (T1). Replace G by G ∩ B(0, R) with R so large that its outer measure μ_0 is positive and finite, and let G′ = `MeasureTheory.toMeasurable` of it: a measurable set with λ(G′) = μ_0 and λ(G′ ∩ A) = λ(G ∩ A) for every measurable A (`MeasureTheory.measure_toMeasurable`, `MeasureTheory.Measure.measure_toMeasurable_inter_of_sfinite`). Put c = μ_0/(2·9^n). Given ε ≤ 1/2, let θ = (ε/(12√n))^(2n)/(1 + λ(B_e(0, 1))). By the Lebesgue density theorem (`IsUnifLocDoublingMeasure.ae_tendsto_measure_inter_div`, for Euclidean balls) and Egorov's theorem (`MeasureTheory.tendstoUniformlyOn_of_ae_tendsto`) along the radii 2^(−j), there are a measurable A ⊆ G′ with λ(A) ≥ μ_0/2 and t_0 > 0 with λ(B_e(x, t) ∖ G′) ≤ θ·λ(B_e(x, t)) for x ∈ A and t < t_0. For s < t_0/(6√n), partition ℂ^n = ℝ^(2n) into the cubes of side 3s centred on the lattice 3s·ℤ^(2n), and call a lattice point q good if its cube meets A. The cubes that meet A cover A and each has measure (3s)^(2n), so at least λ(A)/(3s)^(2n) ≥ μ_0/(2·9^n·s^(2n)) of them meet A: there are at least that many good points. For good q, a point x ∈ A in its cube has B(q, 3s) ⊆ B_e(x, 6√n·s); if some z ∈ B(q, 2s) had no point of G within ε·s, then B(z, εs) ⊆ B_e(x, 6√n·s) would meet G′ in a null set, so λ(B_e(x, 6√n·s) ∖ G′) ≥ (π·ε²s²)^n, contradicting the choice of θ. So G is εs-dense in B(q, 2s); choose y_q ∈ G with ‖y_q − q‖_∞ < εs. The polydiscs B(y_q, s) ⊆ B(q, 3s/2) are pairwise disjoint and every point of B(y_q, s) ⊆ B(q, 2s) is within εs of G. For ε > 1/2 use the points for ε = 1/2.
 
 *Needs:* Mathlib `MeasureTheory.toMeasurable`, `MeasureTheory.measure_toMeasurable`, `MeasureTheory.Measure.measure_toMeasurable_inter_of_sfinite`, `IsUnifLocDoublingMeasure.ae_tendsto_measure_inter_div`, `MeasureTheory.tendstoUniformlyOn_of_ae_tendsto`.
 
@@ -544,12 +544,16 @@ Route (T1). Replace G by G ∩ B(0, R) with R so large that its outer measure μ
 Route (T2).
 
 1. Plurisubharmonicity: by 13.1(b) and (4), w is plurisubharmonic in disc form on B(y_0, r); fix a circled mollifier ρ ((5)).
-2. Good centres: (9) gives Λ_0 and a set G ⊆ B(y_0, r/2) of positive outer measure on which w_s(y) ≤ w(y) + Λs² and tr Lev w_s ≤ Λ on B(y, 10s) for s < r/100, with Λ = max(Λ_0, 1). By (7) and (8), at points z with B̄(z, s) ⊆ B(y_0, r), l·|v|² ≤ Lev(w_s; z; v) ≤ Λ·|v|² with l = c/Λ^(n−1).
+2. Good centres: (9) gives Λ_0 and a set G ⊆ B(y_0, r/2) of positive outer measure such that, for y ∈ G and s < r/100, w_s(y) ≤ w(y) + Λ_0s² and tr Lev w_s ≤ Λ_0 on B(y, 10s); put Λ = max(Λ_0, 1). By (7) and (8), for y ∈ G, s < r/100 and z ∈ B(y, 10s), l·|v|² ≤ Lev(w_s; z; v) ≤ Λ·|v|² with l = c/Λ^(n−1); such z have B̄(z, s) ⊆ B(y_0, r), because ‖y − y_0‖_∞ < r/2 and 11s < r/2.
 3. Peak functions: (20) gives c_0 and, for a scale s comparable to R·(σ²m)^(−1/2), at least c_0·s^(−2n) centres y_i ∈ G with disjoint polydiscs B(y_i, s) on which G is dense to within a fraction of s. Rescaled by z = y_i + x/(σ√m), the weight m·w_s has Levi form between σ²·l and σ²·Λ, and (19), with the constant C_1 for (σ²l, σ²Λ), gives a holomorphic peak function with Gaussian decay at the rate σ²l/8; a cut-off at radius R gives g_i, supported in B(y_i, s), whose ∂̄ is supported where the Gaussian factor is at most e^(−σ²lR²/C′).
 4. Comparison of the weights: w ≤ w_s gives ∫|g_i|²e^(−mw) ≥ ∫|g_i|²e^(−mw_s), which (19) bounds below. The numerator ∫|∂̄g_i|²e^(−mw) is compared with ∫|∂̄g_i|²e^(−mw_s) on polydiscs of radius comparable to m^(−1/2) by the uniform integrability (10), applied to normalised plurisubharmonic functions built from m·w and the pluriharmonic part of the Taylor expansion of w_s at the centre; the normalisation k(0) ≥ −κ comes from w_s(y_i) ≤ w(y_i) + Λs² (y_i ∈ G) and from σ ≤ κ/(Λ(1 + 64n)). The outcome is ∫|∂̄g_i|²e^(−mw) ≤ C′·e^(−σ²lR²/C′)·∫|g_i|²e^(−mw), with C′ independent of m, R and i.
 5. Constants: given C, choose R so large that C·C′·e^(−σ²lR²/C′) < τ, and τ ≤ 1 so small that the support condition τm·‖z − y_i‖_∞² ≤ 1 holds and the number of centres, about c_0·(σ²m)^n/R^(2n), is at least C·τ·m^n. The bookkeeping of the constants, and the comparison of the weights m·w and m·w_s on the supports in step 4, are the development's (AH/PlurisubharmonicWeights/HlengthBall.lean).
 
 *Needs:* (4), (5), (7), (8), (9), (10), (19), (20), 12.2(d), 13.1(b), 15.4(a).
+
+**Checks.**
+
+- The two-sided Levi bound of step 2 holds near the good centres only. For n = 1 and w(z) = |z| + |z|² on B(0, r), w is of class P and bounded, and satisfies det ≥ 1 in the viscosity sense (off 0, Lev(w; z; 1) = 1/(4|z|) + 1; at 0 no test function touches w from above, as in the second Check of 12.1). Yet Lev(w_s; 0; 1) = 1 + (1/(4s))·∫ρ(ζ)/|ζ| dλ(ζ) → ∞ as s → 0, and 0 ∉ G, since w_s(0) − w(0) = s·m_1 + s²·m_2, with m_k = ∫ρ(ζ)|ζ|^k dλ(ζ) and m_1 > 0, exceeds Λs² for small s.
 
 **(22)** [step 22] Prove: let y_0 ∈ ℂ^n, r > 0, w : ℂ^n → ℝ and ψ : ℂ^n → ℝ smooth. If (B(y_0, r), w, 0) has the bump property, so does (B(y_0, r), w, ψ). (AAC26, Space.lean, step 22; proof in AH/AnalyticStepProofs/BallNonnegToNNReal.lean.)
 
@@ -702,8 +706,8 @@ Layers 12–15 ((4), (16), (21), (22), 12.2(d), 14.4(a)); EntireCurvesAndGeneral
 
 ## Downstream consumers
 
-- EntireCurvesAndGeneralTypePartIV (the fourth part of the family: the derivative bound from the absence of entire curves, the envelope condition from sections, the weight at the threshold and the family's two theorems) uses 12.1(a)–(c) (class P and the bound det ≥ c in the viscosity sense), (58) for the weight at the threshold, 16.1(b) (local determinant bounds along the branches) and (29) for the count of sections.
-- Through EntireCurvesAndGeneralTypePartIV, every consumer of the family's two theorems.
+- EntireCurvesAndGeneralTypePartIV (the planned fourth part of the family: the derivative bound from the absence of entire curves, the envelope condition from sections, the weight at the threshold and the family's two theorems) is planned to use 12.1(a)–(c) (class P and the bound det ≥ c in the viscosity sense), (58) for the weight at the threshold, 16.1(b) (local determinant bounds along the branches) and (29) for the count of sections.
+- Through the planned EntireCurvesAndGeneralTypePartIV, every consumer of the family's two theorems.
 - The statements of Layers 12–14 are general facts of pluripotential theory: the viscosity bounds of 12.1–12.2, the equivalence (4), the viscosity sub-mean-value inequality (6), the mollification bounds (7) and (9), and the bump property (21) serve a roadmap on viscosity solutions of complex Monge–Ampère equations; (20) is a packing lemma for sets of positive outer measure; (26) and (28) are statements about analytic covers of ℂ^n.
 
 ## Scope and ownership
@@ -719,7 +723,7 @@ This roadmap owns:
 
 Stated elsewhere and used here, not restated:
 
-- EntireCurvesAndGeneralType, the base of the family: §3.1(b) (the Green formula on the disc), §3.2(c) (the polydisc sub-mean-value inequality and normal families), §3.3(d) (pseudoconvex open sets of ℂ^n), §4.1 (cones, frames, F_χ), §4.2(a) (the Levi form of log|·|² and Gram(MB) = |det M|²·Gram(B)), §4.3(b) (the geometry of a cone), §4.5 (scale-invariant functions, Φ, ω and the clauses (d)(ii) and (d)(iii)), §4.6(f) (invariant extensions), §6.1 (branched-cover data) and §6.2 (branches and the pseudoconvex neighbourhood with a holomorphic root).
+- EntireCurvesAndGeneralType, the base of the family: §3.1(b) (the Green formula on the disc), §3.2(c) (the polydisc sub-mean-value inequality and normal families), §3.3(d) (pseudoconvex open sets of ℂ^n), §4.1 (cones, frames, F_χ), §4.2(a) (the Levi form of log|·|² and Gram(MB) = |det M|²·Gram(B)), §4.3(b) (the geometry of a cone), §4.4 (curvature fields), §4.5 (scale-invariant functions, Φ, ω and the clauses (d)(ii) and (d)(iii)), §4.6(f) (invariant extensions), §6.1 (branched-cover data) and §6.2 (branches and the pseudoconvex neighbourhood with a holomorphic root).
 - EntireCurvesAndGeneralTypePartII §8.2 (supersolutions at a level and their infimum) and §8.3 ((43): constant supersolutions, scaling and stability).
 - SingularHermitianMetricsAndL2Methods §0.1 (plurisubharmonic functions with values in [−∞, ∞) and the C² criterion), §0.3(a) (radial regularisation), §1.2 (Skoda's uniform integrability), §3.1 (the pseudoconvexity it uses), §3.7(a) (the sub-mean-value inequality with a weight) and §3.8 (Hörmander's estimate with the datum measured by the Levi form).
 - PDE §3.2a (subharmonic functions with values in [−∞, ∞)), whose class (6) reaches from the viscosity side.
@@ -733,7 +737,7 @@ Boundaries with neighbours:
 - *Weyl's lemma for ∂̄.* PseudoholomorphicCurveAnalysis §3.2 has the one-variable regularity of ∂̄ on planar domains, and Tau Ceti has its case ∂̄u = 0 (`TauCeti.HasWeakConjWirtingerDerivOn.exists_differentiableOn_ae_eq`); (13) is the n-variable statement.
 - *The Riemann extension theorem.* ComplexKahlerGeometry §3.5 states the local Riemann extension theorem on open subsets of ℂ^n; its local form is the pinned `TauCeti.exists_analyticOnNhd_eqOn_sdiff_setOf_forall_eq_zero`, which (26) uses.
 - *Supersolutions.* EntireCurvesAndGeneralTypePartII defines supersolutions and their infimum and proves only the finiteness of the infimum from above; the matrix lemma 12.2(d)(i) is the argument inside the route of EntireCurvesAndGeneralTypePartII §8.2(e), stated once here.
-- *The later part.* EntireCurvesAndGeneralTypePartIV applies (58) along the branches of a cover at the threshold weight and (29) to count sections, and proves the family's two theorems; no statement here depends on them.
+- *The later part.* EntireCurvesAndGeneralTypePartIV, the planned fourth part, is planned to apply (58) along the branches of a cover at the threshold weight and (29) to count sections, and to prove the family's two theorems, which are outside this roadmap; no statement here depends on them.
 
 ## Exact supplier contracts
 
@@ -760,13 +764,13 @@ Boundaries with neighbours:
 - §3.1(b)(i): m(u) − u(0) = ∫_𝔻 G·Lev(u; z; 1) dA for u of class C² near the closed disc. Used in 13.1(e), (4), (9).
 - §3.2(c): (ii) for h holomorphic on Ω and B(y, s) ⊆ Ω, |h(y)|²·λ(B(y, s)) ≤ ∫_(B(y,s)) |h|² dλ; (iii) normal families in eventual form. Used in (19), (25), (28).
 - §3.3(d): an open Ω ⊆ ℂ^n is pseudoconvex if it has a smooth exhaustion with nonnegative Levi form; the Checks of §3.3 give the exhaustion Σ_i −log(R² − |z_i|²) of the polydisc B(0, R). Used in (15), (16), (19).
-- §4.1, §4.2(a), §4.3(b)(i), (iii), (v), (vi), §4.5 with (d)(ii), (d)(iii), §4.6(f): cones, frames and F_χ; Lev(log|·|²; y; V) = FS(y; V) and Gram(MB) = |det M|²·Gram(B); the compact unit slice, scaling, charts through frames and their local surjectivity; scale-invariant functions with the bound |ω_(δ,φ)|, |Lev(φ)| ≤ b·FS and the Levi form of Φ_(δ,φ) along framed curves; invariant extensions of functions on a chart. Used in Layer 12 and in (25).
+- §4.1, §4.2(a), §4.3(b)(i)–(vi), §4.4, §4.5 with (d)(ii), (d)(iii), §4.6(f): cones, frames and F_χ; Lev(log|·|²; y; V) = FS(y; V) and Gram(MB) = |det M|²·Gram(B); the compact unit slice, polynomial fields σ_1, …, σ_R spanning every T_y, scaling, a frame through every point, charts through frames and their local surjectivity; curvature fields; scale-invariant functions with the bound |ω_(δ,φ)|, |Lev(φ)| ≤ b·FS and the Levi form of Φ_(δ,φ) along framed curves; invariant extensions of functions on a chart. Used in Layer 12 and in (25).
 - §6.1, §6.2(a)(i)–(iii), §6.2(b): branched-cover data, branches, their existence on polydiscs of radius ρ_a with |Δ(ξ_0)| ≤ 2|Δ(ξ)|, polynomial bounds on the roots, and a pseudoconvex Ω ⊆ ℂ × ℂ^n with a holomorphic root r and a ∈ ℕ. Used in Layer 16.
 
 ### From TauCetiRoadmap.EntireCurvesAndGeneralTypePartII
 
-- §8.2: (a) supersolutions at level δ at a point (for functions of class C² near it) and on the cone (scale-invariant functions that are supersolutions at every point of pts); (b) their infimum φ_min,δ ∈ [−∞, +∞], invariant under nonzero scalars and < +∞ for n ≥ 1. Used in Layer 12.
-- §8.3, (43): (i) constant supersolutions; (iii) scaling, and supersolutions at a point from a negative value of ω_(δ,φ) on T_y; (iv) stability on compact sets under small C² perturbations. Used in (55), (56).
+- §8.2: (a) supersolutions at level δ at a point (for functions of class C² near it) and on the cone (scale-invariant functions that are supersolutions at every point of pts); (b) their infimum φ_min,δ ∈ [−∞, +∞], invariant under nonzero scalars and at most every supersolution. Used in Layer 12.
+- §8.3, (43): (i) constant supersolutions, so that φ_min,δ < +∞ for n ≥ 1; (iii) scaling, and supersolutions at a point from a negative value of ω_(δ,φ) on T_y; (iv) stability on compact sets under small C² perturbations. Used in (e), (55), (56).
 
 ### From TauCetiRoadmap.SingularHermitianMetricsAndL2Methods
 
@@ -784,3 +788,4 @@ Boundaries with neighbours:
 ## References
 
 - [AAC26] Levent Alpöge (original release); Andrew V. Sutherland (readable edition), *Readable edition of the Alpöge–Anonymous–Claude Lean proofs*, project 04-bombieri-lang-heights-hypersurfaces, 2026, GitHub repository AndrewVSutherland/alpoge-anon-claude at commit 91ea0fd, Apache-2.0. A machine-written Lean development over Mathlib, unrefereed; cited by file and by the step numbering of AH/AnalyticStepProofs/BirationalData.lean for definitions, statements and proof routes in Layers 12–16.
+- [DemaillyCADG] Jean-Pierre Demailly, *Complex Analytic and Differential Geometry*, author's version of 21 June 2012 (Institut Fourier, Grenoble): Chapter VII, Theorem 1.2 and (2.1) (the Bochner–Kodaira–Nakano identity and inequality), Chapter VIII, Theorem 1.2 (the abstract existence theorem for L² estimates), (4.2) and Theorem 4.5, and §6 (Hörmander's estimates); cited for the classical forms of (11) and (14).

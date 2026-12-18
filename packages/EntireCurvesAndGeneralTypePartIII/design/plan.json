@@ -229,6 +229,7 @@
      },
      "prerequisites": [
       "target:12.54",
+      "roadmap:EntireCurvesAndGeneralTypePartII §8.2",
       "roadmap:EntireCurvesAndGeneralTypePartII §8.3",
       "roadmap:EntireCurvesAndGeneralType §4.3(b)",
       "roadmap:EntireCurvesAndGeneralType §4.5",
@@ -460,7 +461,7 @@
      "id": "13.6",
      "kind": "theorem",
      "name": "le_setAverage_of_viscosity_laplacian_nonneg",
-     "statement": "E finite-dimensional real inner product space, w usc and bounded below on a closed ball, Laplacian of every smooth test function touching from above at interior points >= 0: w(centre) <= ball average, and w is subharmonic in the sense of PDE §3.2a on the open ball.",
+     "statement": "E finite-dimensional real inner product space, w usc and bounded below on a closed ball, Laplacian of every smooth test function touching from above at interior points >= 0: w(centre) <= ball average, and, when dim E >= 1, w is subharmonic in the sense of PDE §3.2a on the open ball.",
      "hypotheses": [
       "E finite-dimensional real inner product space",
       "r > 0"
@@ -559,10 +560,12 @@
       "where": "AH/HolomorphicPeakFunctions/Space.lean, step 7; proof AH/PlurisubharmonicWeights/EqZeroOrPosBBound.lean"
      },
      "prerequisites": [
-      "target:13.5",
+      "target:12.a",
+      "target:13.c",
       "target:13.6",
       "target:12.c",
-      "tauceti:TauCeti.leviForm_comp_apply"
+      "tauceti:TauCeti.leviForm_comp_apply",
+      "mathlib:HasCompactSupport.contDiff_convolution_left"
      ],
      "api": [],
      "tests": [
@@ -855,11 +858,12 @@
      },
      "prerequisites": [
       "target:14.13",
-      "target:14.15",
       "target:13.d",
       "target:14.a",
       "roadmap:EntireCurvesAndGeneralType §3.3(d)",
+      "roadmap:SingularHermitianMetricsAndL2Methods §0.1",
       "roadmap:SingularHermitianMetricsAndL2Methods §0.3",
+      "roadmap:SingularHermitianMetricsAndL2Methods §3.1",
       "roadmap:SingularHermitianMetricsAndL2Methods §3.8",
       "mathlib:MeasureTheory.lintegral_liminf_le"
      ],
@@ -1036,7 +1040,13 @@
       "target:13.b"
      ],
      "api": [],
-     "tests": []
+     "tests": [
+      {
+       "name": "levi_bound_near_good_centres",
+       "kind": "non-example",
+       "statement": "n = 1, w = |z| + |z|^2: det >= 1 in the viscosity sense, but Lev(w_s; 0; 1) = 1 + (1/(4s)) int rho/|zeta| -> infinity and 0 is not a good centre; the two-sided Levi bound holds only on B(y, 10s) for y in G."
+      }
+     ]
     },
     {
      "id": "15.22",
@@ -1316,12 +1326,13 @@
     "§4.1",
     "§4.2(a)",
     "§4.3(b)",
+    "§4.4",
     "§4.5",
     "§4.6(f)",
     "§6.1",
     "§6.2"
    ],
-   "what": "Base of the family: disc formulas, polydisc sub-mean value and normal families, pseudoconvex open sets, cones with frames, Gram and FS, the geometry of a cone, Phi and omega with their Levi forms, invariant extensions, branched-cover data, branches and the pseudoconvex neighbourhood with a holomorphic root."
+   "what": "Base of the family: disc formulas, polydisc sub-mean value and normal families, pseudoconvex open sets, cones with frames and curvature fields, Gram and FS, the geometry of a cone, Phi and omega with their Levi forms, invariant extensions, branched-cover data, branches and the pseudoconvex neighbourhood with a holomorphic root."
   },
   {
    "roadmap": "EntireCurvesAndGeneralTypePartII",
