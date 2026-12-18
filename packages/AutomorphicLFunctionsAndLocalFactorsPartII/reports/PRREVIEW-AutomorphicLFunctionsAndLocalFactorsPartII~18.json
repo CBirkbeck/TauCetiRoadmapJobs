@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicLFunctionsAndLocalFactorsPartII~18",
+  "head": "a9a8991824c310eb8330bc895838e8a709baf3bf",
+  "pr": 4856,
+  "folder": "AutomorphicLFunctionsAndLocalFactorsPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 07d4593; this round checks the pull request's title and description against the head: 51 README and 15 Lean files confirmed, 186 closed declarations in 28 consumer roadmaps reproduced (179 gap slugs in 27 READMEs plus 7 unslugged contracts of GSp4NonregularModularityLifting), the sentence on this folder (LocalLanglandsCorrespondenceForG2 cites §10.8) confirmed; previous C01 repaired, N01 carried, D01 stands; seeded sample lies in untouched text (0 locators rechecked); one adversarial row computed for the §10.8 Check; worker's automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with no output",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "With §10.8, two roadmaps on main own the local converse theorem for generic `GL_n`: this one and LocalFactorsOfTwistsAndTypes (§6.4)",
+    "where": "RiemannHypothesisForDirichletLFunctions/LocalFactorsOfTwistsAndTypes §6.4 must cite §10.8",
+    "raised": "PRREVIEW-AutomorphicLFunctionsAndLocalFactorsPartII~4"
+   }
+  ],
+  "text": "d77cd7ae1a03becd",
+  "supplier_gaps": "add"
+ }
+}
