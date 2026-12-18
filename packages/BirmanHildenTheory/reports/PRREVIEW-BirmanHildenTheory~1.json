@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BirmanHildenTheory~1",
+  "head": "eceb342163eda4a86fc95df2f48d127a12e1c9a1",
+  "pr": 7183,
+  "folder": "BirmanHildenTheory",
+  "date": "2026-12-18",
+  "findings": 8,
+  "blocking": 8,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "Full review. Scope passes on its own (geometric topology; Margalit-Winarski Bull. LMS, Aramayona-Leininger-Souto Geom. Topol. 2009, Ghaswala-Winarski Michigan Math. J. 2017; no author match). Seeded sample (0.1-0.5, 1.1, 1.2, 2.1, 2.2, 2.4, 3.2, 3.3, 3.4, 4.1, 5.1) checked against arXiv texts of Margalit-Winarski v1, Winarski v1, Aramayona-Leininger-Souto v1, Ghaswala-Winarski v2 and Afton-Calegari-Chen-Lyman v3. Margalit-Winarski section numbers from section 5 on do not match v1; the published version was paywalled. 38 supplier citations resolved on main; MappingClassGroupsAndCanonicalRepresentations 0.2 does not state punctured Dehn-Nielsen-Baer injectivity. Suggested.lean elaborates with 4 sorry warnings only. Counterexample for exists_lift_of_degree_two_of_sphere: z^2 with B = {0,1,infinity}, g = 1 - z. Scratch probes of the punctured Winarski statement and the corrected lift statement elaborate. Dependency check: 0 problems. Automatic checks: the only failed check (TeX syntax at README lines 506-507) is a false positive, a code span continued across a line break.",
+  "text": "38bb763022f18cac",
+  "supplier_gaps": "add"
+ }
+}
