@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TannakaDualityForStacks~1",
+  "head": "d9d97efc7b280700db6c43d7ce5248a010e3c8d7",
+  "pr": 7182,
+  "folder": "TannakaDualityForStacks",
+  "date": "2026-12-18",
+  "findings": 8,
+  "blocking": 8,
+  "corrections": 9,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample 0.1-0.3, 1.1, 1.3, 1.4, 2.1, 2.3, 3.1-3.4, 4.1-4.3 checked against the texts: HR, Lurie, BC, Bhatt, BHL, Gross, HR-MV and Schappi (arXiv versions), plus Stacks tags 0781, 07B1, 0GR6, 0GR8, 0GR9, 0GRB, 0GRF, 09IU and 09M8. No locator was flagged unverified. Automatic checks: all passed (only the form note on import Mathlib), none set aside. Dependency check: 0 problems. Suggested.lean elaborates with only sorry warnings; the one-tactic probe closes none of the 3 declarations; a scratch statement of Bhatt Theorem 1.3 on Tau Ceti's IsAlgebraicSpace elaborates. 29 supplier citations resolved (main and the QuasicoherentSheavesOnPrestacks head). Ownership checked against main, the board index and the open heads. Venues verified via arXiv metadata and Crossref. Not opened: DAG VIII, and Hall-Rydh's compact-generation paper. Review fetches wrote no manifest into the package.",
+  "text": "c9575f6be2272018",
+  "supplier_gaps": "add"
+ }
+}
