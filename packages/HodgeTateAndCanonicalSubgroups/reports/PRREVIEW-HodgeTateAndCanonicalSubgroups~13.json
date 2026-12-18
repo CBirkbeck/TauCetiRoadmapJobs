@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HodgeTateAndCanonicalSubgroups~13",
+  "head": "9edecfe2ef29098b45c44191602c3b23ebd82e9c",
+  "pr": 6888,
+  "folder": "HodgeTateAndCanonicalSubgroups",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since b7f7393. Checked the four changed supplier-contract lines at the pins of lake-manifest.json: pin pair equals the manifest; 47 of 47 name/kind/file entries and all 44 library paths found by script; AddValuation.fittingDegree with its additivity and base-change lemmas, and TauCeti.CompactOpenSubgroups, opened by hand. Suggested.lean elaborates with sorry the only warning; one-tactic probe closes the headline from a pinned Tau Ceti lemma (untouched text, small correction). Automatic checks all pass; depcheck 0 problems. Seeded sample: no target lies in changed or affected text. Head unchanged since the previous review; its three remarks stand.",
+  "text": "9f9a95f2fdeaea3b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9edecfe2ef29098b45c44191602c3b23ebd82e9c",
+   "head": "1fd2c9411f3c88790efb62be0935df37816a31e8",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "HodgeTateAndCanonicalSubgroups"
+   ],
+   "corrections": true
+  }
+ }
+}
