@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisRepresentations~57",
+  "head": "01b395a28afd12091fe0d9997cb4a97b31fa9c95",
+  "pr": 7167,
+  "folder": "ArithmeticGaloisRepresentations",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 24 changed lines since 7920d6c. Checked: the unit-mass multiplicative measure, the unscaled standard test functions, the self-dual transform q^(-nu/2) 1 and both zeta-integral identities of §2.7, recomputed for unramified and ramified characters and general nu against the Gauss-sum definition of tateLocalConstant and Deligne 1973, 3.3-3.4 and 5.5-5.8 (read at their page heads); agreement with AnalyticNumberTheoryPartII §§5.3g, 5.3h and 5.3j at this head and with the untouched in-folder passages citing §5.3j; the record at the merge base (7 layers kept, nothing removed); the pull request text for this folder; supplier citations (ANT II §§5.3g/5.3h/5.3j, ClassFieldTheory Layer 7). Of the seeded sample only §2.7 falls in the change. Automatic checks: dependency check 0 problems; Suggested.lean elaborates with 20 sorry warnings only; the outside-folder hits (the regenerated GRH goal lists, which the repository generator finds in sync at this head) set aside and passed to the human reviewers. One small correction (a leftover standard-character restriction in the z_v sentence).",
+  "text": "8b216717551705d0",
+  "supplier_gaps": "add"
+ }
+}
