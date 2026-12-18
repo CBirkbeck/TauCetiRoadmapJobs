@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LinkDiagrams~1",
+  "head": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+  "pr": 7229,
+  "folder": "LinkDiagrams",
+  "date": "2026-12-18",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1, 1.2, 1.4, 1.5, 1.6, 1.8, 1.9, 2.1, 2.3, 2.7, 2.8, 2.10, 3.2, 3.3, 3.4: these cite Tau Ceti declarations, about 55 of which were opened at the pin. Jacobsson §3.1 p. 1219 was read in the arXiv text; Lickorish, Hirsch and Golubitsky-Guillemin are paywalled. Automatic checks all passed; depcheck reported 0 problems; check_sections reported 0 findings; Suggested.lean elaborates with only the sorry warning. A probe proved the Lean headline in 8 tactic lines. Supplier citations to GeometricTopology, DifferentialGeometry and ConformalMapping were resolved. Findings: duplication of Tau Ceti (move words in 1.3, isotopy extension in 2.5), three headlines owned by GeometricTopology §4.2, a missing hypothesis on the saddle map in 1.5, and misread DifferentialGeometry citations in the Layer 2 and Layer 3 Dependencies.",
+  "text": "622155f98648e9fa",
+  "supplier_gaps": "add"
+ }
+}
