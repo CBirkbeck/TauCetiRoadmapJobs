@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaugeQuiltFieldTheory~18",
+  "head": "f4c3671791c88a0d53fdc64b5c7431e9dafa9692",
+  "pr": 7146,
+  "folder": "GaugeQuiltFieldTheory",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 26 changed lines since 84200f8. The folder is unchanged since the previously reviewed head; the cited CerfTheory sections (1.2, 2.2, 2.3, 2.5, 3.5), changed since, were re-read at this head and still state what 3.1 uses. Sample: 3.1 and 0.1 (the other sampled targets are untouched and unaffected). Gay-Kirby Theorem 1.4 and the Wehrheim-Woodward locators of 3.1 checked against the texts. Record against the merge base: no layer or item removed. Dependency check: 0 problems. Automatic checks all passed; Suggested.lean elaborates with three sorry warnings only. One small correction (CerfTheory 2.4 not cited, carried over), one question for the author.",
+  "text": "5155f486c1573920",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f4c3671791c88a0d53fdc64b5c7431e9dafa9692",
+   "head": "7a758330b6177c2ab065f881f8b7c999191a36f7",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "GaugeQuiltFieldTheory"
+   ],
+   "corrections": true,
+   "onto": "8947126ff7b450bcb9f76f2e1549f30ecfd85d35"
+  }
+ }
+}
