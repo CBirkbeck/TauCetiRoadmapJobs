@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PolynomialsInWittCoordinates"
+
+[[source]]
+id = "AAC26"
+authors = "Levent Alpöge; Andrew V. Sutherland (readable edition)"
+title = "Readable edition of the Alpöge–Anonymous–Claude Lean proofs, project 11-abc-roth-subspace-class-groups"
+year = 2026
+locator_scheme = "section"
+locator = "projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod/: files in WittCoordinatePolynomials, WittGroupRepresentations, ArtinHasseExponentials and DerivativeIdealElimination, and ExplicitBoundsAssembly/HradNotLt.lean; the file names are given at each target of the brief"
+version_note = "Machine-written Lean 4 development over Mathlib, unrefereed, not a pinned library: GitHub repository AndrewVSutherland/alpoge-anon-claude at commit 91ea0fd (still the head on 2026-12-18), Apache-2.0 (NOTICE: original release Levent Alpöge, readable edition Andrew V. Sutherland). Same work and key as in the other roadmaps of the family (ArithmeticGaussianGeometries, ArakelovDegreesOnArithmeticGaussianGeometries and others). Fetched file: WittCoordinatePolynomials/DepRestrictSupport.lean; the 28 other cited files were read through the service at the same commit, all exist there and none contains sorry or an axiom. No identifier or line of it is reused. Cited for definitions and proof routes. The brief states the Artin–Hasse exponential as a homomorphism over every Z_(p)-algebra and the duality over every field of characteristic p; the source has the residue form and infinite fields, and these generalisations are the roadmap's own."
+url = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod/WittCoordinatePolynomials/DepRestrictSupport.lean"
+fetched_from = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod/WittCoordinatePolynomials/DepRestrictSupport.lean"
+fetched_at = "2026-12-18T20:55:13Z"
+sha256 = "2dcfe76ef6a8d27232506150c9fed9901a86f12aa59a6388cc4bab21a25f2f9b"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["W1", "W2", "W3", "W4", "W5"]
