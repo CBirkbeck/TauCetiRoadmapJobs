@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FusionExtensionsAndBrauerPicard~13",
+  "head": "8400cfa47f7640be1911e8b7e7c59ca7d7dd1ab0",
+  "pr": 6631,
+  "folder": "FusionExtensionsAndBrauerPicard",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 789e66d. Checked: the pull request's title and description against the folder's diff against the base (16 lines, three needs lines, the contract paragraph) and against this head; the previous small correction (not repaired, carried as C01); the supplier sections cited (TensorMoritaAndCentres Layer 0, 1.1-1.3, 2.1-2.2, 3.1-3.3) at this head, unchanged since 789e66d; scope check made in full with both venues read on the publishers' pages; automatic checks passed, dependency check 0 problems, Suggested.lean elaborates with no output. No seeded target falls in a changed passage.",
+  "text": "d00394be14c37ca8",
+  "supplier_gaps": "add"
+ }
+}
