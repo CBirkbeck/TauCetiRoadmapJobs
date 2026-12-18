@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeukirchUchida~2",
+  "head": "92d87a8396c43223a0762869c562be6ed81e5be6",
+  "pr": 6839,
+  "folder": "NeukirchUchida",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 50 changed lines since eda059f. Checked: the previous report's two corrections, two notes and question against this head (C01, N02 repaired; C02 partly; N01 stands); the changed attributions against Uchida 1979 (read at the journal's archive) and the Ishii note; Uchida 1981, Hoshi-Nishio 2022 and NSW not readable; cross-roadmap citations of the changed sections (4, all found); the dependency check (0 problems); elaboration of Suggested.lean (sorry the only warning); the pull request's title and description against the head; one automatic check failed (import of another roadmap's module), kept as a format note.",
+  "text": "3f6e499051713cdd",
+  "supplier_gaps": "add"
+ }
+}
