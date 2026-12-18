@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaChainsAndFrobeniusPrimeSums~23",
+  "head": "3f4cb235146ada204ee528f803f226da911d6fc6",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/ThetaChainsAndFrobeniusPrimeSums",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since d76762b; this round read the pull request's title and description against the head and the folder's change against main (two lines, 10.4 and 10.5): they match. Recomputed U_F of 10.4 from the four brackets of its route and the bound C(12y+5)E+1 <= 13CyE+1 of 10.5 (y >= 400); resolved the 10 supplier citations of 10.4 and 10.5 at this head (one pointer, section 2.3 for 2.3b, is small correction C01 in untouched text). Scope check made for what the revision adds: no section, target or source. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with only the two sorry warnings.",
+  "text": "c588446f68f73db0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3f4cb235146ada204ee528f803f226da911d6fc6",
+   "head": "6e1b7e679fb6f636e4895508bd61e0a9443b6fd7",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "RiemannHypothesisForDirichletLFunctions/ThetaChainsAndFrobeniusPrimeSums"
+   ],
+   "corrections": true,
+   "onto": "9a7f3462260d0f6d2307ecb55f526037d02afbb8"
+  }
+ }
+}
