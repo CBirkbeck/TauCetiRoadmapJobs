@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BorelRegulators~18",
+  "head": "ec6dfd818cf046c59d26b5cc38d2b8b329a064ac",
+  "pr": 4856,
+  "folder": "BorelRegulators",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 5,
+  "notes": "incremental re-review of 51 changed lines since 07d4593: both small corrections of the previous review are repaired (the *In Tau Ceti:* line of 1.3 and the removed Lean restatement; the SemisimpleAlgebras contract replaced by the pinned index_dvd_finrank), each checked at the Tau Ceti pin f98bd9c; adversarial rows computed for 1.3, the divisibility theorem, the 3.1 route and period_eq_index; six supplier citations of the changed sections resolved on main; seeded sample checked where it falls in a changed passage (poonen2017 Theorem 1.5.36); title and description read against the head (two small corrections in all: a 33/32 count in the description, a stale Tau Ceti baseline commit); automatic checks all pass, dependency check 0 problems, Suggested.lean elaborates with three sorry warnings only.",
+  "text": "99356d49de8646ba",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ec6dfd818cf046c59d26b5cc38d2b8b329a064ac",
+   "head": "8a7eb9318a50e53b42fb405a2ad19b1a5322132e",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "BorelRegulators"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "e277a471cd20d271",
+   "to": "99356d49de8646ba"
+  }
+ }
+}
