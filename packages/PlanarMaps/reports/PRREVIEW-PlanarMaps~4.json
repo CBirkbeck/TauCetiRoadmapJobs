@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PlanarMaps~4",
+  "head": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+  "pr": 7229,
+  "folder": "PlanarMaps",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "review of the change against main: 4 changed lines since 992c940. Checked: the two changed README lines against LinkDiagrams 1.6 and Foams 2.4 at this head (LinkDiagrams 1.6 is the former KhovanovHomology 1.6 word for word; KhovanovHomology no longer has Layer 1); GeometricTopology 4.14 unchanged by the pull request; no layer, item, heading, tag or Lean declaration removed against the merge base; dependency check 0 problems; Suggested.lean elaborates with 68 sorry warnings only; no change outside the pull request's named folders; headline values recomputed (Tutte by brute force n=1..3, Krikun, Boltzmann quadrangulation weights); earlier review's remarks C01, C02, N01-N04 not repaired and carried as non-blocking remarks; seeded sample outside the changed text, not re-read; one automatic check set aside (four Tau Ceti lemma names read as own declarations).",
+  "text": "622155f98648e9fa",
+  "supplier_gaps": "add"
+ }
+}
