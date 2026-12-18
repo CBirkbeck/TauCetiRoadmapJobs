@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalSurfaces~27",
+  "head": "d33daa9c8892b93df99e2d341eb2188993ced1d5",
+  "pr": 7207,
+  "folder": "RiemannianGeometry/MinimalSurfaces",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 5 changed lines since f50dae0. Checked the added scope bullet (Bernstein over R^2 in 7.6, n <= 7 threshold, BDG over R^8, ownership division) against MinimalConesAndBernsteinProblem at this head and the README's 2.1, 2.2, 3.5, 7.3, 7.6; the reverse citations and Downstream consumers; record of layers (11, none removed); none of the 15 seeded targets lies in changed or affected text and the bullet cites no source; automatic checks all pass; depcheck 42 roadmaps, 139 edges, 0 problems; Suggested.lean elaborates with five sorry warnings only; previous report (of #7019) had no finding, its C01/N01 do not apply at this head, its N02 is carried as untouched text.",
+  "text": "44047fcbc1fdef8a",
+  "supplier_gaps": "add"
+ }
+}
