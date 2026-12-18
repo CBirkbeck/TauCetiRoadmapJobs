@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariantsPartII~10",
+  "head": "30b2650208eae44b5343f4d5c4ce4d4b96cdeff5",
+  "pr": 7211,
+  "folder": "QuadraticFormInvariantsPartII",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 38 changed lines since f50dae0. Checked: every re-pointed norm-residue citation (3.4, 3.5, 6.3, the Layer 3 and Layer 6 Dependencies, the Scope section, the contracts) against NormResidueIsomorphism sections 0.5 and 7.3-7.5 and KTheoryFiniteLocalFields sections 3.0-3.0b at this head; Morel Theorem 3.10 and Theorem A.7 (pp. 87-88, 98) and Jannsen pp. 3-4 in the cached texts; seeded sample in changed text (3.4) verified; 21 cross-roadmap sections resolved; depcheck 0 problems, check_sections 0 cycles; gate rerun clean except the outside-folder count for the sibling folders this pull request owns (set aside); lake env lean on Suggested.lean exit 0 with 19 sorry warnings; scratch statement of Milnor's original form at the pin elaborates. Finding R01 (P2): the 3.4 Needs line lost its provider for k_n = H^n(Z/2(n)).",
+  "text": "42f770c4d69ca1c5",
+  "supplier_gaps": "add"
+ }
+}
