@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AffineLieAlgebraTensorCategories~1",
+  "head": "042789deaa971f18b449eca88bfb87a8a220c80c",
+  "pr": 7192,
+  "folder": "AffineLieAlgebraTensorCategories",
+  "date": "2026-12-18",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 9,
+  "format_notes": 2,
+  "notes": "Full review. Sample: all 15 seeded targets checked; locators verified against arXiv texts of Zhang, Huang (1702.00133, 1811.05123), DGNO (v1-v3), DLM, Li, Krauel-Miyamoto, Chen-Fu, Pinzari, Ciamprone-Giannone-Pinzari; KL I-IV, Finkelberg, Kac's book, Kac-Peterson, Frenkel-Zhu, Miyamoto 2000 not readable. Kac-Peterson matrix, conformal weights, quantum dimensions and strange formula recomputed numerically. Automatic checks: dependency check 0 problems; build elaborates with sorry warnings only; TeX-syntax hits at lines 300-301 and the overlap report's VOATC 0.3a/2.2a item set aside as false positives. Supplier citations resolved on main and at the BraidedFusionWittAndCores and FiniteTypeAVOARealization heads.",
+  "text": "6dc7e59979e1e5a9",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The type-A case of §§2.2, 3.4 and 5.1 has a second owner, FiniteTypeAVOARealization §1.1–§1.2 (open, pull request #6778)",
+    "where": "FiniteTypeAVOARealization §§1.1–1.2: cite §§2.2, 3.4, 5.1 for v = 1",
+    "raised": "PRREVIEW-AffineLieAlgebraTensorCategories~1"
+   }
+  ]
+ }
+}
