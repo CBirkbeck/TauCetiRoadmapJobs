@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartII~17",
+  "head": "01b395a28afd12091fe0d9997cb4a97b31fa9c95",
+  "pr": 7167,
+  "folder": "AnalyticNumberTheoryPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 18 changed lines since 7920d6c. Checked: the unit-mass multiplicative measure of §5.3j and its restatement in §5.3f (unit masses, the self-dual variant, the global factor |d_F|^(-1/2), both Checks), the renormalized Σ_i of §5.21j and both residue pairs, computed over Q, Q(i) and Q(√5) and against Wright 1985 p.508 and Proposition 5.3 (pp.521-522, read on rendered pages), the route's Λ_H residue against AnalyticNumberTheoryPartI §2.3a and Mathlib Gammaℂ/dedekindZeta_residue, the sampled §5.21 against LOWW Proposition 3.7 p.12, the affected §5.3l/§5.11/§5.21q and the consumer bullets against the consumer folders at this head; Tau Ceti unitsHaar/ideleHaar/TateZeta/isCompact_normOne at the pin. Automatic checks rerun: only the outside-folder rule failed (sibling folders of this pull request and the generated GRH lists, which the repository's generators report in sync), set aside; dependency check 0 problems; Suggested.lean (unchanged) elaborates with 14 sorry warnings and 31 #check results. No findings; small corrections: name the realising Tau Ceti declarations in §5.3j, complete §5.21j's Needs (§5.3b, compactness of C_F^1), and an untouched-text remark on the §5.11/§5.21q measure ratio; one format note (Wright p.508 locator).",
+  "text": "8b216717551705d0",
+  "supplier_gaps": "add"
+ }
+}
