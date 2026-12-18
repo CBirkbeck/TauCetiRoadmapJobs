@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropyProfilesAndGaussianModelsPartII~2",
+  "head": "359863aa39f4021252ca6cf573494626a02da299",
+  "pr": 7129,
+  "folder": "EntropyProfilesAndGaussianModelsPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full review at an unchanged head: the previous review's C01-C03 and N01 are not yet applied (description and files unchanged) and are repeated. Scope: in scope by maintainers' decision 1 (AAC26 carries the headline targets; no author match). Seeded sample of 15 sections (2.1, 2.2, 3.3, 4.1, 4.3, 5.1, 5.2, 6.1, 6.2, 7.1, 7.2, 8.3, 8.5, 9.1, 11.2) verified against 24 AAC26 files at commit 91ea0fd; no locator flagged unverified. Adversarial table over the sample, the 9 headline theorems and further Checks, all recomputed. 202 supplier citations resolved and read at the suppliers' present heads (five open, three on main). 38 restated definitions identical to the companion files; 25 prose notions without companion (C03). Automatic checks all passed; Suggested.lean elaborates with 9 sorry warnings only; one-tactic probe closes none; existence chain composes in a Lean probe once Countable Alphabet.mixed.Coord is supplied by hand (N02). Depcheck: 39 roadmaps, 131 edges, 0 problems. Ownership of Layer 6: sole owner here; the board design of RealisationOfMatrixRankFunctionalsPartII cites 6.3-6.5. One licence bullet for the human reviewers.",
+  "text": "a75bbd8a8e702158",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "359863aa39f4021252ca6cf573494626a02da299",
+   "head": "25ecefc5ed4eee6c335f85a9901d117b4f318f02",
+   "findings": 3,
+   "lines": 16,
+   "folders": [
+    "EntropyProfilesAndGaussianModelsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
