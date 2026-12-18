@@ -14,7 +14,9 @@ import TauCeti.Analysis.Complex.LeviForm.Basic
 # Entire curves and general type, part II: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states, against the pinned Mathlib
-and Tau Ceti and each with `sorry`, the headline theorems of the roadmap:
+and Tau Ceti and each with `sorry`, the headline theorems of the roadmap: the four of the
+README's Summary, (33), (41), (38) and (53), and the two deep results (35)(i) and (40) of the
+function theory on the closed disc, on which (37), (41), (42) and (51) rest:
 
 * (33) small energy controls the logarithmic derivative of a holomorphic map from a disc to any
   complex normed space, with a constant depending on the energy bound only;
@@ -28,7 +30,7 @@ and Tau Ceti and each with `sorry`, the headline theorems of the roadmap:
   envelope condition;
 * (53) the supersolution bound `φ(x) ≥ -D` at such a point.
 
-Every headline theorem is statable at the pins. A roadmap's Lean file cannot import another's,
+All six are statable at the pins. A roadmap's Lean file cannot import another's,
 so the carriers of (38) and (53) that the base roadmap EntireCurvesAndGeneralType defines (its
 §§4.1–4.5: cones with their points, tangent vectors and frames, the Fubini–Study length, Gram
 determinants, the Levi form, curvature fields, scale-invariant functions, the forms `ω_(δ,φ)` and
