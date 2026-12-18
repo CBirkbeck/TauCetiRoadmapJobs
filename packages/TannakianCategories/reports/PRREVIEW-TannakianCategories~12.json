@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TannakianCategories~12",
+  "head": "1f091b86981be646db83268b1f87cd3de42dbfc3",
+  "pr": 6890,
+  "folder": "TannakianCategories",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 316 changed lines since 65685a0. Checked: the previous review's findings one by one (both findings and the three corrections repaired); Layer 6 in full with an adversarial table; the sampled sections 6.1 and 6.3 against Milne's notes (VIII Example 2.1, Proposition 6.1) and EGNO (Examples 2.3.5, 2.3.13, 5.1.4); 13 pinned Tau Ceti declarations; the citations of ReductiveGroups Layer 1 and JetSchemesAndArcSpaces on main; the dependency check (0 problems); elaboration of Suggested.lean, which fails with a parse error at the docstring of stalk_faithful (the one finding) and passes on a scratch copy with the docstring moved.",
+  "text": "0e58615e048d9734",
+  "supplier_gaps": "add"
+ }
+}
