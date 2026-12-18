@@ -1037,7 +1037,9 @@
       "target:15.20",
       "target:15.a",
       "target:12.d",
-      "target:13.b"
+      "target:13.a",
+      "target:13.b",
+      "target:13.e"
      ],
      "api": [],
      "tests": [
@@ -1045,6 +1047,11 @@
        "name": "levi_bound_near_good_centres",
        "kind": "non-example",
        "statement": "n = 1, w = |z| + |z|^2: det >= 1 in the viscosity sense, but Lev(w_s; 0; 1) = 1 + (1/(4s)) int rho/|zeta| -> infinity and 0 is not a good centre; the two-sided Levi bound holds only on B(y, 10s) for y in G."
+      },
+      {
+       "name": "rescaling_scale",
+       "kind": "computation",
+       "statement": "n = 1, c = 1, w = |z|^2 (Lambda = l = 1): with s = sigma/sqrt(m) the rescaled weight m w_s(y + s x) has Levi form m s^2 = sigma^2 in [sigma^2 l, sigma^2 Lambda] and m (w_s(y) - w(y)) = sigma^2 m_2 <= Lambda sigma^2; the rescaling z = y + x/(sigma sqrt(m)) gives 1/sigma^2 = 4 for sigma = 1/2, outside {1/4}."
       }
      ]
     },
