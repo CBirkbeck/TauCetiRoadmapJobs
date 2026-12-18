@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SeifertFiberedSpaces"
+
+[[source]]
+id = "Ago13"
+authors = "Ian Agol, Daniel Groves, Jason Manning"
+title = "The virtual Haken conjecture"
+year = 2012
+arxiv = "1204.2810v1"
+locator_scheme = "theorem"
+locator = "Theorem 9.1"
+url = "https://arxiv.org/abs/1204.2810v1"
+fetched_from = "https://arxiv.org/pdf/1204.2810v1"
+fetched_at = "2026-12-18T02:31:21Z"
+sha256 = "ea8c7f392bed7e80a23968b09df7a3414bf0ce7d046ce479373a0d134910bc00"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["7.2"]
