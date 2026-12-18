@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-OrbitMeasuresOnAdelicGroups~15",
+  "head": "01b395a28afd12091fe0d9997cb4a97b31fa9c95",
+  "pr": 7167,
+  "folder": "RiemannHypothesisForDirichletLFunctions/OrbitMeasuresOnAdelicGroups",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 47 changed lines since 7920d6c. Recomputed the renormalised 3.4a tamagawa-multiplicative-group: volume |d_F|^{1/2}kappa_F on Q, Q(i), Q(sqrt 2), the route's local factors and limit, the conversion to tau_{G_m}, and the Q and Q(i) Checks; all hold. Supplier citations resolved against AdelicAlgebraicGroups 2.1, 2.4, 3.4, 5.1 and AnalyticNumberTheoryPartII 5.3h, 5.3j at this head. Seeded sample: Oesterle I.5.14 (2), p. 25 verified; 2.6 and 4.1 lie outside the change; Tate 4.3 not verifiable. R01 (P2): the changed docstring says the pins lack d^x x, but TauCeti.GlobalNumberFields.ideleHaar is that measure, and the volume form of headline (1) elaborates against it (probe). Automatic checks: depcheck 0 problems; elaboration gives only two sorry warnings; the outside-folder hits (regenerated GRH lists, in sync per the generators, and the pull request's own sibling folders) were set aside.",
+  "text": "8d51fdc41dd9400d",
+  "supplier_gaps": "add"
+ }
+}
