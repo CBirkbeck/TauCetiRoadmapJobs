@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-K2SymbolsBrauerPartII~20",
+  "head": "30b2650208eae44b5343f4d5c4ce4d4b96cdeff5",
+  "pr": 7211,
+  "folder": "K2SymbolsBrauerPartII",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 18 changed lines since f50dae0. Checked the nine changed passages (overview, Needs lines of 5.0b, 5.0c, 5.1, 5.2, two paragraphs of 5.2, scope paragraph, KTheoryFiniteLocalFields contract) and the untouched sections citing KTheoryFiniteLocalFields 3.0a, which this pull request rewrites (read at merge base and head). Resolved 16 supplier citations, including SeveriBrauerVarietiesAndMerkurjevSuslin 1.2, 1.6 and 3.2. Checked Tate Theorem 3.5 and its corollary (p.265) and Theorem 5.1 (p.268) against the text, and the sampled targets that fall in the change (5.0b, 5.0c, 5.1). Record: no layer, heading or declaration changed. Automatic checks all passed; the dependency check reports 0 problems but cannot see roadmaps new in this pull request, hence R01's two-roadmap cycle. Elaboration gives sorry warnings only. Overlaps: #5417 leaves the README unchanged. Findings: R01 cycle with SeveriBrauerVarietiesAndMerkurjevSuslin; R02 second owner of 2.4 in its 1.5.",
+  "text": "531769e0d72196b1",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The change makes K2SymbolsBrauerPartII and SeveriBrauerVarietiesAndMerkurjevSuslin supply each other, so no merge order can place both",
+    "where": "SeveriBrauerVarietiesAndMerkurjevSuslin: replace its citations of K2SymbolsBrauerPartII by pinned Tau Ceti declarations",
+    "raised": "PRREVIEW-K2SymbolsBrauerPartII~20"
+   }
+  ]
+ }
+}
