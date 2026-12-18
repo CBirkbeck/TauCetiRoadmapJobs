@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MarkovDiffusionOperators~20",
+  "head": "09cbac8b8f86b608c88e37729dd759e04c004012",
+  "pr": 6683,
+  "folder": "MarkovDiffusionOperators",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 72ea733. Checked: the folder is identical to 72ea733 and differs from main by the two scope sentences only; the pull request's title and description against the head (the sentence on this roadmap agrees; nothing a reader must know is unstated); the five scope pointers re-resolved (MarkovProcesses at this head, ContinuousTimeMarkovChains, MarkovChainsAndRenewal, StochasticCalculus, OrnsteinUhlenbeckSemigroup on main); the scope check made in full since the previous report had no Scope line (BGL's publisher and year verified through Crossref); one adversarial row computed (Ornstein-Uhlenbeck Chapman-Kolmogorov, variance 0.9817 on both sides). Automatic checks all passed (only note: bare import Mathlib); depcheck 44 roadmaps, 151 edges, 0 problems; Suggested.lean elaborates with fourteen sorry warnings only. Seeded sample lies in untouched text; BGL uncertified and unread, flagged to the human reviewers.",
+  "text": "8f674ffea70c178e",
+  "supplier_gaps": "add"
+ }
+}
