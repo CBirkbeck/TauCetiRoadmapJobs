@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DGAndStableInfinityCategories~1",
+  "head": "af3dda323a3f1f8575a4adff47cc09f2c12f49ca",
+  "pr": 7173,
+  "folder": "DGAndStableInfinityCategories",
+  "date": "2026-12-18",
+  "findings": 7,
+  "blocking": 7,
+  "corrections": 9,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 1.1, 1.3, 1.4, 1.5, 2.2, 3.1, 3.2, 4.1, 4.2, 4.3, 4.4, 5.1, 5.3, 6.1, 6.3 checked against arXiv texts of Cohn, BGT, BGT2, Faonte, Toen, Tabuada (4 papers), Keller ICM, Shipley, Schwede-Shipley, Drinfeld, Balmer-Schlichting (author page) and Lurie's Higher Algebra (author page); Hovey and Bondal-Kapranov not verifiable. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with only sorry warnings; 47 cited library names resolve at the pins; one-tactic probe closes none of 7 theorems; projective model structure shown statable by an elaborated probe statement. Findings: missing exactness in 3.1 (counterexample), four Checks false at k = 0 / zero category, Ind equivalence written as supplied by EnhancedDerivedSheaves, triangulated hC with no provider, double ownership with LocalizationOfDGCategories and with the InfinityCategoryTheory family (#2270), statable headline absent from Suggested.lean.",
+  "text": "8681ec5eec22eb7e",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "LocalizationOfDGCategories (#3788) also owns the projective model structure, Tabuada's model structure on dg categories and Toën's description of `Hqe`; neither roadmap cites the other",
+    "where": "LocalizationOfDGCategories §§1.1, 1.3, 1.4 should cite DGAndStableInfinityCategories",
+    "raised": "PRREVIEW-DGAndStableInfinityCategories~1"
+   }
+  ]
+ }
+}
