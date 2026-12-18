@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityImaginaryQuadraticPartII~6",
+  "head": "001a9d79f706bb0cf311db3ee3a6853955ae8d03",
+  "pr": 7226,
+  "folder": "EllipticCurveModularityImaginaryQuadraticPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 108 changed lines since f50dae0. Same head as the previous review; rechecked independently: 14 CN23 arXiv v4 and 9 LeHung26 locators against the texts, the renumbered clauses of CN Theorem 5.2 in 6.1-6.2, the tetrahedral-clause sentences (2.2, 6.2, parent contract) with computed determinant orders, the rewritten Sources paragraph, the supplier citations of the changed sections. Gate rerun: all counters 0 except the folder check (the pull request's own two other folders, set aside); depcheck 0 problems; Suggested.lean elaborates with no output and declares nothing. Scope line of the second form repeated (headlines rest on unrefereed preprints); one inherited supplier gap noted as an untouched-text correction; journal of CN23 asked as a question.",
+  "text": "27a7f7852920d8d3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "001a9d79f706bb0cf311db3ee3a6853955ae8d03",
+   "head": "00b6a64b48d242c9c1854d63a31a98d849ec88c9",
+   "findings": 2,
+   "lines": 33,
+   "folders": [
+    "EllipticCurveModularityImaginaryQuadraticPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
