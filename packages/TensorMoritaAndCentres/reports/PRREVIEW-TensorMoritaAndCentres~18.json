@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorMoritaAndCentres~18",
+  "head": "7222026acd778225d8a67ab5d63e44797a0416b3",
+  "pr": 6631,
+  "folder": "TensorMoritaAndCentres",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "review of the change against main: 647 changed lines since 5ef5b07. The five findings of the previous review (opposite-dual duals in 4.2, Eilenberg-Watts in 0.3, pointed classification in 4.5, unit blocks in 2.3, multitensor Deligne product in 4.1) are repaired, each checked against EGNO at its locator and the supplier sections on main or at the open revision of FiniteTensorAndExactModuleCategories. Seeded sample: 1.3, 2.3, 2.4, 3.4, 4.1, 4.2, 4.3, 4.5 fall in the change and were checked; the rest is untouched. 17 EGNO locators read; supplier citation table of 14 rows; adversarial table with computed values. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with no warning and no sorry. Six small corrections (library/ownership wording, description) and two format notes, none blocking.",
+  "text": "0d87e63dfa81b8d2",
+  "supplier_gaps": "add"
+ }
+}
