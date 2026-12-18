@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CyclotomicHeckeAlgebras~2",
+  "head": "1950a4ddc696d58247c332de6243e27598c1bf6b",
+  "pr": 7174,
+  "folder": "CyclotomicHeckeAlgebras",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample (0.1, 0.2, 0.4, 1.3, 1.5, 1.6, 1.7, 2.3, 2.4, 2.5, 3.1, 3.4, 3.5, 3.6, 4.1) checked against arXiv texts of BK, Rouquier 2-KM and QH, BKW, GDN, HM, LM, Brundan Centers, DM, AMR, VV (about 85 locators). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry warnings only; #check of all theorems compared with README; Lean probes show BK Cor. 2 and the DJM cellular basis statable at the pins. Supplier citations resolved on main and at GeometricKLRAlgebras #7184 head. Scope: mainstream (venues verified via arXiv journal-ref and Crossref).",
+  "text": "042c0a4d4d5df322",
+  "supplier_gaps": "add"
+ }
+}
