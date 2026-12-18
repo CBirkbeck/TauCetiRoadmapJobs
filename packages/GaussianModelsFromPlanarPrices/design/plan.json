@@ -54,7 +54,7 @@
       {
        "name": "integer versus rational",
        "kind": "non-example",
-       "statement": "With one leg and a one-letter alphabet, (2) is an integer restriction of (1), and (1) is a restriction of (2) by (1/2) but not an integer one."
+       "statement": "Over ℚ, or any field of characteristic 0, with one leg and a one-letter alphabet, (2) is an integer restriction of (1), and (1) is a restriction of (2) by (1/2) but not an integer one; over 𝔽₃ it is one, by (2), since 2·2 = 1."
       },
       {
        "name": "W3 from <2>",
@@ -818,7 +818,7 @@
      "hypotheses": [],
      "locator": {
       "source": "AAC26",
-      "where": "TV/LiouvilleFlats/NonemptyLiouvilleFlatCertificate.lean with GetIntegral.lean and EuclideanSpaceSingle.lean (another route); the route through 6.4 is this roadmap's"
+      "where": "TV/LiouvilleFlats/NonemptyLiouvilleFlatCertificate.lean with GetIntegral.lean and EuclideanSpaceSingle.lean (another route, from the dyadic-cycle lower bound, a hypothesis of the theorem there that TV/DyadicCycleApproximation/DyadicCycleLowerBound.lean proves); the route through 6.4 is this roadmap's"
      },
      "prerequisites": [
       "target:6.4",
@@ -837,9 +837,9 @@
      "id": "7.1",
      "kind": "definition",
      "name": "IsLegValuation",
-     "statement": "A leg valuation on V is (val, w, (w_S)) with w_S ∈ [0,w] and (mono) for integer restrictions, (sub), (pow), (sum) with s + w·log card ι, (deg) for integer polynomial degenerations, (eq) val(T⊗Δ_S(M)) = val(T) + w_S·log card M. For a tensor valuation over ℚ and y : V → P, (T ↦ val(T;y), δ(y), (δ(y|_S))_S) is a leg valuation, monotone under all rational restrictions and degenerations and additive under ⊗.",
+     "statement": "A leg valuation on V is (val, w, (w_S)) with w_S ∈ [0,w] and (mono) for integer restrictions, (sub), (pow), (sum) with s + w·log card ι, (deg) for integer polynomial degenerations, (eq) val(T⊗Δ_S(M)) = val(T) + w_S·log card M. For a tensor valuation over K and y : V → P, (T ↦ val(T;y), δ(y), (δ(y|_S))_S) is a leg valuation, monotone under all restrictions over K and degenerations over K[X] and additive under ⊗.",
      "hypotheses": [
-      "tensors over ℚ",
+      "tensors over a field K",
       "V finite"
      ],
      "locator": {
@@ -855,7 +855,7 @@
       {
        "name": "2-adic entry size",
        "kind": "non-example",
-       "statement": "log of the largest 2-adic absolute value of a value, w = w_S = 0, is a leg valuation but (1/2) ≤ (1) by a rational restriction while val((1/2)) = log 2 > 0."
+       "statement": "Over ℚ: log of the largest 2-adic absolute value of a value (T ≠ 0), w = w_S = 0, is a leg valuation but (1/2) ≤ (1) by a rational restriction while val((1/2)) = log 2 > 0."
       },
       {
        "name": "zero",
@@ -892,7 +892,7 @@
       {
        "name": "zero weights",
        "kind": "compatibility",
-       "statement": "Leg valuation of a flat at distance 1: Ψ(I₂,0) = log 2."
+       "statement": "Leg valuation of a flat over K at distance 1: Ψ(I₂,0) = log 2."
       }
      ]
     },
@@ -900,7 +900,7 @@
      "id": "7.3",
      "kind": "theorem",
      "name": "typeClassValue_le_of_restriction",
-     "statement": "If S ≠ 0 is an integer restriction, or an integer polynomial degeneration, of T by A_v and Σ_v ws_v(x_v) ≤ Σ_v wt_v(z_v) whenever T(z) ≠ 0 and all A_v(x_v,z_v) ≠ 0, then Ψ_φ(S,ws) ≤ Ψ_φ(T,wt); likewise over ℚ and ℚ[X] when val is monotone under them.",
+     "statement": "If S ≠ 0 is an integer restriction, or an integer polynomial degeneration, of T by A_v and Σ_v ws_v(x_v) ≤ Σ_v wt_v(z_v) whenever T(z) ≠ 0 and all A_v(x_v,z_v) ≠ 0, then Ψ_φ(S,ws) ≤ Ψ_φ(T,wt); likewise for restrictions over K and degenerations over K[X] when val is monotone under them.",
      "hypotheses": [
       "φ a leg valuation on V"
      ],
@@ -931,9 +931,9 @@
      "id": "7.4",
      "kind": "definition",
      "name": "weightedValue",
-     "statement": "A placed weighted tensor (T;y,wt,c) over ℝ²; Φ_F = Ψ_(φ_y)(T,wt) + c for T ≠ 0, e_G = exp(Φ_F/G), 0 for T = 0. (a) Φ_F unchanged by grouping legs at one position; (b) constants and one-leg weight shifts add; (c) e_G = e_(G′)^(G′/G).",
+     "statement": "A placed weighted tensor (T;y,wt,c), T over K, over ℝ²; Φ_F = Ψ_(φ_y)(T,wt) + c for T ≠ 0, e_G = exp(Φ_F/G), 0 for T = 0. (a) Φ_F unchanged by grouping legs at one position; (b) constants and one-leg weight shifts add; (c) e_G = e_(G′)^(G′/G).",
      "hypotheses": [
-      "F a flat",
+      "F a flat over K",
       "G > 0"
      ],
      "locator": {
@@ -969,9 +969,9 @@
      "id": "8.1",
      "kind": "theorem",
      "name": "expWeightedValue_mono_of_localRestriction",
-     "statement": "Local restrictions a ≼₁ b (places with positions, legs assigned at their positions, rational coefficients per place, the tensor equation and wt_a + c_a ≤ wt_b + c_b where b.T ≠ 0 and all coefficients are nonzero), their reflexive transitive closure ≼ and local degenerations over ℚ[X]: if a ≼ b or a is a local degeneration of b, then e_G(a) ≤ e_G(b) and Φ_F(a) ≤ Φ_F(b) when a.T ≠ 0.",
+     "statement": "Local restrictions a ≼₁ b (places with positions, legs assigned at their positions, coefficients in K per place, the tensor equation and wt_a + c_a ≤ wt_b + c_b where b.T ≠ 0 and all coefficients are nonzero), their reflexive transitive closure ≼ and local degenerations over K[X]: if a ≼ b or a is a local degeneration of b, then e_G(a) ≤ e_G(b) and Φ_F(a) ≤ Φ_F(b) when a.T ≠ 0.",
      "hypotheses": [
-      "F a flat",
+      "F a flat over K",
       "G > 0"
      ],
      "locator": {
@@ -1003,7 +1003,7 @@
      "name": "PlanarFamily",
      "statement": "Planar tensor families over a finite index set (tensors on common legs with common positions, weights and constant) and their operations: raising the constant, scaling, reflecting, reindexing, the trivial family, products and assemblies; local restriction of families and equivalence.",
      "hypotheses": [
-      "tensors over ℚ, positions in ℝ²"
+      "tensors over a field K, positions in ℝ²"
      ],
      "locator": {
       "source": "AAC26",
@@ -1031,7 +1031,7 @@
      "id": "8.3",
      "kind": "definition",
      "name": "PlanarFamily.contraction",
-     "statement": "The contraction of families t over B and u over A by a rational matrix k at height s (legs of t translated by (0,s), tensor Σ k_(βα) t_β(x) u_α(x′), weights kept, constants added); the contraction of rows and columns over one A with a matrix m, and the pair contraction, both with constant lowered by s·log card A.",
+     "statement": "The contraction of families t over B and u over A by a matrix k over K at height s (legs of t translated by (0,s), tensor Σ k_(βα) t_β(x) u_α(x′), weights kept, constants added); the contraction of rows and columns over one A with a matrix m over K, and the pair contraction, both with constant lowered by s·log card A.",
      "hypotheses": [
       "s real",
       "A, B finite"
@@ -1063,7 +1063,7 @@
      "name": "expWeightedValue_juxtapose",
      "statement": "(a) e_G of a juxtaposition is the product of the e_G; raising the constant by c multiplies e_G by e^(c/G). (b) Φ_F(Δ_V(M);y,0,0) = W(y)·log card M.",
      "hypotheses": [
-      "F a flat",
+      "F a flat over K",
       "G > 0"
      ],
      "locator": {
@@ -1096,7 +1096,7 @@
      "name": "expWeightedValue_sum_le",
      "statement": "(a) If W(y) ≤ G, e_G(Σ_i T_i;y,wt,c) ≤ Σ_i e_G(T_i;y,wt,c). (b) Copying a colour visible on a set S of legs to positions q multiplies e_G by at most exp((W(y|_S ∪ q) − W(y|_S))·log card C/G). (c) If 0 < G ≤ W(y|_S), Σ_γ e_G(T^γ) ≤ e_G(T) for the colour blocks T^γ.",
      "hypotheses": [
-      "F a flat",
+      "F a flat over K",
       "G > 0",
       "colour maps consistent on S on the support of T"
      ],
@@ -1144,7 +1144,7 @@
      "name": "expWeightedValue_logConvex",
      "statement": "(a) e_G at the convex combination of positions, weights and constants is at most the weighted geometric mean of the e_G. (b) Φ_F is translation invariant; for positively homogeneous F, scaling by t ≥ 0 multiplies Φ_F by t and e_(tG) of the scaled tensor equals e_G for t > 0; Φ_(F′)(a) = Φ_F(ā) for the mirror flat.",
      "hypotheses": [
-      "F a flat",
+      "F a flat over K",
       "θ ∈ [0,1]",
       "G > 0"
      ],
@@ -1282,9 +1282,9 @@
      "id": "9.4",
      "kind": "theorem",
      "name": "weightedValue_pairContraction",
-     "statement": "For every flat F, the pair contraction at height s of the product families (n,p₀′,p′,c′) (rows) and (n,p₀,p,c) (columns) has Φ_F = c′ + c + Σ_r (W(p₀,p_r,p₀′ + (0,s),p′_r + (0,s)) − s)·log n_r.",
+     "statement": "For every flat F over a field K, the pair contraction at height s of the product families (n,p₀′,p′,c′) (rows) and (n,p₀,p,c) (columns) has Φ_F = c′ + c + Σ_r (W(p₀,p_r,p₀′ + (0,s),p′_r + (0,s)) − s)·log n_r.",
      "hypotheses": [
-      "F a flat",
+      "F a flat over a field K",
       "n_r ≥ 1",
       "s, c, c′ real"
      ],
@@ -1319,9 +1319,9 @@
      "id": "9.5",
      "kind": "theorem",
      "name": "tendsto_expWeightedValue_pairContraction",
-     "statement": "If log n_r(j)/2^j → e_r > 0 and P_j(ξ) is the product family with p₀ = (−w_j^(1/2),0), p_r = (w_j ξ_r/e_r^(1/2),0) and constant −(w_j/2)Σ_r (ξ_r/e_r^(1/2)) log n_r(j) − (w_j^(1/2)/2)Σ_r log n_r(j), then e_1 of the pair contraction at height 1 of P_j(ζ) and P_j(ξ) tends to exp(‖ξ − ζ‖²/2) for every flat.",
+     "statement": "If log n_r(j)/2^j → e_r > 0 and P_j(ξ) is the product family with p₀ = (−w_j^(1/2),0), p_r = (w_j ξ_r/e_r^(1/2),0) and constant −(w_j/2)Σ_r (ξ_r/e_r^(1/2)) log n_r(j) − (w_j^(1/2)/2)Σ_r log n_r(j), then e_1 of the pair contraction at height 1 of P_j(ζ) and P_j(ξ) tends to exp(‖ξ − ζ‖²/2) for every flat over a field K.",
      "hypotheses": [
-      "F a flat",
+      "F a flat over a field K",
       "n_r(j) ≥ 1",
       "log n_r(j)/2^j → e_r > 0"
      ],
@@ -1393,7 +1393,7 @@
     "§11.1",
     "§9.4 (addition)"
    ],
-   "what": "soft maxima, local and geometric prices, the price system of a local price, the height inequality; the package adds §9.4 (price systems are local prices for the trivial absolute value)"
+   "what": "soft maxima, local and geometric prices, the price system of a local price, the height inequality; §9.4, price systems as local prices for the trivial absolute value, a new section at the end of its Layer 9"
   },
   {
    "roadmap": "ArithmeticTensorPricesPartII",
@@ -1469,7 +1469,7 @@
     "4.1",
     "4.2"
    ],
-   "detail": "Let H be a price system on a pseudometric space (X,d) over a field K with shared-bit price δ, and F = H on nonzero placed tensors, −∞ at 0. Then δ is a width function with pair values d and F is a local price for the trivial absolute value of K at width δ (ArithmeticTensorPrices 8.4); with 9.3(b) this identifies such local prices with price systems. Route: flexible-price laws from SpectralPointsOfPlacedTensors 1.3, 4.1, 5.1; a block-family sum is ≈ the direct sum of its grouped members; SpectralPointsOfPlacedTensors 4.4 writes H on S as δ(S)·log₂ of a spectral point, additive under ⊕; δ(S) = 0 or one point gives the maximum (4.2, 4.3 there). Written in the README under Exact supplier contracts, From TauCetiRoadmap.ArithmeticTensorPrices.",
+   "detail": "Let H be a price system on a pseudometric space (X,d) over a field K with shared-bit price δ, and F = H on nonzero placed tensors, −∞ at 0. Then δ is a width function with pair values d and F is a local price for the trivial absolute value of K at width δ (ArithmeticTensorPrices 8.4); with 9.3(b) this identifies such local prices with price systems. Route: flexible-price laws from SpectralPointsOfPlacedTensors 1.3, 4.1, 5.1; a block-family sum is ≈ the direct sum of its grouped members; SpectralPointsOfPlacedTensors 4.4 writes H on S as δ(S)·log₂ of a spectral point, additive under ⊕; δ(S) = 0 or one point gives the maximum (4.2, 4.3 there). Unit: a `### 9.4 Price systems as local prices` section in that roadmap's form, with *Needs:* 8.1–8.4, 9.3; SpectralPointsOfPlacedTensors Conventions (spectral points), 1.3, 4.1–4.4, 5.1. Written in the README under Exact supplier contracts, From TauCetiRoadmap.ArithmeticTensorPrices.",
    "needs": "ArithmeticTensorPrices proves that a local price for the trivial absolute value gives a price system (9.3(b)) but not the converse, that every price system with −∞ at zero tensors is a local price at its shared-bit price.",
    "supplier": "ArithmeticTensorPrices",
    "section": "Layer 9: Laws of local prices (new section 9.4 at its end)"

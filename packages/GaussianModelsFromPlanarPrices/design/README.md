@@ -7,7 +7,7 @@ The headline theorems:
 - *The shared bit of a flat.* If val is a tensor valuation over a field K on a real inner product space E whose pair distance is the distance of E, then a label of M letters held by a finite family y has value W(y)·log M, where W is the first intrinsic volume of the convex hull of the points; in the plane W(y) = (1/2)∫₀^(2π) max_v ⟨y_v, (cos θ, sin θ)⟩ dθ.
 - *Extension and curvature.* A tensor valuation on P extends to P ⊔ Z below every convex combination of its pull-backs along maps Z → P, and its pair distance satisfies the CN inequality d(c, z)² ≤ (1 − r)·d(x, z)² + r·d(v, z)² − r(1 − r)·d(x, v)² whenever c lies at fraction r between x and v.
 - *Certificates.* If H is a geometric price over ℚ with the height inequality, then F = (ln 2)·H is a positively homogeneous flat and ({F}, F) is a Liouville flat certificate: a nonzero integral tensor x whose support lies in a box of log-size N ≥ 1 has no approximations at the primes of a finite set S, of congruence precision outweighing e^N per power, by integral tensors of value s < F(x) per power. Such prices exist, so a certificate exists.
-- *The Gaussian pair limit.* For every flat, the exponential value of the pair contraction at height 1 of two product families P_j(ζ) and P_j(ξ), whose legs lie on the horizontal axis and converge to the origin as j grows, tends to exp(‖ξ − ζ‖²/2) when the alphabet sizes satisfy log n_r(j)/2^j → e_r > 0.
+- *The Gaussian pair limit.* For every flat over a field K, the exponential value of the pair contraction at height 1 of two product families P_j(ζ) and P_j(ξ), whose legs lie on the horizontal axis and converge to the origin as j grows, tends to exp(‖ξ − ζ‖²/2) when the alphabet sizes satisfy log n_r(j)/2^j → e_r > 0.
 
 SpectralPointsOfPlacedTensors supplies placed tensors, prices, price systems, their laws and the five-law characterisation of W; ArithmeticTensorPrices supplies local and geometric prices and the height inequality; ArithmeticTensorPricesPartII supplies convexity of local prices in the placement, the wire laws and the tensor-free metric theorem, and an arithmetic geometric price over ℚ; EntropyProfilesAndGaussianModels supplies partitions, filtrations and their entropies; LargeDeviations supplies the method of types.
 
@@ -15,7 +15,7 @@ Below, Layers 1–2 write placed tensors in leg form and prove the dictionary; L
 
 ## Conventions
 
-- **Fields.** K is a field, arbitrary unless a statement says otherwise. The image of ℤ in K is written ℤ·1. Layers 1–5 hold over every field. Layers 6–9 are over ℚ: certificates read integrality and p-adic congruences of rational tensors, and the consumers use ℚ.
+- **Fields.** K is a field, arbitrary unless a statement says otherwise. The image of ℤ in K is written ℤ·1. Layers 1–5 and 7–9 hold over every field. Layer 6 is over ℚ: certificates read integrality and p-adic congruences of rational tensors.
 - **Units.** Logarithms are natural. Tensor valuations are in nats, while the prices of SpectralPointsOfPlacedTensors, ArithmeticTensorPrices and ArithmeticTensorPricesPartII are in bits, so a tensor valuation is ln 2 times a price (2.2). The shared bit δ and the pair distance d of a tensor valuation are the shared-bit price and the wire pseudometric of that price, numbers of the same kind as distances: a label of M letters held by y costs δ(y)·log M nats, and the soft maximum of the ordinary-sum law has temperature δ(y), val(Σ_i T_i; y) ≤ δ(y)·log Σ_i exp(val(T_i; y)/δ(y)). Witness: at two points at distance 1, the identity matrix I₂ = e₀ ⊗ e₀ + e₁ ⊗ e₁ has value log 2 ≈ 0.693, and the bound with T₁ = e₀ ⊗ e₀ and T₂ = e₁ ⊗ e₁, both of value 0, is 1·log(1 + 1) = log 2, attained. With the temperature (ln 2)·δ the bound would read (ln 2)² ≈ 0.480 < 0.693, which is false.
 - **Legs and alphabets.** A tensor over K on a finite set V of legs, with finite alphabets X_v (v ∈ V), is a function T : ∏_v X_v → K; for V empty it is a scalar, and an empty alphabet leaves only the zero tensor. Choosing bijections of the X_v with {0, …, card X_v − 1} makes T a coordinate tensor `TauCeti.CoordTensor` on V (SpectralPointsOfPlacedTensors, Conventions). Every statement below is unchanged by these choices up to ≈, by the convention "Grouping order" there. Tensors on V are of one format when they have the same alphabets; T ≠ 0 means that some value is nonzero.
 - **Labelled tensors.** For a set P, a labelled tensor over P is a pair (T; y) of a tensor T on legs V and a placement y : V → P. It is the placed tensor of SpectralPointsOfPlacedTensors 1.3 with legs V and placement y, and T_y is its grouped tensor on the finite set y(V). Several legs may share a label.
@@ -24,8 +24,8 @@ Below, Layers 1–2 write placed tensors in leg form and prove the dictionary; L
 - **The plane and W.** ℝ² is `EuclideanSpace ℝ (Fin 2)`, ‖·‖ the Euclidean norm and e(θ) = (cos θ, sin θ). For a nonempty finite set S in a real inner product space, W(S) is the first intrinsic volume of the convex hull of S (SpectralPointsOfPlacedTensors 8.1): the length of a segment, half the perimeter of a triangle, 0 for a point. For a family y, W(y) = W(y(V)), and W of the empty family is 0. W is never called a mean width (SpectralPointsOfPlacedTensors, Conventions).
 - **Values at zero tensors.** A tensor valuation, like a price system of SpectralPointsOfPlacedTensors 5.1, takes the value 0 at zero tensors. The flexible, local and geometric prices of ArithmeticTensorPrices take the value −∞ there. Each passage between the two is stated where it is used (2.2, 3.5, 4.1, 6.4).
 - **Partial objects.** Suprema, integrals and limits are asserted to exist under the hypotheses stated. A formalisation may give them junk values elsewhere, and no statement depends on such values.
-- **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of the supplier roadmaps and earlier sections, with one exception, named in 5.1: the finite extension step of the extension theorem, an extension lemma for monotone multiplicative functionals below a submultiplicative majorant, is outlined, and its compactness argument is the source's. Nothing outside Layer 5 rests on 5.1.
-- **Sources.** AAC26 locates statements, with these abbreviations under its folder projects/11-abc-roth-subspace-class-groups/src/: TV = P/Framework/TensorValuations, LSG = TV/LabelSpaceGeometry, PT = P/Framework/GaussianModelRealization/PlanarTensorFamilies, FE = P/Framework/GaussianModelRealization/FlatEvaluations, PP = P/Framework/GaussianModelRealization/PartitionPaths, PV = P/Framework/FlatPrimeFunctionals/PadicTensorValuations, CH = P/Framework/FlatPrimeFunctionals/ConvexHullPerimeters and TVM = Q/WittVectorsAndTensors/TensorValuationMetrics. The terms tensor valuation, flat, leg valuation, planar tensor family, uniform dyadic sample and Liouville flat certificate are the source's; the last is the readable edition's name, and no attribution is meant by it. None of the source's identifiers is a name of this roadmap. The dictionary with price systems and local prices (2.2, 4.1), the statements over every field of Layers 2–5, and the routes through sections of the supplier roadmaps are this roadmap's; the source states its results over ℚ, in its own normal form.
+- **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of the supplier roadmaps and earlier sections, with two exceptions, both in Layer 5 and named there. In 5.1 the finite extension step of the extension theorem, an extension lemma for monotone multiplicative functionals below a submultiplicative majorant, is outlined, and its compactness argument is the source's. The route of 5.2 repeats steps 1–2 of the route of ArithmeticTensorPricesPartII 6.2, which that roadmap writes as an outline. Nothing outside Layer 5 rests on 5.1 or 5.2.
+- **Sources.** AAC26 locates statements, with these abbreviations under its folder projects/11-abc-roth-subspace-class-groups/src/: TV = P/Framework/TensorValuations, LSG = TV/LabelSpaceGeometry, PT = P/Framework/GaussianModelRealization/PlanarTensorFamilies, FE = P/Framework/GaussianModelRealization/FlatEvaluations, PP = P/Framework/GaussianModelRealization/PartitionPaths, PV = P/Framework/FlatPrimeFunctionals/PadicTensorValuations, CH = P/Framework/FlatPrimeFunctionals/ConvexHullPerimeters and TVM = Q/WittVectorsAndTensors/TensorValuationMetrics. The terms tensor valuation, flat, leg valuation, planar tensor family, uniform dyadic sample and Liouville flat certificate are the source's; the last is the readable edition's name, and no attribution is meant by it. None of the source's identifiers is a name of this roadmap. The dictionary with price systems and local prices (2.2, 4.1), the statements over every field of Layers 1–5 and 7–9, and the routes through sections of the supplier roadmaps are this roadmap's; the source states its results over ℚ, in its own normal form.
 
 ## Layer 1: Placed tensors in leg form
 
@@ -50,7 +50,7 @@ API, proved here:
 
 **Checks.**
 
-- *Integer and rational restrictions differ.* With one leg and a one-letter alphabet, the tensor (2) is an integer restriction of (1), by the matrix (2), and (1) is a restriction of (2) by the matrix (1/2), but not an integer restriction, since 1 ∉ 2ℤ.
+- *Integer and rational restrictions differ.* Over ℚ, or any field of characteristic 0, with one leg and a one-letter alphabet, the tensor (2) is an integer restriction of (1), by the matrix (2), and (1) is a restriction of (2) by the matrix (1/2), but not an integer restriction, since 1 ∉ 2ℤ. Over 𝔽₃, by contrast, (1) is an integer restriction of (2), by the matrix (2), since 2·2 = 1 there.
 - *A degeneration that is no restriction.* On three legs with alphabet {0, 1}, let ⟨2⟩ = e₀ ⊗ e₀ ⊗ e₀ + e₁ ⊗ e₁ ⊗ e₁ and W₃ = e₁ ⊗ e₀ ⊗ e₀ + e₀ ⊗ e₁ ⊗ e₀ + e₀ ⊗ e₀ ⊗ e₁. The matrices that send the letters 0 and 1 of ⟨2⟩ to e₀ + X·e₁ and e₀ at the second and third legs, and to e₀ + X·e₁ and −e₀ at the first, give (e₀ + X·e₁)^⊗3 − e₀^⊗3 = X·W₃ + X²·(…) + X³·e₁^⊗3. So W₃ is a polynomial degeneration of ⟨2⟩ of degree 1 with integer coefficients. It is not a restriction of ⟨2⟩: its tensor rank is 3, and restrictions of ⟨2⟩ have rank at most 2.
 
 ### 1.2 Grouping the leg operations
@@ -268,7 +268,7 @@ Prove: let val be a tensor valuation on P over K with pair distance d, T a tenso
 
 Locator: AAC26, LSG/EvalLePow.lean (the statement over ℚ). The source proves it through the extension theorem of 5.1 and the CN inequality of 5.3; the route here is this roadmap's and needs neither.
 
-*Needs:* 2.2(b); ArithmeticTensorPrices §9.4 (a price system with the value −∞ at zero tensors is a local price for the trivial absolute value at its shared-bit price; a section the package adds, see Exact supplier contracts); ArithmeticTensorPricesPartII 1.1 (joint convexity of local prices).
+*Needs:* 2.2(b); ArithmeticTensorPrices §9.4 (a price system with the value −∞ at zero tensors is a local price for the trivial absolute value at its shared-bit price); ArithmeticTensorPricesPartII 1.1 (joint convexity of local prices).
 
 Route: for T = 0 both sides vanish. By 2.2(b), H = val/ln 2 is a price system on (P, d) over K with shared-bit price δ. By ArithmeticTensorPrices §9.4, H with the value −∞ at zero tensors is a local price for the trivial absolute value of K at the width function δ, whose pair values are δ({a, b}) = d(a, b). ArithmeticTensorPricesPartII 1.1, at t = r, is then the statement, multiplied by ln 2.
 
@@ -331,7 +331,7 @@ Route:
 1. *Reductions.* If P is empty, then Z is empty, since Ω is nonempty (the weights sum to 1) and each σ_ω maps Z to P; then G = val. Let P be nonempty. M is nonnegative, additive under ⊗ on nonzero tensors and unchanged by grouping.
 2. *The exponential functional, for P and Z finite.* Put G₀ = δ(P) + 1, with δ(P) the shared bit of all of P. For tensors U on the finite set P, one leg at each point, let φ(U) = exp(val(U; ι_P)/G₀) for U ≠ 0 and φ(0) = 0. φ is monotone under restriction, multiplicative, φ(1) = 1, and subadditive on ordinary sums of one format, by 2.3(f) and because the soft maximum is nondecreasing in its temperature (ArithmeticTensorPrices 8.1) and G₀ ≥ δ(P). Let 𝒲 be the set of pairs (W, b) of a tensor W on P ⊔ Z, one leg at each point, and a real b > 0 with exp(M(W; ι)/G₀) ≤ b when W ≠ 0. It contains (1, 1) and is closed under Kronecker products. For (W, b) ∈ 𝒲 and vectors f_z (z ∈ Z), the contraction of W against the f_z at the points of Z is, for each ω, a restriction of the grouped tensor of W placed by id ⊔ σ_ω: move the leg at z to σ_ω(z) and contract it there. So φ of the contraction is at most b.
 3. *Extension lemma.* There is φ′ on the tensors on P ⊔ Z, one leg at each point, that is monotone, multiplicative, subadditive on ordinary sums, with φ′(1) = 1 and φ′(0) = 0, that extends φ (φ′ of a tensor padded from P is φ of it) and that satisfies φ′(W) ≤ b on 𝒲. The lift ψ(U) = sup over (W, b) ∈ 𝒲 and vectors f of φ(contraction of U ⊗ W against f)/b is monotone and subadditive, ψ(1) = 1, ψ(W ⊗ U) ≤ b·ψ(U) on 𝒲, and ψ(U ⊗ U′) = φ(U)·ψ(U′) for U padded from P. The functionals below ψ that respect these relations form a compact set in the product topology (Tychonoff, as in 3.2), and the source selects a multiplicative one in it. This selection is the step carrying the difficulty.
-4. *Logarithm.* Put G(T; y) = G₀·log φ′(T_y) for T ≠ 0, with T_y grouped on P ⊔ Z, and G = 0 at zero tensors. (zero), (mono), (mul), (group) and (const) follow from the properties of φ′ and 1.2. For (sum): (S + T)^⊗n is the sum over k of C(n, k) words, each a restriction of S^⊗k ⊗ T^⊗(n−k) by permutation matrices, so multiplexing (SpectralPointsOfPlacedTensors 1.5) and subadditivity give φ′((S + T)^⊗n) ≤ (n + 1)·max(φ′(S), φ′(T))^n·φ′(Δ(2))^n; take n-th roots. G extends val by the extension property, and G ≤ M because φ′ ≤ b on 𝒲.
+4. *Logarithm.* Put G(T; y) = G₀·log φ′(T_y) for T ≠ 0, with T_y grouped on P ⊔ Z, and G = 0 at zero tensors. (zero), (mono), (mul), (group) and (const) follow from the properties of φ′ and 1.2. For (sum) with V nonempty (for V empty it is (const)): (S + T)^⊗n is the sum over k of C(n, k) words, each a restriction of S^⊗k ⊗ T^⊗(n−k) by permutation matrices. These matrices are trivial at the sites outside y(V), so the second statement of multiplexing (SpectralPointsOfPlacedTensors 1.5) bounds the sum of the C(n, k) words by S^⊗k ⊗ T^⊗(n−k) ⊗ Δ(C(n, k)), with the label Δ on y(V), padded to P ⊔ Z. Since C(n, k) ≤ 2^n, subadditivity gives φ′((S + T)^⊗n) ≤ (n + 1)·max(φ′(S), φ′(T))^n·φ′(Δ(2))^n for the label Δ(2) on y(V); take n-th roots. G₀·log φ′ of that label is G(Δ_V(2); y) by 1.2(c), the constant that (sum) asks for. G extends val by the extension property, and G ≤ M because φ′ ≤ b on 𝒲.
 5. *Ultralimit.* For a finite S ⊆ P ⊔ Z, pull val back to the finite set of the points of S in P, a base point and the pairs (ω, z) with z ∈ S, apply steps 2–4 there and pull the result back to P ⊔ Z. This gives G_S equal to val on labelled tensors with labels in S ∩ P and at most M on labelled tensors with labels in S. Its values are bounded by transport (2.3(e)) with the pair distances of M, so G_S converges along an ultrafilter finer than the filter of finite subsets (Mathlib `Ultrafilter`, Tychonoff). Every axiom is a closed condition, so the limit is a tensor valuation with both properties.
 
 Route detail: steps 1, 2, 4 and 5 are written here in full; the selection of a multiplicative functional in step 3 is the source's, in LSG/SubMul.lean and TVM/Cone.lean.
@@ -354,7 +354,7 @@ Locator: AAC26, TVM/CommIcc.lean (the CN inequality for the class of TVM/Spec.le
 
 *Needs:* ArithmeticTensorPricesPartII 6.1, 6.2 (the hypotheses, and steps 1–2 of its route); CATZeroSpaces 1.1 (the form of the CN inequality); Mathlib `InnerProductSpace.ofNorm`.
 
-Route: steps 1 and 2 of the route of ArithmeticTensorPricesPartII 6.2. By insertion at every fraction and closedness, a member is the distance of points of a geodesic space whose finite families of points are members. By Busemann convexity the triangle spanned by a sector is the image of a triangle of a plane with a seminorm, and the crossing inequality forces the parallelogram law, so the seminorm comes from an inner product (`InnerProductSpace.ofNorm`). Among the members below d that agree with d on the pairs containing o and on {x, y}, one with least sum of entries exists by closedness, and scaling towards o shows that its segments from o form sectors. The laws of cosines in the sectors through x and z and through y and z, with the triangle inequality along the segment from o to z, give the inequality for that member and hence for d.
+Route: steps 1 and 2 of the route of ArithmeticTensorPricesPartII 6.2. By insertion at every fraction and closedness, a member is the distance of points of a geodesic space whose finite families of points are members. By Busemann convexity the triangle spanned by a sector is the image of a triangle of a plane with a seminorm, and the crossing inequality forces the parallelogram law, so the seminorm comes from an inner product (`InnerProductSpace.ofNorm`). Among the members below d that agree with d on the pairs containing o and on {x, y}, one with least sum of entries exists by closedness, and scaling towards o shows that its segments from o form sectors. The laws of cosines in the sectors through x and z and through y and z, with the triangle inequality along the segment from o to z, give the inequality for that member and hence for d. Route detail: the route is an outline, that of steps 1–2 of ArithmeticTensorPricesPartII 6.2.
 
 **Checks.**
 
@@ -474,7 +474,7 @@ Units: ArithmeticTensorPrices counts in bits and gives zero tensors the value �
 
 Prove: a Liouville flat certificate exists.
 
-Locator: AAC26, TV/LiouvilleFlats/NonemptyLiouvilleFlatCertificate.lean, with TV/LiouvilleFlats/GetIntegral.lean and TV/LiouvilleFlats/EuclideanSpaceSingle.lean, states existence through another route (Scope and ownership). The route here is this roadmap's.
+Locator: AAC26, TV/LiouvilleFlats/NonemptyLiouvilleFlatCertificate.lean, with TV/LiouvilleFlats/GetIntegral.lean and TV/LiouvilleFlats/EuclideanSpaceSingle.lean, derives existence through another route (Scope and ownership), from the dyadic-cycle lower bound, a hypothesis of the theorem there, which TV/DyadicCycleApproximation/DyadicCycleLowerBound.lean proves. The route here is this roadmap's.
 
 *Needs:* 6.4; ArithmeticTensorPricesPartII 9.2(b).
 
@@ -490,7 +490,7 @@ The scalar 1 and its approximations at the prime 2; certificates ({F}, F) for fl
 
 ## Layer 7: Leg valuations and weighted type-class values
 
-Tensors in this layer are over ℚ, and V is a fixed finite set of legs.
+Tensors in this layer are over the field K, and V is a fixed finite set of legs.
 
 ### 7.1 Leg valuations
 
@@ -503,7 +503,7 @@ Define: a leg valuation on V is φ = (val, w, (w_S)_(S ⊆ V)) with val a real f
 - (deg) val(S) ≤ val(T) if S ≠ 0 is a polynomial degeneration of T with integer coefficients;
 - (eq) val(T ⊗ Δ_S(M)) = val(T) + w_S·log card M for T ≠ 0, S ⊆ V and M finite and nonempty.
 
-Prove: for a tensor valuation val over ℚ on P and y : V → P, φ_y = (T ↦ val(T; y), δ(y), (δ(y|_S))_S) is a leg valuation, the leg valuation of val at y. Its val is moreover monotone under all restrictions and all polynomial degenerations with coefficients in ℚ[X], and additive under ⊗ on nonzero tensors.
+Prove: for a tensor valuation val over K on P and y : V → P, φ_y = (T ↦ val(T; y), δ(y), (δ(y|_S))_S) is a leg valuation, the leg valuation of val at y. Its val is moreover monotone under all restrictions and all polynomial degenerations with coefficients in K[X], and additive under ⊗ on nonzero tensors.
 
 Locator: AAC26, PV/GNonnegSSup.lean (leg valuations), PV/PolynomialGNonneg.lean (the leg valuation of a tensor valuation).
 
@@ -513,7 +513,7 @@ Route: (mono) and (deg) are (mono) and 2.3(g); (sub) and (pow) come from (mul); 
 
 **Checks.**
 
-- *A leg valuation that comes from no tensor valuation.* val(T) = log of the largest 2-adic absolute value of a value of T, the 2-adic entry size in nats, with w = w_S = 0, is a leg valuation: integer restrictions and integer polynomial coefficients form ℤ-combinations of entries, and the 2-adic absolute value is ultrametric and multiplicative. It is not monotone under rational restrictions: with one leg and a one-letter alphabet, (1/2) is a restriction of (1) by the matrix (1/2), and val((1/2)) = log 2 > 0 = val((1)).
+- *A leg valuation that comes from no tensor valuation.* Over K = ℚ, val(T) = log of the largest 2-adic absolute value of a value of T for T ≠ 0, the 2-adic entry size in nats, with w = w_S = 0, is a leg valuation: integer restrictions and integer polynomial coefficients form ℤ-combinations of entries, and the 2-adic absolute value is ultrametric and multiplicative. It is not monotone under rational restrictions: with one leg and a one-letter alphabet, (1/2) is a restriction of (1) by the matrix (1/2), and val((1/2)) = log 2 > 0 = val((1)).
 - *Degenerate.* The zero tensor valuation gives the leg valuation with val = 0 and w = w_S = 0.
 
 ### 7.2 Type classes and weighted type-class values
@@ -541,11 +541,11 @@ Routes:
 **Checks.**
 
 - *The supremum is the largest weight, not the average.* With one leg, all labels equal (so val = 0), T = (1, 1) and wt = (0, 1): Ψ = sup over n and k of k/n = 1, the largest weight on the support. The average weight, 1/2, is the value of the single type τ = (1, 1) at n = 2, and Ψ is larger.
-- For the leg valuation of a flat at two points at distance 1, Ψ(I₂, 0) = val(I₂) = log 2 by (b).
+- For the leg valuation of a flat over K at two points at distance 1, Ψ(I₂, 0) = val(I₂) = log 2 by (b).
 
 ### 7.3 Monotonicity under restrictions and degenerations
 
-Prove: let φ be a leg valuation on V, and S ≠ 0 an integer restriction of T by matrices A_v, or a polynomial degeneration of T with integer coefficients A_v. Suppose Σ_v ws_v(x_v) ≤ Σ_v wt_v(z_v) whenever T(z) ≠ 0 and every A_v(x_v, z_v) ≠ 0. Then Ψ_φ(S, ws) ≤ Ψ_φ(T, wt). The same holds for restrictions and polynomial degenerations with coefficients in ℚ[X] when val is monotone under them, in particular for the leg valuation of a tensor valuation (7.1).
+Prove: let φ be a leg valuation on V, and S ≠ 0 an integer restriction of T by matrices A_v, or a polynomial degeneration of T with integer coefficients A_v. Suppose Σ_v ws_v(x_v) ≤ Σ_v wt_v(z_v) whenever T(z) ≠ 0 and every A_v(x_v, z_v) ≠ 0. Then Ψ_φ(S, ws) ≤ Ψ_φ(T, wt). The same holds for restrictions and polynomial degenerations with coefficients in K[X] when val is monotone under them, in particular for the leg valuation of a tensor valuation (7.1).
 
 Locator: AAC26, PV/PolynomialGNonneg.lean.
 
@@ -565,7 +565,7 @@ Route:
 
 ### 7.4 Placed weighted tensors and their values
 
-Define: a placed weighted tensor a = (T; y, wt, c) is a tensor T over ℚ on legs V with positions y : V → ℝ², weights wt_v : X_v → ℝ and a real constant c. For a flat F, its value is Φ_F(a) = Ψ_(φ_y)(T, wt) + c for T ≠ 0, with φ_y the leg valuation of F at y (7.1). For G > 0, its exponential value is e_G(a) = exp(Φ_F(a)/G) for T ≠ 0 and e_G(a) = 0 for T = 0. Prove:
+Define: a placed weighted tensor a = (T; y, wt, c) is a tensor T over K on legs V with positions y : V → ℝ², weights wt_v : X_v → ℝ and a real constant c. For a flat F over K, its value is Φ_F(a) = Ψ_(φ_y)(T, wt) + c for T ≠ 0, with φ_y the leg valuation of F at y (7.1). For G > 0, its exponential value is e_G(a) = exp(Φ_F(a)/G) for T ≠ 0 and e_G(a) = 0 for T = 0. Prove:
 
 - (a) Φ_F is unchanged when legs at one position are grouped into one leg, with the product alphabet and the sum of their weights.
 - (b) Raising c by c′ raises Φ_F by c′; adding c′ to every weight of one leg raises Φ_F by c′.
@@ -584,7 +584,7 @@ Route: (a) a type class of the grouped tensor is a restriction, at the grouped l
 
 ### Examples
 
-The 2-adic entry size as a leg valuation; one-leg tensors with weights; leg valuations of flats at two points.
+The 2-adic entry size over ℚ as a leg valuation; one-leg tensors with weights; leg valuations of flats at two points.
 
 ### Dependencies
 
@@ -592,16 +592,16 @@ The 2-adic entry size as a leg valuation; one-leg tensors with weights; leg valu
 
 ## Layer 8: Planar tensor families
 
-Throughout, F is a flat and weights add over legs: wt(x) = Σ_v wt_v(x_v).
+Throughout, tensors are over the field K, F is a flat over K, and weights add over legs: wt(x) = Σ_v wt_v(x_v).
 
 ### 8.1 Local restriction and local degeneration
 
-Define: a local restriction a ≼₁ b of placed weighted tensors consists of a finite set of places ζ with positions in ℝ², an assignment of every leg of a and of b to a place at the leg's own position, and rational coefficients A_ζ(x, x′) at each place, depending only on the letters of the legs of a and of b assigned to ζ, such that:
+Define: a local restriction a ≼₁ b of placed weighted tensors consists of a finite set of places ζ with positions in ℝ², an assignment of every leg of a and of b to a place at the leg's own position, and coefficients A_ζ(x, x′) in K at each place, depending only on the letters of the legs of a and of b assigned to ζ, such that:
 
 - a.T(x) = Σ_(x′) ∏_ζ A_ζ(x, x′)·b.T(x′) for every x;
 - wt_a(x) + c_a ≤ wt_b(x′) + c_b whenever b.T(x′) ≠ 0 and every A_ζ(x, x′) ≠ 0.
 
-≼ is the reflexive transitive closure of ≼₁. A local degeneration of degree e has coefficients A_ζ in ℚ[X], with the coefficient condition of 1.1 in place of the first equation and the same weight condition.
+≼ is the reflexive transitive closure of ≼₁. A local degeneration of degree e has coefficients A_ζ in K[X], with the coefficient condition of 1.1 in place of the first equation and the same weight condition.
 
 Prove: if a ≼ b, or a is a local degeneration of b, then e_G(a) ≤ e_G(b) for every G > 0, and Φ_F(a) ≤ Φ_F(b) when a.T ≠ 0.
 
@@ -609,7 +609,7 @@ Locator: AAC26, PT/ProductSubmodules3.lean (local restriction), PT/ExpMulReflTra
 
 *Needs:* 7.1, 7.3, 7.4.
 
-Route: if a.T = 0, e_G(a) = 0. Otherwise group the legs at each place into one leg (7.4(a)); a place without legs of a tensor gets a one-letter leg. The grouped tensor of a is then a restriction, or a polynomial degeneration over ℚ, of that of b by the A_ζ, and moving the constants into the weights of one place (7.4(b)) turns the second condition into the hypothesis of 7.3. 7.3 for the leg valuation of F (7.1) gives Φ_F(a) ≤ Φ_F(b), and ≼ follows by transitivity.
+Route: if a.T = 0, e_G(a) = 0. Otherwise group the legs at each place into one leg (7.4(a)); a place without legs of a tensor gets a one-letter leg. The grouped tensor of a is then a restriction, or a polynomial degeneration over K, of that of b by the A_ζ, and moving the constants into the weights of one place (7.4(b)) turns the second condition into the hypothesis of 7.3. 7.3 for the leg valuation of F (7.1) gives Φ_F(a) ≤ Φ_F(b), and ≼ follows by transitivity.
 
 **Checks.**
 
@@ -618,7 +618,7 @@ Route: if a.T = 0, e_G(a) = 0. Otherwise group the legs at each place into one l
 
 ### 8.2 Planar tensor families and their operations
 
-Define: a planar tensor family over a finite index set A is a family (T_α)_(α ∈ A) of tensors over ℚ on common legs, of one format, with common positions, weights and constant. The operations are:
+Define: a planar tensor family over a finite index set A is a family (T_α)_(α ∈ A) of tensors over K on common legs, of one format, with common positions, weights and constant. The operations are:
 
 - raising the constant, and scaling positions, weights and constant by t ≥ 0;
 - reflecting the positions in the first coordinate axis, and reindexing along a map of index sets;
@@ -639,9 +639,9 @@ Locator: AAC26, PT/ProductSubmodules3.lean (families and their operations), PT/P
 
 ### 8.3 Contractions
 
-Define: for families t over B and u over A, a rational B × A matrix k and s ∈ ℝ, the contraction is the placed weighted tensor whose legs are those of t, translated by (0, s), beside those of u, whose tensor is Σ_(β, α) k_(βα)·t_β(x)·u_α(x′), and whose weights are kept and constants added. Two special cases:
+Define: for families t over B and u over A, a B × A matrix k over K and s ∈ ℝ, the contraction is the placed weighted tensor whose legs are those of t, translated by (0, s), beside those of u, whose tensor is Σ_(β, α) k_(βα)·t_β(x)·u_α(x′), and whose weights are kept and constants added. Two special cases:
 
-- the contraction at height s of rows b_k (k ∈ κ) and columns a_i (i ∈ ι), all over one A, with a rational κ × ι matrix m, is the contraction of the two assemblies with k((k, β), (i, α)) = [β = α]·m_(ki), with its constant lowered by s·log card A;
+- the contraction at height s of rows b_k (k ∈ κ) and columns a_i (i ∈ ι), all over one A, with a κ × ι matrix m over K, is the contraction of the two assemblies with k((k, β), (i, α)) = [β = α]·m_(ki), with its constant lowered by s·log card A;
 - the pair contraction at height s of t and u over one A uses k = [β = α], with its constant lowered by s·log card A.
 
 When A is empty, either tensor is 0.
@@ -652,7 +652,7 @@ Locator: AAC26, PT/ProductSubmodules3.lean; FE/ExpNonnegRangeCons.lean (contract
 
 **Checks.**
 
-- The pair contraction at height s ≥ 0 of the trivial families over A is the identity matrix of size card A at the origin and (0, s), with constant −s·log card A, so its value is s·log card A − s·log card A = 0 for every flat.
+- The pair contraction at height s ≥ 0 of the trivial families over A is the identity matrix of size card A at the origin and (0, s), with constant −s·log card A, so its value is s·log card A − s·log card A = 0 for every flat over K.
 - *Degenerate.* For A empty the pair contraction is the zero tensor, of exponential value 0.
 
 ### 8.4 Products, constants and labels
@@ -726,7 +726,7 @@ Trivial families and their products; pair contractions of trivial families; iden
 
 ## Layer 9: Uniform dyadic samples, partition paths and the Gaussian pair limit
 
-The coordinate alphabet is the binary one, and partitions of its sample space, the coordinate partitions π_I, the entropies H_I in nats, paths and finitely supported filtrations are those of EntropyProfilesAndGaussianModels 1.1, 1.2, 3.1, 4.1 and 4.3. I is a finite set of coordinates, the cube is {0, 1}^I, and w_j = (2/2^j)^(1/2).
+The coordinate alphabet is the binary one, and partitions of its sample space, the coordinate partitions π_I, the entropies H_I in nats, paths and finitely supported filtrations are those of EntropyProfilesAndGaussianModels 1.1, 1.2, 3.1, 4.1 and 4.3. I is a finite set of coordinates, the cube is {0, 1}^I, and w_j = (2/2^j)^(1/2). Tensors and planar tensor families are over the field K, as in Layer 8.
 
 ### 9.1 Uniform dyadic samples and the counts λ_j
 
@@ -785,7 +785,7 @@ Route: the symmetric group on the 2^j positions acts transitively on the samples
 
 ### 9.4 Exact value of a pair contraction of product families
 
-Prove: let n_r ≥ 1 (r < q) be integers, p₀, p₀′, p_r, p′_r points of ℝ² and c, c′, s real. For every flat F, the pair contraction at height s of the product family (n, p₀′, p′, c′) as rows and the product family (n, p₀, p, c) as columns has
+Prove: let n_r ≥ 1 (r < q) be integers, p₀, p₀′, p_r, p′_r points of ℝ² and c, c′, s real. For every flat F over K, the pair contraction at height s of the product family (n, p₀′, p′, c′) as rows and the product family (n, p₀, p, c) as columns has
 
     Φ_F = c′ + c + Σ_r (W(p₀, p_r, p₀′ + (0, s), p′_r + (0, s)) − s)·log n_r.
 
@@ -802,7 +802,7 @@ Route: the tensor of the contraction is the indicator that the letters at p₀ a
 
 ### 9.5 The Gaussian pair limit
 
-Prove: let n_r(j) ≥ 1 (r < q, j ∈ ℕ) be integers with log n_r(j)/2^j → e_r > 0. For ξ ∈ ℝ^q let P_j(ξ) be the product family for n(j) with p₀ = (−w_j^(1/2), 0), p_r = (w_j·ξ_r/e_r^(1/2), 0) and constant −(w_j/2)·Σ_r (ξ_r/e_r^(1/2))·log n_r(j) − (w_j^(1/2)/2)·Σ_r log n_r(j). Then for all ξ, ζ ∈ ℝ^q and every flat F, the exponential value e_1 of the pair contraction at height 1 of P_j(ζ) as rows and P_j(ξ) as columns tends to exp(‖ξ − ζ‖²/2) as j → ∞.
+Prove: let n_r(j) ≥ 1 (r < q, j ∈ ℕ) be integers with log n_r(j)/2^j → e_r > 0. For ξ ∈ ℝ^q let P_j(ξ) be the product family for n(j) with p₀ = (−w_j^(1/2), 0), p_r = (w_j·ξ_r/e_r^(1/2), 0) and constant −(w_j/2)·Σ_r (ξ_r/e_r^(1/2))·log n_r(j) − (w_j^(1/2)/2)·Σ_r log n_r(j). Then for all ξ, ζ ∈ ℝ^q and every flat F over K, the exponential value e_1 of the pair contraction at height 1 of P_j(ζ) as rows and P_j(ξ) as columns tends to exp(‖ξ − ζ‖²/2) as j → ∞.
 
 Locator: AAC26, FE/TagCondition.lean (the families P_j(ξ) and the limit), FE/ExpNonnegRangeCons.lean.
 
@@ -829,7 +829,7 @@ Samples of length 2 and 4 on one coordinate; one-step paths; trapezoids at heigh
 - *GaussianModelsFromPlanarPricesPartII*, the planned continuation, builds the limit functional of a flat, its realisation, ℓ-adically smoothed values, the product-formula inequality, the sandwich theorem, prime functionals and the binary Gaussian model on this roadmap. It uses 2.3, 3.3, 4.3, Layer 6 (near-minimality 6.3 being the only way minimality enters it), Layer 7, 8.1, 8.5, 8.6, 9.3 and 9.5.
 - *ArithmeticGaussianGeometriesPartII*, planned, uses the definition of a certificate (6.2) and its construction from an arithmetic geometric price (6.4, 6.5) for the existence of an arithmetic Gaussian geometry.
 - *RankDimensionComparisonAndPrimeVanishingPartIII*, planned, takes the existence of a certificate (6.5) as the root input of its chain.
-- Through the binary Gaussian model of GaussianModelsFromPlanarPricesPartII, the planned roadmaps that need a binary model, among them ArithmeticGaussianGeometries, depend on this one indirectly.
+- Through the binary Gaussian model of the planned GaussianModelsFromPlanarPricesPartII, the planned roadmaps that need a binary model, among them ArithmeticGaussianGeometries, depend on this one indirectly.
 
 Results here complete statements of earlier roadmaps, which do not depend on this one. SpectralPointsOfPlacedTensors 8.3 characterises the shared-bit price of a price system on a convex set as W when it is jointly convex; by 4.2 every price system over any field on a real inner product space with the Euclidean distance is jointly convex, so its shared-bit price is W (4.3). SpectralPointsOfPlacedTensors and ArithmeticTensorPricesPartII list insertion of a party on a segment and the curvature of price spaces as owned by no roadmap; through 2.2 they are 5.1 and 5.3 here for every price system.
 
@@ -899,7 +899,7 @@ SpectralPointsOfPlacedTensors and ArithmeticTensorPricesPartII list insertion of
 
 Not in this roadmap:
 
-- the limit functional of a flat, its realisation, ℓ-adically smoothed values, the product-formula inequality, the sandwich theorem, prime functionals and the binary Gaussian model: GaussianModelsFromPlanarPricesPartII;
+- the limit functional of a flat, its realisation, ℓ-adically smoothed values, the product-formula inequality, the sandwich theorem, prime functionals and the binary Gaussian model: the planned GaussianModelsFromPlanarPricesPartII;
 - the finite-test functionals of the source development, stated by neither part;
 - the source's route to a certificate through a lower bound for dyadic four-cycle tensors against contractions of tables with entries 0 and ±1, a tensor valuation on four labels monotone for a two-error comparison that violates the four-point condition, and a minimal flat with the same monotonicity (TV/DyadicCycleApproximation, TV/LiouvilleFlats). Its counterparts are ArithmeticTensorPrices 4.1 and ArithmeticTensorPricesPartII 8.1–8.2, named for comparison; no equivalence is asserted, and 6.5 reaches a certificate through 6.4 instead.
 
@@ -953,7 +953,7 @@ Nearby objects. Neither Mathlib nor Tau Ceti has tensor valuations, price system
 - 8.5: geometric prices; used in 3.1, 3.5 and 6.4.
 - 9.3(b), (c): the price system of a local price for the trivial absolute value, and for a geometric price its Euclidean wire pseudometric and shared-bit price V₁; used in 3.5.
 - 11.1: the height inequality; used in 6.4.
-- §9.4, a section the package adds at the end of Layer 9 ("Laws of local prices"): *Price systems as local prices.* Let H be a price system on a pseudometric space (X, d) over a field K (SpectralPointsOfPlacedTensors 5.1), with shared-bit price δ. Put F(T) = H(T) for nonzero placed tensors T with sites in X and F(0) = −∞. Then δ is a width function on X, with δ({a, b}) = d(a, b), and F is a local price for the trivial absolute value of K at the width δ (8.4). With 9.3(b), this identifies the local prices for the trivial absolute value of K whose width has pair values d with the price systems on (X, d) over K. Route: F is a flexible price for the trivial absolute value: −∞ exactly at 0, additive under products of placed tensors because these group to Kronecker products up to ≈ (SpectralPointsOfPlacedTensors 1.3), invariant under nonzero scaling and monotone under all restrictions (SpectralPointsOfPlacedTensors 4.1, 5.1). δ is nonnegative and vanishes on single points (SpectralPointsOfPlacedTensors 5.1). For a block family T₁, …, T_m on a nonempty finite S, the sum is ≈ the direct sum of the grouped members on S: at each site the matrices that send an index of the block of T_i to its copy in the i-th summand, and back, are restrictions both ways, because the coordinates of the sum at index tuples taken from different blocks vanish. If δ(S) > 0, H restricted to S is δ(S)·log₂ of a spectral point on S (SpectralPointsOfPlacedTensors 4.4), which is additive under ⊕, so F(Σ_i T_i) = soft_(δ(S))(F(T₁), …, F(T_m)), the zero members contributing −∞. If δ(S) = 0, or S is a single point, H vanishes on nonzero tensors on S (SpectralPointsOfPlacedTensors 4.2, 4.3) and the law is the maximum. Checks: on two points at distance g, F = g·log₂ rank is the cut price of 8.4 for A = {a}, and the law on the block family e₀ ⊗ e₀, e₁ ⊗ e₁ reads g = soft_g(0, 0) = g·log₂ 2; on a single point every block family has F(Σ_i T_i) = 0 = max_i F(T_i) for nonzero members.
+- §9.4 *Price systems as local prices*, at the end of Layer 9 ("Laws of local prices"); used in 4.1 and 4.2. Let H be a price system on a pseudometric space (X, d) over a field K (SpectralPointsOfPlacedTensors 5.1), with shared-bit price δ. Put F(T) = H(T) for nonzero placed tensors T with sites in X and F(0) = −∞. Then δ is a width function on X, with δ({a, b}) = d(a, b), and F is a local price for the trivial absolute value of K at the width δ (8.4). With 9.3(b), this identifies the local prices for the trivial absolute value of K whose width has pair values d with the price systems on (X, d) over K. *Needs:* 8.1–8.4, 9.3; SpectralPointsOfPlacedTensors Conventions (spectral points), 1.3, 4.1–4.4, 5.1. Route: F is a flexible price for the trivial absolute value: −∞ exactly at 0, additive under products of placed tensors because these group to Kronecker products up to ≈ (SpectralPointsOfPlacedTensors 1.3), invariant under nonzero scaling and monotone under all restrictions (SpectralPointsOfPlacedTensors 4.1, 5.1). δ is nonnegative and vanishes on single points (SpectralPointsOfPlacedTensors 5.1). For a block family T₁, …, T_m on a nonempty finite S, the sum is ≈ the direct sum of the grouped members on S: at each site the matrices that send an index of the block of T_i to its copy in the i-th summand, and back, are restrictions both ways, because the coordinates of the sum at index tuples taken from different blocks vanish. If δ(S) > 0, H restricted to S is δ(S)·log₂ of a spectral point on S (SpectralPointsOfPlacedTensors 4.4), which is additive under ⊕, so F(Σ_i T_i) = soft_(δ(S))(F(T₁), …, F(T_m)), the zero members contributing −∞. If δ(S) = 0, or S is a single point, H vanishes on nonzero tensors on S (SpectralPointsOfPlacedTensors 4.2, 4.3) and the law is the maximum. Checks: on two points at distance g, F = g·log₂ rank is the cut price of 8.4 for A = {a}, and the law on the block family e₀ ⊗ e₀, e₁ ⊗ e₁ reads g = soft_g(0, 0) = g·log₂ 2; on a single point every block family has F(Σ_i T_i) = 0 = max_i F(T_i) for nonzero members.
 
 ### From TauCetiRoadmap.ArithmeticTensorPricesPartII
 
