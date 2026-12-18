@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicCobordismAndDegreeFormulas~1",
+  "head": "30b2650208eae44b5343f4d5c4ce4d4b96cdeff5",
+  "pr": 7211,
+  "folder": "AlgebraicCobordismAndDegreeFormulas",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all 15 seeded targets (0.2-4.3). Checked against the text: Haesemeyer-Weibel Ch. 8 (authors' version 27 June 2018, from Weibel's page), Levine-Pandharipande (arXiv), Haution (arXiv), Merkurjev (author's page, OCR). Levine-Morel and tom Dieck/Floyd could not be read legally; listed as not verifiable. Automatic checks all passed; depcheck reports 0 problems; Suggested.lean elaborates with only sorry warnings; #check on all 12 declarations; one-tactic and short-proof probes run (C01). Findings: R01 ownership overlap with MotivicHomotopyAndCobordismDictionary (open, earlier in the merge order) for oriented theories, formal group laws, CH/K0 examples and the construction of Omega_*; R02 TangentialBordism 6.2 cited for Chern-number detection of complex bordism, which it does not state; R03 false sentence in a 1.1 Check (naive quotient does surject); R04 overview fixed-point headline missing 'holomorphic'.",
+  "text": "531769e0d72196b1",
+  "supplier_gaps": "add"
+ }
+}
