@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~178",
+  "head": "b92ddeb1b16bbe822855818e7d212d4a7e31b5bb",
+  "pr": 7144,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 77 changed lines since 84200f8. Checked the added §7.5 (four statements, route, three Checks) and its three list lines (supplier contract, Layer 7 Dependencies, downstream consumers): Milne Theorem 21.11 and its proof, Corollary 21.92, Theorem 22.53 and Conrad-Feng Proposition 12.3.1 and Example 12.3.2 read at their locators; the three pinned Tau Ceti dynamic Lie-algebra theorems and Mathlib's IsSemisimple, IsCartanSubalgebra and Cartan criterion opened at the pins; ALS.4.5's use of §7.5 resolved at this head; overlap with #3027 and #6701 (both add a different §7.5) recorded. Of the seeded sample only §7.5 lies in changed text. Dependency check: 0 problems. Elaboration: ten sorry warnings only. Worker's automatic checks all passed; a standalone gate rerun's outside-folder flags on the pull request's own two other folders set aside as false positives.",
+  "text": "d2825e839fa14544",
+  "supplier_gaps": "add"
+ }
+}
