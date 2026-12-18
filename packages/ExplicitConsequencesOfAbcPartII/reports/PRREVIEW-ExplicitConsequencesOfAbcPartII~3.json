@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitConsequencesOfAbcPartII~3",
+  "head": "62c241279f31742ee53643ff352ac05c5549e55a",
+  "pr": 7201,
+  "folder": "ExplicitConsequencesOfAbcPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 6ac4690. Checked: the three small corrections of the previous review (all repaired); the new paragraph of 10.2 (direct bound n >= 6 + L/log 3 recomputed, w >= 3, comparison with 3R + 1 at five values of K, agreement with the Lean body of AbcBound); the new Downstream consumers sentence against ExplicitConsequencesOfAbc 2.3(c) and 3.3 at its open head; the seeded sample where it falls in the change (10.2); the title and description against this head (two small corrections); automatic checks rerun, all passed; depcheck 0 problems; Suggested.lean elaborates with sorry as the only warning; no change outside the folder.",
+  "text": "4d644acfb163bbac",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "62c241279f31742ee53643ff352ac05c5549e55a",
+   "head": "62c241279f31742ee53643ff352ac05c5549e55a",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "539196db8b11c67f",
+   "to": "4d644acfb163bbac"
+  }
+ }
+}
