@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EquivariantizationFiberFunctors~1",
+  "head": "86c18bdc95d9d54c33020223c1fd1882d191b3d2",
+  "pr": 6843,
+  "folder": "EquivariantizationFiberFunctors",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed (preprint headline counted with refereed literature). All 15 sampled targets and the other 4 sections read against GGM arXiv:2607.10525v1, GM arXiv:1102.4882v3, MM arXiv:1711.06118v5 and EGNO (33 locators; the README's TeX labels matched by content; Tambara 2001 not read). 26 supplier citations resolved on main. Dependency check: 0 problems. Suggested.lean elaborates (three sorry warnings); a probe copy proved IsNormalizedScalarCocycle equivalent to the pinned TauCeti.IsFactorSet and closed one theorem by ext/simp/ring. The worker's automatic checks all passed; none set aside.",
+  "text": "a98f9b792d9a83c8",
+  "supplier_gaps": "add"
+ }
+}
