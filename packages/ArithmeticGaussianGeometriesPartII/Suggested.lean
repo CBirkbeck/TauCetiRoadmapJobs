@@ -41,8 +41,11 @@ Every headline theorem of the README is statable at the pins and is stated here:
   `IsSaturatedRealisation.exists_isResidueData`, `Alphabet.IsResidueData.rank_map_eq_rel` and
   `Alphabet.IsResidueData.sqBusemann_le_pairing`;
 * existence of arithmetic Gaussian geometries, with exact two-step joins and Galois-invariant
-  residue ranks, from every power-invariant model (6.1(b)–(d)) and from every binary seed model
-  (6.2(c)): `Alphabet.IsPowerInvariantModel.exists_isArithmeticGaussianGeometry` and
+  residue ranks, from every power-invariant model (6.1(b)–(d)) and, through the existence chain,
+  from every represented model, every seed model on the mixed alphabet and every binary seed model
+  (6.2(a), (b), (c)): `Alphabet.IsPowerInvariantModel.exists_isArithmeticGaussianGeometry`,
+  `Alphabet.IsRepresentedModel.exists_isArithmeticGaussianGeometry`,
+  `Alphabet.IsSeedModel.exists_isArithmeticGaussianGeometry_mixed` and
   `Alphabet.IsSeedModel.exists_isArithmeticGaussianGeometry`.
 
 Conventions of the formal statements:
@@ -56,7 +59,8 @@ Conventions of the formal statements:
   LatticeSystemsWithRealScalingAndPlaces (3.1, 3.4, 4.1, 4.2, 11.2); coordinate alphabets, paths,
   block copies, column functionals and their axioms, row allocations, seed, represented and
   power-invariant models and Gaussian geometries those of EntropyProfilesAndGaussianModels and
-  EntropyProfilesAndGaussianModelsPartII (3.1, 5.1, 9.1, 11.4); morphisms of closed systems those
+  EntropyProfilesAndGaussianModelsPartII (3.1, 5.1, 9.1, 11.4), Gaussian geometries on every
+  coordinate alphabet as the README's Conventions read them; morphisms of closed systems those
   of RealisationOfMatrixRankFunctionalsPartII 3.1; saturated realisations those of
   ArithmeticGaussianGeometries 2.1. Their definitions are restated here, since this file cannot
   import another roadmap, with the same bodies as in the suppliers' companion files (for
@@ -920,7 +924,10 @@ Gaussian quadrant ranks for every pair; (scale) `F(D_ξ x) = ξ·F x` for `ξ > 
 `F(x + x') = F x ∗ F x'` on disjoint sets; (lift) `F(L^I_ϱ x) = ϱ·F(F(π_I)) ∗ F x` and (dist lift)
 `d(F(L^I_ϱ x), F(L^I_ϱ x')) = d(F x, F x')` for `ϱ ≥ 0` and `x, x'` on `I`; and (power)
 `rank Σ_i v_i·(F(pow_c(x_i)))_(a_i) = rank Σ_i v_i·(F(Σ_j x_ij))_(a_i)` for every block-copy datum
-`c`, every matrix `v` over `R`, labels `x_ij` on the blocks and levels `a_i`. -/
+`c`, every matrix `v` over `R`, labels `x_ij` on the blocks and levels `a_i`. It is stated, as in
+that companion file, on every coordinate alphabet `A`: EntropyProfilesAndGaussianModelsPartII
+states 5.1 on the mixed alphabet, and the README's Conventions read its clauses on every coordinate
+alphabet. -/
 structure Alphabet.IsGaussianGeometry (A : Alphabet.{u}) {R : Type w} {W : Type v} [CommRing R]
     [AddCommGroup W] [Module R W] (D : (ι : Type) → Set (Submodule R (ι → W)))
     (rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞) {L : Type*}
@@ -1556,6 +1563,111 @@ theorem Alphabet.IsPowerInvariantModel.exists_isArithmeticGaussianGeometry
       (relN : (P : Nat.Primes) → (ι : Type) → Submodule (k P) (ι → V' P) →
         Submodule (k P) (ι → V' P) → ℝ≥0∞)
       (𝔏' : Nat.Primes → Type v) (_ : ∀ P, CompleteLattice (𝔏' P))
+      (eN : (P : Nat.Primes) → 𝔏' P ≃o DistOneCoord (DN P))
+      (Φ : (P : Nat.Primes) → (ℝ → Setoid Alphabet.mixed.Space) → ℝ → 𝔏' P)
+      (φN : (P : Nat.Primes) → Equiv.Perm Alphabet.mixed.Space → (ι : Type) →
+        Submodule (k P) (ι → V' P) → Submodule (k P) (ι → V' P))
+      (red : (P : Nat.Primes) → (ι : Type) → Submodule ℚ (ι → V) → Submodule (k P) (ι → V' P)),
+      Alphabet.mixed.IsArithmeticGaussianGeometry DM relM e F φ D rel o L shift C scale r act DN
+          relN eN Φ φN red ∧
+        (∀ ℓ : ℕ, ℓ.Prime → ∀ (x x' : ℝ → Setoid Alphabet.mixed.Space) (a a' : ℝ),
+          Alphabet.mixed.IsFinitelySupported x → Alphabet.mixed.IsFinitelySupported x' →
+            r ℓ Unit (coordPower ((e (F x a) : Submodule ℚ V) ⊔ (e (F x' a') : Submodule ℚ V))
+                Unit) =
+              r ℓ Unit (coordPower (e (F x a) : Submodule ℚ V) Unit) ⊔
+                r ℓ Unit (coordPower (e (F x' a') : Submodule ℚ V) Unit)) ∧
+        ∀ (P : Nat.Primes) (σ : k P ≃ₐ[ZMod P] k P) {κ κ' : Type} [Fintype κ] [Finite κ']
+          (t : Matrix κ' κ (k P)) {S : Submodule ℚ (κ → V)}, S ∈ DM κ →
+            relN P κ' ((red P κ S).map (matrixAct (t.map σ))) ⊥ =
+              relN P κ' ((red P κ S).map (matrixAct t)) ⊥ := by
+  sorry
+
+/-- README 6.2(a): every represented Gaussian model on the mixed alphabet gives, through a
+power-invariant model and its Gaussian geometry (EntropyProfilesAndGaussianModelsPartII 11.4, 11.5)
+and 6.1, an arithmetic Gaussian geometry on the mixed alphabet in which every `r_ℓ` is additive on
+two step subspaces and the residue ranks are invariant under every `F_P`-automorphism of `k_P`. -/
+theorem Alphabet.IsRepresentedModel.exists_isArithmeticGaussianGeometry
+    {J : Alphabet.mixed.ColumnMap} {Δ₀ : ℕ → Alphabet.mixed.ColumnMap} {W₀ : Type v}
+    [AddCommGroup W₀] [Module ℚ W₀] {D₀ : (ι : Type) → Set (Submodule ℚ (ι → W₀))}
+    {rel₀ : (ι : Type) → Submodule ℚ (ι → W₀) → Submodule ℚ (ι → W₀) → ℝ≥0∞} {𝔏₀ : Type*}
+    [CompleteLattice 𝔏₀] {e₀ : 𝔏₀ ≃o DistOneCoord D₀}
+    {F₀ : (ℝ → Setoid Alphabet.mixed.Space) → ℝ → 𝔏₀}
+    (hP : Alphabet.mixed.IsRepresentedModel J Δ₀ D₀ rel₀ e₀ F₀) :
+    ∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℚ V)
+      (DM : (ι : Type) → Set (Submodule ℚ (ι → V)))
+      (relM : (ι : Type) → Submodule ℚ (ι → V) → Submodule ℚ (ι → V) → ℝ≥0∞) (𝔏 : Type)
+      (_ : CompleteLattice 𝔏) (e : 𝔏 ≃o DistOneCoord DM)
+      (F : (ℝ → Setoid Alphabet.mixed.Space) → ℝ → 𝔏)
+      (φ : Equiv.Perm Alphabet.mixed.Space → (ι : Type) → Submodule ℚ (ι → V) →
+        Submodule ℚ (ι → V))
+      (W : ℕ → Type) (_ : ∀ ℓ, AddCommGroup (W ℓ))
+      (D : (ℓ : ℕ) → (ι : Type) → Set (Submodule ℤ (ι → W ℓ)))
+      (rel : (ℓ : ℕ) → (ι : Type) → Submodule ℤ (ι → W ℓ) → Submodule ℤ (ι → W ℓ) → ℝ≥0∞)
+      (o : (ℓ : ℕ) → Submodule ℤ (W ℓ)) (L : (ℓ : ℕ) → (ι : Type) → Set (Submodule ℤ (ι → W ℓ)))
+      (shift : (ℓ : ℕ) → (ι : Type) → ℝ → Submodule ℤ (ι → W ℓ) → Submodule ℤ (ι → W ℓ))
+      (C : (ℓ : ℕ) → (ι : Type) → Set (Submodule ℤ (ι → W ℓ)))
+      (scale : (ℓ : ℕ) → (ι : Type) → ℝ → Submodule ℤ (ι → W ℓ) → Submodule ℤ (ι → W ℓ))
+      (r : (ℓ : ℕ) → (ι : Type) → Submodule ℚ (ι → V) → Submodule ℤ (ι → W ℓ))
+      (act : (ℓ : ℕ) → Equiv.Perm Alphabet.mixed.Space → (ι : Type) → Submodule ℤ (ι → W ℓ) →
+        Submodule ℤ (ι → W ℓ))
+      (k : Nat.Primes → Type) (_ : ∀ P, Field (k P)) (_ : ∀ P : Nat.Primes, Algebra (ZMod P) (k P))
+      (V' : Nat.Primes → Type) (_ : ∀ P, AddCommGroup (V' P)) (_ : ∀ P, Module (k P) (V' P))
+      (DN : (P : Nat.Primes) → (ι : Type) → Set (Submodule (k P) (ι → V' P)))
+      (relN : (P : Nat.Primes) → (ι : Type) → Submodule (k P) (ι → V' P) →
+        Submodule (k P) (ι → V' P) → ℝ≥0∞)
+      (𝔏' : Nat.Primes → Type) (_ : ∀ P, CompleteLattice (𝔏' P))
+      (eN : (P : Nat.Primes) → 𝔏' P ≃o DistOneCoord (DN P))
+      (Φ : (P : Nat.Primes) → (ℝ → Setoid Alphabet.mixed.Space) → ℝ → 𝔏' P)
+      (φN : (P : Nat.Primes) → Equiv.Perm Alphabet.mixed.Space → (ι : Type) →
+        Submodule (k P) (ι → V' P) → Submodule (k P) (ι → V' P))
+      (red : (P : Nat.Primes) → (ι : Type) → Submodule ℚ (ι → V) → Submodule (k P) (ι → V' P)),
+      Alphabet.mixed.IsArithmeticGaussianGeometry DM relM e F φ D rel o L shift C scale r act DN
+          relN eN Φ φN red ∧
+        (∀ ℓ : ℕ, ℓ.Prime → ∀ (x x' : ℝ → Setoid Alphabet.mixed.Space) (a a' : ℝ),
+          Alphabet.mixed.IsFinitelySupported x → Alphabet.mixed.IsFinitelySupported x' →
+            r ℓ Unit (coordPower ((e (F x a) : Submodule ℚ V) ⊔ (e (F x' a') : Submodule ℚ V))
+                Unit) =
+              r ℓ Unit (coordPower (e (F x a) : Submodule ℚ V) Unit) ⊔
+                r ℓ Unit (coordPower (e (F x' a') : Submodule ℚ V) Unit)) ∧
+        ∀ (P : Nat.Primes) (σ : k P ≃ₐ[ZMod P] k P) {κ κ' : Type} [Fintype κ] [Finite κ']
+          (t : Matrix κ' κ (k P)) {S : Submodule ℚ (κ → V)}, S ∈ DM κ →
+            relN P κ' ((red P κ S).map (matrixAct (t.map σ))) ⊥ =
+              relN P κ' ((red P κ S).map (matrixAct t)) ⊥ := by
+  sorry
+
+/-- README 6.2(b): every seed model on the mixed alphabet gives, through a represented model
+(EntropyProfilesAndGaussianModelsPartII 9.5) and 6.2(a), an arithmetic Gaussian geometry on the
+mixed alphabet in which every `r_ℓ` is additive on two step subspaces and the residue ranks are
+invariant under every `F_P`-automorphism of `k_P`. -/
+theorem Alphabet.IsSeedModel.exists_isArithmeticGaussianGeometry_mixed {W₀ : Type v}
+    [AddCommGroup W₀] [Module ℚ W₀] {D₀ : (ι : Type) → Set (Submodule ℚ (ι → W₀))}
+    {rel₀ : (ι : Type) → Submodule ℚ (ι → W₀) → Submodule ℚ (ι → W₀) → ℝ≥0∞} {𝔏₀ : Type*}
+    [CompleteLattice 𝔏₀] {e₀ : 𝔏₀ ≃o DistOneCoord D₀}
+    {F₀ : (ℝ → Setoid Alphabet.mixed.Space) → ℝ → 𝔏₀} {Δ₀ : ℕ → Alphabet.mixed.ColumnMap}
+    (hm : Alphabet.mixed.IsSeedModel D₀ rel₀ e₀ F₀ Δ₀) :
+    ∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℚ V)
+      (DM : (ι : Type) → Set (Submodule ℚ (ι → V)))
+      (relM : (ι : Type) → Submodule ℚ (ι → V) → Submodule ℚ (ι → V) → ℝ≥0∞) (𝔏 : Type)
+      (_ : CompleteLattice 𝔏) (e : 𝔏 ≃o DistOneCoord DM)
+      (F : (ℝ → Setoid Alphabet.mixed.Space) → ℝ → 𝔏)
+      (φ : Equiv.Perm Alphabet.mixed.Space → (ι : Type) → Submodule ℚ (ι → V) →
+        Submodule ℚ (ι → V))
+      (W : ℕ → Type) (_ : ∀ ℓ, AddCommGroup (W ℓ))
+      (D : (ℓ : ℕ) → (ι : Type) → Set (Submodule ℤ (ι → W ℓ)))
+      (rel : (ℓ : ℕ) → (ι : Type) → Submodule ℤ (ι → W ℓ) → Submodule ℤ (ι → W ℓ) → ℝ≥0∞)
+      (o : (ℓ : ℕ) → Submodule ℤ (W ℓ)) (L : (ℓ : ℕ) → (ι : Type) → Set (Submodule ℤ (ι → W ℓ)))
+      (shift : (ℓ : ℕ) → (ι : Type) → ℝ → Submodule ℤ (ι → W ℓ) → Submodule ℤ (ι → W ℓ))
+      (C : (ℓ : ℕ) → (ι : Type) → Set (Submodule ℤ (ι → W ℓ)))
+      (scale : (ℓ : ℕ) → (ι : Type) → ℝ → Submodule ℤ (ι → W ℓ) → Submodule ℤ (ι → W ℓ))
+      (r : (ℓ : ℕ) → (ι : Type) → Submodule ℚ (ι → V) → Submodule ℤ (ι → W ℓ))
+      (act : (ℓ : ℕ) → Equiv.Perm Alphabet.mixed.Space → (ι : Type) → Submodule ℤ (ι → W ℓ) →
+        Submodule ℤ (ι → W ℓ))
+      (k : Nat.Primes → Type) (_ : ∀ P, Field (k P)) (_ : ∀ P : Nat.Primes, Algebra (ZMod P) (k P))
+      (V' : Nat.Primes → Type) (_ : ∀ P, AddCommGroup (V' P)) (_ : ∀ P, Module (k P) (V' P))
+      (DN : (P : Nat.Primes) → (ι : Type) → Set (Submodule (k P) (ι → V' P)))
+      (relN : (P : Nat.Primes) → (ι : Type) → Submodule (k P) (ι → V' P) →
+        Submodule (k P) (ι → V' P) → ℝ≥0∞)
+      (𝔏' : Nat.Primes → Type) (_ : ∀ P, CompleteLattice (𝔏' P))
       (eN : (P : Nat.Primes) → 𝔏' P ≃o DistOneCoord (DN P))
       (Φ : (P : Nat.Primes) → (ℝ → Setoid Alphabet.mixed.Space) → ℝ → 𝔏' P)
       (φN : (P : Nat.Primes) → Equiv.Perm Alphabet.mixed.Space → (ι : Type) →
