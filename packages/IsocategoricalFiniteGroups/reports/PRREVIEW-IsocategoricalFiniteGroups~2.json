@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-IsocategoricalFiniteGroups~2",
+  "head": "8f51cabfeb9dccba692f7003e05d390cb3f4ac03",
+  "pr": 7021,
+  "folder": "IsocategoricalFiniteGroups",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 8,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (mainstream; IMRN 2001 and AMS 2015). All 15 sampled targets and 3.4 checked against Etingof-Gelaki arXiv v1 (24 locators) and EGNO 9.18.1; adversarial table with computed values; 7 supplier citations resolved on main; dependency check 0 problems; Suggested.lean elaborated (three style warnings, no sorry), five headline probe statements elaborate; no change outside the folder. Automatic checks: the build warnings are real and are a format note; none set aside.",
+  "text": "4047efe118b5e461",
+  "supplier_gaps": "add"
+ }
+}
