@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~67",
+  "head": "01b395a28afd12091fe0d9997cb4a97b31fa9c95",
+  "pr": 7167,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 19 changed lines since 7920d6c. Checked the edited idele-measure item of §0.4, its kept and dropped Checks, Layer 0 Dependencies and the supplier contract against AnalyticNumberTheoryPartII §§5.3f, 5.3h, 5.3j and GlobalFields §4.3 at this head; seeded sample meets the change only in §0.4 ([Rosengarten] §1.1 p. 2 verified on arXiv v3); pinned Tau Ceti ideleHaar and mixedMultHaar opened; dependency check 0 problems; Suggested.lean unchanged and elaborates with 19 sorry warnings only; the outside-folder check flagged the regenerated GRH lists, set aside as generator output in sync with the head. One P2: §0.4 and §5.3j now define the same measure and §0.4 does not cite §5.3j.",
+  "text": "8b216717551705d0",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: GlobalFields' \"From AdelicAlgebraicGroups\" paragraph has to drop \"and the factor `|d_K|^(1/2)` between the two multiplicative measures\" from its §0.4 entry, at GlobalFields README lines 1757–1762",
+    "where": "GlobalFields README, \"From AdelicAlgebraicGroups\" paragraph, §0.4 entry",
+    "raised": "PRREVIEW-AdelicAlgebraicGroups~67"
+   }
+  ]
+ }
+}
