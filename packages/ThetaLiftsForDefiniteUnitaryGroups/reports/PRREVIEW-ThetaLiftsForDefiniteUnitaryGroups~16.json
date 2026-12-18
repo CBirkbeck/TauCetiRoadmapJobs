@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaLiftsForDefiniteUnitaryGroups~16",
+  "head": "6e1b7e679fb6f636e4895508bd61e0a9443b6fd7",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/ThetaLiftsForDefiniteUnitaryGroups",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since d76762b: the Needs line of 6.12 now lists ThetaKernelsForUnitaryDualPairs §3.47b (previous C01 repaired); §3.47b resolved on main and at this head and its hypotheses computed against those of 6.12 on an instance (a=6, a'=2, kappa=-10) with a negative control; the other five supplier citations of the line re-resolved on main; the pull request's title and description read against this head and found accurate for this folder; scope checked for what the revision adds (no section, target or source); automatic checks all passed, dependency check 0 problems, lake env lean on Suggested.lean exit 0 with no message; no seeded-sample target lies in the changed text.",
+  "text": "dd43ecb3249dbec1",
+  "supplier_gaps": "add"
+ }
+}
