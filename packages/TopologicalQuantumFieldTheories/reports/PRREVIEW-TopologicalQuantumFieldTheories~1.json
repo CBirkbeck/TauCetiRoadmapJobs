@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TopologicalQuantumFieldTheories~1",
+  "head": "0bb877bddae02ad25b934b9ca43ccb63873b5ca5",
+  "pr": 7151,
+  "folder": "TopologicalQuantumFieldTheories",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample of 15 targets checked: 31 locators verified against the texts of Calegari-Freedman-Walker (arXiv v3), Freed-Quinn (arXiv v3), Turaev-Turner (arXiv v3), Atiyah (Numdam) and Lurie (arXiv); Turaev 1994 Ch. III and Kock not verifiable. Build passes with only sorry warnings; dependency check reports 0 problems; no change outside the folder. Findings: sorry'd Category/Monoidal/Symmetric/Rigid instances and dagger in Suggested.lean (P1); Hempel, Myers and gluing-lemma inputs credited to two nonexistent roadmaps (P1); lens-space and Frobenius-Mednykh headlines statable but absent (P2), with scratch statements elaborated. Automatic checks: TeX hits inside a multi-line code span, Bord_n notation and a HomotopySpheres ownership mention set aside as false positives; PR-number hits kept as a format note.",
+  "text": "d1d611517c1c4253",
+  "supplier_gaps": "add"
+ }
+}

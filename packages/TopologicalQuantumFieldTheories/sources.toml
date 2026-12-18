@@ -1,0 +1,129 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TopologicalQuantumFieldTheories"
+
+[[source]]
+id = "Lurie09"
+authors = "Jacob Lurie"
+title = "On the Classification of Topological Field Theories"
+year = 2009
+arxiv = "0905.0465v1"
+locator_scheme = "theorem"
+locator = "Proposition 1.1.8"
+url = "https://arxiv.org/abs/0905.0465v1"
+fetched_from = "https://arxiv.org/pdf/0905.0465v1"
+fetched_at = "2026-12-18T04:30:36Z"
+sha256 = "15bd014472f209e6a1c8724b052e15fc8b905a006c36a337d8013e10f9b9b613"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v1"
+cited_for = ["2.2"]
+
+[[source]]
+id = "Atiyah88"
+authors = "Michael Atiyah"
+title = "Topological quantum field theories"
+year = 1988
+venue = "Publ. Math. IHÉS 68 (1988), 175-186"
+locator_scheme = "section"
+locator = "§2"
+url = "http://www.numdam.org/item/PMIHES_1988__68__175_0/"
+fetched_from = "https://www.numdam.org/item/PMIHES_1988__68__175_0.pdf"
+fetched_at = "2026-12-18T04:30:56Z"
+sha256 = "fb8d7170ef629d41172a1b0aa0e62d00e40c4511bc86c853429b2c0f27b31fd4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["2.1", "2.2", "2.3"]
+
+[[source]]
+id = "CFW"
+authors = "Danny Calegari, Michael Freedman, Kevin Walker"
+title = "Positivity of the universal pairing in 3 dimensions"
+year = 2008
+venue = "Jour. Amer. Math. Soc. 23 (2010), no. 1, 107-188"
+arxiv = "0802.3208v3"
+locator_scheme = "theorem"
+locator = "Theorem B.1"
+url = "https://arxiv.org/abs/0802.3208v3"
+fetched_from = "https://arxiv.org/pdf/0802.3208v3"
+fetched_at = "2026-12-18T04:31:04Z"
+sha256 = "16a299e1a34b5c689bdbaf7f6f6f1a688138fe491f8a29ad742df2f79bd7a04f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v3"
+cited_for = ["3.2", "7.2", "8.1", "8.3", "8.5", "11.1", "11.2", "11.3", "11.4"]
+
+[[source]]
+id = "AFW"
+authors = "Matthias Aschenbrenner, Stefan Friedl, Henry Wilton"
+title = "3-manifold groups"
+year = 2012
+arxiv = "1205.0202v3"
+locator_scheme = "theorem"
+locator = "(C.25)"
+url = "https://arxiv.org/abs/1205.0202v3"
+fetched_from = "https://arxiv.org/pdf/1205.0202v3"
+fetched_at = "2026-12-18T04:52:04Z"
+sha256 = "1981425b67e661826ce6552464044381279a945807dcb33119d3a18a03dd728e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v3"
+cited_for = ["11.1", "11.4"]
+
+[[source]]
+id = "FreedQuinn"
+authors = "Daniel S. Freed, Frank Quinn"
+title = "Chern-Simons Theory with Finite Gauge Group"
+year = 1991
+venue = "Commun.Math.Phys.156:435-472,1993"
+doi = "10.1007/BF02096860"
+arxiv = "hep-th/9111004v3"
+locator_scheme = "equation"
+locator = "(2.12)"
+url = "https://arxiv.org/abs/hep-th/9111004v3"
+fetched_from = "https://arxiv.org/pdf/hep-th/9111004v3"
+fetched_at = "2026-12-18T04:52:08Z"
+sha256 = "8fc08e3b3838151ce32cce949545053ee0076c36c626a5e9b60db060f0890f98"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v3"
+cited_for = ["8.1", "9.1", "9.4", "10.1"]
+
+[[source]]
+id = "TuraevTurner"
+authors = "Vladimir Turaev, Paul Turner"
+title = "Unoriented topological quantum field theory and link homology"
+year = 2005
+venue = "Algebr. Geom. Topol. 6 (2006) 1069-1093"
+doi = "10.2140/agt.2006.6.1069"
+arxiv = "math/0506229v3"
+locator_scheme = "theorem"
+locator = "Definition 2.5"
+url = "https://arxiv.org/abs/math/0506229v3"
+fetched_from = "https://arxiv.org/pdf/math/0506229v3"
+fetched_at = "2026-12-18T04:52:13Z"
+sha256 = "d4f30b3aaedb1236a1da355771d449ec576fb1a3923a55c31f9255e7dab9c513"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v3"
+cited_for = ["6.1", "6.2"]
+
+[[source]]
+id = "Myers93"
+authors = "Robert Myers"
+title = "Excellent 1-manifolds in compact 3-manifolds"
+year = 1993
+venue = "Topology and its Applications 49"
+doi = "10.1016/0166-8641(93)90038-F"
+locator_scheme = "theorem"
+locator = "main theorem"
+url = "https://doi.org/10.1016/0166-8641(93)90038-F"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["11.4"]
