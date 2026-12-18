@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DistinguishedObjectsAndQuasiHopfIntegrals~6",
+  "head": "8f5d515d2ecc2dfaf04f60454fc91a7ceaa37324",
+  "pr": 6418,
+  "folder": "DistinguishedObjectsAndQuasiHopfIntegrals",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 840b998; this round read the pull request's title and description against the head (nothing contradicted, nothing unstated for this folder); scope check made in full (EGNO, AMS 2015; Etingof-Nikshych-Ostrik, IMRN 2004); previous review had no open point; all cross-roadmap citations and two library declarations resolved again; adversarial rows computed for both Lean theorems and the Taft Check; Suggested.lean elaborates with two sorry warnings only; dependency check 0 problems; automatic checks passed",
+  "text": "b391a714e954fb3a",
+  "supplier_gaps": "add"
+ }
+}
