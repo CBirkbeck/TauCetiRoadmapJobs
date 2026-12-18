@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticDynamics~16",
+  "head": "1f1951850ca0901800e9e227054e0cc2111fe9ea",
+  "pr": 7223,
+  "folder": "ArithmeticDynamics",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 9 changed lines since f50dae0. Checked the scope sentence item by item against FatouComponentsOfRationalMaps (sections 3.1, 3.3, 4.1-4.4, 5.1-5.2) and QuasiconformalDeformationsOfRationalMaps (sections 4.1, 4.4, 5.3). Read the affected sections 2.23a, 2.28a, 2.28b, 3.18, 3.35, 3.49 and 4.71. No layer or item of the merge-base README is removed. Dependency check: 0 problems. Suggested.lean is unchanged and elaborates with sorry warnings only. Worker's automatic checks all passed. The seeded sample lies outside the changed passages and was not rechecked. One small correction: the Boettcher coordinate of z^d + c at infinity (section 3.18) stays in this roadmap.",
+  "text": "bdacaa8b4244a68d",
+  "supplier_gaps": "add"
+ }
+}
