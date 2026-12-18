@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~26",
+  "head": "07d4593f5b35e8840c0e7734e6af44fd6c506d0f",
+  "pr": 4856,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 79 changed lines since 3c041af: the changed sentence of §2.16 and its Needs, dependency and contract lines read against PadicFamilies §5.15, §5.10 and NoncommutativeAndEquivariantIwasawa §F.9 on main and against BCGP25 p. 185; §6.16 and the progress report came from the merge of main; previous R02 and C01 still repaired, R01 deferred (D01 stands); five supplier citations resolved; live description read (folder identical at the later live head); automatic checks all passed, depcheck 0 problems, Suggested.lean unchanged and elaborates with four sorry warnings only; the seeded sample falls in untouched text.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§2.16 makes the 2-adic Hilbert Hida families in parallel weight its own target, so once #5277 merges they have two owners, while the layer they belong to does not state them",
+    "where": "PadicFamilies Layer 5: a new section stating dyadic Hilbert ordinary control at every tame level",
+    "raised": "PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~19"
+   }
+  ],
+  "text": "17da43e1e015f4a2",
+  "supplier_gaps": "add"
+ }
+}
