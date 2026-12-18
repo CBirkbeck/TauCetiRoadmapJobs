@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionAndModularData~28",
+  "head": "8853f1a02463cfa39c895815adc47ea4a878555a",
+  "pr": 6773,
+  "folder": "BraidedFusionAndModularData",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 16 changed lines since 8cfa2e6. Checked the one added declaration Vafa.pow_natAbs_det_eq_one: computed on rank 1, rank 2, det 0 and empty instances (true; hdet unused), elaborated (16 sorry warnings only), one-tactic probe (not closed), compared with the README (no section 4.1 at this head: R01) and with EGNO Theorem 8.18.1 and Corollary 8.18.2 (its proof has no determinant step). README unchanged against the merge base; dependency check 0 problems; automatic checks all passed; description read against the head (C02). Previous review was of another pull request; its findings do not arise at this head.",
+  "text": "96ceaf7ea42e464a",
+  "supplier_gaps": "add"
+ }
+}
