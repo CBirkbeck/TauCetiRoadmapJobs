@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaChainsOnDefiniteUnitaryGroups~21",
+  "head": "6e1b7e679fb6f636e4895508bd61e0a9443b6fd7",
+  "pr": 6707,
+  "folder": "RiemannHypothesisForDirichletLFunctions/ThetaChainsOnDefiniteUnitaryGroups",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since d76762b; this round read the pull request's title and description against the head. Checked: the folder's diff against main (the 3.3 gloss of ThetaKernelsForUnitaryDualPairs §4.4a (5), unchanged); the files changed outside the folder that cite this roadmap (LocalGainOfThetaChains and ThetaChainsAndFrobeniusPrimeSums 10.5, both now citing §2.3b, whose top window was recomputed: |a_τ/b − x| ≤ 1/k); the state of the other parts of the split; the dependency check (0 problems, no UPWARD or CYCLE) and the elaboration of Suggested.lean (no message). The seeded sample falls in no changed passage. C01: the description omits the §2.3b citation of ThetaChainsAndFrobeniusPrimeSums 10.5 and counts five changed Needs lines where there are six. C02: #6704 has merged. N01 carried on untouched text (label H3.1).",
+  "text": "8288fdf0ea637412",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6e1b7e679fb6f636e4895508bd61e0a9443b6fd7",
+   "head": "6e1b7e679fb6f636e4895508bd61e0a9443b6fd7",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "dd43ecb3249dbec1",
+   "to": "8288fdf0ea637412"
+  }
+ }
+}
