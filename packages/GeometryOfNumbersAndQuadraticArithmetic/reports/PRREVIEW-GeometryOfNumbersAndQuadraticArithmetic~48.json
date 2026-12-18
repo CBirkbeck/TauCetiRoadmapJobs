@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometryOfNumbersAndQuadraticArithmetic~48",
+  "head": "e13ed234ffe97e0a1ef2b84448d1d42f83cb91ee",
+  "pr": 7217,
+  "folder": "GeometryOfNumbersAndQuadraticArithmetic",
+  "date": "2026-12-18",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 112 changed lines since f50dae0; checked the new compact-return paragraph of 4.2 (definition, six permanence statements, SL_d(Z) and arithmetic cases, cocompact-arithmetic type, generalUnipotentNoEscape), the restated finiteVolumeOrbitEnvelope, unipotentPropertyD, oneOrbitAverageIdentification and 4.2.4-4.2.6 with their Lean signatures, the affected Oppenheim 4.3.1, every supplier citation added (LatticesInLieGroups 1.1, 1.2, 5.1, 5.4; AdelicAlgebraicGroups 3.4; ProbabilisticAndMetricNumberTheory 4.9a-4.9b), the new locators into Shah1994 and Morris2005, and the description; the seeded sample lies in untouched text; Suggested.lean elaborates with 21 sorry warnings and no error; depcheck 0 problems; automatic checks: form notes only (six undeclared names) and one inherited supplier gap; Kleinbock-Shah-Starkov and Dani 1984 not readable",
+  "text": "ea8f04e517f16dfa",
+  "supplier_gaps": "add"
+ }
+}
