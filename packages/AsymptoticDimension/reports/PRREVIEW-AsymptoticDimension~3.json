@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AsymptoticDimension~3",
+  "head": "188fac7352bb2d2038119c325a13a02142dc4547",
+  "pr": 6805,
+  "folder": "AsymptoticDimension",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 4,
+  "notes": "Full review. All eleven sampled targets recomputed by hand (equivalent forms, coarse embeddings, unions, products, line, trees, covering theorem and normed spaces, groups, hyperbolic groups); bellDranishnikov08 (Theorem 19, Corollary 26, Lemma 36, Theorem 37) and brodskiyDydakLevinMitra08 (Theorem 2.4) read at their locators in the arXiv versions; clayMargalit17, roe05 and engelking78 not readable. Nine cross-roadmap citations resolved at main or the open heads. Dependency check: 0 problems. Automatic checks all passed; Suggested.lean elaborates with sorry as the only warning; one-tactic probes close nothing; two probe statements on Mathlib's word metric elaborated (C01).",
+  "text": "ac4aa5449c657a47",
+  "supplier_gaps": "add"
+ }
+}
