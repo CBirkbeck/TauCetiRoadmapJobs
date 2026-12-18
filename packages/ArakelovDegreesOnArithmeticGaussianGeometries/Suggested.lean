@@ -32,7 +32,7 @@ they need. Section numbers refer to the README.
 
 Every headline theorem of the README is statable at the pins and is stated here:
 
-* the cocycle identity of image defects, for every saturated realisation of a mass-one system
+* the cocycle identity of image defects, for every saturated realisation of a finite-mass system
   over a commutative ring (1.1(b)): `IsSaturatedRealisation.imageDefect_cocycle`;
 * the two-sided estimate for the degree of a line `v · W` (2.3):
   `Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.deg_columnImage_mem_Icc`;
@@ -655,8 +655,8 @@ Gaussian quadrant ranks for every pair; (scale) `F(D_ξ x) = ξ·F x` for `ξ > 
 `rank Σ_i v_i·(F(pow_c(x_i)))_(a_i) = rank Σ_i v_i·(F(Σ_j x_ij))_(a_i)` for every block-copy datum
 `c`, every matrix `v` over `R`, labels `x_ij` on the blocks and levels `a_i`. It is stated, as in
 that companion file, on every coordinate alphabet `A`: EntropyProfilesAndGaussianModelsPartII
-states 5.1 on the mixed alphabet, and ArithmeticGaussianGeometriesPartII (Conventions) reads its clauses on every
-coordinate alphabet. -/
+states 5.1 on the mixed alphabet, and ArithmeticGaussianGeometriesPartII (Conventions) reads its
+clauses on every coordinate alphabet. -/
 structure Alphabet.IsGaussianGeometry (A : Alphabet.{u}) {R : Type w} {W : Type v} [CommRing R]
     [AddCommGroup W] [Module R W] (D : (ι : Type) → Set (Submodule R (ι → W)))
     (rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞) {L : Type*}
@@ -767,13 +767,13 @@ structure IsSaturatedRealisation {A : Type u} {K : Type w} [CommRing A] [CommRin
   map_le_apply_map : ∀ {ι κ : Type} [Fintype ι] [Finite κ] (t : Matrix κ ι A) {S}, S ∈ DM ι →
     (r ι S).map (matrixAct t) ≤ r κ (S.map (matrixAct (t.map (algebraMap A K))))
 
-/-- ArithmeticGaussianGeometriesPartII 4.1: residue data `(N, Φ, φN; red)` over a field `k` of a Gaussian geometry
-`(M, F, φ)` over `ℚ` and a saturated realisation `r` of `M`, read over `ℤ`, in a closed system `T`
-over `ℤ` with relative size `rel`: a Gaussian geometry `(N, Φ, φN)` over `k` and maps `red ι`
-from the submodules of `V^ι` to those of `V'^ι`, sending distinguished subspaces to distinguished
-ones and monotone on them, such that for distinguished `S`, `S'`, finitely supported `x`, real `a`,
-`g` in the renaming group and integer matrices `t` (acting through `ℤ → ℚ` on `M`, through
-`ℤ → k` on `N`): (N1) `rank(red S) = rank S`; (N2) `red((F x)_a) = (Φ x)_a`; (N3)
+/-- ArithmeticGaussianGeometriesPartII 4.1: residue data `(N, Φ, φN; red)` over a field `k` of a
+Gaussian geometry `(M, F, φ)` over `ℚ` and a saturated realisation `r` of `M`, read over `ℤ`, in a
+closed system `T` over `ℤ` with relative size `rel`: a Gaussian geometry `(N, Φ, φN)` over `k` and
+maps `red ι` from the submodules of `V^ι` to those of `V'^ι`, sending distinguished subspaces to
+distinguished ones and monotone on them, such that for distinguished `S`, `S'`, finitely supported
+`x`, real `a`, `g` in the renaming group and integer matrices `t` (acting through `ℤ → ℚ` on `M`,
+through `ℤ → k` on `N`): (N1) `rank(red S) = rank S`; (N2) `red((F x)_a) = (Φ x)_a`; (N3)
 `red(φ_g S) = φN_g(red S)`; (N4) `red(S ⊕ S') = red S ⊕ red S'`; (N5) `t̄ · red S ⊆ red(t S)` and
 `rel_N(red(t S), t̄ · red S) ≤ rel_T(r(t S), t · r S)`, the image defect of `r` at `(t, S)`. -/
 structure Alphabet.IsResidueData (A : Alphabet.{u}) {V : Type v} [AddCommGroup V] [Module ℚ V]
@@ -809,23 +809,23 @@ structure Alphabet.IsResidueData (A : Alphabet.{u}) {V : Type v} [AddCommGroup V
         ((red ι S).map (matrixAct (t.map (algebraMap ℤ k)))) ≤
       rel κ (r κ (S.map (matrixAct (t.map (algebraMap ℤ ℚ))))) ((r ι S).map (matrixAct t))
 
-/-- ArithmeticGaussianGeometriesPartII 5.1: an arithmetic Gaussian geometry: a Gaussian geometry `(M, F, φ)` over `ℚ` such
-that (A1) the step families of finitely supported filtrations on disjoint finite sets of
-coordinates are independent and (A2) the step family is dense for the rank distance; at every
-prime `ℓ`, a closed system `T_ℓ` over `ℤ` (A3) with the scalar condition at `ℓ`, `v_ℓ` the
-`ℓ`-adic valuation (A5), a saturated realisation `r_ℓ` of `M`, read over `ℤ`, in `T_ℓ`
-((A6)–(A11)), and an action `a^ℓ` of the renaming group on `T_ℓ` by automorphisms ((A12)) with
+/-- ArithmeticGaussianGeometriesPartII 5.1: an arithmetic Gaussian geometry: a Gaussian geometry
+`(M, F, φ)` over `ℚ` such that (A1) the step families of finitely supported filtrations on disjoint
+finite sets of coordinates are independent and (A2) the step family is dense for the rank distance;
+at every prime `ℓ`, a closed system `T_ℓ` over `ℤ` (A3) with the scalar condition at `ℓ`, `v_ℓ` the
+`ℓ`-adic valuation (A5), a saturated realisation `r_ℓ` of `M`, read over `ℤ`, in `T_ℓ` ((A6)–(A11)),
+and an action `a^ℓ` of the renaming group on `T_ℓ` by automorphisms ((A12)) with
 `a^ℓ_g(r_ℓ S) = r_ℓ(φ_g S)` ((A13)); the prime defect bound (A14): for step subspaces
-`U_j = (F x_j)_(b_j)`, an integer `m × n` matrix `v` and `S_0 = ∏_j U_j`,
-`S_(i+1) = S_i + v_i·W` with `S_n = W^m`, some row allocation `w` of `[1 | v]` with column sums
-`rank U_j` and `rank S_(i+1) − rank S_i` has
+`U_j = (F x_j)_(b_j)`, an integer `m × n` matrix `v` and `S_0 = ∏_j U_j`, `S_(i+1) = S_i + v_i·W`
+with `S_n = W^m`, some row allocation `w` of `[1 | v]` with column sums `rank U_j` and
+`rank S_(i+1) − rank S_i` has
 `Σ_ℓ log ℓ · Σ_i rel_ℓ(r_ℓ(S_(i+1)), r_ℓ(S_i) + v_i·o_ℓ) ≤ E([1 | v], w)`; and at every prime `P`,
-residue data of `(M, F, φ; T_P, r_P)` over an algebraic closure `k_P` of `F_P` ((A15)–(A21)).
-The place at `ℓ` of (A3), (A4), (A7) is the place of the one-coordinate part of `r_ℓ`
-with `B = X` and `Λ = n` (LatticeSystemsWithRealScalingAndPlaces 12.2(a)); it is determined by
-`T_ℓ` and `r_ℓ` and is not carried as data. The rank identity and the pairing bound apply at `P`
-to the residue data `isResidueData P`: they ask for `CharP (k P) P`, which holds because `k P` is
-a field and a `ZMod P`-algebra (`charP_of_injective_algebraMap`). -/
+residue data of `(M, F, φ; T_P, r_P)` over an algebraic closure `k_P` of `F_P` ((A15)–(A21)). The
+place at `ℓ` of (A3), (A4), (A7) is the place of the one-coordinate part of `r_ℓ` with `B = X` and
+`Λ = n` (LatticeSystemsWithRealScalingAndPlaces 12.2(a)); it is determined by `T_ℓ` and `r_ℓ` and is
+not carried as data. The rank identity and the pairing bound apply at `P` to the residue data
+`isResidueData P`: they ask for `CharP (k P) P`, which holds because `k P` is a field and a
+`ZMod P`-algebra (`charP_of_injective_algebraMap`). -/
 structure Alphabet.IsArithmeticGaussianGeometry (A : Alphabet.{u}) {V : Type v}
     [AddCommGroup V] [Module ℚ V] (DM : (ι : Type) → Set (Submodule ℚ (ι → V)))
     (relM : (ι : Type) → Submodule ℚ (ι → V) → Submodule ℚ (ι → V) → ℝ≥0∞) {𝔏 : Type*}
@@ -910,16 +910,16 @@ def imageDefect {R : Type u} {K : Type w} [CommRing R] [CommRing K] [Algebra R K
     (t : Matrix κ ι R) (S : Submodule K (ι → V)) : ℝ≥0∞ :=
   rel κ (r κ (S.map (matrixAct (t.map (algebraMap R K))))) ((r ι S).map (matrixAct t))
 
-/-- README 1.1(b), the cocycle identity: let `M` be a finite-mass system of mass `1` over an
-`R`-algebra `K`, read over `R`, `T` a closed system over `R` and `r` a saturated realisation of `M`
-in `T`. For a `μ × κ` matrix `s`, a `κ × ι` matrix `t` over `R` and a distinguished `S ⊆ V^ι`,
+/-- README 1.1(b), the cocycle identity: let `M` be a finite-mass system over an `R`-algebra `K`,
+of any mass, read over `R`, `T` a closed system over `R` and `r` a saturated realisation of `M` in
+`T`. For a `μ × κ` matrix `s`, a `κ × ι` matrix `t` over `R` and a distinguished `S ⊆ V^ι`,
 `ldef_r(st, S) + ldef_r(t, S ∩ ker(st)) = ldef_r(s, tS) + ldef_r(t, S)` in `[0, ∞]`. -/
 theorem IsSaturatedRealisation.imageDefect_cocycle {R : Type u} {K : Type w} [CommRing R]
     [CommRing K] [Algebra R K] {V : Type*} [AddCommGroup V] [Module K V]
     {DM : (ι : Type) → Set (Submodule K (ι → V))}
     {relM : (ι : Type) → Submodule K (ι → V) → Submodule K (ι → V) → ℝ≥0∞}
-    (hM : IsFiniteMassSystem DM relM) (hM₁ : relM Unit ⊤ ⊥ = 1) {W : Type v} [AddCommGroup W]
-    [Module R W] {D : (ι : Type) → Set (Submodule R (ι → W))}
+    (hM : IsFiniteMassSystem DM relM) {W : Type v} [AddCommGroup W] [Module R W]
+    {D : (ι : Type) → Set (Submodule R (ι → W))}
     {rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞} {o : Submodule R W}
     {L : (ι : Type) → Set (Submodule R (ι → W))}
     {shift : (ι : Type) → ℝ → Submodule R (ι → W) → Submodule R (ι → W)}
@@ -1191,7 +1191,10 @@ theorem exists_isArithmeticGaussianGeometry_isArakelovDegree :
 
 /-- README 7.3: the Arakelov degrees of an arithmetic Gaussian geometry, as families of real
 functions `deg ι` on the subspaces of `V^ι` with the pointwise operations, form a nonempty convex
-set that is closed for pointwise convergence (the product topology). -/
+set that is closed for pointwise convergence (the product topology). Only nonemptiness, which is
+7.1, uses the hypothesis `h`: (D1) does not involve `deg` and (D2)–(D8) are linear equalities or
+non-strict linear inequalities in finitely many values of `deg`, so convexity and closedness hold
+for the predicate on any data. -/
 theorem Alphabet.IsArithmeticGaussianGeometry.convex_setOf_isArakelovDegree {A : Alphabet.{u}}
     {V : Type v} [AddCommGroup V] [Module ℚ V] {DM : (ι : Type) → Set (Submodule ℚ (ι → V))}
     {relM : (ι : Type) → Submodule ℚ (ι → V) → Submodule ℚ (ι → V) → ℝ≥0∞} {𝔏 : Type*}
