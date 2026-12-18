@@ -1,0 +1,48 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "DecompositionGroupsOfNumberFields"
+
+[[source]]
+id = "HoshiNishio2022"
+authors = "Yuichiro Hoshi, Yu Nishio"
+title = "On the outer automorphism groups of the absolute Galois groups of mixed-characteristic local fields"
+year = 2022
+venue = "Research in Number Theory 8"
+doi = "10.1007/s40993-022-00354-5"
+locator_scheme = "theorem"
+locator = "Lemma 2.4"
+url = "https://doi.org/10.1007/s40993-022-00354-5"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.2"]
+
+[[source]]
+id = "Ishii2026"
+locator_scheme = "section"
+locator = "whole note"
+url = "https://sishii1214.github.io/notes/NSW7-5.pdf"
+fetched_from = "https://sishii1214.github.io/notes/NSW7-5.pdf"
+fetched_at = "2026-12-18T19:42:40Z"
+sha256 = "9cf7a2c0895f19d5d821b52780cf502c02f91e048024ffcb990040726e077bc8"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["4.2"]
+
+[[source]]
+id = "SaidiTamagawa2022"
+authors = "Mohamed Saidi, Akio Tamagawa"
+title = "The $m$-step solvable anabelian geometry of number fields"
+year = 2019
+arxiv = "1909.08829v2"
+locator_scheme = "theorem"
+locator = "Lemma 1.8"
+url = "https://arxiv.org/abs/1909.08829v2"
+fetched_from = "https://arxiv.org/pdf/1909.08829v2"
+fetched_at = "2026-12-18T19:42:45Z"
+sha256 = "dfb3fd1c42997040139c09b8f8cc1b8d7e08c9b3e27e17e883f2685d7263b82b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2"
+cited_for = ["0.6"]

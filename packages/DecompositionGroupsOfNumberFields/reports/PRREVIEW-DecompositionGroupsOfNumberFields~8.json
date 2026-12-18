@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecompositionGroupsOfNumberFields~8",
+  "head": "951e41b275968d9b868ff4218129ccf8fba5757e",
+  "pr": 6684,
+  "folder": "DecompositionGroupsOfNumberFields",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 101 changed lines since c179cfe: all six previous findings (R01-R06), eight small corrections and two format notes verified repaired, each repair recomputed; changed passages of 0.1-0.3, 0.5, 0.6, 1.3, 2.3, 2.5, 3.1, 3.2, 3.4, 4.2 and the three changed Lean declarations reviewed; seeded sample checked where it falls in them; Saidi-Tamagawa Lemma 1.8 and Ishii's note read, Hoshi-Nishio Lemma 2.4 not readable (C02); cross-roadmap citations of the changed sections resolved on main; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with sorry the only warning; pull request text agrees with the head.",
+  "text": "0f5c1b73582181ae",
+  "supplier_gaps": "add"
+ }
+}
