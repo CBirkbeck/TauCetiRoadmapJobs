@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumTypeAWebs~3",
+  "head": "83260434371b187c920fb6e45df8b8ddf6c594f4",
+  "pr": 6767,
+  "folder": "QuantumTypeAWebs",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 5 changed lines since 92a989d. Checked: the one changed passage, the docstring of Oq.comulFree_rel, against the constructor OqRel.cross and README 3.1 (it matches), and the cross case of the coproduct at n = 2 recomputed coefficient by coefficient (holds); the previous review's small correction C01 is repaired and it had no finding. No statement, section, target or source changed, so the seeded sample falls outside the change. Suggested.lean elaborates with eight sorry warnings only, no set_option; automatic checks all pass; dependency check 0 problems, no UPWARD or CYCLE; no file changed outside the folder; title and description agree with the head.",
+  "text": "f98cc117728fa9ca",
+  "supplier_gaps": "add"
+ }
+}
