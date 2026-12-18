@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~72",
+  "head": "453ffe39cc4c5b58b150358d891f8d787b491f97",
+  "pr": 4856,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 115 changed lines since e8feaff. The 115 lines are main's text (sections 1.5a and 4.2a, two unimodularity locators, list and reference entries), merged in; the pull request's own patch to the folder is identical to the one read at e8feaff (330 insertions, 3 deletions). Checked: the merged sections computed (lattice-stabilizer Check, strong approximation Checks, modulus character) and read against Borel 2.1 and 8.7, Rapinchuk Theorem 2.3 and Oesterle I 5.3-5.4 with printed pages; three library declarations at the pin; the description at the live head (counts 51 README and 14 Lean files, 187 = 140 + 47); trial merges with #3027 (6 conflict blocks with this head, 5 with main: one small correction to the description). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 19 sorry warnings and no error.",
+  "text": "8c7e65c92d21124c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "453ffe39cc4c5b58b150358d891f8d787b491f97",
+   "head": "453ffe39cc4c5b58b150358d891f8d787b491f97",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
