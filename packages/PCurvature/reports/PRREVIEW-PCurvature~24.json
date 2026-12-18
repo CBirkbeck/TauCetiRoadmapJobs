@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PCurvature~24",
+  "head": "635f4b144131821f6667db153c64411858555452",
+  "pr": 7019,
+  "folder": "PCurvature",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 5 changed lines since cb36662. Checked: the added Downstream-consumers sentence against K3Surfaces §0.2 on main (true); the consumer list against the roadmaps on main that cite PCurvature (DiophantineApproximationAndTranscendence §5.8 missing, C01); Layer 0 statements the sentence cites recomputed at p = 2, 3; Katz 1970 Proposition (5.3) opened for the sign; 19 Tau Ceti declarations opened at the pin (C02, C03, untouched text); dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 11 sorry warnings only; no change outside the pull request's own folders.",
+  "text": "dd4b103eab1a55d6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "635f4b144131821f6667db153c64411858555452",
+   "head": "2793730f9ca6ead8509aaa29410eb4e21dd19147",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "PCurvature"
+   ],
+   "corrections": true,
+   "onto": "e9ada2022bbde7d87b1f15709e9c55c10d8e8531"
+  }
+ }
+}
