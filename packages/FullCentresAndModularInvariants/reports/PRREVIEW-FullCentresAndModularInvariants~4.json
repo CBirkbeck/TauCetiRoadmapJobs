@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FullCentresAndModularInvariants~4",
+  "head": "f9c28b16c6bbb47b8c25764efdbf1c7f8201d295",
+  "pr": 6689,
+  "folder": "FullCentresAndModularInvariants",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 63 changed lines since ab9864c. Previous R01 repaired (fullCentre_exists keeps its ground-field binders; elaborated type compared with README 0.2); previous C01-C04 and N01 repaired, N02 carried as a format note. The two new sources ([FFRS] arXiv math/0512076, [FRS1] arXiv hep-th/0204148) fetched and read at their locators ((3.9), (A.1)-(A.3); Theorem 5.1, (5.65)) together with [KR] Proposition 2.7; one small correction on the wording of the [FFRS] entry. Supplier citations of the changed sections resolved on main (6 rows). Suggested.lean elaborates with sorry only; depcheck 0 problems; automatic checks all passed; no change outside the folder; title and description agree with the head.",
+  "text": "86da804ed86dc043",
+  "supplier_gaps": "add"
+ }
+}
