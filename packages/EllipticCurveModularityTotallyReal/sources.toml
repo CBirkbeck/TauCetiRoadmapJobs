@@ -180,3 +180,18 @@ authors = "Andrew Wiles"
 title = "On ordinary λ-adic representations associated to modular forms"
 year = 1988
 version_note = "Published version, Invent. Math. 94 (1988), 529-573, digitized by GDZ (image-only scan, read through OCR). Printed pagination."
+
+[[source]]
+id = "Silverman94"
+authors = "Joseph H. Silverman"
+title = "Advanced Topics in the Arithmetic of Elliptic Curves"
+year = 1994
+venue = "Graduate Texts in Mathematics"
+doi = "10.1007/978-1-4612-0851-8"
+locator_scheme = "section"
+locator = "Chapter II, Sections 9-10"
+url = "https://doi.org/10.1007/978-1-4612-0851-8"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.3"]

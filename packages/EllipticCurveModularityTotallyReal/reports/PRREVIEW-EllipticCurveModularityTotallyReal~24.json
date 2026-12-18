@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularityTotallyReal~24",
+  "head": "071cac8a836567e8cc59fcd64d8fc68dbf949e7b",
+  "pr": 7218,
+  "folder": "EllipticCurveModularityTotallyReal",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 46 changed lines since f50dae0. Checked the changed overview, §2.1 and its remark, Layer 2 Dependencies, §4.3 citation, §4.4 Check, consumers, scope and two new references against LeHung26 (§2.4, §5, Theorem 1.1), OpenAI26 §9.4, BCDT01 (Theorem A and its three-case route), FLHS15 (Theorem 3, Corollary 5.1) and EllipticCurveModularity Layer R29.7 at this head; 14 supplier sections of §§2.1 and 4.3 resolved on main; affected sections 1.4, 2.4, 2.5, 3.2, 3.3, 4.2 rechecked. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with only the sorry warning. One P2: the overview says the seeds leave finitely many curves over Q, while infinitely many curves share the seven j-invariants. Silverman94 and Deuring not readable.",
+  "text": "18c9d484a130927b",
+  "supplier_gaps": "add"
+ }
+}
