@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-InductionRestriction~24",
+  "head": "740557fb686730639cdefd485cf55a481a6d5a74",
+  "pr": 6911,
+  "folder": "RepresentationTheory/InductionRestriction",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 56 changed lines since 22795f0. The added section 0.2 was read in full: its Mathlib names opened at the pin, the pinned Tau Ceti searched by object (Action.resMonoidal, MonoidHom.resFunctor_comp/_id, Functor.mapExactPairing already there: R01), EGNO Examples 2.3.4 and 2.5.1 read in the cached text (the key is in no reference list: R02), its Checks computed. Dependency check: 0 problems. Suggested.lean unchanged, elaborates with 13 sorry warnings and two style warnings in untouched text. Automatic checks: two leads on untouched Lean text (format note); resolver leads set aside or carried as an untouched-text correction.",
+  "text": "1c697559814e3d09",
+  "supplier_gaps": "add"
+ }
+}
