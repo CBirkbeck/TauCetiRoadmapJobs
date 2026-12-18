@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ClassicalSerreModularity~15",
+  "head": "032c14c52847ffc05d9bfc861143cd6ba1855801",
+  "pr": 7222,
+  "folder": "ClassicalSerreModularity",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 3 changed lines since f50dae0; checked the abelian-tower construction added to I.1/residually-reducible-ordinary-lifting and its new source line against SW99 (introduction Theorem, Theorem A, sections 3.4, 4.2, 4.6, (4.12)-(4.21)) in the Numdam text and page images of pp. 76-78; resolved the target's 4 supplier citations plus IntegralIwasawaTheory 6.0-6.3 and OrdinaryAutomorphicFormsAndModularityLifting 3.38, 5.1a, 5.3; dependency check 0 problems; automatic checks all pass; Suggested.lean unchanged, elaborates with two sorry warnings. R01: part (b) omits that F(chi) is abelian over Q, needed for Washington's theorem on E_n(chi) in (4.13). R02: Deligne-Ribet congruences (4.17) and Waldschmidt's bound (4.20) have no provider on the Needs line; Waldschmidt is owned only by a later roadmap.",
+  "text": "b685d224950eb3d4",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Part (b) of the abelian-tower construction omits the hypothesis that the splitting field of χ is abelian over ℚ, which the source's route needs",
+    "where": "OrdinaryAutomorphicFormsAndModularityLifting README line 970, its contract for construction (b)",
+    "raised": "PRREVIEW-ClassicalSerreModularity~15"
+   }
+  ]
+ }
+}

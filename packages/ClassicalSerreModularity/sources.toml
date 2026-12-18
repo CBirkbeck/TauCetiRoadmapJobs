@@ -18,3 +18,37 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-11-18"
 cited_for = ["I.0/soluble-totally-real-base-change"]
+
+[[source]]
+id = "Wal"
+authors = "Michel Waldschmidt"
+title = "A lower bound for the p-adic rank of the units of an algebraic number field"
+year = 1984
+venue = "Topics in classical number theory (Budapest, 1981), Colloq. Math. Soc. János Bolyai 34, North-Holland, 1617–1650"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/CollMathSocBolyai1981.pdf"
+fetched_from = "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/CollMathSocBolyai1981.pdf"
+fetched_at = "2026-12-18T19:13:51Z"
+sha256 = "19b8b01eab2c99b19967b54c6af06ebf7b1a8a85b1adcae9892ee2051591dfe1"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["I.1/residually-reducible-ordinary-lifting"]
+
+[[source]]
+id = "SW99"
+authors = "Christopher Skinner, Andrew Wiles"
+title = "Residually reducible representations and modular forms"
+year = 1999
+venue = "Publications Mathématiques de l'IHÉS 89, 5–126"
+locator_scheme = "theorem"
+locator = "Theorem A"
+url = "http://www.numdam.org/item/PMIHES_1999__89__5_0/"
+fetched_from = "https://www.numdam.org/item/PMIHES_1999__89__5_0.pdf"
+fetched_at = "2026-12-18T19:16:23Z"
+sha256 = "ec0697b3e9c9fa68063b19688f10347d204a8b7b86526384c9ccd6e7fe30e6f3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["I.1/residually-reducible-ordinary-lifting"]
