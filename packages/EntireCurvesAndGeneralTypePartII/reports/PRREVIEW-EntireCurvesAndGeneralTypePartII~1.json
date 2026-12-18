@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EntireCurvesAndGeneralTypePartII~1",
+  "head": "dee4234ac6f4ddea51c2fec52c78c7e859571fc4",
+  "pr": 7261,
+  "folder": "EntireCurvesAndGeneralTypePartII",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample of 15 targets (7.1, 7.2, 7.3, 7.6, 7.8, 7.9, 8.1, 8.2, 8.5, 8.6, 8.7, 9.1, 9.3, 10.2, 10.3) verified against AAC26 at commit 91ea0fd: HyperbolicCones/Regular.lean, Cone.lean and Matrix.lean, with step numbers checked against the field order of AnalyticStepProofs/BirationalData.lean; all match. Every Check and worked example recomputed. BanachAlgebras §2.3 supplier addition reviewed: correct, no duplicate. Automatic checks all passed; depcheck 44 roadmaps, 150 edges, 0 problems, but it cannot see the EntireCurvesAndGeneralType edge. Suggested.lean elaborates with sorry warnings only; #check probe of 11 declarations matches the README. R01 (P1): the base roadmap EntireCurvesAndGeneralType is not on main, not an open roadmap pull request and not in the merge order; its cited sections exist only in an unaccepted board design (read at its head, and they state what is used). Scope: decision 1, applied by source (AAC project 04).",
+  "text": "7fde106b3adf96e9",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "Every layer rests on EntireCurvesAndGeneralType, which is neither on main, nor a roadmap pull request, nor in the merge order, so the roadmap's supplier citations resolve nowhere in the repository",
+    "where": "EntireCurvesAndGeneralType must become a roadmap pull request, ordered and merged first",
+    "raised": "PRREVIEW-EntireCurvesAndGeneralTypePartII~1"
+   }
+  ]
+ }
+}
