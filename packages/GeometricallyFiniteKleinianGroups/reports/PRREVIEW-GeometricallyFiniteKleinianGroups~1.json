@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricallyFiniteKleinianGroups~1",
+  "head": "4c790b148f03f48538345844cac620f65c7153b0",
+  "pr": 7236,
+  "folder": "GeometricallyFiniteKleinianGroups",
+  "date": "2026-12-18",
+  "findings": 11,
+  "blocking": 11,
+  "corrections": 8,
+  "format_notes": 4,
+  "notes": "Full review. Scope passes. Seeded sample: 1.1, 2.3, 2.4, 3.3, 4.3, 5.2, 6.1, 6.2, 7.1, 7.4, 8.2, 9.3, 10.1, 10.2, 11.6; locators checked against Kapovich-Liu (Thms 1.1, 1.4), Sullivan 1979 (formula (6), Thms 1, 7, 8) and Bowen 1979; the books and most papers are paywalled. Automatic checks: sorry in the traceSq body (real, R09), import of another roadmap's Suggested module (form, N02), dependency CYCLE with GeometricConvergenceOfHyperbolicManifolds (real, R01). Suggested.lean elaborates with sorry warnings only; #check of all 35 declarations matches the README; 50 cross-roadmap citation rows resolved at main and the open heads.",
+  "text": "6076ee7312a0f9c3",
+  "supplier_gaps": "add"
+ }
+}
