@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DeligneInterpolationCategories~9",
+  "head": "03e119c674500fce632e58d68053d764b0629ecc",
+  "pr": 6419,
+  "folder": "DeligneInterpolationCategories",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 58 changed lines since 5e20447. Checked: every Deligne 2007 locator the change adds (Theorem 6.2, sections 8.1-8.3, Proposition 8.3, equations (8.3.1)-(8.3.3), Lemmas 8.4 and 8.8, sections 8.6-8.9) against the author's copy read through the sources service; eight agree, the partition basis is not in 8.9 (small correction). Recomputed the composition rule, the trace/special-Frobenius comparison and Theorem 6.2 on k x k, the dual numbers, the unit and zero objects and n = 0, 1. Two findings, both on the new target of section 4.1: the negligible ideal and its quotient have no provider in the roadmap or its Needs line, and the same theorem is a target of section 0.3 of the open roadmap DeligneAbelianEnvelopesAndTensorIdeals. Supplier citations of sections 4.1 and 4.2 resolved on main (5). Scope check made in full (no earlier report had the line): mainstream, venues verified. Automatic checks all passed; dependency check 0 problems; Suggested.lean unchanged and elaborates with only sorry warnings. Previous review had no findings; its three small corrections and two format notes accounted for (one repaired, one partly). Deligne 2002 not read.",
+  "text": "5977c52e33975898",
+  "supplier_gaps": "add"
+ }
+}
