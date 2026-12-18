@@ -49,8 +49,9 @@ Conventions of the formal statements:
 
 * Submodule systems, measured, strict complete and finite-mass systems, column spans,
   label-increasing matrices and two-sided functionals restate, with the same bodies, the companion
-  files of ContinuousRankLatticesAndFiltrations and RealisationOfMatrixRankFunctionals; L²
-  filtrations, convolution, coordinate alphabets, partitions, paths, filtrations on finite sets,
+  files of ContinuousRankLatticesAndFiltrations and RealisationOfMatrixRankFunctionals, and so do
+  L² filtrations and convolution (ContinuousRankLatticesAndFiltrations 3.1, 7.1); coordinate
+  alphabets, partitions, paths, filtrations on finite sets,
   common chains, renamings, profile pairings, distinguished one-coordinate subspaces, rectangle
   products, independent families, the unit-column condition, integrated column ranks and the
   Gaussian chain law restate the companion file of
