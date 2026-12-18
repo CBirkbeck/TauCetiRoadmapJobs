@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HomogeneousDynamicsOnHyperbolicManifolds~2",
+  "head": "905443cf68eea0e21ed922179f27bb581081b128",
+  "pr": 7159,
+  "folder": "HomogeneousDynamicsOnHyperbolicManifolds",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. The four findings of the previous review are repaired. Seeded sample (1.1, 2.1, 3.3, 3.4, 4.2-4.5, 5.1, 6.1, 6.3, 6.4, 7.1, 7.3, 7.5) checked; 12 source locators read in Kahn-Markovic 2012 and 2015 and Kahn-Wright 2021; 30 cross-roadmap citations resolved on main; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with 9 sorry warnings only; one-tactic probes fail. New findings: 7.3 n=3 uniformity over closed geodesics is false without a height restriction on the geodesic (P2); 7.2 route gives the limit of the unfolded sum as 1 instead of vol^-1 (P2). Not verifiable: Eskin-McMullen 1993 and the Kahn-Wright counting preprint (no legal copy).",
+  "text": "1039b813c323b9b9",
+  "supplier_gaps": "add"
+ }
+}
