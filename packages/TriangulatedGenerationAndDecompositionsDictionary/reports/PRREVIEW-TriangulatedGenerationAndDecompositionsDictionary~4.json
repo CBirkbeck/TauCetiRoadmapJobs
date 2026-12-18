@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TriangulatedGenerationAndDecompositionsDictionary~4",
+  "head": "3b71ffd9f8ced278553e1c79297ef8c721ca6196",
+  "pr": 6850,
+  "folder": "TriangulatedGenerationAndDecompositionsDictionary",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 0ce4487. Checked: the one line changed outside the folder (DGAInfinity §5.7 route now cites §§2.4, 5.1; §5.1 read, citation correct); the supplier addition against main (33 lines, the unit §5.7 alone); the title and description against the head and the 20 declarations (two small corrections: fullness dropped from the K0 basis sentence, and the validation line's count of outside paths); the scope check in full (five venues verified); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with sorry the only warning at 9 theorems. Previous format note N01 carried.",
+  "text": "b5230b6b1fbedd26",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3b71ffd9f8ced278553e1c79297ef8c721ca6196",
+   "head": "3b71ffd9f8ced278553e1c79297ef8c721ca6196",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "20513969802da743",
+   "to": "b5230b6b1fbedd26"
+  }
+ }
+}
