@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConjugateFunctionAndFiniteHilbertTransform~5",
+  "head": "2793730f9ca6ead8509aaa29410eb4e21dd19147",
+  "pr": 7019,
+  "folder": "ConjugateFunctionAndFiniteHilbertTransform",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 635f4b1: folder byte-identical; title and description read against the head (15 folders, 15 READMEs, 2 docstring-only Lean edits, SolvingPolynomialEquationsByRadicals left out: all true); the changed contract entry re-resolved against HilbertTransformOnTheLine §1.3 on main with recomputed values; dependency check 0 problems; Suggested.lean elaborates with 29 sorry warnings and no error; automatic checks all passed. Seeded sample not verifiable: King, Grafakos, Pichorides unreadable.",
+  "text": "8cf25d93c2e38760",
+  "supplier_gaps": "add"
+ }
+}
