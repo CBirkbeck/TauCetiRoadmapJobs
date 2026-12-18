@@ -38,3 +38,59 @@ status = "certified"
 accessed = "2026-11-30"
 version_note = "arXiv v3"
 cited_for = ["6.3"]
+
+[[source]]
+id = "BaoWang2016"
+authors = "Huanchen Bao, Weiqiang Wang"
+title = "Canonical bases in tensor products revisited"
+year = 2014
+venue = "Amer. J. Math. 138 (2016), 1731-1738"
+arxiv = "1403.0039v2"
+locator_scheme = "theorem"
+locator = "Theorem 2.7"
+url = "https://arxiv.org/abs/1403.0039v2"
+fetched_from = "https://arxiv.org/pdf/1403.0039v2"
+fetched_at = "2026-12-18T06:33:27Z"
+sha256 = "b98a5272c73638bd6155ef04dc484cd8abcd479266276883e38e8c27f759a71b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2"
+cited_for = ["7.3", "7.4", "7.5", "7.6", "7.7"]
+
+[[source]]
+id = "BaoWang2018"
+authors = "Huanchen Bao, Weiqiang Wang"
+title = "Canonical bases arising from quantum symmetric pairs"
+year = 2016
+venue = "Inventiones Math. 213 (2018), 1099-1177"
+arxiv = "1610.09271v2"
+locator_scheme = "section"
+locator = "§2.3"
+url = "https://arxiv.org/abs/1610.09271v2"
+fetched_from = "https://arxiv.org/pdf/1610.09271v2"
+fetched_at = "2026-12-18T06:33:35Z"
+sha256 = "610f6ed42a84e81c85729aa7bde96c8731d7a227fe988e3e06c35088078c0a8b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2"
+cited_for = ["7.5"]
+
+[[source]]
+id = "Watanabe2021"
+authors = "Hideya Watanabe"
+title = "Based modules over the $\\imath$quantum group of type AI"
+year = 2021
+arxiv = "2103.12932v3"
+locator_scheme = "section"
+locator = "§2.5"
+url = "https://arxiv.org/abs/2103.12932v3"
+fetched_from = "https://arxiv.org/pdf/2103.12932v3"
+fetched_at = "2026-12-18T06:33:41Z"
+sha256 = "7cfc2b464a08cde58c97643bd97b166f549a52f3b53db489d8bffeee80dac2d7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v3"
+cited_for = ["7.2"]

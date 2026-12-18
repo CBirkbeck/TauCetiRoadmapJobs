@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KacMoodyPartII~8",
+  "head": "7b732c4373e6e6597a7bef9ca07da5cf632cf63c",
+  "pr": 7176,
+  "folder": "KacMoodyPartII",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 4,
+  "notes": "review of the change against main: 538 changed lines since 18f1497. Checked: the new Layer 7 (7.1-7.8) and every changed passage, all Layer 7 Checks recomputed (operator comparison, N(beta), reversed tensor rule on sl2, Theta_alpha, Psi, canonical bases of V(w)xV(w) and V(w)xV(2w), balanced triple); seeded sample 7.3, 7.5, 7.6, 7.8 against Bao-Wang 2016 (arXiv 1403.0039v2), Bao-Wang 2018 (arXiv 1610.09271v2) and Watanabe (arXiv 2103.12932v3); Lusztig 1993 unread, its locators cross-checked against the Bao-Wang citations; supplier citations to QuantumEnvelopingAlgebras 1.0-1.3 and 5.3 resolved on main; overlap read against QuantumGroupsAtRootsOfUnity, KLRAlgebras, TensorProductAlgebrasAndKnotHomology, GeometricKLRAlgebras; Layers 0-6 unchanged item by item; depcheck 0 problems; Suggested.lean elaborates with 13 sorry warnings only; automatic checks all passed. Findings: two owners with QuantumGroupsAtRootsOfUnity for Theta, psi on U-dot_A and based modules (R01); two remarks false at lambda = 0 (R02).",
+  "text": "c4e5cb9067c39e0c",
+  "supplier_gaps": "add"
+ }
+}
