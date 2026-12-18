@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GSp4NonregularModularityLifting~15",
+  "head": "453ffe39cc4c5b58b150358d891f8d787b491f97",
+  "pr": 4856,
+  "folder": "GSp4NonregularModularityLifting",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 12 changed lines since 8a7eb93: R01 (the §6.2 citation, now AutomorphicGaloisRepresentationsPartII §AG2.6.42 with CG20 Proposition 6.8(5), read in both) and the small corrections C02 and C03 are repaired; C01 is deferred as D03, D01 and D02 stand. Checked every supplier citation of the Needs lines of the changed sections 6.2, 10.6 and 11.3 at this head (sixteen rows), the description against the head (full text read), the worker's automatic checks (all passed), lake env lean on Suggested.lean (exit 0, no output) and the dependency check (0 problems). Of the seeded sample only §11.3 falls in a changed passage (its Needs line).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "§2.9's proof route needs a regular-weight ordinary diagonal over F⁺ that no cited section or roadmap states",
+    "where": "AutomorphicGaloisRepresentationsPartII Layer AG2.6, a regular-weight ordinary GSp₄ unit over totally real F⁺",
+    "raised": "PRREVIEW-GSp4NonregularModularityLifting~5"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: §2.5 (l.339–355) works over a totally real F⁺ and keeps \"the four ordered ordinary characters\".",
+    "where": "AutomorphicGaloisRepresentationsPartII Layer AG2.6, the regular-weight ordinary GSp₄ unit over totally real F⁺",
+    "raised": "PRREVIEW-GSp4NonregularModularityLifting~7"
+   },
+   {
+    "id": "D03",
+    "severity": "",
+    "title": "C01: each of the twelve inherited \"What … must provide\" paragraphs needs a new section at the end of its supplier's layer, cited from here.",
+    "where": "new sections at the ends of the supplier layers assigned to the twelve contracts",
+    "raised": "PRREVIEW-GSp4NonregularModularityLifting~14"
+   }
+  ],
+  "text": "8c7e65c92d21124c",
+  "supplier_gaps": "add"
+ }
+}
