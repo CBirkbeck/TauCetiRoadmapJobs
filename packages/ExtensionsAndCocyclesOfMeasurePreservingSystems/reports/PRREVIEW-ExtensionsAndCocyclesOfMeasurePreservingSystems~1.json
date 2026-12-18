@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ExtensionsAndCocyclesOfMeasurePreservingSystems~1",
+  "head": "5e144d195abbf675dfac58bd7c66deea851c05ed",
+  "pr": 7210,
+  "folder": "ExtensionsAndCocyclesOfMeasurePreservingSystems",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 0.2-0.5, 1.1, 1.2, 2.1, 2.2, 2.4, 3.1-3.4, 4.1, 4.2 recomputed. 13 locators checked in JamneshanTaoMS, JamneshanTaoMZ and JamneshanFZ (arXiv). HostKra2005, Host-Kra book, both Zimmer papers, Mackey, Moore-Schmidt, Glasner, Furstenberg and Halmos-von Neumann not legally readable. Suggested.lean elaborates with only sorry warnings. Probes show the relative dichotomy, Furstenberg-Zimmer, Halmos-von Neumann and the compact-extension structure theorem are statable at the pins (R01). Dependency check: 0 problems. Supplier citations: 15 sections on main resolved. The one failed automatic check (a backticked proposed name) is real, recorded as N01. Scope: mainstream.",
+  "text": "fdeb6e63c3b312aa",
+  "supplier_gaps": "add"
+ }
+}
