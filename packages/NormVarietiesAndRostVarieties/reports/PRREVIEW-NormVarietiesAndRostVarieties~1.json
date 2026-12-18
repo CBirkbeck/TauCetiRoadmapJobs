@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NormVarietiesAndRostVarieties~1",
+  "head": "30b2650208eae44b5343f4d5c4ce4d4b96cdeff5",
+  "pr": 7211,
+  "folder": "NormVarietiesAndRostVarieties",
+  "date": "2026-12-18",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 8,
+  "format_notes": 3,
+  "notes": "Full review. Scope: mainstream (Haesemeyer-Weibel, Annals of Math Studies, PUP 2019, verified on publisher page). Sample of 15 sections checked against the HW authors' version (author page, about 110 locators); HW errata recorded. Adversarial pass with computations (Lemma 10.7 coefficient for l=2,3,5,7; k-tower degree for l=2,3). All 50 supplier sections in 9 roadmaps resolved. Suggested.lean elaborates with only sorry warnings; one-tactic probe found 3 padding declarations. Dependency check reported 0 problems but misses the roadmap/layer cycle with NormResidueIsomorphism and MotivicSteenrodOperations (R01). Duplicate ownership of finite quotients and symmetric powers (R02). TeX scan hits inside multi-line code spans set aside as false positives; MVW 24.11 not verifiable.",
+  "text": "7fff7132af3bfe7c",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "This roadmap and NormResidueIsomorphism supply each other, with a cycle between their layers; this roadmap and MotivicSteenrodOperations also cite each other.",
+    "where": "NormResidueIsomorphism, a new section after §6.4 receiving §1.4 and the §5.4 induction",
+    "raised": "PRREVIEW-NormVarietiesAndRostVarieties~1"
+   }
+  ]
+ }
+}
