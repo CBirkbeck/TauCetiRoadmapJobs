@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DecompositionGroupsOfNumberFields~4",
+  "head": "a8ccb217915f1559c0a259591cc7940663304db6",
+  "pr": 6839,
+  "folder": "DecompositionGroupsOfNumberFields",
+  "date": "2026-12-18",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed (mainstream number theory). Seeded sample of 15 targets checked: 11 locators read in Neukirch 1969, 1969b, 1977 and Saidi-Tamagawa (arXiv v2); NSW unreadable, its items recomputed or checked against Neukirch's papers. Adversarial pass over every section with computed values; 15 supplier citations resolved on main; 38 Tau Ceti declarations found at the pin. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry the only warning; scratch probes: one-term proof of isSolvablyClosed_of_isAlgClosed, vacuity of the universe-0 quantifier, finite-index conjunct elaborates. Findings: 2.5 injectivity without the hypothesis of 2.4; 2.3 finiteness for l = p; 0.3 largest/smallest; 0.2 Check value; 0.6 proof sketch; universe of E in isSolvablyClosed_iff_forall_finrank_ne_prime.",
+  "text": "3f6e499051713cdd",
+  "supplier_gaps": "add"
+ }
+}
