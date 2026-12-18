@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SchurWeyl~37",
+  "head": "ceb67d9c7e9601f2273d782c11ac698665acd122",
+  "pr": 7178,
+  "folder": "RepresentationTheory/SchurWeyl",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 305 changed lines since cdc0e2a. Checked: every Tau Ceti name in the changed text at pin f98bd9c (47, all present and as stated); elaboration of Suggested.lean (58 sorry warnings, no errors); #check @ and one-tactic probes of the 8 new declarations (mapCoeff_one closes by unfolding); adversarial rows for every changed statement; Dipper-Doty-Hu (Thm 1.2(1), Thm 1.4, p. 4 display) and Doty-Hu (§1 pp. 2-3, Thm 1.2(b)) read at the locators; Rui 2005, Brauer 1937, Goodman-Wallach not readable legally; seeded sample checked where it falls in the change (9.1, 9.8); record comparison with the merge base (R01: 9.1/9.2 statements dropped); depcheck 0 problems; overlap with BMWAlgebras (#7188) reported to the humans; inherited-gap scan set aside as a false positive.",
+  "text": "d42ef7d2ba78546d",
+  "supplier_gaps": "add"
+ }
+}
