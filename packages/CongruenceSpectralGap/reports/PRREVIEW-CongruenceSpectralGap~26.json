@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruenceSpectralGap~26",
+  "head": "8a7eb9318a50e53b42fb405a2ad19b1a5322132e",
+  "pr": 4856,
+  "folder": "CongruenceSpectralGap",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 05a3627: folder identical; title and description read against the head (187 = 180 gap slugs + 7 unlabelled contracts gone against the merge base, 29 consumer READMEs, 51 README and 15 Lean files, the sentence on gap:form-rayleigh-core and section 0.4); supplier sections AFRG 4.7 and AL.3.3.9, AL.3.3.10, AL.3.6.4, AL.3.9.7 resolved at head; scope check made in full (venues of gj78 and katz-gkm read on their title pages, lrs95 and rs96 by DOI); automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with three sorry warnings only; two format notes carried (N01, N02).",
+  "text": "99356d49de8646ba",
+  "supplier_gaps": "add"
+ }
+}
