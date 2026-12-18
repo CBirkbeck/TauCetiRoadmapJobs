@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AInfCohomology~22",
+  "head": "7bbc75aa0602f1afec858cf677789209ca83afb9",
+  "pr": 4629,
+  "folder": "AInfCohomology",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since d6ad8f0. Checked: the folder is unchanged since d6ad8f0 and differs from main in 22 README lines (11 citation refinements to EnhancedDerivedSheaves E5:spectra-comparison.1/.2), no heading, layer or Lean declaration removed; the title and the quoted part of the description against the head (merge base 05dde72, main merged 2026-12-16, 91 changed READMEs, the EnhancedDerivedSheaves entry); the two supplier sections cited; the scope check in full (no earlier Scope line), venues of BMS1, BMS2 and CK verified; automatic checks all passed; the merge-order and cycle check reports 0 problems; Suggested.lean elaborates with six sorry warnings only. The seeded sample lies in untouched text and was not read again. Two format notes on untouched text carried over.",
+  "text": "47f838eda4c1430d",
+  "supplier_gaps": "add"
+ }
+}
