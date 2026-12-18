@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BGGCategoryO"
+
+[[source]]
+id = "BernsteinGelfand"
+authors = "I. N. Bernstein, S. I. Gelfand"
+title = "Tensor products of finite and infinite dimensional representations of semisimple Lie algebras"
+year = 1980
+venue = "Compositio Math. 41 (1980), no. 2, 245-285"
+locator_scheme = "theorem"
+locator = "Theorem 3.5"
+url = "http://www.numdam.org/item/CM_1980__41_2_245_0/"
+fetched_from = "https://www.numdam.org/item/CM_1980__41_2_245_0.pdf"
+fetched_at = "2026-12-18T07:02:54Z"
+sha256 = "6155a3fbd0e1313eaa8cb7c4e4b5a2c948bb1469156ccb4774c215ab3c8a72ef"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+cited_for = ["3.3"]
+
+[[source]]
+id = "EliasWilliamson"
+authors = "Ben Elias, Geordie Williamson"
+title = "The Hodge theory of Soergel bimodules"
+year = 2012
+venue = "Ann. of Math. (2) 180 (2014), no. 3, 1089-1136"
+arxiv = "1212.0791v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1212.0791v2"
+fetched_from = "https://arxiv.org/pdf/1212.0791v2"
+fetched_at = "2026-12-18T07:02:58Z"
+sha256 = "01039f543cdd06f13ed72d56899077a239e3d1d4b43d77f69aa448d792932ddf"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v2"
+cited_for = ["5.2"]
+
+[[source]]
+id = "Mazorchuk"
+authors = "Volodymyr Mazorchuk"
+title = "Lectures on algebraic categorification"
+year = 2010
+arxiv = "1011.0144v3"
+locator_scheme = "section"
+locator = "§4.6; Theorem 10.16"
+url = "https://arxiv.org/abs/1011.0144v3"
+fetched_from = "https://arxiv.org/pdf/1011.0144v3"
+fetched_at = "2026-12-18T07:03:10Z"
+sha256 = "07061085f8a27127b13d6354d6e8e9e9a04bee76207eada9f935ab50198b8599"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v3"
+cited_for = ["7.1", "7.5"]
