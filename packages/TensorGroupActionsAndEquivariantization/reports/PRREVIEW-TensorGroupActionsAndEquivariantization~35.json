@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TensorGroupActionsAndEquivariantization~35",
+  "head": "1e4c222b1eaeae61d6089595ea4436767f6c5af0",
+  "pr": 6873,
+  "folder": "TensorGroupActionsAndEquivariantization",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 108 changed lines since 65685a0. Checked the changed passages (Summary, Conventions, 0.1, 1.1a, supplier contract, references) and the five new Lean declarations; sampled targets 0.1 and 1.1a against EGNO Def. 2.7.1, 4.15.1, Exercise 5.5.10 and DGNO 4.2.1; four supplier citations of 1.1a resolved on main; seven pinned Tau Ceti smash-product declarations opened; one-tactic probe run (two of three theorems close); automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with sorry warnings only. One P2: the tensor structure on the equivariant category for infinite G has no provider.",
+  "text": "b8b365dcf9801671",
+  "supplier_gaps": "add"
+ }
+}
