@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ResidualFinitenessAndSubgroupSeparability~2",
+  "head": "eb0bb8e8cff13f1f1fde8539fea10c51369a8a53",
+  "pr": 7164,
+  "folder": "ResidualFinitenessAndSubgroupSeparability",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. All four findings and six corrections of the previous review are repaired. One new finding (P2): a false sentence in the route of 8.2 (A ∩ w⁻¹Hw is not a vertex stabilizer of H; instance ℤ/2 ∗ ℤ). Sample: 31 source locators read in Minasyan, Wilton, MMP, AFW, WZ, AGM (arXiv versions), all supporting the text; Scott 1978, Serre, Wehrfritz, Segal and the not-consulted primaries not verifiable. Adversarial table of 33 rows with computed values. 33 cross-roadmap section ids resolved on main or at the open head; dependency check 0 problems; citation-sign check 0 problems. Suggested.lean elaborates with sorry the only warning; 8 one-tactic probes close nothing. The worker's automatic checks all passed; none set aside.",
+  "text": "4386018a4754649e",
+  "supplier_gaps": "add"
+ }
+}
