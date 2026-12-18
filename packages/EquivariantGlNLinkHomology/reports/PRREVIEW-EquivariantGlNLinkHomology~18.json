@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantGlNLinkHomology~18",
+  "head": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+  "pr": 7229,
+  "folder": "EquivariantGlNLinkHomology",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 49 changed lines since 992c940. Checked every moved citation (LinkDiagrams 1.6, 1.8, 1.9, 2.9, 3.3; KhovanovHomology 3.6, 4.6; Foams 7.2; DiagrammaticCoherence 1.4) at the head against the merge-base KhovanovHomology sections it replaces: same statements, no layer or item removed. Seeded sample: 3.2 falls in the change and has no source locator; 25 locators of untouched sample targets located in cached ETW17, RW15, RoW17, QR14 (8 statements read). Dependency check 0 problems; elaboration clean (sorry only); #check signatures match README; automatic checks all passed. One small correction: generic presentations of smooth links now belong to LinkDiagrams 2.6, which is uncited.",
+  "text": "622155f98648e9fa",
+  "supplier_gaps": "add"
+ }
+}
