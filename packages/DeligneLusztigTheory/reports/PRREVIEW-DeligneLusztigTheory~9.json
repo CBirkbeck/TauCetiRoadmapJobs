@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeligneLusztigTheory~9",
+  "head": "53bb6563dac13c016c3d85ce73abd19564f897de",
+  "pr": 6701,
+  "folder": "DeligneLusztigTheory",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 128 changed lines since 11b3c3e. Checked: the four previous remarks (R01, R02, C01, C02), all repaired; the 12 Tau Ceti declarations the diff newly names, opened at the pin; the section map onto FiniteReductiveGroups on main; TypeAHeckeAlgebras 1.2 for the new remark of 2.5; the changes outside the folder (EtaleDualityAndPerverseSheaves 7.6 wording only); the description against the head. The seeded sample falls in no changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 17 sorry warnings and no error. One question for the author (the sign in 2.12 (d), Shintani 1976 unreadable) and two bullets for the human reviewers (interim double statement with FiniteReductiveGroups; Deligne-Lusztig 1976 not compared).",
+  "text": "d780be49358363c8",
+  "supplier_gaps": "add"
+ }
+}
