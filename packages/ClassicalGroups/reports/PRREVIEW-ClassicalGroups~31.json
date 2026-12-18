@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalGroups~31",
+  "head": "e1411a3b6b8042bd686e8ab0667d45de9ecf66d8",
+  "pr": 6701,
+  "folder": "RepresentationTheory/ClassicalGroups",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 11b3c3e; the round checks the pull request's title and description: every sentence about this folder compared with the diff against the merge base, with #3027's version of the README (71 differing lines) and with the pinned Tau Ceti (15 declarations); the previous C01 and C02 on the description are repaired; C03, C04 and N01 on untouched text are carried as C01, C02, N01. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 11 sorry warnings only; section check against the merge base 0 errors. The seeded sample falls in no changed passage.",
+  "text": "70172dba4827df5f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e1411a3b6b8042bd686e8ab0667d45de9ecf66d8",
+   "head": "1e2e2f3b0ae773755d36f35840e10767fe421b1b",
+   "findings": 2,
+   "lines": 25,
+   "folders": [
+    "RepresentationTheory/ClassicalGroups"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "0953de6f90e1cd6e",
+   "to": "70172dba4827df5f"
+  }
+ }
+}
