@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SU2ModularInvariantClassification~1",
+  "head": "1d49cf0814286c3989db7f0032651cf92cea410d",
+  "pr": 6867,
+  "folder": "SU2ModularInvariantClassification",
+  "date": "2026-12-18",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Scope check passed (CIZ 1987, Gannon 2000). All 15 sampled sections checked against Gannon arXiv:math/9902064v2 and by direct computation (candidates physical for n=3..60, vacuum-label theorem for n<=2000, Galois covariance, Lemma 2, Cartan eigenvalue multisets, categorical A1 data); EGNO Prop. 8.13.8 read. Eight supplier citations resolved on main and at the head of #6689. Dependency check: 0 problems. Suggested.lean elaborates with four sorry warnings only; one-tactic probe closes nothing. One finding (P2): sections 1.1 and 4.1 restate targets of QuantumGroupModularData 4.3 on main. The automatic checks' pull-request-number hit in the README is real and reported as a format note.",
+  "text": "85d034deed5795bf",
+  "supplier_gaps": "add"
+ }
+}
