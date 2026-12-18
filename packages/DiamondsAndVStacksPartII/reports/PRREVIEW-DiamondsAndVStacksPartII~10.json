@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiamondsAndVStacksPartII~10",
+  "head": "358c31c510d5392523d49c76563cc0b1d9a31c08",
+  "pr": 4629,
+  "folder": "DiamondsAndVStacksPartII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 20 changed lines since d6ad8f0. Checked: the previous R01, C01 and N01 (all repaired); D9.7's new citation of AdicSpacesPartIV R4.10 against that section on main and of AdicSpacesPartIII R2.15 at this head; the carrier of D6.6 against R4.10; the Needs line of D11.15 against its proof sketch; SW13 Proposition 2.2.1 at its locator; the pull request's description against the head; the automatic checks (all passed), the dependency check (0 problems) and the elaboration of Suggested.lean (sorry the only warning). One small correction: a worked example still refers to 'the comparison'.",
+  "text": "47f838eda4c1430d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "358c31c510d5392523d49c76563cc0b1d9a31c08",
+   "head": "7bbc75aa0602f1afec858cf677789209ca83afb9",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "DiamondsAndVStacksPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
