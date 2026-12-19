@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalRigidityOfRepresentations~2",
+  "head": "7a35036f0b5efa9ac9c0dc33a2b42aac3179623e",
+  "pr": 7194,
+  "folder": "LocalRigidityOfRepresentations",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. All five findings and the eight corrections and three notes of the previous review are repaired at this head. Every statement recomputed (adversarial table, 22 rows); 21 cross-roadmap citations resolved on main and at the open heads of LatticesInLieGroups and GeometricTopologyPartII; cited Tau Ceti declarations opened at the pin; Suggested.lean elaborates with eight sorry warnings only; dependency check 0 problems; automatic checks all passed. No source locator could be checked: Weil 1964, Raghunathan 1972, Lubotzky-Magid 1985 and Goldman 1984 are not legally readable (listed under Not verifiable and for the human reviewers).",
+  "text": "d214613dbdea4e29",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7a35036f0b5efa9ac9c0dc33a2b42aac3179623e",
+   "head": "bd0cf484491b16ba46ae1338b6b09761337120c7",
+   "findings": 2,
+   "lines": 17,
+   "folders": [
+    "LocalRigidityOfRepresentations"
+   ],
+   "corrections": true
+  }
+ }
+}
