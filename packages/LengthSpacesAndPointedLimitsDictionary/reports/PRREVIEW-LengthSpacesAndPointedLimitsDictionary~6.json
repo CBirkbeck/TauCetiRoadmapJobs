@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LengthSpacesAndPointedLimitsDictionary~6",
+  "head": "5a09f0fd7d47df64ab99d8c824026a4144e1a76e",
+  "pr": 6314,
+  "folder": "LengthSpacesAndPointedLimitsDictionary",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous findings R01, R02 and remarks C01, C02, N01, N02 checked one by one: all repaired in this pull request (the citation change that completes R01 lies in pull request #7002 and is reported to the human reviewers). Seeded sample of 15 targets verified: 27 source locators read in 11 texts, the four new Kleiner-Leeb locators among them; BBI and Bridson-Haefliger are uncertified and not readable. Adversarial table of 22 rows with computed values; 64 library names opened at the pins; three downstream statements written out, two elaborated. Suggested.lean elaborates with sorry as the only warning (15 theorems, no sorried data, no set_option); one-tactic probe closes none. Automatic checks pass; dependency check 0 problems; section check unavailable in this checkout; nothing changes outside the folder. One source error recorded (GMS Proposition 3.28 B4).",
+  "text": "d23c81ee78bba2a6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5a09f0fd7d47df64ab99d8c824026a4144e1a76e",
+   "head": "53b7c0ec0f69c93854de3d0e96fe5d8804587633",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "LengthSpacesAndPointedLimitsDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
