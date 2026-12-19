@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SoergelBimodules~3",
+  "head": "8cb515e036d46b23698f4975da85695f9be52c3a",
+  "pr": 7172,
+  "folder": "SoergelBimodules",
+  "date": "2026-12-19",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. All six findings of the previous review are repaired. Seeded sample of 15 sections checked against the arXiv texts of 13 works (about 60 locators); 19 cross-roadmap citations resolved on main and at the KhovanovArcAlgebras head; dependency check 0 problems; automatic checks all passed; elaborated types compared with the README; one-tactic probes run on a copy; Demazure braid ratios recomputed for m = 3, 4, 5, 6; Layer 6 identities re-derived. Findings: reduced homology normalization off by q^2 nu^-1 (P1); section 2.4 classification needs a reduced expression (P2); Kazhdan-Lusztig positivity statable at the pins but declared not statable (P2, scratch statement elaborates); Summary states the Hom formula and the braid action more strongly than the layers (P2).",
+  "text": "4f84476dcf95d93e",
+  "supplier_gaps": "add"
+ }
+}
