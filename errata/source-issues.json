@@ -253307,10 +253307,42 @@
    "reported": "2026-12-19",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/39372#issuecomment-7867295622"
+  },
+  {
+   "kind": "error",
+   "source": "HWZ26",
+   "locator": "(16), p. 16, with §5.3, p. 20",
+   "says": "the source divides by the area of the sphere, so a smooth map has density abs(du)²/n, yet uses the symbol as the norm of the gradient",
+   "should": "carry the constant n/ω_(n−1)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "HarmonicMapsDictionary",
+   "job": "RT-HarmonicMapsDictionary~2a",
+   "board_pr": 39372,
+   "head": "d1e535c",
+   "reported": "2026-12-19",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/39372#issuecomment-7868203389"
+  },
+  {
+   "kind": "misprint",
+   "source": "KS24",
+   "locator": "§2, p. 11 (the display defining sections of the pull-back bundle)",
+   "says": "v(x) lies in the tangent space of N at du(x)",
+   "should": "at u(x)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "HarmonicMapsDictionary",
+   "job": "RT-HarmonicMapsDictionary~2a",
+   "board_pr": 39372,
+   "head": "d1e535c",
+   "reported": "2026-12-19",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/39372#issuecomment-7868203389"
   }
  ],
- "scanned_to": "2026-12-19T12:47:18Z",
- "updated": "2026-12-19T12:48:11Z",
+ "scanned_to": "2026-12-19T13:46:05Z",
+ "updated": "2026-12-19T13:47:49Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
