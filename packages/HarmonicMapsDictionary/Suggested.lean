@@ -1,14 +1,13 @@
 module
 
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.Order.LiminfLimsup
+import TauCeti.Geometry.Manifold.Riemannian.Boundary.OutwardUnitNormal
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential
-import TauCeti.Geometry.Manifold.Riemannian.InwardUnitNormal
 import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
@@ -28,11 +27,11 @@ Headline theorems stated here:
   its tension field vanishes (`forall_hasDerivAt_energyOn_iff_tensionField_eq_zero`); for a map into
   the round unit sphere `S^k ⊂ ℝ^(k+1)` the tension field, read in `ℝ^(k+1)`, is
   `Δ_g u + |du|² u` (`mvfderiv_coe_tensionField_sphere`).
-* *Area and the Hopf differential* (README 3.1–3.2): for a map from `ℂ` into a Riemannian
-  manifold the area density is `√(e² − 4|φ|²)` (`riemannianJacobian_eq_sqrt_hopfDifferential`),
-  and if a `C¹` map has finite energy on a measurable set equal to its area there, its Hopf
-  differential vanishes almost everywhere on the set
-  (`ae_hopfDifferential_eq_zero_of_parametricAreaOn_eq`).
+* *Area and the Hopf differential* (README 3.1–3.2): if a `C¹` map from `ℂ` into a Riemannian
+  manifold has finite energy on a measurable set equal to its area there, its Hopf differential
+  vanishes almost everywhere on the set (`ae_hopfDifferential_eq_zero_of_parametricAreaOn_eq`).
+  The pointwise identity `J f = √(e² − 4|φ|²)` behind it is a README target, not stated here: it
+  is algebra on the pinned Gram-determinant form of the Riemannian Jacobian.
 * *The Korevaar–Schoen normalisation* (README 1.2, 7.3): with `c_n = 1/vol(Bⁿ)`, the
   Korevaar–Schoen density of a `C¹` map between Riemannian manifolds, the target read as a metric
   space, is `|du|²` (`tendsto_lintegral_ksApproxDensity`); near a regular point, a continuous map
@@ -231,7 +230,7 @@ theorem forall_hasDerivAt_energyOn_iff_tensionField_eq_zero {E H M E' H' N : Typ
   sorry
 
 /-- **The tension field of a map into the round sphere** (README 2.1). For a `C²` map `u` from a
-Riemannian manifold without boundary into the unit sphere `S^k ⊂ ℝ^(k+1)` with its round metric,
+Hausdorff Riemannian manifold without boundary into the unit sphere `S^k ⊂ ℝ^(k+1)` with its round metric,
 the tension field, carried into `ℝ^(k+1)` by the differential of the inclusion, is
 `Δ_g u + |du|² u`, where `Δ_g` is the Laplace–Beltrami operator applied to the coordinates of `u`
 and `|du|² = 2 e(u)`: the acceleration on the sphere of a curve `c` is the tangential part
@@ -240,7 +239,7 @@ and `|du|² = 2 e(u)`: the acceleration on the sphere of a curve `c` is the tang
 theorem mvfderiv_coe_tensionField_sphere {E H M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
     (I : ModelWithCorners ℝ E H) [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M]
+    [IsManifold I ∞ M] [T2Space M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] {k : ℕ}
     {u : M → sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1} (hu : ContMDiff I (𝓡 k) 2 u)
@@ -282,17 +281,6 @@ def hopfDifferential {E' H' N : Type*}
     2 * ((⟪mfderiv 𝓘(ℝ, ℂ) J f z ((1 : ℂ) : TangentSpace 𝓘(ℝ, ℂ) z),
       mfderiv 𝓘(ℝ, ℂ) J f z (Complex.I : TangentSpace 𝓘(ℝ, ℂ) z)⟫_ℝ : ℝ) : ℂ) * Complex.I) / 4
 
-/-- **Area density and the Hopf differential** (README 3.2). For any map `f` from `ℂ` into a
-Riemannian manifold, the Riemannian Jacobian of `f` at `z` is `√(e² − 4|φ|²)`, with
-`e = ½|df_z|²` Tau Ceti's Dirichlet energy density and `φ` the Hopf differential coefficient. -/
-theorem riemannianJacobian_eq_sqrt_hopfDifferential {E' H' N : Type*}
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
-    (J : ModelWithCorners ℝ E' H') [TopologicalSpace N] [ChartedSpace H' N]
-    [RiemannianBundle (fun y : N ↦ TangentSpace J y)] (f : ℂ → N) (z : ℂ) :
-    riemannianJacobian (I := J) (stdOrthonormalBasis ℝ ℂ).toBasis f z =
-      √(mapDirichletEnergyDensity J f z ^ 2 - 4 * ‖hopfDifferential J f z‖ ^ 2) := by
-  sorry
-
 /-- **Equality of area and energy forces conformality** (README 3.2). Let `f : ℂ → N` be `C¹` on
 an open set `U` containing a measurable set `s`, into a Riemannian manifold with a continuous
 metric. If the energy of `f` on `s` is finite and equal to its area on `s`, the Hopf differential
@@ -332,13 +320,13 @@ theorem preimage_sphere_eq_boundary_of_freeBoundary {n k : ℕ} {M : Type*} [Top
       laplaceBeltrami (𝓡∂ (n + 1)) (fun y ↦ u y i) x = 0)
     (hsphere : ∀ q : (𝓡∂ (n + 1)).boundary M, ‖u q‖ = 1)
     (hpar : ∀ q : (𝓡∂ (n + 1)).boundary M, ∃ c : ℝ,
-      mvfderiv (𝓡∂ (n + 1)) u q (-inwardUnitNormal q) = c • u q)
+      mvfderiv (𝓡∂ (n + 1)) u q (outwardUnitNormal q) = c • u q)
     (hnc : ∃ x y, u x ≠ u y) :
     u ⁻¹' sphere 0 1 = (𝓡∂ (n + 1)).boundary M ∧
       ∀ q : (𝓡∂ (n + 1)).boundary M,
-        0 < ⟪mvfderiv (𝓡∂ (n + 1)) u q (-inwardUnitNormal q), u q⟫_ℝ ∧
-        mvfderiv (𝓡∂ (n + 1)) u q (-inwardUnitNormal q) =
-          ⟪mvfderiv (𝓡∂ (n + 1)) u q (-inwardUnitNormal q), u q⟫_ℝ • u q := by
+        0 < ⟪mvfderiv (𝓡∂ (n + 1)) u q (outwardUnitNormal q), u q⟫_ℝ ∧
+        mvfderiv (𝓡∂ (n + 1)) u q (outwardUnitNormal q) =
+          ⟪mvfderiv (𝓡∂ (n + 1)) u q (outwardUnitNormal q), u q⟫_ℝ • u q := by
   sorry
 
 /-! ## Layer 7: two-valued forms and maps into ℝ-trees -/
@@ -357,7 +345,9 @@ which `u = ι ∘ f` with `ι` an isometric embedding of an interval and `f` smo
 on `V` the Korevaar–Schoen density of `u` is `|df|²`, with the constant `c_n` (HWZ26 Definition
 5.3, §5.3). That `T` is a tree is not used: a competitor for `f`, clamped to the closure of the
 interval and composed with the extension of `ι` to it, which exists because `T` is complete, is a
-competitor for `u` with no larger energy. For a complete `ℝ`-tree these maps are the continuous
+competitor for `u` with no larger energy, so `f` is a Sobolev function minimizing the Dirichlet
+energy, a weak solution of `Δ_g f = 0`, smooth by interior elliptic regularity in charts (PDE
+§5.1). For a complete `ℝ`-tree these maps are the continuous
 representatives of the harmonic maps, which are locally Lipschitz (KS93 Theorem 2.4.6). -/
 theorem exists_harmonic_factor_of_isRegularPoint {E H M T : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]

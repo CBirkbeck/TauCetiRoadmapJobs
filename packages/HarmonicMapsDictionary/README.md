@@ -48,8 +48,8 @@ Layer 7 two-valued sections, ℤ/2 harmonic 1-forms and regular and singular poi
 ## Conventions
 
 - **Manifolds and metrics.** Manifolds are smooth, Hausdorff, second countable and of finite
-  dimension. They have no boundary except in Layer 5. A Riemannian manifold carries Mathlib's
-  `RiemannianBundle` on its tangent bundle with `IsContMDiffRiemannianBundle`. dv_g is
+  dimension. They have no boundary except in 3.4 and Layer 5. A Riemannian manifold carries
+  Mathlib's `RiemannianBundle` on its tangent bundle with `IsContMDiffRiemannianBundle`. dv_g is
   `TauCeti.riemannianVolume` (DifferentialGeometry §12.4). The source has dimension m, written n in
   1.2, 2.3 and Layer 7, as the sources do there.
 - **Norm of a differential.** For a linear map A : T_xM → T_yN, |A|² = Σ_i h(Ae_i, Ae_i) over a
@@ -82,10 +82,11 @@ Layer 7 two-valued sections, ℤ/2 harmonic 1-forms and regular and singular poi
   Witness: for S^k, II(X, Y) = −⟨X, Y⟩y and π(z) = z/|z|.
 - **Sobolev maps.** For compact N ⊂ ℝ^L, W^(1,2)_loc(M, N) is the set of u in the vector-valued
   W^(1,2)_loc(M; ℝ^L) of SobolevMapsBetweenManifolds §4.1 with u(x) ∈ N for almost every x. No
-  continuity is assumed. By §10.4 this is the intrinsic local class of §5.4 for the norm induced
-  by the embedding, and du(x) is tangent to N almost everywhere (§10.1). For a general target N,
-  W^(1,2)_loc(M, N) is §5.4's intrinsic class, with the colocal weak differential of §4.8 and its
-  Hilbert–Schmidt norm.
+  continuity is assumed. By SobolevMapsBetweenManifolds §10.4 this is the intrinsic local class of
+  SobolevMapsBetweenManifolds §5.4 for the norm induced by the embedding, and du(x) is tangent to N
+  almost everywhere (SobolevMapsBetweenManifolds §10.1). For a general target N, W^(1,2)_loc(M, N)
+  is the intrinsic class of SobolevMapsBetweenManifolds §5.4, with the colocal weak differential of
+  SobolevMapsBetweenManifolds §4.8 and its Hilbert–Schmidt norm.
 - **Complex coordinates.** z = x + iy, ∂_z = ½(∂_x − i∂_y) and ∂_z̄ = ½(∂_x + i∂_y). Real
   bilinear forms are extended complex-bilinearly, and |dz|² = dx² + dy². Witness:
   h(∂_z, ∂_z) = ¼(h(∂_x, ∂_x) − h(∂_y, ∂_y) − 2i h(∂_x, ∂_y)).
@@ -186,7 +187,9 @@ Theorem 1.10, uncertified).
 *Needs:* 1.1 (for the agreement Check); Completed/HopfRinow Layer 1 (the exponential map, Tau Ceti
 `TauCeti.Manifold.riemannianExp` and `TauCeti.Manifold.expDomain`); Completed/HopfRinow Layer 2
 and RiemannianGeometry §R4.6 (normal balls, the Gauss lemma and the injectivity radius, for the
-comparison with HWZ26); DifferentialGeometry Layer 3 (flows, `TauCeti.flowOf`); Mathlib
+comparison with HWZ26); DifferentialGeometry Layer 3 (flows, `TauCeti.flowOf`);
+SobolevMapsBetweenManifolds §§2.3 and 4.1 (for real-valued maps); Tau Ceti
+`TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le`; Mathlib
 `MeasureTheory.Measure.toSphere`, `IsRiemannianManifold`.
 
 - ℰ is unchanged when u is changed on a µ-null set. For each compact K and all small ε, the set of
@@ -204,6 +207,24 @@ comparison with HWZ26); DifferentialGeometry Layer 3 (flows, `TauCeti.flowOf`); 
   whose distance is its Riemannian distance (Mathlib `IsRiemannianManifold`),
   ∫ φ e_ε dµ → ∫ φ · 2e(u) dµ as ε → 0+ for every continuous compactly supported φ ≥ 0. So the
   energy density of u is |du|², and E(u) is the E of 1.1.
+- Real-valued maps. For X = ℝ, W^(1,2)_loc(Ω, ℝ) is the Sobolev class W^(1,2)_loc(Ω; ℝ) of
+  SobolevMapsBetweenManifolds §4.1, and the energy density of a member f is |∇f|² for its weak
+  gradient ∇f. So E(f; U) = ½∫_U |∇f|² dµ for every relatively compact open U ⊆ Ω, and
+  E(f + tψ; U) is a quadratic polynomial in t for ψ ∈ C_c^∞(U). Route:
+  - In a chart, take a C¹ vector field Z equal to a coordinate field ∂_i on a compact set K. For
+    small ε its flow is x ↦ x + εe_i on K, so Ze_ε is the squared straight-line difference
+    quotient of f there. The directional energy of the item above bounds ∫_K Ze_ε dµ as ε → 0, µ
+    is comparable to Lebesgue measure on K, and Tau Ceti's difference-quotient criterion
+    `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le` gives a weak
+    partial derivative ∂_i f in L² of the interior of K.
+  - Conversely, e_ε(h)(x)^(1/2) is an L²(σ_x) norm of a difference quotient of h, so a seminorm in
+    h. For C¹ h, |h(exp_x(εθ)) − h(x)|² ≤ ε∫_0^ε |∇h(exp_x(sθ))|² ds. Integrating, and changing
+    variables along x ↦ exp_x(sθ(x)) for frame-constant θ as in the first item above, gives
+    ∫ φ e_ε(h) dµ ≤ C ∫_W |∇h|² dµ for small ε, with W a relatively compact neighbourhood of the
+    support of φ and C independent of h and ε; by local mollification
+    (SobolevMapsBetweenManifolds §2.3, in charts) this holds for h ∈ W^(1,2)_loc(Ω; ℝ). Mollified
+    functions have density |dh|² by the theorem above, and they converge to f in W^(1,2)(W), so the
+    density of f is |∇f|².
 
 **Checks.**
 
@@ -212,6 +233,9 @@ comparison with HWZ26); DifferentialGeometry Layer 3 (flows, `TauCeti.flowOf`); 
   |u_*(Z)|² = |du(Z)|². The average of θ_iθ_j over S^(n−1) is δ_ij/n. With HWZ26's constant the
   density is |du|²/n.
 - For a linear map u(x) = Ax on ℝⁿ, e_ε = |A|² exactly for every ε. For the identity of ℝ², e_ε = 2.
+- A jump has infinite energy, as the real-valued item requires of a function outside W^(1,2)_loc:
+  for the Heaviside function on ℝ, e_ε = 1/(2ε²) on (−ε, ε) and 0 elsewhere, so
+  ∫ φ e_ε dx is about φ(0)/ε, which tends to ∞ when φ(0) > 0.
 - If u = ι ∘ f with ι : I → X an isometric embedding of an interval and f : Ω → I, then
   e_ε(u) = e_ε(f). So u and f have the same energy density, and E(u) is the E of the real function
   f.
@@ -289,6 +313,9 @@ pp. 27–28; PW26 §3.3, (3.4), p. 19.
 
 - SobolevMapsBetweenManifolds §§4.1, 4.8, 5.1, 5.4 and 10.4: Sobolev maps, their weak
   differential and the operator-norm convention.
+- SobolevMapsBetweenManifolds §2.3 and Tau Ceti
+  `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le`: local
+  mollification and the difference-quotient criterion, for real-valued maps in 1.2.
 - Completed/HopfRinow Layer 1 and DifferentialGeometry Layer 3: the exponential map and flows.
 - Completed/HopfRinow Layer 2 and RiemannianGeometry §R4.6: normal balls and the injectivity
   radius, for the comparison in 1.2.
@@ -321,10 +348,11 @@ applied componentwise. For the unit sphere S^k ⊂ ℝ^(k+1) with the induced ro
 `TauCeti.sphereRoundMetric`), τ(u) = Δ_g u + |du|² u, read in ℝ^(k+1) through the differential of
 the inclusion (`mvfderiv_coe_tensionField_sphere`).
 
-*Needs:* 1.1; Completed/HopfRinow Layer 1; DifferentialGeometry §12.3; RiemannianGeometry §R5a;
-Tau Ceti `CovariantDerivative.pullback`, `CovariantDerivative.acceleration`,
-`TauCeti.Manifold.riemannianExp`, `TauCeti.Manifold.laplaceBeltrami`, `TauCeti.sphereRoundMetric`;
-Mathlib `CovariantDerivative.leviCivitaConnection`, `mvfderiv`.
+*Needs:* 1.1; Completed/HopfRinow Layer 1; DifferentialGeometry §§12.3 and 12.5 (divergence and
+the divergence theorem, for the first variation); RiemannianGeometry §R5a; Tau Ceti
+`CovariantDerivative.pullback`, `CovariantDerivative.acceleration`, `TauCeti.Manifold.riemannianExp`,
+`TauCeti.Manifold.laplaceBeltrami`, `TauCeti.sphereRoundMetric`; Mathlib
+`CovariantDerivative.leviCivitaConnection`, `mvfderiv`.
 
 - Composition: τ(φ ∘ u) = dφ(τ(u)) + tr_g ∇dφ(du, du) for C² φ : N → P.
 - τ(φ ∘ u) = dφ(τ(u)) for isometries φ of N, and τ(u ∘ ψ) = τ(u) ∘ ψ for isometries ψ of M.
@@ -411,7 +439,8 @@ are critical points in the sense of KS93 §2.2, which for ℝ-trees it identifie
 compactly supported perturbations; this section takes the latter as the definition.
 
 *Needs:* 1.2, 1.3, 2.2, 2.4; CATZeroSpaces §§1.1 and 3.3; ContinuumRandomTrees §§1.1, 1.3 and
-1.4; Tau Ceti `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSpace`, `TauCeti.LambdaMetric.IsTree`,
+1.4; PDE §5.1 (for the Checks on real-valued maps); Tau Ceti `TauCeti.IsCATZeroSpace`,
+`TauCeti.IsGeodesicSpace`, `TauCeti.LambdaMetric.IsTree`,
 `TauCeti.LambdaMetric.IsTree.four_point`.
 
 - Restriction: if u is harmonic on Ω, it is harmonic on every open subset.
@@ -425,11 +454,17 @@ compactly supported perturbations; this section takes the latter as the definiti
   equal to d(u(s), u(t))/(t − s). In particular this holds into ℝ-trees and Hadamard spaces.
 - For X a sphere the name is not used: an arc of a great circle of length greater than π has
   τ = 0 but is not energy minimizing, since the complementary arc is shorter.
-- For X = ℝ, the harmonic maps are the harmonic functions.
+- For X = ℝ, the harmonic maps are the harmonic functions. A minimizer u lies in the Sobolev class
+  with E(u + tψ; U) quadratic in t (1.2, real-valued maps), so ∫⟨∇u, ∇ψ⟩ dµ = 0 for ψ ∈ C_c^∞(U);
+  in a chart this is a weak solution of a divergence-form equation with smooth coefficients, so u
+  is smooth (PDE §5.1) and Δ_g u = 0. Conversely a harmonic function minimizes, by convexity of
+  the Dirichlet energy.
 - If u = ι ∘ f with ι an isometric embedding of an interval I into a Hadamard space or a complete
-  ℝ-tree, then u is harmonic iff f is a harmonic function. The nearest-point projection onto the
-  convex set ι(I) is 1-Lipschitz (CATZeroSpaces §3.3), so a competitor can be replaced by its
-  projection without increasing its energy.
+  ℝ-tree, then u is harmonic iff f is a harmonic function. Extend ι to the closure of I, which is
+  possible since X is complete. The nearest-point projection onto its image, the closure of ι(I),
+  a complete convex set, is 1-Lipschitz (CATZeroSpaces §3.3), so a competitor for u can be replaced
+  by its projection without increasing its energy; clamping a competitor for f to the closure of I
+  does not increase its energy either. For open I the projection onto ι(I) itself need not exist.
 - For X a complete simply connected Riemannian manifold of nonpositive sectional curvature and u
   of class C², u is harmonic in this sense iff τ(u) = 0. Necessity is 2.2's first variation.
   Sufficiency is the convexity of t ↦ E(γ_t) along the geodesic homotopy γ_t from u to a
@@ -479,10 +514,12 @@ clause of `TauCeti.IsCATZeroSpace` is the hypothesis.
 
 - Completed/HopfRinow Layer 1, DifferentialGeometry §12.3, RiemannianGeometry §R5a: the
   Levi-Civita connection, the Laplace–Beltrami operator and the second fundamental form.
+- DifferentialGeometry §12.5: the divergence theorem, for the first variation formula of 2.1.
 - RiemannianGeometry §R6 and SobolevMapsBetweenManifolds §9.2: the nearest-point retraction and
   its properties.
 - SobolevMapsBetweenManifolds §§10.1 and 10.4: tangency and the extrinsic classes.
 - CATZeroSpaces §§1.1 and 3.3; ContinuumRandomTrees §§1.1, 1.3 and 1.4.
+- PDE §5.1: interior regularity of weak solutions, for the Checks of 2.3 on real-valued maps.
 - Tau Ceti `CovariantDerivative.pullback`, `CovariantDerivative.acceleration`,
   `TauCeti.sphereRoundMetric`, `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSpace`,
   `TauCeti.LambdaMetric.IsTree`, `TauCeti.LambdaMetric.IsTree.four_point`; Mathlib
@@ -544,9 +581,10 @@ Tau Ceti `TauCeti.riemannianJacobian`, `TauCeti.mapDirichletEnergyDensity`,
 - J f ≤ e(f) pointwise, so Area(f; K) is finite on compact K for f ∈ W^(1,2)_loc.
 - Area(f ∘ ψ) = Area(f) for every diffeomorphism ψ of Σ, and Area(φ ∘ f) = Area(f) for isometries
   φ of N.
-- Prove `riemannianJacobian_eq_sqrt_hopfDifferential`: in a conformal coordinate with g = |dz|²,
-  writing e = ½|df|² and Φ(f) = φ dz², J f = √(e² − 4|φ|²). For maps from ℂ, J f and e are Tau
-  Ceti's `TauCeti.riemannianJacobian` and `TauCeti.mapDirichletEnergyDensity`.
+- Prove that in a conformal coordinate with g = |dz|², writing e = ½|df|² and Φ(f) = φ dz²,
+  J f = √(e² − 4|φ|²). For maps from ℂ, J f and e are Tau Ceti's `TauCeti.riemannianJacobian` and
+  `TauCeti.mapDirichletEnergyDensity`, and the identity is the algebra of the first Check on the
+  Gram-determinant form of the Jacobian.
 - Prove `ae_hopfDifferential_eq_zero_of_parametricAreaOn_eq`: for a map f from ℂ, C¹ on an open
   set containing a measurable set s, into a manifold with a continuous metric, if E(f; s) is finite
   and equal to Area(f; s), then Φ(f) = 0 almost everywhere on s.
@@ -620,23 +658,25 @@ dimension m ≥ 2.
 - f : Σ → N is weakly conformal if Φ(f) = 0 (3.1). A minimal map is a harmonic weakly conformal
   map. Constants are allowed (SS26 Definition 2.4 and Remark 2.5, p. 11).
 - A branched minimal immersion is a nonconstant minimal map.
-- A branched conformal immersion is a smooth f, immersive off a discrete set B, such that near
-  each point of B, in a conformal coordinate z centred there, f*h = |z|^(2k) e^(2v)|dz|² with
-  k ≥ 1 and v smooth. k is the branch order. A nonconstant minimal map is a branched conformal
-  immersion on the interior of Σ. In a conformal coordinate, f_z is a holomorphic section of
-  f*TN ⊗ ℂ for the (0, 1)-part of the pulled-back Levi-Civita connection, and it is not
-  identically zero on the connected interior, so its zeros are isolated and f is immersive off them
-  (SS26 Remark 2.5). Near a zero, in a chart of N, f_z = z^k ψ with ψ smooth and ψ(0) ≠ 0, by the
-  route of RiemannianGeometry/MinimalSurfaces §6.3b, which does not use m ≥ 3: the similarity
-  principle (PseudoholomorphicCurveAnalysis §3.5) and regularity for ∂̄ (§3.2, with the products of
-  §1.2). Weak conformality
-  then gives f*h = 2h(ψ, ψ̄)|z|^(2k)|dz|². At the boundary the statement fails (Checks).
+- A branched conformal immersion is a smooth weakly conformal f (Φ(f) = 0), immersive off a
+  discrete set B, such that near each point of B, in a conformal coordinate z centred there,
+  f*h = |z|^(2k) e^(2v)|dz|² with k ≥ 1 and v smooth. Off B, f*h = e^(2w)|dz|² in a conformal
+  coordinate, with w smooth. k is the branch order. A nonconstant minimal map is a branched
+  conformal immersion on the interior of Σ. In a conformal coordinate, f_z is a holomorphic
+  section of f*TN ⊗ ℂ for the (0, 1)-part of the pulled-back Levi-Civita connection, and it is not
+  identically zero on the connected interior, so its zeros are isolated and f is immersive off
+  them (SS26 Remark 2.5). Near a zero, in a chart of N, f_z = z^k ψ with ψ smooth and ψ(0) ≠ 0, by
+  the route of RiemannianGeometry/MinimalSurfaces §6.3b, which does not use m ≥ 3: the similarity
+  principle (PseudoholomorphicCurveAnalysis §3.5) and regularity for ∂̄
+  (PseudoholomorphicCurveAnalysis §3.2, with the products of PseudoholomorphicCurveAnalysis §1.2).
+  Weak conformality then gives f*h = 2h(ψ, ψ̄)|z|^(2k)|dz|². At the boundary the statement fails
+  (Checks).
 
 For m ≥ 3 and Σ connected without boundary, branched minimal immersions are
 RiemannianGeometry/MinimalSurfaces §6.3b's notion, with its branch order (u_z = z^k ψ, ψ(0) ≠ 0)
 and its ρ-equivariant form. This section also covers m = 2. KS24b §2.3 needs it there, since its
 maps M → Sⁿ include n = 2 (KS24b §2.3, p. 15; KS24 §1, pp. 2–3). The area index and area stability
-stay in MinimalSurfaces §6.3c and §6.3d.
+stay in MinimalSurfaces §§6.3c and 6.3d.
 
 *Needs:* 2.2, 3.1; RiemannianGeometry/MinimalSurfaces §6.3b; PseudoholomorphicCurveAnalysis §§1.2,
 3.2 and 3.5 (the m = 2 case); Poincare3D §9.5.
@@ -650,6 +690,9 @@ stay in MinimalSurfaces §6.3c and §6.3d.
 - z ↦ (z², z³) into ℂ² pulls back to |z|²(4 + 9|z|²)|dz|²: branch order 1, v = ½ log(4 + 9|z|²).
 - The fold (x, y) ↦ (x, y²) has a critical set that is not discrete, so it is not a branched
   conformal immersion.
+- Conformality is part of the definition. The linear map (x, y) ↦ (2x, y) from ℂ to the flat ℝ²
+  is an immersion, so B = ∅ and the condition at points of B is empty, but f*h = 4dx² + dy² and
+  Φ(f) = ¾ dz² ≠ 0 (3.2), so it is not a branched conformal immersion.
 - For m ≥ 3 the definition agrees with MinimalSurfaces §6.3b.
 - z ↦ z^d on the round S² is a branched minimal immersion into S² (m = 2), with branch order d − 1
   at 0 and at ∞.
@@ -732,7 +775,7 @@ Ceti `CovariantDerivative.sectionalCurvature`.
 KS24 states ind_E(u; Ω) with V(u) ∩ W^(1,2)_0(Ω, ℝ^L) and without the word "max" in its display;
 the two definitions give the same number when E(u; Ω) is finite, as on KS24's closed M (Checks).
 
-*Needs:* 4.1, 3.2; RiemannianGeometry §R5c.
+*Needs:* 4.1; RiemannianGeometry §R5c.
 
 - For smooth u on closed M, ind_E(u) is the number of negative eigenvalues of the Jacobi operator
   ∇*∇ − Σ_i R^N(·, du e_i)du e_i on u*TN. This is a Schrödinger operator in the sense of
@@ -818,15 +861,15 @@ Maps are smooth up to the boundary, as in KS24 Definition 4.17.
   surfaces are connected (KS24b §2.4, p. 15).
 
 *Needs:* 2.2, 3.4; DifferentialGeometry §12.5; PDE §3.2; RiemannianGeometry §R5e; Tau Ceti
-`TauCeti.inwardUnitNormal`, `TauCeti.Manifold.laplaceBeltrami`.
+`TauCeti.outwardUnitNormal`, `TauCeti.Manifold.laplaceBeltrami`.
 
 - (a) holds iff u is critical for E among smooth maps M → N with u(∂M) ⊆ Γ.
 - (b) is (a) for Γ = S^k with values in the closed ball.
 - Let M be connected and u as in (b). Then u⁻¹(S^k) = ∂M iff u is nonconstant. Prove the forward
   direction, with ∂_ν u = λu on ∂M for λ = ⟨∂_ν u, u⟩ > 0, as
   `preimage_sphere_eq_boundary_of_freeBoundary`, for a compact connected manifold with boundary,
-  modelled on the half-space and carrying a C¹ metric, with ν the negative of Tau Ceti's
-  `TauCeti.inwardUnitNormal`. Route:
+  modelled on the half-space and carrying a C¹ metric, with ν Tau Ceti's
+  `TauCeti.outwardUnitNormal`. Route:
   - Δ|u|² = 2|du|² ≥ 0 and |u|² ≤ 1. So if |u|² = 1 at an interior point, the strong maximum
     principle (PDE §3.2, in charts) makes |u|² ≡ 1, hence |du|² = 0.
   - For nonconstant u, the Hopf boundary lemma (PDE §3.2, in boundary charts, using the interior
@@ -894,7 +937,7 @@ optimisation theorems and are not needed here.
 - RiemannianGeometry §§R5c and R5e: Schrödinger operators and weighted Steklov eigenvalues.
 - PDE §3.2: the strong maximum principle and the Hopf boundary lemma.
 - DifferentialGeometry §12.5: the outward normal and Green's formula.
-- Tau Ceti `TauCeti.inwardUnitNormal`, `TauCeti.Manifold.laplaceBeltrami`.
+- Tau Ceti `TauCeti.outwardUnitNormal`, `TauCeti.Manifold.laplaceBeltrami`.
 
 ## Layer 6: the harmonic map heat flow
 
@@ -1076,22 +1119,35 @@ Let (Ω, g) be a Riemannian n-manifold without boundary and T a complete ℝ-tre
   from Ω into any complete metric space X that is energy minimizing for compactly supported
   perturbations (2.3), regular points of maps into X being defined as above. That is, a regular
   point p has an open neighbourhood V on which u = ι ∘ f with f smooth and harmonic, and
-  ∫ φ e_ε(u) dµ → ∫ φ |df|² dµ for φ ≥ 0 supported in V. The route: f = ι⁻¹ ∘ u is continuous; a
-  competitor for f, clamped to the closure of the interval, composed with the extension of ι, which
-  exists because X is complete, is a competitor for u with no larger energy (1.2, the ι ∘ f
-  Check), so f minimizes the Dirichlet energy and is harmonic by Weyl's lemma; and for x in the
-  support of φ and small ε, e_ε(u)(x) = e_ε(f)(x). The route never uses that X is a tree. For an
-  ℝ-tree the statement covers almost every point: the singular set of a harmonic map into an
-  ℝ-tree has Hausdorff dimension at most n − 2 (cited below).
+  ∫ φ e_ε(u) dµ → ∫ φ |df|² dµ for φ ≥ 0 supported in V. The route:
+  - f = ι⁻¹ ∘ u is continuous, and on every relatively compact open U ⊆ V it has the energy of u
+    (1.2, the ι ∘ f Check), which is finite. So f lies in the Sobolev class W^(1,2)_loc(V; ℝ) and
+    E(f + tψ; U) = ½∫_U |∇f + t∇ψ|² dµ for ψ ∈ C_c^∞(U) (1.2, real-valued maps).
+  - f + tψ, clamped to the closure of the interval and composed with the extension of ι, which
+    exists because X is complete, is a competitor for u. Clamping is 1-Lipschitz, so its energy is
+    at most E(f + tψ; U) (1.2, the ι ∘ f Check). Minimality of u at t = 0 gives
+    ∫⟨∇f, ∇ψ⟩ dµ = 0 for every ψ ∈ C_c^∞(U).
+  - In a chart this says that f is a weak solution of the divergence-form equation
+    ∂_j(√(det g) g^(ij) ∂_i f) = 0, whose coefficients are smooth and uniformly elliptic on
+    relatively compact subdomains. So f is smooth (PDE §5.1) and Δ_g f = 0.
+  - For x in the support of φ and small ε, e_ε(u)(x) = e_ε(f)(x), and the density of f is |df|²
+    (1.2).
 
-Continuity of |∇u| with |∇u| = 0 on S(u), dim_H S(u) ≤ n − 2, and the ℤ/2 harmonic 1-form v on a
-closed oriented 3-manifold M attached to a π₁(M)-equivariant harmonic map u from its universal
-cover π : M̃ → M, with π*v = ∇u on R(u) for v extended by 0 over its zero locus (7.2), are cited
-(HWZ26 Remark 5.13, p. 19, and Theorem 5.15, p. 20; GS92 Theorem 6.4, p. 225). GS92 §6,
-p. 225, defines regular points of maps into complexes with flats in place of geodesics.
+  The route never uses that X is a tree. For an ℝ-tree the statement covers almost every point:
+  the singular set of a harmonic map into an ℝ-tree has Hausdorff dimension at most n − 2 (cited
+  below).
 
-*Needs:* 1.2, 2.3, 7.1, 7.2; ContinuumRandomTrees §§1.1 and 1.4; Tau Ceti `TauCeti.IsGeodesicSpace`,
-`TauCeti.LambdaMetric.IsTree`, `TauCeti.Manifold.laplaceBeltrami`, `TauCeti.Manifold.mgradient`.
+Continuity of |∇u| with |∇u| = 0 on S(u) (HWZ26 Remark 5.13, p. 19), dim_H S(u) ≤ n − 2 (HWZ26
+Theorem 5.8, p. 18; GS92 Theorem 6.4, p. 225, is the case of locally finite trees, as minimizing
+maps into F-connected complexes), and the ℤ/2 harmonic 1-form v on a closed oriented
+3-manifold M attached to a π₁(M)-equivariant harmonic map u from its universal cover π : M̃ → M,
+with π*v = ∇u on R(u) for v extended by 0 over its zero locus (7.2) (HWZ26 Theorem 5.15, p. 20),
+are cited. GS92 §6, p. 225, defines regular points of maps into complexes with flats in place of
+geodesics.
+
+*Needs:* 1.2, 2.3, 7.1, 7.2; ContinuumRandomTrees §§1.1 and 1.4; SobolevMapsBetweenManifolds §4.1;
+PDE §5.1; Tau Ceti `TauCeti.IsGeodesicSpace`, `TauCeti.LambdaMetric.IsTree`,
+`TauCeti.Manifold.laplaceBeltrami`, `TauCeti.Manifold.mgradient`.
 
 - R(u ∘ ψ) = ψ⁻¹(R(u)) for diffeomorphisms ψ of Ω, and R(φ ∘ u) = R(u) for isometries φ of T.
 
@@ -1123,6 +1179,8 @@ p. 225, defines regular points of maps into complexes with flats in place of geo
 
 - RiemannianGeometry §R4.6: injectivity radius.
 - ContinuumRandomTrees §§1.1 and 1.4: real trees and their segments, and real trees as Λ-trees.
+- SobolevMapsBetweenManifolds §4.1 and PDE §5.1: the Sobolev class of the factor f and interior
+  regularity of weak solutions of Δ_g f = 0, for the route of 7.3.
 - Tau Ceti `TauCeti.SmoothForm.codifferential`, `TauCeti.SmoothForm.exists_local_harmonic_primitive`,
   `TauCeti.FlatKleinBottle`, `TauCeti.Manifold.injectivityRadiusAt`, `TauCeti.LambdaMetric.IsTree`,
   `TauCeti.Manifold.mgradient`.
@@ -1172,16 +1230,16 @@ harmonic maps u ∈ W^(1,2)(Σ, K) of a compact Riemann surface Σ, possibly wit
 compact subset K of a manifold, through the first variation along a retraction with test functions
 supported in the interior of Σ; and the Hopf differential ⟨u_z, u_z⟩ dz² of a harmonic map. For a
 compact target N ⊂ ℝ^L with the induced metric, its weakly harmonic maps are those of 2.2 on the
-interior of Σ with any conformal metric, and its Hopf differential is 3.1's Φ(u). Its §2.4 (v),
-that a smooth weakly conformal harmonic map is constant or a branched minimal immersion, is 3.4's
-statement on the interior of a connected Σ. The general definitions are 2.2, 3.1 and 3.4; that
-roadmap's are their bordered, finite-energy form.
+interior of Σ with any conformal metric, and its Hopf differential is 3.1's Φ(u).
+MinimalSurfacesInThreeManifolds §2.4 (v), that a smooth weakly conformal harmonic map is constant
+or a branched minimal immersion, is 3.4's statement on the interior of a connected Σ. The general
+definitions are 2.2, 3.1 and 3.4; that roadmap's are their bordered, finite-energy form.
 
 **Cited, not redefined.**
 
 - Branched minimal immersions into targets of dimension m ≥ 3, with branch orders and the
   equivariant form: RiemannianGeometry/MinimalSurfaces §6.3b. The second variation of area, area
-  index and area stability: §6.3c and §6.3d.
+  index and area stability: RiemannianGeometry/MinimalSurfaces §§6.3c and 6.3d.
 - Area of Lipschitz spanning disks: Poincare3D §9.2. Branched minimal spheres in surfaces:
   Poincare3D §9.5. Area and energy of maps from Euclidean domains: Tau Ceti
   `TauCeti.parametricAreaOn` and `TauCeti.mapDirichletEnergyOn`, kept as agreement Checks.
@@ -1189,7 +1247,8 @@ roadmap's are their bordered, finite-energy form.
   §5.1. 6.1 is its fixed-metric case.
 - Schrödinger operators and weighted Steklov eigenvalues: RiemannianGeometry §§R5c and R5e, used
   unchanged.
-- The strong maximum principle and the Hopf boundary lemma: PDE §3.2.
+- The strong maximum principle and the Hopf boundary lemma: PDE §3.2. Interior regularity of weak
+  solutions: PDE §5.1.
 - Sobolev maps between manifolds and the properties of the nearest-point retraction:
   SobolevMapsBetweenManifolds.
 - Quadratic differentials, markings, Teichmüller space and uniformization: TeichmullerGeometry.
@@ -1199,7 +1258,7 @@ roadmap's are their bordered, finite-energy form.
   CATZeroSpacesPartII §3.4 proves, through angles, that real trees are CAT(κ) for every κ, which
   contains the case of trees at κ = 0.
 - The nearest-point retraction onto a submanifold of ℝ^L: RiemannianGeometry §R6.
-- The round metric of the unit sphere, covariant accelerations and the inward unit normal: Tau
+- The round metric of the unit sphere, covariant accelerations and the outward unit normal: Tau
   Ceti.
 
 **Outside this roadmap.**
@@ -1257,13 +1316,16 @@ roadmap's are their bordered, finite-energy form.
   tension field (2.1).
 - `TauCeti.sphereRoundMetric`: the round metric of the unit sphere, induced from the ambient inner
   product (2.1).
-- `TauCeti.inwardUnitNormal`: the inward unit normal at boundary points (5.1).
+- `TauCeti.outwardUnitNormal`: the outward unit normal at boundary points (5.1).
 - `TauCeti.LambdaMetric`, `TauCeti.LambdaMetric.IsTree`, `TauCeti.LambdaMetric.IsTree.four_point`:
   Λ-trees at Λ = ℝ as ℝ-trees, and their four-point inequality (Conventions, 2.3, 2.4, 7.3).
 - `CovariantDerivative.sectionalCurvature`: the curvature term of 4.1 and 4.2.
 - `TauCeti.Manifold.riemannianExp`, `TauCeti.Manifold.expDomain`,
   `TauCeti.Manifold.injectivityRadiusAt`: the exponential map (1.2) and injectivity radius (7.2).
 - `TauCeti.flowOf`: flows of vector fields (1.2).
+- `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le`: weak
+  directional derivatives from L²-bounded difference quotients on an open subset of a
+  finite-dimensional space, for real functions of finite energy (1.2).
 - `TauCeti.UniversalCover`, `TauCeti.UniversalCover.isQuotientCoveringMap`,
   `TauCeti.UniversalCover.isLocalRiemannianIsometry_proj`,
   `Bundle.ContMDiffRiemannianMetric.universalCover`, `TauCeti.UniversalCover.loopDeckHom`,
@@ -1284,6 +1346,8 @@ roadmap's are their bordered, finite-energy form.
   N and the Lipschitz bound), §10.1
   (W^(1,p)_ι(M, N) and tangency) and §10.4 (comparison of extrinsic and intrinsic classes): Sobolev
   maps in 1.1, 2.2, 4.1 and 6.2.
+- §2.3 (local mollification) and §4.1 with F = ℝ: real functions of finite energy are Sobolev,
+  with density |∇f|² (1.2), and the factor of 7.3.
 
 ### From TauCetiRoadmap.RiemannianGeometry
 
@@ -1312,8 +1376,10 @@ roadmap's are their bordered, finite-energy form.
 
 ### From TauCetiRoadmap.TeichmullerGeometry
 
-- §0.1 (K_X and H⁰(X, K_X^⊗2)), §0.4 (markings), §1.2 (Teichmüller space as the marked quotient)
-  and §4.5 (uniformization): 3.1, 3.3.
+- §0.1 (on a closed curve X, the canonical bundle K_X, its tensor powers and the holomorphic
+  quadratic differentials H⁰(X, K_X^⊗2), identified there from ComplexKahlerGeometry K4), §0.4
+  (markings), §1.2 (Teichmüller space as the marked quotient) and §4.5 (uniformization): 3.1,
+  3.3.
 
 ### From TauCetiRoadmap.PseudoholomorphicCurveAnalysis
 
@@ -1329,6 +1395,8 @@ roadmap's are their bordered, finite-energy form.
 ### From TauCetiRoadmap.PDE
 
 - §3.2 (strong maximum principle and Hopf boundary lemma): 5.1.
+- §5.1 (interior regularity of weak solutions of divergence-form equations; smooth coefficients
+  give smooth solutions): the factor f of 7.3, and the Checks of 2.3 on real-valued maps.
 
 ### From TauCetiRoadmap.SingularRicciFlows
 
