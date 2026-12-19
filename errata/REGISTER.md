@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15702 mistakes recorded on the board: 8824 misprints, 4136 errors, 2220 gaps, 522 unparsed bullets.
+15703 mistakes recorded on the board: 8824 misprints, 4136 errors, 2221 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11542,6 +11542,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §5.1, p. 16 (the display defining finite energy): the source says the test functions are compactly supported smooth functions on M; it should be on Ω, the domain of the map; affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
 - **Misprint** at §5.1, p. 17: the source says harmonic maps are introduced for maps into ℝ; it should be maps into X; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
 - **Misprint** at §5.1, p. 17: the source says a map in the local Sobolev class with values in ℝ is called harmonic; it should be with values in the metric space X; affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
+- **Gap** at §5.1, p. 17 (directional energies): the source says the weak limit of the directional difference quotients exists by Korevaar–Schoen, naming no theorem; it should be give the theorem's number in that paper; affects nothing. Found by HarmonicMapsDictionary (#39372 at d1e535c, 2026-12-19, claude fable).
 - **Misprint** at §5.1, p. 17 (the definition of harmonic): the source says a map in the local Sobolev class with values in ℝ is called harmonic; it should be with values in X; affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
 - **Misprint** at §5.1, p. 17 (the sentence defining harmonic maps): the source says a map in the local Sobolev space of real-valued functions; it should be the local Sobolev space of maps into X; affects nothing. Found by HarmonicMapsDictionary (#39372 at f6509e9, 2026-12-19, claude fable).
 - **Misprint** at §5.1, the display after (16), p. 16: the source says the test functions of the supremum are smooth compactly supported functions on M; it should be on Ω, the domain of the map; affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
