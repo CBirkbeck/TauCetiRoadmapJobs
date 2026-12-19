@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ModularRepresentationSemisimplification"
+
+[[source]]
+id = "EO"
+authors = "Pavel Etingof, Victor Ostrik"
+title = "On semisimplification of tensor categories"
+year = 2018
+arxiv = "1801.04409v4"
+locator_scheme = "theorem"
+locator = "Theorem 4.2"
+url = "https://arxiv.org/abs/1801.04409v4"
+fetched_from = "https://arxiv.org/pdf/1801.04409v4"
+fetched_at = "2026-12-19T07:07:54Z"
+sha256 = "db61d011e3775aca54c0cc5b4f74b48d028227bf952482c6ff47f98492ee5d3f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v4"
+cited_for = ["1.2"]
+
+[[source]]
+id = "O"
+authors = "Victor Ostrik"
+title = "On symmetric fusion categories in positive characteristic"
+year = 2015
+arxiv = "1503.01492v1"
+locator_scheme = "theorem"
+locator = "Proposition 3.3"
+url = "https://arxiv.org/abs/1503.01492v1"
+fetched_from = "https://arxiv.org/pdf/1503.01492v1"
+fetched_at = "2026-12-19T07:08:00Z"
+sha256 = "403b75a7ebc9362d099f86694f54267d668a3ab7d657909396108c5f7b29da5d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v1"
+cited_for = ["2.1"]
+
+[[source]]
+id = "Ha"
+authors = "Nate Harman"
+title = "Deligne categories as limits in rank and characteristic"
+year = 2016
+arxiv = "1601.03426v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1601.03426v2"
+fetched_from = "https://arxiv.org/pdf/1601.03426v2"
+fetched_at = "2026-12-19T07:08:06Z"
+sha256 = "25374dcc687adaae24451cf0b72812b7e8e62233fafbe6abb9da16c1e6b24d0b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v2"
+cited_for = ["4.1"]
