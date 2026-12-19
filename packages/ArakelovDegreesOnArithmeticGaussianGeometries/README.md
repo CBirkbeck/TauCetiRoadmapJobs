@@ -102,14 +102,14 @@ Route:
 **Checks.**
 
 - *s = 0.* Both sides of (b) reduce to ldef_r(t, S): ldef_r(0, ·) = rel_T(r(0), 0) = 0 because r(0) = 0, and ker 0 is everything.
-- *The correction term.* Let A = ℤ and K = ℚ, let T satisfy the scalar condition at a prime ℓ, and take t = diag(1, ℓ), s = (1 0) and S = W². Then:
+- *The correction term.* Let A = ℤ and K = ℚ, let M have mass 1, so that r(W) = o and r(W²) = o² (ArithmeticGaussianGeometries §2.1(d)), let T satisfy the scalar condition at a prime ℓ, and take t = diag(1, ℓ), s = (1 0) and S = W². Then:
   - st = (1 0), and ldef_r(st, W²) = rel(o, o) = 0;
   - ldef_r(s, tW²) = ldef_r((1 0), W²) = 0;
   - ldef_r(t, W²) = rel(o², o ⊕ ℓ·o) = 1 (LatticeSystemsWithRealScalingAndPlaces §7.2);
   - S ∩ ker(st) = 0 ⊕ W, and ldef_r(t, 0 ⊕ W) = rel(0 ⊕ o, 0 ⊕ ℓ·o) = 1.
 
-  So (b) reads 0 + 1 = 0 + 1, while subadditivity alone gives the strict 0 < 1.
-- *Scalars.* Under a v-scalar condition with A = ℤ and K a ℚ-algebra, take s = (q) and t = (q′) in one coordinate. Both sides of (b) are (v(q) + v(q′))·rank(S) (ArithmeticGaussianGeometriesPartII §3.2(e)), and the kernel term vanishes since S ∩ ker(qq′) = 0.
+  So (b) reads 0 + 1 = 0 + 1, while subadditivity alone gives the strict 0 < 1. The mass matters: at mass 0 every r(S) is pure of local rank rank(S) = 0 by (R1), hence r(S) = 0 (as r(0) = 0 in ArithmeticGaussianGeometries §2.1(a)), all four terms are 0, and (b) reads 0 + 0 = 0 + 0.
+- *Scalars.* Let M have mass 1 and T satisfy a v-scalar condition, with A = ℤ and K a ℚ-algebra, and take s = (q) and t = (q′) in one coordinate, for nonzero integers q and q′. Both sides of (b) are (v(q) + v(q′))·rank(S) (ArithmeticGaussianGeometriesPartII §3.2(e), under the mass 1 of that layer), and the kernel term vanishes since S ∩ ker(qq′) = 0.
 
 1.1 holds for M of every mass: its route uses (R4), axiom (iii), the rank–nullity identity in T and the kernel law, and none of them involves the mass. (A saturated realisation exists only when the mass is at most 1, by ArithmeticGaussianGeometries §2.1(e).)
 
@@ -196,7 +196,7 @@ Route: each claim holds prime by prime by 1.1–1.3 and ArithmeticGaussianGeomet
 
 ### Examples
 
-The scalar ℓ under the scalar condition at ℓ, whose defect on S is rank(S). The matrices diag(1, ℓ) and (1 0), where the kernel term of the cocycle identity is 1. The pair W ⊕ 0 and (1, ℓ)·W, whose join defect is log ℓ. The line (q, 1)·W, whose projection has global defect log abs(q).
+The scalar ℓ under the scalar condition at ℓ, whose defect on S is rank(S). The matrices diag(1, ℓ) and (1 0) at mass 1, where the kernel term of the cocycle identity is 1. The pair W ⊕ 0 and (1, ℓ)·W, whose join defect is log ℓ. The line (q, 1)·W, whose projection has global defect log abs(q).
 
 ### Dependencies
 
