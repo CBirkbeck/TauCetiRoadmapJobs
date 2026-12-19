@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurveModularity~18",
+  "head": "3f5f37d8f9392cdefc06fba0883bc67a75f80fe0",
+  "pr": 7218,
+  "folder": "EllipticCurveModularity",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 688 changed lines since f50dae0. Both findings and the five small corrections of the previous review are repaired at this head. Recomputed Layer R29.7: subgroup enumerations in GL2(F3) (55) and GL2(F5) (466) for R29.7.2 and its Checks, the discriminant identity, quartic invariants and rational points of R29.7.4, the s^2 values and the eleven-monomial Check of R29.7.5, the seven j-invariants against the relations of R29.1 and the relation at 3, the two Skinner-Wiles curves of R29.7.7. Seeded sample: Hauptmodul relations (Barrios Thm 2.3) and the 15-isogeny boundary (DDT p. 102) read against the texts; the other seeded targets lie in untouched, unaffected text. Supplier sections reread: NeronModels 1.3, 1.5; ClassicalSerreModularity I.1; ModularCurvesPartII 9.7; all 20 citation rows resolved. Suggested.lean elaborates with 16 sorry warnings only; #check of the new declarations matches the README; one-tactic probe closes none. depcheck 0 problems; sections 0 findings; all automatic checks passed. One small correction (supplier contracts omit NeronModels 1.3 and 1.5) and two format notes on untouched text. Serre-Tate 1968 and five background sources not readable; the flhs, cdt, bcdt, elkies, zywina and skinner-wiles locators rest on the previous round's reading of unchanged passages.",
+  "text": "1857f1a93fcac2e8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3f5f37d8f9392cdefc06fba0883bc67a75f80fe0",
+   "head": "10f9e0ba299c2ef3ee2c838e268ce4bf8d0ccd4f",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "EllipticCurveModularity"
+   ],
+   "corrections": true
+  }
+ }
+}
