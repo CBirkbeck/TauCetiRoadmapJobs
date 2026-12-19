@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "HeightsOfFilteredBinaryFormsPartII"
+
+[[source]]
+id = "AAC26"
+authors = "Levent Alpöge; Andrew V. Sutherland (readable edition)"
+title = "Readable edition of the Alpöge–Anonymous–Claude Lean proofs, project 11-abc-roth-subspace-class-groups"
+year = 2026
+locator_scheme = "section"
+locator = "projects/11-abc-roth-subspace-class-groups/src/P/: files in Framework/ArakelovDegreeBounds/MapDegreeDefects, Framework/ArakelovDegreeBounds/FiltrationHeights, Framework/ArakelovDegreeBounds/BoundedStepFiltrations, Framework/PointHyperplaneModels/ModelAxioms, LocalDegreesAtPrimes/PrimeWeightedDegrees and GaussianGeometryEstimates/BoundedFiltrationIntegrals; the file names are given at each target of the brief and will be given at each section of the README"
+version_note = "Machine-written Lean 4 development over Mathlib, unrefereed, not a pinned library: GitHub repository AndrewVSutherland/alpoge-anon-claude at commit 91ea0fd (still the head on 2026-12-19), Apache-2.0 (NOTICE: original release Levent Alpöge, readable edition Andrew V. Sutherland). Same work and key as in HeightsOfFilteredBinaryForms, ArakelovDegreesOnArithmeticGaussianGeometriesPartII and the rest of the family. Fetched file: MapDegreeDefects/ScalarColumnImage.lean, which states the ten estimates; the other 31 cited files were read through the service at the same commit (ModelAxioms/DistLeMeasure.lean from its GitHub blob page). No identifier or line of it is reused. Cited for definitions and proof routes."
+url = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/ArakelovDegreeBounds/MapDegreeDefects/ScalarColumnImage.lean"
+fetched_from = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/ArakelovDegreeBounds/MapDegreeDefects/ScalarColumnImage.lean"
+fetched_at = "2026-12-19T05:00:19Z"
+sha256 = "2ac6c193ea36ca5d7839a0d954538d0f373828bc1ca02c177dc35ccfe634ef5a"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["6", "7", "8", "9", "10", "11"]
