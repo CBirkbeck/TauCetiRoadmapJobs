@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BMWAlgebras"
+
+[[source]]
+id = "LehrerZhang2017"
+authors = "Gustav Lehrer, Ruibin Zhang"
+title = "Invariants of the special orthogonal group and an enhanced Brauer category"
+year = 2016
+arxiv = "1612.03998v1"
+locator_scheme = "section"
+locator = "§5"
+url = "https://arxiv.org/abs/1612.03998v1"
+fetched_from = "https://arxiv.org/pdf/1612.03998v1"
+fetched_at = "2026-12-19T04:41:25Z"
+sha256 = "9ef44069406e6e818525f1674f210822c3e0aed153e873b378f94c2819f23cc6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v1"
+cited_for = ["Scope"]
