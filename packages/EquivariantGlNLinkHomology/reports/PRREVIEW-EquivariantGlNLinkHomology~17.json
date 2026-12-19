@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantGlNLinkHomology~17",
+  "head": "e2a5444421a1bc4b40d16fc560b5aa9eabe7a089",
+  "pr": 7172,
+  "folder": "EquivariantGlNLinkHomology",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 3 changed lines since 99921d7. Checked the rewritten clause of the triply graded item of the Outside list against SoergelBimodules Layer 6 at this head (HH of k[x], the unknot from sigma_1 and its inverse recomputed), against Lewark Theorems 1-4 (arXiv:1310.3100v3, read) and against every Lewark and Soergel mention in the README; depcheck 0 problems; automatic checks rerun (outside-folder set aside: SoergelBimodules is the pull request's own folder); Suggested.lean elaborates with sorry warnings only. The seeded sample lies in untouched, unaffected text. One small correction (the reason covers the Soergel construction only) and one format note (Downstream consumers lacks SoergelBimodules), both standing from the previous review of the same head.",
+  "text": "4f84476dcf95d93e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e2a5444421a1bc4b40d16fc560b5aa9eabe7a089",
+   "head": "310d3909f2305d2348b055914b3ed3ca90546a62",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "EquivariantGlNLinkHomology"
+   ],
+   "corrections": true,
+   "onto": "8cb515e036d46b23698f4975da85695f9be52c3a"
+  }
+ }
+}
