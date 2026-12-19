@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TannakaDualityForStacks~5",
+  "head": "73338cf2f205e027d12759ece7b8e6e78f84c474",
+  "pr": 7182,
+  "folder": "TannakaDualityForStacks",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 4 changed lines since ffcffb8: the supplier-contract clause for SchemeAndStackFoundations §5.7 (previous C01, repaired; §5.7 opened at this head and compared with the Check of §0.4) and core = true in metadata.toml (right for math.AG). Previous N01 and N02 unchanged, written again as format notes. Dependency check 0 problems; Suggested.lean elaborates with five sorry warnings only; the section check's eleven UNRESOLVED lines for QuasicoherentSheavesOnPrestacks set aside as a false positive (new roadmap of an open pull request earlier in the merge order, sections present at its head). Title and description read against the head; no seeded-sample target falls in the changed lines.",
+  "text": "df50112f8685a5b5",
+  "supplier_gaps": "add"
+ }
+}
