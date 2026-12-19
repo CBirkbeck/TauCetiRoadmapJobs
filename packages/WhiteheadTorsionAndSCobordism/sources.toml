@@ -35,3 +35,20 @@ status = "certified"
 accessed = "2026-12-18"
 version_note = "arXiv v2"
 cited_for = ["5.4"]
+
+[[source]]
+id = "AlperinDennisOliverStein1987"
+authors = "Roger C. Alperin; R. Keith Dennis; Robert Oliver; Michael R. Stein"
+title = "SK1 of finite abelian groups, II"
+year = 1987
+venue = "Inventiones Mathematicae 87"
+locator_scheme = "theorem"
+locator = "Theorem 5.5, p. 293"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0087/LOG_0015.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0087/LOG_0015.pdf"
+fetched_at = "2026-12-19T01:50:56Z"
+sha256 = "8e5154cff14581cce2e230740cc561adba0ba26af03ab98e164c449935d1782c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["5.5"]
