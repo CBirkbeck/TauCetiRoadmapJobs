@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ShalikaModelsAndPadicLFunctions~2",
+  "head": "897992e8a21fcbac975babdd6d4b6f1faf5ddb0d",
+  "pr": 7238,
+  "folder": "ShalikaModelsAndPadicLFunctions",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full re-review. All 12 sampled sections checked against the texts of BDW (arXiv v6), DJR, GR, BDGJW, Jiang-Sun-Tian and Geng: 58 locators, all at the cited number. Previous findings R01-R04, C01-C06, N01-N03 repaired; one uncited base-change input remains in the new Galois paragraph of 2.5 (R01, P2). 49 supplier section ids resolved on main. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no message. One TeX form hit (N01). FJ and JS not readable; checked through restatements.",
+  "text": "07ad9faac8089660",
+  "supplier_gaps": "add"
+ }
+}
