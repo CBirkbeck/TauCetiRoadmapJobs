@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchurWeyl~38",
+  "head": "35d3e4ed13aa7c369db06c0eae5fc916499e4ae2",
+  "pr": 7178,
+  "folder": "RepresentationTheory/SchurWeyl",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 330 changed lines since cdc0e2a. Previous R01 and C01-C03, N01-N02 repaired at this head (quoted); C04 stays as an untouched-text correction. Checked: the 12 Tau Ceti declarations the repair cites, at the pin; the restored loop-identity Check recomputed; 5 source locators in Doty-Hu and Dipper-Doty-Hu; Suggested.lean elaborates (57 sorry warnings, no error); depcheck 0 problems; record comparison with the merge base; seeded sample sections 9.1, 9.2, 9.5 fall in the change; automatic checks all passed, the inherited-gap token set aside as naming another roadmap's gap.",
+  "text": "28660730446b8e4a",
+  "supplier_gaps": "add"
+ }
+}
