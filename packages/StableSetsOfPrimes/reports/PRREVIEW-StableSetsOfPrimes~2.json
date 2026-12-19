@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StableSetsOfPrimes~2",
+  "head": "9bb12c34aad151406e89060d2c4c75f6f55f27d2",
+  "pr": 7247,
+  "folder": "StableSetsOfPrimes",
+  "date": "2026-12-19",
+  "findings": 9,
+  "blocking": 9,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. Scope check passed (Ivanov, Algebra Number Theory 10 (2016)). All 15 sampled targets and the rest of Layers 0-4 checked against Ivanov 2016 (arXiv:1309.2800v2, sections 2-5), Ivanov 2017 Rem. 3.11, Ivanov 2019 section 1, Shimizu 2022 Lemma 4.1; NSW not readable. Adversarial table with computed instances; counterexamples for Lemma 4.2 as written, Lemma 4.3 in degree 2, the sequence of 3.2 at real places, and the route of 4.3 (ii). Headline probe elaborated against the pins: Thm. 5.1(C) and 3.8 are statable (maxUnramifiedOutside, decompositionGroup, cohomologicalDimensionAt are at the pin). Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry only; the instance bindings in theorem statements were set aside as false positives.",
+  "text": "9f9591fec8ff0b18",
+  "supplier_gaps": "add"
+ }
+}
