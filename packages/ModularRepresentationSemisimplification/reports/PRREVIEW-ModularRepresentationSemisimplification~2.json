@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularRepresentationSemisimplification~2",
+  "head": "2c34eba22e095d144fe34f485f1de68428b4ffc3",
+  "pr": 7046,
+  "folder": "ModularRepresentationSemisimplification",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous R01 repaired, R02 and R03 repaired in part (remaining parts are C01 and R01). All 13 sampled targets checked against arXiv:1801.04409v4 §4, arXiv:1503.01492 §3 and §4.3, arXiv:1601.03426 Thm 1.1; Alperin and Green 1959 not readable. Nine cross-roadmap citations resolved on main and at the open heads of the three supplier pull requests. Suggested.lean elaborates (five sorry warnings); one-tactic probes close none of the five theorems; a scratch statement of the negligibility target of 1.1 elaborates. Dependency check: 0 problems. Automatic checks: two flagged, one a format note, one set aside as a false positive.",
+  "text": "1d6b2c8854a70ce6",
+  "supplier_gaps": "add"
+ }
+}
