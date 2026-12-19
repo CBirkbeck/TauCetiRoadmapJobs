@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicAlgebraicGroups~73",
+  "head": "b15fccd161b2c20f9cb339c30e94ba5ff21de092",
+  "pr": 7167,
+  "folder": "AdelicAlgebraicGroups",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 76264a5. Checked the pull request's title and description sentence by sentence against this head (AnalyticNumberTheoryPartII §§5.3j, 5.21j, 5.11; OrbitMeasuresOnAdelicGroups 3.4a and normOne_ideleClass_volume; ArithmeticGaloisRepresentations §2.7; GlobalFields §4.3; GrossZagierAndArithmeticHeights conventions; AL.1): none contradicted; one small correction for what the description leaves out about §0.4. Re-read §0.4 against its supplier §5.3j, which changed since. Seeded sample: only §0.4 meets the change, no passage changed since 76264a5. Automatic checks all passed; depcheck 0 problems; sections 0 findings; Suggested.lean elaborates with 19 sorry warnings only.",
+  "text": "234c92fa410082fb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b15fccd161b2c20f9cb339c30e94ba5ff21de092",
+   "head": "1919d7b7a4154bfe96a4642cf5a129539cd95afb",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "AdelicAlgebraicGroups"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "aacd03285ef1011f",
+   "to": "234c92fa410082fb"
+  }
+ }
+}
