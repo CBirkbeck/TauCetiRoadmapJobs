@@ -1,0 +1,35 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AbsoluteRetractsAndExtensors"
+
+[[source]]
+id = "Hanner51"
+authors = "Olof Hanner"
+title = "Some theorems on absolute neighborhood retracts"
+year = 1951
+venue = "Arkiv för Matematik 1"
+doi = "10.1007/BF02591376"
+locator_scheme = "theorem"
+locator = "Theorems 3.3 and 7.2"
+url = "https://doi.org/10.1007/BF02591376"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.1", "3.2"]
+
+[[source]]
+id = "Warner22"
+authors = "Garth Warner"
+title = "Topics in Topology and Homotopy Theory"
+year = 2020
+arxiv = "2007.02467v2"
+locator_scheme = "section"
+locator = "§6, p. 6-13"
+url = "https://arxiv.org/abs/2007.02467v2"
+fetched_from = "https://arxiv.org/pdf/2007.02467v2"
+fetched_at = "2026-12-19T11:47:18Z"
+sha256 = "3f187c7e1996e00f62788bcdc2b426a4eb3eb892b3bbad362e372cffbbced893"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v2"
+cited_for = ["1.4"]
