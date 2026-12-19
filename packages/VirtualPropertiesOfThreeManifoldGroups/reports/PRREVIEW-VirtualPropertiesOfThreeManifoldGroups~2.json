@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-VirtualPropertiesOfThreeManifoldGroups~2",
+  "head": "3c96dac5d33a914e361b2ef0076f7f898a67c0a5",
+  "pr": 7251,
+  "folder": "VirtualPropertiesOfThreeManifoldGroups",
+  "date": "2026-12-19",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 5,
+  "notes": "Full review. Scope passes (Doc. Math. 18, Amer. J. Math. 143, Pacific J. Math. 244, Geom. Topol. 23, AGT 10 confirmed through Crossref). All 15 seeded targets checked against cached Agol, MMP, GM21, Cooper-Futer, HW14, Hruska, AFW, Hatcher and Morgan-Tian texts; about 100 supplier section citations resolved at the open heads or on main. Suggested.lean elaborates with sorry warnings only; binders checked with #check; manifold-form Q15/Q17 probes elaborate; one-tactic probes leave goals open. Dependency check: 0 problems. Gate rerun: TeX hits from a wrapped code span, a cross-roadmap import, and three checks set aside as false positives (supplier names, 'stand-in' describing a supplier's carrier, order file). Findings: HW14 Thm 7.10 double ownership with RHGDF 12.1; GF=RQC double plan with SSHTM 11.7; root-level Subgroup.IsSeparable collides with RFSS Suggested.lean; manifold forms of Thurston Q15/Q17 statable but absent.",
+  "text": "df5781aa3217f941",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Hruska–Wise's relative cocompactness theorem (HW14, Theorem 7.10) is planned twice: in §7.1 here and in RelativelyHyperbolicGroupsAndDehnFilling §12.1",
+    "where": "RelativelyHyperbolicGroupsAndDehnFilling §12.1 states HW14 Theorem 7.10 (1) with the hemiwallspaces `C*(P)`",
+    "raised": "PRREVIEW-VirtualPropertiesOfThreeManifoldGroups~2"
+   },
+   {
+    "id": "D02",
+    "severity": "P2",
+    "title": "\"Geometrically finite equals relatively quasiconvex\" (§2.2) is already needed, and proved inside a route, by SurfaceSubgroupsOfHyperbolicThreeManifolds §11.7, which this roadmap depends on",
+    "where": "GeometricallyFiniteKleinianGroups §5.4 states geometrically finite ⇔ relatively quasiconvex; SurfaceSubgroupsOfHyperbolicThreeManifolds §11.7 cites it",
+    "raised": "PRREVIEW-VirtualPropertiesOfThreeManifoldGroups~2"
+   }
+  ]
+ }
+}
