@@ -9,9 +9,9 @@ The headline theorems:
 - *A generating relative minimum.* Let K be a number field of degree n, w₀ an infinite place defined by an embedding φ, and k a subfield of K with φ(k) not real unless w₀ is real. Then K = k(α) for a relative minimum α with h(α) ≤ 1 + log abs(disc K)/(2n). In particular a field containing a square root of −1 is generated over it by such an α.
 - *Torsion from fields unramified outside m.* For every number field K and l ≥ 1, the number of classes c of K with c^l = 1 is at most l^l times the number of fields of degree at most l·[K:ℚ] inside A that are unramified outside l·abs(disc K).
 - *Fields unramified outside m.* Assume 𝒮. For all naturals d, n, m with n, m ≥ 1, at most A(d, n)·m^(1/n) number fields K ⊆ A of degree at most d are unramified outside m, where A(d, n) is a tower of four exponentials of base 2 with (n+1)^(2^((d+40)²)) on top.
-- *Torsion and discriminants.* Assume 𝒮. For every number field K of degree at most d and l, n ≥ 1, #Cl(K)[l] ≤ B(d, l, n)·abs(disc K)^(1/n); and at most A(d, n)·X^(1/a+1/n) fields of degree at most d with abs(disc K) ≤ X satisfy Malle's condition Ind(a).
+- *Torsion and discriminants.* Assume 𝒮. For every number field K of degree at most d and l, n ≥ 1, #Cl(K)[l] ≤ B(d, l, n)·abs(disc K)^(1/n); and, for a ≥ 1 and every real X ≥ 1, at most A(d, n)·X^(1/a+1/n) fields of degree at most d with abs(disc K) ≤ X satisfy Malle's condition Ind(a).
 
-How it sits in Tau Ceti. The base supplies the counted objects (embedded fields, the index on embeddings, the sets U(d, m), the constants), the vocabulary of step-normalised places, sizes, tangent spaces to relations and the log tangent norm, growth scales, the proposition 𝒮 and the count of rigid points. ArithmeticStatisticsPartIV supplies the torsion counts of class groups and ArithmeticStatisticsPartI the embedded fields. Mathlib supplies dual numbers, differents, inertia groups and Frobenius elements, Minkowski's theorem and Chebyshev's bound; Tau Ceti supplies absolute heights, root discriminants in towers and the wild bound for the exponent of the different.
+How it sits in Tau Ceti. The base supplies the counted objects (embedded fields, the index on embeddings, the sets U(d, m), the constants), the vocabulary of step-normalised places, sizes, tangent spaces to relations and the log tangent norm, growth scales, the proposition 𝒮 and the count of rigid points. ArithmeticStatisticsPartIV supplies the torsion counts of class groups and ArithmeticStatisticsPartI the embedded fields. Mathlib supplies dual numbers, differents, inertia groups and Frobenius elements, Minkowski's theorem and Chebyshev's bound; Tau Ceti supplies absolute heights, root discriminants in towers, the wild bound for the exponent of the different and the ramification of an l-th root of a unit.
 
 ## How to read the build
 
@@ -160,7 +160,7 @@ Route.
 - For Q = Σ_l q_l·X^l put λ(Q) = Q(y) + Σ_(l≤N) (y′_l − y^l)·q_l. It is F[ϑ]-linear, pos(λ(Q)) = pos(Q(y)), and λ(∏_(i∈I) [a_i]_c·p_i) is the entry of y′·M at the column I, as that product has degree at most N.
 - The positions of the entries of y′·M are the ∏_(i∈I) a_i·pos(p_i(y)) and the y^l/y^(l₀), all of absolute value at most 1; so a = 1 is allowed in the definition of a slow set, and [1]_c = 1.
 
-*Needs:* §§7.3 and 7.5.
+*Needs:* §§7.2, 7.3 and 7.5.
 
 **Checks.**
 
@@ -210,7 +210,7 @@ Route.
 - For ζ ∈ F^ι and η ∈ F the matrix M(ζ, η) of 7.6 for the p_i = ψ(P_i) is ψ(M) with the column I multiplied by [∏_(i∈I) ζ_i]_c and the unit columns by [η]_c; by 7.2(i) its minor at κ is [τ]_c·ψ(Δ_κ), where τ ∈ F, a product of powers of η and the ζ_i, depends only on the class of κ.
 - If a brings the positions of all these minors to absolute value at most 1, then a·τ does so for the ψ(Δ_κ′) of one class, and 7.8 gives |vel([a·τ]_c·ψ(Δ_κ))|_w ≤ exp(2^(3b)·arch_w)·r. So the minors of M(ζ, η) are slow, and 7.6 gives the slow evaluation, as (N+1)^(arch_w)·exp(2^(3b)·arch_w) ≤ exp(2^(4b)·arch_w).
 
-*Needs:* §§7.2, 7.4, 7.6 and 7.8.
+*Needs:* §§7.2, 7.3, 7.4, 7.6 and 7.8.
 
 **Checks.**
 
@@ -227,7 +227,7 @@ Route. This form, for X − j and one moving polynomial, is this roadmap's; the 
 - For elements Z_0, …, Z_(n+1) of a commutative F-algebra let Φ(Z) be the determinant of T with Z_i subtracted from the entry (i, π(i)); then Φ(Z) = Σ_I τ′_I·∏_(i∈I) Z_i with τ′_I ∈ F. (α) Φ(ℓ_0, …, ℓ_(n+1)) = 0 in F[X], since that matrix kills the vector (u_m) ≠ 0 over the domain F[X]. (β) If pos(Z_i) = ℓ_i(y) for every i and vel(Z_1) = 0, then vel(Φ(Z)) = −f_T·vel(Z_0) with f_T = ∏_(i=1)^(n+1) C(s_i, s_(i−1)): the first column is (−ϑ·vel(Z_0), 0, …, 0) and the complementary minor is triangular modulo ϑ with diagonal T_(i,i). (γ) f_T divides s_(n+1)!, hence d!; put τ_I = −(d!/f_T)·τ′_I. Then |τ_I|_w ≤ (2^(3(d+1)²))^(arch_w), as the order is at most d + 1 and (d+1)!·2^(d(d+1))·d! ≤ 2^(3(d+1)²).
 - Let ℓ̂_0 = [a]_c·(X − j) and ℓ̂_i = [ν_i]_c·Q^(s_(i−1)) for i ≥ 1, ν_i the scalar of ℓ_i. They are rescaled members of the family with positions of absolute value at most 1 at y, so the slow evaluation gives λ with |vel(λ(∏_(i∈I) ℓ̂_i))|_w ≤ r for all I. By (α), E = Σ_I τ_I·∏_(i∈I) ℓ̂_i is ϑ times a polynomial G over F, so vel(E(x̂)) = G(y) = vel(λ(E)), of absolute value at most (2^(n+2)·2^(3(d+1)²))^(arch_w)·r ≤ (2^g)^(arch_w)·r. On the other side E(x̂) = Σ_I τ_I·∏_(i∈I) Z_i with Z_i = ℓ̂_i(x̂), Z_1 = [ν]_c·Q(x̂) = 0 and vel(Z_0) = θ, so vel(E(x̂)) = d!·θ by (β). Hence |θ|_w ≤ (2^g)^(arch_w)·r/|d!|_w ≤ exp(2^g·arch_w)·r/|d!|_w.
 
-*Needs:* §7.3; Mathlib `Polynomial.taylor`, `Polynomial.derivative`, `Matrix.det_apply`, `Nat.choose`.
+*Needs:* §§7.2 and 7.3; Mathlib `Polynomial.taylor`, `Polynomial.derivative`, `Matrix.det_apply`, `Nat.choose`.
 
 **Checks.**
 
@@ -267,7 +267,7 @@ Let 𝒟 be admissible, k ⊆ F with [F:k] ≤ d, w a place of F with q below it
 
 Route. (i) Apply 7.11 with c = 0, allowed as r ≥ 0; then |c′|_w ≤ 0, so c′ = 0 and the rescaling is trivial. If x ≠ j take a = 1/(x − j); if x = j every a is allowed, so |a·δ|_w ≤ exp(arch_w·G_d)·r for every a ∈ F, and δ = 0. (ii) Apply 7.11 with a = 1, for which ord_w(1) = 0, and arch_w = 0.
 
-*Needs:* §7.11.
+*Needs:* §§7.1 and 7.11; EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.3.
 
 **Checks.**
 
@@ -308,7 +308,7 @@ Route. This roadmap's; the source bounds the two heights through its own calculu
 
 ### Dependencies
 
-7.1 needs EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2; 7.2 needs EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.1; 7.3 needs §7.2; 7.4 needs EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2; 7.5 needs §7.2; 7.6 needs §§7.3 and 7.5; 7.7 needs §7.4; 7.8 needs §§7.2, 7.4 and 7.7; 7.9 needs §§7.2, 7.4, 7.6 and 7.8; 7.10 needs §7.3; 7.11 needs §§7.1–7.4, 7.9 and 7.10 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§2.1, 2.2 and 2.3; 7.12 needs §7.11; 7.13 needs §7.1 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§2.2 and 2.3; 7.14 needs §7.1 with Tau Ceti.
+7.1 needs EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2; 7.2 needs EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.1; 7.3 needs §7.2; 7.4 needs EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2; 7.5 needs §7.2; 7.6 needs §§7.2, 7.3 and 7.5; 7.7 needs §7.4; 7.8 needs §§7.2, 7.4 and 7.7; 7.9 needs §§7.2, 7.3, 7.4, 7.6 and 7.8; 7.10 needs §§7.2 and 7.3; 7.11 needs §§7.1–7.4, 7.9 and 7.10 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§2.1, 2.2 and 2.3; 7.12 needs §§7.1 and 7.11 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.3; 7.13 needs §7.1 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§2.2 and 2.3; 7.14 needs §7.1 with Tau Ceti.
 
 ## Layer 8: Relative minima and the rigidity of their points of derivative minors
 
@@ -330,7 +330,7 @@ Route. (i) A nonzero algebraic integer β has abs(N_(K/ℚ)(β)) = ∏_w w(β)^(
 
 **Checks.**
 
-- In ℚ(√3) the element 1 + √3, of norm −2, is a relative minimum that is not a unit: an algebraic integer β ≠ 0 below it at both places would have abs(N(β)) < 2.732·0.732 < 2, so β would be a unit ±(2 + √3)^k, and none of these is below (2.732, 0.732) at both places.
+- In ℚ(√3) the element 1 + √3, of norm −2, is a relative minimum that is not a unit: an algebraic integer β ≠ 0 below it at both places would have abs(N(β)) < (1 + √3)·(√3 − 1) = 2, so β would be a unit ±(2 + √3)^k, and none of these is below (1 + √3, √3 − 1) at both places, which would need (1 + √3)/2 < (2 + √3)^k < 1 + √3.
 - 2 ∈ ℚ and 1 + i ∈ ℚ(i) are not relative minima: 1 lies below each at every infinite place.
 
 ### 8.2 (a) The point of derivative minors, and the integrality of the derivation
@@ -341,12 +341,12 @@ Let 𝒟 be admissible (7.11), K a number field of degree at most d, m ≥ 1 squ
 
 Route. The source's. Let 𝔭 be a prime of K above p. As u/z ∈ Λ_z, some c ∈ ℚ has |c|_p ≤ p and |u_o/z_o − c·ord_p(z_o)|_p ≤ 1 for every coordinate o (§2.5(i) of the base, with ρ = 1). If p ∤ m, then 𝔭 is unramified over p, step_𝔭 = log p and |c|_p ≤ exp(step_𝔭). If p | m, then ord_p(m) = 1 as m is squarefree, and the coordinate ∗ gives |0 − c|_p ≤ 1 ≤ exp(step_𝔭). Then 7.12(ii) at w = 𝔭, with r = 1, j = 0 and |α|_𝔭 ≤ 1, gives |δ|_𝔭 ≤ 1. This holds at every prime, so δ ∈ 𝓞_K (§2.1 of the base).
 
-*Needs:* §§7.1 and 7.12; EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.2, 2.1 and 2.5.
+*Needs:* §§7.1, 7.11 and 7.12; EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.2, 2.1, 2.3 and 2.5.
 
 **Checks.**
 
 - The squarefree hypothesis is what bounds the pole above m: for m = p² the coordinate ∗ gives only |0 − 2c|_p ≤ 1, so |c|_p ≤ 1 at odd p but |c|_2 ≤ 2 at p = 2, while a prime of K ramified above 2 has exp(step_𝔭) = 2^(1/e(𝔭 | 2)) < 2.
-- For K = ℚ, d = 1 and α ∈ ℤ, δ(α, (u_f)_f) = −u_(a_0) − α·u_(a_1) is an integer as soon as u_(a_0), u_(a_1) are: the lattice condition at ∗ and at a_0 forces u_(a_0) ∈ ℤ_p at every p, as the pole c is then integral.
+- For K = ℚ, d = 1 and α ∈ ℤ, δ(α, (u_f)_f) = −u_(a_0) − α·u_(a_1) with u_(a_1) = 0 by tangency (z_(a_1) = 1), and the lattice condition puts u_(a_0) in ℤ_p at every p, for a different reason on each side of m. At p ∣ m the coordinate ∗ gives |c|_p ≤ 1, as ord_p(m) = 1, so the pole is integral and |u_(a_0)/α|_p ≤ 1. At p ∤ m the coordinate ∗ says nothing and the pole may have |c|_p = p; the coordinate a_0 then gives |u_(a_0)/α|_p ≤ 1 when p ∤ α and ≤ p when p ∣ α, so |u_(a_0)|_p ≤ 1 in both cases. For α = 0, u_(a_0) = 0 by tangency.
 
 ### 8.3 (b) Relative minima give rigid points
 
@@ -375,7 +375,7 @@ Route. The source's, for every growth scale.
 - A point z determines Σ_(i≤d) z_(a_i)·X^i, which for α in the set is the minimal polynomial of α, of degree at most d; so α is one of its at most d roots in A (Mathlib `Polynomial.card_roots'`).
 - So the set has at most d·exp(σ(s+1))·T₄(σ(s+26))·exp(H/σ(s)) ≤ T₄(σ(s+27))·exp(H/σ(s)) elements, by the tower step §2.9(iii) of the base with x = d·2^(2σ(s+1)) ≤ 2^(σ(s+26)), as d < G_d < σ(s).
 
-*Needs:* §§8.2 and 7.11; EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§2.7, 2.9, 3.1 and 6.3; Mathlib `Polynomial.card_roots'`.
+*Needs:* §§8.2 and 7.11; EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§2.7, 2.9, 3.1 and 6.3; Mathlib `Polynomial.card_roots'`; Tau Ceti `Nat.tower`.
 
 **Checks.**
 
@@ -388,7 +388,7 @@ Route. The source's, for every growth scale.
 
 ### Dependencies
 
-8.1 needs Mathlib; 8.2 needs §§7.1 and 7.12 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.2, 2.1 and 2.5; 8.3 needs §§8.1, 8.2, 7.12, 7.13 and 7.14 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§2.3 and 2.7; 8.4 needs §§8.2 and 7.11 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§2.7, 2.9, 3.1 and 6.3.
+8.1 needs Mathlib; 8.2 needs §§7.1, 7.11 and 7.12 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.2, 2.1, 2.3 and 2.5; 8.3 needs §§8.1, 8.2, 7.12, 7.13 and 7.14 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§2.3 and 2.7; 8.4 needs §§8.2 and 7.11 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§2.7, 2.9, 3.1 and 6.3.
 
 ## Layer 9: Relative minima of small height that generate a field
 
@@ -456,14 +456,12 @@ Let K be a number field, E ⊇ K a field, l ≥ 1, z ∈ K nonzero, and y ∈ E 
 
 Over ℚ: let K be a number field unramified outside N ≥ 1, z ∈ K and y ∈ E with y^l = z, such that l divides ord_v(z) at every prime v of 𝓞_K whose residue characteristic does not divide N. Then K(y) has degree at most l·[K:ℚ] and is unramified outside l·N. (LSABC26: Lib/NumberField/Ideal/Kummer.lean, IntermediateField.finrank_adjoin_le_of_pow_eq and NumberField.IsUnramifiedOutside.adjoin_of_pow_eq.)
 
-Route. This roadmap's; the source argues with inertia fields (Lib/NumberField/Galois/Inertia.lean).
+Route. The case ord_v(z) = 0 is in Tau Ceti: if x lies in a field containing K, x^n = a ∈ K, n ∉ v and v(a) = 1, then v is unramified in K(x) (Tau Ceti `TauCeti.NumberField.isUnramifiedIn_adjoin_simple_of_pow_eq_of_valuation_eq_one`). This section differs from it in allowing any order divisible by l, and in its form over ℚ; the source argues with inertia fields (Lib/NumberField/Galois/Inertia.lean).
 
-- y is a root of X^l − z, so [K(y):K] ≤ l. Let P be a prime of M = K(y) above v. Write ord_v(z) = l·k and take u ∈ K with ord_v(u) = k; then z/u^l = a/b with a, b ∈ 𝓞_K ∖ v, and x = (b/u)·y has x^l = b^(l−1)·a ∈ 𝓞_K ∖ v. So x ∈ 𝓞_M, x ∉ P and K(x) = M.
-- The minimal polynomial g of x over K lies in 𝓞_K[X] and divides X^l − b^(l−1)·a there (Mathlib `minpoly.isIntegrallyClosed_dvd`), say X^l − b^(l−1)·a = g·g₁; differentiating at x, l·x^(l−1) = g′(x)·g₁(x).
-- The different of 𝓞_M over 𝓞_K contains g′(x) (Mathlib `aeval_derivative_mem_differentIdeal`). If P divided it, then l·x^(l−1) ∈ P, impossible, as the residue characteristic does not divide l and x ∉ P. So P does not divide the different, and P is unramified over v (Mathlib `dvd_differentIdeal_iff`).
+- y is a root of X^l − z, so [K(y):K] ≤ l. Write ord_v(z) = l·k and take u ∈ K with ord_v(u) = k. Then x = y/u has x^l = z/u^l, a unit at v, and K(x) = K(y). As the residue characteristic of v does not divide l, l ∉ v, and the declaration above, with n = l and a = z/u^l, makes v unramified in K(y).
 - Over ℚ: for z = 0, K(y) = K. Otherwise, for a prime p ∤ l·N and P above p in K(y), with v = P ∩ 𝓞_K, e(v | p) = 1 as p ∤ N, and e(P | v) = 1 by the first part, so e(P | p) = 1 (Mathlib `Ideal.ramificationIdx_tower`); as the residue fields are finite, this is unramifiedness of (p) in K(y) (Mathlib `Algebra.isUnramifiedIn_iff_forall_ramificationIdx_eq_one`).
 
-*Needs:* EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2; Mathlib `minpoly.isIntegrallyClosed_dvd`, `dvd_differentIdeal_iff`, `aeval_derivative_mem_differentIdeal`, `Ideal.ramificationIdx_tower`, `Algebra.IsUnramifiedIn`, `Algebra.isUnramifiedIn_iff_forall_ramificationIdx_eq_one`.
+*Needs:* EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2; Mathlib `Ideal.ramificationIdx_tower`, `Algebra.IsUnramifiedIn`, `Algebra.isUnramifiedIn_iff_forall_ramificationIdx_eq_one`; Tau Ceti `TauCeti.NumberField.isUnramifiedIn_adjoin_simple_of_pow_eq_of_valuation_eq_one`.
 
 **Checks.**
 
@@ -475,9 +473,9 @@ Route. This roadmap's; the source argues with inertia fields (Lib/NumberField/Ga
 
 Let k ⊆ L be fields with L/k finite and separable. Then L has at most 2^([L:k]) intermediate fields over k. In particular an embedded field L ⊆ A has at most 2^([L:ℚ]) subfields. (LSABC26: Lib/NumberField/Ideal/Kummer.lean, IntermediateField.cardLE_Iic, stated there for a finite subextension of a Galois extension.)
 
-Route. The source's. Let N be the normal closure of L/k (Mathlib `normalClosure`), Galois over k (Mathlib `IsGalois.normalClosure`), and H = Gal(N/L). An intermediate field F of L/k corresponds to Gal(N/F) ⊇ H (Mathlib `IsGalois.intermediateFieldEquivSubgroup`), a union of left cosets of H; so F is determined by a set of the [L:k] cosets of H in Gal(N/k).
+Route. The source's. Let Ω be an algebraic closure of L (Mathlib `AlgebraicClosure`); as L/k is algebraic, Ω is an algebraic closure of k (Mathlib `IsAlgClosure.ofAlgebraic`), hence normal over k (Mathlib `IsAlgClosure.normal`). Let N ⊆ Ω be the normal closure of L/k in Ω (Mathlib `normalClosure`), Galois over k as L/k is separable and Ω/k normal (Mathlib `IsGalois.normalClosure_of_isSeparable`), and H = Gal(N/L). An intermediate field F of L/k corresponds to Gal(N/F) ⊇ H (Mathlib `IsGalois.intermediateFieldEquivSubgroup`), a union of left cosets of H; so F is determined by a set of the [L:k] cosets of H in Gal(N/k).
 
-*Needs:* ArithmeticStatisticsPartI §0.7; Mathlib `normalClosure`, `IsGalois.normalClosure`, `IsGalois.intermediateFieldEquivSubgroup`.
+*Needs:* ArithmeticStatisticsPartI §0.7; Mathlib `AlgebraicClosure`, `IsAlgClosure.ofAlgebraic`, `IsAlgClosure.normal`, `normalClosure`, `IsGalois.normalClosure_of_isSeparable`, `IsGalois.intermediateFieldEquivSubgroup`.
 
 **Checks.**
 
@@ -507,7 +505,7 @@ Route. The source's.
 - Let n = [K:ℚ] ≤ d < G_d ≤ σ(s). By 9.1 with k = ℚ(i), K = ℚ(i, α) for a relative minimum α of K with h(α) ≤ 8·(1 + log n) + log abs(disc K)/n + 1 ≤ log m + 14n + 1 (10.1). As log m ≥ log 2 > 1/2, h(α) + 1 ≤ 32·σ(s)·log m.
 - Then H ≥ log m ≥ log M, and G_d·(2d+1)·(h(α) + 1) ≤ 32·σ(s)²·(2σ(s) + 1)·log m ≤ H, as 32·σ(s)³·(2σ(s) + 1) ≤ σ(s)^11 ≤ σ(s+10) (§2.9(ii) of the base). K is unramified outside M, so 8.3 gives P_M(α) ∈ R(R₀, {M}, (R₀)_l, H). The minimal polynomial of α over ℚ is the same in K and in A, of degree n ≤ d; so α ∈ S_α.
 
-*Needs:* §§7.11, 8.3, 8.4, 9.1 and 10.1; EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.2, 2.9 and 3.1; Mathlib `Nat.primeFactors`.
+*Needs:* §§7.11, 8.3, 8.4, 9.1 and 10.1; EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.2, 2.9 and 3.1; Mathlib `Nat.primeFactors`; Tau Ceti `Nat.tower`.
 
 **Checks.**
 
@@ -520,7 +518,7 @@ Assume 𝒮. Let σ be a growth scale, d and s naturals with G_(2d) ≤ σ(s), a
 
 Route. The source's. Take i ∈ A with i² = −1. For K ∈ U(d, m), L = K(i) contains i, has degree at most 2d and is unramified outside 2m (10.2 with y = i, z = −1, l = 2, N = m; ord_v(−1) = 0). By 11.1 at the degree 2d and the modulus 2m ≥ 2 there are at most T₄(σ(s+37))·(2m)^(1/σ(s)) ≤ 2·T₄(σ(s+37))·m^(1/σ(s)) such L, each with at most 2^(2d) subfields (10.3), K among them. And 2^(2d+1)·T₄(σ(s+37)) ≤ T₄(σ(s+38)) by the tower step §2.9(iii) of the base, as 2d + 1 ≤ G_(2d) ≤ σ(s).
 
-*Needs:* §§10.2, 10.3 and 11.1; EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.2, 2.9 and 3.1.
+*Needs:* §§10.2, 10.3 and 11.1; EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.2, 2.9 and 3.1; Tau Ceti `Nat.tower`.
 
 **Checks.**
 
@@ -574,13 +572,13 @@ Let K ⊆ A be an embedded field. For every prime p dividing disc K there is γ 
 
 Route. This roadmap's; the source argues with valuation rings of the algebraic closure and the trace form modulo a prime.
 
-- Let N ⊆ A be the normal closure of K over ℚ (Mathlib `normalClosure`), a finite Galois extension of ℚ containing every embedding of K into A, w a prime of 𝓞_N above p, and I(w) ⊆ Gal(N/ℚ) its inertia group (Mathlib `Ideal.inertia`).
+- Let N ⊆ A be the normal closure of K over ℚ in A (Mathlib `normalClosure`), a finite Galois extension of ℚ containing every embedding of K into A; it is normal over ℚ, although A need not be, because the minimal polynomial over ℚ of every element of K splits in the algebraically closed A (Mathlib `isNormalClosure_normalClosure`, `IsNormalClosure.normal`), w a prime of 𝓞_N above p, and I(w) ⊆ Gal(N/ℚ) its inertia group (Mathlib `Ideal.inertia`).
 - (i) Some γ₀ ∈ I(w) moves an embedding of K. Otherwise I(w) fixes τ(K) pointwise for every embedding τ : K → N. Some prime P of 𝓞_K above p is ramified, as p divides disc K (Mathlib `NumberField.not_dvd_discr_iff_isUnramifiedIn`). Choose τ with w ∩ τ(𝓞_K) = τ(P), by transitivity of Gal(N/ℚ) on the primes above p (Mathlib `Algebra.IsInvariant.orbit_eq_primesOver`). The inertia group of w over τ(K) is I(w) ∩ Gal(N/τ(K)) = I(w), of order e(w | τ(P)), while #I(w) = e(w | p) = e(w | τ(P))·e(P | p) (Mathlib `Ideal.card_inertia_eq_ramificationIdxIn`, `Ideal.ramificationIdx_tower`); so e(P | p) = 1, a contradiction.
 - (ii) For γ₀ ∈ I(w) the map τ ↦ (x ↦ τ(x) mod w), from the embeddings of K into N to the ring maps 𝓞_K → 𝓞_N/w, is constant on the orbits of γ₀, so it takes at most [K:ℚ] − ind(K, γ₀) values. It takes at least Σ_(P|p) f(P | p) values: for P above p choose τ as in (i) and a Frobenius element φ_w ∈ Gal(N/ℚ) fixing w and acting as y ↦ y^p on 𝓞_N/w (Mathlib `IsArithFrobAt.exists_of_isInvariant`); the maps for φ_w^i∘τ, 0 ≤ i < f(P | p), are x ↦ τ(x)^(p^i) mod w, distinct, with kernel P. So ind(K, γ₀) ≤ Σ_P (e(P | p) − 1)·f(P | p).
 - P^(e(P | p) − 1) divides the different of 𝓞_K (Mathlib `pow_sub_one_dvd_differentIdeal`), whose absolute norm is abs(disc K) (Mathlib `NumberField.absNorm_differentIdeal`); so p^(ind(K, γ₀)) divides disc K. Extend γ₀ to γ ∈ Aut(A/ℚ) (Tau Ceti `AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed`); as every embedding of K lands in N, ind(K, γ) = ind(K, γ₀).
 - If K satisfies Ind(a) and p divides disc K, the γ above has ind(K, γ) ≥ a, so p^a divides disc K and p divides r (Mathlib `Nat.pow_dvd_iff_dvd_floorRoot`). A prime p ∤ r therefore does not divide disc K, and is unramified (§1.2(i) of the base).
 
-*Needs:* EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.1 and 1.2; Mathlib `normalClosure`, `Ideal.inertia`, `Algebra.IsInvariant.orbit_eq_primesOver`, `Ideal.card_inertia_eq_ramificationIdxIn`, `Ideal.ramificationIdx_tower`, `IsArithFrobAt.exists_of_isInvariant`, `pow_sub_one_dvd_differentIdeal`, `NumberField.absNorm_differentIdeal`, `NumberField.not_dvd_discr_iff_isUnramifiedIn`, `Nat.floorRoot`, `Nat.pow_dvd_iff_dvd_floorRoot`; Tau Ceti `AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed`.
+*Needs:* EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.1 and 1.2; Mathlib `normalClosure`, `isNormalClosure_normalClosure`, `IsNormalClosure.normal`, `Ideal.inertia`, `Algebra.IsInvariant.orbit_eq_primesOver`, `Ideal.card_inertia_eq_ramificationIdxIn`, `Ideal.ramificationIdx_tower`, `IsArithFrobAt.exists_of_isInvariant`, `pow_sub_one_dvd_differentIdeal`, `NumberField.absNorm_differentIdeal`, `NumberField.not_dvd_discr_iff_isUnramifiedIn`, `Nat.floorRoot`, `Nat.pow_dvd_iff_dvd_floorRoot`; Tau Ceti `AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed`.
 
 **Checks.**
 
@@ -620,15 +618,17 @@ Route. The source's.
 - Embed K in A (Mathlib `IsAlgClosed.lift`); its image is an embedded field with the same degree, discriminant and class group. For c ∈ Cl(K)[l] choose a nonzero integral ideal I_c in c (Mathlib `ClassGroup.mk0_surjective`) and z_c ∈ K with (z_c) = I_c^l (Mathlib `ClassGroup.mk0_eq_one_iff`), so l divides ord_v(z_c) at every prime v; and y_c ∈ A with y_c^l = z_c.
 - For c ≠ c′ no u ∈ K has z_c = z_(c′)·u^l: else I_c^l = ((u)·I_(c′))^l, so I_c = (u)·I_(c′) by unique factorisation of fractional ideals (Mathlib `FractionalIdeal.count_pow`), and c = c′.
 - K is unramified outside abs(disc K) (§1.2(i) of the base), so by 10.2 the field M_c = K(y_c) ⊆ A has degree at most l·[K:ℚ] and is unramified outside l·abs(disc K): M_c ∈ U([K:ℚ]·l, l·abs(disc K)), a finite set (§1.2(ii) of the base).
-- A field M ⊆ A contains y_c for at most l^l classes c: the map c ↦ (ρ ↦ ρ(y_c)/y_c), from these classes to the maps from the K-embeddings ρ of M into A to the l-th roots of unity of A, is injective. If it agrees at c and c′, every ρ fixes y_c/y_(c′) ∈ M, which then lies in K (Mathlib `IsGalois.fixedField_fixingSubgroup` in the normal closure of M over K), and z_c = z_(c′)·(y_c/y_(c′))^l. There are at most [M:K] ≤ l embeddings ρ and at most l roots of unity.
+- A field M with K ⊆ M ⊆ A and [M:K] ≤ l contains y_c for at most l^l classes c: the map c ↦ (ρ ↦ ρ(y_c)/y_c), from these classes to the maps from the K-embeddings ρ of M into A to the l-th roots of unity of A, is injective. If it agrees at c and c′, every ρ fixes y_c/y_(c′) ∈ M, which then lies in K (Mathlib `IsGalois.fixedField_fixingSubgroup` in the normal closure of M over K in A, which is Galois over K as every minimal polynomial over K splits in A: Mathlib `isNormalClosure_normalClosure`, `IsNormalClosure.normal`), and z_c = z_(c′)·(y_c/y_(c′))^l. There are at most [M:K] ≤ l embeddings ρ and at most l roots of unity.
+- Every M_c is such a field, as [M_c:K] ≤ l by 10.2, and every class c′ with M_(c′) = M_c has y_(c′) ∈ M_c. So each fibre of c ↦ M_c has at most l^l elements, and h_l(K) ≤ l^l·#{M_c} ≤ l^l·#U([K:ℚ]·l, l·abs(disc K)).
 - The corollary: U([K:ℚ]·l, ·) ⊆ U(d·l, ·) (§1.2(ii) of the base), and Cnt at the modulus l·abs(disc K) ≥ 1 gives C·(l·abs(disc K))^ε = C·l^ε·abs(disc K)^ε.
 
-*Needs:* §§10.2 and 12.2; ArithmeticStatisticsPartIV §3.1; EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2; Mathlib `IsAlgClosed.lift`, `ClassGroup.mk0_surjective`, `ClassGroup.mk0_eq_one_iff`, `FractionalIdeal.count_pow`, `IsGalois.fixedField_fixingSubgroup`.
+*Needs:* §§10.2 and 12.2; ArithmeticStatisticsPartIV §3.1; EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2; Mathlib `IsAlgClosed.lift`, `ClassGroup.mk0_surjective`, `ClassGroup.mk0_eq_one_iff`, `FractionalIdeal.count_pow`, `IsGalois.fixedField_fixingSubgroup`, `isNormalClosure_normalClosure`, `IsNormalClosure.normal`.
 
 **Checks.**
 
 - K = ℚ: h_l(ℚ) = 1 ≤ l^l·#U(l, l), as ℚ ∈ U(l, l).
 - K = ℚ(√−5) and l = 2: Cl(K) ≅ ℤ/2, h_2(K) = 2. The nontrivial class contains (2, 1 + √−5), whose square is (2); so z_c = 2 and M_c = ℚ(√−5, √2), of degree 4 and unramified outside 2·20 = 40, as the statement requires. The trivial class gives z = 1 and M = K.
+- The degree bound on M is needed in the fibre count. For K = ℚ(√−420) and l = 2, Cl(K) ≅ (ℤ/2)³ (eight reduced forms of discriminant −420, all ambiguous), so the eight z_c pairwise differ by no square of K, and the field generated over K by all eight y_c, of degree at least 8 over K, contains y_c for eight classes, more than l^l = 4. Each M_c has degree at most 2 over K and contains y_(c′) for at most 4 classes c′.
 - The map c ↦ M_c need not be injective, which is why a fibre count appears. For l = 3 and a class c of order 3, the choices I_(c²) = I_c² and z_(c²) = z_c² give y_(c²) = y_c², and K(y_c²) = K(y_c) as y_c = z_c/y_c²: two classes, one field.
 
 ### Examples
@@ -733,12 +733,12 @@ Route. Take n ≥ 1 with 1/n < ε. As m^(1/n) ≤ m^ε for m ≥ 1, Cnt(d, A(d, 
 
 ### Dependencies
 
-13.1, 13.2, 13.3 and 13.4 need §§11.3 and 12.2 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.1, 1.2 and 3.1; 13.5 needs §§11.3, 11.4 and 12.3 with ArithmeticStatisticsPartIV §3.1 and EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.2 and 3.1; 13.6 needs §§11.3, 12.2 and 12.3 with ArithmeticStatisticsPartIV §3.1 and EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.1, 1.2 and 3.1.
+13.1 and 13.2 need §§11.3 and 12.2 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.2 and 3.1; 13.3 and 13.4 need §§11.3 and 12.2 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.1, 1.2 and 3.1; 13.5 needs §§11.3, 11.4 and 12.3 with ArithmeticStatisticsPartIV §3.1 and EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.2 and 3.1; 13.6 needs §§11.3, 12.2 and 12.3 with ArithmeticStatisticsPartIV §3.1 and EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.1, 1.2 and 3.1.
 
 ## Downstream consumers
 
-- The third part of this family, planned as a continuation of this roadmap, compares the ten statements of Layer 13 with the counts of number fields and the bounds for class groups already in the library, and the discriminant bound of 10.1 with the library's other discriminant bounds.
-- ArithmeticStatisticsPartV, in its section on Malle predictions, states the weak form of Malle's conjecture for a transitive permutation group; 13.4, given 𝒮, gives its upper clause with an explicit constant, the least index of a nontrivial element of the group playing the part of a.
+- EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII, the third part of this family, is planned as the continuation of this roadmap: it compares the ten statements of Layer 13 with the counts of number fields and the bounds for class groups already in the library, and the discriminant bound of 10.1 with the library's other discriminant bounds.
+- ArithmeticStatisticsPartV, in its section on Malle predictions, states the weak form of Malle's conjecture over a number field k for a transitive permutation group G. Over k = ℚ, 13.4, given 𝒮, bounds the count in its upper clause with an explicit constant once one further step is added: a field whose normal closure has group G, in its action on the embeddings, satisfies Ind(a) for a the least index of a nontrivial element of G, since every γ acts on Hom(K, A) through an element of G. No roadmap states that step; it is planned for EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII.
 - A roadmap that proves 𝒮 turns the conditional statements of Sections 8.4, 11.1–11.3 and 13.1–13.6 into theorems. Layers 7, 9, 10 and 12 do not use 𝒮; the discriminant bound and the ramification of extensions by an l-th root of Layer 10 serve any roadmap on restricted ramification.
 
 ## Scope and ownership
@@ -748,7 +748,7 @@ This roadmap owns:
 - derivative minors, minor sets and admissible minor sets, the arithmetic derivation, and its bounds, vanishing and heights (7.1, 7.11–7.14);
 - dual numbers with the rescaling [a]_c, slow sets, slow evaluations of polynomial families, and the lemmas on slow minors, few sums, slow integer families and the velocity of a simple root (7.2, 7.3, 7.5–7.10);
 - relative minima, the point of derivative minors, its integrality, rigidity and count (8.1–8.4), and the generating relative minimum of small height (9.1);
-- the root-discriminant bound for extensions unramified outside a finite set, the ramification of extensions by an l-th root, and the bound 2^([L:k]) for intermediate fields (10.1–10.3);
+- the root-discriminant bound for extensions unramified outside a finite set, the ramification of extensions by an l-th root (10.2, a kept variant of Tau Ceti's statement for a radicand that is a unit at v: it allows an order at v divisible by l and adds the form over ℚ), and the bound 2^([L:k]) for intermediate fields (10.1–10.3);
 - the counts of fields unramified outside m for every growth scale and with the constant written out (11.1–11.4), the deductions (12.1–12.3), and the ten statements (13.1–13.6).
 
 The further rules for sizes of 7.4 belong with the sizes of EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2, and are planned here in a section of their own.
@@ -758,8 +758,8 @@ It leaves to other roadmaps and to the libraries:
 - the counted objects, the vocabulary of places, sizes, tangent spaces to relations, the log tangent norm, rigid points and growth scales, the proposition 𝒮 and the count of rigid points: stated by EffectiveCountsOfNumberFieldsAndClassGroupTorsion (its §§1.1, 1.2, 2.1–2.3, 2.5, 2.7–2.9, 3.1 and 6.3);
 - embedded number fields: stated by ArithmeticStatisticsPartI §0.7; the torsion counts h_l(K) = #Cl(K)[l]: stated by ArithmeticStatisticsPartIV §3.1; unramifiedness outside a set of primes and Hermite's finiteness: stated by ArithmeticGaloisDuality §R02.3.1, through the base;
 - the exponent bound e − 1 + v_P(e) for the different: the completed roadmap NumberFieldArithmetic, in its milestone on exact tame and wild exponents, realised in Tau Ceti;
-- Serre's bound for relative discriminants: stated by ExplicitNumberFields §0.7, which this roadmap neither uses nor restates; the comparison of the bound of 10.1 with it, and with the library's bound through the ramified primes, belongs to the continuation;
-- dual numbers, adjugates and Cramer's rule, Taylor expansion, differents, inertia and Frobenius elements, Minkowski's theorem for 𝓞_K, Chebyshev's bound, primitive elements and the Galois correspondence, roots of polynomials, class groups and unique factorisation of fractional ideals: already in Mathlib; absolute heights and their local-to-global bounds, root discriminants in towers, the wild bound for the different and the extension of automorphisms to an algebraically closed field: already in Tau Ceti.
+- Serre's bound for relative discriminants: stated by ExplicitNumberFields §0.7, which this roadmap neither uses nor restates; the comparison of the bound of 10.1 with it, and with the library's bound through the ramified primes, lies outside this roadmap and is planned for the third part of this family, EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII;
+- dual numbers, adjugates and Cramer's rule, Taylor expansion, differents, inertia and Frobenius elements, Minkowski's theorem for 𝓞_K, Chebyshev's bound, primitive elements and the Galois correspondence, roots of polynomials, class groups and unique factorisation of fractional ideals: already in Mathlib; absolute heights and their local-to-global bounds, root discriminants in towers, the wild bound for the different, the ramification of an l-th root of a unit at v, and the extension of automorphisms to an algebraically closed field: already in Tau Ceti.
 
 It does not plan the proof of 𝒮, nor the development's further statements on derivative minors that no route here uses (a lower bound for their heights, the velocity of a coordinate along a tangent vector, short derivations), nor the reduction of a count for a given Galois group to the index condition.
 
@@ -768,12 +768,12 @@ It does not plan the proof of 𝒮, nor the development's further statements on 
 ### From Mathlib
 
 - Dual numbers and linear algebra: `DualNumber`, `TrivSqZeroExt.fst`, `TrivSqZeroExt.snd`, `Module.Dual`, `Matrix.adjugate`, `Matrix.mul_adjugate`, `Matrix.cramer_eq_adjugate_mulVec`, `Matrix.cramer_apply`, `Matrix.det_apply`.
-- Polynomials: `minpoly`, `minpoly.aeval`, `minpoly.dvd`, `minpoly.isIntegrallyClosed_dvd` (the minimal polynomial of an integral element over an integrally closed domain divides every polynomial over the domain vanishing at it), `Polynomial.derivative`, `Polynomial.Separable`, `Polynomial.eval`, `Polynomial.taylor`, `Polynomial.SplittingField`, `Polynomial.card_roots'`, `Nat.choose`, `MvPolynomial.pderiv`, `MvPolynomial.totalDegree`.
+- Polynomials: `minpoly`, `minpoly.aeval`, `minpoly.dvd`, `Polynomial.derivative`, `Polynomial.Separable`, `Polynomial.eval`, `Polynomial.taylor`, `Polynomial.SplittingField`, `Polynomial.card_roots'`, `Nat.choose`, `MvPolynomial.pderiv`, `MvPolynomial.totalDegree`.
 - Absolute values: `AbsoluteValue`, `IsNonarchimedean`.
 - Number fields: `NumberField.InfinitePlace`, `NumberField.InfinitePlace.prod_eq_abs_norm`, `NumberField.RingOfIntegers`, `NumberField.rootDiscr` (abs(disc K)^(1/[K:ℚ])), `NumberField.absNorm_differentIdeal`, `NumberField.not_dvd_discr_iff_isUnramifiedIn`, `NumberField.totalWeight_eq_finrank`, `NumberField.logHeight₁_eq` (the height relative to K as a sum over the places of K).
 - Geometry of numbers: `NumberField.mixedEmbedding.minkowskiBound`, `NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis`, `NumberField.mixedEmbedding.convexBodyLT_volume`, `NumberField.mixedEmbedding.exists_ne_zero_mem_ringOfIntegers_lt` (a nonzero integer in a box of volume above the Minkowski bound), `NumberField.Embeddings.finite_of_norm_le`.
-- Ramification: `Algebra.IsUnramifiedIn`, `Algebra.isUnramifiedIn_iff_forall_ramificationIdx_eq_one`, `dvd_differentIdeal_iff` (a prime divides the different iff it is ramified), `aeval_derivative_mem_differentIdeal`, `pow_sub_one_dvd_differentIdeal`, `Ideal.sum_ramification_inertia`, `Ideal.ramificationIdx_tower`, `Ideal.inertia`, `Ideal.card_inertia_eq_ramificationIdxIn`, `Algebra.IsInvariant.orbit_eq_primesOver`, `IsArithFrobAt.exists_of_isInvariant`.
-- Fields: `Field.primitive_element_iff_algHom_eq_of_eval` (α generates over k iff only one k-embedding takes a given value at α), `normalClosure`, `IsGalois.normalClosure`, `IsGalois.intermediateFieldEquivSubgroup`, `IsGalois.fixedField_fixingSubgroup`, `IsAlgClosed.lift`.
+- Ramification: `Algebra.IsUnramifiedIn`, `Algebra.isUnramifiedIn_iff_forall_ramificationIdx_eq_one`, `dvd_differentIdeal_iff` (a prime divides the different iff it is ramified), `pow_sub_one_dvd_differentIdeal`, `Ideal.sum_ramification_inertia`, `Ideal.ramificationIdx_tower`, `Ideal.inertia`, `Ideal.card_inertia_eq_ramificationIdxIn`, `Algebra.IsInvariant.orbit_eq_primesOver`, `IsArithFrobAt.exists_of_isInvariant`.
+- Fields: `Field.primitive_element_iff_algHom_eq_of_eval` (α generates over k iff only one k-embedding takes a given value at α), `AlgebraicClosure`, `IsAlgClosure.ofAlgebraic`, `IsAlgClosure.normal`, `normalClosure`, `isNormalClosure_normalClosure` and `IsNormalClosure.normal` (the normal closure of K/k inside a field where every minimal polynomial of K over k splits is normal over k), `IsGalois.normalClosure_of_isSeparable` (inside a field normal over k), `IsGalois.intermediateFieldEquivSubgroup`, `IsGalois.fixedField_fixingSubgroup`, `IsAlgClosed.lift`.
 - Arithmetic: `Chebyshev.psi_eq_log_lcmUpto`, `Chebyshev.psi_le_const_mul_self` (ψ(x) ≤ (log 4 + 4)·x for x ≥ 0), `Nat.floorRoot` (the largest r with r^a dividing a given natural), `Nat.pow_dvd_iff_dvd_floorRoot`, `Nat.primeFactors`, `ClassGroup.mk0_surjective`, `ClassGroup.mk0_eq_one_iff`, `FractionalIdeal.count_pow`.
 
 ### From Tau Ceti
@@ -781,6 +781,7 @@ It does not plan the proof of 𝒮, nor the development's further statements on 
 - Heights, in TauCeti/NumberTheory/Height/NumberField.lean: `NumberField.absLogHeight₁_eq_div` (the absolute height is the height relative to K divided by [K:ℚ]), `NumberField.absLogHeight₁_eq_of_minpoly_eq`, `NumberField.absLogHeight₁_natCast`.
 - Local-to-global bounds for heights: `Height.mulHeight₁_le_pow_mul_prod_mulHeightAff` (TauCeti/NumberTheory/Height/LinearForm.lean), `Height.mulHeightAff_fin_one` (TauCeti/NumberTheory/Height/Affine.lean), `AbsoluteValue.apply_aeval_le_of_totalDegree_le` and `IsNonarchimedean.apply_aeval_le_of_totalDegree_le` (TauCeti/RingTheory/MvPolynomial/Abv/Eval.lean).
 - Discriminants and differents: `TauCeti.NumberField.rootDiscr_eq_mul_rpow_absNorm_differentIdeal` (TauCeti/NumberTheory/NumberField/Discriminant/Tower.lean), `IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_le_ramificationIdx_sub_one_add_multiplicity_span` (TauCeti/NumberTheory/NumberField/LocalGlobal/Different/Wild.lean).
+- Radical extensions: `TauCeti.NumberField.isUnramifiedIn_adjoin_simple_of_pow_eq_of_valuation_eq_one` (TauCeti/NumberTheory/NumberField/Kummer/Ramification.lean): for x in a field containing the number field K with x^n = a ∈ K, a finite place v of K with n ∉ v and v(a) = 1 is unramified in K(x).
 - `AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed` (TauCeti/FieldTheory/IsAlgClosed/Automorphism.lean); `Nat.tower` and `Nat.monotone_tower` (TauCeti/Data/Nat/Tower.lean).
 
 ### From TauCetiRoadmap.EffectiveCountsOfNumberFieldsAndClassGroupTorsion

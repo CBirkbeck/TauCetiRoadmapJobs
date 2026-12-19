@@ -238,6 +238,7 @@
       "where": "New/Vojta/TangentLifting/MovingSpaces.lean, Vojta.TangentLift.coeffMatrix, Vojta.TangentLift.exists_dual_isSlow; New/Vojta/TangentLifting/ScalingFactors.lean, Vojta.TangentLift.IsScaledByMonomials.hasSlowEvaluation"
      },
      "prerequisites": [
+      "target:7.2",
       "target:7.3",
       "target:7.5"
      ],
@@ -326,6 +327,7 @@
      },
      "prerequisites": [
       "target:7.2",
+      "target:7.3",
       "target:7.4",
       "target:7.6",
       "target:7.8"
@@ -355,6 +357,7 @@
       "where": "New/Vojta/TangentLifting/OneVariable.lean, Vojta.TangentLift.isSlow_of_newtonStep_le, Vojta.TangentLift.exists_forall_isSlow; Lib/Valuation/Polynomial/TaylorRelation.lean"
      },
      "prerequisites": [
+      "target:7.2",
       "target:7.3",
       "mathlib:Polynomial.taylor",
       "mathlib:Polynomial.derivative",
@@ -442,7 +445,9 @@
       "where": "New/Vojta/RootVelocity/Main.lean, Vojta.abs_arithmeticDerivation_le; New/Corollaries/FieldCount/RelativeMinimum.lean, proof of FieldCount.isIntegral_arithmeticDerivation"
      },
      "prerequisites": [
-      "target:7.11"
+      "target:7.1",
+      "target:7.11",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.3"
      ],
      "api": [],
      "tests": [
@@ -594,9 +599,11 @@
      },
      "prerequisites": [
       "target:7.1",
+      "target:7.11",
       "target:7.12",
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.3",
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.5"
      ],
      "api": [
@@ -615,7 +622,7 @@
       {
        "name": "rationalIntegers",
        "kind": "computation",
-       "statement": "K = Q, d = 1, alpha in Z: delta = -u_{a_0}, and the lattice condition at a_0 puts u_{a_0} in Z_p for every p"
+       "statement": "K = Q, d = 1, alpha in Z: delta = -u_{a_0}, and the lattice condition puts u_{a_0} in Z_p for every p: at p | m the coordinate * makes the pole integral; at p not dividing m the pole may be 1/p, and |u_{a_0}|_p <= p |alpha|_p <= 1 when p | alpha"
       }
      ]
     },
@@ -683,7 +690,8 @@
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.9",
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1",
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §6.3",
-      "mathlib:Polynomial.card_roots'"
+      "mathlib:Polynomial.card_roots'",
+      "tauceti:Nat.tower"
      ],
      "api": [],
      "tests": [
@@ -816,12 +824,10 @@
      },
      "prerequisites": [
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
-      "mathlib:minpoly.isIntegrallyClosed_dvd",
-      "mathlib:dvd_differentIdeal_iff",
-      "mathlib:aeval_derivative_mem_differentIdeal",
       "mathlib:Ideal.ramificationIdx_tower",
       "mathlib:Algebra.IsUnramifiedIn",
-      "mathlib:Algebra.isUnramifiedIn_iff_forall_ramificationIdx_eq_one"
+      "mathlib:Algebra.isUnramifiedIn_iff_forall_ramificationIdx_eq_one",
+      "tauceti:TauCeti.NumberField.isUnramifiedIn_adjoin_simple_of_pow_eq_of_valuation_eq_one"
      ],
      "api": [],
      "tests": [
@@ -856,8 +862,11 @@
      },
      "prerequisites": [
       "roadmap:ArithmeticStatisticsPartI §0.7",
+      "mathlib:AlgebraicClosure",
+      "mathlib:IsAlgClosure.ofAlgebraic",
+      "mathlib:IsAlgClosure.normal",
       "mathlib:normalClosure",
-      "mathlib:IsGalois.normalClosure",
+      "mathlib:IsGalois.normalClosure_of_isSeparable",
       "mathlib:IsGalois.intermediateFieldEquivSubgroup"
      ],
      "api": [],
@@ -909,7 +918,8 @@
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.9",
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1",
-      "mathlib:Nat.primeFactors"
+      "mathlib:Nat.primeFactors",
+      "tauceti:Nat.tower"
      ],
      "api": [],
      "tests": [
@@ -945,7 +955,8 @@
       "target:11.1",
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.9",
-      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1"
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1",
+      "tauceti:Nat.tower"
      ],
      "api": [],
      "tests": [
@@ -1053,6 +1064,8 @@
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1",
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
       "mathlib:normalClosure",
+      "mathlib:isNormalClosure_normalClosure",
+      "mathlib:IsNormalClosure.normal",
       "mathlib:Ideal.inertia",
       "mathlib:Algebra.IsInvariant.orbit_eq_primesOver",
       "mathlib:Ideal.card_inertia_eq_ramificationIdxIn",
@@ -1154,7 +1167,9 @@
       "mathlib:ClassGroup.mk0_surjective",
       "mathlib:ClassGroup.mk0_eq_one_iff",
       "mathlib:FractionalIdeal.count_pow",
-      "mathlib:IsGalois.fixedField_fixingSubgroup"
+      "mathlib:IsGalois.fixedField_fixingSubgroup",
+      "mathlib:isNormalClosure_normalClosure",
+      "mathlib:IsNormalClosure.normal"
      ],
      "api": [],
      "tests": [
@@ -1167,6 +1182,11 @@
        "name": "sqrtMinusFive",
        "kind": "computation",
        "statement": "Q(sqrt -5), l = 2: h_2 = 2, z_c = 2, M_c = Q(sqrt -5, sqrt 2) unramified outside 40"
+      },
+      {
+       "name": "fibreNeedsDegreeBound",
+       "kind": "non-example",
+       "statement": "K = Q(sqrt -420), l = 2: Cl(K) = (Z/2)^3; the field generated over K by all eight y_c contains y_c for 8 > l^l = 4 classes; each M_c, of degree <= 2 over K, contains y_c for at most 4"
       },
       {
        "name": "notInjective",
@@ -1440,11 +1460,11 @@
  "consumers": [
   {
    "roadmap": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII",
-   "what": "the comparison of Layer 13 and of 10.1 with the library's counts and bounds; planned as the third part of the family"
+   "what": "the comparison of Layer 13 and of 10.1 with the library's counts and bounds, and the step from a given Galois group G to Ind(a) with a the least index of a nontrivial element of G; planned as the third part of the family"
   },
   {
    "roadmap": "ArithmeticStatisticsPartV",
-   "what": "13.4 gives, given S, the upper clause of the weak Malle conjecture of its section on Malle predictions with an explicit constant"
+   "what": "over Q, 13.4 bounds, given S, the count in the upper clause of the weak Malle conjecture of its section on Malle predictions with an explicit constant, once the step from G to Ind(a) is added (stated by no roadmap; planned for EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII)"
   }
  ],
  "gaps": [
