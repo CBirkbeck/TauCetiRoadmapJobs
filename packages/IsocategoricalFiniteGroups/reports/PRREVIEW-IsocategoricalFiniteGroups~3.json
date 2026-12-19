@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-IsocategoricalFiniteGroups~3",
+  "head": "6d18ffd94bcf1e1f686087532a889300eeb35271",
+  "pr": 7021,
+  "folder": "IsocategoricalFiniteGroups",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review. All four findings and eight corrections of the previous review are repaired. New: R01 section 3.3 owns the simplicity of Sp_2n(F_2), which the pinned Tau Ceti proves (GLSymplecticFin.isSimpleGroup_quotient_center_of_two_le, mem_center_iff, Matrix.card_symplecticGroup_field); R02 item 1 of 0.1 needs MotivesAndAlgebraicCycles 6.8. Sample: all fifteen sections against Etingof-Gelaki arXiv v1 (27 locators), EGNO 9.18.1, EG2 Corollary 3.3, EG1 arXiv v1 Theorem 2.2; the D8 Check recomputed. Eight supplier citations resolved on main; dependency check 0 problems; automatic checks all passed; Suggested.lean elaborates with six sorry warnings only. Radford, Landazuri-Seitz and Gorenstein not readable.",
+  "text": "b91b3e7ede08b54d",
+  "supplier_gaps": "add"
+ }
+}
