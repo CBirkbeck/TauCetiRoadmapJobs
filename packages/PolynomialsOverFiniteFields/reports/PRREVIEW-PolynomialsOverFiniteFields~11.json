@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialsOverFiniteFields~11",
+  "head": "2d49d2dddf6897ce06680ae3665498bea14269ed",
+  "pr": 7019,
+  "folder": "PolynomialsOverFiniteFields",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 4905b70. Checked the pull request's title and description (the live text, 9,289 characters, same head) against the head: the row for this folder, the counts (15 READMEs, 3 Lean files, nothing outside the fifteen folders), the docstring-only claim for this folder's Suggested.lean; one small correction on the title (it attributes all fifteen to their last reviews, the description says fourteen). Opened Polynomial.dickson_one_eval_add and Polynomial.map_dickson at the pins; recomputed the Dickson identity (n = 2, 3 in Z) and the 3.3 criterion (q = 3, k = 2, 5). Dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 37 sorry warnings and no error. Two automatic checks set aside as false positives. The seeded sample lies in unchanged text and was not re-read; Lidl-Niederreiter is not readable.",
+  "text": "4394be798fceb354",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2d49d2dddf6897ce06680ae3665498bea14269ed",
+   "head": "3506a9df7537014d359413f14fa419c76ba831e8",
+   "findings": 1,
+   "lines": 19,
+   "folders": [
+    "PolynomialsOverFiniteFields"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "0c4fa47cbf2b0509",
+   "to": "4394be798fceb354"
+  }
+ }
+}
