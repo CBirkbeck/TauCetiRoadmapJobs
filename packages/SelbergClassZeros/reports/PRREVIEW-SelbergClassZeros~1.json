@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-SelbergClassZeros~1",
+  "head": "c04d95e135699b8ece448bc8d530823f307dbbea",
+  "pr": 7253,
+  "folder": "SelbergClassZeros",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 only: the review stopped at the scope check. Opened the Zenodo record 10.5281/zenodo.25378276 (preprint, v2, 18 December 2026, sole creator matching the pull request's author) and the Hexagon page of 2612.02573v1 (unrefereed preprint host, no journal reference); read the README's overview, scope section and references. Maintainers' decision 1 weighed and found not to cover either source. No source sample, adversarial pass, build or automatic check was reviewed.",
+  "text": "caf9da31b733485d",
+  "supplier_gaps": "add"
+ }
+}
