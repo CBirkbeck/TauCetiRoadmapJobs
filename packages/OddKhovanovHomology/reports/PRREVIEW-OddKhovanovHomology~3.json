@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OddKhovanovHomology~3",
+  "head": "202f1196e77055b2b3905f244c7e669ae6f88927",
+  "pr": 7187,
+  "folder": "OddKhovanovHomology",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 11 changed lines since ce43b34: the reworded last bullet of 6.3 (non-isomorphism as graded algebras; centres in quantum degree -2 recomputed for n = 2, rank 3 against 0) and the core key of metadata.toml; the previous review had no finding and its one small correction is applied; pull request text read against the head; automatic checks all passed, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; seeded sample not re-read outside the changed passage (6.3 is not in it)",
+  "text": "a1dbce1635d45f4f",
+  "supplier_gaps": "add"
+ }
+}
