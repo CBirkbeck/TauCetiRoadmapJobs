@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuasiIsometries~5",
+  "head": "b8c917f3f074c67fc5015e9c74e0187e766bd852",
+  "pr": 6800,
+  "folder": "QuasiIsometries",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 4,
+  "notes": "Full review. Scope check passed (geometric group theory; publishers' records checked). All 15 sampled targets and every headline recomputed as mathematics (24-row table); one source readable and checked at its locators (Cornulier-de la Harpe, Definitions 3.B.1 and 3.B.5, arXiv v4); Clay-Margalit, Bridson-Haefliger, Loeh, Milnor and Svarc not readable legally. 21 library declarations opened at the pins. Suggested.lean elaborates with 20 sorry warnings only; one-tactic and statability probes run on a scratch copy. Dependency check 0 problems, section check 0 findings, no change outside the folder. R01: objects owned by CoarseGeometryOfGroupsDictionary on main restated without citation. R02: the free-group headline of 5.4 statable at the pins and absent.",
+  "text": "0d7319abe67fcbcf",
+  "supplier_gaps": "add"
+ }
+}
