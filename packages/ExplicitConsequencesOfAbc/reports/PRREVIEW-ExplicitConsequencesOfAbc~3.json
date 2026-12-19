@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExplicitConsequencesOfAbc~3",
+  "head": "7562b7cd21e0a546e62f038bb481d0ab98dfaf1c",
+  "pr": 7171,
+  "folder": "ExplicitConsequencesOfAbc",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 7562b7c. Checked: the pull request's title and description, sentence by sentence, against the README, Suggested.lean and the diff of the roadmap folder and of the supplier addition (EllipticCurvePeriodsAndModularParametrizations 1.7): one sentence of the summary block gives the Faltings-height bound the slope 6 + 1/(m+1) where 7.3 has 1/2 + 1/(m+1), README only (recomputed), and two closing sentences are loose (C01). The previous review had no findings; its two corrections on the folder and two format notes are carried unrepaired (C02, C03, N01, N02), its correction on the supplier-addition sentence is repaired. Automatic checks rerun: all pass; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with four sorry warnings only. Adversarial rows for 7.3, 6.2, 9.2 and the 1.7 addition with computed values; the other rows stand as in the previous review.",
+  "text": "0c15a0f08c71e85c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7562b7cd21e0a546e62f038bb481d0ab98dfaf1c",
+   "head": "c4be7942a5f7a392a61ad55f826664591d0f5c54",
+   "findings": 3,
+   "lines": 6,
+   "folders": [
+    "ExplicitConsequencesOfAbc"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "67d5497f733990b8",
+   "to": "0c15a0f08c71e85c"
+  }
+ }
+}
