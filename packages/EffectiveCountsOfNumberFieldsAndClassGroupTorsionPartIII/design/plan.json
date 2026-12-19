@@ -2,7 +2,7 @@
  "roadmap": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII",
  "title": "Effective counts of number fields and class-group torsion, part III",
  "parent": "EffectiveCountsOfNumberFieldsAndClassGroupTorsion",
- "summary": "The comparison of the second part's counting and torsion statements, and of its discriminant bound, with the library and the tree: a sharp root-discriminant bound under restricted ramification with a floored wild term, attained on the classical examples and implying the second part's and Serre's bounds; the two-sided size 0.32 L^3 <= log2 H(N) <= 2(L+3)^3 of Tau Ceti's explicit Hermite count and the explicit count of fields unramified outside m without 𝒮; the Galois group of an embedded field on its embeddings, with Ind(a) iff a <= ind(G_K); the second part's forms with an arbitrary exponent as propositions, Malle's upper bound with an explicit constant given 𝒮, and the equivalence of the index-condition form with the upper half of the weak Malle conjecture; and the cases the tree proves without 𝒮, including the exact count 3(h3 - 1)/2 of cubic fields of a fundamental discriminant.",
+ "summary": "The comparison of the second part's counting and torsion statements, and of its discriminant bound, with the library and the tree: a sharp root-discriminant bound under restricted ramification with a floored wild term, attained on the classical examples and implying the second part's and Serre's bounds; the two-sided size 0.32 L^3 <= log2 H(N) <= 2(L+3)^3 of Tau Ceti's explicit Hermite count and the explicit count of fields unramified outside m without 𝒮; the Galois group of an embedded field on its embeddings, with Ind(a) iff a <= ind(G_K); the second part's forms with an arbitrary exponent as propositions, Malle's upper bound with an explicit constant given 𝒮, and the equivalence of the index-condition form with the upper half of the weak Malle conjecture; and the cases that follow from the tree's counts without 𝒮, including the exact count 3(h3 - 1)/2 of cubic fields of a fundamental discriminant.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -25,7 +25,7 @@
      ],
      "locator": {
       "source": "serre1981",
-      "where": "§1.2, Proposition 2 and its corollary, pp. 127-128; §1.3, inequality (5) in the proof of Proposition 4, p. 129 (bound with log n/log p; the floor and the tame sum over S are this roadmap's)"
+      "where": "§1.2, Proposition 2 and its corollary, pp. 127-128; §1.3, inequality (5) in the proof of Proposition 4, p. 129 (bound with log n/log p; the floor in the root-discriminant bound and the tame sum over S are this roadmap's; LSABC26's NumberField.IsUnramifiedOutside.log_rootDiscr_le has 1/[K:Q] and 6n, the lcm form being the second part's 10.1)"
      },
      "prerequisites": [
       "gap:sharp-root-discriminant-bound",
@@ -228,11 +228,12 @@
      "id": "15.3",
      "kind": "theorem",
      "name": "EffectiveCounts.hermiteCountBound_vs_towerConstant",
-     "statement": "For d, n', N with n', N >= 1 and L = log2 N: (a) if 2(L+3)^3 <= Y(d,n') then H(N) <= A(d,n'); (b) if L^3 >= 8 Y(d,n') then H(N) > A(d,n') N^(1+1/n'); (c) H(N) < A(D_N, n'), and every number field with |disc K| <= N has degree at most D_N.",
+     "statement": "For d, n', N with n', N >= 1 and L = log2 N: (a) if 2(L+3)^3 <= Y(d,n') then H(N) <= A(d,n'); (b) if L^3 >= 8 Y(d,n') then H(N) > A(d,n') N^(1+1/n'); (c) H(N) < A(D_N, n'), and every number field with |disc K| <= N has degree at most D_N. Given 𝒮, the embedded fields of degree <= d with |disc K| <= X number at most the smaller of H(floor X) and the second part's 13.3 bound A(d,n') X^(1+1/n'); (a) and (b) decide which is smaller below and above the two thresholds, and the bounds of 13.1, 13.2 and 13.4 are likewise at least A(d,n').",
      "hypotheses": [
       "n' >= 1",
       "N >= 1",
-      "Y(d,n') = log2 A(d,n')"
+      "Y(d,n') = log2 A(d,n')",
+      "𝒮 (the base's 3.1) for the closing comparison with the second part's 13.3 only"
      ],
      "locator": {
       "source": "LSABC26",
@@ -241,6 +242,11 @@
      "prerequisites": [
       "target:15.1",
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §13.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §13.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §13.3",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §13.4",
       "mathlib:NumberField.hermiteTheorem.rank_le_rankOfDiscrBdd",
       "tauceti:Nat.tower",
       "tauceti:Nat.monotone_tower"
@@ -274,7 +280,7 @@
      "id": "16.1",
      "kind": "definition",
      "name": "EffectiveCounts.galoisGroupOnEmbeddings",
-     "statement": "For an embedded field K of degree n, G_K is the image of Aut(A/Q) -> Perm(Hom(K, A)), gamma |-> (tau |-> gamma o tau). (i) transitive; (ii) isomorphic to Gal(N/Q) for N the normal closure of K in the algebraic closure of Q in A, so #G_K = [N:Q]; (iii) permutation-isomorphic to the Galois group of the minimal polynomial of a primitive element on its roots; (iv) a numbering gives a transitive subgroup of S_n up to conjugacy, the group of ArithmeticStatisticsPartV §3.9's Z(Q, G; x); (v) K Galois iff #G_K = n iff simply transitive; (vi) ind(K, gamma) is the index of the induced permutation.",
+     "statement": "For an embedded field K of degree n, G_K is the image of Aut(A/Q) -> Perm(Hom(K, A)), gamma |-> (tau |-> gamma o tau) (MulAction.toPermHom): the group of the Galois-group restriction of ArithmeticStatisticsPartIV §3.1, there for A an algebraic closure of Q, here over every A; the two agree by (ii). (i) transitive; (ii) isomorphic to Gal(N/Q) for N the normal closure of K in the algebraic closure of Q in A, so #G_K = [N:Q], and G_K is unchanged when A is replaced by A_0, where it is ArithmeticStatisticsPartIV §3.1's group; (iii) permutation-isomorphic to the Galois group of the minimal polynomial of a primitive element on its roots, at A = A_0 the identification ArithmeticStatisticsPartIV §3.1 states; (iv) a numbering gives a transitive subgroup of S_n up to conjugacy, conjugacy to G being ArithmeticStatisticsPartIV §3.1's Galois-group restriction at Gamma = G, and the condition of ArithmeticStatisticsPartV §3.9's Z(Q, G; x); (v) K Galois iff #G_K = n iff simply transitive; (vi) ind(K, gamma) is the index of the induced permutation.",
      "hypotheses": [
       "A algebraically closed of characteristic 0",
       "K embedded field of degree n"
@@ -287,8 +293,10 @@
       "gap:galois-group-on-embeddings",
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1",
       "roadmap:ArithmeticStatisticsPartI §0.7",
+      "roadmap:ArithmeticStatisticsPartIV §3.1",
       "roadmap:ArithmeticStatisticsPartV §3.9",
       "mathlib:AlgHom.card",
+      "mathlib:MulAction.toPermHom",
       "mathlib:algebraicClosure",
       "mathlib:algebraicClosure.isAlgClosure",
       "mathlib:AlgHom.liftNormal",
@@ -310,7 +318,7 @@
       {
        "name": "equivGalNormalClosure",
        "role": "compatibility",
-       "statement": "Restriction gives Gal(N/Q) isomorphic to G_K, compatibly with the actions; #G_K = [N:Q]."
+       "statement": "Restriction gives Gal(N/Q) isomorphic to G_K, compatibly with the actions; #G_K = [N:Q]; G_K at A equals G_K at A_0, the group of ArithmeticStatisticsPartIV §3.1."
       },
       {
        "name": "permIsoGalPolynomial",
@@ -320,7 +328,7 @@
       {
        "name": "conjClass",
        "role": "invariance",
-       "statement": "Numberings and isomorphic fields give conjugate subgroups of S_n; K is counted in Z(Q, G; x) iff the subgroup is conjugate to G."
+       "statement": "Numberings and isomorphic fields give conjugate subgroups of S_n; conjugacy to G is ArithmeticStatisticsPartIV §3.1's Galois-group restriction; K is counted in Z(Q, G; x) iff it holds."
       },
       {
        "name": "isGalois_iff",
@@ -557,7 +565,7 @@
      ],
      "locator": {
       "source": "LSABC26",
-      "where": "Statements.lean, Statements.malle_upper_bound and its docstring; kluners2005, Definitions 1.1, 1.2 and Conjecture 1.3, p. 1"
+      "where": "Statements.lean, Statements.malle_upper_bound and its docstring; kluners2005, Definitions 1.1, 1.2 and Conjecture 1.3, p. 1 (the asymptotic form of the conjecture; the weak form meant is ArithmeticStatisticsPartV §3.9's)"
      },
      "prerequisites": [
       "target:16.1",
@@ -595,7 +603,7 @@
   },
   {
    "key": "18",
-   "title": "The statements that the tree proves without 𝒮",
+   "title": "The cases that follow from the tree's counts without 𝒮",
    "targets": [
     {
      "id": "18.1",
@@ -615,6 +623,10 @@
       "target:17.1",
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1",
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §13.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §13.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §13.3",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §13.4",
       "roadmap:ArithmeticStatisticsPartV §3.3",
       "mathlib:Int.IsFundamentalDiscr",
       "mathlib:Int.isFundamentalDiscr_iff_squarefree",
@@ -829,6 +841,7 @@
       "roadmap:ArithmeticStatisticsPartIV §3.1",
       "roadmap:ExplicitNumberFields §5.3",
       "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §13.5",
       "mathlib:NumberField.classNumber",
       "tauceti:NumberField.classNumber_le_bound",
       "tauceti:Nat.tower",
@@ -882,10 +895,14 @@
     "§10.1",
     "§12.2",
     "§12.3",
+    "§13.1",
+    "§13.2",
+    "§13.3",
     "§13.4",
+    "§13.5",
     "§13.6"
    ],
-   "what": "the discriminant bound compared; Cnt and its deductions; the explicit Malle-type count and the forms with an arbitrary exponent, given 𝒮"
+   "what": "the discriminant bound compared; Cnt and its deductions; the explicit counts and torsion bound, given 𝒮, compared with the Hermite count and stated for small degree without 𝒮; the forms with an arbitrary exponent, given 𝒮"
   },
   {
    "roadmap": "ArithmeticStatisticsPartI",
@@ -899,7 +916,7 @@
    "sections": [
     "§3.1"
    ],
-   "what": "torsion counts h_l(K)"
+   "what": "torsion counts h_l(K); the Galois-group restriction, the Galois group of a number field on its embeddings into an algebraic closure of Q and its identification with the permutation Galois group of a defining polynomial"
   },
   {
    "roadmap": "ArithmeticStatisticsPartV",
@@ -968,6 +985,14 @@
     "§R02.3.1"
    ],
    "what": "the convention unramified outside S; Hermite finiteness (Conventions and Checks)"
+  },
+  {
+   "roadmap": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII",
+   "sections": [
+    "§8.3",
+    "§9.1"
+   ],
+   "what": "a generating relative minimum and its use (worked example only)"
   }
  ],
  "consumers": [],
@@ -1007,7 +1032,7 @@
     "17.2",
     "17.3"
    ],
-   "detail": "The base's 1.1 defines the index of an automorphism of A on the embeddings, and ArithmeticStatisticsPartV §3.9 uses the Galois group acting on embeddings inside Z(Q, G; x) without a section of its own. The group, its identification with Gal(N/Q) and with the polynomial Galois group, belongs with the base's 1.1, a design not on main; planned here as 16.1.",
+   "detail": "ArithmeticStatisticsPartIV §3.1 pins the group, as the image of Gal(Qbar/Q) on the embeddings into an algebraic closure, and identifies it with the permutation Galois group of a defining polynomial; ArithmeticStatisticsPartV §3.9 uses it inside Z(Q, G; x). Its properties over an arbitrary algebraically closed A (transitivity, the isomorphism with Gal(N/Q), Galois iff order n, the index of an automorphism read on it) belong with the base's 1.1, a design not on main; planned here as 16.1, which takes the group from ArithmeticStatisticsPartIV §3.1.",
    "needs": "For K embedded of degree n: the image G_K of Aut(A/Q) in Perm(Hom(K, A)), transitive, isomorphic to Gal(N/Q) for the normal closure N, permutation-isomorphic to the Galois group of a defining polynomial, of order n iff K is Galois.",
    "supplier": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII",
    "section": "16.1 (a section of its own; belongs with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1)"
