@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "HeightsOfFilteredBinaryForms"
+
+[[source]]
+id = "AAC26"
+authors = "Levent Alpöge; Andrew V. Sutherland (readable edition)"
+title = "Readable edition of the Alpöge–Anonymous–Claude Lean proofs, project 11-abc-roth-subspace-class-groups"
+year = 2026
+locator_scheme = "section"
+locator = "projects/11-abc-roth-subspace-class-groups/src/P/: files in Framework/BinaryFormFiltrations/SaturatedFamilies and Framework/BinaryFormFiltrations/LocalConditionsAtPoints, with files in Framework/PointHyperplaneModels/ProjectiveLineConfigurations, Framework/ArakelovDegreeBounds/BoundedStepFiltrations, Framework/ArakelovDegreeBounds/FiltrationHeights, Framework/ArakelovDegreeBounds/MapDegreeDefects and LocalDegreesAtPrimes/PrimeWeightedDegrees; the file names are given at each target of the brief"
+version_note = "Machine-written Lean 4 development over Mathlib, unrefereed, not a pinned library: GitHub repository AndrewVSutherland/alpoge-anon-claude at commit 91ea0fd (still the head on 2026-12-19), Apache-2.0 (NOTICE: original release Levent Alpöge, readable edition Andrew V. Sutherland). Same work and key as in ContinuousRankLatticesAndFiltrations, ArakelovDegreesOnArithmeticGaussianGeometriesPartII and the rest of the family. Fetched file: SaturatedFamilies/Data.lean; the 35 other cited files were read through the service at the same commit (BoundedStepFiltrations/Term.lean from its GitHub blob page, the raw file being refused as not a document); all exist there and none contains sorry or an axiom. No identifier or line of it is reused. Cited for definitions and proof routes. The master inequality with its exact error term and the bounds for the jet pairing at every filtration are stated by the roadmap in that generality; the constant 90 is the development's."
+url = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/BinaryFormFiltrations/SaturatedFamilies/Data.lean"
+fetched_from = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/BinaryFormFiltrations/SaturatedFamilies/Data.lean"
+fetched_at = "2026-12-19T00:52:19Z"
+sha256 = "e41ce006f47dade0f0f95941ae5d1b5d33d2aa3d03e54d955ba2d0c274f919cb"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["T1", "T2", "T3", "T4", "T5"]
