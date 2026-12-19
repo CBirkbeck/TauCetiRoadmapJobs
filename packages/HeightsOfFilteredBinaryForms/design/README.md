@@ -214,7 +214,7 @@ Prove, for saturated 𝔟, 𝔟′, nonzero p and c ∈ K ∖ {0}:
 - (d) e·rank 𝔟 − rank 𝔟(e) is nonnegative and nondecreasing in e. For finite degree, degree(𝔟) ≥ 0 is its limit.
 - (e) fibre_(cp)(𝔟) = fibre_p(𝔟), and 𝔟 ≤ 𝔟′ implies fibre_p(𝔟) ⊆ fibre_p(𝔟′).
 - (f) const S has fibre S at every p, rank rank S and degree 0.
-- (g) If ϱ·e − C ≤ rank 𝔟(e) ≤ ϱ·e for all e, for reals ϱ and C, then rank 𝔟 = ϱ.
+- (g) If ϱ·e − C ≤ rank 𝔟(e) ≤ ϱ·e + C for all large e, for reals ϱ and C, then rank 𝔟 = ϱ.
 - (h) *Translates.* fibre_p(γ·𝔟) = fibre_(γp)(𝔟). γ·𝔟 has the rank of 𝔟, has finite degree exactly when 𝔟 has, and then has the degree of 𝔟.
 - (i) *Images.* For a rank-preserving morphism φ, fibre_p(φ(𝔟)) = φ(fibre_p(𝔟)), and φ(𝔟) has the rank of 𝔟, finite degree exactly when 𝔟 has, and then the degree of 𝔟.
 
@@ -226,7 +226,7 @@ Route:
 - (d) Its increments are rank 𝔟 minus those of (c), and 𝔟(0) = 0.
 - (e) ev_(cp) = c^(e−1)·ev_p on Form_e (1.1(c)); monotonicity of joins.
 - (f) Some monomial does not vanish at p, so ev_p(S^e) = S for e ≥ 1; rank S^e = e·rank S.
-- (g) rank 𝔟(e)/e → rank 𝔟 by (c), so rank 𝔟 ≤ ϱ; and e·rank 𝔟 ≥ rank 𝔟(e) ≥ ϱ·e − C by (d).
+- (g) rank 𝔟(e)/e → rank 𝔟 by (c), as 𝔟(0) = 0, and rank 𝔟(e)/e lies within C/e of ϱ for large e.
 - (h) ev_p(f∘γ) = ev_(γp)(f) (1.1(c)), and f ↦ f∘γ is an invertible matrix, which preserves ranks.
 - (i) A rank-preserving morphism commutes with images under matrices and with arbitrary joins (ContinuousRankLatticesAndFiltrations §12.1), and preserves rank.
 
@@ -316,7 +316,7 @@ Route:
 **Checks.**
 
 - *Degree is multiplied by q.* For the tautological line with q = 2 over a field of characteristic 2, rank pull_2(𝔟)(4) = rank 𝔟(2) + rank 𝔟(2) = 2 and rank pull_2(𝔟)(5) = rank 𝔟(3) + rank 𝔟(2) = 3. So e·1 − rank pull_2(𝔟)(e) = 2 for e = 4 and 5, which is 2·degree(𝔟). The fibre at p is K·(p₁², p₂²).
-- *K-valued forms.* For the field system and 𝔟 = const K, pull_p(𝔟) = const K. In degree p·m, the forms of pull_p(𝔟) with only the component F_0 are the forms in X^p and Y^p, which is Tau Ceti `TauCeti.SpecialLinear.frobeniusBinaryForms`.
+- *K-valued forms.* For the field system of a field K of characteristic p and 𝔟 = const K, pull_p(𝔟) = const K. Among the forms of degree p·m, that is in Form_(pm+1), where e_0 = m + 1 and s_0 = 0, the forms of pull_p(𝔟) with only the component F_0 are the forms in X^p and Y^p, which is Tau Ceti `TauCeti.SpecialLinear.frobeniusBinaryForms`. In Form_(pm) they are the Y^(p−1)·F_0(X^p, Y^p) instead.
 
 (AAC26, SF/GradedFamily.lean and SF/Frobenius.lean for the definitions, LC/ExpandCondition.lean for (b), SF/PullEqFam.lean for (c) and (d).)
 
@@ -373,10 +373,10 @@ Prove:
 
 Route:
 
-- (a) Induct on T. For s ∈ T put A₁ = {f : l_s·f ∈ A}. Then rank A = rank ev_s(A) + rank A₁ (1.3(d)). For s′ ≠ s, ev_(s′)(A₁) ⊆ ev_(s′)(A), because ev_(s′)(l_s·f) = l_s(s′)·ev_(s′)(f) with l_s(s′) ≠ 0. Moreover {f : q_(T∖{s})·f ∈ A₁} = {f : q_T·f ∈ A}.
+- (a) Induct on T. For s ∈ T put A₁ = {f : l_s·f ∈ A}. Then rank A = rank ev_s(A) + rank A₁ (1.3(d)). For s′ ≠ s, ev_(s′)(A₁) ⊆ ev_(s′)(A), because ev_(s′)(l_s·f) = l_s(s′)·ev_(s′)(f) (1.1(c)) with l_s(s′) ≠ 0. Moreover {f : q_(T∖{s})·f ∈ A₁} = {f : q_T·f ∈ A}.
 - (b) Each subspace {f : u·f ∈ 𝔞(e + m)} in the join defining sat(𝔞)(e), with u a product of nonzero linear forms, has ev_s of it inside ev_s(𝔞(e + m)) at every point s where u does not vanish. K is infinite, so there are e such points; (a) with A this subspace and T these e points gives rank ≤ ϱ·e. The join is directed (2.4(a)), and the rank of a directed join is the supremum of the ranks (ContinuousRankLatticesAndFiltrations §1.3(b)).
 
-*Needs:* 1.3, 2.4; ContinuousRankLatticesAndFiltrations §§1.3 and 10.2; Mathlib `Infinite.exists_notMem_finset`.
+*Needs:* 1.1, 1.3, 2.4; ContinuousRankLatticesAndFiltrations §§1.3 and 10.2; Mathlib `Infinite.exists_notMem_finset`.
 
 **Checks.**
 
@@ -420,7 +420,7 @@ A family over F_2 that evaluation at the three rational points cannot bound; the
 
 ### Dependencies
 
-3.1 uses 1.3 and 2.4 and ContinuousRankLatticesAndFiltrations §§1.3 and 10.2. 3.2 uses 2.2, 2.4 and 3.1 and ContinuousRankLatticesAndFiltrations §10.2.
+3.1 uses 1.1, 1.3 and 2.4 and ContinuousRankLatticesAndFiltrations §§1.3 and 10.2. 3.2 uses 2.2, 2.4 and 3.1 and ContinuousRankLatticesAndFiltrations §10.2.
 
 ## Layer 4: Data at points and their sections
 
@@ -628,7 +628,7 @@ Prove:
 
 Route:
 
-- (a) For e ≤ 2ΣR + 1 and e′ ≥ e, G(e, e′) ⊆ H_e(e′) and V·H_e(e′) ⊆ G(e, e′ + 2ΣR). By 4.5(d) and 1.1(a), rank S(e) + (e′ − e)·ρ_e ≤ rank H_e(e′) ≤ rank S(e) + (e′ + 2ΣR − e)·ρ_e. Then 2.2(g) gives rank H_e = ρ_e, and the lower bound gives e′·ρ_e − rank H_e(e′) ≤ e·ρ_e − rank S(e). For e > 2ΣR + 1, H_e = const W, of degree 0, and ρ_e = mass.
+- (a) For e ≤ 2ΣR + 1 and e′ ≥ e, G(e, e′) ⊆ H_e(e′) and V·H_e(e′) ⊆ G(e, e′ + 2ΣR). By 4.5(d) and 1.1(a), rank S(e) + (e′ − e)·ρ_e ≤ rank H_e(e′) ≤ rank S(e) + (e′ + 2ΣR − e)·ρ_e. These are bounds ρ_e·e′ ± C for e′ ≥ e, so 2.2(g) gives rank H_e = ρ_e, and the lower bound gives e′·ρ_e − rank H_e(e′) ≤ e·ρ_e − rank S(e). For e > 2ΣR + 1, H_e = const W, of degree 0, and ρ_e = mass.
 - (b) ev_p(S(e)) ⊆ ev_p(H_e(e)) ⊆ fibre_p(H_e). The outer two have rank ρ_e (4.4(a), 2.2(c)), so they are equal.
 - (c) ev_p(H_e(e)) ⊆ fibre_p(H_e), of rank ρ_e. By 2.2(a), rank ev_p(H_e(e)) = rank H_e(e) − rank H_e(e − 1) for e ≥ 1, the same for every nonzero p. At a point p′ off the points it equals ρ_e by (b). So both sides have rank ρ_e and are equal. For e = 0 both are 0.
 
@@ -802,13 +802,13 @@ Route:
 - (a) 2.3(c), (d): the extra conditions at the first R′ − R coordinates are zeros, and the extra last coordinates are free.
 - (b) *Integer steps.* For z with integer steps within R and q ≥ 2R, the level of Π_q z on (n − 1, n] is 0^(n−R) × ∏_(j<2R) z_(R−j) × W^(q−n−R) for R ≤ n ≤ q − R. By 2.3(c), (d), the integrand of ⟨1_(J_q), Π_q z⟩ − ⟨1_(J_q), Π_q 0⟩ there is j_g(𝔟; z, R). At the 4R other integer levels it is bounded by 3R·mass. So t_q(z) = j_g(𝔟; z, R) + O(R²·mass/q).
 - (b) *Averaging, for each q.* On (θ + n − 1, θ + n] the level of Π_q(disc_(1,θ)(z)) is ∏_i z_(θ+n−i), which is the level of Π_q z at θ + n. Integrating over θ ∈ [0, 1] and n ∈ ℤ is integrating over ℝ (Fubini), and the correction terms [a ≤ 0]·rank J_q contribute −rank J_q/2 to both pairings. So t_q(z) = ∫_0^1 t_q(disc_(1,θ)(z)) dθ exactly.
-- (b) *Shifts and Lipschitz bounds, for each q.* Π_q(shift_a(z)) = shift_a(Π_q z), and ⟨1_S, shift_a(x)⟩ = ⟨1_S, x⟩ + a·rank S (ContinuousRankLatticesAndFiltrationsPartII §8.1(a)), so t_q(shift_a(z)) = t_q(z) + a·rank 𝔟. ⟨w, ·⟩ is ‖w‖-Lipschitz (ContinuousRankLatticesAndFiltrationsPartII §4.1(d)), ‖1_(J_q)‖² = rank J_q, and d(Π_q z, Π_q z′) = √q·d(z, z′) (6.1(d)). So abs(t_q(z) − t_q(z′)) ≤ (rank 𝔟)^(1/2)·d(z, z′), uniformly in q.
+- (b) *Shifts and Lipschitz bounds, for each q.* Π_q(shift_a(z)) = shift_a(Π_q z), and ⟨1_S, shift_a(x)⟩ = ⟨1_S, x⟩ + a·rank S (ContinuousRankLatticesAndFiltrationsPartII §8.1(a) with φ = id and ψ(s) = s + a, since shift_a(x) = ψ∘x by ContinuousRankLatticesAndFiltrations §3.3(b) and m(1_S) = rank S), so t_q(shift_a(z)) = t_q(z) + a·rank 𝔟. ⟨w, ·⟩ is ‖w‖-Lipschitz (ContinuousRankLatticesAndFiltrationsPartII §4.1(d)), ‖1_(J_q)‖² = rank J_q, and d(Π_q z, Π_q z′) = √q·d(z, z′) (6.1(d)). So abs(t_q(z) − t_q(z′)) ≤ (rank 𝔟)^(1/2)·d(z, z′), uniformly in q.
 - (b) *Existence.* If z is W below −A and 0 above A, then disc_(1,θ)(z) = shift_θ(w_θ) with w_θ having integer steps within ⌈A⌉ + 1. So t_q(z) converges, by the averaging identity, the shift law, the integer case and dominated convergence in θ. Truncations are d-dense (ContinuousRankLatticesAndFiltrationsPartII §8.1(e)), and the t_q are uniformly Lipschitz, so the limit exists for every z. The identities and bounds for each q pass to the limit, which gives (c) except monotonicity, and (e).
 - (c) *Constants and monotonicity.* J_q = S^q for const S (2.3(e)), and a direct computation with 6.1(b) gives ⟨1_S, z⟩. Monotonicity: Π_q is monotone, and so is ⟨1_S, ·⟩ (ContinuousRankLatticesAndFiltrations §8.1(d)).
 - (d) If g′ has the first row of g up to a scalar, then in each degree the jets at g′ are the images of the jets at g under a lower-triangular invertible matrix, which preserves every product of increasing levels (as in 1.2(c)). The values of Π_q z are such products. Meets distribute over the directed joins defining jets (ContinuousRankLatticesAndFiltrations §1.3(d)). Translates and images: 2.3(e), and rank-preserving morphisms preserve pairings (ContinuousRankLatticesAndFiltrationsPartII §8.2(c)).
 - (f) The kernel of the truncation from J_(i+1) to J_i is 0^i × fibre_(P_g)(𝔟) (2.3(b), (d)). So rank(J_(2R) ∩ ∏_(i<2R) z_(R−i)) ≤ Σ_(i<2R) rank(fibre_(P_g)(𝔟) ∩ z_(R−i)), with equality when only the first coordinate is constrained. The first step gives the bound for integer steps, and (c) and (e) extend it to every z.
 
-*Needs:* 2.3, 6.1; ContinuousRankLatticesAndFiltrations §§1.3, 3.3, 8.1 and 10.2; ContinuousRankLatticesAndFiltrationsPartII §§4.1, 7.2, 8.1 and 8.2; Mathlib `MeasureTheory.integral_prod`, `MeasureTheory.tendsto_integral_of_dominated_convergence`.
+*Needs:* 1.2, 2.3, 6.1; ContinuousRankLatticesAndFiltrations §§1.3, 3.3, 8.1 and 10.2; ContinuousRankLatticesAndFiltrationsPartII §§4.1, 7.2, 8.1 and 8.2; Mathlib `MeasureTheory.integral_prod`, `MeasureTheory.tendsto_integral_of_dominated_convergence`.
 
 **Checks.**
 
@@ -914,12 +914,12 @@ Let K be infinite and E data at k points. Prove:
 
 Route:
 
-- (a) *Induction on e.* rank(𝔟(e) ∩ S(e)) ≤ Σ_(j<e) rank(fibre_p 𝔟 ∩ fibre_p H_(j+1)). For s off the points, the kernel of ev_s on 𝔟(e + 1) ∩ S(e + 1) is l_s·(𝔟(e) ∩ S(e)), by saturation of 𝔟 and 4.2. Its image lies in fibre_s(𝔟 ∧ H_(e+1)), since S(e + 1) ⊆ H_(e+1)(e + 1) (5.1(c)). That fibre has rank rank(𝔟 ∧ H_(e+1)) ≤ rank(fibre_p 𝔟 ∩ fibre_p H_(e+1)) (2.2(c), (e)).
+- (a) *Induction on e.* rank(𝔟(e) ∩ S(e)) ≤ Σ_(j<e) rank(fibre_p 𝔟 ∩ fibre_p H_(j+1)). For s off the points, the kernel of ev_s on 𝔟(e + 1) ∩ S(e + 1) is l_s·(𝔟(e) ∩ S(e)), by 1.3(b), saturation of 𝔟 and 4.2. Its image lies in fibre_s(𝔟 ∧ H_(e+1)), since S(e + 1) ⊆ H_(e+1)(e + 1) (5.1(c)). That fibre has rank rank(𝔟 ∧ H_(e+1)) ≤ rank(fibre_p 𝔟 ∩ fibre_p H_(e+1)) (2.2(c), (e)).
 - (a) *Comparison.* By 5.4(b), h_E(p)_(ΣR−j) = fibre_p(H_(j+1)), and h_E(p) has integer steps within ΣR. The identity of the first step of 6.2's route, with S = fibre_p(𝔟) of rank rank 𝔟, gives Σ_(j<e) rank(fibre_p 𝔟 ∩ fibre_p H_(j+1)) = ⟨1_(fibre_p 𝔟), h_E(p)⟩ + (e − ΣR)·rank 𝔟 for e ≥ 2ΣR. Let e → ∞ and use 6.5(b).
 - (a) *Equality for H_e.* G(e, e + j) ⊆ H_e(e + j) ∩ S(e + j) has rank rank S(e) + j·ρ_e (4.5(d)), so Φ_E(H_e) ≥ rank S(e) − (e − ΣR)·ρ_e. On the other side the hulls are nested, so Σ_(j<n) rank(fibre_p H_e ∩ fibre_p H_(j+1)) = rank S(e) + (n − e)·ρ_e, and the comparison gives the same value.
 - (b) Modularity of rank on 𝔟(e) ∩ S(e) and 𝔟′(e) ∩ S(e), whose sum lies in (𝔟 ∨ 𝔟′)(e) ∩ S(e) and whose meet is (𝔟 ∧ 𝔟′)(e) ∩ S(e); 3.2(a) for the ranks and the finite degrees; 6.5(b).
 
-*Needs:* 2.2, 2.4, 3.2, 4.2, 4.5, 5.1, 5.3, 5.4, 6.2, 6.5; ContinuousRankLatticesAndFiltrations §§8.1 and 10.2.
+*Needs:* 1.3, 2.2, 2.4, 3.2, 4.2, 4.5, 5.1, 5.3, 5.4, 6.2, 6.5; ContinuousRankLatticesAndFiltrations §§8.1 and 10.2.
 
 **Checks.**
 
@@ -965,22 +965,22 @@ Route:
 
 **Checks.**
 
-- *Two lines.* In the system of all subspaces of the powers of K² with rank the dimension, two points with z_0 = 1_(ℓ₁) and z_1 = 1_(ℓ₂) for distinct lines have h_E(p) = const_1 at every p (ContinuousRankLatticesAndFiltrations §7.1, Checks). For y = 1_(ℓ₃), (b) reads 0 + 0 < ⟨const_1, 1_(ℓ₃)⟩ = 1, strict.
+- *Two lines.* In the system of all subspaces of the powers of K² with rank the dimension, two points with z_0 = 1_(ℓ₁) and z_1 = 1_(ℓ₂) for distinct lines have h_E(p) = const_1 at every p (ContinuousRankLatticesAndFiltrations §7.1, Checks). For y = 1_(ℓ₃) with a third line ℓ₃, distinct from ℓ₁ and ℓ₂, (b) reads 0 + 0 < ⟨const_1, 1_(ℓ₃)⟩ = 1, strict; for ℓ₃ = ℓ₁ it reads 1 + 0 ≤ 1.
 - *Sharpness of the distance bound.* For one point, h_E(p) = z and h_(E′)(p) = z′, so (a) is an equality.
 
 (AAC26, SF/ValueEqZero.lean, LC/SqEqSqValueNonnegLe.lean.)
 
 ### Examples
 
-Shifted products of filtrations; the tautological line and its jet pairings at the point 0; one point, where the slope inequality is an equality; two lines, whose saturated filtration has fibre const_1.
+Shifted products of filtrations; the tautological line and its jet pairings at the point 0; one point, where the slope inequality is an equality at c = h_E = const(z) and strict for the tautological filtration against z = 1_L with L ≠ K·(0, 1); two lines, whose saturated filtration has fibre const_1.
 
 ### Dependencies
 
-6.1 uses ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 3.2, 3.3, 4.2, 4.3, 5.1, 7.2, 9.2 and 10.2 and ContinuousRankLatticesAndFiltrationsPartII §§1.1, 4.2 and 7.2. 6.2 uses 2.3 and 6.1, ContinuousRankLatticesAndFiltrations §§1.3, 3.3, 8.1 and 10.2 and ContinuousRankLatticesAndFiltrationsPartII §§4.1, 7.2, 8.1 and 8.2. 6.3 uses 2.2, 2.3, 2.6, 3.2 and 6.1 and ContinuousRankLatticesAndFiltrations §§4.3, 5.1 and 8.1. 6.4 uses 2.6 and 6.1–6.3, CATZeroSpaces §1.3, ContinuousRankLatticesAndFiltrations §§7.2 and 8.1 and ContinuousRankLatticesAndFiltrationsPartII §§4.1, 4.2 and 7.2. 6.5 uses 1.4, 2.1–2.3, 4.1, 6.2 and 6.4 and ContinuousRankLatticesAndFiltrations §§1.2, 9.2 and 10.2. 6.6 uses 2.2, 2.4, 3.2, 4.2, 4.5, 5.1, 5.3, 5.4, 6.2 and 6.5 and ContinuousRankLatticesAndFiltrations §§8.1 and 10.2. 6.7 uses 5.4 and 6.3–6.6 and ContinuousRankLatticesAndFiltrations §8.1. 6.8 uses 5.4, 5.6, 6.3, 6.4, 6.6 and 6.7 and ContinuousRankLatticesAndFiltrations §§7.1, 7.2 and 8.1.
+6.1 uses ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 3.2, 3.3, 4.2, 4.3, 5.1, 7.2, 9.2 and 10.2 and ContinuousRankLatticesAndFiltrationsPartII §§1.1, 4.2 and 7.2. 6.2 uses 1.2, 2.3 and 6.1, ContinuousRankLatticesAndFiltrations §§1.3, 3.3, 8.1 and 10.2 and ContinuousRankLatticesAndFiltrationsPartII §§4.1, 7.2, 8.1 and 8.2. 6.3 uses 2.2, 2.3, 2.6, 3.2 and 6.1 and ContinuousRankLatticesAndFiltrations §§4.3, 5.1 and 8.1. 6.4 uses 2.6 and 6.1–6.3, CATZeroSpaces §1.3, ContinuousRankLatticesAndFiltrations §§7.2 and 8.1 and ContinuousRankLatticesAndFiltrationsPartII §§4.1, 4.2 and 7.2. 6.5 uses 1.4, 2.1–2.3, 4.1, 6.2 and 6.4 and ContinuousRankLatticesAndFiltrations §§1.2, 9.2 and 10.2. 6.6 uses 1.3, 2.2, 2.4, 3.2, 4.2, 4.5, 5.1, 5.3, 5.4, 6.2 and 6.5 and ContinuousRankLatticesAndFiltrations §§8.1 and 10.2. 6.7 uses 5.4 and 6.3–6.6 and ContinuousRankLatticesAndFiltrations §8.1. 6.8 uses 5.4, 5.6, 6.3, 6.4, 6.6 and 6.7 and ContinuousRankLatticesAndFiltrations §§7.1, 7.2 and 8.1.
 
 ## Layer 7: Frobenius limits of placed filtrations
 
-Throughout, M is a finite-mass system over a field K. Points of P¹(K) are acted on coordinatewise by field automorphisms. For a point a ∈ K the standard matrix is [[1, −a], [0, 1]], with zero a, and at ∞ it is [[0, 1], [−1, 0]]; both have determinant 1.
+Throughout, M is a finite-mass system over a field K. Points of P¹(K) are acted on coordinatewise by field automorphisms. For a point a ∈ K the standard matrix is [[1, −a], [0, 1]], with zero a, and at ∞ it is [[0, 1], [−1, 0]]; both have determinant 1. The laws of Frobenius limits carry one numbering, (1)–(10), across 7.3–7.5: (1), (2) and (4) in 7.3, (3), (5)–(8) and (10) in 7.4, and (9) in 7.5.
 
 ### 7.1 Frobenius pullback of data
 
@@ -993,16 +993,16 @@ Route:
 
 - (a) *Levels.* For z with integer steps within R, (q·z)_(qR−j) = z_(R−⌊j/q⌋). So at each point the conditions of E′ are the local conditions at g′_v with the levels j ↦ A_(⌊j/q⌋), where A_j = (z_v)_(R_v−j) are the levels of E at g_v.
 - (a) *The per-point lemma, outlined.* For invertible g, g′ with λ_(g′)^q = λ_g(X^q, Y^q) and increasing levels A, LC_(g′)(j ↦ A_(⌊j/q⌋)) = pull_q(LC_g(A)). By 1.2(c) the second rows are free, so take the second row of g to be the q-th power of that of g′, of determinant (det g′)^q ≠ 0. Then F ↦ F(X^q, Y^q) sends λ_g and λ′_g to λ_(g′)^q and λ′_(g′)^q. The step that carries the difficulty is the comparison of two residue decompositions: that of pull_q in the coordinates X, Y, which defines it, and that in the local coordinates λ_(g′), λ′_(g′), in which the conditions are read. Equivalently, it is the equivariance γ·pull_q(𝔟) = pull_q(γ^(q)·𝔟) of pullbacks under substitution, with γ^(q) the entrywise q-th power of γ, which uses additivity of q. Given the equivariance, the lemma at g′ = 1 is the definition of pull_q. The development proves the lemma in LC/ExpandCondition.lean. Intersect over the points.
-- (b) By 5.5, take R′_v = q·R_v. The level indices satisfy n′(a) ≤ q·n(a/q). E′.S(q·n) = pull_q(E.S)(q·n) ⊆ pull_q(H_n)(q·n), because every component of degree n lies in S(n) ⊆ H_n(n). pull_q(H_n) is saturated (2.5(b)), so H′_(q·n) ≤ pull_q(H_n) by 5.2, and (h_(E′))_a ≤ pull_q((h_E)_(a/q)). By 2.5(c), h_(E′)(p) ≤ q·h_E((p₁^q, p₂^q)) levelwise. Both have first moment q·Σ_v m(z_v) (5.4(d), dilation), so they are equal (ContinuousRankLatticesAndFiltrations §8.1(d)).
+- (b) By 5.5, take R′_v = q·R_v. The level indices satisfy n′(a) ≤ q·n(a/q). E′.S(q·n) = pull_q(E.S)(q·n) ⊆ pull_q(H_n)(q·n), because every component of degree n lies in S(n) ⊆ H_n(n) (5.1(c)). pull_q(H_n) is saturated (2.5(b)), so H′_(q·n) ≤ pull_q(H_n) by 5.2, and (h_(E′))_a ≤ pull_q((h_E)_(a/q)). By 2.5(c), h_(E′)(p) ≤ q·h_E((p₁^q, p₂^q)) levelwise. Both have first moment q·Σ_v m(z_v) (5.4(d), dilation), so they are equal (ContinuousRankLatticesAndFiltrations §8.1(d)).
 
-*Needs:* 1.2, 2.5, 4.1, 5.2, 5.4, 5.5; ContinuousRankLatticesAndFiltrations §§3.3 and 8.1.
+*Needs:* 1.2, 2.5, 4.1, 5.1, 5.2, 5.4, 5.5; ContinuousRankLatticesAndFiltrations §§3.3 and 8.1.
 
 **Checks.**
 
 - *q = 1.* pull_1 is the identity and (b) reads h_(E′)(p) = h_E(p).
 - *One point.* For E′ with one point at a and filtration q·z, and E with one point at a^q and filtration z, both sides of (b) are q·z.
 
-(AAC26, LC/PowIdentity.lean for (a) and (b), LC/ExpandCondition.lean for the per-point lemma, LC/ValuationBound.lean for the levels.)
+(AAC26, LC/PowIdentity.lean for the levels, (a) and (b), LC/ExpandCondition.lean for the per-point lemma, LC/ValuationBound.lean for (b) at a Frobenius datum and at the powers p^i of the characteristic.)
 
 ### 7.2 Placed fibres and Frobenius approximants
 
@@ -1080,7 +1080,7 @@ Real shifts c_v are approximated by ⌊c_v·p^f⌋/p^f.
 **Checks.**
 
 - *One and two points.* FL({a}, z, s) = z_a does not depend on s, even at s = a. For two distinct lines ℓ₁, ℓ₂ in the system of all subspaces of the powers of K², FL({a, b}, z, s) = 1_(ℓ₁) ⊞ 1_(ℓ₂) = const_1 for z_a = 1_(ℓ₁) and z_b = 1_(ℓ₂).
-- *Norm bound and superadditivity at two points.* ‖const_1‖² = 2 ≤ (‖1_(ℓ₁)‖ + ‖1_(ℓ₂)‖)² = 4, and for u = 1_(ℓ₃), (5) reads 0 + 0 ≤ 1.
+- *Norm bound and superadditivity at two points.* ‖const_1‖² = 2 ≤ (‖1_(ℓ₁)‖ + ‖1_(ℓ₂)‖)² = 4, and for u = 1_(ℓ₃) with a third line ℓ₃, distinct from ℓ₁ and ℓ₂, (5) reads 0 + 0 ≤ 1.
 
 (AAC26, PLC/AppRangeCondition.lean.)
 
@@ -1103,11 +1103,11 @@ Route: if every p^f·z_v (v ∈ N) has integer steps within some R, the argument
 
 ### Examples
 
-Placed fibres of one point, rounding const_(1/2) up to const_1; the Frobenius limit const_(1/2) of the same data; two lines, whose Frobenius limit is const_1 at every point.
+Placed fibres of one point, rounding const_(1/2) down to const_0; the Frobenius limit const_(1/2) of the same data; two lines, whose Frobenius limit is const_1 at every point.
 
 ### Dependencies
 
-7.1 uses 1.2, 2.5, 4.1, 5.2, 5.4 and 5.5 and ContinuousRankLatticesAndFiltrations §§3.3 and 8.1. 7.2 uses 2.5, 4.6, 5.5, 6.8 and 7.1, ContinuousRankLatticesAndFiltrations §§3.3 and 10.3 and ContinuousRankLatticesAndFiltrationsPartII §§7.2 and 8.1. 7.3 uses 5.4 and 7.2, ContinuousRankLatticesAndFiltrations §6.2 and ContinuousRankLatticesAndFiltrationsPartII §8.1. 7.4 uses 4.6, 5.4–5.7, 6.8, 7.2 and 7.3, ContinuousRankLatticesAndFiltrations §§5.2, 6.3 and 12.1 and ContinuousRankLatticesAndFiltrationsPartII §4.1. 7.5 uses 7.2–7.4.
+7.1 uses 1.2, 2.5, 4.1, 5.1, 5.2, 5.4 and 5.5 and ContinuousRankLatticesAndFiltrations §§3.3 and 8.1. 7.2 uses 2.5, 4.6, 5.5, 6.8 and 7.1, ContinuousRankLatticesAndFiltrations §§3.3 and 10.3 and ContinuousRankLatticesAndFiltrationsPartII §§7.2 and 8.1. 7.3 uses 5.4 and 7.2, ContinuousRankLatticesAndFiltrations §6.2 and ContinuousRankLatticesAndFiltrationsPartII §8.1. 7.4 uses 4.6, 5.4–5.7, 6.8, 7.2 and 7.3, ContinuousRankLatticesAndFiltrations §§5.2, 6.3 and 12.1 and ContinuousRankLatticesAndFiltrationsPartII §4.1. 7.5 uses 7.2–7.4.
 
 ## Layer 8: Sections over an arithmetic Gaussian geometry
 
@@ -1251,7 +1251,7 @@ Stated elsewhere and used here, not restated:
 
 Outside this roadmap:
 
-- the estimates at integer points (good reduction, heights at coprime points, fibres at coprime points, the place function at a prime, the four-point inequality) and the ten estimates, which belong to HeightsOfFilteredBinaryFormsPartII;
+- the estimates at integer points (good reduction, heights at coprime points, fibres at coprime points, the place function at a prime, the four-point inequality) and the ten estimates, which belong to the planned roadmap HeightsOfFilteredBinaryFormsPartII;
 - prime-power filtration systems, the comparison of ranks with dimensions of polynomial spaces, and counterparts of the sections over number fields, which belong to the planned roadmaps named under Downstream consumers;
 - the development's lower bound for the jet pairing at a point off the points, for k ≥ 2 at mass 1 (AAC26, LC/ValuationBound.lean), which no statement here or in the planned roadmaps uses.
 
@@ -1296,7 +1296,7 @@ Roadmaps and libraries that use nearby words own other objects:
 - §1.1: geodesic points and their preservation by distance-preserving maps, used in 6.1.
 - §§4.1, 4.2: the pairing ⟨·,·⟩ = (‖x‖² + ‖y‖² − d²)/2, its Lipschitz bound and geodesic concavity, the box sum with its superadditivity, laws and criterion, used in 6.1–6.4, 7.4 and 7.5.
 - §7.2: the cone theorem, that the L² filtrations of a continuous rank lattice form a Hadamard space with ⊞ = ∗ and ⟨x, y⟩ = M(x, y), used in Layer 6.
-- §8.1: functional calculus, ⟨x, shift_a(y)⟩ = ⟨x, y⟩ + a·m(x), the discretisation estimate d(x, disc_(δ,θ)(x)) ≤ δ·val(⊤)^(1/2) and convergence of truncations, used in 6.2, 7.2 and 7.3.
+- §8.1: functional calculus, (a) ⟨φ∘x, ψ∘y⟩ = ∫ φ(s)ψ(t) dν_(x,y) for increasing φ, ψ of linear growth, whose case φ = id, ψ(s) = s + a is ⟨x, shift_a(y)⟩ = ⟨x, y⟩ + a·m(x); (d) the discretisation estimate d(x, disc_(δ,θ)(x)) ≤ δ·val(⊤)^(1/2); (e) convergence of truncations; used in 6.2, 7.2 and 7.3.
 - §8.2: maps of lattices, the preservation of pairings by rank-preserving morphisms, used in 6.2.
 
 Product filtrations, which belong with ContinuousRankLatticesAndFiltrationsPartII Layer 8, are stated in 6.1.

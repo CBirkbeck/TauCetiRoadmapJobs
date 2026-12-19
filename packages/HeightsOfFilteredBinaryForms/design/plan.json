@@ -267,7 +267,7 @@
      "id": "2.2",
      "kind": "definition",
      "name": "FilteredBinaryForm.formFibre",
-     "statement": "fibre_p(b) = join_e ev_p(b(e)), rank b = sup of increments, finite degree and degree(b) = sup(e rank b - rank b(e)); rank ev_p(b(e+1)) = rank b(e+1) - rank b(e); increments nondecreasing to rank b = rank fibre_p(b); e rank b - rank b(e) nondecreasing from 0; fibres depend on the point; const S has fibre S, rank rank S, degree 0; rho e - C <= rank b(e) <= rho e gives rank b = rho; translates and rank-preserving images preserve rank and degree with transported fibres.",
+     "statement": "fibre_p(b) = join_e ev_p(b(e)), rank b = sup of increments, finite degree and degree(b) = sup(e rank b - rank b(e)); rank ev_p(b(e+1)) = rank b(e+1) - rank b(e); increments nondecreasing to rank b = rank fibre_p(b); e rank b - rank b(e) nondecreasing from 0; fibres depend on the point; const S has fibre S, rank rank S, degree 0; rho e - C <= rank b(e) <= rho e + C for large e gives rank b = rho; translates and rank-preserving images preserve rank and degree with transported fibres.",
      "hypotheses": [
       "b saturated",
       "p != 0"
@@ -475,7 +475,7 @@
       {
        "name": "constantPullback",
        "kind": "compatibility",
-       "statement": "pull_p(const K) = const K; its F_0-only forms in degree p m are frobeniusBinaryForms"
+       "statement": "field system of a field of characteristic p: pull_p(const K) = const K; its F_0-only forms of degree p m, in Form_(pm+1), are frobeniusBinaryForms (in Form_(pm) they are Y^(p-1) F_0(X^p, Y^p))"
       }
      ]
     },
@@ -550,6 +550,7 @@
       "where": "SF/TendstoCofinite.lean"
      },
      "prerequisites": [
+      "target:1.1",
       "target:1.3",
       "target:2.4",
       "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
@@ -1204,6 +1205,7 @@
       "where": "SF/SaturatedFiltration.lean, SF/PullEqMul.lean, SF/LimUnderLeMatrix.lean, SF/SqrtBound.lean"
      },
      "prerequisites": [
+      "target:1.2",
       "target:2.3",
       "target:6.1",
       "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
@@ -1412,6 +1414,7 @@
       "where": "SF/ValueEqZero.lean, SF/StepBound.lean"
      },
      "prerequisites": [
+      "target:1.3",
       "target:2.2",
       "target:2.4",
       "target:3.2",
@@ -1502,7 +1505,7 @@
       {
        "name": "twoLines",
        "kind": "computation",
-       "statement": "z_0 = 1_(l1), z_1 = 1_(l2): h_E(p) = const_1; with y = 1_(l3), 0 + 0 < 1"
+       "statement": "z_0 = 1_(l1), z_1 = 1_(l2): h_E(p) = const_1; with y = 1_(l3), l3 distinct from l1 and l2, 0 + 0 < 1; for l3 = l1, 1 + 0 <= 1"
       },
       {
        "name": "onePointSharp",
@@ -1529,12 +1532,13 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "LC/PowIdentity.lean, LC/ExpandCondition.lean, LC/ValuationBound.lean"
+      "where": "LC/PowIdentity.lean (the levels, (a), (b)), LC/ExpandCondition.lean (the per-point lemma), LC/ValuationBound.lean ((b) at a Frobenius datum and at p^i)"
      },
      "prerequisites": [
       "target:1.2",
       "target:2.5",
       "target:4.1",
+      "target:5.1",
       "target:5.2",
       "target:5.4",
       "target:5.5",
@@ -1681,7 +1685,7 @@
       {
        "name": "twoLines",
        "kind": "computation",
-       "statement": "FL({a,b}) = 1_(l1) box 1_(l2) = const_1, norm^2 2 <= 4"
+       "statement": "FL({a,b}) = 1_(l1) box 1_(l2) = const_1, norm^2 2 <= 4; u = 1_(l3), l3 distinct from l1 and l2: 0 + 0 <= 1"
       }
      ]
     },
