@@ -1,0 +1,1582 @@
+{
+ "roadmap": "PolynomialsInWittCoordinates",
+ "title": "Polynomials in Witt coordinates",
+ "parent": null,
+ "summary": "The polynomial ring R(dep) in the Witt coordinates of a product of truncated Witt groups over a commutative ring, with real weights and digit degrees; its Hopf structure (identified with Tau Ceti's coordinate Hopf algebras of W_n), coefficient operators D_I, translations and vanishing subspaces with their digit-degree, Leibniz and composition laws; invariant derivations and their p-th powers, ideals of derivatives, the weight-one embedding and Frobenius twists; the Artin–Hasse exponential as a homomorphism over every Z_(p)-algebra, Artin–Hasse residue sequences and point elements; group-like families and polynomials, their factorisation into truncated Artin–Hasse factors and lift data; and coordinate duality data over every field of characteristic p.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Weighted Witt-coordinate rings, translation and its coefficient operators",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "WittVector.isWeightedHomogeneous_wittStructureInt",
+     "statement": "(a) With the variable (s, i) of weight p^i: if Φ ∈ ℤ[X_s] is homogeneous of degree m, the n-th Witt structure polynomial of Φ is weighted homogeneous of weight m·p^n. For every Φ its monomials have weight ≤ deg Φ·p^n, and ≥ p^n when Φ has no constant term. In particular S_n(ξ, η) = ξ_n + η_n + (monomials containing some ξ_i and some η_k with i, k < n) and S_n(ξ, 0) = ξ_n.",
+     "hypotheses": [
+      "p prime",
+      "σ any type",
+      "Φ ∈ ℤ[X_s : s ∈ σ]"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "WCP/DepRestrictSupport.lean (the weights); weighted form this roadmap's"
+     },
+     "prerequisites": [
+      "mathlib:wittStructureInt",
+      "mathlib:wittStructureInt_prop",
+      "mathlib:wittPolynomial",
+      "mathlib:WittVector.wittAdd",
+      "mathlib:MvPolynomial.IsWeightedHomogeneous"
+     ],
+     "api": [
+      {
+       "name": "WittVector.wittStructureInt_weight_le",
+       "role": "lemma",
+       "statement": "every monomial of the n-th structure polynomial has weight ≤ deg Φ·p^n"
+      },
+      {
+       "name": "WittVector.le_weight_wittStructureInt",
+       "role": "lemma",
+       "statement": "if Φ has no constant term, every monomial has weight ≥ p^n"
+      },
+      {
+       "name": "WittVector.wittAdd_eq_add_add_mixed",
+       "role": "lemma",
+       "statement": "S_n − ξ_n − η_n is a sum of monomials containing both a ξ_i and an η_k with i, k < n"
+      }
+     ],
+     "tests": [
+      {
+       "name": "wittAdd_one_p_two",
+       "kind": "non-example",
+       "statement": "p = 2: S_1 = ξ_1 + η_1 − ξ_0η_0 has weight 2 in both monomials but ordinary degrees 1 and 2"
+      },
+      {
+       "name": "wittMul_one_p_two",
+       "kind": "computation",
+       "statement": "p = 2, Φ = X_0X_1, n = 1: X_(0,1)X_(1,0)² + X_(0,0)²X_(1,1) + 2X_(0,1)X_(1,1), all of weight 4"
+      },
+      {
+       "name": "constant_one",
+       "kind": "degenerate",
+       "statement": "Φ = 1: the structure polynomials are 1, 0, 0, …, of weight 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "WittCoordinates.weight",
+     "statement": "On exponent vectors a of Γ(dep): w_ω(a) = Σ_β ω_(l(β))·p^(j(β)+1−dep(l(β)))·a_β, w′_ω(a) = Σ_β ω_(l(β))·p^(−j(β))·a_β, ht(a) = Σ_β j(β)·p^(−j(β))·a_β, d_l(a) = Σ_j p^j·a_(l,j), d^rev_l(a) = Σ_j p^(dep(l)−1−j)·a_(l,j); the reversal ρ(l, j) = (l, dep(l)−1−j); P_<N = span{X^a : w_1(a) < N} in R(dep) = K[X_β : β ∈ Γ(dep)].",
+     "hypotheses": [
+      "p prime",
+      "ι a finite type",
+      "dep : ι → ℕ",
+      "K a commutative ring",
+      "ω : ι → ℝ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "WCP/DepRestrictSupport.lean (weights, digit degrees, spans); WGR/AffineHeight.lean (reversed weights, heights)"
+     },
+     "prerequisites": [
+      "mathlib:MvPolynomial",
+      "mathlib:MvPolynomial.restrictSupport",
+      "mathlib:Finsupp.weight"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.weight_eq_sum_digitDegree",
+       "role": "lemma",
+       "statement": "w_ω(a) = Σ_l ω_l·d_l(a)/p^(dep(l)−1), and likewise w′_ω with d^rev"
+      },
+      {
+       "name": "WittCoordinates.revWeight_eq_weight_reverse",
+       "role": "lemma",
+       "statement": "w′_ω(a) = w_ω(a∘ρ) and d^rev(a) = d(a∘ρ)"
+      },
+      {
+       "name": "WittCoordinates.finite_weight_le",
+       "role": "lemma",
+       "statement": "{a : w_1(a) ≤ γ} is finite; P_<N is free with the monomials of weight < N as basis"
+      },
+      {
+       "name": "WittCoordinates.digitDegree_eq_zero_iff",
+       "role": "lemma",
+       "statement": "d(a) = 0 iff a = 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth2_p3",
+       "kind": "computation",
+       "statement": "depth 2, p = 3: X_0²X_1 has d = 5, d^rev = 7, w_1 = 5/3, w′_1 = 7/3, ht = 1/3"
+      },
+      {
+       "name": "depth2_p2_count",
+       "kind": "computation",
+       "statement": "depth 2, p = 2: six monomials with w_1 < 2 and six with w′_1 < 2, exchanged by ρ"
+      },
+      {
+       "name": "no_variables",
+       "kind": "degenerate",
+       "statement": "no variables: R(dep) = K, P_<N = K for N > 0 and 0 for N ≤ 0"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "construction",
+     "name": "WittCoordinates.hopfAlgebra",
+     "statement": "Evaluation at points z (z_l ∈ W(S)); Δ = evaluation at X ⊕ Y, counit = evaluation at 0, antipode = evaluation at −X make R(dep) a commutative cocommutative Hopf algebra whose S-points are ∏_l W_dep(l)(S) naturally; for each l the coordinate inclusion from TauCeti.WittGroup.coordinateHopfAlgebra p dep(l) K is a Hopf map, and for ι = ι₁ ⊔ ι₂ multiplication R(dep|ι₁) ⊗ R(dep|ι₂) ≅ R(dep) as Hopf algebras, compatibly with TauCeti.AffineGroup.Product.pointsMulEquiv; P(z) depends only on the truncations of the z_l to length dep(l); base change K → K′.",
+     "hypotheses": [
+      "p prime",
+      "ι a finite type",
+      "dep : ι → ℕ",
+      "K a commutative ring"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "WCP/DepRestrictSupport.lean (evaluation, generic point, Δ); WCP/PderivEqZero.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:WittVector",
+      "mathlib:TruncatedWittVector",
+      "mathlib:WittVector.truncate",
+      "mathlib:MvPolynomial.aeval",
+      "mathlib:Bialgebra",
+      "mathlib:HopfAlgebra",
+      "tauceti:TruncatedWittVector.algHomEquiv",
+      "tauceti:TauCeti.WittGroup.coordinateHopfAlgebra",
+      "tauceti:TauCeti.WittGroup.coordinateHopfAlgebra_comul_X",
+      "tauceti:TauCeti.WittGroup.pointsMulEquiv",
+      "tauceti:TauCeti.Bialgebra.TensorProduct.includeLeft",
+      "tauceti:TauCeti.Bialgebra.TensorProduct.includeRight",
+      "tauceti:TauCeti.AffineGroup.Product.pointsMulEquiv"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.algHomEquiv",
+       "role": "equivalence",
+       "statement": "K-algebra maps R(dep) → S ≃ families of truncated Witt vectors in W_dep(l)(S)"
+      },
+      {
+       "name": "WittCoordinates.eval_eq_of_truncate_eq",
+       "role": "lemma",
+       "statement": "P(z) = P(z′) when z_l and z′_l have equal truncations to length dep(l)"
+      },
+      {
+       "name": "WittCoordinates.pointsMulEquiv",
+       "role": "equivalence",
+       "statement": "convolution group of S-points ≃ ∏_l W_dep(l)(S), natural in S"
+      },
+      {
+       "name": "WittCoordinates.includeVar_bialgHom",
+       "role": "lemma",
+       "statement": "the inclusion of the l-th factor is a Hopf map from TauCeti.WittGroup.coordinateHopfAlgebra"
+      },
+      {
+       "name": "WittCoordinates.sumTensorEquiv",
+       "role": "equivalence",
+       "statement": "R(dep) ≅ R(dep|ι₁) ⊗ R(dep|ι₂) as Hopf algebras for ι = ι₁ ⊔ ι₂"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_factor",
+       "kind": "compatibility",
+       "statement": "ι a point, dep = n: the comultiplication is that of TauCeti.WittGroup.coordinateHopfAlgebra p n K; n = 1 gives Δ(X_0) = X_0 + Y_0"
+      },
+      {
+       "name": "depth2_p2_antipode",
+       "kind": "computation",
+       "statement": "depth 2, p = 2 over ℤ: Δ(X_1) = X_1 + Y_1 − X_0Y_0, antipode X_1 ↦ −X_1 − X_0²"
+      },
+      {
+       "name": "counit",
+       "kind": "computation",
+       "statement": "the counit sends every X_β to 0"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "WittCoordinates.coeffOp",
+     "statement": "(b) D_I(P) = coefficient of Y^I in P(X ⊕ Y); τ_y(P) = P(y ⊕ X); V_y(ω, θ) = {P : τ_y(P) has ω-weight > θ}. D_0 = id, τ_0 = id, τ_(y⊕y′) = τ_y∘τ_(y′) (so τ_y is an automorphism with inverse τ_(−y)), D_I∘τ_y = τ_y∘D_I, Δ∘D_I = (D_I ⊗ id)∘Δ; τ_y is TauCeti.HopfAlgebra.rightTranslationAlgHom at the K-point y.",
+     "hypotheses": [
+      "p prime",
+      "ι a finite type",
+      "dep : ι → ℕ",
+      "K a commutative ring",
+      "y a point over K",
+      "ω : ι → ℝ",
+      "θ ∈ ℝ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "WCP/DepRestrictSupport.lean (D_I, τ_y, V_y, integer points); WCP/PderivEqZero.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "tauceti:TauCeti.HopfAlgebra.rightTranslationAlgHom",
+      "tauceti:TauCeti.HopfAlgebra.rightTranslationAlgHom_apply",
+      "tauceti:TauCeti.HopfAlgebra.rightTranslationAlgAut"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.translate",
+       "role": "definition",
+       "statement": "τ_y as a K-algebra endomorphism, a monoid map from points"
+      },
+      {
+       "name": "WittCoordinates.vanishingSubspace",
+       "role": "definition",
+       "statement": "V_y(ω, θ), the preimage under τ_y of span{w_ω > θ}"
+      },
+      {
+       "name": "WittCoordinates.translate_add",
+       "role": "lemma",
+       "statement": "τ_(y⊕y′) = τ_y∘τ_(y′)"
+      },
+      {
+       "name": "WittCoordinates.coeffOp_translate",
+       "role": "lemma",
+       "statement": "D_I∘τ_y = τ_y∘D_I"
+      },
+      {
+       "name": "WittCoordinates.translate_eq_rightTranslation",
+       "role": "lemma",
+       "statement": "τ_y = TauCeti.HopfAlgebra.rightTranslationAlgHom at y"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth2_p2_values",
+       "kind": "computation",
+       "statement": "depth 2, p = 2 over ℤ: D_(ε_0)(X_1) = −X_0, ⟨2⟩ = (2, −1), τ_⟨1⟩(X_1) = X_1 − X_0; over 𝔽_2, ⟨2⟩ = (0, 1) and τ_⟨1⟩(X_1) = X_0 + X_1"
+      },
+      {
+       "name": "coordinatewise_wrong",
+       "kind": "non-example",
+       "statement": "coordinatewise addition instead of Witt addition would give τ_⟨1⟩(X_1) = X_1"
+      },
+      {
+       "name": "depth1_square",
+       "kind": "computation",
+       "statement": "depth 1: τ_⟨1⟩(X_0²) = X_0² + 2X_0 + 1"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "WittCoordinates.translate_eq_sum_coeffOp",
+     "statement": "(c) τ_y(P) = Σ_a (D_a P)(y)·X^a = Σ_I y^I·D_I(P); P ∈ V_y(ω, θ) iff (D_I P)(y) = 0 for all I with w_ω(I) ≤ θ; the constant term of D_I(P) is the coefficient of X^I in P.",
+     "hypotheses": [
+      "p prime",
+      "ι a finite type",
+      "dep : ι → ℕ",
+      "K a commutative ring",
+      "y a point over K"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "WCP/PderivEqZero.lean; WCP/MvPolynomialIffAeval.lean"
+     },
+     "prerequisites": [
+      "target:1.4"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.mem_vanishingSubspace_iff",
+       "role": "lemma",
+       "statement": "P ∈ V_y(ω, θ) iff (D_I P)(y) = 0 whenever w_ω(I) ≤ θ"
+      },
+      {
+       "name": "WittCoordinates.constantCoeff_coeffOp",
+       "role": "lemma",
+       "statement": "constant term of D_I(P) = coefficient of X^I in P"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth1_hasse",
+       "kind": "compatibility",
+       "statement": "depth 1: D_I = Tau Ceti MvPolynomial.hasseDeriv I, expansion = MvPolynomial.eval_add_eq_finsum_hasseDeriv, and P ∈ V_⟨y⟩(1, θ) iff MvPolynomial.weightedIndex (weights 1) exceeds θ ≥ 0"
+      },
+      {
+       "name": "depth2_p2_expansion",
+       "kind": "computation",
+       "statement": "depth 2, p = 2 over 𝔽_2: τ_⟨1⟩(X_0X_1) = X_0X_1 + X_0² + X_1 + X_0, matching D_a(X_0X_1)(⟨1⟩)"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "WittCoordinates.digitDegree_add_of_mem_support_coeffOp",
+     "statement": "(d) Every monomial X^a of D_I(X^b) has d(a) + d(I) = d(b). Hence D_I lowers ω-weight bounds (≤, <, ≥, >, homogeneous) by w_ω(I), maps V_y(ω, γ) into V_y(ω, γ − w_ω(I)), preserves P_<N and vanishes on P_<N when w_1(I) ≥ N.",
+     "hypotheses": [
+      "p prime",
+      "ι a finite type",
+      "dep : ι → ℕ",
+      "K a commutative ring"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "WCP/PderivEqZero.lean (the law); WCP/MvPolynomialIffAeval.lean (the weight forms); WGR/ExistsLift.lean (D_I on P_<N)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.4"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.coeffOp_mem_vanishingSubspace",
+       "role": "lemma",
+       "statement": "D_I maps V_y(ω, γ) into V_y(ω, γ − w_ω(I))"
+      },
+      {
+       "name": "WittCoordinates.coeffOp_eq_zero_on_lowWeight",
+       "role": "lemma",
+       "statement": "D_I = 0 on P_<N when w_1(I) ≥ N"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth2_p2_law",
+       "kind": "computation",
+       "statement": "depth 2, p = 2: D_(ε_0)(X_1) = −X_0, with d = 1 and 1 + 1 = 2 = d(X_1)"
+      },
+      {
+       "name": "depth1_vanishing",
+       "kind": "degenerate",
+       "statement": "D_I(X^b) = 0 unless d(I) ≤ d(b); in depth 1 the vanishing of high Hasse derivatives"
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "theorem",
+     "name": "WittCoordinates.digitDegree_le_of_mem_support_translate",
+     "statement": "(e) Every monomial X^a of τ_y(P) has d(a) ≤ d(b) for some monomial X^b of P, with equality at every l with y_l = 0. For ω ≥ 0, τ_y preserves ω-weight ≤ γ and < γ, and τ_y is a bijection of P_<N with inverse τ_(−y).",
+     "hypotheses": [
+      "p prime",
+      "ι a finite type",
+      "dep : ι → ℕ",
+      "K a commutative ring",
+      "y a point over K"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "WCP/PderivEqZero.lean; WCP/MvPolynomialIffAeval.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.5",
+      "target:1.6"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.translate_lowWeight",
+       "role": "lemma",
+       "statement": "τ_y restricts to a linear equivalence of P_<N with inverse τ_(−y)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "negative_weight",
+       "kind": "non-example",
+       "statement": "ω = −1 in depth 1: X has weight −1 but τ_y(X) = X + y has a monomial of weight 0"
+      },
+      {
+       "name": "depth2_inverse",
+       "kind": "computation",
+       "statement": "depth 2 over 𝔽_2: ⟨−1⟩ = ⟨3⟩ = (1, 1) and τ_⟨1⟩τ_⟨3⟩(X_1) = X_1"
+      }
+     ]
+    },
+    {
+     "id": "1.8",
+     "kind": "theorem",
+     "name": "WittCoordinates.coeffOp_comp",
+     "statement": "(f) D_I(PQ) = Σ_(I′+I″=I) D_(I′)(P)·D_(I″)(Q); D_I∘D_J = Σ_L n_L·D_L with n_L ∈ ℤ the coefficient of X^I·Y^J in (X ⊕ Y)^L, a finite sum, n_L = 0 unless d(L) = d(I) + d(J); hence the D_I commute and (D_I)^k lies in the span of the D_J with d(J) = k·d(I).",
+     "hypotheses": [
+      "p prime",
+      "ι a finite type",
+      "dep : ι → ℕ",
+      "K a commutative ring"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "WCP/PderivEqZero.lean (Leibniz, composition, commutation); AH/Submodule.lean (powers, over infinite fields; the powers over every commutative ring are this roadmap's)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.4"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.coeffOp_mul",
+       "role": "lemma",
+       "statement": "Leibniz rule"
+      },
+      {
+       "name": "WittCoordinates.coeffOp_commute",
+       "role": "lemma",
+       "statement": "D_I∘D_J = D_J∘D_I"
+      },
+      {
+       "name": "WittCoordinates.coeffOp_pow_mem_span",
+       "role": "lemma",
+       "statement": "(D_I)^k ∈ span{D_J : d(J) = k·d(I)}"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth1_binomial",
+       "kind": "compatibility",
+       "statement": "depth 1: D_i∘D_j = binom(i+j, i)·D_(i+j), Leibniz = Tau Ceti MvPolynomial.hasseDeriv_mul"
+      },
+      {
+       "name": "depth2_p2_square",
+       "kind": "computation",
+       "statement": "depth 2, p = 2 over ℤ: D_(ε_0)² = 2·D_(2ε_0) − D_(ε_1); both sides −1 on X_1 and 2 on X_0²"
+      }
+     ]
+    },
+    {
+     "id": "1.9",
+     "kind": "theorem",
+     "name": "WittCoordinates.vanishingSubspace_mul_le",
+     "statement": "(g) Weight bounds add under products (≤+≤, <+≤, ≥+≥, >+≥, homogeneous), and a k-th power multiplies the bound by k, for ≤, ≥ and homogeneity with every k ≥ 0 and for < and > with k ≥ 1; V_y(ω, θ)·V_y(ω, θ′) ⊆ V_y(ω, θ + θ′) and V_y is antitone in θ; for ω ≥ 0, V_y(ω, θ) is an ideal; V_y(ω, θ) = V_(y′)(ω, θ) if y_l, y′_l have equal truncations to length dep(l) wherever ω_l ≠ 0, and τ_y = τ_(y′) if they agree for all l; if p·1 = 0 and z_l ≡ z′_l mod p^(dep(l)) for all l then τ_⟨z⟩ = τ_⟨z′⟩.",
+     "hypotheses": [
+      "p prime",
+      "ι a finite type",
+      "dep : ι → ℕ",
+      "K a commutative ring",
+      "y, y′ points over K",
+      "z, z′ ∈ ℤ^ι"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "WCP/MvPolynomialIffAeval.lean (products, ideals); WCP/PderivEqZero.lean (truncations, congruent integer points)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:1.7",
+      "mathlib:WittVector.verschiebung_frobenius",
+      "mathlib:WittVector.truncate"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.vanishingSubspace_isIdeal",
+       "role": "lemma",
+       "statement": "for ω ≥ 0, V_y(ω, θ) is an ideal"
+      },
+      {
+       "name": "WittCoordinates.translate_intPoint_eq_of_modEq",
+       "role": "lemma",
+       "statement": "p·1 = 0 and z ≡ z′ mod p^dep give τ_⟨z⟩ = τ_⟨z′⟩"
+      }
+     ],
+     "tests": [
+      {
+       "name": "strict_power_k_zero",
+       "kind": "non-example",
+       "statement": "depth 1, one variable: X has 1-weight < 2 and > 1/2, but X⁰ = 1 has weight 0, neither < 0 nor > 0; 1 has weight 0 = 0·γ for ≤, ≥ and homogeneity"
+      },
+      {
+       "name": "negative_omega_not_ideal",
+       "kind": "non-example",
+       "statement": "depth 1, ω = −1: V_⟨0⟩(−1, −1/2) = K is not an ideal; in depth 2 with p = 3 it is span{1, X_0}"
+      },
+      {
+       "name": "congruence_needs_char",
+       "kind": "non-example",
+       "statement": "over ℚ, p = 2, depth 1: τ_⟨2⟩(X) = X + 2 ≠ τ_⟨0⟩(X)"
+      },
+      {
+       "name": "five_equals_one",
+       "kind": "computation",
+       "statement": "over 𝔽_2 in depth 2: τ_⟨5⟩ = τ_⟨1⟩"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Invariant derivations, p-th powers, the weight-one embedding and twists",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "WittCoordinates.invDeriv",
+     "statement": "(a) ∇_β = D_(ε_β) is a K-derivation, equal to TauCeti.Bialgebra.leftInvariantDerivation of P ↦ (∂P/∂X_β)(0); ∇_β(X_β) = 1; ∇_β(X_u) = 0 for u in another variable or of lower index; for higher u in l(β), ∇_β(X_u) is a polynomial in the lower coordinates of l(β); at the top coordinate ∇_β = ∂/∂X_β; the ∇_(l,j) and ∂/∂X_(l,j) are related by a unitriangular matrix.",
+     "hypotheses": [
+      "p prime",
+      "ι a finite type",
+      "dep : ι → ℕ",
+      "K a commutative ring"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "WCP/PderivEqZero.lean (values, triangular system); AH/Conj.lean (top coordinate)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "target:1.8",
+      "tauceti:TauCeti.Bialgebra.leftInvariantDerivation",
+      "tauceti:TauCeti.Bialgebra.leftInvariantDerivation_apply",
+      "tauceti:TauCeti.Bialgebra.comul_leftInvariantDerivation",
+      "tauceti:TauCeti.Bialgebra.CounitAlgebra",
+      "mathlib:Derivation",
+      "mathlib:MvPolynomial.pderiv"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.invDeriv_eq_leftInvariantDerivation",
+       "role": "lemma",
+       "statement": "∇_β = TauCeti.Bialgebra.leftInvariantDerivation of the tangent vector ∂_β at 0"
+      },
+      {
+       "name": "WittCoordinates.invDeriv_X",
+       "role": "lemma",
+       "statement": "values of ∇_β on the coordinates"
+      },
+      {
+       "name": "WittCoordinates.invDeriv_top",
+       "role": "lemma",
+       "statement": "∇_β = pderiv at the top coordinate"
+      },
+      {
+       "name": "WittCoordinates.invDeriv_eq_sum_pderiv",
+       "role": "lemma",
+       "statement": "∇_β = Σ_u ∇_β(X_u)·∂/∂X_u"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth2_formula",
+       "kind": "computation",
+       "statement": "depth 2: ∇_0 = ∂_0 − X_0^(p−1)∂_1; over 𝔽_2 ∂_0 + X_0∂_1; p = 3: ∂_0 − X_0²∂_1"
+      },
+      {
+       "name": "partial_not_invariant",
+       "kind": "non-example",
+       "statement": "p = 2 over ℤ: (id ⊗ ∂_0)Δ(X_1) = −X_0 ⊗ 1 while Δ(∂_0X_1) = 0"
+      },
+      {
+       "name": "depth1",
+       "kind": "degenerate",
+       "statement": "depth 1: ∇_(l,0) = ∂/∂X_l"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "WittCoordinates.invDeriv_pow_char",
+     "statement": "(b) If p·1 = 0 in K: ∇_(l,j)^p = ∇_(l,j+1) for j + 1 < dep(l) and ∇_(l,dep(l)−1)^p = 0; hence ∇_(l,0)^(p^j) = ∇_(l,j) and ∇_(l,0)^(p^(dep(l))) = 0.",
+     "hypotheses": [
+      "p prime",
+      "ι a finite type",
+      "dep : ι → ℕ",
+      "K a commutative ring",
+      "p·1 = 0 in K"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/Submodule.lean (the form for every s, over infinite fields of characteristic p)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.8",
+      "target:2.1",
+      "tauceti:Derivation.iterate_leibniz_of_natCast_eq_zero",
+      "tauceti:Derivation.pPow",
+      "tauceti:TauCeti.Bialgebra.comul_iterate_leftInvariantDerivation",
+      "tauceti:TauCeti.Bialgebra.eq_leftInvariantDerivation",
+      "mathlib:WittVector.verschiebung",
+      "mathlib:WittVector.teichmuller",
+      "mathlib:ZMod.wilsons_lemma"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.invDeriv_zero_pow",
+       "role": "lemma",
+       "statement": "∇_(l,0)^(p^j) = ∇_(l,j) for j < dep(l)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth2_p2_p3",
+       "kind": "computation",
+       "statement": "depth 2: over 𝔽_2 (∂_0 + X_0∂_1)² = ∂_1; over 𝔽_3 ∇_0³(X_1) = −2! = 1"
+      },
+      {
+       "name": "rationals_fail",
+       "kind": "non-example",
+       "statement": "over ℚ, p = 2: ∇_0²(X_0²) = 2 though ∇_0²(X_0) = 0, and ∇_0² = 2D_(2ε_0) − ∇_1"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "WittCoordinates.exponent_dvd_of_invDeriv_eq_zero",
+     "statement": "(c) If A is a commutative ring with p·1 = 0, dep(l) ≥ 1 and ∇_(l,0)(P) = 0 for P ∈ R_A(dep), then ∂P/∂X_(l,j) = 0 and p divides every exponent of X_(l,j) in P, for all j < dep(l).",
+     "hypotheses": [
+      "p prime",
+      "ι finite",
+      "A a commutative ring with p·1 = 0",
+      "dep(l) ≥ 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "WCP/PderivEqZero.lean (triangular system); DIE/PderivEqZero.lean (divisibility, over fields); over rings this roadmap's"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "mathlib:MvPolynomial.pderiv"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.pderiv_eq_zero_of_invDeriv_eq_zero",
+       "role": "lemma",
+       "statement": "∂P/∂X_(l,j) = 0 for all j < dep(l)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ghost_over_Z",
+       "kind": "non-example",
+       "statement": "over ℤ in depth 2: X_0^p + pX_1 is killed by ∇_0 but has X_1 to the first power"
+      },
+      {
+       "name": "kernel_F2",
+       "kind": "computation",
+       "statement": "over 𝔽_2 in depth 2: ker ∇_0 = 𝔽_2[X_0², X_1²]"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "WittCoordinates.derivIdeal",
+     "statement": "(d) J_c(Q) = ideal generated by the D_I(Q) with w_1(I) ≤ c. Over any commutative ring: monotone in c; Q ∈ J_c(Q) for c ≥ 0 and J_c(Q) = 0 for c < 0; R ∈ J_c(Q) ⇒ D_I(R) ∈ J_(c+w_1(I))(Q) and J_(c′)(R) ⊆ J_(c+c′)(Q); ∇_β^k(Q) ∈ J_(k·w_1(ε_β))(Q).",
+     "hypotheses": [
+      "p prime",
+      "ι a finite type",
+      "dep : ι → ℕ",
+      "K a commutative ring",
+      "c ∈ ℝ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "DIE/IdealDep.lean; DIE/Comp.lean; DIE/GrpOver.lean (over fields)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.8"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.coeffOp_mem_derivIdeal",
+       "role": "lemma",
+       "statement": "R ∈ J_c(Q) ⇒ D_I(R) ∈ J_(c+w_1(I))(Q)"
+      },
+      {
+       "name": "WittCoordinates.derivIdeal_le_derivIdeal",
+       "role": "lemma",
+       "statement": "R ∈ J_c(Q) ⇒ J_(c′)(R) ≤ J_(c+c′)(Q)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "J_zero",
+       "kind": "degenerate",
+       "statement": "J_0(Q) = (Q); J_c(Q) = 0 for c < 0"
+      },
+      {
+       "name": "depth2_X1",
+       "kind": "computation",
+       "statement": "depth 2 over 𝔽_2: J_(1/2)(X_1) = (X_0, X_1) ∌ D_(ε_1)(X_1) = 1, J_1(X_1) = R"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "WittCoordinates.weightOneEmbedding",
+     "statement": "(e) Φ : K[x_l] → R(dep), x_l ↦ X_(l,0)^(p^(dep(l)−1)) (0 if dep(l) = 0). f homogeneous of degree δ ⇒ Φ(f) homogeneous of 1-weight δ; if every dep(l) ≥ 1, Φ(f)(⟨y⟩) = f((y_l^(p^(dep(l)−1)))_l) for y ∈ ℤ^ι, and = f(y) if p·1 = 0 in K.",
+     "hypotheses": [
+      "p prime",
+      "ι a finite type",
+      "dep : ι → ℕ",
+      "K a commutative ring"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "DIE/GrpOver.lean (over fields); APM/ExplicitBoundsAssembly/HradNotLt.lean (value at integer points)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "mathlib:WittVector.ghostComponent",
+      "mathlib:MvPolynomial.IsHomogeneous",
+      "mathlib:ZMod.pow_card"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.weightOneEmbedding_homogeneous",
+       "role": "lemma",
+       "statement": "Φ maps degree δ to 1-weight δ"
+      },
+      {
+       "name": "WittCoordinates.eval_intPoint_weightOneEmbedding",
+       "role": "lemma",
+       "statement": "value of Φ(f) at integer points"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth2_value",
+       "kind": "computation",
+       "statement": "depth 2: Φ(x) = X_0^p of weight 1; p = 2, y = 2: 4 over ℤ, 0 = 2 over 𝔽_2"
+      },
+      {
+       "name": "depth0_variable",
+       "kind": "non-example",
+       "statement": "depth 0: Φ(x_l) = 0, so the value formula needs dep ≥ 1"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "WittCoordinates.frobeniusTwist",
+     "statement": "(f) tw : R(dep′) → R(dep), evaluation at the Frobenius twist by dep − dep′ of the generic point (dep′ ≤ dep). If p·1 = 0: tw(X_(l,j)) = X_(l,j)^(p^(dep(l)−dep′(l))); tw preserves 1-weights of monomials; tw∘Φ_(dep′) = Φ_dep for dep′ ≥ 1; D_I∘tw = tw∘D_J if I = p^(dep−dep′)·J in each variable and D_I∘tw = 0 otherwise; R ∈ J_c(Q) ⇒ tw(R) ∈ J_c(tw(Q)).",
+     "hypotheses": [
+      "p prime",
+      "ι a finite type",
+      "dep : ι → ℕ",
+      "K a commutative ring",
+      "dep′ ≤ dep",
+      "p·1 = 0 in K for the laws"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "DIE/GrpOver.lean (over fields of characteristic p)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "target:2.4",
+      "target:2.5",
+      "mathlib:WittVector.frobenius",
+      "mathlib:WittVector.coeff_frobenius_charP"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.frobeniusTwist_X",
+       "role": "lemma",
+       "statement": "tw(X_(l,j)) = X_(l,j)^(p^(dep(l)−dep′(l))) when p·1 = 0"
+      },
+      {
+       "name": "WittCoordinates.coeffOp_frobeniusTwist",
+       "role": "lemma",
+       "statement": "D_I∘tw = tw∘D_J or 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth1_to_2",
+       "kind": "computation",
+       "statement": "dep′ = 1, dep = 2 over 𝔽_p: tw(X_0) = X_0^p, D_(pε_0)(X_0^p) = 1, D_(ε_0)(X_0^p) = 0"
+      },
+      {
+       "name": "equal_depth",
+       "kind": "degenerate",
+       "statement": "dep′ = dep: tw = id"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The Artin–Hasse exponential, its residue sequences and point elements",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "WittVector.artinHasse_add",
+     "statement": "(a′) b_m (coefficients of E_p(X) = exp(Σ_j X^(p^j)/p^j)) have denominators prime to p; for every ring A in which integers prime to p are units, AH_A(ξ, t) = ∏_(k≥0) E_p(ξ_k t^(p^k)) satisfies AH_A(ξ ⊕ η) = AH_A(ξ)·AH_A(η), AH_A(0) = 1, is natural in A, and t·∂_t AH_A(ξ) = AH_A(ξ)·Σ_m w_m(ξ)t^(p^m).",
+     "hypotheses": [
+      "p prime",
+      "A a commutative ring in which every integer prime to p is a unit",
+      "ξ, η ∈ W(A)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/RangeCoeff.lean and AH/Isomorphic.lean (form modulo t^(p^n) over ℤ_p-algebras); AH/DecreasingBy.lean (integrality)"
+     },
+     "prerequisites": [
+      "roadmap:PadicDifferentialEquationsAndRigidCohomology §RD.1.63",
+      "mathlib:PowerSeries",
+      "mathlib:PowerSeries.exp",
+      "mathlib:PowerSeries.derivative",
+      "mathlib:WittVector",
+      "mathlib:WittVector.ghostComponent",
+      "mathlib:WittVector.map"
+     ],
+     "api": [
+      {
+       "name": "WittVector.artinHasse",
+       "role": "definition",
+       "statement": "AH_A(ξ, t) ∈ A[[t]], a t-adically convergent product"
+      },
+      {
+       "name": "WittVector.artinHasseCoeff_den_coprime",
+       "role": "lemma",
+       "statement": "the denominator of b_m is prime to p"
+      },
+      {
+       "name": "WittVector.artinHasse_map",
+       "role": "lemma",
+       "statement": "naturality in A"
+      },
+      {
+       "name": "WittVector.logDeriv_artinHasse",
+       "role": "lemma",
+       "statement": "t·∂_t AH = AH·Σ_m w_m(ξ)·t^(p^m)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "p2_coeffs",
+       "kind": "computation",
+       "statement": "p = 2: b = 1, 1, 1, 2/3, 2/3, 7/15; p = 3: 1, 1, 1/2, 1/2 while exp has 1/6"
+      },
+      {
+       "name": "small_m",
+       "kind": "degenerate",
+       "statement": "b_m = 1/m! for m < p"
+      },
+      {
+       "name": "teichmuller_verschiebung",
+       "kind": "computation",
+       "statement": "AH([a], t) = E_p(at) and AH(V ξ, t) = AH(ξ, t^p)"
+      },
+      {
+       "name": "p2_sum",
+       "kind": "non-example",
+       "statement": "p = 2: AH((2, −1, …)) ≡ 1 + 2t + 3t² = E_2(t)² mod t³; coordinatewise (2, 0) gives 1 + 2t + 4t²"
+      },
+      {
+       "name": "big_witt",
+       "kind": "compatibility",
+       "statement": "modulo t^(N+1), AH is the image under TauCeti.BigWitt.truncatedPowerSeriesEquiv of a big Witt vector with ghosts w_m(ξ) at p^m and 0 elsewhere"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "WittVector.isArtinHasseResidueSeq_residue",
+     "statement": "(a) χ_n(ξ, ν) = ∏_(k<n) Σ_(i<p^n) c_i(ξ_k ν^(p^k))^i; c is an Artin–Hasse residue sequence if c_0 = c_1 = 1 and χ_n(ξ ⊕ η, ν) = χ_n(ξ, ν)χ_n(η, ν) whenever p·1 = 0 in S and ν^(p^n) = 0. The residues mod p of the b_m form one; so they exist for every p.",
+     "hypotheses": [
+      "p prime",
+      "c : ℕ → ℕ"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/WittVectorRangeCoeffToZModData.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "mathlib:WittVector",
+      "mathlib:PowerSeries"
+     ],
+     "api": [
+      {
+       "name": "WittVector.IsArtinHasseResidueSeq",
+       "role": "definition",
+       "statement": "the predicate on c"
+      },
+      {
+       "name": "WittVector.truncArtinHasse",
+       "role": "definition",
+       "statement": "χ_n(ξ, ν)"
+      },
+      {
+       "name": "WittVector.truncArtinHasse_map",
+       "role": "lemma",
+       "statement": "χ_n commutes with ring maps; depends only on ξ_0, …, ξ_(n−1)"
+      },
+      {
+       "name": "WittVector.truncArtinHasse_eq_of_pow_eq_zero",
+       "role": "lemma",
+       "statement": "ν^(p^m) = 0, m ≤ n ⇒ χ_n = χ_m"
+      },
+      {
+       "name": "WittVector.truncArtinHasse_pow",
+       "role": "lemma",
+       "statement": "p·1 = 0, ν^(p^n) = 0 ⇒ χ_n^(p^n) = 1"
+      },
+      {
+       "name": "WittVector.truncArtinHasse_neg_mul",
+       "role": "lemma",
+       "statement": "χ_n(ξ, ν)χ_n(−ξ, ν) = 1 for a residue sequence"
+      }
+     ],
+     "tests": [
+      {
+       "name": "n_one",
+       "kind": "degenerate",
+       "statement": "n = 1, c an Artin–Hasse residue sequence: χ_1 = Σ_(i<p) c_i(ξ_0ν)^i with c_i·i! ≡ 1, from m·c_m ≡ c_(m−1) for 0 < m < p; c = (1, 0, 0, …) gives χ_1 = 1"
+      },
+      {
+       "name": "p2_degree3",
+       "kind": "computation",
+       "statement": "p = 2: c = 1,1,1,0,0,1; χ_2 = 1 + ξ_0ν + (ξ_0²+ξ_1)ν² + ξ_0ξ_1ν³ mod ν⁴, multiplicative"
+      },
+      {
+       "name": "wrong_sequence",
+       "kind": "non-example",
+       "statement": "c = 1,1,0,0,… fails in degree 3 (missing ξ_0²η_0 + ξ_0η_0²)"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "WittVector.IsArtinHasseResidueSeq.frobeniusConvolution",
+     "statement": "(b) If c is an Artin–Hasse residue sequence, so is c′_m = (Σ_(j+pk=m) c_j c_k mod p); for c of 3.2, c′ is the residue sequence of E_p(X)E_p(X^p) and c′_p ≡ c_p + 1. The predicate does not determine c.",
+     "hypotheses": [
+      "p prime",
+      "c an Artin–Hasse residue sequence"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/WittVectorRangeCoeffToZModData.lean (the predicate); the statement is this roadmap's"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "mathlib:WittVector.frobenius",
+      "mathlib:WittVector.coeff_frobenius_charP"
+     ],
+     "api": [
+      {
+       "name": "WittVector.truncArtinHasse_frobeniusConvolution",
+       "role": "lemma",
+       "statement": "χ′_n(ξ, ν) = χ_n(ξ, ν)·χ_n(F ξ, ν^p)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "p2_second",
+       "kind": "computation",
+       "statement": "p = 2: c′ = 1, 1, 0, 1, … from E_2(X)E_2(X²) = 1 + X + 2X² + (5/3)X³ + …"
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "WittCoordinates.pointElement",
+     "statement": "e_c(z) = ∏_β χ_(dep(l(β)))(⟨z_(l(β))⟩, X_β) ∈ R(dep); constant term 1, e_c(0) = 1, reindexing ∏_l ∏_(i<dep(l)) χ(⟨z_l⟩, X_(l,dep(l)−1−i)), depends only on z_l mod p^(dep(l)) when p·1 = 0, natural in K.",
+     "hypotheses": [
+      "p prime",
+      "ι a finite type",
+      "dep : ι → ℕ",
+      "K a commutative ring",
+      "c : ℕ → ℕ with c_0 = 1",
+      "z ∈ ℤ^ι"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/DepExpand.lean; AH/Gen.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.9",
+      "target:3.2"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.constantCoeff_pointElement",
+       "role": "lemma",
+       "statement": "constant term 1"
+      },
+      {
+       "name": "WittCoordinates.pointElement_eq_of_modEq",
+       "role": "lemma",
+       "statement": "depends only on z mod p^dep when p·1 = 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth1",
+       "kind": "computation",
+       "statement": "c an Artin–Hasse residue sequence, depth 1, characteristic p: e_c(z) = ∏_l Σ_(i<p)(z_lX_l)^i/i!; for c = (1, 0, 0, …), with c_1 = 0, e_c(z) = 1"
+      },
+      {
+       "name": "depth2_p2",
+       "kind": "computation",
+       "statement": "depth 2, p = 2, char 2: e_c(2) = (1 + X_0² + X_0⁴)(1 + X_1² + X_1⁴)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Group-like families, factorisation and lift data",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "WittCoordinates.coeffOp_isGroupLike",
+     "statement": "(a) Definitions: val_t(y) = Σ_I y^I t_I; group-like family (t_0 = 1, val_t multiplicative on K-points); Span_t(Q); group-like polynomial T over A (T(0) = 1, T(X ⊕ Y) = T(X)T(Y), i.e. IsGroupLikeElem). Theorem: for every commutative ring K and real N, T_N = Σ_I D_I|_(P_<N) X^I is a group-like polynomial over the commutative subalgebra of End_K(P_<N) generated by the D_I, with T_N(y) = τ_y; so D_I on P_<N is a finitely supported group-like family with val = τ.",
+     "hypotheses": [
+      "p prime",
+      "ι a finite type",
+      "dep : ι → ℕ",
+      "K a commutative ring",
+      "N ∈ ℝ",
+      "E a K-algebra for the definitions"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "WGR/AffineHeight.lean (definitions); WGR/ExistsLift.lean (family property over fields)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.5",
+      "target:1.6",
+      "target:1.8",
+      "mathlib:IsGroupLikeElem",
+      "mathlib:Module.End"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.IsGroupLikeFamily",
+       "role": "definition",
+       "statement": "t_0 = 1 and val_t(y ⊕ y′) = val_t(y)val_t(y′)"
+      },
+      {
+       "name": "WittCoordinates.IsGroupLikePoly",
+       "role": "definition",
+       "statement": "T(0) = 1 and T(X ⊕ Y) = T(X)T(Y)"
+      },
+      {
+       "name": "WittCoordinates.isGroupLikePoly_iff_isGroupLikeElem",
+       "role": "lemma",
+       "statement": "agreement with Mathlib IsGroupLikeElem on R_A(dep)"
+      },
+      {
+       "name": "WittCoordinates.familySpan",
+       "role": "definition",
+       "statement": "Span_t(Q)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth1_N2",
+       "kind": "computation",
+       "statement": "depth 1, N = 2: t = (id, ∂), val_t(y) = 1 + y∂ = τ_y"
+      },
+      {
+       "name": "one_plus_nuX",
+       "kind": "characterisation",
+       "statement": "1 + νX is group-like iff ν² = 0"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "WittCoordinates.IsGroupLikeFamily.exists_groupLikePoly",
+     "statement": "(b) If K is an infinite field and t a group-like family in E, the t_I commute, T = Σ t_I X^I is a group-like polynomial over the K-subalgebra they generate, and T(y) = val_t(y).",
+     "hypotheses": [
+      "p prime",
+      "ι finite",
+      "K an infinite field",
+      "E a K-algebra",
+      "t a group-like family"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/Submodule.lean; WGR/ExistsLift.lean"
+     },
+     "prerequisites": [
+      "target:1.8",
+      "target:4.1",
+      "mathlib:MvPolynomial.funext"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.IsGroupLikeFamily.commute",
+       "role": "lemma",
+       "statement": "t_I t_J = t_J t_I"
+      },
+      {
+       "name": "WittCoordinates.IsGroupLikeFamily.mul_eq_sum",
+       "role": "lemma",
+       "statement": "t_I t_J = Σ_L n_L t_L"
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite_field_fails",
+       "kind": "non-example",
+       "statement": "K = 𝔽_p, depth 1, t = (1, e, −e at p) in 𝔽_p[e]: group-like on 𝔽_p-points but T = 1 + eX − eX^p is not group-like"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "WittCoordinates.IsGroupLikePoly.coeff_mul_mem",
+     "statement": "(c) For T group-like over A, A_w = additive span of T_I with d(I) = w: T_I T_J ∈ A_(d(I)+d(J)); D_I(T) = T_I·T (so ∇_β T = T_(ε_β)T); if p·1 = 0 then T_(sε_(l,i))^p = T_(sε_(l,i+1)) and T_(sε_(l,dep(l)−1))^p = 0 for s ≥ 1. (c′) If p·1 = 0 in K then D_(sε_(l,i))^p = D_(sε_(l,i+1)) and D_(sε_(l,dep(l)−1))^p = 0 for s ≥ 1.",
+     "hypotheses": [
+      "p prime",
+      "ι finite",
+      "A a commutative ring",
+      "T a group-like polynomial over A"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/Submodule.lean (over every commutative ring A, with p·1 = 0 for the p-th powers; (c′) over infinite fields of characteristic p, over rings with p·1 = 0 this roadmap's)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.8",
+      "target:2.1",
+      "target:4.1",
+      "tauceti:TauCeti.Bialgebra.leftInvariantDerivation_apply_of_isGroupLikeElem",
+      "mathlib:WittVector.verschiebung",
+      "mathlib:WittVector.teichmuller",
+      "mathlib:WittVector.verschiebung_frobenius",
+      "mathlib:WittVector.coeff_frobenius_charP"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.IsGroupLikePoly.coeffOp_eq",
+       "role": "lemma",
+       "statement": "D_I(T) = T_I·T"
+      },
+      {
+       "name": "WittCoordinates.IsGroupLikePoly.coeff_pow_char",
+       "role": "lemma",
+       "statement": "T_(sε_(l,i))^p = T_(sε_(l,i+1)), top power 0"
+      },
+      {
+       "name": "WittCoordinates.coeffOp_single_pow_char",
+       "role": "lemma",
+       "statement": "(c′) for the D_(sε_(l,i))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "chi_depth2",
+       "kind": "computation",
+       "statement": "T = χ_2(X, ν), ν^(p²) = 0: T_(ε_0) = ν, T_(ε_1) = ν^p"
+      },
+      {
+       "name": "char0_fails",
+       "kind": "non-example",
+       "statement": "over ℚ[ν]/(ν²), T = 1 + ν(X_0^p + pX_1) is group-like with T_(ε_0)^p = 0 ≠ pν = T_(ε_1)"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "WittCoordinates.IsGroupLikePoly.eq_prod_truncArtinHasse",
+     "statement": "(d) c an Artin–Hasse residue sequence, A with p·1 = 0, T group-like over A, T_I = 0 when d_l(I) ≥ p^M for some l: there are ν_(l,i) ∈ A_(p^iε_l) (i < M) with ν_(l,i)^(p^(dep(l))) = 0 and T = ∏_l ∏_(i<M) χ_(dep(l))(F^i X_l, ν_(l,i)).",
+     "hypotheses": [
+      "p prime",
+      "ι finite",
+      "c an Artin–Hasse residue sequence",
+      "A a commutative ring with p·1 = 0",
+      "M ∈ ℕ with the vanishing hypothesis"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/DepExpand.lean (over K-algebras for a field of characteristic p; the route through 2.3 and 4.3 is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.3",
+      "target:3.2",
+      "target:4.3",
+      "mathlib:MvPolynomial.expand",
+      "mathlib:WittVector.coeff_frobenius_charP",
+      "tauceti:TauCeti.WittGroup.iterateFrobenius"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.isGroupLikePoly_truncArtinHasse",
+       "role": "lemma",
+       "statement": "χ_(dep(l))(F^i X_l, ν) is group-like when ν^(p^(dep(l))) = 0, with graded coefficients"
+      },
+      {
+       "name": "WittCoordinates.IsGroupLikePoly.eq_expand",
+       "role": "lemma",
+       "statement": "a group-like polynomial with no linear terms over A with p·1 = 0 is U′(X^p) with U′ group-like"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth1_M1",
+       "kind": "computation",
+       "statement": "depth 1, M = 1: T = ∏_l Σ_(i<p)(X_lν_l)^i/i!; for T_N with N ≤ p, ν_l = ∂/∂X_l"
+      },
+      {
+       "name": "depth2_p2",
+       "kind": "computation",
+       "statement": "depth 2, p = 2, T_2 on P_<2: ν_0 = ∇_0, ν_1 = D_(2ε_0) + ∇_0²; coefficients of X_0² and X_0X_1 match"
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "definition",
+     "name": "WittCoordinates.IsLiftDatum",
+     "statement": "With dep⁺(β) = j(β) + 1 on Γ(dep) and Sp(s) = Span_t(d_β = p^(s₀) s_β ∀β): (s₀, t, e, ϱ, ν) is a lift datum if (1) ν_β ∈ Sp(ε_β); (2) ϱ(X^a) − ∏_β ν_β^(a_β) (any order) ∈ Σ Sp(s) over s with w′_(1_(l))(s) = w′_(1_(l))(a) ∀l and ht(s) > ht(a); (3) ∀z ∃J ∈ Span_t(d_β ≤ 2p^(s₀+j(β))) with ϱ(e(z)) − val_t(⟨z∘l⟩)J ∈ Span_t(Σ_β d_β/p^(s₀+j(β)) ≥ p); (4) ∀β ∃J ∈ Span_t(d_β ≤ 2p^(s₀+j(β)), d_(β′) = 0) and f ∈ K[X], f(0) = 1, with val_t(⟨p^(j(β))ε_β⟩)J = f(ν_β^(p^(j(β)))).",
+     "hypotheses": [
+      "p prime",
+      "ι finite",
+      "K a commutative ring",
+      "E a K-algebra",
+      "s₀ ∈ ℕ",
+      "t finitely supported on exponent vectors of Γ(dep⁺)",
+      "ϱ : R(dep) →ₐ[K] E"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "WGR/AffineHeight.lean (over a field K)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:4.1"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.IsLiftDatum.map",
+       "role": "lemma",
+       "statement": "a K-algebra map E → E′ carries lift data to lift data"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth0",
+       "kind": "degenerate",
+       "statement": "every depth 0: every e gives a lift datum with ϱ the structure map"
+      },
+      {
+       "name": "depth1_s0_zero",
+       "kind": "computation",
+       "statement": "one variable of depth 1, s₀ = 0, K infinite of char p: ν = t_1, ϱ(X) = t_1, J = 1, f = Σ_(i<p) X^i/i!"
+      }
+     ]
+    },
+    {
+     "id": "4.6",
+     "kind": "theorem",
+     "name": "WittCoordinates.exists_isLiftDatum",
+     "statement": "(e) c an Artin–Hasse residue sequence, K an infinite field of characteristic p, E a K-algebra, s₀ ∈ ℕ, t a group-like family indexed by Γ(dep⁺)-exponent vectors with t_I = 0 whenever d_β(I) ≥ p^(s₀+j(β)+1) for some β: there are ϱ, ν with (s₀, t, e_c, ϱ, ν) a lift datum.",
+     "hypotheses": [
+      "p prime",
+      "ι finite",
+      "c an Artin–Hasse residue sequence",
+      "K an infinite field of characteristic p",
+      "E a K-algebra",
+      "cut-off hypothesis on t"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/ExistsLift.lean; AH/EvalEqZero.lean; AH/DepShift.lean; AH/Shift.lean; AH/InrGt.lean; AH/AffineHeightCondition.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.9",
+      "target:3.2",
+      "target:3.4",
+      "target:4.2",
+      "target:4.3",
+      "target:4.4",
+      "target:4.5",
+      "mathlib:WittVector.verschiebung_frobenius"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.liftSecondPoly",
+       "role": "construction",
+       "statement": "G = ∏_β ∏_(k≤j(β)) χ_(dep(l(β)))(F^(dep(l(β))−1−k)X_(l(β)), n_(β,s₀+j(β)−k)), group-like with shifted grading"
+      },
+      {
+       "name": "WittCoordinates.liftSecondPoly_coeff",
+       "role": "lemma",
+       "statement": "coefficient of X_(l,0)^(p^i): ν_(l,i) − n_((l,dep(l)−1−i),s₀) lies in the pieces with larger height"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth1_recovers",
+       "kind": "computation",
+       "statement": "one variable of depth 1, s₀ = 0: T = G = χ_1(X, t_1), recovering the Check of 4.5"
+      },
+      {
+       "name": "depth0",
+       "kind": "degenerate",
+       "statement": "every depth 0: ϱ is the structure map"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Annihilators and duality data",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "WittCoordinates.IsCoordDualityDatum",
+     "statement": "Ann_N(𝒩) = annihilator in (P_<N)* of 𝒩 ∩ P_<N. A coordinate duality datum is (π_N : R(dep) → (P_<N)*)_N with e(z) of constant term 1 such that for N ≤ p: π_N surjective; ker π_N = span{w′_1 ≥ N}; π_N(e(z)·span{w′_(1_T) ≤ θ}) = Ann_N(V_⟨z⟩(1_T, θ)); π_N(span{w′_ω ≥ γ}) = Ann_N(span{w_ω < γ}) for ω ≥ 0.",
+     "hypotheses": [
+      "p prime",
+      "ι finite",
+      "K a field"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "WGR/AffineHeight.lean; WCP/DepRestrictSupport.lean (Ann_N)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "mathlib:Module.Dual",
+      "mathlib:Submodule.dualAnnihilator"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.lowWeightAnnihilator",
+       "role": "definition",
+       "statement": "Ann_N"
+      },
+      {
+       "name": "WittCoordinates.lowWeightAnnihilator_restrictSupport",
+       "role": "lemma",
+       "statement": "Ann_N of a monomial span is spanned by the complementary coordinate functionals"
+      },
+      {
+       "name": "WittCoordinates.finrank_lowWeight",
+       "role": "lemma",
+       "statement": "dim P_<N = #{w_1 < N} = #{w′_1 < N}"
+      }
+     ],
+     "tests": [
+      {
+       "name": "N_nonpos",
+       "kind": "degenerate",
+       "statement": "N ≤ 0: P_<N = 0 and every condition holds"
+      },
+      {
+       "name": "depth1",
+       "kind": "computation",
+       "statement": "depth 1: w_1 = w′_1 is the total degree"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "WittCoordinates.exists_dualityMap",
+     "statement": "(a) K a field of characteristic p, c an Artin–Hasse residue sequence, N ≤ p: there is π : R(dep) → (P_<N)* with π(span{X^a : Q(d^rev(a))}) = Ann_N(span{X^b : ¬Q(d(b))}) for every predicate Q, and π(𝔅) = Ann_N(𝔐) ⇒ π(e_c(z)𝔅) = Ann_N(τ_⟨z⟩^(−1)(𝔐)).",
+     "hypotheses": [
+      "p prime",
+      "ι finite",
+      "K a field of characteristic p",
+      "c an Artin–Hasse residue sequence",
+      "N ≤ p"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/EndDep.lean; AH/Gen.lean; AH/DepRestrictSupportEqSpan.lean (over infinite fields); over every field this roadmap's"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:1.6",
+      "target:1.7",
+      "target:3.2",
+      "target:3.4",
+      "target:4.1",
+      "target:4.3",
+      "target:4.4",
+      "target:5.1",
+      "mathlib:Submodule.dualAnnihilator",
+      "mathlib:Module.Dual",
+      "mathlib:LinearMap.dualMap"
+     ],
+     "api": [
+      {
+       "name": "WittCoordinates.dualityMap",
+       "role": "construction",
+       "statement": "π = ε∘g with g(X_(l,j)) = ν_(l,dep(l)−1−j) from the factorisation of T_N"
+      },
+      {
+       "name": "WittCoordinates.dualityMap_pointElement",
+       "role": "lemma",
+       "statement": "g(e_c(z)) = τ_⟨z⟩ on P_<N"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth1",
+       "kind": "computation",
+       "statement": "depth 1, N ≤ p: π(X^a)(Q) = a!·Q_a; for N > p the formula kills X^p"
+      },
+      {
+       "name": "depth1_point",
+       "kind": "computation",
+       "statement": "depth 1: π(e_c(z)X^a)(Q) = (∂^aQ)(z)"
+      },
+      {
+       "name": "depth2_p2",
+       "kind": "computation",
+       "statement": "depth 2, p = 2, N = 2 over 𝔽_2: g(e_c(2)) = 1 + ∂_1 = τ_⟨2⟩ on P_<2"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "WittCoordinates.exists_isCoordDualityDatum",
+     "statement": "(b) Over every field K of characteristic p and for every Artin–Hasse residue sequence c there is π with (π, e_c) a coordinate duality datum; with 3.2 such data exist over every field of characteristic p.",
+     "hypotheses": [
+      "p prime",
+      "ι finite",
+      "K a field of characteristic p",
+      "c an Artin–Hasse residue sequence"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/ExistsDep.lean (over infinite fields)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "target:3.2",
+      "target:3.4",
+      "target:5.1",
+      "target:5.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth2_p2_dims",
+       "kind": "computation",
+       "statement": "depth 2, p = 2, N = 2: span{w′_1 < 2} and P_<2 both of dimension 6"
+      },
+      {
+       "name": "depth1",
+       "kind": "computation",
+       "statement": "depth 1, N ≤ p: π_N(X^a) = a!·(coordinate functional at a)"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "WittCoordinates.exists_isCoordDualityDatum_lift",
+     "statement": "(c) K an infinite field of characteristic p: there are π, e with (π, e) a coordinate duality datum such that for every K-algebra E, s₀ and group-like t with the cut-off of 4.6, there are ϱ, ν with (s₀, t, e, ϱ, ν) a lift datum.",
+     "hypotheses": [
+      "p prime",
+      "ι finite",
+      "K an infinite field of characteristic p"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "AH/LiftIdentity.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:4.6",
+      "target:5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth0",
+       "kind": "degenerate",
+       "statement": "every depth 0: π_N is an isomorphism K → K* for 0 < N ≤ p and the lift data are those of 4.5"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PadicDifferentialEquationsAndRigidCohomology",
+   "sections": [
+    "§RD.1.63"
+   ],
+   "what": "Artin–Hasse integrality: E_p and its inverse have coefficients in Z_p, for every prime p (3.1(i))."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "PolynomialsInWittCoordinatesPartII",
+   "what": "Layers 1 and 2 (1.1, 2.1, 2.2, 2.4, 2.5, 2.6): elimination into ideals of derivatives and a zero estimate on integer boxes (planned)."
+  },
+  {
+   "roadmap": "RankDimensionComparisonAndPrimeVanishing",
+   "what": "Layer 1 with 1.9, group-like families and lift data (Layer 4), coordinate duality data (Layer 5) (planned)."
+  },
+  {
+   "roadmap": "RankDimensionComparisonAndPrimeVanishingPartII",
+   "what": "Layer 1, 4.6 and Layer 5 with 5.4 (planned)."
+  },
+  {
+   "roadmap": "RankDimensionComparisonAndPrimeVanishingPartIII",
+   "what": "Layers 1, 2, 4.6 and 5.4 (planned)."
+  },
+  {
+   "roadmap": "EffectiveAbcInequalities",
+   "what": "1.1–1.6, 1.8, 1.9 and 2.5 (planned)."
+  },
+  {
+   "roadmap": "PrimeVanishingOverNumberFields",
+   "what": "Layers 1 and 2, with 1.9 and 2.5 (planned); also its Part II."
+  },
+  {
+   "roadmap": "EffectiveRothRidoutAndSubspaceTheorems",
+   "what": "Layers 1 and 2, with 1.6 and 2.5 (planned)."
+  },
+  {
+   "roadmap": "EffectiveMordellAndSiegelForPlaneCurves",
+   "what": "Layers 1 and 2 in depth 2, with 2.5 (planned)."
+  }
+ ],
+ "gaps": []
+}
