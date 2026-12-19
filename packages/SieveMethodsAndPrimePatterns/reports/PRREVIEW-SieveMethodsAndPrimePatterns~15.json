@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SieveMethodsAndPrimePatterns~15",
+  "head": "e93baedde476c6d224a8055897a8f11775cf47a5",
+  "pr": 7214,
+  "folder": "SieveMethodsAndPrimePatterns",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since f50dae0. Checked: the new paragraph of 2.4 against PrimeDetectingSieves 0.3 and 0.2 at this head (both exist and state the identities; Heath-Brown's identity recomputed on 2506 cases, Buchstab's on 300, Vaughan's on 12736, no failure); the README states neither identity elsewhere; ownership by object over main, the open heads and the pins; depcheck 0 problems, section check 0 findings, automatic checks all passed, Suggested.lean elaborates with sorry warnings only; pull request text matches the head. None of the 15 seeded targets lies in or is affected by the change. Previous review of the same head had no findings. Two format notes; one licence question (DAVENPORT-51, LANG-WEIL-54, untouched text) for the human reviewers.",
+  "text": "d3da013afab1dd61",
+  "supplier_gaps": "add"
+ }
+}
