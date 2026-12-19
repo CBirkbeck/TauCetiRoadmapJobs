@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WeaklyGroupTheoreticalCompositionSeries~4",
+  "head": "578c698a43815a2354f8250b3aa736c86b9ccae0",
+  "pr": 6976,
+  "folder": "WeaklyGroupTheoreticalCompositionSeries",
+  "date": "2026-12-19",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous findings: R01, R04, R05 repaired, R03 repaired in the form the checks admit, R02 partly (existence form of the central-step theorem still missing, raised as R01). All sixteen sections checked against five sources read on arXiv (Natale 1506.00250v2, ENO 0809.3031, GNN 0905.3117, GN math/0610726, Natale 1407.0931 and math/0208054). 33 cross-roadmap citations resolved on main and at the open heads of FusionArithmeticAndLifting and ExactSequencesOfTensorCategories. Dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with no warning and no sorry. Automatic checks: pull-request numbers in the README (format note) and eight .pyc files outside the folder (finding), both real. Scope: mainstream mathematics.",
+  "text": "82c06d813c176685",
+  "supplier_gaps": "add"
+ }
+}
