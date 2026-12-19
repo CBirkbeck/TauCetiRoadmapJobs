@@ -37,13 +37,15 @@ Every headline theorem of the README is statable at the pins and is stated here:
 * the two-sided estimate for the degree of a line `v · W` (2.3):
   `Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.deg_columnImage_mem_Icc`;
 * the finiteness of global image defects on step-generated subspaces, in every arithmetic
-  Gaussian geometry (4.3): `Alphabet.IsArithmeticGaussianGeometry.totalImageDefect_ne_top`;
+  Gaussian geometry (4.3): `Alphabet.IsArithmeticGaussianGeometry.totalImageDefect_ne_top`; this
+  is what makes clause (D1) of an Arakelov degree hold, a clause that README 2.1 keeps so that its
+  Layer 2 does not depend on its Layers 3 and 4;
 * separation over the integers, for abelian groups and invariantly for groups whose finitely
   generated subgroups are finite (5.1, 5.2): `exists_addMonoidHom_le_of_addSubmonoid` and
   `exists_invariant_le_of_locallyFinite`;
 * existence of an Arakelov degree on every arithmetic Gaussian geometry on every coordinate
   alphabet (7.1), existence of an arithmetic Gaussian geometry with an Arakelov degree (7.2), and
-  convexity and closedness of the set of degrees (7.3):
+  convexity and closedness of the set of degrees, on any data of the shape of README 2.1 (7.3):
   `Alphabet.IsArithmeticGaussianGeometry.exists_isArakelovDegree`,
   `exists_isArithmeticGaussianGeometry_isArakelovDegree` and
   `Alphabet.IsArithmeticGaussianGeometry.convex_setOf_isArakelovDegree`.
@@ -535,13 +537,6 @@ def Alphabet.IsGaussianOnChains (A : Alphabet.{u}) (Q : (ℝ → Setoid A.Space)
             {w | a ≤ p * w.1 ∧ b ≤ q * w.1 + r * w.2}
 
 namespace Alphabet
-
-/-- EntropyProfilesAndGaussianModels 1.1: the binary alphabet, with coordinates `ℕ` and two letters
-at every coordinate. -/
-def binary : Alphabet.{0} where
-  Coord := ℕ
-  card _ := 2
-  two_le_card _ := le_rfl
 
 /-- EntropyProfilesAndGaussianModels 1.1: the mixed alphabet, with coordinates `ℕ × ℕ` and
 `a + 2` letters at the coordinate `(a, b)`. -/
@@ -1189,42 +1184,22 @@ theorem exists_isArithmeticGaussianGeometry_isArakelovDegree :
           deg := by
   sorry
 
-/-- README 7.3: the Arakelov degrees of an arithmetic Gaussian geometry, as families of real
-functions `deg ι` on the subspaces of `V^ι` with the pointwise operations, form a nonempty convex
-set that is closed for pointwise convergence (the product topology). Only nonemptiness, which is
-7.1, uses the hypothesis `h`: (D1) does not involve `deg` and (D2)–(D8) are linear equalities or
-non-strict linear inequalities in finitely many values of `deg`, so convexity and closedness hold
-for the predicate on any data. -/
-theorem Alphabet.IsArithmeticGaussianGeometry.convex_setOf_isArakelovDegree {A : Alphabet.{u}}
+/-- README 7.3: the Arakelov degrees on the data of an arithmetic Gaussian geometry, as families of
+real functions `deg ι` on the subspaces of `V^ι` with the pointwise operations, form a convex set
+that is closed for pointwise convergence (the product topology). This holds on any data of the
+shape of README 2.1, whether or not they form an arithmetic Gaussian geometry: (D1) does not
+involve `deg`, and (D2)–(D8) are linear equalities or non-strict linear inequalities in finitely
+many values of `deg`. On an arithmetic Gaussian geometry the set is nonempty by 7.1
+(`Alphabet.IsArithmeticGaussianGeometry.exists_isArakelovDegree`). -/
+theorem Alphabet.IsArithmeticGaussianGeometry.convex_setOf_isArakelovDegree (A : Alphabet.{u})
     {V : Type v} [AddCommGroup V] [Module ℚ V] {DM : (ι : Type) → Set (Submodule ℚ (ι → V))}
-    {relM : (ι : Type) → Submodule ℚ (ι → V) → Submodule ℚ (ι → V) → ℝ≥0∞} {𝔏 : Type*}
-    [CompleteLattice 𝔏] {e : 𝔏 ≃o DistOneCoord DM} {F : (ℝ → Setoid A.Space) → ℝ → 𝔏}
-    {φ : Equiv.Perm A.Space → (ι : Type) → Submodule ℚ (ι → V) → Submodule ℚ (ι → V)}
+    (relM : (ι : Type) → Submodule ℚ (ι → V) → Submodule ℚ (ι → V) → ℝ≥0∞) {𝔏 : Type*}
+    [CompleteLattice 𝔏] (e : 𝔏 ≃o DistOneCoord DM) (F : (ℝ → Setoid A.Space) → ℝ → 𝔏)
+    (φ : Equiv.Perm A.Space → (ι : Type) → Submodule ℚ (ι → V) → Submodule ℚ (ι → V))
     {W : ℕ → Type w} [∀ ℓ, AddCommGroup (W ℓ)]
-    {D : (ℓ : ℕ) → (ι : Type) → Set (Submodule ℤ (ι → W ℓ))}
-    {rel : (ℓ : ℕ) → (ι : Type) → Submodule ℤ (ι → W ℓ) → Submodule ℤ (ι → W ℓ) → ℝ≥0∞}
-    {o : (ℓ : ℕ) → Submodule ℤ (W ℓ)} {L : (ℓ : ℕ) → (ι : Type) → Set (Submodule ℤ (ι → W ℓ))}
-    {shift : (ℓ : ℕ) → (ι : Type) → ℝ → Submodule ℤ (ι → W ℓ) → Submodule ℤ (ι → W ℓ)}
-    {C : (ℓ : ℕ) → (ι : Type) → Set (Submodule ℤ (ι → W ℓ))}
-    {scale : (ℓ : ℕ) → (ι : Type) → ℝ → Submodule ℤ (ι → W ℓ) → Submodule ℤ (ι → W ℓ)}
-    {r : (ℓ : ℕ) → (ι : Type) → Submodule ℚ (ι → V) → Submodule ℤ (ι → W ℓ)}
-    {act : (ℓ : ℕ) → Equiv.Perm A.Space → (ι : Type) → Submodule ℤ (ι → W ℓ) →
-      Submodule ℤ (ι → W ℓ)}
-    {k : Nat.Primes → Type*} [∀ P, Field (k P)] [∀ P : Nat.Primes, Algebra (ZMod P) (k P)]
-    {V' : Nat.Primes → Type*} [∀ P, AddCommGroup (V' P)] [∀ P, Module (k P) (V' P)]
-    {DN : (P : Nat.Primes) → (ι : Type) → Set (Submodule (k P) (ι → V' P))}
-    {relN : (P : Nat.Primes) → (ι : Type) → Submodule (k P) (ι → V' P) →
-      Submodule (k P) (ι → V' P) → ℝ≥0∞}
-    {𝔏' : Nat.Primes → Type*} [∀ P, CompleteLattice (𝔏' P)]
-    {eN : (P : Nat.Primes) → 𝔏' P ≃o DistOneCoord (DN P)}
-    {Φ : (P : Nat.Primes) → (ℝ → Setoid A.Space) → ℝ → 𝔏' P}
-    {φN : (P : Nat.Primes) → Equiv.Perm A.Space → (ι : Type) → Submodule (k P) (ι → V' P) →
-      Submodule (k P) (ι → V' P)}
-    {red : (P : Nat.Primes) → (ι : Type) → Submodule ℚ (ι → V) → Submodule (k P) (ι → V' P)}
-    (h : A.IsArithmeticGaussianGeometry DM relM e F φ D rel o L shift C scale r act DN relN eN Φ
-      φN red) :
-    {deg | Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree A relM e F φ rel r deg}.Nonempty ∧
-      Convex ℝ
+    (rel : (ℓ : ℕ) → (ι : Type) → Submodule ℤ (ι → W ℓ) → Submodule ℤ (ι → W ℓ) → ℝ≥0∞)
+    (r : (ℓ : ℕ) → (ι : Type) → Submodule ℚ (ι → V) → Submodule ℤ (ι → W ℓ)) :
+    Convex ℝ
         {deg | Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree A relM e F φ rel r deg} ∧
       IsClosed
         {deg | Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree A relM e F φ rel r deg} := by
