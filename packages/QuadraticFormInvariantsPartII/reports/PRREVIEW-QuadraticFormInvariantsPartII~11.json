@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariantsPartII~11",
+  "head": "fd86becb3b6de6d4f781365e31b76cf5d84db7bf",
+  "pr": 7211,
+  "folder": "QuadraticFormInvariantsPartII",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 56 changed lines since f50dae0. Previous R01, C01, C02, N01 repaired; C03, C04 are untouched text, re-listed as C01, C02. Checked: every changed citation against NormResidueIsomorphism §§0.5, 7.3-7.5 and KTheoryFiniteLocalFields §§3.0a-3.0b at this head; Morel Lemma A.2, Corollary A.6, Theorem A.7 in the text (the only sampled target in changed text is 3.4); adversarial table with computed values; depcheck 0 problems; section check 0 findings; all automatic checks passed; Suggested.lean elaborates with 19 sorry warnings only.",
+  "text": "a03ebd8239402d41",
+  "supplier_gaps": "add"
+ }
+}
