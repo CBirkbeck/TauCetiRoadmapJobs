@@ -1,0 +1,82 @@
+# Review of GeometricTopology (pull request #7219 at df0b47e)
+**Verdict:** accepted
+
+**Summary.** A review of the change against `main`: 9 changed lines since `f50dae0`. I checked the new paragraph of 4.12 and its extended *Needs:* line against GarsideTheory §§3.2, 3.3 and 6.1–6.3 as this pull request adds them, the untouched passages the change affects, the dependency and section checks, and the elaboration. Each cited section exists and states what 4.12 takes from it, with hypotheses that cover `n ≥ 2` for the normal form and `n ≥ 3` for the centre. The roadmap is accepted with no finding and four small corrections, none blocking: three are records the change left behind, one concerns untouched text. Nothing is left for a human to decide.
+
+## C01 — *Scope and ownership* still lists the Garside structure of braid groups among what Layer 4 owns, with no word that GarsideTheory proves it
+
+The Layer 4 bullet of *Scope and ownership* (line 10594) lists "the Garside structure of braid groups" without qualification, and the list of what the roadmap leaves to other roadmaps does not name GarsideTheory. A reader who consults the ownership section concludes that this roadmap proves the normal form, the centre and the super summit sets, while the new paragraph of 4.12 (line 6028) says they "are obtained from there and are not proved a second time", and GarsideTheory's boundary bullet says it proves them.
+
+One clause repairs it, for example beside TypeAHeckeAlgebras: "**GarsideTheory** proves the Garside structure of the Artin groups of spherical type; Layer 4.12 takes the positive braid monoid, `Δ_n`, the centre, the normal form and the super summit sets of `B_n` from its §§3.2, 3.3 and 6.1–6.3 and states them for `TauCeti.BraidGroup n`." The Layer 4 bullet could then say "the statements of the Garside structure of braid groups (4.12)".
+
+## C02 — GarsideTheory is absent from Layer 4's *Dependencies* and from *Exact supplier contracts*, although 4.12 now needs five of its sections
+
+The *Needs:* line of 4.12 (lines 6057–6060) cites GarsideTheory §§3.2, 3.3, 6.1, 6.2 and 6.3, but Layer 4's *Dependencies* paragraph (lines 6341–6350) does not name GarsideTheory and *Exact supplier contracts* has no `### From TauCetiRoadmap.GarsideTheory` subsection. The other roadmaps on Layer 4's *Needs:* lines (TypeAHeckeAlgebras, TemperleyLieb, Subfactors, ReductiveGroups) appear in both, so a reader looking for what is assumed of GarsideTheory finds nothing.
+
+Append "GarsideTheory §§3.2, 3.3 and 6.1–6.3 (for 4.12)" to the Dependencies paragraph, and add a subsection saying what is used: the left normal form with `inf` and `sup` of a Garside group with `Δ ≠ 1` (§3.2); super summit sets, finite, nonempty and connected by simple conjugators (§3.3); the Garside structure of `A⁺(M)` and `A(M)` in spherical type and the injectivity of `A⁺(M) → A(M)` (§6.1); the centre for a connected Coxeter graph (§6.2); the type `A` dictionary (§6.3).
+
+## C03 — In the new paragraph the bare "§§3.2, 3.3" reads as this roadmap's own sections
+
+The new paragraph of 4.12 (line 6025) writes "GarsideTheory §§6.1 to 6.3 and §§3.2, 3.3". The second list carries no roadmap name, and this roadmap has its own §3.2 (smooth families and the reference inclusion) and §3.3 (isotopy extension), which Layer 4 uses. A reader can take the pair for those. Write "GarsideTheory §§6.1–6.3 and GarsideTheory §§3.2 and 3.3"; the *Needs:* line already names the roadmap before each section.
+
+## C04 — Untouched text: the Kirby–Siebenmann bullet of *Scope and ownership* (`TauCetiRoadmap/GeometricTopology/README.md`, line 10847) names the contract `gap:tangent-microbundle-stable-classifier`
+
+This text is `main`'s and the change does not affect it. In a separate pull request, either state the stable classification of tangent microbundles as a new section at the end of the layer whose subject it is and cite that section, or, if it is special to the consumer, state it there; in both cases the token goes.
+
+## Verified sound
+
+Adversarial table:
+
+| statement | instances tried | values on each side | result | change |
+|---|---|---|---|---|
+| New paragraph: monoid, `Δ_n`, centre, normal form, super summit sets are type `A` cases of GarsideTheory (lines 6024–6028) | `n = 1, 2, 3, 4` | `n ≤ 1`: trivial, both exclude (4.12 `n ≥ 2`; §3.2 "more than one element"); `Δ₃` length 3, `Δ₄` length `4·3/2 = 6`; `n!` simples | consistent | C03 (wording) |
+| Dictionary: left weighted ⟺ `S(v) ⊆ F(u)` ⟺ left descents of `v` ⊆ right descents of `u` | `B₃`: `(σ₂, σ₂σ₁)`, `(σ₁, σ₂)` | `S(σ₂σ₁) = {σ₂} = F(σ₂)`: weighted; `S(σ₂) = {σ₂} ⊄ F(σ₁) = {σ₁}`, and `σ₁σ₂` is simple: not weighted | both sides agree | none |
+| Normal form, `n ≥ 2` | `n = 2`; `σ₁σ₂⁻¹ ∈ B₃` | `B₂`: simples `1, σ₁ = Δ₂`, forms `σ₁^k`; `σ₂⁻¹ = Δ⁻¹σ₂σ₁`, `σ₁Δ⁻¹ = Δ⁻¹σ₂`, so `Δ⁻¹·σ₂·(σ₂σ₁)`; `inf = −1`, `sup = 1` | equals 4.12's Check and GarsideTheory §§3.2, 6.3 Checks | none |
+| Centre generated by `Δ_n²` for `n ≥ 3` | `n = 2, 3` | `n = 2`: `π = id`, `e = 1`, centre `⟨σ₁⟩ ⊋ ⟨Δ₂²⟩`; `n = 3`: `τ(σ₀) = σ₁`, `e = 2`, centre `⟨Δ₃²⟩` | `n ≥ 3` needed and covered (§6.3) | none |
+| "prove them for every Artin group of spherical type" | `M 0 1 = 2` (two components) | centre `ℤ × ℤ`, rank 2, `⟨Δ⟩` proper; §6.2 states the general case as a product | covered; type `A` graph connected for `n ≥ 2` | none |
+| Embedding of the positive braid monoid | `σ₁σ₂`, `σ₂σ₁`; `σ₁σ₂σ₁`, `σ₂σ₁σ₂` | permutations differ, so distinct in monoid and group; braid relation holds in both | consistent with §6.1 injectivity | none |
+| Super summit set finite, nonempty, connected by simple conjugators | `σ₁ ∈ B₃` | `SSS(σ₁) = {σ₁, σ₂}`; `σ₁·(σ₂σ₁) = (σ₂σ₁)·σ₂`, conjugator `σ₂σ₁` simple | matches §3.3 | none |
+| 4.12 *Needs:* line (lines 6057–6060) | dependency check; GarsideTheory's *Needs:* lines | 52 roadmaps, 189 edges, 0 problems; GarsideTheory names this roadmap in prose only (lines 53, 890, 988, 993) | no cycle, no upward edge | none |
+| Layer 4 scope bullet (line 10594) | new paragraph; GarsideTheory boundary bullet | "owns … the Garside structure of braid groups" against "not proved a second time" | out of date | C01 |
+| Layer 4 Dependencies; supplier contracts | lines 6341–6350; the eight `### From TauCetiRoadmap.*` subsections | "GarsideTheory" occurs in the README only at lines 6025–6060 | omission | C02 |
+
+Supplier citations of the changed section:
+
+| section | cites | found | states what is used? | note |
+|---|---|---|---|---|
+| 4.12 | GarsideTheory §3.2 | yes | yes: unique left normal form `Δ^p x₁⋯x_r`, factors simple and not `1`, `Δ`, left weighted; word problem | needs `Δ ≠ 1`; 4.12 has `n ≥ 2` |
+| 4.12 | GarsideTheory §3.3 | yes | yes: super summit set nonempty, finite, joined by simple conjugators inside it; conjugate iff equal sets | — |
+| 4.12 | GarsideTheory §6.1 | yes | yes: `A⁺(M)` Garside, `A⁺(M) → A(M)` injective, `Δ²` central, left weighted as descent containment | spherical type; `S_n` finite |
+| 4.12 | GarsideTheory §6.2 | yes | yes: centre `⟨Δ^e⟩` for a connected graph | type `A_(n−1)` connected |
+| 4.12 | GarsideTheory §6.3 | yes | yes: `B_n⁺`, positive permutation braids, starting and finishing sets as descents, `Δ_n`, centre for `n ≥ 3` | indices from 0 there, from 1 here; Checks agree |
+
+Downstream use: the Garside normal form of `B_n` (4.12), 4 clauses: positive permutation braids → GarsideTheory §6.3; `Δ_n` → GarsideTheory §6.3; left weighted as `S ⊆ F` → GarsideTheory §§6.1, 6.3; existence and uniqueness for `n ≥ 2` → GarsideTheory §3.2 with §6.1.
+
+- Earlier report: it read this same head and had no finding; its four small corrections stand unrepaired (the head has not moved) and are C01–C04 above, each verified again.
+- Sources: none of the 15 seeded targets lies in the changed or affected passages, and the change adds no locator; no source locator was checked this round.
+- Library at the pin: `TauCeti.BraidGroup` (an abbreviation of `ArtinGroup (CoxeterMatrix.A (n - 1))`), `TauCeti.BraidGroup.sigma` and `TauCeti.BraidGroup.permHom` in `TauCeti/GroupTheory/SpecificGroups/Braid/Basic.lean`; no Garside, Artin-monoid or super-summit declaration in the pinned Tau Ceti or Mathlib.
+- Cross-roadmap citations: 5 resolved at this head. SurfaceBundlesAndMappingClassGroupsOfSpheres on `main` cites 4.12 for the centre of `B_n`; the statement is kept.
+- Record: merge base against head, 8 lines added and 1 changed; no layer, heading, item or Lean declaration removed, renumbered or retitled.
+- Dependency check: `depcheck: 52 roadmaps, 189 edges, 0 problem(s)`, no UPWARD or CYCLE line; GarsideTheory arrives with this pull request. Section check: `sections: 0 finding(s)`. Every automatic check passed.
+- Elaboration: `Suggested.lean`, untouched by the change, elaborates with 38 `sorry` warnings and nothing else.
+- Pull request text: the description's paragraph on §4.12 matches the diff; the other two paragraphs describe the two new folders.
+
+Overlap check: read GeometricTopologyPartII, TanglesLongKnotsAndSatellites, DehnSurgeryIntersectionGraphs, GraphManifolds, SurfacesInFourManifolds, TeichmullerGeometry (none mentions a Garside structure, braid monoid or summit set), and searched every open head and `main` for them; the statements for `B_n` are GeometricTopology 4.12's, the proofs GarsideTheory §§3.2, 3.3, 6.1–6.3's; SoergelBimodules (open) only uses Jensen's normal form in the 2-braid group; the four other open pull requests that change this folder do not touch 4.12.
+
+Source independence: changed passages only; 2 passages (the new paragraph, the extended *Needs:* line) compared with GarsideTheory §6.3 and its boundary bullet and with 0 sources, since the changed passages carry no source locator; longest shared run a three-word technical term; no layer added, removed or reordered, so the arrangement was not compared.
+
+Research link: Layer 4.12 states Garside's normal form (Garside 1969) and the super summit sets of Elrifai–Morton (1994), which solve the word and conjugacy problems of braid groups; SurfaceBundlesAndMappingClassGroupsOfSpheres uses the centre. Rests on the README's 4.12 and its References.
+
+Scope: mainstream mathematics — the change adds no section, target or source; it re-points proofs of 4.12's statements, which are in Garside, Quart. J. Math. Oxford 20 (1969), and Elrifai–Morton, Quart. J. Math. Oxford (2) 45 (1994); venues read from two cached bibliographies.
+
+## Not verifiable
+
+- The locators of 4.12 (Garside 1969; Epstein et al., Chapter 9; Elrifai–Morton 1994; Birman, Chapter 1) stand in untouched sentences and are not in the sources cache; they were not read.
+
+## Source issues
+
+- none
+
+## For the human reviewers
+
+- none
