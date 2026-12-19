@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HarmonicMapsDictionary~2",
+  "head": "3d59ffe29df8467f9cdc4f9c47ee7117e097f878",
+  "pr": 7289,
+  "folder": "HarmonicMapsDictionary",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Previous R01 and C01-C03 all repaired at this head. Seeded sample of 15 sections: 53 source locators checked against the cached texts of KS24, SS26, PW26, HWZ26, KS24b, JLS25, JL22, Wen16, TW20, GS92, DDW98 (KS93 and Str85 uncertified, not read). Every Check and worked example recomputed; adversarial table of 27 rows. 46 supplier citations resolved on main and read. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the six theorems; all 16 declarations carry their own binders. Venues of five headline sources verified in Crossref. One small correction (7.2: unnamed regularity theorems in the comparison with TW20) and one format note (JL22 venue).",
+  "text": "290ec089a6e3a11b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3d59ffe29df8467f9cdc4f9c47ee7117e097f878",
+   "head": "1e55253f37a159d93be6920b069d7373696307d7",
+   "findings": 1,
+   "lines": 17,
+   "folders": [
+    "HarmonicMapsDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
