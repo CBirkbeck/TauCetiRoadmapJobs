@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroups~182",
+  "head": "397e5be6dbb9edda7bac4194a458da8b4834930e",
+  "pr": 7144,
+  "folder": "ReductiveGroups",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 77 changed lines since f08197e. Checked the added section 7.6 (four statements, route, three Checks) and the three added list lines against Milne Theorem 21.11 with its proof and Corollary 21.92, Conrad-Feng Proposition 12.3.1, the three pinned Tau Ceti theorems in Dynamic/Tangent/Weights.lean, Mathlib's IsSemisimple and IsCartanSubalgebra, sections 7.2-7.3 and Layer 7C, and ALS.4.5's use; adversarial table with computed values (GL2, SL2 and PGL2 in characteristic 2, GL3, SL3 in characteristic 3). Of the seeded sample only 7.6 lies in changed text. Previous C01 repaired (the section is now 7.6); previous C02 and N01 stand as C01 and N01. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with ten sorry warnings only; the automatic checks all passed.",
+  "text": "f8e2260e2c1cfeca",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "397e5be6dbb9edda7bac4194a458da8b4834930e",
+   "head": "97047f117ae261d5985b1d200b3f0375c85f2842",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "ReductiveGroups"
+   ],
+   "corrections": true,
+   "onto": "4c0f5961c69fda0483fe0a2adcaa29b92f0433ee"
+  }
+ }
+}
