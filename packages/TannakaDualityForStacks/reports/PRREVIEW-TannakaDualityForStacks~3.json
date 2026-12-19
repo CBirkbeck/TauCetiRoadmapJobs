@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TannakaDualityForStacks~3",
+  "head": "042160b82be161f3c6a90b6ac6c4201413f19759",
+  "pr": 7182,
+  "folder": "TannakaDualityForStacks",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. All eight findings and twelve lesser remarks of the previous review are repaired. Seeded sample of 15 targets and the rest of the README checked against the arXiv texts of HR, Lurie, BC, Bhatt, BHL, HR-MV, Gross and Schaeppi (82 locators) and six Stacks tags; venues verified in Crossref. Suggested.lean elaborates with five sorry warnings only; the one-tactic probe closes none. The worker's automatic checks all passed; the dependency check shows 0 problems. 28 supplier citations resolved on main and at the open head of QuasicoherentSheavesOnPrestacks. Two findings, both in section 4.2: the monoidal clause is false for classical fibre products (Spec F_p over Spec Z), and the pushforward defining O_U is cited to a section that gives it only along flat affine morphisms in the classical context.",
+  "text": "ea46ba45e0cfdd21",
+  "supplier_gaps": "add"
+ }
+}
