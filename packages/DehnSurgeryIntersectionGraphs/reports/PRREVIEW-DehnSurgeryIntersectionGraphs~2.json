@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DehnSurgeryIntersectionGraphs~2",
+  "head": "63d81b7a3fb63e71be50830d7717cbf458423aaf",
+  "pr": 7224,
+  "folder": "DehnSurgeryIntersectionGraphs",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review at 63d81b7. The five findings and five corrections of the previous review are repaired. Seeded sample (1.1, 1.3, 1.4, 2.1, 3.1, 3.5, 4.1-4.3, 5.1-5.4, 6.1, 6.3) checked against Gordon's survey (arXiv math/9704223), Gordon-Luecke 1989 and Kronheimer-Mrowka 2004; Culler-Gordon-Luecke-Shalen, Gordon-Luecke 1987 and 1996, Parry and Gabai could not be read. Adversarial table of 30 rows; 22 supplier citations resolved. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 6 sorry warnings and the one-tactic probe closes none. Two P2 findings, both in 3.4: missing no-trivial-loops hypothesis (counterexample p = q = 2) and webs allowed to be empty.",
+  "text": "43b021b707b61c8f",
+  "supplier_gaps": "add"
+ }
+}
