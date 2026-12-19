@@ -25,7 +25,7 @@ Every headline theorem of the README is statable at the pins and is stated here:
   `IsIsotoneValuation.exists_isPositiveValuation_separationQuotient`;
 * completeness (4.1, 4.2): `IsPositiveValuation.isRealValuedLattice_iff_completeSpace`,
   `IsPositiveValuation.exists_isLUB_tendsto_of_monotone`;
-* closed sublattices (5.3): `IsContinuousRankLattice.isRealValuedLattice_of_isClosed`;
+* closed sublattices (5.3): `IsContinuousRankLattice.isContinuousRankLattice_of_isClosed`;
 * extension from a dense sublattice (6.2): `existsUnique_isValPreserving_extension`;
 * outer parts (7.1, 7.2): `IsContinuousRankLattice.intervalOuterPart_union`,
   `IsContinuousRankLattice.val_intervalOuterPart_le`.
@@ -41,15 +41,17 @@ Conventions of the formal statements:
   (`IsRealValuedLattice`, `IsContinuousRankLattice`, `rankDist`) are restated with the same bodies,
   since this file cannot import another roadmap.
 * Layers 5 and 7 take a continuous rank lattice with its complete-lattice structure, the one whose
-  order, `⊔`, `⊓`, `⊥` and `⊤` are the given ones (README Conventions).
+  order, `⊔`, `⊓`, `⊥` and `⊤` are the given ones (README Conventions). Layer 6 takes continuous
+  rank lattices with their bounded-lattice structure only.
 * The separation quotient of 3.3 carries the lattice structure of Tau Ceti
   (`SeparationQuotient.instLattice`), which asks for a `TopologicalLattice` instance on `L`. For an
   isotone valuation and its rank pseudometric that instance always exists (README 2.2(e) and
   1.1(b)), so the binder restricts nothing.
 * A closed sublattice is a Mathlib `Sublattice` whose carrier is closed. Its least and greatest
-  elements are `sInf` and `sSup` of the carrier, and it is a continuous rank lattice for them and
-  `val − val (sInf S)` exactly when those lie in it and the restricted function is a real-valued
-  lattice, which is how 5.3(b) is stated.
+  elements are `sInf` and `sSup` of the carrier. 5.3(b) is stated as their membership in it and
+  the existence of a `BoundedOrder` on it (necessarily the one with these elements) for which
+  `val − val (sInf S)` makes it a continuous rank lattice. The constant does not affect the
+  conditions of a real-valued lattice; it gives the least element the value `0`.
 
 Targets other than the headlines are not restated here; README.md states them.
 -/
@@ -181,14 +183,16 @@ theorem IsPositiveValuation.exists_isLUB_tendsto_of_monotone {L : Type*} [Lattic
 /-! ## Layer 5: Closed sets -/
 
 /-- README 5.3(a), (b): a nonempty closed sublattice `S` of a continuous rank lattice contains its
-meet `s₀` and its join, and `S` with `val − val(s₀)` is a real-valued lattice; so `S`, with `s₀`
-and the join of `S` as least and greatest elements, is a continuous rank lattice. -/
-theorem IsContinuousRankLattice.isRealValuedLattice_of_isClosed {L : Type*} [CompleteLattice L]
-    [MetricSpace L] {val : L → ℝ} (h : IsContinuousRankLattice val)
+meet `s₀` and its join, and `S`, with these as least and greatest elements and with
+`val − val(s₀)`, is a continuous rank lattice. With `val` itself the least element would have
+value `val(s₀)`, which is not `0` unless `s₀ = ⊥`. -/
+theorem IsContinuousRankLattice.isContinuousRankLattice_of_isClosed {L : Type*}
+    [CompleteLattice L] [MetricSpace L] {val : L → ℝ} (h : IsContinuousRankLattice val)
     (hd : ∀ a b, dist a b = rankDist val a b) (S : Sublattice L) (hS : IsClosed (S : Set L))
     (hne : (S : Set L).Nonempty) :
     sInf (S : Set L) ∈ S ∧ sSup (S : Set L) ∈ S ∧
-      IsRealValuedLattice (fun x : S => val x - val (sInf (S : Set L))) := by
+      ∃ _ : BoundedOrder S,
+        IsContinuousRankLattice (fun x : S => val x - val (sInf (S : Set L))) := by
   sorry
 
 /-! ## Layer 6: Val-preserving maps -/

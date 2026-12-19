@@ -28,14 +28,14 @@ Below, Layer 1 treats the sorting inequality in a lattice with a pseudometric, a
   An isotone valuation satisfies (V1) and (V2). A positive valuation satisfies (V1) and is strictly increasing. This is the terminology of Loc10, Definition 3, where a function with (V1) alone is a valuation. A valuation here is never a valuation of a field.
 - **Rank quantities.** For any val, rel(a, b) = val(a) − val(a ⊓ b) is the relative rank and rd(a, b) = val(a ⊔ b) − val(a ⊓ b) the rank distance, the formulas of ContinuousRankLatticesAndFiltrations.
 - **Metric lattices.** A metric lattice is a lattice with a positive valuation val and a metric whose distance is rd. Loc10, after Lemma 4, calls this a valuation metric lattice. A metric lattice "whose metric is complete" is complete for rd. By 4.1, those with ⊥ and ⊤ and val(⊥) = 0 are exactly the continuous rank lattices. "Complete lattice" keeps its order-theoretic meaning.
-- **Sorting inequality.** For real p > 0, a lattice with a pseudometric d satisfies the sorting inequality of exponent p if d(x ⊓ y, x′ ⊓ y′)^p + d(x ⊔ y, x′ ⊔ y′)^p ≤ d(x, x′)^p + d(y, y′)^p for all x, x′, y, y′.
+- **Sorting inequality.** For real p > 0, a lattice with a pseudometric d satisfies the sorting inequality of exponent p if d(x ⊓ y, x′ ⊓ y′)^p + d(x ⊔ y, x′ ⊔ y′)^p ≤ d(x, x′)^p + d(y, y′)^p for all x, x′, y, y′. Such a lattice is a sorting lattice of exponent p.
 - **Real-valued and continuous rank lattices** are those of ContinuousRankLatticesAndFiltrations §1.1, with its conditions (i)–(iv): (i) is (V1), (ii) is strict increase, and (iii), (iv) are the limits along bounded monotone sequences. The complete-lattice structure of a continuous rank lattice is the one of ContinuousRankLatticesAndFiltrations §1.3(d), whose order, ⊔, ⊓, ⊥ and ⊤ are the given ones.
 - **Measure.** λ is Lebesgue measure on ℝ, evaluated on every set U ⊆ ℝ as the infimum of λ(A) over measurable A ⊇ U. This is Mathlib's `MeasureTheory.volume` on arbitrary sets (`MeasureTheory.measure_eq_iInf`), an outer measure. Products in [0, ∞] follow 0·∞ = 0. The measure algebra of Lebesgue measure on [0, 1] is the continuous rank lattice of ContinuousRankLatticesAndFiltrations §1.4(b) for that measure; [A] is the class of a measurable A.
 - **Formal statements.** The headline theorems are stated against the pinned Mathlib and Tau Ceti in the companion Lean file, in the namespace of this roadmap, and each declaration is named at its section below. The file follows ContinuousRankLatticesAndFiltrations.
   - Isotone and positive valuations are predicates on a function val on a lattice, `IsIsotoneValuation` and `IsPositiveValuation`.
   - A metric lattice is a positive valuation together with a metric space structure on L and the hypothesis that its distance is rd. A pseudometric space structure is used in the same way for an isotone valuation. That these structures exist is stated on its own, in 2.2 and 3.1.
   - The equivalence of 4.1 is between the real-valued-lattice predicate of ContinuousRankLatticesAndFiltrations §1.1 and completeness of that metric.
-  - Layers 5–7 take a continuous rank lattice with its complete-lattice structure, as the filtration strand of ContinuousRankLatticesAndFiltrations does.
+  - Layers 5 and 7 take a continuous rank lattice with its complete-lattice structure, as the filtration strand of ContinuousRankLatticesAndFiltrations does. Layer 6 takes continuous rank lattices with their bounded-lattice structure only.
   - The definitions of ContinuousRankLatticesAndFiltrations that the statements use are restated with identical bodies: `IsRealValuedLattice`, `IsContinuousRankLattice` and `rankDist`.
   - The stated sections are 1.2, 2.2(b) and (e), 3.1, 3.2, 3.3(a)–(c), 4.1, 4.2(a), 5.3(a) and (b), 6.2, 7.1(d) and 7.2, with the definitions of 1.1, 6.1 and 7.1 that they need. The other parts are the rules and API these theorems rest on, or general lemmas on closed sets (5.1, 5.2), and the README alone states them, with their Checks.
 - **Sources.** LSABC26 locates the statements, by file under its folder src/Lib/ValuedLattice at commit 6b1a33c and by declaration. Its names "valued lattice", "dimension" and "part" are not used: the first is too close to the "real-valued lattice" of ContinuousRankLatticesAndFiltrations, which assumes more, and the others collide with the module rank and with Lean's `Part`. No declaration name of the companion Lean file is one of its declaration names. Loc10 is a classical comparison for Layers 2 and 3. The statements here are self-contained.
@@ -44,7 +44,7 @@ Below, Layer 1 treats the sorting inequality in a lattice with a pseudometric, a
 
 ### 1.1 The sorting inequality
 
-Let X be a lattice with a pseudometric d, with no relation assumed between the order and d. Let p > 0 be real, and suppose X satisfies the sorting inequality of exponent p. On ℝ with d(s, t) = abs(s − t), the inequality says that sorting two pairs of reals into their minima and maxima does not increase their ℓ^p distance. There it holds for p ≥ 1, as t ↦ abs(t)^p is convex, and fails for every p < 1 (Checks). Lean: `SatisfiesSortingInequality`.
+Let X be a lattice with a pseudometric d, with no relation assumed between the order and d. Let p > 0 be real, and suppose X satisfies the sorting inequality of exponent p. On ℝ with d(s, t) = abs(s − t), the inequality says that the ℓ^p distance between two pairs of reals is not increased when each pair is replaced by its minimum and its maximum. There it holds for p ≥ 1, as t ↦ abs(t)^p is convex, and fails for every p < 1 (Checks). Lean: `SatisfiesSortingInequality`.
 
 - (a) d(x ⊓ y, x′ ⊓ y′) ≤ d(x, x′) + d(y, y′), and d(x ⊔ y, x′ ⊔ y′) ≤ d(x, x′) + d(y, y′).
 - (b) ⊓ and ⊔ are uniformly continuous on X × X, so X is a Mathlib `TopologicalLattice`.
@@ -58,7 +58,7 @@ Route:
 
 *Needs:* Mathlib `TopologicalLattice`, `OrderClosedTopology`, `Real.zero_rpow`, `Real.rpow_le_rpow_iff`, `dist_triangle`, `LipschitzWith.uncurry`, `isClosed_eq`.
 
-**Checks.**
+**Checks.** The first and the last Check also use 2.2(e), and the last the pentagon of 2.1. These sections come later; the statement and route of 1.1 do not use them.
 
 - *Exponent 1 can be neither raised nor lowered.* In the subsets of {1, 2}, let d(A, B) be the number of elements of the symmetric difference A △ B.
   - At x = y = ∅, x′ = {1} and y′ = {2}, the left side is 0^p + 2^p and the right side is 1 + 1. So the inequality fails for every p > 1.
@@ -147,7 +147,7 @@ Let val be an isotone valuation on a lattice L. For all a, a′, b, b′, c, u �
 - (a) rd(a, b) = val(a) + val(b) − 2·val(a ⊓ b) = rel(a, b) + rel(b, a), and rel(a, b) = rd(a ⊓ b, a). For a ≤ b, rd(a, b) = val(b) − val(a).
 - (b) rd is a pseudometric on L. Lean: `IsIsotoneValuation.exists_pseudoMetricSpace`.
 - (c) If (a ⊔ c) ⊓ b ≤ c ≤ a ⊔ b, then rd(a, c) + rd(c, b) = rd(a, b). This uses (V1) only.
-- (d) If a′ ≤ a and a ⊓ b ≤ c, then rd(a, c) + rd(c, b) − rd(a, b) ≤ rd(a′, c) + rd(c, b) − rd(a′, b). So the defect of the triangle inequality does not fall when a falls.
+- (d) If a′ ≤ a and a ⊓ b ≤ c, then rd(a, c) + rd(c, b) − rd(a, b) ≤ rd(a′, c) + rd(c, b) − rd(a′, b). So, under the hypothesis a ⊓ b ≤ c, replacing a by a smaller element can only enlarge the excess rd(a, c) + rd(c, b) − rd(a, b).
 - (e) L with rd satisfies the sorting inequality of exponent 1: rd(a ⊓ a′, b ⊓ b′) + rd(a ⊔ a′, b ⊔ b′) ≤ rd(a, b) + rd(a′, b′). So 1.1(a) and 1.1(b) apply, and L with the pseudometric rd is a topological lattice. Lean: `IsIsotoneValuation.satisfiesSortingInequality`, for the inequality.
 - (f) abs(val(a) − val(b)) ≤ rd(a, b), so val is 1-Lipschitz. Also rd(u ⊓ a, u ⊓ b) ≤ rd(a, b) and rd(u ⊔ a, u ⊔ b) ≤ rd(a, b).
 - (g) Let (u_i) be a family in L, F a filter on its index set, and a ∈ L comparable with every u_i. Then u_i → a along F for rd exactly when val(u_i) → val(a) along F.
@@ -246,7 +246,7 @@ Route:
 - *The direction of monotonicity.* On the chain 0 < 1, the decreasing function with val(0) = 1 and val(1) = 0 satisfies (V1). But rd(0, 1) = val(1) − val(0) = −1, so rd is not a metric.
 - *Not distributive.* The subspaces of 𝔽₂² (0, three lines ℓ₁, ℓ₂, ℓ₃, and 𝔽₂²) with the dimension form a metric lattice. In it ℓ₁ ⊓ (ℓ₂ ⊔ ℓ₃) = ℓ₁ but (ℓ₁ ⊓ ℓ₂) ⊔ (ℓ₁ ⊓ ℓ₃) = 0, and two distinct lines are at distance 2.
 
-(LSABC26, Lib/ValuedLattice/Basic.lean: the class MetricLattice, the theorems eq_of_le_of_val_le, relVal_nonpos_iff, CompleteMetricLattice.eq_bot_of_val_nonpos and CompleteMetricLattice.eq_top_of_val_top_le, and the order-dual instance.) The equivalence is not in LSABC26; it is classical: Loc10, Lemma 4, part 2, states it for distributive lattices and attributes it to Birkhoff. Positive valuations: Loc10, Definition 3.
+(LSABC26, Lib/ValuedLattice/Basic.lean: the class MetricLattice, the theorems eq_of_le_of_val_le, relVal_nonpos_iff, CompleteMetricLattice.eq_bot_of_val_nonpos and CompleteMetricLattice.eq_top_of_val_top_le, and the order-dual instance.) The equivalence is not in LSABC26; it is classical: Loc10, Lemma 4, part 2, states it for isotone valuations on distributive lattices and attributes it to Birkhoff. Positive valuations: Loc10, Definition 3.
 
 ### 3.2 Modularity
 
@@ -288,7 +288,7 @@ Route:
 - *The measure algebra.* For the sets of finite measure of 2.2, Checks, L̄ is the measure algebra of ContinuousRankLatticesAndFiltrations §1.4(b). There (b) says that [s] ≤ [t] exactly when μ(s ∖ t) = rel(s, t) = 0.
 - *A constant valuation.* A constant function k is an isotone valuation with rd = 0, and L̄ is a point with v̄ = k.
 
-(The statement is this roadmap's. LSABC26 treats metric lattices only; the measure algebra is its guiding example, Lib/ValuedLattice/Basic.lean, module docstring.)
+(The formulation is this roadmap's; no source cited here states it. LSABC26 treats metric lattices only; the measure algebra is its guiding example, Lib/ValuedLattice/Basic.lean, module docstring.)
 
 ### Examples
 
@@ -312,7 +312,7 @@ Route:
 
 *Needs:* 1.1, 2.2, 3.1; ContinuousRankLatticesAndFiltrations §§1.1 and 1.3; Mathlib `CompleteSpace`, `isLUB_of_tendsto_atTop`.
 
-**Checks.**
+**Checks.** The second Check also uses the valuation of 3.2, Checks; 4.1 itself does not.
 
 - *The rational chain.* ℚ ∩ [0, 1] with val the identity is a metric lattice with ⊥ and ⊤ and val(⊥) = 0, whose metric is not complete. Condition (iii) fails along the rational approximations of 1/√2.
 - *Subgroups of ℤ.* Take the positive valuation of 3.2, Checks.
@@ -324,7 +324,7 @@ Route:
   - For [0, 1] with val the identity, the dual with 1 − val is [0, 1] again, through x ↦ 1 − x.
 - *Finite lattices.* A Cauchy sequence in a finite metric space is eventually constant. So a finite lattice with a positive valuation vanishing at ⊥, such as the subspaces of 𝔽₂³ with the dimension, is a continuous rank lattice.
 
-(The equivalence is this roadmap's. LSABC26 calls a metric lattice with ⊥ and ⊤, val(⊥) = 0 and complete metric a complete metric lattice: Lib/ValuedLattice/Basic.lean, CompleteMetricLattice.)
+(The formulation of the equivalence is this roadmap's; no source cited here states it. LSABC26 calls a metric lattice with ⊥ and ⊤, val(⊥) = 0 and complete metric a complete metric lattice: Lib/ValuedLattice/Basic.lean, CompleteMetricLattice.)
 
 ### 4.2 Monotone nets
 
@@ -333,15 +333,15 @@ Let L be a metric lattice whose metric is complete; no ⊥ or ⊤ is assumed.
 - (a) Every increasing net in L with val bounded above converges, and its limit is the least upper bound of its terms. Dually, every decreasing net with val bounded below converges to the greatest lower bound of its terms. Lean: `IsPositiveValuation.exists_isLUB_tendsto_of_monotone`, for increasing nets.
 - (b) L has Mathlib's `SupConvergenceClass` and `InfConvergenceClass`. That is, for every set s with a least upper bound a, the inclusion of s, as a net indexed by s, converges to a, and dually for greatest lower bounds.
 
-Mathlib's condition says nothing for a set that is empty or not directed, where the filter of tails is trivial. For a continuous rank lattice, the existence of the least upper bounds in (a) is ContinuousRankLatticesAndFiltrations §1.3, part (b).
+Mathlib's condition says nothing for a set that is empty or not directed, where the filter of tails is trivial. By 4.1 the lattices of this section are the real-valued lattices, and the existence of the least upper bound in (a), and of the greatest lower bound in its dual form, is ContinuousRankLatticesAndFiltrations §1.3, part (b); (a) adds the convergence of the net.
 
 Route:
 
 - (a) Let (u_i) increase with val(u_i) ≤ C, and let m be the supremum of the val(u_i). Given η > 0, choose n with val(u_n) > m − η/2. For j ≥ n, rd(u_j, u_n) = val(u_j) − val(u_n) < η/2 by 2.2(a).
-- So the net is Cauchy, and it converges. Its limit is the least upper bound of its terms by the closed order (2.2(e), 1.1(c), `isLUB_of_tendsto_atTop`). Decreasing nets are the same in the order dual (3.1(c)).
+- So the net is Cauchy, and it converges (`cauchySeq_tendsto_of_complete`, which takes any preorder as index). Its limit is the least upper bound of its terms by the closed order (2.2(e), 1.1(c), `isLUB_of_tendsto_atTop`). Decreasing nets are the same in the order dual (3.1(c)).
 - (b) A nonempty directed set s with least upper bound a is an increasing net with val at most val(a), by (V2). So by (a) it converges to its least upper bound, which is a.
 
-*Needs:* 1.1, 2.2, 3.1; Mathlib `IsDirectedOrder`, `SupConvergenceClass`, `InfConvergenceClass`, `isLUB_of_tendsto_atTop`, `CompleteSpace`.
+*Needs:* 1.1, 2.2, 3.1; Mathlib `IsDirectedOrder`, `SupConvergenceClass`, `InfConvergenceClass`, `isLUB_of_tendsto_atTop`, `CompleteSpace`, `cauchySeq_tendsto_of_complete`.
 
 **Checks.**
 
@@ -405,7 +405,7 @@ Route. Use Zorn's lemma (`zorn_ge_nonempty₀`). A chain in C that contains an e
 
 *Needs:* 5.1; Mathlib `zorn_ge_nonempty₀`, `zorn_le_nonempty₀`, `Minimal`, `Maximal`.
 
-**Checks.**
+**Checks.** The second Check also uses 2.2(f) and 3.1(a); 5.2 itself does not.
 
 - *Closedness is needed.* In [0, 1], the set (1/3, 2/3] has no minimal element; its maximal element is 2/3.
 - *Measure algebra.* In the measure algebra of Lebesgue measure on [0, 1], the set C of classes with val ≥ 1/2 is closed, as val is continuous (2.2(f)).
@@ -419,7 +419,7 @@ Route. Use Zorn's lemma (`zorn_ge_nonempty₀`). A chain in C that contains an e
 Let L be a continuous rank lattice, and S a nonempty closed sublattice: a closed set that is closed under ⊔ and ⊓.
 
 - (a) S contains the join and the meet of each of its nonempty subsets. In particular it has a least element s₀ and a greatest element s₁.
-- (b) S, with the restricted order and metric and with val − val(s₀), is a continuous rank lattice. If S contains ⊥ and ⊤, the ranking is val itself. Lean: `IsContinuousRankLattice.isRealValuedLattice_of_isClosed`, for (a) at the meet s₀ and the join of S and for (b), in the form: S contains s₀ and its join, and S with val − val(s₀) is a real-valued lattice.
+- (b) S, with the restricted order and metric and with val − val(s₀), is a continuous rank lattice. If S contains ⊥ and ⊤, the ranking is val itself. Lean: `IsContinuousRankLattice.isContinuousRankLattice_of_isClosed`, for (a) at the meet s₀ and the join of S and for (b), in the form: S contains s₀ and its join, and S has a least and a greatest element for which S with val − val(s₀) is a continuous rank lattice. The constant val(s₀) does not affect conditions (i)–(iv); it gives the least element the value 0.
 - (c) For every nonempty set A ⊆ L, the closure of the sublattice generated by A (Mathlib `latticeClosure`) is a closed sublattice. So (a) and (b) apply to it.
 
 For an interval S = [b, a], (b) is ContinuousRankLatticesAndFiltrations §1.3, part (e).
@@ -597,7 +597,7 @@ Stated by ContinuousRankLatticesAndFiltrations and used here, not restated:
 
 - §1.1: real-valued and continuous rank lattices, rd and rel, and, for those lattices, modularity, the facts on rel and the bounds 0 ≤ val ≤ val(⊤). Above, 2.1(b), 2.3(a), 3.1(b) and 3.2 state them for isotone and positive valuations.
 - §1.2: for real-valued lattices, the triangle inequality of rel, the metric, the Lipschitz bound for val and the joint Lipschitz inequality. Above, 2.1, 2.2 and 3.1 state them in general.
-- §1.3: directed joins and their values, used in 4.3, whose net form is 4.2; completeness of the rank distance, one direction of 4.1; the complete-lattice structure, used in Layers 5–7; intervals, the case S = [b, a] of 5.3.
+- §1.3: directed joins and their values, used in 4.3, whose net form is 4.2; completeness of the rank distance, one direction of 4.1; the complete-lattice structure, used in 4.3, 5.3 and 7.1; intervals, the case S = [b, a] of 5.3.
 - §1.4: the classical continuous rank lattices, used here in Checks only.
 
 Related statements elsewhere:
@@ -616,7 +616,7 @@ Mathlib supplies modular and topological lattices, order-closed topologies, the 
 - `Order/ModularLattice.lean`: `IsModularLattice`, used in 3.2.
 - `Topology/Order/Lattice.lean`: `TopologicalLattice`, used in 1.1, 2.2 and 3.3.
 - `Topology/Order/OrderClosed.lean`: `OrderClosedTopology`, `isClosed_le`, used in 1.1 and 6.2.
-- `Topology/Order/MonotoneConvergence.lean`: `SupConvergenceClass`, `InfConvergenceClass`, `isLUB_of_tendsto_atTop`, used in 1.2, 4.1, 4.2, 5.1 and 5.2; `Order/Directed.lean`: `IsDirectedOrder`, the index preorders of the nets of 4.2.
+- `Topology/Order/MonotoneConvergence.lean`: `SupConvergenceClass`, `InfConvergenceClass`, `isLUB_of_tendsto_atTop`, used in 1.2, 4.1, 4.2, 5.1 and 5.2; `Order/Directed.lean`: `IsDirectedOrder`, the index preorders of the nets of 4.2; `Topology/UniformSpace/Cauchy.lean`: `cauchySeq_tendsto_of_complete`, for any preorder as index, used in 4.2.
 - `Order/Zorn.lean`: `zorn_ge_nonempty₀`, `zorn_le_nonempty₀`; `Order/Defs/Unbundled.lean`: `Minimal`, `Maximal`; used in 5.2.
 - `Order/SupClosed.lean`: `latticeClosure`; `Order/Sublattice.lean`: `Sublattice`; `Topology/Constructions/SumProd.lean`: `map_mem_closure₂`; used in 5.3, and `Sublattice` also in 6.2.
 - `Topology/Separation/Hausdorff.lean`: `isClosed_eq`, `Continuous.ext_on`, used in 1.1, 6.1 and 6.2.
@@ -624,8 +624,8 @@ Mathlib supplies modular and topological lattices, order-closed topologies, the 
 - `Topology/EMetricSpace/Lipschitz.lean`: `LipschitzWith.uncurry`; `Analysis/SpecialFunctions/Pow/Real.lean`: `Real.zero_rpow`, `Real.rpow_le_rpow_iff`; `Topology/MetricSpace/Pseudo/Defs.lean`: `dist_triangle`; used in 1.1.
 - `Topology/MetricSpace/Cauchy.lean`: `Metric.complete_of_convergent_controlled_sequences`; `Analysis/SpecificLimits/Basic.lean`: `cauchySeq_of_le_geometric_two`, `dist_le_of_le_geometric_two_of_tendsto₀`; used in 1.2.
 - `Topology/UniformSpace/UniformEmbedding.lean`: `uniformContinuous_uniformly_extend`, `uniformly_extend_of_ind`, `IsClosed.completeSpace_coe`, `SeparationQuotient.completeSpace_iff`; `Topology/DenseEmbedding.lean`: `DenseRange.induction_on₂`; used in 3.3, 5.3 and 6.2.
-- `Topology/Inseparable.lean`: `SeparationQuotient`, `SeparationQuotient.lift`; `Topology/MetricSpace/Basic.lean`: `SeparationQuotient.instMetricSpace`, `SeparationQuotient.dist_mk`; used in 3.3.
-- `MeasureTheory/Measure/MeasureSpaceDef.lean`: `MeasureTheory.measure_eq_iInf`; `MeasureTheory/Measure/Lebesgue/Basic.lean`: `Real.volume_real_closedBall`; `MeasureTheory/Covering/Besicovitch.lean`: `Besicovitch.exists_closedBall_covering_tsum_measure_le`, stated for an s-finite outer regular measure on a space with the Besicovitch covering property, which Lebesgue measure on ℝ is; used in 7.2.
+- `Topology/Defs/Filter.lean`: `SeparationQuotient`; `Topology/Inseparable.lean`: `SeparationQuotient.lift`; `Topology/MetricSpace/Basic.lean`: `SeparationQuotient.instMetricSpace`, `SeparationQuotient.dist_mk`; used in 3.3.
+- `MeasureTheory/Measure/MeasureSpaceDef.lean`: `MeasureTheory.measure_eq_iInf`; `MeasureTheory/Measure/Lebesgue/Basic.lean`: `Real.volume_real_closedBall`; `MeasureTheory/Covering/Besicovitch.lean`: `Besicovitch.exists_closedBall_covering_tsum_measure_le`, stated for an s-finite outer regular measure on a space with the Besicovitch covering property, which Lebesgue measure on ℝ is; `MeasureTheory/Covering/BesicovitchVectorSpace.lean`: `Besicovitch.instHasBesicovitchCovering`, the Besicovitch covering property of every finite-dimensional real normed space, ℝ among them; used in 7.2.
 - `PseudoMetricSpace`, `MetricSpace`, `CompleteSpace`, `LipschitzWith`, `OrderDual`, `StrictMono`, `CompleteLattice`, `Dense`, `nhdsWithin`, `Filter.Eventually`, `Finset.sup`, `Finset.inf`, `MeasureTheory.volume`.
 
 ### From Tau Ceti
