@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AffineLieAlgebraTensorCategories~2",
+  "head": "ab63dbb7b396741440c7ed94df4d2e27dc9ac8dc",
+  "pr": 7192,
+  "folder": "AffineLieAlgebraTensorCategories",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings: R01-R04 and R06 repaired, R05 deferred (D01 stands). New finding R01 (P1): section 0.2 says the contragredient D fixes each L(k, lambda), but D(L(k, lambda)) = L(k, -w0 lambda) (sl3, omega1). Sample: all 15 seeded targets; 27 source locators checked against the cached texts (Zhang, Huang 1702.00133 and 1811.05123, HLZ VII, Miyamoto, DGNO, Li, DLM, Chen-Fu, Krauel-Miyamoto); Kac-Peterson matrices recomputed numerically for sl2, sl3, E6; strange formula route recomputed; 50 supplier section ids resolved. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with no message and declares nothing. One overlap lead set aside as a false positive. Not verifiable: Kazhdan-Lusztig I-IV, Finkelberg, Kac's book, Kac-Peterson, Frenkel-Zhu.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The type-A case of §§2.2, 3.4 and 5.1 has a second owner, FiniteTypeAVOARealization §1.1–§1.2 (open, pull request #6778)",
+    "where": "FiniteTypeAVOARealization §§1.1–1.2: cite §§2.2, 3.4, 5.1 for v = 1",
+    "raised": "PRREVIEW-AffineLieAlgebraTensorCategories~1"
+   }
+  ],
+  "text": "b7004b2979e155d7",
+  "supplier_gaps": "add"
+ }
+}
