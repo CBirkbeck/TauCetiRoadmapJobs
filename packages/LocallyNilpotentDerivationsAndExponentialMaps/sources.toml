@@ -1,0 +1,74 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LocallyNilpotentDerivationsAndExponentialMaps"
+
+[[source]]
+id = "Crachiola2006Danielewski"
+authors = "Anthony J. Crachiola"
+title = "On automorphisms of Danielewski surfaces"
+year = 2004
+arxiv = "math/0406415v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.1"
+url = "https://arxiv.org/abs/math/0406415v1"
+fetched_from = "https://arxiv.org/pdf/math/0406415v1"
+fetched_at = "2026-12-19T11:08:49Z"
+sha256 = "71d55717b05b829f2e1af6612ecaa009b5d534f29ccfc261225c5e17c1c21e83"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v1"
+cited_for = ["4.5"]
+
+[[source]]
+id = "Crachiola2006KorasRussell"
+authors = "Anthony J. Crachiola"
+title = "Return of $x + x^2y + z^2 + t^3 = 0$"
+year = 2004
+arxiv = "math/0406414v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.1"
+url = "https://arxiv.org/abs/math/0406414v1"
+fetched_from = "https://arxiv.org/pdf/math/0406414v1"
+fetched_at = "2026-12-19T11:08:54Z"
+sha256 = "7825645f98399dad21cbde9a28c012ebc8608528f5b5bcb1681f97f561c0ede4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v1"
+cited_for = ["4.6"]
+
+[[source]]
+id = "CrachiolaMakarLimanov2005"
+authors = "Anthony J. Crachiola, Leonid Makar-Limanov"
+title = "On the rigidity of small domains"
+year = 2004
+arxiv = "math/0406412v1"
+locator_scheme = "theorem"
+locator = "Lemma 2.3"
+url = "https://arxiv.org/abs/math/0406412v1"
+fetched_from = "https://arxiv.org/pdf/math/0406412v1"
+fetched_at = "2026-12-19T11:09:00Z"
+sha256 = "24fe95a694563cec9cdedc47f1a46e1bc8087c775cf8c029ee849debfac1dbdf"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v1"
+cited_for = ["3.1"]
+
+[[source]]
+id = "SaiKrishna2023"
+authors = "P. M. S. Sai Krishna"
+title = "An Algebraic characterization of the affine three space in arbitrary characteristic"
+year = 2023
+arxiv = "2308.05424v4"
+locator_scheme = "theorem"
+locator = "Lemma 2.7"
+url = "https://arxiv.org/abs/2308.05424v4"
+fetched_from = "https://arxiv.org/pdf/2308.05424v4"
+fetched_at = "2026-12-19T11:09:06Z"
+sha256 = "9150965e41ff0da39e59705a03c1074a7e6faa175dab3713a5bb561fe3fb2037"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v4"
+cited_for = ["3.1"]
