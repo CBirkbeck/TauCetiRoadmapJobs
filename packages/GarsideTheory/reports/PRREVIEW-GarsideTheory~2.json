@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GarsideTheory~2",
+  "head": "28427ac8eb7ce9e31d01a813cee7420f099895e4",
+  "pr": 7219,
+  "folder": "GarsideTheory",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. The three findings and six remarks of the previous review are repaired at this head. Sample: all 15 seeded sections; 59 locators read in Dehornoy 2002, Franco-Gonzalez-Meneses, Gebhardt-Gonzalez-Meneses, Paris (survey and 2002) and Godelle, Mortada by headings only; the book of Dehornoy-Digne-Godelle-Krammer-Michel, Michel 1999 and Dehornoy-Paris 1999 could not be read. Adversarial table with computed values for every section and the Lean statements. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 22 sorry warnings only; one-tactic probe closes none of the 22 theorems; two trial statements for unstated headline clauses elaborate (C01). Corrections: unstated headline clauses, centre theorem weaker than the README, metadata lacks core = true.",
+  "text": "cc2a6a79943e0fa4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "28427ac8eb7ce9e31d01a813cee7420f099895e4",
+   "head": "0d5c73922e17f9d1dea834d29ef7a9e72aa885bf",
+   "findings": 3,
+   "lines": 44,
+   "folders": [
+    "GarsideTheory"
+   ],
+   "corrections": true,
+   "onto": "1f18055a63fddeb45d95f605bfd16409db747c06"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: `TauCetiRoadmap/GarsideTheory/metadata.toml` needs the line `core = true` after `topic = \"math.GR\"`, but this round may edit only the folder's `README.md` and `Suggested.lean`.",
+    "where": "`core = true` in TauCetiRoadmap/GarsideTheory/metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-GarsideTheory~2"
+   }
+  ]
+ }
+}
