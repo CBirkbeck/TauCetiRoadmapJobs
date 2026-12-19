@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialsInWittCoordinatesPartII~1",
+  "head": "ed11d4f9896d1324bc030dba8f4700945d8eeebf",
+  "pr": 7273,
+  "folder": "PolynomialsInWittCoordinatesPartII",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Sampled 1.1, 1.2, 1.9, 2.2, 2.3, 2.5, 7.7, 7.8, 7.9, 8.4, 8.6, 8.9, 10.1, 10.2, 10.3 against 21 AAC26 files at commit 91ea0fd fetched through the sources service; GrpOver.lean unreadable (part of 2.5 and the 6.4 locator not verified). Adversarial table with computed values for the sample and the headlines 6.4, 10.2, 10.3, 11.2, 11.4. Automatic checks all passed; depcheck 0 problems, no UPWARD/CYCLE; section check 0 findings; no change outside the folder. lake env lean on Suggested.lean: only sorry warnings; #check @ probe, decide on the bound witnesses, one-tactic probes fail (no padding). Supplier citations IntegralClosureOfIdealsAndReductionsPartII 8.3 and IntegralClosureOfIdealsAndReductions Conventions resolve on main. Scope in by maintainers' decision 1 (AAC26). Corrections: ownership wording of Layers 1-2 versus the planned PolynomialsInWittCoordinates; PR description's Dependencies paragraph.",
+  "text": "b2ba20e46949f481",
+  "supplier_gaps": "add"
+ }
+}
