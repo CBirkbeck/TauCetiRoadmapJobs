@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalFieldsRamificationPartII~6",
+  "head": "4936ba926769064807457a85bc6057effec484da",
+  "pr": 1813,
+  "folder": "LocalFieldsRamificationPartII",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 23 changed lines since 50e96f1. Checked: the five changed passages (summary, 3.5 route and Needs, Layer 3 Dependencies, scope bullet, ProfiniteCohomology contract) against ProfiniteCohomology 11.9 at this head; the 3.5 route computed on F_p, separably closed, imperfect residue fields and p = 2; six Tau Ceti declarations opened at the pin; kpr86 Theorems 2.1-2.2 and Proposition 2.4 read; none of the 15 seeded sample targets lies in changed or affected text; dependency check 0 problems, section check 0 findings, elaboration with sorry warnings only, automatic checks all passed. One small correction on untouched text (two supplier gaps inherited from main). serre-cg uncertified, not readable.",
+  "text": "159014eec97a7704",
+  "supplier_gaps": "add"
+ }
+}
