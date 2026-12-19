@@ -1,13 +1,13 @@
 # Roadmap: effective counts of number fields and class-group torsion
 
-**Summary.** This roadmap builds the arithmetic of log tangent vectors at a point with coordinates in a number field, and uses it to count rigid rational points: points with no small first-order deformation. It is the base of a development whose final statements count the number fields of bounded degree inside a fixed algebraic closure of ℚ and bound torsion in their class groups. Those statements, and the passage from fields to rigid points, belong to its continuation; this roadmap supplies the objects they count and the count of rigid points they rest on.
+**Summary.** This roadmap builds the arithmetic of log tangent vectors at a point with coordinates in a number field, and uses it to count rigid rational points: points with no small first-order deformation. It is the base of a development whose final statements count the number fields of bounded degree inside a fixed algebraic closure of ℚ and bound torsion in their class groups. Those statements, and the passage from fields to rigid points, lie outside this roadmap and are planned for its continuation; this roadmap supplies the objects they count and the count of rigid points they rest on.
 
-The objects are of two kinds. The counted objects are the number fields K embedded in an algebraically closed field A of characteristic 0, the index of an automorphism of A on the embeddings of K (the invariant of Malle's conjecture), the fields of degree at most d unramified outside an integer m, and two tower constants. The vocabulary of the count works over any number field F: places normalised to extend the absolute values of ℚ; integer polynomials of size g (total degree at most g, absolute values of coefficients summing to at most 2^g) and relations of size g among coordinates; the tangent space 𝒯_g(y; S) to the relations of size g of a point y; and the log tangent norm at x, whose unit ball at a prime consists of the vectors ξ = u/x that are integral up to one simple pole along the vector of orders of the coordinates of x.
+The objects are of two kinds. The counted objects are the number fields K embedded in an algebraically closed field A of characteristic 0, the index of an automorphism of A on the embeddings of K (the invariant of Malle's conjecture), the fields of degree at most d unramified outside an integer m, and two tower constants. The vocabulary of the count works over any number field F: places normalised to extend the absolute values of ℚ; integer polynomials of size g (total degree at most g, and coefficients whose absolute values have sum at most 2^g) and relations of size g among coordinates; the tangent space 𝒯_g(y; S) to the relations of size g of a point y; and the log tangent norm at x, whose unit ball at a prime consists of the vectors ξ = u/x that are integral up to one simple pole along the vector of orders of the coordinates of x.
 
 The headline theorems:
 
 - *The short-tangent statement.* A proposition 𝒮, stated exactly: for a point x over a number field and chosen coordinates of x, under explicit bounds on the number of coordinates, their heights, the size g, a degree κ and a ratio Q ≥ 2, either the chosen coordinates satisfy a nonzero polynomial of degree at most κ whose coefficients have height at most ℓ/Q, or 𝒯_g(x; C) contains as many vectors as there are chosen coordinates, with linearly independent quotients u/x, short at every place, whose log lengths add up to at most ℓ. The source development proves 𝒮; here it is stated and taken as a hypothesis.
-- *Small hypersurfaces cover no large grid.* If k ≥ 1, H ≥ 1 and every k-tuple from a set U of rational numbers is a zero of a nonzero polynomial of total degree at most κ whose coefficients have height at most H, then U has at most exp(49·(κ+1)^k·H) elements.
+- *Small hypersurfaces cover no large grid.* Let k ≥ 1 and H ≥ 1, and let U ⊆ ℚ be such that each k-tuple of elements of U satisfies some nonzero polynomial equation in k variables of total degree at most κ with coefficients of height at most H. Then #U ≤ exp(49·(κ+1)^k·H); in particular U is finite.
 - *Rigid points are few.* Assume 𝒮. Let σ be a growth scale, s a level with #ι ≤ σ(s) and g ≤ σ(s), C a set of rational numbers, η ∈ ℝ^ι with every η_l ≥ 0, and H ≥ 0. Then at most T₄(σ(s+26))·e^(H/σ(s))·e^(Σ_l η_l) points y ∈ ℚ^ι of height at most H are rigid: their coordinates include C, and the only vector v tangent to the relations of size g of y over C, with v/y in the lattice of the log tangent norm and abs(v_l) ≤ e^(−η_l)·abs(y_l) for every l, is v = 0.
 
 How it sits in Tau Ceti. ArithmeticStatisticsPartI supplies the embedded number fields, ArithmeticStatisticsPartV the index of a permutation, ArithmeticGaloisDuality the fields unramified outside a set of primes with Hermite's finiteness theorem, and ArithmeticStatisticsPartIV the torsion counts of class groups that the continuation bounds. Mathlib supplies heights, discriminants, valuations and the vanishing of a polynomial on a grid; Tau Ceti supplies the type of places of a number field, the extension of automorphisms to an algebraically closed field, and towers of twos.
@@ -44,7 +44,7 @@ This layer defines what the continuation counts. Nothing later in this roadmap u
 
 ### 1.1 (a) The index of an automorphism on the embeddings of a number field
 
-Let A be algebraically closed of characteristic 0 and K an embedded field. The set Hom(K, A) has exactly [K:ℚ] elements (Mathlib `AlgHom.card`), and each γ ∈ Aut(A/ℚ) permutes it by τ ↦ γ∘τ. Define the index ind(K, γ) as the index of this permutation in the sense of ArithmeticStatisticsPartV §3.9: [K:ℚ] minus the number of its orbits on Hom(K, A), equivalently the sum over its cycles of (length − 1). It does not depend on how Hom(K, A) is numbered, since the index of a permutation is invariant under conjugation (ArithmeticStatisticsPartV §3.9). For a ∈ ℕ, say that K satisfies Ind(a) if every γ ∈ Aut(A/ℚ) has ind(K, γ) = 0 or ind(K, γ) ≥ a.
+Let A be algebraically closed of characteristic 0 and K an embedded field. The set Hom(K, A) has exactly [K:ℚ] elements (Mathlib `AlgHom.card`), and each γ ∈ Aut(A/ℚ) permutes it by τ ↦ γ∘τ. Define the index ind(K, γ) as the index of this permutation in the sense of ArithmeticStatisticsPartV §3.9: [K:ℚ] minus the number of its orbits on Hom(K, A), equivalently the sum over its cycles of (length − 1). It does not depend on how Hom(K, A) is numbered: with n = [K:ℚ], a change of numbering conjugates the permutation by an arbitrary element of S_n, and ArithmeticStatisticsPartV §3.9 gives ind(g) = #support(g) − #cycles(g) (nontrivial cycles) for every g ∈ S_n, a function of the cycle type, which conjugation in S_n preserves (Mathlib `Equiv.Perm.cycleType_conj`). For a ∈ ℕ, say that K satisfies Ind(a) if every γ ∈ Aut(A/ℚ) has ind(K, γ) = 0 or ind(K, γ) ≥ a.
 
 Prove:
 
@@ -56,11 +56,11 @@ Prove:
 
 Route.
 
-- (i) Write π for the permutation and n = [K:ℚ] ≥ 1. By ArithmeticStatisticsPartV §3.9 the index is the number of moved points minus the number of nontrivial cycles. Each nontrivial cycle has length at least 2, so the index is at least the number of nontrivial cycles, which is at least 1 unless π is the identity; and for π ≠ 1 the index is at most n − 1, as there is at least one nontrivial cycle. The identity has index 0 ≤ n − 1.
-- (ii) An isomorphism φ : K → K′ gives the bijection τ ↦ τ∘φ⁻¹ from Hom(K, A) to Hom(K′, A), which commutes with composition by γ on the left. So the two permutations are conjugate, and conjugate permutations have equal index.
+- (i) Write π for the permutation and n = [K:ℚ] ≥ 1. By the formula of ArithmeticStatisticsPartV §3.9 recalled above, the index is #support(π) − #cycles(π), counting nontrivial cycles. Each nontrivial cycle has length at least 2, so the index is at least the number of nontrivial cycles, which is at least 1 unless π is the identity; and for π ≠ 1 the index is at most n − 1, as there is at least one nontrivial cycle. The identity has index 0 ≤ n − 1.
+- (ii) An isomorphism φ : K → K′ gives the bijection τ ↦ τ∘φ⁻¹ from Hom(K, A) to Hom(K′, A), which commutes with composition by γ on the left. So, once both sets are numbered, the two permutations are conjugate in S_n and have the same cycle type, hence the same index.
 - (iii) The first claim is the definition, and the second holds because an index is either 0 or at least 1. Hom(ℚ, A) has one element, so every index of ℚ is 0. If n ≥ 2, take τ ≠ τ′ in Hom(K, A). Both images lie in the relative algebraic closure A₀ of ℚ in A (Mathlib `algebraicClosure`), which is an algebraic closure of ℚ (Mathlib `algebraicClosure.isAlgClosure`) and hence normal over ℚ (Mathlib `IsAlgClosure.normal`). So the ℚ-isomorphism τ′∘τ⁻¹ from τ(K) onto τ′(K) extends to an automorphism γ₀ of A₀ (Mathlib `AlgHom.liftNormal`), and γ₀ extends to some γ ∈ Aut(A/ℚ) (Tau Ceti `AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed`). Then γ∘τ = τ′ ≠ τ, so 1 ≤ ind(K, γ) ≤ n − 1 < a by (i).
 
-*Needs:* ArithmeticStatisticsPartI §0.7 and ArithmeticStatisticsPartV §3.9; Mathlib `AlgHom.card`, `algebraicClosure`, `algebraicClosure.isAlgClosure`, `IsAlgClosure.normal`, `AlgHom.liftNormal`, `Equiv.Perm.cycleType`; Tau Ceti `AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed`.
+*Needs:* ArithmeticStatisticsPartI §0.7 and ArithmeticStatisticsPartV §3.9; Mathlib `AlgHom.card`, `algebraicClosure`, `algebraicClosure.isAlgClosure`, `IsAlgClosure.normal`, `AlgHom.liftNormal`, `Equiv.Perm.cycleType`, `Equiv.Perm.cycleType_conj`; Tau Ceti `AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed`.
 
 **Checks.**
 
@@ -83,10 +83,10 @@ Prove:
 Route.
 
 - (i) For a prime p, p ∤ disc K if and only if (p) is unramified in 𝓞_K (Mathlib `NumberField.not_dvd_discr_iff_isUnramifiedIn`). For m ≥ 1 this gives the criterion; abs(disc K) ≥ 1 (Mathlib `NumberField.discr_ne_zero`) is divisible by every prime dividing disc K. For m = 0 every prime divides m and the condition is empty. Divisibility m ∣ m′ shrinks the set of primes not dividing the modulus. Isomorphic fields have equal discriminants (Mathlib `NumberField.discr_eq_discr_of_algEquiv`).
-- (ii) Monotonicity is (i). Every embedded field has degree at least 1, and the only one of degree 1 is ℚ, which is unramified outside every m since disc ℚ = 1. A number field other than ℚ has a ramified prime p (Mathlib `NumberField.exists_not_isUnramifiedIn`), and p does not divide 1; so U(d, 1) = {ℚ}. Finiteness for m ≥ 1 is Hermite's theorem of ArithmeticGaloisDuality §R02.3.1 for the base ℚ, the finite set of primes dividing m and the degree bound d, applied to the intermediate fields of A over ℚ.
+- (ii) Monotonicity is (i). Every embedded field has degree at least 1, and the only one of degree 1 is ℚ, which is unramified outside every m since disc ℚ = 1. A number field other than ℚ has a ramified prime p (Mathlib `NumberField.exists_not_isUnramifiedIn`), and p does not divide 1; so U(d, 1) = {ℚ}. Finiteness for m ≥ 1 and d ≥ 1: Hermite's theorem of ArithmeticGaloisDuality §R02.3.1 counts subfields of a fixed separable closure. Every embedded field lies in the relative algebraic closure A₀ of ℚ in A (Mathlib `algebraicClosure`), which is an algebraic closure of ℚ (Mathlib `algebraicClosure.isAlgClosure`) and so a separable closure, as ℚ is perfect (Mathlib `IsSepClosure.of_isAlgClosure_of_perfectField`). So K ↦ K maps U(d, m) injectively to the subfields L of A₀ with [L:ℚ] ≤ d unramified outside the primes dividing m, and these are finitely many by that theorem for the base ℚ, the separable closure A₀, the degree bound d and the finite set of places made of the primes dividing m and the infinite place.
 - (iii) (d·l + 1) + 40 = d·l + 41. The inner power increases with d and n, and the tower is monotone (Tau Ceti `Nat.monotone_tower`). For n = 0 the inner power is 1, and T₄(1) = 2^16.
 
-*Needs:* ArithmeticStatisticsPartI §0.7 and ArithmeticGaloisDuality §R02.3.1; Mathlib `Algebra.IsUnramifiedIn`, `NumberField.not_dvd_discr_iff_isUnramifiedIn`, `NumberField.discr_ne_zero`, `NumberField.discr_eq_discr_of_algEquiv`, `Rat.numberField_discr`, `NumberField.exists_not_isUnramifiedIn`; Tau Ceti `Nat.tower`, `Nat.monotone_tower`.
+*Needs:* ArithmeticStatisticsPartI §0.7 and ArithmeticGaloisDuality §R02.3.1; Mathlib `Algebra.IsUnramifiedIn`, `algebraicClosure`, `algebraicClosure.isAlgClosure`, `IsSepClosure.of_isAlgClosure_of_perfectField`, `NumberField.not_dvd_discr_iff_isUnramifiedIn`, `NumberField.discr_ne_zero`, `NumberField.discr_eq_discr_of_algEquiv`, `Rat.numberField_discr`, `NumberField.exists_not_isUnramifiedIn`; Tau Ceti `Nat.tower`, `Nat.monotone_tower`.
 
 **Checks.**
 
@@ -135,7 +135,7 @@ API:
 
 ### 2.2 (b) Sizes and relations of size g
 
-An integer polynomial, in any set of variables, *has size g* (for g ∈ ℕ) if its total degree is at most g and the absolute values of its coefficients add up to at most 2^g; "size g" always means "size at most g". For a subset S of a commutative ring R, an element of R *has size g over S* if it is the value P(s₁, …, s_k) of an integer polynomial P of size g at elements s₁, …, s_k of S; equivalently, it is a sum of at most 2^g terms, each ±1 times a product of at most g members of S, an integer n counting as abs(n) terms. For S ⊆ F and y ∈ F^ι, a *relation of size g over S* of y is a polynomial in F[X_l : l ∈ ι] that has size g over the set of the constants of S and the variables X_l, and vanishes at y. For S = ∅ these are the integer polynomials of size g that vanish at y. The point y *has a relation of size g over S* if it has a nonzero one.
+Let g ∈ ℕ. An integer polynomial, in any set of variables, *has size g* when two bounds hold together: its total degree is at most g, and Σ abs(c) ≤ 2^g, the sum running over its coefficients c. Size is a bound and not an exact value, so a polynomial of size g has size g′ for every g′ ≥ g. For a subset S of a commutative ring R, an element of R *has size g over S* if it is the value P(s₁, …, s_k) of an integer polynomial P of size g at elements s₁, …, s_k of S; equivalently, it can be written ε₁·m₁ + … + ε_N·m_N with N ≤ 2^g, signs ε_i ∈ {1, −1} and each m_i a product of at most g members of S, repetitions allowed and the empty product being 1. For S ⊆ F and y ∈ F^ι, a *relation of size g over S* of y is a polynomial in F[X_l : l ∈ ι] that has size g over the set of the constants of S and the variables X_l, and vanishes at y. For S = ∅ these are the integer polynomials of size g that vanish at y. The point y *has a relation of size g over S* if it has a nonzero one.
 
 API:
 
@@ -143,7 +143,7 @@ API:
 - The elements of size g over ∅ are the integers n with abs(n) ≤ 2^g. For g ≥ 1 the members of S have size g over S. If a and b have sizes g and g′ over S, then a·b has size g + g′ and a + b has size max(g, g′) + 1 over S.
 - A ring homomorphism φ maps the elements of size g over S onto those of size g over φ(S).
 - In the polynomial ring, the elements of size g over the set of variables are exactly the integer polynomials of size g; renaming variables (substituting variables for variables, not necessarily injectively) keeps size g.
-- In finitely many variables there are finitely many integer polynomials of size g.
+- Over a finite set of variables, the integer polynomials of size g form a finite set.
 
 (LSABC26: Definitions/Size/Polynomial.lean, Size.PolySizeLE; Lib/Elimination/Ball.lean, Size.smallPolyValues, Size.smallPolysOver, Size.HasSmallRelation, Size.mem_smallPolyValues_range; Lib/Elimination/Polynomial/Combination.lean.)
 
@@ -159,7 +159,7 @@ Route. The two descriptions agree: expanding P(s) gives abs(c) copies of ±s^m f
 
 ### 2.3 (c) Tangent spaces to relations of size g
 
-For y ∈ F^ι, S ⊆ F and g ∈ ℕ, let 𝒯_g(y; S) be the set of u ∈ F^ι with Σ_l u_l·(∂P/∂X_l)(y) = 0 for every relation P of size g over S of y (Mathlib `MvPolynomial.pderiv`), and 𝒯_g(y) = 𝒯_g(y; ∅). It is an F-subspace of F^ι: the Zariski tangent space at y to the zero set of these relations.
+For y ∈ F^ι, S ⊆ F and g ∈ ℕ, let 𝒯_g(y; S) be the set of u ∈ F^ι with Σ_l u_l·(∂P/∂X_l)(y) = 0 for every relation P of size g over S of y (Mathlib `MvPolynomial.pderiv`), and 𝒯_g(y) = 𝒯_g(y; ∅). It is an F-subspace of F^ι, namely the Zariski tangent space at y of the variety cut out by these relations.
 
 Prove:
 
@@ -216,7 +216,7 @@ with N_(x,w)(ξ) = 0 when ι is empty. At an infinite place, and at a prime wher
 
 Prove:
 
-- (i) Simple poles. For ρ ≥ 0, N_(x,w)(ξ) ≤ ρ if and only if some c ∈ F has |c|_w ≤ exp(step_w)·ρ and |ξ_l − c·o_l|_w ≤ ρ for every l. At a prime, ξ is integral up to a simple pole along the vector o of orders of x.
+- (i) Simple poles. For ρ ≥ 0, N_(x,w)(ξ) ≤ ρ if and only if some c ∈ F has |c|_w ≤ exp(step_w)·ρ and |ξ_l − c·o_l|_w ≤ ρ for every l. So at a prime, ξ differs from an integral vector by c·o, where o is the vector of orders of x and c has a pole of order at most one.
 - (ii) N_(x,w) is a norm on F^ι: it vanishes only at 0, N_(x,w)(a·ξ) = |a|_w·N_(x,w)(ξ), and N_(x,w)(ξ + ξ′) is at most the maximum of the two norms at a prime and at most their sum at an infinite place.
 - (iii) Λ_x is an additive subgroup of F^ι containing 𝓞_F^ι. For ξ ∈ Λ_x and every l and 𝔭, |ξ_l|_𝔭 ≤ exp(step_𝔭), and |ξ_l|_𝔭 ≤ 1 unless o_l is a nonzero 𝔭-adic unit.
 - (iv) Forgetting coordinates does not raise the norm: N_(x∘φ,w)(ξ∘φ) ≤ N_(x,w)(ξ) for every map φ : ι′ → ι. So ξ ∈ Λ_x implies ξ∘φ ∈ Λ_(x∘φ).
@@ -256,7 +256,7 @@ API:
 
 **Checks.**
 
-- If no coordinate of x vanishes, the vectors x_l·e_l along the axes form a short family of F^ι indexed by ι, of total length 0: each quotient is the basis vector e_l, of norm at most 1 at every prime and 1 at infinity.
+- If no coordinate of x vanishes, the vectors x_l·e_l, with (e_l) the standard basis of F^ι, form a short family of F^ι indexed by ι, of total length 0: each quotient is the basis vector e_l, of norm at most 1 at every prime and 1 at infinity.
 - At x = 12 ∈ ℚ¹ with T = 𝒯₃(12) = ℚ, the vector u = 4 is short of log length −log 3 (u/x = 1/3 ∈ Λ_12), and T has a short family indexed by one point of total length ℓ if and only if ℓ ≥ −log 3. Negative lengths occur.
 
 ### 2.7 (g) Slow log tangent vectors and rigid points
@@ -459,7 +459,7 @@ Route. The application of 𝒮 is the source's; the rest is this roadmap's pigeo
 - Since n − 1 − #α·(2b+1) ≥ 2 and n·log(4n) ≤ σ(s)·log(4σ(s)) < 2L (L ≥ Q^κ ≥ 2^κ), #M exceeds that number, and two distinct m, m′ ∈ M give the same integers.
 - Then v = Σ_t (m_t − m′_t)·ξ_t is nonzero (the ξ_t are independent), lies in Λ_x, has v_(c(a)) = 0, and abs(v_l) ≤ Σ_t (θ_t/2)·e^(ℓ_t) = e^L/2. So w = Σ_t (m_t − m′_t)·u_t = v·x lies in 𝒯, w/x = v, abs(w_l) ≤ e^L·abs(x_l) and w_(c(a)) = 0; and w ≠ 0, since v vanishes where x does.
 
-*Needs:* §§2.3, 2.5, 2.6, 2.7, 2.9 and 3.1; Tau Ceti `Nat.monotone_tower`.
+*Needs:* §§2.3, 2.4, 2.5, 2.6, 2.7, 2.9 and 3.1; Mathlib `Rat.logHeight₁_eq_log_max`; Tau Ceti `NumberField.absLogHeight₁_ratCast`, `Nat.monotone_tower`.
 
 **Checks.**
 
@@ -479,7 +479,7 @@ Route. The source's.
 - Every member of C is a coordinate of y_0, since y_0 is rigid. So 2.7(iii), applied to w with the coordinates (0, l) at rest and the map l ↦ (j, l), makes the vector v_j = (v_(j,l))_l tangent to the relations of size g over C at y_j, with v_j/y_j ∈ Λ_(y_j); with the box just shown, v_j is a slow log tangent vector for (g, C, η) at the rigid point y_j.
 - Hence v_j = 0 for every j, so w vanishes at every coordinate: a contradiction.
 
-*Needs:* §§2.3, 2.7, 2.9 and 5.1; Mathlib `Height.logHeight₁_sub_le`.
+*Needs:* §§2.3, 2.4, 2.7, 2.9 and 5.1; Mathlib `Height.logHeight₁_sub_le`.
 
 **Checks.**
 
@@ -492,7 +492,7 @@ Route. The source's.
 
 ### Dependencies
 
-5.1 needs §3.1 and §§2.3, 2.5–2.7 and 2.9; 5.2 needs §5.1, §2.3 for differences, §2.7 for restriction and §2.9 for the level arithmetic.
+5.1 needs §3.1 and §§2.3–2.7 and 2.9; 5.2 needs §5.1, §2.3 for differences, §2.4 for relations of bounded degree and height, §2.7 for restriction and §2.9 for the level arithmetic.
 
 ## Layer 6: Rigid points are few
 
@@ -504,8 +504,8 @@ Assume 𝒮. If L ≥ T₃(σ(s+22)) and U ⊆ R(g, C, η, σ(s)·L) is a set an
 
 Route. The source's, with its numerical step written out.
 
-- Let k = σ(s+4) + 1, the number of points compared in 5.2, κ = T₂(σ(s+16)) and Q = 49·(κ+1)^k ≥ 2. As k ≤ κ, κ ≥ 16 and log₂(κ+1) ≤ κ, log₂(Q^κ) ≤ κ·(6 + k·log₂(κ+1)) ≤ κ·(6 + κ²) ≤ κ⁴ = T₂(σ(s+16) + 2). So Q^κ ≤ T₃(σ(s+16) + 2) ≤ T₃(σ(s+22)) ≤ L (2.9(ii)), and L/Q ≥ 1.
-- For i ∈ ι let U_i be the set of the i-th coordinates of the points of U. Every t ∈ U_i^k is (y_(j,i))_j for points y_j of U, each close to y_0; 5.2 gives t a relation of degree κ and height L/Q, and 4.1 gives U_i at most exp(49·(κ+1)^k·L/Q) = e^L elements.
+- Let k = σ(s+4) as in 5.2, which compares the k + 1 points y_0, …, y_k; let κ = T₂(σ(s+16)) and Q = 49·(κ+1)^(k+1) ≥ 2. As k + 1 ≤ κ, κ ≥ 16 and log₂(κ+1) ≤ κ, log₂(Q^κ) ≤ κ·(6 + (k+1)·log₂(κ+1)) ≤ κ·(6 + κ²) ≤ κ⁴ = T₂(σ(s+16) + 2). So Q^κ ≤ T₃(σ(s+16) + 2) ≤ T₃(σ(s+22)) ≤ L (2.9(ii)), and L/Q ≥ 1.
+- For i ∈ ι let U_i be the set of the i-th coordinates of the points of U. Every t ∈ U_i^(k+1) is (y_(j,i))_(0≤j≤k) for points y_j of U, each close to y_0; 5.2 gives t a relation of degree κ and height L/Q, and 4.1, in k + 1 variables, gives U_i at most exp(49·(κ+1)^(k+1)·L/Q) = e^L elements.
 - U lies in the product of the U_i.
 
 *Needs:* §§2.7, 2.9, 4.1 and 5.2; Tau Ceti `Nat.monotone_tower`.
@@ -521,7 +521,7 @@ Assume 𝒮. If η_l ≥ 0 for every l and L ≥ T₃(σ(s+22)), then R(g, C, η
 
 Route. The source's. For each l take f_l from 4.2 with R = e^(η_l + L) ≥ 1 and Y = σ(s)·L ≥ 1. For y in the set, abs(log abs(y_l)) ≤ h(y_l) ≤ σ(s)·L (for y_l = a/b in lowest terms, log abs(y_l) lies between −log b and log abs(a)). So the class (f_l(y_l))_l takes at most ∏_l 18·σ(s)·L·e^(η_l + L) ≤ ∏_l e^(η_l + 2L) values, since 18σ(s)·L ≤ L²/2 ≤ e^L when L ≥ 36σ(s). The points of one class are close to one another as in 6.1, so each class has at most e^(#ι·L) points, and the product is e^(3·#ι·L)·e^(Σ_l η_l).
 
-*Needs:* §§4.2 and 6.1; Mathlib `Rat.logHeight₁_eq_log_max`; Tau Ceti `NumberField.absLogHeight₁_ratCast`.
+*Needs:* §§2.7, 2.9, 4.2 and 6.1; Mathlib `Rat.logHeight₁_eq_log_max`; Tau Ceti `NumberField.absLogHeight₁_ratCast`.
 
 **Checks.**
 
@@ -548,12 +548,12 @@ Route. The source's, with its numerical steps written out. Let B₀ = 3σ(s)², 
 
 ### Dependencies
 
-6.1 needs §§4.1 and 5.2 with §2.9; 6.2 needs §§4.2 and 6.1; 6.3 needs §6.2 with §§2.7 and 2.9.
+6.1 needs §§4.1 and 5.2 with §§2.7 and 2.9; 6.2 needs §§4.2 and 6.1 with §§2.7 and 2.9; 6.3 needs §6.2 with §§2.7 and 2.9.
 
 ## Downstream consumers
 
-- The continuation of this roadmap, its Part II, counts the number fields of degree at most d unramified outside m, and deduces from that count bounds for the number of fields of given or bounded discriminant, for the fields satisfying Ind(a), and for the torsion of class groups. It uses the counted objects of Layer 1, the vocabulary of Layer 2 (places, sizes, tangent spaces, the log tangent norm and the sequence σ_X with its items), the statement 𝒮 and the count 6.3 with σ = σ_X.
-- Its Part III compares the resulting statements with the counts of number fields and the bounds for class groups already in the library.
+- Its Part II, planned as the continuation of this roadmap, counts the number fields of degree at most d unramified outside m, and deduces from that count bounds for the number of fields of given or bounded discriminant, for the fields satisfying Ind(a), and for the torsion of class groups. It uses the counted objects of Layer 1, the vocabulary of Layer 2 (places, sizes, tangent spaces, the log tangent norm and the sequence σ_X with its items), the statement 𝒮 and the count 6.3 with σ = σ_X.
+- A third part, also planned, compares the resulting statements with the counts of number fields and the bounds for class groups already in the library.
 
 ## Scope and ownership
 
@@ -574,13 +574,13 @@ It leaves to other roadmaps and to the libraries:
 - unramifiedness outside a set of primes and Hermite's finiteness theorem: stated by ArithmeticGaloisDuality §R02.3.1;
 - heights, discriminants, valuations, the unramified locus and the vanishing of a polynomial on a grid: already in Mathlib; towers of twos, the type of places and the extension of automorphisms to an algebraically closed field: already in Tau Ceti.
 
-It does not plan the proof of 𝒮, which in the source occupies its Witt-vanishing theory. Derivative minors, relative minima, discriminant bounds, the count of fields unramified outside m and the final statements belong to its Part II, and the comparison with the library's counts to its Part III.
+It does not plan the proof of 𝒮, which in the source occupies its Witt-vanishing theory, and no other roadmap plans it: the theorems of Layers 5 and 6, and every count of number fields or of class-group torsion deduced from them, hold under 𝒮 as a hypothesis. Derivative minors, relative minima, discriminant bounds, the passage from number fields to rigid points, the count of fields unramified outside m and the final statements lie outside this roadmap and are planned for its Part II; the comparison with the library's counts is planned for a third part. Layer 1 is used only by that continuation.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
-- Fields and embeddings: `AlgHom.card` (Hom(K, A) has [K:ℚ] elements for A algebraically closed), `algebraicClosure` with the instance `algebraicClosure.isAlgClosure`, `IsAlgClosure.normal`, `AlgHom.liftNormal`, `Equiv.Perm.cycleType`.
+- Fields and embeddings: `AlgHom.card` (Hom(K, A) has [K:ℚ] elements for A algebraically closed), `algebraicClosure` with the instance `algebraicClosure.isAlgClosure`, `IsAlgClosure.normal`, `IsSepClosure.of_isAlgClosure_of_perfectField` (an algebraic closure of a perfect field is a separable closure), `AlgHom.liftNormal`, `Equiv.Perm.cycleType` with `Equiv.Perm.cycleType_conj` (conjugate permutations have the same cycle type).
 - Number fields: `NumberField.discr`, `NumberField.discr_ne_zero`, `NumberField.discr_eq_discr_of_algEquiv`, `Rat.numberField_discr`, `Algebra.IsUnramifiedIn`, `NumberField.not_dvd_discr_iff_isUnramifiedIn`, `NumberField.exists_not_isUnramifiedIn`, `NumberField.house`, `NumberField.InfinitePlace`, `NumberField.HeightOneSpectrum.adicAbv`.
 - Primes and valuations: `IsDedekindDomain.HeightOneSpectrum`, `IsDedekindDomain.HeightOneSpectrum.valuation`, `IsDedekindDomain.HeightOneSpectrum.adicAbv` (an absolute value for every base greater than 1), `IsDedekindDomain.HeightOneSpectrum.mem_integers_of_valuation_le_one`, `Ideal.ramificationIdx_tower`, `padicNorm`, `IsNonarchimedean`.
 - Heights: `NumberField.absLogHeight₁` (defined on every field of characteristic 0), `Rat.logHeight₁_eq_log_max`, `Height.logHeight₁_sub_le`, `NumberField.totalWeight_eq_finrank`.
@@ -604,11 +604,11 @@ It does not plan the proof of 𝒮, which in the source occupies its Witt-vanish
 
 ### From TauCetiRoadmap.ArithmeticStatisticsPartV
 
-- §3.9, *Malle invariants of a permutation group*: the index of a permutation g of a finite set, the number of points minus the number of orbits of g, equal to the number of moved points minus the number of nontrivial cycles; invariant under conjugation.
+- §3.9, *Malle invariants of a permutation group*: the index of a permutation, defined there for g in a nontrivial transitive G ≤ S_n as n minus the number of orbits of ⟨g⟩. Used here through the formula ind(g) = #support(g) − #cycles(g), the cycles being the nontrivial ones, which that section states for every g ∈ S_n (for n = 1, where S_1 is trivial, the formula gives 0); it makes the index a function of the cycle type, so invariant under conjugation by every element of S_n.
 
 ### From TauCetiRoadmap.ArithmeticGaloisDuality
 
-- §R02.3.1, the convention that a finite extension is unramified outside S when Mathlib's `Algebra.IsUnramifiedIn` holds at every finite place outside S, and *Hermite: finitely many extensions of bounded degree unramified outside a finite set*: for a number field K, a finite set S of places and n ≥ 1, only finitely many intermediate fields of a fixed extension of K of degree at most n over K are unramified outside S. Used with K = ℚ and S the primes dividing m.
+- §R02.3.1, the convention that a finite extension is unramified outside S when Mathlib's `Algebra.IsUnramifiedIn` holds at every finite place outside S, and *Hermite: finitely many extensions of bounded degree unramified outside a finite set*: for a number field K with a fixed separable closure K^s, a finite set S of places of K and n ≥ 1, only finitely many subfields L ⊆ K^s with K ⊆ L and [L:K] ≤ n are unramified at every finite place outside S. Used with K = ℚ, K^s the relative algebraic closure of ℚ in A, and S the primes dividing m with the infinite place.
 
 ## References
 
