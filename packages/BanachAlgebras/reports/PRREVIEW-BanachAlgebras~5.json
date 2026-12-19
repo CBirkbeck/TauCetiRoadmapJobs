@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BanachAlgebras~5",
+  "head": "dee4234ac6f4ddea51c2fec52c78c7e859571fc4",
+  "pr": 7261,
+  "folder": "BanachAlgebras",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 30 changed lines since f08197e. Checked the supplier addition §2.3 (end of Layer 2): placement and id; generality; no record line or gap; its Tau Ceti and Mathlib citations at the pins (TauCeti.intertwiner, IsIdempotentElem.intertwiner_mul, Units.oneSub); a Lean probe proving the identity (from p² = p alone), the nearby-idempotent similarity and Checks 1–2, with the path statement elaborating; a numeric test of the product order; the consumer's use in EntireCurvesAndGeneralTypePartII (36)(ii). Duplication: Mathlib, Tau Ceti, main and all open heads, no owner (CStarAlgebras §9.2 and Tau Ceti hold only the C*-projection version; StableHomotopyKTheory §4.29 uses it inside a route). Scope: Blackadar 2nd ed. (CUP 1998) Props 4.3.2–4.3.3, p. 21, read in the author's copy. Wording compared with 3 texts, no shared 5-gram. Seeded sample: only §2.3 falls in the change. Dependency check 0 problems; elaboration exit 0 with 30 sorry warnings and 2 deprecation warnings; rerun of the automatic checks clean apart from nearestScalar's choice (untouched) and the PR's own new folder reported as outside (set aside). Earlier review's R02–R05 unrepaired in untouched text (C02–C04, N02), R01 no longer arises. One source misprint recorded (Blackadar 4.3.3 proof).",
+  "text": "570b391b7aa78057",
+  "supplier_gaps": "add"
+ }
+}
