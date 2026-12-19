@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExtensionsAndCocyclesOfMeasurePreservingSystems~2",
+  "head": "e29f8b051ac8593bcdea2b6e200af5f5ffb72900",
+  "pr": 7210,
+  "folder": "ExtensionsAndCocyclesOfMeasurePreservingSystems",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. Both findings and all nine remarks of the previous review are repaired at this head. Adversarial table: 28 rows with computed values, covering the 15 sampled targets and every headline theorem. Source locators: 14 checked against the three arXiv texts (Jamneshan; Jamneshan-Tao twice), including the new Remark 5.6; Host-Kra 2005, Host-Kra 2018, Zimmer (two papers), Mackey, Moore-Schmidt, Glasner, Furstenberg and Halmos-von Neumann could not be read legally and are listed as not verifiable. Suggested.lean elaborates with 20 sorry warnings and nothing else; the 39 elaborated types were compared with the README; the one-tactic probe closed none of the 20 theorems. Dependency check: 49 roadmaps, 173 edges, 0 problems. 14 supplier sections resolved at this head. Automatic checks all passed; none set aside. No change outside the pull request's own folders.",
+  "text": "de37ce1d311d27de",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e29f8b051ac8593bcdea2b6e200af5f5ffb72900",
+   "head": "5f22d0f33ed4b74ec9d7bff4819b14ec86877269",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "ExtensionsAndCocyclesOfMeasurePreservingSystems"
+   ],
+   "corrections": true,
+   "onto": "ca1a689c49992e01481bb139c054e43f705aaff4"
+  }
+ }
+}
