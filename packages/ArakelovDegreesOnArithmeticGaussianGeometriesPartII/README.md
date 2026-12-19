@@ -469,7 +469,7 @@ Route:
 
 ### 3.2 Local heights along a saturated realisation
 
-Let A be a commutative ring, M a system of mass 1 over an A-algebra, read over A (ArithmeticGaussianGeometriesPartII §1.1), T a closed system over A, r a saturated realisation of M in T (ArithmeticGaussianGeometries §2.1), and n a one-coordinate lattice of T. For S ∈ Sub_M(ι) put h_r(S, n) = h(r(S), n), the local height of the pure subspace r(S) (LatticeSystemsWithRealScalingAndPlaces §13.1). Prove:
+Let A be a commutative ring, M a system of mass 1 over an A-algebra, read over A (ArithmeticGaussianGeometriesPartII §1.1), T a closed system over A, r a saturated realisation of M in T (ArithmeticGaussianGeometries §2.1), and n a one-coordinate lattice of T. For S ∈ Sub_M(ι) put h_r(S, n) = h(r(S), n), the local height of the pure subspace r(S) (LatticeSystemsWithRealScalingAndPlaces §13.1), and let ldef_r and jdef_r be the image and join defects of r, defined in the opening of ArakelovDegreesOnArithmeticGaussianGeometries Layer 1 and in its §1.2(b). Prove:
 
 - (a) h_r(S ⊕ S′, n) = h_r(S, n) + h_r(S′, n) and h_r(∏_j S_j, n) = Σ_j h_r(S_j, n); h_r(0, n) = 0 and h_r(W^ι, n) = card ι·ind(n), which vanishes when ind n = 0.
 - (b) For every κ × ι matrix t over A, h_r(S, n) ≤ h_r(S ∩ ker t, n) + h_r(tS, n) + ldef_r(t, S), in (−∞, ∞].
@@ -478,12 +478,12 @@ Let A be a commutative ring, M a system of mass 1 over an A-algebra, read over A
 
 Route:
 
-- (a) r(S ⊕ S′) = r(S) ⊕ r(S′) by (R2), products are relabelled direct sums, r(0) = 0 and r(W^ι) = o^ι (ArithmeticGaussianGeometries §2.1(a), (d)); then LatticeSystemsWithRealScalingAndPlaces §13.2(a), (c), with relabellings by 13.3(c) there.
+- (a) r(S ⊕ S′) = r(S) ⊕ r(S′) by (R2), products are relabelled direct sums, r(0) = 0 and r(W^ι) = o^ι (ArithmeticGaussianGeometries §2.1(a), (d)); then LatticeSystemsWithRealScalingAndPlaces §13.2(a), (c), with relabellings by LatticeSystemsWithRealScalingAndPlaces §13.3(c).
 - (b) If ldef_r(t, S) = ∞ there is nothing to prove. Otherwise apply LatticeSystemsWithRealScalingAndPlaces §13.3(b) to r(S), t and the pure subspace r(tS) ⊇ t·r(S) (R4), with r(S) ∩ ker t = r(S ∩ ker t) (ArithmeticGaussianGeometries §2.1(a)).
 - (c) If jdef_r(S, S′) = ∞ there is nothing to prove. Otherwise apply LatticeSystemsWithRealScalingAndPlaces §13.3(a) to r(S), r(S′) and r(S + S′) ⊇ r(S) + r(S′), with r(S ∩ S′) = r(S) ∩ r(S′).
-- (d) a_g is an order automorphism of the closed subspaces preserving rel, ind, purity and every scale_t (LatticeSystemsWithRealScalingAndPlaces §8.1), and the bracket of §13.1 there is built from ∩, scale and rel; so h(a_g(C), a_g(n)) = h(C, n).
+- (d) a_g is an order automorphism of the closed subspaces preserving rel, ind, purity and every scale_t (LatticeSystemsWithRealScalingAndPlaces §8.1), and the bracket of LatticeSystemsWithRealScalingAndPlaces §13.1 is built from ∩, scale and rel; so h(a_g(C), a_g(n)) = h(C, n).
 
-*Needs:* ArithmeticGaussianGeometriesPartII §1.1; ArithmeticGaussianGeometries §2.1; LatticeSystemsWithRealScalingAndPlaces §§8.1, 13.1, 13.2 and 13.3.
+*Needs:* ArithmeticGaussianGeometriesPartII §1.1; ArithmeticGaussianGeometries §2.1; ArakelovDegreesOnArithmeticGaussianGeometries §§1.1 and 1.2; LatticeSystemsWithRealScalingAndPlaces §§8.1, 13.1, 13.2 and 13.3.
 
 **Checks.**
 
@@ -558,7 +558,7 @@ The trivial change; D(1_U) = −deg U for a step subspace U; changes supported a
 
 ### Dependencies
 
-3.1 uses 1.2, ArakelovDegreesOnArithmeticGaussianGeometries §§2.1 and 2.2 and the Conventions there, EntropyProfilesAndGaussianModelsPartII §5.2, ContinuousRankLatticesAndFiltrationsPartII §8.2 and ContinuousRankLatticesAndFiltrations §§3.2, 3.3 and 8.1. 3.2 uses ArithmeticGaussianGeometriesPartII §1.1, ArithmeticGaussianGeometries §2.1 and LatticeSystemsWithRealScalingAndPlaces §§8.1, 13.1, 13.2 and 13.3. 3.3 uses 1.2, 3.1, 3.2, ArithmeticGaussianGeometriesPartII §5.1, ArakelovDegreesOnArithmeticGaussianGeometries §2.2 and LatticeSystemsWithRealScalingAndPlaces §§8.2, 13.2 and 13.5. 3.4 uses 3.1–3.3, ArakelovDegreesOnArithmeticGaussianGeometries §2.1, ArithmeticGaussianGeometriesPartII §§5.1 and 5.2 and LatticeSystemsWithRealScalingAndPlaces §12.3.
+3.1 uses 1.2, ArakelovDegreesOnArithmeticGaussianGeometries §§2.1 and 2.2 and its Conventions, EntropyProfilesAndGaussianModelsPartII §5.2, ContinuousRankLatticesAndFiltrationsPartII §8.2 and ContinuousRankLatticesAndFiltrations §§3.2, 3.3 and 8.1. 3.2 uses ArithmeticGaussianGeometriesPartII §1.1, ArithmeticGaussianGeometries §2.1, ArakelovDegreesOnArithmeticGaussianGeometries §§1.1 and 1.2 and LatticeSystemsWithRealScalingAndPlaces §§8.1, 13.1, 13.2 and 13.3. 3.3 uses 1.2, 3.1, 3.2, ArithmeticGaussianGeometriesPartII §5.1, ArakelovDegreesOnArithmeticGaussianGeometries §2.2 and LatticeSystemsWithRealScalingAndPlaces §§8.2, 13.2 and 13.5. 3.4 uses 3.1–3.3, ArakelovDegreesOnArithmeticGaussianGeometries §2.1, ArithmeticGaussianGeometriesPartII §§5.1 and 5.2 and LatticeSystemsWithRealScalingAndPlaces §12.3.
 
 ## Layer 4: Preimages
 
@@ -723,7 +723,7 @@ Route:
 - Take q least with 2r ≤ 2^q. Then 2^q < 4r ≤ 4R/δ and q + 1 < 3 + log₂(R/δ), which give δ·2^q·(q + 1) ≤ 24·R·log(2R/δ).
 - (b) y and z are on the grid (δ, rδ) and y ⊞ z on the grid (δ, 2rδ) (1.2(a), (b)), so 1.2(c) turns the sums of (a) into the integrals.
 
-*Needs:* 1.1, 1.2, 6.1; ArithmeticGaussianGeometries §2.1.
+*Needs:* 1.1, 1.2, 6.1; ArithmeticGaussianGeometries §2.1; and ContinuousRankLatticesAndFiltrations §8.2 in a Check.
 
 **Checks.**
 
@@ -782,7 +782,7 @@ const_0 ⊞ z = z with box defect 0; one-step filtrations of step subspaces on t
 
 ### Dependencies
 
-6.1 uses 1.2, ArakelovDegreesOnArithmeticGaussianGeometries §§1.2, 1.4 and 2.1, ArithmeticGaussianGeometries §2.1, ArithmeticGaussianGeometriesPartII §5.1, LatticeSystemsWithRealScalingAndPlaces §§3.3 and 4.1, ContinuousRankLatticesAndFiltrations §§7.2, 9.1 and 10.1 and Mathlib. 6.2 uses 1.1, 1.2, 6.1 and ArithmeticGaussianGeometries §2.1. 6.3 uses 2.5, 3.1, 6.2 and ArakelovDegreesOnArithmeticGaussianGeometries §2.2. 6.4 uses 1.1, 1.2, 3.2, 3.3 and 6.1–6.3, ArithmeticGaussianGeometriesPartII §5.1 and LatticeSystemsWithRealScalingAndPlaces §§12.2 and 13.5.
+6.1 uses 1.2, ArakelovDegreesOnArithmeticGaussianGeometries §§1.2, 1.4 and 2.1, ArithmeticGaussianGeometries §2.1, ArithmeticGaussianGeometriesPartII §5.1, LatticeSystemsWithRealScalingAndPlaces §§3.3 and 4.1, ContinuousRankLatticesAndFiltrations §§7.2, 9.1 and 10.1 and Mathlib. 6.2 uses 1.1, 1.2, 6.1 and ArithmeticGaussianGeometries §2.1, and ContinuousRankLatticesAndFiltrations §8.2 in a Check. 6.3 uses 2.5, 3.1, 6.2 and ArakelovDegreesOnArithmeticGaussianGeometries §2.2. 6.4 uses 1.1, 1.2, 3.2, 3.3 and 6.1–6.3, ArithmeticGaussianGeometriesPartII §5.1 and LatticeSystemsWithRealScalingAndPlaces §§12.2 and 13.5.
 
 ## Layer 7: The invariance estimate
 
@@ -801,7 +801,7 @@ Route:
 - (a) Agreement on I is an equivalence relation preserved by composition and inverses. A renaming on a set disjoint from I fixes the coordinates of I (EntropyProfilesAndGaussianModels §§2.1, 2.2(d)).
 - (b) *Closed convex sets.* ContinuousRankLatticesAndFiltrationsPartII §2.3(a); each X_I contains the fixed point of 𝒢.
 - (b) *Approximating subgroups.* Fix finite I, J and p ∈ X_J. For a finite set S of coordinates let H_S be the set of elements of Fix(I ∩ J) that are renamings on S ∖ (I ∖ J). H_S is a subgroup, increasing in S, and H_S ⊆ Fix(I): a renaming on S ∖ (I ∖ J) does not change the coordinates of I ∖ J, and Fix(I ∩ J) does not change those of I ∩ J. So X_I ⊆ K = ⋂_S X^(H_S), which is closed, convex and nonempty.
-- (b) *Conjugation.* Let g ∈ Fix(I ∩ J) be a renaming on a finite set T, and S finite. On a rich alphabet there is a size-preserving permutation σ of the coordinates that carries I ∖ J onto coordinates outside I ∪ J ∪ S ∪ T and fixes every coordinate outside (I ∖ J) ∪ σ(I ∖ J) (EntropyProfilesAndGaussianModels §2.4(b), for a size-preserving injection of I ∖ J into the complement of the finite set I ∪ J ∪ S ∪ T); it maps σ(I ∖ J) back onto I ∖ J. Its renaming s (EntropyProfilesAndGaussianModels §2.4(a)):
+- (b) *Conjugation.* Let g ∈ Fix(I ∩ J) be a renaming on a finite set T, and S finite. On a rich alphabet, choose for each coordinate of I ∖ J a coordinate of the same size outside the finite set I ∪ J ∪ S ∪ T, distinct coordinates for distinct ones, which richness allows; let σ exchange each coordinate of I ∖ J with its choice and fix every other coordinate. Then σ is a size-preserving permutation of the coordinates that carries I ∖ J onto σ(I ∖ J), outside I ∪ J ∪ S ∪ T, maps σ(I ∖ J) back onto I ∖ J, and fixes every coordinate outside (I ∖ J) ∪ σ(I ∖ J). Its renaming s (EntropyProfilesAndGaussianModels §2.4(a)):
   - lies in Fix(J), since it moves only coordinates outside J;
   - commutes with H_S, since renamings on disjoint sets commute and s moves only the coordinates of (I ∖ J) ∪ σ(I ∖ J), which are outside S ∖ (I ∖ J);
   - conjugates g to s·g·s⁻¹, a renaming on σ(T), which is disjoint from I ∖ J, and an element of Fix(I ∩ J); so s·g·s⁻¹ ∈ H_(σ(T)).
@@ -832,7 +832,7 @@ Route:
 - *Halving.* The halves u₁, u₂ of w (1.3) are on the grid (δ, R) and fsg, D_ν(u₁) + D_ν(u₂) = D_ν(w) by 1.3(a) with χ = deg_ν (3.3(a), (b)), and ‖(u_k)°‖² ≤ (‖y°‖² + ‖z°‖²)/2 − d(y°, z°)²/4 + 3Rδ by 1.3(b), (c).
 - Choose u among u₁, u₂ with −D_ν(u) ≥ −D_ν(w)/2, and add the two estimates.
 
-*Needs:* 1.2, 1.3, 3.3, 6.4; EntropyProfilesAndGaussianModelsPartII §5.2 and ContinuousRankLatticesAndFiltrationsPartII §8.2, for the action of the Conventions; the stability of the step family under 𝒢 in ArakelovDegreesOnArithmeticGaussianGeometries (Conventions).
+*Needs:* 1.2, 1.3, 3.3, 6.4, and 6.3 in a Check; EntropyProfilesAndGaussianModelsPartII §5.2 and ContinuousRankLatticesAndFiltrationsPartII §8.2, for the action of the Conventions; the stability of the step family under 𝒢 in ArakelovDegreesOnArithmeticGaussianGeometries (Conventions).
 
 **Checks.**
 
@@ -909,7 +909,7 @@ Changes of integral structure whose points n_ℓ are fixed by Fix(I_(c(ℓ))), f
 
 ### Dependencies
 
-7.1 uses 1.5, EntropyProfilesAndGaussianModels §§1.1, 2.1, 2.2 and 2.4, ContinuousRankLatticesAndFiltrationsPartII §§2.1 and 2.3 and Mathlib. 7.2 uses 1.2, 1.3, 3.3, 6.4, EntropyProfilesAndGaussianModelsPartII §5.2, ContinuousRankLatticesAndFiltrationsPartII §8.2 and the Conventions of ArakelovDegreesOnArithmeticGaussianGeometries. 7.3 uses 1.4, 1.5, 3.4, 7.1 and 7.2, LatticeSystemsWithRealScalingAndPlaces §§2.2 and 2.4, EntropyProfilesAndGaussianModelsPartII §5.2, ContinuousRankLatticesAndFiltrationsPartII §8.2 and ContinuousRankLatticesAndFiltrations §5.1. 7.4 uses 1.2, 3.4, 7.3 and LatticeSystemsWithRealScalingAndPlaces §8.2.
+7.1 uses 1.5, EntropyProfilesAndGaussianModels §§1.1, 2.1, 2.2 and 2.4, ContinuousRankLatticesAndFiltrationsPartII §§2.1 and 2.3 and Mathlib. 7.2 uses 1.2, 1.3, 3.3 and 6.4, and 6.3 in a Check, EntropyProfilesAndGaussianModelsPartII §5.2, ContinuousRankLatticesAndFiltrationsPartII §8.2 and the Conventions of ArakelovDegreesOnArithmeticGaussianGeometries. 7.3 uses 1.4, 1.5, 3.4, 7.1 and 7.2, LatticeSystemsWithRealScalingAndPlaces §§2.2 and 2.4, EntropyProfilesAndGaussianModelsPartII §5.2, ContinuousRankLatticesAndFiltrationsPartII §8.2 and ContinuousRankLatticesAndFiltrations §5.1. 7.4 uses 1.2, 3.4, 7.3 and LatticeSystemsWithRealScalingAndPlaces §8.2.
 
 ## Layer 8: The asymptotic place
 
@@ -937,7 +937,7 @@ Route, outlined:
 
 The difficulty lies in (r7) and in the uniformity of the errors: every λ-term and every logarithm of an entry bound must be o(s_J) along 𝒰, which is where the growth conditions on words and the choice s_J = lam_J·log u_J enter.
 
-*Needs:* 2.1, 2.2, 2.3, 2.4; RealisationOfMatrixRankFunctionals §9.1; Mathlib `Ultrafilter`, `Filter.Tendsto`; and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check.
+*Needs:* 2.1, 2.2, 2.3, 2.4, 2.7, 3.1, 6.1, 6.3; RealisationOfMatrixRankFunctionals §9.1; Mathlib `Ultrafilter`, `Filter.Tendsto`; and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check.
 
 **Checks.**
 
@@ -970,7 +970,7 @@ Route, outlined:
 
 - *The closed system.* T and the map U from words to closed subspaces are the closed-system realisation of the word functional of 8.1 (EntropyProfilesAndGaussianModelsPartII §6.3).
 - *The lattice.* 𝔏 is the ultraproduct of the lattices Sub(1) along 𝒰 (ContinuousRankLatticesAndFiltrations §§11.4, 11.5), of total rank 1. The realisation r sends the class of (S_J) to U of the word (1, S_J, (1)); it is monotone and carries rank to local rank by EntropyProfilesAndGaussianModelsPartII §6.3(5), which gives the local rank r_1((1), (1, S_J, (1))). That this equals lim_𝒰 rank(S_J) is a computation in Layer 2: with E = ⌈exp(s_J)⌉, the scaling and coordinate laws of 2.1(b) give δ_ℚ(S_J ⊕ W, [1 | 1/E]) = δ(W ⊕ S_J, [1 | E]) − log E; the column join 2.4(a) and the cocycle identity of 2.1(b) give δ(W ⊕ S_J, [1 | E]) = δ(S_J, (−E, 1)ᵀ); and 2.3(a), (b), with the left inverse (−1, 0), put this within 2λ(3) of rank(S_J)·log E.
-- *The place.* B is the closure of the points U(l) above some shifted base word sh_(−φ)(o), which is closed, convex and nonempty; Λ is the map of LatticeSystemsWithRealScalingAndPlaces §11.4 restricted to B, and the place axioms are LatticeSystemsWithRealScalingAndPlaces §12.2.
+- *The place.* Let P be the set of the points U(l) of X for the words l above some shifted base word sh_(−φ)(o), and B its closure. Λ is the map of LatticeSystemsWithRealScalingAndPlaces §11.4, which takes its values in B, and the place axioms are LatticeSystemsWithRealScalingAndPlaces §12.2. Three steps carry the difficulty. (1) P contains U(o) = o (EntropyProfilesAndGaussianModelsPartII §6.3(2)) and is closed under every scale_t, hence under the shifts of X (EntropyProfilesAndGaussianModelsPartII §6.3(3)), under sums and under intersections, the last two realised by words built from the two given words. (2) B is closed, geodesically convex and nonempty: for F, G ∈ P the geodesic point M_τ is the least upper bound of the meets shift_(τs)(F) ⊓ shift_(−(1−τ)s)(G) (LatticeSystemsWithRealScalingAndPlaces §§2.1 and 2.2), whose finite joins lie in P by (1) and converge to M_τ, being squeezed between F ⊓ G and F ⊔ G (LatticeSystemsWithRealScalingAndPlaces §1.5(a)); geodesic points depend continuously on their ends (CATZeroSpaces §2.1). (3) For finite-step y, Λ(y) is the least upper bound of the points scale_(−β)(r(y_β)), which are 0 or points U(l) of shifted words; joined with the term at a level where y is ⊤, which does not change their least upper bound, they lie in P, so Λ(y) lies in B by the squeeze of (2), between that term and Λ(y). The finite-step filtrations are dense (ContinuousRankLatticesAndFiltrations §6.4(a)) and Λ is continuous, so every Λ(y) lies in B.
 - *cls and (i)–(iii).* For a sequence y bounded at the scales lam with some radius, cls y is its limit of 1.6, in the ultraproduct 𝔏 of the lattices Sub(1), each of total rank 1; for the other sequences cls y = const_0. A sequence admissible with constant c is bounded with radius c, since integer steps within c·lam_J give the value ⊤ at a ≤ −c·lam_J and ⊥ at a > c·lam_J. So (i), (ii) and (iii) are 1.6(b), (c) and (d), with y ⊞ z = y ∗ z.
 - *μ and (iv).* Sequences of renamings act on words preserving the functional (8.1), hence on T (RealisationOfMatrixRankFunctionalsPartII §§4.2, 5.3) and on X by isometries fixing o (LatticeSystemsWithRealScalingAndPlaces §8.2); (iv) is LatticeSystemsWithRealScalingAndPlaces §12.4.
 - *(v).* The quantity a is a sum of values of the word functional at the row towers of 2.7, and 2.7(c) gives the uniform bound that lets the limit be computed; the limit is identified with the pairing through the local heights of LatticeSystemsWithRealScalingAndPlaces §13.5.
@@ -978,7 +978,7 @@ Route, outlined:
 
 The difficulty lies in fitting the ultraproduct, the realisation, the closure B and the limit cls together: (v) and (vi) need that the limits of the normalised degree defects are the pairings b of the place, which is the content of the realisation theorem and of the local-height formula.
 
-*Needs:* 1.6, 2.1, 2.3, 2.4, 2.7, 6.2, 6.4, 8.1; EntropyProfilesAndGaussianModelsPartII §6.3; ContinuousRankLatticesAndFiltrations §§11.4 and 11.5; LatticeSystemsWithRealScalingAndPlaces §§8.2, 11.4, 12.2, 12.4 and 13.5; RealisationOfMatrixRankFunctionalsPartII §§4.2 and 5.3.
+*Needs:* 1.6, 2.1, 2.3, 2.4, 2.5, 2.7, 6.2, 6.4, 8.1; EntropyProfilesAndGaussianModelsPartII §6.3; ContinuousRankLatticesAndFiltrations §§6.4, 11.4 and 11.5; LatticeSystemsWithRealScalingAndPlaces §§1.5, 2.1, 2.2, 8.2, 11.4, 12.2, 12.4 and 13.5; RealisationOfMatrixRankFunctionalsPartII §§4.2 and 5.3; CATZeroSpaces §2.1.
 
 **Checks.**
 
@@ -994,7 +994,7 @@ Constant sequences, whose limit is const_0; the base word o and its shifts; sequ
 
 ### Dependencies
 
-8.1 uses 2.1–2.4, RealisationOfMatrixRankFunctionals §9.1 and Mathlib, and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check. 8.2 uses 1.6, 2.1, 2.3, 2.4, 2.7, 6.2, 6.4 and 8.1, EntropyProfilesAndGaussianModelsPartII §6.3, ContinuousRankLatticesAndFiltrations §§11.4 and 11.5, LatticeSystemsWithRealScalingAndPlaces §§8.2, 11.4, 12.2, 12.4 and 13.5, and RealisationOfMatrixRankFunctionalsPartII §§4.2 and 5.3.
+8.1 uses 2.1–2.4, 2.7, 3.1, 6.1 and 6.3, RealisationOfMatrixRankFunctionals §9.1 and Mathlib, and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check. 8.2 uses 1.6, 2.1, 2.3, 2.4, 2.5, 2.7, 6.2, 6.4 and 8.1, EntropyProfilesAndGaussianModelsPartII §6.3, ContinuousRankLatticesAndFiltrations §§6.4, 11.4 and 11.5, LatticeSystemsWithRealScalingAndPlaces §§1.5, 2.1, 2.2, 8.2, 11.4, 12.2, 12.4 and 13.5, RealisationOfMatrixRankFunctionalsPartII §§4.2 and 5.3, and CATZeroSpaces §2.1.
 
 ## Downstream consumers
 
@@ -1061,6 +1061,7 @@ Boundaries with neighbours:
 - `Mathlib/Analysis/SpecialFunctions/BinaryEntropy.lean`: `Real.binEntropy`, `Real.binEntropy_strictMonoOn`, `Real.binEntropy_strictAntiOn`, `Real.binEntropy_one_sub`, `Real.binEntropy_le_log_two`; used in 5.2.
 - `Mathlib/Probability/Distributions/Gaussian/Real.lean`: `ProbabilityTheory.gaussianReal`; `Mathlib/MeasureTheory/Integral/Bochner/Basic.lean`: `MeasureTheory.mul_meas_ge_le_integral_of_nonneg`; used in 5.2.
 - `Mathlib/Topology/Algebra/InfiniteSum/Order.lean`: `tsum_eq_iSup_sum`; used in the Conventions and Layer 6.
+- `Mathlib/MeasureTheory/Measure/Prokhorov.lean`: `isCompact_setOfPred_finiteMeasure_le_of_compactSpace`, and `MeasureTheory.FiniteMeasure.apply_le_of_tendsto_of_isOpen` for a normal space and an inner regular limit, both of which the square [−c, c]² gives; `Mathlib/MeasureTheory/Measure/Portmanteau.lean`: `MeasureTheory.FiniteMeasure.limsup_measure_closed_le_of_tendsto`, along every filter; `Mathlib/MeasureTheory/Measure/FiniteMeasure.lean`: `MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto`; `Mathlib/Topology/Compactness/Compact.lean`: `IsCompact.ultrafilter_le_nhds`; used in 1.6.
 - `Rat.den`, `Matrix.det`, `Matrix.fromRows`, `Matrix.fromCols`, `Subgroup`, `Ultrafilter`, `Filter.Tendsto`; used in Layers 2, 7 and 8.
 
 ### From Tau Ceti
@@ -1094,7 +1095,8 @@ No pinned Tau Ceti declaration states a target here. Tau Ceti has no Arakelov de
 
 ### From TauCetiRoadmap.LatticeSystemsWithRealScalingAndPlaces
 
-- 2.2, 2.4: the L² points of a shift lattice form a Hadamard space, and the L² filtrations of a continuous rank lattice, with the distance of ContinuousRankLatticesAndFiltrations §5.1, are the L² points of a shift lattice; used in 7.3.
+- 1.5, 2.1: meets and joins of L² points, and the geodesic points M_τ as least upper bounds of shifted meets; used in 8.2.
+- 2.2, 2.4: the L² points of a shift lattice form a Hadamard space, and the L² filtrations of a continuous rank lattice, with the distance of ContinuousRankLatticesAndFiltrations §5.1, are the L² points of a shift lattice; used in 7.3, and 2.2 in 8.2.
 - 3.3: rank–nullity for nested subspaces; used in 6.1.
 - 4.1: closed systems and their closed subspaces; used in 6.1.
 - 8.1, 8.2: actions on closed systems and on X; used in 3.2, 3.3, 7.4 and 8.2.
@@ -1108,8 +1110,10 @@ No pinned Tau Ceti declaration states a target here. Tau Ceti has no Arakelov de
 - 2.1: the staircase identity; used in 1.1.
 - 3.1, 3.2, 3.3: L² filtrations, constants, one-step filtrations, shifts, dilations, truncations and discretisations; used in Layers 1, 3 and 5.
 - 4.2, 4.3, 4.4, 5.1: joint rank measures and their uniqueness, moments and the distance; used in Layers 1 and 7.
+- 6.4: density of finite-step filtrations; used in 8.2.
 - 7.1, 7.2: convolution and its laws; used in Layers 1 and 6.
 - 8.1: layer-cake formulas, ID_deg; used in 2.7 and 3.1.
+- 8.2: superadditivity of integrated degrees; used in a Check of 6.2.
 - 9.1, 9.2, 9.4, 10.1, 10.2, 10.3: submodule systems, measured systems, rank and Sub(1) as a continuous rank lattice; used throughout.
 - 11.4, 11.5: ultraproducts; used in 1.6 and 8.2.
 - Two statements of Layer 1 above belong with it and are stated in this roadmap, in sections of their own: the grid lemma, with its Layer 8, and grid filtrations, with its Layers 3 and 7.
@@ -1147,6 +1151,7 @@ No pinned Tau Ceti declaration states a target here. Tau Ceti has no Arakelov de
 ### From TauCetiRoadmap.CATZeroSpaces
 
 - 1.1: Hadamard spaces; used in 1.5.
+- 2.1: Busemann convexity, the continuous dependence of geodesic points on their ends; used in 8.2.
 - 3.3: nearest-point projections; used in 1.5.
 
 ## References
