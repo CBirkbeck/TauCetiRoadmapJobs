@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PCurvature~28",
+  "head": "9433d5fe4d6b924cbc0432368defd12b94600d76",
+  "pr": 7019,
+  "folder": "PCurvature",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 87 changed lines since 9d49247: R01 of the previous review repaired (cartier_descent, pCurvature_eq_zero_iff_span and horizontalSections stated on TauCeti.ModuleConnection); the three new declarations compared with README 2.0-2.2, with Katz 1970 Theorem 5.1 (read at its locator) and with the Checks (A = R, F_p[x] with d, d + dx); pinned declarations opened; supplier citations of 2.0 and 2.1 resolved on main; one-tactic probe leaves both theorems open; Suggested.lean elaborates with six sorry warnings only; depcheck 0 problems, section check 0 findings, automatic checks all passed; title and description agree with the head. One small correction (a supplier's name in untouched text of 2.0).",
+  "text": "2c053570108bcaea",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9433d5fe4d6b924cbc0432368defd12b94600d76",
+   "head": "2d49d2dddf6897ce06680ae3665498bea14269ed",
+   "findings": 1,
+   "lines": 7,
+   "folders": [
+    "PCurvature"
+   ],
+   "corrections": true
+  }
+ }
+}
