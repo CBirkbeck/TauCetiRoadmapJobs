@@ -1,0 +1,74 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CubicalHierarchiesAndCombination"
+
+[[source]]
+id = "AGM16"
+authors = "Ian Agol, Daniel Groves, Jason Fox Manning"
+title = "An alternate proof of Wise's Malnormal Special Quotient Theorem"
+year = 2014
+arxiv = "1405.0726v2"
+locator_scheme = "theorem"
+locator = "Theorem 3.33"
+url = "https://arxiv.org/abs/1405.0726v2"
+fetched_from = "https://arxiv.org/pdf/1405.0726v2"
+fetched_at = "2026-12-19T00:26:51Z"
+sha256 = "5834a4cb76a6ba7f345fc96d91a651fec52503050de851b582a11a97255e79e1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v2"
+cited_for = ["5.3"]
+
+[[source]]
+id = "Agol13"
+authors = "Ian Agol"
+title = "The virtual Haken conjecture"
+year = 2012
+arxiv = "1204.2810v1"
+locator_scheme = "theorem"
+locator = "Definition 2.6"
+url = "https://arxiv.org/abs/1204.2810v1"
+fetched_from = "https://arxiv.org/pdf/1204.2810v1"
+fetched_at = "2026-12-19T00:26:58Z"
+sha256 = "ea8c7f392bed7e80a23968b09df7a3414bf0ce7d046ce479373a0d134910bc00"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v1"
+cited_for = ["6.4"]
+
+[[source]]
+id = "BW13"
+authors = "Hadi Bigdely, Daniel T. Wise"
+title = "Quasiconvexity and relatively hyperbolic groups that split"
+year = 2012
+arxiv = "1211.1993v1"
+locator_scheme = "theorem"
+locator = "Theorem 4.12"
+url = "https://arxiv.org/abs/1211.1993v1"
+fetched_from = "https://arxiv.org/pdf/1211.1993v1"
+fetched_at = "2026-12-19T00:27:03Z"
+sha256 = "5de92b391c153411571521f2014cd0f6f465e6d4d5637d6269566c851f511938"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v1"
+cited_for = ["6.7"]
+
+[[source]]
+id = "MP12"
+authors = "Eduardo Martinez-Pedroza"
+title = "On Quasiconvexity and Relative Hyperbolic Structures"
+year = 2008
+arxiv = "0811.2384v4"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/0811.2384v4"
+fetched_from = "https://arxiv.org/pdf/0811.2384v4"
+fetched_at = "2026-12-19T00:27:09Z"
+sha256 = "56dfe53b6bc488ea42a6f2ecd7401c94518f3404c8192476cee41ba1aacbd219"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v4"
+cited_for = ["6.6"]

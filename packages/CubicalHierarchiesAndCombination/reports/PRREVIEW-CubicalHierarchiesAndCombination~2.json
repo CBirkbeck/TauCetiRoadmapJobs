@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CubicalHierarchiesAndCombination~2",
+  "head": "6dc230b65a1c7c16f1cd381ba649916b701711e5",
+  "pr": 7241,
+  "folder": "CubicalHierarchiesAndCombination",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 9,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample: AGM locators of 1.3, 2.2, 2.3, 3.2, 4.3, 6.2, 6.5 checked against arXiv v2 (37 AGM locators in all), Agol 2013 against arXiv v1, Bigdely-Wise (6.6) against arXiv v1, Hruska-Wise 2014 Theorem 7.12; Haglund-Wise 2012 (4.3, 6.1, 7.7, 7.9), Hsu-Wise 2015 (8.5, 8.8, 8.10, 10.1) and Wise's QCH not readable through the sources service. 1.4 has only roadmap citations, checked. All 45 cross-roadmap Needs groups resolved at main or the suppliers' open heads. Automatic checks: depcheck 0 problems; elaboration 17 sorry warnings only; one-tactic probe closed none; three process-word hits set aside as false positives; import Mathlib note not raised. Scratch statements of 6.6, 5.3 and 10.1 elaborate (R02). Findings: R01 Summary misstates virtual malnormality (refuted by the 4.3 Check); R02 statable headlines absent from Suggested.lean.",
+  "text": "13f5ed3c62b850d6",
+  "supplier_gaps": "add"
+ }
+}
