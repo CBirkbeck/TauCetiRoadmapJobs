@@ -1,6 +1,6 @@
 # Roadmap: continuous rank lattices and their filtrations, part III
 
-**Summary.** ContinuousRankLatticesAndFiltrations works with continuous rank lattices. Such a lattice L carries a function val : L → ℝ that is modular, val(a ⊔ b) + val(a ⊓ b) = val(a) + val(b), strictly increasing, and has limits along bounded monotone sequences. This roadmap drops the limit conditions. A modular increasing val is an *isotone valuation*, and a modular strictly increasing one is a *positive valuation*. The rank distance rd(a, b) = val(a ⊔ b) − val(a ⊓ b) is then a pseudometric, respectively a metric. On these lattices the roadmap develops the lattice theory that the rest of the subject draws on: the sorting inequality, completeness, closed sets, maps that preserve val, and lattice elements attached to subsets of the line.
+**Summary.** ContinuousRankLatticesAndFiltrations works with continuous rank lattices. Such a lattice L has a least element ⊥ and a greatest element ⊤, and carries a function val : L → ℝ with val(⊥) = 0 that is modular, val(a ⊔ b) + val(a ⊓ b) = val(a) + val(b), strictly increasing, and has limits along bounded monotone sequences. This roadmap drops the limit conditions and, wherever it can, also ⊥, ⊤ and val(⊥) = 0. A modular increasing val is an *isotone valuation*, and a modular strictly increasing one is a *positive valuation*. The rank distance rd(a, b) = val(a ⊔ b) − val(a ⊓ b) is then a pseudometric, respectively a metric. On these lattices the roadmap develops the lattice theory that the rest of the subject draws on: the sorting inequality, completeness, closed sets, maps that preserve val, and lattice elements attached to subsets of the line.
 
 Its headline statements:
 
@@ -28,7 +28,7 @@ Below, Layer 1 treats the sorting inequality in a lattice with a pseudometric, a
   An isotone valuation satisfies (V1) and (V2). A positive valuation satisfies (V1) and is strictly increasing. This is the terminology of Loc10, Definition 3, where a function with (V1) alone is a valuation. A valuation here is never a valuation of a field.
 - **Rank quantities.** For any val, rel(a, b) = val(a) − val(a ⊓ b) is the relative rank and rd(a, b) = val(a ⊔ b) − val(a ⊓ b) the rank distance, the formulas of ContinuousRankLatticesAndFiltrations.
 - **Metric lattices.** A metric lattice is a lattice with a positive valuation val and a metric whose distance is rd. Loc10, after Lemma 4, calls this a valuation metric lattice. A metric lattice "whose metric is complete" is complete for rd. By 4.1, those with ⊥ and ⊤ and val(⊥) = 0 are exactly the continuous rank lattices. "Complete lattice" keeps its order-theoretic meaning.
-- **Sorting inequality.** For real p ≥ 1, a lattice with a pseudometric d satisfies the sorting inequality of exponent p if d(x ⊓ y, x′ ⊓ y′)^p + d(x ⊔ y, x′ ⊔ y′)^p ≤ d(x, x′)^p + d(y, y′)^p for all x, x′, y, y′.
+- **Sorting inequality.** For real p > 0, a lattice with a pseudometric d satisfies the sorting inequality of exponent p if d(x ⊓ y, x′ ⊓ y′)^p + d(x ⊔ y, x′ ⊔ y′)^p ≤ d(x, x′)^p + d(y, y′)^p for all x, x′, y, y′.
 - **Real-valued and continuous rank lattices** are those of ContinuousRankLatticesAndFiltrations §1.1, with its conditions (i)–(iv): (i) is (V1), (ii) is strict increase, and (iii), (iv) are the limits along bounded monotone sequences. The complete-lattice structure of a continuous rank lattice is the one of ContinuousRankLatticesAndFiltrations §1.3(d), whose order, ⊔, ⊓, ⊥ and ⊤ are the given ones.
 - **Measure.** λ is Lebesgue measure on ℝ, evaluated on every set U ⊆ ℝ as the infimum of λ(A) over measurable A ⊇ U. This is Mathlib's `MeasureTheory.volume` on arbitrary sets (`MeasureTheory.measure_eq_iInf`), an outer measure. Products in [0, ∞] follow 0·∞ = 0. The measure algebra of Lebesgue measure on [0, 1] is the continuous rank lattice of ContinuousRankLatticesAndFiltrations §1.4(b) for that measure; [A] is the class of a measurable A.
 - **Formal statements.** The companion Lean file follows ContinuousRankLatticesAndFiltrations.
@@ -43,7 +43,7 @@ Below, Layer 1 treats the sorting inequality in a lattice with a pseudometric, a
 
 ### 1.1 The sorting inequality
 
-Let X be a lattice with a pseudometric d, with no relation assumed between the order and d. Let p ≥ 1 be real, and suppose X satisfies the sorting inequality of exponent p. On ℝ with d(s, t) = abs(s − t), the inequality says that sorting two pairs of reals into their minima and maxima does not increase their ℓ^p distance.
+Let X be a lattice with a pseudometric d, with no relation assumed between the order and d. Let p > 0 be real, and suppose X satisfies the sorting inequality of exponent p. On ℝ with d(s, t) = abs(s − t), the inequality says that sorting two pairs of reals into their minima and maxima does not increase their ℓ^p distance. There it holds for p ≥ 1, as t ↦ abs(t)^p is convex, and fails for every p < 1 (Checks).
 
 - (a) d(x ⊓ y, x′ ⊓ y′) ≤ d(x, x′) + d(y, y′), and d(x ⊔ y, x′ ⊔ y′) ≤ d(x, x′) + d(y, y′).
 - (b) ⊓ and ⊔ are uniformly continuous on X × X, so X is a Mathlib `TopologicalLattice`.
@@ -51,23 +51,26 @@ Let X be a lattice with a pseudometric d, with no relation assumed between the o
 
 Route:
 
-- (a) Drop one of the two terms on the left. Then use s^p + t^p ≤ (s + t)^p for s, t ≥ 0 and p ≥ 1 (`Real.add_rpow_le_rpow_add`), and take p-th roots.
+- (a) Put x′ = x. As p > 0, the term d(x, x)^p is 0 (`Real.zero_rpow`). Dropping the second term on the left leaves d(x ⊓ y, x ⊓ y′)^p ≤ d(y, y′)^p, so d(x ⊓ y, x ⊓ y′) ≤ d(y, y′), as t ↦ t^p is increasing on [0, ∞) (`Real.rpow_le_rpow_iff`). In the same way d(x ⊓ y, x′ ⊓ y) ≤ d(x, x′). The triangle inequality through x′ ⊓ y (`dist_triangle`) gives the bound for ⊓, and the same steps give it for ⊔.
 - (b) By (a), x ↦ x ⊓ y and y ↦ x ⊓ y are 1-Lipschitz. So (x, y) ↦ x ⊓ y is 2-Lipschitz for the maximum distance on X × X (`LipschitzWith.uncurry`), and the same holds for ⊔.
 - (c) a ≤ b exactly when a ⊓ b = a. Both sides are continuous in (a, b) by (b), and the set where two continuous maps into a metric space agree is closed (`isClosed_eq`).
 
-*Needs:* Mathlib `TopologicalLattice`, `OrderClosedTopology`, `Real.add_rpow_le_rpow_add`, `LipschitzWith.uncurry`, `isClosed_eq`.
+*Needs:* Mathlib `TopologicalLattice`, `OrderClosedTopology`, `Real.zero_rpow`, `Real.rpow_le_rpow_iff`, `dist_triangle`, `LipschitzWith.uncurry`, `isClosed_eq`.
 
 **Checks.**
 
-- *Exponent 1 cannot be raised.* In the subsets of {1, 2}, let d(A, B) be the number of elements of the symmetric difference A △ B. Take x = y = ∅, x′ = {1} and y′ = {2}. The left side is 0^p + 2^p and the right side is 1 + 1. So the inequality holds for p = 1, with equality, and fails for every p > 1. It holds at every quadruple for p = 1, by 2.2(e).
-- *Exponent 0 says nothing.* For p = 0 both sides equal 2 in every lattice with a pseudometric. Take the four-element Boolean lattice {⊥, a, b, ⊤} with all distances 1 except d(b, ⊤) = ε < 1. There (a) fails: d(a ⊓ b, a ⊓ ⊤) = d(⊥, a) = 1 > 0 + ε. So p ≥ 1 is needed.
+- *Exponent 1 can be neither raised nor lowered.* In the subsets of {1, 2}, let d(A, B) be the number of elements of the symmetric difference A △ B.
+  - At x = y = ∅, x′ = {1} and y′ = {2}, the left side is 0^p + 2^p and the right side is 1 + 1. So the inequality fails for every p > 1.
+  - At x = ∅, x′ = {1, 2} and y = y′ = {1}, the left side is 1 + 1 and the right side is 2^p + 0^p. So it fails for every p < 1. These four sets lie in the chain ∅ ⊂ {1} ⊂ {1, 2}, a copy of 0 < 1 < 2 in ℝ, so the same quadruple refutes p < 1 on ℝ.
+  - Both are equalities at p = 1, and the inequality holds at every quadruple for p = 1, by 2.2(e). So exponent 1 implies no other exponent.
+- *Exponent 0 says nothing.* For p = 0 both sides equal 2 in every lattice with a pseudometric. Take the four-element Boolean lattice {⊥, a, b, ⊤} with all distances 1 except d(b, ⊤) = ε < 1. There (a) fails: d(a ⊓ b, a ⊓ ⊤) = d(⊥, a) = 1 > 0 + ε. So the exponent 0 must be excluded; every p > 0 gives (a), by its route.
 - *A metric is needed in (c).* Take the pentagon with the isotone valuation of 2.1, Checks. Its rank distance satisfies the inequality with p = 1 (2.2(e)), and rd(a, c) = 0. The pair (c, a) is at distance 0 from (a, a), which lies in the order relation, but c ≰ a. So the relation is not closed.
 
-(LSABC26, Lib/ValuedLattice/Basic.lean: the class IsSortingLattice, the theorems IsSortingLattice.dist_inf_le and IsSortingLattice.dist_sup_le, and the two instances after them, for natural exponents.)
+(LSABC26, Lib/ValuedLattice/Basic.lean: the class IsSortingLattice, the theorems IsSortingLattice.dist_inf_le and IsSortingLattice.dist_sup_le, and the two instances after them, for nonzero natural exponents.)
 
 ### 1.2 Completeness from monotone Cauchy sequences
 
-Let X be a lattice with a metric d satisfying the sorting inequality of some exponent p ≥ 1. If every increasing Cauchy sequence and every decreasing Cauchy sequence in X converges, then X is complete.
+Let X be a lattice with a metric d satisfying the sorting inequality of some exponent p > 0. If every increasing Cauchy sequence and every decreasing Cauchy sequence in X converges, then X is complete.
 
 Route. By `Metric.complete_of_convergent_controlled_sequences`, it suffices that every sequence (u_n) with d(u_n, u_m) < 2^(−N−1) for all n, m ≥ N converges.
 
@@ -85,11 +88,11 @@ Route. By `Metric.complete_of_convergent_controlled_sequences`, it suffices that
   - But (a_n) is Cauchy and has no limit.
   - The sorting inequality fails at x = x′ = y = a_n and y′ = a_m: the left side is d(a_n, ⊥)^p + d(a_n, ⊤)^p = 2, the right side abs(1/n − 1/m)^p.
 
-(LSABC26, Lib/ValuedLattice/Basic.lean, completeSpace_of_monotone_or_antitone, for natural exponents.)
+(LSABC26, Lib/ValuedLattice/Basic.lean, completeSpace_of_monotone_or_antitone, for nonzero natural exponents.)
 
 ### Examples
 
-Chains of reals with the distance abs(s − t). The subsets of a finite set with the symmetric-difference count, where the exponent 1 is sharp. The four-element Boolean lattice with a skewed metric, and the lattice of countably many atoms, where the inequality fails.
+Chains of reals with the distance abs(s − t). The subsets of a finite set of at least two elements with the symmetric-difference count, where the inequality holds for the exponent 1 and for no other. The four-element Boolean lattice with a skewed metric, and the lattice of countably many atoms, where the inequality fails.
 
 ### Dependencies
 
@@ -298,7 +301,7 @@ Chains with strictly increasing functions. The subspaces of 𝔽₂² and of K²
 
 ### 4.1 Real-valued lattices are the metric lattices with complete metric
 
-Let L be a metric lattice. Then val satisfies conditions (iii) and (iv) of ContinuousRankLatticesAndFiltrations §1.1, so that L is a real-valued lattice, exactly when the metric of L is complete. If L has ⊥ and ⊤, then val is a continuous rank lattice exactly when val(⊥) = 0 and the metric is complete.
+Let L be a metric lattice. Then val satisfies conditions (iii) and (iv) of ContinuousRankLatticesAndFiltrations §1.1, so that L is a real-valued lattice, exactly when the metric of L is complete. If L has ⊥ and ⊤, then L with val is a continuous rank lattice exactly when val(⊥) = 0 and the metric is complete.
 
 Route:
 
@@ -556,7 +559,7 @@ Route:
 **Checks.**
 
 - *Sharpness.* In the Lebesgue example of 7.1, (M) holds. Since val(e(u, v)) ≤ v − u, (S) holds with c = 1 and any lengths. The bound reads val(P_e(U)) ≤ λ(U). It is an equality for U ⊆ [0, 1], by 7.1, Checks; for U = [2, 3] the left side is 0 and the right side 1.
-- *Monotonicity (M) is needed.* Let s(t) be the fractional part of 1/t, and in the same lattice let e(u, v) be the class of [s(v − u), s(v − u) + (v − u)] ∩ [0, 1].
+- *Monotonicity (M) is needed.* Let s(t) be the fractional part of 1/t, and in the same lattice let e(u, v) be the class of [s(v − u), s(v − u) + (v − u)] ∩ [0, 1] for u < v, and ⊥ otherwise.
   - (S) holds with c = 1.
   - For every ε > 0, the intervals [s(t), s(t) + t] with 0 < t < 2ε contain every point of (0, 1) in their interiors, so their join is ⊤.
   - Hence P_e({x}) = ⊤ by 7.1(b), while λ({x}) = 0.
@@ -581,7 +584,7 @@ No roadmap of the repository builds on this one. In the source development, the 
 
 This roadmap owns:
 
-- the sorting inequality of exponent p ≥ 1 for lattices with a pseudometric, and the completeness criterion through monotone Cauchy sequences;
+- the sorting inequality of exponent p > 0 for lattices with a pseudometric, and the completeness criterion through monotone Cauchy sequences;
 - isotone valuations: the rules of relative rank, the rank pseudometric with its triangle relations, monotone maps and order duals, subadditivity, and the separation quotient as a metric lattice;
 - positive valuations and metric lattices without limit conditions: the characterisation through the metric, and modularity;
 - the equivalence of real-valued lattices with metric lattices whose metric is complete, the convergence of monotone nets, Mathlib's convergence classes for these lattices, and the val of joins of arbitrary families;
@@ -598,7 +601,7 @@ Stated by ContinuousRankLatticesAndFiltrations and used here, not restated:
 
 Related statements elsewhere:
 
-- ContinuousRankLatticesAndFiltrationsPartII, in its layer on maps of lattices, states for the val-preserving maps of 6.1 the finer bound rel′(f(u), f(v)) ≤ rel(u, v), and lets them act on square-integrable filtrations. 6.1 uses only the bound for rank distances, which 2.2(h) gives. Its layer on slope maximisers takes, inside a route, a greatest element of a closed sublattice, which 5.3(a) provides in general. Neither roadmap needs the other.
+- ContinuousRankLatticesAndFiltrationsPartII §8.2 takes the same maps, monotone with val′∘f = val and f(⊤) = ⊤, without naming the class. The finer bound rel′(f(u), f(v)) ≤ rel(u, v) and the action of these maps on square-integrable filtrations are stated there and not here. This roadmap owns the class of val-preserving maps and the facts of 6.1 and 6.2, among them f(⊥) = ⊥, derived in 6.1(a) from 3.1(a), and the bound for rank distances, derived in 6.1(b) from 2.2(h). The fact f(⊥) = ⊥ with which that section of ContinuousRankLatticesAndFiltrationsPartII opens is 6.1(a). ContinuousRankLatticesAndFiltrationsPartII §10.2 takes, inside a route, a greatest element of a closed sublattice, which 5.3(a) provides in general. No section of this roadmap needs a section of ContinuousRankLatticesAndFiltrationsPartII.
 - Square-integrable filtrations, their distance, completeness, convolution and integrated degrees belong to ContinuousRankLatticesAndFiltrations, Layers 3–8. Their CAT(0) cone, functional calculus, opposite filtrations, canonical filtration and ultralimits belong to ContinuousRankLatticesAndFiltrationsPartII.
 - VonNeumannAlgebras V5.LatticeFinite owns the modularity of the projection lattice of a finite von Neumann algebra, from a centre-valued trace; 3.2 is the real-valued computation.
 - Spectral measures and projection-valued measures are not treated. The outer part of 7.1 imitates a spectral subspace, but no operator enters.
@@ -617,7 +620,7 @@ Mathlib supplies modular and topological lattices, order-closed topologies, the 
 - `Order/SupClosed.lean`: `latticeClosure`; `Order/Sublattice.lean`: `Sublattice`; `Topology/Constructions/SumProd.lean`: `map_mem_closure₂`; used in 5.3.
 - `Topology/Separation/Hausdorff.lean`: `isClosed_eq`, `Continuous.ext_on`, used in 1.1, 6.1 and 6.2.
 - `Topology/Neighborhoods.lean`: `IsClosed.mem_of_tendsto`, used in 5.1.
-- `Topology/EMetricSpace/Lipschitz.lean`: `LipschitzWith.uncurry`; `Analysis/MeanInequalitiesPow.lean`: `Real.add_rpow_le_rpow_add`; used in 1.1.
+- `Topology/EMetricSpace/Lipschitz.lean`: `LipschitzWith.uncurry`; `Analysis/SpecialFunctions/Pow/Real.lean`: `Real.zero_rpow`, `Real.rpow_le_rpow_iff`; `Topology/MetricSpace/Pseudo/Defs.lean`: `dist_triangle`; used in 1.1.
 - `Topology/MetricSpace/Cauchy.lean`: `Metric.complete_of_convergent_controlled_sequences`; `Analysis/SpecificLimits/Basic.lean`: `cauchySeq_of_le_geometric_two`, `dist_le_of_le_geometric_two_of_tendsto₀`; used in 1.2.
 - `Topology/UniformSpace/UniformEmbedding.lean`: `uniformContinuous_uniformly_extend`, `uniformly_extend_of_ind`, `IsClosed.completeSpace_coe`, `SeparationQuotient.completeSpace_iff`; `Topology/DenseEmbedding.lean`: `DenseRange.induction_on₂`; used in 3.3, 5.3 and 6.2.
 - `Topology/Inseparable.lean`: `SeparationQuotient`, `SeparationQuotient.lift`; `Topology/MetricSpace/Basic.lean`: `SeparationQuotient.instMetricSpace`, `SeparationQuotient.dist_mk`; used in 3.3.

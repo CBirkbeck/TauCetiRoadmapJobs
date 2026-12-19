@@ -16,20 +16,22 @@
           "id": "1.1",
           "kind": "definition",
           "name": "SatisfiesSortingInequality",
-          "statement": "A lattice X with a pseudometric d satisfies the sorting inequality of exponent p (real, p >= 1) if d(x ⊓ y, x′ ⊓ y′)^p + d(x ⊔ y, x′ ⊔ y′)^p ≤ d(x, x′)^p + d(y, y′)^p for all x, x′, y, y′. Then (a) d(x ⊓ y, x′ ⊓ y′) ≤ d(x, x′) + d(y, y′) and likewise for ⊔; (b) ⊓, ⊔ are uniformly continuous, so X is a TopologicalLattice; (c) if d is a metric, X has OrderClosedTopology.",
+          "statement": "A lattice X with a pseudometric d satisfies the sorting inequality of exponent p (real, p > 0) if d(x ⊓ y, x′ ⊓ y′)^p + d(x ⊔ y, x′ ⊔ y′)^p ≤ d(x, x′)^p + d(y, y′)^p for all x, x′, y, y′. Then (a) d(x ⊓ y, x′ ⊓ y′) ≤ d(x, x′) + d(y, y′) and likewise for ⊔; (b) ⊓, ⊔ are uniformly continuous, so X is a TopologicalLattice; (c) if d is a metric, X has OrderClosedTopology.",
           "hypotheses": [
             "X a lattice with a pseudometric d",
-            "p real, 1 ≤ p",
+            "p real, 0 < p",
             "the sorting inequality of exponent p"
           ],
           "locator": {
             "source": "LSABC26",
-            "where": "src/Lib/ValuedLattice/Basic.lean, IsSortingLattice, IsSortingLattice.dist_inf_le, IsSortingLattice.dist_sup_le and the two instances after them (natural exponents)"
+            "where": "src/Lib/ValuedLattice/Basic.lean, IsSortingLattice, IsSortingLattice.dist_inf_le, IsSortingLattice.dist_sup_le and the two instances after them (nonzero natural exponents)"
           },
           "prerequisites": [
             "mathlib:TopologicalLattice",
             "mathlib:OrderClosedTopology",
-            "mathlib:Real.add_rpow_le_rpow_add",
+            "mathlib:Real.zero_rpow",
+            "mathlib:Real.rpow_le_rpow_iff",
+            "mathlib:dist_triangle",
             "mathlib:LipschitzWith.uncurry",
             "mathlib:isClosed_eq"
           ],
@@ -57,14 +59,14 @@
           ],
           "tests": [
             {
-              "name": "exponent one sharp",
+              "name": "only the exponent one",
               "kind": "computation",
-              "statement": "Subsets of {1,2} with the symmetric-difference count, x = y = ∅, x′ = {1}, y′ = {2}: left 0^p + 2^p, right 2; equality at p = 1, failure for p > 1."
+              "statement": "Subsets of {1,2} with the symmetric-difference count: at x = y = ∅, x′ = {1}, y′ = {2}, left 0^p + 2^p, right 2, failure for p > 1; at x = ∅, x′ = {1,2}, y = y′ = {1} (inside a chain, so also on ℝ), left 2, right 2^p, failure for p < 1; equality at p = 1 in both, and exponent 1 holds everywhere by 2.2(e)."
             },
             {
               "name": "exponent zero",
               "kind": "non-example",
-              "statement": "For p = 0 both sides are 2 in every lattice; in the Boolean lattice {⊥,a,b,⊤} with all distances 1 except d(b,⊤) = ε < 1, (a) fails: d(⊥,a) = 1 > ε."
+              "statement": "For p = 0 both sides are 2 in every lattice; in the Boolean lattice {⊥,a,b,⊤} with all distances 1 except d(b,⊤) = ε < 1, (a) fails: d(⊥,a) = 1 > ε. So p = 0 is excluded; every p > 0 gives (a)."
             },
             {
               "name": "metric needed for (c)",
@@ -77,15 +79,15 @@
           "id": "1.2",
           "kind": "theorem",
           "name": "completeSpace_of_tendsto_monotone_cauchy",
-          "statement": "Let X be a lattice with a metric satisfying the sorting inequality of some exponent p ≥ 1. If every increasing and every decreasing Cauchy sequence in X converges, X is complete.",
+          "statement": "Let X be a lattice with a metric satisfying the sorting inequality of some exponent p > 0. If every increasing and every decreasing Cauchy sequence in X converges, X is complete.",
           "hypotheses": [
             "X a lattice with a metric d",
-            "sorting inequality of exponent p ≥ 1",
+            "sorting inequality of exponent p > 0",
             "increasing and decreasing Cauchy sequences converge"
           ],
           "locator": {
             "source": "LSABC26",
-            "where": "src/Lib/ValuedLattice/Basic.lean, completeSpace_of_monotone_or_antitone (natural exponents)"
+            "where": "src/Lib/ValuedLattice/Basic.lean, completeSpace_of_monotone_or_antitone (nonzero natural exponents)"
           },
           "prerequisites": [
             "target:1.1",
@@ -479,7 +481,7 @@
           "id": "4.1",
           "kind": "theorem",
           "name": "isRealValuedLattice_iff_completeSpace",
-          "statement": "For a metric lattice L, val satisfies conditions (iii)–(iv) of the base §1.1 (L is a real-valued lattice) exactly when the metric is complete; with ⊥ and ⊤, val is a continuous rank lattice exactly when val ⊥ = 0 and the metric is complete.",
+          "statement": "For a metric lattice L, val satisfies conditions (iii)–(iv) of the base §1.1 (L is a real-valued lattice) exactly when the metric is complete; with ⊥ and ⊤, L with val is a continuous rank lattice exactly when val ⊥ = 0 and the metric is complete.",
           "hypotheses": [
             "val a positive valuation on L",
             "a metric on L with distance rd",
@@ -1000,7 +1002,7 @@
             {
               "name": "(M) needed",
               "kind": "non-example",
-              "statement": "e(u,v) = [s(v − u), s(v − u) + (v − u)] ∩ [0,1] with s(t) = frac(1/t): (S) with c = 1, but P_e({x}) = ⊤."
+              "statement": "e(u,v) = [s(v − u), s(v − u) + (v − u)] ∩ [0,1] for u < v and ⊥ otherwise, with s(t) = frac(1/t): (S) with c = 1, but P_e({x}) = ⊤."
             },
             {
               "name": "lengths to 0 needed",
