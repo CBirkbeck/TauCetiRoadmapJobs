@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntireCurvesAndGeneralTypePartIV~3",
+  "head": "ff3562bb69277502c35994949900ae8045045b06",
+  "pr": 7268,
+  "folder": "EntireCurvesAndGeneralTypePartIV",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 16a381c: the three changed README passages (Summary sentence, last sentence of the Remark of 21.2, Dem20 reference entry) checked against Dem20 at section 0, 4.5-4.8 and Prop. 2.4; previous small correction C01 repaired; R01 deferred (D01 stands); the pull request's title and description read against the head, nothing to correct; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with four sorry warnings only; no change outside the folder.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "Every layer rests on EntireCurvesAndGeneralType, which is not in the repository, so its cited sections resolve nowhere",
+    "where": "accept the EntireCurvesAndGeneralType design, open its pull request, order it before Parts II–IV",
+    "raised": "PRREVIEW-EntireCurvesAndGeneralTypePartIV~1"
+   }
+  ],
+  "text": "3ddfa42b74b770a2",
+  "supplier_gaps": "add"
+ }
+}
