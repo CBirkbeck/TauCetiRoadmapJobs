@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialGaloisGroupsPartIII~11",
+  "head": "378f8e0fdf299d02ac03e5c44b37cc302d3e0d2b",
+  "pr": 7045,
+  "folder": "PolynomialGaloisGroupsPartIII",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 1 changed lines since ce4dbea: the change is `core = true` in metadata.toml, equal to main's (merge of main); README.md, Suggested.lean and the pins are unchanged. Checked: the previous report had no finding; Suggested.lean elaborates (exit 0, 13 sorry warnings, nothing else); dependency check 0 problems; text scanners clean for the folder; outside-folder hits are the decided removal of SolvingPolynomialEquationsByRadicals and the pull request's own PolynomialsOverFiniteFields folder; one adversarial row (7.2, computed on S3, V4, f = 1) and the citation of NumberFieldArithmetic 3.10 resolved; description read against the head: one small correction (it still says stacked on #7032, which merged); two format notes carried.",
+  "text": "a65eef246a190031",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "378f8e0fdf299d02ac03e5c44b37cc302d3e0d2b",
+   "head": "378f8e0fdf299d02ac03e5c44b37cc302d3e0d2b",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
