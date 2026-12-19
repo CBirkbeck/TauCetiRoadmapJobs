@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SphereSystemsInThreeManifolds~3",
+  "head": "4c34310120eb77be0f2740311ccf9bcebeddeb48",
+  "pr": 7149,
+  "folder": "SphereSystemsInThreeManifolds",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. All 6 findings, 12 small corrections and 2 format notes of the previous review are repaired. Two new P2 findings in untouched text: 8.3 states the stabilizers of simplices of X as it does for W (they are the images of the groups of the manifold cut along the spheres); 7.3's surjectivity step calls the boundary of a regular neighbourhood of a graph a sphere system. Sample: 15 sections; 31 source locators read in CFW, BBP, Hatcher-Vogtmann 2004, Hatcher-Vogtmann-Wahl, Hatcher-Wahl and Laudenbach's Asterisque 12; Hatcher 1995, Culler-Vogtmann, Baumslag-Taylor, Quillen, Spanier, Brown, Culler-Morgan and Vogtmann's survey not readable legally this round. 44 supplier citations resolved on main (CerfTheory 6.3 in this pull request). Automatic checks all pass; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 11 sorry warnings only; one-tactic probe closes none; elaborated types carry every section binder. Scope: mainstream mathematics.",
+  "text": "350492e5cc1e8b01",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C04: `metadata.toml` should gain the line `core = true` after `topic = \"math.GT\"`.",
+    "where": "`core = true` in TauCetiRoadmap/SphereSystemsInThreeManifolds/metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-SphereSystemsInThreeManifolds~3"
+   }
+  ]
+ }
+}
