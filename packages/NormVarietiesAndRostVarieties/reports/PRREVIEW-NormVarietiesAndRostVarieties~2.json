@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NormVarietiesAndRostVarieties~2",
+  "head": "fd86becb3b6de6d4f781365e31b76cf5d84db7bf",
+  "pr": 7211,
+  "folder": "NormVarietiesAndRostVarieties",
+  "date": "2026-12-19",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Previous findings: R01 deferred (D01 stands), R02 and all corrections and format notes repaired. Sample: sections 0.1, 0.3, 0.4, 2.1, 2.2, 2.3, 3.1, 3.2, 3.5, 3.6, 4.2, 4.3, 5.2, 5.3, 5.4 checked against Haesemeyer-Weibel (authors' version of 27 June 2018), about 60 locators opened; Chapter 11 beyond 11.1-11.4 recomputed but not reread. 52 supplier sections resolved on main and at this head. Dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes none of the 7 theorems; HW Lemma 10.7 coefficient recomputed for ten (l, m). Findings: field of constants in 0.4 false without normality (explicit counterexample); sign of the reduction of mu in 1.4 against NormResidueIsomorphism 3.2; flatness in 4.3 needs Y smooth. Corrections: core key missing in metadata.toml; wording of the pull-back in 2.2.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "This roadmap and NormResidueIsomorphism supply each other, with a cycle between their layers; this roadmap and MotivicSteenrodOperations also cite each other.",
+    "where": "NormResidueIsomorphism, a new section after §6.4 receiving §1.4 and the §5.4 induction",
+    "raised": "PRREVIEW-NormVarietiesAndRostVarieties~1"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: `TauCetiRoadmap/NormVarietiesAndRostVarieties/metadata.toml` needs the line `core = true` after `topic = \"math.KT\"`.",
+    "where": "this roadmap's `metadata.toml`, a file this round may not edit",
+    "raised": "PRREVIEW-NormVarietiesAndRostVarieties~2"
+   }
+  ],
+  "text": "66d91a54414cbd7c",
+  "supplier_gaps": "add"
+ }
+}
