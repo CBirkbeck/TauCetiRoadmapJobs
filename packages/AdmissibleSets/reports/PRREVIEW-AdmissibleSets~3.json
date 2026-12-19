@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdmissibleSets~3",
+  "head": "63ad0fa3ab52446fdff74566efa2d84df8aebcab",
+  "pr": 6756,
+  "folder": "AdmissibleSets",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review. All 9 remarks of the previous review are repaired. Sample: 15 seeded targets plus the headline theorems; 24 source locators read and in agreement (Jensen 18, Marker 3, Montalban 3); Barwise, Marks, Devlin, Nadel 1974 and Sacks 1976 could not be read. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 41 sorry warnings and nothing else; one-tactic probe closes none of the 41; a condensation statement elaborates in a probe copy of the file (C02). 11 cross-roadmap citations resolved against TransitiveModelsAndAbsoluteness and InfinitaryModelExistence on main and HigherRecursionTheory at its open head. Left for humans: the host of Jensen's manuscript; Barwise's book not compared.",
+  "text": "b541a82ae000edb7",
+  "supplier_gaps": "add"
+ }
+}
