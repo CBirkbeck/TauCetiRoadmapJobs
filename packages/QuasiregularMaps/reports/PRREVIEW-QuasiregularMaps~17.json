@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiregularMaps~17",
+  "head": "dea87c10309d53845c3cd409a440b8ee5ddda5ef",
+  "pr": 7280,
+  "folder": "QuasiregularMaps",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "review of the change against main: 51 changed lines since 7bd4391. The change drops the supplier-gap tokens from 16 Needs lines and relabels the six SobolevMapsBetweenManifolds gap paragraphs as statements of what is used. Checked: every SobolevMapsBetweenManifolds section those lines cite, on main (20 citation rows), and DifferentialGeometry 12.1; each relabelled paragraph against the sections it names (all hold; one clause, J(A) = det A, lacks 'one orientation', C01); Tau Ceti's Orientation.orientedJacobian at the pin (C02); the SobolevMapsBetweenManifolds 3.1 edge the removed token carried (C03); the conflicting open pull request #5316 (C04); the previous review's C01-C04 (C01 repaired on main, C02 repaired here, C03-C04 carried as untouched-text C05-C06). Seeded sample in changed sections (1.3, 2.2, 2.3, 2.4, 2.5, 2.7, 2.8, 4.1) checked against MartioRickmanVaisala1969 2.1/2.20/(2.24)-(2.25) and HeikkilaPankka2025 p. 1, App. B, Lemma B.2; HP p. 1 does not carry the 4.1 comparison (C07, untouched); Rickman1993 uncertified. Dependency check 0 problems, section check 0 findings, worker gate all passed, Suggested.lean (unchanged) elaborates with five sorry warnings only.",
+  "text": "309bcf1c0ceb440a",
+  "supplier_gaps": "add"
+ }
+}
