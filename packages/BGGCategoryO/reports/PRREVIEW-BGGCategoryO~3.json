@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BGGCategoryO~3",
+  "head": "20b605b46afce1f4eefab949db5b75ad58bb646e",
+  "pr": 7170,
+  "folder": "BGGCategoryO",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. All eleven findings of the previous review are repaired. Sample of 15 targets: computed instances for each; locators checked against BGS (12), Bernstein-Gelfand (5), Mazorchuk (2), Elias-Williamson (1); Humphreys, Soergel 1990, Kumar, Kac-Kazhdan and Cline-Parshall-Scott not readable. 24 cross-roadmap citation rows resolved on main and at the open head of SoergelBimodules. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with only sorry warnings; #check of all declarations and one-tactic probes run (no padding). New findings: the representative in the classification of projective functors (3.3) and the missing finite-dimensionality hypothesis in the BGG-Lepowsky resolution (7.4).",
+  "text": "ad5984af95048916",
+  "supplier_gaps": "add"
+ }
+}
