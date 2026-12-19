@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WhiteheadTorsionAndSCobordism~4",
+  "head": "51d7d29d7e76822cba0332e84a32ea305089990b",
+  "pr": 7153,
+  "folder": "WhiteheadTorsionAndSCobordism",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 17 changed lines since 8d28d08: the shortened route of §4.3 and the restricted doubling Check of §5.5 were checked by computation (h ≃ f × id_Q; double torsion 2τ; cases τ = 0, infinite order, order two; Wh(ℤ/5) of rank 1); the previous report had no finding, its C01 and C02 are repaired and deferred D01 is resolved by the description's regenerated blocks; 4 supplier citations of the changed sections resolved on main; automatic checks all passed, dependency check 0 problems, Suggested.lean elaborates with five sorry warnings only; title and description agree with the head. Not read at the text: Milnor 1966 (publisher refused), Bass–Milnor–Serre 1967, Alperin–Dennis–Stein 1985, Chapman 1974.",
+  "text": "0a1545fa8f9b3ee6",
+  "supplier_gaps": "add"
+ }
+}
