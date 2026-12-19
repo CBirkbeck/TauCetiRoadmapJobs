@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HostKraSeminormsAndCubeMeasures~2",
+  "head": "a14c66a5d5b828e814e65ff1135b96f9840d7556",
+  "pr": 7210,
+  "folder": "HostKraSeminormsAndCubeMeasures",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Both findings and all five small corrections of the previous review are repaired at this head. Every section of the seeded sample (0.1-0.4, 1.1-1.4, 2.1-2.3, 3.1, 3.2, 4.1) was recomputed and its locators read: 32 of Host-Kra (authors' version) and 5 of Bergelson-Tao-Ziegler (arXiv v2, Appendix A), all as claimed. 23 library declarations opened at the pins; 16 cross-roadmap sections resolved at this head and on main. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 20 sorry warnings only; elaborated types of all 30 declarations compared with the README (the lost-binder leads are false); one-tactic probe closes none of the 20 theorems. One small correction (locator of the side transformations in 0.1) and one format note (the L^p bound clause of the first headline has no Lean statement). Not read: the AMS monograph cited in References only; Springer page of BTZ (venue from the arXiv record).",
+  "text": "aba2d16491481af0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a14c66a5d5b828e814e65ff1135b96f9840d7556",
+   "head": "c7f11e186639d95fc4b8cf6469166cd7f56740c8",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "HostKraSeminormsAndCubeMeasures"
+   ],
+   "corrections": true,
+   "onto": "5f22d0f33ed4b74ec9d7bff4819b14ec86877269"
+  }
+ }
+}
