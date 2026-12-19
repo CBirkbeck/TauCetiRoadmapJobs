@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PrimeDetectingSieves~2",
+  "head": "87a1a87645287f3abb7a653e487b208914e02bc4",
+  "pr": 7214,
+  "folder": "PrimeDetectingSieves",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. All earlier findings (R01-R04), corrections (C01-C07) and notes (N01-N03) are repaired. One P2: the Check of 3.4 on disjoint ranges fails at theta2 = 1/2. Sample: all 15 seeded targets recomputed (sifted sums, Legendre, Buchstab and Heath-Brown identities numerically; the Buchstab function from the Lean body by the method of steps; rough-number counts; Harman's route identity on 6 random instances; kernel constants); 24 locators read in Maynard, Fan, Maier-Rassias, Baier; Harman, Heath-Brown, Iwaniec-Kowalski, Tenenbaum, de Bruijn not readable legally. Suggested.lean elaborates with sorry only (14 theorems), one-tactic probe closes none, signatures compared with the README. Automatic checks all passed; depcheck 0 problems; section check 0 findings; 13 cross-roadmap citations resolved on main.",
+  "text": "d3da013afab1dd61",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: `TauCetiRoadmap/PrimeDetectingSieves/metadata.toml` needs the line `core = true` after `topic = \"math.NT\"`.",
+    "where": "`core = true` in TauCetiRoadmap/PrimeDetectingSieves/metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-PrimeDetectingSieves~2"
+   }
+  ]
+ }
+}
