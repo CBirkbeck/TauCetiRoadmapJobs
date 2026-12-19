@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LogicAndDefinabilityInNumberTheoryPartII~12",
+  "head": "1580e819c17e06732139d95bd8d40a38ad7d1229",
+  "pr": 7211,
+  "folder": "LogicAndDefinabilityInNumberTheoryPartII",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since f50dae0. The folder and the cited supplier folders are identical to the head the previous review read (30b2650). Re-resolved NormResidueIsomorphism 7.3, SeveriBrauerVarietiesAndMerkurjevSuslin 1.5 and 3.4, KTheoryFiniteLocalFields 3.0/3.0a/3.0b, QuadraticFormInvariantsPartII 6.3, LefschetzPencilsAndVanishingCycles 3.10 on main; adversarial rows with computed values for 1.3, 1.6(a), 1.6(b); none of the 15 sampled targets lies in changed or affected text; automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with 9 sorry warnings only. Two small corrections (stale Layer 1 supplier lists; untouched inherited gaps, one now on main) and one format note carried over, none blocking.",
+  "text": "02919910e45f012a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1580e819c17e06732139d95bd8d40a38ad7d1229",
+   "head": "912e650de4c83a751577dd8796d5edd7a248d04a",
+   "findings": 1,
+   "lines": 12,
+   "folders": [
+    "LogicAndDefinabilityInNumberTheoryPartII"
+   ],
+   "corrections": true,
+   "onto": "8ca82a62d56309470d3bff6bd9d860da5bd07a98"
+  }
+ }
+}
