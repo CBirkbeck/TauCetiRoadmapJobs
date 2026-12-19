@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LengthSpacesAndPointedLimitsDictionary~4",
+  "head": "5119d045adebe1c4d9092e5276944e397f722d0e",
+  "pr": 6314,
+  "folder": "LengthSpacesAndPointedLimitsDictionary",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Previous review had no finding; its C01 is repaired, its two format notes are carried. New sections 1.7, 2.5, 3.2 (recognition) and 3.6 checked line by line: no false statement. R01: the ultralimit of pointed spaces with its completeness is owned here (1.7) and by open ContinuousRankLatticesAndFiltrationsPartII 6.2 (pull request #7002). R02: ultralimit headlines are statable at the pins by the file's own device (scratch statement elaborates) but absent, docstring says not statable. Seeded sample of 15 targets verified against 8 source texts (28 locators); 33 library names opened at the pins; Suggested.lean elaborates, sorry the only warning, 11 theorems, one-tactic probe closes none; automatic checks all passed; dependency check 0 problems; section check unavailable in this checkout. Venues of four headline sources confirmed by web search.",
+  "text": "8f3aae02038c9b8d",
+  "supplier_gaps": "add"
+ }
+}
