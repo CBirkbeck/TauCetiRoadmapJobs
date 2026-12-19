@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartII~19",
+  "head": "76264a5cddb3e8b9492960c4f8824b1dfd64397c",
+  "pr": 7167,
+  "folder": "AnalyticNumberTheoryPartII",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 18 changed lines since 7920d6c. Checked: the unit-mass normalization of 5.3j and its restatement in 5.3f, the renormalized sums and both pairs of residues of 5.21j (computed over Q and Q(i); Wright 1985 p.508 and Proposition 5.3 read), the changed consumer bullet against the sibling folders at this head, the untouched sections 5.3l-5.3n and 5.11/5.21q built on 5.3j, four AnalyticNumberTheoryPartI citations on main, Mathlib and Tau Ceti declarations at the pins. The folder's text is identical to the head the previous review read; its small corrections are raised again. Seeded sample lies outside the changed passages and was not re-read. Automatic checks rerun: all pass except the outside-folder rule (the six sibling folders are the pull request's own); depcheck 0 problems; Suggested.lean elaborates with sorry warnings only.",
+  "text": "3db6b7979fdf10f9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "76264a5cddb3e8b9492960c4f8824b1dfd64397c",
+   "head": "eec491b74371c0e05d4acd624eab98a146e5dd25",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "AnalyticNumberTheoryPartII"
+   ],
+   "corrections": true,
+   "onto": "9f2e51a855db9ba76c67119c833e2106b29093f8"
+  }
+ }
+}
