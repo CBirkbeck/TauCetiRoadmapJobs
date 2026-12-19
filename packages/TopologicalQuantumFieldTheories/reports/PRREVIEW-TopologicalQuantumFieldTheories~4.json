@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TopologicalQuantumFieldTheories~4",
+  "head": "e93596cc2f0d81a585275cc086e33de7ca294754",
+  "pr": 7151,
+  "folder": "TopologicalQuantumFieldTheories",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 96 changed lines since 77c5e17: the six small corrections of the previous review are repaired and the two format notes carried over; the eight library declarations the change names were opened at the pins; Freed-Quinn (1.2), (2.1), (2.9), (2.11), (2.12) checked against the text; the two Lean statements with dropped hypotheses recomputed; ten supplier citations of the changed sections resolved; title and description read against the head, nothing contradicted; automatic checks all passed, depcheck 0 problems, Suggested.lean elaborates with 16 sorry warnings only",
+  "text": "ca9e84d62da0d432",
+  "supplier_gaps": "add"
+ }
+}
