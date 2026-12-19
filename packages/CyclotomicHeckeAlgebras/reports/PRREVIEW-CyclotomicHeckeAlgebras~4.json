@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CyclotomicHeckeAlgebras~4",
+  "head": "23680f61be3ce6d4d5b285b7ac8f1553ed51790a",
+  "pr": 7174,
+  "folder": "CyclotomicHeckeAlgebras",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 69 changed lines since 7ff99f0. Checked: the four previous points (R01, R02, C01, C02), all repaired; the changed passages of sections 0.4, 2.3, 3.3, 3.4 and the References against BKW section 4 (7 locators), GDN sections 3.1-3.12 and Proposition 4.16 (9 locators) and Brundan-Kleshchev, Degenerate analogue, section 2.3; the new worked example of 2.3 recomputed (X3 z_s = xi z_s + (1 - xi^-1) z_lambda); the pinned declarations TauCeti.PartitionLex.partitionLinearOrder and TauCeti.TypeAHeckeAlgebra.murphyCellularBasis; 7 cross-roadmap citations of the changed sections resolved on main and at the head of the open GeometricKLRAlgebras pull request; dependency check 0 problems; the section check's two UNRESOLVED lines for GeometricKLRAlgebras set aside as false positives (the supplier is the declared open new-roadmap pull request); Suggested.lean elaborates with 13 sorry warnings only; the pull request's text read against the head; nothing changed outside the folder.",
+  "text": "133a0c27057db8ac",
+  "supplier_gaps": "add"
+ }
+}
