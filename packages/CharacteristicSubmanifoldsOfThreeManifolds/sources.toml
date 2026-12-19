@@ -1,0 +1,78 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CharacteristicSubmanifoldsOfThreeManifolds"
+
+[[source]]
+id = "NS97"
+authors = "Walter D. Neumann, Gadde A. Swarup"
+title = "Canonical decompositions of 3-manifolds"
+year = 1997
+venue = "Geom. Topol. 1 (1997), 21-40"
+arxiv = "math/9712227"
+locator_scheme = "section"
+locator = "§4"
+url = "https://arxiv.org/abs/math/9712227"
+fetched_from = "https://arxiv.org/pdf/math/9712227"
+fetched_at = "2026-12-19T03:21:42Z"
+sha256 = "882e7b10b17424f9bfe72d8fdcaf80c890db1da889b99ad4cc83cb5d0f94b099"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv, latest version"
+cited_for = ["6.2"]
+
+[[source]]
+id = "AFW15"
+authors = "Matthias Aschenbrenner, Stefan Friedl, Henry Wilton"
+title = "3-manifold groups"
+year = 2015
+venue = "EMS Series of Lectures in Mathematics (2015)"
+arxiv = "1205.0202"
+locator_scheme = "theorem"
+locator = "Theorem 1.8"
+url = "https://arxiv.org/abs/1205.0202"
+fetched_from = "https://arxiv.org/pdf/1205.0202"
+fetched_at = "2026-12-19T03:22:03Z"
+sha256 = "1981425b67e661826ce6552464044381279a945807dcb33119d3a18a03dd728e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv, latest version"
+cited_for = ["6.5"]
+
+[[source]]
+id = "CFW10"
+authors = "Danny Calegari, Michael Freedman, Kevin Walker"
+title = "Positivity of the universal pairing in 3 dimensions"
+year = 2008
+venue = "Jour. Amer. Math. Soc. 23 (2010), no. 1, 107-188"
+arxiv = "0802.3208v3"
+locator_scheme = "theorem"
+locator = "Definition 4.4"
+url = "https://arxiv.org/abs/0802.3208v3"
+fetched_from = "https://arxiv.org/pdf/0802.3208v3"
+fetched_at = "2026-12-19T03:22:08Z"
+sha256 = "16a299e1a34b5c689bdbaf7f6f6f1a688138fe491f8a29ad742df2f79bd7a04f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v3"
+cited_for = ["6.4"]
+
+[[source]]
+id = "Agol13"
+authors = "Ian Agol"
+title = "The virtual Haken conjecture"
+year = 2013
+venue = "Doc. Math. 18 (2013), 1045-1087"
+arxiv = "1204.2810"
+locator_scheme = "theorem"
+locator = "Corollary 9.4"
+url = "https://arxiv.org/abs/1204.2810"
+fetched_from = "https://arxiv.org/pdf/1204.2810"
+fetched_at = "2026-12-19T03:22:14Z"
+sha256 = "ea8c7f392bed7e80a23968b09df7a3414bf0ce7d046ce479373a0d134910bc00"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv, latest version"
+cited_for = ["3.3"]

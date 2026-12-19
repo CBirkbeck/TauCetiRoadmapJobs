@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CharacteristicSubmanifoldsOfThreeManifolds~2",
+  "head": "405f75068e09eac2db72a9293905c5601abace8d",
+  "pr": 7202,
+  "folder": "CharacteristicSubmanifoldsOfThreeManifolds",
+  "date": "2026-12-19",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample of 15 targets: CFW08, AFW12, Myers99 and NS97 read at their locators (22 locators, all holding). Hatcher, Hempel, Jaco-Shalen, Johannson, Scott, Feustel, Waldhausen, Bonahon, Myers93 and Morgan not legally readable. 32 supplier citations resolved across 6 roadmaps. Dependency check clean. Suggested.lean elaborates with sorry warnings only; scratch probe shows two missing headlines are statable. Automatic checks: the pull request numbers in the README are real (N01); the signature listing's 'of' entry is a false positive.",
+  "text": "bd9e785c34beb8e6",
+  "supplier_gaps": "add"
+ }
+}
