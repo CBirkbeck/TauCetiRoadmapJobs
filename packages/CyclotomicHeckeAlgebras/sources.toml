@@ -1,0 +1,22 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CyclotomicHeckeAlgebras"
+
+[[source]]
+id = "BK5"
+authors = "Jonathan Brundan, Alexander Kleshchev"
+title = "The degenerate analogue of Ariki's categorification theorem"
+year = 2008
+venue = "Math. Z. 266 (2010), 877-919"
+doi = "10.1007/s00209-009-0603-y"
+arxiv = "0901.0057v1"
+locator_scheme = "section"
+locator = "§2.3"
+url = "https://arxiv.org/abs/0901.0057v1"
+fetched_from = "https://arxiv.org/pdf/0901.0057v1"
+fetched_at = "2026-12-19T03:43:10Z"
+sha256 = "31f6e1bc33cd9d42039dd5a063d2190d1363fabfa02c66d77a56ad813753d325"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v1"
+cited_for = ["3.4"]
