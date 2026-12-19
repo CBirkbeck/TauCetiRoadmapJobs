@@ -1,0 +1,44 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LatticesInLieGroups~2",
+  "head": "c4c51e2fef897ee8f53350429d32bc4a68b2fc4b",
+  "pr": 7217,
+  "folder": "LatticesInLieGroups",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Previous findings R01, R03-R06 repaired; R02 deferred (D01 stands). Seeded sample: all 14 sections 1.1-5.4 recomputed (adversarial table, 24 rows). Source locators read: Morris 14, Shah1994 3, Chabauty1950 2, delaHarpe2008 4; Raghunathan and the journal articles not readable. 17 cross-roadmap citations resolved on main and at this head. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 20 sorry warnings only; elaborated types of 28 declarations compared with the README.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Layer 2's topology on closed sets is already owned by RandomClosedSetsAndBooleanModels §1.1 on main, and the Chabauty space of closed subgroups is planned a second time by GeometricConvergenceOfHyperb",
+    "where": "GeometricConvergenceOfHyperbolicManifolds §§1.1–1.2 should cite this roadmap's §2.2",
+    "raised": "PRREVIEW-LatticesInLieGroups~1"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: the line `core = true` has to be added after `topic = \"math.GR\"` in `TauCetiRoadmap/LatticesInLieGroups/metadata.toml`.",
+    "where": "`core = true` in this roadmap's `metadata.toml`, a file this round may not edit",
+    "raised": "PRREVIEW-LatticesInLieGroups~2"
+   }
+  ],
+  "text": "93cdbc67cec68257",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c4c51e2fef897ee8f53350429d32bc4a68b2fc4b",
+   "head": "2205f889ab38891cbb66551c1a084426dd048d9e",
+   "findings": 5,
+   "lines": 71,
+   "folders": [
+    "LatticesInLieGroups"
+   ],
+   "corrections": true,
+   "onto": "40ba45c59ea4b04898bbe063902ef405a227e0e8"
+  }
+ }
+}

@@ -67,3 +67,20 @@ status = "certified"
 accessed = "2026-12-18"
 version_note = "arXiv v2"
 cited_for = ["2.1", "2.2"]
+
+[[source]]
+id = "KleinbockShahStarkov2002"
+authors = "Dmitry Kleinbock, Nimish Shah, Alexander Starkov"
+title = "Dynamics of subgroup actions on homogeneous spaces of Lie groups and applications to number theory"
+year = 2002
+locator_scheme = "section"
+locator = "§1.3f"
+url = "https://people.math.osu.edu/shah.595/dynamics.pdf"
+fetched_from = "https://people.math.osu.edu/shah.595/dynamics.pdf"
+fetched_at = "2026-12-19T22:40:15Z"
+sha256 = "795260dcd4b3323383c62c21c2d602f3e17a7fed342482158591da13de51351c"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "author-page copy of the publisher's proof of Chapter 11 of the Handbook, pages numbered from 1; cited by section"
+cited_for = ["5.4"]
