@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialsInWittCoordinatesPartII~2",
+  "head": "ed11d4f9896d1324bc030dba8f4700945d8eeebf",
+  "pr": 7273,
+  "folder": "PolynomialsInWittCoordinatesPartII",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full second review at the head the first review read. Seeded sample of 15 sections plus 6.4 checked against 17 AAC26 files at commit 91ea0fd (GrpOver.lean now read); all backticked library names found at the pins, six opened; two supplier sections resolved on main; automatic checks all passed, dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with sorry as the only warning; bounds confirmed by decide; one-tactic probes fail. Scope: in scope by maintainers' decision 1 (AAC26). Three small corrections: description Dependencies paragraph, locator of 2.2, route step of 11.3.",
+  "text": "b2ba20e46949f481",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ed11d4f9896d1324bc030dba8f4700945d8eeebf",
+   "head": "89edcc265eb6397d791242672cc4449d15717047",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "PolynomialsInWittCoordinatesPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
