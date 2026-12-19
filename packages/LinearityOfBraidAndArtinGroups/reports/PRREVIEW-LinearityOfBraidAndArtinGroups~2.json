@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LinearityOfBraidAndArtinGroups~2",
+  "head": "28427ac8eb7ce9e31d01a813cee7420f099895e4",
+  "pr": 7219,
+  "folder": "LinearityOfBraidAndArtinGroups",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Previous R01, C01-C04, N01, N02 all repaired. Sample: all 15 sections; 31 source locators read in the cached arXiv texts (Paris, Krammer, Bigelow 1999 and 2001, Cohen-Wales, Birman-Brendle, Geneste-Hee-Paris). Recomputed: the Lean krammerMatrix (braid relations, Delta formula, strand inclusion, n<=6); Paris's recursion in A1-A5, D4-D6, E6; Bigelow's kernel element under Tau Ceti's Burau convention on 5-7 strands and its nontriviality under LK_5; the three-strand PSL(2,Z) argument; the closed-set action and equivariance in A2-A4; exponents of t against inf and sup on 195 random braids. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with ten sorry warnings only; one-tactic probe closes nothing. 19 cross-roadmap citations resolved (GarsideTheory at this head, RootSystems and NoncongruenceModularForms on main).",
+  "text": "8da9a5eb4efefcb8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "28427ac8eb7ce9e31d01a813cee7420f099895e4",
+   "head": "fb5f55c2eb161dc2d6e72b9c48d07619df587c85",
+   "findings": 2,
+   "lines": 9,
+   "folders": [
+    "LinearityOfBraidAndArtinGroups"
+   ],
+   "corrections": true,
+   "onto": "0d5c73922e17f9d1dea834d29ef7a9e72aa885bf"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the line `core = true` has to be added after `topic = \"math.GR\"` in `TauCetiRoadmap/LinearityOfBraidAndArtinGroups/metadata.toml`.",
+    "where": "`core = true` in this roadmap's `metadata.toml`, which this round may not edit",
+    "raised": "PRREVIEW-LinearityOfBraidAndArtinGroups~2"
+   }
+  ]
+ }
+}
