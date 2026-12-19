@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ExactSequencesOfTensorCategories~4",
+  "head": "35209dcfb62c761891fe55730f2db5f0ade5f686",
+  "pr": 6942,
+  "folder": "ExactSequencesOfTensorCategories",
+  "date": "2026-12-19",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous findings R01-R06 checked: four repaired, R01 and R04 in part. Seeded sample of twelve sections verified against arXiv v1 texts of Bruguieres-Natale (two papers), Etingof-Gelaki and Natale: 55 locators, two beside the statement. 24 cross-roadmap citations resolved on main or at the named open heads; two do not state what is used. Suggested.lean elaborates (sorry the only warning); probes show Theorem 0.1 and Corollary 4.16 statable at the pins. Dependency check: 0 problems. Automatic checks all passed; none set aside.",
+  "text": "d105b7c4d8232412",
+  "supplier_gaps": "add"
+ }
+}
