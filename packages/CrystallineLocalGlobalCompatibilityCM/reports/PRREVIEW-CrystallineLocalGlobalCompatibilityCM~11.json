@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineLocalGlobalCompatibilityCM~11",
+  "head": "7bbc75aa0602f1afec858cf677789209ca83afb9",
+  "pr": 4629,
+  "folder": "CrystallineLocalGlobalCompatibilityCM",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since d6ad8f0. Checked: the pull request's title and description against this head (the new entry for this folder, 12 clauses, each against the word-level diff from merge base 05dde72 and the README lines; the general paragraph's check_sections counts, --all and --base 05dde72, recomputed and equal); previous C01 repaired; cited supplier sections resolved on main by heading; gate all passed, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning. The seeded sample lies in untouched text and was not rechecked.",
+  "text": "47f838eda4c1430d",
+  "supplier_gaps": "add"
+ }
+}
