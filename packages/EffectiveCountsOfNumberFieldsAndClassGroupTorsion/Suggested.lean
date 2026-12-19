@@ -7,24 +7,25 @@ public import Mathlib.NumberTheory.NumberField.House
 public import Mathlib.RingTheory.RamificationInertia.Ramification
 public import TauCeti.Data.Nat.Tower
 public import TauCeti.NumberTheory.NumberField.Global.Places.Basic
+public import TauCeti.NumberTheory.NumberField.PlacesOver.Relative
 
 /-!
 # Effective counts of number fields and class-group torsion: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
-definitions their statements need: places with the step normalisation, sizes and relations of
-size `g`, tangent spaces to relations, relations of bounded degree and height, the log tangent
-norm, short vectors and short families, the short-tangent statement `𝒮`, slow log tangent vectors
-and rigid points, and growth scales.
+The roadmap is `README.md`; this file is not the roadmap. It states the hypothesis `𝒮` and the
+roadmap's two headline theorems against the pinned Mathlib and Tau Ceti, the theorems each with
+`sorry`, together with the few definitions their statements need: places with the step
+normalisation, sizes and relations of size `g`, tangent spaces to relations, relations of bounded
+degree and height, the log tangent norm, short vectors and short families, the short-tangent
+statement `𝒮`, slow log tangent vectors and rigid points, and growth scales.
 
-The headline theorems, in README order:
+In README order:
 
-* the short-tangent statement `𝒮` (README 3.1), stated as the proposition
+* the hypothesis: the short-tangent statement `𝒮` (README 3.1), a definition, the proposition
   `ShortTangentStatement`; the roadmap plans no proof of it, and the count of rigid points assumes
   it;
-* small hypersurfaces cover no large grid (README 4.1);
-* rigid points are few, under `𝒮` (README 6.3).
+* the headline theorem that small hypersurfaces cover no large grid (README 4.1);
+* the headline theorem that rigid points are few, under `𝒮` (README 6.3).
 
 Every headline is statable at the pins.
 -/
@@ -55,15 +56,15 @@ def placeStep {F : Type*} [Field F] [NumberField F] :
   | Sum.inl v => Real.log (ringChar (𝓞 F ⧸ v.asIdeal)) / (v.asIdeal.ramificationIdx ℤ : ℝ)
   | Sum.inr _ => 0
 
-open Classical in
 /-- README 2.1: the absolute value `|x|_w` with the step normalisation: at a nonzero prime `v`,
-`|x|_v = exp (-ord_v(x) · step_v) = p ^ (-ord_v(x) / e(v | p))` for `x ≠ 0` and `|0|_v = 0`, so
-that on `ℚ` it is the usual `p`-adic one; `|x|_w = w(x)` for an infinite place `w` (no square at a
-complex place). -/
+Tau Ceti's local-degree root over `ℚ` of Mathlib's finite place of `v`,
+`x ↦ (FinitePlace.mk v x) ^ (1 / (e(v | p) f(v | p)))`, which is
+`exp (-ord_v(x) · step_v) = p ^ (-ord_v(x) / e(v | p))` for `x ≠ 0` and restricts on `ℚ` to the
+usual `p`-adic absolute value; `|x|_w = w(x)` for an infinite place `w` (no square at a complex
+place). -/
 def placeAbs {F : Type*} [Field F] [NumberField F] :
     TauCeti.GlobalNumberFields.Place F → F → ℝ
-  | Sum.inl v, x =>
-      if x = 0 then 0 else Real.exp (-((placeOrd (Sum.inl v) x : ℝ) * placeStep (Sum.inl v)))
+  | Sum.inl v, x => (FinitePlace.mk v).relativeAbsValue ℚ x
   | Sum.inr w, x => w x
 
 /-- README 2.2: an element `a` of a commutative ring `R` has size `g` over `S ⊆ R` if it is the
@@ -183,11 +184,11 @@ def ShortTangentStatement : Prop :=
 
 /-! ## Layer 4: Two counting lemmas over ℚ -/
 
-/-- README 4.1: **small hypersurfaces cover no large grid.** Let `k ≥ 1` and `κ` be naturals,
+/-- README 4.1: **small hypersurfaces cover no large grid.** Let `k` and `κ` be naturals,
 `H ≥ 1` and `U ⊆ ℚ`, and suppose that each `k`-tuple of members of `U` is a zero of a nonzero
 polynomial of degree `≤ κ` whose coefficients have height `≤ H`. Then `U` is a finite set of at
-most `exp (49 (κ + 1) ^ k H)` rationals. -/
-theorem finite_and_ncard_le_of_small_hypersurfaces {k κ : ℕ} (hk : 1 ≤ k) {H : ℝ}
+most `exp (49 (κ + 1) ^ k H)` rationals. For `k = 0` the hypothesis fails at the empty tuple. -/
+theorem finite_and_ncard_le_of_small_hypersurfaces {k κ : ℕ} {H : ℝ}
     (hH : 1 ≤ H) {U : Set ℚ}
     (hU : ∀ t : Fin k → ℚ, (∀ i, t i ∈ U) → HasRelationOfDegreeHeight κ H t) :
     U.Finite ∧ (U.ncard : ℝ) ≤ Real.exp (49 * (κ + 1) ^ k * H) := by
