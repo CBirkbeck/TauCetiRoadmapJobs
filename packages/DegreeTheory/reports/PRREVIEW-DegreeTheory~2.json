@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DegreeTheory~2",
+  "head": "dea87c10309d53845c3cd409a440b8ee5ddda5ef",
+  "pr": 7280,
+  "folder": "DegreeTheory",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 39 changed lines since 7bd4391; checked the earlier review's seven remarks against the head (R01, C01, C02, C04 repaired; C03, N01, N02 in untouched text, repeated as such), the step added to 1.4 against Shore Thms 5.2.14-5.2.15, Prop. 5.2.16 and the proof on pp. 40-41 (page images), 3.5, 3.6 and 4.3 against Lempp-Lerman pp. 2, 5, 13-14, every changed Dependencies and Needs line against ComputabilityTheory on main, RecursiveIn.rfind and evalStage_use_le at the pins; dependency check 0 problems, section check 0 findings, elaboration 17 sorry warnings and nothing else, one-step probe of cone avoidance on a scratch copy",
+  "text": "309bcf1c0ceb440a",
+  "supplier_gaps": "add"
+ }
+}
