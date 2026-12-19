@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StochasticCalculus~22",
+  "head": "8489aa82cf89ecadc27f46b6e02fb5cb91b6e622",
+  "pr": 6683,
+  "folder": "StochasticCalculus",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 5 changed lines since 09cbac8: the one change is the Needs line of §10.2, which repairs the previous C01; each added item (§3.3, Layer 5, §5.5) read against the cited section; no seeded-sample section is changed; automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with 41 sorry warnings only; description read against the head; Ethier-Kurtz Corollary 5.3.4 not readable (left to the human reviewers).",
+  "text": "8f674ffea70c178e",
+  "supplier_gaps": "add"
+ }
+}
