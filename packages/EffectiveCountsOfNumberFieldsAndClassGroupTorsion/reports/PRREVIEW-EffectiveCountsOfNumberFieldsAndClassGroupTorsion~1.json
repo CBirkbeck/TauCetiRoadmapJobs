@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-EffectiveCountsOfNumberFieldsAndClassGroupTorsion~1",
+  "head": "475656ad944e0aeebc9e0a586a5dd76255392420",
+  "pr": 7301,
+  "folder": "EffectiveCountsOfNumberFieldsAndClassGroupTorsion",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review, and no other step was done. Read: the README, Suggested.lean and metadata.toml at the head; the cached README of LSABC26 (lsernau/abc-lean, commit 6b1a33c); the Alpoge-Anonymous-Claude release at commit 91ea0fd (its README, project 11's ClassGroupsAndFieldsProved.lean and two CountsFiveExponentials.lean files, the directory listings of AbcPolynomialMethod, TangentProximityBounds and ExplicitFieldCounting, the fields of BirationalData.lean, and a search of the 814 cached release files for tangent, rigid and class-group notions); the scope decisions in the board configuration (decision 1; no decision recorded for this pull request); and the two earlier package reviews, which flagged the same scope question. The worker's automatic checks all passed.",
+  "text": "e84e8d9b0a5425b3",
+  "supplier_gaps": "add"
+ }
+}
