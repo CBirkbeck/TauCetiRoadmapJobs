@@ -1,0 +1,1067 @@
+{
+ "roadmap": "EffectiveCountsOfNumberFieldsAndClassGroupTorsion",
+ "title": "Effective counts of number fields and class-group torsion",
+ "parent": null,
+ "summary": "The counted objects of effective counts of number fields (the index of an automorphism on the embeddings of an embedded field, fields unramified outside m, tower constants), the vocabulary of log tangent vectors over a number field (step-normalised places, sizes and relations, tangent spaces to relations, relations of bounded height, the log tangent norm, short families, slow vectors and rigid points, growth scales), the short-tangent statement S stated as a proposition, two counting lemmas over Q, and, given S, the count of rigid rational points T4(sigma(s+26)) e^(H/sigma(s)) e^(sum eta) for every growth scale.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Embedded fields, the index on embeddings, fields unramified outside m, and the tower constants",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "EffectiveCounts.embeddingIndex",
+     "statement": "For an embedded field K of an algebraically closed field A of characteristic 0 and gamma in Aut(A/Q), ind(K, gamma) is the index (number of points minus number of orbits; equivalently #support - #nontrivial cycles, a function of the cycle type, so independent of the numbering of Hom(K, A)) of the permutation tau -> gamma o tau of Hom(K, A); K satisfies Ind(a) if every gamma has index 0 or at least a.",
+     "hypotheses": [
+      "A algebraically closed of characteristic 0",
+      "K an intermediate field Q <= K <= A of finite degree"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Definitions/NumberField/Subfield.lean, NumberSubfield.index; Lib/Group/PermutationIndex.lean, Equiv.Perm.sum_cycleType_sub_one_eq_zero"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticStatisticsPartI §0.7",
+      "roadmap:ArithmeticStatisticsPartV §3.9",
+      "mathlib:AlgHom.card",
+      "mathlib:algebraicClosure",
+      "mathlib:algebraicClosure.isAlgClosure",
+      "mathlib:IsAlgClosure.normal",
+      "mathlib:AlgHom.liftNormal",
+      "mathlib:Equiv.Perm.cycleType",
+      "tauceti:AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed",
+      "mathlib:Equiv.Perm.cycleType_conj"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.embeddingIndex_le",
+       "role": "bounds",
+       "statement": "0 <= ind(K, gamma) <= [K:Q] - 1"
+      },
+      {
+       "name": "EffectiveCounts.embeddingIndex_eq_zero_iff",
+       "role": "characterisation",
+       "statement": "ind(K, gamma) = 0 iff gamma o tau = tau for every embedding tau"
+      },
+      {
+       "name": "EffectiveCounts.embeddingIndex_congr",
+       "role": "invariance",
+       "statement": "isomorphic embedded fields have equal index for every gamma"
+      },
+      {
+       "name": "EffectiveCounts.SatisfiesInd",
+       "role": "predicate",
+       "statement": "Ind(a): every gamma has index 0 or >= a; antitone in a; Ind(1) always; Q satisfies every Ind(a); [K:Q] >= 2 excludes Ind(a) for a >= [K:Q]"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cubeRootTwo",
+       "kind": "computation",
+       "statement": "K = Q(cbrt 2): transposition index 1, 3-cycle index 2; Ind(1) holds, Ind(2) fails"
+      },
+      {
+       "name": "cyclicCubic",
+       "kind": "non-example",
+       "statement": "cyclic cubic: 3-cycles of index 2, Ind(2) holds, Ind(3) fails; 'moved points' gives 3 and 'number of cycles' gives 1, both refuted"
+      },
+      {
+       "name": "quadratic",
+       "kind": "degenerate",
+       "statement": "Q(sqrt 2): transposition of index 1; Ind(1) holds and Ind(2) fails"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "EffectiveCounts.unramifiedOutside",
+     "statement": "K is unramified outside m if (p) is unramified in O_K (Mathlib Algebra.IsUnramifiedIn) for every prime p not dividing m; U(d, m) is the set of embedded fields of degree <= d unramified outside m; A(d, n) = T4((n+1)^(2^((d+40)^2))) and B(d, l, n) = T4((n+1)^(2^((dl+41)^2))).",
+     "hypotheses": [
+      "m, d, l, n natural numbers",
+      "A algebraically closed of characteristic 0"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/NumberField/Discriminant/FieldCounts.lean, NumberField.unramifiedOutside; Lib/NumberField/Discriminant/Bounds.lean, NumberField.IsUnramifiedOutside; Statements.lean, the constants"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticStatisticsPartI §0.7",
+      "roadmap:ArithmeticGaloisDuality §R02.3.1",
+      "mathlib:Algebra.IsUnramifiedIn",
+      "mathlib:NumberField.not_dvd_discr_iff_isUnramifiedIn",
+      "mathlib:NumberField.discr_ne_zero",
+      "mathlib:NumberField.discr_eq_discr_of_algEquiv",
+      "mathlib:Rat.numberField_discr",
+      "mathlib:NumberField.exists_not_isUnramifiedIn",
+      "tauceti:Nat.tower",
+      "tauceti:Nat.monotone_tower",
+      "mathlib:algebraicClosure",
+      "mathlib:algebraicClosure.isAlgClosure",
+      "mathlib:IsSepClosure.of_isAlgClosure_of_perfectField"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.unramifiedOutside_iff_dvd",
+       "role": "characterisation",
+       "statement": "for m >= 1: unramified outside m iff every prime dividing disc K divides m; every K is unramified outside |disc K| and outside 0; monotone along divisibility; isomorphism invariant"
+      },
+      {
+       "name": "EffectiveCounts.finite_unramifiedOutsideSet",
+       "role": "finiteness",
+       "statement": "U(d, m) is finite for m >= 1: every embedded field lies in the relative algebraic closure of Q in A, a separable closure of Q, where Hermite's theorem (ArithmeticGaloisDuality §R02.3.1) counts subfields"
+      },
+      {
+       "name": "EffectiveCounts.unramifiedOutsideSet_one",
+       "role": "computation",
+       "statement": "U(0, m) is empty, U(1, m) = {Q}, U(d, 1) = {Q} for d >= 1"
+      },
+      {
+       "name": "EffectiveCounts.torsionConstant_eq",
+       "role": "identity",
+       "statement": "B(d, l, n) = A(dl + 1, n); A monotone; A(d, 0) = 65536"
+      }
+     ],
+     "tests": [
+      {
+       "name": "U22",
+       "kind": "computation",
+       "statement": "U(2, 2) = {Q, Q(i), Q(sqrt 2), Q(sqrt -2)}; 'disc divides m' keeps only Q"
+      },
+      {
+       "name": "U20infinite",
+       "kind": "degenerate",
+       "statement": "U(2, 1) = {Q} while U(2, 0) is infinite"
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "A(0,1) = T4(2^(2^1600)), B(0,l,1) = A(1,1) = T4(2^(2^1681))"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Places, sizes, tangent spaces to relations, the log tangent norm, rigid points and growth scales",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "EffectiveCounts.stepAbs",
+     "statement": "At a prime P above p: |x|_P = adicAbv with base p^(1/e(P|p)), ord_P the P-adic order (0 at 0), step_P = log p / e(P|p); at an infinite place the place's absolute value, ord = 0, step = 0; places indexed by Tau Ceti GlobalNumberFields.Place.",
+     "hypotheses": [
+      "F a number field"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Definitions/NumberField/Place.lean, NumberField.Place; Lib/NumberField/Place/Basic.lean, NumberField.Place.abs, valueGroupStep; Lib/NumberField/Place/TorusLocalHeight.lean, NumberField.Place.ord"
+     },
+     "prerequisites": [
+      "gap:step-normalised-places",
+      "mathlib:IsDedekindDomain.HeightOneSpectrum",
+      "mathlib:IsDedekindDomain.HeightOneSpectrum.valuation",
+      "mathlib:IsDedekindDomain.HeightOneSpectrum.adicAbv",
+      "mathlib:IsDedekindDomain.HeightOneSpectrum.mem_integers_of_valuation_le_one",
+      "mathlib:NumberField.HeightOneSpectrum.adicAbv",
+      "mathlib:NumberField.InfinitePlace",
+      "mathlib:Ideal.ramificationIdx_tower",
+      "mathlib:padicNorm",
+      "tauceti:TauCeti.GlobalNumberFields.Place",
+      "tauceti:TauCeti.GlobalNumberFields.normalizedAbsValue"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.stepAbs_isNonarchimedean",
+       "role": "structure",
+       "statement": "absolute value, nonarchimedean at primes"
+      },
+      {
+       "name": "EffectiveCounts.stepAbs_le_exp_step_iff",
+       "role": "value group",
+       "statement": "|x|_P <= exp(step) iff ord >= -1; |x| < 1 implies |x| <= exp(-step); |n| <= 1 with equality iff p does not divide n"
+      },
+      {
+       "name": "EffectiveCounts.isIntegral_iff_stepAbs_le_one",
+       "role": "integrality",
+       "statement": "algebraic integer iff |x|_P <= 1 at every prime"
+      },
+      {
+       "name": "EffectiveCounts.stepAbs_pow_eq_adicAbv",
+       "role": "compatibility",
+       "statement": "|x|_P^(e f) = Mathlib NumberField.HeightOneSpectrum.adicAbv = Tau Ceti normalizedAbsValue"
+      },
+      {
+       "name": "EffectiveCounts.stepAbs_algebraMap",
+       "role": "restriction",
+       "statement": "|x|_w = |x|_q below; ord multiplies by e(w|q); step divides by it"
+      },
+      {
+       "name": "EffectiveCounts.stepAbs_rat",
+       "role": "compatibility",
+       "statement": "on Q the prime place gives padicNorm"
+      }
+     ],
+     "tests": [
+      {
+       "name": "gaussianPrime",
+       "kind": "non-example",
+       "statement": "Q(i), P = (1+i): |1+i| = 2^(-1/2), |2| = 1/2 = |2|_2; product-formula normalisation gives 1/4"
+      },
+      {
+       "name": "twelve",
+       "kind": "computation",
+       "statement": "|12|_2 = 1/4, |12|_3 = 1/3, |12|_inf = 12, product 1"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "EffectiveCounts.PolySizeLE",
+     "statement": "Fix g in N. An integer polynomial has size g when its total degree is <= g and the sum of abs(c) over its coefficients c is <= 2^g (a bound, so size g implies size g' for g' >= g); an element has size g over S if it is a value at elements of S of such a polynomial; a relation of size g over S of y is a polynomial of size g over the constants S and the variables vanishing at y.",
+     "hypotheses": [
+      "g natural",
+      "S a subset of a commutative ring"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Definitions/Size/Polynomial.lean, Size.PolySizeLE; Lib/Elimination/Ball.lean, Size.smallPolyValues, Size.smallPolysOver, Size.HasSmallRelation"
+     },
+     "prerequisites": [
+      "mathlib:MvPolynomial",
+      "mathlib:MvPolynomial.totalDegree",
+      "mathlib:MvPolynomial.aeval"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.sizeLE_mono",
+       "role": "monotonicity",
+       "statement": "size g over S implies size g' over S' for g <= g', S subset S'"
+      },
+      {
+       "name": "EffectiveCounts.sizeLE_empty_iff",
+       "role": "computation",
+       "statement": "size g over the empty set = integers of absolute value <= 2^g"
+      },
+      {
+       "name": "EffectiveCounts.sizeLE_mul_add",
+       "role": "algebra",
+       "statement": "product has size g + g', sum has size max(g, g') + 1; members of S have size 1"
+      },
+      {
+       "name": "EffectiveCounts.sizeLE_map",
+       "role": "functoriality",
+       "statement": "ring maps send size g over S onto size g over the image"
+      },
+      {
+       "name": "EffectiveCounts.sizeLE_rename",
+       "role": "substitution",
+       "statement": "renaming variables keeps size g"
+      },
+      {
+       "name": "EffectiveCounts.finite_polySizeLE",
+       "role": "finiteness",
+       "statement": "over a finite set of variables the integer polynomials of size g form a finite set"
+      }
+     ],
+     "tests": [
+      {
+       "name": "maxVsSum",
+       "kind": "non-example",
+       "statement": "2X^2 + 2X + 2 has size 3 not 2; a max-coefficient bound would give 2"
+      },
+      {
+       "name": "xMinus12",
+       "kind": "computation",
+       "statement": "X - 12 has size 4 not 3; X^2 - 2 has size 2"
+      },
+      {
+       "name": "overSet",
+       "kind": "computation",
+       "statement": "3a^2 - b has size 2 over {a, b}"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "EffectiveCounts.relationTangentSpace",
+     "statement": "T_g(y; S) = {u : sum_l u_l dP/dX_l(y) = 0 for every relation P of size g over S of y}, an F-subspace of F^iota.",
+     "hypotheses": [
+      "F a field (number field in use)",
+      "y in F^iota, iota finite",
+      "S subset of F",
+      "g natural"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/Elimination/Derivation/Tangent.lean, Size.relationTangentSpace and lemmas; Lib/Polynomial/Derivative/Jacobian.lean, MvPolynomial.zariskiTangentSpace"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "mathlib:MvPolynomial.pderiv"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.relationTangentSpace_anti",
+       "role": "monotonicity",
+       "statement": "T_g'(y; S') <= T_g(y; S) for g <= g', S subset S'"
+      },
+      {
+       "name": "EffectiveCounts.relationTangentSpace_apply_eq_zero",
+       "role": "vanishing",
+       "statement": "g >= 1: u_l = 0 where y_l = 0 or y_l in S"
+      },
+      {
+       "name": "EffectiveCounts.relationTangentSpace_eq_top",
+       "role": "degenerate",
+       "statement": "no nonzero relation implies T = F^iota"
+      },
+      {
+       "name": "EffectiveCounts.relationTangentSpace_sub",
+       "role": "differences",
+       "statement": "x_d = x_a - x_b and g >= 2 imply u_d = u_a - u_b"
+      },
+      {
+       "name": "EffectiveCounts.relationTangentSpace_comp",
+       "role": "restriction",
+       "statement": "u in T_g'(x) vanishing on c, S among x o c, g <= g' imply u o phi in T_g(x o phi; S)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "twelveTangent",
+       "kind": "computation",
+       "statement": "T_g(12) = Q for g <= 3, 0 for g >= 4"
+      },
+      {
+       "name": "parabola",
+       "kind": "computation",
+       "statement": "(12,144): T_1 = Q^2, T_2 = T_3 = line through (1, 24), T_g = 0 for g >= 4; pins the sign convention"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "EffectiveCounts.HasBoundedHeightRelation",
+     "statement": "t in F^tau has a relation of degree kappa and height H if a nonzero polynomial of total degree <= kappa all of whose coefficients have absolute log height <= H vanishes at t.",
+     "hypotheses": [
+      "F a number field",
+      "tau finite",
+      "kappa natural",
+      "H real"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/Height/Hypersurface.lean, NumberField.HasBoundedHeightRelation"
+     },
+     "prerequisites": [
+      "mathlib:NumberField.absLogHeight₁",
+      "mathlib:MvPolynomial.totalDegree",
+      "tauceti:NumberField.zero_le_absLogHeight₁"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.HasBoundedHeightRelation.mono",
+       "role": "monotonicity",
+       "statement": "monotone in degree and height"
+      },
+      {
+       "name": "EffectiveCounts.HasBoundedHeightRelation.of_comp",
+       "role": "subfamily",
+       "statement": "a relation of t o phi with phi injective gives one of t"
+      },
+      {
+       "name": "EffectiveCounts.not_hasBoundedHeightRelation_empty",
+       "role": "degenerate",
+       "statement": "empty tuple and negative heights have none"
+      }
+     ],
+     "tests": [
+      {
+       "name": "parabolaRelation",
+       "kind": "computation",
+       "statement": "(t, t^2) has X2 - X1^2, degree 2, height 0"
+      },
+      {
+       "name": "twelveLinear",
+       "kind": "computation",
+       "statement": "12 has X/4 - 3 of degree 1 and height log 4"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "EffectiveCounts.logTangentNorm",
+     "statement": "N_(x,w)(xi) = max of exp(-s_l)|xi_l|_w (s_l = step_w if |ord_w x_l|_w = 1, else 0) and |o_m xi_l - o_l xi_m|_w; Lambda_x = {xi : N_(x,P)(xi) <= 1 at every prime}.",
+     "hypotheses": [
+      "F a number field",
+      "x in F^iota",
+      "w a place"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Vojta/TangentVectors/Defs.lean, LogTangent.logTangentNorm, logTangentNorm_le_iff, logTangentNorm_comp_le; Lib/NumberField/Adelic/Norm.lean, AdelicNorm.localNorm; Lib/NumberField/Adelic/Duality.lean, AdelicNorm.lattice"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "mathlib:IsNonarchimedean"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.logTangentNorm_le_iff",
+       "role": "characterisation",
+       "statement": "for rho >= 0: N <= rho iff some c has |c| <= exp(step) rho and |xi_l - c o_l| <= rho for all l"
+      },
+      {
+       "name": "EffectiveCounts.logTangentNorm_norm",
+       "role": "structure",
+       "statement": "a norm: definite, homogeneous, ultrametric at primes, triangle at infinity"
+      },
+      {
+       "name": "EffectiveCounts.logTangentLattice",
+       "role": "lattice",
+       "statement": "Lambda_x an additive subgroup containing O_F^iota; coordinate bounds"
+      },
+      {
+       "name": "EffectiveCounts.logTangentNorm_comp_le",
+       "role": "restriction",
+       "statement": "forgetting coordinates does not raise the norm"
+      },
+      {
+       "name": "EffectiveCounts.logTangentLattice_rat_single",
+       "role": "computation",
+       "statement": "for one rational coordinate Lambda_x = (1/r)Z"
+      }
+     ],
+     "tests": [
+      {
+       "name": "threeNine",
+       "kind": "non-example",
+       "statement": "x = (3, 9) at 3: (1/3, 2/3) has norm 1, (1/3, 0) has norm 3; independent poles would give 1"
+      },
+      {
+       "name": "twoFour",
+       "kind": "computation",
+       "statement": "x = (2, 4) at 2: condition xi1 in (1/2)Z2, xi2 in Z2"
+      },
+      {
+       "name": "lambdaTwelve",
+       "kind": "computation",
+       "statement": "Lambda_12 = (1/3)Z"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "EffectiveCounts.HasShortFamily",
+     "statement": "u is short of log length t at x if N_(x,P)(u/x) <= 1 at primes and N_(x,w)(u/x) <= e^t at infinite places; T has a short family at x indexed by tau of total length l if there are u_t in T, reals l_t, u_t short of length l_t, u_t/x independent, sum l_t <= l.",
+     "hypotheses": [
+      "F a number field",
+      "x in F^iota",
+      "T a subspace",
+      "tau finite"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Vojta/TangentVectors/Defs.lean, LogTangent.IsShort, LogTangent.HasShortFamily; Lib/NumberField/Adelic/Norm.lean, AdelicNorm.IsShort"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "mathlib:LinearIndependent"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.IsShort.mono",
+       "role": "monotonicity",
+       "statement": "short of length t is short of length t' >= t; u/x in Lambda_x"
+      },
+      {
+       "name": "EffectiveCounts.HasShortFamily.mono",
+       "role": "monotonicity",
+       "statement": "larger total length, larger subspace; members independent so #tau <= dim T; empty family iff l >= 0"
+      },
+      {
+       "name": "EffectiveCounts.isShort_rat_iff",
+       "role": "characterisation",
+       "statement": "over Q: u/x in Lambda_x and |u_l| <= e^t |x_l| where x_l != 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "axes",
+       "kind": "computation",
+       "statement": "no zero coordinate: x_l e_l form a short family of total length 0"
+      },
+      {
+       "name": "twelveShort",
+       "kind": "computation",
+       "statement": "x = 12, T = Q: u = 4 short of length -log 3; families of length l iff l >= -log 3"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "definition",
+     "name": "EffectiveCounts.rigidPoints",
+     "statement": "Over Q: v is slow for (g, C, eta) at y if v in T_g(y; C), v/y in Lambda_y and |v_l| <= e^(-eta_l)|y_l|; R(g, C, eta, H) = points with C among coordinates, heights <= H and no nonzero slow vector; y is (eta, L)-close to z if e^(eta_l + L)|y_l - z_l| <= |y_l|.",
+     "hypotheses": [
+      "y in Q^iota",
+      "C subset Q",
+      "g natural",
+      "eta in R^iota",
+      "H real"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Corollaries/FieldCount/RigidPoints.lean, FieldCount.IsSlowLogTangent, FieldCount.rigidPoints, rigidPoints_mono, IsShort.isSlowLogTangent, IsSlowLogTangent.comp"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.5",
+      "target:2.6",
+      "mathlib:NumberField.absLogHeight₁"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.rigidPoints_mono",
+       "role": "monotonicity",
+       "statement": "R(g, C, eta, H) <= R(g', C, eta', H') for g <= g', eta <= eta', H <= H'"
+      },
+      {
+       "name": "EffectiveCounts.IsShort.isSlowLogTangent",
+       "role": "comparison",
+       "statement": "g >= 1, u in T_g(y; C) short of length L implies u slow for (g, C, (-L))"
+      },
+      {
+       "name": "EffectiveCounts.IsSlowLogTangent.comp",
+       "role": "restriction",
+       "statement": "slow for (g', empty, eta) vanishing on c, C among y o c, g <= g' gives v o phi slow for (g, C, eta o phi) at y o phi"
+      }
+     ],
+     "tests": [
+      {
+       "name": "twelveRigid",
+       "kind": "computation",
+       "statement": "12 rigid for g <= 3 iff e^eta > 3; rigid for all eta when g >= 4"
+      },
+      {
+       "name": "zeroRigid",
+       "kind": "degenerate",
+       "statement": "0 is rigid for every g, eta, H >= 0"
+      },
+      {
+       "name": "emptyIota",
+       "kind": "degenerate",
+       "statement": "iota empty: R = {()} for C empty, R empty otherwise"
+      },
+      {
+       "name": "parabolaRigid",
+       "kind": "computation",
+       "statement": "(12, 144), g in {2,3}: rigid iff min(12 e^(-eta1), 6 e^(-eta2)) < 4"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "EffectiveCounts.sigmaX",
+     "statement": "sigma_X(s) = (X + 2)^(2^(s(s+1))): (i) sigma_X(0) = X + 2 >= 2; (ii) sigma_X(s+1) = sigma_X(s)^(2^(2s+2)) and sigma_X(s+k) >= sigma_X(s)^(2^k) >= sigma_X(s) + k; (iii) X >= 2 implies sigma_X(s) <= X^(2^((s+1)^2)); (iv) x <= 2^(sigma_X(s)) implies x T_(k+1)(sigma_X(s)) <= T_(k+1)(sigma_X(s+1)); (v) 2^t T_(k+1)(y) <= T_(k+1)(y + t).",
+     "hypotheses": [
+      "X, s, k, x, y, t natural"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/Growth/Scale.lean, GrowthScale.slowest, GrowthScale.polySameDim; Lib/Growth/Ackermann.lean, Growth.two_pow_mul_tower_le"
+     },
+     "prerequisites": [
+      "tauceti:Nat.tower",
+      "tauceti:Nat.tower_succ",
+      "tauceti:Nat.monotone_tower"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.two_pow_mul_tower_le",
+       "role": "tower",
+       "statement": "item (v), a fact about towers alone"
+      }
+     ],
+     "tests": [
+      {
+       "name": "values",
+       "kind": "computation",
+       "statement": "sigma_0(0) = 2, sigma_0(1) = 16, sigma_0(2) = 2^64"
+      },
+      {
+       "name": "needsXge2",
+       "kind": "non-example",
+       "statement": "(iii) fails at X = 1: 3 > 1"
+      },
+      {
+       "name": "towerEquality",
+       "kind": "degenerate",
+       "statement": "(v) is equality for k = 0; 2*2 <= T2(1) = 4"
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "definition",
+     "name": "EffectiveCounts.GrowthScale",
+     "statement": "A growth scale is a pair of sequences dim <= sigma of naturals with 2 <= dim(s), 2 dim(s) <= dim(s+1) and sigma(s)^dim(s) <= sigma(s+1).",
+     "hypotheses": [
+      "sequences of naturals"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/Growth/Scale.lean, GrowthScale; Lib/Growth/Ackermann.lean, GrowthScale.mul_tower_le"
+     },
+     "prerequisites": [
+      "target:2.8"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.GrowthScale.two_le",
+       "role": "bounds",
+       "statement": "sigma(s) >= 2, sigma(s)^2 <= sigma(s+1), 2 sigma(s) <= sigma(s+1)"
+      },
+      {
+       "name": "EffectiveCounts.GrowthScale.pow_le",
+       "role": "growth",
+       "statement": "sigma(s+k) >= sigma(s)^(2^k) >= sigma(s) + k; strictly increasing; dim(s) >= 2^(s+1)"
+      },
+      {
+       "name": "EffectiveCounts.GrowthScale.mul_tower_le",
+       "role": "tower step",
+       "statement": "x <= 2^sigma(s) implies x T_(k+1)(sigma(s)) <= T_(k+1)(sigma(s+1))"
+      },
+      {
+       "name": "EffectiveCounts.GrowthScale.sigmaX",
+       "role": "instance",
+       "statement": "dim(s) = 2^(s+1) with sigma_X is a growth scale"
+      }
+     ],
+     "tests": [
+      {
+       "name": "levelArithmetic",
+       "kind": "computation",
+       "statement": "(8 sigma)^20 (sigma + 1) <= sigma^82 <= sigma(s+8); 3 sigma^2 <= sigma(s+2)"
+      },
+      {
+       "name": "notAScale",
+       "kind": "non-example",
+       "statement": "s -> 2^(s+1) is the size of no scale: 16 > 8 at s = 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The short-tangent statement",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "EffectiveCounts.ShortTangentStatement",
+     "statement": "S: for every number field F, finite iota, tau, x in F^iota, injective j : tau -> iota, naturals g, r, B, Q, kappa, reals lambda >= 0 and l, and every set C of algebraic integers with house <= e^lambda: if #iota <= B, h(x_l) <= B l, 0 < g <= 2^(2^r), kappa >= 2^(2^((8B)^20 (r+1))), Q >= 2 and Q^kappa (lambda + (1 + log[F:Q])^kappa + log|disc F|/[F:Q]) <= B l, then x o j has a relation of degree kappa and height l/Q, or T_g(x; C) has a short family at x indexed by tau of total length l.",
+     "hypotheses": [
+      "a proposition; the theorems of Layers 5 and 6 assume it"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Vojta/TangentVectors/Main.lean, LogTangent.hasBoundedHeightRelation_or_hasShortFamily; New/WittVanishing/Range.lean, WittVanishing.HasSmallInterpolants; Lib/NumberField/Discriminant/Basic.lean, NumberField.degreeDiscrError"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.4",
+      "target:2.6",
+      "mathlib:NumberField.house",
+      "mathlib:NumberField.discr",
+      "mathlib:NumberField.discr_ne_zero",
+      "mathlib:Rat.numberField_discr",
+      "mathlib:NumberField.absLogHeight₁"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.ShortTangentStatement.pos",
+       "role": "consequence",
+       "statement": "hypotheses 5-6 force B >= 1 and l > 0"
+      },
+      {
+       "name": "EffectiveCounts.ShortTangentStatement.empty",
+       "role": "degenerate",
+       "statement": "tau empty: conclusion (ii) holds for l >= 0"
+      },
+      {
+       "name": "EffectiveCounts.ShortTangentStatement.rat",
+       "role": "specialisation",
+       "statement": "F = Q, C empty, lambda = 0: the bracket is 1"
+      },
+      {
+       "name": "EffectiveCounts.ShortTangentStatement.mono",
+       "role": "monotonicity",
+       "statement": "conclusions pass to smaller (g, C) and larger degree and height"
+      }
+     ],
+     "tests": [
+      {
+       "name": "gaussianBracket",
+       "kind": "computation",
+       "statement": "F = Q(i): bracket lambda + (1 + log 2)^kappa + log 2 (root discriminant, not log|disc|)"
+      },
+      {
+       "name": "emptyInstance",
+       "kind": "degenerate",
+       "statement": "iota = tau = empty: the instance holds by the empty family"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Two counting lemmas over Q",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_le_of_forall_hasBoundedHeightRelation",
+     "statement": "If k >= 1, H >= 1, U subset Q and every t in U^k has a relation of degree kappa and height H, then U has at most exp(49 (kappa+1)^k H) elements.",
+     "hypotheses": [
+      "k >= 1",
+      "H >= 1",
+      "U subset Q"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/Height/Hypersurface.lean, NumberField.cardLE_of_forall_hasBoundedHeightRelation"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "mathlib:MvPolynomial.eq_zero_of_eval_zero_at_prod_finset",
+      "mathlib:Rat.logHeight₁_eq_log_max",
+      "tauceti:NumberField.absLogHeight₁_ratCast"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "kappaZero",
+       "kind": "degenerate",
+       "statement": "kappa = 0 forces U empty"
+      },
+      {
+       "name": "linear",
+       "kind": "computation",
+       "statement": "k = kappa = 1: U within rationals of height <= 2H, at most 3 e^(4H) <= exp(98 H)"
+      },
+      {
+       "name": "kZero",
+       "kind": "degenerate",
+       "statement": "k = 0: hypothesis never holds"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "EffectiveCounts.exists_classes",
+     "statement": "For reals R, Y >= 1 there is f : R -> {-1,0,1} x Z taking at most 18 Y R values on {r : |log r| <= Y} with f(r) = f(s) implying R |r - s| <= |r|.",
+     "hypotheses": [
+      "R >= 1",
+      "Y >= 1"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/Combinatorics/CardBound.lean, Real.exists_classes_mul_abs_sub_le"
+     },
+     "prerequisites": [
+      "mathlib:Real.log",
+      "mathlib:Real.add_one_le_exp",
+      "mathlib:Int.floor",
+      "mathlib:SignType.sign"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unit",
+       "kind": "computation",
+       "statement": "R = Y = 1: eleven values; classes within factor 0.65"
+      },
+      {
+       "name": "signNeeded",
+       "kind": "non-example",
+       "statement": "2 and -2 share the integer part; R |r - s| = 4R > 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Slow vectors that fix chosen coordinates, and close rigid points",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "EffectiveCounts.exists_slow_of_not_relation",
+     "statement": "Assume S. For a growth scale sigma, x in Q^iota with #iota <= sigma(s), h(x_l) <= sigma(s) L, kappa >= T2(sigma(s+8)), Q >= 2, Q^kappa <= L, j : tau -> iota injective with x o j having no relation of degree kappa and height L/Q, c : alpha -> iota and b with h(x_c(a)) <= b L and #alpha (2b+1) + 2 < #tau: some w != 0 is slow for (sigma(s), empty, (-L)) at x and vanishes on c.",
+     "hypotheses": [
+      "S (3.1)",
+      "sigma a growth scale"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Corollaries/FieldCount/RigidPoints.lean, FieldCount.exists_isSlowLogTangent_of_not_hasBoundedHeightRelation"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:2.3",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "target:2.9",
+      "tauceti:Nat.monotone_tower",
+      "target:2.4",
+      "mathlib:Rat.logHeight₁_eq_log_max",
+      "tauceti:NumberField.absLogHeight₁_ratCast"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sigmaXForm",
+       "kind": "computation",
+       "statement": "with sigma_X: #iota <= (X+2)^(2^(s(s+1))), kappa >= T2((X+2)^(2^((s+8)(s+9))))"
+      },
+      {
+       "name": "noFixed",
+       "kind": "degenerate",
+       "statement": "alpha empty: #tau >= 3 suffices"
+      },
+      {
+       "name": "crudeDenominator",
+       "kind": "computation",
+       "statement": "x_c(a) = 12: Lambda puts the coordinate in (1/3)Z, route uses q = 6 <= 144"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "EffectiveCounts.hasBoundedHeightRelation_of_close",
+     "statement": "Assume S. For a growth scale sigma, #iota <= sigma(s), g <= sigma(s), kappa >= T2(sigma(s+16)), Q >= 2, Q^kappa <= L, k = sigma(s+4) and y_0..y_k in R(g, C, eta, sigma(s) L) with each y_j (eta, L)-close to y_0: every coordinate tuple (y_(j,i))_j has a relation of degree kappa and height L/Q.",
+     "hypotheses": [
+      "S (3.1)",
+      "sigma a growth scale"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Corollaries/FieldCount/RigidPoints.lean, FieldCount.hasBoundedHeightRelation_of_close"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:2.3",
+      "target:2.7",
+      "target:2.9",
+      "mathlib:Height.logHeight₁_sub_le",
+      "target:2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sigmaXForm",
+       "kind": "computation",
+       "statement": "with sigma_X: sigma_X(s+4) + 1 points, kappa >= T2(sigma_X(s+16))"
+      },
+      {
+       "name": "asymmetry",
+       "kind": "non-example",
+       "statement": "eta = 0, L = log 2: 2 is close to 1 but 1 is not close to 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Rigid points are few",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_le_of_close",
+     "statement": "Assume S. For a growth scale sigma, #iota, g <= sigma(s), L >= T3(sigma(s+22)) and U subset R(g, C, eta, sigma(s) L) pairwise (eta, L)-close: U has at most e^(#iota L) elements.",
+     "hypotheses": [
+      "S (3.1)",
+      "sigma a growth scale"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Corollaries/FieldCount/RigidPoints.lean, FieldCount.cardLE_of_close"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:4.1",
+      "target:2.7",
+      "target:2.9",
+      "tauceti:Nat.monotone_tower"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "singleton",
+       "kind": "degenerate",
+       "statement": "a single rigid point; e^(#iota L) >= 1"
+      },
+      {
+       "name": "sigmaXThreshold",
+       "kind": "computation",
+       "statement": "with sigma_X: L >= T3((X+2)^(2^((s+22)(s+23))))"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_rigid_le_of_height_le_mul",
+     "statement": "Assume S. For a growth scale sigma, #iota, g <= sigma(s), eta >= 0 and L >= T3(sigma(s+22)): R(g, C, eta, sigma(s) L) has at most e^(3 #iota L) e^(sum eta) elements.",
+     "hypotheses": [
+      "S (3.1)",
+      "sigma a growth scale",
+      "eta_l >= 0"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Corollaries/FieldCount/RigidPoints.lean, FieldCount.cardLE_rigid_of_height_le_mul"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:4.2",
+      "mathlib:Rat.logHeight₁_eq_log_max",
+      "tauceti:NumberField.absLogHeight₁_ratCast",
+      "target:2.7",
+      "target:2.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "emptyIota",
+       "kind": "degenerate",
+       "statement": "iota empty: one point, bound 1"
+      },
+      {
+       "name": "classRange",
+       "kind": "non-example",
+       "statement": "classes must use Y = sigma(s) L, not Y = L"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_rigid_le",
+     "statement": "Assume S. For a growth scale sigma, #iota, g <= sigma(s), C subset Q, eta >= 0 and H >= 0: R(g, C, eta, H) has at most T4(sigma(s+26)) e^(H/sigma(s)) e^(sum eta) elements.",
+     "hypotheses": [
+      "S (3.1)",
+      "sigma a growth scale",
+      "eta_l >= 0",
+      "H >= 0"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Corollaries/FieldCount/RigidPoints.lean, FieldCount.cardLE_rigid"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:2.7",
+      "target:2.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sigmaXForm",
+       "kind": "computation",
+       "statement": "with sigma_X: T4(sigma_X(s+26)) e^(H/sigma_X(s)) e^(sum eta), the form the continuation applies"
+      },
+      {
+       "name": "etaNonneg",
+       "kind": "non-example",
+       "statement": "0 is rigid for every eta, so the bound fails for eta < -log T4(sigma(s+26)) - H/sigma(s)"
+      },
+      {
+       "name": "emptyIota",
+       "kind": "degenerate",
+       "statement": "iota empty, C empty: one point, bound >= 1"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArithmeticStatisticsPartI",
+   "sections": [
+    "§0.7"
+   ],
+   "what": "embedded number fields (finite-dimensional intermediate fields of a characteristic-0 field), their embedded and isomorphism-class counts"
+  },
+  {
+   "roadmap": "ArithmeticStatisticsPartIV",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "class-group torsion counts h_m(K) = #Cl(K)[m] (conventions, for the continuation)"
+  },
+  {
+   "roadmap": "ArithmeticStatisticsPartV",
+   "sections": [
+    "§3.9"
+   ],
+   "what": "the index of a permutation (points minus orbits; moved points minus nontrivial cycles), conjugation invariant"
+  },
+  {
+   "roadmap": "ArithmeticGaloisDuality",
+   "sections": [
+    "§R02.3.1"
+   ],
+   "what": "unramified outside S via Algebra.IsUnramifiedIn, and Hermite's finiteness of extensions of bounded degree unramified outside a finite set"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII",
+   "what": "Layer 1 (index, Ind(a), U(d, m), A, B), Layer 2 (places, sizes, tangent spaces, log tangent norm, sigma_X items), 3.1 (S) and 6.3 with sigma = sigma_X; planned as this roadmap's Part II, which also carries the passage from number fields to rigid points"
+  },
+  {
+   "roadmap": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII",
+   "what": "Layers 1-3, 5 and 6 for the comparison with the library's field counts and class-group bounds; planned as a third part of this family"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "step-normalised-places",
+   "title": "Absolute values of a number field normalised to extend those of Q",
+   "neededBy": [
+    "2.1",
+    "2.5",
+    "2.6",
+    "3.1"
+   ],
+   "detail": "Tau Ceti has the type of places of a number field and the product-formula normalisation N(P)^(-ord) at primes; Mathlib has adicAbv for every base. Neither has the absolute value |x|_P = p^(-ord_P(x)/e(P|p)) that restricts to |.|_p, with its order, step, value group and behaviour under extension. The natural owner is the completed roadmap GlobalNumberFields (its layer on places, completions and the product formula); a completed roadmap is not a supplier, so the statement is planned here as 2.1, a section of its own.",
+   "needs": "For a number field F and a prime P above p, the absolute value |x|_P = adicAbv with base p^(1/e(P|p)), with ord_P, step (log p)/e(P|p), integrality at all primes, comparison |x|_P^(e f) = N(P)^(-ord_P x), and restriction to subfields with ord and step scaled by the relative ramification index.",
+   "supplier": "EffectiveCountsOfNumberFieldsAndClassGroupTorsion",
+   "section": "2.1 (a section of its own; belongs with GlobalNumberFields, the layer on places, completions and the product formula)"
+  }
+ ]
+}
