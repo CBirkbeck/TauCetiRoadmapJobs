@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~119",
+  "head": "df0b47e0a19e6521508080cc0948728189dfc692",
+  "pr": 7219,
+  "folder": "GeometricTopology",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 9 changed lines since f50dae0. Checked the new paragraph and the extended Needs line of 4.12 against GarsideTheory §§3.2, 3.3, 6.1-6.3 at this head (5 citations resolved, each states what is used; n = 1, 2, 3, 4 computed), the affected scope, Dependencies and supplier-contract passages, the record against the merge base (nothing removed), the dependency check (52 roadmaps, 189 edges, 0 problems), the section check (0 findings) and the elaboration (38 sorry warnings only). None of the 15 seeded targets lies in the changed passages; no source locator checked. The earlier report read the same head: its four small corrections stand as C01-C04 (C04 on untouched text, the inherited gap).",
+  "text": "cc2a6a79943e0fa4",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "df0b47e0a19e6521508080cc0948728189dfc692",
+   "head": "1f18055a63fddeb45d95f605bfd16409db747c06",
+   "findings": 3,
+   "lines": 47,
+   "folders": [
+    "GeometricTopology"
+   ],
+   "corrections": true,
+   "onto": "28427ac8eb7ce9e31d01a813cee7420f099895e4"
+  }
+ }
+}
