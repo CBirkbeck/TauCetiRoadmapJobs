@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DGAndStableInfinityCategories~2",
+  "head": "1d164da9e2bfb65e9902c400eec024afb222d4e3",
+  "pr": 7173,
+  "folder": "DGAndStableInfinityCategories",
+  "date": "2026-12-19",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "Full review at 1d164da. Previous round: R01-R04, R06, R07 repaired, R05 deferred (D01, stands), all corrections applied. Sample of 15 targets (1.4, 1.5, 2.1, 2.2, 3.1, 3.2, 4.1, 4.3, 4.4, 5.2, 6.1, 6.3, 7.1, 7.2, 7.3) and the headlines checked against the cached texts of Cohn, Higher Algebra, both Blumberg-Gepner-Tabuada papers, three Tabuada papers, Keller, Shipley, Drinfeld, Faonte, Toen and Schwede-Shipley (113 locators). Cross-roadmap citations resolved on main and at the open heads of StableInfinityCategories, DerivedInfinityCategories and PresentableNCategories (26 rows). Automatic checks all passed; depcheck 47 roadmaps, 155 edges, 0 problems; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes nothing; a probe statement of Tabuada's Dwyer-Kan model structure elaborates at the pins (R02). Findings: wrong generating trivial cofibrations in 1.3 (R01); statable headline absent and docstring wrong (R02); Hk-module model structure owned by GeneralizedCohomology 2.4 on main (R03). Scope: mainstream mathematics. One point for the human reviewers (unsourced step of 4.4 item 3).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "LocalizationOfDGCategories (#3788) also owns the projective model structure, Tabuada's model structure on dg categories and Toën's description of `Hqe`; neither roadmap cites the other",
+    "where": "LocalizationOfDGCategories §§1.1, 1.3, 1.4 should cite DGAndStableInfinityCategories",
+    "raised": "PRREVIEW-DGAndStableInfinityCategories~1"
+   }
+  ],
+  "text": "5fbda042e0cb99f8",
+  "supplier_gaps": "add"
+ }
+}
