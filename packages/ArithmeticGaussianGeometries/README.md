@@ -25,7 +25,7 @@ Below, Layers 1–2 treat pure subspaces and saturated realisations, Layers 3–
 - **Models.** Represented Gaussian models (J, Δ, M, F), their axioms add, prod, lift and dist lift, (normal), the action of 𝒢 on M, and power-invariant functionals and models are those of EntropyProfilesAndGaussianModelsPartII 3.1, 5.1, 8.5, 9.1, 11.3 and 11.4. They live on the mixed alphabet, and in Layers 4–6 Q is "finitely supported filtration", which satisfies the closure conditions (EntropyProfilesAndGaussianModels 8.5). The letter 𝔐 denotes a model; P is probability.
 - **Gaussian quantities.** Z is a standard normal variable (Mathlib `ProbabilityTheory.gaussianReal` 0 1), and G(d, ϑ) = E max(dZ − ϑ, 0). For x = zero, ‖x‖ = 0 and P(‖x‖Z ≥ β) = 1_(β≤0). Witness: G(1, 0) = 1/√(2π) ≈ 0.399 and G(0, ϑ) = max(−ϑ, 0).
 - **Sums over primes.** A sum Σ_ℓ over all primes of terms in [0, ∞] is the supremum of its finite partial sums (Mathlib `ENNReal.tsum_eq_iSup_sum`).
-- **Lean.** The Lean names below are those of the file Suggested.lean of this folder, which states the headline theorems; the definitions of the supplier roadmaps that they need are restated there with the bodies of those roadmaps' companion files.
+- **Lean.** The Lean names below are those of the file Suggested.lean of this folder, which states the headline theorems; the definitions of the supplier roadmaps that they need are restated there, with the body of a supplier's companion file where one declares them. Lattice words and dense generation (RealisationOfMatrixRankFunctionals 2.1, 3.4), the scaling flow on one-coordinate subspaces and morphisms of closed systems (RealisationOfMatrixRankFunctionalsPartII, Conventions and 3.1), and closed realisations (EntropyProfilesAndGaussianModelsPartII 6.4) are stated by those roadmaps in prose only, so they have no companion definition, and the file formalises them from that prose.
 - **Partial objects.** Least closed upper bounds, greatest closed lower bounds, saturations, asymptotic steps and local data are asserted to exist, and to be unique where they are, under the hypotheses stated. A formalisation may give junk values outside them, and no statement depends on such values.
 - **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of the supplier roadmaps and earlier sections. The longest are the cube argument of 4.2 and the assembly of 6.3; each names its steps.
 - **Generality.** Layer 1 holds in closed systems over every commutative ring, and Layer 2 for finite-mass and closed systems over every commutative ring A, M possibly over an A-algebra read over A, the source's case being A = ℤ with M over ℚ. Layer 3 holds for every column functional with the column axioms and pair. Layers 4–6 hold for every represented Gaussian model with (normal) for all pairs, and every column functional f below J with bounded defect; the prime-defect functionals Δ_ℓ and J itself are the instances.
@@ -91,7 +91,7 @@ Route:
 - *Saturation is needed for images.* In a closed system with the scalar condition at a prime ℓ, such as those of 5.1(c), ℓ·o = scale_1(o) is not pure: N(φ) = max(φ − 1, 0) is not linear. Its saturation is o, since rate(scale_1(o)) = rate(o) = 1 (LatticeSystemsWithRealScalingAndPlaces 5.2(d), 5.4(a)), so the map of (d) needs the saturation, and (d) gives lr(o ∩ ker ℓ) = lr(o) − lr(sat(ℓ·o)) = 0; o ∩ ker ℓ, pure of local rank 0, is 0 (5.3(e) there).
 - *The join is a saturation, not a sum.* In such a system, in two coordinates, let S = o ⊕ 0 and S′ the image of o under the column (1, ℓ). Both are pure (S′ because scale_t commutes with integer images, LatticeSystemsWithRealScalingAndPlaces 4.4(b)), of local rank 1 (for S′ by 5.3(b) and the rank–nullity of 5.2(c) there, the column being injective), and S ∩ S′ = 0 because o ∩ ker ℓ = 0. Their sum o ⊕ ℓ·o = o ⊕ scale_1(o) has N(φ) = φ + max(φ − 1, 0), so it is not pure, and its local rank is 1. Their join in 𝒫_T(2) is its saturation o², of local rank 2, and modularity reads 2 + 0 = 1 + 1, which the sum, with 1 + 0, would violate.
 
-(AAC26, LSD/SubCarrier.lean, for (a), (b) and (d).) The truncation identity (c) and the action (e) are this roadmap's. This section belongs with LatticeSystemsWithRealScalingAndPlaces Layer 5; it is stated here in a section of its own.
+(AAC26, LSD/SubCarrier.lean, for (a), (b) and (d), in closed systems over ℤ.) The truncation identity (c) and the action (e) are this roadmap's. This section belongs with LatticeSystemsWithRealScalingAndPlaces Layer 5; it is stated here in a section of its own.
 
 ### 1.3 The lattice of a decreasing family of pure subspaces
 
@@ -120,7 +120,7 @@ Route:
 - *Integrability is needed.* For ι nonempty, the constant family o^ι has no closed upper bound: such a bound V would contain every shift_β(o^ι), while rel(V, o^ι) < ∞ (LatticeSystemsWithRealScalingAndPlaces 4.3(c)) and rel(shift_β(o^ι), o^ι) = β·card ι.
 - *A window.* With Y_β = o^ι for β ≤ c and a ≤ c, N_a(c) = scale_(−c)(o^ι) and a·card ι + (c − a)·card ι = c·card ι.
 
-(AAC26, SRI/AlgebraMapIff.lean, for (a) and (b).) The monotonicity and translation (c) are this roadmap's. This section belongs with LatticeSystemsWithRealScalingAndPlaces Layer 11, of which it is the form in ι coordinates for families of pure subspaces given directly; it is stated here in a section of its own.
+(AAC26, SRI/AlgebraMapIff.lean, for (a) and (b), in closed systems over ℤ.) The monotonicity and translation (c) are this roadmap's. This section belongs with LatticeSystemsWithRealScalingAndPlaces Layer 11, of which it is the form in ι coordinates for families of pure subspaces given directly; it is stated here in a section of its own.
 
 ### Examples
 
@@ -128,7 +128,7 @@ The finite-length systems, whose pure subspaces are the submodule lattices with 
 
 ### Dependencies
 
-1.1 uses ContinuousRankLatticesAndFiltrations 1.1–1.3. 1.2 uses 1.1 and LatticeSystemsWithRealScalingAndPlaces Layers 4–5 and 8.1. 1.3 uses 1.2 and LatticeSystemsWithRealScalingAndPlaces 3.2, 4.3 and 4.4.
+1.1 uses ContinuousRankLatticesAndFiltrations §§1.1–1.3. 1.2 uses 1.1, LatticeSystemsWithRealScalingAndPlaces §§4.2, 4.3, 5.1–5.4 and 8.1, and ContinuousRankLatticesAndFiltrations §§1.1 and 10.1. 1.3 uses 1.2, LatticeSystemsWithRealScalingAndPlaces §§3.2, 4.3, 4.4 and 5.3, and ContinuousRankLatticesAndFiltrations §1.3.
 
 ## Layer 2: Saturated realisations
 
@@ -253,7 +253,7 @@ The finite-length realisation V ↦ [V on (−∞, 0]] of the submodules of E^ι
 
 ### Dependencies
 
-2.1 uses 1.2. 2.2 uses 1.1, 1.2, 2.1, ContinuousRankLatticesAndFiltrations 9.4 and RealisationOfMatrixRankFunctionals 2.3, 3.1. 2.3 uses 1.1, 1.2, 2.1, 2.2 and LatticeSystemsWithRealScalingAndPlaces 8.1. 2.4 uses LatticeSystemsWithRealScalingAndPlaces 1.5, 2.4 and 11.1–11.3.
+2.1 uses 1.2, LatticeSystemsWithRealScalingAndPlaces §§5.3 and 5.4, and ContinuousRankLatticesAndFiltrations §§10.1–10.3. 2.2 uses 1.1, 1.2, 2.1, ContinuousRankLatticesAndFiltrations §§9.4 and 10.2, RealisationOfMatrixRankFunctionals §§1.3, 2.3 and 3.1, and LatticeSystemsWithRealScalingAndPlaces §§4.1, 5.3 and 5.4. 2.3 uses 1.1, 1.2, 2.1, 2.2, ContinuousRankLatticesAndFiltrations §§9.3 and 12.1, and LatticeSystemsWithRealScalingAndPlaces §8.1. 2.4 uses LatticeSystemsWithRealScalingAndPlaces §§1.5, 2.4, 3.2 and 11.1–11.3, and ContinuousRankLatticesAndFiltrations §§3.1 and 4.3.
 
 ## Layer 3: Asymptotic steps of a closed realisation
 
@@ -382,7 +382,7 @@ The ℚ system as the closed realisation of J for Q = {zero}, where every A_β(z
 
 ### Dependencies
 
-3.1 uses LatticeSystemsWithRealScalingAndPlaces 1.4, 3.2, 3.4 and EntropyProfilesAndGaussianModelsPartII 6.4. 3.2 uses 3.1 and LatticeSystemsWithRealScalingAndPlaces 2.1, 2.2, 5.1, 5.3. 3.3 uses 1.3, 3.1, 3.2 and RealisationOfMatrixRankFunctionalsPartII 6.4. 3.4 uses 1.2, 1.3, 3.2, 3.3. 3.5 uses 3.2 and RealisationOfMatrixRankFunctionalsPartII 2.2.
+3.1 uses LatticeSystemsWithRealScalingAndPlaces §§1.2, 1.4, 3.2, 3.4 and 4.4, EntropyProfilesAndGaussianModels §§5.3, 5.5, 8.1, 8.3 and 8.6, and EntropyProfilesAndGaussianModelsPartII §6.4. 3.2 uses 3.1, LatticeSystemsWithRealScalingAndPlaces §§2.1, 2.2, 4.4, 5.1 and 5.3, EntropyProfilesAndGaussianModels §§5.3 and 5.5, and ContinuousRankLatticesAndFiltrations §10.1. 3.3 uses 1.3, 3.1, 3.2, LatticeSystemsWithRealScalingAndPlaces §§3.2 and 8.1, EntropyProfilesAndGaussianModels §4.5, and RealisationOfMatrixRankFunctionalsPartII §6.4. 3.4 uses 1.2, 1.3, 3.2, 3.3, LatticeSystemsWithRealScalingAndPlaces §§4.1, 4.3, 5.2 and 5.3, ContinuousRankLatticesAndFiltrations §10.1, and EntropyProfilesAndGaussianModels §8.1. 3.5 uses 3.2, RealisationOfMatrixRankFunctionalsPartII §2.2, RealisationOfMatrixRankFunctionals §2.2, LatticeSystemsWithRealScalingAndPlaces §4.3, and EntropyProfilesAndGaussianModelsPartII §6.4.
 
 ## Layer 4: Functionals below J at a normal represented model
 
@@ -456,7 +456,7 @@ Route:
 - *For Δ_ℓ.* The defect of Δ_ℓ on two-column tests is 0, below the bound log 2/log ℓ of 4.1(c).
 - *The cube at k = 1.* q = 1 and the inequality is the equality 2d(U(x), U(x′))² = 2d(U(x), U(x′))², which carries no information; the information comes from k → ∞.
 
-(AAC26, CLM/DetGtFromBlocks.lean, CLM/InrBoundEqStep.lean, CLM/AevalEqRange.lean, CLM/LimConstAddLe.lean, CG/DistLePow.lean.) The source proves this for the prime functionals of a power-invariant model, through the bound log 2/log ℓ on two-column tests.
+(AAC26, CLM/DetGtFromBlocks.lean, CLM/InrBoundEqStep.lean, CLM/LimConstAddLe.lean, CG/DistLePow.lean.) The source proves this for the prime functionals of a power-invariant model, through the bound log 2/log ℓ on two-column tests.
 
 ### 4.3 Integrated saturated local ranks
 
@@ -533,7 +533,7 @@ The prime functionals Δ_ℓ of a power-invariant model, whose defect on (1 ℓ^
 
 ### Dependencies
 
-4.1 uses EntropyProfilesAndGaussianModels Layer 8 and EntropyProfilesAndGaussianModelsPartII 6.4, 9.1 and 11.4. 4.2 uses 3.1, 4.1 and ContinuousRankLatticesAndFiltrationsPartII 5.1. 4.3 uses 3.4, 3.5, 4.1 and 4.2. 4.4 uses 4.3, EntropyProfilesAndGaussianModels 9.1–9.2 and LatticeSystemsWithRealScalingAndPlaces 5.2, 5.4. 4.5 uses 3.5 and 4.2.
+4.1 uses EntropyProfilesAndGaussianModels §§8.1–8.5, EntropyProfilesAndGaussianModelsPartII §§5.1, 6.4, 9.1 and 11.4, and RealisationOfMatrixRankFunctionalsPartII §6.3. 4.2 uses 3.1, 4.1, EntropyProfilesAndGaussianModels §§4.7, 7.1, 7.3, 8.3, 8.4 and 10.2, EntropyProfilesAndGaussianModelsPartII §§8.1 and 9.1, ContinuousRankLatticesAndFiltrationsPartII §5.1, and LatticeSystemsWithRealScalingAndPlaces §§2.2 and 3.4. 4.3 uses 3.4, 3.5, 4.1, 4.2, and LatticeSystemsWithRealScalingAndPlaces §§5.2 and 5.4. 4.4 uses 1.2, 3.2, 4.3, EntropyProfilesAndGaussianModels §§9.1 and 9.2, EntropyProfilesAndGaussianModelsPartII §§8.1 and 9.1, and LatticeSystemsWithRealScalingAndPlaces §§5.2 and 5.4. 4.5 uses 3.5, 4.2, EntropyProfilesAndGaussianModels §4.6, and EntropyProfilesAndGaussianModelsPartII §§11.3 and 11.4.
 
 ## Layer 5: Local data
 
@@ -550,13 +550,13 @@ Define local data of f as a quadruple (T, U, a, r):
 Prove:
 
 - (a) Local data of f exist. For a given closed realisation (T, U), a and r are unique, and any two local data of f are isomorphic by a unique isomorphism of closed systems (RealisationOfMatrixRankFunctionalsPartII 3.1) matching U, a and r.
-- (b) a_g(r(S)) = r(φ_g(S)) for every g ∈ 𝒢 and S ∈ Sub_M(ι), with φ the action of 𝒢 on M (EntropyProfilesAndGaussianModelsPartII 8.5).
+- (b) a_g(r(S)) = r(φ_g(S)) for every g ∈ 𝒢 and S ∈ Sub_M(ι), for every action φ of 𝒢 on M by rank-preserving morphisms with φ_g((F x)_b) = (F(g·x))_b for finitely supported x, such as the action of EntropyProfilesAndGaussianModelsPartII 8.5.
 - (c) For f = Δ_ℓ, T satisfies the scalar condition at ℓ; for f = J, it satisfies the trivial scalar condition.
 - (d) U(x) = n(F x) for the one-coordinate part of r (2.4, 1.3), and d(U(x), U(x′)) = d(F x, F x′) for finitely supported x, x′.
 
 The local data of 𝔐 at a prime ℓ are the local data of Δ_ℓ; their unit lattice is written o_ℓ and their relative size rel_ℓ.
 
-Lean: `Alphabet.IsLocalData`, with a an action by automorphisms of closed systems (RealisationOfMatrixRankFunctionalsPartII 3.1, 6.4); `Alphabet.IsNormalRepresentedModel.existsUnique_isLocalData`, for the existence of a and r on every closed realisation (T, U) of f and their uniqueness.
+Lean: `Alphabet.IsLocalData`, with a an action by automorphisms of closed systems (RealisationOfMatrixRankFunctionalsPartII 3.1, 6.4); `Alphabet.IsNormalRepresentedModel.existsUnique_isLocalData`, for the existence of a and r on every closed realisation (T, U) of f and their uniqueness; `Alphabet.IsLocalData.act_apply_eq_apply_action`, for (b).
 
 Route:
 
@@ -565,11 +565,11 @@ Route:
   - (g2): each A_b(x) is pure (3.2(b)), and (F zero)_0 = W, A_0(zero) = o;
   - (g3) is 4.4.
   Isomorphisms carry closed realisations, actions and saturated realisations to their images, and the uniqueness clauses force the matching.
-- (b) 2.3 with Γ = 𝒢 and 𝒰 the steps, whose generated family is dense: a_g(r((F x)_b)) = a_g(A_b(x)) = A_b(g·x) (3.3(b)) = r((F(g·x))_b) = r(φ_g((F x)_b)) (8.5 there).
+- (b) 2.3 with Γ = 𝒢 and 𝒰 the steps, whose generated family is dense: a_g(r((F x)_b)) = a_g(A_b(x)) = A_b(g·x) (3.3(b)) = r((F(g·x))_b) = r(φ_g((F x)_b)), by the hypothesis on φ.
 - (c) Δ_ℓ has the prime law at ℓ, so RealisationOfMatrixRankFunctionalsPartII 7.2(b) applies; J satisfies unit, so EntropyProfilesAndGaussianModelsPartII 6.5(c) applies.
 - (d) U(x) is the least closed upper bound of the scale_(−β)(A_β(x)) = scale_(−β)(r((F x)_β)) (3.3(a)), which is n(F x). The distances: 3.1(c) and 4.2 give d(U(x), U(x′))² = 2∫_0^∞ c_J(x, x′) = d(F x, F x′)² (8.1(c) there).
 
-*Needs:* 2.2, 2.3, 2.4, 3.1–3.3, 4.1, 4.2, 4.4; EntropyProfilesAndGaussianModelsPartII 6.5, 8.1, 8.5, 9.1; RealisationOfMatrixRankFunctionalsPartII 3.1, 6.3, 6.4, 7.2.
+*Needs:* 2.2, 2.3, 2.4, 3.1–3.3, 4.1, 4.2, 4.4; EntropyProfilesAndGaussianModelsPartII §§6.5, 8.1, 8.5 and 9.1; RealisationOfMatrixRankFunctionalsPartII §§3.1, 6.3, 6.4 and 7.2; ContinuousRankLatticesAndFiltrations §12.1.
 
 **Checks.**
 
@@ -632,7 +632,7 @@ The local data of J, in a closed system with the trivial scalar condition, where
 
 ### Dependencies
 
-5.1 uses 2.2–2.4, 3.1–3.3, 4.1, 4.2 and 4.4. 5.2 uses 1.3, 2.1, 3.3 and 5.1. 5.3 uses 2.4, 3.2, 4.2 and 5.1.
+5.1 uses 2.2–2.4, 3.1–3.3, 4.1, 4.2, 4.4, EntropyProfilesAndGaussianModelsPartII §§6.5, 8.1, 8.5 and 9.1, RealisationOfMatrixRankFunctionalsPartII §§3.1, 6.3, 6.4 and 7.2, and ContinuousRankLatticesAndFiltrations §12.1. 5.2 uses 1.3, 2.1, 3.3, 5.1, EntropyProfilesAndGaussianModels §§9.1 and 9.2, and LatticeSystemsWithRealScalingAndPlaces §§3.2 and 4.1. 5.3 uses 2.4, 3.2, 4.2, 5.1, EntropyProfilesAndGaussianModels §9.2, EntropyProfilesAndGaussianModelsPartII §8.1, LatticeSystemsWithRealScalingAndPlaces §§4.3 and 11.3, and ContinuousRankLatticesAndFiltrations §10.1.
 
 ## Layer 6: The prime defect bound
 
@@ -655,7 +655,7 @@ Route:
 - *n = 1* is the one-step identity: with B = P_0 + scale_ϑ(P_1) both sides equal rel(P_1, trunc_ϑ(P_0 + V_0)).
 - *A computed case.* In the ℚ system in one coordinate, P_0 = P_1 = 0, P_2 = o, V_0 = V_1 = 0 and B = scale_(2ϑ)(o): the left side is rel(o, scale_ϑ(o)) = ϑ, L = scale_(3ϑ)(o), and rel(B, L) = ϑ.
 
-(AAC26, SRI/Low.lean.)
+(AAC26, SRI/Low.lean, in closed systems over ℤ.) The statement over a commutative ring R is this roadmap's, by the same route.
 
 ### 6.2 Shares of a shift subgradient
 
@@ -674,7 +674,7 @@ Route: raise β_k by δ to β′. Then sh_k·δ ≤ icr(v, y, β′) − icr(v, 
 
 - *One column.* v = (1), y = const_0: icr(β′) = β′, so sh = 1. With c = β, g(a) = 1_(a≤β) and any δ > 0, (h1) holds since D_a = W for a ≤ β, (h2) holds with equality, and the bound is g(β − δ) = 1 = sh.
 
-(AAC26, SRI/IntervalIntegralHanti.lean.) This section belongs with EntropyProfilesAndGaussianModels Layer 9; it is stated here in a section of its own.
+(AAC26, SRI/IntervalIntegralHanti.lean, for systems over a field.) The statement over a commutative ring R is this roadmap's, by the same route, which uses only the monotonicity of rank and an integral inequality. This section belongs with EntropyProfilesAndGaussianModels Layer 9; it is stated here in a section of its own.
 
 ### 6.3 The prime defect bound
 
@@ -715,7 +715,7 @@ One step subspace and v = (q), where the bound is sharp up to the binary entropy
 
 ### Dependencies
 
-6.1 uses LatticeSystemsWithRealScalingAndPlaces 4.4 and ContinuousRankLatticesAndFiltrations 10.1. 6.2 uses EntropyProfilesAndGaussianModels 9.1–9.2. 6.3 uses 3.2, 5.1, 5.2, 6.1, 6.2 and EntropyProfilesAndGaussianModels 8.2, 8.4.
+6.1 uses LatticeSystemsWithRealScalingAndPlaces §§4.1, 4.4 and 5.3, and ContinuousRankLatticesAndFiltrations §10.1. 6.2 uses EntropyProfilesAndGaussianModels §§8.2, 9.1 and 9.2, and ContinuousRankLatticesAndFiltrations §10.2. 6.3 uses 3.2, 5.1, 5.2, 6.1, 6.2, EntropyProfilesAndGaussianModels §§8.2, 8.4, 9.1 and 9.2, EntropyProfilesAndGaussianModelsPartII §8.1, RealisationOfMatrixRankFunctionalsPartII §1.1, LatticeSystemsWithRealScalingAndPlaces §§4.3 and 4.4, and ContinuousRankLatticesAndFiltrations §10.2.
 
 ## Downstream consumers
 
@@ -788,9 +788,9 @@ No pinned Tau Ceti declaration states any target here: it has no closed systems,
 
 - 1.1–1.3: real-valued lattices, rel, rd, its completeness, directed least upper bounds and the joint Lipschitz inequality; used in 1.1 and 1.3.
 - 3.1, 4.3: L² filtrations and their first moments; used in 2.4.
-- 9.2–9.4: column images, morphisms, generated families and their normal form; used in 2.2 and 2.3.
+- 9.2–9.4: column images, morphisms, generated families and their normal form; used in 2.2 and 2.3, and 9.3 in 5.1(b).
 - 10.1–10.3: measured and finite-mass systems, rank–nullity, the lattices Sub_M(ι); used in Layers 2, 5 and 6.
-- 12.1: rank-preserving morphisms and actions; used in 2.3.
+- 12.1: rank-preserving morphisms and actions; used in 2.3 and 5.1(b).
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrationsPartII
 

@@ -27,11 +27,12 @@ Every headline theorem of the README is statable at the pins and is stated here:
 * existence and uniqueness of a saturated realisation from generators (2.2(a)):
   `existsUnique_isSaturatedRealisation`;
 * local data: asymptotic steps (3.2), two-column tests at a normal represented model (4.2), the
-  saturated realisation of the local data and its uniqueness (5.1(a)), and two step subspaces
-  (5.3): `Alphabet.IsColumnRealisation.exists_isAsymptoticStep`,
+  saturated realisation of the local data and its uniqueness (5.1(a)), its commuting with the
+  renaming group (5.1(b)), and two step subspaces (5.3):
+  `Alphabet.IsColumnRealisation.exists_isAsymptoticStep`,
   `Alphabet.IsNormalRepresentedModel.apply_twoColumn_eq`,
-  `Alphabet.IsNormalRepresentedModel.existsUnique_isLocalData` and
-  `Alphabet.IsLocalData.apply_sup_step`;
+  `Alphabet.IsNormalRepresentedModel.existsUnique_isLocalData`,
+  `Alphabet.IsLocalData.act_apply_eq_apply_action` and `Alphabet.IsLocalData.apply_sup_step`;
 * the prime defect bound (6.3(b)):
   `Alphabet.IsNormalRepresentedModel.exists_sum_log_mul_rel_le_allocationEntropy`.
 
@@ -41,18 +42,26 @@ Conventions of the formal statements:
   matrix action, submodule systems, measured and finite-mass systems, generated families and rank
   density are those of ContinuousRankLatticesAndFiltrations (1.1, 3.1, 5.1, Conventions, 9.1, 9.4,
   10.1, 12.5); sup-convolution, constant filtrations and dilations those of
-  ContinuousRankLatticesAndFiltrations 3.2, 3.3 and 7.1; column spans that of
-  RealisationOfMatrixRankFunctionals 1.3; lattice and closed systems, purity, local rank and rate
-  those of LatticeSystemsWithRealScalingAndPlaces (3.1, 4.1, 4.2); coordinate alphabets, paths,
-  column functionals, the axiom packages, row allocations, representing pairs and represented
-  Gaussian models those of EntropyProfilesAndGaussianModels (1.1–9.1) and
+  ContinuousRankLatticesAndFiltrations 3.2, 3.3 and 7.1; morphisms of submodule systems and
+  rank-preserving actions those of ContinuousRankLatticesAndFiltrations 9.3 and 12.1; column spans
+  that of RealisationOfMatrixRankFunctionals 1.3; lattice and closed systems, purity, local rank
+  and rate those of LatticeSystemsWithRealScalingAndPlaces (3.1, 4.1, 4.2); coordinate alphabets,
+  paths, column functionals, the axiom packages, row allocations, representing pairs and
+  represented Gaussian models those of EntropyProfilesAndGaussianModels (1.1–9.1) and
   EntropyProfilesAndGaussianModelsPartII (3.1, 9.1); lattice words and dense generation those of
   RealisationOfMatrixRankFunctionals (2.1, 3.4); morphisms of closed systems that of
   RealisationOfMatrixRankFunctionalsPartII 3.1; and closed realisations of a column functional
-  that of EntropyProfilesAndGaussianModelsPartII 6.4. Their definitions are restated here with the
-  same bodies as in those roadmaps' companion files (the last four from the companion files of
-  EntropyProfilesAndGaussianModelsPartII and RealisationOfMatrixRankFunctionalsPartII), since this
-  file cannot import another roadmap.
+  that of EntropyProfilesAndGaussianModelsPartII 6.4. They are restated here, since this file
+  cannot import another roadmap. Those that a supplier's companion file declares keep its body:
+  the companion file of the roadmap that states them, or that of
+  EntropyProfilesAndGaussianModelsPartII, which formalises several of its suppliers' prose notions
+  (`IsRankPreservingAction` among them). Seven are stated by their suppliers in prose only, have no
+  companion definition to agree with, and are formalised here from that prose: `LatticeWord` and
+  `LatticeWord.wordValue` (RealisationOfMatrixRankFunctionals 2.1), `IsDenselyGenerating`
+  (RealisationOfMatrixRankFunctionals 3.4), `oneCoordScale`
+  (RealisationOfMatrixRankFunctionalsPartII, Conventions), `IsClosedSystemHom` and
+  `IsClosedSystemIso` (RealisationOfMatrixRankFunctionalsPartII 3.1), and
+  `Alphabet.IsColumnRealisation` (EntropyProfilesAndGaussianModelsPartII 6.4).
 * The pure subspaces in `ι` coordinates are a subtype of the submodules of `W^ι`. Their joins are
   saturations of sums, not sums, so the lattice of README 1.2 is stated through a bounded lattice
   `P` with an order isomorphism onto the pure subspaces; the order fixes the lattice structure.
@@ -233,6 +242,37 @@ def IsRankDense {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W] [Module 
     (𝒰 : Set (Submodule R W)) : Prop :=
   ∀ (ι : Type) [Finite ι], ∀ S ∈ D ι, ∀ ε : ℝ≥0∞, 0 < ε →
     ∃ T ∈ generatedFamily 𝒰 ι, rel ι S T + rel ι T S < ε
+
+/-- ContinuousRankLatticesAndFiltrations 9.3: a family of maps `φ ι` from submodules of `W^ι` to
+submodules of `W'^ι` is a morphism of the submodule systems `D → D'` if it maps distinguished
+subspaces to distinguished subspaces, is a bounded-lattice homomorphism on them, and commutes with
+images and preimages under matrices. -/
+structure IsSystemHom {R : Type u} {W : Type v} {W' : Type*} [CommRing R] [AddCommGroup W]
+    [Module R W] [AddCommGroup W'] [Module R W'] (D : (ι : Type) → Set (Submodule R (ι → W)))
+    (D' : (ι : Type) → Set (Submodule R (ι → W')))
+    (φ : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W')) : Prop where
+  mapsTo : ∀ {ι : Type} [Finite ι] {A}, A ∈ D ι → φ ι A ∈ D' ι
+  map_bot : ∀ (ι : Type) [Finite ι], φ ι ⊥ = ⊥
+  map_top : ∀ (ι : Type) [Finite ι], φ ι ⊤ = ⊤
+  map_inf : ∀ {ι : Type} [Finite ι] {A B}, A ∈ D ι → B ∈ D ι → φ ι (A ⊓ B) = φ ι A ⊓ φ ι B
+  map_sup : ∀ {ι : Type} [Finite ι] {A B}, A ∈ D ι → B ∈ D ι → φ ι (A ⊔ B) = φ ι A ⊔ φ ι B
+  map_image : ∀ {ι κ : Type} [Fintype ι] [Finite κ] (t : Matrix κ ι R) {A},
+    A ∈ D ι → φ κ (A.map (matrixAct t)) = (φ ι A).map (matrixAct t)
+  map_preimage : ∀ {ι κ : Type} [Fintype ι] [Finite κ] (t : Matrix κ ι R) {B},
+    B ∈ D κ → φ ι (B.comap (matrixAct t)) = (φ κ B).comap (matrixAct t)
+
+/-- ContinuousRankLatticesAndFiltrations 12.1: an action of the group `{g | P g}` on a finite-mass
+system by rank-preserving morphisms: each `φ g` is a morphism of the system to itself that
+preserves rank, `φ 1` is the identity and `φ (g h) = φ g ∘ φ h` on distinguished subspaces. -/
+structure IsRankPreservingAction {G : Type*} [Group G] (P : G → Prop) {R : Type u} {W : Type v}
+    [CommRing R] [AddCommGroup W] [Module R W] (D : (ι : Type) → Set (Submodule R (ι → W)))
+    (rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞)
+    (φ : G → (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W)) : Prop where
+  isSystemHom : ∀ g, P g → IsSystemHom D D (φ g)
+  rel_bot_eq : ∀ g, P g → ∀ (ι : Type) [Finite ι], ∀ S ∈ D ι, rel ι (φ g ι S) ⊥ = rel ι S ⊥
+  map_one : ∀ (ι : Type) [Finite ι], ∀ S ∈ D ι, φ 1 ι S = S
+  map_mul : ∀ g h, P g → P h → ∀ (ι : Type) [Finite ι], ∀ S ∈ D ι,
+    φ (g * h) ι S = φ g ι (φ h ι S)
 
 /-- LatticeSystemsWithRealScalingAndPlaces Conventions and ContinuousRankLatticesAndFiltrations 9.2:
 the power `o^ι = {x ∈ W^ι : x_i ∈ o for every i}` of a submodule `o` of `W`. -/
@@ -1149,6 +1189,41 @@ theorem Alphabet.IsNormalRepresentedModel.existsUnique_isLocalData
         (∀ g, Alphabet.mixed.IsFiniteRenaming g → ∀ (ι : Type) [Finite ι], ∀ S ∈ C ι,
           act' g ι S = act g ι S) ∧
         ∀ (ι : Type) [Finite ι], ∀ S ∈ DM ι, r' ι S = r ι S := by
+  sorry
+
+/-- README 5.1(b): in the setting of README 5.1, let `(T, U, a, r)` be local data of `f` and `φ` an
+action of the renaming group `𝒢` on `M` by rank-preserving morphisms that moves the steps as
+`φ_g((F x)_b) = (F(g·x))_b` for finitely supported `x`, such as the action of
+EntropyProfilesAndGaussianModelsPartII 8.5. Then the saturated realisation commutes with the
+renaming group: `a_g(r(S)) = r(φ_g(S))` for every `g ∈ 𝒢` and every distinguished `S` in every
+finite set of coordinates. -/
+theorem Alphabet.IsLocalData.act_apply_eq_apply_action {J : Alphabet.mixed.ColumnMap}
+    {Δ : ℕ → Alphabet.mixed.ColumnMap} {V : Type v} [AddCommGroup V] [Module ℚ V]
+    {DM : (ι : Type) → Set (Submodule ℚ (ι → V))}
+    {relM : (ι : Type) → Submodule ℚ (ι → V) → Submodule ℚ (ι → V) → ℝ≥0∞} {𝔏 : Type*}
+    [CompleteLattice 𝔏] {e : 𝔏 ≃o DistOneCoord DM}
+    {F : (ℝ → Setoid Alphabet.mixed.Space) → ℝ → 𝔏}
+    (hP : Alphabet.mixed.IsNormalRepresentedModel J Δ DM relM e F) {f : Alphabet.mixed.ColumnMap}
+    (hf : Alphabet.mixed.IsDominatedWithBoundedDefect Alphabet.mixed.IsFinitelySupported J f)
+    {W : Type w} [AddCommGroup W] {D : (ι : Type) → Set (Submodule ℤ (ι → W))}
+    {rel : (ι : Type) → Submodule ℤ (ι → W) → Submodule ℤ (ι → W) → ℝ≥0∞}
+    {o : Submodule ℤ W} {L : (ι : Type) → Set (Submodule ℤ (ι → W))}
+    {shift : (ι : Type) → ℝ → Submodule ℤ (ι → W) → Submodule ℤ (ι → W)}
+    {C : (ι : Type) → Set (Submodule ℤ (ι → W))}
+    {scale : (ι : Type) → ℝ → Submodule ℤ (ι → W) → Submodule ℤ (ι → W)}
+    {U : (ℝ → Setoid Alphabet.mixed.Space) → Submodule ℤ W}
+    {act : Equiv.Perm Alphabet.mixed.Space → (ι : Type) → Submodule ℤ (ι → W) →
+      Submodule ℤ (ι → W)} {r : (ι : Type) → Submodule ℚ (ι → V) → Submodule ℤ (ι → W)}
+    (hloc : Alphabet.mixed.IsLocalData DM relM e F f D rel o L shift C scale U act r)
+    {φ : Equiv.Perm Alphabet.mixed.Space → (ι : Type) → Submodule ℚ (ι → V) →
+      Submodule ℚ (ι → V)}
+    (hφ : IsRankPreservingAction Alphabet.mixed.IsFiniteRenaming DM relM φ)
+    (hstep : ∀ g x b, Alphabet.mixed.IsFiniteRenaming g → Alphabet.mixed.IsFinitelySupported x →
+      φ g Unit (coordPower (e (F x b) : Submodule ℚ V) Unit) =
+        coordPower (e (F (Alphabet.mixed.pathTransport g x) b) : Submodule ℚ V) Unit)
+    {g : Equiv.Perm Alphabet.mixed.Space} (hg : Alphabet.mixed.IsFiniteRenaming g) (ι : Type)
+    [Finite ι] {S : Submodule ℚ (ι → V)} (hS : S ∈ DM ι) :
+    act g ι (r ι S) = r ι (φ g ι S) := by
   sorry
 
 /-- README 5.3: in the setting of README 5.1, for local data `(T, U, a, r)` of `f`, finitely
