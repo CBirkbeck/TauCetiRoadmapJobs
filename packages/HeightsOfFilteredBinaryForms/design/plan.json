@@ -1,0 +1,2019 @@
+{
+ "roadmap": "HeightsOfFilteredBinaryForms",
+ "title": "Heights of filtered binary forms",
+ "parent": null,
+ "summary": "Binary forms with coefficients in the module of a finite-mass system over a field: local coefficients, interpolation at distinct points, saturated families with fibres, rank, degree, jets, saturations and Frobenius pullbacks; data at finitely many points with filtered vanishing conditions, their sections, hull families and the saturated filtration h_E with its fibres, dependence on the data, monotonicity and equivariance; jet pairings at every filtration, the generic pairing, the defect and the slope inequality for data at points with the distance bound, superadditivity and the few-point formulas; Frobenius limits of placed filtrations over infinite perfect fields of characteristic p; and, over an arithmetic Gaussian geometry with an Arakelov degree, the master inequality for the degrees of sections with error 2 sum R (e - 1) log(2H) + 3 lambda(e + 4 sum R), the bounds with the constant 90 and the rank jumps of sections under reduction.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Binary forms with coefficients in a submodule system",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "construction",
+     "name": "FilteredBinaryForm.formMatrices",
+     "statement": "Form_e = W^e read as W-valued binary forms of degree e - 1; multiplication by K-valued forms, substitution f -> f o gamma and evaluation ev_p are K-matrices with u(vf) = (uv)f, (f o gamma) o delta = f o (gamma delta), ev_p(uf) = u(p) ev_p f, ev_(cp) = c^(e-1) ev_p, ev_p(f o gamma) = ev_(gamma p) f; multiplication by u != 0 is injective and rank-preserving; for W = K these are homogeneous polynomials with linearSubst.",
+     "hypotheses": [
+      "K a field",
+      "M a finite-mass system over K with module W"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/Frobenius.lean (matrices), SF/TendstoCofinite.lean (evaluation)"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "mathlib:MvPolynomial.IsHomogeneous",
+      "mathlib:Polynomial.homogenize",
+      "tauceti:MvPolynomial.linearSubst",
+      "tauceti:Polynomial.homogSubst",
+      "tauceti:Polynomial.homogSubst_mul_matrix"
+     ],
+     "api": [
+      {
+       "name": "mul_mul",
+       "role": "multiplication",
+       "statement": "u (v f) = (u v) f, 1 f = f"
+      },
+      {
+       "name": "subst_subst",
+       "role": "right action",
+       "statement": "(f o gamma) o delta = f o (gamma delta)"
+      },
+      {
+       "name": "eval_subst",
+       "role": "evaluation",
+       "statement": "ev_p(f o gamma) = ev_(gamma p)(f)"
+      },
+      {
+       "name": "rank_mul",
+       "role": "rank",
+       "statement": "rank(u A) = rank A for u != 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "orderOfComposition",
+       "kind": "non-example",
+       "statement": "e = 2, f = X, gamma = [[1,1],[0,1]], delta = [[1,0],[1,1]]: (f o gamma) o delta = 2X + Y = f o (gamma delta) != f o (delta gamma) = X + Y"
+      },
+      {
+       "name": "evalScaling",
+       "kind": "computation",
+       "statement": "ev_(2p) = 2^(e-1) ev_p on Form_e"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.localCoeff",
+     "statement": "Local coefficients c^g_j at invertible g (f = sum c_j lambda_g^j lambda'_g^(e-1-j)), jets jet^g_q, local-condition subspaces LC_g(X)(e) for increasing X; ev_(P_g) = (det g)^(e-1) c_0; vanishing of the first m coefficients iff divisibility by lambda_g^m; proportional first rows give the same LC; closure under linear forms and division by l with l(P_g) != 0; raising the order multiplies by lambda_g.",
+     "hypotheses": [
+      "g invertible 2x2 over K",
+      "X increasing in Sub(1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/FreeAlgebraLePow2.lean, SF/Frobenius.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "mathlib:Matrix.det_fin_two"
+     ],
+     "api": [
+      {
+       "name": "localCoeff_lambda_mul",
+       "role": "shift",
+       "statement": "c_j(lambda_g f) = c_(j-1)(f), c_j(lambda'_g f) = c_j(f)"
+      },
+      {
+       "name": "localCondition_secondRow",
+       "role": "independence",
+       "statement": "LC_g(X) = LC_(g')(X) for proportional first rows and increasing X"
+      },
+      {
+       "name": "localCondition_div",
+       "role": "division",
+       "statement": "{f : l f in LC_g(X)(e+1)} = LC_g(X)(e) when l(P_g) != 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "increasingNeeded",
+       "kind": "non-example",
+       "statement": "W = K, X_0 = K, X_j = 0 (j>=1), g = 1, g' = [[1,0],[1,1]], e = 2: K Y != K (X + Y)"
+      },
+      {
+       "name": "divisionHypothesis",
+       "kind": "non-example",
+       "statement": "l = lambda_g, X_0 = 0, X_j = W: lambda_g 1 in LC(2), 1 not in LC(1)"
+      },
+      {
+       "name": "taylor",
+       "kind": "computation",
+       "statement": "g = [[1,-a],[0,1]], f = X^2 (e = 3): local coefficients a^2, 2a, 1"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.ker_eval_eq_mul",
+     "statement": "Exactness: K-matrices a, b, J, s with b a = 1, J s = 1, J a = 0, a b + s J = 1 give im a = ker J and J onto on powers of W; for p != 0 the kernel of ev_p on Form_(e+1) is l_p Form_e; l u = l' v for non-proportional l, l' iff (u, v) = (l' h, l h); rank A = rank ev_p(A) + rank{f : l_p f in A}.",
+     "hypotheses": [
+      "p != 0",
+      "l, l' non-proportional nonzero linear forms"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/TendstoCofinite.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [
+      {
+       "name": "rank_eq_eval_add",
+       "role": "rank-nullity",
+       "statement": "rank A = rank ev_p(A) + rank{f : l_p f in A}"
+      }
+     ],
+     "tests": [
+      {
+       "name": "splitSequence",
+       "kind": "computation",
+       "statement": "a = (1,1)^T, J = (1 -1), b = (1 0), s = (0,-1)^T: im a = diagonal = ker J on W^2"
+      },
+      {
+       "name": "zeroPoint",
+       "kind": "degenerate",
+       "statement": "ev_0 vanishes on Form_(e+1) for e >= 1, so p != 0 is needed"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.stackedJet_surjective",
+     "statement": "For invertible g_v with pairwise non-proportional first rows and q_v in N, the stacked jet map Form_(e+Q) -> prod_v W^(q_v) is onto with kernel V_q Form_e, V_q = prod lambda_v^(q_v); rank J^-1(prod Lambda_v) = e mass + sum rank Lambda_v.",
+     "hypotheses": [
+      "g_v invertible, first rows pairwise non-proportional",
+      "q_v in N",
+      "Lambda_v in Sub(q_v)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/ConstSubSub.lean, SF/SaturatedHull.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [
+      {
+       "name": "rank_preimage_stackedJet",
+       "role": "rank",
+       "statement": "rank J^-1(prod Lambda_v) = e mass + sum_v rank Lambda_v"
+      }
+     ],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "degenerate",
+       "statement": "k = 1, g = 1: J is truncation, kernel X^q Form_e"
+      },
+      {
+       "name": "zeroInfinity",
+       "kind": "computation",
+       "statement": "points 0 and infinity, q = (1,1): J f = (f_0, +-f_(e+1)), kernel X Y Form_e"
+      },
+      {
+       "name": "distinctNeeded",
+       "kind": "non-example",
+       "statement": "g_0 = g_1 = 1, q = (1,1): J f = (f_0, f_0) not onto, kernel of rank (e+1) mass"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Saturated families of forms",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.IsSaturatedFormFamily",
+     "statement": "A graded family b(e) in Sub(e) is saturated if {f : l f in b(e+1)} = b(e) for all e and nonzero linear l; saturated families are closed under linear forms and products of linear forms; const S, meets, images under morphisms and translates gamma.b are saturated; translation is a right action by order isomorphisms.",
+     "hypotheses": [
+      "K a field"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/GradedFamily.lean, SF/SaturatedFamily.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.3"
+     ],
+     "api": [
+      {
+       "name": "const",
+       "role": "constructor",
+       "statement": "const S (S^e in degree e) is saturated"
+      },
+      {
+       "name": "inf",
+       "role": "meet",
+       "statement": "b meet b' is saturated"
+      },
+      {
+       "name": "map",
+       "role": "morphism",
+       "statement": "phi(b) is saturated for a morphism phi"
+      },
+      {
+       "name": "translate",
+       "role": "action",
+       "statement": "gamma.b saturated; delta.(gamma.b) = (gamma delta).b"
+      }
+     ],
+     "tests": [
+      {
+       "name": "vanishingAtP",
+       "kind": "non-example",
+       "statement": "a(e) = l_p Form_(e-1) is closed under linear forms but not saturated"
+      },
+      {
+       "name": "realIrreducible",
+       "kind": "characterisation",
+       "statement": "over R, (X^2+Y^2) Form_(e-2) is saturated; over C it is not"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.formFibre",
+     "statement": "fibre_p(b) = join_e ev_p(b(e)), rank b = sup of increments, finite degree and degree(b) = sup(e rank b - rank b(e)); rank ev_p(b(e+1)) = rank b(e+1) - rank b(e); increments nondecreasing to rank b = rank fibre_p(b); e rank b - rank b(e) nondecreasing from 0; fibres depend on the point; const S has fibre S, rank rank S, degree 0; rho e - C <= rank b(e) <= rho e + C for large e gives rank b = rho; translates and rank-preserving images preserve rank and degree with transported fibres.",
+     "hypotheses": [
+      "b saturated",
+      "p != 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SaturatedFamily.lean, SF/SatTendstoAtTopCiSup.lean, SF/PullEqFam.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.1"
+     ],
+     "api": [
+      {
+       "name": "formFamilyRank",
+       "role": "definition",
+       "statement": "rank b = sup_e (rank b(e+1) - rank b(e))"
+      },
+      {
+       "name": "formFamilyDegree",
+       "role": "definition",
+       "statement": "degree(b) = sup_e (e rank b - rank b(e)) when bounded"
+      },
+      {
+       "name": "rank_fibre",
+       "role": "evaluation",
+       "statement": "rank fibre_p(b) = rank b"
+      },
+      {
+       "name": "fibre_translate",
+       "role": "equivariance",
+       "statement": "fibre_p(gamma.b) = fibre_(gamma p)(b)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "tautologicalLine",
+       "kind": "computation",
+       "statement": "b(e) = {(X u, Y u)} in K^2: rank 1, degree 1, fibre K p"
+      },
+      {
+       "name": "realDegreeTwo",
+       "kind": "computation",
+       "statement": "over R, (X^2+Y^2) Form: rank 1, degree 2, fibre R at every real point"
+      },
+      {
+       "name": "massOneFinite",
+       "kind": "characterisation",
+       "statement": "in the field system every saturated family has finite degree"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.formJets",
+     "statement": "jets^g_q(b) = join_e jet^g_q(b(e)); rank = q rank b; jets_1 = fibre_(P_g); truncation onto; jets_q(b) meet (0^m x W^(q-m)) = 0^m x jets_(q-m)(b); jets of const S are S^q; monotone; jets at g gamma of gamma.b equal jets at g of b; commute with rank-preserving morphisms.",
+     "hypotheses": [
+      "b saturated",
+      "g invertible"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SaturatedFamily.lean, SF/PullEqFam.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "target:2.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.1"
+     ],
+     "api": [
+      {
+       "name": "rank_formJets",
+       "role": "rank",
+       "statement": "rank jets^g_q(b) = q rank b"
+      },
+      {
+       "name": "formJets_one",
+       "role": "evaluation",
+       "statement": "jets^g_1(b) = fibre_(P_g)(b)"
+      },
+      {
+       "name": "formJets_inf_zero",
+       "role": "kernel",
+       "statement": "jets_q meet (0^m x W^(q-m)) = 0^m x jets_(q-m)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "tautologicalJets",
+       "kind": "computation",
+       "statement": "g = 1: jets_2 = {((0,u0),(u0,u1))} of rank 2; jets_1 = K (0,1)"
+      },
+      {
+       "name": "truncationKernel",
+       "kind": "computation",
+       "statement": "truncation jets_2 -> jets_1 has kernel of rank 1 = rank b"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "construction",
+     "name": "FilteredBinaryForm.formSaturation",
+     "statement": "For a family closed under linear forms, sat(a)(e) = join over products u of nonzero linear forms of {f : u f in a(e + deg u)}; the family is directed; sat(a) is the least saturated family containing a; the saturated join b v b' = sat(b + b') makes saturated families a bounded lattice.",
+     "hypotheses": [
+      "a closed under linear forms"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/GradedFamily.lean, SF/SaturatedFamily.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3"
+     ],
+     "api": [
+      {
+       "name": "le_saturation",
+       "role": "extension",
+       "statement": "a <= sat(a)"
+      },
+      {
+       "name": "saturation_le",
+       "role": "universal property",
+       "statement": "sat(a) <= c for saturated c >= a"
+      },
+      {
+       "name": "isSaturated_sup",
+       "role": "join",
+       "statement": "b v b' is the least saturated family above b and b'"
+      }
+     ],
+     "tests": [
+      {
+       "name": "vanishingAtPSaturation",
+       "kind": "computation",
+       "statement": "sat(l_p Form) = const W"
+      },
+      {
+       "name": "joinNotSum",
+       "kind": "non-example",
+       "statement": "tautological line + const(K(1,0)) is not saturated; its saturation is const W"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "construction",
+     "name": "FilteredBinaryForm.formPullback",
+     "statement": "For q >= 1, pull_q(b)(e) = forms whose coefficient subsequences (f_(qj+r))_j lie in b(ceil((e-r)/q)); pull_1 = id, pull_q const S = const S; if q is additive on K ((aX+bY)^q = a^q X^q + b^q Y^q) then pull_q b is saturated, rank pull_q b = rank b and degree(pull_q b) = q degree(b); fibre_p(pull_q b) = fibre_(p^q)(b) for every q.",
+     "hypotheses": [
+      "b saturated",
+      "q >= 1 additive on K for saturation, rank and degree"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/GradedFamily.lean, SF/Frobenius.lean, LC/ExpandCondition.lean, SF/PullEqFam.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1",
+      "target:2.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "mathlib:add_pow_char_pow",
+      "mathlib:frobeniusEquiv",
+      "mathlib:PerfectRing",
+      "mathlib:Polynomial.expand"
+     ],
+     "api": [
+      {
+       "name": "isSaturated_pullback",
+       "role": "saturation",
+       "statement": "pull_q b saturated when q is additive on K"
+      },
+      {
+       "name": "fibre_pullback",
+       "role": "evaluation",
+       "statement": "fibre_p(pull_q b) = fibre_((p1^q,p2^q))(b)"
+      },
+      {
+       "name": "degree_pullback",
+       "role": "degree",
+       "statement": "degree(pull_q b) = q degree(b)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "tautologicalPullback",
+       "kind": "computation",
+       "statement": "char 2, q = 2: rank pull_2(b)(4) = 2, (5) = 3, degree 2; fibre K (p1^2, p2^2)"
+      },
+      {
+       "name": "constantPullback",
+       "kind": "compatibility",
+       "statement": "field system of a field of characteristic p: pull_p(const K) = const K; its F_0-only forms of degree p m, in Form_(pm+1), are frobeniusBinaryForms (in Form_(pm) they are Y^(p-1) F_0(X^p, Y^p))"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.SaturatedFormFiltration",
+     "statement": "A saturated filtration of forms is a decreasing, finitely-valued, left-constant map a -> c_a to saturated families of finite degree, const W below and const 0 above; monotone images with const W -> top, const 0 -> bottom are finite-step L2 filtrations; fibres c(p) and jet filtrations are L2 filtrations; the rank measure of c(p) is independent of p; integrated degree finite and >= 0; translates, rank-preserving images and pullbacks; const(z).",
+     "hypotheses": [
+      "K a field"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SaturatedFiltration.lean, SF/PullEqMul.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:2.3",
+      "target:2.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.2"
+     ],
+     "api": [
+      {
+       "name": "fibre",
+       "role": "derived filtration",
+       "statement": "c(p) = (a -> fibre_p(c_a)) is an L2 filtration"
+      },
+      {
+       "name": "integratedDegree",
+       "role": "definition",
+       "statement": "int degree(c_a) da, finite and >= 0"
+      },
+      {
+       "name": "const",
+       "role": "constructor",
+       "statement": "const(z) for finite-step z, with fibre z and integrated degree 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "oneStep",
+       "kind": "computation",
+       "statement": "const(1_S): fibre 1_S at every p, jets a -> (z_a)^q"
+      },
+      {
+       "name": "leftConstancy",
+       "kind": "non-example",
+       "statement": "const W for a < 0, const 0 for a >= 0 is not left-constant; its fibres are not left-continuous"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Meets and saturated joins over an infinite field",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.rank_le_sum_eval",
+     "statement": "For finite T in P^1(K) and A in Sub(e + #T), rank A <= sum_(s in T) rank ev_s(A) + rank{f : q_T f in A}; for K infinite, a family closed under linear forms with rank ev_s(a(e)) <= rho at every point has rank sat(a)(e) <= rho e.",
+     "hypotheses": [
+      "T finite",
+      "K infinite for the second claim"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/TendstoCofinite.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:2.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "mathlib:Infinite.exists_notMem_finset"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePointEquality",
+       "kind": "degenerate",
+       "statement": "T = {s}: rank-nullity, an equality"
+      },
+      {
+       "name": "finiteFieldFails",
+       "kind": "non-example",
+       "statement": "F_2, h = XY(X+Y), a(e) = Form_e x h Form_(e-3) in K^2: evaluations of rank <= 1, rank 2e - 3 > e; (a) reads 5 <= 3 + 2"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.rank_sup_add_rank_inf",
+     "statement": "For K infinite and b, b' saturated of finite degree: b meet b' and b v b' have finite degree, rank(b v b') + rank(b meet b') = rank b + rank b'; degree(b v b') + degree(b meet b') + sum_(s in T)(rank(fibre_s b meet fibre_s b') - rank(b meet b')) <= degree b + degree b' for finite T; rank(fibre_s b meet fibre_s b') -> rank(b meet b') along the cofinite filter on P^1(K).",
+     "hypotheses": [
+      "K infinite",
+      "b, b' saturated of finite degree"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SatTendstoAtTopCiSup.lean, SF/TendstoCofinite.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.4",
+      "target:3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "mathlib:Filter.cofinite",
+      "mathlib:OnePoint"
+     ],
+     "api": [
+      {
+       "name": "tendsto_rank_fibre_inf",
+       "role": "limit",
+       "statement": "rank(fibre_s b meet fibre_s b') -> rank(b meet b') cofinitely"
+      }
+     ],
+     "tests": [
+      {
+       "name": "lineAgainstTautological",
+       "kind": "computation",
+       "statement": "tautological line and const(K(1,0)): 2 + 0 = 1 + 1; degree inequality 0 + 0 + [infinity in T] <= 1"
+      },
+      {
+       "name": "constants",
+       "kind": "degenerate",
+       "statement": "const S, const S': modularity in Sub(1), all fibre terms vanish"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Data at points and their sections",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.PointData",
+     "statement": "Data at k points: invertible g_v with pairwise non-proportional first rows, filtrations z_v with integer steps within R_v. Sections S(e) = {f : c^v_j(f) in (z_v)_(R_v - j)}; stacked jet map co_e: Form_e -> W^kappa and Lambda_E; rho_e; S(e) = co_e^-1(Lambda_E); k = 0 gives Form_e.",
+     "hypotheses": [
+      "K a field"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/Data.lean, FH/TruncTerm.lean, SF/SaturatedHull.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.1"
+     ],
+     "api": [
+      {
+       "name": "sections",
+       "role": "definition",
+       "statement": "S(e) as an intersection of local-condition subspaces"
+      },
+      {
+       "name": "sections_eq_comap",
+       "role": "characterisation",
+       "statement": "S(e) = co_e^-1(Lambda_E)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivialFiltrations",
+       "kind": "computation",
+       "statement": "z_v = 0: S(e) = prod lambda_v^(R_v) Form_(e - sum R), rank max(e - sum R, 0) mass"
+      },
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "k = 1: S(e) = prod_(j<e) z_(R-j)"
+      },
+      {
+       "name": "singleJumps",
+       "kind": "computation",
+       "statement": "z_v = const_(c_v): vanishing to order R_v - c_v at P_v"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.mul_sections_le",
+     "statement": "l S(e) subset S(e+1) for every linear l; {f : l f in S(e+1)} = S(e) if l vanishes at no P_v.",
+     "hypotheses": [
+      "l linear form"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SaturatedHull.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "hypothesisNeeded",
+       "kind": "non-example",
+       "statement": "one point, z = 0, R = 1: S(e) = lambda_g Form_(e-1); lambda_g 1 in S(2), 1 not in S(1)"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.rank_sections",
+     "statement": "co_(e + 2 sum R) is onto with kernel V Form_e, V = prod lambda_v^(2R_v), so V Form_e subset S(e + 2 sum R); rank S(e + 2 sum R) = e mass + sum_v (m(z_v) + R_v mass).",
+     "hypotheses": [
+      "E data at k points"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SaturatedHull.lean, FH/ExistsIdealMvPolynomial.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "rank S(e + 2R) = m(z) + R mass + e mass"
+      },
+      {
+       "name": "trivial",
+       "kind": "computation",
+       "statement": "rank S(e + 2 sum R) = (e + sum R) mass"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.PointData.specialisation",
+     "statement": "Level index n(a) = max(sum R - ceil a + 1, 0); spec_p(a) = ev_p(S(n(a))) for p off the points. Off the points: S(e) meet ker ev_p = l_p S(e-1), rank ev_p S(e) = rho_e; rho_e = mass and ev_p S(e) = W for e > 2 sum R; ev_p(S(e)) increasing for p != 0; spec_p has integer steps within sum R.",
+     "hypotheses": [
+      "p off the points"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SaturatedHull.lean, FH/EHp.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:4.1",
+      "target:4.2",
+      "target:4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [
+      {
+       "name": "rank_eval_sections",
+       "role": "rank",
+       "statement": "rank ev_p(S(e)) = rho_e off the points"
+      }
+     ],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "ev_p S(e) = z_(R-e+1) off P, so spec_p = z; at P, ev_P S(e) = z_R"
+      },
+      {
+       "name": "trivial",
+       "kind": "computation",
+       "statement": "spec_p = 0"
+      },
+      {
+       "name": "singleJumps",
+       "kind": "computation",
+       "statement": "spec_p = const_(sum c_v)"
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.PointData.generatedSections",
+     "statement": "G(e, e') = sum over monomials mu of degree e' - e of mu S(e). G(e,e) = S(e), G(e,e') subset S(e'), ev_p G(e,e') = ev_p S(e); for K infinite and l != 0, {f in S(e') : l f in G(e, e'+1)} = G(e,e'); rank G(e, e+j) = rank S(e) + j rho_e; G(e,e') = S(e') for 2 sum R < e <= e'.",
+     "hypotheses": [
+      "e <= e'",
+      "K infinite for the kernel lemma and the rank formula"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SaturatedHull.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:4.2",
+      "target:4.3",
+      "target:4.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "mathlib:Infinite.exists_notMem_finset"
+     ],
+     "api": [
+      {
+       "name": "kernelLemma",
+       "role": "division",
+       "statement": "{f in S(e') : l f in G(e, e'+1)} = G(e, e')"
+      },
+      {
+       "name": "rank_generatedSections",
+       "role": "rank",
+       "statement": "rank G(e, e+j) = rank S(e) + j rho_e"
+      }
+     ],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "rank G(e, e+j) = rank S(e) + j rank z_(R-e+1)"
+      },
+      {
+       "name": "notAllSections",
+       "kind": "non-example",
+       "statement": "one point, z = 1_S, R = 1: G(1,2) = S x S != S(2) = S x W, rank 2 rank S = rank S(1) + rho_1"
+      }
+     ]
+    },
+    {
+     "id": "4.6",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.sections_eq_of_shift",
+     "statement": "Sections depend only on the points (first rows up to scalars), the levels and the radii: data related by an injection with z' = shift_(q_v) z_v, R' = R_v + q_v and 0 elsewhere have the same sections. (g_v gamma, z_v, R_v) has sections gamma.S(e); rank-preserving phi maps sections onto sections; lax psi maps sections into sections; generated families are preserved.",
+     "hypotheses": [
+      "E, E' data",
+      "gamma in GL_2(K)",
+      "phi rank-preserving, psi lax"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SubSat.lean, SF/ValueEqZero.lean, SF/SaturatedHull.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:4.1",
+      "target:4.4",
+      "target:4.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.4"
+     ],
+     "api": [
+      {
+       "name": "sections_translate",
+       "role": "equivariance",
+       "statement": "sections of (g_v gamma, z_v, R_v) are gamma.S(e)"
+      },
+      {
+       "name": "sections_map",
+       "role": "morphism",
+       "statement": "phi(S(e)) are the sections of (g_v, phi o z_v, R_v)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "raisingRadius",
+       "kind": "computation",
+       "statement": "(g, 0, 0) and (g, const_1, 1) both have sections Form_e"
+      },
+      {
+       "name": "secondRows",
+       "kind": "degenerate",
+       "statement": "same first row: same sections"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Hull families and the saturated filtration",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.PointData.hullFamily",
+     "statement": "H_e(e') = {f : V f in G(min(e, 2 sum R + 1), e' + 2 sum R)}, H_e(0) = 0. For K infinite: H_e saturated, increasing in e, H_0 = const 0, H_e = const W for e > 2 sum R; S(e') subset H_e(e') for e' <= e and G(e,e') subset H_e(e') for e <= e'.",
+     "hypotheses": [
+      "K infinite"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/Data.lean, SF/SaturatedHull.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1",
+      "target:4.3",
+      "target:4.5"
+     ],
+     "api": [
+      {
+       "name": "isSaturated_hullFamily",
+       "role": "saturation",
+       "statement": "H_e is saturated (kernel lemma 4.5(c))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "noPoints",
+       "kind": "degenerate",
+       "statement": "k = 0: H_0 = const 0, H_e = const W for e >= 1"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.hullFamily_le_iff",
+     "statement": "For saturated b: H_e <= b iff S(e) subset b(e); H_e is the least saturated family containing S(e) in degree e; data with the same sections in degree e have the same H_e.",
+     "hypotheses": [
+      "K infinite",
+      "b saturated"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SaturatedHull.lean, SF/OtherEqOfForallGeIff.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:4.2",
+      "target:5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "H_e = const z_(R-e+1)"
+      },
+      {
+       "name": "trivial",
+       "kind": "computation",
+       "statement": "H_e = const 0 for e <= sum R, const W after"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.rank_hullFamily",
+     "statement": "rank H_e = rho_e; H_e has finite degree <= e rho_e - rank S(e); fibre_p(H_e) = ev_p(S(e)) off the points; fibre_p(H_e) = ev_p(H_e(e)) for every p != 0.",
+     "hypotheses": [
+      "K infinite"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SaturatedHull.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.2",
+      "target:4.4",
+      "target:4.5",
+      "target:5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "rank H_e = rank z_(R-e+1), degree 0"
+      },
+      {
+       "name": "atThePoint",
+       "kind": "non-example",
+       "statement": "fibre_P(H_e) = z_(R-e+1) while ev_P(S(e)) = z_R"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.PointData.hullFiltration",
+     "statement": "h_E : a -> H_(n(a)) is a saturated filtration of forms with h_E(p) = spec_p off the points; h_E(p)_(sum R - j) = fibre_p(H_(j+1)); integer steps within sum R; rank S(e) = sum_(j<e) rank h_E(p)_(sum R - j); m(h_E(p)) = sum m(z_v); 2 sum_(1<=e<=2 sum R) rank S(e) = |h_E(p)|^2 + (2 sum R + 1) sum m(z_v) + sum R (sum R + 1) mass.",
+     "hypotheses": [
+      "K infinite",
+      "p != 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SaturatedHull.lean, SF/ValueEqZero.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.6",
+      "target:4.3",
+      "target:4.4",
+      "target:5.1",
+      "target:5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1"
+     ],
+     "api": [
+      {
+       "name": "firstMoment_hullFiltration",
+       "role": "moment",
+       "statement": "m(h_E(p)) = sum_v m(z_v)"
+      },
+      {
+       "name": "norm_hullFiltration",
+       "role": "norm",
+       "statement": "the second-moment identity; norm independent of p"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "computation",
+       "statement": "h_E(p) = 0 at every p != 0, P_v included"
+      },
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "h_E = const(z), h_E(p) = z also at P"
+      },
+      {
+       "name": "noPoints",
+       "kind": "degenerate",
+       "statement": "k = 0: h_E(p) = 0"
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.hullFiltration_shift",
+     "statement": "With E' related to E by proportional first rows, z' = shift_(q_v) z_v and zeros elsewhere, and arbitrary radii: (h_E')_(a + sum q_v) = (h_E)_a and h_E'(p) = shift_(sum q_v)(h_E(p)); radii do not change h_E.",
+     "hypotheses": [
+      "K infinite"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SubSat.lean, SF/OtherEqOfForallGeIff.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:4.2",
+      "target:4.6",
+      "target:5.2",
+      "target:5.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "(g, shift_q z, R + q) has fibre shift_q z"
+      },
+      {
+       "name": "addZeroPoint",
+       "kind": "degenerate",
+       "statement": "adding a point with z_w = 0 does not change h_E"
+      }
+     ]
+    },
+    {
+     "id": "5.6",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.iInf_le_hullFiltration",
+     "statement": "intersection_v (z_v)_(a_v) subset h_E(p)_(sum a_v) for all reals a_v; z_v <= z'_v levelwise with the same points gives (h_E)_a <= (h_E')_a.",
+     "hypotheses": [
+      "K infinite",
+      "p != 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/StepBound.lean, SF/SubSat.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "target:5.1",
+      "target:5.2",
+      "target:5.4",
+      "target:5.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "twoPoints",
+       "kind": "computation",
+       "statement": "(z_0)_a meet (z_1)_b subset h_E(p)_(a+b)"
+      },
+      {
+       "name": "noPoints",
+       "kind": "degenerate",
+       "statement": "W subset h_E(p)_0 for h_E(p) = 0"
+      }
+     ]
+    },
+    {
+     "id": "5.7",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.hullFiltration_translate",
+     "statement": "(g_v gamma, z_v, R_v) has saturated filtration a -> gamma.(h_E)_a and fibres h_E(gamma p); rank-preserving phi gives fibres phi o h_E(p); lax psi gives |h(p)| >= |h_E(p)|; generated families pass to H_e(e') and the values of h_E(p).",
+     "hypotheses": [
+      "K infinite"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SubSat.lean, SF/ValueEqZero.lean, SF/SaturatedHull.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:4.6",
+      "target:5.2",
+      "target:5.3",
+      "target:5.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "translation",
+       "kind": "computation",
+       "statement": "one point at 0 translated by [[1,-a],[0,1]]: fibres z"
+      },
+      {
+       "name": "laxRaisesNorm",
+       "kind": "computation",
+       "statement": "points 0, infinity with 1_(l1), 1_(l2) in K^2: section ranks 0,2,4,6, norm^2 2; after the lax graded map ranks 1,2,4,6, norm^2 4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Jet pairings and the slope inequality",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "construction",
+     "name": "FilteredBinaryForm.productFiltration",
+     "statement": "For filtrations y_i of Sub(1), prod_i y_i : a -> prod_i (y_i)_a is an L2 filtration of Sub(q); joint rank measures add, so pairings, squared distances and first moments add; products commute with box sums, dilations and shifts; Pi_q z = prod_i shift_i z has d(Pi_q z, Pi_q z')^2 = q d(z,z')^2, m(Pi_q z) = q m(z) + mass q(q-1)/2, Pi_q(z box z') = Pi_q z box z'^q, and preserves geodesic points.",
+     "hypotheses": [
+      "M a finite-mass system",
+      "q in N"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SaturatedFiltration.lean, SF/PullEqMul.lean"
+     },
+     "prerequisites": [
+      "gap:product-filtrations",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §7.2"
+     ],
+     "api": [
+      {
+       "name": "pairing_productFiltration",
+       "role": "pairing",
+       "statement": "<prod x_i, prod y_i> = sum <x_i, y_i>"
+      },
+      {
+       "name": "productFiltration_supConv",
+       "role": "box sum",
+       "statement": "prod (x_i box y_i) = prod x_i box prod y_i"
+      }
+     ],
+     "tests": [
+      {
+       "name": "shiftedPowers",
+       "kind": "non-example",
+       "statement": "Pi_q 0 has rank measure mass sum_i delta_i, unlike 0^q = const_0"
+      },
+      {
+       "name": "distance",
+       "kind": "computation",
+       "statement": "d(Pi_q const_0, Pi_q const_1)^2 = q mass"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.familyJetPairing",
+     "statement": "j_g(b; z, R) = rank(jets_(2R)(b) meet prod_(i<2R) z_(R-i)) - R rank b for integer steps within R, independent of R; J_g(b; z) = lim_q (<1_(jets_q b), Pi_q z> - <1_(jets_q b), Pi_q 0>)/q exists for every filtration z and equals j_g for integer steps; laws: constants, shifts, monotonicity, sqrt(rank b)-Lipschitz, depends only on P_g, translates and rank-preserving images, averaging J(z) = int_0^1 J(disc_(1,0)(shift_theta z)) dtheta, upper bound by <1_(fibre_(P_g) b), z> with equality for one-step-wide z.",
+     "hypotheses": [
+      "b saturated",
+      "g invertible"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SaturatedFiltration.lean, SF/PullEqMul.lean, SF/LimUnderLeMatrix.lean, SF/SqrtBound.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.3",
+      "target:6.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §8.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §8.2",
+      "mathlib:MeasureTheory.integral_prod",
+      "mathlib:MeasureTheory.tendsto_integral_of_dominated_convergence"
+     ],
+     "api": [
+      {
+       "name": "familyJetPairing_const",
+       "role": "evaluation",
+       "statement": "J_g(const S; z) = <1_S, z>"
+      },
+      {
+       "name": "familyJetPairing_shift",
+       "role": "shift",
+       "statement": "J_g(b; shift_a z) = J_g(b; z) + a rank b"
+      },
+      {
+       "name": "familyJetPairing_average",
+       "role": "averaging",
+       "statement": "J_g(b; z) = int_0^1 J_g(b; disc_(1,0)(shift_theta z)) dtheta"
+      }
+     ],
+     "tests": [
+      {
+       "name": "tautological",
+       "kind": "computation",
+       "statement": "g = 1, z = 1_L: j = 1 if L = K(0,1), else 0 = rank(fibre meet L)"
+      },
+      {
+       "name": "strictUpperBound",
+       "kind": "computation",
+       "statement": "z = 2.1_L, L = K(0,1): J = 1 < <1_L, 2.1_L> = 2"
+      },
+      {
+       "name": "shiftConstants",
+       "kind": "computation",
+       "statement": "J_g(b; const_c) = c rank b"
+      },
+      {
+       "name": "shiftBeforeRounding",
+       "kind": "non-example",
+       "statement": "disc_(1,0)(shift_theta const_c) = const_floor(c+theta) averages to c; without the shift disc_(1,theta)(0) = const_(theta-1) for 0 < theta < 1 averages to -rank b/2, not J_g(b; 0) = 0"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.genericPairing",
+     "statement": "For K infinite: gp(c,c') = lim <c(s), c'(s)> cofinitely in s in P^1(K) exists, is symmetric, gp(c,c') <= <c(p),c'(p)>, gp(c,c) = |c(p)|^2; gp(z; c) = lim <z, c(s)> exists; gd(c,c') defined with d(c(p),c'(p)) <= gd; |jets_q c|^2 = q gp(c,c), <jets_q c, jets_q c'> >= q gp(c,c'), <jets_q c, z^q> >= q gp(z; c).",
+     "hypotheses": [
+      "K infinite",
+      "c, c' saturated filtrations of forms"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SaturatedFiltration.lean, SF/LimUnderLeMatrix.lean, SF/SqrtBound.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:2.6",
+      "target:3.2",
+      "target:6.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1",
+      "mathlib:Filter.cofinite",
+      "mathlib:MeasureTheory.tendsto_integral_of_dominated_convergence"
+     ],
+     "api": [
+      {
+       "name": "genericPairing_le",
+       "role": "bound",
+       "statement": "gp(c,c') <= <c(p), c'(p)>"
+      },
+      {
+       "name": "genericPairing_self",
+       "role": "evaluation",
+       "statement": "gp(c,c) = |c(p)|^2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "compatibility",
+       "statement": "gp(const x, const y) = <x, y>"
+      },
+      {
+       "name": "strictAtSpecialPoints",
+       "kind": "computation",
+       "statement": "c(p) = 1_(K p): gp(const 1_L, c) = 0 < 1 = <c(p), 1_L> for p in L"
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.filtrationJetPairing",
+     "statement": "J_g(c; z) = int (J_g(c_a; z) - [a<0] m(z)) da; equals the q-limit with jet filtrations and the integer-step integral; gp(z; c) <= J_g(c; z) <= <z, c(P_g)>; Lipschitz d(z,z') gp(c,c)^(1/2); mixed Lipschitz d(z,z') gd(c,c'); geodesically concave in z; J(c; z) + gp(z'; c) <= J(c; z box z'); J(c; 0) = 0, J(const y; z) = <y, z>.",
+     "hypotheses": [
+      "K infinite",
+      "g invertible"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/SaturatedFiltration.lean, SF/LimUnderLeMatrix.lean, SF/PullEqMul.lean"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:6.1",
+      "target:6.2",
+      "target:6.3",
+      "roadmap:CATZeroSpaces §1.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §7.2"
+     ],
+     "api": [
+      {
+       "name": "filtrationJetPairing_le",
+       "role": "bound",
+       "statement": "J_g(c; z) <= <z, c(P_g)>"
+      },
+      {
+       "name": "filtrationJetPairing_superadditive",
+       "role": "superadditivity",
+       "statement": "J(c; z) + gp(z'; c) <= J(c; z box z')"
+      }
+     ],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "c = const(z): J = |z|^2 and both bounds are equalities"
+      },
+      {
+       "name": "shift",
+       "kind": "computation",
+       "statement": "J_g(const y; const_a) = a m(y)"
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.tendsto_rank_inf_jetConditions",
+     "statement": "Asymptotic independence: rank(b(e+Q) meet intersection_v jet_(q_v)^-1(Lambda_v)) - rank b(e) -> sum_v rank(jets^(g_v)_(q_v)(b) meet Lambda_v) for any field; defect Phi_E(b) = sum_v j_(g_v)(b; z_v, R_v) - degree(b) with rank(b(e) meet S(e)) - (e - sum R) rank b -> Phi_E(b); T_E(c) = sum_v J_(g_v)(c; z_v) - int degree c = int (Phi_E(c_a) - [a<0] sum m(z_v)) da.",
+     "hypotheses": [
+      "b saturated (finite degree for Phi_E)",
+      "first rows pairwise non-proportional",
+      "K infinite for (b), (c)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/ConstSubSub.lean, SF/PullEqFam.lean, SF/ValueEqZero.lean, SF/Data.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.1",
+      "target:2.2",
+      "target:2.3",
+      "target:4.1",
+      "target:6.2",
+      "target:6.4",
+      "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §9.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [
+      {
+       "name": "defect",
+       "role": "definition",
+       "statement": "Phi_E(b) = sum_v j_(g_v)(b; z_v, R_v) - degree(b)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "tautological",
+       "kind": "computation",
+       "statement": "one point at 0, R = 1, z = 1_L: Phi = -1 if L != K(0,1), 0 if L = K(0,1)"
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "Phi_E(const S) = sum_v <1_S, z_v>"
+      }
+     ]
+    },
+    {
+     "id": "6.6",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.defect_le_pairing",
+     "statement": "Phi_E(b) <= <1_(fibre_p b), h_E(p)> for p != 0, equality for b = H_e (both rank S(e) - (e - sum R) rho_e); Phi_E(b) + Phi_E(b') <= Phi_E(b v b') + Phi_E(b meet b').",
+     "hypotheses": [
+      "K infinite",
+      "b, b' saturated of finite degree"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/ValueEqZero.lean, SF/StepBound.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.2",
+      "target:2.4",
+      "target:3.2",
+      "target:4.2",
+      "target:4.5",
+      "target:5.1",
+      "target:5.3",
+      "target:5.4",
+      "target:6.2",
+      "target:6.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tautological",
+       "kind": "computation",
+       "statement": "L = K(0,1): 0 <= rank(K p meet L), equality off L; L != K(0,1): -1 < 0"
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "sum_v <1_S, z_v> <= <1_S, h_E(p)>"
+      }
+     ]
+    },
+    {
+     "id": "6.7",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.slopeInequality",
+     "statement": "Slope inequality for data at points: T_E(c) <= <c(p), h_E(p)> for every p != 0, T_E(c) <= gp(c, h_E), and T_E(h_E) = gp(h_E, h_E) = |h_E(p)|^2.",
+     "hypotheses": [
+      "K infinite",
+      "c a saturated filtration of forms"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/ValueEqZero.lean, SF/Data.lean"
+     },
+     "prerequisites": [
+      "target:5.4",
+      "target:6.3",
+      "target:6.5",
+      "target:6.6",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "T_E(h_E) = J(const z; z) = |z|^2 = gp(h_E, h_E)"
+      },
+      {
+       "name": "tautologicalFiltration",
+       "kind": "computation",
+       "statement": "c(p) = 1_(K p), one point at 0, z = 1_L: T_E(c) = delta - 1 <= gp(c, h_E) = 0, equality iff L = K(0,1)"
+      }
+     ]
+    },
+    {
+     "id": "6.8",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.dist_hullFiltration_le",
+     "statement": "Same matrices: gd(h_E, h_E') <= sum_v d(z_v, z'_v) and d(h_E(p), h_E'(p)) <= sum_v d(z_v, z'_v); superadditivity sum_v <z_v, y> <= <h_E(p), y>; few points: h_E(p) = 0, z_0, z_0 box z_1 for k = 0, 1, 2.",
+     "hypotheses": [
+      "K infinite",
+      "p != 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "SF/ValueEqZero.lean, LC/SqEqSqValueNonnegLe.lean"
+     },
+     "prerequisites": [
+      "target:5.4",
+      "target:5.6",
+      "target:6.3",
+      "target:6.4",
+      "target:6.6",
+      "target:6.7",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "twoLines",
+       "kind": "computation",
+       "statement": "z_0 = 1_(l1), z_1 = 1_(l2): h_E(p) = const_1; with y = 1_(l3), l3 distinct from l1 and l2, 0 + 0 < 1; for l3 = l1, 1 + 0 <= 1"
+      },
+      {
+       "name": "onePointSharp",
+       "kind": "computation",
+       "statement": "one point: d(h_E(p), h_E'(p)) = d(z, z'), the bound is an equality"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Frobenius limits of placed filtrations",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.sections_frobeniusPullback",
+     "statement": "For q additive on K, first rows of E the q-th powers of those of E', z' = q z: if R' = q R then E'.S(e) = pull_q(E.S)(e) (outlined: the per-point pullback lemma for local conditions with increasing levels); for K infinite h_E'(p) = q.h_E((p1^q, p2^q)) whatever the radii.",
+     "hypotheses": [
+      "q additive on K",
+      "E, E' data",
+      "K infinite for (b)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "LC/PowIdentity.lean (the levels, (a), (b)), LC/ExpandCondition.lean (the per-point lemma), LC/ValuationBound.lean ((b) at a Frobenius datum and at p^i)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "target:4.1",
+      "target:5.1",
+      "target:5.2",
+      "target:5.4",
+      "target:5.5",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "qOne",
+       "kind": "degenerate",
+       "statement": "q = 1: h_E'(p) = h_E(p)"
+      },
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "points a and a^q with q z and z: both sides q z"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.placedFibre",
+     "statement": "Fib(N, z, R, s) = fibre at s of h_E for the standard matrices at the points of N, filtrations disc_(1,0)(trunc_R z_v), radii R; well defined. Fr_f(N, z, s) = q^-f Fib(phi^-f N, q^f z o phi^f, f q^f, phi^-f s); G_(f+e)(w, q^e R) = G_f(w, R); d(G_f(w,R), G_f'(w',R')) <= sum d(w_v, w'_v); Fr_f = G_f(lab_f o z, f q^f) with d(x, lab_f x) <= mass^(1/2)/q^f + d(x, trunc_f x).",
+     "hypotheses": [
+      "K infinite",
+      "(q, phi) a Frobenius datum"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PLC/OneCoordSub.lean, BSF/TendstoFinsetSumOnePoint.lean, PLC/AppRangeCondition.lean, PLC/DetNeZeroOnePoint.lean"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:4.6",
+      "target:5.5",
+      "target:6.8",
+      "target:7.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §8.1",
+      "mathlib:OnePoint"
+     ],
+     "api": [
+      {
+       "name": "frobeniusApproximant",
+       "role": "definition",
+       "statement": "Fr_f(N, z, s)"
+      },
+      {
+       "name": "dist_frobeniusApproximant_le",
+       "role": "distance",
+       "statement": "d(G_f(w,R), G_f'(w',R')) <= sum_v d(w_v, w'_v)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "roundingDown",
+       "kind": "computation",
+       "statement": "one point, z = const_(1/2): Fib = disc_(1,0) const_(1/2) = const_0"
+      },
+      {
+       "name": "qOne",
+       "kind": "degenerate",
+       "statement": "for (1, id) the grid is never refined"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.placedFrobeniusLimit",
+     "statement": "K infinite perfect of characteristic p, phi the p-th power map: FL(N, z, s) = lim_f Fr_f(N, z, s) exists for arbitrary z; FL = Fib(N, z, R, s) = h_E(s) when the z_v have integer steps within R, and FL = G_f(z, R) when p^f z_v do; d(FL(N,z,s), FL(N,z',s)) <= sum_(v in N) d(z_v, z'_v), |FL| <= sum |z_v|.",
+     "hypotheses": [
+      "K infinite and perfect of characteristic p"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "BSF/TendstoFinsetSumOnePoint.lean, PLC/AppRangeCondition.lean"
+     },
+     "prerequisites": [
+      "target:5.4",
+      "target:7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §6.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §8.1",
+      "mathlib:PerfectRing",
+      "mathlib:frobeniusEquiv"
+     ],
+     "api": [
+      {
+       "name": "dist_placedFrobeniusLimit_le",
+       "role": "Lipschitz",
+       "statement": "FL(N, ., s) is 1-Lipschitz for sum_v d(z_v, z'_v)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "halfJump",
+       "kind": "computation",
+       "statement": "one point, z = const_(1/2): Fr_f = const_(p^-f floor(p^f/2)) -> const_(1/2) = FL, while Fib = const_0"
+      },
+      {
+       "name": "empty",
+       "kind": "degenerate",
+       "statement": "N empty: FL = 0"
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.placedFrobeniusLimit_laws",
+     "statement": "FL depends only on z on N, zero points may be added or removed, FL(N, 0, s) = 0; sum_v <z_v, u> <= <FL, u>; m(FL) = sum m(z_v), rank measure independent of s; monotone in z, shift-equivariant for real shifts; FL({a}) = z_a, FL({a,b}) = z_a box z_b; GL_2(K)-equivariant and compatible with rank-preserving morphisms.",
+     "hypotheses": [
+      "K infinite and perfect of characteristic p"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PLC/AppRangeCondition.lean"
+     },
+     "prerequisites": [
+      "target:4.6",
+      "target:5.4",
+      "target:5.5",
+      "target:5.6",
+      "target:5.7",
+      "target:6.8",
+      "target:7.2",
+      "target:7.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §6.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §12.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "FL({a}, z, s) = z_a, independent of s"
+      },
+      {
+       "name": "twoLines",
+       "kind": "computation",
+       "statement": "FL({a,b}) = 1_(l1) box 1_(l2) = const_1, norm^2 2 <= 4; u = 1_(l3), l3 distinct from l1 and l2: 0 + 0 <= 1"
+      }
+     ]
+    },
+    {
+     "id": "7.5",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.placedFrobeniusLimit_scaling",
+     "statement": "FL(phi^-e N, p^e z o phi^e, phi^-e s) = p^e FL(N, z, s); for N in P^1(F_p), FL(N, p^e z, phi^-e s) = p^e FL(N, z, s).",
+     "hypotheses": [
+      "K infinite and perfect of characteristic p"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PLC/AppRangeCondition.lean"
+     },
+     "prerequisites": [
+      "target:7.2",
+      "target:7.3",
+      "target:7.4",
+      "mathlib:ZMod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "FL({phi^-e a}, p^e z(phi^e .), phi^-e s) = p^e z_a"
+      },
+      {
+       "name": "zeroInfinity",
+       "kind": "compatibility",
+       "statement": "N = {0, infinity}: p^e (z_0 box z_infinity) = p^e z_0 box p^e z_infinity"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Sections over an arithmetic Gaussian geometry",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "FilteredBinaryForm.IntegralPointData",
+     "statement": "Integral data over Q in an arithmetic Gaussian geometry: integer matrices m_v of determinant 1, fsg z_v, H = max abs entry; reduced data at P with m_v mod P and red_P o z_v exist iff P divides no minor of first rows, are unique, and do not exist for k > P + 1; co_e integer with entries <= (2H)^(e-1), reducing to the stacked jet map of reduced data; Lambda_E and S(e) step-generated, red_P(Lambda_E) = Lambda_E', h_E(p) and spec_p fsg; deg_nu(Lambda_E) = -sum_v D_nu(z_v).",
+     "hypotheses": [
+      "A an arithmetic Gaussian geometry",
+      "deg an Arakelov degree"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/ScalarColumnImage.lean, FH/TruncTerm.lean, FH/LogDegCondition.lean, FH/EHp.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.6",
+      "target:5.4",
+      "target:5.7",
+      "roadmap:ArithmeticGaussianGeometriesPartII §4.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §3.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §3.3",
+      "roadmap:EntropyProfilesAndGaussianModels §1.1",
+      "mathlib:Matrix.adjugate_fin_two",
+      "mathlib:Matrix.det_fin_two",
+      "mathlib:ZMod"
+     ],
+     "api": [
+      {
+       "name": "reducedData",
+       "role": "construction",
+       "statement": "reduced data at P"
+      },
+      {
+       "name": "stackedJet_entry_le",
+       "role": "bound",
+       "statement": "abs entries of co_e <= (2H)^(e-1)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "collidingPoints",
+       "kind": "non-example",
+       "statement": "points 0 and P: minor -P, no reduced data at P"
+      },
+      {
+       "name": "tooManyPoints",
+       "kind": "non-example",
+       "statement": "four points, P = 2: none"
+      },
+      {
+       "name": "jetBound",
+       "kind": "computation",
+       "statement": "one point at 1, e = 3: rows (1,1,1),(0,1,2),(0,0,1), max 2 <= 4"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.masterInequality",
+     "statement": "For k >= 1, e >= 1, nu and s disjoint from supp nu: -sum D_nu(z_v) - deg_nu(co_e W^e + Lambda_E) + sum_(P in s) log P delta_P(e) - 2 sum R (e-1) log(2H) - 3 lambda(e + 4 sum R) <= deg_nu(S(e)), delta_P(e) = ldef_P([co_e | -1], W^e + Lambda_E); the second term vanishes for e >= 2 sum R; for trivial nu, sum_(P in s) delta_P(e) log P <= sum D(z_v) + error.",
+     "hypotheses": [
+      "k >= 1",
+      "e >= 1",
+      "s finite, disjoint from supp nu"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/PowLeAdd.lean, FH/GeneralTypeAdjoin.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.3",
+      "target:8.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §3.3",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fullLevels",
+       "kind": "degenerate",
+       "statement": "z_v = const_(R_v): Lambda_E = W^kappa, delta = 0, reads -error <= 0"
+      },
+      {
+       "name": "smallError",
+       "kind": "computation",
+       "statement": "e = 1, sum R = 1: error 3 lambda(5) = 15 log 10"
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.degree_sections_ge",
+     "statement": "(A) deg_nu(S(e)) >= -sum D_nu(z_v) - 90 e^2 log(2 H e) for e >= 2 sum R; (B) for sum R >= 1 and 1 <= e <= 2 sum R + 1: deg S(e) >= -sum D(z_v) - 90 (sum R)^2 log(2 H sum R) and sum_(P in s) delta_P(e) log P <= sum D(z_v) + 90 (sum R)^2 log(2 H sum R).",
+     "hypotheses": [
+      "E integral data"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/GeneralTypeAdjoin.lean, FH/LogDegCondition.lean"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:8.2",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §3.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §3.3",
+      "mathlib:Real.log"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "noRadii",
+       "kind": "degenerate",
+       "statement": "sum R = 0: 0 >= -90 e^2 log(2He)"
+      },
+      {
+       "name": "constantAtOne",
+       "kind": "computation",
+       "statement": "e = 3, sum R = H = 1: 4 log 2 + 21 log 14 ~ 58.2 <= 90 log 2 ~ 62.4"
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.red_sections_le",
+     "statement": "red_P(E.S(e)) subset E'.S(e) for reduced data E' at P, and 0 <= rank E'.S(e) - rank E.S(e) <= delta_P(e).",
+     "hypotheses": [
+      "E integral data with reduced data E' at P"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/GeneralTypeAdjoin.lean, FH/LogDegCondition.lean, LDP/HpSumLeSum2.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:8.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §4.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "rank jump 0: products of levels of the same rank"
+      },
+      {
+       "name": "trivial",
+       "kind": "computation",
+       "statement": "z_v = 0: both sides max(e - sum R, 0), jump 0"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§4.2",
+    "§4.3",
+    "§5.1",
+    "§5.2",
+    "§6.2",
+    "§6.3",
+    "§7.1",
+    "§7.2",
+    "§8.1",
+    "§9.1",
+    "§9.2",
+    "§9.3",
+    "§9.4",
+    "§10.1",
+    "§10.2",
+    "§10.3",
+    "§12.1",
+    "§12.4"
+   ],
+   "what": "continuous rank lattices, L2 filtrations with their operations, joint rank measures, the distance, completeness, convolution, layer-cake identities, submodule systems, finite-mass systems with rank-nullity, rank-preserving and lax morphisms"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartII",
+   "sections": [
+    "§1.1",
+    "§4.1",
+    "§4.2",
+    "§7.2",
+    "§8.1",
+    "§8.2"
+   ],
+   "what": "geodesic points, the cone structure with pairing, norm and box sum, the cone theorem, functional calculus with discretisation and truncation estimates, maps of lattices"
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§1.3"
+   ],
+   "what": "Reshetnyak's quadruple inequality"
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModels",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "coordinate alphabets"
+  },
+  {
+   "roadmap": "ArithmeticGaussianGeometriesPartII",
+   "sections": [
+    "§4.1",
+    "§5.1"
+   ],
+   "what": "residue data and reductions, arithmetic Gaussian geometries with local image defects"
+  },
+  {
+   "roadmap": "ArakelovDegreesOnArithmeticGaussianGeometries",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "the step family (Conventions) and Arakelov degrees with (D1)-(D8)"
+  },
+  {
+   "roadmap": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII",
+   "sections": [
+    "§3.1",
+    "§3.3",
+    "§4.1",
+    "§4.2"
+   ],
+   "what": "lambda, integer steps and fsg filtrations (Conventions), filtration heights, changes of integral structure, the degree of a preimage and its rank jump"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "HeightsOfFilteredBinaryFormsPartII",
+   "what": "Layer 8; 2.3, 4.4, 4.6, 5.3-5.5, 5.7, 6.2, 6.4. Filed numbering: §1(i) -> 2.3; §2(e) -> 4.4; §2(i) -> 5.3; §2(k) -> 5.4(b)-(d); §2(l) -> 4.6(a), 5.5; §2(n) -> 4.6(c), 5.7(d); §2 Checks -> Checks of 4.1, 4.4, 5.2, 5.4; §3 -> Layer 6 (j_g 6.2, J 6.4); §3(e) -> 6.2-6.4; §5(A), (B), (C) -> 8.3, 8.4; the setting of §5 -> 8.1"
+  },
+  {
+   "roadmap": "PrimePowerFiltrationSystems",
+   "what": "Frobenius limits with their laws: §4 -> 7.2-7.5; §4(3) -> 7.4(3); §4(4) -> 7.3(4); §4(5) -> 7.4(5); §4(8) -> 7.4(8)"
+  },
+  {
+   "roadmap": "PrimePowerFiltrationSystemsPartII",
+   "what": "Frobenius limits at all points: §4 -> Layer 7"
+  },
+  {
+   "roadmap": "RankDimensionComparisonAndPrimeVanishingPartIII",
+   "what": "integer steps (filed Notation -> Conventions) and Frobenius limits (§4 -> Layer 7)"
+  },
+  {
+   "roadmap": "FrobeniusPrimeSumBoundsFromArithmeticGaussianGeometry",
+   "what": "§2 at K = L -> Layers 4 and 5; §5 -> Layer 8"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "product-filtrations",
+   "title": "Product filtrations of a finite-mass system",
+   "neededBy": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4"
+   ],
+   "detail": "ContinuousRankLatticesAndFiltrationsPartII Layer 8 treats maps of lattices f : L -> L' but not the product a -> prod_i (y_i)_a of q filtrations of Sub(1) in Sub(q), with additivity of joint rank measures and compatibility with box sums. That roadmap is still in a pull request, so the construction is planned here as 6.1, a section of its own.",
+   "needs": "For filtrations y_0, ..., y_(q-1) of Sub(1) of a finite-mass system, the product a -> prod_i (y_i)_a is an L2 filtration of Sub(q) whose joint rank measure with another product is the sum of the joint rank measures of the factors, and products commute with box sums, dilations and shifts.",
+   "supplier": "HeightsOfFilteredBinaryForms",
+   "section": "6.1 (a section of its own; belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 8: Functional calculus and maps of lattices)"
+  }
+ ]
+}
