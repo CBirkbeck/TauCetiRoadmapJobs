@@ -230,8 +230,8 @@ theorem forall_hasDerivAt_energyOn_iff_tensionField_eq_zero {E H M E' H' N : Typ
   sorry
 
 /-- **The tension field of a map into the round sphere** (README 2.1). For a `C²` map `u` from a
-Hausdorff Riemannian manifold without boundary into the unit sphere `S^k ⊂ ℝ^(k+1)` with its round metric,
-the tension field, carried into `ℝ^(k+1)` by the differential of the inclusion, is
+Hausdorff Riemannian manifold without boundary into the unit sphere `S^k ⊂ ℝ^(k+1)` with its
+round metric, the tension field, carried into `ℝ^(k+1)` by the differential of the inclusion, is
 `Δ_g u + |du|² u`, where `Δ_g` is the Laplace–Beltrami operator applied to the coordinates of `u`
 and `|du|² = 2 e(u)`: the acceleration on the sphere of a curve `c` is the tangential part
 `c'' + |c'|² c` of its acceleration in `ℝ^(k+1)`, and the second derivatives of
@@ -247,7 +247,8 @@ theorem mvfderiv_coe_tensionField_sphere {E H M : Type*}
     mvfderiv (𝓡 k)
         ((↑) : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1 → EuclideanSpace ℝ (Fin (k + 1)))
         (u x) (tensionField I (𝓡 k) u x) =
-      WithLp.toLp 2 (fun i ↦ laplaceBeltrami I (fun y ↦ (u y : EuclideanSpace ℝ (Fin (k + 1))) i) x) +
+      WithLp.toLp 2
+          (fun i ↦ laplaceBeltrami I (fun y ↦ (u y : EuclideanSpace ℝ (Fin (k + 1))) i) x) +
         (2 * energyDensity I (𝓡 k) u x) • (u x : EuclideanSpace ℝ (Fin (k + 1))) := by
   sorry
 

@@ -187,10 +187,12 @@ Theorem 1.10, uncertified).
 *Needs:* 1.1 (for the agreement Check); Completed/HopfRinow Layer 1 (the exponential map, Tau Ceti
 `TauCeti.Manifold.riemannianExp` and `TauCeti.Manifold.expDomain`); Completed/HopfRinow Layer 2
 and RiemannianGeometry §R4.6 (normal balls, the Gauss lemma and the injectivity radius, for the
-comparison with HWZ26); DifferentialGeometry Layer 3 (flows, `TauCeti.flowOf`);
-SobolevMapsBetweenManifolds §§2.3 and 4.1 (for real-valued maps); Tau Ceti
-`TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le`; Mathlib
-`MeasureTheory.Measure.toSphere`, `IsRiemannianManifold`.
+comparison with HWZ26); DifferentialGeometry Layer 3 (flows, `TauCeti.flowOf`, for directional
+energies); DifferentialGeometry §§12.3 and 12.4 (divergence and d(ι_Θ dV) = (div Θ) dV, for
+real-valued maps); SobolevMapsBetweenManifolds §§2.3 and 4.1 (for real-valued maps); Tau Ceti
+`TauCeti.exists_norm_le_hasWeakLineDerivOn_of_abs_integral_lineDeriv_mul_le`; Mathlib
+`MeasureTheory.Measure.toSphere`, `IsRiemannianManifold`,
+`MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`.
 
 - ℰ is unchanged when u is changed on a µ-null set. For each compact K and all small ε, the set of
   x at which e_ε(x) changes is null, because x ↦ exp_x(εθ(x)) is a local diffeomorphism for a
@@ -211,12 +213,25 @@ SobolevMapsBetweenManifolds §§2.3 and 4.1 (for real-valued maps); Tau Ceti
   SobolevMapsBetweenManifolds §4.1, and the energy density of a member f is |∇f|² for its weak
   gradient ∇f. So E(f; U) = ½∫_U |∇f|² dµ for every relatively compact open U ⊆ Ω, and
   E(f + tψ; U) is a quadratic polynomial in t for ψ ∈ C_c^∞(U). Route:
-  - In a chart, take a C¹ vector field Z equal to a coordinate field ∂_i on a compact set K. For
-    small ε its flow is x ↦ x + εe_i on K, so Ze_ε is the squared straight-line difference
-    quotient of f there. The directional energy of the item above bounds ∫_K Ze_ε dµ as ε → 0, µ
-    is comparable to Lebesgue measure on K, and Tau Ceti's difference-quotient criterion
-    `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le` gives a weak
-    partial derivative ∂_i f in L² of the interior of K.
+  - Let U ⊆ Ω be relatively compact and open, Y a smooth vector field with compact support in a
+    chart domain inside U with an orthonormal frame (E_b), and φ ∈ C_c(U) with 0 ≤ φ ≤ 1 and φ = 1
+    on the support of Y. For small ε set
+    I_ε = ∫ dµ(x) ∫ over S_x of ⟨θ, Y(x)⟩ (f(exp_x(εθ)) − f(x))/ε dσ_x(θ). Cauchy–Schwarz in
+    (x, θ), with ∫ over S_x of ⟨θ, w⟩² dσ_x = (ω_(n−1)/n)|w|², gives
+    |I_ε| ≤ (ω_(n−1)/n) ‖Y‖_(L²) (∫ φ e_ε dµ)^(1/2).
+  - The term with f(x) vanishes, θ ↦ ⟨θ, Y(x)⟩ being odd. In the other, write θ = Σ a^b E_b with
+    a ∈ S^(n−1) and change variables along x ↦ exp_x(εΘ_a(x)), Θ_a = Σ a^b E_b: for small ε a
+    diffeomorphism near the support of Y whose Jacobian with respect to µ is 1 + ε div Θ_a + O(ε²)
+    uniformly (in a chart, Mathlib's change-of-variables formula and d(ι_Θ dV) = (div Θ) dV of
+    DifferentialGeometry §12.4). So I_ε → −∫ dσ(a) ∫ f div(⟨Θ_a, Y⟩Θ_a) dµ, which is
+    −(ω_(n−1)/n) ∫ f div Y dµ, the average of a^b a^c being δ^(bc)/n. Hence
+    |∫ f div Y dµ| ≤ (2E(f; U))^(1/2) ‖Y‖_(L²).
+  - In the chart, Y = (det g)^(−1/2) ψ ∂_i with ψ ∈ C_c^∞ has div Y = (det g)^(−1/2) ∂_i ψ, so
+    |∫ f ∂_i ψ dx| ≤ C ‖ψ‖_(L²(dx)), with C depending on E(f; U) and on bounds of g on a chart
+    domain whose closure lies in a larger chart inside U. Tau Ceti's criterion
+    `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_abs_integral_lineDeriv_mul_le` gives a weak
+    partial derivative ∂_i f in L² of that domain. Such domains cover Ω, so f lies in
+    W^(1,2)_loc(Ω; ℝ).
   - Conversely, e_ε(h)(x)^(1/2) is an L²(σ_x) norm of a difference quotient of h, so a seminorm in
     h. For C¹ h, |h(exp_x(εθ)) − h(x)|² ≤ ε∫_0^ε |∇h(exp_x(sθ))|² ds. Integrating, and changing
     variables along x ↦ exp_x(sθ(x)) for frame-constant θ as in the first item above, gives
@@ -300,8 +315,8 @@ pp. 27–28; PW26 §3.3, (3.4), p. 19.
 - Let X be a closed Riemann surface and Φ a nonzero holomorphic quadratic differential. Let p be
   the projection of the universal cover onto the leaf space of the lifted horizontal foliation of Φ,
   with twice the transverse-measure distance as in PW26 §3.3. In a natural coordinate w with
-  Φ = dw², away from the zeros, p is locally 2 Im w into a segment. So its density is 4 (1.2 Check
-  3) and E_ρ(p) = ½ · 4 · ∫_X |Φ| = 2‖Φ‖, which is PW26 (3.4).
+  Φ = dw², away from the zeros, p is locally 2 Im w into a segment. So its density is 4 (1.2, the
+  ι ∘ f Check) and E_ρ(p) = ½ · 4 · ∫_X |Φ| = 2‖Φ‖, which is PW26 (3.4).
 
 ### Examples
 
@@ -313,9 +328,10 @@ pp. 27–28; PW26 §3.3, (3.4), p. 19.
 
 - SobolevMapsBetweenManifolds §§4.1, 4.8, 5.1, 5.4 and 10.4: Sobolev maps, their weak
   differential and the operator-norm convention.
-- SobolevMapsBetweenManifolds §2.3 and Tau Ceti
-  `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le`: local
-  mollification and the difference-quotient criterion, for real-valued maps in 1.2.
+- SobolevMapsBetweenManifolds §2.3, DifferentialGeometry §§12.3 and 12.4 and Tau Ceti
+  `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_abs_integral_lineDeriv_mul_le`: local
+  mollification, divergence and the L² criterion for weak derivatives, for real-valued maps in
+  1.2.
 - Completed/HopfRinow Layer 1 and DifferentialGeometry Layer 3: the exponential map and flows.
 - Completed/HopfRinow Layer 2 and RiemannianGeometry §R4.6: normal balls and the injectivity
   radius, for the comparison in 1.2.
@@ -324,7 +340,8 @@ pp. 27–28; PW26 §3.3, (3.4), p. 19.
 - Tau Ceti: the universal cover, its lifted metric, deck isometries, `TauCeti.Isom`,
   `TauCeti.Manifold.dirichletEnergy`, `TauCeti.mapDirichletEnergyDensity`.
 - Mathlib: `IsQuotientCoveringMap`, `MeasureTheory.Measure.toSphere`,
-  `MeasureTheory.IsFundamentalDomain`, `stdOrthonormalBasis`, `IsRiemannianManifold`.
+  `MeasureTheory.IsFundamentalDomain`, `stdOrthonormalBasis`, `IsRiemannianManifold`,
+  `MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`.
 
 ## Layer 2: tension field and harmonic maps
 
@@ -865,8 +882,8 @@ Maps are smooth up to the boundary, as in KS24 Definition 4.17.
 
 - (a) holds iff u is critical for E among smooth maps M → N with u(∂M) ⊆ Γ.
 - (b) is (a) for Γ = S^k with values in the closed ball.
-- Let M be connected and u as in (b). Then u⁻¹(S^k) = ∂M iff u is nonconstant. Prove the forward
-  direction, with ∂_ν u = λu on ∂M for λ = ⟨∂_ν u, u⟩ > 0, as
+- Let M be connected and u as in (b). Then u⁻¹(S^k) = ∂M iff u is nonconstant. Prove that a
+  nonconstant u has u⁻¹(S^k) = ∂M, with ∂_ν u = λu on ∂M for λ = ⟨∂_ν u, u⟩ > 0, as
   `preimage_sphere_eq_boundary_of_freeBoundary`, for a compact connected manifold with boundary,
   modelled on the half-space and carrying a C¹ metric, with ν Tau Ceti's
   `TauCeti.outwardUnitNormal`. Route:
@@ -1297,6 +1314,8 @@ definitions are 2.2, 3.1 and 3.4; that roadmap's are their bordered, finite-ener
   7.1).
 - `MeasureTheory.IsFundamentalDomain`: fundamental domains for the equivariant energy (1.3).
 - `MeasureTheory.Measure.toSphere`: the area measure of a unit sphere (1.2).
+- `MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`: change of variables in charts,
+  for real-valued maps (1.2).
 - `InnerProductSpace.HarmonicOnNhd`: harmonic functions on Euclidean domains (2.2).
 
 ### From Tau Ceti
@@ -1323,9 +1342,10 @@ definitions are 2.2, 3.1 and 3.4; that roadmap's are their bordered, finite-ener
 - `TauCeti.Manifold.riemannianExp`, `TauCeti.Manifold.expDomain`,
   `TauCeti.Manifold.injectivityRadiusAt`: the exponential map (1.2) and injectivity radius (7.2).
 - `TauCeti.flowOf`: flows of vector fields (1.2).
-- `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le`: weak
-  directional derivatives from L²-bounded difference quotients on an open subset of a
-  finite-dimensional space, for real functions of finite energy (1.2).
+- `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_abs_integral_lineDeriv_mul_le`: a weak
+  directional derivative in L² for a locally integrable function whose distributional derivative
+  is bounded by the L² norm of test functions, on an open subset of a normed space, for real
+  functions of finite energy (1.2).
 - `TauCeti.UniversalCover`, `TauCeti.UniversalCover.isQuotientCoveringMap`,
   `TauCeti.UniversalCover.isLocalRiemannianIsometry_proj`,
   `Bundle.ContMDiffRiemannianMetric.universalCover`, `TauCeti.UniversalCover.loopDeckHom`,
@@ -1372,7 +1392,8 @@ definitions are 2.2, 3.1 and 3.4; that roadmap's are their bordered, finite-ener
 ### From TauCetiRoadmap.DifferentialGeometry
 
 - Layer 3 (flows): 1.2, 4.3. 12.3 (divergence, Hessian, Laplace–Beltrami), 12.4 (Riemannian
-  measure), 12.5 (divergence theorem, outward normal, Green's formula): 1.1, 2.1, 4.3, 5.1.
+  measure and d(ι_X dV) = (div X) dV), 12.5 (divergence theorem, outward normal, Green's formula):
+  1.1, 1.2, 2.1, 4.3, 5.1.
 
 ### From TauCetiRoadmap.TeichmullerGeometry
 
