@@ -1,0 +1,117 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CATZeroCubeComplexes"
+
+[[source]]
+id = "Roller"
+authors = "Martin Roller"
+title = "Poc Sets, Median Algebras and Group Actions"
+year = 2016
+arxiv = "1607.07747v1"
+locator_scheme = "theorem"
+locator = "Theorems 2.7, 2.8, 10.3, 11.5, 11.6, 11.9"
+url = "https://arxiv.org/abs/1607.07747v1"
+fetched_from = "https://arxiv.org/pdf/1607.07747v1"
+fetched_at = "2026-12-19T01:01:01Z"
+sha256 = "c6f660e6e8c1ef3774517bb9a1edcc7043cf901cc7b0ce30375a9ff607e81026"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v1"
+cited_for = ["1.2", "1.3", "7.4", "10.1"]
+
+[[source]]
+id = "HW"
+authors = "G. Christopher Hruska, Daniel T. Wise"
+title = "Finiteness properties of cubulated groups"
+year = 2014
+venue = "Compos. Math. 150 (2014), 453-506"
+arxiv = "1209.1074v3"
+locator_scheme = "theorem"
+locator = "Definition 2.10, Remark 2.12"
+url = "https://arxiv.org/abs/1209.1074v3"
+fetched_from = "https://arxiv.org/pdf/1209.1074v3"
+fetched_at = "2026-12-19T01:01:06Z"
+sha256 = "a52924e725ea4c91dff7ea76fb6526c1962ccb73a2876914bac79033a7690bfb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v3"
+cited_for = ["Conventions", "8.1"]
+
+[[source]]
+id = "NR97"
+authors = "Graham A Niblo, Lawrence Reeves"
+title = "Groups acting on CAT(0) cube complexes"
+year = 1997
+venue = "Geometry &amp; Topology 1"
+doi = "10.2140/gt.1997.1.1"
+arxiv = "math/9702231v1"
+locator_scheme = "section"
+locator = "§3"
+url = "https://arxiv.org/abs/math/9702231v1"
+fetched_from = "https://arxiv.org/pdf/math/9702231v1"
+fetched_at = "2026-12-19T01:08:06Z"
+sha256 = "460371826a15b48f5326c7208b65cdfd0b428693b8353d13bd76f31a4bb66f54"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v1"
+cited_for = ["7.3"]
+
+[[source]]
+id = "CS11"
+authors = "Pierre-Emmanuel Caprace, Michah Sageev"
+title = "Rank rigidity for CAT(0) cube complexes"
+year = 2010
+venue = "Geom. Funct. Anal. 21 Nr. 4 (2011) pp. 851--891"
+doi = "10.1007/s00039-011-0126-7"
+arxiv = "1005.5687v3"
+locator_scheme = "section"
+locator = "§1.1"
+url = "https://arxiv.org/abs/1005.5687v3"
+fetched_from = "https://arxiv.org/pdf/1005.5687v3"
+fetched_at = "2026-12-19T01:08:25Z"
+sha256 = "b8a412edfbcae2e56a684836932c1326077781465e4aef429ba5b5591b41e5b8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v3"
+cited_for = ["7.6"]
+
+[[source]]
+id = "Nica"
+authors = "Bogdan Nica"
+title = "Cubulating spaces with walls"
+year = 2004
+venue = "Algebraic &amp; Geometric Topology 4"
+doi = "10.2140/agt.2004.4.297"
+arxiv = "math/0309001v3"
+locator_scheme = "theorem"
+locator = "Definition 2.1"
+url = "https://arxiv.org/abs/math/0309001v3"
+fetched_from = "https://arxiv.org/pdf/math/0309001v3"
+fetched_at = "2026-12-19T01:08:41Z"
+sha256 = "f3b9f0042b11d03b5213ec6015d2927f125b488965faa4f3b5855b319c7b62b9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v3"
+cited_for = ["Conventions", "6.3"]
+
+[[source]]
+id = "AGM"
+authors = "Ian Agol, Daniel Groves, Jason Fox Manning"
+title = "An alternate proof of Wise's Malnormal Special Quotient Theorem"
+year = 2014
+arxiv = "1405.0726v2"
+locator_scheme = "theorem"
+locator = "Definition 5.12, Lemma 5.13"
+url = "https://arxiv.org/abs/1405.0726v2"
+fetched_from = "https://arxiv.org/pdf/1405.0726v2"
+fetched_at = "2026-12-19T01:08:47Z"
+sha256 = "5834a4cb76a6ba7f345fc96d91a651fec52503050de851b582a11a97255e79e1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v2"
+cited_for = ["9.4"]

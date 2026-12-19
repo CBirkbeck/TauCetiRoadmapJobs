@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CATZeroCubeComplexes~2",
+  "head": "8777f2cdd6a59b9135c6a6a5c4e3c2a5fcc9fcd4",
+  "pr": 7208,
+  "folder": "CATZeroCubeComplexes",
+  "date": "2026-12-19",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 8,
+  "format_notes": 4,
+  "notes": "Full review. Seeded sample (1.1, 1.2, 2.3, 3.1, 4.1, 4.3, 5.2, 5.3, 6.1, 6.3, 8.1, 8.3, 9.1, 10.2, 10.5) checked against Roller, Nica, Hruska-Wise 2014, Hruska-Wise 2009, Bergeron-Wise, Agol, AGM, Haglund, Caprace-Sageev and Niblo-Reeves 1997 (about 110 locators); the corrections of BW 1.4, Agol section 6, CS Prop 3.5 and AGM 5.13 verified; unconsulted sources listed as not verifiable. Adversarial table with computed values; supplier citations resolved at the heads of PolyhedralAndCubicalComplexesDictionary, CATZeroSpacesPartII and GromovHyperbolicGroups and on main; Tau Ceti declarations opened at the pin. Suggested.lean elaborates with sorry only; #check of the headline theorems; scratch statements show three absent headlines statable. Dependency check: 0 problems. Automatic form hits reviewed: PR numbers real, TeX hits in multi-line code spans, 'so far' and the dictionary's declaration name set aside as false positives. Scope: mainstream (geometric group theory).",
+  "text": "b79fbfd216df903c",
+  "supplier_gaps": "add"
+ }
+}
