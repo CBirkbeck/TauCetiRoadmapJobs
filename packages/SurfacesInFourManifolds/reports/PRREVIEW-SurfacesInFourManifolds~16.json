@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SurfacesInFourManifolds~16",
+  "head": "ff7e29e44c46375c95555727215f854e6e569000",
+  "pr": 7143,
+  "folder": "SurfacesInFourManifolds",
+  "date": "2026-12-18",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 11 changed lines since a97f99c: the two rewritten sentences (overview, not-treated list) checked against KhovanovHomology 7.5-7.6 and KnottedSurfaceMovies 4.1, 4.2, 4.5 at this head; previous C01 and C03 repaired, C02 (cycle on main, untouched) and N01 carried; title and description checked against the head and the folder's diff, no remark; automatic checks all passed; depcheck 0 problems; section check 0 new against main; Suggested.lean elaborates with five sorry warnings only; no source locator in the changed passages",
+  "text": "29549443c983a76f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ff7e29e44c46375c95555727215f854e6e569000",
+   "head": "551a20b4ef671c1b0ccdb2a12033ce062f7255f8",
+   "findings": 1,
+   "lines": 20,
+   "folders": [
+    "SurfacesInFourManifolds"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "71d2f7369b28a838",
+   "to": "29549443c983a76f"
+  }
+ }
+}
