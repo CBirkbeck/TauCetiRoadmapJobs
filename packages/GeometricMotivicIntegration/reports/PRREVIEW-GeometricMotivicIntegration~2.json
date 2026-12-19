@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricMotivicIntegration~2",
+  "head": "191623aeacfb8f784457644d3fbc7bca8735d312",
+  "pr": 7175,
+  "folder": "GeometricMotivicIntegration",
+  "date": "2026-12-19",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. The nine findings, four corrections and four format notes of the previous review are all repaired. All 15 sampled targets and about 70 locators checked against 11 sources (Greenberg on Numdam, ten arXiv texts). 60 cross-roadmap section citations resolved (16 roadmaps on main, DonaldsonThomasTheoryDictionary at its open head). Dependency check: 0 problems. Suggested.lean elaborates with four sorry warnings only; the 11 elaborated types match the README; one-tactic probes close nothing; bettiNumber equals TauCeti.bettiNumber by rfl. Automatic checks all passed. New findings: the k[t]-morphism change of variables that the route of 3.4 needs is stated nowhere; Layer 1 lacks 'reduced'; stable cylinders are not a Boolean algebra; the non-example of 0.1 fails in characteristic 2.",
+  "text": "cd9dcc350cd0de95",
+  "supplier_gaps": "add"
+ }
+}
