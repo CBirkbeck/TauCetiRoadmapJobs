@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MotivicSteenrodOperations~2",
+  "head": "fd86becb3b6de6d4f781365e31b76cf5d84db7bf",
+  "pr": 7211,
+  "folder": "MotivicSteenrodOperations",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Earlier findings: R01-R08 repaired, R09 partly (now R01: nu_i-varieties defined here and in NormVarietiesAndRostVarieties 0.2). R02: faithful action of A_l on H^*((BZ/l)^N) cited to BordismFormalGroups 2.2, which does not state it for odd l. All 15 sampled targets checked; 30 source locators reopened this round in Haesemeyer-Weibel and Voevodsky (Reduced power operations), the rest in the earlier round against the same texts. 118 cross-roadmap citations of the changed sections resolved. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with two sorry warnings only, one-tactic probe closes neither theorem, #check of all 6 declarations shows no lost binder. Automatic checks all passed. Scope: mainstream mathematics.",
+  "text": "66d91a54414cbd7c",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "`ν_i`-varieties are defined here and in NormVarietiesAndRostVarieties, and each roadmap says the other uses its definition",
+    "where": "NormVarietiesAndRostVarieties §0.2 and its consumer line cite MotivicSteenrodOperations §4.4",
+    "raised": "PRREVIEW-MotivicSteenrodOperations~2"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: `TauCetiRoadmap/MotivicSteenrodOperations/metadata.toml` should read `topic = \"math.KT\"` followed by `core = true`.",
+    "where": "`core = true` in this roadmap's `metadata.toml`",
+    "raised": "PRREVIEW-MotivicSteenrodOperations~2"
+   }
+  ]
+ }
+}
