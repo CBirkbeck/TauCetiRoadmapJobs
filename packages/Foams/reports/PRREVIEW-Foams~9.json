@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Foams~9",
+  "head": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+  "pr": 7229,
+  "folder": "Foams",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 27 changed lines since 992c940. Checked every added line (overview sentence, Needs lines of 0.9, 2.4, 7.2, supplier sentences of 7.2 and 7.4, supplier table rows, link definitions) and the affected untouched text; resolved 11 cross-roadmap citations at this head; compared LinkDiagrams 1.6, 1.8, 2.1, 2.2, 2.5 with KhovanovHomology at the merge base (renumbering only); recomputed the Checks of the cited sections and of the seeded 2.4 and 7.2; depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; automatic checks all passed. Source locators of the seeded sample not re-read (untouched by the change, no manifest). Four small corrections, one on untouched text.",
+  "text": "288ec7e1fdf07cb3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+   "head": "6dd668aef13e63dcc4f49f3915a39b5b3cbc0e39",
+   "findings": 3,
+   "lines": 12,
+   "folders": [
+    "Foams"
+   ],
+   "corrections": true,
+   "onto": "fa23afee8b9bcf1d2af97f85944627188449cef0"
+  }
+ }
+}
