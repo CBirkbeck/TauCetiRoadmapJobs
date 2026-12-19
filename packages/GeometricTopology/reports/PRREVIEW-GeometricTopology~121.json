@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~121",
+  "head": "c9bb4bdd031c152d994dbf690e8c4210284325b5",
+  "pr": 7224,
+  "folder": "GeometricTopology",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since 966ff0b. Checked: the four re-wrapped passages (5.3, 8.1 twice, the Suggested.lean docstring) change no statement; the Downstream consumers entry for DehnSurgeryIntersectionGraphs against every GeometricTopology citation of that roadmap at this head (exact match, 2.1 and 11.2.1 now cited by its taming lemma); Layers 2.1, 11.2, 11.2.1 opened. Previous R01 is deferred (D01, stands); previous C01 and N01 repaired; inherited gap token carried as C02; description sentence on the product theorem citation is C01. Seeded sample lies outside the changed passages. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning, all automatic checks passed.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The product theorem for a closed incompressible torus in `T² × [0, 1]` is now a target to prove in two roadmaps of this pull request",
+    "where": "DehnSurgeryIntersectionGraphs §§4.3 and 6.1, in this pull request",
+    "raised": "PRREVIEW-GeometricTopology~118"
+   }
+  ],
+  "text": "2f9255e385b1d061",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c9bb4bdd031c152d994dbf690e8c4210284325b5",
+   "head": "6a29589fd81c6f96f1e5db0c9f076c1a43269658",
+   "findings": 2,
+   "lines": 8,
+   "folders": [
+    "GeometricTopology"
+   ],
+   "corrections": true,
+   "onto": "5607c9455d290bb09eff416b2eb029148146e5fd"
+  }
+ }
+}
