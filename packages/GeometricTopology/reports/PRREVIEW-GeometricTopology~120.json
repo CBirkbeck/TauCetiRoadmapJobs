@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~120",
+  "head": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+  "pr": 7229,
+  "folder": "GeometricTopology",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 992c940. Checked the rewritten Downstream consumers bullet against LinkDiagrams and KhovanovHomology at this head (needs lines and supplier contracts), recomputed the boundary-orientation convention against 6.5 on the product cylinder, compared the README with the merge base (no layer or item removed), read the description against the head. Automatic checks all passed; depcheck 0 problems, sections 0 findings; Suggested.lean elaborates with 38 sorry warnings and no error. No seeded sample target falls in changed or affected text. C01 (KhovanovHomology's use of Layer 1.3 no longer recorded) and C02 (untouched inherited gap token) carried from the previous review of the same head.",
+  "text": "288ec7e1fdf07cb3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+   "head": "d931e16de5c6e70bdeadbc5e8b1b33839d093b3b",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "GeometricTopology"
+   ],
+   "corrections": true,
+   "onto": "6dd668aef13e63dcc4f49f3915a39b5b3cbc0e39"
+  }
+ }
+}
