@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DigitalFunctionsAndPrimes~2",
+  "head": "6eaa41fa93f49d81955787f113c0780da665b594",
+  "pr": 7214,
+  "folder": "DigitalFunctionsAndPrimes",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. All findings, corrections and notes of the previous review are repaired at this head. Seeded sample (0.2, 0.3, 1.1, 1.4, 2.1, 2.2, 2.3, 3.2, 3.3, 4.2, 4.4, 5.1, 5.2, 5.4, 6.2) and further locators checked against Maynard 2019 (arXiv v2), Maynard 2022 (arXiv v1) and the scan of Gelfond 1968: 30 locators. Recomputed: window-matrix eigenvalues for a0 = 4 and 0 (one- and two-sided, both exponents), L(D), all exact rational margins, the 1-dimensional reductions of four of the nine integrals, Gelfond exponents. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes none of the 17 theorems. One P2 finding: the Summary's Type I sentence omits the two-consecutive-digits hypothesis and is refuted by the example of the 3.4 Check. Two small corrections: the count bound in the application of the geometry-of-numbers lemma in 5.5, and core = true missing from metadata.toml.",
+  "text": "d3da013afab1dd61",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the line `core = true` has to be added after `topic = \"math.NT\"` in `TauCetiRoadmap/DigitalFunctionsAndPrimes/metadata.toml`.",
+    "where": "`core = true` in this roadmap's `metadata.toml`, a file this round may not edit",
+    "raised": "PRREVIEW-DigitalFunctionsAndPrimes~2"
+   }
+  ]
+ }
+}
