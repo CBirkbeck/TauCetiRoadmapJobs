@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnalyticNumberTheoryPartII~20",
+  "head": "b15fccd161b2c20f9cb339c30e94ba5ff21de092",
+  "pr": 7167,
+  "folder": "AnalyticNumberTheoryPartII",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 76264a5: the previous C01 (In Tau Ceti line of §5.3j) and C02 (Needs line of §5.21j) are repaired, with all twelve Tau Ceti declarations opened at the pin under their full names; previous C03, C04 (untouched text) and N01 are carried as C01, C02, N01. Title and description checked sentence by sentence against the head: no contradiction, nothing unstated. Seeded sample lies outside the changed passages. Gate rerun: all pass except the outside-folder rule on the pull request's own sibling folders (set aside); depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with 14 sorry warnings only.",
+  "text": "aacd03285ef1011f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b15fccd161b2c20f9cb339c30e94ba5ff21de092",
+   "head": "43ce76da951c74d1ad4fd0dcc0bd0b164f32513a",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "AnalyticNumberTheoryPartII"
+   ],
+   "corrections": true,
+   "onto": "1919d7b7a4154bfe96a4642cf5a129539cd95afb"
+  },
+  "rewrote": {
+   "from": "234c92fa410082fb",
+   "to": "e08684cc5669a014"
+  }
+ }
+}
