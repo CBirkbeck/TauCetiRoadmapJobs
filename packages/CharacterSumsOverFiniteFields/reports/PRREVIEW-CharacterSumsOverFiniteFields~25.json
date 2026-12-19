@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CharacterSumsOverFiniteFields~25",
+  "head": "8c84dc335a6f3686526cc097a9579cc0aa58495a",
+  "pr": 7206,
+  "folder": "CharacterSumsOverFiniteFields",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 25 changed lines since f50dae0. Checked the dyadic Kloosterman bound added to 7.5: the bound computed for every odd mn at k = 1..11 and for mn = 1 mod 8 at k = 13, 14 (max ratio 2.828426 against 2*sqrt 2); the phase expansion and both parity cases of the proof of record reproduced on nine instances; the four Check values and the maxima at k = 8, 14; the Lean signature (elaboration exit 0, sorry the only warning); Knightly-Li Propositions 9.7-9.8 read; dependency check 0 problems; automatic checks all passed; the description's sentence on this folder agrees with the head. Seeded sample: no target lies in the changed or affected text. Three small corrections (no locator for the dyadic bound; Needs line of 7.5 omits 7.3; untouched 5.1 predates TauCeti.kloostermanSum). Dabrowski-Fisher 1997 could not be read this round.",
+  "text": "82a43ab3634ecb87",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8c84dc335a6f3686526cc097a9579cc0aa58495a",
+   "head": "f900b0645e6f7d7bcdbefbd72b9a4eb683cd84a2",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "CharacterSumsOverFiniteFields"
+   ],
+   "corrections": true,
+   "onto": "dd126cf268f3515bf36dd8cea4088f91ad175f2f"
+  }
+ }
+}

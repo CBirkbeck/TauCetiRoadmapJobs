@@ -85,3 +85,21 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["3.1a"]
+
+[[source]]
+id = "dabrowskifisher1997"
+authors = "R. Dąbrowski, B. Fisher"
+title = "A stationary phase formula for exponential sums over Z/p^mZ and applications to GL(3)-Kloosterman sums"
+year = 1997
+venue = "Acta Arithmetica 80 (1), 1-48"
+doi = "10.4064/aa-80-1-1-48"
+locator_scheme = "equation"
+locator = "(3.5), p. 35; Example 1.15, pp. 15-16"
+url = "https://matwbn.icm.edu.pl/ksiazki/aa/aa80/aa8011.pdf"
+fetched_from = "https://matwbn.icm.edu.pl/ksiazki/aa/aa80/aa8011.pdf"
+fetched_at = "2026-12-19T07:41:14Z"
+sha256 = "91a17e6c3ed4f814767cb23d7ad5faaec81806cac0d166b27fa1d78c66587125"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["7.5"]
