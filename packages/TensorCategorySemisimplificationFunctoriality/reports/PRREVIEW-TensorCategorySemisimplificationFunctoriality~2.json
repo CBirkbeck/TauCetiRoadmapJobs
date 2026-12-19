@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TensorCategorySemisimplificationFunctoriality~2",
+  "head": "94073ee778f4aeaef5daca2893ce5322d6103fa5",
+  "pr": 7028,
+  "folder": "TensorCategorySemisimplificationFunctoriality",
+  "date": "2026-12-19",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 10,
+  "format_notes": 1,
+  "notes": "Full re-review. Scope check passed (mainstream; venue of Etingof-Ostrik verified from the Crossref record of the chapter DOI). All 14 sampled targets checked against Etingof-Ostrik arXiv v4 (26 locators) and Andre-Kahn (5 locators); Nichols-Zoeller and EGNO not readable or not opened. 15 cross-roadmap citations resolved on main. Dependency check 0 problems, section check 0 findings, no change outside the folder. Suggested.lean elaborates with sorry the only warning; elaborated types compared with the README (two theorems lose the field and Hom-finiteness binders, counterexample given); one-tactic probe and a Nichols-Zoeller statability probe run in scratch copies. Previous round: 7 of 9 findings repaired, 2 partly.",
+  "text": "467757586d0cbbd2",
+  "supplier_gaps": "add"
+ }
+}
