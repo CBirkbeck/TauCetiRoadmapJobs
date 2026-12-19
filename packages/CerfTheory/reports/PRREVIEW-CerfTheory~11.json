@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CerfTheory~11",
+  "head": "4c34310120eb77be0f2740311ccf9bcebeddeb48",
+  "pr": 7149,
+  "folder": "CerfTheory",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 26 changed lines since 525aef3. Checked the new section 6.3, the added downstream-consumer sentence and the extended Laudenbach reference against Asterisque 12 (Theoreme III.1.3, the lemma of V.4.2, III.4.3.2, Prop. III.3.1), the four GeometricTopology supplier sections on main, and the consumer SphereSystemsInThreeManifolds at this head; of the seeded sample only 6.2 lies in affected text and was checked. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with five sorry warnings only. No finding; three small corrections (Needs line of 6.3, route's sketched case (H1), gloss of the consumer sentence).",
+  "text": "350492e5cc1e8b01",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4c34310120eb77be0f2740311ccf9bcebeddeb48",
+   "head": "bd17dd7ff76bab4aad41e0605dd338abddffab78",
+   "findings": 3,
+   "lines": 20,
+   "folders": [
+    "CerfTheory"
+   ],
+   "corrections": true
+  }
+ }
+}
