@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GeometrizationAndItsConsequences"
+
+[[source]]
+id = "AschenbrennerFriedlWilton"
+authors = "Matthias Aschenbrenner, Stefan Friedl, Henry Wilton"
+title = "3-manifold groups"
+year = 2012
+arxiv = "1205.0202v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.17"
+url = "https://arxiv.org/abs/1205.0202v3"
+fetched_from = "https://arxiv.org/pdf/1205.0202v3"
+fetched_at = "2026-12-19T02:18:53Z"
+sha256 = "1981425b67e661826ce6552464044381279a945807dcb33119d3a18a03dd728e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v3"
+cited_for = ["1.5", "3.5", "4.1"]
