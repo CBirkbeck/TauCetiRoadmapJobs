@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleMassFormula~9",
+  "head": "c695657547f183a8f0d9097f96cd3ec7c1a2680a",
+  "pr": 7232,
+  "folder": "EtaleMassFormula",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "review of the change against main: 515 changed lines since 328cbd6. Checked: every Tau Ceti declaration of the new From Tau Ceti list at the pin f98bd9c (file and statement), the library definitions against the README's, the record (no layer or item removed), the adversarial table with computed values for every changed statement, 2 supplier citations of changed sections, Kedlaya and Wood locators against the arXiv texts (Bhargava 2007 unreadable), elaboration (7 Layer 4 sorry warnings only), dependency check clean, automatic checks (letI note kept as a format note), description against the head (one small correction).",
+  "text": "ae480ac64bf2be19",
+  "supplier_gaps": "add"
+ }
+}
