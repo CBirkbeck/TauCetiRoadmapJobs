@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DecoratedRadoGroups~2",
+  "head": "bb2ed16703b817da58f88098b7b85ff95e458a98",
+  "pr": 7246,
+  "folder": "DecoratedRadoGroups",
+  "date": "2026-12-19",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full re-review. The four findings of the previous review are repaired. Scope: mainstream (Koymans-Pagano, Math. Z. 306 (2024), venue verified by Crossref). All 15 sampled sections and every other KP locator (45) checked against arXiv:2301.10342v1; a cited footnote and two journal page numbers could not be verified there. Adversarial pass over every statement with computed values; three false sentences found beside the stated results (Check of 5.3 at l=2, Summary without the fibre hypothesis, Downstream consumers without the conditions of KP Thm 1.2). Supplier citations resolved on main (CohomologyOfGroups 5.2, InductionRestrictionPartII RS.6.8, ProfiniteCohomology 2.1, 3.1, 4.2, 5.5, 8.1). Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning, one-tactic probe closes none of the 20 theorems. One automatic check set aside as a false positive (a roadmap declaration reported as missing from the libraries).",
+  "text": "1c8d9c26de3b0091",
+  "supplier_gaps": "add"
+ }
+}
