@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicLFunctionsAndLocalFactors~68",
+  "head": "43ce76da951c74d1ad4fd0dcc0bd0b164f32513a",
+  "pr": 7167,
+  "folder": "AutomorphicLFunctionsAndLocalFactors",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 76264a5: both small corrections of the previous review are repaired and recomputed (nu=1 epsilon value; Tate's unit volume against AnalyticNumberTheoryPartII 5.3j); three supplier citations of the changed sections resolved at this head; title and description read against the head (one sentence overtaken, C01); automatic checks all passed, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with 14 sorry warnings and no error; seeded sample lies outside the changed passages and no source was read this round",
+  "text": "36d31ac0055c357a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "43ce76da951c74d1ad4fd0dcc0bd0b164f32513a",
+   "head": "43ce76da951c74d1ad4fd0dcc0bd0b164f32513a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "e08684cc5669a014",
+   "to": "36d31ac0055c357a"
+  }
+ }
+}
