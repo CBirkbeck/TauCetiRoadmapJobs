@@ -7,7 +7,7 @@ authors = "Luke Sernau (simplification, repository owner lsernau), with Claude; 
 title = "abc-lean: abc, Riemann, Vojta and related theorems, in Lean 4 (a rewriting of the Lean proofs of the release of Alpöge et al.; commit 6b1a33c1a32933e35fb9584b09ac00f74f4eea16)"
 year = 2026
 locator_scheme = "section"
-locator = "src/New/Foundations/RankModule (Premodule.lean, Points.lean, Defs.lean, Operations.lean, Products.lean, Continuity.lean, Dimension.lean, Hom.lean, Definable.lean); src/Lib/LinearAlgebra (MatrixOnTuples.lean, Denominator/FractionField.lean); src/Lib/ValuedLattice/Basic.lean; located only: src/New/Foundations/RankModule (Completion.lean, Subquotient.lean, LogVolume.lean)"
+locator = "src/New/Foundations/RankModule (Premodule.lean, Points.lean, Defs.lean, Operations.lean, Products.lean, Continuity.lean, Dimension.lean, Hom.lean, Definable.lean); src/Lib/LinearAlgebra/Denominator/FractionField.lean; src/Lib/ValuedLattice/Basic.lean; files and declarations as named at each section of the design"
 version_note = "Single commit 6b1a33c (Initial release, 2026-12-18); files and declarations are cited by path and name at that commit. The README was fetched here; the files named in the locator, and GeneratedHom.lean, Levels.lean and Filtration.lean of the same folder, were read through the sources service under scratch keys of this one work, all raw, with no refusal. Machine-written and unrefereed; the RankModule files are default build targets but are not among the theorems tested by the repository's Check.lean. Apache-2.0 (NOTICE: Anthropic, PBC)."
 url = "https://raw.githubusercontent.com/lsernau/abc-lean/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/README.md"
 fetched_from = "https://raw.githubusercontent.com/lsernau/abc-lean/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/README.md"
@@ -16,7 +16,7 @@ sha256 = "b445ebecd476a52b5966dd104f589d048cdb5903ba09eba91d6b70632c84811d"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-19"
-cited_for = ["T1", "T2", "T3", "T4", "T5", "T6", "T7"]
+cited_for = ["1.1", "1.2", "1.3", "2.1", "2.2", "2.3", "2.4", "3.1", "3.2", "3.3", "3.4", "3.5", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "5.1", "5.2", "5.3", "6.1", "6.2", "7.1", "7.2", "7.3", "7.4", "8.1", "8.2", "8.3", "8.4", "8.5"]
 
 [[source]]
 id = "Li21"
@@ -27,7 +27,7 @@ venue = "J. Lond. Math. Soc. (2) 103 (2021), no. 1, 222-249"
 doi = "10.1112/jlms.12372"
 arxiv = "1901.07158v2"
 locator_scheme = "theorem"
-locator = "Definitions 2.1-2.2, Theorem 2.4, Definition 3.1, Theorem 3.3"
+locator = "Definition 2.2, p. 4"
 url = "https://arxiv.org/abs/1901.07158v2"
 fetched_from = "https://arxiv.org/pdf/1901.07158v2"
 fetched_at = "2026-12-19T19:34:27Z"
@@ -35,5 +35,5 @@ sha256 = "420de2626a47da57aa799c639189dce9525347420b8011ea3186f14c40650a81"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-19"
-version_note = "arXiv v2 (July 2020); numbering read in that version, not checked against the published version. Classical comparison for T1 and T5: Sylvester module and matrix rank functions (Definitions 2.1-2.2) and Malcolmson's correspondence between them (Theorem 2.4), and their extension to pairs of modules (Definition 3.1, Theorem 3.3), normalised by dim R = 1 as a dimension module is normalised by dim W = 1 in arity one; no statement or route rests on it."
-cited_for = ["T1", "T5"]
+version_note = "arXiv v2 (July 2020); the design cites the numbering of that version, which it names, and does not rely on the published numbering. Classical comparison for 6.1: Sylvester matrix rank functions (Definition 2.2, printed page 4), which t -> dim(t applied to the greatest subspace) is in every dimension module; no statement or route rests on it."
+cited_for = ["6.1"]

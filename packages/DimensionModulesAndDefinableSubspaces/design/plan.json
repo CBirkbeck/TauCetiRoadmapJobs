@@ -1,0 +1,1493 @@
+{
+  "roadmap": "DimensionModulesAndDefinableSubspaces",
+  "title": "Dimension modules and definable subspaces",
+  "parent": null,
+  "summary": "Submodule calculi without elements (objects, hom, relative images and preimages, a modular value), strict calculi and their module of points with the representation theorem, subspaces and the rules of calculation, relative values with the codimension count for a well-founded relation and the mass and dimension formulas, the bridge between strict calculi with least and greatest subspaces and strict measured systems of finite mass, dimension modules as the finite-mass systems of mass one, lax maps, reductions and exact maps along a ring map, and labelled formulas with definable subspaces and clearing denominators over a localisation.",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "1",
+      "title": "Submodule calculi",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "definition",
+          "name": "SubmoduleCalculus",
+          "statement": "A submodule calculus over R: objects Obj(ι) for every arity, R-submodules hom(A,B) of κ×ι matrices, relative image tA+B and relative preimage A∩t⁻¹B, and real val, with (P0)–(P6). Then (a) ≤ is a preorder, t ∈ hom(A,tA+B), B ≤ tA+B, A∩t⁻¹B ≤ A, t ∈ hom(A∩t⁻¹B,B); (b) both operations monotone, val(A+A′) ≤ val D for A, A′ ≤ D; (c) hom antitone/monotone, tA+B ≤ B′ iff t ∈ hom(A,B′) and B ≤ B′, A′ ≤ A∩t⁻¹B iff A′ ≤ A and t ∈ hom(A′,B); (d) (P3), (P4) determine the operations up to equivalence; invariance up to equivalence under t−t′ ∈ hom(A,B) and unit multiples.",
+          "hypotheses": [
+            "R a commutative ring",
+            "arities: finite types of the lowest universe",
+            "(P0)–(P6)"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Premodule.lean: structure Premodule, mem_mapSup_self, mem_infComap_self, mapSup_mono, infComap_mono, val_mapSup_le"
+          },
+          "prerequisites": [
+            "mathlib:Submodule",
+            "mathlib:Matrix"
+          ],
+          "api": [
+            {
+              "name": "le",
+              "role": "preorder",
+              "statement": "A ≤ A′ iff 1 ∈ hom(A,A′); reflexive and transitive"
+            },
+            {
+              "name": "mem_hom_relImage",
+              "role": "universal property",
+              "statement": "t ∈ hom(A, tA+B) and B ≤ tA+B"
+            },
+            {
+              "name": "relPreimage_le",
+              "role": "universal property",
+              "statement": "A∩t⁻¹B ≤ A and t ∈ hom(A∩t⁻¹B, B)"
+            },
+            {
+              "name": "relImage_mono",
+              "role": "monotonicity",
+              "statement": "A ≤ A′, B ≤ B′ ⇒ tA+B ≤ tA′+B′, and dually for preimages"
+            },
+            {
+              "name": "relImage_le_iff",
+              "role": "characterisation",
+              "statement": "tA+B ≤ B′ iff t ∈ hom(A,B′) and B ≤ B′"
+            },
+            {
+              "name": "relImage_equiv_of_sub_mem",
+              "role": "invariance",
+              "statement": "t−t′ ∈ hom(A,B) ⇒ tA+B and t′A+B are equivalent"
+            }
+          ],
+          "tests": [
+            {
+              "name": "trivial calculus",
+              "kind": "degenerate",
+              "statement": "One object per arity, all matrices, val = 0: a calculus over every R, the zero ring included."
+            },
+            {
+              "name": "field calculus, characteristic 2",
+              "kind": "computation",
+              "statement": "A = F₂(1,1), t = (1 1), B = 0: tA+B = 0, A∩t⁻¹B = A, (P6) 0+1 = 1+0."
+            },
+            {
+              "name": "lattice calculus",
+              "kind": "computation",
+              "statement": "A = O, t = (π), B = π²O: both operations give πO, (P6) −1+(−1) = 0+(−2)."
+            },
+            {
+              "name": "dim² is not modular",
+              "kind": "non-example",
+              "statement": "A = K², t = (1 0), B = 0: left 1+1 = 2, right 4+0 = 4."
+            },
+            {
+              "name": "(P3) pins the relative image",
+              "kind": "non-example",
+              "statement": "tA+B := B fails (P3) at A = K, t = (1), B = 0, s = 1, Y = 0."
+            },
+            {
+              "name": "(P5) and all matrices",
+              "kind": "characterisation",
+              "statement": "hom = all matrices forces val constant per arity (two-object calculus)."
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.dist_relImage_add_dist_relPreimage_le",
+          "statement": "d(A,A′) = 2 val(A+A′) − val A − val A′ is a pseudometric on Obj(ι), equal to val(A+A′) − val(A∩1⁻¹A′), with |val A − val A′| ≤ d; contraction d(tA+B,tA′+B′) + d(A∩t⁻¹B,A′∩t⁻¹B′) ≤ d(A,A′) + d(B,B′); hence both operations uniformly continuous and val 1-Lipschitz. Defines completeness in an arity and completeness.",
+          "hypotheses": [
+            "C a submodule calculus"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Premodule.lean: pseudoMetricSpace, dist_def, dist_mapSup_add_dist_infComap_le, uniformContinuous_mapSup, uniformContinuous_infComap, uniformContinuous_val; src/Lib/ValuedLattice/Basic.lean, uniformContinuous_uncurry_of_dist_le"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "mathlib:PseudoMetricSpace",
+            "mathlib:CompleteSpace",
+            "mathlib:LipschitzWith.uncurry",
+            "mathlib:LipschitzWith.uniformContinuous"
+          ],
+          "api": [
+            {
+              "name": "pseudoMetricSpace",
+              "role": "structure",
+              "statement": "the pseudometric d on Obj(ι)"
+            },
+            {
+              "name": "IsComplete",
+              "role": "predicate",
+              "statement": "Obj(ι) complete for d in every arity"
+            }
+          ],
+          "tests": [
+            {
+              "name": "two lines",
+              "kind": "computation",
+              "statement": "Distinct lines of K²: d = 2·2 − 1 − 1 = 2."
+            },
+            {
+              "name": "lattices",
+              "kind": "computation",
+              "statement": "d(π^aO, π^bO) = abs(a−b); integer distances, so the lattice calculus is complete."
+            },
+            {
+              "name": "val = 0",
+              "kind": "non-example",
+              "statement": "Field calculus with val = 0: d vanishes between distinct objects."
+            },
+            {
+              "name": "sharpness",
+              "kind": "computation",
+              "statement": "t = 1, A = K, A′ = B = B′ = 0: 1 = 1; lines ℓ₁, ℓ₂ crossed: 0 against 4."
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.exists_isProduct",
+          "statement": "For a splitting e of ι into blocks μ_j and objects A_j, some S of arity ι has i_j ∈ hom(A_j,S) and p_j ∈ hom(S,A_j) for all j.",
+          "hypotheses": [
+            "C a submodule calculus",
+            "e a splitting of ι into blocks"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Premodule.lean, exists_pi"
+          },
+          "prerequisites": [
+            "target:1.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "model",
+              "kind": "computation",
+              "statement": "In the field calculus S = ∏_j A_j only."
+            },
+            {
+              "name": "non-unique",
+              "kind": "non-example",
+              "statement": "In the two-object calculus both objects are products of every family."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Strict calculi and the module of points",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "definition",
+          "name": "SubmoduleCalculus.IsStrict",
+          "statement": "Strict: 1 ∈ hom(A,A′) and val A′ ≤ val A imply A = A′. Covers (Y,p) of X: up ∈ hom(Y,D) iff u ∈ hom(X,D). (a) in every calculus the projection of a product of X and A is a cover, with a ∈ hom(S,A), j ∈ hom(A,S), aj = 1, pj = 0; (b) in a strict calculus, s ∈ hom(X, tA+B) gives a cover (Y,p) and a ∈ hom(Y,A) with sp − ta ∈ hom(Y,B).",
+          "hypotheses": [
+            "C a submodule calculus",
+            "(b): C strict"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Premodule.lean, ValuedModule; src/New/Foundations/RankModule/Points.lean: Cover, exists_cover_directSum, exists_cover_sub_mem"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.3"
+          ],
+          "api": [
+            {
+              "name": "Cover",
+              "role": "structure",
+              "statement": "an object Y with a matrix p satisfying the cover property"
+            },
+            {
+              "name": "exists_cover_split",
+              "role": "lemma",
+              "statement": "sums split on a cover (b)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "two-object calculus",
+              "kind": "non-example",
+              "statement": "a ≤ b, val b ≤ val a, a ≠ b: not strict."
+            },
+            {
+              "name": "covers in the model",
+              "kind": "characterisation",
+              "statement": "In the field calculus (Y,p) is a cover of X iff pY = X."
+            },
+            {
+              "name": "lattice systems",
+              "kind": "compatibility",
+              "statement": "The lattices of a lattice system (LatticeSystemsWithRealScalingAndPlaces §§3.1–3.2) with val = ind form a strict calculus without ⊥ or ⊤."
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "definition",
+          "name": "SubmoduleCalculus.almostAllChains",
+          "statement": "Chains of covers, extension preorder, and the filter of sets containing almost all chains (every chain has an extension all of whose extensions lie in the set); the filter is proper by (P0). Almost-all induction.",
+          "hypotheses": [
+            "C a submodule calculus"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Points.lean: Filter.generic, ChainTo, Chain, eventually_of_extend"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "mathlib:Filter",
+            "mathlib:Filter.NeBot"
+          ],
+          "api": [
+            {
+              "name": "CoverChain",
+              "role": "type",
+              "statement": "finite chains of covers"
+            },
+            {
+              "name": "almostAllChains_neBot",
+              "role": "instance",
+              "statement": "the filter is proper"
+            },
+            {
+              "name": "eventually_of_extend",
+              "role": "induction",
+              "statement": "almost-all induction"
+            }
+          ],
+          "tests": [
+            {
+              "name": "directed preorders",
+              "kind": "compatibility",
+              "statement": "On a nonempty directed preorder the definition gives Filter.atTop."
+            },
+            {
+              "name": "two incomparable points",
+              "kind": "non-example",
+              "statement": "Filter.atTop contains ∅; the filter here contains only the whole set."
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "kind": "construction",
+          "name": "SubmoduleCalculus.pointModule",
+          "statement": "Compatible families F (rows w(σ) ∈ R^(ν_σ), pulled back along covers for almost all σ), tuples lying in an object, compatible choice, null families, W = F/N and points(A) ⊆ W^ι; t ∈ hom(A,B) iff t maps tuples lying in A to tuples lying in B; null tuples lie in every object.",
+          "hypotheses": [
+            "C a submodule calculus"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Points.lean: CompatibleRows, Chain.eval, exists_eventually_eval, tuplesInto, mem_hom_iff_mapsTo, Carrier, toCarrier_eq_zero_iff, points, comap_points"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.2",
+            "mathlib:Submodule.mkQ",
+            "mathlib:Submodule.mkQ_surjective",
+            "mathlib:Filter.Eventually"
+          ],
+          "api": [
+            {
+              "name": "compatibleFamilies",
+              "role": "submodule",
+              "statement": "the R-module F"
+            },
+            {
+              "name": "exists_eventually_solves",
+              "role": "choice",
+              "statement": "compatible choice"
+            },
+            {
+              "name": "points",
+              "role": "construction",
+              "statement": "points(A) ⊆ W^ι, a submodule"
+            }
+          ],
+          "tests": [
+            {
+              "name": "trivial calculus",
+              "kind": "degenerate",
+              "statement": "Every family is null, W = 0; also in the two-object calculus."
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.exists_representation",
+          "statement": "For a strict calculus: (a) x lies in A iff its class lies in points(A); (b) t ∈ hom(A,B) iff t·points(A) ⊆ points(B); (c) points injective; (d) points(A∩t⁻¹B) = points(A) ∩ t⁻¹points(B); (e) points(tA+B) = t·points(A) + points(B). Existence form: an R-module W and injective maps Obj(ι) → Submodule(W^ι) with (b), (d), (e).",
+          "hypotheses": [
+            "C a strict calculus over R"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Points.lean: points_injective, Sub.toCarrier_comp_mem, Sub.mem_hom, Sub.mem_infComap, Sub.mem_mapSup"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.2",
+            "target:2.3",
+            "mathlib:Submodule.map",
+            "mathlib:Submodule.comap",
+            "mathlib:Submodule.mem_sup"
+          ],
+          "api": [
+            {
+              "name": "points_injective",
+              "role": "injectivity",
+              "statement": "(c)"
+            },
+            {
+              "name": "mem_relImage",
+              "role": "membership",
+              "statement": "(e)"
+            },
+            {
+              "name": "mem_relPreimage",
+              "role": "membership",
+              "statement": "(d)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "trivial calculus",
+              "kind": "degenerate",
+              "statement": "W = 0, all points 0."
+            },
+            {
+              "name": "strictness needed",
+              "kind": "non-example",
+              "statement": "Two-object calculus: W = 0, points(a) = points(b); (c) fails."
+            },
+            {
+              "name": "not unique",
+              "kind": "compatibility",
+              "statement": "The field calculus of K is also represented by W = K."
+            },
+            {
+              "name": "zero ring",
+              "kind": "degenerate",
+              "statement": "Over the zero ring a strict calculus has one object per arity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Subspaces and the rules of calculation",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.subspaceLattice",
+          "statement": "Subspaces of arity ι, ordered by inclusion of points, form a modular lattice with ⊔ = A + A′ (sum of points) and ⊓ = A∩1⁻¹A′ (intersection); one subspace in arity ∅; subspaces of arity one read as submodules of W.",
+          "hypotheses": [
+            "C strict"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Defs.lean: Lattice instance, toSubmodule; src/New/Foundations/RankModule/Operations.lean: ext to toSubmodule_inf"
+          },
+          "prerequisites": [
+            "target:2.4",
+            "mathlib:Submodule.mem_sup",
+            "mathlib:IsModularLattice"
+          ],
+          "api": [
+            {
+              "name": "subspaceLattice",
+              "role": "instance",
+              "statement": "the lattice on subspaces of arity ι"
+            },
+            {
+              "name": "toSubmodule",
+              "role": "embedding",
+              "statement": "arity-one subspaces as submodules of W"
+            }
+          ],
+          "tests": [
+            {
+              "name": "five subspaces",
+              "kind": "computation",
+              "statement": "Arity two of the field calculus of F₂: 5 subspaces."
+            },
+            {
+              "name": "lattice calculus",
+              "kind": "non-example",
+              "statement": "Arity one: the chain π^aO with neither least nor greatest member."
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.blockProduct",
+          "statement": "Products ∏_j A_j are unique with points {x : x∘e(j,·) ∈ A_j}; hom criterion by blocks; characterisation by inclusions and projections; direct sums, boxes, powers; monotone; meets of products; box over ι⊔κ is a direct sum; every matrix maps U^ι into U^κ.",
+          "hypotheses": [
+            "C strict",
+            "e a splitting into blocks"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Defs.lean: pi, directSum, box, pow; src/New/Foundations/RankModule/Operations.lean: mem_pi, mem_directSum, mem_box; src/New/Foundations/RankModule/Products.lean: pi_mono to mem_pow_hom_pow"
+          },
+          "prerequisites": [
+            "target:1.3",
+            "target:2.4",
+            "target:3.1"
+          ],
+          "api": [
+            {
+              "name": "mem_blockProduct",
+              "role": "membership",
+              "statement": "points of a product"
+            },
+            {
+              "name": "mem_hom_blockProduct",
+              "role": "criterion",
+              "statement": "t ∈ hom(∏A_j,B) iff t·i_j ∈ hom(A_j,B)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "boxes in F₂²",
+              "kind": "computation",
+              "statement": "4 of the 5 subspaces of F₂² are boxes; the diagonal is not."
+            },
+            {
+              "name": "congruence lattice",
+              "kind": "non-example",
+              "statement": "{(x,y) : x ≡ y mod π} contains (1,1) but not (1,0): not a box."
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.relImage_eq_of_sub_mem_hom",
+          "statement": "Rules: tA+B ≤ B′ iff t ∈ hom(A,B′) and B ≤ B′; A′ ≤ A∩t⁻¹B iff A′ ≤ A and t ∈ hom(A′,B); t ∈ hom(A,B) gives A∩t⁻¹B = A and tA+B = B; equalities under t−t′ ∈ hom(A,B) and unit multiples.",
+          "hypotheses": [
+            "C strict",
+            "c a unit of R (unit clause)"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Operations.lean: one_mem_hom_iff_le, hom_mono, mapSup_le_iff, le_infComap_iff, infComap_eq_left, mapSup_eq_of_sub_mem_hom, mapSup_smul_of_isUnit, infComap_smul_of_isUnit, infComap_eq_of_sub_mem_hom, infComap_zero"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:3.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "unit needed",
+              "kind": "non-example",
+              "statement": "ℤ/4 calculus: 1A+0 = ℤ/4, 2A+0 = 2·(ℤ/4)."
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.points_bot",
+          "statement": "Least/greatest subspaces of arity one give least/greatest subspaces of every arity as boxes, with points 0 and W^ι; images tA = tA+⊥, kernels A∩ker t = A∩t⁻¹⊥, preimages t⁻¹B = ⊤∩t⁻¹B with their points; identities (Galois connection, s(tA) = (st)A, tA∩s⁻¹C = t(A∩(st)⁻¹C), 1A = A, 0A = ⊥, preimages of meets, t⊤ = ⊤ for right-invertible t, kernels of [k;p], finite meets and joins, ∏⊥ = ⊥, ∏⊤ = ⊤).",
+          "hypotheses": [
+            "C strict",
+            "least (greatest) subspace in arity one"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Defs.lean: map, infKer, comap; src/New/Foundations/RankModule/Operations.lean: mem_bot to comap_one; src/New/Foundations/RankModule/Products.lean: pi_bot, pi_top"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:2.3",
+            "target:2.4",
+            "target:3.1",
+            "target:3.2",
+            "target:3.3",
+            "mathlib:GaloisConnection",
+            "mathlib:Submodule.gc_map_comap",
+            "mathlib:Submodule.map_comp",
+            "mathlib:Submodule.comap_inf"
+          ],
+          "api": [
+            {
+              "name": "image",
+              "role": "operation",
+              "statement": "tA = tA + ⊥"
+            },
+            {
+              "name": "kernel",
+              "role": "operation",
+              "statement": "A ∩ ker t"
+            },
+            {
+              "name": "preimage",
+              "role": "operation",
+              "statement": "t⁻¹B = ⊤ ∩ t⁻¹B"
+            },
+            {
+              "name": "gc_image_preimage",
+              "role": "Galois connection",
+              "statement": "tA ≤ B iff A ≤ t⁻¹B"
+            }
+          ],
+          "tests": [
+            {
+              "name": "model",
+              "kind": "computation",
+              "statement": "Field calculus: ⊥ = 0, ⊤ = (K^n)^ι; trivial calculus: ⊥ = ⊤, W = 0."
+            },
+            {
+              "name": "lattices",
+              "kind": "non-example",
+              "statement": "The lattice calculus has neither; the kernel of (π) on O would be 0, not a lattice."
+            }
+          ]
+        },
+        {
+          "id": "3.5",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.image_directSum_fromCols",
+          "statement": "With ⊥: (tp|q)(X⊕Y) = t(pX)+qY; (p|0)((X⊕Y)∩ker(tp|q)) = pX∩t⁻¹(qY); (X⊕Y)∩ker diag(p′,q′) = (X∩ker p′)⊕(Y∩ker q′).",
+          "hypotheses": [
+            "C strict with a least subspace in arity one"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Products.lean: map_directSum_mul_fromCols, map_infKer_directSum, infKer_directSum_fromBlocks"
+          },
+          "prerequisites": [
+            "target:3.2",
+            "target:3.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "sign",
+              "kind": "characterisation",
+              "statement": "(b) holds with (tp | −q) as well, since qY = (−q)Y."
+            },
+            {
+              "name": "ℤ/4",
+              "kind": "computation",
+              "statement": "X = Y = ℤ/4, p = (2), t = q = (1): (a) both ℤ/4, (b) both 2·(ℤ/4)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "Relative values: metric lattice, codimension counts and dimension formulas",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.relValue_triangle",
+          "statement": "val modular and strictly increasing on subspaces; rel(A,B) = val A − val(A⊓B): rel ≥ 0, = 0 iff A ≤ B, = val(A⊔B) − val B, triangle, monotone, val A − val B = rel(A,B) − rel(B,A); d = rel + rel = val(A⊔B) − val(A⊓B) a metric; monotone maps with gap bound are 1-Lipschitz; subspace lattice of arity ι is a real-valued lattice (ContinuousRankLatticesAndFiltrations §1.1) iff the calculus is complete in arity ι.",
+          "hypotheses": [
+            "C strict",
+            "(d): f monotone with the gap bound",
+            "(e): completeness in arity ι"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Defs.lean, MetricLattice instance, val_mapSup_add_val_infComap; src/Lib/ValuedLattice/Basic.lean: relVal_nonneg to relVal_mono, dist_eq_relVal_add_relVal, dist_apply_le_of_val_sub_le, exists_tendsto_of_monotone, exists_tendsto_of_antitone"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:2.1",
+            "target:3.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.3"
+          ],
+          "api": [
+            {
+              "name": "relValue",
+              "role": "definition",
+              "statement": "rel(A,B) = val A − val(A ⊓ B)"
+            },
+            {
+              "name": "metricSpace",
+              "role": "instance",
+              "statement": "d is a metric on subspaces"
+            },
+            {
+              "name": "isRealValuedLattice_iff_complete",
+              "role": "equivalence",
+              "statement": "(e)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "direction of rel",
+              "kind": "computation",
+              "statement": "rel(ℓ₁,ℓ₂) = 1, rel(K²,ℓ₁) = 1, rel(ℓ₁,K²) = 0; rel(O,πO) = 1, rel(πO,O) = 0."
+            },
+            {
+              "name": "dyadic calculus",
+              "kind": "non-example",
+              "statement": "Values ⌊4ⁿ/3⌋/4ⁿ → 1/3, no dyadic value 1/3: (iii) fails; not complete."
+            },
+            {
+              "name": "lattice calculus",
+              "kind": "compatibility",
+              "statement": "Complete, so a real-valued lattice without ⊥ or ⊤."
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.relValue_relPreimage_le",
+          "statement": "(a) t ∈ hom(X,C) ⇒ rel(X, X∩t⁻¹B) ≤ rel(C,B); (b) t ∈ hom(S⊓U,V) ⇒ val(S⊓U) + val(T⊓V) ≤ val((S∩t⁻¹T)⊓U) + val((tS+T)⊓V).",
+          "hypotheses": [
+            "C strict",
+            "(a) t ∈ hom(X,C)",
+            "(b) t ∈ hom(S ⊓ U, V)"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Continuity.lean, relVal_infComap_le; src/New/Foundations/RankModule/Dimension.lean, dim_inf_add_dim_inf_le"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:3.1",
+            "target:3.3",
+            "target:4.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "equality",
+              "kind": "computation",
+              "statement": "X = K², t = (1 0), C = K, B = 0: 1 = 1."
+            },
+            {
+              "name": "hypothesis of (a)",
+              "kind": "non-example",
+              "statement": "X = K, t = (1), C = B = 0: 1 > 0."
+            },
+            {
+              "name": "hypothesis of (b)",
+              "kind": "non-example",
+              "statement": "S = U = K, T = V = 0, t = 1: 1+0 against 0+0."
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.relValue_le_sum_of_wellFounded",
+          "statement": "Codimension count: s finite with a well-founded relation ≺, (i) for x ∈ X, t_k x ∈ B_k for all k ≺ j forces t_j x ∈ C_j, (ii) x ∈ X with all t_j x ∈ B_j lies in Y; then rel(X,Y) ≤ Σ_j rel(C_j,B_j).",
+          "hypotheses": [
+            "C strict",
+            "≺ well-founded on s",
+            "(i)",
+            "(ii)"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Continuity.lean, relVal_le_sum (linear-order form)"
+          },
+          "prerequisites": [
+            "target:2.4",
+            "target:4.1",
+            "target:4.2",
+            "mathlib:WellFounded.has_min"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "order matters",
+              "kind": "computation",
+              "statement": "X = {(x₁,x₂) : x₁−x₂ ∈ ℓ} in K² calculus, dim 3: with 2 ≺ 1 bound 2+1 = 3; empty relation 4."
+            },
+            {
+              "name": "cycle",
+              "kind": "non-example",
+              "statement": "1 ≺ 2 ≺ 1, X = K, t_j = (1), B_j = C_j = Y = 0: 1 > 0."
+            },
+            {
+              "name": "empty s",
+              "kind": "degenerate",
+              "statement": "Both sides 0."
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.relValue_blockProduct_le",
+          "statement": "rel(∏A_j, ∏B_j) ≤ Σ rel(A_j,B_j) and d(∏A_j, ∏B_j) ≤ Σ d(A_j,B_j); products #J-Lipschitz, boxes continuous.",
+          "hypotheses": [
+            "C strict"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Continuity.lean: relVal_pi_le, continuous_pi, continuous_box"
+          },
+          "prerequisites": [
+            "target:3.2",
+            "target:4.1",
+            "target:4.3",
+            "mathlib:dist_le_pi_dist"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "equality with ⊥/⊤",
+              "kind": "computation",
+              "statement": "rel(K×K, 0×0) = 2 = 1+1."
+            }
+          ]
+        },
+        {
+          "id": "4.5",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.relValue_iInf_preimage_le",
+          "statement": "With ⊥, ⊤: t_jA ≤ C_j ⇒ rel(A, ⨅_j t_j⁻¹B_j) ≤ Σ_j rel(C_j,B_j).",
+          "hypotheses": [
+            "C strict with least and greatest subspaces in arity one",
+            "t_j A ≤ C_j"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Dimension.lean, relVal_iInf_comap_le"
+          },
+          "prerequisites": [
+            "target:3.4",
+            "target:4.3"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "empty J",
+              "kind": "degenerate",
+              "statement": "Meet ⊤, both sides 0."
+            }
+          ]
+        },
+        {
+          "id": "4.6",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.val_top_sub_val_bot",
+          "statement": "Mass val ⊤_ι − val ⊥_ι = #ι·m, m ≥ 0, m = 0 iff W = 0; bounds 0 ≤ val₀ ≤ #ι·m with extremes only at ⊥, ⊤; rank–nullity val₀(tA) + val₀(A∩ker t) = val₀ A and d(tA,tB) ≤ d(A,B); val₀ additive on products; val₀ p(A∩ker k) = val₀[k;p]A − val₀ kA; ts = 1 ⇒ val₀(t⁻¹B) = (#ι−#κ)m + val₀ B.",
+          "hypotheses": [
+            "C strict with least and greatest subspaces in arity one",
+            "(e): ts = 1"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Dimension.lean: dim_bot, dim_top, dim_pi, dim_box, dim_pow, dim_of_isEmpty, dim_map_add_dim_infKer, dist_map_le, dim_map_infKer, dim_comap_of_right_inverse (for rank modules)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:2.4",
+            "target:3.2",
+            "target:3.4",
+            "target:4.1",
+            "target:4.4"
+          ],
+          "api": [
+            {
+              "name": "mass",
+              "role": "definition",
+              "statement": "m = val ⊤ − val ⊥ in arity one"
+            },
+            {
+              "name": "relBotValue",
+              "role": "definition",
+              "statement": "val₀ A = val A − val ⊥"
+            }
+          ],
+          "tests": [
+            {
+              "name": "masses",
+              "kind": "computation",
+              "statement": "Field calculus of K^n: m = n (1 normalised); ℤ/4: m = 1, values 0, 1/2, 1; trivial: 0."
+            },
+            {
+              "name": "constants per arity",
+              "kind": "characterisation",
+              "statement": "val = dim + 5#ι: same val₀ and m, val ⊥ = 5#ι."
+            },
+            {
+              "name": "rank–nullity char 2",
+              "kind": "computation",
+              "statement": "A = K(1,1), t = (1 1): 1 = 1+0, or 1 = 0+1 in characteristic 2."
+            },
+            {
+              "name": "(d)",
+              "kind": "computation",
+              "statement": "A = K², k = (1 −1), p = (1 0): 1 = 2 − 1."
+            },
+            {
+              "name": "right inverse needed",
+              "kind": "non-example",
+              "statement": "t = (0): 1 against 0; ℤ/4 with t = (2): 1/2 against 0."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "Strict calculi with least and greatest subspaces as measured systems",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.isSubmoduleSystem_points",
+          "statement": "The point sets form a submodule system on W (ContinuousRankLatticesAndFiltrations §9.1) whose distinguished lattices are the subspace lattices; images, kernels, preimages and products agree with those of ContinuousRankLatticesAndFiltrations §9.2.",
+          "hypotheses": [
+            "C strict with least and greatest subspaces in arity one"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Defs.lean, module docstring (statement is this roadmap's)"
+          },
+          "prerequisites": [
+            "target:2.4",
+            "target:3.1",
+            "target:3.2",
+            "target:3.4",
+            "roadmap:ContinuousRankLatticesAndFiltrations §9.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §9.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "trivial calculus",
+              "kind": "degenerate",
+              "statement": "The system on W = 0 with D(ι) = {0}."
+            },
+            {
+              "name": "no ⊥",
+              "kind": "non-example",
+              "statement": "Lattice calculus: the family of points contains no 0."
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "theorem",
+          "name": "SubmoduleCalculus.isMeasuredSystem_points",
+          "statement": "rel(A,B) = val A − val(A⊓B) makes the point system a strict measured system (ContinuousRankLatticesAndFiltrations §10.1) with rel(W^ι,0) = #ι·m, rank val₀ and δ = d; complete iff the calculus is complete, then finite-mass of mass m; depends on val only up to constants per arity.",
+          "hypotheses": [
+            "C strict with least and greatest subspaces in arity one"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Defs.lean, RankModule (normalised case; the bridge is this roadmap's)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:3.4",
+            "target:4.1",
+            "target:4.6",
+            "target:5.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "field system",
+              "kind": "compatibility",
+              "statement": "Field calculus of K^n gives the field system of mass n."
+            },
+            {
+              "name": "dyadic",
+              "kind": "non-example",
+              "statement": "Strict measured system of mass 1, not complete."
+            },
+            {
+              "name": "constants",
+              "kind": "characterisation",
+              "statement": "val = dim + 5#ι gives the same system."
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "kind": "construction",
+          "name": "SubmoduleCalculus.ofMeasuredSystem",
+          "statement": "A strict measured system with rel(W,0) < ∞ gives a strict calculus (Obj = D(ι), hom = {t : tA ⊆ B}, submodule operations, val = rank) with ⊥ = 0, ⊤ = W^ι, rank(W^ι) = #ι·rank(W), relative value rel; complete iff the system is; inverse to 5.2 up to val₀.",
+          "hypotheses": [
+            "(D, rel) a strict measured system over R with rel(W,0) < ∞"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Defs.lean, RankModule (this roadmap's statement)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:5.1",
+            "target:5.2",
+            "roadmap:ContinuousRankLatticesAndFiltrations §9.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "infinite mass",
+              "kind": "non-example",
+              "statement": "K[x] with all subspaces: rank(W) = ∞, no real value."
+            },
+            {
+              "name": "not strict",
+              "kind": "non-example",
+              "statement": "rel ≡ 0 gives a calculus that is not strict unless W = 0."
+            },
+            {
+              "name": "field system",
+              "kind": "compatibility",
+              "statement": "Gives back the field calculus of K."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "title": "Dimension modules",
+      "targets": [
+        {
+          "id": "6.1",
+          "kind": "definition",
+          "name": "IsDimensionModule",
+          "statement": "A dimension module: strict calculus with (R1) ⊥, ⊤ in every arity, (R2) complete, (R3) val ⊥ = 0, (R4) val ⊤ = #ι. (a) (R1) from arity one; (R4) from arity one given (R1), (R3); (b) dim = val₀, m = 1, 0 ≤ dim ≤ #ι, extremes only at ⊥, ⊤, and the dimension formulas; (c) none over the zero ring.",
+          "hypotheses": [
+            "C strict"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Defs.lean, RankModule; src/New/Foundations/RankModule/Dimension.lean, dim_bot to dim_inf_add_dim_inf_le"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:3.4",
+            "target:4.2",
+            "target:4.6"
+          ],
+          "api": [
+            {
+              "name": "dim",
+              "role": "definition",
+              "statement": "dim = val"
+            },
+            {
+              "name": "isDimensionModule_of_unit",
+              "role": "constructor",
+              "statement": "(R1) and (R4) from arity one"
+            }
+          ],
+          "tests": [
+            {
+              "name": "models",
+              "kind": "computation",
+              "statement": "Normalised field calculi and the ℤ/4 calculus; ℤ/4 dimensions 0, 1/2, 1."
+            },
+            {
+              "name": "each axiom needed",
+              "kind": "non-example",
+              "statement": "dim unnormalised fails (R4); trivial fails (R4); dyadic fails only (R2); lattice fails (R1)."
+            },
+            {
+              "name": "(R3) in every arity",
+              "kind": "non-example",
+              "statement": "val + c_ι with c_ι = 0 for #ι ≤ 1 and 1 otherwise."
+            },
+            {
+              "name": "Sylvester",
+              "kind": "compatibility",
+              "statement": "rk(t) = dim(t⊤) is a Sylvester matrix rank function (Li21 Definition 2.2); rk((2)) = 1/2 in ℤ/4."
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "kind": "theorem",
+          "name": "isDimensionModule_iff_isFiniteMassSystem",
+          "statement": "A dimension module's point system is a finite-mass system of mass 1 with rank = dim; a finite-mass system of positive mass m with val = rank/m is a dimension module with the same lattices. Consequences: continuous rank lattices of total rank #ι, complete lattices, images commute with joins and preimages with meets, rel contracted by images and preimages.",
+          "hypotheses": [
+            "M a dimension module (a)",
+            "(D, rel) a finite-mass system of mass m > 0 (b)"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Defs.lean, CompleteMetricLattice instance (bridge is this roadmap's)"
+          },
+          "prerequisites": [
+            "target:5.2",
+            "target:5.3",
+            "target:6.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+            "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+            "roadmap:ContinuousRankLatticesAndFiltrations §10.3"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "general linear groups",
+              "kind": "compatibility",
+              "statement": "Subspaces of V^ι with dim/dim V are the normalised field calculus."
+            },
+            {
+              "name": "finite length",
+              "kind": "compatibility",
+              "statement": "Length/length(E); E = ℤ/4 gives the ℤ/4 calculus."
+            },
+            {
+              "name": "mass 0",
+              "kind": "non-example",
+              "statement": "The system on W = 0 is the system of no dimension module."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "7",
+      "title": "Maps along a ring map",
+      "targets": [
+        {
+          "id": "7.1",
+          "kind": "definition",
+          "name": "IsLaxAlong",
+          "statement": "f is lax along σ : O → S if t ∈ hom(A,B) (t over O, read in R) implies σ(t) ∈ hom(fA,fB). Then f monotone, σ(t)fA + fB ≤ f(tA+B), f(A∩t⁻¹B) ≤ fA∩σ(t)⁻¹fB, f commutes with products; converse criterion.",
+          "hypotheses": [
+            "M strict over an O-algebra R",
+            "N strict over S",
+            "σ : O → S"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Hom.lean: IsLax, IsLax.of_le_infComap, IsLax.monotone, IsLax.mapSup_le, IsLax.le_infComap, IsLax.map_pi, IsLax.map_directSum, IsLax.map_box"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:3.2",
+            "target:3.3"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "mod π",
+              "kind": "computation",
+              "statement": "A ↦ (A∩O^ι) mod π is lax along O → k."
+            },
+            {
+              "name": "orthogonal complement",
+              "kind": "non-example",
+              "statement": "Antitone: t = 1 maps 0 into K but K not into 0."
+            }
+          ]
+        },
+        {
+          "id": "7.2",
+          "kind": "definition",
+          "name": "ReductionAlong",
+          "statement": "A reduction along σ: lax with val(rA) − val(rB) = val A − val B. Then d(rA,rB) ≤ d(A,B) and d(r(A∩t⁻¹B), rA∩σ(t)⁻¹rB) = d(r(tA+B), σ(t)rA + rB).",
+          "hypotheses": [
+            "M, N, σ as in 7.1"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Hom.lean: Reduction, dist_app_le, continuous_app, dist_app_infComap, app_pow"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:4.1",
+            "target:7.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "mod π",
+              "kind": "computation",
+              "statement": "A = K, t = (π), B = 0: both distances 1; r commutes with neither operation."
+            }
+          ]
+        },
+        {
+          "id": "7.3",
+          "kind": "definition",
+          "name": "ExactMap",
+          "statement": "Exact maps between strict calculi over R: val differences kept and φ(A∩t⁻¹B) = φA∩t⁻¹φB. Lax along id, reductions; commute with tA+B, ⊔, ⊓; injective isometries; compose; monoid of endomorphisms; equivariance of reductions.",
+          "hypotheses": [
+            "M, N strict over R"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Hom.lean: Hom, Monoid instance, app_mapSup, app_inf, app_sup, Reduction.IsEquivariant"
+          },
+          "prerequisites": [
+            "target:3.3",
+            "target:4.1",
+            "target:7.1",
+            "target:7.2"
+          ],
+          "api": [
+            {
+              "name": "monoid",
+              "role": "instance",
+              "statement": "exact maps M → M under composition"
+            },
+            {
+              "name": "injective",
+              "role": "property",
+              "statement": "exact maps are injective isometries"
+            }
+          ],
+          "tests": [
+            {
+              "name": "doubling",
+              "kind": "computation",
+              "statement": "A ↦ A×A exact; 3 of 5 subspaces of F₂² not hit."
+            },
+            {
+              "name": "scaling lattices",
+              "kind": "computation",
+              "statement": "A ↦ πA lowers values of arity ι by #ι."
+            },
+            {
+              "name": "moves ⊥",
+              "kind": "computation",
+              "statement": "A ↦ A×K^ι into K² calculus with dim is exact, sends 0 to 0×K."
+            },
+            {
+              "name": "mod π",
+              "kind": "non-example",
+              "statement": "Reduction modulo π is not exact."
+            }
+          ]
+        },
+        {
+          "id": "7.4",
+          "kind": "theorem",
+          "name": "ReductionAlong.map_bot_of_mass_eq",
+          "statement": "For calculi with ⊥, ⊤: reductions have m_M ≤ m_N and the inclusions r(t⁻¹B) ≤ σ(t)⁻¹rB, σ(t)(rA) ≤ r(tA); equal masses give r⊥ = ⊥, r⊤ = ⊤, val₀ kept and r(A∩ker t) ≤ rA∩ker σ(t); exact maps with φ⊥ = ⊥ commute with images and kernels, with φ⊤ = ⊤ also with preimages; between dimension modules reductions along id = lax morphisms (ContinuousRankLatticesAndFiltrations §12.4(a)) and exact maps = rank-preserving morphisms (ContinuousRankLatticesAndFiltrations §12.1).",
+          "hypotheses": [
+            "M, N with least and greatest subspaces in arity one"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Dimension.lean: Reduction.dim_app, app_bot, app_top, app_comap_le, map_app_le, app_infKer_le, Hom.app_map, Hom.app_infKer"
+          },
+          "prerequisites": [
+            "target:3.4",
+            "target:4.6",
+            "target:6.2",
+            "target:7.1",
+            "target:7.2",
+            "target:7.3",
+            "roadmap:ContinuousRankLatticesAndFiltrations §9.3",
+            "roadmap:ContinuousRankLatticesAndFiltrations §12.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §12.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "masses needed",
+              "kind": "non-example",
+              "statement": "A ↦ A×K^ι: masses 1 < 2, φ(0A) = 0×K ≠ 0 = 0·φA; kernel inclusion fails at A = K, t = (1): 0×K against 0."
+            },
+            {
+              "name": "mod π",
+              "kind": "computation",
+              "statement": "Masses 1 = 1, fixes ⊥, ⊤; σ(π)(rK) = 0 < k = r(πK)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "8",
+      "title": "Labelled formulas and definable subspaces",
+      "targets": [
+        {
+          "id": "8.1",
+          "kind": "definition",
+          "name": "LabelledFormula",
+          "statement": "A labelled formula over R with labels in T and free variables ι: finite V, E, λ : V → T, k (E×V), p (ι×V) with [k;p] surjective (so k surjective). Box formulas, relabelling, w∩t⁻¹w′ (equations [diag(k,k′); (tp|p′)], output (p|0)) and tw+w′ (equations diag(k,k′), output (tp|p′)) are formulas; ring maps carry formulas.",
+          "hypotheses": [
+            "R a commutative ring",
+            "T a set of labels"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Definable.lean: PPFormula, box, relabel, rows, surjective_eqn, infComap, mapSup"
+          },
+          "prerequisites": [
+            "mathlib:Matrix.fromRows",
+            "mathlib:Matrix.fromCols",
+            "mathlib:Matrix.fromBlocks",
+            "mathlib:Matrix.map",
+            "mathlib:Matrix.mulVec_surjective_iff_exists_right_inverse"
+          ],
+          "api": [
+            {
+              "name": "box",
+              "role": "constructor",
+              "statement": "box formula"
+            },
+            {
+              "name": "relabel",
+              "role": "constructor",
+              "statement": "relabelling"
+            },
+            {
+              "name": "relPreimage",
+              "role": "constructor",
+              "statement": "w ∩ t⁻¹w′"
+            },
+            {
+              "name": "relImage",
+              "role": "constructor",
+              "statement": "tw + w′"
+            },
+            {
+              "name": "map",
+              "role": "change of rings",
+              "statement": "entrywise along σ"
+            }
+          ],
+          "tests": [
+            {
+              "name": "example",
+              "kind": "computation",
+              "statement": "k = (1 1), p = (1 0): det [k;p] = −1."
+            },
+            {
+              "name": "zero row",
+              "kind": "non-example",
+              "statement": "k = 0 with one equation is no formula over R ≠ 0; over the zero ring every pair is."
+            }
+          ]
+        },
+        {
+          "id": "8.2",
+          "kind": "definition",
+          "name": "LabelledFormula.value",
+          "statement": "Value along σ : R → S in a strict calculus N with ⊥: w(U) = σ(p)((∏_v U_λ(v)) ∩ ker σ(k)). Box value, (tw+w′)(U) = σ(t)w(U)+w′(U), (w∩t⁻¹w′)(U) = w(U)∩σ(t)⁻¹w′(U), relabelling, change of rings; val₀ w(U) = val₀ σ([k;p])X − val₀ σ(k)X; the example has value U_a ∩ U_b.",
+          "hypotheses": [
+            "σ : R → S",
+            "N strict over S with a least subspace in arity one",
+            "U : T → subspaces of arity one"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Definable.lean: eval, eval_box, eval_mapSup, eval_infComap; src/New/Foundations/RankModule/Dimension.lean, dim_map_infKer"
+          },
+          "prerequisites": [
+            "target:3.2",
+            "target:3.4",
+            "target:3.5",
+            "target:4.6",
+            "target:8.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "example in F₂²",
+              "kind": "computation",
+              "statement": "U_a = F₂(1,0), U_b = F₂(1,1): value 0 = U_a ∩ U_b."
+            },
+            {
+              "name": "lattice words",
+              "kind": "compatibility",
+              "statement": "Normal-form data of a lattice word (RealisationOfMatrixRankFunctionals §§2.1, 2.3) is a formula whose value is e(U)."
+            },
+            {
+              "name": "free variables ∅",
+              "kind": "degenerate",
+              "statement": "Value is the one subspace of arity ∅."
+            }
+          ]
+        },
+        {
+          "id": "8.3",
+          "kind": "definition",
+          "name": "IsDefinable",
+          "statement": "Subspaces definable from 𝒰: least family containing 𝒰, ⊥, ⊤ of every arity, closed under both operations. Closed under images, kernels, preimages, finite joins and meets, products, direct sums, boxes, powers; equal through 5.1 to the family generated by 𝒰 (ContinuousRankLatticesAndFiltrations §9.4), with its normal form.",
+          "hypotheses": [
+            "M strict with least and greatest subspaces in arity one",
+            "𝒰 a set of subspaces of arity one"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Definable.lean: IsDefinableFrom, map, infKer, comap, sup, inf, iInf, pi, directSum, box"
+          },
+          "prerequisites": [
+            "target:3.2",
+            "target:3.4",
+            "target:5.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §9.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "field calculus of K",
+              "kind": "computation",
+              "statement": "Every subspace is definable from ∅ as t⊤."
+            },
+            {
+              "name": "F₂² calculus",
+              "kind": "non-example",
+              "statement": "Definable from ∅ are exactly the A×A; in arity one only 0 and F₂²."
+            },
+            {
+              "name": "ℤ/4",
+              "kind": "compatibility",
+              "statement": "Arity one: 0, 2·(ℤ/4), ℤ/4, the least system."
+            }
+          ]
+        },
+        {
+          "id": "8.4",
+          "kind": "theorem",
+          "name": "ExactMap.value_formula",
+          "statement": "(a) For every exact φ between strict calculi over R with ⊥, every σ : O → R and formula w over O: φ(w(U)) = w(φU). (b) Exact φ with φ⊥ = ⊥, φ⊤ = ⊤ transports definability in both directions.",
+          "hypotheses": [
+            "M, N strict over R with least subspaces in arity one",
+            "(b): also greatest subspaces, φ⊥ = ⊥, φ⊤ = ⊤"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Dimension.lean: Hom.app_eval, IsDefinableFrom.app, IsDefinableFrom.exists_app_eq"
+          },
+          "prerequisites": [
+            "target:3.2",
+            "target:3.4",
+            "target:7.1",
+            "target:7.3",
+            "target:8.1",
+            "target:8.2",
+            "target:8.3"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "moves ⊥",
+              "kind": "computation",
+              "statement": "φ = A ↦ A×F₂^ι, example formula, U_a = U_b = 0: both sides 0×F₂."
+            },
+            {
+              "name": "φ⊥ = ⊥ needed",
+              "kind": "non-example",
+              "statement": "⊥ definable from ∅; 0×F₂ is not A×A, so not definable from ∅."
+            }
+          ]
+        },
+        {
+          "id": "8.5",
+          "kind": "theorem",
+          "name": "LabelledFormula.exists_value_eq_of_isLocalization",
+          "statement": "Clearing denominators: R a localisation of O at a submonoid, N strict over R with ⊥, ⊤, U_a including 𝒰, ⊥₁, ⊤₁: every subspace definable from 𝒰 is w(U) for a formula w over O along O → R.",
+          "hypotheses": [
+            "IsLocalization M R for a submonoid M of O",
+            "N strict over R with least and greatest subspaces in arity one",
+            "𝒰 ∪ {⊥₁, ⊤₁} ⊆ range U"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/New/Foundations/RankModule/Definable.lean, PPFormula.exists_eval_eq (field of fractions); src/Lib/LinearAlgebra/Denominator/FractionField.lean, Matrix.exists_mapAlgebraMap_eq_smul; src/New/Foundations/RankModule/Operations.lean, mapSup_smul_of_isUnit, infComap_smul_of_isUnit"
+          },
+          "prerequisites": [
+            "target:3.3",
+            "target:3.4",
+            "target:8.2",
+            "target:8.3",
+            "mathlib:IsLocalization",
+            "mathlib:IsLocalization.exist_integer_multiples_of_finite",
+            "mathlib:IsLocalization.map_units"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "fraction field",
+              "kind": "compatibility",
+              "statement": "ℚ over ℤ: ℚ(1,1/2) is the value of a formula with output columns (2,1)ᵀ, e₁, e₂."
+            },
+            {
+              "name": "localisation needed",
+              "kind": "non-example",
+              "statement": "ℚ(√2) over ℤ: the line through (1,√2) is definable from ∅ but not a value over ℤ."
+            },
+            {
+              "name": "degenerate",
+              "kind": "degenerate",
+              "statement": "R = O; localising at a submonoid containing 0 gives the zero ring."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "ContinuousRankLatticesAndFiltrations",
+      "sections": [
+        "§1.1",
+        "§1.3",
+        "§9.1",
+        "§9.2",
+        "§9.3",
+        "§9.4",
+        "§10.1",
+        "§10.2",
+        "§10.3",
+        "§12.1",
+        "§12.4"
+      ],
+      "what": "real-valued and continuous rank lattices and their completeness and complete-lattice structure (4.1(e), 6.2); submodule systems, constructions, morphisms, generated families (5.1, 7.4, 8.3); measured and finite-mass systems with their rules, rank–nullity and rank formulas, distinguished lattices as continuous rank lattices (5.2, 5.3, 6.2); rank-preserving and lax morphisms (7.4(c))."
+    },
+    {
+      "roadmap": "RealisationOfMatrixRankFunctionals",
+      "sections": [
+        "§2.1",
+        "§2.3"
+      ],
+      "what": "lattice words and their normal forms, in a Check of 8.2."
+    },
+    {
+      "roadmap": "LatticeSystemsWithRealScalingAndPlaces",
+      "sections": [
+        "§3.1",
+        "§3.2"
+      ],
+      "what": "lattice systems and the log index, in a Check of 2.1."
+    }
+  ],
+  "consumers": [
+    {
+      "roadmap": "DimensionModulesAndDefinableSubspacesPartII",
+      "what": "completion of a calculus, extension from formula values, reductions from generators, subquotients and log-volume functions, on Layers 1–8."
+    }
+  ],
+  "gaps": []
+}
