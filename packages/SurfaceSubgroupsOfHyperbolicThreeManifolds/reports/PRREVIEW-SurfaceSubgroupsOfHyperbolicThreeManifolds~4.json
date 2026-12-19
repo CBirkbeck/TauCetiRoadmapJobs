@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SurfaceSubgroupsOfHyperbolicThreeManifolds~4",
+  "head": "ac011a78816a8a814cd063c2a7b6c433007e9043",
+  "pr": 7242,
+  "folder": "SurfaceSubgroupsOfHyperbolicThreeManifolds",
+  "date": "2026-12-19",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 6,
+  "format_notes": 4,
+  "notes": "Full review. Seeded sample checked against arXiv texts: 1.2, 1.4, 3.2, 3.7, 6.4, 6.5 (Kahn-Wright), 9.1, 9.2, 10.1, 10.3 (Kahn-Markovic Ehrenpreis paper), 11.1, 11.3, 11.5, 11.6, 11.8 (Cooper-Futer, Baker-Cooper); also Kahn-Markovic surface subgroup and counting papers and Bergeron-Wise section 5. Findings: duplication of PlanarQuasiconformalMaps sections 6.1 and 1.3 (on main); Ehrenpreis conjecture statable at the pins via TauCeti.IsQuasiregularOn but absent (probe elaborates); false Checks in 2.2 (rung length off by 4.76e^-R), 6.2 (umbrella = P), 7.3 (base point); false horoball step in 11.8 wall restrictions. Suggested.lean elaborates with sorry warnings only; #check of all 17 signatures matches the README. Depcheck: 47 roadmaps, 157 edges, 0 problems. 47 cross-roadmap citation groups resolved, all found and adequate. Automatic checks: TeX hits are false positives (wrapped code spans); roadmap-module import real (format note); addHaar_thickening absent at pin (small correction). Scope: mainstream.",
+  "text": "0f761b0b4111825d",
+  "supplier_gaps": "add"
+ }
+}
