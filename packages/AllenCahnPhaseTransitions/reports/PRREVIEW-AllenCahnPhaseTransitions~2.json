@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AllenCahnPhaseTransitions~2",
+  "head": "11f636f667571b4016a331101ed586734be3b951",
+  "pr": 7207,
+  "folder": "AllenCahnPhaseTransitions",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "Full review. The three findings of the previous review are repaired at this head (three headlines stated, constants convention, BV supplier citations); its C02 is partly repaired. Every section of the seeded sample (1.1-1.3, 2.1-2.4, 3.1-3.3, 4.2, 5.1, 5.3-5.5) and 3.4, 4.1, 5.2, 5.6 were recomputed; no false statement found. One finding (P2): the recovery sequence of 3.3 uses an approximation lemma and signed-distance facts that no target, cited section or pinned declaration provides. Five small corrections (pinned TauCeti heteroclinic theorems not cited in 1.2; C1 chain rule cited for a non-C1 truncation in 3.2; Needs line of 4.1; missing locators; core key in metadata.toml). Source locators read: Berestycki-Caffarelli-Nirenberg 1997 Theorems 1.7-1.9 only; Savin 2009, the Savin survey, Ambrosio-Cabre 2000, Alberti-Ambrosio-Cabre 2001, Caffarelli-Cordoba 1995 and the Modica papers have no legal copy (Not verifiable). 13 library declarations opened at the pins; 19 cross-roadmap citations resolved (PDE, GeometricMeasureTheory, VariationalMethods on main; MinimalConesAndBernsteinProblem at this head). Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 13 sorry warnings only; elaborated types of 21 declarations compared with the README; one-tactic probe closes none of the 13 theorems.",
+  "text": "fdf58451d25f3e0a",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C05: the file needs the line `core = true` after `topic = \"math.AP\"`.",
+    "where": "`TauCetiRoadmap/AllenCahnPhaseTransitions/metadata.toml`, a file this round may not edit",
+    "raised": "PRREVIEW-AllenCahnPhaseTransitions~2"
+   }
+  ]
+ }
+}
