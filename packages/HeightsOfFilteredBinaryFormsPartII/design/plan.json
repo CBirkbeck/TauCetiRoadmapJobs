@@ -1,0 +1,1419 @@
+{
+ "roadmap": "HeightsOfFilteredBinaryFormsPartII",
+ "title": "Heights of filtered binary forms, part II",
+ "parent": "HeightsOfFilteredBinaryForms",
+ "summary": "Over an arithmetic Gaussian geometry with an Arakelov degree, the sections, specialisations and saturated filtration of integral data at finitely many points of P^1(Q) are measured at integer points and under reduction: good reduction of sections, heights and fibres at coprime points, the place function at a prime and the inequality at 0, 1, infinity, a/c, with their thresholds 90, 920, 570, 1856, 186 and 1569; with three estimates of ArakelovDegreesOnArithmeticGaussianGeometriesPartII they form the ten estimates, which hold at every C >= 1856, in particular at C = 2000, on rich alphabets with constant invariant filtrations and so on the mixed alphabet. Lemmas on step filtrations, closed systems, one-prime realisations and reduction errors are stated at their own generality.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Distances of step filtrations and rules in closed systems",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "L2Filtration.dist_sq_le_of_bounded",
+     "statement": "For L2 filtrations x, y of a continuous rank lattice bounded by R (top for a <= -R, bottom for a > R): nu_(x,y) is carried by [-R,R]^2 and d(x,y)^2 <= 2R int rd(x_a,y_a) da; int rel(x_a,y_a) - int rel(y_a,x_a) = m(x) - m(y), so if m(x) = m(y) then d(x,y)^2 <= 4R int rel(y_a, x_a) da; for integer steps within R the integrals are sums over -R < i <= R.",
+     "hypotheses": [
+      "L a continuous rank lattice",
+      "R >= 0",
+      "x, y bounded by R"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "PHM/ModelAxioms/DistLeMeasure.lean"
+     },
+     "prerequisites": [
+      "gap:integer-step-distance",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §5.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "antiCorrelatedLines",
+       "kind": "computation",
+       "statement": "x, y equal to lines l1 != l2 on (-R, R] in K^2: d^2 = 4R^2 = 2R * 2R = 4R * R, both bounds equalities"
+      },
+      {
+       "name": "momentsNeeded",
+       "kind": "non-example",
+       "statement": "x = const_1, y = const_0 within 1: d^2 = 1 but every rel(y_i, x_i) = 0, so the rel form needs m(x) = m(y)"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "IsClosedSystem.mul_localRank_sub_rel_le_localHeight",
+     "statement": "For a closed system, S pure in iota coordinates, n a lattice in one coordinate and phi >= 0: phi lr(S) - rel(S, scale_phi(n^iota)) <= h(S, n); in particular phi lr(S) - rel(S, Y) <= h(S, n) for closed Y <= S with Y <= scale_phi(n^iota).",
+     "hypotheses": [
+      "T a closed system over a commutative ring",
+      "S pure",
+      "phi >= 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "BSF/PadicValIntLog.lean, FH/PadicValIntBound.lean"
+     },
+     "prerequisites": [
+      "gap:containment-local-height",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "shiftedUnitLattice",
+       "kind": "computation",
+       "statement": "S = o, n = shift_c(o), c >= 0: left side min(phi, c) <= h(o, n) = c"
+      },
+      {
+       "name": "scalingDirection",
+       "kind": "non-example",
+       "statement": "with scale_(-phi)(n) the claim fails at S = n = o, phi = 1: 1 > 0 = h(o, o)"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "IsClosedSystem.rel_rules",
+     "statement": "In a closed system: (a) under a v-scalar condition, c | t - t' entrywise and Y <= o^iota give tY <= t'Y + scale_(v(c))(o^kappa); (b) for I pure, Y <= I, q >= 0: rel(I, Y + scale_q I) + rel(Y, scale_q o^iota) = q lr(I); (c) equal local ranks and Y + scale_q o = Y' + scale_q o give rel(I, Y + scale_q I) = rel(I', Y' + scale_q I'); (d) rel(I, Y + scale_(nq) I) <= n rel(I, Y + scale_q I); (e) for pure H_0 <= H_1 <= ... with H_0 <= Z and scale_q H_(i+1) <= H_i + Z: rel(H_n, Z) + q lr(H_0) <= q lr(H_n).",
+     "hypotheses": [
+      "T a closed system over a commutative ring",
+      "q >= 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/RelLeENNReal.lean"
+     },
+     "prerequisites": [
+      "gap:closed-system-rules",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §3.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §5.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scalar",
+       "kind": "computation",
+       "statement": "t = (2), t' = 0, c = 2 at the prime 2: 2o = scale_1(o), equality"
+      },
+      {
+       "name": "unitLattice",
+       "kind": "computation",
+       "statement": "(b) at I = o, Y = 0: rel(o, scale_q o) = q"
+      },
+      {
+       "name": "iterationShifted",
+       "kind": "computation",
+       "statement": "(d) at I = o, Y = scale_a(o): min(a, nq) <= n min(a, q)"
+      },
+      {
+       "name": "chainOneStep",
+       "kind": "computation",
+       "statement": "(e) for 0 <= o <= o and Z = scale_q(o): q <= q"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "One-prime lemmas for saturated realisations",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "IsSaturatedRealisation.scale_realize_le_scale_eval",
+     "statement": "Under the scalar condition at l, for finite-step z, u != 0, omega = v_l(u): scale_(omega beta)(r(z_(R - beta))) <= scale_(R omega)(Lambda(omega z)) = scale_((R - m(z)) omega)(ev(omega z)), and u^j r(z_(R-j)) = scale_(j omega)(r(z_(R-j))).",
+     "hypotheses": [
+      "r a saturated realisation of a mass-1 system in a closed system T",
+      "T satisfies the scalar condition at l",
+      "z finite-step",
+      "u != 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "BSF/PadicValIntLog.lean, FH/PadicValIntBound.lean"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticGaussianGeometriesPartII §1.1",
+      "roadmap:ArithmeticGaussianGeometries §2.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §11.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.4",
+      "mathlib:padicValInt.mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "z = const_c: level T at beta >= R - c gives scale_(omega beta)(o) <= scale_((R-c) omega)(o), exactly"
+      },
+      {
+       "name": "omegaZero",
+       "kind": "degenerate",
+       "statement": "u = +-1: r(z_(R-j)) <= o"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "IsSaturatedRealisation.mul_rank_sub_localHeight_le_imageDefect",
+     "statement": "If t r(S) <= scale_theta(n^kappa) with theta >= 0, then theta rank(tS) - h_r(tS, n) <= ldef_r(t, S).",
+     "hypotheses": [
+      "r a saturated realisation",
+      "n a lattice in one coordinate",
+      "theta >= 0"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "BSF/PadicValIntLog.lean"
+     },
+     "prerequisites": [
+      "gap:image-bound-at-point",
+      "target:1.2",
+      "roadmap:ArithmeticGaussianGeometries §2.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scalar",
+       "kind": "computation",
+       "statement": "t = (l), S = W, n = o, theta = 1: 1 <= ldef = 1, equality"
+      },
+      {
+       "name": "thetaZero",
+       "kind": "degenerate",
+       "statement": "theta = 0, n = o, t = 1: 0 <= 0"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "IsSaturatedRealisation.jetComparison",
+     "statement": "For u != 0, omega = v_l(u), Gamma in Sub(e) with rank(ev_u Gamma) = rank(ev_0 Gamma), H in Sub(n) with trunc Gamma <= H and sigma H <= H, increasing U_i with U_i = W for i >= n, and closed nn with scale_(i omega) r(U_i) <= nn for i <= n: rel(r(ev_u Gamma), nn) + omega rank(H meet prod_(j<n) U_j) <= n ldef_r(ev_0, Gamma) + omega rank H.",
+     "hypotheses": [
+      "A = Z",
+      "the scalar condition at l",
+      "the hypotheses on Gamma, H, U, nn"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/Shift.lean, FH/RelLeENNReal.lean, FH/PadicValIntBound.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:ArithmeticGaussianGeometries §2.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §1.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §3.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.2",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.1",
+      "mathlib:padicValInt.mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "omegaZero",
+       "kind": "degenerate",
+       "statement": "omega = 0: o <= nn, left side 0"
+      },
+      {
+       "name": "oneCoordinate",
+       "kind": "computation",
+       "statement": "e = n = 1, Gamma = H = W, nn = r(U_0) + scale_omega(o): omega - omega rank U_0 + omega rank U_0 <= omega, equality"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Reduction errors",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "ArakelovDegree.IsReductionControlled",
+     "statement": "S step-generated is beta-controlled with errors eps >= 0 against (X_P)_(P in calP) if sum_(P in s) eps_P log P - deg S <= beta for every finite s and rd(red_P S, X_P) <= 2 eps_P for P in calP; stable under powers (card J), free summands W^kappa + S, images and kernels under integer t with entries <= N (beta + card kappa log N + 2 lambda(card iota + card kappa), errors + ldef_P(t, S)) and preimages.",
+     "hypotheses": [
+      "(A, deg) an arithmetic Gaussian geometry with an Arakelov degree",
+      "calP a set of primes",
+      "N >= 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/ComapSubmodule.lean"
+     },
+     "prerequisites": [
+      "gap:reduction-errors",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.2",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §2.3",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §3.4",
+      "roadmap:ArithmeticGaussianGeometriesPartII §4.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [
+      {
+       "name": "degreeBound",
+       "role": "consequence",
+       "statement": "-deg S <= beta and sum eps_P log P <= beta"
+      },
+      {
+       "name": "pow",
+       "role": "operation",
+       "statement": "S^J is (card J beta)-controlled with errors card J eps against X_P^J"
+      },
+      {
+       "name": "freeSummand",
+       "role": "operation",
+       "statement": "W^kappa + S keeps beta and eps"
+      },
+      {
+       "name": "imageKernel",
+       "role": "operation",
+       "statement": "tS and S meet ker t: beta + c(t), errors eps + ldef_P(t, S)"
+      },
+      {
+       "name": "preimage",
+       "role": "operation",
+       "statement": "t^-1 S: beta + card iota log N + 2 lambda(card kappa + 2 card iota) + 2 lambda(2 card kappa + card iota)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "wholeSpace",
+       "kind": "degenerate",
+       "statement": "W^iota is 0-controlled with errors 0 against W^iota"
+      },
+      {
+       "name": "scalar",
+       "kind": "computation",
+       "statement": "qW = W with errors v_P(q) and beta = log|q| + 2 lambda(2) against qbar W; rd(W, 0) = 1 <= 2 v_P(q)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Values of forms at integer points",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.IntegralData.value_lemmas",
+     "statement": "u_v(p) = m_v00 p1 + m_v01 p2: p off the points iff no u_v(p) = 0; pbar off the reduced points iff pbar != 0 and P divides no u_v(p); |u_v(p)| <= 2H max|p_i|; for coprime p common divisors of u_v, u_w divide the nonzero minor Delta_vw with |Delta_vw| <= 2H^2; allocation: disjoint P_v of primes of u_v(p) with sum_(l not in P_v) v_l(u_v) log l <= 2k log(2H).",
+     "hypotheses": [
+      "E integral data",
+      "p in Z^2",
+      "p1, p2 coprime for (c), (d)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/MDvdMul.lean, MDD/ScalarColumnImage.lean"
+     },
+     "prerequisites": [
+      "roadmap:HeightsOfFilteredBinaryForms §8.1",
+      "mathlib:IsCoprime",
+      "mathlib:padicValInt",
+      "mathlib:Real.log_nat_eq_sum_factorization"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coprimeValues",
+       "kind": "computation",
+       "statement": "points 0, 1: Delta = -1, values coprime"
+      },
+      {
+       "name": "sharedPrime",
+       "kind": "computation",
+       "statement": "points 0, 2 at (2,3): values 2, -4 share 2, Delta = -2, sum log 2 = log|Delta|"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "ArithmeticGaussianGeometry.localPairing",
+     "statement": "m(u; y, z) = sum_l log l b^l_y(ev_l(v_l(u) z)); finite for u != 0, zero for u in {0, 1, -1}, even in u; |m(u; y, z)| <= log|u| r(z) r(y); m(u; z, z) = log|u| r(z)^2; zero at constants, invariant under shifts of z.",
+     "hypotheses": [
+      "A an arithmetic Gaussian geometry",
+      "u in Z",
+      "y, z L2 filtrations of Sub(1)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/ScalarColumnImage.lean, BSF/PadicValIntLog.lean"
+     },
+     "prerequisites": [
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.3",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrations §4.4",
+      "mathlib:padicValInt",
+      "mathlib:padicValInt.zero",
+      "mathlib:padicValInt.eq_zero_of_not_dvd",
+      "mathlib:Real.log_nat_eq_sum_factorization"
+     ],
+     "api": [
+      {
+       "name": "finite",
+       "role": "basic",
+       "statement": "only primes dividing u contribute"
+      },
+      {
+       "name": "bound",
+       "role": "estimate",
+       "statement": "|m(u; y, z)| <= log|u| r(z) r(y)"
+      },
+      {
+       "name": "diagonal",
+       "role": "evaluation",
+       "statement": "m(u; z, z) = log|u| r(z)^2"
+      },
+      {
+       "name": "shiftInvariant",
+       "role": "basic",
+       "statement": "m(u; y, shift_c z) = m(u; y, z), m(u; y, const_c) = 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "twelve",
+       "kind": "computation",
+       "statement": "m(12; y, z) = log 2 b^2(ev(2z)) + log 3 b^3(ev z), bound log 12 r(z) r(y)"
+      },
+      {
+       "name": "diagonalEquality",
+       "kind": "computation",
+       "statement": "y = z: the bound is an equality"
+      },
+      {
+       "name": "units",
+       "kind": "degenerate",
+       "statement": "m(+-1; y, z) = 0"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.changedDeg_linearForm_le",
+     "statement": "For coprime p, m_p (multiplication by l_p, Form_e -> Form_(e+1)) has an integer left inverse; so ldef_l(m_p, S) = 0, gdef = 0, h_l(m_p S, n) = h_l(S, n), and deg_nu(m_p S) = deg_nu(S) - delta(S, m_p) <= deg_nu(S) - rank S ht p + 2 lambda(2e+1).",
+     "hypotheses": [
+      "p1, p2 coprime",
+      "S step-generated"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "BSF/ToTowerConstantsImpl.lean, BSF/RBound.lean"
+     },
+     "prerequisites": [
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §2.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §2.6",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §3.3",
+      "roadmap:ArithmeticGaussianGeometriesPartII §3.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §3.2",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.3",
+      "mathlib:IsCoprime.pow"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pointZero",
+       "kind": "computation",
+       "statement": "p = (0,1): m_p = multiplication by X, ht = 0"
+      },
+      {
+       "name": "coprimeNeeded",
+       "kind": "non-example",
+       "statement": "p = (2,0): m_p = -2 inclusion, ldef_2 = e != 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Good reduction of sections",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "construction",
+     "name": "FilteredBinaryForm.IntegralData.rankJump",
+     "statement": "e_P = sum_(1<=j<=2 sum R)(rank E'.S(j) - rank E.S(j)) at primes with reduced data, 0 elsewhere; 0 <= e_P <= sum_j delta_P(j); ||h_E'(p')||^2 = ||h_E(p)||^2 + 2 e_P; sum_(P in s) e_P log P <= sum_j (sum D(z_v) + 2 sum R (j-1) log(2H) + 3 lambda(j + 4 sum R)) <= 2 sum R (sum D(z_v) + 90 (sum R)^2 log(2H sum R)).",
+     "hypotheses": [
+      "E integral data",
+      "s finite"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/EHp.lean, LDP/HpSumLeSum2.lean"
+     },
+     "prerequisites": [
+      "roadmap:HeightsOfFilteredBinaryForms §5.4",
+      "roadmap:HeightsOfFilteredBinaryForms §8.1",
+      "roadmap:HeightsOfFilteredBinaryForms §8.2",
+      "roadmap:HeightsOfFilteredBinaryForms §8.3",
+      "roadmap:HeightsOfFilteredBinaryForms §8.4",
+      "roadmap:ArithmeticGaussianGeometriesPartII §4.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1"
+     ],
+     "api": [
+      {
+       "name": "nonneg",
+       "role": "basic",
+       "statement": "0 <= e_P <= sum_j delta_P(j)"
+      },
+      {
+       "name": "normIdentity",
+       "role": "evaluation",
+       "statement": "||h_E'(p')||^2 = ||h_E(p)||^2 + 2 e_P"
+      },
+      {
+       "name": "sumBound",
+       "role": "estimate",
+       "statement": "sum_(P in s) e_P log P bounded with the constant 90"
+      }
+     ],
+     "tests": [
+      {
+       "name": "noRadius",
+       "kind": "degenerate",
+       "statement": "sum R = 0: e = 0"
+      },
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "k = 1: e_P = 0 and ||red z|| = ||z||"
+      },
+      {
+       "name": "colliding",
+       "kind": "non-example",
+       "statement": "points 0 and P have no reduced data at P"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.IntegralData.dist_reduce_spec_sq_le",
+     "statement": "If pbar is off the points of E', then d(red_P spec_p(E), spec_pbar(E'))^2 <= 4 sum R e_P.",
+     "hypotheses": [
+      "E integral data with reduced data E' at P",
+      "p in Z^2, pbar off the points of E'"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/EHp.lean, PHM/ModelAxioms/DistLeMeasure.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:4.1",
+      "target:5.1",
+      "roadmap:HeightsOfFilteredBinaryForms §4.4",
+      "roadmap:HeightsOfFilteredBinaryForms §5.4",
+      "roadmap:HeightsOfFilteredBinaryForms §8.1",
+      "roadmap:HeightsOfFilteredBinaryForms §8.4",
+      "roadmap:ArithmeticGaussianGeometriesPartII §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fullConfiguration",
+       "kind": "degenerate",
+       "statement": "k = P + 1 with reduced data: no pbar off the points"
+      },
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "k = 1: distance 0"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.clause6",
+     "statement": "Clause 6 at C (rank jumps e_P >= 0 with sum_(P in s) e_P log P <= 2 sum R (sum D(z_v) + C (sum R)^2 log(2H sum R)), the norm identity and the distance bound at every prime with reduced data) holds for every C >= 90.",
+     "hypotheses": [
+      "C >= 90"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/ScalarColumnImage.lean, LDP/HpSumLeSum2.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "noRadius",
+       "kind": "degenerate",
+       "statement": "sum R = 0: both bounds 0 <= 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Heights at coprime points",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.IntegralData.degreeStep",
+     "statement": "For coprime p off the points, nu and disjoint P_v avoiding supp nu, every j: deg_nu S(j+1) - deg_nu S(j) + rank S(j) ht p - delta(S(j+1), ev_p) - 2 lambda(2j+1) + sum_v sum_(l in P_v) log l ((R_v - m(z_v)) omega_(v,l) rank Y_j - h_l(Y_j, n_(v,l))) <= deg_nu(Y_j), Y_j = ev_p S(j+1).",
+     "hypotheses": [
+      "E integral data",
+      "p coprime, off the points",
+      "P_v pairwise disjoint, disjoint from supp nu"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "BSF/RangeEqLog.lean, BSF/PadicValIntLog.lean, BSF/ToTowerConstantsImpl.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:4.3",
+      "roadmap:HeightsOfFilteredBinaryForms §1.2",
+      "roadmap:HeightsOfFilteredBinaryForms §4.1",
+      "roadmap:HeightsOfFilteredBinaryForms §4.4",
+      "roadmap:HeightsOfFilteredBinaryForms §8.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §3.4",
+      "roadmap:ArithmeticGaussianGeometriesPartII §3.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §4.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.2",
+      "mathlib:Matrix.adjugate_fin_two"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "noPrimes",
+       "kind": "degenerate",
+       "statement": "empty P_v, trivial nu: image inequality with the kernel bound"
+      },
+      {
+       "name": "degreeZero",
+       "kind": "degenerate",
+       "statement": "j = 0: ev_p = identity, brackets <= ldef((1), S(1)) = 0"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.IntegralData.firstForm",
+     "statement": "deg_nu S(2 sum R) + ht p (||y||^2 - (sum R)^2) + (sum R + m(y)) sum_v (R_v - m(z_v)) L_v - eps_a <= sum_v sum_(l in P_v) log l b^l_y(n_(v,l)) - D_nu(y), eps_a = sum_(j<2 sum R)(2 lambda(2j+1) + 2 lambda(j+2)) <= 160 (sum R)^2 log(2 sum R); in particular with 200.",
+     "hypotheses": [
+      "as in 6.1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/PrimesIsCoprimeCondition.lean, BSF/RangeEqLog.lean, BSF/ToTowerConstantsImpl.lean"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:HeightsOfFilteredBinaryForms §4.4",
+      "roadmap:HeightsOfFilteredBinaryForms §5.4",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §2.3",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §3.3",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "noRadius",
+       "kind": "degenerate",
+       "statement": "sum R = 0: 0 <= 0"
+      },
+      {
+       "name": "onePointAtZero",
+       "kind": "computation",
+       "statement": "k = 1, m = 1: reads ht p (||z||^2 - R^2) <= eps_a"
+      },
+      {
+       "name": "errorAtOne",
+       "kind": "computation",
+       "statement": "sum R = 1: eps_a = 10 log 2 + 12 log 6 ~ 28.4 <= 160 log 2"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.IntegralData.secondForm",
+     "statement": "If the first row of m_(v0) is +-(1,0) and |p1| < |p2|, x = p2/p1: 6.2 with third term (sum R + m(y))(sum_v (R_v - m(z_v)) L_v + (R_(v0) - m(z_(v0))) log|x|) and a(y, z_(v0); sum R, R_(v0), x) added on the right.",
+     "hypotheses": [
+      "as in 6.1",
+      "first row of m_(v0) is +-(1,0)",
+      "|p1| < |p2|"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "BSF/ToTowerConstantsImpl.lean, BSF/RangeEqLog.lean, FH/PrimesIsCoprimeCondition.lean"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "roadmap:HeightsOfFilteredBinaryForms §1.2",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §2.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §2.4",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §2.7",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "radiusZero",
+       "kind": "degenerate",
+       "statement": "R_(v0) = 0: a = 0 and the extra term 0"
+      },
+      {
+       "name": "matrixG",
+       "kind": "computation",
+       "statement": "j = 2, R = 1, p = (1,2): t g = (2, 1, 1/2), q = 2, q t g = (4, 2, 1)"
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.clause4",
+     "statement": "Clause 4 at C: D(spec_p) <= sum D(z_v) + (sum R)^2 ht p + C (sum R)^2 log(2H sum R) for coprime p off the points; holds for every C >= 920 (the count gives 880).",
+     "hypotheses": [
+      "C >= 920"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/ScalarColumnImage.lean, LDP/PrimeWeightedDegrees/ArithmeticDataShare2.lean"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "roadmap:HeightsOfFilteredBinaryForms §8.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "degenerate",
+       "statement": "k = 1: D(z) <= D(z) + ..."
+      },
+      {
+       "name": "constant",
+       "kind": "computation",
+       "statement": "8 * 90 + 160 = 880 <= 920"
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.clause5",
+     "statement": "Clause 5 at C ((5a), (5b), (5c) with Err_5 = C k^3 R^2 log(2H) + C (kR)^2 log(2kR)) holds for every C >= 570 (the count gives 520).",
+     "hypotheses": [
+      "C >= 570",
+      "R with integer steps of every z_v",
+      "supp nu avoids the primes of the u_v(p)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/ScalarColumnImage.lean, FH/PrimesIsCoprimeCondition.lean, LDP/PrimeWeightedDegrees/ArithmeticDataShare2.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "target:6.2",
+      "target:6.3",
+      "roadmap:HeightsOfFilteredBinaryForms §5.4",
+      "roadmap:HeightsOfFilteredBinaryForms §5.5",
+      "roadmap:HeightsOfFilteredBinaryForms §8.3",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "k = 1: (ht p - log|u|) r(z)^2 <= Err + 4 R^2 pi"
+      },
+      {
+       "name": "units",
+       "kind": "degenerate",
+       "statement": "all u_v = +-1: (5b) reads 0 <= ..."
+      },
+      {
+       "name": "constant",
+       "kind": "computation",
+       "statement": "4 * 90 + 160 = 520 <= 570"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Fibres at coprime points",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.Data.fiber_step_eq",
+     "statement": "Over an infinite field, for p != 0 and j < 2 sum R: h_E(p)_(sum R - j) = ev_p(V^-1(Psi_j(S(j+1)^(2 sum R + 1)))); for integral data Psi_j has entries 0, 1, V has entries <= (2H)^(2 sum R), ev_p entries <= max|p_i|^j, and reductions give the same for E'.",
+     "hypotheses": [
+      "K infinite",
+      "E data at k points"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/MatrixMatrix.lean"
+     },
+     "prerequisites": [
+      "roadmap:HeightsOfFilteredBinaryForms §4.1",
+      "roadmap:HeightsOfFilteredBinaryForms §4.5",
+      "roadmap:HeightsOfFilteredBinaryForms §5.1",
+      "roadmap:HeightsOfFilteredBinaryForms §5.3",
+      "roadmap:HeightsOfFilteredBinaryForms §5.4",
+      "roadmap:HeightsOfFilteredBinaryForms §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "k = 1 at 0: V = X^(2R), levels z_(R-j)"
+      },
+      {
+       "name": "noRadius",
+       "kind": "degenerate",
+       "statement": "sum R = 0: no j"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.clause7",
+     "statement": "Clause 7 at C (h_E(p) fsg, D(h_E(p)) <= Lambda_7, err_P >= 0 with sum err_P log P <= Lambda_7 and d(red_P h_E(p), h_E'(pbar))^2 <= 4 sum R err_P) holds for every C >= 1856.",
+     "hypotheses": [
+      "C >= 1856",
+      "p coprime"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/ComapSubmodule.lean, FH/ExistsLogCard.lean, FH/ErrBound.lean, LDP/PrimeWeightedDegrees/ArithmeticFinRange2.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.1",
+      "target:4.1",
+      "target:7.1",
+      "roadmap:HeightsOfFilteredBinaryForms §5.4",
+      "roadmap:HeightsOfFilteredBinaryForms §8.1",
+      "roadmap:HeightsOfFilteredBinaryForms §8.3",
+      "roadmap:HeightsOfFilteredBinaryForms §8.4",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §3.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §4.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePoint",
+       "kind": "computation",
+       "statement": "k = 1: distance 0, D(z) <= Lambda_7"
+      },
+      {
+       "name": "constant",
+       "kind": "computation",
+       "statement": "16 * 90 + 416 = 1856; lambda(4) = 12 log 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "The place function at a prime",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.IntegralData.evalZeroDefect_sum_le",
+     "statement": "With (0,1) off the points and tau_0(l) = sum_(1<=e<=2 sum R) ldef_l(c_0, S(e)): tau_0 >= 0 and sum_(l in s) tau_0(l) log l <= -deg S(2 sum R) + 8 sum R lambda(4 sum R) <= sum D(z_v) + 186 (sum R)^2 log(2H sum R).",
+     "hypotheses": [
+      "(0,1) off the points"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/Range.lean, LDP/PrimeWeightedDegrees/ArithmeticFinRange2.lean"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "roadmap:HeightsOfFilteredBinaryForms §4.4",
+      "roadmap:HeightsOfFilteredBinaryForms §8.3",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §2.3",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:ArithmeticGaussianGeometriesPartII §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePointAtInfinity",
+       "kind": "computation",
+       "statement": "m = [[0,1],[-1,0]]: S(e) a product, c_0 a projection, tau_0 = 0"
+      },
+      {
+       "name": "constant",
+       "kind": "computation",
+       "statement": "90 + 96 = 186; 8 lambda(4) = 96 log 2 at sum R = H = 1"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.IntegralData.localBound",
+     "statement": "For u != 0 with (u,1) off the points, omega = v_l(u), z' fsg with integer steps within R', e >= 1: omega (j_1(H_e; z', R') - m(z') rho_e) - 2R' ldef_l(c_0, S(e)) <= h_l(ev_u S(e), ev_l(omega z')).",
+     "hypotheses": [
+      "(0,1), (u,1) off the points",
+      "z' fsg with integer steps within R'"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/PadicValIntBound.lean, FH/Shift.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "target:2.3",
+      "roadmap:HeightsOfFilteredBinaryForms §1.2",
+      "roadmap:HeightsOfFilteredBinaryForms §2.3",
+      "roadmap:HeightsOfFilteredBinaryForms §4.4",
+      "roadmap:HeightsOfFilteredBinaryForms §5.1",
+      "roadmap:HeightsOfFilteredBinaryForms §5.3",
+      "roadmap:HeightsOfFilteredBinaryForms §6.2",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "omegaZero",
+       "kind": "degenerate",
+       "statement": "l not dividing u: -2R' ldef <= 0"
+      },
+      {
+       "name": "constantHull",
+       "kind": "computation",
+       "statement": "H_e = const U: omega M(1_U centred, z' centred) - 2R' ldef"
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.clause8",
+     "statement": "Clause 8 at C (tau_0 >= 0 with sum tau_0 log l <= sum D(z_v) + C (sum R)^2 log(2H sum R), and v_l(u)(J_1(h_E; z', R') - m(z') sum_v m(z_v)) - 2R' tau_0(l) <= b^l_(spec_(u,1))(ev_l(v_l(u) z'))) holds for every C >= 186.",
+     "hypotheses": [
+      "C >= 186",
+      "(0,1) off the points"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/ScalarColumnImage.lean, FH/PadicValIntBound.lean, LDP/PrimeWeightedDegrees/ArithmeticFinRange2.lean"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:8.2",
+      "roadmap:HeightsOfFilteredBinaryForms §4.3",
+      "roadmap:HeightsOfFilteredBinaryForms §4.4",
+      "roadmap:HeightsOfFilteredBinaryForms §5.1",
+      "roadmap:HeightsOfFilteredBinaryForms §6.2",
+      "roadmap:HeightsOfFilteredBinaryForms §6.4",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §12.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.5",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "units",
+       "kind": "degenerate",
+       "statement": "u = +-1: -2R' tau_0 <= 0"
+      },
+      {
+       "name": "noRadius",
+       "kind": "degenerate",
+       "statement": "sum R = 0: 0 <= 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "The inequality at 0, 1, infinity and a/c",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.FourPointData.sections_eq",
+     "statement": "For a + b = c coprime, R_0, R_1 >= 1 and four-point data: first rows pairwise non-proportional, (c, -a) primitive (integral completions), (1,-1) off the points with values 1, -2, -1, a+c; S(e) = E_3.S(e) meet J_e^-1(Lambda_3) for e >= 2R_1; [J_(2n) | 1](E_3.S(2n) + Lambda_3) = W^(2R_1); the entries (j, i) of J_e Phi_(g_v) are divisible by u_v^(i-j).",
+     "hypotheses": [
+      "1 <= a <= b, a + b = c, gcd(a, b) = 1",
+      "R_0, R_1 >= 1"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/Disjoint.lean, FH/ExistsIdealMvPolynomial.lean, FH/LogLeComapSubmodule.lean"
+     },
+     "prerequisites": [
+      "roadmap:HeightsOfFilteredBinaryForms §1.1",
+      "roadmap:HeightsOfFilteredBinaryForms §1.2",
+      "roadmap:HeightsOfFilteredBinaryForms §4.1",
+      "roadmap:HeightsOfFilteredBinaryForms §4.3",
+      "roadmap:HeightsOfFilteredBinaryForms §4.6",
+      "roadmap:HeightsOfFilteredBinaryForms §5.5",
+      "roadmap:HeightsOfFilteredBinaryForms §8.1",
+      "roadmap:ContinuousRankLatticesAndFiltrations §10.2",
+      "mathlib:Int.gcd_eq_gcd_ab"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "oneOneTwo",
+       "kind": "computation",
+       "statement": "(1,1,2): points 0, 1, infinity, 1/2, values 1, -2, -1, 3"
+      },
+      {
+       "name": "divisibility",
+       "kind": "computation",
+       "statement": "R_1 = 1, e = 3: column of X^2 is (a^2, 2a, 1)"
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.FourPointData.sections_deg_ge",
+     "statement": "For nu avoiding the primes of abc(a+c): deg_nu S(2n) >= deg_nu E_3.S(2n) - D_nu(z_3) + m(a; z_3, z_0) + m(b; z_3, z_1) + m(c; z_3, z_2) + a(z_3, z_0; R_1, R_0, c/a) - log c ((n + sum m(z_v))(R_1 - m(z_3)) + 8 R_1^2) - Err_9 (route outlined).",
+     "hypotheses": [
+      "as in 9.1",
+      "supp nu avoids the primes of abc(a+c)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "FH/AevalIdentity.lean, FH/WeierstrassPIdentity.lean, FH/EvalIff.lean, FH/LogLeComapSubmodule.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:4.2",
+      "target:9.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §2.2",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §2.4",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §2.7",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §3.3",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §3.4",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §8.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.1",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §13.5",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivialFiltrations",
+       "kind": "computation",
+       "statement": "all z_v = const_0: a = R_1 delta_Q(W^(R_0+1), (x^-R_0, ..., 1))"
+      },
+      {
+       "name": "errorAtOne",
+       "kind": "computation",
+       "statement": "R_0 = R_1 = 1: Err_9 ~ 514.5"
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "FilteredBinaryForm.clause9",
+     "statement": "Clause 9 at C: -D_nu(z_3) + m(a; z_3, z_0) + m(b; z_3, z_1) + m(c; z_3, z_2) + a(z_3, z_0; R_1, R_0, c/a) <= log c r(z_3) r(w) + 9 R_1^2 log c + D_nu(z_0) + D_nu(z_1) + D_nu(z_2) - D_nu(w) + C n^3 log(2n); holds for every C >= 1569 (the count gives 1191).",
+     "hypotheses": [
+      "C >= 1569",
+      "as in 9.2"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/ScalarColumnImage.lean, FH/Disjoint.lean, LDP/PrimeWeightedDegrees/ArithmeticFinRange2.lean"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:6.2",
+      "target:9.1",
+      "target:9.2",
+      "roadmap:HeightsOfFilteredBinaryForms §5.4",
+      "roadmap:HeightsOfFilteredBinaryForms §8.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "oneOneTwo",
+       "kind": "computation",
+       "statement": "(1,1,2): only the prime 2, through m(2; z_3, z_2)"
+      },
+      {
+       "name": "trivialFiltrations",
+       "kind": "computation",
+       "statement": "R_1 delta_Q(W^(R_0+1), (2^-R_0, ..., 1)) <= 2 n^2 log(2n), holds for C >= 1"
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "200 + 720 + 320 + 329 = 1569; 1191"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "The ten estimates",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "definition",
+     "name": "ArakelovDegree.TenEstimates",
+     "statement": "The ten estimates at C for (A, deg): (0) C >= 0; (1) the Gaussian step estimate D(trunc_A disc(F x)) <= C(||F x|| + delta); (2) the box-sum inequality with C R log(2R/delta); (3) the invariance estimate with 5 B^(3/4) a r(y) + C B^(3/2) R log(2 + RBa); (4)-(9) clauses 4, 5, 6, 7, 8, 9 at C; monotone in C.",
+     "hypotheses": [
+      "(A, deg)",
+      "C real"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "MDD/ScalarColumnImage.lean"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "target:6.4",
+      "target:6.5",
+      "target:7.2",
+      "target:8.3",
+      "target:9.3",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §3.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §3.3",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §6.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §7.4",
+      "roadmap:EntropyProfilesAndGaussianModels §4.1",
+      "roadmap:EntropyProfilesAndGaussianModels §4.3"
+     ],
+     "api": [
+      {
+       "name": "mono",
+       "role": "basic",
+       "statement": "the ten estimates at C imply them at every C' >= C"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zeroPath",
+       "kind": "computation",
+       "statement": "x zero: (1) reads 0 <= C delta, true exactly for C >= 0"
+      },
+      {
+       "name": "trivialChange",
+       "kind": "degenerate",
+       "statement": "n_l = o_l, a = 0: (3) reads -D(y) <= C B^(3/2) R log 2"
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "ArakelovDegree.tenEstimates_of_le",
+     "statement": "On a rich alphabet with constant invariant filtrations, every Arakelov degree satisfies the ten estimates at every C >= 1856, in particular C = 2000; (0)-(2), (4)-(9) on every coordinate alphabet; every geometry on the mixed alphabet qualifies; C >= (3 + 4 sqrt 3) pi and C >= 1856 is C >= 1856.",
+     "hypotheses": [
+      "the alphabet rich and invariant filtrations constant, for (3)"
+     ],
+     "locator": {
+      "source": "AAC26",
+      "where": "BFI/DegLog4.lean, BFI/DegLog3.lean, LDP/PrimeWeightedDegrees/HpSumLeSum2.lean, LDP/PrimeWeightedDegrees/ArithmeticBox2.lean"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "target:6.4",
+      "target:6.5",
+      "target:7.2",
+      "target:8.3",
+      "target:9.3",
+      "target:10.1",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §5.2",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §6.3",
+      "roadmap:ArakelovDegreesOnArithmeticGaussianGeometriesPartII §7.4",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.2",
+      "roadmap:EntropyProfilesAndGaussianModels §1.1",
+      "roadmap:EntropyProfilesAndGaussianModels §8.5",
+      "roadmap:EntropyProfilesAndGaussianModels §10.3",
+      "mathlib:Real.pi_le_four",
+      "mathlib:Real.sqrt"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "(3 + 4 sqrt 3) pi ~ 31.19; 18 * 24 log 24 + 33 ~ 1405.9 < 1761 < 1856"
+      },
+      {
+       "name": "alphabet",
+       "kind": "non-example",
+       "statement": "s(0) = 3, s(n) = 2 otherwise: not rich, (a) not claimed, (b) is"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HeightsOfFilteredBinaryForms",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.3",
+    "§4.1",
+    "§4.3",
+    "§4.4",
+    "§4.5",
+    "§4.6",
+    "§5.1",
+    "§5.3",
+    "§5.4",
+    "§5.5",
+    "§6.2",
+    "§6.4",
+    "§8.1",
+    "§8.2",
+    "§8.3",
+    "§8.4"
+   ],
+   "what": "forms and local coefficients, data and sections, specialisations, generated sections, hull families and the saturated filtration, jet pairings at the identity, integral and reduced data with the bounds of constant 90 and the reduction of sections"
+  },
+  {
+   "roadmap": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII",
+   "sections": [
+    "§1.2",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§2.6",
+    "§2.7",
+    "§3.1",
+    "§3.3",
+    "§3.4",
+    "§5.2",
+    "§6.1",
+    "§6.3",
+    "§7.4",
+    "§8.1"
+   ],
+   "what": "degree defects and their calculus, the linear forms m_p, row towers, filtration heights, changes of integral structure, the image inequality, the three estimates and the quantity a"
+  },
+  {
+   "roadmap": "ArakelovDegreesOnArithmeticGaussianGeometries",
+   "sections": [
+    "§2.1",
+    "§2.2"
+   ],
+   "what": "Arakelov degrees and their first consequences, the step family"
+  },
+  {
+   "roadmap": "ArithmeticGaussianGeometriesPartII",
+   "sections": [
+    "§1.1",
+    "§3.1",
+    "§3.2",
+    "§4.1",
+    "§5.1",
+    "§5.2",
+    "§5.3"
+   ],
+   "what": "systems read over a ring, image defects, residue data, arithmetic Gaussian geometries with their places and scalar conditions, fixed filtrations on the mixed alphabet"
+  },
+  {
+   "roadmap": "ArithmeticGaussianGeometries",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "saturated realisations"
+  },
+  {
+   "roadmap": "LatticeSystemsWithRealScalingAndPlaces",
+   "sections": [
+    "§3.1",
+    "§4.1",
+    "§4.2",
+    "§4.4",
+    "§5.3",
+    "§11.1",
+    "§12.2",
+    "§12.3",
+    "§13.1",
+    "§13.3",
+    "§13.5"
+   ],
+   "what": "closed systems, scalar conditions, scaling and purity, places, ev and b, local heights and the pairing formula"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§4.3",
+    "§4.4",
+    "§5.1",
+    "§5.2",
+    "§10.1",
+    "§10.2",
+    "§10.3"
+   ],
+   "what": "L2 filtrations, joint rank measures and moments, the distance and the levelwise L1 bound, measured and finite-mass systems"
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartII",
+   "sections": [
+    "§7.2"
+   ],
+   "what": "the cone theorem, box sum and pairing (Conventions)"
+  },
+  {
+   "roadmap": "EntropyProfilesAndGaussianModels",
+   "sections": [
+    "§1.1",
+    "§4.1",
+    "§4.3",
+    "§8.5",
+    "§10.3"
+   ],
+   "what": "coordinate alphabets and the mixed alphabet, finitely supported filtrations, the consequences of the Gaussian chain law"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "PrimePowerFiltrationSystemsPartII",
+   "what": "the ten estimates at C = 2000 (10.2) in its residue log bound; filed citation §11 -> 10.2"
+  },
+  {
+   "roadmap": "RankDimensionComparisonAndPrimeVanishingPartIII",
+   "what": "the ten estimates at 2000 (10.2); filed citation §11 -> 10.2"
+  },
+  {
+   "roadmap": "FrobeniusPrimeSumBoundsFromArithmeticGaussianGeometry",
+   "what": "the ten estimates at 2000 (10.2), comparison with estimates (1), (2), (4), (6), (7) (filed §§6-8, 11 -> Layers 5-7, 10), clause 6 at C >= 90 (filed §6 -> 5.3), and the one-prime lemmas of Layer 2"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "integer-step-distance",
+   "title": "The distance of bounded filtrations",
+   "neededBy": [
+    "1.1",
+    "5.2",
+    "7.2"
+   ],
+   "detail": "ContinuousRankLatticesAndFiltrations Layer 5 bounds the levelwise L1 integral by the distance, but not the distance by the levelwise integral for filtrations bounded by R. That roadmap is still in a pull request, so the bound is planned here as 1.1, a section of its own.",
+   "needs": "For L2 filtrations x, y of a continuous rank lattice equal to top below -R and bottom above R, d(x, y)^2 <= 2R * integral of rd(x_a, y_a), and d(x, y)^2 <= 4R * integral of rel(y_a, x_a) when m(x) = m(y).",
+   "supplier": "HeightsOfFilteredBinaryFormsPartII",
+   "section": "1.1 (a section of its own; belongs with ContinuousRankLatticesAndFiltrations Layer 5: The L² distance and moments)"
+  },
+  {
+   "slug": "containment-local-height",
+   "title": "Local heights from a containment",
+   "neededBy": [
+    "1.2",
+    "2.2",
+    "8.2"
+   ],
+   "detail": "LatticeSystemsWithRealScalingAndPlaces 13.1 gives the bracket and its monotone limit, but not the lower bound by a containment in a scaled lattice. That roadmap is still in a pull request, so the bound is planned here as 1.2.",
+   "needs": "For a pure S, a lattice n and phi >= 0, phi lr(S) - rel(S, scale_phi(n^iota)) <= h(S, n).",
+   "supplier": "HeightsOfFilteredBinaryFormsPartII",
+   "section": "1.2 (a section of its own; belongs with LatticeSystemsWithRealScalingAndPlaces Layer 13: Local heights of pure subspaces)"
+  },
+  {
+   "slug": "closed-system-rules",
+   "title": "Congruences, rates and chains in closed systems",
+   "neededBy": [
+    "1.3",
+    "2.3"
+   ],
+   "detail": "LatticeSystemsWithRealScalingAndPlaces Layers 4 and 5 give the scalar conditions, the scaling flow and purity, but not the congruence, rate, comparison, iteration and chain rules for relative sizes. That roadmap is still in a pull request, so they are planned here as 1.3.",
+   "needs": "In a closed system: images under congruent integer matrices agree up to scale_(v(c))(o); rel(I, Y + scale_q I) + rel(Y, scale_q o) = q lr(I) for pure I; and the comparison, iteration and chain rules that follow.",
+   "supplier": "HeightsOfFilteredBinaryFormsPartII",
+   "section": "1.3 (a section of its own; belongs with LatticeSystemsWithRealScalingAndPlaces Layers 4 and 5: Closed systems and Monotone families, rate, purity and saturation)"
+  },
+  {
+   "slug": "image-bound-at-point",
+   "title": "The image bound at a point",
+   "neededBy": [
+    "2.2",
+    "6.1"
+   ],
+   "detail": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII 3.2 states the one-prime forms of local heights along a saturated realisation, but not the lower bound for the image defect when the image lies in a scaled lattice. That roadmap is a package under review on the board, not on main, so the bound is planned here as 2.2.",
+   "needs": "If t r(S) <= scale_theta(n^kappa) with theta >= 0, then theta rank(tS) - h_r(tS, n) <= ldef_r(t, S).",
+   "supplier": "HeightsOfFilteredBinaryFormsPartII",
+   "section": "2.2 (a section of its own; belongs with ArakelovDegreesOnArithmeticGaussianGeometriesPartII Layer 3: Filtration heights and changes of integral structure)"
+  },
+  {
+   "slug": "reduction-errors",
+   "title": "Controlled subspaces under reduction",
+   "neededBy": [
+    "3.1",
+    "7.2"
+   ],
+   "detail": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII Layer 4 bounds the degree of a preimage and its rank jump under reduction, but does not carry a degree bound and a distance to prescribed residue subspaces together through powers, images, kernels and preimages. That roadmap is not on main, so the calculus is planned here as 3.1.",
+   "needs": "A step-generated subspace controlled in degree and in rank distance after reduction stays controlled, with explicit constants, under powers, free summands, images, kernels and preimages of integer matrices.",
+   "supplier": "HeightsOfFilteredBinaryFormsPartII",
+   "section": "3.1 (a section of its own; belongs with ArakelovDegreesOnArithmeticGaussianGeometriesPartII Layer 4: Preimages)"
+  }
+ ]
+}
