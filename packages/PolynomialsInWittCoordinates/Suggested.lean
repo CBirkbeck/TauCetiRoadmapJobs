@@ -275,8 +275,8 @@ def IsLiftDatum [Fintype ι] [DecidableEq ι] (K E : Type*) [CommRing K] [Ring E
 
 /-- README 4.4 (d): over a commutative ring `A` with `p·1 = 0`, a group-like polynomial whose
 coefficients vanish from digit degree `p^M` on is a product
-`∏_l ∏_(i < M) χ_(dep l)(F^i X_l, ν_(l,i))` of truncated Artin–Hasse factors, with `ν_(l,i)` in the
-piece of digit degree `p^i` in `l` and `ν_(l,i)^(p^(dep l)) = 0`. -/
+`∏_l ∏_(i < M) χ_(dep l)(F^i X_l, ν_(l,i))` of truncated Artin–Hasse factors, with `ν_(l,i)` for
+`i < M` in the piece of digit degree `p^i` in `l` and `ν_(l,i)^(p^(dep l)) = 0`. -/
 theorem exists_eq_prod_truncArtinHasse [Fintype ι] [DecidableEq ι] {c : ℕ → ℕ}
     (hc : IsArtinHasseResidueSeq.{u} p c) {A : Type u} [CommRing A] (hA : (p : A) = 0)
     (dep : ι → ℕ) {T : MvPolynomial (Coord dep) A} (hT : IsGroupLikePoly p dep T) (M : ℕ)
@@ -284,7 +284,8 @@ theorem exists_eq_prod_truncArtinHasse [Fintype ι] [DecidableEq ι] {c : ℕ �
     ∃ ν : ι → ℕ → A,
       T = ∏ l, ∏ i ∈ Finset.range M,
         truncArtinHasse p c (dep l) (wittPoint p dep (fun β => X β ^ p ^ i) l) (C (ν l i)) ∧
-      ∀ l i, ν l i ^ p ^ dep l = 0 ∧ ν l i ∈ gradingPiece p dep T (Pi.single l (p ^ i)) := by
+      ∀ l, ∀ i < M,
+        ν l i ^ p ^ dep l = 0 ∧ ν l i ∈ gradingPiece p dep T (Pi.single l (p ^ i)) := by
   sorry
 
 /-- README 4.6 (e): over an infinite field of characteristic `p`, every group-like family for

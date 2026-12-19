@@ -30,7 +30,7 @@ How it sits in Tau Ceti. Mathlib provides Witt vectors and their structure polyn
 - **Lettered statements.** Within each layer the principal statements carry the letters (a), (b), … in order, and each letter stands in the heading of the section that proves it, so Layer 1(c) is 1.5. A primed letter, as in (a′) or (c′), marks a statement added next to the one with the same letter.
 - **Names.** The sequences of 3.2 are Artin–Hasse residue sequences; "exponential sequence" names the sequence 0 → ℤ → 𝒪 → 𝒪^× → 0 elsewhere in the repository. ⟨y⟩ is an integer point, not a Witt lift. The tuples of 4.5 are lift data, and the data of 5.1 are coordinate duality data, to keep them apart from the duality data of other roadmaps. Φ of 2.5 is the weight-one embedding. "Weighted homogeneous" in 1.1 is the classical "isobaric" of Witt polynomials, not an isobaric sum of automorphic representations.
 - **Sources.** AAC26 locates definitions and routes. It is a Lean development, so its locators are files. Write APM = projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod, and below it WCP = WittCoordinatePolynomials, WGR = WittGroupRepresentations, AH = ArtinHasseExponentials and DIE = DerivativeIdealElimination. Statements are in this roadmap's words and generality, and none of the source's identifiers is used. Where a statement is more general than the source's, the section says so.
-- **Formal statements.** `Suggested.lean` states the headline theorems 1.1 (its homogeneous case), 1.6, 1.8, 2.2, 3.1(ii), 3.2(a), 4.4, 4.6, 5.2 and 5.3, each with the definitions its statement needs; the Lean names stand at the end of each section. The form 5.4 is the conjunction of 5.3 and 4.6 for the sequence of 3.2(a) and is not stated separately. The remaining sections are laws, API and the identification with Tau Ceti's carriers, which this README carries. In Lean, the predicate of Artin–Hasse residue sequences quantifies over the commutative rings of one universe, which loses nothing: χ_n reads finitely many coordinates, so its multiplicativity is an identity in one polynomial ring over 𝔽_p.
+- **Formal statements.** `Suggested.lean` states the headline theorems 1.1 (its homogeneous case), 1.6, 1.8, 2.2, 3.1(ii), 3.2(a), 4.4, 4.6, 5.2 and 5.3, each with the definitions its statement needs; the Lean names stand at the end of each section. The form 5.4 is the conjunction of 5.3 and 4.6 for the sequence of 3.2(a) and is not stated separately. The remaining sections are laws, API and the identification with Tau Ceti's carriers, which this README carries. In Lean, the predicate of Artin–Hasse residue sequences quantifies over the commutative rings of one universe, which loses nothing: χ_n reads finitely many coordinates, so its multiplicativity is an identity in one polynomial ring over 𝔽_p (the last API bullet of 3.2).
 
 ## Layer 1: Weighted Witt-coordinate rings, translation and its coefficient operators
 
@@ -326,6 +326,7 @@ API, for c with c_0 = 1:
 - If ν^(p^m) = 0 and m ≤ n, then χ_n(ξ, ν) = χ_m(ξ, ν).
 - If p·1 = 0 in S and ν^(p^n) = 0, then χ_n(ξ, ν)^(p^n) = 1, so χ_n(ξ, ν) is a unit.
 - For an Artin–Hasse residue sequence and S, ν as in the definition, χ_n(ξ, ν)·χ_n(−ξ, ν) = 1; in particular χ_n(⟨z⟩, ν)·χ_n(⟨−z⟩, ν) = 1 for z ∈ ℤ.
+- One test ring for each n: c is an Artin–Hasse residue sequence if and only if c_0 = c_1 = 1 and, for every n, χ_n(ξ ⊕ η, ν) = χ_n(ξ, ν)·χ_n(η, ν) over U_n = 𝔽_p[ξ_k, η_k : k < n][ν]/(ν^(p^n)) for the Witt vectors ξ = (ξ_0, …, ξ_(n−1), 0, …) and η = (η_0, …, η_(n−1), 0, …). Indeed, for S, ν, ξ, η as in the definition, the ring map U_n → S with ν ↦ ν, ξ_k ↦ ξ_k and η_k ↦ η_k (it exists because p·1 = 0 and ν^(p^n) = 0 in S) carries the identity to S (Mathlib `WittVector.map`), because χ_n reads only the first n coordinates and the first n coordinates of a Witt sum depend only on those of the summands. So the predicate does not change when the rings S are restricted to a class that contains a copy of every U_n, such as the commutative rings of one universe.
 
 (a) Prove that the residues c_m ∈ {0, …, p − 1} of the b_m modulo p (3.1(i)) form an Artin–Hasse residue sequence. Hence Artin–Hasse residue sequences exist for every p.
 
@@ -333,7 +334,7 @@ Lean: `truncArtinHasse` is χ_n, `IsArtinHasseResidueSeq` the predicate, and `is
 
 Route. A ring S with p·1 = 0 is a ℤ_(p)-algebra, and the image of b_i in S is c_i. Apply 3.1(ii) in S[[t]] and reduce modulo t^(p^n): the factors with k ≥ n are 1 there, and in the k-th factor the terms of index i ≥ p^n vanish. Then substitute t = ν, a ring map S[[t]]/(t^(p^n)) → S because ν^(p^n) = 0. For the API: in characteristic p, Σ_(i<p^n) c_i·x^i raised to the power p^n is c_0 = 1 when x^(p^n) = 0.
 
-*Needs:* 3.1; Mathlib `WittVector`, `PowerSeries`.
+*Needs:* 3.1; Mathlib `WittVector`, `WittVector.map`, `PowerSeries`.
 
 **Checks.**
 
@@ -433,7 +434,7 @@ Route. Induction on M; for M = 0, T = 1. For the step put ν_l = T_(ε_(l,0)) (a
 **Checks.**
 
 - Depth 1 with M = 1 in characteristic p: T = ∏_l Σ_(i<p) (X_l·ν_l)^i/i! with ν_l = T_(ε_l); for T = T_N of 4.1 with N ≤ p, ν_l = D_(ε_l) = ∂/∂X_l.
-- One variable of depth 2, p = 2, over 𝔽_2, T = T_2 on P_<2 (4.1), M = 2: ν_(l,0) = ∇_0 and ν_(l,1) = D_(2ε_0) + ∇_0², which on the basis of P_<2 sends X_0² ↦ 1, X_0³ ↦ X_0, X_1 ↦ 1 and the rest to 0. In χ_2(X, ν_0)·χ_2(F X, ν_1) the coefficient of X_0² is ν_0² + ν_1 = D_(2ε_0) and that of X_0X_1 is ν_0³ = D_(ε_0+ε_1), as T requires.
+- One variable of depth 2, p = 2, over 𝔽_2, T = T_2 on P_<2 (4.1), M = 2: the factors depend on c. In χ_2(X, ν_0)·χ_2(F X, ν_1) the coefficient of X_0 is ν_0 and that of X_0² is c_2·ν_0² + ν_1, so ν_(l,0) = ∇_0 and ν_(l,1) = D_(2ε_0) − c_2·∇_0². For c of 3.2 (c_2 = 1), ν_(l,1) = D_(2ε_0) + ∇_0², which on the basis of P_<2 sends X_0² ↦ 1, X_0³ ↦ X_0, X_1 ↦ 1 and the rest to 0, and the coefficient of X_0X_1 is ν_0³ = D_(ε_0+ε_1), as T requires. For c′ of 3.3 (c′_2 = 0), ν_(l,1) = D_(2ε_0); the value D_(2ε_0) + ∇_0² would give X_0² the coefficient D_(2ε_0) + ∂_1, which sends X_1 to 1 while D_(2ε_0) kills X_1.
 
 ### 4.5 Lift data
 
@@ -482,7 +483,7 @@ The substance is the shifted grading of step 3 and the coefficient comparison be
 
 ### Examples
 
-One variable of depth 2, p = 2, over 𝔽_2 (the Examples of Layer 1): the family D_I on P_<2 factors as χ_2(X, ∇_0)·χ_2(F X, D_(2ε_0) + ∇_0²) (4.4).
+One variable of depth 2, p = 2, over 𝔽_2 (the Examples of Layer 1): for c of 3.2 the family D_I on P_<2 factors as χ_2(X, ∇_0)·χ_2(F X, D_(2ε_0) + ∇_0²), and for c′ of 3.3 as χ′_2(X, ∇_0)·χ′_2(F X, D_(2ε_0)), with χ′ the truncated product of c′ (4.4).
 
 ### Dependencies
 
@@ -536,7 +537,7 @@ An infinite field enters the source's proof only through 4.2, which 4.1 replaces
 
 - Depth 1 and N ≤ p: π(X^a)(Q) = (∂^a Q)(0) = a!·Q_a, with ∂^a the ordinary partial derivatives; a! ≠ 0 in K because every a_l < N ≤ p on P_<N. The same formula for N > p would kill X_l^p ∈ P_<N, since p! = 0, so the kernel would be larger than span{X^a : w′_1(a) ≥ N}.
 - Depth 1: π(e_c(z)·X^a)(Q) = (∂^a Q)(z).
-- One variable of depth 2, p = 2, N = 2, over 𝔽_2: g(X_0) = ν_(l,1) = D_(2ε_0) + ∂_1 and g(X_1) = ν_(l,0) = ∇_0 (4.4). Then g(e_c(2)) = (1 + ν_1² + ν_1⁴)(1 + ν_0² + ν_0⁴) = 1 + ∂_1 on P_<2, since ν_1² = 0 there, ν_0² = ∂_1 and ν_0⁴ = 0; and 1 + ∂_1 = τ_⟨2⟩ on P_<2 (X_1 ↦ X_1 + 1, X_0X_1 ↦ X_0X_1 + X_0, the other basis vectors fixed).
+- One variable of depth 2, p = 2, N = 2, over 𝔽_2, for c of 3.2: g(X_0) = ν_(l,1) = D_(2ε_0) + ∂_1 and g(X_1) = ν_(l,0) = ∇_0 (4.4). Then g(e_c(2)) = (1 + ν_1² + ν_1⁴)(1 + ν_0² + ν_0⁴) = 1 + ∂_1 on P_<2, since ν_1² = 0 there, ν_0² = ∂_1 and ν_0⁴ = 0; and 1 + ∂_1 = τ_⟨2⟩ on P_<2 (X_1 ↦ X_1 + 1, X_0X_1 ↦ X_0X_1 + X_0, the other basis vectors fixed).
 
 ### 5.3 (b) Existence of coordinate duality data
 
@@ -565,7 +566,7 @@ Route. Take c from 3.2, e = e_c, π from 5.3, and ϱ, ν from 4.6.
 
 ### Examples
 
-One variable of depth 2, p = 2, N = 2 over 𝔽_2, with g(X_0) = D_(2ε_0) + ∂_1 and g(X_1) = ∇_0. Write Q_b for the coefficient of X^b in Q. Then π = ε∘g sends 1, X_1, X_1², X_1³, X_0 and X_0X_1 to the functionals Q ↦ Q_1, Q_(X_0), Q_(X_1), Q_(X_0X_1), Q_(X_0²) + Q_(X_1) and Q_(X_0³), a basis of (P_<2)*. For instance g(X_1³) = ∇_0³ = D_(ε_0+ε_1) on P_<2, and g(X_0X_1) = D_(2ε_0)∇_0 + ∂_1∇_0 = D_(3ε_0) + 2·D_(ε_0+ε_1) = D_(3ε_0) by 1.8. In each case the reversed digit degree of the monomial equals the digit degree of the functionals, as 5.2(i) predicts; and X_0², X_0X_1², X_1⁴, the monomials with w′_1 = 2, go to 0.
+One variable of depth 2, p = 2, N = 2 over 𝔽_2, for c of 3.2, with g(X_0) = D_(2ε_0) + ∂_1 and g(X_1) = ∇_0 (the second Check of 4.4). Write Q_b for the coefficient of X^b in Q. Then π = ε∘g sends 1, X_1, X_1², X_1³, X_0 and X_0X_1 to the functionals Q ↦ Q_1, Q_(X_0), Q_(X_1), Q_(X_0X_1), Q_(X_0²) + Q_(X_1) and Q_(X_0³), a basis of (P_<2)*. For instance g(X_1³) = ∇_0³ = D_(ε_0+ε_1) on P_<2, and g(X_0X_1) = D_(2ε_0)∇_0 + ∂_1∇_0 = D_(3ε_0) + 2·D_(ε_0+ε_1) = D_(3ε_0) by 1.8. In each case the reversed digit degree of the monomial equals the digit degree of the functionals, as 5.2(i) predicts; and X_0², X_0X_1², X_1⁴, the monomials with w′_1 = 2, go to 0.
 
 ### Dependencies
 
