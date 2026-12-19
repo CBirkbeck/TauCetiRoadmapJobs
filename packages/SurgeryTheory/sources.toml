@@ -1,0 +1,83 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SurgeryTheory"
+
+[[source]]
+id = "Ravenel2004"
+authors = ["Douglas C. Ravenel"]
+title = "Complex cobordism and stable homotopy groups of spheres, 2nd ed."
+year = 2004
+locator_scheme = "page"
+locator = "table after Definition 1.1.6, p. 3; Theorem 3.2.11 and Corollary 3.2.12, pp. 72–74"
+url = "https://www.sas.rochester.edu/mth/sites/doug-ravenel/mybooks/ravenel.pdf"
+fetched_from = "https://www.sas.rochester.edu/mth/sites/doug-ravenel/mybooks/ravenel.pdf"
+fetched_at = "2026-12-19T22:50:21Z"
+sha256 = "880c053ba8f2d1695e2d8bae5ef28f9b7f737324ea43d420173c7219409528ab"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["3.4"]
+
+[[source]]
+id = "Lurie2009"
+authors = ["Jacob Lurie"]
+title = "Topics in geometric topology (MIT 18.937), Lecture 22: Product structure theorem, end of the proof"
+year = 2009
+locator_scheme = "theorem"
+locator = "Lecture 22, Theorem 3"
+url = "https://www.math.ias.edu/~lurie/937notes/937Lecture22.pdf"
+fetched_from = "https://www.math.ias.edu/~lurie/937notes/937Lecture22.pdf"
+fetched_at = "2026-12-19T22:50:21Z"
+sha256 = "8b43d3f58b498821fc3630836b221aa495fe0129a959bc2e395fa9dc484e749c"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["1.5"]
+
+[[source]]
+id = "Kervaire1965"
+authors = ["Michel A. Kervaire"]
+title = "Le théorème de Barden-Mazur-Stallings, Comment. Math. Helv. 40 (1965), 31–42"
+year = 1965
+locator_scheme = "theorem"
+locator = "Théorème, p. 32"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN358147735_0040/LOG_0005.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN358147735_0040/LOG_0005.pdf"
+fetched_at = "2026-12-19T22:50:50Z"
+sha256 = "3c2431ec1214653fb8696207a3218946d981ef1c80a6dc03f21c672de1f707ff"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["1.4"]
+
+[[source]]
+id = "Lueck2002"
+authors = ["Wolfgang Lück"]
+title = "A basic introduction to surgery theory, in High-dimensional manifold theory, ICTP Lect. Notes 9 (2002)"
+year = 2002
+version_note = "Author's version of 27 October 2004; its numbering and printed pages are the ones cited"
+locator_scheme = "theorem"
+locator = "§2.1, pp. 24–25; Definition 2.6 and (2.7)–(2.8), p. 28; Lemma 2.9, p. 29; (2.12) and Definition 2.13, p. 31; Theorem 2.1, pp. 23–24; Theorem 1.1, p. 1; Normal Form Lemma 1.24, p. 16; Lemma 1.27, p. 19; Lemma 2.16, p. 32"
+url = "https://www.math.uni-bonn.de/people/lueck/data/ictp.pdf"
+fetched_from = "https://www.math.uni-bonn.de/people/lueck/data/ictp.pdf"
+fetched_at = "2026-12-19T23:12:22Z"
+sha256 = "ff8ccb88094434043da67d5f9a94c7b4c9cce61e3f0efff68097a3634792d68c"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["0.1", "0.2", "0.3", "0.4", "1.4"]
+
+[[source]]
+id = "BassHellerSwan1964"
+authors = ["Hyman Bass", "Alex Heller", "Richard G. Swan"]
+title = "The Whitehead group of a polynomial extension, Publ. Math. IHÉS 22 (1964), 61–79"
+year = 1964
+locator_scheme = "theorem"
+locator = "Theorems 1 and 2, pp. 62–63, and the corollaries on p. 63"
+url = "http://www.numdam.org/item/PMIHES_1964__22__61_0/"
+fetched_from = "https://www.numdam.org/item/PMIHES_1964__22__61_0.pdf"
+fetched_at = "2026-12-19T23:12:22Z"
+sha256 = "7c1fabeb2f4d996f4dc2a61b4fa69cb31651efddb4853ded447126b99cb6a2e6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["0.1"]
