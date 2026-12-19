@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntireCurvesAndGeneralTypePartIII~2",
+  "head": "f522cb66a0b40b20b87cae99767c4790929783e3",
+  "pr": 7264,
+  "folder": "EntireCurvesAndGeneralTypePartIII",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Full re-review at an unchanged head. Earlier R01 is deferred (D01, stands: EntireCurvesAndGeneralType is not on main, not an open roadmap pull request, not in the merge order); earlier C01 is repaired in the description. Checked: the 15 sampled targets and steps 4-17, 19-22, 25-29, 54-56, 58 against the AAC26 Lean statements, with step numbers from BirationalData.lean; six DemaillyCADG locators at their printed pages; every Check and route recomputed (adversarial table, 29 rows); supplier sections on main (SingularHermitianMetricsAndL2Methods, PDE, FiniteDifferenceStabilityAndMethodOfLines) and at the head of EntireCurvesAndGeneralTypePartII; the citations of EntireCurvesAndGeneralType against its board design; 86 library names at the pins; Suggested.lean elaborates with 5 sorry warnings only, one-tactic probes close nothing; dependency check 0 problems; all automatic checks passed, none set aside. Scope: in scope by maintainers' decision 1. One licence question for the human reviewers.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "The roadmap's cones, curvature fields, branched-cover data, Green formula and pseudoconvex sets are cited from EntireCurvesAndGeneralType, which is not on main, not an open roadmap pull request and no",
+    "where": "accept the EntireCurvesAndGeneralType design, open its pull request, order it before Parts II and III",
+    "raised": "PRREVIEW-EntireCurvesAndGeneralTypePartIII~1"
+   }
+  ],
+  "text": "b48e6d07fbb8c6d1",
+  "supplier_gaps": "add"
+ }
+}
