@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GrossZagierAndArithmeticHeights~27",
+  "head": "43ce76da951c74d1ad4fd0dcc0bd0b164f32513a",
+  "pr": 7167,
+  "folder": "GrossZagierAndArithmeticHeights",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since 76264a5: the two rewritten sentences of the Local measures paragraph (Conventions, README line 29) checked against Cai-Shu-Tian section 2 pp. 13-14 and AnalyticNumberTheoryPartII 5.3j at this head; previous C01 and C02 repaired, C03/N01/N02 (untouched text) carried as C01/N01/N02; title and description read against the head and agree; none of the 15 seeded targets lies in the changed passage; depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning, all automatic checks passed, nothing changed outside the pull request's own folders",
+  "text": "e08684cc5669a014",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "43ce76da951c74d1ad4fd0dcc0bd0b164f32513a",
+   "head": "2b10d746f86524b74163009898795f7a2c984a6a",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "GrossZagierAndArithmeticHeights"
+   ],
+   "corrections": true
+  }
+ }
+}
