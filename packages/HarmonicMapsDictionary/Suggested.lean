@@ -12,7 +12,6 @@ import TauCeti.Geometry.Manifold.Riemannian.InwardUnitNormal
 import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
-import TauCeti.GroupTheory.LambdaTree.Basic
 
 /-!
 # Harmonic maps, a dictionary: target signatures
@@ -36,9 +35,10 @@ Headline theorems stated here:
   (`ae_hopfDifferential_eq_zero_of_parametricAreaOn_eq`).
 * *The Korevaar–Schoen normalisation* (README 1.2, 7.3): with `c_n = 1/vol(Bⁿ)`, the
   Korevaar–Schoen density of a `C¹` map between Riemannian manifolds, the target read as a metric
-  space, is `|du|²` (`tendsto_lintegral_ksApproxDensity`); near a regular point, a continuous
-  harmonic map into a complete `ℝ`-tree is an isometric embedding of an interval composed with a
-  smooth harmonic function `f`, and its density there is `|df|²`
+  space, is `|du|²` (`tendsto_lintegral_ksApproxDensity`); near a regular point, a continuous map
+  into a complete metric space that is energy minimizing for compactly supported perturbations
+  (into a complete `ℝ`-tree, a harmonic map) is an isometric embedding of an interval composed
+  with a smooth harmonic function `f`, and its density there is `|df|²`
   (`exists_harmonic_factor_of_isRegularPoint`).
 * *Free boundary* (README 5.1): a nonconstant map from a compact connected Riemannian manifold
   with boundary into the closed unit ball, with harmonic components, sending the boundary into the
@@ -57,8 +57,7 @@ Conventions. Riemannian manifolds carry Mathlib's `RiemannianBundle` on their ta
 `IsContMDiffRiemannianBundle` (and `IsContinuousRiemannianBundle` where the Riemannian measure
 `TauCeti.riemannianVolume` is used); the inner products and norms on tangent spaces are the
 fibrewise ones of that class. `ℝ^m` is `EuclideanSpace ℝ (Fin m)`. Energies are lower Lebesgue
-integrals in `ℝ≥0∞`. `ℝ`-trees are Tau Ceti's `Λ`-trees at `Λ = ℝ` whose metric is the distance of
-the space (`TauCeti.LambdaMetric.IsTree`).
+integrals in `ℝ≥0∞`.
 -/
 
 noncomputable section
@@ -351,13 +350,15 @@ def IsRegularPoint {M T : Type*} [TopologicalSpace M] [PseudoMetricSpace T] (u :
     (p : M) : Prop :=
   ∃ V ∈ 𝓝 p, ∃ S : Set ℝ, S.OrdConnected ∧ ∃ ι : S → T, Isometry ι ∧ u '' V ⊆ range ι
 
-/-- **Regular points of harmonic maps into `ℝ`-trees** (README 7.3). Let `T` be a complete
-`ℝ`-tree and `u` a continuous map from a Riemannian manifold without boundary into `T`, energy
-minimizing for compactly supported perturbations. Every regular point `p` has an open
-neighbourhood `V` on which `u = ι ∘ f` with `ι` an isometric embedding of an interval and `f`
-smooth and harmonic, and on `V` the Korevaar–Schoen density of `u` is `|df|²`, with the constant
-`c_n` (HWZ26 Definition 5.3, §5.3; harmonic maps into `ℝ`-trees are locally Lipschitz, KS93
-Theorem 2.4.6, so the continuous representative is the one meant). -/
+/-- **Regular points of energy-minimizing maps** (README 7.3). Let `T` be a complete metric space
+and `u` a continuous map from a Riemannian manifold without boundary into `T`, energy minimizing
+for compactly supported perturbations. Every regular point `p` has an open neighbourhood `V` on
+which `u = ι ∘ f` with `ι` an isometric embedding of an interval and `f` smooth and harmonic, and
+on `V` the Korevaar–Schoen density of `u` is `|df|²`, with the constant `c_n` (HWZ26 Definition
+5.3, §5.3). That `T` is a tree is not used: a competitor for `f`, clamped to the closure of the
+interval and composed with the extension of `ι` to it, which exists because `T` is complete, is a
+competitor for `u` with no larger energy. For a complete `ℝ`-tree these maps are the continuous
+representatives of the harmonic maps, which are locally Lipschitz (KS93 Theorem 2.4.6). -/
 theorem exists_harmonic_factor_of_isRegularPoint {E H M T : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
     (I : ModelWithCorners ℝ E H) [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
@@ -365,9 +366,8 @@ theorem exists_harmonic_factor_of_isRegularPoint {E H M T : Type*}
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
-    [MetricSpace T] [CompleteSpace T] (d : LambdaMetric ℝ T) (hd : ∀ x y, d x y = dist x y)
-    (htree : d.IsTree) {u : M → T} (hu : IsEnergyMinimizing I u) (huc : Continuous u) {p : M}
-    (hp : IsRegularPoint u p) :
+    [MetricSpace T] [CompleteSpace T] {u : M → T} (hu : IsEnergyMinimizing I u)
+    (huc : Continuous u) {p : M} (hp : IsRegularPoint u p) :
     ∃ V : Set M, IsOpen V ∧ p ∈ V ∧ ∃ (S : Set ℝ) (ι : S → T) (f : M → ℝ),
       S.OrdConnected ∧ Isometry ι ∧ (∀ x ∈ V, ∃ hx : f x ∈ S, u x = ι ⟨f x, hx⟩) ∧
       ContMDiffOn I 𝓘(ℝ) ∞ f V ∧ (∀ x ∈ V, laplaceBeltrami I f x = 0) ∧

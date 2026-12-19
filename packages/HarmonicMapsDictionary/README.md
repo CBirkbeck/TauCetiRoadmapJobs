@@ -21,7 +21,8 @@ Four statements show what the definitions say.
    density of a C¹ map from a Riemannian n-manifold into a Riemannian manifold, read as a metric
    space, is |du|². Near each regular point of a harmonic map u into an ℝ-tree, taken in its
    continuous representative, u = ι ∘ f with ι an isometric embedding of an interval and f
-   harmonic, and |∇u| = |df|.
+   harmonic, and |∇u| = |df|. The same holds for every continuous map into a complete metric space
+   that minimizes energy under compactly supported perturbations.
 4. **Free boundary.** Let M be compact, connected, with nonempty boundary, and u : M → B^(k+1)
    smooth with harmonic components, u(∂M) ⊆ S^k and ∂_ν u parallel to u. If u is not constant,
    then u⁻¹(S^k) = ∂M and |∂_ν u| is smooth and positive, so the spectral index counts the weighted
@@ -93,8 +94,8 @@ Layer 7 two-valued sections, ℤ/2 harmonic 1-forms and regular and singular poi
   differ by the factor n in general. The energy of a metric-target map is half the Korevaar–Schoen
   mass, so it agrees with E on Riemannian targets (1.2). Witness: a C¹ map has density |du|² with
   c_n, and |du|²/n with HWZ26's constant.
-- **ℝ-trees.** An ℝ-tree is a real tree in the sense of ContinuumRandomTrees §1.1. The Lean
-  statements take a metric space T with a Tau Ceti `TauCeti.LambdaMetric ℝ T` whose values are the
+- **ℝ-trees.** An ℝ-tree is a real tree in the sense of ContinuumRandomTrees §1.1. In Lean it is
+  a metric space T with a Tau Ceti `TauCeti.LambdaMetric ℝ T` whose values are the
   distances of T and which satisfies `TauCeti.LambdaMetric.IsTree`; ContinuumRandomTrees §1.4
   identifies this with the real-tree predicate. Witness: the tripod of 7.3, three copies of
   [0, ∞) glued at 0 with the path metric, is an ℝ-tree, while the circle with its arc-length
@@ -165,7 +166,11 @@ p ∈ X (HWZ26 §5.1, p. 16).
   the support of φ and small ε, the points exp_x(εθ) lie in U and the two truncations agree.
 - A function f ∈ L¹_loc(Ω) is the energy density of u if ∫ φ e_ε dµ → ∫ φ f dµ for every
   φ ∈ C_c(Ω). It is unique almost everywhere, and |∇u| = f^(1/2). That every u ∈ W^(1,2)_loc(Ω, X)
-  has one is KS93 Theorem 1.10, which is cited.
+  has one is KS93 Theorem 1.10, which is cited. That theorem gives an L¹ density for a map of
+  finite energy, so it applies to the restriction of u to each relatively compact open U ⊆ Ω.
+  These densities agree almost everywhere on overlaps, by uniqueness, since for φ with compact
+  support in U and small ε the approximate densities of u and of its restriction agree on the
+  support of φ.
 - Let Z be a C¹ vector field on Ω with local flow Φ^Z (DifferentialGeometry Layer 3), and set
   Ze_ε(x) = d(u(x), u(Φ^Z_ε(x)))²/ε² where the flow is defined. A function f ∈ L¹_loc(Ω) is the
   directional energy |u_*(Z)|² if ∫ φ Ze_ε dµ → ∫ φ f dµ for every φ ∈ C_c(Ω). Its existence is
@@ -195,15 +200,17 @@ comparison with HWZ26); DifferentialGeometry Layer 3 (flows, `TauCeti.flowOf`); 
   sphere of ℝⁿ with the measure `MeasureTheory.Measure.toSphere` of its volume onto (S_x, σ_x),
   since that measure is invariant under orthogonal maps; `ksApproxDensity` integrates in this
   form.
+- Prove `tendsto_lintegral_ksApproxDensity`: for a C¹ map u from Ω into a Riemannian manifold N
+  whose distance is its Riemannian distance (Mathlib `IsRiemannianManifold`),
+  ∫ φ e_ε dµ → ∫ φ · 2e(u) dµ as ε → 0+ for every continuous compactly supported φ ≥ 0. So the
+  energy density of u is |du|², and E(u) is the E of 1.1.
 
 **Checks.**
 
 - For a C¹ map u into ℝ^L, or into a Riemannian manifold N with its distance,
   e_ε → c_n ω_(n−1)|du|²/n = |du|² locally uniformly. So |∇u| = |du|, E(u) is the E of 1.1, and
   |u_*(Z)|² = |du(Z)|². The average of θ_iθ_j over S^(n−1) is δ_ij/n. With HWZ26's constant the
-  density is |du|²/n. For a Riemannian target whose distance is its Riemannian distance (Mathlib
-  `IsRiemannianManifold`) this is `tendsto_lintegral_ksApproxDensity`: ∫ φ e_ε dµ → ∫ φ · 2e(u) dµ
-  for continuous compactly supported φ ≥ 0.
+  density is |du|²/n.
 - For a linear map u(x) = Ax on ℝⁿ, e_ε = |A|² exactly for every ε. For the identity of ℝ², e_ε = 2.
 - If u = ι ∘ f with ι : I → X an isometric embedding of an interval and f : Ω → I, then
   e_ε(u) = e_ε(f). So u and f have the same energy density, and E(u) is the E of the real function
@@ -323,20 +330,24 @@ Mathlib `CovariantDerivative.leviCivitaConnection`, `mvfderiv`.
 - τ(φ ∘ u) = dφ(τ(u)) for isometries φ of N, and τ(u ∘ ψ) = τ(u) ∘ ψ for isometries ψ of M.
 - In a conformal coordinate z on a surface, with g = λ|dz|², D_z̄ u_z = (λ/4) τ(u). So SS26
   Definition 2.3 (∂̄∂h = 0) is τ(h) = 0.
+- First variation: for a C² variation u_t equal to u off a fixed compact set,
+  d/dt E(u_t) at t = 0 is −∫⟨τ(u), ∂_t u_t⟩ dv_g. Prove that a C² map between manifolds without
+  boundary is critical for E under all such variations iff τ(u) = 0
+  (`forall_hasDerivAt_energyOn_iff_tensionField_eq_zero`). For the forward direction, near a point
+  x₀ where τ(u) ≠ 0, take a chart of N at u(x₀) and a constant vector w of the chart with
+  ⟨τ(u), w⟩ > 0 near x₀ (w = τ(u)(x₀) in the chart, by continuity of τ(u)). Push u along χ w in
+  the chart, with χ ≥ 0 a cutoff supported where ⟨τ(u), w⟩ > 0 and positive at x₀, and a bounded
+  time parameter equal to t near 0. This variation is C², since u is, and its derivative at 0 is
+  −∫ χ⟨τ(u), w⟩ dv_g < 0. Pushing along χ τ(u) would not do: τ(u) is only continuous.
 
 **Checks.**
 
 - For N = ℝ, τ(u) = Δ_g u, which is `TauCeti.Manifold.laplaceBeltrami`. For a curve γ, τ(γ) = ∇_(γ′)γ′.
 - For u : ℝ² → S², τ(u) = Δu + |∇u|²u = (Δu)^⊤. For the identity of Sⁿ, Δ_g x_i = −n x_i and
   |du|² = n, so τ = −nx + nx = 0.
-- First variation: for a C² variation u_t equal to u off a fixed compact set,
-  d/dt E(u_t) at t = 0 is −∫⟨τ(u), ∂_t u_t⟩ dv_g. So a C² map between manifolds without boundary
-  is critical for E under all such variations iff τ(u) = 0
-  (`forall_hasDerivAt_energyOn_iff_tensionField_eq_zero`). For the forward direction, near a point
-  where τ(u) ≠ 0 push u along χ τ(u) in a chart of N, with χ ≥ 0 a cutoff and a bounded time
-  parameter equal to t near 0. A target with boundary breaks this: the unit circle in the flat
-  closed disc has τ = −u ≠ 0, but every variation that stays in the disc has ∂_t u_t tangent to
-  the circle at t = 0, so the circle is critical.
+- A target with boundary breaks the first-variation criterion: the unit circle in the flat closed
+  disc has τ = −u ≠ 0, but every variation that stays in the disc has ∂_t u_t tangent to the circle
+  at t = 0, so the circle is critical.
 - Composition: for a harmonic function u on ℝ² and φ(s) = s², τ(φ ∘ u) = Δ(u²) = 2|∇u|², which
   is φ″|du|², while dφ(τ(u)) = 0.
 - Signs: for u(x) = x² as a map ℝ → ℝ, τ(u) = 2, Wen16's d*∇du is −2, and KS24's Δ⁺u is −2.
@@ -388,7 +399,7 @@ Let (Ω, g) be as in 1.2 and (X, d) a complete metric space.
   p. 17, and pp. 22–23; KS93 §2.2; PW26 §3.3, pp. 18–19; DDW98 Theorem 3.1, p. 6). A complete
   ℝ-tree is a Hadamard space. It satisfies the four-point condition (ContinuumRandomTrees §1.3;
   Tau Ceti `TauCeti.LambdaMetric.IsTree.four_point`), and a geodesic space with that condition is
-  CAT(0) (CATZeroSpaces §6.4).
+  CAT(0) (2.4).
 - For the setting of 1.3 with Y = X, a ρ-equivariant locally W^(1,2) map ũ is an equivariant energy
   minimizer if E_ρ(ũ) ≤ E_ρ(ṽ) for every ρ-equivariant locally W^(1,2) map ṽ.
 
@@ -399,7 +410,7 @@ Hadamard targets (KS93 §2.2, uncertified). HWZ26 writes C_0^∞(M) on p. 16 whe
 are critical points in the sense of KS93 §2.2, which for ℝ-trees it identifies with minimizers for
 compactly supported perturbations; this section takes the latter as the definition.
 
-*Needs:* 1.2, 1.3, 2.2; CATZeroSpaces §§1.1, 3.3 and 6.4; ContinuumRandomTrees §§1.1, 1.3 and
+*Needs:* 1.2, 1.3, 2.2, 2.4; CATZeroSpaces §§1.1 and 3.3; ContinuumRandomTrees §§1.1, 1.3 and
 1.4; Tau Ceti `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSpace`, `TauCeti.LambdaMetric.IsTree`,
 `TauCeti.LambdaMetric.IsTree.four_point`.
 
@@ -424,11 +435,45 @@ compactly supported perturbations; this section takes the latter as the definiti
   Sufficiency is the convexity of t ↦ E(γ_t) along the geodesic homotopy γ_t from u to a
   competitor.
 
+### 2.4 Four-point spaces
+
+Prove that a geodesic pseudometric space (X, d) in which every four points satisfy Gromov's
+four-point condition d(x, y) + d(z, w) ≤ max(d(x, z) + d(y, w), d(x, w) + d(y, z)) is CAT(0) in
+the sense of `TauCeti.IsCATZeroSpace` (CATZeroSpaces §1.1). A complete such space is therefore a
+Hadamard space; 2.3 applies this to complete ℝ-trees.
+
+This statement belongs in CATZeroSpaces Layer 6 (examples), whose subject it is. The Examples of
+CATZeroSpaces Layer 1 sketch the same argument as a remark, not a target; it is stated here, in a
+section of its own, in the generality of that roadmap.
+
+Route. Let m be a metric midpoint of x and y, z any point, a = d(z, x), b = d(z, y) and
+c = d(x, y). The four-point condition for x, y, z, m reads c + d(z, m) ≤ max(a + c/2, c/2 + b), so
+d(z, m) ≤ max(a, b) − c/2, and the right side is nonnegative because a + b ≥ c. For a ≥ b,
+(a − c/2)² ≤ (a² + b²)/2 − c²/4 is equivalent to (a − c)² ≤ b², which is the triangle inequality
+|a − c| ≤ b. Squaring the bound on d(z, m) therefore gives the CN inequality at m. The geodesic
+clause of `TauCeti.IsCATZeroSpace` is the hypothesis.
+
+*Needs:* CATZeroSpaces §1.1; Tau Ceti `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSpace`,
+`TauCeti.LambdaMetric.IsTree.four_point`.
+
+**Checks.**
+
+- ℝ-trees: in a Λ-tree at Λ = ℝ with d = dist the four-point condition is Tau Ceti
+  `TauCeti.LambdaMetric.IsTree.four_point`, and the tree is geodesic, so the tripod (three copies
+  of [0, ∞) glued at 0, with the path metric) is CAT(0).
+- On ℝ with |s − t|, for x = 0, y = 2, m = 1 and z = 3: a = 3, b = 1, c = 2,
+  d(z, m) = 2 = max(a, b) − c/2, and the CN inequality is the equality 4 ≤ (9 + 1)/2 − 1 = 4.
+- The geodesic hypothesis is needed: the two-point space {0, 1} ⊂ ℝ satisfies the four-point
+  condition, as every subset of ℝ does, and is not geodesic, so it is not CAT(0).
+- The converse fails: the Euclidean plane is CAT(0), while the vertices (0, 0), (1, 1), (1, 0) and
+  (0, 1) of the unit square give 2√2 on the left of the four-point condition and 2 on the right.
+
 ### Examples
 
 - The identity of the round S², z ↦ z^d on the round S², and the equator of S².
 - x ↦ x/|x| from B³ to S², weakly harmonic and discontinuous.
 - Constant-speed geodesics as harmonic maps from intervals into ℝ-trees.
+- The tripod, a complete ℝ-tree and hence a Hadamard space (2.4).
 
 ### Dependencies
 
@@ -437,9 +482,10 @@ compactly supported perturbations; this section takes the latter as the definiti
 - RiemannianGeometry §R6 and SobolevMapsBetweenManifolds §9.2: the nearest-point retraction and
   its properties.
 - SobolevMapsBetweenManifolds §§10.1 and 10.4: tangency and the extrinsic classes.
-- CATZeroSpaces §§1.1, 3.3 and 6.4; ContinuumRandomTrees §§1.1, 1.3 and 1.4.
+- CATZeroSpaces §§1.1 and 3.3; ContinuumRandomTrees §§1.1, 1.3 and 1.4.
 - Tau Ceti `CovariantDerivative.pullback`, `CovariantDerivative.acceleration`,
-  `TauCeti.sphereRoundMetric`, `TauCeti.IsCATZeroSpace`, `TauCeti.LambdaMetric.IsTree`; Mathlib
+  `TauCeti.sphereRoundMetric`, `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSpace`,
+  `TauCeti.LambdaMetric.IsTree`, `TauCeti.LambdaMetric.IsTree.four_point`; Mathlib
   `CovariantDerivative.leviCivitaConnection`, `mvfderiv`, `InnerProductSpace.HarmonicOnNhd`.
 
 ## Layer 3: maps from surfaces
@@ -498,14 +544,18 @@ Tau Ceti `TauCeti.riemannianJacobian`, `TauCeti.mapDirichletEnergyDensity`,
 - J f ≤ e(f) pointwise, so Area(f; K) is finite on compact K for f ∈ W^(1,2)_loc.
 - Area(f ∘ ψ) = Area(f) for every diffeomorphism ψ of Σ, and Area(φ ∘ f) = Area(f) for isometries
   φ of N.
+- Prove `riemannianJacobian_eq_sqrt_hopfDifferential`: in a conformal coordinate with g = |dz|²,
+  writing e = ½|df|² and Φ(f) = φ dz², J f = √(e² − 4|φ|²). For maps from ℂ, J f and e are Tau
+  Ceti's `TauCeti.riemannianJacobian` and `TauCeti.mapDirichletEnergyDensity`.
+- Prove `ae_hopfDifferential_eq_zero_of_parametricAreaOn_eq`: for a map f from ℂ, C¹ on an open
+  set containing a measurable set s, into a manifold with a continuous metric, if E(f; s) is finite
+  and equal to Area(f; s), then Φ(f) = 0 almost everywhere on s.
 
 **Checks.**
 
-- In a conformal coordinate with g = |dz|², write e = ½|df|² and Φ(f) = φ dz². Then
-  J f = √(e² − 4|φ|²). With a = |f_x|², b = |f_y|² and c = ν(f_x, f_y), e² − 4|φ|² = ab − c².
-  For maps from ℂ, with Tau Ceti's `TauCeti.riemannianJacobian` and
-  `TauCeti.mapDirichletEnergyDensity` for J f and e, this is
-  `riemannianJacobian_eq_sqrt_hopfDifferential`.
+- With a = |f_x|², b = |f_y|² and c = ν(f_x, f_y) in a conformal coordinate with g = |dz|²,
+  e = (a + b)/2 and φ = ¼(a − b − 2ic), so e² − 4|φ|² = ((a + b)² − (a − b)² − 4c²)/4 = ab − c²,
+  the Gram determinant of (f_x, f_y), whose square root is J f.
 - f(x, y) = (2x, y) on the flat unit square has Area 2 and E = ½(4 + 1) = 5/2. Here e = 5/2,
   φ = 3/4 and J f = √(25/4 − 9/4) = 2.
 - √(ab − c²) ≤ (a + b)/2, with equality iff a = b and c = 0. So J f ≤ e, with equality exactly
@@ -518,10 +568,7 @@ Tau Ceti `TauCeti.riemannianJacobian`, `TauCeti.mapDirichletEnergyDensity`,
   `TauCeti.parametricAreaOn_le_mapDirichletEnergyOn` and
   `TauCeti.parametricAreaOn_eq_mapDirichletEnergyOn_of_ae`.
 - The equality case needs E finite. f(x, y) = (2x, y) on all of ℂ is C¹ with J f = 2 and e = 5/2
-  everywhere, so Area(f) = E(f) = ∞, while Φ(f) = ¾ dz² ≠ 0. For a map from ℂ, C¹ on an open set
-  containing a measurable set s, into a manifold with a continuous metric, finite energy on s equal
-  to the area on s forces Φ(f) = 0 almost everywhere on s
-  (`ae_hopfDifferential_eq_zero_of_parametricAreaOn_eq`).
+  everywhere, so Area(f) = E(f) = ∞, while Φ(f) = ¾ dz² ≠ 0.
 - On an open subset of ℝ², Area agrees with `TauCeti.parametricAreaOn`.
 - The branched cover z ↦ z^d of the round S² has Area 4πd.
 - E depends on the parametrization while Area does not. Composing f(x, y) = (2x, y) with
@@ -775,14 +822,11 @@ Maps are smooth up to the boundary, as in KS24 Definition 4.17.
 
 - (a) holds iff u is critical for E among smooth maps M → N with u(∂M) ⊆ Γ.
 - (b) is (a) for Γ = S^k with values in the closed ball.
-
-**Checks.**
-
-- The identity of the closed unit disc is free-boundary harmonic into B²: ∂_ν x = x.
-- A constant map to a point of S^k satisfies (b), since ∂_ν u = 0, but not u⁻¹(S^k) = ∂M.
-- If |∂_ν u| ≡ σ is constant, every nonzero component of u is a Steklov eigenfunction with
-  eigenvalue σ. For example (x, y, 0) : D² → B³ has σ = 1.
-- Let M be connected and u as in (b). Then u⁻¹(S^k) = ∂M iff u is nonconstant.
+- Let M be connected and u as in (b). Then u⁻¹(S^k) = ∂M iff u is nonconstant. Prove the forward
+  direction, with ∂_ν u = λu on ∂M for λ = ⟨∂_ν u, u⟩ > 0, as
+  `preimage_sphere_eq_boundary_of_freeBoundary`, for a compact connected manifold with boundary,
+  modelled on the half-space and carrying a C¹ metric, with ν the negative of Tau Ceti's
+  `TauCeti.inwardUnitNormal`. Route:
   - Δ|u|² = 2|du|² ≥ 0 and |u|² ≤ 1. So if |u|² = 1 at an interior point, the strong maximum
     principle (PDE §3.2, in charts) makes |u|² ≡ 1, hence |du|² = 0.
   - For nonconstant u, the Hopf boundary lemma (PDE §3.2, in boundary charts, using the interior
@@ -790,10 +834,16 @@ Maps are smooth up to the boundary, as in KS24 Definition 4.17.
   - So ∂_ν u = λu with λ = ⟨∂_ν u, u⟩ > 0. Then |∂_ν u| = λ is smooth and positive, and
     ∂_ν u = |∂_ν u| u, which is KS24's formulation.
   - A C¹ metric is enough: in charts Δ_g has continuous coefficients, and PDE §3.2 asks only for
-    bounded ones. `preimage_sphere_eq_boundary_of_freeBoundary` states the forward direction for
-    a compact connected manifold with boundary, modelled on the half-space and carrying a C¹
-    metric, with ν the negative of Tau Ceti's `TauCeti.inwardUnitNormal`. For M an interval of
-    length L, u is affine with antipodal values at the two ends, and λ = 2/L.
+    bounded ones.
+
+**Checks.**
+
+- The identity of the closed unit disc is free-boundary harmonic into B²: ∂_ν x = x.
+- A constant map to a point of S^k satisfies (b), since ∂_ν u = 0, but not u⁻¹(S^k) = ∂M.
+- If |∂_ν u| ≡ σ is constant, every nonzero component of u is a Steklov eigenfunction with
+  eigenvalue σ. For example (x, y, 0) : D² → B³ has σ = 1.
+- For M an interval of length L, a nonconstant u as in (b) is affine with antipodal values at the
+  two ends, and λ = 2/L.
 - E(u) = ½∫_(∂M) |∂_ν u| ds for u as in (b), by Green's formula:
   ∫|du|² = ∫_(∂M) ⟨u, ∂_ν u⟩ − ∫⟨u, Δu⟩ = ∫_(∂M) λ. This holds also for constant maps, where both
   sides vanish.
@@ -1022,13 +1072,17 @@ Let (Ω, g) be a Riemannian n-manifold without boundary and T a complete ℝ-tre
   root of its density (16) and for the norm of the two-valued form ∇u = ±df (§5.3, p. 20, and
   Theorem 5.19 (3)–(4), p. 22). With its constant (16) the density is |df|²/n, so the two readings
   agree only with c_n.
-- `exists_harmonic_factor_of_isRegularPoint` states the last two items for a continuous u that is
-  energy minimizing for compactly supported perturbations: an open neighbourhood V of p on which
-  u = ι ∘ f with f smooth and harmonic, and ∫ φ e_ε(u) dµ → ∫ φ |df|² dµ for φ ≥ 0 supported in V.
-  The route: f = ι⁻¹ ∘ u is continuous; a competitor for f, clamped to the closure of the interval,
-  composed with the extension of ι, is a competitor for u with no larger energy (1.2, the ι ∘ f
+- Prove `exists_harmonic_factor_of_isRegularPoint`: the last two items hold for a continuous map u
+  from Ω into any complete metric space X that is energy minimizing for compactly supported
+  perturbations (2.3), regular points of maps into X being defined as above. That is, a regular
+  point p has an open neighbourhood V on which u = ι ∘ f with f smooth and harmonic, and
+  ∫ φ e_ε(u) dµ → ∫ φ |df|² dµ for φ ≥ 0 supported in V. The route: f = ι⁻¹ ∘ u is continuous; a
+  competitor for f, clamped to the closure of the interval, composed with the extension of ι, which
+  exists because X is complete, is a competitor for u with no larger energy (1.2, the ι ∘ f
   Check), so f minimizes the Dirichlet energy and is harmonic by Weyl's lemma; and for x in the
-  support of φ and small ε, e_ε(u)(x) = e_ε(f)(x).
+  support of φ and small ε, e_ε(u)(x) = e_ε(f)(x). The route never uses that X is a tree. For an
+  ℝ-tree the statement covers almost every point: the singular set of a harmonic map into an
+  ℝ-tree has Hausdorff dimension at most n − 2 (cited below).
 
 Continuity of |∇u| with |∇u| = 0 on S(u), dim_H S(u) ≤ n − 2, and the ℤ/2 harmonic 1-form v on a
 closed oriented 3-manifold M attached to a π₁(M)-equivariant harmonic map u from its universal
@@ -1085,20 +1139,22 @@ Roadmaps on the results of the source papers would state their theorems in this 
 - ℤ/2 harmonic 1-forms and the Morgan–Shalen compactification (HWZ26) uses 1.2, 2.3 and Layer 7;
 - bubbling for the heat flow (JLS25, JL22) uses Layer 6.
 
-HigherTeichmullerTheoryDictionary cites SS26 for twisted pairs without defining harmonic maps. A
-revision could cite 1.3, 2.2 and 3.3 for equivariant harmonic and minimal maps. That would be an
-edge from this roadmap to it. The least-area tori of DiffeomorphismGroupsOfThreeManifolds §5.2 are
+HigherTeichmullerTheoryDictionary cites SS26 for twisted pairs without defining harmonic maps;
+SS26's equivariant harmonic maps, energies on Teichmüller space and minimal maps are 1.3, 2.2, 3.3
+and 3.4. The least-area tori of DiffeomorphismGroupsOfThreeManifolds §5.2 are
 instances of 3.3; its least-area annuli, open annuli whose compact subannuli minimize area for
 their boundary, are a non-compact analogue outside 3.3's closed surfaces.
 
 ## Scope and ownership
 
-**Owned here.** The twenty sections above:
+**Owned here.** The twenty-one sections above:
 
 - the energy of maps between Riemannian manifolds (1.1), the Korevaar–Schoen energy, its density
   and directional energies (1.2), and equivariant maps and energies (1.3);
-- the tension field (2.1), harmonic and weakly harmonic maps (2.2), and harmonic maps into
-  Hadamard spaces and ℝ-trees (2.3);
+- the tension field (2.1), harmonic and weakly harmonic maps (2.2), harmonic maps into Hadamard
+  spaces and ℝ-trees (2.3), and the CAT(0) property of geodesic spaces with the four-point
+  condition (2.4), a statement whose home is CATZeroSpaces Layer 6 and which is stated here in a
+  section of its own;
 - the Hopf differential (3.1), the area of a map (3.2), area-minimizing maps and the energy on
   Teichmüller space (3.3), and minimal maps and branched conformal immersions, including surface
   targets (3.4);
@@ -1110,6 +1166,16 @@ their boundary, are a non-compact analogue outside 3.3's closed surfaces.
 
 These notions have their home here, and a roadmap that uses them cites the sections above.
 SobolevMapsBetweenManifolds names harmonic maps as outside its scope.
+
+MinimalSurfacesInThreeManifolds §2.3 states a bordered-surface form of two of them: weakly
+harmonic maps u ∈ W^(1,2)(Σ, K) of a compact Riemann surface Σ, possibly with boundary, into a
+compact subset K of a manifold, through the first variation along a retraction with test functions
+supported in the interior of Σ; and the Hopf differential ⟨u_z, u_z⟩ dz² of a harmonic map. For a
+compact target N ⊂ ℝ^L with the induced metric, its weakly harmonic maps are those of 2.2 on the
+interior of Σ with any conformal metric, and its Hopf differential is 3.1's Φ(u). Its §2.4 (v),
+that a smooth weakly conformal harmonic map is constant or a branched minimal immersion, is 3.4's
+statement on the interior of a connected Σ. The general definitions are 2.2, 3.1 and 3.4; that
+roadmap's are their bordered, finite-energy form.
 
 **Cited, not redefined.**
 
@@ -1128,7 +1194,10 @@ SobolevMapsBetweenManifolds names harmonic maps as outside its scope.
   SobolevMapsBetweenManifolds.
 - Quadratic differentials, markings, Teichmüller space and uniformization: TeichmullerGeometry.
 - CAT(0) spaces and nearest-point projections: CATZeroSpaces. Real trees and the four-point
-  condition: ContinuumRandomTrees. Λ-trees, which carry ℝ-trees in the Lean statements: Tau Ceti.
+  condition: ContinuumRandomTrees. Λ-trees, the Lean form of ℝ-trees: Tau Ceti. That a geodesic
+  space with the four-point condition is CAT(0) is 2.4, which 2.3 uses for complete ℝ-trees;
+  CATZeroSpacesPartII §3.4 proves, through angles, that real trees are CAT(κ) for every κ, which
+  contains the case of trees at κ = 0.
 - The nearest-point retraction onto a submanifold of ℝ^L: RiemannianGeometry §R6.
 - The round metric of the unit sphere, covariant accelerations and the inward unit normal: Tau
   Ceti.
@@ -1190,7 +1259,7 @@ SobolevMapsBetweenManifolds names harmonic maps as outside its scope.
   product (2.1).
 - `TauCeti.inwardUnitNormal`: the inward unit normal at boundary points (5.1).
 - `TauCeti.LambdaMetric`, `TauCeti.LambdaMetric.IsTree`, `TauCeti.LambdaMetric.IsTree.four_point`:
-  Λ-trees at Λ = ℝ as ℝ-trees, and their four-point inequality (Conventions, 2.3, 7.3).
+  Λ-trees at Λ = ℝ as ℝ-trees, and their four-point inequality (Conventions, 2.3, 2.4, 7.3).
 - `CovariantDerivative.sectionalCurvature`: the curvature term of 4.1 and 4.2.
 - `TauCeti.Manifold.riemannianExp`, `TauCeti.Manifold.expDomain`,
   `TauCeti.Manifold.injectivityRadiusAt`: the exponential map (1.2) and injectivity radius (7.2).
@@ -1202,7 +1271,8 @@ SobolevMapsBetweenManifolds names harmonic maps as outside its scope.
   `TauCeti.UniversalCover.deckFundamentalGroupEquiv_symm_op`,
   `IsQuotientCoveringMap.deckIsometry`, `TauCeti.IsLocalRiemannianIsometry`, `TauCeti.Isom`:
   equivariant maps (1.3).
-- `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSpace`: Hadamard targets (2.3, 7.3).
+- `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSpace`: Hadamard targets and four-point spaces (2.3,
+  2.4, 7.3).
 - `TauCeti.SmoothForm.codifferential`, `TauCeti.SmoothForm.exists_local_harmonic_primitive`:
   coclosed forms and local harmonic primitives (7.2).
 - `TauCeti.FlatKleinBottle`: the Klein bottle Check of 7.2.
@@ -1268,17 +1338,13 @@ SobolevMapsBetweenManifolds names harmonic maps as outside its scope.
 
 - §1.1 (real trees and segments) and §1.3 (real trees satisfy the four-point condition): 2.3, 7.3.
 - §1.4 (the bridge with Λ-trees: on a nonempty metric space, real trees are the Λ-trees at
-  Λ = ℝ with d = dist): the ℝ-tree convention of the Lean statements (Conventions, 2.3, 7.3).
+  Λ = ℝ with d = dist): the Lean form of ℝ-trees (Conventions, 2.3, 7.3).
 
 ### From TauCetiRoadmap.CATZeroSpaces
 
-- §1.1 (CAT(0) through midpoints and the CN inequality) and §3.3 (nearest-point projections, with
-  the 1-Lipschitz remark): 2.3.
-- §6.4 (four-point spaces are CAT(0)), the last section of Layer 6: every geodesic pseudometric
-  space satisfying Gromov's four-point condition
-  d(x, y) + d(z, w) ≤ max(d(x, z) + d(y, w), d(x, w) + d(y, z)) for all x, y, z, w is CAT(0) in the
-  sense of `TauCeti.IsCATZeroSpace`. Used by 2.3, and through 2.3 by 7.3, to make complete ℝ-trees
-  Hadamard spaces.
+- §1.1 (CAT(0) through midpoints and the CN inequality): 2.3 and 2.4, whose conclusion is that
+  notion.
+- §3.3 (nearest-point projections, with the 1-Lipschitz remark): 2.3.
 
 ## References
 
