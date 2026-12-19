@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ShalikaModelsAndPadicLFunctions~1",
+  "head": "c7cf8306846e4875849118929e9d22560fc8c49e",
+  "pr": 7238,
+  "folder": "ShalikaModelsAndPadicLFunctions",
+  "date": "2026-12-19",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (venues verified through Crossref and the BDW bibliography). All twelve sampled sections read against BDW arXiv v6, DJR arXiv v4 and GR arXiv v5 (46 locators; FJ, JS and Chen-Sun not readable, checked through restatements). Formulas recomputed at n = 1. All 31 cited supplier section ids resolved on main; ClassFieldTheory 13.2 does not supply the narrow tower. Dependency check: 0 problems. Suggested.lean elaborates at the pin; one-tactic probe and a scratch statement of local Shalika uniqueness run. Automatic checks all passed.",
+  "text": "9d7de00af3456b9a",
+  "supplier_gaps": "add"
+ }
+}
