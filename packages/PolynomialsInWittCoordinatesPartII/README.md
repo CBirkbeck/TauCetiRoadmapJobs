@@ -82,7 +82,7 @@ Let K be a field of characteristic p, l ∈ ι with dep(l) ≥ 2, y the top coor
 
 Route. Let k be the largest integer with ∇_(l,0)^k(Q₁) ≠ 0. Since ∇_(l,0)^(p^(dep(l)−1)) = ∇_y = ∂/∂X_y (PolynomialsInWittCoordinates §§2.1, 2.2) kills Q₁, k < p^(dep(l)−1). P = ∇_(l,0)^k(Q₁) does not involve X_y (∇_(l,0) preserves the polynomials free of X_y, by PolynomialsInWittCoordinates §2.1) and is killed by ∇_(l,0), so all its exponents at the coordinates of l are divisible by p (PolynomialsInWittCoordinates §2.3), and P = tw(Q′) for a nonzero Q′ (6.1). P ∈ J_(k·p^(1−dep(l)))(Q₁) ⊆ J_1(Q₁) (PolynomialsInWittCoordinates §2.4), and P is homogeneous of weight γ₁ − k·p^(1−dep(l)) (PolynomialsInWittCoordinates §1.6), which is the weight of Q′ (PolynomialsInWittCoordinates §2.6).
 
-*Needs:* 6.1; PolynomialsInWittCoordinates §§1.6, 2.1, 2.2, 2.3, 2.4 and 2.6.
+*Needs:* 6.1, and 6.2 for the Checks; PolynomialsInWittCoordinates §§1.6, 2.1, 2.2, 2.3, 2.4 and 2.6; for the second Check, Mathlib `ZMod.wilsons_lemma`.
 
 **Checks.**
 
@@ -102,7 +102,7 @@ Route. Induction on s, for all N at once. If every depth is 1, Φ(x_l) = X_(l,0)
 - If γ ≤ 2s, then h = 1 works: for a monomial X^a of Q, w_1(a) = γ and D_a(Q) is homogeneous of weight 0 (PolynomialsInWittCoordinates §1.6), hence the constant Q_a ≠ 0 (PolynomialsInWittCoordinates §1.5), so 1 ∈ J_(2s)(Q).
 - One variable of depth 2, Q = X_1³ (γ = 3, s = 1), p > Λ(1, 3) = 12: D_(2ε_1)(X_1³) = 3X_1, so X_1 ∈ J_2(Q); D_(3ε_0)(X_1³) ≡ −X_0^(3p−3) modulo X_1, since modulo X_1 it is the coefficient of Y_0³ in (S_1 − X_1 − Y_1)³, and the only term of S_1 − X_1 − Y_1 of degree at most 1 in Y_0 is −X_0^(p−1)·Y_0; with w_1(3ε_0) = 3/p ≤ 2, so X_0^(3p−3) ∈ J_2(Q). Hence h = x³ has Φ(h) = X_0^(3p) ∈ J_2(Q), with δ = 3 ≤ 12; and 1 ∉ J_2(Q), since every generator is homogeneous of weight at least 1.
 - s = 0 forces every depth to be 1, and then h is Q itself read in the x_l, with δ = γ.
-- The hypothesis dep ≥ 1 is what makes the statement say something: for a variable of depth 0, Φ(x_l) = 0, and h = x_l would satisfy the conclusion for every Q.
+- The hypothesis dep ≥ 1 is what makes the statement say something: for a variable of depth 0, Φ(x_l) = 0, and once N ≥ 1, h = x_l, of degree 1 ≤ N ≤ Λ(s, N), would satisfy the conclusion for every Q. (For N = 0, Q is a nonzero constant and h = 1 works anyway.)
 - Size of the bound: Λ(s, N) + 1 ≤ (N + 1)^(2^s), since N_i(N_i + 1) + 1 ≤ (N_i + 1)²; so Λ(2(n − 1), N) < (N + 1)^(2^(2(n−1))).
 
 ### Examples
@@ -127,12 +127,12 @@ API, proved here:
 - For a point y over K and q the kernel of evaluation at y, F vanishes along q to order > θ if and only if F ∈ V_y(1, θ) (PolynomialsInWittCoordinates §1.5).
 - If S is lower-closed and y ∈ S has the largest index among the coordinates of its variable in S, then S ∖ {y} is lower-closed.
 
-*Needs:* PolynomialsInWittCoordinates §§1.5 and 1.8; Mathlib `MvPolynomial.supported`.
+*Needs:* PolynomialsInWittCoordinates §§1.5 and 1.8, and for the second Check PolynomialsInWittCoordinates §§1.1 and 2.1; Mathlib `MvPolynomial.supported`.
 
 **Checks.**
 
 - Depth 1, one variable, q = (X): F vanishes along q to order > θ exactly when X^(⌊θ⌋+1) divides F, for θ ≥ 0.
-- In one variable of depth 2, S = {(l, 1)} is not lower-closed, and D_(ε_0)(X_1) = −X_0^(p−1) ∉ K[S]: the coefficient operators preserve K[S] only for lower-closed S (7.2).
+- In one variable of depth 2, S = {(l, 1)} is not lower-closed, and D_(ε_0)(X_1) = ∇_0(X_1) = −X_0^(p−1) ∉ K[S] (PolynomialsInWittCoordinates §2.1): the coefficient operators preserve K[S] only for lower-closed S, since for j′ < j the Witt addition polynomial S_j of PolynomialsInWittCoordinates §1.1 has the monomial X_(j′)^(p^(j−j′)−1)·Y_(j′) with coefficient −1 (the part linear in Y_(j′) of the ghost identity Σ_(i≤j) p^i·S_i^(p^(j−i)) = w_j(X) + w_j(Y), all other variables set to 0). This is why the first clause of 7.2 below assumes S lower-closed.
 
 ### 7.2 (a) Supports and extreme weights
 
@@ -146,7 +146,7 @@ Prove:
 
 Route. ΔX_(l,j) = S_j(X_l, Y_l) involves only the coordinates (l, i) with i ≤ j (PolynomialsInWittCoordinates §1.1), which lie in S when (l, j) does; so the coefficients D_I of Δ(K[S]) lie in K[S]. For the divisor: over a domain the degree in a variable v is additive (Mathlib `MvPolynomial.degreeOf_mul_eq`), so a divisor of R has degree 0 in every v ∉ S. For the weights: the top weighted homogeneous components (Mathlib `MvPolynomial.weightedHomogeneousComponent`) multiply to the top component of FG, which is nonzero over a domain; for the bottom weights use −w.
 
-*Needs:* PolynomialsInWittCoordinates §§1.1 and 1.4; Mathlib `MvPolynomial.supported`, `MvPolynomial.weightedHomogeneousComponent`, `MvPolynomial.degreeOf_mul_eq`.
+*Needs:* PolynomialsInWittCoordinates §§1.1 and 1.4; Mathlib `MvPolynomial.supported`, `MvPolynomial.weightedHomogeneousComponent`, `MvPolynomial.degreeOf_mul_eq`; for the third Check, Mathlib `MvPolynomial.totalDegree_mul_of_isDomain`.
 
 **Checks.**
 
@@ -246,16 +246,17 @@ Route. Choose a nonzero coefficient c₀ of h and a K-linear map λ : L → K wi
 
 ### 7.10 (i) Graded membership in ideals of derivatives
 
-Let K be a commutative ring, Q homogeneous of weight γ, and R ∈ J_c(Q) homogeneous of weight δ. Prove that R = Σ_I A_I·D_I(Q), the sum over the I with w_1(I) ≤ c and w_1(I) ≤ γ, with each A_I homogeneous of weight δ − γ + w_1(I) ≤ δ. (AAC26, DIE/GrpOver.lean with DIE/Comp.lean, over fields.)
+Let K be a commutative ring, Q homogeneous of weight γ, c ∈ ℝ and R ∈ J_c(Q). Prove that every homogeneous component of R lies in J_c(Q), and that if R is homogeneous of weight δ, then R = Σ_I A_I·D_I(Q), the sum over the I with w_1(I) ≤ c and w_1(I) ≤ γ, with each A_I homogeneous of weight δ − γ + w_1(I) ≤ δ. (AAC26, DIE/GrpOver.lean with DIE/Comp.lean, over fields; the clause on components is this roadmap's.)
 
-Route. D_I(Q) is homogeneous of weight γ − w_1(I), and is 0 when w_1(I) > γ (PolynomialsInWittCoordinates §1.6). Write R = Σ_I B_I·D_I(Q) and take the component of weight δ on both sides; A_I is the component of B_I of weight δ − γ + w_1(I).
+Route. D_I(Q) is homogeneous of weight γ − w_1(I), and is 0 when w_1(I) > γ (PolynomialsInWittCoordinates §1.6). Write R = Σ_I B_I·D_I(Q) and take the component of weight δ on both sides: the component of R of weight δ is Σ_I A_I·D_I(Q) ∈ J_c(Q), where A_I is the component of B_I of weight δ − γ + w_1(I). For R homogeneous of weight δ this is R itself. The clause on components says that J_c(Q), being generated by homogeneous elements, is a homogeneous ideal for the grading by weight (Mathlib `Ideal.homogeneous_span`, for the grading `MvPolynomial.weightedGradedAlgebra` by the weights of the coordinates).
 
-*Needs:* PolynomialsInWittCoordinates §§1.6 and 2.4; Mathlib `MvPolynomial.weightedHomogeneousComponent`.
+*Needs:* PolynomialsInWittCoordinates §§1.6 and 2.4; Mathlib `MvPolynomial.weightedHomogeneousComponent`, `Ideal.homogeneous_span`, `MvPolynomial.weightedGradedAlgebra`.
 
 **Checks.**
 
 - One variable of depth 2: X_0^(p−1) ∈ J_(1/p)(X_1) is (−1)·D_(ε_0)(X_1), with A = −1 of weight 0 = (p − 1)/p − 1 + 1/p.
 - c < 0: J_c(Q) = 0 and the sum is empty.
+- Q homogeneous is needed for the clause on components: in one variable of depth 2, Q = X_1 + X_0 has monomials of weights 1 and 1/p, J_0(Q) = (Q) because every nonzero I has w_1(I) > 0, and the component X_1 of Q is not a multiple of Q.
 
 ### Examples
 
@@ -263,7 +264,7 @@ In R(1, 2) over 𝔽_p, the ideal q = (X_0) and P = X_0^(p+1): P vanishes along 
 
 ### Dependencies
 
-PolynomialsInWittCoordinates Layers 1 and 2; Mathlib `MvPolynomial.supported`, `MvPolynomial.weightedHomogeneousComponent`, `UniqueFactorizationMonoid`, `PerfectRing`, `frobeniusEquiv`, `Choose.choose_modEq_choose_mod_mul_choose_div`, `Module.Projective.exists_dual_ne_zero`.
+PolynomialsInWittCoordinates Layers 1 and 2; Mathlib `MvPolynomial.supported`, `MvPolynomial.weightedHomogeneousComponent`, `Ideal.homogeneous_span`, `UniqueFactorizationMonoid`, `PerfectRing`, `frobeniusEquiv`, `Choose.choose_modEq_choose_mod_mul_choose_div`, `Module.Projective.exists_dual_ne_zero`.
 
 ## Layer 8: Commutative algebra for weighted elimination
 
@@ -367,7 +368,7 @@ Route.
 1. Let L be the fraction field of K[σ ∖ φ] and A₀ = L[X_v : v ∈ φ] ⊇ K[σ]. Θ extends L-linearly to A₀ → A₀[Z_φ], since it fixes the variables outside φ. The ideal of A₀ generated by U is the unit ideal, as it contains a nonzero element of K[σ ∖ φ].
 2. Apply 8.2 to A = A₀[t], which has no #φ + 2 algebraically independent elements over L (8.1), to V = span_K{X_v^(a_v)} + t·U, and to π the coefficient of t⁰, with e = #φ + 1: π(V) = span_K{X_v^(a_v)} has dimension #φ. The kernel of π on V′ has dimension at most 1, spanned by t·f₀ with f₀ ∈ U, and π(V′) = π(V) gives q_v = X_v^(a_v) + t·h_v ∈ V′ with h_v ∈ U. So (LV)^(s+1) ⊆ (t·f₀, q_v)_L·(LV)^s + Σ_(j≤s) (LV)^j.
 3. Let Ψ : A₀[t] → A₀[t][Z_φ] be the L-algebra map extending Θ with t ↦ t, and I the ideal generated by t·Θ(f₀) and G_v = Z_v^(a_v) + t·Θ(h_v). For y ∈ ℕ let F_y be the A₀-span of the products Z^β·t^k·Θ(Q_1)⋯Θ(Q_k) with Q_i ∈ U and w(β) + kg ≤ y; then F_y·F_(y′) ⊆ F_(y+y′). Ψ maps P^n = (LV)^n into F_(ng), and Ψ(q_v) − G_v = Θ(X_v)^(a_v) − Z_v^(a_v) ∈ F_(g−1) by the second condition on Θ. So Ψ(P^(s+1)) ⊆ I + F_((s+1)g−1); and since E = A₀-span{Z_v^(a_v)} + A₀·t·Θ(U) lies in A₀·Ψ(P) + F_(g−1) and Ψ(P) ⊆ F_g, also E^(s+1) ⊆ I + F_((s+1)g−1).
-4. Writing β = β′ + Σ_v c_v·a_v·ε_v with β′ < a, a generator Z^β·t^k·Θ(Q_1)⋯Θ(Q_k) of F_y lies in Z^(β′)·E^n with n = Σ_v c_v + k and w(β) + kg = w(β′) + ng. Since w(β′) < #φ·g, a generator with w(β) + kg = y′ ≥ y₀ = (s + 1 + #φ)·g has n ≥ s + 1, so it lies in Z^(β′)·E^(n−s−1)·E^(s+1) ⊆ I + F_(y′−1). By induction on y, F_y ⊆ I + F_(y₀) for every y.
+4. Writing β = β′ + Σ_v c_v·a_v·ε_v with β′ < a, a generator Z^β·t^k·Θ(Q_1)⋯Θ(Q_k) of F_y lies in Z^(β′)·E^n with n = Σ_v c_v + k and w(β) + kg = w(β′) + ng. Since w(β′) ≤ Σ_v (a_v − 1)·w(v) ≤ #φ·g, a generator with w(β) + kg = y′ ≥ y₀ = (s + 1 + #φ)·g has n ≥ s + 1, so it lies in Z^(β′)·E^(n−s−1)·E^(s+1) ⊆ I + F_(y′−1). By induction on y, F_y ⊆ I + F_(y₀) for every y.
 5. Writing 1 = Σ c_i·Q_i in A₀ with Q_i ∈ U gives t = Σ Θ(c_i)·t·Θ(Q_i) ∈ F_(y₁) for some y₁. So the image N₀ of F_(y₀) in A₀[t][Z_φ]/I is a finitely generated A₀-module, stable under t, and containing 1. By the Cayley–Hamilton theorem (Mathlib `LinearMap.exists_monic_and_aeval_eq_zero`) some monic polynomial in t over A₀ kills N₀, hence lies in I. Clearing denominators by a nonzero element of K[σ ∖ φ] gives M.
 
 *Needs:* 8.1, 8.2, 8.3; Mathlib `FractionRing`, `LinearMap.exists_monic_and_aeval_eq_zero`.
@@ -483,7 +484,7 @@ Let K be a field of characteristic p, r, m, N ∈ ℕ with N ≥ 1 and p > κ(r,
 
 Route. First let K be infinite and perfect. 9.3 with γ = N, δ = 1 and μ = N + 1 applies, since (rm)!·(N + 1)^(rm) ≤ κ(r, m, N) < p; it gives ρ ≥ 1 and P ≠ 0 in the index-0 coordinates with P ∈ J_(2rm+1)(Q)^ρ and weight at most N·(rm)!·(N + 1)^(rm)·ρ. Apply 10.1 to σ = Γ (#σ = r(m + 1)), the integer weights, S the index-0 coordinates and c = p^m·N·(rm)!·(N + 1)^(rm): J_(2rm+1)(Q) contains a nonzero G in the index-0 coordinates of weight at most κ(r, m, N). J_(2rm+1)(Q) is generated by homogeneous elements (PolynomialsInWittCoordinates §1.6), so a nonzero homogeneous component G′ of G lies in it (7.10), with weight γ′ ≤ κ(r, m, N). By 7.8 there are I with w_1(I) ≤ r and a nonzero form h of degree δ ≤ γ′ with Φ(h) = D_I(G′) ∈ J_(2rm+1+r)(Q) (PolynomialsInWittCoordinates §2.4). For an arbitrary K of characteristic p, apply this over an algebraic closure (Mathlib `AlgebraicClosure`), where Q stays nonzero and homogeneous of the same weight (PolynomialsInWittCoordinates §1.3), and descend with 7.9.
 
-*Needs:* 7.8, 7.9, 7.10, 9.3, 10.1; PolynomialsInWittCoordinates §§1.3, 1.6 and 2.4; Mathlib `AlgebraicClosure`.
+*Needs:* 7.8, 7.9, 7.10, 9.3, 10.1, and 6.4 for the third Check; PolynomialsInWittCoordinates §§1.3, 1.6 and 2.4; Mathlib `AlgebraicClosure`.
 
 **Checks.**
 
@@ -540,7 +541,7 @@ Route.
 2. One variable (d = 1). Put μ = 2(m + 1)M + 1, so B(1, n, M) = m!·μ^(m+1). Suppose Q ≠ 0. For i large, let δ = ⌊iθ/(2m + 2)⌋ and γ = ⌈iMθ⌉; then 0 < δ ≤ γ and γ + 1 ≤ μδ. Q^i has weight at most γ (PolynomialsInWittCoordinates §1.9), and m!·μ^m ≤ B(1, n, M) < p, so 9.3 gives ρ ≥ 1 and P ≠ 0 in X_0 with P ∈ J_((2m+1)δ)(Q^i)^ρ and weight at most γ·m!·μ^m·ρ ≤ B(1, n, M)·ρδ. At a box point ω, Q^i ∈ V_⟨ω⟩(1, iθ) (PolynomialsInWittCoordinates §1.9), so J_c(Q^i) lies in the kernel q_ω of evaluation at ⟨ω⟩ for c ≤ iθ (PolynomialsInWittCoordinates §1.5), in particular for c = (2m + 2)δ. By 7.5, P vanishes along q_ω to order > ρδ, that is P ∈ V_⟨ω⟩(1, ρδ) (7.1). 11.1 with θ replaced by ρδ gives P = 0, a contradiction.
 3. d variables, by induction on the coordinates fixed. Suppose Q ≠ 0. Build z in the box, one variable at a time, and a monomial X^a of τ_⟨z⟩(Q) whose part in each variable already treated has weight at most θ/d: given z and a, let b be the part of a outside the next variable l; c_b(τ_⟨z⟩ Q) is nonzero of weight at most Mθ = dM·(θ/d) (PolynomialsInWittCoordinates §1.7), so by step 2 for dM, as B(1, n, dM) = B(d, n, M), some ω_l in the box has c_b(τ_⟨z⟩ Q) ∉ V_⟨ω_l⟩(1, θ/d); by 7.4, τ_⟨z+ω_l ε_l⟩(Q) has a monomial b + ι_l(I) with w_1(I) ≤ θ/d. At the end, τ_⟨z⟩(Q) has a monomial of weight at most θ, contradicting Q ∈ V_⟨z⟩(1, θ).
 
-*Needs:* 7.1, 7.4, 7.5, 9.3, 11.1; PolynomialsInWittCoordinates §§1.3, 1.5, 1.7 and 1.9; Mathlib `AlgebraicClosure`.
+*Needs:* 7.1, 7.4, 7.5, 9.3, 11.1; PolynomialsInWittCoordinates §§1.3, 1.5, 1.7 and 1.9; Mathlib `AlgebraicClosure`; for the second Check, Tau Ceti `TauCeti.exists_le_weight_of_mem_vanishingIdeal_pow` and Mathlib `MvPolynomial.eq_zero_of_eval_zero_at_prod_finset`.
 
 **Checks.**
 
@@ -561,7 +562,7 @@ Let K be a commutative ring of characteristic p, d, n ∈ ℕ, dep ≤ n, e₀ �
 
 Route. For γ ≥ 0 call a Witt vector over R(d, n) bounded above by γ if its coordinate j has weight at most p^j·γ, and bounded below by γ if every monomial of its coordinate j has weight at least p^j·γ. The structure polynomials of addition, negation and multiplication are weighted homogeneous of weights p^j and 2p^j (PolynomialsInWittCoordinates §1.1), so sums, negatives and integer multiples keep either bound, a product of k vectors bounded above by γ is bounded above by kγ, a product of k ≥ 1 vectors bounded below by γ is bounded below by kγ ≥ γ, and integers are bounded above by 0. The v_i are bounded above and below by p^(1−n). In characteristic p, F^k raises the coordinates to the p^k-th power (Mathlib `WittVector.iterate_frobenius_coeff`), multiplying both bounds by p^k; for k = n − dep(l), p^k·p^j·p^(1−n) = p^(j+1−dep(l)) is the weight of X_(l,j). This gives (ii). For (iii), write ψ_Ξ R = (τ_(⟨Ξ(ω)⟩) R)(u) with u_l = F^k(Ξ_l(v) − Ξ_l(⟨ω⟩)), using that F is additive and fixes integers; then τ_⟨ω⟩ maps u_l, up to truncation to length n, to F^k(Ξ_l(⟨ω⟩ + v) − Ξ_l(⟨ω⟩)), and Ξ_l(⟨ω⟩ + v) − Ξ_l(⟨ω⟩) is a sum of integer multiples of products of at least one v_i, hence bounded below by p^(1−n); so the monomials of weight > θ of τ_(⟨Ξ(ω)⟩)(R) become polynomials of weight > θ. For (i), evaluation at ⟨z⟩ sends v_i to a Witt vector with the truncation of ⟨z_i⟩ to length n, so Ξ_l(v) goes to a vector with the truncation of ⟨Ξ_l(z)⟩, and F^k fixes ⟨Ξ_l(z)⟩ and commutes with truncation in characteristic p (Mathlib `WittVector.truncate`, PolynomialsInWittCoordinates §§1.3, 1.9).
 
-*Needs:* PolynomialsInWittCoordinates §§1.1, 1.3, 1.4 and 1.9; Mathlib `WittVector.frobenius`, `WittVector.iterate_frobenius_coeff`, `WittVector.truncate`, `MvPolynomial.aeval`.
+*Needs:* PolynomialsInWittCoordinates §§1.1, 1.3, 1.4 and 1.9, and for the first Check PolynomialsInWittCoordinates §2.5; Mathlib `WittVector.frobenius`, `WittVector.iterate_frobenius_coeff`, `WittVector.truncate`, `MvPolynomial.aeval`.
 
 **Checks.**
 
@@ -575,7 +576,7 @@ Let d, n, M ∈ ℕ, K a field of characteristic p > B(d, n, M), dep ≤ n, Ξ_l
 
 Route. By PolynomialsInWittCoordinates §1.5 it suffices that (D_I Q)(⟨Ξ(z)⟩) = 0 for every I with w_(1_T)(I) ≤ θ′. Such a D_I(Q) has weight at most N (PolynomialsInWittCoordinates §1.6) and lies in V_⟨Ξ(ω)⟩(1_T, θ) at the box points (PolynomialsInWittCoordinates §1.6), hence in V_⟨Ξ(ω)⟩(1, θ), since w_(1_T) ≤ w_1. By 11.3, ψ_Ξ(D_I Q) has weight at most e₀N ≤ Mθ and lies in V_⟨ω⟩(1, θ) at the box points, so it is 0 by 11.2, and (D_I Q)(⟨Ξ(z)⟩) = (ψ_Ξ D_I Q)(⟨z⟩) = 0 by 11.3 (i).
 
-*Needs:* 11.2, 11.3; PolynomialsInWittCoordinates §§1.5 and 1.6.
+*Needs:* 11.2, 11.3, and 6.1 for the third Check; PolynomialsInWittCoordinates §§1.5 and 1.6; for the third Check, Mathlib `WittVector.coeff_frobenius_charP`.
 
 **Checks.**
 
@@ -625,7 +626,7 @@ Neighbouring material that this roadmap compares with and does not build on:
 
 - The depth-1 case of 11.2 is an instance of Tau Ceti's weighted combinatorial Nullstellensatz with multiplicity, and for θ < 1 of Mathlib's combinatorial Nullstellensatz (Checks of 11.2).
 - DiophantineApproximationAndTranscendence uses divided derivatives and the weighted index in depth 1; its zero estimates are statements of transcendence theory and different from the zero estimate on integer boxes.
-- CharacterSumsOverFiniteFields proves the root count with multiplicity through Hasse derivatives in one variable; the depth-1 case of 11.1 is an instance of it.
+- CharacterSumsOverFiniteFields proves the root count with multiplicity through Hasse derivatives in one variable over its standing field, which is finite; for finite K the depth-1 case of 11.1 is an instance of it, and 11.1 makes the same count over every field of characteristic p, with Mathlib's root count.
 - GroebnerGeometry divides by Gröbner bases for monomial orders and proves the elimination theorem of Gröbner bases; 8.4 divides by weighted-monic systems, whose top forms for a weight are pure powers, without a monomial order.
 - IntegralClosureOfIdealsAndReductions and its Part II treat reductions, minimal and generic reductions in local rings; 8.9 is the statement for polynomial rings over an infinite field, with the explicit powers the radical step 10.1 uses.
 
@@ -639,7 +640,7 @@ Not here:
 
 ### From TauCetiRoadmap.PolynomialsInWittCoordinates
 
-- §1.1: the n-th Witt structure polynomial of a homogeneous polynomial of degree m is weighted homogeneous of weight m·p^n for the weights p^i, S_n(ξ, η) = ξ_n + η_n + (monomials each containing some ξ_i and some η_k with i, k < n), so S_0(ξ, η) = ξ_0 + η_0, and S_n(ξ, 0) = ξ_n; used in 7.2, 7.3, 7.4, 7.8, 11.1 and 11.3.
+- §1.1: the n-th Witt structure polynomial of a homogeneous polynomial of degree m is weighted homogeneous of weight m·p^n for the weights p^i, S_n(ξ, η) = ξ_n + η_n + (monomials each containing some ξ_i and some η_k with i, k < n), so S_0(ξ, η) = ξ_0 + η_0, and S_n(ξ, 0) = ξ_n; used in 7.1 (a Check), 7.2, 7.3, 7.4, 7.8, 11.1 and 11.3.
 - §1.2: for each real γ finitely many exponent vectors have weight at most γ; used in 9.1.
 - §1.3: points, the Hopf structure, the tensor decomposition over a partition of ι, and base change along K → K′ compatible with D_I and evaluation; used in 7.4, 7.9, 10.2, 11.2 and 11.3.
 - §1.4: the operators D_I, translations τ_y and vanishing subspaces V_y(ω, θ), and their laws; used in 7.2, 7.3, 7.4, 7.6, 7.8, 11.1 and 11.3.
@@ -648,7 +649,7 @@ Not here:
 - §1.7: translation does not raise weights; used in 11.2.
 - §1.8: the Leibniz rule and the composition law of the D_I; used in 7.1 and 7.6.
 - §1.9: weight bounds add under products and powers, and V_y(ω, θ)·V_y(ω, θ′) ⊆ V_y(ω, θ + θ′); used in 11.2 and 11.3.
-- §2.1: ∇_β is a derivation, its values on coordinates, ∇_y = ∂/∂X_y at a top coordinate; used in 6.2 and 6.3.
+- §2.1: ∇_β is a derivation, its values on coordinates, ∇_y = ∂/∂X_y at a top coordinate; used in 6.2, 6.3 and 7.1 (a Check).
 - §2.2: ∇_(l,j)^p = ∇_(l,j+1) when p·1 = 0; used in 6.2 and 6.3.
 - §2.3: polynomials killed by ∇_(l,0) have all exponents of the coordinates of l divisible by p, over every ring with p·1 = 0; used in 6.3 and 7.7.
 - §2.4: the laws of J_c(Q): monotonicity, D_I(R) ∈ J_(c+w_1(I))(Q) for R ∈ J_c(Q), J_(c′)(R) ⊆ J_(c+c′)(Q), and ∇_β^k(Q) ∈ J_(k·w_1(ε_β))(Q); used throughout Layers 6, 7, 9 and 10.
@@ -666,6 +667,7 @@ Not here:
 ### From Mathlib
 
 - `Mathlib/Algebra/MvPolynomial/Supported.lean`, `Mathlib/RingTheory/MvPolynomial/WeightedHomogeneous.lean` and `Mathlib/Data/Finsupp/Weight.lean`: `MvPolynomial.supported`, `MvPolynomial.weightedHomogeneousComponent`, `Finsupp.weight`; used in Layers 7 to 10.
+- `Mathlib/RingTheory/GradedAlgebra/Homogeneous/Ideal.lean` and `Mathlib/RingTheory/MvPolynomial/WeightedHomogeneous.lean`: `Ideal.homogeneous_span` (the span of homogeneous elements is a homogeneous ideal) and `MvPolynomial.weightedGradedAlgebra` (the grading of a polynomial ring by a weight); used in 7.10.
 - `Mathlib/Algebra/MvPolynomial/NoZeroDivisors.lean`: `MvPolynomial.degreeOf_mul_eq` and `MvPolynomial.totalDegree_mul_of_isDomain`, over a ring without zero divisors; used in 7.2, the second in a Check.
 - `Mathlib/RingTheory/Polynomial/UniqueFactorization.lean`: `MvPolynomial.uniqueFactorizationMonoid`; used in 7.6.
 - `Mathlib/RingTheory/Ideal/Maximal.lean`: `Ideal.exists_le_prime_disjoint`; used in 9.2.
