@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TannakaDualityForStacks~4",
+  "head": "ffcffb835ffeab0f42255f3d5ea5e3f72d994187",
+  "pr": 7182,
+  "folder": "TannakaDualityForStacks",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 106 changed lines since 042160b. Both previous findings (the monoidal clause of section 4.2 for classical fibre products; the pushforward defining O_U) are repaired, and so are the four small corrections and three format notes. Checked: the Tor-independent comparison (instances Spec F_p over Spec Z, flat U; Stacks 0FLQ), the new presentability statement of section 4.1 step by step against QuasicoherentSheavesOnPrestacks 3.4(b) and 6.2(b) at its open head, the adjoint functor theorem and relative adjunctions in EnhancedDerivedSheaves E3.2 and E5:abstract.3 on main, BHL Theorem 2.3 and Lemma 2.4 in the arXiv text, Stacks 03H6, the Mathlib special adjoint functor theorem at the pin, SchemeAndStackFoundations 5.7. Of the seeded sample, sections 4.1, 4.2 and 4.4 fall in the changed passages. 12 supplier citations resolved. Suggested.lean unchanged, elaborates with five sorry warnings only; the automatic checks all passed; the dependency check shows 0 problems. One small correction (section 5.7 missing from the supplier contract and the description) and two format notes.",
+  "text": "df50112f8685a5b5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ffcffb835ffeab0f42255f3d5ea5e3f72d994187",
+   "head": "543a8fb7b738f069493341f5ca70bc7849d1c338",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "TannakaDualityForStacks"
+   ],
+   "corrections": true
+  }
+ }
+}
