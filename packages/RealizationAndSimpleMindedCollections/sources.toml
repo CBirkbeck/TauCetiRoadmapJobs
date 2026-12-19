@@ -15,3 +15,39 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-16"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/25459#issuecomment-7785340244"
+
+[[source]]
+id = "KoenigYang"
+authors = "Steffen Koenig, Dong Yang"
+title = "Silting objects, simple-minded collections, $t$-structures and co-$t$-structures for finite-dimensional algebras"
+year = 2012
+arxiv = "1203.5657v4"
+locator_scheme = "theorem"
+locator = "Definition 3.2, Proposition 5.4, Corollary 5.5"
+url = "https://arxiv.org/abs/1203.5657v4"
+fetched_from = "https://arxiv.org/pdf/1203.5657v4"
+fetched_at = "2026-12-19T22:18:57Z"
+sha256 = "39bb5c0e104895c2c272f357b1fd21554f45b6e79a1b1eb42997e4ca45d444cb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v4"
+cited_for = ["1.1", "1.4", "2.1"]
+
+[[source]]
+id = "PsaroudakisVitoria"
+authors = "Chrysostomos Psaroudakis, Jorge Vitória"
+title = "Realisation functors in tilting theory"
+year = 2015
+arxiv = "1511.02677v3"
+locator_scheme = "theorem"
+locator = "Definition 3.1, Remarks 3.10 and 3.12, Theorem 3.11, Proposition A.2, Theorem A.3"
+url = "https://arxiv.org/abs/1511.02677v3"
+fetched_from = "https://arxiv.org/pdf/1511.02677v3"
+fetched_at = "2026-12-19T22:19:04Z"
+sha256 = "5c22fb2858520f85d0c91a56b2e79baaabfb1be2a6874d2d4eda743474fe97ff"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v3"
+cited_for = ["4.1", "4.4", "4.5"]

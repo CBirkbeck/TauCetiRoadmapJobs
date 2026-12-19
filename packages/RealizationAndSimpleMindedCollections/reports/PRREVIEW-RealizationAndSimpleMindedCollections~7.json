@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RealizationAndSimpleMindedCollections~7",
+  "head": "f021d16c63596eb018d6ad7a853be5695c228d1d",
+  "pr": 3787,
+  "folder": "RealizationAndSimpleMindedCollections",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 51 changed lines since 6cb2176. Checked: the new Suggested.lean theorem exists_tStructure_on_extensionClosure (elaborated, nine sorry warnings only; degenerate cases; one-tactic probe; Mathlib triangEnvelope at the pin) against Schnürer's note, Theorem 4.4 and Lemma 4.3, now readable; the reworded §1.4 and overview sentences; the Needs lines of §§5.4 and 5.5 (section-level cycle remains: R01, P2); metadata core key; pull request text; dependency check (0 problems); scope check made in full (mainstream). Previous C01 repaired, C02 not repaired (now R01), N01 and N02 carried. Unresolved-citation reports for the InfinityCategoryTheory Parts set aside as false positives. Section check not runnable in this checkout.",
+  "text": "5eb8f54e9bc9cb98"
+ }
+}
