@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GrossZagierAndArithmeticHeights~26",
+  "head": "76264a5cddb3e8b9492960c4f8824b1dfd64397c",
+  "pr": 7167,
+  "folder": "GrossZagierAndArithmeticHeights",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 7920d6c. Checked the rewritten Local measures paragraph of the Conventions against Cai-Shu-Tian sections 2 and 3.2 and against AnalyticNumberTheoryPartII 5.3j at this head (local factor N(D_v)^(-1/2), real places equal, global factor |d_F|^(-1/2) for totally real F; values computed at Q_3, Q(sqrt 2) above 2, Q(sqrt 5) above 5 and a complex place as control). The folder is unchanged since the previous review's head; its three small corrections (one on untouched text) and two format notes (one on untouched text) are repeated, none blocking. None of the seeded sample lies in the changed passage. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with sorry as the only warning; the pull request changes nothing outside its own roadmap folders.",
+  "text": "3db6b7979fdf10f9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "76264a5cddb3e8b9492960c4f8824b1dfd64397c",
+   "head": "b15fccd161b2c20f9cb339c30e94ba5ff21de092",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "GrossZagierAndArithmeticHeights"
+   ],
+   "corrections": true,
+   "onto": "1aa48e3292817500f30d68680821ac6c348d2ec9"
+  }
+ }
+}
