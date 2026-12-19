@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "DimensionModulesAndDefinableSubspacesPartII"
+
+[[source]]
+id = "LSABC26"
+authors = "Luke Sernau (simplification, repository owner lsernau), with Claude; proof credited to Levent Alpöge et al., with Claude"
+title = "abc-lean: abc, Riemann, Vojta and related theorems, in Lean 4 (a rewriting of the Lean proofs of the release of Alpöge et al.; commit 6b1a33c1a32933e35fb9584b09ac00f74f4eea16)"
+year = 2026
+locator_scheme = "section"
+locator = "src/New/Foundations/RankModule (Completion.lean, GeneratedHom.lean, Subquotient.lean, LogVolume.lean; base notions in Premodule.lean, Hom.lean, Definable.lean); src/Lib/LinearAlgebra/Rank/Sylvester.lean (Matrix.RespectsLabels); src/Lib/ValuedLattice/Basic.lean (DenseRange.exists_continuous_extension); located only: src/New/Model/Gaussian, src/New/Model/Adelic/Lattices, src/New/Foundations/Place, src/New/Foundations/Sections"
+version_note = "Single commit 6b1a33c (Initial release, 2026-12-18), still the head on 2026-12-19; files and declarations are cited by path and name at that commit. The README was fetched here; the files named in the locator were read through the sources service under scratch keys of this one work, all raw, with no refusal. Machine-written and unrefereed; the RankModule files are default build targets but are not among the theorems tested by the repository's Check.lean. Apache-2.0 (NOTICE: Anthropic, PBC)."
+url = "https://raw.githubusercontent.com/lsernau/abc-lean/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/README.md"
+fetched_from = "https://raw.githubusercontent.com/lsernau/abc-lean/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/README.md"
+fetched_at = "2026-12-19T19:47:14Z"
+sha256 = "b445ebecd476a52b5966dd104f589d048cdb5903ba09eba91d6b70632c84811d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["T8", "T9", "T10", "T11", "T12"]
