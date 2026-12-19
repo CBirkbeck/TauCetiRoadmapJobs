@@ -10,13 +10,13 @@ The headline theorems:
 
 Fix an ultrafilter on ℕ finer than the cofinite filter, and natural numbers u_J and lam_J with lam_J → ∞ and lam_J² ≤ c₀·log u_J along it. Sequences of such filtrations with integer steps within c·lam_J, rescaled by lam_J, have limits in a continuous rank lattice of total rank 1 that carries a place, and pairings, box sums, the action of renamings, row-tower quantities and box deficits pass to the limit.
 
-How it sits in Tau Ceti: ArakelovDegreesOnArithmeticGaussianGeometries defines Arakelov degrees, image and join defects and proves existence; ArithmeticGaussianGeometriesPartII gives the geometries, their places, residue data and equivariance; LatticeSystemsWithRealScalingAndPlaces gives local heights and the pairing b at a place; ContinuousRankLatticesAndFiltrations and its Part II give L² filtrations, convolution, the cone of filtrations and ultralimits.
+How it sits in Tau Ceti: ArakelovDegreesOnArithmeticGaussianGeometries defines Arakelov degrees, image and join defects and proves existence; ArithmeticGaussianGeometriesPartII gives the geometries, their places, residue data and equivariance; LatticeSystemsWithRealScalingAndPlaces gives local heights and the pairing b at a place; ContinuousRankLatticesAndFiltrations and its Part II give L² filtrations, convolution, the cone of filtrations and ultraproducts.
 
 ## How to read the build
 
 The layers below are in build order.
 
-- Layer 1 proves lattice and metric lemmas that use no arithmetic: the grid lemma for approximately supermodular functions, grid filtrations and halving, near-maximisers of approximately midpoint-concave functions, and projections onto compatible families of convex sets.
+- Layer 1 proves lattice and metric lemmas that use no arithmetic: the grid lemma for approximately supermodular functions, grid filtrations and halving, near-maximisers of approximately midpoint-concave functions, projections onto compatible families of convex sets, and limits of bounded filtrations in an ultraproduct of continuous rank lattices.
 - Layer 2 is the calculus of degree defects of matrices: denominators, the cocycle identity, upper bounds from the axioms, lower bounds from controlled left inverses, column joins, the join inequality, a linear form and row towers.
 - Layer 3 defines filtration heights and changes of integral structure, with their one-prime forms.
 - Layer 4 bounds the degree of a preimage and its rank jump under reduction.
@@ -193,13 +193,49 @@ Route:
 
 (AAC26, CG/DistLePow.lean, which has the case of two sets, and FH/MetricSpaceMemElimFixData.lean, which has (a) and the bound of (b) for the fixed sets of the coordinate subgroups of 7.1 on the mixed alphabet.) The statement of (b) for every compatible family in a Hadamard space is this roadmap's. This section belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 5; it is stated here in a section of its own.
 
+### 1.6 Limits of bounded filtrations in an ultraproduct
+
+Let 𝒰 be an ultrafilter on a set 𝒥, (L_J)_(J∈𝒥) continuous rank lattices whose total ranks are bounded by V on a member of 𝒰, and 𝔏 their ultraproduct (ContinuousRankLatticesAndFiltrations §11.4), in which [S] is the class of a family S = (S_J). Let lam_J be real numbers, positive for 𝒰-almost all J, and c ≥ 0. A family y = (y_J) of L² filtrations y_J of L_J is *bounded at the scales lam with radius c* if, for 𝒰-almost all J, (y_J)_a = ⊤ for a ≤ −c·lam_J and (y_J)_a = ⊥ for a > c·lam_J. For such a family put
+
+    (cls y)_a = ⨅_(b<a) [((y_J)_(lam_J·b))_J],
+
+the meet in the complete lattice 𝔏 (ContinuousRankLatticesAndFiltrations §1.3(d)). For families y, z bounded at the scales lam with radius c, prove:
+
+- (a) cls y is an L² filtration of 𝔏, equal to ⊤ for a ≤ −c and to ⊥ for a > c, and it depends only on the y_J for J in a member of 𝒰. For all a, b, val((cls y)_a ⊓ (cls z)_b) is the limit, as a′ increases to a and b′ to b, of lim_𝒰 val((y_J)_(lam_J·a′) ⊓ (z_J)_(lam_J·b′)).
+- (b) ⟨y_J, z_J⟩/lam_J² → ⟨cls y, cls z⟩ and m(y_J)/lam_J → m(cls y) along 𝒰.
+- (c) The family y ∗ z = (y_J ∗ z_J) is bounded at the scales lam with radius 2c, and cls(y ∗ z) = cls y ∗ cls z.
+- (d) For ξ ≥ 0, the family ξ·y = (ξ·y_J) is bounded at the scales lam with radius ξ·c, cls(ξ·y) = ξ·cls y, and d(ξ·y_J, z_J)/lam_J → d(ξ·cls y, cls z) along 𝒰.
+
+Route:
+
+- (a) *Levels.* For b < a ≤ −c and lam_J > 0, lam_J·b < −c·lam_J, so every class in the meet is ⊤. For a > c choose b with c < b < a; then lam_J·b > c·lam_J for 𝒰-almost all J, and the class [((y_J)_(lam_J·b))_J] is ⊥. The formula decreases in a, and it is left-continuous because a meet over b < a′ for all a′ < a is the meet over b < a. With the bounded range, conditions (1)–(6) of ContinuousRankLatticesAndFiltrations §3.1 hold. Classes of families that agree on a member of 𝒰 are equal (ContinuousRankLatticesAndFiltrations §11.4).
+- (a) *Joint ranks.* Finite meets in 𝔏 are coordinatewise and val([S]) = lim_𝒰 val(S_J) (ContinuousRankLatticesAndFiltrations §11.4). So (cls y)_a ⊓ (cls z)_b is the codirected meet of the classes [((y_J)_(lam_J·a′) ⊓ (z_J)_(lam_J·b′))_J] over a′ < a and b′ < b, and its val is the infimum of their vals (ContinuousRankLatticesAndFiltrations §1.3(b)), which is the limit stated, since these vals decrease as a′ and b′ increase.
+- *The limit measure.* Put x_J = lam_J⁻¹·y_J and w_J = lam_J⁻¹·z_J for lam_J > 0, so that (x_J)_a = (y_J)_(lam_J·a). Their joint rank measures ν_J are the images of those of (y_J, z_J) under scaling by lam_J⁻¹ (ContinuousRankLatticesAndFiltrations §4.4). For 𝒰-almost all J they live on the square Q = [−c, c]², with mass at most V (ContinuousRankLatticesAndFiltrations §4.3(a)). The finite measures on Q of mass at most V form a compact set (Mathlib `isCompact_setOfPred_finiteMeasure_le_of_compactSpace`), so the ν_J converge along 𝒰 to a finite measure ν on Q (Mathlib `IsCompact.ultrafilter_le_nhds`).
+- *Identification.* For a′ < a and b′ < b, the open quadrant (a′, ∞) × (b′, ∞) and the closed quadrant [a′, ∞) × [b′, ∞) give, by the two portmanteau inequalities (Mathlib `MeasureTheory.FiniteMeasure.apply_le_of_tendsto_of_isOpen`, `MeasureTheory.FiniteMeasure.limsup_measure_closed_le_of_tendsto`), ν((a′, ∞) × (b′, ∞)) ≤ lim_𝒰 ν_J([a′, ∞) × [b′, ∞)) ≤ ν([a′, ∞) × [b′, ∞)). As a′ increases to a and b′ to b, both ends tend to ν([a, ∞) × [b, ∞)), and by (a) the middle tends to val((cls y)_a ⊓ (cls z)_b). So ν has the joint survival function of (cls y, cls z), and ν is their joint rank measure, by its uniqueness (ContinuousRankLatticesAndFiltrations §4.2).
+- (b) ⟨x_J, w_J⟩ = ⟨y_J, z_J⟩/lam_J² and m(x_J) = m(y_J)/lam_J (ContinuousRankLatticesAndFiltrations §4.4). The functions (s, t) ↦ st and (s, t) ↦ s are continuous on Q, so their integrals against ν_J converge to their integrals against ν (Mathlib `MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto`), which are ⟨cls y, cls z⟩ and m(cls y), the first moment being taken through the first marginal (ContinuousRankLatticesAndFiltrations §4.3(a)).
+- (c) *Radius.* For c′ < c″ ≤ −2c·lam_J the term at b = c′/2 of the convolution formula (ContinuousRankLatticesAndFiltrations §7.1) is ⊤ ⊓ ⊤; for c″ > 2c·lam_J, choose c′ with 2c·lam_J < c′ < c″, and then every term (y_J)_b ⊓ (z_J)_(c′−b) has b > c·lam_J or c′ − b > c·lam_J, so it is ⊥.
+- (c) *One inequality.* Each term (y_J)_β ⊓ (z_J)_γ lies below the join over b at β + γ, hence below (y_J ∗ z_J)_(β+γ). Taking β = lam_J·b′ and γ = lam_J·e with b′ < b and e < c′ − b, (cls y)_b ⊓ (cls z)_(c′−b) lies below [((y_J ∗ z_J)_(lam_J·c″))_J] for every c″ < c′, hence below cls(y ∗ z)_(c′). Joining over b and meeting over c′ < c gives (cls y ∗ cls z)_c ≤ cls(y ∗ z)_c, by the left-continuity of cls(y ∗ z) in (a).
+- (c) *Equal ranks.* val((cls y ∗ cls z)_c) = ν({s + t ≥ c}) by ContinuousRankLatticesAndFiltrations §7.1 and the identification. By (a) for y ∗ z and by ContinuousRankLatticesAndFiltrations §§4.4 and 7.1, val(cls(y ∗ z)_c) is the limit, as c′ increases to c, of lim_𝒰 ν_J({s + t ≥ c′}), which the portmanteau inequalities for the closed half-planes {s + t ≥ c′} and the open ones {s + t > c′} pin to ν({s + t ≥ c}). Two comparable elements with equal val are equal (ContinuousRankLatticesAndFiltrations §1.1).
+- (d) The substitution b ↦ b/ξ in the meet gives cls(ξ·y) = ξ·cls y for ξ > 0; for ξ = 0 both sides are const_0. For L² filtrations u, v, d(ξ·u, v)² = ξ²·⟨u, u⟩ + ⟨v, v⟩ − 2ξ·⟨u, v⟩ (ContinuousRankLatticesAndFiltrations §§4.4 and 5.1). Apply it to y_J, z_J, divide by lam_J², and use (b) and the continuity of the square root.
+
+*Needs:* ContinuousRankLatticesAndFiltrations §§1.1, 1.3, 3.1, 3.2, 3.3, 4.2, 4.3, 4.4, 5.1, 7.1 and 11.4; Mathlib `isCompact_setOfPred_finiteMeasure_le_of_compactSpace`, `IsCompact.ultrafilter_le_nhds`, `MeasureTheory.FiniteMeasure.apply_le_of_tendsto_of_isOpen`, `MeasureTheory.FiniteMeasure.limsup_measure_closed_le_of_tendsto`, `MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto`.
+
+**Checks.**
+
+- *Constant families.* For y_J = const_0, of radius 0, every class in the meet is ⊤ for b ≤ 0 and ⊥ for b > 0, so cls y = const_0. For y_J = const_(lam_J), of radius 1, the class at b is ⊤ exactly when b ≤ 1, so cls y = const_1, and m(const_(lam_J))/lam_J = val_J(⊤) tends to val(⊤) = m(const_1).
+- *One-step filtrations.* Let lam_J → ∞ along 𝒰 and y_J = 1_(S_J), of radius 1. For b > 0, lam_J·b > 1 for 𝒰-almost all J, so the class at b is ⊥, and cls y = const_0. This agrees with (b): ⟨1_(S_J), 1_(S_J)⟩/lam_J² = val(S_J)/lam_J² → 0.
+- *The meet over b < a is needed.* Let every L_J be [0, 1] with val the identity, 𝒰 a nonprincipal ultrafilter on ℕ, lam_J = 1 and y_J = const_(−1/(J+1)), of radius 1. The classes [((y_J)_a)_J] are ⊤ for a < 0 and ⊥ for a ≥ 0, since (y_J)_0 = ⊥ for every J. Without the meet over b < a the value at 0 would be ⊥ below the values ⊤ just before it, which breaks left-continuity. With it, cls y = const_0, and m(y_J) = −1/(J+1) → 0 = m(const_0).
+- *The radius is needed.* With the same L_J, 𝒰 and lam_J, let y_J = const_J, bounded at no radius. For every b the class at b is ⊤, since (y_J)_b = ⊤ once J ≥ b, so the formula is ⊤ at every level and is not an L² filtration.
+
+(AAC26, LDP/WordMatrices/SignIdentityWittVectorCondition.lean, which defines the limit through a lemma on ultraproducts of complete rank lattices and proves (b)–(d) for filtrations with integer steps within c·lam_J of an arithmetic Gaussian geometry.) This section belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 6, to which ContinuousRankLatticesAndFiltrations leaves ultralimits of filtrations; it is stated here in a section of its own.
+
 ### Examples
 
-The chain [0, 1] with χ(a) = a, where the grid lemma is an equality; the subspaces of K² with χ = −val², where the error is needed; the convolution 1_(ℓ₁) ∗ 1_(ℓ₂) = const_1 at grid points and its halves const_0 and const_1; concave quadratics on ℝ; coordinate subspaces of ℝ³ as a compatible family.
+The chain [0, 1] with χ(a) = a, where the grid lemma is an equality; the subspaces of K² with χ = −val², where the error is needed; the convolution 1_(ℓ₁) ∗ 1_(ℓ₂) = const_1 at grid points and its halves const_0 and const_1; concave quadratics on ℝ; coordinate subspaces of ℝ³ as a compatible family; constant and one-step families in an ultraproduct, whose limits are constant filtrations.
 
 ### Dependencies
 
-1.1 uses ContinuousRankLatticesAndFiltrations §2.1 and Mathlib. 1.2 uses ContinuousRankLatticesAndFiltrations §§3.2, 3.3, 4.3, 5.1, 7.1 and 7.2 and Mathlib. 1.3 uses 1.2, ContinuousRankLatticesAndFiltrations §§3.3, 4.4, 5.1 and 7.2 and ContinuousRankLatticesAndFiltrationsPartII §7.1. 1.4 uses Mathlib. 1.5 uses CATZeroSpaces §§1.1 and 3.3 and ContinuousRankLatticesAndFiltrationsPartII §5.3.
+1.1 uses ContinuousRankLatticesAndFiltrations §2.1 and Mathlib. 1.2 uses ContinuousRankLatticesAndFiltrations §§3.2, 3.3, 4.3, 5.1, 7.1 and 7.2 and Mathlib. 1.3 uses 1.2, ContinuousRankLatticesAndFiltrations §§3.3, 4.4, 5.1 and 7.2 and ContinuousRankLatticesAndFiltrationsPartII §7.1. 1.4 uses Mathlib. 1.5 uses CATZeroSpaces §§1.1 and 3.3 and ContinuousRankLatticesAndFiltrationsPartII §5.3. 1.6 uses ContinuousRankLatticesAndFiltrations §§1.1, 1.3, 3.1, 3.2, 3.3, 4.2, 4.3, 4.4, 5.1, 7.1 and 11.4 and Mathlib.
 
 ## Layer 2: Degree defects of matrices
 
@@ -318,7 +354,7 @@ Route:
 **Checks.**
 
 - *No second block.* For S′ = 0, K = (S ∩ ker t) ⊕ 0, δ_ℚ(K, [0 | 1]) = 0 since the image is 0, and (a) reads δ_ℚ(S ⊕ 0, [t | t′]) = δ_ℚ(S, t), which is restriction and the coordinate law.
-- *The constant of (c) at lines.* Take ι = ι′ = 1, S = S′ = W and t = t′ = (1). Then K_c is the line (−c, 1)·W, and δ(W², [1 | c]) = −deg((−c, 1)·W), since ldef_ℓ([1 | c], W²) = 0. By ArakelovDegreesOnArithmeticGaussianGeometries §2.3 the left side of (c) at x = q is at most log abs(q) + 2·log 2, and δ(W², [1 | 1]) is at least −2·log 2, so the right side is at least log abs(q) + 2·log 2 with λ(2) = 4·log 2. The two bounds for lines meet exactly at the constant of (c).
+- *The constant of (c) at lines.* Take ι = ι′ = 1, S = S′ = W and t = t′ = (1). Then K_c is the line (−c, 1)·W, and δ(W², [1 | c]) = −deg((−c, 1)·W), since ldef_ℓ([1 | c], W²) = 0. By ArakelovDegreesOnArithmeticGaussianGeometries §2.3 the left side of (c) at x = q lies within 2·log 2 of log abs(q), so it is at most log abs(q) + 2·log 2. And δ(W², [1 | 1]) = −deg((−1, 1)·W) ≥ 0 by (D2), so the right side is at least log abs(q) + 4·log 2, with λ(2) = 4·log 2. At lines the estimate for lines alone gives (c), with 2·log 2 to spare.
 
 (AAC26, MDD/AddBound.lean for (a), MDD/FromColsHS.lean for (b) and (c), FH/Swap.lean.) The source has (b) for N = 1 with the constant 2λ, and for every N > 0, with the term rank(tS)·log N, with the constant 3λ; the constant 2λ for every N is this roadmap's.
 
@@ -417,7 +453,7 @@ Route:
 - (b) The substitutions a ↦ a − c and a ↦ a/ξ; 0·y = const_0. The action of g is levelwise and maps the step family onto itself (Conventions), and (D5) gives deg(g·S) = deg S.
 - (c) 1_S takes the value S on (0, 1] and ⊤ or ⊥ elsewhere.
 - (d) The truncation keeps the values of y on (−A, A] and replaces the others by ⊤ and ⊥, where deg vanishes; −deg ≥ 0 elsewhere.
-- (e) 1.2(d) with χ = deg, which vanishes at ⊤ and ⊥; a discretisation takes values of y.
+- (e) 1.2(d) with χ = −deg, which vanishes at ⊤ and ⊥, gives ∫ −deg(disc_(δ,θ)(y)_a) da ≤ ∫ −deg(y_a) da for some θ, which is the claim; a discretisation takes values of y.
 - (f) 1.2(c) with δ = 1, and for R = 0 directly.
 
 *Needs:* 1.2; ArakelovDegreesOnArithmeticGaussianGeometries §§2.1 and 2.2, and its Conventions for the stability of the step family under 𝒢; EntropyProfilesAndGaussianModelsPartII §5.2 and ContinuousRankLatticesAndFiltrationsPartII §8.2, for the action of the Conventions; ContinuousRankLatticesAndFiltrations §§3.2, 3.3 and 8.1.
@@ -427,6 +463,7 @@ Route:
 - *Constants and steps.* D(1_W) = D(const_1) = 0. For a step subspace U, D(1_U) = −deg U lies in [0, h(rank U)] (ArakelovDegreesOnArithmeticGaussianGeometries §2.2(c)).
 - *Dilation by 0.* 0·y = const_0, and D(const_0) = 0 = 0·D(y).
 - *Truncation can lower D.* For y = 1_U with U step-generated and deg U < 0, trunc_(1/2)(y) is ⊤ for a ≤ 0, U on (0, 1/2] and ⊥ after, so D(trunc_(1/2)(y)) = −deg(U)/2 < −deg U = D(y).
+- *The offset in (e).* For the same y and δ = 2, θ = 0 gives the value y_0 = ⊤ on (−2, 0] and y_2 = ⊥ on (0, 2], so disc_(2,0)(y) = const_0 and D = 0 ≤ D(y). The offset θ = 1 gives the value y_1 = U on (−1, 1], so D(disc_(2,1)(y)) = −2·deg U > D(y). So (e) holds for some offset, not for every one, and the averaging in its route must be applied to −deg, whose integral the good offset lowers, not to deg.
 
 (AAC26, MDD/ScalarColumnImage.lean for the definition, FH/MvPolynomialLog.lean and FH/StepBound.lean for (a)–(f).) Lean: `filtrationHeight`.
 
@@ -565,7 +602,7 @@ Route:
 **Checks.**
 
 - *t = 0 or Λ = W^κ.* Both preimages are W^ι, and the claim reads 0 ≤ ldef_P(E, X).
-- *A jump.* In one coordinate let Λ = 0 and t = (q) with P dividing q ≠ 0. Then t⁻¹Λ = 0, while t̄ = 0 over F̄_P and t̄⁻¹ red_P(0) = W, so the left side is 1. On the right, EX = qW = W and E·r_P(W ⊕ 0) = q·o_P = scale_(v_P(q))(o_P) by (A5), so ldef_P(E, X) = v_P(q) ≥ 1.
+- *A jump.* In one coordinate let Λ = 0 and t = (q) with P dividing q ≠ 0. Then t⁻¹Λ = 0, while t̄ = 0 over F̄_P and t̄⁻¹ red_P(0) is the whole one-coordinate space of N_P, of rank 1, so the left side is 1. On the right, EX = qW = W and E·r_P(W ⊕ 0) = q·o_P = scale_(v_P(q))(o_P) by (A5), so ldef_P(E, X) = v_P(q) ≥ 1.
 
 (AAC26, FH/PowLeAdd.lean.)
 
@@ -764,7 +801,7 @@ Route:
 - (a) Agreement on I is an equivalence relation preserved by composition and inverses. A renaming on a set disjoint from I fixes the coordinates of I (EntropyProfilesAndGaussianModels §§2.1, 2.2(d)).
 - (b) *Closed convex sets.* ContinuousRankLatticesAndFiltrationsPartII §2.3(a); each X_I contains the fixed point of 𝒢.
 - (b) *Approximating subgroups.* Fix finite I, J and p ∈ X_J. For a finite set S of coordinates let H_S be the set of elements of Fix(I ∩ J) that are renamings on S ∖ (I ∖ J). H_S is a subgroup, increasing in S, and H_S ⊆ Fix(I): a renaming on S ∖ (I ∖ J) does not change the coordinates of I ∖ J, and Fix(I ∩ J) does not change those of I ∩ J. So X_I ⊆ K = ⋂_S X^(H_S), which is closed, convex and nonempty.
-- (b) *Conjugation.* Let g ∈ Fix(I ∩ J) be a renaming on a finite set T, and S finite. On a rich alphabet there is a size-preserving involution σ of the coordinates that carries I ∖ J onto coordinates outside I ∪ J ∪ S ∪ T and fixes every other coordinate (EntropyProfilesAndGaussianModels §2.4(b)). Its renaming s (EntropyProfilesAndGaussianModels §2.4(a)):
+- (b) *Conjugation.* Let g ∈ Fix(I ∩ J) be a renaming on a finite set T, and S finite. On a rich alphabet there is a size-preserving permutation σ of the coordinates that carries I ∖ J onto coordinates outside I ∪ J ∪ S ∪ T and fixes every coordinate outside (I ∖ J) ∪ σ(I ∖ J) (EntropyProfilesAndGaussianModels §2.4(b), for a size-preserving injection of I ∖ J into the complement of the finite set I ∪ J ∪ S ∪ T); it maps σ(I ∖ J) back onto I ∖ J. Its renaming s (EntropyProfilesAndGaussianModels §2.4(a)):
   - lies in Fix(J), since it moves only coordinates outside J;
   - commutes with H_S, since renamings on disjoint sets commute and s moves only the coordinates of (I ∖ J) ∪ σ(I ∖ J), which are outside S ∖ (I ∖ J);
   - conjugates g to s·g·s⁻¹, a renaming on σ(T), which is disjoint from I ∖ J, and an element of Fix(I ∩ J); so s·g·s⁻¹ ∈ H_(σ(T)).
@@ -885,7 +922,7 @@ Throughout, 𝒰 is an ultrafilter on ℕ finer than the cofinite filter (Mathli
       a(y, z; R′, R, x) = Σ_(−R′<i≤R′) [δ_ℚ(S₀ ∩ t⁻¹(y_i), t) − rank(y_i)·m(z)·log abs(x)],
 
   with S₀ = S₀(z, R) and t = t_R(x) as in 2.7(c), and, for y, z on a common grid, the *box deficit* pl(y, z) = D(y) + D(z) − D(y ⊞ z) − Σ_ℓ log ℓ·sci_ℓ(y, z), which is at least −24·log 24·R·log(2R/δ) by 6.3. A sequence (y_J) is *admissible with constant c ∈ ℕ* if every y_J is fsg with integer steps within c·lam_J.
-- *Words.* A *word* l = (m_J, S_J, t_J)_J consists of m_J ∈ ℕ, step-generated S_J ∈ Sub(m_J) and rational rows t_J of length m_J, such that m_J³ ≤ c·s_J and every abs((t_J)_i) ≤ exp(c·s_J) for 𝒰-almost all J, for some real c. Order words by l′ ≤ l if there are rational m_J × m′_J matrices g_J with S′_J ⊆ ker(t′_J − t_J·g_J), g_J·S′_J ⊆ S_J and entries at most exp(η·s_J) for 𝒰-almost all J, for every η > 0. The base word is o = (1, W, (1)), and sh_ϑ multiplies every t_J by e_J(ϑ), with e_J(ϑ) = ⌈exp(ϑ·s_J)⌉ for ϑ ≥ 0 and ⌈exp(−ϑ·s_J)⌉⁻¹ for ϑ < 0.
+- *Words.* A *word* l = (m_J, S_J, t_J)_J consists of m_J ∈ ℕ, step-generated S_J ∈ Sub(m_J) and rational rows t_J of length m_J, such that m_J³ ≤ c·s_J and every abs((t_J)_i) ≤ exp(c·s_J) for 𝒰-almost all J, for some real c. Order words by l′ ≤ l if there is one family (g_J) of rational m_J × m′_J matrices such that S′_J ⊆ ker(t′_J − t_J·g_J) and g_J·S′_J ⊆ S_J for 𝒰-almost all J and, for every η > 0, the entries of g_J are at most exp(η·s_J) for 𝒰-almost all J. The base word is o = (1, W, (1)), and sh_ϑ multiplies every t_J by e_J(ϑ), with e_J(ϑ) = ⌈exp(ϑ·s_J)⌉ for ϑ ≥ 0 and ⌈exp(−ϑ·s_J)⌉⁻¹ for ϑ < 0.
 - *The functional.* For real φ, an integer ρ × κ matrix v and words l^k (k ∈ κ), let X_J be the product of the S^k_J placed in disjoint blocks of coordinates, direct sum W^ρ, and T_J = [(v_jk·t^k_J)_(j,k) | e_J(−φ)·1]. Put r_φ(v, l) = card ρ·φ + lim_𝒰 δ_ℚ(X_J, T_J)/s_J.
 
 Prove: r_φ is defined (the normalised defects are bounded along 𝒰), and (words, ≤, o, sh, r) is a shift-preorder functional over ℤ (RealisationOfMatrixRankFunctionals §9.1), invariant under sequences of renamings, which act on words by S_J ↦ g_J·S_J.
@@ -932,16 +969,16 @@ Nothing is asserted on whether B = X.
 Route, outlined:
 
 - *The closed system.* T and the map U from words to closed subspaces are the closed-system realisation of the word functional of 8.1 (EntropyProfilesAndGaussianModelsPartII §6.3).
-- *The lattice.* 𝔏 is the ultraproduct of the lattices Sub(1) along 𝒰 (ContinuousRankLatticesAndFiltrations §§11.4, 11.5), of total rank 1. The realisation r sends the class of (S_J) to U of the word (1, S_J, (1)); it is monotone and carries rank to local rank by EntropyProfilesAndGaussianModelsPartII §6.3(5).
+- *The lattice.* 𝔏 is the ultraproduct of the lattices Sub(1) along 𝒰 (ContinuousRankLatticesAndFiltrations §§11.4, 11.5), of total rank 1. The realisation r sends the class of (S_J) to U of the word (1, S_J, (1)); it is monotone and carries rank to local rank by EntropyProfilesAndGaussianModelsPartII §6.3(5), which gives the local rank r_1((1), (1, S_J, (1))). That this equals lim_𝒰 rank(S_J) is a computation in Layer 2: with E = ⌈exp(s_J)⌉, the scaling and coordinate laws of 2.1(b) give δ_ℚ(S_J ⊕ W, [1 | 1/E]) = δ(W ⊕ S_J, [1 | E]) − log E; the column join 2.4(a) and the cocycle identity of 2.1(b) give δ(W ⊕ S_J, [1 | E]) = δ(S_J, (−E, 1)ᵀ); and 2.3(a), (b), with the left inverse (−1, 0), put this within 2λ(3) of rank(S_J)·log E.
 - *The place.* B is the closure of the points U(l) above some shifted base word sh_(−φ)(o), which is closed, convex and nonempty; Λ is the map of LatticeSystemsWithRealScalingAndPlaces §11.4 restricted to B, and the place axioms are LatticeSystemsWithRealScalingAndPlaces §12.2.
-- *cls and (i)–(iii).* cls y is the ultralimit of the rescaled filtrations lam_J⁻¹·y_J in the ultralimit of cones (ContinuousRankLatticesAndFiltrationsPartII §§6.2, 6.3), read as an L² filtration of 𝔏; admissibility bounds the radii, and pairings, first moments, box sums and distances pass to ultralimits.
+- *cls and (i)–(iii).* For a sequence y bounded at the scales lam with some radius, cls y is its limit of 1.6, in the ultraproduct 𝔏 of the lattices Sub(1), each of total rank 1; for the other sequences cls y = const_0. A sequence admissible with constant c is bounded with radius c, since integer steps within c·lam_J give the value ⊤ at a ≤ −c·lam_J and ⊥ at a > c·lam_J. So (i), (ii) and (iii) are 1.6(b), (c) and (d), with y ⊞ z = y ∗ z.
 - *μ and (iv).* Sequences of renamings act on words preserving the functional (8.1), hence on T (RealisationOfMatrixRankFunctionalsPartII §§4.2, 5.3) and on X by isometries fixing o (LatticeSystemsWithRealScalingAndPlaces §8.2); (iv) is LatticeSystemsWithRealScalingAndPlaces §12.4.
 - *(v).* The quantity a is a sum of values of the word functional at the row towers of 2.7, and 2.7(c) gives the uniform bound that lets the limit be computed; the limit is identified with the pairing through the local heights of LatticeSystemsWithRealScalingAndPlaces §13.5.
 - *(vi).* The grid form 6.2(a), applied to χ(U) = δ_ℚ(S₀ ∩ t⁻¹U, t) + deg U, whose supermodularity up to an error comes from 2.4 and 2.5, gives the box inequality at each J; divide by lam_J²·log u_J and pass to the limit with 6.4(a).
 
 The difficulty lies in fitting the ultraproduct, the realisation, the closure B and the limit cls together: (v) and (vi) need that the limits of the normalised degree defects are the pairings b of the place, which is the content of the realisation theorem and of the local-height formula.
 
-*Needs:* 2.7, 6.2, 6.4, 8.1; EntropyProfilesAndGaussianModelsPartII §6.3; ContinuousRankLatticesAndFiltrations §§11.4 and 11.5; ContinuousRankLatticesAndFiltrationsPartII §§6.2 and 6.3; LatticeSystemsWithRealScalingAndPlaces §§8.2, 11.4, 12.2, 12.4 and 13.5; RealisationOfMatrixRankFunctionalsPartII §§4.2 and 5.3.
+*Needs:* 1.6, 2.1, 2.3, 2.4, 2.7, 6.2, 6.4, 8.1; EntropyProfilesAndGaussianModelsPartII §6.3; ContinuousRankLatticesAndFiltrations §§11.4 and 11.5; LatticeSystemsWithRealScalingAndPlaces §§8.2, 11.4, 12.2, 12.4 and 13.5; RealisationOfMatrixRankFunctionalsPartII §§4.2 and 5.3.
 
 **Checks.**
 
@@ -957,11 +994,11 @@ Constant sequences, whose limit is const_0; the base word o and its shifts; sequ
 
 ### Dependencies
 
-8.1 uses 2.1–2.4, RealisationOfMatrixRankFunctionals §9.1 and Mathlib, and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check. 8.2 uses 2.7, 6.2, 6.4 and 8.1, EntropyProfilesAndGaussianModelsPartII §6.3, ContinuousRankLatticesAndFiltrations §§11.4 and 11.5, ContinuousRankLatticesAndFiltrationsPartII §§6.2 and 6.3, LatticeSystemsWithRealScalingAndPlaces §§8.2, 11.4, 12.2, 12.4 and 13.5, and RealisationOfMatrixRankFunctionalsPartII §§4.2 and 5.3.
+8.1 uses 2.1–2.4, RealisationOfMatrixRankFunctionals §9.1 and Mathlib, and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check. 8.2 uses 1.6, 2.1, 2.3, 2.4, 2.7, 6.2, 6.4 and 8.1, EntropyProfilesAndGaussianModelsPartII §6.3, ContinuousRankLatticesAndFiltrations §§11.4 and 11.5, LatticeSystemsWithRealScalingAndPlaces §§8.2, 11.4, 12.2, 12.4 and 13.5, and RealisationOfMatrixRankFunctionalsPartII §§4.2 and 5.3.
 
 ## Downstream consumers
 
-- HeightsOfFilteredBinaryForms and HeightsOfFilteredBinaryFormsPartII are planned to use the degree calculus (Layer 2, in particular 2.1, 2.3, 2.6 and 2.7), filtration heights and changes of integral structure (Layer 3), preimages (4.1, 4.2), the three estimates (5.2, 6.3, 6.4 and 7.4) and the asymptotic place (8.2). They assemble the three estimates, with seven estimates of their own, into ten estimates at a common constant.
+- HeightsOfFilteredBinaryForms and HeightsOfFilteredBinaryFormsPartII are planned to use the degree calculus (Layer 2, in particular 2.1, 2.3, 2.6 and 2.7), filtration heights and changes of integral structure (Layer 3), preimages (4.1, 4.2), the three estimates (5.2, 6.3, 6.4 and 7.4) and the asymptotic place (8.2). They are planned to assemble the three estimates, with seven estimates of their own, into ten estimates at a common constant.
 - PrimePowerFiltrationSystemsPartII is planned to use filtration heights (3.1).
 - RankDimensionComparisonAndPrimeVanishingPartIII is planned to use filtration heights and changed degrees (3.1, 3.3 and 3.4).
 - FrobeniusPrimeSumBoundsFromArithmeticGaussianGeometry and its Part II are planned to use filtration heights, fsg filtrations, changes of integral structure and the box-sum inequality (3.1, 3.3, 3.4, 6.3 and 6.4), and to apply the one-prime forms 3.2 and 6.4(a) at the places of a number field.
@@ -983,6 +1020,7 @@ Placed here, with their natural home elsewhere:
 - 1.3 belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 7.
 - 1.4 belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 2.
 - 1.5 belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 5.
+- 1.6 belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 6.
 - 5.1 is a lemma of real analysis on sums and integrals that no roadmap covers.
 
 Each is stated in a section of its own and uses no other section of this roadmap except Layer 1. The one-prime forms 3.2 and 6.4(a) are stated for every saturated realisation so that they can be cited at other places.
@@ -993,8 +1031,8 @@ Stated elsewhere and used here, not restated:
 - ArithmeticGaussianGeometriesPartII: systems read over a ring (1.1); the laws of image defects (3.2); residue data (4.1); arithmetic Gaussian geometries, equivariance at primes, constant invariant filtrations on the mixed alphabet and the product formula (5.1–5.3); Gaussian geometries and the action of 𝒢 on L² filtrations read on every coordinate alphabet (Conventions).
 - ArithmeticGaussianGeometries: saturated realisations and their calculus (2.1).
 - LatticeSystemsWithRealScalingAndPlaces: the Hadamard space of L² points, with the L² filtrations of a continuous rank lattice as an instance (2.2, 2.4), rank–nullity for nested subspaces (3.3), closed systems (4.1), actions (8.1, 8.2), least closed upper bounds (11.2), places, ev and b (11.4, 12.2–12.4), local heights (13.1–13.3, 13.5).
-- ContinuousRankLatticesAndFiltrations: the staircase identity (2.1), L² filtrations and their operations (3.2, 3.3), moments (4.3, 4.4), the distance (5.1), convolution (7.1, 7.2), integrated degrees (8.1), submodule systems (9.1–9.4), measured systems and rank (10.1–10.3), ultraproducts (11.4, 11.5).
-- ContinuousRankLatticesAndFiltrationsPartII: projections and fixed points in Hadamard spaces (2.1, 2.3), projections onto three sets (5.3), ultralimits (6.2, 6.3), convolution midpoints and the cone theorem (7.1, 7.2), maps of lattices and the actions they give on L² filtrations (8.2).
+- ContinuousRankLatticesAndFiltrations: continuous rank lattices, their completeness and directed meets (1.1, 1.3), the staircase identity (2.1), L² filtrations and their operations (3.1–3.3), joint rank measures and moments (4.2–4.4), the distance (5.1), convolution (7.1, 7.2), integrated degrees (8.1), submodule systems (9.1–9.4), measured systems and rank (10.1–10.3), ultraproducts (11.4, 11.5).
+- ContinuousRankLatticesAndFiltrationsPartII: projections and fixed points in Hadamard spaces (2.1, 2.3), projections onto three sets (5.3), convolution midpoints and the cone theorem (7.1, 7.2), maps of lattices and the actions they give on L² filtrations (8.2).
 - EntropyProfilesAndGaussianModels: alphabets (1.1), renamings (2.1, 2.2, 2.4), finitely supported filtrations (4.1, 4.3) and their norm (5.4), the closure conditions and the consequences of the Gaussian chain law (8.5, 10.3).
 - EntropyProfilesAndGaussianModelsPartII: the action of 𝒢 on filtrations and the Gaussian law of steps on the mixed alphabet (5.2, 5.3), the closed-system realisation of a shift-preorder functional (6.3).
 - RealisationOfMatrixRankFunctionals: shift-preorder functionals (9.1). RealisationOfMatrixRankFunctionalsPartII: actions from dense generation and symmetries of closed realisations (4.2, 5.3).
@@ -1066,23 +1104,23 @@ No pinned Tau Ceti declaration states a target here. Tau Ceti has no Arakelov de
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrations
 
+- 1.1, 1.3: continuous rank lattices, the strictness of val, their completeness and val on directed and codirected families; used in 1.6.
 - 2.1: the staircase identity; used in 1.1.
-- 3.2, 3.3: constants, one-step filtrations, shifts, dilations, truncations and discretisations; used in Layers 1, 3 and 5.
-- 4.3, 4.4, 5.1: rank measures, moments and the distance; used in Layers 1 and 7.
+- 3.1, 3.2, 3.3: L² filtrations, constants, one-step filtrations, shifts, dilations, truncations and discretisations; used in Layers 1, 3 and 5.
+- 4.2, 4.3, 4.4, 5.1: joint rank measures and their uniqueness, moments and the distance; used in Layers 1 and 7.
 - 7.1, 7.2: convolution and its laws; used in Layers 1 and 6.
 - 8.1: layer-cake formulas, ID_deg; used in 2.7 and 3.1.
 - 9.1, 9.2, 9.4, 10.1, 10.2, 10.3: submodule systems, measured systems, rank and Sub(1) as a continuous rank lattice; used throughout.
-- 11.4, 11.5: ultraproducts; used in 8.2.
-- Sections this roadmap adds for it: 1.1, the grid lemma, and 1.2, grid filtrations. They are stated here, in sections of their own, and belong with its Layers 8 and 3 and 7.
+- 11.4, 11.5: ultraproducts; used in 1.6 and 8.2.
+- Two statements of Layer 1 above belong with it and are stated in this roadmap, in sections of their own: the grid lemma, with its Layer 8, and grid filtrations, with its Layers 3 and 7.
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrationsPartII
 
 - 2.1, 2.3: projections onto directed families of convex sets and fixed points near an orbit; used in 7.1.
 - 5.3: projections onto three sets, d(y, C)² ≤ d(y, A)² + d(y, B)² when C contains the projection of B onto A; used in 1.5.
-- 6.2, 6.3: ultralimits of rescaled spaces and of cones; used in 8.2.
 - 7.1, 7.2: convolution midpoints, the CN inequality and the cone theorem; used in the Conventions and 1.3.
 - 8.2: maps of lattices; by (d), the action of 𝒢 on L² filtrations by isometries on every coordinate alphabet; used in the Conventions and Layers 3 and 7.
-- Sections this roadmap adds for it: 1.3, halving a convolution, 1.4, near-maximisers, and 1.5, compatible projections. They are stated here, in sections of their own, and belong with its Layers 7, 2 and 5.
+- Four statements of Layer 1 above belong with it and are stated in this roadmap, in sections of their own: halving a convolution, with its Layer 7; near-maximisers, with its Layer 2; compatible projections, with its Layer 5; and limits of bounded filtrations in an ultraproduct, with its Layer 6.
 
 ### From TauCetiRoadmap.EntropyProfilesAndGaussianModels
 

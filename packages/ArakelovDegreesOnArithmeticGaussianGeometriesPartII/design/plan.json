@@ -1581,6 +1581,18 @@
    "needs": "d(p, P_K p) <= d(p, q) + d(q, P_K q), and the sum bound for m sets of a family with P_(K(I))(K(J)) inside K(I inter J), from the two-set bound of ContinuousRankLatticesAndFiltrationsPartII 5.3.",
    "supplier": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII",
    "section": "1.5 (a section of its own; belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 5: Three inequalities)"
+  },
+  {
+   "slug": "limits-of-bounded-filtrations-in-ultraproducts",
+   "title": "Limits of bounded filtrations in an ultraproduct of continuous rank lattices",
+   "neededBy": [
+    "1.6",
+    "8.2"
+   ],
+   "detail": "ContinuousRankLatticesAndFiltrations 11.4 forms the ultraproduct of continuous rank lattices, and ContinuousRankLatticesAndFiltrationsPartII 6.2 and 6.3 the ultralimit of the cones of filtrations; neither identifies a limit of rescaled filtrations bounded at a common radius with an L2 filtration of the ultraproduct, nor passes pairings, first moments, convolutions and distances to that limit, and the scope of ContinuousRankLatticesAndFiltrationsPartII names this comparison as stated by neither. Both are still in pull requests, so the statement is made here as 1.6, a section of its own.",
+   "needs": "For families of L2 filtrations bounded at the scales lam_J with radius c in continuous rank lattices of bounded total rank: the levelwise limit cls y in the ultraproduct is an L2 filtration, and pairings, first moments, convolutions and distances after dilation pass to the limit.",
+   "supplier": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII",
+   "section": "1.6 (a section of its own; belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 6: Products, rescaling and ultralimits)"
   }
  ]
 }
