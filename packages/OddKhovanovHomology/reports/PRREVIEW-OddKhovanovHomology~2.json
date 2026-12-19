@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OddKhovanovHomology~2",
+  "head": "ce43b34211e17ca9467b1d06f0a4db2713f5d331",
+  "pr": 7187,
+  "folder": "OddKhovanovHomology",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. All six findings and eight lesser remarks of the previous review are repaired at this head. Seeded sample of 15 sections checked with computed values; about 40 source locators read in the cached arXiv texts (Ozsvath-Szabo, Naisse-Vaz, Migdail-Wehrli, Ozsvath-Rasmussen-Szabo, Putyra, Manolescu-Ozsvath); supplier sections read on main in KhovanovHomology, HeegaardFloer, GeometricTopology; 36 Tau Ceti names found at the pin. Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of the 8 theorems. Dependency check: 47 roadmaps, 154 edges, 0 problems. Automatic checks all passed. One small correction (graded non-isomorphism in 6.3). For the humans: Layer 7 rests on a preprint without a journal reference.",
+  "text": "a1dbce1635d45f4f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ce43b34211e17ca9467b1d06f0a4db2713f5d331",
+   "head": "ee2367ee4c8687a04eb6f38d44644b900a5a9290",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "OddKhovanovHomology"
+   ],
+   "corrections": true
+  }
+ }
+}
