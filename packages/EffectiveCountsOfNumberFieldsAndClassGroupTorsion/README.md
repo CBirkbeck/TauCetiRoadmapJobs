@@ -26,7 +26,7 @@ The layers below are in build order.
 ## Conventions
 
 - **Fields.** A is an algebraically closed field of characteristic 0 and γ ranges over Aut(A/ℚ). An embedded field is an intermediate field ℚ ⊆ K ⊆ A of finite degree [K:ℚ] (ArithmeticStatisticsPartI §0.7); it is a number field, and two distinct conjugate subfields of A are two embedded fields. Hom(K, A) is the set of ℚ-algebra embeddings of K in A. disc K ∈ ℤ is Mathlib's `NumberField.discr`, nonzero, with disc ℚ = 1 (Mathlib `Rat.numberField_discr`). The case A = AlgebraicClosure ℚ is the one the continuation counts in.
-- **Class-group torsion.** For a number field K and l ≥ 1, #Cl(K)[l] is h_l(K) = #{c ∈ Cl(K) : c^l = 1} of ArithmeticStatisticsPartIV §3.1, with 1 ≤ h_l(K) and h₁(K) = 1. The continuation bounds it; no section here restates it.
+- **Class-group torsion.** For a number field K and l ≥ 1, #Cl(K)[l] is h_l(K) = #{c ∈ Cl(K) : c^l = 1} of ArithmeticStatisticsPartIV §3.1, with 1 ≤ h_l(K) and h₁(K) = 1. No section here uses it: it names the class-group torsion of the title, which the continuation bounds.
 - **Counts.** "U has at most y elements", for a real y, means that U is finite and #U ≤ y. This holds if and only if every finite subset of U has at most y elements.
 - **Numbers.** log is the natural logarithm, with Mathlib's values log 0 = 0 and log x = log abs(x) (`Real.log_zero`, `Real.log_abs`); e^x = exp(x). For real x ≥ 0, x^y is the real power. T₀(x) = x and T_(k+1)(x) = 2^(T_k(x)) for naturals k and x, Tau Ceti's `Nat.tower` at k and x; powers associate to the right, so 2^2^x = 2^(2^x).
 - **Heights.** h is Mathlib's absolute logarithmic height `NumberField.absLogHeight₁`, which is at least 0 (Tau Ceti `NumberField.zero_le_absLogHeight₁`). On ℚ it is Mathlib's height of the field ℚ (Tau Ceti `NumberField.absLogHeight₁_ratCast`), so h(a/b) = log max(abs(a), b) for a/b in lowest terms (Mathlib `Rat.logHeight₁_eq_log_max`), and h(y − z) ≤ h(y) + h(z) + log 2 for rationals y, z (Mathlib `Height.logHeight₁_sub_le`, the total weight of ℚ being 1 by `NumberField.totalWeight_eq_finrank`). Witness: h(12) = log 12, h(−3/4) = log 4.
@@ -76,16 +76,16 @@ For m ∈ ℕ, a number field K is *unramified outside m* if for every prime num
 Prove:
 
 - (i) For m ≥ 1, K is unramified outside m if and only if every prime dividing disc K divides m. Every K is unramified outside abs(disc K), and every K is unramified outside 0. If m divides m′, a field unramified outside m is unramified outside m′. Isomorphic number fields are unramified outside the same integers.
-- (ii) U(d, m) grows with d, and with m along divisibility. U(0, m) is empty and U(1, m) = {ℚ}. For d ≥ 1, U(d, 1) = {ℚ}. For m ≥ 1, U(d, m) is finite.
-- (iii) B(d, l, n) = A(d·l + 1, n), A(d, n) increases with d and with n, and A(d, 0) = T₄(1) = 65536 for every d.
+- (ii) U(d, m) ⊆ U(d′, m′) when d ≤ d′ and m divides m′. U(0, m) is empty and U(1, m) = {ℚ}. For d ≥ 1, U(d, 1) = {ℚ}. For m ≥ 1, U(d, m) is finite.
+- (iii) B(d, l, n) = A(d·l + 1, n), A(d, n) is nondecreasing in d and in n, and A(d, 0) = T₄(1) = 65536 for every d.
 
 (LSABC26: Lib/NumberField/Discriminant/FieldCounts.lean, NumberField.unramifiedOutside; Lib/NumberField/Discriminant/Bounds.lean, NumberField.IsUnramifiedOutside; Statements.lean, the constants of the five statements on number fields.)
 
 Route.
 
 - (i) For a prime p, p ∤ disc K if and only if (p) is unramified in 𝓞_K (Mathlib `NumberField.not_dvd_discr_iff_isUnramifiedIn`). For m ≥ 1 this gives the criterion; abs(disc K) ≥ 1 (Mathlib `NumberField.discr_ne_zero`) is divisible by every prime dividing disc K. For m = 0 every prime divides m and the condition is empty. Divisibility m ∣ m′ shrinks the set of primes not dividing the modulus. Isomorphic fields have equal discriminants (Mathlib `NumberField.discr_eq_discr_of_algEquiv`).
-- (ii) Monotonicity is (i). Every embedded field has degree at least 1, and the only one of degree 1 is ℚ, which is unramified outside every m since disc ℚ = 1. A number field other than ℚ has a ramified prime p (Mathlib `NumberField.exists_not_isUnramifiedIn`), and p does not divide 1; so U(d, 1) = {ℚ}. Finiteness for m ≥ 1: Hermite's theorem of ArithmeticGaloisDuality §R02.3.1, in the form Tau Ceti proves for the intermediate fields of an arbitrary extension Ω of a number field (`TauCeti.RestrictedRamification.finite_unramifiedOutside_of_finrank_le`), applied with the base ℚ, Ω = A, the degree bound d and the set S of primes of 𝓞_ℚ that lie over the primes dividing m, which is finite as m ≥ 1. The primes of 𝓞_ℚ are those of ℤ under Mathlib's `Rat.ringOfIntegersEquiv`, and unramifiedness at a prime of 𝓞_ℚ is unramifiedness at the corresponding prime number, so the finite set that theorem gives is U(d, m).
-- (iii) (d·l + 1) + 40 = d·l + 41. The inner power increases with d and n, and the tower is monotone (Tau Ceti `Nat.monotone_tower`). For n = 0 the inner power is 1, and T₄(1) = 2^16.
+- (ii) Monotonicity in m is (i), and in d it is the definition. Every embedded field has degree at least 1, and the only one of degree 1 is ℚ, which is unramified outside every m since disc ℚ = 1. A number field other than ℚ has a ramified prime p (Mathlib `NumberField.exists_not_isUnramifiedIn`), and p does not divide 1; so U(d, 1) = {ℚ}. Finiteness for m ≥ 1: Hermite's theorem of ArithmeticGaloisDuality §R02.3.1, in the form Tau Ceti proves for the intermediate fields of an arbitrary extension Ω of a number field (`TauCeti.RestrictedRamification.finite_unramifiedOutside_of_finrank_le`), applied with the base ℚ, Ω = A, the degree bound d and the set S of primes of 𝓞_ℚ that lie over the primes dividing m, which is finite as m ≥ 1. The primes of 𝓞_ℚ are those of ℤ under Mathlib's `Rat.ringOfIntegersEquiv`, and unramifiedness at a prime of 𝓞_ℚ is unramifiedness at the corresponding prime number, so the finite set that theorem gives is U(d, m).
+- (iii) (d·l + 1) + 40 = d·l + 41. The inner power is nondecreasing in d and in n, and the tower is monotone (Tau Ceti `Nat.monotone_tower`). For n = 0 the inner power is 1, and T₄(1) = 2^16.
 
 *Needs:* ArithmeticStatisticsPartI §0.7 and ArithmeticGaloisDuality §R02.3.1; Mathlib `Algebra.IsUnramifiedIn`, `Rat.ringOfIntegersEquiv`, `NumberField.not_dvd_discr_iff_isUnramifiedIn`, `NumberField.discr_ne_zero`, `NumberField.discr_eq_discr_of_algEquiv`, `Rat.numberField_discr`, `NumberField.exists_not_isUnramifiedIn`; Tau Ceti `TauCeti.RestrictedRamification.finite_unramifiedOutside_of_finrank_le`, `Nat.tower`, `Nat.monotone_tower`.
 
@@ -403,7 +403,7 @@ Route.
 
 Lean: `ShortTangentStatement`.
 
-*Needs:* §§2.3, 2.4 and 2.6; Mathlib `NumberField.house`, `NumberField.discr`, `NumberField.discr_ne_zero`, `Rat.numberField_discr`, `NumberField.absLogHeight₁`.
+*Needs:* §§2.3, 2.4 and 2.6; Mathlib `NumberField.house`, `NumberField.discr`, `NumberField.discr_ne_zero`, `Rat.numberField_discr`, `Real.log_one`, `NumberField.absLogHeight₁`.
 
 **Checks.**
 
@@ -432,7 +432,7 @@ Route. Let k ≥ 1, the case k = 0 being vacuous.
 - If U had a finite subset V with #V > #S·κ, then P would vanish on V^k while its degree in each variable is less than #V, so P = 0 (Mathlib `MvPolynomial.eq_zero_of_eval_zero_at_prod_finset`), which is false. So U has at most #S·κ elements.
 - Finally #S·κ ≤ exp(T·(2H + log 3))·κ, and κ < T ≤ e^(T·H) and log 3 < 2H give #S·κ ≤ exp(5·T·H) ≤ exp(49·T·H).
 
-This route is this roadmap's; it gives the constant 5, and the statement keeps the source's 49, which is what Layer 6 uses.
+The route is the source's, except that the polynomials are counted directly over ℚ instead of by the source's Northcott bound; this gives the constant 5, and the statement keeps the source's 49, which is what Layer 6 uses.
 
 Lean: `finite_and_ncard_le_of_small_hypersurfaces`.
 
@@ -443,14 +443,15 @@ Lean: `finite_and_ncard_le_of_small_hypersurfaces`.
 - κ = 0 and k ≥ 1: a relation of degree 0 is a nonzero constant, which vanishes nowhere, so the hypothesis forces U = ∅ (a member u of U would give the tuple (u, …, u) without a relation), in agreement with the bound #S·κ = 0 of the route.
 - k = κ = 1: each t ∈ U is a zero of a·X + b with h(a), h(b) ≤ H, so U consists of rationals of height at most 2H, at most 3e^(4H) of them, within exp(98H).
 - For k = 0 the hypothesis never holds, whatever U is: the only point of U⁰ is the empty tuple, which has no relation (2.4). So the theorem says nothing at k = 0, and the bound exp(49·H) is not tested there; reading a relation as allowed to be the zero polynomial would make the hypothesis hold for every U and the statement false.
+- The hypothesis H ≥ 1 cannot be weakened to H ≥ 0, nor to H > 0. Take k = κ = 1 and 0 ≤ H < log 2: the only nonzero rationals of height at most H are 1 and −1, so U = {0, 1, −1} satisfies the hypothesis through X, X − 1 and X + 1. It has 3 elements, more than exp(98H), which is 1 at H = 0 and e^0.98 ≈ 2.66 at H = 1/100.
 
 ### 4.2 (b) Classes of nearly equal real numbers
 
 For reals R ≥ 1 and Y ≥ 1 there is a map f : ℝ → {−1, 0, 1} × ℤ that takes at most 18·Y·R values on the set of r with abs(log r) ≤ Y, and such that f(r) = f(s) implies R·abs(r − s) ≤ abs(r). (LSABC26: Lib/Combinatorics/CardBound.lean, Real.exists_classes_mul_abs_sub_le.)
 
-Route. Put f(r) = (sign r, ⌊2R·log r⌋). For abs(log r) ≤ Y the integer part lies in [−2RY − 1, 2RY], so f takes at most 2·(4RY + 2) + 1 ≤ 13RY ≤ 18RY values there, including (0, 0) at r = 0 (log 0 = 0). If f(r) = f(s) and r ≠ 0, then r and s have the same sign and abs(log abs(r) − log abs(s)) < 1/(2R), so abs(r − s) = abs(abs(r) − abs(s)) ≤ abs(r)·(e^(1/(2R)) − 1) ≤ abs(r)/R, as e^y − 1 ≤ 2y for 0 ≤ y ≤ 1/2. If r = 0, then s = 0.
+Route. Put f(r) = (sign r, ⌊2R·log r⌋). For abs(log r) ≤ Y the integer part lies in [−2RY − 1, 2RY], so f takes at most 2·(4RY + 2) + 1 ≤ 13RY ≤ 18RY values there, including (0, 0) at r = 0 (log 0 = 0). If f(r) = f(s) and r ≠ 0, then r and s have the same sign and abs(log abs(r) − log abs(s)) < 1/(2R), so abs(r − s) = abs(abs(r) − abs(s)) ≤ abs(r)·(e^(1/(2R)) − 1) ≤ abs(r)/R, as e^y − 1 ≤ 2y for 0 ≤ y ≤ 1/2 (Mathlib `Real.abs_exp_sub_one_le`). If r = 0, then s = 0.
 
-*Needs:* Mathlib `Real.log`, `Real.add_one_le_exp`, `Int.floor`, `SignType.sign`.
+*Needs:* Mathlib `Real.log`, `Real.log_zero`, `Real.log_abs`, `Real.add_one_le_exp`, `Real.abs_exp_sub_one_le`, `Int.floor`, `SignType.sign`.
 
 **Checks.**
 
@@ -473,7 +474,7 @@ Throughout this layer σ is a growth scale (2.9) and s ∈ ℕ. Both theorems as
 
 Assume 𝒮. Let x ∈ ℚ^ι with #ι ≤ σ(s), let L be a real number with h(x_l) ≤ σ(s)·L for every l, and let κ and Q be naturals with κ ≥ T₂(σ(s+8)), Q ≥ 2 and Q^κ ≤ L. Let j : τ → ι be injective such that (x_(j(t)))_(t∈τ) has no relation of degree κ and height L/Q, and let c : α → ι be a map and b ∈ ℕ with h(x_(c(a))) ≤ b·L for every a and #α·(2b + 1) + 2 < #τ. Then some w ≠ 0 is a slow log tangent vector for (σ(s), ∅, (−L)_l) at x with w_(c(a)) = 0 for every a; in particular abs(w_l) ≤ e^L·abs(x_l) for every l. (LSABC26: New/Corollaries/FieldCount/RigidPoints.lean, FieldCount.exists_isSlowLogTangent_of_not_hasBoundedHeightRelation.)
 
-Route. The application of 𝒮 is the source's; the rest is this roadmap's pigeonhole argument, in place of the source's lemma on short vectors with prescribed zeros for adelic norms.
+Route. The steps are the source's: 𝒮 gives a short family, a nonzero combination of its quotients that is small at infinity vanishes at the fixed coordinates, and multiplying it by x gives the tangent vector. The vanishing combination is found here by a direct pigeonhole argument, in place of the source's lemma on short vectors with prescribed zeros for adelic norms.
 
 - Apply 𝒮 with F = ℚ, C = ∅, λ = 0, B = g = r = σ(s), the given κ and Q, and ℓ = L. Hypotheses 1, 2 and 5 are assumptions; 3 holds as σ(s) ≤ 2^(2^(σ(s))); 4 holds as (8σ(s))^20·(σ(s) + 1) ≤ σ(s + 8) (2.9) and the tower is monotone; 6 reads Q^κ ≤ σ(s)·L by 3.1(c), which follows from Q^κ ≤ L. Alternative (i) is excluded, so 𝒯 = 𝒯_(σ(s))(x) has a short family (u_t, ℓ_t)_(t∈τ) at x of total length L.
 - Put n = #τ ≥ 3 and ξ_t = u_t/x. Then ξ_t ∈ Λ_x, abs(ξ_(t,l)) ≤ e^(ℓ_t) for every l, and u_t = ξ_t·x coordinatewise, as u_(t,l) = 0 where x_l = 0 (2.3(ii)).
@@ -612,7 +613,7 @@ It does not plan the proof of 𝒮, which in the source occupies its Witt-vanish
 - Primes and valuations: `IsDedekindDomain.HeightOneSpectrum`, `IsDedekindDomain.HeightOneSpectrum.valuation` with `WithZero.log` (the exponent of a value of the valuation, 0 at 0), `ringChar` (the residue characteristic), `Ideal.ramificationIdx` (the ramification index of a prime over ℤ), `Ideal.inertiaDeg` (the residue degree) with `Ideal.natAbs_pow_inertiaDeg` (the norm of a prime above p is p to the residue degree), `NumberField.FinitePlace.mk` with `NumberField.FinitePlace.mk_apply` and `NumberField.FinitePlace.norm_embedding` (the finite place of a prime takes x to N(𝔭)^(−ord_𝔭(x))), `IsDedekindDomain.HeightOneSpectrum.adicAbv` (an absolute value for every base greater than 1), `IsDedekindDomain.HeightOneSpectrum.mem_integers_of_valuation_le_one`, `Ideal.ramificationIdx_tower`, `padicNorm`, `IsNonarchimedean`.
 - Heights: `NumberField.absLogHeight₁` (defined on every field of characteristic 0), `Rat.logHeight₁_eq_log_max`, `Height.logHeight₁_sub_le`, `NumberField.totalWeight_eq_finrank`.
 - Polynomials: `MvPolynomial`, `MvPolynomial.totalDegree`, `MvPolynomial.pderiv`, `MvPolynomial.aeval`, `MvPolynomial.eq_zero_of_eval_zero_at_prod_finset` (a polynomial over a domain whose degree in each variable is less than the size of a finite set vanishes if it vanishes on the product grid).
-- Analysis: `Real.log` with `Real.log_zero` and `Real.log_abs`, `Real.add_one_le_exp`, `Int.floor`, `SignType.sign`, `LinearIndependent`.
+- Analysis: `Real.log` with `Real.log_zero`, `Real.log_one` and `Real.log_abs`, `Real.add_one_le_exp`, `Real.abs_exp_sub_one_le` (abs(e^y − 1) ≤ 2·abs(y) for abs(y) ≤ 1), `Int.floor`, `SignType.sign`, `LinearIndependent`.
 
 ### From Tau Ceti
 
@@ -629,7 +630,7 @@ It does not plan the proof of 𝒮, which in the source occupies its Witt-vanish
 
 ### From TauCetiRoadmap.ArithmeticStatisticsPartIV
 
-- §3.1, *Torsion count of class groups*: h_m(K) = #{c ∈ Cl(K) : c^m = 1} for a number field K and m ≥ 1, with 1 ≤ h_m(K) and h₁(K) = 1, invariant under isomorphism. Used in the conventions, for the continuation.
+- §3.1, *Torsion count of class groups*: h_m(K) = #{c ∈ Cl(K) : c^m = 1} for a number field K and m ≥ 1, with 1 ≤ h_m(K) and h₁(K) = 1, invariant under isomorphism. Used only in the conventions, to name the class-group torsion of the title; no section here needs it.
 
 ### From TauCetiRoadmap.ArithmeticStatisticsPartV
 
