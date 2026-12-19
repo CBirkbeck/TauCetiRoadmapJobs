@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ProfiniteCohomology~24",
+  "head": "9bb12c34aad151406e89060d2c4c75f6f55f27d2",
+  "pr": 7247,
+  "folder": "ProfiniteCohomology",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 78 changed lines since c41578b. Layer 14 (14.1-14.3), its scope entry and overview sentence read in full; every statement and Check recomputed (R01: cd_p of a free product false for a general class at supremum 0, witness Z/2 * Z/2 profinite at p = 3; R02: ProfiniteProPGroups, a consumer, cited as supplier); three supplier citations resolved; consumers' uses read in StableSetsOfPrimes and ArithmeticGaloisDuality; no sampled section falls in the change; NSW locators not verifiable (uncertified). Automatic checks all passed; depcheck 0 problems, sections 0 findings; Suggested.lean elaborates with sorry the only warning. Previous review was of another pull request: its C01 carried as an untouched-text remark.",
+  "text": "9f9591fec8ff0b18",
+  "supplier_gaps": "add"
+ }
+}
