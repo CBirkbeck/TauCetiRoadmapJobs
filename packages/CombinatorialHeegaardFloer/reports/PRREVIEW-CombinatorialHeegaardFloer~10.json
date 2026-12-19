@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CombinatorialHeegaardFloer~10",
+  "head": "4fca7de2ae433383c8cf795b1942e7a57a165b7a",
+  "pr": 7156,
+  "folder": "CombinatorialHeegaardFloer",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 57 changed lines since cd2ae56. Checked: the four repaired small corrections (the In Tau Ceti line of 3.7 against the two pinned Tau Ceti theorems, the citation of GeometricTopology 6.1 and 6.6 at this head, the knot hypothesis of the positive-braid formula, the Suggested.lean docstring); the pull request's title and description against the head (no contradiction, nothing left unstated); adversarial rows with computed values for the five changed statements; the supplier citation table. Of the seeded sample only 3.10 falls in a changed passage and the change touches none of its locators; no source text was reopened. Automatic checks all pass; dependency check 0 problems, no UPWARD or CYCLE; Suggested.lean elaborates with four sorry warnings only. One small correction and three format notes carried over, all on untouched text.",
+  "text": "0fa59fc096b86a98",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4fca7de2ae433383c8cf795b1942e7a57a165b7a",
+   "head": "8d92bbad12e9de79fff3c0a960aa1d7806f12f18",
+   "findings": 1,
+   "lines": 23,
+   "folders": [
+    "CombinatorialHeegaardFloer"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "1dfa16b7bf84f010",
+   "to": "0fa59fc096b86a98"
+  }
+ }
+}
