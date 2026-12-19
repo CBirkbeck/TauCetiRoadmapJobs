@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GaloisCharacterizationOfPadicallyClosedFields~1",
+  "head": "0e9618fa0183e5eca7241005ad87db7fd8c9df7f",
+  "pr": 7245,
+  "folder": "GaloisCharacterizationOfPadicallyClosedFields",
+  "date": "2026-12-19",
+  "findings": 8,
+  "blocking": 8,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Scope check passed (mainstream; Crelle 465 and manuscripta math. 87 venues verified on EuDML records). Full review. Sample: all 15 seeded targets; those resting on Gitin-Koenigsmann-Stock (arXiv:2602.08095v2) were read at their locators (61 locators); Koenigsmann 1995/1995b, Efrat 1995, Jarden-Ritter, Neukirch, Arason-Elman-Jacob and Ware could not be read (paywalled or record page only) and are listed under Not verifiable, their statements checked by computation only. 18 supplier citations resolved against the suppliers on main; 2 do not state what is used. Dependency check: 0 problems. Suggested.lean elaborates with sorry warnings only; two probe files (one-term proof of isSmall_absoluteGaloisGroup_padic from pinned Tau Ceti; F. K. Schmidt statable with Mathlib's ValuationSubring order). The TeX-syntax scanner hits were set aside as false positives (code spans wrapping a line break); the pull-request-number hit is a format note.",
+  "text": "9e9bd5dd19cd244e",
+  "supplier_gaps": "add"
+ }
+}
