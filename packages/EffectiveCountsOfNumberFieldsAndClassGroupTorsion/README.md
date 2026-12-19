@@ -35,7 +35,7 @@ The layers below are in build order.
 - **Names.** A *rigid point* here is a rational point with no small first-order deformation (2.7), not a classical point of a rigid analytic space. The *index* of an automorphism (1.1) is Malle's index, not the index of a subgroup. *Size*, *short* and *slow* have the meanings given in 2.2, 2.6 and 2.7.
 - **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of other roadmaps and earlier sections of this one. The one statement of the roadmap without a route is the proposition 𝒮 of 3.1, which is stated as a definition: the theorems of Layers 5 and 6 assume it, and say so in their statements. The source proves 𝒮 by its Witt-vanishing argument; this roadmap plans no proof of it.
 - **Generality.** Layer 1 holds for every algebraically closed A of characteristic 0. Layer 2 holds over every number field, except that slow vectors and rigid points (2.7) are defined over ℚ, where they are counted. 𝒮 quantifies over every number field. Layers 5 and 6 hold for every growth scale; σ_X is one, and the forms for σ_X are Checks.
-- **Lettered statements.** Within each layer the principal subjects carry the letters (a), (b), … in order, and each letter stands in the heading of the section that treats it, so 1(c) is 1.2 and 2(h) is 2.8; item (b) of Layer 1, class-group torsion, is the convention above. Sections without a letter, such as 2.9, are added next to the lettered ones. The items of 2.8 are numbered (i)–(v), so 2.8(v) is a tower inequality.
+- **Lettered statements.** Within each layer the principal subjects carry the letters (a), (b), … in order, and each letter stands in the heading of the section that treats it, so 1(c) is 1.2 and 2(h) is 2.8; item (b) of Layer 1, class-group torsion, is the convention above. Sections without a letter, such as 2.9, are added next to the lettered ones. The items of 2.8 are numbered (i)–(v), so 2.8(v) is a tower inequality. The four properties of 3.1 are the one exception: they carry the letters (a)–(d), because (i) and (ii) there name the two alternatives of 𝒮, so 3.1(c) is the value 1 of the bracket at F = ℚ and λ = 0.
 - **Formal statements.** `Suggested.lean` states the short-tangent statement as the proposition `ShortTangentStatement` (3.1) and the two headline theorems `finite_and_ncard_le_of_small_hypersurfaces` (4.1) and `finite_and_ncard_rigidPoints_le` (6.3), with the definitions of 2.1–2.7 and 2.9 that these statements need. It quantifies over number fields and finite index sets in the lowest universe, which loses nothing, since every number field and every finite set is isomorphic to one there. The other targets, their API and the Checks are stated in this README only.
 - **Sources.** LSABC26 is a Lean development at a fixed commit. It is cited by the path of a file below its folder src/ (Statements.lean at its root) and the name of a declaration in that file. Its definitions are hand-made and it has not been refereed; it is cited for definitions, statements and proof routes, and the statements here are self-contained.
 
@@ -272,7 +272,7 @@ Lean: `IsShortAt` and `HasShortFamily`.
 
 **Checks.**
 
-- If no coordinate of x vanishes, the vectors x_l·e_l, with (e_l) the standard basis of F^ι, form a short family of F^ι indexed by ι, of total length 0: each quotient is the basis vector e_l, of norm at most 1 at every prime and 1 at infinity.
+- If no coordinate of x vanishes, the vectors x_l·b_l, with (b_l) the standard basis of F^ι, form a short family of F^ι indexed by ι, of total length 0: each quotient is the basis vector b_l, of norm at most 1 at every prime and 1 at infinity.
 - At x = 12 ∈ ℚ¹ with T = 𝒯₃(12) = ℚ, the vector u = 4 is short of log length −log 3 (u/x = 1/3 ∈ Λ_12), and T has a short family indexed by one point of total length ℓ if and only if ℓ ≥ −log 3. Negative lengths occur.
 
 ### 2.7 (g) Slow log tangent vectors and rigid points
@@ -504,7 +504,7 @@ Route. The source's.
 - Every member of C is a coordinate of y_0, since y_0 is rigid. So 2.7(iii), applied to w with the coordinates (0, l) at rest and the map l ↦ (j, l), makes the vector v_j = (v_(j,l))_l tangent to the relations of size g over C at y_j, with v_j/y_j ∈ Λ_(y_j); with the box just shown, v_j is a slow log tangent vector for (g, C, η) at the rigid point y_j.
 - Hence v_j = 0 for every j, so w vanishes at every coordinate: a contradiction.
 
-*Needs:* §§2.3, 2.4, 2.7, 2.9 and 5.1; Mathlib `Height.logHeight₁_sub_le`; Tau Ceti `Nat.tower`.
+*Needs:* §§2.3, 2.4, 2.7, 2.9 and 5.1; Mathlib `Height.logHeight₁_sub_le`, `NumberField.totalWeight_eq_finrank`; Tau Ceti `NumberField.absLogHeight₁_ratCast`, `Nat.tower`.
 
 **Checks.**
 
