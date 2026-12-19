@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyCompactAbelianGroups~5",
+  "head": "f3055c9ad88336dcbe2739e86b4bcdb95d2adae8",
+  "pr": 7210,
+  "folder": "LocallyCompactAbelianGroups",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since e29f8b0: the scope sentence (README lines 1544-1547) checked against LocallyCompactGroupsAndGleasonYamabe §§2.3, 3.4, 4.1 and its scope section at this head, and against §2.5 here; continuous_subtypeVal opened at the Mathlib pin; previous C01 and N01 repaired, C02 (untouched §0.4, missing In Tau Ceti line) carried as a small correction; title and description read against the head and the diff from the base, no contradiction; depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with 63 sorry warnings only; automatic checks all passed; no sampled target lies in a changed passage.",
+  "text": "0ef83915ea847bc6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "f3055c9ad88336dcbe2739e86b4bcdb95d2adae8",
+   "head": "98635dcf55203e88b34294fdc02a5c147a716f09",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "LocallyCompactAbelianGroups"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "aba2d16491481af0",
+   "to": "0ef83915ea847bc6"
+  }
+ }
+}
