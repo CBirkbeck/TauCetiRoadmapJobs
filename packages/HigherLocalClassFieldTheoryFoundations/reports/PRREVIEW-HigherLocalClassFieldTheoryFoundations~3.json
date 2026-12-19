@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HigherLocalClassFieldTheoryFoundations~3",
+  "head": "4936ba926769064807457a85bc6057effec484da",
+  "pr": 1813,
+  "folder": "HigherLocalClassFieldTheoryFoundations",
+  "date": "2026-12-19",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Sample 0.1-0.6, 1.1, 1.2, 2.1-2.3 checked against Zhukov, Fesenko (sections 6, 10), Nakamura and Bloch-Kato; Kato 1980/1982 and Serre not readable. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with sorry warnings only; 18 supplier citations resolved. R01: rho_m does not kill the second summand for p not dividing m. R02: false p-th power congruence in 2.1. R03: finite-extension and K_{n+1}/p nonvanishing headlines statable at the pins but absent.",
+  "text": "159014eec97a7704",
+  "supplier_gaps": "add"
+ }
+}
