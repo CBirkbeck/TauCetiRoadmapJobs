@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-K2SymbolsBrauerPartII~21",
+  "head": "1580e819c17e06732139d95bd8d40a38ad7d1229",
+  "pr": 7211,
+  "folder": "K2SymbolsBrauerPartII",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 38 changed lines since f50dae0. Checked the eleven changed passages (overview, §2.4 route and Needs, Layer 2 Dependencies, Needs of §§5.0b, 5.0c, 5.1, 5.2, two paragraphs of §5.2, scope paragraph, Tau Ceti / KTheoryFiniteLocalFields / SeveriBrauerVarietiesAndMerkurjevSuslin contracts); the sampled targets falling in them (2.4, 5.0b, 5.0c); TauCeti.ClassFieldTheory.brauerGroupEquivBr_brauerClass and its definitions opened at the pin; 15 cross-roadmap citations resolved; Weibel III.6.9.2 and 6.10.4, Milne III.4 Steps 1-2, Tate 3.5 and 5.1 read at their locators; record unchanged (5 layers, no id removed). Previous R02, C01, C02, N01 repaired; R01 deferred as D01, which stands; C04 is untouched text. Automatic checks all passed; depcheck 0 problems, sections 0 findings; Suggested.lean elaborates with five sorry warnings only. Two small corrections (description's list of cited sections; untouched-text record lines), none blocking.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The change makes K2SymbolsBrauerPartII and SeveriBrauerVarietiesAndMerkurjevSuslin supply each other, so no merge order can place both",
+    "where": "SeveriBrauerVarietiesAndMerkurjevSuslin: replace its citations of K2SymbolsBrauerPartII by pinned Tau Ceti declarations",
+    "raised": "PRREVIEW-K2SymbolsBrauerPartII~20"
+   }
+  ],
+  "text": "4b91deb0b1a1299b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1580e819c17e06732139d95bd8d40a38ad7d1229",
+   "head": "1580e819c17e06732139d95bd8d40a38ad7d1229",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
