@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KacMoodyPartII~10",
+  "head": "91697c46cdbe0d58fdb849b25f6f8fe6d3592027",
+  "pr": 7243,
+  "folder": "KacMoodyPartII",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 213 changed lines since 328cbd6. Checked: the changed passages of the overview, Conventions, 5.2, 5.5, 5.6, 6.3, Downstream consumers, Provenance, Scope and References, and the new Lean declarations laurentZ and exists_integralBasis_irreducible. Kashiwara 1991 was read in full through OCR of the author's scan (Theorem 7, Section 6.1, Proposition 6.1.1, (G_l.1)-(G_l.3), Lemmas 7.1.1, 7.3.4, 7.5.1, 7.5.2, Corollary 7.4.2, Proposition 5.1.2); Tingley Theorem 5.3; lie-lean at 47d1d28 (negGlobalAt, hwGlobalAt, exists_integer_crystal_residue_coordinates, integralCanonicalBasis). Seeded sample checked where it falls in changed text (5.2, 6.3). Suggested.lean elaborates with sorry as the only warning; a probe of the strengthened statement elaborates. Automatic checks all passed; depcheck reports 0 problems; nothing changed outside the folder. R01: 5.5 misattributes Kashiwara's induction to Q[q,q^-1] and leaves its integral crystal-coordinate step without a locator (Kashiwara 1991 Prop. 6.1.1, Section 7.2 and Theorem 7 are over Z[q,q^-1]). R02: exists_integralBasis_irreducible does not tie its basis to B(lambda).",
+  "text": "9945fe647085b258",
+  "supplier_gaps": "add"
+ }
+}
