@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyCompactAbelianGroups~4",
+  "head": "e29f8b051ac8593bcdea2b6e200af5f5ffb72900",
+  "pr": 7210,
+  "folder": "LocallyCompactAbelianGroups",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since f50dae0. The folder is unchanged since the previous review; the two changed passages (Conventions Lie-groups bullet, Not-in-this-roadmap paragraph) were rechecked against LocallyCompactGroupsAndGleasonYamabe §§2.3, 3.4, 4.1 and its scope at this head, and against Tao Theorem 1.1.13 in the cached text. Dependency check 0 problems; Suggested.lean elaborates with sorry warnings and one deprecation warning; seven adversarial rows with computed values. Previous C01 (changed text) not repaired and repeated; C02 and N01 are untouched-text remarks. Of the seeded sample only §2.5 bears on the change.",
+  "text": "de37ce1d311d27de",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e29f8b051ac8593bcdea2b6e200af5f5ffb72900",
+   "head": "ca1a689c49992e01481bb139c054e43f705aaff4",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "LocallyCompactAbelianGroups"
+   ],
+   "corrections": true,
+   "onto": "11bffeaeb25c22263e94edcc7d14343dab80f1f5"
+  }
+ }
+}
