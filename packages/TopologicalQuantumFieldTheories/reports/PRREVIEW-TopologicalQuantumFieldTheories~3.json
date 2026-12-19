@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TopologicalQuantumFieldTheories~3",
+  "head": "77c5e171cec204eafc8a185e87695dcc56fefec5",
+  "pr": 7151,
+  "folder": "TopologicalQuantumFieldTheories",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full re-review. The three findings of the previous review are repaired (no sorry'd bordism category, lens-space and Frobenius-Mednykh headlines stated, knot exteriors cited to GeometricTopology 1.5). Seeded sample of 15 targets: 21 locators read in Calegari-Freedman-Walker, Freed-Quinn and Lurie; four sample targets carry no source locator and were checked against their supplier sections and the pins; Mednykh, Kock, Turaev and Milnor not readable. Adversarial table with computed values for every sampled target and headline. 25 supplier sections resolved on main and at two open heads. Dependency check: 0 problems. Worker's automatic checks all passed; Suggested.lean elaborates with 16 sorry warnings only; one-tactic probe closed none of the 16. Small corrections: docstring and description deny smooth collars and gluing that the pinned Tau Ceti has; first step of 2.2 already in Tau Ceti; three locators off by one item; three unused hypotheses; exterior of J cited to a closed-ambient statement.",
+  "text": "d91ee13f7fcd78e2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "77c5e171cec204eafc8a185e87695dcc56fefec5",
+   "head": "e93596cc2f0d81a585275cc086e33de7ca294754",
+   "findings": 6,
+   "lines": 96,
+   "folders": [
+    "TopologicalQuantumFieldTheories"
+   ],
+   "corrections": true
+  }
+ }
+}
