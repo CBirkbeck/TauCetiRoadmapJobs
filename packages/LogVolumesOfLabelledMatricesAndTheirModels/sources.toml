@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LogVolumesOfLabelledMatricesAndTheirModels"
+
+[[source]]
+id = "LSABC26"
+authors = "Luke Sernau (simplification, repository owner lsernau), with Claude; proof credited to Levent Alpöge et al., with Claude"
+title = "abc-lean: abc, Riemann, Vojta and related theorems, in Lean 4 (a rewriting of the Lean proofs of the release of Alpöge et al.; commit 6b1a33c1a32933e35fb9584b09ac00f74f4eea16)"
+year = 2026
+locator_scheme = "section"
+locator = "src/Lib/Probability (SampleSpace.lean, Balanced.lean, Independent.lean); src/New/Model/Gaussian/Profile (Basic.lean, Copies.lean, Frame.lean); src/New/Model/Gaussian/LogVolume (Basic.lean, Realization.lean); src/New/Model/Gaussian/ProductFormula/Defs.lean (LocalLogVolumeFamily); src/New/Foundations/RankModule/LogVolume.lean; src/Lib/NumberField/House (Bounds.lean, RowNorm.lean, MeanLogNorm.lean); src/Lib/NumberField/Prime/Weight.lean; src/Lib/AsymptoticSpectrum/Tensor/Mass.lean; src/Lib/Valuation/Discrete (Basic.lean, Dedekind.lean); src/Lib/Convex/Bounded.lean; src/Lib/LinearAlgebra/Rank/Sylvester.lean; located only: src/New/Model/Gaussian/Main.lean, src/New/Model/Gaussian/ProductFormula/MeanSlope.lean, src/New/Model/Adelic"
+version_note = "Single commit 6b1a33c (Initial release, 2026-12-18), still the head on 2026-12-19; files and declarations are cited by path and name at that commit. The README was fetched here; the files named in the locator were read through the sources service under scratch keys of this one work, raw, except Profile/Copies.lean and Adelic/Lattices/BuiltFrom.lean, refused raw as not a document and read from their GitHub blob pages. Machine-written and unrefereed. Apache-2.0 (NOTICE: Anthropic, PBC)."
+url = "https://raw.githubusercontent.com/lsernau/abc-lean/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/README.md"
+fetched_from = "https://raw.githubusercontent.com/lsernau/abc-lean/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/README.md"
+fetched_at = "2026-12-19T22:39:58Z"
+sha256 = "b445ebecd476a52b5966dd104f589d048cdb5903ba09eba91d6b70632c84811d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["T1", "T2", "T3", "T4", "T5"]
