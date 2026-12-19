@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NormResidueIsomorphism~2",
+  "head": "780396c8cf532fd558f954253798366f610c76f7",
+  "pr": 7211,
+  "folder": "NormResidueIsomorphism",
+  "date": "2026-12-19",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "Full review. Previous findings R02-R06 and C01-C06 repaired, C07 partly, R01 deferred (D01 stands). Seeded sample of 15 sections checked against HW (46 locators), MVW (19) and Voevodsky arXiv:0805.4430 (6). New findings: R01 the route of 5.2 uses a uniqueness theorem for integral classes on a mod-l operation; R02 the Nisnevich clause of 0.1 fails for Spec C -> Spec R; R03 a Check of 2.2 is false in degree zero. 43 supplier citations resolved; cited Tau Ceti declarations opened at the pin. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with sorry as the only warning; one-tactic probe does not close the headline.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "This roadmap and two of its suppliers supply each other, so supply between them has no single direction",
+    "where": "NormVarietiesAndRostVarieties §§1.2, 1.4 and SeveriBrauerVarietiesAndMerkurjevSuslin §3.4",
+    "raised": "PRREVIEW-NormResidueIsomorphism~1"
+   }
+  ],
+  "text": "02919910e45f012a",
+  "supplier_gaps": "add"
+ }
+}

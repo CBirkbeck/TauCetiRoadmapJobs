@@ -52,3 +52,21 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-18"
 cited_for = ["0.1"]
+
+[[source]]
+id = "VoeEM"
+authors = "Vladimir Voevodsky"
+title = "Motivic Eilenberg-MacLane spaces"
+year = 2008
+arxiv = "0805.4432v3"
+locator_scheme = "theorem"
+locator = "Theorem 3.25"
+url = "https://arxiv.org/abs/0805.4432v3"
+fetched_from = "https://arxiv.org/pdf/0805.4432v3"
+fetched_at = "2026-12-19T12:53:46Z"
+sha256 = "49ab795d1ea14b59e0a407d85cd6da8518552c24ab76fdd6523fdbb724ea5517"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v3; published in Publ. Math. IHES 112 (2010); the README cites Theorems 2.76, 3.25 and 3.32 and Corollaries 3.27 and 3.33 by the numbering of this version"
+cited_for = ["5.3"]
