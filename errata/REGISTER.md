@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15694 mistakes recorded on the board: 8818 misprints, 4134 errors, 2220 gaps, 522 unparsed bullets.
+15700 mistakes recorded on the board: 8823 misprints, 4135 errors, 2220 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11534,11 +11534,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at (16), p. 16: the source says the approximate density is normalised by the area of the unit sphere, giving ǀdfǀ²/n for u = ι ∘ f; it should be carry the factor n for ǀ∇uǀ to be the norm of ∇u = ±df used in §5.3; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
 - **Error** at (16), p. 16: the source says the approximate density is normalised by the area of the unit sphere, which gives |df|²/n for u = ι ∘ f; it should be carry the factor n for |∇u| to be the norm of ∇u = ±df used in §5.3; affects nothing. Found by HarmonicMapsDictionary (#35811 at b6da001, 2026-12-16, claude fable).
 - **Misprint** at (16), p. 16: the source says the sphere average is normalised by the reciprocal of the sphere's area; it should be carry the further factor n for the density to equal the squared norm of the two-valued form of §5.3; affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
+- **Error** at (16), p. 16, with §5.3, p. 20, and Theorem 5.19 (3)–(4), p. 22: the source says the source normalises the approximate density by the sphere's area, so a smooth map has density abs(du)²/n, yet uses the same symbol as the norm of the two-valued form; it should be carry the factor n (the constant n/ω_(n−1)); affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
 - **Misprint** at §5.1, p. 16: the source says the supremum is over test functions on M; it should be over test functions on Ω; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
 - **Misprint** at §5.1, p. 16: the source says the supremum defining finite energy is over test functions on M; it should be over test functions on Ω; affects nothing. Found by HarmonicMapsDictionary (#35811 at b6da001, 2026-12-16, claude fable).
 - **Misprint** at §5.1, p. 16 (the display defining finite energy): the source says the supremum runs over test functions on M; it should be test functions on Ω, the domain of the map; affects nothing. Found by HarmonicMapsDictionary (#39372 at f6509e9, 2026-12-19, claude fable).
+- **Misprint** at §5.1, p. 16 (the display defining finite energy): the source says the test functions are compactly supported smooth functions on M; it should be on Ω, the domain of the map; affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
 - **Misprint** at §5.1, p. 17: the source says harmonic maps are introduced for maps into ℝ; it should be maps into X; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
 - **Misprint** at §5.1, p. 17: the source says a map in the local Sobolev class with values in ℝ is called harmonic; it should be with values in the metric space X; affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
+- **Misprint** at §5.1, p. 17 (the definition of harmonic): the source says a map in the local Sobolev class with values in ℝ is called harmonic; it should be with values in X; affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
 - **Misprint** at §5.1, p. 17 (the sentence defining harmonic maps): the source says a map in the local Sobolev space of real-valued functions; it should be the local Sobolev space of maps into X; affects nothing. Found by HarmonicMapsDictionary (#39372 at f6509e9, 2026-12-19, claude fable).
 - **Misprint** at §5.1, the display after (16), p. 16: the source says the test functions of the supremum are smooth compactly supported functions on M; it should be on Ω, the domain of the map; affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
 
@@ -11827,6 +11830,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## JLS25
 
 - **Misprint** at Remark 2.8 and Lemma 2.9, p. 11: the source says the well-posedness statement is referred to as Lemma 2.7; it should be Theorem 2.7; affects nothing. Found by HarmonicMapsDictionary (#35811 at b6da001, 2026-12-16, claude fable).
+- **Misprint** at Remark 2.8 and Lemma 2.9, p. 11: the source says the source refers to the well-posedness statement as Lemma 2.7; it should be Theorem 2.7; affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
 - **Misprint** at Remark 2.8, p. 11, and §1.1, p. 2: the source says Lemma 2.7 for the well-posedness statement; it should be Theorem 2.7; affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
 
 ## JM
@@ -13279,6 +13283,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at §2, p. 11: the source says sections of the pull-back bundle are required to lie in the tangent space at du(x); it should be at u(x); affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
 - **Misprint** at §2, p. 11: the source says sections of the pull-back bundle are asked to lie in the tangent space at du(x); it should be at u(x); affects nothing. Found by HarmonicMapsDictionary (#35811 at b6da001, 2026-12-16, claude fable).
+- **Misprint** at §2, p. 11 (the display defining the sections of the pull-back bundle): the source says v(x) lies in the tangent space of N at du(x); it should be at u(x); affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
 - **Misprint** at §2, p. 12: the source says the display for the index on a domain is a set of dimensions; it should be the maximum of that set; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
 - **Misprint** at §2, p. 12 (the display defining the index on a domain): the source says the index is a set of dimensions; it should be the maximum of that set, as in the display before it; affects nothing. Found by HarmonicMapsDictionary (#39372 at f6509e9, 2026-12-19, claude fable).
 - **Misprint** at §2, the display for the index on a domain, p. 12: the source says the index on Ω is a set of dimensions; it should be the maximum of that set, as in the display above it; affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
@@ -19439,6 +19444,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at §5.1.5, printed p.235, weil-II line 3694: the source says quotient-coefficient base change works off the diagonal for every quotient ring; it should be restricted to suitable quotients, including principal quotients, unless additional finite-presentation hypotheses control infinite products; affects a stated result. Found by EllAdicHomotopyTypesAndWeights (#1396 at 4a93d8c, 2026-10-25, codex gpt-6-astra).
 - **Misprint** at §5.2.2, printed p. 238 (weil-II line 3804): the source says the original algebraically closed base k is countable in constructing the covering system; it should be the chosen countable algebraically closed field of definition k₁; affects the proof. Found by EllAdicHomotopyTypesAndWeights (#1396 at 73d32d0, 2026-10-25, codex gpt-6-astra).
 - **Misprint** at §5.2.2, printed p.238, weil-II line 3804: the source says the ambient algebraically closed field k is countable; it should be the chosen algebraically closed field of definition k₁ is countable; affects the proof. Found by EllAdicHomotopyTypesAndWeights (#1396 at 4a93d8c, 2026-10-25, codex gpt-6-astra).
+
+## Wen16
+
+- **Misprint** at Definition 3.9, p. 27: the source says the equivariance holds for all x in X; it should be for all x in the universal cover; affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
 
 ## Wenzl
 
