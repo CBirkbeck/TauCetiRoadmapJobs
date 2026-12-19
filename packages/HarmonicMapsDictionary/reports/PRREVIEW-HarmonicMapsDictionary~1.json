@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HarmonicMapsDictionary~1",
+  "head": "5d34b803134f3928ae6f37c656c117edc524c6a0",
+  "pr": 7289,
+  "folder": "HarmonicMapsDictionary",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. Scope passed: venues checked for KS24, HWZ26, PW26, KS24b and JLS25; SS26 is listed on the Annals site. All 15 sampled targets checked at their locators, 53 locators in 11 cached sources. Adversarial table: 22 rows with computed values, covering the sample, all 6 Lean headlines and R01. Lean: elaborates with sorry as the only warning; #check @name for all 16 declarations, no binder lost; one-tactic probe closes nothing; tangent norms confirmed to come from the RiemannianBundle instance. Automatic checks all passed; dependency check 0 problems; section check 0 findings. 64 supplier citations resolved on main. Overlap check read MinimalSurfacesInThreeManifolds, MinimalSurfaces (main and #7019/#7207), ManifoldOptimization, CATZeroSpacesPartII, RiemannianGeometry and Surfaces. R01: 2.3 cites HWZ26's harmonic-iff-equivariant-minimizer equivalence without its closed-quotient hypothesis; counterexamples on a line and a cylinder.",
+  "text": "fdb2eec53efb5bb1",
+  "supplier_gaps": "add"
+ }
+}
