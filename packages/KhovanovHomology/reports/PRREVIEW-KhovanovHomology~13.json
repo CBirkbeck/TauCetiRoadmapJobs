@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KhovanovHomology~13",
+  "head": "6596a41d42b3cda600f5632d4e5075dc10baa880",
+  "pr": 7229,
+  "folder": "KhovanovHomology",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 1109 changed lines since 992c940. Checked: the previous review's two findings (both repaired: Layers 1 and 8, sections 4.3, 5.10, 7.1-7.4 and the planar move relation of 4.2 kept under their ids as cross-reference units; Dependencies lists re-signed, citation reader keeps 162 of 162) and its five other remarks; the 22 cross-reference units word by word against LinkDiagrams 1.1-1.8, 2.1-2.10, 3.1-3.4; the rewritten statements of 1.3, 1.5 and 4.2 against the pinned Tau Ceti; every LinkDiagrams, GeometricTopology, AlgebraicTopology, DGAInfinity and DerivedModuleAlgebra citation of the changed sections; the seeded sample (1.8, 2.1, 2.2, 2.7, 3.5, 5.5, 5.6, 5.10, 5.11, 6.1, 6.5, 7.3, 7.4, 8.4, 8.5) with 11 source locators in Kho99 and BarNatan05; title and description against the head. Automatic checks all passed; depcheck rerun 0 problems; section check 0 findings; Suggested.lean elaborates with five sorry warnings only. C01: the description says the units keep their statements as on main, nine are abridged. C02: untouched koszulBraiding name. N01: wording of 7.2. For humans: Checks and Examples of the cross-reference units stand only in LinkDiagrams; order against pull request 7143.",
+  "text": "f8ef8124470e7178",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6596a41d42b3cda600f5632d4e5075dc10baa880",
+   "head": "6596a41d42b3cda600f5632d4e5075dc10baa880",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
