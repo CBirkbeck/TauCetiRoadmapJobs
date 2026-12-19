@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EntireCurvesAndGeneralTypePartIII~1",
+  "head": "f522cb66a0b40b20b87cae99767c4790929783e3",
+  "pr": 7264,
+  "folder": "EntireCurvesAndGeneralTypePartIII",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Scope: in scope by maintainers' decision 1 (headlines are AAC26 steps 4, 21, 29, 58). Sample: all 15 seeded targets (12.2-12.6, 13.3, 13.6, 14.1, 14.3, 14.5, 16.1-16.4, 16.6) checked against cached AAC26 files (step numbers from the field order of BirationalData.lean; 22 proof files confirmed); 6 DemaillyCADG locators checked. R01: 62 citations of EntireCurvesAndGeneralType, which is only an open board design (changes requested), not on main, in no open roadmap PR, not in the merge order; its design text states the cited sections. The dependency check (0 problems) does not see this supplier: an edge to a roadmap in none of its lists is silently dropped. Automatic checks all passed, none set aside. Suggested.lean elaborates with sorry-only warnings; #check @ signatures match the README; one-tactic probe closes none of the 5 theorems; 34 Mathlib and 17 Tau Ceti names resolve at the pins.",
+  "text": "52fc74d3d2883564",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "The roadmap's cones, curvature fields, branched-cover data, Green formula and pseudoconvex sets are cited from EntireCurvesAndGeneralType, which is not on main, not an open roadmap pull request and no",
+    "where": "accept the EntireCurvesAndGeneralType design, open its pull request, order it before Parts II and III",
+    "raised": "PRREVIEW-EntireCurvesAndGeneralTypePartIII~1"
+   }
+  ]
+ }
+}
