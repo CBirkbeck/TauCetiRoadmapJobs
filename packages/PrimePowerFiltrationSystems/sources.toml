@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PrimePowerFiltrationSystems"
+
+[[source]]
+id = "AAC26"
+authors = "Levent Alpöge; Andrew V. Sutherland (readable edition)"
+title = "Readable edition of the Alpöge–Anonymous–Claude Lean proofs, project 11-abc-roth-subspace-class-groups"
+year = 2026
+locator_scheme = "section"
+locator = "projects/11-abc-roth-subspace-class-groups/src/P/: files in Framework/PrimePowerFiltrations (AsymptoticGeometry, EquivariantRules, GoodRuleTowers, LiftingModels, StableGLAndDigitModels), Framework/PointHyperplaneModels (ModelAxioms, ProjectiveLineConfigurations, SpectralRepresentations, ModelConstruction, EmbeddingsAndLimits) and Framework/GaussianModelRealization/PartitionPaths, with GaussianGeometryEstimates/BoundedFiltrationIntegrals/IsRat.lean; and, for the wider admissibility, projects/14-l-function-zeros/src/P/Framework/PrimePowerFiltrations/GoodRuleTowers; the file names are given at each target of the brief"
+version_note = "Machine-written Lean 4 development over Mathlib, unrefereed, not a pinned library: GitHub repository AndrewVSutherland/alpoge-anon-claude at commit 91ea0fd (still the head on 2026-12-19), Apache-2.0 (NOTICE: original release Levent Alpöge, readable edition Andrew V. Sutherland). Same work and key as in ContinuousRankLatticesAndFiltrations, HeightsOfFilteredBinaryForms and the rest of the family. Fetched file: StableGLAndDigitModels/PrimeDigitModel.lean; the 45 other cited files (41 of project 11, 4 of project 14) were read through the service at the same commit (AsymptoticDist.lean, ShiftProj.lean and SpectralRepresentation.lean from their GitHub blob pages, the raw files being refused as not a document); all exist there and none contains sorry or an axiom. No identifier or line of it is reused. Cited for definitions and proof routes. The general forms of the brief are the roadmap's own, except the wider admissibility, which is the project-14 copy."
+url = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/PrimePowerFiltrations/StableGLAndDigitModels/PrimeDigitModel.lean"
+fetched_from = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/PrimePowerFiltrations/StableGLAndDigitModels/PrimeDigitModel.lean"
+fetched_at = "2026-12-19T05:19:51Z"
+sha256 = "fe64b6ae22072865cddc220d74807c24c1cf3e64b543e2cdd8cc4904aff77507"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["T1", "T2", "T3", "T4", "T5", "T6", "T7"]
