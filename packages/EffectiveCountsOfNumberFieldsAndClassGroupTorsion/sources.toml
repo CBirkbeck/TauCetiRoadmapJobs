@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EffectiveCountsOfNumberFieldsAndClassGroupTorsion"
+
+[[source]]
+id = "LSABC26"
+authors = "Luke Sernau (simplification, repository owner lsernau), with Claude; proof credited to Levent Alpöge et al., with Claude"
+title = "abc-lean: abc, Riemann, Vojta and related theorems, in Lean 4 (a rewriting of the Lean proofs of the release of Alpöge et al.; commit 6b1a33c1a32933e35fb9584b09ac00f74f4eea16)"
+year = 2026
+locator_scheme = "section"
+locator = "Statements.lean; src/Theorems/NumberFields.lean; src/New/Corollaries/FieldCount; src/New/Vojta/TangentVectors; src/New/WittVanishing/Range.lean; src/Lib (Height, Growth, Combinatorics, Group, Elimination, Polynomial, NumberField); src/Definitions (NumberField, Size)"
+version_note = "Single commit 6b1a33c (Initial release, 2026-12-18); files and declarations are cited by path and name at that commit. The README was fetched here; the 32 files named in the filed text were read through the sources service under scratch keys of this one work (Lib/Growth/Ackermann.lean from its GitHub blob page, refused raw as not a document)."
+url = "https://raw.githubusercontent.com/lsernau/abc-lean/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/README.md"
+fetched_from = "https://raw.githubusercontent.com/lsernau/abc-lean/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/README.md"
+fetched_at = "2026-12-19T11:09:53Z"
+sha256 = "b445ebecd476a52b5966dd104f589d048cdb5903ba09eba91d6b70632c84811d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["1-6"]
