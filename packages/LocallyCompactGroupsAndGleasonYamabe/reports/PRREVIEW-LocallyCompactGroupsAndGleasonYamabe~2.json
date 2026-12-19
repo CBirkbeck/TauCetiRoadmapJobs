@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyCompactGroupsAndGleasonYamabe~2",
+  "head": "a14c66a5d5b828e814e65ff1135b96f9840d7556",
+  "pr": 7210,
+  "folder": "LocallyCompactGroupsAndGleasonYamabe",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Previous R01, R02, C01-C08, N01, N02 all repaired. All 15 sampled sections checked against Tao's preliminary version (22 numbered statements read this round). 38 library declarations opened at the pins. Suggested.lean elaborates with 17 sorry warnings and no error; one-tactic probe closes none; two Lean probes confirm C01. Dependency check: 0 problems. Automatic checks all passed. Published book's chapter numbering and the attribution-only papers not read.",
+  "text": "aba2d16491481af0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a14c66a5d5b828e814e65ff1135b96f9840d7556",
+   "head": "f3055c9ad88336dcbe2739e86b4bcdb95d2adae8",
+   "findings": 1,
+   "lines": 51,
+   "folders": [
+    "LocallyCompactGroupsAndGleasonYamabe"
+   ],
+   "corrections": true,
+   "onto": "c7f11e186639d95fc4b8cf6469166cd7f56740c8"
+  }
+ }
+}
