@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HomogeneousDynamicsOnHyperbolicManifolds~3",
+  "head": "5bc6b35084320a1208fa4a7840ffac6b15427fb5",
+  "pr": 7159,
+  "folder": "HomogeneousDynamicsOnHyperbolicManifolds",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 133 changed lines since 905443c. Checked: previous R01, R02 and C01-C03 all repaired; the new 7.3 (n = 3) inequality, its partition-of-unity form and negative control recomputed; the 7.2 limit; the three new Suggested.lean statements (horosphere, sphere, totally geodesic equidistribution) and symmetricSubgroup against README 2.4 and 2.6, with probes (1 in H, a_t not in H, Borel structure on K) and failing one-tactic probes; Kahn-Markovic 2015 Lemma 3.1, Theorems 3.2, 11.1, 11.3 re-read at their locators; two changed supplier citations resolved on main; elaboration with 12 sorry warnings only; all automatic checks passed; depcheck 0 problems; no change outside the folder; pull request text agrees with the head.",
+  "text": "4d4252745fbaff36",
+  "supplier_gaps": "add"
+ }
+}
