@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheory~37",
+  "head": "8eef10646648a72323e6ed1f4300fa8fed00e036",
+  "pr": 7211,
+  "folder": "ArithmeticKTheory",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 37 changed lines since f50dae0. Folder and its cited suppliers (KTheoryFiniteLocalFields §§3.0a-3.0b, NormResidueIsomorphism §§7.3-7.4) unchanged since the previous reviewed head; every changed passage and its supplier citations reread at this head; sampled target 5.2 checked against the K-book and FGV locators, the other fourteen sampled targets lie in untouched, unaffected text; adversarial table with computed values; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only. One small correction (contract overstates NormResidueIsomorphism §7.4 over imperfect fields), two format notes; roadmap-level supply loop through K2SymbolsBrauerPartII left to the human reviewers.",
+  "text": "4b91deb0b1a1299b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8eef10646648a72323e6ed1f4300fa8fed00e036",
+   "head": "427f12b79ada126456a5d525971adfe32244d955",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "ArithmeticKTheory"
+   ],
+   "corrections": true,
+   "onto": "ae008d8ab94c8c1d87fd57c7feb10c774bede0a8"
+  }
+ }
+}
