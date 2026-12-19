@@ -929,9 +929,7 @@ theorem IsSaturatedRealisation.imageDefect_cocycle {R : Type u} {K : Type w} [Co
       imageDefect rel r s (S.map (matrixAct (t.map (algebraMap R K)))) + imageDefect rel r t S := by
   sorry
 
-/-! ## Layer 2: Arakelov degrees -/
-
-/-- ArithmeticGaussianGeometriesPartII 5.1: the global image defect
+/-- README 1.4 (ArithmeticGaussianGeometriesPartII 5.1): the global image defect
 `gdef(t, S) = Σ_ℓ log ℓ · ldef_ℓ(t, S)` of an integer matrix `t` on a subspace `S` of `V^ι`, the
 sum over all primes `ℓ`, taken in `[0, ∞]`, of the image defects of the realisations `r ℓ` in the
 systems with relative sizes `rel ℓ`; `t` acts on `V^ι` through `ℤ → ℚ`. -/
@@ -941,6 +939,8 @@ def totalImageDefect {V : Type v} [AddCommGroup V] [Module ℚ V] {W : ℕ → T
     (r : (ℓ : ℕ) → (ι : Type) → Submodule ℚ (ι → V) → Submodule ℤ (ι → W ℓ)) {ι κ : Type}
     [Fintype ι] (t : Matrix κ ι ℤ) (S : Submodule ℚ (ι → V)) : ℝ≥0∞ :=
   ∑' ℓ : Nat.Primes, ENNReal.ofReal (Real.log ((ℓ : ℕ) : ℝ)) * imageDefect (rel ℓ) (r ℓ) t S
+
+/-! ## Layer 2: Arakelov degrees -/
 
 /-- README 2.1: an Arakelov degree on the data of an arithmetic Gaussian geometry: a family `deg ι`
 of real functions on the subspaces of `V^ι` such that, for all finite `ι`, `κ`, all step-generated
