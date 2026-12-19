@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-VirtualFibering~3",
+  "head": "96104293ed14dd6972dc502a0116ccb2c95403a6",
+  "pr": 7240,
+  "folder": "VirtualFibering",
+  "date": "2026-12-19",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample (1.1, 1.7, 1.9, 2.1, 2.3, 2.5, 3.1-3.4, 4.1, 4.3, 5.2, 5.3, 6.2) checked against BNS (GDZ scan), Strebel, Agol, Friedl-Kitayama, AFW, Kielak, Dunfield; Thurston, Tischler, Long-Reid, Fried, Tollefson-Wang, Hempel, Stallings unreadable. 52 supplier citations resolved against main and the open supplier heads. Gate rerun: TeX scanner and merge-order flags set aside as false positives; candidate-order depcheck 0 problems; section checker 0 cycles. Suggested.lean elaborates (sorry only); no padding; boundary-case probe elaborates (R04). Findings: R01 false transversality step in 3.3 (point-push counterexample), R02 two citations outside supplier hypotheses, R03 duplication of SurfaceBundlesAndMappingClassGroupsOfSpheres 5.3-5.4, R04 statable boundary headlines absent, R05 misread Dependencies paragraphs.",
+  "text": "d48f13d8d14c9dee",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C04: this roadmap owns Tischler's theorem (§3.3, Scope), and RightAngledArtinGroupsAndSpecialCubeComplexes agrees.",
+    "where": "SuturedManifoldsAndTautFoliations Scope and Downstream consumers lines crediting Tischler's theorem",
+    "raised": "PRREVIEW-VirtualFibering~3"
+   }
+  ]
+ }
+}
