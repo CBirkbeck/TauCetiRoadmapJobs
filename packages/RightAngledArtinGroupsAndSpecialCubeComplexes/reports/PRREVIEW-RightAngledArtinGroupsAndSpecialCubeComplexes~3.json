@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RightAngledArtinGroupsAndSpecialCubeComplexes~3",
+  "head": "8b257ff478fd46f25c4acd0c5e7ace58597b0e08",
+  "pr": 7239,
+  "folder": "RightAngledArtinGroupsAndSpecialCubeComplexes",
+  "date": "2026-12-19",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample (1.1, 1.3, 2.1, 2.2, 3.2, 4.3, 4.6, 5.1, 6.1, 6.3, 6.4, 6.5, 7.5, 8.2, 8.3) checked against HW08 (16 July 2007 author copy on Haglund's page), Agol 2008, Agol 2013, AGM, Minasyan 2006 and Charney; Hag08 not legally readable (6.5 mathematics checked by hand). About 95 supplier citations into 10 roadmaps resolved; 24 copied definitions compared with their owners. Automatic checks: one form hit (pull-request number); dependency check 0 problems; elaboration exit 0 with only sorry warnings; one-tactic probe closes no theorem; graph-product headline probe elaborates. Findings: 6.3 lacks compactness; overview RFRS bullet unqualified (false for |V| > 2^aleph0); 6.1 preimage is K rho(G); 4.3 torus-cover Check wrong; graph-product headline statable but absent; Subgroup.IsSeparable re-declared under owner's root name.",
+  "text": "7ed142206f8d7013",
+  "supplier_gaps": "add"
+ }
+}
