@@ -1,0 +1,1467 @@
+{
+ "roadmap": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII",
+ "title": "Effective counts of number fields and class-group torsion, part II",
+ "parent": "EffectiveCountsOfNumberFieldsAndClassGroupTorsion",
+ "summary": "Derivative minors of an algebraic number and the arithmetic derivation, with the calculus of slow sets of dual numbers that bounds the velocity of a moving root at every place; relative minima and the rigidity of their points of derivative minors; a generating relative minimum of small height; the root discriminant under restricted ramification, extensions by an l-th root and the 2^n bound for intermediate fields; given the base's proposition S, the count of fields unramified outside m for every growth scale and with A(d, n) written out; the deductions to discriminant counts, Malle's index condition and class-group torsion; and the ten counting and torsion statements, for every algebraically closed field of characteristic 0.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "7",
+   "title": "Derivative minors and the velocity of a root",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "EffectiveCounts.arithmeticDerivation",
+     "statement": "A minor set for d is a finite D in Z[a_0..a_d] containing the a_i with members of size t^6 (t = 2d+4). For number fields k <= F, x in F with minimal polynomial mu = sum mu_i X^i over k, the derivative minors are z_f = f(mu_0..mu_d) in k (f in D), and the arithmetic derivation along u in k^D is delta(x, u) = -(d!)^2 (sum_{i<=d} u_{a_i} x^i) / mu'(x).",
+     "hypotheses": [
+      "d natural",
+      "k <= F number fields",
+      "D a minor set for d"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Vojta/RootVelocity/Main.lean, Abc.Relative.derivativeMinorBound, Abc.Relative.velocityLoss, Abc.Relative.derivativeMinor, Abc.Relative.rootVelocity, Vojta.arithmeticDerivation"
+     },
+     "prerequisites": [
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2",
+      "mathlib:minpoly",
+      "mathlib:minpoly.aeval",
+      "mathlib:Polynomial.derivative",
+      "mathlib:Polynomial.Separable",
+      "mathlib:DualNumber"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.arithmeticDerivation_linear",
+       "role": "linearity",
+       "statement": "delta(x, .) is k-linear and natural under k-embeddings of k(x)"
+      },
+      {
+       "name": "EffectiveCounts.arithmeticDerivation_of_mem",
+       "role": "evaluation",
+       "statement": "for x in k: mu = X - x and delta(x, u) = -(d!)^2 (u_{a_0} + u_{a_1} x + ... + u_{a_d} x^d)"
+      },
+      {
+       "name": "EffectiveCounts.arithmeticDerivation_isRoot",
+       "role": "characterisation",
+       "statement": "x + theta delta(x, u) is the unique root with position x of mu + theta (d!)^2 sum u_{a_i} X^i over the dual numbers"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sqrtTwoSign",
+       "kind": "computation",
+       "statement": "d = 2, x = sqrt 2, u = e_{a_0}: delta = -sqrt 2; without the minus sign sqrt 2, without (d!)^2 -1/(2 sqrt 2)"
+      },
+      {
+       "name": "rational",
+       "kind": "computation",
+       "statement": "x = 3, d = 1: z_{a_0} = -3, z_{a_1} = 1, delta = -(u_{a_0} + 3 u_{a_1})"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "EffectiveCounts.IsSlow",
+     "statement": "For a place w of a number field F, c in F and r real: [a]_c = a + theta c ord_w(a) a in F[theta]; Z subset F[theta] is slow for (w, c, r) if every a with |a pos z|_w <= 1 for all z in Z has |vel([a]_c z)|_w <= r for all z in Z.",
+     "hypotheses": [
+      "F a number field",
+      "w a place of F (step normalisation of the base)"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Vojta/TangentLifting/Defs.lean, Vojta.TangentLift.withLogDeriv, Vojta.TangentLift.IsSlow, Vojta.TangentLift.isSlow_singleton_iff; New/Vojta/TangentLifting/SlowFamilies.lean, Vojta.TangentLift.IsSlow.abs_snd_le_pow_arch_mul"
+     },
+     "prerequisites": [
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.1",
+      "mathlib:DualNumber",
+      "mathlib:TrivSqZeroExt.fst",
+      "mathlib:TrivSqZeroExt.snd",
+      "mathlib:IsNonarchimedean"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.rescale_mul",
+       "role": "multiplicativity",
+       "statement": "[ab]_c = [a]_c [b]_c, [1] = 1, [0] = 0, [a]_c = a at an infinite place"
+      },
+      {
+       "name": "EffectiveCounts.IsSlow.mono",
+       "role": "monotonicity",
+       "statement": "slow for r implies slow for r' >= r; a nonempty slow set has r >= 0"
+      },
+      {
+       "name": "EffectiveCounts.IsSlow.abv_vel_le_pow_arch",
+       "role": "scaling",
+       "statement": "{z} slow and |a pos z| <= n^arch give |vel([a] z)| <= n^arch r"
+      },
+      {
+       "name": "EffectiveCounts.isSlow_singleton_iff",
+       "role": "characterisation",
+       "statement": "for s != 0 and |c| <= e^step r: {s + theta s'} slow iff |s'/s - c ord(s)| <= r; {theta s'} slow iff s' = 0 and r >= 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "subsetNotSlow",
+       "kind": "non-example",
+       "statement": "over Q at 2, c = 0, r = 1: {1, 4 + theta} slow, {4 + theta} not (a = 1/4 gives |1/4|_2 = 4)"
+      },
+      {
+       "name": "rescalingMatters",
+       "kind": "non-example",
+       "statement": "{p + theta p} slow for (p, 1, 1/p); without rescaling a = 1/p gives velocity 1 > 1/p"
+      },
+      {
+       "name": "infinitePlace",
+       "kind": "computation",
+       "statement": "at infinity with c = 0, {2 + theta} slow exactly for r >= 1/2"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "definition",
+     "name": "EffectiveCounts.HasSlowEvaluation",
+     "statement": "A finite family (P_i) of polynomials over F[theta] has a slow evaluation at y for (w, c, r) if for all a_i with |a_i pos P_i(y)| <= 1 there is an F[theta]-linear lambda : F[theta][X] -> F[theta] with pos lambda(Q) = pos Q(y) and |vel lambda(prod_{i in I} [a_i] P_i)| <= r for all I.",
+     "hypotheses": [
+      "F a number field",
+      "w a place",
+      "y in F"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Vojta/TangentLifting/MovingSpaces.lean, Vojta.TangentLift.HasSlowEvaluation, Vojta.TangentLift.HasSlowEvaluation.mul_le, Vojta.TangentLift.HasSlowEvaluation.comp"
+     },
+     "prerequisites": [
+      "target:7.2",
+      "mathlib:Module.Dual",
+      "mathlib:Polynomial.eval"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.HasSlowEvaluation.subfamily",
+       "role": "restriction",
+       "statement": "a subfamily of a family with a slow evaluation has one"
+      },
+      {
+       "name": "EffectiveCounts.hasSlowEvaluation_empty_iff",
+       "role": "degenerate",
+       "statement": "monotone in r; the empty family has a slow evaluation iff r >= 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "lambdaDependsOnA",
+       "kind": "non-example",
+       "statement": "over Q at p, c = 1, y = p, family {X}: evaluation gives velocity -1 at a = 1/p; lambda(X) = p - theta ord_p(a) p gives 0"
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_setOf_hasSize_le",
+     "statement": "For a commutative ring R and S subset R: a sum of at most 2^k elements of size g has size g + k; a product of n elements of size g has size n g; an n x n determinant with entries of size g has size n(g + n); if #S = n at most 2^((g+2)(g+1)^n) elements have size g over S; coefficients of a polynomial of size g over S u {X} have size g over S; the l-th derivatives (l < d) of X - j and sum a_i X^i have size (2d+1)(2d+2).",
+     "hypotheses": [
+      "R commutative",
+      "S subset R"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/Elimination/Ball.lean; Lib/Elimination/Polynomial/Ball.lean; Lib/Elimination/Polynomial/Combination.lean; Lib/Polynomial/Multivariate/TotalDegree.lean; Lib/Elimination/Root/Derivative.lean"
+     },
+     "prerequisites": [
+      "gap:size-calculus",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2",
+      "mathlib:Matrix.det_apply",
+      "mathlib:MvPolynomial.totalDegree"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "oneElement",
+       "kind": "computation",
+       "statement": "over S = {y} the elements of size 0 are -1, 0, 1: three, within 2^2"
+      },
+      {
+       "name": "sumGrows",
+       "kind": "non-example",
+       "statement": "1 + 1 = 2 has size 1, not size 0"
+      }
+     ]
+    },
+    {
+     "id": "7.5",
+     "kind": "theorem",
+     "name": "EffectiveCounts.IsSlow.exists_isSlow_vecMul",
+     "statement": "If the maximal minors Delta_kappa of an n-row matrix M over F[theta] form a slow set for (w, c, r) and some pos Delta_kappa != 0, then every y in F^n is pos(v) for some v with the entries of v M slow for (w, c, n^arch r).",
+     "hypotheses": [
+      "M an n-row matrix over F[theta] with finitely many columns"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Vojta/TangentLifting/MovingSpaces.lean, Vojta.TangentLift.IsSlow.exists_isSlow_vecMul; Lib/LinearAlgebra/Determinant/BestBasis.lean"
+     },
+     "prerequisites": [
+      "target:7.2",
+      "mathlib:Matrix.adjugate",
+      "mathlib:Matrix.mul_adjugate",
+      "mathlib:Matrix.cramer_eq_adjugate_mulVec",
+      "mathlib:Matrix.cramer_apply"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "oneRow",
+       "kind": "degenerate",
+       "statement": "n = 1: the minors are the entries and the factor n^arch is 1"
+      }
+     ]
+    },
+    {
+     "id": "7.6",
+     "kind": "theorem",
+     "name": "EffectiveCounts.hasSlowEvaluation_of_isSlow_minors",
+     "statement": "For p_i in F[theta][X] and N >= sum deg p_i: if for all zeta, eta the maximal minors of the coefficient matrix M(zeta, eta) (columns: coefficients of prod_{i in I} [zeta_i] p_i, and [eta] times unit vectors) are slow for (w, c, r), then the p_i have a slow evaluation at every y for (w, c, (N+1)^arch r).",
+     "hypotheses": [
+      "iota finite",
+      "N >= sum_i deg p_i"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Vojta/TangentLifting/MovingSpaces.lean, Vojta.TangentLift.coeffMatrix, Vojta.TangentLift.exists_dual_isSlow; New/Vojta/TangentLifting/ScalingFactors.lean, Vojta.TangentLift.IsScaledByMonomials.hasSlowEvaluation"
+     },
+     "prerequisites": [
+      "target:7.3",
+      "target:7.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "emptyFamily",
+       "kind": "degenerate",
+       "statement": "iota empty, N = 0: matrix (1, [eta]); conclusion is r >= 0, given by 7.2(ii)"
+      }
+     ]
+    },
+    {
+     "id": "7.7",
+     "kind": "theorem",
+     "name": "EffectiveCounts.exists_sums_forall_abv_le",
+     "statement": "For R commutative, #S = n, 50(n+1)^2 <= m, g <= 4m and x_p (p in J, #J <= 2^g) of size g over S, there are I_1..I_m subset J such that for every ring hom chi to a field with absolute value v and real rho: v(chi(sum_{I_i} x)) <= rho for all i implies v(chi(x_p)) <= (2^((m+3)#J))^arch(v) rho for all p.",
+     "hypotheses": [
+      "R commutative ring",
+      "#S = n",
+      "50(n+1)^2 <= m",
+      "g <= 4m",
+      "#J <= 2^g"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/Elimination/Arithmetic/FewCombinations.lean, Size.exists_sums_forall_abs_le, Size.exists_choice_forall_abs_le, Size.mul_add_two_pow_lt_two_pow"
+     },
+     "prerequisites": [
+      "target:7.4",
+      "mathlib:AbsoluteValue",
+      "mathlib:IsNonarchimedean"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needsLargeM",
+       "kind": "non-example",
+       "statement": "n = 0, m = 1, g' = 8: m(g'+1) + 2 = 11 > 2^1, the pigeonhole has no room; at m = 50(n+1)^2, g' = 8m it holds for n <= 6"
+      }
+     ]
+    },
+    {
+     "id": "7.8",
+     "kind": "theorem",
+     "name": "EffectiveCounts.exists_isSlow_of_isSlow_sums",
+     "statement": "For V finite, g >= 200(#V+1)^2 and Delta_kappa in Z[V] (#P <= 2^g) of size g there are g polynomials Q_i of size 2g such that for every number field F, place w, c, r and ring hom psi : Z[V] -> F[theta]: all {psi(Q_i)} slow for (w, c, r) imply {psi(Delta_kappa)} slow for (w, c, exp(2^(3g) arch) r).",
+     "hypotheses": [
+      "V finite",
+      "g >= 200(#V+1)^2",
+      "#P <= 2^g"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Vojta/TangentLifting/SlowFamilies.lean, Vojta.TangentLift.exists_isSlow, Vojta.TangentLift.exists_polynomial_eq_snd_mul"
+     },
+     "prerequisites": [
+      "target:7.2",
+      "target:7.4",
+      "target:7.7",
+      "mathlib:MvPolynomial.pderiv",
+      "mathlib:DualNumber"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "gAtLeastTwo",
+       "kind": "non-example",
+       "statement": "(g+3)2^g + g <= 2^(3g) for g >= 2, false at g = 1 (9 > 8)"
+      }
+     ]
+    },
+    {
+     "id": "7.9",
+     "kind": "theorem",
+     "name": "EffectiveCounts.exists_hasSlowEvaluation_of_isSlow",
+     "statement": "For V finite, P_i in Z[V][X] (#iota = n) of degree <= d and size g over V u {X}, and b with 200(#V+1)^2 <= b and (nd+1)(n(g+1)+nd+1) <= b, there is a set of at most (nd+2)^(n+1) b integer polynomials of size 2b such that for every F, w, c, r, psi: their images slow for (w, c, r) imply that the psi(P_i) have a slow evaluation at every y for (w, c, exp(2^(4b) arch) r).",
+     "hypotheses": [
+      "V finite",
+      "200(#V+1)^2 <= b",
+      "(nd+1)(n(g+1)+nd+1) <= b"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Vojta/TangentLifting/ScalingFactors.lean, Vojta.TangentLift.exists_hasSlowEvaluation_of_card, Vojta.TangentLift.exists_hasSlowEvaluation_of_exponents; New/Vojta/TangentLifting/SlowFamilies.lean, Vojta.TangentLift.exists_isSlow_scaled_maximalMinor"
+     },
+     "prerequisites": [
+      "target:7.2",
+      "target:7.4",
+      "target:7.6",
+      "target:7.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "hypothesesForDminors",
+       "kind": "computation",
+       "statement": "for n = 2d, V = {a_0..a_d}, g = (2d+1)(2d+2), b = t^5 the hypotheses hold; d = 1: 1800 <= 7776 and 87 <= 7776"
+      }
+     ]
+    },
+    {
+     "id": "7.10",
+     "kind": "theorem",
+     "name": "EffectiveCounts.isSlow_sub_of_hasSlowEvaluation",
+     "statement": "For d >= 1, g >= 4(d+1)^2, j in F, Q in F[theta][X] of degree <= d and a root x^ with pos Q'(x^) != 0: if X - j and Q^(l), l < d, have a slow evaluation at pos x^ for (w, c, r), then {x^ - j} is slow for (w, c, exp(2^g arch) r / |d!|_w).",
+     "hypotheses": [
+      "d >= 1",
+      "g >= 4(d+1)^2",
+      "Q(x^) = 0",
+      "pos Q'(x^) != 0"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Vojta/TangentLifting/OneVariable.lean, Vojta.TangentLift.isSlow_of_newtonStep_le, Vojta.TangentLift.exists_forall_isSlow; Lib/Valuation/Polynomial/TaylorRelation.lean"
+     },
+     "prerequisites": [
+      "target:7.3",
+      "mathlib:Polynomial.taylor",
+      "mathlib:Polynomial.derivative",
+      "mathlib:Matrix.det_apply",
+      "mathlib:Nat.choose"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "logDerivative",
+       "kind": "characterisation",
+       "statement": "d = 1, Q = X - x^, c = 0, a = 1/(x - j): the conclusion bounds |x'/(x - j)|, a logarithmic derivative"
+      },
+      {
+       "name": "factorialLoss",
+       "kind": "computation",
+       "statement": "1/|d!|_w is 1 at primes p > d and 1/d! at infinity"
+      }
+     ]
+    },
+    {
+     "id": "7.11",
+     "kind": "theorem",
+     "name": "EffectiveCounts.exists_isAdmissible",
+     "statement": "A minor set D is admissible if #D <= g_d and: for k <= F with [F:k] <= d, every place w over q, real r and c in k with |c|_q <= e^(step_w) r there is c' with |c'|_w <= e^(arch G_d)|c|_q such that for all x in F, u in T_{g_d}(z) over k with |u_f/z_f - c ord_q z_f|_q <= r and j in {0,1}, {(x - j) + theta delta(x, u)} is slow for (w, c', e^(arch G_d) r). For every d an admissible minor set exists.",
+     "hypotheses": [
+      "d natural",
+      "g_d = t^(4(d+2))",
+      "G_d = 2^(2 g_d)"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Vojta/RootVelocity/Main.lean, Abc.Relative.exists_hasSlowEvaluation_pair, Abc.Relative.genericDerivativeMinors, Abc.Relative.card_genericDerivativeMinors_le, Abc.Relative.polySizeLE_genericDerivativeMinors, Vojta.exists_isSlow_arithmeticDerivation; New/Vojta/RootVelocity/ShortOverSubfield.lean, NumberField.Place.exists_mul_ord_algebraMap_eq"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.2",
+      "target:7.3",
+      "target:7.4",
+      "target:7.9",
+      "target:7.10",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.3",
+      "mathlib:minpoly",
+      "mathlib:MvPolynomial.pderiv",
+      "mathlib:DualNumber"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.IsAdmissible",
+       "role": "predicate",
+       "statement": "the admissibility predicate on a minor set (replaces a chosen set)"
+      },
+      {
+       "name": "EffectiveCounts.IsAdmissible.card_le",
+       "role": "bound",
+       "statement": "#D <= g_d"
+      }
+     ],
+     "tests": [
+      {
+       "name": "numbersAtOne",
+       "kind": "computation",
+       "statement": "d = 1: b = 7776, 2b <= 6^6, #D <= 3 6^11 <= 6^12, 4b + 1 < g_1; all inequalities checked for d <= 8"
+      },
+      {
+       "name": "minorsPinPole",
+       "kind": "non-example",
+       "statement": "k = F = Q, d = 1, x = 3, w = 3: u = 0 and the hypothesis at f = a_0 gives |c|_3 <= r; c = 1/3, r = 1 would fail at a = 1/3 (3 > r)"
+      }
+     ]
+    },
+    {
+     "id": "7.12",
+     "kind": "theorem",
+     "name": "EffectiveCounts.abv_arithmeticDerivation_le",
+     "statement": "For D admissible, [F:k] <= d, x, j, u in T_{g_d}(z), delta = delta(x, u): (i) if r >= 0 and |u_f/z_f|_q <= r then |delta/(x - j)|_w <= e^(arch G_d) r for x != j and delta = 0 for x = j; (ii) at a prime w, if |c|_q <= e^(step_w) r, |u_f/z_f - c ord_q z_f|_q <= r and |x - j|_w <= 1 then |delta|_w <= r.",
+     "hypotheses": [
+      "D admissible",
+      "[F:k] <= d"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Vojta/RootVelocity/Main.lean, Vojta.abs_arithmeticDerivation_le; New/Corollaries/FieldCount/RelativeMinimum.lean, proof of FieldCount.isIntegral_arithmeticDerivation"
+     },
+     "prerequisites": [
+      "target:7.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "xEqualsJ",
+       "kind": "degenerate",
+       "statement": "x = j in {0,1} over Q: z_{a_0} = -j, z_{a_1} = 1 force u_{a_0} = u_{a_1} = 0 and delta = 0 directly"
+      }
+     ]
+    },
+    {
+     "id": "7.13",
+     "kind": "theorem",
+     "name": "EffectiveCounts.eq_zero_of_arithmeticDerivation_eq_zero",
+     "statement": "For a minor set D, any k <= F, x in F and u in T_{g_d}(z) over k: delta(x, u) = 0 implies u = 0.",
+     "hypotheses": [
+      "D a minor set",
+      "u tangent to relations of size g_d"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Vojta/RootVelocity/Main.lean, Vojta.eq_zero_of_arithmeticDerivation_eq_zero"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.3",
+      "mathlib:minpoly.dvd",
+      "mathlib:MvPolynomial.pderiv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tangencyNeeded",
+       "kind": "non-example",
+       "statement": "d = 2, x = sqrt 2, u = (-2, 0, 1) on (a_0, a_1, a_2): delta = 0 with u != 0, excluded since z_{a_2} = 1 forces u_{a_2} = 0"
+      }
+     ]
+    },
+    {
+     "id": "7.14",
+     "kind": "theorem",
+     "name": "EffectiveCounts.absLogHeight₁_derivativeMinor_le",
+     "statement": "For a minor set D, [F:k] <= d, x in F, g >= g_d and H >= 1 with h(x) <= H: h(z_f) <= g (2d+1) H for every f in D.",
+     "hypotheses": [
+      "D a minor set",
+      "[F:k] <= d",
+      "g >= g_d",
+      "H >= 1",
+      "h(x) <= H"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Vojta/RootVelocity/Main.lean, Abc.Relative.absLogHeight₁_derivativeMinor_le"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "mathlib:Polynomial.SplittingField",
+      "mathlib:NumberField.totalWeight_eq_finrank",
+      "tauceti:NumberField.absLogHeight₁_eq_of_minpoly_eq",
+      "tauceti:NumberField.absLogHeight₁_eq_div",
+      "tauceti:Height.mulHeightAff_fin_one",
+      "tauceti:AbsoluteValue.apply_aeval_le_of_totalDegree_le",
+      "tauceti:IsNonarchimedean.apply_aeval_le_of_totalDegree_le",
+      "tauceti:Height.mulHeight₁_le_pow_mul_prod_mulHeightAff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Hatleast1",
+       "kind": "non-example",
+       "statement": "x = 0, d = 1, f = 2 a_1: z_f = 2 of height log 2 > 0 = bound at H = 0"
+      },
+      {
+       "name": "rationalTwo",
+       "kind": "computation",
+       "statement": "x = 2, d = 1: z_{a_0} = -2, height log 2 <= 3g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Relative minima and the rigidity of their points of derivative minors",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "EffectiveCounts.IsRelativeMinimum",
+     "statement": "alpha in K is a relative minimum if it is a nonzero algebraic integer and every algebraic integer beta in K with w(beta) < w(alpha) at every infinite place is 0.",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/NumberField/House/SmallGenerator.lean, NumberField.IsRelativeMinimum"
+     },
+     "prerequisites": [
+      "mathlib:NumberField.InfinitePlace",
+      "mathlib:NumberField.InfinitePlace.prod_eq_abs_norm",
+      "mathlib:NumberField.RingOfIntegers"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.IsRelativeMinimum.of_isUnit",
+       "role": "examples",
+       "statement": "every unit of O_K is a relative minimum"
+      },
+      {
+       "name": "EffectiveCounts.IsRelativeMinimum.mul_root_of_unity",
+       "role": "invariance",
+       "statement": "zeta alpha for roots of unity zeta; field isomorphisms preserve relative minima"
+      },
+      {
+       "name": "EffectiveCounts.isRelativeMinimum_rat_iff",
+       "role": "computation",
+       "statement": "the relative minima of Q are 1 and -1"
+      }
+     ],
+     "tests": [
+      {
+       "name": "nonUnit",
+       "kind": "computation",
+       "statement": "1 + sqrt 3 in Q(sqrt 3), norm -2, is a relative minimum and not a unit"
+      },
+      {
+       "name": "notMinima",
+       "kind": "non-example",
+       "statement": "2 in Q and 1 + i in Q(i) are not: 1 lies below them"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "EffectiveCounts.isIntegral_arithmeticDerivation",
+     "statement": "P_m(alpha) in Q^({*} u D) has m at * and the derivative minors over Q at f in D. For D admissible, [K:Q] <= d, m >= 1 squarefree with K unramified outside m, alpha in O_K, u with u_* = 0, (u_f) in T_{g_d}((z_f)) and u/z in Lambda_z: delta(alpha, (u_f)) is an algebraic integer.",
+     "hypotheses": [
+      "D admissible",
+      "[K:Q] <= d",
+      "m squarefree",
+      "K unramified outside m",
+      "alpha integral"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Corollaries/FieldCount/RelativeMinimum.lean, FieldCount.derivativeMinorPoint, FieldCount.isIntegral_arithmeticDerivation"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.12",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.5"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.derivativeMinorPoint",
+       "role": "definition",
+       "statement": "P_m(alpha) depends only on the minimal polynomial of alpha over Q"
+      }
+     ],
+     "tests": [
+      {
+       "name": "squarefreeNeeded",
+       "kind": "non-example",
+       "statement": "m = 4: the coordinate * gives only |2c|_2 <= 1, |c|_2 <= 2 > 2^(1/e) above a ramified prime"
+      },
+      {
+       "name": "rationalIntegers",
+       "kind": "computation",
+       "statement": "K = Q, d = 1, alpha in Z: delta = -u_{a_0}, and the lattice condition at a_0 puts u_{a_0} in Z_p for every p"
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "EffectiveCounts.derivativeMinorPoint_mem_rigidPoints",
+     "statement": "For D, K, m as in 8.2, alpha a relative minimum, R0 > G_d and H >= log m, H >= G_d (2d+1)(h(alpha) + 1): P_m(alpha) is in R(R0, {m}, (R0)_l, H).",
+     "hypotheses": [
+      "as in 8.2",
+      "alpha a relative minimum",
+      "R0 > G_d",
+      "H >= log m",
+      "H >= G_d (2d+1)(h(alpha)+1)"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Corollaries/FieldCount/RelativeMinimum.lean, FieldCount.derivativeMinorPoint_mem_rigidPoints"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:8.2",
+      "target:7.12",
+      "target:7.13",
+      "target:7.14",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.3",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.7",
+      "tauceti:NumberField.absLogHeight₁_natCast"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rationalUnits",
+       "kind": "computation",
+       "statement": "K = Q, alpha = +-1: P_m(+-1) rigid for R0 > G_d, H >= max(log m, G_d(2d+1))"
+      },
+      {
+       "name": "logM",
+       "kind": "non-example",
+       "statement": "H >= log m is needed: m is a coordinate of height log m"
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_derivativeMinorPoint_rigid_le",
+     "statement": "Assume S. For D admissible, A of characteristic 0, a growth scale sigma with G_d < sigma(s), H >= 0, m natural: at most T4(sigma(s+27)) e^(H/sigma(s)) algebraic alpha in A of degree <= d have P_m(alpha) in R(sigma(s), {m}, (sigma(s))_l, H).",
+     "hypotheses": [
+      "S (base 3.1)",
+      "D admissible",
+      "A a field of characteristic 0",
+      "sigma a growth scale",
+      "G_d < sigma(s)",
+      "H >= 0"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Corollaries/FieldCount/UnramifiedOutside.lean, FieldCount.cardLE_setOf_derivativeMinorPoint_mem_rigidPoints"
+     },
+     "prerequisites": [
+      "target:8.2",
+      "target:7.11",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.7",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.9",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §6.3",
+      "mathlib:Polynomial.card_roots'"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "algebraicNeeded",
+       "kind": "non-example",
+       "statement": "A = C: transcendental alpha have minpoly 0 and one common point; the set would be uncountable"
+      },
+      {
+       "name": "sigmaX",
+       "kind": "computation",
+       "statement": "with sigma_X: T4(sigma_X(s+27)) e^(H/sigma_X(s))"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Relative minima of small height that generate a field",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "EffectiveCounts.exists_isRelativeMinimum_adjoin_eq_top",
+     "statement": "K of degree n, w0 infinite of multiplicity m0, phi defining w0, k <= K with phi(k) not real unless w0 is real: K has a relative minimum alpha with k(alpha) = K, w(alpha) <= 1/e at w != w0 and h(alpha) <= 1 + log|disc K|/(2n). Corollary: i in K with i^2 = -1 gives K = Q(i, alpha) with h(alpha) <= 8(1 + log n) + log|disc K|/n + 1.",
+     "hypotheses": [
+      "K a number field",
+      "phi(k) not contained in R unless w0 is real"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/NumberField/House/SmallGenerator.lean, NumberField.adjoin_pair_eq_top, NumberField.exists_isRelativeMinimum"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "mathlib:NumberField.mixedEmbedding.minkowskiBound",
+      "mathlib:NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis",
+      "mathlib:NumberField.mixedEmbedding.convexBodyLT_volume",
+      "mathlib:NumberField.mixedEmbedding.exists_ne_zero_mem_ringOfIntegers_lt",
+      "mathlib:NumberField.Embeddings.finite_of_norm_le",
+      "mathlib:NumberField.InfinitePlace.prod_eq_abs_norm",
+      "mathlib:Field.primitive_element_iff_algHom_eq_of_eval",
+      "mathlib:NumberField.logHeight₁_eq",
+      "tauceti:NumberField.absLogHeight₁_eq_div"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rationals",
+       "kind": "degenerate",
+       "statement": "K = Q: alpha = +-1, h = 0 <= 1"
+      },
+      {
+       "name": "sqrtTwo",
+       "kind": "computation",
+       "statement": "K = Q(sqrt 2), k = Q, real w0: alpha = +-(3 + 2 sqrt 2), h = 0.881 <= 1.520; 1 + sqrt 2 is outside the box"
+      },
+      {
+       "name": "separationNeeded",
+       "kind": "non-example",
+       "statement": "K = Q(i), k = Q, complex w0: alpha = 1 is a minimum of B with Q(alpha) = Q != K"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Discriminants under restricted ramification, extensions by an l-th root, and intermediate fields",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "EffectiveCounts.log_rootDiscr_le_of_isUnramifiedOutside",
+     "statement": "For L/K of degree n unramified outside a finite set S of primes of K: log rd(L) <= log rd(K) + (1/[K:Q]) sum_{v in S} log N(v) + log lcm(1..n), and log lcm(1..n) <= 6n. Over Q: log|disc L|/n <= sum_{p | m} log p + 6n, 8(1 + log n) + log|disc L|/n <= log m + 14n, |disc L| <= (m 3^(6n))^n.",
+     "hypotheses": [
+      "L/K number fields",
+      "S finite",
+      "L/K unramified outside S",
+      "m >= 1 for the form over Q"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/NumberField/Discriminant/Bounds.lean, NumberField.IsUnramifiedOutside, NumberField.IsUnramifiedOutside.log_rootDiscr_le, NumberField.IsUnramifiedOutside.logDegreeRootDiscr_le, NumberField.IsUnramifiedOutside.natAbs_discr_le"
+     },
+     "prerequisites": [
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "mathlib:NumberField.rootDiscr",
+      "mathlib:Algebra.IsUnramifiedIn",
+      "mathlib:dvd_differentIdeal_iff",
+      "mathlib:Ideal.sum_ramification_inertia",
+      "mathlib:Chebyshev.psi_eq_log_lcmUpto",
+      "mathlib:Chebyshev.psi_le_const_mul_self",
+      "tauceti:TauCeti.NumberField.rootDiscr_eq_mul_rpow_absNorm_differentIdeal",
+      "tauceti:IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_le_ramificationIdx_sub_one_add_multiplicity_span"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "hypothesisCarries",
+       "kind": "non-example",
+       "statement": "m = 1: Q(sqrt p) with p > e^24 violates log|disc|/2 <= 12, being ramified at p"
+      },
+      {
+       "name": "zetaEight",
+       "kind": "computation",
+       "statement": "L = Q(zeta_8), K = Q(i): log 4 <= log 2 + log 2/2 + log 2; relative different exponent 4 <= 5"
+      },
+      {
+       "name": "wildNeeded",
+       "kind": "compatibility",
+       "statement": "Q(sqrt 2): different exponent 3 = e - 1 + v_P(e) > e - 1"
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "EffectiveCounts.isUnramifiedIn_adjoin_root",
+     "statement": "K a number field, E >= K a field, l >= 1, z in K nonzero, y in E with y^l = z: [K(y):K] <= l and every prime v of O_K with residue characteristic not dividing l and l | ord_v(z) is unramified in K(y). Over Q: K unramified outside N >= 1 and l | ord_v(z) at primes of residue characteristic not dividing N give K(y) of degree <= l[K:Q] unramified outside lN.",
+     "hypotheses": [
+      "K a number field",
+      "l >= 1",
+      "y^l = z"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/NumberField/Ideal/Kummer.lean, IntermediateField.finrank_adjoin_le_of_pow_eq, NumberField.IsUnramifiedOutside.adjoin_of_pow_eq"
+     },
+     "prerequisites": [
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "mathlib:minpoly.isIntegrallyClosed_dvd",
+      "mathlib:dvd_differentIdeal_iff",
+      "mathlib:aeval_derivative_mem_differentIdeal",
+      "mathlib:Ideal.ramificationIdx_tower",
+      "mathlib:Algebra.IsUnramifiedIn",
+      "mathlib:Algebra.isUnramifiedIn_iff_forall_ramificationIdx_eq_one"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "residueChar",
+       "kind": "non-example",
+       "statement": "K = Q, l = 2, z = -1: ord even everywhere, Q(i) ramified at 2 = residue characteristic dividing l"
+      },
+      {
+       "name": "orderNeeded",
+       "kind": "non-example",
+       "statement": "z = 3, l = 2: Q(sqrt 3) ramified at 3"
+      },
+      {
+       "name": "twelve",
+       "kind": "computation",
+       "statement": "z = 12: only 3 has odd order; Q(sqrt 3) ramified exactly at 2 and 3"
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_intermediateField_le_two_pow",
+     "statement": "For L/k finite separable, L has at most 2^[L:k] intermediate fields; an embedded field L has at most 2^[L:Q] subfields.",
+     "hypotheses": [
+      "L/k finite separable"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/NumberField/Ideal/Kummer.lean, IntermediateField.cardLE_Iic"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticStatisticsPartI §0.7",
+      "mathlib:normalClosure",
+      "mathlib:IsGalois.normalClosure",
+      "mathlib:IsGalois.intermediateFieldEquivSubgroup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "biquadratic",
+       "kind": "non-example",
+       "statement": "Q(sqrt 2, sqrt 3): degree 4, five subfields; a linear bound fails"
+      },
+      {
+       "name": "inseparable",
+       "kind": "non-example",
+       "statement": "F_p(s,t) <= F_p(s^(1/p), t^(1/p)): infinitely many intermediate fields"
+      },
+      {
+       "name": "cyclotomicSeven",
+       "kind": "computation",
+       "statement": "Q(zeta_7): degree 6, four subfields"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "Counting fields unramified outside m",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_unramifiedOutside_containing_le",
+     "statement": "Assume S. For A algebraically closed of characteristic 0, i in A with i^2 = -1, sigma a growth scale, G_d <= sigma(s), m >= 2: at most T4(sigma(s+37)) m^(1/sigma(s)) embedded fields of degree <= d contain i and are unramified outside m.",
+     "hypotheses": [
+      "S",
+      "A algebraically closed of characteristic 0",
+      "G_d <= sigma(s)",
+      "m >= 2"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Corollaries/FieldCount/UnramifiedOutside.lean, FieldCount.cardLE_unramifiedOutside_containing"
+     },
+     "prerequisites": [
+      "target:7.11",
+      "target:8.3",
+      "target:8.4",
+      "target:9.1",
+      "target:10.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.9",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1",
+      "mathlib:Nat.primeFactors"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "numerics",
+       "kind": "computation",
+       "statement": "32 s^3 (2s+1) <= s^11 and log m + 14 s + 2 <= 32 s log m for s, m >= 2 (1280 <= 2048; 30.7 <= 44.4)"
+      },
+      {
+       "name": "mOne",
+       "kind": "degenerate",
+       "statement": "m = 1: U(d, 1) = {Q} contains no field with i"
+      }
+     ]
+    },
+    {
+     "id": "11.2",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_unramifiedOutside_le",
+     "statement": "Assume S. For a growth scale sigma with G_(2d) <= sigma(s) and m >= 1: #U(d, m) <= T4(sigma(s+38)) m^(1/sigma(s)).",
+     "hypotheses": [
+      "S",
+      "G_(2d) <= sigma(s)",
+      "m >= 1"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Corollaries/FieldCount/UnramifiedOutside.lean, FieldCount.cardLE_unramifiedOutside"
+     },
+     "prerequisites": [
+      "target:10.2",
+      "target:10.3",
+      "target:11.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.9",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "throughZetaEight",
+       "kind": "computation",
+       "statement": "Q(i), Q(sqrt 2), Q(sqrt -2) all lie in Q(zeta_8) of U(4, 2), which has five subfields"
+      }
+     ]
+    },
+    {
+     "id": "11.3",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_unramifiedOutside_le_explicit",
+     "statement": "Assume S. For d and n, m >= 1: #U(d, m) <= A(d, n) m^(1/n), A(d, n) = T4((n+1)^(2^((d+40)^2))).",
+     "hypotheses": [
+      "S",
+      "n >= 1",
+      "m >= 1"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Corollaries/FieldCount/UnramifiedOutside.lean, FieldCount.cardLE_unramifiedOutside_explicit, FieldCount.exists_cardLE_unramifiedOutside"
+     },
+     "prerequisites": [
+      "target:11.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.8",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.9",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1",
+      "tauceti:Nat.monotone_tower"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "towerInequality",
+       "kind": "computation",
+       "statement": "2(4d+4)^(8d+8) <= 2^((d+1)(d+79)) for d <= 60, 62 bits spare at d = 0"
+      },
+      {
+       "name": "identity",
+       "kind": "computation",
+       "statement": "(d+1)(d+79) + 1521 = (d+40)^2: 1600 at d = 0, 1764 at d = 2"
+      },
+      {
+       "name": "quadratic",
+       "kind": "compatibility",
+       "statement": "U(2, m) has 2^r (m odd) or 2^(r+2) (m even) elements: 1, 4, 2, 8, 16, 32, 64 at m = 1, 2, 3, 6, 30, 210, 2310"
+      }
+     ]
+    },
+    {
+     "id": "11.4",
+     "kind": "theorem",
+     "name": "EffectiveCounts.pow_mul_fieldConstant_le",
+     "statement": "For n >= 1 and l <= d': l^(l+1) A(d', n) <= A(d'+1, n); hence l^(l+1) A(dl, n) <= B(d, l, n) for d >= 1.",
+     "hypotheses": [
+      "n >= 1",
+      "l <= d'"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "New/Corollaries/FieldCount/UnramifiedOutside.lean, FieldCount.pow_mul_tower_le"
+     },
+     "prerequisites": [
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.8",
+      "tauceti:Nat.tower",
+      "tauceti:Nat.monotone_tower"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nZero",
+       "kind": "non-example",
+       "statement": "n = 0: A(d', 0) = 65536 for all d', and 2^3 65536 > 65536"
+      },
+      {
+       "name": "smallL",
+       "kind": "degenerate",
+       "statement": "l = 0, 1 cost nothing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "12",
+   "title": "From fields unramified outside m to discriminants, the index condition and class-group torsion",
+   "targets": [
+    {
+     "id": "12.1",
+     "kind": "theorem",
+     "name": "EffectiveCounts.isUnramifiedOutside_floorRoot",
+     "statement": "For an embedded field K and a prime p | disc K there is gamma in Aut(A/Q) with ind(K, gamma) >= 1 and p^ind(K, gamma) | disc K. Hence Ind(a), a >= 1, implies K unramified outside Nat.floorRoot a |disc K| (>= 1).",
+     "hypotheses": [
+      "A algebraically closed of characteristic 0",
+      "a >= 1"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/NumberField/Discriminant/FieldCounts.lean, NumberField.isUnramifiedOutside_floorRoot; Lib/NumberField/Discriminant/Index.lean, NumberField.pow_sum_cycleType_sub_one_dvd_discr"
+     },
+     "prerequisites": [
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "mathlib:normalClosure",
+      "mathlib:Ideal.inertia",
+      "mathlib:Algebra.IsInvariant.orbit_eq_primesOver",
+      "mathlib:Ideal.card_inertia_eq_ramificationIdxIn",
+      "mathlib:Ideal.ramificationIdx_tower",
+      "mathlib:IsArithFrobAt.exists_of_isInvariant",
+      "mathlib:pow_sub_one_dvd_differentIdeal",
+      "mathlib:NumberField.absNorm_differentIdeal",
+      "mathlib:NumberField.not_dvd_discr_iff_isUnramifiedIn",
+      "mathlib:Nat.floorRoot",
+      "mathlib:Nat.pow_dvd_iff_dvd_floorRoot",
+      "tauceti:AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.exists_pow_embeddingIndex_dvd_discr",
+       "role": "key lemma",
+       "statement": "for p | disc K some gamma has 1 <= ind(K, gamma) <= sum_P (e_P - 1) f_P and p^ind | disc K"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cyclicCubic",
+       "kind": "computation",
+       "statement": "disc 49, Ind(2), floorRoot 2 49 = 7"
+      },
+      {
+       "name": "discMinus23",
+       "kind": "compatibility",
+       "statement": "x^3 - x - 1, disc -23 squarefree: an index-1 automorphism exists, so Ind(2) fails (S_3)"
+      },
+      {
+       "name": "pureCubic",
+       "kind": "computation",
+       "statement": "Q(cbrt 2), disc -108: Ind(1) only, floorRoot 1 108 = 108"
+      }
+     ]
+    },
+    {
+     "id": "12.2",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_le_of_fieldCountBound",
+     "statement": "Cnt(d, C, eps): for every m >= 1, #U(d, m) <= C m^eps. Given it: at most C m^eps fields of degree <= d with all discriminant primes dividing m; at most C D^eps with |disc| = D; for eps >= 0, a >= 1, X >= 1 at most C X^(1/a + eps) with |disc| <= X satisfying Ind(a).",
+     "hypotheses": [
+      "Cnt(d, C, eps)",
+      "eps >= 0 for the third count",
+      "a >= 1",
+      "X >= 1"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/NumberField/Discriminant/FieldCounts.lean, NumberField.unramifiedOutside, NumberField.card_le_of_prime_dvd_discr, NumberField.card_le_of_natAbs_discr_eq, NumberField.card_le_of_discr_le_of_index, NumberField.card_le_of_discr_le"
+     },
+     "prerequisites": [
+      "target:12.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:ArithmeticStatisticsPartI §0.7"
+     ],
+     "api": [
+      {
+       "name": "EffectiveCounts.FieldCountBound",
+       "role": "definition",
+       "statement": "the statement Cnt(d, C, eps)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "aOne",
+       "kind": "degenerate",
+       "statement": "a = 1: Ind(1) always, third count C X^(1+eps)"
+      },
+      {
+       "name": "Done",
+       "kind": "degenerate",
+       "statement": "D = 1: only Q (abs_discr_gt_two), 1 <= C is Cnt at m = 1"
+      }
+     ]
+    },
+    {
+     "id": "12.3",
+     "kind": "theorem",
+     "name": "EffectiveCounts.torsionCount_le",
+     "statement": "For every number field K and l >= 1: h_l(K) <= l^l #U([K:Q] l, l |disc K|). Hence d >= [K:Q] and Cnt(dl, C, eps) give h_l(K) <= l^l l^eps C |disc K|^eps.",
+     "hypotheses": [
+      "K a number field",
+      "l >= 1",
+      "A algebraically closed of characteristic 0"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Lib/NumberField/Discriminant/FieldCounts.lean, NumberField.card_classGroup_torsion_le, NumberField.card_classGroup_torsion_le_rpow; Lib/NumberField/Ideal/Kummer.lean, NumberField.exists_torsion_classGroup_representatives, IntermediateField.cardLE_setOf_mem_of_pow_eq"
+     },
+     "prerequisites": [
+      "target:10.2",
+      "target:12.2",
+      "roadmap:ArithmeticStatisticsPartIV §3.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "mathlib:IsAlgClosed.lift",
+      "mathlib:ClassGroup.mk0_surjective",
+      "mathlib:ClassGroup.mk0_eq_one_iff",
+      "mathlib:FractionalIdeal.count_pow",
+      "mathlib:IsGalois.fixedField_fixingSubgroup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rationals",
+       "kind": "degenerate",
+       "statement": "K = Q: h_l = 1 <= l^l #U(l, l)"
+      },
+      {
+       "name": "sqrtMinusFive",
+       "kind": "computation",
+       "statement": "Q(sqrt -5), l = 2: h_2 = 2, z_c = 2, M_c = Q(sqrt -5, sqrt 2) unramified outside 40"
+      },
+      {
+       "name": "notInjective",
+       "kind": "non-example",
+       "statement": "l = 3, c of order 3: choices z_{c^2} = z_c^2 give one field for two classes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "13",
+   "title": "The ten counting and torsion statements",
+   "targets": [
+    {
+     "id": "13.1",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_discrPrimes_dvd_le_explicit",
+     "statement": "Assume S. For n, m >= 1: at most A(d, n) m^(1/n) embedded fields of degree <= d have all discriminant primes dividing m.",
+     "hypotheses": [
+      "S",
+      "n, m >= 1"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.card_numberFields_unramified_outside_explicit"
+     },
+     "prerequisites": [
+      "target:11.3",
+      "target:12.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degenerate",
+       "kind": "degenerate",
+       "statement": "d = 0 empty; d = 1 only Q: 1 <= A(1, n) m^(1/n)"
+      },
+      {
+       "name": "quadratic",
+       "kind": "compatibility",
+       "statement": "degree <= 2: 2^(r+2) <= 2^(2^n+2) m^(1/n) < A(2, n) m^(1/n)"
+      }
+     ]
+    },
+    {
+     "id": "13.2",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_discr_eq_le_explicit",
+     "statement": "Assume S. For n, D >= 1: at most A(d, n) D^(1/n) embedded fields of degree <= d have |disc K| = D.",
+     "hypotheses": [
+      "S",
+      "n, D >= 1"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.card_numberFields_discr_eq_explicit"
+     },
+     "prerequisites": [
+      "target:11.3",
+      "target:12.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Done",
+       "kind": "degenerate",
+       "statement": "D = 1: only Q"
+      },
+      {
+       "name": "quadraticMultiplicity",
+       "kind": "computation",
+       "statement": "degree <= 2: at most two fields per |disc|, first at 8; exact for |D| <= 10^4"
+      }
+     ]
+    },
+    {
+     "id": "13.3",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_discr_le_le_explicit",
+     "statement": "Assume S. For n >= 1 and real X >= 1: at most A(d, n) X^(1+1/n) embedded fields of degree <= d have |disc K| <= X.",
+     "hypotheses": [
+      "S",
+      "n >= 1",
+      "X >= 1"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.card_numberFields_discr_le_explicit"
+     },
+     "prerequisites": [
+      "target:11.3",
+      "target:12.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quadraticCounts",
+       "kind": "computation",
+       "statement": "6, 61, 607, 6086 quadratic fields with |D| <= 10, ..., 10^4"
+      }
+     ]
+    },
+    {
+     "id": "13.4",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_malle_le_explicit",
+     "statement": "Assume S. For a, n >= 1 and X >= 1: at most A(d, n) X^(1/a + 1/n) embedded fields of degree <= d with |disc K| <= X satisfy Ind(a).",
+     "hypotheses": [
+      "S",
+      "a, n >= 1",
+      "X >= 1"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.malle_upper_bound_explicit"
+     },
+     "prerequisites": [
+      "target:11.3",
+      "target:12.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "aOne",
+       "kind": "degenerate",
+       "statement": "a = 1 is 13.3"
+      },
+      {
+       "name": "quadraticIndex",
+       "kind": "computation",
+       "statement": "degree <= 2, a >= 2: only Q"
+      }
+     ]
+    },
+    {
+     "id": "13.5",
+     "kind": "theorem",
+     "name": "EffectiveCounts.torsionCount_le_explicit",
+     "statement": "Assume S. For l, n >= 1 and every number field K with [K:Q] <= d: #Cl(K)[l] <= B(d, l, n) |disc K|^(1/n), B(d, l, n) = T4((n+1)^(2^((dl+41)^2))).",
+     "hypotheses": [
+      "S",
+      "l, n >= 1",
+      "[K:Q] <= d"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.classGroup_torsion_le_explicit"
+     },
+     "prerequisites": [
+      "target:11.3",
+      "target:11.4",
+      "target:12.3",
+      "roadmap:ArithmeticStatisticsPartIV §3.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lOne",
+       "kind": "degenerate",
+       "statement": "l = 1: 1 <= B"
+      },
+      {
+       "name": "imaginaryQuadratic",
+       "kind": "computation",
+       "statement": "#Cl[2] = 2^(t-1) (2, 4, 8, 16 at -15, -84, -420, -5460); #Cl[3] = 3 at -23, 9 at -3299 (Z/3 x Z/9); class number 1 at the nine discriminants"
+      }
+     ]
+    },
+    {
+     "id": "13.6",
+     "kind": "theorem",
+     "name": "EffectiveCounts.exists_counts_le",
+     "statement": "Assume S. For every d (a >= 1, l >= 1) and eps > 0 there is C with the bounds C m^eps, C D^eps, C X^(1+eps), C X^(1/a+eps) (C independent of a), C |disc K|^eps; C chosen after d, eps (a, l), before m, D, X, K.",
+     "hypotheses": [
+      "S",
+      "eps > 0"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.card_numberFields_unramified_outside, Statements.card_numberFields_discr_eq, Statements.card_numberFields_discr_le, Statements.malle_upper_bound, Statements.classGroup_torsion_le"
+     },
+     "prerequisites": [
+      "target:11.3",
+      "target:12.2",
+      "target:12.3",
+      "roadmap:ArithmeticStatisticsPartIV §3.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quantifierOrder",
+       "kind": "non-example",
+       "statement": "C after m would reduce (a') to Hermite's finiteness"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "EffectiveCountsOfNumberFieldsAndClassGroupTorsion",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.5",
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§3.1",
+    "§6.3"
+   ],
+   "what": "the base: the index and Ind(a), U(d, m) and the constants A, B; step-normalised places, sizes, tangent spaces, the log tangent norm, rigid points, sigma_X and growth scales; the proposition S and the count of rigid points"
+  },
+  {
+   "roadmap": "ArithmeticStatisticsPartI",
+   "sections": [
+    "§0.7"
+   ],
+   "what": "embedded number fields"
+  },
+  {
+   "roadmap": "ArithmeticStatisticsPartIV",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "torsion counts h_l(K) = #Cl(K)[l]"
+  },
+  {
+   "roadmap": "ArithmeticGaloisDuality",
+   "sections": [
+    "§R02.3.1"
+   ],
+   "what": "the convention 'unramified outside S' through Algebra.IsUnramifiedIn"
+  },
+  {
+   "roadmap": "ArithmeticStatisticsPartV",
+   "sections": [
+    "§3.3"
+   ],
+   "what": "count of quadratic fields by fundamental discriminants (Checks only)"
+  },
+  {
+   "roadmap": "ImaginaryQuadraticClassNumber",
+   "sections": [
+    "§1.3",
+    "§2.3"
+   ],
+   "what": "forms and ideal classes; the class-number bound (Checks only)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII",
+   "what": "the comparison of Layer 13 and of 10.1 with the library's counts and bounds; planned as the third part of the family"
+  },
+  {
+   "roadmap": "ArithmeticStatisticsPartV",
+   "what": "13.4 gives, given S, the upper clause of the weak Malle conjecture of its section on Malle predictions with an explicit constant"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "size-calculus",
+   "title": "Further rules for sizes of ring elements over a set",
+   "neededBy": [
+    "7.4",
+    "7.7",
+    "7.8",
+    "7.9",
+    "7.11"
+   ],
+   "detail": "The base's sizes (its 2.2) have the product and two-term sum rules and finiteness, but not the sum of 2^k terms, the size of a determinant, the explicit count 2^((g+2)(g+1)^n) of elements of size g over an n-element set, sizes of coefficients and of the derivatives of the generic polynomial. They belong with the base's 2.2; the base is a design not on main, so they are planned here as 7.4, a section of its own.",
+   "needs": "For a commutative ring R and S subset R: sums of 2^k elements of size g have size g + k; n x n determinants of entries of size g have size n(g + n); at most 2^((g+2)(g+1)^n) elements have size g over an n-element S; coefficients of a polynomial of size g over S u {X} have size g over S.",
+   "supplier": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII",
+   "section": "7.4 (a section of its own; belongs with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2, sizes and relations of size g)"
+  }
+ ]
+}
