@@ -27,7 +27,7 @@ How it sits in Tau Ceti. Mathlib provides Witt vectors and their structure polyn
 - **Monomial spans.** span{X^a : a ∈ C} is Mathlib `MvPolynomial.restrictSupport` of C. "P has ω-weight ≤ γ" (or <, ≥, >) means that every monomial in the support of P does; "homogeneous of ω-weight γ" means every monomial has weight γ, and 0 is homogeneous of every weight. P_<N = span{X^a : w_1(a) < N}.
 - **Points.** W(S) is Mathlib `WittVector` p S. A point over a commutative K-algebra S is a family z = (z_l)_(l∈ι) with z_l ∈ W(S); points are added with Witt addition in each l, written ⊕, and P(z) is the evaluation X_(l,j) ↦ (z_l)_j. The generic point X has (X_l)_j = X_(l,j) for j < dep(l) and 0 for j ≥ dep(l); Y is a second generic point in new variables. For y ∈ ℤ^ι, the integer point ⟨y⟩ has ⟨y⟩_l the image of y_l under the ring map ℤ → W(K). The Frobenius twist of z by i : ι → ℕ is l ↦ F^(i_l)(z_l), with F = Mathlib `WittVector.frobenius`.
 - **Signs and directions, with witnesses.** Witt addition has Mathlib's sign: the first two coordinates of ξ ⊕ η are ξ_0 + η_0 and ξ_1 + η_1 − Σ_(0<i<p) (binom(p, i)/p)·ξ_0^i·η_0^(p−i). For p = 2 the second is ξ_1 + η_1 − ξ_0η_0, so the integer 2 has Witt coordinates (2, −1, …) over ℤ and (0, 1, …) over 𝔽_2. The coefficient operators read the second variable, D_I(P) = coefficient of Y^I in P(X ⊕ Y), and translation is τ_y(P) = P(y ⊕ X); in depth 1, τ_⟨1⟩(X_l) = X_l + 1 and D_I is the Hasse derivative of order I. Vanishing is strict: V_y(ω, θ) = {P : τ_y(P) has ω-weight > θ}.
-- **Lettered statements.** Within each layer the principal statements carry the letters (a), (b), … in order, and each letter stands in the heading of the section that proves it, so Layer 1(c) is 1.5. A primed letter, as in (a′), marks a statement placed before the one with the same letter.
+- **Lettered statements.** Within each layer the principal statements carry the letters (a), (b), … in order, and each letter stands in the heading of the section that proves it, so Layer 1(c) is 1.5. A primed letter, as in (a′) or (c′), marks a statement added next to the one with the same letter.
 - **Names.** The sequences of 3.2 are Artin–Hasse residue sequences; "exponential sequence" names the sequence 0 → ℤ → 𝒪 → 𝒪^× → 0 elsewhere in the repository. ⟨y⟩ is an integer point, not a Witt lift. The tuples of 4.5 are lift data, and the data of 5.1 are coordinate duality data, to keep them apart from the duality data of other roadmaps. Φ of 2.5 is the weight-one embedding. "Weighted homogeneous" in 1.1 is the classical "isobaric" of Witt polynomials, not an isobaric sum of automorphic representations.
 - **Sources.** AAC26 locates definitions and routes. It is a Lean development, so its locators are files. Write APM = projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod, and below it WCP = WittCoordinatePolynomials, WGR = WittGroupRepresentations, AH = ArtinHasseExponentials and DIE = DerivativeIdealElimination. Statements are in this roadmap's words and generality, and none of the source's identifiers is used. Where a statement is more general than the source's, the section says so.
 
@@ -123,7 +123,7 @@ Route. Substitute y for X, respectively for Y, in P(X ⊕ Y) = Σ_I D_I(P)·Y^I,
 
 ### 1.6 (d) The digit-degree law
 
-Prove that every monomial X^a of D_I(X^b) has d(a) + d(I) = d(b). Hence D_I maps the polynomials of ω-weight ≤ γ (respectively <, ≥, >, homogeneous of weight γ) into those of ω-weight ≤ γ − w_ω(I) (respectively <, ≥, >, homogeneous of weight γ − w_ω(I)); D_I maps V_y(ω, γ) into V_y(ω, γ − w_ω(I)); D_I preserves P_<N and vanishes on P_<N when w_1(I) ≥ N. (AAC26, WCP/MvPolynomialIffAeval.lean; WGR/ExistsLift.lean for D_I on P_<N.)
+Prove that every monomial X^a of D_I(X^b) has d(a) + d(I) = d(b). Hence D_I maps the polynomials of ω-weight ≤ γ (respectively <, ≥, >, homogeneous of weight γ) into those of ω-weight ≤ γ − w_ω(I) (respectively <, ≥, >, homogeneous of weight γ − w_ω(I)); D_I maps V_y(ω, γ) into V_y(ω, γ − w_ω(I)); D_I preserves P_<N and vanishes on P_<N when w_1(I) ≥ N. (AAC26, WCP/PderivEqZero.lean for the law; WCP/MvPolynomialIffAeval.lean for the weight forms; WGR/ExistsLift.lean for D_I on P_<N.)
 
 Route. Δ(X^b) = ∏_β S_(j(β))(X_(l(β)), Y_(l(β)))^(b_β), and S_j is weighted homogeneous of weight p^j in the coordinates of one variable (1.1), so every monomial X^a·Y^I of Δ(X^b) has d_l(a) + d_l(I) = d_l(b) for every l. Weights are linear in d (1.2). For V_y use D_I∘τ_y = τ_y∘D_I (1.4). On P_<N, a monomial of D_I(X^b) has w_1 = w_1(b) − w_1(I) < N − w_1(I) ≤ 0 when w_1(I) ≥ N, which is impossible.
 
@@ -149,7 +149,7 @@ Route. By 1.5, τ_y(X^b) = Σ_a (D_a X^b)(y)·X^a, and (D_a X^b)(y) is a sum ove
 
 ### 1.8 (f) The Leibniz rule and the composition law
 
-Prove that D_I(PQ) = Σ_(I′+I″=I) D_(I′)(P)·D_(I″)(Q), and that D_I∘D_J = Σ_L n_L^(I,J)·D_L, where n_L^(I,J) ∈ ℤ (read in K) is the coefficient of X^I·Y^J in (X ⊕ Y)^L = ∏_β S_(j(β))(X_(l(β)), Y_(l(β)))^(L_β), the sum is finite, and n_L^(I,J) = 0 unless d(L) = d(I) + d(J). Hence n_L^(I,J) = n_L^(J,I), the D_I commute, and (D_I)^k lies in the K-span of the D_J with d(J) = k·d(I). (AAC26, WCP/PderivEqZero.lean for the Leibniz rule, the composition law and commutation; AH/Submodule.lean for powers.)
+Prove that D_I(PQ) = Σ_(I′+I″=I) D_(I′)(P)·D_(I″)(Q), and that D_I∘D_J = Σ_L n_L^(I,J)·D_L, where n_L^(I,J) ∈ ℤ (read in K) is the coefficient of X^I·Y^J in (X ⊕ Y)^L = ∏_β S_(j(β))(X_(l(β)), Y_(l(β)))^(L_β), the sum is finite, and n_L^(I,J) = 0 unless d(L) = d(I) + d(J). Hence n_L^(I,J) = n_L^(J,I), the D_I commute, and (D_I)^k lies in the K-span of the D_J with d(J) = k·d(I). (AAC26, WCP/PderivEqZero.lean for the Leibniz rule, the composition law and commutation; AH/Submodule.lean for powers, over infinite fields, so that the powers over every commutative ring are this roadmap's.)
 
 Route. Δ is multiplicative, which gives the Leibniz rule. D_I(D_J P) is the coefficient of Z^I·Y^J in P(X ⊕ (Z ⊕ Y)); expand P(X ⊕ W) = Σ_L D_L(P)·W^L at W = Z ⊕ Y. The support condition is 1.1, which also makes the sum finite (1.2); symmetry is the commutativity of ⊕.
 
@@ -164,7 +164,7 @@ Route. Δ is multiplicative, which gives the Leibniz rule. D_I(D_J P) is the coe
 
 Prove:
 
-- Weight bounds add under products: if P has ω-weight ≤ γ and Q has ω-weight ≤ γ′, then PQ has ω-weight ≤ γ + γ′; likewise < with ≤ gives <, ≥ with ≥ gives ≥, > with ≥ gives >, and homogeneous of weights γ and γ′ gives homogeneous of weight γ + γ′. A k-th power multiplies the bound by k.
+- Weight bounds add under products: if P has ω-weight ≤ γ and Q has ω-weight ≤ γ′, then PQ has ω-weight ≤ γ + γ′; likewise < with ≤ gives <, ≥ with ≥ gives ≥, > with ≥ gives >, and homogeneous of weights γ and γ′ gives homogeneous of weight γ + γ′. A k-th power multiplies the bound by k, for ≤, ≥ and homogeneity with every k ≥ 0 and for < and > with k ≥ 1.
 - V_y(ω, θ)·V_y(ω, θ′) ⊆ V_y(ω, θ + θ′), and V_y(ω, θ′) ⊆ V_y(ω, θ) for θ ≤ θ′; for ω ≥ 0, V_y(ω, θ) is an ideal.
 - If y_l and y′_l have the same truncation to length dep(l) at every l with ω_l ≠ 0, then V_y(ω, θ) = V_(y′)(ω, θ); if they have the same truncation at every l, then τ_y = τ_(y′).
 - If p·1 = 0 in K and z, z′ ∈ ℤ^ι satisfy z_l ≡ z′_l modulo p^(dep(l)) for every l, then τ_⟨z⟩ = τ_⟨z′⟩.
@@ -177,6 +177,7 @@ Route. Products of monomials add exponent vectors, and weights are additive (1.2
 
 **Checks.**
 
+- Depth 1, one variable: X has 1-weight < 2 and > 1/2, but X⁰ = 1 has weight 0, which is neither < 0 nor > 0, so the strict power rule needs k ≥ 1; for ≤, ≥ and homogeneity, 1 has weight 0 = 0·γ. At k = 2, X² has weight 2 < 4 and > 1.
 - Depth 1, one variable, ω = −1: V_⟨0⟩(−1, −1/2) = K, the constants, which is not an ideal (X·1 ∉ K); so ω ≥ 0 is needed for the ideal property. In one variable of depth 2 with p = 3 the same subspace is span{1, X_0}, because X_0 has weight 1/3 < 1/2.
 - Depth 1 over ℚ with p = 2: 2 ≡ 0 modulo 2, but τ_⟨2⟩(X) = X + 2 ≠ X; the congruence clause needs p·1 = 0. Over 𝔽_2 in depth 2, ⟨5⟩ = ⟨1⟩ ⊕ ⟨4⟩ and ⟨4⟩ has zero truncation to length 2, so τ_⟨5⟩ = τ_⟨1⟩.
 
@@ -209,7 +210,7 @@ Prove that if p·1 = 0 in K, then ∇_(l,j)^p = ∇_(l,j+1) for j + 1 < dep(l) a
 
 Route. When p·1 = 0, the p-th iterate of a derivation is a derivation (Tau Ceti `Derivation.iterate_leibniz_of_natCast_eq_zero`, `Derivation.pPow`), and iterates of a left-invariant derivation are left-invariant (`TauCeti.Bialgebra.comul_iterate_leftInvariantDerivation`). So by `TauCeti.Bialgebra.eq_leftInvariantDerivation`, ∇_(l,j)^p is the left-invariant derivation of its value at the identity, P ↦ ε(∇_(l,j)^p P). On a coordinate X_u this value is the coefficient of the multilinear monomial y_1⋯y_p in the coordinate u of V^j[y_1] ⊕ ⋯ ⊕ V^j[y_p], placed in the variable l (it is 0 for u in another variable). That sum is V^j([y_1] ⊕ ⋯ ⊕ [y_p]), whose coordinate j + m is weighted homogeneous of degree p^m in the y's (1.1). So only m = 1 contributes, with the coefficient of y_1⋯y_p in ((Σ_k y_k^p) − (Σ_k y_k)^p)/p, which is −(p−1)! ≡ 1 modulo p (Mathlib `ZMod.wilsons_lemma`). Hence the value at the identity is that of ∇_(l,j+1) when j + 1 < dep(l), and 0 otherwise.
 
-*Needs:* 1.1; 1.8; 2.1; Tau Ceti `Derivation.iterate_leibniz_of_natCast_eq_zero`, `Derivation.pPow`, `TauCeti.Bialgebra.comul_iterate_leftInvariantDerivation`, `TauCeti.Bialgebra.eq_leftInvariantDerivation`; Mathlib `ZMod.wilsons_lemma`.
+*Needs:* 1.1; 1.8; 2.1; Tau Ceti `Derivation.iterate_leibniz_of_natCast_eq_zero`, `Derivation.pPow`, `TauCeti.Bialgebra.comul_iterate_leftInvariantDerivation`, `TauCeti.Bialgebra.eq_leftInvariantDerivation`; Mathlib `WittVector.verschiebung`, `WittVector.teichmuller`, `ZMod.wilsons_lemma`.
 
 **Checks.**
 
@@ -244,7 +245,7 @@ Route. The Leibniz rule and the composition law of 1.8, with w_1 additive on dig
 
 ### 2.5 (e) The weight-one embedding
 
-Define Φ : K[x_l : l ∈ ι] → R(dep), the K-algebra map with x_l ↦ X_(l,0)^(p^(dep(l)−1)) when dep(l) ≥ 1 and x_l ↦ 0 when dep(l) = 0. Prove: if f is homogeneous of degree δ, then Φ(f) is homogeneous of 1-weight δ. If dep(l) ≥ 1 for every l, then for y ∈ ℤ^ι, Φ(f)(⟨y⟩) = f((y_l^(p^(dep(l)−1)))_l), computed in K; if moreover p·1 = 0 in K, this is f(y). (AAC26, DIE/GrpOver.lean; APM/ExplicitBoundsAssembly/HradNotLt.lean for the value at integer points.)
+Define Φ : K[x_l : l ∈ ι] → R(dep), the K-algebra map with x_l ↦ X_(l,0)^(p^(dep(l)−1)) when dep(l) ≥ 1 and x_l ↦ 0 when dep(l) = 0. Prove: if f is homogeneous of degree δ, then Φ(f) is homogeneous of 1-weight δ. If dep(l) ≥ 1 for every l, then for y ∈ ℤ^ι, Φ(f)(⟨y⟩) = f((y_l^(p^(dep(l)−1)))_l), computed in K; if moreover p·1 = 0 in K, this is f(y). (AAC26, DIE/GrpOver.lean, over fields; APM/ExplicitBoundsAssembly/HradNotLt.lean for the value at integer points.)
 
 Route. X_(l,0)^(p^(dep(l)−1)) has 1-weight p^(dep(l)−1)·p^(1−dep(l)) = 1. The coordinate 0 of ⟨y_l⟩ is y_l, because the ghost component 0 is the coordinate 0 and is a ring map (Mathlib `WittVector.ghostComponent`). When p·1 = 0, y^p = y in the prime field (Mathlib `ZMod.pow_card`).
 
@@ -281,7 +282,7 @@ One variable of depth 2 over 𝔽_2: ∇_0 = ∂_0 + X_0∂_1, ∇_0² = ∂_1 =
 
 ### Dependencies
 
-Layer 1; Tau Ceti `TauCeti.Bialgebra.leftInvariantDerivation`, `TauCeti.Bialgebra.eq_leftInvariantDerivation`, `Derivation.pPow` and `Derivation.iterate_leibniz_of_natCast_eq_zero`; Mathlib `MvPolynomial.pderiv`, `WittVector.frobenius`, `WittVector.ghostComponent` and `ZMod.wilsons_lemma`.
+Layer 1; Tau Ceti `TauCeti.Bialgebra.leftInvariantDerivation`, `TauCeti.Bialgebra.eq_leftInvariantDerivation`, `Derivation.pPow` and `Derivation.iterate_leibniz_of_natCast_eq_zero`; Mathlib `MvPolynomial.pderiv`, `WittVector.frobenius`, `WittVector.verschiebung`, `WittVector.teichmuller`, `WittVector.ghostComponent` and `ZMod.wilsons_lemma`.
 
 ## Layer 3: The Artin–Hasse exponential, its residue sequences and point elements
 
@@ -333,7 +334,7 @@ Route. A ring S with p·1 = 0 is a ℤ_(p)-algebra, and the image of b_i in S is
 
 **Checks.**
 
-- n = 1: χ_1(ξ, ν) = Σ_(i<p) c_i·(ξ_0ν)^i with c_i·i! ≡ 1 modulo p, the truncated exponential.
+- n = 1, for an Artin–Hasse residue sequence c (such as that of (a)): χ_1(ξ, ν) = Σ_(i<p) c_i·(ξ_0ν)^i with c_i·i! ≡ 1 modulo p, the truncated exponential. Multiplicativity over 𝔽_p[x, y, ν]/(ν^p), at the coefficient of x^(m−1)·y·ν^m, gives m·c_m ≡ c_(m−1)·c_1 = c_(m−1) for 0 < m < p. A sequence with c_0 = 1 alone need not satisfy this: c = (1, 0, 0, …) gives χ_1 = 1.
 - p = 2: c = 1, 1, 1, 0, 0, 1, …. Modulo ν⁴, χ_2(ξ, ν) = 1 + ξ_0ν + (ξ_0² + ξ_1)ν² + ξ_0ξ_1ν³, and since (ξ ⊕ η)_0 = ξ_0 + η_0 and (ξ ⊕ η)_1 = ξ_1 + η_1 + ξ_0η_0 in characteristic 2, both sides of the multiplicativity agree in degrees 1, 2 and 3. The sequence 1, 1, 0, 0, … fails in degree 3: the right side lacks ξ_0²η_0 + ξ_0η_0².
 
 ### 3.3 (b) The predicate does not determine the sequence
@@ -358,7 +359,7 @@ Route. Constant term 1 from c_0 = 1; the reindexing is i = dep(l) − 1 − j; t
 
 **Checks.**
 
-- Depth 1 in characteristic p: e_c(z) = ∏_l Σ_(i<p) (z_l·X_l)^i/i!.
+- For an Artin–Hasse residue sequence c, in depth 1 and characteristic p: e_c(z) = ∏_l Σ_(i<p) (z_l·X_l)^i/i!, by c_i·i! ≡ 1 (first Check of 3.2). For c = (1, 0, 0, …), which has c_0 = 1 but c_1 = 0, e_c(z) = 1 instead.
 - One variable of depth 2, p = 2, characteristic 2, c of 3.2: ⟨2⟩ = (0, 1) and χ_2((0, 1), ν) = 1 + ν² + ν⁴, so e_c(2) = (1 + X_0² + X_0⁴)(1 + X_1² + X_1⁴).
 
 ### Examples
@@ -403,13 +404,13 @@ Route. Write val_t(y ⊕ y′) − val_t(y)·val_t(y′) in a basis of the finit
 
 For a group-like polynomial T over a commutative ring A and w ∈ ℕ^ι, let A_w be the additive subgroup of A generated by the T_I with d(I) = w; for a K-algebra A, its K-span is K·A_w.
 
-(c) Prove: T_I·T_J ∈ A_(d(I)+d(J)), so A_w·A_(w′) ⊆ A_(w+w′) and 1 ∈ A_0. D_I(T) = T_I·T for every I, with D_I acting on R_A(dep); in particular ∇_β(T) = T_(ε_β)·T, which under 2.1 is Tau Ceti `TauCeti.Bialgebra.leftInvariantDerivation_apply_of_isGroupLikeElem`. If p·1 = 0 in A, then for every s ≥ 1, T_(s·ε_(l,i))^p = T_(s·ε_(l,i+1)) for i + 1 < dep(l) and T_(s·ε_(l,dep(l)−1))^p = 0; hence T_(ε_(l,0))^(p^(dep(l))) = 0. (AAC26, AH/Submodule.lean, over K-algebras for a field K; the statements over every commutative ring are this roadmap's.)
+(c) Prove: T_I·T_J ∈ A_(d(I)+d(J)), so A_w·A_(w′) ⊆ A_(w+w′) and 1 ∈ A_0. D_I(T) = T_I·T for every I, with D_I acting on R_A(dep); in particular ∇_β(T) = T_(ε_β)·T, which under 2.1 is Tau Ceti `TauCeti.Bialgebra.leftInvariantDerivation_apply_of_isGroupLikeElem`. If p·1 = 0 in A, then for every s ≥ 1, T_(s·ε_(l,i))^p = T_(s·ε_(l,i+1)) for i + 1 < dep(l) and T_(s·ε_(l,dep(l)−1))^p = 0; hence T_(ε_(l,0))^(p^(dep(l))) = 0. (AAC26, AH/Submodule.lean, over every commutative ring A, with p·1 = 0 in A for the p-th powers.)
 
-(c′) Prove: if p·1 = 0 in K, then for every s ≥ 1, D_(s·ε_(l,i))^p = D_(s·ε_(l,i+1)) for i + 1 < dep(l) and D_(s·ε_(l,dep(l)−1))^p = 0. (AAC26, AH/Submodule.lean, over infinite fields of characteristic p.)
+(c′) Prove: if p·1 = 0 in K, then for every s ≥ 1, D_(s·ε_(l,i))^p = D_(s·ε_(l,i+1)) for i + 1 < dep(l) and D_(s·ε_(l,dep(l)−1))^p = 0. (AAC26, AH/Submodule.lean, over infinite fields of characteristic p; the statement over rings with p·1 = 0 is this roadmap's.)
 
 Route. T(X)·T(Y) = T(X ⊕ Y) gives T_I·T_J = Σ_L n_L^(I,J)·T_L, with the support of 1.8; D_I(T) is the coefficient of Y^I in T(X)·T(Y). For the p-th powers evaluate T at the point over A[x] whose l-coordinate is V^i[x] and whose other coordinates are 0, so that T(V^i[x]) = Σ_s T_(s·ε_(l,i))·x^s. In characteristic p, p·ζ = V(F(ζ)) (Mathlib `WittVector.verschiebung_frobenius`), so p·V^i[x] = V^(i+1)[x^p], and the group-like identity gives T(V^(i+1)[x^p]) = T(V^i[x])^p = Σ_s T_(s·ε_(l,i))^p·x^(ps); compare coefficients. For i = dep(l) − 1 the point V^(dep(l))[x^p] has zero truncation, so the left side is 1. For (c′) apply (c) to T_N of 4.1, over the commutative subalgebra generated by the D_I|_(P_<N), for every N.
 
-*Needs:* 1.4; 1.8; 2.1; 4.1; Tau Ceti `TauCeti.Bialgebra.leftInvariantDerivation_apply_of_isGroupLikeElem`; Mathlib `WittVector.verschiebung_frobenius`, `WittVector.coeff_frobenius_charP`.
+*Needs:* 1.4; 1.8; 2.1; 4.1; Tau Ceti `TauCeti.Bialgebra.leftInvariantDerivation_apply_of_isGroupLikeElem`; Mathlib `WittVector.verschiebung`, `WittVector.teichmuller`, `WittVector.verschiebung_frobenius`, `WittVector.coeff_frobenius_charP`.
 
 **Checks.**
 
@@ -422,9 +423,9 @@ Prove: let c be an Artin–Hasse residue sequence, A a commutative ring with p·
 
 The factors: for ν ∈ A with ν^(p^(dep(l))) = 0, χ_(dep(l))(F^i X_l, ν) is a group-like polynomial (3.2 applied over A[X, Y]); its coefficient at X^a is an integer multiple of ν^s when d(a) = s·p^i·ε_l and 0 otherwise; for i = 0 its coefficient at X_(l,j) is ν^(p^j).
 
-Route. Induction on M; for M = 0, T = 1. For the step put ν_l = T_(ε_(l,0)) (and ν_l = 0 if dep(l) = 0), so ν_l ∈ A_(ε_l) and ν_l^(p^(dep(l))) = 0 by 4.3. G = ∏_l χ_(dep(l))(X_l, ν_l) is group-like, has the same linear coefficients as T (T_(ε_(l,j)) = ν_l^(p^j) by 4.3), and is a unit with G^(−1) = ∏_l χ_(dep(l))(X_l, ν_l)^(p^(dep(l))−1) (3.2). So U = T·G^(−1) is group-like with no linear terms, ∇_(l,0)(U) = U_(ε_(l,0))·U = 0 (4.3), and by 2.3 U = U′(X^p) (Mathlib `MvPolynomial.expand`). U′ is group-like, because the Frobenius of W(A[X, Y]) is additive and raises coordinates to the p-th power, and expansion is injective. By the description of the factors, U_I ∈ A_(d(I)), so U′_I = U_(pI) ∈ A_(p·d(I)), which vanishes when d_l(I) ≥ p^(M−1). Apply the induction to U′ with M − 1, whose grading pieces lie in the A_(p·w), and use that expanding χ_(dep(l))(F^i X_l, ν) gives χ_(dep(l))(F^(i+1) X_l, ν).
+Route. Induction on M; for M = 0, T = 1. For the step put ν_l = T_(ε_(l,0)) (and ν_l = 0 if dep(l) = 0), so ν_l ∈ A_(ε_l) and ν_l^(p^(dep(l))) = 0 by 4.3. G = ∏_l χ_(dep(l))(X_l, ν_l) is group-like, has the same linear coefficients as T (T_(ε_(l,j)) = ν_l^(p^j) by 4.3), and is a unit with G^(−1) = ∏_l χ_(dep(l))(X_l, ν_l)^(p^(dep(l))−1) (3.2). So U = T·G^(−1) is group-like with no linear terms, ∇_(l,0)(U) = U_(ε_(l,0))·U = 0 (4.3), and by 2.3 U = U′(X^p) (Mathlib `MvPolynomial.expand`). U′ is group-like, because the Frobenius of W(A[X, Y]) is additive and raises coordinates to the p-th power, and expansion is injective; in each variable, under 1.3, the substitution X_(l,j) ↦ X_(l,j)^(p^i) is the Hopf endomorphism Tau Ceti `TauCeti.WittGroup.iterateFrobenius` with m = i, stated there for rings of characteristic p. By the description of the factors, U_I ∈ A_(d(I)), so U′_I = U_(pI) ∈ A_(p·d(I)), which vanishes when d_l(I) ≥ p^(M−1). Apply the induction to U′ with M − 1, whose grading pieces lie in the A_(p·w), and use that expanding χ_(dep(l))(F^i X_l, ν) gives χ_(dep(l))(F^(i+1) X_l, ν).
 
-*Needs:* 2.3; 3.2; 4.3; Mathlib `MvPolynomial.expand`, `WittVector.coeff_frobenius_charP`.
+*Needs:* 1.3; 2.3; 3.2; 4.3; Mathlib `MvPolynomial.expand`, `WittVector.coeff_frobenius_charP`; Tau Ceti `TauCeti.WittGroup.iterateFrobenius`.
 
 **Checks.**
 
@@ -442,9 +443,11 @@ A lift datum (s₀, t, e, ϱ, ν) consists of s₀ ∈ ℕ, a finitely supported
 3. for every z ∈ ℤ^ι there is J ∈ Span_t(d_β ≤ 2p^(s₀+j(β)) for all β) with ϱ(e(z)) − val_t(⟨z∘l⟩)·J ∈ Span_t(Σ_β d_β/p^(s₀+j(β)) ≥ p);
 4. for every β there are J ∈ Span_t(d_β ≤ 2p^(s₀+j(β)) and d_(β′) = 0 for β′ ≠ β) and f ∈ K[X] with f(0) = 1 and val_t(⟨p^(j(β))·ε_β⟩)·J = f(ν_β^(p^(j(β)))).
 
-(AAC26, WGR/AffineHeight.lean.)
+(AAC26, WGR/AffineHeight.lean, over a field K.)
 
 API: a K-algebra map E → E′ applied to t, ϱ and ν carries lift data to lift data, since it maps each Span_t into the corresponding span; when the ν_β commute, clause 2 does not depend on the ordering.
+
+*Needs:* 1.2; 4.1.
 
 **Checks.**
 
@@ -480,7 +483,7 @@ One variable of depth 2, p = 2, over 𝔽_2 (the Examples of Layer 1): the famil
 
 ### Dependencies
 
-Layers 1–3; Mathlib `IsGroupLikeElem`, `MvPolynomial.funext`, `MvPolynomial.expand`, `WittVector.verschiebung_frobenius`; Tau Ceti `TauCeti.Bialgebra.leftInvariantDerivation_apply_of_isGroupLikeElem`.
+Layers 1–3; Mathlib `IsGroupLikeElem`, `MvPolynomial.funext`, `MvPolynomial.expand`, `WittVector.verschiebung`, `WittVector.teichmuller`, `WittVector.verschiebung_frobenius`; Tau Ceti `TauCeti.Bialgebra.leftInvariantDerivation_apply_of_isGroupLikeElem`, `TauCeti.WittGroup.iterateFrobenius`.
 
 ## Layer 5: Annihilators and duality data
 
@@ -496,6 +499,8 @@ Let K be a field. For a K-subspace 𝒩 of R(dep) and a real N, Ann_N(𝒩) ⊆ 
 (AAC26, WGR/AffineHeight.lean; WCP/DepRestrictSupport.lean for Ann_N.)
 
 API: Ann_N reverses inclusions, sends sums of subspaces of P_<N to intersections and intersections to sums; Ann_N(0) = (P_<N)* and Ann_N(𝒩) = 0 when 𝒩 ⊇ P_<N. The annihilator of a monomial span with index set C is spanned by the coordinate functionals Q ↦ Q_I with w_1(I) < N and I ∉ C. dim P_<N = #{a : w_1(a) < N} = #{a : w′_1(a) < N} (1.2).
+
+*Needs:* 1.2; 1.4; Mathlib `Module.Dual`, `Submodule.dualAnnihilator`.
 
 **Checks.**
 
@@ -590,7 +595,7 @@ This roadmap owns:
 Used here and not restated:
 
 - Mathlib: Witt vectors, truncated Witt vectors, ghost components, Frobenius, Verschiebung, Teichmüller vectors and Witt structure polynomials; `MvPolynomial` with monomial spans, weighted homogeneity, expansion, partial derivatives and the identity principle over infinite domains; bialgebras, Hopf algebras and group-like elements; duals and dual annihilators; power series and the exponential series; Wilson's theorem.
-- Tau Ceti: the coordinate Hopf algebra of W_n over every commutative ring and its points; tensor products of bialgebras and their points; right translations; left-invariant derivations and their action on group-like elements; p-th powers of derivations; and, for comparison in Checks, multivariate Hasse derivatives, the weighted index and the big Witt power-series comparison.
+- Tau Ceti: the coordinate Hopf algebra of W_n over every commutative ring, its points and its iterated Frobenius in characteristic p; tensor products of bialgebras and their points; right translations; left-invariant derivations and their action on group-like elements; p-th powers of derivations; and, for comparison in Checks, multivariate Hasse derivatives, the weighted index and the big Witt power-series comparison.
 - PadicDifferentialEquationsAndRigidCohomology §RD.1.63: the p-integrality of E_p, the one input of 3.1(i).
 
 Neighbouring material that this roadmap compares with and does not build on:
@@ -613,7 +618,7 @@ Not here:
 - `Mathlib/RingTheory/WittVector/Defs.lean` and `Mathlib/RingTheory/WittVector/Basic.lean`: `WittVector`, `WittVector.wittAdd`, `WittVector.ghostComponent`, `WittVector.map`; used throughout, ghost components in 2.5 and 3.1.
 - `Mathlib/RingTheory/WittVector/WittPolynomial.lean` and `Mathlib/RingTheory/WittVector/StructurePolynomial.lean`: `wittPolynomial`, `wittStructureInt`, `wittStructureInt_prop`; used in 1.1.
 - `Mathlib/RingTheory/WittVector/Truncated.lean`: `TruncatedWittVector`, `WittVector.truncate`; used in 1.3 and 1.9.
-- `Mathlib/RingTheory/WittVector/Frobenius.lean`, `Mathlib/RingTheory/WittVector/Verschiebung.lean`, `Mathlib/RingTheory/WittVector/Identities.lean` and `Mathlib/RingTheory/WittVector/Teichmuller.lean`: `WittVector.frobenius`, `WittVector.coeff_frobenius_charP`, `WittVector.verschiebung`, `WittVector.verschiebung_frobenius` (which assumes `CharP`), `WittVector.teichmuller`; used in 1.9, 2.6, 3.1, 3.3, 4.3, 4.4 and 4.6.
+- `Mathlib/RingTheory/WittVector/Frobenius.lean`, `Mathlib/RingTheory/WittVector/Verschiebung.lean`, `Mathlib/RingTheory/WittVector/Identities.lean` and `Mathlib/RingTheory/WittVector/Teichmuller.lean`: `WittVector.frobenius`, `WittVector.coeff_frobenius_charP`, `WittVector.verschiebung`, `WittVector.verschiebung_frobenius` (which assumes `CharP`), `WittVector.teichmuller`; used in 1.9, 2.2, 2.6, 3.1, 3.3, 4.3, 4.4 and 4.6.
 - `Mathlib/RingTheory/MvPolynomial/Basic.lean`: `MvPolynomial.restrictSupport`; used throughout.
 - `Mathlib/RingTheory/MvPolynomial/WeightedHomogeneous.lean`, `Mathlib/RingTheory/MvPolynomial/Homogeneous.lean` and `Mathlib/Data/Finsupp/Weight.lean`: `MvPolynomial.IsWeightedHomogeneous`, `MvPolynomial.IsHomogeneous`, `Finsupp.weight`; used in 1.1, 1.2 and 2.5.
 - `Mathlib/Algebra/MvPolynomial/Expand.lean`, `Mathlib/Algebra/MvPolynomial/PDeriv.lean` and `Mathlib/Algebra/MvPolynomial/Funext.lean`: `MvPolynomial.expand`, `MvPolynomial.pderiv`, `MvPolynomial.funext` (over an infinite integral domain); used in 2.1, 2.3, 4.2 and 4.4.
@@ -626,6 +631,7 @@ Not here:
 ### From Tau Ceti
 
 - `TauCeti/Algebra/AlgebraicGroup/WittGroup/Basic.lean`: `TauCeti.WittGroup.coordinateHopfAlgebra`, `TauCeti.WittGroup.coordinateHopfAlgebra_comul_X`, `TauCeti.WittGroup.pointsMulEquiv`; the coordinate Hopf algebra of W_n over every commutative ring, with X_i ↦ S_i(X ⊗ 1, 1 ⊗ X); used in 1.3.
+- `TauCeti/Algebra/AlgebraicGroup/WittGroup/Frobenius.lean`: `TauCeti.WittGroup.iterateFrobenius`, the Hopf endomorphism X_i ↦ X_i^(p^m) of the coordinate Hopf algebra of W_n over a ring of characteristic p; used in 4.4.
 - `TauCeti/RingTheory/WittVector/Truncated/MvPolynomial.lean`: `TruncatedWittVector.algHomEquiv`; used in 1.3.
 - `TauCeti/Algebra/Bialgebra/TensorProduct.lean`: `TauCeti.Bialgebra.TensorProduct.includeLeft`, `TauCeti.Bialgebra.TensorProduct.includeRight`; used in 1.3.
 - `TauCeti/Algebra/AlgebraicGroup/Product.lean`: `TauCeti.AffineGroup.Product.pointsMulEquiv`; used in 1.3.

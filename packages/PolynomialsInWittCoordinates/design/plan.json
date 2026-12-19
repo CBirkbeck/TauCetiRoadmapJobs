@@ -331,7 +331,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "WCP/MvPolynomialIffAeval.lean; WGR/ExistsLift.lean"
+      "where": "WCP/PderivEqZero.lean (the law); WCP/MvPolynomialIffAeval.lean (the weight forms); WGR/ExistsLift.lean (D_I on P_<N)"
      },
      "prerequisites": [
       "target:1.1",
@@ -417,7 +417,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "WCP/PderivEqZero.lean (Leibniz, composition, commutation); AH/Submodule.lean (powers)"
+      "where": "WCP/PderivEqZero.lean (Leibniz, composition, commutation); AH/Submodule.lean (powers, over infinite fields; the powers over every commutative ring are this roadmap's)"
      },
      "prerequisites": [
       "target:1.1",
@@ -458,7 +458,7 @@
      "id": "1.9",
      "kind": "theorem",
      "name": "WittCoordinates.vanishingSubspace_mul_le",
-     "statement": "(g) Weight bounds add under products (≤+≤, <+≤, ≥+≥, >+≥, homogeneous); V_y(ω, θ)·V_y(ω, θ′) ⊆ V_y(ω, θ + θ′) and V_y is antitone in θ; for ω ≥ 0, V_y(ω, θ) is an ideal; V_y(ω, θ) = V_(y′)(ω, θ) if y_l, y′_l have equal truncations to length dep(l) wherever ω_l ≠ 0, and τ_y = τ_(y′) if they agree for all l; if p·1 = 0 and z_l ≡ z′_l mod p^(dep(l)) for all l then τ_⟨z⟩ = τ_⟨z′⟩.",
+     "statement": "(g) Weight bounds add under products (≤+≤, <+≤, ≥+≥, >+≥, homogeneous), and a k-th power multiplies the bound by k, for ≤, ≥ and homogeneity with every k ≥ 0 and for < and > with k ≥ 1; V_y(ω, θ)·V_y(ω, θ′) ⊆ V_y(ω, θ + θ′) and V_y is antitone in θ; for ω ≥ 0, V_y(ω, θ) is an ideal; V_y(ω, θ) = V_(y′)(ω, θ) if y_l, y′_l have equal truncations to length dep(l) wherever ω_l ≠ 0, and τ_y = τ_(y′) if they agree for all l; if p·1 = 0 and z_l ≡ z′_l mod p^(dep(l)) for all l then τ_⟨z⟩ = τ_⟨z′⟩.",
      "hypotheses": [
       "p prime",
       "ι a finite type",
@@ -492,6 +492,11 @@
       }
      ],
      "tests": [
+      {
+       "name": "strict_power_k_zero",
+       "kind": "non-example",
+       "statement": "depth 1, one variable: X has 1-weight < 2 and > 1/2, but X⁰ = 1 has weight 0, neither < 0 nor > 0; 1 has weight 0 = 0·γ for ≤, ≥ and homogeneity"
+      },
       {
        "name": "negative_omega_not_ideal",
        "kind": "non-example",
@@ -605,6 +610,8 @@
       "tauceti:Derivation.pPow",
       "tauceti:TauCeti.Bialgebra.comul_iterate_leftInvariantDerivation",
       "tauceti:TauCeti.Bialgebra.eq_leftInvariantDerivation",
+      "mathlib:WittVector.verschiebung",
+      "mathlib:WittVector.teichmuller",
       "mathlib:ZMod.wilsons_lemma"
      ],
      "api": [
@@ -725,7 +732,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "DIE/GrpOver.lean; APM/ExplicitBoundsAssembly/HradNotLt.lean (value at integer points)"
+      "where": "DIE/GrpOver.lean (over fields); APM/ExplicitBoundsAssembly/HradNotLt.lean (value at integer points)"
      },
      "prerequisites": [
       "target:1.2",
@@ -942,7 +949,7 @@
       {
        "name": "n_one",
        "kind": "degenerate",
-       "statement": "n = 1: χ_1 = Σ_(i<p) c_i(ξ_0ν)^i with c_i·i! ≡ 1"
+       "statement": "n = 1, c an Artin–Hasse residue sequence: χ_1 = Σ_(i<p) c_i(ξ_0ν)^i with c_i·i! ≡ 1, from m·c_m ≡ c_(m−1) for 0 < m < p; c = (1, 0, 0, …) gives χ_1 = 1"
       },
       {
        "name": "p2_degree3",
@@ -1027,7 +1034,7 @@
       {
        "name": "depth1",
        "kind": "computation",
-       "statement": "depth 1, characteristic p: e_c(z) = ∏_l Σ_(i<p)(z_lX_l)^i/i!"
+       "statement": "c an Artin–Hasse residue sequence, depth 1, characteristic p: e_c(z) = ∏_l Σ_(i<p)(z_lX_l)^i/i!; for c = (1, 0, 0, …), with c_1 = 0, e_c(z) = 1"
       },
       {
        "name": "depth2_p2",
@@ -1156,7 +1163,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "AH/Submodule.lean (over K-algebras for a field K; (c′) over infinite fields of characteristic p)"
+      "where": "AH/Submodule.lean (over every commutative ring A, with p·1 = 0 for the p-th powers; (c′) over infinite fields of characteristic p, over rings with p·1 = 0 this roadmap's)"
      },
      "prerequisites": [
       "target:1.4",
@@ -1164,6 +1171,8 @@
       "target:2.1",
       "target:4.1",
       "tauceti:TauCeti.Bialgebra.leftInvariantDerivation_apply_of_isGroupLikeElem",
+      "mathlib:WittVector.verschiebung",
+      "mathlib:WittVector.teichmuller",
       "mathlib:WittVector.verschiebung_frobenius",
       "mathlib:WittVector.coeff_frobenius_charP"
      ],
@@ -1214,11 +1223,13 @@
       "where": "AH/DepExpand.lean (over K-algebras for a field of characteristic p; the route through 2.3 and 4.3 is this roadmap's)"
      },
      "prerequisites": [
+      "target:1.3",
       "target:2.3",
       "target:3.2",
       "target:4.3",
       "mathlib:MvPolynomial.expand",
-      "mathlib:WittVector.coeff_frobenius_charP"
+      "mathlib:WittVector.coeff_frobenius_charP",
+      "tauceti:TauCeti.WittGroup.iterateFrobenius"
      ],
      "api": [
       {
@@ -1253,7 +1264,7 @@
      "hypotheses": [
       "p prime",
       "ι finite",
-      "K a field",
+      "K a commutative ring",
       "E a K-algebra",
       "s₀ ∈ ℕ",
       "t finitely supported on exponent vectors of Γ(dep⁺)",
@@ -1261,7 +1272,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "WGR/AffineHeight.lean"
+      "where": "WGR/AffineHeight.lean (over a field K)"
      },
      "prerequisites": [
       "target:1.2",
