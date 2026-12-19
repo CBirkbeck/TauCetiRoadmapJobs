@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GromovHyperbolicGroups~4",
+  "head": "dea30fac66ee9f9082e47601a4d62c8bbaa3de56",
+  "pr": 7168,
+  "folder": "GromovHyperbolicGroups",
+  "date": "2026-12-19",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full re-review. Previous R01-R05, C01-C06, N01 repaired; D01 stands. Sample of 15 targets checked (27 locators read in DK18, Bowditch 1998 and 1999, AGM16, Halder-Sardar, Agol, Mitra; Bridson-Haefliger, Ghys-de la Harpe, GMRS, Gitik, Kapovich, Bestvina-Feighn not readable). New findings: 3.3 converse false at the stated Rips scale (ladder), two constants in 2.3, the route of 10.2 (F_3 counterexample), 10.2 torsion-free only versus its use with torsion. Suggested.lean elaborates with sorry warnings only; one-tactic probes do not close; dependency check 0 problems; section check's three UNRESOLVED lines are citations of an open new-roadmap supplier and were set aside.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The theorems of Layers 1, 3, 5 and 6 have a second owner in two open roadmaps, and calling those roadmaps superseded does not settle ownership",
+    "where": "HyperbolicGroups and QuasiIsometries narrow the shared objects to citations of GromovHyperbolicGroups",
+    "raised": "PRREVIEW-GromovHyperbolicGroups~2"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: `metadata.toml` holds only `topic = \"math.GR\"`; the line `core = true` has to be added after it.",
+    "where": "`TauCetiRoadmap/GromovHyperbolicGroups/metadata.toml`, a file this round may not edit",
+    "raised": "PRREVIEW-GromovHyperbolicGroups~4"
+   }
+  ],
+  "text": "b7ad7363d5aeb541",
+  "supplier_gaps": "add"
+ }
+}
