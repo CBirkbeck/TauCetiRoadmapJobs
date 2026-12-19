@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GanGrossPrasadUnitaryGroups~31",
+  "head": "d4282c2eb152330501bfa1018ca27dd36bb1e5a0",
+  "pr": 7284,
+  "folder": "GanGrossPrasadUnitaryGroups",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 28 changed lines since 5a7bc3d: the previous small correction is repaired and the two format notes partly; the 16 sections of AutomorphicLFunctionsAndLocalFactors that the changed lines cite were opened at this head and state what is used (the spherical value 1 from AL.3.3.6 and the exponent shift of AL.3.2.1 recomputed); none of the seeded sample lies in a changed passage; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no diagnostic; pull request text agrees with the head for this folder.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
