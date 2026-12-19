@@ -79,7 +79,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "SF/FreeAlgebraLePow2.lean, SF/Frobenius.lean, SF/PullEqFam.lean"
+      "where": "SF/FreeAlgebraLePow2.lean, SF/Frobenius.lean"
      },
      "prerequisites": [
       "target:1.1",
@@ -1195,7 +1195,7 @@
      "id": "6.2",
      "kind": "definition",
      "name": "FilteredBinaryForm.familyJetPairing",
-     "statement": "j_g(b; z, R) = rank(jets_(2R)(b) meet prod_(i<2R) z_(R-i)) - R rank b for integer steps within R, independent of R; J_g(b; z) = lim_q (<1_(jets_q b), Pi_q z> - <1_(jets_q b), Pi_q 0>)/q exists for every filtration z and equals j_g for integer steps; laws: constants, shifts, monotonicity, sqrt(rank b)-Lipschitz, depends only on P_g, translates and rank-preserving images, averaging J(z) = int_0^1 J(disc_(1,theta) z) dtheta, upper bound by <1_(fibre_(P_g) b), z> with equality for one-step-wide z.",
+     "statement": "j_g(b; z, R) = rank(jets_(2R)(b) meet prod_(i<2R) z_(R-i)) - R rank b for integer steps within R, independent of R; J_g(b; z) = lim_q (<1_(jets_q b), Pi_q z> - <1_(jets_q b), Pi_q 0>)/q exists for every filtration z and equals j_g for integer steps; laws: constants, shifts, monotonicity, sqrt(rank b)-Lipschitz, depends only on P_g, translates and rank-preserving images, averaging J(z) = int_0^1 J(disc_(1,0)(shift_theta z)) dtheta, upper bound by <1_(fibre_(P_g) b), z> with equality for one-step-wide z.",
      "hypotheses": [
       "b saturated",
       "g invertible"
@@ -1233,7 +1233,7 @@
       {
        "name": "familyJetPairing_average",
        "role": "averaging",
-       "statement": "J_g(b; z) = int_0^1 J_g(b; disc_(1,theta) z) dtheta"
+       "statement": "J_g(b; z) = int_0^1 J_g(b; disc_(1,0)(shift_theta z)) dtheta"
       }
      ],
      "tests": [
@@ -1251,6 +1251,11 @@
        "name": "shiftConstants",
        "kind": "computation",
        "statement": "J_g(b; const_c) = c rank b"
+      },
+      {
+       "name": "shiftBeforeRounding",
+       "kind": "non-example",
+       "statement": "disc_(1,0)(shift_theta const_c) = const_floor(c+theta) averages to c; without the shift disc_(1,theta)(0) = const_(theta-1) for 0 < theta < 1 averages to -rank b/2, not J_g(b; 0) = 0"
       }
      ]
     },

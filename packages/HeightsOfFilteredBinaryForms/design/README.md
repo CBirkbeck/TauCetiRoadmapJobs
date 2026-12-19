@@ -104,7 +104,7 @@ Route:
 - *l(P_g) ≠ 0 is needed in (d).* For l = λ_g, X_0 = 0 and X_j = W for j ≥ 1: λ_g·1 ∈ LC_g(X)(2), but the constant 1 does not lie in LC_g(X)(1), whose only condition is c_0 = 0.
 - *Two points of view on one jet.* At g = 1 the local coefficients are the coefficients f_j of X^j·Y^(e−1−j). At g = [[1, −a], [0, 1]] they are the Taylor coefficients at x = a, and for f = X² (e = 3) they are a², 2a, 1.
 
-(AAC26, SF/FreeAlgebraLePow2.lean for (c)–(e), SF/Frobenius.lean for the local-coefficient matrix, SF/PullEqFam.lean for (f).)
+(AAC26, SF/FreeAlgebraLePow2.lean for (c)–(e), SF/Frobenius.lean for the local-coefficient matrix and for (f).)
 
 ### 1.3 Division by linear forms and exactness
 
@@ -570,7 +570,7 @@ Trivial filtrations, whose sections are the forms vanishing to order R_v at P_v;
 
 ### Dependencies
 
-4.1 uses 1.2 and ContinuousRankLatticesAndFiltrations §§3.1 and 9.1. 4.2 uses 1.2 and 4.1. 4.3 uses 1.4 and 4.1 and ContinuousRankLatticesAndFiltrations §§4.3 and 10.2. 4.4 uses 1.1, 1.3 and 4.1–4.3 and ContinuousRankLatticesAndFiltrations §§3.1 and 10.2. 4.5 uses 1.1, 1.3 and 4.2–4.4 and ContinuousRankLatticesAndFiltrations §10.2. 4.6 uses 1.2 and 4.1–4.5 and ContinuousRankLatticesAndFiltrations §§3.2, 3.4, 9.3, 9.4, 12.1 and 12.4.
+4.1 uses 1.2 and ContinuousRankLatticesAndFiltrations §§3.1 and 9.1. 4.2 uses 1.2 and 4.1. 4.3 uses 1.4 and 4.1 and ContinuousRankLatticesAndFiltrations §§4.3 and 10.2. 4.4 uses 1.1, 1.3 and 4.1–4.3 and ContinuousRankLatticesAndFiltrations §§3.1 and 10.2. 4.5 uses 1.1, 1.3 and 4.2–4.4 and ContinuousRankLatticesAndFiltrations §10.2. 4.6 uses 1.2, 4.1, 4.4 and 4.5 and ContinuousRankLatticesAndFiltrations §§3.2, 3.4, 9.3, 9.4, 12.1 and 12.4.
 
 ## Layer 5: Hull families and the saturated filtration
 
@@ -791,7 +791,7 @@ Prove, for saturated 𝔟 and invertible g:
 - (b) The limit defining J_g(𝔟; z) exists for every filtration z, and J_g(𝔟; z) = j_g(𝔟; z, R) when z has integer steps within R.
 - (c) J_g(const S; z) = ⟨1_S, z⟩, J_g(𝔟; 0) = 0 and J_g(𝔟; shift_a(z)) = J_g(𝔟; z) + a·rank 𝔟. J_g(𝔟; z) is monotone in z for the levelwise order, and abs(J_g(𝔟; z) − J_g(𝔟; z′)) ≤ (rank 𝔟)^(1/2)·d(z, z′).
 - (d) J_g(𝔟; z) depends on g only through the point P_g. J_(gγ)(γ·𝔟; z) = J_g(𝔟; z) for γ ∈ GL₂(K), and J_g(φ(𝔟); φ∘z) = J_g(𝔟; z) for a rank-preserving morphism φ.
-- (e) *Averaging.* J_g(𝔟; z) = ∫_0^1 J_g(𝔟; disc_(1,θ)(z)) dθ.
+- (e) *Averaging.* J_g(𝔟; z) = ∫_0^1 J_g(𝔟; disc_(1,0)(shift_θ(z))) dθ.
 - (f) If z_a = W and z_b = 0 for every b > a + 1, then J_g(𝔟; z) = ⟨1_(fibre_(P_g)(𝔟)), z⟩. In general J_g(𝔟; z) ≤ ⟨1_(fibre_(P_g)(𝔟)), z⟩.
 
 Write t_q(z) for the q-th term of the limit and J_q = jets^g_q(𝔟), of rank q·rank 𝔟 (2.3(a)).
@@ -801,9 +801,9 @@ Route:
 - *Pairings with one-step filtrations.* For x with integer steps within ρ and n ≥ 2ρ, ⟨1_S, x⟩ + (n − ρ)·rank S = Σ_(i<n) rank(S ∩ x_(ρ−i)), by the layer-cake identity of ContinuousRankLatticesAndFiltrations §8.1(b) on integer steps.
 - (a) 2.3(c), (d): the extra conditions at the first R′ − R coordinates are zeros, and the extra last coordinates are free.
 - (b) *Integer steps.* For z with integer steps within R and q ≥ 2R, the level of Π_q z on (n − 1, n] is 0^(n−R) × ∏_(j<2R) z_(R−j) × W^(q−n−R) for R ≤ n ≤ q − R. By 2.3(c), (d), the integrand of ⟨1_(J_q), Π_q z⟩ − ⟨1_(J_q), Π_q 0⟩ there is j_g(𝔟; z, R). At the 4R other integer levels it is bounded by 3R·mass. So t_q(z) = j_g(𝔟; z, R) + O(R²·mass/q).
-- (b) *Averaging, for each q.* On (θ + n − 1, θ + n] the level of Π_q(disc_(1,θ)(z)) is ∏_i z_(θ+n−i), which is the level of Π_q z at θ + n. Integrating over θ ∈ [0, 1] and n ∈ ℤ is integrating over ℝ (Fubini), and the correction terms [a ≤ 0]·rank J_q contribute −rank J_q/2 to both pairings. So t_q(z) = ∫_0^1 t_q(disc_(1,θ)(z)) dθ exactly.
+- (b) *Averaging, for each q.* Put w_θ = disc_(1,0)(shift_θ(z)). On (n − 1, n] the level of Π_q(w_θ) is ∏_i z_(n−θ−i), which is the level of Π_q z at n − θ. In the layer cake for ⟨1_(J_q), ·⟩ (ContinuousRankLatticesAndFiltrations §8.1(b)) the correction term [b ≤ 0]·rank J_q is constant on each (n − 1, n], equal to its value at n − θ for 0 ≤ θ < 1. As θ runs over [0, 1) and n over ℤ, n − θ runs over ℝ once, so integrating over θ is integrating over ℝ (Fubini): ⟨1_(J_q), Π_q z⟩ = ∫_0^1 ⟨1_(J_q), Π_q(w_θ)⟩ dθ, and t_q(z) = ∫_0^1 t_q(w_θ) dθ exactly.
 - (b) *Shifts and Lipschitz bounds, for each q.* Π_q(shift_a(z)) = shift_a(Π_q z), and ⟨1_S, shift_a(x)⟩ = ⟨1_S, x⟩ + a·rank S (ContinuousRankLatticesAndFiltrationsPartII §8.1(a) with φ = id and ψ(s) = s + a, since shift_a(x) = ψ∘x by ContinuousRankLatticesAndFiltrations §3.3(b) and m(1_S) = rank S), so t_q(shift_a(z)) = t_q(z) + a·rank 𝔟. ⟨w, ·⟩ is ‖w‖-Lipschitz (ContinuousRankLatticesAndFiltrationsPartII §4.1(d)), ‖1_(J_q)‖² = rank J_q, and d(Π_q z, Π_q z′) = √q·d(z, z′) (6.1(d)). So abs(t_q(z) − t_q(z′)) ≤ (rank 𝔟)^(1/2)·d(z, z′), uniformly in q.
-- (b) *Existence.* If z is W below −A and 0 above A, then disc_(1,θ)(z) = shift_θ(w_θ) with w_θ having integer steps within ⌈A⌉ + 1. So t_q(z) converges, by the averaging identity, the shift law, the integer case and dominated convergence in θ. Truncations are d-dense (ContinuousRankLatticesAndFiltrationsPartII §8.1(e)), and the t_q are uniformly Lipschitz, so the limit exists for every z. The identities and bounds for each q pass to the limit, which gives (c) except monotonicity, and (e).
+- (b) *Existence.* If z is W below −A and 0 above A, then every w_θ (0 ≤ θ < 1) has integer steps within ⌈A⌉ + 1. So t_q(z) converges, by the averaging identity, the integer case and dominated convergence in θ, with abs(t_q(w_θ)) ≤ (rank 𝔟)^(1/2)·d(w_θ, 0) bounded in θ and q, as t_q(0) = 0. Truncations are d-dense (ContinuousRankLatticesAndFiltrationsPartII §8.1(e)), and the t_q are uniformly Lipschitz, so the limit exists for every z. The identities and bounds for each q pass to the limit, which gives (c) except monotonicity, and (e).
 - (c) *Constants and monotonicity.* J_q = S^q for const S (2.3(e)), and a direct computation with 6.1(b) gives ⟨1_S, z⟩. Monotonicity: Π_q is monotone, and so is ⟨1_S, ·⟩ (ContinuousRankLatticesAndFiltrations §8.1(d)).
 - (d) If g′ has the first row of g up to a scalar, then in each degree the jets at g′ are the images of the jets at g under a lower-triangular invertible matrix, which preserves every product of increasing levels (as in 1.2(c)). The values of Π_q z are such products. Meets distribute over the directed joins defining jets (ContinuousRankLatticesAndFiltrations §1.3(d)). Translates and images: 2.3(e), and rank-preserving morphisms preserve pairings (ContinuousRankLatticesAndFiltrationsPartII §8.2(c)).
 - (f) The kernel of the truncation from J_(i+1) to J_i is 0^i × fibre_(P_g)(𝔟) (2.3(b), (d)). So rank(J_(2R) ∩ ∏_(i<2R) z_(R−i)) ≤ Σ_(i<2R) rank(fibre_(P_g)(𝔟) ∩ z_(R−i)), with equality when only the first coordinate is constrained. The first step gives the bound for integer steps, and (c) and (e) extend it to every z.
@@ -815,6 +815,7 @@ Route:
 - *The tautological line at the point 0.* At g = 1 and z = 1_L for a line L ⊆ K², j_1(𝔟; 1_L, 1) = rank(J_2 ∩ (L × W)) − 1 is 1 if L = K·(0, 1) and 0 otherwise, which is rank(fibre_(0,1)(𝔟) ∩ L) = ⟨1_(fibre_(0,1)(𝔟)), 1_L⟩, as (f) requires.
 - *The upper bound in (f) can be strict.* For the same family and z = 2·1_L with L = K·(0, 1), which has integer steps within 2, J_4 = {((0, u_0), (u_0, u_1), (u_1, u_2), (u_2, u_3))}. The condition J_4 ∩ (L × L × W × W) forces u_0 = 0, of rank 3, so J = 3 − 2 = 1, while ⟨1_L, 2·1_L⟩ = 2.
 - *Shifts.* J_g(𝔟; const_c) = c·rank 𝔟, and for const S this is ⟨1_S, const_c⟩ = c·rank S.
+- *Shift before rounding in (e).* disc_(1,0)(shift_θ(const_c)) = const_⌊c+θ⌋, and ∫_0^1 ⌊c + θ⌋ dθ = c for every real c, so (e) agrees with J_g(𝔟; const_c) = c·rank 𝔟. Rounding without the shift fails: for 0 < θ < 1, disc_(1,θ)(0) = const_(θ−1), whose average ∫_0^1 (θ − 1)·rank 𝔟 dθ = −rank 𝔟/2 differs from J_g(𝔟; 0) = 0.
 
 (AAC26, SF/SaturatedFiltration.lean for the definitions, SF/PullEqMul.lean for (b)–(e), SF/LimUnderLeMatrix.lean and SF/SqrtBound.lean for (f) and the constants; the route of (b) through the exact averaging identity is this roadmap's.)
 
@@ -976,7 +977,7 @@ Shifted products of filtrations; the tautological line and its jet pairings at t
 
 ### Dependencies
 
-6.1 uses ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 3.2, 3.3, 4.2, 4.3, 5.1, 7.2, 9.2 and 10.2 and ContinuousRankLatticesAndFiltrationsPartII §§1.1, 4.2 and 7.2. 6.2 uses 1.2, 2.3 and 6.1, ContinuousRankLatticesAndFiltrations §§1.3, 3.3, 8.1 and 10.2 and ContinuousRankLatticesAndFiltrationsPartII §§4.1, 7.2, 8.1 and 8.2. 6.3 uses 2.2, 2.3, 2.6, 3.2 and 6.1 and ContinuousRankLatticesAndFiltrations §§4.3, 5.1 and 8.1. 6.4 uses 2.6 and 6.1–6.3, CATZeroSpaces §1.3, ContinuousRankLatticesAndFiltrations §§7.2 and 8.1 and ContinuousRankLatticesAndFiltrationsPartII §§4.1, 4.2 and 7.2. 6.5 uses 1.4, 2.1–2.3, 4.1, 6.2 and 6.4 and ContinuousRankLatticesAndFiltrations §§1.2, 9.2 and 10.2. 6.6 uses 1.3, 2.2, 2.4, 3.2, 4.2, 4.5, 5.1, 5.3, 5.4, 6.2 and 6.5 and ContinuousRankLatticesAndFiltrations §§8.1 and 10.2. 6.7 uses 5.4 and 6.3–6.6 and ContinuousRankLatticesAndFiltrations §8.1. 6.8 uses 5.4, 5.6, 6.3, 6.4, 6.6 and 6.7 and ContinuousRankLatticesAndFiltrations §§7.1, 7.2 and 8.1.
+6.1 uses ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 3.2, 3.3, 4.2, 4.3, 5.1, 7.2, 9.2 and 10.2 and ContinuousRankLatticesAndFiltrationsPartII §§1.1, 4.2 and 7.2. 6.2 uses 1.2, 2.3 and 6.1, ContinuousRankLatticesAndFiltrations §§1.3, 3.3, 8.1 and 10.2 and ContinuousRankLatticesAndFiltrationsPartII §§4.1, 7.2, 8.1 and 8.2. 6.3 uses 2.2, 2.3, 2.6, 3.2 and 6.1 and ContinuousRankLatticesAndFiltrations §§4.3, 5.1 and 8.1. 6.4 uses 2.6 and 6.1–6.3, CATZeroSpaces §1.3, ContinuousRankLatticesAndFiltrations §§7.2 and 8.1 and ContinuousRankLatticesAndFiltrationsPartII §§4.1, 4.2 and 7.2. 6.5 uses 1.4, 2.1–2.3, 4.1, 6.2 and 6.4 and ContinuousRankLatticesAndFiltrations §§1.2, 9.2 and 10.2. 6.6 uses 1.3, 2.2, 2.4, 3.2, 4.2, 4.5, 5.1, 5.3, 5.4, 6.2 and 6.5 and ContinuousRankLatticesAndFiltrations §§8.1 and 10.2. 6.7 uses 5.4, 6.3, 6.5 and 6.6 and ContinuousRankLatticesAndFiltrations §8.1. 6.8 uses 5.4, 5.6, 6.3, 6.4, 6.6 and 6.7 and ContinuousRankLatticesAndFiltrations §§7.1, 7.2 and 8.1.
 
 ## Layer 7: Frobenius limits of placed filtrations
 
@@ -1044,7 +1045,7 @@ Let K be infinite and perfect of characteristic p, with the Frobenius datum (p, 
 Route:
 
 - (1) By 7.2(c), (d), d(Fr_f, Fr_(f′)) ≤ Σ_(v∈N) d(lab_f(z_v), lab_(f′)(z_v)). By 7.2(d), lab_f(x) → x as f → ∞, since p^f → ∞ and truncations converge (ContinuousRankLatticesAndFiltrationsPartII §8.1(e)). So the sequence is Cauchy, and the filtrations form a complete space (ContinuousRankLatticesAndFiltrations §6.2).
-- (2) d(Fr_f, G_f(z, R)) ≤ Σ_v d(lab_f(z_v), z_v) → 0 by 7.2(c), and G_f(z, R) does not depend on f by 7.2(b). At f = 0 it is the placed fibre, where truncation and rounding change nothing.
+- (2) p^f·z_v has integer steps within p^f·R, so d(Fr_f, G_f(z, p^f·R)) ≤ Σ_v d(lab_f(z_v), z_v) → 0 by 7.2(c), (d), and G_f(z, p^f·R) = G_0(z, R) for every f by 7.2(b). G_0(z, R) is the placed fibre, where truncation and rounding change nothing. In the general form, G_(f+e)(z, p^e·R) = G_f(z, R) for every e by 7.2(b), and the same estimate applies.
 - (4) The limit of 7.2(c). For the norm take z′ = 0, where FL(N, 0, s) = 0 by (2) and 5.4, Checks.
 
 *Needs:* 5.4, 7.2; ContinuousRankLatticesAndFiltrations §6.2; ContinuousRankLatticesAndFiltrationsPartII §8.1; Mathlib `PerfectRing`, `frobeniusEquiv`.
