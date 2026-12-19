@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TanglesLongKnotsAndSatellites~7",
+  "head": "6e9025b6d3041f589feb20975ec982ce398e358d",
+  "pr": 3779,
+  "folder": "TanglesLongKnotsAndSatellites",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 1 changed lines since 2f00bb9. The change is the line core = true in metadata.toml, correct for a knot-theory roadmap (topic math.GT); README.md and Suggested.lean are unchanged and nothing changed outside the folder. The previous review had no finding; its format note (1.3 refers forward to 3.1 outside its Needs line) and its question (KnottedSurfaceMovies 1.1 and corners) are carried. Scope check made in full, the previous report having no Scope line: venues of Schubert 1953, Seifert 1950, Riley 1984, Macasieb-Petersen-van Luijk 2011 and Budney 2007 verified from publisher DOI metadata; mainstream mathematics. One adversarial row recomputed (torus-knot group at (2,3), (1,q), (0,1)). Dependency check 0 problems; Suggested.lean elaborates with five sorry warnings only; the head merges with main cleanly; title and description agree with this head. Four section-check lines (KnottedSurfaceMovies 1.1; SurfaceGroupCharacterVarieties 0.1, 0.4, 0.7) set aside as false positives: the sections exist on main, the branch tree predates them.",
+  "text": "e4ed5c61a990f4c2"
+ }
+}
