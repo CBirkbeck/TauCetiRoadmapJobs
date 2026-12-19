@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GromovHyperbolicGroups~3",
+  "head": "d47d2588a45a6549eb89626f867f40bc1f02cbd3",
+  "pr": 7168,
+  "folder": "GromovHyperbolicGroups",
+  "date": "2026-12-19",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings: R01-R06, R08, R09 repaired; R07 deferred (D01 stands). New findings, all P2: 10.2 false with a finite normal subgroup (README and Lean); Lean 3.3 false at L = 0; 7.4 annulus order reversed (source misprint inherited); 11.3 rung bound false for HNN extensions; 11.2 geodesics do not project without backtracking. Seeded sample of 15 targets checked: 52 locators read in Druţu-Kapovich (authors' file), Bowditch 1998 (preprint), AGM09, AGM16, Halder-Sardar and Agol (arXiv); Bridson-Haefliger, Ghys-de la Harpe, GMRS, Gitik, Kapovich 2001 and others not readable. 40 cross-roadmap section citations resolved on main and at open heads. Suggested.lean elaborates with sorry warnings only; scratch probes elaborated (L = 0 witness, one-tactic probes, a statable form of the 5.2 converse). Dependency check: 0 problems. Automatic checks all passed.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The theorems of Layers 1, 3, 5 and 6 have a second owner in two open roadmaps, and calling those roadmaps superseded does not settle ownership",
+    "where": "HyperbolicGroups and QuasiIsometries narrow the shared objects to citations of GromovHyperbolicGroups",
+    "raised": "PRREVIEW-GromovHyperbolicGroups~2"
+   }
+  ],
+  "text": "b7ad7363d5aeb541",
+  "supplier_gaps": "add"
+ }
+}
