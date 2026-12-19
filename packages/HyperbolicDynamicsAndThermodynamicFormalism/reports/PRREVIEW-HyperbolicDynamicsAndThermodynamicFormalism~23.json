@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperbolicDynamicsAndThermodynamicFormalism~23",
+  "head": "2d49d2dddf6897ce06680ae3665498bea14269ed",
+  "pr": 7019,
+  "folder": "HyperbolicDynamicsAndThermodynamicFormalism",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 9d49247; the folder is byte-identical, the two commits since change PCurvature only. Checked the title and description against the head and the diff against main (15 READMEs, 3 Suggested.lean; PCurvature Lean: 11 declarations removed, 3 added; the other two Lean edits docstring-only; the row for this roadmap matches the one changed sentence of 8.16). Automatic checks all passed; elaboration 16 sorry warnings only; depcheck 0 problems; sections 0 findings. No source locator read: no changed passage, none flagged unverified.",
+  "text": "0c4fa47cbf2b0509",
+  "supplier_gaps": "add"
+ }
+}
