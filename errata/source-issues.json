@@ -253339,10 +253339,26 @@
    "reported": "2026-12-19",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/39372#issuecomment-7868203389"
+  },
+  {
+   "kind": "gap",
+   "source": "HWZ26",
+   "locator": "§5.1, p. 17 (directional energies)",
+   "says": "the weak limit of the directional difference quotients exists by Korevaar–Schoen, naming no theorem",
+   "should": "give the theorem's number in that paper",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "HarmonicMapsDictionary",
+   "job": "RT-HarmonicMapsDictionary~2b",
+   "board_pr": 39372,
+   "head": "d1e535c",
+   "reported": "2026-12-19",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/39372#issuecomment-7868336152"
   }
  ],
- "scanned_to": "2026-12-19T13:46:05Z",
- "updated": "2026-12-19T13:47:49Z",
+ "scanned_to": "2026-12-19T13:55:56Z",
+ "updated": "2026-12-19T13:58:25Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
