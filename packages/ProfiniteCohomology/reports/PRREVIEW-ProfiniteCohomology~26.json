@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProfiniteCohomology~26",
+  "head": "4936ba926769064807457a85bc6057effec484da",
+  "pr": 1813,
+  "folder": "ProfiniteCohomology",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 37 changed lines since 50e96f1. Checked the new section 11.9 (statement, three-step route, three Checks) by computation and against the pins: 8 library declarations opened and #check'ed, the statement elaborated in scratch (sorry only), own sections 9.1, 9.4, 10.1, 10.3, 10.4, 11.6 read; of the seeded sample only 11.9 and 11.6 fall in changed or affected text. Serre GC II 2.2 not readable (uncertified): one question on the locator. Automatic checks all passed; depcheck 0 problems; sections 0 findings; no previous review. Three small corrections (Needs line of 11.9; no Suggested.lean statement; one on untouched text).",
+  "text": "159014eec97a7704",
+  "supplier_gaps": "add"
+ }
+}
