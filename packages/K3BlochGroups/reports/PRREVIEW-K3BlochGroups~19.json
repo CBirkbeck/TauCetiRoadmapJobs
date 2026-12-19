@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-K3BlochGroups~19",
+  "head": "1580e819c17e06732139d95bd8d40a38ad7d1229",
+  "pr": 7211,
+  "folder": "K3BlochGroups",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since f50dae0. Checked the three changed README lines (2.2 item 1, the 2.2 Needs line, the KTheoryFiniteLocalFields contract) and the untouched passages they affect; resolved 12 supplier citations at this head, reading KTheoryFiniteLocalFields 3.0b and NormResidueIsomorphism 7.4 in full; the folder is unchanged since the previous review's head and its four small corrections remain; none of the 15 sampled targets lies in a changed passage; automatic checks passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with nine sorry warnings only.",
+  "text": "c201d808318efd82",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1580e819c17e06732139d95bd8d40a38ad7d1229",
+   "head": "8ca82a62d56309470d3bff6bd9d860da5bd07a98",
+   "findings": 4,
+   "lines": 10,
+   "folders": [
+    "K3BlochGroups"
+   ],
+   "corrections": true,
+   "onto": "427f12b79ada126456a5d525971adfe32244d955"
+  }
+ }
+}
