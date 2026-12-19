@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalRealizationsOfLinearSystems~10",
+  "head": "2d49d2dddf6897ce06680ae3665498bea14269ed",
+  "pr": 7019,
+  "folder": "MinimalRealizationsOfLinearSystems",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 9d49247; checked the pull request's title and description against the head (fifteen rows against fifteen changed folders, this roadmap's row against its 4-line diff with the Check of 2.2 recomputed, the PCurvature sentences changed since the last review against that folder's files and the pins); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 8 sorry warnings only; automatic checks all passed; seeded sample not re-read (no changed passage).",
+  "text": "0c4fa47cbf2b0509",
+  "supplier_gaps": "add"
+ }
+}
