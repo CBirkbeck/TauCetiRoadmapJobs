@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RightAngledArtinGroups~7",
+  "head": "3323f87cb61542e05670647170e35aa5e814cdef",
+  "pr": 6806,
+  "folder": "RightAngledArtinGroups",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "Full review. Scope passed (geometric group theory, refereed sources). All 11 sampled sections recomputed (Checks, proof sketches, degenerate cases): no mathematical error. Sources: only Crisp-Godelle-Wiest readable (arXiv); Clay-Margalit, Davis-Januszkiewicz, Chiswell, Hermiller-Meier, Green not readable. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of 20 theorems; growth-series headline elaborated in scratch. Dependency check clean; section check: five UNRESOLVED lines set aside (suppliers on main or declared open new roadmaps). Findings: two owners of the group with PolyhedralAndCubicalComplexesDictionary 9.1 (open, earlier in merge order); statable growth-series headline absent from Suggested.lean.",
+  "text": "16b6e5a1b27a2645",
+  "supplier_gaps": "add"
+ }
+}
