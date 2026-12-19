@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CellLikeMapsAndNearHomeomorphisms~2",
+  "head": "a823b949d661a8df009293f94cd6ef2ac32a599d",
+  "pr": 7209,
+  "folder": "CellLikeMapsAndNearHomeomorphisms",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review. Previous findings R01-R03 repaired, C01, C03, C04, N01, N02 repaired, C02 partly (now a format note). Seeded sample: all eleven sections 1.1-4.3 recomputed (adversarial table, 28 rows); locators read in Torunczyk 1981 (Thm 1.5, Rem 1.6), 1985 (Appendix, case (1)), 1978 (6.1, 6.4); van Mill, Sakai, Brown, Stone, Lacher, Haver not readable (listed). Supplier citations resolved in AbsoluteRetractsAndExtensors at this head and FourManifolds, AlgebraicTopology, GeometricTopology on main. Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 16 sorry warnings only; 26 elaborated signatures compared with the README.",
+  "text": "b2d20c48c0fa8859",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a823b949d661a8df009293f94cd6ef2ac32a599d",
+   "head": "a823b949d661a8df009293f94cd6ef2ac32a599d",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
