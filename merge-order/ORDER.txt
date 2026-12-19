@@ -4,6 +4,7 @@ KacMoody
 LefschetzPencilsAndVanishingCyclesPartII
 VonNeumannAlgebras
 ContinuousRankLatticesAndFiltrations
+ContinuousRankLatticesAndFiltrationsPartIII
 LatticeSystemsWithRealScalingAndPlaces
 RealisationOfMatrixRankFunctionals
 EllipticCohomology
