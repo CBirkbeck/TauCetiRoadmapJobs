@@ -94,3 +94,20 @@ status = "certified"
 accessed = "2026-12-18"
 version_note = "arXiv v3"
 cited_for = ["7.2"]
+
+[[source]]
+id = "Kashiwara1991"
+authors = "Masaki Kashiwara"
+title = "On crystal bases of the q-analogue of universal enveloping algebras"
+year = 1991
+venue = "Duke Math. J. 63, no. 2 (1991), 465-516"
+locator_scheme = "section"
+locator = "§7"
+url = "https://www.kurims.kyoto-u.ac.jp/~kenkyubu/kashiwara/duke-crystal.pdf"
+fetched_from = "https://www.kurims.kyoto-u.ac.jp/~kenkyubu/kashiwara/duke-crystal.pdf"
+fetched_at = "2026-12-19T00:04:12Z"
+sha256 = "b5f23b106e37b9b2a58b8ae635087692fdc805bfefb9000ccded7a8ca2f3242d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["3.3", "5.5"]
