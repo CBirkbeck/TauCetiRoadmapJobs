@@ -17,3 +17,21 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-18"
 cited_for = ["17.1", "17.2", "17.3", "17.4", "18.1", "18.2", "18.3", "18.4", "18.5", "19.1", "19.2", "19.3", "20.1", "21.1", "21.2", "21.3"]
+
+[[source]]
+id = "Dem20"
+authors = "Jean-Pierre Demailly"
+title = "Recent results on the Kobayashi and Green-Griffiths-Lang conjectures"
+year = 2020
+arxiv = "1801.04765v2"
+locator_scheme = "section"
+locator = "§0 (Brody's theorem for compact complex spaces) and 4.7 (Lang's conjecture), numbering of arXiv v2"
+url = "https://arxiv.org/abs/1801.04765v2"
+fetched_from = "https://arxiv.org/pdf/1801.04765v2"
+fetched_at = "2026-12-19T00:57:18Z"
+sha256 = "9e3cc9b6f77e87a03f0c216309f946c2ab9ea265e0b9a132e705f1b17f15c1dd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v2 of 13 February 2020 (first version 2018); the README cites this version's numbering"
+cited_for = ["21.2"]
