@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HigherLocalClassFieldTheoryKato~2",
+  "head": "4936ba926769064807457a85bc6057effec484da",
+  "pr": 1813,
+  "folder": "HigherLocalClassFieldTheoryKato",
+  "date": "2026-12-19",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample (0.1-0.3, 1.1, 1.3, 1.5, 2.4, 3.2, 3.3, 4.1, 4.2, 5.1-5.4) checked against Kato 2000 and Kurihara 2000 in the sources cache; Kato 1979/1980/1982 not readable. Adversarial table with computed values; 23 supplier citations resolved. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only, one-tactic probe closes nothing. Gate's TeX hit set aside as a false positive; import of another roadmap's module raised as a format note.",
+  "text": "159014eec97a7704",
+  "supplier_gaps": "add"
+ }
+}
