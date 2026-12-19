@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalSurfaces~29",
+  "head": "11f636f667571b4016a331101ed586734be3b951",
+  "pr": 7207,
+  "folder": "RiemannianGeometry/MinimalSurfaces",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 5 changed lines since f50dae0. Checked: the added scope bullet against 7.6, Suggested.lean and MinimalConesAndBernsteinProblem at this head (sections 3.1, 3.2, 3.4, 4.2, 4.4, 5.3-5.4, scope, supplier contracts); the one seeded target the change touches, 7.6, against White Theorem 29 and Chodosh Theorem 25.1 (CM 1.5 not readable); the other fourteen seeded targets lie in untouched, unaffected text. Folder unchanged since the previous review's head; its two small corrections and format note are not repaired and are repeated. Automatic checks all pass; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with five sorry warnings only.",
+  "text": "5ef59e291e7af024",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "11f636f667571b4016a331101ed586734be3b951",
+   "head": "b38c46068a88ee76e24809afd6c2ac58da9fffe6",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "RiemannianGeometry/MinimalSurfaces"
+   ],
+   "corrections": true,
+   "onto": "65f850ce74200751feebbdb0936281343e1c5b56"
+  }
+ }
+}
