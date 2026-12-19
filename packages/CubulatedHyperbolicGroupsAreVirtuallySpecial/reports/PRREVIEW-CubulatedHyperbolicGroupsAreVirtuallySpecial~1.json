@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CubulatedHyperbolicGroupsAreVirtuallySpecial~1",
+  "head": "db4ab630d1fe9aa89a317e206f3d993a75cb9a63",
+  "pr": 7250,
+  "folder": "CubulatedHyperbolicGroupsAreVirtuallySpecial",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 6,
+  "format_notes": 5,
+  "notes": "Full review. Seeded sample of 15 sections checked against AGM (arXiv v2), Agol (arXiv v1), GM18 (arXiv v5), BW (arXiv v3), plus Hruska Theorem 10.5; 165 Needs citations to 15 supplier roadmaps resolved and read; 49 copied declarations compared with supplier bodies. Dependency check clean; Suggested.lean elaborates (17 sorry warnings only); #check @ signatures match; one-tactic probe closes none. Automatic checks: roadmap-module import, letI and stand-in kept as format notes; undeclared-name hits set aside (supplier declarations).",
+  "text": "79464de0b4281ec5",
+  "supplier_gaps": "add"
+ }
+}
