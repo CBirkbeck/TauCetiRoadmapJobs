@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PlanarQuasiconformalMaps~3",
+  "head": "dea87c10309d53845c3cd409a440b8ee5ddda5ef",
+  "pr": 7280,
+  "folder": "PlanarQuasiconformalMaps",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 80 changed lines since 7bd4391. Checked: the two overview sentences against 3.3, 7.2 and their Suggested.lean statements (hypotheses U != univ and f -> infinity at infinity); every \\overline -> conj rewrite in 2.2, 2.4, 3.1, 3.2, 3.3, 4.1, 5.1, 6.1 and 7.1, recomputed on explicit maps; the corrected Dehn-twist Check of 6.3; the Tau Ceti declaration swapped into 1.2 and 7.1 (exists_homeomorph_closedBall_closure_of_isJordanCurve_frontier, Jordan/Approach.lean, states the homeomorphism of closures) and the Mathlib integral_image_eq_integral_abs_det_fderiv_smul added to the contracts, both at the pins; 7 supplier citations of changed sections (TeichmullerGeometry 7.4, QuasiregularMaps 2.7, 5.1, 5.2). Seeded sample where it falls in the change: 2.4 and 3.3 locators verified in Tao 246C notes 2 (Def. 22, Ex. 36(ii), Props. 27, 37); 4.1, 6.3, 7.1, 7.2 rest on paywalled books or Beurling-Ahlfors (paywalled), listed as not verifiable. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean (unchanged) elaborates with 16 sorry warnings only. One small correction: the description's open item for 2.5 names the last item, but Mori's theorem (the first) is the one whose route needs the extension of 7.1.",
+  "text": "2e29f1f07fac2ed6",
+  "supplier_gaps": "add"
+ }
+}
