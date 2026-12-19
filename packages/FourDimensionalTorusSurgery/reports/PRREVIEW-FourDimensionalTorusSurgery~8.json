@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FourDimensionalTorusSurgery~8",
+  "head": "381b192c9aeaf8708e67e48815a8755aa79c32b9",
+  "pr": 3780,
+  "folder": "FourDimensionalTorusSurgery",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 1 changed lines since 6203c91: the line core = true in metadata.toml, correct for a math.GT roadmap; the previous review had no findings; scope check made in full (venues from Crossref); supplier citations resolved again on main and at the open head of GeometricTopologyPartII; dependency check 0 problems; Suggested.lean elaborates with 21 sorry warnings only; twelve unresolved-citation hits of the section check set aside as false positives; one adversarial row computed (surgerySlope_eq_iff); one small correction on the description's stale 'draft sibling roadmaps' sentence.",
+  "text": "98af5963fbed20d9",
+  "carried": {
+   "from": "381b192c9aeaf8708e67e48815a8755aa79c32b9",
+   "head": "1d5e44e9232d74aed5af1d16a49c6e34345ddafd",
+   "findings": 1,
+   "lines": 44,
+   "folders": [
+    "FourDimensionalTorusSurgery"
+   ],
+   "corrections": true,
+   "outside": true
+  }
+ }
+}
