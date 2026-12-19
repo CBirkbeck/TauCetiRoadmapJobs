@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~118",
+  "head": "966ff0b2b3f432e38c8531668981a423fa3827a4",
+  "pr": 7224,
+  "folder": "GeometricTopology",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 81 changed lines since f50dae0. Checked the rewritten passages of the overview, Layers 5.3, 8.1, 8.5.2, Downstream consumers, Scope and ownership and the module docstring; the new passage from complements to exteriors and its product theorem step by step and against Hatcher's notes (Proposition 1.6 with its remark, proof of Lemma 2.7); every citation of DehnSurgeryIntersectionGraphs at this head. Previous R01, C01, C02, N01, N02 repaired; the inherited gap token remains as an untouched-text remark. One finding: the product theorem for incompressible tori in T2 x I is a target in both Layer 8.1 and DehnSurgeryIntersectionGraphs 4.3. The seeded sample lies outside the change. Dependency check 0 problems, section check 0 findings, elaboration clean (sorry only), all automatic checks passed.",
+  "text": "43b021b707b61c8f",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The product theorem for a closed incompressible torus in `T² × [0, 1]` is now a target to prove in two roadmaps of this pull request",
+    "where": "DehnSurgeryIntersectionGraphs §§4.3 and 6.1, in this pull request",
+    "raised": "PRREVIEW-GeometricTopology~118"
+   }
+  ]
+ }
+}
