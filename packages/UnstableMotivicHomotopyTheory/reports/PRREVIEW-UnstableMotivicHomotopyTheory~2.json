@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-UnstableMotivicHomotopyTheory~2",
+  "head": "ae008d8ab94c8c1d87fd57c7feb10c774bede0a8",
+  "pr": 7211,
+  "folder": "UnstableMotivicHomotopyTheory",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. All seven findings of the previous review are repaired (Milnor sequence in 5.3 target 7, the two Checks, Bousfield localization and diagonal lemma cited from ModelCategoryTheory Parts BousfieldLocalization and KanQuillen, scope paragraph for MotivicHomotopyAndCobordismDictionary, SchemeAndStackFoundations 2.3/2.6/4.14, Mathlib mapping space). One finding: H•(S) and Gr(n, infinity) are owned both here and by SchemeKTheoryOperations 6.9, and the Downstream consumers sentence saying SchemeKTheoryOperations uses them from here is false at this head. Two small corrections (4.2 target 3 proof covers only tautological representations of GL_n and G_m; metadata.toml lacks core = true), one format note (1.2 target 4 without locator). Seeded sample of 15 sections: 31 locators re-read this round in Morel-Voevodsky (Numdam), Voevodsky RPO arXiv v1 and Haesemeyer-Weibel authors' version; the rest were read at the previous head and are unchanged. 44 cross-roadmap section citations resolved, the BousfieldLocalization and KanQuillen ones at the head of the open ModelCategoryTheory pull request. Dependency check: 50 roadmaps, 172 edges, 0 problems. Section check: 9 UNRESOLVED lines, all for the two open-pull-request Parts, set aside (0 when their READMEs are present in a scratch copy). Suggested.lean elaborates with three sorry warnings only; #check of all 7 declarations matches the README; one-tactic probes fail on the three theorems. Scope: mainstream.",
+  "text": "a03ebd8239402d41",
+  "supplier_gaps": "add"
+ }
+}
