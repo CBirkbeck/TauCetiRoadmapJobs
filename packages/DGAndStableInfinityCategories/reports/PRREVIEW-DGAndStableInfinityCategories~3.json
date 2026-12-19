@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DGAndStableInfinityCategories~3",
+  "head": "eec6237a3bd08681291121c9091ccf65dd91022e",
+  "pr": 7173,
+  "folder": "DGAndStableInfinityCategories",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "Full re-review. The three findings of the previous round are repaired; D01 stands. All 15 sampled targets and every headline checked against the sources (HA, Cohn, BGT, BGT2, Tabuada's four papers, Keller, Shipley, Drinfeld, Faonte, Toen, Schwede-Shipley, fetched from arXiv and the author's page); Hovey, Bondal-Kapranov and Haugseng not read. 26 cross-roadmap citations resolved on main and at the heads of the three open suppliers. Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with ten sorry warnings only; one-tactic probe closes nothing. Findings: section 3.2 restates PresentableNCategories 2.2 and 6.4; two inputs of the comparison theorem (HA 1.3.4.22, Barr-Beck-Lurie) have owners that are not cited.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "LocalizationOfDGCategories (#3788) also owns the projective model structure, Tabuada's model structure on dg categories and Toën's description of `Hqe`; neither roadmap cites the other",
+    "where": "LocalizationOfDGCategories §§1.1, 1.3, 1.4 should cite DGAndStableInfinityCategories",
+    "raised": "PRREVIEW-DGAndStableInfinityCategories~1"
+   }
+  ],
+  "text": "70b6625dc79375f6",
+  "supplier_gaps": "add"
+ }
+}
