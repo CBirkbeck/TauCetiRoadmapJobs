@@ -1,0 +1,39 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "DimensionModulesAndDefinableSubspaces"
+
+[[source]]
+id = "LSABC26"
+authors = "Luke Sernau (simplification, repository owner lsernau), with Claude; proof credited to Levent Alpöge et al., with Claude"
+title = "abc-lean: abc, Riemann, Vojta and related theorems, in Lean 4 (a rewriting of the Lean proofs of the release of Alpöge et al.; commit 6b1a33c1a32933e35fb9584b09ac00f74f4eea16)"
+year = 2026
+locator_scheme = "section"
+locator = "src/New/Foundations/RankModule (Premodule.lean, Points.lean, Defs.lean, Operations.lean, Products.lean, Continuity.lean, Dimension.lean, Hom.lean, Definable.lean); src/Lib/LinearAlgebra (MatrixOnTuples.lean, Denominator/FractionField.lean); src/Lib/ValuedLattice/Basic.lean; located only: src/New/Foundations/RankModule (Completion.lean, Subquotient.lean, LogVolume.lean)"
+version_note = "Single commit 6b1a33c (Initial release, 2026-12-18); files and declarations are cited by path and name at that commit. The README was fetched here; the files named in the locator, and GeneratedHom.lean, Levels.lean and Filtration.lean of the same folder, were read through the sources service under scratch keys of this one work, all raw, with no refusal. Machine-written and unrefereed; the RankModule files are default build targets but are not among the theorems tested by the repository's Check.lean. Apache-2.0 (NOTICE: Anthropic, PBC)."
+url = "https://raw.githubusercontent.com/lsernau/abc-lean/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/README.md"
+fetched_from = "https://raw.githubusercontent.com/lsernau/abc-lean/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/README.md"
+fetched_at = "2026-12-19T19:30:20Z"
+sha256 = "b445ebecd476a52b5966dd104f589d048cdb5903ba09eba91d6b70632c84811d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["T1", "T2", "T3", "T4", "T5", "T6", "T7"]
+
+[[source]]
+id = "Li21"
+authors = "Hanfeng Li"
+title = "Bivariant and extended Sylvester rank functions"
+year = 2021
+venue = "J. Lond. Math. Soc. (2) 103 (2021), no. 1, 222-249"
+doi = "10.1112/jlms.12372"
+arxiv = "1901.07158v2"
+locator_scheme = "theorem"
+locator = "Definitions 2.1-2.2, Theorem 2.4, Definition 3.1, Theorem 3.3"
+url = "https://arxiv.org/abs/1901.07158v2"
+fetched_from = "https://arxiv.org/pdf/1901.07158v2"
+fetched_at = "2026-12-19T19:34:27Z"
+sha256 = "420de2626a47da57aa799c639189dce9525347420b8011ea3186f14c40650a81"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v2 (July 2020); numbering read in that version, not checked against the published version. Classical comparison for T1 and T5: Sylvester module and matrix rank functions (Definitions 2.1-2.2) and Malcolmson's correspondence between them (Theorem 2.4), and their extension to pairs of modules (Definition 3.1, Theorem 3.3), normalised by dim R = 1 as a dimension module is normalised by dim W = 1 in arity one; no statement or route rests on it."
+cited_for = ["T1", "T5"]
