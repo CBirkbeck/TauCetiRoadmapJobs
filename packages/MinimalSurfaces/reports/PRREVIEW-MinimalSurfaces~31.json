@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalSurfaces~31",
+  "head": "3506a9df7537014d359413f14fa419c76ba831e8",
+  "pr": 7019,
+  "folder": "RiemannianGeometry/MinimalSurfaces",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 9d49247; checked the pull request's title and description against the head and the folder's 16-line change against main (MinimalSurfaces row agrees; C01: the stated reason for leaving out the Hausdorff binder of 4.2 and 5.1); previous N01 and N02 carried; automatic checks all pass, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with five sorry warnings only; trial merge with the other open pull request changing this README succeeds; seeded sample falls in no changed passage",
+  "text": "ad60625e5fd04ba9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "3506a9df7537014d359413f14fa419c76ba831e8",
+   "head": "3506a9df7537014d359413f14fa419c76ba831e8",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "4394be798fceb354",
+   "to": "ad60625e5fd04ba9"
+  }
+ }
+}
