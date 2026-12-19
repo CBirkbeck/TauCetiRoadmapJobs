@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-LocalizationOfDGCategories~8",
+  "head": "fac51eee2fe46f8741a39828c9389c9eebb0f88c",
+  "pr": 3788,
+  "folder": "LocalizationOfDGCategories",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 32 changed lines since 8384736; the previous report carries no Scope line, so the scope check was made in full and stopped the review: the fourth headline (README 6.7-6.8) cites no source and the second headline's nonzero-degree DG form is stated in no cited source. Venues checked in Crossref records (Braun-Chuang-Lazarev, Drinfeld, Balmer) and the arXiv record (Toen). Observed before stopping, not reported as findings and to be raised at the next review: the three changed passages (Convention 7, the Check of 4.1, the route of 6.8) are mathematically sound; Suggested.lean elaborates with nine sorry warnings only; the dependency check shows 0 problems; ModelCategoryTheory Part ModelCategories is now on main with a numbering in which the cited sections 1.4, 3.4, 3.5, 6.3 and 6.4 do not exist and 3.3, 4.1 and 6.1 have other subjects, so those supplier citations no longer resolve; the description still calls ModelCategories and the EnhancedDerivedSheaves revision open.",
+  "text": "92b90dc8a8f818f0"
+ }
+}

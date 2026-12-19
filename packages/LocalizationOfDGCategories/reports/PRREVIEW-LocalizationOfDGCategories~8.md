@@ -1,0 +1,10 @@
+# Review of LocalizationOfDGCategories (pull request #3788 at fac51ee)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — the test of published mathematics fails for one headline and part of another. The fourth headline (formality and rigidity in a weight grading, README §§6.7–6.8) cites no source at all, and no cited source states the second headline's fraction theorem for DG categories with central denominators of nonzero degree or bidegree (§§5.2–5.4). The field is mathematics (homological algebra); the other headlines rest on refereed articles.
+
+The headline targets are theorems of homological algebra and category theory. Sources carrying headlines, venues checked in Crossref's records unless said otherwise: Braun–Chuang–Lazarev, Adv. Math. 328 (2018), 555–622 (first headline); Drinfeld, J. Algebra 272 (2004), 643–691, and Toën, Invent. Math. 167 (2007), whose venue I confirmed only from its arXiv record's note that it was to appear there (third headline); Balmer, Algebr. Geom. Topol. 10 (2010), 1521–1563, Theorem 3.6, the triangulated case behind the second headline. The README assembles the DG form of the second headline in nonzero degree from Balmer and Drinfeld and gives its own proof routes for §§6.7–6.8; the notions of weight `(w, ω)` and δ-degree (Convention 7) are defined there and attributed to no source. The one-object, ungraded case of §6.7 is the textbook truncation argument; I found no refereed statement of the rigidity lemma of §6.8 and did not search beyond the README's references. Personal mathematics: no cited manuscript or repository is by the pull request's author (`kim-em`); none of the cited authors' names match. Fit: the roadmap extends DGAInfinity, on main, and uses Mathlib's Ore and Verdier localizations; its lowest rung, graded Ore localization, is stated in Lean at the pins.
+
+## For the human reviewers
+
+- Does the roadmap belong in the project although §§6.7–6.8 (a headline: formality and rigidity in a weight grading) cite no source, and the nonzero-degree fraction theorem of §§5.2–5.4 is assembled from Balmer 2010 and Drinfeld 2004?
