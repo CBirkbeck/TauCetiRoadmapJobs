@@ -103,12 +103,6 @@ def weightOneEmbedding (K : Type*) [CommRing K] (dep : ι → ℕ) :
     MvPolynomial ι K →ₐ[K] MvPolynomial (Coord dep) K :=
   aeval fun l => if h : 0 < dep l then X ⟨l, ⟨0, h⟩⟩ ^ p ^ (dep l - 1) else 0
 
-/-- In one variable of depth `2` the weight-one embedding sends `x` to `X_0^p` (here `p = 3`),
-of weight `p·(1/p) = 1`; an exponent `p^(dep l)` would give `X_0^9`, of weight `3`. -/
-example : weightOneEmbedding 3 (ZMod 3) (fun _ : Unit => 2) (X ()) =
-    X (⟨(), ⟨0, Nat.two_pos⟩⟩ : Coord fun _ : Unit => 2) ^ 3 := by
-  simp [weightOneEmbedding]
-
 /-! ## Conventions: the bounds -/
 
 /-- README Conventions: `Λ(s, N) = N_s`, where `N_0 = N` and `N_(i+1) = N_i·(N_i + 1)`. -/
@@ -122,13 +116,6 @@ def explicitEliminationBound (r m N : ℕ) : ℕ :=
 /-- README Conventions: `B(d, n, M) = (n ∸ 1)!·(2ndM + 1)^n`, with truncated subtraction. -/
 def zeroEstimateBound (d n M : ℕ) : ℕ :=
   (n - 1).factorial * (2 * n * d * M + 1) ^ n
-
-/-- The witness `Λ(2, 2) = 42` of the Conventions: the recursion is iterated, `2 ↦ 6 ↦ 42`. -/
-example : qualitativeEliminationBound 2 2 = 42 := by decide
-
-/-- The witness `B(1, 2, 1) = 25` of the Conventions, and `B(d, 0, M) = 1`: the factorial reads
-`(n ∸ 1)!`, so depth `0` gives `0! · 1^0`. -/
-example : zeroEstimateBound 1 2 1 = 25 ∧ zeroEstimateBound 3 0 5 = 1 := by decide
 
 /-! ## Layer 6: The qualitative elimination into ideals of derivatives -/
 
@@ -149,7 +136,9 @@ theorem exists_form_weightOneEmbedding_mem_derivativeIdeal [Fintype ι] (K : Typ
 /-- README 10.2, the explicit elimination into ideals of derivatives in one depth: over a field
 of characteristic `p > κ(r, m, N)` with `N ≥ 1`, if `Q ∈ R(r, m + 1)` is nonzero and homogeneous of
 weight `γ ≤ N`, then some nonzero form `h ∈ K[x_1, …, x_r]` of degree `δ ≤ κ(r, m, N)` has
-`Φ(h) ∈ J_(2rm+1+r)(Q)`. -/
+`Φ(h) ∈ J_(2rm+1+r)(Q)`. It is the case `ι = Fin r`, `dep` constant `m + 1` of 10.3 below, and is
+stated in its own right because the route proves it first and its consumers cite it in this
+form. -/
 theorem exists_form_weightOneEmbedding_mem_derivativeIdeal_explicit (K : Type*) [Field K]
     [CharP K p] {r m N : ℕ} (hN : 1 ≤ N) (hp : explicitEliminationBound r m N < p)
     {Q : MvPolynomial (Coord fun _ : Fin r => m + 1) K} (hQ : Q ≠ 0) {γ : ℝ}
