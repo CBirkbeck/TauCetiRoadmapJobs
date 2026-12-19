@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisActionOnEtaleCohomology~17",
+  "head": "9d49247531d7e6fdf759d4cd273d82079605324d",
+  "pr": 7019,
+  "folder": "GaloisActionOnEtaleCohomology",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 2793730; this round checked the pull request's title and description against the head: 15 roadmaps and 15 READMEs changed against the merge base, the three Suggested.lean edits as described (two inside docstrings, PCurvature removing the seven named theorems and their definitions), nothing changed outside the listed folders, the five citations of AdicSpacesPartIV §R4.3 resolved on main. Previous report had no findings; its C01 is deferred (D01, stands); N01 and N02 carried as format notes on untouched text. Seeded sample falls in untouched text. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with one sorry warning only. Adversarial rows: §1.1 composition on S3 (rs=(13) vs sr=(23)) and the swap check.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: ClassicalAdicEtaleCohomology needs a new `### 11.4` after `### 11.3 Frontier contributions and compactification duality` (its README line 5815 on `main`), before Layer 11's `### Examples`.",
+    "where": "a separate pull request adds ClassicalAdicEtaleCohomology §11.4 at the end of Layer 11",
+    "raised": "PRREVIEW-GaloisActionOnEtaleCohomology~16"
+   }
+  ],
+  "text": "915c776f0f0f2e62",
+  "supplier_gaps": "add"
+ }
+}
