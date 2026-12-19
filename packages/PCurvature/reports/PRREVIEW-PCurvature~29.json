@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PCurvature~29",
+  "head": "2d49d2dddf6897ce06680ae3665498bea14269ed",
+  "pr": 7019,
+  "folder": "PCurvature",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 7 changed lines since 9433d5f. The previous report's one small correction (C01, the name of the rank statement in 2.0) is repaired: 2.0 and the supplier contract cite SchemeAndStackFoundations §0.29's label finrank_relativeFrobenius_of_smooth, read in that section on main (smooth, rank p^{d(x)}); instances computed (A = R, F_p[x], F_p[x]/(x^p), A^1 ⊔ A^2). Two supplier citations of 2.0 resolved. Title and description read against the head: fifteen rows for fifteen folders, the PCurvature row states this change, pins and declaration counts agree; nothing contradicted. Suggested.lean unchanged and elaborated (six sorry warnings only). Dependency check 0 problems, section check 0 findings, automatic checks all passed, no change outside the pull request's own folders. The seeded sample lies in untouched text and was not reopened.",
+  "text": "0c4fa47cbf2b0509",
+  "supplier_gaps": "add"
+ }
+}
