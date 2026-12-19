@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15700 mistakes recorded on the board: 8823 misprints, 4135 errors, 2220 gaps, 522 unparsed bullets.
+15702 mistakes recorded on the board: 8824 misprints, 4136 errors, 2220 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11534,6 +11534,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at (16), p. 16: the source says the approximate density is normalised by the area of the unit sphere, giving ǀdfǀ²/n for u = ι ∘ f; it should be carry the factor n for ǀ∇uǀ to be the norm of ∇u = ±df used in §5.3; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
 - **Error** at (16), p. 16: the source says the approximate density is normalised by the area of the unit sphere, which gives |df|²/n for u = ι ∘ f; it should be carry the factor n for |∇u| to be the norm of ∇u = ±df used in §5.3; affects nothing. Found by HarmonicMapsDictionary (#35811 at b6da001, 2026-12-16, claude fable).
 - **Misprint** at (16), p. 16: the source says the sphere average is normalised by the reciprocal of the sphere's area; it should be carry the further factor n for the density to equal the squared norm of the two-valued form of §5.3; affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
+- **Error** at (16), p. 16, with §5.3, p. 20: the source says the source divides by the area of the sphere, so a smooth map has density abs(du)²/n, yet uses the symbol as the norm of the gradient; it should be carry the constant n/ω_(n−1); affects nothing. Found by HarmonicMapsDictionary (#39372 at d1e535c, 2026-12-19, claude fable).
 - **Error** at (16), p. 16, with §5.3, p. 20, and Theorem 5.19 (3)–(4), p. 22: the source says the source normalises the approximate density by the sphere's area, so a smooth map has density abs(du)²/n, yet uses the same symbol as the norm of the two-valued form; it should be carry the factor n (the constant n/ω_(n−1)); affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
 - **Misprint** at §5.1, p. 16: the source says the supremum is over test functions on M; it should be over test functions on Ω; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
 - **Misprint** at §5.1, p. 16: the source says the supremum defining finite energy is over test functions on M; it should be over test functions on Ω; affects nothing. Found by HarmonicMapsDictionary (#35811 at b6da001, 2026-12-16, claude fable).
@@ -13283,6 +13284,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at §2, p. 11: the source says sections of the pull-back bundle are required to lie in the tangent space at du(x); it should be at u(x); affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
 - **Misprint** at §2, p. 11: the source says sections of the pull-back bundle are asked to lie in the tangent space at du(x); it should be at u(x); affects nothing. Found by HarmonicMapsDictionary (#35811 at b6da001, 2026-12-16, claude fable).
+- **Misprint** at §2, p. 11 (the display defining sections of the pull-back bundle): the source says v(x) lies in the tangent space of N at du(x); it should be at u(x); affects nothing. Found by HarmonicMapsDictionary (#39372 at d1e535c, 2026-12-19, claude fable).
 - **Misprint** at §2, p. 11 (the display defining the sections of the pull-back bundle): the source says v(x) lies in the tangent space of N at du(x); it should be at u(x); affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
 - **Misprint** at §2, p. 12: the source says the display for the index on a domain is a set of dimensions; it should be the maximum of that set; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
 - **Misprint** at §2, p. 12 (the display defining the index on a domain): the source says the index is a set of dimensions; it should be the maximum of that set, as in the display before it; affects nothing. Found by HarmonicMapsDictionary (#39372 at f6509e9, 2026-12-19, claude fable).
