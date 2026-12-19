@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicCobordismAndDegreeFormulas~2",
+  "head": "d9015e376eee203314749305f86a9aeeb61eac40",
+  "pr": 7211,
+  "folder": "AlgebraicCobordismAndDegreeFormulas",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. All four findings and six small corrections of the previous review are repaired. One new P2: the Chern-number item of 4.1 uses the fundamental class of a stably complex manifold and the boundary identity of a null-bordism with no supplier cited (owners: TangentialBordism 3.4, AlgebraicTopology 6.3). Sample: all 15 seeded sections; locators read in Haesemeyer-Weibel (14), Levine-Pandharipande (7), Haution (14), Merkurjev (6); Levine-Morel (largest share) not readable legally. Supplier sections opened on main and, for MotivicHomotopyAndCobordismDictionary 0.1-0.3 and 1.1, at the open head 40a30eb of pull request 6633. Dependency check: 50 roadmaps, 175 edges, 0 problems. Section check: six lines, all citations of MotivicHomotopyAndCobordismDictionary, which is not on main yet; set aside. Suggested.lean elaborates with five sorry warnings only; one-tactic probe closes none of the five theorems; eight signatures match the README.",
+  "text": "02919910e45f012a",
+  "supplier_gaps": "add"
+ }
+}
