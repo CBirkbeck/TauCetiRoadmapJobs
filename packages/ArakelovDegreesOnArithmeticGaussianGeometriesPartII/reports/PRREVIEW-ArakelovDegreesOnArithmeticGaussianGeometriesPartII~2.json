@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArakelovDegreesOnArithmeticGaussianGeometriesPartII~2",
+  "head": "c6640fa620e38085df123ca611ccb586d9be06bb",
+  "pr": 7271,
+  "folder": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full re-review at an unchanged head. The previous review's C01, C02 and N01 are not applied and are raised again; N02 is new (6.2 locator omits MDD/DivRightStep.lean). Scope in by maintainers' decision 1 (AAC26). Seeded sample of 15 sections (1.1, 1.2, 1.3, 1.6, 2.3, 2.4, 2.5, 2.7, 3.4, 4.1, 6.1, 6.2, 6.3, 6.4, 7.2) read in 19 AAC26 files at commit 91ea0fd; all 34 cited files exist. Adversarial pass with computed values for the sample and the headlines 1.1, 5.2, 6.3, 7.4, 8.2 (kappa = 1.80639 numerically; log 24, 24 log 24 = 76.273, 18*24 log 24 + 33 = 1405.92, 3 lambda, 120 R^2 and the lambda bounds checked numerically). 84 cited section headings resolved at 8 open heads, on main (CATZeroSpaces, ArakelovGeometryAndAbelianHeights) and in two accepted board designs (ArithmeticGaussianGeometries, RealisationOfMatrixRankFunctionalsPartII), and the cited statements read. 20 library declarations checked at the pins. Automatic checks all passed; dependency check 0 problems; lake env lean of Suggested.lean gives only the four sorry warnings; the 67 restated supplier definitions equal the suppliers' own; one-tactic probe closes none of the four theorems.",
+  "text": "51faec4a6f65a33f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c6640fa620e38085df123ca611ccb586d9be06bb",
+   "head": "81f0cae23b4dd75b669cbd0d1beccc38e1c90371",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "ArakelovDegreesOnArithmeticGaussianGeometriesPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
