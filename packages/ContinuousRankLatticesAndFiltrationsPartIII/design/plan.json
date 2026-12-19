@@ -1,0 +1,1032 @@
+{
+  "roadmap": "ContinuousRankLatticesAndFiltrationsPartIII",
+  "title": "Continuous rank lattices and their filtrations, part III",
+  "parent": "ContinuousRankLatticesAndFiltrations",
+  "summary": "Lattice theory of isotone and positive valuations without limit axioms (sorting inequality, rank pseudometric, metric lattices, separation quotient), the equivalence of real-valued lattices with metric lattices whose metric is complete, monotone nets and convergence classes, closed sets and closed sublattices, extension of val-preserving maps from dense sublattices, and outer parts of interval families bounded by Lebesgue outer measure. Continues ContinuousRankLatticesAndFiltrations Layer 1; the filed-to-design numbering table is in the design report.",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "1",
+      "title": "Sorting lattices",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "definition",
+          "name": "SatisfiesSortingInequality",
+          "statement": "A lattice X with a pseudometric d satisfies the sorting inequality of exponent p (real, p >= 1) if d(x ⊓ y, x′ ⊓ y′)^p + d(x ⊔ y, x′ ⊔ y′)^p ≤ d(x, x′)^p + d(y, y′)^p for all x, x′, y, y′. Then (a) d(x ⊓ y, x′ ⊓ y′) ≤ d(x, x′) + d(y, y′) and likewise for ⊔; (b) ⊓, ⊔ are uniformly continuous, so X is a TopologicalLattice; (c) if d is a metric, X has OrderClosedTopology.",
+          "hypotheses": [
+            "X a lattice with a pseudometric d",
+            "p real, 1 ≤ p",
+            "the sorting inequality of exponent p"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/Basic.lean, IsSortingLattice, IsSortingLattice.dist_inf_le, IsSortingLattice.dist_sup_le and the two instances after them (natural exponents)"
+          },
+          "prerequisites": [
+            "mathlib:TopologicalLattice",
+            "mathlib:OrderClosedTopology",
+            "mathlib:Real.add_rpow_le_rpow_add",
+            "mathlib:LipschitzWith.uncurry",
+            "mathlib:isClosed_eq"
+          ],
+          "api": [
+            {
+              "name": "dist_inf_le",
+              "role": "contraction",
+              "statement": "d(x ⊓ y, x′ ⊓ y′) ≤ d(x, x′) + d(y, y′)"
+            },
+            {
+              "name": "dist_sup_le",
+              "role": "contraction",
+              "statement": "d(x ⊔ y, x′ ⊔ y′) ≤ d(x, x′) + d(y, y′)"
+            },
+            {
+              "name": "topologicalLattice",
+              "role": "instance",
+              "statement": "X is a topological lattice"
+            },
+            {
+              "name": "orderClosedTopology",
+              "role": "instance",
+              "statement": "for a metric d, the order relation is closed"
+            }
+          ],
+          "tests": [
+            {
+              "name": "exponent one sharp",
+              "kind": "computation",
+              "statement": "Subsets of {1,2} with the symmetric-difference count, x = y = ∅, x′ = {1}, y′ = {2}: left 0^p + 2^p, right 2; equality at p = 1, failure for p > 1."
+            },
+            {
+              "name": "exponent zero",
+              "kind": "non-example",
+              "statement": "For p = 0 both sides are 2 in every lattice; in the Boolean lattice {⊥,a,b,⊤} with all distances 1 except d(b,⊤) = ε < 1, (a) fails: d(⊥,a) = 1 > ε."
+            },
+            {
+              "name": "metric needed for (c)",
+              "kind": "non-example",
+              "statement": "Pentagon with the isotone valuation 0,1,1,1,2: rd(a,c) = 0, so (c,a) is in the closure of the order relation although c ≰ a."
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "theorem",
+          "name": "completeSpace_of_tendsto_monotone_cauchy",
+          "statement": "Let X be a lattice with a metric satisfying the sorting inequality of some exponent p ≥ 1. If every increasing and every decreasing Cauchy sequence in X converges, X is complete.",
+          "hypotheses": [
+            "X a lattice with a metric d",
+            "sorting inequality of exponent p ≥ 1",
+            "increasing and decreasing Cauchy sequences converge"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/Basic.lean, completeSpace_of_monotone_or_antitone (natural exponents)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "mathlib:Metric.complete_of_convergent_controlled_sequences",
+            "mathlib:cauchySeq_of_le_geometric_two",
+            "mathlib:dist_le_of_le_geometric_two_of_tendsto₀",
+            "mathlib:isLUB_of_tendsto_atTop"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "sorting needed",
+              "kind": "non-example",
+              "statement": "⊥, ⊤ and atoms a_n with d(a_n, a_m) = abs(1/n − 1/m), other distances 1: monotone sequences eventually constant, (a_n) Cauchy without limit; sorting fails at x = x′ = y = a_n, y′ = a_m (left 2, right abs(1/n − 1/m)^p)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Isotone valuations",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "definition",
+          "name": "IsIsotoneValuation",
+          "statement": "An isotone valuation is val : L → ℝ with (V1) val(a ⊔ b) + val(a ⊓ b) = val a + val b and (V2) monotone. With rel(a,b) = val a − val(a ⊓ b): (a) x ↦ val(u ⊓ x) is supermodular; (b) rel ≥ 0, rel(a,b) = val(a ⊔ b) − val b, rel = 0 for a ≤ b, rel(a,b) = val a − val b for b ≤ a; (c) val a − val b = rel(a,b) − rel(b,a); (d) rel(a,c) ≤ rel(a,b) + rel(b,c); (e) rel increasing in the first and decreasing in the second argument; (f) rel(a, b ⊓ b′) ≤ rel(a,b) + rel(a,b′), and finite meets with ⊤; (g) a ≤ b ⊔ c ⇒ rel(a,c) ≤ rel(b,c), a ⊓ b ≤ c ⇒ rel(a,c) ≤ rel(a,b); (h) rel(a ⊓ a′, b ⊓ b′) + rel(a ⊔ a′, b ⊔ b′) ≤ rel(a,b) + rel(a′,b′).",
+          "hypotheses": [
+            "L a lattice",
+            "val : L → ℝ with (V1) and (V2)",
+            "(f, finite form) L has a greatest element"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/Basic.lean, ValuedLattice, MetricLattice.val_inf_supermodular, MetricLattice.relVal and the lemmas after it up to relVal_finset_inf_le_sum"
+          },
+          "prerequisites": [
+            "mathlib:Lattice",
+            "mathlib:Finset.inf",
+            "tauceti:TauCeti.IsSubmodular"
+          ],
+          "api": [
+            {
+              "name": "relRank_nonneg",
+              "role": "basic",
+              "statement": "rel(a,b) ≥ 0"
+            },
+            {
+              "name": "relRank_eq_sup_sub",
+              "role": "formula",
+              "statement": "rel(a,b) = val(a ⊔ b) − val b"
+            },
+            {
+              "name": "relRank_triangle",
+              "role": "inequality",
+              "statement": "rel(a,c) ≤ rel(a,b) + rel(b,c)"
+            },
+            {
+              "name": "relRank_mono",
+              "role": "monotonicity",
+              "statement": "rel increasing in a, decreasing in b"
+            },
+            {
+              "name": "relRank_inf_add_relRank_sup_le",
+              "role": "sorting",
+              "statement": "rel(a ⊓ a′, b ⊓ b′) + rel(a ⊔ a′, b ⊔ b′) ≤ rel(a,b) + rel(a′,b′)"
+            },
+            {
+              "name": "isSubmodular",
+              "role": "compatibility",
+              "statement": "(V1) says val and −val both satisfy TauCeti.IsSubmodular"
+            }
+          ],
+          "tests": [
+            {
+              "name": "direction of rel",
+              "kind": "computation",
+              "statement": "On [0,1] with val the identity: rel(0.7,0.3) = 0.4, rel(0.3,0.7) = 0."
+            },
+            {
+              "name": "pentagon",
+              "kind": "non-example",
+              "statement": "Values 0,1,1,1,2 at 0,a,c,b,1 on the pentagon satisfy (V1),(V2); the lattice is not modular; rel(c,a) = 0 although c ≰ a."
+            },
+            {
+              "name": "(a) strict",
+              "kind": "computation",
+              "statement": "Subspaces of K², u = ℓ₃, a = ℓ₁, b = ℓ₂: left 0, right 1; equality in distributive lattices."
+            },
+            {
+              "name": "(f) on lines",
+              "kind": "computation",
+              "statement": "rel(ℓ₃, ℓ₁ ⊓ ℓ₂) = 1 < 2 = rel(ℓ₃,ℓ₁) + rel(ℓ₃,ℓ₂); for K² both sides 2."
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "theorem",
+          "name": "IsIsotoneValuation.exists_pseudoMetricSpace",
+          "statement": "For an isotone valuation val on L: (a) rd(a,b) = val a + val b − 2val(a ⊓ b) = rel(a,b) + rel(b,a), rel(a,b) = rd(a ⊓ b, a), rd = val b − val a for a ≤ b; (b) rd is a pseudometric; (c) (a ⊔ c) ⊓ b ≤ c ≤ a ⊔ b ⇒ rd(a,c) + rd(c,b) = rd(a,b); (d) a′ ≤ a, a ⊓ b ≤ c ⇒ the triangle defect does not fall from a to a′; (e) sorting inequality of exponent 1 for rd, so L is a topological lattice; (f) abs(val a − val b) ≤ rd(a,b), rd(u ⊓ a, u ⊓ b) ≤ rd(a,b), rd(u ⊔ a, u ⊔ b) ≤ rd(a,b); (g) for u_i comparable with a, u_i → a iff val u_i → val a; (h) a monotone f : L → L′ into an isotone valuation with val′ f(a ⊔ b) − val′ f(a ⊓ b) ≤ rd(a,b) has rd′(fa, fb) ≤ rd(a,b); (i) k − val is an isotone valuation on the order dual with the same rd and relative rank rel(b,a).",
+          "hypotheses": [
+            "val an isotone valuation on L",
+            "(h) val′ an isotone valuation on L′, f monotone with the stated gap bound"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/Basic.lean, dist_of_le, tendsto_iff_tendsto_val, dist_eq_val_add_sub, dist_add_dist_eq, dist_add_dist_sub_le, relVal_eq_dist, dist_eq_relVal_add_relVal, lipschitzWith_val, lipschitzWith_inf, dist_apply_le_of_val_sub_le, the IsSortingLattice instance at exponent 1 and the order-dual instance (stated for metric lattices)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:2.1",
+            "mathlib:PseudoMetricSpace",
+            "mathlib:LipschitzWith",
+            "mathlib:OrderDual"
+          ],
+          "api": [
+            {
+              "name": "rankDist_eq_relRank_add_relRank",
+              "role": "formula",
+              "statement": "rd(a,b) = rel(a,b) + rel(b,a)"
+            },
+            {
+              "name": "rankDist_of_le",
+              "role": "formula",
+              "statement": "rd(a,b) = val b − val a for a ≤ b"
+            },
+            {
+              "name": "sorting",
+              "role": "inequality",
+              "statement": "rd(a ⊓ a′, b ⊓ b′) + rd(a ⊔ a′, b ⊔ b′) ≤ rd(a,b) + rd(a′,b′)"
+            },
+            {
+              "name": "lipschitz_val",
+              "role": "continuity",
+              "statement": "abs(val a − val b) ≤ rd(a,b)"
+            },
+            {
+              "name": "rankDist_map_le",
+              "role": "maps",
+              "statement": "monotone maps with controlled gaps do not increase rd"
+            },
+            {
+              "name": "orderDual",
+              "role": "duality",
+              "statement": "k − val on the order dual"
+            }
+          ],
+          "tests": [
+            {
+              "name": "pseudometric not metric",
+              "kind": "non-example",
+              "statement": "Pentagon: rd(a,c) = 0 with a ≠ c, rd(a,b) = 2."
+            },
+            {
+              "name": "triangle equality and hypothesis",
+              "kind": "computation",
+              "statement": "K²: a = ℓ₁, b = ℓ₂, c = 0 gives 1 + 1 = 2; c = ℓ₃ fails the hypothesis and gives 4 ≠ 2."
+            },
+            {
+              "name": "defect and hypothesis",
+              "kind": "computation",
+              "statement": "K²: a = c = K², b = ℓ₂, a′ = 0: defect 0 → 2; a = K², b = ℓ₂, c = ℓ₁, a′ = ℓ₁ (a ⊓ b ≰ c): 2 → 0."
+            },
+            {
+              "name": "comparability needed",
+              "kind": "non-example",
+              "statement": "Constant family ℓ₂ and a = ℓ₁: equal val, rd = 2."
+            },
+            {
+              "name": "dual numbers",
+              "kind": "computation",
+              "statement": "[0,1], k = 1: dual relative rank at (0.3,0.7) is 0.4 = rel(0.7,0.3)."
+            },
+            {
+              "name": "sets of finite measure",
+              "kind": "compatibility",
+              "statement": "On TauCeti.FiniteMeasuredSets μ with val = μ.real, rd = μ(s △ t) = the Tau Ceti distance (dist_def)."
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "kind": "theorem",
+          "name": "IsIsotoneValuation.map_sup_le",
+          "statement": "For an isotone valuation with val ⊥ = 0: (a) 0 ≤ val a ≤ val ⊤; (b) val(a ⊔ b) ≤ val a + val b and finite joins; (c) rel(a,b) ≤ rel(a, c ⊔ b) + val c.",
+          "hypotheses": [
+            "L has ⊥",
+            "val isotone valuation with val ⊥ = 0",
+            "(a, upper bound) L has ⊤"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/Basic.lean, CompleteMetricLattice.val_nonneg, val_le_val_top, val_sup_le, val_finset_sup_le_sum, relVal_le_relVal_sup_add_val (stated for complete metric lattices)"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "mathlib:OrderBot",
+            "mathlib:Finset.sup"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "lines",
+              "kind": "computation",
+              "statement": "val(ℓ₁ ⊔ ℓ₂ ⊔ ℓ₃) = 2 < 3; (c) at a = c = ℓ₁, b = ℓ₂ reads 1 ≤ 0 + 1."
+            },
+            {
+              "name": "val ⊥ = 0 needed",
+              "kind": "non-example",
+              "statement": "Chain 0 < 1 with val(0) = −1, val(1) = 0: (b) at a = b = 0 gives −1 > −2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Positive valuations and metric lattices",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "definition",
+          "name": "IsPositiveValuation",
+          "statement": "For val with (V1) on a lattice L, rd is a metric exactly when val is strictly increasing; a metric lattice is a lattice with a positive valuation and metric rd. In a metric lattice: (a) a ≤ b and val b ≤ val a ⇒ a = b (so val a ≤ 0 ⇒ a = ⊥ when val ⊥ = 0, val ⊤ ≤ val a ⇒ a = ⊤); (b) rel(a,b) ≤ 0 iff a ≤ b; (c) k − val is a positive valuation on the order dual, which with the same metric is a metric lattice, complete exactly when L is.",
+          "hypotheses": [
+            "L a lattice",
+            "val satisfies (V1)",
+            "for (a)–(c): a metric on L with distance rd"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/Basic.lean, MetricLattice, eq_of_le_of_val_le, relVal_nonpos_iff, CompleteMetricLattice.eq_bot_of_val_nonpos, eq_top_of_val_top_le, order-dual instance; the equivalence is this roadmap's"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.2",
+            "mathlib:MetricSpace",
+            "mathlib:StrictMono"
+          ],
+          "api": [
+            {
+              "name": "strictMono_iff_exists_metricSpace",
+              "role": "characterisation",
+              "statement": "StrictMono val ↔ ∃ metric with dist = rd, under (V1)"
+            },
+            {
+              "name": "eq_of_le_of_val_le",
+              "role": "rigidity",
+              "statement": "a ≤ b, val b ≤ val a ⇒ a = b"
+            },
+            {
+              "name": "relRank_nonpos_iff",
+              "role": "order",
+              "statement": "rel(a,b) ≤ 0 ↔ a ≤ b"
+            },
+            {
+              "name": "orderDual",
+              "role": "duality",
+              "statement": "k − val positive on the dual"
+            }
+          ],
+          "tests": [
+            {
+              "name": "chains",
+              "kind": "computation",
+              "statement": "Chain 0<1<2<3 with values 0, 1/2, 2, 3: rd(1,3) = 5/2."
+            },
+            {
+              "name": "direction",
+              "kind": "non-example",
+              "statement": "Chain 0 < 1 with val(0) = 1, val(1) = 0: rd(0,1) = −1."
+            },
+            {
+              "name": "not distributive",
+              "kind": "computation",
+              "statement": "Subspaces of 𝔽₂²: ℓ₁ ⊓ (ℓ₂ ⊔ ℓ₃) = ℓ₁, (ℓ₁ ⊓ ℓ₂) ⊔ (ℓ₁ ⊓ ℓ₃) = 0; distinct lines at distance 2."
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "theorem",
+          "name": "IsPositiveValuation.isModularLattice",
+          "statement": "A lattice with a positive valuation is modular (Mathlib IsModularLattice).",
+          "hypotheses": [
+            "val a positive valuation on L"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/Basic.lean, the IsModularLattice instance of metric lattices"
+          },
+          "prerequisites": [
+            "target:3.1",
+            "mathlib:IsModularLattice"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "pentagon",
+              "kind": "non-example",
+              "statement": "(V1) forces val a = val c for a < c; not modular; carries an isotone valuation."
+            },
+            {
+              "name": "subgroups of ℤ",
+              "kind": "compatibility",
+              "statement": "Modular, with positive valuation val(nℤ) = Σ_p 2^(−p)·2^(−v_p(n)), val(0) = 0."
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "kind": "construction",
+          "name": "IsIsotoneValuation.separationQuotient",
+          "statement": "For an isotone valuation val on L with the pseudometric rd, the separation quotient L̄ (classes of rd = 0) is a lattice with q preserving ⊔, ⊓ and monotone; q a ≤ q b iff rel(a,b) = 0, q a = q b iff val(a ⊓ b) = val(a ⊔ b); val descends to a positive valuation v̄ whose rank distance is the quotient metric, so L̄ is a metric lattice, complete iff L is; every monotone φ : L → M into a metric lattice with w∘φ = val factors uniquely through q, monotone and w-preserving, and a lattice map when φ is.",
+          "hypotheses": [
+            "val an isotone valuation on L",
+            "L with the pseudometric rd"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/Basic.lean, module docstring of the file (measure algebras as the guiding example); the statement is this roadmap's"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:2.2",
+            "target:3.1",
+            "mathlib:SeparationQuotient",
+            "mathlib:SeparationQuotient.lift",
+            "mathlib:SeparationQuotient.instMetricSpace",
+            "mathlib:SeparationQuotient.dist_mk",
+            "mathlib:SeparationQuotient.completeSpace_iff",
+            "tauceti:SeparationQuotient.instLattice",
+            "tauceti:SeparationQuotient.mk_sup",
+            "tauceti:SeparationQuotient.mk_inf",
+            "tauceti:SeparationQuotient.monotone_mk"
+          ],
+          "api": [
+            {
+              "name": "mk_le_mk_iff",
+              "role": "order",
+              "statement": "q a ≤ q b ↔ rel(a,b) = 0"
+            },
+            {
+              "name": "val_mk",
+              "role": "evaluation",
+              "statement": "v̄(q a) = val a"
+            },
+            {
+              "name": "isPositiveValuation",
+              "role": "structure",
+              "statement": "v̄ is a positive valuation with rank distance the quotient metric"
+            },
+            {
+              "name": "lift",
+              "role": "universal property",
+              "statement": "monotone val-preserving maps into metric lattices factor uniquely through q"
+            }
+          ],
+          "tests": [
+            {
+              "name": "pentagon",
+              "kind": "computation",
+              "statement": "Classes {0},{a,c},{b},{1}; quotient the four-element Boolean lattice with values 0,1,1,2."
+            },
+            {
+              "name": "not equal-value quotient",
+              "kind": "non-example",
+              "statement": "Subspaces of K²: quotient is L itself; identifying equal values is incompatible with ⊓ (ℓ₁ ⊓ ℓ₁ = ℓ₁, ℓ₁ ⊓ ℓ₂ = 0)."
+            },
+            {
+              "name": "measure algebra",
+              "kind": "compatibility",
+              "statement": "Quotient of TauCeti.FiniteMeasuredSets μ is the measure algebra of the base §1.4(b); [s] ≤ [t] iff μ(s ∖ t) = 0."
+            },
+            {
+              "name": "constant valuation",
+              "kind": "degenerate",
+              "statement": "Constant k: rd = 0, quotient a point with v̄ = k."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "Complete metric lattices",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "theorem",
+          "name": "isRealValuedLattice_iff_completeSpace",
+          "statement": "For a metric lattice L, val satisfies conditions (iii)–(iv) of the base §1.1 (L is a real-valued lattice) exactly when the metric is complete; with ⊥ and ⊤, val is a continuous rank lattice exactly when val ⊥ = 0 and the metric is complete.",
+          "hypotheses": [
+            "val a positive valuation on L",
+            "a metric on L with distance rd",
+            "(second part) L bounded"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/Basic.lean, CompleteMetricLattice; the equivalence with the base's definition is this roadmap's"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:2.2",
+            "target:3.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+            "mathlib:CompleteSpace",
+            "mathlib:isLUB_of_tendsto_atTop"
+          ],
+          "api": [
+            {
+              "name": "isContinuousRankLattice_iff",
+              "role": "characterisation",
+              "statement": "continuous rank lattice ↔ val ⊥ = 0 ∧ complete metric"
+            }
+          ],
+          "tests": [
+            {
+              "name": "rational chain",
+              "kind": "non-example",
+              "statement": "ℚ ∩ [0,1]: metric lattice, metric not complete, (iii) fails at 1/√2."
+            },
+            {
+              "name": "subgroups of ℤ",
+              "kind": "computation",
+              "statement": "rd(2ⁿℤ, 2ᵐℤ) = (2^(−n) − 2^(−m))/4: Cauchy, no limit (val tends to Σ_(p odd) 2^(−p) > 0 = val 0); (iv) fails."
+            },
+            {
+              "name": "order duals",
+              "kind": "characterisation",
+              "statement": "Dual of a continuous rank lattice with val ⊤ − val is one; with −val only when val ⊤ = 0; [0,1] with 1 − x."
+            },
+            {
+              "name": "finite lattices",
+              "kind": "degenerate",
+              "statement": "Finite lattices with a positive valuation vanishing at ⊥ are continuous rank lattices (subspaces of 𝔽₂³)."
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "theorem",
+          "name": "supConvergenceClass_of_completeSpace",
+          "statement": "In a metric lattice with complete metric: (a) increasing nets with val bounded above converge to the least upper bound of their terms, dually for decreasing nets; (b) L has SupConvergenceClass and InfConvergenceClass.",
+          "hypotheses": [
+            "L a metric lattice",
+            "the metric is complete"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/Basic.lean, MetricLattice.exists_tendsto_of_antitone, MetricLattice.exists_tendsto_of_monotone, the SupConvergenceClass and InfConvergenceClass instances"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:2.2",
+            "target:3.1",
+            "mathlib:SupConvergenceClass",
+            "mathlib:InfConvergenceClass",
+            "mathlib:isLUB_of_tendsto_atTop",
+            "mathlib:CompleteSpace"
+          ],
+          "api": [
+            {
+              "name": "tendsto_of_monotone",
+              "role": "convergence",
+              "statement": "increasing bounded nets converge to their supremum"
+            },
+            {
+              "name": "infConvergenceClass",
+              "role": "instance",
+              "statement": "decreasing nets converge to their infimum"
+            }
+          ],
+          "tests": [
+            {
+              "name": "completeness needed",
+              "kind": "non-example",
+              "statement": "ℚ ∩ [0,1], {x : x² < 1/2}: directed, bounded, no least upper bound, no limit."
+            },
+            {
+              "name": "bounded val needed",
+              "kind": "non-example",
+              "statement": "ℕ with val n = n: complete, the net n has no limit."
+            },
+            {
+              "name": "directed join",
+              "kind": "computation",
+              "statement": "Measure algebra of Lebesgue on [0,1]: [0,t], t < 1/2, converge to [0,1/2] at distance 1/2 − t."
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "kind": "theorem",
+          "name": "val_iSup_le_of_sum_le",
+          "statement": "In a continuous rank lattice with its complete-lattice structure: (a) if every finite sum of the val z_i is at most C then val(⨆ z_i) ≤ C; (b) val(⨆_n z_n) ≤ Σ_n val z_n for summable sequences.",
+          "hypotheses": [
+            "L a continuous rank lattice with its complete-lattice structure",
+            "(a) finite sums ≤ C",
+            "(b) Σ val z_n finite"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/OuterMeasure.lean, CompleteMetricLattice.val_iSup_le"
+          },
+          "prerequisites": [
+            "target:2.3",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.3"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "countable subadditivity",
+              "kind": "compatibility",
+              "statement": "In the measure algebra, (b) is countable subadditivity of μ."
+            },
+            {
+              "name": "joins are not unions",
+              "kind": "non-example",
+              "statement": "Classes of singletons of [0,1] have join ⊥ by (a) with C = 0."
+            },
+            {
+              "name": "overlap",
+              "kind": "computation",
+              "statement": "val(ℓ₁ ⊔ ℓ₂ ⊔ ℓ₃) = 2 < 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "Closed sets",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "theorem",
+          "name": "IsClosed.sInf_mem_of_codirected",
+          "statement": "In a complete lattice with a topology having InfConvergenceClass, a closed set contains the meet of every nonempty codirected subset; dually under SupConvergenceClass for joins of directed subsets.",
+          "hypotheses": [
+            "K a complete lattice with a topology",
+            "InfConvergenceClass K (dual: SupConvergenceClass K)",
+            "C closed",
+            "s ⊆ C nonempty and codirected"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/Closure.lean, IsClosed.sInf_mem_of_directedOn"
+          },
+          "prerequisites": [
+            "mathlib:CompleteLattice",
+            "mathlib:InfConvergenceClass",
+            "mathlib:SupConvergenceClass",
+            "mathlib:IsClosed.mem_of_tendsto"
+          ],
+          "api": [
+            {
+              "name": "sSup_mem_of_directed",
+              "role": "dual",
+              "statement": "joins of directed subsets of closed sets"
+            }
+          ],
+          "tests": [
+            {
+              "name": "closedness needed",
+              "kind": "non-example",
+              "statement": "[0,1], (1/3, 2/3]: codirected, meet 1/3 not in it."
+            },
+            {
+              "name": "codirectedness needed",
+              "kind": "non-example",
+              "statement": "Subspaces of K²: {ℓ₁, ℓ₂} closed, meet 0 not in it."
+            },
+            {
+              "name": "linear orders",
+              "kind": "compatibility",
+              "statement": "For complete linear orders this is Mathlib IsClosed.sInf_mem."
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "theorem",
+          "name": "IsClosed.exists_minimal_le",
+          "statement": "In the setting of 5.1, below every element of a closed set lies a minimal element of it; dually, under SupConvergenceClass, above every element lies a maximal one.",
+          "hypotheses": [
+            "as in 5.1",
+            "C closed",
+            "b ∈ C"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/Closure.lean, CompleteMetricLattice.exists_minimal_of_isClosed (for continuous rank lattices)"
+          },
+          "prerequisites": [
+            "target:5.1",
+            "mathlib:zorn_ge_nonempty₀",
+            "mathlib:zorn_le_nonempty₀",
+            "mathlib:Minimal",
+            "mathlib:Maximal"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "closedness needed",
+              "kind": "non-example",
+              "statement": "(1/3, 2/3] in [0,1] has no minimal element."
+            },
+            {
+              "name": "measure algebra",
+              "kind": "computation",
+              "statement": "Classes with val ≥ 1/2: minimal elements below [A] are the [B] ≤ [A] with λ(B) = 1/2; only maximal element ⊤."
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "kind": "theorem",
+          "name": "isContinuousRankLattice_of_isClosed_sublattice",
+          "statement": "Let S be a nonempty closed sublattice of a continuous rank lattice L. (a) S contains joins and meets of its nonempty subsets, so has least s₀ and greatest s₁; (b) S with val − val(s₀) is a continuous rank lattice (val itself when ⊥, ⊤ ∈ S); (c) the closure of latticeClosure A, A nonempty, is a closed sublattice.",
+          "hypotheses": [
+            "L a continuous rank lattice",
+            "S nonempty, closed, closed under ⊔ and ⊓"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/Closure.lean, CompleteMetricLattice.ofClosure (for a set containing ⊥ and ⊤)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:2.2",
+            "target:4.1",
+            "target:4.2",
+            "target:5.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+            "mathlib:Sublattice",
+            "mathlib:latticeClosure",
+            "mathlib:map_mem_closure₂",
+            "mathlib:IsClosed.completeSpace_coe"
+          ],
+          "api": [
+            {
+              "name": "sSup_mem",
+              "role": "completeness",
+              "statement": "nonempty subsets of S have their join in S"
+            },
+            {
+              "name": "closure_latticeClosure",
+              "role": "construction",
+              "statement": "closure of a generated sublattice is a closed sublattice"
+            }
+          ],
+          "tests": [
+            {
+              "name": "closedness needed",
+              "kind": "non-example",
+              "statement": "ℚ ∩ [0,1] in [0,1] is not a continuous rank lattice; its closure is."
+            },
+            {
+              "name": "chain of intervals",
+              "kind": "computation",
+              "statement": "Closure of the classes of [0,q], q rational: the classes [0,t], isomorphic to [0,1]."
+            },
+            {
+              "name": "one point",
+              "kind": "degenerate",
+              "statement": "S = {ℓ₁} in K²: total rank 0 with val − val(ℓ₁); with val the least element would have value 1."
+            },
+            {
+              "name": "intervals",
+              "kind": "compatibility",
+              "statement": "S = [b,a] recovers the base §1.3(e)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "title": "Val-preserving maps",
+      "targets": [
+        {
+          "id": "6.1",
+          "kind": "definition",
+          "name": "IsValPreserving",
+          "statement": "A val-preserving map of continuous rank lattices is a monotone f : L → L′ with val′∘f = val and f ⊤ = ⊤. (a) f ⊥ = ⊥ and val′ ⊤ = val ⊤, and f ⊤ = ⊤ iff val′ ⊤ = val ⊤ for monotone val-preserving f; (b) f strictly increasing and 1-Lipschitz for rd, hence continuous; (c) two such maps agreeing on a dense set are equal; (d) identities, composites and inclusions of closed sublattices containing ⊥, ⊤.",
+          "hypotheses": [
+            "L, L′ continuous rank lattices",
+            "f monotone, val′∘f = val, f ⊤ = ⊤"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/Basic.lean, MetricLatticeHom and MetricLatticeHom.lipschitzWith"
+          },
+          "prerequisites": [
+            "target:2.2",
+            "target:3.1",
+            "target:5.3",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+            "mathlib:Continuous.ext_on"
+          ],
+          "api": [
+            {
+              "name": "map_bot",
+              "role": "basic",
+              "statement": "f ⊥ = ⊥"
+            },
+            {
+              "name": "val_top_eq",
+              "role": "basic",
+              "statement": "val′ ⊤ = val ⊤"
+            },
+            {
+              "name": "lipschitzWith",
+              "role": "continuity",
+              "statement": "rd′(f a, f b) ≤ rd(a, b)"
+            },
+            {
+              "name": "ext_of_dense",
+              "role": "uniqueness",
+              "statement": "agreement on a dense set"
+            },
+            {
+              "name": "comp",
+              "role": "category",
+              "statement": "composites and identities"
+            }
+          ],
+          "tests": [
+            {
+              "name": "neither joins nor meets",
+              "kind": "non-example",
+              "statement": "𝔽₂²: all lines to ℓ₁; ℓ₂ ⊔ ℓ₃ ↦ 𝔽₂² ≠ ℓ₁, ℓ₂ ⊓ ℓ₃ ↦ 0 ≠ ℓ₁; the dimension map to 0 < 1 < 2."
+            },
+            {
+              "name": "total ranks",
+              "kind": "characterisation",
+              "statement": "Two-element chains: totals (3,3) admit the identity; (3,2), (2,3) admit none."
+            },
+            {
+              "name": "top needed",
+              "kind": "non-example",
+              "statement": "Inclusion [0,1] → [0,2]: val-preserving values but f ⊤ = 1 ≠ 2."
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "kind": "theorem",
+          "name": "existsUnique_isValPreserving_extension",
+          "statement": "Let S be a dense sublattice of a continuous rank lattice L, g : S → L′ monotone with val′(g a) = val a on S, and val′ ⊤ ≤ val ⊤. Then exactly one val-preserving f : L → L′ agrees with g on S. The reverse inequality is automatic.",
+          "hypotheses": [
+            "L, L′ continuous rank lattices",
+            "S ⊆ L closed under ⊔, ⊓ and dense",
+            "g : S → L′ monotone and val-preserving on S",
+            "val′ ⊤ ≤ val ⊤"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/Closure.lean, MetricLatticeHom.exists_extension_of_dense (g monotone on L); src/Lib/ValuedLattice/Basic.lean, DenseRange.exists_continuous_extension; uniqueness is this roadmap's"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:2.2",
+            "target:3.1",
+            "target:4.1",
+            "target:6.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+            "mathlib:Dense",
+            "mathlib:uniformContinuous_uniformly_extend",
+            "mathlib:uniformly_extend_of_ind",
+            "mathlib:DenseRange.induction_on₂",
+            "mathlib:isClosed_le",
+            "mathlib:isClosed_eq"
+          ],
+          "api": [
+            {
+              "name": "val_top_le",
+              "role": "automatic",
+              "statement": "val ⊤ ≤ val′ ⊤ from the other hypotheses"
+            }
+          ],
+          "tests": [
+            {
+              "name": "reflection",
+              "kind": "computation",
+              "statement": "Measure algebra of Lebesgue on [0,1], S = finite unions of intervals, g[A] = [1 − A]: extension [A] ↦ [1 − A]."
+            },
+            {
+              "name": "total rank needed",
+              "kind": "non-example",
+              "statement": "S = [0,1) dense in [0,1], inclusion into [0,2]: extension sends 1 to 1 ≠ 2."
+            },
+            {
+              "name": "density needed",
+              "kind": "non-example",
+              "statement": "S = {0, K²} in K²: identity and lines ↦ ℓ₁ both extend the inclusion."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "7",
+      "title": "Outer parts over subsets of the line",
+      "targets": [
+        {
+          "id": "7.1",
+          "kind": "construction",
+          "name": "intervalOuterPart",
+          "statement": "For a continuous rank lattice L and e : ℝ × ℝ → L, b is admissible for U ⊆ ℝ if every x ∈ U has ε > 0 with e(x − δ, x + δ) ≤ b for 0 < δ < ε; P_e(U) is the meet of the admissible elements. (a) P_e monotone, P_e(∅) = ⊥; (b) P_e({x}) = ⨅_ε ⨆_(0<δ<ε) e(x − δ, x + δ); (c) y ≤ b ⊔ w for all admissible b ⇒ y ≤ P_e(U) ⊔ w; (d) P_e(U ∪ V) = P_e(U) ⊔ P_e(V).",
+          "hypotheses": [
+            "L a continuous rank lattice with its complete-lattice structure",
+            "e : ℝ × ℝ → L arbitrary"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/OuterMeasure.lean, outerPart, outerPart_mono, le_outerPart_sup, outerPart_union (points restricted to U ∩ [0,1])"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:2.2",
+            "target:3.1",
+            "target:4.1",
+            "target:4.2",
+            "target:5.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+            "mathlib:nhdsWithin",
+            "mathlib:Filter.Eventually"
+          ],
+          "api": [
+            {
+              "name": "mono",
+              "role": "monotonicity",
+              "statement": "U ⊆ V ⇒ P_e(U) ≤ P_e(V)"
+            },
+            {
+              "name": "empty",
+              "role": "evaluation",
+              "statement": "P_e(∅) = ⊥"
+            },
+            {
+              "name": "singleton",
+              "role": "evaluation",
+              "statement": "P_e({x}) = ⨅_ε ⨆_(δ<ε) e(x − δ, x + δ)"
+            },
+            {
+              "name": "union",
+              "role": "lattice law",
+              "statement": "P_e(U ∪ V) = P_e(U) ⊔ P_e(V)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "finite lattices",
+              "kind": "computation",
+              "statement": "P_e(U) = ⨆_(x∈U) g(x) with g(x) the eventual value of c_ε."
+            },
+            {
+              "name": "Lebesgue example",
+              "kind": "computation",
+              "statement": "e(u,v) = [u,v] ∩ [0,1] in the measure algebra: P_e(U) = class of a G_δ hull of U ∩ [0,1]."
+            },
+            {
+              "name": "not admissible",
+              "kind": "non-example",
+              "statement": "P_e(ℚ) = ⊥ although ⊥ is not admissible for ℚ."
+            },
+            {
+              "name": "infinite unions",
+              "kind": "non-example",
+              "statement": "P_e({x}) = ⊥ for all x, P_e([0,1]) = ⊤."
+            }
+          ]
+        },
+        {
+          "id": "7.2",
+          "kind": "theorem",
+          "name": "val_intervalOuterPart_le",
+          "statement": "Assume (M) e(u,v) ≤ e(u′,v′) for u′ ≤ u < v ≤ v′ and (S) c ≥ 0, ℓ_k > 0, ℓ_k → 0 with val e(u,v) ≤ c·ℓ_k for u < v < u + ℓ_k. Then val P_e(U) ≤ c·λ(U) in [0, ∞] for every U ⊆ ℝ, λ Lebesgue outer measure.",
+          "hypotheses": [
+            "L, e as in 7.1",
+            "(M) monotone under inclusion of intervals",
+            "(S) c ≥ 0 and lengths ℓ_k → 0"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/OuterMeasure.lean, val_outerPart_le (c = val ⊤, ℓ_k = 2^(−k), U ∩ [0,1] in place of U)"
+          },
+          "prerequisites": [
+            "target:3.1",
+            "target:4.3",
+            "target:7.1",
+            "mathlib:MeasureTheory.volume",
+            "mathlib:MeasureTheory.measure_eq_iInf",
+            "mathlib:Real.volume_real_closedBall",
+            "mathlib:Besicovitch.exists_closedBall_covering_tsum_measure_le"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "sharpness",
+              "kind": "computation",
+              "statement": "Lebesgue example: c = 1, equality for U ⊆ [0,1]; U = [2,3] gives 0 ≤ 1."
+            },
+            {
+              "name": "(M) needed",
+              "kind": "non-example",
+              "statement": "e(u,v) = [s(v − u), s(v − u) + (v − u)] ∩ [0,1] with s(t) = frac(1/t): (S) with c = 1, but P_e({x}) = ⊤."
+            },
+            {
+              "name": "lengths to 0 needed",
+              "kind": "non-example",
+              "statement": "e ≡ ⊤ on [0,1], c = 1, ℓ_k = 1: P_e({x}) = ⊤, 1 > 0."
+            },
+            {
+              "name": "gap",
+              "kind": "degenerate",
+              "statement": "If all nonzero elements have val ≥ m₀ > 0, P_e(U) = ⊥."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "ContinuousRankLatticesAndFiltrations",
+      "sections": [
+        "§1.1",
+        "§1.3"
+      ],
+      "what": "§1.1 definitions of real-valued and continuous rank lattices, rd and rel (Conventions, 4.1, 5.3, 6.1, 6.2, 7.1); §1.3(b) directed joins and their values (4.3), §1.3(c) completeness (4.1), §1.3(d) the complete-lattice structure (4.3, 5.3, 7.1). §1.4(b) is used in Checks only."
+    }
+  ],
+  "consumers": [],
+  "gaps": []
+}
