@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PositivityOfUniversalPairings~5",
+  "head": "5b8c08e0b80f3e6bb2626ed4173c45b5f64fa6b2",
+  "pr": 7249,
+  "folder": "PositivityOfUniversalPairings",
+  "date": "2026-12-19",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 10,
+  "format_notes": 2,
+  "notes": "Full review. Scope passes (CFW, J. Amer. Math. Soc. 23 (2010); FKNSWW, Geom. Topol. 9 (2005)). All 15 sampled targets were checked against CFW arXiv v3, FKNSWW arXiv v4 (the Geom. Topol. layout) and Faulhuber-Steinerberger arXiv v3, about 76 locators in all. 52 supplier citation items in 23 roadmaps were resolved on main or at the open heads. Suggested.lean elaborates with sorry warnings only; the #check comparison and the one-tactic probe found no lost binders and no padding. Depcheck: 0 problems. Automatic checks: the sorry'd instances and the HomotopySpheres citation are real (R01, R04). Findings: R01 P1, headlines stated through sorry'd copies of a bordism category the supplier no longer declares; R02 P2, mixed T2xI/K~ pairs not covered by any c_S# statement; R03 P2, false stabilization sentence in 14.2; R04 P2, HomotopySpheres supplier, CerfTheory 3.2a states the moves; R05 P2, a 21-word CFW quotation.",
+  "text": "10fab2ec954e7111",
+  "supplier_gaps": "add"
+ }
+}

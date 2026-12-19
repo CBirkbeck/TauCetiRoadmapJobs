@@ -1,0 +1,61 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PositivityOfUniversalPairings"
+
+[[source]]
+id = "CFW"
+authors = "Danny Calegari, Michael Freedman, Kevin Walker"
+title = "Positivity of the universal pairing in 3 dimensions"
+year = 2008
+venue = "Jour. Amer. Math. Soc. 23 (2010), no. 1, 107-188"
+arxiv = "0802.3208v3"
+locator_scheme = "theorem"
+locator = "Lemma 6.25"
+url = "https://arxiv.org/abs/0802.3208v3"
+fetched_from = "https://arxiv.org/pdf/0802.3208v3"
+fetched_at = "2026-12-19T03:23:20Z"
+sha256 = "16a299e1a34b5c689bdbaf7f6f6f1a688138fe491f8a29ad742df2f79bd7a04f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v3"
+cited_for = ["12.1"]
+
+[[source]]
+id = "FKNSWW"
+authors = "Michael H Freedman, Alexei Kitaev, Chetan Nayak, Johannes K Slingerland, Kevin Walker, Zhenghan Wang"
+title = "Universal manifold pairings and positivity"
+year = 2005
+venue = "Geom. Topol. 9 (2005) 2303-2317"
+doi = "10.2140/gt.2005.9.2303"
+arxiv = "math/0503054v4"
+locator_scheme = "equation"
+locator = "equations (4) and (5)"
+url = "https://arxiv.org/abs/math/0503054v4"
+fetched_from = "https://arxiv.org/pdf/math/0503054v4"
+fetched_at = "2026-12-19T03:24:15Z"
+sha256 = "807cc4c88eceea813ec31bce06da5923ecd90219d7dadd24c767c4dc168bda4a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v4"
+cited_for = ["2.1"]
+
+[[source]]
+id = "FaulhuberSteinerberger"
+authors = "Markus Faulhuber, Stefan Steinerberger"
+title = "Optimal Gabor frame bounds for separable lattices and estimates for Jacobi theta functions"
+year = 2016
+venue = "Journal of Mathematical Analysis and Applications 445 (2017), pp. 407-422"
+doi = "10.1016/j.jmaa.2016.07.074"
+arxiv = "1601.02972v3"
+locator_scheme = "theorem"
+locator = "Theorem 4.1"
+url = "https://arxiv.org/abs/1601.02972v3"
+fetched_from = "https://arxiv.org/pdf/1601.02972v3"
+fetched_at = "2026-12-19T03:39:24Z"
+sha256 = "8b47a253d222c5823eef768872227215684f02cf419349add96e455c098915c2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v3"
+cited_for = ["9.1"]
