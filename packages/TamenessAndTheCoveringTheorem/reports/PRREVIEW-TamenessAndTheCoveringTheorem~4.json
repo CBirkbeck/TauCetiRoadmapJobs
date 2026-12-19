@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TamenessAndTheCoveringTheorem~4",
+  "head": "45c628887a61e1d2257bb9939875b72f8a829887",
+  "pr": 7244,
+  "folder": "TamenessAndTheCoveringTheorem",
+  "date": "2026-12-19",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "Full review. Sample of 15 targets checked against Calegari-Gabai (arXiv v3 = version 1.00), Canary's survey (arXiv:1008.0118), Canary's IHP notes (author page), Agol 2004/2013, Brock-Bromberg and Gabai 1994; Bonahon 1986, Canary 1993/1996, McCullough 1986 and Meyerhoff 1987 not legally readable. Automatic checks: one process-word hit set aside as a false positive (line 630), the roadmap-module import kept as a format note; Suggested.lean elaborates with 9 sorry warnings only; #check signatures match the README; depcheck 47 roadmaps, 155 edges, 0 problems; about 100 supplier citations resolved at main or the suppliers' open heads.",
+  "text": "3940f9dd41c2abe8",
+  "supplier_gaps": "add"
+ }
+}
