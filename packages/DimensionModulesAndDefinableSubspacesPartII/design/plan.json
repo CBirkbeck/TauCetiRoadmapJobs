@@ -662,7 +662,7 @@
             {
               "name": "length zero",
               "kind": "degenerate",
-              "statement": "{(K^n)^ι}: m = 0, 𝔞 = K."
+              "statement": "In the field calculus of K^n, {(K^n)^ι}: m = 0, 𝔞 = K."
             }
           ]
         },
@@ -835,7 +835,7 @@
             {
               "name": "members must be kept",
               "kind": "non-example",
-              "statement": "A ↦ π·A on the lattice calculus moves O^ι out of [(π^nO)^ι, O^ι]."
+              "statement": "For n ≥ 1, A ↦ π·A on the lattice calculus sends the least member (π^nO)^ι (ι nonempty) to (π^(n+1)O)^ι, out of [(π^nO)^ι, O^ι]; in arity one its value −n − 1 is below val ⊥₁ = −n."
             }
           ]
         }

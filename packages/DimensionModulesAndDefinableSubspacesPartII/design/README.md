@@ -31,7 +31,7 @@ The layers continue the numbering of DimensionModulesAndDefinableSubspaces, so t
 - **Formulas.** Labelled formulas are those of DimensionModulesAndDefinableSubspaces §8.1. For w = (k, p) with variables V, equations E and labels λ, [k; p] is surjective and so is k. The box formula of b : κ → T has the variables κ labelled by b, no equation and the output 1, and box(a) for a ∈ T is the box formula of one variable labelled a.
 - **Length.** The length of a subquotient is a real number m ≥ 0, not necessarily an integer: the ℤ/4 calculus has a subquotient of length 1/2 (12.1, Checks).
 - **Sources.** LSABC26 locates the statements, by file under its folder src/ at commit 6b1a33c and by declaration, with RM = New/Foundations/RankModule. Its structure names are not used: its premodules, valued modules and rank modules are submodule calculi, strict calculi and dimension modules; its positive primitive formulas are labelled formulas; its log volumes are log-volume functions; its subquotients are subquotients; and its matrices that respect labels are the label-increasing matrices. The statements here are self-contained.
-- **Formal statements.** The companion Lean file restates the definitions of DimensionModulesAndDefinableSubspaces that it needs with identical bodies, and states the headline theorems: the extension theorem 9.2; the completion 10.2 with its universal property 10.5, in existence form; reductions from generators 11.1; the dimension module of a complete subquotient 12.4; and the realisation 13.4 with the action 13.5, in existence form. Log-volume functions are a structure whose fields are the function and the laws (V1)–(V3).
+- **Formal statements.** The companion Lean file restates the definitions of DimensionModulesAndDefinableSubspaces that it needs with identical bodies, in this roadmap's own namespace, so that no declaration has the fully qualified name of one of that roadmap, and states the headline theorems: the extension theorem 9.2; the completion 10.2 with its universal property 10.5, in existence form; reductions from generators 11.1; the dimension module of a complete subquotient 12.4; and the realisation 13.4 with the action 13.5, in existence form. Log-volume functions are a structure whose fields are the function and the laws (V1)–(V3).
 
 ## Layer 9: Extension from dense families
 
@@ -342,7 +342,7 @@ Route:
 - *A length that is not an integer.* In the ℤ/4 calculus, the subgroups that contain 2·(ℤ/4)^ι form a subquotient with ⊥_ι = 2·(ℤ/4)^ι, ⊤_ι = (ℤ/4)^ι, m = 1/2 and 𝔞 = 2ℤ. In arities of 0, 1 and 2 elements there are 1, 2 and 5 members, among 1, 3 and 15 subgroups.
 - *All subgroups.* In the ℤ/4 calculus, all subgroups form a subquotient with m = 1 and 𝔞 = 4ℤ.
 - *Lattices between two powers.* In the lattice calculus of O, the lattices A with (π^n·O)^ι ⊆ A ⊆ O^ι form a subquotient of length n, with annihilator π^n·O: a matrix over O maps O^ι into O^κ and (π^n·O)^ι into (π^n·O)^κ.
-- *Length zero.* In the field calculus of K, the family {(K^n)^ι} has m = 0 and 𝔞 = K.
+- *Length zero.* In the field calculus of K^n, the family {(K^n)^ι} has m = 0 and 𝔞 = K.
 
 (LSABC26, RM/Subquotient.lean, Subquotient and annihilator, which ask for least and greatest members and the formula val ⊤_ι − val ⊥_ι = n·#ι in every arity, n a natural number. That arity one suffices, the real length and (c) are this roadmap's.)
 
@@ -408,7 +408,7 @@ Route: for t over S with a lift t′, φ(A ∩ t′⁻¹B) = φA ∩ t′⁻¹φ
 **Checks.**
 
 - *A trivial restriction.* In the normalised field calculus of K², the subspaces that contain L^ι, for a line L of K², form a subquotient of length 1/2 with 𝔞 = 0; for ℓ the identity of K, 𝒲_ℓ is the field calculus of K²/L. The stabiliser of L in GL₂(K) acts on N by exact maps that keep the members, and on K²/L by scalars. So its restriction to 𝒲_ℓ is the trivial homomorphism.
-- *Members must be kept.* A ↦ π·A is an exact map of the lattice calculus (DimensionModulesAndDefinableSubspaces §7.3, Checks) that sends O^ι to (π·O)^ι, outside the lattices between (π^n·O)^ι and O^ι. So it does not restrict.
+- *Members must be kept.* A ↦ π·A is an exact map of the lattice calculus (DimensionModulesAndDefinableSubspaces §7.3, Checks). For n ≥ 1 it sends the least member (π^n·O)^ι, for ι nonempty, to (π^(n+1)·O)^ι, which does not contain (π^n·O)^ι and so is not among the lattices between (π^n·O)^ι and O^ι; in arity one its value −n − 1 is below val ⊥₁ = −n. So it does not restrict.
 
 (LSABC26, RM/Subquotient.lean, action. The restriction of a single exact map is this roadmap's.)
 
@@ -551,8 +551,6 @@ Constants per row; the rank of the columns labelled 1, whose calculus completes 
 ## Downstream consumers
 
 - Planned roadmaps on log volumes of labelled matrices and their models take convex log volumes to be log-volume functions with further laws. They use the completion (10.2), log-volume functions and their calculus (13.1–13.3), the realisation (13.4) and the action of symmetries (13.5).
-- Planned roadmaps on lattice systems at a place use completeness in every arity, which is DimensionModulesAndDefinableSubspaces §1.2, and nothing of this roadmap.
-- The source development also reduces modulo prime powers through subquotients (12.3–12.4), builds Gaussian models of a log volume from the realisation (13.4) and subquotients, defines adelic step lattices by reductions from generators (11.1), and completes the calculus of families of subspaces over the projective line (10.2, 10.4).
 
 ## Scope and ownership
 
@@ -569,13 +567,15 @@ Stated elsewhere and used here, not restated:
 - DimensionModulesAndDefinableSubspaces: submodule calculi, their pseudometric, contraction and completeness (§§1.1–1.3); strict calculi (§2.1); subspaces, their lattice, products, rules and least and greatest subspaces (§§3.1–3.4); relative values, the metric and the mass and dimension formulas (§§4.1 and 4.6); the measured system of a strict calculus with ⊥ and ⊤ and back (§§5.1–5.3); dimension modules (§§6.1–6.2); lax maps, reductions and exact maps (§§7.1–7.3); labelled formulas, their values, definable subspaces, transport by exact maps and clearing denominators (§§8.1–8.5). This roadmap continues it in the direction its scope names; its numbering continues that roadmap's.
 - ContinuousRankLatticesAndFiltrations: morphisms of submodule systems (§9.3), measured systems and their completeness (§10.1), and the completion of measured systems (§11.6), which 10.6 identifies with the completion here for strict calculi with least and greatest subspaces. Its sub-quotients A/B of strict complete measured systems (§12.3) are, for finite-mass systems, the subquotients of 12.1 between B^ι and A^ι, compared in a Check of 12.4.
 - RealisationOfMatrixRankFunctionals: label-increasing matrices (§1.1), which are the source's matrices that respect labels. Its one-sided labelled functionals (§§6.1–6.2) are nonnegative and vanish at zero matrices; they are log-volume functions (13.1, Checks). Log-volume functions are given on surjective matrices by (V1) and (V2), may be negative, and are realised here in calculi without least or greatest subspaces, while that roadmap realises its functionals in finite-mass systems (§6.6 there).
-- LatticeSystemsWithRealScalingAndPlaces: closed systems (§4.1) and their reduction to a finite-mass system of mass 1 over 𝔽_P (§§9.1 and 9.3(a)), which is an instance of 12.4 (Checks there). Its reduction over ℚ (§9.3(b)) is a localisation, not a subquotient.
+- LatticeSystemsWithRealScalingAndPlaces: closed systems (§4.1) and their reduction to a finite-mass system of mass 1 over 𝔽_P (§§9.1 and 9.3(a)), which is an instance of 12.4 (Checks there). Its coefficients ℚ (§9.3(b)), on the same family, are not a change of scalars of 12.3: under the trivial scalar condition no nonzero integer maps o into scale_1(o), so the annihilator is 0, and there is no ring map ℚ → ℤ; the ℚ-structure comes from the nonzero integers acting bijectively.
 - Mathlib: completions of pseudometric spaces and the extension of uniformly continuous maps, closed and complete sets, ideals and quotient rings, matrices and their block forms, monoid homomorphisms and actions, localisations.
 
 Outside this roadmap:
 
 - Sylvester rank functions of labelled matrices and their block inequalities, which the source states beside label-increasing matrices; the nearest planned owner is RealisationOfMatrixRankFunctionals, Layers 6–7.
-- Convex log volumes, their families and lattices, lattice systems at a place and log volumes at a place, which belong to the planned roadmaps named under Downstream consumers.
+- Convex log volumes, their families and lattices, and log volumes at a place, which belong to the planned roadmaps named under Downstream consumers.
+- Lattice systems at a place, which belong to planned roadmaps that use completeness in every arity, a notion of DimensionModulesAndDefinableSubspaces §1.2, and nothing of this roadmap.
+- The further constructions of the source development: reduction modulo prime powers through subquotients (12.3–12.4), Gaussian models of a log volume built from the realisation (13.4) and subquotients, adelic step lattices defined by reductions from generators (11.1), and the completion of the calculus of families of subspaces over the projective line (10.2, 10.4).
 
 ## Exact supplier contracts
 
