@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GaloisCharacterizationOfPadicallyClosedFields~2",
+  "head": "bc39a71c6d7e200c6ea0d2d1cfecbeb98535ff52",
+  "pr": 7245,
+  "folder": "GaloisCharacterizationOfPadicallyClosedFields",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full re-review. All eight findings of the previous review are repaired. Seeded sample (0.1-0.4, 1.2, 2.2, 2.3, 3.3-3.5, 4.1, 4.2, 6.1-6.3) checked against arXiv:2602.08095v2 (47 locators read in the text); the two Koenigsmann 1995 papers and five further journal sources could not be read, so 1.2 and 2.3 were checked by computation only. Two new P2 findings: the Check of 2.5 fails for p = 2, q = 3 (2.5 lacks 'p odd'); the degree formula of 4.1 after Rem. 3.16 fails without (vK : pvK) = p (witness Q_p(zeta_p)((t))). Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 15 sorry warnings only; one-tactic probe closes none of the sorried theorems; 17 supplier citations resolved on main. The sources service recorded GKS and Koe95b in the package manifest and one unreadable text (Koe95) in the missing-references file as a side effect of fetching.",
+  "text": "6bf3341bf79ab7ae",
+  "supplier_gaps": "add"
+ }
+}

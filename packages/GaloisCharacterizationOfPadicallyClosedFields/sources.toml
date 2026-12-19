@@ -1,0 +1,35 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GaloisCharacterizationOfPadicallyClosedFields"
+
+[[source]]
+id = "GKS"
+authors = "Leo Gitin, Jochen Koenigsmann, Benedikt Stock"
+title = "The Galois characterisation of $p$-adically closed fields -- A modern perspective"
+year = 2026
+arxiv = "2602.08095v2"
+locator_scheme = "theorem"
+locator = "Main Theorem"
+url = "https://arxiv.org/abs/2602.08095v2"
+fetched_from = "https://arxiv.org/pdf/2602.08095v2"
+fetched_at = "2026-12-19T12:57:44Z"
+sha256 = "17735e833f922bf8ca34f3dd0b83e127f7370befe7d8f02fde6099370be51328"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v2"
+cited_for = ["6.2"]
+
+[[source]]
+id = "Koe95b"
+authors = "Koenigsmann"
+title = "p-Henselian fields"
+year = 1995
+venue = "Manuscripta Mathematica 87"
+doi = "10.1007/bf02570463"
+locator_scheme = "theorem"
+locator = "Cor. 2.2"
+url = "https://doi.org/10.1007/bf02570463"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.2"]
