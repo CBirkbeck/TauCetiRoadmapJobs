@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BMWAlgebras~2",
+  "head": "a902f14515fa8ef3424de002dea42b7d7d5811fc",
+  "pr": 7188,
+  "folder": "BMWAlgebras",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. The four findings and seven corrections of the previous review are repaired. New finding R01 (P2): 5.1 and exists_cellularBasis order cells by dominance, but the pinned TauCeti.TypeAHeckeAlgebra.murphyCellularBasis is cellular only for the lexicographic order, so the dominance-order Hecke input has no owner. Sample: all 15 seeded targets plus 2.3 checked against Morton-Wassermann, Enyang-Goodman, Hu and Doty at their locators; 24-versus-15 monoid count recomputed by Knuth-Bendix; library declarations opened at the pins; 12 cross-roadmap citations resolved on main. Automatic checks all passed; depcheck 47 roadmaps, 155 edges, 0 problems; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closed nothing.",
+  "text": "469bcb901b7a19e9",
+  "supplier_gaps": "add"
+ }
+}
