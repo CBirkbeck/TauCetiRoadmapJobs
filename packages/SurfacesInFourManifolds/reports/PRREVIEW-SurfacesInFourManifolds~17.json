@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SurfacesInFourManifolds~17",
+  "head": "347687e5a287b21c9e659fa912981c6499484d1f",
+  "pr": 7229,
+  "folder": "SurfacesInFourManifolds",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 108 changed lines since 992c940. The folder is unchanged since the previous review (16a3d48, no finding); the one later commit changes only KhovanovHomology. Re-read every repointed citation at this head: LinkDiagrams 3.1-3.4 word-diffed against KhovanovHomology 7.1-7.4 as restored at this head (identical apart from numbering), KhovanovHomology 7.5-7.6, the two conventions credited to LinkDiagrams, the ownership sentences. Previous C02 (description, order against #7143) repaired; previous C01 no longer applies (KhovanovHomology Layer 7 has 7.1 again); the cycle 3.2/3.3 and the GeometricTopology lists without a section sign (both untouched text) and the format note are carried. Dependency check 0 problems; section check 0 findings against main; Suggested.lean elaborates with five sorry warnings only; automatic checks all passed. Seeded sample: only 6.2 and 7.3 lie in changed text, with no source locator. For a human: at this head KhovanovHomology states 7.1-7.4 in full without naming LinkDiagrams (two texts of the carrier); the branch's later commit 6596a41 makes them cross-references, and this folder is identical at the tip d931e16.",
+  "text": "f8ef8124470e7178",
+  "supplier_gaps": "add"
+ }
+}
