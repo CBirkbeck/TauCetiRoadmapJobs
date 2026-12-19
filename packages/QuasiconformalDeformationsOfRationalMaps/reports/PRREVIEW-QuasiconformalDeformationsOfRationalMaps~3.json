@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiconformalDeformationsOfRationalMaps~3",
+  "head": "dea87c10309d53845c3cd409a440b8ee5ddda5ef",
+  "pr": 7280,
+  "folder": "QuasiconformalDeformationsOfRationalMaps",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 19 changed lines since 7bd4391. Checked: the new Tau Ceti citation ramificationDegree_eq_two_mul_degree_sub_two (opened at the pin, statement and path match, applies to Blaschke products via ofMDifferentiable); the narrowed FatouComponentsOfRationalMaps 0.1 contract against 0.1 at this head; the rewritten Suggested.lean docstring against README 3.2; sampled 4.1 (Douady-Hubbard p. 295, d-1 critical points) and 3.2 (McMullen, McMullen-Sullivan not readable). Merge-base record intact. Worker checks all passed; own gate run flags only the PR's fifteen other named folders; depcheck 0 problems; sections 0; Suggested.lean elaborates with 12 sorry warnings only; scratch statement of 3.2 holomorphy elaborates (C01, untouched text, non-blocking).",
+  "text": "9e48d393eaa38bf4",
+  "supplier_gaps": "add"
+ }
+}
