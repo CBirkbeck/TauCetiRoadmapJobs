@@ -1,0 +1,1016 @@
+{
+ "roadmap": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII",
+ "title": "Effective counts of number fields and class-group torsion, part III",
+ "parent": "EffectiveCountsOfNumberFieldsAndClassGroupTorsion",
+ "summary": "The comparison of the second part's counting and torsion statements, and of its discriminant bound, with the library and the tree: a sharp root-discriminant bound under restricted ramification with a floored wild term, attained on the classical examples and implying the second part's and Serre's bounds; the two-sided size 0.32 L^3 <= log2 H(N) <= 2(L+3)^3 of Tau Ceti's explicit Hermite count and the explicit count of fields unramified outside m without 𝒮; the Galois group of an embedded field on its embeddings, with Ind(a) iff a <= ind(G_K); the second part's forms with an arbitrary exponent as propositions, Malle's upper bound with an explicit constant given 𝒮, and the equivalence of the index-condition form with the upper half of the weak Malle conjecture; and the cases the tree proves without 𝒮, including the exact count 3(h3 - 1)/2 of cubic fields of a fundamental discriminant.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "14",
+   "title": "The sharp root-discriminant bound under restricted ramification",
+   "targets": [
+    {
+     "id": "14.1",
+     "kind": "theorem",
+     "name": "EffectiveCounts.log_rootDiscr_le_of_isUnramifiedOutside_floor",
+     "statement": "For L/K of degree n unramified outside a finite set S of primes of K, with P(S) the rational primes below S: log rd(L) <= log rd(K) + ((n-1)/(n[K:Q])) sum_{v in S} log N(v) + sum_{p in P(S)} floor(log_p n) log p. Over Q, for K of degree n unramified outside m >= 1: |disc K| <= rad(m)^(n-1) prod_{p|m} p^(n floor(log_p n)) <= rad(m)^(n-1) n^(n omega(m)).",
+     "hypotheses": [
+      "L/K extension of number fields of degree n",
+      "S finite set of nonzero primes of O_K",
+      "every prime of O_K outside S unramified in O_L",
+      "m >= 1 for the form over Q"
+     ],
+     "locator": {
+      "source": "serre1981",
+      "where": "§1.2, Proposition 2 and its corollary, pp. 127-128; §1.3, inequality (5) in the proof of Proposition 4, p. 129 (bound with log n/log p; the floor and the tame sum over S are this roadmap's)"
+     },
+     "prerequisites": [
+      "gap:sharp-root-discriminant-bound",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "mathlib:NumberField.rootDiscr",
+      "mathlib:Algebra.IsUnramifiedIn",
+      "mathlib:dvd_differentIdeal_iff",
+      "mathlib:Ideal.sum_ramification_inertia_eq_finrank",
+      "mathlib:Nat.log",
+      "mathlib:Nat.primeFactors",
+      "tauceti:TauCeti.NumberField.rootDiscr_eq_mul_rpow_absNorm_differentIdeal",
+      "tauceti:IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_le_ramificationIdx_sub_one_add_multiplicity_span"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equalityCases",
+       "kind": "computation",
+       "statement": "Equality over Q at Q(sqrt2) (8), Q(2^(1/4)) (2^11), Q(3^(1/3)) (3^5), Q(zeta7) (7^5), Q(sqrt5) (5), Q(sqrt6) (24)."
+      },
+      {
+       "name": "floorNeeded",
+       "kind": "non-example",
+       "statement": "With log_p n in place of floor(log_p n) the bound at Q(zeta7) gains a factor 6^6 and is no longer an equality."
+      },
+      {
+       "name": "tameExponent",
+       "kind": "non-example",
+       "statement": "rad(m)^n in place of rad(m)^(n-1) gives 25 > 5 = |disc Q(sqrt5)|."
+      },
+      {
+       "name": "relativeZeta8",
+       "kind": "computation",
+       "statement": "L = Q(zeta8), K = Q(i), S = {(1+i)}: log 4 <= 2.25 log 2, against 2.5 log 2 for the second part's 10.1."
+      },
+      {
+       "name": "unramifiedEverywhere",
+       "kind": "degenerate",
+       "statement": "S empty: rd(L) <= rd(K), with equality by TauCeti.NumberField.rootDiscr_le_of_extension; Q(sqrt-5, i) over Q(sqrt-5) has rd = sqrt 20."
+      },
+      {
+       "name": "trivialExtension",
+       "kind": "degenerate",
+       "statement": "n = 1: the bound reads log rd(K) <= log rd(K)."
+      }
+     ]
+    },
+    {
+     "id": "14.2",
+     "kind": "theorem",
+     "name": "EffectiveCounts.rootDiscr_bound_comparisons",
+     "statement": "(a) the right side of 14.1 is at most that of the second part's 10.1, term by term; (b) it is at most Serre's bound log rd(K) + (1 - 1/n) sum_{p in P(S)} log p + #P(S) log n; (c) the Tau Ceti divisibility gives log rd(L) <= log rd(K) + (1/[K:Q]) sum_{v in S} log N(v) + log n!; lcm(1..n) | n! with equality iff n <= 3, and log n! < 6n iff 1 <= n <= 1092; (d) over Q, |disc K| divides rad(m)^n (n!)^n, and rad(m)^(n-1) n^(nk) <= rad(m)^n e^(6n^2) iff k log n <= 6n + log rad(m)/n.",
+     "hypotheses": [
+      "as in 14.1",
+      "k = omega(m) in (d)"
+     ],
+     "locator": {
+      "source": "serre1981",
+      "where": "§1.3, Propositions 4 and 5, pp. 128-129; §1.4, Proposition 6 and its example, p. 130"
+     },
+     "prerequisites": [
+      "target:14.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §10.1",
+      "mathlib:Chebyshev.psi_eq_log_lcmUpto",
+      "mathlib:Nat.lcmUpto",
+      "mathlib:Ideal.sum_ramification_inertia_eq_finrank",
+      "mathlib:Nat.dvd_factorial",
+      "mathlib:Nat.factorization_factorial",
+      "mathlib:Stirling.stirlingSeq'_antitone",
+      "mathlib:Stirling.stirlingSeq_one",
+      "mathlib:Stirling.le_factorial_stirling",
+      "tauceti:TauCeti.NumberField.natAbs_discr_dvd_absNorm_factorial_mul_prod_ramifiedSupport_mul_natAbs_discr_pow",
+      "tauceti:TauCeti.NumberField.ramifiedSupport",
+      "tauceti:TauCeti.NumberField.mem_ramifiedSupport_iff_exists"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lcmFactorial",
+       "kind": "computation",
+       "statement": "lcm(1,2,3) = 6 = 3!, lcm(1..4) = 12 < 24 = 4!."
+      },
+      {
+       "name": "threshold1092",
+       "kind": "computation",
+       "statement": "log n! - 6n is -0.206 at 1092 and 0.790 at 1093, least at n = 403; Stirling margins 0.126 and 0.79."
+      },
+      {
+       "name": "sqrt2",
+       "kind": "computation",
+       "statement": "Q(sqrt2): 14.1 gives 8, the second part's 10.1 and the Tau Ceti form give 16."
+      },
+      {
+       "name": "galoisIncomparable",
+       "kind": "non-example",
+       "statement": "Galois extensions: Q(zeta7) (14.1 exact 9.73, Serre's Galois bound 20.48) and the splitting field of x^3 - 2 (14.1 23.87, Serre's 19.71): neither bound implies the other."
+      },
+      {
+       "name": "thresholdD",
+       "kind": "computation",
+       "statement": "n = 2, m = 6: 2 log 2 <= 12 + log 6/2 and 96 <= 36 e^24."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "15",
+   "title": "The explicit Hermite count",
+   "targets": [
+    {
+     "id": "15.1",
+     "kind": "theorem",
+     "name": "EffectiveCounts.logb_hermiteCountBound_mem_Icc",
+     "statement": "For every natural N >= 1, with L = log2 N, D_N = rankOfDiscrBdd N and H(N) = hermiteCountBound D_N (coeffBoundOfDiscrBdd N): (i) 0.8L - 1 < D_N <= L + 1; (ii) (D_N+1) D_N L/2 <= log2 H(N) <= (D_N+1)(D_N (L/2 + D_N + 2) + 3) + log2 D_N; (iii) 0.32 L^3 <= log2 H(N) <= 2 (L+3)^3; (iv) H is nondecreasing in N.",
+     "hypotheses": [
+      "N natural, N >= 1"
+     ],
+     "locator": {},
+     "prerequisites": [
+      "gap:hermite-count-size",
+      "mathlib:NumberField.hermiteTheorem.rankOfDiscrBdd",
+      "mathlib:NumberField.hermiteTheorem.boundOfDiscBdd",
+      "mathlib:Real.pi_gt_three",
+      "mathlib:Real.pi_lt_d2",
+      "mathlib:Nat.choose_le_two_pow",
+      "mathlib:Real.logb",
+      "tauceti:NumberField.coeffBoundOfDiscrBdd",
+      "tauceti:NumberField.hermiteCountBound",
+      "tauceti:NumberField.hermiteCountBound_mono"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "hOne",
+       "kind": "computation",
+       "statement": "D_1 = 1, C_1 = 4, H(1) = 81, log2 81 = 6.34 in [0, 54]."
+      },
+      {
+       "name": "largeN",
+       "kind": "computation",
+       "statement": "N = 10^6: D = 17, log2 H = 8536 in [2533, 24117]; N = 2^100: D = 81, log2 H = 876545 in [320000, 2185454]."
+      },
+      {
+       "name": "margins",
+       "kind": "computation",
+       "statement": "Every N <= 5000 and N = floor(2^(k/10)), k <= 4000: at least 47 bits below the upper bound, 6 bits above the lower."
+      },
+      {
+       "name": "notPolynomial",
+       "kind": "non-example",
+       "statement": "A bound C N^c would give log2 H(N) <= log2 C + cL, against 0.32 L^3."
+      }
+     ]
+    },
+    {
+     "id": "15.2",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_unramifiedOutside_le_hermiteCountBound",
+     "statement": "For d, m >= 1 put N_d(m) = rad(m)^(d-1) prod_{p|m} p^(d floor(log_p d)). Every K in U(d, m) has |disc K| <= N_d(m) <= (rad(m) lcm(1..d))^d; hence #U(d, m) <= H(N_d(m)) and log2 #U(d, m) <= 2(log2 N_d(m) + 3)^3 <= 2(d log2(rad(m) lcm(1..d)) + 3)^3. No hypothesis 𝒮.",
+     "hypotheses": [
+      "A algebraically closed of characteristic 0",
+      "d, m >= 1"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.card_numberFields_unramified_outside_explicit (the count compared, proved by the second part given 𝒮; the explicit count without 𝒮 is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:14.1",
+      "target:15.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "tauceti:NumberField.ncard_setOf_finiteDimensional_abs_discr_le_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "u26",
+       "kind": "computation",
+       "statement": "U(2, 6) has eight fields with |disc| up to 24 = N_2(6): the discriminant bound is attained; log2 H(24) = 146.1."
+      },
+      {
+       "name": "trivialCases",
+       "kind": "degenerate",
+       "statement": "d = 1 or m = 1: N = 1 and U = {Q}, within H(1) = 81."
+      },
+      {
+       "name": "againstThirteenOne",
+       "kind": "compatibility",
+       "statement": "Against the second part's 13.1 given 𝒮: 15.3(a) at N_d(m) makes this bound smaller while 2(log2 N_d(m)+3)^3 <= Y(d,n'); 15.3(b) makes 13.1's smaller once (log2 m)^3 >= 8Y(d,n'), m squarefree, d >= 2."
+      },
+      {
+       "name": "finitenessOnly",
+       "kind": "compatibility",
+       "statement": "FaltingsFinitenessAndIsogenyTheorems §R28.1.4 and ArithmeticGaloisDuality §R02.3.1 give finiteness only."
+      }
+     ]
+    },
+    {
+     "id": "15.3",
+     "kind": "theorem",
+     "name": "EffectiveCounts.hermiteCountBound_vs_towerConstant",
+     "statement": "For d, n', N with n', N >= 1 and L = log2 N: (a) if 2(L+3)^3 <= Y(d,n') then H(N) <= A(d,n'); (b) if L^3 >= 8 Y(d,n') then H(N) > A(d,n') N^(1+1/n'); (c) H(N) < A(D_N, n'), and every number field with |disc K| <= N has degree at most D_N.",
+     "hypotheses": [
+      "n' >= 1",
+      "N >= 1",
+      "Y(d,n') = log2 A(d,n')"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.card_numberFields_discr_le_explicit (the constant tower 4 ((n+1)^2^(d+40)^2) compared)"
+     },
+     "prerequisites": [
+      "target:15.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "mathlib:NumberField.hermiteTheorem.rank_le_rankOfDiscrBdd",
+      "tauceti:Nat.tower",
+      "tauceti:Nat.monotone_tower"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nPrimeZero",
+       "kind": "non-example",
+       "statement": "n' = 0: A(d, 0) = 65536 < H(10) (log2 H(10) = 68.5), so (c) needs n' >= 1."
+      },
+      {
+       "name": "thresholds",
+       "kind": "computation",
+       "statement": "Y(0,1) = T3(2^(2^1600)): (a) holds at d = 0, n' = 1 for L <= 10^100."
+      },
+      {
+       "name": "gapUndecided",
+       "kind": "characterisation",
+       "statement": "Between the thresholds of (a) and (b) the bounds decide nothing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "16",
+   "title": "The Galois group of an embedded field and the index condition",
+   "targets": [
+    {
+     "id": "16.1",
+     "kind": "definition",
+     "name": "EffectiveCounts.galoisGroupOnEmbeddings",
+     "statement": "For an embedded field K of degree n, G_K is the image of Aut(A/Q) -> Perm(Hom(K, A)), gamma |-> (tau |-> gamma o tau). (i) transitive; (ii) isomorphic to Gal(N/Q) for N the normal closure of K in the algebraic closure of Q in A, so #G_K = [N:Q]; (iii) permutation-isomorphic to the Galois group of the minimal polynomial of a primitive element on its roots; (iv) a numbering gives a transitive subgroup of S_n up to conjugacy, the group of ArithmeticStatisticsPartV §3.9's Z(Q, G; x); (v) K Galois iff #G_K = n iff simply transitive; (vi) ind(K, gamma) is the index of the induced permutation.",
+     "hypotheses": [
+      "A algebraically closed of characteristic 0",
+      "K embedded field of degree n"
+     ],
+     "locator": {
+      "source": "kluners2005",
+      "where": "§1, the paragraph before Definition 1.1, p. 1"
+     },
+     "prerequisites": [
+      "gap:galois-group-on-embeddings",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1",
+      "roadmap:ArithmeticStatisticsPartI §0.7",
+      "roadmap:ArithmeticStatisticsPartV §3.9",
+      "mathlib:AlgHom.card",
+      "mathlib:algebraicClosure",
+      "mathlib:algebraicClosure.isAlgClosure",
+      "mathlib:AlgHom.liftNormal",
+      "mathlib:IntermediateField.normalClosure",
+      "mathlib:IsGalois.normalClosure",
+      "mathlib:IsGalois.card_aut_eq_finrank",
+      "mathlib:Field.exists_primitive_element",
+      "mathlib:Polynomial.Gal.galActionHom",
+      "mathlib:Polynomial.Gal.galActionHom_injective",
+      "mathlib:MulAction.card_orbit_mul_card_stabilizer_eq_card_group",
+      "tauceti:AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed"
+     ],
+     "api": [
+      {
+       "name": "transitive",
+       "role": "structure",
+       "statement": "G_K acts transitively on Hom(K, A)."
+      },
+      {
+       "name": "equivGalNormalClosure",
+       "role": "compatibility",
+       "statement": "Restriction gives Gal(N/Q) isomorphic to G_K, compatibly with the actions; #G_K = [N:Q]."
+      },
+      {
+       "name": "permIsoGalPolynomial",
+       "role": "compatibility",
+       "statement": "tau |-> tau(theta) carries G_K onto the image of Polynomial.Gal.galActionHom for the minimal polynomial of a primitive element theta."
+      },
+      {
+       "name": "conjClass",
+       "role": "invariance",
+       "statement": "Numberings and isomorphic fields give conjugate subgroups of S_n; K is counted in Z(Q, G; x) iff the subgroup is conjugate to G."
+      },
+      {
+       "name": "isGalois_iff",
+       "role": "characterisation",
+       "statement": "K/Q Galois iff #G_K = n iff the action is simply transitive."
+      },
+      {
+       "name": "index_eq",
+       "role": "compatibility",
+       "statement": "ind(K, gamma) equals the index of the permutation induced by gamma."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cubeRootTwo",
+       "kind": "non-example",
+       "statement": "Q(cbrt2): G_K = S3 of order 6, while Aut(K/Q) is trivial; taking Aut(K/Q) would give index 0 everywhere and Ind(a) for every a, against the base's 1.1(iii)."
+      },
+      {
+       "name": "cyclicCubic",
+       "kind": "computation",
+       "statement": "The cyclic cubic field of discriminant 49: G_K cyclic of order 3, simply transitive."
+      },
+      {
+       "name": "biquadratic",
+       "kind": "compatibility",
+       "statement": "Q(sqrt2, sqrt3): Klein four-group acting regularly, equal to the Galois group of x^4 - 10x^2 + 1 on its roots."
+      },
+      {
+       "name": "rationals",
+       "kind": "degenerate",
+       "statement": "K = Q: the trivial group on one point."
+      }
+     ]
+    },
+    {
+     "id": "16.2",
+     "kind": "theorem",
+     "name": "EffectiveCounts.ind_iff_le_indGaloisGroup",
+     "statement": "For K of degree n >= 2 and a natural a: G_K != 1, and K satisfies Ind(a) iff a <= ind(G_K); so Ind(a) with a >= 1 gives a(G_K) <= 1/a. Corollaries: (i) prime degree p: Ind(p-1) iff K Galois (cyclic); (ii) Galois K: ind(G_K) = n - n/p, p the least prime dividing n; (iii) A4 quartic: ind = 2; (iv) Ind(2) iff G_K has no transposition; (v) prime degree p: Ind(2) iff G_K is not the full symmetric group.",
+     "hypotheses": [
+      "K embedded field of degree n >= 2",
+      "a natural"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, docstring of Statements.malle_upper_bound (a = least index of a non-identity element); kluners2005, Definition 1.1, p. 1"
+     },
+     "prerequisites": [
+      "target:16.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1",
+      "roadmap:ArithmeticStatisticsPartV §3.9",
+      "mathlib:Equiv.Perm.cycleType",
+      "mathlib:Equiv.Perm.closure_prime_cycle_swap",
+      "mathlib:exists_prime_orderOf_dvd_card",
+      "mathlib:MulAction.card_orbit_mul_card_stabilizer_eq_card_group"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quartic",
+       "kind": "computation",
+       "statement": "Transitive subgroups of S4: C4, V4, D4, A4, S4 with ind 2, 2, 1, 2, 1: quartic Ind(2) iff C4, V4 or A4; never Ind(3)."
+      },
+      {
+       "name": "quintic",
+       "kind": "computation",
+       "statement": "Transitive subgroups of S5: C5, D5, F20, A5, S5 with ind 4, 2, 2, 2, 1, agreeing with (i) and (v)."
+      },
+      {
+       "name": "regular",
+       "kind": "computation",
+       "statement": "Regular C6, S3 (deg 6): ind 3; Q8, D4, C2^3 (deg 8): ind 4; C9, C3^2: ind 6. Exhaustive check over 2-generated subgroups of S3, S4, S5."
+      },
+      {
+       "name": "baseChecks",
+       "kind": "compatibility",
+       "statement": "Q(cbrt2) satisfies Ind(1) not Ind(2); the cyclic cubic of discriminant 49 satisfies Ind(2), as in the base's 1.1 Checks."
+      },
+      {
+       "name": "movedPoints",
+       "kind": "non-example",
+       "statement": "Counting moved points would give a 3-cycle index 3 and the cyclic cubic Ind(3), excluded by the base's 1.1(iii)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "17",
+   "title": "The forms with an arbitrary exponent, and Malle's upper bound",
+   "targets": [
+    {
+     "id": "17.1",
+     "kind": "definition",
+     "name": "EffectiveCounts.Ram",
+     "statement": "Propositions on (d, eps) and (d, l, eps): Ram (exists C, for all m >= 1, at most C m^eps fields of degree <= d have all discriminant primes dividing m), Eq (C D^eps with |disc| = D), Bdd (C X^(1+eps) with |disc| <= X), Malle (exists C for all a >= 1 and X >= 1, C X^(1/a+eps) fields with |disc| <= X satisfying Ind(a)), Tor (#Cl(K)[l] <= C |disc K|^eps for [K:Q] <= d). They are the forms (a')-(e') of the second part's 13.6.",
+     "hypotheses": [
+      "d, l natural",
+      "eps real",
+      "C chosen before m, D, X, a, K"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.card_numberFields_unramified_outside, Statements.card_numberFields_discr_eq, Statements.card_numberFields_discr_le, Statements.malle_upper_bound (C may depend on a there), Statements.classGroup_torsion_le"
+     },
+     "prerequisites": [
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §12.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §12.3",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §13.6",
+      "roadmap:ArithmeticStatisticsPartI §0.7",
+      "roadmap:ArithmeticStatisticsPartIV §3.1"
+     ],
+     "api": [
+      {
+       "name": "mono",
+       "role": "monotonicity",
+       "statement": "Each form at (d, eps) gives it at (d', eps') for d' <= d, eps' >= eps."
+      },
+      {
+       "name": "ram_iff_cnt",
+       "role": "compatibility",
+       "statement": "Ram(d, eps) iff Cnt(d, C, eps) of the second part's 12.2 for some C."
+      },
+      {
+       "name": "implications",
+       "role": "structure",
+       "statement": "Ram => Eq; Ram => Malle for eps >= 0 (C independent of a); Malle => Bdd; Ram(dl, eps) => Tor(d, l, eps) for l >= 1."
+      },
+      {
+       "name": "givenS",
+       "role": "compatibility",
+       "statement": "Given 𝒮, all five hold for every d, l >= 1, eps > 0 (the second part's 13.6)."
+      },
+      {
+       "name": "lowDegree",
+       "role": "degenerate",
+       "statement": "d = 0: all hold; d = 1: Eq, Tor for every eps, Ram and Malle iff eps >= 0, Bdd iff eps >= -1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "ramZeroFalse",
+       "kind": "non-example",
+       "statement": "Ram(2, 0) is false: #U(2, m) = 2^(r+2) for even m is unbounded; Eq(2,0), Bdd(2,0), Malle(2,0) hold."
+      },
+      {
+       "name": "quantifierOrder",
+       "kind": "non-example",
+       "statement": "With C after m, Ram would be Hermite finiteness, true for every eps."
+      },
+      {
+       "name": "bddNegative",
+       "kind": "non-example",
+       "statement": "Bdd(2, eps) fails for eps < 0: about (6/pi^2) X quadratic fields with |disc| < X."
+      },
+      {
+       "name": "torOne",
+       "kind": "degenerate",
+       "statement": "Tor(d, 1, eps) holds exactly for eps >= 0 when d >= 2."
+      }
+     ]
+    },
+    {
+     "id": "17.2",
+     "kind": "theorem",
+     "name": "EffectiveCounts.malle_upper_explicit",
+     "statement": "Assume 𝒮. For n >= 2, transitive G != 1 in S_n, n' >= 1 and real x >= 1: Z(Q, G; x) <= A(n, n') x^(a(G) + 1/n'). Hence the upper clause of MalleWeak(Q, G) holds with c2(eps) = A(n, ceil(1/eps)).",
+     "hypotheses": [
+      "the proposition 𝒮 of the base's 3.1",
+      "G transitive, G != 1",
+      "n' >= 1",
+      "x >= 1"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.malle_upper_bound_explicit and its docstring"
+     },
+     "prerequisites": [
+      "target:16.1",
+      "target:16.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §13.4",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §3.1",
+      "roadmap:ArithmeticStatisticsPartV §3.9",
+      "mathlib:algebraicClosure.isAlgClosure",
+      "mathlib:IsAlgClosure.equiv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "abelianRegular",
+       "kind": "compatibility",
+       "statement": "Abelian regular groups (ArithmeticStatisticsPartV §3.9): count c x^a (log x)^(b-1), a = a(G): the tree is smaller for every n'."
+      },
+      {
+       "name": "cyclicPrime",
+       "kind": "compatibility",
+       "statement": "C_p (ArithmeticStatisticsPartV §3.29): O(x^(1/(p-1))), smaller for every n'."
+      },
+      {
+       "name": "threeEighths",
+       "kind": "computation",
+       "statement": "Galois of order n > 4: O(x^(3/8+eps)); 17.2 at most it iff 1/n' <= 3/8 - p/(n(p-1)): S3 regular n' >= 24, order 8 n' >= 8, C9, C3^2, C7 n' >= 5."
+      },
+      {
+       "name": "alternating4",
+       "kind": "computation",
+       "statement": "A4: O(x^(1/2+a0+eps)), a0 = 0.27843: 17.2 at most it iff n' >= 4."
+      },
+      {
+       "name": "twoGroups",
+       "kind": "compatibility",
+       "statement": "2-groups without transposition (§3.26): O(x^(1/2+eps)); the tree is smaller for every n'."
+      },
+      {
+       "name": "quinticNonSym",
+       "kind": "compatibility",
+       "statement": "Quintic non-S5 (§3.35): o(x); the tree is smaller for n' <= 2, undecided for n' >= 3."
+      }
+     ]
+    },
+    {
+     "id": "17.3",
+     "kind": "theorem",
+     "name": "EffectiveCounts.malle_iff_malleWeakUpper",
+     "statement": "For every d >= 1: Malle(d, eps) for every eps > 0 iff for every 2 <= m <= d and every transitive G != 1 in S_m the upper clause of MalleWeak(Q, G) holds. Hence the second part's (d') for all d is equivalent to the upper clause of MalleWeak(Q, G) for all transitive G != 1. No hypothesis 𝒮.",
+     "hypotheses": [
+      "d >= 1"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.malle_upper_bound and its docstring; kluners2005, Definitions 1.1, 1.2 and Conjecture 1.3, p. 1"
+     },
+     "prerequisites": [
+      "target:16.1",
+      "target:16.2",
+      "target:17.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1",
+      "roadmap:ArithmeticStatisticsPartI §0.7",
+      "roadmap:ArithmeticStatisticsPartV §3.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degreeOne",
+       "kind": "degenerate",
+       "statement": "d = 1: Malle(1, eps) holds and (b) is empty."
+      },
+      {
+       "name": "degreeThree",
+       "kind": "compatibility",
+       "statement": "18.5 gives Malle(3, eps), so the upper clauses for S2, C3, S3 hold, matching ArithmeticStatisticsPartV §3.9's MalleWeak(Q, S3)."
+      },
+      {
+       "name": "kluners",
+       "kind": "compatibility",
+       "statement": "C3 wr C2 in S6: ind 2, count about x^(1/2) log x <= c2(eps) x^(1/2+eps); compatible with (b)."
+      },
+      {
+       "name": "constantIndependent",
+       "kind": "characterisation",
+       "statement": "The summation gives C independent of a; the source's form with C depending on a is equivalent to (b) one a at a time."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "18",
+   "title": "The statements that the tree proves without 𝒮",
+   "targets": [
+    {
+     "id": "18.1",
+     "kind": "theorem",
+     "name": "EffectiveCounts.degree_le_two_counts",
+     "statement": "For every A: (i) #U(2, m) = 2^r (m odd) or 2^(r+2) (m even), r odd primes dividing m; (ii) at most two fields of degree <= 2 with |disc| = D, only Q at D = 1; (iii) at most 2X with |disc| <= X; (iv) only Q satisfies Ind(a) for a >= 2. Hence the second part's 13.1-13.4 hold for d <= 2 without 𝒮, Ram(2, eps) for eps > 0, Eq(2,0), Bdd(2,0), Malle(2,0).",
+     "hypotheses": [
+      "A algebraically closed of characteristic 0",
+      "m, D >= 1",
+      "X >= 1 real"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, the explicit forms card_numberFields_unramified_outside_explicit, card_numberFields_discr_eq_explicit, card_numberFields_discr_le_explicit, malle_upper_bound_explicit at d = 2"
+     },
+     "prerequisites": [
+      "target:17.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "roadmap:ArithmeticStatisticsPartV §3.3",
+      "mathlib:Int.IsFundamentalDiscr",
+      "mathlib:Int.isFundamentalDiscr_iff_squarefree",
+      "mathlib:NumberField.abs_discr_gt_two",
+      "tauceti:Nat.tower",
+      "tauceti:Nat.monotone_tower"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exactCounts",
+       "kind": "computation",
+       "statement": "#U(2, m) = 1, 4, 2, 8, 16, 32, 64 at m = 1, 2, 3, 6, 30, 210, 2310."
+      },
+      {
+       "name": "twoPerDisc",
+       "kind": "computation",
+       "statement": "D = 8: Q(sqrt2) and Q(sqrt-2); D = 3: only Q(sqrt-3)."
+      },
+      {
+       "name": "boundedDisc",
+       "kind": "computation",
+       "statement": "Seven fields with |disc| <= 10; 6086 quadratic fields with |disc| <= 10^4 against (6/pi^2) 10^4 = 6079."
+      },
+      {
+       "name": "towerInequality",
+       "kind": "computation",
+       "statement": "2^(r+2) <= 2^(2^n'+2) m^(1/n') for m < 20000, n' <= 3."
+      }
+     ]
+    },
+    {
+     "id": "18.2",
+     "kind": "theorem",
+     "name": "EffectiveCounts.eq_three_of_half_lt",
+     "statement": "Eq(3, eps) for every eps > 1/2.",
+     "hypotheses": [
+      "eps > 1/2"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.card_numberFields_discr_eq"
+     },
+     "prerequisites": [
+      "target:17.1",
+      "roadmap:AnalyticNumberTheoryPartII §5.7",
+      "roadmap:ArithmeticStatisticsPartI §0.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "againstThirteenTwo",
+       "kind": "compatibility",
+       "statement": "The second part's 13.2 at d = 3 has the smaller exponent for n' >= 2, the tree for n' = 1."
+      },
+      {
+       "name": "d23",
+       "kind": "computation",
+       "statement": "|disc| = 23: Q(sqrt-23) and three cubic fields, four in all."
+      }
+     ]
+    },
+    {
+     "id": "18.3",
+     "kind": "theorem",
+     "name": "EffectiveCounts.card_cubic_discr_eq_fundamental",
+     "statement": "For a fundamental discriminant D' != 1 and h3 = #Cl(Q(sqrt D'))[3]: exactly 3(h3 - 1)/2 embedded cubic fields have disc K = D', fewer than 3 |D'|^(1/2) log |D'|; for D' < 0, D' not in {-3, -4}, at most (3/(2 pi)) |D'|^(1/2) (1 + log |D'|).",
+     "hypotheses": [
+      "D' fundamental discriminant, D' != 1"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.card_numberFields_discr_eq_explicit at d = 3 (the count compared)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticStatisticsPartV §3.3",
+      "roadmap:ArithmeticStatisticsPartI §0.7",
+      "roadmap:ArithmeticStatisticsPartIV §3.1",
+      "roadmap:ExplicitNumberFields §5.3",
+      "roadmap:ImaginaryQuadraticClassNumber §2.3",
+      "mathlib:Int.IsFundamentalDiscr",
+      "mathlib:Int.isFundamentalDiscr_iff_squarefree",
+      "mathlib:NumberField.classNumber"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "minus23",
+       "kind": "computation",
+       "statement": "D' = -23 (h = 3): 3 embedded cubic fields; also 3 at -31, -59, -83, -107, 229."
+      },
+      {
+       "name": "minus3299",
+       "kind": "computation",
+       "statement": "D' = -3299: Cl = Z/3 x Z/9, h3 = 9, 12 fields; -4027: Cl = (Z/3)^2, 12 fields; bounds 1396 and 249.6."
+      },
+      {
+       "name": "noneCases",
+       "kind": "degenerate",
+       "statement": "D' = -3, -4, 5, 8: h3 = 1, no cubic field."
+      },
+      {
+       "name": "fundamentalNeeded",
+       "kind": "non-example",
+       "statement": "-108 is not fundamental and Q(cbrt2) has disc -108 while Q(sqrt-108) has h3 = 1; 49 is not fundamental, the cyclic cubic of disc 49."
+      },
+      {
+       "name": "embeddedNotClasses",
+       "kind": "non-example",
+       "statement": "Counting classes gives (h3-1)/2, a third of the count."
+      },
+      {
+       "name": "againstThirteenTwo",
+       "kind": "compatibility",
+       "statement": "The second part's 13.2 at d = 3: smaller exponent for n' >= 3; equal exponents at n' = 2, with log |D'| here."
+      }
+     ]
+    },
+    {
+     "id": "18.4",
+     "kind": "theorem",
+     "name": "EffectiveCounts.bdd_of_tree",
+     "statement": "Bdd(d, 0) for every d <= 5; Bdd(d, eps) for every d >= 2 and eps >= (d-2)/4.",
+     "hypotheses": [
+      "d natural"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.card_numberFields_discr_le"
+     },
+     "prerequisites": [
+      "target:17.1",
+      "roadmap:ArithmeticStatisticsPartV §3.28",
+      "roadmap:ArithmeticStatisticsPartV §3.35",
+      "roadmap:ArithmeticStatisticsPartI §0.7",
+      "mathlib:NumberField.finite_of_discr_bdd"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lowDegree",
+       "kind": "compatibility",
+       "statement": "n <= 5: the tree's exponent 1 is smaller than 1 + 1/n' for every n'."
+      },
+      {
+       "name": "highDegree",
+       "kind": "computation",
+       "statement": "n >= 6, n' >= 2: Schmidt (n+2)/4 >= 2, Lemke Oliver-Thorne 1.564(log 6)^2 = 5.02, dr >= 6, two-generator > (4d-4)/3 >= 4, EffectiveBoundsPartII §5.6 3(log 4)^3 = 7.99: the second part's exponent is smaller."
+      },
+      {
+       "name": "nPrimeOne",
+       "kind": "computation",
+       "statement": "n' = 1: Schmidt ties at n = 6; (log2 n)^2/4 = 1.67, 1.97, 2.25 at n = 6, 7, 8."
+      },
+      {
+       "name": "quadratic",
+       "kind": "compatibility",
+       "statement": "d = 2 is also 18.1(iii) with C = 2."
+      }
+     ]
+    },
+    {
+     "id": "18.5",
+     "kind": "theorem",
+     "name": "EffectiveCounts.malle_three",
+     "statement": "Malle(3, 0): there is C with at most C X^(1/a) fields of degree <= 3, |disc| <= X, satisfying Ind(a), for all a >= 1 and X >= 1. Hence Malle(3, eps) for eps >= 0 and the upper clauses of MalleWeak(Q, G) for S2, C3, S3 without 𝒮.",
+     "hypotheses": [
+      "a >= 1",
+      "X >= 1"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.malle_upper_bound"
+     },
+     "prerequisites": [
+      "target:16.2",
+      "target:17.1",
+      "target:17.3",
+      "target:18.4",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1",
+      "roadmap:ArithmeticStatisticsPartV §3.29",
+      "roadmap:ArithmeticStatisticsPartI §0.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "againstThirteenFour",
+       "kind": "compatibility",
+       "statement": "The second part's 13.4 at d = 3, a = 2: the tree's exponent 1/2 is smaller for every n'."
+      },
+      {
+       "name": "degreeFour",
+       "kind": "non-example",
+       "statement": "Degree 4: A4 fields satisfy Ind(2) and the tree's O(X^(1/2+a0+eps)) gives the case a = 2 of Malle(4, eps) only for eps > a0 = 0.27843."
+      }
+     ]
+    },
+    {
+     "id": "18.6",
+     "kind": "theorem",
+     "name": "EffectiveCounts.tor_of_tree",
+     "statement": "For d, l >= 1: (i) #Cl(K)[l] <= h_K <= 4^d |disc K| <= B(d, l, 1) |disc K| for [K:Q] <= d, the second part's 13.5 at n' = 1 without 𝒮; (ii) Tor(d, l, eps) for every eps >= 1 and every eps > 1/2.",
+     "hypotheses": [
+      "d, l >= 1"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "Statements.lean, Statements.classGroup_torsion_le_explicit and Statements.classGroup_torsion_le"
+     },
+     "prerequisites": [
+      "target:17.1",
+      "roadmap:ArithmeticStatisticsPartIV §3.1",
+      "roadmap:ExplicitNumberFields §5.3",
+      "roadmap:EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2",
+      "mathlib:NumberField.classNumber",
+      "tauceti:NumberField.classNumber_le_bound",
+      "tauceti:Nat.tower",
+      "tauceti:Nat.monotone_tower"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "explicitComparisons",
+       "kind": "characterisation",
+       "statement": "4^n D <= B D^(1/n') iff D^(1-1/n') <= B/4^n; Bordelles iff (2^(n-1)/(n-1)!) D^(1/2-1/n') (log D)^(n-1) <= B."
+      },
+      {
+       "name": "analyticComparison",
+       "kind": "compatibility",
+       "statement": "AnalyticNumberTheoryPartII §5.7 at Q: 13.5's exponent smaller for n' >= 3, equal at 2 (tree has log factor), larger at 1."
+      },
+      {
+       "name": "twoTorsion",
+       "kind": "compatibility",
+       "statement": "ArithmeticStatisticsPartV block: power saving (n' >= 3), cubic two-torsion (n' >= 4), genus comparison (tree smaller, Tor(2,2,eps) for eps > 0), small-split-prime (n' >= 4; n' = 3 if l(N-1) >= 2)."
+      },
+      {
+       "name": "imaginaryQuadratic",
+       "kind": "computation",
+       "statement": "#Cl[2] = 2, 4, 8, 16 at -15, -84, -420, -5460; #Cl[3] = 3 at -23, 9 at -3299."
+      },
+      {
+       "name": "lEqualsOne",
+       "kind": "degenerate",
+       "statement": "l = 1: #Cl[1] = 1 <= B(d,1,1) D."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "EffectiveCountsOfNumberFieldsAndClassGroupTorsion",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§3.1"
+   ],
+   "what": "the index on embeddings and Ind(a); unramified outside m, U(d, m), the constants A and B; the proposition 𝒮"
+  },
+  {
+   "roadmap": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII",
+   "sections": [
+    "§10.1",
+    "§12.2",
+    "§12.3",
+    "§13.4",
+    "§13.6"
+   ],
+   "what": "the discriminant bound compared; Cnt and its deductions; the explicit Malle-type count and the forms with an arbitrary exponent, given 𝒮"
+  },
+  {
+   "roadmap": "ArithmeticStatisticsPartI",
+   "sections": [
+    "§0.7"
+   ],
+   "what": "embedded fields and their isomorphism classes"
+  },
+  {
+   "roadmap": "ArithmeticStatisticsPartIV",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "torsion counts h_l(K)"
+  },
+  {
+   "roadmap": "ArithmeticStatisticsPartV",
+   "sections": [
+    "§3.3",
+    "§3.9",
+    "§3.28",
+    "§3.29",
+    "§3.35"
+   ],
+   "what": "quadratic and cubic fields and three-torsion; Malle invariants, Z(Q, G; x) and MalleWeak; Schmidt's bound; cyclic prime counts; fields of degree at most five"
+  },
+  {
+   "roadmap": "AnalyticNumberTheoryPartII",
+   "sections": [
+    "§5.7"
+   ],
+   "what": "fields of degree at most three of given discriminant"
+  },
+  {
+   "roadmap": "ExplicitNumberFields",
+   "sections": [
+    "§5.3"
+   ],
+   "what": "Bordelles' class-number bound"
+  },
+  {
+   "roadmap": "ImaginaryQuadraticClassNumber",
+   "sections": [
+    "§2.3"
+   ],
+   "what": "class-number bound for imaginary quadratic fields"
+  },
+  {
+   "roadmap": "ExplicitNumberFields",
+   "sections": [
+    "§0.7"
+   ],
+   "what": "Serre's bound for Galois extensions (Checks only)"
+  },
+  {
+   "roadmap": "EffectiveBoundsPartII",
+   "sections": [
+    "§0.3",
+    "§5.6"
+   ],
+   "what": "short integers; cubic-logarithmic field count (Checks only)"
+  },
+  {
+   "roadmap": "NumberFieldEnumeration",
+   "sections": [
+    "§1.3"
+   ],
+   "what": "Hunter's theorem (worked example only)"
+  },
+  {
+   "roadmap": "FaltingsFinitenessAndIsogenyTheorems",
+   "sections": [
+    "§R28.1.4"
+   ],
+   "what": "finiteness with prescribed ramification (Checks only)"
+  },
+  {
+   "roadmap": "ArithmeticGaloisDuality",
+   "sections": [
+    "§R02.3.1"
+   ],
+   "what": "the convention unramified outside S; Hermite finiteness (Conventions and Checks)"
+  }
+ ],
+ "consumers": [],
+ "gaps": [
+  {
+   "slug": "sharp-root-discriminant-bound",
+   "title": "Root discriminant under restricted ramification with the floored wild term",
+   "neededBy": [
+    "14.1",
+    "14.2",
+    "15.2"
+   ],
+   "detail": "The second part's 10.1 has the tame factor 1/[K:Q] and the wild term log lcm(1..n); Serre's article bounds the wild exponent by log n/log p. The sharp form keeps the tame sum over S with (n-1)/(n[K:Q]) and floors the wild exponent. It belongs with the second part's 10.1, which is a design not on main, so it is planned here as 14.1, a section of its own.",
+   "needs": "For L/K of degree n unramified outside a finite S: log rd(L) <= log rd(K) + ((n-1)/(n[K:Q])) sum_{v in S} log N(v) + sum_{p in P(S)} floor(log_p n) log p.",
+   "supplier": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII",
+   "section": "14.1 (a section of its own; belongs with EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §10.1, which it sharpens)"
+  },
+  {
+   "slug": "hermite-count-size",
+   "title": "The size of the explicit Hermite count",
+   "neededBy": [
+    "15.1",
+    "15.2",
+    "15.3"
+   ],
+   "detail": "Tau Ceti's NumberField.hermiteCountBound realises the explicit Hermite count of the completed roadmap EffectiveBounds; neither states its size. Planned here as 15.1, a section of its own.",
+   "needs": "For N >= 1 with L = log2 N: 0.32 L^3 <= log2 H(N) <= 2(L+3)^3, with 0.8L - 1 < rankOfDiscrBdd N <= L + 1, and H nondecreasing.",
+   "supplier": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII",
+   "section": "15.1 (a section of its own; belongs with the explicit Hermite count of the completed roadmap EffectiveBounds)"
+  },
+  {
+   "slug": "galois-group-on-embeddings",
+   "title": "The Galois group of an embedded field on its embeddings",
+   "neededBy": [
+    "16.1",
+    "16.2",
+    "17.2",
+    "17.3"
+   ],
+   "detail": "The base's 1.1 defines the index of an automorphism of A on the embeddings, and ArithmeticStatisticsPartV §3.9 uses the Galois group acting on embeddings inside Z(Q, G; x) without a section of its own. The group, its identification with Gal(N/Q) and with the polynomial Galois group, belongs with the base's 1.1, a design not on main; planned here as 16.1.",
+   "needs": "For K embedded of degree n: the image G_K of Aut(A/Q) in Perm(Hom(K, A)), transitive, isomorphic to Gal(N/Q) for the normal closure N, permutation-isomorphic to the Galois group of a defining polynomial, of order n iff K is Galois.",
+   "supplier": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII",
+   "section": "16.1 (a section of its own; belongs with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1)"
+  }
+ ]
+}
