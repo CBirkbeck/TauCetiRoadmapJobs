@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KTheoryFiniteLocalFields~11",
+  "head": "13af3049c8c726725564fc567c36da083213e556",
+  "pr": 7211,
+  "folder": "KTheoryFiniteLocalFields",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 60 changed lines since f50dae0. The previous review's finding (Needs line of 6.10) and its corrections C01-C05 and format note are repaired; its C06 lies in untouched text and is carried as the one small correction. Recomputed the repaired mathematics of 3.0a (exactness of the coniveau E1 rows, homotopy invariance of etale cohomology via Gysin and the projective bundle formula) and of 3.0b with its Checks; adversarial table of 11 rows with values; 16 supplier citations resolved on main and at this head; GeisserSurvey locators read in the text (1.2.5, 1.2.8-1.2.10); GL01 not readable. Of the seeded sample only 3.0a lies in changed text. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean (unchanged) elaborates with 5 sorry warnings only.",
+  "text": "02919910e45f012a",
+  "supplier_gaps": "add"
+ }
+}
