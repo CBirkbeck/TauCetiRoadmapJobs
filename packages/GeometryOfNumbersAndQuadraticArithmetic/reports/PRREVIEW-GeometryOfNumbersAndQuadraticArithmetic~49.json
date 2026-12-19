@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometryOfNumbersAndQuadraticArithmetic~49",
+  "head": "6c9c035ebaebdb01a23116276fe8a25a3e158a67",
+  "pr": 7217,
+  "folder": "GeometryOfNumbersAndQuadraticArithmetic",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 95 changed lines since f50dae0. Checked: the compact-return paragraph of 4.2 (six permanence statements, arithmetic case, rank-one target, arithmeticity target, generalUnipotentNoEscape), the Tonelli step of unipotentPropertyD, 4.2.5 for discrete subgroups with its Lean form, 14 supplier citations (LatticesInLieGroups at this head, AdelicAlgebraicGroups, RealSemisimpleLieGroups, ProbabilisticAndMetricNumberTheory on main), 9 locators in Shah1994, Morris2015v6 and Benoist2019, the description. Previous R01-R03 repaired. Automatic checks all passed; depcheck 0 problems; sections 0 findings; Suggested.lean elaborates with 21 sorry warnings and no error. Seeded sample: none in changed or affected text. Kleinbock-Shah-Starkov, Dani 1984 and Margulis-Tomanov not readable. Four small corrections (one in untouched text: inherited gap finite-quadratic-arf).",
+  "text": "979d9b6051bd77cc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6c9c035ebaebdb01a23116276fe8a25a3e158a67",
+   "head": "40ba45c59ea4b04898bbe063902ef405a227e0e8",
+   "findings": 3,
+   "lines": 10,
+   "folders": [
+    "GeometryOfNumbersAndQuadraticArithmetic"
+   ],
+   "corrections": true,
+   "onto": "c4c51e2fef897ee8f53350429d32bc4a68b2fc4b"
+  }
+ }
+}
