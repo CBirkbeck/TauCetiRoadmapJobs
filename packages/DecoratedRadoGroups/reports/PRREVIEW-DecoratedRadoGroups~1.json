@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DecoratedRadoGroups~1",
+  "head": "d95ec7055e1bc69c667830aa7da9273b696197a8",
+  "pr": 7246,
+  "folder": "DecoratedRadoGroups",
+  "date": "2026-12-19",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (Koymans-Pagano, Math. Z. 306 (2024), venue verified via Crossref; text read as arXiv:2301.10342v1). All 15 sampled sections plus 5.3, 5.8, 5.10 checked against the source at their locators; the README's repairs of KP Prop. 2.5 Step 2, Prop. 4.11 and Prop. 5.9 confirmed. Adversarial table with computed values for 26 statements. Suggested.lean elaborates with sorry as the only warning; IsReciprocity.scale refuted in Lean at l = 3 on a copy of the file (R01); existsUnique_isGraph fails for a level-0 vertex, by hand (R02); 4.1 duplicates CohomologyOfGroups 5.2 with InductionRestrictionPartII RS.6.8 (R03); the Z_l-coefficient sentence of 4.3 has no supplier (R04). Supplier citations resolved on main; dependency check 0 problems; no change outside the folder. Automatic checks: the letI-in-signature hits are a format note; the one unresolved-name lead is a false positive. Journal pagination not verifiable.",
+  "text": "9136367970680959",
+  "supplier_gaps": "add"
+ }
+}
