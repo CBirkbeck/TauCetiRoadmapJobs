@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TrainTracks~6",
+  "head": "5f55fd8ca6bc2e60591d335c1926dddbe0738f9f",
+  "pr": 6809,
+  "folder": "TrainTracks",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (first form). All 15 sampled targets and every other section recomputed by hand, with the characteristic polynomials and eigenvalues of the examples recomputed numerically. Locators checked in lyman22 (arXiv text) and bestvina11; clayMargalit17, bestvinaHandel92 and seneta06 could not be read legally. Suggested.lean elaborates with sorry as the only warning (36); one-tactic probe run on all 36 theorems, none closes by rfl/simp/infer_instance, one closes by a one-line simpa. Dependency check: 0 problems; section check: 0 findings. One automatic check (three Tau Ceti names read as the roadmap's own) set aside as a false positive. One P2: marked graphs, the forest-collapse isomorphism and the 3n-3 bound are owned both here and in SphereSystemsInThreeManifolds 7.1 (open pull request 7149).",
+  "text": "92c465db7ba74894",
+  "supplier_gaps": "add"
+ }
+}
