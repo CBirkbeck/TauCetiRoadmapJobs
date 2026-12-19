@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PolynomialsInWittCoordinatesPartII"
+
+[[source]]
+id = "AAC26"
+authors = "Levent Alpöge; Andrew V. Sutherland (readable edition)"
+title = "Readable edition of the Alpöge–Anonymous–Claude Lean proofs, project 11-abc-roth-subspace-class-groups"
+year = 2026
+locator_scheme = "section"
+locator = "projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod/: the folder DerivativeIdealElimination (statements in ArithmeticCondition.lean, FactorialConditionMonicCondition.lean and FactorialCondition.lean, proofs in the files named at each section of the brief), with ArtinHasseExponentials/SaturationNatDegreeSmulLe.lean and NumberFieldAtomBounds/DepWittVector.lean"
+version_note = "Machine-written Lean 4 development over Mathlib, unrefereed, not a pinned library: GitHub repository AndrewVSutherland/alpoge-anon-claude at commit 91ea0fd, Apache-2.0 (NOTICE: original release Levent Alpöge, readable edition Andrew V. Sutherland). Same work and key as in PolynomialsInWittCoordinates and the other roadmaps of the family. Fetched file: DerivativeIdealElimination/FactorialCondition.lean; the 39 other cited files were read through the service at the same commit (GrpOver.lean and FiniteDimensionalIffFg.lean from their GitHub blob pages), all exist there and none contains sorry or an axiom. No identifier or line of it is reused. Cited for statements and proof routes. The brief states the qualitative elimination over every field of characteristic p, the zero estimate over every field of characteristic p and adds the mixed-depth explicit elimination; the source has infinite or algebraically closed fields and one depth, and these generalisations are the roadmap's own."
+url = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod/DerivativeIdealElimination/FactorialCondition.lean"
+fetched_from = "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod/DerivativeIdealElimination/FactorialCondition.lean"
+fetched_at = "2026-12-19T00:24:35Z"
+sha256 = "77a4a32abf83df1af575213f69bcc39ee90d9c986770cb0286a0965a7d59f1fe"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["6", "7", "8", "9", "10", "11"]
