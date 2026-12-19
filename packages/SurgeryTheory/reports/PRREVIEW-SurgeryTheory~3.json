@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SurgeryTheory~3",
+  "head": "7826c001b0f26490425bad4177342c522f6fb092",
+  "pr": 7227,
+  "folder": "SurgeryTheory",
+  "date": "2026-12-19",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings R01-R04 all repaired. Scope check passed (mainstream mathematics). Seeded sample of 15 targets recomputed; Wall's book, Rourke-Sanderson, Ranicki, Williamson and Kervaire could not be read legally, so their locators are listed as not verifiable; Kirby-Taylor (arXiv) and Haefliger-Poenaru (Numdam) read. Every cross-roadmap citation resolved on main or at the open head of WhiteheadTorsionAndSCobordism; 16 supplier sections read. Dependency check: 0 problems. Section check: 30 UNRESOLVED lines, all for WhiteheadTorsionAndSCobordism (not on main), set aside. Elaboration exits 0 with eight sorry warnings; one-tactic probes fail on all eight theorems. Findings: the fourth to sixth stable stems are taken from a Check of StringOrientation 2.3 (R01); the loop-space route of 3.2 compactifies germs (R02).",
+  "text": "d8b86b9f02fef76f",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the line `core = true` has to be added after `topic = \"math.GT\"` in `TauCetiRoadmap/SurgeryTheory/metadata.toml`.",
+    "where": "`core = true` in TauCetiRoadmap/SurgeryTheory/metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-SurgeryTheory~3"
+   }
+  ]
+ }
+}
