@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~162",
+  "head": "042160b82be161f3c6a90b6ac6c4201413f19759",
+  "pr": 7182,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 29 changed lines since 328cbd6. Checked the added supplier section 1.33 against Stacks tags 06WV (4)-(5) and 0781 (1), the cited Tau Ceti and Mathlib declarations at the pins, the added consumer sentence against TannakaDualityForStacks at this head, duplication on main and the open heads, the dependency check (0 problems), the section check (0 findings), and elaboration of Suggested.lean (exit 0, 66 sorry warnings only). Automatic checks all passed. The seeded sample does not fall in the change. Three small corrections (two adders of id 1.33, unnamed equivalence in the scheme comparison, finite type missing in the BG Check).",
+  "text": "df50112f8685a5b5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "042160b82be161f3c6a90b6ac6c4201413f19759",
+   "head": "8720b593883fa1a5976f1ce6a9564f54085e6281",
+   "findings": 3,
+   "lines": 14,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "73338cf2f205e027d12759ece7b8e6e78f84c474"
+  }
+ }
+}
