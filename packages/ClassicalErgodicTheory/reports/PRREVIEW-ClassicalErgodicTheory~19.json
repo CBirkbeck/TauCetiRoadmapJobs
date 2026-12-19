@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalErgodicTheory~19",
+  "head": "5e144d195abbf675dfac58bd7c66deea851c05ed",
+  "pr": 7210,
+  "folder": "ClassicalErgodicTheory",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 9 changed lines since f50dae0. Same head as the previous review; the new scope sentence rechecked against ExtensionsAndCocyclesOfMeasurePreservingSystems and HostKraSeminormsAndCubeMeasures at this head and against sections 0.1, 0.2, 0.7, 0.8, 0.11, 1.5, 2.3, 2.4, 4.8 here; sampled 0.7 locator (Sarig2023 Def. 1.17, Lemma 1.2, p. 24) verified; other sampled sections lie outside the change. Automatic checks all passed; elaboration gives 39 sorry warnings only; dependency check 0 problems. Two small corrections (section 0.2 missing from the list; wording covers 0.7 and 4.8) and two format notes carried over unrepaired; none blocks.",
+  "text": "de3c5d0681d9c8f1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5e144d195abbf675dfac58bd7c66deea851c05ed",
+   "head": "547af4baeac94673e7e49fd12e9a90032ae6a477",
+   "findings": 2,
+   "lines": 14,
+   "folders": [
+    "ClassicalErgodicTheory"
+   ],
+   "corrections": true,
+   "onto": "a14c66a5d5b828e814e65ff1135b96f9840d7556"
+  }
+ }
+}
