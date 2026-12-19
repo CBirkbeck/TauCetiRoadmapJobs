@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WindingQuotientsAndUniformTorsionBounds~2",
+  "head": "dd126cf268f3515bf36dd8cea4088f91ad175f2f",
+  "pr": 7206,
+  "folder": "WindingQuotientsAndUniformTorsionBounds",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review after the repair of round 1: all earlier findings, corrections and notes repaired. Seeded sample of 15 targets checked against DKSS (arXiv v2), Parent 1999 (arXiv v1), Abramovich and Kamienny-Mazur at their locators (49 locators); Rebolledo and Merel 1996 not readable this round. Recomputed: the table of 4.6 with minimality, the new and changed Checks, the thresholds of 1.3, 4.4, 5.1-5.3, 5.5, 6.1, the interval search of 4.4, every term of the proof of record of 4.4. One finding (P2): the last Check of 4.4 is false (no intervals satisfy the corollary at a = b = 1). Automatic checks all passed; dependency check 0 problems; Suggested.lean elaborates with 9 sorry warnings only; 80 cited supplier section ids resolved on main.",
+  "text": "82a43ab3634ecb87",
+  "supplier_gaps": "add"
+ }
+}
