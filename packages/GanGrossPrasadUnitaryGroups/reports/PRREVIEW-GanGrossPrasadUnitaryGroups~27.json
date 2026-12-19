@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GanGrossPrasadUnitaryGroups~27",
+  "head": "79dc5937697bd95e8a1b9349b823af0bc5993ab2",
+  "pr": 7284,
+  "folder": "GanGrossPrasadUnitaryGroups",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 40 changed lines since 7bd4391. Checked: every rewritten citation of AutomorphicLFunctionsAndLocalFactors (15 sections opened at this head and compared with what each citing passage uses); six adversarial rows with computed values; revision record (no heading, layer or declaration removed); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates; pull request text against the head. No source locator changed, so none was rechecked. Two small corrections (needs line of 6.1 and the supplier contract omit AL.3.5.3 and AL.3.6.1), two format notes.",
+  "text": "99332a0df33dba49",
+  "supplier_gaps": "add"
+ }
+}
