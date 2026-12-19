@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TopologicalManifolds~3",
+  "head": "f92b75d859cc1d293e74cc9fe95009f951a6500e",
+  "pr": 7231,
+  "folder": "TopologicalManifolds",
+  "date": "2026-12-18",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample of 15 targets checked. FNOP (arXiv v3) read for 30 numbered statements, including its quotations of KS. KS, Kirby 1969, Edwards-Kirby 1971, Kister 1964, Novikov 1965 and Stern 1975 could not be read at a legal source and are listed as not verifiable. 132 supplier citations (82 distinct sections in 16 roadmaps) resolved; all found. Dependency check: 0 problems. Suggested.lean elaborates with only sorry warnings; the 14 elaborated signatures were compared with the README. A scratch probe shows two absent headlines are statable. Two automatic checks set aside: a mathematical 'so far', and the never-cite list entry for HomotopySpheres, which is flagged to the human reviewers.",
+  "text": "be67cd0239005414",
+  "supplier_gaps": "add"
+ }
+}
