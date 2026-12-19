@@ -1,0 +1,132 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "CubulatedHyperbolicGroupsAreVirtuallySpecial"
+
+[[source]]
+id = "GM18"
+authors = "Daniel Groves, Jason F. Manning"
+title = "Hyperbolic groups acting improperly"
+year = 2018
+venue = "Geom. Topol. 27 (2023) 3387-3460"
+doi = "10.2140/gt.2023.27.3387"
+arxiv = "1808.02325v5"
+locator_scheme = "theorem"
+locator = "Theorem 3.26"
+url = "https://arxiv.org/abs/1808.02325v5"
+fetched_from = "https://arxiv.org/pdf/1808.02325v5"
+fetched_at = "2026-12-19T01:39:20Z"
+sha256 = "5f92d4671ebe4f1b6b09b044c5c6e8f5ab152b0c58346e549a50de598baa7c49"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v5"
+cited_for = ["13.1", "13.2", "13.3", "13.4"]
+
+[[source]]
+id = "AGM"
+authors = "Ian Agol, Daniel Groves, Jason Fox Manning"
+title = "An alternate proof of Wise's Malnormal Special Quotient Theorem"
+year = 2014
+arxiv = "1405.0726v2"
+locator_scheme = "theorem"
+locator = "Theorem 2.7"
+url = "https://arxiv.org/abs/1405.0726v2"
+fetched_from = "https://arxiv.org/pdf/1405.0726v2"
+fetched_at = "2026-12-19T01:40:20Z"
+sha256 = "5834a4cb76a6ba7f345fc96d91a651fec52503050de851b582a11a97255e79e1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v2"
+cited_for = ["1.1", "2.5", "3.2", "5.2", "6.5"]
+
+[[source]]
+id = "GM21"
+authors = "Daniel Groves, Jason Fox Manning"
+title = "Quasiconvexity and Dehn filling"
+year = 2017
+arxiv = "1708.07968v3"
+locator_scheme = "theorem"
+locator = "Theorem A"
+url = "https://arxiv.org/abs/1708.07968v3"
+fetched_from = "https://arxiv.org/pdf/1708.07968v3"
+fetched_at = "2026-12-19T01:42:19Z"
+sha256 = "b2a7ae9e7580e97226c58899e27d8ba55aa3ab671bdf205b35f6c4d723e63123"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v3"
+cited_for = ["Downstream consumers"]
+
+[[source]]
+id = "Agol"
+authors = "Ian Agol, Daniel Groves, Jason Manning"
+title = "The virtual Haken conjecture"
+year = 2012
+arxiv = "1204.2810v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+url = "https://arxiv.org/abs/1204.2810v1"
+fetched_from = "https://arxiv.org/pdf/1204.2810v1"
+fetched_at = "2026-12-19T01:48:13Z"
+sha256 = "ea8c7f392bed7e80a23968b09df7a3414bf0ce7d046ce479373a0d134910bc00"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v1"
+cited_for = ["7.1", "8.3", "9.1", "11.1", "12.1"]
+
+[[source]]
+id = "BW"
+authors = "Nicolas Bergeron, Daniel T. Wise"
+title = "A boundary criterion for cubulation"
+year = 2009
+arxiv = "0908.3609v3"
+locator_scheme = "theorem"
+locator = "Theorem 5.3"
+url = "https://arxiv.org/abs/0908.3609v3"
+fetched_from = "https://arxiv.org/pdf/0908.3609v3"
+fetched_at = "2026-12-19T01:48:24Z"
+sha256 = "5a497f6ee7d5b7aaa6e1d79abb1c0e0665a1b9c7185b28bfb775da9c61e26ddf"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v3"
+cited_for = ["14.1"]
+
+[[source]]
+id = "Hru10"
+authors = "G. Christopher Hruska"
+title = "Relative hyperbolicity and relative quasiconvexity for countable groups"
+year = 2008
+venue = "Algebr. Geom. Topol. 10 (2010) 1807-1856"
+doi = "10.2140/agt.2010.10.1807"
+arxiv = "0801.4596v3"
+locator_scheme = "theorem"
+locator = "Theorem 10.5"
+url = "https://arxiv.org/abs/0801.4596v3"
+fetched_from = "https://arxiv.org/pdf/0801.4596v3"
+fetched_at = "2026-12-19T01:48:36Z"
+sha256 = "ec16243138eb048e205a58a8f26f35eb74149ca7f459605094b49d55989bff57"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v3"
+cited_for = ["4.1"]
+
+[[source]]
+id = "MP12"
+authors = "Eduardo Martinez-Pedroza"
+title = "On Quasiconvexity and Relative Hyperbolic Structures"
+year = 2008
+arxiv = "0811.2384v4"
+locator_scheme = "theorem"
+locator = "Corollary 1.9"
+url = "https://arxiv.org/abs/0811.2384v4"
+fetched_from = "https://arxiv.org/pdf/0811.2384v4"
+fetched_at = "2026-12-19T01:48:48Z"
+sha256 = "56dfe53b6bc488ea42a6f2ecd7401c94518f3404c8192476cee41ba1aacbd219"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "arXiv v4"
+cited_for = ["7.1", "13.2"]
