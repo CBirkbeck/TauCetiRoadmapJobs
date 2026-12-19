@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalFields~4",
+  "head": "76264a5cddb3e8b9492960c4f8824b1dfd64397c",
+  "pr": 7167,
+  "folder": "GlobalFields",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 15 changed lines since 7920d6c. The three changed passages (the number-field sentence of §4.3, the contracts for AnalyticNumberTheoryPartII §5.3j and AdelicAlgebraicGroups §0.4) were read against §5.3j and §0.4 at this head; the factor |d_K|^(1/2) was recomputed for Q, Q(i), Q(sqrt 2), Q(sqrt -3) and F_3(t); 8 supplier citations resolved. Previous C01 and N01 repaired; D01 resolved (the generated GRH lists have left the diff). Automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with 35 sorry warnings only. The seeded sample lies outside the change; no source text was readable (Cassels, Weil, Tate).",
+  "text": "3db6b7979fdf10f9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "76264a5cddb3e8b9492960c4f8824b1dfd64397c",
+   "head": "76264a5cddb3e8b9492960c4f8824b1dfd64397c",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
