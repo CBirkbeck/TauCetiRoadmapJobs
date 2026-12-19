@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KacMoodyPartII~9",
+  "head": "eb1b299a3303d8fc7ecdac6ea5a28cafb89bfcce",
+  "pr": 7176,
+  "folder": "KacMoodyPartII",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 553 changed lines since 18f1497. Checked: every finding and small correction of the previous review is repaired at this head; the sampled targets in changed text (7.1, 7.2, 7.5, 7.7) recomputed and read against Bao-Wang 2016, Bao-Wang 2018 and Watanabe at their locators (14 locators); supplier citations resolved against QuantumEnvelopingAlgebras and QuantumGroupsAtRootsOfUnity on main; Suggested.lean elaborates with 13 sorry warnings only; dependency check 0 problems; automatic checks all passed. One finding (P2): the Dependencies paragraph of Layer 7 cites QuantumEnvelopingAlgebras 5.3 without a sign, so the repository's citation reader drops it as this roadmap's own 5.3. Two format notes on untouched text. Lusztig 1993 not readable. Human reviewers: second owner in QuantumGroupsAtRootsOfUnity, conflict with #7243.",
+  "text": "a819ff971883cbf2",
+  "supplier_gaps": "add"
+ }
+}
