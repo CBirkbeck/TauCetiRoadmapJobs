@@ -87,7 +87,7 @@
       {
        "name": "chiTopNeeded",
        "kind": "non-example",
-       "statement": "For chi = 1 the integral diverges while the grid sum is finite."
+       "statement": "For chi = 1 off bot and 0 at bot (so chi(bot) = 0) the integral diverges over a <= -R while the grid sum is finite."
       },
       {
        "name": "normBound",
@@ -179,7 +179,7 @@
      "id": "1.5",
      "kind": "theorem",
      "name": "dist_proj_iInter_sq_le_sum",
-     "statement": "In a Hadamard space, d(u, P_K y)^2 <= d(u, P_K u)^2 + d(u, y)^2 and d(p, P_K p) <= d(p, q) + d(q, P_K q); for a family K(J) of closed convex nonempty sets indexed by a family closed under intersections with P_(K(I))(K(J)) inside K(I inter J), d(p, P_(K(J_1 inter ... inter J_m)) p)^2 <= sum_i d(p, P_(K(J_i)) p)^2.",
+     "statement": "In a Hadamard space, d(p, P_K p) <= d(p, q) + d(q, P_K q); for a family K(J) of closed convex nonempty sets indexed by a family closed under intersections with P_(K(I))(K(J)) inside K(I inter J), d(p, P_(K(J_1 inter ... inter J_m)) p)^2 <= sum_i d(p, P_(K(J_i)) p)^2, by induction on m from the case m = 2, which is ContinuousRankLatticesAndFiltrationsPartII 5.3.",
      "hypotheses": [
       "X a Hadamard space",
       "K(J) closed convex nonempty",
@@ -192,8 +192,8 @@
      },
      "prerequisites": [
       "roadmap:CATZeroSpaces §1.1",
-      "roadmap:CATZeroSpaces §1.3",
       "roadmap:CATZeroSpaces §3.3",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §5.3",
       "gap:compatible-projections-in-hadamard-spaces"
      ],
      "api": [],
@@ -201,7 +201,7 @@
       {
        "name": "coordinateSubspaces",
        "kind": "computation",
-       "statement": "Coordinate subspaces of R^3 at p = (1,1,1), I = {1,2}, J = {2,3}: 2 <= 1 + 1, equality."
+       "statement": "Coordinate subspaces of R^3 at p = (1,1,1): I = {1,2}, J = {2,3} gives 2 <= 1 + 1, and J_1 = {1,2}, J_2 = {2,3}, J_3 = {1,3} gives 3 <= 1 + 1 + 1, both equalities."
       },
       {
        "name": "compatibilityNeeded",
@@ -523,6 +523,7 @@
       "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.1",
       "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.2",
       "roadmap:EntropyProfilesAndGaussianModelsPartII §5.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §8.2",
       "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
       "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
       "roadmap:ContinuousRankLatticesAndFiltrations §8.1"
@@ -725,7 +726,7 @@
      ],
      "locator": {
       "source": "AAC26",
-      "where": "FH/Swap.lean"
+      "where": "FH/PowLeAdd.lean (statement), FH/Swap.lean (block projections)"
      },
      "prerequisites": [
       "target:2.2",
@@ -808,7 +809,12 @@
       {
        "name": "extraTermNeeded",
        "kind": "non-example",
-       "statement": "A tent of height 1 and width eta: the sum is 1 while int f = eta/2."
+       "statement": "A tent of height 1 and width eta < 1 at delta = 1, theta = 0: the sum is 1 while int f = eta/2; the cell [0, 1] alone carries eta/4 < 1 = f(0), so the route bounds the two grid points around the peak together."
+      },
+      {
+       "name": "constantAttained",
+       "kind": "computation",
+       "statement": "f the indicator of [-1/2, 1/2], m = 0, delta = 1, theta = 1/2: the sum is 2 = int f + f(0), so the constant delta f(m) cannot be lowered."
       }
      ]
     },
@@ -816,7 +822,7 @@
      "id": "5.2",
      "kind": "theorem",
      "name": "Alphabet.IsArithmeticGaussianGeometry.IsArakelovDegree.filtrationHeight_gaussianStep_le",
-     "statement": "For finitely supported x, delta > 0, theta and A >= 0, T = trunc_A(disc_(delta,theta)(F x)) is fsg and D(T) <= kappa ||x|| + delta log 2 with kappa = int h(P(Z >= u)) du; log 2 <= kappa <= 2 log 2 + 4 sqrt 3, so D(T) <= C(||x|| + delta) for every C >= kappa, in particular C >= (3 + 4 sqrt 3) pi.",
+     "statement": "For finitely supported x, of norm ||x|| (EntropyProfilesAndGaussianModels 5.4), delta > 0, theta and A >= 0, T = trunc_A(disc_(delta,theta)(F x)) is fsg and D(T) <= kappa ||x|| + delta log 2 with kappa = int h(P(Z >= u)) du; log 2 <= kappa <= 2 log 2 + 4 sqrt 3, so D(T) <= C(||x|| + delta) for every C >= kappa, in particular C >= (3 + 4 sqrt 3) pi.",
      "hypotheses": [
       "x finitely supported",
       "delta > 0",
@@ -831,8 +837,12 @@
       "target:5.1",
       "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.1",
       "roadmap:ArakelovDegreesOnArithmeticGaussianGeometries §2.2",
+      "roadmap:ArithmeticGaussianGeometriesPartII §5.1",
       "roadmap:EntropyProfilesAndGaussianModels §4.1",
       "roadmap:EntropyProfilesAndGaussianModels §4.3",
+      "roadmap:EntropyProfilesAndGaussianModels §5.4",
+      "roadmap:EntropyProfilesAndGaussianModels §8.5",
+      "roadmap:EntropyProfilesAndGaussianModels §10.3",
       "roadmap:EntropyProfilesAndGaussianModelsPartII §5.3",
       "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
       "mathlib:ProbabilityTheory.gaussianReal",
@@ -1141,7 +1151,8 @@
       "target:1.3",
       "target:3.3",
       "target:6.4",
-      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.2"
+      "roadmap:EntropyProfilesAndGaussianModelsPartII §5.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §8.2"
      ],
      "api": [],
      "tests": [
@@ -1179,8 +1190,10 @@
       "target:3.4",
       "target:7.1",
       "target:7.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §2.2",
+      "roadmap:LatticeSystemsWithRealScalingAndPlaces §2.4",
       "roadmap:EntropyProfilesAndGaussianModelsPartII §5.2",
-      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §7.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartII §8.2",
       "roadmap:ContinuousRankLatticesAndFiltrations §5.1"
      ],
      "api": [],
@@ -1193,7 +1206,7 @@
       {
        "name": "oneClass",
        "kind": "degenerate",
-       "statement": "B = 1: the neighbour step compares with the G-invariant near-maximiser."
+       "statement": "B = 1: the neighbour step compares with a near-maximiser of the G-invariant function -D - (Lambda/2)||y c||^2."
       }
      ]
     },
@@ -1374,6 +1387,8 @@
   {
    "roadmap": "LatticeSystemsWithRealScalingAndPlaces",
    "sections": [
+    "§2.2",
+    "§2.4",
     "§3.3",
     "§4.1",
     "§8.1",
@@ -1387,7 +1402,7 @@
     "§13.3",
     "§13.5"
    ],
-   "what": "rank-nullity for nested subspaces, closed systems, actions, places, ev, the pairing b, local heights"
+   "what": "the Hadamard space of L2 points and the L2 filtrations of a continuous rank lattice as such points, rank-nullity for nested subspaces, closed systems, actions, places, ev, the pairing b, local heights"
   },
   {
    "roadmap": "ContinuousRankLatticesAndFiltrations",
@@ -1417,12 +1432,14 @@
    "sections": [
     "§2.1",
     "§2.3",
+    "§5.3",
     "§6.2",
     "§6.3",
     "§7.1",
-    "§7.2"
+    "§7.2",
+    "§8.2"
    ],
-   "what": "projections and fixed points in Hadamard spaces, ultralimits, convolution midpoints and the cone theorem"
+   "what": "projections and fixed points in Hadamard spaces, projections onto three sets, ultralimits, convolution midpoints and the cone theorem, maps of lattices and the action of G on L2 filtrations on every coordinate alphabet"
   },
   {
    "roadmap": "EntropyProfilesAndGaussianModels",
@@ -1432,9 +1449,12 @@
     "§2.2",
     "§2.4",
     "§4.1",
-    "§4.3"
+    "§4.3",
+    "§5.4",
+    "§8.5",
+    "§10.3"
    ],
-   "what": "coordinate alphabets, renamings, finitely supported filtrations"
+   "what": "coordinate alphabets, renamings, finitely supported filtrations and their norm, the closure conditions and the consequences of the Gaussian chain law"
   },
   {
    "roadmap": "EntropyProfilesAndGaussianModelsPartII",
@@ -1443,7 +1463,7 @@
     "§5.3",
     "§6.3"
    ],
-   "what": "the action of G on filtrations, the Gaussian law of steps, the closed-system realisation of a shift-preorder functional"
+   "what": "the action of G on filtrations and the Gaussian law of steps on the mixed alphabet, the closed-system realisation of a shift-preorder functional"
   },
   {
    "roadmap": "RealisationOfMatrixRankFunctionals",
@@ -1464,10 +1484,9 @@
    "roadmap": "CATZeroSpaces",
    "sections": [
     "§1.1",
-    "§1.3",
     "§3.3"
    ],
-   "what": "Hadamard spaces, the quadrilateral inequality and projections"
+   "what": "Hadamard spaces and nearest-point projections"
   }
  ],
  "consumers": [
@@ -1558,10 +1577,10 @@
     "7.1",
     "7.3"
    ],
-   "detail": "CATZeroSpaces 3.3 and ContinuousRankLatticesAndFiltrationsPartII 2.1 give projections and their limits, but not the bound of the squared distance to an intersection by the sum of squared distances for a compatible family. ContinuousRankLatticesAndFiltrationsPartII is still in a pull request, so this is planned here as 1.5, a section of its own.",
-   "needs": "d(u, P_K y)^2 <= d(u, P_K u)^2 + d(u, y)^2, and the sum bound for families with P_(K(I))(K(J)) inside K(I inter J).",
+   "detail": "CATZeroSpaces 3.3 and ContinuousRankLatticesAndFiltrationsPartII 2.1 give projections and their limits, and ContinuousRankLatticesAndFiltrationsPartII 5.3 bounds the squared distance to a set C containing the projection of B onto A by d(y, A)^2 + d(y, B)^2, which is the case of two sets of a compatible family (its Checks). None of them gives the bound for the intersection of m sets of a compatible family by the sum of the m squared distances. ContinuousRankLatticesAndFiltrationsPartII is still in a pull request, so this is planned here as 1.5, a section of its own, by induction from its 5.3.",
+   "needs": "d(p, P_K p) <= d(p, q) + d(q, P_K q), and the sum bound for m sets of a family with P_(K(I))(K(J)) inside K(I inter J), from the two-set bound of ContinuousRankLatticesAndFiltrationsPartII 5.3.",
    "supplier": "ArakelovDegreesOnArithmeticGaussianGeometriesPartII",
-   "section": "1.5 (a section of its own; belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 2: Projections, barycentres and fixed points)"
+   "section": "1.5 (a section of its own; belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 5: Three inequalities)"
   }
  ]
 }

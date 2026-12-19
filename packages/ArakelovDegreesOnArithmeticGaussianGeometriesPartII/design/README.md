@@ -4,7 +4,7 @@
 
 The headline theorems:
 
-- *The Gaussian step estimate.* For every finitely supported filtration x, every mesh δ > 0, offset θ and truncation level A ≥ 0, the discretised and truncated Gaussian filtration T of F x has D(T) ≤ κ·‖x‖ + δ·log 2, with κ = ∫ h(P(Z ≥ u)) du ≈ 1.81, where Z is a standard Gaussian variable and h the binary entropy.
+- *The Gaussian step estimate.* For every finitely supported filtration x, of norm ‖x‖, every mesh δ > 0, offset θ and truncation level A ≥ 0, the discretised and truncated Gaussian filtration T of F x has D(T) ≤ κ·‖x‖ + δ·log 2, with κ = ∫ h(P(Z ≥ u)) du ≈ 1.81, where Z is a standard Gaussian variable and h the binary entropy.
 - *The box-sum inequality.* For filtrations y, z of Sub(1) with finitely many step-generated values, on the grid of mesh δ and radius R ≥ δ, and every C ≥ 24·log 24, D(y ⊞ z) + Σ_ℓ log ℓ·sci_ℓ(y, z) ≤ D(y) + D(z) + C·R·log(2R/δ), where sci_ℓ ≥ 0 is the box defect at ℓ. Its lattice core holds for every function on a modular lattice that is supermodular up to a constant.
 - *The invariance estimate.* On the mixed alphabet, and on every alphabet in which each size that occurs occurs infinitely often and 𝒢-invariant filtrations are constant, if the points n_ℓ of ν are fixed by the coordinate subgroups Fix(I_c(ℓ)) of B pairwise disjoint sets of coordinates and have total size at most a in each class, then −D_ν(y) ≤ 3·B^(3/4)·a·‖y°‖ + C·B^(3/2)·R·log(2 + R·B·a) for every y with integer steps within R and every C ≥ 18·24·log 24 + 33.
 
@@ -38,7 +38,7 @@ The layers below are in build order.
   - y_a is the value at a, m(y) the first moment and M(y, z) the mixed moment (ContinuousRankLatticesAndFiltrations §4.3); ⟨y, z⟩ = M(y, z) and ‖y‖ = M(y, y)^(1/2) are the pairing and norm of the cone of filtrations, d is the L² distance, and y ⊞ z = y ∗ z is the convolution (ContinuousRankLatticesAndFiltrations §§5.1, 7.1; ContinuousRankLatticesAndFiltrationsPartII §7.2);
   - y° = shift_(−m(y))(y) is the centred filtration, with m(y°) = 0 at total rank 1 (ContinuousRankLatticesAndFiltrations §7.2(d)), and ‖y°‖² is the variance of the rank measure of y;
   - const_c, 1_S and shift_c are those of ContinuousRankLatticesAndFiltrations §3.2; ξ·y is the dilation, trunc_A(y) the truncation at A ≥ 0 and disc_(δ,θ)(y) the discretisation with mesh δ > 0 and offset θ, with value y_(θ + δ⌈(a − θ)/δ⌉) at a (ContinuousRankLatticesAndFiltrations §3.3);
-  - g·y is the action of g ∈ 𝒢 on the L² filtrations of Sub(1) (EntropyProfilesAndGaussianModelsPartII §5.2).
+  - g·y = (a ↦ g·y_a) is the action of g ∈ 𝒢 on the L² filtrations of Sub(1), by isometries that fix every const_c and commute with dilations, shifts and ∗: on the mixed alphabet this is EntropyProfilesAndGaussianModelsPartII §5.2, and on every coordinate alphabet ContinuousRankLatticesAndFiltrationsPartII §8.2(d) for the rank-preserving automorphisms by which 𝒢 acts, as ArithmeticGaussianGeometriesPartII (Conventions) reads it.
 
   Witnesses: disc_(1,0)(const_(1/2)) = const_0 and disc_(1,1/2)(const_(1/2)) = const_(1/2), so the offset matters; the truncation at 1 of const_5 is const_1.
 - **fsg filtrations.** An fsg (finitely step-generated) filtration is an L² filtration of Sub(1) with finitely many values, all step-generated (ArithmeticGaussianGeometriesPartII §5.1). Every fsg filtration is finite-step. const_c is fsg, and so is 1_S for step-generated S.
@@ -72,7 +72,7 @@ Route, a dyadic induction:
 - *q = 0.* Then c_1 = S_1 ⊔ S′_1, because S_1 ≤ S_0 = S′_0 and S′_1 ≤ S′_0 = S_0, and c_2 = S_1 ⊓ S′_1. The claim is the hypothesis for S_1 and S′_1.
 - *Odd and even parts.* Put S^odd_j = S_(2j−1) for j ≥ 1, S^even_j = S_(2j), with S^odd_0 = S^even_0 = S_0, and likewise for S′. These are decreasing chains in P with equal first terms, vanishing beyond 2^(q−1) when S, S′ vanish beyond 2^q. Write c^odd and c^even for their convolutions. Then c^odd_(i+1) ⊔ c^even_i = c_(2i) and c^odd_(i+1) ⊓ c^even_i = c_(2i+1).
   - The staircase identity (ContinuousRankLatticesAndFiltrations §2.1, with u_k = S_(k−1) decreasing and w_k = S′_(n+1−k) increasing) writes each term both as a join of meets and as a meet of joins: c_n = ⨆_(0≤k≤n) (S_k ⊓ S′_(n−k)) = S_0 ⊓ S′_0 ⊓ ⨅_(1≤k≤n) (S_k ⊔ S′_(n+1−k)). This is where modularity enters.
-  - The join identity follows from the first form: the meets with k + k′ = 2i and k even are the terms of c^even_i, those with k odd are the terms of c^odd_(i+1), and the extra term S_0 ⊓ S′_(2i+1) of c^odd_(i+1) lies below S_0 ⊓ S′_(2i).
+  - The join identity follows from the first form: the meets with k + k′ = 2i and k even are the terms of c^even_i, those with k odd are the terms of c^odd_(i+1), and the two extra terms S_0 ⊓ S′_(2i+1) and S_(2i+1) ⊓ S′_0 of c^odd_(i+1) lie below S_0 ⊓ S′_(2i) and S_(2i) ⊓ S′_0, which are terms of c^even_i.
   - The meet identity follows from the second form: the joins S_k ⊔ S′_(k′) with k + k′ = 2i + 2 and 1 ≤ k ≤ 2i + 1 are, for k odd, those of c^odd_(i+1) and, for k even, those of c^even_i.
 - *Induction step.* Apply the case q − 1 to the odd parts and to the even parts, and the hypothesis to the 2^q − 1 pairs (c^odd_(i+1), c^even_i), which lie in P because P is a sublattice containing every S_j and S′_j. The identities turn the right sides into the terms c_(2i) and c_(2i+1). The errors add up to 2·2^(q−1)·q·e + (2^q − 1)·e ≤ 2^q·(q + 1)·e.
 
@@ -109,7 +109,7 @@ Route:
 **Checks.**
 
 - *Two lines.* In K² with normalised dimension, 1_(ℓ₁) and 1_(ℓ₂) are on the grid (1, 1). The formula of (b) gives (1_(ℓ₁) ∗ 1_(ℓ₂))_1 = (⊤ ⊓ ⊥) ⊔ (⊤ ⊓ ℓ₂) ⊔ (ℓ₁ ⊓ ⊤) = K² and the value ℓ₁ ⊓ ℓ₂ = 0 at 2, so the convolution is const_1, as ContinuousRankLatticesAndFiltrations §7.1 computes.
-- *χ(⊤) = 0 is needed in (c).* For χ ≡ 1 the integral diverges while the sum is finite.
+- *χ(⊤) = 0 is needed in (c).* For χ equal to 1 off ⊥ and to 0 at ⊥, which keeps χ(⊥) = 0, the integral diverges over a ≤ −R, where y_a = ⊤, while the sum is finite.
 - *The bound of (e).* For y = 1_ℓ in K² on the grid (1, 1), the rank measure is (δ₀ + δ₁)/2 with variance 1/4, so ‖y°‖ = 1/2 ≤ 1.
 
 (AAC26, MDD/DivRightStep.lean for (a)–(c), FH/StepBound.lean for (a) and (d), FH/MaxLeRange.lean for (e).) The source states (d) for χ ≥ 0 on the values of y; the form without a sign condition is this roadmap's. This section belongs with ContinuousRankLatticesAndFiltrations Layers 3 and 7; it is stated here in a section of its own.
@@ -159,30 +159,32 @@ Route:
 - *A concave quadratic.* On 𝓕 = X = ℝ with π the identity, Ψ(y) = −Λy²/2 satisfies the hypothesis with u = (y + z)/2 and equality: (Ψ(y) + Ψ(z))/2 + Λ(y − z)²/8 = −Λ(y + z)²/8. A y as in (a) has Λy²/2 ≤ ε, and the other point with the same value is −y, at distance 2·abs(y) ≤ 2·(2ε/Λ)^(1/2) ≤ 4·(ε/Λ)^(1/2).
 - *The defect is needed.* Ψ ≡ 0 on ℝ satisfies the midpoint condition with Λ = 0 for every ε, and all its points are maximisers; no bound like (b) holds. This is why Λ > 0 is required.
 
-(AAC26, FH/MetricSpaceMemElimFixData.lean.) The statement for every set, metric space and map π is this roadmap's. This section belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 2; it is stated here in a section of its own.
+(AAC26, FH/MetricSpaceMemElimFixData.lean, which states it for every set, metric space and map π.) This section belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 2; it is stated here in a section of its own.
 
 ### 1.5 Projections onto compatible families of convex sets
 
 Let X be a Hadamard space (a complete CAT(0) metric space, CATZeroSpaces §1.1) and, for K ⊆ X closed, convex and nonempty, P_K the nearest-point projection (CATZeroSpaces §3.3). Prove:
 
-- (a) d(u, P_K(y))² ≤ d(u, P_K(u))² + d(u, y)² for all u, y ∈ X, and d(p, P_K(p)) ≤ d(p, q) + d(q, P_K(q)) for all p, q ∈ X.
+- (a) d(p, P_K(p)) ≤ d(p, q) + d(q, P_K(q)) for all p, q ∈ X.
 - (b) Let 𝒥 be a family of sets closed under finite intersections, and K(J) ⊆ X, for J ∈ 𝒥, closed, convex and nonempty, with P_(K(I))(K(J)) ⊆ K(I ∩ J) for all I, J ∈ 𝒥. Then for all J_1, …, J_m ∈ 𝒥 with m ≥ 1 and p ∈ X,
 
       d(p, P_(K(J_1 ∩ ⋯ ∩ J_m))(p))² ≤ Σ_(i≤m) d(p, P_(K(J_i))(p))².
 
+For m = 2, (b) is the inequality for projections onto three sets of ContinuousRankLatticesAndFiltrationsPartII §5.3, with A = K(J_1), B = K(J_2) and C = K(J_1 ∩ J_2); this section uses it and does not restate it.
+
 Route:
 
-- (a) The quadrilateral inequality (CATZeroSpaces §1.3) for u, P_K(u), P_K(y), y gives d(u, P_K y)² + d(P_K u, y)² ≤ d(u, P_K u)² + d(P_K u, P_K y)² + d(P_K y, y)² + d(y, u)². The Pythagoras inequality at y with the point P_K(u) ∈ K (CATZeroSpaces §3.3) gives d(y, P_K y)² + d(P_K y, P_K u)² ≤ d(y, P_K u)². Add. For the second claim, d(p, P_K p) ≤ d(p, P_K q) ≤ d(p, q) + d(q, P_K q).
-- (b) For m = 2: the point P_(K(I))(P_(K(J))(p)) lies in K(I ∩ J), so d(p, P_(K(I∩J))(p)) is at most its distance to p, and (a) with u = p and y = P_(K(J))(p) bounds that. Induct on m with J_1 and J_2 ∩ ⋯ ∩ J_m, which lies in 𝒥.
+- (a) P_K(q) ∈ K and P_K(p) is the point of K nearest to p (CATZeroSpaces §3.3), so d(p, P_K p) ≤ d(p, P_K q) ≤ d(p, q) + d(q, P_K q).
+- (b) Induction on m; for m = 1 both sides agree. For m ≥ 2 put J′ = J_2 ∩ ⋯ ∩ J_m, which lies in 𝒥, and apply ContinuousRankLatticesAndFiltrationsPartII §5.3 at y = p with A = K(J_1), B = K(J′) and C = K(J_1 ∩ J′), which contains P_A(B) by the hypothesis. It gives d(p, C)² ≤ d(p, A)² + d(p, B)², where each distance to one of these closed, convex, nonempty sets is the distance to the projection of p onto it, and J_1 ∩ J′ = J_1 ∩ ⋯ ∩ J_m. The case m − 1 bounds d(p, P_B(p))² by Σ_(2≤i≤m) d(p, P_(K(J_i))(p))².
 
-*Needs:* CATZeroSpaces §§1.1, 1.3 and 3.3.
+*Needs:* CATZeroSpaces §§1.1 and 3.3; ContinuousRankLatticesAndFiltrationsPartII §5.3.
 
 **Checks.**
 
-- *Coordinate subspaces.* In ℝ³ let K(J) be the span of the basis vectors e_j, j ∈ J. Then P_(K(I))(K(J)) = K(I ∩ J). For p = (1, 1, 1), I = {1, 2} and J = {2, 3}, (b) reads d(p, K({2}))² = 2 ≤ 1 + 1, an equality.
+- *Coordinate subspaces.* In ℝ³ let K(J) be the span of the basis vectors e_j, j ∈ J, with K(∅) = {0}. Then P_(K(I))(K(J)) = K(I ∩ J). For p = (1, 1, 1), I = {1, 2} and J = {2, 3}, (b) reads d(p, K({2}))² = 2 ≤ 1 + 1, an equality. For m = 3 with J_1 = {1, 2}, J_2 = {2, 3} and J_3 = {1, 3}, the intersection is ∅, and (b) reads d(p, 0)² = 3 ≤ 1 + 1 + 1, again an equality.
 - *Compatibility is needed.* Two lines through 0 in ℝ² at angle θ, with K(I ∩ J) = {0}, fail the hypothesis unless θ = π/2. For p on the bisector, d(p, 0)² = abs(p)² exceeds d(p, ℓ₁)² + d(p, ℓ₂)² = 2·abs(p)²·sin²(θ/2) when θ < π/2, so (b) fails.
 
-(AAC26, CG/DistLePow.lean.) This section belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 2; it is stated here in a section of its own.
+(AAC26, CG/DistLePow.lean, which has the case of two sets.) This section belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 5; it is stated here in a section of its own.
 
 ### Examples
 
@@ -190,7 +192,7 @@ The chain [0, 1] with χ(a) = a, where the grid lemma is an equality; the subspa
 
 ### Dependencies
 
-1.1 uses ContinuousRankLatticesAndFiltrations §2.1 and Mathlib. 1.2 uses ContinuousRankLatticesAndFiltrations §§3.2, 3.3, 4.3, 5.1, 7.1 and 7.2 and Mathlib. 1.3 uses 1.2, ContinuousRankLatticesAndFiltrations §§3.3, 4.4, 5.1 and 7.2 and ContinuousRankLatticesAndFiltrationsPartII §7.1. 1.4 uses Mathlib. 1.5 uses CATZeroSpaces §§1.1, 1.3 and 3.3.
+1.1 uses ContinuousRankLatticesAndFiltrations §2.1 and Mathlib. 1.2 uses ContinuousRankLatticesAndFiltrations §§3.2, 3.3, 4.3, 5.1, 7.1 and 7.2 and Mathlib. 1.3 uses 1.2, ContinuousRankLatticesAndFiltrations §§3.3, 4.4, 5.1 and 7.2 and ContinuousRankLatticesAndFiltrationsPartII §7.1. 1.4 uses Mathlib. 1.5 uses CATZeroSpaces §§1.1 and 3.3 and ContinuousRankLatticesAndFiltrationsPartII §5.3.
 
 ## Layer 2: Degree defects of matrices
 
@@ -224,7 +226,7 @@ Route:
 - (a) For two integers q, q′ making t integral, compute δ(S, qq′·t) by the product formula from q·t and from q′·t.
 - (b) Put the matrices of each law over a common denominator by (a), apply the integer law, and collect the logarithms of the denominators; rank–nullity (ContinuousRankLatticesAndFiltrations §10.2) matches the rank terms of the cocycle identity, and rank(p·tS) = card κ in the determinant law.
 
-*Needs:* ArakelovDegreesOnArithmeticGaussianGeometries §§1.4, 2.1 and 2.2; ArithmeticGaussianGeometriesPartII §5.3; EntropyProfilesAndGaussianModelsPartII §5.2; ContinuousRankLatticesAndFiltrations §§9.2, 9.4 and 10.2; Mathlib `Rat.den`, `Matrix.det`; and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check.
+*Needs:* ArakelovDegreesOnArithmeticGaussianGeometries §§1.4, 2.1 and 2.2; ArithmeticGaussianGeometriesPartII §5.3; EntropyProfilesAndGaussianModelsPartII §5.2 on the mixed alphabet, and on every coordinate alphabet the stability of the step family under 𝒢 in ArakelovDegreesOnArithmeticGaussianGeometries (Conventions); ContinuousRankLatticesAndFiltrations §§9.2, 9.4 and 10.2; Mathlib `Rat.den`, `Matrix.det`; and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check.
 
 **Checks.**
 
@@ -300,7 +302,7 @@ Route:
 - (b) *N = 1.* Apply (a) to [t | t′], and (a) with the blocks exchanged (2.1(b), coordinates), which needs tS ⊆ t′S′. This gives δ_ℚ(S′, t′) = δ_ℚ(S, t) + δ_ℚ(K, [1 | 0]) − δ_ℚ(K, [0 | 1]).
   - 2.2(b) bounds δ_ℚ(K, [1 | 0]) by (card ι + card ι′)·log 2.
   - The square matrix G = [[1, −g], [0, 1]] maps K₀ = (S ∩ ker t) ⊕ S′ onto K, because t′ = t·g on S′ and gS′ ⊆ S, and [0 | 1]·G = [0 | 1]. The cocycle identity for [0 | 1] and G on K₀, with δ_ℚ(K₀, [0 | 1]) = 0 for a direct sum and G the identity on K₀ ∩ ker[0 | 1], gives δ_ℚ(K, [0 | 1]) = −δ_ℚ(K₀, G).
-  - G has the left inverse [[1, g], [0, 1]] and entries at most 1, so 2.2(c) bounds δ_ℚ(K₀, G) by λ(card ι + card ι′). With (card ι + card ι′)·log 2 ≤ λ(card ι + card ι′), the sum is at most 2λ(card ι + card ι′).
+  - G has the left inverse [[1, g], [0, 1]] and entries at most 1, so the first inequality of 2.2(c), with N = 1, bounds δ_ℚ(K₀, G) by cost(G). A row of the first block of G has at most 1 + card ι′ nonzero entries and a row of the second block one, so cost(G) ≤ card ι·log(2 + card ι′) + card ι′·log 2 ≤ λ(card ι + card ι′), since 2 + card ι′ ≤ 2·(card ι + card ι′) when card ι ≥ 1. With (card ι + card ι′)·log 2 ≤ λ(card ι + card ι′), the sum is at most 2λ(card ι + card ι′).
 - (b) *General N.* Choose a rational x with max abs(g_ij) ≤ x ≤ N and x > 0, and apply the case N = 1 to x·t and x⁻¹·g; then 2.1(b) gives δ_ℚ(S, x·t) = δ_ℚ(S, t) + rank(tS)·log x.
 - (c) Apply (a) to both matrices, since x·t′S′ = t′S′. The difference is δ_ℚ(K_1, [0 | 1]) − δ_ℚ(K_x, [0 | 1]), with K_c = X ∩ ker[t | c·t′]. E = diag(1, x⁻¹) maps K_1 onto K_x, and [0 | 1]·E = x⁻¹·[0 | 1]. The cocycle identity for [0 | 1] and E on K_1, with E the identity on K_1 ∩ ker[0 | 1], gives δ_ℚ(K_1, [0 | 1]) − δ_ℚ(K_x, [0 | 1]) = rank([0 | 1]K_1)·log abs(x) + δ_ℚ(K_1, E). Here [0 | 1]K_1 ⊆ S′, and 2.2(c) for E, which has the left inverse diag(1, x), entries at most 1 and one nonzero entry per row, gives δ_ℚ(K_1, E) ≤ (card ι + card ι′)·log 2.
 
@@ -387,7 +389,7 @@ The scalar (q) with δ(W, (q)) = log abs(q); the rational scalar 1/2 with δ_ℚ
 
 ### Dependencies
 
-2.1 uses ArakelovDegreesOnArithmeticGaussianGeometries §§1.4, 2.1 and 2.2, ArithmeticGaussianGeometriesPartII §5.3, EntropyProfilesAndGaussianModelsPartII §5.2, ContinuousRankLatticesAndFiltrations §§9.2, 9.4 and 10.2 and Mathlib, and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check. 2.2 uses 2.1 and ArakelovDegreesOnArithmeticGaussianGeometries §§2.1 and 2.2, and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check. 2.3 uses 2.1, 2.2, ContinuousRankLatticesAndFiltrations §10.2 and Mathlib. 2.4 uses 2.1 and 2.2, ArakelovDegreesOnArithmeticGaussianGeometries §§1.1, 1.2, 1.4 and 2.2, ArithmeticGaussianGeometriesPartII §3.2, ArithmeticGaussianGeometries §2.1, ContinuousRankLatticesAndFiltrations §10.2 and Mathlib, and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check. 2.5 uses ArakelovDegreesOnArithmeticGaussianGeometries §§1.4 and 2.1, and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check. 2.6 uses 2.1 and 2.3, and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check. 2.7 uses 2.1 and 2.4 and ContinuousRankLatticesAndFiltrations §§3.2 and 8.1.
+2.1 uses ArakelovDegreesOnArithmeticGaussianGeometries §§1.4, 2.1 and 2.2, ArithmeticGaussianGeometriesPartII §5.3, EntropyProfilesAndGaussianModelsPartII §5.2 on the mixed alphabet and the Conventions of ArakelovDegreesOnArithmeticGaussianGeometries on every coordinate alphabet, ContinuousRankLatticesAndFiltrations §§9.2, 9.4 and 10.2 and Mathlib, and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check. 2.2 uses 2.1 and ArakelovDegreesOnArithmeticGaussianGeometries §§2.1 and 2.2, and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check. 2.3 uses 2.1, 2.2, ContinuousRankLatticesAndFiltrations §10.2 and Mathlib. 2.4 uses 2.1 and 2.2, ArakelovDegreesOnArithmeticGaussianGeometries §§1.1, 1.2, 1.4 and 2.2, ArithmeticGaussianGeometriesPartII §3.2, ArithmeticGaussianGeometries §2.1, ContinuousRankLatticesAndFiltrations §10.2 and Mathlib, and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check. 2.5 uses ArakelovDegreesOnArithmeticGaussianGeometries §§1.4 and 2.1, and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check. 2.6 uses 2.1 and 2.3, and ArakelovDegreesOnArithmeticGaussianGeometries §2.3 in a Check. 2.7 uses 2.1 and 2.4 and ContinuousRankLatticesAndFiltrations §§3.2 and 8.1.
 
 ## Layer 3: Filtration heights and changes of integral structure
 
@@ -405,13 +407,13 @@ For an fsg filtration y, define the *filtration height* D(y) = −∫ deg(y_a) d
 Route:
 
 - (a) y is finite-step with step-generated values, deg ≤ 0 there by (D2), and deg W = deg 0 = 0 (ArakelovDegreesOnArithmeticGaussianGeometries §2.2(a)). So the integrand is a step function, nonpositive and zero outside a bounded interval. With deg(⊤) = 0 the two integrals defining ID_deg add up to ∫ deg(y_a) da.
-- (b) The substitutions a ↦ a − c and a ↦ a/ξ; 0·y = const_0. The action of g is levelwise (EntropyProfilesAndGaussianModelsPartII §5.2) and maps the step family onto itself, and (D5) gives deg(g·S) = deg S.
+- (b) The substitutions a ↦ a − c and a ↦ a/ξ; 0·y = const_0. The action of g is levelwise and maps the step family onto itself (Conventions), and (D5) gives deg(g·S) = deg S.
 - (c) 1_S takes the value S on (0, 1] and ⊤ or ⊥ elsewhere.
 - (d) The truncation keeps the values of y on (−A, A] and replaces the others by ⊤ and ⊥, where deg vanishes; −deg ≥ 0 elsewhere.
 - (e) 1.2(d) with χ = deg, which vanishes at ⊤ and ⊥; a discretisation takes values of y.
 - (f) 1.2(c) with δ = 1, and for R = 0 directly.
 
-*Needs:* 1.2; ArakelovDegreesOnArithmeticGaussianGeometries §§2.1 and 2.2; EntropyProfilesAndGaussianModelsPartII §5.2; ContinuousRankLatticesAndFiltrations §§3.2, 3.3 and 8.1.
+*Needs:* 1.2; ArakelovDegreesOnArithmeticGaussianGeometries §§2.1 and 2.2, and its Conventions for the stability of the step family under 𝒢; EntropyProfilesAndGaussianModelsPartII §5.2 and ContinuousRankLatticesAndFiltrationsPartII §8.2, for the action of the Conventions; ContinuousRankLatticesAndFiltrations §§3.2, 3.3 and 8.1.
 
 **Checks.**
 
@@ -512,7 +514,7 @@ The trivial change; D(1_U) = −deg U for a step subspace U; changes supported a
 
 ### Dependencies
 
-3.1 uses 1.2, ArakelovDegreesOnArithmeticGaussianGeometries §§2.1 and 2.2, EntropyProfilesAndGaussianModelsPartII §5.2 and ContinuousRankLatticesAndFiltrations §§3.2, 3.3 and 8.1. 3.2 uses ArithmeticGaussianGeometriesPartII §1.1, ArithmeticGaussianGeometries §2.1 and LatticeSystemsWithRealScalingAndPlaces §§8.1, 13.1, 13.2 and 13.3. 3.3 uses 1.2, 3.1, 3.2, ArithmeticGaussianGeometriesPartII §5.1, ArakelovDegreesOnArithmeticGaussianGeometries §2.2 and LatticeSystemsWithRealScalingAndPlaces §§8.2, 13.2 and 13.5. 3.4 uses 3.1–3.3, ArakelovDegreesOnArithmeticGaussianGeometries §2.1, ArithmeticGaussianGeometriesPartII §§5.1 and 5.2 and LatticeSystemsWithRealScalingAndPlaces §12.3.
+3.1 uses 1.2, ArakelovDegreesOnArithmeticGaussianGeometries §§2.1 and 2.2 and the Conventions there, EntropyProfilesAndGaussianModelsPartII §5.2, ContinuousRankLatticesAndFiltrationsPartII §8.2 and ContinuousRankLatticesAndFiltrations §§3.2, 3.3 and 8.1. 3.2 uses ArithmeticGaussianGeometriesPartII §1.1, ArithmeticGaussianGeometries §2.1 and LatticeSystemsWithRealScalingAndPlaces §§8.1, 13.1, 13.2 and 13.3. 3.3 uses 1.2, 3.1, 3.2, ArithmeticGaussianGeometriesPartII §5.1, ArakelovDegreesOnArithmeticGaussianGeometries §2.2 and LatticeSystemsWithRealScalingAndPlaces §§8.2, 13.2 and 13.5. 3.4 uses 3.1–3.3, ArakelovDegreesOnArithmeticGaussianGeometries §2.1, ArithmeticGaussianGeometriesPartII §§5.1 and 5.2 and LatticeSystemsWithRealScalingAndPlaces §12.3.
 
 ## Layer 4: Preimages
 
@@ -539,7 +541,7 @@ Route:
 - *Λ = W^κ.* Then tW^ι + Λ = W^κ, t⁻¹Λ = W^ι and every deg_ν term vanishes. ldef_ℓ(E, W^(ι⊔κ)) = 0, since E·o_ℓ^(ι⊔κ) = o_ℓ^κ = r_ℓ(W^κ). The claim reads −card κ·log N − 3λ(card ι + 2·card κ) ≤ 0.
 - *t = 0.* Then tW^ι + Λ = Λ, t⁻¹Λ = W^ι and ldef_ℓ([0 | −1], W^ι ⊕ Λ) = rel_ℓ(r_ℓ(Λ), −r_ℓ(Λ)) = 0, so the claim reads −card κ·log N − 3λ ≤ 0.
 
-(AAC26, FH/Swap.lean.)
+(AAC26, FH/PowLeAdd.lean for the statement, FH/Swap.lean for the bounds on the block projections that the route uses.)
 
 ### 4.2 The rank jump of a preimage under reduction
 
@@ -574,19 +576,24 @@ The preimage of W^κ, where the bound is −card κ·log N − 3λ ≤ 0; the sc
 
 Let f : ℝ → [0, ∞) be integrable, increasing on (−∞, m] and decreasing on [m, ∞). Then δ·Σ_(k∈ℤ) f(θ + kδ) ≤ ∫ f + δ·f(m) for every δ > 0 and θ ∈ ℝ.
 
-Route: rescale to unit step. For the points θ + kδ ≤ m, δ·f(θ + kδ) is at most the integral of f over [θ + kδ, θ + (k + 1)δ], and for the points θ + kδ > m at most the integral over [θ + (k − 1)δ, θ + kδ] (Mathlib `MonotoneOn.sum_le_integral`, `AntitoneOn.sum_le_integral`, on finite ranges, then monotone convergence). The two families of intervals overlap in at most one cell, of length δ, on which f ≤ f(m).
+Route: write a_k = θ + kδ, and let a be the grid point with a ≤ m < a + δ.
+
+- *Away from m.* For a_k ≤ a − δ, f increases on [a_k, a_k + δ] ⊆ (−∞, m], so δ·f(a_k) is at most the integral of f over [a_k, a_k + δ]. For a_k ≥ a + 2δ, f decreases on [a_k − δ, a_k] ⊆ (m, ∞), so δ·f(a_k) is at most the integral over [a_k − δ, a_k] (Mathlib `MonotoneOn.sum_le_integral`, `AntitoneOn.sum_le_integral` after rescaling to unit step, on finite ranges, then monotone convergence).
+- *The two points around m.* The cell [a, a + δ] contains m, and its two ends are bounded together. Since f ≥ f(a) on [a, m] and f ≥ f(a + δ) on [m, a + δ], the integral of f over [a, a + δ] is at least (m − a)·f(a) + (a + δ − m)·f(a + δ). With f(a), f(a + δ) ≤ f(m) this gives δ·(f(a) + f(a + δ)) ≤ ∫ of f over [a, a + δ] + δ·f(m).
+- The intervals used cover ℝ and meet only at their ends, so the bounds add up to the claim.
 
 *Needs:* Mathlib `MonotoneOn.sum_le_integral`, `AntitoneOn.sum_le_integral`.
 
 **Checks.**
 
-- *The extra term is needed.* For the tent f(b) = max(0, 1 − 2·abs(b)/η) of height 1 and width η < 1, with δ = 1 and θ = 0, the sum is f(0) = 1 while ∫ f = η/2. So the claim reads 1 ≤ η/2 + 1, and without the term δ·f(m) it would fail.
+- *The extra term is needed.* For the tent f(b) = max(0, 1 − 2·abs(b)/η) of height 1 and width η < 1, with δ = 1 and θ = 0, the sum is f(0) = 1 while ∫ f = η/2. So the claim reads 1 ≤ η/2 + 1, and without the term δ·f(m) it would fail. The grid point 0 = m is bounded by neither neighbouring cell: δ·f(0) = 1 exceeds the integral η/4 of f over [−1, 0] and over [0, 1]. The route bounds the two points 0 and 1 together, by η/4 + 1.
+- *The constant is attained.* For f the indicator of [−1/2, 1/2], with m = 0, δ = 1 and θ = 1/2, the grid points ±1/2 give the sum 2 = ∫ f + f(0). Both points next to m carry the full value f(m), so no smaller multiple of δ·f(m) suffices.
 
 (Standard; AAC26, LDP/PrimeWeightedDegrees/HpSumLeSum2.lean, uses a coarser bound.) This section belongs with the comparison of sums and integrals in Mathlib; it is stated here in a section of its own.
 
 ### 5.2 The Gaussian step estimate
 
-For every finitely supported filtration x (EntropyProfilesAndGaussianModels §§4.1, 4.3), every δ > 0, θ ∈ ℝ and A ≥ 0, let T = trunc_A(disc_(δ,θ)(F x)). Prove:
+For every finitely supported filtration x (EntropyProfilesAndGaussianModels §§4.1, 4.3), of norm ‖x‖ (EntropyProfilesAndGaussianModels §5.4), every δ > 0, θ ∈ ℝ and A ≥ 0, let T = trunc_A(disc_(δ,θ)(F x)). Prove:
 
 - (a) T is fsg.
 - (b) D(T) ≤ κ·‖x‖ + δ·log 2.
@@ -595,7 +602,7 @@ For every finitely supported filtration x (EntropyProfilesAndGaussianModels §§
 Route:
 
 - (a) The discretisation takes the values (F x)_(θ+kδ), which are step subspaces, and the truncation adds W and 0. Only finitely many cells meet (−A, A].
-- (b) Put σ = ‖x‖, so ‖F x‖ = σ and rank((F x)_b) = P(σZ ≥ b) for every b (EntropyProfilesAndGaussianModelsPartII §5.3(a)).
+- (b) Put σ = ‖x‖. Then ‖F x‖ = σ and rank((F x)_b) = P(σZ ≥ b) for every b: the clause (chain) of the Gaussian geometry of 𝔄 is the Gaussian chain law for the finitely supported filtrations, which satisfy the closure conditions, so EntropyProfilesAndGaussianModels §§8.5 and 10.3 apply on every coordinate alphabet (on the mixed alphabet this is EntropyProfilesAndGaussianModelsPartII §5.3(a)).
   - By (D6), −deg U ≤ h(rank U) on step subspaces, and deg vanishes at W and 0. On the cell of θ + kδ the value of T is ⊤, ⊥ or (F x)_(θ+kδ). So D(T) ≤ δ·Σ_k φ(θ + kδ) with φ(b) = h(P(σZ ≥ b)).
   - If σ = 0, φ ≡ 0. If σ > 0, b ↦ P(σZ ≥ b) decreases from 1 to 0 and equals 1/2 at 0, and h increases on [0, 1/2] and decreases on [1/2, 1] (Mathlib `Real.binEntropy_strictMonoOn`, `Real.binEntropy_strictAntiOn`). So φ is unimodal with maximum h(1/2) = log 2 at 0.
   - 5.1 gives D(T) ≤ ∫ φ + δ·log 2, and ∫ φ = σ·κ by the substitution b = σu.
@@ -604,11 +611,11 @@ Route:
   - *Lower bound.* u ↦ h(P(Z ≥ u)) decreases on [0, ∞), so κ ≥ 2·h(P(Z ≥ 1)) ≈ 0.875 ≥ log 2.
   - Then κ·σ + δ·log 2 ≤ C·(σ + δ) for C ≥ κ, and 2·log 2 + 4·3^(1/2) ≈ 8.31 ≤ (3 + 4·3^(1/2))·π.
 
-*Needs:* 3.1, 5.1; ArakelovDegreesOnArithmeticGaussianGeometries §§2.1 and 2.2; EntropyProfilesAndGaussianModels §§4.1 and 4.3; EntropyProfilesAndGaussianModelsPartII §5.3; ContinuousRankLatticesAndFiltrations §3.3; Mathlib `ProbabilityTheory.gaussianReal`, `Real.binEntropy`, `Real.binEntropy_strictMonoOn`, `Real.binEntropy_strictAntiOn`, `Real.binEntropy_one_sub`, `Real.binEntropy_le_log_two`, `MeasureTheory.mul_meas_ge_le_integral_of_nonneg`; Tau Ceti `TauCeti.Probability.integral_sub_pow_four_gaussianReal`.
+*Needs:* 3.1, 5.1; ArakelovDegreesOnArithmeticGaussianGeometries §§2.1 and 2.2; ArithmeticGaussianGeometriesPartII §5.1; EntropyProfilesAndGaussianModels §§4.1, 4.3, 5.4, 8.5 and 10.3; EntropyProfilesAndGaussianModelsPartII §5.3 on the mixed alphabet; ContinuousRankLatticesAndFiltrations §3.3; Mathlib `ProbabilityTheory.gaussianReal`, `Real.binEntropy`, `Real.binEntropy_strictMonoOn`, `Real.binEntropy_strictAntiOn`, `Real.binEntropy_one_sub`, `Real.binEntropy_le_log_two`, `MeasureTheory.mul_meas_ge_le_integral_of_nonneg`; Tau Ceti `TauCeti.Probability.integral_sub_pow_four_gaussianReal`.
 
 **Checks.**
 
-- *Degenerate data.* For x = zero, F x = const_0 (EntropyProfilesAndGaussianModelsPartII §5.3), T = const_0 and D(T) = 0. For A = 0, T = const_0 whatever x is.
+- *Degenerate data.* For x = zero, F x = const_0 (EntropyProfilesAndGaussianModels §10.3), T = const_0 and D(T) = 0. For A = 0, T = const_0 whatever x is.
 - *The value of κ.* Numerically ∫_0^∞ h(P(Z ≥ u)) du ≈ 0.903, so κ ≈ 1.806, inside [log 2, 2·log 2 + 4·3^(1/2)] = [0.693, 8.31].
 - *Scaling.* Replacing x by a path of norm 2σ doubles the main term κ·σ, as the substitution b = σu predicts, while the cell term δ·log 2 does not change.
 
@@ -620,7 +627,7 @@ The constant path, with T = const_0; paths of norm σ, whose steps have ranks P(
 
 ### Dependencies
 
-5.1 uses Mathlib. 5.2 uses 3.1 and 5.1, ArakelovDegreesOnArithmeticGaussianGeometries §§2.1 and 2.2, EntropyProfilesAndGaussianModels §§4.1 and 4.3, EntropyProfilesAndGaussianModelsPartII §5.3, ContinuousRankLatticesAndFiltrations §3.3, Mathlib and Tau Ceti.
+5.1 uses Mathlib. 5.2 uses 3.1 and 5.1, ArakelovDegreesOnArithmeticGaussianGeometries §§2.1 and 2.2, ArithmeticGaussianGeometriesPartII §5.1, EntropyProfilesAndGaussianModels §§4.1, 4.3, 5.4, 8.5 and 10.3, EntropyProfilesAndGaussianModelsPartII §5.3 on the mixed alphabet, ContinuousRankLatticesAndFiltrations §3.3, Mathlib and Tau Ceti.
 
 ## Layer 6: The box-sum inequality
 
@@ -776,12 +783,12 @@ Let ν be a change of integral structure, δ > 0, r ≥ 1 an integer, R = rδ, �
 
 Route:
 
-- *Stability.* g acts levelwise and maps the step family onto itself (EntropyProfilesAndGaussianModelsPartII §5.2).
+- *Stability.* g acts levelwise and maps the step family onto itself (Conventions).
 - *The box sum.* w = y ⊞ z is on the grid (δ, 2R) (1.2(b)) and fsg, its values being joins of meets of step-generated subspaces. 6.4(b) gives D_ν(w) ≤ D_ν(y) + D_ν(z) + C·R·log(2r).
 - *Halving.* The halves u₁, u₂ of w (1.3) are on the grid (δ, R) and fsg, D_ν(u₁) + D_ν(u₂) = D_ν(w) by 1.3(a) with χ = deg_ν (3.3(a), (b)), and ‖(u_k)°‖² ≤ (‖y°‖² + ‖z°‖²)/2 − d(y°, z°)²/4 + 3Rδ by 1.3(b), (c).
 - Choose u among u₁, u₂ with −D_ν(u) ≥ −D_ν(w)/2, and add the two estimates.
 
-*Needs:* 1.2, 1.3, 3.3, 6.4; EntropyProfilesAndGaussianModelsPartII §5.2.
+*Needs:* 1.2, 1.3, 3.3, 6.4; EntropyProfilesAndGaussianModelsPartII §5.2 and ContinuousRankLatticesAndFiltrationsPartII §8.2, for the action of the Conventions; the stability of the step family under 𝒢 in ArakelovDegreesOnArithmeticGaussianGeometries (Conventions).
 
 **Checks.**
 
@@ -801,20 +808,20 @@ Let δ, Λ, ε > 0, r ≥ 1 an integer, R = rδ, C ≥ 24·log 24, and ε ≥ C�
 
     −D_ν(z) ≤ (Λ/2)·‖z°‖² + ε + B·a·t.
 
-Route: let 𝓕 be as in 7.2. For s ⊆ {0, …, B − 1}, let ν_s be ν restricted to the primes ℓ with c(ℓ) ∈ s, I_s = ⋃_(i∈s) I_i, and Ψ_s = −D_(ν_s) − (Λ/2)·‖(·)°‖² on 𝓕. Write s̄ = {0, …, B − 1}. The L² filtrations of Sub(1) form a Hadamard space (ContinuousRankLatticesAndFiltrationsPartII §7.2(a)) on which 𝒢 acts by isometries fixing every constant filtration (EntropyProfilesAndGaussianModelsPartII §5.2); put π(y) = y°.
+Route: let 𝓕 be as in 7.2. For s ⊆ {0, …, B − 1}, let ν_s be ν restricted to the primes ℓ with c(ℓ) ∈ s, I_s = ⋃_(i∈s) I_i, and Ψ_s = −D_(ν_s) − (Λ/2)·‖(·)°‖² on 𝓕. Write s̄ = {0, …, B − 1}. The L² filtrations of Sub(1) form a Hadamard space (LatticeSystemsWithRealScalingAndPlaces §§2.2 and 2.4) on which 𝒢 acts by isometries fixing every constant filtration (Conventions); put π(y) = y°.
 
 - *Near-maximisers.* Each Ψ_s is midpoint-concave up to ε with defect Λ: by 7.2 for ν_s, and bounded above by (B·a)²/(2Λ), since −D_(ν_s)(y) ≤ B·a·‖y°‖ by 3.4(c) and (ii). Let y_s ∈ 𝓕 be as in 1.4(a).
 - *Invariance.* For h ∈ Fix(I_s), (i′) gives h·ν_s = ν_s, so Ψ_s(h·y) = Ψ_s(y) by 3.4(b), with (h·y)° = h·y° and ‖(h·y)°‖ = ‖y°‖. By 1.4(b), every h ∈ Fix(I_s) moves y_s° by at most 4·(ε/Λ)^(1/2), so d(y_s°, P_(I_s)(y_s°)) ≤ 4·(ε/Λ)^(1/2) by 7.1(c).
-- *Neighbours.* For i < B, Ψ_s̄ − Ψ_(s̄∖{i}) = Σ_(c(ℓ)=i) log ℓ·b^ℓ_y(n_ℓ), and by 3.4(d) and (ii) its differences between y and y′ are at most a·d(y°, y′°). 1.4(c) gives d(y_s̄°, y_(s̄∖{i})°) ≤ 2a/Λ + 4·(ε/Λ)^(1/2), and the second inequality of 1.5(a) gives d(y_s̄°, P_(I_(s̄∖{i}))(y_s̄°)) ≤ 2a/Λ + 8·(ε/Λ)^(1/2).
+- *Neighbours.* For i < B, Ψ_s̄ − Ψ_(s̄∖{i}) = Σ_(c(ℓ)=i) log ℓ·b^ℓ_y(n_ℓ), and by 3.4(d) and (ii) its differences between y and y′ are at most a·d(y°, y′°). 1.4(c) gives d(y_s̄°, y_(s̄∖{i})°) ≤ 2a/Λ + 4·(ε/Λ)^(1/2), and 1.5(a) gives d(y_s̄°, P_(I_(s̄∖{i}))(y_s̄°)) ≤ 2a/Λ + 8·(ε/Λ)^(1/2).
 - *Assembly.* The sets I_(s̄∖{i}), i < B, have empty intersection, since the I_i are pairwise disjoint. 7.1(b) gives d(y_s̄°, P_∅(y_s̄°))² ≤ B·(2a/Λ + 8·(ε/Λ)^(1/2))². Put t = d(y_s̄°, P_∅(y_s̄°)). P_∅(y_s̄°) is fixed by 𝒢, hence a constant filtration const_γ, and d(y_s̄°, const_γ)² = ‖y_s̄°‖² + γ² ≥ ‖y_s̄°‖², because m(y_s̄°) = 0 (ContinuousRankLatticesAndFiltrations §5.1). So ‖y_s̄°‖ ≤ t.
 - *Conclusion.* −D_ν(z) = Ψ_s̄(z) + (Λ/2)‖z°‖² ≤ Ψ_s̄(y_s̄) + ε + (Λ/2)‖z°‖², and Ψ_s̄(y_s̄) ≤ −D_ν(y_s̄) ≤ B·a·‖y_s̄°‖ ≤ B·a·t by 3.4(c) and (ii).
 
-*Needs:* 1.4, 1.5, 3.4, 7.1, 7.2; EntropyProfilesAndGaussianModelsPartII §5.2; ContinuousRankLatticesAndFiltrationsPartII §7.2; ContinuousRankLatticesAndFiltrations §5.1.
+*Needs:* 1.4, 1.5, 3.4, 7.1, 7.2; LatticeSystemsWithRealScalingAndPlaces §§2.2 and 2.4; EntropyProfilesAndGaussianModelsPartII §5.2 and ContinuousRankLatticesAndFiltrationsPartII §8.2, for the action of the Conventions; ContinuousRankLatticesAndFiltrations §5.1.
 
 **Checks.**
 
 - *The trivial change.* Then a may be 0, t = 0 is allowed, and the claim −D(z) ≤ (Λ/2)·‖z°‖² + ε holds because D(z) ≥ 0.
-- *One class.* For B = 1 the set I_(s̄∖{0}) is empty, and the neighbour step compares y_s̄ with y_∅, the near-maximiser of −D − (Λ/2)·‖(·)°‖², which is 𝒢-invariant.
+- *One class.* For B = 1 the set I_(s̄∖{0}) is empty, and the neighbour step compares y_s̄ with y_∅, a near-maximiser of the 𝒢-invariant function −D − (Λ/2)·‖(·)°‖².
 
 (AAC26, FH/PsiLeSupp.lean, FH/MetricSpaceMemElimFixData.lean.)
 
@@ -858,7 +865,7 @@ Changes of integral structure whose points n_ℓ are fixed by Fix(I_(c(ℓ))), f
 
 ### Dependencies
 
-7.1 uses 1.5, EntropyProfilesAndGaussianModels §§1.1, 2.1, 2.2 and 2.4, ContinuousRankLatticesAndFiltrationsPartII §§2.1 and 2.3 and Mathlib. 7.2 uses 1.2, 1.3, 3.3, 6.4 and EntropyProfilesAndGaussianModelsPartII §5.2. 7.3 uses 1.4, 1.5, 3.4, 7.1 and 7.2, EntropyProfilesAndGaussianModelsPartII §5.2, ContinuousRankLatticesAndFiltrationsPartII §7.2 and ContinuousRankLatticesAndFiltrations §5.1. 7.4 uses 1.2, 3.4, 7.3 and LatticeSystemsWithRealScalingAndPlaces §8.2.
+7.1 uses 1.5, EntropyProfilesAndGaussianModels §§1.1, 2.1, 2.2 and 2.4, ContinuousRankLatticesAndFiltrationsPartII §§2.1 and 2.3 and Mathlib. 7.2 uses 1.2, 1.3, 3.3, 6.4, EntropyProfilesAndGaussianModelsPartII §5.2, ContinuousRankLatticesAndFiltrationsPartII §8.2 and the Conventions of ArakelovDegreesOnArithmeticGaussianGeometries. 7.3 uses 1.4, 1.5, 3.4, 7.1 and 7.2, LatticeSystemsWithRealScalingAndPlaces §§2.2 and 2.4, EntropyProfilesAndGaussianModelsPartII §5.2, ContinuousRankLatticesAndFiltrationsPartII §8.2 and ContinuousRankLatticesAndFiltrations §5.1. 7.4 uses 1.2, 3.4, 7.3 and LatticeSystemsWithRealScalingAndPlaces §8.2.
 
 ## Layer 8: The asymptotic place
 
@@ -878,10 +885,10 @@ Prove: r_φ is defined (the normalised defects are bounded along 𝒰), and (wor
 
 Route, outlined:
 
-- *Boundedness.* 2.3(a) and 2.3(b) bound δ_ℚ(X_J, T_J) by card ρ times the logarithm of the largest entry plus 2λ(m_J + card ρ), which is o(s_J) by m_J³ ≤ c·s_J.
+- *Boundedness.* Put M_J = Σ_k m^k_J. Above, 2.3(a) bounds δ_ℚ(X_J, T_J) by card ρ times the logarithm of the largest entry of T_J plus 2λ(M_J + card ρ). Below, 2.3(b) does not apply, since T_J has no left inverse once M_J ≥ 1; instead the column join 2.4(a), with the block W^ρ first (2.1(b), coordinates), the scaling law of 2.1(b) and 2.2(b) give δ_ℚ(X_J, T_J) = card ρ·log e_J(−φ) − δ_ℚ(K_J, [0 | 1]) ≥ card ρ·log e_J(−φ) − (M_J + card ρ)·log 2, where K_J is the kernel of T_J on X_J. The logarithms are O(s_J) by the growth bounds of the words, and the λ-terms are o(s_J) by (m^k_J)³ ≤ c·s_J.
 - *The preorder and shifts, (s1)–(s4).* Transitivity composes the matrices g_J; (s2)–(s4) follow from the scaling law of 2.1(b) and the comparison 2.4(b), whose term rank·log N is o(s_J) when N = exp(η·s_J) for every η > 0.
 - *The laws (r1)–(r7).* (r1) and (r3) from the scaling law of 2.1(b); (r2), appended unit columns, from the column joins 2.4(a) and 2.2(b); (r4) from the direct-sum law of 2.1(b); (r5) from the comparison 2.4(b); (r6) from the cocycle identity and 2.3(a); (r7), the block-triangular lower bound, from 2.4(a) for the triangular block and 2.2(b), with an error λ(m_J + card ρ) = o(s_J).
-- *(r8).* r_φ((1), (l)) → 0 as φ → −∞, from 2.3(b) and the growth bounds of the word.
+- *(r8).* Let every abs((t_J)_i) ≤ exp(c·s_J), with c ≥ 0. For φ ≤ −c, X_J = S_J ⊕ W, T_J = [t_J | e_J(−φ)] and e_J(−φ) ≥ exp(c·s_J). The comparison 2.4(b) with S = W, t = (e_J(−φ)) and the 1 × (m_J + 1) matrix g = [e_J(−φ)⁻¹·t_J | 1], whose entries are at most 1, gives δ_ℚ(X_J, T_J) ≤ log e_J(−φ) + 2λ(m_J + 2); the lower bound of the boundedness step gives δ_ℚ(X_J, T_J) ≥ log e_J(−φ) − (m_J + 1)·log 2. Divided by s_J, both tend to −φ, so r_φ((1), (l)) = 0 for φ ≤ −c.
 - *Invariance* under renamings from the 𝒢-invariance of 2.1(b).
 
 The difficulty lies in (r7) and in the uniformity of the errors: every λ-term and every logarithm of an entry bound must be o(s_J) along 𝒰, which is where the growth conditions on words and the choice s_J = lam_J·log u_J enter.
@@ -967,23 +974,23 @@ Placed here, with their natural home elsewhere:
 - 1.1 belongs with ContinuousRankLatticesAndFiltrations Layer 8.
 - 1.2 belongs with ContinuousRankLatticesAndFiltrations Layers 3 and 7.
 - 1.3 belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 7.
-- 1.4 and 1.5 belong with ContinuousRankLatticesAndFiltrationsPartII Layer 2.
+- 1.4 belongs with ContinuousRankLatticesAndFiltrationsPartII Layer 2, and 1.5 with ContinuousRankLatticesAndFiltrationsPartII Layer 5.
 - 5.1 is a lemma of real analysis on sums and integrals that no roadmap covers.
 
 Each is stated in a section of its own and uses no other section of this roadmap except Layer 1. The one-prime forms 3.2 and 6.4(a) are stated for every saturated realisation so that they can be cited at other places.
 
 Stated elsewhere and used here, not restated:
 
-- ArakelovDegreesOnArithmeticGaussianGeometries: image and join defects and their global calculus (1.1, 1.2, 1.4); Arakelov degrees (D1)–(D8), their first consequences and the estimate for lines (2.1–2.3).
-- ArithmeticGaussianGeometriesPartII: systems read over a ring (1.1); the laws of image defects (3.2); residue data (4.1); arithmetic Gaussian geometries, equivariance at primes, constant invariant filtrations on the mixed alphabet and the product formula (5.1–5.3).
+- ArakelovDegreesOnArithmeticGaussianGeometries: image and join defects and their global calculus (1.1, 1.2, 1.4); Arakelov degrees (D1)–(D8), their first consequences and the estimate for lines (2.1–2.3); step subspaces, the step family and its stability under 𝒢 on every coordinate alphabet (Conventions).
+- ArithmeticGaussianGeometriesPartII: systems read over a ring (1.1); the laws of image defects (3.2); residue data (4.1); arithmetic Gaussian geometries, equivariance at primes, constant invariant filtrations on the mixed alphabet and the product formula (5.1–5.3); Gaussian geometries and the action of 𝒢 on L² filtrations read on every coordinate alphabet (Conventions).
 - ArithmeticGaussianGeometries: saturated realisations and their calculus (2.1).
-- LatticeSystemsWithRealScalingAndPlaces: rank–nullity for nested subspaces (3.3), closed systems (4.1), actions (8.1, 8.2), places, ev and b (11.4, 12.2–12.4), local heights (13.1–13.3, 13.5).
+- LatticeSystemsWithRealScalingAndPlaces: the Hadamard space of L² points, with the L² filtrations of a continuous rank lattice as an instance (2.2, 2.4), rank–nullity for nested subspaces (3.3), closed systems (4.1), actions (8.1, 8.2), places, ev and b (11.4, 12.2–12.4), local heights (13.1–13.3, 13.5).
 - ContinuousRankLatticesAndFiltrations: the staircase identity (2.1), L² filtrations and their operations (3.2, 3.3), moments (4.3, 4.4), the distance (5.1), convolution (7.1, 7.2), integrated degrees (8.1), submodule systems (9.1–9.4), measured systems and rank (10.1–10.3), ultraproducts (11.4, 11.5).
-- ContinuousRankLatticesAndFiltrationsPartII: projections and fixed points in Hadamard spaces (2.1, 2.3), ultralimits (6.2, 6.3), convolution midpoints and the cone theorem (7.1, 7.2).
-- EntropyProfilesAndGaussianModels: alphabets (1.1), renamings (2.1, 2.2, 2.4), finitely supported filtrations (4.1, 4.3).
-- EntropyProfilesAndGaussianModelsPartII: the action of 𝒢 on filtrations (5.2), the Gaussian law of steps (5.3), the closed-system realisation of a shift-preorder functional (6.3).
+- ContinuousRankLatticesAndFiltrationsPartII: projections and fixed points in Hadamard spaces (2.1, 2.3), projections onto three sets (5.3), ultralimits (6.2, 6.3), convolution midpoints and the cone theorem (7.1, 7.2), maps of lattices and the actions they give on L² filtrations (8.2).
+- EntropyProfilesAndGaussianModels: alphabets (1.1), renamings (2.1, 2.2, 2.4), finitely supported filtrations (4.1, 4.3) and their norm (5.4), the closure conditions and the consequences of the Gaussian chain law (8.5, 10.3).
+- EntropyProfilesAndGaussianModelsPartII: the action of 𝒢 on filtrations and the Gaussian law of steps on the mixed alphabet (5.2, 5.3), the closed-system realisation of a shift-preorder functional (6.3).
 - RealisationOfMatrixRankFunctionals: shift-preorder functionals (9.1). RealisationOfMatrixRankFunctionalsPartII: actions from dense generation and symmetries of closed realisations (4.2, 5.3).
-- CATZeroSpaces: the quadrilateral inequality and the Pythagoras inequality for projections (1.3, 3.3).
+- CATZeroSpaces: Hadamard spaces and nearest-point projections (1.1, 3.3).
 
 Not in this roadmap:
 
@@ -1023,6 +1030,7 @@ No pinned Tau Ceti declaration states a target here. Tau Ceti has no Arakelov de
 - 2.1: Arakelov degrees, (D1)–(D8); used throughout.
 - 2.2: deg 0 = deg W^ι = 0, products, and −log 2 ≤ deg U ≤ 0 on steps; used in Layers 2, 3 and 6.
 - 2.3: the estimate for lines; used in Checks of Layers 2 and 8.
+- Conventions: step subspaces and the step family, closed under the operations listed in the Conventions above and stable under 𝒢 on every coordinate alphabet; used throughout.
 
 ### From TauCetiRoadmap.ArithmeticGaussianGeometriesPartII
 
@@ -1032,6 +1040,7 @@ No pinned Tau Ceti declaration states a target here. Tau Ceti has no Arakelov de
 - 5.1: arithmetic Gaussian geometries, the places at the primes, (A5), (A7), (A12), (A13), fsg filtrations; used throughout.
 - 5.2: (a) equivariance of ev_ℓ and b^ℓ, used in 3.4; (b) constant invariant filtrations on the mixed alphabet, the instance of Layer 7.
 - 5.3: the product formula, the determinant law and the residue laws at every prime; used in 2.1 and 4.2.
+- Conventions: Gaussian geometries, with the clause (chain), and the action of 𝒢 on L² filtrations, read on every coordinate alphabet; used in the Conventions and 5.2.
 
 ### From TauCetiRoadmap.ArithmeticGaussianGeometries
 
@@ -1039,6 +1048,7 @@ No pinned Tau Ceti declaration states a target here. Tau Ceti has no Arakelov de
 
 ### From TauCetiRoadmap.LatticeSystemsWithRealScalingAndPlaces
 
+- 2.2, 2.4: the L² points of a shift lattice form a Hadamard space, and the L² filtrations of a continuous rank lattice, with the distance of ContinuousRankLatticesAndFiltrations §5.1, are the L² points of a shift lattice; used in 7.3.
 - 3.3: rank–nullity for nested subspaces; used in 6.1.
 - 4.1: closed systems and their closed subspaces; used in 6.1.
 - 8.1, 8.2: actions on closed systems and on X; used in 3.2, 3.3, 7.4 and 8.2.
@@ -1059,20 +1069,24 @@ No pinned Tau Ceti declaration states a target here. Tau Ceti has no Arakelov de
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrationsPartII
 
 - 2.1, 2.3: projections onto directed families of convex sets and fixed points near an orbit; used in 7.1.
+- 5.3: projections onto three sets, d(y, C)² ≤ d(y, A)² + d(y, B)² when C contains the projection of B onto A; used in 1.5.
 - 6.2, 6.3: ultralimits of rescaled spaces and of cones; used in 8.2.
-- 7.1, 7.2: convolution midpoints, the CN inequality and the cone theorem; used in 1.3 and 7.3.
-- Sections this roadmap adds for it: 1.3, halving a convolution, and 1.4 and 1.5, near-maximisers and compatible projections. They are stated here, in sections of their own, and belong with its Layers 7 and 2.
+- 7.1, 7.2: convolution midpoints, the CN inequality and the cone theorem; used in the Conventions and 1.3.
+- 8.2: maps of lattices; by (d), the action of 𝒢 on L² filtrations by isometries on every coordinate alphabet; used in the Conventions and Layers 3 and 7.
+- Sections this roadmap adds for it: 1.3, halving a convolution, 1.4, near-maximisers, and 1.5, compatible projections. They are stated here, in sections of their own, and belong with its Layers 7, 2 and 5.
 
 ### From TauCetiRoadmap.EntropyProfilesAndGaussianModels
 
 - 1.1: coordinate alphabets, the mixed alphabet; used in Layer 7.
 - 2.1, 2.2, 2.4: renamings, the groups of renamings and renamings from permutations of coordinates; used in 7.1.
 - 4.1, 4.3: finitely supported filtrations; used in 5.2.
+- 5.4: the norm ‖x‖ of a finitely supported filtration; used in 5.2.
+- 8.5, 10.3: the closure conditions, which the finitely supported filtrations satisfy, and the consequences of the Gaussian chain law: F(zero) = const_0, ‖F x‖ = ‖x‖ and rank((F x)_b) = P(‖x‖Z ≥ b); used in 5.2.
 
 ### From TauCetiRoadmap.EntropyProfilesAndGaussianModelsPartII
 
-- 5.2: the action of 𝒢 on L² filtrations, by isometries, levelwise and fixing constants; used in Layers 2, 3 and 7.
-- 5.3: F(zero) = const_0, ‖F x‖ = ‖x‖ and rank((F x)_b) = P(‖x‖Z ≥ b); used in 5.2.
+- 5.2: the action of 𝒢 on L² filtrations, by isometries, levelwise and fixing constants, on the mixed alphabet; used in the Conventions and Layers 2, 3 and 7.
+- 5.3: F(zero) = const_0, ‖F x‖ = ‖x‖ and rank((F x)_b) = P(‖x‖Z ≥ b), on the mixed alphabet; used in 5.2.
 - 6.3: the closed-system realisation of a shift-preorder functional; used in 8.2.
 
 ### From TauCetiRoadmap.RealisationOfMatrixRankFunctionals
@@ -1085,8 +1099,8 @@ No pinned Tau Ceti declaration states a target here. Tau Ceti has no Arakelov de
 
 ### From TauCetiRoadmap.CATZeroSpaces
 
-- 1.1, 1.3: Hadamard spaces and the quadrilateral inequality; used in 1.5.
-- 3.3: nearest-point projections and the Pythagoras inequality; used in 1.5.
+- 1.1: Hadamard spaces; used in 1.5.
+- 3.3: nearest-point projections; used in 1.5.
 
 ## References
 
