@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TopologicalManifolds"
+
+[[source]]
+id = "FNOP"
+authors = "Stefan Friedl, Matthias Nagel, Patrick Orson, Mark Powell"
+title = "A survey of the foundations of four-manifold theory in the topological category"
+year = 2019
+arxiv = "1910.07372v3"
+locator_scheme = "theorem"
+locator = "Definition 2.19 (2), Theorem 2.20, Theorem 3.5 (2), Theorem 4.16, Proposition 7.6"
+url = "https://arxiv.org/abs/1910.07372v3"
+fetched_from = "https://arxiv.org/pdf/1910.07372v3"
+fetched_at = "2026-12-18T23:45:43Z"
+sha256 = "3a888f62d13ca905fb19b7dc42155c2a8cec0b7edea1762b0dcf094d55d60940"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-18"
+version_note = "arXiv v3"
+cited_for = ["3.3", "4.1", "4.3", "6.2"]
