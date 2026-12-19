@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrbitMeasuresOnAdelicGroups~17",
+  "head": "1821bbeade969c937b51f09697f1c0d2dd8e7d35",
+  "pr": 7167,
+  "folder": "RiemannHypothesisForDirichletLFunctions/OrbitMeasuresOnAdelicGroups",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 87 changed lines since 7920d6c. The previous review's R01, C01 and N01 are repaired. Checked: the new theorem normOne_ideleClass_volume against the pinned ideleHaar and ideleNorm, recomputed on Q and Q(i); the renormalised statement, route and Checks of 3.4a (Q, Q(i), Q(sqrt 2)); every supplier citation of the changed sections at this head; Oesterle I.5.14 (2), p. 25 in the cached text (Tate not readable; seeded targets 2.6 and 4.1 lie outside the change); elaboration (three sorry warnings only), one-tactic probe, dependency check (0 problems), automatic checks all passed. One small correction (description omits the new declaration), one format note.",
+  "text": "25f9283b9325cbc1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1821bbeade969c937b51f09697f1c0d2dd8e7d35",
+   "head": "1821bbeade969c937b51f09697f1c0d2dd8e7d35",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
