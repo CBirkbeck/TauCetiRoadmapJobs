@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticLocallySymmetricSpaces~32",
+  "head": "397e5be6dbb9edda7bac4194a458da8b4834930e",
+  "pr": 7144,
+  "folder": "ArithmeticLocallySymmetricSpaces",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 132 changed lines since f08197e. Checked the derivation of ALS.4.5 from CohomologyOfGroupSchemesAndCurrentAlgebras §4.4 step by step (GL_2, GL_3, SL_2, torus, P = G computed), all 12 supplier citations of ALS.4.5 against main and this head (ReductiveGroups §7.6 now states the Lie-algebra facts: previous R01 repaired), TauCeti.serreLiftEquiv and the ALS.F.5 record declarations at the pin, the HR15 locator, the record against the merge base, and the description. Previous C01, C02, C04, C05, N01-N03 repaired; D01 resolved (remaining point is C01). Seeded sample lies in untouched, unaffected text. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with two sorry warnings only.",
+  "text": "d2825e839fa14544",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "397e5be6dbb9edda7bac4194a458da8b4834930e",
+   "head": "d699a0826072bdd8176e0826bc3cb3f3bf891a0b",
+   "findings": 3,
+   "lines": 19,
+   "folders": [
+    "ArithmeticLocallySymmetricSpaces"
+   ],
+   "corrections": true
+  }
+ }
+}
