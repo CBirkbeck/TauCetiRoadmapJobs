@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CurvesOverFiniteFields~17",
+  "head": "7bbc75aa0602f1afec858cf677789209ca83afb9",
+  "pr": 4629,
+  "folder": "CurvesOverFiniteFields",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since d6ad8f0. Checked: the pull request's title and description against the folder's change against main (12 lines: six citations of EllipticCurves Layer 3 now naming §3.2, §3.3 or §3.5) and against this head (91 changed READMEs, merge base 05dde72, EllipticCurves Layer 3 in six sections: all as the description says); the six changed citations resolved in EllipticCurves at this head; automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with 22 sorry warnings and nothing else; overlaps read (no other pull request changes this roadmap). The seeded source sample lies in unchanged text and was not re-checked; the description's repository-wide checker counts were not recomputed.",
+  "text": "47f838eda4c1430d",
+  "supplier_gaps": "add"
+ }
+}
