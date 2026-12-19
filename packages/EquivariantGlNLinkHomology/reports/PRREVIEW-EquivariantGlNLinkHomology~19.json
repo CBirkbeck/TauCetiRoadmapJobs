@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantGlNLinkHomology~19",
+  "head": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+  "pr": 7229,
+  "folder": "EquivariantGlNLinkHomology",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 49 changed lines since 992c940. Checked: the 9 repointed supplier citations (LinkDiagrams 1.6, 1.8, 1.9, 2.9, 3.3; KhovanovHomology 3.6, 4.6; Foams 7.2; DiagrammaticCoherence 1.4) at this head and against the merge-base KhovanovHomology text; layers and ids against the merge base; source locators RW15 Thm 1-2, QR14 Thm 4.8, ETW17 Rem 3.8; elaboration (two sorry warnings only); depcheck 0 problems; section check 0 findings; all automatic checks passed. One small correction (LinkDiagrams 2.6 not cited for generic presentations), unrepaired from the previous review of the same head.",
+  "text": "288ec7e1fdf07cb3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+   "head": "fa23afee8b9bcf1d2af97f85944627188449cef0",
+   "findings": 1,
+   "lines": 14,
+   "folders": [
+    "EquivariantGlNLinkHomology"
+   ],
+   "corrections": true,
+   "onto": "056848adb3ae21a1ae8e0839c1e51cd326c97b60"
+  }
+ }
+}
