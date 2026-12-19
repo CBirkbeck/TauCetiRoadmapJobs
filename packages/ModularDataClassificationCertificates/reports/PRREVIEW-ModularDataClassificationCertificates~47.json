@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularDataClassificationCertificates~47",
+  "head": "3a4b870d82ec4ef7059a9ad3fabada013bdbb273",
+  "pr": 6929,
+  "folder": "ModularDataClassificationCertificates",
+  "date": "2026-12-19",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 454 changed lines since df213dd. Checked the five added sections (3.3.6, 3.4, 3.4.1-3.4.3): 11 source locators read in Bruillard-Ng-Rowell-Wang, Gannon and Ng-Rowell-Wen, all agree; arithmetic of the order and level bounds recomputed; nine supplier citations resolved on main; pinned Tau Ceti searched for the suppliers section 3.4.3 names (absent); dependency check 0 problems, section check no blocking line, Suggested.lean elaborates with sorry the only warning. Findings: suppliers not at the pin (R01), two lemmas owned by supplier roadmaps restated and claimed (R02), a global completion theorem promised but not stated (R03). Scope check passed.",
+  "text": "446a9fcf838649ca",
+  "supplier_gaps": "add"
+ }
+}
