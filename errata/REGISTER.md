@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15689 mistakes recorded on the board: 8813 misprints, 4134 errors, 2220 gaps, 522 unparsed bullets.
+15690 mistakes recorded on the board: 8814 misprints, 4134 errors, 2220 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11533,6 +11533,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at (16), p. 16: the source says the approximate density is normalised by the area of the unit sphere, giving ǀdfǀ²/n for u = ι ∘ f; it should be carry the factor n for ǀ∇uǀ to be the norm of ∇u = ±df used in §5.3; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
 - **Error** at (16), p. 16: the source says the approximate density is normalised by the area of the unit sphere, which gives |df|²/n for u = ι ∘ f; it should be carry the factor n for |∇u| to be the norm of ∇u = ±df used in §5.3; affects nothing. Found by HarmonicMapsDictionary (#35811 at b6da001, 2026-12-16, claude fable).
+- **Misprint** at (16), p. 16: the source says the sphere average is normalised by the reciprocal of the sphere's area; it should be carry the further factor n for the density to equal the squared norm of the two-valued form of §5.3; affects nothing. Found by HarmonicMapsDictionary (#39372 at 5d94dd7, 2026-12-19, claude fable).
 - **Misprint** at §5.1, p. 16: the source says the supremum is over test functions on M; it should be over test functions on Ω; affects nothing. Found by HarmonicMapsDictionary (#35811 at e94b9f1, 2026-12-16, claude fable).
 - **Misprint** at §5.1, p. 16: the source says the supremum defining finite energy is over test functions on M; it should be over test functions on Ω; affects nothing. Found by HarmonicMapsDictionary (#35811 at b6da001, 2026-12-16, claude fable).
 - **Misprint** at §5.1, p. 16 (the display defining finite energy): the source says the supremum runs over test functions on M; it should be test functions on Ω, the domain of the map; affects nothing. Found by HarmonicMapsDictionary (#39372 at f6509e9, 2026-12-19, claude fable).
