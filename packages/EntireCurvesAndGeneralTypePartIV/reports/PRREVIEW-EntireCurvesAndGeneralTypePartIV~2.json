@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntireCurvesAndGeneralTypePartIV~2",
+  "head": "16a381ce568c059d39118ad408124a6fd90b148b",
+  "pr": 7268,
+  "folder": "EntireCurvesAndGeneralTypePartIV",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Earlier R01 is deferred (D01, stands: EntireCurvesAndGeneralType is still not on main, in no open roadmap pull request and not in the merge order); earlier C01 and N01 repaired. Scope: in scope by maintainers' decision 1, by source (AAC26 project 04; steps 59, 83, 84, 85 carry the headlines). Sample: all 15 seeded targets; step statements 59-63, 69, 81, 83-85 read at commit 91ea0fd, with SpaceEqBall, DifferentiableOnEqBall, RelevantCoord, CharZeroRingHom and IntegralFilter; Dem20 read at section 0 and 4.5-4.8 for the new remark. Every route, Check and worked example recomputed. Parts II and III citations resolved at their open heads (dee4234, f522cb6); base sections, including the newly cited 1.4(g) and 1.5(h), read in the board design. Automatic checks all passed; depcheck 46 roadmaps, 153 edges, 0 problems (it does not see the base edge). Suggested.lean elaborates with four sorry warnings only; #check @ of 22 declarations matches the README; one-tactic probe closes none of the 4 theorems; 28 cited Mathlib/Tau Ceti names found at the pins. C01: the remark after Theorem A does not say that the implication is open in the literature (Dem20 4.6-4.8). One licence bullet for the human reviewers. No change outside the folder.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "Every layer rests on EntireCurvesAndGeneralType, which is not in the repository, so its cited sections resolve nowhere",
+    "where": "accept the EntireCurvesAndGeneralType design, open its pull request, order it before Parts II–IV",
+    "raised": "PRREVIEW-EntireCurvesAndGeneralTypePartIV~1"
+   }
+  ],
+  "text": "6e34da673ed62e61",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "16a381ce568c059d39118ad408124a6fd90b148b",
+   "head": "ff3562bb69277502c35994949900ae8045045b06",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "EntireCurvesAndGeneralTypePartIV"
+   ],
+   "corrections": true
+  }
+ }
+}
