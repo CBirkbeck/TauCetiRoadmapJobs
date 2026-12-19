@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FatouComponentsOfRationalMaps~3",
+  "head": "dea87c10309d53845c3cd409a440b8ee5ddda5ef",
+  "pr": 7280,
+  "folder": "FatouComponentsOfRationalMaps",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 15 changed lines since 7bd4391. Checked both changed passages: the 2d-2 critical-point count of 0.1 against TauCeti ramificationDegree_eq_two_mul_degree_sub_two and FiniteHolomorphicMap.ofMDifferentiable read at the pin (hypotheses met for d >= 1), and the rewritten Siegel-disc rotation-number Check of 5.1 recomputed. The seeded sample falls in 0.1 only, which has no source locator. All 8 ArithmeticDynamics citations of the changed sections resolved on main. Merge base vs head: no layer, item or id lost. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; all automatic checks passed. Scope: mainstream.",
+  "text": "309bcf1c0ceb440a",
+  "supplier_gaps": "add"
+ }
+}
