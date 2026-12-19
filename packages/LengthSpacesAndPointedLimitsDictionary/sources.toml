@@ -293,3 +293,21 @@ status = "uncertified"
 accessed = "2026-12-14"
 version_note = "Grundlehren der mathematischen Wissenschaften 319; not read: Springer is a paywalled publisher; locators recorded only where an open source quoted above cites them"
 cited_for = ["Scope and ownership"]
+
+[[source]]
+id = "KL97"
+authors = "Bruce Kleiner; Bernhard Leeb"
+title = "Rigidity of quasi-isometries for symmetric spaces and Euclidean buildings"
+year = 1997
+venue = "Publ. Math. IHÉS 86 (1997), 115-197"
+locator_scheme = "theorem"
+locator = "§2.4.2 (p. 131); Lemmas 2.4.2 and 2.4.3 (p. 132); §2.4.3 (p. 133)"
+url = "http://www.numdam.org/item/PMIHES_1997__86__115_0/"
+fetched_from = "https://www.numdam.org/item/PMIHES_1997__86__115_0.pdf"
+fetched_at = "2026-12-19T21:34:27Z"
+sha256 = "3ed86c08a22c019adea4fe51df494d6e3c99406a9cd6522063b8468c2c2e1a64"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-19"
+version_note = "Published version on Numdam; page numbers are the printed ones (running heads 131-133). Section 2.4.2 defines the ultralimit of a sequence of pointed metric spaces along a nonprincipal ultrafilter on the natural numbers, Lemma 2.4.2 proves it complete, Lemma 2.4.3 shows that for a precompact sequence it is a limit point in the pointed Gromov-Hausdorff topology, and Section 2.4.3 defines asymptotic cones as ultralimits of rescalings; the roadmap's 1.7 and 2.5 take any ultrafilter on any index set and pseudometric factors."
+cited_for = ["1.7", "2.5"]
