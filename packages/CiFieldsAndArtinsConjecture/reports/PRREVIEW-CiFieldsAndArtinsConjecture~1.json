@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CiFieldsAndArtinsConjecture~1",
+  "head": "2644f16cc9041e3d2a4fa4dda48b29e648cb01ea",
+  "pr": 7234,
+  "folder": "CiFieldsAndArtinsConjecture",
+  "date": "2026-12-19",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Sample: all 13 sections; Greenberg 1966 read at 11 locators (all agree); Ax-Kochen I and III, Fried-Jarden and Serre not readable legally (listed as not verifiable). Adversarial table of 21 rows with computed values; Terjanian congruences recomputed by enumeration. 13 supplier citations resolved on main; dependency check 0 problems; automatic checks all passed; probe copy of Suggested.lean elaborated (one-term proofs of six declarations, three absent statements statable). Findings: second owner of Greenberg's theorem in open pull request #7175 (GeometricMotivicIntegration 1.1); uniformity in p and m in 2.5 not stated by the cited supplier sections; Lang's theorem for W(k) statable but absent.",
+  "text": "67dbb7eb6e9618c1",
+  "supplier_gaps": "add"
+ }
+}
