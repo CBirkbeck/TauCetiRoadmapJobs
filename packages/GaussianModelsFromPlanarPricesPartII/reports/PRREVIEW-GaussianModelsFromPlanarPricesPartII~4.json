@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaussianModelsFromPlanarPricesPartII~4",
+  "head": "20cac6de34d862cca393a06394c0efc19f0ccf6c",
+  "pr": 7258,
+  "folder": "GaussianModelsFromPlanarPricesPartII",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 18 changed lines since 48076e1. Checked: the five changed passages (Summary opening, 1.3 route step 3, 3.2 locator and route, 11.1 route step 3 and route detail), each new step recomputed (adversarial table with values); seeded sample where it falls in them (1.3, 3.2); AAC26 UL/AddSubmonoid.lean, UL/GrothendieckAddGroupAddSubmonoid.lean, UL/Below.lean and UL/ExistsLogLogPos.lean read at the changed locators; EntropyProfilesAndGaussianModels 8.2, 8.3, 8.4, 9.6 at its open head and GaussianModelsFromPlanarPrices 6.2 in its accepted design; pull request text against the head (one small correction); metadata (core key missing, one small correction). Automatic checks rerun: scanners 0 hits, dependency check 0 problems, no change outside the folder; the section check's 157 UNRESOLVED lines set aside as false positives (suppliers not on main, found at their open heads). Elaboration: sorry the only warning.",
+  "text": "9e4e9565b916c007",
+  "supplier_gaps": "add"
+ }
+}
