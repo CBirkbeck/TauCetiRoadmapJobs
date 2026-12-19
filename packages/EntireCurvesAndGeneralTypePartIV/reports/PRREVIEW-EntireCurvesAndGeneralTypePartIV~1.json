@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EntireCurvesAndGeneralTypePartIV~1",
+  "head": "6aaa03992766dc86e3d19a5413523da4bfc61b6e",
+  "pr": 7268,
+  "folder": "EntireCurvesAndGeneralTypePartIV",
+  "date": "2026-12-19",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Scope: in scope by maintainers' decision 1, by source (AAC26 project 04; steps 59, 83, 84, 85 carry the headlines). Sample: all 15 seeded targets (17.2-17.4, 18.1-18.5, 19.1-19.3, 21.1-21.4) and all 18 AAC26 locators read at commit 91ea0fd (22 files; step numbers from the field order of BirationalData.lean: 59-63, 69, 81-85 match). R01 (P1): 112 mentions on 82 lines of EntireCurvesAndGeneralType, which is not on main, in no open roadmap pull request and not in the merge order (board design 69b1681, changes requested); every cited label exists in that design and states what is used. Parts II and III citations resolved at their open heads. Every Check and worked example recomputed. Automatic checks all passed; depcheck 46 roadmaps, 153 edges, 0 problems (it does not see the base edge). Suggested.lean elaborates with four sorry warnings only; #check @ of 22 declarations matches the README; one-tactic probe closes none of the 4 theorems; 26 cited Mathlib/Tau Ceti names resolve at the pins. No change outside the folder; core = true is right for math.CV.",
+  "text": "f7150b637032936b",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "Every layer rests on EntireCurvesAndGeneralType, which is not in the repository, so its cited sections resolve nowhere",
+    "where": "accept the EntireCurvesAndGeneralType design, open its pull request, order it before Parts II–IV",
+    "raised": "PRREVIEW-EntireCurvesAndGeneralTypePartIV~1"
+   }
+  ]
+ }
+}
