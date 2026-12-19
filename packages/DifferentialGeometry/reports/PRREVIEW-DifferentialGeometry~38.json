@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DifferentialGeometry~38",
+  "head": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+  "pr": 7229,
+  "folder": "DifferentialGeometry",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 992c940. The one changed line (Downstream consumers: LinkDiagrams in place of KhovanovHomology) was checked against every citation of DifferentialGeometry in LinkDiagrams and KhovanovHomology at this head and at the merge base; adversarial table with computed values for the cited sections 3.2, 3.3, 3.5 and 5.1; three Tau Ceti declarations opened at the pin; record check against the merge base (nothing removed or renamed); dependency check 0 problems, section check 0 findings, elaboration of Suggested.lean with sorry warnings only; automatic checks all passed. Seeded sample: no target lies in the changed or affected text. Two small corrections (one on the changed line, one on untouched text); Lee (Springer) not readable.",
+  "text": "288ec7e1fdf07cb3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "16a3d48a3b3fffcdb611e760798868de97aef68b",
+   "head": "056848adb3ae21a1ae8e0839c1e51cd326c97b60",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "DifferentialGeometry"
+   ],
+   "corrections": true,
+   "onto": "d0c05618541da5dc7b9f952a2f4a1e750670a2e4"
+  }
+ }
+}
