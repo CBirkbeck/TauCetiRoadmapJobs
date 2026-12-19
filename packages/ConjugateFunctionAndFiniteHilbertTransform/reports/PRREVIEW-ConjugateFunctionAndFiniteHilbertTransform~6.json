@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ConjugateFunctionAndFiniteHilbertTransform~6",
+  "head": "9d49247531d7e6fdf759d4cd273d82079605324d",
+  "pr": 7019,
+  "folder": "ConjugateFunctionAndFiniteHilbertTransform",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 2793730; checked: the folder is unchanged since 2793730 (one changed README line against main, the HilbertTransformOnTheLine §1.3 contract entry, re-read against that section on main and recomputed on an instance); the title and description read against the head, including the rows rewritten for GraphDirectedSystemsAndSchiefsTheorem and PCurvature, against the diffs of those folders (15 READMEs, 3 Lean files); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 29 sorry warnings only; automatic checks all passed; seeded sample's King, Grafakos and Pichorides locators not verifiable (paywalled), reported to the human reviewers",
+  "text": "915c776f0f0f2e62",
+  "supplier_gaps": "add"
+ }
+}
