@@ -253131,10 +253131,26 @@
    "reported": "2026-12-19",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/39372#issuecomment-7864665639"
+  },
+  {
+   "kind": "misprint",
+   "source": "HWZ26",
+   "locator": "(16), p. 16",
+   "says": "the sphere average is normalised by the reciprocal of the sphere's area",
+   "should": "carry the further factor n for the density to equal the squared norm of the two-valued form of §5.3",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "HarmonicMapsDictionary",
+   "job": "REV-PKG-HarmonicMapsDictionary~2",
+   "board_pr": 39372,
+   "head": "5d94dd7",
+   "reported": "2026-12-19",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/39372#issuecomment-7866193957"
   }
  ],
- "scanned_to": "2026-12-19T09:30:19Z",
- "updated": "2026-12-19T09:39:38Z",
+ "scanned_to": "2026-12-19T11:31:27Z",
+ "updated": "2026-12-19T11:47:33Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
