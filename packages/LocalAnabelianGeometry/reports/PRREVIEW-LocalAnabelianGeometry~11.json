@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalAnabelianGeometry~11",
+  "head": "feb604a28a6fc376e7b0c53e351f2a713bb8a6af",
+  "pr": 7228,
+  "folder": "LocalAnabelianGeometry",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 17 changed lines since 992c940. Checked: the rewritten first example of Layer 6 and three reference entries; Ishii's note and Hoshi 2013 Rem. 3.3.1 read against the new sentences; 6.4 against Mochizuki 1997 Thm. 4.2; seeded sample 6.3 against Hyeon 2025 Thm. 1.5 (other sampled targets lie in untouched, unaffected text); Hoshi-Nishio 2022 Lem. 2.4 not readable (paywalled), raised as a question and a small correction; previous review had no findings; automatic checks all passed; depcheck 0 problems; Suggested.lean elaborates with ten sorry warnings only and is identical to main's.",
+  "text": "9ffd400925ba5289",
+  "supplier_gaps": "add"
+ }
+}
