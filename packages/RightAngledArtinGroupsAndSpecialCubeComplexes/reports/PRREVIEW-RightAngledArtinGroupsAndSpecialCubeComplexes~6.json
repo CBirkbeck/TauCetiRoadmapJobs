@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RightAngledArtinGroupsAndSpecialCubeComplexes~6",
+  "head": "ceb1aa49046735f1baf1ff1f7591197fbdff42ed",
+  "pr": 7239,
+  "folder": "RightAngledArtinGroupsAndSpecialCubeComplexes",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous R01, C01, C03, N01 repaired; C02 deferred (D01 stands). Seeded sample (0.2, 1.3, 3.1, 3.3, 4.1, 4.2, 4.6, 5.1, 5.2, 5.3, 6.4, 7.1, 7.2, 7.4, 8.1) checked against HW08, Agol 2008, Agol 2013, AGM, Minasyan, Roller, DK18, Charney; Hag08 and Duchamp-Krob not readable. Adversarial table of 35 rows with computed values. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 35 sorry warnings only, one-tactic probe closes none. 11 citations of 4 roadmaps on main resolved. Description agrees with the head.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the line `core = true` has to be added after `topic = \"math.GR\"` in `TauCetiRoadmap/RightAngledArtinGroupsAndSpecialCubeComplexes/metadata.toml`.",
+    "where": "`core = true` in metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-RightAngledArtinGroupsAndSpecialCubeComplexes~4"
+   }
+  ],
+  "text": "301ef3cc644476dc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ceb1aa49046735f1baf1ff1f7591197fbdff42ed",
+   "head": "7e975a22073640481d5d92763af609505142bccc",
+   "findings": 1,
+   "lines": 29,
+   "folders": [
+    "RightAngledArtinGroupsAndSpecialCubeComplexes"
+   ],
+   "corrections": true
+  }
+ }
+}
