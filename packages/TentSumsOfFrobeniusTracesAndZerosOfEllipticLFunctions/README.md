@@ -401,7 +401,12 @@ The bilateral form needs neither `a(1) = 0` nor `h ≤ log 2`: for every `a : �
 every `z` with `LSeriesSummable a (Re z)`, `T_h[a]` has bilateral Laplace transform `K_h(z) · LSeries a z`
 at `z` (Lebesgue measure on `ℝ`), by the same Fubini–Tonelli argument, since
 `∫_ℝ τ_h(d − log n) e^(−zd) dd = n^(−z) K_h(z)` by 3.1 and translation. The one-sided statement above is
-the case in which `T_h[a]` vanishes on `(−∞, 0]` (3.1).
+the case in which `T_h[a]` vanishes on `(−∞, 0]` (3.1). The ramp sum has the same property with `1/z²`
+in place of `K_h(z)`: for every `a : ℕ → ℂ` and every `z` with `Re z > 0` and
+`LSeriesSummable a (Re z)`, `R[a]` has bilateral Laplace transform `LSeries a z / z²` at `z`, because
+`∫_ℝ (x − log n)₊ e^(−zx) dx = n^(−z)/z²` and `Σ_n |a(n)| ∫ (x − log n)₊ e^(−x Re z) dx` equals
+`(Re z)^(−2) Σ_n |a(n)| n^(−Re z)`, which is finite; as `R[a]` vanishes on `(−∞, 0]` (3.1), this is also
+its one-sided transform.
 
 (OAI26RHE display (1.3), p. 7, and the end of the proof of Theorem 11.17, p. 978, for the elliptic and
 symmetric-power weights.)
@@ -437,7 +442,7 @@ transforms agree by 3.2.
   number theorem, so the growth hypothesis holds for `σ₁ = 1/2` and fails for every smaller `σ₁`,
   matching the pole of `−ζ′/ζ(z + 1/2)` at `z = 1/2`.
 
-*Needs:* 3.2; Tau Ceti `TauCeti.differentiableOn_of_hasLaplace_re_gt`; Mathlib `LSeries_analyticOnNhd`,
+*Needs:* 3.1, 3.2; Tau Ceti `TauCeti.differentiableOn_of_hasLaplace_re_gt`; Mathlib `LSeries_analyticOnNhd`,
 `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`.
 
 ### 3.4 The zero criterion
@@ -475,7 +480,8 @@ The zeta weights `±Λ(n)/√n` (3.3, 3.4) and single prime powers (3.1, 3.2).
 
 ### Dependencies
 
-3.1 needs the pinned libraries only; 3.2 needs 3.1; 3.3 needs 3.2; 3.4 needs 3.3. No elliptic input.
+3.1 needs the pinned libraries only; 3.2 needs 3.1, and its third Check uses 1.2; 3.3 needs 3.1 and 3.2;
+3.4 needs 3.3. No elliptic input enters a statement of this layer.
 
 ## Layer 4: zeros of elliptic L-functions from bounded tent sums
 
@@ -560,7 +566,7 @@ Lean: `meromorphicOrderAt_eq_zero_of_integrableOn_tentSum_numberField` states th
   the Checks of 1.2): the hypothesis for the base change follows from the hypotheses for `E` and for
   its twist.
 
-*Needs:* 1.2, 3.4; EllipticCurvePeriodsAndModularParametrizations §§3.2 and 3.3.
+*Needs:* 1.2, 3.4, 4.1; EllipticCurvePeriodsAndModularParametrizations §§3.2 and 3.3.
 
 ### Examples
 
@@ -568,10 +574,10 @@ Lean: `meromorphicOrderAt_eq_zero_of_integrableOn_tentSum_numberField` states th
 
 ### Dependencies
 
-4.1 needs 1.2, 1.3 and 3.1; 4.2 needs 1.2, 2.1, 2.2, 3.4 and 4.1, with
-EllipticCurvePeriodsAndModularParametrizations §3.2 and EllipticCurveModularity Layer R29.6; 4.3 needs
-1.2, 3.4 and EllipticCurvePeriodsAndModularParametrizations §§3.2 and 3.3, and its second Check uses
-EllipticCurveModularity Layer R29.6.
+4.1 needs 1.2, 1.3 and 3.1; 4.2 needs 1.2, 2.1, 2.2, 3.4 and 4.1 (its first Check uses 3.1 and 3.2),
+with EllipticCurvePeriodsAndModularParametrizations §3.2 and EllipticCurveModularity Layer R29.6; 4.3
+needs 1.2, 3.4 and 4.1 (its first Check uses 4.2) and EllipticCurvePeriodsAndModularParametrizations
+§§3.2 and 3.3, and its second Check uses EllipticCurveModularity Layer R29.6.
 
 ## Layer 5: the explicit formula for tent sums and the converse
 
@@ -588,7 +594,8 @@ Let `d` be a Tau Ceti `AnalyticLFunctionData` with `HasDirichletAgreement`. An *
 
 - An Euler sum is unique at every `n ≥ 1` (the coefficients of an absolutely convergent Dirichlet series
   are determined by its values on a half-plane); its value at `0` is never read.
-- On `Re s > 1`, `d.continuedL` agrees with `LSeries d.coeff` (Tau Ceti), so
+- If moreover `d` satisfies `HasMeromorphicContinuation` (it suffices that `d.completed` is
+  meromorphic on `ℂ`), then on `Re s > 1`, `d.continuedL` agrees with `LSeries d.coeff` (Tau Ceti), so
   `−logDeriv d.continuedL (1/2 + z) = LSeries (n ↦ c(n)/√n) z` for `Re z > 1/2`.
 - `riemannZetaData` has the Euler sum `Λ`, the von Mangoldt function.
 
@@ -600,10 +607,19 @@ Lean: `IsEulerSum`.
 
 - For `riemannZetaData`, `T_h[d](x) = Σ Λ(n) n^(−1/2) τ_h(x − log n)`, the weights of the Checks of 3.3;
   the Euler sum `Λ` has `Λ(1) = 0`, as required.
+- The meromorphy in the second bullet is needed: a record with the coefficients of `ζ`, conductor `1`,
+  the real gamma shift `0`, no pole, and completed function `Γ_ℝ(s) ζ(s)` on `Re s > 1` but `exp(conj s)`
+  on `Re s ≤ 1` satisfies `HasDirichletAgreement` and has the Euler sum `Λ`; its completed function is
+  meromorphic at no point of `Re s < 1`, so `d.continuedL = 0` (Tau Ceti), which differs from
+  `LSeries d.coeff = ζ` at `2`.
 
-*Needs:* Tau Ceti `TauCeti.LFunctions.AnalyticLFunctionData`,
+*Needs:* 3.1; Tau Ceti `TauCeti.LFunctions.AnalyticLFunctionData`,
 `TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement`,
-`TauCeti.LFunctions.AnalyticLFunctionData.continuedL`, `TauCeti.LFunctions.riemannZetaData`; Mathlib
+`TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation`,
+`TauCeti.LFunctions.AnalyticLFunctionData.continuedL`,
+`TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement.continuedL_eq_LSeries`,
+`TauCeti.LFunctions.AnalyticLFunctionData.continuedL_of_not_meromorphic`,
+`TauCeti.LFunctions.riemannZetaData`; Mathlib
 `LSeries`, `LSeriesSummable`, `ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div`.
 
 ### 5.2 The explicit formula for tent sums
@@ -710,7 +726,7 @@ hypothesis on the zeros and gives the tent form of 5.2 through the second differ
   and the centre term of 5.2 is `−(r₀ + 1) h²`; with `r₀` in the bound, `|T_h[d](x) + r₀ h²|` would be
   at least `h²` minus a constant, unbounded in the width.
 
-*Needs:* 3.4, 5.1, 5.2; RiemannHypothesisStatementsAndConsequences §9.3; Tau Ceti
+*Needs:* 3.1, 3.4, 5.1, 5.2; RiemannHypothesisStatementsAndConsequences §9.3; Tau Ceti
 `TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation`,
 `TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.generalizedRiemannHypothesis_iff_zeroFreeRightOf_continuedL_of_shifts`,
 `TauCeti.LFunctions.riemannZetaData_generalizedRiemannHypothesis_iff`.
@@ -747,7 +763,7 @@ divisor `0`. Prove:
   `w` of `d_E.continuedL` with `w − 1/2 = −(k + 1)`: in 5.2 they contribute `−K_h(−n) e^(−nx)` for
   `n ≥ 1`, the poles of `ψ(1 + z)` in `−L′/L(E, 1 + z)`.
 
-*Needs:* 1.2, 2.1, 2.2, 2.3, 5.1; RiemannHypothesisStatementsAndConsequences §9.2; LFunctions Layer 0;
+*Needs:* 1.2, 2.1, 2.2, 2.3, 4.1, 5.1, 5.3; RiemannHypothesisStatementsAndConsequences §9.2; LFunctions Layer 0;
 Mathlib `meromorphicOrderAt_comp_add_const_eq_meromorphicOrderAt`; Tau Ceti
 `TauCeti.LFunctions.AnalyticLFunctionData`, `TauCeti.LFunctions.NormalizationTranslation`,
 `CuspForm.frickeCompletedL`.
@@ -780,7 +796,7 @@ Lean: `tfae_ellipticRiemannHypothesis_tentSum` is the equivalence, and
 - `Σ_u m_u/u² < ∞` because the completion has order at most one, so the zero series is bounded by
   `8 Σ_u m_u/u²`; the gamma series is bounded by `Σ_n 1/n² = π²/6` on `x ≥ h`.
 
-*Needs:* 2.2, 4.1, 4.2, 5.2, 5.3, 5.4; EllipticCurveModularity Layer R29.6.
+*Needs:* 2.2, 3.1, 4.1, 4.2, 5.2, 5.3, 5.4; EllipticCurveModularity Layer R29.6.
 
 ### 5.6 The ramp sum of a record
 
@@ -799,7 +815,7 @@ expansion of `logDeriv d.completed` at `1/2`; under `HasFunctionalEquation`, `A�
 and `A₀ = 0` when `d` is its own dual and `d.completed` is real on the real axis. Under (i) of 5.3 and
 the shift hypothesis there, `|B(x)| ≤ 2 Σ_(w ≠ 1/2) ord_w/|w − 1/2|²` on `[0, ∞)`.
 
-Route: the ramp sum has bilateral Laplace transform `D(z)/z²` on `Re z > 1/2`, with
+Route: the ramp sum has bilateral Laplace transform `D(z)/z²` on `Re z > 1/2` (3.2 and 5.1), with
 `D(z) = −logDeriv d.continuedL (1/2 + z)`. The Hadamard expansion of 5.2, taken about the centre after
 removing the factor `(s − 1/2)^r`, writes `D(z) = −r/z + κ − Σ_(w ≠ 1/2) ord_w (1/(z − u) + 1/u)` with
 `u = w − 1/2`; and `(1/(z − u) + 1/u)/z² = 1/(u z (z − u))` is the bilateral transform of
@@ -819,7 +835,7 @@ Section I.2, pp. 212–215.)
   trivial zero `w = 1/2 − n` contributes `−(1 − e^(−nx))/n²`.
 - At `x = 0` both sides vanish: `R(0) = 0` (3.1), and `B(0) = 0` termwise.
 
-*Needs:* 5.1, 5.2, 5.3; Tau Ceti `TauCeti.OrderLE.logDeriv_eq_add_tsum`,
+*Needs:* 3.1, 3.2, 5.1, 5.2, 5.3; Tau Ceti `TauCeti.OrderLE.logDeriv_eq_add_tsum`,
 `TauCeti.LFunctions.AnalyticLFunctionData.gammaFactor`; Mathlib `Complex.digamma`.
 
 ### 5.7 The weighted count for elliptic curves
@@ -849,7 +865,7 @@ Section II, pp. 215–216.)
 - A zero at `s = 1` contributes `x²/2`; a pair `1 ± iu` contributes `2(1 − cos ux)/u² ∈ [0, 4/u²]`.
 - `B(0) = 0`, as the left side vanishes for `x < log 2`.
 
-*Needs:* 2.2, 5.4, 5.6; Mathlib `Complex.digamma_one`.
+*Needs:* 1.2, 2.1, 2.2, 3.1, 5.4, 5.6; Mathlib `Complex.digamma_one`.
 
 ### Examples
 
@@ -857,12 +873,13 @@ Section II, pp. 215–216.)
 
 ### Dependencies
 
-5.1 needs Tau Ceti's records. 5.2 needs 3.1, 3.2 and 5.1. 5.3 needs 3.4, 5.1, 5.2 and
-RiemannHypothesisStatementsAndConsequences §9.3. 5.4 needs 1.2, 2.1–2.3, 5.1,
-RiemannHypothesisStatementsAndConsequences §9.2 and LFunctions Layer 0, and the first Check of 5.4 uses
-ZerosOfLFunctions §2.4. 5.5 needs 2.2, 4.1, 4.2, 5.2–5.4 and EllipticCurveModularity Layer R29.6, and
-the first Check of 5.5 uses EllipticCurvePeriodsAndModularParametrizations §3.4. 5.6 needs 5.1–5.3. 5.7
-needs 2.2, 5.4 and 5.6.
+5.1 needs 3.1 and Tau Ceti's records (its first Check uses 3.3). 5.2 needs 3.1, 3.2 and 5.1. 5.3 needs
+3.1, 3.4, 5.1, 5.2 and RiemannHypothesisStatementsAndConsequences §9.3. 5.4 needs 1.2, 2.1–2.3, 4.1, 5.1
+and 5.3 (its second Check uses 5.2), RiemannHypothesisStatementsAndConsequences §9.2 and LFunctions
+Layer 0, and the first Check of 5.4 uses ZerosOfLFunctions §2.4. 5.5 needs 2.2, 3.1, 4.1, 4.2, 5.2–5.4
+and EllipticCurveModularity Layer R29.6, and the first Check of 5.5 uses
+EllipticCurvePeriodsAndModularParametrizations §3.4. 5.6 needs 3.1, 3.2 and 5.1–5.3. 5.7 needs 1.2,
+2.1, 2.2, 3.1, 5.4 and 5.6.
 
 ## Layer 6: symmetric powers
 
@@ -960,7 +977,7 @@ functional equation of the quotient.)
   `Λ_0(s − 2)` with its poles at `s = 2, 3`; at `m = 2` the middle summand is the quadratic character of
   `ℚ(i)` and there is no pole.
 
-*Needs:* 6.1; ModularityAndLanglandsExtensions §4.17; Tau Ceti
+*Needs:* 5.1, 6.1; ModularityAndLanglandsExtensions §4.17; Tau Ceti
 `TauCeti.LFunctions.AnalyticLFunctionData`; Mathlib `completedRiemannZeta`.
 
 ### 6.3 Zeros of symmetric power L-functions from bounded tent sums
@@ -990,7 +1007,7 @@ Route: 5.3 (v) ⇒ (i) for the record `d_m` of 6.2.
 - The poles: for `y² = x³ − x` and `m = 4`, `Λ(Sym^4 E, s)` has simple poles at `2` and `3` (6.2), while for
   a curve without complex multiplication `e_4 = 0` and `Λ(Sym^4 E, s)` is entire.
 
-*Needs:* 5.3, 6.1, 6.2; RiemannHypothesisStatementsAndConsequences §9.3;
+*Needs:* 3.1, 4.1, 5.3, 6.1, 6.2; RiemannHypothesisStatementsAndConsequences §9.3;
 GeneralizedRiemannHypothesisFromWindowBounds §5.2; Tau Ceti
 `TauCeti.meromorphicOrderAt_completedRiemannZeta_one`; Mathlib `completedRiemannZeta_one_sub`.
 
@@ -1003,8 +1020,8 @@ GeneralizedRiemannHypothesisFromWindowBounds §5.2; Tau Ceti
 
 6.1 needs 1.3, ModularityAndLanglandsExtensions §4.17, EllipticCurves §§1.12, 4.1 and 4.3,
 EllipticCurves Layer 3, ArithmeticGaloisRepresentations §§2.4, 6.1 and 6.3 and PadicHodgeTheory §9.3.
-6.2 needs 6.1 and
-ModularityAndLanglandsExtensions §4.17. 6.3 needs 5.3, 6.1, 6.2,
+6.2 needs 5.1 and 6.1 (its second Check uses 2.1 and 5.4) and
+ModularityAndLanglandsExtensions §4.17. 6.3 needs 3.1, 4.1, 5.3, 6.1 and 6.2 (its first Check uses 4.2),
 RiemannHypothesisStatementsAndConsequences §9.3 and GeneralizedRiemannHypothesisFromWindowBounds §5.2.
 
 ## Downstream consumers
@@ -1034,10 +1051,13 @@ explicit formula for Dedekind zeta functions with smooth compactly supported tes
 AnalyticNumberTheoryPartI §1.8 (Weil's explicit formula in Mestre's formalism, for a pair of functions
 with gamma factors, Euler products of fixed degree and a functional equation, and admissible test
 functions). A shifted tent `y ↦ τ_h(x − y)` is admissible there, so for a record with a functional
-equation the formula of 5.2 is an instance of AnalyticNumberTheoryPartI §1.8 with the gamma terms
-written as integrals; 5.2 differs in assuming no functional equation, in using an Euler sum in place of an Euler product of fixed
-degree, in writing the trivial zeros out as zeros of the continued L-function, and in being stated on
-Tau Ceti's L-function records.
+equation that also meets the other hypotheses of AnalyticNumberTheoryPartI §1.8 (finitely many poles,
+boundedness in vertical strips away from them, an Euler product of fixed degree with `|α_i(p)| ≤ p^c`,
+and gamma shifts of non-negative real part), the formula of 5.2 is an instance of that section with the
+gamma terms written as integrals; 5.2 differs in assuming no functional equation, in using an Euler sum
+in place of an Euler product of fixed degree, in allowing gamma shifts of any real part, in asking order
+at most one in place of boundedness in vertical strips, in writing the trivial zeros out as zeros of
+the continued L-function, and in being stated on Tau Ceti's L-function records.
 
 Stated by other roadmaps or already in the library, and used above:
 
@@ -1089,11 +1109,11 @@ the zeros read as meromorphic orders of `Λ`.
 Not planned in any roadmap: the derivation of the tent hypothesis. The manuscript OAI26RHE asserts the
 tent hypothesis for every `E` and for every symmetric power (display (1.2), p. 4; the proof of
 Theorem 11.17 with display (11.12), pp. 976–977), from the extended Riemann hypothesis for number fields
-(RiemannHypothesisStatementsAndConsequences §9.5, entering at its Lemma 3.20, p. 121), equidistribution
-of the Frobenius classes of `E` (SatoTateGroups §§10.6–10.7, entering at its Proposition 9.40, p. 923),
-and further results its chapters 2–11 cite, among them statements of earlier manuscripts of the same
-collection (its paragraph on inputs, p. 15), through its Lemma 11.11 (p. 970) and Lemma 11.15 with
-(11.11) (p. 974). By 5.5 a proof of the tent hypothesis for `E` is a proof of
+(RiemannHypothesisStatementsAndConsequences §9.5, entering at Lemma 3.20 of OAI26RHE, p. 121),
+equidistribution of the Frobenius classes of `E` (SatoTateGroups §§10.6–10.7, entering at
+Proposition 9.40 of OAI26RHE, p. 923), and further results that chapters 2–11 of OAI26RHE cite, among
+them statements of earlier manuscripts of the same collection (the paragraph of OAI26RHE on inputs,
+p. 15), through Lemma 11.11 (p. 970) and Lemma 11.15 with (11.11) (p. 974) of OAI26RHE. By 5.5 a proof of the tent hypothesis for `E` is a proof of
 the Riemann hypothesis for `L(E, s)`; this roadmap states both directions of that equivalence and proves
 neither side. The rank side of the same manuscript (its Theorems 11.4 and 12.3, and the modularity
 statement and prime counts of the accompanying formal library) belongs to the analytic rank and is not
@@ -1160,6 +1180,8 @@ stated here.
   `Data/Normalization.lean`: `TauCeti.LFunctions.NormalizationTranslation`; used in Layers 5 and 6.
 - `TauCeti/NumberTheory/LFunctions/Continued/Basic.lean` and `PoleCleared.lean`:
   `TauCeti.LFunctions.AnalyticLFunctionData.continuedL`,
+  `TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement.continuedL_eq_LSeries` (which asks
+  that `d.completed` be meromorphic), `TauCeti.LFunctions.AnalyticLFunctionData.continuedL_of_not_meromorphic`,
   `TauCeti.LFunctions.AnalyticLFunctionData.meromorphicOrderAt_continuedL`,
   `TauCeti.LFunctions.AnalyticLFunctionData.orderLE_poleClearedContinuedL`; used in 5.1–5.3.
 - `TauCeti/NumberTheory/LFunctions/Zeros/Completion/Basic.lean` and `GeneralizedRiemannHypothesis.lean`:
