@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TopologicalManifolds~4",
+  "head": "4c91697ddc3473901fdc5a07b72d17171aa13bcb",
+  "pr": 7231,
+  "folder": "TopologicalManifolds",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Previous findings R01-R04 repaired. Sample: sections 2.2, 3.2, 3.3, 3.4, 3.5, 4.3, 5.4, 6.1, 6.3, 6.4, 7.4, 7.5, 8.3, 9.1, 9.3, with FNOP locators checked against the cached text; Kirby-Siebenmann, Kirby 1969 and Edwards-Kirby 1971 not readable legally. 81 supplier citation groups resolved at the suppliers' heads; one cites a Check for the stems pi_5 and pi_6 (R02). Dependency check: 52 roadmaps, 187 edges, 0 problems; open suppliers outside the merge order checked by hand for cycles. Section check: 85 unresolved lines, all for suppliers that are open pull requests, 0 with their READMEs present (set aside). Sign check: 0 problems. Suggested.lean elaborates with ten sorry warnings only; 14 signatures compared with the README.",
+  "text": "b968426e24024bbc",
+  "supplier_gaps": "add"
+ }
+}
