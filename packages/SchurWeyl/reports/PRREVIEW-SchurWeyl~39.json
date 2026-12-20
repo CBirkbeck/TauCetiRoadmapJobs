@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchurWeyl~39",
+  "head": "4687d8c09ae4bd9bab95a33f4c0de883ab915472",
+  "pr": 7178,
+  "folder": "RepresentationTheory/SchurWeyl",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 497 changed lines since cdc0e2a. The previous review's one small correction (§9.4 and Suggested.lean restating Tau Ceti's harmonic tensors and shape spaces) is repaired; 15 library declarations opened at the pin; the three §9.4 theorems and the §9.4 Checks recomputed on small cases; Suggested.lean elaborates with 54 sorry warnings and no error; dependency check 0 problems, section check 0 findings; record comparison with the merge base keeps every layer and item; seeded sample checked where it falls in the change (§§9.2-9.4); Goodman-Wallach, Weyl, Rui and Brauer not readable.",
+  "text": "ca72f9c5c054898a",
+  "supplier_gaps": "add"
+ }
+}
