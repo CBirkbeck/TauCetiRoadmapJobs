@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TransitiveModelsAndAbsoluteness~4",
+  "head": "4cd81a70b1add1d29f73bae7dd800a5cc8420457",
+  "pr": 7280,
+  "folder": "TransitiveModelsAndAbsoluteness",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 55 changed lines since 7bd4391. Folder unchanged since the previously reviewed head. Every changed passage (Conventions, 0.2, 0.4, Layer 0 Dependencies, 1.3 and its Check, 2.2, 2.4, 3.2 Check, 5.1, 5.2, Scope) recomputed and checked against the pinned Tau Ceti and Mathlib declarations; adversarial table of 15 rows with values. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 34 sorry warnings only. Sampled targets in changed text (0.2, 0.4, 1.3, 5.1, 5.2) checked mathematically; no source locator could be checked (Jech, Kanamori, Kanamori-Magidor, Schindler paywalled at Springer). Description checked against the head: one paragraph describes a change to MeasurableCardinalsAndUltrapowers/Suggested.lean that the head does not contain (small correction).",
+  "text": "2fa242029b5ccfa0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4cd81a70b1add1d29f73bae7dd800a5cc8420457",
+   "head": "aadf15daf0b13099f3da11a48e675af82ced65cd",
+   "findings": 3,
+   "lines": 27,
+   "folders": [
+    "TransitiveModelsAndAbsoluteness"
+   ],
+   "corrections": true,
+   "onto": "c641a27d7d6e3507f88d1c9abc3a09ad6e03936d"
+  }
+ }
+}
