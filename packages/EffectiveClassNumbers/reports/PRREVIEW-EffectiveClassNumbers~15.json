@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EffectiveClassNumbers~15",
+  "head": "7bbc75aa0602f1afec858cf677789209ca83afb9",
+  "pr": 4629,
+  "folder": "EffectiveClassNumbers",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since d6ad8f0. Checked: the folder is unchanged since d6ad8f0 and differs from the merge base 05dde72 in three citation lines; the pull request's title and description read against this head (merge base, merge date, 91 changed READMEs, section counts of EllipticCurveModularity R29.1/R29.3 and EllipticCurves Layer 3; no contradiction, nothing unstated for this folder); the three changed supplier citations resolved at this head; supplier changes since d6ad8f0 in EllipticCurveModularity do not touch what is cited; Hasse bound, coefficient bound and divisor bound of the 2.6 tail bound computed on the rank-three curve; automatic checks all pass, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only. No seeded target lies in a changed passage. The three format notes of the previous report are carried over.",
+  "text": "47f838eda4c1430d",
+  "supplier_gaps": "add"
+ }
+}
