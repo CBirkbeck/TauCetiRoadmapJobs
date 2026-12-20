@@ -1,0 +1,1229 @@
+{
+ "roadmap": "LatticeSystemsAtAPlaceAndIntegralStructures",
+ "title": "Lattice systems at a place and integral structures",
+ "parent": null,
+ "summary": "Lattice systems at a place (complete strict calculi with a base lattice and an integer action π^s by exact maps, normalised by val((π^s o)^ι) = −s·#ι), with the full-lattice systems of every discrete valuation ring; balls, windows, numbers of conditions and symmetries; depth shifts, rays, limit rays with their universal property and growth rates; the module of rays as a dimension module with dimension as a growth rate; integral structures, the truncated index and the index in [0, ∞], with bounds for conditions on images, kernels and composites; and, over a discrete valuation ring, rays as the subspaces over the completion and the integral structures of saturated lattices.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Lattice systems at a place",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "CalculusData.IsLatticeSystemAtPlace",
+     "statement": "A lattice system at a place over R: a strict calculus P over R (lattices, log volume val) with (A1) completeness in every arity, (A2) a base lattice o of arity one, (A3) exact maps π^s (s ∈ ℤ) with π⁰ = id and π^(s+s′) = π^s∘π^(s′), (A4) π¹o ≤ o, (A5) val((π^s o)^ι) = −s·#ι for every s and every arity. Then (a) each π^s is an injective isometry commuting with both operations, ⊔, ⊓, products, boxes and powers, and val(π^s X) = val X − s·#ι; (b) no nonempty arity has a least or a greatest lattice.",
+     "hypotheses": [
+      "R a commutative ring",
+      "P a strict calculus over R",
+      "(A1)–(A5)"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/Basic.lean: structure PlaceModule, twist_add, val_twist"
+     },
+     "prerequisites": [
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.3"
+     ],
+     "api": [
+      {
+       "name": "value_pi",
+       "role": "evaluation",
+       "statement": "val(π^s X) = val X − s·#ι"
+      },
+      {
+       "name": "pi_pow",
+       "role": "functoriality",
+       "statement": "π^s(U^ι) = (π^s U)^ι; π^s commutes with tA + B, A ∩ t⁻¹B, ⊔, ⊓"
+      },
+      {
+       "name": "not_isLeast",
+       "role": "structure",
+       "statement": "no least and no greatest lattice in a nonempty arity"
+      }
+     ],
+     "tests": [
+      {
+       "name": "direction of π",
+       "kind": "computation",
+       "statement": "P(K, O), d = 1: π¹o = ϖO ≤ O, val(ϖO) = −1; π^s = ϖ^(−s) breaks (A4)."
+      },
+      {
+       "name": "unit of log volume",
+       "kind": "non-example",
+       "statement": "2·val keeps a strict calculus with exact π^s but val(ϖO) = −2 breaks (A5)."
+      },
+      {
+       "name": "(A5) in every arity",
+       "kind": "non-example",
+       "statement": "val + c_ι with c_ι = 0 for #ι ≤ 1, 1 otherwise: (A5) holds in arity one, fails in arity two at s = 0 (val(o²) = 1)."
+      },
+      {
+       "name": "zero ring",
+       "kind": "degenerate",
+       "statement": "A strict calculus over the zero ring has one object per arity, so π¹o = o contradicts val(π¹o) = −1."
+      },
+      {
+       "name": "real flows",
+       "kind": "compatibility",
+       "statement": "A lattice system of LatticeSystemsWithRealScalingAndPlaces §3.1 at integer times (π^s = shift_(−s), val = ind) is a lattice system at a place; the converse fails since such systems have log volumes r for every real r in arity one, while ℤ₂ has log volumes in ℤ."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "construction",
+     "name": "fullLatticeCalculus",
+     "statement": "For a discrete valuation ring O with fraction field K and uniformiser ϖ, a K-vector space V of dimension d ≥ 1 and a full O-lattice o ⊆ V: P(V, o) has the full O-lattices of V^ι as objects, hom(A, B) = {t over O : tA ⊆ B}, the submodule operations, val A = idx(A, o^ι)/d (Tau Ceti lengthIndex), base o and π^s = ϖ^s. (a) The operations keep full lattices and P(V, o) is a lattice system at a place over O with log volumes in (1/d)ℤ and balls ϖ^φ·o^ι. (b) For d = 1, V = K, o = O it is the lattice calculus of the Conventions of DimensionModulesAndDefinableSubspaces.",
+     "hypotheses": [
+      "O a discrete valuation ring, K its fraction field, ϖ a uniformiser",
+      "V a K-vector space of finite dimension d ≥ 1",
+      "o a full O-lattice of V"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/Basic.lean, module docstring (the model ℚ_p with val = log_p [S : o^ι]); no source states (a)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §4.1",
+      "mathlib:Submodule.IsFullLattice",
+      "mathlib:Submodule.IsFullLattice.of_le_of_fg",
+      "mathlib:Submodule.IsFullLattice.smul",
+      "mathlib:LinearMap.quotKerEquivRange",
+      "mathlib:Ring.ordFrac_irreducible",
+      "tauceti:Submodule.lengthIndex",
+      "tauceti:Submodule.lengthIndex_of_le",
+      "tauceti:Submodule.lengthIndex_add_lengthIndex",
+      "tauceti:Submodule.lengthIndex_mono_left",
+      "tauceti:Submodule.lengthIndex_map",
+      "tauceti:Submodule.lengthIndex_smul_right_self",
+      "tauceti:Submodule.neg_lengthIndex",
+      "tauceti:Submodule.IsLattice.exists_ne_zero_forall_smul_mem"
+     ],
+     "api": [
+      {
+       "name": "isLatticeSystemAtPlace_fullLatticeCalculus",
+       "role": "headline",
+       "statement": "P(V, o) is a lattice system at a place over O"
+      },
+      {
+       "name": "value_mem_inv_d_zmultiples",
+       "role": "evaluation",
+       "statement": "log volumes lie in (1/d)ℤ"
+      },
+      {
+       "name": "ball_eq_smul",
+       "role": "evaluation",
+       "statement": "B_φ(ι) = ϖ^φ·o^ι"
+      }
+     ],
+     "tests": [
+      {
+       "name": "values",
+       "kind": "computation",
+       "statement": "val(ϖ^a O) = −a; O(ϖ,ϖ) + ϖ³O² has val −4; for d = 2, val(O ⊕ ϖO) = −1/2."
+      },
+      {
+       "name": "factor 1/d",
+       "kind": "non-example",
+       "statement": "Without /d, val(ϖO²) = −2 for d = 2 and (A5) fails."
+      },
+      {
+       "name": "infinite residue field",
+       "kind": "characterisation",
+       "statement": "O = k[[x]], k infinite: infinitely many lattices between B_1 and B_0 in arity two, log volumes −2, −1, 0; cardinality-based log volumes would not exist."
+      },
+      {
+       "name": "2-adic counts",
+       "kind": "computation",
+       "statement": "ℤ₂, d = 1: 5 lattices between B_4 and B_0 in arity one, 83 in arity two; 37 between B_3 and B_0 in arity two."
+      },
+      {
+       "name": "ℤ-lattices",
+       "kind": "non-example",
+       "statement": "Full ℤ-lattices of ℚ^ι with π = p satisfy (A1)–(A5) over ℤ; their rays are those of ℤ_(p): the axioms do not force locality."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "IsLatticeSystemAtPlace.value_ballObject",
+     "statement": "Balls B_φ(ι) = (π^φ o)^ι: (a) val B_φ = −φ·#ι, π^s B_φ = B_(s+φ), φ ↦ B_φ antitone, B_φ(ι) the box of copies of B_φ(1), B_φ(ι ⊔ κ) = B_φ(ι) ⊕ B_φ(κ), B_n(ι) ≤ ∏ B_(d_i)(1) for d_i ≤ n; (b) every matrix maps X ≤ B_φ(ι) into Y ≥ B_φ(κ); (c) B_φ(κ) ≤ T ⇒ g(S ⊔ B_φ) + T = gS + T; (d) (B_φ ⊓ X) ∩ g⁻¹(B_φ ⊓ Y) = B_φ ⊓ (X ∩ g⁻¹Y), and B_φ ≤ X, Y ⇒ B_φ ≤ X ∩ g⁻¹Y; (e) B_0 ⊓ π^(−s)X = π^(−s)(X ⊓ B_s) and val(B_0 ⊓ π^(−s)X) = val X − val(X ⊔ B_s).",
+     "hypotheses": [
+      "P a lattice system at a place over R",
+      "φ, s ∈ ℤ",
+      "g a matrix over R"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/Basic.lean: ball, val_ball, twist_ball, ball_antitone, ball_eq_box, ball_le_box, mem_hom_of_le_ball, sup_ball_mapSup, ball_inf_infComap, ball_le_infComap, val_ball_inf_twist"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.4",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §4.1"
+     ],
+     "api": [
+      {
+       "name": "ballObject_antitone",
+       "role": "monotonicity",
+       "statement": "φ ≤ φ′ ⇒ B_φ′ ≤ B_φ"
+      },
+      {
+       "name": "mem_homSet_of_le_ball",
+       "role": "characterisation",
+       "statement": "X ≤ B_φ(ι), B_φ(κ) ≤ Y ⇒ every matrix lies in hom(X, Y)"
+      },
+      {
+       "name": "value_unshift",
+       "role": "evaluation",
+       "statement": "val(B_0 ⊓ π^(−s)X) = val X − val(X ⊔ B_s)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "(e) in the model",
+       "kind": "computation",
+       "statement": "X = ϖ²O: s = 1 gives ϖO (val −1 = −2 − (−1)); s = 3 gives O (val 0 = −2 − (−2))."
+      },
+      {
+       "name": "hypothesis of (c)",
+       "kind": "non-example",
+       "statement": "S = ϖ²O, φ = 0, T = ϖO, g = 1: left O, right ϖO."
+      },
+      {
+       "name": "balls for d = 2",
+       "kind": "computation",
+       "statement": "B_φ(1) = ϖ^φO² has val −φ, not −2φ."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "IsLatticeSystemAtPlace.IsSymmetry",
+     "statement": "A symmetry is an exact map g : P → P with g(o) = o and g∘π^s = π^s∘g. (a) Symmetries form a submonoid of the exact maps P → P; (b) a symmetry fixes balls and keeps val.",
+     "hypotheses": [
+      "P a lattice system at a place"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/Basic.lean: symmetries, app_twist, app_ball, val_app"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.3"
+     ],
+     "api": [
+      {
+       "name": "isSymmetry_comp",
+       "role": "structure",
+       "statement": "symmetries are closed under composition and contain the identity"
+      },
+      {
+       "name": "IsSymmetry.value_apply",
+       "role": "evaluation",
+       "statement": "val(gX) = val X"
+      },
+      {
+       "name": "IsSymmetry.apply_ballObject",
+       "role": "evaluation",
+       "statement": "g(B_φ) = B_φ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "automorphisms of V",
+       "kind": "compatibility",
+       "statement": "h ∈ GL(V) with h(o) = o, acting coordinatewise, is a symmetry of P(V, o)."
+      },
+      {
+       "name": "g(o) = o needed",
+       "kind": "non-example",
+       "statement": "diag(ϖ, 1) on K² is exact, commutes with π^s, but h(o) has val −1/2: not a symmetry; π¹ is not one either."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Windows and numbers of conditions",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "IsLatticeSystemAtPlace.window",
+     "statement": "win_(s,n)(X) = (B_0 ⊓ π^(−s)X) ⊔ B_n for s, n ∈ ℕ. (a) = B_0 ⊓ π^(−s)(X ⊔ B_(s+n)), and B_n ≤ win ≤ B_0; (b) win_(s,n)(B_φ) = B_(min(max(0, φ − s), n)); (c) lax along id_R, monotone, continuous; (d) val win_(s,n)(X) = val(X ⊔ B_(s+n)) − val(X ⊔ B_s); (e) B_n ≤ X ≤ B_0 ⇒ Σ_(j<n) val win_(j,1)(X) = val X; (f) win_(s,n)∘win_(k,m) = win_(k+s,n) for s + n ≤ m; (g) symmetries commute with windows.",
+     "hypotheses": [
+      "P a lattice system at a place",
+      "s, n ∈ ℕ"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/Basic.lean: layer, layer_eq, layer_ball, layer_mem_Icc, isLax_layer, continuous_layer, val_layer, sum_val_layer, layer_layer, app_layer"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:1.4",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.3"
+     ],
+     "api": [
+      {
+       "name": "window_eq",
+       "role": "characterisation",
+       "statement": "win_(s,n)(X) = B_0 ⊓ π^(−s)(X ⊔ B_(s+n))"
+      },
+      {
+       "name": "window_ballObject",
+       "role": "evaluation",
+       "statement": "win_(s,n)(B_φ) = B_(min(max(0, φ−s), n))"
+      },
+      {
+       "name": "isLax_window",
+       "role": "functoriality",
+       "statement": "windows are lax along id_R"
+      },
+      {
+       "name": "value_window",
+       "role": "evaluation",
+       "statement": "val win_(s,n)(X) = val(X ⊔ B_(s+n)) − val(X ⊔ B_s)"
+      },
+      {
+       "name": "sum_value_window",
+       "role": "evaluation",
+       "statement": "telescoping sum for B_n ≤ X ≤ B_0"
+      },
+      {
+       "name": "window_window",
+       "role": "composition",
+       "statement": "win_(s,n)∘win_(k,m) = win_(k+s,n) when s + n ≤ m"
+      }
+     ],
+     "tests": [
+      {
+       "name": "saturation",
+       "kind": "computation",
+       "statement": "win_(1,2)(O(ϖ,ϖ) + ϖ³O²) = O(1,1) + ϖ²O², val −2 = −4 − (−2)."
+      },
+      {
+       "name": "(b) with numbers",
+       "kind": "computation",
+       "statement": "s = 2, n = 3: φ = 4 → B_2, φ = 1 → B_0, φ = 9 → B_3."
+      },
+      {
+       "name": "s + n ≤ m needed",
+       "kind": "non-example",
+       "statement": "k = 0, m = 1, s = n = 1, X = B_2: left B_0, right B_1."
+      },
+      {
+       "name": "bounds needed in (e)",
+       "kind": "non-example",
+       "statement": "X = ϖ⁻¹O, n = 1: win_(0,1)(X) = O of val 0, val X = 1."
+      },
+      {
+       "name": "2-adic telescoping",
+       "kind": "computation",
+       "statement": "ℤ₂, d = 1: (e) holds for all 83 lattices of arity two between B_4 and B_0."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "CalculusData.conditionCount",
+     "statement": "In a strict calculus, cond(X; u, D) = val(uX + D) − val D. (a) cond = val X − val(X ∩ u⁻¹D) = rel(X, X ∩ u⁻¹D) ≥ 0, the first equality in every submodule calculus; (b) u ∈ hom(Y′, D) ⇒ u(tY + Y′) + D = (ut)Y + D; (c) chain rule X ∩ [p; u]⁻¹(E ⊕ D) = (X ∩ p⁻¹E) ∩ u⁻¹D and cond(X; [p; u], E ⊕ D) = cond(X; p, E) + cond(X ∩ p⁻¹E; u, D); (d) X ≤ X′ ⇒ 0 ≤ cond(X′; u, D) − cond(X; u, D) ≤ val X′ − val X.",
+     "hypotheses": [
+      "C a strict calculus over R"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/Basic.lean: Sub.conditions, conditions_eq, infComap_fromRows, conditions_fromRows, mapSup_mapSup, conditions_sub_mem_Icc (namespace ValuedModule.Sub)"
+     },
+     "prerequisites": [
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.4",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §4.1"
+     ],
+     "api": [
+      {
+       "name": "conditionCount_eq",
+       "role": "characterisation",
+       "statement": "cond(X; u, D) = val X − val(X ∩ u⁻¹D)"
+      },
+      {
+       "name": "relImage_relImage_of_mem_homSet",
+       "role": "identity",
+       "statement": "u(tY + Y′) + D = (ut)Y + D when u ∈ hom(Y′, D)"
+      },
+      {
+       "name": "conditionCount_fromRows",
+       "role": "chain rule",
+       "statement": "cond(X; [p; u], E ⊕ D) = cond(X; p, E) + cond(X ∩ p⁻¹E; u, D)"
+      },
+      {
+       "name": "conditionCount_sub_mem_Icc",
+       "role": "monotonicity",
+       "statement": "0 ≤ cond(X′) − cond(X) ≤ val X′ − val X for X ≤ X′"
+      }
+     ],
+     "tests": [
+      {
+       "name": "congruence on the line",
+       "kind": "computation",
+       "statement": "cond(O; (a), ϖ^e O) = e − min(v(a), e), and 0 for a = 0."
+      },
+      {
+       "name": "chain rule",
+       "kind": "computation",
+       "statement": "X = O², p = (1 0), E = ϖO, u = (0 1), D = ϖ²O: 3 = 1 + 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Depth shifts and rays",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "IsLatticeSystemAtPlace.IsRaySeq",
+     "statement": "Depth shift (D_q X)_n = win_(k,n)(X_(k+n+l)) for q = (k, l) ∈ ℕ²; a ray is a sequence fixed by every D_q. (a) D_q∘D_q′ = D_(q+q′), D_q monotone, continuous, lax depthwise; (b) (B_n)_n and (B_0)_n are rays; (c) for a ray: win_(s,n)(A_m) = A_n for s + n ≤ m, B_n ≤ A_n ≤ B_0, A_m ⊔ B_n = A_n (n ≤ m), B_0 ⊓ π^(−s)A_(s+n) = A_n, val A_n = n·val A_1; (d) limits of sequences whose shifts converge to the same limit are rays; (e) symmetries map rays to rays.",
+     "hypotheses": [
+      "P a lattice system at a place",
+      "sequences of lattices of one arity, ordered and topologised depth by depth"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/Ray.lean: depthShift, depthShift_depthShift, depthShift_mono, continuous_depthShift, IsRay, isRay_of_tendsto, isRay_ball, isRay_const, IsRay.layer_eq, IsRay.mem_Icc, IsRay.sup_ball, IsRay.ball_inf_twist, IsRay.val_eq"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:2.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §4.1",
+      "mathlib:tendsto_pi_nhds",
+      "mathlib:continuous_pi",
+      "mathlib:tendsto_nhds_unique"
+     ],
+     "api": [
+      {
+       "name": "shiftDepth_shiftDepth",
+       "role": "composition",
+       "statement": "D_q∘D_q′ = D_(q+q′)"
+      },
+      {
+       "name": "isRaySeq_balls",
+       "role": "example",
+       "statement": "the sequence of balls is a ray"
+      },
+      {
+       "name": "IsRaySeq.value_eq",
+       "role": "evaluation",
+       "statement": "val A_n = n·val A_1"
+      },
+      {
+       "name": "IsRaySeq.sup_ball",
+       "role": "characterisation",
+       "statement": "A_m ⊔ B_n = A_n for n ≤ m"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rays of lines",
+       "kind": "computation",
+       "statement": "Ov + ϖ^nO² is a ray of val −n for primitive v; for v = (ϖ, ϖ), D_(1,0) gives O(1,1) + ϖO² at depth 1."
+      },
+      {
+       "name": "saturation and lifting",
+       "kind": "computation",
+       "statement": "t = ϖ^a: images moved to O by D_(k,l), k ≥ a; solutions moved to the balls by D_(k,l), l ≥ a."
+      },
+      {
+       "name": "val not linear off rays",
+       "kind": "non-example",
+       "statement": "images of ϖ² have val 0, −1, −2, −2, −2."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "IsLatticeSystemAtPlace.exists_tendsto_of_monotone_net",
+     "statement": "A monotone net of sequences indexed by a nonempty directed preorder, with B_n ≤ X^(i)_n ≤ B_0, converges depth by depth, to the least upper bound (increasing case) or greatest lower bound (decreasing case) at each depth.",
+     "hypotheses": [
+      "P a lattice system at a place",
+      "I a nonempty directed preorder"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/Ray.lean, exists_tendsto_of_mem_Icc (over a join-semilattice)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:DimensionModulesAndDefinableSubspaces §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §4.2",
+      "mathlib:tendsto_pi_nhds",
+      "mathlib:IsDirected"
+     ],
+     "api": [
+      {
+       "name": "isLUB_of_monotone_net",
+       "role": "characterisation",
+       "statement": "the limit at depth n is the least upper bound"
+      }
+     ],
+     "tests": [
+      {
+       "name": "lower bound needed",
+       "kind": "non-example",
+       "statement": "(ϖ^jO)_n decreasing in j has val −j and no limit."
+      },
+      {
+       "name": "directed, not linear",
+       "kind": "characterisation",
+       "statement": "the nets of depth shifts are indexed by ℕ² with the componentwise order."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "IsLatticeSystemAtPlace.mem_homSet_iff_of_isLimitRay",
+     "statement": "(a) If every depth shift enlarges X (resp. shrinks), the net q ↦ D_q X over ℕ² is increasing (decreasing) and converges to a ray lim X; a ray is its own limit ray. (b) Universal property: if shifts enlarge X and shrink X′, a matrix t maps lim X into lim X′ iff it maps X into X′. (c) lim X is the least ray above X; lim X′ the greatest ray below X′.",
+     "hypotheses": [
+      "P a lattice system at a place",
+      "X enlarged by every depth shift",
+      "X′ shrunk by every depth shift"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/Ray.lean: limitRay, tendsto_limitRay, isRay_limitRay, IsRay.limitRay_eq, mem_hom_limitRay_iff"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.1",
+      "target:3.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §4.1",
+      "mathlib:IsClosed.mem_of_tendsto",
+      "mathlib:Filter.atTop"
+     ],
+     "api": [
+      {
+       "name": "IsLimitRay",
+       "role": "predicate",
+       "statement": "A is the limit of q ↦ D_q X (no choice of limit)"
+      },
+      {
+       "name": "IsLimitRay.isRaySeq",
+       "role": "structure",
+       "statement": "a limit ray is a ray"
+      },
+      {
+       "name": "IsLimitRay.isLeast",
+       "role": "characterisation",
+       "statement": "the limit ray is the least ray above X"
+      },
+      {
+       "name": "IsLimitRay.isGreatest",
+       "role": "characterisation",
+       "statement": "dually, the greatest ray below X′"
+      }
+     ],
+     "tests": [
+      {
+       "name": "image and kernel of ϖ^a",
+       "kind": "computation",
+       "statement": "images tO + ϖ^nO have limit ray O; solutions O ∩ t⁻¹ϖ^nO have limit ray (ϖ^nO)."
+      },
+      {
+       "name": "least ray above",
+       "kind": "computation",
+       "statement": "X_n = O(ϖ,ϖ) + ϖ^nO² is enlarged by every shift and lim X = O(1,1) + ϖ^nO²."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "IsLatticeSystemAtPlace.tendsto_value_div_of_isLimitRay",
+     "statement": "(a) If shifts enlarge (or shrink) X and val(D_(k,k)X)_1 = val X_(k+1) − val X_k for all k, then val X_m/m → val(lim X)_1. (b) For rays A, A′ and t, I_n = tA_n + A′_n is enlarged and P_n = A_n ∩ t⁻¹A′_n shrunk by every shift, I_m ⊔ B_n = I_n (n ≤ m), B_0 ⊓ π^(−s)P_(s+m) = P_m and val(P_r ⊔ B_s) = val P_r − val P_m for s + m = r. (c) val I_m/m → val(lim I)_1 and val P_m/m → val(lim P)_1.",
+     "hypotheses": [
+      "P a lattice system at a place",
+      "A, A′ rays"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/Ray.lean: tendsto_val_div_val_limitRay, IsRay.mapSup_le_depthShift, IsRay.depthShift_le_infComap, IsRay.mapSup_sup_ball, IsRay.val_infComap_sup_ball, IsRay.tendsto_val_mapSup_div, IsRay.tendsto_val_infComap_div"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.1",
+      "target:3.1",
+      "target:3.3",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.2",
+      "mathlib:Filter.Tendsto.cesaro",
+      "mathlib:Filter.tendsto_atTop_diagonal"
+     ],
+     "api": [
+      {
+       "name": "le_shiftDepth_relImage",
+       "role": "monotonicity",
+       "statement": "shifts enlarge n ↦ tA_n + A′_n"
+      },
+      {
+       "name": "shiftDepth_relPreimage_le",
+       "role": "monotonicity",
+       "statement": "shifts shrink n ↦ A_n ∩ t⁻¹A′_n"
+      }
+     ],
+     "tests": [
+      {
+       "name": "hypothesis of (a) needed",
+       "kind": "non-example",
+       "statement": "X_n = B_(2n): lim X = (B_n), val(lim X)_1 = −#ι but val X_m/m = −2#ι."
+      },
+      {
+       "name": "growth of images",
+       "kind": "computation",
+       "statement": "t = ϖ^a on O: val I_m/m = −min(a, m)/m → 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The module of rays",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "IsLatticeSystemAtPlace.exists_isDimensionModule_rays",
+     "statement": "The module of rays Rays(P): objects the rays, hom(A, A′) = ⋂_n hom(A_n, A′_n), tA + A′ = lim(n ↦ tA_n + A′_n), A ∩ t⁻¹A′ = lim(n ↦ A_n ∩ t⁻¹A′_n), rank A = val A_1 + #ι. (a) It is a dimension module over R with ⊥ = (B_n) and ⊤ = (B_0); (b) A ≤ A′ iff depthwise, val A_n = n(rank A − #ι), A ↦ A_n lax along id; (c) its operations are the least ray above and the greatest ray below; images and kernels likewise.",
+     "hypotheses": [
+      "P a lattice system at a place over R"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/GenericFibre.lean: rayModule, genericFibre, mem_hom_ray_iff, ray_le_iff, isLax_ray, val_ray, the complete-space instance on rays"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.1",
+      "target:3.2",
+      "target:3.3",
+      "target:3.4",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.4",
+      "roadmap:DimensionModulesAndDefinableSubspaces §4.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §6.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2"
+     ],
+     "api": [
+      {
+       "name": "rays_le_iff",
+       "role": "characterisation",
+       "statement": "A ≤ A′ iff A_n ≤ A′_n for every n"
+      },
+      {
+       "name": "value_ray_member",
+       "role": "evaluation",
+       "statement": "val A_n = n·(rank A − #ι)"
+      },
+      {
+       "name": "isLax_ray_member",
+       "role": "functoriality",
+       "statement": "A ↦ A_n is lax along id_R"
+      }
+     ],
+     "tests": [
+      {
+       "name": "a line",
+       "kind": "computation",
+       "statement": "the ray of K(1,1) has val −n at depth n and rank 1."
+      },
+      {
+       "name": "joins not depthwise",
+       "kind": "non-example",
+       "statement": "rays of K(1,0), K(1,ϖ): A_1 + A′_1 has val −1, the join ⊤ has val 0 at depth 1."
+      },
+      {
+       "name": "meets not depthwise",
+       "kind": "non-example",
+       "statement": "rays of K(1,0), K(1,ϖ⁵): A_n ∩ A′_n has val −n for n ≤ 5 and −9 at depth 7; the meet is the ray of balls."
+      },
+      {
+       "name": "empty arity",
+       "kind": "degenerate",
+       "statement": "one ray of arity ∅, of rank 0."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "IsLatticeSystemAtPlace.tendsto_conditionCount_div",
+     "statement": "For a ray A of arity ι and a κ × ι matrix t: cond(A_m; t, B_m(κ))/m → dim tA in Rays(P).",
+     "hypotheses": [
+      "P a lattice system at a place",
+      "A a ray"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/GenericFibre.lean, tendsto_conditions_div"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.2",
+      "target:3.4",
+      "target:4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "on a line",
+       "kind": "computation",
+       "statement": "ray of K(1,1): t = (1 −1) gives 0 conditions, dim tA = 0; t = (1 0) gives m, dim tA = 1."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "IsLatticeSystemAtPlace.IsSymmetry.isExactMap_rays",
+     "statement": "For a symmetry g, A ↦ (gA_n)_n is an exact map of Rays(P) fixing ⊥ and ⊤; g ↦ (A ↦ gA) is a monoid homomorphism from the symmetries to the exact maps of Rays(P).",
+     "hypotheses": [
+      "P a lattice system at a place",
+      "g a symmetry"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/GenericFibre.lean, rayAction"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.1",
+      "target:3.1",
+      "target:3.3",
+      "target:4.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "π¹ does not act",
+       "kind": "non-example",
+       "statement": "(π¹A)_0 = B_1 ≠ B_0 = A_0 in a nonempty arity: π¹A is never a ray."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Integral structures and the index",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "IsIntegralStructure",
+     "statement": "An integral structure of a dimension module M over K in a lattice system at a place P over R, over O: a reduction L of M to Rays(P) along O → R, S ↦ (lat(S, n))_n, with (I1) laxness and (I2) rank differences = dim differences; equivariance for an exact map of M and a symmetry of P. (a) lat(⊥, n) = B_n, lat(⊤, n) = B_0, val lat(S, n) = n(dim S − #ι); (b) S ↦ lat(S, n) lax along O → R, t·lat(S, n) + B_n ≤ lat(tS, n), lat(S ∩ ker t, n) ≤ lat(S, n) ∩ t⁻¹B_n; (c) L is 1-Lipschitz.",
+     "hypotheses": [
+      "O a commutative ring, K and R commutative O-algebras",
+      "M a dimension module over K",
+      "P a lattice system at a place over R"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/IntegralStructure.lean: IntegralStructure, lattice, isRay, val_lattice, isLax_lattice, lattice_app, lattice_bot, mapSup_lattice_le, lattice_infKer_le"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.4",
+      "roadmap:DimensionModulesAndDefinableSubspaces §6.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.4"
+     ],
+     "api": [
+      {
+       "name": "IsIntegralStructure.value_lattice",
+       "role": "evaluation",
+       "statement": "val lat(S, n) = n·(dim S − #ι)"
+      },
+      {
+       "name": "IsIntegralStructure.lattice_bot",
+       "role": "evaluation",
+       "statement": "lat(⊥, n) = B_n"
+      },
+      {
+       "name": "IsIntegralStructure.relImage_le",
+       "role": "inclusion",
+       "statement": "t·lat(S, n) + B_n ≤ lat(tS, n)"
+      },
+      {
+       "name": "IsIntegralStructure.IsEquivariant",
+       "role": "predicate",
+       "statement": "lat(φS, n) = g·lat(S, n)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "tautological structure",
+       "kind": "computation",
+       "statement": "M = Rays(P), L = id over R; in P(K, O), t = (ϖ^a) on ⊤: truncated index min(a, n)."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "IsIntegralStructure.truncIndex",
+     "statement": "i_n(t, S) = val lat(tS, n) − val(t·lat(S, n) + B_n(κ)); i(t, S) = sup_n i_n ∈ [0, ∞]. (a) i_n ≥ 0, i_0 = 0, i_n(1, S) = i_n(0, S) = 0; (b) cond(lat(S, n); t, B_n) = n·dim tS − i_n(t, S); (c) kernel form i_n = val(lat(S, n) ∩ t⁻¹B_n) − val lat(S ∩ ker t, n); (d) i_(n+k) − i_k = val((lat(S, n+k) ∩ t⁻¹B_(n+k)) ⊔ B_n) − val lat(S ∩ ker t, n) ≥ 0, so i_n increases and i = lim i_n in [0, ∞].",
+     "hypotheses": [
+      "L an integral structure (5.1)",
+      "t a κ × ι matrix over O",
+      "S a subspace of M of arity ι"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/IntegralStructure.lean: truncatedIndex, index, HasFiniteIndex, truncatedIndex_nonneg, conditions_lattice, truncatedIndex_eq_val_infComap_sub, lattice_infKer_le_sup_ball, truncatedIndex_add_sub, truncatedIndex_mono"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.2",
+      "target:3.1",
+      "target:3.4",
+      "target:5.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.4",
+      "roadmap:DimensionModulesAndDefinableSubspaces §6.1",
+      "mathlib:ENNReal",
+      "mathlib:tendsto_atTop_iSup"
+     ],
+     "api": [
+      {
+       "name": "IsIntegralStructure.indexENN",
+       "role": "definition",
+       "statement": "the index in [0, ∞], the supremum of the truncated indices"
+      },
+      {
+       "name": "truncIndex_nonneg",
+       "role": "bound",
+       "statement": "i_n ≥ 0"
+      },
+      {
+       "name": "conditionCount_lattice",
+       "role": "identity",
+       "statement": "cond(lat(S, n); t, B_n) = n·dim tS − i_n(t, S)"
+      },
+      {
+       "name": "truncIndex_monotone",
+       "role": "monotonicity",
+       "statement": "n ↦ i_n is increasing"
+      },
+      {
+       "name": "tendsto_truncIndex",
+       "role": "limit",
+       "statement": "i_n → i in [0, ∞]"
+      }
+     ],
+     "tests": [
+      {
+       "name": "uniformiser and unit",
+       "kind": "computation",
+       "statement": "tautological structure: i_n((ϖ^a), ⊤) = min(a, n), index a; units have index 0."
+      },
+      {
+       "name": "no junk value",
+       "kind": "non-example",
+       "statement": "Real.iSup_of_not_bddAbove gives 0 for unbounded families; the index in [0, ∞] gives ∞."
+      },
+      {
+       "name": "diagonal and triangular",
+       "kind": "computation",
+       "statement": "diag(ϖ, ϖ²) on ⊤: 0, 2, 3, 3, … index 3 = v(det); rows (ϖ, ϖ), (0, ϖ): 2·min(1, n), index 2."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "IsIntegralStructure.truncIndex_le_conditionCount_kernel",
+     "statement": "(a) Images: for u over O and B_n(ρ) ≤ D, 0 ≤ cond(lat(tS, n); u, D) − cond(lat(S, n); ut, D) ≤ i_n(t, S) ≤ i(t, S). (b) Kernels: for d_j ≤ n and D = ∏_j B_(d_j)(1), i_k ≤ (n + k)·dim tS + cond(lat(S ∩ ker t, n); u, D) − cond(lat(S, n + k); [t; u], B_(n+k)(κ) ⊕ D) ≤ i_(n+k).",
+     "hypotheses": [
+      "L an integral structure",
+      "t, u matrices over O",
+      "B_n(ρ) ≤ D in (a)",
+      "0 ≤ d_j ≤ n in (b)"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/IntegralStructure.lean: conditions_map_sub_mem_Icc, conditions_infKer_sub_mem_Icc"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.2",
+      "target:5.1",
+      "target:5.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "(b) on a line",
+       "kind": "computation",
+       "statement": "t = (c), v(c) = m, u = 1, d = n: middle term min(m, k), between i_k = min(m, k) and i_(n+k) = min(m, n + k)."
+      },
+      {
+       "name": "B_n ≤ D needed in (a)",
+       "kind": "non-example",
+       "statement": "t = (ϖ²), u = 1, n = 1, D = ϖ³O: difference 2 > i_1 = 1."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "IsIntegralStructure.truncIndex_mul_le",
+     "statement": "(a) i_n(u, tS) ≤ i_n(ut, S) ≤ i_n(u, tS) + i_n(t, S), and likewise for i in [0, ∞]; (b) i_n(u, S ∩ ker t) ≤ i_n([t; u], S), and likewise for i.",
+     "hypotheses": [
+      "L an integral structure",
+      "t, u matrices over O"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/IntegralStructure.lean: truncatedIndex_map_le, truncatedIndex_infKer_le (the upper bound in (a) is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.2",
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "both bounds on a line",
+       "kind": "computation",
+       "statement": "t = ϖ^a, u = ϖ^b on ⊤: min(b, n) ≤ min(a + b, n) ≤ min(b, n) + min(a, n); a = b = n = 1 gives 1 ≤ 1 ≤ 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Rays and integral structures over a discrete valuation ring",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "construction",
+     "name": "subspaceRay",
+     "statement": "For a K-subspace W of V^ι, Ψ(W)_n = (W ∩ o^ι) + ϖ^n·o^ι. (a) Ψ(W) is a ray of P(V, o) of rank dim_K W/d, Ψ(0) = balls, Ψ(V^ι) = constant; (b) Ψ injective, t over O maps Ψ(W) into Ψ(W′) iff tW ⊆ W′; (c) h ∈ GL(V) with h(o) = o: hΨ(W) = Ψ(hW).",
+     "hypotheses": [
+      "O a discrete valuation ring",
+      "V, o as in 1.2"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/Ray.lean and IntegralStructure.lean, module docstrings (the ray (V ∩ o^ι) + π^n o^ι); no source states (a)–(c)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "target:3.1",
+      "target:4.1",
+      "mathlib:Module.free_of_finite_type_torsion_free",
+      "mathlib:Ideal.iInf_pow_smul_eq_bot_of_isLocalRing"
+     ],
+     "api": [
+      {
+       "name": "isRaySeq_subspaceRay",
+       "role": "structure",
+       "statement": "Ψ(W) is a ray"
+      },
+      {
+       "name": "rank_subspaceRay",
+       "role": "evaluation",
+       "statement": "rank Ψ(W) = dim_K W/d"
+      },
+      {
+       "name": "subspaceRay_injective",
+       "role": "characterisation",
+       "statement": "Ψ is injective and reflects hom"
+      }
+     ],
+     "tests": [
+      {
+       "name": "a line",
+       "kind": "computation",
+       "statement": "Ψ(K(1,1)) = (O(1,1) + ϖ^nO²), rank 1."
+      },
+      {
+       "name": "rays from no subspace",
+       "kind": "non-example",
+       "statement": "O = ℤ_(p), α ∈ ℤ_p ∖ ℚ: ℤ_(p)(1, α_n) + p^n is a ray of rank 1 not of the form Ψ(W)."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "bijective_subspaceRay_of_isAdicComplete",
+     "statement": "For complete O, Ψ is a bijection from K-subspaces of V^ι onto rays, inverse A ↦ K·⋂_n A_n; an isomorphism of calculi over O from the normalised field calculus of V read over O onto Rays(P(V, o)).",
+     "hypotheses": [
+      "O a complete discrete valuation ring"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/GenericFibre.lean, docstring of genericFibre (stated in words only; no source proves it)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:4.1",
+      "target:6.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.1",
+      "mathlib:IsAdicComplete"
+     ],
+     "api": [
+      {
+       "name": "subspaceRay_symm",
+       "role": "inverse",
+       "statement": "A ↦ K·⋂_n A_n"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ℤ_p",
+       "kind": "computation",
+       "statement": "the ray of 6.1, Checks, is Ψ(ℚ_p(1, α))."
+      },
+      {
+       "name": "only O-matrices act",
+       "kind": "non-example",
+       "statement": "(ϖ⁻¹) maps K into K but sends O to ϖ⁻¹O."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "fullLatticeCalculus_completion_equiv",
+     "statement": "X ↦ Ô·X is a bijection from full O-lattices of V^ι to full Ô-lattices of V̂^ι (inverse Y ↦ Y ∩ V^ι), keeping inclusions, hom over O, log volumes, ϖ^s, ⊔, ⊓ and windows; hence Rays(P(V, o)) ≅ Rays(P(V̂, ô)) over O.",
+     "hypotheses": [
+      "O a discrete valuation ring, K with the valuation of O and its topology",
+      "K̂ its completion, Ô the valuation ring"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/GenericFibre.lean, docstring of genericFibre; no source states the comparison (the descent is Tau Ceti's)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "target:3.1",
+      "target:4.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.1",
+      "mathlib:IsBaseChange",
+      "mathlib:Module.Flat",
+      "tauceti:UniformSpace.Completion.isDiscreteValuationRing_integer",
+      "tauceti:UniformSpace.Completion.isAdicComplete_maximalIdeal_integer",
+      "tauceti:UniformSpace.Completion.irreducible_algebraMap_integer_iff",
+      "tauceti:UniformSpace.Completion.map_maximalIdeal_integer",
+      "tauceti:Submodule.IsFullLattice.comap_span_image_completion",
+      "tauceti:Submodule.IsFullLattice.span_image_comap_completion",
+      "tauceti:Submodule.IsFullLattice.isFullLattice_comap_completion",
+      "tauceti:IsBaseChange.isFullLattice_span_image",
+      "tauceti:Submodule.lengthIndex_baseChange"
+     ],
+     "api": [
+      {
+       "name": "value_span_completion",
+       "role": "evaluation",
+       "statement": "idx(Ô·X, ô^ι) = idx(X, o^ι)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "balls do not see the completion",
+       "kind": "compatibility",
+       "statement": "X/B_n ≅ ÔX/ÔB_n; the 83 lattices between B_4 and B_0 agree for ℤ_(2) and ℤ₂."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "rays_equiv_completion_subspaces",
+     "statement": "For every discrete valuation ring O, Φ : A ↦ K̂·⋂_n Ô·A_n is a bijection from rays of P(V, o) of arity ι onto K̂-subspaces of V̂^ι, with t ∈ hom(A, A′) iff tΦ(A) ⊆ Φ(A′), Φ(tA + A′) = tΦ(A) + Φ(A′), Φ(A ∩ t⁻¹A′) = Φ(A) ∩ t⁻¹Φ(A′), rank A = dim_K̂ Φ(A)/d; Φ(Ψ(W)) = K̂ ⊗ W.",
+     "hypotheses": [
+      "O a discrete valuation ring, complete or not, any residue field"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/GenericFibre.lean, docstring of genericFibre (stated in words only)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "target:6.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℤ_(p)",
+       "kind": "computation",
+       "statement": "the ray of 6.1, Checks, is Φ⁻¹(ℚ_p(1, α))."
+      },
+      {
+       "name": "ranks in (1/d)ℤ",
+       "kind": "computation",
+       "statement": "d = 2: K̂(1,0) is Φ of a ray of rank 1/2."
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "construction",
+     "name": "saturatedIntegralStructure",
+     "statement": "For a discrete valuation ring R with fraction field F, a field map K → F and compatible maps O → K, O → R: lat(S, n) = (F·S ∩ R^(dι)) + ϖ^n·R^(dι) is an integral structure of the normalised field calculus of K^d in P(F^d, R^d) over O; i_n(t, S) = length(Λ(tS)/(tΛ(S) + ϖ^nΛ(tS)))/d and i(t, S) = idx(Λ(tS), tΛ(S))/d finite; d = 1, t = (a): i_n = min(v(a), n); i(t, ⊤) = v(det t); equivariance under GL_d(K) ∩ GL_d(R).",
+     "hypotheses": [
+      "R a discrete valuation ring with fraction field F",
+      "K a field with K → F",
+      "O a commutative ring with compatible maps to K and R"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Foundations/Place/IntegralStructure.lean, module docstring and docstrings of truncatedIndex and index (the model ℚ → ℤ_p, min(n, ord a)); no source states (a)–(d)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "target:5.1",
+      "target:5.2",
+      "target:6.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §6.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.3",
+      "tauceti:Submodule.IsFullLattice.exists_maximalIdeal_pow_smul_le",
+      "tauceti:Submodule.lengthIndex_map_right_self_eq_log_ordFrac_det"
+     ],
+     "api": [
+      {
+       "name": "isIntegralStructure_saturated",
+       "role": "headline",
+       "statement": "the saturated lattices form an integral structure"
+      },
+      {
+       "name": "indexENN_saturated",
+       "role": "evaluation",
+       "statement": "i(t, S) = idx(Λ(tS), tΛ(S))/d < ∞"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ℚ and ℤ₂",
+       "kind": "computation",
+       "statement": "i_n((a), ℚ) = min(v_2(a), n)."
+      },
+      {
+       "name": "arity two",
+       "kind": "computation",
+       "statement": "diag(2, 4): min(1,n) + min(2,n), index 3; rows (2,2), (0,2): 2·min(1, n), index 2."
+      },
+      {
+       "name": "ℤ_(p) and ℤ_p",
+       "kind": "compatibility",
+       "statement": "the same truncated indices for R = ℤ_(p) and R = ℤ_p."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "DimensionModulesAndDefinableSubspaces",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.1",
+    "§2.4",
+    "§3.1",
+    "§3.2",
+    "§3.4",
+    "§4.1",
+    "§6.1",
+    "§7.1",
+    "§7.2",
+    "§7.3",
+    "§7.4"
+   ],
+   "what": "submodule and strict calculi, completeness and the distance, the representation by points, subspaces, products and boxes, images and kernels, the metric lattice of one arity, dimension modules, lax maps, reductions along a ring map, exact maps and the equal-mass clauses."
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartIII",
+   "sections": [
+    "§1.2",
+    "§2.2",
+    "§4.2"
+   ],
+   "what": "completeness from monotone Cauchy sequences, the rank pseudometric with the sorting inequality and convergence of comparable families, and convergence of monotone nets in a metric lattice with complete metric (3.2, 4.1)."
+  },
+  {
+   "roadmap": "LatticeSystemsWithRealScalingAndPlaces",
+   "sections": [
+    "§3.1",
+    "§3.2",
+    "§3.3"
+   ],
+   "what": "lattice systems with a real flow and their log index, in the last Check of 1.1 only."
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrations",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "real-valued lattices, in the last Check of 1.1 only."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "LogVolumesOfLabelledMatricesAndTheirModelsPartII",
+   "what": "the lattice system at a place of a convex log volume and the steps of its labels as subspaces of the module of rays; uses 1.1, 1.3, 1.4, Layer 2, 3.1, 3.3, 3.4 and Layer 4."
+  }
+ ],
+ "gaps": []
+}
