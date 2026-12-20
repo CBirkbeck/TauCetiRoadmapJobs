@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EffectiveClassNumbers~14",
+  "head": "79dc5937697bd95e8a1b9349b823af0bc5993ab2",
+  "pr": 7284,
+  "folder": "EffectiveClassNumbers",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 4 changed lines since 7bd4391. Both changed README lines read against AutomorphicLFunctionsAndLocalFactors and AnalyticNumberTheoryPartI at this head (14 section ids resolved); the simple-zero route recomputed; the new supplier-contract heading names AL.4.2.3 and AL.5.1.1, used nowhere, and omits six consumed sections (C01). No seeded target lies in a changed passage. Automatic checks all pass; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
