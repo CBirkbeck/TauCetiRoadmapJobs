@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-IncidenceAlgebrasAndBinomialPosets~1",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "IncidenceAlgebrasAndBinomialPosets",
+  "date": "2026-12-20",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (mainstream mathematics). All 15 sampled sections read against EC1 (author's version, 31 locators), Ardila (9), Wachs (3), Ehrenborg-Readdy (3), Stanley 1974 (1); Rota 1964, Stanley 1976, Doubilet-Rota-Stanley, Greene, Aigner and Kung-Rota-Yan could not be read. Adversarial table of 27 rows with computed values; three false statements found (locality of inverses over a general ring, spanning sets at n = 0, Lemma 3.19.1 with 0 in S). 27 cross-roadmap citations resolved at the head; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with sorry the only warning; #check of 20 declarations and one-tactic probes of 9 run in scratch. One automatic check set aside (the fingerprint-changes file outside the folder). Reuse of declaration names from the Axiom formalization left to the human reviewers.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
