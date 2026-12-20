@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GromovHyperbolicGroups~5",
+  "head": "760dcf066244d04f3b3537cc1441a4b37a2ebb0a",
+  "pr": 7168,
+  "folder": "GromovHyperbolicGroups",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Previous findings R01-R04 and C01 repaired; C02 deferred (D02); D01 stands. New finding R01 (P1): 10.1 and gitik_ping_pong are vacuous (hypothesis forces A = B = A ∩ B for C >= 2K+1; proved in Lean at the pins without sorry or hyperbolicity). Sample of 15 targets checked: 34 source locators read (DK18 27, Halder-Sardar 4, Gitik 2, Agol 1); Bridson-Haefliger, Bestvina-Feighn and others not readable legally. Suggested.lean elaborates with sorry warnings only (50); one-tactic probes close nothing. Dependency check 0 problems; section check 0 findings; automatic checks all passed; no change outside the folder.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The theorems of Layers 1, 3, 5 and 6 have a second owner in two open roadmaps, and calling those roadmaps superseded does not settle ownership",
+    "where": "HyperbolicGroups and QuasiIsometries narrow the shared objects to citations of GromovHyperbolicGroups",
+    "raised": "PRREVIEW-GromovHyperbolicGroups~2"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: `metadata.toml` holds only `topic = \"math.GR\"`; the line `core = true` has to be added after it.",
+    "where": "`TauCetiRoadmap/GromovHyperbolicGroups/metadata.toml`, a file this round may not edit",
+    "raised": "PRREVIEW-GromovHyperbolicGroups~4"
+   }
+  ],
+  "text": "a3879fea1a334955",
+  "supplier_gaps": "add"
+ }
+}
