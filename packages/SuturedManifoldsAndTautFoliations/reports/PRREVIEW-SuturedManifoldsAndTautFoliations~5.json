@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SuturedManifoldsAndTautFoliations~5",
+  "head": "0ba78bdc4568b61bc9db4c33645d5080a9db7f28",
+  "pr": 7152,
+  "folder": "SuturedManifoldsAndTautFoliations",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since a3e2894: the new consumer bullets and the new scope line were checked against VirtualFibering and TamenessAndTheCoveringTheorem at their open heads (supplier lists, Tameness 7.1 and its scope section) and against sections 1.2, 1.3 and 7.1 here; no statement or Lean declaration changed. Dependency check 0 problems (179 edges); citation-form check 0 problems; Suggested.lean elaborates with six sorry warnings only; nothing changed outside the folder. The section check's 12 UNRESOLVED lines cite GeometricTopologyPartII and SeifertFiberedSpaces, new roadmaps in open pull requests named as suppliers in the description; the cited sections exist at their heads, so they were set aside. Three small corrections: Tischler's theorem is VirtualFibering 3.3's; metadata.toml lacks core = true; the description still speaks of a hypothetical consumer. D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "Note 1 for the human reviewers: GeometricTopology on main still assigns the proofs of `yazdi_infinite_family`, Gabai's realization theorem and the singular norm to its Part II, which declines them.",
+    "where": "GeometricTopology on main, §10.3 and its scope table",
+    "raised": "PRREVIEW-SuturedManifoldsAndTautFoliations~1"
+   }
+  ],
+  "text": "409c69fc199ada4d",
+  "supplier_gaps": "add"
+ }
+}
