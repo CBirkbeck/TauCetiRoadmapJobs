@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicGaloisRepresentations~31",
+  "head": "7022c62622cddd78234187d3c8b4dc2c0e849b83",
+  "pr": 7288,
+  "folder": "AutomorphicGaloisRepresentations",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 4 changed lines since d021023. The two narrowed Needs items (sections 0.4 and 1.5a, now AutomorphicGaloisRepresentationsPartII AG2.P.2) were read against that section on main and against AG2.P.1 and AG2.P.3-AG2.P.5; the other supplier items of both sections were resolved (26 headings); Hodge-label convention recomputed on Tate twists; dependency check 0 problems, section check 0 findings; Suggested.lean unchanged, worker's build passed and was not rerun; the seeded sample does not fall in changed or affected text. Two small corrections (no order stated against #4629, which rewrites the same two lines; one in untouched text) and one format note.",
+  "text": "2c65bd11b245e37f",
+  "supplier_gaps": "add"
+ }
+}
