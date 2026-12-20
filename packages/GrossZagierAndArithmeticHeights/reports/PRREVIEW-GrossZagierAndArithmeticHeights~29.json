@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GrossZagierAndArithmeticHeights~29",
+  "head": "5d4d6364a1d8d155f5a4edff6ce467d26d259b61",
+  "pr": 7284,
+  "folder": "GrossZagierAndArithmeticHeights",
+  "date": "2026-12-20",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 76 changed lines since 7bd4391. Checked: all 38 changed citation lines, each cited section of AutomorphicLFunctionsAndLocalFactors, AnalyticNumberTheoryPartI and AnalyticNumberTheoryPartII opened at this head and read against the citing section (25 ids, all present; 4 do not state the step used: sections 6.2, 6.27, 5.6, 3.1); of the seeded sample, section 5.2 (the only target in changed text) against DIT Theorem 4 and (5.17); CNS section 3.5 for section 3.1; Mathlib mellin declarations at the pin; record comparison with the merge base (no heading removed or added, Suggested.lean unchanged); dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry the only warning; automatic checks all passed; pull request text read against the folder.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
