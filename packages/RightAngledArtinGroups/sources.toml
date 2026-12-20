@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RightAngledArtinGroups"
+
+[[source]]
+id = "crispGodelleWiest09"
+authors = "John Crisp, Eddy Godelle, Bert Wiest"
+title = "The conjugacy problem in right-angled Artin groups and their subgroups"
+year = 2008
+arxiv = "0802.1771v1"
+locator_scheme = "theorem"
+locator = "Proposition 7"
+url = "https://arxiv.org/abs/0802.1771v1"
+fetched_from = "https://arxiv.org/pdf/0802.1771v1"
+fetched_at = "2026-12-20T17:28:57Z"
+sha256 = "3da9fae15c9b45e995751f30bcb9fe544dcf0bfbf6ed04e383a267227c2127c4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v1"
+cited_for = ["2.1"]
