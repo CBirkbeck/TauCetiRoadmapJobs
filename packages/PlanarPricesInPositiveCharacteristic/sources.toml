@@ -1,0 +1,55 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PlanarPricesInPositiveCharacteristic"
+
+[[source]]
+id = "OAI26lib"
+locator_scheme = "section"
+locator = "lean/OAI at commit 25d68c0: AlgebraicGeometry/FunctionFieldBSD/SpectralPrices (Spec.lean, Existence.lean, NonTree.lean, Exact.lean, NoPatch.lean); NumberTheory/Transcendence/Tensor/Diagonal (Flavor.lean, Final.lean, the input and polygon modules); NumberTheory/Transcendence/Schanuel/TensorPrice; Schanuel/Cube/Geodesic.lean; Tensor/WireGeometry; Tensor/Price.lean; consumer AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Shear.lean; module paths per section"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/Existence.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/Existence.lean"
+fetched_at = "2026-12-20T22:38:45Z"
+sha256 = "686d4a592699a9607ec46bc7b166928d07f701fe633ba3c175e4ad2539ed2a82"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-20"
+cited_for = ["PC1", "PC2", "PC3", "PC4"]
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+version_note = "Machine-written Lean 4 development, unrefereed, read as text only (nothing built): repository openai/math at commit 25d68c0 (2026-12-20), lean/LICENSE Apache-2.0. Fetched file: AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/Existence.lean; the other modules cited are available through the sources service at the same commit as raw files. Line numbers cited are those of the repository files."
+
+[[source]]
+id = "OAI26TCD"
+locator_scheme = "theorem"
+locator = "Definition 2.18 and Theorem 2.20 (p. 15)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-20T22:39:28Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-20"
+cited_for = ["PC4"]
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0); the printed page numbers are the PDF positions. Theorem 2.20 is stated over k = the algebraic closure of F_p (build/main.tex line 1270; the overline is lost in the text extraction). The labels of build/main.tex are not the printed statement numbers; cite the printed numbers."
+
+[[source]]
+id = "OAI26"
+locator_scheme = "theorem"
+locator = "Theorem 1.1 (p. 2); Theorem 1.2 (p. 3); Section 2.2, definition of a spectral space (p. 8)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+fetched_at = "2026-12-20T22:39:30Z"
+sha256 = "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-20"
+cited_for = ["PC4"]
+authors = "OpenAI"
+title = "Euclidean geometry in the asymptotic spectrum of tensors"
+year = 2026
+venue = "OpenAI Math Release preprint, November 24, 2026 edition (not peer reviewed)"
+version_note = "paper.pdf at commit 25d68c0 of openai/math (folder preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026), Apache-2.0; the same file as at the earlier fetch for ArithmeticTensorPricesPartII (same sha256). Printed page numbers are the running-head numbers. Theorem 1.1 claims Euclidean prices over every field on every real Hilbert space; Theorem 1.2 claims spectral flats of every dimension over every field, by a route other than this roadmap's. Compared with in PC4(d) only; no statement rests on the manuscript."
