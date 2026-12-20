@@ -27,7 +27,7 @@ DimensionModulesAndDefinableSubspaces supplies strict calculi, dimension modules
 - **Sequences.** A sequence of arity ι is X = (X_n)_(n∈ℕ) of lattices of arity ι. ℕ² carries the componentwise order, and nets converge along the filter of tails (Mathlib `Filter.atTop`).
 - **Direction of π.** π lowers log volumes: val(π^s X) = val X − s·#ι, and deeper balls are smaller. Witness: in the lattice system of a discrete valuation ring with d = 1, V = K and o = O (1.2), π¹o = ϖO ≤ O, val(ϖO) = −1 and val(ϖ⁻¹O) = 1.
 - **Values.** val, rank, dim, the number of conditions cond and the truncated index i_n are real. The index i is in [0, ∞] (Mathlib `ENNReal`); it is never a real supremum with a junk value.
-- **Discrete valuation rings.** O is a discrete valuation ring with fraction field K, uniformiser ϖ and normalised valuation v (v(ϖ) = 1, Mathlib `Ring.ordFrac_irreducible`). V is a K-vector space of finite dimension d ≥ 1 and o ⊆ V a full O-lattice (Mathlib `Submodule.IsFullLattice`). idx(A, B) is the length index of two full lattices, Tau Ceti `Submodule.lengthIndex`: length(A/(A ∩ B)) − length(B/(A ∩ B)). For 6.3 and 6.4, K carries the valuation of O and its topology, and K̂, Ô are the completion and its valuation ring, as in Tau Ceti's completion of a valued field (`UniformSpace.Completion`).
+- **Discrete valuation rings.** O is a discrete valuation ring with fraction field K, uniformiser ϖ and normalised valuation v (v(ϖ) = 1, Mathlib `Ring.ordFrac_irreducible`). V is a K-vector space of finite dimension d ≥ 1 and o ⊆ V a full O-lattice (Mathlib `Submodule.IsFullLattice`). idx(A, B) is the length index of two full lattices, Tau Ceti `Submodule.lengthIndex`: length(A/(A ∩ B)) − length(B/(A ∩ B)). For 6.3 and 6.4, K carries the valuation of O and its topology (formally, K is a field with a valuative relation whose valuation ring is the discrete valuation ring O, the setting of the Tau Ceti lemmas cited there), and K̂, Ô are the completion and its valuation ring, as in Tau Ceti's completion of a valued field (`UniformSpace.Completion`).
 - **Words.** "Lattice system at a place" is always written in full: a "lattice system" of LatticeSystemsWithRealScalingAndPlaces carries a real flow. A ray is a sequence of lattices, not a geodesic ray. A growth rate is a limit of val(X_m)/m. An integral structure is a reduction along O → R in the sense of DimensionModulesAndDefinableSubspaces §7.2, not the reduction of LatticeSystemsWithRealScalingAndPlaces.
 - **Sources.** LSABC26 locates the statements, by file under its folder src/New/Foundations/Place at commit 6b1a33c and by declaration: Basic.lean, Ray.lean, GenericFibre.lean and IntegralStructure.lean. Its names place module, twist, layer and generic fibre are not used here, and no declaration name of the companion Lean file is one of its declaration names. The statements here are self-contained. Where no source states a result, the section says so.
 - **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of DimensionModulesAndDefinableSubspaces and ContinuousRankLatticesAndFiltrationsPartIII, and earlier sections.
@@ -80,7 +80,7 @@ Route:
   - (P0) holds with o^ι; (P1)–(P4) hold for submodules; (P5) is Tau Ceti `Submodule.lengthIndex_mono_left`.
   - (P6): x ↦ tx induces A/(A ∩ t⁻¹B) ≅ (tA + B)/B (Mathlib `LinearMap.quotKerEquivRange`). So idx(A, A ∩ t⁻¹B) = idx(tA + B, B) (Tau Ceti `Submodule.lengthIndex_of_le`), and additivity through o^ι (Tau Ceti `Submodule.lengthIndex_add_lengthIndex`) gives (P6).
   - Strictness: A ⊆ A′ with val A′ ≤ val A gives length(A′/A) = idx(A′, A) ≤ 0, so A = A′.
-  - (A1): distances lie in (1/d)ℤ and d is a metric (DimensionModulesAndDefinableSubspaces §4.1(c)), so a Cauchy sequence is eventually constant and converges.
+  - (A1): the distance between two lattices lies in (1/d)ℤ, and the distance is a metric (DimensionModulesAndDefinableSubspaces §4.1(c)), so a Cauchy sequence is eventually constant and converges.
   - (A3): ϖ^s is a K-linear automorphism of V^ι commuting with every matrix. It keeps full lattices and relative preimages, and idx(ϖ^s A, ϖ^s B) = idx(A, B) (Tau Ceti `Submodule.lengthIndex_map`), so it is exact.
   - (A4) is ϖ·o ⊆ o. (A5): idx(o^ι, ϖ^s·o^ι) = s·d·#ι (Tau Ceti `Submodule.lengthIndex_smul_right_self`, with v(ϖ^s) = s) and `Submodule.neg_lengthIndex`.
 - (b) For full lattices of K^ι, idx(A, O^ι) = length(A/(A ∩ O^ι)) − length(O^ι/(A ∩ O^ι)), the value of the lattice calculus of DimensionModulesAndDefinableSubspaces, and the hom-sets and operations agree.
@@ -101,7 +101,7 @@ Route:
 
 Prove, for lattices X, Y, S, T, a κ × ι matrix g over R and integers φ, s:
 
-- (a) val B_φ(ι) = −φ·#ι. π^s B_φ = B_(s+φ), and φ ↦ B_φ is antitone. B_φ(ι) is the box of copies of B_φ(1); B_φ(ι ⊔ κ) = B_φ(ι) ⊕ B_φ(κ); and B_n(ι) ≤ ∏_i B_(d_i)(1) when every d_i ≤ n.
+- (a) val B_φ(ι) = −φ·#ι. π^s B_φ = B_(s+φ), and φ ↦ B_φ is antitone. B_φ(ι) is the box of copies of B_φ(1); B_φ(ι ⊔ κ) = B_φ(ι) ⊕ B_φ(κ); and B_n(ι) ≤ ∏_i B_(φ_i)(1) when every φ_i ≤ n.
 - (b) g maps every X ≤ B_φ(ι) into every Y ≥ B_φ(κ).
 - (c) If B_φ(κ) ≤ T, then g(S ⊔ B_φ(ι)) + T = gS + T.
 - (d) (B_φ ⊓ X) ∩ g⁻¹(B_φ ⊓ Y) = B_φ ⊓ (X ∩ g⁻¹Y). If B_φ ≤ X and B_φ ≤ Y, then B_φ ≤ X ∩ g⁻¹Y.
@@ -157,7 +157,7 @@ The lattice systems P(V, o) of discrete valuation rings, for ℤ₂, ℤ_(p) and
 
 ### 2.1 Windows
 
-Let P be a lattice system at a place. For s, n ∈ ℕ and a lattice X of arity ι, the window of X at depth s and width n is win_(s,n)(X) = (B_0 ⊓ π^(−s)X) ⊔ B_n: the points of X divisible by π^s, divided by π^s and read modulo π^n. In base π it drops the first s digits and keeps the next n. Prove:
+Let P be a lattice system at a place. For s, n ∈ ℕ and a lattice X of arity ι, the window of X at depth s and width n is win_(s,n)(X) = (B_0 ⊓ π^(−s)X) ⊔ B_n: the members of X that π^s divides, with the factor π^s cancelled, taken modulo π^n: in base π, a member whose s lowest digits vanish contributes its next n digits. Prove:
 
 - (a) win_(s,n)(X) = B_0 ⊓ π^(−s)(X ⊔ B_(s+n)), and B_n ≤ win_(s,n)(X) ≤ B_0.
 - (b) win_(s,n)(B_φ) = B_(min(max(0, φ − s), n)) for every φ ∈ ℤ.
@@ -181,7 +181,7 @@ Route:
 
 **Checks.**
 
-- *A window saturates.* In arity two of P(K, O), the lattice X = O·(ϖ, ϖ) + ϖ³·O² approximates the line K·(1, 1) through a vector that is not primitive. Its window win_(1,2)(X) is O·(1, 1) + ϖ²·O², of val −2 = val(X ⊔ B_3) − val(X ⊔ B_1) = −4 − (−2).
+- *A window saturates.* In arity two of P(K, O), X = O·(ϖ, ϖ) + ϖ³·O² meets the line K·(1, 1) only in ϖ·O·(1, 1), its generator ϖ·(1, 1) not being primitive. The window at depth 1 cancels that factor: win_(1,2)(X) = O·(1, 1) + ϖ²·O², of val −2 = val(X ⊔ B_3) − val(X ⊔ B_1) = −4 − (−2).
 - *(b) with numbers.* For s = 2 and n = 3: φ = 4 gives B_2, φ = 1 gives B_0, and φ = 9 gives B_3.
 - *The hypothesis s + n ≤ m is needed in (f).* For k = 0, m = 1, s = n = 1 and X = B_2: win_(1,1)(win_(0,1)(B_2)) = win_(1,1)(B_1) = B_0, while win_(1,1)(B_2) = B_1.
 - *The bounds are needed in (e).* For X = ϖ⁻¹O in arity one and n = 1, win_(0,1)(X) = O has val 0, while val X = 1.
@@ -228,7 +228,7 @@ Throughout, P is a lattice system at a place. Sequences are ordered depth by dep
 
 ### 3.1 Depth shifts and rays
 
-The depth shift by q = (k, l) ∈ ℕ² of a sequence X is (D_q X)_n = win_(k,n)(X_(k+n+l)): of the k + n + l digits of X_(k+n+l) in base π it drops the first k and the last l. A ray is a sequence fixed by every depth shift. Prove:
+The depth shift by q = (k, l) ∈ ℕ² of a sequence X is (D_q X)_n = win_(k,n)(X_(k+n+l)): it keeps the members of X_(k+n+l) whose k lowest digits in base π vanish, cancels those k digits and retains the next n, discarding the l digits beyond. A ray is a sequence fixed by every depth shift. Prove:
 
 - (a) D_q∘D_(q′) = D_(q+q′). Each D_q is monotone and continuous, and if t maps X into X′, then t maps D_q X into D_q X′.
 - (b) The sequence of balls (B_n)_n and the constant sequence (B_0)_n are rays.
@@ -248,8 +248,8 @@ Route:
 
 **Checks.**
 
-- *Rays of lines.* In arity two of P(K, O), for v ∈ O² not in ϖ·O², the sequence (O·v + ϖ^n·O²)_n is a ray, with val −n at depth n; it stands for the line K·v. For v = (ϖ, ϖ) it is not: D_(1,0) gives O·(1, 1) + ϖ·O² at depth 1, not ϖ·O². (For p = 2, verified for v = (1, 0), (0, 1), (1, 1), (1, 2), (3, 2) and v = (2, 2) to depth 5.)
-- *Saturation and lifting.* For t = (ϖ^a) in arity one, the images X_n = ϖ^(min(a, n))·O are moved by D_(k,l) with k ≥ a to the constant ray O, the image of t. The solutions X_n = ϖ^(max(n − a, 0))·O of a·x ≡ 0 modulo ϖ^n are moved by D_(k,l) with l ≥ a to the ray of balls, the kernel of t.
+- *Rays of lines.* In arity two of P(K, O), for v ∈ O² not in ϖ·O², the sequence (O·v + ϖ^n·O²)_n is a ray, with val −n at depth n; it stands for the line K·v. For v = (ϖ, ϖ) it is not: D_(1,0) gives O·(1, 1) + ϖ·O² at depth 1, not ϖ·O².
+- *Images and solutions of ϖ^a.* Let t = (ϖ^a) in arity one. For the images t·O + ϖ^n·O = ϖ^(min(a, n))·O, D_(k,l) gives the constant ray O once k ≥ a (2.1(b)): the window at depth k cancels the factor ϖ^a, and O represents the image of t, all of K. For the solutions {x ∈ O : ϖ^a·x ∈ ϖ^n·O} = ϖ^(max(n − a, 0))·O, D_(k,l) gives the ray of balls once l ≥ a: at depth k + n + l the solutions form ϖ^(k+n+l−a)·O, which the window at depth k and width n sends to B_n; the ray of balls represents the kernel of t, which is 0.
 - *val is not linear off rays.* For those images with a = 2, val X_n is 0, −1, −2, −2, −2 for n = 0, …, 4.
 
 (LSABC26, Ray.lean: depthShift, depthShift_depthShift, depthShift_mono, continuous_depthShift, IsRay, isRay_of_tendsto, isRay_ball, isRay_const, IsRay.layer_eq, IsRay.mem_Icc, IsRay.sup_ball, IsRay.ball_inf_twist, IsRay.val_eq; GenericFibre.lean, rayAction, for (e).)
@@ -311,7 +311,7 @@ Route:
 **Checks.**
 
 - *The hypothesis of (a) is needed.* For X_n = B_(2n), every depth shift gives the ray of balls, so every depth shift enlarges X and lim X = (B_n)_n, with val(lim X)_1 = −#ι. But val X_m/m = −2·#ι. Here val(D_(1,1)X)_1 = −#ι, while val X_2 − val X_1 = −2·#ι.
-- *Growth of the images.* For t = (ϖ^a) on the constant ray O, val I_m/m = −min(a, m)/m → 0, the log volume of O.
+- *Growth of the images.* In arity one, for t = (ϖ^a), A the constant ray O and A′ the ray of balls, I_m = ϖ^(min(a, m))·O and val I_m/m = −min(a, m)/m → 0 = val(lim I)_1, the log volume of O.
 
 (LSABC26, Ray.lean: tendsto_val_div_val_limitRay, IsRay.mapSup_le_depthShift, IsRay.depthShift_le_infComap, IsRay.mapSup_sup_ball, IsRay.val_infComap_sup_ball, IsRay.tendsto_val_mapSup_div, IsRay.tendsto_val_infComap_div.)
 
@@ -343,13 +343,13 @@ Route:
 - (R2): the subspaces of each arity form a metric lattice (DimensionModulesAndDefinableSubspaces §4.1(c)), whose rank distance satisfies the sorting inequality (ContinuousRankLatticesAndFiltrationsPartIII §2.2(e)). By ContinuousRankLatticesAndFiltrationsPartIII §1.2 it suffices that monotone Cauchy sequences converge. A monotone sequence of rays converges depth by depth (3.2) to a ray (3.1(d)) comparable with each term, and its rank is the limit of the ranks, val being continuous at depth 1. So it converges for d (ContinuousRankLatticesAndFiltrationsPartIII §2.2(g)).
 - (b) and (c): the definitions, 3.1(c) and 3.3(c).
 
-*Needs:* §§1.3, 3.1, 3.2, 3.3 and 3.4; DimensionModulesAndDefinableSubspaces §§1.1, 1.2, 2.1, 3.4, 4.1 and 6.1; ContinuousRankLatticesAndFiltrationsPartIII §§1.2 and 2.2.
+*Needs:* §§1.3, 3.1, 3.2, 3.3 and 3.4; DimensionModulesAndDefinableSubspaces §§1.1, 1.2, 2.1, 3.4, 4.1, 6.1 and 7.1; ContinuousRankLatticesAndFiltrationsPartIII §§1.2 and 2.2.
 
 **Checks.**
 
 - *A line.* In arity two of P(K, O), the ray of the line K·(1, 1), (O·(1, 1) + ϖ^n·O²)_n, has val −n at depth n and rank 1.
 - *Joins are not taken depth by depth.* For the rays A of K·(1, 0) and A′ of K·(1, ϖ), A_1 + A′_1 = O·(1, 0) + ϖ·O² has val −1. But A ⊔ A′ is the greatest ray, whose member at depth 1 is O², of val 0.
-- *Meets are not taken depth by depth.* For the rays of K·(1, 0) and K·(1, ϖ⁵), A_n = A′_n for n ≤ 5, so A_n ∩ A′_n has val −n there, and at depth 7 it has val −9. Their meet is the ray of balls, of val −2n at depth n. (Verified for p = 2 to depth 7.)
+- *Meets are not taken depth by depth.* For the rays of K·(1, 0) and K·(1, ϖ⁵), A_n = A′_n for n ≤ 5, so A_n ∩ A′_n has val −n there, and at depth 7 it has val −9. Their meet is the ray of balls, of val −2n at depth n.
 - *The empty arity.* There is one ray of arity ∅, of rank 0.
 
 (LSABC26, GenericFibre.lean: rayModule, genericFibre, mem_hom_ray_iff, ray_le_iff, isLax_ray, val_ray, and the complete-space instance on rays.)
@@ -364,7 +364,7 @@ Route: cond(A_m; t, B_m) = val(tA_m + B_m) + m·#κ (1.3(a)). By 3.4(c) with A�
 
 **Checks.**
 
-- *On a line.* For the ray A of K·(1, 1) in arity two of P(K, O): with t = (1 −1), cond(A_m; t, ϖ^m·O) = 0 for every m, and dim tA = 0; with t = (1 0), it is m, and dim tA = 1. (Verified for p = 2, m ≤ 5.)
+- *On a line.* For the ray A of K·(1, 1) in arity two of P(K, O): with t = (1 −1), cond(A_m; t, ϖ^m·O) = 0 for every m, and dim tA = 0; with t = (1 0), it is m, and dim tA = 1.
 
 (LSABC26, GenericFibre.lean, tendsto_conditions_div.)
 
@@ -388,7 +388,7 @@ The rays of lines in P(K, O) and their ranks; joins and meets of rays of two lin
 
 ### Dependencies
 
-4.1 uses 1.3, 3.1–3.4, DimensionModulesAndDefinableSubspaces §§1.1, 1.2, 2.1, 3.4, 4.1 and 6.1, and ContinuousRankLatticesAndFiltrationsPartIII §§1.2 and 2.2. 4.2 uses 1.3, 2.2, 3.4 and 4.1. 4.3 uses 1.4, 2.1, 3.1, 3.3, 4.1 and DimensionModulesAndDefinableSubspaces §7.3.
+4.1 uses 1.3, 3.1–3.4, DimensionModulesAndDefinableSubspaces §§1.1, 1.2, 2.1, 3.4, 4.1, 6.1 and 7.1, and ContinuousRankLatticesAndFiltrationsPartIII §§1.2 and 2.2. 4.2 uses 1.3, 2.2, 3.4 and 4.1. 4.3 uses 1.4, 2.1, 3.1, 3.3, 4.1 and DimensionModulesAndDefinableSubspaces §7.3.
 
 ## Layer 5: Integral structures and the index
 
@@ -413,7 +413,7 @@ Route:
 - (b) L followed by A ↦ A_n (4.1(b)). The inclusions are DimensionModulesAndDefinableSubspaces §7.1(a) with ⊥ as second argument, read at depth n through 4.1(c), with lat(⊥, n) = B_n.
 - (c) DimensionModulesAndDefinableSubspaces §7.2(a).
 
-*Needs:* §4.1; DimensionModulesAndDefinableSubspaces §§3.4, 6.1, 7.1, 7.2 and 7.4.
+*Needs:* §§1.4, 4.1 and 4.3; DimensionModulesAndDefinableSubspaces §§3.4, 6.1, 7.1, 7.2, 7.3 and 7.4.
 
 **Checks.**
 
@@ -443,7 +443,7 @@ Route:
 
 - *A uniformiser and a unit.* For the tautological integral structure of 5.1, Checks, in P(K, O): i_n((ϖ^a), ⊤) = min(a, n), increasing, with index a; for a unit c of O, i_n((c), ⊤) = 0.
 - *No junk value.* Mathlib's real supremum of an unbounded family is 0 (`Real.iSup_of_not_bddAbove`). The index is taken in [0, ∞], so a family of truncated indices without bound has index ∞, and finite index is a condition, not a default.
-- *Diagonal and triangular matrices.* For the tautological structure in arity two of P(K, O) and S = ⊤: t = diag(ϖ, ϖ²) has i_n = min(1, n) + min(2, n), that is 0, 2, 3, 3, …, and index 3 = v(det t); t with rows (ϖ, ϖ) and (0, ϖ) has i_n = 2·min(1, n) and index 2 = v(det t). (Verified for p = 2 to n = 6.)
+- *Diagonal and triangular matrices.* For the tautological structure in arity two of P(K, O) and S = ⊤: t = diag(ϖ, ϖ²) has i_n = min(1, n) + min(2, n), that is 0, 2, 3, 3, …, and index 3 = v(det t); t with rows (ϖ, ϖ) and (0, ϖ) has i_n = 2·min(1, n) and index 2 = v(det t).
 
 (LSABC26, IntegralStructure.lean: truncatedIndex, index, HasFiniteIndex, truncatedIndex_nonneg, conditions_lattice, truncatedIndex_eq_val_infComap_sub, lattice_infKer_le_sup_ball, truncatedIndex_add_sub, truncatedIndex_mono. The source's index is a real supremum with the junk value 0 for unbounded families; the index in [0, ∞], (a) and the limit are this roadmap's.)
 
@@ -451,8 +451,8 @@ Route:
 
 Prove, for a κ × ι matrix t over O and a subspace S of M of arity ι:
 
-- (a) *Images.* For a ρ × κ matrix u over O and a lattice D of arity ρ with B_n(ρ) ≤ D: 0 ≤ cond(lat(tS, n); u, D) − cond(lat(S, n); ut, D) ≤ i_n(t, S) ≤ i(t, S).
-- (b) *Kernels.* For n, k ∈ ℕ, a ρ × ι matrix u over O, integers 0 ≤ d_j ≤ n for j ∈ ρ, and D = ∏_j B_(d_j)(1): i_k(t, S) ≤ (n + k)·dim tS + cond(lat(S ∩ ker t, n); u, D) − cond(lat(S, n + k); [t; u], B_(n+k)(κ) ⊕ D) ≤ i_(n+k)(t, S).
+- (a) *Images.* For a ρ × κ matrix u over O and a lattice D of arity ρ with B_n(ρ) ≤ D: 0 ≤ cond(lat(tS, n); u, D) − cond(lat(S, n); ut, D) ≤ i_n(t, S) ≤ i(t, S), with i_n read in [0, ∞].
+- (b) *Kernels.* For n, k ∈ ℕ, a ρ × ι matrix u over O, integers 0 ≤ φ_j ≤ n for j ∈ ρ, and D = ∏_j B_(φ_j)(1): i_k(t, S) ≤ (n + k)·dim tS + cond(lat(S ∩ ker t, n); u, D) − cond(lat(S, n + k); [t; u], B_(n+k)(κ) ⊕ D) ≤ i_(n+k)(t, S).
 
 Route:
 
@@ -463,7 +463,7 @@ Route:
 
 **Checks.**
 
-- *(b) on a line.* For the tautological structure in arity one of P(K, O), S = ⊤, t = (c) with v(c) = m, u = (1) and d = n: one expects n + k conditions and finds max(n + k − m, n), so the middle term is min(m, k), equal to i_k = min(m, k) and at most i_(n+k) = min(m, n + k). (Verified for p = 2, m ≤ 4 and n, k ≤ 3.)
+- *(b) on a line.* Take the tautological structure in arity one of P(K, O), S = ⊤, t = (c) with v(c) = m, u = (1) and D = B_n. Then S ∩ ker t = ⊥ and lat(⊥, n) = B_n, so the second summand vanishes and the first two give n + k. The x ∈ O with c·x ∈ ϖ^(n+k)·O and x ∈ ϖ^n·O form ϖ^(max(n + k − m, n))·O, so the last term is max(n + k − m, n). The middle term is therefore min(m, k): equal to i_k = min(m, k) and at most i_(n+k) = min(m, n + k).
 - *The hypothesis B_n ≤ D is needed in (a).* For the same structure, t = (ϖ²), u = (1), n = 1 and D = ϖ³·O: the difference is 3 − 1 = 2, while i_1 = 1.
 
 (LSABC26, IntegralStructure.lean: conditions_map_sub_mem_Icc, conditions_infKer_sub_mem_Icc, with the example of its docstring.)
@@ -494,7 +494,7 @@ The tautological integral structure of a module of rays; the truncated indices o
 
 ### Dependencies
 
-5.1 uses 4.1 and DimensionModulesAndDefinableSubspaces §§3.4, 6.1, 7.1, 7.2 and 7.4. 5.2 uses 1.3, 2.2, 3.1, 3.4, 5.1 and DimensionModulesAndDefinableSubspaces §§3.4 and 6.1. 5.3 uses 1.3, 2.2, 5.1, 5.2 and DimensionModulesAndDefinableSubspaces §3.2. 5.4 uses 1.3, 2.2, 5.1–5.3 and DimensionModulesAndDefinableSubspaces §3.4. The Checks use 1.2.
+5.1 uses 1.4, 4.1, 4.3 and DimensionModulesAndDefinableSubspaces §§3.4, 6.1, 7.1, 7.2, 7.3 and 7.4. 5.2 uses 1.3, 2.2, 3.1, 3.4, 5.1 and DimensionModulesAndDefinableSubspaces §§3.4 and 6.1. 5.3 uses 1.3, 2.2, 5.1, 5.2 and DimensionModulesAndDefinableSubspaces §3.2. 5.4 uses 1.3, 2.2, 5.1–5.3 and DimensionModulesAndDefinableSubspaces §3.4. The Checks use 1.2.
 
 ## Layer 6: Rays and integral structures over a discrete valuation ring
 
@@ -525,11 +525,11 @@ Route:
 
 ### 6.2 The rays of a complete discrete valuation ring
 
-Suppose that O is complete (Mathlib `IsAdicComplete` for its maximal ideal). Prove that, for every arity ι, Ψ is a bijection from the K-subspaces of V^ι onto the rays of P(V, o) of arity ι, with inverse A ↦ K·⋂_n A_n. Hence Ψ is an isomorphism of calculi over O from the normalised field calculus of V read over O onto Rays(P(V, o)): the calculus whose objects of arity ι are the K-subspaces of V^ι, with hom(W, W′) the matrices t over O with tW ⊆ W′, the operations of subspaces and the value dim_K/d. It keeps hom and the value and commutes with both operations.
+Suppose that O is complete (Mathlib `IsAdicComplete` for its maximal ideal). Prove that, for every arity ι, Ψ is a bijection from the K-subspaces of V^ι onto the rays of P(V, o) of arity ι, with inverse A ↦ K·⋂_n A_n. Hence Ψ is an isomorphism of calculi over O from the normalised field calculus of V read over O onto Rays(P(V, o)): the calculus whose objects of arity ι are the K-subspaces of V^ι, with hom(W, W′) the matrices t over O with tW ⊆ W′, the operations of subspaces and the value dim_K/d. It keeps hom and the value and commutes with both operations. Through Ψ this calculus satisfies the axioms of Rays(P(V, o)), a dimension module over O (4.1).
 
 Route: for a ray A, put Ã = ⋂_n A_n.
 
-- Ã + ϖ^n·o^ι = A_n. Given y ∈ A_n, choose y_m ∈ A_m for m ≥ n with y_n = y and y_(m+1) − y_m ∈ ϖ^m·o^ι, using A_(m+1) ⊔ B_m = A_m (3.1(c)). The y_m converge in o^ι (completeness), and the limit lies in every A_m, as B_m ≤ A_m.
+- Ã + ϖ^n·o^ι = A_n. Given y ∈ A_n, choose y_m ∈ A_m for m ≥ n with y_n = y and y_(m+1) − y_m ∈ ϖ^m·o^ι, using A_(m+1) ⊔ B_m = A_m (3.1(c)). The y_m converge in o^ι, coordinatewise in a basis of this free O-module of rank d·#ι, as O is complete; the limit lies in every A_m, as B_m ≤ A_m.
 - Ã is saturated: if ϖx ∈ Ã, then x ∈ B_0 ⊓ π^(−1)A_(1+n) = A_n for every n (3.1(c)). So Ã = K·Ã ∩ o^ι and A = Ψ(K·Ã).
 - With 6.1, Ψ is a bijection that keeps hom, and its values are dim_K/d (6.1(a)). A bijection between strict calculi that keeps and reflects hom commutes with both operations, which (P3) and (P4) fix (DimensionModulesAndDefinableSubspaces §1.1(d), with strictness).
 
@@ -540,7 +540,7 @@ Route: for a ray A, put Ã = ⋂_n A_n.
 - *ℤ_p.* For O = ℤ_p, the ray A of 6.1, Checks, is Ψ(ℚ_p·(1, α)).
 - *Only matrices over O act.* The 1 × 1 matrix (ϖ⁻¹) maps the subspace K of arity one into itself, but it maps no member of the constant ray Ψ(K) = (O)_n into the same member: it sends O to ϖ⁻¹O.
 
-(No source. LSABC26, GenericFibre.lean, the docstring of genericFibre, says that for a discrete valuation the rays are the subspaces over the completion, and proves nothing about it.)
+(No source. LSABC26, GenericFibre.lean, the docstring of genericFibre, asserts without proof that over a discrete valuation the rays correspond to subspaces over the completion.)
 
 ### 6.3 Comparison along the completion
 
@@ -580,7 +580,7 @@ So Rays(P(V, o)) is isomorphic, by an exact bijection that keeps the value, to t
 
 Route: 6.3, then 6.2 for Ô. For Φ∘Ψ: W ∩ o^ι is a direct summand of o^ι (6.1(a)), so Ô·(W ∩ o^ι) is a direct summand of ô^ι with K̂-span K̂ ⊗_K W, hence equal to (K̂ ⊗_K W) ∩ ô^ι.
 
-*Needs:* §§6.1, 6.2 and 6.3.
+*Needs:* §§6.1, 6.2 and 6.3; DimensionModulesAndDefinableSubspaces §7.3.
 
 **Checks.**
 
@@ -591,25 +591,26 @@ Route: 6.3, then 6.2 for Ô. For Φ∘Ψ: W ∩ o^ι is a direct summand of o^ι
 
 ### 6.5 Integral structures from saturated lattices
 
-Let R be a discrete valuation ring with fraction field F, uniformiser ϖ and normalised valuation v, K a field with a ring map K → F, and O a commutative ring with ring maps O → K and O → R whose composites to F agree. Let M be the normalised field calculus of K^d over K, a dimension module (DimensionModulesAndDefinableSubspaces §6.1, Checks), and P = P(F^d, R^d) over R (1.2). For a K-subspace S of (K^d)^ι, write F·S for its F-span in (F^d)^ι, Λ(S) = F·S ∩ R^(dι), and lat(S, n) = Λ(S) + ϖ^n·R^(dι). Prove:
+Let R be a discrete valuation ring with fraction field F, uniformiser ϖ and normalised valuation v, K a field with a ring map K → F, and O a commutative ring with ring maps O → K and O → R whose composites to F agree. Let M be the normalised field calculus of K^d over K (the Conventions of DimensionModulesAndDefinableSubspaces), and P = P(F^d, R^d) over R (1.2). For a K-subspace S of (K^d)^ι, write F·S for its F-span in (F^d)^ι, Λ(S) = F·S ∩ R^(dι), and lat(S, n) = Λ(S) + ϖ^n·R^(dι). Prove:
 
-- (a) L(S) = (lat(S, n))_n = Ψ(F·S) (6.1) is an integral structure of M in P over O.
+- (a) M is a dimension module over K (DimensionModulesAndDefinableSubspaces §6.1), and L(S) = (lat(S, n))_n = Ψ(F·S) (6.1) is an integral structure of M in P over O.
 - (b) i_n(t, S) = length_R(Λ(tS)/(t·Λ(S) + ϖ^n·Λ(tS)))/d. Every matrix t over O has finite index on every S: i(t, S) = idx(Λ(tS), t·Λ(S))/d, attained for n large.
-- (c) For d = 1, ι = κ = 1, S = K and t = (a) with a ≠ 0: i_n = min(v(a), n) and i = v(a). For a square t with nonzero determinant and S = ⊤: i(t, ⊤) = v(det t).
+- (c) For d = 1, ι = κ = 1, S = K and t = (a) with a of nonzero image in K: i_n = min(v(a), n) and i = v(a). For a square t whose determinant has nonzero image in K, and S = ⊤: i(t, ⊤) = v(det t). Here v is read on the images of a and det t in F.
 - (d) For g ∈ GL_d(K) whose image in GL_d(F) lies in GL_d(R), acting on each coordinate, L is equivariant for the exact map S ↦ g·S of M and the symmetry of P given by g.
 
 Route:
 
-- (a) If tS ⊆ T, then t·(F·S) ⊆ F·T, and t maps R^(dι) into R^(dκ). Ranks: rank Ψ(F·S) = dim_F(F·S)/d (6.1(a)) = dim_K S/d, since F ⊗_K S → F·S is injective.
+- (a) M is a strict calculus: (P0)–(P5) hold for subspaces with dim/d, (P6) is the isomorphism A/(A ∩ t⁻¹B) ≅ (tA + B)/B, x ↦ tx (DimensionModulesAndDefinableSubspaces §1.1), and a subspace inside another of no larger dimension equals it (DimensionModulesAndDefinableSubspaces §2.1). (R1) holds with 0 and (K^d)^ι. (R2): values lie in (1/d)ℤ, so along a Cauchy sequence the distance between late terms is 0 and the sequence converges (DimensionModulesAndDefinableSubspaces §1.2). (R3) and (R4): dim 0 = 0 and dim (K^d)^ι/d = #ι. For L: if tS ⊆ T, then t·(F·S) ⊆ F·T, and t maps R^(dι) into R^(dκ). Ranks: rank Ψ(F·S) = dim_F(F·S)/d (6.1(a)) = dim_K S/d, since F ⊗_K S → F·S is injective.
 - (b) Λ(tS) is saturated and contains t·Λ(S), which spans F·tS. By the modular law and saturation, Λ(tS) ∩ (t·Λ(S) + ϖ^n·R^(dκ)) = t·Λ(S) + ϖ^n·Λ(tS); then the definition and the values of 1.2. Some ϖ^N·Λ(tS) lies in t·Λ(S) (Tau Ceti `Submodule.IsFullLattice.exists_maximalIdeal_pow_smul_le`), and the length of Λ(tS)/t·Λ(S) is the length index.
-- (c) Λ = R and t·Λ = aR for the first claim. For the second, Λ(⊤) = R^(dι) and t acts on (F^d)^ι with determinant (det t)^d (Tau Ceti `Submodule.lengthIndex_map_right_self_eq_log_ordFrac_det`).
+- (c) The image of a in K is a unit, so tS = S and Λ(tS) = R, while t·Λ(S) = aR with a read in R; its image in F is nonzero, as K → F is injective. For the second, t is invertible over K, so t⊤ = ⊤, Λ(⊤) = R^(dι), and t acts on (F^d)^ι with determinant (det t)^d (Tau Ceti `Submodule.lengthIndex_map_right_self_eq_log_ordFrac_det`).
 - (d) g(F·S ∩ R^(dι)) = g·F·S ∩ R^(dι), and the action of g on F^d is a symmetry (1.4, Checks).
 
-*Needs:* §§1.2, 1.4, 5.1, 5.2 and 6.1; DimensionModulesAndDefinableSubspaces §§6.1 and 7.3; Tau Ceti `Submodule.IsFullLattice.exists_maximalIdeal_pow_smul_le`, `Submodule.lengthIndex_map_right_self_eq_log_ordFrac_det`.
+*Needs:* §§1.2, 1.4, 5.1, 5.2 and 6.1; DimensionModulesAndDefinableSubspaces §§1.1, 1.2, 2.1, 6.1 and 7.3; Tau Ceti `Submodule.IsFullLattice.exists_maximalIdeal_pow_smul_le`, `Submodule.lengthIndex_map_right_self_eq_log_ordFrac_det`.
 
 **Checks.**
 
-- *ℚ and ℤ₂.* For O = ℤ, K = ℚ, R = ℤ₂ and d = 1: i_n((a), ℚ) = min(v_2(a), n) for a ≠ 0. (Verified for 1 ≤ a < 40 and n ≤ 5.)
+- *ℚ and ℤ₂.* For O = ℤ, K = ℚ, R = ℤ₂ and d = 1: i_n((a), ℚ) = min(v_2(a), n) for a ≠ 0.
+- *The hypothesis of (c) is read in K.* For O = ℤ[x] with x ↦ 0 in K = F = ℚ and in R = ℤ_(p), d = 1, S = ℚ and t = (x): x ≠ 0 in O, but t acts as 0 on both sides, so tS = 0, lat(tS, n) = p^n·ℤ_(p) = t·lat(S, n) + B_n and every i_n is 0, not min(v(0), n) = n.
 - *Matrices of arity two.* For d = 1 and S = ℚ²: t = diag(2, 4) has i_n = min(1, n) + min(2, n) and index 3 = v_2(det t); t with rows (2, 2) and (0, 2) has i_n = 2·min(1, n) and index 2.
 - *ℤ_(p) and ℤ_p.* O = ℤ with R = ℤ_(p) (F = ℚ) and with R = ℤ_p (F = ℚ_p) give the same lattices between balls (6.3, Checks), hence the same truncated indices.
 
@@ -621,11 +622,11 @@ Rays of lines over ℤ_(p) and ℤ_p, and a ray of ℤ_(p) that comes from no ra
 
 ### Dependencies
 
-6.1 uses 1.2, 1.4, 3.1 and 4.1. 6.2 uses 3.1, 4.1, 6.1 and DimensionModulesAndDefinableSubspaces §§1.1 and 2.1. 6.3 uses 1.2, 2.1, 3.1, 4.1 and DimensionModulesAndDefinableSubspaces §1.1. 6.4 uses 6.1–6.3. 6.5 uses 1.2, 1.4, 5.1, 5.2, 6.1 and DimensionModulesAndDefinableSubspaces §§6.1 and 7.3.
+6.1 uses 1.2, 1.4, 3.1 and 4.1. 6.2 uses 3.1, 4.1, 6.1 and DimensionModulesAndDefinableSubspaces §§1.1 and 2.1. 6.3 uses 1.2, 2.1, 3.1, 4.1 and DimensionModulesAndDefinableSubspaces §1.1. 6.4 uses 6.1–6.3 and DimensionModulesAndDefinableSubspaces §7.3. 6.5 uses 1.2, 1.4, 5.1, 5.2, 6.1 and DimensionModulesAndDefinableSubspaces §§1.1, 1.2, 2.1, 6.1 and 7.3.
 
 ## Downstream consumers
 
-- LogVolumesOfLabelledMatricesAndTheirModelsPartII builds the lattice system at a place of a convex log volume, with base lattice U(0, 0) and π^s lowering shifts by s, and the steps of its labels as subspaces of arity one of the module of rays. It uses 1.1, 1.3, 1.4, Layer 2, 3.1, 3.3, 3.4 and Layer 4.
+- The lattice system at a place of a convex log volume of LogVolumesOfLabelledMatricesAndTheirModels, with base lattice U(0, 0) and π^s lowering shifts by s, and the steps of its labels as subspaces of arity one of the module of rays, are outside this roadmap: they are the subject of a second part of LogVolumesOfLabelledMatricesAndTheirModels, which uses 1.1, 1.3, 1.4, Layer 2, 3.1, 3.3, 3.4 and Layer 4.
 
 ## Scope and ownership
 
@@ -648,7 +649,7 @@ Stated elsewhere and used here, not restated:
 Outside this roadmap:
 
 - The lattices between B_n and B_0 as a dimension module "o/π^n o", reduction modulo π^n commuting with images up to i_n/n, and the local height pairing through Rees lattices (LSABC26, Place/Reduction.lean and Place/Pairing.lean) are the subject of a second part of this roadmap.
-- The lattice system of a convex log volume belongs to LogVolumesOfLabelledMatricesAndTheirModelsPartII, and the adelic model, with one lattice system at a place for each prime and an equivariant integral structure over a ring of integers, to a later part of that family.
+- The lattice system of a convex log volume is the subject of a second part of LogVolumesOfLabelledMatricesAndTheirModels, and the adelic model, with one lattice system at a place for each prime and an equivariant integral structure over a ring of integers, to a later part of that family.
 
 Roadmaps and libraries that use nearby words own other objects:
 
@@ -656,6 +657,7 @@ Roadmaps and libraries that use nearby words own other objects:
 - RiemannHypothesisForDirichletLFunctions/HermitianFormsAndLattices, §4.0b, treats the index of two lattices of one vector space over a discrete valuation ring; its carrier, Tau Ceti `Submodule.lengthIndex`, is the log volume of 1.2.
 - ReductiveGroupsPartII, RG2.2.4, treats periodic lattice chains of one vector space over a local field as points of the building of GL(V); it has no calculus in all arities.
 - EulerSystemsAndKolyvaginSystems and HeegnerPointEulerSystems use "truncated index" for divisibility indices of Kolyvagin classes, another object.
+- ArithmeticGaussianGeometriesPartII calls the saturated realisation of a Gaussian model in a closed system at each prime its integral structure, and ArakelovDegreesOnArithmeticGaussianGeometriesPartII, §3.3, defines a change of integral structure as a choice of points n_ℓ of index 0 in its spaces X_ℓ. Both concern the closed systems T_ℓ of an arithmetic Gaussian geometry, not integral structures in the sense of 5.1.
 
 ## Exact supplier contracts
 
@@ -684,15 +686,15 @@ Roadmaps and libraries that use nearby words own other objects:
 ### From TauCetiRoadmap.DimensionModulesAndDefinableSubspaces
 
 - §1.1: submodule calculi, (P0)–(P6) and the rules (a)–(d), used throughout.
-- §1.2: the distance d, continuity of the two operations and of val, completeness in every arity, used in 1.1, 2.1, 3.3, 3.4 and 4.1.
-- §2.1: strict calculi, used in 1.1, 1.2, 2.2, 3.3, 4.1 and 6.2; its Check on the lattices of a lattice system, used in a Check of 1.1.
+- §1.2: the distance d, continuity of the two operations and of val, completeness in every arity, used in 1.1, 2.1, 3.3, 3.4, 4.1 and 6.5.
+- §2.1: strict calculi, used in 1.1, 1.2, 2.2, 3.3, 4.1, 6.2 and 6.5; its Check on the lattices of a lattice system, used in a Check of 1.1.
 - §2.4: the representation by points, used for identities proved by points in 1.3 and 2.2; its Check on the zero ring, used in a Check of 1.1.
 - §3.1: the modular lattice of subspaces, used in 2.1.
 - §3.2: products, direct sums, boxes and powers, their monotonicity, and every matrix lies in hom(U^ι, U^κ), used in 1.1, 1.3, 2.2 and 5.3.
 - §3.4: images, kernels and preimages with least and greatest subspaces, s(tA) = (st)A and A ∩ ker [k; p] = (A ∩ ker k) ∩ ker p, used in 4.1, 5.1, 5.2 and 5.4.
 - §4.1: val modular and strictly increasing on subspaces of one arity, rel, d a metric, completeness and real-valued lattices, used in 1.2, 1.3, 2.2, 3.1–3.3 and 4.1.
-- §6.1: dimension modules, rank–nullity and the field calculi among its Checks, used in 4.1, 5.1, 5.2 and 6.5.
-- §§7.1–7.4: lax maps and their criterion, reductions along a ring map, exact maps with the monoid they form and equivariance, and the equal-mass clauses, used in 1.1, 1.4, 2.1, 4.3, 5.1 and 6.5.
+- §6.1: dimension modules and rank–nullity, used in 4.1, 5.1, 5.2 and 6.5; 6.5 proves that the normalised field calculus of the Conventions there satisfies its axioms.
+- §§7.1–7.4: lax maps and their criterion, reductions along a ring map, exact maps with the monoid they form and equivariance, and the equal-mass clauses, used in 1.1, 1.4, 2.1, 4.1, 4.3, 5.1, 6.4 and 6.5.
 - The companion Lean file restates the definitions of submodule calculi, strict calculi, completeness, dimension modules, reductions and exact maps with identical bodies.
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrationsPartIII

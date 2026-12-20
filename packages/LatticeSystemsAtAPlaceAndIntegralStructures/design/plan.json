@@ -159,7 +159,7 @@
      "id": "1.3",
      "kind": "theorem",
      "name": "IsLatticeSystemAtPlace.value_ballObject",
-     "statement": "Balls B_φ(ι) = (π^φ o)^ι: (a) val B_φ = −φ·#ι, π^s B_φ = B_(s+φ), φ ↦ B_φ antitone, B_φ(ι) the box of copies of B_φ(1), B_φ(ι ⊔ κ) = B_φ(ι) ⊕ B_φ(κ), B_n(ι) ≤ ∏ B_(d_i)(1) for d_i ≤ n; (b) every matrix maps X ≤ B_φ(ι) into Y ≥ B_φ(κ); (c) B_φ(κ) ≤ T ⇒ g(S ⊔ B_φ) + T = gS + T; (d) (B_φ ⊓ X) ∩ g⁻¹(B_φ ⊓ Y) = B_φ ⊓ (X ∩ g⁻¹Y), and B_φ ≤ X, Y ⇒ B_φ ≤ X ∩ g⁻¹Y; (e) B_0 ⊓ π^(−s)X = π^(−s)(X ⊓ B_s) and val(B_0 ⊓ π^(−s)X) = val X − val(X ⊔ B_s).",
+     "statement": "Balls B_φ(ι) = (π^φ o)^ι: (a) val B_φ = −φ·#ι, π^s B_φ = B_(s+φ), φ ↦ B_φ antitone, B_φ(ι) the box of copies of B_φ(1), B_φ(ι ⊔ κ) = B_φ(ι) ⊕ B_φ(κ), B_n(ι) ≤ ∏ B_(φ_i)(1) for φ_i ≤ n; (b) every matrix maps X ≤ B_φ(ι) into Y ≥ B_φ(κ); (c) B_φ(κ) ≤ T ⇒ g(S ⊔ B_φ) + T = gS + T; (d) (B_φ ⊓ X) ∩ g⁻¹(B_φ ⊓ Y) = B_φ ⊓ (X ∩ g⁻¹Y), and B_φ ≤ X, Y ⇒ B_φ ≤ X ∩ g⁻¹Y; (e) B_0 ⊓ π^(−s)X = π^(−s)(X ⊓ B_s) and val(B_0 ⊓ π^(−s)X) = val X − val(X ⊔ B_s).",
      "hypotheses": [
       "P a lattice system at a place over R",
       "φ, s ∈ ℤ",
@@ -458,9 +458,9 @@
        "statement": "Ov + ϖ^nO² is a ray of val −n for primitive v; for v = (ϖ, ϖ), D_(1,0) gives O(1,1) + ϖO² at depth 1."
       },
       {
-       "name": "saturation and lifting",
+       "name": "images and solutions of ϖ^a",
        "kind": "computation",
-       "statement": "t = ϖ^a: images moved to O by D_(k,l), k ≥ a; solutions moved to the balls by D_(k,l), l ≥ a."
+       "statement": "t = ϖ^a: the images ϖ^(min(a, n))O go to the constant ray O under D_(k,l), k ≥ a; the solutions of ϖ^a·x ∈ ϖ^n·O, ϖ^(max(n − a, 0))O, go to the ray of balls under D_(k,l), l ≥ a."
       },
       {
        "name": "val not linear off rays",
@@ -612,7 +612,7 @@
       {
        "name": "growth of images",
        "kind": "computation",
-       "statement": "t = ϖ^a on O: val I_m/m = −min(a, m)/m → 0."
+       "statement": "t = ϖ^a, A the constant ray O, A′ the ray of balls: I_m = ϖ^(min(a, m))O, val I_m/m = −min(a, m)/m → 0 = val(lim I)_1."
       }
      ]
     }
@@ -646,6 +646,7 @@
       "roadmap:DimensionModulesAndDefinableSubspaces §3.4",
       "roadmap:DimensionModulesAndDefinableSubspaces §4.1",
       "roadmap:DimensionModulesAndDefinableSubspaces §6.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.1",
       "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §1.2",
       "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2"
      ],
@@ -768,11 +769,14 @@
       "where": "src/New/Foundations/Place/IntegralStructure.lean: IntegralStructure, lattice, isRay, val_lattice, isLax_lattice, lattice_app, lattice_bot, mapSup_lattice_le, lattice_infKer_le"
      },
      "prerequisites": [
+      "target:1.4",
       "target:4.1",
+      "target:4.3",
       "roadmap:DimensionModulesAndDefinableSubspaces §3.4",
       "roadmap:DimensionModulesAndDefinableSubspaces §6.1",
       "roadmap:DimensionModulesAndDefinableSubspaces §7.1",
       "roadmap:DimensionModulesAndDefinableSubspaces §7.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.3",
       "roadmap:DimensionModulesAndDefinableSubspaces §7.4"
      ],
      "api": [
@@ -879,12 +883,12 @@
      "id": "5.3",
      "kind": "theorem",
      "name": "IsIntegralStructure.truncIndex_le_conditionCount_kernel",
-     "statement": "(a) Images: for u over O and B_n(ρ) ≤ D, 0 ≤ cond(lat(tS, n); u, D) − cond(lat(S, n); ut, D) ≤ i_n(t, S) ≤ i(t, S). (b) Kernels: for d_j ≤ n and D = ∏_j B_(d_j)(1), i_k ≤ (n + k)·dim tS + cond(lat(S ∩ ker t, n); u, D) − cond(lat(S, n + k); [t; u], B_(n+k)(κ) ⊕ D) ≤ i_(n+k).",
+     "statement": "(a) Images: for u over O and B_n(ρ) ≤ D, 0 ≤ cond(lat(tS, n); u, D) − cond(lat(S, n); ut, D) ≤ i_n(t, S) ≤ i(t, S), i_n read in [0, ∞]. (b) Kernels: for φ_j ≤ n and D = ∏_j B_(φ_j)(1), i_k ≤ (n + k)·dim tS + cond(lat(S ∩ ker t, n); u, D) − cond(lat(S, n + k); [t; u], B_(n+k)(κ) ⊕ D) ≤ i_(n+k).",
      "hypotheses": [
       "L an integral structure",
       "t, u matrices over O",
       "B_n(ρ) ≤ D in (a)",
-      "0 ≤ d_j ≤ n in (b)"
+      "0 ≤ φ_j ≤ n in (b)"
      ],
      "locator": {
       "source": "LSABC26",
@@ -902,7 +906,7 @@
       {
        "name": "(b) on a line",
        "kind": "computation",
-       "statement": "t = (c), v(c) = m, u = 1, d = n: middle term min(m, k), between i_k = min(m, k) and i_(n+k) = min(m, n + k)."
+       "statement": "t = (c), v(c) = m, u = 1, D = B_n: the last term is max(n + k − m, n), the middle term min(m, k), between i_k = min(m, k) and i_(n+k) = min(m, n + k)."
       },
       {
        "name": "B_n ≤ D needed in (a)",
@@ -1002,7 +1006,7 @@
      "id": "6.2",
      "kind": "theorem",
      "name": "bijective_subspaceRay_of_isAdicComplete",
-     "statement": "For complete O, Ψ is a bijection from K-subspaces of V^ι onto rays, inverse A ↦ K·⋂_n A_n; an isomorphism of calculi over O from the normalised field calculus of V read over O onto Rays(P(V, o)).",
+     "statement": "For complete O, Ψ is a bijection from K-subspaces of V^ι onto rays, inverse A ↦ K·⋂_n A_n; an isomorphism of calculi over O from the normalised field calculus of V read over O onto Rays(P(V, o)), through which that calculus satisfies the axioms of the dimension module Rays(P(V, o)).",
      "hypotheses": [
       "O a complete discrete valuation ring"
      ],
@@ -1099,7 +1103,8 @@
      "prerequisites": [
       "target:6.1",
       "target:6.2",
-      "target:6.3"
+      "target:6.3",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.3"
      ],
      "api": [],
      "tests": [
@@ -1119,11 +1124,12 @@
      "id": "6.5",
      "kind": "construction",
      "name": "saturatedIntegralStructure",
-     "statement": "For a discrete valuation ring R with fraction field F, a field map K → F and compatible maps O → K, O → R: lat(S, n) = (F·S ∩ R^(dι)) + ϖ^n·R^(dι) is an integral structure of the normalised field calculus of K^d in P(F^d, R^d) over O; i_n(t, S) = length(Λ(tS)/(tΛ(S) + ϖ^nΛ(tS)))/d and i(t, S) = idx(Λ(tS), tΛ(S))/d finite; d = 1, t = (a): i_n = min(v(a), n); i(t, ⊤) = v(det t); equivariance under GL_d(K) ∩ GL_d(R).",
+     "statement": "For a discrete valuation ring R with fraction field F, a field map K → F and compatible maps O → K, O → R: lat(S, n) = (F·S ∩ R^(dι)) + ϖ^n·R^(dι) is an integral structure of the normalised field calculus of K^d, a dimension module over K, in P(F^d, R^d) over O; i_n(t, S) = length(Λ(tS)/(tΛ(S) + ϖ^nΛ(tS)))/d and i(t, S) = idx(Λ(tS), tΛ(S))/d finite; d = 1, t = (a) with a of nonzero image in K: i_n = min(v(a), n); i(t, ⊤) = v(det t) when det t has nonzero image in K, v read on the images in F; equivariance under GL_d(K) ∩ GL_d(R).",
      "hypotheses": [
       "R a discrete valuation ring with fraction field F",
       "K a field with K → F",
-      "O a commutative ring with compatible maps to K and R"
+      "O a commutative ring with compatible maps to K and R",
+      "in (c): a, and det t, of nonzero image in K"
      ],
      "locator": {
       "source": "LSABC26",
@@ -1135,6 +1141,9 @@
       "target:5.1",
       "target:5.2",
       "target:6.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.1",
       "roadmap:DimensionModulesAndDefinableSubspaces §6.1",
       "roadmap:DimensionModulesAndDefinableSubspaces §7.3",
       "tauceti:Submodule.IsFullLattice.exists_maximalIdeal_pow_smul_le",
@@ -1157,6 +1166,11 @@
        "name": "ℚ and ℤ₂",
        "kind": "computation",
        "statement": "i_n((a), ℚ) = min(v_2(a), n)."
+      },
+      {
+       "name": "hypothesis of (c) read in K",
+       "kind": "non-example",
+       "statement": "O = ℤ[x], x ↦ 0 in K = F = ℚ and R = ℤ_(p), t = (x): x ≠ 0 in O but every i_n is 0, not min(v(0), n) = n."
       },
       {
        "name": "arity two",
@@ -1219,11 +1233,6 @@
    "what": "real-valued lattices, in the last Check of 1.1 only."
   }
  ],
- "consumers": [
-  {
-   "roadmap": "LogVolumesOfLabelledMatricesAndTheirModelsPartII",
-   "what": "the lattice system at a place of a convex log volume and the steps of its labels as subspaces of the module of rays; uses 1.1, 1.3, 1.4, Layer 2, 3.1, 3.3, 3.4 and Layer 4."
-  }
- ],
+ "consumers": [],
  "gaps": []
 }
