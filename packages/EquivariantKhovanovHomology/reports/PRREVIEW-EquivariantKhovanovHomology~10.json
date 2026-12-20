@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantKhovanovHomology~10",
+  "head": "3948207b62ad6f05d93ee567af59ceeb6f898b36",
+  "pr": 3774,
+  "folder": "EquivariantKhovanovHomology",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 20 changed lines since f1c32b5: the previous report had no finding; its small corrections C01 and C02 are repaired and were recomputed against Rasmussen §2.4 and Bar-Natan–Morrison §§4–5 (colours exchanged, unit multiple 2^k(−2)^l, multiset of linking numbers on two components and the Hopf link); format notes N01–N03 carried. core = true checked. Scope check made in full (first form). Dependency check 0 problems; elaboration of Suggested.lean: three sorry warnings only; cited supplier sections resolved on main and at the open head; the section check's nine unresolved citations set aside as false positives; pull request text read against the head.",
+  "text": "f285146abf3215ca"
+ }
+}
