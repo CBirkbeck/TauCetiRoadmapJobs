@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InductionRestriction~26",
+  "head": "4176a8a3eea3608b2faaf820c093676a574b8838",
+  "pr": 6847,
+  "folder": "RepresentationTheory/InductionRestriction",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 137 changed lines since bca30b5. Checked: the previous review's finding and remarks, finding by finding (R01 repaired); every statement of the new sections 7.9 and 7.10 recomputed on C4, C2xC2 twisted, S3 and Q8; the four locators of Naidu-Nikshych-Witherspoon (Lemmas 3.9 and 5.8, Propositions 4.8 and 6.8) read in arXiv v2; the two SemisimpleAlgebras citations resolved on main; the Tau Ceti and Mathlib declarations of the needs lines opened at the pins; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry and two linter warnings in untouched text; one automatic check (a file outside the folder, required by the repository's fingerprint rule) set aside as a false positive.",
+  "text": "09c2bc833406e31d",
+  "supplier_gaps": "add"
+ }
+}
