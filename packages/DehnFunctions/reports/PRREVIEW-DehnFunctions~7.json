@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DehnFunctions~7",
+  "head": "ad70fff70331b9f13c542b9bbe1d70b306a9cd10",
+  "pr": 6801,
+  "folder": "DehnFunctions",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. Both findings of the previous review are repaired (reflexivity of the comparison in 2.1; the needs of 3.3 now cite CoarseGeometryOfGroupsDictionary 1.2 and 1.4 on main, both read and found to state what is used). All 15 sampled sections recomputed, with the new transitivity counterexample of 2.1 (it refutes the previous review's C02, which was mistaken). No cited source could be read legally; 2.1, 2.2, 3.3 and 6.2 were compared with Riley, arXiv:math/0603059. 27 library declarations opened at the pins. Suggested.lean elaborates with 16 sorry warnings only; one-tactic probe closes none; 25 signatures compared with the README. Dependency check: 0 problems. Section check: two UNRESOLVED lines for CoarseGeometryOfGroupsDictionary, set aside as false positives: the roadmap is on main, the check read the branch point b6636c4 which predates it; merging main into the branch resolves them (trial merge clean).",
+  "text": "a70998c9a984acfd",
+  "supplier_gaps": "add"
+ }
+}
