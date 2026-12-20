@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~127",
+  "head": "ae4b87884f3972cc058bf380c6c9ddaba564c7ed",
+  "pr": 7237,
+  "folder": "GeometricTopology",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 24 changed lines since 992c940. Checked the new section 7.5 (the l1 seminorm on relative homology) by computed instances, against nine pinned Tau Ceti and Mathlib declarations and against the consumer's section 4.1, and the added downstream-consumer entry; placement, numbering and ownership of the addition; the description. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean (unchanged) elaborates with 38 sorry warnings only. No sampled target lies in a changed or affected passage. Same head as the previous review, whose small corrections stand.",
+  "text": "d5c8237d3df76f13",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ae4b87884f3972cc058bf380c6c9ddaba564c7ed",
+   "head": "fc9da627d3b8a1810e6c70db07c9bab513406f59",
+   "findings": 3,
+   "lines": 11,
+   "folders": [
+    "GeometricTopology"
+   ],
+   "corrections": true,
+   "onto": "cfd6db8f7e2a9a27ba853db669317fda3b0c6748"
+  }
+ }
+}
