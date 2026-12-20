@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicPeriodRings~48",
+  "head": "adf6ae5f55b40301d8dd8d4d77c6a436fff7c5ce",
+  "pr": 7290,
+  "folder": "PadicPeriodRings",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 41 changed lines since ead5979. Recomputed the two new statements (D_cris = D_max and injectivity of the maximal comparison map in 7.2; the maximal-period criterion in 7.3) and their routes on degenerate instances, the reworded Check of 5.6 and the Needs line of 7.3; sample locators of 5.2 and 5.3 read in Colmez (1998, 2002) and Brinon (2022); Brinon-Conrad and Fontaine's semistable paper not read. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only. Pull request text agrees with the head.",
+  "text": "34252569a6b88222",
+  "supplier_gaps": "add"
+ }
+}
