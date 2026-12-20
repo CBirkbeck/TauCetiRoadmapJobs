@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SurgeryTheory~5",
+  "head": "185a19a74766ce26d002c5b70dbe091821014d96",
+  "pr": 7227,
+  "folder": "SurgeryTheory",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Scope check passed (mainstream mathematics). Previous findings R01, R02, C01, C03, N01 repaired; C02 deferred (D01 stands). Seeded sample of 15 targets: 0.1, 1.5, 8.5, 11.1, 11.2 checked against Lueck, Bass-Heller-Swan, Kervaire, Lurie, Ravenel and Kirby-Taylor (21 locators agree); the Wall, Ranicki, Milnor, Rourke-Sanderson, Stasheff and Spivak locators are not verifiable. Adversarial table of 30 rows with computed values; R01 (P2) the PL Whitney trick of 1.3 lacks connectedness and lifting hypotheses and does not cover the self-intersection use of 8.1; R02 (P2) a Check of 5.3 calls composition with a self homotopy equivalence a translation. C01: 7.3 omits the trivial-formation relation that oddRelations has. Dependency check 195 edges, 0 problems; section check 0 findings; Suggested.lean elaborates with eight sorry warnings only; one-tactic probe closes nothing; all automatic checks passed.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the line `core = true` has to be added after `topic = \"math.GT\"` in `TauCetiRoadmap/SurgeryTheory/metadata.toml`.",
+    "where": "`core = true` in TauCetiRoadmap/SurgeryTheory/metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-SurgeryTheory~3"
+   }
+  ],
+  "text": "4aaed9bb9231a079",
+  "supplier_gaps": "add"
+ }
+}
