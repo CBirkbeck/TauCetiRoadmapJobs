@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SoergelBimodules~6",
+  "head": "6269e6a98df92620f36c4ec1a6541d06183842e2",
+  "pr": 7172,
+  "folder": "SoergelBimodules",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 131 changed lines since 7878061. Checked: previous R01 and C01 repaired; the new passages of 2.2, 2.3, 2.5, 6.1 and the References against Elias-Williamson Localized calculus (arXiv v2: Theorem 1.6, sections 1, 2, 5, 5.2, 5.3, 7), Abe (arXiv v2: Theorems 1.2, 3.9, section 3.4, Lemma 3.14), Soergel calculus (arXiv v1: Propositions 6.6, 6.9, section 5.4, section 7) and Elias (Proposition 3.27); the A2 over F3 Check recomputed (-6, 3, 3, -6); supplier citations of 2.2 and 6.1 resolved on main; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning; the pull request description read against the head. One small correction: the odd-unbalanced case of the localization functor is in section 7 of Localized calculus.",
+  "text": "bad913f93907d901",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6269e6a98df92620f36c4ec1a6541d06183842e2",
+   "head": "d6e37540e451b57298128eb9b5401c203fdd34de",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "SoergelBimodules"
+   ],
+   "corrections": true
+  }
+ }
+}
