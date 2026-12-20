@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LinesOnSurfacesInThreeSpace~4",
+  "head": "70d706749006ca6855b9884929425b896a7b3484",
+  "pr": 7280,
+  "folder": "LinesOnSurfacesInThreeSpace",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 13 changed lines since 7bd4391. The folder is unchanged since the previous review's head. Checked the five changed passages (needs lines of 2.2 and 4.3, the Check of 3.1 recomputed, the scope sentences on 3.2 and on DistinctDistances) against the README and DistinctDistances at this head; read Guth-Katz Lemmas 4.12 and 4.14 at their locators; the Guth lecture locators were not reopened this round. Automatic checks all pass; depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with 11 sorry warnings and no error. One small correction (4.3 needs line omits 3.1) and one format note, both carried over.",
+  "text": "9c70264121e0c230",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "70d706749006ca6855b9884929425b896a7b3484",
+   "head": "efd803c1bf87cff24ab14e3d3f2d44f60846d1d6",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "LinesOnSurfacesInThreeSpace"
+   ],
+   "corrections": true,
+   "onto": "dfff1ff1e55ccbe21fd8c7f37afdf1387b29e772"
+  }
+ }
+}
