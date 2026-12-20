@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnnularKhovanovHomology~12",
+  "head": "16e33f47d2f0fbc3674562c0b7d98d21caddbaaf",
+  "pr": 3778,
+  "folder": "AnnularKhovanovHomology",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 1 changed lines since c920090: the change is `core = true` in metadata.toml (correct for math.GT topology); README and Suggested.lean unchanged. Scope check made in full (previous report had no Scope line): passes, four venues verified from arXiv journal references. Dependency check 0 problems; Suggested.lean elaborates with two sorry warnings only; 20 cross-roadmap section citations reopened and resolved on main or at open heads; the section check's unresolved-name hits set aside as false positives (suppliers in open pull requests or on main but not in the branch's tree). One small correction (description calls three suppliers now on main open pull requests), one format note carried; seeded sample not reopened (untouched passages).",
+  "text": "bcc98fb6d01039f0"
+ }
+}
