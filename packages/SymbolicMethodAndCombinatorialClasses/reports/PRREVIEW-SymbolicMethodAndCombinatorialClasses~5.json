@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymbolicMethodAndCombinatorialClasses~5",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "SymbolicMethodAndCombinatorialClasses",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 5,
+  "notes": "review of the change against main: 1134 changed lines since 04537b0. Checked: every added statement (0.1, the new item of 2.1, 2.4-2.10, 6.5) recomputed on degenerate and non-domain instances (27 table rows, random tests over Z/4 and Z/6, minimal recurrences by rank, tableaux by enumeration); 21 source locators read in Stanley EC1 (author's version), Beck-Sanyal, Beck-Robins and Sambale, including the sampled sections 0.1, 2.4, 2.8, 2.10 that lie in the change; 7 supplier citations resolved on main; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with sorry as the only warning; one-tactic probe on 35 new theorems (one closes: C01); record kept (0 headings, 0 declarations removed). Previous review's C01, C02, N01 repaired; its C03, N02 are untouched text (C04, N05). Not read: Kauers-Paule, Stanley Catalan Numbers, EC2. One licence question for the human reviewers (agreement of four Lean statements with the cited Apache-2.0 AxiomMath formalization).",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
