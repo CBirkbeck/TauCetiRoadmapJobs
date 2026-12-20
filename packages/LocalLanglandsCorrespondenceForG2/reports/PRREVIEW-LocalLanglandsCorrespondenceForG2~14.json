@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocalLanglandsCorrespondenceForG2~14",
+  "head": "0aacbae9261605945c9570e84168100d1eae8e2a",
+  "pr": 7284,
+  "folder": "LocalLanglandsCorrespondenceForG2",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 40 changed lines since 7bd4391. Every narrowed citation of AutomorphicLFunctionsAndLocalFactors (17 rows) read against the cited section at this head; the seeded sample checked where it falls in the changed passages (2.3 and 10.6, five GS locators); the citation reader run on the changed lines; dependency check 0 problems, section check 0 findings; Suggested.lean unchanged, the worker's targeted build passed and was not rerun. R01: 3.11 Needs loses AL.3.6.2. R02: 3.10 Needs names generic-only sections; add EndoscopicTransferAndUnitaryTraceComparison 10.29.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
