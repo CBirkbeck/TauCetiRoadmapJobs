@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-OddUnimodularLatticesAndShadows~2",
+  "head": "8e9b8ed7f37f9aaf6e253b41600cf793aade339e",
+  "pr": 7220,
+  "folder": "OddUnimodularLatticesAndShadows",
+  "date": "2026-12-20",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full review at an unchanged head: the three findings of the previous review (Rains-Sloane bound false in rank 23; theta constants and laws of 1.2 already in the pinned Tau Ceti; two statable headlines absent from Suggested.lean) are not repaired. All 14 sampled sections recomputed; 12 source locators read in Elkies95a, Elkies95b, RainsSloane98 (Conway-Sloane and Serre not readable); 20 supplier citations resolved on main; library names opened at the pins; Suggested.lean elaborates with sorry warnings only and scratch probes of the missing statements elaborate; dependency check 0 problems, section check 0 findings; the TeX-syntax scan set aside as a false positive.",
+  "text": "babaf5e78e110c9f",
+  "supplier_gaps": "add"
+ }
+}
