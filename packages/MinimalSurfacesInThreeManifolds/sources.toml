@@ -1,0 +1,221 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "MinimalSurfacesInThreeManifolds"
+
+[[source]]
+id = "CFW"
+authors = "Danny Calegari, Michael Freedman, Kevin Walker"
+title = "Positivity of the universal pairing in 3 dimensions"
+year = 2008
+venue = "Jour. Amer. Math. Soc. 23 (2010), no. 1, 107-188"
+arxiv = "0802.3208v3"
+locator_scheme = "section"
+locator = "§5.1 (Theorem 5.1), §5.3 (Theorem 5.6, Lemma 5.7, Sublemma 5.12), §7.2"
+url = "https://arxiv.org/abs/0802.3208v3"
+fetched_from = "https://arxiv.org/pdf/0802.3208v3"
+fetched_at = "2026-12-20T22:29:46Z"
+sha256 = "16a299e1a34b5c689bdbaf7f6f6f1a688138fe491f8a29ad742df2f79bd7a04f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["6.6", "7.5", "8.4", "8.5", "9.3", "9.4"]
+
+[[source]]
+id = "CG"
+authors = "Danny Calegari, David Gabai"
+title = "Shrinkwrapping and the taming of hyperbolic 3-manifolds"
+year = 2004
+venue = "Jour. Amer. Math. Soc. 19 (2006), no. 2, 385-446"
+arxiv = "math/0407161v3"
+locator_scheme = "theorem"
+locator = "§1, Lemmas 1.20 and 1.24"
+url = "https://arxiv.org/abs/math/0407161v3"
+fetched_from = "https://arxiv.org/pdf/math/0407161v3"
+fetched_at = "2026-12-20T22:29:52Z"
+sha256 = "dcc916dd0e526e8f35a6ff640a0ff1a24e8c23e520c457561856dd37e5b672d7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["7.5", "8.3"]
+
+[[source]]
+id = "CdL"
+authors = "Tobias H. Colding, Camillo De Lellis"
+title = "The min--max construction of minimal surfaces"
+year = 2003
+venue = "Surveys in differential geometry, Vol. 8, Lectures in Geometry and Topology held in honor of Calabi, Lawson, Siu and Uhlenbeck at Harvard University, May 3--5 2002, Sponsored by the Journal of Differential Geometry, (2003) 75--107"
+arxiv = "math/0303305v2"
+locator_scheme = "theorem"
+locator = "Definitions 1.1-1.2, Remark 1.3, Proposition 1.4, Example 1.5, Theorem 1.6, Propositions 4.1, 5.1, 6.3"
+url = "https://arxiv.org/abs/math/0303305v2"
+fetched_from = "https://arxiv.org/pdf/math/0303305v2"
+fetched_at = "2026-12-20T22:29:57Z"
+sha256 = "3a8ab1588ddf90d24270d2d33522eedf1b54104dddd18acdde8794d4fba13ce0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v2"
+cited_for = ["10.1", "10.2", "10.3"]
+
+[[source]]
+id = "CHMR"
+authors = "Pascal Collin, Laurent Hauswirth, Laurent Mazet, Harold Rosenberg"
+title = "Minimal surfaces in finite volume non compact hyperbolic 3-manifolds"
+year = 2014
+arxiv = "1405.1324v2"
+locator_scheme = "theorem"
+locator = "Theorems A, B, C, D, 2 and 10; Propositions 7-9; Remarks 1-3; §§2, 4-7"
+url = "https://arxiv.org/abs/1405.1324v2"
+fetched_from = "https://arxiv.org/pdf/1405.1324v2"
+fetched_at = "2026-12-20T22:30:03Z"
+sha256 = "5fe041f0ba70d70b1c6fe1b3649ff8dbc533f4b5b170eeaa6b97b5eb704dc5a6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v2"
+cited_for = ["8.3", "8.5", "9.1", "9.2", "9.3", "9.4", "9.5"]
+
+[[source]]
+id = "CHR"
+authors = "Pascal Collin, Laurent Hauswirth, Harold Rosenberg"
+title = "Minimal surfaces in finite volume hyperbolic 3-manifolds N and in MxS(1), M a finite area hyperbolic surface"
+year = 2013
+arxiv = "1304.1773v1"
+locator_scheme = "theorem"
+locator = "finite total curvature of properly immersed minimal surfaces of finite topology"
+url = "https://arxiv.org/abs/1304.1773v1"
+fetched_from = "https://arxiv.org/pdf/1304.1773v1"
+fetched_at = "2026-12-20T22:30:09Z"
+sha256 = "1528003ef4c0e8e8a38c5506022da1178ce6481d22f10fe7a4afbc62b9eaaf34"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v1"
+cited_for = ["9.4"]
+
+[[source]]
+id = "DLP"
+authors = "Camillo De Lellis, Filippo Pellandini"
+title = "Genus bounds for minimal surfaces arising from min-max constructions"
+year = 2009
+arxiv = "0905.4035v1"
+locator_scheme = "theorem"
+locator = "Definition 0.5, Theorem 0.6; Definition 7.3, Remark 7.5"
+url = "https://arxiv.org/abs/0905.4035v1"
+fetched_from = "https://arxiv.org/pdf/0905.4035v1"
+fetched_at = "2026-12-20T22:30:15Z"
+sha256 = "3c165479ab8f19caea7daf9a1f199e92e4315aa7abf0ed3ee067c39ae8e4e4eb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v1"
+cited_for = ["7.1", "10.3"]
+
+[[source]]
+id = "Ketover"
+authors = "Daniel Ketover"
+title = "Genus bounds for min-max minimal surfaces"
+year = 2013
+arxiv = "1312.2666v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+url = "https://arxiv.org/abs/1312.2666v2"
+fetched_from = "https://arxiv.org/pdf/1312.2666v2"
+fetched_at = "2026-12-20T22:30:21Z"
+sha256 = "38709e0b6ee01cc0bdeba87aa53c17f6801dff5e2e1ad989ef3765e735a5b037"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v2"
+cited_for = ["10.3"]
+
+[[source]]
+id = "FHS"
+authors = "Michael Freedman, Joel Hass, Peter Scott"
+title = "Least area incompressible surfaces in 3-manifolds"
+year = 1983
+venue = "Inventiones Mathematicae 71"
+doi = "10.1007/BF02095997"
+locator_scheme = "theorem"
+locator = "main theorem; disjointness, group actions, isotopy of least-area surfaces"
+url = "https://doi.org/10.1007/BF02095997"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["6.1", "8.1", "8.2"]
+
+[[source]]
+id = "MY2"
+authors = "William H. Meeks, Shing-Tung Yau"
+title = "The equivariant Dehn's lemma and loop theorem"
+year = 1981
+venue = "Commentarii Mathematici Helvetici 56"
+doi = "10.1007/BF02566211"
+locator_scheme = "theorem"
+locator = "the equivariant Dehn's lemma and loop theorem"
+url = "https://doi.org/10.1007/BF02566211"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["6.4"]
+
+[[source]]
+id = "MY3"
+authors = "William H. Meeks, Shing-Tung Yau"
+title = "The classical plateau problem and the topology of three-dimensional manifolds"
+year = 1982
+venue = "Topology 21"
+doi = "10.1016/0040-9383(82)90021-0"
+locator_scheme = "theorem"
+locator = "embeddedness of least-area discs spanning curves on mean-convex boundary"
+url = "https://doi.org/10.1016/0040-9383(82)90021-0"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["6.2"]
+
+[[source]]
+id = "MY4"
+authors = "William W. Meeks, Shing-Tung Yau"
+title = "The existence of embedded minimal surfaces and the problem of uniqueness"
+year = 1982
+venue = "Mathematische Zeitschrift 179"
+doi = "10.1007/BF01214308"
+locator_scheme = "theorem"
+locator = "the disc theorem"
+url = "https://doi.org/10.1007/BF01214308"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["6.2"]
+
+[[source]]
+id = "Hildebrandt"
+authors = "Stefan Hildebrandt"
+title = "Boundary behavior of minimal surfaces"
+year = 1969
+venue = "Archive for Rational Mechanics and Analysis 35"
+doi = "10.1007/BF00248494"
+locator_scheme = "theorem"
+locator = "boundary regularity of minimal surfaces spanning C^(k,alpha) curves"
+url = "https://doi.org/10.1007/BF00248494"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.2"]
+
+[[source]]
+id = "Alt"
+authors = "Hans Wilhelm Alt"
+title = "Verzweigungspunkte von H-Flächen. I"
+year = 1972
+venue = "Mathematische Zeitschrift 127"
+doi = "10.1007/BF01111392"
+locator_scheme = "theorem"
+locator = "false branch points (Part I; Part II, Math. Ann. 201 (1973), 33-55)"
+url = "https://doi.org/10.1007/BF01111392"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.3"]
