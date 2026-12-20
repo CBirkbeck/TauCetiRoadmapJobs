@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~126",
+  "head": "ae4b87884f3972cc058bf380c6c9ddaba564c7ed",
+  "pr": 7237,
+  "folder": "GeometricTopology",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 24 changed lines since 992c940. Checked the supplier addition §7.5 (relative l1 seminorm) and the added downstream-consumer line. Computed the definition, the quotient-norm identification, the A = empty case, the seminorm, monotonicity, homotopy invariance for pairs and the map from absolute homology on point, interval, disc and circle pairs. Opened 12 declarations at the pin; neither pinned library has a relative l1 seminorm. A scratch definition of §7.5 on TopPair.singularChainComplexπ, TopPair.singularHomology and SSet.chainL1Norm elaborates. Checked the consumer §4.1 against §7.5 and the consumer's 13 citations of this roadmap. Ownership checked by object against main and all open heads: SuturedManifoldsAndTautFoliations §7.1 (open) restates the degree-two case and would cite §7.5. Numbering and placement are correct. Wording compared with Thurston §6.5 and Löh Definition 1.3. Read the description against the head (one wrong sentence, C03). Suggested.lean is unchanged and elaborates with 38 sorry warnings and no error. Automatic checks all passed: depcheck 0 problems, section check 0 findings. The inherited FourManifolds gap is raised as C04 (untouched text). Seeded sample: no target lies in a changed passage.",
+  "text": "d5c8237d3df76f13",
+  "supplier_gaps": "add"
+ }
+}
