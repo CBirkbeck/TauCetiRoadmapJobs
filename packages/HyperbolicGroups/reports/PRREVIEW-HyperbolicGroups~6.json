@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HyperbolicGroups~6",
+  "head": "b903e61154579019d89d19b8a002b6fe47194bf7",
+  "pr": 6802,
+  "folder": "HyperbolicGroups",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous findings: R01 (ownership of §§1.1, 2.2, 4.1 against CoarseGeometryOfGroupsDictionary on main) not repaired and raised again; R02, R03, R04, C01-C03, N02 repaired. New: the free-group common-prefix formula of §1.2 is FreeGroup.norm_inv_mul_add_two_mul_commonPrefixLength in the pinned Tau Ceti. Scope check passed (mainstream). All 15 sampled targets and the headlines recomputed (adversarial table); 30 cross-roadmap section citations resolved on main and at the open heads of QuasiIsometries and DehnFunctions; one source locator read (Drutu-Kapovich Lemma 11.22), 13 into Clay-Margalit and Bridson-Haefliger unreadable. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of 27 theorems. Dependency check: 0 problems. Section check: 26 UNRESOLVED lines set aside (Dictionary is on main but absent from the branch; QuasiIsometries and DehnFunctions are open suppliers).",
+  "text": "51f9dfb736fa8984",
+  "supplier_gaps": "add"
+ }
+}
