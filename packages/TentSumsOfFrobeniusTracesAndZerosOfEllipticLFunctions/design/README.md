@@ -24,7 +24,7 @@ triangle. The roadmap proves that tent sums control the zeros of `Λ(E, s)` in b
   at `s = 1`, and
   `−Σ_(p^j ≤ e^x) (x − j log p)(log p) p^(−j/2) b(p^j) = (r/2) x² + (log(2π/√N) + γ) x + O(1)`. The same
   equivalence holds for every L-function record with an Euler sum, gamma shifts of real part at least
-  `−1/2`, a functional equation and an entire completion of order at most one.
+  `−1/2`, a functional equation, and a completed function with no pole and of order at most one.
 - **Symmetric powers.** For `m ≥ 1`, if the completed L-function of `Sym^m E`, divided by the
   completed zeta function when `E` has complex multiplication and `4 | m`, is entire with a functional
   equation, bounded tent sums put its zeros on `Re s = (m + 1)/2`.
@@ -104,7 +104,7 @@ has constant term `1`, so that `P^(−1)` is Mathlib's `W.localPowerSeries R`. P
 - Newton's identity with the Dirichlet coefficients `c_j` of `W.localPowerSeries R`:
   `j c_j = Σ_(i=1)^j a_i c_(j−i)`.
 
-(OAI26RHE Section 1.1, p. 3, and the definition of `b` before Definition 11.12, p. 972, for the
+(OAI26RHE Section 1.1, pp. 2–3, and the definition of `b` before Definition 11.12, p. 972, for the
 weights at good and bad primes.)
 
 **Checks.**
@@ -176,7 +176,7 @@ For `K = ℚ`, index the local data by rational primes. Prove:
 - At a prime of good reduction, `b(p^j) = 2 cos(j θ_p)` with Tau Ceti's `WeierstrassCurve.frobeniusAngle`
   `θ_p`, and `a_j(p) = 2 p^(j/2) cos(j θ_p)`; at a bad prime `b(p^j) = (a_p/√p)^j`.
 
-(OAI26RHE Section 1.1, p. 3; OAI26lib `RankCircuits/Arithmetic.lean`, `HW.localFactor` and
+(OAI26RHE Section 1.1, pp. 2–3; OAI26lib `RankCircuits/Arithmetic.lean`, `HW.localFactor` and
 `HW.Euler`.)
 
 **Checks.**
@@ -200,7 +200,8 @@ Layer R29.4; Mathlib
 
 1.1 needs EllipticCurves Layers 3 and 4 and the pinned libraries. 1.2 needs 1.1,
 EllipticCurvePeriodsAndModularParametrizations §3.2 and EllipticCurveModularity Layer R29.6. 1.3
-needs 1.1, 1.2 and EllipticCurveModularity Layer R29.4.
+needs 1.1, 1.2, EllipticCurvePeriodsAndModularParametrizations §3.2 and EllipticCurveModularity
+Layer R29.4.
 
 ## Layer 2: completions of the elliptic L-function and the statement on zeros
 
@@ -462,8 +463,11 @@ normalisation after it, p. 978.)
 
 **Checks.**
 
-- `h ≤ log 2` is used through 3.2: for a larger width the tent at `2` meets `d < 0` and the one-sided
-  Laplace identity fails (3.1, 3.2).
+- `h ≤ log 2` is used through 3.2: for a larger width the tent at `2` meets `d < 0`, and the one-sided
+  Laplace identity fails when the weight at `2` is nonzero, as for 11a1, whose weight at `2` is
+  `−log 2` (3.1, 3.2). It need not fail otherwise: for `y² = x³ − x` the weights at `2`, `3` and `4` vanish (additive reduction at
+  `2`, `a_3 = 0`), the first nonzero one is `Λ_E(5)/5 = −(2/5) log 5`, and the identity holds for every
+  `h ≤ log 5`.
 - The hypothesis is two-sided (3.4).
 
 *Needs:* 1.2, 2.1, 2.2, 3.4, 4.1; EllipticCurvePeriodsAndModularParametrizations §3.2;
@@ -776,8 +780,8 @@ Section II, pp. 215–216.)
 RiemannHypothesisStatementsAndConsequences §9.3. 5.4 needs 1.2, Layer 2, 5.1,
 RiemannHypothesisStatementsAndConsequences §9.2, LFunctions Layer 0 and ZerosOfLFunctions Layer 3
 (finite order of Fricke-completed L-functions of cusp forms), and the first Check of 5.4 uses
-ZerosOfLFunctions §2.4. 5.5 needs 4.1, 4.2 and 5.2–5.4.
-5.6 needs 5.1–5.3. 5.7 needs 5.4 and 5.6.
+ZerosOfLFunctions §2.4. 5.5 needs 2.2, 4.1, 4.2, 5.2–5.4 and EllipticCurveModularity Layer R29.6.
+5.6 needs 5.1–5.3. 5.7 needs 2.2, 5.4 and 5.6.
 
 ## Layer 6: symmetric powers
 
@@ -861,8 +865,9 @@ the tent hypothesis of 4.1. Prove, for `m ≥ 1`:
   `Λ(Sym^m E, s)/Λ_0(s − m/2)^(e_m)` has real part `(m + 1)/2`.
 - Under the same hypotheses, every zero of `Λ(Sym^m E, s)` has real part `(m + 1)/2`, and its only poles
   are simple poles at `s = m/2` and `s = m/2 + 1`, present exactly when `e_m = 1`. Route: `Q_m(1) ≠ 0` and
-  `Q_m(0) = ε_m Q_m(1) ≠ 0`; the zeros of `Λ_0` lie on its critical line by `RiemannHypothesis`, and its
-  poles at `0` and `1` are simple.
+  `Q_m(0) = ε_m Q_m(1) ≠ 0`; the zeros of `Λ_0` lie on its critical line by `RiemannHypothesis`, which
+  GeneralizedRiemannHypothesisFromWindowBounds §5.2 states as a theorem (the first bullet does not use
+  it), and its poles at `0` and `1` are simple.
 - If moreover `Q_m` has order at most one, the tent hypothesis for `Sym^m E` is equivalent to the first
   conclusion (5.3).
 
