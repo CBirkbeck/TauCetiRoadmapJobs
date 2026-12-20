@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfGroupSchemesAndCurrentAlgebras~14",
+  "head": "e430a79af2424f75d63335dcc3ec19919073d5ec",
+  "pr": 7144,
+  "folder": "CohomologyOfGroupSchemesAndCurrentAlgebras",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 59 changed lines since 4c0f596: the new arc-group theorem of 5.4 in Suggested.lean checked against the README and Tau Ceti's semisimple predicate and positive-loop Hopf algebra at the pin (SL2, trivial group, G_m, n = 0; signature via #check; four one-tactic probes fail); the Flat instance; the rewritten docstring bullets (one small correction: loop rotation exists on points at the pin); FormalConnectionsOpers F3.1 and F4.3 resolved on main; previous C01 and N01 repaired; dependency check 0 problems, section check 0 findings, elaboration with sorry warnings only; no change outside the pull request's three folders; sources not re-read (no locator changed).",
+  "text": "73be8f3bba8c8d1c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e430a79af2424f75d63335dcc3ec19919073d5ec",
+   "head": "7cb2b3cc066c1079f7f355369dc3bc9d601eabdf",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "CohomologyOfGroupSchemesAndCurrentAlgebras"
+   ],
+   "corrections": true
+  }
+ }
+}
