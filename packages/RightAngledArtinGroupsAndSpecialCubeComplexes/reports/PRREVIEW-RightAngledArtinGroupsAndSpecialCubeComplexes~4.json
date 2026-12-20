@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RightAngledArtinGroupsAndSpecialCubeComplexes~4",
+  "head": "cb313b7d318d53e581faf40f24b082a5aeb8478d",
+  "pr": 7239,
+  "folder": "RightAngledArtinGroupsAndSpecialCubeComplexes",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. All six findings and the corrections of the previous review are repaired. One P2: the section check gives 88 UNRESOLVED lines because four cited suppliers (and a fifth it does not recognise by name) are open pull requests, not on main; every cited section exists at its supplier's head and states what is used. Seeded sample of 15 targets checked: 38 HW08 locators, Agol 2013 Cor 1.2, AGM Remark 2.2 and Thm 3.28, Agol 2008 Thm 2.2 and Cor 2.3, Minasyan Lemmas 2.3, 2.5, Cor 2.7; Hag08 and Duchamp-Krob not readable. Dependency check: 53 roadmaps, 181 edges, 0 problems. Suggested.lean elaborates with 35 sorry warnings only; one-tactic probe closes none; 78 signatures compared. No duplicate owner among 11 neighbouring roadmaps; nothing in the pinned libraries. Description agrees with the head.",
+  "text": "66911142e3931280",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the line `core = true` has to be added after `topic = \"math.GR\"` in `TauCetiRoadmap/RightAngledArtinGroupsAndSpecialCubeComplexes/metadata.toml`.",
+    "where": "`core = true` in metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-RightAngledArtinGroupsAndSpecialCubeComplexes~4"
+   }
+  ]
+ }
+}
