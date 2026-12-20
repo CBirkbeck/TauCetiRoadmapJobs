@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-VirtualPropertiesOfThreeManifoldGroups~3",
+  "head": "011854a00df859feac24d001ad8d75bf48f9c003",
+  "pr": 7251,
+  "folder": "VirtualPropertiesOfThreeManifoldGroups",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review, round 3. Previous R03 and R04 repaired, R01 and R02 deferred (D01, D02 stand), all earlier corrections and notes repaired. Sample: 1.1, 1.3, 2.1, 3.1, 3.3, 3.4, 4.1, 4.2, 5.2, 6.1, 7.1, 7.2, 7.3, 7.4, 8.2; about 50 locators read in Agol, MMP, GM21, CF, HW14, Hruska, AFW, Hatcher. About 100 supplier citations resolved at 14 open heads and 7 roadmaps on main. Suggested.lean elaborates with sorry warnings only; #check of 11 theorems, one-tactic probes (one closes: C01). Dependency check 0 problems; section check 86 UNRESOLVED lines for open-PR suppliers (R02). R01: two sentences of 1.3 false for the pinned TauCeti.FibersOverCircle (R^3 counterexample).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Hruska–Wise's relative cocompactness theorem (HW14, Theorem 7.10) is planned twice: in §7.1 here and in RelativelyHyperbolicGroupsAndDehnFilling §12.1",
+    "where": "RelativelyHyperbolicGroupsAndDehnFilling §12.1 states HW14 Theorem 7.10 (1) with the hemiwallspaces `C*(P)`",
+    "raised": "PRREVIEW-VirtualPropertiesOfThreeManifoldGroups~2"
+   },
+   {
+    "id": "D02",
+    "severity": "P2",
+    "title": "\"Geometrically finite equals relatively quasiconvex\" (§2.2) is already needed, and proved inside a route, by SurfaceSubgroupsOfHyperbolicThreeManifolds §11.7, which this roadmap depends on",
+    "where": "GeometricallyFiniteKleinianGroups §5.4 states geometrically finite ⇔ relatively quasiconvex; SurfaceSubgroupsOfHyperbolicThreeManifolds §11.7 cites it",
+    "raised": "PRREVIEW-VirtualPropertiesOfThreeManifoldGroups~2"
+   },
+   {
+    "id": "D03",
+    "severity": "",
+    "title": "C02: `TauCetiRoadmap/VirtualPropertiesOfThreeManifoldGroups/metadata.toml` should read `topic = \"math.GT\"` followed by `core = true`, as GeometricTopology and GraphManifolds do on main.",
+    "where": "`core = true` in metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-VirtualPropertiesOfThreeManifoldGroups~3"
+   }
+  ],
+  "text": "df5781aa3217f941",
+  "supplier_gaps": "add"
+ }
+}
