@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CubicalHierarchiesAndCombination~5",
+  "head": "3f2a6d322cb16f9744999e2b9ee1eed277678d57",
+  "pr": 7241,
+  "folder": "CubicalHierarchiesAndCombination",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Scope passes (geometric group theory; refereed sources). Previous findings R01-R03, C01, C02, N01 repaired; C03 deferred (D01 stands). Sample: 1.2, 2.3, 2.4, 3.1, 4.1, 5.3, 6.2 verified against AGM; 0.1 partly (Agol Remark A.6); 0.2, 7.5, 7.6, 7.8, 8.5, 8.7, 8.8 not verifiable (Bridson-Haefliger, Drutu-Kapovich, Haglund-Wise 2012, Hsu-Wise 2015 unread). 85 source locators checked in 12 texts; 19 supplier citations resolved on main; 35 copied definitions equal to their owners' heads. Automatic checks all passed; dependency check and check of the Needs lines rerun, no problem. Suggested.lean elaborates with 21 sorry warnings; the one-tactic probe closes none. Findings: 0.9 largeness needs Agol's theorem (owned by the consumer); 0.5 relative quasiconvexity with a relative generating set depends on S.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: `TauCetiRoadmap/CubicalHierarchiesAndCombination/metadata.toml` should gain the line `core = true` after `topic = \"math.GR\"`, as main's README asks of core-area roadmaps (main README line 1500).",
+    "where": "`core = true` in metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-CubicalHierarchiesAndCombination~3"
+   }
+  ],
+  "text": "268d6d04ff1eafd2",
+  "supplier_gaps": "add"
+ }
+}
