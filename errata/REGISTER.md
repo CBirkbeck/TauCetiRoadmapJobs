@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15704 mistakes recorded on the board: 8824 misprints, 4136 errors, 2222 gaps, 522 unparsed bullets.
+15705 mistakes recorded on the board: 8824 misprints, 4136 errors, 2223 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -15407,6 +15407,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## OAI26TSF
 
 - **Gap** at Lemma 1.3, proof, p. 3: the source says the source decomposes the counterexample into simple factors over the ground field and then treats a factor as geometrically simple; it should be decompose over an algebraic closure and descend the factors to a finite extension; affects the proof. Found by TorsorPointsAndPairingIncrementsForTateShafarevichClasses (#40292 at 810ab5f, 2026-12-20, claude fable).
+- **Gap** at Lemma 1.3, proof, printed p. 3: the source says Poincaré reducibility over the ground field gives simple factors, which then serve as the geometrically simple variety of the lemma; it should be decomposed over a finite extension over which every simple factor is geometrically simple, such as the endomorphism field; affects the proof. Found by TorsorPointsAndPairingIncrementsForTateShafarevichClasses (#40452 at de0d8f6, 2026-12-20, claude fable).
 
 ## Oesterlé, Nombres de classes des corps quadratiques imaginaires (1985)
 
