@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TorsorPointsAndPairingIncrementsForTateShafarevichClasses~1",
+  "head": "f9a3a6916f31c9855b9a82040a57212dec25dfd3",
+  "pr": 7619,
+  "folder": "TorsorPointsAndPairingIncrementsForTateShafarevichClasses",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Scope: in scope by maintainers' decision 1 (OpenAI collection carries 2.2 and 3.2). Seeded sample 1.1-3.5 checked against OAI26TSF (24 locators, printed pages correct), OAI26ERH, OAI26RHE, OAI26CC ShaAV.lean; adversarial table of 20 rows with computed values; 28 supplier citations resolved on main (SelmerIwasawaCohomology, AbelianSchemesAndArithmeticModuli, SatoTateGroups, HeightsRationalPointsAndObstructions, ProfiniteCohomology); 40 library names #check'd at the pins; Suggested.lean elaborates with sorry warnings only, all 21 declarations #check'd; downstream probe deriving 3.1(b) from shaFiniteness_tfae and weierstrass_sha_tfae elaborates; worker checks all passed; depcheck 0 problems; sections 0 findings; overlap with open revisions #3403 and #7290 of SelmerIwasawaCohomology checked. Corrections: manuscript's Lemma 1.3 misdescribed (line 152), base-change-of-ampleness citation (line 150), description sentence, title. Source issue: gap in OAI26TSF Lemma 1.3 proof (simple over k0, not geometrically simple). Not verifiable: OAI26CC ShaFiniteness.lean (not cached).",
+  "text": "b6c390f23afa7374",
+  "supplier_gaps": "add"
+ }
+}
