@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PlaneTreesAndDissections~1",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "PlaneTreesAndDissections",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full review. All 13 sampled sections recomputed (adversarial table with values). Locators read in Flajolet-Sedgewick (14), Gessel arXiv:1609.05988 (3) and Stanley EC1 (1); EC2, Catalan Numbers, Graham-Knuth-Patashnik and Drmota's book not readable, EC2 numbers compared second-hand with the Axiom labels. 16 supplier citations resolved (BienaymeGaltonWatsonTrees on main, FormalLagrangeInversion and SymbolicMethodAndCombinatorialClasses at this head). Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry only (35), one-tactic probe closes nothing. Three small corrections (TransferMatrixMethod definitions not on Needs lines, a Tau Ceti implementation claim not true at the pin, Gessel's reversed convention), three format notes.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
