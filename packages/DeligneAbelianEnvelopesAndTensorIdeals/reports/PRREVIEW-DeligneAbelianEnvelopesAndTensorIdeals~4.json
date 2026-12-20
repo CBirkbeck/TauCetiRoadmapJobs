@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeligneAbelianEnvelopesAndTensorIdeals~4",
+  "head": "01045e2c883aeaf02117f40a92aad85d43c41404",
+  "pr": 6828,
+  "folder": "DeligneAbelianEnvelopesAndTensorIdeals",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 8 changed lines since f617d64: the three changed passages (0.2 comparison over a finite separable extension with Q=-q, 3.3 naming HeartCarrier, 4.3 locator Deligne 1990 Proposition 5.17) checked against 3.2, QuantumGroupsAtRootsOfUnity 10.9, Suggested.lean and the source text; previous C01, N01, N02 repaired; title and description agree with the head; depcheck 0 problems; Suggested.lean elaborates with no message; section check's 14 UNRESOLVED lines (DeligneInterpolationCategories, on main since the branch was cut) and the required goals/fingerprint-changes record set aside as false positives.",
+  "text": "0299fd89b789c549",
+  "supplier_gaps": "add"
+ }
+}
