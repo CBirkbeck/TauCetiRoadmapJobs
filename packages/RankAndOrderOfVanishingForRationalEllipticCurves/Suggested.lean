@@ -27,10 +27,13 @@ Stated here:
   Tau Ceti's weak Birch–Swinnerton-Dyer predicate are equivalent for every curve (2.4);
 * modularity in coefficient form (3.2);
 * the prime count with one constant on `[1, ∞)` under a zero-free half-plane of `ζ` (4.1 (a));
-* the rank equality from the two joint statements (6.3 (b) and (c)).
+* the rank equality from the two joint statements and `P(1/2)` (6.3 (c)).
 
 The joint statements (5.3, 5.4) are propositions defined here; they enter the last theorem as
 hypotheses and are proved nowhere. Every headline of the roadmap is statable at the pins. The
+form 6.3 (b) of the rank equality, without `P(1/2)` among its hypotheses, is 6.3 (c) together with
+4.1 (c), which takes `P(1/2)` from `RiemannHypothesis` as a theorem of
+GeneralizedRiemannHypothesisFromWindowBounds §5.2; it is stated in the README only. The
 weak assertion of EllipticCurvePeriodsAndModularParametrizations §3.7, which 2.4 and 6.3 also
 reach, is a predicate of that roadmap and not of the pinned libraries; its content over `ℚ` is
 the convex reading of 1.2 at `τ = 3/2` and `z₀ = 1`, which the bridge covers.
@@ -235,18 +238,11 @@ def ShortModelJointStatement : Prop :=
 
 /-! ## Layer 6: the rank equality from the joint statements -/
 
-/-- **The rank equality from the joint statements, 6.3 (b).** If the arithmetic and the
-short-model joint statements hold, then every elliptic curve over `ℚ` satisfies the internal and
-the meromorphic rank statements and Tau Ceti's weak Birch–Swinnerton-Dyer predicate. The route
-discharges `P(1/2)` through `RiemannHypothesis` (GeneralizedRiemannHypothesisFromWindowBounds
-§5.2). -/
-theorem rankEquality_of_jointStatements (hA : ArithmeticJointStatement)
-    (hS : ShortModelJointStatement) (E : WeierstrassCurve ℚ) [E.IsElliptic] :
-    InternalRankStatement E ∧ MeromorphicRankStatement E ∧ E.WeakBirchSwinnertonDyer := by
-  sorry
-
-/-- **The rank equality from the joint statements, 6.3 (c).** The conclusion of 6.3 (b) under
-the two joint statements and `P(1/2)` as hypotheses, independently of the Riemann hypothesis. -/
+/-- **The rank equality from the joint statements, 6.3 (c).** If the arithmetic and the
+short-model joint statements hold and `P(1/2)` holds, then every elliptic curve over `ℚ` satisfies
+the internal and the meromorphic rank statements and Tau Ceti's weak Birch–Swinnerton-Dyer
+predicate. The hypothesis `P(1/2)` is not discharged here, so the statement does not rest on the
+Riemann hypothesis. -/
 theorem rankEquality_of_jointStatements_of_uniformPrimeCount (hA : ArithmeticJointStatement)
     (hS : ShortModelJointStatement) (hP : UniformPrimeCount (1 / 2)) (E : WeierstrassCurve ℚ)
     [E.IsElliptic] :

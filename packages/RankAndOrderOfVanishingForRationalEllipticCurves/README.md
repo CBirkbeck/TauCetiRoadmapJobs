@@ -35,8 +35,9 @@ The headline theorems are these.
 The roadmap proves no unconditional rank statement. Its two joint statements are the formal
 library's, here under further hypotheses; the first contains the Riemann hypothesis for `L(E, s)` and
 `rank ≤ order`, the second `order ≤ rank`, and the only proof known of either is the manuscript's.
-Otherwise both inequalities are known only in analytic rank at most one (Gross, Zagier and
-Kolyvagin), and the Riemann hypothesis for `L(E, s)` for no `E`.
+Otherwise both inequalities are known in general only in analytic rank at most one (Gross, Zagier
+and Kolyvagin), and for single curves of higher analytic rank, such as 389a1 and 5077a1, curve by
+curve; the Riemann hypothesis for `L(E, s)` is known for no `E`.
 
 It rests on EllipticCurveModularity (the attached newform, every local factor, the entire completed
 L-function), on EllipticCurvePeriodsAndModularParametrizations (the Euler product over the primes of
@@ -83,10 +84,11 @@ radial bound and the two joint statements, from which Layer 6 deduces the rank e
   elliptic exactly when `4A³ + 27B² ≠ 0`. `E` is *carried to* `W_(A,B)` when `u • E = W_(A,B)` for
   some `u : WeierstrassCurve.VariableChange ℚ` (Mathlib's action).
 - **Joint statements.** A joint statement is a proposition defined here whose only known proof is the
-  manuscript's. It enters every theorem of this roadmap as a hypothesis and is proved nowhere.
+  manuscript's. Wherever a joint statement enters a theorem of this roadmap, it enters as a
+  hypothesis; it is proved nowhere.
 - **Formal statements.** `Suggested.lean` states the headline theorems: the bridge (1.2), its
   elliptic instance (2.4 (b)–(d)), modularity in coefficient form (3.2), the prime count (4.1 (a))
-  and the rank equality (6.3 (b) and (c)), with the definitions they need (the three readings of 1.2,
+  and the rank equality (6.3 (c)), with the definitions they need (the three readings of 1.2,
   Euler products and L-functions, the two rank statements, the coefficient form of modularity, the
   prime count, the rank bound, the zero-free statement, the radial bound, the short models and the
   two joint statements). The other targets, their API and the Checks are stated here only; the
@@ -207,8 +209,9 @@ to the meromorphic statement.)
 - Half-plane below the abscissa: the coefficients of 11a1 have an entire extension (2.2) and
   `σ_a ≥ 1`. At `τ = 0` an admissible pair would vanish on the strip `0 < Re s < 1`, where the series
   takes the junk value `0`, hence everywhere, against the nonzero value of the series at `2`: so no
-  pair exists and (V_0) holds for every `n`. At `τ = 3/2 ≥ σ_a` the pair `(ℂ, L)` is admissible and
-  (V_(3/2)) holds for `n = 0` only. The condition `τ ≥ σ_a(a)` in (b) is needed.
+  pair exists and (V_0) holds for every `n`, at every `z₀`. At `τ = 3/2 ≥ σ_a` and `z₀ = 1`, where
+  `L(1) ≠ 0`, the pair `(ℂ, L)` is admissible and (V_(3/2)) holds for `n = 0` only. The condition
+  `τ ≥ σ_a(a)` in (b) is needed.
 - For `a` the indicator of the primes, `LSeries a` is the prime zeta function `P(s)`. (C) holds at
   `z₀ = 2` with `n = 0`, through the series itself on `Re s > 1`, where `P(2) > 0`. (M) fails: `P(s)`
   differs from `log(1/(s − 1))` by a function bounded as `s → 1⁺` (the Euler product of `ζ`), while a
@@ -260,9 +263,11 @@ Let `E` be an elliptic curve over `ℚ`. Prove:
 - **Nonvanishing.** `E.LSeries s ≠ 0` for `Re s > 3/2`, and `E.LSeries s > 0` for real `s > 3/2`
   (EllipticCurvePeriodsAndModularParametrizations §3.2).
 
-This section belongs with EllipticCurvePeriodsAndModularParametrizations Layer 3, beside the Euler
-product over the primes of a number field of §3.2 there, which is not indexed by the rational primes
-with the `ℚ_p` polynomials.
+The section is stated here and not in EllipticCurvePeriodsAndModularParametrizations Layer 3:
+EllipticCurvePeriodsAndModularParametrizations §3.2 has the Euler product over the primes of the ring
+of integers of a number field, with the polynomials over the completions, while the indexing by
+`Nat.Primes` with the `ℚ_p` polynomials is the formal library's form, which the Euler products of 2.2
+and 5.1 and the coefficient form of 3.1 read.
 
 (OAI26BSD, Section 1, the Euler product and its local factors (p. 1), and Section 1.1, absolute
 convergence for `Re s > 3/2` (p. 2); OAI26lib, `EllipticRank/Statement.lean`, `localFactor`, and
@@ -279,8 +284,10 @@ convergence for `Re s > 3/2` (p. 2); OAI26lib, `EllipticRank/Statement.lean`, `l
   `0.2538` (EllipticCurvePeriodsAndModularParametrizations §3.4). Nothing here reads `E.LSeries` at
   `s = 1`.
 
-*Needs:* EllipticCurveModularity Layers R29.4 and R29.6; EllipticCurvePeriodsAndModularParametrizations
-§3.2; Mathlib `WeierstrassCurve.localPolynomial`, `WeierstrassCurve.localPowerSeries`,
+*Needs:* EllipticCurveModularity Layer R29.4 (*The bad factors and all Dirichlet coefficients*) and
+EllipticCurveModularity Layer R29.6 (*Elliptic coefficient summability*);
+EllipticCurvePeriodsAndModularParametrizations §§3.2 and 3.4, the second for a Check only; Mathlib
+`WeierstrassCurve.localPolynomial`, `WeierstrassCurve.localPowerSeries`,
 `WeierstrassCurve.LFunction`, `ArithmeticFunction.eulerProduct`, `EulerProduct.eulerProduct_hasProd`,
 `Rat.HeightOneSpectrum.primesEquiv`; Tau Ceti `WeierstrassCurve.isMultiplicative_LFunction`,
 `WeierstrassCurve.hasse_bound`.
@@ -321,8 +328,9 @@ the uniqueness of L-functions.)
 - The L-function of 11a1 has order `0` at `1`, and that of 37a1 order `1`
   (EllipticCurvePeriodsAndModularParametrizations §3.4).
 
-*Needs:* §2.1; EllipticCurvePeriodsAndModularParametrizations §§3.2 and 3.3; EllipticCurveModularity
-Layer R29.6; Mathlib `HasProd.unique`, `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`,
+*Needs:* §2.1; EllipticCurvePeriodsAndModularParametrizations §§3.2, 3.3 and 3.4, the last for Checks
+only; EllipticCurveModularity Layer R29.6 (*Continuation and the functional equation*); Mathlib
+`HasProd.unique`, `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`,
 `Complex.differentiable_one_div_Gamma`, `Complex.Gamma_ne_zero_of_re_pos`; Tau Ceti
 `LSeries.HasEntireExtension.of_extension_of_eq_on_lt_re`, `LSeries.IsContinuationOn`,
 `WeierstrassCurve.analyticOrderAt_ne_top_of_isContinuationOn`.
@@ -334,9 +342,11 @@ Define the following statements.
 - **The meromorphic rank statement** `HM_K(W)`, for a number field `K` and `W : WeierstrassCurve K`:
   some meromorphic continuation `L` of `W.LSeries` from `Re s > 3/2` has `mord(L, 1) = frk(W)`, where
   `frk(W) = Module.finrank ℤ W(K)`. Write `HM` for "`HM_ℚ(E)` for every elliptic curve `E` over `ℚ`".
-  (OAI26CC, `BSD.lean`: `HasseWeil.HasMeromorphicContinuation` and
-  `WeierstrassCurve.Affine.NumberField.WeakBSD`, defined over every number field, and
-  `WeierstrassCurve.Affine.Rat.weakBSD`, the assertion over `ℚ`.)
+  For a singular `W` (`Δ(W) = 0`), Mathlib's local polynomials are read on `W.minimal R`, a model
+  chosen among the integral ones that `W` does not determine, so `HM_K(W)` is then a statement about
+  that choice; every theorem below that uses `HM_K(W)` takes `W` elliptic. (OAI26CC, `BSD.lean`:
+  `HasseWeil.HasMeromorphicContinuation` and `WeierstrassCurve.Affine.NumberField.WeakBSD`, defined
+  over every number field, and `WeierstrassCurve.Affine.Rat.weakBSD`, the assertion over `ℚ`.)
 - **The internal rank statement** `RI(E)`: `E` has exactly one L-function, and for every L-function
   `L` of `E` there is `r ∈ ℕ` with `ord(L, 1) = r` and `rk(E) = r`. Write `RI` for "`RI(E)` for every
   `E`". (OAI26BSD Theorem 1.1, p. 1; OAI26lib, `BSD/Statement.lean`, `MainStatement`.)
@@ -372,7 +382,8 @@ lower statements enter no headline and are stated here only.
   for the L-function they agree (`AnalyticAt.meromorphicOrderAt_eq`), which 2.4 uses.
 
 *Needs:* §§1.1 and 2.2; Mathlib `Module.rank`, `Module.finrank`, `Module.le_rank_iff`,
-`Meromorphic`, `meromorphicOrderAt`, `analyticOrderAt`.
+`Meromorphic`, `meromorphicOrderAt`, `analyticOrderAt`; for a Check only,
+EllipticCurvePeriodsAndModularParametrizations, worked example `389.a1`.
 
 ### 2.4 Comparison with the library's weak Birch–Swinnerton-Dyer predicates
 
@@ -380,25 +391,29 @@ Prove:
 
 - **(a)** For every number field `K` and every `W : WeierstrassCurve K` with `[W.IsElliptic]` (the
   base of EllipticCurvePeriodsAndModularParametrizations Layer 3), `HM_K(W)` implies the weak
-  assertion of §3.7 there for `W`: every continuation in the sense of §3.3 there has analytic rank
-  (§3.4 there) equal to `frk(W)`. Route: 1.2 (a) at `τ = 3/2` and `z₀ = 1`, which needs no
-  ellipticity; for a singular `W` its conclusion is the clause (V_τ) of 1.2 at `τ = 3/2`, `z₀ = 1`,
-  `n = frk(W)`.
+  assertion of EllipticCurvePeriodsAndModularParametrizations §3.7 for `W`: every continuation in
+  the sense of EllipticCurvePeriodsAndModularParametrizations §3.3 has analytic rank
+  (EllipticCurvePeriodsAndModularParametrizations §3.4) equal to `frk(W)`. Route: 1.2 (a) at
+  `τ = 3/2` and `z₀ = 1`, which needs no ellipticity; for a singular `W` its conclusion is the clause
+  (V_τ) of 1.2 at `τ = 3/2`, `z₀ = 1`, `n = frk(W)`.
 - **(b)** For every elliptic `E` over `ℚ`, `HM_ℚ(E)` implies `WeierstrassCurve.WeakBirchSwinnertonDyer E`
   (Tau Ceti, the statement of EllipticCurves §7.3). Route: 1.2 (a) at `z₀ = 1`; no further input.
 - **(c)** Conversely, for every elliptic `E` over `ℚ`, `WeierstrassCurve.WeakBirchSwinnertonDyer E`
-  implies `HM_ℚ(E)`, and so does the §3.7 assertion for `E`. Route: 1.2 (b) with the L-function of
-  2.2 as the entire extension. So for every `E` the three statements are equivalent.
+  implies `HM_ℚ(E)`, and so does the assertion of EllipticCurvePeriodsAndModularParametrizations §3.7
+  for `E`. Route: 1.2 (b) with the L-function of 2.2 as the entire extension. So for every `E` the
+  three statements are equivalent.
 - **(d)** For every elliptic `E` over `ℚ`, `RI(E)` and `HM_ℚ(E)` are equivalent. `RI(E)` implies
   `HM_ℚ(E)`: the L-function is a meromorphic continuation from `Re s > 3/2` (2.2), and its order at
   `1` is `rk(E) = frk(E)` (2.3). Conversely `HM_ℚ(E)` implies `RI(E)`: `E` has exactly one
   L-function (2.2), by 1.1 it has meromorphic order `frk(E)` at `1`, hence analytic order `frk(E)`,
   and `rk(E) = frk(E)` because `E(ℚ)` is finitely generated (Mordell–Weil, Tau Ceti
   `WeierstrassCurve.Affine.fg_point_of_numberField`, and `Module.finrank_eq_rank`). So `RI`, `HM`,
-  "the weak predicate for every `E`" and "the §3.7 assertion for every `E` over `ℚ`" are equivalent.
+  "the weak predicate for every `E`" and "the assertion of
+  EllipticCurvePeriodsAndModularParametrizations §3.7 for every `E` over `ℚ`" are equivalent.
 
 Lean: `internalRankStatement_iff_meromorphicRankStatement` states (b), (c) and (d) for every elliptic
-`E` over `ℚ`, without the §3.7 assertion (Conventions, *Formal statements*).
+`E` over `ℚ`, without the assertion of EllipticCurvePeriodsAndModularParametrizations §3.7
+(Conventions, *Formal statements*).
 
 (OAI26lib, `BSD/WeakBSD.lean`, `Rat.weakBSD`; OAI26CC, `BSD.json`, which names that declaration as
 the solution of the statement file.)
@@ -407,17 +422,19 @@ the solution of the statement file.)
 
 - The implications (a) and (b) need no summability: if `σ_a` of the coefficients were `+∞`, `HM`
   would be false by 1.1, not vacuously true.
-- The converse (c) uses the continuation: the §3.7 assertion alone is vacuously true for a curve
-  without a convex continuation, and over a number field other than `ℚ` no continuation is claimed,
-  so only (a) is stated there.
-- For 11a1 and 37a1 the internal and meromorphic statements, the weak predicate and the §3.7
-  assertion all hold, with ranks `0` and `1` (Gross, Zagier and Kolyvagin;
-  ArithmeticStatisticsPartVI, *Heegner logarithm and low rank*).
+- The converse (c) uses the continuation: the assertion of
+  EllipticCurvePeriodsAndModularParametrizations §3.7 alone is vacuously true for a curve without a
+  convex continuation, and over a number field other than `ℚ` no continuation is claimed, so only (a)
+  is stated there.
+- For 11a1 and 37a1 the internal and meromorphic statements, the weak predicate and the assertion of
+  EllipticCurvePeriodsAndModularParametrizations §3.7 all hold, with ranks `0` and `1` (Gross, Zagier
+  and Kolyvagin; ArithmeticStatisticsPartVI, *Heegner logarithm and low rank*).
 
 *Needs:* §§1.1, 1.2, 2.2 and 2.3; EllipticCurvePeriodsAndModularParametrizations §§3.3, 3.4 and 3.7;
-EllipticCurves Layer 6 and EllipticCurves §7.3; EllipticCurveModularity Layer R29.6; Tau Ceti
-`WeierstrassCurve.WeakBirchSwinnertonDyer`, `WeierstrassCurve.Affine.fg_point_of_numberField`; Mathlib
-`Module.finrank_eq_rank`.
+EllipticCurves Layer 6 and EllipticCurves §7.3; EllipticCurveModularity Layer R29.6 (*Continuation and
+the functional equation*); Tau Ceti `WeierstrassCurve.WeakBirchSwinnertonDyer`,
+`WeierstrassCurve.Affine.fg_point_of_numberField`; Mathlib `Module.finrank_eq_rank`; for a Check only,
+ArithmeticStatisticsPartVI Layer 4 (*Heegner logarithm and low rank*).
 
 ### Examples
 
@@ -429,7 +446,9 @@ EllipticCurves Layer 6 and EllipticCurves §7.3; EllipticCurveModularity Layer R
 §3.2. 2.2 needs 2.1, EllipticCurvePeriodsAndModularParametrizations §§3.2 and 3.3 and EllipticCurveModularity
 Layer R29.6. 2.3 needs 1.1 and 2.2. 2.4 needs 1.1, 1.2, 2.2, 2.3, EllipticCurvePeriodsAndModularParametrizations
 §§3.3, 3.4 and 3.7, EllipticCurves Layer 6, EllipticCurves §7.3 and EllipticCurveModularity
-Layer R29.6.
+Layer R29.6. In Checks only, 2.1 and 2.2 also use EllipticCurvePeriodsAndModularParametrizations §3.4.
+In a Check only, 2.3 uses the worked example `389.a1` of EllipticCurvePeriodsAndModularParametrizations.
+In a Check only, 2.4 uses ArithmeticStatisticsPartVI Layer 4.
 
 ## Layer 3: modularity in coefficient form
 
@@ -491,9 +510,10 @@ Lean: `traceRecurrence` is the sequence `c_q`, `coeffOfTraces` the sequence `c`,
 
 Prove that every elliptic curve `E` over `ℚ` is modular in coefficient form. Route: EllipticCurveModularity
 Layer R29.6 (*The three equivalent modularity formulations*) gives a newform `F` of weight `2`, level
-`M > 0` and trivial character attached to `E` (Layer R29.3 there), with `A_n(F) = a_n(E)` for every
-`n` and, for every prime `q`, `P_q(E, T) = 1 − t_q T + (q T² if q ∤ M, 0 if q ∣ M)` with
-`t_q = A_q(F) ∈ ℤ` (Layer R29.4 there). Take `N = M`. Then:
+`M > 0` and trivial character attached to `E` (EllipticCurveModularity Layer R29.3, *The newform of
+an elliptic curve*), with `A_n(F) = a_n(E)` for every `n` and, for every prime `q`,
+`P_q(E, T) = 1 − t_q T + (q T² if q ∤ M, 0 if q ∣ M)` with `t_q = A_q(F) ∈ ℤ` (EllipticCurveModularity
+Layer R29.4, *The bad factors and all Dirichlet coefficients*). Take `N = M`. Then:
 
 - (i) is that local polynomial identity.
 - For `q ∤ M` the polynomial has `T²`-coefficient `q ≠ 0`, so Mathlib's definition is in its good
@@ -529,8 +549,10 @@ Lean: `isModularInCoefficientForm`.
   (EllipticCurveModularity Layer R29.6, the sign Check), so `f ∣[2] W₁₁ = −f`; the statement allows
   either sign and does not identify it with the sign of the functional equation, which is `+1`.
 
-*Needs:* §§2.1 and 3.1; EllipticCurveModularity Layers R29.3, R29.4 and R29.6; EllipticCurves Layer 3;
-Mathlib `WeierstrassCurve.hasGoodReduction_iff_isElliptic_reduction`, `PadicInt.residueField`,
+*Needs:* §§2.1 and 3.1; EllipticCurveModularity Layer R29.3 (*The newform of an elliptic curve*),
+EllipticCurveModularity Layer R29.4 (*The bad factors and all Dirichlet coefficients*) and
+EllipticCurveModularity Layer R29.6 (*The three equivalent modularity formulations*); EllipticCurves
+Layer 3; Mathlib `WeierstrassCurve.hasGoodReduction_iff_isElliptic_reduction`, `PadicInt.residueField`,
 `ModularForm.hasSum_qExpansion`;
 Tau Ceti `WeierstrassCurve.hasse_bound`, `WeierstrassCurve.localPolynomial_eq_of_hasGoodReduction`,
 `WeierstrassCurve.localPolynomial_eq_of_not_hasGoodReduction`, `HeckeRing.GL2.Newform.toCuspFormGamma0`,
@@ -563,13 +585,16 @@ manuscript's formal library. Prove:
   RiemannHypothesisStatementsAndConsequences §9.9, at `K = ℚ`, gives `θ(y) − y = O(y^σ log² y)`
   with an absolute constant beyond some `y₀`; on `[1, y₀]`, `abs(θ(y) − y) ≤ θ(y₀) + y₀` while
   `y^σ (1 + log y)² ≥ 1`, and `log² y ≤ (1 + log y)²`.
-- **(b)** `RiemannHypothesis` implies `P(1/2)`: §9.9 there under the Riemann hypothesis.
+- **(b)** `RiemannHypothesis` implies `P(1/2)`: RiemannHypothesisStatementsAndConsequences §9.9 under
+  the Riemann hypothesis.
 - **(c)** `P(1/2)` holds: (b) with GeneralizedRiemannHypothesisFromWindowBounds §5.2.
 - **(d)** `P(σ)` implies `P(σ′)` for `σ ≤ σ′`, and `P(1)` holds by Chebyshev's bound
   `θ(y) ≤ (log 4) y` (`Chebyshev.theta_le_log4_mul_x`); the content of (a) is `σ < 1`.
 
-This section belongs with RiemannHypothesisStatementsAndConsequences Layer 9, beside the prime counts
-of its §9.9, which are stated as `O`-bounds for large `y`.
+The section is stated here and not beside the prime counts of RiemannHypothesisStatementsAndConsequences
+§9.9, which are `O`-bounds for large `y`: the form with one constant on `[1, ∞)` and `(1 + log y)²` is
+the formal library's (at `σ = 1/2`, in the logarithmic form above), and the joint statements of
+Layer 5 read it.
 
 Lean: `UniformPrimeCount` is `P(σ)`, and (a) is `uniformPrimeCount_of_zeroFreeRightOf`.
 
@@ -665,11 +690,14 @@ the Riemann hypothesis for `L(E, s)`.
 - The relation `Λ = N^(s/2)(2π)^(−s)Γ(s)L(s)` holds on `Re s > 0` and not on `ℂ`: Mathlib's
   `Complex.Gamma 0 = 0` would force `Λ(0) = 0`, while `Λ(0) = w·Λ(2) ≠ 0`.
 - 11a1: `N = 11`, `w = +1`, and `Λ(1) = (√11/(2π))·L(E, 1) ≈ 0.5279 × 0.2538 ≈ 0.1340`, a nonzero
-  value at the centre, as rank `0` requires.
+  value at the centre, as rank `0` requires (the central value from
+  EllipticCurvePeriodsAndModularParametrizations §3.4).
 
-*Needs:* §§2.2 and 5.1; EllipticCurveModularity Layer R29.6; Mathlib `Complex.Gamma`,
-`Complex.Gamma_ne_zero_of_re_pos`, `Complex.differentiable_one_div_Gamma`, `Complex.Gamma_zero`,
-`Complex.Gamma_neg_nat_eq_zero`, `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`.
+*Needs:* §§2.2 and 5.1; EllipticCurveModularity Layer R29.6 (*Continuation and the functional
+equation*); EllipticCurvePeriodsAndModularParametrizations §3.4, for a Check only; Mathlib
+`Complex.Gamma`, `Complex.Gamma_ne_zero_of_re_pos`, `Complex.differentiable_one_div_Gamma`,
+`Complex.Gamma_zero`, `Complex.Gamma_neg_nat_eq_zero`,
+`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`.
 
 ### 5.3 The arithmetic joint statement
 
@@ -694,7 +722,8 @@ Lean: `ArithmeticJointStatement`.
   Zagier and Kolyvagin (ArithmeticStatisticsPartVI, *Heegner logarithm and low rank*): for 11a1 it reads
   `0 ≤ 0`, for 37a1 `1 ≤ 1`. The zero-free clause is open for every single curve.
 
-*Needs:* §§2.2, 4.1, 5.1 and 5.2.
+*Needs:* §§2.2, 4.1, 5.1 and 5.2; for a Check only, ArithmeticStatisticsPartVI Layer 4 (*Heegner
+logarithm and low rank*).
 
 ### 5.4 The short-model joint statement
 
@@ -721,7 +750,8 @@ Lean: `shortModel` is `W_(A,B)`, and `ShortModelJointStatement` the joint statem
   Kolyvagin give for analytic rank `1` (ArithmeticStatisticsPartVI, *Heegner logarithm and low rank*).
 - Independence is not nonvanishing: on 11a1 the nonzero point `(5, 5)` is torsion (Conventions).
 
-*Needs:* §§2.2, 3.1, 4.1 and 5.3.
+*Needs:* §§2.2, 3.1, 4.1 and 5.3; for a Check only, ArithmeticStatisticsPartVI Layer 4 (*Heegner
+logarithm and low rank*).
 
 ### Examples
 
@@ -731,7 +761,9 @@ Lean: `shortModel` is `W_(A,B)`, and `ShortModelJointStatement` the joint statem
 ### Dependencies
 
 5.1 needs 2.2. 5.2 needs 2.2, 5.1 and EllipticCurveModularity Layer R29.6. 5.3 needs 2.2, 4.1, 5.1
-and 5.2. 5.4 needs 2.2, 3.1, 4.1 and 5.3.
+and 5.2. 5.4 needs 2.2, 3.1, 4.1 and 5.3. In a Check only, 5.2 also uses
+EllipticCurvePeriodsAndModularParametrizations §3.4. In Checks only, 5.3 and 5.4 use
+ArithmeticStatisticsPartVI Layer 4.
 
 ## Layer 6: the rank equality from the joint statements
 
@@ -796,9 +828,9 @@ Prove:
 - **(c)** The same conclusion holds under the arithmetic joint statement, the short-model joint
   statement and `P(1/2)` as hypotheses, without 4.1 (c).
 
-Lean: `rankEquality_of_jointStatements` is (b) and `rankEquality_of_jointStatements_of_uniformPrimeCount`
-is (c), each for every elliptic `E` over `ℚ` and without the §3.7 assertion (Conventions, *Formal
-statements*).
+Lean: `rankEquality_of_jointStatements_of_uniformPrimeCount` is (c), for every elliptic `E` over `ℚ`
+and without the assertion of EllipticCurvePeriodsAndModularParametrizations §3.7 (Conventions,
+*Formal statements*); (b), which is (c) together with 4.1 (c), is stated here only.
 
 (OAI26BSD Theorem 1.1, p. 1; OAI26lib, `BSD/Assembly.lean`, `of_bounds`; `BSD/RADCOM.lean`, `main`;
 `BSD/RADCOM/Join/Part24.lean`, `Join.Lower` and `Join.MainStatement`; OAI26CC, `BSD.lean`.)
@@ -807,9 +839,11 @@ statements*).
 
 - The ranks and analytic ranks `0, 0` for 11a1, `1, 1` for 37a1, `2, 2` for 389a1 and `3, 3` for 5077a1
   (EllipticCurvePeriodsAndModularParametrizations §3.4 and worked examples `389.a1` and `5077.a1`) agree
-  with `RI`; the last two lie outside analytic rank at most `1`, where `RI` is not a theorem.
+  with `RI`; the last two lie outside analytic rank at most `1`, where no general theorem gives
+  `RI(E)`, and for them the equality is verified curve by curve.
 
-*Needs:* §§2.3, 2.4, 3.2, 4.1, 5.3, 5.4, 6.1 and 6.2.
+*Needs:* §§2.3, 2.4, 3.2, 4.1, 5.3, 5.4, 6.1 and 6.2; for a Check only,
+EllipticCurvePeriodsAndModularParametrizations §3.4 and its worked examples `389.a1` and `5077.a1`.
 
 ### Examples
 
@@ -818,7 +852,8 @@ The four curves 11a1, 37a1, 389a1 and 5077a1 (6.3).
 ### Dependencies
 
 6.1 needs 2.2, 2.3 and 5.1. 6.2 needs 2.2, 2.3 and 5.4. 6.3 needs 2.3, 2.4, 3.2, 4.1, 5.3, 5.4, 6.1 and
-6.2.
+6.2. In a Check only, 6.3 also uses EllipticCurvePeriodsAndModularParametrizations §3.4 and the worked
+examples `389.a1` and `5077.a1` of EllipticCurvePeriodsAndModularParametrizations.
 
 ## Worked examples
 
@@ -841,20 +876,23 @@ The four curves 11a1, 37a1, 389a1 and 5077a1 (6.3).
 ## Scope and ownership
 
 Owned here: the three readings of the order of a Dirichlet series and their comparison (Layer 1);
-the Euler product of `L(E, s)` over the rational primes with the `ℚ_p` polynomials (2.1, which belongs
-with EllipticCurvePeriodsAndModularParametrizations Layer 3); the L-functions of an elliptic curve over
-`ℚ` (2.2); the meromorphic and the internal rank statements, the upper and lower statements, and their
-comparison with the library's weak predicates (2.3, 2.4); modularity in coefficient form and its
-derivation (Layer 3); the prime count with one constant on `[1, ∞)` (4.1, which belongs with
-RiemannHypothesisStatementsAndConsequences Layer 9); the rank bound, the zero-free statement, the
-radial bound and the two joint statements (Layer 5); and the deduction of the rank equality (Layer 6).
+the Euler product of `L(E, s)` over the rational primes with the `ℚ_p` polynomials, in the formal
+library's indexing (2.1; EllipticCurvePeriodsAndModularParametrizations §3.2 has the product over the
+primes of a number field); the L-functions of an elliptic curve over `ℚ` (2.2); the meromorphic and the
+internal rank statements, the upper and lower statements, and their comparison with the library's weak
+predicates (2.3, 2.4); modularity in coefficient form and its derivation (Layer 3); the prime count
+with one constant on `[1, ∞)`, in the formal library's form (4.1;
+RiemannHypothesisStatementsAndConsequences §9.9 has the `O`-bounds for large `y`); the rank bound, the
+zero-free statement, the radial bound and the two joint statements (Layer 5); and the deduction of the
+rank equality (Layer 6).
 No roadmap on main or in an open pull request states these.
 
 Stated by other roadmaps or already in the library, and used above:
 
 - The Euler product over the primes of a number field and the nonvanishing of `L(W, s)` on
   `Re s > 3/2`: EllipticCurvePeriodsAndModularParametrizations §3.2. Continuations on convex domains,
-  the analytic rank and the weak and strong statements over a number field: §§3.3, 3.4 and 3.7 there.
+  the analytic rank and the weak and strong statements over a number field:
+  EllipticCurvePeriodsAndModularParametrizations §§3.3, 3.4 and 3.7.
 - Elliptic coefficient summability, the attached newform with its local factors and coefficients, the
   transport from completions to `ℚ_p`, and the entire completed L-function with its sign:
   EllipticCurveModularity Layers R29.3, R29.4 and R29.6.
@@ -896,7 +934,7 @@ equivalence of 5.2, is outside this roadmap and is stated in no roadmap. The man
   `NumberTheory/EulerProduct/Basic.lean`: `EulerProduct.eulerProduct_hasProd`;
   `NumberTheory/Padics/HeightOneSpectrum.lean`: `Rat.HeightOneSpectrum.primesEquiv`;
   `NumberTheory/Padics/RingHoms.lean`: `PadicInt.residueField`; used in 2.1 and 3.2.
-- `NumberTheory/LSeries/Basic.lean`, `Deriv.lean` and `Injectivity.lean`: `LSeries`,
+- `NumberTheory/LSeries/Basic.lean`, `Convergence.lean`, `Deriv.lean` and `Injectivity.lean`: `LSeries`,
   `LSeries.abscissaOfAbsConv`, `LSeriesSummable_iff_of_re_eq_re`, `LSeries_analyticOnNhd`,
   `LSeries_eventually_eq_zero_iff'`; used in Layer 1.
 - `Analysis/Meromorphic/Basic.lean`, `Order.lean` and `NormalForm.lean`: `Meromorphic`,
@@ -955,10 +993,10 @@ equivalence of 5.2, is outside this roadmap and is stated in no roadmap. The man
   `Re s > 3/2`, with positivity for real `s`; used in 2.1 and 2.2.
 - §3.3: continuations on open convex domains containing `{Re s > 3/2}` and `1`, and over `ℚ` the
   entire continuation obtained from EllipticCurveModularity Layer R29.6; used in 2.2 and 2.4.
-- §3.4: the analytic rank `(analyticOrderAt F 1).toNat` of a continuation, and the values for 11a1
-  and 37a1 named in Checks; used in 2.4.
-- §3.7: the weak assertion over a number field; used in 2.4 and 6.3. Its worked examples `389.a1` and
-  `5077.a1` are named in Checks.
+- §3.4: the analytic rank `(analyticOrderAt F 1).toNat` of a continuation, used in 2.4, and the
+  values for 11a1 and 37a1, named in Checks of 2.1, 2.2, 5.2 and 6.3.
+- §3.7: the weak assertion over a number field; used in 2.4 and 6.3.
+- The worked examples `389.a1` and `5077.a1`, named in Checks of 2.3 and 6.3.
 
 ### From TauCetiRoadmap.EllipticCurveModularity
 
@@ -989,8 +1027,8 @@ equivalence of 5.2, is outside this roadmap and is stated in no roadmap. The man
 
 ### From TauCetiRoadmap.ArithmeticStatisticsPartVI
 
-- *Heegner logarithm and low rank*: the implication from analytic rank at most one to the same
-  algebraic rank, named in Checks of 2.4, 5.3 and 5.4.
+- Layer 4, *Heegner logarithm and low rank*: the implication from analytic rank at most one to the
+  same algebraic rank, named in Checks of 2.4, 5.3 and 5.4.
 
 ## References
 
