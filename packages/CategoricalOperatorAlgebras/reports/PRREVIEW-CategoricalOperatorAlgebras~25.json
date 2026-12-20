@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CategoricalOperatorAlgebras~25",
+  "head": "3b600d70acbb46ae847715252690b2ad2ff831f2",
+  "pr": 6785,
+  "folder": "CategoricalOperatorAlgebras",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 167 changed lines since a69dec2. Checked: the two new sections CA2c and CA2d statement by statement, the repair of the previous review's three findings (two repaired, one partly), 14 supplier citations resolved on main, Mueger, Reutter, CGGH, Galindo-Hong-Rowell and Galindo locators read at their texts (the seeded sample named no target), dependency check (0 problems), section check (0 findings), fingerprint record (0 unclassified at the merge base), elaboration of Suggested.lean (exit 0, no declarations). The outside-folder file is the required fingerprint record, set aside. Doplicher-Roberts section 7 not readable.",
+  "text": "6962d2affe48fd4f",
+  "supplier_gaps": "add"
+ }
+}
