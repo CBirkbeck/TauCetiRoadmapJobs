@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RankAndOrderOfVanishing~1",
+  "head": "55e10069d886416a1aa8555e902169c089baf2e4",
+  "pr": 7620,
+  "folder": "RankAndOrderOfVanishing",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Full review; scope met by maintainers' decision 1 (OpenAI collection, OAI26BSD p. 11 tensor geometry). Sample: all 15 seeded targets; every OAI26BSD and OAI26RHE locator and 31 OAI26lib/OAI26CC declaration names checked against cached texts at 25d68c0; supplier sections resolved on main and at the #3027, #7218, #4629 heads. Automatic checks: candidate-order depcheck 0 problems, sections 0 findings, elaboration sorry-only, #check of 23 declarations matches the README; full gate NOT IN ORDER set aside (merge order carries the former name RankAndOrderOfVanishingForRationalEllipticCurves). One finding (P2): 4.1 (c) cites GeneralizedRiemannHypothesisFromWindowBounds section 6.4, which open #3027 deletes; repair via section 5.2 with 4.1 (b).",
+  "text": "6327a6ddc49e4023",
+  "supplier_gaps": "add"
+ }
+}
