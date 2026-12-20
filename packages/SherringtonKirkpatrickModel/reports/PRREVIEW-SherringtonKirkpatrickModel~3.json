@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SherringtonKirkpatrickModel~3",
+  "head": "44cf86928deff6bdb11dead52f45d9e8fc66ead8",
+  "pr": 6866,
+  "folder": "SherringtonKirkpatrickModel",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 113 changed lines since df6effd. Checked: the previous format note (repaired; reference entry against Crossref); every changed passage: the new Checks of 2.6, 5.4 and 6.1 recomputed (2M^2; entries 0,1,1; 1.58261082 by quadrature), the new route of 6.5 step by step against 3.4, 3.5, 5.1 and 6.4, the route of 6.6 with the perturbation, the hypotheses added in 6.3 and 6.4; the Mathlib portmanteau declaration at the pin; the statements about the two outside repositories at the linked revisions; the pull request's text against the head (one small correction). Sampled target 6.5 falls in the change: its locator into Panchenko's book is paywalled and not verifiable. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean unchanged and elaborates with sorry as the only warning.",
+  "text": "e99de6f0f2048afe",
+  "supplier_gaps": "add"
+ }
+}
