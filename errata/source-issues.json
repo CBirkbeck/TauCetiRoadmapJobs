@@ -253371,10 +253371,26 @@
    "reported": "2026-12-20",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40292#issuecomment-7888094281"
+  },
+  {
+   "kind": "gap",
+   "source": "OAI26TSF",
+   "locator": "Lemma 1.3, proof, printed p. 3",
+   "says": "Poincaré reducibility over the ground field gives simple factors, which then serve as the geometrically simple variety of the lemma",
+   "should": "decomposed over a finite extension over which every simple factor is geometrically simple, such as the endomorphism field",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "TorsorPointsAndPairingIncrementsForTateShafarevichClasses",
+   "job": "REV-PKG-TorsorPointsAndPairingIncrementsForTateShafarevichClasses",
+   "board_pr": 40452,
+   "head": "de0d8f6",
+   "reported": "2026-12-20",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40452#issuecomment-7891496215"
   }
  ],
- "scanned_to": "2026-12-20T16:19:40Z",
- "updated": "2026-12-20T16:30:27Z",
+ "scanned_to": "2026-12-20T17:46:14Z",
+ "updated": "2026-12-20T17:53:49Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
