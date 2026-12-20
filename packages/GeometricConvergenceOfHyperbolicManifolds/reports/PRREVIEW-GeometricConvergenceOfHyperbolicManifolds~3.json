@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricConvergenceOfHyperbolicManifolds~3",
+  "head": "2f9b27045ab0a571f0f4856405d5a59778558fa2",
+  "pr": 7235,
+  "folder": "GeometricConvergenceOfHyperbolicManifolds",
+  "date": "2026-12-20",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 9,
+  "format_notes": 3,
+  "notes": "Full review. Sample: 2.1, 2.2, 2.3, 2.4, 3.1, 3.4, 4.3, 4.4, 5.1, 5.2, 5.3, 5.4, 6.1, 6.2, 6.3; Thurston's notes (22 locators) and Calegari-Freedman-Walker (6) read at their locators; Jorgensen 1976, Chuckrow, Jorgensen-Klein, Kapovich, CHK, Hodgson-Kerckhoff text, Gromov Bourbaki not readable. Dependency check: 0 problems. Section check: 29 unresolved citations of four open-PR suppliers, set aside as false positives (sections exist at their heads). Suggested.lean elaborates with sorry warnings only; #check of 51 declarations and a V := top probe of exists_tendsto_covolume elaborated. Findings: R01 P1 exists_tendsto_covolume false for V = top; R02 two wrong example values; R03 sorry in traceSq and the quotient metric instance; R04 GeometricTopology 7.3 and 1.1 cited for statements they do not make; R05 Fell/Chabauty topology owned by RandomClosedSetsAndBooleanModels (main) and shared with LatticesInLieGroups; R06 Hom-space topology also stated by GeometricallyFiniteKleinianGroups 9.3.",
+  "text": "fade597e37591539",
+  "supplier_gaps": "add"
+ }
+}
