@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableHomotopyKTheory~34",
+  "head": "e43234847a5c646c6fff204e54a1a45ecd46982f",
+  "pr": 7227,
+  "folder": "StableHomotopyKTheory",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 24 changed lines since 1089c02 (README.md only: new section 7.36 at the end of Layer 7, one sentence each appended to the Layer 7 Dependencies and the downstream consumers, a BordismFormalGroups supplier paragraph, a Ravenel reference; nothing removed or retitled; nothing outside this folder and SurgeryTheory). Recomputed 7.36 bidegree by bidegree: p=2 Adams E2 in stems 4-7 and the absence of differentials touching h2^2 at (2,8); odd-p Adams-Novikov sparseness (t>=qs, q|t), zero line (eta_R(v1)-v1=3t1), and the (2,8) cochain at p=3 (d[t1^2]=-2[t1|t1], 2 a unit); the combine step; both Checks (E2^(2,4)=Z/2 at p=2). Ravenel locators read at the author's edition: p. 3 table, Thm 3.2.11 pp. 72-73, Cor. 3.2.12 p. 74. Resolved on main: TangentialBordism B4.2, BordismFormalGroups F3.1/F4.3/F4.4, GeneralizedCohomology G3.9; consumer SurgeryTheory 3.4 and 11.1-11.2 at this head. Ownership: HomotopySpheres 9.2-9.3 and ArithmeticKTheory 7.5 (later in the merge order) also state these stems; 7.36 is the owner by the order (noted for humans). Seeded sample lies in untouched text, not checked. Gate: all checks passed; depcheck 52 roadmaps, 182 edges, 0 problems; sections 0 findings; lake env lean on Suggested.lean exit 0 with 11 sorry warnings only (file unchanged); signature-scan leads are false positives. Previous report (of pull request 6704, section 4.24a) has no item in this text.",
+  "text": "4aaed9bb9231a079",
+  "supplier_gaps": "add"
+ }
+}
