@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TanglesLongKnotsAndSatellites~9",
+  "head": "174b3e81accc7008b45794a000e78f225afb9168",
+  "pr": 3779,
+  "folder": "TanglesLongKnotsAndSatellites",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 17 changed lines since 5cda997: the three small corrections of the previous review (C01 radial rescaling, C02 supplier contract for the corner comparison, C03 description naming TangentialBordism) are repaired; the changed passages of 1.1 and of the TangentialBordism contract were recomputed (adversarial table, 4 rows) and TangentialBordism §2.1 read on main; the one Lean change is a proof line, signatures unchanged; title and description read against this head and agree; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with five sorry warnings only; no file changed outside the folder; seeded sample checked where it falls in the changed text (1.1).",
+  "text": "24baafec8448bc34"
+ }
+}
