@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GradedPosetsAndGeometricLattices~2",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "GradedPosetsAndGeometricLattices",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous findings R01-R04 repaired or no longer applicable. Sample: all twelve sections 1.1-3.2 computed in degenerate cases; 19 EC1 and 12 Ardila locators read at the text; Kung-Rota-Yan, Aigner, Birkhoff, Rota unreadable. 36 library names checked by #check at the pins; Suggested.lean elaborates (sorry only); one-tactic probe closes none of 54 theorems; Sum.Lex.exists_gradeMinOrder refuted in Lean at P = Empty (R01). Dependency and section checks report no problem; the mutual citation with LabelledPosetsAndRankSelection was found by reading both folders (R02). Two automatic checks set aside as false positives.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
