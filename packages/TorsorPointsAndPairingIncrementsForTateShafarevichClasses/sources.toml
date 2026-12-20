@@ -1,0 +1,92 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TorsorPointsAndPairingIncrementsForTateShafarevichClasses"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 1.1 (p. 1); Section 1.1, paragraph on inputs (p. 2); Definition 1.2 and sequence (1.1) (p. 2); Lemma 1.3 with proof (p. 3); Corollaries 1.8 and 1.10 (p. 14); Proposition 2.24 (p. 40); Theorem 7.2 (p. 128); Definition 23.1 (p. 532); Proposition 23.4 (p. 534); Theorem 29.1 (p. 595); Section 30, proofs of Theorem 1.1 and Corollary 1.8 (pp. 599-600); Corollaries 30.1 and 30.2 (p. 600); Section 30.2 and Proposition 30.3 (p. 601)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-20T12:27:35Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers are the running heads (no front matter). The LaTeX source build/main.tex at the same commit (same work) was read only to convert the filing's line locators; cite the PDF's numbering."
+cited_for = ["A1", "A2", "A4", "B0", "C1", "C2", "D1", "D2", "D3", "D4"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory and guide lean/docs/386.md)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "folder lean/OAI/NumberTheory: ShaAV/ (Finiteness.lean: SAV.afterBaseChange, SAV.main, SAV.mordellWeil; NoSimpleBad.lean: SAV.NoSimpleBad; NoBad.lean: SAV.NoBad; Bridge.lean: Bridge.noSimpleBad; Comparator.lean; Descent/Interfaces.lean; Poincare/Reduction.lean; Line/Standard.lean; Twist/Action.lean; AV/Basic.lean), ShaAV.lean, ShaFiniteness.lean and ShaFiniteness/, ShaCohomology.lean, RankCircuits/, EllipticRank/; guide lean/docs/386.md"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Finiteness.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Finiteness.lean"
+fetched_at = "2026-12-20T12:27:40Z"
+sha256 = "98c29d1def1890aaae3af0866658ca982e6961f8128ddc2159397e1667292db1"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "Commit 25d68c0. The fetched file is ShaAV/Finiteness.lean; the other files named in the locator were read at the same commit through the same service. Context only: no statement rests on it and no declaration is taken from it; cited by declaration name and path, never by line."
+cited_for = ["B0", "D1", "D2", "D3"]
+
+[[source]]
+id = "OAI26CC"
+authors = "OpenAI"
+title = "Comparator statement files ShaAV.lean and ShaFiniteness.lean (openai/math, folder lean/ComparatorChallenges)"
+year = 2026
+venue = "Lean statement files in the authors' repository openai/math"
+locator_scheme = "section"
+locator = "lean/ComparatorChallenges/ShaAV.lean (SAV.AbVar.finite_tateShafarevich); lean/ComparatorChallenges/ShaFiniteness.lean (WeierstrassCurve.Affine.Rat.finite_tateShafarevich)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/ComparatorChallenges/ShaAV.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/ComparatorChallenges/ShaAV.lean"
+fetched_at = "2026-12-20T12:27:39Z"
+sha256 = "7100674c66288b7d557be6e7ed76075b287cc9e868f5e56efe324654c67a4cf0"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "Commit 25d68c0. The fetched file is ShaAV.lean; ShaFiniteness.lean was read at the same commit through the same service. Both carry an Apache-2.0 header of The Formal Conjectures Authors with copied Mathlib attribution; cited by path and declaration only."
+cited_for = ["B3"]
+
+[[source]]
+id = "OAI26ERH"
+authors = "OpenAI"
+title = "The extended Riemann hypothesis for Dedekind zeta functions"
+year = 2026
+venue = "OpenAI Math Release preprint, December 11, 2026 (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 1.1 (p. 1)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf"
+fetched_at = "2026-12-20T12:27:27Z"
+sha256 = "95af7eae4661b66b4a4b2e21ca84f96dcb7558a5cde6b7ef7611898bea903ac1"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "Folder preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026 of openai/math, commit 25d68c0. Background only (record D2): cited as the statement the first manuscript says it applies."
+cited_for = ["D2"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 3.5 (Section 3.3.8)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-20T12:27:42Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math, commit 25d68c0. Background only (record D2): the arithmetic tensor product formula the first manuscript says it uses."
+cited_for = ["D2"]
