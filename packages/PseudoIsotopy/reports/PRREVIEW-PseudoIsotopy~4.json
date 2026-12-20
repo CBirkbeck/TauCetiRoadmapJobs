@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PseudoIsotopy~4",
+  "head": "64451a07f7cf355faa69b523871ea758d6d868dd",
+  "pr": 7162,
+  "folder": "PseudoIsotopy",
+  "date": "2026-12-20",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 8,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings R01-R10 repaired, R11 partly (now C01). Sample: all fourteen sections 1.1-4.4 checked against Cerf 1970 and Hatcher-Wagoner 1973 (numdam scans), Singh arXiv:2111.15658v3 and Igusa arXiv:2110.09659v1; Igusa 1984 and Hudson not readable. 20 supplier citations resolved on main and at the open WhiteheadTorsionAndSCobordism head. Dependency check: 0 problems. Section check: 4 unresolved citations of WhiteheadTorsionAndSCobordism (R03). Suggested.lean elaborates with sorry only; #check of the 3 declarations matches the README; one-tactic probes fail. New findings: Cerf's lemma of 1.2 false for manifolds with boundary (R01), first k-invariant undefined (R02).",
+  "text": "8218a8a0564eb7ac",
+  "supplier_gaps": "add"
+ }
+}
