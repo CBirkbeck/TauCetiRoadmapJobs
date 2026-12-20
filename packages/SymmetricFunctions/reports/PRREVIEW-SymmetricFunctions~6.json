@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SymmetricFunctions~6",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "SymmetricFunctions",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 1263 changed lines since 04537b0. Checked: the two findings of the previous review (both repaired); every added or changed passage of README.md and Suggested.lean, with an adversarial table of computed values; the record against main layer by layer and item by item (one item of the completed section 5.2 moved to a roadmap the pull request adds: R01, P1); the supplier citations of the changed sections (SchurWeyl on main, LabelledPosetsAndRankSelection in this pull request); the sampled targets that lie in the change (2.3, 4.8, 5.1, 5.2, 5.3, 6.2); 18 source locators at the text (Grinberg-Reiner, Adin-Roichman); elaboration (33 sorry warnings only) and the one-tactic probe (none closes); the dependency check (0 problems) and the section check (0 findings). Stanley EC2 could not be read. One automatic check set aside as a false positive (the fingerprint-changes file the repository requires).",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
