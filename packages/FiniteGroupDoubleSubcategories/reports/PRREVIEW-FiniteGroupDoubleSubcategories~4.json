@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteGroupDoubleSubcategories~4",
+  "head": "4176a8a3eea3608b2faaf820c093676a574b8838",
+  "pr": 6847,
+  "folder": "FiniteGroupDoubleSubcategories",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full re-review. All remarks of the review of 277de91 repaired. One P2: the new Lean statement isInvariantBicharacter_inverseTranspose lacks the 3-cocycle, normality and centralization hypotheses and is false for a non-cocycle parameter (counterexample on C2, computed by hand and numerically). Sample: the 15 seeded targets plus Layer 6, recomputed; all NNW locators checked against arXiv v2. Dependency check 0 problems; section check 9 UNRESOLVED lines, all sections of the declared open revision of BraidedFusionAndModularData; Suggested.lean elaborates with sorry only; the outside-folder hit (fingerprint record for the InductionRestriction addition) set aside.",
+  "text": "09c2bc833406e31d",
+  "supplier_gaps": "add"
+ }
+}
