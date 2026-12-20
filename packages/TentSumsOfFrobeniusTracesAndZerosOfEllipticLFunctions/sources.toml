@@ -1,0 +1,96 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 1.1 (p. 1); Definition 1.2 and Theorem 1.3 (p. 2); Section 1.1 and Corollary 1.4 with (1.1) (pp. 2-3); display (1.2) (p. 4); remark that one width suffices (p. 6); display (1.3) (p. 7); paragraph on inputs (p. 15); Lemma 3.20 (p. 121); Proposition 9.40 (p. 923); Theorem 11.4 (p. 968); Lemma 11.11 (p. 970); Definition 11.12 with (11.7) (p. 972); Lemma 11.13 with (11.8)-(11.10) (pp. 973-974); Lemma 11.15 with (11.11) (p. 974); Definition 11.16 (p. 975); Theorem 11.17 with display (11.12) and its proof (pp. 976-978); proof of Corollary 1.4 (p. 978); Theorem 12.3 (p. 981)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-20T13:47:32Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math, commit 25d68c0 (repository head on 2026-12-20), Apache-2.0; machine-written, not refereed. 988 pages; printed page numbers equal page positions. The PDF numbers its statements differently from the labels of its LaTeX source build/main.tex (read at the same commit only to convert the filing's line locators); only the PDF's numbering is cited."
+cited_for = ["T1", "T3", "T4", "T5", "T6", "T7", "T8"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory, guide lean/docs/386.md)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Arithmetic.lean (HW.localFactor, HW.Euler, HW.IsLFunction, HW.IsCompletion, HW.EllipticRH, Arithmetic, CompletionExistence); RankCircuits/Analytic/HW/Radial.lean (IsLFunction.unique, IsCompletion.zero_iff, Radial.ellipticRH); EllipticRank/Main.lean (EllipticRank.arithmetic); guide lean/docs/386.md, section Scope"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Arithmetic.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Arithmetic.lean"
+fetched_at = "2026-12-20T13:53:11Z"
+sha256 = "6e81db40697e48f38efd801a7daa2caa2c330063f82c5c39ee3a0b11d67856a2"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "Commit 25d68c0. The fetched file is RankCircuits/Arithmetic.lean; Radial.lean, EllipticRank/Main.lean and lean/docs/386.md were read at the same commit through the same service. Consulted as text, not built; cited by path and declaration name only. Lean's acceptance of a proof is recorded only by the repository's own account."
+cited_for = ["T1", "T2"]
+
+[[source]]
+id = "Mes86"
+authors = "Jean-François Mestre"
+title = "Formules explicites et minorations de conducteurs de variétés algébriques"
+year = 1986
+venue = "Compositio Mathematica 58 (1986), no. 2, 209-232"
+locator_scheme = "section"
+locator = "Section I.2 (explicit formula, pp. 212-215); Section II (newforms of weight k on Gamma_0(N), pp. 215-216) and Section II.1 (pp. 216-219)"
+url = "https://www.numdam.org/item/CM_1986__58_2_209_0/"
+fetched_from = "https://www.numdam.org/item/CM_1986__58_2_209_0.pdf"
+fetched_at = "2026-12-20T13:52:55Z"
+sha256 = "98150bde6477d77e4fc4983b4176562b62e7df69755446229c45cb7649bea024"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "Numdam scan of the published article; page numbers are the journal's printed pages."
+cited_for = ["T7"]
+
+[[source]]
+id = "Bob13"
+authors = "Jonathan W. Bober"
+title = "Conditionally bounding analytic ranks of elliptic curves"
+year = 2013
+venue = "ANTS X: Proceedings of the Tenth Algorithmic Number Theory Symposium, The Open Book Series 1 (2013), 135-144"
+doi = "10.2140/obs.2013.1.135"
+arxiv = "1112.1503v1"
+locator_scheme = "section"
+locator = "arXiv v1: Section 2.1, Lemma 2.1 with equation (2), and equation (3) (pp. 3-5)"
+url = "https://arxiv.org/abs/1112.1503v1"
+fetched_from = "https://arxiv.org/pdf/1112.1503v1"
+fetched_at = "2026-12-20T13:53:05Z"
+sha256 = "55f4b42d84dd96234537cc5b32baf953a569f5ad5bcd4d5236f7015bc187b163"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v1 read and cited; the published version letters its sections (Section 2A, pp. 138-139, formula (2)), so its numbering is not used here."
+cited_for = ["T7"]
+
+[[source]]
+id = "Suz22"
+authors = "Masatoshi Suzuki"
+title = "Screw functions of Dirichlet series in the extended Selberg class"
+year = 2022
+venue = "International Journal of Number Theory 21 (2025), no. 8, 1815-1823"
+doi = "10.1142/S1793042125500885"
+arxiv = "2209.12832v2"
+locator_scheme = "theorem"
+locator = "arXiv v2: Theorem 4.1 with (4.2)-(4.6)"
+url = "https://arxiv.org/abs/2209.12832v2"
+fetched_from = "https://arxiv.org/pdf/2209.12832v2"
+fetched_at = "2026-12-20T13:53:11Z"
+sha256 = "c706479044babf3618fff6910ce28238faf1bb321c7ffee9f73f1ee765f34232"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v2 (25 Mar 2025) read and cited; numbering of the published version not checked."
+cited_for = ["T7"]
