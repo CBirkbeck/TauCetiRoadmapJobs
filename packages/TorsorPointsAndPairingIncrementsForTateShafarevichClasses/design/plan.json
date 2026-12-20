@@ -28,10 +28,9 @@
      "prerequisites": [
       "roadmap:SelmerIwasawaCohomology §2.12a",
       "roadmap:ProfiniteCohomology §10.7",
-      "tauceti:TauCeti.galoisSubgroup",
-      "tauceti:TauCeti.galoisSubgroup_index",
-      "tauceti:TauCeti.galoisSubgroupEquiv",
       "tauceti:TauCeti.absoluteGaloisGroupExtend",
+      "tauceti:TauCeti.isOpen_range_absoluteGaloisGroupExtend",
+      "tauceti:TauCeti.index_range_absoluteGaloisGroupExtend",
       "tauceti:TauCeti.ContinuousCohomology.index_nsmul_eq_zero_of_res_eq_zero",
       "tauceti:TauCeti.GroupScheme.baseChangePointMulEquiv",
       "mathlib:Field.absoluteGaloisGroup.map",
@@ -225,7 +224,7 @@
      "id": "2.1",
      "kind": "definition",
      "name": "ShaPredicates",
-     "statement": "For a universe u: (i) finiteness of every Ш(A/k) (HeightsRationalPointsAndObstructions §6.5 ShaFinitenessConjecture); (ii) finite exponent of every Ш(A/k); (iii) the period bound: finite exponent of Ш(X/F) for every geometrically simple X (SatoTateGroups §8.3) over every number field F; (iv) the same for geometrically simple X carrying a symmetric ample L over F with φ_L an isomorphism; (v) no such (F, X) with Ш(X_{F′}/F′) infinite for every finite extension F′/F. Immediate: (i) ⇒ (ii) ⇒ (iii) ⇒ (iv), (i) ⇒ (v).",
+     "statement": "For a universe u: (i) finiteness of every Ш(A/k) (HeightsRationalPointsAndObstructions §6.5 ShaFinitenessConjecture); (ii) finite exponent of every Ш(A/k); (iii) the period bound: finite exponent of Ш(X/F) for every geometrically simple X (SatoTateGroups §8.3) over every number field F; (iv) the same for geometrically simple X carrying a symmetric ample L over F with φ_L an isomorphism; (v) no such (F, X) with Ш(X_{F′}/F′) infinite for every finite extension F′/F. Immediate: (i) ⇔ (ii) by 1.4, (ii) ⇒ (iii) ⇒ (iv), (i) ⇒ (v).",
      "hypotheses": [
       "number fields in universe u"
      ],
@@ -246,7 +245,7 @@
       {
        "name": "immediate implications",
        "role": "API",
-       "statement": "(i) ⇒ (ii) by 1.4; (ii) ⇒ (iii) ⇒ (iv) by restricting quantifiers; (i) ⇒ (v) with F′ = F."
+       "statement": "(i) ⇔ (ii) by 1.4, every Ш(A/k)[n] being finite; (ii) ⇒ (iii) ⇒ (iv) by restricting quantifiers; (i) ⇒ (v) with F′ = F."
       }
      ],
      "tests": [
@@ -399,7 +398,13 @@
       "roadmap:SelmerIwasawaCohomology §2.11",
       "roadmap:SelmerIwasawaCohomology §2.12a"
      ],
-     "api": [],
+     "api": [
+      {
+       "name": "Mordell–Weil identification",
+       "role": "API",
+       "statement": "With A(K) finitely generated (HeightsRationalPointsAndObstructions §1.7) and D = A(K) ⊗ ℚ_p/ℤ_p: D ≅ (ℚ_p/ℤ_p)^{rank A(K)}, and P ↦ (P ⊗ p^{−m})_m gives (A(K)/tors) ⊗ ℤ_p ≅ T_p D and A(K) ⊗ ℚ_p ≅ V_p D, natural in the group A(K)."
+      }
+     ],
      "tests": [
       {
        "name": "rank zero",
@@ -525,7 +530,7 @@
    "neededBy": [
     "3.2"
    ],
-   "detail": "Sel_{p^∞}(A/K) as the direct limit; exactness and naturality of 0 → A(K) ⊗ ℚ_p/ℤ_p → Sel_{p^∞} → Ш[p^∞] → 0; identification with ker(H¹(K, A[p^∞]) → ∏_v H¹(K_v, A)); splitting, structure (ℚ_p/ℤ_p)^{r+s} ⊕ F and corank r + s; exact sequence of Tate modules; finite Ш[p^∞] ⇔ corank = rank ⇔ divisible part = image of A(K) ⊗ ℚ_p/ℤ_p, with T_p and V_p. The abelian analogue of §2.12.",
+   "detail": "Sel_{p^∞}(A/K) as the direct limit; exactness and naturality of 0 → A(K) ⊗ ℚ_p/ℤ_p → Sel_{p^∞} → Ш[p^∞] → 0; identification with ker(H¹(K, A[p^∞]) → ∏_v H¹(K_v, A)); D = A(K) ⊗ ℚ_p/ℤ_p ≅ (ℚ_p/ℤ_p)^r with r its corank (D[p] a quotient of A(K)/p ⊂ Sel_p, finite by §2.12a, and finiteCotype_primaryDecomposition); splitting, structure (ℚ_p/ℤ_p)^{r+s} ⊕ F and corank r + s; exact sequence of Tate modules with T_p D; finite Ш[p^∞] ⇔ corank = r ⇔ divisible part = image of D, then T_p Sel ≅ T_p D and V_p Sel ≅ V_p D. No Mordell–Weil theorem: the consumer identifies D, T_p D and V_p D through the rank of A(K). The abelian analogue of §2.12.",
    "needs": "The p^∞ Selmer group of an abelian variety over a number field with its unconditional exact sequence, structure and corank, and the consequences of finite Ш[p^∞].",
    "supplier": "SelmerIwasawaCohomology",
    "section": "Layer 2: Selmer structures and complexes (a new section at its end, after §2.28)"
@@ -536,7 +541,7 @@
    "neededBy": [
     "3.2"
    ],
-   "detail": "For k ⊂ K number fields, B over k, A = B_K, σ ∈ Aut_k(K): the action on H¹(K, A) and H¹(K, A[n]) through an extension σ̃, independent of σ̃ (ProfiniteCohomology §2.4), preserving Sel_n and Ш, with equivariant descent and limit sequences; V_p Sel_{p^∞} ≅ A(K) ⊗ ℚ_p equivariantly when Ш[p^∞] is finite.",
+   "detail": "For k ⊂ K number fields, B over k, A = B_K, σ ∈ Aut_k(K): the action on H¹(K, A) and H¹(K, A[n]) through an extension σ̃, independent of σ̃ (ProfiniteCohomology §2.4), preserving Sel_n and Ш, with equivariant descent and limit sequences; V_p Sel_{p^∞} ≅ V_p(A(K) ⊗ ℚ_p/ℤ_p) equivariantly when Ш[p^∞] is finite.",
    "needs": "The action of the automorphisms of K over a field of definition of A on the Selmer groups and Ш of A over K, with equivariance of the descent sequences.",
    "supplier": "SelmerIwasawaCohomology",
    "section": "Layer 2: Selmer structures and complexes (a new section at its end, after §2.28)"

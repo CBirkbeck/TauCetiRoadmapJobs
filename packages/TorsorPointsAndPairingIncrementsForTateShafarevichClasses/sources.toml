@@ -8,7 +8,7 @@ title = "Finiteness of Tate–Shafarevich groups of abelian varieties over numbe
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 (not peer reviewed)"
 locator_scheme = "theorem"
-locator = "Theorem 1.1 (p. 1); Section 1.1, paragraph on inputs (p. 2); Definition 1.2 and sequence (1.1) (p. 2); Lemma 1.3 with proof (p. 3); Corollaries 1.8 and 1.10 (p. 14); Proposition 2.24 (p. 40); Theorem 7.2 (p. 128); Theorem 21.3 and Definition 21.4 (p. 517); Definition 23.1 (p. 532); Proposition 23.4 (p. 534); Theorem 29.1 (p. 595); Section 30, proofs of Theorem 1.1 and Corollary 1.8 (pp. 599-600); Corollaries 30.1 and 30.2 (p. 600); Section 30.2 and Proposition 30.3 (p. 601)"
+locator = "Theorem 1.1 (p. 1); Section 1.1, paragraph on inputs (p. 2); Definition 1.2 and sequence (1.1) (p. 2); Lemma 1.3 with proof (p. 3); Corollaries 1.8 and 1.10 (p. 14); Proposition 2.24 (p. 40); Theorem 21.3 and Definition 21.4 (p. 517); Definition 23.1 (p. 532); Proposition 23.4 (p. 534); Theorem 29.1 (p. 595); Section 30, proofs of Theorem 1.1 and Corollary 1.8 (pp. 599-600); Corollaries 30.1 and 30.2 (p. 600); Section 30.2 and Proposition 30.3 (p. 601)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
 fetched_at = "2026-12-20T12:27:35Z"
@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers are the running heads (no front matter). The LaTeX source build/main.tex at the same commit (same work) was read only to convert the filing's line locators; cite the PDF's numbering."
-cited_for = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "3.1", "3.2", "Downstream consumers", "Scope and ownership", "addition to AbelianSchemesAndArithmeticModuli Layer A3", "addition to SatoTateGroups Layer 8", "additions to SelmerIwasawaCohomology Layer 2"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "3.1", "3.2", "Downstream consumers", "Scope and ownership", "addition to AbelianSchemesAndArithmeticModuli Layer A3", "additions to SelmerIwasawaCohomology Layer 2"]
 
 [[source]]
 id = "OAI26lib"
@@ -26,7 +26,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "folder lean/OAI/NumberTheory: ShaAV/ (Finiteness.lean: SAV.afterBaseChange, SAV.main, SAV.mordellWeil; NoSimpleBad.lean: SAV.NoSimpleBad; NoBad.lean: SAV.NoBad; Bridge.lean: Bridge.noSimpleBad; Comparator.lean; Descent/Interfaces.lean; Poincare/Reduction.lean; Line/Standard.lean; Twist/Action.lean; AV/Basic.lean), ShaAV.lean, ShaFiniteness.lean and ShaFiniteness/, ShaCohomology.lean, RankCircuits/, EllipticRank/; guide lean/docs/386.md"
+locator = "folder lean/OAI/NumberTheory: ShaAV/NoSimpleBad.lean (SAV.NoSimpleBad), ShaAV/NoBad.lean (SAV.NoBad), ShaAV/Finiteness.lean (SAV.afterBaseChange, SAV.main); guide lean/docs/386.md"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Finiteness.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Finiteness.lean"
 fetched_at = "2026-12-20T12:27:40Z"
@@ -70,7 +70,7 @@ sha256 = "95af7eae4661b66b4a4b2e21ca84f96dcb7558a5cde6b7ef7611898bea903ac1"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
-version_note = "Folder preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026 of openai/math, commit 25d68c0. Background only (record D2): cited as the statement the first manuscript says it applies."
+version_note = "Folder preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026 of openai/math, commit 25d68c0. Background only: cited as the statement the first manuscript says it applies."
 cited_for = ["Downstream consumers", "Scope and ownership"]
 
 [[source]]
@@ -88,5 +88,5 @@ sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
-version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math, commit 25d68c0. Background only (record D2): the arithmetic tensor product formula the first manuscript says it uses."
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math, commit 25d68c0. Background only: the arithmetic tensor product formula the first manuscript says it uses."
 cited_for = ["Downstream consumers", "Scope and ownership"]
