@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MeasurableCardinalsAndUltrapowers~4",
+  "head": "70d706749006ca6855b9884929425b896a7b3484",
+  "pr": 7280,
+  "folder": "MeasurableCardinalsAndUltrapowers",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 62 changed lines since 7bd4391. Folder unchanged since the previous review's head (no findings there). Every changed passage recomputed (1.1, 1.4, 2.1, 2.2 Check, 4.1, 4.2 new paragraph, 4.3, 5.1, 5.2 route, 6.3) with an adversarial row each; 7 citation rows of TransitiveModelsAndAbsoluteness resolved at this head; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only. Seeded-sample locators not verifiable: no cited source legally readable. Remarks: description omits four changes (C01), no locator for the non-normal representation (C02), untouched sorry'd def embedding (C03), two missing Needs items (N01), untouched import of another roadmap's module (N02).",
+  "text": "9c70264121e0c230",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "70d706749006ca6855b9884929425b896a7b3484",
+   "head": "0b17f72eedbd59c44c4aae089a7a00fbcd840aed",
+   "findings": 2,
+   "lines": 63,
+   "folders": [
+    "MeasurableCardinalsAndUltrapowers"
+   ],
+   "corrections": true,
+   "onto": "1d544f4d2e6a2ed11cd5b5de22bb6a37fe8ffcbb"
+  }
+ }
+}
