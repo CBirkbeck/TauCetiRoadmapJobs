@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MultivariateResultantsAndDiscriminants~5",
+  "head": "ad9329d922a82172258e953c745e1b67cea9b169",
+  "pr": 7190,
+  "folder": "MultivariateResultantsAndDiscriminants",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 1 changed lines since cb68d9f: the only change adds `core = true` to metadata.toml (previous C01 and deferred D01 resolved; checked against the repository README's core rule and the suppliers' metadata on main); README.md and Suggested.lean unchanged; previous N01 carried as a format note; title and description read against the head; automatic checks all pass, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with 47 sorry warnings only; no change outside the folder; seeded sample lies wholly in untouched text.",
+  "text": "630c03a57d17ae34",
+  "supplier_gaps": "add"
+ }
+}
