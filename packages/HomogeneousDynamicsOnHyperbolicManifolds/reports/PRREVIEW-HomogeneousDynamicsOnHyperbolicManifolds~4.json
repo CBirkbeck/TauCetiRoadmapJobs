@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HomogeneousDynamicsOnHyperbolicManifolds~4",
+  "head": "d83a510d91b7dd3acde9f31ac6abf885f6e00441",
+  "pr": 7159,
+  "folder": "HomogeneousDynamicsOnHyperbolicManifolds",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 15 changed lines since 5bc6b35: the rewritten Downstream consumers list checked against the open heads of SurfaceSubgroupsOfHyperbolicThreeManifolds, GeometricallyFiniteKleinianGroups and GeometricConvergenceOfHyperbolicManifolds (sections cited exist; two labels off, C01); sections 1.5, 2.7, 4.4, 6.3 re-read; three theorem numbers checked in the cached Kahn-Markovic 2012 and Kahn-Wright 2021 texts; metadata.toml lacks core = true (C02); N01 carried. Automatic checks passed; depcheck 0 problems, section check 0 findings, signs 0 problems; Suggested.lean elaborates with 12 sorry warnings only; title and description agree with the head.",
+  "text": "4d4252745fbaff36",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d83a510d91b7dd3acde9f31ac6abf885f6e00441",
+   "head": "bbec31ad0bb9407c3ae468d72ea56ab52f03eb7e",
+   "findings": 2,
+   "lines": 11,
+   "folders": [
+    "HomogeneousDynamicsOnHyperbolicManifolds"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: `TauCetiRoadmap/HomogeneousDynamicsOnHyperbolicManifolds/metadata.toml` needs the line `core = true` added after `topic = \"math.DS\"`.",
+    "where": "metadata.toml of this folder, a file this round may not edit",
+    "raised": "PRREVIEW-HomogeneousDynamicsOnHyperbolicManifolds~4"
+   }
+  ]
+ }
+}
