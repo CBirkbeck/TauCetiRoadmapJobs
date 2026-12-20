@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~128",
+  "head": "d9bb79afd00804efb27bc2219ffb11dc44aa97fb",
+  "pr": 7219,
+  "folder": "GeometricTopology",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 47 changed lines since df0b47e: the three repairs (ownership clause, Layer 4 Dependencies, new supplier-contract subsection for GarsideTheory, named section list in 4.12) checked sentence by sentence against GarsideTheory 3.2, 3.3, 6.1-6.3 at this head, with computed instances in B_2, B_3 and rank-two Artin groups; TypeAHeckeAlgebras Layers 1 and 2 resolved on main; the pull request's title and description read against the head and found in agreement; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 38 sorry warnings only; no seeded source target falls in the changed passages; one carried small correction (inherited contract token in untouched text) and one format note; the file under goals/fingerprint-changes set aside as the repository's required record.",
+  "text": "7f10436e0499fba0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d9bb79afd00804efb27bc2219ffb11dc44aa97fb",
+   "head": "67341acec8b83fa94398738debf17d186dc1c7e4",
+   "findings": 1,
+   "lines": 144,
+   "folders": [
+    "GeometricTopology"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "8da9a5eb4efefcb8",
+   "to": "7f10436e0499fba0"
+  }
+ }
+}

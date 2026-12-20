@@ -972,3 +972,39 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["9.3"]
+
+[[source]]
+id = "rudyak2016"
+authors = "Yuli B. Rudyak"
+title = "Piecewise linear structures on topological manifolds"
+year = 2001
+arxiv = "math/0105047v2"
+locator_scheme = "theorem"
+locator = "Corollary 8.8; §2 (2.6), (2.7); §4; §20 (20.1), (20.2), Theorem 20.1"
+url = "https://arxiv.org/abs/math/0105047v2"
+fetched_from = "https://arxiv.org/pdf/math/0105047v2"
+fetched_at = "2026-12-20T12:59:55Z"
+sha256 = "4ab70e0d17a86c89c1cd89d3dfec1fe7733710ea4f12a85c8915f0e20510ce81"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v2"
+cited_for = ["11.6"]
+
+[[source]]
+id = "fnop2019"
+authors = "Stefan Friedl, Matthias Nagel, Patrick Orson, Mark Powell"
+title = "A survey of the foundations of four-manifold theory in the topological category"
+year = 2019
+arxiv = "1910.07372v3"
+locator_scheme = "theorem"
+locator = "Proposition 6.2; Definitions 6.3, 6.9, 6.11, 6.15, 6.18, 6.19, 6.22; Proposition 6.13; Theorems 6.17, 6.20, 9.2"
+url = "https://arxiv.org/abs/1910.07372v3"
+fetched_from = "https://arxiv.org/pdf/1910.07372v3"
+fetched_at = "2026-12-20T13:01:37Z"
+sha256 = "3a888f62d13ca905fb19b7dc42155c2a8cec0b7edea1762b0dcf094d55d60940"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["11.6"]
