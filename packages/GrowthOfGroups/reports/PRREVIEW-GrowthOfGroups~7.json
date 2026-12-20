@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GrowthOfGroups~7",
+  "head": "0ab177e0b28b37cd69e06290cd2770dd748bd59f",
+  "pr": 6804,
+  "folder": "GrowthOfGroups",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01, C01-C03 and N01 repaired; N02 kept as N01. All eleven sampled targets (1.1-3.4) recomputed, adversarial table with values; 12 cross-roadmap citations resolved on main or at open heads; one source locator read (Neumann-Shapiro arXiv v1, Prop. 4.2), the main source and three others not readable. Suggested.lean elaborates with 26 sorry warnings only; one-tactic probe closed none of 26 theorems. Dependency check: 0 problems. Section check: ten unresolved citations, all set aside (eight of a roadmap on main absent at the branch's merge base, two of new roadmaps in open pull requests). Finding: growth rate limit duplicates EntropySpeedAndLiouvillePropertyOfRandomWalks 3.2 on main.",
+  "text": "8ed31612f7ec3187",
+  "supplier_gaps": "add"
+ }
+}
