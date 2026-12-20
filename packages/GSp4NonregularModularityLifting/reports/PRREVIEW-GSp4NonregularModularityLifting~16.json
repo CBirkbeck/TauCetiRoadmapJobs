@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GSp4NonregularModularityLifting~16",
+  "head": "0aacbae9261605945c9570e84168100d1eae8e2a",
+  "pr": 7284,
+  "folder": "GSp4NonregularModularityLifting",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since 7bd4391. Checked the five changed citation lines (the Needs lines of 2.6 and 8.5, the Layer 2 and Layer 8 dependencies, the supplier-contract paragraph) against AutomorphicLFunctionsAndLocalFactors AL.4.1.1 and AL.4.2.1 at this head and on main; seeded sample item 8.5 against CG20 Theorems 1.1 and 9.1; depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with no output; worker's automatic checks all passed. Two small corrections: Layer 2 dependencies name AL.4.1.1 that no section names; untouched text, 12 inherited supplier contracts.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
