@@ -1,0 +1,551 @@
+{
+ "roadmap": "TorsorPointsAndPairingIncrementsForTateShafarevichClasses",
+ "title": "Torsor points and pairing increments for Tate–Shafarevich classes",
+ "parent": null,
+ "summary": "Part I of a family organised around a machine-written argument for the finiteness of Tate–Shafarevich groups. Unconditional push-forward on Ш along homomorphisms and exponent bounds for Ш under restriction, isogenies and products; five equivalent predicates (finiteness of every Ш, finite exponent of every Ш, the period bound for geometrically simple varieties, its principally polarised form, and the manuscript's persistence form); consequences of the period bound for elliptic curves and for Selmer groups at p^∞. Planned additions: geometric simplicity under extension and isogeny and the splitting over the endomorphism field to SatoTateGroups; symmetric principally polarised models to AbelianSchemesAndArithmeticModuli; the abelian passage to p^∞, change of level and field automorphisms to SelmerIwasawaCohomology.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Exponent bounds for Tate–Shafarevich groups",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "restriction_ker_nsmul_eq_zero",
+     "statement": "For number fields k and K with K a k-algebra and an abelian variety A over k, the kernel of restriction H¹(k, A(k̄)) → H¹(K, A_K(K̄)) is killed by [K : k]; hence the kernel of restriction Ш(A/k) → Ш(A_K/K) lies in Ш(A/k)[[K : k]] and is finite.",
+     "hypotheses": [
+      "k, K number fields in one universe, Algebra k K",
+      "A : TauCeti AbelianVariety k"
+     ],
+     "locator": {
+      "source": "OAI26TSF",
+      "where": "proof of Lemma 1.3, p. 3"
+     },
+     "prerequisites": [
+      "roadmap:SelmerIwasawaCohomology §2.12a",
+      "roadmap:ProfiniteCohomology §10.7",
+      "tauceti:TauCeti.absoluteGaloisGroupExtend",
+      "tauceti:TauCeti.isOpen_range_absoluteGaloisGroupExtend",
+      "tauceti:TauCeti.index_range_absoluteGaloisGroupExtend",
+      "tauceti:TauCeti.ContinuousCohomology.index_nsmul_eq_zero_of_res_eq_zero",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.baseChangePointMulEquiv",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.baseChangePointMulEquiv_naturality_left",
+      "mathlib:Field.absoluteGaloisGroup.map",
+      "mathlib:ContinuousCohomology.map"
+     ],
+     "api": [
+      {
+       "name": "exponent transfer",
+       "role": "corollary",
+       "statement": "If e ≥ 1 kills Ш(A_K/K) then [K : k]·e kills Ш(A/k)."
+      },
+      {
+       "name": "infinitude transfer",
+       "role": "corollary",
+       "statement": "If Ш(A/k) is infinite then so is Ш(A_K/K)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial extension",
+       "kind": "degenerate",
+       "statement": "For K = k the open subgroup is all of G_k, of index one, and the kernel is zero."
+      },
+      {
+       "name": "Reichardt–Lind",
+       "kind": "computation",
+       "statement": "2y² = x⁴ − 17 gives a nonzero class of Ш(E/ℚ)[2]; its model Y² = 2x⁴ − 34 has points at infinity over ℚ(√2), so the class lies in the restriction kernel to ℚ(√2), killed by 2 = [ℚ(√2):ℚ]."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "pushforward_ker_nsmul_eq_zero",
+     "statement": "For abelian varieties A, B over a number field k, a homomorphism f : A → B, isogeny or not, acts Galois-equivariantly on geometric points; construct its push-forward f_* on H¹(k, ·) and prove that it carries Ш(A/k) into Ш(B/k), additively and functorially, with [n]_* = n; if φ : A → B and ψ : B → A satisfy ψ ∘ φ = [n] with n ≥ 1, the kernel of φ_* : Ш(A/k) → Ш(B/k) is killed by n and is finite. Every isogeny admits such ψ and n.",
+     "hypotheses": [
+      "k number field",
+      "A, B abelian varieties over k",
+      "f : A → B a homomorphism (for f_*)",
+      "ψ ∘ φ = [n], n ≥ 1 (for the kernel bound)"
+     ],
+     "locator": {
+      "source": "OAI26TSF",
+      "where": "proof of Lemma 1.3, p. 3"
+     },
+     "prerequisites": [
+      "roadmap:SelmerIwasawaCohomology §2.12a",
+      "roadmap:ProfiniteCohomology §1.7",
+      "roadmap:HeightsRationalPointsAndObstructions §1.0a",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.2",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.4",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A6.41",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.mulBy",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny",
+      "mathlib:ContinuousCohomology.map",
+      "mathlib:ContinuousCohomology.map_comp",
+      "mathlib:ContinuousCohomology.tateShafarevich",
+      "mathlib:Field.absoluteGaloisGroup.map"
+     ],
+     "api": [
+      {
+       "name": "push-forward on Ш",
+       "role": "API",
+       "statement": "For every homomorphism f, f_* = ContinuousCohomology.map along the identity of G_k and f on A(k̄) → B(k̄) commutes with the restrictions to the completions (ContinuousCohomology.map_comp), so it carries Ш(A/k) into Ш(B/k); projections, inclusions and the zero map included."
+      },
+      {
+       "name": "functoriality",
+       "role": "API",
+       "statement": "(g ∘ f)_* = g_* ∘ f_*, (f + f′)_* = f_* + f′_*, [n]_* = n · id."
+      },
+      {
+       "name": "exponent transfer",
+       "role": "corollary",
+       "statement": "If φ is an isogeny with ψ ∘ φ = [n] and e kills Ш(B/k), then n·e kills Ш(A/k)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "φ = ψ = id, n = 1: the kernel is zero."
+      },
+      {
+       "name": "multiplication",
+       "kind": "computation",
+       "statement": "φ = [n], ψ = id: the kernel is exactly Ш(A/k)[n]; the bound is attained."
+      },
+      {
+       "name": "zero map",
+       "kind": "non-example",
+       "statement": "The zero homomorphism of a positive-dimensional A admits no ψ, since [n] is an isogeny; its kernel is all of Ш(A/k)."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "sha_prod_equiv",
+     "statement": "For abelian varieties A, B over a number field k the projections induce, through the push-forward of 1.2, Ш(A × B/k) ≅ Ш(A/k) × Ш(B/k), inverse to the map induced by the inclusions; Ш of a finite product is the product and is killed by the lcm of integers killing the factors.",
+     "hypotheses": [
+      "k number field",
+      "A, B abelian varieties over k"
+     ],
+     "locator": {
+      "source": "OAI26TSF",
+      "where": "proof of Lemma 1.3, p. 3"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:SelmerIwasawaCohomology §2.12a",
+      "roadmap:ProfiniteCohomology §1.7",
+      "roadmap:HeightsRationalPointsAndObstructions §1.0a",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.prod",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.trivial"
+     ],
+     "api": [
+      {
+       "name": "finite products",
+       "role": "corollary",
+       "statement": "Ш(X₁ × ⋯ × X_r/k) ≅ ∏ Ш(X_j/k), r ≥ 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero factor",
+       "kind": "degenerate",
+       "statement": "Ш(A × 0/k) = Ш(A/k)."
+      },
+      {
+       "name": "square",
+       "kind": "non-example",
+       "statement": "Ш(E × E/k)[2] has (#Ш(E/k)[2])² elements; the diagonal is a proper subgroup when Ш(E/k)[2] ≠ 0."
+      },
+      {
+       "name": "lcm",
+       "kind": "computation",
+       "statement": "Exact exponents 2 and 3 give exponent 6 for the product."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "finite_iff_exponentExists",
+     "statement": "An abelian group whose n-torsion is finite for every n ≥ 1 is finite exactly when it has finite exponent, and then equals its N-torsion for any N killing it; hence Ш(A/k) is finite iff it has finite exponent.",
+     "hypotheses": [
+      "G abelian group with G[n] finite for all n ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26TSF",
+      "where": "paragraph after Theorem 1.1, p. 1"
+     },
+     "prerequisites": [
+      "roadmap:SelmerIwasawaCohomology §2.12a",
+      "mathlib:AddMonoid.ExponentExists",
+      "mathlib:AddSubgroup.torsionBy"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Prüfer group",
+       "kind": "non-example",
+       "statement": "ℚ_p/ℤ_p: finite n-torsion, infinite, no exponent."
+      },
+      {
+       "name": "infinite elementary group",
+       "kind": "non-example",
+       "statement": "⊕_ℕ ℤ/2: exponent 2, infinite 2-torsion."
+      },
+      {
+       "name": "integers",
+       "kind": "degenerate",
+       "statement": "ℤ: zero n-torsion, no exponent, infinite; no torsion hypothesis is needed."
+      },
+      {
+       "name": "zero group",
+       "kind": "degenerate",
+       "statement": "Exponent one, finite."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The reduction to geometrically simple principally polarised varieties",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "ShaPredicates",
+     "statement": "For a universe u: (i) finiteness of every Ш(A/k) (HeightsRationalPointsAndObstructions §6.5 ShaFinitenessConjecture); (ii) finite exponent of every Ш(A/k); (iii) the period bound: finite exponent of Ш(X/F) for every geometrically simple X (SatoTateGroups §8.3) over every number field F; (iv) the same for geometrically simple X carrying a symmetric ample L over F with φ_L an isomorphism; (v) no such (F, X) with Ш(X_{F′}/F′) infinite for every finite extension F′/F. Immediate: (i) ⇔ (ii) by 1.4, (ii) ⇒ (iii) ⇒ (iv), (i) ⇒ (v).",
+     "hypotheses": [
+      "number fields in universe u"
+     ],
+     "locator": {
+      "source": "OAI26TSF",
+      "where": "Theorem 1.1, p. 1, and Lemma 1.3, p. 3"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "roadmap:HeightsRationalPointsAndObstructions §6.5",
+      "roadmap:SelmerIwasawaCohomology §2.12a",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.5",
+      "roadmap:SatoTateGroups §8.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A6.4"
+     ],
+     "api": [
+      {
+       "name": "immediate implications",
+       "role": "API",
+       "statement": "(i) ⇔ (ii) by 1.4, every Ш(A/k)[n] being finite; (ii) ⇒ (iii) ⇒ (iv) by restricting quantifiers; (i) ⇒ (v) with F′ = F."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero variety",
+       "kind": "degenerate",
+       "statement": "Ш = 0 satisfies all clauses; it is not geometrically simple, so (iii)–(v) say nothing about it."
+      },
+      {
+       "name": "exponent versus finiteness",
+       "kind": "non-example",
+       "statement": "⊕_ℕ ℤ/2 has finite exponent and is infinite; for Ш the two agree by 1.4."
+      },
+      {
+       "name": "abelian statement file",
+       "kind": "compatibility",
+       "statement": "The collection's ShaAV.lean statement (number fields in Type, meet over infinite and finite places on A(k̄)) is (i) in the lowest universe."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "shaPredicates_equivalent",
+     "statement": "For every universe u the propositions (i)–(v) of 2.1 are equivalent.",
+     "hypotheses": [
+      "number fields in universe u"
+     ],
+     "locator": {
+      "source": "OAI26TSF",
+      "where": "Lemma 1.3 and its proof, p. 3; end of the proof of Theorem 1.1, §30, p. 600"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:2.1",
+      "gap:geometric-simplicity",
+      "gap:principal-symmetric-model",
+      "roadmap:HeightsRationalPointsAndObstructions §6.5",
+      "roadmap:SatoTateGroups §8.2",
+      "roadmap:SatoTateGroups §8.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.5"
+     ],
+     "api": [
+      {
+       "name": "exponent bound",
+       "role": "corollary",
+       "statement": "With K, X_j, φ, ψ, n from the decomposition, [K : k]·n·lcm(e_j) kills Ш(A/k)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dimension zero",
+       "kind": "degenerate",
+       "statement": "r = 0 factors; every bound is 1."
+      },
+      {
+       "name": "product of elliptic curves",
+       "kind": "computation",
+       "statement": "A = E × E′ over ℚ: K = ℚ, factors E, E′, φ = id, n = 1; lcm(e, e′) kills Ш(A/ℚ)."
+      },
+      {
+       "name": "Weil restriction",
+       "kind": "non-example",
+       "statement": "For E over ℚ(i) not isogenous to its conjugate, Res_{ℚ(i)/ℚ}E is ℚ-simple but not geometrically simple; decomposing over the ground field (as the manuscript's proof of Lemma 1.3 does) would not give geometrically simple factors; decomposing over the endomorphism field does."
+      },
+      {
+       "name": "quantifier",
+       "kind": "non-example",
+       "statement": "(iii) for F = ℚ alone does not reach Res_{ℚ(i)/ℚ}E, whose factors live over ℚ(i)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Consequences of the period bound",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "finite_sha_of_periodBound",
+     "statement": "For a number field K and an elliptic Weierstrass curve W over K: unconditionally, W.sha (on TauCeti.AbsoluteGaloisGroup K, compared with Field.absoluteGaloisGroup K through SelmerIwasawaCohomology §2.12a) is finite iff it has finite exponent iff Ш(W.toAbelianVariety/K) is finite; given the period bound 2.1(iii) in the universe of K, W.sha is finite.",
+     "hypotheses": [
+      "K number field",
+      "W : WeierstrassCurve K, W.IsElliptic",
+      "period bound (for the conditional clause)"
+     ],
+     "locator": {
+      "source": "OAI26CC",
+      "where": "ShaFiniteness.lean, theorem WeierstrassCurve.Affine.Rat.finite_tateShafarevich; OAI26TSF Theorem 1.1, p. 1"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.1",
+      "roadmap:SelmerIwasawaCohomology §2.12a",
+      "gap:geometric-simplicity",
+      "tauceti:WeierstrassCurve.sha",
+      "tauceti:WeierstrassCurve.sha_eq_shafarevichTateGroup",
+      "tauceti:WeierstrassCurve.finite_torsionBy_sha",
+      "tauceti:WeierstrassCurve.toAbelianVariety",
+      "tauceti:WeierstrassCurve.dim_toAbelianVariety",
+      "roadmap:SatoTateGroups §8.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "elliptic statement file",
+       "kind": "compatibility",
+       "statement": "The collection's ShaFiniteness.lean group (ℚ, coefficients E(ℚ̄), meet over infinite and finite places) is W.sha for K = ℚ; its theorem is the conclusion of the conditional clause at K = ℚ, asserted outright."
+      },
+      {
+       "name": "real place",
+       "kind": "non-example",
+       "statement": "The class of y² = −(x⁴ + 1) in H¹(ℚ, E) is nonzero and not in Ш: it has no real point."
+      },
+      {
+       "name": "unconditional 2-part",
+       "kind": "computation",
+       "statement": "For y² = x³ − x over ℚ, Sel_2 has four Kummer classes, so Ш[2] = 0 and Ш[2^∞] = 0."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "selmer_pInfty_of_periodBound",
+     "statement": "Given the period bound, for every number field K, abelian variety A over K and prime p: the image of A(K) ⊗ ℚ_p/ℤ_p is the maximal divisible subgroup of Sel_{p^∞}(A/K) with finite quotient Ш(A/K)[p^∞]; corank Sel_{p^∞}(A/K) = rank A(K); T_p Sel ≅ (A(K)/tors) ⊗ ℤ_p and V_p Sel ≅ A(K) ⊗ ℚ_p, equivariantly for the k-automorphisms of K when A is defined over k ⊂ K; and for m, h ≥ 1 the image of Sel_{mh} → Sel_m is the Kummer image iff h is divisible by the exponent of ⊕_{ℓ | m} Ш(A/K)[ℓ^∞].",
+     "hypotheses": [
+      "K number field",
+      "A abelian variety over K",
+      "p prime, p = 2 included",
+      "period bound"
+     ],
+     "locator": {
+      "source": "OAI26TSF",
+      "where": "Corollary 1.8, p. 14, with its proof in §30, p. 600; Corollary 30.1, p. 600"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "gap:abelian-selmer-level-change",
+      "gap:abelian-selmer-p-infinity",
+      "gap:selmer-field-automorphisms",
+      "roadmap:HeightsRationalPointsAndObstructions §1.7",
+      "roadmap:SelmerIwasawaCohomology §2.11",
+      "roadmap:SelmerIwasawaCohomology §2.12a"
+     ],
+     "api": [
+      {
+       "name": "Mordell–Weil identification",
+       "role": "API",
+       "statement": "With A(K) finitely generated (HeightsRationalPointsAndObstructions §1.7) and D = A(K) ⊗ ℚ_p/ℤ_p: D ≅ (ℚ_p/ℤ_p)^{rank A(K)}, and P ↦ (P ⊗ p^{−m})_m gives (A(K)/tors) ⊗ ℤ_p ≅ T_p D and A(K) ⊗ ℚ_p ≅ V_p D, natural in the group A(K)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rank zero",
+       "kind": "computation",
+       "statement": "y² = x³ − x over ℚ, p = 2: Sel_{2^∞} = 0 of corank 0 = rank, though every Sel_{2^m} ≠ 0; every h works for m = 2."
+      },
+      {
+       "name": "torsion excluded",
+       "kind": "non-example",
+       "statement": "T_p of the divisible part is ℤ_p^r whatever the torsion T of A(K); A(K) ⊗ ℤ_p would add T ⊗ ℤ_p."
+      },
+      {
+       "name": "quadratic eigenspaces",
+       "kind": "compatibility",
+       "statement": "For K/k quadratic, the ±1-eigenspaces of σ on V_p Sel are A(k) ⊗ ℚ_p and A^χ(k) ⊗ ℚ_p, as in the rational decomposition recalled in SelmerIwasawaCohomology §2.28(iii)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SelmerIwasawaCohomology",
+   "sections": [
+    "§2.11",
+    "§2.12a",
+    "§2.28",
+    "Layer 2 (additions)"
+   ],
+   "what": "Ш(A/K), Sel_n, descent sequence, finite Ш[n], restriction, local and elliptic comparisons, Ш[p^∞] structure, coranks; three planned additions at the end of Layer 2."
+  },
+  {
+   "roadmap": "AbelianSchemesAndArithmeticModuli",
+   "sections": [
+    "§A2.2",
+    "§A2.3",
+    "§A2.5",
+    "§A2.8",
+    "§A2.10",
+    "§A3.1",
+    "§A3.2",
+    "§A3.3",
+    "§A3.4",
+    "§A3.11",
+    "§A6.3",
+    "§A6.4",
+    "§A6.5",
+    "§A6.31",
+    "§A6.41",
+    "Layer A3 (addition)"
+   ],
+   "what": "duals, Mumford maps, polarisations, isogenies, principal quotients, simplicity, Poincaré reducibility, Weil restriction splitting, quasi-inverses; one planned addition (Layer A3)."
+  },
+  {
+   "roadmap": "SatoTateGroups",
+   "sections": [
+    "§8.2",
+    "§8.3",
+    "Layer 8 (addition)"
+   ],
+   "what": "geometric simplicity and the endomorphism field over fields of characteristic zero; one planned addition at the end of Layer 8."
+  },
+  {
+   "roadmap": "HeightsRationalPointsAndObstructions",
+   "sections": [
+    "§1.0a",
+    "§1.7",
+    "§6.5"
+   ],
+   "what": "native points, Mordell–Weil, ShaFinitenessConjecture."
+  },
+  {
+   "roadmap": "ProfiniteCohomology",
+   "sections": [
+    "§1.7",
+    "§2.4",
+    "§10.2",
+    "§10.7"
+   ],
+   "what": "additivity, inner conjugation, filtered colimits, annihilation by the index."
+  }
+ ],
+ "consumers": [],
+ "gaps": [
+  {
+   "slug": "geometric-simplicity",
+   "title": "Geometric simplicity under extension and isogeny, and the splitting over the endomorphism field",
+   "neededBy": [
+    "2.2",
+    "3.1"
+   ],
+   "detail": "Over a field k of characteristic zero, with geometric simplicity of §8.3 and the endomorphism field K of §8.2: A is geometrically simple iff A_L is, for every algebraic L/k; geometric simplicity is invariant under isogeny; dimension one implies geometrically simple; A_K is isogenous over K to a product of geometrically simple X₁, …, X_r (r ≥ 0). Route: algebraic closures are k-isomorphic; quasi-inverses and images (AbelianSchemesAndArithmeticModuli §§A3.3, A3.4, A6.3); Poincaré reducibility over K (§A6.5), and End⁰ of each factor equal to that over the algebraic closure (§8.2), a division algebra (§A6.4). No predicate is defined: SatoTateGroups §8.3 owns it.",
+   "needs": "For an abelian variety over a field of characteristic zero, the invariance of geometric simplicity under algebraic extension and isogeny, geometric simplicity in dimension one, and the isogeny over the endomorphism field to a product of geometrically simple varieties.",
+   "supplier": "SatoTateGroups",
+   "section": "Layer 8: endomorphism algebras, the endomorphism field, Galois endomorphism types (a new section at its end, after §8.8)"
+  },
+  {
+   "slug": "principal-symmetric-model",
+   "title": "Symmetric principally polarised models after a finite extension",
+   "neededBy": [
+    "2.2"
+   ],
+   "detail": "Over every field K: every X has, over a finite extension K′, an isogeny to some Y with an ample symmetric L whose φ_L is an isomorphism; symmetrisation: t_x^*L₁ is symmetric when φ_{L₁}(2x) = [−1]^*L₁ ⊗ L₁⁻¹. Route: §A2.8, §A3.11 over the base Spec K (finite extensions, inseparable ones allowed), §§A2.2, A2.3, A2.10, A3.2.",
+   "needs": "For every abelian variety over a field, an isogeny over a finite extension to an abelian variety with a symmetric ample line bundle defining a principal polarisation.",
+   "supplier": "AbelianSchemesAndArithmeticModuli",
+   "section": "Layer A3: Isogenies, finite-flat quotients, torsion and pairings (a new section at its end, after §A3.13)"
+  },
+  {
+   "slug": "abelian-selmer-level-change",
+   "title": "Change of level for abelian Selmer groups",
+   "neededBy": [
+    "3.2"
+   ],
+   "detail": "For A over a number field K and m, h ≥ 1: the maps Sel_{mh} → Sel_m (multiplication by h on A[mh]) and Sel_m → Sel_{mh} (inclusion), their action on the descent sequences, and: the image of Sel_{mh} → Sel_m is the preimage of (hШ)[m], equal to the Kummer image iff h kills Ш[ℓ^∞] for every ℓ | m.",
+   "needs": "The change-of-level maps between the abelian Selmer groups of §2.12a and the stabilisation criterion for finite descent.",
+   "supplier": "SelmerIwasawaCohomology",
+   "section": "Layer 2: Selmer structures and complexes (a new section at its end, after §2.28)"
+  },
+  {
+   "slug": "abelian-selmer-p-infinity",
+   "title": "Passage from finite abelian Selmer groups to p^∞",
+   "neededBy": [
+    "3.2"
+   ],
+   "detail": "Sel_{p^∞}(A/K) as the direct limit; exactness of 0 → A(K) ⊗ ℚ_p/ℤ_p → Sel_{p^∞} → Ш[p^∞] → 0, naturality in isogenies (§2.12a) and compatibility with restriction to finite extensions; identification with ker(H¹(K, A[p^∞]) → ∏_v H¹(K_v, A)); D = A(K) ⊗ ℚ_p/ℤ_p ≅ (ℚ_p/ℤ_p)^r with r its corank (D[p] a quotient of A(K)/p ⊂ Sel_p, finite by §2.12a, and finiteCotype_primaryDecomposition); splitting, structure (ℚ_p/ℤ_p)^{r+s} ⊕ F and corank r + s; exact sequence of Tate modules with T_p D; finite Ш[p^∞] ⇔ corank = r ⇔ divisible part = image of D, then T_p Sel ≅ T_p D and V_p Sel ≅ V_p D. No Mordell–Weil theorem: the consumer identifies D, T_p D and V_p D through the rank of A(K). The abelian analogue of §2.12.",
+   "needs": "The p^∞ Selmer group of an abelian variety over a number field with its unconditional exact sequence, structure and corank, and the consequences of finite Ш[p^∞].",
+   "supplier": "SelmerIwasawaCohomology",
+   "section": "Layer 2: Selmer structures and complexes (a new section at its end, after §2.28)"
+  },
+  {
+   "slug": "selmer-field-automorphisms",
+   "title": "Field automorphisms acting on abelian Selmer groups",
+   "neededBy": [
+    "3.2"
+   ],
+   "detail": "For k ⊂ K number fields, B over k, A = B_K, σ ∈ Aut_k(K): the action on H¹(K, A) and H¹(K, A[n]) through an extension σ̃, independent of σ̃ (ProfiniteCohomology §2.4), preserving Sel_n and Ш, with equivariant descent and limit sequences; V_p Sel_{p^∞} ≅ V_p(A(K) ⊗ ℚ_p/ℤ_p) equivariantly when Ш[p^∞] is finite.",
+   "needs": "The action of the automorphisms of K over a field of definition of A on the Selmer groups and Ш of A over K, with equivariance of the descent sequences.",
+   "supplier": "SelmerIwasawaCohomology",
+   "section": "Layer 2: Selmer structures and complexes (a new section at its end, after §2.28)"
+  }
+ ]
+}
