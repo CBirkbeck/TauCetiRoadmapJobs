@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularSymbolsPadicLFunctions~10",
+  "head": "c60d14adfe6d5fb5c5ed29e3a24398daeaec4048",
+  "pr": 7285,
+  "folder": "ModularSymbolsPadicLFunctions",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 34 changed lines since d021023. Checked: all 17 changed citations of LocallyAnalyticDistributions resolved against that roadmap at this head (one does not state what is used: slope decomposition and uniqueness are in its 4.16, not 4.7-4.8); seeded sample where it falls in changed text (2.2, 2.4, 2.5, 3.2, 4.2); merge-base record (5 layers kept); dependency and section checks clean; automatic checks all passed; Suggested.lean elaborates with sorry warnings only; trial merge with the other open revision conflicts; no source text read this round.",
+  "text": "f4e86796ca65f97c",
+  "supplier_gaps": "add"
+ }
+}
