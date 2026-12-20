@@ -1,0 +1,62 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TensorProductAlgebrasAndKnotHomology"
+
+[[source]]
+id = "WebsterWeighted"
+authors = "Ben Webster"
+title = "Weighted Khovanov-Lauda-Rouquier algebras"
+year = 2012
+venue = "Doc. Math. 24 (2019), 209-250"
+doi = "10.25537/dm.2019v24.209-250"
+arxiv = "1209.2463v4"
+locator_scheme = "theorem"
+locator = "Theorem 3.5"
+url = "https://arxiv.org/abs/1209.2463v4"
+fetched_from = "https://arxiv.org/pdf/1209.2463v4"
+fetched_at = "2026-12-20T08:06:17Z"
+sha256 = "7dc00097e796b43b505656f4435e2f7703694692dffa4db52f5f2c6c2ffc81e8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v4"
+cited_for = ["Layer 10"]
+
+[[source]]
+id = "WebsterKnot"
+authors = "Ben Webster"
+title = "Knot invariants and higher representation theory"
+year = 2013
+venue = "Memoirs of the American Mathematical Society 250, no. 1191, pp. 133 (2017)"
+doi = "10.1090/memo/1191"
+arxiv = "1309.3796v3"
+locator_scheme = "theorem"
+locator = "Lemma 4.17"
+url = "https://arxiv.org/abs/1309.3796v3"
+fetched_from = "https://arxiv.org/pdf/1309.3796v3"
+fetched_at = "2026-12-20T08:06:25Z"
+sha256 = "98e72508e84755a6301b13309107564cf4534c5e1dd7bc41eec7a8fea178ab77"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["1.3"]
+
+[[source]]
+id = "MackaayWebster"
+authors = "Marco Mackaay, Ben Webster"
+title = "Categorified skew Howe duality and comparison of knot homologies"
+year = 2015
+venue = "Adv. Math. 330 (2018), 876-945"
+doi = "10.1016/j.aim.2018.03.034"
+arxiv = "1502.06011v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.29"
+url = "https://arxiv.org/abs/1502.06011v1"
+fetched_from = "https://arxiv.org/pdf/1502.06011v1"
+fetched_at = "2026-12-20T08:07:51Z"
+sha256 = "157274929347ac6452eb25b8794bcbdd3c89b3985694274168724d29f330dd8e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v1"
+cited_for = ["9.3"]
