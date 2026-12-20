@@ -1,0 +1,11 @@
+{
+  "additions": [
+    {
+      "slug": "finite-order-cusp-form-completion",
+      "supplier": "TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions",
+      "layer": "Layer 2: completions of the elliptic L-function and the statement on zeros",
+      "id": "2.3",
+      "title": "Finite order of Fricke-completed L-functions of cusp forms"
+    }
+  ]
+}
