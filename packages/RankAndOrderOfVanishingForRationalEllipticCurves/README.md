@@ -33,7 +33,8 @@ The headline theorems are these.
   always has `a` independent rational points, then the internal rank statement holds.
 
 The roadmap proves no unconditional rank statement. Its two joint statements are the formal
-library's, here under further hypotheses; the first contains the Riemann hypothesis for `L(E, s)` and
+library's, here under further hypotheses and with the zero-free clause of the first in an
+equivalent form; the first contains the Riemann hypothesis for `L(E, s)` and
 `rank ≤ order`, the second `order ≤ rank`, and the only proof known of either is the manuscript's.
 Otherwise both inequalities are known in general only in analytic rank at most one (Gross, Zagier
 and Kolyvagin), and for single curves of higher analytic rank, such as 389a1 and 5077a1, curve by
@@ -80,8 +81,9 @@ radial bound and the two joint statements, from which Layer 6 deduces the rank e
 - **Normalisation.** Arithmetic throughout: the centre is `s = 1` and the functional equation relates
   `s` and `2 − s`.
 - **Primes.** `θ(y) = Σ_(p ≤ y) log p` is Mathlib's `Chebyshev.theta`.
-- **Short models.** For integers `A, B`, `W_(A,B)` is the curve `y² = x³ + Ax + B` over `ℚ`; it is
-  elliptic exactly when `4A³ + 27B² ≠ 0`. `E` is *carried to* `W_(A,B)` when `u • E = W_(A,B)` for
+- **Short models.** For integers `A, B`, `W_(A,B)` is the curve `y² = x³ + Ax + B` over `ℚ`, Tau
+  Ceti's `WeierstrassCurve.shortCurve` at `(A : ℚ)` and `(B : ℚ)`; it is elliptic exactly when
+  `4A³ + 27B² ≠ 0`. `E` is *carried to* `W_(A,B)` when `u • E = W_(A,B)` for
   some `u : WeierstrassCurve.VariableChange ℚ` (Mathlib's action).
 - **Joint statements.** A joint statement is a proposition defined here whose only known proof is the
   manuscript's. Wherever a joint statement enters a theorem of this roadmap, it enters as a
@@ -90,11 +92,11 @@ radial bound and the two joint statements, from which Layer 6 deduces the rank e
   elliptic instance (2.4 (b)–(d)), modularity in coefficient form (3.2), the prime count (4.1 (a))
   and the rank equality (6.3 (c)), with the definitions they need (the three readings of 1.2,
   Euler products and L-functions, the two rank statements, the coefficient form of modularity, the
-  prime count, the rank bound, the zero-free statement, the radial bound, the short models and the
-  two joint statements). The other targets, their API and the Checks are stated here only; the
-  weak assertion of EllipticCurvePeriodsAndModularParametrizations §3.7 is a predicate of that
-  roadmap, so the formal forms of 2.4 and 6.3 omit it (its content over `ℚ` is the convex reading of
-  1.2 at `τ = 3/2` and `z₀ = 1`).
+  prime count, the rank bound, the zero-free statement, the radial bound and the two joint
+  statements; the short models are Tau Ceti's). The other targets, their API and the Checks are
+  stated here only; the weak assertion of EllipticCurvePeriodsAndModularParametrizations §3.7 is a
+  predicate of that roadmap, so the formal forms of 2.4 and 6.3 omit it (its content over `ℚ` is
+  the convex reading of 1.2 at `τ = 3/2` and `z₀ = 1`).
 
 **Checks.**
 
@@ -245,12 +247,12 @@ statements, and their comparison with the predicates of the library.
 Let `E` be an elliptic curve over `ℚ`. Prove:
 
 - **Coefficients.** For every prime `p` and `k ≥ 0`, `a_(p^k)` is the coefficient of `T^k` in the
-  inverse of `P_p(E, T)` in `ℤ⟦T⟧`; so `a_(p^(k+2)) = a_p a_(p^(k+1)) − p a_(p^k)` at good `p` and
-  `a_(p^k) = a_p^k` at bad `p`. Route: `WeierstrassCurve.LFunction` is Mathlib's Euler product over
-  the height-one primes of the ring of integers of `ℚ`, whose value at a prime power is read from the
-  one factor at the prime above `p`, and that factor's polynomial over the completion is `P_p(E, T)`
-  by the transport of EllipticCurveModularity Layer R29.4 (*The bad factors and all Dirichlet
-  coefficients*).
+  inverse of `P_p(E, T)` in `ℤ⟦T⟧`; so the prime-power recurrences of EllipticCurveModularity
+  Layer R29.4 (*The bad factors and all Dirichlet coefficients*) hold in this form. Route:
+  `WeierstrassCurve.LFunction` is Mathlib's Euler product over the height-one primes of the ring of
+  integers of `ℚ`, whose value at a prime power is read from the one factor at the prime above `p`,
+  and that factor's polynomial over the completion is `P_p(E, T)` by the transport of
+  EllipticCurveModularity Layer R29.4 (*The bad factors and all Dirichlet coefficients*).
 - **The Euler product.** For every `s` with `Re s > 3/2`, `P_p(E, p^(−s)) ≠ 0` for every prime `p`,
   and the family `p ↦ P_p(E, p^(−s))^(−1)` over `Nat.Primes` has product `E.LSeries s` in the sense
   of `HasProd`. Route: `n ↦ a_n n^(−s)` is multiplicative (`WeierstrassCurve.isMultiplicative_LFunction`),
@@ -709,7 +711,9 @@ By 5.1 it is equivalent to "if `P(1/2)`, then `Rad(E)` for every `E`", and by 5.
 hypothesis for `L(E, s)`. It is a joint statement: the manuscript asserts its rank bound
 (OAI26BSD Theorem 1.2, p. 2, taking the order of vanishing from OAI26RHE Corollary 1.4, p. 3, as it
 says on p. 4), the companion manuscript its zero-free clause (OAI26RHE Theorem 1.1, p. 1), and the
-formal library assembles the three clauses; no other proof is known.
+formal library assembles the three clauses; no other proof is known. The formal library states the
+zero-free clause as the Riemann hypothesis for the completed function; here it is `ZF(E)` in the form
+of 5.1, equivalent to the library's by 5.2.
 
 Lean: `ArithmeticJointStatement`.
 
@@ -737,7 +741,7 @@ It is a joint statement: its conclusion follows from the manuscript's Theorem 1.
 through its criterion for extracting points (Theorem 15.1, p. 873), applied to `E` and carried to
 `W_(A,B)`; the formal library states that conclusion with no hypothesis; no other proof is known.
 
-Lean: `shortModel` is `W_(A,B)`, and `ShortModelJointStatement` the joint statement.
+Lean: `ShortModelJointStatement`, with `W_(A,B)` written as Tau Ceti's `WeierstrassCurve.shortCurve`.
 
 (OAI26lib, `BSD/RADCOM/HasOrder.lean`, `HasOrder` and `LowerShort`; `BSD/RADCOM/EC/Defs.lean`,
 `Curve`; `BSD/RADCOM/Join/Part24.lean`, `Join.LowerShort`.)
@@ -750,8 +754,8 @@ Lean: `shortModel` is `W_(A,B)`, and `ShortModelJointStatement` the joint statem
   Kolyvagin give for analytic rank `1` (ArithmeticStatisticsPartVI, *Heegner logarithm and low rank*).
 - Independence is not nonvanishing: on 11a1 the nonzero point `(5, 5)` is torsion (Conventions).
 
-*Needs:* §§2.2, 3.1, 4.1 and 5.3; for a Check only, ArithmeticStatisticsPartVI Layer 4 (*Heegner
-logarithm and low rank*).
+*Needs:* §§2.2, 3.1, 4.1 and 5.3; Tau Ceti `WeierstrassCurve.shortCurve`; for a Check only,
+ArithmeticStatisticsPartVI Layer 4 (*Heegner logarithm and low rank*).
 
 ### Examples
 
@@ -789,12 +793,14 @@ Prove: if the conclusion of the short-model joint statement holds, then for ever
 independent points; in particular `Lower(E)`. Route: for `m = 0` take the empty family. For `m > 0`,
 `ord(L, 1) = a` is a natural number (2.2) with `a ≥ m > 0`. Carry `E` to a short Weierstrass form
 (`WeierstrassCurve.exists_variableChange_isShortNF`, since `2` and `3` are invertible in `ℚ`) and then,
-by the change with `u = 1/D`, `r = s = t = 0`, where `D` is a common denominator, to `W_(A,B)` with
-`A = D⁴a₄` and `B = D⁶a₆` integers; `4A³ + 27B² ≠ 0` because the discriminant `−16(4A³ + 27B²)`
-of `W_(A,B)` is a nonzero multiple of that of `E`. The statement, with `E` itself as the witness, gives
-`a` independent points of `W_(A,B)(ℚ)`, and the group isomorphism
-`WeierstrassCurve.Affine.Point.addEquivVariableChange` carries them to `a` independent points of
-`E(ℚ)`, of which the first `m` are independent. `Module.le_rank_iff` gives `m ≤ rk(E)`.
+by the change with `u = 1/D`, `r = s = t = 0`, where `D` is a positive integer with `D⁴a₄` and `D⁶a₆`
+integers (a common denominator of `a₄` and `a₆` is one), to `W_(A,B)` with `A = D⁴a₄` and `B = D⁶a₆`
+(Tau Ceti `WeierstrassCurve.shortCurve_a₄_a₆` and `WeierstrassCurve.smul_shortCurve`);
+`4A³ + 27B² ≠ 0` because the discriminant `−16(4A³ + 27B²)` of `W_(A,B)` is a nonzero multiple of
+that of `E`. The statement, with `E` itself as the witness, gives `a` independent points of
+`W_(A,B)(ℚ)`, and the group isomorphism `WeierstrassCurve.Affine.Point.addEquivVariableChange`
+carries them to `a` independent points of `E(ℚ)`, of which the first `m` are independent.
+`Module.le_rank_iff` gives `m ≤ rk(E)`.
 
 The finiteness of `ord(L, 1)` comes from 2.2 and not from the upper bound, so this deduction needs
 only the short-model statement: the two inequalities are proved independently, as the manuscript
@@ -812,7 +818,8 @@ proof*, p. 11, assigns them to Parts I and II).
 
 *Needs:* §§2.2, 2.3 and 5.4; Mathlib `WeierstrassCurve.exists_variableChange_isShortNF`,
 `WeierstrassCurve.VariableChange`, `Module.le_rank_iff`; Tau Ceti
-`WeierstrassCurve.Affine.Point.addEquivVariableChange`.
+`WeierstrassCurve.Affine.Point.addEquivVariableChange`, `WeierstrassCurve.shortCurve`,
+`WeierstrassCurve.shortCurve_a₄_a₆`, `WeierstrassCurve.smul_shortCurve`.
 
 ### 6.3 The rank equality
 
@@ -885,7 +892,7 @@ with one constant on `[1, ∞)`, in the formal library's form (4.1;
 RiemannHypothesisStatementsAndConsequences §9.9 has the `O`-bounds for large `y`); the rank bound, the
 zero-free statement, the radial bound and the two joint statements (Layer 5); and the deduction of the
 rank equality (Layer 6).
-No roadmap on main or in an open pull request states these.
+No other roadmap states these.
 
 Stated by other roadmaps or already in the library, and used above:
 
@@ -901,7 +908,8 @@ Stated by other roadmaps or already in the library, and used above:
   continuation of the L-series of a Weierstrass curve; the agreement of meromorphic functions equal on
   a half-plane; the branches of the local polynomial; Mordell–Weil over number fields (EllipticCurves
   Layer 6); the Hasse bound (EllipticCurves Layer 3); newforms, their Fricke signs and their
-  coefficients at the primes of the level; the Fricke matrix: already in Tau Ceti.
+  coefficients at the primes of the level; the Fricke matrix; the short Weierstrass curve
+  `y² = x³ + Ax + B` and its scalings: already in Tau Ceti.
 - Prime counts under a zero-free half-plane: RiemannHypothesisStatementsAndConsequences §9.9;
   `RiemannHypothesis`: GeneralizedRiemannHypothesisFromWindowBounds §5.2.
 - The theorem of Gross, Zagier and Kolyvagin in analytic rank at most one, named only in Checks:
@@ -914,7 +922,7 @@ both through its own form of modularity and its own statements on the zeros of z
 number fields. None of these is restated or relied on here. The leading coefficient and the
 Tate–Shafarevich group are EllipticCurves §§7.2–7.3 and EllipticCurvePeriodsAndModularParametrizations
 §§3.6–3.7. The location of the zeros of `L(E, s)` through sums of Frobenius traces, beyond the
-equivalence of 5.2, is outside this roadmap and is stated in no roadmap. The manuscript's applications
+equivalence of 5.2, is outside this roadmap. The manuscript's applications
 (OAI26BSD Corollaries 16.1, 16.3, 16.5 and 16.7, pp. 889–891) are consumers of `RI`; its Corollary
 16.9 (p. 892) is an algorithm.
 
@@ -978,6 +986,8 @@ equivalence of 5.2, is outside this roadmap and is stated in no roadmap. The man
   `WeierstrassCurve.Affine.fg_point_of_numberField`, used in 2.4.
   `TauCeti/AlgebraicGeometry/EllipticCurve/Affine/Point/VariableChange.lean`:
   `WeierstrassCurve.Affine.Point.addEquivVariableChange`, used in 6.2.
+  `TauCeti/AlgebraicGeometry/EllipticCurve/ShortWeierstrass.lean`: `WeierstrassCurve.shortCurve`,
+  `WeierstrassCurve.shortCurve_a₄_a₆`, `WeierstrassCurve.smul_shortCurve`; used in 5.4 and 6.2.
 - `TauCeti/NumberTheory/ModularForms/AtkinLehner/Sign.lean`: `HeckeRing.GL2.Newform.toCuspFormGamma0`,
   `HeckeRing.GL2.Newform.coe_toCuspFormGamma0`; `Newforms/Fricke.lean`:
   `HeckeRing.GL2.Newform.normalizedFrickeOperatorCusp_eq_frickeSign_smul`,

@@ -10,6 +10,7 @@ public import Mathlib.NumberTheory.LSeries.RiemannZeta
 public import Mathlib.NumberTheory.ModularForms.Basic
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
+public import TauCeti.AlgebraicGeometry.EllipticCurve.ShortWeierstrass
 public import TauCeti.Analysis.Meromorphic.ZeroFree
 public import TauCeti.NumberTheory.LSeries.Continuation
 public import TauCeti.NumberTheory.LSeries.EntireExtension
@@ -170,8 +171,8 @@ def IsModularInCoefficientForm (E : WeierstrassCurve ℚ) [E.IsElliptic] : Prop 
       ((⇑f ∣[(2 : ℤ)] TauCeti.frickeGL ℝ N) = ⇑f ∨ (⇑f ∣[(2 : ℤ)] TauCeti.frickeGL ℝ N) = -⇑f)
 
 /-- **Modularity in coefficient form, 3.2.** Every elliptic curve over `ℚ` is modular in
-coefficient form, with `N` the level of its attached newform and `t_q` the newform's `q`-th
-coefficient (EllipticCurveModularity Layers R29.3, R29.4 and R29.6). -/
+coefficient form. The proof takes for `N` the level of the attached newform and for `t_q` its
+`q`-th coefficient (EllipticCurveModularity Layers R29.3, R29.4 and R29.6). -/
 theorem isModularInCoefficientForm (E : WeierstrassCurve ℚ) [E.IsElliptic] :
     IsModularInCoefficientForm E := by
   sorry
@@ -210,10 +211,6 @@ def RadialBound (E : WeierstrassCurve ℚ) [E.IsElliptic] : Prop :=
     ∀ r : ℕ, (r : Cardinal) ≤ Module.rank ℤ E.toAffine.Point → ∀ c : ℝ, c < r →
       ∀ᶠ x : ℝ in 𝓝[>] 0, c < x * (deriv R (1 + x) / R (1 + x)).re
 
-/-- The short Weierstrass curve `y² = x³ + A x + B` over `ℚ`. -/
-def shortModel (A B : ℤ) : WeierstrassCurve ℚ :=
-  { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := A, a₆ := B }
-
 /-- The arithmetic joint statement (5.3): if `P(1/2)` holds, every elliptic curve over `ℚ`
 satisfies the rank bound, the zero-free statement and the radial bound. A proposition, used only
 as a hypothesis. -/
@@ -223,18 +220,20 @@ def ArithmeticJointStatement : Prop :=
 
 /-- The short-model joint statement (5.4): assume modularity in coefficient form, the conclusion of
 the arithmetic joint statement and `P(1/2)`; then for integers `A, B` with `4A³ + 27B² ≠ 0` and
-every `a > 0`, if some elliptic curve over `ℚ` carried to `y² = x³ + Ax + B` has an L-function
-of order `a` at `1`, the rational points of `y² = x³ + Ax + B` contain `a` independent points. A
-proposition, used only as a hypothesis. -/
+every `a > 0`, if some elliptic curve over `ℚ` carried to `y² = x³ + Ax + B` (Tau Ceti's
+`WeierstrassCurve.shortCurve`) has an L-function of order `a` at `1`, the rational points of
+`y² = x³ + Ax + B` contain `a` independent points. A proposition, used only as a hypothesis. -/
 def ShortModelJointStatement : Prop :=
   (∀ (E : WeierstrassCurve ℚ) [E.IsElliptic], IsModularInCoefficientForm E) →
   (∀ (E : WeierstrassCurve ℚ) [E.IsElliptic], RankBound E ∧ ZeroFree E ∧ RadialBound E) →
   UniformPrimeCount (1 / 2) →
   ∀ A B : ℤ, 4 * A ^ 3 + 27 * B ^ 2 ≠ 0 → ∀ a : ℕ, 0 < a →
     (∃ (E : WeierstrassCurve ℚ) (_ : E.IsElliptic),
-      (∃ u : WeierstrassCurve.VariableChange ℚ, u • E = shortModel A B) ∧
+      (∃ u : WeierstrassCurve.VariableChange ℚ,
+        u • E = WeierstrassCurve.shortCurve (A : ℚ) (B : ℚ)) ∧
       ∃ L : ℂ → ℂ, IsLFunction E L ∧ analyticOrderAt L 1 = a) →
-    ∃ P : Fin a → (shortModel A B).toAffine.Point, LinearIndependent ℤ P
+    ∃ P : Fin a → (WeierstrassCurve.shortCurve (A : ℚ) (B : ℚ)).toAffine.Point,
+      LinearIndependent ℤ P
 
 /-! ## Layer 6: the rank equality from the joint statements -/
 
