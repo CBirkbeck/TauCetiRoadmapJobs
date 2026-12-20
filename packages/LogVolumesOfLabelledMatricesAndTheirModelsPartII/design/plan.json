@@ -1,0 +1,908 @@
+{
+ "roadmap": "LogVolumesOfLabelledMatricesAndTheirModelsPartII",
+ "title": "Log volumes of labelled matrices and their models, part II",
+ "parent": "LogVolumesOfLabelledMatricesAndTheirModels",
+ "summary": "Realisations (C, U, Φ) of a convex log volume f over a commutative ring, each a lattice system at a place with o = U(zero, 0) and π^s = Φ(−s, 1); numbers of conditions as values of f; orders of scalars as inclusions and their ideals; inclusions forced by convex values of joins and meets in a lattice with a positive valuation; lattices of one frame along segments; windows of labels and their limits, the step lattices, which form rays; steps of labels in the module of rays, their inclusions on cones, their dimensions as limits of pair values, and the counts n·dim(v·A) for homogeneous f.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "9",
+   "title": "Convex values force inclusions in a metric lattice",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "IsPositiveValuation.sup_inf_sup_eq_of_mem_segment",
+     "statement": "Let val be a positive valuation on a lattice L, E a real vector space and u : E → L with val∘u concave and (a, a′) ↦ val(u(a) ⊔ u(a′)) convex on E × E. Then (u(p) ⊔ u(r)) ⊓ (u(r) ⊔ u(q)) = u(r) for all p, q ∈ E and r on the segment from p to q.",
+     "hypotheses": [
+      "L a lattice, val : L → ℝ modular and strictly increasing",
+      "E a real vector space",
+      "val∘u concave",
+      "value of joins of two convex on E × E",
+      "r ∈ segment p q"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/LogVolume/Convexity.lean: sup_inf_sup_le_of_concaveOn_of_convexOn (stated there as ≤)"
+     },
+     "prerequisites": [
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.1",
+      "mathlib:ConvexOn",
+      "mathlib:ConcaveOn",
+      "mathlib:segment"
+     ],
+     "api": [
+      {
+       "name": "uses only modularity",
+       "role": "structure",
+       "statement": "no ⊥, ⊤, completeness; val may be negative"
+      }
+     ],
+     "tests": [
+      {
+       "name": "concavity needed",
+       "kind": "non-example",
+       "statement": "L = ℝ, u = abs: p = −1, q = 1, r = 0 gives 1, not u(0) = 0."
+      },
+      {
+       "name": "diagonal model",
+       "kind": "computation",
+       "statement": "u(a) = (a, −a) in ℝ²: (u(−1) ⊔ u(0)) ⊓ (u(0) ⊔ u(1)) = (0, 0) = u(0)."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "IsPositiveValuation.sup_inf_sup_le_sup_of_mem_segment",
+     "statement": "(a) If val∘u is affine and the value of the join of four, (a_0, …, a_3) ↦ val(u(a_0) ⊔ u(a_1) ⊔ u(a_2) ⊔ u(a_3)), is convex on E⁴, then (u(b) ⊔ u(p)) ⊓ (u(b) ⊔ u(q)) ≤ u(b) ⊔ u(r) for every b and every r on the segment from p to q. (b) Dually, if val∘u is affine and the value of the meet of four is concave on E⁴, then u(b) ⊓ u(r) ≤ (u(b) ⊓ u(p)) ⊔ (u(b) ⊓ u(q)).",
+     "hypotheses": [
+      "val a positive valuation on L",
+      "val∘u affine",
+      "join of four convex (a), meet of four concave (b)",
+      "r ∈ segment p q",
+      "b ∈ E arbitrary"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/LogVolume/Convexity.lean: sup_inf_sup_le_of_convexOn, inf_le_inf_sup_inf_of_concaveOn (val∘u linear)"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §6.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §3.1",
+      "mathlib:ConvexOn.translate_right",
+      "mathlib:ConvexOn.comp_linearMap",
+      "mathlib:neg_convexOn_iff",
+      "mathlib:OrderDual"
+     ],
+     "api": [
+      {
+       "name": "affine reduction",
+       "role": "structure",
+       "statement": "val − constant is again a positive valuation"
+      },
+      {
+       "name": "order dual",
+       "role": "structure",
+       "statement": "(b) is (a) for the order dual with −val"
+      }
+     ],
+     "tests": [
+      {
+       "name": "diagonal model",
+       "kind": "compatibility",
+       "statement": "L = ℝ^m, val = coordinate sum, u = linear forms: (a) is min(max(ℓb, ℓp), max(ℓb, ℓq)) ≤ max(ℓb, ℓr); 3000 random exact instances."
+      },
+      {
+       "name": "strict inclusion",
+       "kind": "computation",
+       "statement": "m = 2, ℓ = (a, −a), p = −1, q = 1, r = 0, b = 2: (2, −1) < (2, 0); dually (0, −2) < (1, −2)."
+      },
+      {
+       "name": "affinity needed",
+       "kind": "non-example",
+       "statement": "L = ℝ, u = abs, b = 0: left side 1, right side 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Realisations and their lattice systems at a place",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "definition",
+     "name": "ConvexLogVolumeFunction.IsRealisation",
+     "statement": "A realisation of a convex log volume f over O is (C, U, Φ): a strict calculus C over O complete in every arity; lattices U(p) of arity one, increasing in the label, with val(v(∏_i U(p_i)) + ∏_j U(q_j)) = f([v | 1], (p, q)) for every matrix v and all labels; a monoid homomorphism Φ from ℝ × S to the exact maps C → C with Φ(c, φ)U(x, β) = U(φ(x), β + c) and val Φ(c, φ)X = val X + #ι·c. Prove: (a) val ∏_j U(q_j) = Σ_j γ_j, val U(x, β) = β, and the value clause of Φ follows from the others; (b) val(U(p) ⊔ U(q)) = f((1 1), (p, q)), val(U(p) ⊔ U(zero, r)) = pair_f(p, r), d(U(p), U(q)) = 2f((1 1), (p, q)) − β − γ, d(U(x, β), U(x, γ)) = abs(β − γ); (c) realised values are convex in the frames; (d) the U(zero, β) form a chain moved by Φ(c, φ) by c; (e) if pair_f((y, γ), γ) = γ for all labels then U(y, γ) = U(zero, γ).",
+     "hypotheses": [
+      "O a commutative ring",
+      "f a convex log volume over O"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/LogVolume/Realization.lean: val_box, val_bordered, lattice_mono, val_lattice, continuous_lattice, convexOn_val_mapSup"
+     },
+     "prerequisites": [
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §3.4",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §4.1",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §4.2",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §6.1",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §6.3",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §8.1",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §8.3",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.3",
+      "roadmap:DimensionModulesAndDefinableSubspaces §4.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.3",
+      "roadmap:DimensionModulesAndDefinableSubspacesPartII §13.1"
+     ],
+     "api": [
+      {
+       "name": "exists",
+       "role": "constructor",
+       "statement": "base §§8.1 and 8.3 give a realisation (the completed calculus of f)"
+      },
+      {
+       "name": "val_box",
+       "role": "evaluation",
+       "statement": "val ∏_j U(q_j) = Σ_j γ_j"
+      },
+      {
+       "name": "val_sup",
+       "role": "evaluation",
+       "statement": "val(U(p) ⊔ U(q)) = f((1 1), (p, q))"
+      },
+      {
+       "name": "dist_shift",
+       "role": "structure",
+       "statement": "β ↦ U(x, β) is an isometric embedding of ℝ"
+      },
+      {
+       "name": "convexOn_frames",
+       "role": "structure",
+       "statement": "base §8.2 in every realisation"
+      },
+      {
+       "name": "eq_zero_path",
+       "role": "characterisation",
+       "statement": "U(y, γ) = U(zero, γ) iff pair_f((y, γ), γ) = γ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "J₀",
+       "kind": "computation",
+       "statement": "pair_(J₀) = max(β, r), so U(x, β) = U(zero, β) and val(U(zero, β) ⊔ U(zero, γ)) = max(β, γ)."
+      },
+      {
+       "name": "Δ_ℓ",
+       "kind": "computation",
+       "statement": "val((a)o + U(zero, −e)) = max(−ord_ℓ a, −e) for a ≠ 0."
+      },
+      {
+       "name": "direction of Φ",
+       "kind": "non-example",
+       "statement": "val Φ(1, 1)o = 1 = val o + 1; U(φ(x), β − c) would give −1."
+      },
+      {
+       "name": "zero ring",
+       "kind": "degenerate",
+       "statement": "no realisation over the zero ring (base §6.1(b))."
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "ConvexLogVolumeFunction.IsRealisation.isLatticeSystemAtPlace",
+     "statement": "For a realisation (C, U, Φ), P = (C, o = U(zero, 0), π^s = Φ(−s, 1)) is a lattice system at a place over O. (a) π^s U(x, β) = U(x, β − s), Φ(c, 1)U(x, β) = U(x, β + c), U(zero, β) = Φ(β, 1)o; (b) B_φ(ι) = ∏_(i∈ι) U(zero, −φ) and val(U(p) ⊔ B_φ(1)) = pair_f(p, −φ); (c) ψ ↦ Φ(0, ψ) is a monoid homomorphism from S to the symmetries of P, with Φ(0, ψ)U(p) = U(ψ·p).",
+     "hypotheses": [
+      "(C, U, Φ) a realisation of f"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/LogVolume/Realization.lean: placeModule, twist_lattice, ball_eq_lattice, action, action_lattice, val_lattice_sup_ball"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §1.1",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §1.3",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §1.4",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §3.4",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §4.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.3"
+     ],
+     "api": [
+      {
+       "name": "pi_lattice",
+       "role": "evaluation",
+       "statement": "π^s U(x, β) = U(x, β − s)"
+      },
+      {
+       "name": "ball_eq",
+       "role": "evaluation",
+       "statement": "B_φ(ι) = ∏ U(zero, −φ)"
+      },
+      {
+       "name": "symmetry_hom",
+       "role": "functoriality",
+       "statement": "S → symmetries of P"
+      }
+     ],
+     "tests": [
+      {
+       "name": "direction of π",
+       "kind": "non-example",
+       "statement": "π¹o = U(zero, −1), value −1; Φ(s, 1) would give U(zero, 1) ⊄ o."
+      },
+      {
+       "name": "only shifts by zero",
+       "kind": "non-example",
+       "statement": "Φ(c, ψ), c ≠ 0, moves o to U(zero, c): not a symmetry."
+      },
+      {
+       "name": "real values",
+       "kind": "compatibility",
+       "statement": "U(zero, β) has value β for every real β, unlike the DVR systems of LP §1.2 with values in (1/d)ℤ."
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "ConvexLogVolumeFunction.IsRealisation.cond_eq",
+     "statement": "(a) cond(B_0(κ); v, ∏_j U(q_j)) = f([v | 1], (0, q)) − Σ_j γ_j; (b) cond(X ⊓ ∏_i U(p_i); v, ∏_j U(q_j)) = cond(X; [1; v], ∏_i U(p_i) ⊕ ∏_j U(q_j)) − cond(X; 1, ∏_i U(p_i)); (c) cond(B_0(κ) ⊓ ∏_i U(p_i); v, ∏_j U(q_j)) = f([[1; v] | 1], (0, (p, q))) − f([1 | 1], (0, p)) − Σ_j γ_j, independent of the realisation; (d) for q_j = (zero, −d_j) these count the congruences v_j·x ≡ 0 mod π^(d_j) on o^κ.",
+     "hypotheses": [
+      "(C, U, Φ) a realisation",
+      "v a ρ × κ matrix over O",
+      "labels p_i, q_j"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/LogVolume/Realization.lean: conditions_ball, conditions_inf_box"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:10.2",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §2.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.2"
+     ],
+     "api": [
+      {
+       "name": "cond_ball",
+       "role": "evaluation",
+       "statement": "(a)"
+      },
+      {
+       "name": "cond_inf_box",
+       "role": "structure",
+       "statement": "the chain rule (b)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "J₀",
+       "kind": "computation",
+       "statement": "cond(B_0; v, B_n) = n·rank v; 400 random integer matrices, n ≤ 3."
+      },
+      {
+       "name": "Δ_ℓ image count",
+       "kind": "computation",
+       "statement": "Δ_ℓ([v | 1], (0, −d)) + Σd_j = log_ℓ #image of ℤ^κ in ∏ ℤ/ℓ^(d_j); 152,960 exact cases for ℓ = 2, 3 with a direct count of the image."
+      },
+      {
+       "name": "chain rule",
+       "kind": "computation",
+       "statement": "Δ_ℓ, X = o, p = (zero, −1), v = (1), q = (zero, −3): 2 = (−1 + 4) − (0 + 1)."
+      }
+     ]
+    },
+    {
+     "id": "10.4",
+     "kind": "theorem",
+     "name": "ConvexLogVolumeFunction.IsRealisation.hasOrder_iff_mem_hom",
+     "statement": "(a) For a ∈ O and real e, a has order ≥ e for f iff (a) ∈ hom(o, U(zero, −e)), which is hom(o, π^e o) for e ∈ ℤ. (b) I_e = {a : a has order ≥ e} is an ideal of O, I_e = O for e ≤ 0, I_(e′) ⊆ I_e for e ≤ e′, I_e·I_(e′) ⊆ I_(e+e′). (c) For a family (J, Δ_𝔭) with local coefficients (A_𝔭), e ∈ ℕ and a ∈ 𝔭^e, the image of a in A_𝔭 maps o into π^e o in every realisation of Δ_𝔭.",
+     "hypotheses": [
+      "(C, U, Φ) a realisation of f (for (a))",
+      "for (c): a family of log volumes at all primes with local coefficients"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/LogVolume/Realization.lean: smul_mem_hom (the \"if\" direction for e ∈ ℕ)"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:10.2",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §6.3",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §7.1",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §8.1",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §8.3",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.3",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.3"
+     ],
+     "api": [
+      {
+       "name": "orderIdeal",
+       "role": "constructor",
+       "statement": "I_e as an ideal of O"
+      },
+      {
+       "name": "orderIdeal_mul_le",
+       "role": "structure",
+       "statement": "I_e·I_(e′) ⊆ I_(e+e′)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Δ_ℓ",
+       "kind": "computation",
+       "statement": "(a) ∈ hom(o, π^e o) iff a = 0 or ord_ℓ(a) ≥ e; I_e = ℓ^⌈e⌉ℤ; ℓ = 2, 3, abs(a) ≤ 40, e ∈ (1/2)ℤ."
+      },
+      {
+       "name": "strict product",
+       "kind": "non-example",
+       "statement": "Δ_2: I_(1/2)² = 4ℤ ⊊ I_1 = 2ℤ."
+      },
+      {
+       "name": "J₀",
+       "kind": "computation",
+       "statement": "I_e = F for e ≤ 0, 0 for e > 0."
+      },
+      {
+       "name": "units",
+       "kind": "degenerate",
+       "statement": "(u) ∉ hom(o, π^e o) for a unit u and e > 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "Lattices of one frame and windows of labels",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "theorem",
+     "name": "ConvexLogVolumeFunction.IsRealisation.frame_sup_inf_sup_le",
+     "statement": "For g ∈ 𝒢, b, p, q ∈ V and r on the segment from p to q: (a) (U[b] ⊔ U[p]) ⊓ (U[b] ⊔ U[q]) ≤ U[b] ⊔ U[r]; (b) U[b] ⊓ U[r] ≤ (U[b] ⊓ U[p]) ⊔ (U[b] ⊓ U[q]), with U[a] = U(frame_g(a)).",
+     "hypotheses": [
+      "(C, U, Φ) a realisation",
+      "one frame g"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/LogVolume/Realization.lean: sup_inf_sup_le_of_mem_segment, inf_le_inf_sup_inf_of_mem_segment"
+     },
+     "prerequisites": [
+      "target:9.2",
+      "target:10.1",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §4.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §2.4",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §4.1",
+      "mathlib:LinearMap.concaveOn",
+      "mathlib:ConcaveOn.sub"
+     ],
+     "api": [
+      {
+       "name": "join_four",
+       "role": "structure",
+       "statement": "join of four = (1 1 1)(box) + U[a_0]"
+      },
+      {
+       "name": "meet_four",
+       "role": "structure",
+       "statement": "meet of four = U[a_0] ∩ c⁻¹(box)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "J₀",
+       "kind": "compatibility",
+       "statement": "U[a] = U(zero, β_a): the one-coordinate diagonal model."
+      }
+     ]
+    },
+    {
+     "id": "11.2",
+     "kind": "definition",
+     "name": "ConvexLogVolumeFunction.IsRealisation.labelWindow",
+     "statement": "win_n(p) = win_(0,n)(U(p)) = (o ⊓ U(p)) ⊔ B_n. (a) B_n ≤ win_n(p) ≤ o, win_n(p) = o ⊓ (U(p) ⊔ B_n), val win_n(p) = pair_f(p, −n) − pair_f(p, 0); (b) win(0) = o, β ↦ win(x, β) increasing and continuous after dilation; (c) in one frame, for c on the segment from a to b, win_n(c) lies between the meet and the join of win_n(a) and win_n(b); (d) t ↦ win(t·p) is decreasing on t ≥ 0.",
+     "hypotheses": [
+      "(C, U, Φ) a realisation",
+      "n ∈ ℕ"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Model/Steps.lean: layers, layer_mem_uIcc, layers_zero, monotone_layers, antitone_layers"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:10.2",
+      "target:11.1",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §2.1",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §4.1",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §4.2"
+     ],
+     "api": [
+      {
+       "name": "val_window",
+       "role": "evaluation",
+       "statement": "val win_n(p) = pair_f(p, −n) − pair_f(p, 0)"
+      },
+      {
+       "name": "window_mono",
+       "role": "structure",
+       "statement": "monotone in the shift, antitone in the dilation"
+      }
+     ],
+     "tests": [
+      {
+       "name": "path-free",
+       "kind": "computation",
+       "statement": "J₀, Δ_ℓ: win_n(x, β) = U(zero, max(min(β, 0), −n))."
+      },
+      {
+       "name": "segment needed",
+       "kind": "non-example",
+       "statement": "J₀, a = (0,0), b = (0,−1), c = (0,−2), n = 2: B_2 ≱ B_1."
+      },
+      {
+       "name": "dilation",
+       "kind": "computation",
+       "statement": "J₀, β < 0: win_n(t(x, β)) = U(zero, max(tβ, −n)), = B_n for t ≥ n/(−β)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "12",
+   "title": "Step lattices",
+   "targets": [
+    {
+     "id": "12.1",
+     "kind": "definition",
+     "name": "ConvexLogVolumeFunction.IsRealisation.IsStepLatticeSeq",
+     "statement": "(a) t ↦ win(t·p) converges depth by depth as t → ∞ in ℝ≥0 to Σ(p), with Σ_n(p) the greatest lower bound of the win_n(t·p); (b) Σ(c·p) = Σ(p) for c > 0; (c) β ↦ Σ(x, β) is increasing and right-continuous; (d) val Σ_n(p) = lim_t (pair_f(t·p, −n) − pair_f(t·p, 0)) = inf_t, independent of the realisation.",
+     "hypotheses": [
+      "(C, U, Φ) a realisation",
+      "p a label"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Model/Steps.lean: stepLattice, tendsto_layers, stepLattice_smul, stepLattice_le, le_stepLattice"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:11.2",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §3.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2",
+      "mathlib:NNReal",
+      "mathlib:Filter.atTop",
+      "mathlib:le_of_tendsto_of_tendsto'"
+     ],
+     "api": [
+      {
+       "name": "tendsto",
+       "role": "characterisation",
+       "statement": "Σ(p) as the limit of the windows (no chosen limit)"
+      },
+      {
+       "name": "le_window",
+       "role": "structure",
+       "statement": "B_n ≤ Σ_n(p) ≤ win_n(t·p)"
+      },
+      {
+       "name": "right_cont",
+       "role": "structure",
+       "statement": "right continuity in the shift"
+      }
+     ],
+     "tests": [
+      {
+       "name": "path-free",
+       "kind": "computation",
+       "statement": "Σ(x, β) = o for β ≥ 0, the balls for β < 0."
+      },
+      {
+       "name": "limit needed",
+       "kind": "non-example",
+       "statement": "p = (zero, −1/2): win_1 has value −1/2, Σ_1 value −1."
+      },
+      {
+       "name": "right not left",
+       "kind": "non-example",
+       "statement": "β ↦ Σ(zero, β) jumps at 0 from the left."
+      },
+      {
+       "name": "value formula",
+       "kind": "computation",
+       "statement": "J₀: max(tβ, −n) − max(tβ, 0) → 0 or −n; β ∈ (1/4)ℤ, n ≤ 5."
+      }
+     ]
+    },
+    {
+     "id": "12.2",
+     "kind": "theorem",
+     "name": "ConvexLogVolumeFunction.IsRealisation.stepLattice_mem_uIcc",
+     "statement": "For a, b ∈ V and c = s·a + s′·b with s, s′ ≥ 0, s + s′ > 0: Σ_n(frame_g a) ⊓ Σ_n(frame_g b) ≤ Σ_n(frame_g c) ≤ Σ_n(frame_g a) ⊔ Σ_n(frame_g b) for every n.",
+     "hypotheses": [
+      "(C, U, Φ) a realisation",
+      "one frame g",
+      "s, s′ ≥ 0, s + s′ > 0"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Model/Steps.lean: stepLattice_add_mem_uIcc (c = a + b)"
+     },
+     "prerequisites": [
+      "target:11.2",
+      "target:12.1",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §4.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.2",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2",
+      "mathlib:le_of_tendsto_of_tendsto'"
+     ],
+     "api": [
+      {
+       "name": "cone",
+       "role": "structure",
+       "statement": "inclusions on the whole cone"
+      }
+     ],
+     "tests": [
+      {
+       "name": "s = s′ = 0 excluded",
+       "kind": "non-example",
+       "statement": "a = b = (0, −1): Σ(0) = o ≰ B_1."
+      },
+      {
+       "name": "opposite shifts",
+       "kind": "computation",
+       "statement": "J₀, a = (0, 1), b = (0, −1): Σ(s a + s′ b) = o for s ≥ s′, balls otherwise."
+      }
+     ]
+    },
+    {
+     "id": "12.3",
+     "kind": "theorem",
+     "name": "ConvexLogVolumeFunction.IsRealisation.isRay_stepLattice",
+     "statement": "Σ(p) is a ray of P for every label p.",
+     "hypotheses": [
+      "(C, U, Φ) a realisation"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Model/Steps.lean: isRay_stepLattice"
+     },
+     "prerequisites": [
+      "target:10.2",
+      "target:11.2",
+      "target:12.1",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §2.1",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §3.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §1.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2",
+      "mathlib:le_of_tendsto_of_tendsto",
+      "mathlib:le_of_tendsto_of_tendsto'",
+      "mathlib:Filter.Tendsto.eventually_ge_atTop"
+     ],
+     "api": [
+      {
+       "name": "depthShift_window",
+       "role": "evaluation",
+       "statement": "D_(s,l) win(y, γ) = win(y, γ + s)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "path-free",
+       "kind": "computation",
+       "statement": "o and the balls are rays (LP §3.1(b))."
+      },
+      {
+       "name": "windows not rays",
+       "kind": "non-example",
+       "statement": "win(zero, −1/2) has value −1/2 at every depth ≥ 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "13",
+   "title": "Steps of labels",
+   "targets": [
+    {
+     "id": "13.1",
+     "kind": "definition",
+     "name": "ConvexLogVolumeFunction.IsRealisation.labelStep",
+     "statement": "step(p) = Σ(p) as a subspace of arity one of Rays(P). (a) increasing and right-continuous in the shift, step(c·p) = step(p); (b) step(0) = ⊤, step(zero, β) = ⊤ for β ≥ 0 and ⊥ for β < 0, path-free f gives step(y, γ) = step(zero, γ); (c) step(ψ·p) = ψ·step(p) through Φ(0, ψ); (d) in one frame, step(a) ⊓ step(b) ≤ step(c) ≤ step(a) ⊔ step(b) for c in the cone, with the operations of Rays(P).",
+     "hypotheses": [
+      "(C, U, Φ) a realisation"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Model/Steps.lean: step, monotone_step, le_step, step_smul, step_add_mem_uIcc"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:10.2",
+      "target:11.2",
+      "target:12.1",
+      "target:12.2",
+      "target:12.3",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §2.1",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §4.1",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §4.3",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §4.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.3"
+     ],
+     "api": [
+      {
+       "name": "step_top",
+       "role": "evaluation",
+       "statement": "step(0) = ⊤"
+      },
+      {
+       "name": "step_smul",
+       "role": "functoriality",
+       "statement": "equivariance under S"
+      },
+      {
+       "name": "step_cone",
+       "role": "structure",
+       "statement": "cone inclusions in Rays(P)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "path-free",
+       "kind": "computation",
+       "statement": "⊤ (dim 1) for β ≥ 0, ⊥ (dim 0) for β < 0."
+      },
+      {
+       "name": "ray operations",
+       "kind": "non-example",
+       "statement": "joins and meets of rays are not depthwise (LP §4.1, Checks)."
+      }
+     ]
+    },
+    {
+     "id": "13.2",
+     "kind": "theorem",
+     "name": "ConvexLogVolumeFunction.IsRealisation.dim_labelStep",
+     "statement": "(a) val Σ_n(p) = n·(dim step(p) − 1) and dim step(p) = 1 + lim_t (pair_f(t·p, −1) − pair_f(t·p, 0)); (b) 1 ≤ dim step(frame_g a) + dim step(frame_g(−a)); (c) pair_f(c·p, 0) − pair_f(c·p, −n) ≤ n·(1 − dim step(p)) for c > 0; (d) dim step(x, β) ≤ pair_f((x, β + 1), 0).",
+     "hypotheses": [
+      "(C, U, Φ) a realisation",
+      "n ∈ ℕ"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Model/Steps.lean: one_le_dim_step_add_dim_step, dim_step_le, pairLogVolume_sub_le"
+     },
+     "prerequisites": [
+      "target:11.2",
+      "target:12.1",
+      "target:13.1",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §4.1",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §6.3",
+      "roadmap:DimensionModulesAndDefinableSubspaces §4.1",
+      "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.3"
+     ],
+     "api": [
+      {
+       "name": "dim_formula",
+       "role": "characterisation",
+       "statement": "dimension of a step from f alone"
+      }
+     ],
+     "tests": [
+      {
+       "name": "J₀ bounds",
+       "kind": "computation",
+       "statement": "1 ≤ [β ≥ 0] + [β ≤ 0]; [β ≥ 0] ≤ max(β + 1, 0); max(β, 0) − max(β, −n) ≤ n[β < 0], equality for β ≤ −n."
+      },
+      {
+       "name": "shift by one needed",
+       "kind": "non-example",
+       "statement": "J₀, β = 0: dim 1 > pair((x, 0), 0) = 0."
+      }
+     ]
+    },
+    {
+     "id": "13.3",
+     "kind": "theorem",
+     "name": "ConvexLogVolumeFunction.IsRealisation.tendsto_cond_inf_box",
+     "statement": "For v ρ × κ over O, labels p_i, n ∈ ℕ and D with B_n(ρ) ≤ D, with A = ∏_i step(p_i): (a) A_n = ∏_i Σ_n(p_i); (b) cond(o^κ ⊓ ∏_i U(t·p_i); v, D) → cond(A_n; v, D) as t → ∞; (c) for D = ∏_j U(q_j) the limit is a limit of differences of values of f, independent of the realisation.",
+     "hypotheses": [
+      "(C, U, Φ) a realisation",
+      "B_n(ρ) ≤ D"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Model/Steps.lean: tendsto_conditions"
+     },
+     "prerequisites": [
+      "target:10.3",
+      "target:12.1",
+      "target:13.1",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §1.3",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §2.1",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §2.2",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §4.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §1.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §4.4",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.1",
+      "mathlib:tendsto_pi_nhds"
+     ],
+     "api": [
+      {
+       "name": "box_depth",
+       "role": "evaluation",
+       "statement": "(∏_i step(p_i))_n = ∏_i Σ_n(p_i)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "hypothesis needed",
+       "kind": "non-example",
+       "statement": "J₀, v = (1), p = (zero, −1), n = 1, D = B_2: counts → 0, count on B_1 is 1."
+      },
+      {
+       "name": "path-free",
+       "kind": "computation",
+       "statement": "J₀: n·rank v_S; Δ_ℓ: log_ℓ #image of ℤ^S mod ℓ^n."
+      }
+     ]
+    },
+    {
+     "id": "13.4",
+     "kind": "theorem",
+     "name": "ConvexLogVolumeFunction.IsRealisation.cond_eq_mul_dim_image",
+     "statement": "If f satisfies (H): (a) cond(o^κ; v, ∏_j U(c·q_j)) = c·cond(o^κ; v, ∏_j U(q_j)) for c > 0; (b) cond(A_n; v, B_n(ρ)) = n·dim(v·A) for every n ∈ ℕ, A = ∏_i step(p_i), v·A its image in Rays(P).",
+     "hypotheses": [
+      "(C, U, Φ) a realisation",
+      "f homogeneous (H)"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Model/Steps.lean: GaussianLogVolume.conditions_ball_smul, conditions_mul_depth, conditions_eq_mul"
+     },
+     "prerequisites": [
+      "target:10.3",
+      "target:13.3",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §1.3",
+      "roadmap:LatticeSystemsAtAPlaceAndIntegralStructures §4.2",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §3.1",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §4.1",
+      "roadmap:LogVolumesOfLabelledMatricesAndTheirModels §6.4",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.4",
+      "mathlib:Filter.Tendsto.const_mul_atTop",
+      "mathlib:tendsto_nhds_unique"
+     ],
+     "api": [
+      {
+       "name": "cond_mul_depth",
+       "role": "structure",
+       "statement": "N(m·n) = m·N(n)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "J₀",
+       "kind": "computation",
+       "statement": "N(n) = n·rank v_S, linear; 200 random matrices, n ≤ 3."
+      },
+      {
+       "name": "(H) needed",
+       "kind": "non-example",
+       "statement": "Δ_ℓ, v = (ℓ), p = (zero, 0): N(n) = n − 1 ≠ n, though N(n)/n → 1; ℓ = 2, 3, 5, n ≤ 7."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "LogVolumesOfLabelledMatricesAndTheirModels",
+   "sections": [
+    "§3.1",
+    "§3.4",
+    "§4.1",
+    "§4.2",
+    "§6.1",
+    "§6.2",
+    "§6.3",
+    "§6.4",
+    "§7.1",
+    "§8.1",
+    "§8.3"
+   ],
+   "what": "coefficient paths and dilations, symmetries, labels, frames, convex log volumes, the line lemma, pair values and orders, homogeneity, families with local coefficients, and the realisation in the completed calculus with the action of ℝ × S."
+  },
+  {
+   "roadmap": "LatticeSystemsAtAPlaceAndIntegralStructures",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§1.4",
+    "§2.1",
+    "§2.2",
+    "§3.1",
+    "§3.2",
+    "§4.1",
+    "§4.2",
+    "§4.3"
+   ],
+   "what": "lattice systems at a place, balls, symmetries, windows, numbers of conditions and the chain rule, depth shifts and rays, monotone nets of sequences, the module of rays, dimension as a growth rate and the action of symmetries on rays."
+  },
+  {
+   "roadmap": "DimensionModulesAndDefinableSubspaces",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.1",
+    "§2.4",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§4.1",
+    "§4.4",
+    "§7.1",
+    "§7.3"
+   ],
+   "what": "submodule and strict calculi, continuity, points, the lattice of subspaces, boxes, rules, images, the metric lattice of one arity, continuity of boxes, lax and exact maps."
+  },
+  {
+   "roadmap": "DimensionModulesAndDefinableSubspacesPartII",
+   "sections": [
+    "§13.1"
+   ],
+   "what": "log-volume functions and (V1), to renumber columns."
+  },
+  {
+   "roadmap": "ContinuousRankLatticesAndFiltrationsPartIII",
+   "sections": [
+    "§1.1",
+    "§2.2",
+    "§2.3",
+    "§3.1"
+   ],
+   "what": "closed order and continuity of ⊔, ⊓; the sorting inequality of the rank distance; subadditivity of an isotone valuation vanishing at the bottom; metric lattices and their order duals."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "a later part of this family (the Gaussian model of a homogeneous convex log volume with tail bounds)",
+   "what": "steps (13.1), their dimensions (13.2) and the counts for homogeneous f (13.4)."
+  },
+  {
+   "roadmap": "a later part of this family (the lattices at the primes of the adelic model)",
+   "what": "orders with local coefficients (10.4(c)), steps (13.1) and counts on products of step lattices (13.3)."
+  }
+ ],
+ "gaps": []
+}
