@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~29",
+  "head": "70d706749006ca6855b9884929425b896a7b3484",
+  "pr": 7280,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since 7bd4391. Folder text identical to the head the previous review read; its repaired remarks stay repaired. Checked again: the ClassicalSerreModularity contract against SW99 Theorem A (p. 74) and the supplier on main, at this head and at its newly opened revision; the two ownership sentences; the build-order sentence; the six citations of the Needs line of 2.16 (the one sampled target in the change; its source BCGP25 not re-opened). Automatic checks all passed; depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with four sorry warnings only. Two small corrections (Dependencies sentence of 2.16; untouched text: Waldschmidt bound has two owners) and one format note, none blocking.",
+  "text": "7f959ee61085246d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "70d706749006ca6855b9884929425b896a7b3484",
+   "head": "0ae77c1fd1d341a00f0c8d899f7df63bb88ab709",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "OrdinaryAutomorphicFormsAndModularityLifting"
+   ],
+   "corrections": true,
+   "onto": "0b17f72eedbd59c44c4aae089a7a00fbcd840aed"
+  }
+ }
+}
