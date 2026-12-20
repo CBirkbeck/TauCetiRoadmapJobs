@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TanglesLongKnotsAndSatellites~8",
+  "head": "5cda9972a95241b0181e57808c90a2da87fc38ec",
+  "pr": 3779,
+  "folder": "TanglesLongKnotsAndSatellites",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 81 changed lines since 6e9025b. Checked: the previous format note (needs of 1.3, repaired) and question (corners, answered by the rounded cylinder); the changed passages (Conventions, 1.1 corner comparison and ball tangles, scope and supplier contracts) computed against KnottedSurfaceMovies Conventions 1-2 and 1.1 and TangentialBordism 2.1 as on main; seeded sample where it falls in them (1.1); dependency check 0 problems; Suggested.lean elaborates with five sorry warnings only; three section-check lines on SurfaceGroupCharacterVarieties 0.1, 0.4, 0.7 set aside as false positives (the sections exist on main); pull request text (one small correction). Three small corrections, none blocking.",
+  "text": "e4ed5c61a990f4c2",
+  "carried": {
+   "from": "5cda9972a95241b0181e57808c90a2da87fc38ec",
+   "head": "174b3e81accc7008b45794a000e78f225afb9168",
+   "findings": 3,
+   "lines": 17,
+   "folders": [
+    "TanglesLongKnotsAndSatellites"
+   ],
+   "corrections": true,
+   "outside": true
+  }
+ }
+}
