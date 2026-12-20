@@ -160,7 +160,7 @@ theorem IsIsotoneValuation.exists_isPositiveValuation_separationQuotient {L : Ty
       IsPositiveValuation v ∧ ∀ x y, dist x y = rankDist v x y := by
   sorry
 
-/-! ## Layer 4: Complete metric lattices -/
+/-! ## Layer 4: Metric lattices with complete metric -/
 
 /-- README 4.1: a metric lattice is a real-valued lattice (it has the limits along bounded monotone
 sequences) exactly when its metric is complete. -/

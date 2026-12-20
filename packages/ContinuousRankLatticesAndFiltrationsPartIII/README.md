@@ -298,7 +298,7 @@ Chains with strictly increasing functions. The subspaces of 𝔽₂² and of K²
 
 3.1 uses 2.1 and 2.2. 3.2 uses 3.1. 3.3 uses 1.1, 2.2 and 3.1, and Tau Ceti's lattice structure on separation quotients.
 
-## Layer 4: Complete metric lattices
+## Layer 4: Metric lattices with complete metric
 
 ### 4.1 Real-valued lattices are the metric lattices with complete metric
 
@@ -388,7 +388,7 @@ Route. A nonempty codirected s ⊆ C, as a net indexed by itself, converges to i
 
 *Needs:* Mathlib `CompleteLattice`, `InfConvergenceClass`, `SupConvergenceClass`, `IsClosed.mem_of_tendsto`.
 
-Instances are complete linear orders with their order topologies and, by 4.2, continuous rank lattices with their rank distances. In a complete linear order every nonempty subset is codirected, and the statement becomes Mathlib's `IsClosed.sInf_mem`.
+Instances are complete linear orders with their order topologies and, by 4.2, continuous rank lattices with their rank distances. In a complete linear order every nonempty subset is codirected, and the case s = C is Mathlib's `IsClosed.sInf_mem`.
 
 **Checks.**
 
@@ -523,10 +523,10 @@ Route:
 
 - (a) An element admissible for V ⊇ U is admissible for U, and every element is admissible for ∅.
 - (b) Put c_ε = ⨆_(0<δ<ε) e(x − δ, x + δ). Then b is admissible for {x} exactly when b ≥ c_ε for some ε > 0. So the meet of the admissible elements is the meet of the c_ε.
-- (c) The admissible elements form a set A that contains ⊤ and is closed under ⊓ (take the smaller ε), so A is nonempty and codirected. The set of b with y ≤ b ⊔ w is closed, as ⊔ is continuous and the order is closed (2.2(e), 1.1(c), 3.1). By 4.2 and 5.1, the meet of A lies in it.
+- (c) The admissible elements form a set A that contains ⊤ and is closed under ⊓ (take the smaller ε), so A is nonempty and codirected, and P_e(U) is its meet. By the codirected distributive law of ContinuousRankLatticesAndFiltrations §1.3, part (d), applied to A indexed by itself, P_e(U) ⊔ w is the meet of the b ⊔ w for b ∈ A, and y lies below each of them.
 - (d) P_e(U) ⊔ P_e(V) ≤ P_e(U ∪ V) by (a). Conversely, by (c) for U with w = P_e(V), it suffices that P_e(U ∪ V) ≤ b ⊔ P_e(V) for every b admissible for U. By (c) for V with w = b, it suffices that P_e(U ∪ V) ≤ b ⊔ c for every c admissible for V. This holds, as b ⊔ c is admissible for U ∪ V.
 
-*Needs:* 1.1, 2.2, 3.1, 4.1, 4.2, 5.1; ContinuousRankLatticesAndFiltrations §§1.1 and 1.3; Mathlib `nhdsWithin`, `Filter.Eventually`.
+*Needs:* ContinuousRankLatticesAndFiltrations §§1.1 and 1.3; Mathlib `nhdsWithin`, `Filter.Eventually`.
 
 **Checks.**
 
@@ -575,11 +575,11 @@ The measure algebra of Lebesgue measure on [0, 1] with the classes of intervals,
 
 ### Dependencies
 
-7.1 uses 1.1, 2.2, 3.1, 4.1, 4.2 and 5.1, and ContinuousRankLatticesAndFiltrations §§1.1 and 1.3. 7.2 uses 3.1, 4.3 and 7.1, and Mathlib's Besicovitch covering theorem.
+7.1 uses ContinuousRankLatticesAndFiltrations §§1.1 and 1.3. 7.2 uses 3.1, 4.3 and 7.1, and Mathlib's Besicovitch covering theorem.
 
 ## Downstream consumers
 
-The uses named here are those of the source development. In it, the square-integrable filtrations of a continuous rank lattice, ordered levelwise and ranked by their mean, carry a positive valuation without a greatest element (LSABC26, Lib/ValuedLattice/RealFiltration/Basic.lean), and their L² distance satisfies the sorting inequality of exponent 2 (LSABC26, Lib/ValuedLattice/RealFiltration/Metric.lean). A roadmap stating that lattice would use 1.1 and 1.2 with p = 2, Layers 2 and 3, and 4.2. The same development uses Layers 5–7 for lattices of subspaces of modules with a real rank and for subbundles.
+The uses named here are those of the source development. In it, the square-integrable filtrations of a continuous rank lattice, ordered levelwise and ranked by their mean, carry a positive valuation without a greatest element (LSABC26, Lib/ValuedLattice/RealFiltration/Basic.lean), and their L² distance satisfies the sorting inequality of exponent 2 (LSABC26, Lib/ValuedLattice/RealFiltration/Metric.lean). A roadmap stating that lattice would use 1.1 and 1.2 with p = 2 and Layers 2 and 3 for the filtrations, and 4.2 for the underlying lattice, levelwise. 4.2 does not apply to the filtrations themselves: the rank distance of the mean need not be complete there, and over the measure algebra of Lebesgue measure on [0, 1] it is the L¹ distance of square-integrable random variables. The same development uses Layers 5–7 for lattices of subspaces of modules with a real rank and for subbundles.
 
 ## Scope and ownership
 
@@ -595,10 +595,10 @@ This roadmap owns:
 
 Stated by ContinuousRankLatticesAndFiltrations and used here, not restated:
 
-- §1.1: real-valued and continuous rank lattices, rd and rel, and, for those lattices, modularity, the facts on rel and the bounds 0 ≤ val ≤ val(⊤). Above, 2.1(b), 2.3(a), 3.1(b) and 3.2 state them for isotone and positive valuations.
-- §1.2: for real-valued lattices, the triangle inequality of rel, the metric, the Lipschitz bound for val and the joint Lipschitz inequality. Above, 2.1, 2.2 and 3.1 state them in general.
-- §1.3: directed joins and their values, used in 4.3, whose net form is 4.2; completeness of the rank distance, one direction of 4.1; the complete-lattice structure, used in 4.3, 5.3 and 7.1; intervals, the case S = [b, a] of 5.3.
-- §1.4: the classical continuous rank lattices, used here in Checks only.
+- ContinuousRankLatticesAndFiltrations §1.1: real-valued and continuous rank lattices, rd and rel, and, for those lattices, modularity, the facts on rel and the bounds 0 ≤ val ≤ val(⊤). Above, 2.1(b), 2.3(a), 3.1(b) and 3.2 state them for isotone and positive valuations.
+- ContinuousRankLatticesAndFiltrations §1.2: for real-valued lattices, the triangle inequality of rel, the metric, the Lipschitz bound for val and the joint Lipschitz inequality. Above, 2.1, 2.2 and 3.1 state them in general.
+- ContinuousRankLatticesAndFiltrations §1.3: directed joins and their values, used in 4.3, whose net form is 4.2; completeness of the rank distance, one direction of 4.1; the complete-lattice structure, used in 4.3, 5.3 and 7.1, and its distributive law for codirected families, used in 7.1(c); intervals, the case S = [b, a] of 5.3.
+- ContinuousRankLatticesAndFiltrations §1.4: the classical continuous rank lattices, used here in Checks only.
 
 Related statements elsewhere:
 
@@ -637,7 +637,7 @@ Mathlib supplies modular and topological lattices, order-closed topologies, the 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrations
 
 - §1.1: the definitions of real-valued and continuous rank lattices, of rd and of rel, used in the Conventions and in 4.1, 5.3, 6.1, 6.2 and 7.1. Assumed: conditions (i)–(iv) as stated there, and val(⊥) = 0 for a continuous rank lattice.
-- §1.3: part (b), a nonempty directed set with val bounded above has a least upper bound whose value is the supremum, used in 4.3; part (c), completeness of the rank distance of a real-valued lattice, used in 4.1; part (d), the complete-lattice structure of a continuous rank lattice with its given order, ⊔, ⊓, ⊥ and ⊤, used in 4.3, 5.3 and 7.1.
+- §1.3: part (b), a nonempty directed set with val bounded above has a least upper bound whose value is the supremum, used in 4.3; part (c), completeness of the rank distance of a real-valued lattice, used in 4.1; part (d), the complete-lattice structure of a continuous rank lattice with its given order, ⊔, ⊓, ⊥ and ⊤, used in 4.3, 5.3 and 7.1, and the law b ⊔ ⨅_i a_i = ⨅_i (b ⊔ a_i) for every codirected family (a_i), used in 7.1(c).
 - §1.4, part (b): the measure algebra of a measure as a real-valued lattice, and of a finite measure as a continuous rank lattice, used in Checks only.
 - The companion Lean file restates the definitions of §1.1 and of the rank distance with identical bodies, as `IsRealValuedLattice`, `IsContinuousRankLattice` and `rankDist`.
 
