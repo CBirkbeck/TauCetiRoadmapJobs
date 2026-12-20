@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisRepresentationsOfUnitaryEigenforms~34",
+  "head": "913e97b15f86c9fc0999268cbccd9050738c4870",
+  "pr": 7294,
+  "folder": "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 12 changed lines since 1710116. Checked the new proof route and Needs line of 2.3 step by step against IntegralHeckeAndGaloisDeterminants §§0.2, 0.5 and 1.2 on main, their Lean signatures, the pinned IsPseudocharacter and Chenevier Proposition 1.27 and Theorem 2.12 (arXiv v2); sampled target 2.3 (the only one in changed text); adversarial table with computed values for n = 0, 1, 2 and a characteristic-p control; dependency check 0 problems, section check 0 findings, automatic checks all passed (build not re-run, Lean file unchanged). Three small corrections: stale origin sentence and unmarked route in 2.3, supplier list lacks IntegralHeckeAndGaloisDeterminants, description omits the removed method paragraph and the changed Needs.",
+  "text": "5a3718e11ab181a6",
+  "supplier_gaps": "add"
+ }
+}
