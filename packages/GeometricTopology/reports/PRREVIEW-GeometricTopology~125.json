@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~125",
+  "head": "508203d094e24ed04aba7bf54e7940e072bf8efa",
+  "pr": 3784,
+  "folder": "GeometricTopology",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 328cbd6. Checked the one changed paragraph of 8.5.2 (Needs list identical to the merge base; pointer to GeometricTopologyPartII 8.4 and 9.1 resolved at this head), the cited 5.4 and 8.6 with the pinned TauCeti.GeometrizationConjecture, the fingerprint record with main's check (1 editorial, 0 problems), the trial merge with the DehnSurgeryIntersectionGraphs head, the dependency check (0 problems), the section check (0 findings) and the elaboration of Suggested.lean (exit 0, sorry warnings only). No seeded sample target lies in the changed or affected text. Two small corrections: the fingerprint record after the DehnSurgeryIntersectionGraphs merge; untouched text, Hatcher Theorem 1.9 page in 8.5.1. The outside-folder hit is the required fingerprint record, set aside.",
+  "text": "0f5bee73c0c37705",
+  "carried": {
+   "from": "508203d094e24ed04aba7bf54e7940e072bf8efa",
+   "head": "508203d094e24ed04aba7bf54e7940e072bf8efa",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: once DehnSurgeryIntersectionGraphs has merged and this branch is rebased onto it, run `python3 .github/scripts/check_fingerprint_changes.py --base main`.",
+    "where": "goals/fingerprint-changes/GeometricTopology-3d450f31.toml, its two fingerprints redone after the rebase",
+    "raised": "PRREVIEW-GeometricTopology~125"
+   }
+  ]
+ }
+}
