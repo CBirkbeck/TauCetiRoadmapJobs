@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VectorBundlesAndIsocrystalsPartII~14",
+  "head": "c60d14adfe6d5fb5c5ed29e3a24398daeaec4048",
+  "pr": 7285,
+  "folder": "VectorBundlesAndIsocrystalsPartII",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since d021023. Checked the four changed lines (section 5.5 route and Needs, Layer 5 Dependencies, scope bullet) against LocallyAnalyticDistributions sections 0.0-0.3 at this head and against CN25 Remark 4.8(ii); recomputed Hom and Ext1 of the section 5.5 example and that Layer 1 is not needed; no sampled target lies in the changed text; automatic checks all passed, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with two sorry warnings only. One small correction (the supplier-contract paragraph still names Layer 1) and one format note on untouched text.",
+  "text": "f4e86796ca65f97c",
+  "supplier_gaps": "add"
+ }
+}
