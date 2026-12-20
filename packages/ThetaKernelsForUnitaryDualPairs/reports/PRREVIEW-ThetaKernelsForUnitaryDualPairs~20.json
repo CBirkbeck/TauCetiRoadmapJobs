@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ThetaKernelsForUnitaryDualPairs~20",
+  "head": "5d4d6364a1d8d155f5a4edff6ce467d26d259b61",
+  "pr": 7284,
+  "folder": "RiemannHypothesisForDirichletLFunctions/ThetaKernelsForUnitaryDualPairs",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since 7bd4391. The five rewritten citations of AutomorphicLFunctionsAndLocalFactors were read against 12 supplier sections at the head and against the Needs lines of 3.47, 5.7c and 5.7e. R01: the Dependencies paragraphs of Layers 3 and 5 disagree with what their sections use; R02: a list after a singular section sign in Layer 5 Dependencies. Seeded sample: only 3.47 lies in changed text. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no output, automatic checks all pass.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
