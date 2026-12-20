@@ -8,7 +8,7 @@ title = "The Tate conjecture for divisors in positive characteristic"
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
 locator_scheme = "theorem"
-locator = "Main Theorem and Theorem 1.1 (p. 1); Section 1.2 and Theorem 1.2 (p. 2); Theorem 2.7 (p. 9); Lemma 2.12 (p. 10); Theorem 2.20 (p. 15); Theorem 3.11 (p. 21); Theorem 5.1 (p. 25); Section 12.4, proof of Theorem 1.1 (p. 61); Lemma 13.1 and Proposition 13.2 (pp. 62-63); Section 13.2 (p. 63); Corollary 14.1 with its proof (pp. 74-76)"
+locator = "Main Theorem and Theorem 1.1 (p. 1); Sections 1.1-1.2, Theorem 1.2 and formula (1.1) (p. 2); Definitions 2.1-2.3 (p. 8); Definitions 2.5-2.6 and Theorem 2.7 (p. 9); Lemma 2.12 (p. 10); Definition 2.19 and Theorem 2.20 (p. 15); Lemma 3.1 (p. 18); Definitions 3.2-3.6 (pp. 19-20); Definitions 3.7-3.10 and Theorem 3.11 (pp. 20-21); Section 3.5.1 (p. 22); Theorem 5.1 (p. 25); Section 12.4 (p. 61); Lemma 13.1 and Proposition 13.2 (pp. 62-63); Section 13.2 (p. 63); Corollary 14.1 with its proof (pp. 74-76)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
 fetched_at = "2026-12-20T19:55:16Z"
@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0); the printed page numbers are the PDF positions. The labels of build/main.tex are not the printed statement numbers; cite the printed numbers."
-cited_for = ["A1", "A3", "S1", "B2", "B4", "P", "J6", "J7", "J8"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "2.3", "3.1", "3.3", "3.4", "4.1", "4.2", "4.3", "4.4", "4.5", "5.1", "5.2", "5.3", "5.4", "6.1", "6.2", "7.1", "7.2", "7.3", "8.1", "8.2", "8.3", "8.4", "8.5", "9.1"]
 
 [[source]]
 id = "OAI26CC"
@@ -34,7 +34,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "commit 25d68c0; FunctionFieldBSD.lean was read at the same commit"
-cited_for = ["A4", "B1", "B4"]
+cited_for = ["10.1", "10.2", "10.3", "10.4", "10.5"]
 
 [[source]]
 id = "OAI26lib"
@@ -51,7 +51,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "commit 25d68c0; machine-written, consulted as text; the other files named in the locator were read at the same commit"
-cited_for = ["R"]
+cited_for = ["10.2", "Scope and ownership"]
 
 [[source]]
 id = "GEI21"
@@ -62,7 +62,7 @@ venue = "J. Inst. Math. Jussieu 20 (2021), no. 3, 1001-1022"
 doi = "10.1017/S147474801900046X"
 arxiv = "1801.02406v2"
 locator_scheme = "theorem"
-locator = "Theorem 1.1 (pp. 1-2) and Corollary 5.4 with its proof (pp. 21-22)"
+locator = "Theorem 1.1 and formula (1) (pp. 1-2) and Corollary 5.4 with its proof (pp. 21-22)"
 url = "https://arxiv.org/abs/1801.02406v2"
 fetched_from = "https://arxiv.org/pdf/1801.02406v2"
 fetched_at = "2026-12-20T20:01:39Z"
@@ -71,7 +71,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "arXiv v2 read; pages are those of the arXiv version; OAI26TCD cites the published paper with this numbering"
-cited_for = ["A3", "B2"]
+cited_for = ["3.3", "3.4", "5.1", "5.2"]
 
 [[source]]
 id = "GS20"
@@ -82,7 +82,7 @@ venue = "J. Number Theory 208 (2020), 367-389"
 doi = "10.1016/j.jnt.2019.08.013"
 arxiv = "1812.03619v2"
 locator_scheme = "theorem"
-locator = "Conjecture 2.1, Proposition 4.4 and Corollary 4.5"
+locator = "Sections 1-2, Conjectures 2.1 and 2.2, Proposition 4.4 and Corollary 4.5"
 url = "https://arxiv.org/abs/1812.03619v2"
 fetched_from = "https://arxiv.org/pdf/1812.03619v2"
 fetched_at = "2026-12-20T20:01:45Z"
@@ -91,7 +91,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "arXiv v2"
-cited_for = ["B1"]
+cited_for = ["4.3", "4.5", "5.3"]
 
 [[source]]
 id = "MOR19"
@@ -111,7 +111,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "arXiv v2, whose numbering OAI26TCD follows for the published paper"
-cited_for = ["A3"]
+cited_for = ["3.1"]
 
 [[source]]
 id = "AMB18"
@@ -122,7 +122,7 @@ venue = "Pure and Applied Mathematics Quarterly 14 (2018), no. 3-4, 515-527"
 doi = "10.4310/PAMQ.2018.v14.n3.a4"
 arxiv = "1810.06480v3"
 locator_scheme = "theorem"
-locator = "Corollary 1.2.3"
+locator = "Corollaries 1.2.2 and 1.2.3"
 url = "https://arxiv.org/abs/1810.06480v3"
 fetched_from = "https://arxiv.org/pdf/1810.06480v3"
 fetched_at = "2026-12-20T20:01:57Z"
@@ -131,7 +131,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "arXiv v3, whose numbering OAI26TCD follows for the published paper"
-cited_for = ["A3"]
+cited_for = ["3.2"]
 
 [[source]]
 id = "KAH23"
@@ -151,7 +151,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "arXiv v3 read and cited with its numbering; OAI26TCD cites the published version as Proposition 7 and Théorème 8 (p. 90), a numbering not checked here"
-cited_for = ["A3"]
+cited_for = ["3.1", "3.2", "5.2"]
 
 [[source]]
 id = "CTS09"
@@ -169,7 +169,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "arXiv v3"
-cited_for = ["A3"]
+cited_for = ["1.2"]
 
 [[source]]
 id = "TAT66"
@@ -178,7 +178,7 @@ title = "On the conjectures of Birch and Swinnerton-Dyer and a geometric analog"
 year = 1966
 venue = "Séminaire Bourbaki, vol. 9, Exposé 306 (1964-1966), 415-440"
 locator_scheme = "theorem"
-locator = "Theorem 3.1 (p. 424); Conjecture (C) of Section 4 (p. 426); Theorem 5.2 (p. 436)"
+locator = "Section 1; Theorem 3.1 (p. 424); Conjecture (C) of Section 4 (p. 426); Theorem 5.2 (p. 436)"
 url = "https://www.numdam.org/item/SB_1964-1966__9__415_0.pdf"
 fetched_from = "https://www.numdam.org/item/SB_1964-1966__9__415_0.pdf"
 fetched_at = "2026-12-20T20:02:10Z"
@@ -187,7 +187,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "Numdam scan; printed page = PDF position + 413"
-cited_for = ["S1", "B2"]
+cited_for = ["2.1", "2.2", "2.3", "4.5", "5.1"]
 
 [[source]]
 id = "MIL75"
@@ -197,7 +197,7 @@ year = 1975
 venue = "Ann. of Math. (2) 102 (1975), 517-533"
 doi = "10.2307/1971042"
 locator_scheme = "theorem"
-locator = "Conjecture (T) (p. 517); Theorem 4.1 (p. 525); Theorem 6.1 (p. 528)"
+locator = "Theorem 4.1 (p. 525); Theorem 6.1 (p. 528)"
 url = "https://www.jmilne.org/math/articles/1975a.pdf"
 fetched_from = "https://www.jmilne.org/math/articles/1975a.pdf"
 fetched_at = "2026-12-20T20:02:46Z"
@@ -206,7 +206,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "the author's scan, read through OCR; printed page = PDF position + 516; the printed theorems assume characteristic different from 2"
-cited_for = ["S1"]
+cited_for = ["2.1", "2.2", "2.3"]
 
 [[source]]
 id = "MIL86"
@@ -216,7 +216,7 @@ year = 1986
 venue = "Amer. J. Math. 108 (1986), no. 2, 297-360"
 doi = "10.2307/2374676"
 locator_scheme = "theorem"
-locator = "Lemma 9.1 (p. 349)"
+locator = "Proposition 0.3 (p. 300); Theorem 0.4 (b) (p. 301); Remark 8.7 (p. 348); Lemma 9.1 (p. 349)"
 url = "https://www.jmilne.org/math/articles/1986a.pdf"
 fetched_from = "https://www.jmilne.org/math/articles/1986a.pdf"
 fetched_at = "2026-12-20T20:04:19Z"
@@ -225,7 +225,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "the author's scan, read through OCR"
-cited_for = ["S1"]
+cited_for = ["2.1", "2.2", "2.3", "3.4"]
 
 [[source]]
 id = "MIL88"
@@ -242,7 +242,7 @@ sha256 = "11a9779ccbef86fd8f6567fca6339410ff15cfda63bbfe4698a379b66a0dbef2"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-20"
-cited_for = ["S1"]
+cited_for = ["2.2", "2.3"]
 
 [[source]]
 id = "KT03"
@@ -252,9 +252,9 @@ year = 2003
 venue = "Invent. Math. 153 (2003), 537-592"
 doi = "10.1007/s00222-003-0299-2"
 locator_scheme = "page"
-locator = "the main theorem, stated in the introduction (p. 541)"
+locator = "the main theorem of Chapter I, stated in the introduction (p. 541)"
 url = "https://doi.org/10.1007/s00222-003-0299-2"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text; the locator is the one OAI26TCD gives (p. 541)"
-cited_for = ["B3"]
+cited_for = ["5.3"]
