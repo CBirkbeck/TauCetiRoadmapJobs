@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ZeroSharpAndTheCoveringLemma~2",
+  "head": "5a1f464ed4ae493ebabb6cf1a036d003e15c7524",
+  "pr": 7262,
+  "folder": "ZeroSharpAndTheCoveringLemma",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. The four findings, eight corrections and three format notes of the previous review are repaired; one new finding (P2) in the route added to 0.2 (Skolem template over an expansion of set_c is not coherent and gives M(T, omega + X); the language must be set with the Skolem symbols). Adversarial table with computed values for the 15 sampled targets, the headline theorems and the Lean definitions; Proposition 3.11 recomputed against the definition in every case. 54 cross-roadmap citations resolved (ConstructibleUniverse and FineStructureOfL in this pull request, HanfNumbers, MeasurableCardinalsAndUltrapowers and TransitiveModelsAndAbsoluteness on main, AdmissibleSets at the head of #6756). Suggested.lean elaborates with 15 sorry warnings only; one-tactic probe closed none of the 15 theorems. Dependency check: 0 problems. Section check: two UNRESOLVED lines for AdmissibleSets §2.1, set aside (supplier is an open new-roadmap pull request named in the description). No cited source was readable (all paywalled or refused), so 0 locators were checked against a text and wording and arrangement were not compared: left to the human reviewers.",
+  "text": "2645a35d79148d48",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: `TauCetiRoadmap/ZeroSharpAndTheCoveringLemma/metadata.toml` should gain the line `core = true` after `topic = \"math.LO\"`.",
+    "where": "`core = true` in TauCetiRoadmap/ZeroSharpAndTheCoveringLemma/metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-ZeroSharpAndTheCoveringLemma~2"
+   }
+  ]
+ }
+}
