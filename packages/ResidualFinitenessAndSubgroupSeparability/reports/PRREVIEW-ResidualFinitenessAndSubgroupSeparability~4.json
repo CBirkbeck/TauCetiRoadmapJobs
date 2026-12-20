@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ResidualFinitenessAndSubgroupSeparability~4",
+  "head": "51fdd35db23f26cd586b657a513010f2c1cef1cb",
+  "pr": 7164,
+  "folder": "ResidualFinitenessAndSubgroupSeparability",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 11 changed lines since 23710fb. Checked: the three consumers added to Downstream consumers (TamenessAndTheCoveringTheorem, VirtualFibering, SurfaceSubgroupsOfHyperbolicThreeManifolds) against the sections each cites at its open head (all agree); the sections they cite (5.2, 6.2, 10.2, 1.5 with 8.2) recomputed on instances; the previous report had no finding, its format note on missing locators is carried as N01; one small correction (metadata.toml lacks core = true). Dependency check 0 problems, section check 0 findings, citation-sign check 0 problems, all automatic checks passed, Suggested.lean elaborates with sorry the only warning (37). Title and description not contradicted; nothing changed outside the folder; no source added, so none opened.",
+  "text": "4386018a4754649e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "51fdd35db23f26cd586b657a513010f2c1cef1cb",
+   "head": "51fdd35db23f26cd586b657a513010f2c1cef1cb",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the line `core = true` has to be added after `topic = \"math.GR\"` in `TauCetiRoadmap/ResidualFinitenessAndSubgroupSeparability/metadata.toml`.",
+    "where": "`core = true` in this roadmap's `metadata.toml`, a file this round may not edit",
+    "raised": "PRREVIEW-ResidualFinitenessAndSubgroupSeparability~4"
+   }
+  ]
+ }
+}
