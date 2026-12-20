@@ -32,8 +32,10 @@ The headline theorems are these.
   L-function near `1`, and if a short Weierstrass model whose L-function vanishes to order `a > 0`
   always has `a` independent rational points, then the internal rank statement holds.
 
-The roadmap proves no unconditional rank statement. Its two joint statements are taken exactly from
-the manuscript, and the only proof known of either is the manuscript's. The first contains the
+The roadmap proves no unconditional rank statement. Its two joint statements are those of the
+manuscript's formal library, each stated here under further hypotheses (the count of primes, and for
+the second also modularity and the conclusion of the first), so each follows from the library's
+unconditional form; the only proof known of either is the manuscript's. The first contains the
 Riemann hypothesis for `L(E, s)` and the inequality `rank ≤ order` for every `E`; the second contains
 `order ≤ rank`. Apart from the manuscript, both inequalities are known only in analytic rank at most
 one (Gross, Zagier and Kolyvagin), and the Riemann hypothesis for `L(E, s)` for no `E`.
@@ -177,8 +179,8 @@ series vanishes on the strip `τ < Re s < σ_a(a)`, so `F` would vanish on `U`, 
 and no such pair exists. Route of (b): `L` itself, respectively the entire extension, which is an
 admissible pair `(ℂ, G)` for (V_τ) when `τ ≥ σ_a(a)` (`LSeries.HasEntireExtension.exists_isContinuationOn_univ`).
 
-(OAI26lib, `BSD/WeakBSD.lean`, `Rat.weakBSD`: the manuscript's passage from its internal statement to
-the meromorphic statement.)
+(OAI26lib, `BSD/WeakBSD.lean`, `Rat.weakBSD`: the formal library's passage from its internal statement
+to the meromorphic statement.)
 
 **Checks.**
 
@@ -332,7 +334,9 @@ Prove:
 **Checks.**
 
 - If `rk(E)` were infinite, `frk(E) = 0` and `HM_ℚ(E)` would assert order `0` at `1`; `RI(E)` and
-  `Lower(E)` exclude an infinite rank, since they compare the cardinal itself with a natural number.
+  `Upper(E)` exclude an infinite rank, since they bound the cardinal itself above by a natural number.
+  `Lower(E)` does not: with `rk(E) = ℵ₀` every `m ≤ rk(E)` holds, so `Lower(E)` is true whatever the
+  L-function, while `Upper(E)` and `RI(E)` are false.
 - 389a1, `y² + y = x³ + x² − 2x`, has an L-function of order `2` at `1`
   (EllipticCurvePeriodsAndModularParametrizations, worked example `389.a1`). `Upper` alone allows
   `rk = 0`; `Lower` at `m = 2` asks for two independent points, and `(−1, 1)` and `(0, 0)` are such.
@@ -346,10 +350,12 @@ Prove:
 
 Prove:
 
-- **(a)** For every number field `K` and `W : WeierstrassCurve K`, `HM_K(W)` implies the weak
-  assertion of EllipticCurvePeriodsAndModularParametrizations §3.7 for `W`: every continuation in the
-  sense of §3.3 there has analytic rank (§3.4 there) equal to `frk(W)`. Route: 1.2 (a) at `τ = 3/2`
-  and `z₀ = 1`.
+- **(a)** For every number field `K` and every `W : WeierstrassCurve K` with `[W.IsElliptic]` (the
+  base of EllipticCurvePeriodsAndModularParametrizations Layer 3), `HM_K(W)` implies the weak
+  assertion of §3.7 there for `W`: every continuation in the sense of §3.3 there has analytic rank
+  (§3.4 there) equal to `frk(W)`. Route: 1.2 (a) at `τ = 3/2` and `z₀ = 1`, which needs no
+  ellipticity; for a singular `W` its conclusion is the clause (V_τ) of 1.2 at `τ = 3/2`, `z₀ = 1`,
+  `n = frk(W)`.
 - **(b)** For every elliptic `E` over `ℚ`, `HM_ℚ(E)` implies `WeierstrassCurve.WeakBirchSwinnertonDyer E`
   (Tau Ceti, the statement of EllipticCurves §7.3). Route: 1.2 (a) at `z₀ = 1`; no further input.
 - **(c)** Conversely, for every elliptic `E` over `ℚ`, `WeierstrassCurve.WeakBirchSwinnertonDyer E`
@@ -390,11 +396,12 @@ EllipticCurves Layer 6 and EllipticCurves §7.3; EllipticCurveModularity Layer R
 2.1 needs EllipticCurveModularity Layers R29.4 and R29.6 and EllipticCurvePeriodsAndModularParametrizations
 §3.2. 2.2 needs 2.1, EllipticCurvePeriodsAndModularParametrizations §§3.2 and 3.3 and EllipticCurveModularity
 Layer R29.6. 2.3 needs 1.1 and 2.2. 2.4 needs 1.1, 1.2, 2.2, 2.3, EllipticCurvePeriodsAndModularParametrizations
-§§3.3, 3.4 and 3.7, EllipticCurves Layer 6 and EllipticCurves §7.3.
+§§3.3, 3.4 and 3.7, EllipticCurves Layer 6, EllipticCurves §7.3 and EllipticCurveModularity
+Layer R29.6.
 
 ## Layer 3: modularity in coefficient form
 
-The manuscript's form of modularity, which names no newform: a cusp form on `Γ₀(N)` with the
+The formal library's form of modularity, which names no newform: a cusp form on `Γ₀(N)` with the
 Dirichlet coefficients of `E`, with the traces, the bad primes and the Fricke sign it needs, and its
 derivation from the modularity of EllipticCurveModularity.
 
@@ -503,8 +510,8 @@ EllipticCurves Layer 3.
 
 For real `σ`, let `P(σ)` be the statement: there is `C > 0` with
 `abs(θ(y) − y) ≤ C·y^σ·(1 + log y)²` for every `y ≥ 1`. Equivalently, with `x = log y`,
-`abs(θ(e^x) − e^x) ≤ C·e^(σx)·(1 + x)²` for every `x ≥ 0`, which at `σ = 1/2` is the manuscript's
-form. Prove:
+`abs(θ(e^x) − e^x) ≤ C·e^(σx)·(1 + x)²` for every `x ≥ 0`, which at `σ = 1/2` is the form of the
+manuscript's formal library. Prove:
 
 - **(a)** For `1/2 ≤ σ < 1`, if `riemannZeta` is zero-free right of `σ` (`TauCeti.ZeroFreeRightOf`,
   RiemannHypothesisStatementsAndConsequences §9.2), then `P(σ)`. Route:
@@ -636,7 +643,7 @@ formal library assembles the three clauses; no other proof is known.
   Zagier and Kolyvagin (ArithmeticStatisticsPartVI, *Heegner logarithm and low rank*): for 11a1 it reads
   `0 ≤ 0`, for 37a1 `1 ≤ 1`. The zero-free clause is open for every single curve.
 
-*Needs:* §§2.2, 4.1 and 5.1.
+*Needs:* §§2.2, 4.1, 5.1 and 5.2.
 
 ### 5.4 The short-model joint statement
 
@@ -646,8 +653,9 @@ the arithmetic joint statement for every elliptic curve over `ℚ`, and `P(1/2)`
 carried to `W_(A,B)` and has an L-function `L` with `ord(L, 1) = a`, then `W_(A,B)(ℚ)` contains `a`
 independent points.
 
-It is a joint statement: the manuscript asserts it (Theorem 1.3, p. 2, through its criterion for
-extracting points, Theorem 15.1, p. 873), and no other proof is known.
+It is a joint statement: its conclusion follows from the manuscript's Theorem 1.3 (p. 2), proved
+through its criterion for extracting points (Theorem 15.1, p. 873), applied to `E` and carried to
+`W_(A,B)`; the formal library states that conclusion with no hypothesis; no other proof is known.
 
 (OAI26lib, `BSD/RADCOM/HasOrder.lean`, `HasOrder` and `LowerShort`; `BSD/RADCOM/EC/Defs.lean`,
 `Curve`; `BSD/RADCOM/Join/Part24.lean`, `Join.LowerShort`.)
@@ -669,9 +677,8 @@ extracting points, Theorem 15.1, p. 873), and no other proof is known.
 
 ### Dependencies
 
-5.1 needs 2.2. 5.2 needs 2.2, 5.1 and EllipticCurveModularity Layer R29.6. 5.3 needs 2.2, 4.1 and
-5.1.
-5.4 needs 2.2, 3.1, 4.1 and 5.3.
+5.1 needs 2.2. 5.2 needs 2.2, 5.1 and EllipticCurveModularity Layer R29.6. 5.3 needs 2.2, 4.1, 5.1
+and 5.2. 5.4 needs 2.2, 3.1, 4.1 and 5.3.
 
 ## Layer 6: the rank equality from the joint statements
 
@@ -706,7 +713,8 @@ of `W_(A,B)` is a nonzero multiple of that of `E`. The statement, with `E` itsel
 
 The finiteness of `ord(L, 1)` comes from 2.2 and not from the upper bound, so this deduction needs
 only the short-model statement: the two inequalities are proved independently, as the manuscript
-says of its own proofs (paragraph *Organization of the proof*, OAI26BSD p. 11).
+says of its own proofs (OAI26BSD p. 2, before Theorem 1.2; its paragraph *Organization of the
+proof*, p. 11, assigns them to Parts I and II).
 
 (OAI26lib, `BSD/RADCOM/ShortBridge.lean`, `reduce_short`, `independent_of_short`, `lower_of_short`;
 `BSD/RADCOM.lean`, `independent`.)
@@ -809,9 +817,9 @@ in its Part II (through Theorems 12.1, 13.6, 14.3 and 15.1, pp. 756–873); its 
 both through its own form of modularity and its own statements on the zeros of zeta functions of
 number fields. None of these is restated or relied on here. The leading coefficient and the Tate–Shafarevich group are
 EllipticCurves §§7.2–7.3 and EllipticCurvePeriodsAndModularParametrizations §§3.6–3.7. The location of
-the zeros of `L(E, s)` through sums of Frobenius traces, beyond the equivalence of 5.2, is the subject of
-another roadmap. The manuscript's applications (OAI26BSD Corollaries 16.1, 16.3, 16.5 and 16.7,
-pp. 889–891) are consumers of `RI`; its Corollary 16.9 (p. 892) is an algorithm.
+the zeros of `L(E, s)` through sums of Frobenius traces, beyond the equivalence of 5.2, is outside this
+roadmap and is stated in no roadmap. The manuscript's applications (OAI26BSD Corollaries 16.1, 16.3,
+16.5 and 16.7, pp. 889–891) are consumers of `RI`; its Corollary 16.9 (p. 892) is an algorithm.
 
 ## Exact supplier contracts
 
@@ -922,8 +930,9 @@ pp. 889–891) are consumers of `RI`; its Corollary 16.9 (p. 892) is an algorith
 
 - [OAI26BSD] OpenAI, *On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ*, OpenAI
   Math Release preprint, December 19, 2026 edition (openai/math, commit 25d68c0, `paper.pdf`); not
-  refereed. Theorem 1.1 and Section 1 (p. 1); Theorems 1.2 and 1.3, Section 1.1 (p. 2); Section 1.3
-  with its use of [36, Corollary 1.4] (p. 4); paragraph *Organization of the proof* (p. 11);
+  refereed. Theorem 1.1 and Section 1 (p. 1); Theorems 1.2 and 1.3 with the sentence before them,
+  Section 1.1 (p. 2); Section 1.3 with its use of [36, Corollary 1.4] (p. 4); paragraph *Organization
+  of the proof* (p. 11);
   Theorems 12.1 (p. 756), 13.6 (p. 796), 14.3 (p. 828) and 15.1 (p. 873); Corollaries 16.1 and 16.3
   (p. 889), 16.5 (p. 890), 16.7 (p. 891) and 16.9 (p. 892).
 - [OAI26RHE] OpenAI, *The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers*,

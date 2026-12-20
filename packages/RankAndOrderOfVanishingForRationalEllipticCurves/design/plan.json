@@ -2,7 +2,7 @@
  "roadmap": "RankAndOrderOfVanishingForRationalEllipticCurves",
  "title": "Rank and order of vanishing for rational elliptic curves",
  "parent": null,
- "summary": "The rank equality for elliptic curves over ℚ in the manuscript's meromorphic and internal forms, the exact bridge to Tau Ceti's weak BSD predicate and to EllipticCurvePeriodsAndModularParametrizations §3.7, modularity in coefficient form, a uniform prime count from a zero-free half-plane, the radial bound and two joint statements (containing the Riemann hypothesis for L(E, s) and both rank inequalities), and the deduction of the rank equality from those joint statements.",
+ "summary": "The rank equality for elliptic curves over ℚ in the meromorphic and internal forms of the manuscript and its formal library, the exact bridge to Tau Ceti's weak BSD predicate and to EllipticCurvePeriodsAndModularParametrizations §3.7, modularity in coefficient form, a uniform prime count from a zero-free half-plane, the radial bound and two joint statements (containing the Riemann hypothesis for L(E, s) and both rank inequalities), and the deduction of the rank equality from those joint statements.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -321,7 +321,7 @@
       {
        "name": "infinite rank",
        "kind": "non-example",
-       "statement": "if rk were infinite, frk = 0 and HM would assert order 0; RI and Lower exclude it"
+       "statement": "if rk were infinite, frk = 0 and HM would assert order 0; RI and Upper exclude an infinite rank (rk ≤ r ∈ ℕ fails), while Lower holds for rk = ℵ₀ whatever the L-function"
       },
       {
        "name": "389a1",
@@ -339,9 +339,9 @@
      "id": "2.4",
      "kind": "theorem",
      "name": "WeierstrassCurve.weakBirchSwinnertonDyer_iff_meromorphicRankStatement",
-     "statement": "HM_K(W) ⇒ EPMP §3.7 weak assertion for W; HM_ℚ(E) ⇒ WeierstrassCurve.WeakBirchSwinnertonDyer E with no input; conversely, with the entire continuation (ECM R29.6 via EPMP §3.3), both imply HM_ℚ(E); RI ⇒ HM, and HM ⇒ RI by Mordell–Weil; so RI, HM, ∀E WeakBSD(E), ∀E §3.7(E) are equivalent.",
+     "statement": "HM_K(W) ⇒ EPMP §3.7 weak assertion for elliptic W (for every W the route gives clause (V_τ) of 1.2 at τ = 3/2, z₀ = 1); HM_ℚ(E) ⇒ WeierstrassCurve.WeakBirchSwinnertonDyer E with no input; conversely, with the entire continuation (ECM R29.6 via EPMP §3.3), both imply HM_ℚ(E); RI ⇒ HM, and HM ⇒ RI by Mordell–Weil; so RI, HM, ∀E WeakBSD(E), ∀E §3.7(E) are equivalent.",
      "hypotheses": [
-      "K number field, W : WeierstrassCurve K",
+      "K number field, W : WeierstrassCurve K, W.IsElliptic (the base of EllipticCurvePeriodsAndModularParametrizations Layer 3)",
       "E : WeierstrassCurve ℚ, E.IsElliptic"
      ],
      "locator": {
@@ -655,6 +655,7 @@
       "target:2.2",
       "target:4.1",
       "target:5.1",
+      "target:5.2",
       "gap:uniform-prime-count"
      ],
      "api": [],
