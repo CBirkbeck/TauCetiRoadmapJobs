@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KhovanovArcAlgebras~10",
+  "head": "83291e3cb403f6a66a840b3eb51a6c37cc944d48",
+  "pr": 3776,
+  "folder": "KhovanovArcAlgebras",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 1 changed lines since 59e09e5: the change is `core = true` in metadata.toml, correct for this roadmap; no statement, section or source changed. Scope check made in full (no earlier Scope line): venues of five headline sources verified from arXiv journal references and Crossref. Seventeen supplier section ids resolved again on main and at the open heads; dependency check 0 problems; Suggested.lean elaborates with eleven sorry warnings only; the worker's thirteen unresolved-section lines set aside as false positives (branch tree lacks the supplier folders). Title and description read against the head: one small correction (EquivariantGlNLinkHomology is on main, not an open pull request). Two format notes carried over; one adversarial row computed for the circle-count statements.",
+  "text": "f49e0fd513b08098",
+  "carried": {
+   "from": "83291e3cb403f6a66a840b3eb51a6c37cc944d48",
+   "head": "3654bb4c3c2586066c77c12934d100779b86be9f",
+   "findings": 1,
+   "lines": 16,
+   "folders": [
+    "KhovanovArcAlgebras"
+   ],
+   "corrections": true,
+   "outside": true
+  }
+ }
+}
