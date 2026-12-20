@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpidersAndWebs~12",
+  "head": "d9acaebeed5446a47d7f9c72e04128e9babef16e",
+  "pr": 6755,
+  "folder": "SpidersAndWebs",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 116 changed lines since 7971f07. Checked the added sections 0.5 and 7.4 and the added reference entry: previous R01 repaired (0.5 states only the descent criterion on Pres, cites 0.3 Base change and four Mathlib declarations, opened at the pin); 7.4 coefficients recomputed from Kuperberg's q-values, square and pentagon checked by capping, basis sizes 1,0,1,1,4,10; Snyder-Spencer Definition 3.1, Proposition 3.2, Corollary 3.3, section 2.1 and Sikora-Westbury Theorem 7.2 read at their locators. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry the only warning. One small correction (0.5 pivotal hypothesis unused), two format notes; one fact for the human reviewers (unpublished preprint).",
+  "text": "fc3e1bb74cba471b",
+  "supplier_gaps": "add"
+ }
+}
