@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MobiusFunctionsOfLattices~4",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "MobiusFunctionsOfLattices",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 260 changed lines since 04537b0. The previous finding (mutual supply with GradedPosetsAndGeometricLattices) is repaired; the renamed Tau Ceti Weisner theorem opened at the pin; 9 cross-roadmap citations resolved at this head; locators read in Ardila (5), Wachs (3) and EC1 (16), covering the seeded sample; Rota 1964 not readable (paywalled); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning; outside-folder scanner hits set aside (the fingerprint record file and the pull request's own folders). Four small corrections (one in untouched text), one question for the author.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
