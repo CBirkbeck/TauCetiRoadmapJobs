@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers are the running heads (no front matter). The LaTeX source build/main.tex at the same commit (same work) was read only to convert the filing's line locators; cite the PDF's numbering."
-cited_for = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "3.1", "3.2", "Downstream consumers", "Scope and ownership", "addition to AbelianSchemesAndArithmeticModuli Layer A3", "additions to SelmerIwasawaCohomology Layer 2"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "2.4", "3.1", "3.2", "3.3", "3.4", "3.5", "Downstream consumers", "Scope and ownership"]
 
 [[source]]
 id = "OAI26lib"
