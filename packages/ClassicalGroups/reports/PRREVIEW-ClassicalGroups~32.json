@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalGroups~32",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "RepresentationTheory/ClassicalGroups",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 420 changed lines since 04537b0. Checked: the new sections 3.6 and 4.4-4.8 with their Checks, Needs lines and the two SymmetricFunctions citations (resolved on main and at the head); the 21 new Lean declarations (elaboration: 25 sorry warnings only; one-tactic probe closes none; universe repair confirmed on a scratch copy); the repairs of the earlier review's 7 small corrections and 3 format notes (all repaired but the unstated order with #3027); dependency check 0 problems, section check 0 findings; fingerprint record; the pull request's text. Of the seeded sample 4.5, 4.6 and 4.8 lie in changed text; Stanley EC2 could not be read (second-hand agreement with the Axiom files only), flagged for the human reviewers. One automatic check set aside as a false positive (the fingerprint record file outside the folders).",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
