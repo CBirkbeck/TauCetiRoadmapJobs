@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KacMoodyPartII~13",
+  "head": "97a7d62b118876fa0d5833dba90e885fee82c9fa",
+  "pr": 7243,
+  "folder": "KacMoodyPartII",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 234 changed lines since 66e1f20. Checked the changed passages (overview, Conventions, 5.2, 5.5, 5.6, 6.3, Downstream consumers, Provenance, Scope, References) and exists_integralBasis_irreducible: 19 locators of Kashiwara 1991 read in the cached text (section 6.1, sections 7.1-7.5, Theorem 7); computed instances in A2 and rank one for the A-bases, the kernel and Lusztig's characterization; both findings and the corrections of the previous review are repaired. Seeded sample: 5.2 and 6.3 fall in the change. Suggested.lean elaborates with sorry as the only warning; automatic checks all passed; depcheck 0 problems; section check 0 findings; nothing changed outside the folder. Two small corrections (the description's sentence on laurentZ; unsigned supplier ids on untouched Needs lines) and two format notes; two coordination points with KLRAlgebras and GeometricKLRAlgebras for the human reviewers.",
+  "text": "9c273749cb3cfaa6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "97a7d62b118876fa0d5833dba90e885fee82c9fa",
+   "head": "97a7d62b118876fa0d5833dba90e885fee82c9fa",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
