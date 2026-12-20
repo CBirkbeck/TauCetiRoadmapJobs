@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TamenessAndTheCoveringTheorem~5",
+  "head": "5f6722150ff9c0e57455fbaaee7fb7416959132f",
+  "pr": 7244,
+  "folder": "TamenessAndTheCoveringTheorem",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review at 5f67221. Previous review's four findings, seven corrections and two format notes all repaired. New: R01 (P2) Thurston's hyperbolization of Haken manifolds is an unowned, circular input of sections 7.2 and 7.4 (also used in 4.2 and 7.3); R02 (P2) section 1.1 re-plans ends that the pinned Tau Ceti has (TauCeti.EndComponents). Sample: 1.1, 1.4, 2.1, 3.1, 3.2, 4.1-4.4, 5.5, 7.2, 7.3, 8.2, 8.3, 9.2 checked against Calegari-Gabai (arXiv v3), Canary's survey and IHP notes, Agol 2004, Brock-Bromberg, Agol 2013; Bonahon 1986, Canary 1993 and 1996, McCullough, Meyerhoff, Souto not readable. Suggested.lean elaborates with nine sorry warnings only; one-tactic probe closes nothing; dependency check 0 problems; section check's 57 unresolved lines are open-pull-request suppliers (0 with their READMEs present); about 100 supplier citations resolved at main or the open heads.",
+  "text": "3940f9dd41c2abe8",
+  "supplier_gaps": "add"
+ }
+}
