@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CongruenceSpectralGap~28",
+  "head": "5d4d6364a1d8d155f5a4edff6ce467d26d259b61",
+  "pr": 7284,
+  "folder": "CongruenceSpectralGap",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "review of the change against main: 28 changed lines since 7bd4391. Every section id of AutomorphicLFunctionsAndLocalFactors that the 14 changed lines cite was opened at this head and compared with its use (16 sections, all exist); one Dependencies paragraph (Layer 1) cites a section the layer does not use. Dependency check and section check run: 0 problems. The worker's automatic checks and targeted build passed; Suggested.lean unchanged, not elaborated again. Sampled targets in the changed passages cite lrs95 and rs96, which are not readable: listed as not verifiable.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
