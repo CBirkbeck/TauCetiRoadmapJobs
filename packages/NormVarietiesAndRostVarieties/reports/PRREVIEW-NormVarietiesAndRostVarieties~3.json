@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormVarietiesAndRostVarieties~3",
+  "head": "839970f65e93ab5dd4a5de4aa5e7f4a4bdfb2673",
+  "pr": 7211,
+  "folder": "NormVarietiesAndRostVarieties",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 32 changed lines since fd86bec. Checked: the repairs of R01 (normality in the field of constants statement of 0.4, and the new negative-control Check, recomputed), R02 (the sign (-1)^n of the reduction of mu in 1.4, against NormResidueIsomorphism 3.2 and 6.4 at this head), R03 (flatness of the addition map in 4.3 for Y smooth) and C02 (pull-back wording in 2.2, the one sampled section the change touches); all repaired, no new problem. C01 is deferred (D02); D01 and D02 stand. 27 supplier citations of the four changed sections resolved. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean (unchanged) elaborates with sorry warnings only. Pull request text agrees with the head. One question for the author carried over. HW was not reopened this round.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "This roadmap and NormResidueIsomorphism supply each other, with a cycle between their layers; this roadmap and MotivicSteenrodOperations also cite each other.",
+    "where": "NormResidueIsomorphism, a new section after §6.4 receiving §1.4 and the §5.4 induction",
+    "raised": "PRREVIEW-NormVarietiesAndRostVarieties~1"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: `TauCetiRoadmap/NormVarietiesAndRostVarieties/metadata.toml` needs the line `core = true` after `topic = \"math.KT\"`.",
+    "where": "this roadmap's `metadata.toml`, a file this round may not edit",
+    "raised": "PRREVIEW-NormVarietiesAndRostVarieties~2"
+   }
+  ],
+  "text": "c83062ca66e20379",
+  "supplier_gaps": "add"
+ }
+}
