@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TableauEnumeration~1",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "TableauEnumeration",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Scope passes (mainstream combinatorics). All ten sampled sections recomputed: pairs of descent sets n<=5, descent symmetry and finite principal specialization on all skew shapes up to 4-5 cells, Narayana n<=5, rectification count for every target up to 5 cells, intertwining numbers against both bijection counts and the pair count on 3590 pairs of skew shapes, BZ pattern counts and the explicit map on 887 triples (r<=3) and 150 (r=4); every Check holds. Sources read: Adin-Roichman (arXiv), van Leeuwen (arXiv), Pak-Vallejo (arXiv); EC2 and the other books and journal articles not readable. Findings: the transposition rule for descents is a target here and in SymmetricFunctions 2.6 (R01); the headline s_mu p_alpha expansion is statable at the pins and absent, with a wrong docstring reason (R02). Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates; one-tactic probe closed none of 20 theorems; 20 cross-roadmap citations resolved at this head.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
