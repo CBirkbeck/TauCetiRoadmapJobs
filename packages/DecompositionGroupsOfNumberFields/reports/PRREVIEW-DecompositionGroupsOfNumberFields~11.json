@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecompositionGroupsOfNumberFields~11",
+  "head": "ae39318041011a17f905a4a2775846f67b5b51a7",
+  "pr": 6839,
+  "folder": "DecompositionGroupsOfNumberFields",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 7 changed lines since 54e744d: the Check sentence of 4.2 (pages 422-423 of NSW VII §5, clause citing the errata) and the new reference entry [NSW errata] were checked against the errata file fetched from the URL given (entry 'p. 422-423 (noticed by S. Ishii)' present in both of its lists and saying what the README reports). No section, target, supplier or Lean declaration changed. Previous report had no finding; its C01 (uniqueness clause of existsUnique_le_stabilizer) and N01 (psi, W, V unexplained) are carried, non-blocking. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry the only warning; title and description not contradicted; merges with main cleanly. Not verifiable: NSW text, Hoshi-Nishio 2022 Lemma 2.4.",
+  "text": "cb33fb2360640935",
+  "supplier_gaps": "add"
+ }
+}
