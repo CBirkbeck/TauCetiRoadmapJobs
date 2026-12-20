@@ -32,7 +32,8 @@
       "tauceti:TauCeti.isOpen_range_absoluteGaloisGroupExtend",
       "tauceti:TauCeti.index_range_absoluteGaloisGroupExtend",
       "tauceti:TauCeti.ContinuousCohomology.index_nsmul_eq_zero_of_res_eq_zero",
-      "tauceti:TauCeti.GroupScheme.baseChangePointMulEquiv",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.baseChangePointMulEquiv",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.baseChangePointMulEquiv_naturality_left",
       "mathlib:Field.absoluteGaloisGroup.map",
       "mathlib:ContinuousCohomology.map"
      ],
@@ -530,7 +531,7 @@
    "neededBy": [
     "3.2"
    ],
-   "detail": "Sel_{p^∞}(A/K) as the direct limit; exactness and naturality of 0 → A(K) ⊗ ℚ_p/ℤ_p → Sel_{p^∞} → Ш[p^∞] → 0; identification with ker(H¹(K, A[p^∞]) → ∏_v H¹(K_v, A)); D = A(K) ⊗ ℚ_p/ℤ_p ≅ (ℚ_p/ℤ_p)^r with r its corank (D[p] a quotient of A(K)/p ⊂ Sel_p, finite by §2.12a, and finiteCotype_primaryDecomposition); splitting, structure (ℚ_p/ℤ_p)^{r+s} ⊕ F and corank r + s; exact sequence of Tate modules with T_p D; finite Ш[p^∞] ⇔ corank = r ⇔ divisible part = image of D, then T_p Sel ≅ T_p D and V_p Sel ≅ V_p D. No Mordell–Weil theorem: the consumer identifies D, T_p D and V_p D through the rank of A(K). The abelian analogue of §2.12.",
+   "detail": "Sel_{p^∞}(A/K) as the direct limit; exactness of 0 → A(K) ⊗ ℚ_p/ℤ_p → Sel_{p^∞} → Ш[p^∞] → 0, naturality in isogenies (§2.12a) and compatibility with restriction to finite extensions; identification with ker(H¹(K, A[p^∞]) → ∏_v H¹(K_v, A)); D = A(K) ⊗ ℚ_p/ℤ_p ≅ (ℚ_p/ℤ_p)^r with r its corank (D[p] a quotient of A(K)/p ⊂ Sel_p, finite by §2.12a, and finiteCotype_primaryDecomposition); splitting, structure (ℚ_p/ℤ_p)^{r+s} ⊕ F and corank r + s; exact sequence of Tate modules with T_p D; finite Ш[p^∞] ⇔ corank = r ⇔ divisible part = image of D, then T_p Sel ≅ T_p D and V_p Sel ≅ V_p D. No Mordell–Weil theorem: the consumer identifies D, T_p D and V_p D through the rank of A(K). The abelian analogue of §2.12.",
    "needs": "The p^∞ Selmer group of an abelian variety over a number field with its unconditional exact sequence, structure and corank, and the consequences of finite Ш[p^∞].",
    "supplier": "SelmerIwasawaCohomology",
    "section": "Layer 2: Selmer structures and complexes (a new section at its end, after §2.28)"
