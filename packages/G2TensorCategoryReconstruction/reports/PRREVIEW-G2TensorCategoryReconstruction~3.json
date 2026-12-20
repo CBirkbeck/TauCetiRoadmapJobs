@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-G2TensorCategoryReconstruction~3",
+  "head": "17247a90ed3857cbc5b91a6b92e96ea47cbe43f4",
+  "pr": 6762,
+  "folder": "G2TensorCategoryReconstruction",
+  "date": "2026-12-20",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review. Both findings and all eight minor remarks of the previous review are repaired. All 15 sampled sections checked: 46 locators in Martirosyan-Wenzl (arXiv v1 and v3), the path-rigidity paper, the B4 paper, Kuperberg, Ostrik, Tuba-Wenzl with erratum, Rowell and DGNO. The G2 fusion rings of levels -5..30 were recomputed by Kac-Walton with their automorphism groups; S and T matrices compared under each automorphism. 24 supplier citations resolved on main and at the open heads of the two declared suppliers. Dependency check 0 problems; section check has 19 unresolved lines, all citations of the two open supplier roadmaps, set aside; Suggested.lean elaborates with sorry the only warning; one-tactic probe run. Findings: section 5.2 'no other level has an automorphism' unsupported for 3 not dividing k+12; section 4.1 re-plans PresentationsOfMonoidalCategories (F-symbol model, extraction, braidings); section 4.3 presents the BMW algebra that the open BMWAlgebras roadmap presents.",
+  "text": "b240cc803ae71685",
+  "supplier_gaps": "add"
+ }
+}
