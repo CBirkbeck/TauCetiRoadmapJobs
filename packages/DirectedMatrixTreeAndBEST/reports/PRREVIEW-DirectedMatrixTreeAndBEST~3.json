@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DirectedMatrixTreeAndBEST~3",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "DirectedMatrixTreeAndBEST",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "incremental re-review of 143 changed lines since abb8baf: the previous review's C01-C03 and N01 are repaired, C04 (untouched text) is carried as a small correction; the four new locators into Stanley's draft (Lemma 9.9, Corollaries 9.10(a), 10.5, 10.11) read at the text; the four new Lean statements recomputed by brute force (25 random weights n=1..5, four balanced examples, de Bruijn counts for ten (k,n)) and compared with the README; Suggested.lean elaborates with sorry warnings only; one-tactic probe closes none of the four; dependency check 0 problems, section check 0 findings; fingerprint record present for this roadmap; pinned Tau Ceti read for duplication (it proves five older statements, none of the new ones); Enumerative Combinatorics vol. 2 not readable.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
