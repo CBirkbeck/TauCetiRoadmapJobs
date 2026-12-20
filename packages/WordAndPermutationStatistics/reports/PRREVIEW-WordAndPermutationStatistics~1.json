@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WordAndPermutationStatistics~1",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "WordAndPermutationStatistics",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. All fifteen sampled targets (1.1-1.5, 2.1-2.5, 3.1, 4.1-4.4) and every Check recomputed by brute force (permutations to n = 7, multiset words to length 7), the Foata step transcribed from the Lean body. EC1 locators read in the author's version; Stanley's survey, Foata-Schutzenberger and Bergeron-Flajolet-Salvy read; seven second-source locators and three papers not readable. 43 pinned declarations opened; 10 supplier citations resolved. Dependency, section and citation-sign checks report no problem; one-tactic probe closes none of the 41 theorems. Two small corrections, three format notes; one reuse question for the human reviewers.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
