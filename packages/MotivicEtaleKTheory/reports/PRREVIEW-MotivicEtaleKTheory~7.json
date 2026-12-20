@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MotivicEtaleKTheory~7",
+  "head": "ef89d56ca2ca085804295331b50bf406d6699b87",
+  "pr": 7211,
+  "folder": "MotivicEtaleKTheory",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 3 changed lines since 30b2650: the rewritten ownership sentence of Scope and ownership checked against KTheoryFiniteLocalFields §§3.0a, 3.0b and NormResidueIsomorphism §§7.3, 7.4 at this head (the previous C01 and C02 are applied, C03 is thereby settled); metadata.toml core = true agrees with main; description read against the head; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no output; automatic checks all passed; no change outside the pull request's own folders. One small correction (inherited DifferentialGeometry inputs with no owner) and one format note (line-number locators) carried on untouched text.",
+  "text": "7a082f41addb9b39",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ef89d56ca2ca085804295331b50bf406d6699b87",
+   "head": "32a17b5e5a3d546a55948ea86f8ad843d9035fd8",
+   "findings": 1,
+   "lines": 49,
+   "folders": [
+    "MotivicEtaleKTheory"
+   ],
+   "corrections": true
+  }
+ }
+}
