@@ -72,3 +72,227 @@ status = "certified"
 accessed = "2026-12-19"
 version_note = "arXiv v4"
 cited_for = ["6.6"]
+
+[[source]]
+id = "Roller98"
+authors = "Martin Roller"
+title = "Poc Sets, Median Algebras and Group Actions"
+year = 2016
+arxiv = "1607.07747v1"
+locator_scheme = "theorem"
+locator = "Theorem 11.9"
+url = "https://arxiv.org/abs/1607.07747v1"
+fetched_from = "https://arxiv.org/pdf/1607.07747v1"
+fetched_at = "2026-12-20T02:32:13Z"
+sha256 = "c6f660e6e8c1ef3774517bb9a1edcc7043cf901cc7b0ce30375a9ff607e81026"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v1"
+cited_for = ["0.7"]
+
+[[source]]
+id = "HW14"
+authors = "G. Christopher Hruska, Daniel T. Wise"
+title = "Finiteness properties of cubulated groups"
+year = 2012
+venue = "Compositio Math. 150 (2014) 453-506"
+doi = "10.1112/S0010437X13007112"
+arxiv = "1209.1074v3"
+locator_scheme = "theorem"
+locator = "Theorem 5.5"
+url = "https://arxiv.org/abs/1209.1074v3"
+fetched_from = "https://arxiv.org/pdf/1209.1074v3"
+fetched_at = "2026-12-20T02:32:18Z"
+sha256 = "a52924e725ea4c91dff7ea76fb6526c1962ccb73a2876914bac79033a7690bfb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["0.8", "8.1"]
+
+[[source]]
+id = "Hag07"
+authors = "Frédéric Haglund"
+title = "Isometries of CAT(0) cube complexes are semi-simple"
+year = 2007
+arxiv = "0705.3386v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.4"
+url = "https://arxiv.org/abs/0705.3386v1"
+fetched_from = "https://arxiv.org/pdf/0705.3386v1"
+fetched_at = "2026-12-20T02:32:23Z"
+sha256 = "c5e16948f2ff64d5a12b98d26da77ee90cc0c955a72949a9399a5173be7b3807"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v1"
+cited_for = ["0.7", "8.6"]
+
+[[source]]
+id = "Lea13"
+authors = "Ian J. Leary"
+title = "A metric Kan-Thurston theorem"
+year = 2010
+doi = "10.1112/jtopol/jts035"
+arxiv = "1009.1540v3"
+locator_scheme = "theorem"
+locator = "Theorem C.9"
+url = "https://arxiv.org/abs/1009.1540v3"
+fetched_from = "https://arxiv.org/pdf/1009.1540v3"
+fetched_at = "2026-12-20T02:32:29Z"
+sha256 = "191d26ad35386fbdf2ec1f418f676d99543e5c757b70a451443d9f12d66caff2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["0.10"]
+
+[[source]]
+id = "Osi06"
+authors = "D. V. Osin"
+title = "Relatively hyperbolic groups: Intrinsic geometry, algebraic properties, and algorithmic problems"
+year = 2004
+venue = "Memoirs AMS, 179 (2006), no. 843"
+arxiv = "math/0404040v2"
+locator_scheme = "theorem"
+locator = "Proposition 4.10"
+url = "https://arxiv.org/abs/math/0404040v2"
+fetched_from = "https://arxiv.org/pdf/math/0404040v2"
+fetched_at = "2026-12-20T02:32:38Z"
+sha256 = "8dc9362f7773eb038a9e4b1a9539987210cf570f95eae54e4fa311624963414a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v2"
+cited_for = ["0.5"]
+
+[[source]]
+id = "Hru10"
+authors = "G. Christopher Hruska"
+title = "Relative hyperbolicity and relative quasiconvexity for countable groups"
+year = 2008
+venue = "Algebr. Geom. Topol. 10 (2010) 1807-1856"
+doi = "10.2140/agt.2010.10.1807"
+arxiv = "0801.4596v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.5"
+url = "https://arxiv.org/abs/0801.4596v3"
+fetched_from = "https://arxiv.org/pdf/0801.4596v3"
+fetched_at = "2026-12-20T02:32:41Z"
+sha256 = "ec16243138eb048e205a58a8f26f35eb74149ca7f459605094b49d55989bff57"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["0.5"]
+
+[[source]]
+id = "AFW15"
+authors = "Matthias Aschenbrenner, Stefan Friedl, Henry Wilton"
+title = "3-manifold groups"
+year = 2012
+arxiv = "1205.0202v3"
+locator_scheme = "theorem"
+locator = "(C.25)"
+url = "https://arxiv.org/abs/1205.0202v3"
+fetched_from = "https://arxiv.org/pdf/1205.0202v3"
+fetched_at = "2026-12-20T02:32:50Z"
+sha256 = "1981425b67e661826ce6552464044381279a945807dcb33119d3a18a03dd728e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["0.4"]
+
+[[source]]
+id = "Min06"
+authors = "Ashot Minasyan"
+title = "Separable Subsets of GFERF Negatively Curved Groups"
+year = 2005
+venue = "J. of Algebra 304 (2006), No. 2, pp. 1090-1100"
+arxiv = "math/0502101v2"
+locator_scheme = "theorem"
+locator = "Corollary 2.7"
+url = "https://arxiv.org/abs/math/0502101v2"
+fetched_from = "https://arxiv.org/pdf/math/0502101v2"
+fetched_at = "2026-12-20T02:32:53Z"
+sha256 = "ee1752d47cd52d1de0131ae1546ab0ada8acedbec27d3e586627dfaa3d16c153"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v2"
+cited_for = ["0.9", "7.6"]
+
+[[source]]
+id = "GdlH90"
+authors = "Étienne Ghys, Pierre de la Harpe"
+title = "Sur les Groupes Hyperboliques d’après Mikhael Gromov"
+year = 1990
+venue = "Progress in Mathematics"
+doi = "10.1007/978-1-4684-9167-8"
+locator_scheme = "theorem"
+locator = "Chapitre 8, Corollaire 36"
+url = "https://doi.org/10.1007/978-1-4684-9167-8"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["0.1"]
+
+[[source]]
+id = "Weh73"
+authors = "B. A. F. Wehrfritz"
+title = "Infinite Linear Groups"
+year = 1973
+doi = "10.1007/978-3-642-87081-1"
+locator_scheme = "theorem"
+locator = "Theorem 4.3"
+url = "https://doi.org/10.1007/978-3-642-87081-1"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["0.4"]
+
+[[source]]
+id = "Hag08"
+authors = "Frédéric Haglund"
+title = "Finite index subgroups of graph products"
+year = 2008
+venue = "Geometriae Dedicata 135"
+doi = "10.1007/s10711-008-9270-0"
+locator_scheme = "theorem"
+locator = "Theorem H"
+url = "https://doi.org/10.1007/s10711-008-9270-0"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["0.7"]
+
+[[source]]
+id = "BH99"
+authors = "Martin R. Bridson, André Haefliger"
+title = "Metric Spaces of Non-Positive Curvature"
+year = 1999
+venue = "Grundlehren der mathematischen Wissenschaften"
+doi = "10.1007/978-3-662-12494-9"
+locator_scheme = "theorem"
+locator = "Proposition I.8.19"
+url = "https://doi.org/10.1007/978-3-662-12494-9"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["0.1", "0.2", "0.10"]
+
+[[source]]
+id = "Ser80"
+authors = "Jean-Pierre Serre"
+title = "Trees"
+year = 1980
+doi = "10.1007/978-3-642-61856-7"
+locator_scheme = "section"
+locator = "II.2.6, Proposition 11"
+url = "https://doi.org/10.1007/978-3-642-61856-7"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["0.4"]

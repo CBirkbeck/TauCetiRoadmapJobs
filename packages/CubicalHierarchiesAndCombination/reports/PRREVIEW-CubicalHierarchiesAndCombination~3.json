@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CubicalHierarchiesAndCombination~3",
+  "head": "a1cb8e47272f42caa13c7e26b132bc0755f9d7a3",
+  "pr": 7241,
+  "folder": "CubicalHierarchiesAndCombination",
+  "date": "2026-12-20",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01-R02, C01-C09, N01-N02 all repaired (Mathlib pull-request numbers remain in three copied docstrings). Scope check passed (mainstream mathematics). Seeded sample: 1.3, 1.4, 3.2, 4.1, 5.1, 6.6, 9.2 checked against AGM (arXiv v2), Bigdely-Wise (arXiv v1) and Martinez-Pedroza (arXiv v4), 33 locators read; 7.1, 7.2, 7.3, 7.5, 7.6, 8.1, 8.2, 8.10 rest on Haglund-Wise 2012 and Hsu-Wise 2015, not legally readable (their Checks and roadmap-own arguments were recomputed). New findings: a false clause in the route of 5.3 (finite peripheral members), the Summary's free-group amalgam statement without finite generation, and ninety Needs citations to roadmaps not on main. All 123 distinct cross-roadmap section citations exist at main or the open heads; 34 copied definitions compared with their owners (one differs in form). Suggested.lean elaborates with 21 sorry warnings only; one-tactic probe closes none; dependency check 0 problems; section check 90 lines, all unresolved citations of five open-pull-request roadmaps, raised as R03 and not set aside.",
+  "text": "c4655db384337600",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: `TauCetiRoadmap/CubicalHierarchiesAndCombination/metadata.toml` should gain the line `core = true` after `topic = \"math.GR\"`, as main's README asks of core-area roadmaps (main README line 1500).",
+    "where": "`core = true` in metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-CubicalHierarchiesAndCombination~3"
+   }
+  ]
+ }
+}
