@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RelativelyHyperbolicGroupsAndDehnFilling~4",
+  "head": "c74a4d44d512ddcdfe46e9bb5b6d8f1d649d118e",
+  "pr": 7204,
+  "folder": "RelativelyHyperbolicGroupsAndDehnFilling",
+  "date": "2026-12-20",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "Full re-review after a 153-line change (new 6.4, rewritten 12.1, edits to 12.2-12.3). Previous R01 (6.2 without finite generation) not repaired; previous R02 partly repaired (12.1 defines the peripheral subcomplexes; 12.3's criterion still names another complex; 12.2 drops the proper-action hypothesis of HW14 Cor 8.4, counterexample F(a,b) with one b-edge wall). Sample: 1.2, 3.1, 7.3, 7.4, 12.1, 12.2, 12.4 and the new 6.4 opened in the cached arXiv texts this round (about 45 locators in 9 sources, plus Bowditch's own copy for Bow12); 4.2, 6.1, 6.3, 9.2, 9.3, 10.2, 11.1 unchanged since the previous round's check. Dependency check 0 problems; section check 24 UNRESOLVED lines, all for the two open suppliers GromovHyperbolicGroups and ResidualFinitenessAndSubgroupSeparability (set aside); citation-sign check 0 problems; Suggested.lean elaborates with 20 sorry warnings and is unchanged since the previous round's signature comparison and one-tactic probe. Supplier sections resolved at the present heads of the four open suppliers.",
+  "text": "420e7c7fc45eea44",
+  "supplier_gaps": "add"
+ }
+}
