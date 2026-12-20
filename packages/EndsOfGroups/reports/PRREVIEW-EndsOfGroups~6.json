@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EndsOfGroups~6",
+  "head": "a35c89e8a6e0dd3f0113fe2b91063cccdb788e08",
+  "pr": 6803,
+  "folder": "EndsOfGroups",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 128 changed lines since 83f7df7. Previous findings: R01 (ends by components and the number of ends of a group are owned by CoarseGeometryOfGroupsDictionary §1.5 on main) not repaired and written again as R01 (P2); R02 repaired (all quasi-isometry and Cayley-graph inputs now cite CoarseGeometryOfGroupsDictionary §§1.2, 1.4, with QuasiIsometries §5.2 the one open supplier); C01–C05 repaired. Changed passages: the constants of the new translation between graph quasi-isometries and the Dictionary's (L, C) form recomputed in both directions; 12 cross-roadmap citations of the changed needs lines resolved on main or at the open head of QuasiIsometries; Tau Ceti fintypeNeighborSetMulCayley and Mathlib nonempty_ends_of_infinite opened at the pin. Dependency check: 0 problems. Section check: 9 UNRESOLVED on the branch, 8 of them citations of a roadmap on main that the branch predates (they resolve in main's tree) and one the declared open supplier; set aside. Elaboration: 17 sorry warnings only; the Lean change is docstrings only. One small correction (the description's sentence on the section check). No source text could be read legally; scope line carried from the previous report.",
+  "text": "2755ee9ba018c60e",
+  "supplier_gaps": "add"
+ }
+}
