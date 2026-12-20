@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PartitionProductsAndShapes~1",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "PartitionProductsAndShapes",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. Scope passes (EC1, CUP 2012; Pak 2006; Stanley 1989). Seeded sample of ten sections checked against EC1 (author's version) and Pak's preprint; Stanley 1989 read; EC2, Andrews, Macdonald, Aigner, Stanley 1988, Fomin, Auluck, Wright not readable. Every identity and Check recomputed, by enumeration up to n = 12 (d, v, u, sieve, Gamma fibres, Durfee series, cover pairs, boundary words, Euler's recurrence). Suggested.lean elaborates with sorry only; eleven one-tactic probes. Dependency and section checks clean; one scanner hit on TeX inside a multi-line code span set aside. One finding: the covers of Young's lattice and the addable/corner count of 4.1 are also proved in the open DifferentialPosets 4.2 with no citation either way.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
