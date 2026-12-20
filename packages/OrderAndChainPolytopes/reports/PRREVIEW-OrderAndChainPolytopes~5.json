@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrderAndChainPolytopes~5",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "OrderAndChainPolytopes",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 39 changed lines since 04537b0. Checked: the changed passages (opening paragraph, Conventions, 2.1 and its Needs line, ownership) against LabelledPosetsAndRankSelection §§1.1-1.2, 2.2 and SymmetricFunctions §§5.1-5.3 at this head; the descent-series identity recomputed on the 2-chain, the 2-antichain and the empty poset; seeded sample where it falls in the change (2.1: Stanley 1986 Theorem 4.1 p. 15 and Gessel (2.1)-(2.3) read in the text); record against the merge base (no layer or section removed); 8 fingerprint entries, editorial holds; dependency, section and citation-sign checks 0 problems; all automatic checks passed; Suggested.lean elaborates with nine sorry warnings only.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
