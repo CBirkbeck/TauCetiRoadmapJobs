@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PolynomialPartitioningAndIncidences~3",
+  "head": "4cd81a70b1add1d29f73bae7dd800a5cc8420457",
+  "pr": 7280,
+  "folder": "PolynomialPartitioningAndIncidences",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 15 changed lines since 7bd4391. Folder unchanged since the previous review's head. Checked the changed §2.4 remark and the two changed scope passages against Tau Ceti's LineRestriction lemmas at the pin, Kaplan–Matoušek–Sharir Lemmas 2.1 and 2.2 (sampled §2.4), and LinesOnSurfacesInThreeSpace §§1.1–1.2 and DistinctDistances at this head; adversarial table of six rows with values; depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with 12 sorry warnings only; automatic checks all passed. One small correction (description omits the retired §2.4 target), one format note.",
+  "text": "7f959ee61085246d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4cd81a70b1add1d29f73bae7dd800a5cc8420457",
+   "head": "4cd81a70b1add1d29f73bae7dd800a5cc8420457",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
