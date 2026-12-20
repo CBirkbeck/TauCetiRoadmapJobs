@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BellPolynomialsAndRiordanArrays~5",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "BellPolynomialsAndRiordanArrays",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 47 changed lines since 04537b0. Checked: the new target of 4.2 (maps with given fibre sizes) by brute force for all profiles with n <= 6, m <= 4 (150 cases, 0 mismatches), its Checks, both hypotheses with separating instances, its Lean statement against the README and against fibreSizes of StirlingLahAndBellNumbers 3.5, the supplier citation StirlingLahAndBellNumbers 3.6 at this head, Mathlib declarations at the pin, duplication, merge base against head (no layer or heading removed). Dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 30 sorry warnings and no error; one-tactic probe does not close the new theorem. Seeded sample: no sampled section is changed. Not verifiable: Charalambides pp. 340-343 (flagged unverified by the README, no open copy). Two automatic checks set aside as false positives (primed Mathlib names; the fingerprint record file).",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
