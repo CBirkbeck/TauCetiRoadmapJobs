@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CharacteristicSubmanifoldsOfThreeManifolds~3",
+  "head": "692f9b0dfc94395e8446bad08f8d216a8d7da9c8",
+  "pr": 7202,
+  "folder": "CharacteristicSubmanifoldsOfThreeManifolds",
+  "date": "2026-12-20",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings R01, R02, R04, C01-C03, N01-N03 repaired; R03 partly (centralizer theorem statable, probe elaborates). New: relative acylindricity defined by parallelism into S (P1), false homotopy clause in 6.3 on a Sol bundle (P2), 18 needs citing two roadmaps not on main (P2). Sample of 15 sections checked; 17 source locators read (Hatcher, Myers99, CFW10, AFW15, NS97, Agol13); paywalled sources listed as not verifiable. Dependency check 0 problems; section check 18 unresolved lines (R03); Suggested.lean elaborates with sorry only; one-tactic probe closes nothing; all cross-roadmap citations resolved on main or at open heads.",
+  "text": "c4413b30f381fcac",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: add `core = true` after `topic = \"math.GT\"` in the roadmap's `metadata.toml`; this round may edit only `README.md` and `Suggested.lean`.",
+    "where": "`core = true` in TauCetiRoadmap/CharacteristicSubmanifoldsOfThreeManifolds/metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-CharacteristicSubmanifoldsOfThreeManifolds~3"
+   }
+  ]
+ }
+}
