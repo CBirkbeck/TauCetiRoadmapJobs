@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicWeakFactorizationSystems~2",
+  "head": "46c53db408024c2e3ce69afe72452d87c0c7bc17",
+  "pr": 6357,
+  "folder": "AlgebraicWeakFactorizationSystems",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full re-review. The five findings of the previous review are repaired. Sample: sections 2.2, 2.3, 2.4, 3.1, 3.2, 4.1, 4.2, 4.3, 4.4, 5.1, 5.3, 6.2, 6.4, 7.1, 7.3 and the headline statements read against Bourke-Garner (arXiv v3) at their locators; Garner Prop 3.8, Thm 4.4 and Riehl Lemma 6.9, Thm 6.22 located. Adversarial table with computed values; 14 cross-roadmap section ids resolved on main; library names opened at the pins. Suggested.lean (docstring only) elaborates with no output; dependency check 0 problems; section check unavailable in this checkout; no change outside the folder. The missing-import check was set aside as a false positive for a file with no declaration. Scope: mainstream mathematics.",
+  "text": "db691a1fc89654d5",
+  "supplier_gaps": "add"
+ }
+}
