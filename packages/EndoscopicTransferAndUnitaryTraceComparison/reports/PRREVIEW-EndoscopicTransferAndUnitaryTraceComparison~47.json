@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EndoscopicTransferAndUnitaryTraceComparison~47",
+  "head": "0aacbae9261605945c9570e84168100d1eae8e2a",
+  "pr": 7284,
+  "folder": "EndoscopicTransferAndUnitaryTraceComparison",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 6,
+  "format_notes": 0,
+  "notes": "review of the change against main: 30 changed lines since 7bd4391. Checked: all 15 changed lines (citations of AutomorphicLFunctionsAndLocalFactors narrowed from layers to sections); 22 cited sections resolved and read at this head; the repository's section reader run on every changed Needs and Dependencies line (the Needs line of 11.6 yields only AL.4.2.5); Dependencies lines compared with their sections' Needs lines; record comparison (15 layers kept, nothing removed); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates (no declarations). No seeded sample target lies in changed or affected text. Automatic checks all passed; none set aside.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
