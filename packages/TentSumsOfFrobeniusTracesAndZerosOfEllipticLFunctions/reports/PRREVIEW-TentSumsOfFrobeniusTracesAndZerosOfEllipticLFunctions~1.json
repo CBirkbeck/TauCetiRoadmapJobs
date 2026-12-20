@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions~1",
+  "head": "f18bb59e2be9f29c78f063b1fa3685bb69430978",
+  "pr": 7622,
+  "folder": "TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review. Published mathematics fails for headline 6.3 (symmetric powers): its only source is OAI26RHE Theorem 1.3, unrefereed. Maintainers' decision 1 was weighed and does not cover it: the openai/math Lean guide (lean/docs/386.md, commit 25d68c0) says the symmetric-power extension is not formalised. Its Lean files carry the elliptic tent criterion in substance (RankCircuits/Analytic/HW Lap.lean, Continue.lean, Radial.lean). Venues: Mes86 (Compositio 58, 1986) read on Numdam; Bob13 (Open Book Series 1, 2013) and Suz22 (IJNT 21, 2025) from publisher/arXiv listings. Field, personal mathematics and fit pass. The worker reported that all automatic checks passed. No other step was run.",
+  "text": "7187f4a1a58b3544",
+  "supplier_gaps": "add"
+ }
+}
