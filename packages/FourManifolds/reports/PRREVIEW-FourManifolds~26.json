@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FourManifolds~26",
+  "head": "8e9b8ed7f37f9aaf6e253b41600cf793aade339e",
+  "pr": 7220,
+  "folder": "FourManifolds",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 160 changed lines since f50dae0. Same head as the previous review; its two findings re-verified and not repaired: R01 (P1) mutual citation FourManifolds 5.4 <-> BauerFurutaInvariants 3.2 (traced by hand; depcheck 53 roadmaps, 187 edges, 0 problems does not see it), R02 (P2) docstring calls the intersection pairing missing while the file declares it, two statable headlines absent (both elaborated in a scratch copy). Seeded sample: only 5.4 lies in changed text; Bauer-Furuta Cor. 3.9 and Elkies' Theorem read at their locators. Citation table 4 rows, adversarial table 12 rows with values. Section check 0 findings; Suggested.lean elaborates with sorry the only warning; one-tactic probe fails on the new theorem. Automatic checks all passed; 9 inherited gaps and one extraction-line locator are untouched-text remarks.",
+  "text": "babaf5e78e110c9f",
+  "supplier_gaps": "add"
+ }
+}
