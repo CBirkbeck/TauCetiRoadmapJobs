@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlNLinkHomologyFunctoriality~12",
+  "head": "06b9950d63e4800eb88102c17e6ec63b81e9ba01",
+  "pr": 3771,
+  "folder": "GlNLinkHomologyFunctoriality",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 1 changed lines since f08d9bc: the change is core = true in metadata.toml (correct for math.GT topology); README and Suggested.lean unchanged; elaboration gives two sorry warnings only; gate OK; depcheck 51 roadmaps, 178 edges, 0 problems; section check 41 UNRESOLVED on the branch tree (suppliers EquivariantGlNLinkHomology and KnottedSurfaceMovies reached main after the fork), 0 on main's tree with this folder; scope check made in full (no earlier Scope line), venues of etw, mww, lobb-note verified from arXiv journal references; C01: description still calls the two suppliers open pull requests; no seeded-sample target falls in the changed line",
+  "text": "df98f0b07a8b4874"
+ }
+}
