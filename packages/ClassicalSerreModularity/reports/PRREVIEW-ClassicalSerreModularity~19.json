@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalSerreModularity~19",
+  "head": "79dc5937697bd95e8a1b9349b823af0bc5993ab2",
+  "pr": 7284,
+  "folder": "ClassicalSerreModularity",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 7bd4391. Checked the narrowed citation AutomorphicLFunctionsAndLocalFactors §AL.3.7.2 (Needs line of R33.1/rank-two-unitary-irreducibility and its supplier-table row) against the supplier at this head and the proof step using it; the five other citations of that Needs line by heading; the sample target's [BLGGT] locators (§2.1 p. 32, Theorem 5.5.2 p. 81, arXiv v4); depcheck 0 problems, section check 0 findings, elaboration with two sorry warnings only; pull request text against the head. One small correction on untouched text (choice of E′ in the abelian-tower construction, already rewritten by another open pull request); one citation-scan lead set aside as a false positive.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
