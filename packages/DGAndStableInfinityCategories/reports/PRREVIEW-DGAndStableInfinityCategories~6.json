@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DGAndStableInfinityCategories~6",
+  "head": "eb10d7e608a9b7299ce6229d3c11272ed2e21822",
+  "pr": 7173,
+  "folder": "DGAndStableInfinityCategories",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 137 changed lines since c1990d8. Checked: the previous small correction (repaired) and format note (carried); the changed passages of sections 2.1, 2.2, 3.1, 3.2, 5.1, 5.3, 6.1, 7.2, 7.3 with the seeded sample where it falls in them; nine Higher Algebra locators read at statement and printed page; the new supplier citations (EnhancedDerivedSheaves E0.4, E0.8, E3.2, ModelCategories 4.1.1) read on main; ownership of the nine restated results searched on main; the pull request's title and description against the head (agree); automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with ten sorry warnings only. Deferred finding D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "LocalizationOfDGCategories (#3788) also owns the projective model structure, Tabuada's model structure on dg categories and Toën's description of `Hqe`; neither roadmap cites the other",
+    "where": "LocalizationOfDGCategories §§1.1, 1.3, 1.4 should cite DGAndStableInfinityCategories",
+    "raised": "PRREVIEW-DGAndStableInfinityCategories~1"
+   }
+  ],
+  "text": "566d3459078dd9b6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "eb10d7e608a9b7299ce6229d3c11272ed2e21822",
+   "head": "6d5eb576950534ec10e45b044ddd5781139722eb",
+   "findings": 1,
+   "lines": 12,
+   "folders": [
+    "DGAndStableInfinityCategories"
+   ],
+   "corrections": true
+  }
+ }
+}
