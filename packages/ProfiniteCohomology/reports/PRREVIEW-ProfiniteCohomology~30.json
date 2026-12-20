@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProfiniteCohomology~30",
+  "head": "1bef9108bf2f18f597a5e2841b958d38bd2f3980",
+  "pr": 7247,
+  "folder": "ProfiniteCohomology",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since cf4f0f8: the needs line of 14.2 now cites §1.4 in place of Layer 6; checked that §1.4 states the map along ω_x that 14.2 uses and that nothing of Layer 6 is used; previous C01 (untouched §3.4) carried over, previous N01 repaired; no seeded-sample section falls in the change; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning (file unchanged); the one automatic-check hit (the fingerprint record file outside the folder) set aside as required by the repository's rule; pull request text agrees with the head; NSW not readable.",
+  "text": "1f413f6e00ad5da3",
+  "supplier_gaps": "add"
+ }
+}
