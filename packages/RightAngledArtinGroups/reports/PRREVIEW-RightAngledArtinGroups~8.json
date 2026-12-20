@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RightAngledArtinGroups~8",
+  "head": "a5193572e23ac5ccf09776539c57ba0c69aa3a88",
+  "pr": 6806,
+  "folder": "RightAngledArtinGroups",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 129 changed lines since 3323f87. Checked: the nine previous remarks (R02, C01-C04, C06, N01 repaired; C05 partly; R01 not repaired: two owners of the group with PolyhedralAndCubicalComplexesDictionary 9.1); the new Lean statements of 4.1 and 4.2 recomputed on small graphs and compared with the originals in GrowthOfGroups and HyperbolicGroups; seven supplier citations resolved on main or at open heads; four locators of crispGodelleWiest09 read in the arXiv text; elaboration (22 sorry warnings only), #check of the new declarations, one-tactic probe; dependency check 0 problems; section check seven unresolved-citation lines set aside as false positives (suppliers on main or declared open pull requests, absent from the branch); pull request text read against the head.",
+  "text": "345986f49f9d9c9d",
+  "supplier_gaps": "add"
+ }
+}
