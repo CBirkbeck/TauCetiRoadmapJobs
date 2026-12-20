@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ExactSequencesOfTensorCategories"
+
+[[source]]
+id = "ENO2"
+authors = "Pavel Etingof, Dmitri Nikshych, Victor Ostrik"
+title = "Weakly group-theoretical and solvable fusion categories"
+year = 2008
+arxiv = "0809.3031v2"
+locator_scheme = "theorem"
+locator = "Theorem 2.11"
+url = "https://arxiv.org/abs/0809.3031v2"
+fetched_from = "https://arxiv.org/pdf/0809.3031v2"
+fetched_at = "2026-12-20T17:49:51Z"
+sha256 = "af33219c6299abed438684236d155bc3eee357c4970038c33e0b527539c7c31e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v2"
+cited_for = ["2.3"]

@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExactSequencesOfTensorCategories~6",
+  "head": "f606d02c35f36aee0d31bb33ff2cb70266d8f8d4",
+  "pr": 6942,
+  "folder": "ExactSequencesOfTensorCategories",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 82 changed lines since 831aae8. Checked: the previous finding R01 (repaired: weak integrality added to the squared-dimension fact of 2.3, with [ENO2] Theorem 2.11(i), read in arXiv:0809.3031v2 at its locator; Fibonacci ratio recomputed as (5-sqrt5)/2); the earlier corrections and notes (applied, two docstrings left); every changed passage of 1.1, 1.2, 2.0, 2.2, 2.3, 4.1, 5.1 and the References; 18 supplier citations of the changed sections, the open-head ones read at their heads; the pull request's description against this head (stale head, line numbers, hash and source list: a small correction); metadata.toml (no core key: a small correction). Dependency check: 0 problems, no UPWARD or CYCLE. Section check: four UNRESOLVED lines, all sections of declared open dependencies, set aside. Elaboration of Suggested.lean: sorry at the three headline theorems the only warnings; no Lean statement changed.",
+  "text": "fc450a9f8f26eab2",
+  "supplier_gaps": "add"
+ }
+}
