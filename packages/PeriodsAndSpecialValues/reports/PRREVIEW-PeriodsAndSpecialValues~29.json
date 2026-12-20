@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PeriodsAndSpecialValues~29",
+  "head": "0aacbae9261605945c9570e84168100d1eae8e2a",
+  "pr": 7284,
+  "folder": "PeriodsAndSpecialValues",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 56 changed lines since 7bd4391. Every changed citation of AutomorphicLFunctionsAndLocalFactors and the new citation of AnalyticNumberTheoryPartI §2.3a were opened at this head and compared with their use (16 supplier sections); the layers at the merge base and the head were compared (none removed or retitled); the dependency check (0 problems) and the section check (0 findings) were rerun; all automatic checks passed, the targeted build included; Suggested.lean is unchanged. One finding (P2): three sections cited in the text of PS.1.6, PS.1.7 and PS.6.6 are missing from their Needs lines. The seeded sample lies in untouched text and was not checked.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
