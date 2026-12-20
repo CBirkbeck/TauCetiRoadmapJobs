@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricallyFiniteKleinianGroups~4",
+  "head": "fd5f3ee1227b52b4e9d114fd67cae42334d4ed1d",
+  "pr": 7236,
+  "folder": "GeometricallyFiniteKleinianGroups",
+  "date": "2026-12-20",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 22 changed lines since 1f504e6. The change is the list of downstream consumers only: each of its six entries was compared with the consumer's README at its open head (four agree, two name sections the consumer does not cite: a small correction). The six findings of the previous review (R01 P1 first combination theorem, R02 compact core of 6.2, R03 boundary values owned by PlanarQuasiconformalMaps 7.2, R04 missing surface-subgroup headline, R05 torsion-free in Maskit's planarity theorem, R06 locators) were each checked at this head and are not repaired; the R01 counterexample was recomputed and the R04 statement elaborated again on a copy. Previous C04 is repaired; C01-C03 and N01 are not. Elaboration: 27 sorry warnings only. Dependency check: 0 problems. Section check: 27 UNRESOLVED lines, all for suppliers that are open pull requests, set aside. Nothing changed outside the folder. No sampled target lies in the changed passage.",
+  "text": "01a896fbccfb1dac",
+  "supplier_gaps": "add"
+ }
+}
