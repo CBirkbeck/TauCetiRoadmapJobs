@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~124",
+  "head": "508203d094e24ed04aba7bf54e7940e072bf8efa",
+  "pr": 3784,
+  "folder": "GeometricTopology",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since 328cbd6. Checked: the rewritten paragraph of 8.5.2 against its unchanged Needs list, against GeometricTopologyPartII sections 8.4 and 9.1 at this head, and against 5.4 and 8.6 with the pinned TauCeti.GeometrizationConjecture. The editorial classification of the record under goals/fingerprint-changes was confirmed with main's fingerprint check (1 editorial, 0 unclassified). GT's Gordon-Luecke ownership was checked at the DehnSurgeryIntersectionGraphs head, which merges first. Venues of CGLS (Ann. of Math. 125, 1987) and Whitten (Topology 26, 1987) were confirmed through Crossref. The seeded sample does not fall in the changed passages; 8.5.1's Hatcher locator was read (wrong page, an untouched-text correction). Dependency check: 0 problems. Section check: 0 findings. Suggested.lean elaborates with sorry warnings only. The flag on the file outside the folders is set aside: the repository's rules require that record.",
+  "text": "0f5bee73c0c37705"
+ }
+}
