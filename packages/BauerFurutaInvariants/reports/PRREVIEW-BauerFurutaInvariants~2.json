@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BauerFurutaInvariants~2",
+  "head": "8e9b8ed7f37f9aaf6e253b41600cf793aade339e",
+  "pr": 7220,
+  "folder": "BauerFurutaInvariants",
+  "date": "2026-12-20",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 5,
+  "format_notes": 4,
+  "notes": "Full review at an unchanged head: the three findings of the previous review are not repaired (stabilisation bijection of 1.3, equivariant real K-theory unowned, Layer 2 Dependencies citation form). New: cycle with FourManifolds 5.4 through the Scope's ownership of the definite-form theorem; Furuta's theorem stated in Lean through a substitute although the pinned Tau Ceti has TauCeti.SpinStructure (scratch statement elaborates); 1.1 third bullet lacks norm continuity. Sample: all 15 sections; 17 locators read in Bauer-Furuta, Bryan and Furuta-Kametani (arXiv); Furuta 2001 and Kuiper 1965 unreadable. 54 cross-roadmap citations resolved on main or at this head. Suggested.lean elaborates with seven sorry warnings only; one-tactic probe closes nothing. Dependency check 0 problems (cycle traced by hand), section check 0 findings. Scope: mainstream, venues verified via Crossref.",
+  "text": "babaf5e78e110c9f",
+  "supplier_gaps": "add"
+ }
+}
