@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicCongruences~41",
+  "head": "79dc5937697bd95e8a1b9349b823af0bc5993ab2",
+  "pr": 7284,
+  "folder": "AutomorphicCongruences",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since 7bd4391. Checked: the five changed citation lines (Layer AL.3 replaced by AutomorphicLFunctionsAndLocalFactors §§AL.3.1.2, AL.3.2.1, AL.3.2.2, AL.3.2.3) against the supplier at this head, four headings found and stating what is cited; adversarial rows with computed values for §§2.4, 2.12 and the cited sections; no seeded target in a changed passage; automatic checks all pass, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no message and declares nothing; pull request text agrees with the head; C01 and N01 are remarks on untouched text.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
