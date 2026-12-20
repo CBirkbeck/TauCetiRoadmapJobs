@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThompsonGroupF~8",
+  "head": "4cd81a70b1add1d29f73bae7dd800a5cc8420457",
+  "pr": 7280,
+  "folder": "ThompsonGroupF",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 227 changed lines since 7bd4391. Both findings of the previous review are repaired (no supplier off main; presentations, normal form, wreath product, growth and non-hyperbolicity stated in Suggested.lean). Every changed statement recomputed (adversarial table, 12 rows); 4 of 4 supplier citations resolved on main (AsymptoticDimension 4.1-4.3, CoarseGeometryOfGroupsDictionary 4.1); Mathlib Group.Generators, wordLength and RegularWreathProduct opened at the pin; elaboration gives 15 sorry warnings only; one-tactic probe closes none of the 15 theorems; dependency check 0 problems, section check 0 findings; automatic checks all passed. One small correction (the sketch of 4.5 does not say that AsymptoticDimension 4.3 uses the same notion of hyperbolic group). No source could be read legally: 0 locators checked against the text.",
+  "text": "2fa242029b5ccfa0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4cd81a70b1add1d29f73bae7dd800a5cc8420457",
+   "head": "c641a27d7d6e3507f88d1c9abc3a09ad6e03936d",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "ThompsonGroupF"
+   ],
+   "corrections": true,
+   "onto": "0ae77c1fd1d341a00f0c8d899f7df63bb88ab709"
+  }
+ }
+}
