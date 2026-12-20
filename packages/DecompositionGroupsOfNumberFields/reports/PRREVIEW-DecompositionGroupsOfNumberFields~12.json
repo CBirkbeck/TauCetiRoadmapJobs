@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecompositionGroupsOfNumberFields~12",
+  "head": "e8147444c422100ed71dc03b3fc8da7d4de5ee46",
+  "pr": 6684,
+  "folder": "DecompositionGroupsOfNumberFields",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 7 changed lines since 455922e: the second Check of §4.2 (page locator widened to pp. 422–423, citation of the NSW errata) and the new reference entry, compared with the errata file on its maintainer's page (entry p. 422–423, noticed by S. Ishii) and with Ishii's note; previous C01 (Hoshi–Nishio Lemma 2.4, unreadable) and N01 (ψ, W, V unnamed) carried, neither blocking; the §4.2 Needs citations resolved on main; automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry the only warning; no file outside the folder; title and description agree with the head.",
+  "text": "0f5c1b73582181ae",
+  "supplier_gaps": "add"
+ }
+}
