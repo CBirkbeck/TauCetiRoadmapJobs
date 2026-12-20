@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CubulatedHyperbolicGroupsAreVirtuallySpecial~5",
+  "head": "b8a752c4b2f0805aaebb78a8388607c3415f73da",
+  "pr": 7250,
+  "folder": "CubulatedHyperbolicGroupsAreVirtuallySpecial",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "incremental re-review of 47 changed lines since 64478c1. Checked: the changed passages (4.1 now citing RelativelyHyperbolicGroupsAndDehnFilling §6.4 for Hruska's Theorem 10.5, the consumer paragraph, the scope paragraph) against the supplier's open head and against Hruska Theorem 10.5 and AGM Lemma 8.3 in the texts; the previous finding R01 (8.3 applies GromovHyperbolicGroups §10.2 to subgroups with torsion), which is not repaired at this head and is raised again; the nine supplier citations of 4.1 and 8.3 at the suppliers' heads; the title and description against the head (one stale sentence). Dependency check: 55 roadmaps, 189 edges, 0 problems. Section check: 128 UNRESOLVED lines, all for suppliers that are open pull requests, set aside. Suggested.lean unchanged, elaborates with 17 sorry warnings only.",
+  "text": "2a483a6c69d04deb",
+  "supplier_gaps": "add"
+ }
+}
