@@ -18,3 +18,82 @@ status = "certified"
 accessed = "2026-12-19"
 version_note = "arXiv v3"
 cited_for = ["1.5", "3.5", "4.1"]
+
+[[source]]
+id = "Thurston1986"
+authors = "William P. Thurston"
+title = "Hyperbolic Structures on 3-manifolds, I: Deformation of acylindrical manifolds"
+year = 1986
+venue = "Annals of Math, 124 (1986), 203--246"
+arxiv = "math/9801019v1"
+locator_scheme = "section"
+locator = "§7"
+url = "https://arxiv.org/abs/math/9801019v1"
+fetched_from = "https://arxiv.org/pdf/math/9801019v1"
+fetched_at = "2026-12-20T05:21:40Z"
+sha256 = "ae83aa0eec6c7c8fd669d7867770cd5d861ca1561649503c8e8ba66c3ebe988c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v1"
+cited_for = ["5.3"]
+
+[[source]]
+id = "Hatcher1995"
+authors = "Allen Hatcher"
+title = "Homological stability for automorphism groups of free groups"
+year = 1995
+venue = "Commentarii Mathematici Helvetici 70"
+doi = "10.1007/BF02565999"
+locator_scheme = "theorem"
+locator = "Proposition 1.1"
+url = "https://doi.org/10.1007/BF02565999"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["0.6"]
+
+[[source]]
+id = "Hopf1926"
+authors = "Heinz Hopf"
+title = "Zum Clifford-Kleinschen Raumproblem"
+year = 1926
+venue = "Mathematische Annalen 95"
+doi = "10.1007/BF01206614"
+locator_scheme = "page"
+locator = "whole paper"
+url = "https://doi.org/10.1007/BF01206614"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.3"]
+
+[[source]]
+id = "Orlik1972"
+authors = "Peter Orlik"
+title = "Seifert Manifolds"
+year = 1972
+venue = "Lecture Notes in Mathematics"
+doi = "10.1007/BFb0060329"
+locator_scheme = "page"
+locator = "p. 113; Chapter 6, Theorem 2"
+url = "https://doi.org/10.1007/BFb0060329"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.4"]
+
+[[source]]
+id = "Waldhausen1967"
+authors = "Friedhelm Waldhausen"
+title = "Gruppen mit Zentrum und 3-dimensionale Mannigfaltigkeiten"
+year = 1967
+venue = "Topology 6"
+doi = "10.1016/0040-9383(67)90008-0"
+locator_scheme = "page"
+locator = "whole paper"
+url = "https://doi.org/10.1016/0040-9383(67)90008-0"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["0.3"]
