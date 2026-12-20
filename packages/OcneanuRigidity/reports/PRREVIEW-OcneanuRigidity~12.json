@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OcneanuRigidity~12",
+  "head": "3b600d70acbb46ae847715252690b2ad2ff831f2",
+  "pr": 6785,
+  "folder": "OcneanuRigidity",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 107 changed lines since 909aba8. Checked: the two earlier findings and five earlier corrections and notes on section 9.2 (all repaired); the rewritten 9.2 recomputed (twist argument for the transparent fermion, degree 0 and 1 cochain spaces, the 2-cocycle vanishing, the four Checks, the finiteness route against 4.2 and 7.1-7.3); 4 source locators read in ENO2005 and GHS; 3 pinned Tau Ceti declarations opened; 2 new supplier citations resolved on main (BraidedFusionAndModularData 0.1, PivotalSpherical Layer 10); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 5 sorry warnings only and is unchanged; pull request text read against the head. The seeded sample lies in untouched text. One automatic check set aside as a false positive (the fingerprint-change record outside the folder).",
+  "text": "6962d2affe48fd4f",
+  "supplier_gaps": "add"
+ }
+}
