@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PlanePartitions~2",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "PlanePartitions",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full re-review. Earlier findings R01, C01-C05, N01 repaired, N02 but for one line. All twelve sampled sections recomputed against the Lean definitions: counts, box formula and symmetries for sides 0..3, the tiling bijection by exhaustive matching, the merge bijection and its statistics to size 7, the four generating functions to degree 7, Hillman-Grassl with its inverse on 4777 fillings. Sources read: Morales-Pak-Panova (arXiv) and Propp (author's version); Stanley's volume 2 and the other sources could not be read. Dependency check and section check clean; Suggested.lean elaborates with sorry as its only warning; one-tactic probe closes none of 51 theorems. One finding: the diagram with prescribed Frobenius coordinates of 2.2 is owned by PartitionFunctionAsymptotics 2.2 on main and is not cited.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
