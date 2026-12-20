@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TopologicalQuantumFieldTheories~5",
+  "head": "60d4dceb78f3df79d4108bfec2799c4cb0ad9f83",
+  "pr": 7151,
+  "folder": "TopologicalQuantumFieldTheories",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 15 changed lines since e93596c. Checked: the changed consumer entry and scope bullet against PositivityOfUniversalPairings at its open head (supplier contract, Needs lines, scope, sections 3.1, 13.1, 14.4); section 1.4 as cited; the previous report's two format notes (both still open); title and description against this head; dependency check 0 problems; section check 5 UNRESOLVED lines set aside as false positives (citations of two new roadmaps in open pull requests, sections confirmed at their heads); Suggested.lean elaborates with 16 sorry warnings only; no change outside the folder.",
+  "text": "ca9e84d62da0d432",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "60d4dceb78f3df79d4108bfec2799c4cb0ad9f83",
+   "head": "d336f0c45f96f16f5583d29bc205e98209115d71",
+   "findings": 2,
+   "lines": 19,
+   "folders": [
+    "TopologicalQuantumFieldTheories"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the line `core = true` belongs after `topic = \"math.QA\"` in `TauCetiRoadmap/TopologicalQuantumFieldTheories/metadata.toml`, and this round may edit only `README.md` and `Suggested.lean`.",
+    "where": "`core = true` in this folder's metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-TopologicalQuantumFieldTheories~5"
+   }
+  ]
+ }
+}
