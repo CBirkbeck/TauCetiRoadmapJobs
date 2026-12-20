@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EquivariantizationFiberFunctors~2",
+  "head": "5e99562cb102ca6d8bc02545927b94cdeeb56b7b",
+  "pr": 6843,
+  "folder": "EquivariantizationFiberFunctors",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 127 changed lines since 86c18bd. Checked: the eight previous remarks (R01, C01-C05, N01-N02), all repaired; the six new Lean targets of 0.3 computed on degenerate instances (trivial group, C2 in characteristic 2 and not 2, C2xC2 with the nondegenerate cocycle, an infinite group), compared with the pinned Tau Ceti factor-set, twisted-algebra and Schur-multiplier files and with Mathlib's Wedderburn theorem (no duplicate), and probed with one tactic (none closes); the 37 renumbered locators against the arXiv texts of GGM, GM and MM; the supplier citations of the changed sections on main; the pull request's text against the head. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only.",
+  "text": "4685f6ad62e0de10",
+  "supplier_gaps": "add"
+ }
+}
