@@ -2,7 +2,7 @@
  "roadmap": "TorsorPointsAndPairingIncrementsForTateShafarevichClasses",
  "title": "Torsor points and pairing increments for Tate–Shafarevich classes",
  "parent": null,
- "summary": "Part I of a family organised around a machine-written argument for the finiteness of Tate–Shafarevich groups. Unconditional exponent bounds for Ш under restriction, isogenies and products; five equivalent predicates (finiteness of every Ш, finite exponent of every Ш, the period bound for geometrically simple varieties, its principally polarised form, and the manuscript's persistence form); consequences of the period bound for elliptic curves and for Selmer groups at p^∞. Planned additions: geometric simplicity and principally polarised models to AbelianSchemesAndArithmeticModuli; the abelian passage to p^∞, change of level and field automorphisms to SelmerIwasawaCohomology.",
+ "summary": "Part I of a family organised around a machine-written argument for the finiteness of Tate–Shafarevich groups. Unconditional push-forward on Ш along homomorphisms and exponent bounds for Ш under restriction, isogenies and products; five equivalent predicates (finiteness of every Ш, finite exponent of every Ш, the period bound for geometrically simple varieties, its principally polarised form, and the manuscript's persistence form); consequences of the period bound for elliptic curves and for Selmer groups at p^∞. Planned additions: geometric simplicity under extension and isogeny and the splitting over the endomorphism field to SatoTateGroups; symmetric principally polarised models to AbelianSchemesAndArithmeticModuli; the abelian passage to p^∞, change of level and field automorphisms to SelmerIwasawaCohomology.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -33,7 +33,7 @@
       "tauceti:TauCeti.galoisSubgroupEquiv",
       "tauceti:TauCeti.absoluteGaloisGroupExtend",
       "tauceti:TauCeti.ContinuousCohomology.index_nsmul_eq_zero_of_res_eq_zero",
-      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.baseChangePointMulEquiv",
+      "tauceti:TauCeti.GroupScheme.baseChangePointMulEquiv",
       "mathlib:Field.absoluteGaloisGroup.map",
       "mathlib:ContinuousCohomology.map"
      ],
@@ -66,11 +66,12 @@
      "id": "1.2",
      "kind": "theorem",
      "name": "pushforward_ker_nsmul_eq_zero",
-     "statement": "For abelian varieties A, B over a number field k, homomorphisms push forward on Ш additively and functorially, with [n]_* = n; if φ : A → B and ψ : B → A satisfy ψ ∘ φ = [n] with n ≥ 1, the kernel of φ_* : Ш(A/k) → Ш(B/k) is killed by n and is finite. Every isogeny admits such ψ and n.",
+     "statement": "For abelian varieties A, B over a number field k, a homomorphism f : A → B, isogeny or not, acts Galois-equivariantly on geometric points; construct its push-forward f_* on H¹(k, ·) and prove that it carries Ш(A/k) into Ш(B/k), additively and functorially, with [n]_* = n; if φ : A → B and ψ : B → A satisfy ψ ∘ φ = [n] with n ≥ 1, the kernel of φ_* : Ш(A/k) → Ш(B/k) is killed by n and is finite. Every isogeny admits such ψ and n.",
      "hypotheses": [
       "k number field",
       "A, B abelian varieties over k",
-      "ψ ∘ φ = [n], n ≥ 1"
+      "f : A → B a homomorphism (for f_*)",
+      "ψ ∘ φ = [n], n ≥ 1 (for the kernel bound)"
      ],
      "locator": {
       "source": "OAI26TSF",
@@ -86,9 +87,18 @@
       "roadmap:AbelianSchemesAndArithmeticModuli §A3.4",
       "roadmap:AbelianSchemesAndArithmeticModuli §A6.41",
       "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.mulBy",
-      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny"
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny",
+      "mathlib:ContinuousCohomology.map",
+      "mathlib:ContinuousCohomology.map_comp",
+      "mathlib:ContinuousCohomology.tateShafarevich",
+      "mathlib:Field.absoluteGaloisGroup.map"
      ],
      "api": [
+      {
+       "name": "push-forward on Ш",
+       "role": "API",
+       "statement": "For every homomorphism f, f_* = ContinuousCohomology.map along the identity of G_k and f on A(k̄) → B(k̄) commutes with the restrictions to the completions (ContinuousCohomology.map_comp), so it carries Ш(A/k) into Ш(B/k); projections, inclusions and the zero map included."
+      },
       {
        "name": "functoriality",
        "role": "API",
@@ -122,7 +132,7 @@
      "id": "1.3",
      "kind": "theorem",
      "name": "sha_prod_equiv",
-     "statement": "For abelian varieties A, B over a number field k the projections induce Ш(A × B/k) ≅ Ш(A/k) × Ш(B/k), inverse to the map induced by the inclusions; Ш of a finite product is the product and is killed by the lcm of integers killing the factors.",
+     "statement": "For abelian varieties A, B over a number field k the projections induce, through the push-forward of 1.2, Ш(A × B/k) ≅ Ш(A/k) × Ш(B/k), inverse to the map induced by the inclusions; Ш of a finite product is the product and is killed by the lcm of integers killing the factors.",
      "hypotheses": [
       "k number field",
       "A, B abelian varieties over k"
@@ -215,7 +225,7 @@
      "id": "2.1",
      "kind": "definition",
      "name": "ShaPredicates",
-     "statement": "For a universe u: (i) finiteness of every Ш(A/k) (HeightsRationalPointsAndObstructions §6.5 ShaFinitenessConjecture); (ii) finite exponent of every Ш(A/k); (iii) the period bound: finite exponent of Ш(X/F) for every geometrically simple X over every number field F; (iv) the same for geometrically simple X carrying a symmetric ample L over F with φ_L an isomorphism; (v) no such (F, X) with Ш(X_{F′}/F′) infinite for every finite extension F′/F. Immediate: (i) ⇒ (ii) ⇒ (iii) ⇒ (iv), (i) ⇒ (v).",
+     "statement": "For a universe u: (i) finiteness of every Ш(A/k) (HeightsRationalPointsAndObstructions §6.5 ShaFinitenessConjecture); (ii) finite exponent of every Ш(A/k); (iii) the period bound: finite exponent of Ш(X/F) for every geometrically simple X (SatoTateGroups §8.3) over every number field F; (iv) the same for geometrically simple X carrying a symmetric ample L over F with φ_L an isomorphism; (v) no such (F, X) with Ш(X_{F′}/F′) infinite for every finite extension F′/F. Immediate: (i) ⇒ (ii) ⇒ (iii) ⇒ (iv), (i) ⇒ (v).",
      "hypotheses": [
       "number fields in universe u"
      ],
@@ -229,7 +239,8 @@
       "roadmap:SelmerIwasawaCohomology §2.12a",
       "roadmap:AbelianSchemesAndArithmeticModuli §A2.3",
       "roadmap:AbelianSchemesAndArithmeticModuli §A2.5",
-      "gap:geometric-simplicity"
+      "roadmap:SatoTateGroups §8.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A6.4"
      ],
      "api": [
       {
@@ -276,7 +287,11 @@
       "target:2.1",
       "gap:geometric-simplicity",
       "gap:principal-symmetric-model",
-      "roadmap:HeightsRationalPointsAndObstructions §6.5"
+      "roadmap:HeightsRationalPointsAndObstructions §6.5",
+      "roadmap:SatoTateGroups §8.2",
+      "roadmap:SatoTateGroups §8.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A2.5"
      ],
      "api": [
       {
@@ -299,7 +314,7 @@
       {
        "name": "Weil restriction",
        "kind": "non-example",
-       "statement": "For E over ℚ(i) not isogenous to its conjugate, Res_{ℚ(i)/ℚ}E is ℚ-simple but not geometrically simple; decomposing over the ground field (as the manuscript's proof of Lemma 1.3 does) would not give geometrically simple factors."
+       "statement": "For E over ℚ(i) not isogenous to its conjugate, Res_{ℚ(i)/ℚ}E is ℚ-simple but not geometrically simple; decomposing over the ground field (as the manuscript's proof of Lemma 1.3 does) would not give geometrically simple factors; decomposing over the endomorphism field does."
       },
       {
        "name": "quantifier",
@@ -318,7 +333,7 @@
      "id": "3.1",
      "kind": "theorem",
      "name": "finite_sha_of_periodBound",
-     "statement": "For a number field K and an elliptic Weierstrass curve W over K: unconditionally, W.sha is finite iff it has finite exponent iff Ш(W.toAbelianVariety/K) is finite; given the period bound 2.1(iii) in the universe of K, W.sha is finite.",
+     "statement": "For a number field K and an elliptic Weierstrass curve W over K: unconditionally, W.sha (on TauCeti.AbsoluteGaloisGroup K, compared with Field.absoluteGaloisGroup K through SelmerIwasawaCohomology §2.12a) is finite iff it has finite exponent iff Ш(W.toAbelianVariety/K) is finite; given the period bound 2.1(iii) in the universe of K, W.sha is finite.",
      "hypotheses": [
       "K number field",
       "W : WeierstrassCurve K, W.IsElliptic",
@@ -337,14 +352,15 @@
       "tauceti:WeierstrassCurve.sha_eq_shafarevichTateGroup",
       "tauceti:WeierstrassCurve.finite_torsionBy_sha",
       "tauceti:WeierstrassCurve.toAbelianVariety",
-      "tauceti:WeierstrassCurve.dim_toAbelianVariety"
+      "tauceti:WeierstrassCurve.dim_toAbelianVariety",
+      "roadmap:SatoTateGroups §8.3"
      ],
      "api": [],
      "tests": [
       {
        "name": "elliptic statement file",
        "kind": "compatibility",
-       "statement": "The collection's ShaFiniteness.lean group (ℚ, coefficients E(ℚ̄), meet over infinite and finite places) is W.sha for K = ℚ; its theorem is the conditional clause at K = ℚ."
+       "statement": "The collection's ShaFiniteness.lean group (ℚ, coefficients E(ℚ̄), meet over infinite and finite places) is W.sha for K = ℚ; its theorem is the conclusion of the conditional clause at K = ℚ, asserted outright."
       },
       {
        "name": "real place",
@@ -379,7 +395,9 @@
       "gap:abelian-selmer-level-change",
       "gap:abelian-selmer-p-infinity",
       "gap:selmer-field-automorphisms",
-      "roadmap:HeightsRationalPointsAndObstructions §1.7"
+      "roadmap:HeightsRationalPointsAndObstructions §1.7",
+      "roadmap:SelmerIwasawaCohomology §2.11",
+      "roadmap:SelmerIwasawaCohomology §2.12a"
      ],
      "api": [],
      "tests": [
@@ -430,11 +448,20 @@
     "§A6.3",
     "§A6.4",
     "§A6.5",
+    "§A6.31",
     "§A6.41",
-    "Layer A3 (addition)",
-    "Layer A6 (addition)"
+    "Layer A3 (addition)"
    ],
-   "what": "duals, Mumford maps, polarisations, isogenies, principal quotients, simplicity, Poincaré reducibility, quasi-inverses; two planned additions."
+   "what": "duals, Mumford maps, polarisations, isogenies, principal quotients, simplicity, Poincaré reducibility, Weil restriction splitting, quasi-inverses; one planned addition (Layer A3)."
+  },
+  {
+   "roadmap": "SatoTateGroups",
+   "sections": [
+    "§8.2",
+    "§8.3",
+    "Layer 8 (addition)"
+   ],
+   "what": "geometric simplicity and the endomorphism field over fields of characteristic zero; one planned addition at the end of Layer 8."
   },
   {
    "roadmap": "HeightsRationalPointsAndObstructions",
@@ -454,29 +481,21 @@
     "§10.7"
    ],
    "what": "additivity, inner conjugation, filtered colimits, annihilation by the index."
-  },
-  {
-   "roadmap": "SchemeAndStackFoundations",
-   "sections": [
-    "§0.9"
-   ],
-   "what": "descent of finitely presented schemes and morphisms along limits (for the ASAM addition)."
   }
  ],
  "consumers": [],
  "gaps": [
   {
    "slug": "geometric-simplicity",
-   "title": "Geometric simplicity and splitting after a finite extension",
+   "title": "Geometric simplicity under extension and isogeny, and the splitting over the endomorphism field",
    "neededBy": [
-    "2.1",
     "2.2",
     "3.1"
    ],
-   "detail": "Over every field K: A is geometrically simple when its base change to an algebraic closure is simple (§A6.4); independent of the closure, invariant under algebraic extensions and isogenies, true in dimension one, implies simple and positive dimension; every A becomes isogenous over a finite extension K′ to a product of geometrically simple X₁, …, X_r (r ≥ 0). Route: Poincaré over K̄ (§A6.5) and descent to a finite subextension (SchemeAndStackFoundations §0.9). AbelianVarietiesOverFiniteFields §5.3 states the predicate over finite fields only.",
-   "needs": "The definition of geometric simplicity of an abelian variety over any field, with its invariance under algebraic extension and isogeny, and the isogeny to a product of geometrically simple varieties after a finite extension.",
-   "supplier": "AbelianSchemesAndArithmeticModuli",
-   "section": "Layer A6: Arithmetic Hom and exports (a new section at its end, after §A6.43)"
+   "detail": "Over a field k of characteristic zero, with geometric simplicity of §8.3 and the endomorphism field K of §8.2: A is geometrically simple iff A_L is, for every algebraic L/k; geometric simplicity is invariant under isogeny; dimension one implies geometrically simple; A_K is isogenous over K to a product of geometrically simple X₁, …, X_r (r ≥ 0). Route: algebraic closures are k-isomorphic; quasi-inverses and images (AbelianSchemesAndArithmeticModuli §§A3.3, A3.4, A6.3); Poincaré reducibility over K (§A6.5), and End⁰ of each factor equal to that over the algebraic closure (§8.2), a division algebra (§A6.4). No predicate is defined: SatoTateGroups §8.3 owns it.",
+   "needs": "For an abelian variety over a field of characteristic zero, the invariance of geometric simplicity under algebraic extension and isogeny, geometric simplicity in dimension one, and the isogeny over the endomorphism field to a product of geometrically simple varieties.",
+   "supplier": "SatoTateGroups",
+   "section": "Layer 8: endomorphism algebras, the endomorphism field, Galois endomorphism types (a new section at its end, after §8.8)"
   },
   {
    "slug": "principal-symmetric-model",
@@ -484,7 +503,7 @@
    "neededBy": [
     "2.2"
    ],
-   "detail": "Over every field K: every X has, over a finite extension K′, an isogeny to some Y with an ample symmetric L whose φ_L is an isomorphism; symmetrisation: t_x^*L₁ is symmetric when φ_{L₁}(2x) = [−1]^*L₁ ⊗ L₁⁻¹. Route: §A2.8, §A3.11 over Spec K, §§A2.2, A2.3, A2.10, A3.2.",
+   "detail": "Over every field K: every X has, over a finite extension K′, an isogeny to some Y with an ample symmetric L whose φ_L is an isomorphism; symmetrisation: t_x^*L₁ is symmetric when φ_{L₁}(2x) = [−1]^*L₁ ⊗ L₁⁻¹. Route: §A2.8, §A3.11 over the base Spec K (finite extensions, inseparable ones allowed), §§A2.2, A2.3, A2.10, A3.2.",
    "needs": "For every abelian variety over a field, an isogeny over a finite extension to an abelian variety with a symmetric ample line bundle defining a principal polarisation.",
    "supplier": "AbelianSchemesAndArithmeticModuli",
    "section": "Layer A3: Isogenies, finite-flat quotients, torsion and pairings (a new section at its end, after §A3.13)"
