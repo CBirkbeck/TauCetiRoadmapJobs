@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CATZeroCubeComplexes~5",
+  "head": "46a83a3f9d393bde5502552b0b9a27c69d44c9e6",
+  "pr": 7208,
+  "folder": "CATZeroCubeComplexes",
+  "date": "2026-12-20",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 3 changed lines since e50dbb3: the new consumer entry for SurfaceSubgroupsOfHyperbolicThreeManifolds checked against that roadmap's open head (its sections 7.3 and 11.7 and its supplier contract) and against this roadmap's sections 8.1, 8.2, 9.2, 9.3, with computed rows for the Checks of 8.2 and 9.2; the three previous findings (9.4 hyperplane stabilizers, 7.4 some/every, 5.2 combinatorial retraction) read at this head and recomputed, none repaired and all raised again; title and description read against the head (consumer list out of date); dependency check 0 problems; section check 59 unresolved citations, all of sections at open supplier heads, set aside; Suggested.lean elaborates with 19 sorry warnings and no error; nothing changed outside the folder",
+  "text": "d016b3a769b05099",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the line `core = true` must be added after `topic = \"math.GR\"` in that file, as main's README asks of a core roadmap (its \"Say whether it is core\" rule lists geometry and topology) and as CoarseG",
+    "where": "`core = true` in TauCetiRoadmap/CATZeroCubeComplexes/metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-CATZeroCubeComplexes~5"
+   }
+  ]
+ }
+}
