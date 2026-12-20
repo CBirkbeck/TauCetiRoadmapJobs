@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ColemanIntegration~12",
+  "head": "c60d14adfe6d5fb5c5ed29e3a24398daeaec4048",
+  "pr": 7285,
+  "folder": "ColemanIntegration",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 34 changed lines since d021023. Checked: the 17 narrowed citations of LocallyAnalyticDistributions (§§1.1, 1.2, 1.4, 1.5) opened at this head, each exists and states what the citing target uses (citation table in the report); 10 RJW locators of the changed passages read at the source; adversarial table with computed values for L0.7, L0.9, L3.5, L3.6, L3.25, L3.32; record against the merge base (no layer, item or declaration removed); dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with five sorry warnings only; description read against the head. The untouched layer citations of the changed sections L3.6, L3.25 and L3.32 (PadicMeasuresIwasawaAlgebras Layer 2, DirichletPadicLFunctions Layers 1 and 3) opened on main and entered in the citation table. Three small corrections (supplier summaries omit §§1.2 and 1.5; 'Amice target' attributed to §1.2; untouched text: the rotation formula for general |w-1|<1 attributed to PadicMeasuresIwasawaAlgebras Layer 2, which states the p-th-root case only), two format notes on untouched text. The rerun's outside-folder lines are the pull request's own seven other folders, set aside.",
+  "text": "f4e86796ca65f97c",
+  "supplier_gaps": "add"
+ }
+}
