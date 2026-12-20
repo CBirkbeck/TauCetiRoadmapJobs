@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FormalLagrangeInversion~4",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "FormalLagrangeInversion",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 446 changed lines since 04537b0. Checked: the word expansion of 5.2 and sections 7.4-7.6 by enumeration of all rooted forests on at most 5 vertices (polynomial per root set, sums by number of roots, counts by numbers of children and by type) and by series to degree 8; the 15 new statements elaborated at the pins (65 sorry warnings, one unnecessary-simpa warning in untouched text) and read by #check against the README; one-tactic probe closes none; supplier citations of DirectedMatrixTreeAndBEST 1.2, 2.1, LaplacianSpectraAndSpanningTrees 2.1 and BienaymeGaltonWatsonTrees 2.1 resolved; dependency check 0 problems, section check 0 findings; no layer, section or declaration removed. Sampled 7.4, 7.5, 7.6: Gessel 4.5 and Pitman's preprint read; Stanley EC2, Drmota and Comtet not readable. Two automatic checks set aside as false positives (a primed Mathlib name; the fingerprint classification record).",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
