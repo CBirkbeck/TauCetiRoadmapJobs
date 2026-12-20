@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StableHomotopyKTheory~35",
+  "head": "e43234847a5c646c6fff204e54a1a45ecd46982f",
+  "pr": 7227,
+  "folder": "StableHomotopyKTheory",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 24 changed lines since 1089c02. Checked: the new section 7.36 (stems four to six) recomputed at p=2 and at odd primes, its two Checks, its three Ravenel locators read in the text, its five supplier citations resolved on main, the four added list lines, the pull request's text, overlaps and ownership. Of the seeded sample only 7.36 lies in changed text. Dependency check 0 problems, section check 0 findings, elaboration 11 sorry warnings only. One P2 finding: the added needs line and Dependencies sentence cite BordismFormalGroups F3.1, F4.3 and F4.4 as a bare list and attach the roadmap's own section 7.1 to GeneralizedCohomology. One small correction on the same form in untouched text.",
+  "text": "4aaed9bb9231a079",
+  "supplier_gaps": "add"
+ }
+}
