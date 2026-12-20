@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphismsOfTheAffinePlane~4",
+  "head": "dea87c10309d53845c3cd409a440b8ee5ddda5ef",
+  "pr": 7280,
+  "folder": "AutomorphismsOfTheAffinePlane",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since 7bd4391. Same head as the previous review; the four changed passages (2.1 rewording, 4.2 Needs, 4.3 definition of length and its induction, 4.4 route) rechecked by computation; dgl2020 Theorems 2.8 and 2.9 read at their locators; two Tau Ceti declarations opened at the pin; 8 cross-roadmap citations resolved; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only. One small correction (citation for the classification of forms), one question; Kambayashi 1975, Freudenburg 2017, Makar-Limanov's notes and Serre's books not readable.",
+  "text": "90fb46a6d5fd39f7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "dea87c10309d53845c3cd409a440b8ee5ddda5ef",
+   "head": "9b86813942172f6de08ea19dcf036bc434f53a2a",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "AutomorphismsOfTheAffinePlane"
+   ],
+   "corrections": true,
+   "onto": "4cd81a70b1add1d29f73bae7dd800a5cc8420457"
+  }
+ }
+}

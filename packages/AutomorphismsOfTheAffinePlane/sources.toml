@@ -34,3 +34,18 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["4.3"]
+
+[[source]]
+id = "serre1994"
+authors = "Jean-Pierre Serre"
+title = "Cohomologie Galoisienne"
+year = 1994
+venue = "Lecture Notes in Mathematics 5, 5th ed."
+doi = "10.1007/BFb0108758"
+locator_scheme = "section"
+locator = "Chapter III, §1"
+url = "https://doi.org/10.1007/BFb0108758"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.4"]
