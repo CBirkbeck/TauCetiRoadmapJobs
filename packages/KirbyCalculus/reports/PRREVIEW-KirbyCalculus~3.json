@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KirbyCalculus~3",
+  "head": "db5634e112de80bc5ba0ad93915e05ea25a43e6a",
+  "pr": 7166,
+  "folder": "KirbyCalculus",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings R01-R03 repaired, R04 deferred (D01 stands). All twelve sampled sections checked against Roberts (arXiv:math/9812086v1) and Habiro-Widmer (arXiv:1302.0612v2, arXiv:1404.0282v4), 30 locators; Kirby 1978, Fenn-Rourke 1979, Cerf and Hatcher-Wagoner not readable. 25 supplier citations resolved on main or at open heads. Dependency check: 0 problems. Section check: two UNRESOLVED lines for PseudoIsotopy (open new roadmap), set aside. Suggested.lean elaborates with no output and declares nothing. Findings: PseudoIsotopy Layer 2 is stated for product triads only (R01); the needs line of 2.1 loses TangentialBordism 6.2 and 6.5 (R02).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Kirby's theorem in `S³` has two owners: §3.4 here and §0.2 of the open ReshetikhinTuraevSurgeryInvariants roadmap",
+    "where": "ReshetikhinTuraevSurgeryInvariants §0.2 should cite KirbyCalculus §3.4",
+    "raised": "PRREVIEW-KirbyCalculus~1"
+   }
+  ],
+  "text": "975e4e88f9eb835b",
+  "supplier_gaps": "add"
+ }
+}
