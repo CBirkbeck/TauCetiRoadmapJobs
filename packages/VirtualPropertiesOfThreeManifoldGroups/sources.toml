@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "VirtualPropertiesOfThreeManifoldGroups"
+
+[[source]]
+id = "MMP"
+authors = "Jason Fox Manning, Eduardo Martínez-Pedroza"
+title = "Separation of Relatively Quasiconvex Subgroups"
+year = 2010
+doi = "10.2140/pjm.2010.244.309"
+arxiv = "0811.4001v3"
+locator_scheme = "theorem"
+locator = "Theorem A.10"
+url = "https://arxiv.org/abs/0811.4001v3"
+fetched_from = "https://arxiv.org/pdf/0811.4001v3"
+fetched_at = "2026-12-20T13:03:38Z"
+sha256 = "235574f0a74b84178684b56db1bc64a6f061eced65d1043e486f43293b00aff6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "cited in its arXiv v3 numbering (Pacific J. Math. 244 (2010), 309–334)"
+cited_for = ["0.3"]
+
+[[source]]
+id = "DK18"
+authors = "Cornelia Druţu, Michael Kapovich"
+title = "Geometric Group Theory"
+year = 2018
+locator_scheme = "section"
+locator = "§12.2"
+url = "https://www.math.ucdavis.edu/~kapovich/EPR/ggt.pdf"
+fetched_from = "https://www.math.ucdavis.edu/~kapovich/EPR/ggt.pdf"
+fetched_at = "2026-12-20T13:04:01Z"
+sha256 = "276f41abe46e92802a2c6d982f2f0f210f781734dcb3b49fd9e8d7f303a86fb6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "the authors' file of the book (Amer. Math. Soc. Colloquium Publications 63), cited by section"
+cited_for = ["0.6"]
