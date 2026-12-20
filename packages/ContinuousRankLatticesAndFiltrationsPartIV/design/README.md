@@ -45,7 +45,7 @@ Route:
 - (c) Any two values of s are comparable, so s_b → s_a exactly when val(s_b) → val(s_a) (ContinuousRankLatticesAndFiltrationsPartIII §2.2(g)). A monotone real function is continuous outside a countable set (Mathlib `Antitone.countable_not_continuousAt`), and a function on ℝ continuous outside a countable set is strongly measurable (Mathlib `MeasureTheory.StronglyMeasurable.of_countable_not_continuousAt`).
 - (d) The set of b with s_b ∈ K has full measure, so it is dense (Mathlib `MeasureTheory.Measure.dense_of_ae`) and contains b_n increasing to a. Then s_(b_n) → s_a by (b), and K is closed.
 
-*Needs:* ContinuousRankLatticesAndFiltrations §§1.1, 1.2 and 1.3; ContinuousRankLatticesAndFiltrationsPartIII §2.2; Mathlib `Antitone.countable_not_continuousAt`, `MeasureTheory.StronglyMeasurable.of_countable_not_continuousAt`, `MeasureTheory.Measure.dense_of_ae`.
+*Needs:* ContinuousRankLatticesAndFiltrations §§1.1, 1.2, 1.3 and 3.1; ContinuousRankLatticesAndFiltrationsPartIII §2.2; Mathlib `Antitone.countable_not_continuousAt`, `MeasureTheory.StronglyMeasurable.of_countable_not_continuousAt`, `MeasureTheory.Measure.dense_of_ae`.
 
 **Checks.**
 
@@ -68,7 +68,7 @@ In this notation ContinuousRankLatticesAndFiltrations §5.1(c) reads ‖x‖² =
 Route:
 
 - (a) On (0, ∞), abs(a)·τ_s(a) = a·val(s_a), and on (−∞, 0) it is the absolute value of a·(val(⊤) − val(s_a)); the point 0 is null. If val(s_a) ≥ ε > 0 for every a, then a·val(s_a) ≥ εa on (0, ∞), which is not integrable. So the infimum of val(s_a) is 0, and the meet of the chain (s_a) has val 0 (ContinuousRankLatticesAndFiltrations §1.3(b)); it is ⊥, as val is strictly increasing with val(⊥) = 0 (ContinuousRankLatticesAndFiltrations §1.1). The join is dual.
-- (b) a ↦ val(s_a) is monotone, hence measurable (Mathlib `Antitone.measurable`), and 0 ≤ τ_s ≤ val(⊤). So abs(w)·τ_s is bounded on [−R, R] and dominated by g outside (Mathlib `MeasureTheory.Integrable.mono'`). For the squeeze: for a > 0, val(s_a) ≤ val(x_a ⊔ y_a) ≤ val(x_a) + val(y_a) (ContinuousRankLatticesAndFiltrationsPartIII §2.3(b)); for a ≤ 0, val(⊤) − val(s_a) ≤ val(⊤) − val(x_a ⊓ y_a) ≤ (val(⊤) − val(x_a)) + (val(⊤) − val(y_a)) by modularity. Then apply the first criterion with g(a) = abs(a)·(τ_x(a) + τ_y(a)) and R = 0, and for exponential tails with g(a) = abs(a)·e^(C − abs(a)).
+- (b) a ↦ val(s_a) is monotone, hence measurable (Mathlib `Antitone.measurable`), and 0 ≤ τ_s ≤ val(⊤). So abs(w)·τ_s is bounded on [−R, R] and dominated by g outside (Mathlib `MeasureTheory.Integrable.mono'`). For the squeeze: for a > 0, val(s_a) ≤ val(x_a ⊔ y_a) ≤ val(x_a) + val(y_a) (ContinuousRankLatticesAndFiltrationsPartIII §2.3(b)); for a ≤ 0, val(⊤) − val(s_a) ≤ val(⊤) − val(x_a ⊓ y_a) ≤ (val(⊤) − val(x_a)) + (val(⊤) − val(y_a)) by modularity. So the measurable function abs(a)·τ_s(a) is at most abs(a)·(τ_x(a) + τ_y(a)) for almost every a, and the latter is integrable by (a) for x and y; hence abs(a)·τ_s(a) is integrable (Mathlib `MeasureTheory.Integrable.mono'`). For exponential tails apply the first criterion with w(a) = a, g(a) = abs(a)·e^(C − abs(a)) and R = 0.
 - (c) τ_x ≤ val(⊤) on [−1, 1], and τ_x(a) ≤ abs(a)·τ_x(a) outside.
 
 *Needs:* 1.1; ContinuousRankLatticesAndFiltrations §§1.1, 1.3 and 3.1; ContinuousRankLatticesAndFiltrationsPartIII §2.3; Mathlib `Antitone.measurable`, `MeasureTheory.Integrable.mono'`.
@@ -91,7 +91,7 @@ Let x, y ∈ 𝔉(L).
 Route:
 
 - (a) abs(χ(x_a) − χ(y_a)) ≤ K·rd(x_a, y_a) ≤ K·(τ_x(a) + τ_y(a)), by the triangle inequality through (const_0)_a; the right side is integrable by 1.2(c). The integrand is measurable, as χ is continuous and x, y are strongly measurable (1.1(c)). The last bound is ContinuousRankLatticesAndFiltrations §5.2.
-- (b) For c ∈ [b, a], x_a ≤ x_c and y_c ≤ y_b, so rel(x_a, y_b) ≤ rel(x_c, y_c), as rel increases in its first argument and decreases in its second (ContinuousRankLatticesAndFiltrationsPartIII §2.1(e)). Integrate over [b, a]. The integrand is nonnegative and at most rd(x_c, y_c), which is integrable by (a) with χ = val.
+- (b) For c ∈ [b, a], x_a ≤ x_c and y_c ≤ y_b, so rel(x_a, y_b) ≤ rel(x_c, y_c), as rel increases in its first argument and decreases in its second (ContinuousRankLatticesAndFiltrationsPartIII §2.1(e)). Integrate over [b, a]. The integrand c ↦ rel(x_c, y_c) is nonnegative, measurable as in (a), since rel is continuous (ContinuousRankLatticesAndFiltrations §1.2(a)), and at most rd(x_c, y_c) ≤ τ_x(c) + τ_y(c), which is integrable by 1.2(c), as in the route of (a).
 
 *Needs:* 1.1, 1.2; ContinuousRankLatticesAndFiltrations §§1.2, 5.1 and 5.2; ContinuousRankLatticesAndFiltrationsPartIII §2.1; Mathlib `LipschitzWith`.
 
@@ -113,7 +113,7 @@ Let x, y ∈ 𝔉(L).
 Route:
 
 - (a) Substitute b = a − r, for r > 0, in the inner integrals of the definition of d in ContinuousRankLatticesAndFiltrations §5.1. Then ∫_0^∞ I(x, y, r) dr is the integral of rel(x_a, y_b) over the half-plane b < a, and ∫_0^∞ I(y, x, r) dr is that of rel(y_b, x_a) over a < b; the diagonal is null. The integrands are nonnegative, so Tonelli's theorem applies (Mathlib `MeasureTheory.lintegral_prod`), and the total is d(x, y)²/2, finite by ContinuousRankLatticesAndFiltrations §5.1(b). G_(x,y) is measurable, as (a, b) ↦ (x_a, y_b) is strongly measurable (1.1(c)) and rel is continuous (ContinuousRankLatticesAndFiltrations §1.2(a)).
-- (b) The truncation is ⊤ for b ≤ −A, x_b for −A < b ≤ A, and ⊥ for b > A. For a > A, G_(x,x^A)(a, b) is val(x_a) for A < b < a and 0 for every other b. For a < −A it is val(⊤) − val(x_a) for a ≤ b ≤ −A and 0 otherwise. For abs(a) ≤ A it vanishes, as x_a and x_b are comparable in the right order. Integrate over a by (a) and Fubini's theorem (Mathlib `MeasureTheory.integral_prod`).
+- (b) The truncation is ⊤ for b ≤ −A, x_b for −A < b ≤ A, and ⊥ for b > A. For a > A, G_(x,x^A)(a, b) is val(x_a) for A < b < a and 0 for every other b. For a < −A it is val(⊤) − val(x_a) for a ≤ b ≤ −A and 0 otherwise. For abs(a) ≤ A it vanishes at every b other than b = a = −A, as x_a and (x^A)_b are then comparable in the right order; at that single point it is val(⊤) − val(x_(−A)), which may be positive, so its integral over b is 0. Integrate over a by (a) and Fubini's theorem (Mathlib `MeasureTheory.integral_prod`).
 
 *Needs:* 1.1, 1.2; ContinuousRankLatticesAndFiltrations §§1.2, 3.3 and 5.1; Mathlib `MeasureTheory.lintegral_prod`, `MeasureTheory.integral_prod`.
 
@@ -131,7 +131,7 @@ The constant filtrations of a two-element lattice; the families a ↦ {i : a ≤
 
 ### Dependencies
 
-1.1 uses ContinuousRankLatticesAndFiltrations §§1.1–1.3 and ContinuousRankLatticesAndFiltrationsPartIII §2.2. 1.2 uses 1.1, ContinuousRankLatticesAndFiltrations §§1.1, 1.3 and 3.1, and ContinuousRankLatticesAndFiltrationsPartIII §2.3. 1.3 uses 1.1 and 1.2, ContinuousRankLatticesAndFiltrations §§1.2, 5.1 and 5.2, and ContinuousRankLatticesAndFiltrationsPartIII §2.1. 1.4 uses 1.1 and 1.2, and ContinuousRankLatticesAndFiltrations §§1.2, 3.3 and 5.1.
+1.1 uses ContinuousRankLatticesAndFiltrations §§1.1–1.3 and 3.1, and ContinuousRankLatticesAndFiltrationsPartIII §2.2. 1.2 uses 1.1, ContinuousRankLatticesAndFiltrations §§1.1, 1.3 and 3.1, and ContinuousRankLatticesAndFiltrationsPartIII §2.3. 1.3 uses 1.1 and 1.2, ContinuousRankLatticesAndFiltrations §§1.2, 5.1 and 5.2, and ContinuousRankLatticesAndFiltrationsPartIII §2.1. 1.4 uses 1.1 and 1.2, and ContinuousRankLatticesAndFiltrations §§1.2, 3.3 and 5.1.
 
 ## Layer 2: The sorting inequality of exponent 2
 
@@ -192,7 +192,7 @@ Consequently:
 
 Route. By LatticeSystemsWithRealScalingAndPlaces §2.4, 𝔉(L) is the set of L² points of a shift lattice whose order is levelwise, so that its meets and joins are levelwise, and whose distance is d. Apply 2.2. Then 2.1(a), (b) give (b), and 2.1(c) gives (c), as d is a metric on 𝔉(L′) (ContinuousRankLatticesAndFiltrations §5.3). Part (a) is ContinuousRankLatticesAndFiltrationsPartIII §1.1(a), (b).
 
-*Needs:* 2.1, 2.2; LatticeSystemsWithRealScalingAndPlaces §2.4; ContinuousRankLatticesAndFiltrationsPartIII §1.1; ContinuousRankLatticesAndFiltrations §5.3.
+*Needs:* 2.1, 2.2; LatticeSystemsWithRealScalingAndPlaces §2.4; ContinuousRankLatticesAndFiltrationsPartIII §1.1; ContinuousRankLatticesAndFiltrations §§5.1 and 5.3.
 
 **Checks.**
 
@@ -208,7 +208,7 @@ Euclidean space; the subsets of {1, 2} with the count of the symmetric differenc
 
 ### Dependencies
 
-2.1 uses ContinuousRankLatticesAndFiltrationsPartIII §1.1. 2.2 uses LatticeSystemsWithRealScalingAndPlaces §§1.1, 1.2, 1.4 and 1.5, ContinuousRankLatticesAndFiltrations §1.1 and ContinuousRankLatticesAndFiltrationsPartIII §2.1. 2.3 uses 2.1 and 2.2, LatticeSystemsWithRealScalingAndPlaces §2.4, ContinuousRankLatticesAndFiltrationsPartIII §1.1 and ContinuousRankLatticesAndFiltrations §5.3.
+2.1 uses ContinuousRankLatticesAndFiltrationsPartIII §1.1. 2.2 uses LatticeSystemsWithRealScalingAndPlaces §§1.1, 1.2, 1.4 and 1.5, ContinuousRankLatticesAndFiltrations §1.1 and ContinuousRankLatticesAndFiltrationsPartIII §2.1. 2.3 uses 2.1 and 2.2, LatticeSystemsWithRealScalingAndPlaces §2.4, ContinuousRankLatticesAndFiltrationsPartIII §1.1 and ContinuousRankLatticesAndFiltrations §§5.1 and 5.3.
 
 ## Layer 3: Dominated and monotone convergence
 
@@ -324,7 +324,7 @@ Route. Write s_c = ⨅_a (x_a ⊔ y_(c−a)).
 - *Equal means.* shift_t x ∈ 𝔉(L) (ContinuousRankLatticesAndFiltrations §3.2). By 4.1(a), (c), 0 ≤ Q(shift_t x, y; s) = 2t·(m(x) + m(y) − m(s)) + t²·val(⊤) for every real t. So m(s) = m(x) + m(y), which is m(x ∗ y) by ContinuousRankLatticesAndFiltrations §7.2(b).
 - *Comparison.* Each term x_b ⊓ y_(c′−b) of the formula of ContinuousRankLatticesAndFiltrations §7.1 lies below x_a ⊔ y_(c′−a) for every a: if a ≤ b, x_b ≤ x_a, and if a > b, y_(c′−b) ≤ y_(c′−a). So ⨆_b (x_b ⊓ y_(c′−b)) ≤ s_(c′), and (x ∗ y)_c ≤ ⨅_(c′<c) s_(c′) = s_c by left-continuity of s. A comparable pair with equal means coincides (ContinuousRankLatticesAndFiltrations §8.1(d)), so x ∗ y = s.
 
-*Needs:* 1.2, 4.1; ContinuousRankLatticesAndFiltrations §§1.3, 3.2, 3.3, 7.1, 7.2 and 8.1; ContinuousRankLatticesAndFiltrationsPartIII §2.2.
+*Needs:* 1.2, 4.1; ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 3.2, 3.3, 7.1, 7.2 and 8.1; ContinuousRankLatticesAndFiltrationsPartIII §2.2.
 
 **Checks.**
 
@@ -368,7 +368,7 @@ Sums of random variables, with the square defect E[(X + Y − Z)²]; weighted su
 
 ### Dependencies
 
-4.1 uses 1.4, ContinuousRankLatticesAndFiltrations §§1.2, 3.3, 4.3, 4.4 and 5.1, and ContinuousRankLatticesAndFiltrationsPartIII §2.2. 4.2 uses 1.2 and 4.1, ContinuousRankLatticesAndFiltrations §§1.3, 3.2, 3.3, 7.1, 7.2 and 8.1, and ContinuousRankLatticesAndFiltrationsPartIII §2.2. 4.3 uses 4.2 and ContinuousRankLatticesAndFiltrations §§3.1 and 7.1.
+4.1 uses 1.4, ContinuousRankLatticesAndFiltrations §§1.2, 3.3, 4.3, 4.4 and 5.1, and ContinuousRankLatticesAndFiltrationsPartIII §2.2. 4.2 uses 1.2 and 4.1, ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 3.2, 3.3, 7.1, 7.2 and 8.1, and ContinuousRankLatticesAndFiltrationsPartIII §2.2. 4.3 uses 4.2 and ContinuousRankLatticesAndFiltrations §§3.1 and 7.1.
 
 ## Layer 5: Integrated degrees of arbitrary functions
 
@@ -392,7 +392,7 @@ Route:
 
 **Checks.**
 
-- *A flag in 𝔽₂².* With val the dimension, the filtration equal to 𝔽₂² for a ≤ 2, to a line for 2 < a ≤ 5 and to 0 after has ID_val = 2·2 + 3·1 = 7, its first moment.
+- *A flag in 𝔽₂².* With val the dimension, the filtration equal to 𝔽₂² for a ≤ 1, to a line for 1 < a ≤ 4 and to 0 after has ID_val = 1·2 + 3·1 = 5, its first moment: its rank measure has mass 1 at 1 and at 4.
 - *A negative level and a non-monotone degree.* On the subspaces of K², let deg(K²) = 1, deg(ℓ) = 2 for a line ℓ, and x equal to K² for a ≤ −1, to ℓ for −1 < a ≤ 1 and to 0 after. Then (a) gives −1·1 + 2·2 = 3. Directly, ∫_(0<a≤1) deg(ℓ) da = 2 and ∫_(−1<a≤0) (deg(ℓ) − deg(K²)) da = 1.
 - *f(⊤) = ⊤ is needed in (b).* Let f be the inclusion of the chain [0, 1] into the chain [0, 2], both with val and deg the identity, and x = const_1. Then ID_(deg∘f)(x) = 1. But f∘x has the value 1 on (−∞, 1], and the integral of deg(f(x_a)) − deg(2) = −1 over a ≤ 0 diverges.
 - *Shifts and one-step filtrations.* By (d), ID_deg(shift_c 1_S) = deg(S) + c·deg(⊤). By (a) for the levels c < c + 1 it is c·deg(⊤) + 1·deg(S), the same.
@@ -450,7 +450,7 @@ Route:
 
 ### Examples
 
-The flag of 𝔽₂² with first moment 7; a degree on the subspaces of K² that is not monotone; the inclusion of [0, 1] into [0, 2]; the mean and the mixed moments as integrated degrees of Lipschitz degrees; the subsets of {1, 2} with the function that is 1 on singletons; the uniform variable with spiking degrees.
+The flag of 𝔽₂² with first moment 5; a degree on the subspaces of K² that is not monotone; the inclusion of [0, 1] into [0, 2]; the mean and the mixed moments as integrated degrees of Lipschitz degrees; the subsets of {1, 2} with the function that is 1 on singletons; the uniform variable with spiking degrees.
 
 ### Dependencies
 
@@ -458,7 +458,7 @@ The flag of 𝔽₂² with first moment 7; a degree on the subspaces of K² that
 
 ## Downstream consumers
 
-In the source development, the filtrations of a module with a real rank are L² filtrations of its lattice of subspaces, and its steps from the Gaussian model on compute with them as with square-integrable random variables (LSABC26, src/New/Foundations/RankModule/Filtration.lean). A roadmap stating those steps would cite 2.3 for the sorting inequality, 3.1 and 3.3 for limits, and 4.2 and 4.3 for convolution.
+In the source development, the filtrations of a module with a real rank are L² filtrations of its lattice of subspaces, and the steps of its outline from the Gaussian model to the Witt vanishing theorem compute with them as with square-integrable random variables (LSABC26, src/New/Foundations/RankModule/Filtration.lean). A roadmap stating those steps would cite 2.3 for the sorting inequality, 3.1 and 3.3 for limits, and 4.2 and 4.3 for convolution.
 
 ## Scope and ownership
 
@@ -514,9 +514,9 @@ No declaration is used directly. The measure algebra of the Checks is that of Co
 - §1.2: the triangle inequality and monotonicity of rel, rd as a metric with ⊔, ⊓ continuous and the order closed; used in 1.1, 1.3, 1.4, 3.1, 3.2 and 4.1.
 - §1.3: least upper bounds of directed sets and greatest lower bounds of codirected sets with the values of val, the bounds of monotone sequences, the complete-lattice structure and the distributive laws over directed joins and codirected meets; used in 1.1, 1.2, 3.2, 3.3 and 4.2.
 - §1.4(b): the measure algebra of a finite measure; used in 5.3 and in Checks.
-- §§3.1–3.4: L² filtrations with conditions (1)–(6), finite-step filtrations, const_c, 1_S and shifts, reparametrisations (dilations, truncations, shifts), and images under maps of controlled rank; used in 1.2, 1.4, 3.3, 4.1–4.3, 5.1 and 5.3.
+- §§3.1–3.4: L² filtrations with conditions (1)–(6), finite-step filtrations, const_c, 1_S and shifts, reparametrisations (dilations, truncations, shifts), and images under maps of controlled rank; used in 1.1, 1.2, 1.4, 3.3, 4.1–4.3, 5.1 and 5.3.
 - §§4.2–4.4: the joint rank measure with its uniqueness, its marginals and total mass, the moments m and M, and joint measures of reparametrised filtrations as image measures; used in 4.1 and 5.3.
-- §5.1: the definition of d through I(x, y, r), d² = ∫ (s − t)² dν_(x,y), and d(x, y)² = M(x, x) + M(y, y) − 2M(x, y); used in 1.3, 1.4, 4.1 and 5.3.
+- §5.1: the definition of d through I(x, y, r), d² = ∫ (s − t)² dν_(x,y), and d(x, y)² = M(x, x) + M(y, y) − 2M(x, y); used in 1.3, 1.4, 2.3, 4.1 and 5.3.
 - §5.2: ∫ rd(x_a, y_a) da ≤ val(⊤)^(1/2)·d(x, y); used in 1.3. §5.3: d is a metric; used in 2.3.
 - §7.1: the sup-convolution formula and x ∗ y ∈ 𝔉(L); used in 4.2 and 4.3. §7.2(b): m(x ∗ y) = m(x) + m(y); used in 4.2.
 - §8.1(d): x ≤ y and m(y) ≤ m(x) imply x = y; used in 4.2. Layer 8: the integrated degree ID_deg; used in Layer 5.
