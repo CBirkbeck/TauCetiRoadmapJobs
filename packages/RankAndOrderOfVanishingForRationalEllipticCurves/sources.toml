@@ -8,7 +8,7 @@ title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
 locator_scheme = "theorem"
-locator = "Theorem 1.1 (p. 1); Theorems 1.2 and 1.3 (p. 2); Section 1.3, paragraph 'From points to vanishing', with its use of [36, Corollary 1.4] (p. 4); paragraph 'Organization of the proof' (p. 11); Theorem 2.8 (p. 17); Proposition 2.16 (p. 19); Proposition 3.1 (p. 21); citation of Elkies [15] (p. 15); Theorem 6.2 (p. 354); Theorem 12.1 (p. 756); Theorem 13.6 (p. 796); Theorem 14.3 (p. 828); Theorem 15.1 (p. 873); Corollaries 16.1 and 16.3 (p. 889), 16.5 (p. 890), 16.7 (p. 891) and 16.9 (p. 892)"
+locator = "Theorem 1.1 and Section 1, the Euler product (p. 1); Theorems 1.2 and 1.3 with the sentence before them, and Section 1.1 (p. 2); Section 1.3, paragraph 'From points to vanishing', with its use of [36, Corollary 1.4] (p. 4); paragraph 'Organization of the proof' (p. 11); Theorems 12.1 (p. 756), 13.6 (p. 796), 14.3 (p. 828) and 15.1 (p. 873); Corollaries 16.1 and 16.3 (p. 889), 16.5 (p. 890), 16.7 (p. 891) and 16.9 (p. 892)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
 fetched_at = "2026-12-20T14:09:23Z"
@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0 (repository head on 2026-12-20), Apache-2.0; machine-written, not refereed. 896 pages; the printed page numbers equal the page positions (no front matter). Cited by the PDF's own theorem numbers and printed pages; the LaTeX source build/main.tex was not used. The folder's README.md (same commit) was read for the citation block and the pointer to the Lean guide."
-cited_for = ["T1", "T6", "T7", "T8", "T9", "T10", "R11"]
+cited_for = ["2.1", "2.3", "5.3", "5.4", "6.2", "6.3"]
 
 [[source]]
 id = "OAI26RHE"
@@ -26,7 +26,7 @@ title = "The Riemann hypothesis for elliptic curves over Q and their symmetric p
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
 locator_scheme = "theorem"
-locator = "Corollary 1.4 with (1.1) (p. 3)"
+locator = "Theorem 1.1 (p. 1); Corollary 1.4 with (1.1) (p. 3)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
 fetched_at = "2026-12-20T14:20:06Z"
@@ -34,8 +34,8 @@ sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
-version_note = "Companion manuscript, reference [36] of OAI26BSD; same repository and commit 25d68c0, Apache-2.0; machine-written, not refereed. 988 pages; printed page numbers equal the page positions. Cited only for the corollary through which OAI26BSD obtains the order of vanishing in its upper bound; it is the source of the supplier TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions."
-cited_for = ["T6", "R11"]
+version_note = "Companion manuscript, reference [36] of OAI26BSD; same repository and commit 25d68c0, Apache-2.0; machine-written, not refereed. 988 pages; printed page numbers equal the page positions. Cited for its Theorem 1.1 (every zero of the completed L-function of E has real part 1) and for the corollary through which OAI26BSD obtains the order of vanishing in its upper bound."
+cited_for = ["5.2", "5.3"]
 
 [[source]]
 id = "OAI26lib"
@@ -44,7 +44,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "folder lean/OAI/NumberTheory, by path and declaration: BSD/ (Statement.lean, Assembly.lean, WeakBSD.lean, RADCOM.lean; RADCOM/HasOrder.lean, RADCOM/ShortBridge.lean, RADCOM/EC/Defs.lean, RADCOM/Hub/Heavy.lean, RADCOM/Join/Part24.lean); EllipticRank.lean and EllipticRank/ (Statement.lean, UpperOfArithmetic.lean, Main.lean); RankCircuits/ (Arithmetic.lean, Analytic/HW.lean, Analytic/HW/Radial.lean, Analytic/PNT.lean, XL/Modularity.lean, XL/Classic/Atlas.lean, XL/Classic/Stages.lean, LT/Coda.lean); guide lean/docs/386.md, section Scope. The declarations used are named in the target file."
+locator = "folder lean/OAI/NumberTheory, by path and declaration: BSD/ (Statement.lean, Assembly.lean, WeakBSD.lean, RADCOM.lean; RADCOM/HasOrder.lean, RADCOM/ShortBridge.lean, RADCOM/EC/Defs.lean, RADCOM/Join/Part24.lean); EllipticRank.lean and EllipticRank/ (Statement.lean, UpperOfArithmetic.lean, Main.lean); RankCircuits/ (Arithmetic.lean, Analytic/HW.lean, Analytic/HW/Radial.lean, Analytic/PNT.lean, XL/Modularity.lean, XL/Classic/Atlas.lean, XL/Classic/Stages.lean, LT/Coda.lean); Transcendence/MixedTate/Modular/Newform.lean (fricke). The declarations used are named in the README."
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/Statement.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/Statement.lean"
 fetched_at = "2026-12-20T14:10:50Z"
@@ -53,7 +53,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "Commit 25d68c0. The fetched file is BSD/Statement.lean; the other files named in the locator were read at the same commit through the same service. Consulted as text, not built; cited by path and declaration name only, never by line. Lean's acceptance of a proof is recorded only by the repository's own account."
-cited_for = ["T1", "T2", "T4", "T5", "T6", "T7", "T8", "T9", "T10"]
+cited_for = ["1.2", "2.1", "2.2", "2.3", "2.4", "3.1", "3.2", "4.1", "5.1", "5.2", "5.3", "5.4", "6.1", "6.2", "6.3"]
 
 [[source]]
 id = "OAI26CC"
@@ -71,4 +71,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "Commit 25d68c0. The fetched file is BSD.lean; BSD.json was read at the same commit through the same service. BSD.lean carries an Apache-2.0 header of The Formal Conjectures Authors (2026) with a line saying the file was modified; cited by path and declaration only."
-cited_for = ["T1", "T3"]
+cited_for = ["1.1", "2.3", "2.4", "6.3"]
