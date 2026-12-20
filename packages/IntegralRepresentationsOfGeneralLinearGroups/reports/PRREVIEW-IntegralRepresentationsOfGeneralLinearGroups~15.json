@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralRepresentationsOfGeneralLinearGroups~15",
+  "head": "c2639dac4b960567624d96b76b3ceb3c05efe2ea",
+  "pr": 7292,
+  "folder": "ShortGRH/IntegralRepresentationsOfGeneralLinearGroups",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 6,
+  "notes": "review of the change against main: 6 changed lines since ead5979. Checked: the two sentences added to 2.3 and the removal of AdelicUnitaryGroupsAndAlgebraicModularForms §6.1 from its Needs line (2.3 (d) recomputed from 2.3 (c) on Q(i), with a non-CM negative control; no input of 2.3 comes from §6.1); the remaining prose citation of §6.1 resolved at this head; the section cycle the change removes; depcheck 0 problems, section check 0 findings, elaboration exit 0, automatic checks all passed; record against the merge base (7 layers kept); the pull request's text. The seeded sample lies in untouched, unaffected text. Previous report: no finding; five format notes carried.",
+  "text": "3f70c3e6effb421f",
+  "supplier_gaps": "add"
+ }
+}
