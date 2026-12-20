@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TopologicalManifolds~6",
+  "head": "a92d2cde3c8f94e72e022ee1abb511ae59f82611",
+  "pr": 7231,
+  "folder": "TopologicalManifolds",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 3 changed lines since 4c91697. The change is one Downstream consumers entry naming PositivityOfUniversalPairings; checked against section 3.5 and against that roadmap's open head, which cites TopologicalManifolds section 3.5 for the two items named: correct. Previous R01 (Kirby's lemma for orientation-reversing homeomorphisms) and R02 (stems pi_5 and pi_6 cited from a Check of StringOrientation 2.3) are not repaired, text unchanged, and are carried; C01 (core = true) carried. Dependency check: 55 roadmaps, 195 edges, 0 problems. Section check: 85 unresolved lines, all for suppliers that are open pull requests (set aside). Suggested.lean unchanged, elaborates with ten sorry warnings only. No change outside the folder.",
+  "text": "b968426e24024bbc",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: this repair may edit only `README.md` and `Suggested.lean`, so the line `core = true` has to be added under `topic = \"math.GT\"` in `metadata.toml` by another change.",
+    "where": "`TauCetiRoadmap/TopologicalManifolds/metadata.toml`, a file this repair may not edit",
+    "raised": "PRREVIEW-TopologicalManifolds~6"
+   }
+  ]
+ }
+}
