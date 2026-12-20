@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometryOfNumbersAndQuadraticArithmetic~51",
+  "head": "4beff1e99a44bbe01cc1215e6a045193e2f5c115",
+  "pr": 7217,
+  "folder": "GeometryOfNumbersAndQuadraticArithmetic",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since 6c9c035. Checked: the box route of unipotentPropertyD for a connected unipotent subgroup (box inclusion, polar step, Tonelli bound recomputed on R, R^2 and Heisenberg), the reworded SL_d(Z) goodness sentence, the PU(1,n) scope sentence, the new Needs items (RepresentationTheory/LieGroups 5.3 on main, Mathlib LieAlgebra.isNilpotent_iff_forall), Shah1994 Lemma 1.10 and Kleinbock-Shah-Starkov 3.1.2-3.1.4 against the text, and the title and description against the head. Previous C01-C03 repaired; C04 (inherited gap finite-quadratic-arf, untouched text) carried as C02. Depcheck 0 problems; sections 0 findings; Suggested.lean elaborates with 21 sorry warnings and no error. Outside-folder hit on goals/fingerprint-changes set aside as the repository's required record. Seeded sample: none in changed text. Two small corrections (description omits the fingerprint record file; inherited gap).",
+  "text": "4391cecda80a3d6e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4beff1e99a44bbe01cc1215e6a045193e2f5c115",
+   "head": "6d68aca8d7b583724c503dc63ec859c90f5ec95c",
+   "findings": 2,
+   "lines": 14,
+   "folders": [
+    "GeometryOfNumbersAndQuadraticArithmetic"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "93cdbc67cec68257",
+   "to": "4391cecda80a3d6e"
+  }
+ }
+}
