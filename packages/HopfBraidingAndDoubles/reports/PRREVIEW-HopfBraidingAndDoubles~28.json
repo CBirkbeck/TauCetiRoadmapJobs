@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HopfBraidingAndDoubles~28",
+  "head": "578f68e7d08e5f1c986f8520fd713b88ba46369b",
+  "pr": 6892,
+  "folder": "HopfBraidingAndDoubles",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 215 changed lines since c8907c2. Previous finding R01 and corrections C01-C06, N01 checked one by one: all repaired. Layer 4 (4.1, 4.2), scope, supplier and reference text and the four added Lean declarations read in full; examples recomputed; library names opened at the pin; EGNO Examples 2.3.5, 2.10.13, 5.5.1 read at their locators (Humphreys 17 not readable); supplier citations resolved incl. LieHighestWeight 6.3 at this head; dependency and section checks clean; Suggested.lean elaborates with sorry warnings only; one-tactic probes fail on both new theorems; the outside-folder flag (fingerprint record) set aside as a false positive.",
+  "text": "d0ddfd182547a3f5",
+  "supplier_gaps": "add"
+ }
+}
