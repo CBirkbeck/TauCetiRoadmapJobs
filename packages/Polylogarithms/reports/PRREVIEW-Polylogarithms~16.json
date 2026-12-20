@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-Polylogarithms~16",
+  "head": "30b92e5661d1f6ff9a0a60a9fe288e1bc99bce4f",
+  "pr": 7287,
+  "folder": "Polylogarithms",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 47 changed lines since d021023. Checked: the split of 5.13 into 5.13 and 5.13a item by item against the README at the merge base (nothing removed); the new citation K2SymbolsBrauer 9.5 and the unchanged supplier citations of the changed sections (5 rows); the roadmaps citing 5.13 (KatoEulerSystems, MotivicEtaleKTheory); 7 source locators of the seeded sample falling in the change (G04, D96 hold; Z07 locator wrong, untouched text); the adversarial table with computed values (10 rows); the pull request text. One finding (P2): 5.13 lost the sentence fixing the curve and its function field. Automatic checks all passed; depcheck 0 problems; section check 0 findings; elaboration gives 8 sorry warnings only.",
+  "text": "bb9c31834b8b37ea",
+  "supplier_gaps": "add"
+ }
+}
