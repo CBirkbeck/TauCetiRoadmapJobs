@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-VirtualFibering~6",
+  "head": "b3d712218c7ea80384be8750207a0c0090ed6c1d",
+  "pr": 7240,
+  "folder": "VirtualFibering",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "incremental re-review of 8 changed lines since 7dc3c3e: the change touches only the Downstream consumers list; both P2 findings of the previous review (Summary headlines refuted by T^3 and (S^3, empty); Tischler's theorem statable and absent from Suggested.lean, probe re-elaborated) are not repaired and are carried, as are four small corrections and one format note; the new consumer bullet was checked against TamenessAndTheCoveringTheorem at its open head (cites 2.2 and 2.3, true), the shortened bullet against VirtualPropertiesOfThreeManifoldGroups at its open head (6.1 is used: one new small correction); dependency check 0 problems, section check 36 lines all open-pull-request suppliers (set aside), Suggested.lean elaborates with 13 sorry warnings only; D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C04: this roadmap owns Tischler's theorem (§3.3, Scope), and RightAngledArtinGroupsAndSpecialCubeComplexes agrees.",
+    "where": "SuturedManifoldsAndTautFoliations Scope and Downstream consumers lines crediting Tischler's theorem",
+    "raised": "PRREVIEW-VirtualFibering~3"
+   }
+  ],
+  "text": "eaba78c88b54b51d",
+  "supplier_gaps": "add"
+ }
+}
