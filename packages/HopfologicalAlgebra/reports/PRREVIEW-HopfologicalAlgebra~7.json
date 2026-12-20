@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HopfologicalAlgebra~7",
+  "head": "6ea6287c447bc1553bc1b15f1ae7cc4052050e51",
+  "pr": 6879,
+  "folder": "HopfologicalAlgebra",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 114 changed lines since 414ef6e. Previous R01, C01-C04, N01-N03 all repaired. New R01 (P2): the docstring of taftBook_antipode_square asserts S² ≠ id exactly when Q ≠ 1, false for d = 0 (H = Q[t,t^-1], K = t, Q = 2). Checked: EGNO Example 5.5.6 and Qi §3.4 against the texts; QuantumGroups §8.5 on main; Mathlib Coalgebra.IsSkewPrimitiveElem convention; dependency check 0 problems; section check 0 findings; fingerprint record 5 editorial, 0 problems; Suggested.lean elaborates with sorry warnings only; description agrees with the head. Outside-folder flag on the fingerprint record file set aside as a false positive.",
+  "text": "0569f324503593cc",
+  "supplier_gaps": "add"
+ }
+}
