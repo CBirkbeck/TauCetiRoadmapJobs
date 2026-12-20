@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-ZerosOfEllipticLFunctions~1",
+  "head": "8cae90537e393c9f8c814e78a29204dc73019274",
+  "pr": 7622,
+  "folder": "ZerosOfEllipticLFunctions",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review. Published mathematics fails for headline 6.3 (symmetric powers): its only source is OAI26RHE Theorems 1.3 and 11.17 (unrefereed openai/math preprint, read at pp. 1-2). Maintainers' decision 1 weighed and not applicable: the openai/math Lean guide lean/docs/386.md (commit 25d68c0, line 20 of the cached text) says the symmetric-power extension is not formalised; Radial.lean carries Radial.ellipticRH for the elliptic case only. Venues: Mes86 Compositio 58 (1986) read on Numdam; Bob13 Open Book Series 1 (2013) from MSP listing; Suz22 IJNT 21 (2025) from arXiv and index records. Web searches found no refereed source for 6.3. Field, personal mathematics (no cited author is CBirkbeck) and fit pass. The head differs from the earlier reviewed head f18bb59 only by the folder rename. The worker reported every automatic check passed. No other step was run.",
+  "text": "319072db25d7391a",
+  "supplier_gaps": "add"
+ }
+}
