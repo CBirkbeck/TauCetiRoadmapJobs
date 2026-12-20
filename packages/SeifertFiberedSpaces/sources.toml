@@ -18,3 +18,73 @@ status = "certified"
 accessed = "2026-12-18"
 version_note = "arXiv v1"
 cited_for = ["7.2"]
+
+[[source]]
+id = "Wil07"
+authors = "Henry Wilton"
+title = "Elementarily free groups are subgroup separable"
+year = 2005
+arxiv = "math/0511414v1"
+locator_scheme = "theorem"
+locator = "Definition 1.1, Lemmas 1.2 and 1.4, Corollaries 3.3 and 3.4"
+url = "https://arxiv.org/abs/math/0511414v1"
+fetched_from = "https://arxiv.org/pdf/math/0511414v1"
+fetched_at = "2026-12-20T22:01:02Z"
+sha256 = "dbf90956bcc311765b8792b2ac3993efd245b7b253bdf0236ee8f554bff99bfd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v1"
+cited_for = ["7.4"]
+
+[[source]]
+id = "Wil08"
+authors = "Henry Wilton"
+title = "Hall's Theorem for limit groups"
+year = 2006
+arxiv = "math/0605546v4"
+locator_scheme = "theorem"
+locator = "Definition 1.4, Theorems A and B"
+url = "https://arxiv.org/abs/math/0605546v4"
+fetched_from = "https://arxiv.org/pdf/math/0605546v4"
+fetched_at = "2026-12-20T22:01:07Z"
+sha256 = "069a4528981a974c232766d0560f416bec01020e139431221e73af4a8757c289"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v4"
+cited_for = ["7.4"]
+
+[[source]]
+id = "MMP"
+authors = "Jason Fox Manning, Eduardo Martinez-Pedroza"
+title = "Separation of Relatively Quasiconvex Subgroups"
+year = 2008
+doi = "10.2140/pjm.2010.244.309"
+arxiv = "0811.4001v3"
+locator_scheme = "theorem"
+locator = "Section 1 and Corollary 2.4"
+url = "https://arxiv.org/abs/0811.4001v3"
+fetched_from = "https://arxiv.org/pdf/0811.4001v3"
+fetched_at = "2026-12-20T22:01:13Z"
+sha256 = "235574f0a74b84178684b56db1bc64a6f061eced65d1043e486f43293b00aff6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["7.4"]
+
+[[source]]
+id = "Wal68"
+authors = "Friedhelm Waldhausen"
+title = "On irreducible 3-manifolds which are sufficiently large"
+year = 1968
+doi = "10.2307/1970594"
+locator_scheme = "section"
+locator = "Section 7"
+url = "https://doi.org/10.2307/1970594"
+licence_class = "none"
+status = "uncertified"
+accessed = "2026-12-20"
+version_note = "Ann. of Math. (2) 87 (1968), 56-88; paywalled (JSTOR). The isotopy theorem is Theorem 7.1 there, as cited by J. F. Manning and C. Neofytidis, arXiv:2503.02873, proof of Lemma 3.10."
+cited_for = ["5.6"]

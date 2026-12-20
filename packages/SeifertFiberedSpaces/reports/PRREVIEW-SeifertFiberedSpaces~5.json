@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SeifertFiberedSpaces~5",
+  "head": "ec96c0daa4df5962b31781648e5aac33416b8632",
+  "pr": 7165,
+  "folder": "SeifertFiberedSpaces",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 16 changed lines since 7d9dc00. Checked: the new Hantzsche-Wendt gluing sentence of 5.2's Check (bases, Euler number, H1 = (Z/4)^2, CFW Theorems 4.13 and 4.17 and the paragraph after, PositivityOfUniversalPairings 8.3 at its head); the rewritten and removed consumer entries against the five consumers at their heads; the seeded sample where it falls in the change (5.2); the pull request's text. Automatic checks rerun: the check of section needs prints 8 unresolved citations of two suppliers that are open pull requests (R01, P2); dependency check 0 problems; Suggested.lean elaborates with 8 sorry warnings and no errors. Two small corrections on the consumer list and the description.",
+  "text": "0b367e7e6093f38d",
+  "supplier_gaps": "add"
+ }
+}
