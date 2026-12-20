@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuasiIsometries~6",
+  "head": "59a3a3143475fd3ecd0f1c0468b133025852fd53",
+  "pr": 6800,
+  "folder": "QuasiIsometries",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "Full re-review. Previous R02 and C01-C06 repaired; previous R01 (objects owned by CoarseGeometryOfGroupsDictionary on main, uncited) not repaired and raised again as R01 (P2). All statements of the 15 sampled sections and the headline theorems recomputed (adversarial table); Suggested.lean elaborates with 21 sorry warnings only; 35 signatures compared; one-tactic probe closes none of the 21 theorems; dependency check 0 problems, section check 0 findings; no change outside the folder. Sources: Cornulier-de la Harpe Definitions 3.B.1 and 3.B.5 read on arXiv; Clay-Margalit, Bridson-Haefliger, Loeh, Milnor and Svarc not readable legally. Nine code-font names flagged by the automatic identifier check set aside (library names and marked proposed names).",
+  "text": "130e572e3931856f",
+  "supplier_gaps": "add"
+ }
+}
