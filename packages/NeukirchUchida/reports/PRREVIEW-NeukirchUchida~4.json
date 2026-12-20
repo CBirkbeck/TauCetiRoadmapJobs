@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeukirchUchida~4",
+  "head": "ae39318041011a17f905a4a2775846f67b5b51a7",
+  "pr": 6839,
+  "folder": "NeukirchUchida",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 7 changed lines since 9e4db37: the errata citation added to the Check of 3.3 and its reference entry were checked against the NSW errata read at the cited address (entry for pp. 422-423 present in both lists); the citation of DecompositionGroupsOfNumberFields 0.1 resolved at this head; dependency check 0 problems, section check 0 findings; targeted build and elaboration succeed with sorry the only warning; title and description checked against the head; C01 and N01 carried, not blocking.",
+  "text": "cb33fb2360640935",
+  "supplier_gaps": "add"
+ }
+}
