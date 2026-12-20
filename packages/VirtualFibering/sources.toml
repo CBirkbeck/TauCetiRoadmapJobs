@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "VirtualFibering"
+
+[[source]]
+id = "FK14"
+authors = "Stefan Friedl, Takahiro Kitayama"
+title = "The virtual fibering theorem for 3-manifolds"
+year = 2012
+arxiv = "1210.4799v3"
+locator_scheme = "theorem"
+locator = "Proposition 3.3"
+url = "https://arxiv.org/abs/1210.4799v3"
+fetched_from = "https://arxiv.org/pdf/1210.4799v3"
+fetched_at = "2026-12-20T03:53:51Z"
+sha256 = "cc2ef136f6dd7d78a166661102b268f2d4f171f1fc8f091c8ba63670d45a04d5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["6.3"]
+
+[[source]]
+id = "AFW15"
+authors = "Matthias Aschenbrenner, Stefan Friedl, Henry Wilton"
+title = "3-manifold groups"
+year = 2012
+arxiv = "1205.0202v3"
+locator_scheme = "theorem"
+locator = "Proposition 8.11"
+url = "https://arxiv.org/abs/1205.0202v3"
+fetched_from = "https://arxiv.org/pdf/1205.0202v3"
+fetched_at = "2026-12-20T03:54:16Z"
+sha256 = "1981425b67e661826ce6552464044381279a945807dcb33119d3a18a03dd728e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["2.4"]
