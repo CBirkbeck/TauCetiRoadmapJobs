@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormResidueIsomorphism~4",
+  "head": "01a180088ae20405ba1795ba29028d0e080803ee",
+  "pr": 7211,
+  "folder": "NormResidueIsomorphism",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 79 changed lines since b04dcae. Checked: previous R01 (extension of the operations to pointed motivic spaces) and C01 (needs of 5.2, the constant) both repaired; changed passages in Conventions, 4.1, 5.1, 5.2, the supplier contracts and References; the Cartan computation of 5.2 redone for odd l and l = 2; Voe11 section 2 convention and the paragraph after Corollary 3.5 read; 10 supplier citations resolved (UnstableMotivicHomotopyTheory 0.2, 5.1, 5.2, MotivicSteenrodOperations 0.1, 2.2, 2.3, 5.5, MotivesAndAlgebraicCycles 4.12). Seeded sample where it falls in changed passages: 4.1, 5.1. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry the only warning. One small correction (L^res of UnstableMotivicHomotopyTheory 0.3 rather than L_* of 0.2). Deferred D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "This roadmap and two of its suppliers supply each other, so supply between them has no single direction",
+    "where": "NormVarietiesAndRostVarieties §§1.2, 1.4 and SeveriBrauerVarietiesAndMerkurjevSuslin §3.4",
+    "raised": "PRREVIEW-NormResidueIsomorphism~1"
+   }
+  ],
+  "text": "c83062ca66e20379",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "01a180088ae20405ba1795ba29028d0e080803ee",
+   "head": "6031b8fa85d07510d1fb1b2fd136149fd853bb56",
+   "findings": 1,
+   "lines": 17,
+   "folders": [
+    "NormResidueIsomorphism"
+   ],
+   "corrections": true,
+   "onto": "dafd1dabc8cc1d1efdca49d2ef33064ef0c88633"
+  }
+ }
+}
