@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-StableSetsOfPrimes~3",
+  "head": "cf4f0f8983d4736b44535744c7088c1c286511e4",
+  "pr": 7247,
+  "folder": "StableSetsOfPrimes",
+  "date": "2026-12-20",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full re-review. All nine findings, five corrections and the format note of the previous review are repaired. New: the Conventions' claim on real places in special cases is false (instance Q(sqrt 7), n = 8), Thm. 5.1(A) is statable and absent (elaborated probe), three Summary bullets lack hypotheses. Sample: the fifteen seeded sections and all Ivanov 2016 locators read against arXiv:1309.2800v2; Shimizu Lemma 4.1, Ivanov 2017 Rem. 3.11 and Ivanov 2019 section 1 read; NSW not readable. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry only, one-tactic probe closes nothing; the letI hits of the automatic checks set aside as false positives.",
+  "text": "1c0f8f267ad32aa0",
+  "supplier_gaps": "add"
+ }
+}
