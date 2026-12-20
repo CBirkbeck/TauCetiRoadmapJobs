@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MaassForms~9",
+  "head": "5d4d6364a1d8d155f5a4edff6ce467d26d259b61",
+  "pr": 7284,
+  "folder": "MaassForms",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 7bd4391. The changed Layer 6 Dependencies line was checked citation by citation against AutomorphicLFunctionsAndLocalFactors at this head and on main (AL.R.1-AL.R.3, AL.2.1.4, AL.2.6.1, AL.2.6.2, AL.3.16.1, AL.3.16.2, AL.3.5-AL.3.6 all exist and state what is used; the supplier's table maps the former AL.2.6.3-4 to AL.3.16.1-2) and against the Needs lines of 6.1-6.4; six adversarial rows with computed values; dependency check 0 problems and section check 0 findings, both rerun; citation reader keeps all 20 citations on the three lines read; record unchanged (9 layers, no heading or declaration removed); automatic checks all passed including the targeted build, Suggested.lean identical to main and not elaborated again; no sampled target lies in changed or affected text, no source locator opened. One small correction (the line omits AL.2.2.4 and AL.3.3.5, which 6.1 needs) and one format note (no section sign before the list).",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
