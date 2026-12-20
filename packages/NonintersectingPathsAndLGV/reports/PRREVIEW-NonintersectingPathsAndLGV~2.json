@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonintersectingPathsAndLGV~2",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "NonintersectingPathsAndLGV",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 5,
+  "notes": "review of the change against main: 290 changed lines since 04537b0. Checked: the new sections 2.3-2.5 against Stanley EC1 pp. 246-248 (author's copy) and Krattenthaler's survey pp. 52-53 (8 locators, all of the seeded sample that falls in the change); every statement and Check of 2.3-2.5 by exact enumeration (625 endpoint pairs, 8704 crossing pairs, 60000 monotone cases, 20000 symbolic determinants, 9273 avoiding-set instances); the 13 theorems of Suggested.lean elaborate with sorry as the only warning and none closes in one tactic; 12 library declarations opened at the pins; the README at the merge base keeps every layer and item; dependency check and section check clean; the one automatic hit (the fingerprint record outside the folder) set aside as required by the repository's rules. Two small corrections (new theorems stated on local copies of carriers the pinned Tau Ceti has; untouched 1.1 and crossing step lack their In Tau Ceti lines) and five format notes, none blocking.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
