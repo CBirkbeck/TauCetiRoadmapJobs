@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ScatteringDiagrams~10",
+  "head": "9908be9c26d64da2de1949cc6b7eeaadee21670e",
+  "pr": 7296,
+  "folder": "ScatteringDiagrams",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "review of the change against main: 435 changed lines since a342989. Checked: scope of the added sections 1.5-1.7 (GHS Construction 1.1, Mem. AMS 2022; Gross-Siebert, Annals 2011, Definitions 1.1-1.2, venues through Crossref); the adversarial table with computed values for the facet-map sign condition, the four- and eight-quadrant Check, the three local tests, uniqueness, the S2 connectivity argument, the boundary incidence of 0.8 and 1.8, the boundary theta extension of 5.4 and the focus-focus facet maps of 6.3; sampled sections touched by the change (5.2, 6.2, 6.3) with their GHS and GS locators read in the text; the README at the merge base against the head item by item (ids kept, 1.5 split into 1.5 and new 1.8, one example bullet moved into section items); pinned Tau Ceti opened for the tangent-cone theorems and IntegralAffineEquiv; overlap with ConeComplexesAndSubdivisions read; all automatic checks pass, dependency check 0 problems, Suggested.lean elaborates with sorry warnings only (no Lean change); the section check is unavailable in this checkout.",
+  "text": "db11319416c59c46",
+  "supplier_gaps": "add"
+ }
+}
