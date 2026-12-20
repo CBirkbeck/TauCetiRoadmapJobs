@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MetaplecticAutomorphicForms~25",
+  "head": "5d4d6364a1d8d155f5a4edff6ce467d26d259b61",
+  "pr": 7284,
+  "folder": "MetaplecticAutomorphicForms",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 54 changed lines since 7bd4391. Every changed citation resolved at this head (24 section ids of AutomorphicLFunctionsAndLocalFactors, AnalyticNumberTheoryPartII 5.3g and 5.3h, AnalyticNumberTheoryPartI 2.1a and 2.3a) and compared with what each section uses; each layer's Dependencies paragraph compared with its sections' Needs lines; sampled target 8.73 recomputed against BFH90 (7.20), (7.33), (7.34), the other sampled targets lie outside the change; record against the merge base intact (no heading, layer, item or Lean declaration removed); automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; trial merge with the other open pull request changing this README conflicts in 9 passages. One P2: the Dependencies of Layers 0, 2 and 3 cite 5.3g (number fields only) in place of AL.0.3.1 for local fields of positive characteristic.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
