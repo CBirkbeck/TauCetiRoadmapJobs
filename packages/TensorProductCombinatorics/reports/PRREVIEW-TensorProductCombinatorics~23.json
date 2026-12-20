@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorProductCombinatorics~23",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "TensorProductCombinatorics",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 21 changed lines since 04537b0. Checked: the changed route sentence of §1.5, its Needs line, Layer 1's Dependencies and the new supplier contract against LatticePointEnumeration §3.1 and its Suggested.lean at this head; the previous report's corrections (all repaired or gone at this head); adversarial table with computed values (A2 tangent cones, Brion sum a+1, (4.24)/(4.25) on small families, cone over a square for C01); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 18 sorry warnings and no error; record of 9 layers kept. None of the seeded sample falls in changed or affected text. The outside-folder hit on goals/fingerprint-changes was set aside as required by the repository's rules.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
