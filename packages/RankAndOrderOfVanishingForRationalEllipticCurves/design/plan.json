@@ -1,0 +1,879 @@
+{
+ "roadmap": "RankAndOrderOfVanishingForRationalEllipticCurves",
+ "title": "Rank and order of vanishing for rational elliptic curves",
+ "parent": null,
+ "summary": "The rank equality for elliptic curves over ℚ in the manuscript's meromorphic and internal forms, the exact bridge to Tau Ceti's weak BSD predicate and to EllipticCurvePeriodsAndModularParametrizations §3.7, modularity in coefficient form, a uniform prime count from a zero-free half-plane, the radial bound and two joint statements (containing the Riemann hypothesis for L(E, s) and both rank inequalities), and the deduction of the rank equality from those joint statements.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Orders of Dirichlet series under continuation",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "LSeries.meromorphicOrderAt_eq_of_meromorphicContinuation",
+     "statement": "For a : ℕ → ℂ, two meromorphic continuations of LSeries a from right half-planes have the same meromorphic order at every point; if σ_a(a) < ∞ and a(n) ≠ 0 for some n ≥ 1 every such order is finite; if σ_a(a) = ∞ then LSeries a ≡ 0 and every continuation has order ∞ everywhere.",
+     "hypotheses": [
+      "a : ℕ → ℂ",
+      "σ₁, σ₂ ∈ ℝ",
+      "L₁, L₂ meromorphic at every point of ℂ, Lᵢ = LSeries a on Re s > σᵢ"
+     ],
+     "locator": {
+      "source": "OAI26CC",
+      "where": "BSD.lean, HasseWeil.HasMeromorphicContinuation"
+     },
+     "prerequisites": [
+      "mathlib:Meromorphic",
+      "mathlib:meromorphicOrderAt",
+      "mathlib:meromorphicOrderAt_congr",
+      "mathlib:isClopen_setOfPred_meromorphicOrderAt_eq_top",
+      "mathlib:LSeries_analyticOnNhd",
+      "mathlib:LSeriesSummable_iff_of_re_eq_re",
+      "mathlib:LSeries_eventually_eq_zero_iff'",
+      "tauceti:TauCeti.eventuallyEq_of_meromorphic_of_eqOn_halfPlane"
+     ],
+     "api": [
+      {
+       "name": "meromorphic continuation from Re s > σ",
+       "role": "definition",
+       "statement": "L : ℂ → ℂ meromorphic at every point with L(s) = LSeries a s for Re s > σ"
+      },
+      {
+       "name": "finite order clause",
+       "role": "theorem",
+       "statement": "σ_a(a) < ∞ and a(n) ≠ 0 for some n ≥ 1 give mord(L, z) ≠ ∞ for every z"
+      },
+      {
+       "name": "divergence clause",
+       "role": "theorem",
+       "statement": "σ_a(a) = ∞ gives LSeries a ≡ 0 and mord(L, z) = ∞ for every z"
+      }
+     ],
+     "tests": [
+      {
+       "name": "factorial",
+       "kind": "degenerate",
+       "statement": "a(n) = n!: σ_a = ∞, the zero function is a continuation, order ∞ everywhere; the meromorphic order statement is false, not vacuous"
+      },
+      {
+       "name": "only a(0)",
+       "kind": "non-example",
+       "statement": "a(0) = 1, a(n) = 0 otherwise: σ_a = −∞ yet LSeries a ≡ 0 and order ∞; a finiteness hypothesis 'a ≠ 0' would be false"
+      },
+      {
+       "name": "zeta",
+       "kind": "computation",
+       "statement": "a ≡ 1: riemannZeta continues it; orders −1 at 1, 0 at 0, 1 at −2"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "LSeries.isContinuationOn_order_of_meromorphic",
+     "statement": "For a : ℕ → ℂ, z₀ ∈ ℂ, n ∈ ℕ: (M) some meromorphic continuation from a right half-plane has mord n at z₀; (C) some Tau Ceti continuation (F, U) has z₀ ∈ U and every such has ord n at z₀; (V_τ) every convex pair (U, F) with U ⊇ {Re s > τ} ∋ z₀ has ord n. Then (M) ⇒ (C) and (M) ⇒ (V_τ) for every real τ; given a meromorphic continuation (C) ⇒ (M); given an entire extension and τ ≥ σ_a(a), (M) ⇔ (C) ⇔ (V_τ).",
+     "hypotheses": [
+      "a : ℕ → ℂ",
+      "z₀ ∈ ℂ",
+      "n ∈ ℕ",
+      "τ ∈ ℝ (with τ ≥ σ_a(a) for the equivalence)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/WeakBSD.lean, Rat.weakBSD"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "tauceti:LSeries.IsContinuationOn",
+      "tauceti:LSeries.HasEntireExtension",
+      "tauceti:LSeries.HasEntireExtension.exists_isContinuationOn_univ",
+      "tauceti:LSeries.IsContinuationOn.eqOn_of_subset",
+      "tauceti:TauCeti.meromorphicContinuation",
+      "mathlib:toMeromorphicNFOn",
+      "mathlib:MeromorphicNFAt.meromorphicOrderAt_nonneg_iff_analyticAt",
+      "mathlib:Set.Countable.isPathConnected_compl_of_one_lt_rank",
+      "mathlib:AnalyticAt.meromorphicOrderAt_eq",
+      "mathlib:AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq",
+      "mathlib:Convex.isPreconnected"
+     ],
+     "api": [
+      {
+       "name": "(M) implies (C)",
+       "role": "theorem",
+       "statement": "normal form of L on ℂ minus its countable pole set is a continuation with the same order"
+      },
+      {
+       "name": "(M) implies (V_τ)",
+       "role": "theorem",
+       "statement": "for τ ≥ σ_a a convex pair is a Tau Ceti continuation; for τ < σ_a no convex pair exists"
+      },
+      {
+       "name": "converse",
+       "role": "theorem",
+       "statement": "given a meromorphic continuation, (C) ⇒ (M); given an entire extension and τ ≥ σ_a, (V_τ) ⇒ (M)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "value at the point",
+       "kind": "non-example",
+       "statement": "G entire with the value at 1 changed satisfies (M) but is not analytic at 1: (C) needs the normal form"
+      },
+      {
+       "name": "pole on the segment",
+       "kind": "non-example",
+       "statement": "a ≡ 1, z₀ = 0: (M) and (C) hold with n = 0, (V_τ) holds vacuously for n = 0 and n = 5"
+      },
+      {
+       "name": "prime zeta",
+       "kind": "non-example",
+       "statement": "a = indicator of primes: (C) holds at z₀ = 2 with n = 0, (M) fails since P(s) − log(1/(s − 1)) is bounded as s → 1⁺"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The L-series of a rational elliptic curve and its L-functions",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "WeierstrassCurve.hasProd_localFactor_LSeries",
+     "statement": "For E elliptic over ℚ: a_{p^k}(E) is the T^k coefficient of P_p(E, T)^(−1) (ℚ_p polynomial); for Re s > 3/2, P_p(E, p^(−s)) ≠ 0 and HasProd (p ↦ P_p(E, p^(−s))^(−1)) (E.LSeries s) over Nat.Primes; E.LSeries s ≠ 0 there and > 0 for real s > 3/2.",
+     "hypotheses": [
+      "E : WeierstrassCurve ℚ, E.IsElliptic",
+      "s ∈ ℂ, 3/2 < Re s"
+     ],
+     "locator": {
+      "source": "OAI26BSD",
+      "where": "Section 1, the Euler product (p. 1), and Section 1.1, absolute convergence for Re s > 3/2 (p. 2)"
+     },
+     "prerequisites": [
+      "roadmap:EllipticCurveModularity Layer R29.4",
+      "roadmap:EllipticCurveModularity Layer R29.6",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §3.2",
+      "mathlib:WeierstrassCurve.localPolynomial",
+      "mathlib:WeierstrassCurve.localPowerSeries",
+      "mathlib:WeierstrassCurve.LFunction",
+      "mathlib:ArithmeticFunction.eulerProduct",
+      "mathlib:EulerProduct.eulerProduct_hasProd",
+      "mathlib:Rat.HeightOneSpectrum.primesEquiv",
+      "tauceti:WeierstrassCurve.isMultiplicative_LFunction",
+      "tauceti:WeierstrassCurve.hasse_bound"
+     ],
+     "api": [
+      {
+       "name": "coefficient reading",
+       "role": "theorem",
+       "statement": "a_{p^k} = coefficient of T^k in the inverse of P_p(E, T); prime-power recurrences"
+      },
+      {
+       "name": "Euler product",
+       "role": "theorem",
+       "statement": "HasProd over Nat.Primes of P_p(E, p^(−s))^(−1) with value E.LSeries s for Re s > 3/2"
+      },
+      {
+       "name": "nonvanishing",
+       "role": "theorem",
+       "statement": "E.LSeries s ≠ 0 for Re s > 3/2 (EPMP §3.2)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "11a1 factors at s = 2",
+       "kind": "computation",
+       "statement": "factor at 2 is 8/13, at 11 is 121/120; reciprocal convention gives 13/8"
+      },
+      {
+       "name": "11a1 coefficients",
+       "kind": "computation",
+       "statement": "inverse of 1 + 2T + 2T² gives a₄ = 2, a₈ = 0, a₁₆ = −4; at 11, a₁₂₁ = 1 not −10"
+      },
+      {
+       "name": "junk at 1",
+       "kind": "non-example",
+       "statement": "for 11a1 Σ abs(a_n)/n diverges so E.LSeries 1 = 0 while L(E, 1) ≈ 0.2538"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "WeierstrassCurve.IsLFunction",
+     "statement": "An L-function of an elliptic E over ℚ is an entire function with the Euler product of E over the rational primes. It is characterised as the entire extension of E.LSeries from Re s > 3/2, is unique, is nonzero on Re s > 3/2 (so has finite order everywhere), is a Tau Ceti continuation on ℂ and an EPMP §3.3 continuation, and exists by EPMP §3.3 (from ECM R29.6).",
+     "hypotheses": [
+      "E : WeierstrassCurve ℚ, E.IsElliptic"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Statement.lean, IsLFunction; RankCircuits/Analytic/HW/Radial.lean, IsLFunction.unique"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "gap:rational-prime-euler-product",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §3.2",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §3.3",
+      "roadmap:EllipticCurveModularity Layer R29.6",
+      "mathlib:HasProd.unique",
+      "mathlib:AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq",
+      "mathlib:Complex.differentiable_one_div_Gamma",
+      "mathlib:Complex.Gamma_ne_zero_of_re_pos",
+      "tauceti:LSeries.HasEntireExtension.of_extension_of_eq_on_lt_re",
+      "tauceti:LSeries.IsContinuationOn"
+     ],
+     "api": [
+      {
+       "name": "characterisation",
+       "role": "theorem",
+       "statement": "f has the Euler product iff f = E.LSeries on Re s > 3/2; entire such f is an L-function"
+      },
+      {
+       "name": "uniqueness",
+       "role": "theorem",
+       "statement": "two L-functions of E are equal"
+      },
+      {
+       "name": "finite order",
+       "role": "theorem",
+       "statement": "L(2) ≠ 0, ord(L, z) ∈ ℕ for every z"
+      },
+      {
+       "name": "library continuations",
+       "role": "theorem",
+       "statement": "HasEntireExtension, IsContinuationOn on ℂ, EPMP IsContinuation on ℂ"
+      },
+      {
+       "name": "existence",
+       "role": "theorem",
+       "statement": "every E has exactly one L-function (EPMP §3.3 from ECM R29.6)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "tsum is not an L-function",
+       "kind": "non-example",
+       "statement": "E.LSeries for 11a1 vanishes on Re s < 1 and not at 2, so it is not entire"
+      },
+      {
+       "name": "entire is needed",
+       "kind": "non-example",
+       "statement": "E.LSeries on Re s > 3/2 extended by 0 has the Euler product but differs from the L-function at 1"
+      },
+      {
+       "name": "orders",
+       "kind": "computation",
+       "statement": "11a1 order 0, 37a1 order 1 at s = 1 (EPMP §3.4)"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "WeierstrassCurve.MeromorphicRankStatement",
+     "statement": "HM_K(W): some meromorphic continuation L of W.LSeries from Re s > 3/2 has mord(L, 1) = Module.finrank ℤ W(K), for every number field K and W over K. RI(E): E has exactly one L-function and every L-function has ord(L, 1) = r ∈ ℕ with Module.rank ℤ E(ℚ) = r. Upper(E): exactly one L-function, nonzero on Re s > 3/2, ord = r ∈ ℕ with rank ≤ r. Lower(E): m ≤ ord(L, 1) implies m ≤ rank. Upper ∧ Lower ⇒ RI.",
+     "hypotheses": [
+      "K number field, W : WeierstrassCurve K",
+      "E : WeierstrassCurve ℚ, E.IsElliptic"
+     ],
+     "locator": {
+      "source": "OAI26BSD",
+      "where": "Theorem 1.1 (p. 1), Theorems 1.2 and 1.3 (p. 2)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.2",
+      "mathlib:Module.rank",
+      "mathlib:Module.finrank",
+      "mathlib:Module.le_rank_iff",
+      "mathlib:Meromorphic",
+      "mathlib:meromorphicOrderAt",
+      "mathlib:analyticOrderAt"
+     ],
+     "api": [
+      {
+       "name": "HM witness independence",
+       "role": "theorem",
+       "statement": "HM_K(W) iff a continuation exists and every one has order frk at 1"
+      },
+      {
+       "name": "Lower via points",
+       "role": "theorem",
+       "statement": "Lower(E) iff m ≤ ord gives m independent points of E(ℚ)"
+      },
+      {
+       "name": "assembly",
+       "role": "theorem",
+       "statement": "Upper(E) ∧ Lower(E) ⇒ RI(E)"
+      },
+      {
+       "name": "finite rank",
+       "role": "theorem",
+       "statement": "RI(E) ⇒ rk(E) finite and equal to frk(E)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "infinite rank",
+       "kind": "non-example",
+       "statement": "if rk were infinite, frk = 0 and HM would assert order 0; RI and Lower exclude it"
+      },
+      {
+       "name": "389a1",
+       "kind": "computation",
+       "statement": "order 2 at 1; Upper allows rank 0; Lower at m = 2 asks for (−1, 1), (0, 0)"
+      },
+      {
+       "name": "orders agree",
+       "kind": "compatibility",
+       "statement": "for the L-function analytic and meromorphic orders agree"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "WeierstrassCurve.weakBirchSwinnertonDyer_iff_meromorphicRankStatement",
+     "statement": "HM_K(W) ⇒ EPMP §3.7 weak assertion for W; HM_ℚ(E) ⇒ WeierstrassCurve.WeakBirchSwinnertonDyer E with no input; conversely, with the entire continuation (ECM R29.6 via EPMP §3.3), both imply HM_ℚ(E); RI ⇒ HM, and HM ⇒ RI by Mordell–Weil; so RI, HM, ∀E WeakBSD(E), ∀E §3.7(E) are equivalent.",
+     "hypotheses": [
+      "K number field, W : WeierstrassCurve K",
+      "E : WeierstrassCurve ℚ, E.IsElliptic"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/WeakBSD.lean, Rat.weakBSD"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.2",
+      "target:2.3",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §3.3",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §3.4",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §3.7",
+      "roadmap:EllipticCurves Layer 6",
+      "roadmap:EllipticCurves §7.3",
+      "roadmap:EllipticCurveModularity Layer R29.6",
+      "tauceti:WeierstrassCurve.WeakBirchSwinnertonDyer",
+      "tauceti:WeierstrassCurve.Affine.fg_point_of_numberField",
+      "mathlib:Module.finrank_eq_rank"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no summability needed",
+       "kind": "degenerate",
+       "statement": "with σ_a = ∞ HM is false by 1.1, so (a) and (b) are not vacuous"
+      },
+      {
+       "name": "converse needs continuation",
+       "kind": "non-example",
+       "statement": "§3.7 is vacuous without a convex continuation; over K ≠ ℚ only (a) is stated"
+      },
+      {
+       "name": "low rank",
+       "kind": "computation",
+       "statement": "11a1 and 37a1 satisfy all four statements with ranks 0 and 1 (GZK)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Modularity in coefficient form",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "WeierstrassCurve.IsModularInCoefficientForm",
+     "statement": "E is modular in coefficient form if there are N > 0 and integers t_q with d_q = q (q ∤ N), 0 (q ∣ N) such that (i) P_q(E, T) = 1 − t_q T + d_q T² for every prime q; (ii) t_q² ≤ 4q, and for q ∣ N, abs(t_q) ≤ 1 and t_q ≠ 0 iff v_q(N) = 1; (iii) some weight-2 cusp form f on Γ₀(N) has q-expansion Σ c(n) e^(2πinz) with c multiplicative from the recurrence c_q(k+2) = t_q c_q(k+1) − d_q c_q(k), and f ∣[2] W_N = ±f with Mathlib's slash (determinant factor included).",
+     "hypotheses": [
+      "E : WeierstrassCurve ℚ, E.IsElliptic"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/XL/Modularity.lean, Modularity; RankCircuits/XL/Classic/Atlas.lean, Atlas; RankCircuits/XL/Classic/Stages.lean, Score and Atlas.StrongAt; Transcendence/MixedTate/Modular/Newform.lean, fricke"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "gap:rational-prime-euler-product",
+      "mathlib:WeierstrassCurve.localPolynomial",
+      "mathlib:CuspForm",
+      "mathlib:CongruenceSubgroup.Gamma0",
+      "mathlib:Function.Periodic.qParam",
+      "mathlib:SlashAction",
+      "mathlib:HasSum",
+      "mathlib:Nat.factorization"
+     ],
+     "api": [
+      {
+       "name": "coefficients",
+       "role": "theorem",
+       "statement": "under (i), c(n) = a_n(E) for every n"
+      },
+      {
+       "name": "traces determined",
+       "role": "theorem",
+       "statement": "t_q is minus the T-coefficient of P_q(E, T)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "11a1",
+       "kind": "computation",
+       "statement": "N = 11, t₂ = −2, t₁₁ = 1, c(4) = 2 = a₄, c(121) = 1"
+      },
+      {
+       "name": "additive",
+       "kind": "computation",
+       "statement": "y² = x³ − x at 2: t₂ = 0, v₂(32) = 5"
+      },
+      {
+       "name": "determinant factor",
+       "kind": "non-example",
+       "statement": "without the factor the slash is N^(−1) f ∣[2] W_N; (iii) would force f = N² f"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "WeierstrassCurve.isModularInCoefficientForm",
+     "statement": "Every elliptic curve over ℚ is modular in coefficient form, with N the level of its attached newform and t_q = A_q(F).",
+     "hypotheses": [
+      "E : WeierstrassCurve ℚ, E.IsElliptic"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/XL/Modularity.lean, Modularity"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.1",
+      "roadmap:EllipticCurveModularity Layer R29.3",
+      "roadmap:EllipticCurveModularity Layer R29.4",
+      "roadmap:EllipticCurveModularity Layer R29.6",
+      "roadmap:EllipticCurves Layer 3",
+      "mathlib:WeierstrassCurve.hasGoodReduction_iff_isElliptic_reduction",
+      "mathlib:PadicInt.residueField",
+      "mathlib:ModularForm.hasSum_qExpansion",
+      "tauceti:WeierstrassCurve.hasse_bound",
+      "tauceti:HeckeRing.GL2.Newform.toCuspFormGamma0",
+      "tauceti:HeckeRing.GL2.Newform.coe_toCuspFormGamma0",
+      "tauceti:HeckeRing.GL2.Newform.qExpansion_coeff_prime_ne_zero_iff",
+      "tauceti:HeckeRing.GL2.Newform.normalizedFrickeOperatorCusp_eq_frickeSign_smul",
+      "tauceti:HeckeRing.GL2.Newform.frickeSign_eq_one_or_neg_one",
+      "tauceti:TauCeti.coe_normalizedFrickeOperatorCusp",
+      "tauceti:TauCeti.atkinLehnerNormalizer_weight_two"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "11a1 traces",
+       "kind": "computation",
+       "statement": "t₂ = −2 with t₂² = 4 ≤ 8; t₁₁ = 1 with v₁₁(11) = 1"
+      },
+      {
+       "name": "Fricke sign",
+       "kind": "computation",
+       "statement": "f_11 has Fricke eigenvalue −1 while the functional-equation sign is +1; the statement allows either sign"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "An effective count of primes",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "Chebyshev.abs_theta_sub_le_of_zeroFreeRightOf",
+     "statement": "P(σ): ∃ C > 0, ∀ y ≥ 1, abs(θ(y) − y) ≤ C y^σ (1 + log y)². (a) For 1/2 ≤ σ < 1, riemannZeta zero-free right of σ implies P(σ); (b) RiemannHypothesis implies P(1/2); (c) P(1/2) holds; (d) P monotone in σ and P(1) holds.",
+     "hypotheses": [
+      "σ ∈ ℝ, 1/2 ≤ σ < 1 for (a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/PNT.lean, W and Effective"
+     },
+     "prerequisites": [
+      "roadmap:RiemannHypothesisStatementsAndConsequences §9.2",
+      "roadmap:RiemannHypothesisStatementsAndConsequences §9.9",
+      "roadmap:GeneralizedRiemannHypothesisFromWindowBounds §5.2",
+      "mathlib:Chebyshev.theta",
+      "mathlib:Chebyshev.theta_le_log4_mul_x",
+      "mathlib:riemannZeta",
+      "mathlib:RiemannHypothesis",
+      "tauceti:TauCeti.ZeroFreeRightOf"
+     ],
+     "api": [
+      {
+       "name": "logarithmic form",
+       "role": "theorem",
+       "statement": "P(σ) iff abs(θ(e^x) − e^x) ≤ C e^(σx)(1 + x)² for x ≥ 0"
+      },
+      {
+       "name": "monotonicity",
+       "role": "theorem",
+       "statement": "P(σ) ⇒ P(σ′) for σ ≤ σ′; P(1) unconditionally"
+      }
+     ],
+     "tests": [
+      {
+       "name": "y = 1",
+       "kind": "degenerate",
+       "statement": "left side 1, so C ≥ 1; with log² y the bound fails at y = 1 for every C"
+      },
+      {
+       "name": "y = 2",
+       "kind": "computation",
+       "statement": "2 − log 2 ≈ 1.307 against C·√2·(1 + log 2)² ≈ 4.054 C"
+      },
+      {
+       "name": "x = 0",
+       "kind": "degenerate",
+       "statement": "empty prime sum, left side 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The radial bound and the two joint statements",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "WeierstrassCurve.RadialBound",
+     "statement": "RB(E): every L-function has ord(L, 1) = r ∈ ℕ with rk ≤ r. ZF(E): every L-function is nonzero on Re s > 1. Rad(E): some R with the Euler product of E, differentiable and nonzero on Re s > 1, with c < x Re(R′(1+x)/R(1+x)) eventually as x → 0⁺ for every natural r ≤ rk and real c < r. Rad ⇒ RB ∧ ZF; given an L-function, Rad ⇔ RB ∧ ZF.",
+     "hypotheses": [
+      "E : WeierstrassCurve ℚ, E.IsElliptic"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Arithmetic.lean, HW.RankBound and HW.Radial; RankCircuits/Analytic/HW/Radial.lean, Radial.rankBound and Radial.ellipticRH"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "mathlib:deriv",
+      "mathlib:HasProd",
+      "mathlib:AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq",
+      "mathlib:analyticOrderAt"
+     ],
+     "api": [
+      {
+       "name": "radial implies bounds",
+       "role": "theorem",
+       "statement": "Rad(E) ⇒ RB(E) ∧ ZF(E)"
+      },
+      {
+       "name": "converse",
+       "role": "theorem",
+       "statement": "with an L-function, RB(E) ∧ ZF(E) ⇒ Rad(E) taking R = L"
+      }
+     ],
+     "tests": [
+      {
+       "name": "37a1 sign",
+       "kind": "computation",
+       "statement": "x L′/L(1+x) → 1; with −L′/L the clause at r = 1, c = 1/2 fails"
+      },
+      {
+       "name": "pole at 1",
+       "kind": "non-example",
+       "statement": "a simple pole gives limit −1; clause r = 0, c = −1/2 fails"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "WeierstrassCurve.zeroFree_iff_completed_zeros_re_eq_one",
+     "statement": "For Λ entire, N ≥ 1, w = ±1 with Λ(s) = N^(s/2)(2π)^(−s)Γ(s) E.LSeries s on Re s > 3/2 and Λ(s) = w Λ(2 − s): L = Λ N^(−s/2)(2π)^s/Γ is the L-function of E, Λ = N^(s/2)(2π)^(−s)Γ L on Re s > 0, and ZF(E) iff every zero of Λ has real part 1.",
+     "hypotheses": [
+      "E : WeierstrassCurve ℚ, E.IsElliptic",
+      "Λ entire",
+      "N ∈ ℕ, N ≥ 1",
+      "w ∈ {1, −1}"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Theorem 1.1 (p. 1)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:5.1",
+      "roadmap:EllipticCurveModularity Layer R29.6",
+      "mathlib:Complex.Gamma",
+      "mathlib:Complex.Gamma_ne_zero_of_re_pos",
+      "mathlib:Complex.differentiable_one_div_Gamma",
+      "mathlib:Complex.Gamma_zero",
+      "mathlib:Complex.Gamma_neg_nat_eq_zero",
+      "mathlib:AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial zeros",
+       "kind": "non-example",
+       "statement": "L vanishes at 0, −1, −2, … while Λ(−k) = wΛ(2 + k) ≠ 0"
+      },
+      {
+       "name": "Gamma junk",
+       "kind": "non-example",
+       "statement": "the relation on all ℂ would force Λ(0) = 0 against Λ(0) = wΛ(2) ≠ 0"
+      },
+      {
+       "name": "11a1 centre",
+       "kind": "computation",
+       "statement": "Λ(1) = (√11/(2π))·0.2538 ≈ 0.1340 ≠ 0"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "definition",
+     "name": "RankAndOrderOfVanishing.ArithmeticJointStatement",
+     "statement": "Joint statement: P(1/2) implies RB(E), ZF(E) and Rad(E) for every elliptic E over ℚ. Equivalent to P(1/2) ⇒ ∀E Rad(E), and to P(1/2) ⇒ ∀E RB(E) ∧ ZF(E); its zero-free clause is the Riemann hypothesis for L(E, s) (5.2).",
+     "hypotheses": [
+      "none: a proposition, used only as a hypothesis"
+     ],
+     "locator": {
+      "source": "OAI26BSD",
+      "where": "Theorem 1.2 (p. 2); Section 1.3 with its use of OAI26RHE Corollary 1.4 (p. 4)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:4.1",
+      "target:5.1",
+      "gap:uniform-prime-count"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "low rank",
+       "kind": "computation",
+       "statement": "GZK (ArithmeticStatisticsPartVI, Heegner logarithm and low rank) gives RB for 11a1 (0 ≤ 0) and 37a1 (1 ≤ 1)"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "definition",
+     "name": "RankAndOrderOfVanishing.ShortModelJointStatement",
+     "statement": "Joint statement: given modularity in coefficient form, the conclusion of 5.3 for every E and P(1/2): for integers A, B with 4A³ + 27B² ≠ 0 and a > 0, if some elliptic E over ℚ carried to W_(A,B) has an L-function L with ord(L, 1) = a, then W_(A,B)(ℚ) contains a independent points.",
+     "hypotheses": [
+      "none: a proposition, used only as a hypothesis"
+     ],
+     "locator": {
+      "source": "OAI26BSD",
+      "where": "Theorem 1.3 (p. 2) and Theorem 15.1 (p. 873)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.1",
+      "target:4.1",
+      "target:5.3",
+      "gap:uniform-prime-count"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "37a1 short model",
+       "kind": "computation",
+       "statement": "y² = x³ − 16x + 16, 4(−16)³ + 27·16² = −9472, point (0, 4) of infinite order"
+      },
+      {
+       "name": "torsion",
+       "kind": "non-example",
+       "statement": "(5, 5) on 11a1 is nonzero but torsion, not independent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "The rank equality from the joint statements",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "RankAndOrderOfVanishing.upper_of_rankBound",
+     "statement": "If RB(E) for every elliptic E over ℚ, then Upper(E) for every E.",
+     "hypotheses": [
+      "∀ E, RB(E)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/UpperOfArithmetic.lean, upper_of_arithmetic"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no joint for nonvanishing",
+       "kind": "computation",
+       "statement": "11a1 at s = 2: positive factors 8/13, 121/120"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "RankAndOrderOfVanishing.lower_of_shortModel",
+     "statement": "If the conclusion of the short-model joint statement holds, then for every E, every L-function L and every m ≤ ord(L, 1), E(ℚ) contains m independent points; in particular Lower(E).",
+     "hypotheses": [
+      "conclusion of 5.4"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BSD/RADCOM/ShortBridge.lean, reduce_short, independent_of_short, lower_of_short"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:5.4",
+      "mathlib:WeierstrassCurve.exists_variableChange_isShortNF",
+      "mathlib:WeierstrassCurve.VariableChange",
+      "mathlib:Module.le_rank_iff",
+      "tauceti:WeierstrassCurve.Affine.Point.addEquivVariableChange"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scaling direction",
+       "kind": "computation",
+       "statement": "y² = x³ + x/16 + 1/64 with u = 1/2 becomes y² = x³ + x + 1; u = 2 gives a₄ = 1/256"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "RankAndOrderOfVanishing.rankEquality_of_joints",
+     "statement": "(a) Upper(E) and Lower(E) for every E give RI. (b) The arithmetic and short-model joint statements give RI, HM, WeakBirchSwinnertonDyer E and the EPMP §3.7 assertion for every E. (c) The same with P(1/2) as a further hypothesis instead of 4.1 (c).",
+     "hypotheses": [
+      "the joint statements 5.3 and 5.4"
+     ],
+     "locator": {
+      "source": "OAI26BSD",
+      "where": "Theorem 1.1 (p. 1)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.4",
+      "target:3.2",
+      "target:4.1",
+      "target:5.3",
+      "target:5.4",
+      "target:6.1",
+      "target:6.2",
+      "gap:uniform-prime-count"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "four curves",
+       "kind": "compatibility",
+       "statement": "ranks and analytic ranks 0,0 / 1,1 / 2,2 / 3,3 for 11a1, 37a1, 389a1, 5077a1 agree with RI"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "EllipticCurvePeriodsAndModularParametrizations",
+   "sections": [
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§3.7"
+   ],
+   "what": "Euler product over the primes of a number field and nonvanishing on Re s > 3/2; convex continuations and the entire continuation over ℚ; analytic rank; the weak assertion over a number field"
+  },
+  {
+   "roadmap": "EllipticCurveModularity",
+   "sections": [
+    "Layer R29.3",
+    "Layer R29.4",
+    "Layer R29.6"
+   ],
+   "what": "attached newform of trivial character; every local factor and coefficient, prime-power recurrences and the transport to ℚ_p; coefficient summability, existence of the attached newform and the entire completed L-function with sign ±1"
+  },
+  {
+   "roadmap": "EllipticCurves",
+   "sections": [
+    "Layer 3",
+    "Layer 6",
+    "§7.3"
+   ],
+   "what": "Hasse bound; Mordell–Weil; the statement-only weak BSD milestone realised by Tau Ceti WeakBirchSwinnertonDyer"
+  },
+  {
+   "roadmap": "RiemannHypothesisStatementsAndConsequences",
+   "sections": [
+    "§9.2",
+    "§9.9"
+   ],
+   "what": "zero-free half-planes; θ(y) − y = O(y^σ log² y) under a zero-free half-plane and O(√y log² y) under RH"
+  },
+  {
+   "roadmap": "GeneralizedRiemannHypothesisFromWindowBounds",
+   "sections": [
+    "§5.2"
+   ],
+   "what": "RiemannHypothesis"
+  },
+  {
+   "roadmap": "ArithmeticStatisticsPartVI",
+   "sections": [
+    "Heegner logarithm and low rank"
+   ],
+   "what": "Gross–Zagier–Kolyvagin in analytic rank at most one, named in Checks only"
+  }
+ ],
+ "consumers": [],
+ "gaps": [
+  {
+   "slug": "rational-prime-euler-product",
+   "title": "The Euler product of a rational elliptic curve over the rational primes with ℚ_p local polynomials",
+   "neededBy": [
+    "2.2",
+    "3.1"
+   ],
+   "detail": "EllipticCurvePeriodsAndModularParametrizations §3.2 states the Euler product of L(W, s) over the height-one primes of a number field; no roadmap states it for E over ℚ indexed by Nat.Primes with the local polynomials of E.baseChange ℚ_[p] over ℤ_[p], in the HasProd form, nor the reading of a_{p^k} from the inverse of that polynomial. Planned here as §2.1, a section of its own, in the generality EPMP would use (every elliptic curve over ℚ, every s with Re s > 3/2).",
+   "needs": "The statement that for an elliptic curve over ℚ and Re s > 3/2 the family p ↦ P_p(E, p^(−s))^(−1) over the rational primes, with the ℚ_p local polynomials, has product L(E, s), and that a_{p^k} is the T^k coefficient of the inverse of P_p(E, T).",
+   "supplier": "RankAndOrderOfVanishingForRationalEllipticCurves",
+   "section": "§2.1 (a section of its own; belongs with EllipticCurvePeriodsAndModularParametrizations Layer 3: the analytic side of Birch–Swinnerton-Dyer, as definitions)"
+  },
+  {
+   "slug": "uniform-prime-count",
+   "title": "The prime count with one constant on [1, ∞) under a zero-free half-plane",
+   "neededBy": [
+    "5.3",
+    "5.4",
+    "6.3"
+   ],
+   "detail": "RiemannHypothesisStatementsAndConsequences §9.9 gives θ(y) − y = O(y^σ log² y) for large y under a zero-free half-plane Re s > σ of ζ; the form with one constant on all of [1, ∞), with (1 + log y)² in place of log² y, is stated nowhere. Planned here as §4.1, a section of its own, for every σ ∈ [1/2, 1).",
+   "needs": "The statement that if ζ is zero-free right of σ ∈ [1/2, 1) then abs(θ(y) − y) ≤ C y^σ (1 + log y)² for all y ≥ 1 with one constant C.",
+   "supplier": "RankAndOrderOfVanishingForRationalEllipticCurves",
+   "section": "§4.1 (a section of its own; belongs with RiemannHypothesisStatementsAndConsequences Layer 9: Riemann hypotheses as predicates and their conditional consequences)"
+  }
+ ]
+}
