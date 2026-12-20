@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisRepresentationsOfUnitaryEigenforms~33",
+  "head": "6af7822724afbbf9f73b3f3667d978e595afd709",
+  "pr": 7291,
+  "folder": "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 93 changed lines since ead5979. Checked: the rerouting of 7.3 and 6.4 (d) through 10.4 clause by clause against 1.5, 10.2, 10.3 and the supplier section 16.1 of BaseChangeAndGaloisRepresentationsForUnitaryGroups; acyclicity of the new needs; 22 supplier section ids resolved on main; the record at the merge base (no layer, heading or statement removed); the description against the head; a trial merge with the open pull request 4629 (conflict, small correction). Of the seeded sample only 10.2 and 10.3 fall in affected text; the other targets are untouched and were not rechecked. Dependency check 0 problems, section check 0 findings, automatic checks and targeted build passed; Suggested.lean unchanged, elaboration not rerun.",
+  "text": "0f83c27b212ced28",
+  "supplier_gaps": "add"
+ }
+}
