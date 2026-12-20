@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FineStructureOfL~2",
+  "head": "21181fea07385ab1a1a49b86c3a3b97c63555b48",
+  "pr": 7262,
+  "folder": "FineStructureOfL",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 8,
+  "format_notes": 2,
+  "notes": "Full review. Scope passes (math.LO; Jensen 1972 Ann. Math. Logic 4 and Schindler-Zeman, Handbook of Set Theory, Springer 2010, venues verified from Crossref). Seeded sample of 15 targets checked mathematically; no locator checked against its source text (Schindler-Zeman, Jensen 1972, Devlin, Jech paywalled for the sources service; preprint URL refused as not an author page; no local copy). Findings: Ult_n domain in 4.2 (rho_n > sigma(E)) inconsistent with Lemma 8.8 and Corollary 8.13 (P2); three statable Summary headlines (Lemma 1.4 for transitive U, uniform Sigma_1 Skolem function, Lemma 1.17 surjection) absent from Suggested.lean and not named in its docstring (P2). Automatic checks: dependency check 0 problems; section check 7 UNRESOLVED AdmissibleSets citations set aside (sections exist at the declared open AdmissibleSets head); import of other roadmaps' Suggested modules kept as a format note. Elaboration: only sorry warnings; #check of all declarations agrees with README; one-tactic probes fail on all theorems; three missing statements elaborate in a probe file.",
+  "text": "cdc66bec546d8848",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C08: `TauCetiRoadmap/FineStructureOfL/metadata.toml` needs the line `core = true`.",
+    "where": "this roadmap's metadata.toml, not editable this round: add core = true",
+    "raised": "PRREVIEW-FineStructureOfL~2"
+   }
+  ]
+ }
+}
