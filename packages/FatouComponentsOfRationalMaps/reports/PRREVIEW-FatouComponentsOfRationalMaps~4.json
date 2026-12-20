@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FatouComponentsOfRationalMaps~4",
+  "head": "dea87c10309d53845c3cd409a440b8ee5ddda5ef",
+  "pr": 7280,
+  "folder": "FatouComponentsOfRationalMaps",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 15 changed lines since 7bd4391. Same head as the previous review (accepted, no findings). Both changed passages recomputed: the 2d-2 critical point count of 0.1 against the Tau Ceti theorem and ofMDifferentiable read at the pin, and the Siegel rotation-number Check of 5.1. 8 ArithmeticDynamics citations resolved on main; no layer, item or id removed; seeded sample has no locator in changed or affected text; depcheck 0 problems, sections 0 findings, Suggested.lean elaborates with 14 sorry warnings only; all automatic checks passed.",
+  "text": "90fb46a6d5fd39f7",
+  "supplier_gaps": "add"
+ }
+}
