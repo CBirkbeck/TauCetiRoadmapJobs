@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalSerreModularity~18",
+  "head": "dea87c10309d53845c3cd409a440b8ee5ddda5ef",
+  "pr": 7280,
+  "folder": "ClassicalSerreModularity",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since 7bd4391. Checked the corrected choice of E' in the abelian-tower construction against [SW99] §4.6 p. 76 and ArithmeticGaloisDuality §R02.4.6 (obstruction computed for 2 inert, degree divisible by 8), the citations of the changed Needs line on main, the Dependencies split, the pull request text, depcheck (0 problems), section check (0 findings), elaboration (sorry warnings only). Head unchanged since the previous review; its small correction and format note are repeated. One automatic citation lead set aside as a false positive.",
+  "text": "90fb46a6d5fd39f7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "dea87c10309d53845c3cd409a440b8ee5ddda5ef",
+   "head": "a0c11bc4ac43bf49d91f8001017e8b89a4caf3c2",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "ClassicalSerreModularity"
+   ],
+   "corrections": true,
+   "onto": "9b86813942172f6de08ea19dcf036bc434f53a2a"
+  }
+ }
+}
