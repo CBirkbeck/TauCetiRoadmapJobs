@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KatoEulerSystems~38",
+  "head": "79dc5937697bd95e8a1b9349b823af0bc5993ab2",
+  "pr": 7284,
+  "folder": "KatoEulerSystems",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 4 changed lines since 7bd4391. Checked: both changed sentences against AutomorphicLFunctionsAndLocalFactors §AL.3.6.3 and GL2AutomorphicRepresentationsAndTransfer §R16.5.3 at this head; the untouched 4.2 that uses the same citation, with its zero-free region recomputed and Kato Theorem 13.5 read at pp. 226-227 (the one sampled target the change affects); record against the merge base (nothing removed or retitled); dependency check 0 problems, section check 0 findings, automatic checks all passed; Suggested.lean elaborates with sorry warnings only. One small correction (second mention of §AL.3.6.3 carries the title of §AL.3.6); two format notes on untouched text.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
