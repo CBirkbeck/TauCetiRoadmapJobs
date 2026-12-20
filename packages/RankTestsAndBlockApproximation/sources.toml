@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RankTestsAndBlockApproximation"
+
+[[source]]
+id = "OAI26TCD"
+locator_scheme = "theorem"
+locator = "Definitions 2.1-2.3 and Example 2.4 (p. 8); Definitions 2.5-2.6 and Theorem 2.7 (p. 9); Definition 2.11 and Lemma 2.12 (p. 10); Corollary 2.14 (p. 13); Theorem 2.20 and Lemma 2.21 (p. 15); Corollary 2.22 (p. 17); Section 7 (p. 35), Subsections 7.2-7.3 (p. 37)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-20T22:53:36Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-20"
+cited_for = ["R4", "R5", "R6", "R9", "R11"]
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0), the publisher's own repository; the printed page numbers equal the PDF positions. Used only for the comparison paragraph of the Scope (the library's rank test against Theorem 2.7). The labels of build/main.tex are not the printed statement numbers: cite the printed numbers, never lines of main.tex. Theorem 2.20 is stated over the algebraic closure of F_p."
+
+[[source]]
+id = "OAI26lib"
+locator_scheme = "section"
+locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD at commit 25d68c0: RankTests/Approx.lean, Theorem.lean, MatrixTuples (Base, Gate, Lift, Border, Pack), Rectangles (Market, Strip, Shear, Recipe), Decoding (Gang, Letters, Grid, Numbers, Tester), Compression (Observe, Cut, Link, Tensor, Algebra, Correct, Charged, Bounds, Program, Proof); SpectralPrices/Spec.lean; FrobeniusGraphDetection/Test.lean; consumer files Assembly/TateSurface.lean, BoundedGerbeExponent/Block.lean and UniformBound.lean; cited by file and declaration name"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Theorem.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Theorem.lean"
+fetched_at = "2026-12-20T22:54:14Z"
+sha256 = "1b3d86d21929bbf65bf2442a43332683e8dd581a92c04653f3b49f2f17cf6e83"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-20"
+cited_for = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11"]
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+version_note = "Machine-written Lean 4 development, unrefereed, read as text only (nothing built): repository openai/math at commit 25d68c0 (2026-12-20), lean/LICENSE Apache-2.0. Fetched file: AlgebraicGeometry/FunctionFieldBSD/RankTests/Theorem.lean; the other modules cited are read through the sources service at the same commit as raw files. Cite modules by file and declaration name. RankTests/Extraction, Codes.lean and CodeHom.lean belong to RankTestsAndBlockApproximationPartII."
