@@ -1,0 +1,1308 @@
+{
+ "roadmap": "LogVolumesOfLabelledMatricesAndTheirModels",
+ "title": "Log volumes of labelled matrices and their models",
+ "parent": null,
+ "summary": "Uniform and independent variables by counting on the sample space of a coordinate alphabet, with their comparison with Mathlib's product laws and independence; coefficient paths of finitely supported coefficients, their variance, rotations and the monoid of symmetries; labels, frames, convexity in the labels and the exponential value; row masses, Hadamard sizes and the product inequality over a number field; convex log volumes with raising, pair values, orders and tail bounds; families of log volumes at all primes of a number field; and the realisation of a convex log volume by lattices with the action of shifts and symmetries.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Balanced maps, variables and splittings of the sample space",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Function.IsEquifibred",
+     "statement": "A map f : α → β is balanced if for some type γ and map r : α → γ, a ↦ (f(a), r(a)) is a bijection α → β × γ. (a) Bijections, projections, composites, products, restrictions of dependent functions and surjective additive homomorphisms are balanced; the shear (a, b) ↦ (a + κ(b), b) is a bijection. (b) A balanced map from a nonempty type is onto. (c) f is balanced iff all fibres are in bijection with one type; for finite α iff all fibres have equally many elements. (d) Two balanced maps from a finite nonempty α to β differ by a permutation of α. (e) If f and h∘f are balanced, α finite nonempty, then h is balanced.",
+     "hypotheses": [],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/Lib/Probability/Balanced.lean: IsBalanced, comp, prodMap, piMap, surjective, of_fibre_equiv, of_surjective_addMonoidHom, card_preimage, exists_perm, of_comp, isBalanced_restrict, bijective_shear"
+     },
+     "prerequisites": [
+      "mathlib:Equiv.sigmaFiberEquiv",
+      "mathlib:Equiv.ofFiberEquiv",
+      "mathlib:Fintype.card",
+      "mathlib:AddMonoidHom"
+     ],
+     "api": [
+      {
+       "name": "fibre criterion",
+       "role": "characterisation",
+       "statement": "f is balanced iff all fibres are in bijection with one type; for finite α iff the fibres have equal cardinality"
+      },
+      {
+       "name": "closure",
+       "role": "constructors",
+       "statement": "bijections, projections, composites, products, restrictions, surjective additive homomorphisms"
+      },
+      {
+       "name": "conjugacy of balanced maps",
+       "role": "theorem",
+       "statement": "balanced f, f′ : α → β on finite nonempty α satisfy f∘σ = f′ for a permutation σ"
+      },
+      {
+       "name": "cancellation",
+       "role": "theorem",
+       "statement": "h∘f and f balanced on finite nonempty α imply h balanced"
+      }
+     ],
+     "tests": [
+      {
+       "name": "three onto two",
+       "kind": "non-example",
+       "statement": "no map from a 3-element set onto a 2-element set is balanced; ℤ/6 → ℤ/3 is"
+      },
+      {
+       "name": "onto is not enough",
+       "kind": "non-example",
+       "statement": "{0,1,2,3} → {0,1} with fibres of sizes 3 and 1 is onto and not balanced"
+      },
+      {
+       "name": "empty domain",
+       "kind": "degenerate",
+       "statement": "the map from the empty type is balanced (γ empty) and not onto a nonempty β"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Alphabet.isRenamingOn_of_factorsThrough",
+     "statement": "On a coordinate alphabet: restrictions are onto; variables depending on finitely many coordinates have finitely many values and are closed under functions, pairs and the action g·X = X∘g⁻¹ of 𝒢; a renaming on I fixes variables of coordinates off I and acts on functions of (·)|_I through the induced permutation of Ω_I; a permutation of Ω keeping the coordinates off a finite I whose values on I are functions of finitely many coordinates is a renaming on a finite set, hence in 𝒢.",
+     "hypotheses": [
+      "coordinate alphabet (N, s) with s(n) ≥ 2"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/Lib/Probability/SampleSpace.lean: DependsOnFinite, pattern_surjective, localPermsOn, localPerms, mem_localPerms, smul_eq_self_of_disjoint, factorsThrough_smul, DependsOnFinite.smul"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModels §1.1",
+      "roadmap:EntropyProfilesAndGaussianModels §2.1",
+      "roadmap:EntropyProfilesAndGaussianModels §2.2"
+     ],
+     "api": [
+      {
+       "name": "finite dependence",
+       "role": "closure",
+       "statement": "functions, pairs and transports of variables depending on finitely many coordinates depend on finitely many coordinates"
+      },
+      {
+       "name": "fixed variables",
+       "role": "theorem",
+       "statement": "a renaming on I fixes every variable depending only on coordinates off I"
+      }
+     ],
+     "tests": [
+      {
+       "name": "flip at 0",
+       "kind": "computation",
+       "statement": "the flip of the value at 0 sends ω ↦ ω(0) to ω ↦ 1 − ω(0) and fixes ω ↦ ω(1)"
+      },
+      {
+       "name": "flip everywhere",
+       "kind": "non-example",
+       "statement": "flipping every binary coordinate has local values but moves infinitely many coordinates, so it is no renaming"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "Alphabet.Splitting",
+     "statement": "A splitting is a pair of size-preserving injections τ_0, τ_1 : N → N with disjoint images covering N; h_a(ω) = ω∘τ_a. (a) An alphabet has a splitting iff every nonempty size class is infinite; the mixed alphabet has τ_a(m, l) = (m, 2l + a). (b) ω ↦ (h_0(ω), h_1(ω)) is a bijection Ω → Ω × Ω. (c) For g_0, g_1 ∈ 𝒢 some k ∈ 𝒢 has h_a(k(ω)) = g_a(h_a(ω)). (d) For a size-preserving injection e and finite D there is a renaming g_D on D ∪ e(D) with g_D⁻¹(ω) = ω∘σ, σ a size-preserving permutation agreeing with e on D; so g_D·X = X∘(ω ↦ ω∘e) for X depending only on D.",
+     "hypotheses": [
+      "coordinate alphabet"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Profile/Copies.lean: indexCopy, siteCopy, restrictCopy, bijective_restrictCopy, exists_restrictCopy_inv_apply, exists_localPerm_permuting_sites, relabelOn, pattern_relabelOn_inv"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:EntropyProfilesAndGaussianModels §1.1",
+      "roadmap:EntropyProfilesAndGaussianModels §2.1",
+      "roadmap:EntropyProfilesAndGaussianModels §2.2",
+      "roadmap:EntropyProfilesAndGaussianModels §2.4",
+      "mathlib:Cardinal.add_eq_self",
+      "mathlib:Equiv.Perm"
+     ],
+     "api": [
+      {
+       "name": "existence criterion",
+       "role": "characterisation",
+       "statement": "a splitting exists iff the alphabet has infinite size classes"
+      },
+      {
+       "name": "halves",
+       "role": "equivalence",
+       "statement": "ω ↦ (h_0 ω, h_1 ω) is a bijection Ω ≃ Ω × Ω"
+      },
+      {
+       "name": "two renamings as one",
+       "role": "theorem",
+       "statement": "g_0, g_1 ∈ 𝒢 give k ∈ 𝒢 acting as g_a on the a-th half"
+      },
+      {
+       "name": "relabelling renamings",
+       "role": "construction",
+       "statement": "g_D with g_D⁻¹ω = ω∘σ and g_D·X = X∘(·∘e) on variables of D"
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite size class",
+       "kind": "non-example",
+       "statement": "one coordinate of size 3 among infinitely many of size 2: no splitting"
+      },
+      {
+       "name": "mixed alphabet",
+       "kind": "computation",
+       "statement": "(0, 3) = τ_1(0, 1) and (1, 4) = τ_0(1, 2)"
+      },
+      {
+       "name": "one flip",
+       "kind": "computation",
+       "statement": "g_0 the flip at 0 and g_1 = 1 give k = g_0 on the binary alphabet with τ_a(n) = 2n + a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Uniform and independent variables by counting",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "Alphabet.IsCountUniform",
+     "statement": "E : Ω → α is uniform if E = π∘(·)|_I for a finite I and a balanced π : Ω_I → α. Restrictions are uniform; a uniform E is onto, α is finite and nonempty, E depends on finitely many coordinates and is a balanced function of (·)|_J for J ⊇ I; balanced functions and transports of uniform variables are uniform, and E, h∘E uniform imply h balanced; two uniform variables (or pairs) with the same values are conjugate under 𝒢; members, swaps, shears and subfamilies of uniform pairs and families are uniform.",
+     "hypotheses": [],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/Lib/Probability/Independent.lean: Uniform, uniform_pattern, nonempty, comp, dependsOnFinite, surjective, finite, isBalanced_of_comp, smul, exists_smul_eq, exists_smul_eq_and, fst, snd, swap, shear, subfamily, splitAt"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:EntropyProfilesAndGaussianModels §1.1",
+      "roadmap:EntropyProfilesAndGaussianModels §2.2",
+      "roadmap:EntropyProfilesAndGaussianModels §2.3"
+     ],
+     "api": [
+      {
+       "name": "conjugacy",
+       "role": "theorem",
+       "statement": "uniform E_1, E_2 : Ω → α have g·E_1 = E_2 for some g ∈ 𝒢; likewise for pairs with one g"
+      },
+      {
+       "name": "closure",
+       "role": "constructors",
+       "statement": "balanced functions, transports, members, swaps, shears and subfamilies"
+      }
+     ],
+     "tests": [
+      {
+       "name": "not conjugate",
+       "kind": "non-example",
+       "statement": "ω(0) and ω(0)·ω(1) on the binary alphabet: fibre counts 2, 2 against 3, 1"
+      },
+      {
+       "name": "sum mod 3",
+       "kind": "computation",
+       "statement": "ω(1,0) + ω(1,1) in ℤ/3 is uniform on the mixed alphabet"
+      },
+      {
+       "name": "no empty values",
+       "kind": "degenerate",
+       "statement": "no uniform variable has values in the empty type"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "Alphabet.CountIndependent",
+     "statement": "Z, Z′ are independent if Z = f∘E, Z′ = f′∘E′ with (E, E′) uniform. Members of a uniform pair are independent; independent uniform variables form a uniform pair; independence is symmetric, implies finite dependence and passes to functions; variables on disjoint finite sets of coordinates are independent; constants are independent of every variable of finitely many coordinates. On an alphabet with infinite size classes and α an alphabet product: fresh uniform E : Ω → α on coordinates off any finite I exist, hence independent uniform partners and uniform pairs, and every uniform E : Ω → α has the level sets of g·(·)|_J.",
+     "hypotheses": [
+      "for the existence clauses: infinite size classes and #α a product of sizes"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/Lib/Probability/Independent.lean: Independent, Uniform.independent, Independent.uniform_pair, comp, independent_pattern, DependsOnFinite.independent_unit, exists_uniform_ker_eq_ker_pattern, DependsOnFinite.exists_uniform_independent, Uniform.exists_uniform_pair, Uniform.exists_ker_eq_ker_smul, symm"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.1",
+      "roadmap:EntropyProfilesAndGaussianModels §1.1"
+     ],
+     "api": [
+      {
+       "name": "independent uniform",
+       "role": "characterisation",
+       "statement": "independent uniform variables form a uniform pair"
+      },
+      {
+       "name": "fresh uniform variables",
+       "role": "existence",
+       "statement": "uniform E : Ω → α depending on coordinates off a given finite set"
+      }
+     ],
+     "tests": [
+      {
+       "name": "independent bits",
+       "kind": "computation",
+       "statement": "ω(0) and ω(0) + ω(1) mod 2 are independent; (ω(0), ω(0)) is not"
+      },
+      {
+       "name": "three values",
+       "kind": "non-example",
+       "statement": "no uniform variable with three values on the binary alphabet"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "Alphabet.CountIndependent.exists_renaming",
+     "statement": "(a) With infinite size classes: independent Z, Z′ and finite I give g ∈ 𝒢 with g·Z = Z and g·Z′ depending on coordinates off I. (b) With infinite size classes: Z of finitely many coordinates has g ∈ 𝒢 with g·Z independent of Z and g·(g·Z) = Z. (c) E uniform and independent of Y gives Y = y∘T with (E, T) uniform; for E valued in an additive group, E + κ∘Y is uniform and independent of Y. (d) A uniform pair (E, E′) independent of Y has E independent of (Y, E′). (e) Members of uniform families are independent of the other members.",
+     "hypotheses": [
+      "infinite size classes for (a), (b)"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/Lib/Probability/Independent.lean: exists_fixing_factorsThrough, DependsOnFinite.exists_smul_smul_eq, exists_eq_comp_of_independent, add_comp_and_independent, independent_pair, independent_of_notMem"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "target:2.2",
+      "roadmap:EntropyProfilesAndGaussianModels §1.1"
+     ],
+     "api": [
+      {
+       "name": "one-time pad by counting",
+       "role": "theorem",
+       "statement": "E + κ∘Y is uniform and independent of Y"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one coordinate",
+       "kind": "non-example",
+       "statement": "on the alphabet with one coordinate of size 2 no renaming makes g·ω(0) independent of ω(0)"
+      },
+      {
+       "name": "pad",
+       "kind": "computation",
+       "statement": "ω(0) + ω(1) in ℤ/2 is uniform and independent of ω(1)"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "Alphabet.isCountUniform_add_of_quotient",
+     "statement": "Let A be abelian. (a) H ≤ A, U : Ω → H uniform and independent of T : Ω → A, T mod H uniform ⇒ T + U uniform. (b) Λ, Λ′ ≤ A, Z mod (Λ ∩ Λ′) uniform ⇒ some U makes (U, Z mod Λ′) uniform and (Z mod (Λ + Λ′), U) have the level sets of Z mod Λ.",
+     "hypotheses": [
+      "A abelian group"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/Lib/Probability/Independent.lean: add_of_uniform_mk, exists_mk_eq"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1",
+      "target:2.2",
+      "target:2.3",
+      "mathlib:QuotientAddGroup.mk'"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℤ/4",
+       "kind": "computation",
+       "statement": "ω(0) + 2ω(1) is uniform on ℤ/4; with U = 2ω(0) the sum takes the values 0, 3 only"
+      },
+      {
+       "name": "degenerate",
+       "kind": "degenerate",
+       "statement": "Λ = 2ℤ/4, Λ′ = 0 forces U constant"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "Alphabet.CountIndependent.exists_renaming_halves",
+     "statement": "For a splitting: X∘h_a = g_D·X for X depending only on D; X uniform ⇒ X∘h_a uniform; X∘h_0 and Y∘h_1 are independent for X, Y of finitely many coordinates; independent X, Y have one g ∈ 𝒢 with g·X = X∘h_0 and g·Y = Y∘h_1.",
+     "hypotheses": [
+      "a splitting of the alphabet"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Profile/Copies.lean: Uniform.comp_restrictCopy, DependsOnFinite.independent_comp_restrictCopy, Independent.exists_smul_eq_comp_restrictCopy"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.1",
+      "target:2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "binary halves",
+       "kind": "computation",
+       "statement": "X = ω(0): X∘h_0 = ω(0), X∘h_1 = ω(1), independent, exchanged by the renaming swapping 0 and 1"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "Alphabet.countIndependent_iff_indepFun",
+     "statement": "With μ the product of the uniform laws of the coordinates (Mathlib Measure.infinitePi of uniformOn): (a) E : Ω → α is uniform iff α is finite, E depends on finitely many coordinates and μ.map E is the uniform law of α. (b) Independent Z, Z′ depend on finitely many coordinates and are IndepFun under μ; on alphabets with infinite size classes the converse holds.",
+     "hypotheses": [
+      "discrete σ-algebras on the value types",
+      "infinite size classes for the converse of (b)"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/Lib/Probability/Independent.lean: Uniform, Independent (the comparison is this roadmap's)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1",
+      "target:2.2",
+      "roadmap:EntropyProfilesAndGaussianModels §1.1",
+      "mathlib:MeasureTheory.Measure.infinitePi",
+      "mathlib:MeasureTheory.Measure.infinitePi_map_restrict",
+      "mathlib:MeasureTheory.Measure.map",
+      "mathlib:ProbabilityTheory.uniformOn",
+      "mathlib:ProbabilityTheory.IndepFun"
+     ],
+     "api": [
+      {
+       "name": "law of restrictions",
+       "role": "lemma",
+       "statement": "(·)|_I has the uniform law of Ω_I under μ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "null modification",
+       "kind": "non-example",
+       "statement": "ω(0) changed at the all-zero outcome has uniform law but is not uniform"
+      },
+      {
+       "name": "cells",
+       "kind": "computation",
+       "statement": "one size-8 coordinate, n = (4, 4), m = (2, 6): cells 1, 3, 1, 3 = n_a m_b/8; block sizes 8, 24, 8, 24"
+      },
+      {
+       "name": "entropy",
+       "kind": "compatibility",
+       "statement": "the uniform law of Ω_I is the law of the entropies of EntropyProfilesAndGaussianModels §3.1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Coefficient paths, rotations and symmetries",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "Alphabet.coeffPath",
+     "statement": "For finitely supported ξ : N → ℝ, x_ξ has at level t the relation 'agree at every n with t ≤ ξ_n'; a coefficient path is g·x_ξ, g ∈ 𝒢; c·x = D_c x for c > 0 and zero for c = 0. (a) x_ξ is a filtration on every finite I ⊇ supp ξ; (b) ξ ↦ x_ξ is injective; (c) c·(g·x_ξ) = g·x_(cξ) and the dilation laws, with the meet formula; (d) x_(c1_n) is D_c F(π_n) or D_(−c) N_n(⊤), and x_ξ is the sum of these; (e) blocks and their invariance.",
+     "hypotheses": [],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Profile/Basic.lean: sitePartition, PartitionProfile, ofCoeffs, exists_eq, eq_of_forall, eventually_exists_rel_pattern, block, smul_block, smul_block_one, iInf_dilate, ofCoeffs_smul, localPerm_nnreal_smul_comm"
+     },
+     "prerequisites": [
+      "roadmap:EntropyProfilesAndGaussianModels §1.2",
+      "roadmap:EntropyProfilesAndGaussianModels §1.3",
+      "roadmap:EntropyProfilesAndGaussianModels §2.1",
+      "roadmap:EntropyProfilesAndGaussianModels §2.2",
+      "roadmap:EntropyProfilesAndGaussianModels §4.1",
+      "roadmap:EntropyProfilesAndGaussianModels §4.2",
+      "roadmap:EntropyProfilesAndGaussianModels §4.5",
+      "mathlib:Finsupp",
+      "mathlib:Setoid"
+     ],
+     "api": [
+      {
+       "name": "filtration",
+       "role": "compatibility",
+       "statement": "every coefficient path is a finitely supported filtration of EntropyProfilesAndGaussianModels §4.1"
+      },
+      {
+       "name": "injectivity",
+       "role": "theorem",
+       "statement": "ξ_n is the largest t with (x_ξ)_t ≤ π_({n})"
+      },
+      {
+       "name": "dilation",
+       "role": "action",
+       "statement": "c·x for c ≥ 0, with 0·x = zero and the meet formula"
+      },
+      {
+       "name": "sum decomposition",
+       "role": "theorem",
+       "statement": "x_ξ = Σ_n x_(ξ_n 1_n) on disjoint singletons"
+      }
+     ],
+     "tests": [
+      {
+       "name": "coin",
+       "kind": "computation",
+       "statement": "x_(1_n) = F(π_({n}))"
+      },
+      {
+       "name": "negative coefficient",
+       "kind": "computation",
+       "statement": "1_m − 1_n has levels ⊥, π^({n}), π_({m}), ⊤"
+      },
+      {
+       "name": "dilation by zero",
+       "kind": "degenerate",
+       "statement": "the meet formula at c = 0 gives zero"
+      },
+      {
+       "name": "sizes",
+       "kind": "non-example",
+       "statement": "a one-letter coordinate would be invisible"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "Alphabet.coeffVariance_eq_norm_sq",
+     "statement": "var(ξ) = Σ_n ξ_n² log s(n) satisfies var ≥ 0, var(cξ) = c² var(ξ), var(ξ) = 0 only for ξ = 0, and var(ξ) = ‖x_ξ‖² = ‖g·x_ξ‖² for all real ξ and g ∈ 𝒢.",
+     "hypotheses": [],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Profile/Basic.lean: siteVariance, siteVariance_nonneg, siteVariance_smul, siteVariance_neg"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:EntropyProfilesAndGaussianModels §5.2",
+      "roadmap:EntropyProfilesAndGaussianModels §5.4",
+      "roadmap:EntropyProfilesAndGaussianModels §5.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coin",
+       "kind": "computation",
+       "statement": "var(1_n) = log 2 = ‖F(π_({n}))‖²"
+      },
+      {
+       "name": "signs and sizes",
+       "kind": "computation",
+       "statement": "(3/2)1_m − 2·1_n with sizes 2, 3: (9/4) log 2 + 4 log 3; coefficient 1 at both: log 6, not 2"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "Alphabet.rotation",
+     "statement": "For a splitting and a unit pair c (c_a ≥ 0, c_0² + c_1² = 1), rot_c(x) = c_0·C_(τ_0)x + c_1·C_(τ_1)x, copy_a = C_(τ_a). (a) unit pairs from s, t ≥ 0; (b) the level formula on halves; (c) rot_c(x_ξ) = x_(R_cξ), var(R_cξ) = var(ξ), rot_c = T_W for positive weights; (d) for g ∈ 𝒢 one k ∈ 𝒢 with rot_c(g·x) = k·rot_c(x) for all c, x, and the same for copies with two renamings.",
+     "hypotheses": [
+      "a fixed splitting"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Profile/Copies.lean: UnitPair, UnitPair.exists_mul_sqrt_eq, rotateCoeffs, siteVariance_rotateCoeffs, rotate, rotation_smul_iff, Symmetry.copy, copy_smul_iff, rotate_ofCoeffs, exists_smul_rotate, exists_smul_copy"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.1",
+      "target:3.2",
+      "roadmap:EntropyProfilesAndGaussianModels §4.2",
+      "roadmap:EntropyProfilesAndGaussianModels §4.5",
+      "roadmap:EntropyProfilesAndGaussianModels §4.7"
+     ],
+     "api": [
+      {
+       "name": "weighted copy sums",
+       "role": "compatibility",
+       "statement": "for c_0, c_1 > 0 the rotation is T_W of EntropyProfilesAndGaussianModels §4.7"
+      },
+      {
+       "name": "variance",
+       "role": "theorem",
+       "statement": "var(R_cξ) = var(ξ)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "coin rotated",
+       "kind": "computation",
+       "statement": "var = (c_0² + c_1²) log 2 = log 2"
+      },
+      {
+       "name": "unit pairs",
+       "kind": "non-example",
+       "statement": "c = (1, 1) doubles var"
+      },
+      {
+       "name": "copies not onto",
+       "kind": "non-example",
+       "statement": "x_(1_m) with m in the image of τ_1 is no copy_0"
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "Alphabet.symmetryMonoid",
+     "statement": "S is the submonoid of maps 𝒫 → 𝒫 generated by transports and rotations. (a) symmetries commute with dilations c ≥ 0 and fix zero; (b) φ(g·x_ξ) = k·x_(Rξ) with R a composite of R_c, so symmetries keep norms; (c) S is not a group.",
+     "hypotheses": [
+      "a fixed splitting"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Profile/Copies.lean: Symmetry, Symmetry.ofLocalPerm, Symmetry.rotation, Symmetry.induction_on"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.3",
+      "mathlib:Submonoid.closure",
+      "mathlib:Submonoid.closure_induction",
+      "mathlib:Function.End"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "non-commuting copies",
+       "kind": "computation",
+       "statement": "copy_0 copy_1 and copy_1 copy_0 send x_(1_n) to coefficient paths at the different coordinates τ_0τ_1(n), τ_1τ_0(n)"
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "Alphabet.exists_renaming_rotation_comm",
+     "statement": "(a) C_e C_(e′) = C_(e∘e′); (b) C_e x = g_D·x for every filtration x on D, so one k serves finitely many coefficient paths; (c) some k exchanges copy_a(z_a) and copy_(1−a)(z_a); (d) rotations commute up to a renaming on finitely many coefficient paths.",
+     "hypotheses": [
+      "a fixed splitting"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Profile/Copies.lean: PartitionProfile.eventually_relabelOn_smul, eventually_smul_eq_copy, exists_smul_eq_of_relabel, exists_smul_copy_eq_copy_rev, exists_smul_rotate_rotate"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.1",
+      "target:3.3",
+      "roadmap:EntropyProfilesAndGaussianModels §2.4",
+      "roadmap:EntropyProfilesAndGaussianModels §4.3",
+      "roadmap:EntropyProfilesAndGaussianModels §4.5",
+      "roadmap:EntropyProfilesAndGaussianModels §4.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "binary exchange",
+       "kind": "computation",
+       "statement": "copy_1(x_(1_0)) = x_(1_1); the exchange is n ↦ n + 1 − 2(n mod 2)"
+      },
+      {
+       "name": "finitely many",
+       "kind": "non-example",
+       "statement": "no single renaming exchanges copy_0(y) and copy_1(y) for all coefficient paths y"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Labels, frames and the exponential value",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "Alphabet.PathLabel",
+     "statement": "A label is (x, β) with x ∈ 𝒫 and β ∈ ℝ; S acts on x, c ≥ 0 dilates both, reals raise β; (x, β) ≤ (x′, β′) iff x = x′ and β ≤ β′. The actions commute, the preorder is a partial order kept by them, and label-increasing matrices join labels with the same path and smaller shift.",
+     "hypotheses": [
+      "a fixed splitting"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Profile/Frame.lean: Label and its actions; src/New/Model/Gaussian/LogVolume/Basic.lean: the preorder"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.4",
+      "roadmap:RealisationOfMatrixRankFunctionals §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "direction",
+       "kind": "non-example",
+       "statement": "(1) is label-increasing from ((x,0)) to ((x,1)) but not back, and not to ((zero,1)) for x ≠ zero"
+      },
+      {
+       "name": "zero dilation",
+       "kind": "degenerate",
+       "statement": "0·(x, β) = (zero, 0)"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "Alphabet.labelFrame",
+     "statement": "V = (N →₀ ℝ) × ℝ; frame_g(ξ, β) = (g·x_ξ, β); F is convex in the labels if v ↦ F(frame_(g_i)(v_i)) is convex on V^ι for every (g_i). (a) every label is a frame value, frame_g is injective, positively homogeneous and commutes with raising; (b) symmetries map frames linearly to frames; (c) convexity in the labels passes to symmetries and raising.",
+     "hypotheses": [
+      "a fixed splitting"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Profile/Frame.lean: frame, exists_frame, frames, frame_smul, frame_zero, exists_map_rotate_frame"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.3",
+      "target:3.4",
+      "target:4.1",
+      "mathlib:ConvexOn",
+      "mathlib:Finsupp"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two frames",
+       "kind": "computation",
+       "statement": "the flip at n fixes x_(1_n), so frame_g(1_n, β) = frame_1(1_n, β)"
+      },
+      {
+       "name": "no common frame",
+       "kind": "non-example",
+       "statement": "ω(0) and the majority of three bits agree with probability 3/4, so their labels lie in no common frame"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "definition",
+     "name": "Alphabet.expValue",
+     "statement": "L(ξ, β) = exp(β + var(ξ)/2). (a) L depends only on the label and is invariant under R_c; L(0, β) = e^β. (b) (Σ_j L(t·v_j) − #μ)/t → Σ_j β_j as t → 0⁺.",
+     "hypotheses": [],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/Profile/Frame.lean: laplace, laplace_zero, tendsto_slope_sum_laplace"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.3",
+      "target:4.2",
+      "mathlib:Real.exp",
+      "mathlib:HasDerivAt.exp",
+      "mathlib:HasDerivAt.sum",
+      "mathlib:HasDerivAt.tendsto_slope_zero_right"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coin",
+       "kind": "computation",
+       "statement": "L(1_n, β) = √2·e^β"
+      },
+      {
+       "name": "slope",
+       "kind": "computation",
+       "statement": "the slope at t = 1e-5 for three vectors is 1.50006 against 1.5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Row masses, Hadamard sizes and the product inequality",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "NumberField.rowMass",
+     "statement": "mass(u) = Σ_i house(u_i) for u in 𝓞_K. (a) house on 𝓞_K: nonnegative, zero only at 0, subadditive, submultiplicative, house(zⁿ) = house(z)ⁿ, house(nz) = n·house(z), house(n) = abs(n), house(z) ≥ 1 for z ≠ 0. (b) mass rules for [a | b], identity and zero rows, n·a_j and products aw. (c) row masses are unchanged under a ring map K → L of number fields.",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/Lib/AsymptoticSpectrum/Tensor/Mass.lean: mass; src/Lib/NumberField/House/RowNorm.lean: mass_mul_le; src/Lib/NumberField/House/Bounds.lean"
+     },
+     "prerequisites": [
+      "mathlib:NumberField.house",
+      "mathlib:NumberField.house_nonneg",
+      "mathlib:NumberField.house_add_le",
+      "mathlib:NumberField.house_mul_le",
+      "mathlib:NumberField.house_pow",
+      "mathlib:NumberField.house_nat_mul",
+      "mathlib:NumberField.house_intCast",
+      "mathlib:NumberField.one_le_house_of_isIntegral",
+      "tauceti:TauCeti.house_eq_numberField_house",
+      "tauceti:TauCeti.house_map"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℚ and ℚ(i)",
+       "kind": "computation",
+       "statement": "mass((12, −5)) = 17; mass((1 + i, 1)) = √2 + 1"
+      },
+      {
+       "name": "integrality",
+       "kind": "non-example",
+       "statement": "house(1/2) = 1/2 < 1 in ℚ"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "NumberField.hadamardLogSize",
+     "statement": "hsize(a) = Σ_j log(mass(a_j) + 1). (a) hsize ≥ 0, zero for no rows and for zero matrices, additive under stacking, #κ·log 2 for the identity. (b) For f : κ → μ and a_f with (a_f)_jm = Σ_(f(k)=m) a_jk, mass((a_f)_j) ≤ mass(a_j) and hsize(a_f) ≤ hsize(a).",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/Lib/NumberField/House/RowNorm.lean: hadamardSize, hadamardSize_nonneg; src/New/Model/Adelic/Lattices/BuiltFrom.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "mathlib:Real.log",
+      "mathlib:Matrix.fromRows"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one entry",
+       "kind": "computation",
+       "statement": "hsize((a)) = log(house(a) + 1)"
+      },
+      {
+       "name": "strict",
+       "kind": "computation",
+       "statement": "(1 −1) with f constant: mass 0 < 2"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "definition",
+     "name": "NumberField.primeOrd",
+     "statement": "w_𝔭 = log N𝔭/d and ord_𝔭 = −log of Mathlib's 𝔭-adic valuation (ord 0 = 0). (a) N𝔭 ≥ 2, w_𝔭 > 0; (b) ord multiplicative on K^×; (c) on 𝓞_K: ord ≥ 0, nonzero at finitely many 𝔭, z ∈ 𝔭^e iff e ≤ ord_𝔭(z) for z ≠ 0, and z𝓞_K = ∏ 𝔭^(ord_𝔭 z).",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/Lib/NumberField/Prime/Weight.lean: normalizedLogNorm, normalizedLogNorm_pos, divisor; src/Lib/Valuation/Discrete/Dedekind.lean: valuation_eq_exp_neg_ord, le_ord_iff_mem_pow, hasFiniteSupport_ord"
+     },
+     "prerequisites": [
+      "mathlib:IsDedekindDomain.HeightOneSpectrum.valuation",
+      "mathlib:WithZero.log",
+      "mathlib:NumberField.HeightOneSpectrum.one_lt_absNorm",
+      "mathlib:IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap",
+      "mathlib:IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_mem",
+      "mathlib:Ideal.finite_factors",
+      "mathlib:Ideal.finprod_heightOneSpectrum_factorization",
+      "mathlib:Ideal.absNorm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℚ at 2",
+       "kind": "computation",
+       "statement": "w = log 2, ord(12) = 2, ord(3/4) = −2"
+      },
+      {
+       "name": "ℚ(i) at 1 + i",
+       "kind": "computation",
+       "statement": "N𝔭 = 2, w = (log 2)/2, ord(2) = 2"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "NumberField.sum_primeWeight_mul_primeOrd_le",
+     "statement": "For z ∈ 𝓞_K nonzero and finite P: Σ_(𝔭∈P) w_𝔭·ord_𝔭(z) ≤ log abs(N(z))/d ≤ log house(z), with equality in the first when P contains every 𝔭 with ord_𝔭(z) > 0; for a positive integer n the sum is then log n.",
+     "hypotheses": [
+      "K a number field",
+      "z ∈ 𝓞_K, z ≠ 0",
+      "P a finite set of nonzero primes"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/Lib/NumberField/Prime/Weight.lean: normalizedLogAbsNorm_eq_sum_of_subset, sum_normalizedLogNorm_mul_divisor_le; src/Lib/NumberField/House/MeanLogNorm.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.3",
+      "mathlib:Ideal.absNorm_span_singleton",
+      "mathlib:NumberField.FinitePlace.prod_eq_inv_abs_norm_int",
+      "mathlib:NumberField.HeightOneSpectrum.embedding_mul_absNorm",
+      "mathlib:NumberField.InfinitePlace.prod_eq_abs_norm",
+      "mathlib:NumberField.norm_embedding_le_house",
+      "mathlib:NumberField.InfinitePlace.sum_mult_eq",
+      "mathlib:Algebra.norm_algebraMap"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "12 over ℚ",
+       "kind": "computation",
+       "statement": "2 log 2 + log 3 = log 12"
+      },
+      {
+       "name": "1 + i",
+       "kind": "computation",
+       "statement": "both inequalities are equalities, (log 2)/2"
+      },
+      {
+       "name": "unit 1 + √2",
+       "kind": "computation",
+       "statement": "0 = 0 < log(1 + √2)"
+      },
+      {
+       "name": "2/3",
+       "kind": "non-example",
+       "statement": "log 2 > log(2/3): integrality needed"
+      },
+      {
+       "name": "equivalent form",
+       "kind": "compatibility",
+       "statement": "ArithmeticTensorPrices §2.1 multiplied by −log 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Convex log volumes",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "IsConvexLogVolume",
+     "statement": "A convex log volume over a commutative ring O is a log-volume function f over O with labels in Lab (DimensionModulesAndDefinableSubspacesPartII §13.1) with (C1) f(1_ι, p) = Σ β_i, (C2) invariance under symmetries on surjective matrices, (C3) convexity in the labels on surjective matrices. (a) f(u, p) = Σ β_i for invertible u, so f((u), (x, β)) = β for units u. (b) No convex log volume exists over the zero ring.",
+     "hypotheses": [
+      "O a commutative ring",
+      "a fixed alphabet with a splitting"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/LogVolume/Basic.lean: ConvexLogVolume (one, invariant, convexOn); src/New/Foundations/RankModule/LogVolume.lean: LogVolume"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "roadmap:DimensionModulesAndDefinableSubspacesPartII §13.1"
+     ],
+     "api": [
+      {
+       "name": "unit values",
+       "role": "theorem",
+       "statement": "f(u, p) = Σ β_i for invertible u"
+      },
+      {
+       "name": "zero ring",
+       "role": "non-existence",
+       "statement": "no convex log volume over the zero ring"
+      }
+     ],
+     "tests": [
+      {
+       "name": "J₀",
+       "kind": "computation",
+       "statement": "the largest shift sum of a column basis is a convex log volume over a field"
+      },
+      {
+       "name": "Δ_ℓ",
+       "kind": "computation",
+       "statement": "the largest Σβ − ord_ℓ(minor) is a convex log volume over ℤ; Δ_ℓ((ℓ), (x, β)) = β − 1"
+      },
+      {
+       "name": "constants per row",
+       "kind": "non-example",
+       "statement": "C·#κ satisfies (V1)–(V3) but not (C1)"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "IsConvexLogVolume.apply_raise",
+     "statement": "(a) A convex function ℝ → ℝ bounded above is constant. (b) A convex F on a real vector space with F(t·w) ≤ tγ for all real t has F(b + w) = F(b) + γ. (c) f(v, p + c) = f(v, p) + #ρ·c for every convex log volume f, surjective ρ × κ matrix v, labels p and real c.",
+     "hypotheses": [
+      "v surjective"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/LogVolume/Basic.lean: ConvexLogVolume.raise; src/Lib/Convex/Bounded.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "target:6.1",
+      "roadmap:DimensionModulesAndDefinableSubspacesPartII §13.1",
+      "mathlib:ConvexOn"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "surjectivity",
+       "kind": "non-example",
+       "statement": "J₀ on the zero 1 × 1 matrix is 0 for every shift"
+      },
+      {
+       "name": "both signs of t",
+       "kind": "non-example",
+       "statement": "max(b, 0) with w = 1, γ = 1 fails (b)"
+      },
+      {
+       "name": "J₀ and Δ_ℓ",
+       "kind": "compatibility",
+       "statement": "maximising sets have #ρ columns, so raising adds #ρ·c"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "definition",
+     "name": "IsConvexLogVolume.pairValue",
+     "statement": "pair_f(p, r) = f((1 1), (p, (zero, r))); a has order ≥ e if f((a 1), ((zero, 0), (zero, −e))) = f((1), (zero, −e)). (a) pair_f((x, β), r) ≥ max(β, r), equality at x = zero, monotone, shift-equivariant and 1-Lipschitz in r. (b) the right side is −e and the left side ≥ −e; orders hold for e ≤ 0, for a = 0, are downward closed and pass to multiples ba; units have no positive order.",
+     "hypotheses": [],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/LogVolume/Basic.lean: pairLogVolume, HasOrderGE"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:6.1",
+      "target:6.2",
+      "roadmap:DimensionModulesAndDefinableSubspacesPartII §13.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §1.1"
+     ],
+     "api": [
+      {
+       "name": "pair value bounds",
+       "role": "theorem",
+       "statement": "max(β, r) ≤ pair_f((x, β), r), equality for x = zero"
+      },
+      {
+       "name": "order laws",
+       "role": "theorem",
+       "statement": "orders for e ≤ 0, of 0, downward closed, multiples; none positive for units"
+      }
+     ],
+     "tests": [
+      {
+       "name": "J₀",
+       "kind": "computation",
+       "statement": "pair = max(β, r); orders iff a = 0 or e ≤ 0"
+      },
+      {
+       "name": "Δ_ℓ",
+       "kind": "computation",
+       "statement": "order ≥ e iff a = 0 or ord_ℓ(a) ≥ e, for ℓ = 2, 3, abs(a) ≤ 40, −3 ≤ e ≤ 5"
+      },
+      {
+       "name": "unit clause",
+       "kind": "non-example",
+       "statement": "Δ_2 of (1 1) with shifts 0, −1 is 0 ≠ −1"
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "definition",
+     "name": "IsConvexLogVolume.IsHomogeneousTailBounded",
+     "statement": "A homogeneous convex log volume with tail bounds has (H) f(v, c·p) = c·f(v, p) for c > 0 on surjective v, (U) pair_f(frame_g(ξ, β), 0) ≤ L(ξ, β), (N) e^(−5) ≤ pair_f(frame_g(ξ, 1), 0) − pair_f(frame_g(ξ, 1), −5) when var(ξ) = 12. Every convex log volume satisfies (U) at ξ = 0, and the difference in (N) lies in [0, 5].",
+     "hypotheses": [],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/LogVolume/Basic.lean: GaussianLogVolume (homogeneous, pairLogVolume_zero_le, le_pairLogVolume_sub)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:4.3",
+      "target:6.1",
+      "target:6.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "J₀",
+       "kind": "computation",
+       "statement": "satisfies (H) and (U), fails (N): difference 0"
+      },
+      {
+       "name": "Δ_ℓ",
+       "kind": "non-example",
+       "statement": "(ℓ 1) with shifts 0, −1 and 0, −2 both give −1: not homogeneous"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Families of log volumes at all primes of a number field",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "IsLogVolumeFamily",
+     "statement": "For commutative 𝓞_K-algebras (A_𝔭): a homogeneous convex log volume with tail bounds J over K and convex log volumes Δ_𝔭 over A_𝔭 with (O) a ∈ 𝔭^e has order ≥ e for Δ_𝔭 and (B) 0 ≤ Σ_(𝔭∈P) w_𝔭(J − Δ_𝔭)(v, p) ≤ Σ_j log mass(v_j) for v surjective over 𝓞_K. A family of log volumes at all primes has A_𝔭 = 𝓞_K̄. (a) v is surjective over K and A_𝔭 and every row has mass ≥ 1; (b) the sum vanishes for P empty or no rows, and Δ_𝔭 ≤ J.",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/ProductFormula/Defs.lean: LocalLogVolumeFamily (Δ, hasOrderGE, sum_loss_mem_Icc)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.3",
+      "target:6.1",
+      "target:6.3",
+      "target:6.4",
+      "mathlib:Matrix.mulVec_surjective_iff_exists_right_inverse",
+      "mathlib:NumberField.RingOfIntegers",
+      "mathlib:AlgebraicClosure"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "K = ℚ",
+       "kind": "compatibility",
+       "statement": "J₀ over ℚ and Δ_ℓ over ℤ satisfy (O) and (B) on integer matrices (Hadamard expansion), and fail (N)"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "IsLogVolumeFamily.sum_weight_mul_ord_le",
+     "statement": "For a family with local coefficients (A_𝔭), nonzero a ∈ 𝓞_K and finite P: Σ_(𝔭∈P) w_𝔭·ord_𝔭(a) ≤ log house(a).",
+     "hypotheses": [
+      "K a number field",
+      "a ≠ 0"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/ProductFormula/Defs.lean, the example in the description of LocalLogVolumeFamily"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.3",
+      "target:6.1",
+      "target:6.3",
+      "target:7.1",
+      "roadmap:DimensionModulesAndDefinableSubspacesPartII §13.1",
+      "roadmap:RealisationOfMatrixRankFunctionals §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "consistency",
+       "kind": "compatibility",
+       "statement": "the conclusion is 5.4; the first step gives log(house(a) + 1)"
+      },
+      {
+       "name": "12 over ℚ",
+       "kind": "computation",
+       "statement": "2 log 2 + log 3 = log 12, sharp; first step gives log 13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Realisation by lattices",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "construction",
+     "name": "IsConvexLogVolume.lattice",
+     "statement": "For a convex log volume f: C_f the calculus of f (DimensionModulesAndDefinableSubspacesPartII §13.3 with T = Lab), Ĉ_f its completion (§10.2 there), U(p) the image of the box formula of p (§13.4 there). (a) Ĉ_f strict and complete in every arity; U(x, β) ≤ U(x, γ) for β ≤ γ; val ∏_j U(q_j) = Σ γ_j. (b) val(v ∏ U(p_i) + ∏ U(q_j)) = f([v | 1], (p, q)); val(U(p) ⊔ U(zero, r)) = pair_f(p, r). (c) d(U(x, β), U(x, γ)) = abs(β − γ).",
+     "hypotheses": [
+      "O a commutative ring"
+     ],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/LogVolume/Realization.lean: lattice, val_box, val_bordered, lattice_mono, val_lattice, continuous_lattice; src/New/Foundations/RankModule/LogVolume.lean: lattice"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:6.1",
+      "target:6.3",
+      "roadmap:DimensionModulesAndDefinableSubspacesPartII §10.2",
+      "roadmap:DimensionModulesAndDefinableSubspacesPartII §13.3",
+      "roadmap:DimensionModulesAndDefinableSubspacesPartII §13.4",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.1",
+      "roadmap:DimensionModulesAndDefinableSubspaces §3.2",
+      "roadmap:DimensionModulesAndDefinableSubspaces §4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "J₀",
+       "kind": "computation",
+       "statement": "d(U(x, β), U(zero, β)) = 0, so U(x, β) = U(zero, β)"
+      },
+      {
+       "name": "Δ_ℓ",
+       "kind": "computation",
+       "statement": "val(a·U(zero, 0) + U(zero, −e)) = max(−ord_ℓ(a), −e)"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "IsConvexLogVolume.convexOn_val_lattice",
+     "statement": "For a matrix v and families (g_i), (h_j) in 𝒢, (a, b) ↦ val(v ∏_i U(frame_(g_i)(a_i)) + ∏_j U(frame_(h_j)(b_j))) is convex on V^κ × V^ρ.",
+     "hypotheses": [],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/LogVolume/Realization.lean: convexOn_val_mapSup"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:6.1",
+      "target:8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "v = (1)",
+       "kind": "computation",
+       "statement": "for J₀ the map is max(β, γ): convex, not affine"
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "IsConvexLogVolume.existsUnique_shiftSymmetryAction",
+     "statement": "There is exactly one monoid homomorphism Φ from ℝ × S to the exact maps Ĉ_f → Ĉ_f sending the image of every labelled formula to the image of the formula with labels moved by (c, φ); Φ(c, φ)U(x, β) = U(φ(x), β + c), val Φ(c, φ)X = val X + #ι·c, and Φ(0, φ) fixes U(zero, β).",
+     "hypotheses": [],
+     "locator": {
+      "source": "LSABC26",
+      "where": "src/New/Model/Gaussian/LogVolume/Realization.lean: apply_smul, labelAction, labelAction_lattice, action; src/New/Foundations/RankModule/LogVolume.lean: exists_action"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:4.1",
+      "target:6.1",
+      "target:6.2",
+      "target:8.1",
+      "roadmap:DimensionModulesAndDefinableSubspacesPartII §13.5",
+      "roadmap:DimensionModulesAndDefinableSubspaces §7.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "J₀",
+       "kind": "computation",
+       "statement": "Φ(c, φ) translates the chain β ↦ U(zero, β) by c"
+      },
+      {
+       "name": "sign of d",
+       "kind": "non-example",
+       "statement": "d(c, φ) = −c fails at v = (1)"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "EntropyProfilesAndGaussianModels",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.5",
+    "§4.7",
+    "§5.2",
+    "§5.4",
+    "§5.5"
+   ],
+   "what": "coordinate alphabets, coordinate partitions, renamings and the renaming group, conjugacy, renamings from permutations of coordinates, paths and filtrations with their operations, copies and weighted copy sums, entropy quantiles and the norm of paths"
+  },
+  {
+   "roadmap": "DimensionModulesAndDefinableSubspacesPartII",
+   "sections": [
+    "§10.2",
+    "§13.1",
+    "§13.3",
+    "§13.4",
+    "§13.5"
+   ],
+   "what": "log-volume functions and their laws, the calculus of a log-volume function, completion, realisation, and the action of a monoid shifting values per row"
+  },
+  {
+   "roadmap": "DimensionModulesAndDefinableSubspaces",
+   "sections": [
+    "§3.1",
+    "§3.2",
+    "§4.1",
+    "§7.3"
+   ],
+   "what": "the lattice of subspaces, products and boxes, the metric, and exact maps"
+  },
+  {
+   "roadmap": "RealisationOfMatrixRankFunctionals",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "label-increasing matrices"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "LogVolumesOfLabelledMatricesAndTheirModelsPartII",
+   "what": "the lattice system on the completion of a convex log volume with base lattice U(zero, 0), and steps of labels; uses 3.4, 4.2, 6.3, 6.4, Layer 7 and Layer 8"
+  },
+  {
+   "roadmap": "PrimePowerFiltrationSystems",
+   "what": "uniform variables on the mixed alphabet (Layer 2, 2.6)"
+  }
+ ],
+ "gaps": []
+}
