@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LabelledPosetsAndRankSelection~1",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "LabelledPosetsAndRankSelection",
+  "date": "2026-12-20",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "Full review. Scope passes (combinatorics; Stanley EC1, CUP 2012). Sample: all nine sections 1.1-3.3 checked against EC1 sections 3.13 and 3.15, Gessel 2016, Wachs and Ardila (24 locators, one wrong page). Adversarial table of 19 rows with computed values; 13 supplier citations resolved at the head. Findings: mutual supplier citation with GradedPosetsAndGeometricLattices (its section 3.2 needs this roadmap's 1.1 while 2.4 and Layer 3 here need its 1.1 and 1.4); the binomial formula for the order polynomial and the cone bound fail at p = 0, m = 0. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 29 sorry warnings only; one-tactic probes close nothing. The roadmap-module import in Suggested.lean is a format note; the outside-folder report (the fingerprint-classification file) was set aside. Unreadable: Gessel 1984, Stanley 1972, the Handbook chapters' printed pages, flagged UNVERIFIED in the README.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
