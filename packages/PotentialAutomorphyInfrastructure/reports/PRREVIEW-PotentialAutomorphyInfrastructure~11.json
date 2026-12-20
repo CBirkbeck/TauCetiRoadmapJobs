@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PotentialAutomorphyInfrastructure~11",
+  "head": "265343c586a338491f113d5a14f207e0a60775c7",
+  "pr": 7284,
+  "folder": "PotentialAutomorphyInfrastructure",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since 7bd4391. Checked the four repointed citations (AL.3.7.1, AL.3.2.3, AL.3.3.2, AL.R.2 of AutomorphicLFunctionsAndLocalFactors; layers AG2.0, AG2.2, AG2.5, AG2.6, AG2.7 of AutomorphicGaloisRepresentationsPartII) on main and at the head, with the hypotheses of AL.3.7.1 against its use in 2.3; record comparison (no heading, layer or declaration changed); dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with no output; automatic checks all passed; no sampled target lies in a changed passage. One small correction (scope sentence names sections not used instead of AL.3.7.1), one format note.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
