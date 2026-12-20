@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BGGCategoryO~6",
+  "head": "f308064de6211debbd08f728e9f5a0db2f38a9ad",
+  "pr": 7170,
+  "folder": "BGGCategoryO",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 16 changed lines since 211c0a8: four locator corrections in README §§0.2, 2.2, 4.3, 4.4, no statement changed. Soergel locators (§2.4 Theorem 10 and Korollar 1, Theorem 11 and its Bemerkung, Endomorphismensatz 7, Struktursatz 9) verified in the 1989 MPI preprint; Humphreys Theorems 1.3 and 3.3 (b)-(d) not readable. Adversarial rows computed on sl2 for the four touched passages; six supplier citations of the changed sections resolved; dependency check 0 problems; section check: nine UNRESOLVED lines for SoergelBimodules (an open new roadmap, set aside); Suggested.lean elaborates with sorry as the only warning. One small correction: the reference entry for Soergel still lists Theorems 10-12.",
+  "text": "4ca29b3bdf1b5e64",
+  "supplier_gaps": "add"
+ }
+}
