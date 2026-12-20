@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisDuality~35",
+  "head": "cf4f0f8983d4736b44535744c7088c1c286511e4",
+  "pr": 7247,
+  "folder": "ArithmeticGaloisDuality",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 54 changed lines since 9bb12c3. Checked: the repairs of R01 (R02.4.4a now assumes M inside L_S; the p = 3, {3,7} Check recomputed), R02 (R02.3.1a: decomposition groups continuous for finite T, splitting criterion at the point at infinity verified in both directions, Q(i)/Q Check recomputed) and C01 (decomposition groups in Gal(M/L) as images, independence of the prime verified); the new Downstream consumers entry against StableSetsOfPrimes at this head; core = true in metadata.toml; the pull request's description against the head. Seven supplier citations of the changed sections resolved. Automatic checks all passed; depcheck 53 roadmaps, 190 edges, 0 problems; section check 0 findings; Suggested.lean elaborates with 12 sorry warnings only and is unchanged. No conflict in this folder with the other open pull request that changes it. The seeded sample lies in untouched text. Neukirch-Schmidt-Wingberg could not be read (left to the human reviewers). One format note carried (tower names without namespace).",
+  "text": "1c0f8f267ad32aa0",
+  "supplier_gaps": "add"
+ }
+}
