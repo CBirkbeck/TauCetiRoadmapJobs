@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-ContinuousRankLatticesAndFiltrationsPartIII~2",
+  "head": "941929c3396bfc511549e417efdcff2a0ce4ba67",
+  "pr": 7443,
+  "folder": "ContinuousRankLatticesAndFiltrationsPartIII",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 made afresh and failed on published mathematics; no other step done. Read the README in full, LSABC26's README and file list, Loc10's front matter, and searched the 775 held files of the alpoge-anon-claude release at 91ea0fd by object and under its own names for the sorting inequality, closed sublattices, dense extension and outer parts: none found, so maintainers' decision 1 does not cover them. Head unchanged since the previous round; the automatic checks all passed and were not weighed.",
+  "text": "85e122d49ec55a12",
+  "supplier_gaps": "add"
+ }
+}
