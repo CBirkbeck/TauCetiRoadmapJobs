@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalShtukasAndFunctionFieldLanglands~22",
+  "head": "79dc5937697bd95e8a1b9349b823af0bc5993ab2",
+  "pr": 7284,
+  "folder": "GlobalShtukasAndFunctionFieldLanglands",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 82 changed lines since 7bd4391. All 48 replaced citations of AutomorphicLFunctionsAndLocalFactors (41 lines) resolved against the supplier at this head (AL.0.6.1, AL.3.10.2-AL.3.10.15); sampled section 2.1 checked against VL Remark 2.2(b); the other sampled sections are untouched. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with no message (no declarations). Three small corrections: contract line places Curve additive analysis under AL.3.10; five Needs lines name a supplier target by title only; conflict with #6711 on one Dependencies line.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
