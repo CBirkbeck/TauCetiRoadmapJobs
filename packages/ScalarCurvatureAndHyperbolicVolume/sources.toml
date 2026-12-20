@@ -112,3 +112,203 @@ status = "certified"
 accessed = "2026-12-18"
 version_note = "arXiv v2"
 cited_for = ["8.3"]
+
+[[source]]
+id = "FFM12"
+authors = "Stefano Francaviglia, Roberto Frigerio, Bruno Martelli"
+title = "Stable complexity and simplicial volume of manifolds"
+year = 2012
+venue = "Journal of Topology 5 (2012), 977-1010"
+doi = "10.1112/jtopol/jts026"
+arxiv = "1201.0660v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.4"
+url = "https://arxiv.org/abs/1201.0660v3"
+fetched_from = "https://arxiv.org/pdf/1201.0660v3"
+fetched_at = "2026-12-20T00:47:25Z"
+sha256 = "8c69c5d0c4076103f512183abaa457c287e2890a1061c89d85c191f913d96ebc"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["4.4"]
+
+[[source]]
+id = "AST07"
+authors = "Ian Agol, Nathan M. Dunfield, Peter A. Storm, William P. Thurston"
+title = "Lower bounds on volumes of hyperbolic Haken 3-manifolds"
+year = 2005
+venue = "J. Amer. Math. Soc. 20 (2007), no. 4, 1053-1077"
+arxiv = "math/0506338v2"
+locator_scheme = "theorem"
+locator = "Definition 2.1"
+url = "https://arxiv.org/abs/math/0506338v2"
+fetched_from = "https://arxiv.org/pdf/math/0506338v2"
+fetched_at = "2026-12-20T00:47:31Z"
+sha256 = "413455d0dc32ecb419670c8a0f6b1a9281849329cbea33eb9fe8d690f355e235"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v2"
+cited_for = ["7.3"]
+
+[[source]]
+id = "AFW15"
+authors = "Matthias Aschenbrenner, Stefan Friedl, Henry Wilton"
+title = "3-manifold groups"
+year = 2012
+arxiv = "1205.0202v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.14"
+url = "https://arxiv.org/abs/1205.0202v3"
+fetched_from = "https://arxiv.org/pdf/1205.0202v3"
+fetched_at = "2026-12-20T01:24:20Z"
+sha256 = "1981425b67e661826ce6552464044381279a945807dcb33119d3a18a03dd728e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["0.3"]
+
+[[source]]
+id = "Thu86"
+authors = "William P. Thurston"
+title = "Hyperbolic Structures on 3-manifolds, I: Deformation of acylindrical manifolds"
+year = 1998
+venue = "Annals of Math, 124 (1986), 203--246"
+arxiv = "math/9801019v1"
+locator_scheme = "section"
+locator = "§7"
+url = "https://arxiv.org/abs/math/9801019v1"
+fetched_from = "https://arxiv.org/pdf/math/9801019v1"
+fetched_at = "2026-12-20T01:24:31Z"
+sha256 = "ae83aa0eec6c7c8fd669d7867770cd5d861ca1561649503c8e8ba66c3ebe988c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v1"
+cited_for = ["0.1"]
+
+[[source]]
+id = "NS97"
+authors = "Walter D. Neumann, Gadde A. Swarup"
+title = "Canonical decompositions of 3-manifolds"
+year = 1997
+venue = "Geom. Topol. 1 (1997) 21-40"
+doi = "10.2140/gt.1997.1.21"
+arxiv = "math/9712227v2"
+locator_scheme = "section"
+locator = "§4"
+url = "https://arxiv.org/abs/math/9712227v2"
+fetched_from = "https://arxiv.org/pdf/math/9712227v2"
+fetched_at = "2026-12-20T01:24:35Z"
+sha256 = "882e7b10b17424f9bfe72d8fdcaf80c890db1da889b99ad4cc83cb5d0f94b099"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v2"
+cited_for = ["0.2"]
+
+[[source]]
+id = "KL18"
+authors = "Michael Kapovich, Beibei Liu"
+title = "Geometric finiteness in negatively pinched Hadamard manifolds"
+year = 2018
+arxiv = "1801.08239v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.4"
+url = "https://arxiv.org/abs/1801.08239v3"
+fetched_from = "https://arxiv.org/pdf/1801.08239v3"
+fetched_at = "2026-12-20T01:24:41Z"
+sha256 = "6fd888e535cf11cc13b9212a1f677c28c41f11ea820fcd32808d92c2e60e54e3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["0.5"]
+
+[[source]]
+id = "Bam18"
+authors = "Richard H. Bamler"
+title = "Long-time behavior of 3 dimensional Ricci flow -- Introduction"
+year = 2014
+venue = "Geom. Topol. 22 (2018) 757-774"
+doi = "10.2140/gt.2018.22.757"
+arxiv = "1411.6658v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.4"
+url = "https://arxiv.org/abs/1411.6658v2"
+fetched_from = "https://arxiv.org/pdf/1411.6658v2"
+fetched_at = "2026-12-20T01:24:47Z"
+sha256 = "13975f4c60f3e55b8584774ec4e23fe3ee00e9b992b5603135e6fc35684d2eca"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v2"
+cited_for = ["5.3"]
+
+[[source]]
+id = "CFW10"
+authors = "Danny Calegari, Michael Freedman, Kevin Walker"
+title = "Positivity of the universal pairing in 3 dimensions"
+year = 2008
+venue = "Jour. Amer. Math. Soc. 23 (2010), no. 1, 107-188"
+arxiv = "0802.3208v3"
+locator_scheme = "theorem"
+locator = "Remark 5.2"
+url = "https://arxiv.org/abs/0802.3208v3"
+fetched_from = "https://arxiv.org/pdf/0802.3208v3"
+fetched_at = "2026-12-20T01:25:02Z"
+sha256 = "16a299e1a34b5c689bdbaf7f6f6f1a688138fe491f8a29ad742df2f79bd7a04f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["0.2", "0.4", "7.5", "8.8"]
+
+[[source]]
+id = "ThuGT3M"
+authors = "William P. Thurston"
+title = "The geometry and topology of three-manifolds"
+year = 1980
+locator_scheme = "section"
+locator = "§8.4"
+url = "https://library.slmath.org/nonmsri/gt3m/PDF/Thurston-gt3m.pdf"
+fetched_from = "https://library.slmath.org/nonmsri/gt3m/PDF/Thurston-gt3m.pdf"
+fetched_at = "2026-12-20T01:25:10Z"
+sha256 = "33a111aea30336d980b0d10126a3632521ab3cb51a33648d5cac5f1933568e39"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-20"
+cited_for = ["0.5", "4.5"]
+
+[[source]]
+id = "Hat3M"
+authors = "Allen Hatcher"
+title = "Notes on Basic 3-Manifold Topology"
+year = 2007
+locator_scheme = "theorem"
+locator = "Lemma 1.11"
+url = "https://pi.math.cornell.edu/~hatcher/3M/3Mfds.pdf"
+fetched_from = "https://pi.math.cornell.edu/~hatcher/3M/3Mfds.pdf"
+fetched_at = "2026-12-07T05:48:16Z"
+sha256 = "c8add1a8633f36cb50de313f8f340a3f2b63b5548077d6e30f9c51a073398ff6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-07"
+version_note = "the version 3Mfds.pdf on the author's page, as recorded by the sources service for GraphManifolds; its Lemma 1.11 (p. 20) is Lemma 1.10 (p. 15) of the 2007 version 3M.pdf"
+cited_for = ["0.1"]
+
+[[source]]
+id = "JS79"
+authors = "William H. Jaco, Peter B. Shalen"
+title = "Seifert fibered spaces in 3-manifolds"
+year = 1979
+venue = "Mem. Amer. Math. Soc. 21 (1979), no. 220"
+doi = "10.1090/memo/0220"
+locator_scheme = "page"
+locator = "p. 138 (the characteristic pair theorem, as Aschenbrenner–Friedl–Wilton cite it before their Theorem 1.8); Chapter V, §4 (as Neumann–Swarup cite it, §4)"
+url = "https://doi.org/10.1090/memo/0220"
+licence_class = "none"
+status = "uncertified"
+cited_for = ["0.2"]

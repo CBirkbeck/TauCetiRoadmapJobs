@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ScalarCurvatureAndHyperbolicVolume~3",
+  "head": "ab8e6207edab014045e2d785a1194561cc1d2ee0",
+  "pr": 7237,
+  "folder": "ScalarCurvatureAndHyperbolicVolume",
+  "date": "2026-12-20",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings R01-R04 repaired. Seeded sample of 15 targets (1.3, 3.4, 4.2, 4.3, 4.4, 5.1, 5.3, 6.1, 7.1, 7.3, 7.4, 7.5, 8.2, 8.7, 9.3) checked against Agol-Storm-Thurston, Calegari-Freedman-Walker, Gromov, Bucher et al., Bourguignon, Anderson and Francaviglia-Frigerio-Martelli; Simon, Besson-Courtois-Gallot and Miyamoto not readable. Suggested.lean elaborates with nine sorry warnings only; one-tactic probe closes none. Dependency check: 0 problems. Section check: 26 unresolved lines, all citations of open-pull-request suppliers that exist at their heads (set aside). Findings: false 'exactly when' in 1.3 (doubled metric smooth iff totally geodesic); guts of 7.3 include T^2 x I product regions; 7.3's annulus-theorem step refuted by the roadmap's own pair-of-pants example; the relative l1 seminorm of 4.1 is also built by SuturedManifoldsAndTautFoliations 7.1 (open pull request 7152).",
+  "text": "037f6cee5e844511",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the file must gain the line `core = true` after `topic = \"math.DG\"`.",
+    "where": "`core = true` in TauCetiRoadmap/ScalarCurvatureAndHyperbolicVolume/metadata.toml",
+    "raised": "PRREVIEW-ScalarCurvatureAndHyperbolicVolume~3"
+   }
+  ]
+ }
+}
