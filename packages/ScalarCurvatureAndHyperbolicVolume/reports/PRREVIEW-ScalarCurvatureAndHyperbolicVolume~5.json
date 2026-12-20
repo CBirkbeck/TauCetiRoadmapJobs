@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ScalarCurvatureAndHyperbolicVolume~5",
+  "head": "cfd6db8f7e2a9a27ba853db669317fda3b0c6748",
+  "pr": 7237,
+  "folder": "ScalarCurvatureAndHyperbolicVolume",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings R01-R04 repaired; C01 deferred (D01 stands). Seeded sample of 15 targets: 0.4, 0.5, 2.1, 2.3, 3.4, 4.1, 4.4, 5.2, 5.3, 5.4, 7.3, 7.5 checked against the texts (Agol-Storm-Thurston, Calegari-Freedman-Walker, Miao, Thurston, Kapovich-Liu, Bamler, Francaviglia-Frigerio-Martelli); 3.2 (Simon), 5.1 (Hamilton), 9.1 (Manning) not readable and listed under Not verifiable. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with nine sorry warnings only; one-tactic probe closes none. One finding (P2): Waldhausen's isotopy theorem used in the routes of 0.2 and 0.4 has no owner and no reference.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the file must gain the line `core = true` after `topic = \"math.DG\"`.",
+    "where": "`core = true` in TauCetiRoadmap/ScalarCurvatureAndHyperbolicVolume/metadata.toml",
+    "raised": "PRREVIEW-ScalarCurvatureAndHyperbolicVolume~3"
+   }
+  ],
+  "text": "ed0a64a46fbc0e54",
+  "supplier_gaps": "add"
+ }
+}

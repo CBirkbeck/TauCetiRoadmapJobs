@@ -312,3 +312,35 @@ url = "https://doi.org/10.1090/memo/0220"
 licence_class = "none"
 status = "uncertified"
 cited_for = ["0.2"]
+
+[[source]]
+id = "Wal68"
+authors = "Friedhelm Waldhausen"
+title = "On irreducible 3-manifolds which are sufficiently large"
+year = 1968
+venue = "Ann. of Math. (2) 87 (1968), 56–88"
+doi = "10.2307/1970594"
+locator_scheme = "section"
+locator = "§5"
+url = "https://doi.org/10.2307/1970594"
+licence_class = "none"
+status = "uncertified"
+version_note = "JSTOR only; cited by its section without the text"
+cited_for = ["0.1"]
+
+[[source]]
+id = "Soma81"
+authors = "Teruhiko Soma"
+title = "The Gromov invariant of links"
+year = 1981
+venue = "Invent. Math. 64 (1981), 445–454"
+locator_scheme = "theorem"
+locator = "Lemma 2 (i) and its proof, p. 448"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0064/LOG_0029.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0064/LOG_0029.pdf"
+fetched_at = "2026-12-20T22:47:59Z"
+sha256 = "6894f8407de88cb8d1b4fdbbbd85f53965193023d5433eb3ccc3e6daaf4549ce"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+cited_for = ["4.5"]
