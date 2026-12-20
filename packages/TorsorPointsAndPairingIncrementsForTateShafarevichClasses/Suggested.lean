@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Nu
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.AbelianVariety
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Functoriality
 public import TauCeti.Algebra.Module.Torsion.TateModule
+public import TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic
+public import TauCeti.AlgebraicGeometry.LineBundle.Ample
+public import TauCeti.AlgebraicGeometry.PicardFunctor.Mumford
 
 /-!
 # Torsor points and pairing increments for Tate–Shafarevich classes: target signatures
@@ -19,15 +22,18 @@ definitions their statements need: the discrete Galois module of geometric point
 abelian variety and its Tate–Shafarevich group over all places (the carrier of
 SelmerIwasawaCohomology §2.12a), the group of rational points, simplicity in the sense of
 AbelianSchemesAndArithmeticModuli §A6.4 and geometric simplicity in the sense of SatoTateGroups
-§8.3, three of the five finiteness predicates of README 2.1, and the `p^∞` Selmer group in the form
-of README 3.4(b).
+§8.3, symmetric principal polarisations through the pinned Mumford family into the rigidified
+Picard functor, the five finiteness predicates of README 2.1, and the `p^∞` Selmer group in the
+form of README 3.4(b).
 
 In README order:
 
 * README 1.4: for an abelian variety over a number field, Ш is finite exactly when it has finite
   exponent;
-* README 2.1 and 2.2: the predicates (i) finiteness of every Ш, (ii) finite exponent of every Ш and
-  (iii) the period bound for geometrically simple abelian varieties, and their equivalence;
+* README 2.1 and 2.2: the predicates (i) finiteness of every Ш, (ii) finite exponent of every Ш,
+  (iii) the period bound for geometrically simple abelian varieties, (iv) the period bound for
+  those with a symmetric principal polarisation and (v) the persistence form, and their
+  equivalence;
 * README 3.1(a): for an elliptic curve over a number field, Tau Ceti's Ш is finite exactly when it
   has finite exponent, exactly when Ш of the associated abelian variety is finite; README 3.1(b),
   finiteness given the period bound, follows from this and the equivalence of README 2.2 and is
@@ -35,12 +41,14 @@ In README order:
 * README 3.2(b): given the period bound, the `ℤ_p`-corank of the `p^∞` Selmer group, read as the
   rank of its Tate module, is the rank of the group of rational points.
 
+The pinned Tau Ceti has no dual abelian variety, so the principal polarisations of README 2.1(iv)
+and (v) are not written as isomorphisms `φ_L : A ≅ A^∨`. They are stated through the Mumford
+family `TauCeti.GroupScheme.mumfordPicardMap`, the map from the points of `A` to its rigidified
+Picard functor that underlies `φ_L`: for ample `L`, `φ_L` is an isomorphism exactly when this
+family is injective on `T`-points for every `T` (README 2.1).
+
 Not statable at the pins:
 
-* clauses (iv) and (v) of README 2.1, and with them their part of the equivalence of README 2.2:
-  both quantify over abelian varieties principally polarised by a symmetric ample line bundle, and
-  the pinned Tau Ceti has line bundles, ampleness and the Mumford line bundle on `A × A` but no dual
-  abelian variety, so no Mumford map `φ_L : A → A^∨` whose bijectivity could be asked;
 * README 3.2(a), (c) and (d): they are statements about the Kummer map
   `A(K) ⊗ ℚ_p/ℤ_p → Sel_(p^∞)(A/K)` and the finite-level Selmer groups `Sel_n(A/K)`, which rest on
   the Kummer connecting map of the points of an abelian variety; the pinned Tau Ceti has it for
@@ -54,7 +62,7 @@ namespace TauCetiRoadmap.TorsorPointsAndPairingIncrementsForTateShafarevichClass
 
 universe u
 
-open CategoryTheory AlgebraicGeometry TauCeti.AlgebraicGeometry
+open CategoryTheory AlgebraicGeometry TauCeti.AlgebraicGeometry Opposite
 open scoped MonObj
 
 /-! ## Conventions: geometric points and the Galois module -/
@@ -185,11 +193,46 @@ def PeriodBound : Prop :=
   ∀ (F : Type u) [Field F] [NumberField F] (X : AbelianVariety F), IsGeomSimple X →
     AddMonoid.ExponentExists (sha X)
 
-/-- README 2.2, on clauses (i)–(iii): finiteness of every Tate–Shafarevich group, finite exponent
-of every Tate–Shafarevich group and the period bound for geometrically simple abelian varieties
-are equivalent, in every universe. OAI26TSF, Lemma 1.3 and its proof, p. 3. -/
+/-- A line bundle `L` on `A` defines a symmetric principal polarisation (README 2.1 and the
+Conventions): `L` is ample, `[−1]^*L ≅ L`, and the Mumford family of `L` is injective on
+`T`-points for every scheme `T` over `K`. The Mumford family is the natural transformation from the
+points of `A` to its Picard functor rigidified along the unit sending `a : T ⟶ A` to the normalised
+class of `t_a^*L_T ⊗ L_T⁻¹`; it underlies the Mumford map `φ_L : A → A^∨` of
+AbelianSchemesAndArithmeticModuli §A2.3. For ample `L` the map `φ_L` is an isogeny, and the
+injectivity says that its kernel `K(L)` is trivial, that is, that `φ_L` is an isomorphism. -/
+def IsSymmetricPrincipal {K : Type u} [Field K] {A : AbelianVariety K}
+    (L : InvertibleSheaf A.toScheme) : Prop :=
+  (LineBundleClass.mk L).IsAmple ∧
+    LineBundleClass.pullback (AbelianVariety.Hom.toSchemeHom (A.mulBy (-1)))
+      (LineBundleClass.mk L) = LineBundleClass.mk L ∧
+    ∀ T : Over (Spec (CommRingCat.of K)),
+      Function.Injective ((TauCeti.GroupScheme.mumfordPicardMap (G := A.toOver) L).app (op T))
+
+/-- README 2.1(iv), the principally polarised period bound: `Ш(X/F)` has finite exponent for every
+geometrically simple abelian variety `X` over every number field `F` in the universe `u` that
+carries a line bundle over `F` defining a symmetric principal polarisation. -/
+def PrincipalPeriodBound : Prop :=
+  ∀ (F : Type u) [Field F] [NumberField F] (X : AbelianVariety F) (L : InvertibleSheaf X.toScheme),
+    IsGeomSimple X → IsSymmetricPrincipal L → AddMonoid.ExponentExists (sha X)
+
+/-- README 2.1(v), the persistence form: for every geometrically simple abelian variety `X` over a
+number field `F` in the universe `u` that carries a line bundle over `F` defining a symmetric
+principal polarisation, there is a finite extension `F′` of `F` (a number field that is an
+`F`-algebra) with `Ш(X_{F′}/F′)` finite. Equivalently, no such `X` has infinite Tate–Shafarevich
+group over every finite extension of `F`. -/
+def NoPersistentInfiniteSha : Prop :=
+  ∀ (F : Type u) [Field F] [NumberField F] (X : AbelianVariety F) (L : InvertibleSheaf X.toScheme),
+    IsGeomSimple X → IsSymmetricPrincipal L →
+      ∃ (F' : Type u) (_ : Field F') (_ : NumberField F') (_ : Algebra F F'),
+        Finite (sha (X.baseChange F'))
+
+/-- README 2.2: finiteness of every Tate–Shafarevich group, finite exponent of every
+Tate–Shafarevich group, the period bound for geometrically simple abelian varieties, the period
+bound for those among them with a symmetric principal polarisation, and the persistence form are
+equivalent, in every universe. OAI26TSF, Lemma 1.3 and its proof, p. 3. -/
 theorem shaFiniteness_tfae :
-    List.TFAE [ShaFiniteness.{u}, ShaExponentBound.{u}, PeriodBound.{u}] := by
+    List.TFAE [ShaFiniteness.{u}, ShaExponentBound.{u}, PeriodBound.{u},
+      PrincipalPeriodBound.{u}, NoPersistentInfiniteSha.{u}] := by
   sorry
 
 /-! ## Layer 3: Descent at prime powers and consequences of the period bound -/
