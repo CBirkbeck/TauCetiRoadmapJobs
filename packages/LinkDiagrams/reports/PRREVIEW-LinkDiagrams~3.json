@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LinkDiagrams~3",
+  "head": "fbaf19e3a20121d172921b6d9b515ec2315c345e",
+  "pr": 7229,
+  "folder": "LinkDiagrams",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. All five findings and five corrections of the previous review are repaired at this head. Sample: sections 1.1, 1.3, 1.6, 1.7, 1.9, 2.1, 2.3, 2.5, 2.6, 2.7, 2.10, 3.1-3.4; they cite Tau Ceti declarations (all 101 names found at the pin, 16 statements opened) and four sources, of which Jacobsson was read (section 3.1, p. 1219) and three Springer textbooks are paywalled (uncertified). 18 supplier citations resolved at this head and on main. Dependency check 0 problems, section check 0 findings, automatic checks all passed. Suggested.lean elaborates with sorry the only warning; one-tactic probes fail; a 25-line proof of the Lean headline from pinned lemmas elaborates (small correction C01). Adversarial table with computed values in the report.",
+  "text": "5858e0687ae31261",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "fbaf19e3a20121d172921b6d9b515ec2315c345e",
+   "head": "45fa4fbb5f35c44a19a7e5712ec2b2bca47b7d99",
+   "findings": 1,
+   "lines": 13,
+   "folders": [
+    "LinkDiagrams"
+   ],
+   "corrections": true,
+   "onto": "330ec46f7c247aed0670c5bca3cb7c3f05f02bf7"
+  }
+ }
+}
