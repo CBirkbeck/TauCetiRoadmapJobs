@@ -1,0 +1,1176 @@
+{
+ "roadmap": "TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions",
+ "title": "Tent sums of Frobenius traces and zeros of elliptic L-functions",
+ "parent": null,
+ "summary": "Tent-weighted sums of the normalised Frobenius power sums of an elliptic curve E over ℚ control the zeros of Λ(E, s): a general two-sided Laplace-transform criterion (bounded tent sums of a Dirichlet series exclude zeros and poles of the function whose logarithmic derivative it is), the Riemann hypothesis for E from bounded tent sums and a zero-free form over every number field, the explicit formula for tent sums of an L-function record and the resulting equivalence of its Riemann hypothesis with bounded tent sums (for E: equivalence with the tent bound, and the weighted count of prime powers), and the symmetric-power analogue given continuation. No unconditional statement about zeros is proved.",
+ "baseline": {
+  "mathlib": "9a422c5b",
+  "tauceti": "f98bd9c3"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Frobenius power sums and the logarithmic derivative",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "WeierstrassCurve.frobeniusPowerSum",
+     "statement": "For a Weierstrass curve W over the fraction field of a discrete valuation ring R with finite residue field of order q, the Frobenius power sums a_j(W, R) ∈ ℤ (j ≥ 1) are the coefficients of −X·P′(X)·P(X)^(−1) ∈ ℤ⟦X⟧, P = W.localPolynomial R.",
+     "hypotheses": [
+      "R a discrete valuation ring with finite residue field",
+      "W a Weierstrass curve over Frac R"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Section 1.1 (pp. 2–3); definition of b before Definition 11.12 (p. 972)"
+     },
+     "prerequisites": [
+      "mathlib:WeierstrassCurve.localPolynomial",
+      "mathlib:WeierstrassCurve.localPowerSeries",
+      "mathlib:Polynomial.derivative",
+      "tauceti:WeierstrassCurve.hasse_bound",
+      "tauceti:WeierstrassCurve.frobeniusTrace",
+      "roadmap:EllipticCurves Layer 3",
+      "roadmap:EllipticCurves Layer 4"
+     ],
+     "api": [
+      {
+       "name": "frobeniusPowerSum_eq_add_pow",
+       "role": "evaluation",
+       "statement": "If P = (1 − αX)(1 − βX) over a field containing α, β then a_j = α^j + β^j."
+      },
+      {
+       "name": "frobeniusPowerSum_recurrence",
+       "role": "structure",
+       "statement": "Good reduction: a_1 = a, a_2 = a² − 2q, a_(j+1) = a a_j − q a_(j−1); bad reduction: a_j = 1, (−1)^j, 0."
+      },
+      {
+       "name": "frobeniusPowerSum_eq_card",
+       "role": "compatibility",
+       "statement": "Good reduction: a_j = q^j + 1 − #W̃(𝔽_(q^j))."
+      },
+      {
+       "name": "abs_frobeniusPowerSum_le",
+       "role": "bound",
+       "statement": "|a_j| ≤ 2 q^(j/2) at good reduction, ≤ 1 at bad reduction; b_j = a_j q^(−j/2) real, |b_j| ≤ 2, b_j = 2cos(jθ) at good reduction."
+      },
+      {
+       "name": "newton_identity",
+       "role": "compatibility",
+       "statement": "j c_j = Σ_(i=1..j) a_i c_(j−i) with c_j the coefficients of W.localPowerSeries R."
+      }
+     ],
+     "tests": [
+      {
+       "name": "eleven_a1_at_two",
+       "kind": "computation",
+       "statement": "11a1 at p = 2: (a_1..a_4) = (−2, 0, 4, −8), (b_1..b_4) = (−√2, 0, √2, −2); Dirichlet coefficients (1, −2, 2, 0, −4); c_2/2 = 1 ≠ b_2 = 0."
+      },
+      {
+       "name": "eleven_a1_point_counts",
+       "kind": "computation",
+       "statement": "#Ẽ(𝔽_2), #Ẽ(𝔽_4), #Ẽ(𝔽_8), #Ẽ(𝔽_16) = 5, 5, 5, 25, all divisible by 5."
+      },
+      {
+       "name": "eleven_a1_split_prime",
+       "kind": "degenerate",
+       "statement": "At 11: P = 1 − X, a_j = 1, b_j = 11^(−j/2)."
+      },
+      {
+       "name": "inert_prime_normalisation",
+       "kind": "non-example",
+       "statement": "11a1 over ℚ(√5) at the inert prime above 2: q = 4, P = 1 + 4X², b_2 = −2 = b_4 over ℚ; normalising by 2 gives −4."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "WeierstrassCurve.neg_logDeriv_LSeries_eq_LSeries",
+     "statement": "For W elliptic over a number field K, with Λ_W(n) = Σ_(N𝔭^j = n) (log N𝔭) a_j(𝔭): |Λ_W(n)| ≤ 2[K:ℚ]Λ(n)√n; W.LSeries is analytic and nonzero on Re s > 3/2 and −logDeriv W.LSeries s = Σ Λ_W(n) n^(−s) absolutely there; −logDeriv W.LSeries (1 + z) = LSeries (n ↦ Λ_W(n)/n) z for Re z > 1/2, where each pair (𝔭, j) with N𝔭^j = n contributes (log N𝔭)N𝔭^(−j/2)b(𝔭^j) to Λ_W(n)/n (over ℚ the norm p^j determines the pair).",
+     "hypotheses": [
+      "K a number field",
+      "W : WeierstrassCurve K elliptic"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Section 1.1, expansion of −L′/L (p. 3)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §3.2",
+      "roadmap:EllipticCurveModularity Layer R29.6",
+      "mathlib:logDeriv_tprod_eq_tsum",
+      "mathlib:LSeries_analyticOnNhd",
+      "mathlib:LSeriesSummable"
+     ],
+     "api": [
+      {
+       "name": "ellipticVonMangoldt",
+       "role": "definition",
+       "statement": "Λ_W(n) = Σ over pairs (𝔭, j ≥ 1) with N𝔭^j = n of (log N𝔭) a_j(𝔭); zero unless n is a prime power."
+      },
+      {
+       "name": "abs_ellipticVonMangoldt_le",
+       "role": "bound",
+       "statement": "|Λ_W(n)| ≤ 2[K:ℚ] Λ(n) √n."
+      }
+     ],
+     "tests": [
+      {
+       "name": "vonMangoldt_one",
+       "kind": "degenerate",
+       "statement": "Λ_W(1) = 0."
+      },
+      {
+       "name": "eleven_a1_values",
+       "kind": "computation",
+       "statement": "Over ℚ: Λ_E(2) = −2 log 2, Λ_E(4) = 0, Λ_E(8) = 4 log 2, Λ_E(16) = −8 log 2."
+      },
+      {
+       "name": "degree_factor_needed",
+       "kind": "non-example",
+       "statement": "Over ℚ(√17): |Λ_W(2)| = 4 log 2 > 2√2 log 2 (Λ_W(2) = −4 log 2), so the bound needs [K:ℚ]."
+      },
+      {
+       "name": "base_change_twist",
+       "kind": "compatibility",
+       "statement": "Over ℚ(√5): Λ_W(2) = 0 = −2 log 2 + 2 log 2 and Λ_W(16) = −16 log 2 = Λ_E(16) + Λ_(E⊗χ)(16), as the quadratic base change factorisation (EllipticCurveModularity Layer R29.6) requires."
+      },
+      {
+       "name": "weight_sums_over_pairs",
+       "kind": "non-example",
+       "statement": "Over ℚ(√17): Λ_W(2)/2 = −2 log 2, the sum of the two contributions (log 2)2^(−1/2)(−√2) = −log 2 of the primes of norm 2; a single term would give −log 2."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "WeierstrassCurve.hasProd_padic_localPolynomial",
+     "statement": "For E elliptic over ℚ: Λ_E(p^j) = (log p)a_j(E/ℚ_p), the power sums of (E.baseChange ℚ_[p]).localPolynomial ℤ_[p], which equals the local polynomial at the completion above p by EllipticCurveModularity Layer R29.4; for Re s > 3/2 the family p ↦ P_p(p^(−s))^(−1) over Nat.Primes has product E.LSeries s (HasProd); at good p, b(p^j) = 2cos(jθ_p) with θ_p = E.frobeniusAngle p; at bad p, b(p^j) = (a_p/√p)^j.",
+     "hypotheses": [
+      "E : WeierstrassCurve ℚ elliptic"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Section 1.1 (pp. 2–3); OAI26lib RankCircuits/Arithmetic.lean HW.localFactor, HW.Euler"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §3.2",
+      "roadmap:EllipticCurveModularity Layer R29.4",
+      "mathlib:Rat.HeightOneSpectrum.adicCompletion.padicEquiv",
+      "mathlib:Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv",
+      "tauceti:WeierstrassCurve.frobeniusAngle",
+      "tauceti:WeierstrassCurve.cos_frobeniusAngle",
+      "tauceti:WeierstrassCurve.map_localPolynomial_eq_mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "frobenius_angle_eleven_a1",
+       "kind": "computation",
+       "statement": "θ_2 = 3π/4 for 11a1; 2cos(3jπ/4) = −√2, 0, √2, −2."
+      },
+      {
+       "name": "nonsplit_thirty_seven",
+       "kind": "degenerate",
+       "statement": "37a1 at 37: P = 1 + X, b(37^j) = (−1)^j 37^(−j/2)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Completions of the elliptic L-function and the statement on zeros",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "WeierstrassCurve.IsCompletion",
+     "statement": "A completion of E is a pair (L, Λ) of entire functions with L = E.LSeries on Re s > 3/2 and some N ≥ 1, w ∈ {±1} such that Λ(s) = N^(s/2)(2π)^(−s)Γ(s)L(s) for Re s > 0 and Λ(2 − s) = wΛ(s) for all s.",
+     "hypotheses": [
+      "E : WeierstrassCurve ℚ elliptic"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "paragraph before Theorem 1.1 (p. 1); OAI26lib HW.IsLFunction, HW.IsCompletion, CompletionExistence, IsLFunction.unique"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §3.2",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §3.3",
+      "roadmap:EllipticCurveModularity Layer R29.3",
+      "roadmap:EllipticCurveModularity Layer R29.4",
+      "roadmap:EllipticCurveModularity Layer R29.6",
+      "mathlib:Complex.Gamma_ne_zero_of_re_pos",
+      "mathlib:Complex.differentiable_one_div_Gamma",
+      "mathlib:Complex.Gamma_zero",
+      "mathlib:Complex.Gamma_neg_nat_eq_zero",
+      "mathlib:AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq",
+      "tauceti:CuspForm.frickeCompletedL",
+      "tauceti:CuspForm.differentiable_frickeCompletedL"
+     ],
+     "api": [
+      {
+       "name": "isCompletion_iff_hasProd",
+       "role": "characterisation",
+       "statement": "For entire L, L = E.LSeries on Re s > 3/2 iff the ℚ_p factors have product L(s) (HasProd over Nat.Primes) iff (ℂ, L) is a continuation of EPMP §3.3; such L is unique and nonzero there."
+      },
+      {
+       "name": "IsCompletion.meromorphicOrderAt_eq",
+       "role": "evaluation",
+       "statement": "ord_s Λ = ord_s L for Re s > 0."
+      },
+      {
+       "name": "IsCompletion.unique",
+       "role": "uniqueness",
+       "statement": "A completion determines N and w; E has at most one completion."
+      },
+      {
+       "name": "exists_isCompletion",
+       "role": "existence",
+       "statement": "E has a completion, with N = N_E, and Λ = CuspForm.frickeCompletedL of F_E at level N_E."
+      },
+      {
+       "name": "IsCompletion.conj",
+       "role": "structure",
+       "statement": "Λ(conj s) = conj Λ(s), L(conj s) = conj L(s)."
+      },
+      {
+       "name": "IsCompletion.trivial_zeros",
+       "role": "evaluation",
+       "statement": "L has a simple zero at 0, −1, −2, …"
+      }
+     ],
+     "tests": [
+      {
+       "name": "relation_only_on_right_half_plane",
+       "kind": "non-example",
+       "statement": "Γ(0) = 0 in Mathlib: a relation on all of ℂ would force Λ(0) = 0 ≠ wΛ(2) = wN(2π)^(−2)L(E,2); no completion would exist."
+      },
+      {
+       "name": "eleven_a1_level_sign",
+       "kind": "computation",
+       "statement": "For 11a1, N = 11 and w = +1."
+      },
+      {
+       "name": "level_uniqueness",
+       "kind": "computation",
+       "statement": "N = 11, N′ = 44: 4^(s−1) equals 1 at s = 1 and 4 at s = 2, not constant."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "WeierstrassCurve.EllipticRH",
+     "statement": "The elliptic Riemann hypothesis for E: for every completion (L, Λ) of E and every s with 0 < meromorphicOrderAt Λ s, Re s = 1.",
+     "hypotheses": [
+      "E : WeierstrassCurve ℚ elliptic"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Theorem 1.1 (p. 1); OAI26lib HW.EllipticRH, IsCompletion.zero_iff"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:RiemannHypothesisStatementsAndConsequences §9.2",
+      "roadmap:EllipticCurves Layer 7",
+      "tauceti:TauCeti.ZeroFreeRightOf",
+      "mathlib:meromorphicOrderAt"
+     ],
+     "api": [
+      {
+       "name": "ellipticRH_iff_zeroFreeRightOf",
+       "role": "characterisation",
+       "statement": "For a completion (L, Λ): EllipticRH E ⇔ ZeroFreeRightOf 1 Λ ⇔ ZeroFreeRightOf 1 L ⇔ ∀ s, Re s > 1 → L s ≠ 0."
+      },
+      {
+       "name": "ellipticRH_iff_completed",
+       "role": "compatibility",
+       "statement": "EllipticRH E ⇔ every zero of the completed function of EllipticCurveModularity Layer R29.6 has real part 1 (not vacuous)."
+      },
+      {
+       "name": "ellipticRH_of_isogeny",
+       "role": "structure",
+       "statement": "Invariant under isogeny over ℚ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "reads_completed_not_L",
+       "kind": "non-example",
+       "statement": "L vanishes at 0, −1, −2, …, so 'every zero of L has real part 1' is false for every E."
+      },
+      {
+       "name": "threshold",
+       "kind": "degenerate",
+       "statement": "Zero-freeness right of 3/2 (Euler product) says nothing about 1 < Re s ≤ 3/2; the threshold is 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Tent sums of Dirichlet series and a zero criterion",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "tentSum",
+     "statement": "τ_h(x) = max(h − |x|, 0), K_h(z) = (2 sinh(hz/2)/z)² (K_h(0) = h²); for a : ℕ → ℂ, T_h[a](d) = Σ_(n≥1) a(n) τ_h(d − log n) and R[a](x) = Σ_(n≥1) a(n)(x − log n)₊.",
+     "hypotheses": [
+      "h > 0"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "p. 6 (triangle weight as |I ∩ (J − j log p)|); p. 978 (transform of the triangle)"
+     },
+     "prerequisites": [
+      "mathlib:intervalIntegral",
+      "mathlib:Complex.sinh",
+      "mathlib:Real.log"
+     ],
+     "api": [
+      {
+       "name": "tentSum_finite",
+       "role": "structure",
+       "statement": "T_h[a](d) is a finite sum over e^(d−h) < n < e^(d+h); continuous, piecewise linear, linear in a."
+      },
+      {
+       "name": "tent_eq_second_difference",
+       "role": "identity",
+       "statement": "τ_h(x) = (x+h)₊ − 2x₊ + (x−h)₊, so T_h[a](d) = R[a](d+h) − 2R[a](d) + R[a](d−h)."
+      },
+      {
+       "name": "tentSum_eq_zero_of_nonpos",
+       "role": "support",
+       "statement": "If a(1) = 0 and h ≤ log 2 then T_h[a](d) = 0 for d ≤ 0."
+      },
+      {
+       "name": "integral_tent_mul_exp",
+       "role": "evaluation",
+       "statement": "∫ τ_h(x)e^(−zx) dx = K_h(z); K_h entire, even, positive on ℝ, zeros exactly 2πik/h, k ≠ 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "kernel_at_zero",
+       "kind": "computation",
+       "statement": "K_h(0) = h² = ∫ τ_h; second difference at 0 gives h = τ_h(0)."
+      },
+      {
+       "name": "width_log_two",
+       "kind": "non-example",
+       "statement": "a = indicator of 2: for h = log 2, T(0) = 0; for h = 1, T(0) = 1 − log 2 > 0."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "hasLaplace_tentSum",
+     "statement": "If a(1) = 0, 0 < h ≤ log 2 and LSeriesSummable a (Re z), then T_h[a] has one-sided Laplace transform K_h(z)·LSeries a z at z. Without the conditions on a(1) and h: for every a, every h > 0 and z with LSeriesSummable a (Re z), T_h[a] has bilateral Laplace transform K_h(z)·LSeries a z (Lebesgue measure on ℝ).",
+     "hypotheses": [
+      "a : ℕ → ℂ with a 1 = 0",
+      "0 < h ≤ log 2",
+      "LSeriesSummable a (Re z)"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "display (1.3) (p. 7); end of proof of Theorem 11.17 (p. 978)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "tauceti:TauCeti.HasLaplace",
+      "tauceti:TauCeti.HasLaplace.unique",
+      "mathlib:LSeriesSummable",
+      "mathlib:MeasureTheory.integral_tsum"
+     ],
+     "api": [
+      {
+       "name": "hasLaplace_tentSum_bilateral",
+       "role": "compatibility",
+       "statement": "For every a : ℕ → ℂ, h > 0 and z with LSeriesSummable a (Re z), T_h[a] has bilateral Laplace transform K_h(z)·LSeries a z, by Fubini–Tonelli with ∫_ℝ τ_h(d − log n)e^(−zd) dd = n^(−z)K_h(z)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "single_prime_power",
+       "kind": "computation",
+       "statement": "a = indicator of 2: transform K_h(z)2^(−z)."
+      },
+      {
+       "name": "a_one_needed",
+       "kind": "non-example",
+       "statement": "a = indicator of 1: one-sided transform at 0 is h²/2 ≠ K_h(0) = h²; its bilateral transform at 0 is ∫ τ_h = h² = K_h(0)."
+      },
+      {
+       "name": "elliptic_instance",
+       "kind": "compatibility",
+       "statement": "a(n) = Λ_E(n)/n gives LSeries a z = −L′/L(E, 1 + z), the identity (1.3)."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "differentiableOn_laplace_tentSum",
+     "statement": "If moreover T_h[a](d)e^(−εd) is integrable on (0, ∞) for every ε > σ₁ (0 ≤ σ₁ ≤ σ_a), the Laplace transform Φ of T_h[a] and G = Φ/K_h are holomorphic on Re z > σ₁, and G = LSeries a on Re z > σ_a.",
+     "hypotheses": [
+      "a(1) = 0",
+      "0 < h ≤ log 2",
+      "LSeriesSummable a σ for σ > σ_a",
+      "0 ≤ σ₁ ≤ σ_a",
+      "growth hypothesis"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "p. 7, paragraph after Figure 1"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "tauceti:TauCeti.differentiableOn_of_hasLaplace_re_gt",
+      "mathlib:LSeries_analyticOnNhd",
+      "mathlib:AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_sequence",
+       "kind": "degenerate",
+       "statement": "a = 0: T = Φ = G = 0."
+      },
+      {
+       "name": "zeta_weights",
+       "kind": "non-example",
+       "statement": "a(n) = Λ(n)/√n: T ≈ K_h(1/2)e^(d/2), hypothesis holds for σ₁ = 1/2 only, matching the pole of −ζ′/ζ(z + 1/2) at 1/2."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "meromorphicOrderAt_eq_zero_of_tentSum",
+     "statement": "Under 3.3, if F is meromorphic on Re z > σ₁, analytic and nonzero on Re z > σ_a with −logDeriv F = LSeries a there, then meromorphicOrderAt F z = 0 for every Re z > σ₁.",
+     "hypotheses": [
+      "hypotheses of 3.3",
+      "F meromorphic on Re z > σ₁",
+      "F analytic nonzero on Re z > σ_a",
+      "−logDeriv F = LSeries a on Re z > σ_a"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "display (1.3) and following paragraph (p. 7); end of proof of Theorem 11.17 (p. 978)"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "mathlib:MeromorphicOn",
+      "mathlib:meromorphicOrderAt",
+      "mathlib:logDeriv",
+      "mathlib:MeromorphicOn.meromorphicOrderAt_ne_top_of_isPreconnected",
+      "mathlib:meromorphicOrderAt_eq_int_iff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_sided_insufficient",
+       "kind": "non-example",
+       "statement": "a(n) = −Λ(n)/√n, F = 1/ζ(z + 1/2): zero at 1/2, T ≤ 0 everywhere, T ~ −K_h(1/2)e^(d/2)."
+      },
+      {
+       "name": "pole_case",
+       "kind": "non-example",
+       "statement": "a(n) = Λ(n)/√n, F = ζ(z + 1/2): pole at 1/2, T ≥ 0 bounded below, unbounded above."
+      },
+      {
+       "name": "zero_case",
+       "kind": "degenerate",
+       "statement": "a = 0: F constant nonzero, order 0."
+      },
+      {
+       "name": "kernel_zeros",
+       "kind": "degenerate",
+       "statement": "Zeros of K_h lie on Re z = 0 and cannot cancel a pole of G."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Zeros of elliptic L-functions from bounded tent sums",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "WeierstrassCurve.TentBound",
+     "statement": "The elliptic tent sum T_(E,h) = T_h[n ↦ Λ_E(n)/n]; the tent hypothesis for E: ∃ h₀ > 0, ∀ h ∈ (0, h₀), T_(E,h) bounded on [0, ∞).",
+     "hypotheses": [
+      "E : WeierstrassCurve ℚ elliptic"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "display (1.2) (p. 4); remarks on one width and on prime terms (p. 6)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:3.1",
+      "mathlib:Chebyshev.theta_le_log4_mul_x",
+      "roadmap:EllipticCurves Layer 7"
+     ],
+     "api": [
+      {
+       "name": "tentSum_higher_powers_bounded",
+       "role": "bound",
+       "statement": "The j ≥ 2 terms are bounded on d ≥ 0 for every h (Chebyshev's bound for squares)."
+      },
+      {
+       "name": "trivial_majorant",
+       "role": "bound",
+       "statement": "The termwise majorant of the prime terms has size 2K_h(1/2)e^(d/2)."
+      },
+      {
+       "name": "tentBound_of_isogeny",
+       "role": "structure",
+       "statement": "Invariant under isogeny over ℚ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "eleven_a1_prime_two",
+       "kind": "computation",
+       "statement": "11a1: weight at p = 2 is −log 2; contribution −(log 2)² to T_(E,log 2)(log 2)."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "WeierstrassCurve.ellipticRH_of_tentSum",
+     "statement": "If for one h ∈ (0, log 2], T_(E,h)(d)e^(−εd) is integrable on (0, ∞) for every ε > 0, then EllipticRH E; in particular under the tent hypothesis.",
+     "hypotheses": [
+      "E elliptic over ℚ",
+      "h ∈ (0, log 2]",
+      "subexponential growth of T_(E,h)"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Theorem 1.1 (p. 1); proof of Theorem 11.17 (pp. 976–978)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "target:2.2",
+      "target:3.4",
+      "target:4.1",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §3.2",
+      "roadmap:EllipticCurveModularity Layer R29.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "width_bound_needed",
+       "kind": "non-example",
+       "statement": "For h > log 2 the tent at 2 meets d < 0 and the one-sided Laplace identity fails when the weight at 2 is nonzero, as for 11a1 (−log 2); for y² = x³ − x the weights at 2, 3, 4 vanish (additive at 2, a_3 = 0), the first nonzero is Λ_E(5)/5 = −(2/5) log 5, and the identity holds for every h ≤ log 5 (3.1, 3.2)."
+      },
+      {
+       "name": "two_sided",
+       "kind": "non-example",
+       "statement": "A one-sided bound does not suffice (3.4)."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "WeierstrassCurve.meromorphicOrderAt_eq_zero_of_tentSum",
+     "statement": "For W elliptic over a number field K: if T_(W,h) has subexponential growth for one h ∈ (0, log 2], every function meromorphic on Re s > 1 equal to W.LSeries on Re s > 3/2 has neither zero nor pole on Re s > 1.",
+     "hypotheses": [
+      "K a number field",
+      "W elliptic over K",
+      "h ∈ (0, log 2]",
+      "subexponential growth of T_(W,h)"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "display (1.3) and following paragraph (p. 7), read over a number field"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.4",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §3.2",
+      "roadmap:EllipticCurvePeriodsAndModularParametrizations §3.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "over_Q",
+       "kind": "compatibility",
+       "statement": "Over ℚ this is the zero-free half of 4.2."
+      },
+      {
+       "name": "base_change_sum",
+       "kind": "computation",
+       "statement": "11a1 over ℚ(√5): T_(W,h) = T_(E,h) + T_(E⊗χ,h), by linearity and Λ_W = Λ_E + Λ_(E⊗χ), the logarithmic derivative of the quadratic base change factorisation of EllipticCurveModularity Layer R29.6."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The explicit formula for tent sums and the converse",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "TauCeti.LFunctions.AnalyticLFunctionData.HasEulerSum",
+     "statement": "For a record d with HasDirichletAgreement, an Euler sum is c : ℕ → ℂ with c(1) = 0, LSeriesSummable c σ for σ > 1, and on Re s > 1: LSeries d.coeff s ≠ 0 and −logDeriv (LSeries d.coeff) s = LSeries c s. Tent sums of d: T_h[n ↦ c(n)/√n].",
+     "hypotheses": [
+      "d : AnalyticLFunctionData",
+      "d.HasDirichletAgreement"
+     ],
+     "locator": {
+      "source": "Suz22",
+      "where": "Section 2.1, condition (S5′)"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.LFunctions.AnalyticLFunctionData",
+      "tauceti:TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement",
+      "tauceti:TauCeti.LFunctions.AnalyticLFunctionData.continuedL",
+      "tauceti:TauCeti.LFunctions.riemannZetaData",
+      "mathlib:LSeries",
+      "mathlib:LSeriesSummable",
+      "mathlib:ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div"
+     ],
+     "api": [
+      {
+       "name": "HasEulerSum.unique",
+       "role": "uniqueness",
+       "statement": "Unique at every n ≥ 1."
+      },
+      {
+       "name": "HasEulerSum.logDeriv_continuedL",
+       "role": "evaluation",
+       "statement": "−logDeriv d.continuedL (1/2 + z) = LSeries (c/√n) z for Re z > 1/2."
+      },
+      {
+       "name": "riemannZetaData_hasEulerSum",
+       "role": "example",
+       "statement": "riemannZetaData has the Euler sum Λ (von Mangoldt)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zeta_tent_sum",
+       "kind": "computation",
+       "statement": "For riemannZetaData the tent sum is Σ Λ(n)n^(−1/2)τ_h(d − log n)."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "tentSum_eq_neg_tsum_meromorphicOrderAt",
+     "statement": "If d has HasDirichletAgreement, HasMeromorphicContinuation, OrderLE d.entireCompletion 1 and an Euler sum c, then for h > 0 and x ≥ h: T_h[d](x) = −Σ_w ord_w(d.continuedL)·K_h(w − 1/2)·e^((w − 1/2)x), absolutely summable over the zeros and poles w.",
+     "hypotheses": [
+      "d.HasDirichletAgreement",
+      "d.HasMeromorphicContinuation",
+      "OrderLE d.entireCompletion 1",
+      "Euler sum c",
+      "h > 0",
+      "x ≥ h"
+     ],
+     "locator": {
+      "source": "Mes86",
+      "where": "Section I.2 (pp. 212–215); OAI26RHE Lemma 11.13 and its proof (pp. 973–974)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:5.1",
+      "tauceti:TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation",
+      "tauceti:TauCeti.LFunctions.AnalyticLFunctionData.entireCompletion",
+      "tauceti:TauCeti.LFunctions.AnalyticLFunctionData.orderLE_poleClearedContinuedL",
+      "tauceti:TauCeti.LFunctions.AnalyticLFunctionData.meromorphicOrderAt_continuedL",
+      "tauceti:TauCeti.OrderLE",
+      "tauceti:TauCeti.hadamard_of_orderLE_one",
+      "tauceti:TauCeti.OrderLE.logDeriv_eq_add_tsum",
+      "tauceti:TauCeti.OrderLE.summable_divisor_toNat_mul_norm_inv_sq",
+      "tauceti:TauCeti.HasLaplace.fourierIntegral_probChar_eq",
+      "tauceti:MeasureTheory.Integrable.ae_eq_of_fourier_eq",
+      "mathlib:MeromorphicOn.divisor"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zeta_sign_witness",
+       "kind": "compatibility",
+       "statement": "riemannZetaData: T_h(x) = K_h(1/2)e^(x/2) − Σ_ρ K_h(ρ−1/2)e^((ρ−1/2)x) − Σ_(k≥1) K_h(−2k−1/2)e^(−(2k+1/2)x); pole gives the positive prime-number-theorem main term."
+      },
+      {
+       "name": "kernel_value",
+       "kind": "computation",
+       "statement": "K_(log 2)(1/2) = 16 sinh²((log 2)/4) ≈ 0.4853, h² ≈ 0.4805."
+      },
+      {
+       "name": "central_zero",
+       "kind": "computation",
+       "statement": "A zero of order r at 1/2 contributes −r h²; a zero at 1/2 + it contributes −(2 sin(ht/2)/t)² e^(itx)."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "generalizedRiemannHypothesis_iff_tentSum_bounded",
+     "statement": "If d has HasDirichletAgreement, HasMeromorphicContinuation with polarOrder = 0, HasFunctionalEquation, gamma shifts of real part ≥ −1/2 and an Euler sum: (ii) T_h[d] bounded ∀ h > 0 ⇒ (iii) ∃ h₀ ∀ h < h₀ bounded ⇒ (iv) bounded for some h ∈ (0, log 2] ⇒ (v) subexponential for some h ∈ (0, log 2] ⇒ (i) d.GeneralizedRiemannHypothesis; with OrderLE d.entireCompletion 1, (i) ⇒ (ii), and |T_h[d](x) + r h²| ≤ 4Σ_(w≠1/2) ord_w/|w − 1/2|² for every h > 0 and x ≥ h, with r the order of d.continuedL at 1/2 (the error is uniform in the width).",
+     "hypotheses": [
+      "d.HasDirichletAgreement",
+      "d.HasMeromorphicContinuation",
+      "d.polarOrder = 0",
+      "d.HasFunctionalEquation",
+      "gamma shifts with real part ≥ −1/2",
+      "Euler sum c",
+      "OrderLE d.entireCompletion 1 for (i) ⇒ (ii)"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Lemma 11.13 with (11.9) (pp. 973–974), whose rectangle form with I = (0, h), J = (x, x + h) is −T_(E,h)(x) for h ≤ log 2; Suz22 Theorem 4.1 (second primitive on the semi-extended Selberg class, no hypothesis on zeros)"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:5.1",
+      "target:5.2",
+      "roadmap:RiemannHypothesisStatementsAndConsequences §9.3",
+      "tauceti:TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation",
+      "tauceti:TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.generalizedRiemannHypothesis_iff_zeroFreeRightOf_continuedL_of_shifts",
+      "tauceti:TauCeti.LFunctions.riemannZetaData_generalizedRiemannHypothesis_iff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pole_hypothesis_needed",
+       "kind": "non-example",
+       "statement": "riemannZetaData: GRH ⇔ RiemannHypothesis, but tent sums grow like K_h(1/2)e^(x/2)."
+      },
+      {
+       "name": "functional_equation_needed",
+       "kind": "non-example",
+       "statement": "Without the functional equation zero-freeness right of 1/2 says nothing about Re w < 1/2."
+      },
+      {
+       "name": "centre_order_on_continuedL",
+       "kind": "non-example",
+       "statement": "A real gamma shift −1/2 puts a gamma pole at 1/2: d.continuedL has order r₀ + 1 there when d.completed has order r₀, the centre term is −(r₀ + 1)h², and |T_h[d](x) + r₀h²| ≥ h² − C is unbounded in the width."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "construction",
+     "name": "WeierstrassCurve.IsCompletion.toAnalyticLFunctionData",
+     "statement": "From a completion (L, Λ) of E with level N and sign w: the record d_E with coefficients a_n(E)n^(−1/2), conductor N, gammaR = ∅, gammaC = {1/2}, root number w, completed s ↦ 2N^(−1/4)Λ(s + 1/2), polar divisor 0.",
+     "hypotheses": [
+      "(L, Λ) a completion of E"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Definition 1.2 (p. 2): Λ_1(u) = 2N^(−1/4)Λ(E, u + 1/2)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "target:2.2",
+      "target:5.1",
+      "gap:finite-order-cusp-form-completion",
+      "roadmap:LFunctions Layer 0",
+      "tauceti:TauCeti.LFunctions.AnalyticLFunctionData",
+      "tauceti:TauCeti.LFunctions.NormalizationTranslation",
+      "tauceti:CuspForm.frickeCompletedL",
+      "roadmap:RiemannHypothesisStatementsAndConsequences §9.2",
+      "mathlib:meromorphicOrderAt_comp_add_const_eq_meromorphicOrderAt"
+     ],
+     "api": [
+      {
+       "name": "toAnalyticLFunctionData_predicates",
+       "role": "structure",
+       "statement": "HasDirichletAgreement, HasMeromorphicContinuation, HasFunctionalEquation; self-dual."
+      },
+      {
+       "name": "toAnalyticLFunctionData_hasEulerSum",
+       "role": "evaluation",
+       "statement": "Euler sum Λ_E(n)/√n; T_h[d_E] = T_(E,h); continuedL(s) = L(E, s + 1/2)."
+      },
+      {
+       "name": "toAnalyticLFunctionData_GRH_iff",
+       "role": "characterisation",
+       "statement": "GRH(d_E) ⇔ EllipticRH E."
+      },
+      {
+       "name": "toAnalyticLFunctionData_orderLE",
+       "role": "growth",
+       "statement": "The entire completion has order at most one."
+      },
+      {
+       "name": "toAnalyticLFunctionData_translation",
+       "role": "compatibility",
+       "statement": "d_E is the analytic translation of the weight-1 arithmetic record with completed function 2Λ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "eleven_a1_card",
+       "kind": "computation",
+       "statement": "11a1: conductor 11, degree 2, root number +1, analyticConductorAt d_E (1/2) = 220; with shift 0 it would be 173.25."
+      },
+      {
+       "name": "gamma_poles",
+       "kind": "compatibility",
+       "statement": "Poles of Γ_ℂ(s + 1/2) at −1/2 − k give trivial zeros w with w − 1/2 = −(k+1), the poles of ψ(1 + z)."
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "theorem",
+     "name": "WeierstrassCurve.ellipticRH_iff_tentBound",
+     "statement": "For every E/ℚ: EllipticRH E ⇔ TentBound E ⇔ T_(E,h) bounded for every h > 0 ⇔ bounded for one h ∈ (0, log 2]; then for x ≥ h, T_(E,h)(x) = −r h² − Σ_(u>0) m_u (4/u²)(1 − cos uh)cos(ux) − Σ_(n≥1) K_h(−n)e^(−nx), so |T_(E,h)(x) + r h²| ≤ 8Σ_(u>0) m_u/u² + π²/6 for every h > 0 and x ≥ h.",
+     "hypotheses": [
+      "E : WeierstrassCurve ℚ elliptic"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Lemma 11.13 with (11.9) (pp. 973–974); proof of Theorem 11.17 (p. 978)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:4.1",
+      "target:4.2",
+      "target:5.2",
+      "target:5.3",
+      "target:5.4",
+      "roadmap:EllipticCurveModularity Layer R29.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "central_contribution",
+       "kind": "computation",
+       "statement": "−r h²: 0 for 11a1, −h² for 37a1."
+      },
+      {
+       "name": "bounded_series",
+       "kind": "bound",
+       "statement": "Zero series bounded by 8Σ m_u/u²; gamma series by π²/6 on x ≥ h."
+      }
+     ]
+    },
+    {
+     "id": "5.6",
+     "kind": "theorem",
+     "name": "rampSum_eq_of_orderLE_one",
+     "statement": "For d with HasDirichletAgreement, HasMeromorphicContinuation with no pole, OrderLE d.entireCompletion 1 and an Euler sum: for x ≥ 0, −R[c/√n](x) = (r/2)x² − κx + Σ_(w≠1/2) ord_w (e^((w−1/2)x) − 1)/(w − 1/2)²; κ = (1/2)log N + logDeriv γ(1/2) − A₀ when the shifts exceed −1/2; A₀ purely imaginary under the functional equation; B bounded under GRH.",
+     "hypotheses": [
+      "d.HasDirichletAgreement",
+      "d.HasMeromorphicContinuation",
+      "d.polarOrder = 0",
+      "OrderLE d.entireCompletion 1",
+      "Euler sum c"
+     ],
+     "locator": {
+      "source": "Suz22",
+      "where": "Theorem 4.1 with (4.2)–(4.6); Mes86 Section I.2 (pp. 212–215)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "tauceti:TauCeti.OrderLE.logDeriv_eq_add_tsum",
+      "tauceti:TauCeti.LFunctions.AnalyticLFunctionData.gammaFactor",
+      "mathlib:Complex.digamma"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "A0_imaginary",
+       "kind": "characterisation",
+       "statement": "FE gives A₀ = −conj A₀."
+      },
+      {
+       "name": "pair_contribution",
+       "kind": "computation",
+       "statement": "A pair 1/2 ± it of multiplicity m contributes 2m(1 − cos tx)/t² ∈ [0, 4m/t²]; a trivial zero 1/2 − n contributes −(1 − e^(−nx))/n²."
+      },
+      {
+       "name": "value_at_zero",
+       "kind": "degenerate",
+       "statement": "Both sides vanish at x = 0."
+      }
+     ]
+    },
+    {
+     "id": "5.7",
+     "kind": "theorem",
+     "name": "WeierstrassCurve.weightedCount",
+     "statement": "Under EllipticRH E, for x ≥ 0: −Σ_(p^j ≤ e^x)(x − j log p)(log p)p^(−j/2)b(p^j) = (r/2)x² + (log(2π/√N) + γ)x + B(x), B(x) = Σ_(u>0) m_u(2/u²)(1 − cos ux) − Σ_(n≥1)(1 − e^(−nx))/n², bounded.",
+     "hypotheses": [
+      "E elliptic over ℚ",
+      "EllipticRH E"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Corollary 1.4 with (1.1) (p. 3) and its proof (p. 978); Bob13 arXiv v1 Section 2.1, Lemma 2.1, (2), (3); Mes86 Section II (pp. 215–216)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:5.4",
+      "target:5.6",
+      "mathlib:Complex.digamma_one"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "eleven_a1_linear",
+       "kind": "computation",
+       "statement": "log 2π − (1/2)log 11 + γ ≈ 1.216145."
+      },
+      {
+       "name": "central_zero",
+       "kind": "computation",
+       "statement": "A zero at s = 1 contributes x²/2; a pair 1 ± iu contributes 2(1 − cos ux)/u² ∈ [0, 4/u²]."
+      },
+      {
+       "name": "B_at_zero",
+       "kind": "degenerate",
+       "statement": "B(0) = 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Symmetric powers",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "WeierstrassCurve.symPowerPowerSum",
+     "statement": "For m ≥ 1 and p prime, P_(m,p) the unitary inverse local factor of Sym^m E (ModularityAndLanglandsExtensions §4.17), b_m(p^j) the coefficients of −XP′/P; |b_m| ≤ m + 1; good p: Σ_(k=0..m) e^(i(m−2k)jθ_p); multiplicative: (a_p/√p)^(mj); Euler product of L_m absolutely convergent nonzero on Re u > 1 with −L_m′/L_m = Σ(log p)b_m(p^j)p^(−ju); e_m and the quotient's coefficients b_m − e_m.",
+     "hypotheses": [
+      "E elliptic over ℚ",
+      "m ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Definition 11.16 (p. 975); proof of Theorem 11.17 (pp. 976–977)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:ModularityAndLanglandsExtensions §4.17",
+      "tauceti:TauCeti.symPowerEulerFactor",
+      "tauceti:WeierstrassCurve.frobeniusAngle"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "m_one",
+       "kind": "compatibility",
+       "statement": "b_1 = b of 1.3."
+      },
+      {
+       "name": "sym_two_eleven_a1",
+       "kind": "computation",
+       "statement": "11a1 at 2: b_2(2) = 1 + 2cos(3π/2) = 1 = 4/2 − 1."
+      },
+      {
+       "name": "cm_inert",
+       "kind": "computation",
+       "statement": "y² = x³ − x at 3: a_3 = 0, b_4(3) = 1 = e_4."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "WeierstrassCurve.SymPowerContinuation",
+     "statement": "(CFE_m): Q_m(u) = Λ(Sym^m E, u + m/2)/Λ_0(u)^(e_m) extends to an entire function with Q_m(1 − u) = ε_m Q_m(u), |ε_m| = 1; then the record d_m satisfies HasDirichletAgreement, HasMeromorphicContinuation with no pole and HasFunctionalEquation, with Euler sum (log p)(b_m(p^j) − e_m) and nonnegative shifts.",
+     "hypotheses": [
+      "E elliptic over ℚ",
+      "m ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Definition 1.2 and Theorem 1.3 with the paragraph after it (p. 2); Theorem 11.17 and the start of its proof (p. 976)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:ModularityAndLanglandsExtensions §4.17",
+      "tauceti:TauCeti.LFunctions.AnalyticLFunctionData",
+      "mathlib:completedRiemannZeta"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "manuscript_vs_MALE",
+       "kind": "compatibility",
+       "statement": "Λ_m(s − m/2) = N_m^(−m/4)Λ(Sym^m E, s): same zeros."
+      },
+      {
+       "name": "m_one",
+       "kind": "compatibility",
+       "statement": "(CFE_1) holds by 2.1, with Q_1(u) = Λ(Sym¹E, u + 1/2) = 2Λ(E, u + 1/2); the completed function N^(−1/4)Q_1 of d_1 is 2N^(−1/4)Λ(E, u + 1/2), that of d_E; for 11a1 the two differ by 11^(1/4) ≈ 1.821."
+      },
+      {
+       "name": "cm_poles",
+       "kind": "computation",
+       "statement": "y² = x³ − x: m = 4 contains Λ_0(s − 2), poles at 2, 3; m = 2 has no pole."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "WeierstrassCurve.symPower_zeros_of_tentSum",
+     "statement": "Given (CFE_m) and the tent hypothesis for Sym^m E: every zero of Q_m has Re u = 1/2; every zero of Λ(Sym^m E, s) has real part (m+1)/2 and its only poles are simple poles at m/2, m/2 + 1, present exactly when e_m = 1; with order at most one the tent hypothesis is equivalent to the first conclusion.",
+     "hypotheses": [
+      "E elliptic over ℚ",
+      "m ≥ 1",
+      "(CFE_m)",
+      "tent hypothesis for Sym^m E"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Theorem 1.3 (p. 2); Theorem 11.17 and its proof with (11.12) (pp. 976–978)"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "target:6.1",
+      "target:6.2",
+      "roadmap:RiemannHypothesisStatementsAndConsequences §9.3",
+      "roadmap:GeneralizedRiemannHypothesisFromWindowBounds §5.2",
+      "tauceti:TauCeti.meromorphicOrderAt_completedRiemannZeta_one",
+      "mathlib:completedRiemannZeta_one_sub"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "m_one",
+       "kind": "compatibility",
+       "statement": "At m = 1 this is 4.2 in the unitary variable."
+      },
+      {
+       "name": "cm_poles",
+       "kind": "computation",
+       "statement": "y² = x³ − x, m = 4: simple poles at 2 and 3; non-CM: e_4 = 0, entire."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "EllipticCurvePeriodsAndModularParametrizations",
+   "sections": [
+    "§3.2",
+    "§3.3",
+    "§3.4"
+   ],
+   "what": "Euler product and nonvanishing of W.LSeries on Re s > 3/2 over every number field; continuations on convex domains; analytic ranks of 11a1, 37a1 (Check)."
+  },
+  {
+   "roadmap": "EllipticCurveModularity",
+   "sections": [
+    "Layer R29.3",
+    "Layer R29.4",
+    "Layer R29.6"
+   ],
+   "what": "Attached newform, level = conductor, every local factor and coefficient, completion-to-ℚ_p transport; coefficient summability over every number field; entire completed L-function with functional equation; quadratic base change factorisation (Checks of 1.2 and 4.3)."
+  },
+  {
+   "roadmap": "EllipticCurves",
+   "sections": [
+    "Layer 3",
+    "Layer 4",
+    "Layer 7"
+   ],
+   "what": "Hasse bound and zeta function over finite fields; reduction types; isogenous curves have the same L-function."
+  },
+  {
+   "roadmap": "RiemannHypothesisStatementsAndConsequences",
+   "sections": [
+    "§9.2",
+    "§9.3"
+   ],
+   "what": "Zero-free half-planes and translation; Riemann hypothesis of a record, its half-plane and uncompleted forms, the ζ record."
+  },
+  {
+   "roadmap": "GeneralizedRiemannHypothesisFromWindowBounds",
+   "sections": [
+    "§5.2"
+   ],
+   "what": "RiemannHypothesis, for the zeros of Λ_0 in 6.3."
+  },
+  {
+   "roadmap": "ZerosOfLFunctions",
+   "sections": [
+    "§2.4",
+    "Layer 3"
+   ],
+   "what": "Analytic conductor of a newform record (Check); Layer 3, its last section: finite order of Fricke-completed L-functions of cusp forms."
+  },
+  {
+   "roadmap": "LFunctions",
+   "sections": [
+    "Layer 0"
+   ],
+   "what": "Normalisation translation between arithmetic and analytic records."
+  },
+  {
+   "roadmap": "ModularityAndLanglandsExtensions",
+   "sections": [
+    "§4.17"
+   ],
+   "what": "Completed symmetric power L-function with Weil–Deligne factors, conductor and Hodge gamma factor."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RankAndOrderOfVanishingForRationalEllipticCurves",
+   "what": "The rank side of the same manuscript collection (a target on the board): the Euler product and logarithmic derivative (1.2–1.3), completions (2.1) and the statement on zeros (2.2)."
+  },
+  {
+   "roadmap": "(conditional analytic rank bounds by explicit formulas)",
+   "what": "Weighted count (5.7)."
+  },
+  {
+   "roadmap": "(effective Sato–Tate under the Riemann hypothesis for symmetric powers)",
+   "what": "Critical line for symmetric powers (6.3)."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "finite-order-cusp-form-completion",
+   "title": "Finite order of Fricke-completed L-functions of cusp forms",
+   "neededBy": [
+    "5.4",
+    "5.5",
+    "5.7"
+   ],
+   "detail": "For an arithmetic subgroup Γ, a cusp form f of weight k on Γ and a positive integer N, CuspForm.frickeCompletedL f N is entire of order at most one: log ‖frickeCompletedL f N s‖ ≤ C(1 + ‖s‖)log(2 + ‖s‖). Route as ZerosOfLFunctions §3.1: split the Mellin integral of t ↦ f(it/√N) at t = 1, use exponential decay at the cusps i∞ and 0, and Stirling. Tau Ceti has frickeCompletedL, its entireness and functional equation, but no growth bound.",
+   "needs": "No roadmap or pinned library states that the completed L-function of a cusp form (Tau Ceti's frickeCompletedL) has order at most one.",
+   "supplier": "ZerosOfLFunctions",
+   "section": "Layer 3: convexity in vertical strips"
+  }
+ ]
+}
