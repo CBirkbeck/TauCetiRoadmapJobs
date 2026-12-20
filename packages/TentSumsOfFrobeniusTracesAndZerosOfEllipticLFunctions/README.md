@@ -36,9 +36,10 @@ roadmap.
 
 The roadmap rests on these neighbours: EllipticCurvePeriodsAndModularParametrizations supplies the
 Euler product of the L-series and its nonvanishing; EllipticCurveModularity the entire continuation and
-functional equation of `Λ(E, s)`; RiemannHypothesisStatementsAndConsequences and Tau Ceti the
-L-function records, their Riemann hypothesis, Hadamard factorization, Laplace transforms and the growth
-of completed L-functions of cusp forms; ModularityAndLanglandsExtensions the symmetric powers.
+functional equation of `Λ(E, s)`; ZerosOfLFunctions, RiemannHypothesisStatementsAndConsequences and
+Tau Ceti the L-function records, their Riemann hypothesis, Hadamard factorization, Laplace transforms
+and the growth of strong functional-equation pairs; ModularityAndLanglandsExtensions the symmetric
+powers.
 
 ## How to read the build
 
@@ -132,7 +133,7 @@ weights at good and bad primes.)
 
 *Needs:* Mathlib `WeierstrassCurve.localPolynomial`, `WeierstrassCurve.localPowerSeries`,
 `Polynomial.derivative`, `PowerSeries`; Tau Ceti `WeierstrassCurve.hasse_bound`,
-`WeierstrassCurve.frobeniusTrace`; EllipticCurves Layers 3 and 4.
+`WeierstrassCurve.frobeniusTrace`; EllipticCurves Layer 3 and EllipticCurves §4.1.
 
 ### 1.2 The elliptic logarithmic derivative over a number field
 
@@ -208,7 +209,7 @@ For `K = ℚ`, index the local data by rational primes. Prove:
 
 ### Dependencies
 
-1.1 needs EllipticCurves Layers 3 and 4 and the pinned libraries. 1.2 needs 1.1,
+1.1 needs EllipticCurves Layer 3, EllipticCurves §4.1 and the pinned libraries. 1.2 needs 1.1,
 EllipticCurvePeriodsAndModularParametrizations §3.2 and EllipticCurveModularity Layer R29.6. 1.3
 needs 1.1, 1.2 and EllipticCurveModularity Layer R29.4.
 
@@ -320,6 +321,9 @@ order at most one, by bounding the Mellin integral split at `t = 1`; `s ↦ N^(s
 one (`TauCeti.orderLE_cpow_mul`), and a product of functions of order at most one has order at most
 one (`TauCeti.OrderLE.mul`). For a completion of `E`, `Λ` is `frickeCompletedL` of the newform `F_E`
 at level `N_E` (2.1), and a translate of the variable keeps the order (`TauCeti.OrderLE.comp_mul_add`).
+
+(OAI26RHE, proof of Lemma 11.13, p. 973, for the consequence for `E`: the Mellin integral of its
+newform split at height one, and the growth bound `exp(O((1 + |z|) log(2 + |z|)))`.)
 
 This section belongs with ZerosOfLFunctions Layer 3, beside ZerosOfLFunctions §3.1 (finite order from
 split Mellin integrals for the Dedekind and Hecke families).
@@ -813,7 +817,7 @@ Section I.2, pp. 212–215.)
 - A pair of zeros `1/2 ± it` of multiplicity `m` contributes
   `m ((e^(itx) − 1)/(it)² + (e^(−itx) − 1)/(−it)²) = 2m (1 − cos tx)/t²` to `B(x)`, in `[0, 4m/t²]`; a
   trivial zero `w = 1/2 − n` contributes `−(1 − e^(−nx))/n²`.
-- At `x = 0` both sides vanish: `R(0) = 0` because `c(1) = 0`, and `B(0) = 0` termwise.
+- At `x = 0` both sides vanish: `R(0) = 0` (3.1), and `B(0) = 0` termwise.
 
 *Needs:* 5.1, 5.2, 5.3; Tau Ceti `TauCeti.OrderLE.logDeriv_eq_add_tsum`,
 `TauCeti.LFunctions.AnalyticLFunctionData.gammaFactor`; Mathlib `Complex.digamma`.
@@ -856,8 +860,9 @@ Section II, pp. 215–216.)
 5.1 needs Tau Ceti's records. 5.2 needs 3.1, 3.2 and 5.1. 5.3 needs 3.4, 5.1, 5.2 and
 RiemannHypothesisStatementsAndConsequences §9.3. 5.4 needs 1.2, 2.1–2.3, 5.1,
 RiemannHypothesisStatementsAndConsequences §9.2 and LFunctions Layer 0, and the first Check of 5.4 uses
-ZerosOfLFunctions §2.4. 5.5 needs 2.2, 4.1, 4.2, 5.2–5.4 and EllipticCurveModularity Layer R29.6.
-5.6 needs 5.1–5.3. 5.7 needs 2.2, 5.4 and 5.6.
+ZerosOfLFunctions §2.4. 5.5 needs 2.2, 4.1, 4.2, 5.2–5.4 and EllipticCurveModularity Layer R29.6, and
+the first Check of 5.5 uses EllipticCurvePeriodsAndModularParametrizations §3.4. 5.6 needs 5.1–5.3. 5.7
+needs 2.2, 5.4 and 5.6.
 
 ## Layer 6: symmetric powers
 
@@ -872,11 +877,29 @@ Let `m ≥ 1`. For each prime `p` let `P_(m,p)(X) = det(1 − X r_m(Fr_p) | W_p)
 of the monodromy), so that `L_m(u) = L(Sym^m E, u + m/2) = Π_p P_(m,p)(p^(−u))^(−1)`. Define `b_m(p^j)` as the
 coefficients of `−X P′_(m,p)/P_(m,p)`, the power sums of the reciprocal roots. Prove:
 
-- `|b_m(p^j)| ≤ m + 1`: `W_p` has dimension at most `m + 1` and the eigenvalues have absolute value at
-  most `1`.
-- At a prime of good reduction, `b_m(p^j) = Σ_(k=0)^m e^(i(m − 2k)jθ_p)`, real, and `P_(m,p)` is Tau Ceti's
-  `TauCeti.symPowerEulerFactor m (e^(iθ_p)) (e^(−iθ_p))`; at multiplicative reduction
-  `b_m(p^j) = (a_p/√p)^(mj)`.
+- `|b_m(p^j)| ≤ m + 1`: `W_p` has dimension at most `m + 1`, and every eigenvalue of the normalised
+  Frobenius on `W_p` has absolute value at most `1`. Route, by the reduction of `E` at `p`. At good
+  reduction the eigenvalues are `e^(i(m − 2k)θ_p)` (next bullet). If `E` has potentially good
+  reduction, it has good reduction over a finite extension `L/ℚ_p` (EllipticCurves §4.1) and inertia
+  acts on the Tate module through a finite quotient (EllipticCurves §4.3); so the monodromy is `0`
+  (ArithmeticGaloisRepresentations §2.4) and `W_p` is the space of inertia invariants. If `p^f` is the
+  order of the residue field of `L`, an arithmetic Frobenius of `L` acts on the Tate module as the
+  `p^f`-power Frobenius of the reduction (ArithmeticGaloisRepresentations §6.1), a root of
+  `X² − aX + p^f` with `a² ≤ 4p^f` (EllipticCurves §1.12 and EllipticCurves Layer 3); so a geometric
+  Frobenius of `L` has eigenvalues of absolute value `p^(f/2)` on `H¹` and `p^(fm/2)` on its `m`-th
+  symmetric power. It differs from the `f`-th power of a geometric Frobenius of `ℚ_p` by an element of
+  inertia, which acts trivially on `W_p`, so every eigenvalue on `W_p` has absolute value `p^(m/2)`,
+  and `1` after normalisation. Otherwise `j(E)` has negative valuation (the `j`-integrality criterion
+  of EllipticCurves §4.1), and `E` is the twist of a Tate curve `E_q` by a quadratic
+  character `η`, unramified exactly when the reduction is multiplicative (PadicHodgeTheory §9.3). The
+  Weil–Deligne representation of `E_q` is `Sp(2)` (ArithmeticGaloisRepresentations §6.3), so the kernel
+  of the monodromy on the `m`-th symmetric power is the `m`-th power of its kernel line, on which
+  inertia acts by `η^m`: `W_p` is that line, with root `η(Fr_p)^m p^(−m/2)`, when `η^m` is unramified,
+  and `0` otherwise.
+- At a prime of good reduction, `b_m(p^j) = Σ_(k=0)^m e^(i(m − 2k)jθ_p)`, real, and
+  `P_(m,p)(X) = TauCeti.symPowerEulerFactor m (e^(iθ_p)) (e^(−iθ_p)) X`; at multiplicative reduction
+  `b_m(p^j) = (a_p/√p)^(mj)`; at additive reduction `b_m(p^j) = p^(−mj/2)` when `j(E)` has negative
+  valuation and `m` is even, and `b_m(p^j) = 0` when `j(E)` has negative valuation and `m` is odd.
 - The Euler product of `L_m` converges absolutely on `Re u > 1` to a nonzero value, and there
   `−L_m′/L_m(u) = Σ_(p, j) (log p) b_m(p^j) p^(−ju)`.
 - Put `e_m = 1` if `E` has complex multiplication over `ℚ̄` and `4 | m`, and `e_m = 0` otherwise. On
@@ -891,9 +914,17 @@ factors and the bound on their roots.)
 - `m = 2`, 11a1 at `p = 2`: `b_2(2) = 1 + 2 cos(3π/2) = 1`, which is `a_2²/2 − 1 = 4/2 − 1`.
 - `y² = x³ − x` (complex multiplication by `ℤ[i]`) at the inert prime `3`: `a_3 = 0`, `θ_3 = π/2`, and
   `b_4(3) = 1 − 1 + 1 − 1 + 1 = 1 = e_4`, so the coefficient `b_4(3) − e_4` of the quotient vanishes.
+- `y² = x³ − x` at its additive prime `2`, where `j = 1728` is integral and the reduction is
+  potentially good: for `m = 1` the factor is `1` and `b(2^j) = 0` (1.3), but for `m = 4` the
+  normalised fourth symmetric power contains the trivial character (its middle summand under complex
+  multiplication, as `4 | m`), which is unramified at `2`, so `W_2 ≠ 0` and `P_(4,2)` has the
+  reciprocal root `1`, of absolute value `1`. A rule that set the factor to `1` at every additive prime
+  would lose this root, so the bound at such a prime needs the potentially good case of the first
+  bullet.
 
-*Needs:* 1.3; ModularityAndLanglandsExtensions §4.17; Tau Ceti `TauCeti.symPowerEulerFactor`,
-`WeierstrassCurve.frobeniusAngle`.
+*Needs:* 1.3; ModularityAndLanglandsExtensions §4.17; EllipticCurves §§1.12, 4.1 and 4.3 and
+EllipticCurves Layer 3; ArithmeticGaloisRepresentations §§2.4, 6.1 and 6.3; PadicHodgeTheory §9.3; Tau Ceti
+`TauCeti.symPowerEulerFactor`, `WeierstrassCurve.frobeniusAngle`.
 
 ### 6.2 The completed quotient and its continuation hypothesis
 
@@ -902,8 +933,8 @@ Let `Λ(Sym^m E, s)` be the completed function of ModularityAndLanglandsExtensio
 `E` is: the function `Q_m(u) = Λ(Sym^m E, u + m/2) / Λ_0(u)^(e_m)`, defined on `Re u > 1`, extends to an
 entire function with `Q_m(1 − u) = ε_m Q_m(u)` for a constant `ε_m` of absolute value `1`. Under it, the
 record `d_m` with the coefficients of `L_m/ζ^(e_m)`, conductor `N_m`, the Hodge gamma shifts of
-§4.17 in the unitary variable (the factor `Γ_ℝ(u)` removed when `e_m = 1`), root number `ε_m` and
-completed function `N_m^(−m/4) Q_m`, satisfies `HasDirichletAgreement`, `HasMeromorphicContinuation`
+ModularityAndLanglandsExtensions §4.17 in the unitary variable (the factor `Γ_ℝ(u)` removed when
+`e_m = 1`), root number `ε_m` and completed function `N_m^(−m/4) Q_m`, satisfies `HasDirichletAgreement`, `HasMeromorphicContinuation`
 with no pole and `HasFunctionalEquation` (the coefficients of `L_m` are real, so `d_m` is its own dual);
 its Euler sum is `n ↦ (log p)(b_m(p^j) − e_m)` at `n = p^j` (6.1), and its gamma shifts are
 nonnegative.
@@ -914,11 +945,12 @@ functional equation of the quotient.)
 
 **Checks.**
 
-- The manuscript's `Λ_m(s − m/2)` (OAI26RHE Definition 1.2) and §4.17's `Λ(Sym^m E, s)` differ by the
-  constant `N_m^(−m/4)`: the conductor factor `N_m^((s − m/2)/2)` is `N_m^(s/2) N_m^(−m/4)`, the factors
-  `Γ_ℂ(u + (m − 2k)/2)` are `Γ_ℂ(s − k)`, the even-`m` factor `Γ_ℝ(u + ϵ)` with `ϵ ≡ m/2 mod 2` is
-  `Γ_ℝ(s)` at `m = 2` (the middle-sign Check of §4.17), and the finite factors are the same Weil–Deligne
-  factors. So the two have the same zeros.
+- The manuscript's `Λ_m(s − m/2)` (OAI26RHE Definition 1.2) and the `Λ(Sym^m E, s)` of
+  ModularityAndLanglandsExtensions §4.17 differ by the constant `N_m^(−m/4)`: the conductor factor
+  `N_m^((s − m/2)/2)` is `N_m^(s/2) N_m^(−m/4)`, the factors `Γ_ℂ(u + (m − 2k)/2)` are `Γ_ℂ(s − k)`, the
+  even-`m` factor `Γ_ℝ(u + ϵ)` with `ϵ ≡ m/2 mod 2` is `Γ_ℝ(s)` at `m = 2` (the middle-sign Check of
+  ModularityAndLanglandsExtensions §4.17), and the finite factors are the same Weil–Deligne factors. So
+  the two have the same zeros.
 - At `m = 1`, `(CFE_1)` holds by 2.1, with `Q_1(u) = Λ(Sym¹E, u + 1/2) = 2 Λ(E, u + 1/2)` by the `n = 1`
   Check of ModularityAndLanglandsExtensions §4.17 (`Γ_ℂ(s) = 2(2π)^(−s)Γ(s)`); the completed function
   `N^(−1/4) Q_1` of `d_1` is `2 N^(−1/4) Λ(E, u + 1/2)`, that of `d_E` (5.4). For 11a1, `Q_1` is
@@ -969,7 +1001,9 @@ GeneralizedRiemannHypothesisFromWindowBounds §5.2; Tau Ceti
 
 ### Dependencies
 
-6.1 needs 1.3 and ModularityAndLanglandsExtensions §4.17. 6.2 needs 6.1 and
+6.1 needs 1.3, ModularityAndLanglandsExtensions §4.17, EllipticCurves §§1.12, 4.1 and 4.3,
+EllipticCurves Layer 3, ArithmeticGaloisRepresentations §§2.4, 6.1 and 6.3 and PadicHodgeTheory §9.3.
+6.2 needs 6.1 and
 ModularityAndLanglandsExtensions §4.17. 6.3 needs 5.3, 6.1, 6.2,
 RiemannHypothesisStatementsAndConsequences §9.3 and GeneralizedRiemannHypothesisFromWindowBounds §5.2.
 
@@ -991,7 +1025,7 @@ transform and the zero criterion (Layer 3), the elliptic tent hypothesis and the
 Euler sums of records, the explicit formula for tent sums of a record, the equivalence of the Riemann
 hypothesis of a record with bounded tent sums, the elliptic record, the ramp sum of a record and the
 weighted count (Layer 5), and the unitary data, continuation hypothesis and critical-line statement for
-symmetric powers (Layer 6). No roadmap on main or in an open pull request states these: the nearest are
+symmetric powers (Layer 6). No other roadmap states these: the nearest are
 PositivityOfDirichletSeriesWithKernels Layer 6 (one-sided Landau arguments for Laplace transforms),
 GeneralizedRiemannHypothesisFromWindowBounds Layers 1–3 (one-sided window bounds for Riesz remainders of
 characters), RiemannHypothesisStatementsAndConsequences §8.4a (the explicit formula for Riesz remainders
@@ -1000,22 +1034,27 @@ explicit formula for Dedekind zeta functions with smooth compactly supported tes
 AnalyticNumberTheoryPartI §1.8 (Weil's explicit formula in Mestre's formalism, for a pair of functions
 with gamma factors, Euler products of fixed degree and a functional equation, and admissible test
 functions). A shifted tent `y ↦ τ_h(x − y)` is admissible there, so for a record with a functional
-equation the formula of 5.2 is an instance of §1.8 with the gamma terms written as integrals; 5.2
-differs in assuming no functional equation, in using an Euler sum in place of an Euler product of fixed
+equation the formula of 5.2 is an instance of AnalyticNumberTheoryPartI §1.8 with the gamma terms
+written as integrals; 5.2 differs in assuming no functional equation, in using an Euler sum in place of an Euler product of fixed
 degree, in writing the trivial zeros out as zeros of the continued L-function, and in being stated on
 Tau Ceti's L-function records.
 
 Stated by other roadmaps or already in the library, and used above:
 
 - The Euler product of `W.LSeries` and its nonvanishing on `Re s > 3/2` over every number field:
-  EllipticCurvePeriodsAndModularParametrizations §3.2; continuations on convex domains: §3.3 there;
-  coefficient summability: EllipticCurveModularity Layer R29.6.
+  EllipticCurvePeriodsAndModularParametrizations §3.2; continuations on convex domains:
+  EllipticCurvePeriodsAndModularParametrizations §3.3; coefficient summability: EllipticCurveModularity
+  Layer R29.6.
 - The entire continuation and functional equation of `Λ(E, s)`, the attached newform and the level:
   EllipticCurveModularity Layers R29.3, R29.4 and R29.6; the transport of local polynomials from the
-  completions of `ℚ` to `ℚ_p`: Layer R29.4 there; the factorisation of the L-function of a quadratic
-  base change: Layer R29.6 there.
+  completions of `ℚ` to `ℚ_p`: EllipticCurveModularity Layer R29.4; the factorisation of the L-function
+  of a quadratic base change: EllipticCurveModularity Layer R29.6.
 - The equality of the L-functions of isogenous curves, which EllipticCurves §7.2 states: already in Tau
   Ceti (`TauCeti.Isogeny.LFunction_eq`).
+- The local Galois inputs of the bound in 6.1: potential good reduction, its `j`-integrality criterion
+  and Néron–Ogg–Shafarevich, EllipticCurves §§4.1 and 4.3; Weil–Deligne representations and the Tate
+  modules at good reduction and of a Tate curve, ArithmeticGaloisRepresentations §§2.4, 6.1 and 6.3; a
+  curve with nonintegral `j` as a quadratic twist of a Tate curve, PadicHodgeTheory §9.3.
 - Hadamard factorization at order at most one (ZerosOfLFunctions §5.5), the order predicate
   (ZerosOfLFunctions §0.1), L-function records with their Riemann hypothesis, continued and
   pole-cleared L-functions and finite order (LFunctions Layer 0, ZerosOfLFunctions Layer 0,
@@ -1029,9 +1068,10 @@ Stated by other roadmaps or already in the library, and used above:
   and functional equation, the hypothesis `(CFE_m)` of 6.2, is stated as a hypothesis because no
   roadmap states it in every case: for `m = 1` it is EllipticCurveModularity Layer R29.6 (2.1); for
   `m ≥ 2` and `E` without complex multiplication, entireness is
-  ModularityAndLanglandsExtensionsPartII §14.6 and the functional equation is §13.13 there at `F = ℚ`,
-  through §4.17's comparison with the automorphic completion; for `E` with complex multiplication,
-  ModularityAndLanglandsExtensions §4.13 decomposes `Sym^m` into induced Hecke characters, and the
+  ModularityAndLanglandsExtensionsPartII §14.6 and the functional equation is
+  ModularityAndLanglandsExtensionsPartII §13.13 at `F = ℚ`, through the comparison of
+  ModularityAndLanglandsExtensions §4.17 with the automorphic completion; for `E` with complex
+  multiplication, ModularityAndLanglandsExtensions §4.13 decomposes `Sym^m` into induced Hecke characters, and the
   continuation of the quotient by `Λ_0^(e_m)` is assembled by no roadmap.
 
 Stated by RankAndOrderOfVanishingForRationalEllipticCurves, and not used above.
@@ -1154,9 +1194,13 @@ stated here.
 
 ### From TauCetiRoadmap.EllipticCurves
 
+- §1.12: every endomorphism, the Frobenius among them, is a root of `X² − tX + deg`; used in 6.1.
 - Layer 3: the Hasse bound and the zeta function of an elliptic curve over a finite field, with the
-  point counts over every finite extension; used in 1.1.
-- Layer 4: reduction types of minimal models over a discrete valuation ring; used in 1.1.
+  point counts over every finite extension; used in 1.1 and 6.1.
+- §4.1: reduction types of minimal models over a discrete valuation ring, potential good reduction and
+  its `j`-integrality criterion; used in 1.1 and 6.1.
+- §4.3: Néron–Ogg–Shafarevich, good reduction exactly when the Tate module is unramified and potential
+  good reduction exactly when inertia acts on it through a finite quotient; used in 6.1.
 
 ### From TauCetiRoadmap.RiemannHypothesisStatementsAndConsequences
 
@@ -1180,6 +1224,21 @@ stated here.
 
 - §4.17: the completed symmetric power L-function `Λ(Sym^n E, s)` with its Weil–Deligne factors at all
   primes, its conductor and its Hodge gamma factor; used in 6.1 and 6.2.
+
+### From TauCetiRoadmap.ArithmeticGaloisRepresentations
+
+- §2.4: the Weil–Deligne representation of an `ℓ`-adic representation of a local Galois group, with
+  its monodromy `N` unique, so that `N = 0` when an open subgroup of inertia acts trivially; used in 6.1.
+- §6.1: at good reduction the prime-to-residue-characteristic torsion is unramified and arithmetic
+  Frobenius acts as the Frobenius endomorphism of the reduction; used in 6.1.
+- §6.3: the Tate-module sequence of a Tate curve and its Weil–Deligne representation `Sp(2)`; used in
+  6.1.
+
+### From TauCetiRoadmap.PadicHodgeTheory
+
+- §9.3: an elliptic curve over a finite extension of `ℚ_p` whose `j`-invariant has negative valuation
+  is the twist of a Tate curve by a quadratic character, unramified exactly when the reduction is
+  multiplicative; used in 6.1.
 
 ## References
 
