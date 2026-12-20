@@ -1,0 +1,10 @@
+# Review of ZerosOfEllipticLFunctions (pull request #7622 at 8cae905)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — published mathematics fails for the symmetric-power headline 6.3 (Summary, lines 28–30): its only source is OAI26RHE Theorems 1.3 and 11.17, an unrefereed preprint in the openai/math repository, and I found no refereed source stating it. Maintainers' decision 1 does not cover it: the collection's Lean guide for this paper (`lean/docs/386.md`, commit 25d68c0) says the extension to higher symmetric powers is not formalised. Field, personal mathematics and fit pass.
+
+Field: number theory (zeros of elliptic and symmetric-power L-functions, explicit formulas). Venues: Mes86, Compositio Math. 58 (1986), 209–232, read on Numdam; Bob13, The Open Book Series 1 (2013), 135–144 (ANTS X), from MSP's volume listing; Suz22, Int. J. Number Theory 21 (2025), 1815–1823, from arXiv and index records (publisher's page not read). OAI26RHE (OpenAI, December 19, 2026 edition) claims unconditional proofs (abstract, Theorems 1.1 and 1.3, pp. 1–2) and is the only source cited for 3.4, 4.2, 4.3 and 6.1–6.3. Mes86 and Bob13 carry 5.2 and 5.7; Suz22 Theorem 4.1 gives the screw-function formula, not bounded tent sums. Web searches for a refereed statement that bounded tent or explicit-formula sums give GRH for `Sym^m E` found none. Decision 1 weighed: openai/math's `RankCircuits/Analytic/HW/Radial.lean` derives `EllipticRH` (`Radial.ellipticRH`), but guide 386.md (BSD, Sha, elliptic RH, Tate divisors; no tensor geometry) excludes symmetric powers. Cited authors: OpenAI, Mestre, Bober, Suzuki; none is CBirkbeck. Fit: analytic-rank bounds after Mestre (1986) and Bober (2013); lowest rung one step above Mathlib's `localPolynomial` and Tau Ceti's `AnalyticLFunctionData`.
+
+## For the human reviewers
+
+- Does the roadmap belong in the project? Headline 6.3 (symmetric powers) rests only on the unrefereed OAI26RHE, whose Lean guide excludes symmetric powers; the elliptic statements are formalised in openai/math, and 5.2 and 5.7 have refereed sources.
