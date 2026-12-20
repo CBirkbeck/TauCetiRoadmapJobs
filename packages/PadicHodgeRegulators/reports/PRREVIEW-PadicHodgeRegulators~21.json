@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeRegulators~21",
+  "head": "a284af5c1f532ec15c7bf8341645ec277ed16351",
+  "pr": 7286,
+  "folder": "PadicHodgeRegulators",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 12 changed lines since d021023. Checked: the six changed citation lines (README lines 377, 453, 470, 1747, 1783, 2485) against ColemanPowerSeries §§1.101, 2.29, 2.35, 2.42, 3.47 on main, each read in full and found to state what §§2.2, 2.4, 8.21 use; worked values of §§2.2, 2.4, 8.21 recomputed (adversarial table); no seeded-sample target lies in a changed or affected passage; record intact (10 layers, none removed); automatic checks all pass, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; title and description agree with the head. Two small corrections and one format note, all in untouched text.",
+  "text": "fa64e25be9357521",
+  "supplier_gaps": "add"
+ }
+}
