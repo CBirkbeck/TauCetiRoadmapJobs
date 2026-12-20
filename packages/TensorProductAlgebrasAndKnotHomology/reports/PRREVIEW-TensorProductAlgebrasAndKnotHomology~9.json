@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TensorProductAlgebrasAndKnotHomology~9",
+  "head": "7ee9bcf488272ec07830959988847d1f8efd5a1e",
+  "pr": 4041,
+  "folder": "TensorProductAlgebrasAndKnotHomology",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 121 changed lines since 83e7589: R01 (Layer 10 identification now with the reduced weighted KLR algebra on the loadings of the Stendhal words, Morita equivalent to GeometricKLRAlgebras' reduced quotient) and C01-C03 repaired; changed passages of 9.3, 9.4, Layer 10, Scope and the supplier contracts read against GeometricKLRAlgebras 7.1-7.4, 8.4 (main), BGGCategoryO 6.3, 7.5 (open head), Webster Weighted KLR 3.2 and Thm 3.5, Mackaay-Webster Lemma 4.11 and Thm 3.29; seeded sample checked where it falls in the change (9.4); dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; section-check unresolved lines set aside as false positives (suppliers on main or in open pull requests); description read against the head.",
+  "text": "d79c8733ecaa1169"
+ }
+}
