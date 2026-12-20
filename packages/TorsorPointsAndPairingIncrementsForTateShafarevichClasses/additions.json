@@ -1,0 +1,7 @@
+{"additions": [
+  {"slug": "geometric-simplicity", "supplier": "TorsorPointsAndPairingIncrementsForTateShafarevichClasses", "layer": "Layer 2: The reduction to geometrically simple principally polarised varieties", "id": "2.3", "title": "Geometric simplicity under extension and isogeny, and the splitting over the endomorphism field"},
+  {"slug": "principal-symmetric-model", "supplier": "TorsorPointsAndPairingIncrementsForTateShafarevichClasses", "layer": "Layer 2: The reduction to geometrically simple principally polarised varieties", "id": "2.4", "title": "Symmetric principally polarised models after a finite extension"},
+  {"slug": "abelian-selmer-level-change", "supplier": "TorsorPointsAndPairingIncrementsForTateShafarevichClasses", "layer": "Layer 3: Descent at prime powers and consequences of the period bound", "id": "3.3", "title": "Change of level for abelian Selmer groups"},
+  {"slug": "abelian-selmer-p-infinity", "supplier": "TorsorPointsAndPairingIncrementsForTateShafarevichClasses", "layer": "Layer 3: Descent at prime powers and consequences of the period bound", "id": "3.4", "title": "Passage from finite abelian Selmer groups to p^∞"},
+  {"slug": "selmer-field-automorphisms", "supplier": "TorsorPointsAndPairingIncrementsForTateShafarevichClasses", "layer": "Layer 3: Descent at prime powers and consequences of the period bound", "id": "3.5", "title": "Field automorphisms acting on abelian Selmer groups"}
+]}
