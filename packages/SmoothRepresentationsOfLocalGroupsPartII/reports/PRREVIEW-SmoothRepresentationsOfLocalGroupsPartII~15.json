@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SmoothRepresentationsOfLocalGroupsPartII~15",
+  "head": "0aacbae9261605945c9570e84168100d1eae8e2a",
+  "pr": 7284,
+  "folder": "SmoothRepresentationsOfLocalGroupsPartII",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 7bd4391. Checked the one changed line (the Needs line of 3.8): its remaining citations resolved on main, the removed AL.4 citation against AutomorphicLFunctionsAndLocalFactors at this head (AL.4 states neither Langlands-Shahidi input, so the removal is right; the inherited unowned contracts are small correction C01), HO Theorem 1.1 and Corollary 1.2 read at their locators, the GL2 and torus examples of 3.8 recomputed. Seeded sample does not meet the change. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with eight sorry warnings only. The earlier report on this folder was for another pull request; its format note on line 1207 is carried as untouched text. C02: the description does not say what the change does in this folder.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
