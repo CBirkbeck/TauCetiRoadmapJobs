@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EquivariantizationFiberFunctors"
+
+[[source]]
+id = "MM"
+authors = "Adriana Mejía Castaño, Martín Mombelli"
+title = "Equivalence classes of exact module categories over graded tensor categories"
+year = 2017
+arxiv = "1711.06118v5"
+locator_scheme = "theorem"
+locator = "see README"
+url = "https://arxiv.org/abs/1711.06118v5"
+fetched_from = "https://arxiv.org/pdf/1711.06118v5"
+fetched_at = "2026-12-20T08:37:49Z"
+sha256 = "1e41095468d47fc18003226d5a289b1e33f1143c33dfe7b55e9cb2f4cdf32a20"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v5"
+cited_for = ["0.4"]
+
+[[source]]
+id = "GM"
+authors = "César Galindo, Martín Mombelli"
+title = "Module categories over finite pointed tensor categories"
+year = 2011
+arxiv = "1102.4882v3"
+locator_scheme = "theorem"
+locator = "see README"
+url = "https://arxiv.org/abs/1102.4882v3"
+fetched_from = "https://arxiv.org/pdf/1102.4882v3"
+fetched_at = "2026-12-20T08:37:55Z"
+sha256 = "09e6b2fde78fe49ada2c2b88fea91fa5cad802f7f59619fbe0b5c7ed2dd38fd5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["0.4"]
+
+[[source]]
+id = "GGM"
+authors = "César Galindo, Claudia Gallego, Yiby Morales"
+title = "Fiber Functors of Equivariantizations of Finite Tensor Categories"
+year = 2026
+arxiv = "2607.10525v1"
+locator_scheme = "theorem"
+locator = "see README"
+url = "https://arxiv.org/abs/2607.10525v1"
+fetched_from = "https://arxiv.org/pdf/2607.10525v1"
+fetched_at = "2026-12-20T08:38:01Z"
+sha256 = "b893cb4c87ea1d6623ff7b97fa4cc883df4874fa50c6d334c8aced8b6d899c1f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v1"
+cited_for = ["0.4"]
