@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ExponentialStructuresAndPartitionLattice~2",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "ExponentialStructuresAndPartitionLattice",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous R01, R02 and C01-C06 repaired. Sample: all 13 sections 1.1-4.3 recomputed (brute force for r-partitions, line-sum matrices up to n=4, the product rule, the factor count of 1.3); EC1 Example 3.10.4 and Stanley 1978 (axioms, Example 2.5, Lemma 3.1, Theorem 3.2, Corollary 3.3) read; EC2, Doubilet-Rota-Stanley, Comtet, Pitman, Bergeron-Labelle-Leroux, Anand-Dumir-Gupta not readable. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; one-tactic probes run on a copy. Finding: the unit criterion used in 2.1 is owned by IncidenceAlgebrasAndBinomialPosets 1.2 and not cited. Three automatic checks set aside as false positives.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
