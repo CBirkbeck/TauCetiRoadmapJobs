@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankAndOrderOfVanishingForRationalEllipticCurves~2",
+  "head": "06b5cfb842b74e0bb2bcee05265a1fd172b31d89",
+  "pr": 7620,
+  "folder": "RankAndOrderOfVanishingForRationalEllipticCurves",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review at the head the previous review read (no change in the folder): its C01, C02 and N01 are unrepaired and raised again; one new small correction (C03, two Tau Ceti file pointers). Seeded sample of 15 targets (1.1, 1.2, 2.1-2.4, 3.1, 3.2, 4.1, 5.1, 5.2, 5.4, 6.1-6.3) recomputed, with every headline; 17 cross-roadmap citations resolved on main; 60 library names located at the pins; 17 + 2 manuscript locators, 40 formal-library names and 4 comparator items checked in the cached texts. Automatic checks all pass; depcheck 0 problems; sections 0 findings; Suggested.lean elaborates with sorry as its only warning; one-tactic probe closes none of the 7 theorems; two consumer probes elaborate. New closest open roadmap TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions read: it is later in the merge order and names this roadmap's 2.1, 2.2 and 5.2. Scope in scope by maintainers' decision 1.",
+  "text": "45bd5ee44bdf148f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "06b5cfb842b74e0bb2bcee05265a1fd172b31d89",
+   "head": "6061dbf9b84ae332ee35a022df7b995bbb5bf06b",
+   "findings": 3,
+   "lines": 23,
+   "folders": [
+    "RankAndOrderOfVanishingForRationalEllipticCurves"
+   ],
+   "corrections": true
+  }
+ }
+}
