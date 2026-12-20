@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeligneWeightsAndPurity~15",
+  "head": "79dc5937697bd95e8a1b9349b823af0bc5993ab2",
+  "pr": 7284,
+  "folder": "DeligneWeightsAndPurity",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 7bd4391. Checked the one changed citation (Downstream consumers, AutomorphicLFunctionsAndLocalFactors §AL.3 -> §AL.3.11) against that roadmap at this head: §AL.3.11 uses §7.15 of DWP.7, but the realization and determinant the sentence names are §§AL.3.10.14-AL.3.10.15 (C01, not blocking). §7.15 of the seeded sample checked against WII (3.3.9) and (3.3.11), p. 207; the other 14 sample targets lie in untouched, unaffected text. 11 layers kept, no heading or Lean declaration changed. Depcheck 0 problems, section check 0 findings, all automatic checks passed, Suggested.lean elaborates with 5 sorry warnings and no error.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
