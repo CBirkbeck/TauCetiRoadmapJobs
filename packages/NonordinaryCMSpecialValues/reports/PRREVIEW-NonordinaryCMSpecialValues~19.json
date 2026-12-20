@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonordinaryCMSpecialValues~19",
+  "head": "0aacbae9261605945c9570e84168100d1eae8e2a",
+  "pr": 7284,
+  "folder": "NonordinaryCMSpecialValues",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 10 changed lines since 7bd4391. Checked: the five rewritten Dependencies paragraphs (Layers 0, 1, 2, 5, 6), each of their 14 citations of AutomorphicLFunctionsAndLocalFactors opened at this head and compared with the layers' Needs lines; six computed rows for the statements those citations serve; record of 7 layers kept; dependency check (0 problems), section check (0 findings), elaboration (sorry warnings only); automatic checks all passed. No seeded-sample section falls in the changed passages. Two small corrections: Dependencies lists of Layers 1, 5, 6 differ from the Needs lines; untouched Layer 4 paragraph still has bare AL.1.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
