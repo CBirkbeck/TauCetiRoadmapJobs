@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PerfectAndChordalGraphs~4",
+  "head": "5b43495f076fe44c9a8ae82f4123a35049e2f5d0",
+  "pr": 7215,
+  "folder": "PerfectAndChordalGraphs",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 3 changed lines since 44427b4: the Examples line of Layer 4 (the previous C02) is repaired and true, recomputed on C4, a path, an edgeless graph, K3, the empty graph and C5 as control; the pull request's title and description checked sentence by sentence against the head, no correction; previous C01, C03 and N01 (untouched text) carried as C01, C02, N01; automatic checks all passed, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; Diestel Chapter 5 unreadable, so the seeded sample was not checked against it.",
+  "text": "9556dc300d982ace",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5b43495f076fe44c9a8ae82f4123a35049e2f5d0",
+   "head": "5b3b1fb14e1f2eedbbcd48c7179a0f30a12e36c2",
+   "findings": 2,
+   "lines": 30,
+   "folders": [
+    "PerfectAndChordalGraphs"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "09ce45438942cf95",
+   "to": "9556dc300d982ace"
+  }
+ }
+}
