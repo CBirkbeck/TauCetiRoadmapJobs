@@ -88,7 +88,7 @@
      "id": "1.2",
      "kind": "theorem",
      "name": "WeierstrassCurve.neg_logDeriv_LSeries_eq_LSeries",
-     "statement": "For W elliptic over a number field K, with Λ_W(n) = Σ_(N𝔭^j = n) (log N𝔭) a_j(𝔭): |Λ_W(n)| ≤ 2[K:ℚ]Λ(n)√n; W.LSeries is analytic and nonzero on Re s > 3/2 and −logDeriv W.LSeries s = Σ Λ_W(n) n^(−s) absolutely there; −logDeriv W.LSeries (1 + z) = LSeries (n ↦ Λ_W(n)/n) z for Re z > 1/2.",
+     "statement": "For W elliptic over a number field K, with Λ_W(n) = Σ_(N𝔭^j = n) (log N𝔭) a_j(𝔭): |Λ_W(n)| ≤ 2[K:ℚ]Λ(n)√n; W.LSeries is analytic and nonzero on Re s > 3/2 and −logDeriv W.LSeries s = Σ Λ_W(n) n^(−s) absolutely there; −logDeriv W.LSeries (1 + z) = LSeries (n ↦ Λ_W(n)/n) z for Re z > 1/2, where each pair (𝔭, j) with N𝔭^j = n contributes (log N𝔭)N𝔭^(−j/2)b(𝔭^j) to Λ_W(n)/n (over ℚ the norm p^j determines the pair).",
      "hypotheses": [
       "K a number field",
       "W : WeierstrassCurve K elliptic"
@@ -136,7 +136,12 @@
       {
        "name": "base_change_twist",
        "kind": "compatibility",
-       "statement": "Over ℚ(√5): Λ_W(2) = 0 = −2 log 2 + 2 log 2 and Λ_W(16) = −16 log 2 = Λ_E(16) + Λ_(E⊗χ)(16)."
+       "statement": "Over ℚ(√5): Λ_W(2) = 0 = −2 log 2 + 2 log 2 and Λ_W(16) = −16 log 2 = Λ_E(16) + Λ_(E⊗χ)(16), as the quadratic base change factorisation (EllipticCurveModularity Layer R29.6) requires."
+      },
+      {
+       "name": "weight_sums_over_pairs",
+       "kind": "non-example",
+       "statement": "Over ℚ(√17): Λ_W(2)/2 = −2 log 2, the sum of the two contributions (log 2)2^(−1/2)(−√2) = −log 2 of the primes of norm 2; a single term would give −log 2."
       }
      ]
     },
@@ -144,7 +149,7 @@
      "id": "1.3",
      "kind": "theorem",
      "name": "WeierstrassCurve.hasProd_padic_localPolynomial",
-     "statement": "For E elliptic over ℚ: the local polynomial at the completion above p equals (E.baseChange ℚ_[p]).localPolynomial ℤ_[p]; for Re s > 3/2 the family p ↦ P_p(p^(−s))^(−1) over Nat.Primes has product E.LSeries s (HasProd); at good p, b(p^j) = 2cos(jθ_p) with θ_p = E.frobeniusAngle p; at bad p, b(p^j) = (a_p/√p)^j.",
+     "statement": "For E elliptic over ℚ: Λ_E(p^j) = (log p)a_j(E/ℚ_p), the power sums of (E.baseChange ℚ_[p]).localPolynomial ℤ_[p], which equals the local polynomial at the completion above p by EllipticCurveModularity Layer R29.4; for Re s > 3/2 the family p ↦ P_p(p^(−s))^(−1) over Nat.Primes has product E.LSeries s (HasProd); at good p, b(p^j) = 2cos(jθ_p) with θ_p = E.frobeniusAngle p; at bad p, b(p^j) = (a_p/√p)^j.",
      "hypotheses": [
       "E : WeierstrassCurve ℚ elliptic"
      ],
@@ -371,7 +376,7 @@
      "id": "3.2",
      "kind": "theorem",
      "name": "hasLaplace_tentSum",
-     "statement": "If a(1) = 0, 0 < h ≤ log 2 and LSeriesSummable a (Re z), then T_h[a] has one-sided Laplace transform K_h(z)·LSeries a z at z.",
+     "statement": "If a(1) = 0, 0 < h ≤ log 2 and LSeriesSummable a (Re z), then T_h[a] has one-sided Laplace transform K_h(z)·LSeries a z at z. Without the conditions on a(1) and h: for every a, every h > 0 and z with LSeriesSummable a (Re z), T_h[a] has bilateral Laplace transform K_h(z)·LSeries a z (Lebesgue measure on ℝ).",
      "hypotheses": [
       "a : ℕ → ℂ with a 1 = 0",
       "0 < h ≤ log 2",
@@ -388,7 +393,13 @@
       "mathlib:LSeriesSummable",
       "mathlib:MeasureTheory.integral_tsum"
      ],
-     "api": [],
+     "api": [
+      {
+       "name": "hasLaplace_tentSum_bilateral",
+       "role": "compatibility",
+       "statement": "For every a : ℕ → ℂ, h > 0 and z with LSeriesSummable a (Re z), T_h[a] has bilateral Laplace transform K_h(z)·LSeries a z, by Fubini–Tonelli with ∫_ℝ τ_h(d − log n)e^(−zd) dd = n^(−z)K_h(z)."
+      }
+     ],
      "tests": [
       {
        "name": "single_prime_power",
@@ -398,7 +409,7 @@
       {
        "name": "a_one_needed",
        "kind": "non-example",
-       "statement": "a = indicator of 1: one-sided transform at 0 is h²/2 ≠ K_h(0) = h²."
+       "statement": "a = indicator of 1: one-sided transform at 0 is h²/2 ≠ K_h(0) = h²; its bilateral transform at 0 is ∫ τ_h = h² = K_h(0)."
       },
       {
        "name": "elliptic_instance",
@@ -568,7 +579,7 @@
       {
        "name": "width_bound_needed",
        "kind": "non-example",
-       "statement": "For h > log 2 the Laplace identity fails (3.1, 3.2)."
+       "statement": "For h > log 2 the one-sided Laplace identity fails (3.1, 3.2)."
       },
       {
        "name": "two_sided",
@@ -608,7 +619,7 @@
       {
        "name": "base_change_sum",
        "kind": "computation",
-       "statement": "11a1 over ℚ(√5): T_(W,h) = T_(E,h) + T_(E⊗χ,h)."
+       "statement": "11a1 over ℚ(√5): T_(W,h) = T_(E,h) + T_(E⊗χ,h), by linearity and Λ_W = Λ_E + Λ_(E⊗χ), the logarithmic derivative of the quadratic base change factorisation of EllipticCurveModularity Layer R29.6."
       }
      ]
     }
@@ -721,7 +732,7 @@
      "id": "5.3",
      "kind": "theorem",
      "name": "generalizedRiemannHypothesis_iff_tentSum_bounded",
-     "statement": "If d has HasDirichletAgreement, HasMeromorphicContinuation with polarOrder = 0, HasFunctionalEquation, gamma shifts of real part ≥ −1/2 and an Euler sum: (ii) T_h[d] bounded ∀ h > 0 ⇒ (iii) ∃ h₀ ∀ h < h₀ bounded ⇒ (iv) bounded for some h ∈ (0, log 2] ⇒ (v) subexponential for some h ∈ (0, log 2] ⇒ (i) d.GeneralizedRiemannHypothesis; with OrderLE d.entireCompletion 1, (i) ⇒ (ii), and T_h[d](x) = −r h² + O(1).",
+     "statement": "If d has HasDirichletAgreement, HasMeromorphicContinuation with polarOrder = 0, HasFunctionalEquation, gamma shifts of real part ≥ −1/2 and an Euler sum: (ii) T_h[d] bounded ∀ h > 0 ⇒ (iii) ∃ h₀ ∀ h < h₀ bounded ⇒ (iv) bounded for some h ∈ (0, log 2] ⇒ (v) subexponential for some h ∈ (0, log 2] ⇒ (i) d.GeneralizedRiemannHypothesis; with OrderLE d.entireCompletion 1, (i) ⇒ (ii), and |T_h[d](x) + r h²| ≤ 4Σ_(w≠1/2) ord_w/|w − 1/2|² for every h > 0 and x ≥ h, with r the order of d.continuedL at 1/2 (the error is uniform in the width).",
      "hypotheses": [
       "d.HasDirichletAgreement",
       "d.HasMeromorphicContinuation",
@@ -733,7 +744,7 @@
      ],
      "locator": {
       "source": "OAI26RHE",
-      "where": "Lemma 11.13 with (11.9) (pp. 973–974); Suz22 Theorem 4.1"
+      "where": "Lemma 11.13 with (11.9) (pp. 973–974), whose rectangle form with I = (0, h), J = (x, x + h) is −T_(E,h)(x) for h ≤ log 2; Suz22 Theorem 4.1 (second primitive on the semi-extended Selberg class, no hypothesis on zeros)"
      },
      "prerequisites": [
       "target:3.4",
@@ -755,6 +766,11 @@
        "name": "functional_equation_needed",
        "kind": "non-example",
        "statement": "Without the functional equation zero-freeness right of 1/2 says nothing about Re w < 1/2."
+      },
+      {
+       "name": "centre_order_on_continuedL",
+       "kind": "non-example",
+       "statement": "A real gamma shift −1/2 puts a gamma pole at 1/2: d.continuedL has order r₀ + 1 there when d.completed has order r₀, the centre term is −(r₀ + 1)h², and |T_h[d](x) + r₀h²| ≥ h² − C is unbounded in the width."
       }
      ]
     },
@@ -776,7 +792,6 @@
       "target:2.2",
       "target:5.1",
       "gap:finite-order-cusp-form-completion",
-      "roadmap:ZerosOfLFunctions §2.4",
       "roadmap:LFunctions Layer 0",
       "tauceti:TauCeti.LFunctions.AnalyticLFunctionData",
       "tauceti:TauCeti.LFunctions.NormalizationTranslation",
@@ -828,7 +843,7 @@
      "id": "5.5",
      "kind": "theorem",
      "name": "WeierstrassCurve.ellipticRH_iff_tentBound",
-     "statement": "For every E/ℚ: EllipticRH E ⇔ TentBound E ⇔ T_(E,h) bounded for every h > 0 ⇔ bounded for one h ∈ (0, log 2]; then for x ≥ h, T_(E,h)(x) = −r h² − Σ_(u>0) m_u (4/u²)(1 − cos uh)cos(ux) − Σ_(n≥1) K_h(−n)e^(−nx).",
+     "statement": "For every E/ℚ: EllipticRH E ⇔ TentBound E ⇔ T_(E,h) bounded for every h > 0 ⇔ bounded for one h ∈ (0, log 2]; then for x ≥ h, T_(E,h)(x) = −r h² − Σ_(u>0) m_u (4/u²)(1 − cos uh)cos(ux) − Σ_(n≥1) K_h(−n)e^(−nx), so |T_(E,h)(x) + r h²| ≤ 8Σ_(u>0) m_u/u² + π²/6 for every h > 0 and x ≥ h.",
      "hypotheses": [
       "E : WeierstrassCurve ℚ elliptic"
      ],
@@ -995,7 +1010,7 @@
      ],
      "locator": {
       "source": "OAI26RHE",
-      "where": "Definition 1.2 and Theorem 1.3 with the paragraph after it (p. 2)"
+      "where": "Definition 1.2 and Theorem 1.3 with the paragraph after it (p. 2); Theorem 11.17 and the start of its proof (p. 976)"
      },
      "prerequisites": [
       "target:6.1",
@@ -1013,7 +1028,7 @@
       {
        "name": "m_one",
        "kind": "compatibility",
-       "statement": "(CFE_1) holds by 2.1."
+       "statement": "(CFE_1) holds by 2.1, with Q_1(u) = Λ(Sym¹E, u + 1/2) = 2Λ(E, u + 1/2); the completed function N^(−1/4)Q_1 of d_1 is 2N^(−1/4)Λ(E, u + 1/2), that of d_E; for 11a1 the two differ by 11^(1/4) ≈ 1.821."
       },
       {
        "name": "cm_poles",
@@ -1080,7 +1095,7 @@
     "Layer R29.4",
     "Layer R29.6"
    ],
-   "what": "Attached newform, level = conductor, every local factor and coefficient, completion-to-ℚ_p transport; coefficient summability over every number field; entire completed L-function with functional equation."
+   "what": "Attached newform, level = conductor, every local factor and coefficient, completion-to-ℚ_p transport; coefficient summability over every number field; entire completed L-function with functional equation; quadratic base change factorisation (Checks of 1.2 and 4.3)."
   },
   {
    "roadmap": "EllipticCurves",
@@ -1112,7 +1127,7 @@
     "§2.4",
     "Layer 3"
    ],
-   "what": "Analytic conductor of a newform record (Check); Layer 3 receives the finite-order theorem for Fricke-completed L-functions of cusp forms."
+   "what": "Analytic conductor of a newform record (Check); Layer 3, its last section: finite order of Fricke-completed L-functions of cusp forms."
   },
   {
    "roadmap": "LFunctions",

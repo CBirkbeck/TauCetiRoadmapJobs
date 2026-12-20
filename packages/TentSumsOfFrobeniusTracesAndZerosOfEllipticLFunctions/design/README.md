@@ -20,7 +20,8 @@ triangle. The roadmap proves that tent sums control the zeros of `Λ(E, s)` in b
   continuation of the L-series of an elliptic curve zero-free on `Re s > 1`.
 - **The converse.** For every `E`, every zero of `Λ(E, s)` has real part `1` exactly when `T_(E,h)` is
   bounded for every `h > 0`, exactly when it is bounded for one `h ∈ (0, log 2]`. Then
-  `T_(E,h)(d) = −r h² + O(1)`, with `r` the order of `L(E, s)` at `s = 1`, and
+  `T_(E,h)(d) = −r h² + O_E(1)` for `d ≥ h`, uniformly in the width `h`, with `r` the order of `L(E, s)`
+  at `s = 1`, and
   `−Σ_(p^j ≤ e^x) (x − j log p)(log p) p^(−j/2) b(p^j) = (r/2) x² + (log(2π/√N) + γ) x + O(1)`. The same
   equivalence holds for every L-function record with an Euler sum, gamma shifts of real part at least
   `−1/2`, a functional equation and an entire completion of order at most one.
@@ -29,8 +30,9 @@ triangle. The roadmap proves that tent sums control the zeros of `Λ(E, s)` in b
   equation, bounded tent sums put its zeros on `Re s = (m + 1)/2`.
 
 So the tent bound for `E` is not weaker than the Riemann hypothesis for `L(E, s)`: it is equivalent to
-it, and the roadmap proves no unconditional statement about zeros. A recent manuscript asserts the tent
-bound for every `E` and every symmetric power; that derivation is not part of the roadmap.
+it, and the roadmap proves no unconditional statement about zeros. An unrefereed manuscript (OpenAI,
+2026) asserts the tent bound for every `E` and every symmetric power; that derivation is not part of the
+roadmap.
 
 The roadmap rests on Mathlib's `WeierstrassCurve.LSeries` and on these neighbours:
 EllipticCurvePeriodsAndModularParametrizations supplies the Euler product and its nonvanishing;
@@ -120,9 +122,7 @@ weights at good and bad primes.)
 
 *Needs:* Mathlib `WeierstrassCurve.localPolynomial`, `WeierstrassCurve.localPowerSeries`,
 `Polynomial.derivative`, `PowerSeries`; Tau Ceti `WeierstrassCurve.hasse_bound`,
-`WeierstrassCurve.frobeniusTrace`; EllipticCurves Layer 3 (the Hasse bound and the zeta function
-of an elliptic curve over a finite field); EllipticCurves Layer 4 (reduction types of minimal
-models).
+`WeierstrassCurve.frobeniusTrace`; EllipticCurves Layers 3 and 4.
 
 ### 1.2 The elliptic logarithmic derivative over a number field
 
@@ -134,8 +134,9 @@ For `W` over `K`, define the **elliptic von Mangoldt coefficients**
 - `W.LSeries` is analytic and nonzero on `Re s > 3/2`, and there
   `−logDeriv W.LSeries s = Σ_(n ≥ 1) Λ_W(n) n^(−s)`, the series converging absolutely; equivalently
   `−W.LSeries′/W.LSeries = Σ_𝔭 Σ_j (log N𝔭)(α_𝔭^j + β_𝔭^j) N𝔭^(−js)`.
-- For `Re z > 1/2`, `−logDeriv W.LSeries (1 + z) = LSeries (n ↦ Λ_W(n)/n) z`, and the weight
-  `Λ_W(n)/n` at `n = N𝔭^j` is `(log N𝔭) N𝔭^(−j/2) b(𝔭^j)`.
+- For `Re z > 1/2`, `−logDeriv W.LSeries (1 + z) = LSeries (n ↦ Λ_W(n)/n) z`, and each pair `(𝔭, j)`
+  with `N𝔭^j = n` contributes `(log N𝔭) N𝔭^(−j/2) b(𝔭^j)` to the weight `Λ_W(n)/n`; over `ℚ` the norm
+  `p^j` determines the pair, so `Λ_E(p^j)/p^j = (log p) p^(−j/2) b(p^j)`.
 
 Route: the Euler product of EllipticCurvePeriodsAndModularParametrizations §3.2 converges absolutely
 and locally uniformly on `Re s > 3/2`, with nonzero factors; Mathlib's `logDeriv_tprod_eq_tsum` turns
@@ -149,23 +150,26 @@ uses `|a_j| ≤ 2 q^(j/2)` and that at most `[K : ℚ]` primes lie above `p`, wi
 - 11a1 over `ℚ`: `Λ_E(2) = −2 log 2`, `Λ_E(4) = 0`, `Λ_E(8) = 4 log 2`, `Λ_E(16) = −8 log 2`.
 - 11a1 over `ℚ(√17)`, where `2` splits into two primes of norm `2`: `Λ_W(2) = −4 log 2`, within the
   bound `4√2 log 2`. The bound without the factor `[K : ℚ]` would be `2√2 log 2 < 4 log 2`, so the
-  degree is needed.
+  degree is needed. The weight `Λ_W(2)/2 = −2 log 2` is the sum of the two contributions
+  `(log 2) 2^(−1/2) (−√2) = −log 2`; a single one would give `−log 2`.
 - 11a1 over `ℚ(√5)`: `Λ_W(2) = 0` (no prime of norm `2`) and `Λ_W(16) = (log 4)(−8) = −16 log 2`. These
   are `Λ_E(n) + Λ_(E⊗χ)(n)` for the quadratic twist by the character `χ` of `ℚ(√5)`, whose power sums at
   `2` are `χ(2)^j a_j = (−1)^j a_j`: `−2 log 2 + 2 log 2 = 0` and `−8 log 2 − 8 log 2`, as the
-  factorisation `L(W, s) = L(E, s) L(E ⊗ χ, s)` requires.
+  factorisation `L(W, s) = L(E, s) L(E ⊗ χ, s)` of a quadratic base change (EllipticCurveModularity
+  Layer R29.6) requires.
 
 *Needs:* 1.1; EllipticCurvePeriodsAndModularParametrizations §3.2; EllipticCurveModularity
-Layer R29.6 (elliptic coefficient summability over every number field); Mathlib
-`logDeriv_tprod_eq_tsum`, `LSeries_analyticOnNhd`, `LSeriesSummable`, `ArithmeticFunction.vonMangoldt`.
+Layer R29.6; Mathlib `logDeriv_tprod_eq_tsum`, `LSeries_analyticOnNhd`, `LSeriesSummable`,
+`ArithmeticFunction.vonMangoldt`.
 
 ### 1.3 Rational primes and the `ℚ_p` factors
 
 For `K = ℚ`, index the local data by rational primes. Prove:
 
-- At `v ∈ HeightOneSpectrum (𝓞 ℚ)` above `p`, the local polynomial over the completion equals
-  `(E.baseChange ℚ_[p]).localPolynomial ℤ_[p]`, so `a_j` may be computed over `ℚ_p` and
-  `Λ_E(p^j) = (log p) a_j(E/ℚ_p)`.
+- At `v ∈ HeightOneSpectrum (𝓞 ℚ)` above `p`, `Λ_E(p^j) = (log p) a_j(E/ℚ_p)`, with `a_j(E/ℚ_p)` the
+  power sums of `(E.baseChange ℚ_[p]).localPolynomial ℤ_[p]`: by EllipticCurveModularity Layer R29.4
+  that polynomial equals the local polynomial over the completion at `v`, so `a_j` may be computed
+  over `ℚ_p`.
 - For `Re s > 3/2`, the family `p ↦ P_p(p^(−s))^(−1)` over `Nat.Primes`, with the `ℚ_p` polynomials, has
   product `E.LSeries s` in the sense of `HasProd`. This is the Euler product of OAI26lib's
   `HW.Euler`.
@@ -182,7 +186,7 @@ For `K = ℚ`, index the local data by rational primes. Prove:
 - 37a1 at its nonsplit multiplicative prime `37`: `P = 1 + X`, `b(37^j) = (−1)^j 37^(−j/2)`.
 
 *Needs:* 1.1, 1.2; EllipticCurvePeriodsAndModularParametrizations §3.2; EllipticCurveModularity
-Layer R29.4 (the transport from completions to `ℚ_p`); Mathlib
+Layer R29.4; Mathlib
 `Rat.HeightOneSpectrum.adicCompletion.padicEquiv`,
 `Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv`; Tau Ceti
 `WeierstrassCurve.frobeniusAngle`, `WeierstrassCurve.cos_frobeniusAngle`,
@@ -201,7 +205,8 @@ needs 1.1, 1.2 and EllipticCurveModularity Layer R29.4.
 ## Layer 2: completions of the elliptic L-function and the statement on zeros
 
 The notion of a completion of `L(E, s)`, its existence and uniqueness, and the statement that every
-zero of the completion lies on `Re s = 1`, with its bridges to the predicates of the library.
+zero of the completion lies on `Re s = 1`, with its bridges to the predicates of the library; the
+bridge to the Riemann hypothesis of an L-function record is 5.4, below.
 
 ### 2.1 Completions
 
@@ -276,8 +281,8 @@ Define the **elliptic Riemann hypothesis** for `E` as the statement: for every c
 - Zero-free right of `1` is the right threshold: a zero at `1 + 0.1 + it` would reflect to `1 − 0.1 − it`;
   zero-freeness right of `3/2` (the Euler product) says nothing about the strip `1 < Re s ≤ 3/2`.
 
-*Needs:* 2.1; RiemannHypothesisStatementsAndConsequences §9.2; EllipticCurves Layer 7 (isogenous
-curves have the same L-function); Tau Ceti `TauCeti.ZeroFreeRightOf`; Mathlib `meromorphicOrderAt`.
+*Needs:* 2.1; RiemannHypothesisStatementsAndConsequences §9.2; EllipticCurves Layer 7; Tau Ceti
+`TauCeti.ZeroFreeRightOf`; Mathlib `meromorphicOrderAt`.
 
 ### Examples
 
@@ -288,7 +293,7 @@ curves have the same L-function); Tau Ceti `TauCeti.ZeroFreeRightOf`; Mathlib `m
 
 2.1 needs 1.3, EllipticCurvePeriodsAndModularParametrizations §§3.2 and 3.3 and EllipticCurveModularity
 Layers R29.3, R29.4 and R29.6. 2.2 needs 2.1, RiemannHypothesisStatementsAndConsequences §9.2 and
-EllipticCurves Layer 7. The bridge from 2.2 to the Riemann hypothesis of a record is 5.4.
+EllipticCurves Layer 7.
 
 ## Layer 3: tent sums of Dirichlet series and a zero criterion
 
@@ -331,6 +336,12 @@ Let `a : ℕ → ℂ` with `a(1) = 0`, let `0 < h ≤ log 2`, and let `z ∈ ℂ
 `n^(−z) K_h(z)` by translation, and Fubini–Tonelli applies because
 `Σ_n |a(n)| ∫ τ_h(d − log n) e^(−d Re z) dd = K_h(Re z) Σ_n |a(n)| n^(−Re z)` is finite.
 
+The bilateral form needs neither `a(1) = 0` nor `h ≤ log 2`: for every `a : ℕ → ℂ`, every `h > 0` and
+every `z` with `LSeriesSummable a (Re z)`, `T_h[a]` has bilateral Laplace transform `K_h(z) · LSeries a z`
+at `z` (Lebesgue measure on `ℝ`), by the same Fubini–Tonelli argument, since
+`∫_ℝ τ_h(d − log n) e^(−zd) dd = n^(−z) K_h(z)` by 3.1 and translation. The one-sided statement above is
+the case in which `T_h[a]` vanishes on `(−∞, 0]` (3.1).
+
 (OAI26RHE display (1.3), p. 7, and the end of the proof of Theorem 11.17, p. 978, for the elliptic and
 symmetric-power weights.)
 
@@ -338,7 +349,8 @@ symmetric-power weights.)
 
 - `a` the indicator of `n = 2`: the transform of `τ_h(d − log 2)` is `K_h(z) 2^(−z)`.
 - `a(1) = 0` is needed: for `a` the indicator of `n = 1`, `T_h[a] = τ_h`, whose one-sided transform at
-  `z = 0` is `h²/2`, not `K_h(0) = h²`.
+  `z = 0` is `h²/2`, not `K_h(0) = h²`; its bilateral transform at `0` is `∫_ℝ τ_h = h² = K_h(0)`, as the
+  bilateral form says.
 - Elliptic instance: for `a(n) = Λ_E(n)/n`, `LSeries a z = −L′/L(E, 1 + z)` by 1.2, which is the
   manuscript's identity (1.3).
 
@@ -432,8 +444,7 @@ need cancellation, p. 6.)
 - For 11a1 the prime term at `p = 2` has weight `(log 2) 2^(−1/2) b(2) = (log 2) 2^(−1/2) (−√2) = −log 2`;
   with `h = log 2` it contributes `−(log 2)²` to `T_(E,h)(log 2)`, and nothing at `d = 0`.
 
-*Needs:* 1.2, 1.3, 3.1; Mathlib `Chebyshev.theta_le_log4_mul_x`; EllipticCurves Layer 7 (isogenous
-curves have the same L-function).
+*Needs:* 1.2, 1.3, 3.1; Mathlib `Chebyshev.theta_le_log4_mul_x`; EllipticCurves Layer 7.
 
 ### 4.2 The elliptic Riemann hypothesis from bounded tent sums
 
@@ -451,8 +462,8 @@ normalisation after it, p. 978.)
 
 **Checks.**
 
-- `h ≤ log 2` is used through 3.2: for a larger width the tent at `2` meets `d < 0` and the Laplace
-  identity fails (3.1, 3.2).
+- `h ≤ log 2` is used through 3.2: for a larger width the tent at `2` meets `d < 0` and the one-sided
+  Laplace identity fails (3.1, 3.2).
 - The hypothesis is two-sided (3.4).
 
 *Needs:* 1.2, 2.1, 2.2, 3.4, 4.1; EllipticCurvePeriodsAndModularParametrizations §3.2;
@@ -472,8 +483,11 @@ EllipticCurvePeriodsAndModularParametrizations §3.3 with `U ⊇ {Re s > 1}`, `F
 **Checks.**
 
 - Over `K = ℚ` this is the zero-free half of 4.2.
-- For 11a1 over `ℚ(√5)`, `T_(W,h) = T_(E,h) + T_(E⊗χ,h)` by the identity `Λ_W = Λ_E + Λ_(E⊗χ)` of 1.2: the
-  hypothesis for the base change follows from the hypotheses for `E` and for its twist.
+- For 11a1 over `ℚ(√5)`, `T_(W,h) = T_(E,h) + T_(E⊗χ,h)` by linearity in the coefficients and the
+  identity `Λ_W = Λ_E + Λ_(E⊗χ)`, the logarithmic derivative of the quadratic base change factorisation
+  `L(W, s) = L(E, s) L(E ⊗ χ, s)` of EllipticCurveModularity Layer R29.6 (computed at `n = 2` and `16` in
+  the Checks of 1.2): the hypothesis for the base change follows from the hypotheses for `E` and for
+  its twist.
 
 *Needs:* 1.2, 3.4; EllipticCurvePeriodsAndModularParametrizations §§3.2 and 3.3.
 
@@ -485,7 +499,8 @@ EllipticCurvePeriodsAndModularParametrizations §3.3 with `U ⊇ {Re s > 1}`, `F
 
 4.1 needs 1.2, 1.3, 3.1 and EllipticCurves Layer 7; 4.2 needs 1.2, Layer 2, 3.4 and 4.1, with
 EllipticCurvePeriodsAndModularParametrizations §3.2 and EllipticCurveModularity Layer R29.6; 4.3 needs
-1.2, 3.4 and EllipticCurvePeriodsAndModularParametrizations §§3.2 and 3.3.
+1.2, 3.4 and EllipticCurvePeriodsAndModularParametrizations §§3.2 and 3.3, and its second Check uses
+EllipticCurveModularity Layer R29.6.
 
 ## Layer 5: the explicit formula for tent sums and the converse
 
@@ -543,7 +558,7 @@ the polar polynomial restores the finitely many polar terms. Each term
 each line `Re z = σ > 1/2`: no zero or pole of `d.continuedL` has `Re w > 1`, and with `u = w − 1/2`,
 `|K_h(u) e^(ux)| ≤ 4 e^((x + h) Re u)/|u|²` when `Re u ≥ 0`, and `≤ 4/|u|²` when `Re u ≤ 0` and
 `x ≥ h`. Both sides of the identity then have the same bilateral Laplace transform on `Re z = σ`,
-equal to `K_h(z) D(z)` (3.2 for the left side), which is
+equal to `K_h(z) D(z)` (the bilateral form of 3.2 for the left side, valid for every `h > 0`), which is
 integrable along the line; uniqueness of the transform (Fourier uniqueness of the damped functions,
 Tau Ceti) and continuity give equality.
 
@@ -584,17 +599,25 @@ entire completion has order at most one, then (i) ⇒ (ii), and all five are equ
 - (iv) `T_h[d]` is bounded on `[0, ∞)` for some `h ∈ (0, log 2]`;
 - (v) for some `h ∈ (0, log 2]`, `x ↦ T_h[d](x) e^(−εx)` is integrable on `(0, ∞)` for every `ε > 0`.
 
-Moreover under (i) and order at most one, `T_h[d](x) = −r h² + O_(d,h)(1)` on `[h, ∞)`, `r` the order of
-`d.completed` at `1/2`. Route: (ii) ⇒ (iii) ⇒ (iv) ⇒ (v) are immediate. (v) ⇒ (i): 3.4 with
+Moreover, under (i) and order at most one, let `r` be the order of `d.continuedL` at `1/2` (the order of
+`d.completed` there plus one for each gamma shift equal to `−1/2`, whose gamma pole lies at `1/2`). Then
+`|T_h[d](x) + r h²| ≤ 4 Σ_(w ≠ 1/2) ord_w/|w − 1/2|²` for every `h > 0` and every `x ≥ h`, the sum over the
+zeros `w ≠ 1/2` of `d.continuedL`: the centre contributes `−r h²` and the error is bounded independently
+of the width. Route: (ii) ⇒ (iii) ⇒ (iv) ⇒ (v) are immediate. (v) ⇒ (i): 3.4 with
 `F(z) = d.continuedL (1/2 + z)` (5.1) makes `d.continuedL` zero-free right of `1/2`, and Tau Ceti's
 `HasFunctionalEquation.generalizedRiemannHypothesis_iff_zeroFreeRightOf_continuedL_of_shifts`
 (RiemannHypothesisStatementsAndConsequences §9.3) gives (i). (i) ⇒ (ii): in 5.2, the zeros of the
 completed function lie on `Re w = 1/2`, the trivial zeros are poles of the gamma factor with
-`Re w ≤ 1/2` by the shift hypothesis, and there are no poles, so for `x ≥ h` the series is bounded by
-`r h² + 4 Σ_(w ≠ 1/2) ord_w/|w − 1/2|²` (5.2); on `[0, h)` the tent sum is a finite sum.
+`Re w ≤ 1/2` by the shift hypothesis, and there are no poles, so every `ord_w ≥ 0`; the centre term of
+5.2 is `−r K_h(0) = −r h²`, and with `u = w − 1/2` every other term has
+`|K_h(u) e^(ux)| ≤ 4/|u|²` for `x ≥ h` (the bound of 5.2 for `Re u ≤ 0`), which is summable because the
+order is at most one. On `[0, h)` the tent sum is a finite sum.
 
 (OAI26RHE Lemma 11.13 with (11.9), pp. 973–974, in the rectangle form `K_E[I, J]` with `I = (0, h)` and
-`J = (x, x + h)`, which is `−T_(E,h)(x)`; Suz22 Theorem 4.1 for the extended Selberg class.)
+`J = (x, x + h)`, which is `−T_(E,h)(x)` when `h ≤ log 2` (the source takes `2h < log 2`; for a larger width
+the atoms at `−j log p` also meet the rectangle); Suz22 Theorem 4.1, the formula for the second
+primitive (the screw function) of a member of the semi-extended Selberg class, which holds with no
+hypothesis on the zeros and gives the tent form of 5.2 through the second difference of 3.1.)
 
 **Checks.**
 
@@ -603,6 +626,10 @@ completed function lie on `Re w = 1/2`, the trivial zeros are poles of the gamma
   `K_h(1/2) e^(x/2)` by 5.2, so (ii) fails for it whatever its zeros.
 - The functional equation is needed for (v) ⇒ (i): without it, zero-freeness right of `1/2` says
   nothing about `Re w < 1/2`.
+- The centre order is read on `d.continuedL`: a real gamma shift `−1/2` puts the pole of
+  `Γ_ℝ(s − 1/2)` at `1/2`, so `d.continuedL` has order `r₀ + 1` there when `d.completed` has order `r₀`,
+  and the centre term of 5.2 is `−(r₀ + 1) h²`; with `r₀` in the bound, `|T_h[d](x) + r₀ h²|` would be
+  at least `h²` minus a constant, unbounded in the width.
 
 *Needs:* 3.4, 5.1, 5.2; RiemannHypothesisStatementsAndConsequences §9.3; Tau Ceti
 `TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation`,
@@ -627,7 +654,7 @@ divisor `0`. Prove:
   RiemannHypothesisStatementsAndConsequences §9.2), and 2.2 applies.
 - The entire completion of `d_E` has order at most one: `Λ` is Tau Ceti's `CuspForm.frickeCompletedL` of
   the newform `F_E` (2.1), which has order at most one by the finite-order theorem for Fricke-completed
-  L-functions of cusp forms planned in ZerosOfLFunctions Layer 3.
+  L-functions of cusp forms of ZerosOfLFunctions Layer 3.
 - `d_E` is the analytic record that the normalisation translation of LFunctions Layer 0 attaches to the
   arithmetic record of `E` of weight `1`, whose completed function is `N^(s/2) Γ_ℂ(s) L(E, s) = 2Λ(s)`.
 
@@ -643,8 +670,8 @@ divisor `0`. Prove:
   `n ≥ 1`, the poles of `ψ(1 + z)` in `−L′/L(E, 1 + z)`.
 
 *Needs:* 1.2, 2.1, 2.2, 5.1; RiemannHypothesisStatementsAndConsequences §9.2; ZerosOfLFunctions Layer 3
-(the finite-order theorem for Fricke-completed L-functions of cusp forms that this roadmap adds there);
-ZerosOfLFunctions §2.4; LFunctions Layer 0; Mathlib `meromorphicOrderAt_comp_add_const_eq_meromorphicOrderAt`;
+(finite order of Fricke-completed L-functions of cusp forms); LFunctions Layer 0; Mathlib
+`meromorphicOrderAt_comp_add_const_eq_meromorphicOrderAt`;
 Tau Ceti `TauCeti.LFunctions.AnalyticLFunctionData`, `TauCeti.LFunctions.NormalizationTranslation`,
 `CuspForm.frickeCompletedL`.
 
@@ -656,10 +683,12 @@ for `E`; the tent hypothesis of 4.1; `T_(E,h)` bounded on `[0, ∞)` for every `
 
     T_(E,h)(x) = −r h² − Σ_(u > 0) m_u (4/u²)(1 − cos uh) cos(ux) − Σ_(n ≥ 1) K_h(−n) e^(−nx),
 
-where `r` is the order of `L(E, s)` at `s = 1` and `m_u` the multiplicity of the zeros `1 ± iu`; the
-right side is bounded, and `T_(E,h)(x) = −r h² + O_(E,h)(1)`. Route: 5.3 and 5.2 for the record `d_E` of
-5.4, whose pairs of zeros `1/2 ± iu` give `K_h(±iu) = (2 sin(hu/2)/u)²` and
-`2 (2 sin(hu/2)/u)² cos(ux) = (4/u²)(1 − cos uh) cos(ux)`.
+where `r` is the order of `L(E, s)` at `s = 1` and `m_u` the multiplicity of the zeros `1 ± iu`; so
+`|T_(E,h)(x) + r h²| ≤ 8 Σ_(u > 0) m_u/u² + π²/6` for every `h > 0` and every `x ≥ h`, a bound that depends
+on `E` and not on the width. Route: 5.3 and 5.2 for the record `d_E` of 5.4, whose pairs of zeros
+`1/2 ± iu` give `K_h(±iu) = (2 sin(hu/2)/u)²` and
+`2 (2 sin(hu/2)/u)² cos(ux) = (4/u²)(1 − cos uh) cos(ux)`, of absolute value at most `8/u²`, and whose
+trivial zeros give `0 < K_h(−n) e^(−nx) ≤ e^(−n(x − h))/n² ≤ 1/n²` for `x ≥ h`.
 
 (OAI26RHE Lemma 11.13 with (11.9), pp. 973–974, and the proof of Theorem 11.17, p. 978.)
 
@@ -696,7 +725,7 @@ removing the factor `(s − 1/2)^r`, writes `D(z) = −r/z + κ − Σ_(w ≠ 1/
 `x ↦ (e^(ux) − 1)/u²` on `x ≥ 0` (and `0` on `x < 0`), while `1/z³` and `1/z²` are those of `x²₊/2` and
 `x₊`. Uniqueness of the transform, as in 5.2, gives the identity.
 
-(Suz22 Theorem 4.1 with (4.2)–(4.6), the second primitive in the extended Selberg class; Mes86
+(Suz22 Theorem 4.1 with (4.2)–(4.6), the second primitive in the semi-extended Selberg class; Mes86
 Section I.2, pp. 212–215.)
 
 **Checks.**
@@ -745,8 +774,9 @@ Section II, pp. 215–216.)
 
 5.1 needs Tau Ceti's records. 5.2 needs 3.1, 3.2 and 5.1. 5.3 needs 3.4, 5.1, 5.2 and
 RiemannHypothesisStatementsAndConsequences §9.3. 5.4 needs 1.2, Layer 2, 5.1,
-RiemannHypothesisStatementsAndConsequences §9.2, LFunctions Layer 0, ZerosOfLFunctions §2.4 and the
-addition to ZerosOfLFunctions Layer 3. 5.5 needs 4.1, 4.2 and 5.2–5.4.
+RiemannHypothesisStatementsAndConsequences §9.2, LFunctions Layer 0 and ZerosOfLFunctions Layer 3
+(finite order of Fricke-completed L-functions of cusp forms), and the first Check of 5.4 uses
+ZerosOfLFunctions §2.4. 5.5 needs 4.1, 4.2 and 5.2–5.4.
 5.6 needs 5.1–5.3. 5.7 needs 5.4 and 5.6.
 
 ## Layer 6: symmetric powers
@@ -798,6 +828,10 @@ with no pole and `HasFunctionalEquation` (the coefficients of `L_m` are real, so
 its Euler sum is `n ↦ (log p)(b_m(p^j) − e_m)` at `n = p^j` (6.1), and its gamma shifts are
 nonnegative.
 
+(OAI26RHE Definition 1.2 and the paragraph after Theorem 1.3, p. 2, for the completed function and the
+sources of its continuation; Theorem 11.17 and the start of its proof, p. 976, for the continuation and
+functional equation of the quotient.)
+
 **Checks.**
 
 - The manuscript's `Λ_m(s − m/2)` (OAI26RHE Definition 1.2) and §4.17's `Λ(Sym^m E, s)` differ by the
@@ -805,7 +839,10 @@ nonnegative.
   `Γ_ℂ(u + (m − 2k)/2)` are `Γ_ℂ(s − k)`, the even-`m` factor `Γ_ℝ(u + ϵ)` with `ϵ ≡ m/2 mod 2` is
   `Γ_ℝ(s)` at `m = 2` (the middle-sign Check of §4.17), and the finite factors are the same Weil–Deligne
   factors. So the two have the same zeros.
-- At `m = 1`, `(CFE_1)` holds by 2.1, with `Q_1(u) = 2 N^(−1/4) Λ(E, u + 1/2)`.
+- At `m = 1`, `(CFE_1)` holds by 2.1, with `Q_1(u) = Λ(Sym¹E, u + 1/2) = 2 Λ(E, u + 1/2)` by the `n = 1`
+  Check of ModularityAndLanglandsExtensions §4.17 (`Γ_ℂ(s) = 2(2π)^(−s)Γ(s)`); the completed function `N^(−1/4) Q_1` of `d_1` is
+  `2 N^(−1/4) Λ(E, u + 1/2)`, that of `d_E` (5.4). For 11a1, `Q_1` is `11^(1/4) ≈ 1.821` times that
+  completed function, so reading `Q_1` as `2 N^(−1/4) Λ(E, u + 1/2)` would be off by this factor.
 - For `y² = x³ − x` and `m = 4` the middle summand is the trivial character, so `Λ(Sym^4 E, s)` contains
   `Λ_0(s − 2)` with its poles at `s = 2, 3`; at `m = 2` the middle summand is the quadratic character of
   `ℚ(i)` and there is no pole.
@@ -839,8 +876,8 @@ Route: 5.3 (v) ⇒ (i) for the record `d_m` of 6.2.
 - The poles: for `y² = x³ − x` and `m = 4`, `Λ(Sym^4 E, s)` has simple poles at `2` and `3` (6.2), while for
   a curve without complex multiplication `e_4 = 0` and `Λ(Sym^4 E, s)` is entire.
 
-*Needs:* 5.3, 6.1, 6.2; RiemannHypothesisStatementsAndConsequences §9.3 (the record of `ζ`);
-GeneralizedRiemannHypothesisFromWindowBounds §5.2 (`RiemannHypothesis`); Tau Ceti
+*Needs:* 5.3, 6.1, 6.2; RiemannHypothesisStatementsAndConsequences §9.3;
+GeneralizedRiemannHypothesisFromWindowBounds §5.2; Tau Ceti
 `TauCeti.meromorphicOrderAt_completedRiemannZeta_one`; Mathlib `completedRiemannZeta_one_sub`.
 
 ### Examples
@@ -876,8 +913,15 @@ roadmap on main or in an open pull request states these: the nearest are
 PositivityOfDirichletSeriesWithKernels Layer 6 (one-sided Landau arguments for Laplace transforms),
 GeneralizedRiemannHypothesisFromWindowBounds Layers 1–3 (one-sided window bounds for Riesz remainders of
 characters), RiemannHypothesisStatementsAndConsequences §8.4a (the explicit formula for Riesz remainders
-of primitive characters, with the weight `y/n − 1` and not the tent) and ZerosOfLFunctions §8.4 (Weil's
-explicit formula for Dedekind zeta functions with smooth compactly supported test functions).
+of primitive characters, with the weight `y/n − 1` and not the tent), ZerosOfLFunctions §8.4 (Weil's
+explicit formula for Dedekind zeta functions with smooth compactly supported test functions) and
+AnalyticNumberTheoryPartI §1.8 (Weil's explicit formula in Mestre's formalism, for a pair of functions
+with gamma factors, Euler products of fixed degree and a functional equation, and admissible test
+functions). A shifted tent `y ↦ τ_h(x − y)` is admissible there, so for a record with a functional
+equation the formula of 5.2 is an instance of §1.8 with the gamma terms written as integrals; 5.2
+differs in assuming no functional equation, in using an Euler sum in place of an Euler product of fixed
+degree, in writing the trivial zeros out as zeros of the continued L-function, and in being stated on
+Tau Ceti's L-function records.
 
 Stated by other roadmaps or already in the library, and used here:
 
@@ -885,7 +929,9 @@ Stated by other roadmaps or already in the library, and used here:
   EllipticCurvePeriodsAndModularParametrizations §3.2; continuations on convex domains: §3.3 there;
   coefficient summability: EllipticCurveModularity Layer R29.6.
 - The entire continuation and functional equation of `Λ(E, s)`, the attached newform and the level:
-  EllipticCurveModularity Layers R29.3, R29.4 and R29.6.
+  EllipticCurveModularity Layers R29.3, R29.4 and R29.6; the transport of local polynomials from the
+  completions of `ℚ` to `ℚ_p`: Layer R29.4 there; the factorisation of the L-function of a quadratic
+  base change: Layer R29.6 there.
 - Hadamard factorization at order at most one (ZerosOfLFunctions §5.5), the order predicate
   (ZerosOfLFunctions §0.1), L-function records with their Riemann hypothesis, continued and
   pole-cleared L-functions and finite order (LFunctions Layer 0, ZerosOfLFunctions Layer 0,
@@ -915,9 +961,9 @@ neither side. The rank side of the same manuscript (its Theorems 11.4 and 12.3, 
 statement and prime counts of the accompanying formal library) belongs to the analytic rank and is not
 stated here.
 
-The finite-order theorem for Fricke-completed L-functions of cusp forms, used in 5.4, belongs to
-ZerosOfLFunctions Layer 3, beside its §3.1 for the Dedekind and Hecke families, and is added there by
-this roadmap (supplier contracts below).
+The finite-order theorem for Fricke-completed L-functions of cusp forms, used in 5.4, is stated by
+ZerosOfLFunctions in the last section of its Layer 3, beside its §3.1 for the Dedekind and Hecke
+families (its statement is under the supplier contracts below).
 
 ## Exact supplier contracts
 
@@ -1000,7 +1046,8 @@ this roadmap (supplier contracts below).
   to `ℚ_p`; used in 1.3 and 2.1.
 - Layer R29.6: elliptic coefficient summability on `Re s > 3/2` over every number field, and the entire
   completed function `N^(s/2)(2π)^(−s)Γ(s)L(E, s)` with `Λ(E, s) = w_E Λ(E, 2 − s)`, `w_E = ±1`; used in
-  1.2, 2.1, 4.2 and 5.5.
+  1.2, 2.1, 4.2 and 5.5. Its quadratic base change factorisation `L(E_K, s) = L(E, s) L(E^K, s)`, with
+  the local identity of Euler polynomials behind it, is named in Checks of 1.2 and 4.3.
 
 ### From TauCetiRoadmap.EllipticCurves
 
@@ -1023,9 +1070,9 @@ this roadmap (supplier contracts below).
 ### From TauCetiRoadmap.ZerosOfLFunctions
 
 - §2.4: the analytic conductor of a newform record, named in a Check of 5.4.
-- Layer 3, the section this roadmap adds at its end: **finite order of Fricke-completed L-functions of
-  cusp forms.** For an arithmetic subgroup `Γ`, a cusp form `f` of weight `k` on `Γ` and a positive integer
-  `N`, the entire function `CuspForm.frickeCompletedL f N` has order at most one: there is `C` with
+- Layer 3, its last section, **finite order of Fricke-completed L-functions of cusp forms.** For an
+  arithmetic subgroup `Γ`, a cusp form `f` of weight `k` on `Γ` and a positive integer `N`, the entire
+  function `CuspForm.frickeCompletedL f N` has order at most one: there is `C` with
   `log ‖frickeCompletedL f N s‖ ≤ C (1 + ‖s‖) log(2 + ‖s‖)` for all `s`, hence `OrderLE _ 1`. Route as in
   §3.1 there: split the Mellin integral of `t ↦ f(it/√N)` at `t = 1`, bound the upper part by the
   exponential decay of `f` at the cusp `i∞` and the lower part by its decay at the cusp `0`, and use
