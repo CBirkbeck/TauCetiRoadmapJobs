@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PlanarMaps~5",
+  "head": "d4a067d04c9aa0428b349fc7f39fdfb0e1f2802c",
+  "pr": 7229,
+  "folder": "PlanarMaps",
+  "date": "2026-12-19",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 4,
+  "notes": "review of the change against main: 4 changed lines since 992c940. Checked: the two changed README lines (citation repointed from KhovanovHomology 1.6 to LinkDiagrams 1.6) against LinkDiagrams 1.6 and Foams 2.4 at this head, with computed Euler counts; the folder is identical to the head the previous review read; the previous remarks (none repaired, none blocking) are carried over; dependency check 0 problems, section check 0 findings, elaboration exit 0 with 68 sorry warnings only; description read against the head. No sampled target lies in the changed or affected text.",
+  "text": "f8ef8124470e7178",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d4a067d04c9aa0428b349fc7f39fdfb0e1f2802c",
+   "head": "330ec46f7c247aed0670c5bca3cb7c3f05f02bf7",
+   "findings": 1,
+   "lines": 118,
+   "folders": [
+    "PlanarMaps"
+   ],
+   "corrections": true,
+   "onto": "487996a858a8919cfb41380d42bfa3e4108fa3aa"
+  }
+ }
+}
