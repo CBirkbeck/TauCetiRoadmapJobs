@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GarsideTheory~4",
+  "head": "d9bb79afd00804efb27bc2219ffb11dc44aa97fb",
+  "pr": 7219,
+  "folder": "GarsideTheory",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 44 changed lines since 28427ac: the two added Lean statements (lattice order on the group of fractions; inf and sup from the left normal form) and the sharpened centre theorem computed on trivial, rank-one, A2, I2(4), reducible and B3 instances and compared with README 2.3, 3.2, 6.1, 6.2; CoxeterSystem.IsLongest opened at the pin; Suggested.lean elaborates with 24 sorry warnings only; one-tactic probe closes none of the three; dependency check 0 problems, section check 0 findings; title and description read against the head and agree; previous C01, C02 repaired, C03 deferred (D01 stands), N01 carried; the outside-folder hit on the fingerprint-changes record file set aside as a false positive; sampled sections had no new locator to check.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: `TauCetiRoadmap/GarsideTheory/metadata.toml` needs the line `core = true` after `topic = \"math.GR\"`, but this round may edit only the folder's `README.md` and `Suggested.lean`.",
+    "where": "`core = true` in TauCetiRoadmap/GarsideTheory/metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-GarsideTheory~2"
+   }
+  ],
+  "text": "8da9a5eb4efefcb8",
+  "supplier_gaps": "add"
+ }
+}
