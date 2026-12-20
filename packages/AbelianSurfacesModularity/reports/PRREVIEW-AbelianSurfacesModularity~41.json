@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSurfacesModularity~41",
+  "head": "0aacbae9261605945c9570e84168100d1eae8e2a",
+  "pr": 7284,
+  "folder": "AbelianSurfacesModularity",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 12 changed lines since 7bd4391. Checked: the four changed supplier ids (AutomorphicLFunctionsAndLocalFactors AL.2.4.1, AL.3.7.2, AL.4.2.1, AL.4.2.3) read in full at the head and found on main, each stating what sections 0.1, 0.3 and 7.3 use; 27 unchanged citations of the three touched Needs lines resolved; sampled target 0.3 verified against BCGP25 at seven locators (the other sampled targets lie outside the change); adversarial table with computed values for 0.1, 0.3, 7.3; dependency check 0 problems, section check 0 findings; all automatic checks passed including the targeted build (Suggested.lean unchanged, no declarations, elaboration not repeated). Two small corrections (AL.2.4.1 cited under the title of AL.2.4; contract and route still cite layer AL.2) and one format note on untouched text.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
