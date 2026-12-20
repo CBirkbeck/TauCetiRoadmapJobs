@@ -1,0 +1,22 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "StableSetsOfPrimes"
+
+[[source]]
+id = "Ivanov2016"
+authors = "Alexander Ivanov"
+title = "Stable sets of primes in number fields"
+year = 2013
+venue = "Algebra Number Theory 10 (2016) 1-36"
+doi = "10.2140/ant.2016.10.1"
+arxiv = "1309.2800v2"
+locator_scheme = "theorem"
+locator = "Theorem 5.1"
+url = "https://arxiv.org/abs/1309.2800v2"
+fetched_from = "https://arxiv.org/pdf/1309.2800v2"
+fetched_at = "2026-12-20T17:08:51Z"
+sha256 = "e6bf4541a7e4954b7b998bf26a3c6242e68d4166884a9ef38dbbbcfe2c4f6d45"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v2"
+cited_for = ["3.7"]

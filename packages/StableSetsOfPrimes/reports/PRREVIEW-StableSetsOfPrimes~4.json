@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableSetsOfPrimes~4",
+  "head": "1bef9108bf2f18f597a5e2841b958d38bd2f3980",
+  "pr": 7247,
+  "folder": "StableSetsOfPrimes",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 88 changed lines since cf4f0f8: the three previous findings (R01 special case at real places, R02 Theorem 5.1(A) in Suggested.lean, R03 Summary hypotheses) and the earlier C01, C02, N01 verified repaired; changed passages recomputed (Q(sqrt 7), n = 8; Q(sqrt 2)); Ivanov 2016 Cor. 4.12 and Thm. 5.1 read at their locators (seeded sample where it falls in the change: 2.6, 3.3, 4.3); 7 supplier citations of the changed sections resolved; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with sorry as the only warning; one-tactic probe on the two new theorems closes neither; pull request text checked against the head (two small corrections); NSW not readable.",
+  "text": "1f413f6e00ad5da3",
+  "supplier_gaps": "add"
+ }
+}
