@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicSpectralTheory~45",
+  "head": "5d4d6364a1d8d155f5a4edff6ce467d26d259b61",
+  "pr": 7284,
+  "folder": "AutomorphicSpectralTheory",
+  "date": "2026-12-20",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 46 changed lines since 7bd4391. Every rewritten citation opened in the cited roadmap at this head (23 distinct section ids of AutomorphicLFunctionsAndLocalFactors, AnalyticNumberTheoryPartII 5.3g and 5.3h, AnalyticNumberTheoryPartI 0.29c): all exist; three do not hold (3.6a pointers to AL.3.9.2 and AL.3.5.3; 3.6d reciprocity not in AL.3.10.15; 4.15d needs line lost its roadmap name and its edge). Sampled target 4.15d checked against Yu22 (5.1.1)-(5.1.3); the other sampled targets lie in unaffected text. Dependency check 0 problems, section check 0 findings, Suggested.lean (unchanged) elaborates with sorry warnings only; no layer or item removed.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
