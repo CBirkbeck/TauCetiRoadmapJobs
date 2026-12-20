@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteGroupInvariants~24",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "FiniteGroupInvariants",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 106 changed lines since abb8baf. Checked: the previous remarks (the deprecated name in the instance of 3.7 is repaired; the extraction line locators remain, a format note on untouched text); the one change of the pull request to this folder, the citation of 5.1 and its contract entry repointed to IncidenceAlgebrasAndBinomialPosets 3.2, resolved at this head and recomputed on D4 and S3 and on small lattices; the text merged from main (10.2a, the Tau Ceti names of the Gassmann results, core = true); the scope check in full; the dependency check (0 problems), the section check (0 findings) and the elaboration of Suggested.lean (exit 0, 53 sorry warnings, nothing else). None of the fifteen seeded sections lies in a changed passage. The one automatic hit, the fingerprint classification file outside the folder, is set aside as required by the repository's rules.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
