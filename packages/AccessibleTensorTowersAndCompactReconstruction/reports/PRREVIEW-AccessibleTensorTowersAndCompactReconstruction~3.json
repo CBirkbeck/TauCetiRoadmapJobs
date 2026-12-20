@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AccessibleTensorTowersAndCompactReconstruction~3",
+  "head": "3b600d70acbb46ae847715252690b2ad2ff831f2",
+  "pr": 6785,
+  "folder": "AccessibleTensorTowersAndCompactReconstruction",
+  "date": "2026-12-20",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full re-review. Scope check passed (preprint arXiv:2611.27972v2 with refereed Rowell-Wang for the conjecture). Both findings of the previous review are repaired. Sample: all 15 seeded targets and the remaining 10 sections read against Galindo-Rowell-Ruan v2 at their locators (38 locators); Rowell-Wang Conjecture 4.1 and Theorem 4.5 read. Every cross-roadmap citation resolved on main, at the open heads or in this pull request's additions (table in the report). Dependency check: 0 problems; section check: 28 citations unresolved on main only (open-pull-request suppliers), no cycle or held need. Suggested.lean elaborates with two sorry warnings; one-tactic probes close neither statement. Findings: 6.1 overclaim (counterexample M = Vec, Y = C^2), fermion freeness cited under a balanced-structure hypothesis not available (5.2, 5.3), duplication of FusionArithmeticAndLifting 0.2 in 7.3, InductionRestriction 5.4 cited for an infinite-index normal subgroup in 2.1.",
+  "text": "6962d2affe48fd4f",
+  "supplier_gaps": "add"
+ }
+}
