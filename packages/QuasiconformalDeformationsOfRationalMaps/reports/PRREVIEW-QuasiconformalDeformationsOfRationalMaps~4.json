@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiconformalDeformationsOfRationalMaps~4",
+  "head": "4cd81a70b1add1d29f73bae7dd800a5cc8420457",
+  "pr": 7280,
+  "folder": "QuasiconformalDeformationsOfRationalMaps",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 19 changed lines since 7bd4391. Folder unchanged since the previous review's head. Checked: the Tau Ceti Riemann-Hurwitz citation of 4.1 and the Tau Ceti contract at the pin; the narrowed FatouComponentsOfRationalMaps 0.1 contract at this head; the rewritten Suggested.lean docstring against README 3.2 (scratch statement elaborates); Douady-Hubbard p. 295 read on Numdam. Depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with 12 sorry warnings only. One small correction on untouched text (3.2 holomorphy statable and absent). McMullen course notes and McMullen-Sullivan not readable.",
+  "text": "7f959ee61085246d",
+  "supplier_gaps": "add"
+ }
+}
