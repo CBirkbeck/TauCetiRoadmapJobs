@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CellLikeMapsAndNearHomeomorphisms~3",
+  "head": "a11c0536fd2c3c25755a6edfd76bd2f1dc2581ab",
+  "pr": 7209,
+  "folder": "CellLikeMapsAndNearHomeomorphisms",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 0 changed lines since a823b94. Checked: the pull request's title and description against this head (imports of the five Suggested.lean files, the restated supplier predicates, no change outside the five folders, the bullet for this roadmap and its suppliers), all true, previous C01 repaired; the supplier sections of AbsoluteRetractsAndExtensors that changed since a823b94 and that this roadmap cites (1.2, 3.2, 3.3, 3.4) still state what is used; dependency check 0 problems, section check 0 findings, automatic checks all passed, Suggested.lean elaborates with 16 sorry warnings only. One small correction (metadata.toml lacks core = true), three format notes carried over.",
+  "text": "d9235463230c2bd7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a11c0536fd2c3c25755a6edfd76bd2f1dc2581ab",
+   "head": "a11c0536fd2c3c25755a6edfd76bd2f1dc2581ab",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: `TauCetiRoadmap/CellLikeMapsAndNearHomeomorphisms/metadata.toml` should read `topic = \"math.GN\"` followed by `core = true`.",
+    "where": "add the line `core = true` to this roadmap's `metadata.toml`",
+    "raised": "PRREVIEW-CellLikeMapsAndNearHomeomorphisms~3"
+   }
+  ]
+ }
+}
