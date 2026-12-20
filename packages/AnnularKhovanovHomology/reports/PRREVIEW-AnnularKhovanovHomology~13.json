@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AnnularKhovanovHomology~13",
+  "head": "ee40d5bcd2c9d11e2bf2ed8ce0e3b8e745ef5117",
+  "pr": 3778,
+  "folder": "AnnularKhovanovHomology",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 13 changed lines since 16e33f4: the new paragraph of 5.7 (descent of the web isomorphisms from C to Q, hence annular evaluation over every field of characteristic zero) checked by computation and against Queffelec-Rose (5.4), (5.6), (5.7), proof of Prop. 5.1 and Queffelec-Rose-Sartori (3.6)-(3.8); Foams 2.10 and 4.1 resolved on main and read for finiteness and scalar change; the previous open question is answered; dependency check 0 problems; Suggested.lean elaborates with sorry warnings only; section check unavailable in this checkout, its unresolved-name lines set aside as false positives; seeded sample lies in untouched text; description read against the head (one stale sentence, carried).",
+  "text": "bcc98fb6d01039f0"
+ }
+}
