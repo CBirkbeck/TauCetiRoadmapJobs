@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicLFunctionsAndLocalFactorsPartII~21",
+  "head": "0aacbae9261605945c9570e84168100d1eae8e2a",
+  "pr": 7284,
+  "folder": "AutomorphicLFunctionsAndLocalFactorsPartII",
+  "date": "2026-12-20",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "review of the change against main: 106 changed lines since 7bd4391. Checked: every one of the 53 changed citation lines against the cited sections of AutomorphicLFunctionsAndLocalFactors (at this head) and AnalyticNumberTheoryPartII §5.3g and every other supplier citation on the Needs lines and Dependencies paragraphs of the changed sections against its roadmap on main (97 citation rows); the README at the merge base against the head (11 layers, none removed or retitled); 3 CFK locators for the sampled targets 9.2, 10.1, 10.2 whose citation lines changed; dependency check (0 problems), section check (0 findings), elaboration of Suggested.lean (clean, unchanged); the pull request text. Findings: R01 §10.1 cites local Rankin–Selberg sections for support uniqueness (it is §AL.3.7.2); R02 §9.5 cites the strip-boundedness predicate §AL.3.9.2 for bounds proved in §AL.3.9.4 and omits §§AL.3.6.2, AL.2.4.1; R03 Needs of §8.2 and §10.3 omit sections their text uses; R04 contract attributes Schwartz convolution to §5.3g. All automatic checks passed; none set aside.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
