@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GromovHyperbolicGroups"
+
+[[source]]
+id = "Gitik99"
+authors = "Rita Gitik"
+title = "Ping-Pong on Negatively Curved Groups"
+year = 1996
+arxiv = "math/9612211v1"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/math/9612211v1"
+fetched_from = "https://arxiv.org/pdf/math/9612211v1"
+fetched_at = "2026-12-20T02:20:24Z"
+sha256 = "9c5d63105f8584bacaf0b0134272ce5d69463ad6a915f36ad6930b784c819155"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v1"
+cited_for = ["10.1"]
