@@ -1,0 +1,18 @@
+{
+  "additions": [
+    {
+      "slug": "rational-prime-euler-product",
+      "supplier": "RankAndOrderOfVanishingForRationalEllipticCurves",
+      "layer": "Layer 2: the L-series of a rational elliptic curve and its L-functions",
+      "id": "2.1",
+      "title": "The Euler product over the rational primes"
+    },
+    {
+      "slug": "uniform-prime-count",
+      "supplier": "RankAndOrderOfVanishingForRationalEllipticCurves",
+      "layer": "Layer 4: an effective count of primes",
+      "id": "4.1",
+      "title": "The prime count with one constant on `[1, ∞)`"
+    }
+  ]
+}
