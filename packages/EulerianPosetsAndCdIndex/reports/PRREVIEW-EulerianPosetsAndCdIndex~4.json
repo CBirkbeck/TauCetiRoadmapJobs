@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EulerianPosetsAndCdIndex~4",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "EulerianPosetsAndCdIndex",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 33 changed lines since abb8baf. Checked: C01 and N01 of the previous review, both repaired; the changed citations (LabelledPosetsAndRankSelection §3.1 and Layers 1-2, IncidenceAlgebrasAndBinomialPosets §2.2, SymmetricFunctions Layer 5) resolved at this head and read for what they state; EC1 Thm. 3.17.2 and §3.13 read at the text (the sample falls in the changed text at 1.2 and 3.5); adversarial rows with values for 3.5, 1.2, the Scope sentence and 3.4; affineSpan and AffineSubspace.direction opened at the pin; scope check made in full (the previous report had no Scope line); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; core = true confirmed; the pull request's text agrees with the head. One automatic check set aside as a false positive (the fingerprint record file the repository requires).",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
