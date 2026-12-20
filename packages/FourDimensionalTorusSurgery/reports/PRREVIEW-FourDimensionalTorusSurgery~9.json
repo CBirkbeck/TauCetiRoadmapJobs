@@ -1,0 +1,24 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FourDimensionalTorusSurgery~9",
+  "head": "1d5e44e9232d74aed5af1d16a49c6e34345ddafd",
+  "pr": 3780,
+  "folder": "FourDimensionalTorusSurgery",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 44 changed lines since 381b192: the removal of the GeometricTopologyPartII §8.3 need from the overview, §2.1, the scope section and the supplier contracts, checked for leftover uses (none); the Group.Abelianization renaming opened at the Mathlib pin; previous C01 repaired; title and description read against the head (one small correction: GeometricTopologyPartII still named as a supplier that merges first); automatic checks all passed, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with 21 sorry warnings only; no seeded-sample target falls in a changed passage; Atiyah-Singer III and Gompf-Stipsicz texts not readable.",
+  "text": "5b5579c7a8bbf86a",
+  "carried": {
+   "from": "1d5e44e9232d74aed5af1d16a49c6e34345ddafd",
+   "head": "1d5e44e9232d74aed5af1d16a49c6e34345ddafd",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
