@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ExactSequencesOfTensorCategories~5",
+  "head": "831aae882acb16958e3bb175484681ef46173365",
+  "pr": 6942,
+  "folder": "ExactSequencesOfTensorCategories",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous R01-R05 all repaired. Sample: all 12 sections; changed locators rechecked in arXiv texts of BN1, BN2, EG, N, ENO, BLV and ENO weakly-group-theoretical Thm 2.11. 25 cross-roadmap citations resolved (main and declared open heads). depcheck 0 problems; section check 4 UNRESOLVED lines, all declared open suppliers, set aside. Suggested.lean elaborates, sorry only; one-tactic probe closes none of the 3 headlines. One P2: 2.3 divisibility fact lacks weak integrality.",
+  "text": "fc450a9f8f26eab2",
+  "supplier_gaps": "add"
+ }
+}
