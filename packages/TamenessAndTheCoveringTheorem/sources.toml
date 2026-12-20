@@ -1,0 +1,70 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TamenessAndTheCoveringTheorem"
+
+[[source]]
+id = "CalegariGabai2006"
+authors = "Danny Calegari, David Gabai"
+title = "Shrinkwrapping and the taming of hyperbolic 3-manifolds"
+year = 2004
+venue = "Jour. Amer. Math. Soc. 19 (2006), no. 2, 385-446"
+arxiv = "math/0407161v3"
+locator_scheme = "theorem"
+locator = "Theorem 0.9; Lemma 2.3"
+url = "https://arxiv.org/abs/math/0407161v3"
+fetched_from = "https://arxiv.org/pdf/math/0407161v3"
+fetched_at = "2026-12-20T21:58:20Z"
+sha256 = "dcc916dd0e526e8f35a6ff640a0ff1a24e8c23e520c457561856dd37e5b672d7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v3"
+cited_for = ["7.2", "5.5", "7.4"]
+
+[[source]]
+id = "CanarySurvey"
+authors = "Richard D. Canary"
+title = "Marden's Tameness Conjecture: history and applications"
+year = 2010
+arxiv = "1008.0118v1"
+locator_scheme = "theorem"
+locator = "Corollary 8.1"
+url = "https://arxiv.org/abs/1008.0118v1"
+fetched_from = "https://arxiv.org/pdf/1008.0118v1"
+fetched_at = "2026-12-20T21:59:07Z"
+sha256 = "4122413108daffb33e5ce6294bd34b34737e1b80b73f1617c3e4e54c29619ed4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v1"
+cited_for = ["8.2", "8.4", "4.5", "4.6"]
+
+[[source]]
+id = "CanaryIHP"
+authors = "Richard D. Canary"
+title = "IHP lectures on hyperbolic 3-manifolds"
+year = 2025
+locator_scheme = "section"
+locator = "§4.7, Corollary 4.9 and Theorem 4.10"
+url = "https://websites.umich.edu/~canary/IHPMay2025.pdf"
+fetched_from = "https://websites.umich.edu/canary/IHPMay2025.pdf"
+fetched_at = "2026-12-20T22:05:13Z"
+sha256 = "0440a39721552a9e4ba45730d920f5f2e6efa1bb806d388a23d477a80ed2b8c5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-20"
+cited_for = ["8.3", "4.5"]
+
+[[source]]
+id = "Souto2005"
+authors = "Juan Souto"
+title = "A note on the tameness of hyperbolic 3-manifolds"
+year = 2005
+venue = "Topology 44"
+doi = "10.1016/j.top.2004.09.001"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://doi.org/10.1016/j.top.2004.09.001"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["7.3"]
