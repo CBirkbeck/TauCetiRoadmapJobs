@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricallyFiniteKleinianGroups~2",
+  "head": "1f504e6a2a3edc226a542279de30ffc1a1a72140",
+  "pr": 7236,
+  "folder": "GeometricallyFiniteKleinianGroups",
+  "date": "2026-12-20",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Previous findings: R01-R10 repaired, R11 (locators) partly, re-raised as R06. New: first combination theorem false as stated (P1, counterexample of two involutions; README 8.1 and Lean first_combination); Marden's compact core not compact with horoballs at rank-one cusps; planarity theorem needs torsion-free; boundary values of 10.4 owned by PlanarQuasiconformalMaps 7.2 on main; surface-subgroup equivalence statable and absent. Sample: 15 targets; 14 locators read in 6 cached sources (Kapovich-Liu, Sullivan 1979, Bowen 1979, Bishop-Jones, Mane-Sad-Sullivan, Groves-Manning), all correct; the rest cite paywalled texts. Suggested.lean elaborates with 27 sorry warnings only; one-tactic probe closes nothing; statability probe for 10.3 elaborates. Dependency check 0 problems, open suppliers checked by hand for cycles; section check: 27 UNRESOLVED lines, all citations of open-pull-request suppliers, set aside. 26 citation rows resolved in 17 roadmaps.",
+  "text": "01a896fbccfb1dac",
+  "supplier_gaps": "add"
+ }
+}

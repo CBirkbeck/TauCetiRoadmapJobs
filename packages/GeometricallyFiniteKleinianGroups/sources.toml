@@ -99,3 +99,68 @@ status = "certified"
 accessed = "2026-12-18"
 version_note = "arXiv v1"
 cited_for = ["11.4"]
+
+[[source]]
+id = "Thurston1980"
+authors = "William P. Thurston"
+title = "The Geometry and Topology of Three-Manifolds"
+year = 1980
+venue = "Princeton University lecture notes, electronic edition of the SLMath (MSRI) library"
+locator_scheme = "section"
+locator = "§§2.3, 3.8, 5.10 (Lemma 5.10.1), 8.1, 8.4; Proposition 8.1.1, Proposition 8.1.2, Corollary 8.1.3, Proposition 8.2.3, Definition 8.3.5, Theorem 8.4.2, Proposition 8.4.3, Proposition 8.7.2"
+url = "https://library.slmath.org/nonmsri/gt3m/PDF/Thurston-gt3m.pdf"
+fetched_from = "https://library.slmath.org/nonmsri/gt3m/PDF/Thurston-gt3m.pdf"
+fetched_at = "2026-12-20T00:51:16Z"
+sha256 = "33a111aea30336d980b0d10126a3632521ab3cb51a33648d5cac5f1933568e39"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-20"
+cited_for = ["1.2", "2.1", "2.3", "2.4", "3.2", "3.3", "4.2", "4.3", "6.1", "6.2", "7.4", "10.1"]
+
+[[source]]
+id = "Kapovich2007"
+authors = "Michael Kapovich"
+title = "Kleinian groups in higher dimensions"
+year = 2007
+arxiv = "math/0701370v1"
+locator_scheme = "theorem"
+locator = "§2 before Definition 2.3; Definition 2.4; Theorems 2.5, 2.6, 2.7, 2.8, 7.5, 9.7, 10.1 (part 1) and 11.15 with the discussion after it"
+url = "https://arxiv.org/abs/math/0701370v1"
+fetched_from = "https://arxiv.org/pdf/math/0701370v1"
+fetched_at = "2026-12-20T00:51:22Z"
+sha256 = "52e69af8b6a978badc87169b7c5c2e3bd63bead15367e1e2273a156706bb6d6a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+version_note = "arXiv v1"
+cited_for = ["4.2", "4.3", "4.4", "5.1", "6.2", "7.3", "8.2", "9.3", "10.1"]
+
+[[source]]
+id = "Beardon1983"
+authors = "Alan F. Beardon"
+title = "The Geometry of Discrete Groups"
+year = 1983
+venue = "Graduate Texts in Mathematics"
+doi = "10.1007/978-1-4612-1146-4"
+locator_scheme = "chapter"
+locator = "Chapter 3 (Möbius transformations on R^n), Chapter 4 (complex Möbius transformations), Chapter 5 (discontinuous groups)"
+url = "https://doi.org/10.1007/978-1-4612-1146-4"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["Conventions", "1.2", "1.3", "1.5", "2.3"]
+
+[[source]]
+id = "Maskit1988"
+authors = "Bernard Maskit"
+title = "Kleinian Groups"
+year = 1987
+venue = "Grundlehren der mathematischen Wissenschaften"
+doi = "10.1007/978-3-642-61590-0"
+locator_scheme = "chapter"
+locator = "Chapter II (discontinuous groups in the plane), Chapter IV (groups of isometries), Chapter VII (combination theorems)"
+url = "https://doi.org/10.1007/978-3-642-61590-0"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.4", "3.4", "8.1"]
