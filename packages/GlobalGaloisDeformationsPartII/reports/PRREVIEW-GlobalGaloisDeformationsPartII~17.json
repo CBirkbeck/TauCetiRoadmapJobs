@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalGaloisDeformationsPartII~17",
+  "head": "79dc5937697bd95e8a1b9349b823af0bc5993ab2",
+  "pr": 7284,
+  "folder": "GlobalGaloisDeformationsPartII",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 16 changed lines since 7bd4391. Checked: the 8 changed lines (AutomorphicLFunctionsAndLocalFactors §AL.3 -> §AL.3.10.13 in the needs of §§9.1, 9.2, 9.4, 9.5, Layer 9 Dependencies, the scope bullet and the supplier contract) against the supplier section at head and on main; 13 supplier citations of the changed lines resolved; 7 source locators (FKP22 §8, Thm 8.1, Rem 8.2, Cor 8.3, Cor 8.4, Lemma A.9; FKP19 Cor A.7) for the sampled §§9.1 and 9.3 and the affected §§9.2, 9.4, 9.5; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only; automatic checks all passed; 26 inherited supplier contracts listed once as a non-blocking remark on untouched text.",
+  "text": "6f6a29628703122d",
+  "supplier_gaps": "add"
+ }
+}
