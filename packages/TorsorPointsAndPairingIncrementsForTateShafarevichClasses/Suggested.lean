@@ -28,9 +28,10 @@ In README order:
   exponent;
 * README 2.1 and 2.2: the predicates (i) finiteness of every Ш, (ii) finite exponent of every Ш and
   (iii) the period bound for geometrically simple abelian varieties, and their equivalence;
-* README 3.1: for an elliptic curve over a number field, Tau Ceti's Ш is finite exactly when it has
-  finite exponent, exactly when Ш of the associated abelian variety is finite; given the period
-  bound it is finite;
+* README 3.1(a): for an elliptic curve over a number field, Tau Ceti's Ш is finite exactly when it
+  has finite exponent, exactly when Ш of the associated abelian variety is finite; README 3.1(b),
+  finiteness given the period bound, follows from this and the equivalence of README 2.2 and is
+  not restated;
 * README 3.2(b): given the period bound, the `ℤ_p`-corank of the `p^∞` Selmer group, read as the
   rank of its Tate module, is the rank of the group of rational points.
 
@@ -71,7 +72,8 @@ def specGalois {K : Type u} [Field K] (σ : Field.absoluteGaloisGroup K) :
 
 /-- The geometric points `A(K̄)` of an abelian variety `A` over `K`: the morphisms
 `Spec K̄ → A` over `Spec K`, written additively, with the group law of `A`
-(HeightsRationalPointsAndObstructions §1.0a, over `L = K̄`). -/
+(HeightsRationalPointsAndObstructions §1.0a, over `L = K̄`). This carrier, `specClosure`,
+`specGalois` and the instances below are adapted from the statement file `ShaAV.lean` of OAI26CC. -/
 def GeometricPoints {K : Type u} [Field K] (A : AbelianVariety K) : Type u :=
   Additive (specClosure K ⟶ A.toOver)
 
@@ -199,12 +201,6 @@ theorem weierstrass_sha_tfae {K : Type u} [Field K] [NumberField K] (W : Weierst
     [W.IsElliptic] :
     List.TFAE [Finite W.sha, AddMonoid.ExponentExists W.sha,
       Finite (sha W.toAbelianVariety)] := by
-  sorry
-
-/-- README 3.1(b): if the period bound holds in the universe of `K`, the Tate–Shafarevich group of
-every elliptic curve over the number field `K` is finite. OAI26TSF, Theorem 1.1, p. 1. -/
-theorem finite_weierstrass_sha_of_periodBound (h : PeriodBound.{u}) {K : Type u} [Field K]
-    [NumberField K] (W : WeierstrassCurve K) [W.IsElliptic] : Finite W.sha := by
   sorry
 
 /-- The `p`-primary torsion `A[p^∞]` of the geometric points. -/

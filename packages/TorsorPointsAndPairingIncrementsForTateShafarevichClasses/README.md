@@ -1,6 +1,6 @@
 # Roadmap: torsor points and pairing increments for Tate–Shafarevich classes
 
-**Summary.** For an abelian variety A over a number field k, the Tate–Shafarevich group Ш(A/k) consists of the classes of `H¹(k, A)` trivial at every completion of k, finite and infinite: the torsors under A with points everywhere locally, the order of a class being the period of its torsor. That Ш(A/k) is finite is the conjecture of Tate and Shafarevich. This roadmap is the first part of a family built around a machine-written manuscript that argues for the conjecture by following the points of a torsor of large period at one prime and bounding the increments of a pairing between them. This part proves no case of the conjecture: it proves the reduction of finiteness to a bound on periods for geometrically simple varieties, states that bound as a predicate, and develops the descent theory at a prime power that finiteness yields.
+**Summary.** For an abelian variety A over a number field k, the Tate–Shafarevich group Ш(A/k) consists of the classes of `H¹(k, A)` trivial at every completion of k, finite and infinite: the torsors under A with points everywhere locally, the order of a class being the period of its torsor. That Ш(A/k) is finite is the conjecture of Tate and Shafarevich. A machine-written manuscript argues for the conjecture by following the points of a torsor of large period at one prime and bounding the increments of a pairing between them; the title names that argument. This roadmap carries its reduction and descent part only: the points of torsors, the pairing and its increments are outside it, and no roadmap of the repository states them (Downstream consumers). It proves no case of the conjecture: it proves the reduction of finiteness to a bound on periods for geometrically simple varieties, states that bound as a predicate, and develops the descent theory at a prime power that finiteness yields.
 
 The headline theorems:
 
@@ -26,7 +26,7 @@ Layer 1 bounds the kernels of restriction, isogenies and products on Ш by expli
 - **Ranks and Tate modules.** The rank of A(K) is `Module.finrank ℤ (A(K))`, finite by the Mordell–Weil theorem (HeightsRationalPointsAndObstructions §1.7); torsion does not count, so `y² = x³ − x` has rank zero over ℚ with `E(ℚ) ≅ (ℤ/2)²`. The Tate module T_p G of an abelian group is Tau Ceti's `TauCeti.TateModule p G`, the limit of the G[p^m] along multiplication by p, and `V_p G = T_p G ⊗ ℚ_p`. Coranks are those of SelmerIwasawaCohomology §2.11; ℚ_p/ℤ_p has corank one.
 - **Geometric simplicity and principal polarisations.** An abelian variety A over a field K is simple, `IsSimple A`, when it is not zero-dimensional and every abelian subvariety of A (a homomorphism B → A whose scheme morphism is a closed immersion) is zero-dimensional or an isomorphism; this is the notion of AbelianSchemesAndArithmeticModuli §A6.4. Over a field of characteristic zero, A is geometrically simple, `IsGeomSimple A`, when its base change to `AlgebraicClosure K` is simple; this is the predicate of SatoTateGroups §8.3, which also proves that a geometrically simple variety is simple. The endomorphism field of A is that of SatoTateGroups §8.2, a finite Galois extension of the ground field over which every endomorphism of the base change to the algebraic closure is defined. For a line bundle L on A, φ_L : A → A^∨ is the Mumford map of AbelianSchemesAndArithmeticModuli §A2.3; L is symmetric when `[−1]^*L ≅ L`, and φ_L is a principal polarisation when L is ample and φ_L is an isomorphism (AbelianSchemesAndArithmeticModuli §A2.5).
 - **The period bound.** Section 2.1 defines it and §2.2 proves it equivalent to the finiteness of every Ш. No section of Layers 1 and 2 assumes it; every section of Layer 3 that does says so in its statement. The manuscript cited throughout (OAI26TSF) claims a proof of the finiteness of Ш; no statement here depends on that claim.
-- **Formal statements.** `Suggested.lean` states 1.4, the predicates (i)–(iii) of 2.1 with the equivalence of 2.2 among them, 3.1, and 3.2(b) through the Tate module, with the carriers above and the p^∞ Selmer group in the form 3.4(b). Clauses (iv) and (v) of 2.1 need the Mumford map φ_L, and the pinned Tau Ceti has no dual abelian variety; 3.2(a), (c) and (d) need the Kummer map of the points of an abelian variety, which the pinned Tau Ceti has only for Weierstrass curves. The sections of Layer 1 other than 1.4, and 2.3, 2.4 and 3.3–3.5, are the tools of the headline theorems and are stated in prose only.
+- **Formal statements.** `Suggested.lean` states 1.4, the predicates (i)–(iii) of 2.1 with the equivalence of 2.2 among them, 3.1(a), and 3.2(b) through the Tate module, with the carriers above and the p^∞ Selmer group in the form 3.4(b). Clauses (iv) and (v) of 2.1 need the Mumford map φ_L, and the pinned Tau Ceti has no dual abelian variety; 3.2(a), (c) and (d) need the Kummer map of the points of an abelian variety, which the pinned Tau Ceti has only for Weierstrass curves. The sections of Layer 1 other than 1.4, and 2.3, 2.4 and 3.3–3.5, are the tools of the headline theorems and are stated in prose only; 3.1(b) follows from 3.1(a) and 2.2 in one step.
 
 ## Layer 1: Exponent bounds for Tate–Shafarevich groups
 
@@ -136,11 +136,11 @@ Prove that for every universe u the five propositions (i)–(v) of 2.1 are equiv
 
 Route. By 2.1 it remains to prove (iii) ⇒ (ii), (iv) ⇒ (iii) and (v) ⇒ (i).
 
-- (iii) ⇒ (ii). Let A be an abelian variety over k. By 2.3(d) there are a finite extension K of k (the endomorphism field of A, SatoTateGroups §8.2), geometrically simple X₁, …, X_r over K (r ≥ 0) and an isogeny φ : A_K → X₁ × ⋯ × X_r; choose ψ and n with ψ ∘ φ = [n] (1.2). By (iii) some e_j kills Ш(X_j/K). Then 1.3, 1.2 and 1.1 show that `[K : k] · n · lcm(e₁, …, e_r)` kills Ш(A/k).
+- (iii) ⇒ (ii). Let A be an abelian variety over k. By 2.3(d) there are a finite extension K of k (the endomorphism field of A, SatoTateGroups §8.2), geometrically simple X₁, …, X_r over K (r ≥ 0) and an isogeny φ : A_K → X₁ × ⋯ × X_r; any other finite extension of k over which such an isogeny exists serves equally in what follows. Choose ψ and n with ψ ∘ φ = [n] (1.2). By (iii) some e_j kills Ш(X_j/K). Then 1.3, 1.2 and 1.1 show that `[K : k] · n · lcm(e₁, …, e_r)` kills Ш(A/k).
 - (iv) ⇒ (iii). Let X be geometrically simple over F. By 2.4 there are a finite extension F′ of F, an isogeny u : X_(F′) → Y and a symmetric ample L on Y with φ_L an isomorphism. Y is geometrically simple, since geometric simplicity is preserved by finite extensions and by isogenies (2.3(a) and (b)). By (iv) some e kills Ш(Y/F′); with ψ ∘ u = [n], 1.2 and 1.1 show that `[F′ : F] · n · e` kills Ш(X/F).
 - (v) ⇒ (i). Suppose Ш(A/k) is infinite. Apply 2.3(d) and then 2.4 to each geometrically simple factor, and pass to a finite extension K of k that contains the fields of both: A_K is isogenous to a product Y₁ × ⋯ × Y_r of geometrically simple varieties, each with a symmetric ample line bundle whose polarisation is an isomorphism (base change preserves geometric simplicity by 2.3(a), and ampleness, symmetry and principality by AbelianSchemesAndArithmeticModuli §A2.5). Restriction to K and push-forward along the isogeny have finite kernels (1.1, 1.2), so the image of Ш(A/k) in `Ш(Y₁ × ⋯ × Y_r/K) = Ш(Y₁/K) × ⋯ × Ш(Y_r/K)` (1.3) is infinite, and some Ш(Y_j/K) is infinite. For every finite extension F′ of K, restriction to F′ has finite kernel (1.1), so Ш(Y_j/F′) is infinite. Then (K, Y_j) violates (v).
 
-The manuscript's proof of its Lemma 1.3 applies Poincaré reducibility over the ground field, whose simple factors need not be geometrically simple; the route above decomposes over the endomorphism field, over which every simple factor is geometrically simple, which is what 2.3(d) provides.
+The manuscript's proof of its Lemma 1.3 applies Poincaré reducibility over an algebraic closure of the ground field and then defines the factors, the maps and the line bundles over one finite extension, which it does not name (OAI26TSF, proof of Lemma 1.3, p. 3). The route above obtains geometrically simple factors directly over the endomorphism field, a finite Galois extension determined by A, which is what 2.3(d) provides.
 
 *Needs:* 1.1, 1.2, 1.3, 1.4, 2.1, 2.3, 2.4; SatoTateGroups §§8.2 and 8.3; AbelianSchemesAndArithmeticModuli §§A2.3 and A2.5; HeightsRationalPointsAndObstructions §6.5.
 
@@ -148,7 +148,7 @@ The manuscript's proof of its Lemma 1.3 applies Poincaré reducibility over the 
 
 - In dimension zero the decomposition has r = 0 factors and every bound is 1.
 - For A = E × E′ over ℚ with elliptic E and E′, one may take K = ℚ, the factors E and E′ (geometrically simple, being of dimension one) and φ = id with n = 1; then lcm(e, e′) kills Ш(A/ℚ).
-- The route cannot stop at factors that are simple over the ground field. For an elliptic curve E over ℚ(i) that is not isogenous over ℚ(i) to its Galois conjugate E^σ, the Weil restriction R of E to ℚ is simple over ℚ, but `R_{ℚ(i)}` is isogenous to E × E^σ, so R is not geometrically simple and (iii) does not apply to it; the reduction passes to ℚ(i) and treats E and E^σ.
+- The route cannot stop at factors that are simple over the ground field. For an elliptic curve E over ℚ(i) that is not isogenous over ℚ(i) to its Galois conjugate E^σ, the Weil restriction R of E to ℚ is simple over ℚ, but `R_{ℚ(i)}` is isogenous to E × E^σ, so R is not geometrically simple and (iii) does not apply to it. It suffices to pass to ℚ(i), over which the factors E and E^σ are geometrically simple; the endomorphism field of R contains ℚ(i) and is larger when, for instance, E has complex multiplication not defined over ℚ(i).
 - The quantifier over all number fields is used: (iii) for F = ℚ alone does not reach R, whose geometrically simple factors live over ℚ(i).
 
 ### 2.3 Geometric simplicity under extension and isogeny, and the splitting over the endomorphism field
@@ -160,11 +160,11 @@ Let k be a field of characteristic zero and A an abelian variety over k, with ge
 - (c) every abelian variety of dimension one is geometrically simple;
 - (d) there are geometrically simple abelian varieties X₁, …, X_r over K (r ≥ 0) and an isogeny `A_K → X₁ × ⋯ × X_r`, so every abelian variety over k becomes isogenous to a product of geometrically simple varieties over a finite Galois extension of k.
 
-This section belongs with SatoTateGroups Layer 8 (endomorphism algebras, the endomorphism field, Galois endomorphism types), after its 8.8, and is stated in that layer's generality: every field of characteristic zero.
+This section belongs with SatoTateGroups Layer 8 (endomorphism algebras, the endomorphism field, Galois endomorphism types), after SatoTateGroups §8.8, and is stated in that layer's generality: every field of characteristic zero.
 
 Route. (a) `AlgebraicClosure L` is an algebraic closure of k, hence k-isomorphic to `AlgebraicClosure k`, and simplicity is carried along base change by an isomorphism of fields and along the composite base change `(A_L)_{L̄} ≅ A_{L̄}`. (b) Base change of an isogeny is an isogeny (Tau Ceti `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.baseChange`), and simplicity is invariant under isogeny: for an isogeny f : A → B and g with g ∘ f = [n], n ≥ 1 (AbelianSchemesAndArithmeticModuli §§A3.3 and A3.4), g carries an abelian subvariety of B of intermediate dimension onto an abelian subvariety of A of the same dimension (AbelianSchemesAndArithmeticModuli §A6.3), and isogenous varieties have equal dimension. (c) Dimension is unchanged by base change, and an abelian variety of dimension one is simple (AbelianSchemesAndArithmeticModuli §A6.4). (d) Poincaré reducibility over K (AbelianSchemesAndArithmeticModuli §A6.5) gives an isogeny `A_K → B₁ × ⋯ × B_r` with simple factors. Every endomorphism of the base change of A to the algebraic closure is defined over K (SatoTateGroups §8.2), so the idempotent of `End⁰(A_K)` that projects onto a factor B_j identifies `End⁰(B_j)` with the rational endomorphism algebra of the base change of B_j to the algebraic closure, which is therefore a division algebra (AbelianSchemesAndArithmeticModuli §A6.4). A positive-dimensional abelian variety over an algebraically closed field whose rational endomorphism algebra has no idempotent other than 0 and 1 is simple, by Poincaré reducibility, so each B_j is geometrically simple.
 
-*Needs:* SatoTateGroups §§8.2 and 8.3; AbelianSchemesAndArithmeticModuli §§A3.3, A3.4, A6.3, A6.4 and A6.5; Tau Ceti `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.baseChange`, `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`.
+*Needs:* SatoTateGroups §§8.2 and 8.3; AbelianSchemesAndArithmeticModuli §§A3.3, A3.4, A6.3, A6.4, A6.5 and A6.31; Tau Ceti `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.baseChange`, `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange`.
 
 **Checks.**
 
@@ -173,9 +173,9 @@ Route. (a) `AlgebraicClosure L` is an algebraic closure of k, hence k-isomorphic
 
 ### 2.4 Symmetric principally polarised models after a finite extension
 
-Let K be a field and X an abelian variety over K. Prove that there are a finite extension K′/K, an abelian variety Y over K′, an isogeny `u : X_{K′} → Y` and an ample line bundle L on Y with `[−1]^*L ≅ L` and φ_L an isomorphism. Prove moreover the symmetrisation step: if L₁ is ample on Y with φ_(L₁) an isomorphism and x ∈ Y(K̄) satisfies `φ_{L₁}(2x) = [−1]^*L₁ ⊗ L₁⁻¹`, then `t_x^*L₁` is symmetric, ample and has `φ_{t_x^*L₁} = φ_{L₁}` (OAI26TSF, proof of Lemma 1.3, p. 3).
+Let K be a field and X an abelian variety over K. Prove that there are a finite extension K′/K, an abelian variety Y over K′, an isogeny `u : X_{K′} → Y` and an ample line bundle L on Y with `[−1]^*L ≅ L` and φ_L an isomorphism. Prove moreover the symmetrisation step: if L₁ is ample on Y with φ_(L₁) an isomorphism, K″ is a finite extension of K′ and x ∈ Y(K″) satisfies `φ_{L₁}(2x) = [−1]^*L₁ ⊗ L₁⁻¹`, then `t_x^*L₁`, a line bundle on `Y_{K″}`, is symmetric, ample and has `φ_{t_x^*L₁} = φ_{L₁}`; such K″ and x always exist, so the first assertion is obtained over K″, with the base changes of Y and u (OAI26TSF, proof of Lemma 1.3, p. 3).
 
-This section belongs with AbelianSchemesAndArithmeticModuli Layer A3 (isogenies, finite-flat quotients, torsion and pairings), after its A3.13, and is stated in that layer's generality: every field, of any characteristic.
+This section belongs with AbelianSchemesAndArithmeticModuli Layer A3 (isogenies, finite-flat quotients, torsion and pairings), after AbelianSchemesAndArithmeticModuli §A3.13, and is stated in that layer's generality: every field, of any characteristic.
 
 Route. An ample bundle on X (AbelianSchemesAndArithmeticModuli §A2.8) and AbelianSchemesAndArithmeticModuli §A3.11 over the base Spec K, whose function field is K, give u, Y and a principal L₁ over a finite extension, inseparable ones allowed. The bundle `[−1]^*L₁ ⊗ L₁⁻¹` has Mumford map `[−1]^∨ φ_{L₁} [−1] − φ_{L₁} = 0` (AbelianSchemesAndArithmeticModuli §A2.3), so it lies in Pic⁰ (AbelianSchemesAndArithmeticModuli §A2.10) and is a point of Y^∨ (AbelianSchemesAndArithmeticModuli §A2.2). As φ_(L₁) is an isomorphism and [2] is surjective on K̄-points (AbelianSchemesAndArithmeticModuli §A3.2), x exists over a finite extension. Then `t_x^*L₁ ≅ L₁ ⊗ φ_{L₁}(x)`, and `[−1]^* t_x^*L₁ ≅ t_{−x}^*[−1]^*L₁ ≅ L₁ ⊗ φ_{L₁}(−x) ⊗ φ_{L₁}(2x) ≅ L₁ ⊗ φ_{L₁}(x)`, using the translation invariance of Pic⁰; the Mumford map of a translate is that of the bundle (AbelianSchemesAndArithmeticModuli §A2.3).
 
@@ -184,7 +184,7 @@ Route. An ample bundle on X (AbelianSchemesAndArithmeticModuli §A2.8) and Abeli
 **Checks.**
 
 - In dimension zero, Y = Spec K′ with the trivial bundle.
-- On an elliptic curve with `L₁ = O((P))`, φ_(L₁)(a) corresponds to −a and `[−1]^*L₁ ⊗ L₁⁻¹` to −2P, so x = P + T with T ∈ E[2], and `t_x^*L₁ = O((−T))`, which is symmetric because −T = T; O((P)) itself is symmetric only when 2P = 0, so the translation cannot be dropped.
+- On an elliptic curve with `L₁ = O((P))`, identify Pic⁰(E) with E by the sum of a divisor, the negative of the positive self-duality `a ↦ O((−a) − (0))` of AbelianSchemesAndArithmeticModuli §A2.3. Then φ_(L₁)(a) corresponds to −a and `[−1]^*L₁ ⊗ L₁⁻¹` to −2P (under the positive self-duality, to a and 2P, with the same x), so x = P + T with T ∈ E[2], and `t_x^*L₁ = O((−T))`, which is symmetric because −T = T; O((P)) itself is symmetric only when 2P = 0, so the translation cannot be dropped.
 
 ### Examples
 
@@ -192,7 +192,7 @@ Lemma 1.3 of the manuscript is the contrapositive of (v) ⇒ (i): if some Ш(A�
 
 ### Dependencies
 
-Section 2.1 needs 1.4, HeightsRationalPointsAndObstructions §6.5, SelmerIwasawaCohomology §2.12a, SatoTateGroups §8.3 and AbelianSchemesAndArithmeticModuli §§A2.3, A2.5 and A6.4. Section 2.2 needs Layer 1, 2.1, 2.3, 2.4, HeightsRationalPointsAndObstructions §6.5, SatoTateGroups §§8.2 and 8.3, and AbelianSchemesAndArithmeticModuli §§A2.3 and A2.5. Section 2.3 needs SatoTateGroups §§8.2 and 8.3 and AbelianSchemesAndArithmeticModuli §§A3.3, A3.4, A6.3, A6.4 and A6.5. Section 2.4 needs AbelianSchemesAndArithmeticModuli §§A2.2, A2.3, A2.5, A2.8, A2.10, A3.2 and A3.11.
+Section 2.1 needs 1.4, HeightsRationalPointsAndObstructions §6.5, SelmerIwasawaCohomology §2.12a, SatoTateGroups §8.3 and AbelianSchemesAndArithmeticModuli §§A2.3, A2.5 and A6.4. Section 2.2 needs Layer 1, 2.1, 2.3, 2.4, HeightsRationalPointsAndObstructions §6.5, SatoTateGroups §§8.2 and 8.3, and AbelianSchemesAndArithmeticModuli §§A2.3 and A2.5. Section 2.3 needs SatoTateGroups §§8.2 and 8.3 and AbelianSchemesAndArithmeticModuli §§A3.3, A3.4, A6.3, A6.4, A6.5 and A6.31 (the last for its Check). Section 2.4 needs AbelianSchemesAndArithmeticModuli §§A2.2, A2.3, A2.5, A2.8, A2.10, A3.2 and A3.11.
 
 ## Layer 3: Descent at prime powers and consequences of the period bound
 
@@ -205,11 +205,11 @@ Let K be a number field and W a Weierstrass curve over K with `W.IsElliptic`; wr
 - (a) Unconditionally, Ш(W/K) is finite exactly when it has finite exponent, exactly when Ш(E_W/K) is finite.
 - (b) If the period bound (2.1(iii)) holds in the universe of K, then Ш(W/K) is finite.
 
-(OAI26TSF, Theorem 1.1, p. 1; OAI26CC, file ShaFiniteness.lean, theorem WeierstrassCurve.Affine.Rat.finite_tateShafarevich.) Lean: `weierstrass_sha_tfae` for (a) and `finite_weierstrass_sha_of_periodBound` for (b).
+(OAI26TSF, Theorem 1.1, p. 1; OAI26CC, file ShaFiniteness.lean, theorem WeierstrassCurve.Affine.Rat.finite_tateShafarevich.) Lean: `weierstrass_sha_tfae` for (a); (b) follows from it and `shaFiniteness_tfae` in one step and is not restated in `Suggested.lean`.
 
 Route. SelmerIwasawaCohomology §2.12a's elliptic comparison identifies Ш(W/K) with Ш(E_W/K); with Tau Ceti's `WeierstrassCurve.finite_torsionBy_sha` and 1.4 this gives (a). For (b), E_W has dimension one (Tau Ceti `WeierstrassCurve.dim_toAbelianVariety`), so it is geometrically simple (2.3(c)); the period bound gives Ш(E_W/K) finite exponent, and (a) concludes. The route uses the period bound only for elliptic curves.
 
-*Needs:* 1.4, 2.1, 2.3; SelmerIwasawaCohomology §2.12a; SatoTateGroups §8.3; Tau Ceti `WeierstrassCurve.sha`, `WeierstrassCurve.sha_eq_shafarevichTateGroup`, `WeierstrassCurve.finite_torsionBy_sha`, `WeierstrassCurve.toAbelianVariety`, `WeierstrassCurve.dim_toAbelianVariety`, `TauCeti.absoluteGaloisGroupRestrictEquiv`.
+*Needs:* 1.4, 2.1, 2.3; SelmerIwasawaCohomology §2.12a; SatoTateGroups §8.3; HeightsRationalPointsAndObstructions §1.4; Tau Ceti `WeierstrassCurve.sha`, `WeierstrassCurve.sha_eq_shafarevichTateGroup`, `WeierstrassCurve.finite_torsionBy_sha`, `WeierstrassCurve.toAbelianVariety`, `WeierstrassCurve.dim_toAbelianVariety`, `TauCeti.absoluteGaloisGroupRestrictEquiv`.
 
 **Checks.**
 
@@ -230,7 +230,7 @@ Let K be a number field, A an abelian variety over K and p a prime, p = 2 includ
 
 Route. By 2.2, Ш(A/K) is finite, so each Ш(A/K)[ℓ^∞] is finite with a finite exponent. Write `D = A(K) ⊗ ℚ_p/ℤ_p`. For any A, K and p with Ш(A/K)[p^∞] finite, 3.4 gives (a), the equality of the corank of Sel_(p^∞)(A/K) with that of D, and the isomorphisms `T_p Sel_{p^∞}(A/K) ≅ T_p D` and `V_p Sel_{p^∞}(A/K) ≅ V_p D`; 3.5 makes the second equivariant for the k-automorphisms of K acting on D through A(K); 3.3 gives (d) in the form "h kills Ш(A/K)[ℓ^∞] for every prime ℓ dividing m". The Mordell–Weil theorem enters here and not in 3.3–3.5: by HeightsRationalPointsAndObstructions §1.7, A(K) ≅ ℤ^ρ ⊕ T with ρ its rank and T finite, so `D ≅ (ℚ_p/ℤ_p)^ρ`, as `T ⊗ ℚ_p/ℤ_p = 0`, and the map sending P to the compatible system `(P ⊗ p^{−m})_m` of `T_p D` induces isomorphisms `(A(K)/A(K)_tors) ⊗ ℤ_p ≅ T_p D` and `A(K) ⊗ ℚ_p ≅ V_p D`, natural in the group A(K) and hence in A, in K and for the automorphisms of K. This gives (b) and (c).
 
-*Needs:* 2.1, 2.2, 3.3, 3.4, 3.5; SelmerIwasawaCohomology §§2.11 and 2.12a; HeightsRationalPointsAndObstructions §1.7; Tau Ceti `TauCeti.TateModule`.
+*Needs:* 2.1, 2.2, 3.3, 3.4, 3.5; SelmerIwasawaCohomology §§2.11, 2.12a and 2.28; HeightsRationalPointsAndObstructions §1.7; Tau Ceti `TauCeti.TateModule`.
 
 **Checks.**
 
@@ -242,7 +242,7 @@ Route. By 2.2, Ш(A/K) is finite, so each Ш(A/K)[ℓ^∞] is finite with a fini
 
 Let A be an abelian variety over a number field K, with the Selmer groups and descent sequences of SelmerIwasawaCohomology §2.12a. For m, h ≥ 1, multiplication by h, `A[mh] → A[m]`, induces `Sel_{mh}(A/K) → Sel_m(A/K)`; prove that it acts on the descent sequences as reduction `A(K)/mh → A(K)/m` and as multiplication by h, `Ш(A/K)[mh] → Ш(A/K)[m]`. The inclusion `A[m] ⊂ A[mh]` induces `Sel_m(A/K) → Sel_{mh}(A/K)`; prove that it acts as multiplication by h on the point quotients and as the inclusion on Ш. Prove that the image of the first map is the full preimage of `(hШ(A/K))[m] = h · Ш(A/K)[mh]`, and that it is the Kummer image exactly when h kills Ш(A/K)[ℓ^∞] for every prime ℓ dividing m (OAI26TSF, Corollary 30.1 and its proof, p. 600, and the proof of Corollary 1.8, p. 600).
 
-This section belongs with SelmerIwasawaCohomology Layer 2 (Selmer structures and complexes), after its 2.28, and is stated in that layer's generality: every abelian variety over every number field.
+This section belongs with SelmerIwasawaCohomology Layer 2 (Selmer structures and complexes), after SelmerIwasawaCohomology §2.28, and is stated in that layer's generality: every abelian variety over every number field.
 
 Route. If `mhQ = P` then `m(hQ) = P`, so the Kummer cocycle at level mh maps to that at level m; if `mQ = P` then `mhQ = hP`; reduction is surjective; a nonzero finite or infinite ℓ-primary subgroup of hШ has nonzero ℓ-torsion.
 
@@ -266,7 +266,7 @@ Let A be an abelian variety over a number field K and p a prime, p = 2 included.
 
 No Mordell–Weil theorem is used: r is the corank of D, defined for every abelian group A(K). (OAI26TSF, Definition 1.2 and sequence (1.1), p. 2, Corollary 1.8, p. 14, and its proof, p. 600; SelmerIwasawaCohomology §2.12 is the elliptic case.) Lean: `pSelmer` is Sel_(p^∞)(A/K) in the form (b), the preimage of Ш(A/K) under the map on H¹ induced by the inclusion `primaryInclusion` of the p-primary part `primaryPoints` of the geometric points; by the local H¹ comparison of SelmerIwasawaCohomology §2.12a, the vanishing of the restrictions to the completions with coefficients A(K̄) is the vanishing in `H¹(K_v, A)`.
 
-This section belongs with SelmerIwasawaCohomology Layer 2 (Selmer structures and complexes), after its 2.28, as the abelian analogue of its 2.12, and is stated in that layer's generality.
+This section belongs with SelmerIwasawaCohomology Layer 2 (Selmer structures and complexes), after SelmerIwasawaCohomology §2.28, as the abelian analogue of SelmerIwasawaCohomology §2.12, and is stated in that layer's generality.
 
 Route. Use the change of level of 3.3. Direct limits of abelian groups are exact. For an isogeny f : A → B, `[p^m]_B ∘ f = f ∘ [p^m]_A` is a composition of isogenies, so by SelmerIwasawaCohomology §2.12a the Kummer maps, the local comparison and the maps on Ш commute with f at every level, compatibly with the upward maps. Cohomology of the compact group G_K commutes with the filtered colimit `A[p^∞] = colim_m A[p^m]` (ProfiniteCohomology §10.2, Tau Ceti `TauCeti.ContinuousCohomology.continuousCohomology_preservesFilteredColimits`), which gives (b). `A(K)/p^m = A(K) ⊗ ℤ/p^m`, and the direct limit of `ℤ/p^m` along multiplication by p is ℚ_p/ℤ_p. D is divisible because ℚ_p/ℤ_p is, and tensoring `0 → ℤ/p → ℚ_p/ℤ_p → ℚ_p/ℤ_p → 0` (the second map multiplication by p) with A(K) makes D[p] a quotient of A(K)/pA(K), which embeds in the finite group Sel_p(A/K) (SelmerIwasawaCohomology §2.12a); so D is a p-primary torsion group with finite p-torsion, and `finiteCotype_primaryDecomposition` (SelmerIwasawaCohomology §2.12a) writes it as `(ℚ_p/ℤ_p)^r ⊕ F′` with maximal divisible subgroup the first summand, which is all of D, so F′ = 0. D is divisible, hence injective, so the sequence splits. For (d), T_p carries the split sequence to a split exact one (Tau Ceti `TauCeti.TateModule.exact_map` for the left part).
 
@@ -283,11 +283,11 @@ Route. Use the change of level of 3.3. Direct limits of abelian groups are exact
 
 Let k ⊂ K be number fields, B an abelian variety over k and A = B_K. For a k-automorphism σ of K choose an extension σ̃ to an automorphism of K̄ over k. The pair (`g ↦ σ̃⁻¹ g σ̃` on G_K, `P ↦ σ̃ · P` on A(K̄) = B(K̄)) induces automorphisms σ_* of `H¹(K, A)` and of `H¹(K, A[n])`, independent of σ̃ because inner conjugation acts trivially in degree one (ProfiniteCohomology §2.4, Tau Ceti `TauCeti.ContCohomology.explicitConj1_eq_id_of_mem`), and σ ↦ σ_* is a left action. Prove that σ_* preserves Sel_n(A/K) and Ш(A/K), that the descent sequences are equivariant for the action `σ · P = P ∘ Spec σ` on A(K), that the change-of-level maps of 3.3 commute with σ_*, and hence that the k-automorphisms of K act on Sel_(p^∞)(A/K) with an equivariant limit sequence (3.4); when Ш(A/K)[p^∞] is finite, the isomorphism `V_p Sel_{p^∞}(A/K) ≅ V_p D` of 3.4(e), with `D = A(K) ⊗ ℚ_p/ℤ_p` and σ acting on D through A(K), intertwines the actions (OAI26TSF, Corollary 1.8, p. 14, and the last sentence of its proof, p. 600, where K/k is Galois).
 
-This section belongs with SelmerIwasawaCohomology Layer 2 (Selmer structures and complexes), after its 2.28, and is stated in that layer's generality: every abelian variety defined over a subfield, every automorphism of K over it.
+This section belongs with SelmerIwasawaCohomology Layer 2 (Selmer structures and complexes), after SelmerIwasawaCohomology §2.28, and is stated in that layer's generality: every abelian variety defined over a subfield, every automorphism of K over it.
 
 Route. If `nQ = P` then `n(σ̃ · Q) = σ · P`, and σ_* of the Kummer cocycle `g ↦ gQ − Q` is the Kummer cocycle of σ · P. σ̃ carries the local conditions at a place v to those at σ(v), the local kernels not depending on the embeddings of algebraic closures (SelmerIwasawaCohomology §2.12a).
 
-*Needs:* 3.3, 3.4; SelmerIwasawaCohomology §2.12a; ProfiniteCohomology §2.4; Tau Ceti `TauCeti.ContCohomology.explicitConj1_eq_id_of_mem`.
+*Needs:* 3.3, 3.4; SelmerIwasawaCohomology §§2.12a and 2.28; ProfiniteCohomology §2.4; Tau Ceti `TauCeti.ContCohomology.explicitConj1_eq_id_of_mem`.
 
 **Checks.**
 
@@ -301,7 +301,7 @@ Given the period bound, for an elliptic curve E over ℚ with E(ℚ) ≅ ℤ, Se
 
 ### Dependencies
 
-Section 3.1 needs 1.4, 2.1 and 2.3, SelmerIwasawaCohomology §2.12a, SatoTateGroups §8.3, and the Tau Ceti elliptic declarations. Section 3.2 needs 2.1, 2.2, 3.3, 3.4 and 3.5, SelmerIwasawaCohomology §§2.11 and 2.12a, and HeightsRationalPointsAndObstructions §1.7. Section 3.3 needs SelmerIwasawaCohomology §2.12a and HeightsRationalPointsAndObstructions §1.0a. Section 3.4 needs 3.3, SelmerIwasawaCohomology §§2.11 and 2.12a, and ProfiniteCohomology §10.2. Section 3.5 needs 3.3 and 3.4, SelmerIwasawaCohomology §2.12a, and ProfiniteCohomology §2.4.
+Section 3.1 needs 1.4, 2.1 and 2.3, SelmerIwasawaCohomology §2.12a, SatoTateGroups §8.3, HeightsRationalPointsAndObstructions §1.4 (for a Check), and the Tau Ceti elliptic declarations. Section 3.2 needs 2.1, 2.2, 3.3, 3.4 and 3.5, SelmerIwasawaCohomology §§2.11, 2.12a and 2.28 (the last for a Check), and HeightsRationalPointsAndObstructions §1.7. Section 3.3 needs SelmerIwasawaCohomology §2.12a and HeightsRationalPointsAndObstructions §1.0a. Section 3.4 needs 3.3, SelmerIwasawaCohomology §§2.11 and 2.12a, and ProfiniteCohomology §10.2. Section 3.5 needs 3.3 and 3.4, SelmerIwasawaCohomology §§2.12a and 2.28 (the last for a Check), and ProfiniteCohomology §2.4.
 
 ## Downstream consumers
 
@@ -371,6 +371,7 @@ Mathlib and Tau Ceti are read at the pins of the content repository's `lake-mani
 ### From TauCetiRoadmap.HeightsRationalPointsAndObstructions
 
 - §1.0a: the additive point groups A(L), integer multiplication, base change and functoriality under homomorphisms.
+- §1.4: the descent exact sequence, with its computation that Sel_2 of `y² = x³ − x` over ℚ consists of four Kummer classes; used only in a Check of 3.1.
 - §1.7: the Mordell–Weil theorem, A(K) finitely generated for every abelian variety over a number field.
 - §6.5: the predicate `ShaFinitenessConjecture`, that every abelian variety over a number field has finite Ш.
 
