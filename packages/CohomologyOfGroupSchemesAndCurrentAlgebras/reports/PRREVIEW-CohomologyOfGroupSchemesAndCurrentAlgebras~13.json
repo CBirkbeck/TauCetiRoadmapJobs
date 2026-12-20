@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfGroupSchemesAndCurrentAlgebras~13",
+  "head": "4c0f5961c69fda0483fe0a2adcaa29b92f0433ee",
+  "pr": 7144,
+  "folder": "CohomologyOfGroupSchemesAndCurrentAlgebras",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 92 changed lines since 397e5be. Checked: previous R01 (relative vanishing now stated; statement recomputed for sl2 and weight 0, one-tactic probe with four tactics fails, constantCurrents contains 1 ⊗ x) and R02 (4.4 Needs line: citation reader keeps 145 of 145, no KacMoody section dropped) repaired; previous C01-C04, N01, N02 repaired; C05 and N03 carried as C01 and N01. 34 Tau Ceti declaration names of the folded pinned list and the docstring located at the pin; the docstring's 'library lacks' claims (Levi complements of groups, Kac-Moody parabolics beyond the Borel, Lie algebra homology) checked by object. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only, automatic checks all passed. Title and description agree with the head. Seeded-sample locators lie in untouched text and were not re-read; Kac, Gabber-Kac, Kostant and Kumar not readable.",
+  "text": "b6540b3537e9468d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4c0f5961c69fda0483fe0a2adcaa29b92f0433ee",
+   "head": "a2da1b56c6ebaf801ad8ef924f385169403c73ed",
+   "findings": 1,
+   "lines": 54,
+   "folders": [
+    "CohomologyOfGroupSchemesAndCurrentAlgebras"
+   ],
+   "corrections": true,
+   "onto": "97047f117ae261d5985b1d200b3f0375c85f2842"
+  }
+ }
+}
