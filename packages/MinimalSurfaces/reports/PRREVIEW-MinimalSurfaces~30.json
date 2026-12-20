@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MinimalSurfaces~30",
+  "head": "7a082a35f42b724352923d39071e512c6b819ccc",
+  "pr": 7207,
+  "folder": "RiemannianGeometry/MinimalSurfaces",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since 11f636f: the previous C01 and C02 are repaired (scope bullet names 7.6; Downstream consumers lists MinimalConesAndBernsteinProblem, CanonicalModelsAndGonality and Poincare3D), each entry checked against the Needs lines of the citing roadmap at this head or on main; the pull request's title and description checked against the head and agree for this folder; automatic checks all pass, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with five sorry warnings only; the seeded sample has no locator in a changed passage; one format note carried over (Hausdorff binder, untouched text).",
+  "text": "c7fdba7c2071b7f5",
+  "supplier_gaps": "add"
+ }
+}
