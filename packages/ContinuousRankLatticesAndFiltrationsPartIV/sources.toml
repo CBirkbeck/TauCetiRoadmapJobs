@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ContinuousRankLatticesAndFiltrationsPartIV"
+
+[[source]]
+id = "LSABC26"
+authors = "Luke Sernau (simplification, repository owner lsernau), with Claude; proof credited to Levent Alpöge et al., with Claude"
+title = "abc-lean: abc, Riemann, Vojta and related theorems, in Lean 4 (a rewriting of the Lean proofs of the release of Alpöge et al.; commit 6b1a33c1a32933e35fb9584b09ac00f74f4eea16)"
+year = 2026
+locator_scheme = "section"
+locator = "src/Lib/ValuedLattice/RealFiltration (Basic.lean, Lovasz.lean, Metric.lean, Sum.lean), cited by file and declaration in the README; src/New/Foundations/RankModule/Filtration.lean, named under the downstream consumers"
+version_note = "Single commit 6b1a33c (Initial release, 2026-12-18); files and declarations are cited by path and name at that commit. The README was fetched here; the files named in the locator were read through the sources service under scratch keys of this one work, all raw, with no refusal. Machine-written and unrefereed; the RealFiltration library files are not among the theorems tested by the repository's Check.lean. Same key as ContinuousRankLatticesAndFiltrationsPartIII and the EffectiveCountsOfNumberFieldsAndClassGroupTorsion packages."
+url = "https://raw.githubusercontent.com/lsernau/abc-lean/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/README.md"
+fetched_from = "https://raw.githubusercontent.com/lsernau/abc-lean/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/README.md"
+fetched_at = "2026-12-19T22:16:44Z"
+sha256 = "b445ebecd476a52b5966dd104f589d048cdb5903ba09eba91d6b70632c84811d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-19"
+cited_for = ["Conventions", "1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "2.3", "3.1", "3.2", "3.3", "4.1", "4.2", "4.3", "5.1", "5.2", "5.3", "Downstream consumers"]

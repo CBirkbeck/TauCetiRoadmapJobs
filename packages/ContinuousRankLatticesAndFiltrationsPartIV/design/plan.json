@@ -1,0 +1,984 @@
+{
+  "roadmap": "ContinuousRankLatticesAndFiltrationsPartIV",
+  "title": "Continuous rank lattices and their filtrations, part IV",
+  "parent": "ContinuousRankLatticesAndFiltrations",
+  "summary": "Analysis of the L² filtrations of a continuous rank lattice: the second-moment condition through tails, measurability, integrable differences and a Markov inequality, the distance as an integral of level gaps; the sorting inequality of exponent 2 in general, for the L² points of a shift lattice and for filtrations; dominated and monotone convergence; the square defect as an integral of triangle defects and the meet-of-joins formula (x ∗ y)_c = ⨅_a (x_a ⊔ y_(c−a)) with its extremal properties; integrated degrees of arbitrary functions and the Lovász extension on the subsets of a weighted finite set.",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "1",
+      "title": "Decreasing families and their tails",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "theorem",
+          "name": "Antitone.tendsto_iInf_Iio_rankDist",
+          "statement": "Let s : ℝ → L be decreasing. (a) As b ↑ a, s_b → ⨅_(b<a) s_b for rd; as b ↓ a, s_b → ⨆_(b>a) s_b. (b) s_b → s_a as b ↑ a iff s_a = ⨅_(b<a) s_b. (c) s is rd-continuous at a iff a ↦ val(s_a) is; so s is continuous outside a countable set and strongly measurable. (d) If moreover s_a = ⨅_(b<a) s_b for all a, K ⊆ L is rd-closed and s_a ∈ K for almost every a, then s_a ∈ K for every a.",
+          "hypotheses": [
+            "L a continuous rank lattice with its complete-lattice structure (base §1.3(d))",
+            "s : ℝ → L decreasing",
+            "(d): s left-continuous in the lattice sense, K closed for rd"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Basic.lean: Antitone.tendsto_iff_val, Antitone.tendsto_nhdsLT_iInf, Antitone.continuousWithinAt_Iio_of_iInf_le, Antitone.countable_not_continuousAt_of_val, Antitone.stronglyMeasurable_of_val, RealFiltration.tendsto_step_nhdsGT, RealFiltration.step_mem_of_ae"
+          },
+          "prerequisites": [
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+            "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+            "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2",
+            "mathlib:Antitone.countable_not_continuousAt",
+            "mathlib:MeasureTheory.StronglyMeasurable.of_countable_not_continuousAt",
+            "mathlib:MeasureTheory.Measure.dense_of_ae"
+          ],
+          "api": [
+            {
+              "name": "tendsto_nhdsLT",
+              "role": "one-sided limit",
+              "statement": "s_b → ⨅_(b<a) s_b as b ↑ a"
+            },
+            {
+              "name": "tendsto_nhdsGT",
+              "role": "one-sided limit",
+              "statement": "s_b → ⨆_(b>a) s_b as b ↓ a"
+            },
+            {
+              "name": "continuousWithinAt_Iio_iff",
+              "role": "characterisation",
+              "statement": "rd-left-continuity at a iff s_a = ⨅_(b<a) s_b"
+            },
+            {
+              "name": "stronglyMeasurable",
+              "role": "measurability",
+              "statement": "a decreasing s : ℝ → L is strongly measurable"
+            },
+            {
+              "name": "mem_of_ae_mem",
+              "role": "closed conditions",
+              "statement": "a closed condition holding a.e. holds everywhere for left-continuous s"
+            }
+          ],
+          "tests": [
+            {
+              "name": "left-continuity needed in (d)",
+              "kind": "non-example",
+              "statement": "Chain [0,1]: s = 1 on a < 0, 1/2 at 0, 0 on a > 0; values in {0,1} except at 0; ⨅_(b<0) s_b = 1 ≠ 1/2."
+            },
+            {
+              "name": "jumps at atoms",
+              "kind": "computation",
+              "statement": "Measure algebra, s_a = [X ≥ a]: the one-sided limits at a are [X ≥ a] and [X > a], at rank distance P(X = a)."
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "theorem",
+          "name": "isSquareIntegrableFiltration_iff_integrable_mul_tail",
+          "statement": "Tails τ_s(a) = val(⊤) − val(s_a) for a ≤ 0, val(s_a) for a > 0. (a) For decreasing s, abs(a)·τ_s(a) is integrable on ℝ iff conditions (5), (6) of base §3.1 hold, and then ⨆ s_a = ⊤, ⨅ s_a = ⊥; so 𝔉(L) is the set of decreasing rd-left-continuous s with abs(a)·τ_s integrable. (b) Criteria: continuous weight dominated outside [−R, R]; squeeze x_a ⊓ y_a ≤ s_a ≤ x_a ⊔ y_a a.e. for x, y ∈ 𝔉(L), with τ_s ≤ τ_x + τ_y; exponential tails τ_s(a) ≤ e^(C − abs(a)). (c) τ_x is integrable for x ∈ 𝔉(L).",
+          "hypotheses": [
+            "L a continuous rank lattice with its complete-lattice structure (base §1.3(d))",
+            "s : ℝ → L decreasing",
+            "squeeze: x, y ∈ 𝔉(L)"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Basic.lean: MetricLattice.tail, MetricLattice.tail_eq, Antitone.integrable_mul_tail, RealFiltration (structure), Antitone.integrable_mul_of_mem_uIcc, RealFiltration.integrable_tail; src/Lib/ValuedLattice/RealFiltration/Metric.lean: Real.integral_posPart_mul_exp, Antitone.integrable_mul_of_tails_le_exp"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+            "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+            "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.3",
+            "mathlib:Antitone.measurable",
+            "mathlib:MeasureTheory.Integrable.mono'"
+          ],
+          "api": [
+            {
+              "name": "filtrationTail",
+              "role": "definition",
+              "statement": "τ_s(a) = rd(s_a, (const_0)_a)"
+            },
+            {
+              "name": "tail_nonneg_le",
+              "role": "bounds",
+              "statement": "0 ≤ τ_s ≤ val(⊤)"
+            },
+            {
+              "name": "iSup_eq_top_of_integrable",
+              "role": "limits",
+              "statement": "integrable abs(a)·τ_s forces ⨆ s_a = ⊤ and ⨅ s_a = ⊥"
+            },
+            {
+              "name": "integrable_mul_tail_of_squeeze",
+              "role": "criterion",
+              "statement": "squeeze between meet and join of two L² filtrations"
+            },
+            {
+              "name": "integrable_mul_tail_of_le_exp",
+              "role": "criterion",
+              "statement": "exponential tails"
+            }
+          ],
+          "tests": [
+            {
+              "name": "two elements",
+              "kind": "computation",
+              "statement": "{⊥ < ⊤}, val ⊤ = v: 𝔉 = {const_c}, ∫ abs(a)τ = v c²/2 (c = 2: 2v, and 2·2v = 4v = ‖const_2‖²); constant ⊤ and ⊥ fail."
+            },
+            {
+              "name": "weighted subsets",
+              "kind": "computation",
+              "statement": "w = (1,2,3), X = (3/2, −2, 1/2): 2∫ abs(a)τ = 9/4 + 8 + 3/4 = 11 = Σ w X²."
+            },
+            {
+              "name": "upper bound needed in squeeze",
+              "kind": "non-example",
+              "statement": "Constant ⊤ lies above const_0 ⊓ const_0 but has tail v on (0, ∞)."
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "theorem",
+          "name": "integrable_sub_of_lipschitzWith_rankDist",
+          "statement": "Let x, y ∈ 𝔉(L). (a) For χ : L → ℝ K-Lipschitz for rd, a ↦ χ(x_a) − χ(y_a) is integrable and ∫ abs(χ(x_a) − χ(y_a)) da ≤ K ∫ rd(x_a, y_a) da ≤ K val(⊤)^(1/2) d(x, y). (b) Markov: for b ≤ a, rel(x_a, y_b)·(a − b) ≤ ∫ rel(x_c, y_c) dc.",
+          "hypotheses": [
+            "L a continuous rank lattice with its complete-lattice structure (base §1.3(d))",
+            "x, y ∈ 𝔉(L)",
+            "(a): χ K-Lipschitz for rd",
+            "(b): b ≤ a"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Basic.lean: RealFiltration.integrable_sub_of_lipschitzWith, RealFiltration.relVal_step_mul_le"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+            "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §5.2",
+            "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.1",
+            "mathlib:LipschitzWith"
+          ],
+          "api": [
+            {
+              "name": "relRank_mul_sub_le_integral",
+              "role": "Markov inequality",
+              "statement": "rel(x_a, y_b)(a − b) ≤ ∫ rel(x_c, y_c) dc"
+            }
+          ],
+          "tests": [
+            {
+              "name": "Markov sharp",
+              "kind": "computation",
+              "statement": "{⊥ < ⊤}, x = const_1, y = const_0: v(1 − b) → v = ∫ rel; at b = 0 the left side is 0."
+            },
+            {
+              "name": "Lipschitz needed",
+              "kind": "non-example",
+              "statement": "Chain [0,1], x_a = a^(−5/2) for a > 1 (L² filtration), χ(u) = u^(1/3): χ(x_a) = a^(−5/6) not integrable."
+            },
+            {
+              "name": "equality",
+              "kind": "computation",
+              "statement": "χ = val, x = const_c, y = const_0: ∫ = c val(⊤) = m(const_c); ∫ rd = abs(c) val(⊤) = val(⊤)^(1/2) d."
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "kind": "theorem",
+          "name": "filtrationDist_sq_eq_two_mul_integral_levelGap",
+          "statement": "For x, y ∈ 𝔉(L), the level gap G_(x,y)(a,b) = rel(x_a, y_b) for b < a, rel(y_b, x_a) for a ≤ b. (a) G_(x,y) ≥ 0 is integrable on ℝ² and d(x, y)² = 2∫ G_(x,y). (b) For A ≥ 0, ∫ G_(x,x^A)(a, b) db = (abs(a) − A)⁺ τ_x(a), so d(x, x^A)² = 2∫ (abs(a) − A)⁺ τ_x(a) da; A = 0 gives ‖x‖² = 2∫ abs(a) τ_x(a) da.",
+          "hypotheses": [
+            "L a continuous rank lattice with its complete-lattice structure (base §1.3(d))",
+            "x, y ∈ 𝔉(L)",
+            "(b): A ≥ 0, x^A the truncation of base §3.3(b)"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Metric.lean: RealFiltration.levelGap, RealFiltration.integrable_levelGap, RealFiltration.dist_sq_eq_integral, RealFiltration.integral_levelGap_truncate, RealFiltration.dist_truncate_sq_eq_integral, RealFiltration.dist_zero_sq_eq_integral, RealFiltration.dist_truncate_sq_le"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+            "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+            "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+            "mathlib:MeasureTheory.lintegral_prod",
+            "mathlib:MeasureTheory.integral_prod"
+          ],
+          "api": [
+            {
+              "name": "levelGap",
+              "role": "definition",
+              "statement": "G_(x,y) on ℝ²"
+            },
+            {
+              "name": "integrable_levelGap",
+              "role": "integrability",
+              "statement": "G_(x,y) integrable on ℝ²"
+            },
+            {
+              "name": "filtrationDist_truncation_sq",
+              "role": "truncation error",
+              "statement": "d(x, x^A)² = 2∫ (abs(a) − A)⁺ τ_x(a) da"
+            }
+          ],
+          "tests": [
+            {
+              "name": "constants and orientation",
+              "kind": "non-example",
+              "statement": "x = const_1, y = const_0: G = v on 0 < b < a ≤ 1, 2∫G = v = d²; the reversed orientation is v on an unbounded region and not integrable."
+            },
+            {
+              "name": "exponential tails",
+              "kind": "computation",
+              "statement": "τ_x ≤ e^(C − abs a) gives d(x, x^A)² ≤ 4e^(C − A); C = 7/10, A = 13/10: integral 2e^(−3/5) ≈ 1.0976."
+            },
+            {
+              "name": "measure algebra",
+              "kind": "compatibility",
+              "statement": "(b) is the layer-cake formula for E[((abs X − A)⁺)²]."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "The sorting inequality of exponent 2",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "theorem",
+          "name": "SatisfiesSortingInequality.dist_inf_sq_add_dist_sup_sq",
+          "statement": "X a lattice with a pseudometric satisfying the sorting inequality of exponent 2. (a) x ≤ y ≤ z ⇒ d(x,y)² + d(y,z)² ≤ d(x,z)². (b) d(x ⊓ y, x)² + d(x, x ⊔ y)² = d(x,y)². (c) For X′ a lattice with a metric satisfying the inequality and φ : X → X′ monotone 1-Lipschitz with d(x,y) ≤ d(φx, φy): φ(x ⊔ y) = φx ⊔ φy and φ(x ⊓ y) = φx ⊓ φy.",
+          "hypotheses": [
+            "X lattice with pseudometric d, sorting inequality of exponent 2",
+            "(c): X′ lattice with a metric and sorting inequality of exponent 2; φ monotone, 1-Lipschitz"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Metric.lean: IsSortingLattice.dist_sq_add_dist_sq_le, IsSortingLattice.dist_inf_sq_add_dist_sup_sq, IsSortingLattice.map_sup_and_inf"
+          },
+          "prerequisites": [
+            "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §1.1"
+          ],
+          "api": [
+            {
+              "name": "dist_sq_add_dist_sq_le",
+              "role": "chains",
+              "statement": "(a)"
+            },
+            {
+              "name": "dist_inf_sq_add_dist_sup_sq",
+              "role": "Pythagoras",
+              "statement": "(b)"
+            },
+            {
+              "name": "map_sup_and_inf",
+              "role": "rigidity",
+              "statement": "(c)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "Euclidean",
+              "kind": "computation",
+              "statement": "ℝⁿ coordinatewise: (b) is Σ (x − min)² + Σ (max − x)² = Σ (x − y)²."
+            },
+            {
+              "name": "exponent 1 gives no Pythagoras",
+              "kind": "non-example",
+              "statement": "Subsets of {1,2}, d = #(A △ B): {1}, {2}: 1 + 1 = 2 ≠ 4; with d = (#(A △ B))^(1/2): 1 + 1 = 2."
+            },
+            {
+              "name": "keeping the distance needed",
+              "kind": "non-example",
+              "statement": "Projection of ℝ² onto the diagonal: φ(x ⊔ y) = (1,1) ≠ (1/2,1/2) = φx ⊔ φy for x = (1,0), y = (0,1)."
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "theorem",
+          "name": "IsShiftLattice.satisfiesSortingInequality_two",
+          "statement": "For L² points F, G, F′, G′ of a shift lattice, d(F ⊓ G, F′ ⊓ G′)² + d(F ⊔ G, F′ ⊔ G′)² ≤ d(F, F′)² + d(G, G′)². So the lattice of L² points with d satisfies the sorting inequality of exponent 2; F′ = G′ is LS §1.5(a).",
+          "hypotheses": [
+            "L a shift lattice (LS §1.1) with base point o",
+            "F, G, F′, G′ L² points (LS §1.2)"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Metric.lean: the IsSortingLattice instance of exponent 2 for filtrations (the shift-lattice form is this roadmap's)"
+          },
+          "prerequisites": [
+            "roadmap:LatticeSystemsWithRealScalingAndPlaces §1.1",
+            "roadmap:LatticeSystemsWithRealScalingAndPlaces §1.2",
+            "roadmap:LatticeSystemsWithRealScalingAndPlaces §1.4",
+            "roadmap:LatticeSystemsWithRealScalingAndPlaces §1.5",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+            "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.1"
+          ],
+          "api": [
+            {
+              "name": "relRank_shift_sorting",
+              "role": "integrand",
+              "statement": "ρ_(F⊓G,F′⊓G′)(r) + ρ_(F⊔G,F′⊔G′)(r) ≤ ρ_(FF′)(r) + ρ_(GG′)(r)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "Euclidean",
+              "kind": "computation",
+              "statement": "ℝⁿ: coordinatewise sorting; f = 0, g = 3, f′ = 2, g′ = 1: 1 + 1 ≤ 4 + 4."
+            },
+            {
+              "name": "flow in one direction",
+              "kind": "degenerate",
+              "statement": "L² points a chain {(a, 0)}: the case n = 1."
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "kind": "theorem",
+          "name": "satisfiesSortingInequality_two_squareIntegrableFiltration",
+          "statement": "𝔉(L) with levelwise ⊓, ⊔ and base d satisfies the sorting inequality of exponent 2. So ⊓, ⊔ are uniformly continuous with d(x ⊓ y, x′ ⊓ y′) ≤ d(x,x′) + d(y,y′) and likewise for ⊔; d(x ⊓ y, x)² + d(x, x ⊔ y)² = d(x,y)²; chains satisfy d(x,y)² + d(y,z)² ≤ d(x,z)²; and a monotone 1-Lipschitz φ : 𝔉(L) → 𝔉(L′) keeping d(x,y) preserves x ⊔ y and x ⊓ y.",
+          "hypotheses": [
+            "L a continuous rank lattice with its complete-lattice structure (base §1.3(d))",
+            "x, x′, y, y′ ∈ 𝔉(L)",
+            "(c): L′ a continuous rank lattice"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Metric.lean: IsSortingLattice instance of exponent 2; src/Lib/ValuedLattice/RealFiltration/Basic.lean: the Lattice instance (levelwise)"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.2",
+            "roadmap:LatticeSystemsWithRealScalingAndPlaces §2.4",
+            "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §1.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §5.3"
+          ],
+          "api": [
+            {
+              "name": "continuous_inf_sup",
+              "role": "topological lattice",
+              "statement": "⊓, ⊔ uniformly continuous on 𝔉(L)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "two lines",
+              "kind": "computation",
+              "statement": "K², normalised: 1_ℓ₁ ⊓ 1_ℓ₂ = const_0, ⊔ = const_1: 1/2 + 1/2 = 1 = d²."
+            },
+            {
+              "name": "exponent 2 sharp",
+              "kind": "non-example",
+              "statement": "Same x, y, x′ = y′ = const_0: 1 ≤ 2·(1/2)^(p/2) fails for every p > 2."
+            },
+            {
+              "name": "join versus convolution",
+              "kind": "non-example",
+              "statement": "1_ℓ ⊔ 1_ℓ = 1_ℓ but 1_ℓ ∗ 1_ℓ = 2·1_ℓ; for distinct lines both give const_1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Dominated and monotone convergence",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "theorem",
+          "name": "tendsto_filtrationDist_of_ae_tendsto_of_mem_Icc",
+          "statement": "x, u, v, w_0, w_1, … ∈ 𝔉(L); for a.e. a, (w_i)_a → x_a and u_a ≤ (w_i)_a ≤ v_a for all i. Then d(w_i, x) → 0. Particular case: (w_i)_a between y_a ⊓ x_a and y_a ⊔ x_a, u = x ⊓ y, v = x ⊔ y.",
+          "hypotheses": [
+            "L a continuous rank lattice with its complete-lattice structure (base §1.3(d))",
+            "x, u, v, w_i ∈ 𝔉(L)",
+            "a.e. levelwise convergence",
+            "a.e. levelwise domination u ≤ w_i ≤ v"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Metric.lean: RealFiltration.tendsto_of_tendsto_step (the particular case), RealFiltration.tendsto_truncate"
+          },
+          "prerequisites": [
+            "target:1.4",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+            "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.1",
+            "roadmap:LatticeSystemsWithRealScalingAndPlaces §1.5",
+            "roadmap:LatticeSystemsWithRealScalingAndPlaces §2.4",
+            "mathlib:MeasureTheory.tendsto_integral_of_dominated_convergence"
+          ],
+          "api": [
+            {
+              "name": "levelGap_le_of_mem_Icc",
+              "role": "domination",
+              "statement": "G_(w,x) ≤ G_(v,u) + G_(u,v) a.e."
+            }
+          ],
+          "tests": [
+            {
+              "name": "measure algebra",
+              "kind": "compatibility",
+              "statement": "L² dominated convergence for random variables."
+            },
+            {
+              "name": "domination needed",
+              "kind": "non-example",
+              "statement": "Lebesgue [0,1], X_n = n·1_[0,1/n²]: levelwise to const_0, d = 1; E[(sup X_n)²] = ∞ excludes an L² bound."
+            },
+            {
+              "name": "truncations",
+              "kind": "computation",
+              "statement": "x^A between const_0 ⊓ x and const_0 ⊔ x, equal to x at a once A ≥ abs(a); so x^A → x."
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "theorem",
+          "name": "IsShiftLattice.exists_isLUB_tendsto_of_monotone",
+          "statement": "In a shift lattice with base point o, an increasing sequence of L² points with d(F_n, o) bounded has a least upper bound F in L, F is an L² point, and d(F_n, F) → 0; dually for decreasing sequences and greatest lower bounds.",
+          "hypotheses": [
+            "L a shift lattice with base point o",
+            "(F_n) monotone sequence of L² points",
+            "d(F_n, o) bounded"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Metric.lean: RealFiltration.exists_tendsto_of_monotone_or_antitone (for filtrations; the shift-lattice form is this roadmap's)"
+          },
+          "prerequisites": [
+            "roadmap:LatticeSystemsWithRealScalingAndPlaces §1.1",
+            "roadmap:LatticeSystemsWithRealScalingAndPlaces §1.2",
+            "roadmap:LatticeSystemsWithRealScalingAndPlaces §1.4",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+            "mathlib:MeasureTheory.lintegral_liminf_le",
+            "mathlib:MeasureTheory.tendsto_integral_of_dominated_convergence"
+          ],
+          "api": [
+            {
+              "name": "isSquareIntegrablePoint_of_isLUB",
+              "role": "closure",
+              "statement": "the least upper bound is an L² point"
+            }
+          ],
+          "tests": [
+            {
+              "name": "boundedness needed",
+              "kind": "non-example",
+              "statement": "ℝ with shift_s(a) = a + s: F_n = n, d(F_n, 0) = n, no upper bound."
+            },
+            {
+              "name": "bounded val not enough",
+              "kind": "non-example",
+              "statement": "P(X ≥ a) = a^(−2), a ≥ 1: min(X, n) has val 2 − 1/n < 2, d² = 1 + 2 log n → ∞; the bound in LS §2.4's lattice is the filtration of X, not an L² point."
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "kind": "theorem",
+          "name": "tendsto_filtrationDist_of_monotone",
+          "statement": "An increasing sequence in 𝔉(L) with d(x_n, const_0) bounded converges for d to x with x_a = ⨅_(b<a) ⨆_n (x_n)_b, the least left-continuous decreasing upper bound; a decreasing one converges to its levelwise meet.",
+          "hypotheses": [
+            "L a continuous rank lattice with its complete-lattice structure (base §1.3(d))",
+            "(x_n) monotone in 𝔉(L)",
+            "d(x_n, const_0) bounded"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Metric.lean: RealFiltration.exists_tendsto_of_monotone_or_antitone and the CompleteSpace instance"
+          },
+          "prerequisites": [
+            "target:3.2",
+            "roadmap:LatticeSystemsWithRealScalingAndPlaces §2.4",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+            "roadmap:ContinuousRankLatticesAndFiltrations §3.1"
+          ],
+          "api": [
+            {
+              "name": "monotone_limit_eq",
+              "role": "limit formula",
+              "statement": "x_a = ⨅_(b<a) ⨆_n (x_n)_b"
+            }
+          ],
+          "tests": [
+            {
+              "name": "left regularisation needed",
+              "kind": "non-example",
+              "statement": "const_(−1/n) ↑: levelwise join ⊤ on a < 0, ⊥ on a ≥ 0 (not left-continuous); limit const_0."
+            },
+            {
+              "name": "weighted subsets",
+              "kind": "compatibility",
+              "statement": "coordinatewise suprema of bounded increasing X^(n)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "Convolution as a meet of joins",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "theorem",
+          "name": "integral_triangleDefect_eq_squareDefect",
+          "statement": "For x, y, z ∈ 𝔉(L): (a) T(a,b) = rd(x_a, z_(a+b)) + rd(z_(a+b), y_b) − rd(x_a, y_b) ≥ 0 is integrable on ℝ² and Q(x,y;z) = M(x,x) + M(y,y) + M(z,z) + 2M(x,y) − 2M(z,x) − 2M(z,y) = ∫ T ≥ 0. (b) Q = ‖x‖² + ‖y‖² − ‖z‖² − d(x,y)² + d(z,x)² + d(z,y)². (c) Q(shift_t x, y; z) = Q(x,y;z) + 2t(m(x) + m(y) − m(z)) + t² val(⊤).",
+          "hypotheses": [
+            "L a continuous rank lattice with its complete-lattice structure (base §1.3(d))",
+            "x, y, z ∈ 𝔉(L)",
+            "(c): t real"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Metric.lean: RealFiltration.normSqAddSub, RealFiltration.tripleGap, RealFiltration.tripleGap_eq, RealFiltration.integrable_and_integral_tripleGap, RealFiltration.normSqAddSub_nonneg; src/Lib/ValuedLattice/RealFiltration/Sum.lean: RealFiltration.normSqAddSub_shift"
+          },
+          "prerequisites": [
+            "target:1.4",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.2",
+            "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+            "roadmap:ContinuousRankLatticesAndFiltrations §4.3",
+            "roadmap:ContinuousRankLatticesAndFiltrations §4.4",
+            "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+            "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2",
+            "mathlib:MeasureTheory.measurePreserving_prod_add",
+            "mathlib:MeasureTheory.measurePreserving_add_prod",
+            "mathlib:MeasureTheory.Measure.measurePreserving_swap",
+            "mathlib:MeasureTheory.integral_prod"
+          ],
+          "api": [
+            {
+              "name": "squareDefect",
+              "role": "definition",
+              "statement": "Q(x, y; z)"
+            },
+            {
+              "name": "triangleDefect_eq_levelGaps",
+              "role": "pointwise identity",
+              "statement": "T/2 = G_(x,o)(a,b) + G_(o,y)(a,b) − G_(x,y)(a,b) + G_(z,x)(a+b,a) + G_(z,y)(a+b,b) − G_(z,o)(a+b,b)"
+            },
+            {
+              "name": "squareDefect_shift",
+              "role": "shift rule",
+              "statement": "(c)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "measure algebra",
+              "kind": "compatibility",
+              "statement": "Q = E[(X + Y − Z)²]; T counts a triangle of area (X + Y − Z)²/2 per outcome."
+            },
+            {
+              "name": "weighted subsets",
+              "kind": "computation",
+              "statement": "w = (1,2,3), X = (1,0,−1), Y = (0,1,1), Z = (1,1,1): Q = 3 = ∫ T."
+            },
+            {
+              "name": "pointwise inclusion insufficient",
+              "kind": "non-example",
+              "statement": "Subspaces of K²: ℓ₁, ℓ₂, ℓ₃ satisfy ℓ₁ ⊓ ℓ₂ ≤ ℓ₃ ≤ ℓ₁ ⊔ ℓ₂, but T = 2 + 2 − 2 = 2."
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "theorem",
+          "name": "supConv_eq_iInf_sup",
+          "statement": "For x, y ∈ 𝔉(L) and real c, (x ∗ y)_c = ⨅_a (x_a ⊔ y_(c−a)); moreover (x_a ⊔ (x ∗ y)_(a+b)) ⊓ y_b ≤ (x ∗ y)_(a+b) ≤ x_a ⊔ y_b, so T vanishes at z = x ∗ y and Q(x, y; x ∗ y) = 0.",
+          "hypotheses": [
+            "L a continuous rank lattice with its complete-lattice structure (base §1.3(d))",
+            "x, y ∈ 𝔉(L)"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Sum.lean: the ConeAdd instance (meet of joins, left-continuity, bounds through 2·x, 2·y), RealFiltration.sup_inf_le_iInf_sup, RealFiltration.iInf_sup_mem_uIcc, RealFiltration.normSqAddSub_coneAdd, RealFiltration.mean_coneAdd (identification with base §7.1 is this roadmap's)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:4.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.3",
+            "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+            "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+            "roadmap:ContinuousRankLatticesAndFiltrations §7.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §7.2",
+            "roadmap:ContinuousRankLatticesAndFiltrations §8.1",
+            "roadmap:ContinuousRankLatticesAndFiltrationsPartIII §2.2"
+          ],
+          "api": [
+            {
+              "name": "strong_inclusion",
+              "role": "lattice inequality",
+              "statement": "(x_a ⊔ (x ∗ y)_(a+b)) ⊓ y_b ≤ (x ∗ y)_(a+b)"
+            },
+            {
+              "name": "triangleDefect_supConv",
+              "role": "vanishing",
+              "statement": "T_(x,y,x∗y) = 0"
+            }
+          ],
+          "tests": [
+            {
+              "name": "two lines",
+              "kind": "computation",
+              "statement": "1_ℓ₁ ∗ 1_ℓ₂ = const_1 from the meet of joins."
+            },
+            {
+              "name": "weighted subsets",
+              "kind": "computation",
+              "statement": "meet over a of {a ≤ X_i} ∪ {c − a ≤ Y_i} = {c ≤ X_i + Y_i}."
+            },
+            {
+              "name": "no regularisation",
+              "kind": "compatibility",
+              "statement": "X uniform, Y = −X: every join at c = 0 is ⊤, while base §7.1's inner joins are ⊥."
+            },
+            {
+              "name": "one line twice",
+              "kind": "non-example",
+              "statement": "1_ℓ ∗ 1_ℓ = 2·1_ℓ ≠ 1_ℓ ⊔ 1_ℓ."
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "kind": "theorem",
+          "name": "supConv_isLeast_isGreatest",
+          "statement": "For x, y ∈ 𝔉(L): (a) x_a ⊓ y_b ≤ (x ∗ y)_(a+b) ≤ x_a ⊔ y_b; (b) x ∗ y is the least z : ℝ → L with z_c = ⨅_(c′<c) z_(c′) and x_a ⊓ y_b ≤ z_(a+b), and the greatest z with z_(a+b) ≤ x_a ⊔ y_b; so the only left-continuous family with both inclusions; (c) x_a ≤ J, y_b ≤ J, a + b ≤ c ⇒ (x ∗ y)_c ≤ J; (d) for f : L → L′ preserving binary joins and u, v ∈ 𝔉(L′) with f(x_a) ≤ u_a, f(y_a) ≤ v_a: f((x ∗ y)_c) ≤ (u ∗ v)_c.",
+          "hypotheses": [
+            "L a continuous rank lattice with its complete-lattice structure (base §1.3(d))",
+            "x, y ∈ 𝔉(L)",
+            "(d): L′ continuous rank lattice, f(S ⊔ T) = f(S) ⊔ f(T)"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Sum.lean: RealFiltration.step_inf_step_le_step_coneAdd, RealFiltration.step_coneAdd_le_sup, RealFiltration.step_coneAdd_le, RealFiltration.le_coneAdd, RealFiltration.coneAdd_le, RealFiltration.eq_coneAdd_of_step_mem_uIcc, RealFiltration.map_step_coneAdd_le, RealFiltration.coneAdd_mono"
+          },
+          "prerequisites": [
+            "target:4.2",
+            "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §7.1"
+          ],
+          "api": [
+            {
+              "name": "supConv_le_of_inf_le",
+              "role": "leastness",
+              "statement": "(b) least"
+            },
+            {
+              "name": "le_supConv_of_le_sup",
+              "role": "greatest",
+              "statement": "(b) greatest"
+            },
+            {
+              "name": "map_supConv_le",
+              "role": "join-preserving maps",
+              "statement": "(d)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "monotonicity",
+              "kind": "compatibility",
+              "statement": "f = id gives base §7.2(e)."
+            },
+            {
+              "name": "joins must be preserved",
+              "kind": "non-example",
+              "statement": "Subspaces of K², f: every line ↦ ℓ₁: x = 1_ℓ₂, y = 1_ℓ₃, u = v = 1_ℓ₁: f((x∗y)_1) = K² ≰ ℓ₁ = (u∗v)_1."
+            },
+            {
+              "name": "one inclusion is not enough",
+              "kind": "non-example",
+              "statement": "x = y = const_0: const_1 satisfies only the lower inclusion, const_(−1) only the upper."
+            },
+            {
+              "name": "measure algebra",
+              "kind": "compatibility",
+              "statement": "{X ≥ a} ∩ {Y ≥ b} ⊆ {X + Y ≥ a + b} ⊆ {X ≥ a} ∪ {Y ≥ b}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "Integrated degrees of arbitrary functions",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "theorem",
+          "name": "degreeIntegral_of_finite_range",
+          "statement": "(a) For finite-step x with levels β₁ < ⋯ < β_p and values ⊤ = S₁ ≥ ⋯ ≥ S_p, ID_deg(x) converges and equals β₁ deg(⊤) + Σ_(i≥2) (β_i − β_(i−1)) deg(S_i); ID_deg(const_c) = c deg(⊤), ID_deg(1_S) = deg(S). (b) For f : L → L′ with f(⊤) = ⊤, f(⊥) = ⊥ and deg′(⊥) = 0, the integrals of ID_(deg′)(f∘z) and ID_(deg′∘f)(z) coincide. (c) ID_(c·deg) = c ID_deg (c ≠ 0) and ID_deg(t·x) = t ID_deg(x) (t > 0), convergence equivalent; ID_deg(0·x) = 0. (d) ID_deg(shift_c x) = ID_deg(x) + c deg(⊤) when ID_deg(x) converges.",
+          "hypotheses": [
+            "L a continuous rank lattice with its complete-lattice structure (base §1.3(d))",
+            "deg : L → ℝ with deg(⊥) = 0",
+            "x ∈ 𝔉(L) (finite-step in (a))",
+            "(b): L′ continuous rank lattice, f(⊤) = ⊤, f(⊥) = ⊥"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Basic.lean: RealFiltration.lovasz, lovasz_indicator, lovasz_zero, lovasz_mapLipschitz, lovasz_shift, lovasz_smul, mean_const; src/Lib/ValuedLattice/RealFiltration/Lovasz.lean: RealFiltration.lovasz_const_mul"
+          },
+          "prerequisites": [
+            "roadmap:ContinuousRankLatticesAndFiltrations Layer 8",
+            "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+            "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+            "roadmap:ContinuousRankLatticesAndFiltrations §3.4",
+            "mathlib:MeasureTheory.integral_comp_mul_left_Ioi",
+            "mathlib:integral_comp_neg_Iic"
+          ],
+          "api": [
+            {
+              "name": "degreeIntegral_const",
+              "role": "constants",
+              "statement": "ID_deg(const_c) = c deg(⊤)"
+            },
+            {
+              "name": "degreeIntegral_oneStep",
+              "role": "one-step",
+              "statement": "ID_deg(1_S) = deg(S)"
+            },
+            {
+              "name": "degreeIntegral_comp",
+              "role": "maps",
+              "statement": "ID_(deg′)(f∘z) = ID_(deg′∘f)(z)"
+            },
+            {
+              "name": "degreeIntegral_dilation",
+              "role": "dilations",
+              "statement": "ID_deg(t·x) = t ID_deg(x)"
+            },
+            {
+              "name": "degreeIntegral_shift",
+              "role": "shifts",
+              "statement": "ID_deg(shift_c x) = ID_deg(x) + c deg(⊤)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "flag in F₂²",
+              "kind": "computation",
+              "statement": "𝔽₂² for a ≤ 1, line for 1 < a ≤ 4, 0 after: ID_val = 2 + 3 = 5 = m (masses 1 at 1 and at 4)."
+            },
+            {
+              "name": "negative level, non-monotone degree",
+              "kind": "computation",
+              "statement": "deg(K²) = 1, deg(ℓ) = 2, x = K² on a ≤ −1, ℓ on (−1, 1], 0 after: −1 + 4 = 3 = 2 + 1."
+            },
+            {
+              "name": "f(⊤) = ⊤ needed",
+              "kind": "non-example",
+              "statement": "inclusion [0,1] ⊂ [0,2], x = const_1: ID_(deg∘f)(x) = 1, ∫_(a≤0) (deg(f x_a) − deg(2)) diverges."
+            },
+            {
+              "name": "shift of a one-step filtration",
+              "kind": "compatibility",
+              "statement": "(d) and (a) both give deg(S) + c deg(⊤)."
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "theorem",
+          "name": "degreeIntegral_lipschitzWith",
+          "statement": "(a) deg K-Lipschitz for rd ⇒ ID_deg(x) converges for all x ∈ 𝔉(L) and abs(ID_deg(x) − ID_deg(y)) ≤ K ∫ rd(x_a, y_a) da ≤ K val(⊤)^(1/2) d(x, y). (b) If ID_deg(x), ID_(deg′)(x) converge: additivity; and deg(⊤) = deg′(⊤), deg(x_a) ≤ deg′(x_a) ∀a ⇒ ID_deg(x) ≤ ID_(deg′)(x). (c) For finite-step x, deg ↦ ID_deg(x) is linear, depends only on deg at the values of x, and is continuous for pointwise convergence.",
+          "hypotheses": [
+            "L a continuous rank lattice with its complete-lattice structure (base §1.3(d))",
+            "deg : L → ℝ with deg(⊥) = 0",
+            "x, y ∈ 𝔉(L)",
+            "(a): deg K-Lipschitz",
+            "(c): x finite-step"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Basic.lean: RealFiltration.integrable_sub_of_lipschitzWith; src/Lib/ValuedLattice/RealFiltration/Lovasz.lean: IsFinite.integrable_sub, IsFinite.lovasz_sum, IsFinite.lovasz_add, IsFinite.lovasz_mono, IsFinite.continuous_lovasz; src/Lib/ValuedLattice/RealFiltration/Metric.lean: RealFiltration.continuous_mean"
+          },
+          "prerequisites": [
+            "target:1.3",
+            "target:5.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations Layer 8"
+          ],
+          "api": [
+            {
+              "name": "lipschitzWith_degreeIntegral",
+              "role": "continuity in x",
+              "statement": "ID_deg is K val(⊤)^(1/2)-Lipschitz on 𝔉(L)"
+            },
+            {
+              "name": "degreeIntegral_add",
+              "role": "additivity",
+              "statement": "(b)"
+            },
+            {
+              "name": "degreeIntegral_mono",
+              "role": "comparison",
+              "statement": "(b)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "mean and mixed moments",
+              "kind": "compatibility",
+              "statement": "deg = val (1-Lipschitz) gives m Lipschitz with constant val(⊤)^(1/2); deg = val(S ⊓ ·) gives M(1_S, ·)."
+            },
+            {
+              "name": "agreement at ⊤ needed",
+              "kind": "non-example",
+              "statement": "deg = 0, deg′ = 1 off ⊥, x = const_(−1): 0 > −1."
+            },
+            {
+              "name": "continuity needs finite-step",
+              "kind": "non-example",
+              "statement": "uniform X on [0,1], deg_n = n on {x_a : 0 < a < 1/n}: deg_n → 0 pointwise, ID = 1."
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "kind": "theorem",
+          "name": "degreeIntegral_sub_eq_lovaszExtension",
+          "statement": "For a finite set α, weights w > 0, L the subsets of α with val(A) = Σ_(i∈A) w_i: (a) X ↦ x^X, x^X_a = {i : a ≤ X_i}, is a bijection onto 𝔉(L), carrying coordinatewise order/min/max/+/shifts/dilations to levelwise order/⊓/⊔/∗/shift/dilation, 1_S to 1_S, with ν_(x^X, x^Y) = Σ w_i δ_(X_i, Y_i); (b) for every χ, ID_(χ−χ(∅))(x^X) is the Lovász extension of χ at X (MatroidOptimization §4.2).",
+          "hypotheses": [
+            "α a finite set",
+            "w : α → (0, ∞)",
+            "χ any function on the subsets of α"
+          ],
+          "locator": {
+            "source": "LSABC26",
+            "where": "src/Lib/ValuedLattice/RealFiltration/Basic.lean: RealFiltration.lovasz (docstring: Lovász extension or Choquet integral); statement (b) is this roadmap's"
+          },
+          "prerequisites": [
+            "target:4.2",
+            "target:5.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §1.4",
+            "roadmap:ContinuousRankLatticesAndFiltrations §3.1",
+            "roadmap:ContinuousRankLatticesAndFiltrations §3.2",
+            "roadmap:ContinuousRankLatticesAndFiltrations §3.3",
+            "roadmap:ContinuousRankLatticesAndFiltrations §4.2",
+            "roadmap:ContinuousRankLatticesAndFiltrations §5.1",
+            "roadmap:MatroidOptimization §4.2"
+          ],
+          "api": [
+            {
+              "name": "filtrationOfFun",
+              "role": "construction",
+              "statement": "X ↦ x^X"
+            },
+            {
+              "name": "filtrationOfFun_supConv",
+              "role": "convolution",
+              "statement": "x^X ∗ x^Y = x^(X+Y)"
+            },
+            {
+              "name": "filtrationDist_filtrationOfFun",
+              "role": "distance",
+              "statement": "d(x^X, x^Y)² = Σ w (X − Y)²"
+            }
+          ],
+          "tests": [
+            {
+              "name": "first Check of MatroidOptimization §4.2",
+              "kind": "compatibility",
+              "statement": "α = {1,2}, χ(∅) = χ(α) = 0, χ({i}) = 1: values 2, 0, 4 at (2,0), (1,1), (−1,3)."
+            },
+            {
+              "name": "modular degree",
+              "kind": "computation",
+              "statement": "χ = val: ID = Σ w X = m(x^X) = Lovász extension of the additive function."
+            },
+            {
+              "name": "normalisation needed",
+              "kind": "non-example",
+              "statement": "χ = 1: Lovász extension 0 = ID_0, while ∫_(a>0) 1 da diverges."
+            },
+            {
+              "name": "distance",
+              "kind": "computation",
+              "statement": "w = (1,2), X = (0,1), Y = (2,0): d² = 4 + 2 = 6."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "ContinuousRankLatticesAndFiltrations",
+      "sections": [
+        "§1.1",
+        "§1.2",
+        "§1.3",
+        "§1.4",
+        "§3.1",
+        "§3.2",
+        "§3.3",
+        "§3.4",
+        "§4.2",
+        "§4.3",
+        "§4.4",
+        "§5.1",
+        "§5.2",
+        "§5.3",
+        "§7.1",
+        "§7.2",
+        "§8.1",
+        "Layer 8"
+      ],
+      "what": "continuous rank lattices, L² filtrations and their operations, joint rank measures and moments, the distance, convolution, strict monotonicity of the mean, integrated degrees"
+    },
+    {
+      "roadmap": "ContinuousRankLatticesAndFiltrationsPartIII",
+      "sections": [
+        "§1.1",
+        "§2.1",
+        "§2.2",
+        "§2.3"
+      ],
+      "what": "the sorting inequality and its contraction bounds; rules of relative rank, the rank pseudometric and subadditivity for isotone valuations"
+    },
+    {
+      "roadmap": "LatticeSystemsWithRealScalingAndPlaces",
+      "sections": [
+        "§1.1",
+        "§1.2",
+        "§1.4",
+        "§1.5",
+        "§2.4"
+      ],
+      "what": "shift lattices, L² points, their distance and its rank bound, closure under ⊓ and ⊔, and 𝔉(L) as the L² points of a shift lattice"
+    },
+    {
+      "roadmap": "MatroidOptimization",
+      "sections": [
+        "§4.2"
+      ],
+      "what": "the Lovász extension of a set function"
+    }
+  ],
+  "consumers": [],
+  "gaps": []
+}
