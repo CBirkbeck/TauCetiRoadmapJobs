@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecoratedRadoGroups~3",
+  "head": "d1acec220caeaa5d8b5de0351ed666811f6daba3",
+  "pr": 7246,
+  "folder": "DecoratedRadoGroups",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 70 changed lines since bb2ed16. R01-R03 of the previous review are repaired (Check of 5.3 at l=2, Summary with the fibre hypothesis, Downstream consumers with the conditions of KP Thm 1.2), recomputed and checked against arXiv:2301.10342v1 (Thm 1.2, Cor 1.5, Rem 4.2, Prop 4.14); C01-C03, N01, N02 applied. Changed Lean statements (Mathlib ContinuousAlternatingMap in IsProfiniteExteriorSquare, homogeneity without letI) elaborate, sorry the only warning (20 theorems), #check compared with the README, one-tactic probe closes neither. Dependency check 0 problems, section check 0 findings, nothing changed outside the folder, title and description still accurate. Two attributions to the printed Math. Z. text (footnote 2, a clause on Rem 4.2) could not be verified: paywalled, asked as a question. One automatic lead set aside as a false positive (a roadmap declaration reported as missing from the libraries). Scope line carried from the previous report.",
+  "text": "1c8d9c26de3b0091",
+  "supplier_gaps": "add"
+ }
+}
