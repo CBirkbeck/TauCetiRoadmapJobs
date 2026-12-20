@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SkeinLasagnaModules~13",
+  "head": "4e7df65b9fe0f8ce737779fe8a28f07b7308ae1c",
+  "pr": 3777,
+  "folder": "SkeinLasagnaModules",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 1 changed lines since 42259b2: the change is `core = true` in metadata.toml (correct for math.GT four-manifold topology); README and Suggested.lean unchanged. Scope check made in full (venues read from the arXiv record and Crossref; framed KhR_N in the refereed handle papers). 17 cross-roadmap section citations reopened on main and at the open head of GlNLinkHomologyFunctoriality; dependency check 0 problems; elaboration of Suggested.lean silent (no declarations). The section check's 35 UNRESOLVED lines set aside: the cited roadmaps are on main or an open earlier supplier, absent only from the branch's tree. C01: description calls three suppliers open that are on main. N01 and one question carried from the previous review.",
+  "text": "9c2e1f7fb5d093f8",
+  "carried": {
+   "from": "4e7df65b9fe0f8ce737779fe8a28f07b7308ae1c",
+   "head": "3e1bb09e814f7d51738148d13b500f86052fee66",
+   "findings": 1,
+   "lines": 26,
+   "folders": [
+    "SkeinLasagnaModules"
+   ],
+   "corrections": true,
+   "outside": true
+  }
+ }
+}
