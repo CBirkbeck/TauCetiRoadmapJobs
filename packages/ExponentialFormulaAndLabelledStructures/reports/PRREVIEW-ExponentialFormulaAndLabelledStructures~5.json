@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExponentialFormulaAndLabelledStructures~5",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "ExponentialFormulaAndLabelledStructures",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 294 changed lines since 04537b0. The previous finding (mutual supply with SymbolicMethodAndCombinatorialClasses) and all earlier small corrections are repaired. Every added statement (1.2 relabelling, 1.3, 1.4, 2.4) recomputed on small cases; Suggested.lean elaborates with 20 sorry warnings only; dependency and section checks clean; 3 Flajolet-Sedgewick locators read at the text; Stanley EC1/EC2 and Wilf not readable here (left to the human reviewers); record against the merge base intact; one-tactic probe found one statement true by unfolding (small correction).",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
