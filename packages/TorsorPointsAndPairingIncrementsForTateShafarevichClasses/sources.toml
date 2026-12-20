@@ -8,7 +8,7 @@ title = "Finiteness of Tate–Shafarevich groups of abelian varieties over numbe
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 (not peer reviewed)"
 locator_scheme = "theorem"
-locator = "Theorem 1.1 (p. 1); Section 1.1, paragraph on inputs (p. 2); Definition 1.2 and sequence (1.1) (p. 2); Lemma 1.3 with proof (p. 3); Corollaries 1.8 and 1.10 (p. 14); Proposition 2.24 (p. 40); Theorem 7.2 (p. 128); Definition 23.1 (p. 532); Proposition 23.4 (p. 534); Theorem 29.1 (p. 595); Section 30, proofs of Theorem 1.1 and Corollary 1.8 (pp. 599-600); Corollaries 30.1 and 30.2 (p. 600); Section 30.2 and Proposition 30.3 (p. 601)"
+locator = "Theorem 1.1 (p. 1); Section 1.1, paragraph on inputs (p. 2); Definition 1.2 and sequence (1.1) (p. 2); Lemma 1.3 with proof (p. 3); Corollaries 1.8 and 1.10 (p. 14); Proposition 2.24 (p. 40); Theorem 7.2 (p. 128); Theorem 21.3 (p. 517); Definition 23.1 (p. 532); Proposition 23.4 (p. 534); Theorem 29.1 (p. 595); Section 30, proofs of Theorem 1.1 and Corollary 1.8 (pp. 599-600); Corollaries 30.1 and 30.2 (p. 600); Section 30.2 and Proposition 30.3 (p. 601)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
 fetched_at = "2026-12-20T12:27:35Z"
@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers are the running heads (no front matter). The LaTeX source build/main.tex at the same commit (same work) was read only to convert the filing's line locators; cite the PDF's numbering."
-cited_for = ["A1", "A2", "A4", "B0", "C1", "C2", "D1", "D2", "D3", "D4"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "3.1", "3.2", "Downstream consumers", "Scope and ownership", "addition to AbelianSchemesAndArithmeticModuli Layer A3", "addition to AbelianSchemesAndArithmeticModuli Layer A6", "additions to SelmerIwasawaCohomology Layer 2"]
 
 [[source]]
 id = "OAI26lib"
@@ -35,7 +35,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "Commit 25d68c0. The fetched file is ShaAV/Finiteness.lean; the other files named in the locator were read at the same commit through the same service. Context only: no statement rests on it and no declaration is taken from it; cited by declaration name and path, never by line."
-cited_for = ["B0", "D1", "D2", "D3"]
+cited_for = ["Scope and ownership"]
 
 [[source]]
 id = "OAI26CC"
@@ -53,7 +53,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "Commit 25d68c0. The fetched file is ShaAV.lean; ShaFiniteness.lean was read at the same commit through the same service. Both carry an Apache-2.0 header of The Formal Conjectures Authors with copied Mathlib attribution; cited by path and declaration only."
-cited_for = ["B3"]
+cited_for = ["2.1", "3.1"]
 
 [[source]]
 id = "OAI26ERH"
@@ -71,7 +71,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "Folder preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026 of openai/math, commit 25d68c0. Background only (record D2): cited as the statement the first manuscript says it applies."
-cited_for = ["D2"]
+cited_for = ["Downstream consumers", "Scope and ownership"]
 
 [[source]]
 id = "OAI26RHE"
@@ -89,4 +89,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math, commit 25d68c0. Background only (record D2): the arithmetic tensor product formula the first manuscript says it uses."
-cited_for = ["D2"]
+cited_for = ["Downstream consumers", "Scope and ownership"]
