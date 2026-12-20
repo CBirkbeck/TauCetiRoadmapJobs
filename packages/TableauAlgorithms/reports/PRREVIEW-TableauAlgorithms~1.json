@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TableauAlgorithms~1",
+  "head": "4610b53e822cc694b0daa10c5472ca0821b2b5fb",
+  "pr": 6060,
+  "folder": "TableauAlgorithms",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "Full review. All 14 sampled sections recomputed by brute force (all posets with at most 5 elements; words and permutations up to length 6; skew shapes with at most 6 cells; standard tableaux with at most 7 cells): no statement or Check failed. Locators read in Stanley's Promotion and evacuation (arXiv v2), EC1 (author's version) and Adin-Roichman (arXiv v2): one page number wrong (C01). EC2, Sagan, Fulton, Aigner, Knuth 1970 and the other journal articles could not be read; EC2 numbers compared second-hand with Axiom's labels. Suggested.lean elaborates with sorry as the only warning; signatures compared with the README; one-tactic probe closes nothing. Dependency check and section check: no problem. 15 cross-roadmap citations resolved at the head. Small corrections: EC1 page; PlanePartitions named as a consumer without citing this roadmap; rect/Knuth equivalence also in SchurWeyl 7.1; chain count also in DifferentialPosets 4.3. Format notes: imports of two roadmap modules; two missing docstrings and seven names absent from the README; working notes in the References.",
+  "text": "8aab29c75e5fec33",
+  "supplier_gaps": "add"
+ }
+}
