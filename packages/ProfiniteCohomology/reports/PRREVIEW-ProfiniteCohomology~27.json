@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProfiniteCohomology~27",
+  "head": "cf4f0f8983d4736b44535744c7088c1c286511e4",
+  "pr": 7247,
+  "folder": "ProfiniteCohomology",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 38 changed lines since 9bb12c3: R01 (cd_p/scd_p of a free product for a general class) and R02 (ProfiniteProPGroups as supplier) repaired, C01 and C02 repaired, C03 carried as C01 (untouched text), N01 partly repaired; 14.2 bounds, c-part sequence and new Check recomputed; four Tau Ceti declarations opened at the pin; depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; no seeded-sample section in the changed passages; NSW text not readable",
+  "text": "1c0f8f267ad32aa0",
+  "supplier_gaps": "add"
+ }
+}
