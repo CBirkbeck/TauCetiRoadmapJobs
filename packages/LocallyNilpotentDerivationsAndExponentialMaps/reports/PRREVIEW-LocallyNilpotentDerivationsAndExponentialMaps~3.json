@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyNilpotentDerivationsAndExponentialMaps~3",
+  "head": "70d706749006ca6855b9884929425b896a7b3484",
+  "pr": 7280,
+  "folder": "LocallyNilpotentDerivationsAndExponentialMaps",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 137 changed lines since 7bd4391. Previous R01 repaired: the four new Suggested.lean statements (3.1, 4.5, 4.6 twice) checked against Crachiola (Danielewski) Thm 3.1/Cor 3.2, Crachiola 2006 Thm 3.1/Cor 3.2/Lemma 3.3, Crachiola-Makar-Limanov 2005 Lemma 2.3 and Sai Krishna Lemma 2.7, by computed instances and by the one-tactic probe; Subalgebra.algebraicClosure opened at the pin; supplier citations of 1.5 and 3.2 resolved on main; elaboration 16 sorry warnings, no error; depcheck 0 problems; section check 0 findings; no change outside the pull request's folders. Two small corrections and one format note, all on untouched text.",
+  "text": "7f959ee61085246d",
+  "supplier_gaps": "add"
+ }
+}
