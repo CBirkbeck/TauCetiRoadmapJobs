@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalAnabelianGeometry~13",
+  "head": "6558f8d0b85bb1ff0d7993428a217ae579a50b6c",
+  "pr": 7228,
+  "folder": "LocalAnabelianGeometry",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 8 changed lines since feb604a: the new clause of Example 1 of Layer 6 and the new reference entry were compared with the NSW errata list on its maintainer's page (entry p. 422-423 read; agrees); previous C01 and N01 not repaired and carried, non-blocking; description omits the errata citation (C02); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 10 sorry warnings only and is identical to main's; the outside-folder hit is the fingerprint-changes record (set aside); Hoshi-Nishio Lem. 2.4 and the NSW book not readable; seeded sample lies in untouched text",
+  "text": "9ffd400925ba5289",
+  "supplier_gaps": "add"
+ }
+}
