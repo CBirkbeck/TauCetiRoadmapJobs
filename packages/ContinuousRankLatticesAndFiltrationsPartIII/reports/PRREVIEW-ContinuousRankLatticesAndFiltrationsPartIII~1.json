@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-ContinuousRankLatticesAndFiltrationsPartIII~1",
+  "head": "941929c3396bfc511549e417efdcff2a0ce4ba67",
+  "pr": 7443,
+  "folder": "ContinuousRankLatticesAndFiltrationsPartIII",
+  "date": "2026-12-20",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review: the published-mathematics test fails. Checked the two cited sources (LSABC26 README and its ValuedLattice files Basic, Closure, OuterMeasure; Loc10 Definition 3 and Lemma 4, arXiv v1, no journal) and maintainers' decision 1 against the 812 cached files of the Alpöge–Anonymous–Claude release at 91ea0fd: it carries real-valued lattices, rel, the rank distance, modularity, completeness and directed joins, but no sorting inequality, outer part, convergence class or dense extension of val-preserving maps; LSABC26 is a different repository and the decision is not stretched to it. Author match: none. No other step run; the worker's automatic checks all passed.",
+  "text": "85e122d49ec55a12",
+  "supplier_gaps": "add"
+ }
+}
