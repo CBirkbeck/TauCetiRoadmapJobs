@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AdelicUnitaryGroupsAndAlgebraicModularForms~26",
+  "head": "c2639dac4b960567624d96b76b3ceb3c05efe2ea",
+  "pr": 7292,
+  "folder": "ShortGRH/AdelicUnitaryGroupsAndAlgebraicModularForms",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 64 changed lines since ead5979. Read the five changed passages (1.1 route, 1.4 route and needs, 6.1 definition and needs, 6.3 route and needs, results list) against the seven supplier sections they cite, all found and stating what is used; sampled targets 6.3, 8.4, 8.6 fall in changed or affected text. One P2: the sentence of 6.1 on vectors of character chi is false for a character with non-open kernel and leaves the smoothness of forms of level (K, chi) open. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning, automatic checks all pass.",
+  "text": "3f70c3e6effb421f",
+  "supplier_gaps": "add"
+ }
+}
