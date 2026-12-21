@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPackets~2",
+  "head": "4300cfd8d9ac1acd93320de1b27af7f00bd55f58",
+  "pr": 7656,
+  "folder": "PressureLawsAndTaggedPackets",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full roadmap read; all 15 seeded source sections compared; prior R01 repaired, C01 partly repaired, C02/N01 repaired. Numerical and boundary checks, supplier and overlap audit, direct Lean elaboration, 41 signature probes and eight rfl/simp probes. Worker automatic checks all passed; dependency and section checks independently rerun and passed. External source library not rebuilt.",
+  "text": "8942aab7806eca1e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4300cfd8d9ac1acd93320de1b27af7f00bd55f58",
+   "head": "4300cfd8d9ac1acd93320de1b27af7f00bd55f58",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01 (comment-7914864269): The generated merge-order block must include RankAndOrderOfVanishing (#7620) before #7656 and correct its claim of no other author’s open dependency; this block is generated ",
+    "where": "generated pull-request merge-order block",
+    "raised": "PRREVIEW-PressureLawsAndTaggedPackets~2"
+   }
+  ]
+ }
+}
