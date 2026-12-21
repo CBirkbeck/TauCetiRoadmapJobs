@@ -1,8 +1,6 @@
 module
 
-public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
-public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import TauCeti.Algebra.Order.AsymptoticSpectrum.Spectrum
 public import TauCeti.Geometry.Euclidean.IntegralGeometry.IntrinsicVolume
 public import TauCeti.LinearAlgebra.CoordTensor.Basic
@@ -38,8 +36,6 @@ Stated here:
   `not_hasExactResolutionMod`);
 * on a convex set of a real inner product space, the shared-bit price of every price system is the
   first intrinsic volume (README 5.2, `PriceSystem.sharedBitPrice_eq_firstIntrinsicVolume`);
-* the planar form `(P′)_p` over the algebraic closure of `𝔽_p` (README 6.3,
-  `exists_spectralPoint_scale_mul_logb_eq_dist`);
 * over every field: a geometric price (README 6.4(b), `exists_isGeometricPrice`), a price system on
   the plane with Euclidean wires and shared-bit price `V₁` (README 6.4(c),
   `exists_priceSystem_sharedBitPrice_eq`), Euclidean spectral points on finite planar sets (README
@@ -56,7 +52,9 @@ SpectralPointsOfPlacedTensors 1.1 (an encoding of products of index sets through
 its planar dual-test price (its 8.4(d)) out of its Lean file for the same reason. The other four planar
 forms hold by 6.3 and 6.4 and are stated through them: `(P)_p`, `(S)_p` and `(N)_p` are
 `exists_isGeometricPrice`, `exists_priceSystem_sharedBitPrice_eq` and `not_hasCheapResolutions` at
-the algebraic closure of `𝔽_p` and at `𝔽_p`, and `(P′)_p` is stated; so their equivalence is not
+the algebraic closure of `𝔽_p` and at `𝔽_p`, and `(P′)_p` is
+`exists_spectralPoint_firstIntrinsicVolume_mul_logb_eq_dist` at the algebraic closure of `𝔽_p`, with
+`a = V₁(S)`, which is positive as `V₁(S) ≥ diam S > 0`; so neither they nor their equivalence is
 restated. README 6.2 is the characteristic-`p` case of 6.4, and 6.4(e) follows from 6.4(d) at the
 corners of a unit square; neither is restated. The reading of a price system as a local price for
 the trivial absolute value, used in README 1.4 and 5.1, is ArithmeticTensorPrices 9.4 and is not
@@ -330,17 +328,6 @@ end SharedBit
 
 /-! ## Layer 6: The planar forms -/
 
-/-- README 6.3, the planar form `(P′)_p`: for every prime `p` and every finite set `S` of at least
-two points of the plane, there are a spectral point `F` on `S` over the algebraic closure of `𝔽_p`
-and a real `a > 0` with `a · log₂ F(E_xy(2)) = ‖x - y‖` for all distinct `x, y ∈ S`. -/
-theorem exists_spectralPoint_scale_mul_logb_eq_dist (p : ℕ) [Fact p.Prime]
-    (S : Finset (EuclideanSpace ℝ (Fin 2))) (hS : 2 ≤ S.card) :
-    ∃ F ∈ asymptoticSpectrum
-        (CoordTensor.restrictLE : CoordTensor (AlgebraicClosure (ZMod p)) S → _ → Prop),
-      ∃ a : ℝ, 0 < a ∧ ∀ x y : S, x ≠ y →
-        a * Real.logb 2 (F (label {x, y} 2)) = dist (x : EuclideanSpace ℝ (Fin 2)) y := by
-  sorry
-
 section EveryField
 
 variable (K : Type*) [Field K]
@@ -351,9 +338,10 @@ theorem exists_isGeometricPrice [DecidableEq K] :
       IsGeometricPrice H := by
   sorry
 
-/-- README 6.4(c), first clause: over every field `K` there is a price system on the plane whose
-wire pseudometric is the Euclidean distance (built into `PriceSystem`) and whose shared-bit price
-is the first intrinsic volume `V₁`. -/
+/-- README 6.4(c), for one price system: over every field `K` there is a price system on the plane
+whose wire pseudometric is the Euclidean distance (built into `PriceSystem`), and its shared-bit
+price is the first intrinsic volume `V₁`, by the second clause of 6.4(c) (README 5.2 with
+`C = ℝ²`). -/
 theorem exists_priceSystem_sharedBitPrice_eq :
     ∃ H : PriceSystem K (EuclideanSpace ℝ (Fin 2)),
       ∀ S, H.sharedBitPrice S = firstIntrinsicVolume S := by

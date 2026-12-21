@@ -2,7 +2,7 @@
 
 Let K be a field and H a price system on a pseudometric space (X, d) over K (SpectralPointsOfPlacedTensors 5.1), with shared-bit price δ. Then δ is a width function on X with δ({a, b}) = d(a, b) for a ≠ b, and the function F equal to H on nonzero placed tensors over K with sites in X and to −∞ at zero tensors is a local price for the trivial absolute value of K at the width δ. This is the converse of 9.3(b): applied to F, 9.3(b) returns H, since d_δ(a, b) = δ({a, b}) = d(a, b).
 
-*Needs:* 8.1–8.4; SpectralPointsOfPlacedTensors §§1.3, 1.4, 4.1, 4.2 and 5.1.
+*Needs:* 8.1–8.4, 9.3; SpectralPointsOfPlacedTensors §§1.3, 1.4, 4.1, 4.2 and 5.1.
 
 Route:
 
