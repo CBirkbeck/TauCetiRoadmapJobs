@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArithmeticTensorProductFormula"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "Definition 3.4 (p. 114); Theorem 3.5 (p. 114, the name of the family); Theorem 3.27 (p. 125, context only); Definitions 3.55 and 3.56 (p. 177), 3.57 (p. 178), 3.60 (p. 181), 3.61 (p. 182) with the paragraph 'Mask comparison'; Section 3.10 (p. 301) with Definition 3.149 and Lemma 3.150 (p. 302), Definition 3.151 and Lemma 3.152 with (3.26) (p. 304); Section 3.11 with Definition 3.153 and Proposition 3.154 (p. 305)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-21T07:56:52Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. 988 pages; the printed page number in each running head equals the page position (checked at pp. 114, 302, 304). The filing cites build/main.tex by line; this manifest cites only the PDF's printed numbers. Same file (same sha256) as the key OAI26RHE of PressureLawsAndTaggedPackets."
+cited_for = ["T1", "T2", "T3", "T4", "T5", "T7", "T9", "T11", "T13"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/HeckeWeil/T (Defs, WidthAPI, ScoreAPI, GetsAPI, VolAPI, FeeAPI and the instances Width/Hub, Scored, Comparison, Volume, Volume/Partition); HeckeWeil/Prism (Therm, Kernel, KernelAPI, Feature, FeatureAPI, Mask, MaskAPI, Wire, and the folders PL, Pupil, Sale, Mask, Shot, Root, Wire); ExtendedRiemannHypothesis/Price (Defs, View); Transcendence/Tensor/Layout.lean; Transcendence/TensorRate/Width.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/HeckeWeil/T/Defs.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/HeckeWeil/T/Defs.lean"
+fetched_at = "2026-12-21T07:57:36Z"
+sha256 = "6ccf163782d6020a165353eac3fe73f26d990586cd79d8c7e6db1220282b4e34"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Commit 25d68c0. The fetched file is HeckeWeil/T/Defs.lean (width, Tariff, Price, ExactPrice). HeckeWeil/Prism/Wire.lean (class WireAPI, field vol_sub_call) and HeckeWeil/T/VolAPI.lean (VolRules, VolAPI, StripAPI) were read at the same commit through the same service. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13"]
