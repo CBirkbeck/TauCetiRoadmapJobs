@@ -22,7 +22,7 @@ version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0), the pub
 [[source]]
 id = "OAI26lib"
 locator_scheme = "section"
-locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD at commit 25d68c0: RankTests/Approx.lean, Theorem.lean, MatrixTuples (Base, Gate, Lift, Border, Pack), Rectangles (Market, Strip, Shear, Recipe), Decoding (Gang, Letters, Grid, Numbers, Tester), Compression (Observe, Cut, Link, Tensor, Algebra, Correct, Charged, Bounds, Program, Proof); SpectralPrices/Spec.lean; FrobeniusGraphDetection/Test.lean; consumer files Assembly/TateSurface.lean, BoundedGerbeExponent/Block.lean and UniformBound.lean; cited by file and declaration name"
+locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD at commit 25d68c0: RankTests/Approx.lean, Theorem.lean, MatrixTuples (Base, Gate, Lift, Border, Pack), Rectangles (Market, Strip, Shear, Recipe), Decoding (Gang, Letters, Grid, Numbers, Tester), Compression (Observe, Cut, Link, Tensor, Algebra, Correct, Charged, Bounds, Program, Proof); SpectralPrices/Spec.lean; FrobeniusGraphDetection/Test.lean; consumer files Assembly/TateSurface.lean, BoundedGerbeExponent/Block.lean and UniformBound.lean; and, outside that folder, lean/OAI/NumberTheory/Transcendence/Tensor/Layout.lean (Layout); cited by file and declaration name"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Theorem.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Theorem.lean"
 fetched_at = "2026-12-20T22:54:14Z"

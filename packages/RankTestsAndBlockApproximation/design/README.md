@@ -7,7 +7,7 @@ The headline theorems:
 - *Normal form.* Every tuple approximable over a repertoire with error e has a direct sum of finitely many copies at finite depth in the closure under lines of the tuples e-near a direct sum of templates. Take a property of letters that holds for small-rank perturbations of retracts of copies of one tuple of dimension at most three times the repertoire size, and that passes from punctured lines to their centres. It holds for a direct sum of finitely many copies of every family of approximable letters.
 - *Recipe exclusion.* Let k be an infinite field carrying a price system on the Euclidean plane, G a finite abelian group with log₂|G| ≥ 1000 and S a nonempty finite set. Take a product of ℓ stages Σ_j M(i, j) ⊗ T(i, j), with M(i, j) acting on S × G and T(i, j) on G. Suppose the letters M are approximable with error δ over a repertoire of size w ≥ 1, where 3w ≤ |G|^(1/1000) and ℓδ ≤ 2^(−2000). Composed with any R ⊗ 1, the product differs from the shear of G, extended by the identity on S, by a matrix of rank more than 2^(−2000)·|S|·|G|². This holds over every field of characteristic 0.
 - *Testers.* Over a field with the recipe exclusion, fix 0 ≤ α < 1, D, K and r. For large primes n, consider a program reading each cell of r rows of n² integers once, with at most n^D workspace states and letters light at (K, n). It cannot have rank fraction at least 1 − n^(−10) on arrays with zero row sums and at most α on arrays whose rows sum to fixed multiples of one integer d with 0 < |d| < 2^n.
-- *Detectors.* If the recipe exclusion holds over an algebraic closure of k, then for every detector test over a finite-dimensional commutative k-algebra and every gap δ > 0, no detector works at arbitrarily large n.
+- *Detectors.* If the recipe exclusion holds over an algebraic closure of k, then for every detector test over a finite-dimensional commutative k-algebra, every gap δ > 0, every exponent K₀ bounding the vault and the lightness of the letters, and every n₀, there is n ≥ n₀ at which no detector works.
 
 SpectralPointsOfPlacedTensors supplies placed tensors, price systems and their laws, through which a matrix whose rows and columns sit at points of the plane receives a cost. ArithmeticTensorPricesPartII supplies a price system on the Euclidean plane over every field of characteristic 0. Mathlib and Tau Ceti supply matrix ranks, Kronecker products, multilinear maps and tensor powers.
 
@@ -73,7 +73,7 @@ Locator: OAI26lib, Approx.lean (Tuple.Near, Tuple.Near.of_iso) and MatrixTuples/
 
 - *Negative error.* A tuple of positive dimension is δ-near another only for δ ≥ 0, since dim S ≤ dim V_t.
 - *Large error.* For δ ≥ 1 any two tuples of equal dimension are δ-near, with S = 0. So nearness says something only for δ < 1.
-- *A non-invariant subspace.* On one letter, let J_m (m ≥ 2) be the nilpotent Jordan block with J_m e_i = e_(i+1) for i < m and J_m e_m = 0. J_m is (1/m)-near J_(m−1) ⊕ J_1, through the identity and the span of all basis vectors except e_(m−1). The two operators agree on that span, which J_m does not preserve (it sends e_(m−2) to e_(m−1)). The span has dimension m − 1, and m ≤ (m − 1) + m·(1/m).
+- *A non-invariant subspace.* On one letter, let J_m (m ≥ 2) be the nilpotent Jordan block with J_m e_i = e_(i+1) for i < m and J_m e_m = 0. J_m is (1/m)-near J_(m−1) ⊕ J_1, through the identity and the span of all basis vectors except e_(m−1). The two operators agree on that span, which has dimension m − 1, and m ≤ (m − 1) + m·(1/m). For m ≥ 3, J_m does not preserve the span: it sends e_(m−2) to e_(m−1). For m = 2 the span is the line through e_2, which J_2 sends to 0, so there it is invariant.
 
 ### 1.3 Approximability over a repertoire
 
@@ -122,7 +122,7 @@ Prove, over a field, for a finite family (A_s)_(s ∈ S) of matrices with finite
 - rank of the Kronecker product Π_s A_s (Tau Ceti `Matrix.kroneckerPi`) = Π_s rank A_s;
 - for matrices A_s of one format, rank of the block-diagonal matrix of the A_s (Mathlib `Matrix.blockDiagonal`) = Σ_s rank A_s.
 
-In particular rank(A ⊗ B) = rank A·rank B, and rank(A ⊗ B) ≤ rank A·#Y when B has Y as its column set. This statement belongs with AsymptoticSpectra Layer 3, beside §3.2, whose route proves the two-matrix cases; it is stated here in that generality.
+In particular rank(A ⊗ B) = rank A·rank B, and rank(A ⊗ B) ≤ rank A·#Y when B has Y as its column set. It is stated here because no roadmap and neither library states it for families: AsymptoticSpectra proves only the two-matrix cases, as lemmas inside the route of its §3.2 on flattening ranks of tensors, while 2.3 and 6.3 need the Kronecker products and block sums of finite families.
 
 Route: write A_s = L_s·R_s through [rank A_s] (Tau Ceti `Matrix.exists_eq_mul_fin_rank`). L_s has a left inverse and R_s a right inverse, as their ranks equal their inner dimension. By Tau Ceti `Matrix.kroneckerPi_mul` the Kronecker product of the A_s factors through the product of the [rank A_s], which bounds its rank by Π_s rank A_s. The products of the one-sided inverses sandwich it to the identity of that size (Tau Ceti `Matrix.kroneckerPi_one`), which bounds the rank from below (Tau Ceti `Matrix.rank_le_iff_exists_mul_mul_eq`). The range of a block-diagonal matrix is the product of the ranges of its blocks, as in Tau Ceti `Matrix.rank_fromBlocks_zero₁₂_zero₂₁` for two blocks.
 
@@ -248,25 +248,25 @@ Approximability is defined by rules that are hard to use directly against a clos
 
 ### 3.1 Line degenerations of extensions
 
-Define, for a quiver Q (a set of vertices, and a set of arrows each with a source and a target), a representation of Q over k as a vector space at each vertex and a linear map along each arrow; for finite Q these are the representations of QuiverRepresentations §1.1. For representations U and V and a family c of linear maps c_α : V_(s(α)) → U_(t(α)), one for each arrow α : s(α) → t(α), let E_c be the representation with spaces U_i × V_i and arrow maps (u, v) ↦ (U_α(u) + c_α(v), V_α(v)).
+For a quiver Q (a set of vertices, and a set of arrows each with a source and a target), a representation of Q over k is a vector space at each vertex and a linear map along each arrow (Tau Ceti `TauCeti.QuiverRep`, with no finiteness); for finite Q these are the representations of QuiverRepresentations §1.1. For representations U and V and a family c of linear maps c_α : V_(s(α)) → U_(t(α)), one for each arrow α : s(α) → t(α), the *arrow extension* E_c is the representation with spaces U_i × V_i and arrow maps (u, v) ↦ (U_α(u) + c_α(v), V_α(v)) (Tau Ceti `TauCeti.QuiverRep.arrowExtension`, whose first argument is the quotient V and second the subrepresentation U). Its inclusion of U and projection onto V form a short exact sequence (Tau Ceti `TauCeti.QuiverRep.arrowExtensionComplex_shortExact`), and every short exact sequence 0 → U → E → V → 0 of representations is isomorphic to some E_c by an isomorphism that is the identity on U and induces the identity on V (Tau Ceti `TauCeti.QuiverRep.exists_arrowExtension_iso_fixing_ends`).
 
 Prove:
 
 - (a) E_(x·c) ≅ E_c for every nonzero x ∈ k, through (u, v) ↦ (x·u, v);
 - (b) E_0 = U × V;
-- (c) every short exact sequence 0 → U → E → V → 0 of representations is isomorphic to some E_c, by an isomorphism that is the identity on U and induces the identity on V.
+- (c) *For tuples.* For tuples on Λ, the representations of the quiver with one vertex and one loop per letter (1.1): for every short exact sequence t → u → v there are endomorphisms d(a) of V_t × V_v such that the tuple t × v with operators op(a) + x·d(a) is isomorphic to u for every x ≠ 0.
 
-This statement belongs with QuiverRepresentations Layer 4, beside §4.1, which classifies these extensions by Ext¹; it is stated here in that generality. For tuples on Λ, the representations of the quiver with one vertex and one loop per letter, it reads: for every short exact sequence t → u → v there are endomorphisms d(a) of V_t × V_v such that the tuple t × v with operators op(a) + x·d(a) is isomorphic to u for every x ≠ 0.
+The isomorphism of (a) does not fix U, so it is not an instance of the classification above. Together, (a)–(c) put u on a punctured line whose centre is t × v, which the line closure of 3.2 uses.
 
-Route: (c) choose, at each vertex, a linear section of E_i → V_i (Mathlib `LinearMap.exists_rightInverse_of_surjective`, every vector space being projective). The arrow maps of E in the decomposition U_i × V_i are upper triangular, with diagonal U_α and V_α and corner c_α. (a) and (b) are direct computations.
+Route: (a) both E_(x·c)(α) ∘ φ and φ ∘ E_c(α), for φ(u, v) = (x·u, v), send (u, v) to (x·U_α(u) + x·c_α(v), V_α(v)), and φ is invertible as x ≠ 0. (b) with c = 0 the arrow maps are U_α × V_α; the pinned section `TauCeti.QuiverRep.arrowExtensionSection` splits the sequence of E_0. (c) a short exact sequence of tuples is one of representations of the one-vertex quiver, exactness being checked at the vertex. The classification gives c with u ≅ E_c; put d(a)(w, z) = (c_a(z), 0), so that op(a) + x·d(a) is E_(x·c)(a), and apply (a).
 
 Locator: OAI26lib, MatrixTuples/Border.lean (Border.split), for tuples.
 
-*Needs:* Mathlib `LinearMap.exists_rightInverse_of_surjective`.
+*Needs:* 1.1; Tau Ceti `TauCeti.QuiverRep`, `TauCeti.QuiverRep.arrowExtension`, `TauCeti.QuiverRep.arrowExtensionComplex_shortExact`, `TauCeti.QuiverRep.arrowExtensionSection`, `TauCeti.QuiverRep.exists_arrowExtension_iso_fixing_ends`.
 
 **Checks.**
 
-- On one loop, with U = V = k with the zero operator and c = 1, E_c is J_2 (1.2), E_0 is the zero operator on k², and E_x ≅ J_2 for every x ≠ 0.
+- On one loop, with U = V = k with the zero operator and c = 1, E_c is J_2 (1.2) in the basis (0, 1), (1, 0), E_0 is the zero operator on k², and E_x ≅ J_2 for every x ≠ 0.
 - *Non-example.* The line does not stay in one isomorphism class at x = 0. J_2 has rank 1 and E_0 rank 0, so (a) cannot be extended to x = 0.
 
 ### 3.2 Depth and stability
@@ -345,7 +345,7 @@ The Jordan block J_2 and the zero operator on k²; rounding multiplicities of on
 
 ### Dependencies
 
-3.1 uses Mathlib's sections of surjections. 3.2 uses 1.1–1.3 and 3.1. 3.3 uses 1.1–1.3 and 3.2. 3.4 uses 1.1, 1.2, 3.2 and Mathlib's rank–nullity. 3.5 uses 3.2 and 3.4.
+3.1 uses 1.1 and Tau Ceti's arrow extensions of quiver representations with their classification. 3.2 uses 1.1–1.3 and 3.1. 3.3 uses 1.1–1.3 and 3.2. 3.4 uses 1.1, 1.2, 3.2 and Mathlib's rank–nullity. 3.5 uses 3.2 and 3.4.
 
 ## Layer 4: Costs of matrices under a price system
 
@@ -372,7 +372,7 @@ Define, for a pseudometric space P: a *layout* L of a finite set X in P is a fin
 
 Prove: cost(A; L → M) ≥ 0, with equality when A = 0, since price systems vanish at zero tensors and prices are nonnegative on nonzero tensors.
 
-Locator: OAI26lib, Rectangles/Market.lean (price, mat, cost, leg, pair) with RankTests' Layout, which records which coordinates sit at each site.
+Locator: OAI26lib, Rectangles/Market.lean (price, mat, cost, leg, pair) with the library's Layout (lean/OAI/NumberTheory/Transcendence/Tensor/Layout.lean), which records which coordinates sit at each site.
 
 *Needs:* SpectralPointsOfPlacedTensors §§1.3, 4.1 and 5.1.
 
@@ -471,7 +471,7 @@ Routes:
 
 Locator: OAI26lib, Rectangles/Strip.lean (Strip.zero, Strip.add, Strip.route, Strip.small, Strip.low, Strip.repair, amplify, alice, Strip.amplify_iff, Strip.alice_free, Strip.pre, Strip.squeeze).
 
-*Needs:* 4.3, 5.1; Tau Ceti `Matrix.exists_eq_mul_fin_rank`.
+*Needs:* 4.1, 4.3, 5.1; Tau Ceti `Matrix.exists_eq_mul_fin_rank`.
 
 **Checks.**
 
@@ -527,7 +527,7 @@ The identity carried along a strip; the three strips of 5.4; the shear of ℤ/2 
 
 ### Dependencies
 
-5.1 uses 4.1 and 4.2. 5.2 uses 4.3, 5.1 and Tau Ceti's rank factorisation. 5.3 uses 4.3. 5.4 uses 4.3, 5.1 and 5.3.
+5.1 uses 4.1 and 4.2. 5.2 uses 4.1, 4.3, 5.1 and Tau Ceti's rank factorisation. 5.3 uses 4.3. 5.4 uses 4.3, 5.1 and 5.3.
 
 ## Layer 6: Recipes and messages
 
@@ -552,7 +552,7 @@ Route of (d):
 
 Locator: OAI26lib, Rectangles/Recipe.lean (stage, recipe, recipe_repeat, recipe_near, recipe_polynomial, recipe_packed, recipe_app).
 
-*Needs:* 1.1, 1.3, 3.3, 3.4, 3.5, 4.4, 5.2.
+*Needs:* 1.1, 1.3, 3.3, 3.4, 3.5, 4.4, 5.1, 5.2.
 
 **Checks.**
 
@@ -568,7 +568,7 @@ Prove:
 
 - (a) If k is infinite and carries a price system on ℝ² (Euc(k), 4.1), the recipe exclusion holds over k.
 - (b) If K is an extension field of k and the recipe exclusion holds over K, it holds over k.
-- (c) The recipe exclusion holds over every field of characteristic 0. It holds over every field k such that some infinite extension field K of k satisfies Euc(K), for instance K = k(X).
+- (c) The recipe exclusion holds over every field of characteristic 0. It holds over every field k such that some infinite extension field K of k satisfies Euc(K), for instance K = k(X) when that field satisfies Euc.
 
 Routes:
 
@@ -578,7 +578,7 @@ Routes:
 
 Locator: OAI26lib, Rectangles/Recipe.lean (impossible), which proves (a) under the class Prices.Existence for fields of prime characteristic and groups of exponent 2. (b) and (c) are not in the library.
 
-*Needs:* 1.6, 5.2, 5.4, 6.1; ArithmeticTensorPricesPartII §9.3(b); Tau Ceti `Matrix.rank_map`.
+*Needs:* 1.6, 4.1, 5.2, 5.3, 5.4, 6.1; ArithmeticTensorPricesPartII §9.3(b); Tau Ceti `Matrix.rank_map`.
 
 **Checks.**
 
@@ -600,7 +600,7 @@ Route:
 
 Locator: OAI26lib, Decoding/Letters.lean (correct, reads, Gets, Gets.one, Gets.mul, Gets.byStage, tr, shift, message, mux, app_mux, gather, gather_recipe, gather_tr, no_letters), there for fields of prime characteristic under Prices.Existence, with J of exponent 2.
 
-*Needs:* 1.3, 1.5, 6.1, 6.2; Mathlib `Matrix.rank_add_rank_le_card_of_mul_eq_zero`, `Matrix.blockDiagonal`; Tau Ceti `Matrix.rank_le_iff_exists_mul_mul_eq`, `Matrix.rank_add_le`.
+*Needs:* 1.3, 1.5, 5.3, 6.1, 6.2; Mathlib `Matrix.rank_add_rank_le_card_of_mul_eq_zero`, `Matrix.blockDiagonal`; Tau Ceti `Matrix.rank_le_iff_exists_mul_mul_eq`, `Matrix.rank_add_le`.
 
 **Checks.**
 
@@ -614,7 +614,7 @@ The shear as a one-stage recipe; perfect readers; block-diagonal letters indexed
 
 ### Dependencies
 
-6.1 uses 1.1, 1.3, 3.3, 3.4, 3.5, 4.4 and 5.2. 6.2 uses 1.6, 5.2, 5.4, 6.1, ArithmeticTensorPricesPartII §9.3(b) and Tau Ceti `Matrix.rank_map`. 6.3 uses 1.3, 1.5, 6.1, 6.2 and the rank lemmas of Mathlib and Tau Ceti.
+6.1 uses 1.1, 1.3, 3.3, 3.4, 3.5, 4.4, 5.1 and 5.2. 6.2 uses 1.6, 4.1, 5.2, 5.3, 5.4, 6.1, ArithmeticTensorPricesPartII §9.3(b) and Tau Ceti `Matrix.rank_map`. 6.3 uses 1.3, 1.5, 5.3, 6.1, 6.2 and the rank lemmas of Mathlib and Tau Ceti.
 
 ## Layer 7: Testers on the book of an affine plane
 
@@ -708,7 +708,7 @@ A detector is a family of transition matrices over a corner algebra, read affine
 
 ### 8.1 Slots and detector tests
 
-Define, for a commutative k-algebra C and a finite set ι: a *slot* is a triple of k-subspaces H, V and H⁺ of C^ι. The tags are full, H, V and H⁺; the space of a slot at a tag is C^ι for full and the named subspace otherwise. Fix q ≥ 0 and Pos = {0, …, q}. A *detector test* D over C consists of finite sets Row, Col and Term, a tag tag(j, i) for each column j and position i, and coefficients coeff(r, j, t, i) ∈ C. For slots S_i on ι (i ∈ Pos), output_D(S) is the k-span, in the space of maps Row → ⊗_(i ∈ Pos) C^ι (tensor product over k, Mathlib `PiTensorProduct`), of the vectors r ↦ Σ_(t ∈ Term) ⊗_i coeff(r, j, t, i)·v_i, over all columns j and all families v with v_i in the space of S_i at tag(j, i). rank_D(S) is its dimension, and score_D(S) = rank_D(S)/(#ι)^(q+1).
+Define, for a commutative k-algebra C, finite-dimensional over k, and a finite set ι: a *slot* is a triple of k-subspaces H, V and H⁺ of C^ι. The tags are full, H, V and H⁺; the space of a slot at a tag is C^ι for full and the named subspace otherwise. Fix q ≥ 0 and Pos = {0, …, q}. A *detector test* D over C consists of finite sets Row, Col and Term, a tag tag(j, i) for each column j and position i, and coefficients coeff(r, j, t, i) ∈ C. For slots S_i on ι (i ∈ Pos), output_D(S) is the k-span, in the space of maps Row → ⊗_(i ∈ Pos) C^ι (tensor product over k, Mathlib `PiTensorProduct`), of the vectors r ↦ Σ_(t ∈ Term) ⊗_i coeff(r, j, t, i)·v_i, over all columns j and all families v with v_i in the space of S_i at tag(j, i). rank_D(S) is its dimension, and score_D(S) = rank_D(S)/(#ι)^(q+1).
 
 Locator: OAI26lib, FrobeniusGraphDetection/Test.lean (Pos, Slot, Tag, Slot.space, Test, Test.run, Test.output, Test.rank, Test.score).
 
@@ -721,7 +721,7 @@ Locator: OAI26lib, FrobeniusGraphDetection/Test.lean (Pos, Slot, Tag, Slot.space
 
 ### 8.2 Vaults, words and working detectors
 
-Define, for a commutative k-algebra C, a commutative k-algebra R and a finite set I: a *vault* consists of a k-algebra map act : C → R, a k-linear isomorphism chart : R → C^I, a slot vac on I, k-subspaces N and N⁺ of R, and an element e of R. It is *good at n* if:
+Define, for a commutative k-algebra C, finite-dimensional over k as in 8.1, a commutative k-algebra R and a finite set I: a *vault* consists of a k-algebra map act : C → R, a k-linear isomorphism chart : R → C^I, a slot vac on I, k-subspaces N and N⁺ of R, and an element e of R. It is *good at n* if:
 
 - chart(act(c)·x) = c·chart(x) for all c and x;
 - e² = e, and e·x = 0 implies x = 0 for x ∈ N and for x ∈ N⁺;
@@ -794,7 +794,7 @@ Prove: let k be algebraically closed, A and Z′ commutative k-algebras, M a fin
 For such a *cut* (a, β), a finite set B′ and a k-linear map t of M^(B′), let Ω = β ∘ Δ ∘ t ∘ a, applied in each coordinate, on (k^h)^(B′). Then:
 
 - (iv) *Kernel bound.* Suppose σ is injective on X, and for every x ∈ X^(B′) there is y ∈ Y^(B′) with σ(x) and σ(y) linked over Z′, and Δ(t(x)) and Δ(y) linked over A. Then dim ker Ω ≤ #B′·max(0, dim Y − dim X).
-- (v) *Range bound.* If J is a subspace of a k-space U and φ : U → N^(B′) is k-linear with Δ(t(x)) ∈ φ(J) for every x ∈ X^(B′), then rank Ω ≤ dim J.
+- (v) *Range bound.* If J is a finite-dimensional subspace of a k-space U and φ : U → N^(B′) is k-linear with Δ(t(x)) ∈ φ(J) for every x ∈ X^(B′), then rank Ω ≤ dim J.
 - (vi) *Linkage by invertible matrices.* If y = T·x for an invertible matrix T on B′ over A, acting on families in an A-module, then x and y are linked over A. The same holds over the ring of functions Col → A, coordinatewise, for a family of invertible matrices.
 
 Route: (i) is 8.4 with I = Δ(Y) and n = h. (ii): 8.4 gives p seeing σ(Y ∩ ker Δ) with dim(Y ∩ ker Δ) = dim Y − h coordinates (Mathlib `LinearMap.finrank_range_add_finrank_ker`). On X, the kernel of p ∘ σ has dimension at least dim X − dim Y + h, so k^h embeds into (that kernel) × k^(max(0, dim Y − dim X)). a is the first component and bounds (iii) by the second. (iv): for w in ker Ω, put x = a(w), with y as given. β(Δ(t(x))) = 0 and Δ(y) ∈ Δ(Y), so linkage and (i) give Δ(t(x)) = 0 and Δ(y) = 0. Then σ(y) ∈ σ(Y ∩ ker Δ), linked with σ(x), on which p vanishes, so (ii) gives σ(x) = 0, and injectivity gives a(w) = x = 0. By (iii), ker Ω embeds in (k^(max(0, dim Y − dim X)))^(B′). (v): the image of Ω lies in the image of J under the coordinatewise map β ∘ φ. (vi): the inverse matrix writes x back in terms of y.
@@ -862,7 +862,7 @@ Routes:
 
 Locator: OAI26lib, Compression/Proof.lean (impossible, obstruction) and Theorem.lean (the class Theorem), there for algebraically closed fields of prime characteristic under Prices.Existence.
 
-*Needs:* 6.2, 7.2, 7.3, 8.2, 8.3, 8.5, 8.6; Mathlib `Nat.exists_infinite_primes`, `AlgebraicClosure`.
+*Needs:* 4.1, 6.2, 7.2, 7.3, 8.2, 8.3, 8.5, 8.6; Mathlib `Nat.exists_infinite_primes`, `AlgebraicClosure`.
 
 **Checks.**
 
@@ -876,21 +876,21 @@ The full and the empty detector test; vaults with e = 1; constant words; the obs
 
 ### Dependencies
 
-8.1 uses Mathlib's tensor powers. 8.2 uses 1.7, 8.1 and the Tau Ceti Kronecker product of families. 8.3 uses 1.6, 1.7, 8.1, 8.2 and Mathlib's base change. 8.4 uses Mathlib's simple modules over commutative algebras. 8.5 uses 8.4. 8.6 uses 2.1, 8.1, 8.2 and 8.5. 8.7 uses 6.2, 7.2, 7.3, 8.2, 8.3, 8.5 and 8.6.
+8.1 uses Mathlib's tensor powers. 8.2 uses 1.7, 8.1 and the Tau Ceti Kronecker product of families. 8.3 uses 1.6, 1.7, 8.1, 8.2 and Mathlib's base change. 8.4 uses Mathlib's simple modules over commutative algebras. 8.5 uses 8.4. 8.6 uses 2.1, 8.1, 8.2 and 8.5. 8.7 uses 4.1, 6.2, 7.2, 7.3, 8.2, 8.3, 8.5 and 8.6.
 
 ## Downstream consumers
 
-- *RankTestsAndBlockApproximationPartII*, the extraction of approximable tuples from codes, uses 1.1–1.3: tuples, isomorphisms, short exact sequences, nearness with its symmetry, and approximability with its closure properties. It refers to the parts of this roadmap as R1–R11: R1(a)–(c) are 1.1–1.3, R1(d) is 1.7, R1(e) is 1.6 with the base change of 1.7; R2(a)–(c) are 2.1–2.3; R3(a)–(d) are 3.2–3.5; R4(a) is 4.1, R4(b) is 4.2, R4(c) is 4.4 and R4(d) is 4.3; R5(a)–(d) are 5.1–5.4; R6(a) is 6.1 and R6(b) is 6.2; R7 is 6.3; R8 is 7.1; R9(a)–(b) are 7.2 and R9(c) is 7.3; R10(a) is 8.1, R10(b)–(d) are 8.2 and R10(e) is 8.3; R11(a)–(b) are 8.4–8.7.
-- *DivisorClassesOnSurfacesOverFiniteFields* describes, in a provenance paragraph, the library's route to its surface statement. That route uses the library's class Coding.Theorem, which is the conclusion of 8.7(b), with the class Prices.Existence. It can cite 7.3 and 8.7 there.
+- *RankTestsAndBlockApproximationPartII*, a Part II on the extraction of approximable tuples from codes, which lies outside this roadmap, would use 1.1–1.3: tuples, isomorphisms, short exact sequences, nearness with its symmetry, and approximability with its closure properties.
+- *DivisorClassesOnSurfacesOverFiniteFields* can cite 7.3 and 8.7 for the rank-test step of the library's route to its surface statement, whose class Coding.Theorem is the conclusion of 8.7(b). In prime characteristic both hold given the recipe exclusion (6.2) over the field in question, or over its algebraic closure for 8.7.
 
 ## Scope and ownership
 
 This roadmap owns:
 
 - tuples on alphabets, repertoires, nearness and approximability over a repertoire, linear contexts, the base change of approximability, and lightness (Layer 1);
-- the rank of the Kronecker product and of the block sum of a finite family of matrices (1.5). It belongs with AsymptoticSpectra beside §3.2, whose route proves the two-matrix cases, and is stated here in that generality;
+- the rank of the Kronecker product and of the block sum of a finite family of matrices (1.5). AsymptoticSpectra proves the two-matrix cases only as lemmas inside the route of its §3.2, on flattening ranks; the forms for finite families, which 2.3 and 6.3 use, have no other owner;
 - programs that read each cell once, their runs, family repertoires, parallel products and twists (Layer 2);
-- line degenerations of extensions of quiver representations (3.1). It belongs with QuiverRepresentations Layer 4 beside §4.1, which classifies the extensions by Ext¹, and is stated here in that generality;
+- the scaling isomorphism E_(x·c) ≅ E_c of arrow extensions of quiver representations, and the resulting punctured line through an extension of tuples (3.1). The arrow extension and the classification of extensions with fixed end terms are already in Tau Ceti (`TauCeti.QuiverRep.arrowExtension`, `TauCeti.QuiverRep.exists_arrowExtension_iso_fixing_ends`), and QuiverRepresentations §4.1 cites them; QuiverRepresentations states no degenerations of representations;
 - depth, stability, packing and propagation (3.2–3.5);
 - layouts and costs of matrices under a price system, their calculus and closure (Layer 4);
 - strips, excess, the shear identity for every finite abelian group, and the absence of cheap shears (Layer 5);
@@ -905,7 +905,7 @@ Stated elsewhere and used here, not restated:
 
 Not in this roadmap:
 
-- *The extraction of approximable tuples from codes.* It is a Part II of this roadmap (Downstream consumers above).
+- *The extraction of approximable tuples from codes.* It is the subject of a Part II, which would use 1.1–1.3 (Downstream consumers above).
 - *Planar price systems in prime characteristic.* Euclidean planar price systems over fields of prime characteristic are the subject of PlanarPricesInPositiveCharacteristic. This roadmap neither states nor uses them. In prime characteristic its exclusions keep the recipe exclusion, or Euc of an extension field, as a hypothesis.
 - *Dual-test prices.* The library states its exclusions under a dual-test price on the plane with Euclidean wires (ArithmeticTensorPricesPartII §8.4) over fields of prime characteristic. Here every cost is taken under a price system. No comparison between the two notions is stated or used.
 - *The manuscript's form.* The simultaneous approximation of OAI26TCD (Definitions 2.1–2.3 and Example 2.4, p. 8), its rank tests (Definitions 2.5–2.6, p. 9), its Theorem 2.7 (p. 9) and its Corollaries 2.14 (p. 13) and 2.22 (p. 17) are not stated here. Nothing here depends on them.
@@ -929,7 +929,7 @@ Roadmaps that use nearby words do not own these objects. A tuple is a representa
 
 - `Mathlib/LinearAlgebra/Matrix/Rank.lean`: `Matrix.rank`, `Matrix.rank_submatrix`, `Matrix.rank_one`, `Matrix.rank_add_rank_le_card_of_mul_eq_zero` (over a field, A·B = 0 gives rank A + rank B at most the inner dimension).
 - `Mathlib/LinearAlgebra/Matrix/Kronecker.lean`: `Matrix.kronecker`; `Mathlib/Data/Matrix/Block.lean`: `Matrix.blockDiagonal`; `Matrix.mulVecLin`.
-- Linear algebra: `Module.Finite`, `Module.finBasis`, `Submodule.finrank_sup_add_finrank_inf_eq`, `LinearMap.finrank_range_add_finrank_ker`; `Mathlib/Algebra/Module/Projective.lean`: `LinearMap.exists_rightInverse_of_surjective`; `Mathlib/LinearAlgebra/Basis/VectorSpace.lean`: `LinearMap.exists_extend` (a linear map on a subspace of a vector space extends to the whole space).
+- Linear algebra: `Module.Finite`, `Module.finBasis`, `Submodule.finrank_sup_add_finrank_inf_eq`, `LinearMap.finrank_range_add_finrank_ker`; `Mathlib/LinearAlgebra/Basis/VectorSpace.lean`: `LinearMap.exists_extend` (a linear map on a subspace of a vector space extends to the whole space).
 - Base change: `Mathlib/LinearAlgebra/TensorProduct/Tower.lean`: `LinearMap.baseChange`, `Submodule.baseChange`; `Mathlib/LinearAlgebra/Dimension/Constructions.lean`: `Module.finrank_baseChange`; `Mathlib/RingTheory/Flat/Basic.lean`: `Module.Flat.lTensor_preserves_injective_linearMap`.
 - Tensor powers and multilinear maps: `PiTensorProduct`, `PiTensorProduct.map`; `Mathlib/LinearAlgebra/PiTensorProduct/Basis.lean`: `Basis.piTensorProduct` (the pure tensors of basis vectors form a basis); `MultilinearMap`, `MultilinearMap.mkPiAlgebra`.
 - `FreeAlgebra`, `FreeAlgebra.lift`.
@@ -942,6 +942,9 @@ Roadmaps that use nearby words do not own these objects. A tuple is a representa
 
 - `TauCeti/LinearAlgebra/Matrix/Rank.lean`: `Matrix.rank_map` (over fields, applying a ring homomorphism entrywise keeps the rank), `Matrix.rank_add_le`, `Matrix.rank_fromBlocks_zero₁₂_zero₂₁` (the rank of a two-block diagonal matrix is the sum of the ranks), `Matrix.exists_eq_mul_fin_rank` (a matrix factors through [rank]), `Matrix.rank_le_iff_exists_mul_mul_eq` (rank A′ ≤ rank A exactly when A′ = U′·A·U).
 - `TauCeti/LinearAlgebra/Matrix/Kronecker/Pi.lean`: `Matrix.kroneckerPi` (the Kronecker product of a finite family), `Matrix.kroneckerPi_mul`, `Matrix.kroneckerPi_one`.
+- `TauCeti/RepresentationTheory/Quiver/Representation/Basic.lean`: `TauCeti.QuiverRep` (representations of a quiver over a ring, as functors from its path category to modules, with no finiteness); used in 3.1.
+- `TauCeti/RepresentationTheory/Quiver/Representation/ArrowExtension/Basic.lean`: `TauCeti.QuiverRep.arrowExtension` (for representations of a quiver over a field, the representation with spaces U_i × V_i and upper triangular arrow maps with corner c), `TauCeti.QuiverRep.arrowExtensionComplex_shortExact` (its inclusion and projection form a short exact sequence), `TauCeti.QuiverRep.arrowExtensionSection` (the section of the projection of the zero-corner extension); used in 3.1.
+- `TauCeti/RepresentationTheory/Quiver/Representation/ArrowExtension/Classification.lean`: `TauCeti.QuiverRep.exists_arrowExtension_iso_fixing_ends` (every short exact sequence of representations is isomorphic to an arrow extension by an isomorphism fixing the inclusion and the projection); used in 3.1.
 
 ### From TauCetiRoadmap.SpectralPointsOfPlacedTensors
 

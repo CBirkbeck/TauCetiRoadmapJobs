@@ -124,7 +124,7 @@
       {
        "name": "non-invariant S",
        "kind": "computation",
-       "statement": "J_m is (1/m)-near J_(m-1) (+) J_1 through the identity and the span of all basis vectors but e_(m-1), which J_m does not preserve"
+       "statement": "J_m is (1/m)-near J_(m-1) (+) J_1 through the identity and the span of all basis vectors but e_(m-1); for m >= 3 J_m does not preserve that span (e_(m-2) -> e_(m-1)), while for m = 2 the span is the line through e_2, which J_2 kills, so it is invariant"
       }
      ]
     },
@@ -228,7 +228,7 @@
      "id": "1.5",
      "kind": "theorem",
      "name": "Matrix.rank_kroneckerPi",
-     "statement": "Over a field, for a finite family (A_s) of matrices with finite index sets, the empty family included, the rank of the Kronecker product of the family is the product of the ranks, and the rank of the block-diagonal matrix of a family of one format is the sum of the ranks. (Belongs with AsymptoticSpectra Layer 3, beside its section 3.2.)",
+     "statement": "Over a field, for a finite family (A_s) of matrices with finite index sets, the empty family included, the rank of the Kronecker product of the family is the product of the ranks, and the rank of the block-diagonal matrix of a family of one format is the sum of the ranks. (Stated here for families: AsymptoticSpectra §3.2 proves only the two-matrix cases, inside its route.)",
      "hypotheses": [
       "k a field",
       "S finite"
@@ -496,7 +496,7 @@
      "id": "3.1",
      "kind": "theorem",
      "name": "extensionLine_iso",
-     "statement": "For representations U, V of a quiver and arrow maps c, the extension E_c has E_(x c) isomorphic to E_c for x != 0 and E_0 = U x V, and every short exact sequence 0 -> U -> E -> V -> 0 is isomorphic to some E_c by an isomorphism that is the identity on U and induces the identity on V. For tuples: t x v plus x times an off-diagonal direction is isomorphic to u for x != 0. (Belongs with QuiverRepresentations Layer 4, beside its section 4.1.)",
+     "statement": "For representations U, V of a quiver (Tau Ceti TauCeti.QuiverRep) and an arrow family c, the arrow extension E_c (Tau Ceti TauCeti.QuiverRep.arrowExtension, with the classification of extensions with fixed end terms TauCeti.QuiverRep.exists_arrowExtension_iso_fixing_ends) satisfies (a) E_(x c) isomorphic to E_c for x != 0, through (u, v) -> (x u, v), and (b) E_0 = U x V. (c) For tuples: for every short exact sequence t -> u -> v there are endomorphisms d(a) of V_t x V_v with t x v plus x times d isomorphic to u for every x != 0.",
      "hypotheses": [
       "Q a quiver (any vertex and arrow sets)",
       "k a field"
@@ -506,7 +506,12 @@
       "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/MatrixTuples/Border.lean (Border.split), for tuples"
      },
      "prerequisites": [
-      "mathlib:LinearMap.exists_rightInverse_of_surjective"
+      "target:1.1",
+      "tauceti:TauCeti.QuiverRep",
+      "tauceti:TauCeti.QuiverRep.arrowExtension",
+      "tauceti:TauCeti.QuiverRep.arrowExtensionComplex_shortExact",
+      "tauceti:TauCeti.QuiverRep.arrowExtensionSection",
+      "tauceti:TauCeti.QuiverRep.exists_arrowExtension_iso_fixing_ends"
      ],
      "api": [
       {
@@ -515,16 +520,16 @@
        "statement": "E_0 = U x V"
       },
       {
-       "name": "exists_extensionLine",
+       "name": "tuple_extensionLine",
        "role": "constructor",
-       "statement": "every short exact sequence is some E_c"
+       "statement": "for a short exact sequence t -> u -> v of tuples, directions d(a) on V_t x V_v with op + x d isomorphic to u for every x != 0"
       }
      ],
      "tests": [
       {
        "name": "Jordan block",
        "kind": "computation",
-       "statement": "U = V = k with zero operator, c = 1: E_c = J_2, E_0 = 0 on k^2, E_x = J_2 for x != 0"
+       "statement": "U = V = k with zero operator, c = 1: E_c = J_2 in the basis (0,1), (1,0), E_0 = 0 on k^2, E_x isomorphic to J_2 for x != 0"
       },
       {
        "name": "centre differs",
@@ -730,7 +735,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Market.lean (price, mat, cost, leg, pair)"
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Market.lean (price, mat, cost, leg, pair); lean/OAI/NumberTheory/Transcendence/Tensor/Layout.lean (Layout)"
      },
      "prerequisites": [
       "roadmap:SpectralPointsOfPlacedTensors §1.3",
@@ -910,6 +915,7 @@
       "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Strip.lean (Strip.zero, Strip.add, Strip.route, Strip.small, Strip.low, Strip.repair, amplify, alice, Strip.amplify_iff, Strip.alice_free, Strip.pre, Strip.squeeze)"
      },
      "prerequisites": [
+      "target:4.1",
       "target:4.3",
       "target:5.1",
       "tauceti:Matrix.exists_eq_mul_fin_rank"
@@ -1027,6 +1033,7 @@
       "target:3.4",
       "target:3.5",
       "target:4.4",
+      "target:5.1",
       "target:5.2"
      ],
      "api": [
@@ -1078,7 +1085,9 @@
      },
      "prerequisites": [
       "target:1.6",
+      "target:4.1",
       "target:5.2",
+      "target:5.3",
       "target:5.4",
       "target:6.1",
       "roadmap:ArithmeticTensorPricesPartII §9.3(b)",
@@ -1132,6 +1141,7 @@
      "prerequisites": [
       "target:1.3",
       "target:1.5",
+      "target:5.3",
       "target:6.1",
       "target:6.2",
       "mathlib:Matrix.rank_add_rank_le_card_of_mul_eq_zero",
@@ -1331,7 +1341,7 @@
      "name": "DetectorTest",
      "statement": "Slots (three subspaces H, V, H+ of C^iota), tags (full, H, V, H+), detector tests (Row, Col, Term, tags, coefficients in C), output_D(S) the k-span in Row -> tensor_(Pos) C^iota of r -> sum_t tensor_i coeff(r,j,t,i) v_i over columns and admissible v, rank and score = rank/(#iota)^(q+1).",
      "hypotheses": [
-      "C a commutative k-algebra",
+      "C a commutative k-algebra, finite-dimensional over k",
       "iota finite",
       "q >= 0"
      ],
@@ -1375,7 +1385,7 @@
      "name": "Works",
      "statement": "Vaults (act, chart, vac, N, N+, e), goodness at n, corrected matrices, gaps delta at a family of matrices, words word_G(w), affine reading of letters, and working detectors at (delta, K0, n, sign).",
      "hypotheses": [
-      "C, R commutative k-algebras",
+      "C, R commutative k-algebras, C finite-dimensional over k",
       "I finite nonempty"
      ],
      "locator": {
@@ -1513,7 +1523,7 @@
      "id": "8.5",
      "kind": "theorem",
      "name": "exists_cut",
-     "statement": "Cuts: for k algebraically closed, Delta : M -> N, subspaces X, Y, a mask sigma and h = dim Delta(Y) there are a : k^h -> M into X and beta : N -> k^h with beta seeing Delta(Y), some p seeing sigma(Y cap ker Delta) and vanishing on sigma(a(k^h)), and dim ker a <= max(0, dim Y - dim X); the compressed operator has the kernel bound #B max(0, dim Y - dim X) under linkage and the range bound dim J; invertible matrices link families.",
+     "statement": "Cuts: for k algebraically closed, Delta : M -> N, subspaces X, Y, a mask sigma and h = dim Delta(Y) there are a : k^h -> M into X and beta : N -> k^h with beta seeing Delta(Y), some p seeing sigma(Y cap ker Delta) and vanishing on sigma(a(k^h)), and dim ker a <= max(0, dim Y - dim X); the compressed operator has the kernel bound #B max(0, dim Y - dim X) under linkage and the range bound dim J for J finite-dimensional; invertible matrices link families.",
      "hypotheses": [
       "k algebraically closed",
       "M, N finite-dimensional"
@@ -1620,6 +1630,7 @@
       "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Compression/Proof.lean (impossible, obstruction); Theorem.lean (class Theorem)"
      },
      "prerequisites": [
+      "target:4.1",
       "target:6.2",
       "target:7.2",
       "target:7.3",
@@ -1684,11 +1695,11 @@
  "consumers": [
   {
    "roadmap": "RankTestsAndBlockApproximationPartII",
-   "what": "tuples, nearness with its symmetry, short exact sequences and approximability (1.1-1.3), for the extraction of approximable tuples from codes"
+   "what": "a Part II on the extraction of approximable tuples from codes, outside this roadmap, would use tuples, nearness with its symmetry, short exact sequences and approximability (1.1-1.3)"
   },
   {
    "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
-   "what": "its provenance paragraph on the library's surface route can cite 7.3 and 8.7 (the library's Coding.Theorem)"
+   "what": "can cite 7.3 and 8.7 for the rank-test step of the library's surface route (its Coding.Theorem is the conclusion of 8.7(b)); in prime characteristic both hold given the recipe exclusion"
   }
  ],
  "gaps": []
