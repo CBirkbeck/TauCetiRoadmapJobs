@@ -26,10 +26,10 @@ The headline theorems stated here:
   `CalculusData.IsStrict.exists_isFormulaValue_of_isDefinableSubspace`.
 
 One headline theorem is not statable at the pins: the comparison 6.2(c), from a finite-mass
-system through the module of points of its own calculus. Its statement speaks of the module of
-points of README 2.3 (compatible families over the chains of the calculus, modulo the null ones),
-which neither Mathlib nor Tau Ceti has at the pins and which is a construction of the roadmap, not a
-simple definition; it is not stated here.
+system through the module of points of its calculus of README 5.3 with the value rank. Its
+statement speaks of the module of points of README 2.3 (compatible families over the chains of the
+calculus, modulo the null ones), which neither Mathlib nor Tau Ceti has at the pins and which is a
+construction of the roadmap, not a simple definition; it is not stated here.
 
 Conventions of the formal statements:
 
@@ -176,6 +176,25 @@ theorem IsStrict.exists_isRepresentation {R : Type u} [CommRing R] {C : Calculus
       (pts : (ι : Type) → C.Object ι → Submodule R (ι → W)), C.IsRepresentation pts := by
   sorry
 
+/-! ## Layer 3: Subspaces and the rules of calculation -/
+
+/-- README 3.2: `P` is the box `∏_i U i` of subspaces `U i` of arity one: the inclusion of each
+coordinate maps `U i` into `P`, and the projection to each coordinate maps `P` into `U i`. -/
+def IsBox {R : Type u} [CommRing R] (C : CalculusData.{u, w} R) {ι : Type} [Fintype ι]
+    [DecidableEq ι] (U : ι → C.Object Unit) (P : C.Object ι) : Prop :=
+  ∀ i, (Matrix.of fun (i' : ι) (_ : Unit) => if i' = i then (1 : R) else 0) ∈ C.homSet (U i) P ∧
+    (Matrix.of fun (_ : Unit) (i' : ι) => if i' = i then (1 : R) else 0) ∈ C.homSet P (U i)
+
+/-- README 3.4: `A` is the least object of its arity: `1 ∈ hom(A, A′)` for every `A′`. -/
+def IsLeastObject {R : Type u} [CommRing R] (C : CalculusData.{u, w} R) {ι : Type} [Fintype ι]
+    [DecidableEq ι] (A : C.Object ι) : Prop :=
+  ∀ A' : C.Object ι, (1 : Matrix ι ι R) ∈ C.homSet A A'
+
+/-- README 3.4: `A` is the greatest object of its arity: `1 ∈ hom(A′, A)` for every `A′`. -/
+def IsGreatestObject {R : Type u} [CommRing R] (C : CalculusData.{u, w} R) {ι : Type}
+    [Fintype ι] [DecidableEq ι] (A : C.Object ι) : Prop :=
+  ∀ A' : C.Object ι, (1 : Matrix ι ι R) ∈ C.homSet A' A
+
 /-! ## Layer 4: Relative values and codimension counts -/
 
 /-- README Conventions: the relative value `rel(A, B) = val A − val(A ⊓ B)`, with
@@ -202,32 +221,9 @@ theorem IsStrict.relValue_le_sum_of_wellFounded {R : Type u} [CommRing R]
     C.relValue X Y ≤ ∑ j ∈ s, C.relValue (D j) (B j) := by
   sorry
 
-/-! ## Layer 6: Dimension modules -/
-
-/-- README 3.4: `A` is the least object of its arity: `1 ∈ hom(A, A′)` for every `A′`. -/
-def IsLeastObject {R : Type u} [CommRing R] (C : CalculusData.{u, w} R) {ι : Type} [Fintype ι]
-    [DecidableEq ι] (A : C.Object ι) : Prop :=
-  ∀ A' : C.Object ι, (1 : Matrix ι ι R) ∈ C.homSet A A'
-
-/-- README 3.4: `A` is the greatest object of its arity: `1 ∈ hom(A′, A)` for every `A′`. -/
-def IsGreatestObject {R : Type u} [CommRing R] (C : CalculusData.{u, w} R) {ι : Type}
-    [Fintype ι] [DecidableEq ι] (A : C.Object ι) : Prop :=
-  ∀ A' : C.Object ι, (1 : Matrix ι ι R) ∈ C.homSet A' A
-
-/-- README 6.1: a dimension module is a strict calculus with a least subspace of value `0` and a
-greatest subspace of value `#ι` in every arity `ι` ((R1), (R3), (R4)), complete for `d` ((R2)). -/
-structure IsDimensionModule {R : Type u} [CommRing R] (C : CalculusData.{u, w} R) : Prop
-    extends C.IsStrict where
-  /-- (R1) and (R3). -/
-  exists_isLeastObject : ∀ (ι : Type) [Fintype ι] [DecidableEq ι],
-    ∃ A : C.Object ι, C.IsLeastObject A ∧ C.value A = 0
-  /-- (R1) and (R4). -/
-  exists_isGreatestObject : ∀ (ι : Type) [Fintype ι] [DecidableEq ι],
-    ∃ A : C.Object ι, C.IsGreatestObject A ∧ C.value A = Fintype.card ι
-  /-- (R2). -/
-  isComplete : C.IsComplete
-
 end CalculusData
+
+/-! ## Layer 5: Strict calculi with least and greatest subspaces as measured systems -/
 
 /-- README 9.1 of ContinuousRankLatticesAndFiltrations: a family `D ι` of submodules of `W^ι`, one
 for each finite type `ι`, is a submodule system if it contains `0` and is closed under
@@ -288,6 +284,25 @@ def systemCalculus {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W] [Modu
   relPreimage A t B := ⟨A.1 ⊓ B.1.comap (matrixAct t), hD.inf_closed A.2 (hD.preimage_mem t B.2)⟩
   value {ι} A := size ι A.1
 
+/-! ## Layer 6: Dimension modules -/
+
+namespace CalculusData
+
+/-- README 6.1: a dimension module is a strict calculus with a least subspace of value `0` and a
+greatest subspace of value `#ι` in every arity `ι` ((R1), (R3), (R4)), complete for `d` ((R2)). -/
+structure IsDimensionModule {R : Type u} [CommRing R] (C : CalculusData.{u, w} R) : Prop
+    extends C.IsStrict where
+  /-- (R1) and (R3). -/
+  exists_isLeastObject : ∀ (ι : Type) [Fintype ι] [DecidableEq ι],
+    ∃ A : C.Object ι, C.IsLeastObject A ∧ C.value A = 0
+  /-- (R1) and (R4). -/
+  exists_isGreatestObject : ∀ (ι : Type) [Fintype ι] [DecidableEq ι],
+    ∃ A : C.Object ι, C.IsGreatestObject A ∧ C.value A = Fintype.card ι
+  /-- (R2). -/
+  isComplete : C.IsComplete
+
+end CalculusData
+
 /-- README 6.2(a), in existence form: a dimension module has a representation on some `R`-module
 `W` (its module of points) whose families of points form a finite-mass system of mass one, with
 relative size `rel(A, B) = val A − val(A ⊓ B)` and rank the dimension. -/
@@ -340,13 +355,6 @@ attribute [instance] LabelledFormula.fintypeVar LabelledFormula.decidableEqVar
   LabelledFormula.fintypeEquation LabelledFormula.decidableEqEquation
 
 namespace CalculusData
-
-/-- README 3.2: `P` is the box `∏_i U i` of subspaces `U i` of arity one: the inclusion of each
-coordinate maps `U i` into `P`, and the projection to each coordinate maps `P` into `U i`. -/
-def IsBox {R : Type u} [CommRing R] (C : CalculusData.{u, w} R) {ι : Type} [Fintype ι]
-    [DecidableEq ι] (U : ι → C.Object Unit) (P : C.Object ι) : Prop :=
-  ∀ i, (Matrix.of fun (i' : ι) (_ : Unit) => if i' = i then (1 : R) else 0) ∈ C.homSet (U i) P ∧
-    (Matrix.of fun (_ : Unit) (i' : ι) => if i' = i then (1 : R) else 0) ∈ C.homSet P (U i)
 
 /-- README 8.2: `A` is the value of the labelled formula `w` over `O` at the family `U` of
 subspaces of arity one, along the ring map `σ : O → R`: `A = σ(p)((∏_v U_(λ v)) ∩ ker σ(k))`, the
