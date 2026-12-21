@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TwoStepNilpotentGaloisGroups~1",
+  "head": "f025a5886cb35e6112057c1ecf111126addcf8ec",
+  "pr": 7666,
+  "folder": "TwoStepNilpotentGaloisGroups",
+  "date": "2026-12-21",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "Full review. Seeded sample (0.1, 0.2, 0.4, 1.1, 1.2, 1.4, 1.5, 2.1, 2.3, 2.4, 2.5, 2.7, 2.9, 3.2, 3.5) and all headline theorems checked against Koymans-Pagano arXiv:2301.10342v1 (24 locators) and Shimizu arXiv:2303.02931v2 (2 locators); Miyake-Opolka and the printed Math. Z. pagination not readable. Hand computations: Hilbert matrix of Q_4 and normalized generators in Z_2[w]/8, orders of H(S0,m), Frobenius coordinates and requests at odd l and at 2, Grunwald-Wang special case. 31 supplier citations resolved on main, one not stating what is used (ray-class exact sequence: GlobalNumberFields Layer 2, not ClassFieldTheory 13.1). 9 library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with only sorry warnings; one-tactic probe closes none of 13 theorems; two probe statements elaborated (general-K map_ker_chiNegOne, cyclotomic half of Thm 1.4). Findings: R01 ker chi_{-1} invariance narrowed below KP Thm 8.1; R02 statable cyclotomic half of Thm 1.4 absent from Suggested.lean; R03 supplier section cited for a statement it does not make; R04 wrong exponents in two Checks of 2.7. Filed text: none.",
+  "text": "18e57dd1fd0b0deb",
+  "supplier_gaps": "add"
+ }
+}
