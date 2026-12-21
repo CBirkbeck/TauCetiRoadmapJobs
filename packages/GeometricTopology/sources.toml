@@ -1008,3 +1008,17 @@ status = "certified"
 accessed = "2026-12-20"
 version_note = "arXiv v3"
 cited_for = ["11.6"]
+
+[[source]]
+id = "matousek2003"
+authors = "Jiří Matoušek"
+title = "Using the Borsuk–Ulam Theorem"
+year = 2008
+doi = "10.1007/978-3-540-76649-0"
+locator_scheme = "section"
+locator = "Section 1.6"
+url = "https://doi.org/10.1007/978-3-540-76649-0"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["11.1a"]
