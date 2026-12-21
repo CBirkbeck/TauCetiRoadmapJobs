@@ -32,8 +32,8 @@ The headline theorems stated here:
   accepted exactly when every pair of its columns agrees with an accepted row (3.5);
 * addition, comparison, multiplication and division of words over `B₂` with their gate counts
   (5.1, 5.3, 6.1, 6.2);
-* a comparator network becomes a circuit on words for every linear order whose test has a circuit
-  (8.2); the bitonic merge sorts every bitonic input, and the bitonic sorting network sorts every
+* a comparator network and a circuit `T` of a strict test give one circuit on words that computes
+  the network on every linear order on which `T` is the strict test (8.2); the bitonic merge sorts every bitonic input, and the bitonic sorting network sorts every
   linear order, with their counts and depths (8.3, 8.4);
 * a network that sorts `Bool` sorts padded records stably, with the position as last key (9.1);
 * a memory trace is consistent exactly when, along the stable sort of its addresses, every read
@@ -259,19 +259,20 @@ occupying the bits `j·w` to `j·w + w − 1`. -/
 def flatten {N w : ℕ} (y : Fin N → Fin w → Bool) : Fin (N * w) → Bool :=
   fun t => y (finProdFinEquiv.symm t).1 (finProdFinEquiv.symm t).2
 
-/-- 8.2 Let `Y` be a linearly ordered set, coded on `w` bits by `code`, whose strict test
-`(u, v) ↦ [u < v]`, read on the codes, has a circuit over `B₂` with at most `k` gates and depth at
-most `e`. For every comparator network `c` on `N` wires, the map
-`y ↦ TauCeti.ComparatorNetwork.apply c y` on `Y^N`, read on the codes, has a circuit over `B₂`
-with at most `length(c)·(k + 4w)` gates and depth at most `depth(c)·(max(e, 1) + 2)`. -/
-theorem exists_circuit_network_apply {Y : Type*} [LinearOrder Y] {w : ℕ}
-    (code : Y → Fin w → Bool) {k e : ℕ}
+/-- 8.2 Let `T` be a circuit over `B₂` on two words of length `w`, with at most `k` gates and depth
+at most `e`. For every comparator network `c` on `N` wires there is one circuit over `B₂`, built
+from `T` and `c`, with at most `length(c)·(k + 4w)` gates and depth at most
+`depth(c)·(max(e, 1) + 2)`, that computes the map `y ↦ TauCeti.ComparatorNetwork.apply c y` on
+`Y^N`, read on the codes, for every linearly ordered set `Y` coded on `w` bits by `code` on which
+`T` computes the strict test `(u, v) ↦ [u < v]`. -/
+theorem exists_circuit_network_apply {w k e : ℕ}
     (T : BoolCircuit (fullBasis 2) (w + w) 1) (hTk : T.size ≤ k) (hTe : T.depth ≤ e)
-    (hT : ∀ u v : Y, T.eval (Fin.append (code u) (code v)) 0 = decide (u < v))
     {N : ℕ} (c : TauCeti.ComparatorNetwork N) :
     ∃ C : BoolCircuit (fullBasis 2) (N * w) (N * w),
       C.size ≤ c.length * (k + 4 * w) ∧ C.depth ≤ c.depth * (max e 1 + 2) ∧
-      ∀ y : Fin N → Y, C.eval (flatten (code ∘ y)) = flatten (code ∘ c.apply y) := by
+      ∀ (Y : Type*) [LinearOrder Y] (code : Y → Fin w → Bool),
+        (∀ u v : Y, T.eval (Fin.append (code u) (code v)) 0 = decide (u < v)) →
+        ∀ y : Fin N → Y, C.eval (flatten (code ∘ y)) = flatten (code ∘ c.apply y) := by
   sorry
 
 /-- 8.3 The partner of the wire `i` at a stage `j`: the wire whose index differs from `i` in bit

@@ -10,9 +10,9 @@ DivisorClassesOnSurfacesOverFiniteFields: line-bundle classes span the Frobenius
 ℓ-adic H²(1) of a smooth projective scheme of dimension at most 2 over a finite field, and an
 abelian variety over a global function field has finite Tate–Shafarevich group and satisfies the
 rank and leading-coefficient formula. They are reached through NoPatchRuleByDiagonalization,
-ArithmeticTensorProductFormula and ActivationOfProjectedProducts, which take circuits, sorting and
-lookup on binary words from here; those of DivisorClassesOnSurfacesOverFiniteFields are reached
-through NoPatchRuleByDiagonalization alone.
+ArithmeticTensorProductFormula and ActivationOfProjectedProducts, which are planned to take
+circuits, sorting and lookup on binary words from here; those of
+DivisorClassesOnSurfacesOverFiniteFields are reached through NoPatchRuleByDiagonalization alone.
 
 In its own right this roadmap is the library's home for Boolean circuits and for the arithmetic of
 fixed-width binary words with explicit gate counts. A circuit over a basis Ω of Boolean functions
@@ -41,9 +41,10 @@ The headline theorems are these.
   depth at most 2n − 1 (5.1), comparison one with at most 4n − 3 gates (5.3), multiplication of
   two n-bit words one with at most 6n² − 8n + 3 gates (6.1), and division with remainder by a
   nonzero divisor one with at most 8n² + 3n gates (6.2).
-- *Networks and sorting.* If a linear order on a set of w-bit codes has a strict test with a
-  circuit of at most k gates and depth at most e, every comparator network c becomes a circuit on
-  words with at most length(c)·(k + 4w) gates and depth at most depth(c)·(max(e, 1) + 2) (8.2).
+- *Networks and sorting.* If a circuit T of at most k gates and depth at most e computes the strict
+  test of a linear order on a set of w-bit codes, every comparator network c becomes a circuit on
+  words, built from T and c alone and serving every order on which T is the strict test, with at
+  most length(c)·(k + 4w) gates and depth at most depth(c)·(max(e, 1) + 2) (8.2).
   The bitonic merge on 2^h wires sorts every cyclic rotation of a nondecreasing-then-nonincreasing
   input, and the bitonic sorting network on 2^h wires sorts every linear order, with
   h(h + 1)·2^h/4 comparators and depth h(h + 1)/2 (8.3, 8.4). A network that sorts every input of
@@ -96,8 +97,8 @@ Layer 10 treats batched lookup, totals per key and memory traces.
   lean/OAI/NumberTheory/Transcendence or, for a path beginning HeckeWeil, below
   lean/OAI/NumberTheory, and by declaration, in plain type; it is machine-written and unrefereed
   and locates the form of a statement, never a route. "Proved here" means that no published source
-  states the statement or the count; where OAI26lib is cited beside it, that development has a form
-  of the statement.
+  is cited for the statement or the count; where OAI26lib is cited beside it, that development has a
+  form of the statement.
 
 ## Layer 1: circuits over a basis
 
@@ -523,9 +524,9 @@ because at least one column exists.
 
 **Checks.**
 
-- Let C have inputs x₀, x₁, one gate x₀ ⊕ x₁ and q = 2. Then 𝒯 = {(1, 0, (1,0)), (0, 1, (0,1))}. The
-  row (1, 1, (1,0)) agrees with a row of 𝒯 in each single column but with none in the pair of
-  columns x₁ and y₁, and it is not in 𝒯.
+- Let C have inputs x₀, x₁, one gate x₀ ⊕ x₁, which is its output, and q = 2. Then
+  𝒯 = {(1, 0, (1,0)), (0, 1, (0,1))}. The row (1, 1, (1,0)) agrees with a row of 𝒯 in each single
+  column but with none in the pair of columns x₁ and y₁, and it is not in 𝒯.
 - With n + s = 0, the circuit with no input, no gate and output 0 has 𝒯 empty, and the empty row
   passes the condition vacuously: the hypothesis n + s ≥ 1 is needed.
 
@@ -902,20 +903,37 @@ Let e and e′ encode Y and Y′ on w and w′ bits with tests of c and c′ gat
 
 - Y × Y′, coded by concatenation, has a test with at most c + c′ + 1 gates, and Y^k, for k ≥ 1, one
   with at most k·c + k − 1.
-- Y ∪ {⊥}, coded by (0, e(y)) and ⊥ ↦ (1, 0, …, 0) on 1 + w bits, has a test with at most c + w + 2
-  gates.
-- The disjoint union of Y and Y′, coded on 1 + max(w, w′) bits by a tag bit and the code padded
-  with zeros, has a test with at most c + c′ + w + w′ + 7 gates.
+- For w ≥ 1, the *option code* of Y ∪ {⊥} on 1 + w bits, a flag followed by w payload bits, codes
+  y by (1, e(y)) and ⊥ by (0, 0^w). Its test is (flag ∧ test of e) ∨ (¬flag ∧ every payload bit
+  is 0), with at most c + w + 2 gates. The code with the flag complemented, y ↦ (0, e(y)) and
+  ⊥ ↦ (1, 0^w), has a test with at most c + w + 2 gates as well.
+- For w, w′ ≥ 1, the *disjoint-union code* of Y ⊔ Y′ on w + w′ + 2 bits is the pair of the two
+  option codes with exactly one flag set: y ↦ ((1, e(y)), (0, 0^(w′))) and
+  y′ ↦ ((0, 0^w), (1, e′(y′))). The flags tell the two parts apart, so it is injective, and its
+  test, the conjunction of the two option tests and [the flags differ], has at most
+  c + c′ + w + w′ + 7 gates. The code of Y ⊔ Y′ on 1 + max(w, w′) bits by a tag bit and the code
+  padded with zeros has a test with at most c + c′ + w + w′ + 7 gates as well.
+
+Route: the option test is an ∨-tree over the payload (w − 1 gates), the gate flag ∧ test, the
+gate ¬flag ∧ ¬(the ∨-tree) of B₂ and their disjunction; the union test is the two option tests,
+one exclusive or of the flags and two conjunctions, (c + w + 2) + (c′ + w′ + 2) + 3 gates.
 
 (Proved here; OAI26lib: Tensor/Diagonal/DSL.lean, the constructions Codec.prod, Codec.option and
-Codec.sum, of which the last two code the same sets otherwise: Codec.option has flag 1 on the
-elements of Y and 0 at ⊥, and Codec.sum restricts the product of the two option codes, on
-2 + w + w′ bits. The three bounds above hold for these codes as well. HeckeWeil/Flats/Wire/Bus.lean
-has the instances of Ready for products and for Option, whose code also has flag 1 on the elements
-of Y and the zero word at ⊥: a form of the first two bullets, with the bound 1024 times the length
-of the code.)
+Codec.sum: Codec.option is the option code, with flag 1 on the elements of Y and 0 at ⊥, and
+Codec.sum restricts the product of the two option codes to the pairs with exactly one flag set, on
+2 + w + w′ bits, the disjoint-union code. HeckeWeil/Flats/Wire/Bus.lean has the instances of Ready
+for products and for Option, whose code also has flag 1 on the elements of Y and the zero word at
+⊥: a form of the first two bullets, with the bound 1024 times the length of the code.)
 
 *Needs:* §§1.3 and 1.4.
+
+**Checks.**
+
+- For Y = Y′ = {0, 1} coded by the identity on one bit (c = c′ = 0, the test the constant 1), the
+  option code accepts the words (flag, payload) = (0, 0), (1, 0) and (1, 1) and rejects (0, 1),
+  while the code with the flag complemented rejects (1, 1) instead. The disjoint-union code accepts
+  4 of the 16 words on 4 bits, (1, 0, 0, 0), (1, 1, 0, 0), (0, 0, 1, 0) and (0, 0, 1, 1), while
+  the tag code accepts all 4 words on 2 bits.
 
 ### 7.4 Fixed-point numbers and rationals
 
@@ -950,8 +968,8 @@ of the code.)
 ### Examples
 
 The one-selector lookup and the trees for n = 2 and 3 (7.1); the tests for N = 5 and for n = 0
-(7.2); fixed point with a = b = 1, the two codes of one half, and the order of rationals for
-1 ≤ a, b ≤ 2 (7.4).
+(7.2); the option and disjoint-union codes of one-bit sets (7.3); fixed point with a = b = 1, the
+two codes of one half, and the order of rationals for 1 ≤ a, b ≤ 2 (7.4).
 
 ### Dependencies
 
@@ -960,9 +978,12 @@ and 6.1.
 
 ## Layer 8: comparator networks on words and the bitonic networks
 
-Throughout, Y is a set with a linear order ≺, coded on w bits by a map Y → {0,1}^w through which
-it is read as a set of words, and the strict test (u, v) ↦ [u ≺ v], read on the codes, has a
-circuit over B₂ with at most k gates and depth at most e that computes it on Y × Y. Such a test
+Throughout, T is a circuit over B₂ on 2w bits with one output, at most k gates and depth at most
+e, and Y is a set with a linear order ≺, coded on w bits by a map Y → {0,1}^w through which it is
+read as a set of words, such that T computes the strict test (u, v) ↦ [u ≺ v], read on the codes,
+on Y × Y. The circuits of 8.1, 8.2 and 8.5 are built from T, w and the network alone: one circuit
+serves every such Y on which T computes the strict test, whatever T computes on other pairs of
+words. Such a test
 makes the code injective: two elements with the same code would each precede the other or be
 equal. A test of depth 0 is a constant or one bit of u or of v (1.1), and it exists only when Y
 has at most one element: irreflexivity makes its value 0 at every (y, y) with y ∈ Y, so a constant,
@@ -972,10 +993,12 @@ and depth 0. So e ≥ 1 whenever Y has two elements.
 
 ### 8.1 Compare–exchange
 
-The map (u, v) ↦ (min(u, v), max(u, v)) for ≺ has a circuit over B₂ that computes it on Y × Y with
-at most k + 4w gates and depth at most max(e, 1) + 2. For w ≥ 1 and e ≥ 1 the depth bound is
-e + 2. For w ≥ 1 and the numeral order on all of {0,1}^w (5.3) this is at most 8w − 3 gates and
-depth at most 2w + 1. (Proved here.)
+There is a circuit over B₂, built from T alone, with at most k + 4w gates and depth at most
+max(e, 1) + 2, that computes the map (u, v) ↦ (min(u, v), max(u, v)) for ≺ on Y × Y for every
+coded linearly ordered set Y on which T computes the strict test; in particular, for each such Y
+the map has a circuit with these counts. For w ≥ 1 and e ≥ 1 the depth bound is e + 2. For w ≥ 1
+and the numeral order on all of {0,1}^w (5.3) this is at most 8w − 3 gates and depth at most
+2w + 1. (Proved here.)
 
 Route: with a = [v ≺ u], each bit is u_i ⊕ (a ∧ (u_i ⊕ v_i)) for the minimum and
 v_i ⊕ (a ∧ (u_i ⊕ v_i)) for the maximum.
@@ -995,21 +1018,23 @@ v_i ⊕ (a ∧ (u_i ⊕ v_i)) for the maximum.
 
 ### 8.2 Networks realised as circuits
 
-For a network c on N wires (Tau Ceti `TauCeti.ComparatorNetwork N`), the map
-y ↦ `TauCeti.ComparatorNetwork.apply` c y on Y^N, a word of N·w bits, has a circuit over B₂ that
-computes it on Y^N with at most length(c)·(k + 4w) gates and depth at most
-depth(c)·(max(e, 1) + 2), which is depth(c)·(e + 2) for w ≥ 1 and e ≥ 1
-(`exists_circuit_network_apply`). If no comparator of c
-joins a wire to itself, the circuit of the route, built from the test padded to exactly k gates,
-has exactly length(c)·(k + 4w) gates. If c sorts
-`Bool`, its output on Y^N is sorted for ≺ (`TauCeti.ComparatorNetwork.sorts_of_sorts_bool`,
-ComparisonSortingAndSelection §4.2). (Proved here.)
+For a network c on N wires (Tau Ceti `TauCeti.ComparatorNetwork N`) there is a circuit over B₂,
+built from T and c alone, with at most length(c)·(k + 4w) gates and depth at most
+depth(c)·(max(e, 1) + 2), which is depth(c)·(e + 2) for w ≥ 1 and e ≥ 1, that computes the map
+y ↦ `TauCeti.ComparatorNetwork.apply` c y on Y^N, a word of N·w bits, for every coded linearly
+ordered set Y on which T computes the strict test (`exists_circuit_network_apply`); in
+particular, for each such Y the map has a circuit over B₂ with these counts. If no comparator of
+c joins a wire to itself, the circuit of the route, built from the test padded to exactly k gates,
+has exactly length(c)·(k + 4w) gates. If c sorts `Bool`, its output on Y^N is sorted for ≺
+(`TauCeti.ComparatorNetwork.sorts_of_sorts_bool`, ComparisonSortingAndSelection §4.2).
+(Proved here.)
 
 Route: one compare–exchange of 8.1 per comparator (i, j) with i ≠ j, none for (i, i), composed in
 the order of the list (`TauCeti.ComparatorNetwork.apply_append`); along every wire the depth grows
 by at most max(e, 1) + 2 per comparator counted by `TauCeti.ComparatorNetwork.wireDepth`. The
-outputs of a compare–exchange on Y × Y lie in Y. A test with fewer than k gates is first padded to
-exactly k by unused gates, which read constants and change neither the function computed nor the
+outputs of a compare–exchange on Y × Y lie in Y, and every compare–exchange is built from T, so
+the circuit does not depend on Y. A test with fewer than k gates is first padded to exactly k by
+unused gates, which read constants and change neither the function computed nor the
 depth (1.1); the compare–exchange of 8.1 then has exactly k + 4w gates: the test and four gates per
 bit.
 
@@ -1042,10 +1067,11 @@ nondecreasing-then-nonincreasing sequence.
   the second half.
 
 This section and 8.4 belong in ComparisonSortingAndSelection Layer 4, as a section on the bitonic
-merge and sort after its §4.5; they are stated here, in sections of their own, for the networks of
-its §4.1 on every linear order. (Batcher, p. 309: a sequence is bitonic if it joins an ascending
-and a descending sequence, and remains so under every cyclic rotation; the bitonic sorter has
-p·2^(p−1) elements in p levels. OAI26lib: Shared/Batcher.lean, merge, pulse and sort_bits.)
+merge and sort after ComparisonSortingAndSelection §4.5; they are stated here, in sections of their
+own, for the networks of ComparisonSortingAndSelection §4.1 on every linear order. (Batcher,
+p. 309: a sequence is bitonic if it joins an ascending and a descending sequence, and remains so
+under every cyclic rotation; the bitonic sorter has p·2^(p−1) elements in p levels. OAI26lib:
+Shared/Batcher.lean, merge, pulse and sort_bits.)
 
 Route: the class of rotations of nondecreasing-then-nonincreasing inputs is closed under monotone
 maps, so by `TauCeti.ComparatorNetwork.apply_comp_of_monotone` and the threshold maps of
@@ -1077,8 +1103,10 @@ i < 2^(m−1), the later stages are those of 8.3, and every comparator is standa
   the directed form or of the merge changes ρ if j < g and changes bit j − g of σ if j ≥ g.
 
 (Batcher, pp. 309–310: sorting 2^p items with (p² + p)·2^(p−2) elements in p(p + 1)/2 levels.
-Savage, Section 6.8, treats the same networks through a merging network on even and odd
-subsequences. OAI26lib: Shared/Batcher.lean, sort, sort_map, sort_monotone, partner,
+Savage, Section 6.8, Theorem 6.8.2, gives another merging network for two sorted sequences, which
+merges the even-indexed entries of one with the odd-indexed entries of the other, with the
+comparator count and depth of 8.3 on the same number of wires, and builds a sorting network from
+it. OAI26lib: Shared/Batcher.lean, sort, sort_map, sort_monotone, partner,
 partner_local, partner_cross, phaseDirection and Layer.minSel; HeckeWeil/Flats/Sort/Pass.lean,
 Pass, network, length_network and sorted, the mirror form as a list of layers, each given by an
 XOR mask, the partner of i being i XOR mask, and by one index bit, of length at most h², whose
@@ -1103,7 +1131,8 @@ upper output reversed, and a reversed input of 8.3 is again one.
 
 ### 8.5 Counts on words
 
-For N = 2^h with h ≥ 2, sorting Y^N under ≺ has circuits over B₂ that compute it on Y^N with at most
+For N = 2^h with h ≥ 2, sorting Y^N under ≺ has circuits over B₂, built from T alone as in 8.2,
+that compute it on Y^N with at most
 
 - ((h² − h + 4)·2^(h−2) − 1)·(k + 4w) gates, from the odd–even merge sorting network of
   ComparisonSortingAndSelection §4.5;
@@ -1138,7 +1167,9 @@ Sorting records by key with the position as last key, for any linear order whose
 circuit. In 9.2 and 9.3, N ≥ 1, h = ⌈log₂ N⌉, the keys κ_0, …, κ_(N−1) lie in a set Y of w_k-bit
 codes with a linear order ≺ whose strict test has a circuit with at most k gates on Y × Y, the
 data δ_0, …, δ_(N−1) lie in {0,1}^(w_d), and σ = `Tuple.sort` κ for ≺. S is the number of
-comparators of a fixed network on 2^h wires that sorts `Bool`.
+comparators of a fixed network on 2^h wires that sorts `Bool`. For the odd–even merge sorting
+network of ComparisonSortingAndSelection §4.5, S = S(h), where S(0) = 0, S(1) = 1 and
+S(h) = (h² − h + 4)·2^(h−2) − 1 for h ≥ 2.
 
 ### 9.1 The key fact
 
@@ -1180,29 +1211,45 @@ The map (κ, δ) ↦ (κ_(σ(i)), δ_(σ(i)), σ(i))_(i<N), with σ(i) written o
 B₂ that computes it on the inputs with every κ_i ∈ Y, with at most
 S·(k + 2w_k + 4h + 2 + 4(L + w_d)) gates, where L = 1 + w_k + h. The map
 (κ, δ) ↦ ((δ_(σ(i)))_(i<N), σ) of the data and the positions alone is a subfunction (1.2) and has
-the same bound. With the odd–even merge sorting network of ComparisonSortingAndSelection §4.5, S is
-the number S(h) of 9.3, and these maps have circuits with at most
+the same bound. With the odd–even merge sorting network of ComparisonSortingAndSelection §4.5,
+S = S(h), and these maps have circuits with at most
 S(h)·(k + 2w_k + 4h + 2 + 4(L + w_d)) gates. (Proved here; OAI26lib:
 HeckeWeil/Flats/Sort/Reorder.lean, reorder, the data composed with `Tuple.sort` of the keys, and
 Gates.reorder_wire, a gate bound of another form for it.)
 
-Route: 9.1 with 8.2 on records of L + w_d bits; the test of the record order costs
-k + 2w_k + 4h + 2 gates, from the key test, an equality of keys (5.4), a comparison of positions
-(5.3) and four gates for the flags. The padding records are constants.
+Route: 9.1 with 8.2 on records of L + w_d bits, for the circuit of the record test by flag, key
+and position, which reads no datum and has k + 2w_k + 4h + 2 gates: the key test (k), an equality
+of keys (5.4, 2w_k − 1 gates), a comparison of positions (5.3, 4h − 3 gates), one gate for each of
+the two flag tests [f < f′] and [f = f′], and four gates to combine the five signals. The 2^h
+records of one input have distinct positions, so on them this circuit computes the strict test of
+the record order of 9.1; the circuit of 8.2, built from it and the network alone, therefore sorts
+the records of every input. The padding records are sources and cost no gate.
 
 *Needs:* §§1.2, 5.3, 5.4, 8.2 and 9.1; ComparisonSortingAndSelection §4.5.
+
+**Checks.**
+
+- For N = 2 and w_k = w_d = 1 (h = 1), the records (flag, key, position, datum) = (0, 0, 0, 0)
+  and (0, 0, 0, 1) are distinct words on which the record test of the route is 0 in both orders,
+  so on the set of all records it is the strict test of no linear order. With the keys κ = (0, 0),
+  the first is the record at position 0 for the data δ = (0, 0), the second for δ = (1, 0), and the
+  record at position 1 is (0, 0, 1, 0) for both; on the records of each of these
+  inputs the test is the strict test of the record order, and the one circuit of 8.2 built from it
+  sorts both.
 
 ### 9.3 The numeral instance
 
 When Y is all of {0,1}^(w_k) with the numeral order, the record order is the numeral order of
-(position, key, flag) read as one word of L bits, and the bound becomes S·(8L + 4w_d − 3). With the
+(position, key, flag) read as one word of L bits, and the bound becomes S·(8L + 4w_d − 3): the
+record test is then the numeral comparison (5.3) of these L bits of two records, with 4L − 3
+gates, and 8.2 applies to it on the records of each input as in 9.2, each comparator costing
+(4L − 3) + 4(L + w_d) gates. With the
 bitonic network, S = h(h + 1)·2^h/4 (8.4). With the odd–even merge sorting network of
-ComparisonSortingAndSelection §4.5, S = S(h), where S(0) = 0, S(1) = 1 and
-S(h) = (h² − h + 4)·2^(h−2) − 1 for h ≥ 2; then, with the padding records (1, 0, j, 0), the map
+ComparisonSortingAndSelection §4.5, S = S(h); then, with the padding records (1, 0, j, 0), the map
 (κ, δ) ↦ ((δ_(σ(i)))_(i<N), σ) has a circuit over B₂ with at most S(h)·(8L + 4w_d − 3) gates.
 (Proved here.)
 
-*Needs:* §§1.2, 8.1, 8.4 and 9.2; ComparisonSortingAndSelection §4.5.
+*Needs:* §§1.2, 5.3, 8.1, 8.2, 8.4 and 9.2; ComparisonSortingAndSelection §4.5.
 
 **Checks.**
 
@@ -1212,13 +1259,14 @@ S(h) = (h² − h + 4)·2^(h−2) − 1 for h ≥ 2; then, with the padding reco
 
 ### Examples
 
-A stable order and an unstable one (9.1); the numeral instance on four records (9.3).
+A stable order and an unstable one (9.1); two inputs whose records one circuit sorts (9.2); the
+numeral instance on four records (9.3).
 
 ### Dependencies
 
 9.1 needs only ComparisonSortingAndSelection §§4.1 and 4.2 and the libraries. 9.2 needs 1.2, 5.3,
-5.4, 8.2 and 9.1, and ComparisonSortingAndSelection §4.5. 9.3 needs 1.2, 8.1, 8.4 and 9.2, and
-ComparisonSortingAndSelection §4.5.
+5.4, 8.2 and 9.1, and ComparisonSortingAndSelection §4.5. 9.3 needs 1.2, 5.3, 8.1, 8.2, 8.4 and
+9.2, and ComparisonSortingAndSelection §4.5.
 
 ## Layer 10: batched lookup, totals per key and memory traces
 
@@ -1365,8 +1413,8 @@ addresses (10.3); a write and a read from either initial value (10.4).
 
 ## Downstream consumers
 
-Each entry says what the roadmap takes from this one; nothing is stated here about their
-contents.
+Each entry names a roadmap planned on this one and what the target filed for it asks of this one;
+these are planned uses, and nothing is stated here about the contents of those roadmaps.
 
 - NoPatchRuleByDiagonalization, Part I: derivations (1.5) over B_max(4,w), and the encodings of
   7.2–7.4.
@@ -1378,12 +1426,11 @@ contents.
   rotations (8.3), the mirror form and the partner coordinates (8.4).
 - ArithmeticTensorProductFormulaPartVIII: Layers 1 and 2.
 - LocalCertificationOfGraphProperties: the unique solution 3.1.
-- NEXPNotSubsetPPoly: the circuits of 1.1 with one output, their evaluation and size, as the
-  circuits of its circuit families and of P/poly, and the change of basis 2.3; see Scope and
-  ownership below.
 - Roadmaps that meet these objects without citing this one: ArithmeticTensorPricesPartII, whose
   derivability with width w and cost k (§8.1) is 1.5 over B_max(4,w), and SatisfiabilityComplexity,
   whose tableau of a machine run (§5.2) is checked cell by cell as in 3.4; both are compared under
+  Scope and ownership below. NEXPNotSubsetPPoly builds Boolean circuits of its own in its Layer 1,
+  for its circuit families and P/poly; they are the circuits of 1.1 with one output, as said under
   Scope and ownership below.
 
 ## Scope and ownership
@@ -1401,23 +1448,26 @@ stable sorting (Layer 9), and batched lookup, totals per key and memory traces
 It leaves:
 
 - comparator networks, their application, depth and the zero–one principle to
-  ComparisonSortingAndSelection §§4.1–4.2, and the odd–even merge sort to its §4.5. The bitonic
-  merge and sorting networks belong in its Layer 4, after §4.5; its scope places bitonic sorters
-  outside, and 8.3–8.4 state them in sections of their own, for its networks on every linear
-  order;
+  ComparisonSortingAndSelection §§4.1–4.2, and the odd–even merge sort to
+  ComparisonSortingAndSelection §4.5. The bitonic merge and sorting networks belong in
+  ComparisonSortingAndSelection Layer 4, after ComparisonSortingAndSelection §4.5; the scope of
+  that roadmap places bitonic sorters outside, and 8.3–8.4 state them in sections of their own, for
+  its networks on every linear order;
 - clauses, formulas in conjunctive normal form and models to PropositionalSatisfiability §1.1, and
-  the Tseitin transformation of formulas to its §2.3;
+  the Tseitin transformation of formulas to PropositionalSatisfiability §2.3;
 - decision trees and their least depth to DecisionTreeComplexity §1.1;
 - `BitVec`, its values `BitVec.toNat` and `BitVec.toInt`, and its bit-blasting identities to Lean
   core; Layer 4 states only the word equivalence and what Lean core lacks.
 
-The Boolean circuit, its evaluation and its size are owned here (1.1), and NEXPNotSubsetPPoly is to
-take them from 1.1 instead of constructing them in its Layer 1, keeping its language slices,
-circuit families and P/poly. Its circuits, finite and acyclic with one designated output and size
-the number of gates, are the circuits of 1.1 with one output; over a basis containing negation they
+The Boolean circuit, its evaluation and its size are owned here (1.1). NEXPNotSubsetPPoly constructs
+circuits of its own in its Layer 1, with its language slices, circuit families and P/poly. Its
+circuits, finite and acyclic with one designated output and size the number of gates, are the
+circuits of 1.1 with one output; over a basis containing negation they
 satisfy the Checks on circuits of that layer (the identity needs no gate, negation needs one,
 constants are available on zero inputs, gates may be shared, and a gate reads only earlier gates).
-That roadmap fixes no basis, and polynomial size bounds do not depend on one: if Ω and Ω′ are
+Its README fixes no basis, and its Lean file has gates applying any binary operation, which is B₂
+with each unary function written as a binary one that ignores an argument, at the same sizes.
+Polynomial size bounds do not depend on the basis: if Ω and Ω′ are
 finite and every Boolean function has a circuit over each, then 2.3, with c the largest C_Ω′(ω) for
 ω ∈ Ω, gives C_Ω′(f) ≤ c·C_Ω(f) for every f.
 
