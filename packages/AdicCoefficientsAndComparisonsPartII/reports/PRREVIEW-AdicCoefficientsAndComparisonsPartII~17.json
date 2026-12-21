@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicCoefficientsAndComparisonsPartII~17",
+  "head": "9c3f422f10190aec3138434d67836082ebf91843",
+  "pr": 7211,
+  "folder": "AdicCoefficientsAndComparisonsPartII",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 15 changed lines since 18206f1. Checked the added section 0.13 against Cossart-Jannsen-Saito Corollary 0.4, its proof, Theorem 0.3, Definition 3.1 and Lemma 3.2 (arXiv v2) and the source's noetherian convention against the README's Conventions; of the seeded sample only 0.13 lies in the change. Resolved its 5 citations (own 0.8; SchemeAndStackFoundations 0.21, 4.13, 4.17; StableReduction 4.1) on main and the consumer's use in LogicAndDefinabilityInNumberTheoryPartII 1.4; computed both Checks and 11 adversarial rows. Citation reader: the three LefschetzPencilsAndVanishingCycles 0.13 citations survive the new own 0.13; one untouched Needs line (1588) loses a SchemeAndStackFoundations id (C03). Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with only its two sorry warnings and is unchanged. Three small corrections (two on untouched text) and two format notes, none blocking.",
+  "text": "d084fa2b077115a1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9c3f422f10190aec3138434d67836082ebf91843",
+   "head": "fd32e12fca1fb9a12c1139149ac3a0f2749e82c3",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "AdicCoefficientsAndComparisonsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
