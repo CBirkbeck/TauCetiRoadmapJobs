@@ -254245,10 +254245,26 @@
    "reported": "2026-12-21",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41651#issuecomment-7922057938"
+  },
+  {
+   "kind": "error",
+   "source": "AKKV25",
+   "locator": "Definition 2.8(1), printed p. 7",
+   "says": "normalised count variance tending to zero characterises hyperuniformity",
+   "should": "use the number-variance scaling appropriate to hyperuniformity",
+   "affects": "a stated result",
+   "note": "Uniform density alone forces its printed normalised expression to vanish, as README §4.4 observes",
+   "roadmap": "DiscreteAndEuclideanGeometryDictionary",
+   "job": "REV-DESIGN-DiscreteAndEuclideanGeometryDictionary",
+   "board_pr": 41714,
+   "head": "d1a237f",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41714#issuecomment-7922157673"
   }
  ],
- "scanned_to": "2026-12-21T18:15:32Z",
- "updated": "2026-12-21T18:17:44Z",
+ "scanned_to": "2026-12-21T18:19:05Z",
+ "updated": "2026-12-21T18:31:49Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
