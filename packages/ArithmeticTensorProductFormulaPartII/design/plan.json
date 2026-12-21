@@ -1,0 +1,1417 @@
+{
+ "roadmap": "ArithmeticTensorProductFormulaPartII",
+ "title": "Arithmetic tensor product formula, part II",
+ "parent": "ArithmeticTensorProductFormula",
+ "summary": "Part II of the family serving the zeros of elliptic L-functions on the central line, rank equal to the order of vanishing, and finiteness of Tate–Shafarevich groups (reached in the source collection's assemblies from named inputs). It states what needs no flat and no arithmetic: Gaussian scale mixtures ν_t and Λ on every Euclidean space with Λ = ν_t + ∂_t, half-space masses, hinge integrals and the density of Λ; ν_1 = B_0 on Site; prices on any set of sites and crude prices with folding and the exact direct-sum law at every absolute value; wire laws, limits, insertion and the CN inequality for prices; sector prices; devices in one row variable; the one-row formula ∫ gain dν_T; a doubling estimate; and W(σ(s)) = Gaussian width on every Euclidean flat.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The measures ν_t and Λ",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "gaussScaleMixture",
+     "statement": "For an s-finite Borel measure ρ on ℝ carried by (0, ∞), M_E(ρ) is the image of γ_E ⊗ ρ under (g, r) ↦ r·g restricted to E ∖ {0}. R(u) = √(−2 ln u) on (0, 1]; ρ_t = max(2/t, 0)·Σ_(n≥1) law(t·R/n); ρ_∞ is the image of Lebesgue measure on (0, ∞) under r ↦ √(2π)/r. ν_t = M_E(ρ_t), Λ = M_E(ρ_∞). Λ is the measure Λ_E of PressureLawsAndTaggedPackets §1.2.",
+     "hypotheses": [
+      "E a finite-dimensional real inner product space with its Borel σ-algebra",
+      "t real; ν_t = 0 for t ≤ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Momentum/Defs.lean (intervalLaw, rayleigh, radialLaw, scaleInv, blend, ν, Λ); compared with OAI26RHE Definition 3.57, p. 178"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.2",
+      "gap:gaussian-scale-mixtures-sfinite",
+      "mathlib:ProbabilityTheory.stdGaussian",
+      "mathlib:MeasureTheory.Measure.map",
+      "mathlib:MeasureTheory.Measure.prod",
+      "mathlib:MeasureTheory.Measure.sum",
+      "mathlib:MeasureTheory.Measure.map_map",
+      "mathlib:MeasureTheory.Measure.map_prod_map"
+     ],
+     "api": [
+      {
+       "name": "radialLaw",
+       "role": "definition",
+       "statement": "ρ_t, with 2/0 read as 0."
+      },
+      {
+       "name": "nuMeasure",
+       "role": "definition",
+       "statement": "ν_t = M_E(ρ_t)."
+      },
+      {
+       "name": "lambdaMeasure",
+       "role": "definition",
+       "statement": "Λ = M_E(ρ_∞)."
+      },
+      {
+       "name": "lambdaMeasure_eq",
+       "role": "theorem",
+       "statement": "Λ is the image of γ_E ⊗ Lebesgue on (0, ∞) under (g, r) ↦ (√(2π)/r)·g, restricted to E ∖ {0}."
+      }
+     ],
+     "tests": [
+      {
+       "name": "radial_tail",
+       "kind": "computation",
+       "statement": "ρ_t((x, ∞)) = (2/t)·Θ(x/(t√(2π))); at t = x = 1 it is ≈ 1.506628 < √(2π) ≈ 2.506628."
+      },
+      {
+       "name": "dim_zero",
+       "kind": "degenerate",
+       "statement": "If E = {0} every measure here is 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "thetaDefect_properties",
+     "statement": "(a) For x > 0, D(x) = 1 − (2/x)·Θ(1/x), where Θ(x) = Σ_(n≥1) e^(−πn²x²) and D(x) = 1/x − 2Θ(x); D is continuous and antitone on (0, ∞), 0 ≤ D ≤ 1, D → 1 at 0⁺ and D → 0 at ∞, and 1 − D(x) ≤ e^(−1/x) for 0 < x ≤ 1/2.",
+     "hypotheses": [
+      "x > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Momentum/Theta.lean (T, D, D_dual, D_anti, T_large, D_le_one, D_error, D_atTop, D_atZero); Defect.lean (D_nonneg)"
+     },
+     "prerequisites": [
+      "mathlib:Real.tsum_exp_neg_mul_int_sq"
+     ],
+     "api": [
+      {
+       "name": "two_mul_theta_le",
+       "role": "lemma",
+       "statement": "2y·Θ(y) ≤ e^(−y) for y ≥ 2."
+      }
+     ],
+     "tests": [
+      {
+       "name": "fixed_point",
+       "kind": "computation",
+       "statement": "D(1) = 1 − 2Θ(1) ≈ 0.913565 from both sides of the functional equation."
+      },
+      {
+       "name": "decreasing_values",
+       "kind": "computation",
+       "statement": "D(1/2) ≈ 0.999986 > D(1) ≈ 0.913565 > D(2) ≈ 0.499993."
+      },
+      {
+       "name": "small_x_bound",
+       "kind": "computation",
+       "statement": "1 − D(1/2) ≈ 1.39·10^(−5) ≤ e^(−2) ≈ 0.135335."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "lambdaMeasure_eq_nuMeasure_add_defect",
+     "statement": "(b) For t > 0, with δ_t the image under x ↦ t√(2π)·x of the probability law on (0, ∞) with distribution function 1 − D and ∂_t = (1/t)·M_E(δ_t): Λ = ν_t + ∂_t, ∂_t has mass ≤ 1/t, and δ_t((0, x]) ≤ e^(−t√(2π)/x) when t√(2π)/x ≥ 2. Hence ν_t ≤ Λ for every real t.",
+     "hypotheses": [
+      "t > 0 for the decomposition; every real t for ν_t ≤ Λ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Momentum/Defect.lean (defectCDF, defectLaw, defectLaw_tail, defectLaw_small, radialLaw_tail, defect, Λ_eq, defect_univ_le, ν_of_nonpos, ν_le_Λ)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "gap:gaussian-scale-mixtures-sfinite",
+      "mathlib:StieltjesFunction.measure",
+      "mathlib:MeasureTheory.Measure.ext_of_generateFrom_of_iUnion"
+     ],
+     "api": [
+      {
+       "name": "defectLaw",
+       "role": "definition",
+       "statement": "δ_t."
+      },
+      {
+       "name": "defect",
+       "role": "definition",
+       "statement": "∂_t = (1/t)·M_E(δ_t)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "tails_add",
+       "kind": "computation",
+       "statement": "At t = x = 1: ρ_1 tail ≈ 1.506628 plus δ_1 tail ≈ 1.000000 is √(2π) ≈ 2.506628."
+      },
+      {
+       "name": "exact_mass",
+       "kind": "characterisation",
+       "statement": "If dim E ≥ 1, ∂_t has mass exactly 1/t; in dimension 0 it is 0."
+      },
+      {
+       "name": "small_ball",
+       "kind": "computation",
+       "statement": "δ_1((0, √(2π)/2]) = 1 − D(1/2) ≈ 1.39·10^(−5) ≤ e^(−2)."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "map_smul_nuMeasure",
+     "statement": "(c) For a, t > 0 the image of ν_t under x ↦ a·x is a·ν_(at), and that of Λ is a·Λ. (d) For s > 0, Λ{‖x‖ > s} = (√(2π)/s)·∫‖g‖ dγ_E < ∞; Λ and every ν_t are σ-finite, null at 0 and absolutely continuous for Lebesgue measure. (g) If n = dim E ≥ 1, Λ has density Γ((n+1)/2)·π^(−(n−1)/2)·‖x‖^(−(n+1)).",
+     "hypotheses": [
+      "a, t, s > 0",
+      "(g): dim E ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Momentum/Defect.lean (map_radialLaw, map_ν), Homogeneous.lean (map_Λ, Λ_tail), Absolute.lean; (g) written here"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.2",
+      "gap:gaussian-scale-mixtures-sfinite",
+      "mathlib:ProbabilityTheory.stdGaussian_eq_map_pi_orthonormalBasis",
+      "mathlib:ProbabilityTheory.gaussianReal_of_var_ne_zero",
+      "mathlib:MeasureTheory.Measure.integral_comp_smul",
+      "mathlib:MeasureTheory.lintegral_prod",
+      "mathlib:integral_rpow_mul_exp_neg_mul_rpow"
+     ],
+     "api": [
+      {
+       "name": "lambdaMeasure_eq_withDensity",
+       "role": "theorem",
+       "statement": "Clause (g)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "site_density",
+       "kind": "computation",
+       "statement": "n = 3: density 1/(π‖x‖⁴); ∫_(‖x‖>s) of it is 4/s = √(2π)·2√(2/π)/s, agreeing with (d)."
+      },
+      {
+       "name": "line_plane",
+       "kind": "compatibility",
+       "statement": "On ℝ the density 1/x² and on ℝ² the density 1/(2‖x‖³) give the unit half-space mass 1/a of PressureLawsAndTaggedPackets §1.2."
+      },
+      {
+       "name": "unit_temperature",
+       "kind": "compatibility",
+       "statement": "(c) at a = 1/t: the image of ν_t under x ↦ x/t is (1/t)·ν_1."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "integral_hinge_nuMeasure",
+     "statement": "(e) For x ≠ 0, a, t > 0 and q = e^(−a/(t‖x‖)): ν_t{⟨x, z⟩ > a} = q/(t(1 − q)) and Λ{⟨x, z⟩ > a} = ‖x‖/a; both are 0 at x = 0. (f) For x ∈ E and a, t > 0, z ↦ (⟨x, z⟩ − a)⁺ is ν_t-integrable with integral ‖x‖·(−ln(1 − e^(−a/(t‖x‖)))), read as 0 at x = 0.",
+     "hypotheses": [
+      "a, t > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Momentum/Laplace.lean, Tails.lean (ν_halfspace, Λ_halfspace, integral_hinge_ν)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.2",
+      "roadmap:StandardDistributions §3.1",
+      "gap:laplace-gaussian-variance-mixture",
+      "gap:gaussian-scale-mixtures-sfinite",
+      "mathlib:MeasureTheory.lintegral_comp_eq_lintegral_meas_lt_mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unit_values",
+       "kind": "computation",
+       "statement": "t = a = ‖x‖ = 1: ν_1 mass 1/(e − 1) ≈ 0.581977 against 1 for Λ; hinge integral ≈ 0.458675."
+      },
+      {
+       "name": "squeeze",
+       "kind": "compatibility",
+       "statement": "Λ{…} − ν_t{…} = (1/t)(1/y − 1/(e^y − 1)) ∈ [0, 1/t], y = a/(t‖x‖), as 1.3(b) requires; at y = t = 1 it is 0.418023."
+      },
+      {
+       "name": "line_density",
+       "kind": "compatibility",
+       "statement": "The projected density (2t·sinh(|r|/(2t)))^(−2) is ≤ 1/r², the density of Λ on ℝ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The Bose measure in the family ν_t",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "nuMeasure_one_eq_boseMeasure",
+     "statement": "On Site: (a) ν_1 = B_0. (b) For t > 0, ν_t = F_(0,1/t), with density t^(−4)·β(‖x‖/t). (c) Λ = F_(0,0), with density 1/(π‖x‖⁴). (d) B_q + ν_(1/q) = ν_1 for integers q ≥ 1, and F_(q,s) + ν_(1/(qs)) = ν_(1/s) for s > 0. (e) For a three-dimensional E and a linear isometry j of Site onto E, ν_t and Λ of E are the images under j of those of Site.",
+     "hypotheses": [
+      "B_q, F_(q,s), β, β* as in ArithmeticTensorProductFormula §9.1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "derived here from RankCircuits/Momentum/Tails.lean (integral_hinge_ν), HeckeWeil/Prism/KernelAPI.lean (bose_hinge, partition_full), HeckeWeil/Prism/Root/Unique.lean, RankCircuits/Bose/Hinge.lean, HeckeWeil/Prism/Pupil/Kernel.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.5",
+      "roadmap:ArithmeticTensorProductFormula §9.1",
+      "roadmap:ArithmeticTensorProductFormula §9.3",
+      "roadmap:ArithmeticTensorProductFormula §9.5",
+      "roadmap:ArithmeticTensorProductFormula §11.5",
+      "mathlib:ProbabilityTheory.stdGaussian_map"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "half_space",
+       "kind": "compatibility",
+       "statement": "ν_1{⟨e, z⟩ > a} = e^(−a)/(1 − e^(−a)) = m_0(a), the B_0-mass of the half-space; ≈ 0.581977 at a = 1."
+      },
+      {
+       "name": "below_limit_density",
+       "kind": "computation",
+       "statement": "(b) at t = 2, ‖x‖ = 1: 2^(−4)·β(1/2) ≈ 0.318229 ≤ 1/π ≈ 0.318310."
+      },
+      {
+       "name": "integrable_in_a",
+       "kind": "computation",
+       "statement": "∫_0^∞ −ln(1 − e^(−y)) dy = π²/6 ≈ 1.644934."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Prices and crude prices on a set of sites",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "Layout",
+     "statement": "(a) Layouts of any set X on S (separate and glue, as in ArithmeticTensorProductFormula §2.2(b), X not necessarily finite); supports; transport f_* (push-forward of §3.1(a) there); local maps; labels Δ_s(X); wires wire_ab(X); pure kernels c·Π_(a∈s₀) f_a (the local matrices of §2.2(b)); block families on a nonempty finite s.",
+     "hypotheses": [
+      "S any set of sites, K a field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Transcendence/Tensor/Layout.lean (Layout, atom, prod, map, supp, At, Local, Pure, Res, shared); ExtendedRiemannHypothesis/Price/Defs.lean (IsBlock)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormula §2.2",
+      "roadmap:ArithmeticTensorProductFormula §3.1"
+     ],
+     "api": [
+      {
+       "name": "Layout.map",
+       "role": "construction",
+       "statement": "Transport along f : S → S′ is a layout."
+      }
+     ],
+     "tests": [
+      {
+       "name": "infinite_support",
+       "kind": "degenerate",
+       "statement": "{0,1}^ℕ on ℕ with n seeing coordinate n is a layout with support ℕ."
+      },
+      {
+       "name": "merge_sites",
+       "kind": "computation",
+       "statement": "Merging a and b into c sends the dense layout {0,1}² to atom_c({0,1}²)."
+      },
+      {
+       "name": "label_two_sites",
+       "kind": "compatibility",
+       "statement": "Δ_({a,b})(X) is wire_ab(X)."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "isPrice_iff_laws",
+     "statement": "(b) For nonarchimedean v and a width function W on S, a price on S at W for v is a price of ArithmeticTensorProductFormula §2.3(c) at the tariff (v, flag off, 1); it is exactly a function satisfying (1) −∞ iff T = 0, (2) additivity under ⊗, (3) P(cT) = ln v(c) + P(T), (4) monotonicity under pure kernels with entries of absolute value ≤ 1, (5) the direct-sum law at soft_(W(s)) for block families on s ⊇ supp L. P/ln 2 on dense layouts is a local price for v at W, every local price arises so, and dense layouts determine P. Pair distance d(a, b) = W({a, b}).",
+     "hypotheses": [
+      "v nonarchimedean",
+      "W ≥ 0 on nonempty finite sets, W({a}) = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ExtendedRiemannHypothesis/Price/Defs.lean (soft, IsBlock, FlexPrice, Price)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:ArithmeticTensorProductFormula §2.1",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "roadmap:ArithmeticTensorProductFormula §2.4",
+      "roadmap:ArithmeticTensorPrices §8.1",
+      "roadmap:ArithmeticTensorPrices §8.2",
+      "roadmap:ArithmeticTensorPrices §8.3",
+      "roadmap:ArithmeticTensorPrices §8.4",
+      "mathlib:IsNonarchimedean"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "entry_size",
+       "kind": "computation",
+       "statement": "ln max_x v(T(x)) is a price at the zero width function."
+      },
+      {
+       "name": "ultrametric_needed",
+       "kind": "non-example",
+       "statement": "For the usual absolute value, the kernel (1, 1) from two points to one has entries 1 but operator norm 2."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "CrudePrice.sum_le_add_log",
+     "statement": "(c) Crude prices of charge k with a flag at any absolute value: laws (1), (2), (3′) P(cT) = k·ln v(c) + P(T) (k·ln v(0) read as −∞), (4′) monotone under pure kernels with entrywise (flag on) or row-sum (flag off) bound 1, (5′) a binary sum bound with constant c_s; width w_P(s) = P°(Δ_s(2))/ln 2, w_P(∅) = 0. (i) Some c ≥ 0 depending on P and s gives P(T_1 + ⋯ + T_m) ≤ b + c·ln m when all P(T_i) ≤ b. (ii) w_P(s) ≥ 0, P(Δ_s(X)) = w_P(s)·ln|X|, and w_P({a}) = 0 with the flag on.",
+     "hypotheses": [
+      "s nonempty finite, L supported in s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/QPrice/Defs.lean (ColumnBound, QPrice, width, dist), Crude.lean (crude), Width.lean, Bounds.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "mathlib:AbsoluteValue"
+     ],
+     "api": [
+      {
+       "name": "CrudePrice",
+       "role": "definition",
+       "statement": "The structure of laws (1), (2), (3′), (4′), (5′)."
+      },
+      {
+       "name": "CrudePrice.width",
+       "role": "definition",
+       "statement": "w_P."
+      }
+     ],
+     "tests": [
+      {
+       "name": "l1_price",
+       "kind": "non-example",
+       "statement": "ln Σ|T(x)| for the usual absolute value is a flag-off crude price of charge 1 with w_P(s) = 1 on singletons too: the flag-on hypothesis in (ii) is needed."
+      },
+      {
+       "name": "charge_forced",
+       "kind": "characterisation",
+       "statement": "If some 0 < v(c) < 1, then k ≥ 0."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "CrudePrice.fold_le_soft",
+     "statement": "(iii) Folding: P(L, Σ_i T_i) ≤ soft_(w_P(s))(P(L, T_i))_i for every finite family. (iv) Equality for block families on s.",
+     "hypotheses": [
+      "P crude, s nonempty finite, L supported in s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/QPrice/Block.lean, Direct.lean (fold, direct)"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "roadmap:LargeDeviations §6.1"
+     ],
+     "api": [
+      {
+       "name": "CrudePrice.direct_eq_soft",
+       "role": "theorem",
+       "statement": "Clause (iv)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "l1_triangle",
+       "kind": "computation",
+       "statement": "For the ℓ¹ crude price (iii) is the triangle inequality and (iv) additivity on disjoint supports."
+      },
+      {
+       "name": "entry_size_fold",
+       "kind": "compatibility",
+       "statement": "For the entry size, (iii) is the ultrametric inequality with soft_0 = max."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "CrudePrice.toPrice",
+     "statement": "(v) With the flag on and v′ nonarchimedean with ln v′ = k·ln v on K ∖ {0}, P is a price at w_P for v′; conversely for k ≥ 0 a price at W for such v′ is a flag-on crude price of charge k for v with w_P = W on nonempty sets, and c ↦ v(c)^k is a nonarchimedean absolute value when v is. (vi) ln 2 times a dual-test price p (−∞ at 0) is a price at w_p for the trivial absolute value.",
+     "hypotheses": [
+      "(v): flag on",
+      "(vi): p a dual-test price of ArithmeticTensorPricesPartII §8.4"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/QPrice/Nonarch.lean (toPrice, ofPrice, ofPrice_width, toUnitPrice, ofUnitPrice, exists_target), Bounds.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.3",
+      "target:3.4",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:PlanarPricesInPositiveCharacteristic §1.4"
+     ],
+     "api": [
+      {
+       "name": "dualTestPrice_isPrice",
+       "role": "theorem",
+       "statement": "Clause (vi)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "flag_matters",
+       "kind": "non-example",
+       "statement": "The ℓ¹ crude price rises from 0 to ln 2 under the flag-on kernel from a point to atom_a(2)."
+      },
+      {
+       "name": "powers",
+       "kind": "non-example",
+       "statement": "c ↦ |c|² is not an absolute value on ℚ for the usual |·|: |1 + 1|² = 4 > 2."
+      },
+      {
+       "name": "two_sites",
+       "kind": "computation",
+       "statement": "(ln 2)·p(E_ab(2)) = g·ln 2 = soft_g(0, 0)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The geometry of a price",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "Price.dist_isPseudo",
+     "statement": "(a) d is a pseudometric with P(wire_ab(X)) = d(a, b)·ln|X|; the pull-back P∘f is a price at W∘f with distance d(f a, f b); r·P is a price at r·W for v^r (r > 0); an extension Q at W′ along f has W′(f(s)) = W(s) and d_Q(f a, f b) = d(a, b).",
+     "hypotheses": [
+      "v nonarchimedean"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/PriceGeometry/Basic.lean (d, pull, Extends, scalePow, scale_triv)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "roadmap:ArithmeticTensorPrices §9.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_map",
+       "kind": "degenerate",
+       "statement": "For constant f, P∘f has width and distance 0."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "Price.wireLaws",
+     "statement": "(b) d is Busemann convex and satisfies the crossing inequality of ArithmeticTensorPricesPartII §6.1.",
+     "hypotheses": [
+      "v nonarchimedean"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/PriceGeometry (Cut.lean, Crossing.lean, Landscape.lean, Slant.lean, Splice.lean, Controls.lean, Grid.lean, Assembly.lean: knot_convex, convex, laws); Transcendence/Tensor/WireGeometry/Defs.lean (Between, WireLaws)"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:3.4",
+      "target:3.5",
+      "target:4.1",
+      "roadmap:ArithmeticTensorPricesPartII §6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "l1_square",
+       "kind": "non-example",
+       "statement": "The ℓ¹ unit square has two metric midpoints of (0,0), (1,1) at distance 2, so no price has these distances."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "Price.limit",
+     "statement": "(e) Prices P_i at W_i for one v, with pair distances bounded along an ultrafilter u, have a limit price P at some W: values, distances and widths converge along u.",
+     "hypotheses": [
+      "for all a, b some C bounds d_i(a, b) for u-almost all i"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/PriceGeometry/Compact.lean (compact)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:4.1",
+      "mathlib:Ultrafilter",
+      "mathlib:Filter.limUnder"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bound_needed",
+       "kind": "non-example",
+       "statement": "i times a cut price at the trivial absolute value has d_i(a, b) = i and no limit."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "Price.insert",
+     "statement": "(d) For maps a, b : I → S and t : I → [0, 1], some price Q on S ⊔ I at some W′ extends P along the inclusion with each i at fraction t_i between a_i and b_i for d_Q.",
+     "hypotheses": [
+      "I any set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/PriceGeometry/Insert.lean (insert_many), Assembly.lean (insert_raw, insert_cl)"
+     },
+     "prerequisites": [
+      "target:3.5",
+      "target:4.1",
+      "target:4.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fraction_zero",
+       "kind": "degenerate",
+       "statement": "t_i = 0 makes i a copy of a_i."
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "theorem",
+     "name": "cn_of_wireMetricClass",
+     "statement": "(f) For a class 𝒞 of pseudometrics on nonempty finite sets as in ArithmeticTensorPricesPartII §6.2 (closed, stable under pull-backs and positive multiples, with insertion at every fraction, members satisfying the laws of §6.1), every member d satisfies d(o, z)² ≤ (1 − t)d(x, z)² + t·d(y, z)² − t(1 − t)d(x, y)² whenever o is at fraction t between x and y.",
+     "hypotheses": [
+      "𝒞 as in ArithmeticTensorPricesPartII §6.2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Transcendence/Tensor/WireGeometry/Comparison.lean (Family.cat)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §6.1",
+      "roadmap:ArithmeticTensorPricesPartII §6.2",
+      "roadmap:CATZeroSpaces §1.1",
+      "roadmap:CATZeroSpaces §6.2",
+      "mathlib:InnerProductSpace.ofNorm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "euclidean_equality",
+       "kind": "computation",
+       "statement": "In ℝ², o = (1,0), x = (0,0), y = (2,0), z = (1,1): both sides are 1."
+      },
+      {
+       "name": "tripod",
+       "kind": "computation",
+       "statement": "Tripod with legs 1: 1 ≤ 3."
+      },
+      {
+       "name": "linf",
+       "kind": "non-example",
+       "statement": "ℓ∞: a = (0,0), b = (2,0), m = (1,1), z = (1,−1) would give 4 ≤ 0."
+      }
+     ]
+    },
+    {
+     "id": "4.6",
+     "kind": "theorem",
+     "name": "Price.cn",
+     "statement": "(c) If m is at fraction t between a and b for d, then d(m, z)² ≤ (1 − t)·d(a, z)² + t·d(b, z)² − t(1 − t)·d(a, b)² for every z ∈ S.",
+     "hypotheses": [
+      "v nonarchimedean"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/PriceGeometry/Interface.lean (Geometry), Assembly.lean (raw, pseudo, laws, insert_cl, family, geometry); compared with OAI26RHE §3.3.3, p. 158"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "target:4.3",
+      "target:4.4",
+      "target:4.5",
+      "gap:cn-inequality-wire-metric-classes"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "plane",
+       "kind": "compatibility",
+       "statement": "ln 2 times a dual-test price on ℝ² with Euclidean wires (ArithmeticTensorPricesPartII §8.4(d)) satisfies (c) with equality."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Sector prices",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "sectorPrice",
+     "statement": "Same histograms; scores (sums invariant under equal histograms); trials (finite nonempty I, finite A with layout M, words φ : A → X^I with local coordinates); flat trials; P^sec(L, w, T) = sup over flat trials and a with T^φ(a) ≠ 0 of (P°(M, T^φ) + Σ_i w(φ(a)_i))/|I| in [−∞, ∞].",
+     "hypotheses": [
+      "P a price on S at W for nonarchimedean v",
+      "L a layout of any set X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/ScoreSector/Defs.lean (SameHist, IsScore, Trial, Flat, payoff, sector); compared with OAI26RHE Definition 3.54, p. 176"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "mathlib:EReal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "product_not_score",
+       "kind": "non-example",
+       "statement": "On {0,1}² dense at a, b, x₁·x₂ is not a score."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "sectorPrice_rules",
+     "statement": "(a) values: −∞ iff T = 0, finite for finite X, one-letter lower bound, shift by constants, constant scores, the scalar of an atom. (b) local maps lower the sector price, bijections keep it. (c) multipliers and contractions under the score condition. (d) monotonicity in the score and degeneration.",
+     "hypotheses": [
+      "(c), (d): w a score where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/ScoreSector/Basic.lean, Slice.lean, Mono.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:5.1",
+      "roadmap:LargeDeviations §6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_letter",
+       "kind": "computation",
+       "statement": "For X = {x}, T(x) = c: P^sec = ln v(c) + w(x)."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "sectorPrice_tensor",
+     "statement": "(e) additivity under ⊗ for scores, finite products and powers. (f) sums: P^sec(Σ D_i) ≤ soft_(W(s))(c_i), ≤ c + W(s)·ln|I|, and P^sec(T) ≤ soft_(W(s))(ln v(T(x)) + w(x)) for finite X.",
+     "hypotheses": [
+      "w, u scores; L supported in nonempty finite s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/ScoreSector/Refine.lean, Product.lean, Sum.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:5.1",
+      "target:5.2",
+      "roadmap:ArithmeticTensorPrices §9.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "attained",
+       "kind": "computation",
+       "statement": "Wire at D = 1, w = (0, 3): soft_1(0, 3) = ln(1 + e³) ≈ 3.048587 is attained."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "sectorPrice_wire",
+     "statement": "(g) The identity on X × X at a, b with score w of the first index has sector price soft_D(w) (finite X), sup w (D = 0), D·ln r (Σ e^(w/D) = r), and D·(−ln(1 − e^(−c/D))) for w(n) = −cn on ℕ, where D = W({a, b}). (h) placement: moving legs costs Σ d(f i, g i)·ln(number of classes); convex combinations of prices give convex combinations of sector prices, with equality for one scaled price.",
+     "hypotheses": [
+      "(h): N with finite support"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/ScoreSector/Wire.lean, Move.lean, ScoreSector.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:ArithmeticTensorProductFormula §7.4",
+      "roadmap:LargeDeviations §6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_letters",
+       "kind": "computation",
+       "statement": "D = 1, w = (0, 3): ≈ 3.048587; D = 0: 3."
+      },
+      {
+       "name": "series",
+       "kind": "computation",
+       "statement": "D = c = 1: −ln(1 − e^(−1)) ≈ 0.458675."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Devices",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "Device",
+     "statement": "Pairs (site, score), fitting, profiles, books; devices (words with a layout, a score, values in a commutative K-algebra A); pure, taps tap(s, b, x) on ℕ at s with score b·n and value x^n, products, shifts, images, bundles, rows row(r, D) on X_D × ℕ, the model device row(r, bundle(F, X)) and masks.",
+     "hypotheses": [
+      "A a commutative K-algebra"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Chip/Book.lean (Pair, Fits, profile, Book); RankCircuits/Bose/Device.lean, Atom.lean, Tap.lean, Bundle.lean, Row.lean, Mask.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:5.1",
+      "mathlib:Polynomial"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "model",
+     "statement": "price(D) = P^sec of a K-valued device; readers, bills, the preorder ≤ and ≡, stocks, scalars; model(r, F), equal to the sector price of the tensor on ℕ^m × ℕ that is 1 where Σ d_i = e with score Σ b_i d_i − b·e; hc(D, c) = D·(−ln(1 − e^(−c/D))), hc(0, c) = 0; good sets.",
+     "hypotheses": [
+      "P a price for nonarchimedean v"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Bose/Device.lean (price, read, bill, Le, Same), Stock.lean, Unit.lean, Model.lean (modelDevice, model, model_index), Basic.lean (hingeCost), Flat.lean (Good); compared with OAI26RHE Definitions 3.55–3.56, p. 177"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:6.1",
+      "mathlib:EReal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "hc_value",
+       "kind": "computation",
+       "statement": "hc(2, 1) ≈ 1.865504."
+      },
+      {
+       "name": "hc_continuous",
+       "kind": "degenerate",
+       "statement": "hc(D, c) → 0 as D → 0 for c > 0."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "Device.rules",
+     "statement": "(a) preorder, products, prices of products and shifts, local multiplier rule; (b) stocks and scalars; (c) tap rules; (d) bundle rules; (e) row rules, the Taylor shift and the degeneration rule.",
+     "hypotheses": [
+      "v nonarchimedean"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Bose/Device.lean, Stock.lean, Unit.lean, Tap.lean, Bundle.lean, Row.lean"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:5.3",
+      "target:6.1",
+      "target:6.2",
+      "mathlib:Polynomial.taylor"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "signs",
+       "kind": "computation",
+       "statement": "tap(s, b, −x) ≡ tap(s, b, x) via the pure multiplier (−1)^n."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "model_wire",
+     "statement": "(f) model ≥ 0, model(r, ∅) = 0, model(r, F ∪ {r}) = model(r, F); monotone in F and under fitting, invariant under a common shift of scores; model(r, {p}) = hc(d(site p, site r), score r − score p); model(r, F) ≤ Σ hc < ∞ for F good; subadditivity and the via bound.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Bose/Basic.lean (model_empty, model_nonneg, model_wire, model_subadd, model_via, model_attach_many, model_bound, model_real, model_adjust)"
+     },
+     "prerequisites": [
+      "target:5.4",
+      "target:6.2",
+      "target:6.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_tap",
+       "kind": "computation",
+       "statement": "model(r, {p}) at distance 2, gap 1 is ≈ 1.865504."
+      },
+      {
+       "name": "two_taps",
+       "kind": "computation",
+       "statement": "model(r, {p, p′}) ≤ 2·hc(D, c)."
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "theorem",
+     "name": "model_increment",
+     "statement": "(g) the increment inequality and its universal form with readers; (h) the three mask inequalities.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Bose/Mask.lean, Basic.lean (model_increment); compared with OAI26RHE p. 178"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:6.3",
+      "target:6.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_sets",
+       "kind": "degenerate",
+       "statement": "F = G = H = ∅ reduces (g) to model(r, {q}) ≥ 0."
+      }
+     ]
+    },
+    {
+     "id": "6.6",
+     "kind": "theorem",
+     "name": "model_convex",
+     "statement": "(i) models are preserved by extensions and convex along fractions with scores below the combination; (j) without the fraction condition, up to Σ hc(δ_i, ·) with δ_i² bounded by the CN defect.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Bose/Motion.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:4.4",
+      "target:4.6",
+      "target:5.4",
+      "target:6.4",
+      "roadmap:ArithmeticTensorPricesPartII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fraction_zero",
+       "kind": "degenerate",
+       "statement": "At t = 0, m_i = p_i, (i) is an equality."
+      }
+     ]
+    },
+    {
+     "id": "6.7",
+     "kind": "definition",
+     "name": "thermal",
+     "statement": "The billed pair of (y, b) is (σ(y), b/t); thermal_P(σ, t, r, F) is the real value of the model at the billed pairs, equal to it when F is good for r.",
+     "hypotheses": [
+      "t > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Bose/Flat.lean (billPair, thermal, Good, Good.image, coe_thermal)"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:6.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "billing",
+       "kind": "compatibility",
+       "statement": "Probes at −1 at temperature t bill like probes at −2 at temperature 2t."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "The one-row formula",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "Air",
+     "statement": "gain_(r,F)(k) = max over p ∈ F ∪ {r} of profile_p(k) − profile_r(k); airs on a pseudometric space (ultrafilter, maps σ_i, nonarchimedean v_i, widths W_i, prices P_i with d_i(σ_i x, σ_i y) → dist(x, y)); heats (t_i → T > 0); U_r(F) = limUnder of thermal values.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Bose/Flat.lean (Air, Heat, U), Profile.lean (linear, excess, gain)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.7",
+      "mathlib:Ultrafilter",
+      "mathlib:Filter.limUnder"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "Heat.tendsto_thermal",
+     "statement": "(a) On every pseudometric space (filed: finite-dimensional E), for F good for r: thermal values converge to U_r(F); U_r(∅) = 0; U_r(F ∪ {r}) = U_r(F); monotone in good F; U_r({p}) = hc(dist(site p, site r), (score r − score p)/T); the increment inequality.",
+     "hypotheses": [
+      "F good for r"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Bose/Flat.lean (tendsto_thermal, U_empty, U_wire, U_mono, U_insert, U_increment, U_attach)"
+     },
+     "prerequisites": [
+      "target:6.4",
+      "target:6.5",
+      "target:7.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_wire",
+       "kind": "computation",
+       "statement": "U_r({p}) = hc(1, 1) ≈ 0.458675 at unit distance, gap and T."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "Heat.extrusion",
+     "statement": "(b) On every real normed space (filed: finite-dimensional E): if r ∈ F, F good, and u₀ = (y₀, b₀) with b₀ < 0, then U_r(F ∪ (F + u₀)) = U_r(F) + hc(‖y₀‖, −b₀/T).",
+     "hypotheses": [
+      "r ∈ F",
+      "b₀ < 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Bose/Extrusion.lean"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "single_row",
+       "kind": "compatibility",
+       "statement": "F = {r}: (b) is the one-wire value of 7.2(a)."
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "Heat.formula",
+     "statement": "(c) For a heat on finite-dimensional E and F good for r, gain_(r,F) is ν_T-integrable and U_r(F) = ∫ gain_(r,F) dν_T. (d) Hence for airs with t_i → T the thermal values tend to ∫ gain dν_T; for one price with Euclidean pair distances on σ(E), thermal_P(σ, T, r, F) = ∫ gain dν_T; and for S = E with Euclidean d, model(r, F) = ∫ gain dν_1.",
+     "hypotheses": [
+      "E finite-dimensional",
+      "F good for r",
+      "T > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Bose/Profile.lean, FlatMix.lean, Linearize.lean, Represent.lean, Formula.lean (Heat.formula, Air.formula, Air.const, thermal_formula, model_formula); compared with OAI26RHE pp. 179–180"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.5",
+      "target:4.4",
+      "target:4.6",
+      "target:6.6",
+      "target:7.1",
+      "target:7.2",
+      "target:7.3",
+      "roadmap:InfinitelyDivisibleLawsAndTriangularArrays §3.8",
+      "mathlib:riesz_extension",
+      "mathlib:RealRMK.rieszMeasure",
+      "mathlib:geometric_hahn_banach_compact_closed"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_tap",
+       "kind": "compatibility",
+       "statement": "For F = {p}, ∫ gain dν_T = hc(‖y_p − y_r‖, (b_r − b_p)/T) by 1.5(f), which is 7.2(a)."
+      },
+      {
+       "name": "unit_values",
+       "kind": "computation",
+       "statement": "At unit distance, gap and T both sides are ≈ 0.458675."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Doubling",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "Doubles",
+     "statement": "f doubles with width w and constant c if |f(2t) − f(t) − w·ln 2| ≤ c/t for all t > 0; then c ≥ 0, |f(2^n t) − f(t) − n·w·ln 2| ≤ 2c/t, and differences double.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Bose/Doubling.lean (Doubles, Doubles.sub, Doubles.nonneg, Doubles.iter)"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "thermal_doubles",
+     "statement": "For F good for r on a set Y, b a lower bound of the scores of F ∪ {r} and c = max(Σ_F (score p − b), Σ_F (score r − score p))/2: for every S, K, W, nonarchimedean v, price P and σ : Y → S, t ↦ thermal_P(σ, t, r, F) doubles with width W(σ(sites of F ∪ {r})) and constant c.",
+     "hypotheses": [
+      "F good for r",
+      "b ≤ every score of F ∪ {r}"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Bose/Doubling.lean (sites, Doubling), Digit.lean (thin, thick, thick_le, thin_le, thick_eq), Jet.lean (reconstruction), JetMove.lean, Assembly.lean (doubling)"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:6.4",
+      "target:6.7",
+      "target:8.1",
+      "roadmap:ArithmeticInterpolationDeterminants §1.1",
+      "roadmap:ArithmeticInterpolationDeterminants §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_tap",
+       "kind": "computation",
+       "statement": "One tap at D = c₀ = t = 1: f(2) − f(1) − ln 2 ≈ −0.219070, within c/t = 1/2; in general within c₀/(4t)."
+      },
+      {
+       "name": "degenerate",
+       "kind": "degenerate",
+       "statement": "F = ∅ or {r}: thermal value 0, width 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "The width of a price on a Euclidean flat",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "Air.width_limit",
+     "statement": "(a) For every air on finite-dimensional E and nonempty finite s ⊂ E, W_i(σ_i(s)) → w(s) = √(2π)·∫ max_(x∈s)⟨x, g⟩ dγ_E along u.",
+     "hypotheses": [
+      "E finite-dimensional",
+      "s nonempty finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/GWidth.lean (gwidth), RankCircuits/Bose/Echo.lean (Echo, echo, defect_bound, pin), Width.lean (ridge_tail, integral_cap, Air.width_of_doubling), Assembly.lean (Air.width_limit)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:3.2",
+      "target:6.7",
+      "target:7.4",
+      "target:8.2",
+      "roadmap:ArithmeticTensorProductFormula §1.1",
+      "roadmap:ArithmeticTensorProductFormula §1.3",
+      "gap:gaussian-scale-mixtures-sfinite"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cap_integral",
+       "kind": "computation",
+       "statement": "∫_0^1 w(s)/(1 + y) dy = w(s)·ln 2."
+      },
+      {
+       "name": "uniform_constant",
+       "kind": "computation",
+       "statement": "For the probes F_2 the doubling constant is |s|, independent of the price."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "width_formula",
+     "statement": "(b) For finite-dimensional E, a price P at W for nonarchimedean v and σ : E → S with d(σ x, σ y) = ‖x − y‖: W(σ(s)) = w(s). (c) Added: the same, along airs and for one price, on every real inner product space E with W(s) the first intrinsic volume.",
+     "hypotheses": [
+      "d(σ x, σ y) = ‖x − y‖ on E"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Bose/Assembly.lean (width_formula); compared with OAI26RHE §3.2.1.2, p. 130; (c) written here"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "roadmap:ArithmeticTensorProductFormula §1.2",
+      "roadmap:ArithmeticTensorProductFormula §1.3",
+      "roadmap:SpectralPointsOfPlacedTensors §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_points",
+       "kind": "degenerate",
+       "statement": "s = {x, y}: the hypothesis."
+      },
+      {
+       "name": "line",
+       "kind": "computation",
+       "statement": "w({0, 1, 2}) = 2 on a line."
+      },
+      {
+       "name": "triangle",
+       "kind": "compatibility",
+       "statement": "For ln 2 times a dual-test price on ℝ² with Euclidean wires, W of a triangle is half its perimeter."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormula",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§3.1",
+    "§7.4",
+    "§9.1",
+    "§9.3",
+    "§9.5",
+    "§11.5"
+   ],
+   "what": "Gaussian width and its formula; tariffs, layouts, prices at a tariff and the dictionary with local prices; views; countable soft maxima; Bose measures and their hinge integrals; determination of B_0 by hinge integrals. §11.7 for comparison."
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "The measure Λ_E, σ-finite, isometry invariant, scaling and unit half-space masses."
+  },
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "sections": [
+    "§8.1",
+    "§8.2",
+    "§8.3",
+    "§8.4",
+    "§9.2"
+   ],
+   "what": "Soft maxima, block families, flexible and local prices, sum bound, labels, wires and moving legs."
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§1.1",
+    "§6.1",
+    "§6.2",
+    "§8.4"
+   ],
+   "what": "Joint convexity in the placement; wire laws; classes of pseudometrics and the tensor-free metric theorem; dual-test prices."
+  },
+  {
+   "roadmap": "SpectralPointsOfPlacedTensors",
+   "sections": [
+    "§8.1"
+   ],
+   "what": "The first intrinsic volume W; §§4.2, 4.4 and 8.3 for comparison."
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "sections": [
+    "§1.4"
+   ],
+   "what": "Dual-test prices as local prices; §§5.1, 5.2 for comparison."
+  },
+  {
+   "roadmap": "StandardDistributions",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "The Laplace law; with the two planned additions (gaps)."
+  },
+  {
+   "roadmap": "InfinitelyDivisibleLawsAndTriangularArrays",
+   "sections": [
+    "§3.8"
+   ],
+   "what": "Determination of a measure by its hinge integrals, the addition ArithmeticTensorProductFormula makes to Layer 3."
+  },
+  {
+   "roadmap": "LargeDeviations",
+   "sections": [
+    "§6.1"
+   ],
+   "what": "The method of types."
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§1.1",
+    "§6.2"
+   ],
+   "what": "The CN inequality; normed CAT(0) spaces are inner product spaces."
+  },
+  {
+   "roadmap": "ArithmeticInterpolationDeterminants",
+   "sections": [
+    "§1.1",
+    "§1.3"
+   ],
+   "what": "Hermite interpolation and the confluent Vandermonde determinant."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIII",
+   "what": "Planned. Filed §§3–4 → Layers 3 and 4."
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartV",
+   "what": "Planned. The CN clause of §4 → 4.5(f), 4.6(c)."
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVI",
+   "what": "Planned. §4, the CN clause → 4.5(f), 4.6(c)."
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartX",
+   "what": "Planned. §3(a)–(c), (v), (vi) → 3.1–3.3, 3.5; §4(a)–(e) → 4.1, 4.2, 4.6, 4.4, 4.3; §6(g) → 6.5(g); §8 → 8.2; §9 → Layer 9."
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartII",
+   "what": "Planned. §1 → Layer 1; §3 → Layer 3; §4(b)–(d) → 4.2, 4.6, 4.4; §5 → Layer 5; §6 → Layer 6; §7 → Layer 7; §9(a) → 9.1."
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "what": "Planned. §1, Λ on every Euclidean space and its density → Layer 1 with PressureLawsAndTaggedPackets §1.2, and 1.4(g)."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "gaussian-scale-mixtures-sfinite",
+   "title": "Gaussian scale mixtures with an s-finite mixing measure",
+   "neededBy": [
+    "1.1",
+    "1.3",
+    "1.4",
+    "1.5",
+    "9.1"
+   ],
+   "detail": "StandardDistributions §11.1 has Gaussian scale mixtures with a probability mixing law only; ν_t and Λ need an s-finite, infinite mixing measure on (0, ∞). Planned as a supplier addition with its full unit in the README's supplier contracts.",
+   "needs": "For an s-finite Borel measure ρ on (0, ∞), the image M_E(ρ) of γ_E ⊗ ρ under (g, r) ↦ r·g off 0 is countably additive and positively homogeneous in ρ, commutes with dilations, is absolutely continuous, and has M_E(ρ){f > a} = ∫_(f>0) ρ(a/f(g), ∞) dγ_E for Borel f ≥ 0 positively homogeneous of degree 1.",
+   "supplier": "StandardDistributions",
+   "section": "Layer 11: multivariate t and Gaussian transformations"
+  },
+  {
+   "slug": "laplace-gaussian-variance-mixture",
+   "title": "The Laplace law as a Gaussian variance mixture",
+   "neededBy": [
+    "1.5"
+   ],
+   "detail": "StandardDistributions §3.1 and Tau Ceti have the Laplace law, as a law and as a difference of exponentials, but not as b·√(2V)·Z. Planned as a supplier addition with its full unit in the README's supplier contracts.",
+   "needs": "For V exponential of mean 1 and Z standard normal, independent, and b ≠ 0, b·√(2V)·Z is Laplace of location 0 and scale |b|, and ⟨x, b·√(2V)·G⟩ is Laplace of scale |b|·‖x‖ for G standard Gaussian on E and x ≠ 0.",
+   "supplier": "StandardDistributions",
+   "section": "Layer 3: new scalar families"
+  },
+  {
+   "slug": "cn-inequality-wire-metric-classes",
+   "title": "The CN inequality for classes of pseudometrics with the wire laws",
+   "neededBy": [
+    "4.6"
+   ],
+   "detail": "Step 2 of the route of ArithmeticTensorPricesPartII §6.2, read as a statement. That roadmap is in a pull request, not on main, so the statement is planned here as 4.5, in a section of its own that says where it belongs.",
+   "needs": "Every member of a class of pseudometrics as in ArithmeticTensorPricesPartII §6.2 satisfies the CN inequality at every point at fraction t between two others.",
+   "supplier": "ArithmeticTensorProductFormulaPartII",
+   "section": "4.5 (a section of its own; belongs with ArithmeticTensorPricesPartII Layer 6: Wire geometry of prices)"
+  }
+ ]
+}
