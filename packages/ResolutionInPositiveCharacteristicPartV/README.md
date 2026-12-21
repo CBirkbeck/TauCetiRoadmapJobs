@@ -479,6 +479,8 @@ Let Γ be a linearly ordered abelian group, h a log valuation of K with values i
 
 In particular, take k perfect, a Cartier frame of A, and a finite-dimensional subspace U ⊆ K with C_e(U) ⊆ U. Then a finite t ⊆ U ∖ {0}, chosen before any value group, spans every f ∈ U by members of value ≤ h(f), for every log valuation h trivial on k for which the frame is orthogonal. (OAI26lib, S/CartierFrame/Adaptation.lean: exists_spanning_set_of_semilinear, exists_adapted_spanning_set.)
 
+**The form with Γ fixed.** Let k be perfect of characteristic p and fix a linearly ordered abelian group Γ. For a Cartier frame of A and a finite-dimensional subspace U ⊆ K with C_e(U) ⊆ U for every e, there is a finite set t ⊆ U ∖ {0} such that every f ∈ U lies in the k-span of {y ∈ t : h(y) ≤ h(f)}, for every log valuation h of K with values in Γ, trivial on k, for which the frame is orthogonal. Here Γ is fixed before t is chosen, as in OAI26lib, S/CartierFrame/Adaptation.lean: exists_adapted_spanning_set. It follows from the frame case above: the t chosen there before any value group serves Γ.
+
 *Needs:* 2.1; PurityForFlatCohomology Layer 5 (its section on semilinear systems over a field with finite fixed field); Mathlib `Module.Free`, `Module.finBasis`.
 
 *API.*
@@ -498,11 +500,13 @@ Route:
 - *The line.* For U = span{1, t} and the frame (t), t = {1, t} works: for orthogonal h, h(a + bt) = max(h(a), h(bt)).
 - *Orthogonality is needed.* Let k be infinite and h_c = −ord_(t−c) for c ∈ k^×. The only members of U of h_c-value ≤ −1 are the multiples of t − c. So a set t serving every h_c would need a multiple of every t − c, c ∈ k^×, and no finite set does, since k^× is infinite. The frame (t) is orthogonal for none of them: h_c(t − c) = −1 < 0 = max(h_c(t), h_c(c)). At c = 0 it is orthogonal, as for −ε·ord_t in 2.1, Checks: h_0(1 + t) = 0 = max(h_0(1), h_0(t)).
 
-*Status (as filed):* T2. The form here takes t before Γ, h and the φ_i.
+*Status (as filed):* T2, for the form with Γ fixed. The statement above takes t before Γ, h and the φ_i, and the form with Γ fixed follows from it.
 
 ### 3.3 Monomial expansions of bounded value
 
 **Statement** (`CartierFrame.exists_monomial_expansion`). Let k be perfect of characteristic p, (x, d) a Cartier frame of A and V a generating space of A. There is a finite set Y_F of nonzero elements of A with the following property. For every N there is a finite set of monomials m = (y/d³)^q·∏_i x_i^(e_i), with y ∈ Y_F, p | q ≤ p(N + 1) and e_i < q, such that every f ∈ Vᴺ lies in the k-span of {m : h(m) ≤ h(f)}. This holds for every linearly ordered abelian group Γ and every log valuation h of K with values in Γ, trivial on k, for which the frame is orthogonal. Y_F is chosen before Γ. (OAI26lib, S/CartierFrame/Expansion.lean: exists_monomial_expansion.)
+
+**The form with Γ fixed.** Under the same hypotheses, fix a linearly ordered abelian group Γ. There is a finite set Y_F of nonzero elements of A such that for every N some finite set of monomials (y/d³)^q·∏_i x_i^(e_i), with y ∈ Y_F, p | q ≤ p(N + 1) and e_i < q, spans every f ∈ Vᴺ over k by monomials m with h(m) ≤ h(f), for every log valuation h of K with values in Γ, trivial on k, for which the frame is orthogonal. Here Γ is fixed before Y_F is chosen, as in OAI26lib, S/CartierFrame/Expansion.lean: exists_monomial_expansion. It follows from the statement above: the Y_F and the monomials chosen there before any value group serve Γ.
 
 *Needs:* 2.1, 3.1, 3.2.
 
@@ -523,7 +527,7 @@ Route:
 - *The line.* For A = k[t], the frame (t) with d = 1 and V = span{1, t}, Y_F = {1} works. With q = p^l, l ≥ 1 least with p^l > N, q ≤ p(N + 1) and t^m = 1^q·t^m for m ≤ N. Orthogonality gives h(Σ a_m t^m) = max h(a_m t^m), by iterating 2.1(c).
 - *The exponent bound at small N.* For p = 2 and N = 0, 1, 2 the route takes q = 2, 2, 4, within the bounds p(N + 1) = 2, 4, 6; for p = 3 it takes q = 3 for N = 0, 1, 2, within 3, 6, 9. In every case q > N, so the monomials t^m, m ≤ N, have exponents e < q. A choice of q ≤ N would miss t^N, and the bound p(N + 1) is attained at N = 0.
 
-*Status (as filed):* T2. The route here completes it.
+*Status (as filed):* T2, for the form with Γ fixed, which follows from the statement above. The route here completes it.
 
 ### Examples
 

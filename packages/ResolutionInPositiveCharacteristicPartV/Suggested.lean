@@ -423,7 +423,8 @@ There is a finite set `Y` of nonzero elements of `A` such that for every `N` som
 monomials `(y/d³)^q·∏ x_i^(e_i)`, `y ∈ Y`, `p ∣ q ≤ p(N + 1)`, `e_i < q`, spans every `f ∈ Vᴺ` by
 monomials `m` with `h(m) ≤ h(f)`, for every linearly ordered abelian group of values and every log
 valuation `h` trivial on `k` for which the frame is orthogonal. `Y` and the monomials are chosen
-before the value group. -/
+before the value group; the form with the value group fixed first (README 3.3) follows by
+specialisation. -/
 theorem CartierFrame.exists_monomial_expansion (p : ℕ) [Fact p.Prime] [CharP k p]
     [PerfectField k] {A : Subalgebra k K} [IsFractionRing A K] (F : CartierFrame k A p)
     {V : Submodule k K} (hV : IsGeneratingSpace A V) :
