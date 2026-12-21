@@ -1,0 +1,552 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SymplecticContactAndFloerTopologyDictionary"
+
+[[source]]
+id = "CHLS07"
+authors = "K. Cieliebak, H. Hofer, J. Latschev, F. Schlenk"
+title = "Quantitative symplectic geometry"
+year = 2005
+arxiv = "math/0506191v1"
+locator_scheme = "section"
+locator = "§§2.1–2.3, 3.2, 4.1"
+url = "https://arxiv.org/abs/math/0506191v1"
+fetched_from = "https://arxiv.org/pdf/math/0506191v1"
+fetched_at = "2026-12-21T15:03:22Z"
+sha256 = "afae6b9568c75b20b2114c9b7ad9e7d8fa951de1f1cc27b6a214fe007df766bd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["Layer 1 §1.1 (capacity axioms)", "Layer 1 §1.2 (Gromov width)", "Layer 1 §1.4 (Hofer–Zehnder capacity)", "Layer 1 §1.6 (Ekeland–Hofer capacities)"]
+
+[[source]]
+id = "AAO08"
+authors = "Shiri Artstein-Avidan, Yaron Ostrover"
+title = "A Brunn-Minkowski Inequality for Symplectic Capacities of Convex Domains"
+year = 2007
+arxiv = "0712.2631v2"
+locator_scheme = "section"
+locator = "§1.3, equation (1.3.1) and Theorem 1.3"
+url = "https://arxiv.org/abs/0712.2631v2"
+fetched_from = "https://arxiv.org/pdf/0712.2631v2"
+fetched_at = "2026-12-21T15:04:05Z"
+sha256 = "e332ef5a048c5965faa03d3ce9c088ddb2d9468d485a9d8f3ebb93ea89885cf5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2"
+cited_for = ["Layer 1 §1.5 (Ekeland–Hofer–Zehnder capacity of convex bodies)"]
+
+[[source]]
+id = "GH18"
+authors = "Jean Gutt, Michael Hutchings"
+title = "Symplectic capacities from positive S^1-equivariant symplectic homology"
+year = 2017
+venue = "Algebr. Geom. Topol. 18 (2018) 3537-3600"
+doi = "10.2140/agt.2018.18.3537"
+arxiv = "1707.06514v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.1 and Example 1.8"
+url = "https://arxiv.org/abs/1707.06514v1"
+fetched_from = "https://arxiv.org/pdf/1707.06514v1"
+fetched_at = "2026-12-21T15:04:12Z"
+sha256 = "3d73acd3cee21328cb1f77ee45d8e8621b3f6fbc925cdc31925834642a3dc9e7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["Layer 1 §1.6 (comparison with the Gutt–Hutchings capacities on ellipsoids)"]
+
+[[source]]
+id = "MS12"
+authors = "Dusa McDuff, Felix Schlenk"
+title = "The embedding capacity of 4-dimensional symplectic ellipsoids"
+year = 2009
+arxiv = "0912.0532v2"
+locator_scheme = "section"
+locator = "§1.1, equation (1.1) and Lemma 1.1.1"
+url = "https://arxiv.org/abs/0912.0532v2"
+fetched_from = "https://arxiv.org/pdf/0912.0532v2"
+fetched_at = "2026-12-21T15:04:20Z"
+sha256 = "3619963443d283308a9a693ffcdb9b2053f43a60ab985f985365e0080da6d759"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2"
+cited_for = ["Layer 1 §1.7 (ellipsoid embedding function)"]
+
+[[source]]
+id = "CGHMP"
+authors = "Dan Cristofaro-Gardiner, Tara S. Holm, Alessia Mandini, Ana Rita Pires"
+title = "On infinite staircases in toric symplectic four-manifolds"
+year = 2020
+venue = "Journal of Differential Geometry, Vol. 129, Issue 2 (2025), pp. 335-413"
+doi = "10.4310/jdg/1738162121"
+arxiv = "2004.13062v4"
+locator_scheme = "theorem"
+locator = "equation (1.1) and Definition 1.2"
+url = "https://arxiv.org/abs/2004.13062v4"
+fetched_from = "https://arxiv.org/pdf/2004.13062v4"
+fetched_at = "2026-12-21T15:04:52Z"
+sha256 = "665cc86b03d0747465e2b0d6be6cbccb9a12da8b6b8d956db9adc87b5e4f8285"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v4"
+cited_for = ["Layer 1 §1.9 (infinite staircase)"]
+
+[[source]]
+id = "CGHM18"
+authors = "Dan Cristofaro-Gardiner, Richard Hind, Dusa McDuff"
+title = "The ghost stairs stabilize to sharp symplectic embedding obstructions"
+year = 2017
+doi = "10.1112/topo.12055"
+arxiv = "1702.03607v1"
+locator_scheme = "section"
+locator = "§1.1"
+url = "https://arxiv.org/abs/1702.03607v1"
+fetched_from = "https://arxiv.org/pdf/1702.03607v1"
+fetched_at = "2026-12-21T15:04:58Z"
+sha256 = "71e8561c2970383985044ed1dc1f9e0e2ce7be73cc437e13b9099a57933e8580"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["Layer 1 §1.10 (stabilized ellipsoid embedding function)"]
+
+[[source]]
+id = "ABE25"
+authors = "Alberto Abbondandolo, Gabriele Benedetti, Oliver Edtmair"
+title = "Symplectic capacities of domains close to the ball and Banach–Mazur geodesics in the space of contact forms"
+year = 2025
+venue = "Duke Mathematical Journal 174"
+doi = "10.1215/00127094-2024-0066"
+arxiv = "2312.07363v1"
+locator_scheme = "section"
+locator = "§1 (capacity axioms, the inequality (1), higher capacities)"
+url = "https://arxiv.org/abs/2312.07363v1"
+fetched_from = "https://arxiv.org/pdf/2312.07363v1"
+fetched_at = "2026-12-21T15:05:10Z"
+sha256 = "695a5a3474576d5dc08c1e1755088a16c52c5a0e0ba2cd661ef10e30123624f4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["Layer 1 §1.1 (relative and intrinsic capacities)", "Layer 1 §1.3 (cylindrical capacity)", "Layer 1 §1.6 (Ekeland–Hofer capacities)"]
+
+[[source]]
+id = "MSi25"
+authors = "Dusa McDuff, Kyler Siegel"
+title = "Singular algebraic curves and infinite symplectic staircases"
+year = 2025
+venue = "Inventiones mathematicae 242"
+doi = "10.1007/s00222-025-01359-4"
+arxiv = "2404.14702v3"
+locator_scheme = "section"
+locator = "§1.2 equation (1.2.3), §1.3 equation (1.3.1), Theorem A"
+url = "https://arxiv.org/abs/2404.14702v3"
+fetched_from = "https://arxiv.org/pdf/2404.14702v3"
+fetched_at = "2026-12-21T15:05:22Z"
+sha256 = "04c10e13091443ff6771b03b62a6130fe55ed2c011964d03cb952f200134c777"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["Layer 1 §1.7 (ellipsoid embedding function)", "Layer 1 §1.8 (full filling)", "Layer 1 §1.9 (infinite staircase)", "Layer 1 §1.10 (stabilization)"]
+
+[[source]]
+id = "EH90"
+authors = "Ivar Ekeland, Helmut Hofer"
+title = "Symplectic topology and Hamiltonian dynamics II"
+year = 1990
+venue = "Mathematische Zeitschrift 203"
+doi = "10.1007/BF02570756"
+locator_scheme = "theorem"
+locator = "Propositions 4 and 5"
+url = "https://doi.org/10.1007/BF02570756"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["Layer 1 §1.6 (Ekeland–Hofer capacities and their values on ellipsoids and polydiscs)"]
+
+[[source]]
+id = "FR78"
+authors = "Edward R. Fadell, Paul H. Rabinowitz"
+title = "Generalized cohomological index theories for Lie group actions with an application to bifurcation questions for Hamiltonian systems"
+year = 1978
+venue = "Inventiones Mathematicae 45"
+doi = "10.1007/BF01390270"
+locator_scheme = "section"
+locator = "whole paper"
+url = "https://doi.org/10.1007/BF01390270"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["Layer 1 §1.6 (the S¹ cohomological index)"]
+
+[[source]]
+id = "EN18"
+authors = "John B. Etnyre, Lenhard L. Ng"
+title = "Legendrian contact homology in $\\mathbb{R}^3$"
+year = 2018
+venue = "Surveys in 3-manifold topology and geometry (Surveys in Differential Geometry volume 25), 103-161 (2020)"
+arxiv = "1811.10966v5"
+locator_scheme = "section"
+locator = "§§2.1–2.2, 3.1, 3.3, 4.1, 6.3 and Theorem 3.8"
+url = "https://arxiv.org/abs/1811.10966v5"
+fetched_from = "https://arxiv.org/pdf/1811.10966v5"
+fetched_at = "2026-12-21T15:05:46Z"
+sha256 = "3678b76a7f09922151056daaec27c88f1bb7de559497a4ec60f2769968c8c914"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v5"
+cited_for = ["Layer 2 §2.1 (Legendrian links, projections, Reeb chords)", "Layer 2 §2.2 (Maslov potentials)", "Layer 2 §2.3 (Chekanov–Eliashberg algebra)", "Layer 2 §2.4 (augmentations)"]
+
+[[source]]
+id = "Che02"
+authors = "Yuri Chekanov"
+title = "Differential algebra of Legendrian links"
+year = 2002
+venue = "Inventiones Mathematicae 150"
+doi = "10.1007/s002220200212"
+locator_scheme = "section"
+locator = "whole paper"
+url = "https://doi.org/10.1007/s002220200212"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["Layer 2 §2.3 (Chekanov's ℤ/2 algebra)"]
+
+[[source]]
+id = "ENS02"
+authors = "John B. Etnyre, Lenhard L. Ng, Joshua M. Sabloff"
+title = "Invariants of Legendrian Knots and Coherent Orientations"
+year = 2001
+venue = "J. Symplectic Geom. 1 (2002), 321-367"
+arxiv = "math/0101145v3"
+locator_scheme = "section"
+locator = "§§3.1–3.2 and Theorem 3.7"
+url = "https://arxiv.org/abs/math/0101145v3"
+fetched_from = "https://arxiv.org/pdf/math/0101145v3"
+fetched_at = "2026-12-21T15:05:56Z"
+sha256 = "46dd20addca6ff52b220f21914b98d57fd864beb004ec5f9343e65f9569925cd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["Layer 2 §2.3 (the algebra over ℤ[t, t⁻¹] and its signs)"]
+
+[[source]]
+id = "Ng03"
+authors = "Lenhard L. Ng"
+title = "Computable Legendrian invariants"
+year = 2000
+venue = "Topology 42 (2003), 55-82"
+arxiv = "math/0011265v2"
+locator_scheme = "section"
+locator = "§§2.1–2.2 and 2.5"
+url = "https://arxiv.org/abs/math/0011265v2"
+fetched_from = "https://arxiv.org/pdf/math/0011265v2"
+fetched_at = "2026-12-21T15:06:01Z"
+sha256 = "2607321b9826f7604aa90c360eb33dc4fd3ed779cadab44915d34a9687780f51"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2"
+cited_for = ["Layer 2 §2.2 (Maslov potentials on fronts)", "Layer 2 §2.3 (the algebra from a front)"]
+
+[[source]]
+id = "EHK16"
+authors = "Tobias Ekholm, Ko Honda, Tamás Kálmán"
+title = "Legendrian knots and exact Lagrangian cobordisms"
+year = 2012
+arxiv = "1212.1519v3"
+locator_scheme = "theorem"
+locator = "Definition 1.1"
+url = "https://arxiv.org/abs/1212.1519v3"
+fetched_from = "https://arxiv.org/pdf/1212.1519v3"
+fetched_at = "2026-12-21T15:06:14Z"
+sha256 = "0db5111667eeb10a84696d2def79a118ddf45612f955c8ca275360b98ca0a961"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["Layer 2 §2.5 (exact Lagrangian cobordisms and fillings)"]
+
+[[source]]
+id = "PT20"
+authors = "James Pascaleff, Dmitry Tonkonog"
+title = "The wall-crossing formula and Lagrangian mutations"
+year = 2017
+arxiv = "1711.03209v3"
+locator_scheme = "section"
+locator = "Definition 4.10, Lemma 4.11, §4.5 and Lemma 4.17"
+url = "https://arxiv.org/abs/1711.03209v3"
+fetched_from = "https://arxiv.org/pdf/1711.03209v3"
+fetched_at = "2026-12-21T15:06:26Z"
+sha256 = "516f750d2f0789ea5fa2e49b59b459486664eca64cf935b9a477f9a4f8d06db2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["Layer 2 §2.6 (Lagrangian disk surgery, local model)"]
+
+[[source]]
+id = "CG24"
+authors = "Roger Casals, Honghao Gao"
+title = "A Lagrangian filling for every cluster seed"
+year = 2024
+venue = "Inventiones mathematicae 237"
+doi = "10.1007/s00222-024-01268-y"
+arxiv = "2308.00043v3"
+locator_scheme = "theorem"
+locator = "Definition 4.1 and §4.4"
+url = "https://arxiv.org/abs/2308.00043v3"
+fetched_from = "https://arxiv.org/pdf/2308.00043v3"
+fetched_at = "2026-12-21T15:06:39Z"
+sha256 = "860fe0f33262f7e52df5ad21fa9103ef6ed16f367559aca7d5dc32088046cde1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["Layer 2 §2.6 (L-compressing disks and disk surgery)", "Layer 2 §2.7 (merodromy)"]
+
+[[source]]
+id = "CW"
+authors = "Roger Casals, Daping Weng"
+title = "Microlocal Theory of Legendrian Links and Cluster Algebras"
+year = 2022
+arxiv = "2204.13244v3"
+locator_scheme = "theorem"
+locator = "§4.6.1 and Definition 4.10; §2.7 and Definition 2.14"
+url = "https://arxiv.org/abs/2204.13244v3"
+fetched_from = "https://arxiv.org/pdf/2204.13244v3"
+fetched_at = "2026-12-21T15:06:47Z"
+sha256 = "53ae26dc5558300b947f34eb8c47d4f3a4b4eaa5e3401dde9dd1b730bcfefe45"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["Layer 2 §2.7 (microlocal merodromy)"]
+
+[[source]]
+id = "STZ19"
+authors = "Vivek Shende, David Treumann, Harold Williams, Eric Zaslow"
+title = "Cluster varieties from Legendrian knots"
+year = 2015
+venue = "Duke Math. J. 168, no. 15 (2019), 2801-2871"
+doi = "10.1215/00127094-2019-0027"
+arxiv = "1512.08942v3"
+locator_scheme = "section"
+locator = "§§2–3"
+url = "https://arxiv.org/abs/1512.08942v3"
+fetched_from = "https://arxiv.org/pdf/1512.08942v3"
+fetched_at = "2026-12-21T15:06:52Z"
+sha256 = "7ae3940a63ebccf5d1902fbaf6582bcd14972a5f03f3030a07ab02e8e0c359ba"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["Layer 2 §2.7 (microlocal rank-one sheaves, comparison only)"]
+
+[[source]]
+id = "KMOS07"
+authors = "Peter Kronheimer, Tomasz Mrowka, Peter Ozsvath, Zoltan Szabo"
+title = "Monopoles and lens space surgeries"
+year = 2003
+arxiv = "math/0310164v2"
+locator_scheme = "section"
+locator = "§§2.1, 4.1–4.2, 4.5 (Definition 4.5) and 4.7"
+url = "https://arxiv.org/abs/math/0310164v2"
+fetched_from = "https://arxiv.org/pdf/math/0310164v2"
+fetched_at = "2026-12-21T15:06:59Z"
+sha256 = "947e8c06b264495d5c685b87d45d781249ac139592bddf4a805c5f3a1e7aea83"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2"
+cited_for = ["Layer 3 §§3.3–3.7 (blow-up, functional, trajectories, the three complexes)"]
+
+[[source]]
+id = "Man03"
+authors = "Ciprian Manolescu"
+title = "Seiberg-Witten-Floer stable homotopy type of three-manifolds with b_1=0"
+year = 2001
+venue = "Geom. Topol. 7 (2003) 889-932"
+doi = "10.2140/gt.2003.7.889"
+arxiv = "math/0104024v5"
+locator_scheme = "section"
+locator = "§1 and §§3–6"
+url = "https://arxiv.org/abs/math/0104024v5"
+fetched_from = "https://arxiv.org/pdf/math/0104024v5"
+fetched_at = "2026-12-21T15:07:06Z"
+sha256 = "fef0153ea68d6c047318f83f2bfe9631b528887760603f7c815d4269450a7a6c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v5"
+cited_for = ["Layer 3 §3.9 (equivariant Conley index)", "Layer 3 §3.10 (equivariant graded suspension category)", "Layer 3 §3.11 (Seiberg–Witten Floer homotopy type)"]
+
+[[source]]
+id = "Man16"
+authors = "Ciprian Manolescu"
+title = "Pin(2)-equivariant Seiberg-Witten Floer homology and the Triangulation Conjecture"
+year = 2013
+arxiv = "1303.2354v4"
+locator_scheme = "section"
+locator = "§2 and §3.4"
+url = "https://arxiv.org/abs/1303.2354v4"
+fetched_from = "https://arxiv.org/pdf/1303.2354v4"
+fetched_at = "2026-12-21T15:07:11Z"
+sha256 = "cad3ace3ae1ac22a748182b283ba61242539dc33574d544cd6195cd8bc55ee8e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v4"
+cited_for = ["Layer 3 §3.11 (Pin(2)-equivariant version)"]
+
+[[source]]
+id = "LM18"
+authors = "Tye Lidman, Ciprian Manolescu"
+title = "The equivalence of two Seiberg-Witten Floer homologies"
+year = 2016
+arxiv = "1603.00582v2"
+locator_scheme = "section"
+locator = "§§2.4–2.6, 3.1–3.5 and 4.1–4.8"
+url = "https://arxiv.org/abs/1603.00582v2"
+fetched_from = "https://arxiv.org/pdf/1603.00582v2"
+fetched_at = "2026-12-21T15:07:21Z"
+sha256 = "f637f5a812058930182d97a2930d1a5bc73f814778ac8589df39bb9e152ee19f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2"
+cited_for = ["Layer 3 §3.2 (normalizations of the Chern–Simons–Dirac functional)", "Layer 3 §3.4 (tame and admissible perturbations)", "Layer 3 §3.9 (Conley index)", "Layer 3 §3.7 (monopole Floer homology and gradings)"]
+
+[[source]]
+id = "KLMM26"
+authors = "Hokuto Konno, Jianfeng Lin, Anubhav Mukherjee, Juan Muñoz-Echániz"
+title = "On 4-dimensional Dehn twists and Milnor fibrations"
+year = 2026
+venue = "Duke Mathematical Journal 175"
+doi = "10.1215/00127094-2026-0006"
+arxiv = "2409.11961v1"
+locator_scheme = "section"
+locator = "§6.1"
+url = "https://arxiv.org/abs/2409.11961v1"
+fetched_from = "https://arxiv.org/pdf/2409.11961v1"
+fetched_at = "2026-12-21T15:07:31Z"
+sha256 = "2e280fb5573e21dcf3e6ded90ccd4cf779b01e13d8a52ed94aba7a1e1c106b51"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["Layer 3 §3.6 (Morse–Bott monopole Floer complexes, consumer use)"]
+
+[[source]]
+id = "KPT26"
+authors = "Sungkyung Kang, JungHwan Park, Masaki Taniguchi"
+title = "Exotic Dehn twists and homotopy coherent group actions"
+year = 2025
+venue = "Inventiones mathematicae 243"
+doi = "10.1007/s00222-025-01378-1"
+arxiv = "2409.11806v2"
+locator_scheme = "section"
+locator = "§3 and Definition 5.1"
+url = "https://arxiv.org/abs/2409.11806v2"
+fetched_from = "https://arxiv.org/pdf/2409.11806v2"
+fetched_at = "2026-12-21T15:07:38Z"
+sha256 = "0ad3cd03c3dce2d4757fbb3f4fa0fce95a7b228b3d369f652b952a1b79f7c134"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2"
+cited_for = ["Layer 3 §3.11 ((S¹ × ℤ/p)-equivariant version, consumer use)"]
+
+[[source]]
+id = "HKO26"
+authors = "Pazit Haim-Kislev, Yaron Ostrover"
+title = "A Counterexample to Viterbo's Conjecture"
+year = 2024
+arxiv = "2405.16513v3"
+locator_scheme = "theorem"
+locator = "§1, Definition 1.1 and Theorem 1.3"
+url = "https://arxiv.org/abs/2405.16513v3"
+fetched_from = "https://arxiv.org/pdf/2405.16513v3"
+fetched_at = "2026-12-21T15:09:41Z"
+sha256 = "392962378a10e4631e3d5d7e7067e9d4a60594f9aedca7d8501a9ad07d39d95c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["Layer 1 §1.1 (capacity normalization)", "Layer 1 §1.5 (Ekeland–Hofer–Zehnder capacity, consumer use)"]
+
+[[source]]
+id = "HZ94"
+authors = "Helmut Hofer, Eduard Zehnder"
+title = "Symplectic Invariants and Hamiltonian Dynamics"
+year = 1994
+doi = "10.1007/978-3-0348-8540-9"
+locator_scheme = "chapter"
+locator = "3"
+url = "https://doi.org/10.1007/978-3-0348-8540-9"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["Layer 1 §1.4 (Hofer–Zehnder capacity)"]
+
+[[source]]
+id = "Lin18"
+authors = "Francesco Lin"
+title = "A Morse-Bott approach to monopole Floer homology and the Triangulation conjecture"
+year = 2014
+arxiv = "1404.4561v2"
+locator_scheme = "theorem"
+locator = "Definition 4.2.1"
+url = "https://arxiv.org/abs/1404.4561v2"
+fetched_from = "https://arxiv.org/pdf/1404.4561v2"
+fetched_at = "2026-12-21T15:09:58Z"
+sha256 = "efb76443f8133e39257a05312fa6c0d5155acc43b6fd6e94968a595b84b09104"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2"
+cited_for = ["Layer 3 §3.6 (Morse–Bott monopole Floer complexes)"]
+
+[[source]]
+id = "HK19"
+authors = "Pazit Haim-Kislev"
+title = "On the symplectic size of convex polytopes"
+year = 2017
+doi = "10.1007/s00039-019-00486-4"
+arxiv = "1712.03494v3"
+locator_scheme = "section"
+locator = "§§2.1–2.3"
+url = "https://arxiv.org/abs/1712.03494v3"
+fetched_from = "https://arxiv.org/pdf/1712.03494v3"
+fetched_at = "2026-12-21T15:11:10Z"
+sha256 = "37a977d8039d6fc7e772dba4dfb046f102d1693846a9f7f3bc8b318d68e5b5d5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["Layer 1 §1.5 (generalized closed characteristics on polytopes, Clarke's dual action)"]
+
+[[source]]
+id = "AAO14"
+authors = "Shiri Artstein-Avidan, Yaron Ostrover"
+title = "Bounds for Minkowski Billiard Trajectories in Convex Bodies"
+year = 2011
+arxiv = "1111.2353v3"
+locator_scheme = "theorem"
+locator = "§2.3, Definition 2.6 and Proposition 2.7"
+url = "https://arxiv.org/abs/1111.2353v3"
+fetched_from = "https://arxiv.org/pdf/1111.2353v3"
+fetched_at = "2026-12-21T15:11:16Z"
+sha256 = "37c7001fc917de31e1fe641e5aefab81c8bafd908fb9c660a9b2c587eaef0822"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["Layer 1 §1.5 (generalized closed characteristics)"]
