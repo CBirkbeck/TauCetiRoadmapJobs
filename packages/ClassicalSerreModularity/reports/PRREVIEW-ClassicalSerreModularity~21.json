@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalSerreModularity~21",
+  "head": "4ba3c23e826fa978ea2e73f28657f8fe99c6dfd7",
+  "pr": 7280,
+  "folder": "ClassicalSerreModularity",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 3 changed lines since dea87c1. Checked: the previous small correction (repaired: route over Q points to the roadmap's construction; new bullet under Corrections to the sources), the bullet's obstruction computation against ArithmeticGaloisDuality §R02.4.6 on main and its locator [SW99] §4.6 p. 76 in the text; the five supplier citations of the changed section; the pull request's title and description against the head (no correction); fingerprint kinds (six editorial, right); dependency check 0 problems, section check 0 findings, worker's automatic checks all passed, elaboration of Suggested.lean with sorry warnings only. No seeded-sample target falls in the changed passages. One small correction (four Needs lists after a bare roadmap name, untouched text) and one format note (carried).",
+  "text": "d47cb8e3a8d861a9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4ba3c23e826fa978ea2e73f28657f8fe99c6dfd7",
+   "head": "c11b18d60fa7446b35fefca0f69a3ae7a6f6df36",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "ClassicalSerreModularity"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "2fa242029b5ccfa0",
+   "to": "d47cb8e3a8d861a9"
+  }
+ }
+}
