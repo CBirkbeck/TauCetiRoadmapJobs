@@ -667,7 +667,7 @@ MerSplit.lean (HasSplit, split_of_factors), ScalarSystem.lean (ScalarSystem, bou
 exists_ready, thin_detect, thin_defect), SlotPP.lean (range_secTip, injective_secTip, slot_defect,
 map_horSide_cutVec), WarpSplit.lean (Law, split), WarpApprox.lean (span_eq_of_low) and GraphPP.lean
 (graph_defect); CoherentSheaves/BoundFactor.lean (bound_factor).
-*Needs:* 0.13, 8.4, 8.5, 9.1, 9.2; RankGapsOnThickCrosses §§2.3, 2.6, 6.3 and 7.1;
+*Needs:* 0.13, 8.3, 8.4, 8.5, 9.1, 9.2; RankGapsOnThickCrosses §§2.3, 2.6, 6.3 and 7.1;
 SchemeAndStackFoundations §2.6.
 
 ### 9.4 Digits
@@ -787,7 +787,7 @@ for words and correction.
 ### Dependencies
 
 9.1 uses 8.1, 8.4, RankTestsAndBlockApproximation §8.1 and RankGapsOnThickCrosses §2.9. 9.2 uses
-8.4. 9.3 uses 0.13, 8.4, 8.5, 9.1 and 9.2, RankGapsOnThickCrosses §§2.3, 2.6, 6.3 and 7.1, and
+8.4. 9.3 uses 0.13, 8.3–8.5, 9.1 and 9.2, RankGapsOnThickCrosses §§2.3, 2.6, 6.3 and 7.1, and
 SchemeAndStackFoundations §2.6. 9.4 uses 8.2 and 9.1. 9.5 uses 8.1, 8.3, 8.4, 9.1,
 RankTestsAndBlockApproximation §8.2 and RankGapsOnThickCrosses §6.4.
 
@@ -1354,12 +1354,16 @@ Route.
   the terms with the obstruction at a negative position, by the links and because q = 0 in k. What
   remains is Q^*κ_0 times each of x^T, y^T and z^T. Injectivity of Q^* on H¹ of E|_(D_A)(3T)
   (evaluation-good) then kills κ_0 on D_A.
-- *Glueing.* The classes killed on D_A are positive. Positive scalar classes that agree under the
-  three coordinate powers glue, by the Koszul sequence of x^T, y^T and z^T. With U = 3T, the
-  coordinate powers at U are glued using the rigidity of scalar sections at the twists 2U, 3U and
-  4U, and a positive scalar class killed by them is detected using it at U and 2U. That rigidity
-  is the first clause of evaluation-goodness (RankGapsOnThickCrosses §6.3): restriction of
-  sections of H^(j·3T) from D_n to D_A is bijective for A ≤ n ≤ qA and 0 ≤ j ≤ 4. So
+- *Glueing.* For a vector bundle M on D_n with A ≤ n ≤ qA, the divisor sequence
+  0 → M|_(D_(n−A)) ⊗ O(−A·D) → M → M|_(D_A) → 0 (SchemeAndStackFoundations Layer 2, its section on
+  divisor sequences and Euler characteristics along nilpotent ideals) shows that the classes of
+  H¹(D_n, M) killed on D_A are *positive*, the images of classes of its first term, and that this
+  image map on H¹ is injective when restriction of sections of M to D_A is onto. Positive scalar
+  classes that agree under the three coordinate powers glue, by the Koszul sequence of x^T, y^T and
+  z^T. With U = 3T, the coordinate powers at U are glued using the rigidity of scalar sections at
+  the twists 2U, 3U and 4U, and a positive scalar class killed by them is detected using it at U
+  and 2U. That rigidity is the first clause of evaluation-goodness (RankGapsOnThickCrosses §6.3):
+  restriction of sections of H^(j·3T) from D_n to D_A is bijective for A ≤ n ≤ qA and 0 ≤ j ≤ 4. So
   κ_0 = Σ_a θ_a·b_a with θ_a in the kernel of H¹(D_(qA), O) → H¹(D_A, O). By 13.1 this kernel is
   spanned by the symbols, which gives one tensor c. The links then reconstruct every κ_i from the
   same c.
@@ -1442,7 +1446,8 @@ Route.
 - *Detect.* 9.3(ii).
 - *The vacuum structure.* ι₀ is nonempty, since ρ ≤ nh⁰(V) and nh⁰ of the zero bundle is 0. For
   the slot S₀ = σ_(T,m₀,w)(V) take v_a = t_(m₀)(e(b_a)) for a basis (b_a) of the sections of V.
-  Twist-stability: x^T and α_Y^T are vertical and are expansions of sections of H^T, so they carry
+  Twist-stability: x^T, α_Y^T and 1, whose truncations are the three twists μ_0, μ_1 and μ_2 of
+  13.1, are vertical and are the expansions of the sections x^T, y^T and z^T of H^T, so they carry
   M(V) ∩ inside(m₀) into M(V(T)) ∩ inside(m₀) by 8.4(iii), and keep the vertical space V_(m₀).
   The v_a lie in S₀.H ∩ S₀.V by 9.3(iii). Modulo 𝔞^((r)), the thinning clause of 9.3(iii), with
   K′ = K + C ≤ b, identifies the images of S₀.H and S₀.V with the sides of V|_(D_(rA)). Their
@@ -1450,7 +1455,8 @@ Route.
   on D_(qA), as the vacuum base has bijective restrictions, which gives the span clause. With
   W-detection on D_A, it also gives independence. The evaluation clause and Recovery are 13.2(ii).
   The density is h⁰(V)/#ι₀ = nh⁰(V) ≥ ρ.
-- *Charge.* At the position i₀ where h⁰(E_(i₀)|_(D_(rA))) = 0, the same identification gives
+- *Charge.* Every σ_(T,m,w)(E_i) is twist-stable, by the argument given for S₀. At the position i₀
+  where h⁰(E_(i₀)|_(D_(rA))) = 0, the same identification gives
   (H + 𝔞^((r))) ∩ (V + 𝔞^((r))) ⊆ 𝔞^((r)).
 - *Domination.* By 9.3(iii) on D_(rA), dim_r(σ.H) = nχ(E|_(D_(rA))) + dim ℬ_(rA,w) − dim_r(V_m),
   and dim_r(V_m) = dim_r(V_(m₀)) for matching margins. So the slot clause of "ahead" gives the
@@ -1487,7 +1493,8 @@ Define, on a board over an algebraically closed k of prime characteristic p, wit
 w ∈ ℕ, a detector test over ℬ_(qA,w)(Mark_d), δ ∈ ℝ, a tilt U of scale R over k and w_c ∈ ℕ:
 
 - U_(qA) : D_(RqA) → D_(qA), the restriction of U (RankGapsOnThickCrosses §1.3). A *vacuum push*
-  of index ι is a push (Conventions) of the trivial bundle twisted by H^(w_c + n³) along U_(qA);
+  of index ι is a push (Conventions) of the trivial bundle of index a point twisted by
+  H^(w_c + n³) along U_(qA);
 - for a level L (RankGapsOnThickCrosses §2.8), a nonempty finite M, bundles E_z (z ∈ ℤ) of index M
   on D_(RqA) and a finite set J, the *row gap on J* holds if:
   - (zero) row(E, f) is correctable at n³ (RankGapsOnThickCrosses §6.4) for every f : J → ℤ with
@@ -1876,11 +1883,11 @@ Route detail: in full.
 
 **Checks.**
 
-- *The size condition is satisfiable.* For R ∈ [n^40, n^41] and m, d ≤ n with n ≥ 6, the left side
-  is at most R·n·n^4·n·n^20 = R·n^26 ≤ R² (15.10).
+- *The size condition is satisfiable.* For R ∈ [n^40, n^41], m ≤ n and 2d ≤ n with n ≥ 6, the left
+  side is at most R·n·n^4·n·n^20 = R·n^26 ≤ R² (15.10).
 
 Locator: OAI26lib, BoundedGerbeExponent/Vault.lean.
-*Needs:* 9.4, 9.5, 15.5; RankTestsAndBlockApproximation §8.2.
+*Needs:* 9.1, 9.4, 9.5, 15.4, 15.5; RankTestsAndBlockApproximation §8.2.
 
 ### 15.7 Read-out
 
@@ -1920,7 +1927,8 @@ Route detail: in full.
   RankTestsAndBlockApproximation §8.2 requires.
 
 Locator: OAI26lib, BoundedGerbeExponent/Letters.lean.
-*Needs:* 8.3, 8.4, 9.5, 15.2; RankGapsOnThickCrosses §2.3; RankTestsAndBlockApproximation §8.2.
+*Needs:* 8.1, 8.3, 8.4, 9.5, 15.2; RankGapsOnThickCrosses §2.3;
+RankTestsAndBlockApproximation §8.2.
 
 ### 15.8 Contradiction
 
@@ -1942,9 +1950,9 @@ Suppose:
 Prove: L is not bad at some x ≠ 0 with |x| ≤ 2^n.
 
 Route. Suppose L is bad at every x ≠ 0 with |x| < 2^n. Take a transfer V of the trivial bundle
-twisted by H^(w_c+n³) (15.5), and its vault (15.6), with algebra ℬ_(RqA,Rw)(Mark_d) and index
-[R]² × {∗}. With G, the letters 𝔏 and the fixed sign this gives a working detector, against Ω at
-R′ = R:
+of index a point twisted by H^(w_c+n³) (15.5), and its vault (15.6), with algebra
+ℬ_(RqA,Rw)(Mark_d) and index [R]² × {∗}. With G, the letters 𝔏 and the fixed sign this gives a
+working detector, against Ω at R′ = R:
 
 - #I = R² ≤ n^K by 𝔉. The vault is good at n by 15.6, with W-detection from the round gap, as V is
   a vacuum push and μ_b lies in [b, b + 1] (9.4(d)).
@@ -1975,7 +1983,7 @@ Route detail: in full.
   R′ = R ≥ 1, as a tilt has positive scale, and #I = R², so Ω applies to it.
 
 Locator: OAI26lib, BoundedGerbeExponent/Block.lean (Closed, blockade).
-*Needs:* 9.4, 9.5, 14.2, 15.5, 15.6; RankTestsAndBlockApproximation §§1.7 and 8.2.
+*Needs:* 9.1, 9.4, 9.5, 14.2, 15.5, 15.6; RankTestsAndBlockApproximation §§1.7 and 8.2.
 
 ### 15.9 Pressing
 
@@ -2008,7 +2016,8 @@ Route detail: in full.
   many e. Their intersection is nonempty, which is all the route needs.
 
 Locator: OAI26lib, BoundedGerbeExponent/Press.lean.
-*Needs:* 15.1, 15.2, 15.7, 15.8; RankGapsOnThickCrosses §2.8; RankTestsAndBlockApproximation §1.7.
+*Needs:* 14.2, 15.1, 15.2, 15.6, 15.7, 15.8; RankGapsOnThickCrosses §2.8;
+RankTestsAndBlockApproximation §1.7.
 
 ### 15.10 Choice of scale
 
@@ -2032,7 +2041,12 @@ Locator: OAI26lib, BoundedGerbeExponent/UniformBound.lean (room, boundedExponent
 ### Examples
 
 - On ℙ² over 𝔽̄_p with the conic flag of RankGapsOnThickCrosses Layer 1, Examples, U is an iterate
-  of the Frobenius tilt, c_U = 1, and the digit basis is the monomial basis x^(p₁)u^(p₂), p ∈ [R]².
+  of the Frobenius tilt, c_U = 1, and the digit basis of 15.4 can be taken to be the monomials
+  x^(p₁)u^(p₂), p ∈ [R]², for u ∈ C⁰(D_(Rn)) with component a_b at the geometric points centred at
+  each mark of side b and, at every geometric point, a component that is a coordinate along D there:
+  lifted to ℙ², its differential and dx form a basis of the differentials of ℙ² at that point. For
+  a u whose component at some other geometric point is 0, the monomials with p₂ ≥ 1 vanish there
+  and form no basis.
 
 ### Dependencies
 
@@ -2043,11 +2057,12 @@ SchemeAndStackFoundations §0.29 and SchemeAndStackFoundations Layer 0 (its sect
 line bundles, thickenings and fibres). 15.3 uses 14.3, 15.2, 15.8, 15.9, 15.10,
 RankGapsOnThickCrosses §2.8, RankTestsAndBlockApproximation §§4.1, 6.2 and 8.7, and
 PlanarPricesInPositiveCharacteristic §6.4. 15.4 uses 8.2–8.4, 15.1 and RankGapsOnThickCrosses §1.3.
-15.5 uses 8.3, 8.4, 9.1, 9.4, 9.5, 15.1 and 15.4. 15.6 uses 9.4, 9.5, 15.5 and
-RankTestsAndBlockApproximation §8.2. 15.7 uses 8.3, 8.4, 9.5, 15.2, RankGapsOnThickCrosses §2.3 and
-RankTestsAndBlockApproximation §8.2. 15.8 uses 9.4, 9.5, 14.2, 15.5, 15.6 and
-RankTestsAndBlockApproximation §§1.7 and 8.2. 15.9 uses 15.1, 15.2, 15.7, 15.8,
-RankGapsOnThickCrosses §2.8 and RankTestsAndBlockApproximation §1.7. 15.10 uses 15.6 and 15.9.
+15.5 uses 8.3, 8.4, 9.1, 9.4, 9.5, 15.1 and 15.4. 15.6 uses 9.1, 9.4, 9.5, 15.4, 15.5 and
+RankTestsAndBlockApproximation §8.2. 15.7 uses 8.1, 8.3, 8.4, 9.5, 15.2,
+RankGapsOnThickCrosses §2.3 and RankTestsAndBlockApproximation §8.2. 15.8 uses 9.1, 9.4, 9.5,
+14.2, 15.5, 15.6 and RankTestsAndBlockApproximation §§1.7 and 8.2. 15.9 uses 14.2, 15.1, 15.2,
+15.6, 15.7, 15.8, RankGapsOnThickCrosses §2.8 and RankTestsAndBlockApproximation §1.7. 15.10 uses
+15.6 and 15.9.
 
 ## Downstream consumers
 
@@ -2191,7 +2206,7 @@ Against these, 14.3 and 15.3 differ in the following ways:
   K = 82 + 52c, where it has scales polynomial in its own parameters: d = t^14, R of the order of
   t^13 and s of the order of t² in the proof of its main theorem (p. 25), and d ≥ C_*·t⁴ with s of
   the order of t in Corollary 7.2;
-- catalogues of size at most (h + l + N)^c, one automorphism σ and infinitely many exponents e,
+- repertoires of size at most (h + l + N)^c, one automorphism σ and infinitely many exponents e,
   with no bound on the memory (15.2), where it approximates the letters by templates from one list
   per level, whose length and dimensions are small, with letters polynomial in number, a memory of
   dimension at most exp(O(t)) and errors of small relative codimension (its Definition 2.3, p. 8);
@@ -2341,7 +2356,8 @@ satisfies (15.3).
   in 15.3.
 - The section of Layer 2 on divisor sequences and Euler characteristics along nilpotent ideals: for
   an effective Cartier divisor D and a vector bundle M on (a + b)D, the exact sequence
-  0 → M|_(bD) ⊗ O(−aD) → M → M|_(aD) → 0; used in 13.2 (9.5 names it only in a comparison).
+  0 → M|_(bD) ⊗ O(−aD) → M → M|_(aD) → 0; used in the glueing step of 13.2, with a = A (9.5 names
+  it only in a comparison).
 - The section of Layer 0 on Frobenius on line bundles, thickenings and fibres: (b) for a section x
   of a line bundle, the preimage of V(x^m) under the p^e-th power Frobenius F is V(x^(m p^e)), so
   the square is cartesian; (c) the fibre of F_*M at a point x is M_x/𝔪_x^[p^e]M_x, with κ(x)
