@@ -1,6 +1,6 @@
 # Roadmap: lattice systems at a place and integral structures
 
-**Summary.** This roadmap develops the local theory at one place of DimensionModulesAndDefinableSubspaces: lattices come first, and subspaces are recovered from them. A *lattice system at a place* over a commutative ring R is a strict calculus over R, complete in every arity, whose subspaces are lattices, with log volume val, a lattice o of arity one and an action s ↦ π^s of ℤ by exact maps such that π¹o ≤ o and val((π^s o)^ι) = −s·#ι in every arity. The model: for a discrete valuation ring O with fraction field K and uniformiser ϖ, a K-vector space V of dimension d ≥ 1 and a full lattice o ⊆ V, the full O-lattices of the V^ι, with the length index relative to o^ι divided by d as log volume, and π^s = ϖ^s. A *ray* is a sequence (A_n) of lattices in which each A_n is recovered from every deeper A_m by dividing by a power of π and reducing modulo π^n, like A_n = (W ∩ o^ι) + ϖ^n·o^ι for a subspace W.
+**Summary.** This roadmap develops the local theory at one place of DimensionModulesAndDefinableSubspaces: lattices are the primitive objects, and subspaces are recovered from them. A *lattice system at a place* over a commutative ring R is a strict calculus over R, complete in every arity, whose subspaces are lattices, with log volume val, a lattice o of arity one and an action s ↦ π^s of ℤ by exact maps such that π¹o ≤ o and val((π^s o)^ι) = −s·#ι in every arity. The model: for a discrete valuation ring O with fraction field K and uniformiser ϖ, a K-vector space V of dimension d ≥ 1 and a full lattice o ⊆ V, the full O-lattices of the V^ι, with the length index relative to o^ι divided by d as log volume, and π^s = ϖ^s. A *ray* is a sequence (A_n) of lattices in which each A_n is recovered from every deeper A_m by dividing by a power of π and reducing modulo π^n, like A_n = (W ∩ o^ι) + ϖ^n·o^ι for a subspace W.
 
 The headline theorems:
 
@@ -157,7 +157,7 @@ The lattice systems P(V, o) of discrete valuation rings, for ℤ₂, ℤ_(p) and
 
 ### Dependencies
 
-1.1 uses DimensionModulesAndDefinableSubspaces 1.2, DimensionModulesAndDefinableSubspaces 1.3, DimensionModulesAndDefinableSubspaces 2.1, DimensionModulesAndDefinableSubspaces 3.2, DimensionModulesAndDefinableSubspaces 7.1 and DimensionModulesAndDefinableSubspaces 7.3. 1.2 uses 1.1, DimensionModulesAndDefinableSubspaces 2.1 and DimensionModulesAndDefinableSubspaces 4.1. 1.3 uses 1.1, DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 2.4, DimensionModulesAndDefinableSubspaces 3.2 and DimensionModulesAndDefinableSubspaces 4.1. 1.4 uses 1.1, 1.3, DimensionModulesAndDefinableSubspaces 7.1 and DimensionModulesAndDefinableSubspaces 7.3. The Check "The zero ring" of 1.1 uses DimensionModulesAndDefinableSubspaces 2.4. The last Check of 1.1 also uses LatticeSystemsWithRealScalingAndPlaces 3.1, LatticeSystemsWithRealScalingAndPlaces 3.2, LatticeSystemsWithRealScalingAndPlaces 3.3, ContinuousRankLatticesAndFiltrations 1.1 and DimensionModulesAndDefinableSubspaces 4.1.
+1.1 uses DimensionModulesAndDefinableSubspaces 1.2, DimensionModulesAndDefinableSubspaces 1.3, DimensionModulesAndDefinableSubspaces 2.1, DimensionModulesAndDefinableSubspaces 3.2, DimensionModulesAndDefinableSubspaces 7.1 and DimensionModulesAndDefinableSubspaces 7.3. 1.2 uses 1.1, DimensionModulesAndDefinableSubspaces 2.1 and DimensionModulesAndDefinableSubspaces 4.1. 1.3 uses 1.1, DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 2.4, DimensionModulesAndDefinableSubspaces 3.2 and DimensionModulesAndDefinableSubspaces 4.1. 1.4 uses 1.1, 1.3, DimensionModulesAndDefinableSubspaces 7.1 and DimensionModulesAndDefinableSubspaces 7.3. The Check "The zero ring" of 1.1 uses DimensionModulesAndDefinableSubspaces 2.4. The last Check of 1.1 also uses LatticeSystemsWithRealScalingAndPlaces 3.1, LatticeSystemsWithRealScalingAndPlaces 3.2, LatticeSystemsWithRealScalingAndPlaces 3.3, ContinuousRankLatticesAndFiltrations 1.1 and DimensionModulesAndDefinableSubspaces 4.1. The Checks of 1.1, 1.3 and 1.4 use 1.2.
 
 ## Layer 2: Windows and numbers of conditions
 
@@ -193,7 +193,7 @@ Route:
 - *The bounds are needed in (e).* For X = ϖ⁻¹O in arity one and n = 1, win_(0,1)(X) = O has val 0, while val X = 1.
 - *2-adic.* For O = ℤ₂, d = 1 and each of the 83 lattices of arity two between B_4 and B_0, the sum in (e) equals val X.
 
-(LSABC26, Basic.lean: layer, layer_eq, layer_ball, layer_mem_Icc, isLax_layer, continuous_layer, val_layer, sum_val_layer, layer_layer, app_layer.)
+(LSABC26, Basic.lean: layer, layer_eq, layer_ball, layer_mem_Icc, isLax_layer, continuous_layer, val_layer, sum_val_layer, layer_layer, app_layer. The Check "A window saturates" works the example of the docstring of layer, with its parameters.)
 
 ### 2.2 Numbers of conditions in a strict calculus
 
@@ -226,7 +226,7 @@ Windows of balls and of the lattice O·(ϖ, ϖ) + ϖ³·O²; the telescoping sum
 
 ### Dependencies
 
-2.1 uses 1.1, 1.3, 1.4, DimensionModulesAndDefinableSubspaces 1.2, DimensionModulesAndDefinableSubspaces 3.1, DimensionModulesAndDefinableSubspaces 7.1 and DimensionModulesAndDefinableSubspaces 7.3. 2.2 uses DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 2.1, DimensionModulesAndDefinableSubspaces 2.4, DimensionModulesAndDefinableSubspaces 3.2 and DimensionModulesAndDefinableSubspaces 4.1; its Checks use 1.2.
+2.1 uses 1.1, 1.3, 1.4, DimensionModulesAndDefinableSubspaces 1.2, DimensionModulesAndDefinableSubspaces 3.1, DimensionModulesAndDefinableSubspaces 7.1 and DimensionModulesAndDefinableSubspaces 7.3. 2.2 uses DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 2.1, DimensionModulesAndDefinableSubspaces 2.4, DimensionModulesAndDefinableSubspaces 3.2 and DimensionModulesAndDefinableSubspaces 4.1. The Checks use 1.2.
 
 ## Layer 3: Depth shifts and rays
 
@@ -258,7 +258,7 @@ Route:
 - *Images and solutions of ϖ^a.* Let t = (ϖ^a) in arity one. For the images t·O + ϖ^n·O = ϖ^(min(a, n))·O, D_(k,l) gives the constant ray O once k ≥ a (2.1(b)): the window at depth k cancels the factor ϖ^a, and O represents the image of t, all of K. For the solutions {x ∈ O : ϖ^a·x ∈ ϖ^n·O} = ϖ^(max(n − a, 0))·O, D_(k,l) gives the ray of balls once l ≥ a: at depth k + n + l the solutions form ϖ^(k+n+l−a)·O, which the window at depth k and width n sends to B_n; the ray of balls represents the kernel of t, which is 0.
 - *val is not linear off rays.* For those images with a = 2, val X_n is 0, −1, −2, −2, −2 for n = 0, …, 4.
 
-(LSABC26, Ray.lean: depthShift, depthShift_depthShift, depthShift_mono, continuous_depthShift, IsRay, isRay_of_tendsto, isRay_ball, isRay_const, IsRay.layer_eq, IsRay.mem_Icc, IsRay.sup_ball, IsRay.ball_inf_twist, IsRay.val_eq; GenericFibre.lean, rayAction, for (e).)
+(LSABC26, Ray.lean: depthShift, depthShift_depthShift, depthShift_mono, continuous_depthShift, IsRay, isRay_of_tendsto, isRay_ball, isRay_const, IsRay.layer_eq, IsRay.mem_Icc, IsRay.sup_ball, IsRay.ball_inf_twist, IsRay.val_eq; GenericFibre.lean, rayAction, for (e). The Check "Images and solutions of ϖ^a" works the example of the docstring of depthShift, with its parameters.)
 
 ### 3.2 Monotone nets of sequences
 
@@ -296,7 +296,7 @@ Route:
 - *Image and kernel of ϖ^a.* For t = (ϖ^a) in arity one, every depth shift enlarges the images (t·O + ϖ^n·O)_n, and their limit ray is the constant ray O: the image of t is the whole line. Every depth shift shrinks the solutions (O ∩ t⁻¹(ϖ^n·O))_n, and their limit ray is (ϖ^n·O)_n: the kernel of t is 0.
 - *The least ray above.* In arity two of P(K, O), every depth shift enlarges X = (O·(ϖ, ϖ) + ϖ^n·O²)_n, and lim X = (O·(1, 1) + ϖ^n·O²)_n, the ray of the line K·(1, 1).
 
-(LSABC26, Ray.lean: limitRay, tendsto_limitRay, isRay_limitRay, IsRay.limitRay_eq, mem_hom_limitRay_iff. That lim X is the least ray above X and lim X′ the greatest ray below X′ is said there in a docstring only; (c) is this roadmap's.)
+(LSABC26, Ray.lean: limitRay, tendsto_limitRay, isRay_limitRay, IsRay.limitRay_eq, mem_hom_limitRay_iff. That lim X is the least ray above X and lim X′ the greatest ray below X′ is said there in a docstring only; (c) is this roadmap's. The two Checks take their limits on the examples of the docstrings of depthShift and of layer.)
 
 ### 3.4 Growth rates
 
@@ -327,7 +327,7 @@ Rays of lines; the images and solutions of ϖ^a on the line and their limit rays
 
 ### Dependencies
 
-3.1 uses 1.3, 1.4, 2.1 and DimensionModulesAndDefinableSubspaces 4.1. 3.2 uses 1.1, 1.3, DimensionModulesAndDefinableSubspaces 4.1 and ContinuousRankLatticesAndFiltrationsPartIII 4.2. 3.3 uses 2.1, 3.1, 3.2, DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 1.2, DimensionModulesAndDefinableSubspaces 2.1 and DimensionModulesAndDefinableSubspaces 4.1. 3.4 uses 1.3, 2.1, 3.1, 3.3 and DimensionModulesAndDefinableSubspaces 1.2.
+3.1 uses 1.3, 1.4, 2.1 and DimensionModulesAndDefinableSubspaces 4.1. 3.2 uses 1.1, 1.3, DimensionModulesAndDefinableSubspaces 4.1 and ContinuousRankLatticesAndFiltrationsPartIII 4.2. 3.3 uses 2.1, 3.1, 3.2, DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 1.2, DimensionModulesAndDefinableSubspaces 2.1 and DimensionModulesAndDefinableSubspaces 4.1. 3.4 uses 1.3, 2.1, 3.1, 3.3 and DimensionModulesAndDefinableSubspaces 1.2. The Checks use 1.2.
 
 ## Layer 4: The module of rays
 
@@ -358,7 +358,7 @@ Route:
 - *Meets are not taken depth by depth.* For the rays of K·(1, 0) and K·(1, ϖ⁵), A_n = A′_n for n ≤ 5, so A_n ∩ A′_n has val −n there, and at depth 7 it has val −9. Their meet is the ray of balls, of val −2n at depth n.
 - *The empty arity.* There is one ray of arity ∅, of rank 0.
 
-(LSABC26, GenericFibre.lean: rayModule, genericFibre, mem_hom_ray_iff, ray_le_iff, isLax_ray, val_ray, and the complete-space instance on rays.)
+(LSABC26, GenericFibre.lean: rayModule, genericFibre, mem_hom_ray_iff, ray_le_iff, isLax_ray, val_ray, and the complete-space instance on rays. The Check "A line" computes on the line K·(1, 1) of its module docstring.)
 
 ### 4.2 Dimension as a growth rate
 
@@ -394,7 +394,7 @@ The rays of lines in P(K, O) and their ranks; joins and meets of rays of two lin
 
 ### Dependencies
 
-4.1 uses 1.3, 3.1–3.4, DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 1.2, DimensionModulesAndDefinableSubspaces 2.1, DimensionModulesAndDefinableSubspaces 3.4, DimensionModulesAndDefinableSubspaces 4.1, DimensionModulesAndDefinableSubspaces 6.1, DimensionModulesAndDefinableSubspaces 7.1, ContinuousRankLatticesAndFiltrationsPartIII 1.2 and ContinuousRankLatticesAndFiltrationsPartIII 2.2. 4.2 uses 1.3, 2.2, 3.4 and 4.1. 4.3 uses 1.4, 2.1, 3.1, 3.3, 4.1 and DimensionModulesAndDefinableSubspaces 7.3.
+4.1 uses 1.3, 3.1–3.4, DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 1.2, DimensionModulesAndDefinableSubspaces 2.1, DimensionModulesAndDefinableSubspaces 3.4, DimensionModulesAndDefinableSubspaces 4.1, DimensionModulesAndDefinableSubspaces 6.1, DimensionModulesAndDefinableSubspaces 7.1, ContinuousRankLatticesAndFiltrationsPartIII 1.2 and ContinuousRankLatticesAndFiltrationsPartIII 2.2. 4.2 uses 1.3, 2.2, 3.4 and 4.1. 4.3 uses 1.4, 2.1, 3.1, 3.3, 4.1 and DimensionModulesAndDefinableSubspaces 7.3. The Checks use 1.2.
 
 ## Layer 5: Integral structures and the index
 
@@ -453,7 +453,7 @@ Route:
 - *No junk value.* Mathlib's real supremum of an unbounded family is 0 (`Real.iSup_of_not_bddAbove`). The index is taken in [0, ∞], so a family of truncated indices without bound has index ∞, and finite index is a condition, not a default.
 - *Diagonal and triangular matrices.* For the tautological structure in arity two of P(K, O) and S = ⊤: t = diag(ϖ, ϖ²) has i_n = min(1, n) + min(2, n), that is 0, 2, 3, 3, …, and index 3 = v(det t); t with rows (ϖ, ϖ) and (0, ϖ) has i_n = 2·min(1, n) and index 2 = v(det t).
 
-(LSABC26, IntegralStructure.lean: truncatedIndex, index, HasFiniteIndex, truncatedIndex_nonneg, conditions_lattice, truncatedIndex_eq_val_infComap_sub, lattice_infKer_le_sup_ball, truncatedIndex_add_sub, truncatedIndex_mono. The source's index is a real supremum with the junk value 0 for unbounded families; the index in [0, ∞], (a) and the limit are this roadmap's.)
+(LSABC26, IntegralStructure.lean: truncatedIndex, index, HasFiniteIndex, truncatedIndex_nonneg, conditions_lattice, truncatedIndex_eq_val_infComap_sub, lattice_infKer_le_sup_ball, truncatedIndex_add_sub, truncatedIndex_mono. The source's index is a real supremum with the junk value 0 for unbounded families; the index in [0, ∞], the values at n = 0, t = 1 and t = 0 in (a), and the limit are this roadmap's. The Check "A uniformiser and a unit" works, for ϖ^a, the example of the docstrings of truncatedIndex and index.)
 
 ### 5.3 Conditions on images and on kernels
 
@@ -502,7 +502,7 @@ The tautological integral structure of a module of rays; the truncated indices o
 
 ### Dependencies
 
-5.1 uses 1.4, 4.1, 4.3, DimensionModulesAndDefinableSubspaces 3.4, DimensionModulesAndDefinableSubspaces 6.1, DimensionModulesAndDefinableSubspaces 7.1, DimensionModulesAndDefinableSubspaces 7.2, DimensionModulesAndDefinableSubspaces 7.3 and DimensionModulesAndDefinableSubspaces 7.4. 5.2 uses 1.3, 2.2, 3.1, 3.4, 5.1, DimensionModulesAndDefinableSubspaces 3.4 and DimensionModulesAndDefinableSubspaces 6.1. 5.3 uses 1.3, 2.2, 5.1, 5.2 and DimensionModulesAndDefinableSubspaces 3.2. 5.4 uses 1.3, 2.2, 5.1–5.3 and DimensionModulesAndDefinableSubspaces 3.4. The Checks use 1.2.
+5.1 uses 1.4, 4.1, 4.3, DimensionModulesAndDefinableSubspaces 3.4, DimensionModulesAndDefinableSubspaces 6.1, DimensionModulesAndDefinableSubspaces 7.1, DimensionModulesAndDefinableSubspaces 7.2, DimensionModulesAndDefinableSubspaces 7.3 and DimensionModulesAndDefinableSubspaces 7.4. 5.2 uses 1.3, 2.2, 3.1, 3.4, 5.1, DimensionModulesAndDefinableSubspaces 3.4 and DimensionModulesAndDefinableSubspaces 6.1. 5.3 uses 1.3, 2.2, 5.1, 5.2 and DimensionModulesAndDefinableSubspaces 3.2. 5.4 uses 1.3, 2.2, 5.1–5.3 and DimensionModulesAndDefinableSubspaces 3.4. The Checks use 1.2, and the Check of 5.1 also uses 5.2.
 
 ## Layer 6: Rays and integral structures over a discrete valuation ring
 
@@ -529,7 +529,7 @@ Route:
 - *A line.* Ψ(K·(1, 1)) in arity two of P(K, O) is (O·(1, 1) + ϖ^n·O²)_n, of rank 1.
 - *Rays from no subspace.* For O = ℤ_(p), let α ∈ ℤ_p not lie in ℚ and α_n ∈ ℤ be congruent to α modulo p^n. Then A_n = ℤ_(p)·(1, α_n) + p^n·ℤ_(p)² is a ray of rank 1 of P(ℚ, ℤ_(p)), and A = Ψ(W) for no subspace W of ℚ²: a line ℚ·(1, β) would need β ≡ α modulo p^n for every n, and the other lines and the subspaces of rank 0 and 2 have other members at depth 1 or other ranks. So Ψ is not onto when O is not complete (6.4).
 
-(No source states (a)–(c). LSABC26, Ray.lean and IntegralStructure.lean, module docstrings, describe the ray (V ∩ o^ι) + π^n·o^ι of a subspace.)
+(No source states (a)–(c). LSABC26, Ray.lean and IntegralStructure.lean, module docstrings, describe the ray (V ∩ o^ι) + π^n·o^ι of a subspace, and the docstring of IsRay in Ray.lean the ray of the line K·(1, 1) of the Check "A line".)
 
 ### 6.2 The rays of a complete discrete valuation ring
 
@@ -630,7 +630,7 @@ Rays of lines over ℤ_(p) and ℤ_p, and a ray of ℤ_(p) that comes from no ra
 
 ### Dependencies
 
-6.1 uses 1.2, 1.4, 3.1, 4.1 and DimensionModulesAndDefinableSubspaces 7.3. 6.2 uses 3.1, 4.1, 6.1, DimensionModulesAndDefinableSubspaces 1.1 and DimensionModulesAndDefinableSubspaces 2.1. 6.3 uses 1.2, 2.1, 3.1, 4.1 and DimensionModulesAndDefinableSubspaces 1.1. 6.4 uses 6.1–6.3 and DimensionModulesAndDefinableSubspaces 7.3. 6.5 uses 1.2, 1.4, 5.1, 5.2, 6.1, DimensionModulesAndDefinableSubspaces 6.1 and DimensionModulesAndDefinableSubspaces 7.3.
+6.1 uses 1.2, 1.4, 3.1, 4.1 and DimensionModulesAndDefinableSubspaces 7.3. 6.2 uses 3.1, 4.1, 6.1, DimensionModulesAndDefinableSubspaces 1.1 and DimensionModulesAndDefinableSubspaces 2.1. 6.3 uses 1.2, 2.1, 3.1, 4.1 and DimensionModulesAndDefinableSubspaces 1.1. 6.4 uses 6.1–6.3 and DimensionModulesAndDefinableSubspaces 7.3. 6.5 uses 1.2, 1.4, 5.1, 5.2, 6.1, DimensionModulesAndDefinableSubspaces 6.1 and DimensionModulesAndDefinableSubspaces 7.3. The Check "ℤ_(p) and ℤ_p" of 6.5 also uses the Check of 6.3.
 
 ## Downstream consumers
 
@@ -656,7 +656,7 @@ Stated elsewhere and used here, not restated:
 
 Outside this roadmap:
 
-- The lattices between B_n and B_0 as a dimension module "o/π^n o", reduction modulo π^n commuting with images up to i_n/n, and the local height pairing through Rees lattices (LSABC26, Place/Reduction.lean and Place/Pairing.lean) are outside this roadmap, and no roadmap states them; a second part of this roadmap is planned for them.
+- The lattices between B_n and B_0 as a dimension module "o/π^n o", reduction modulo π^n commuting with images up to i_n/n, and the local height pairing through Rees lattices (LSABC26, Place/Reduction.lean and Place/Pairing.lean) are outside this roadmap, and no roadmap states them; a second part of this roadmap is planned for them. That part rests on two notions that Place/Reduction.lean imports and this roadmap does not use: the subquotients of a strict calculus (DimensionModulesAndDefinableSubspacesPartII Layer 12), of which the lattices between B_n and B_0 form one, of length n; and the division of the dimension of a complete metric lattice by a positive integer, with its action on real filtrations, which no roadmap states.
 - The lattice system of a convex log volume is stated in LogVolumesOfLabelledMatricesAndTheirModelsPartII. The adelic model, with one lattice system at a place for each prime and an equivariant integral structure over a ring of integers, is outside this roadmap, and no roadmap states it; a later roadmap is planned for it.
 
 Roadmaps and libraries that use nearby words own other objects:
@@ -697,10 +697,10 @@ Roadmaps and libraries that use nearby words own other objects:
 
 - §1.1: submodule calculi, (P0)–(P6) and the rules (a)–(d), used throughout.
 - §1.2: the distance d, continuity of the two operations and of val, completeness in every arity, used in 1.1, 2.1, 3.3, 3.4 and 4.1.
+- §1.3: the existence of products in every submodule calculus, which with §3.2 gives the powers of (A5) and the balls, used in 1.1.
 - §2.1: strict calculi, used in 1.1, 1.2, 2.2, 3.3, 4.1 and 6.2; its Check on the lattices of a lattice system, used in a Check of 1.1.
 - §2.4: the representation by points, used for identities proved by points in 1.3 and 2.2; its Check on the zero ring, used in a Check of 1.1.
 - §3.1: the modular lattice of subspaces, used in 2.1.
-- §1.3: the existence of products in every submodule calculus, which with §3.2 gives the powers of (A5) and the balls, used in 1.1.
 - §3.2: products, direct sums, boxes and powers, their uniqueness and monotonicity, and every matrix lies in hom(U^ι, U^κ), used in 1.1, 1.3, 2.2 and 5.3.
 - §3.4: images, kernels and preimages with least and greatest subspaces, s(tA) = (st)A and A ∩ ker [k; p] = (A ∩ ker k) ∩ ker p, used in 4.1, 5.1, 5.2 and 5.4.
 - §4.1: val modular and strictly increasing on subspaces of one arity, rel, d a metric, completeness and real-valued lattices, used in 1.2, 1.3, 2.2, 3.1–3.3 and 4.1.
