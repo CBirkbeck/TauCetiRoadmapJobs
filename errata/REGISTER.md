@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15759 mistakes recorded on the board: 8847 misprints, 4154 errors, 2235 gaps, 523 unparsed bullets.
+15760 mistakes recorded on the board: 8847 misprints, 4155 errors, 2235 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1156,6 +1156,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Theorem 1.2, preprint p. 5: the source says every reachable field with decaying two-point function is Gaussian; it should be restrict to, or treat, parameter sequences beyond β ≤ β_c and L ≤ ξ(β), the range of its Proposition 1.4; affects a stated result. Found by ConstructiveFieldTheoryPhi4 (#13733 at ac16c7a, 2026-11-15, claude fable).
 - **Misprint** at the list after (5.2), p. 23: the source says a coordinate is sent to L minus itself with L a half-integer; it should be L an integer (the hyperplane is at L/2); affects nothing. Found by ConstructiveFieldTheoryPhi4 (#17768 at 961d8dd, 2026-11-16, claude fable).
 - **Misprint** at the list of reflections after (5.2), p. 23: the source says a coordinate is sent to L minus itself with L a half-integer; it should be 2L minus itself (the hyperplane at L), so that lattice points map to lattice points; affects nothing. Found by ConstructiveFieldTheoryPhi4 (#17768 at 961d8dd, 2026-11-16, claude fable).
+
+## AKKV25
+
+- **Error** at Definition 2.8(1), printed p. 7: the source says normalised count variance tending to zero characterises hyperuniformity; it should be use the number-variance scaling appropriate to hyperuniformity; affects a stated result; Uniform density alone forces its printed normalised expression to vanish, as README §4.4 observes. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at d1a237f, 2026-12-21, codex gpt-6-astra).
 
 ## akmw2002
 
