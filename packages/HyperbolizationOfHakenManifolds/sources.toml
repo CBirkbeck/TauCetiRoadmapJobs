@@ -434,3 +434,38 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text; the README cites this result without a numbered locator"
 cited_for = ["9.2"]
+
+[[source]]
+id = "bonahon"
+authors = "Francis Bonahon"
+title = "Geometric structures on 3-manifolds"
+year = 2002
+version_note = "Author manuscript; theorem numbering refers to this manuscript"
+locator_scheme = "theorem"
+locator = "Theorem 6.3 and section 6.2"
+url = "https://dornsife.usc.edu/francis-bonahon/wp-content/uploads/sites/205/2023/06/Handbook.pdf"
+fetched_from = "https://dornsife.usc.edu/francis-bonahon/wp-content/uploads/sites/205/2023/06/Handbook.pdf"
+fetched_at = "2026-12-21T18:25:59Z"
+sha256 = "dd7fed1e8268449cec4201231c187d5aaf5340bb175ba05c8288dc0cf1ea6c88"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["9.2"]
+
+[[source]]
+id = "dinkelbach-leeb"
+authors = "Jonathan Dinkelbach, Bernhard Leeb"
+title = "Equivariant Ricci flow with surgery and applications to finite group actions on geometric 3-manifolds"
+year = 2008
+arxiv = "0801.0803v3"
+locator_scheme = "theorem"
+locator = "Theorem H; Theorem 5.5; sections 3–5"
+url = "https://arxiv.org/abs/0801.0803v3"
+fetched_from = "https://arxiv.org/pdf/0801.0803v3"
+fetched_at = "2026-12-21T18:29:47Z"
+sha256 = "f670113f7d778fee0df4f9d6825cd5be53cb3d535fa18bcbfe42d4e364cccfb5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["9.2"]
