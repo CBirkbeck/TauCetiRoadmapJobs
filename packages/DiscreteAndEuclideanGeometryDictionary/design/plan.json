@@ -1,0 +1,2240 @@
+{
+ "roadmap": "DiscreteAndEuclideanGeometryDictionary",
+ "title": "Discrete and Euclidean geometry, a dictionary",
+ "parent": null,
+ "summary": "A dictionary of the notions of discrete and Euclidean geometry that recent papers use to state their theorems: special triangles and polygons, hypocycloids and ellipses; translational tilings, periodic sets and aperiodic tiles; parallelohedra; density, autocorrelation, diffraction and hyperuniformity of point sets; Descartes configurations and Apollonian packings; generic rigidity matroids; periodic charge distributions and their energy. Each definition comes with the elementary facts and Checks that test it; no theorem of the papers is stated.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Triangles, polygons and plane curves",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsIsoscelesAt",
+     "statement": "A triangle t (three affinely independent points of a Euclidean affine space) is isosceles with apex i if dist(t_i, t_j) = dist(t_i, t_k) for the other indices j, k, and isosceles if it is so with some apex; for a non-equilateral isosceles triangle the apex, apex angle ∠ t_j t_i t_k, base [t_j, t_k], legs and symmetry axis (the line through t_i and the midpoint of the base) are defined.",
+     "hypotheses": [
+      "P a Euclidean affine space of any dimension",
+      "t : Affine.Triangle ℝ P",
+      "i : Fin 3"
+     ],
+     "locator": {
+      "source": "CGY26",
+      "where": "§1.1, p. 3"
+     },
+     "prerequisites": [
+      "mathlib:Affine.Triangle",
+      "mathlib:Affine.Simplex.Equilateral",
+      "mathlib:EuclideanGeometry.angle",
+      "mathlib:EuclideanGeometry.angle_eq_angle_of_dist_eq",
+      "mathlib:AffineSubspace.perpBisector",
+      "mathlib:EuclideanGeometry.reflection"
+     ],
+     "api": [
+      {
+       "name": "EuclideanGeometry.angle_eq_angle_of_dist_eq",
+       "role": "base angles (Mathlib, applied)",
+       "statement": "The base angles at t_j and t_k are equal: Mathlib's theorem applied to dist(t_i, t_j) = dist(t_i, t_k), with no nondegeneracy needed; no new declaration."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsIsoscelesAt.reflection",
+       "role": "symmetry",
+       "statement": "The reflection in the perpendicular bisector of the base fixes the apex and exchanges the base vertices."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.isIsoscelesAt_two_iff_equilateral",
+       "role": "equilateral case",
+       "statement": "Two different apexes occur exactly for equilateral triangles, and then every vertex is an apex."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsIsoscelesAt.similar",
+       "role": "invariance",
+       "statement": "Similarities and relabellings preserve being isosceles with apex i."
+      }
+     ],
+     "tests": [
+      {
+       "name": "example_isosceles",
+       "kind": "computation",
+       "statement": "(0,0), (2,0), (1,3) is isosceles with apex (1,3), legs √10, base [(0,0),(2,0)] and axis x = 1."
+      },
+      {
+       "name": "equilateral_no_apex",
+       "kind": "degenerate",
+       "statement": "An equilateral triangle is isosceles with every apex; the 3-4-5 triangle is not isosceles."
+      },
+      {
+       "name": "example_axis_reflection",
+       "kind": "computation",
+       "statement": "(x, y) ↦ (2 − x, y) maps (0,0), (2,0), (1,3) to itself, swapping the base vertices; the axis passes through (1,0)."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsObtuseAt",
+     "statement": "A triangle is obtuse at i if ∠ t_j t_i t_k > π/2, right at i if it equals π/2, and obtuse if it is obtuse at some vertex.",
+     "hypotheses": [
+      "t : Affine.Triangle ℝ P"
+     ],
+     "locator": {
+      "source": "JM20",
+      "where": "§1, p. 1; Theorem 13.4, p. 27"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:EuclideanGeometry.angle",
+      "mathlib:EuclideanGeometry.law_cos",
+      "mathlib:EuclideanGeometry.angle_add_angle_add_angle_eq_pi",
+      "mathlib:Affine.Simplex.AcuteAngled",
+      "mathlib:Affine.Simplex.Equilateral.acuteAngled"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.isObtuseAt_iff_dist_sq",
+       "role": "law of cosines",
+       "statement": "Obtuse at i iff dist(t_j,t_k)² > dist(t_i,t_j)² + dist(t_i,t_k)²."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsObtuseAt.unique",
+       "role": "uniqueness",
+       "statement": "At most one angle is at least π/2, the angles being positive with sum π."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.acute_or_right_or_obtuse",
+       "role": "trichotomy",
+       "statement": "Every triangle is exactly one of acute (AcuteAngled), right at one vertex, obtuse at one vertex."
+      }
+     ],
+     "tests": [
+      {
+       "name": "example_obtuse",
+       "kind": "computation",
+       "statement": "(0,0), (1,0), (−1,1) is obtuse at (0,0) with angle 3π/4."
+      },
+      {
+       "name": "sides_234_obtuse",
+       "kind": "computation",
+       "statement": "Sides 2, 3, 4: obtuse at the vertex opposite 4, as 4 + 9 < 16."
+      },
+      {
+       "name": "not_obtuse_examples",
+       "kind": "non-example",
+       "statement": "The 3-4-5 triangle is right and the equilateral triangle acute; no triangle has two obtuse angles."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsSuperequilateral",
+     "statement": "A non-equilateral triangle isosceles with apex i is subequilateral if its apex angle is < π/3 and superequilateral if it is > π/3; equivalently its base is shorter, respectively longer, than its legs.",
+     "hypotheses": [
+      "t isosceles with apex i and not equilateral"
+     ],
+     "locator": {
+      "source": "CGY26",
+      "where": "§1.1, p. 3"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "mathlib:EuclideanGeometry.law_cos"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.base_sq_eq",
+       "role": "two formulations",
+       "statement": "base² = 2ℓ²(1 − cos θ), so θ > π/3 iff base > ℓ, θ < π/3 iff base < ℓ."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.sub_or_super",
+       "role": "dichotomy",
+       "statement": "Every non-equilateral isosceles triangle is exactly one of the two; both are similarity invariant."
+      }
+     ],
+     "tests": [
+      {
+       "name": "right_isosceles_super",
+       "kind": "computation",
+       "statement": "(0,0), (1,0), (0,1): apex angle π/2, base √2 > 1, superequilateral."
+      },
+      {
+       "name": "example_sub",
+       "kind": "computation",
+       "statement": "(0,0), (2,0), (1,3): legs √10 > base 2, subequilateral."
+      },
+      {
+       "name": "obtuse_isosceles_super",
+       "kind": "characterisation",
+       "statement": "An obtuse isosceles triangle is superequilateral, its obtuse angle being the apex angle."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.regularPolygon",
+     "statement": "For n ≥ 2, c ∈ ℂ, r > 0, φ ∈ ℝ and ω = e^{2πi/n}, the regular n-gon is the vertex family j ↦ c + r e^{iφ} ω^j, j ∈ Fin n, a Mathlib Polygon ℂ n; its vertex set is the orbit of c + r e^{iφ} under the rotations of order n about c (an antipodal pair for n = 2); for n ≥ 3 the polygon is its boundary curve or convex hull.",
+     "hypotheses": [
+      "n ≥ 2",
+      "c : ℂ",
+      "0 < r",
+      "φ : ℝ"
+     ],
+     "locator": {
+      "source": "GL26",
+      "where": "abstract, p. 1; §1, p. 2"
+     },
+     "prerequisites": [
+      "mathlib:Polygon",
+      "mathlib:Polygon.boundary",
+      "mathlib:Complex.exp",
+      "mathlib:IsPrimitiveRoot",
+      "mathlib:Affine.Simplex.Equilateral"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.regularPolygon_data",
+       "role": "data",
+       "statement": "The vertex set determines c and r, and φ modulo 2π/n; the reversed family has the same vertex set."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.dist_regularPolygon_succ",
+       "role": "side length",
+       "statement": "Consecutive vertices are at distance 2r sin(π/n)."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.regularPolygon_affine",
+       "role": "similarities",
+       "statement": "z ↦ az + b sends data (c, r, φ) to (ac + b, |a|r, φ + arg a)."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.equilateral_iff_regular_three",
+       "role": "triangles",
+       "statement": "A vertex family of length 3 is equilateral iff it or its reversal is a regular 3-gon."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.regularPolygon_reuleaux",
+       "role": "agreement",
+       "statement": "For n ≥ 2 and w > 0, BodiesOfConstantWidth's regularReuleauxVertex n w (k read modulo n) is the case c = 0, φ = 0, r = w/(2cos(π/(2n))) > 0; for w = 0 every vertex is 0 and no regular polygon results."
+      }
+     ],
+     "tests": [
+      {
+       "name": "square_example",
+       "kind": "computation",
+       "statement": "n = 4, c = 0, r = 1, φ = π/4 gives (±1 ± i)/√2, a square of side √2."
+      },
+      {
+       "name": "side_lengths",
+       "kind": "computation",
+       "statement": "Side length r for n = 6, r√3 for n = 3, 2r for n = 2."
+      },
+      {
+       "name": "rectangle_not_regular",
+       "kind": "non-example",
+       "statement": "The vertices of a non-square rectangle are not a regular 4-gon."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.Rectangle",
+     "statement": "In a Euclidean plane, the open rectangle with centre c, orthonormal pair (e, e⊥) and sides a ≥ b > 0 is {c + s e + t e⊥ : |s| < a/2, |t| < b/2} (closed: ≤); its orientation is ±e (ambiguous for squares) and its eccentricity, or aspect ratio, is a/b.",
+     "hypotheses": [
+      "finrank ℝ V = 2",
+      "Orthonormal ℝ ![e, e⊥]",
+      "0 < b ≤ a"
+     ],
+     "locator": {
+      "source": "Hag26",
+      "where": "§2, p. 3"
+     },
+     "prerequisites": [
+      "mathlib:Orthonormal",
+      "mathlib:AffineIsometryEquiv",
+      "mathlib:convexHull",
+      "mathlib:EuclideanGeometry.Concyclic"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.Rectangle.ext_iff",
+       "role": "data",
+       "statement": "The set determines c, a, b and for a > b the line ℝe; sign changes (and for a = b the exchange of e, e⊥) give the same set."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.Rectangle.map_isometry",
+       "role": "isometries",
+       "statement": "Affine isometries map rectangles to rectangles with the same a, b."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.Rectangle.closed_eq_convexHull",
+       "role": "vertices",
+       "statement": "The closed rectangle is the convex hull of c ± (a/2)e ± (b/2)e⊥, concyclic on the circle of radius √(a²+b²)/2."
+      }
+     ],
+     "tests": [
+      {
+       "name": "example_rectangle",
+       "kind": "computation",
+       "statement": "c = 0, e = (1,0), a = 2, b = 1 gives (−1,1) × (−1/2,1/2), area 2, eccentricity 2."
+      },
+      {
+       "name": "orientation_sign",
+       "kind": "degenerate",
+       "statement": "−e, or e⊥ for a = b, gives the same set."
+      },
+      {
+       "name": "diag_not_rectangle",
+       "kind": "non-example",
+       "statement": "diag(2,1) maps the square with vertices (±1,0),(0,±1) to a rhombus that is not a rectangle."
+      },
+      {
+       "name": "vertices_concyclic",
+       "kind": "computation",
+       "statement": "The vertices of the first example lie on the circle of radius √5/2 about 0."
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsConvexPolygon",
+     "statement": "In a Euclidean plane a convex polygon is the convex hull of a finite set with nonempty interior; its vertices are its extreme points (n ≥ 3), its sides its one-dimensional exposed faces; listing the vertices by angle about an interior point gives its boundary polygon.",
+     "hypotheses": [
+      "finrank ℝ V = 2",
+      "S : Finset P",
+      "(interior (convexHull ℝ S)).Nonempty"
+     ],
+     "locator": {
+      "source": "KM26",
+      "where": "Definition 1.3, p. 2"
+     },
+     "prerequisites": [
+      "mathlib:convexHull",
+      "mathlib:interior",
+      "mathlib:Set.extremePoints",
+      "mathlib:IsExposed",
+      "mathlib:Polygon",
+      "mathlib:Polygon.boundary",
+      "tauceti:TauCeti.isConvexPolyhedron_and_isBounded_iff_convexHull",
+      "tauceti:TauCeti.IsConvexPolyhedron.intrinsicFrontier_eq_sUnion_facets",
+      "tauceti:Polygon.IsSimple",
+      "tauceti:TauCeti.SimplePolygon",
+      "roadmap:MathematicalBilliards §7.1",
+      "gap:convex-polygon"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsConvexPolygon.sides",
+       "role": "sides",
+       "statement": "n vertices and n sides; each side joins two vertices, each vertex lies on two sides; a side's line meets K in that side."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsConvexPolygon.boundaryPolygon_isSimple",
+       "role": "boundary polygon",
+       "statement": "The angular listing is a simple polygon whose boundary is the frontier of K, a polygonal table of MathematicalBilliards §7.1 without holes."
+      }
+     ],
+     "tests": [
+      {
+       "name": "square_listing",
+       "kind": "computation",
+       "statement": "[0,1]²: the listing (0,0),(1,0),(1,1),(0,1) is its boundary polygon; (0,0),(1,1),(1,0),(0,1) self-crosses."
+      },
+      {
+       "name": "dart_not_convex",
+       "kind": "non-example",
+       "statement": "(0,0),(2,1),(0,2),(1,1): (1,1) lies inside the triangle of the others."
+      },
+      {
+       "name": "triangle_and_collinear",
+       "kind": "degenerate",
+       "statement": "Three affinely independent points span a convex 3-gon; three collinear points span a segment, with empty interior."
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsIncircle",
+     "statement": "A circle s of positive radius is an incircle of a convex polygon K if s ⊆ K and s is tangent to the line of every side; K is tangential if it has an incircle.",
+     "hypotheses": [
+      "K a convex polygon (1.6)",
+      "s : EuclideanGeometry.Sphere P",
+      "0 < s.radius"
+     ],
+     "locator": {
+      "source": "KM26",
+      "where": "Definition 1.3, p. 2"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "mathlib:EuclideanGeometry.Sphere",
+      "mathlib:EuclideanGeometry.Sphere.IsTangent",
+      "mathlib:Affine.Simplex.insphere",
+      "mathlib:Affine.Simplex.inradius"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsIncircle.tangency_mem_side",
+       "role": "tangency points",
+       "statement": "The incircle meets each side's line in exactly one point, which lies on the side."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsIncircle.unique",
+       "role": "uniqueness",
+       "statement": "A convex polygon has at most one incircle."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.isIncircle_insphere",
+       "role": "triangles",
+       "statement": "For a triangle the incircle is Mathlib's insphere; every triangle is tangential."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsIncircle.pitot",
+       "role": "Pitot",
+       "statement": "In a tangential quadrilateral the sums of opposite sides are equal."
+      }
+     ],
+     "tests": [
+      {
+       "name": "inradius_345",
+       "kind": "computation",
+       "statement": "The 3-4-5 triangle has inradius 1."
+      },
+      {
+       "name": "square_rhombus",
+       "kind": "computation",
+       "statement": "Square of side s: incircle radius s/2; rhombus (±2,0),(0,±1): incircle radius 2/√5 about 0."
+      },
+      {
+       "name": "rectangle_not_tangential",
+       "kind": "non-example",
+       "statement": "The 1 × 2 rectangle has 1 + 1 ≠ 2 + 2, so no incircle."
+      }
+     ]
+    },
+    {
+     "id": "1.8",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsBicentric",
+     "statement": "A convex polygon is cyclic if its vertices are concyclic (circumcircle), and bicentric if it is cyclic and tangential; a bicentric quadrilateral is a bicentric convex 4-gon.",
+     "hypotheses": [
+      "K a convex polygon (1.6)"
+     ],
+     "locator": {
+      "source": "KM26",
+      "where": "Definition 1.3, p. 2"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.6",
+      "target:1.7",
+      "mathlib:EuclideanGeometry.Concyclic",
+      "mathlib:Affine.Simplex.circumsphere"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsCyclic.circumcircle_unique",
+       "role": "circumcircle",
+       "statement": "The circumcircle is unique; for triangles it is the circumsphere."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.triangle_isBicentric",
+       "role": "triangles",
+       "statement": "Every triangle is bicentric."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.regularPolygon_isBicentric",
+       "role": "regular polygons",
+       "statement": "For n ≥ 3 a regular n-gon is bicentric with radii r and r cos(π/n), both centred at c."
+      }
+     ],
+     "tests": [
+      {
+       "name": "square_rectangle_rhombus",
+       "kind": "non-example",
+       "statement": "A square is bicentric; a non-square rectangle is cyclic, not tangential; a non-square rhombus tangential, not cyclic."
+      },
+      {
+       "name": "kite_bicentric",
+       "kind": "computation",
+       "statement": "The kite (0,1),(√3/2,1/2),(0,−1),(−√3/2,1/2), with sides 1, √3, √3, 1, is bicentric and not a square."
+      },
+      {
+       "name": "hexagon_radii",
+       "kind": "computation",
+       "statement": "The regular hexagon e^{ikπ/3} has circumradius 1 and inradius √3/2."
+      }
+     ]
+    },
+    {
+     "id": "1.9",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.hypocycloid",
+     "statement": "For n ≥ 3 and Φ_n(z) = z + z^{1−n}/(n − 1), the standard hypocycloid is H_n = Φ_n(unit circle) and its region P_n = ℂ ∖ Φ_n({|z| > 1}); its cusps are Φ_n(ω), ω^n = 1; hypocycloids with n cusps are the images c + λH_n, λ ≠ 0.",
+     "hypotheses": [
+      "3 ≤ n"
+     ],
+     "locator": {
+      "source": "McM26",
+      "where": "whole article, where the hypocycloid with n cusps is used"
+     },
+     "prerequisites": [
+      "mathlib:Complex.exp",
+      "mathlib:IsPrimitiveRoot",
+      "mathlib:deriv",
+      "mathlib:OnePoint",
+      "tauceti:TauCeti.IsJordanCurve",
+      "tauceti:TauCeti.filledHull",
+      "roadmap:ConformalMapping §5.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.deriv_hypocycloidMap",
+       "role": "derivative",
+       "statement": "Φ_n′(z) = 1 − z^{−n}, vanishing on the circle exactly at n-th roots of unity."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.injOn_hypocycloidMap",
+       "role": "injectivity",
+       "statement": "Φ_n is injective on {|z| ≥ 1}."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.isJordanCurve_hypocycloid",
+       "role": "Jordan curve",
+       "statement": "H_n is a Jordan curve."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.hypocycloidRegion_eq_filledHull",
+       "role": "region",
+       "statement": "P_n = filledHull H_n; its interior is the bounded component of ℂ ∖ H_n and contains the disc of radius (n−2)/(n−1)."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.rolling_circle",
+       "role": "rolling circle",
+       "statement": "A circle of radius r rolling inside the circle of radius nr traces (n − 1)r Φ_n(e^{it})."
+      }
+     ],
+     "tests": [
+      {
+       "name": "deltoid_cusps",
+       "kind": "computation",
+       "statement": "n = 3: Φ₃(e^{it}) = e^{it} + e^{−2it}/2 with cusps 3ω/2."
+      },
+      {
+       "name": "astroid",
+       "kind": "computation",
+       "statement": "n = 4: (3/4)Φ₄(e^{it}) = cos³t + i sin³t, cusps ±1, ±i."
+      },
+      {
+       "name": "cusp_modulus",
+       "kind": "computation",
+       "statement": "|Φ_n(ω)| = n/(n − 1)."
+      },
+      {
+       "name": "zero_mem_interior",
+       "kind": "degenerate",
+       "statement": "0 lies in the interior of P_n; the cusps lie on its frontier."
+      }
+     ]
+    },
+    {
+     "id": "1.10",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.Ellipse.eccentricity",
+     "statement": "An ellipse with semi-axes a ≥ b > 0 is the image under an affine isometry from ℝ² of {x²/a² + y²/b² = 1}; its eccentricity is e = √(1 − b²/a²) ∈ [0,1), its linear eccentricity c = √(a² − b²) = ea, and its foci the images of (±c, 0).",
+     "hypotheses": [
+      "finrank ℝ V = 2",
+      "0 < b ≤ a"
+     ],
+     "locator": {
+      "source": "DLMF",
+      "where": "§19.30(i), equations 19.30.4 and 19.30.5 and the paragraph after them"
+     },
+     "prerequisites": [
+      "roadmap:EllipticIntegrals §8.1",
+      "mathlib:AffineIsometryEquiv",
+      "mathlib:Real.sqrt",
+      "mathlib:EuclideanSpace"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.Ellipse.semiAxes_unique",
+       "role": "well defined",
+       "statement": "The set determines a (half its diameter) and b (half its minimal width)."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.Ellipse.mem_iff_focal",
+       "role": "foci",
+       "statement": "z lies on the ellipse iff |z − F₁| + |z − F₂| = 2a; conversely such sets with 2a > |F₁ − F₂| are ellipses with e = |F₁ − F₂|/(2a)."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.Ellipse.eccentricity_similar",
+       "role": "similarity",
+       "statement": "e is invariant under similarities."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.Ellipse.eccentricity_ellipticIntegrals",
+       "role": "agreement",
+       "statement": "The curve a cos t + i b sin t of EllipticIntegrals §8.1 traces the ellipse, whose eccentricity is that section's modulus."
+      }
+     ],
+     "tests": [
+      {
+       "name": "circle_iff",
+       "kind": "degenerate",
+       "statement": "e = 0 exactly for circles."
+      },
+      {
+       "name": "example_43",
+       "kind": "computation",
+       "statement": "x²/4 + y²/3 = 1: a = 2, b = √3, c = 1, e = 1/2, foci (±1, 0), the set |z − 1| + |z + 1| = 4."
+      },
+      {
+       "name": "spheroid_meridian",
+       "kind": "compatibility",
+       "statement": "The meridian of the spheroid with semi-axes R, R, R√(1 − e²) has eccentricity e: the meridional eccentricity of EllipsoidalFiguresOfEquilibrium (Conventions) is this eccentricity."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Translational tilings and periodicity",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsTiling",
+     "statement": "(a) For an abelian group G and A, F ⊆ G, A ⊕ F = G if every x ∈ G is a + f for exactly one (a, f) ∈ A × F; F tiles if some A exists. (b) In a locally compact abelian group with Haar measure μ, Λ ⊕ Σ = G almost everywhere for measurable Σ with 0 < μ(Σ) < ∞ if almost every x has exactly one λ ∈ Λ with x − λ ∈ Σ. Only translations.",
+     "hypotheses": [
+      "G an abelian group (a); G locally compact abelian with Haar measure μ (b)"
+     ],
+     "locator": {
+      "source": "GT24",
+      "where": "§1.1, pp. 1–2"
+     },
+     "prerequisites": [
+      "mathlib:AddCommGroup",
+      "mathlib:MeasureTheory.Measure.IsAddHaarMeasure",
+      "mathlib:MeasureTheory.ae",
+      "mathlib:Set.indicator"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsTiling.translate",
+       "role": "covariance",
+       "statement": "Tilings are preserved by translating A or F and by automorphisms."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.isTilingAE_iff_discrete",
+       "role": "discrete groups",
+       "statement": "With counting measure, form (b) is form (a)."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.isTilingAE_iff_convexBody",
+       "role": "convex bodies",
+       "statement": "For a convex body Σ ⊆ ℝᵈ, a.e. tiling iff the translates cover with disjoint interiors; Λ is then locally finite."
+      }
+     ],
+     "tests": [
+      {
+       "name": "tilings_of_Z",
+       "kind": "computation",
+       "statement": "2ℤ ⊕ {0,1} = ℤ and ({0,1} + 4ℤ) ⊕ {0,2} = ℤ."
+      },
+      {
+       "name": "not_tile_013",
+       "kind": "non-example",
+       "statement": "{0,1,3} does not tile ℤ."
+      },
+      {
+       "name": "cube_tilings",
+       "kind": "degenerate",
+       "statement": "[0,1)ᵈ tiles exactly with ℤᵈ; [0,1]ᵈ only almost everywhere."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsPeriodicSet",
+     "statement": "A ⊆ G is periodic if A + H = A for a finite-index subgroup H (a finite union of cosets), one-periodic if A + h = A for some h ≠ 0, weakly periodic if a finite disjoint union of one-periodic sets; in ℝᵈ a periodic point set is a finite union of cosets of one lattice; a tiling is periodic when its translation set is.",
+     "hypotheses": [
+      "G an abelian group"
+     ],
+     "locator": {
+      "source": "GT24",
+      "where": "§1.1, p. 1; Remark 1.1, pp. 1–2; p. 2"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "mathlib:AddSubgroup.FiniteIndex",
+      "mathlib:IsZLattice"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.isPeriodicSet_iff_cosets",
+       "role": "cosets",
+       "statement": "A + H = A iff A is a union of cosets of H, finitely many for finite index."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsPeriodicSet.isOnePeriodic",
+       "role": "implications",
+       "statement": "In an infinite group periodic implies one-periodic implies weakly periodic."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.isPeriodicPointSet_iff",
+       "role": "point sets",
+       "statement": "A point set invariant under a lattice is a finite union of its cosets, and conversely."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.periodic_real_trivial",
+       "role": "degenerate",
+       "statement": "ℝᵈ has no proper finite-index subgroup, so only ∅ and ℝᵈ are periodic in sense (a)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "example_periodic",
+       "kind": "computation",
+       "statement": "2ℤ ∪ (5 + 6ℤ) is periodic with H = 6ℤ."
+      },
+      {
+       "name": "nat_not_weakly_periodic",
+       "kind": "non-example",
+       "statement": "ℕ ⊆ ℤ is not weakly periodic."
+      },
+      {
+       "name": "line_one_periodic",
+       "kind": "non-example",
+       "statement": "ℤ × {0} ⊆ ℤ² is one-periodic, not periodic."
+      },
+      {
+       "name": "two_cosets",
+       "kind": "computation",
+       "statement": "ℤᵈ ∪ (ℤᵈ + (1/2,…,1/2)) is a periodic point set."
+      },
+      {
+       "name": "finite_group_periodic",
+       "kind": "degenerate",
+       "statement": "In a finite group every subset is periodic."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsAperiodicTile",
+     "statement": "F ⊆ G is an aperiodic tile if some A has A ⊕ F = G and no such A is periodic; a measurable Σ ⊆ ℝᵈ of positive finite measure is aperiodic if it tiles a.e. with some Λ and with no periodic point set.",
+     "hypotheses": [
+      "G an abelian group"
+     ],
+     "locator": {
+      "source": "GT24",
+      "where": "§1.1, pp. 1–2"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsAperiodicTile.translate",
+       "role": "covariance",
+       "statement": "Invariant under translation of F and automorphisms of G."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.not_isAperiodicTile_of_finite",
+       "role": "finite groups",
+       "statement": "A finite group has no aperiodic tile."
+      }
+     ],
+     "tests": [
+      {
+       "name": "domino_not_aperiodic",
+       "kind": "non-example",
+       "statement": "{0,1} ⊆ ℤ tiles with 2ℤ, so it is not aperiodic."
+      },
+      {
+       "name": "square_not_aperiodic",
+       "kind": "non-example",
+       "statement": "{0,1}² tiles with 2ℤ², though it also has non-periodic tilings with shifted rows."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Parallelohedra",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.vertexBarycentre",
+     "statement": "For a full-dimensional convex polytope P ⊆ ℝᵈ (Tau Ceti bounded convex polyhedron): vertices = extreme points, faces = nonempty exposed subsets, facets = faces of affine dimension d − 1; the vertex barycentre b(Q) is the average of the vertices; P is centrally symmetric about c if x ↦ 2c − x maps P onto P.",
+     "hypotheses": [
+      "P = convexHull ℝ S, S finite",
+      "(interior P).Nonempty"
+     ],
+     "locator": {
+      "source": "Gar25",
+      "where": "Definition 2.1 and the conditions after it, p. 5"
+     },
+     "prerequisites": [
+      "mathlib:convexHull",
+      "mathlib:convexHull_add",
+      "mathlib:Set.extremePoints",
+      "mathlib:IsExposed",
+      "mathlib:affineSpan",
+      "mathlib:AffineEquiv.pointReflection",
+      "tauceti:TauCeti.IsConvexPolyhedron",
+      "tauceti:TauCeti.isConvexPolyhedron_and_isBounded_iff_convexHull",
+      "tauceti:TauCeti.IsConvexPolyhedron.finite_setOf_isExposed",
+      "tauceti:TauCeti.IsConvexPolyhedron.intrinsicFrontier_eq_sUnion_facets"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsCentrallySymmetricAbout.eq_vertexBarycentre",
+       "role": "centre",
+       "statement": "A centre of symmetry is b(P); facets pair off as F, 2c − F."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.vertexBarycentre_map",
+       "role": "affine covariance",
+       "statement": "Vertices, faces, facets, barycentres and centres transform under affine bijections."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.convexHull_add_convexHull",
+       "role": "Minkowski sums",
+       "statement": "Minkowski sums of polytopes are polytopes, full-dimensional when one summand is full-dimensional and the other is nonempty."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cube_facets",
+       "kind": "computation",
+       "statement": "[−1,1]ᵈ: 2ᵈ vertices, 2d facets, centre 0."
+      },
+      {
+       "name": "square_facet_barycentres",
+       "kind": "computation",
+       "statement": "Facet barycentres of [−1,1]² are ±e₁, ±e₂."
+      },
+      {
+       "name": "triangle_not_symmetric",
+       "kind": "non-example",
+       "statement": "A triangle is centrally symmetric about no point."
+      },
+      {
+       "name": "empty_summand",
+       "kind": "degenerate",
+       "statement": "[0,1]² + {q} has area 1; [0,1]² + convexHull ∅ = ∅ has empty interior."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsParallelohedron",
+     "statement": "A full-dimensional convex polytope P ⊆ ℝᵈ is a parallelohedron if some T has ⋃_{t∈T}(P + t) = ℝᵈ with the interiors of distinct translates disjoint.",
+     "hypotheses": [
+      "P a full-dimensional convex polytope (3.1)"
+     ],
+     "locator": {
+      "source": "Gar25",
+      "where": "Definition 2.1, p. 5"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.1",
+      "roadmap:LatticePackingsAndPerfectForms §3.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.isParallelohedron_iff_isTilingAE",
+       "role": "tilings",
+       "statement": "Equivalent to T ⊕ P = ℝᵈ almost everywhere; T is locally finite."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsParallelohedron.map",
+       "role": "affine covariance",
+       "statement": "α(P) tiles with α₀(T)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cube_parallelohedron",
+       "kind": "computation",
+       "statement": "[0,1]ᵈ with T = ℤᵈ; voronoiCell A for positive definite A (LatticePackingsAndPerfectForms §3.1)."
+      },
+      {
+       "name": "hexagon_parallelohedron",
+       "kind": "computation",
+       "statement": "The hexagon e^{ikπ/3} tiles with the lattice spanned by √3e^{iπ/6}, √3e^{iπ/2}."
+      },
+      {
+       "name": "tromino_not",
+       "kind": "non-example",
+       "statement": "The L-tromino tiles with {x + 2y ≡ 0 mod 3} but is not convex."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsAffinelyVoronoi",
+     "statement": "P ⊆ ℝᵈ is affinely Voronoi if α(P) = voronoiCell A for a positive definite A and an affine bijection α.",
+     "hypotheses": [
+      "P ⊆ Fin d → ℝ"
+     ],
+     "locator": {
+      "source": "Gar25",
+      "where": "§1, p. 3"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "roadmap:LatticePackingsAndPerfectForms §3.1",
+      "mathlib:Matrix.PosDef",
+      "mathlib:AffineEquiv",
+      "mathlib:IsZLattice"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.isAffinelyVoronoi_iff_dirichletVoronoi",
+       "role": "Dirichlet–Voronoi cells",
+       "statement": "B maps voronoiCell (BᵀB) onto DV₀(Bℤᵈ); so affinely Voronoi iff an affine image is DV₀(L)."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.isAffinelyVoronoi_iff_innerProduct",
+       "role": "other inner products",
+       "statement": "α(P) = DV₀(L) iff P − α⁻¹(0) is the Voronoi cell of α₀⁻¹L for ⟨α₀·, α₀·⟩."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsAffinelyVoronoi.isParallelohedron",
+       "role": "parallelohedra",
+       "statement": "Affinely Voronoi sets are parallelohedra."
+      }
+     ],
+     "tests": [
+      {
+       "name": "parallelogram",
+       "kind": "computation",
+       "statement": "Every parallelogram is an affine image of voronoiCell of the identity, [−1/2,1/2]²."
+      },
+      {
+       "name": "hexagon_voronoi",
+       "kind": "computation",
+       "statement": "The hexagon e^{ikπ/3} is DV₀ of the lattice with Gram matrix [[3,3/2],[3/2,3]]."
+      },
+      {
+       "name": "tromino_not_voronoi",
+       "kind": "non-example",
+       "statement": "The L-tromino is not affinely Voronoi."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.parallelohedronLattice",
+     "statement": "For a full-dimensional convex polytope P, the facet vectors are t_F = 2(b(F) − b(P)), Λ_P is the subgroup they generate and T_P = {P + x : x ∈ Λ_P}; for P centred at 0 with centrally symmetric facets, t_F = 2c_F.",
+     "hypotheses": [
+      "P a full-dimensional convex polytope (3.1)"
+     ],
+     "locator": {
+      "source": "Gar25",
+      "where": "Definitions 2.2 and 2.3, pp. 5–6"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "mathlib:AddSubgroup.closure"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.facetVector_eq_centre",
+       "role": "centres",
+       "statement": "With centres c and c_F, t_F = 2(c_F − c); opposite facets have opposite vectors."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.parallelohedronLattice_map",
+       "role": "covariance",
+       "statement": "Λ_{P+x} = Λ_P and Λ_{α(P)} = α₀(Λ_P)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "square_lattice",
+       "kind": "computation",
+       "statement": "[−1,1]²: Λ_P = 2ℤ²."
+      },
+      {
+       "name": "hexagon_lattice",
+       "kind": "computation",
+       "statement": "The hexagon e^{ikπ/3}: Λ_P spanned by √3e^{iπ/6}, √3e^{iπ/2}."
+      },
+      {
+       "name": "brick_tiling",
+       "kind": "non-example",
+       "statement": "The brick tiling of [−1,1] × [−1/2,1/2] is not face-to-face; T_P is the grid 2ℤ × ℤ."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsFreeDirection",
+     "statement": "v ≠ 0 is a free direction of a parallelohedron P if P + [0, sv] is a parallelohedron for some s > 0.",
+     "hypotheses": [
+      "P a parallelohedron (3.2)",
+      "v ≠ 0"
+     ],
+     "locator": {
+      "source": "Gar25",
+      "where": "Definition 2.13 and the remark after it, p. 9; Lemma 2.14, p. 10"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.4"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.isFreeDirection_neg",
+       "role": "sign and scale",
+       "statement": "v is free iff −v is, iff cv is for c > 0."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsFreeDirection.map",
+       "role": "affine covariance",
+       "statement": "v free for P iff α₀v free for α(P)."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.minkowski_segment_polytope",
+       "role": "shape",
+       "statement": "P + [0, sv] is a full-dimensional convex polytope."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cube_free",
+       "kind": "computation",
+       "statement": "Every eᵢ is free for [0,1]ᵈ."
+      },
+      {
+       "name": "square_all_free",
+       "kind": "computation",
+       "statement": "Every nonzero direction is free for the unit square (rectangle or centrally symmetric hexagon)."
+      },
+      {
+       "name": "hexagon_side_free",
+       "kind": "computation",
+       "statement": "For the hexagon e^{ikπ/3} every side direction is free: P + [0,s] has area 3√3/2 + s√3 and tiles with the lattice spanned by (0,√3), (3/2 + s, √3/2); rotation by π/3 gives the other side directions."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Density, autocorrelation and diffraction of point sets",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.HasDensity",
+     "statement": "D(Λ) = lim_{R→∞} #(Λ ∩ B_R(0))/vol B_R(0) when the limit over real R exists; upper and lower densities by limsup and liminf in [0, ∞]; uniform density D when the ratio for B_R(x) tends to D uniformly in x.",
+     "hypotheses": [
+      "Λ ⊆ ℝᵈ locally finite"
+     ],
+     "locator": {
+      "source": "AKKV25",
+      "where": "Theorem 2.6(1), p. 6; Definition 2.8(1), p. 7"
+     },
+     "prerequisites": [
+      "roadmap:SpatialPointProcessFoundations §1.1",
+      "tauceti:TauCeti.PointMeasure",
+      "tauceti:TauCeti.PointMeasure.count",
+      "mathlib:MeasureTheory.volume",
+      "mathlib:Metric.ball",
+      "mathlib:Metric.closedBall",
+      "mathlib:Filter.limsup",
+      "mathlib:Filter.liminf",
+      "mathlib:ZLattice.covolume.tendsto_card_div_pow''"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.density_closedBall",
+       "role": "open or closed balls",
+       "statement": "Closed balls give the same densities."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.density_smul",
+       "role": "invariance",
+       "statement": "D(Λ + x) = D(Λ), D(UΛ) = D(Λ), D(cΛ) = c^{−d}D(Λ)."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.HasUniformDensity.hasDensity",
+       "role": "uniform density",
+       "statement": "Uniform density D implies density D; finite sets have density 0; densities add over disjoint unions."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.lattice_hasUniformDensity",
+       "role": "lattices",
+       "statement": "A lattice has uniform density 1/covol(L)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "density_int",
+       "kind": "computation",
+       "statement": "D(ℤ) = 1 (counts 2⌈R⌉ − 1 open, 2⌊R⌋ + 1 closed); D(ℕ) = 1/2."
+      },
+      {
+       "name": "no_density",
+       "kind": "non-example",
+       "statement": "⋃_k [4^k, 2·4^k) ∩ ℤ has ratios about 1/3 and 1/6, so no density."
+      },
+      {
+       "name": "nat_not_uniform",
+       "kind": "non-example",
+       "statement": "ℕ has no uniform density."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsAutocorrelation",
+     "statement": "γ_R = vol(B_R(0))⁻¹ Σ_{x,y∈Λ∩B_R(0)} δ_{x−y}; a locally finite γ is the autocorrelation of Λ if γ_R → γ vaguely as R → ∞ through the reals; along a sequence of radii R_k → ∞, or along a van Hove sequence of compact sets A_k of positive volume (vol(∂^r A_k)/vol(A_k) → 0 for every r > 0), with γ_{A_k} = vol(A_k)⁻¹ Σ_{x,y∈Λ∩A_k} δ_{x−y}, it is the autocorrelation along that sequence.",
+     "hypotheses": [
+      "Λ ⊆ ℝᵈ locally finite"
+     ],
+     "locator": {
+      "source": "AKKV25",
+      "where": "Definition 2.8(2), p. 7"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:SpatialPointProcessFoundations §1.2",
+      "tauceti:TauCeti.LocallyFiniteMeasure",
+      "tauceti:TauCeti.LocallyFiniteMeasure.tendsto_iff_forall_integral_tendsto",
+      "mathlib:MeasureTheory.Measure.dirac",
+      "mathlib:HasCompactSupport",
+      "mathlib:Metric.closedBall"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsAutocorrelation.unique",
+       "role": "uniqueness",
+       "statement": "The autocorrelation is unique and is the limit along every sequence R_k → ∞."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsAutocorrelation.symm",
+       "role": "symmetry",
+       "statement": "γ is positive and symmetric."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.isAutocorrelation_smul",
+       "role": "rotations and dilations",
+       "statement": "UΛ has U_*γ; cΛ has c^{−d}(x ↦ cx)_*γ."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.isAutocorrelation_add",
+       "role": "translations",
+       "statement": "If Λ has autocorrelation γ then so has Λ + x, for every x: the changed pairs lie in B_{R+‖x‖} and not in B_{R−‖x‖}, and S(R + ‖x‖) − S(R − ‖x‖) = o(vol B_R) for S(R) = vol(B_R) γ_R(φ′)."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.isVanHove_ball",
+       "role": "van Hove sequences",
+       "statement": "Closed balls of radii R_k > 0 with R_k → ∞ form a van Hove sequence; if Λ has autocorrelation γ (over the reals), its autocorrelation along them is γ, by the nonnegative pair-sum sandwich B_R(0) ⊆ closed ball of radius R ⊆ B_{R+δ}(0) and vol(B_{R+δ})/vol(B_R) → 1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "autocorrelation_int",
+       "kind": "computation",
+       "statement": "ℤ has autocorrelation δ_ℤ."
+      },
+      {
+       "name": "autocorrelation_lattice",
+       "kind": "computation",
+       "statement": "A lattice L has γ = covol(L)⁻¹ δ_L."
+      },
+      {
+       "name": "autocorrelation_finite",
+       "kind": "degenerate",
+       "statement": "A finite set has γ = 0."
+      },
+      {
+       "name": "rectangles_not_vanHove",
+       "kind": "non-example",
+       "statement": "[0, k] × [0, 1] ⊆ ℝ² is not van Hove: for r ≥ 1/2 the whole rectangle is within r of its frontier."
+      },
+      {
+       "name": "intervals_vanHove",
+       "kind": "computation",
+       "statement": "[−k, k] ⊆ ℝ is van Hove: ∂^r has length 4r for k > r, ratio 2r/k → 0; the constant empty sequence is excluded by positive volume."
+      },
+      {
+       "name": "closed_open_balls_differ",
+       "kind": "non-example",
+       "statement": "ℤ² with ⌈R_k^{3/2}⌉ equally spaced points on the circles of radius R_k = 2^{2^k}: along the open balls of radii R_k the limit is δ_{ℤ²}, the closed balls exceed it by at least 1/π² − o(1) on φ = 1 on B_1(0); the real-radius hypothesis is needed."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsDiffraction",
+     "statement": "If Λ has autocorrelation γ of temperate growth, a locally finite positive measure μ of temperate growth is its diffraction if ∫ φ dμ = ∫ 𝓕φ dγ for all Schwartz φ; supp μ is the diffraction spectrum and atoms are Bragg peaks.",
+     "hypotheses": [
+      "γ the autocorrelation of Λ (4.2)",
+      "γ.HasTemperateGrowth"
+     ],
+     "locator": {
+      "source": "AKKV25",
+      "where": "Definition 2.8(2), p. 7"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "roadmap:ThetaSeries §1.1",
+      "mathlib:SchwartzMap",
+      "mathlib:TemperedDistribution",
+      "mathlib:MeasureTheory.Measure.toTemperedDistribution",
+      "mathlib:MeasureTheory.Measure.HasTemperateGrowth",
+      "mathlib:MeasureTheory.Measure.support",
+      "tauceti:ZLattice.dual",
+      "tauceti:SchwartzMap.tsum_eq_tsum_dual_fourier"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsDiffraction.unique",
+       "role": "uniqueness",
+       "statement": "The diffraction measure is unique."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsDiffraction.symm",
+       "role": "symmetry",
+       "statement": "μ(−E) = μ(E)."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.isDiffraction_smul",
+       "role": "rotations, dilations, translations",
+       "statement": "UΛ has U_*μ; cΛ has c^{−2d}(k ↦ k/c)_*μ; Λ + x has μ."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.hasTemperateGrowth_of_translationBounded",
+       "role": "translation-bounded sets",
+       "statement": "If Λ is translation bounded, γ_R(B_1(z)) is bounded uniformly in R ≥ 1 and z, so γ(B_1(z)) is bounded in z, γ(B_R(0)) = O(R^d) and γ has temperate growth; no bound is uniform as R → 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "diffraction_int",
+       "kind": "computation",
+       "statement": "ℤ has μ = δ_ℤ by Poisson summation."
+      },
+      {
+       "name": "diffraction_lattice",
+       "kind": "computation",
+       "statement": "A lattice L has μ = covol(L)⁻² δ_{L*}."
+      },
+      {
+       "name": "diffraction_finite",
+       "kind": "degenerate",
+       "statement": "A finite set has μ = 0 and empty spectrum."
+      },
+      {
+       "name": "small_radius_int",
+       "kind": "degenerate",
+       "statement": "Λ = ℤ, 0 < R < 1: γ_R = δ_0/(2R), γ_R(B_1(0)) = 1, 2, 4 at R = 1/2, 1/4, 1/8; for R ≥ 1 it is (2⌈R⌉ − 1)/(2R) ≤ 3/2."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsHyperuniform",
+     "statement": "Λ with diffraction μ is hyperuniform if μ(B_ε(0) ∖ {0})/vol B_ε(0) → 0 as ε → 0⁺.",
+     "hypotheses": [
+      "μ the diffraction of Λ (4.3)"
+     ],
+     "locator": {
+      "source": "AKKV25",
+      "where": "Definition 2.8(2), p. 7"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.3",
+      "mathlib:MeasureTheory.volume",
+      "mathlib:Metric.ball"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsHyperuniform.invariance",
+       "role": "invariance",
+       "statement": "Preserved by rotations, dilations and translations."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.isHyperuniform_of_support_lattice",
+       "role": "lattices",
+       "statement": "If μ is supported on a lattice, Λ is hyperuniform."
+      }
+     ],
+     "tests": [
+      {
+       "name": "lattice_hyperuniform",
+       "kind": "computation",
+       "statement": "A lattice is hyperuniform, μ vanishing on B_ε(0) ∖ {0} for small ε."
+      },
+      {
+       "name": "finite_hyperuniform",
+       "kind": "degenerate",
+       "statement": "A finite set is hyperuniform."
+      },
+      {
+       "name": "akkv_physical_form",
+       "kind": "non-example",
+       "statement": "Every set with a uniform density satisfies AKKV25 Definition 2.8(1) as printed, so that form does not test hyperuniformity."
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsStealthy",
+     "statement": "A hyperuniform Λ with diffraction μ is stealthy if 0 is an isolated point of supp μ: μ({0}) > 0 and μ(B_ε(0) ∖ {0}) = 0 for some ε > 0.",
+     "hypotheses": [
+      "Λ hyperuniform (4.4) with diffraction μ"
+     ],
+     "locator": {
+      "source": "AKKV25",
+      "where": "p. 7, after Definition 2.8; Theorem 2.9, p. 8"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "target:4.4",
+      "mathlib:MeasureTheory.Measure.support",
+      "tauceti:ZLattice.dual"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.isolated_iff",
+       "role": "two formulations",
+       "statement": "0 isolated in supp μ iff μ({0}) > 0 and μ(B_ε ∖ {0}) = 0 for some ε."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.isHyperuniform_of_isolated",
+       "role": "hypothesis",
+       "statement": "The second condition implies hyperuniformity."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsStealthy.invariance",
+       "role": "invariance",
+       "statement": "Preserved by translations, rotations and dilations (ε ↦ ε/c)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "lattice_stealthy",
+       "kind": "computation",
+       "statement": "Every lattice is stealthy, μ({0}) = covol(L)⁻²."
+      },
+      {
+       "name": "cosets_stealthy",
+       "kind": "computation",
+       "statement": "m ≥ 1 distinct cosets of L: μ = covol⁻² Σ_k |Σ_i e^{−2πi⟨k,t_i⟩}|² δ_k, μ({0}) = (m/covol)² > 0, stealthy; for m = 0 the union is empty, μ = 0, not stealthy."
+      },
+      {
+       "name": "finite_not_stealthy",
+       "kind": "non-example",
+       "statement": "A finite set is hyperuniform but not stealthy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Descartes configurations and Apollonian circle packings",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.OrientedCircle.bend",
+     "statement": "An oriented generalised circle of ℂ̂ is given by its interior: an open disc, an open disc exterior with ∞, or an open half-plane; its bend is 1/r, −1/r or 0; two are tangent with disjoint interiors if their circles meet in exactly one point of ℂ̂ and their interiors are disjoint.",
+     "hypotheses": [],
+     "locator": {
+      "source": "LMW02",
+      "where": "§1, p. 2"
+     },
+     "prerequisites": [
+      "mathlib:OnePoint",
+      "mathlib:OnePoint.instGLAction",
+      "mathlib:Metric.ball",
+      "mathlib:frontier"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.bend_reverse",
+       "role": "orientation",
+       "statement": "Reversing orientation negates the bend."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.isTangentDisjoint_iff_dist",
+       "role": "tangency",
+       "statement": "Discs: distance of centres r₁ + r₂; disc and exterior: r₂ − r₁."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.OrientedCircle.mobius",
+       "role": "Möbius maps",
+       "statement": "GL₂(ℂ) acts on oriented generalised circles preserving tangency with disjoint interiors."
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit_circle_bends",
+       "kind": "computation",
+       "statement": "Unit circle: bend 1 (disc), −1 (exterior); real line: 0."
+      },
+      {
+       "name": "parallel_lines",
+       "kind": "degenerate",
+       "statement": "Im z = 0 and Im z = 1 with outer half-planes meet only at ∞."
+      },
+      {
+       "name": "tangent_circles",
+       "kind": "computation",
+       "statement": "|z| = 1 and |z − 3| = 2 are tangent at 1 with bends 1 and 1/2."
+      },
+      {
+       "name": "inversion_line",
+       "kind": "non-example",
+       "statement": "z ↦ 1/z maps |z − 1| = 1 to Re w = 1/2: bends are not Möbius invariant."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsDescartesQuadruple",
+     "statement": "(a, b, c, d) ∈ ℝ⁴ with (a + b + c + d)² = 2(a² + b² + c² + d²) and a + b + c + d > 0; integral if in ℤ⁴, primitive if moreover gcd = 1.",
+     "hypotheses": [],
+     "locator": {
+      "source": "HKRS24",
+      "where": "§1.1, p. 3"
+     },
+     "prerequisites": [
+      "mathlib:Finset.gcd"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsDescartesQuadruple.swap",
+       "role": "swaps",
+       "statement": "a ↦ 2(b + c + d) − a preserves Q_D = 0 and the sign of the sum (product of sums 2t² + 2Σ b²)."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.descartesForm_neg",
+       "role": "sign",
+       "statement": "Negation preserves Q_D and negates the sum."
+      }
+     ],
+     "tests": [
+      {
+       "name": "root_example",
+       "kind": "computation",
+       "statement": "(−1,2,2,3): 36 = 2(1+4+4+9), primitive integral."
+      },
+      {
+       "name": "strip_example",
+       "kind": "computation",
+       "statement": "(0,0,1,1) is one; (1,1,1,1) is not."
+      },
+      {
+       "name": "negative_sum",
+       "kind": "non-example",
+       "statement": "(1,−2,−2,−3) has negative sum."
+      },
+      {
+       "name": "swap_example",
+       "kind": "computation",
+       "statement": "(−1,2,2,3) ↦ (15,2,2,3), 22² = 484 = 2·242."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.DescartesConfiguration",
+     "statement": "An ordered quadruple of oriented generalised circles, pairwise tangent with disjoint interiors, with no point on three of them; its bend quadruple is the quadruple of bends.",
+     "hypotheses": [],
+     "locator": {
+      "source": "LMW02",
+      "where": "§1, pp. 1–2"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.DescartesConfiguration.descartes",
+       "role": "Descartes circle theorem",
+       "statement": "The bend quadruple is a Descartes quadruple (LMW02 Theorem 1.1)."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.DescartesConfiguration.swap",
+       "role": "swap",
+       "statement": "Each C_i has exactly one replacement C_i′ ≠ C_i, of bend 2Σ_{j≠i}b_j − b_i, the inversion of C_i in the circle through the other three tangency points."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.DescartesConfiguration.congr",
+       "role": "congruence",
+       "statement": "Equal ordered bend quadruples give configurations congruent by an isometry."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.DescartesConfiguration.map",
+       "role": "symmetries",
+       "statement": "Möbius maps, reflections and permutations preserve configurations."
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit_disc_config",
+       "kind": "computation",
+       "statement": "Unit circle (exterior), |z ∓ 1/2| = 1/2, |z − 2i/3| = 1/3: bends (−1,2,2,3)."
+      },
+      {
+       "name": "strip_config",
+       "kind": "computation",
+       "statement": "Im z = 0, Im z = 2 and unit circles about i, 2 + i: bends (0,0,1,1)."
+      },
+      {
+       "name": "reversed_not_config",
+       "kind": "non-example",
+       "statement": "Reversing all orientations gives (1,−2,−2,−3) with overlapping interiors."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.apollonianPacking",
+     "statement": "For a Descartes configuration 𝒟, the configurations reachable by swaps form the smallest set containing 𝒟 closed under swaps; the Apollonian packing is the set of circles occurring in them, with its curvature multiset; the gasket is the closure in ℂ̂ of the union of its circles.",
+     "hypotheses": [
+      "𝒟 a Descartes configuration (5.3)"
+     ],
+     "locator": {
+      "source": "HKRS24",
+      "where": "§1.1, p. 3; §3, p. 6"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "mathlib:closure",
+      "mathlib:OnePoint"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.apollonianPacking_of_reachable",
+       "role": "independence of the start",
+       "statement": "Reachable configurations generate the same packing."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.apollonianPacking_congr",
+       "role": "Euclidean motions",
+       "statement": "Equal starting bend quadruples give congruent packings."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.apollonianPacking_invariant",
+       "role": "invariance",
+       "statement": "Packing and gasket are invariant under the four inversions; Möbius maps carry packings to packings."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.apollonianGasket_cited",
+       "role": "cited remark",
+       "statement": "Recorded with GLMWY05 Theorem 4.2(1)-(2), p. 20, Proposition 8.1, p. 36, and (8.3), p. 37, not proved: the gasket is the complement of the open interiors, of measure zero, and for (−1,2,2,3) the limit set of the Schottky group of P₁, P₂; limit sets have no library carrier."
+      }
+     ],
+     "tests": [
+      {
+       "name": "four_swaps",
+       "kind": "computation",
+       "statement": "Swaps of (−1,2,2,3) give bends 15, 6, 6, 3."
+      },
+      {
+       "name": "strip_swap",
+       "kind": "computation",
+       "statement": "Swapping Im z = 0 in the strip gives the circle of bend 4 about 1 + 7i/4."
+      },
+      {
+       "name": "integral_curvatures",
+       "kind": "computation",
+       "statement": "Every curvature of the (−1,2,2,3) packing is an integer."
+      },
+      {
+       "name": "parabolic_traces",
+       "kind": "computation",
+       "statement": "tr P₁ = tr P₂ = 2 and tr[P₁,P₂] = −2 for the maps of GLMWY05 Proposition 8.1."
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.apollonianGroup",
+     "statement": "𝒜 ⊂ GL₄(ℤ) is generated by S₁, …, S₄, S_i replacing a_i by 2Σ_{j≠i}a_j − a_i; it acts on ℝ⁴ and ℤ⁴.",
+     "hypotheses": [],
+     "locator": {
+      "source": "GLMWY03",
+      "where": "Definition 3.1, pp. 12–13"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:5.4",
+      "mathlib:Matrix.GeneralLinearGroup",
+      "mathlib:Subgroup.closure"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.apollonianGroup_descartesForm",
+       "role": "Descartes form",
+       "statement": "S_i² = 1, Q_D ∘ S_i = Q_D; Descartes quadruples, ℤ⁴ and gcd preserved."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.bendQuadruples_reachable_eq_orbit",
+       "role": "orbits",
+       "statement": "Ordered bend quadruples of configurations reachable by in-place swaps are exactly 𝒜·b(𝒟); their entries are the curvatures."
+      }
+     ],
+     "tests": [
+      {
+       "name": "involution",
+       "kind": "computation",
+       "statement": "S_i² = 1 and Q_D(S_i a) = Q_D(a)."
+      },
+      {
+       "name": "S1_example",
+       "kind": "computation",
+       "statement": "S₁(−1,2,2,3) = (15,2,2,3)."
+      },
+      {
+       "name": "integral_orbit",
+       "kind": "computation",
+       "statement": "Orbits of integral quadruples are integral."
+      },
+      {
+       "name": "permuted_not_in_orbit",
+       "kind": "non-example",
+       "statement": "S₄ fixes (−1,2,2,3); (2,−1,2,3) is not in its orbit."
+      }
+     ]
+    },
+    {
+     "id": "5.6",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.rootQuadruple",
+     "statement": "A packing is integral when one (equivalently every) Descartes quadruple of it is integral, primitive when moreover the common gcd is 1; the root quadruple is the quadruple a ≤ b ≤ c ≤ d of its four smallest curvatures with multiplicity.",
+     "hypotheses": [
+      "an Apollonian packing (5.4)"
+     ],
+     "locator": {
+      "source": "HKRS24",
+      "where": "§1.1, p. 3"
+     },
+     "prerequisites": [
+      "target:5.5",
+      "mathlib:Finset.gcd"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.isIntegral_iff_forall",
+       "role": "one or every",
+       "statement": "One integral or primitive quadruple implies all."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.rootQuadruple_spec",
+       "role": "root quadruple",
+       "statement": "Well defined; the bends of a configuration; equal to GLMWY03's root quadruple a ≤ 0 ≤ b ≤ c ≤ d, a + b + c ≥ d; all other curvatures ≥ d."
+      }
+     ],
+     "tests": [
+      {
+       "name": "root_example",
+       "kind": "computation",
+       "statement": "(−1,2,2,3) is the root of a primitive packing; curvatures up to 30 listed."
+      },
+      {
+       "name": "orbit_steps",
+       "kind": "computation",
+       "statement": "(−1,2,2,3) ↦ (−1,2,6,3) ↦ (−1,2,6,11)."
+      },
+      {
+       "name": "halved",
+       "kind": "non-example",
+       "statement": "(−2,4,4,6) is integral, not primitive."
+      },
+      {
+       "name": "strip_root",
+       "kind": "degenerate",
+       "statement": "The strip packing has root (0,0,1,1) despite infinitely many circles of bend 1."
+      }
+     ]
+    },
+    {
+     "id": "5.7",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsMissingCurvature",
+     "statement": "For a primitive integral packing, a positive integer c is admissible if c ≡ some curvature mod 24, and missing if admissible and not a curvature.",
+     "hypotheses": [
+      "a primitive integral packing (5.6)"
+     ],
+     "locator": {
+      "source": "HKRS24",
+      "where": "§1.2, p. 3; Proposition 2.1, p. 4"
+     },
+     "prerequisites": [
+      "target:5.6",
+      "mathlib:ZMod"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.admissibleResidues_eq",
+       "role": "residues",
+       "statement": "Admissible residues are the entries of the orbit of the root quadruple in (ℤ/24)⁴."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.curvature_isAdmissible",
+       "role": "basic facts",
+       "statement": "Positive curvatures are admissible; admissibility depends on c mod 24."
+      }
+     ],
+     "tests": [
+      {
+       "name": "residues_root",
+       "kind": "computation",
+       "statement": "(−1,2,2,3): residues 2,3,6,11,14,15,18,23 (orbit of 40 quadruples mod 24)."
+      },
+      {
+       "name": "none_missing",
+       "kind": "computation",
+       "statement": "2, 3, 6, 11, 14, 15, 18, 23, 26, 27, 30 occur; none ≤ 60 missing."
+      },
+      {
+       "name": "missing_example",
+       "kind": "computation",
+       "statement": "(−3,5,8,8): residues 0,5,8,12,20,21; missing ≤ 60: 24, 36, 60."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Bar-joint frameworks and generic rigidity",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.edgeFunction",
+     "statement": "m_{d,G}(p)(uv) = ‖p(u) − p(v)‖² on E(G), for p : V → ℝᵈ.",
+     "hypotheses": [
+      "G : SimpleGraph V",
+      "Fintype V",
+      "1 ≤ d"
+     ],
+     "locator": {
+      "source": "GJKV25",
+      "where": "§2.1, p. 4"
+     },
+     "prerequisites": [
+      "mathlib:SimpleGraph",
+      "mathlib:SimpleGraph.edgeSet",
+      "mathlib:Sym2",
+      "mathlib:EuclideanSpace"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.edgeFunction_isometry",
+       "role": "invariance",
+       "statement": "Invariant under rigid motions, homogeneous of degree 2."
+      }
+     ],
+     "tests": [
+      {
+       "name": "K3_example",
+       "kind": "computation",
+       "statement": "K₃ at (0,0),(1,0),(0,1): (1,2,1)."
+      },
+      {
+       "name": "rigid_motion",
+       "kind": "computation",
+       "statement": "Rotating and translating keeps (1,2,1); doubling gives (4,8,4)."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.rigidityMatrix",
+     "statement": "R(G, p) has rows E(G), columns V × Fin d, entry p(w) − p(w′) coordinate k at (e,(w,k)) when w ∈ e with other endpoint w′, 0 otherwise.",
+     "hypotheses": [
+      "G : SimpleGraph V",
+      "p : V → ℝᵈ"
+     ],
+     "locator": {
+      "source": "GJKV25",
+      "where": "§2.1, p. 4"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "mathlib:Matrix",
+      "mathlib:Matrix.rank",
+      "mathlib:Sym2.Mem.other",
+      "mathlib:fderiv"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.rigidityMatrix_eq_half_fderiv",
+       "role": "Jacobian",
+       "statement": "R is half the Jacobian of m_{d,G}."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.ker_rigidityMatrix",
+       "role": "flexes",
+       "statement": "The kernel is the infinitesimal flexes; it contains the rigid motions, of dimension (d+1 choose 2) when p affinely spans."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.ker_rigidityMatrix_infFlexes",
+       "role": "agreement",
+       "statement": "For d = 2 the kernel is infFlexes p bar of SwitchingGamesForestCountsAndBracedGrids."
+      }
+     ],
+     "tests": [
+      {
+       "name": "K2_line",
+       "kind": "computation",
+       "statement": "K₂ in ℝ¹ at (0,1): [−1, 1], kernel the translations."
+      },
+      {
+       "name": "K3_plane",
+       "kind": "computation",
+       "statement": "K₃ in ℝ²: rank 3, kernel the 3-dimensional rigid motions."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.rowMatroid",
+     "statement": "The row matroid of a real matrix M with rows indexed by a finite type ι and columns by a finite type κ is the linear matroid of GradedPosetsAndGeometricLattices §2.4 (IsLinearMatroid) for ℝ, the space κ → ℝ and the family of rows: independent sets are the I whose rows are linearly independent; the rank of I is the rank of the submatrix of those rows.",
+     "hypotheses": [
+      "Fintype ι",
+      "M : Matrix ι κ ℝ"
+     ],
+     "locator": {
+      "source": "GJKV25",
+      "where": "§2.1, p. 4"
+     },
+     "prerequisites": [
+      "roadmap:GradedPosetsAndGeometricLattices §2.4",
+      "mathlib:Matroid",
+      "mathlib:Matroid.eRk",
+      "mathlib:Matroid.restrict",
+      "mathlib:LinearIndependent",
+      "mathlib:Matrix.rank",
+      "mathlib:Matrix.finrank_span_range_row"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.rowMatroid_eRk",
+       "role": "rank function",
+       "statement": "eRk A = rank of the submatrix of the rows in A: the rank formula of GradedPosetsAndGeometricLattices §2.4 (dimension of the span) read through Matrix.finrank_span_range_row."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.rowMatroid_smul",
+       "role": "operations",
+       "statement": "Unchanged by nonzero row scalings and invertible column operations; row restriction is matroid restriction."
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity_free",
+       "kind": "computation",
+       "statement": "The identity matrix gives the free matroid."
+      },
+      {
+       "name": "uniform_23",
+       "kind": "computation",
+       "statement": "[[1,0],[0,1],[1,1]] gives U_{2,3}."
+      },
+      {
+       "name": "loop_and_scaling",
+       "kind": "degenerate",
+       "statement": "A zero row is a loop; M and 2M have the same row matroid."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.rigidityMatroid",
+     "statement": "p is generic if its d·#V coordinates are algebraically independent over ℚ; R_d(G) is the row matroid of R(G, p) at a generic p, with rank function r_d.",
+     "hypotheses": [
+      "G : SimpleGraph V",
+      "1 ≤ d"
+     ],
+     "locator": {
+      "source": "GJKV25",
+      "where": "§2.1, p. 4"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:6.3",
+      "roadmap:TuttePolynomialAndArrangements §4.1",
+      "mathlib:AlgebraicIndependent",
+      "mathlib:MvPolynomial"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.exists_generic",
+       "role": "generic placements",
+       "statement": "Generic placements exist."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.rigidityMatroid_indep_iff",
+       "role": "independence of p",
+       "statement": "Independent at some generic p iff at every generic p iff at some placement; r_d(F) = max over placements."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.rigidityMatroid_restrict",
+       "role": "subgraphs",
+       "statement": "R_d(H) = R_d(G) restricted to E(H); isomorphism invariance."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.rigidityMatroid_one",
+       "role": "dimension one",
+       "statement": "R_1(G) is the cycle matroid (TuttePolynomialAndArrangements §4.1)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "triangle_K4",
+       "kind": "computation",
+       "statement": "In R_2 the triangle has rank 3 and K₄ rank 5."
+      },
+      {
+       "name": "single_edge",
+       "kind": "degenerate",
+       "statement": "One edge is independent in every dimension."
+      },
+      {
+       "name": "C4_dim1",
+       "kind": "computation",
+       "statement": "In R_1, C₄ has rank 3 and is a circuit."
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsGenericallyRigid",
+     "statement": "G on V is rigid in ℝᵈ if r_d(E(G)) = r_d(E(K_V)) in R_d(K_V); for #V ≥ d + 1 that rank is d#V − (d+1 choose 2).",
+     "hypotheses": [
+      "G : SimpleGraph V",
+      "1 ≤ d"
+     ],
+     "locator": {
+      "source": "GJKV25",
+      "where": "§2.1, p. 4, property (a)"
+     },
+     "prerequisites": [
+      "target:6.4",
+      "roadmap:TuttePolynomialAndArrangements §4.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.rank_complete",
+       "role": "complete graphs",
+       "statement": "r_d(E(K_n)) = dn − (d+1 choose 2) for n ≥ d; off by one at n = d − 1."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsGenericallyRigid.mono",
+       "role": "monotonicity",
+       "statement": "Adding edges keeps rigidity; complete graphs are rigid."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.isGenericallyRigid_iff_infinitesimal",
+       "role": "infinitesimal rigidity",
+       "statement": "For #V ≥ d + 1, rigid iff generic flexes are the rigid motions."
+      }
+     ],
+     "tests": [
+      {
+       "name": "triangle_C4",
+       "kind": "computation",
+       "statement": "Triangle rigid in ℝ²; C₄ not (4 < 5)."
+      },
+      {
+       "name": "K2_R3",
+       "kind": "degenerate",
+       "statement": "K₂ is rigid in ℝ³ though 6 − 6 = 0 ≠ 1."
+      },
+      {
+       "name": "rigid_one_iff_connected",
+       "kind": "characterisation",
+       "statement": "In ℝ¹ rigid iff connected."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Periodic charge distributions and the energy of ionic crystals",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.IsAdmissibleCharge",
+     "statement": "An N-periodic charge distribution on a lattice L with basis (b_i) is ε : L → ℝ with ε(x + Nb_i) = ε(x); admissible if Σ_{K_N} ε = 0 and Σ_{K_N} ε² = N^d, K_N = {Σ m_i b_i : 0 ≤ m_i < N}.",
+     "hypotheses": [
+      "L a lattice of ℝᵈ",
+      "1 ≤ N"
+     ],
+     "locator": {
+      "source": "BFS26",
+      "where": "Appendix A.4, p. 47"
+     },
+     "prerequisites": [
+      "mathlib:IsZLattice",
+      "mathlib:Module.Basis",
+      "mathlib:Finset.sum",
+      "mathlib:QuotientAddGroup"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.isPeriodicCharge_iff",
+       "role": "basis independence",
+       "statement": "N-periodic iff invariant under NL."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.sum_representatives",
+       "role": "representatives",
+       "statement": "Any set of representatives of L/NL gives the same sums."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.IsAdmissibleCharge.mul",
+       "role": "multiples",
+       "statement": "N-periodic implies kN-periodic; admissibility is preserved."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rock_salt",
+       "kind": "computation",
+       "statement": "(−1)^{x₁+x₂} on ℤ², N = 2: sums 0 and 4."
+      },
+      {
+       "name": "N_one",
+       "kind": "non-example",
+       "statement": "No admissible distribution for N = 1."
+      },
+      {
+       "name": "alternating_Z",
+       "kind": "computation",
+       "statement": "(−1)^x on ℤ is admissible for N = 2 and N = 4."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "TauCeti.DiscreteEuclidean.ionicEnergy",
+     "statement": "For admissible ε and p : (0,∞) → ℝ with absolutely convergent inner sums, C_{p,L}(ε) = N^{−d} Σ_{y∈K_N} Σ_{x∈L, x≠y} ε(x)ε(y)p(‖x − y‖²).",
+     "hypotheses": [
+      "ε admissible (7.1)",
+      "∀ y, Summable (x ≠ y ↦ |ε x ε y p(‖x−y‖²)|)"
+     ],
+     "locator": {
+      "source": "BFS26",
+      "where": "Corollary 1.5, p. 2; Appendix A.4, equation (A.3), p. 48"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "roadmap:SpecialFunctionsTheta §1.1",
+      "tauceti:TauCeti.IsCompletelyMonotoneOnIoi",
+      "tauceti:TauCeti.exists_representsLaplaceOnIoi_of_isCompletelyMonotoneOnIoi",
+      "tauceti:TauCeti.IsCompletelyMonotone",
+      "tauceti:TauCeti.exists_representsLaplace_of_isCompletelyMonotone",
+      "mathlib:Summable",
+      "mathlib:tsum"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.DiscreteEuclidean.ionicEnergy_period",
+       "role": "period",
+       "statement": "Independent of the period and of the representatives."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.ionicEnergy_shift",
+       "role": "symmetries",
+       "statement": "Invariant under shifts by L and under ε ↦ −ε."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.ionicEnergy_linear",
+       "role": "linearity",
+       "statement": "Linear in p."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.ionicEnergy_diagonal",
+       "role": "diagonal",
+       "statement": "BFS26 (A.3) equals C + p(0) when p is defined at 0."
+      },
+      {
+       "name": "TauCeti.DiscreteEuclidean.ionicEnergy_bernstein",
+       "role": "completely monotone",
+       "statement": "For p completely monotone on (0, ∞) (TauCeti.IsCompletelyMonotoneOnIoi, equivalently every positive shift is TauCeti.IsCompletelyMonotone), the open-half-line Bernstein theorem TauCeti.exists_representsLaplaceOnIoi_of_isCompletelyMonotoneOnIoi gives p(s) = ∫e^{−ts}dν(t) for s > 0; squared distances are at least m > 0, and C_p = ∫C_{e^{−t·}}dν under joint absolute convergence; the shift by m is represented by the finite measure e^{−tm}dν."
+      }
+     ],
+     "tests": [
+      {
+       "name": "theta4_Z",
+       "kind": "computation",
+       "statement": "ℤ, (−1)^x, p = e^{−tr}: C = θ₄(0|it/π) − 1."
+      },
+      {
+       "name": "theta4_Z2",
+       "kind": "computation",
+       "statement": "Rock salt on ℤ²: C = θ₄(0|it/π)² − 1."
+      },
+      {
+       "name": "period_four",
+       "kind": "computation",
+       "statement": "The ℤ value is the same with N = 4."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "LatticePackingsAndPerfectForms",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "voronoiCell A of a positive definite form, a compact convex polytope whose ℤⁿ-translates tile (3.2, 3.3)."
+  },
+  {
+   "roadmap": "SpatialPointProcessFoundations",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "Point measures and counts (4.1); the vague topology (4.2)."
+  },
+  {
+   "roadmap": "ThetaSeries",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "Poisson summation over a lattice (4.3)."
+  },
+  {
+   "roadmap": "SpecialFunctionsTheta",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "Jacobi's θ₄ (7.2)."
+  },
+  {
+   "roadmap": "TuttePolynomialAndArrangements",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "The cycle matroid IsGraphicMatroid and its rank (6.4, 6.5)."
+  },
+  {
+   "roadmap": "GradedPosetsAndGeometricLattices",
+   "sections": [
+    "§2.4"
+   ],
+   "what": "The linear matroid IsLinearMatroid of a finite family of vectors over a division ring, its existence, uniqueness and rank formula (6.3)."
+  },
+  {
+   "roadmap": "EllipticIntegrals",
+   "sections": [
+    "§8.1"
+   ],
+   "what": "The ellipse a cos t + i b sin t and its modulus (1.10)."
+  },
+  {
+   "roadmap": "ConformalMapping",
+   "sections": [
+    "§5.3"
+   ],
+   "what": "The Jordan curve theorem with the filled hull (1.9)."
+  },
+  {
+   "roadmap": "MathematicalBilliards",
+   "sections": [
+    "§7.1"
+   ],
+   "what": "Polygonal tables over simple polygons (1.6)."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "(research roadmap on hot spots and inscriptions)",
+   "what": "CGY26 and JM20 (1.1–1.3), GL26 (1.4), Hag26 (1.5), KM26 (1.6–1.8), McM26 (1.9)."
+  },
+  {
+   "roadmap": "(research roadmap on the periodic tiling and Voronoi conjectures)",
+   "what": "GT24 (2.1–2.3), Gar25 (2.1, 3.1–3.5)."
+  },
+  {
+   "roadmap": "(research roadmap on Fourier quasicrystals)",
+   "what": "AKKV25 (2.2, 4.1–4.5): Delone sets and Fourier quasicrystals from 4.2 and 4.3."
+  },
+  {
+   "roadmap": "(research roadmap on the local–global problem for Apollonian packings)",
+   "what": "HKRS24 (5.1–5.7)."
+  },
+  {
+   "roadmap": "(research roadmap on Laman's theorem and global rigidity)",
+   "what": "GJKV25 (6.1–6.5)."
+  },
+  {
+   "roadmap": "(research roadmap on Born's problem)",
+   "what": "BFS26 (7.1, 7.2)."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "convex-polygon",
+   "title": "Convex polygons with their sides and boundary polygon",
+   "neededBy": [
+    "1.6",
+    "1.7",
+    "1.8"
+   ],
+   "detail": "Tau Ceti has convex polyhedra, their facets and simple polygons, and Mathlib has vertex families, but neither names a convex polygon in a Euclidean plane with its sides and the boundary polygon listing its vertices in angular order. Its natural owner is CombinatorialConvexPolytopes (Conventions and §2.4, where a convex polygon is an IsConvexPolytope of face dimension two), which is in an open pull request, so the notion is planned here as 1.6, a section of its own.",
+   "needs": "A convex polygon in a Euclidean plane (the convex hull of a finite set with nonempty interior), its vertices and sides, and the simple boundary polygon of its vertices in angular order.",
+   "supplier": "DiscreteAndEuclideanGeometryDictionary",
+   "section": "1.6 (a section of its own; belongs with CombinatorialConvexPolytopes, Conventions and §2.4)"
+  }
+ ]
+}
