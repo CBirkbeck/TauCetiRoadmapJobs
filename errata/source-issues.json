@@ -253781,10 +253781,26 @@
    "reported": "2026-12-21",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41186#issuecomment-7911096883"
+  },
+  {
+   "kind": "gap",
+   "source": "OAI26RHE",
+   "locator": "Lemma 3.20, printed page 121",
+   "says": "all strip zeros of every Dedekind zeta function lie on the critical line, giving two other works as the references for the proof",
+   "should": "read as a claim resting on those works",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "job": "RT-PressureLawsAndTaggedPackets~2b",
+   "board_pr": 41011,
+   "head": "bed5b04",
+   "reported": "2026-12-21",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41011#issuecomment-7911228164"
   }
  ],
- "scanned_to": "2026-12-21T11:51:47Z",
- "updated": "2026-12-21T11:53:04Z",
+ "scanned_to": "2026-12-21T11:57:29Z",
+ "updated": "2026-12-21T12:05:19Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
