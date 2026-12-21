@@ -1,0 +1,113 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SurfaceSubgroupsOfHyperbolicThreeManifolds"
+
+[[source]]
+id = "CooperFuter"
+authors = "Daryl Cooper, David Futer"
+title = "Ubiquitous quasi-Fuchsian surfaces in cusped hyperbolic 3-manifolds"
+year = 2017
+venue = "Geom. Topol. 23 (2019) 241-298"
+doi = "10.2140/gt.2019.23.241"
+arxiv = "1705.02890v3"
+locator_scheme = "theorem"
+locator = "Theorem 2.2"
+url = "https://arxiv.org/abs/1705.02890v3"
+fetched_from = "https://arxiv.org/pdf/1705.02890v3"
+fetched_at = "2026-12-21T08:06:30Z"
+sha256 = "a7e5608434365e40adfc2179d6a5a3b68a48f595759b5ec0ff72d2cfc55d155e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["11.4", "11.8"]
+
+[[source]]
+id = "BakerCooper"
+authors = "Mark D. Baker, Daryl Cooper"
+title = "Finite-volume Hyperbolic 3-Manifolds contain immersed Quasi-Fuchsian surfaces"
+year = 2014
+venue = "Algebr. Geom. Topol. 15 (2015) 1199-1228"
+doi = "10.2140/agt.2015.15.1199"
+arxiv = "1408.4691v2"
+locator_scheme = "section"
+locator = "§3"
+url = "https://arxiv.org/abs/1408.4691v2"
+fetched_from = "https://arxiv.org/pdf/1408.4691v2"
+fetched_at = "2026-12-21T08:06:36Z"
+sha256 = "bd54a452ad05db88009cc336b44e5a9a855988aa076019e6dbaf5b08a0088c71"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2"
+cited_for = ["11.8"]
+
+[[source]]
+id = "KapovichLiu"
+authors = "Michael Kapovich, Beibei Liu"
+title = "Geometric finiteness in negatively pinched Hadamard manifolds"
+year = 2018
+arxiv = "1801.08239v3"
+locator_scheme = "theorem"
+locator = "Theorem 1.4"
+url = "https://arxiv.org/abs/1801.08239v3"
+fetched_from = "https://arxiv.org/pdf/1801.08239v3"
+fetched_at = "2026-12-21T08:06:42Z"
+sha256 = "6fd888e535cf11cc13b9212a1f677c28c41f11ea820fcd32808d92c2e60e54e3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["0.4"]
+
+[[source]]
+id = "KMCounting"
+authors = "Jeremy Kahn, Vladimir Markovic"
+title = "Counting Essential Surfaces in a Closed Hyperbolic 3-Manifold"
+year = 2010
+arxiv = "1012.2828v1"
+locator_scheme = "theorem"
+locator = "Lemma 4.1"
+url = "https://arxiv.org/abs/1012.2828v1"
+fetched_from = "https://arxiv.org/pdf/1012.2828v1"
+fetched_at = "2026-12-21T08:06:48Z"
+sha256 = "cd3fc41501a6e8abee187c0596b4f3df6aa7692f991b526d27a1ec010a88b621"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["8.4"]
+
+[[source]]
+id = "ThurstonNotes"
+authors = "William P. Thurston"
+title = "The Geometry and Topology of Three-Manifolds"
+year = 1980
+version_note = "electronic version 1.1 (MSRI, 2002); pages are the printed ones of that version"
+locator_scheme = "section"
+locator = "§8.5"
+url = "https://library.slmath.org/nonmsri/gt3m/PDF/Thurston-gt3m.pdf"
+fetched_from = "https://library.slmath.org/nonmsri/gt3m/PDF/Thurston-gt3m.pdf"
+fetched_at = "2026-12-21T08:07:58Z"
+sha256 = "33a111aea30336d980b0d10126a3632521ab3cb51a33648d5cac5f1933568e39"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["0.3"]
+
+[[source]]
+id = "MSS"
+authors = "R. Mañé, P. Sad, D. Sullivan"
+title = "On the dynamics of rational maps"
+year = 1983
+venue = "Annales scientifiques de l'École normale supérieure 16"
+doi = "10.24033/asens.1446"
+locator_scheme = "theorem"
+locator = "λ-lemma, §I.2, p. 193 (proved in §II)"
+url = "https://doi.org/10.24033/asens.1446"
+fetched_from = "https://www.numdam.org/item/10.24033/asens.1446.pdf"
+fetched_at = "2026-12-21T08:00:45Z"
+sha256 = "9ae5222a441b4eae94828668ef028082509b79da05d906ded01a870cf0c1043a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["0.8"]
