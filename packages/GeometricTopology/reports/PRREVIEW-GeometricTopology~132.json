@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~132",
+  "head": "71ab85c466d8022464aa288974e2b236eb0b2882",
+  "pr": 7633,
+  "folder": "GeometricTopology",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 52 changed lines since 1871f3a. Elaborated the types of the nine pinned Tau Ceti declarations that sections 1.6 and 2.1 now name (IsPLOn.isPiecewiseAffineOn_of_isCompact_of_finiteDimensional, hasGroupoid_PLGroupoid_boundary, IsPLMap.symm, IsLocallyFlat.comp, isCollared_subtypeVal_boundary, IsLocallyCollared.isCollared, IsLocallyBicollared.exists_isBicollar, isLocallyFlat_iff_isEmbedding_and_isLocallyBicollared) and probed the half-space convex-range and Brown Theorem 1 routes; both editorial fingerprint classifications agree with the text; base-to-head record comparison (nothing removed); overlaps with open heads (#7634, #3784 and others) and ownership search; depcheck 0 problems, section check 0 findings, all automatic checks passed, Suggested.lean elaborates with sorry warnings only. Seeded sample falls outside the changed passages. Four small corrections (stale supplier contracts and Scope sentence, the Check's dangling 'construction', the Hausdorff hypothesis of the Brown Theorem 1 route, the description) and one format note.",
+  "text": "4d9fde17ac5bb343",
+  "supplier_gaps": "add"
+ }
+}
