@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IsocategoricalFiniteGroups~6",
+  "head": "97bd4cd80fc707d39b5040f45e9875b4c04edfe4",
+  "pr": 7021,
+  "folder": "IsocategoricalFiniteGroups",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 89 changed lines since 8b49b62. Previous R01 and R02 repaired, and C01-C03 and N01 repaired. Recomputed the source/native differential conversion of 1.3 against Mathlib d₁₂ and the grouplike formula of 1.4, the character and cocycle cancellations, the order-four Check, the D8 differential sentence, the full parabolic cochain exponent of 3.2, its restriction to U×U and the n=3 negative control; read EG arXiv v1 at equations (1)-(2), section 2.2, the proof of Theorem 1.3, equations (8)-(9) and Lemma 4.2. Seeded sample checked where it falls in the changed passages (1.3, 3.2). Every automatic check of the worker passed; dependency check and section check run again with 0 problems; Suggested.lean elaborates with six sorry warnings only. Pull request text read against the head. One small correction (InductionRestriction §7.3 listed as supplied but needed by no section). No failed check set aside.",
+  "text": "4817c5a6a9d09ab2",
+  "supplier_gaps": "add"
+ }
+}
