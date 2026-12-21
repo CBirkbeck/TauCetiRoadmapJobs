@@ -328,7 +328,7 @@
      "prerequisites": [
       "roadmap:PlanarMaps §1.1",
       "roadmap:PlanarMaps §1.2",
-      "gap:map-edge-deletion-contraction",
+      "target:3.5",
       "mathlib:SimpleGraph.Dart",
       "mathlib:SimpleGraph.Dart.symm",
       "mathlib:Equiv.Perm.SameCycle",
@@ -344,7 +344,7 @@
       {
        "name": "genus of the map",
        "role": "compatibility",
-       "statement": "2Γ(σ) = 2γ(M_σ), the total genus of PlanarMaps §1.8; Γ is natural and equals PlanarMaps genus for connected H with an edge"
+       "statement": "2Γ(σ) = 2γ(M_σ), the total genus of 3.5; Γ is natural and equals PlanarMaps genus for connected H with an edge"
       },
       {
        "name": "transport",
@@ -427,18 +427,18 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "no published source cited; statement and route written here in full through PlanarMaps §1.8 (OAI26lib context only)"
+      "where": "no published source cited; statement and route written here in full through 3.5 (OAI26lib context only)"
      },
      "prerequisites": [
       "target:3.1",
-      "roadmap:LaplacianSpectraAndSpanningTrees §11.3",
-      "gap:map-edge-deletion-contraction"
+      "target:3.5",
+      "roadmap:LaplacianSpectraAndSpanningTrees §11.3"
      ],
      "api": [
       {
        "name": "steps",
        "role": "structure",
-       "statement": "deleting an isolated vertex keeps Γ; deleting an edge and contracting an edge use the first-return maps of PlanarMaps §1.8"
+       "statement": "deleting an isolated vertex keeps Γ; deleting an edge and contracting an edge use the first-return maps of 3.5"
       }
      ],
      "tests": [
@@ -489,6 +489,78 @@
        "name": "not comparable",
        "kind": "compatibility",
        "statement": "K5 is (2, 0)-minor-sparse and has rotation genus 1, where this gives (3, 2)"
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "total genus; deleting and contracting an edge of a map",
+     "statement": "For a PlanarMaps CombinatorialMap M on a finite type D with rotation σ, edge involution α and face permutation σα, let c(M) be the number of orbits of ⟨σ, α⟩ and γ(M) = c(M) − χ(M)/2, a natural number equal to genus for connected M. For a dart d with αd not in the σ-cycle of d, put e = {d, αd}, D′ = D ∖ e, τ = swap d (αd), and δ = the number of darts among d, αd fixed by σ. The deletion M ∖ e (rotation the first return of σ to D′, α restricted) and the contraction M / e (rotation the first return of στ, α restricted) are combinatorial maps, with face permutations the first returns of τσα and of σα. F(M ∖ e) = F(M) + 1 − δ if d, αd lie in one face and F(M) − 1 − δ otherwise; F(M / e) = F(M) − 1 if both ends have degree 1 and F(M) otherwise; γ(M ∖ e) ≤ γ(M) ≤ γ(M ∖ e) + 1, with equality γ(M ∖ e) = γ(M) when d, αd lie in different faces; γ(M / e) = γ(M).",
+     "hypotheses": [
+      "M a combinatorial map on a finite type D, of any genus, connected or not",
+      "d a dart whose edge is not a loop (αd not in the σ-cycle of d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full from PlanarMaps §§1.1–1.2 and the Tau Ceti transposition lemmas; the section belongs with PlanarMaps Layer 1 (combinatorial maps)"
+     },
+     "prerequisites": [
+      "roadmap:PlanarMaps §1.1",
+      "roadmap:PlanarMaps §1.2",
+      "tauceti:TauCeti.orbitCount_swap_mul_add_one_of_not_sameCycle",
+      "tauceti:TauCeti.orbitCount_swap_mul_of_sameCycle",
+      "tauceti:TauCeti.orbitCount_mul_swap_add_one_of_not_sameCycle",
+      "tauceti:TauCeti.PermutationTriple.eulerChar_le_two_mul_card_monodromyOrbits",
+      "tauceti:TauCeti.PermutationTriple.even_eulerChar"
+     ],
+     "api": [
+      {
+       "name": "total genus",
+       "role": "structure",
+       "statement": "γ(M) = c(M) − χ(M)/2 is a natural number; it equals PlanarMaps genus for connected M and is 0 for the empty map"
+      },
+      {
+       "name": "first-return face permutations",
+       "role": "compatibility",
+       "statement": "the face permutation of M ∖ e is the first return of τσα to D′, and that of M / e is the first return of σα"
+      },
+      {
+       "name": "bridges",
+       "role": "structure",
+       "statement": "the two darts of a bridge, and of an edge with an end of degree 1, lie in one face"
+      }
+     ],
+     "tests": [
+      {
+       "name": "single edge",
+       "kind": "degenerate",
+       "statement": "deletion and contraction give the empty map: F = 1 + 1 − 2 = 0 and F = 1 − 1 = 0, γ = 0 throughout"
+      },
+      {
+       "name": "triangle",
+       "kind": "computation",
+       "statement": "two faces, darts of each edge on different faces; deletion gives the path on three vertices with one face and γ = 0, contraction a digon with two faces and γ = 0"
+      },
+      {
+       "name": "three parallel edges on the torus",
+       "kind": "non-example",
+       "statement": "two vertices joined by three edges in the same cyclic order at both ends: one face, χ = 0, γ = 1; deleting an edge gives a digon with 2 faces and γ = 0, contracting gives one vertex with two loops, one face, γ = 1; so deletion does not always keep γ nor always lose a face; opposite orders give three faces"
+      },
+      {
+       "name": "components",
+       "kind": "computation",
+       "statement": "deleting the middle edge of the path on four vertices: F 1 → 2, χ 2 → 4, c 1 → 2, γ stays 0; the connected formula would give genus −1"
+      },
+      {
+       "name": "loops",
+       "kind": "non-example",
+       "statement": "the single loop (σ = α, σα = id, F = 2, δ = 0, darts on different faces): removing both darts leaves F = 0, not the 1 of the deletion formula nor the 2 of the contraction formula, so the non-loop hypothesis is needed"
+      },
+      {
+       "name": "random maps",
+       "kind": "computation",
+       "statement": "on 20,000 random maps with at most six edges, all 35,014 non-loop deletions and 35,014 contractions satisfy every statement"
       }
      ]
     }
@@ -823,7 +895,7 @@
       {
        "name": "small graphs",
        "kind": "computation",
-       "statement": "tw(K1) = 0, tw(K2) = 1, paths have treewidth 1"
+       "statement": "tw(K1) = 0, tw(K2) = 1, paths on at least two vertices have treewidth 1"
       },
       {
        "name": "K4",
@@ -1532,10 +1604,9 @@
    "roadmap": "PlanarMaps",
    "sections": [
     "§1.1",
-    "§1.2",
-    "§1.8"
+    "§1.2"
    ],
-   "what": "combinatorial maps, faces, Euler characteristic and genus; §1.8, total genus and deletion and contraction of an edge, is a section this roadmap adds"
+   "what": "combinatorial maps, faces, Euler characteristic and genus"
   },
   {
    "roadmap": "ExpanderGraphs",
@@ -1559,18 +1630,5 @@
    "what": "uses this roadmap through Part III"
   }
  ],
- "gaps": [
-  {
-   "slug": "map-edge-deletion-contraction",
-   "title": "Total genus; deleting and contracting an edge of a combinatorial map",
-   "neededBy": [
-    "3.1",
-    "3.3"
-   ],
-   "detail": "For a CombinatorialMap M on D, c(M) is the number of orbits of ⟨σ, α⟩ and the total genus is γ(M) = c(M) − χ(M)/2 ∈ ℕ (eulerChar_le_two_mul_card_monodromyOrbits, even_eulerChar), equal to genus for connected M. For a non-loop edge e = {d, αd}, D′ = D ∖ e and τ = swap d (αd): the deletion has σ′ the first return of σ to D′ and face permutation the first return of τσα; the contraction has the first return of στ and face permutation the first return of σα. F(M ∖ e) = F(M) ± 1 − δ (+ when d, αd share a face; δ the number of ends of degree 1); F(M / e) = F(M) − [both ends of degree 1]; γ(M ∖ e) ≤ γ(M) ≤ γ(M ∖ e) + 1 with equality γ(M ∖ e) = γ(M) for different faces; γ(M / e) = γ(M). Checks: the single edge; the triangle; 35,014 random deletions and contractions. The first-return rotation is the surviving rotation of PlanarMaps §3.5's root-edge deletion.",
-   "needs": "PlanarMaps §§1.1–1.2; Tau Ceti TauCeti.orbitCount_mul_swap_add_one_of_not_sameCycle and TauCeti.orbitCount_mul_swap_of_sameCycle.",
-   "supplier": "PlanarMaps",
-   "section": "Layer 1: combinatorial maps"
-  }
- ]
+ "gaps": []
 }
