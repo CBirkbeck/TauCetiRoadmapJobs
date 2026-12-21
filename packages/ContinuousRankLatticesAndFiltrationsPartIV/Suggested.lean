@@ -22,8 +22,8 @@ Every headline theorem of the README is statable at the pins and is stated here:
   `tendsto_filtrationDist_of_ae_tendsto_of_ae_mem_Icc`,
   `IsShiftLattice.exists_isLUB_tendsto_shiftDist_of_monotone`,
   `isSquareIntegrableFiltration_iInf_iSup_and_tendsto_of_monotone`;
-* convolution as a meet of joins (4.1–4.3): `integrable_and_integral_triangleDefect`,
-  `supConv_eq_iInf_sup`, `rankDist_add_rankDist_supConv`, `isGreatest_and_isLeast_supConv`;
+* convolution as a meet of joins (4.1, 4.2): `integrable_and_integral_triangleDefect`,
+  `supConv_eq_iInf_sup`, `rankDist_add_rankDist_supConv`;
 * the subsets of a weighted finite set and the Lovász extension (5.3):
   `isSquareIntegrableFiltration_iff_existsUnique_eq_setOf_le`,
   `degreeIntegral_sub_eq_lovaszExtension`.
@@ -46,7 +46,9 @@ Conventions of the formal statements:
   Lovász extension, a function of set functions on `Finset α`, is applied to a function `χ` on
   `Set α` through the coercion `Finset α → Set α`.
 
-Targets other than the headlines are not restated here; README.md states them.
+The extremal properties of convolution (4.3(b)), which the README draws from the meet-of-joins
+formula, follow from `supConv_eq_iInf_sup` and the definition of `supConv` in a few lines and are
+not restated. Targets other than the headlines are not restated here; README.md states them.
 -/
 
 @[expose] public section
@@ -231,7 +233,7 @@ theorem isSquareIntegrableFiltration_iInf_iSup_and_tendsto_of_monotone {L : Type
 
 /-! ## Layer 4: Convolution as a meet of joins -/
 
-/-- README 4.1(a), (b): for L² filtrations `x`, `y`, `z`, the triangle density
+/-- README 4.1(a), (b): for L² filtrations `x`, `y`, `z`, the triangle defect
 `T(a, b) = rd(x_a, z_(a+b)) + rd(z_(a+b), y_b) − rd(x_a, y_b)` is integrable on `ℝ²`, and its
 integral is the square defect
 `‖x‖² + ‖y‖² − ‖z‖² − d(x, y)² + d(z, x)² + d(z, y)²`, with `‖x‖ = d(x, const_0)`. -/
@@ -255,7 +257,7 @@ theorem supConv_eq_iInf_sup {L : Type*} [CompleteLattice L] {val : L → ℝ}
     supConv x y c = ⨅ a, x a ⊔ y (c - a) := by
   sorry
 
-/-- README 4.2: the triangle density vanishes at `z = x ∗ y`:
+/-- README 4.2: the triangle defect vanishes at `z = x ∗ y`:
 `rd(x_a, (x ∗ y)_(a+b)) + rd((x ∗ y)_(a+b), y_b) = rd(x_a, y_b)` for all `a`, `b`. -/
 theorem rankDist_add_rankDist_supConv {L : Type*} [CompleteLattice L] {val : L → ℝ}
     (hL : IsContinuousRankLattice val) {x y : ℝ → L} (hx : IsSquareIntegrableFiltration val x)
@@ -264,22 +266,13 @@ theorem rankDist_add_rankDist_supConv {L : Type*} [CompleteLattice L] {val : L �
       rankDist val (x a) (y b) := by
   sorry
 
-/-- README 4.3(b): `x ∗ y` is the greatest family `z` with `z_(a+b) ≤ x_a ⊔ y_b` for all `a`, `b`,
-and the least left-continuous family with `x_a ⊓ y_b ≤ z_(a+b)` for all `a`, `b`. -/
-theorem isGreatest_and_isLeast_supConv {L : Type*} [CompleteLattice L] {val : L → ℝ}
-    (hL : IsContinuousRankLattice val) {x y : ℝ → L} (hx : IsSquareIntegrableFiltration val x)
-    (hy : IsSquareIntegrableFiltration val y) :
-    IsGreatest {z : ℝ → L | ∀ a b, z (a + b) ≤ x a ⊔ y b} (supConv x y) ∧
-      IsLeast {z : ℝ → L | (∀ c, z c = ⨅ c' ∈ Iio c, z c') ∧ ∀ a b, x a ⊓ y b ≤ z (a + b)}
-        (supConv x y) := by
-  sorry
-
 /-! ## Layer 5: Integrated degrees of arbitrary functions -/
 
-/-- README 5.3(a): on the subsets of a finite set `α`, ranked by positive weights `w`, the L²
-filtrations are exactly the families `a ↦ {i | a ≤ X i}`, each for exactly one `X : α → ℝ`. -/
+/-- README 5.3(a): on the subsets of a finite set `α`, ranked by weights `w`, the L² filtrations
+are exactly the families `a ↦ {i | a ≤ X i}`, each for exactly one `X : α → ℝ`. Positive weights
+make the subsets a continuous rank lattice; the equivalence itself holds for every `w`. -/
 theorem isSquareIntegrableFiltration_iff_existsUnique_eq_setOf_le {α : Type*} [Fintype α]
-    {w : α → ℝ} (hw : ∀ i, 0 < w i) (x : ℝ → Set α) :
+    (w : α → ℝ) (x : ℝ → Set α) :
     IsSquareIntegrableFiltration (fun A : Set α => ∑ i, A.indicator w i) x ↔
       ∃! X : α → ℝ, x = fun a => {i | a ≤ X i} := by
   sorry

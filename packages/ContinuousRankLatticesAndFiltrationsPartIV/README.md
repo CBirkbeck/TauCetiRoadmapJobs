@@ -16,21 +16,21 @@ Below, Layer 1 treats decreasing families of L: their one-sided limits and measu
 ## Conventions
 
 - **Lattices.** L is a continuous rank lattice (ContinuousRankLatticesAndFiltrations §1.1) with the complete-lattice structure of ContinuousRankLatticesAndFiltrations §1.3(d), whose order, ⊔, ⊓, ⊥ and ⊤ are the given ones. rel(a, b) = val(a) − val(a ⊓ b) is the relative rank and rd(a, b) = val(a ⊔ b) − val(a ⊓ b) the rank distance, a metric on L; limits in L are taken for rd. "Increasing" and "decreasing" are weak.
-- **Filtrations.** 𝔉(L) is the set of L² filtrations of ContinuousRankLatticesAndFiltrations §3.1, with its conditions (1)–(6). The order on 𝔉(L) is levelwise, x ≤ y when x_a ≤ y_a for every a, and (x ⊓ y)_a = x_a ⊓ y_a, (x ⊔ y)_a = x_a ⊔ y_a; these are again L² filtrations (LatticeSystemsWithRealScalingAndPlaces §§1.5 and 2.4). From ContinuousRankLatticesAndFiltrations come const_c, the one-step filtration 1_S, shift_c(x)_a = x_(a−c), finite-step filtrations (§3.2), the dilation t·x with (t·x)_a = x_(a/t) for t > 0 and 0·x = const_0, the truncation x^A at A ≥ 0, which is ⊤ for a ≤ −A, x_a for −A < a ≤ A and ⊥ for a > A (§3.3), the rank measure μ_x and joint rank measure ν_(x,y) (§4.2), the moments m(x) = ∫ s dμ_x and M(x, y) = ∫ st dν_(x,y) (§4.3), the distance d (§5.1), ‖x‖ = d(x, const_0), the convolution x ∗ y (§7.1) and the integrated degree ID_deg (Layer 8). Witness for the direction of shifts: m(shift_c x) = m(x) + c·val(⊤) (§7.2(b)).
+- **Filtrations.** 𝔉(L) is the set of L² filtrations of ContinuousRankLatticesAndFiltrations §3.1, with its conditions (1)–(6). The order on 𝔉(L) is levelwise, x ≤ y when x_a ≤ y_a for every a, and (x ⊓ y)_a = x_a ⊓ y_a, (x ⊔ y)_a = x_a ⊔ y_a; these are again L² filtrations (LatticeSystemsWithRealScalingAndPlaces §§1.5 and 2.4). From ContinuousRankLatticesAndFiltrations come const_c, the one-step filtration 1_S, shift_c(x)_a = x_(a−c), finite-step filtrations (ContinuousRankLatticesAndFiltrations §3.2), the dilation t·x with (t·x)_a = x_(a/t) for t > 0 and 0·x = const_0, the truncation x^A at A ≥ 0, which is ⊤ for a ≤ −A, x_a for −A < a ≤ A and ⊥ for a > A (ContinuousRankLatticesAndFiltrations §3.3), the rank measure μ_x and joint rank measure ν_(x,y) (ContinuousRankLatticesAndFiltrations §4.2), the moments m(x) = ∫ s dμ_x and M(x, y) = ∫ st dν_(x,y) (ContinuousRankLatticesAndFiltrations §4.3), the distance d (ContinuousRankLatticesAndFiltrations §5.1), ‖x‖ = d(x, const_0), the convolution x ∗ y (ContinuousRankLatticesAndFiltrations §7.1) and the integrated degree ID_deg (ContinuousRankLatticesAndFiltrations Layer 8). Witness for the direction of shifts: m(shift_c x) = m(x) + c·val(⊤) (ContinuousRankLatticesAndFiltrations §7.2(b)).
 - **Tails.** For s : ℝ → L, the tail is τ_s(a) = val(⊤) − val(s_a) for a ≤ 0 and τ_s(a) = val(s_a) for a > 0; it is rd(s_a, (const_0)_a). Witness: τ_(1_S) is 0 on (−∞, 0], val(S) on (0, 1] and 0 after, and 2∫ abs(a)·τ_(1_S)(a) da = val(S) = ‖1_S‖².
 - **Level gaps.** For x, y ∈ 𝔉(L), G_(x,y)(a, b) = rel(x_a, y_b) for b < a and G_(x,y)(a, b) = rel(y_b, x_a) for a ≤ b. Witness of the orientation: for x = const_1 and y = const_0, G_(x,y) is val(⊤) on the triangle 0 < b < a ≤ 1 and 0 elsewhere (1.4, Checks).
-- **Square defect.** For x, y, z ∈ 𝔉(L), Q(x, y; z) = M(x, x) + M(y, y) + M(z, z) + 2M(x, y) − 2M(z, x) − 2M(z, y), the formal expansion of the square of x + y − z, and T_(x,y,z)(a, b) = rd(x_a, z_(a+b)) + rd(z_(a+b), y_b) − rd(x_a, y_b) is its triangle density.
+- **Square defect.** For x, y, z ∈ 𝔉(L), Q(x, y; z) = M(x, x) + M(y, y) + M(z, z) + 2M(x, y) − 2M(z, x) − 2M(z, y), the formal expansion of the square of x + y − z, and T_(x,y,z)(a, b) = rd(x_a, z_(a+b)) + rd(z_(a+b), y_b) − rd(x_a, y_b) is its triangle defect.
 - **Shift lattices.** A shift lattice (LatticeSystemsWithRealScalingAndPlaces §1.1) is a real-valued lattice with a real rank, a flow of order automorphisms shift_s with val(shift_s a) = val(a) + s·rank, and a base point o. Its L² points, ρ_FG(r) = rel(F, shift_r G) and its distance d are those of LatticeSystemsWithRealScalingAndPlaces §§1.2 and 1.4.
 - **Sorting inequality.** A lattice with a pseudometric d satisfies the sorting inequality of exponent p if d(x ⊓ y, x′ ⊓ y′)^p + d(x ⊔ y, x′ ⊔ y′)^p ≤ d(x, x′)^p + d(y, y′)^p for all x, x′, y, y′ (ContinuousRankLatticesAndFiltrationsPartIII, Conventions). Here p = 2.
 - **Integrals.** Integrals on ℝ and ℝ² are against Lebesgue measure. ID_deg(z) = ∫_(a>0) deg(z_a) da + ∫_(a≤0) (deg(z_a) − deg(⊤)) da *converges* when both integrals converge; the statements of Layer 5 carry this as a hypothesis wherever it is not automatic.
 - **Convolution.** x ∗ y is commutative (ContinuousRankLatticesAndFiltrations §7.2(a)). No statement here uses associativity, which ContinuousRankLatticesAndFiltrations does not claim and the source denies in general.
 - **Formal statements.** The headline theorems are stated against the pinned Mathlib and Tau Ceti in the companion Lean file, in the namespace of this roadmap, and each declaration is named at its section below. The file follows ContinuousRankLatticesAndFiltrations.
   - L carries its complete-lattice structure, and filtrations are functions ℝ → L satisfying the predicate of L² filtrations. Levelwise order, meets and joins are Mathlib's pointwise structure on functions ℝ → L.
-  - The definitions that the statements use are restated with identical bodies, since the Lean file imports no roadmap: from ContinuousRankLatticesAndFiltrations, real-valued and continuous rank lattices (`IsRealValuedLattice`, `IsContinuousRankLattice`), rd and rel (`rankDist`, `relRank`), L² filtrations (`IsSquareIntegrableFiltration`), const_c (`constFiltration`, as LatticeSystemsWithRealScalingAndPlaces restates it), the distance d (`filtrationDist`, the formula of its §5.1), the convolution (`supConv`) and the integrated degree (`degreeIntegral`); from LatticeSystemsWithRealScalingAndPlaces, shift lattices (`IsShiftLattice`), L² points (`IsSquareIntegrablePoint`) and their distance (`shiftDist`); from MatroidOptimization, the Lovász extension (`lovaszExtension`), a function of set functions on the finite subsets of α.
+  - The definitions that the statements use are restated with identical bodies, since the Lean file imports no roadmap: from ContinuousRankLatticesAndFiltrations, real-valued and continuous rank lattices (`IsRealValuedLattice`, `IsContinuousRankLattice`), rd and rel (`rankDist`, `relRank`), L² filtrations (`IsSquareIntegrableFiltration`), const_c (`constFiltration`, as LatticeSystemsWithRealScalingAndPlaces restates it), the distance d (`filtrationDist`, the formula of ContinuousRankLatticesAndFiltrations §5.1), the convolution (`supConv`) and the integrated degree (`degreeIntegral`); from LatticeSystemsWithRealScalingAndPlaces, shift lattices (`IsShiftLattice`), L² points (`IsSquareIntegrablePoint`) and their distance (`shiftDist`); from MatroidOptimization, the Lovász extension (`lovaszExtension`), a function of set functions on the finite subsets of α, which the pinned Tau Ceti does not have.
   - Distances are these formulas evaluated at L² filtrations and at L² points, and ‖x‖ is the distance to const_0. Convergence in L (3.1) is for a metric on L whose distance is rd, which exists by ContinuousRankLatticesAndFiltrations §1.2(b).
   - In 5.3 the subsets of α are the sets of elements of α, with val(A) the sum of the w_i over i ∈ A, and a function χ on them is passed to the Lovász extension through the identification of finite subsets with sets.
-  - The stated sections are 2.2, 2.3 (the inequality and the first identity of (b)), 3.1, 3.2 (increasing sequences), 3.3 (increasing sequences), 4.1(a) with Q written as in (b), 4.2, 4.3(b) and 5.3(a) (the bijection) and (b). The others are the measure theory of decreasing families, the general consequences of the sorting inequality, the rules of the calculus of integrated degrees and the API these theorems rest on, and the README alone states them, with their Checks.
-- **Sources.** LSABC26 locates the statements, by file under its folder src/Lib/ValuedLattice/RealFiltration at commit 6b1a33c and by declaration. Its names for the step integral, the sum of filtrations and the triangle density are not used: its step integral of χ is the integrated degree of χ − χ(⊥), and its sum is the convolution x ∗ y. The statements here are self-contained.
+  - The stated sections are 2.2, 2.3 (the inequality and the first identity of (b)), 3.1, 3.2 (increasing sequences), 3.3 (increasing sequences), 4.1(a) with Q written as in (b), 4.2, and 5.3(a) (the bijection) and (b). The others are the measure theory of decreasing families, the general consequences of the sorting inequality, the extremal properties of 4.3(b), which follow in a few lines from the formula of 4.2 and the definition of convolution, the rules of the calculus of integrated degrees and the API these theorems rest on, and the README alone states them, with their Checks.
+- **Sources.** LSABC26 locates the statements, by file under its folder src/Lib/ValuedLattice/RealFiltration at commit 6b1a33c and by declaration. Its names for the step integral, the sum of filtrations and the triangle defect are not used: its step integral of χ is the integrated degree of χ − χ(⊥), and its sum is the convolution x ∗ y. Cor18 is a classical comparison for lattices of finite length. The statements here are self-contained.
 
 ## Layer 1: Decreasing families and their tails
 
@@ -45,12 +45,12 @@ Let s : ℝ → L be decreasing.
 
 Route:
 
-- (a) The values s_b, b < a, form a chain on which val is at least 0. So their meet g exists and val(g) is the infimum of the val(s_b) (ContinuousRankLatticesAndFiltrations §1.3(b)). As s_b and g are comparable, rd(s_b, g) = val(s_b) − val(g) (ContinuousRankLatticesAndFiltrationsPartIII §2.2(a)), which tends to 0. Joins are dual.
+- (a) L with rd is a metric lattice whose metric is complete (ContinuousRankLatticesAndFiltrations §1.3(c)). Indexed by b < a, increasing to a, the s_b form a decreasing net with val at least 0; indexed by b > a, decreasing to a, they form an increasing net with val at most val(⊤). So the first converges to the greatest lower bound g = ⨅_(b<a) s_b of its terms and the second to their least upper bound ⨆_(b>a) s_b (ContinuousRankLatticesAndFiltrationsPartIII §4.2(a)).
 - (b) Limits are unique, s_a ≤ g, and comparable elements with equal val coincide, as val is strictly increasing (ContinuousRankLatticesAndFiltrations §1.1).
 - (c) Any two values of s are comparable, so s_b → s_a exactly when val(s_b) → val(s_a) (ContinuousRankLatticesAndFiltrationsPartIII §2.2(g)). A monotone real function is continuous outside a countable set (Mathlib `Antitone.countable_not_continuousAt`), and a function on ℝ continuous outside a countable set is strongly measurable (Mathlib `MeasureTheory.StronglyMeasurable.of_countable_not_continuousAt`).
 - (d) The set of b with s_b ∈ K has full measure, so it is dense (Mathlib `MeasureTheory.Measure.dense_of_ae`) and contains b_n increasing to a. Then s_(b_n) → s_a by (b), and K is closed.
 
-*Needs:* ContinuousRankLatticesAndFiltrations 1.1; ContinuousRankLatticesAndFiltrations 1.2; ContinuousRankLatticesAndFiltrations 1.3; ContinuousRankLatticesAndFiltrations 3.1; ContinuousRankLatticesAndFiltrationsPartIII 2.2; Mathlib `Antitone.countable_not_continuousAt`, `MeasureTheory.StronglyMeasurable.of_countable_not_continuousAt`, `MeasureTheory.Measure.dense_of_ae`.
+*Needs:* ContinuousRankLatticesAndFiltrations 1.1; ContinuousRankLatticesAndFiltrations 1.2; ContinuousRankLatticesAndFiltrations 1.3; ContinuousRankLatticesAndFiltrations 3.1; ContinuousRankLatticesAndFiltrationsPartIII 2.2; ContinuousRankLatticesAndFiltrationsPartIII 4.2; Mathlib `Antitone.countable_not_continuousAt`, `MeasureTheory.StronglyMeasurable.of_countable_not_continuousAt`, `MeasureTheory.Measure.dense_of_ae`.
 
 **Checks.**
 
@@ -136,7 +136,7 @@ The constant filtrations of a two-element lattice; the families a ↦ {i : a ≤
 
 ### Dependencies
 
-1.1 uses ContinuousRankLatticesAndFiltrations 1.1, ContinuousRankLatticesAndFiltrations 1.2, ContinuousRankLatticesAndFiltrations 1.3, ContinuousRankLatticesAndFiltrations 3.1 and ContinuousRankLatticesAndFiltrationsPartIII 2.2. 1.2 uses 1.1, ContinuousRankLatticesAndFiltrations 1.1, ContinuousRankLatticesAndFiltrations 1.3, ContinuousRankLatticesAndFiltrations 3.1 and ContinuousRankLatticesAndFiltrationsPartIII 2.3. 1.3 uses 1.1, 1.2, ContinuousRankLatticesAndFiltrations 1.2, ContinuousRankLatticesAndFiltrations 5.1, ContinuousRankLatticesAndFiltrations 5.2 and ContinuousRankLatticesAndFiltrationsPartIII 2.1. 1.4 uses 1.1, 1.2, ContinuousRankLatticesAndFiltrations 1.2, ContinuousRankLatticesAndFiltrations 3.3 and ContinuousRankLatticesAndFiltrations 5.1.
+1.1 uses ContinuousRankLatticesAndFiltrations 1.1, ContinuousRankLatticesAndFiltrations 1.2, ContinuousRankLatticesAndFiltrations 1.3, ContinuousRankLatticesAndFiltrations 3.1, ContinuousRankLatticesAndFiltrationsPartIII 2.2 and ContinuousRankLatticesAndFiltrationsPartIII 4.2. 1.2 uses 1.1, ContinuousRankLatticesAndFiltrations 1.1, ContinuousRankLatticesAndFiltrations 1.3, ContinuousRankLatticesAndFiltrations 3.1 and ContinuousRankLatticesAndFiltrationsPartIII 2.3. 1.3 uses 1.1, 1.2, ContinuousRankLatticesAndFiltrations 1.2, ContinuousRankLatticesAndFiltrations 5.1, ContinuousRankLatticesAndFiltrations 5.2 and ContinuousRankLatticesAndFiltrationsPartIII 2.1. 1.4 uses 1.1, 1.2, ContinuousRankLatticesAndFiltrations 1.2, ContinuousRankLatticesAndFiltrations 3.3 and ContinuousRankLatticesAndFiltrations 5.1.
 
 ## Layer 2: The sorting inequality of exponent 2
 
@@ -207,7 +207,7 @@ Route. By LatticeSystemsWithRealScalingAndPlaces §2.4, 𝔉(L) is the set of L�
 - *The exponent 2 cannot be raised.* For the same x, y and x′ = y′ = const_0, the inequality of exponent p reads d(const_0, const_0)^p + d(const_1, const_0)^p ≤ d(1_(ℓ₁), const_0)^p + d(1_(ℓ₂), const_0)^p, that is 1 ≤ 2·(1/2)^(p/2), which fails for every p > 2.
 - *The levelwise join is not the convolution.* 1_ℓ ⊔ 1_ℓ = 1_ℓ, while 1_ℓ ∗ 1_ℓ = 2·1_ℓ (ContinuousRankLatticesAndFiltrations §7.1, Checks). For distinct lines, 1_(ℓ₁) ⊔ 1_(ℓ₂) = const_1 = 1_(ℓ₁) ∗ 1_(ℓ₂).
 
-(LSABC26, RealFiltration/Metric.lean, the instance of the sorting inequality of exponent 2 for filtrations; RealFiltration/Basic.lean, the lattice of filtrations with levelwise joins and meets.)
+(LSABC26, RealFiltration/Metric.lean, the instance of the sorting inequality of exponent 2 for filtrations; RealFiltration/Basic.lean, the lattice of filtrations with levelwise joins and meets.) Classical comparison: for a bounded modular lattice of finite length with a rank function, the lattice of ℝ-filtrations with levelwise meets and joins (Cor18, 2.2.9), and the distance d(f, g)² = ⟨f, f⟩ + ⟨g, g⟩ − 2⟨f, g⟩ of the pairing ⟨f, g⟩, which is M(f, g) (Cor18, 2.3.1 and 2.3.7).
 
 ### Examples
 
@@ -294,7 +294,7 @@ Dominated convergence in L² of a probability space; the escaping spikes n·1_([
 
 ### 4.1 The square defect
 
-Let x, y, z ∈ 𝔉(L), with square defect Q(x, y; z) and triangle density T = T_(x,y,z). The triangle inequality for rd (ContinuousRankLatticesAndFiltrations §1.2(b)) gives T ≥ 0.
+Let x, y, z ∈ 𝔉(L), with square defect Q(x, y; z) and triangle defect T = T_(x,y,z). The triangle inequality for rd (ContinuousRankLatticesAndFiltrations §1.2(b)) gives T ≥ 0.
 
 - (a) T is integrable on ℝ², and Q(x, y; z) = ∫_(ℝ²) T(a, b) d(a, b). In particular Q(x, y; z) ≥ 0.
 - (b) Q(x, y; z) = ‖x‖² + ‖y‖² − ‖z‖² − d(x, y)² + d(z, x)² + d(z, y)².
@@ -324,7 +324,7 @@ For x, y ∈ 𝔉(L) and every real c,
 
     (x ∗ y)_c = ⨅_(a∈ℝ) (x_a ⊔ y_(c−a)).
 
-Moreover (x_a ⊔ (x ∗ y)_(a+b)) ⊓ y_b ≤ (x ∗ y)_(a+b) ≤ x_a ⊔ y_b for all a, b. So the triangle density of 4.1 vanishes identically at z = x ∗ y, and Q(x, y; x ∗ y) = 0, as also follows from ContinuousRankLatticesAndFiltrations §7.2(c). Lean: `supConv_eq_iInf_sup` for the formula, and `rankDist_add_rankDist_supConv` for the vanishing of the triangle density.
+Moreover (x_a ⊔ (x ∗ y)_(a+b)) ⊓ y_b ≤ (x ∗ y)_(a+b) ≤ x_a ⊔ y_b for all a, b. So the triangle defect of 4.1 vanishes identically at z = x ∗ y, and Q(x, y; x ∗ y) = 0, as also follows from ContinuousRankLatticesAndFiltrations §7.2(c). Lean: `supConv_eq_iInf_sup` for the formula, and `rankDist_add_rankDist_supConv` for the vanishing of the triangle defect.
 
 Route. Write s_c = ⨅_a (x_a ⊔ y_(c−a)).
 
@@ -342,14 +342,14 @@ Route. Write s_c = ⨅_a (x_a ⊔ y_(c−a)).
 - *No regularisation.* In the measure algebra of Lebesgue measure on [0, 1], let X be uniform and Y = −X. At c = 0 every join [X ≥ a] ⊔ [−X ≥ −a] is ⊤, so the formula gives (x ∗ y)_0 = ⊤ at once. The inner joins ⨆_b (x_b ⊓ y_(−b)) of the formula of ContinuousRankLatticesAndFiltrations §7.1 are ⊥ there, and that formula needs its left regularisation (ContinuousRankLatticesAndFiltrations §7.1, Checks).
 - *One line twice.* For x = y = 1_ℓ the meet of joins is K² for c ≤ 0, ℓ for 0 < c ≤ 2, attained at a = c/2, and 0 for c > 2. So 1_ℓ ∗ 1_ℓ = 2·1_ℓ, and not the levelwise join 1_ℓ.
 
-(LSABC26, RealFiltration/Sum.lean: the ConeAdd instance, which defines the sum as the meet of joins and proves its left-continuity and the bounds through 2·x and 2·y; RealFiltration.sup_inf_le_iInf_sup, RealFiltration.iInf_sup_mem_uIcc, RealFiltration.normSqAddSub_coneAdd and RealFiltration.mean_coneAdd. The identification with the convolution of ContinuousRankLatticesAndFiltrations §7.1 is this roadmap's.)
+(LSABC26, RealFiltration/Sum.lean: the ConeAdd instance, which defines the sum as the meet of joins and proves its left-continuity and the bounds through 2·x and 2·y; RealFiltration.sup_inf_le_iInf_sup, RealFiltration.iInf_sup_mem_uIcc, RealFiltration.normSqAddSub_coneAdd and RealFiltration.mean_coneAdd. The identification with the convolution of ContinuousRankLatticesAndFiltrations §7.1 is this roadmap's.) Classical comparison: for a bounded modular lattice of finite length, the sum of two ℝ-filtrations is defined by the join of meets (f + g)_c = ⨆_(a+b=c) (f_a ⊓ g_b), which needs no left regularisation there, and it is not associative (Cor18, 2.2.3 and 2.2.9).
 
 ### 4.3 Extremal properties and join-preserving maps
 
 Let x, y ∈ 𝔉(L).
 
 - (a) *The two inclusions.* x_a ⊓ y_b ≤ (x ∗ y)_(a+b) ≤ x_a ⊔ y_b for all real a, b.
-- (b) *Least and greatest.* x ∗ y is the least z : ℝ → L with z_c = ⨅_(c′<c) z_(c′) for every c and x_a ⊓ y_b ≤ z_(a+b) for all a, b. It is the greatest z : ℝ → L with z_(a+b) ≤ x_a ⊔ y_b for all a, b. So x ∗ y is the only family z with z_c = ⨅_(c′<c) z_(c′) for every c that satisfies both inclusions, in particular the only such L² filtration. Lean: `isGreatest_and_isLeast_supConv`.
+- (b) *Least and greatest.* x ∗ y is the least z : ℝ → L with z_c = ⨅_(c′<c) z_(c′) for every c and x_a ⊓ y_b ≤ z_(a+b) for all a, b. It is the greatest z : ℝ → L with z_(a+b) ≤ x_a ⊔ y_b for all a, b. So x ∗ y is the only family z with z_c = ⨅_(c′<c) z_(c′) for every c that satisfies both inclusions, in particular the only such L² filtration.
 - (c) If x_a ≤ J, y_b ≤ J and a + b ≤ c, then (x ∗ y)_c ≤ J.
 - (d) *Join-preserving maps.* Let L′ be a continuous rank lattice and f : L → L′ with f(S ⊔ T) = f(S) ⊔ f(T) for all S, T. If u, v ∈ 𝔉(L′) satisfy f(x_a) ≤ u_a and f(y_a) ≤ v_a for every a, then f((x ∗ y)_c) ≤ (u ∗ v)_c for every c.
 
@@ -382,7 +382,7 @@ Sums of random variables, with the square defect E[(X + Y − Z)²]; weighted su
 
 ## Layer 5: Integrated degrees of arbitrary functions
 
-Throughout, deg : L → ℝ is any function with deg(⊥) = 0, and ID_deg is the integrated degree ID_deg(z) = ∫_(a>0) deg(z_a) da + ∫_(a≤0) (deg(z_a) − deg(⊤)) da, taken when both integrals converge. It is defined in the opening text of ContinuousRankLatticesAndFiltrations Layer 8 and enters that roadmap's statements first in its §8.1, so §8.1 is the section of that roadmap cited for it below. Every function χ : L → ℝ gives the degree χ − χ(⊥), and ID_(χ−χ(⊥))(z) is the step integral ∫ (χ(z_a) − χ((const_0)_a)) da of χ along z, its Choquet integral, whenever that integral over ℝ converges. The normalisation deg(⊥) = 0 is what makes ∫_(a>0) deg(z_a) da converge for finite-step z (ContinuousRankLatticesAndFiltrations §8.2, Checks). The degree val gives m, and S ↦ M(1_S, y) gives M(·, y) (ContinuousRankLatticesAndFiltrations §8.1(b)).
+Throughout, deg : L → ℝ is any function with deg(⊥) = 0, and ID_deg is the integrated degree ID_deg(z) = ∫_(a>0) deg(z_a) da + ∫_(a≤0) (deg(z_a) − deg(⊤)) da, taken when both integrals converge. It is defined in the opening text of ContinuousRankLatticesAndFiltrations Layer 8 and enters that roadmap's statements first in ContinuousRankLatticesAndFiltrations §8.1, which is the section cited for it below. Every function χ : L → ℝ gives the degree χ − χ(⊥), and ID_(χ−χ(⊥))(z) is the step integral ∫ (χ(z_a) − χ((const_0)_a)) da of χ along z, its Choquet integral, whenever that integral over ℝ converges. The normalisation deg(⊥) = 0 is what makes ∫_(a>0) deg(z_a) da converge for finite-step z (ContinuousRankLatticesAndFiltrations §8.2, Checks). The degree val gives m, and S ↦ M(1_S, y) gives M(·, y) (ContinuousRankLatticesAndFiltrations §8.1(b)).
 
 ### 5.1 Finite-step filtrations, maps, scalars, dilations and shifts
 
@@ -407,7 +407,7 @@ Route:
 - *f(⊤) = ⊤ is needed in (b).* Let f be the inclusion of the chain [0, 1] into the chain [0, 2], both with val and deg the identity, and x = const_1. Then ID_(deg∘f)(x) = 1. But f∘x has the value 1 on (−∞, 1], and the integral of deg(f(x_a)) − deg(2) = −1 over a ≤ 0 diverges.
 - *Shifts and one-step filtrations.* By (d), ID_deg(shift_c 1_S) = deg(S) + c·deg(⊤). By (a) for the levels c < c + 1 it is c·deg(⊤) + 1·deg(S), the same.
 
-(LSABC26, RealFiltration/Basic.lean: RealFiltration.lovasz, RealFiltration.lovasz_indicator, RealFiltration.lovasz_zero, RealFiltration.lovasz_mapLipschitz, RealFiltration.lovasz_shift, RealFiltration.lovasz_smul and RealFiltration.mean_const; RealFiltration/Lovasz.lean, RealFiltration.lovasz_const_mul. There the step integral is one integral over ℝ, with value 0 when it diverges, and maps are monotone 1-Lipschitz maps preserving ⊤ and ⊥.)
+(LSABC26, RealFiltration/Basic.lean: RealFiltration.lovasz, RealFiltration.lovasz_indicator, RealFiltration.lovasz_zero, RealFiltration.lovasz_mapLipschitz, RealFiltration.lovasz_shift, RealFiltration.lovasz_smul and RealFiltration.mean_const; RealFiltration/Lovasz.lean, RealFiltration.lovasz_const_mul. There the step integral is one integral over ℝ, with value 0 when it diverges, and maps are monotone 1-Lipschitz maps preserving ⊤ and ⊥.) Classical comparison: for a bounded modular lattice of finite length, the formula of (a) is the extension to ℝ-filtrations of a function deg with deg(⊥) = 0 (Cor18, 2.2.10, the proof of Lemma 3).
 
 ### 5.2 Convergence and dependence on the degree
 
@@ -441,7 +441,7 @@ Let α be a finite set, w : α → (0, ∞), and L the lattice of subsets of α 
   - ν_(x^X, x^Y) = Σ_i w_i·δ_(X_i, Y_i), so that d(x^X, x^Y)² = Σ_i w_i·(X_i − Y_i)², M(x^X, x^Y) = Σ_i w_i·X_i·Y_i and m(x^X) = Σ_i w_i·X_i.
 - (b) For every function χ on the subsets of α, ID_(χ−χ(∅))(x^X) is the Lovász extension of χ at X (MatroidOptimization §4.2), the sum over the values t of X of t·(χ({i : t ≤ X_i}) − χ({i : t < X_i})).
 
-Lean: `isSquareIntegrableFiltration_iff_existsUnique_eq_setOf_le` for the bijection of (a), and `degreeIntegral_sub_eq_lovaszExtension` for (b), which needs no weights: it holds for every X : α → ℝ, the integrated degree not involving val.
+Lean: `isSquareIntegrableFiltration_iff_existsUnique_eq_setOf_le` for the bijection of (a), and `degreeIntegral_sub_eq_lovaszExtension` for (b). Neither needs the weights to be positive. The bijection holds for every w : α → ℝ: the converse in the route of (a) uses only conditions (1)–(4), which do not involve val, and for x^X the function a·val(x^X_a) vanishes for a above the greatest value of X, a·(val(⊤) − val(x^X_a)) vanishes for a at most its least value, and both are bounded in between, so the integrability conditions hold whatever w is. Positivity is what makes L a continuous rank lattice, which the rest of (a) uses. (b) holds for every X : α → ℝ, the integrated degree not involving val.
 
 Route:
 
@@ -458,7 +458,7 @@ Route:
 - *Distances.* For w = (1, 2), X = (0, 1) and Y = (2, 0), d(x^X, x^Y)² = 1·4 + 2·1 = 6.
 - *Consistency with MatroidOptimization §4.2.* Its rules for indicators, for X + c, for tX with t ≥ 0 and for the dependence on χ are 5.1(a), (d), (c) and 5.2(b), (c), carried over by (a).
 
-(LSABC26, RealFiltration/Basic.lean, RealFiltration.lovasz, whose docstring calls the step integral the Lovász extension or Choquet integral. The statement and route of (b) are this roadmap's.)
+(LSABC26, RealFiltration/Basic.lean, RealFiltration.lovasz, whose docstring calls the step integral the Lovász extension or Choquet integral. The statement and route of (b) are this roadmap's.) Classical comparison: for a finite Boolean lattice, the bijection between ℝ-filtrations and real functions on its atoms, compatible with dilations and sums, which is (a) when the atoms are the singletons of α (Cor18, 2.2.4).
 
 ### Examples
 
@@ -482,7 +482,7 @@ This roadmap owns:
 - the square defect and its integral over the plane, the meet-of-joins formula for convolution, its extremal properties and its behaviour under join-preserving maps;
 - integrated degrees of arbitrary functions: the finite-step formula, maps, scalars, dilations and shifts, convergence for Lipschitz degrees, additivity and comparison, and the identification with the Lovász extension on the subsets of a finite set.
 
-2.2 and 3.2 concern shift lattices, whose L² points are the subject of LatticeSystemsWithRealScalingAndPlaces Layers 1 and 2. 2.2 extends its §1.5(a), and 3.2 accompanies its completeness theorem §2.2(a). They are stated here, as the filtration cases 2.3 and 3.3 are their first uses.
+2.2 and 3.2 concern shift lattices, whose L² points are the subject of LatticeSystemsWithRealScalingAndPlaces Layers 1 and 2. 2.2 extends LatticeSystemsWithRealScalingAndPlaces §1.5(a), and 3.2 accompanies the completeness theorem LatticeSystemsWithRealScalingAndPlaces §2.2(a). They are stated here, as the filtration cases 2.3 and 3.3 are their first uses.
 
 Stated elsewhere and not restated here, whether the sections above use it or it neighbours them:
 
@@ -517,17 +517,17 @@ Related statements elsewhere:
 - `MeasureTheory/Integral/Lebesgue/Add.lean`: `MeasureTheory.lintegral_liminf_le`, used in 3.2.
 - `MeasureTheory/Integral/IntegralEqImproper.lean`: `MeasureTheory.integral_comp_mul_left_Ioi`; `MeasureTheory/Measure/Lebesgue/Integral.lean`: `integral_comp_neg_Iic`; used in 5.1.
 - `LipschitzWith`, used in 1.3 and 5.2.
-- The companion Lean file states its theorems with `MeasureTheory.Integrable`, `MeasureTheory.IntegrableOn`, `MeasureTheory.integral`, `Set.indicator`, `Filter.Tendsto`, `IsLUB`, `IsGreatest` and `IsLeast`, and with Mathlib's pointwise lattice structure on functions ℝ → L.
+- The companion Lean file states its theorems with `MeasureTheory.Integrable`, `MeasureTheory.IntegrableOn`, `MeasureTheory.integral`, `Set.indicator`, `Filter.Tendsto` and `IsLUB`, and with Mathlib's pointwise lattice structure on functions ℝ → L.
 
 ### From Tau Ceti
 
-No declaration is used directly. The measure algebra of the Checks is that of ContinuousRankLatticesAndFiltrations §1.4(b), built there on Tau Ceti's sets of finite measure.
+No declaration is used directly. The pinned Tau Ceti has no Lovász extension, so the companion Lean file restates `lovaszExtension` from MatroidOptimization. The measure algebra of the Checks is that of ContinuousRankLatticesAndFiltrations §1.4(b), built there on Tau Ceti's sets of finite measure.
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrations
 
 - §1.1: real-valued and continuous rank lattices, conditions (i)–(iv), strict monotonicity of val and val(⊥) = 0; used in 1.1, 1.2, 2.2, 3.2 and 5.3.
 - §1.2: the triangle inequality and monotonicity of rel, rd as a metric, and the joint continuity of ⊔ and ⊓, from which the order is closed; used in 1.1, 1.3, 1.4, 3.1, 3.2 and 4.1.
-- §1.3: least upper bounds of directed sets and greatest lower bounds of codirected sets with the values of val, the bounds of monotone sequences, the complete-lattice structure and the distributive laws over directed joins and codirected meets; used in 1.1, 1.2, 3.2, 3.3 and 4.2.
+- §1.3: least upper bounds of directed sets and greatest lower bounds of codirected sets with the values of val, the bounds of monotone sequences, the completeness of rd, the complete-lattice structure and the distributive laws over directed joins and codirected meets; used in 1.1, 1.2, 3.2, 3.3 and 4.2.
 - §1.4(b): the measure algebra of a finite measure; used in 5.3 and in Checks.
 - §§3.1–3.4: L² filtrations with conditions (1)–(6), finite-step filtrations, const_c, 1_S and shifts, reparametrisations (dilations, truncations, shifts), and images under maps of controlled rank; used in 1.1, 1.2, 1.4, 3.3, 4.1–4.3, 5.1 and 5.3.
 - §§4.2–4.4: the joint rank measure with its uniqueness, its marginals and total mass, the moments m and M, and joint measures of reparametrised filtrations as image measures; used in 4.1 and 5.3.
@@ -543,6 +543,7 @@ No declaration is used directly. The measure algebra of the Checks is that of Co
 - §2.1: (e) monotonicity of rel in each argument and (h) the sorting inequality for rel, for an isotone valuation; used in 1.3, 2.2 and 3.1.
 - §2.2: (a) the formulas for rd, (c) the triangle equality under (a ⊔ c) ⊓ b ≤ c ≤ a ⊔ b, (g) convergence of comparable families through val; used in 1.1, 4.1 and 4.2.
 - §2.3(b): subadditivity of val when val(⊥) = 0; used in 1.2.
+- §4.2(a): in a metric lattice whose metric is complete, a monotone net with val bounded converges to the least upper bound or the greatest lower bound of its terms; used in 1.1.
 
 ### From TauCetiRoadmap.LatticeSystemsWithRealScalingAndPlaces
 
@@ -559,4 +560,5 @@ No declaration is used directly. The measure algebra of the Checks is that of Co
 
 ## References
 
+- [Cor18] C. Cornut, *On Harder–Narasimhan filtrations and their compatibility with tensor products*, Confluentes Math. 10 (2018), no. 2, 3–49; arXiv 1703.08047v2, whose numbering is used. 2.2.3, 2.2.4, 2.2.9, 2.2.10 (Lemma 3), 2.3.1 and 2.3.7; comparison for 2.3, 4.2, 5.1 and 5.3.
 - [LSABC26] L. Sernau (repository owner), with Claude; proof credited to L. Alpöge et al., with Claude. *abc-lean: abc, Riemann, Vojta and related theorems, in Lean 4*, a rewriting of the Lean proofs of the release of Alpöge et al., GitHub repository lsernau/abc-lean, commit 6b1a33c, 2026; machine-written and unrefereed. Files src/Lib/ValuedLattice/RealFiltration/Basic.lean, Lovasz.lean, Metric.lean and Sum.lean, with src/New/Foundations/RankModule/Filtration.lean named under the downstream consumers. Locators only.
