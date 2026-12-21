@@ -1,0 +1,2151 @@
+{
+ "roadmap": "RankGapsOnThickCrossesPartII",
+ "title": "Rank gaps on thick crosses, part II",
+ "parent": "RankGapsOnThickCrosses",
+ "summary": "Laurent jets of sections at the marked points of a thickened curve and the expansion and principal laws; slots, splittings, digits and the slot and graph-defect identities; the detection law, a score gap for one detector test between a vacuum and charged families dominated by it, as linear algebra over any field of positive characteristic; symbols and the recovery law on a board; the geometric gap law and the uniform score gap for pushed rows of Frobenius-pushed letters; bases along finite flat maps, the push law, frames, letters and compressed families, and bounded exponent of the levels of a board over an algebraically closed field of prime characteristic.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "General inputs: two lattices, monomial bases, factoring through free modules",
+   "targets": [
+    {
+     "id": "0.11",
+     "kind": "theorem",
+     "name": "twoLattice_exact",
+     "statement": "For a noetherian scheme X, a finite set S of closed points with affine complement U, a quasi-coherent E, and at each s ∈ S an element f_s of the completed local ring that is a nonzerodivisor on Ê_s and cuts out the closed point: (a) 0 → H⁰(X,E) → E(U) ⊕ ∏_s Ê_s → ∏_s Ê_s[1/f_s] → H¹(X,E) → 0 is exact and natural in E; (b) H^i(X,E) = 0 for i ≥ 2; (c) H¹(X,E) is the cokernel and H⁰(X,E) the kernel of E(U) → ⊕_s Ê_s[1/f_s]/Ê_s.",
+     "hypotheses": [
+      "X noetherian",
+      "S a finite set of closed points with X ∖ S affine",
+      "E quasi-coherent",
+      "f_s a nonzerodivisor on Ê_s whose zero locus in Spec Ô_s is the closed point"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/LaurentJets/Principal.lean (PartsSystem), which has the case of 8.5 only; the general statement is not in the library"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "roadmap:SchemeAndStackFoundations §2.7",
+      "tauceti:AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine"
+     ],
+     "api": [
+      {
+       "name": "twoLattice_exact",
+       "role": "exactness",
+       "statement": "the four-term sequence of (a) is exact"
+      },
+      {
+       "name": "cohomology_eq_zero_of_two_le",
+       "role": "vanishing",
+       "statement": "H^i(X,E) = 0 for i ≥ 2"
+      },
+      {
+       "name": "h1_eq_coker",
+       "role": "cokernel form",
+       "statement": "H¹(X,E) ≅ coker(E(U) → ⊕_s Ê_s[1/f_s]/Ê_s), H⁰ the kernel"
+      }
+     ],
+     "tests": [
+      {
+       "name": "line untwisted",
+       "kind": "computation",
+       "statement": "X = ℙ¹, S = {∞}, E = O: the middle map k[t] ⊕ k[[u]] → k((u)) has kernel k and cokernel 0"
+      },
+      {
+       "name": "line twisted",
+       "kind": "computation",
+       "statement": "E = O(−2·∞): kernel 0, cokernel spanned by u, so h¹ = 1"
+      },
+      {
+       "name": "double line",
+       "kind": "computation",
+       "statement": "X = {x² = 0} ⊂ ℙ², S the point at infinity of the line: kernel k, cokernel 0, χ(O_X) = 1"
+      },
+      {
+       "name": "affineness needed",
+       "kind": "necessity",
+       "statement": "X = ℙ¹, S = ∅, E = O(−2): the sequence would give H¹ = 0 but h¹ = 1"
+      },
+      {
+       "name": "f_s needed for (b)",
+       "kind": "necessity",
+       "statement": "X the affine plane with a doubled origin, S the second origin, E = O: U = 𝔸² is affine, but H²(X, O) ≅ H¹(𝔸² ∖ {0}, O) ≠ 0; dim O_{X,s} = 2, so no f_s cuts out the closed point"
+      }
+     ]
+    },
+    {
+     "id": "0.12",
+     "kind": "theorem",
+     "name": "free_monomials_over_powers",
+     "statement": "For a commutative ring A and R ≥ 1: (i) A[x_1,…,x_m] is free over A[x_1^R,…,x_m^R], and A[[x_1,…,x_m]] over A[[x_1^R,…,x_m^R]], on the monomials with all exponents < R; (ii) A((x)) is free over A((x^R)) on 1,…,x^{R−1}; A[x]/(x^{Rn}) is free on these over the image of A[x^R], a copy of A[y]/(y^n); Σ_{e<R} x^e·g_e(x^R) has x-order ≥ Rm iff every g_e has y-order ≥ m; (iii) A((t))[x]/(x^{Rn}) is free over the image of A((t))[x]/(x^n) under x ↦ x^R, t ↦ t^R on the x^a t^b with 0 ≤ a, b < R.",
+     "hypotheses": [
+      "A commutative",
+      "R ≥ 1",
+      "n ≥ 1",
+      "m ∈ ℤ in the order clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/LaurentJets/Tile.lean (Digit, exists_digit), which has the two-variable case over k"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §0.29",
+      "tauceti:TauCeti.Polynomial.expandBasis",
+      "mathlib:Polynomial.expand",
+      "mathlib:PowerSeries.expand",
+      "mathlib:PowerSeries.order_expand",
+      "mathlib:PowerSeries",
+      "mathlib:LaurentSeries"
+     ],
+     "api": [
+      {
+       "name": "basis_polynomial",
+       "role": "basis",
+       "statement": "monomials with exponents < R are a basis over the R-th power subring, for polynomials and power series"
+      },
+      {
+       "name": "basis_laurent",
+       "role": "basis",
+       "statement": "1,…,x^{R−1} is a basis of A((x)) over A((x^R)) and of A[x]/(x^{Rn}) over A[y]/(y^n)"
+      },
+      {
+       "name": "order_iff",
+       "role": "orders",
+       "statement": "x-order ≥ Rm iff every coefficient has y-order ≥ m"
+      },
+      {
+       "name": "basis_twoVar",
+       "role": "basis",
+       "statement": "x^a t^b, a, b < R, is a basis of A((t))[x]/(x^{Rn}) over the image of A((t))[x]/(x^n)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "R = 1",
+       "kind": "degenerate",
+       "statement": "the basis is {1} and the statement is the identity"
+      },
+      {
+       "name": "rank 2",
+       "kind": "computation",
+       "statement": "R = 2: A[x]/(x⁴) is free of rank 2 over A[y]/(y²) on 1, x"
+      },
+      {
+       "name": "thickness multiple",
+       "kind": "necessity",
+       "statement": "A a field: A[x]/(x⁵) is not free over the image of A[x²] = A[y]/(y³), since 3 ∤ 5"
+      },
+      {
+       "name": "orders",
+       "kind": "computation",
+       "statement": "R = 2, g = y^{−1}: x·g(x²) = x^{−1} has x-order −1 ≥ −2 and g has y-order −1; for m = 0 both fail"
+      }
+     ]
+    },
+    {
+     "id": "0.13",
+     "kind": "theorem",
+     "name": "exists_factor_through_free",
+     "statement": "For X proper over a noetherian ring A and L ample: (i) there is C ≥ 0 such that for every coherent F that is L-regular at b and every t ≥ b + C, evaluation on a finite generating set τ of H⁰(X, F ⊗ L^t) is a surjection O_X^τ → F ⊗ L^t whose kernel is L-regular at C; (ii) there is C ≥ 0 such that for every vector bundle M of bound b and every a ≥ b + C, every morphism M ⊗ L^{−a} → M ⊗ L^a factors through a finite free O_X^τ.",
+     "hypotheses": [
+      "X proper over a noetherian ring A",
+      "L ample",
+      "F coherent (i)",
+      "M a vector bundle (ii)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/CoherentSheaves/BoundEval.lean (regular_eval) for (i), and CoherentSheaves/BoundFactor.lean (regular_factor_eval, bound_factor) for the factoring step"
+     },
+     "prerequisites": [
+      "roadmap:RankGapsOnThickCrosses §0.4"
+     ],
+     "api": [
+      {
+       "name": "eval_surjective",
+       "role": "generation",
+       "statement": "the evaluation map is onto for t ≥ b + C"
+      },
+      {
+       "name": "ker_regular",
+       "role": "regularity",
+       "statement": "its kernel is L-regular at C, uniformly in F"
+      },
+      {
+       "name": "factor_free",
+       "role": "factorisation",
+       "statement": "M ⊗ L^{−a} → M ⊗ L^a factors through O_X^τ for a ≥ b + C"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant needed",
+       "kind": "necessity",
+       "statement": "elliptic curve, L = O(P), F = O regular at 1: evaluation not onto at t = 1, onto at t = 2 with kernel O(−2P), regular at 3 and not at 2"
+      },
+      {
+       "name": "use",
+       "kind": "compatibility",
+       "statement": "neutral E on D_n bounded by c: multiplication by (yw)^{2μ} factors through O^τ once 2μ ≥ c + C"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Laurent jets and the two lattices of a thickened curve",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "Jet",
+     "statement": "Over a field k, for finite S and n, w ∈ ℕ: jets 𝒥_n(S) = maps S → k((t))[x]/(x^n), with x-, vertical and horizontal orders (exponent of x, of t, and their sum); vertical jets 𝒱; bands ℬ_{n,w}(S) = maps S → k[e,t]/(e^n, t^w) with e = x/t, i.e. jets of horizontal order ≥ 0 modulo those of order ≥ w; truncation π_w; thinning; the substitution β_R; scaling s_c; inflation Inf_{r,c} = thinning ∘ β_r ∘ s_c, and Inf_T = Inf_{r,c_T} for a tilt; on Mark_d the indicators ℓ_b and the axis jets α_b.",
+     "hypotheses": [
+      "k a field",
+      "S finite",
+      "c ∈ k^×",
+      "r, R ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/LaurentJets/Core.lean (Jet, Band, cf), Bounds.lean (Bound, X, Vert, Hor, filtration), Inflate.lean (inflate, bandInflate), Band.lean (finrank_band) and Mer.lean (lamp, axis, prodAxis)"
+     },
+     "prerequisites": [
+      "roadmap:RankGapsOnThickCrosses §1.1",
+      "mathlib:LaurentSeries",
+      "mathlib:PowerSeries"
+     ],
+     "api": [
+      {
+       "name": "order_mul",
+       "role": "orders",
+       "statement": "each order is additive under products as a lower bound; 𝒱 and the jets of horizontal order ≥ 0 are subrings"
+      },
+      {
+       "name": "truncate_mul",
+       "role": "truncation",
+       "statement": "π_w is multiplicative on horizontal order ≥ 0 and kills exactly horizontal order ≥ w"
+      },
+      {
+       "name": "inflate_algHom",
+       "role": "inflation",
+       "statement": "β_R, s_c and inflations are k-algebra maps commuting with thinning; β_R multiplies orders by R, s_c keeps them"
+      },
+      {
+       "name": "axis_relations",
+       "role": "marks",
+       "statement": "α_Y + α_W = 1, α_Yα_W = t(1 − t), ℓ_Y + ℓ_W = 1, ℓ_b² = ℓ_b, ℓ_bα_b = ℓ_b t; the α_b are units"
+      },
+      {
+       "name": "finrank_band",
+       "role": "dimension",
+       "statement": "dim ℬ_{n,w}(S) = n·w·#S"
+      }
+     ],
+     "tests": [
+      {
+       "name": "a band",
+       "kind": "computation",
+       "statement": "ℬ_{2,3}({∗}) has basis 1, t, t², x t^{−1}, x, x t, dimension 6; x t^{−2} has horizontal order −1, lies outside the jets that bands represent, and π_3 sends it to 0"
+      },
+      {
+       "name": "truncation",
+       "kind": "counterexample",
+       "statement": "w = 1: π_1(t^{−1}) = π_1(t) = 0 while π_1(1) = 1, so π_w is not multiplicative below order 0"
+      },
+      {
+       "name": "inflation of units",
+       "kind": "computation",
+       "statement": "char 3: β_3(1 − t) = (1 − t)³; β_2(1 − t) = 1 − t² ≠ (1 − t)²"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "tile_bijective",
+     "statement": "For R, n ≥ 1, S finite and c(p) = [p₁ + p₂ ≥ R] on [R]²: the tile map τ_R(f) = Σ_p x^{p₁} t^{p₂}·β_R(f_p) is a k-linear bijection 𝒥_n(S)^{[R]²} → 𝒥_{Rn}(S) with τ_R(u·f) = β_R(u)·τ_R(f); τ_R(f) has vertical order ≥ Rm iff all f_p have vertical order ≥ m, horizontal order ≥ Rm iff each f_p has horizontal order ≥ m − c(p), and (m ≥ 0) x-order ≥ Rm iff all f_p have x-order ≥ m; the band tile τ_R^♭ is a bijection ℬ_{n,w}^{[R]²} → ℬ_{Rn,Rw} and π_{Rw}(t^{Rm}τ_R(f)) = τ_R^♭((π_w(t^{m+c(p)} f_p))_p).",
+     "hypotheses": [
+      "R ≥ 1",
+      "n ≥ 1",
+      "S finite",
+      "m ∈ ℤ (m ≥ 0 for the x-order clause)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/LaurentJets/Tile.lean (tile_apply, tile_mul, vert_tile, X_tile, hor_tile, paint_tile)"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:0.12"
+     ],
+     "api": [
+      {
+       "name": "tile_mul",
+       "role": "linearity",
+       "statement": "τ_R(u·f) = β_R(u)·τ_R(f)"
+      },
+      {
+       "name": "hor_tile",
+       "role": "orders",
+       "statement": "horizontal order ≥ Rm iff f_p has horizontal order ≥ m − c(p)"
+      },
+      {
+       "name": "paint_tile",
+       "role": "truncation",
+       "statement": "truncation of a shifted tile is the band tile of shifted truncations"
+      }
+     ],
+     "tests": [
+      {
+       "name": "R = 1",
+       "kind": "degenerate",
+       "statement": "τ_1 is the identity"
+      },
+      {
+       "name": "shift needed",
+       "kind": "necessity",
+       "statement": "R = 2, f_{(1,1)} = t^{−1}: τ_2(f) = x t^{−1} has horizontal order 0 although f_{(1,1)} has order −1"
+      },
+      {
+       "name": "dimensions",
+       "kind": "computation",
+       "statement": "R = 2: dim ℬ_{n,w}(S)^{[2]²} = 4nw·#S = dim ℬ_{2n,2w}(S); n = w = 1 gives 8 for #S = 2 and 0 for S empty"
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "expansionLaw",
+     "statement": "On a panel of degree d over a separably closed k and n ≥ 1, call z ∈ 𝒥_n(Mark_d) of vertical order ≥ 0 an expansion of f ∈ C⁰(D_n) if at each marked geometric point p̄_s, s = (b,i), and each m ≥ 0, a_b^m divides f − Σ_{i′<n, j<m} c_{i′j}(z)(s) x^{i′} a_b^j in the strict henselisation. Then every f has exactly one expansion e_n(f); e_n is a k-algebra map with e_n(x) = x, e_n(a_b) = α_b; it commutes with thinning; and for a tilt T over k of scale r with constant c_T and m ≤ rn, e_m(T^*f) = Inf_T(e_n(f)).",
+     "hypotheses": [
+      "P a panel of degree d",
+      "k separably closed",
+      "n ≥ 1",
+      "T a tilt over k (iv)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/LaurentJets/Mer.lean (ptD, HasExpansion), LaurentJets/Expansion.lean (Panel.Expansion, ExpansionLaw) and LaurentJets/ExpansionProof.lean"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "roadmap:RankGapsOnThickCrosses §1.3",
+      "roadmap:RankGapsOnThickCrosses §2.1",
+      "tauceti:TauCeti.IsStrictlyHenselianLocalRing"
+     ],
+     "api": [
+      {
+       "name": "exists_unique_expansion",
+       "role": "existence",
+       "statement": "each f ∈ C⁰(D_n) has exactly one expansion"
+      },
+      {
+       "name": "expansion_algHom",
+       "role": "algebra",
+       "statement": "e_n is a k-algebra map with e_n(x) = x, e_n(a_b) = α_b"
+      },
+      {
+       "name": "expansion_thin",
+       "role": "thinning",
+       "statement": "e_m(f|_{D_m}) is the thinning of e_n(f)"
+      },
+      {
+       "name": "expansion_tilt",
+       "role": "tilts",
+       "statement": "e_m(T^*f) = Inf_T(e_n(f)); Inf_T(α_b) = α_b^r"
+      }
+     ],
+     "tests": [
+      {
+       "name": "over k needed",
+       "kind": "necessity",
+       "statement": "absolute Frobenius of a panel with π smooth over a perfect k (a tilt by RankGapsOnThickCrosses §1.4(i)): constant λ ↦ λ^p while Inf_{p,1} fixes constants"
+      },
+      {
+       "name": "marks only",
+       "kind": "computation",
+       "statement": "e_n(z) = α_Y + α_W = 1 for z = y + w"
+      },
+      {
+       "name": "a product",
+       "kind": "computation",
+       "statement": "e_2(x·w) = x(1 − t) at side-Y marks and x t at side-W marks"
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "definition",
+     "name": "merJets",
+     "statement": "On a panel over a separably closed k, for a twisted bundle E of index I on D_n, M(E) ⊆ 𝒥_n(Mark_d)^I is the set of z such that (α_Yα_W)^m z is the expansion of a section of E(2m) for some m ≥ 0: the jets of sections on yw ≠ 0 with bounded poles at the marks; M_L for a twisted line L.",
+     "hypotheses": [
+      "P a panel",
+      "k separably closed",
+      "E a twisted bundle of index I on D_n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/LaurentJets/Mer.lean (mer), MerAlgebra.lean, MerTensor.lean, MerTilt.lean, AtMark.lean and MatrixMark.lean"
+     },
+     "prerequisites": [
+      "target:8.3",
+      "roadmap:RankGapsOnThickCrosses §2.3"
+     ],
+     "api": [
+      {
+       "name": "mer_subspace",
+       "role": "structure",
+       "statement": "M(E) is a k-subspace containing the expansions of sections; (m, f) serving z gives (m + 1, f·yw)"
+      },
+      {
+       "name": "mer_map",
+       "role": "functoriality",
+       "statement": "a morphism with matrix F maps M(E) to M(E′) by z ↦ e_n(F)·z"
+      },
+      {
+       "name": "mer_mul",
+       "role": "products",
+       "statement": "M_L·M(E) ⊆ M(E·L); coordinatewise products land in M(⊗E_a); pairings of M(E^∨·L) and M(E) land in M_L"
+      },
+      {
+       "name": "mer_axes",
+       "role": "generators",
+       "statement": "x, α_Y, α_W, 1 ∈ M_{L_H}"
+      },
+      {
+       "name": "mer_twist_iff",
+       "role": "twists",
+       "statement": "α_b^a z ∈ M(E(a)) iff z ∈ M(E); likewise for (α_Yα_W)^a and E(2a)"
+      },
+      {
+       "name": "mer_thin_tilt",
+       "role": "base change",
+       "statement": "thinning maps M(E) into M(E|_{D_m}); Inf_T maps M(E) into M(T^*E); M of a twisted trivial bundle is M_L^I"
+      },
+      {
+       "name": "mer_atMark",
+       "role": "locality",
+       "statement": "the s-component of e_n(f) depends only on f at p̄_s; vertical order ≥ m iff a_b^m divides it; matrices invertible at the p̄_s exist and are detected by vertical inverses"
+      }
+     ],
+     "tests": [
+      {
+       "name": "poles at marks only",
+       "kind": "computation",
+       "statement": "smooth conic, d = 4: M(O) on D_1 is the expansions of rational functions with poles only at the 8 marks; 1/y has expansion t^{−1} at side-Y marks"
+      },
+      {
+       "name": "both sides",
+       "kind": "computation",
+       "statement": "α_Y^{−a} creates poles only at side-Y marks"
+      }
+     ]
+    },
+    {
+     "id": "8.5",
+     "kind": "theorem",
+     "name": "principalLaw",
+     "statement": "On a panel over a separably closed k and n ≥ 1, for every neutral twisted bundle E of index I on D_n there is a k-linear δ_E : 𝒥_n(Mark_d)^I → H¹(D_n, V(E)) such that: expansions identify H⁰(D_n, E) with M(E) ∩ 𝒱^I; δ_E is onto with kernel M(E) + 𝒱^I; thinning maps M(E) onto M(E|_{D_m}); δ is natural in morphisms (H¹(g)δ_E(z) = δ_{E′}(e_n(G)z)); and T^*δ_E(z) = δ_{T^*E}(Inf_T z) for tilts over k.",
+     "hypotheses": [
+      "P a panel",
+      "k separably closed",
+      "n ≥ 1",
+      "E neutral of index I on D_n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/LaurentJets/Principal.lean (PartsSystem, PrincipalLaw, injective_secExp, range_secExp, surjective_boundary, ker_boundary, boundary_hom, boundary_tilt, boundary_cut) and PrincipalProof.lean"
+     },
+     "prerequisites": [
+      "target:0.11",
+      "target:8.3",
+      "target:8.4",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "roadmap:RankGapsOnThickCrosses §2.3",
+      "roadmap:SchemeAndStackFoundations §2.6"
+     ],
+     "api": [
+      {
+       "name": "injective_secExp",
+       "role": "sections",
+       "statement": "s ↦ (e_n(s_i))_i is injective with image M(E) ∩ 𝒱^I"
+      },
+      {
+       "name": "boundary_surjective",
+       "role": "cohomology",
+       "statement": "δ_E is onto with kernel M(E) + 𝒱^I"
+      },
+      {
+       "name": "mer_thin_surjective",
+       "role": "thinning",
+       "statement": "thinning maps M(E) onto M(E|_{D_m})"
+      },
+      {
+       "name": "boundary_hom",
+       "role": "naturality",
+       "statement": "H¹(g)(δ_E z) = δ_{E′}(e_n(G)·z)"
+      },
+      {
+       "name": "boundary_tilt",
+       "role": "tilts",
+       "statement": "T^*(δ_E z) = δ_{T^*E}(Inf_T z)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "conic",
+       "kind": "computation",
+       "statement": "smooth conic, n = 1, E = O: H¹ = 0, every jet is meromorphic plus vertical, H⁰ = constants"
+      },
+      {
+       "name": "genus",
+       "kind": "computation",
+       "statement": "curve of genus g, n = 1, E = O: dim 𝒥_1/(M(O) + 𝒱) = g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Slots, splittings and graph defects",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "slot",
+     "statement": "On a panel over a separably closed k, for a margin m : ι → ℤ: inside(m) (coordinate i of horizontal order ≥ −m_i); the tip t_m(z) = (π_w(t^{m_i} z_i))_i; the vertical side V_m = t_m(𝒱^ι); fitting (0 ≤ m_i, m_i + n ≤ w), lying in [b, b+1], matching; the horizontal side H_m(E) = t_m(M(E) ∩ inside(m)); the slot σ_{T,m,w}(E) = (H_m(E), V_m, H_m(E(T))) over ℬ_{n,w}(Mark_d); W-detection; on a board, merged margins, band graphs γ_j-twisted by Inf_Q at twisted positions, the span R_G and the graph defect Δ_G = codim R_G/#ι^{#J}, and the bound θ_G(K,C).",
+     "hypotheses": [
+      "P a panel (a board for warps)",
+      "k separably closed",
+      "ι finite",
+      "m : ι → ℤ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/ThickenedCross/Tip.lean (inside, vertical, tip, vertSide, Fits), Margin.lean (Margins, Matching, Margins.fits), SlotDefs.lean (more, horSide, slot, WDetect), Warp.lean (Warp, scale, weight, merge, bandGraph) and WarpRel.lean (rel, defect, pair_defect, full_defect)"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:8.4",
+      "roadmap:RankTestsAndBlockApproximation §8.1",
+      "roadmap:RankGapsOnThickCrosses §2.9"
+     ],
+     "api": [
+      {
+       "name": "horSide",
+       "role": "slot",
+       "statement": "H_m(E) = t_m(M(E) ∩ inside(m))"
+      },
+      {
+       "name": "wDetect",
+       "role": "detection",
+       "statement": "E is W-detected at (m, w) if ℓ_W·t_m(z) = 0 forces z = 0 on M(E) ∩ inside(m)"
+      },
+      {
+       "name": "pair_defect",
+       "role": "warps",
+       "statement": "for the pair warp R_G is the pair span Π of 10.2"
+      },
+      {
+       "name": "full_defect",
+       "role": "warps",
+       "statement": "for the full warp R_G is the graph span Γ of 10.2 with F = Inf_Q"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two warps",
+       "kind": "compatibility",
+       "statement": "pair warp gives Π, full warp gives Γ"
+      },
+      {
+       "name": "tips",
+       "kind": "computation",
+       "statement": "n = 1, w = 2, m = 1: tip of t^{−1} is 1, tip of t is 0"
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "definition",
+     "name": "Splitting",
+     "statement": "For a twisted bundle E of index ι on D_n: a splitting with pole bound C is a finite τ with matrices A (ι × τ) and B (τ × ι) over 𝒥_n(Mark_d), A·B = 1, columns of A in M(E), rows of B in M(E^∨), all entries of horizontal order ≥ −C. K is a scalar bound on D_n if every jet of x-order ≥ r is y + u with y ∈ M_O of x-order ≥ r and u of horizontal order ≥ −K, and 0 is the only element of M_O of horizontal order ≥ K.",
+     "hypotheses": [
+      "E a twisted bundle of index ι on D_n",
+      "C, K ∈ ℤ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/ThickenedCross/Split.lean (Split, ScalarBounds, DualPair, Interpolates)"
+     },
+     "prerequisites": [
+      "target:8.4"
+     ],
+     "api": [
+      {
+       "name": "Split",
+       "role": "structure",
+       "statement": "the data (τ, A, B) with A·B = 1 and the pole bound"
+      },
+      {
+       "name": "ScalarBounds",
+       "role": "structure",
+       "statement": "the approximation and separation clauses"
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit splits",
+       "kind": "computation",
+       "statement": "the unit bundle splits with pole bound 0, τ a point, A = B = (1)"
+      },
+      {
+       "name": "monotone",
+       "kind": "degenerate",
+       "statement": "a scalar bound K gives every K′ ≥ K"
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "adequate",
+     "statement": "On a panel over a separably closed k: (i) neutral E on D_n has finite h⁰, h¹ with χ = h⁰ − h¹; for n, T, c there is C such that every E bounded by c and E(T) split with pole bound C; scalar bounds exist uniformly on D_n, n ≤ N. (ii) With a splitting of pole bound C and scalar bound K, every jet vector of x-order ≥ r is congruent mod inside(K + C) to an element of M(E) of x-order ≥ r; elements of M(E) of horizontal order ≥ K + C vanish; m in [b, b+1] with 2(b + 1 + K + C) ≤ w gives W-detection. (iii) For neutral E and m fitting (n, w), sections map onto H_m(E) ∩ V_m (injectively under W-detection); under approximation, codim(H_m(E) + V_m) = h¹(E); thinning maps H_m(E) onto H_m(E|_{D_{n′}}). (iv) On a board, Δ_G of the slots of neutral E_j is nh¹ of the graph bundle of the E_j(T) when θ_G(K,C) ≤ b and the merged margin fits.",
+     "hypotheses": [
+      "P a panel (a board in (iv))",
+      "k separably closed",
+      "E neutral",
+      "ι nonempty in (iv)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/ThickenedCross/Adequate.lean (Adequate), AdequateProof.lean (adequate), MerSplit.lean (HasSplit, split_of_factors), ScalarSystem.lean (ScalarSystem, bounds_le), Split.lean (Split.interpolates, Split.separated), Detect.lean (detect_of_separated), Ready.lean (Ready, exists_ready, thin_detect, thin_defect), SlotPP.lean (range_secTip, injective_secTip, slot_defect, map_horSide_cutVec), WarpSplit.lean (Law, split), WarpApprox.lean (span_eq_of_low) and GraphPP.lean (graph_defect); CoherentSheaves/BoundFactor.lean (bound_factor)"
+     },
+     "prerequisites": [
+      "target:0.13",
+      "target:8.4",
+      "target:8.5",
+      "target:9.1",
+      "target:9.2",
+      "roadmap:RankGapsOnThickCrosses §2.3",
+      "roadmap:RankGapsOnThickCrosses §2.6",
+      "roadmap:RankGapsOnThickCrosses §6.3",
+      "roadmap:RankGapsOnThickCrosses §7.1",
+      "roadmap:SchemeAndStackFoundations §2.6"
+     ],
+     "api": [
+      {
+       "name": "adequate",
+       "role": "finiteness",
+       "statement": "finiteness of h⁰, h¹ and uniform splittings"
+      },
+      {
+       "name": "approximate",
+       "role": "approximation",
+       "statement": "congruence modulo inside(K + C)"
+      },
+      {
+       "name": "detect_of_separated",
+       "role": "detection",
+       "statement": "W-detection from 2(b + 1 + K + C) ≤ w"
+      },
+      {
+       "name": "slot_sections",
+       "role": "slot identity",
+       "statement": "sections ↔ H_m(E) ∩ V_m"
+      },
+      {
+       "name": "slot_defect",
+       "role": "slot identity",
+       "statement": "dim ℬ^ι/(H_m(E) + V_m) = h¹(E)"
+      },
+      {
+       "name": "graph_defect",
+       "role": "graph identity",
+       "statement": "Δ_G = nh¹ of the graph bundle"
+      }
+     ],
+     "tests": [
+      {
+       "name": "width needed",
+       "kind": "necessity",
+       "statement": "D_1, E = L_H, m = b = 0, w = 1: the axis a_W has expansion α_W ∈ M(E) ∩ inside(0) with tip 1 on side Y and 0 on side W, killed by ℓ_W, so E is not W-detected; K ≥ 1 (1 ∈ M_O) and C ≥ 0 (A·B = 1) give 2(b + 1 + K + C) ≥ 4 > 1"
+      },
+      {
+       "name": "tip kills a section",
+       "kind": "counterexample",
+       "statement": "D_2, E = L_H, m = 0, w = 1 (0 + 2 > 1): the section x has tip π_1(x) = 0 and E is not W-detected at (0, 1); on D_1 with E = L_{H²}, m = 0 fits (1, 1) and the section yw still has tip π_1(t(1 − t)) = 0, so injectivity comes from W-detection"
+      },
+      {
+       "name": "fitting gives verticality",
+       "kind": "necessity",
+       "statement": "if m fits (n, w), a vector of inside(m) with tip 0 has horizontal order ≥ n, hence vertical order ≥ 1; for n = 1, w = 1, m = 2 the jet t^{−1} lies in inside(2) with tip π_1(t) = 0 but is not vertical"
+      }
+     ]
+    },
+    {
+     "id": "9.4",
+     "kind": "definition",
+     "name": "digits",
+     "statement": "For R ≥ 1, c ∈ k^×, finite I and b ∈ ℤ: the digit maps 𝔭 : 𝒥_n^{[R]²×I} → 𝒥_{Rn}^I, 𝔭(z)_i = τ_R((s_c z_{(p,i)})_p), and 𝔰 : ℬ_{Rn,Rw}^I → ℬ_{n,w}^{[R]²×I}, s_c^{−1} after the inverse band tile; the margin μ_b(p,i) = b + c(p); act = β_R ∘ s_c. They satisfy: 𝔭(u z) = β_R(s_c u)𝔭(z) and 𝔰(act(u) x) = u 𝔰(x); 𝔭 preserves verticality and carries inside(μ_b) to inside(Rb); 𝔰 carries tips at margin Rb, width Rw to tips at μ_b, width w, and detects vertical order ≥ Rb; μ_b lies in [b, b+1], and μ_b on [R]² × I matches μ_b on [R]² × {∗} (a bijection ([R]² × {∗}) × I → [R]² × I, α = I in 9.1); 𝔰 commutes with ℓ_W.",
+     "hypotheses": [
+      "R ≥ 1",
+      "c ∈ k^×",
+      "I finite",
+      "b ∈ ℤ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/LaurentJets/Tile.lean (tile, paint_tile), BoundedGerbeExponent/Pack.lean and Veil.lean"
+     },
+     "prerequisites": [
+      "target:8.2",
+      "target:9.1"
+     ],
+     "api": [
+      {
+       "name": "digit_mul",
+       "role": "linearity",
+       "statement": "𝔭(u·z) = β_R(s_c u)·𝔭(z); 𝔰(act(u)·x) = u·𝔰(x)"
+      },
+      {
+       "name": "digit_inside",
+       "role": "margins",
+       "statement": "𝔭(z) ∈ inside(Rb) iff z ∈ inside(μ_b)"
+      },
+      {
+       "name": "chart_tip",
+       "role": "tips",
+       "statement": "𝔰 maps tips at Rb to tips at μ_b"
+      },
+      {
+       "name": "margin_lies",
+       "role": "margins",
+       "statement": "μ_b lies in [b, b + 1], and μ_b on [R]² × I matches μ_b on [R]² × {∗}"
+      }
+     ],
+     "tests": [
+      {
+       "name": "R = 1, c = 1",
+       "kind": "degenerate",
+       "statement": "𝔭 and 𝔰 are identities and μ_b = b"
+      },
+      {
+       "name": "margin shift",
+       "kind": "computation",
+       "statement": "R = 2: μ_b = b + 1 at p = (1,1), b elsewhere"
+      },
+      {
+       "name": "direction of matching",
+       "kind": "negative",
+       "statement": "R = 2, #I = 2: μ_b on [2]² × I (8 entries) is μ_b on [2]² × {∗} (4 entries) repeated over α = I, 4·2 = 8; the reverse would need 8·#α = 4, impossible; for I empty the forward direction holds with α = ∅ and the reverse fails, 0·#α ≠ 4"
+      }
+     ]
+    },
+    {
+     "id": "9.5",
+     "kind": "definition",
+     "name": "scalarSpace",
+     "statement": "On D_h with width w and a ∈ ℤ: 𝔥_a(E) = H_m(E) at the constant margin a; 𝔖_a(L) = {π_w(t^a z) : z ∈ M_L of horizontal order ≥ −a}; row(E, f) = ⊗_j E_{f(j)}; 𝔖⁻_t = 𝔖_a(L_{H^{t−6n²}}), 𝔖⁺_t = 𝔖_a(L_{H^{t+n³}}). Products: 𝔖_a(L)·𝔥_0(E) ⊆ 𝔥_a(E·L), tensor products of 𝔥_0 vectors lie in 𝔥_0, coordinates of 𝔥_a(O^I·L) lie in 𝔖_a(L). Growth: dim 𝔖_a(L·L_{H^g}) ≤ dim 𝔖_a(L) + h g 2d. Words: columns of word_G(f)·x lie in 𝔥_a(row(E,f)(t)) for x ∈ 𝔖⁻_t. Correction: if row(E,f) is correctable at n³ by C, then S = π_w(e_h(C)) is invertible, vertical, and (S·word_G(f))_{ij}·x ∈ 𝔖⁺_t.",
+     "hypotheses": [
+      "P a panel",
+      "k separably closed",
+      "h ≥ 1",
+      "n ≥ 1",
+      "columns of G(z) in 𝔥_0(E_z(6))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/BoundedGerbeExponent/Veil.lean (veil, veil_smul_horiz, horiz_prod, veil_le_twist, finrank_veil) for the scalar spaces and (a)–(c), and BoundedGerbeExponent/Row.lean for words and correction"
+     },
+     "prerequisites": [
+      "target:8.4",
+      "target:9.1",
+      "roadmap:RankTestsAndBlockApproximation §8.2",
+      "roadmap:RankGapsOnThickCrosses §0.6",
+      "roadmap:RankGapsOnThickCrosses §6.4"
+     ],
+     "api": [
+      {
+       "name": "mul_mem",
+       "role": "products",
+       "statement": "products of scalar and horizontal vectors"
+      },
+      {
+       "name": "growth",
+       "role": "dimension",
+       "statement": "dim 𝔖_a(L·L_{H^g}) ≤ dim 𝔖_a(L) + h·g·2d"
+      },
+      {
+       "name": "word_mem",
+       "role": "words",
+       "statement": "word_G(f)·x lies in 𝔥_a(row(E,f)(t))"
+      },
+      {
+       "name": "correct_mem",
+       "role": "correction",
+       "statement": "(S·word_G(f))_{ij}·x ∈ 𝔖⁺_t"
+      }
+     ],
+     "tests": [
+      {
+       "name": "growth allowance",
+       "kind": "computation",
+       "statement": "at g = w the allowance h·w·2d is the whole band; truncating only at the Y marks gives h·g·d (h = 1, d = 4: 4w against 8w), so (b) is coarse, not sharp"
+      },
+      {
+       "name": "six",
+       "kind": "compatibility",
+       "statement": "the twist by 6 matches the frames of 15.2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "The detection interface",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "definition",
+     "name": "Stage",
+     "statement": "For a field k, a commutative k-algebra C and q: q ≥ 2 a power of p = char k; an ideal 𝔞 with 𝔞^q = 0; a k-algebra endomorphism F with F(𝔞) = 0; finitely many twists μ_t ∈ C; finitely many symbols ζ_z ∈ 𝔞^{wt(z)} with 0 < wt(z) < q. 𝔞^{(n)} = (𝔞^n)^ι. A slot S is twist-stable if μ_t·S.H ⊆ S.H⁺ and μ_t·S.V ⊆ S.V.",
+     "hypotheses": [
+      "k a field of characteristic p > 0",
+      "C a commutative k-algebra"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusGraphDetection/Spec.lean (Stage, Stage.fil, TwistsOK) and Test.lean (Pos, Slot, Test)"
+     },
+     "prerequisites": [
+      "roadmap:RankTestsAndBlockApproximation §8.1"
+     ],
+     "api": [
+      {
+       "name": "Stage.fil",
+       "role": "filtration",
+       "statement": "𝔞^{(n)} ⊆ C^ι"
+      },
+      {
+       "name": "TwistsOK",
+       "role": "stability",
+       "statement": "twist-stability of a slot"
+      }
+     ],
+     "tests": [
+      {
+       "name": "a stage",
+       "kind": "computation",
+       "statement": "char 2, C = k[ε]/(ε²), q = 2, 𝔞 = (ε), F(a + bε) = a, μ = 1, ζ = ε"
+      },
+      {
+       "name": "characteristic 0",
+       "kind": "degenerate",
+       "statement": "no stage exists over ℚ"
+      },
+      {
+       "name": "F through C/𝔞",
+       "kind": "computation",
+       "statement": "dim F(C) ≤ dim C/𝔞; F(C) = k in the example"
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "definition",
+     "name": "pairSpan",
+     "statement": "For a stage and slots on ι: pair(x,y)(a,a′) = x_a y_{a′}; Π(S,S′) spanned by pairs from (S.H⁺, S′.H⁺) and from (S.V, S′.V); graph(x)(a) = ∏_i F_i(x_i(a_i)) with F_0 = F, F_i = id otherwise; Γ(S) spanned by graphs from (S_i.H⁺)_i and from (S_i.V)_i.",
+     "hypotheses": [
+      "a stage",
+      "ι finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusGraphDetection/Spec.lean (pair, pairSpan, pairRel, Stage.act, Stage.graph, Stage.graphSpan, Stage.graphRel)"
+     },
+     "prerequisites": [
+      "target:10.1"
+     ],
+     "api": [
+      {
+       "name": "pairSpan",
+       "role": "span",
+       "statement": "Π(S, S′)"
+      },
+      {
+       "name": "graphSpan",
+       "role": "span",
+       "statement": "Γ(S)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "full slots",
+       "kind": "computation",
+       "statement": "S.H⁺ = S′.H⁺ = C^ι gives Π = C^{ι×ι}"
+      },
+      {
+       "name": "graph sees F",
+       "kind": "computation",
+       "statement": "ι a point, S_0.H⁺ = C, others k, V = 0: Γ = k, codimension 1; with F = id codimension 0"
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "definition",
+     "name": "Recovery",
+     "statement": "For a stage, a slot S on ι and vectors v_a (a ∈ σ): a family x_i(β), β : Pos ∖ {i} → σ, passes the pair test if the twisted differences μ_tμ_u(Σ_a pair(x_0(b[i↦a]∖0), v_a) − Σ_a pair(v_a, x_i(b[0↦a]∖i))) lie in Π(S,S), and the graph test if (∏_i F_i μ_{t(i)})·Σ_i sign(i) Σ_β graph(y^{i,β}) ∈ Γ(S,…,S). Recovery(S, v): every family passing both is, modulo S.H + S.V, Σ_z Σ_a c_z(b[i↦a])·ζ_z·v_a for one c : Z × σ^{Pos} → k.",
+     "hypotheses": [
+      "a stage",
+      "S a slot on ι",
+      "σ finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusGraphDetection/Spec.lean (sign, Off, omitAt, Recovery)"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:10.2"
+     ],
+     "api": [
+      {
+       "name": "Recovery",
+       "role": "condition",
+       "statement": "the recovery condition"
+      }
+     ],
+     "tests": [
+      {
+       "name": "σ empty",
+       "kind": "degenerate",
+       "statement": "σ = ∅: no words, exactly one (empty) family, Recovery holds for every S; the span clause of 10.4 still reads (H + 𝔞^{(n)}) ∩ (V + 𝔞^{(n)}) ⊆ 𝔞^{(n)}"
+      },
+      {
+       "name": "real condition",
+       "kind": "counterexample",
+       "statement": "ι a point, H = V = 0, v = 0: every family passes and x_i = 1 is not recovered"
+      }
+     ]
+    },
+    {
+     "id": "10.4",
+     "kind": "definition",
+     "name": "VacuumStructure",
+     "statement": "For a stage and a slot S on ι: a vacuum structure is twist-stability, σ finite and v_a ∈ S.H ∩ S.V with independence mod 𝔞^{(1)}, the span clause (S.H + 𝔞^{(n)}) ∩ (S.V + 𝔞^{(n)}) ⊆ span(v) + 𝔞^{(n)}, the evaluation clause on Σ c_{z,a} ζ_z v_a, and Recovery; its density is #σ/#ι. A family (S_i)_{i∈Pos} is charged if all S_i are twist-stable and some S_{i₀} has (H + 𝔞^{(n)}) ∩ (V + 𝔞^{(n)}) ⊆ 𝔞^{(n)} for 1 ≤ n ≤ q.",
+     "hypotheses": [
+      "a stage",
+      "S a slot on ι"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusGraphDetection/Spec.lean (Vacuum, Vacuum.density, Charged)"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:10.3"
+     ],
+     "api": [
+      {
+       "name": "Vacuum.density",
+       "role": "density",
+       "statement": "#σ/#ι"
+      },
+      {
+       "name": "Charged",
+       "role": "charge",
+       "statement": "the charge condition"
+      }
+     ],
+     "tests": [
+      {
+       "name": "vacuum excludes charge",
+       "kind": "compatibility",
+       "statement": "σ ≠ ∅: (S, …, S) is not charged"
+      },
+      {
+       "name": "density bound",
+       "kind": "computation",
+       "statement": "density ≤ dim C/𝔞"
+      },
+      {
+       "name": "example",
+       "kind": "computation",
+       "statement": "ι a point, H = V = H⁺ = k·1, v = 1 in the stage of 10.1: all clauses hold"
+      }
+     ]
+    },
+    {
+     "id": "10.5",
+     "kind": "definition",
+     "name": "Dominates",
+     "statement": "For a stage and nonempty ι: dim_n(P) = dim(P mod 𝔞^{(n)})/#ι; pd(S,S′) = codim Π(S,S′)/#ι²; gd(S) = codim Γ(S)/#ι^{q+1}. S₀ dominates (S_i) if dim_n(S_i.H) ≤ dim_n(S₀.H), dim_n(S_i.V) ≤ dim_n(S₀.V), pd(S₀,S₀) ≤ pd(S_0,S_i) for i ≠ 0, and gd(S₀,…,S₀) ≤ gd(S).",
+     "hypotheses": [
+      "a stage",
+      "ι, ι₀ nonempty finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusGraphDetection/Spec.lean (Stage.branchDim, pairDefect, Stage.graphDefect, Better)"
+     },
+     "prerequisites": [
+      "target:10.2"
+     ],
+     "api": [
+      {
+       "name": "branchDim",
+       "role": "dimension",
+       "statement": "dim_n"
+      },
+      {
+       "name": "pairDefect",
+       "role": "defect",
+       "statement": "pd"
+      },
+      {
+       "name": "graphDefect",
+       "role": "defect",
+       "statement": "gd"
+      }
+     ],
+     "tests": [
+      {
+       "name": "reflexivity",
+       "kind": "degenerate",
+       "statement": "every slot dominates its constant family"
+      },
+      {
+       "name": "normalisation",
+       "kind": "computation",
+       "statement": "dim_n(C^ι) = dim C/𝔞^n; dim_q(C^ι) = dim C"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "The constraint system and its test",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "definition",
+     "name": "constraintSystem",
+     "statement": "For a stage over finite-dimensional C and finite ι: U = ⊗_{i∈Pos} C^ι with boxes, strips and tails tail(n); bags 𝒟 (multisets of symbols of mass < q) with room(a) = q − mass(a); unknowns W = U^𝒟 with shifts λ_i, u_i = 1 + λ_i, ν_0 = u_0 and ν_i = u_i^{q−1} for i ≠ 0; cross checks (reading (ν_i w)(a), relation strip_i(S_i.H) + strip_j(S_j.V) + tail(room a)), pair checks (twisted w(0), relation the two boxes at 0, j plus the kernel K_j) and full checks (relation G^{−1}(Γ(S))); answers(S), raw(S) = dim W + Σ dim relations, padding(S) = Σ_a dim padH(a) + Σ_a dim padV(a), 𝔱(ι) = Σ_a dim tail(room a).",
+     "hypotheses": [
+      "a stage",
+      "C finite-dimensional",
+      "ι finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusGraphDetection/Tensor.lean (U, word, scale, box, strip), Tail.lean (tail, wordBasis, total), Shift.lean (mass, D, room, W, atBag, factor, lower), Twist.lean (unitShift, undo, twist), Pair.lean (Probe, pairKer, active, pairR, pairScale), Full.lean (fullProj, fullR, fullScale) and System.lean (Check, read, rel, answers, padH, padV, padding, tailDim, raw)"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:10.2",
+      "mathlib:PiTensorProduct"
+     ],
+     "api": [
+      {
+       "name": "answers",
+       "role": "solutions",
+       "statement": "the w whose every reading lies in its relation"
+      },
+      {
+       "name": "raw",
+       "role": "size",
+       "statement": "dim W plus the dimensions of all relations"
+      },
+      {
+       "name": "padding",
+       "role": "size",
+       "statement": "Σ_a dim padH(a) + Σ_a dim padV(a)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "nilpotence",
+       "kind": "computation",
+       "statement": "λ_i^q = 0 and u_i^q = 1 in characteristic p, so ν_i = u_i^{−1} for i ≠ 0, while ν_0 = u_0"
+      },
+      {
+       "name": "position 0 keeps u_0",
+       "kind": "computation",
+       "statement": "k = 𝔽₃, C = k[ε]/(ε³), q = 3, 𝔞 = (ε), F onto constants, one weight-one symbol with ζ = ε, ι a point; w = 1⊗1⊗1⊗1 at the bag {z}, v = λ_0 w = ε⊗1⊗1⊗1 at the bag 0: λ_0 v = 0, ν_0 w = w + v but u_0^{−1} w = u_0² w = w + 2v; at q = 2 they agree; q alone does not separate them: for q = 4, k = 𝔽₂, C = k[ε]/(ε²) with the same twist and symbol, λ_0 ≠ 0 but λ_0² = 0, so u_0² = 1 and ν_0 = u_0 = u_0^{−1}"
+      },
+      {
+       "name": "bags",
+       "kind": "computation",
+       "statement": "q = 3, weights 1, 2: bags ∅, {z₁}, {z₁,z₁}, {z₂} with rooms 3, 2, 1, 1"
+      },
+      {
+       "name": "tails",
+       "kind": "degenerate",
+       "statement": "tail(0) = U and tail(room a) ⊆ tail(1)"
+      }
+     ]
+    },
+    {
+     "id": "11.2",
+     "kind": "theorem",
+     "name": "exists_test_rank_eq",
+     "statement": "For every stage over a finite-dimensional C there is one detector test T such that rank_T(S) + dim answers(S) = raw(S) + padding(S) for every finite ι and every family S of slots on ι.",
+     "hypotheses": [
+      "a stage",
+      "C finite-dimensional"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusGraphDetection/Realize.lean (feasible, plugAll, Realization.valid, decompose, Realization.finite_columns, realize), System.lean (generated_rel, read_plug, systemTest), Pair.lean (pairR_generated) and Full.lean (fullR_generated)"
+     },
+     "prerequisites": [
+      "target:10.2",
+      "target:11.1",
+      "roadmap:RankTestsAndBlockApproximation §8.1",
+      "mathlib:PiTensorProduct",
+      "mathlib:Basis.piTensorProduct",
+      "mathlib:LinearMap.finrank_range_add_finrank_ker",
+      "mathlib:Submodule.finrank_sup_add_finrank_inf_eq"
+     ],
+     "api": [
+      {
+       "name": "realize",
+       "role": "realisation",
+       "statement": "the checks are realised by tagged columns of one test"
+      },
+      {
+       "name": "systemTest",
+       "role": "test",
+       "statement": "the test depends on the stage only"
+      }
+     ],
+     "tests": [
+      {
+       "name": "toy identity",
+       "kind": "computation",
+       "statement": "toy stage: raw = 10, padding 2 and 1, answers 1: ranks 11 and 10"
+      },
+      {
+       "name": "rank formula",
+       "kind": "compatibility",
+       "statement": "f the identity on one copy of U and R = 0 gives dim U"
+      },
+      {
+       "name": "one test",
+       "kind": "compatibility",
+       "statement": "T is independent of ι and S"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "12",
+   "title": "Charged and vacuum bounds and the detection law",
+   "targets": [
+    {
+     "id": "12.1",
+     "kind": "theorem",
+     "name": "charged_bound",
+     "statement": "(i) If a finite-dimensional M has a finite decreasing filtration (F_n) and subspaces P, Q with (P + F_n) ∩ (Q + F_n) ⊆ (P ∩ Q) + F_n for all n, then some basis of M spans every F_n, P and Q by the basis vectors they contain. (ii) For a charged family S on ι, padding(S) ≤ dim answers(S) + 𝔱(ι).",
+     "hypotheses": [
+      "M finite-dimensional",
+      "F_0 = M ⊇ … ⊇ F_N = 0",
+      "S charged (ii)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusGraphDetection/Adapt.lean (Rich, constraints, rich_pair), Tail.lean (coord_tail) and Charged.lean (vert_feasible, hor_feasible, charged_meet, charged_tail, charged_bound); Twist.lean (pair_twist, full_twist)"
+     },
+     "prerequisites": [
+      "target:10.4",
+      "target:11.1",
+      "mathlib:Submodule.finrank_sup_add_finrank_inf_eq"
+     ],
+     "api": [
+      {
+       "name": "exists_adapted_basis",
+       "role": "linear algebra",
+       "statement": "the adapted basis of (i)"
+      },
+      {
+       "name": "charged_bound",
+       "role": "bound",
+       "statement": "padding ≤ answers + 𝔱"
+      }
+     ],
+     "tests": [
+      {
+       "name": "equality",
+       "kind": "computation",
+       "statement": "charged toy family: padding 1 = answers 1 + 𝔱 0"
+      },
+      {
+       "name": "charge needed",
+       "kind": "necessity",
+       "statement": "toy vacuum: padding 2 > 1 = answers + 𝔱"
+      },
+      {
+       "name": "hypothesis of (i)",
+       "kind": "necessity",
+       "statement": "M = k², F_1 = k(1,1), P = k(1,0), Q = k(0,1): no adapted basis"
+      }
+     ]
+    },
+    {
+     "id": "12.2",
+     "kind": "theorem",
+     "name": "vacuum_bound",
+     "statement": "If a slot S₀ on ι₀ has a vacuum structure with σ ≠ ∅, then dim answers(S₀,…,S₀) + 𝔱(ι₀) + #σ^{q+1} ≤ padding(S₀,…,S₀).",
+     "hypotheses": [
+      "a stage over finite-dimensional C",
+      "a vacuum structure with σ nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusGraphDetection/VacBasis.lean (VacBasis), VacCode.lean (keep, mark, Hidden, count, bound_of_invisible), VacTop.lean, VacPropagate.lean and VacBase.lean (Hidden.zero)"
+     },
+     "prerequisites": [
+      "target:10.3",
+      "target:10.4",
+      "target:11.1",
+      "target:12.1"
+     ],
+     "api": [
+      {
+       "name": "vacuum_bound",
+       "role": "bound",
+       "statement": "answers + 𝔱 + #σ^{q+1} ≤ padding"
+      }
+     ],
+     "tests": [
+      {
+       "name": "toy vacuum",
+       "kind": "computation",
+       "statement": "1 + 0 + 1 ≤ 2 with equality"
+      },
+      {
+       "name": "σ nonempty",
+       "kind": "necessity",
+       "statement": "σ ≠ ∅ is used to read a leading word as a slice through a word u : Pos → σ; with σ = ∅ the span clause keeps content (C = k, 𝔞 = 0, H = V = k: k ⊆ 0 fails)"
+      }
+     ]
+    },
+    {
+     "id": "12.3",
+     "kind": "theorem",
+     "name": "raw_le_of_dominates",
+     "statement": "If S₀ on ι₀ dominates S on ι, with ι, ι₀ nonempty, then (raw(S) + 𝔱(ι))/#ι^{q+1} ≤ (raw(S₀,…,S₀) + 𝔱(ι₀))/#ι₀^{q+1}.",
+     "hypotheses": [
+      "a stage over finite-dimensional C",
+      "ι, ι₀ nonempty",
+      "S₀ dominates S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusGraphDetection/Price.lean, Match.lean, PairSize.lean, Full.lean (ratio_fullR) and Gap.lean (baseline_le)"
+     },
+     "prerequisites": [
+      "target:10.5",
+      "target:11.1",
+      "target:11.2",
+      "target:12.1",
+      "mathlib:Finset.all_card_le_biUnion_card_iff_exists_injective"
+     ],
+     "api": [
+      {
+       "name": "cross_le",
+       "role": "cross checks",
+       "statement": "price matching by Hall's theorem"
+      },
+      {
+       "name": "pair_ratio",
+       "role": "pair checks",
+       "statement": "codim/#ι^{q+1} = pd·(dim C/𝔞)^{q−1}"
+      },
+      {
+       "name": "full_ratio",
+       "role": "full checks",
+       "statement": "normalised codimension is gd"
+      }
+     ],
+     "tests": [
+      {
+       "name": "toy",
+       "kind": "computation",
+       "statement": "both sides 10"
+      },
+      {
+       "name": "prices",
+       "kind": "computation",
+       "statement": "C = k[ε]/(ε²), H = k·1: 2 letters of price ≥ 1, 1 of price ≥ 2"
+      }
+     ]
+    },
+    {
+     "id": "12.4",
+     "kind": "theorem",
+     "name": "detectionLaw",
+     "statement": "For every field k, finite-dimensional commutative k-algebra C, q and stage there is one detector test T such that for all nonempty finite ι₀, ι, every slot S₀ on ι₀ with a vacuum structure of density ρ > 0 and every charged family S on ι dominated by S₀: score_T(S) + ρ^{q+1} ≤ score_T(S₀,…,S₀).",
+     "hypotheses": [
+      "a stage over finite-dimensional C",
+      "ρ > 0",
+      "S charged and dominated by S₀"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusGraphDetection/Spec.lean (UniformGap, DetectionLaw) and Law.lean (uniform_gap)"
+     },
+     "prerequisites": [
+      "target:10.4",
+      "target:10.5",
+      "target:11.2",
+      "target:12.1",
+      "target:12.2",
+      "target:12.3",
+      "roadmap:RankTestsAndBlockApproximation §8.1"
+     ],
+     "api": [
+      {
+       "name": "uniform_gap",
+       "role": "gap",
+       "statement": "the score inequality for one test"
+      }
+     ],
+     "tests": [
+      {
+       "name": "toy",
+       "kind": "computation",
+       "statement": "10 + 1 ≤ 11 with equality"
+      },
+      {
+       "name": "hypotheses used",
+       "kind": "necessity",
+       "statement": "charge, vacuum, domination and ρ > 0 each enter one bound"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "13",
+   "title": "Symbols and recovery on a board",
+   "targets": [
+    {
+     "id": "13.1",
+     "kind": "definition",
+     "name": "Symbols",
+     "statement": "For a board of degree d and scale q over a separably closed k and A ≥ 1: N_n = M_O + 𝒱; symbols for A are jets ζ_z ∈ 𝒥_{qA} of horizontal order ≥ 0 and x-order ≥ wt(z)·A, 0 < wt(z) < q, independent modulo N_{rA} in weights < r and spanning the jets that vanish in N_A modulo N_{qA}; the stage s(T, w) over ℬ_{qA,w}(Mark_d) with 𝔞 = (e^A), F = Inf_Q, twists π_w(x^T), π_w(α_Y^T), 1, and symbols π_w(ζ_z).",
+     "hypotheses": [
+      "a board over a separably closed k",
+      "A ≥ 1",
+      "T, w ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/ThickenedCross/Symbols.lean (Panel.zeroLine, Symbols, Symbols.stage), StageJ.lean (stageJ, mem_stageJ_pow, stageJ_pow, kills_stageJ) and Coeff.lean (mu)"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:8.4",
+      "target:8.5",
+      "target:10.1",
+      "roadmap:RankGapsOnThickCrosses §1.3"
+     ],
+     "api": [
+      {
+       "name": "Symbols.stage",
+       "role": "stage",
+       "statement": "s(T, w) is a stage"
+      },
+      {
+       "name": "zeroLine",
+       "role": "kernel",
+       "statement": "N_n is the set of jets with vanishing class in H¹(D_n, O)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "is a stage",
+       "kind": "compatibility",
+       "statement": "q a power of p, 𝔞^q = (e^{qA}) = 0, Inf_Q(e^A) = 0"
+      },
+      {
+       "name": "basis",
+       "kind": "compatibility",
+       "statement": "symbols are a basis of ker(H¹(D_{qA},O) → H¹(D_A,O)) adapted to the chain"
+      }
+     ]
+    },
+    {
+     "id": "13.2",
+     "kind": "theorem",
+     "name": "recoveryLaw",
+     "statement": "On a board over a separably closed k: (i) symbols for A exist for all large A; (ii) given symbols, T, w, a neutral E of index ι on D_{qA} that is evaluation-good with data (A, T), a basis (b_a) of its sections and a margin m such that m and the merged pair and full margins fit (qA, w), the vectors v_a = t_m(e_{qA}(b_a)) satisfy the evaluation clause of 10.4 and Recovery for σ_{T,m,w}(E) in the stage s(T, w).",
+     "hypotheses": [
+      "a board over a separably closed k",
+      "E neutral and evaluation-good",
+      "margins fit (qA, w)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/ThickenedCross/SymbolExists.lean (symbols_of_scalar), SymbolBasis.lean (WeightedBasis, exists_weighted_reps) and ScalarSystem.lean (approximate); EvaluationRecovery/Results.lean (Detection.Recovers, RecoveryLaw), Eval.lean (EvalGood), Readers.lean (Readers), Two.lean, Last.lean, Koszul.lean, Links.lean, Independent.lean and GraphRelations.lean"
+     },
+     "prerequisites": [
+      "target:8.3",
+      "target:8.4",
+      "target:8.5",
+      "target:9.1",
+      "target:9.3",
+      "target:10.3",
+      "target:10.4",
+      "target:13.1",
+      "roadmap:RankGapsOnThickCrosses §0.6",
+      "roadmap:RankGapsOnThickCrosses §1.3",
+      "roadmap:RankGapsOnThickCrosses §6.3"
+     ],
+     "api": [
+      {
+       "name": "symbols_exist",
+       "role": "existence",
+       "statement": "symbols for all large A"
+      },
+      {
+       "name": "recovers",
+       "role": "recovery",
+       "statement": "the recovery law"
+      }
+     ],
+     "tests": [
+      {
+       "name": "large A",
+       "kind": "necessity",
+       "statement": "layers below 2K₀ give negative horizontal order"
+      },
+      {
+       "name": "q = 0 in k",
+       "kind": "necessity",
+       "statement": "the Frobenius test cancels q equal terms"
+      },
+      {
+       "name": "fitting",
+       "kind": "necessity",
+       "statement": "fitting of the merged margins makes a tip 0 force a vertical jet, so tip relations of the pair and graph tests read as jet relations modulo M + 𝒱; truncation is multiplicative at every margin ≥ 0 without it"
+      },
+      {
+       "name": "rigidity twists",
+       "kind": "necessity",
+       "statement": "glueing at U = 3T uses rigidity of scalar sections at 2U, 3U, 4U (6, 9, 12 at T = 1), detection at U and 2U: the first clause of evaluation-goodness, m ≤ 4 (RankGapsOnThickCrosses §6.3)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "14",
+   "title": "The geometric gap and the score gap on a board",
+   "targets": [
+    {
+     "id": "14.1",
+     "kind": "theorem",
+     "name": "geometricGapLaw",
+     "statement": "On a board over a separably closed k there is A₀ such that for A ≥ A₀, T ∈ ℕ and c ∈ ℤ there are b, w with 0 < b, b + 1 + qA ≤ w and a detector test over ℬ_{qA,w}(Mark_d) such that: every E on D_{qA} bounded by c and E(T) are W-detected at margins in [b, b+1]; and for ρ > 0, finite ι₀ and nonempty ι, margins m₀ in [b, b+1] and m matching m₀, every vacuum V of index ι₀ that is a vacuum base with data (A, c, ρ) and evaluation-good with data (A, T), and every family (E_i)_{i∈Pos q} that is charged data with bound c and ahead of V with twist T: score((σ_{T,m,w}(E_i))_i) + ρ^{q+1} ≤ score(σ_{T,m₀,w}(V), …).",
+     "hypotheses": [
+      "a board over a separably closed k",
+      "A ≥ A₀",
+      "ρ > 0",
+      "ι nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/ThickenedCross/GapSpec.lean (GeometricGap, GeometricGapLaw), Parameters.lean (Enough, exists_pos, fits, fits_merge), StageSlots.lean (Symbols.twists, charged, v_mem, v_ind, v_span), Better.lean (Symbols.branchDim_vert, branch_hor, better) and GapInternal.lean (Ready.vacuum, geometric_gap)"
+     },
+     "prerequisites": [
+      "target:8.4",
+      "target:9.1",
+      "target:9.3",
+      "target:10.4",
+      "target:10.5",
+      "target:12.4",
+      "target:13.1",
+      "target:13.2",
+      "roadmap:RankGapsOnThickCrosses §2.9",
+      "roadmap:RankGapsOnThickCrosses §6.3",
+      "roadmap:RankGapsOnThickCrosses §7.1"
+     ],
+     "api": [
+      {
+       "name": "detect",
+       "role": "detection",
+       "statement": "W-detection for bounded bundles"
+      },
+      {
+       "name": "gap",
+       "role": "gap",
+       "statement": "the geometric gap"
+      }
+     ],
+     "tests": [
+      {
+       "name": "full warp balances",
+       "kind": "computation",
+       "statement": "Σ scale·sign = q − q = 0"
+      },
+      {
+       "name": "ρ only",
+       "kind": "compatibility",
+       "statement": "only ρ ≤ nh⁰(V) is used"
+      },
+      {
+       "name": "vacuum separate",
+       "kind": "compatibility",
+       "statement": "the pair clause compares V(T) ⊗ V(T) with E_0(T) ⊗ E_i(T)"
+      }
+     ]
+    },
+    {
+     "id": "14.2",
+     "kind": "definition",
+     "name": "RoundGap",
+     "statement": "On a board over an algebraically closed k of characteristic p: a vacuum push is a push along U_{qA} of the trivial bundle twisted by H^{w_c + n³}; the row gap on J holds if rows of weight sum 0 are correctable at n³ and, at every x where the level is bad, pushes of rows with sums x at 0 and −x elsewhere score at least δ below vacuum pushes; the round gap holds if vacuum pushes are W-detected and, for every level and family (G_z) on X, for all large e the row gap holds on every J of n² elements for pushes along the absolute p^e-Frobenius.",
+     "hypotheses": [
+      "k algebraically closed of characteristic p",
+      "U a tilt over k",
+      "δ ∈ ℝ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/UniformRankGap/Master.lean (Pushed, row, Correctable, VacPush, RowGap, RoundGap)"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.5",
+      "roadmap:RankGapsOnThickCrosses §0.8",
+      "roadmap:RankGapsOnThickCrosses §1.3",
+      "roadmap:RankGapsOnThickCrosses §2.8",
+      "roadmap:RankGapsOnThickCrosses §6.4",
+      "roadmap:RankTestsAndBlockApproximation §8.1"
+     ],
+     "api": [
+      {
+       "name": "RowGap",
+       "role": "condition",
+       "statement": "the row gap"
+      },
+      {
+       "name": "RoundGap",
+       "role": "condition",
+       "statement": "the round gap"
+      }
+     ],
+     "tests": [
+      {
+       "name": "pushes exist",
+       "kind": "compatibility",
+       "statement": "calm G_z restrict to neutral bundles; the Frobenius has rank p^{2e}"
+      },
+      {
+       "name": "weights",
+       "kind": "computation",
+       "statement": "q = 2, x = 1: row sums 1, −1, −1, each row of n² letters"
+      }
+     ]
+    },
+    {
+     "id": "14.3",
+     "kind": "theorem",
+     "name": "scoreGap",
+     "statement": "For every algebraically closed k of prime characteristic and every board over k there are A, T, b, w > 0 with b + 1 + qA ≤ w, a detector test and δ > 0 such that for all large n there are R with n^40 ≤ R ≤ n^41, a tilt U of scale R over k and w_c for which the round gap holds; (A, T, b, w, test, δ) do not depend on n.",
+     "hypotheses": [
+      "k algebraically closed of prime characteristic",
+      "a board over k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/UniformRankGap/Master.lean (MasterGap) and Gap.lean; Supply.lean, Shadow.lean, Barrier.lean, Correct.lean, Motion.lean, MotionCompare.lean, Level.lean and Shift.lean"
+     },
+     "prerequisites": [
+      "target:14.1",
+      "target:14.2",
+      "roadmap:RankGapsOnThickCrosses §0.2",
+      "roadmap:RankGapsOnThickCrosses §2.8",
+      "roadmap:RankGapsOnThickCrosses §2.9",
+      "roadmap:RankGapsOnThickCrosses §3.1",
+      "roadmap:RankGapsOnThickCrosses §3.3",
+      "roadmap:RankGapsOnThickCrosses §4.1",
+      "roadmap:RankGapsOnThickCrosses §4.2",
+      "roadmap:RankGapsOnThickCrosses §5.2",
+      "roadmap:RankGapsOnThickCrosses §6.2",
+      "roadmap:RankGapsOnThickCrosses §6.3",
+      "roadmap:RankGapsOnThickCrosses §6.4",
+      "roadmap:RankGapsOnThickCrosses §7.2"
+     ],
+     "api": [
+      {
+       "name": "masterGap",
+       "role": "gap",
+       "statement": "the uniform round gap"
+      }
+     ],
+     "tests": [
+      {
+       "name": "scale exists",
+       "kind": "computation",
+       "statement": "a power of q lies in [n^40, n^41] for n ≥ q"
+      },
+      {
+       "name": "k infinite",
+       "kind": "necessity",
+       "statement": "correction needs k infinite"
+      },
+      {
+       "name": "uniformity",
+       "kind": "compatibility",
+       "statement": "the test and δ precede n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "15",
+   "title": "Frobenius pushes, frames and bounded exponent",
+   "targets": [
+    {
+     "id": "15.1",
+     "kind": "theorem",
+     "name": "pushLaw",
+     "statement": "For f : X → Y finite flat of rank #D at every point, Y nonempty: (i) a basis along f indexed by D exists (v ↦ Σ_d b_d f^*(v_d) is a bijection C⁰(Y)^D → C⁰(X)); (ii) for every basis b and neutral E of index I on X there is a push F of index D × I such that, for every line bundle L on Y with stalk generators e and every v, v is a section of F·L_e iff (Σ_d b_d f^*(v(d,i)))_i is a section of E·L_{f^*e}.",
+     "hypotheses": [
+      "f finite and flat of constant rank #D",
+      "Y nonempty",
+      "E neutral"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/BoundedGerbeExponent/PushLaw.lean (IsBase, PushLaw), PushLawProof.lean, Gerbes/Push.lean and Gerbes/SheafPush.lean"
+     },
+     "prerequisites": [
+      "roadmap:RankGapsOnThickCrosses §0.2",
+      "roadmap:RankGapsOnThickCrosses §2.1",
+      "roadmap:RankGapsOnThickCrosses §2.2",
+      "roadmap:RankGapsOnThickCrosses §2.3",
+      "roadmap:RankGapsOnThickCrosses §2.5",
+      "mathlib:Module.free_of_flat_of_isLocalRing"
+     ],
+     "api": [
+      {
+       "name": "exists_base",
+       "role": "existence",
+       "statement": "a basis along f"
+      },
+      {
+       "name": "pushLaw",
+       "role": "push",
+       "statement": "the push F and the section criterion"
+      }
+     ],
+     "tests": [
+      {
+       "name": "flatness",
+       "kind": "necessity",
+       "statement": "Spec k → Spec k[ε]/(ε²) has no basis along it"
+      },
+      {
+       "name": "Frobenius",
+       "kind": "computation",
+       "statement": "absolute Frobenius of 𝔸² over a perfect field of characteristic p: x^a y^b, a, b < p, a basis of rank p²"
+      },
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "f = id, D a point, b = 1: F = E"
+      }
+     ]
+    },
+    {
+     "id": "15.2",
+     "kind": "definition",
+     "name": "Compressed",
+     "statement": "For a panel of degree d over k: letter positions Λ_{d,h,l} = [d] × [h] × [l], letters T with Tr_i(T) = Σ x^a y^b T(i,a,b); frames of E at the Y and W marks (matrices with columns sections of E(h + 6), invertible at the marks of that side); E framed by T. For k of characteristic p > 0 with [k : k^p] finite and π smooth: the absolute p^e-Frobenius F_e : D_{hp^e} → D_h is finite and flat of rank ρ_e = p^{2e}·[k : k^p]^e (p^{2e} for k perfect); G calm of index [r] is hit by (h, N, C, σ, e) if, for every finite M with #M = r·ρ_e (such pushes exist), every push of G|_{D_{hp^e}} along F_e of index M is framed by letters whose σ-image is approximable over the repertoire C with error 1/N; a family is compressed of degree c if for all h, l ≥ d(h + 6), N there are infinitely many e with one σ and one repertoire of size ≤ (h + l + N)^c hitting all; admissible families for a level are compressed families with G_i of charge g^i. For [k : k^p] infinite the absolute Frobenius is not finite and hits are not defined.",
+     "hypotheses": [
+      "P a panel over k",
+      "characteristic p > 0, [k : k^p] finite and π smooth for hits",
+      "G calm"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/JetCompression/Frame.lean (Letters, transition, Frame, Transition, Framed), JetCompression/Spec.lean (HitsCarrier, Compressed) and HermitianEndpoint/Frob.lean (frobD), which take #M = r·p^{2e}; the Frobenius rank for [k : k^p] finite is derived in the route"
+     },
+     "prerequisites": [
+      "target:15.1",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "roadmap:RankGapsOnThickCrosses §0.8",
+      "roadmap:RankGapsOnThickCrosses §2.3",
+      "roadmap:RankGapsOnThickCrosses §2.8",
+      "roadmap:RankTestsAndBlockApproximation §1.1",
+      "roadmap:RankTestsAndBlockApproximation §1.3",
+      "roadmap:SchemeAndStackFoundations §0.29"
+     ],
+     "api": [
+      {
+       "name": "Framed",
+       "role": "frames",
+       "statement": "framing by letters"
+      },
+      {
+       "name": "HitsCarrier",
+       "role": "hits",
+       "statement": "hits"
+      },
+      {
+       "name": "Compressed",
+       "role": "compression",
+       "statement": "compressed families"
+      }
+     ],
+     "tests": [
+      {
+       "name": "counting letters",
+       "kind": "computation",
+       "statement": "dhl positions; h(h+1)/2 killed per i"
+      },
+      {
+       "name": "size of M",
+       "kind": "computation",
+       "statement": "k perfect: ρ_e = p^{2e}; k = K(s), K perfect of characteristic 2: [k : k²] = 2, ρ_1 = 8 (fibre basis s^a u^b v^c), so a hit at e = 1 examines pushes of index size 8r; with 4r = r·p^{2e} instead no push has that size and every calm family would be compressed of degree 0"
+      },
+      {
+       "name": "calmness",
+       "kind": "necessity",
+       "statement": "pushes need neutral restrictions"
+      }
+     ]
+    },
+    {
+     "id": "15.3",
+     "kind": "theorem",
+     "name": "boundedExponent",
+     "statement": "A board over a field k of prime characteristic p with [k : k^p] finite has bounded exponent if for every c there is κ such that for every level L, every r ≥ 1 and every admissible family for (L, c, r), L is not bad at some x ≠ 0 with |x| ≤ κ. (i) Over an algebraically closed k of prime characteristic where the recipe exclusion holds, every board has bounded exponent with κ = 2^n; (ii) every board over every algebraically closed field of prime characteristic has bounded exponent.",
+     "hypotheses": [
+      "k algebraically closed of prime characteristic",
+      "the recipe exclusion over k in (i)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/BoundedGerbeExponent/Exponent.lean (Synthesis.BoundedExponent) and UniformBound.lean (boundedExponent)"
+     },
+     "prerequisites": [
+      "target:14.3",
+      "target:15.2",
+      "target:15.9",
+      "target:15.10",
+      "roadmap:RankGapsOnThickCrosses §2.8",
+      "roadmap:RankTestsAndBlockApproximation §4.1",
+      "roadmap:RankTestsAndBlockApproximation §6.2",
+      "roadmap:RankTestsAndBlockApproximation §8.7",
+      "roadmap:PlanarPricesInPositiveCharacteristic §6.4"
+     ],
+     "api": [
+      {
+       "name": "boundedExponent",
+       "role": "definition",
+       "statement": "bounded exponent"
+      },
+      {
+       "name": "boundedExponent_of_recipe",
+       "role": "theorem",
+       "statement": "(i)"
+      },
+      {
+       "name": "boundedExponent_algClosed",
+       "role": "theorem",
+       "statement": "(ii)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "hypothesis dropped",
+       "kind": "compatibility",
+       "statement": "g|_{D_m} = 1 holds for a level"
+      },
+      {
+       "name": "uniformity",
+       "kind": "degenerate",
+       "statement": "N = 1: the level (1,1,1) is bad nowhere"
+      },
+      {
+       "name": "order of quantifiers",
+       "kind": "compatibility",
+       "statement": "the detector exclusion is applied once"
+      }
+     ]
+    },
+    {
+     "id": "15.4",
+     "kind": "theorem",
+     "name": "exists_digitBasis",
+     "statement": "For a tilt U of scale R over k with constant c_U on a board over an algebraically closed k and n ≥ 1, there is a basis b along U_n : D_{Rn} → D_n indexed by [R]² with e_{Rn}(Σ_p b_p U_n^*(v_p)) = τ_R((s_{c_U}(e_n(v_p)))_p).",
+     "hypotheses": [
+      "k algebraically closed",
+      "U a tilt over k",
+      "n ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/BoundedGerbeExponent/DigitBasis.lean"
+     },
+     "prerequisites": [
+      "target:8.2",
+      "target:8.3",
+      "target:8.4",
+      "target:15.1",
+      "roadmap:RankGapsOnThickCrosses §1.3"
+     ],
+     "api": [
+      {
+       "name": "digitBasis",
+       "role": "basis",
+       "statement": "the digit basis and its expansion identity"
+      }
+     ],
+     "tests": [
+      {
+       "name": "R = 1",
+       "kind": "degenerate",
+       "statement": "U = id, b = 1"
+      },
+      {
+       "name": "constant",
+       "kind": "compatibility",
+       "statement": "Frobenius tilt c_U = 1 gives the library's form"
+      }
+     ]
+    },
+    {
+     "id": "15.5",
+     "kind": "theorem",
+     "name": "exists_transfer",
+     "statement": "With the digits of type (R, c_U): F of index [R]² × I on D_n is stitched to E on D_{Rn} if 𝔰(x) ∈ H_{μ_b}(F) at width w iff x ∈ 𝔥_{Rb}(E) at width Rw; a transfer is a push F with F(T) stitched to E(RT) for every T. (i) Every neutral E has a transfer; (ii) if a transfer is W-detected at (μ_b, w), every x ∈ 𝔥_{Rb}(E) with ℓ_W·x = 0 is 0.",
+     "hypotheses": [
+      "the setting of 15.4",
+      "E neutral"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/BoundedGerbeExponent/Transfer.lean"
+     },
+     "prerequisites": [
+      "target:8.3",
+      "target:8.4",
+      "target:9.1",
+      "target:9.4",
+      "target:9.5",
+      "target:15.1",
+      "target:15.4"
+     ],
+     "api": [
+      {
+       "name": "transfer",
+       "role": "existence",
+       "statement": "transfers exist"
+      },
+      {
+       "name": "detect_transfer",
+       "role": "detection",
+       "statement": "W-detection transfers"
+      }
+     ],
+     "tests": [
+      {
+       "name": "margins",
+       "kind": "computation",
+       "statement": "R = 2, I nonempty: μ_b is b + 1 on (1,1) and b elsewhere; it matches the digit margin μ_b on [2]² × {∗} (at b = 0 a quarter of the entries are 1 on both), not the constant margin b; for I empty it has no entries and matches every margin, with α = ∅"
+      }
+     ]
+    },
+    {
+     "id": "15.6",
+     "kind": "theorem",
+     "name": "vault_good",
+     "statement": "For a transfer V along U of the trivial bundle twisted by H^{w_c + n³}, the vault over ℬ_{m,w}(Mark_d) with algebra ℬ_{Rm,Rw}, act = β_R ∘ s_{c_U}, chart 𝔰, vac = σ_{T,μ_b,w}(V), N = 𝔖⁻_{w_c}, N⁺ = 𝔖⁻_{w_c+RT} and e = ℓ_W is good at n when V, V(T) are W-detected at (μ_b, w) and 𝔉(d, m, n, R, K): n ≥ 1, R² ≤ n^K, Rm(6n² + n³)·2d·n^20 ≤ R².",
+     "hypotheses": [
+      "the setting of 15.4",
+      "V and V(T) W-detected",
+      "𝔉(d, m, n, R, K)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/BoundedGerbeExponent/Vault.lean"
+     },
+     "prerequisites": [
+      "target:9.4",
+      "target:9.5",
+      "target:15.5",
+      "roadmap:RankTestsAndBlockApproximation §8.2"
+     ],
+     "api": [
+      {
+       "name": "vault_good",
+       "role": "goodness",
+       "statement": "the vault is good at n"
+      }
+     ],
+     "tests": [
+      {
+       "name": "size satisfiable",
+       "kind": "computation",
+       "statement": "R ∈ [n^40, n^41], m, d ≤ n, n ≥ 6: left side ≤ R·n^26 ≤ R²"
+      }
+     ]
+    },
+    {
+     "id": "15.7",
+     "kind": "theorem",
+     "name": "readOut",
+     "statement": "On a panel of degree d over a separably closed k, with ω(i,a,b′) = x^a t^{b′−h} at (Y,i) and 0 elsewhere and Θ_w(T) = ℓ_W·1 + Σ_λ π_w(ω(λ))·T(λ), defined for all letters: if T frames a neutral E of index M on D_h and w + h ≤ l, some F ≅ E has every column of Θ_w(T) in 𝔥_0(F(6)).",
+     "hypotheses": [
+      "P a panel",
+      "k separably closed",
+      "w + h ≤ l",
+      "E neutral framed by T"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/BoundedGerbeExponent/Letters.lean"
+     },
+     "prerequisites": [
+      "target:8.3",
+      "target:8.4",
+      "target:9.5",
+      "target:15.2",
+      "roadmap:RankGapsOnThickCrosses §2.3",
+      "roadmap:RankTestsAndBlockApproximation §8.2"
+     ],
+     "api": [
+      {
+       "name": "readOut",
+       "role": "read-out",
+       "statement": "columns of Θ_w(T) lie in 𝔥_0(F(6))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "low letters",
+       "kind": "compatibility",
+       "statement": "Θ_w is defined for all letters: h = w = 1, a = b′ = 0 gives ω = t^{−1} and π_1(t^{−1}) = 0; the vanishing clause gives the untruncated sum horizontal order ≥ 0"
+      },
+      {
+       "name": "affine reading",
+       "kind": "compatibility",
+       "statement": "u = ℓ_W, v(λ) = π_w(ω(λ))"
+      }
+     ]
+    },
+    {
+     "id": "15.8",
+     "kind": "theorem",
+     "name": "not_bad_of_roundGap",
+     "statement": "On a board over an algebraically closed k, given the round gap, 𝔉(d, qA, n, R, K), no working detector at (δ, K, n, sign) for the test, a level L, neutral E_z with the row gap on n² positions, and matrices G(z) with columns in 𝔥_0(E_z(6)) and ℓ_W G(z) = ℓ_W·1 reading affinely letters light at (K, n): L is not bad at some x ≠ 0 with |x| ≤ 2^n.",
+     "hypotheses": [
+      "k algebraically closed",
+      "the round gap",
+      "𝔉",
+      "no working detector"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/BoundedGerbeExponent/Block.lean"
+     },
+     "prerequisites": [
+      "target:9.4",
+      "target:9.5",
+      "target:14.2",
+      "target:15.5",
+      "target:15.6",
+      "roadmap:RankTestsAndBlockApproximation §1.7",
+      "roadmap:RankTestsAndBlockApproximation §8.2"
+     ],
+     "api": [
+      {
+       "name": "block",
+       "role": "contradiction",
+       "statement": "badness at all small weights gives a working detector"
+      }
+     ],
+     "tests": [
+      {
+       "name": "why 2^n",
+       "kind": "compatibility",
+       "statement": "a working detector asks the gap at every 0 < |d| < 2^n"
+      },
+      {
+       "name": "ℓ_W G = ℓ_W",
+       "kind": "necessity",
+       "statement": "makes e·G(z) + (1 − e) invertible"
+      }
+     ]
+    },
+    {
+     "id": "15.9",
+     "kind": "theorem",
+     "name": "press",
+     "statement": "Under the round gap and no working detector, if 𝔉⁺(d, qA, n, w, R, K, c) holds (𝔉 with d(Rm + 6) ≤ n^50, Rw + Rm ≤ n^50, (Rm + n^50 + n^30)^c ≤ n^K), then for every level L, r ≥ 1 and admissible family for (L, c, r), L is not bad at some x ≠ 0 with |x| ≤ 2^n.",
+     "hypotheses": [
+      "k algebraically closed",
+      "the round gap",
+      "no working detector",
+      "𝔉⁺"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/BoundedGerbeExponent/Press.lean"
+     },
+     "prerequisites": [
+      "target:15.1",
+      "target:15.2",
+      "target:15.7",
+      "target:15.8",
+      "roadmap:RankGapsOnThickCrosses §2.8",
+      "roadmap:RankTestsAndBlockApproximation §1.7"
+     ],
+     "api": [
+      {
+       "name": "press",
+       "role": "contradiction",
+       "statement": "compressed families give light letters"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one e",
+       "kind": "compatibility",
+       "statement": "all large e meets infinitely many e"
+      }
+     ]
+    },
+    {
+     "id": "15.10",
+     "kind": "theorem",
+     "name": "sizeCondition_of_scale",
+     "statement": "For fixed d, m, w, c and every n ≥ max(6, d, m, w, 2d), every R with n^40 ≤ R ≤ n^41 satisfies 𝔉⁺(d, m, n, w, R, K, c) with K = 82 + 52c.",
+     "hypotheses": [
+      "n ≥ max(6, d, m, w, 2d)",
+      "n^40 ≤ R ≤ n^41"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/BoundedGerbeExponent/UniformBound.lean (room, boundedExponent)"
+     },
+     "prerequisites": [
+      "target:15.6",
+      "target:15.9"
+     ],
+     "api": [
+      {
+       "name": "room",
+       "role": "arithmetic",
+       "statement": "the five inequalities of 𝔉⁺"
+      }
+     ],
+     "tests": [
+      {
+       "name": "n = 6, c = 0",
+       "kind": "computation",
+       "statement": "K = 82; m = d = 3, w = 6: 6n² + n³ = 432 ≤ 1296 = n⁴"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "RankGapsOnThickCrosses",
+   "sections": [
+    "Conventions (i)–(iv)",
+    "§0.2",
+    "§0.3",
+    "§0.4",
+    "§0.6",
+    "§0.8",
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.5",
+    "§2.6",
+    "§2.8",
+    "§2.9",
+    "§3.1",
+    "§3.3",
+    "§4.1",
+    "§4.2",
+    "§5.2",
+    "§6.2",
+    "§6.3",
+    "§6.4",
+    "§7.1",
+    "§7.2"
+   ],
+   "what": "flags, panels, tilts and boards; the Godement cochain rings, twisted lines and bundles and direct images of classes; bounds, readiness, compression and motions; levels and warps; regular alphabets; the barrier; the supply, shadows, vacuum bases and evaluation-goodness; correction of rows; charged data, the ahead condition and the slot and graph comparisons; (EB), uniform regularity, divisor sequences and Frobenius on thickenings"
+  },
+  {
+   "roadmap": "RankTestsAndBlockApproximation",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§1.7",
+    "§4.1",
+    "§6.2",
+    "§8.1",
+    "§8.2",
+    "§8.7"
+   ],
+   "what": "tuples, repertoires and approximability; lightness; Euc and the recipe exclusion; slots, detector tests, rank and score; vaults, words, affine reading and working detectors; the detector exclusion §8.7(b)"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "sections": [
+    "§6.4"
+   ],
+   "what": "over every field some price system on ℝ² has Euclidean wires (§6.4(c)); only the existence is used, in 15.3(ii)"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.29",
+    "§2.6",
+    "§2.7"
+   ],
+   "what": "quasi-coherent cohomology (vanishing on affines, finiteness and dimension vanishing on proper schemes); cohomology with supports, the localisation triangle and excision; scheme Frobenius as the home of 0.12"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencilsPartIV",
+   "what": "uses 15.2 (frames, letters, hits, compressed and admissible families, with the caution on calmness) and produces the compressed families that 15.3 takes as input"
+  },
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencilsPartV",
+   "what": "uses 8.3 (the expansion law), 14.3 (the score gap), 15.1 (the push law) and 15.3 (bounded exponent), in the form 15.3(ii) for every algebraically closed field of prime characteristic"
+  }
+ ],
+ "gaps": []
+}
