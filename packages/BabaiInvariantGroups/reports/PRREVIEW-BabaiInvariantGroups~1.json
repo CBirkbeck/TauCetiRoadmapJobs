@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-BabaiInvariantGroups~1",
+  "head": "e8dabbf35f660b8f0514977b4bddf89b3ba93640",
+  "pr": 7623,
+  "folder": "BabaiInvariantGroups",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 only: the scope tests were made (venues of the Abdollahi-Zallaghi papers verified from Crossref, the Zenodo record's metadata read, the README references and the Suggested.lean docstring read); the headline criterion rests only on a Zenodo preprint, no maintainers' decision covers it, so no other step of the review was done.",
+  "text": "20a7ba144b5d8eef",
+  "supplier_gaps": "add"
+ }
+}
