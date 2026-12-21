@@ -258,3 +258,14 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text; the locator is the one OAI26TCD gives (p. 541)"
 cited_for = ["B3"]
+
+[[source]]
+id = "GAB83"
+authors = "Ofer Gabber"
+title = "Sur la torsion dans la cohomologie l-adique d'une variété"
+year = 1983
+locator_scheme = "page"
+locator = "C. R. Acad. Sci. Paris Sér. I Math. 297 (1983), no. 3, 179-182 (the theorem of the note)"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/40618#issuecomment-7922930045"
