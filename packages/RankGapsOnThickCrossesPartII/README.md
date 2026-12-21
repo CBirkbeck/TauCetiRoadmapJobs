@@ -1735,9 +1735,10 @@ Route ((EB) used, through 14.3).
 
 - (i) Fix c. 14.3 gives A, T, b, w, a test and δ. Take n₀ beyond its threshold and beyond
   max(6, d, qA, w, 2d). RankTestsAndBlockApproximation §8.7(b), for C = ℬ_(qA,w)(Mark_d), this
-  test, δ, K₀ = 82 + 52c and n₀, gives n ≥ n₀ at which no working detector exists. Take R, U and
-  w_c of 14.3 at n. 15.10 gives the size conditions, and 15.9 concludes with κ = 2^n, which depends
-  on the board and c only.
+  test, δ, K₀ = 82 + 52c and n₀, gives n ≥ n₀ at which no working detector exists, for any sign
+  and vault; in particular Ω of 15.8 holds for this test, δ, K₀ and n. Take R, U and w_c of 14.3
+  at n. 15.10 gives the size conditions, and 15.9 concludes with κ = 2^n, which depends on the
+  board and c only.
 - (ii) By PlanarPricesInPositiveCharacteristic §6.4(c), some price system on ℝ² over k has
   Euclidean wires, so Euc(k) holds (RankTestsAndBlockApproximation §4.1). k is infinite, so the
   recipe exclusion holds over k (RankTestsAndBlockApproximation §6.2(a)), and (i) applies.
@@ -1905,8 +1906,10 @@ test D over ℬ_(qA,w)(Mark_d), δ, a tilt U over k of scale R and w_c satisfy t
 Suppose:
 
 - 𝔉(d, qA, n, R, K) (15.6);
-- no working detector at (δ, K, n, sign) for D exists (RankTestsAndBlockApproximation §8.2), for
-  any sign, vault on a finite nonempty set, finite nonempty M, finite Λ, G and letters;
+- Ω(D, δ, K, n): for every R′ ≥ 1, no working detector at (δ, K, n, sign) for D exists
+  (RankTestsAndBlockApproximation §8.2), with sign the fixed sign of the Conventions, for any
+  vault over ℬ_(qA,w)(Mark_d) with algebra ℬ_(R′qA,R′w)(Mark_d) and index I = [R′]² × {∗}, finite
+  nonempty M, finite Λ, G and letters;
 - L is a level, M is nonempty and finite, and E_z (z ∈ ℤ) are neutral of index M on D_(RqA), with
   the row gap on a set J of n² elements;
 - G(z) are matrices on M over ℬ_(RqA,Rw)(Mark_d) with columns in 𝔥_0(E_z(6)) and
@@ -1916,8 +1919,9 @@ Suppose:
 Prove: L is not bad at some x ≠ 0 with |x| ≤ 2^n.
 
 Route. Suppose L is bad at every x ≠ 0 with |x| < 2^n. Take a transfer V of the trivial bundle
-twisted by H^(w_c+n³) (15.5), and its vault (15.6). This gives a working detector, against the
-hypothesis:
+twisted by H^(w_c+n³) (15.5), and its vault (15.6), with algebra ℬ_(RqA,Rw)(Mark_d) and index
+[R]² × {∗}. With G, the letters 𝔏 and the fixed sign this gives a working detector, against Ω at
+R′ = R:
 
 - #I = R² ≤ n^K by 𝔉. The vault is good at n by 15.6, with W-detection from the round gap, as V is
   a vacuum push and μ_b lies in [b, b + 1] (9.4(d)).
@@ -1941,18 +1945,23 @@ Route detail: in full.
   vault work.
 - *ℓ_W·G(z) = ℓ_W·1 is used.* It makes e·G(z) + (1 − e) the identity, hence invertible, for every
   z.
+- *The domain of Ω.* Ω fixes the sign and the shape of the vault. At q = 2 it concerns only the
+  sign (1, −1, −1) and index sets of R′² elements (1, 4, 9, …): a vault on 3 elements, or the sign
+  (0, 0, 0), lies outside it. So Ω asks less than the exclusion of RankTestsAndBlockApproximation
+  §8.7(b), which covers every sign and every vault and gives Ω in 15.3. The vault of the route has
+  R′ = R ≥ 1, as a tilt has positive scale, and #I = R², so Ω applies to it.
 
-Locator: OAI26lib, BoundedGerbeExponent/Block.lean.
+Locator: OAI26lib, BoundedGerbeExponent/Block.lean (Closed, blockade).
 *Needs:* 9.4, 9.5, 14.2, 15.5, 15.6; RankTestsAndBlockApproximation §§1.7 and 8.2.
 
 ### 15.9 Pressing
 
 On a board over an algebraically closed k of characteristic p, let n, A ≥ 1, T, b, w, a detector
 test D over ℬ_(qA,w)(Mark_d), δ, a tilt U over k of scale R, w_c ∈ ℕ and K, c ∈ ℕ satisfy the round
-gap (14.2), and let no working detector at (δ, K, n, sign) for D exist, as in 15.8. The *size
-condition* 𝔉⁺(d, m, n, w, R, K, c) is 𝔉(d, m, n, R, K) together with d(Rm + 6) ≤ n^50, Rw + Rm ≤
-n^50 and (Rm + n^50 + n^30)^c ≤ n^K. Prove: if 𝔉⁺(d, qA, n, w, R, K, c) holds, then for every level
-L, every r ≥ 1 and every admissible family for (L, c, r), L is not bad at some x ≠ 0 with |x| ≤ 2^n.
+gap (14.2), and let Ω(D, δ, K, n) of 15.8 hold. The *size condition* 𝔉⁺(d, m, n, w, R, K, c) is
+𝔉(d, m, n, R, K) together with d(Rm + 6) ≤ n^50, Rw + Rm ≤ n^50 and (Rm + n^50 + n^30)^c ≤ n^K.
+Prove: if 𝔉⁺(d, qA, n, w, R, K, c) holds, then for every level L, every r ≥ 1 and every admissible
+family for (L, c, r), L is not bad at some x ≠ 0 with |x| ≤ 2^n.
 
 Route.
 
