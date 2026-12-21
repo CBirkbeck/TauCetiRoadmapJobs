@@ -65,7 +65,7 @@ locator = "Proposition 7.2.1"
 licence_class = "none"
 status = "waived"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/41369#issuecomment-7922928591"
-cited_for = ["2(a)"]
+cited_for = ["2.1"]
 
 [[source]]
 id = "OAI26lib"

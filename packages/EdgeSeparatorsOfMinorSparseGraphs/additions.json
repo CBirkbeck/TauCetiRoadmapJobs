@@ -1,0 +1,11 @@
+{
+  "additions": [
+    {
+      "slug": "deleting-and-contracting-an-edge-of-a-map",
+      "supplier": "PlanarMaps",
+      "layer": "Layer 1: combinatorial maps",
+      "id": "1.8",
+      "title": "Deleting and contracting an edge"
+    }
+  ]
+}
