@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15779 mistakes recorded on the board: 8860 misprints, 4159 errors, 2237 gaps, 523 unparsed bullets.
+15783 mistakes recorded on the board: 8860 misprints, 4160 errors, 2240 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -14728,6 +14728,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Proposition 15.52 and the proof of Theorem 15.46 (notes v2.00, pp. 264–265): the source says "commutative commutative" and writes modules over `k[M]`; it should be one "commutative" and `k[F]`; affects nothing. Found by AdditivePolynomialsAndWoundUnipotentGroups (#26615 at f73e461, 2026-12-07, claude fable).
 - **Misprint** at the proof of Theorem 15.46, printed p. 264: the source says finitely generated modules over `k[M]`; it should be over `k[F]`; affects nothing. Found by AdditivePolynomialsAndWoundUnipotentGroups (#26699 at 921ae36, 2026-12-07, claude fable).
 
+## MIL86
+
+- **Gap** at Proposition 1.15, printed p. 310: the source says the source's argument omits the off-slope kernel and cokernel comparison; it should be include that comparison; affects the proof; corrected in print at MIL88 §8, printed p. 100. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at ad84bdb, 2026-12-21, codex gpt-6-astra).
+
 ## Miller–Sturmfels
 
 - **Misprint** at Proposition 14.22’s proof, p. 285 (Miller–Sturmfels line 12792): the source says the pattern uses i+j<n and the remainder subtracts 1 even from zero entries; it should be use i+j≤n+1 and subtract 1 only where λᵢⱼ>0; otherwise the remainder can contain negative entries; affects the proof. Found by GroebnerGeometry (ERRATA-GroebnerGeometry at 163d43c, 2026-10-24, codex gpt-6-astra).
@@ -14985,6 +14989,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## MOR19
 
+- **Gap** at Corollary 1.5, proof, printed p. 8: the source says the source chooses a smooth pencil in the ample divisor's own linear system; it should be justify this step or pass through an appropriate cover; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at ad84bdb, 2026-12-21, codex gpt-6-astra).
+- **Error** at Corollary 1.5, proof, printed p. 9: the source says one exceptional-divisor coefficient for the blown-up centre; it should be allow an independent coefficient for each connected component; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at ad84bdb, 2026-12-21, codex gpt-6-astra).
 - **Gap** at the proof of Corollary 1.5, printed p. 8: the source says the source starts a pencil in the linear system of an arbitrary smooth ample divisor; it should be justify this step or supply another argument when the linear system has dimension zero; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at d6bf4bd, 2026-12-21, codex gpt-6-astra).
 - **Error** at the proof of Corollary 1.5, printed p. 9: the source says an arbitrary extended line bundle as a pullback times one power of the total exceptional divisor; it should be allow separate exceptional components when the centre is disconnected; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at d6bf4bd, 2026-12-21, codex gpt-6-astra).
 
@@ -15516,6 +15522,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Diagonal/Near.lean, module heading and Diagonal/GrammarSpec.lean, comment on HasCompression: the source says approximation is modulo even integers; it should be modulo multiples of the reading's modulus, 2 or m; affects nothing. Found by PlanarPricesInPositiveCharacteristic (#40638 at e1438fd, 2026-12-21, claude fable).
 - **Error** at JetCompression/Spec.lean (HitsCarrier): the source says a hit examines neutral bundles of index size r·p^{2e} over any field of characteristic p; it should be r·p^{2e}·[k : k^p]^e, since over an imperfect field no push has the smaller size and every hit holds vacuously; affects nothing; (the library uses it over algebraically closed fields). Found by RankGapsOnThickCrossesPartII (#41007 at 219d7b2, 2026-12-21, claude fable).
 - **Gap** at JetCompression/Spec.lean, HitsCarrier: the source says a hit examines neutral bundles of index of size r·(char k^e)² over any field of prime characteristic; it should be r·(p²·[k : k^p])^e, or k perfect; affects a stated result. Found by RankGapsOnThickCrossesPartII (#41415 at febe888, 2026-12-21, claude fable).
+- **Gap** at JetCompression/Spec.lean, HitsCarrier: the source says a hit examines neutral bundles whose index has r·(char k^e)² elements, for every field of prime characteristic; it should be r·(p²·[k : k^p])^e elements, or k perfect; affects a stated result. Found by RankGapsOnThickCrossesPartII (#41415 at d554529, 2026-12-21, claude fable).
 
 ## OAI26RHE
 
