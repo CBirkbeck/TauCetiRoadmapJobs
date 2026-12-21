@@ -1,0 +1,12 @@
+{"additions": [
+  {"slug": "semilinear-systems", "supplier": "PurityForFlatCohomology", "layer": "Layer 5: Perfectoid rings: Dieudonné modules and the key formula", "id": "5.11", "title": "Semilinear systems over a field with finite fixed field"},
+  {"slug": "p-bases-of-local-rings", "supplier": "DerivedDeRhamCohomology", "layer": "Layer 0: André–Quillen criteria and local differential algebra", "id": "0.27", "title": "p-bases of local rings and regularity over a perfect field"},
+  {"slug": "graded-marked-vocabulary", "supplier": "ResolutionInPositiveCharacteristicPartV", "layer": "Layer 1: Weights, marked algebras and centred valuations", "id": "1.2", "title": "Marked algebras and resolving centres"},
+  {"slug": "graded-marked-vocabulary-weights", "supplier": "ResolutionInPositiveCharacteristicPartV", "layer": "Layer 1: Weights, marked algebras and centred valuations", "id": "1.1", "title": "Weights"},
+  {"slug": "graded-marked-vocabulary-centred-valuations", "supplier": "ResolutionInPositiveCharacteristicPartV", "layer": "Layer 1: Weights, marked algebras and centred valuations", "id": "1.3", "title": "Centred valuations and domination"},
+  {"slug": "graded-marked-vocabulary-tilts", "supplier": "ResolutionInPositiveCharacteristicPartV", "layer": "Layer 1: Weights, marked algebras and centred valuations", "id": "1.4", "title": "Tilts"},
+  {"slug": "valuation-family-vocabulary", "supplier": "ResolutionInPositiveCharacteristicPartV", "layer": "Layer 2: Cartier frames, valuation families and ideal values", "id": "2.3", "title": "Valuation families and finite covers"},
+  {"slug": "valuation-family-vocabulary-cartier-frames", "supplier": "ResolutionInPositiveCharacteristicPartV", "layer": "Layer 2: Cartier frames, valuation families and ideal values", "id": "2.1", "title": "Cartier frames"},
+  {"slug": "valuation-family-vocabulary-common-maximum", "supplier": "ResolutionInPositiveCharacteristicPartV", "layer": "Layer 2: Cartier frames, valuation families and ideal values", "id": "2.2", "title": "Common-maximum formulas"},
+  {"slug": "valuation-family-vocabulary-ideal-values", "supplier": "ResolutionInPositiveCharacteristicPartV", "layer": "Layer 2: Cartier frames, valuation families and ideal values", "id": "2.4", "title": "Shared maxima and ideal values"}
+]}
