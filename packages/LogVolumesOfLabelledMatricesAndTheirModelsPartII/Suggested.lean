@@ -65,8 +65,11 @@ Conventions of the formal statements:
   LatticeSystemsAtAPlaceAndIntegralStructures (its 1.3, 2.1, 3.1 and 3.3) are written for the
   lattice system at a place of the realisation: they are that roadmap's companion definitions of
   windows, rays and limit rays at `π^(−s) = Φ(s, 1)` and at the balls of one arity at the depths
-  `n ∈ ℕ`, to which they are equal once unfolded. In an arity `ι` other than arity one, the balls
-  are given as boxes of the balls of arity one.
+  `n ∈ ℕ`. The windows equal its windows after unfolding and the identity of casts
+  `−((−s : ℤ) : ℝ) = s` for `s ∈ ℕ`, as its window applies `π` at the integer `−s`; the limit rays
+  are then its limit rays, and the rays its rays with the equation of sequences read depth by
+  depth. In an arity `ι` other than arity one, the balls are given as boxes of the balls of arity
+  one.
 * Step lattices are given by their convergence (`IsWindowLimit`), never by a chosen limit, and the
   image of a ray under a matrix in the module of rays by the convergence of the depth shifts that
   defines it (`IsLimitRayOf`).
@@ -505,8 +508,9 @@ def depthBall (R : Realisation.{u, v, w} f) (n : ℕ) : R.C.Object Unit :=
 /-- LatticeSystemsAtAPlaceAndIntegralStructures 2.1, for the lattice system at a place of a
 realisation (10.2), in an arity `ι` whose balls are the objects `B n`: the window
 `win_(s,n)(X) = (B_0 ⊓ π^(−s) X) ⊔ B_n`, with `π^(−s) = Φ(s, 1)`. It is the window of the
-companion file of LatticeSystemsAtAPlaceAndIntegralStructures at these `π` and `B`, once
-unfolded. -/
+companion file of LatticeSystemsAtAPlaceAndIntegralStructures at these `π` and `B` after
+unfolding and the identity of casts `−((−s : ℤ) : ℝ) = s`, as that window applies `π` at the
+integer `−s`. -/
 def windowOf (R : Realisation.{u, v, w} f) {ι : Type} [Fintype ι] [DecidableEq ι]
     (B : ℕ → R.C.Object ι) (s n : ℕ) (X : R.C.Object ι) : R.C.Object ι :=
   R.C.relImage 1 (R.C.relPreimage (B 0) 1 (R.Φ (Multiplicative.ofAdd (s : ℝ), 1) ι X)) (B n)
@@ -514,7 +518,7 @@ def windowOf (R : Realisation.{u, v, w} f) {ι : Type} [Fintype ι] [DecidableEq
 /-- LatticeSystemsAtAPlaceAndIntegralStructures 3.1, for the lattice system at a place of a
 realisation, in an arity whose balls are the objects `B n`: a ray is a sequence `X` fixed by every
 depth shift, `win_(s,n)(X_(s+n+l)) = X_n` for all `s, l, n`, as in the companion file of that
-roadmap. -/
+roadmap with its equation of sequences read depth by depth. -/
 def IsRayOf (R : Realisation.{u, v, w} f) {ι : Type} [Fintype ι] [DecidableEq ι]
     (B : ℕ → R.C.Object ι) (X : ℕ → R.C.Object ι) : Prop :=
   ∀ s l n : ℕ, R.windowOf B s n (X (s + n + l)) = X n
@@ -557,7 +561,7 @@ theorem exists_ideal_hasOrderAtLeast (f : ConvexLogVolumeFunction O τ) :
       ∀ e e', I e * I e' ≤ I (e + e') := by
   sorry
 
-/-! ## Layer 11: Lattices of one frame and windows of labels -/
+/-! ## Layer 11: Segments in one frame and windows of labels -/
 
 namespace Realisation
 
