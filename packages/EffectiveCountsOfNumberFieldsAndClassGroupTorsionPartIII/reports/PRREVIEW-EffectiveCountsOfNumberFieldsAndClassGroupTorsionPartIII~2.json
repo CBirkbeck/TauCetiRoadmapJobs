@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII~2",
+  "head": "7024a110be52e5763ad2311301b1628d3e6599c1",
+  "pr": 7648,
+  "folder": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 made independently of the previous round and stopped the review: the test of published mathematics fails for headline 15.1 (size of Tau Ceti's explicit Hermite count; no source, own constants), on which the headline count of 15.2 rests, and maintainers' decision 1 does not cover it. Checked: README and Suggested.lean read in full; Serre's venue from the cover of the cached scan; Kluners' venue from the Crossref record of the DOI; the release named by decision 1 searched (MalleUpperWith present in project 11, no Hermite count of fields); the references of the completed roadmap EffectiveBounds; cited authors against the pull request's author (no match); the pull request carried no scope label and no maintainer's decision on it was found. The worker's automatic checks all passed at this head. Per step 0 no other step was made and no remark is reported.",
+  "text": "bfeb4f2c5a1a9c96",
+  "supplier_gaps": "add"
+ }
+}
