@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariantsPartII~12",
+  "head": "ef89d56ca2ca085804295331b50bf406d6699b87",
+  "pr": 7211,
+  "folder": "QuadraticFormInvariantsPartII",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 1 changed lines since fd86bec: metadata.toml gains core = true (correct for this roadmap); README and Suggested.lean unchanged; the cited NormResidueIsomorphism sections 0.5, 7.3-7.5 unchanged since fd86bec; fingerprint record read for the 65 units of the folder (editorial holds: statements of 3.4, 3.5, 6.3 unchanged, supplier re-homed); dependency check 0 problems, section check 0 findings, automatic checks all passed, Suggested.lean elaborates with 19 sorry warnings only; no seeded-sample target lies in changed text; two small corrections carried in untouched text",
+  "text": "ee8aa83f17f6d2ff",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ef89d56ca2ca085804295331b50bf406d6699b87",
+   "head": "9c3f422f10190aec3138434d67836082ebf91843",
+   "findings": 2,
+   "lines": 39,
+   "folders": [
+    "QuadraticFormInvariantsPartII"
+   ],
+   "corrections": true,
+   "onto": "5e38a36424d65edf18db6345c6ad8dbdb2028baf"
+  }
+ }
+}
