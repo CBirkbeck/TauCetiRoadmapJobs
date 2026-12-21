@@ -224,9 +224,12 @@ one `L` gives `‖t_i(y) − t_i(y′)‖ ≤ L‖y − y′‖` for all `i` on 
 - *Induced maps.* A family `(t_i)` uniform on bounded sets induces a map
   `t : ∏_F E_i → ∏_F E′_i` with `t([x]) = [(t_i(x_i))_i]` (HEI80, Definition 2.2, p. 75, for
   bounded families of operators along ultrafilters), well defined, bounded on the open
-  `R`-ball by the bound `M` for `R` and uniformly continuous there with the modulus `δ` for `R`;
-  Lipschitz with constant `L` there if the family is Lipschitz on bounded sets. The map depends
-  only on the `t_i` for `F`-most `i`.
+  `R`-ball by the bound `M` for `R`, and uniformly continuous there: if `δ` is the family's modulus
+  for `R` and `ε/2`, then `‖t(ξ) − t(ξ′)‖ ≤ ε/2 < ε` for `ξ, ξ′` in that ball with
+  `‖ξ − ξ′‖ < δ`; Lipschitz with constant `L` there if the family is Lipschitz on bounded sets.
+  The map depends only on the `t_i` for `F`-most `i`. Route: representatives with `‖x_i‖ < R` and
+  `‖x′_i‖ < R` at every index (§1.2) have `‖x_i − x′_i‖ < δ` for `F`-most `i` (§1.1), and a
+  `limsup` of numbers below `ε/2` is at most `ε/2`, not below it.
 - *Coordinatewise computation.* Composites of uniform families are uniform and induce the
   composites, the identities induce the identity, and a bounded family of constant maps induces
   the constant map with the class of the constants as value. Addition, negation and the norm are
@@ -241,6 +244,12 @@ one `L` gives `‖t_i(y) − t_i(y′)‖ ≤ L‖y − y′‖` for all `i` on 
   one constant. Along the cofinite filter on `ℕ`, `(1/(i + 1))_i` and `0` have one class while their
   images `(1)_i` and `0` do not: no map is induced.
 - *One bound is needed.* The constant maps `t_i(y) = i` send bounded families to unbounded ones.
+- *The modulus for `ε` is not inherited.* Let `h(y) = min(max(y, 0), 1)` on `ℝ` and
+  `t_i = (1 − 1/(i + 2))h`. The family is bounded by `1` and `1`-Lipschitz, and `δ = 2` is a common
+  modulus for `ε = 1` on every ball, every difference of values being below `1`. Along the cofinite
+  filter on `ℕ`, `t` fixes the classes of the constant families `0` and `1`, since
+  `1 − 1/(i + 2) → 1`: inputs at distance `1 < 2` in the open `2`-ball have images at distance `1`,
+  not below `1`.
 
 ### 1.6 Special filters and the comparison with ℓ∞
 
@@ -344,32 +353,39 @@ Prove:
 
 ### 2.3 Bounded additive maps and operator norms
 
-Let `T_i : E_i → E′_i` be additive with `‖T_i x‖ ≤ C_i‖x‖` and `sup_i C_i < ∞` (bounded families of
-Mathlib `NormedAddGroupHom`). Prove that `T([x]) = [(T_i x_i)]` is a bounded additive map with
+Let `T_i : E_i → E′_i` be additive with `‖T_i x‖ ≤ C_i‖x‖` for real constants `C_i ≥ 0` with
+`sup_i C_i < ∞` (bounded families of Mathlib `NormedAddGroupHom`;
+`NormedAddGroupHom.opNorm_le_bound` asks for a nonnegative bound). Prove that
+`T([x]) = [(T_i x_i)]` is a bounded additive map with
 `‖T‖ ≤ limsup_F C_i` (HEI80, Definition 2.2, p. 75). Prove further:
 
 - *Functoriality.* Composites induce composites and identities the identity; `T` depends only on
   the `T_i` for `F`-most `i`.
 - *Properties that pass.* If for `F`-most `i` the `T_i` are `𝕜`-linear, of norm at most `1`, norm
   preserving, or multiplicative maps of rings with `T_i(1) = 1`, so is `T`.
-- *Biadditive maps.* Biadditive `B_i : E_i × E′_i → E″_i` with `‖B_i(x, y)‖ ≤ C‖x‖‖y‖` for one `C`
-  induce a biadditive `B` with `‖B(ξ, η)‖ ≤ C‖ξ‖‖η‖`, bilinear when the `B_i` are.
+- *Biadditive maps.* Biadditive `B_i : E_i × E′_i → E″_i` with `‖B_i(x, y)‖ ≤ C‖x‖‖y‖` for one
+  `C ≥ 0` induce a biadditive `B` with `‖B(ξ, η)‖ ≤ C‖ξ‖‖η‖`, bilinear when the `B_i` are.
 - *The operator norm.* Let `𝕜` be a nontrivially normed field, `E_i` and `E′_i` seminormed
   `𝕜`-spaces and `T_i` continuous linear maps with `sup_i ‖T_i‖ < ∞`. Then
   `‖T‖ = limsup_F ‖T_i‖`, and `[(T_i)] ↦ T` is a linear isometric embedding of the reduced product
   of the spaces of operators into the space of continuous linear maps
   `∏_F E_i → ∏_F E′_i` (HEI80, p. 75, and DAW07, §1.1, along ultrafilters). Route for `≥`: let
-  `L = limsup_F ‖T_i‖`, `ε > 0`, and `S` the set of `i` with `‖T_i‖ > L − ε`, which meets every
-  member of `F`. For `i ∈ S` choose `x_i` with `‖T_i x_i‖ > (L − 2ε)‖x_i‖` and rescale it by a power
-  of a scalar `c` with `‖c‖ > 1` so that `‖c‖^(−1) ≤ ‖x_i‖ ≤ 1` (Mathlib
-  `rescale_to_shell_semi_normed`); put `x_i = 0` off `S`. Then `0 < ‖[x]‖ ≤ 1`
-  (`Filter.le_limsup_of_frequently_le`), and `‖T_i x_i‖ ≥ (L − 2ε)‖x_i‖` at every index gives
-  `‖T[x]‖ ≥ (L − 2ε)‖[x]‖`.
+  `L = limsup_F ‖T_i‖`. If `L = 0`, `‖T‖ ≥ 0` is the claim. If `L > 0`, let `0 < ε < L/2` and `S`
+  the set of `i` with `‖T_i‖ > L − ε`, which meets every member of `F`. For `i ∈ S` choose `x_i`
+  with `‖T_i x_i‖ > (L − 2ε)‖x_i‖`; as `L − 2ε > 0`, this forces `‖x_i‖ ≠ 0`. Rescale `x_i` by a
+  power of a scalar `c` with `‖c‖ > 1` so that `‖c‖^(−1) ≤ ‖x_i‖ ≤ 1` (Mathlib
+  `rescale_to_shell_semi_normed`, for a vector of nonzero seminorm); put `x_i = 0` off `S`. Then
+  `0 < ‖[x]‖ ≤ 1` (`Filter.le_limsup_of_frequently_le`), and `‖T_i x_i‖ ≥ (L − 2ε)‖x_i‖` at every
+  index gives `‖T[x]‖ ≥ (L − 2ε)‖[x]‖`.
 
-*Needs:* §§1.5 and 2.2; Mathlib `NormedAddGroupHom`, `ContinuousLinearMap`,
-`rescale_to_shell_semi_normed`, `limsup_mul_le`, `Filter.le_limsup_of_frequently_le`.
+*Needs:* §§1.5 and 2.2; Mathlib `NormedAddGroupHom`, `NormedAddGroupHom.opNorm_le_bound`,
+`ContinuousLinearMap`, `rescale_to_shell_semi_normed`, `limsup_mul_le`,
+`Filter.le_limsup_of_frequently_le`.
 
 **Checks.**
+
+- *The constants are nonnegative.* For zero groups, zero maps and `C_i = −1`, the bound
+  `‖T_i x‖ ≤ C_i‖x‖` reads `0 ≤ 0`, but `‖T‖ = 0` is not at most `limsup_F C_i = −1`.
 
 - *Scalars are needed for the norm formula.* Let `E_n = ℤ` with `‖m‖ = (n + 1)|m|` and `T_n` the
   identity, of norm `1`. A bounded family has `x_n = 0` for large `n`, so along the cofinite filter
@@ -541,9 +557,10 @@ Prove (HL22, Theorem 3.6, p. 12, describes the ultraproduct of metric valued fie
 field):
 
 - If `R_i` is a normed division ring for `U`-most `i` (Mathlib `NormedDivisionRing`), `∏_U R_i` is
-  a normed division ring with `[x]^(−1) = [(x_i^(−1))]`; normed fields give a normed field
-  (`NormedField`). Route: for `[x] ≠ 0`, `‖x_i^(−1)‖ < 2/‖[x]‖` for `U`-most `i` (§3.1), so §2.6(a)
-  applies; the norm is multiplicative by §3.2.
+  a normed division ring; normed fields give a normed field (`NormedField`). For `[x] ≠ 0` the
+  family `(x_i^(−1))` is bounded on a member of `U` and `[x]^(−1) = [(x_i^(−1))]` (§1.3); the
+  inverse of `0` is `0`. Route: for `[x] ≠ 0`, `‖x_i^(−1)‖ < 2/‖[x]‖` for `U`-most `i` (§3.1), so
+  §2.6(a) applies; the norm is multiplicative by §3.2.
 - Valued fields give a valued field (§2.5); trivially normed fields, in which every nonzero element
   has norm `1`, give a trivially normed field.
 - If the normed division rings `R_i` have characteristic `p > 0` for `U`-most `i` (Mathlib
@@ -558,6 +575,9 @@ field):
 
 **Checks.**
 
+- *The inverse formula needs `[x] ≠ 0`.* Along an ultrafilter on `ℕ` that is not principal,
+  `x_i = 1/(i + 1)` represents `0`, whose inverse is `0`, while `x_i^(−1) = i + 1` is bounded on no
+  member of `U` and has no class. The constant family `2` has inverse class `[(1/2)]`.
 - *Nontriviality does not pass.* Let `U` be an ultrafilter on the primes that is not principal and
   `K_p = ℚ_p`. A bounded family has `|x_p| ∈ {0} ∪ p^ℤ` bounded, so `|x_p|` is at most `1/p` or
   equal to `1` for `U`-most `p`: every nonzero element of `∏_U ℚ_p` has norm `1`.
@@ -671,8 +691,13 @@ universe.
 ### 4.1 Words, bounds and profiles
 
 A *structure* `(A, φ, a)` consists of a seminormed `k`-algebra `A` (`SeminormedRing A` and
-`NormedAlgebra k A`) with `‖1_A‖ ≤ 1`, continuous `k`-linear operators `φ_s : A → A`, `s ∈ S`, with
-`‖φ_s‖ ≤ 1`, and elements `a_j ∈ A`, `j ∈ J`, with `‖a_j‖ ≤ 1`. The *words* are the terms built from
+`NormedAlgebra k A`) with `‖1_A‖ ≤ 1`, `k`-linear operators `φ_s : A → A`, `s ∈ S`, with
+`‖φ_s(x)‖ ≤ ‖x‖` for every `x ∈ A`, and elements `a_j ∈ A`, `j ∈ J`, with `‖a_j‖ ≤ 1`. Such an
+operator is continuous (Mathlib `LinearMap.mkContinuous`, over any ring of scalars), and when `k`
+is nontrivially normed the condition says that its operator norm as a continuous linear map is at
+most `1` (`ContinuousLinearMap.opNorm_le_bound`, `ContinuousLinearMap.le_opNorm`); over a general
+normed field Mathlib's continuous linear maps carry no operator norm. The *words* are the terms
+built from
 letters `a_j`, the constants `0` and `1`, sums, products, multiplication by scalars `c ∈ k` and the
 operators `φ_s`; `w(a)` is the value of `w` in a structure. Define the bound `b(w)` by
 `b(a_j) = b(1) = 1`, `b(0) = 0`, `b(w + w′) = b(w) + b(w′)`, `b(ww′) = b(w)b(w′)`,
@@ -680,19 +705,25 @@ operators `φ_s`; `w(a)` is the value of `w` in a structure. Define the bound `b
 `π(A, φ, a) = (‖w(a)‖)_w` lies in `P = ∏_w [0, b(w)]`, which is compact (Mathlib
 `isCompact_univ_pi`).
 
-*Needs:* Mathlib `NormedAlgebra`, `ContinuousLinearMap`, `isCompact_univ_pi`.
+*Needs:* Mathlib `NormedAlgebra`, `LinearMap`, `LinearMap.mkContinuous`,
+`ContinuousLinearMap.opNorm_le_bound`, `ContinuousLinearMap.le_opNorm`, `isCompact_univ_pi`.
 
 **Checks.**
 
 - *The bound uses `‖1‖ ≤ 1`.* In `ℝ` with the norm `2|·|`, a seminormed `ℝ`-algebra with
   `‖1‖ = 2`, the word `1` has value of norm `2 > b(1)`.
 - For the zero algebra, where `‖1‖ = 0`, the profile is `0`.
+- *Continuity is not the condition.* Over `𝔽₂` with the trivial norm, `𝔽₂[t]` with
+  `‖f‖ = 2^(deg f)` for `f ≠ 0` is a normed `𝔽₂`-algebra with `‖1‖ = 1` and the discrete topology,
+  so the linear map `t^n ↦ t^(n²)` is continuous; its ratios `‖φ(t^n)‖/‖t^n‖ = 2^(n² − n)` are
+  unbounded, and it is not an operator of a structure. The identity is one: `‖x‖ ≤ ‖x‖`.
 
 ### 4.2 Profiles of reduced products and ultraproducts
 
 Let `(A_i, φ_i, a_i)` be structures and `F` a proper filter. Prove that
 `(∏_F A_i, ((φ_(s,i))_F)_s, ([a_(j,i)])_j)` is a structure (§§2.2–2.3:
-`‖1‖ = limsup_F ‖1_{A_i}‖ ≤ 1`, the induced operators have norm at most `1`, `‖[a_j]‖ ≤ 1`), that
+`‖1‖ = limsup_F ‖1_{A_i}‖ ≤ 1`, the induced operators are `k`-linear with `‖φ_s(ξ)‖ ≤ ‖ξ‖`, by
+§2.3 with `C_i = 1`, and `‖[a_j]‖ ≤ 1`), that
 words are evaluated coordinatewise, `w([a]) = [(w(a_i))]` (§1.5), so that its profile is
 `(limsup_F ‖w(a_i)‖)_w`, and that along an ultrafilter the profile of the ultraproduct is the
 limit along `U` in `P` of the profiles of the factors.
@@ -937,8 +968,9 @@ Let `K_i` be normed fields and `K = ∏_U K_i`. Prove:
 - (c) If `U` is countably incomplete and `|K_i^×|` is dense in `ℝ_{>0}` for `U`-most `i`, then
   `|K^×| = ℝ_{>0}` (HL22, Lemma 3.7(2), pp. 12–13, for valued fields with dense value groups).
 - (d) If `|K_i^×| = ρ^ℤ` for one `ρ > 0` and `U`-most `i`, then `|K^×| = ρ^ℤ`, for every `U`. Route:
-  a limit `r > 0` of `ρ^(n_i)` forces `n_i` to take finitely many values on a member of `U`, hence
-  one value on a member of `U`.
+  if `ρ = 1`, every nonzero element of `K_i` has norm `1` for `U`-most `i`, hence so has every
+  nonzero class (§3.1). If `ρ ≠ 1`, a limit `r > 0` of `ρ^(n_i)` forces `n_i` to take finitely many
+  values on a member of `U`, hence one value on a member of `U`.
 
 *Needs:* §§3.1, 3.4 and 5.1.
 
@@ -952,6 +984,9 @@ Let `K_i` be normed fields and `K = ∏_U K_i`. Prove:
   has value group `ℝ_{>0}` by (b).
 - The ultraproduct of the `ℚ_p` over the primes has value group `{1}` (§3.4, Checks), in agreement
   with (a).
+- *The case `ρ = 1` of (d).* For trivially normed `K_i`, `1^(n_i) = 1` with `n_i = i` along an
+  ultrafilter on `ℕ` that is not principal, although `n_i` is bounded on no member of `U`; the value
+  group of the ultraproduct is `{1} = 1^ℤ`, as (d) says.
 
 ### 6.3 Spherically complete algebraically closed fields with value group ℝ_{>0}
 
@@ -1020,9 +1055,10 @@ x^e` shows. Prove:
   normed `K^p`-space of finite dimension with basis `(x^e)`, so the coordinates `λ_e` are continuous
   (Mathlib `LinearMap.continuous_of_finiteDimensional`), hence bounded.
 - (c) *Transfer to ultraproducts.* Let `K_i` be normed fields of characteristic `p` for `U`-most
-  `i`, with p-bases `x_i = (x_(i,1), …, x_(i,r))` of one length `r`, distortion at most `a`, and
-  `C^(−1) ≤ ‖x_(i,j)‖ ≤ C` for `U`-most `i`. Then the classes `[x_j]` form a p-basis of `∏_U K_i`
-  with distortion at most `a`; for `a = 1` they form a valuation p-basis. Route: for `y = [y_i]`
+  `i`, with p-bases `x_i = (x_(i,1), …, x_(i,r))` of one length `r`, distortion at most one real
+  number `a`, and `C^(−1) ≤ ‖x_(i,j)‖ ≤ C` for `U`-most `i`. Then the classes `[x_j]` form a
+  p-basis of `∏_U K_i` with distortion at most `a`; for `a = 1` they form a valuation p-basis.
+  Route: for `y = [y_i]`
   write `y_i = Σ_e c_(e,i)^p x_i^e`; then `‖c_(e,i)‖^p ≤ a‖y_i‖C^(r(p−1))` is bounded, and
   `y = Σ_e [c_e]^p [x]^e` (§1.5) with `‖[c_e]^p [x]^e‖ ≤ a‖y‖`. If `Σ_e [d_e]^p [x]^e = 0`, the
   distortion bound in `K_i` and the lower bound on `‖x_i^e‖` give `‖d_(e,i)‖ → 0`, so every
@@ -1049,6 +1085,11 @@ PadicDifferentialEquationsAndRigidCohomology §RD.0.48; Mathlib
   `(t, s)`. In `𝔽_p((t))`, `s = Σ_(e<p) μ_e^p t^e`; truncating the `μ_e` to polynomials `ν_e` gives
   `y = s − Σ_e ν_e^p t^e ∈ K` of arbitrarily small norm whose coordinate at the monomial `s` is `1`,
   so the distortion is infinite.
+- *The bound `a` in (c) is finite.* Take `s` of norm `1` in the previous Check and every `K_i` equal
+  to `K = 𝔽_p(t, s)` with p-basis `(t, s)`: the generator bounds hold with `C = 2`, and the
+  distortion is `∞`. Along a countably incomplete ultrafilter the ultrapower of `K` is that of
+  `𝔽_p((t))` (§5.2), in which `s = Σ_(e<p) μ_e^p t^e` is a relation among the p-monomials of
+  `(t, s)` with coefficient `1` at `s`: they do not form a p-basis.
 - *A perfect field.* For `r = 0` the empty family is a p-basis exactly when `K` is perfect, with
   the single monomial `1` and distortion `1`.
 
@@ -1065,6 +1106,9 @@ Mathlib's spectral norm. 6.4 uses 2.4, 3.2 and 3.4. 6.5 uses 1.5, 2.4, 3.1, 3.4,
 DerivedDeRhamCohomology §0.23 and PadicDifferentialEquationsAndRigidCohomology §RD.0.48.
 
 ## Downstream consumers
+
+The intended consumers are three planned parts of ResolutionInPositiveCharacteristic; the
+interfaces and sections each is to use are these.
 
 - ResolutionInPositiveCharacteristicPartIV works with metric ultrapowers of a field of
   characteristic `p`, diagonal data and an embedding into an ultrapower of an algebraic closure. It
@@ -1142,8 +1186,13 @@ It leaves to named roadmaps, by section:
   `QuotientAddGroup.norm_mk` (the quotient norm is the distance to the subgroup),
   `QuotientAddGroup.norm_lt_iff`, `QuotientAddGroup.norm_mk_eq_zero` (for a closed subgroup),
   `SeparationQuotient`, `lp` (which requires `NormedAddCommGroup` factors, so it serves only the
-  comparison of §1.6), `LinearIsometryEquiv`, `NormedAddGroupHom`, `ContinuousLinearMap`,
-  `rescale_to_shell_semi_normed` (over a nontrivially normed field),
+  comparison of §1.6), `LinearIsometryEquiv`, `NormedAddGroupHom`,
+  `NormedAddGroupHom.opNorm_le_bound` (for a nonnegative bound), `LinearMap`,
+  `LinearMap.mkContinuous` (a linear map with a bound is continuous, over any ring of scalars),
+  `ContinuousLinearMap`, `ContinuousLinearMap.opNorm_le_bound` and `ContinuousLinearMap.le_opNorm`
+  (the operator norm, defined over nontrivially normed fields only),
+  `rescale_to_shell_semi_normed` (over a nontrivially normed field, for a vector of nonzero
+  seminorm),
   `Metric.complete_of_convergent_controlled_sequences`, `ProperSpace`, `IsUltrametricDist`,
   `isUltrametricDist_iff_forall_norm_natCast_le_one` (normed division rings).
 - Normed rings and algebras: `NonUnitalNormedRing`, `NormedRing`, `NormOneClass`, `NormMulClass`,

@@ -213,7 +213,7 @@
           "id": "1.5",
           "kind": "construction",
           "name": "ReducedProduct.map",
-          "statement": "A family t_i : E_i → E′_i uniform on bounded sets (one bound and one modulus of uniform continuity on each R-ball for all i) induces t([x]) = [(t_i(x_i))], bounded and uniformly continuous on balls with the same constants, Lipschitz there if the family is; finite products are isometric to products of reduced products (max norm); composites, identities and constants are computed coordinatewise; addition, negation and the norm are Lipschitz on bounded sets.",
+          "statement": "A family t_i : E_i → E′_i uniform on bounded sets (one bound and one modulus of uniform continuity on each R-ball for all i) induces t([x]) = [(t_i(x_i))], bounded on the open R-ball by the family's bound M for R; uniformly continuous there, the family's modulus δ for R and ε/2 giving ‖t(ξ) − t(ξ′)‖ ≤ ε/2 < ε when ‖ξ − ξ′‖ < δ (a limsup of values below ε/2 is only at most ε/2); Lipschitz with the same constant L if the family is; finite products are isometric to products of reduced products (max norm); composites, identities and constants are computed coordinatewise; addition, negation and the norm are Lipschitz on bounded sets.",
           "hypotheses": [
             "E_i, E′_i seminormed abelian groups",
             "(t_i) uniform on bounded sets",
@@ -255,6 +255,11 @@
               "name": "one bound needed",
               "kind": "non-example",
               "statement": "constant maps t_i(y) = i send bounded families to unbounded ones"
+            },
+            {
+              "name": "modulus for ε not inherited",
+              "kind": "non-example",
+              "statement": "t_i = (1 − 1/(i+2))·min(max(y,0),1) on ℝ: δ = 2 serves for ε = 1 in every factor, but along cofinite the classes of the constants 0 and 1 (distance 1 < 2) have images at distance 1"
             }
           ]
         },
@@ -402,9 +407,10 @@
           "id": "2.3",
           "kind": "theorem",
           "name": "ReducedProduct.norm_mapCLM",
-          "statement": "Additive T_i with ‖T_i x‖ ≤ C_i‖x‖, sup C_i < ∞, induce T with ‖T‖ ≤ limsup_F C_i, functorially; linearity, norm ≤ 1, norm preservation and unital multiplicativity pass; biadditive maps with one constant C induce biadditive maps with constant C; over a nontrivially normed field, ‖T‖ = limsup_F ‖T_i‖ for continuous linear maps, and [(T_i)] ↦ T is a linear isometric embedding of the reduced product of operator spaces.",
+          "statement": "Additive T_i with ‖T_i x‖ ≤ C_i‖x‖ for real C_i ≥ 0, sup C_i < ∞, induce T with ‖T‖ ≤ limsup_F C_i, functorially; linearity, norm ≤ 1, norm preservation and unital multiplicativity pass; biadditive maps with one constant C ≥ 0 induce biadditive maps with constant C; over a nontrivially normed field, ‖T‖ = limsup_F ‖T_i‖ for continuous linear maps, and [(T_i)] ↦ T is a linear isometric embedding of the reduced product of operator spaces.",
           "hypotheses": [
             "E_i, E′_i seminormed groups (seminormed 𝕜-spaces, 𝕜 nontrivially normed, for the norm formula)",
+            "C_i ≥ 0 (and C ≥ 0 for biadditive maps)",
             "sup_i ‖T_i‖ < ∞"
           ],
           "locator": {
@@ -415,6 +421,7 @@
             "target:1.5",
             "target:2.2",
             "mathlib:NormedAddGroupHom",
+            "mathlib:NormedAddGroupHom.opNorm_le_bound",
             "mathlib:ContinuousLinearMap",
             "mathlib:rescale_to_shell_semi_normed",
             "mathlib:limsup_mul_le",
@@ -433,6 +440,11 @@
             }
           ],
           "tests": [
+            {
+              "name": "nonnegative constants",
+              "kind": "non-example",
+              "statement": "zero groups, zero maps, C_i = −1: the bound holds as 0 ≤ 0, but ‖T‖ = 0 > −1 = limsup C_i"
+            },
             {
               "name": "scalars needed",
               "kind": "non-example",
@@ -720,7 +732,7 @@
           "id": "3.4",
           "kind": "theorem",
           "name": "ReducedProduct.normedField",
-          "statement": "Normed division rings (fields) for U-most i give a normed division ring (field) with [x]^(−1) = [(x_i^(−1))]; valued fields give a valued field; trivially normed fields give one; characteristic p > 0 passes for normed division rings; lim_U of multiplicative ring seminorms bounded at each point is a multiplicative ring seminorm.",
+          "statement": "Normed division rings (fields) for U-most i give a normed division ring (field); for [x] ≠ 0 the family (x_i^(−1)) is bounded on a member of U and [x]^(−1) = [(x_i^(−1))], while 0^(−1) = 0; valued fields give a valued field; trivially normed fields give one; characteristic p > 0 passes for normed division rings; lim_U of multiplicative ring seminorms bounded at each point is a multiplicative ring seminorm.",
           "hypotheses": [
             "U an ultrafilter",
             "R_i normed division rings for U-most i"
@@ -753,6 +765,11 @@
             }
           ],
           "tests": [
+            {
+              "name": "inverse formula needs [x] ≠ 0",
+              "kind": "non-example",
+              "statement": "nonprincipal U on ℕ, x_i = 1/(i+1): [x] = 0 has inverse 0, but (i+1) is bounded on no member of U; the constant 2 has inverse class [(1/2)]"
+            },
             {
               "name": "ℚ_p over the primes",
               "kind": "computation",
@@ -912,7 +929,7 @@
           "id": "4.1",
           "kind": "definition",
           "name": "NormProfile",
-          "statement": "A structure (A, φ, a): a seminormed k-algebra A with ‖1‖ ≤ 1, continuous k-linear operators φ_s with ‖φ_s‖ ≤ 1 (s ∈ S), elements a_j with ‖a_j‖ ≤ 1 (j ∈ J). Words in letters a_j, 0, 1, +, ·, scalars c ∈ k and operators φ_s have bounds b(w) with ‖w(a)‖ ≤ b(w); the profile (‖w(a)‖)_w lies in the compact P = ∏_w [0, b(w)].",
+          "statement": "A structure (A, φ, a): a seminormed k-algebra A with ‖1‖ ≤ 1, k-linear operators φ_s with ‖φ_s(x)‖ ≤ ‖x‖ for every x (s ∈ S), hence continuous, and of operator norm at most 1 when k is nontrivially normed, elements a_j with ‖a_j‖ ≤ 1 (j ∈ J). Words in letters a_j, 0, 1, +, ·, scalars c ∈ k and operators φ_s have bounds b(w) with ‖w(a)‖ ≤ b(w); the profile (‖w(a)‖)_w lies in the compact P = ∏_w [0, b(w)].",
           "hypotheses": [
             "k a normed field",
             "k, S, J and the algebras in one universe"
@@ -923,7 +940,10 @@
           },
           "prerequisites": [
             "mathlib:NormedAlgebra",
-            "mathlib:ContinuousLinearMap",
+            "mathlib:LinearMap",
+            "mathlib:LinearMap.mkContinuous",
+            "mathlib:ContinuousLinearMap.opNorm_le_bound",
+            "mathlib:ContinuousLinearMap.le_opNorm",
             "mathlib:isCompact_univ_pi"
           ],
           "api": [
@@ -943,6 +963,11 @@
               "name": "zero algebra",
               "kind": "degenerate",
               "statement": "profile 0"
+            },
+            {
+              "name": "continuity is not the condition",
+              "kind": "non-example",
+              "statement": "trivially normed 𝔽₂, 𝔽₂[t] with ‖f‖ = 2^deg f: t^n ↦ t^(n²) is continuous (discrete topology) with unbounded ratios 2^(n²−n); the identity satisfies ‖x‖ ≤ ‖x‖"
             }
           ]
         },
@@ -950,7 +975,7 @@
           "id": "4.2",
           "kind": "theorem",
           "name": "NormProfile.reducedProduct",
-          "statement": "The reduced product of structures along a proper filter is a structure, words are evaluated coordinatewise, its profile is (limsup_F ‖w(a_i)‖)_w, and along an ultrafilter the profile is the limit along U of the profiles.",
+          "statement": "The reduced product of structures along a proper filter is a structure (the induced operators are k-linear with ‖φ_s(ξ)‖ ≤ ‖ξ‖, by 2.3 with C_i = 1), words are evaluated coordinatewise, its profile is (limsup_F ‖w(a_i)‖)_w, and along an ultrafilter the profile is the limit along U of the profiles.",
           "hypotheses": [
             "structures (A_i, φ_i, a_i)",
             "F a proper filter, U an ultrafilter"
@@ -1350,6 +1375,11 @@
               "name": "ℚ_p over primes",
               "kind": "computation",
               "statement": "value group {1}"
+            },
+            {
+              "name": "ρ = 1 in (d)",
+              "kind": "degenerate",
+              "statement": "trivially normed K_i: 1^(n_i) = 1 with n_i = i unbounded on every member of a nonprincipal U; value group {1} = 1^ℤ (route treats ρ = 1 separately)"
             }
           ]
         },
@@ -1440,10 +1470,11 @@
           "id": "6.5",
           "kind": "theorem",
           "name": "PBasis.distortion",
-          "statement": "For a finite p-basis x of a normed field K of characteristic p, the distortion is the least a with ‖λ_e(y)x^e‖ ≤ a‖y‖. (a) Distortion 1 iff valuation p-basis. (b) Complete K: finite distortion. (c) p-bases of one length r with distortion ≤ a and C^(−1) ≤ ‖x_(i,j)‖ ≤ C for U-most i give a p-basis of ∏_U K_i with distortion ≤ a; valuation p-bases pass. (d) For complete K, Δ(x) is a p-basis of K^U with distortion ≤ that of x.",
+          "statement": "For a finite p-basis x of a normed field K of characteristic p, the distortion is the least a with ‖λ_e(y)x^e‖ ≤ a‖y‖, or ∞. (a) Distortion 1 iff valuation p-basis. (b) Complete K: finite distortion. (c) p-bases of one length r with distortion ≤ a for one real number a and C^(−1) ≤ ‖x_(i,j)‖ ≤ C for U-most i give a p-basis of ∏_U K_i with distortion ≤ a; valuation p-bases pass. (d) For complete K, Δ(x) is a p-basis of K^U with distortion ≤ that of x.",
           "hypotheses": [
             "K, K_i normed fields of characteristic p",
-            "finite p-bases"
+            "finite p-bases",
+            "in (c), the distortion bound a is a real number (finite); the distortion itself may be ∞"
           ],
           "locator": {
             "source": "OAI26lib",
@@ -1487,6 +1518,11 @@
               "name": "completeness needed",
               "kind": "non-example",
               "statement": "K = 𝔽_p(t,s) ⊂ 𝔽_p((t)), s transcendental: infinite distortion"
+            },
+            {
+              "name": "finite a needed in (c)",
+              "kind": "non-example",
+              "statement": "constant K = 𝔽_p(t,s), s a transcendental unit of 𝔽_p[[t]], p-basis (t,s), C = 2, distortion ∞: along countably incomplete U, K^U ≅ 𝔽_p((t))^U (5.2) and s = Σ μ_e^p t^e there, so (t,s) is not a p-basis"
             },
             {
               "name": "perfect field",
