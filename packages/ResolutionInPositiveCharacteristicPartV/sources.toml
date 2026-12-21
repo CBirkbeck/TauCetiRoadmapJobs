@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ResolutionInPositiveCharacteristicPartV"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folders lean/OAI/AlgebraicGeometry/Resolution/Graded (Presentation.lean; Cox; ValuationFamily; Center; AffineResolution.lean), lean/OAI/AlgebraicGeometry/Resolution/Simultaneous (CartierFrame/Adaptation, Filtration, Expansion; DegreeFiltration.lean), lean/OAI/LinearAlgebra/Semilinear.lean and lean/OAI/RingTheory/Frobenius (RegularLocalRing.lean, Etale.lean); module paths, declarations and lines per section of the filing"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Graded/AffineResolution.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Graded/AffineResolution.lean"
+fetched_at = "2026-12-21T15:52:31Z"
+sha256 = "fac864d91fd7b4538fb37d0def708f64c9e043a10eaae18c586c5cbe4a87bdb0"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "commit 25d68c0 (the update of December 19, 2026, which adds family 386), Apache-2.0; machine-written and not refereed, consulted as text, nothing built; the other 23 files named in the locator were read at the same commit through the sources service, and the file:line locators of the filing agree with it"
+cited_for = ["Final target T1 (Part II §9)", "Final targets T2-T6", "PurityForFlatCohomology §5.11 (addition)"]
