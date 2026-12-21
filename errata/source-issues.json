@@ -253482,10 +253482,42 @@
    "reported": "2026-12-21",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40871#issuecomment-7905327406"
+  },
+  {
+   "kind": "misprint",
+   "source": "OAI26lib",
+   "locator": "D/SoupFast.lean, docstring of `PhaseB` (source-code module, no printed page)",
+   "says": "approximation is modulo 2",
+   "should": "modulo the chosen flavour's modulus",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "job": "REV-PKG-PlanarPricesInPositiveCharacteristic~2",
+   "board_pr": 40911,
+   "head": "9389f4c",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40911#issuecomment-7905888241"
+  },
+  {
+   "kind": "misprint",
+   "source": "OAI26lib",
+   "locator": "D/GrammarSpec.lean, docstring of `HasCompression` (source-code module, no printed page)",
+   "says": "the error is considered up to even integers",
+   "should": "considered up to multiples of the chosen modulus",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "job": "REV-PKG-PlanarPricesInPositiveCharacteristic~2",
+   "board_pr": 40911,
+   "head": "9389f4c",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40911#issuecomment-7905888241"
   }
  ],
- "scanned_to": "2026-12-21T07:46:40Z",
- "updated": "2026-12-21T07:47:25Z",
+ "scanned_to": "2026-12-21T08:13:17Z",
+ "updated": "2026-12-21T08:23:59Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
