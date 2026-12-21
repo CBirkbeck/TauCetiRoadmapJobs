@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~164",
+  "head": "2ce376fc0335f98919c3cad6b9af7abc022b8d8c",
+  "pr": 7685,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 334 changed lines since 784cd2c. Checked the seven supplier sections (0.32-0.34, 2.26-2.29): every statement and Check recomputed on explicit instances (adversarial table, 35 rows); Stacks 03PO, 04HX, 04C2, 04FZ, 03QP read in the Stacks book, plus 01S4, 0818, 0BUZ, 0AX2 for routes; 20 Tau Ceti and 6 Mathlib declarations opened at the pins; ownership searched by object on main and open heads; consumer uses in RankGapsOnThickCrosses traced clause by clause. Placement and numbering at the end of Layers 0 and 2 confirmed; no layer or item removed. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates (exit 0, 66 sorry warnings only); worker's automatic checks all passed. Seeded sample lies outside the change. Small corrections: id collisions with #4629, #7690, #7673; omega_f of 0.32 vs 2.20 not compared; unused dim<=1 hypothesis in 2.29(b); ambiguous 'four statements' in 2.27.",
+  "text": "c8d4c5b23a89783b",
+  "supplier_gaps": "add"
+ }
+}
