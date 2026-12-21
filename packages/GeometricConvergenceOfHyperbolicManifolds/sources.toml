@@ -1,0 +1,68 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GeometricConvergenceOfHyperbolicManifolds"
+
+[[source]]
+id = "Thurston"
+authors = "William P. Thurston"
+title = "The Geometry and Topology of Three-Manifolds"
+year = 1980
+version_note = "Electronic version 1.1 (2002)"
+locator_scheme = "section"
+locator = "§6.6; §5.11, inequality 5.11.2a"
+url = "https://library.slmath.org/books/gt3m/PDF/Thurston-gt3m.pdf"
+fetched_from = "https://library.slmath.org/books/gt3m/PDF/Thurston-gt3m.pdf"
+fetched_at = "2026-12-21T17:36:34Z"
+sha256 = "33a111aea30336d980b0d10126a3632521ab3cb51a33648d5cac5f1933568e39"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["6.1, 6.3"]
+
+[[source]]
+id = "CFW"
+authors = "Danny Calegari, Michael Freedman, Kevin Walker"
+title = "Positivity of the universal pairing in 3 dimensions"
+year = 2008
+venue = "Jour. Amer. Math. Soc. 23 (2010), no. 1, 107-188"
+arxiv = "0802.3208v3"
+locator_scheme = "section"
+locator = "Definition 5.3; Lemma 5.4; Theorem 5.5; Lemma 5.7"
+url = "https://arxiv.org/abs/0802.3208v3"
+fetched_from = "https://arxiv.org/pdf/0802.3208v3"
+fetched_at = "2026-12-21T17:39:31Z"
+sha256 = "16a299e1a34b5c689bdbaf7f6f6f1a688138fe491f8a29ad742df2f79bd7a04f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["5.2, 5.3"]
+
+[[source]]
+id = "BP"
+authors = "Riccardo Benedetti, Carlo Petronio"
+title = "Lectures on Hyperbolic Geometry"
+year = 1992
+venue = "Universitext"
+doi = "10.1007/978-3-642-58158-8"
+locator_scheme = "section"
+locator = "Chapter E"
+url = "https://doi.org/10.1007/978-3-642-58158-8"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.3"]
+
+[[source]]
+id = "Gromov"
+authors = "Mikhail Gromov"
+title = "Hyperbolic manifolds (according to Thurston and Jørgensen)"
+year = 1980
+venue = "Lecture Notes in Mathematics"
+doi = "10.1007/bfb0089927"
+locator_scheme = "section"
+locator = "Séminaire Bourbaki 546"
+url = "https://doi.org/10.1007/bfb0089927"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["6.2"]
