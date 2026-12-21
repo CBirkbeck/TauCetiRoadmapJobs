@@ -24,7 +24,7 @@ ContinuousRankLatticesAndFiltrations supplies submodule systems, measured and fi
 
 ## Conventions
 
-- **Rings and arities.** R, O and S are commutative rings. An arity is a finite type of the lowest universe (ι, κ, μ, ν and primes), possibly empty; #ι is its number of elements, and "arity one" is a fixed one-element type. The objects of each arity form a type of a fixed universe. Chains (2.2) range over all arities and objects, so the module of points lies in the larger of that universe and the universe above the arities. ContinuousRankLatticesAndFiltrations indexes its systems by the same arities and allows the module in any universe, so the bridge of Layer 5 needs no change of universe.
+- **Rings and arities.** R, O and S are commutative rings. An arity is a finite type of the lowest universe (ι, κ, μ, ν and primes), possibly empty; #ι is its number of elements, and "arity one" is a fixed one-element type. The objects of each arity form a type of a fixed universe. Chains (2.2) range over all arities, objects and matrices over R, so the module of points lies in the largest of the universe of R, that universe and the universe above the arities. ContinuousRankLatticesAndFiltrations indexes its systems by the same arities and allows the module in any universe, so the bridge of Layer 5 needs no change of universe.
 - **Matrices.** A κ × ι matrix t has rows indexed by κ and columns by ι. It acts on W^ι, for an R-module W, by (tx)_k = Σ_i t_ki·x_i, the action of the Conventions of ContinuousRankLatticesAndFiltrations (Lean: `matrixAct`, restated from there with its body); for W = R this is Mathlib `Matrix.mulVec`, and for square matrices the scoped instance `Matrix.Module.matrixModule`. For submodules, tA is the image and t⁻¹B the preimage. 1 is the identity matrix, 0 the zero matrix, and a matrix with an empty index type is zero.
   - [k; p] stacks k on p (`Matrix.fromRows`), (s | s′) places the columns of s′ after those of s (`Matrix.fromCols`), and diag(k, k′) is block-diagonal (`Matrix.fromBlocks` with zero off-diagonal blocks).
   - For a ring map σ : O → S, σ(t) applies σ to the entries (`Matrix.map`). A matrix over O acts over an O-algebra R through `algebraMap`.
@@ -42,7 +42,7 @@ ContinuousRankLatticesAndFiltrations supplies submodule systems, measured and fi
   - The *dyadic calculus* of a field K: the direct limit of the normalised field calculi of K^(2^N) along A ↦ A × A, the map that doubles W = K^(2^N) to K^(2^(N+1)).
 - **Values.** val, rel and d are real. The relative sizes of ContinuousRankLatticesAndFiltrations take values in [0, ∞].
 - **Routes.** Every route below is complete from Mathlib, the cited sections of ContinuousRankLatticesAndFiltrations and ContinuousRankLatticesAndFiltrationsPartIII, and earlier sections.
-- **Sources.** LSABC26 locates the statements, by file under its folder src/ at commit 6b1a33c and by declaration, with RM = New/Foundations/RankModule. Its structure names are not used. Its premodules are submodule calculi here, its valued modules strict calculi, its rank modules dimension modules, its positive primitive formulas labelled formulas, its maps of valued modules exact maps, and its carrier the module of points. Its reductions are "reductions along σ", since a bare "reduction" names another object in LatticeSystemsWithRealScalingAndPlaces. No declaration name of the companion Lean file is a declaration name of LSABC26. Li21 is a classical comparison. The statements here are self-contained.
+- **Sources.** LSABC26 locates the statements, by file under its folder src/ at commit 6b1a33c and by declaration, with RM = New/Foundations/RankModule. Its structure names are not used. Its premodules are submodule calculi here, its valued modules strict calculi, its rank modules dimension modules, its positive primitive formulas labelled formulas, its maps of valued modules exact maps, and its carrier the module of points. Its reductions are "reductions along σ", since a bare "reduction" names another object in LatticeSystemsWithRealScalingAndPlaces. With full names, no declaration name of the companion Lean file is a declaration name of LSABC26; two field names of `LabelledFormula`, those of its type of variables and of the finiteness of that type, are also field names of the formula structure of LSABC26. Li21 is a classical comparison. The statements here are self-contained.
 - **Formal statements.** The companion Lean file states the headline theorems, and each of its declarations is named at its section below.
   - The data of a calculus (`CalculusData`: the objects, hom, the two operations and val) and its axioms (`CalculusData.IsSubmoduleCalculus`) are separate, so that the calculus of a submodule system (5.3) is a definition, `systemCalculus`, whose axioms are a theorem. hom(A, B) is a set of matrices, which the axioms make a submodule. Objects are indexed by every type, and the axioms speak of finite arities only, as the submodule systems of ContinuousRankLatticesAndFiltrations do. Arity one is the one-element type.
   - The module of points (2.3) is a construction, not a definition of the Lean file. The representation theorem is stated in existence form, a module and maps with the properties (b)–(e) of 2.4 (`CalculusData.IsRepresentation`); 6.2(a) in the same form; and the codimension count for the points of every representation, as 4.3 allows.
@@ -139,7 +139,7 @@ Route: p_k·i_j is 1 or 0, so it lies in hom(A_j, A_k) by (P1), hom being a subm
 **Checks.**
 
 - In the field calculus of K^n, the only such S is ∏_j A_j, the x with x∘e(j, ·) ∈ A_j for every j.
-- *Products need not be unique.* In the two-object calculus, both a and b serve as S for every family. Strictness (2.1) is what makes products unique (3.2).
+- *Products need not be unique.* In the two-object calculus, both a and b serve as S for every family. Strictness (2.1) is what makes products unique (3.2); this Check looks ahead, and 1.3 itself uses neither section.
 
 (LSABC26, RM/Premodule.lean, exists_pi.)
 
@@ -173,7 +173,7 @@ Route:
 
 - *Strictness is a condition.* The two-object calculus is not strict: a ≤ b and val b ≤ val a, but a ≠ b. The field calculus of K^n, the ℤ/4 calculus and the lattice calculus are strict.
 - *Covers in the model.* In the field calculus of K^n, (Y, p) is a cover of X exactly when pY = X. If pY = X, the cover property is clear. Conversely, u = 1 with D = X and with D = pY gives pY ⊆ X ⊆ pY.
-- *Lattice systems.* For a lattice system of LatticeSystemsWithRealScalingAndPlaces §3.1, its lattices L(ι), with hom(A, B) = {t : tA ⊆ B}, the two operations of submodules and val = ind of LatticeSystemsWithRealScalingAndPlaces §3.2, form a strict calculus over R. The operations stay in L(ι) by axiom (L3) there. (P6) is axiom (iv) of a measured system (ContinuousRankLatticesAndFiltrations §10.1), rewritten with the formula of LatticeSystemsWithRealScalingAndPlaces §3.2(a). Strictness is the strict increase of ind in §3.2(b) there. As in the lattice calculus, there is no least or greatest subspace.
+- *Lattice systems.* For a lattice system of LatticeSystemsWithRealScalingAndPlaces §3.1, its lattices L(ι), with hom(A, B) = {t : tA ⊆ B}, the two operations of submodules and val = ind of LatticeSystemsWithRealScalingAndPlaces §3.2, form a strict calculus over R. The operations stay in L(ι) by axiom (L3) of LatticeSystemsWithRealScalingAndPlaces §3.1. (P6) is axiom (iv) of a measured system (ContinuousRankLatticesAndFiltrations §10.1), rewritten with the formula of LatticeSystemsWithRealScalingAndPlaces §3.2(a). Strictness is the strict increase of ind in LatticeSystemsWithRealScalingAndPlaces §3.2(b). As in the lattice calculus, there is no least or greatest subspace.
 
 (LSABC26, RM/Premodule.lean, the structure of valued modules; RM/Points.lean: Cover, exists_cover_directSum and exists_cover_sub_mem.)
 
@@ -189,7 +189,7 @@ Route:
 - (a) Extension is the reflexive and transitive closure of extension by one cover. For two sets, extend a given σ beyond which the first holds, and from there beyond which the second holds. The filter contains no empty set because there are chains: a chain of length 0 on an object of arity one, which exists by (P0).
 - (b) Extend a given σ to τ beyond which the hypothesis holds, then by one cover to a chain where P holds. From there P passes to every further extension, one cover at a time.
 
-*Needs:* §2.1; Mathlib `Filter`, `Filter.NeBot`.
+*Needs:* §§1.1 and 2.1; Mathlib `Filter`, `Filter.NeBot`.
 
 **Checks.**
 
@@ -221,7 +221,7 @@ Route:
 - (c) The converse direction is (P2) at each σ. Suppose t ∉ hom(A, B), and let Q(σ, a) say that a ∈ hom(Y_σ, A) and t·a ∉ hom(Y_σ, B). Q passes to covers by the cover property. On the cover of 2.1(a) for Y_σ and A, the projection a solves Q, since t·a ∈ hom(S, B) would give t = t·a·j ∈ hom(A, B). Compatible choice gives x lying in A with t·x(σ) ∉ hom(Y_σ, B) for almost all σ. So tx does not lie in B, as the filter contains no empty set.
 - (d) For the i-th column e_i of the identity, an ι × 1 matrix, and any object U of arity one, a null family z_i gives a tuple (z_i) lying in U ∩ e_i⁻¹A, which e_i maps into A. So e_i(z_i) lies in A by (c), and z = Σ_i e_i(z_i) lies in A, the tuples lying in A forming a submodule.
 
-*Needs:* §§2.1 and 2.2; Mathlib `Submodule.mkQ`, `Submodule.mkQ_surjective`, `Filter.Eventually`.
+*Needs:* §§1.1, 2.1 and 2.2; Mathlib `Submodule.mkQ`, `Submodule.mkQ_surjective`, `Filter.Eventually`.
 
 **Checks.**
 
@@ -248,7 +248,7 @@ Route:
 - (d) is (P4) at each σ.
 - (e) ⊇ holds by (b) and 1.1(a). For ⊆, let y represent a point of tA + B and apply compatible choice (2.3(b)) to Q(σ, a): a ∈ hom(Y_σ, A) and y(σ) − t·a ∈ hom(Y_σ, B). For almost all σ, Q passes to covers, as y(σ)·p is the matrix of y at the extension. And 2.1(b) solves Q on a cover, as y(σ) ∈ hom(Y_σ, tA + B).
 
-*Needs:* §§2.1–2.3; Mathlib `Submodule.map`, `Submodule.comap`, `Submodule.mem_sup`.
+*Needs:* §§1.1 and 2.1–2.3; Mathlib `Submodule.map`, `Submodule.comap`, `Submodule.mem_sup`.
 
 **Checks.**
 
@@ -265,7 +265,7 @@ Covers in the field calculi; the lattice systems of LatticeSystemsWithRealScalin
 
 ### Dependencies
 
-2.1 uses 1.1 and 1.3. 2.2 uses 2.1. 2.3 uses 2.1 and 2.2. 2.4 uses 2.1–2.3. The third Check of 2.1 also uses LatticeSystemsWithRealScalingAndPlaces §§3.1 and 3.2 and ContinuousRankLatticesAndFiltrations 10.1.
+2.1 uses 1.1 and 1.3. 2.2 uses 1.1 and 2.1. 2.3 uses 1.1, 2.1 and 2.2. 2.4 uses 1.1 and 2.1–2.3. The third Check of 2.1 also uses LatticeSystemsWithRealScalingAndPlaces §§3.1 and 3.2 and ContinuousRankLatticesAndFiltrations 10.1.
 
 ## Layer 3: Subspaces and the rules of calculation
 
@@ -303,7 +303,7 @@ Lean: `CalculusData.IsBox`, the criterion of (b) for a box of subspaces of arity
 
 Route: let S be as in 1.3. Then p_j maps the points of S into A_j, and each x is Σ_j i_j(x∘e(j, ·)), which the i_j map into S (2.4(b)). This gives the points, hence uniqueness by 2.4(c). For the hom criterion, t·x = Σ_j (t·i_j)(x∘e(j, ·)) for x ∈ ∏_j A_j; conversely t·i_j ∈ hom(A_j, B) by (P2). The rest by points; for powers, (tx)_k = Σ_i t_ki·x_i lies in U when all x_i do.
 
-*Needs:* §§1.3, 2.4 and 3.1.
+*Needs:* §§1.1, 1.3, 2.4 and 3.1.
 
 **Checks.**
 
@@ -380,7 +380,7 @@ All subspaces of the field calculi; boxes and the diagonal in 𝔽₂²; π·O �
 
 ### Dependencies
 
-3.1 uses 2.4. 3.2 uses 1.3, 2.4 and 3.1. 3.3 uses 1.1 and 3.1. 3.4 uses 1.1, 2.3, 2.4 and 3.1–3.3. 3.5 uses 3.2 and 3.4.
+3.1 uses 2.4. 3.2 uses 1.1, 1.3, 2.4 and 3.1. 3.3 uses 1.1 and 3.1. 3.4 uses 1.1, 2.3, 2.4 and 3.1–3.3. 3.5 uses 3.2 and 3.4.
 
 ## Layer 4: Relative values: the metric lattice of subspaces, codimension counts and dimension formulas
 
@@ -426,7 +426,7 @@ Route:
 - (a) tX + B ≤ C ⊔ B by 3.3(a), and X ∩ t⁻¹B ≤ X. So by 4.1(b), (P6) and (P5): rel(X, X ∩ t⁻¹B) = val X − val(X ∩ t⁻¹B) = val(tX + B) − val B ≤ val(C ⊔ B) − val B = rel(C, B).
 - (b) (S ⊓ U) ∩ t⁻¹(T ⊓ V) ≤ (S ∩ t⁻¹T) ⊓ U by 1.1(b), and t(S ⊓ U) + (T ⊓ V) ≤ (tS + T) ⊓ V by 3.3(a) and the hypothesis. Then (P6) for S ⊓ U, t and T ⊓ V, and (P5).
 
-Both sides of (b) contain one value of arity ι and one of arity κ, so (b) does not change when a constant per arity is added to val (5.2(c)).
+Both sides of (b) contain one value of arity ι and one of arity κ, so (b) does not change when a constant per arity is added to val (5.2(c)); this remark looks ahead, and 4.2 itself does not use 5.2.
 
 *Needs:* §§1.1, 3.1, 3.3 and 4.1; ContinuousRankLatticesAndFiltrationsPartIII 2.1.
 
@@ -474,7 +474,7 @@ Route: 4.3 with the empty relation, t_j = p_j, C_j = A_j, X = ∏_j A_j and Y = 
 
 **Checks.**
 
-- In the field calculus of K, rel(K × K, 0 × 0) = 2 = 1 + 1. Equality holds whenever least and greatest subspaces exist, by 4.6(c).
+- In the field calculus of K, rel(K × K, 0 × 0) = 2 = 1 + 1. Equality holds whenever least and greatest subspaces exist, by 4.6(c); this Check looks ahead, and 4.4 itself does not use 4.6.
 
 (LSABC26, RM/Continuity.lean: relVal_pi_le, continuous_pi and continuous_box.)
 
@@ -542,7 +542,7 @@ Prove that the family D(ι) = {points(A) : A a subspace of arity ι}, for all ar
 
 - the subspaces of arity ι, as a lattice, are the distinguished lattice D(ι), with ⊥ and ⊤ going to 0 and W^ι;
 - the images, kernels and preimages of 3.4 are the images, kernels and preimages of submodules under matrices;
-- the direct sums, products and powers of 3.2 are those of ContinuousRankLatticesAndFiltrations §9.2.
+- the direct sums and powers of 3.2, and its products whose blocks all have one arity, are those of ContinuousRankLatticesAndFiltrations §9.2; a product of 3.2 with blocks of different arities is the intersection of the preimages of its factors under the block projections p_j.
 
 Route: 0 = points(⊥) and W^ι = points(⊤) (3.4(a)). Closure under ∩ and + is 3.1(a), under images and preimages 3.4(b). The products agree by their points (3.2(a)).
 
@@ -671,7 +671,7 @@ Route:
 - (b) Scaling val by 1/m keeps (P0)–(P6) and strictness, and it scales d by 1/m, which keeps completeness. (R1) holds with 0 and W^ι, (R2) is 5.3(c), (R3) is rank 0 = 0, and (R4) is 5.3(a).
 - (c) M is complete, with ⊥ = 0 and ⊤ = W^ι (5.3(b) and (c)), so 5.1 and 5.2 apply to it: the points of its subspaces form a finite-mass system, and points commutes with ⊓, ⊔, images and preimages and sends 0 and W^ι to 0 and W′^ι (5.1). So A ↦ points(A) is a morphism (ContinuousRankLatticesAndFiltrations §9.3), injective by 2.4(c) and onto by the definition of the system of 5.2. Its rank is val₀(A) = rank(A) − rank(0) = rank(A) (5.2(a)), so it is rank-preserving, and its inverse is again a morphism.
 
-*Needs:* §§2.4, 5.1, 5.2, 5.3 and 6.1; ContinuousRankLatticesAndFiltrations 1.3; ContinuousRankLatticesAndFiltrations 9.3; ContinuousRankLatticesAndFiltrations 10.1; ContinuousRankLatticesAndFiltrations 10.2; ContinuousRankLatticesAndFiltrations 10.3; ContinuousRankLatticesAndFiltrations 12.1.
+*Needs:* §§1.1, 2.4, 5.1, 5.2, 5.3 and 6.1; ContinuousRankLatticesAndFiltrations 1.3; ContinuousRankLatticesAndFiltrations 9.3; ContinuousRankLatticesAndFiltrations 10.1; ContinuousRankLatticesAndFiltrations 10.2; ContinuousRankLatticesAndFiltrations 10.3; ContinuousRankLatticesAndFiltrations 12.1.
 
 **Checks.**
 
@@ -687,7 +687,7 @@ The normalised field calculi and the ℤ/4 calculus as dimension modules; module
 
 ### Dependencies
 
-6.1 uses 1.1, 1.2, 3.4, 4.2 and 4.6. 6.2 uses 2.4, 5.1–5.3, 6.1 and ContinuousRankLatticesAndFiltrations 1.3, ContinuousRankLatticesAndFiltrations 9.3, ContinuousRankLatticesAndFiltrations 10.1–10.3 and ContinuousRankLatticesAndFiltrations 12.1. The first Check of 6.2 rests on a Check of ContinuousRankLatticesAndFiltrations 12.1.
+6.1 uses 1.1, 1.2, 3.4, 4.2 and 4.6. 6.2 uses 1.1, 2.4, 5.1–5.3, 6.1 and ContinuousRankLatticesAndFiltrations 1.3, ContinuousRankLatticesAndFiltrations 9.3, ContinuousRankLatticesAndFiltrations 10.1–10.3 and ContinuousRankLatticesAndFiltrations 12.1. The first Check of 6.2 rests on a Check of ContinuousRankLatticesAndFiltrations 12.1.
 
 ## Layer 7: Maps along a ring map
 
@@ -843,7 +843,7 @@ Route:
 **Checks.**
 
 - In the normalised field calculus of 𝔽₂², with U_a = 𝔽₂·(1, 0) and U_b = 𝔽₂·(1, 1), the formula of (c) has the value 0 = U_a ∩ U_b.
-- *Normal forms of lattice words.* For a lattice word e over generators Λ, with normal-form data (g; k; p) (RealisationOfMatrixRankFunctionals §§2.1 and 2.3), (V, E, g, k, p) is a labelled formula over R with labels in Λ. In the dimension module of a finite-mass system (6.2), its value along the identity at U is e(U), by RealisationOfMatrixRankFunctionals §2.3.
+- *Normal forms of lattice words.* For a lattice word e over generators Λ, with normal-form data (g; k; p) (RealisationOfMatrixRankFunctionals §§2.1 and 2.3), (V, E, g, k, p) is a labelled formula over R with labels in Λ. In the dimension module of a finite-mass system of positive mass (6.2(b)), its value along the identity at U is e(U), by RealisationOfMatrixRankFunctionals §2.3.
 - *Free variables ∅.* A formula with free variables ∅ has as value the one subspace of arity ∅.
 
 (LSABC26, RM/Definable.lean: eval, eval_box, eval_mapSup and eval_infComap; the value of the example is given there in the docstring of PPFormula. Part (b) is RM/Dimension.lean, dim_map_infKer, read through formulas.)
@@ -979,14 +979,14 @@ Roadmaps and libraries that use nearby words own other objects:
 
 ### From Tau Ceti
 
-Nothing. The pinned Tau Ceti has no submodule calculus, submodule system, rank function on modules or positive primitive formula; its rank functions are those of matroids and the ranks of projective modules.
+Nothing. The pinned Tau Ceti has no submodule calculus, submodule system, rank function on modules or positive primitive formula; its rank functions are those of matroids, the ranks of projective modules, and the strictly monotone modular rank with values in ℕ on a lattice of `TauCeti.RankDegree` (`TauCeti/Order/HarderNarasimhan/Basic.lean`), which carries no matrices and no relative images or preimages.
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrations
 
 - §1.1: real-valued lattices with conditions (i)–(iv), and continuous rank lattices, used in 4.1(e) and 6.2.
 - §1.3: part (b), least upper bounds of directed sets with val bounded above and their values, used in 4.1(e); part (d), the complete-lattice structure of a continuous rank lattice, used in 6.2.
 - §9.1: submodule systems, used in 5.1, 5.3 and 6.2. Assumed: Sub(ι) contains 0 and is closed under ∩, +, images and preimages under matrices over R, for all arities.
-- §9.2: direct sums, products and powers of distinguished subspaces, used in 5.1.
+- §9.2: direct sums, products of factors of one arity, and powers of distinguished subspaces, used in 5.1.
 - §9.3: morphisms of submodule systems, used in 6.2(c) and 7.4(c).
 - §9.4: the family generated by a set of one-coordinate distinguished subspaces, which is a submodule system, and its normal form, used in 8.3.
 - §10.1: measured systems with axioms (i)–(iv), completeness, strictness, finite-mass systems, the triangle inequality of rel, rel(tA, tB) ≤ rel(A, B), rel(t⁻¹A′, t⁻¹B′) ≤ rel(A′, B′), and completeness of δ in a strict complete measured system; used in 5.2, 5.3 and 6.2, and in the third Check of 2.1.
