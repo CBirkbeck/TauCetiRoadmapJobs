@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-StrongRudin~1",
+  "head": "703e075af10de0ccd44620dc0156906e552863ff",
+  "pr": 7621,
+  "folder": "StrongRudin",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 only: scope check failed (published mathematics, personal mathematics), review stopped. Read the README summary, scope, supplier contracts and references, the Suggested.lean header, the pull request text and the automatic-check list; verified the venue of GX on arXiv:1301.5122 and the creator and status of Zenodo record 25376544; weighed maintainers' decision 1 (not covering). No sample, adversarial pass or elaboration was run.",
+  "text": "5947a07234479639",
+  "supplier_gaps": "add"
+ }
+}
