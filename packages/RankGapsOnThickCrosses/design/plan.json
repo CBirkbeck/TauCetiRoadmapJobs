@@ -520,6 +520,11 @@
        "statement": "on X = Spec k with H_x = H = O, x = y = 1, w = 0 and all marks 0, the identity is a tilt of scale 1 and is contractive, since 0 = 0²"
       },
       {
+       "name": "phi_x_unique_needs_x_nonzero",
+       "kind": "counterexample",
+       "statement": "on X = Spec 𝔽₃ with H_x = H = O, x = 0, y = 1, w = 0 and all marks 0, the identity with φ = id is a tilt of scale 1 with φ_x = id and with φ_x = 2·id (both send 0 to 0), so tilt data are not unique; with x = 1 the multiplier is forced to be 1. On integral X with x ≠ 0 and y ≠ 0 (every panel) the tilt data on T are unique"
+      },
+      {
        "name": "squares_char3",
        "kind": "counterexample",
        "statement": "in characteristic 3, if yw ≠ 0 (as on every panel), φ(T^*y) = y² and φ(T^*w) = w² give φ(T^*z) = y² + w² = z² − 2yw ≠ z², so no tilt of scale 2 exists; negative control: on the point flag over 𝔽₃ (y = 1, w = 0, so yw = 0) the identity with φ = id meets all three squaring equations and fails only the rank condition (1, not 4)"

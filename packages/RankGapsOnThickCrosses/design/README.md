@@ -754,7 +754,9 @@ API:
   noetherian `X` this means, by Nakayama's lemma, that every local ring is a field. So on a panel
   `T^0`, the identity, is not contractive: a closed point has a local ring of dimension 2;
 - on an integral `X` with `y ≠ 0`, `φ` is determined by `T` (two such isomorphisms agree on the
-  dense open where `y` or `w` generates `H`), so being a tilt is a property of `T`;
+  dense open where `y` or `w` generates `H`). If also `x ≠ 0`, `φ_x` is determined as well (two
+  choices agree on the dense open where `x` generates `H_x`), so the tilt data on `T`, when they
+  exist, are unique. This holds on a panel, where `x` is a nonzerodivisor and `y` is nonzero on `D`;
 - `φ(T^*z) = z^r` follows from the conditions on `y` and `w` when `r` is a power of `char k`, since
   `(y + w)^r = y^r + w^r` there.
 
@@ -771,6 +773,11 @@ API:
   is integral and `y`, `w` are nonzero on `D`. On the point flag above over `𝔽₃`, where `yw = 0`,
   the identity with `φ = id` meets all three squaring equations (`1 = 1²`, `0 = 0²`, `1 = 1²`); it is
   no tilt of scale 2 only because its rank is 1, not 4.
+- *Uniqueness of `φ_x` needs `x ≠ 0`.* On `X = Spec 𝔽₃` with `H_x = H = O`, `x = 0`, `y = 1`,
+  `w = 0` and all marks 0 (a flag, since `y` has no zero), the identity with `φ = id` is a tilt of
+  scale 1 with `φ_x = id` and also with `φ_x = 2·id`: both send `T^*x = 0` to `0 = x`. The two
+  differ at 1 (values 1 and 2). On the point flag of the second Check, where `x = 1`, the equation
+  `c·1 = 1` forces the multiplier `c = 1`.
 - The rank condition `r²` excludes the Frobenius of a smooth curve over a perfect field, which has
   rank `r` (§0.8).
 - *The thickening map has rank `r²`.* On `𝔸² = Spec k[u, v]` over a perfect field of
