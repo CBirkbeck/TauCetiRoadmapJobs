@@ -50,8 +50,9 @@ only on the polarised schemes and maps named before it, never on the module or i
   polarised and a finite flat endomorphism `Q` of `X` with `Q^*L ≅ L^q` and `q ≥ 2`, one `C ≥ 0`
   serves all iterates: for every `n ≥ 0`, every finite locally free `M` with bound `q^n·d` has
   direct image `Q^n_*M` of bound `d + C`.
-- (f) *Thickening rule.* For a surjective closed immersion `i : Z → X` there is `C ≥ 0` such that a
-  vector bundle `M` on `X` has bound `b + C` whenever `i^*M` has bound `b` for `i^*L`.
+- (f) *Thickening rule.* For `(X, L)` polarised and a surjective closed immersion `i : Z → X`
+  there is `C ≥ 0` such that a vector bundle `M` on `X` has bound `b + C` whenever `i^*M` has bound
+  `b` for `i^*L`.
 - (g) *Comparison.* On `ℙ^N_k` over a field with `L = O(1)`, a coherent module that is `m`-regular in
   the sense of `cmRegularity` (§1.5) is `L`-regular at `m − 1`, and one that is `L`-regular at `b` is
   `(b + N)`-regular in that sense.

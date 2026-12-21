@@ -37,13 +37,18 @@ Route: the stalk functors at a family of separably closed points meeting every p
 jointly conservative (Mathlib `AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`), and
 `P(X)` is such a family. After applying `p^{−1}`, the augmented cosimplicial object has an extra
 codegeneracy given by the counit of `p^{−1} ⊣ p_*`, so it is contractible; this gives exactness and
-the local triviality of 1-cocycles of sheaves of groups. `G^n(F)` is `π_*A` for
-`π : ∐_p Spec Ω_p → X` and a sheaf `A` on the disjoint union. For étale `U → X`, `U ×_X Spec Ω_p`
-is a disjoint union of copies of `Spec Ω_p`, which has no higher étale cohomology (§2.15), so
-`R^qπ_* = 0` and `π_*A` is acyclic by the Leray spectral sequence of §2.2. Acyclic resolutions
-compute cohomology as in §2.5.
+the local triviality of 1-cocycles of sheaves of groups. For `n ≥ 1`, `G^n(F)` is `G` of a sheaf,
+so it is a product `∏_p p_*A_p` of skyscraper sheaves. For étale `U → X`, `U ×_X Spec Ω_p` is a
+disjoint union of copies of `Spec Ω_p`, one for each lift of `p` to `U`, so the sections of `p_*A_p`
+over `U` are a product of copies of `A_p`; abelian sheaves on `Spec Ω_p` are abelian groups, through
+global sections, since `Ω_p` is separably closed (§2.15). So `p_*` is exact, and it preserves
+injectives, having the exact left adjoint `p^{−1}`. The product over `p` of the direct images of
+injective resolutions of the `A_p` is then a resolution of `∏_p p_*A_p` by injective sheaves, whose
+sections over every étale `U` are a product of exact complexes of abelian groups, exact in positive
+degrees; so `G^n(F)` is acyclic. The route forms no disjoint union of the `Spec Ω_p`, which would
+lie one universe higher. Acyclic resolutions compute cohomology as in §2.5.
 
-*Needs:* §§0.12, 2.1, 2.2, 2.5, 2.15 and 2.26; Mathlib `AlgebraicGeometry.Scheme.pointSmallEtale`,
+*Needs:* §§0.12, 2.1, 2.5, 2.15 and 2.26; Mathlib `AlgebraicGeometry.Scheme.pointSmallEtale`,
 `AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`,
 `CategoryTheory.GrothendieckTopology.Point.skyscraperSheafAdjunction`; Tau Ceti
 `CategoryTheory.NatTrans.resolution`, `CategoryTheory.NatTrans.quasiIso_toResolution_app`,

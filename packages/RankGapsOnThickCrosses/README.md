@@ -96,8 +96,9 @@ whose configuration is two curves meeting in a corner. The configuration of Laye
 curve carrying `2d` marked points, which plays the same part.
 
 *Section numbers.* The sections of each layer are numbered from 1. Other roadmaps may cite a section
-by its layer and a letter that gives its position: §2(g) is §2.7, §6(b)(ii) is §6.2(ii), and §2
-alone is Layer 2.
+by its layer and a letter that gives its position: §2(g) is §2.7, and §2 alone is Layer 2. The
+items of a section keep their order, with two items split: §6(b)(i) is §6.2(i) and (ii), so
+§6(b)(ii), the supply, is §6.2(iii); and §3(c)(iv) is §3.3(iv) and (v).
 
 ### Where the inputs of each section are stated
 
@@ -316,13 +317,19 @@ Route.
   through the canonical isomorphisms `F^*L ≅ L^{p^e}`. It is the identity on points (so on a panel
   it fixes the marked points), it is a universal homeomorphism, and it is finite and flat of rank
   `p^{2e}`. It sends `𝔪` into `𝔪^{[p^e]}`, which lies in `𝔪²` when `e ≥ 1`.
-- (ii) These finitely many data and the smoothness of `X` and `D` are of finite presentation, so
-  they descend to a model `X₀` over a finite subfield `𝔽_{p^{n₀}}` of `k`
-  (SchemeAndStackFoundations §0.9). For `n₀ | n`, the `p^n`-power Frobenius of `X₀` is linear over
-  `𝔽_{p^{n₀}}`, and `Q` is its base change to `k`. Then `Q` is a `k`-morphism, the identity on
-  `𝔽_{p^{n₀}}`-rational points (so it fixes the marked points), and it raises the descended
-  sections to the `p^n`-th power. As a scheme map, `Q` is the absolute Frobenius followed by the
-  automorphism `id × F_k^{−n}`, so (i) gives the rank, flatness and contraction.
+- (ii) `k` is the union of its finite subfields, so `Spec k` is the limit of their spectra, with
+  affine transition maps. `X`, `D`, their smoothness and the sections `σ`, as morphisms
+  `Spec k → X`, descend to a finite subfield by SchemeAndStackFoundations §0.9. The line bundles
+  `H_x` and `H`, the sections `x`, `y`, `w` as morphisms from `O_X`, the marks with `i < d` as
+  morphisms from `O` over `U_z` (the base change of the open where the descended `z` generates), and
+  the equalities `σ^*x = 0`, `σ^*a_b = 0` and `σ^*m_{b,j} = δ_{ij}` descend after enlarging the
+  subfield, by JacobianChallengePartII §0.0 applied to the models of `X`, of `U_z` and of `Spec k`.
+  This gives a model `X₀` of these data over a finite subfield `𝔽_{p^{n₀}}` of `k`. For `n₀ | n`,
+  the `p^n`-power Frobenius of `X₀` is linear over `𝔽_{p^{n₀}}`, and `Q` is its base change to `k`.
+  Then `Q` is a `k`-morphism, the identity on `𝔽_{p^{n₀}}`-rational points (so it fixes the marked
+  points), and it raises the descended sections to the `p^n`-th power. As a scheme map, `Q` is the
+  absolute Frobenius followed by the automorphism `id × F_k^{−n}`, so (i) gives the rank, flatness
+  and contraction.
 
 **Checks.**
 
@@ -340,7 +347,7 @@ Locator: OAI26lib, SurfaceFlags/Frobenius.lean (absTilt, high_tilt, high_board).
 Status: T2; proved in OAI26lib, in its presentation (§1.5), for a panel with `π` smooth: the tilt of
 (i) by absTilt, and (ii) by high_tilt and high_board.
 *Needs:* 1.3; SchemeAndStackFoundations §§0.9 and 0.29; SchemeAndStackFoundations Layer 0 (its
-section on Frobenius on line bundles and thickenings).
+section on Frobenius on line bundles and thickenings); JacobianChallengePartII §0.0.
 
 ### 1.5 Presentation by families of germs
 
@@ -432,13 +439,16 @@ OAI26lib for §1.4 (absTilt, high_tilt) are tilts in families.
   `𝔽` as in the Check of §1.2. Then `d = 4`, and the marked points are the four points of `D` on
   each of the conics `y = 0` and `w = 0`. The marks are functions on the affine open `U_z` taking
   the values `δ_{ij}` there. The `p^n`-power Frobenius over `𝔽` is the tilt.
-- A smooth projective surface over `𝔽̄_p` with a smooth ample curve, by §1.4(ii).
+- A panel over `𝔽̄_p` whose surface `X` and curve `D` are smooth carries boards of scale `p^n` for
+  every positive multiple `n` of some `n₀`, by §1.4(ii). The panel is a hypothesis: a smooth
+  projective surface with a smooth ample curve need not carry one, and on `ℙ²` a line gives none,
+  since `[y : w]` then has degree 1 (§1.2).
 
 ### Dependencies
 
-§1.1 needs nothing beyond the libraries; §1.2 needs §1.1; §1.3 needs §1.2; §1.4 needs §1.3 and
-SchemeAndStackFoundations §§0.9, 0.29 and 0.34; §1.5 needs §§1.1–1.4 and SchemeAndStackFoundations
-§2.5.
+§1.1 needs nothing beyond the libraries; §1.2 needs §1.1; §1.3 needs §1.2; §1.4 needs §1.3,
+SchemeAndStackFoundations §§0.9, 0.29 and 0.34 and JacobianChallengePartII §0.0; §1.5 needs
+§§1.1–1.4 and SchemeAndStackFoundations §2.5.
 
 ## Layer 2: The cochain model of gerbes and twisted bundles
 
@@ -489,7 +499,7 @@ A *twisted line* on `X` is a unit `L` of `C¹(X)`. Its *curvature* is
 `curv L = d₀₂(L)/(d₁₂(L)·d₀₁(L)) = (∂L)^{−1}`. `Gerb(X)` is the group of units `g` of `C²(X)` that
 are étale-locally curvatures: for every `Y → X` and `y ∈ Y` there are an étale `U → Y` with `y` in
 its image and a twisted line `L` on `U` with `curv L = g|_U`. A line bundle `M` with a choice of
-generators `e` of its stalks at all geometric points gives the twisted line `L_M = d₁(e)/d₀(e)`,
+generators `e` of its stalks at all geometric points gives the twisted line `L_M = d₀(e)/d₁(e)`,
 of curvature 1. For `X` irreducible with generic point `η`, `g` *has a generic line* if `g`
 restricted to `Spec O_{X,η}` is a curvature.
 
@@ -505,8 +515,10 @@ Prove:
 **Checks.**
 
 - For a line bundle `M`, replacing the frame `e` by `ue`, with `u` a unit of `C⁰`, changes `L_M` by
-  `∂u`, so the class of `L_M` modulo coboundaries is the class of `M` in `H¹(X, 𝔾_m)`
-  (SchemeAndStackFoundations §2.27).
+  `(∂u)^{−1}`, so the class of `L_M` modulo coboundaries does not depend on the frame. It is the
+  class of `M` in `H¹(X, 𝔾_m)` (SchemeAndStackFoundations §2.27): the local solutions `v` of
+  `∂v = L_M` are the `m/e` with `m` a local generator of `M`, a torsor isomorphic to that of the
+  local generators of `M`. The inverse ratio `d₁(e)/d₀(e)` has the class of `M^∨`.
 
 Locator: OAI26lib, Gerbes/Gerb.lean (TL, TL.curv, IsGerb, Gerb) and Gerbes/GenericLine.lean
 (Gerb.GenericLine).
@@ -548,9 +560,12 @@ the section condition for `A^∨ ⊗ B`.
 
 **Checks.**
 
-- For the twisted line `L_M` of a line bundle `M` with frame `e`, the sections are the `s` with
-  `s/e` in the equaliser of `d₀`, `d₁`, so `V(L_M) = M`. The inverse ratio `d₀(e)/d₁(e)` would
-  present `M^∨`.
+- For the twisted line `L_M = d₀(e)/d₁(e)` of a line bundle `M` with frame `e`, the section
+  condition `d₁(s) = L_M·d₀(s)` reads `d₁(s·e) = d₀(s·e)`, so the sections are the `s` with `s·e`
+  in the equaliser of `d₀`, `d₁` on families of germs of `M`, and `V(L_M) = M` by `s ↦ s·e`. The
+  inverse ratio `d₁(e)/d₀(e)` would present `M^∨`, by `s ↦ s/e`. In the Čech picture, with the
+  frame given by generators `m_i` of `M` on `U_i`, `L_M` is `m_i/m_j`, and the section condition
+  `s_j = (m_i/m_j)·s_i` says that `s_i·m_i = s_j·m_j` is a section of `M`.
 - The transpose `A^T` is not a twisted bundle of any charge in general:
   `d₀₂(A^T) = g·d₀₁(A)^T·d₁₂(A)^T` has its factors in the reversed order. The inverse transpose
   satisfies the charge condition with `g^{−1}`.
@@ -603,13 +618,19 @@ Let `f : X → Y` be finite, flat and of the same rank `r` at every point, with 
 - for neutral `A`, `V(f_*A) = f_*V(A)`, so `h^i(f_*A) = h^i(A)` and `χ(f_*A) = χ(A)` over a proper
   `Y → Spec k`.
 
-Route ((EB) used). Every geometric point of `X` lies over exactly one geometric point of `Y` with
-the same field. At a geometric point `q` of `Y`, `O^sh_{Y,q} ⊗ f_*O_X` is the product of the strict
-henselisations at the lifts of `q` with the same field, which correspond to the points of the fibre
-over `q` because the field of `q` is algebraically closed (SchemeAndStackFoundations §2.26), and it
-is free of rank `r`. Choosing bases gives `B`. Uniqueness and the compatibilities follow from the
-stalk formula and the matrix identities, and the neutral case is the sheaf direct image
-(SchemeAndStackFoundations §0.32).
+Route ((EB) used). Constant rank makes `f` finite locally free, which is what
+SchemeAndStackFoundations §0.32 assumes: over an affine open `Spec R` of `Y` with preimage `Spec S`,
+the rank of `f` at a prime of `R` is the rank there of the finite flat `R`-module `S` (Mathlib
+`AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback`,
+`AlgebraicGeometry.Scheme.Hom.finrank_SpecMap_algebraMap`), so `S` is finitely presented
+(`Module.FinitePresentation.of_finite_of_flat_of_rankAtStalk_constant`) and projective
+(`Module.Flat.projective_of_finitePresentation`). Every geometric point of `X` lies over exactly one
+geometric point of `Y` with the same field. At a geometric point `q` of `Y`, `O^sh_{Y,q} ⊗ f_*O_X`
+is the product of the strict henselisations at the lifts of `q` with the same field, which
+correspond to the points of the fibre over `q` because the field of `q` is algebraically closed
+(SchemeAndStackFoundations §2.26), and it is free of rank `r`. Choosing bases gives `B`. Uniqueness
+and the compatibilities follow from the stalk formula and the matrix identities, and the neutral
+case is the sheaf direct image (SchemeAndStackFoundations §0.32).
 
 **Checks.**
 
@@ -623,7 +644,10 @@ class hypothesis, by the composition, base change, projection, charge and rank l
 Gerbes/ClassPush.lean.
 *Needs:* 2.4; SchemeAndStackFoundations Layer 0 (its section on direct images along finite locally
 free morphisms); SchemeAndStackFoundations Layer 2 (its section on étale direct images along
-integral morphisms).
+integral morphisms); Mathlib `AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback`,
+`AlgebraicGeometry.Scheme.Hom.finrank_SpecMap_algebraMap`,
+`Module.FinitePresentation.of_finite_of_flat_of_rankAtStalk_constant`,
+`Module.Flat.projective_of_finitePresentation`.
 
 ### 2.6 Bounds, readiness and subframes
 
@@ -697,7 +721,7 @@ Let `X` be noetherian, `n ≥ 1` invertible on `X`, and `g ∈ Gerb(X)` with `g^
   2-cocycle of the Godement complex of `𝔾_m`, with class `[g] ∈ H²(X, 𝔾_m)`. Then `g` is a
   curvature on `X` iff `[g] = 0`. For `X` integral with function field `K`, `g` has a generic line
   iff the image of `[g]` in `H²(Spec K, 𝔾_m)` vanishes. When `g^n = 1` with `n` invertible, this
-  image is that of the class of `𝒢_g` under the change of band `μ_n → 𝔾_m` (LIE08
+  image is that of the class of `𝒢_g` under the change of band `μ_n → 𝔾_m` (the proof of LIE08
   Lemma 3.1.1.12). For every field `K`, `H²(Spec K, 𝔾_m) ≅ Br(K)`, by the comparison of étale and
   Galois cohomology of a field (SchemeAndStackFoundations §2.15) followed by Tau Ceti's
   `TauCeti.brauerCohomologyEquiv`.
@@ -736,8 +760,9 @@ Route.
 - *Weight, not its negative.* Take `n = 3`, `a = 1` and an object `T` with automorphism `ζ`, a
   primitive cube root of unity. Then `ζ` acts on `Φ_1(A)(T)` as multiplication by `ζ`. The opposite
   convention, acting through `ζ^{−1} = ζ²`, would give weight `2 mod 3`.
-- *Class sign.* On `ℙ¹` over a field with `n` invertible, let `S` be an `n`-th root of the twisted
-  line of `O(1)` and `g = curv S`. Sending `T` to `S·T^{−1}` identifies `𝒢_g` with the gerbe of
+- *Class sign.* On `ℙ¹` over an algebraically closed field with `n > 1` invertible, let `S` be an
+  `n`-th root of the twisted line `L_{O(1)}` of `O(1)` (§2.2), whose vector bundle is `O(1)`, and
+  `g = curv S`. Sending `T` to `S·T^{−1}` identifies `𝒢_g` with the gerbe of
   `n`-th roots of `O(1)` with its band inverted. AlgebraicModuliForArithmeticGeometry §4.20 gives
   the root gerbe the class `1 mod n`, so `𝒢_g` has class `−1 mod n`. The Kummer boundary of
   `[O(1)]` is `[∂S] = [g^{−1}]`, so `[g] = −1 mod n` as well. Keeping the band uninverted would
@@ -809,7 +834,8 @@ here of the manuscript's lift of Frobenius to the pointed gerbe (OAI26TCD Sectio
 Prove:
 
 - (i) `g|_{D_m} = 1` and `c|_{D_m} = 1` for every `m`, so classes of a weight are calm;
-- (ii) a tilt synchronised with `Q` transports every level `L` to some level `L′` with the same `N`;
+- (ii) a tilt synchronised with `Q` transports every level `L` to some level `L′`; moreover `L′` can
+  be taken with the same `N`, since the route below lifts roots of order `N`;
 - (iii) if `f` is dominant and transports `L` to `L′`, then `L′` is bad wherever `L` is.
 
 Route ((EB) used).
@@ -826,8 +852,11 @@ Route ((EB) used).
   lies in `Gerb(Y)`. The curvature clause combines the lift of a root of `L` with uniqueness for
   `g`.
 - (i) is (L2) along `D → D_m`.
-- (ii) Lift `g` and `c` along the tilt `T`, a universal homeomorphism (L2). Check the three
-  relations by uniqueness on `D` and on `X`, using `T ∘ Q = Q ∘ T`.
+- (ii) Lift `g` and `c` along the tilt `T`, a universal homeomorphism, by (L2) with `n = N`: the
+  second clause, for the target charge 1, gives `g′` with `g′^N = 1` and `T^*g′ = g`; the third,
+  since `T^*(g′^q/Q^*g′) = g^q/Q^*g` by `T ∘ Q = Q ∘ T`, gives `c′` with `c′^N = 1`,
+  `curv c′ = g′^q/Q^*g′` and `T^*c′ = c`. Then `g′|_D = 1` and `c′|_D = 1` by uniqueness along the
+  map `D → D` induced by `T`, which is again integral, universally injective and surjective.
 - (iii) A generic line of `g′^x` pulls back to one of `g^x`.
 
 **Checks.**
@@ -1436,6 +1465,9 @@ Prove:
 
 Route.
 
+- A shadow on `D_{qA}` of a reservoir `E` of bound `b` is bounded by `C` for all large `C`: by
+  §3.1(vii) along `ι_{qA}` with `q = 1` and `K = H|_{D_{qA}}`, `E|_{D_{qA}}` has bound `b + C′`
+  for a `C′` that depends on `A` only, and bounds are monotone (§2.6).
 - The sections of a reservoir are stable under restriction to all large thickenings and back: `H⁰`
   of the kernels `E ⊗ H^{−j}|_D` vanishes for large `j` (SchemeAndStackFoundations §2.28 and
   AlgebraicModuliForArithmeticGeometry §1.9).
@@ -1462,10 +1494,10 @@ Locator: OAI26lib, UniformRankGap/Shadow.lean (Panel.Shadow), ThickenedCross/Gap
 ScalarGood, EvalGood), UniformRankGap/Vacuum.lean and UniformRankGap/ShadowVac.lean.
 Status: T2; proved in OAI26lib, in its presentation, by vacuum (UniformRankGap/Vacuum.lean) and
 VacPush.shadow (UniformRankGap/ShadowVac.lean).
-*Needs:* 6.2; 1.3; 2.3; 2.6; AlgebraicModuliForArithmeticGeometry Layer 1 (its sections on negative
-vanishing and on detection of cohomology on thickenings); SchemeAndStackFoundations Layer 0 (its
-sections on direct images along finite locally free morphisms and on Frobenius on line bundles and
-thickenings); SchemeAndStackFoundations Layer 2 (its section on divisor sequences).
+*Needs:* 6.2; 1.3; 2.3; 2.6; 3.1; AlgebraicModuliForArithmeticGeometry Layer 1 (its sections on
+negative vanishing and on detection of cohomology on thickenings); SchemeAndStackFoundations Layer 0
+(its sections on direct images along finite locally free morphisms and on Frobenius on line bundles
+and thickenings); SchemeAndStackFoundations Layer 2 (its section on divisor sequences).
 
 ### 6.4 Correction of rows
 
@@ -1482,9 +1514,10 @@ geometric points centred at a marked point see the same fibre.
 
 **Checks.**
 
-- *An infinite field is needed.* On `ℙ¹_{𝔽₂}` with the three rational points marked and `A` of
-  rank 1 with `A^∨(t) = O(1)`, each of the three nonzero sections `X`, `Y`, `X + Y` of `O(1)`
-  vanishes at one of the three points, so no section is invertible at all of them.
+- *The route's common choice of sections needs an infinite field.* On the curve `ℙ¹_{𝔽₂}`, not a
+  panel, with its three rational points marked and `A` of rank 1 with `A^∨(t) = O(1)`, each of the
+  three nonzero sections `X`, `Y`, `X + Y` of `O(1)` vanishes at one of the three points, so no
+  section is invertible at all of them.
 
 Locator: OAI26lib, UniformRankGap/Correct.lean (marked_frame) and UniformRankGap/Master.lean.
 The manuscript's counterpart is OAI26TCD display (5.2) (p. 27), the injection of a zero-sum row
@@ -1500,7 +1533,7 @@ Status: T1; proved in OAI26lib (correctable).
 ### Dependencies
 
 §6.1 needs §§1.3 and 2.6; §6.2 needs §§6.1 and 3.1, AlgebraicModuliForArithmeticGeometry §1.8 and
-SchemeAndStackFoundations §§0.32, 0.34 and 2.6; §6.3 needs §§6.2, 1.3, 2.3 and 2.6,
+SchemeAndStackFoundations §§0.32, 0.34 and 2.6; §6.3 needs §§6.2, 1.3, 2.3, 2.6 and 3.1,
 AlgebraicModuliForArithmeticGeometry §§1.9 and 1.10 and SchemeAndStackFoundations §§0.32, 0.34 and
 2.28; §6.4 needs §§1.2, 2.3 and 2.6.
 
@@ -1679,6 +1712,8 @@ Stated elsewhere and used here, not restated:
   coefficients `K^{s×}` is already in Tau Ceti (`TauCeti.brauerCohomologyEquiv`). §2.7(iii)
   composes the two.
 - Topological invariance of the étale site: EtaleCohomologyFoundations §F.0.4.
+- Descent of invertible sheaves, their morphisms and equalities to a finite stage of a limit of
+  schemes: JacobianChallengePartII §0.0.
 
 Not in this roadmap:
 
@@ -1751,6 +1786,12 @@ section's statement contains it as a special case. Two differences of form matte
   `AlgebraicGeometry.UniversallyInjective`; used in 1.2 and 1.3.
 - `CategoryTheory.Sheaf.H`, the cohomology of an abelian sheaf on a site; Convention (i).
 - `Matrix`, `Matrix.kronecker` and `Matrix.rank`; used in 2.3 and 5.1.
+- `AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback` and
+  `AlgebraicGeometry.Scheme.Hom.finrank_SpecMap_algebraMap` (over an affine open, the rank of a
+  finite flat morphism is the rank at a prime of the module of functions of the preimage),
+  `Module.FinitePresentation.of_finite_of_flat_of_rankAtStalk_constant` (a finite flat module of
+  constant rank at the maximal ideals is finitely presented) and
+  `Module.Flat.projective_of_finitePresentation`; used in 2.5.
 
 ### From Tau Ceti
 
@@ -1813,7 +1854,8 @@ section's statement contains it as a special case. Two differences of form matte
   the strict henselisations as the values on `O_X` (*etaleGodement_cohomology*,
   *etaleGodement_pointSystem*); used in 2.1–2.3, 2.7 and 2.10.
 - §2.28: divisor sequences `0 → M(−nD) → M → M|_{nD} → 0`, the filtration of a vector bundle on
-  `nD` and Euler characteristics along a nilpotent ideal; used in 3.2, 5.1, 5.2, 6.3 and 7.2.
+  `nD` and Euler characteristics along a nilpotent ideal; used in 3.2, 5.1, 5.2, 6.3 and 7.2, and
+  named in an API remark of 1.2 (`D` is an effective Cartier divisor).
 - §2.29: right exactness of top cohomology, Euler characteristics under injections with cokernel of
   finite support, and cohomology under generically bijective maps; used in 7.2.
 
@@ -1821,7 +1863,8 @@ section's statement contains it as a special case. Two differences of form matte
 
 - §1.8: regularity at a twist for an ample line bundle, with constants that do not depend on the
   bundle or its rank, under global generation, tensor products, pull-backs and pushes along finite
-  flat maps and all iterates of a finite flat endomorphism; used in 2.6, 3.1, 5.1 and 6.2.
+  flat maps and all iterates of a finite flat endomorphism; used in 2.6, 3.1, 5.1 and 6.2, and
+  named in an API remark of 1.2 (the thickenings of a panel are polarised).
 - §1.9: negative vanishing on Cohen–Macaulay proper schemes over a field (*negativeVanishing*);
   used in 5.1, 5.2, 6.3 and 7.2.
 - §1.10: detection of cohomology on thickenings (*thickeningDetection*); used in 6.3.
@@ -1842,6 +1885,14 @@ section's statement contains it as a special case. Two differences of form matte
 - §2.30: direct images of twisted modules along finite locally free morphisms, with weights kept,
   ranks multiplied by the degree, the projection formula and base change
   (`TwistedModule.pushforward`); used in 2.7.
+
+### From TauCetiRoadmap.JacobianChallengePartII
+
+- §0.0: along a cofiltered limit of quasi-compact quasi-separated schemes with affine transition
+  maps, every invertible sheaf on the limit is the pull-back of one at a finite stage, morphisms
+  between pulled-back invertible sheaves descend, and finitely many equalities between them hold at
+  a finite stage; used in 1.4(ii), for the line bundles, sections and marks of a panel over a field
+  algebraic over a finite field.
 
 ## References
 
