@@ -1,0 +1,53 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArithmeticTensorProductFormulaPartVII"
+
+[[source]]
+id = "ATG"
+authors = "OpenAI"
+title = "Arithmetic tensor geometry"
+year = 2026
+locator_scheme = "theorem"
+locator = "Section 9.1 (pp. 35-36); Section 9.2 and Lemma 9.2 (p. 37); Section 10.1 (p. 38) and Lemma 10.1 (p. 39); Section 10.6 (p. 47); Section 10.7 (p. 50); Lemma 11.1 (p. 51); Section 15.3 (p. 71) with display (15.2) (p. 72); Section 15.4 (p. 72)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+fetched_at = "2026-12-21T23:01:37Z"
+sha256 = "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["12"]
+version_note = "December 11, 2026 edition (title page dated December 9, 2026), openai/math commit 25d68c07, Apache-2.0; not peer reviewed. Printed page numbers equal the PDF page positions."
+
+[[source]]
+id = "OAI26"
+authors = "OpenAI"
+title = "Euclidean geometry in the asymptotic spectrum of tensors"
+year = 2026
+locator_scheme = "theorem"
+locator = "Theorem 13.1 (p. 63); Lemma 13.3 (pp. 68-69)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+fetched_at = "2026-12-21T23:02:16Z"
+sha256 = "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["12"]
+version_note = "Preprint dated November 24, 2026, openai/math commit 25d68c07, Apache-2.0; not peer reviewed. Printed page numbers are the running-head numbers."
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/HeckeWeil/Flats/Press (all files named in the Source lines), Flats/Wire/Bus.lean (Ready), Flats/Press/Result.lean (the instance of FeedbackAPI), Flats/Press/FeedbackAPI.lean (FeedbackAPI)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/HeckeWeil/Flats/Press/Result.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/HeckeWeil/Flats/Press/Result.lean"
+fetched_at = "2026-12-21T23:02:29Z"
+sha256 = "3234429fd22aae71026b7ac082634789a03d0c6b3776be5d0d81bc34e92200e3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+version_note = "openai/math commit 25d68c07, lean/LICENSE Apache-2.0; machine-written, unrefereed, not built here. Filed line locators checked at this commit."
