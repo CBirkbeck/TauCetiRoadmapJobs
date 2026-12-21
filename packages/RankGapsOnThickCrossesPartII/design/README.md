@@ -714,13 +714,22 @@ identity is (iii) for the graph bundle.
 
 **Checks.**
 
-- *Detection needs the width.* With b = 0, K + C = 0 and w = 1, the condition
-  2(b + 1 + K + C) ≤ w fails. On D_1 the jet z equal to t^{−1} at the marks of side Y and 0 at
-  those of side W has ℓ_W·t_m(z) = 0 for m = 1. It need not be meromorphic, but nothing in the
-  slot sees its side Y.
-- *Fitting is needed for injectivity of the tip.* If m_i + n > w, the tip t_m can kill the
-  expansion x^{n−1}·t^{w−m_i−n+1} of a section, whose horizontal order w − m_i ≥ 0 lies at or
-  above the cut.
+- *Detection needs the width.* On D_1 take E = L_H, m = b = 0 and w = 1. The axis a_W, a section
+  of H, has expansion α_W, equal to 1 − t at the marks of side Y and to t at those of side W. It
+  lies in M(E) ∩ inside(0), and its tip is 1 at the marks of side Y and 0 at those of side W:
+  nonzero, and killed by ℓ_W. So E is not W-detected at (0, 1). The condition of (ii) fails for
+  all valid bounds: every scalar bound K is ≥ 1, since 1 ∈ M_O has horizontal order 0, and every
+  pole bound C is ≥ 0, since A·B = 1. So 2(b + 1 + K + C) ≥ 4 > 1.
+- *The tip can kill a section.* On D_2 take E = L_H, m = 0 and w = 1. The section x ≠ 0 has
+  expansion x, of vertical order 0 and horizontal order 1, so its tip π_1(x) is 0. Here the upper
+  fitting inequality 0 + 2 ≤ 1 fails, and E is not W-detected at (0, 1), since x is a nonzero
+  element of M(E) ∩ inside(0) with tip 0. Fitting alone does not prevent this: on D_1, with
+  E = L_{H²}, the margin 0 fits (1, 1), and the section yw, with expansion α_Yα_W = t(1 − t), has
+  tip π_1(t(1 − t)) = 0. Injectivity in (iii) comes from W-detection.
+- *What fitting gives.* If m fits (n, w), a vector of inside(m) with tip 0 has horizontal order
+  ≥ w − m_i ≥ n in coordinate i, hence vertical order ≥ 1. The onto and codimension clauses of
+  (iii) use this. Without fitting it fails: for n = 1, w = 1 and m = 2, the jet t^{−1} lies in
+  inside(2) and its tip π_1(t) is 0, but it is not vertical.
 - *The library's form.* OAI26lib proves the adequacy clauses for algebraically closed k
   (ThickenedCross/Adequate.lean, Adequate).
 
@@ -1038,6 +1047,12 @@ Fix a stage over a finite-dimensional C and a finite set ι. Define:
 - *Nilpotence.* λ_i raises mass by at least 1, so λ_i^q = 0. The λ_i commute, and in characteristic
   p, with q a power of p, u_i^q = 1 + λ_i^q = 1. So ν_i = u_i^{−1} for i ≠ 0. With q = 2 and one
   symbol of weight 1, 𝒟 = {0, {z}}, λ_i(w)(0) = ζ_z^{(i)}·w({z}) and λ_i(w)({z}) = 0.
+- *Position 0 keeps u_0.* ν_0 = u_0 differs from u_0^{−1} once q ≥ 3. Take k = 𝔽₃,
+  C = k[ε]/(ε³), q = 3, 𝔞 = (ε), F the projection onto the constants, one twist with μ = 1, one
+  symbol z of weight 1 with ζ_z = ε, and ι a point. Let w be 1 ⊗ 1 ⊗ 1 ⊗ 1 at the bag {z} and 0 at
+  the other bags, and v = λ_0 w, which is ε ⊗ 1 ⊗ 1 ⊗ 1 at the bag 0 and 0 elsewhere. Then
+  λ_0 v = 0, so ν_0 w = w + v, while u_0^{−1} w = u_0² w = w + 2v. At q = 2 the two agree, since
+  u_0² = 1.
 - *Counting bags.* For q = 3 and symbols of weights 1 and 2, the bags are ∅, {z₁}, {z₁, z₁} and
   {z₂}, with rooms 3, 2, 1 and 1.
 - *Tails.* tail(0) = U. tail(room a) ⊆ tail(1), since room(a) ≥ 1.
@@ -1406,8 +1421,10 @@ GraphRelations.lean (Readers.recovers).
   negative positions. Over a field where q ≠ 0 these do not cancel, and the stage of 10.1 does not
   exist there.
 - *Fitting of the merged margins is used.* The pair and graph tests live on ι² and ι^{Pos}, with the
-  merged margins. If those do not fit (qA, w), the tips of products are not products of tips, by
-  the Check of 9.3 on fitting.
+  merged margins. The route reads a relation among their tips as one among jets modulo M + 𝒱, and
+  so as a class of H¹ (8.5(ii)). That needs a tip 0 to force a vertical jet, which holds at a
+  margin that fits (qA, w) and fails at one that does not (the Check of 9.3 on what fitting
+  gives). Truncation itself stays multiplicative at every margin ≥ 0 (8.1(b)).
 - *The rigidity range.* At T = 1 the glueing at U = 3 uses rigidity of scalar sections at the twists
   6, 9 and 12, and detection uses 3 and 6. Rigidity at the twists up to 3T = 3 alone does not reach
   them; the first clause of evaluation-goodness, with m ≤ 4, does.
