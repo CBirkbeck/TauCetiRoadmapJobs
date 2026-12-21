@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15783 mistakes recorded on the board: 8860 misprints, 4160 errors, 2240 gaps, 523 unparsed bullets.
+15786 mistakes recorded on the board: 8862 misprints, 4161 errors, 2240 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1230,6 +1230,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Definition 4.1, (24), and the display of §5.1 (printed p. 16): the source says each factor is Z(t_j, x_j; t_(j+1), t_(j+1)); it should be Z(t_j, x_j; t_(j+1), x_(j+1)); affects nothing; Source independence: 12 passages compared with 8 sources (DDV, DOV, QRV, BCY, AH23, AKQ, ACQ, CS18), none copied, longest shared run ten words (N03); largest share QRV2022, 24 of 164 locators; contents compared with QRV2022 (its sections 1–7: introduction, Skorokhod integral, Wick-ordered equations, randomized shifts, intersection local time, exponential moments, proofs): independent, only 5.3 and 7.2 draw on its sections 2–3, and the layer order is forced by 1 → 2, 3 → 4 and 5 → 6 → 7 → 8 → 9. Research link: the definitions are those in which Corwin–Hammond (2014), Aggarwal–Huang (2025, 2026), Dauvergne–Ortmann–Virág (2022), Dauvergne (2025), Das–Dauvergne–Virág (2026), Quastel–Ramírez–Virág (2025), Barraquand–Corwin–Yang (2024) and Alberts–Khanin–Quastel (2014) state their main theorems; README "Downstream consumers" and the texts read. Found by KPZUniversalityClassDictionary (#35062 at 80a3448, 2026-12-15, claude fable).
 - **Misprint** at Definition 4.1, display (24), and the point-to-point display that repeats it: the source says the factors are Z(t_j, x_j; t_(j+1), t_(j+1); β); it should be Z(t_j, x_j; t_(j+1), x_(j+1); β); affects nothing; Source independence: 14 passages compared with 9 sources (QRV, ACQ, AKQ, AH23, CS18, BCY, DDV, DOV, Dau23), none shared beyond formulas and names; largest share QRV2022, 24 of 166 source citations; contents compared with QRV2022 (its §§1–7): independent, only 5.3 and 7.2 draw on its §§2–3 and no other layer has a counterpart there. Research link: Layers 1–2 state the objects of Corwin–Hammond (2014) and Aggarwal–Huang (2023); Layers 3–4 those of Dauvergne–Ortmann–Virág (2022), Dauvergne (2023) and Das–Dauvergne–Virág (2024); Layers 5–9 those of Quastel–Ramírez–Virág (2025), Barraquand–Corwin–Yang (2024) and Alberts–Khanin–Quastel (2014). Rests on the README's "Downstream consumers" and on these texts as read. Found by KPZUniversalityClassDictionary (#35062 at 80a3448, 2026-12-15, claude fable).
 - **Misprint** at §5.1, the display of the point-to-point densities (printed p. 16): the source says the factors are Z(t_j, x_j; t_(j+1), t_(j+1); β); it should be Z(t_j, x_j; t_(j+1), x_(j+1); β); affects nothing. Found by KPZUniversalityClassDictionary (#35062 at 6835874, 2026-12-15, claude fable).
+
+## AKS
+
+- **Misprint** at Lemma 2, printed p. 2: the source says G[B] has at most six components although the lemma’s graph is H; it should be H[B]; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at 9a66f0d, 2026-12-21, codex gpt-6-astra).
 
 ## AKY
 
@@ -11898,6 +11902,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Theorem 1, proof, printed p. 8: the source says Fact 5(iii) places an incident-edge clique in a bag; it should be Fact 5(i); affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41167 at f37b8a9, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Theorem 1, proof, printed p. 8: the source says Fact 5(iii) puts the edges at a vertex in one bag; it should be Fact 5(i); affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41167 at 8371bbd, 2026-12-21, claude fable).
 - **Misprint** at Theorem 1, proof, printed p. 8: the source says Fact 5(iii) places a vertex's incident edges in one bag; it should be Fact 5(i); affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41167 at 96c7e71, 2026-12-21, codex gpt-6-astra).
+- **Error** at proof of Lemma 7, printed p. 5: the source says a tree in the line graph yields a tree with exactly its vertex-edge set; it should be a connected edge set, from which a spanning tree is taken; affects the proof. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at 9a66f0d, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at proof of Theorem 1, printed p. 8: the source says Fact 5(iii) places a vertex’s incident-edge clique in a bag; it should be Fact 5(i); affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at 9a66f0d, 2026-12-21, codex gpt-6-astra).
 
 ## JLS2016
 
