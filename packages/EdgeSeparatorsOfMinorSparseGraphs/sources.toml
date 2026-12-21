@@ -62,13 +62,9 @@ title = "Graph Theory, sixth edition, Chapter 7 (Extremal graph theory), free pr
 year = 2025
 locator_scheme = "theorem"
 locator = "Proposition 7.2.1"
-url = "https://www.math.uni-hamburg.de/%68ome/diestel/books/graph.theory/preview/Ch7.pdf"
-fetched_from = "https://www.math.uni-hamburg.de/%68ome/diestel/books/graph.theory/preview/Ch7.pdf"
-fetched_at = "2026-12-21T08:22:04Z"
-sha256 = "79fc1cb0e62d62358f4a694c76626cf6e853f37dacacf287a03612fc708b82f6"
-licence_class = "author-page"
-status = "certified"
-accessed = "2026-12-21"
+licence_class = "none"
+status = "waived"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/41369#issuecomment-7922928591"
 cited_for = ["2(a)"]
 
 [[source]]
