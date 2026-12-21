@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LocalCertificationOfGraphProperties"
+
+[[source]]
+id = "GoosSuomela2016"
+authors = "Mika Göös, Jukka Suomela"
+title = "Locally Checkable Proofs in Distributed Computing"
+year = 2016
+doi = "10.4086/toc.2016.v012a019"
+locator_scheme = "theorem"
+locator = "Definition 2.2; Theorems 5.1, 6.1, 7.1, 7.2; Sections 2.1, 2.2, 3, 3.1, 5.1, 5.3-5.4, 6, 7.1; Table 2"
+url = "https://theoryofcomputing.org/articles/v012a019/v012a019.pdf"
+fetched_from = "https://theoryofcomputing.org/articles/v012a019/v012a019.pdf"
+fetched_at = "2026-12-21T18:51:06Z"
+sha256 = "e9f23f4e355781cb120bd4703709ce59e506862b16d30037178502ed1f9b5892"
+licence_class = "publisher-open"
+status = "certified"
+accessed = "2026-12-21"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/40836#issuecomment-7922927207"
