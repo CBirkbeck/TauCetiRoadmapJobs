@@ -1282,6 +1282,7 @@ Locators: OAI26lib HeckeWeil/Prism/KernelAPI.lean (bose_hinge, partition_full, p
 - *Projection.* On a unit direction, B_0 projects to the density Σ_n n·e^(−n|t|) = 1/(4·sinh²(t/2)) off 0. Then ∫_a^∞ (t − a)·Σ_n n·e^(−nt) dt = Σ_n e^(−na)/n = ln Z_0(a), as (f) says. At a = 1 both sides are ≈ 0.458675.
 - *(h) at q = 2.* ∫ ‖x‖ dB_2 = 4·ln 2 ≈ 2.772589.
 - *The hypothesis a > 0 at q = 0 is needed.* ∫ ⟨e, x⟩⁺ dB_0 = ∞, since β(r)·r³ ~ 1/(πr) near 0. The library's tsum gives Z_0(0) = 0, a junk value.
+- *The formula of (g) needs a > 0.* At a = −ln 2 the terms of Z_0(a) are 2ⁿ, so the series diverges and the library's tsum gives Z_0(−ln 2) = 0, while 1/(1 − e^(ln 2)) = −1. At a = ln 2 both sides are 2.
 
 ### Examples
 

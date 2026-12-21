@@ -1688,10 +1688,11 @@
      "id": "9.5",
      "kind": "theorem",
      "name": "TauCeti.ArithmeticTensor.integral_hinge_boseMeasure",
-     "statement": "(f) ∫ (⟨u, x⟩ − a)⁺ dB_q = ‖u‖·ln Z_q(a/‖u‖) for a > 0, or q ≥ 1 and a ≥ 0; (g) Z_0(a) = 1/(1 − e^(−a)), Z_q(0) = q; (h) ∫ f dB_q = √(2π)·(∫ f dγ_Site)·ln q for q ≥ 1 and homogeneous f ∈ PL.",
+     "statement": "(f) ∫ (⟨u, x⟩ − a)⁺ dB_q = ‖u‖·ln Z_q(a/‖u‖) for a > 0, or q ≥ 1 and a ≥ 0; (g) Z_0(a) = 1/(1 − e^(−a)) for a > 0, and Z_q(0) = q for q ≥ 1; (h) ∫ f dB_q = √(2π)·(∫ f dγ_Site)·ln q for q ≥ 1 and homogeneous f ∈ PL.",
      "hypotheses": [
       "a > 0, or q ≥ 1 and a ≥ 0 (for (f))",
-      "q ≥ 1 (for (h))"
+      "a > 0 (for Z_0(a) = 1/(1 − e^(−a)) in (g))",
+      "q ≥ 1 (for Z_q(0) = q in (g), and for (h))"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -1709,7 +1710,7 @@
       {
        "name": "occupationPartition_zero",
        "role": "theorem",
-       "statement": "Z_q(0) = q"
+       "statement": "Z_q(0) = q for q ≥ 1"
       },
       {
        "name": "integral_homogeneous_boseMeasure",
@@ -1732,6 +1733,11 @@
        "name": "a = 0 at q = 0",
        "kind": "non-example",
        "statement": "∫⟨e,x⟩⁺ dB_0 = ∞"
+      },
+      {
+       "name": "geometric series off its domain",
+       "kind": "non-example",
+       "statement": "a = −ln 2, q = 0: the terms of Z_0(a) are 2ⁿ, the series diverges and tsum gives Z_0(−ln 2) = 0, while 1/(1 − e^(ln 2)) = −1; at a = ln 2 both sides are 2"
       }
      ]
     }
