@@ -34,8 +34,6 @@ tensors of SpectralPointsOfPlacedTensors 9.1 over a commutative ring.
 
 Stated here:
 
-* a price system, read with the value `-∞` at zero tensors, is a local price for the trivial
-  absolute value at its shared-bit price (README 1.5, `PriceSystem.isLocalPrice`);
 * for every `m ≥ 2` the crossing has no exact resolution modulo `m` (README 3.3,
   `not_hasExactResolutionMod`);
 * on a convex set of a real inner product space, the shared-bit price of every price system is the
@@ -60,8 +58,10 @@ forms hold by 6.3 and 6.4 and are stated through them: `(P)_p`, `(S)_p` and `(N)
 `exists_isGeometricPrice`, `exists_priceSystem_sharedBitPrice_eq` and `not_hasCheapResolutions` at
 the algebraic closure of `𝔽_p` and at `𝔽_p`, and `(P′)_p` is stated; so their equivalence is not
 restated. README 6.2 is the characteristic-`p` case of 6.4, and 6.4(e) follows from 6.4(d) at the
-corners of a unit square; neither is restated. The other targets of the README (among them the
-comparisons of Layer 1 other than 1.5, the residue reading of Layer 2, 3.1, 3.2, the dual-test
+corners of a unit square; neither is restated. The reading of a price system as a local price for
+the trivial absolute value, used in README 1.4 and 5.1, is ArithmeticTensorPrices 9.4 and is not
+restated. The other targets of the README (among them the comparisons of Layer 1, the residue
+reading of Layer 2 with its local certificates and polygons, 3.1, 3.2, the dual-test
 statements of Layers 4 and 5, and joint convexity 5.1, which places several legs at one site) are
 not restated here.
 -/
@@ -222,12 +222,6 @@ finite set `S`; it is `0` when `S` has at most one point. -/
 def PriceSystem.sharedBitPrice (H : PriceSystem K X) (S : Finset X) : ℝ :=
   H.price S (label Finset.univ 2)
 
-/-- README 1.5: a price system read as a function of placed tensors with values in `ℝ ∪ {-∞}`:
-its price at nonzero tensors and `-∞` at zero tensors. -/
-def PriceSystem.toLocalPrice (H : PriceSystem K X) (S : Finset X) (T : CoordTensor K S) :
-    WithBot ℝ := by
-  classical exact if IsNonzero T then ((H.price S T : ℝ) : WithBot ℝ) else ⊥
-
 end PriceSystems
 
 section FirstIntrinsicVolume
@@ -308,23 +302,6 @@ def HasCheapResolutions : Prop :=
             npowRec (v k) (label {1, 2} 2 * label {3, 0} 2))
 
 end Crossing
-
-/-! ## Layer 1: Dual-test prices, price systems and local prices -/
-
-section LocalPrices
-
-variable {K : Type*} [Field K] {X : Type*} [PseudoMetricSpace X] [DecidableEq X]
-
-/-- README 1.5: a price system `H` on a pseudometric space over a field `K`, given the value `-∞`
-at zero tensors, is a local price for the trivial absolute value of `K` at the width function
-`δ = H.sharedBitPrice`: the ordinary sum of a block family on a nonempty finite set `S` of sites
-costs `soft_(δ(S))` of the prices of its members. It is the converse of ArithmeticTensorPrices
-9.3(b). -/
-theorem PriceSystem.isLocalPrice [DecidableEq K] (H : PriceSystem K X) :
-    IsLocalPrice (AbsoluteValue.trivial : AbsoluteValue K ℝ) H.sharedBitPrice H.toLocalPrice := by
-  sorry
-
-end LocalPrices
 
 /-! ## Layer 3: Exact resolutions of the crossing modulo an integer -/
 

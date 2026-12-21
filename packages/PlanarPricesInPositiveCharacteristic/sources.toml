@@ -4,7 +4,7 @@ roadmap = "PlanarPricesInPositiveCharacteristic"
 [[source]]
 id = "OAI26lib"
 locator_scheme = "section"
-locator = "lean/OAI at commit 25d68c0: AlgebraicGeometry/FunctionFieldBSD/SpectralPrices (Spec.lean, Existence.lean, NonTree.lean, Exact.lean, NoPatch.lean); NumberTheory/Transcendence/Tensor/Diagonal (Flavor.lean, Near.lean, Soup.lean, Host.lean, SoupFast.lean, GrammarKnit.lean, GrammarSpec.lean, PatchSpec.lean, Final.lean, PatchFinish.lean); NumberTheory/Transcendence/Schanuel/TensorPrice/Basic.lean; NumberTheory/Transcendence/Schanuel/Cube/Geodesic.lean; consumer AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Shear.lean; module paths and declarations per README section"
+locator = "lean/OAI at commit 25d68c0, .lean files: AlgebraicGeometry/FunctionFieldBSD/SpectralPrices (Spec, Existence, NonTree, Exact, NoPatch); NumberTheory/Transcendence/Tensor/Diagonal (Flavor, Near, Soup, Host, SoupFast, GrammarKnit, GrammarSpec, PatchSpec, Final, PatchFinish; Map, Disk, DiskSpec, DiskRouting, DiskPanel, SeparatorSpec, SeparatorTree, SeparatorGraded, SeparatorNumeric, SeparatorConstruction, MesoSpec, SeparatorMeso; PatchInitial, PatchPolygon, PatchCut, PatchDecoder, PatchUncross, PatchStraighten; HostSimulate, GrammarStep, PhaseA, PhaseBOutput); NumberTheory/Transcendence/Schanuel/TensorPrice/Basic; NumberTheory/Transcendence/Schanuel/Cube/Geodesic; consumer AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Shear; module paths and declarations per README section"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/Existence.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/Existence.lean"
 fetched_at = "2026-12-20T22:38:45Z"
@@ -12,11 +12,11 @@ sha256 = "686d4a592699a9607ec46bc7b166928d07f701fe633ba3c175e4ad2539ed2a82"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
-cited_for = ["1.1", "1.2", "2.1", "2.2", "2.3", "3.1", "3.2", "3.3", "4.1", "4.2", "4.3", "6.1", "6.3"]
+cited_for = ["1.1", "1.2", "2.1", "2.2", "2.3", "2.4", "2.5", "3.1", "3.2", "3.3", "4.1", "4.2", "4.3", "6.1", "6.3"]
 authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
 year = 2026
-version_note = "Machine-written Lean 4 development, unrefereed, read as text only (nothing built): repository openai/math at commit 25d68c0 (2026-12-20), lean/LICENSE Apache-2.0. Fetched file: AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/Existence.lean; the other modules cited were read through the sources service at the same commit as raw files (Spec, NonTree, Exact, NoPatch, Diagonal/Flavor, Near, Soup, Host, SoupFast, GrammarKnit, GrammarSpec, PatchSpec, Final, Schanuel/TensorPrice/Basic, Schanuel/Cube/Geodesic, RankTests/Rectangles/Shear); TensorPrice/Labels.lean and TensorPrice/Mask.lean were refused by the service as unrecognised files and are not cited. The README cites modules by file and declaration name, not by line. Its short entries (ShortEntry, Basic.lean) hold for every element when the field is not a number field, as in ArithmeticTensorPricesPartII 8.4."
+version_note = "Machine-written Lean 4 development, unrefereed, read as text only (nothing built): repository openai/math at commit 25d68c0 (2026-12-20), lean/LICENSE Apache-2.0. Fetched file: AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/Existence.lean; every other module named in the locator was read through the sources service at the same commit as a raw file; TensorPrice/Labels.lean and TensorPrice/Mask.lean were refused by the service as unrecognised files and are not cited. The README cites modules by file and declaration name, not by line. Its short entries (ShortEntry, Basic.lean) hold for every element when the field is not a number field, as in ArithmeticTensorPricesPartII 8.4."
 
 [[source]]
 id = "OAI26TCD"

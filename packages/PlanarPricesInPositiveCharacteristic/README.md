@@ -1,17 +1,17 @@
 # Roadmap: planar prices in positive characteristic
 
-**Summary.** A dual-test price on a set of sites over a field K is a nonnegative function of the tensors over K whose legs are placed at the sites, additive under ⊗ and monotone under restriction, subject to a transaction law: an object obtained asymptotically from a finite menu, through spans tested by dual vectors, costs no more than some item on the menu. Over every field of characteristic 0 the Euclidean plane carries a dual-test price whose wire pseudometric is the Euclidean distance, by a route through number fields that does not reach positive characteristic. This roadmap proves the same in every positive characteristic, by an obstruction in characteristic p, and passes from planar dual-test prices to geometric prices, price systems and spectral points over every field.
+**Summary.** A dual-test price on a set of sites over a field K is a nonnegative function of the tensors over K whose legs are placed at the sites, with the value 0 at zero tensors, additive under tensor products of nonzero objects and monotone under restriction, subject to a transaction law: an object obtained asymptotically from a finite menu containing a nonzero object, through spans tested by dual vectors, costs no more than some item on the menu. Over every field of characteristic 0 the Euclidean plane carries a dual-test price whose wire pseudometric is the Euclidean distance, by a route through number fields that does not reach positive characteristic. This roadmap proves the same in every positive characteristic, by an obstruction in characteristic p, and passes from planar dual-test prices to geometric prices, price systems and spectral points over every field.
 
 The headline theorems:
 
 - *No exact resolution modulo m.* For every integer m ≥ 2 the crossing tensor, the product of the wires 1–3 and 2–4 on four parties, has no exact resolution modulo m: for some D ≥ 1 and infinitely many w, no sum of at most 2^⌊w/D⌋ square terms of load at most w, with integral tables bounded by 2^w, is congruent to its w-th power modulo m. Hence it has no cheap resolutions over any 𝔽_p.
 - *Planar prices.* For every prime p and every field K of characteristic p, some dual-test price on ℝ² over K has wire pseudometric ‖a − b‖. With characteristic 0, this holds over every field.
-- *From dual-test prices to geometric prices.* Over every field, every price system, given the value −∞ at zero tensors, is a local price for the trivial absolute value at its shared-bit price, which is the first intrinsic volume V₁ on convex sets; pointwise minimal dual-test prices on ℝ² with Euclidean wires are geometric prices. So over every field there are a geometric price, a price system on the plane with Euclidean wires and shared-bit price V₁, and Euclidean spectral points on finite planar sets, and the crossing has no cheap resolutions.
+- *From dual-test prices to geometric prices.* Over every field, the shared-bit price of every price system on a convex subset of a real inner product space, with the distance of the space, is the first intrinsic volume V₁; pointwise minimal dual-test prices on ℝ² with Euclidean wires are geometric prices. So over every field there are a geometric price, a price system on the plane with Euclidean wires and shared-bit price V₁, and Euclidean spectral points on finite planar sets, and the crossing has no cheap resolutions.
 - *The planar forms.* For each prime p, five planar statements in characteristic p, from a geometric price over 𝔽̄_p and Euclidean spectral points on finite planar sets to planar dual-test prices and no cheap resolutions over 𝔽_p, are equivalent, and they hold.
 
-ArithmeticTensorPricesPartII supplies dual-test prices and their laws, the tensor-free metric theorem, the diagonal argument and the characteristic-0 statements. SpectralPointsOfPlacedTensors supplies price systems, the crossing tensor with its four-point criterion, and the five laws characterising V₁. ArithmeticTensorPrices supplies local and geometric prices.
+ArithmeticTensorPricesPartII supplies dual-test prices and their laws, the tensor-free metric theorem, the diagonal argument and the characteristic-0 statements. SpectralPointsOfPlacedTensors supplies price systems, the crossing tensor with its four-point criterion, and the five laws characterising V₁. ArithmeticTensorPrices supplies local and geometric prices, and the reading of a price system as a local price for the trivial absolute value.
 
-Layer 1 compares dual-test prices, price systems and local prices. Layer 2 reads the diagonal argument modulo m, and Layer 3 shows that no exact resolution modulo m exists. Layer 4 builds a non-tree dual-test price over 𝔽_p and spreads it over the plane. Layer 5 proves convexity, the shared bit and homogeneity, which make minimal planar dual-test prices geometric. Layer 6 states the planar forms, prime by prime and over every field.
+Layer 1 compares dual-test prices, price systems and local prices. Layer 2 states the local certificates and the polygons on which the diagonal argument rests, and reads the argument modulo m; Layer 3 shows that no exact resolution modulo m exists. Layer 4 builds a non-tree dual-test price over 𝔽_p and spreads it over the plane. Layer 5 proves convexity, the shared bit and homogeneity, which make minimal planar dual-test prices geometric. Layer 6 states the planar forms, prime by prime and over every field.
 
 ## Conventions
 
@@ -21,13 +21,13 @@ Layer 1 compares dual-test prices, price systems and local prices. Layer 2 reads
 - **Tree-like.** A function d on the pairs of four sites 1, 2, 3, 4 is tree-like when the largest of d(1, 2) + d(3, 4), d(1, 3) + d(2, 4) and d(1, 4) + d(2, 3) is attained at least twice (the four-point condition of SpectralPointsOfPlacedTensors, Conventions). It is *non-tree at the crossing pairing* when d(1, 3) + d(2, 4) > max(d(1, 2) + d(3, 4), d(1, 4) + d(2, 3)); every violation of the four-point condition on four distinct sites becomes this one after relabelling the sites. Witness: on the corners 1, 2, 3, 4 of a unit square in cyclic order, the Euclidean distance gives 2√2 ≈ 2.828 > 2 = 2, so it is non-tree at the crossing pairing.
 - **Units and values at zero.** Logarithms are to base 2 and prices are in bits. Witness: a wire E_ab(4) between sites at distance 3 costs 3·log₂ 4 = 6 under every dual-test price with Euclidean wires. Dual-test prices and price systems take the value 0 at zero tensors; local and geometric prices take the value −∞ exactly there. Where a dual-test price or a price system is read as a local price, it is given the value −∞ at zero tensors, and conversely (ArithmeticTensorPrices, Conventions).
 - **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0; module paths are under lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices (the folder FF below) or lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal (the folder D below). Its prices Price K S are the dual-test prices of ArithmeticTensorPricesPartII §8.4 in bits, with the same notion of short entries (an element is short whenever K is not a number field). Its flavour dyadic is the reading of ArithmeticTensorPricesPartII §8.1, and its flavour residue m is the residue reading at m of 2.1. Its Resolution m is an exact resolution modulo m (3.1). Its predicate NonTree, for a function of pairs on any type, says that some four points violate the four-point condition strictly; on four sites this is non-tree at the crossing pairing after relabelling.
-- **Sources and route detail.** Every statement below has its route written here, except the four inputs of 2.2, which are stated with locators only, as the five inputs of ArithmeticTensorPricesPartII §8.1 are there, and the steps of 3.2, which are outlined. Each section has a line "Route detail": "in full" means that every step is written out here; otherwise the line names the steps written here and the OAI26lib modules whose theorems carry the others. The library is machine-written and unrefereed. OAI26TCD and OAI26 are unrefereed manuscripts; no statement rests on them, and they are compared with this roadmap in Scope and ownership.
-- **Two routes.** The absence of cheap resolutions over 𝔽_p (3.3) has a second route through the statements of ArithmeticTensorPricesPartII: a geometric price over ℚ with the product formula (its 9.2(b)) has a residue geometric price over 𝔽_p (its 2.3(b)), and a geometric price over 𝔽_p excludes cheap resolutions (ArithmeticTensorPrices §9.3(d)). 3.3 for every m ≥ 2 follows from that route too, through a prime factor of m and 3.1(a)–(b). So 3.3 and everything in Layers 4–6 that uses it hold through either set of library inputs: those of 2.2, or those of ArithmeticTensorPricesPartII §8.1. Only 2.3, the failure of the patch rule at m, needs the inputs of 2.2. The sections concerned say so.
-- **Formal statements.** The headline statements are stated against the pinned Mathlib and Tau Ceti in the companion Lean file, in the namespace of this roadmap; each declaration is named at its section. The encoding is that of ArithmeticTensorPrices and ArithmeticTensorPricesPartII (Conventions, "Formal statements"): a tensor on a finite set S of sites is a coordinate tensor whose parties are the points of S, that is, a placed tensor with its legs grouped at their sites (SpectralPointsOfPlacedTensors §1.3), and a function of placed tensors is a family of functions on the tensors on the finite sets of sites. A roadmap file cannot import another, so the definitions of the suppliers that the statements use are restated in the Lean file under their names there: `IsNonzero`, `label`, `pad`, `IsPrice`, `PriceSystem`, `PriceSystem.sharedBitPrice`, `firstIntrinsicVolume` and `HasCheapResolutions` of SpectralPointsOfPlacedTensors, and `softMax`, `IsIntegralRestriction`, `IsBlockFamily`, `IsFlexiblePrice`, `IsLocalPrice`, `moveSites` and `IsGeometricPrice` of ArithmeticTensorPrices, in the form ArithmeticTensorPricesPartII gives them. `label` is written over any type with 0 and 1, and the crossing tensor and the tensor Y₁^⊗u ⊗ Y₂^⊗v over a commutative ring are `crossingTensor` and `squareTensor`. Spectral points are the members of Tau Ceti's `TauCeti.asymptoticSpectrum` for restriction, powers are `npowRec`, and the parties 1, 2, 3, 4 of Layer 3 are 0, 1, 2, 3 of `Fin 4`. The statements of 1.5, 3.3, 5.2, the form (P′)_p of 6.3, and 6.4(b), (c), (d) and (f) are in the Lean file. The dual-test prices of Layers 1, 4 and 5, and with them 4.3, 5.4, the equivalence 6.1 and 6.4(a), are not: their transaction law moves legs along maps of sites, which may send distinct legs to one site. That is the grouping of legs of SpectralPointsOfPlacedTensors §1.1, which neither library has; ArithmeticTensorPricesPartII leaves its 8.4(d) out of its Lean file for the same reason. Joint convexity 5.1 is not stated there either, as its placements may also send distinct legs to one site. The residue reading of Layer 2 and the statement 3.2 are not stated there: their definitions are those of ArithmeticTensorPricesPartII §8.1, which its Lean file does not restate. 3.1 is a comparison on the way to 3.3, 6.2 is the characteristic-p case of 6.4, and 6.4(e) follows from 6.4(d) at the corners of a unit square; none of them is restated.
+- **Sources and route detail.** Every statement below has its route written here; for 2.2, 2.3 and 2.4 the route is an outline of the library's steps. 2.2 and 2.3 state, once for both readings, the local certificates and the polygon calculus on which the library's proofs of the inputs of ArithmeticTensorPricesPartII §8.1, of 2.4 and of 3.2 rest, and 2.4 reduces the four inputs of the residue reading to 2.2. Each section has a line "Route detail": "in full" means that every step is written out here; otherwise the line names the steps written here and the OAI26lib modules whose theorems carry the others. The library is machine-written and unrefereed. OAI26TCD and OAI26 are unrefereed manuscripts; no statement rests on them, and they are compared with this roadmap in Scope and ownership.
+- **Two routes.** The absence of cheap resolutions over 𝔽_p (3.3) has a second route through the statements of ArithmeticTensorPricesPartII: a geometric price over ℚ with the product formula (its 9.2(b)) has a residue geometric price over 𝔽_p (its 2.3(b)), and a geometric price over 𝔽_p excludes cheap resolutions (ArithmeticTensorPrices §9.3(d)). 3.3 for every m ≥ 2 follows from that route too, through a prime factor of m and 3.1(a)–(b). So 3.3 and everything in Layers 4–6 that uses it hold through either set of library inputs: those of 2.4, or those of ArithmeticTensorPricesPartII §8.1. Only 2.5, the failure of the patch rule at m, needs the inputs of 2.4. The sections concerned say so.
+- **Formal statements.** The headline statements are stated against the pinned Mathlib and Tau Ceti in the companion Lean file, in the namespace of this roadmap; each declaration is named at its section. The encoding is that of ArithmeticTensorPrices and ArithmeticTensorPricesPartII (Conventions, "Formal statements"): a tensor on a finite set S of sites is a coordinate tensor whose parties are the points of S, that is, a placed tensor with its legs grouped at their sites (SpectralPointsOfPlacedTensors §1.3), and a function of placed tensors is a family of functions on the tensors on the finite sets of sites. A roadmap file cannot import another, so the definitions of the suppliers that the statements use are restated in the Lean file under their names there: `IsNonzero`, `label`, `pad`, `IsPrice`, `PriceSystem`, `PriceSystem.sharedBitPrice`, `firstIntrinsicVolume` and `HasCheapResolutions` of SpectralPointsOfPlacedTensors, and `softMax`, `IsIntegralRestriction`, `IsBlockFamily`, `IsFlexiblePrice`, `IsLocalPrice`, `moveSites` and `IsGeometricPrice` of ArithmeticTensorPrices, in the form ArithmeticTensorPricesPartII gives them. `label` is written over any type with 0 and 1, and the crossing tensor and the tensor Y₁^⊗u ⊗ Y₂^⊗v over a commutative ring are `crossingTensor` and `squareTensor`. Spectral points are the members of Tau Ceti's `TauCeti.asymptoticSpectrum` for restriction, powers are `npowRec`, and the parties 1, 2, 3, 4 of Layer 3 are 0, 1, 2, 3 of `Fin 4`. The statements of 3.3, 5.2, the form (P′)_p of 6.3, and 6.4(b), (c), (d) and (f) are in the Lean file. The dual-test prices of Layers 1, 4 and 5, and with them 4.3, 5.4, the equivalence 6.1 and 6.4(a), are not: their transaction law moves legs along maps of sites, which may send distinct legs to one site. That is the grouping of legs of SpectralPointsOfPlacedTensors §1.1, which neither library has; ArithmeticTensorPricesPartII leaves its 8.4(d) out of its Lean file for the same reason. Joint convexity 5.1 is not stated there either, as its placements may also send distinct legs to one site. Layer 2 and the statement 3.2 are not stated there: their definitions are those of ArithmeticTensorPricesPartII §8.1, which its Lean file does not restate, or are built on them. 3.1 is a comparison on the way to 3.3, 6.2 is the characteristic-p case of 6.4, and 6.4(e) follows from 6.4(d) at the corners of a unit square; none of them is restated.
 
 ## Layer 1: Dual-test prices, price systems and local prices
 
-This layer compares the three notions of price that the rest of the roadmap passes between. Outside number fields a dual test is an exact span, and dual-test prices and price systems are the same objects; every price system is a local price for the trivial absolute value.
+This layer compares the three notions of price that the rest of the roadmap passes between. Outside number fields a dual test is an exact span, and dual-test prices and price systems are the same objects; every dual-test price is a local price for the trivial absolute value.
 
 ### 1.1 Dual tests outside number fields
 
@@ -89,49 +89,28 @@ Route detail: in full.
 
 Prove: let K be a field, X a set of sites and p a dual-test price on X over K. The function F equal to p on nonzero objects and to −∞ at zero objects is a local price for the trivial absolute value of K on X at the width function w_p (ArithmeticTensorPrices §8.4), whose pair values are w_p({a, b}) = d_p(a, b).
 
-*Needs:* 1.2, 1.5; ArithmeticTensorPrices §8.4.
+*Needs:* 1.2; ArithmeticTensorPrices §8.4 and ArithmeticTensorPrices Layer 9 (its section on price systems as local prices).
 
-Route: by 1.2, p restricted to the finite sets of sites is a price system on (X, d_p) with shared-bit price w_p, and every object has the price of its grouped tensor. By 1.5 that price system, given the value −∞ at zero tensors, is a local price for the trivial absolute value at its shared-bit price w_p.
+Route: by 1.2, p restricted to the finite sets of sites is a price system on (X, d_p) with shared-bit price w_p, and every object has the price of its grouped tensor. By ArithmeticTensorPrices §9.4 that price system, given the value −∞ at zero tensors, is a local price for the trivial absolute value at its shared-bit price w_p.
 
-Route detail: in full, given 1.5.
+Route detail: in full, given ArithmeticTensorPrices §9.4.
 
 **Checks.**
 
 - *Two sites.* On X = {a, b} with d_p(a, b) = g > 0, F is g·log₂ rank, the cut price of ArithmeticTensorPrices §8.4 for A = {a}. On the block family e₀ ⊗ e₀, e₁ ⊗ e₁ the direct-sum law reads F(E_ab(2)) = g = soft_g(0, 0).
 - *Degenerate.* For the pull-back of a dual-test price along a constant map (1.2, API), w_p = 0 on every set of sites and F is 0 on every nonzero object; it is a local price at the zero width function, whose direct-sum law is the maximum.
 
-### 1.5 Price systems as local prices
-
-Prove: let K be a field and H a price system on a pseudometric space (X, d) over K (SpectralPointsOfPlacedTensors §5.1), with shared-bit price δ. Then δ is a width function on X (ArithmeticTensorPrices §8.4) with δ({a, b}) = d(a, b) for a ≠ b, and the function F equal to H on nonzero placed tensors over K with sites in X and to −∞ at zero tensors is a local price for the trivial absolute value of K at the width function δ. This is the converse of ArithmeticTensorPrices §9.3(b), and it belongs with the laws of local prices of ArithmeticTensorPrices, its Layer 9; it is stated here. Lean: F is `PriceSystem.toLocalPrice`, and the statement is `PriceSystem.isLocalPrice`.
-
-*Needs:* SpectralPointsOfPlacedTensors §§1.3, 1.4, 4.1, 4.2 and 5.1; ArithmeticTensorPrices §§8.1–8.4.
-
-Route:
-
-1. *Width function.* δ(S) = H_S(Δ_S(2)) is nonnegative for nonempty S, a price being nonnegative on nonzero tensors (SpectralPointsOfPlacedTensors §4.1, API); δ({a}) = 0, and δ({a, b}) = d(a, b) for a ≠ b (SpectralPointsOfPlacedTensors §5.1).
-2. *Flexible price.* F is −∞ exactly at zero tensors. F(T ⊗ U) = F(T) + F(U): a product of placed tensors is zero exactly when a factor is, and otherwise H is additive on it, products of placed tensors grouping to Kronecker products up to ≈ (SpectralPointsOfPlacedTensors §1.3). For c ≠ 0, cT ≈ T, so F(cT) = F(T) = log₂ 1 + F(T). The valuation ring of the trivial absolute value is K (ArithmeticTensorPrices §8.3), so F must be monotone under all restrictions; it is, as a restriction of a zero tensor is zero and H is monotone on nonzero tensors. Padding does not change F, by condition (i) of SpectralPointsOfPlacedTensors §5.1.
-3. *Block families are direct sums.* Let T₁, …, T_m be a block family on a nonempty finite S ⊆ X (ArithmeticTensorPrices §8.2), read on the grouped tensors on S. At each site of S the indices used by the members are disjoint, so the 0/1 matrix sending an index used by T_i to its copy in the i-th summand, and an index used by no member to 0, maps Σ_i T_i onto ⊕_i T_i: a nonzero coordinate of the sum is a coordinate of exactly one member, and all its indices go to that member's summand. The converse restriction is SpectralPointsOfPlacedTensors §1.4(c). So Σ_i T_i ≈ ⊕_i T_i on S.
-4. *The direct-sum law.* If S has at least two points and δ(S) > 0, then H_S = δ(S)·log₂ Φ on nonzero tensors for a spectral point Φ on S (SpectralPointsOfPlacedTensors §4.2), and Φ is additive under ⊕ and 0 at zero tensors. So 2^(F(Σ_i T_i)/δ(S)) = Φ(⊕_i T_i) = Σ_i 2^(F(T_i)/δ(S)), a zero member contributing 2^(−∞) = 0, which says F(Σ_i T_i) = soft_(δ(S))(F(T₁), …, F(T_m)) (ArithmeticTensorPrices §8.1); when every member is zero both sides are −∞. If δ(S) = 0 or S is a single point, H vanishes on nonzero tensors on S (SpectralPointsOfPlacedTensors §§4.2 and 5.1), and the law is soft₀, the maximum: the sum is nonzero exactly when some member is.
-
-Route detail: in full.
-
-**Checks.**
-
-- *The value −∞ at zero is needed.* On two points at distance g > 0, with the value 0 at zero tensors, the block family E_ab(2), 0 would ask g = soft_g(g, 0) = g·log₂(2 + 1) ≈ 1.585·g; with −∞ it asks g = soft_g(g, −∞) = g.
-- *Distance 0.* On two points at distance 0 the only price system is zero (SpectralPointsOfPlacedTensors §5.1, Checks), δ = 0, and the law is the maximum: the block family e₀ ⊗ e₀, e₁ ⊗ e₁ sums to E_ab(2), of value 0 = max(0, 0).
-- *A label is a block family.* For the cut price of ArithmeticTensorPrices §8.4 across {a} on S = {a, b, c}, read as a price system, δ(S) = g, and Δ_S(2) is the sum of the block family e₀ ⊗ e₀ ⊗ e₀, e₁ ⊗ e₁ ⊗ e₁ of value 0; the law gives soft_g(0, 0) = g = δ(S), the value of Δ_S(2) by definition.
-
 ### Examples
 
-A dual test over ℚ that is not a span; two sites; the cut pseudometric of a flattening rank on four sites; block families on two and three points.
+A dual test over ℚ that is not a span; two sites; the cut pseudometric of a flattening rank on four sites; a block family on two points.
 
 ### Dependencies
 
-1.1 uses ArithmeticTensorPricesPartII §8.4 and Mathlib's dual of a free quotient. 1.2 uses ArithmeticTensorPricesPartII §8.4 and SpectralPointsOfPlacedTensors §§1.3, 4.1 and 5.1. 1.3 uses 1.1, 1.2, ArithmeticTensorPricesPartII §8.4 and SpectralPointsOfPlacedTensors §§1.3, 4.1, 4.4 and 5.1. 1.4 uses 1.2, 1.5 and ArithmeticTensorPrices §8.4. 1.5 uses SpectralPointsOfPlacedTensors §§1.3, 1.4, 4.1, 4.2 and 5.1 and ArithmeticTensorPrices §§8.1–8.4.
+1.1 uses ArithmeticTensorPricesPartII §8.4 and Mathlib's dual of a free quotient. 1.2 uses ArithmeticTensorPricesPartII §8.4 and SpectralPointsOfPlacedTensors §§1.3, 4.1 and 5.1. 1.3 uses 1.1, 1.2, ArithmeticTensorPricesPartII §8.4 and SpectralPointsOfPlacedTensors §§1.3, 4.1, 4.4 and 5.1. 1.4 uses 1.2 and ArithmeticTensorPrices §§8.4 and 9.4.
 
 ## Layer 2: The residue reading of the diagonal argument
 
-ArithmeticTensorPricesPartII §8.1 proves that the two-error crossing rule fails by a diagonal argument with dyadic weights and nearness modulo 2. This layer reads the same definitions with residue weights and nearness modulo m, and proves that the patch rule then fails for every m ≥ 2.
+ArithmeticTensorPricesPartII §8.1 proves that the two-error crossing rule fails by a diagonal argument with dyadic weights and nearness modulo 2. This layer reads the same definitions with residue weights and nearness modulo m, and proves that the patch rule then fails for every m ≥ 2. It also states, once for both readings, the local certificates on port maps on which the inputs of the argument rest (2.2) and the calculus of polygons that turns a resolution of the crossing into patches (2.3).
 
 ### 2.1 The residue reading at m
 
@@ -158,9 +137,91 @@ API, proved here:
 - *Nearness on integers.* 7 and 1 are 0-near modulo 3, as 7 − 1 − 3·2 = 0; 7 and 2 are not 1/4-near modulo 3, since 5 − 3z is never in [−1/4, 1/4].
 - *Negative ε.* For ε < 0 no two reals are ε-near modulo m, so nearness is congruence only for 0 ≤ ε < 1/2.
 
-### 2.2 The inputs at m
+### 2.2 Local certificates on port maps
 
-Prove, as the inputs of 2.3, for every integer m ≥ 2, in the residue reading at m:
+Define, for the maps of ArithmeticTensorPricesPartII §8.1 (four darts at each vertex at the ports 0, 1, 2, 3, an involution pairing darts into edges, a dart fixed by it a stub) on a finite set V of vertices:
+
+- *Tests.* For a labelling c of the vertices, the environment of a vertex v is c(v) together with, at each port i, the label c(v′) and the port i′ of the dart (v′, i′) paired with (v, i); for a stub, (v′, i′) = (v, i). A test is a predicate on environments, and c passes it when the environment of every vertex satisfies it.
+- *Flows and open lifts.* For a list l of distinct stubs, a flow exposed on l assigns u(d) ∈ ℚ² to every dart, with sum 0 at every vertex and u(d′) = −u(d) whenever the involution maps a dart d outside l to d′. Its total area is the sum over the vertices v of the signed areas of the closed polygons with edge vectors u(v, 0), u(v, 1), u(v, 2), u(v, 3), as in the area identity of ArithmeticTensorPricesPartII §8.1. The map has open lifts along l when every list of #l vectors with sum 0 is the list of values on l of a flow exposed on l whose total area is the signed area of the polygon of the list.
+- *Limited and sparse maps.* A map is limited by k ≥ 0 when there are k ℚ-linear forms on the functions from darts to ℚ such that every flow exposed on the empty list whose first coordinate lies in their common kernel has total area 0. A partition of V is connected when each part, with the darts leaving it made stubs, is a connected map. For a finite set s of parts, an arc on s is an ordered pair of distinct parts in s joined by an edge. A map is sparse up to k when every connected partition has at most 200(#s + k) arcs on every finite set s of parts. The crossing number of a partition is the number of darts whose edge joins two distinct parts.
+- *Panels.* For b ≥ 1, a panel with b terminals is a connected map with terminals 0, …, b − 1 marked at its vertices, at most one at each vertex and each at exactly one vertex, whose dart at port 0 is a stub, such that the map is a disk with these stubs on the boundary in the order of the terminals: the map of a slab of ArithmeticTensorPricesPartII §8.1.
+- *Cuts.* For a map with distinct names of its vertices, integers a ≥ 0 and K ≥ 1, a cut with shrink a and size K assigns a key to every vertex such that the partition by keys is connected, every key is the name of a vertex of its own part, every part has at most K vertices, and a·(crossing number) ≤ #V + K·k for every k up to which the map is sparse.
+- *Amounts.* With derivability as in ArithmeticTensorPricesPartII §8.1, fix a width w and costs k_0, k_1, … with k_n ≥ 4096 and k_n^32 ≤ k_(n+1). An amount at grade n is a function x from the situations to ℕ with x ≤ 2^(k_n) whose binary digits are derivable with width w and cost k_n.
+
+Prove:
+
+- (a) *Open lifts.* For every finite connected map and every set S of its stubs there is an ordering of S along which the map has open lifts.
+- (b) *Sparse minors.* A finite map limited by k is sparse up to k. A panel is limited by 0, so it is sparse up to 0.
+- (c) *Names and sums.* For every M ≥ 0 there are an alphabet of at most (M + 2)^10 labels, a test on environments together with a root bit, and names in {0, …, M − 1} of the labels, such that on a connected map with at most M vertices and exactly one root exactly one labelling passes; on a map with exactly one root a passing labelling exists only if the map is connected with at most M vertices, and then its names are distinct; and no labelling passes on a map without a root. For all M, B ≥ 0 there are an alphabet of at most (M + B + 2)^10 labels, a test on environments together with a root bit and a weight, and a total in ℕ of each label, such that on a connected map with at most M vertices, exactly one root and weights in {0, …, B} exactly one labelling passes, and on a map with exactly one root every passing labelling has at every vertex the total of all the weights.
+- (d) *Panel certificates.* For all M ≥ 0 and b ≥ 1 there are an alphabet of at most (M + b + 2)^1000 labels, a test on environments of pairs (terminal mark or none, label), and names in {0, …, M − 1} of the labels, such that on a panel with b terminals and at most M vertices exactly one labelling passes; on a map with terminal marks in which exactly one vertex carries the terminal 0, a passing labelling exists only if the map is a panel with at most M vertices, and then its names are distinct; and no labelling passes when no vertex carries the terminal 0.
+- (e) *Bounded-scale separators.* For every a ≥ 0 there are K ≥ 1 and e ≥ 0 such that for every M there are an alphabet of at most (M + 2)^e labels, a test on environments of pairs (name in {0, …, M − 1}, label), and keys in {0, …, M − 1} of the labels, such that on every finite map with distinct names exactly one labelling passes, and the keys of every passing labelling form a cut with shrink a and size K. One may take K = 1025^(32768a)·(8a + 1).
+- (f) *Arithmetic of amounts.* Sums of two amounts at grade n, and products of an amount at grade n by an integer c ≤ 2^(k_0), are amounts at grade n + 1. For amounts x and y at grade n the bits [x < y], [x ≤ y] and [x = y] are derivable with width w and cost k_(n+1). A function to {0, …, K − 1} whose binary presentation has at most k_n digits, all derivable with width w and cost k_n, is an amount at grade n. For K ≤ 2^(k_0) the binary presentation of {0, …, K − 1} is fast with width w and cost k_1.
+- (g) *Mesoscopic separators.* At every scale (ArithmeticTensorPricesPartII §8.1) there is a separator as in (e) with names in {0, …, 2^B(10^20) − 1}, shrink B(2·10^900) and size B(10^950), whose labels have a presentation fast with width B(1000) and cost B(10^100), and whose keys, from the bits of a label, and test, from the bits of an environment (names in binary, ports in two bits), are derivable with width B(1000) and cost B(10^100).
+
+Locator: OAI26lib, D/DiskSpec.lean (HasOpenLift, SparseGenus, PanelCert, HasPanelCert), D/SeparatorSpec.lean (Sparse, cross, Cut, SepScheme, HasSeparator, NameScheme, SumScheme, HasNames), D/SeparatorGraded.lean (Numeric) and D/MesoSpec.lean (MesoScheme, HasMeso), on the maps of D/Map.lean and D/Disk.lean (Env, Part, Flow, Disk, OpenLift, Limited, Panel). They are proved by HasOpenLift.assemblyStep and SparseGenus.assemblyStep (D/DiskRouting.lean), HasNames.assemblyStep (D/SeparatorTree.lean), HasPanelCert.assemblyStep (D/DiskPanel.lean), HasSeparator.assemblyStep (D/SeparatorConstruction.lean), Graded.Numeric.assemblyStep (D/SeparatorNumeric.lean) and HasMeso.assemblyStep (D/SeparatorMeso.lean). No statement here involves a reading: they serve the inputs of 2.4 and those of ArithmeticTensorPricesPartII §8.1 alike.
+
+*Needs:* ArithmeticTensorPricesPartII §8.1.
+
+Route outline, the library's steps:
+
+1. (a) Take a spanning tree and merge the cyclic words of the vertices along its edges, each vertex read in port order; edges outside the tree carry 0. The merged word orders S, and the lift is linear in the values on S.
+2. (b) Contract each part of a connected partition to one vertex whose cyclic word lists its arcs; limitation by k passes to the contracted map. Colour its vertices independently and uniformly in three colours, red, green and blue; at each red vertex split its list of neighbours into consecutive pairs, and call a pair of a green and a blue neighbour a slot. With one parameter per slot, send the first coordinate of a flow along the red–green arcs of the slots and the second along their red–blue arcs. The total area is then a sum of squares of the parameters, one at the red vertex of each slot, so the balancing and testing constraints are injective on the parameters, which bounds the slots by twice the number of parts in s plus k. Averaging over the colourings gives at most 200(#s + k) arcs. A panel is limited by 0: a flow exposed on the empty list vanishes at the stubs, so the area identity gives total area 0.
+3. (c) Breadth-first distances from the root, with ties broken by port numbers, certify a unique parent tree; names are positions in the tree, and subtree totals certify the sums.
+4. (d) The names of (c) rooted at the terminal 0, a certificate of the faces, and two sums of (c) with B = 5 that check the Euler relation certify a panel; every check is at radius one.
+5. (e) For a depth b and a parameter Q with 2a ≤ Q and 4Q ≤ 2^b, iterate a merging round with parameter Q 4096·b times, each round certified at radius one; the key is the leader after the last round, and K = 1025^(4096b)·(4Q + 1) bounds the parts. The library takes Q = 2a and b = 8a.
+6. (f) Binary addition, scaling and comparison of digit strings, one grade per operation.
+7. (g) The construction of (e) with Q = B(10^902) and depth b = 10^905·T, written with the operations of (f) at the grades k_n = B(10^24·32^n).
+
+Route detail: an outline of the library's steps; the steps are theorems of the modules named in the locator.
+
+**Checks.**
+
+- *Areas at one vertex.* A single vertex with the ports 0, 1 paired and the ports 2, 3 paired carries the flows x, −x, y, −y, of total area 0, so it is limited by 0. With 0, 2 paired and 1, 3 paired the flows are x, y, −x, −y, of total area 2(x₁y₂ − x₂y₁): the forms x₁ and y₁ show that it is limited by 2, and it is not limited by 1, since on the kernel of one form, which contains a line (x₁, y₁) = t(α, β) with (α, β) ≠ 0, the area 2t(αy₂ − βx₂) is not identically 0.
+- *The separator constant.* At a = 0 the constant of (e) is 1025^0·1 = 1: every part is one vertex, its own leader, and 0 ≤ #V + k. At a = 1 it is 9·1025^32768.
+- *Mesoscopic constants.* With B(i) = 2^(iT) and T ≥ 1, the conditions 2a ≤ Q, 4Q ≤ 2^b and 1025^(4096b)·(4Q + 1) ≤ K of the construction of (e) hold at a = B(2·10^900), Q = B(10^902), b = 10^905·T and K = B(10^950): 2^(2·10^900·T + 1) ≤ 2^(10^902·T); 2^(10^902·T + 2) ≤ 2^(10^905·T); and, as 1025 < 2^11, the product is below 2^((11·4096·10^905 + 10^902)·T + 3) ≤ 2^(10^950·T).
+
+### 2.3 Polygons and their straightening
+
+Define, for integers N ≥ 1, w ≥ 0 and s ≥ 0:
+
+- *Polygons.* A polygon with N sites, width w and s terminals consists of a finite set Ω of internal states, each with a local part at each of the sites 0, …, N − 1, so that two states can be spliced along any set of sites; for each pair of sites a ≤ b a strand of d(a, b) ≥ 0 bits, made of two labels below 2^d(a,b), one read from the local data at a and one from the local data at b; and an integer weight g of a boundary value and a state that satisfies the rectangle identity g(z)g(z′) = g(z″)g(z‴) along every set of sites, where z″ and z‴ are z and z′ spliced along it both ways. A boundary value x assigns to each terminal i < s, placed at the site i, a pair of numbers below 2^w; the local data at a site are the local part of the state and the boundary values of the terminals there. The evaluation of the polygon at x is the sum of g(x, y) over the states y at which every strand reads equal labels at its two ends.
+- *Size, load and energy.* The polygon is small with constant C when Ω has at most 2^(Cw) states, |g| ≤ 2^(Cw), and the load at every site, the sum of d(a, b) over the strands with an end there (a loop counted twice), is at most 32w. Its energy is the sum over a ≤ b of d(a, b)·(b − a)·(N − b + a).
+- *Fat strands and spots.* A strand from a to b is fat at width k when d(a, b) ≥ k; two fat strands from a to b and from i to j cross when a < i < b < j. A spot at width k consists of sites a < b < c < d, labels ℓ_a, ℓ_b, ℓ_c, ℓ_d of k bits read from the local data at these sites, and a core: strands such that the strands of the polygon are those of the core together with a strand of k bits from a to c reading ℓ_a and ℓ_c and one from b to d reading ℓ_b and ℓ_d. Its kernel κ(x, y) is g(x, y) where the strands of the core read equal labels and 0 elsewhere.
+- *Pieces and thinness.* A piece with s legs is a connected map with at most 3s vertices, a rule at each vertex as for the patches of ArithmeticTensorPricesPartII §8.1, s distinct stubs as legs along which the map is a disk with the legs on the boundary in order, and an integer exponent; its value at x is the partition function of its rules at the legs. A function τ of boundary values is thin at depth d when there are boundary values r_1, …, r_(2^d) and integers M(x, i) with τ(x) = Σ_i τ(r_i)·M(x, i) for every x, such that for every choice of g_1, …, g_(2^d) in {−1, 0, 1} and every integer e some piece with exponent e and rules small at width 3d + 2w has value Σ_i g_i·M(x, i) at every boundary value x.
+
+Prove:
+
+- (a) *The initial polygon.* A patch with at most K vertices, rules small at width w and s distinct legs has s ≤ 4K, and there is a polygon with 4K sites, width w and s terminals, small with constant K, whose evaluation at every boundary value x is the partition function of the patch at x. The patch need not be connected or a disk.
+- (b) *Energy.* If the load is at most ℓ at every site, the energy is at most N²·ℓ·N²; so a small polygon has energy at most 32·N⁴·w.
+- (c) *Thinness.* Let a polygon be small with constant C, with 0 < s ≤ N, N²·k ≤ w and (2C + 100)w + 2 ≤ 2^(35w). If no two strands fat at width k cross, its evaluation is thin at depth 100w.
+- (d) *Thin evaluations modulo m.* If the evaluation of a polygon is thin at depth 100w, then for every m ≥ 1 and every d with m ≤ 2^d it is congruent modulo m, at every boundary value, to the sum of the values of at most 2^d pieces with exponent 0 and rules small at width 1000w.
+- (e) *Spots and children.* If two strands fat at width k cross, the polygon has a spot at width k, and its evaluation at x is Σ_y κ(x, y)·[ℓ_a = ℓ_c and ℓ_b = ℓ_d]. If moreover k ≤ w and the polygon is small with constant C, then for every square term t of load at most k (four tables, ArithmeticTensorPrices §5.1) with integral tables bounded by 2^(Bk), there is a child: a polygon with the same sites, width and terminals, small with constant C + 4B + 4, whose energy plus k is at most the energy of the polygon, and whose evaluation at x is Σ_y κ(x, y)·t(ℓ_a, ℓ_b, ℓ_c, ℓ_d), with t(ℓ_a, ℓ_b, ℓ_c, ℓ_d) the contraction of the four tables at these labels.
+- (f) *Masks.* Masking a rule along the legs at width w gives weight 0 to the states whose pair on some leg is not below 2^w. It keeps a rule small at every width at which it was, it changes nothing when the rule is small at width w, and it turns the partition function at a value x of the legs into the same partition function when every pair of x is below 2^w, and into 0 otherwise.
+
+Locator: OAI26lib, D/PatchInitial.lean (leg_bound, initial), D/PatchPolygon.lean (Polygon, eval, Small, energy, energy_le, Small.thin), D/PatchCut.lean (Noncrossing), D/PatchDecoder.lean (Thin, Decoder.finish), D/PatchUncross.lean (Spot, spot, eval_test, child), D/PatchSpec.lean (Piece), D/PatchFinish.lean (mask, mask_small, mask_id, partition_mask) and FF/Exact.lean (digits, of_thin). No statement here involves a reading except (d), its use modulo m: 3.2 uses (a)–(f), and D/PatchStraighten.lean and D/PatchFinish.lean derive from (a)–(c), (e) and (f), with a binary expansion of thin evaluations in place of (d), the input (b) of ArithmeticTensorPricesPartII §8.1.
+
+*Needs:* ArithmeticTensorPrices §5.1; ArithmeticTensorPricesPartII §8.1.
+
+Route outline, the library's steps:
+
+1. (a) The legs are distinct darts, four at each vertex, so s ≤ 4K. Place the vertices at distinct sites among 0, …, 4K − 1; strands impose the matching of the pairs across every edge and carry the values of the legs to their terminals; the internal state is the family of vertex states, and the weight is the product of the vertex weights.
+2. (b) Each strand has d(a, b) ≤ ℓ, as it counts in the load at a, and potential (b − a)(N − b + a) ≤ N², and there are at most N² pairs of sites.
+3. (c) If no fat strand crosses the chord from a to b, the strands cut by the interval [a, b) carry at most 32w + 32w + N²k ≤ 65w bits, so as a function of the boundary values on the interval the evaluation is a combination with coefficients in {−1, 0, 1} of 2^(100w) of its slices (a dissociation argument, D/PatchCut.lean). Noncrossing fat strands nest these intervals along a binary tree, and the decoders of its leaves and forks (D/PatchDecoder.lean) give the coefficients M(x, i) and the pieces.
+4. (d) Write each τ(r_i) modulo m as a sum of m digits in {0, 1}; for each digit position the table of digits g is a choice in {0, 1} ⊆ {−1, 0, 1}, and thinness gives a piece with exponent 0 and rules small at width 3·100w + 2w ≤ 1000w whose value is Σ_i g_i·M(x, i). The m ≤ 2^d pieces sum to τ modulo m.
+5. (e) Two crossing fat strands give sites a < b < c < d; splitting k bits off each leaves the core. A square term t of widths (u, v), u + v ≤ k, is installed by strands of u bits on the sides a–b and c–d and of v bits on the sides b–c and a–d, carrying the indices of its tables, and by the factor of the four table entries in the weight. The potentials satisfy p(a, b) + p(c, d) < p(a, c) + p(b, d) and p(b, c) + p(a, d) < p(a, c) + p(b, d), the differences being 2(c − b)(N − d + a) and 2(b − a)(d − c), so the energy drops by at least u + v + (k − u − v) = k.
+6. (f) At a legal value of the legs every state with a nonzero product of weights has legal pairs on the legs; otherwise every state has a factor 0.
+
+Route detail: an outline of the library's steps; the steps are theorems of the modules named in the locator.
+
+**Checks.**
+
+- *The energy drop.* With N = 5 and the sites 0 < 1 < 2 < 3, the potentials (b − a)(5 − b + a) are 6 on the diagonals 0–2 and 1–3, 4 on the sides 0–1, 1–2 and 2–3, and 6 on the side 0–3. The differences 12 − 8 = 4 = 2(c − b)(N − d + a) and 12 − 10 = 2 = 2(b − a)(d − c) agree with step 5 of the route, and a term of widths (1, 1) at k = 3 replaces the contribution 3·12 = 36 of the diagonals by 1·8 + 1·10 = 18, a drop of 18 ≥ 3.
+- *Thinness budget.* At N = 4 and k = ⌊w/17⌋ the cut bound is 64w + 16⌊w/17⌋ ≤ 65w, and 3·100w + 2w = 302w ≤ 1000w.
+- *Masks.* A rule small at width 3, with numbers below 8, may carry the pair (5, 1) on a leg. Masking at width 2 gives that state weight 0, as 5 ≥ 2², keeps the rule small at width 3, and makes the partition function 0 at every value of the legs with the pair (5, 1) on that leg.
+
+### 2.4 The inputs at m
+
+Prove, as the inputs of 2.5, for every integer m ≥ 2, in the residue reading at m:
 
 - (a_m) *Host diagonal.* At every scale there is a fast host F such that every soup S that is small and fast of type B has an input x with F_m(x) = 1 + S_m(x).
 - (c_m) *Patch implies compression.* The patch rule at m implies the compression property at m.
@@ -169,15 +230,17 @@ Prove, as the inputs of 2.3, for every integer m ≥ 2, in the residue reading a
 
 Locator: OAI26lib, the declarations Host.stepFlavor, PatchImpliesCompression.stepFlavor, CompressionImpliesPhaseA.stepFlavor and Recut.stepFlavor at the flavour residue m, as applied in FF/NoPatch.lean (no_patch); the statements are D/Host.lean (HostDiagonal), D/GrammarSpec.lean (PatchImpliesCompression), D/Final.lean (PhaseA, CompressionImpliesPhaseA) and D/SoupFast.lean (PhaseB). The definitions of D take the flavour as a parameter, so each input is stated once for both readings, and ArithmeticTensorPricesPartII §8.1 reads its inputs (a), (c), (d) and (e) at the flavour dyadic. The input (b) there, from the crossing rule to the patch rule, has no counterpart here; 3.2 takes its place.
 
-*Needs:* 2.1; ArithmeticTensorPricesPartII §8.1.
+*Needs:* 2.1, 2.2; ArithmeticTensorPricesPartII §8.1.
 
-Route detail: (a_m)–(e_m) are stated here with locators only; their proofs are the library's, in the modules HostSimulate, GrammarStep, PhaseA, PhaseBOutput, DiskPanel, DiskRouting and the four Separator modules of D, which FF/NoPatch.lean imports.
+Route outline, the library's steps: (a_m) is Host.stepFlavor (D/HostSimulate.lean) and uses no statement of 2.2. (c_m) is PatchImpliesCompression.stepFlavor (D/GrammarStep.lean), from 2.2(a), (b), (d) and (e). (d_m) is CompressionImpliesPhaseA.stepFlavor (D/PhaseA.lean), from 2.2(b) and (g). (e_m) is Recut.stepFlavor (D/PhaseBOutput.lean) and uses no statement of 2.2. Within 2.2, (d) rests on (c) and (g) on (f). FF/NoPatch.lean (no_patch) assembles the steps in this way.
 
-### 2.3 The patch rule fails at every m
+Route detail: an outline; (a_m)–(e_m) are reduced here to the statements of 2.2, and the reductions are the library's theorems named above.
+
+### 2.5 The patch rule fails at every m
 
 Prove: for every integer m ≥ 2 the patch rule at m fails. Locator: OAI26lib, FF/NoPatch.lean (no_patch) and D/Final.lean (diagonal_impossible).
 
-*Needs:* 2.1, 2.2; ArithmeticTensorPricesPartII §8.1.
+*Needs:* 2.1, 2.4; ArithmeticTensorPricesPartII §8.1.
 
 Route:
 
@@ -194,11 +257,11 @@ Route detail: the assembly from (a_m)–(e_m) is written here in full.
 
 ### Examples
 
-Host values with weighted pins; congruences of integer values modulo 3; the final inequality abs(1 − m·z) ≥ 1.
+Host values with weighted pins; congruences of integer values modulo 3; total areas at one vertex with two loops; the separator constants at a = 0 and at the mesoscopic scale; potentials at a spot with N = 5; masks at width 2; the final inequality abs(1 − m·z) ≥ 1.
 
 ### Dependencies
 
-2.1 uses ArithmeticTensorPricesPartII §8.1. 2.2 uses 2.1 and ArithmeticTensorPricesPartII §8.1. 2.3 uses 2.1, 2.2 and ArithmeticTensorPricesPartII §8.1.
+2.1 uses ArithmeticTensorPricesPartII §8.1. 2.2 uses ArithmeticTensorPricesPartII §8.1. 2.3 uses ArithmeticTensorPrices §5.1 and ArithmeticTensorPricesPartII §8.1. 2.4 uses 2.1, 2.2 and ArithmeticTensorPricesPartII §8.1. 2.5 uses 2.1, 2.4 and ArithmeticTensorPricesPartII §8.1.
 
 ## Layer 3: Exact resolutions of the crossing modulo an integer
 
@@ -227,34 +290,36 @@ Route detail: in full.
 
 ### 3.2 An exact resolution gives the patch rule
 
-Prove: for an integer m ≥ 2, if the crossing has an exact resolution modulo m, the patch rule at m (2.1) holds, with M = 1. Locator: OAI26lib, FF/Exact.lean (digits, of_thin, of_spot, depth_lemma, straighten and the proof of impossible), with the polygon calculus of D/PatchFinish.lean.
+Prove: for an integer m ≥ 2, if the crossing has an exact resolution modulo m, the patch rule at m (2.1) holds, with M = 1. Locator: OAI26lib, FF/Exact.lean (Expanded, of_thin, of_spot, depth_lemma, straighten and the proof of impossible).
 
-*Needs:* 2.1, 3.1; ArithmeticTensorPricesPartII §8.1; SpectralPointsOfPlacedTensors §9.1.
+*Needs:* 2.1, 2.3, 3.1; ArithmeticTensorPricesPartII §8.1; SpectralPointsOfPlacedTensors §9.1.
 
-Route outline, the library's steps:
+Route. Fix K, and put N = 4K, J = N² + 1 and, at a width w, k = ⌊w/J⌋, so that N²·k ≤ w and k ≤ w. A polygon with N sites, width w and s terminals is expanded at d when its evaluation is congruent modulo m, at every boundary value, to the sum of the values of at most 2^d pieces with s legs, exponent 0 and rules small at width 1000w (2.3).
 
-1. *The initial polygon.* A patch with at most K vertices, rules small at width w and s legs has s ≤ 4K, and its partition function at the legal values of the legs is the evaluation of a planar web drawn in a polygon with the legs on its boundary, of size bounded in terms of K at width w.
-2. *Thin webs.* Put k = ⌊w/J⌋ with J = N² + 1 and N = 4K. If the web, with every strand fattened to a bundle of k strands, has no crossing, its evaluation is thin, and writing each of its values modulo m as a sum of at most m digits in {−1, 0, 1} gives, for all large w, at most 2^⌊w/D⌋ pieces with exponent 0 and rules small at width 1000w, whose sum is congruent to it modulo m.
-3. *Straightening.* Otherwise the web has a spot where two bundles of k strands cross. Replace the crossing there by the square terms of an exact resolution modulo m at width k, taken at 2D: at most 2^⌊k/(2D)⌋ terms with tables bounded by 2^k. Each child web has energy smaller by at least k, and its size bound grows by a fixed amount. The initial energy is at most 32·N⁴·w, so the recursion has depth bounded in terms of N, and for all large w the total count stays below 2^⌊w/D⌋.
-4. *Masks.* Restricting the pieces to the legal values of the legs gives at most 2^(2w) connected disk patches with at most 3s vertices and the legs in order on the boundary, all exponents 0, and the congruence of the patch rule at m.
+1. *The initial polygon.* A patch with at most K vertices, rules small at width w and s > 0 distinct legs has s ≤ N and a polygon with N sites, small with constant K, whose evaluation is its partition function at the legs (2.3(a)).
+2. *Recursion.* Claim, by induction on h ≥ 0: for all C ≥ 0 and D ≥ 1, for all large w, every polygon with N sites, width w and 0 < s ≤ N terminals, small with constant C and of energy below h·k, is expanded at ⌊w/D⌋. At h = 0 there is no such polygon. For h + 1, take w so large that the claim at h holds with C + 8 and 2D, that k is beyond the threshold of the exact resolution modulo m with denominator 2D, that (2C + 100)w + 2 ≤ 2^(35w) and that m ≤ 2^⌊w/D⌋. If no two strands fat at width k cross, 2.3(c) and (d) expand the polygon at ⌊w/D⌋. Otherwise 2.3(e) gives a spot. The exact resolution at width k with denominator 2D gives at most 2^⌊k/(2D)⌋ square terms t_i of load at most k, with integral tables bounded by 2^k, such that Σ_i t_i(ℓ_a, ℓ_b, ℓ_c, ℓ_d) is congruent to [ℓ_a = ℓ_c and ℓ_b = ℓ_d] modulo m, as the crossing X_k is the product of the wires 1–3 and 2–4 (SpectralPointsOfPlacedTensors §9.1). So the evaluation is congruent modulo m to the sum of the evaluations of the children of the t_i (2.3(e) with B = 1). Each child is small with constant C + 8 and has energy below h·k, so it is expanded at ⌊w/(2D)⌋. The children are expanded by the same step with 2D in place of D, so the denominator doubles at each level of the recursion (2D, 4D, 8D, …); at one step the count is at most 2^(⌊k/(2D)⌋ + ⌊w/(2D)⌋) ≤ 2^⌊w/D⌋, as k ≤ w.
+3. *Straightening.* By 2.3(b) the polygon of step 1 has energy at most 32·N⁴·w, and w ≤ 2J·k once w ≥ J; so its energy is below (64·J·N⁴ + 1)·k, and the claim at that h, with C = K and D = 1, expands it at w: at most 2^w ≤ 2^(2w) pieces.
+4. *Masks.* Mask each piece along its legs at width w (2.3(f)). The masked pieces are connected disk patches with at most 3s vertices and the legs in order on the boundary, with exponent 0 and rules small at width 1000w ≤ 1000(K + 1)w; for L, H > 2 the exponent 0 lies in [−Lw, (H + 1)w] and in the window ((−L + 1)w, Hw). At a value of the legs whose pairs are all below 2^w their sum is the expansion, congruent to the partition function of the patch; at any other value both are 0, the rules of the patch being small at width w (2.3(f)). This is the patch rule at m with M = 1.
 
-Route detail: an outline of the library's steps; the steps are theorems of FF/Exact.lean and D/PatchFinish.lean.
+Route detail: in full, given 2.3.
 
 **Checks.**
 
-- *Only congruences are used.* Step 2 needs only that every residue modulo m is a sum of at most m digits in {−1, 0, 1}, for instance 4 ≡ 1 + 1 + 1 + 1 modulo 5; it never compares real sizes, which is why no error term of the two-error rule appears.
+- *Only congruences are used.* Step 2 needs only that every residue modulo m is a sum of at most m digits in {0, 1}, for instance 4 ≡ 1 + 1 + 1 + 1 modulo 5; it never compares real sizes, which is why no error term of the two-error rule appears.
+- *The count at one step.* At D = 3, w = 100 and k = 40: ⌊40/6⌋ + ⌊100/6⌋ = 6 + 16 = 22 ≤ 33 = ⌊100/3⌋.
+- *The depth.* At K = 1: N = 4, J = 17, and the recursion has depth 64·17·256 + 1 = 278529; at w = 17 the energy bound 32·256·17 = 139264 is below 278529·⌊17/17⌋ = 278529.
 
 ### 3.3 No exact resolution modulo any m ≥ 2
 
 Prove: for every integer m ≥ 2 the crossing has no exact resolution modulo m. In particular, for every prime p the crossing has no cheap resolutions over 𝔽_p. Locator: OAI26lib, FF/Exact.lean (impossible, for every m ≥ 2). Lean: `not_hasExactResolutionMod`; the statement over 𝔽_p is `not_hasCheapResolutions` (6.4(f)) at `ZMod p`.
 
-*Needs:* 2.3, 3.1, 3.2.
+*Needs:* 2.5, 3.1, 3.2.
 
-Route: an exact resolution modulo m would give the patch rule at m by 3.2, against 2.3. The statement over 𝔽_p is 3.1(b) at m = p.
+Route: an exact resolution modulo m would give the patch rule at m by 3.2, against 2.5. The statement over 𝔽_p is 3.1(b) at m = p.
 
 Second route, through the statements of ArithmeticTensorPricesPartII. Let m ≥ 2 have the prime factor p. By 3.1(a) and (b) an exact resolution modulo m gives cheap resolutions over 𝔽_p. ArithmeticTensorPricesPartII §9.2(b) at K = ℚ gives a geometric price over ℚ with the product formula at the identity of ℚ; ArithmeticTensorPricesPartII §2.3(b), along the surjection ℤ → 𝔽_p, gives a geometric price over 𝔽_p; and ArithmeticTensorPrices §9.3(d) excludes cheap resolutions over 𝔽_p.
 
-Route detail: in full, given 2.3, 3.1 and 3.2; the second route is in full given the cited sections.
+Route detail: in full, given 2.5, 3.1 and 3.2; the second route is in full given the cited sections.
 
 **Checks.**
 
@@ -266,7 +331,7 @@ The binor resolution with 2^w terms; resolutions modulo 6 reduced modulo 2 and 3
 
 ### Dependencies
 
-3.1 uses ArithmeticTensorPrices §5.1 and SpectralPointsOfPlacedTensors §§9.1 and 9.2. 3.2 uses 2.1, 3.1, ArithmeticTensorPricesPartII §8.1 and SpectralPointsOfPlacedTensors §9.1. 3.3 uses 2.3, 3.1 and 3.2; its second route uses 3.1, ArithmeticTensorPricesPartII §§2.3 and 9.2, and ArithmeticTensorPrices §9.3.
+3.1 uses ArithmeticTensorPrices §5.1 and SpectralPointsOfPlacedTensors §§9.1 and 9.2. 3.2 uses 2.1, 2.3, 3.1, ArithmeticTensorPricesPartII §8.1 and SpectralPointsOfPlacedTensors §9.1. 3.3 uses 2.5, 3.1 and 3.2; its second route uses 3.1, ArithmeticTensorPricesPartII §§2.3 and 9.2, and ArithmeticTensorPrices §9.3.
 
 ## Layer 4: Planar dual-test prices in positive characteristic
 
@@ -326,7 +391,7 @@ Route:
 2. 4.2 over 𝔽_p gives a dual-test price on ℝ² over 𝔽_p with Euclidean wires.
 3. Change the field along the embedding 𝔽_p → K (Mathlib `ZMod.castHom`) by ArithmeticTensorPricesPartII §8.4(c). The wires E_ab(2) have entries 0 and 1, so they are the images of the wires over 𝔽_p, and the wire pseudometric is unchanged.
 
-The input of step 1 holds through either route of 3.3, so the statement holds through the inputs of 2.2 or through those of ArithmeticTensorPricesPartII §8.1 (Conventions, "Two routes").
+The input of step 1 holds through either route of 3.3, so the statement holds through the inputs of 2.4 or through those of ArithmeticTensorPricesPartII §8.1 (Conventions, "Two routes").
 
 Route detail: in full, given 3.3.
 
@@ -349,11 +414,11 @@ The Euclidean square on four sites; cut pseudometrics; nearest-point maps onto f
 
 Prove: let K be a field, H a price system on a pseudometric space (X, d) over K, T a placed tensor with legs I, t ∈ [0, 1], and x, y, z : I → X placements with d(x_i, z_i) = t·d(x_i, y_i) and d(z_i, y_i) = (1 − t)·d(x_i, y_i) for every leg i of dimension at least 2. Then H(T; z) ≤ (1 − t)·H(T; x) + t·H(T; y). In particular, for a dual-test price p on X over K and maps a, b, c of a finite set of sites into X such that every c(i) lies at fraction t between a(i) and b(i) for d_p, p(c_*x) ≤ (1 − t)·p(a_*x) + t·p(b_*x) for every object x.
 
-*Needs:* 1.2, 1.5; ArithmeticTensorPricesPartII §1.1.
+*Needs:* 1.2; ArithmeticTensorPrices Layer 9 (its section on price systems as local prices); ArithmeticTensorPricesPartII §1.1.
 
-Route: for T = 0 both sides vanish. Otherwise, by 1.5, H with the value −∞ at zero tensors is a local price for the trivial absolute value of K, which is nonarchimedean, at the width function δ, whose values on pairs are δ({a, b}) = d(a, b), the case a = b included since δ({a}) = 0. The hypothesis is that of ArithmeticTensorPricesPartII §1.1 for this width function, which gives the inequality. For a dual-test price apply this to its price system (1.2), with x placed by a, b and c.
+Route: for T = 0 both sides vanish. Otherwise, by ArithmeticTensorPrices §9.4, H with the value −∞ at zero tensors is a local price for the trivial absolute value of K, which is nonarchimedean, at the width function δ, whose values on pairs are δ({a, b}) = d(a, b), the case a = b included since δ({a}) = 0. The hypothesis is that of ArithmeticTensorPricesPartII §1.1 for this width function, which gives the inequality. For a dual-test price apply this to its price system (1.2), with x placed by a, b and c.
 
-Route detail: in full, given 1.5 and ArithmeticTensorPricesPartII §1.1.
+Route detail: in full, given ArithmeticTensorPrices §9.4 and ArithmeticTensorPricesPartII §1.1.
 
 **Checks.**
 
@@ -425,7 +490,7 @@ Wires and labels in the plane under dilations; the unit square, the equilateral 
 
 ### Dependencies
 
-5.1 uses 1.2, 1.5 and ArithmeticTensorPricesPartII §1.1. 5.2 uses 1.2, 5.1 and SpectralPointsOfPlacedTensors §§1.1, 1.2, 7.2–7.4, 8.1 and 8.3. 5.3 uses 1.2, 5.1, ArithmeticTensorPricesPartII §8.4 and Mathlib's compactness and Zorn's lemma. 5.4 uses 1.4, 5.2, 5.3 and ArithmeticTensorPrices §8.5.
+5.1 uses 1.2, ArithmeticTensorPrices §9.4 and ArithmeticTensorPricesPartII §1.1. 5.2 uses 1.2, 5.1 and SpectralPointsOfPlacedTensors §§1.1, 1.2, 7.2–7.4, 8.1 and 8.3. 5.3 uses 1.2, 5.1, ArithmeticTensorPricesPartII §8.4 and Mathlib's compactness and Zorn's lemma. 5.4 uses 1.4, 5.2, 5.3 and ArithmeticTensorPrices §8.5.
 
 ## Layer 6: The planar forms
 
@@ -439,7 +504,7 @@ Define, for a prime p:
 - (S)_p: for some field K of characteristic p, some price system on ℝ² over K has Euclidean wires;
 - (N)_p: the crossing has no cheap resolutions over 𝔽_p.
 
-Prove: for every prime p the five forms are equivalent. The implications use none of the inputs of 2.2 or of ArithmeticTensorPricesPartII §8.1. Locator: OAI26TCD, Definition 2.18 and Theorem 2.20 (p. 15), for the form (P′)_p, where a is the scale of the spectral functional, and OAI26lib, FF/Spec.lean (the class Existence), for (P_L)_p.
+Prove: for every prime p the five forms are equivalent. The implications use none of the inputs of 2.4 or of ArithmeticTensorPricesPartII §8.1. Locator: OAI26TCD, Definition 2.18 and Theorem 2.20 (p. 15), for the form (P′)_p, where a is the scale of the spectral functional, and OAI26lib, FF/Spec.lean (the class Existence), for (P_L)_p.
 
 *Needs:* 1.2, 4.1, 4.2, 5.4; ArithmeticTensorPrices §§8.5 and 9.3; ArithmeticTensorPricesPartII §8.4; SpectralPointsOfPlacedTensors §§4.2, 4.3, 5.1, 5.2 and 9.2; AsymptoticSpectra §3.1; Mathlib `AlgebraicClosure`, `ZMod.castHom`.
 
@@ -481,7 +546,7 @@ Route detail: in full.
 **Checks.**
 
 - *Half the Euclidean distance.* For the Φ of (d), d_Φ(1, 3) + d_Φ(2, 4) = √2 ≈ 1.414 > 1 = d_Φ(1, 2) + d_Φ(3, 4) = d_Φ(2, 3) + d_Φ(1, 4).
-- *Shared-bit price.* For the corners 1, 2, 3 of the unit square, the label Δ_(1,2,3)(2) costs V₁ = (1 + 1 + √2)/2 ≈ 1.707, between the largest distance √2 and the sum 2 of the two distances from the corner 1.
+- *Shared-bit price.* For the corners 1, 2, 3 of the unit square, the label Δ_(1,2,3)(2) costs V₁ = (1 + 1 + √2)/2 ≈ 1.707, between the largest distance √2 and the sum 2 of the two distances from the corner 2.
 
 ### 6.3 The planar forms hold
 
@@ -491,7 +556,7 @@ Prove: for every prime p the five forms of 6.1 hold, and with them the statement
 
 Route: 4.3 is (P_L)_p, and 6.1 gives the other forms.
 
-Second route, through the statements of ArithmeticTensorPricesPartII: ArithmeticTensorPricesPartII §9.2(b) at K = ℚ and §2.3(b) along ℤ → 𝔽_p give a geometric price over 𝔽_p, and ArithmeticTensorPrices §9.3(b)–(c) turn it into a price system on ℝ² over 𝔽_p with Euclidean wires, which is (S)_p. This route rests on the inputs of ArithmeticTensorPricesPartII §8.1, the written one on those of 2.2 (Conventions, "Two routes").
+Second route, through the statements of ArithmeticTensorPricesPartII: ArithmeticTensorPricesPartII §9.2(b) at K = ℚ and §2.3(b) along ℤ → 𝔽_p give a geometric price over 𝔽_p, and ArithmeticTensorPrices §9.3(b)–(c) turn it into a price system on ℝ² over 𝔽_p with Euclidean wires, which is (S)_p. This route rests on the inputs of ArithmeticTensorPricesPartII §8.1, the written one on those of 2.4 (Conventions, "Two routes").
 
 Route detail: in full, given 4.3 and 6.1.
 
@@ -536,39 +601,37 @@ The unit square under the five forms; two points; three non-collinear points; �
 
 - 6.4(c) gives, over every field, a price system on ℝ² over that field with Euclidean wires, the planar hypothesis of RankTestsAndBlockApproximation, a roadmap on rank tests over function fields; 1.2 passes from a dual-test price to such a price system.
 - 6.3 provides, for every prime p, the planar input (P′)_p of DivisorClassesOnSurfacesOverFiniteFields. The route of 6.2(c) is that roadmap's own passage from a geometric price over 𝔽̄_p to (P′)_p, with a = V₁(S).
-- GaussianModelsFromPlanarPrices reads its tensor valuations as ln 2 times price systems; 1.5 gives them the direct-sum law of a local price for the trivial absolute value, and 5.1 and 5.2 their joint convexity and their shared bit V₁ on convex sets.
-- *Roadmaps that could cite this one.* 4.3 and 6.2 complete in positive characteristic the characteristic-0 statements ArithmeticTensorPricesPartII §§8.4(d) and 9.3(b)–(c). 6.4 decides over every field the criterion of SpectralPointsOfPlacedTensors §9.2. 6.4(b) satisfies over every field the hypothesis of ArithmeticTensorPrices §9.3(d), and 1.5 is the converse of ArithmeticTensorPrices §9.3(b).
+- GaussianModelsFromPlanarPrices reads its tensor valuations as ln 2 times price systems; 5.1 and 5.2 give them their joint convexity and their shared bit V₁ on convex sets.
+- *Roadmaps that could cite this one.* 4.3 and 6.2 complete in positive characteristic the characteristic-0 statements ArithmeticTensorPricesPartII §§8.4(d) and 9.3(b)–(c). 6.4 decides over every field the criterion of SpectralPointsOfPlacedTensors §9.2. 6.4(b) satisfies over every field the hypothesis of ArithmeticTensorPrices §9.3(d).
 
 ## Scope and ownership
 
 This roadmap owns:
 
-- dual tests outside number fields, the passage between dual-test prices, price systems and local prices (1.1–1.5), and pull-backs of dual-test prices along maps of sites (1.2, API);
-- the residue reading of the diagonal argument at every m ≥ 2, its four inputs and the failure of the patch rule at m (Layer 2);
+- dual tests outside number fields, the passage between dual-test prices, price systems and local prices (1.1–1.4), and pull-backs of dual-test prices along maps of sites (1.2, API);
+- local certificates on port maps and the calculus of polygons, for both readings of the diagonal argument (2.2, 2.3), and the residue reading at every m ≥ 2, its four inputs and the failure of the patch rule at m (2.1, 2.4, 2.5);
 - exact resolutions of the crossing modulo an integer, their reduction to primes and to cheap resolutions over 𝔽_p, the passage from an exact resolution to the patch rule, and their nonexistence (Layer 3);
 - non-tree dual-test prices on four sites over fields that are not number fields, the passage from four sites to the plane over every field, and planar dual-test prices in positive characteristic (Layer 4);
 - joint convexity of price systems and dual-test prices in the placement, the shared-bit price of price systems on convex subsets of real inner product spaces, minimal homogeneous dual-test prices on real normed spaces, and geometric prices from planar dual-test prices over every field (Layer 5);
 - the planar forms in each positive characteristic and the every-field statements (Layer 6).
 
-1.5, the passage from price systems to local prices for the trivial absolute value, is the converse of ArithmeticTensorPrices §9.3(b) and belongs with the laws of local prices of ArithmeticTensorPrices, its Layer 9. It is stated here, as 1.5, and 1.4 and 5.1 use it; roadmaps that read price systems as local prices cite it here.
-
 Stated elsewhere and used here, not restated:
 
 - ArithmeticTensorPricesPartII: joint convexity of local prices (1.1), residue prices along surjections of rings of integers (2.3), the wire laws and the tensor-free metric theorem (6.1, 6.2), the definitions and the dyadic inputs of the diagonal argument (8.1), dual-test prices with their laws, separation, compactness, insertion, change of field and the characteristic-0 plane (8.4), arithmetic geometric prices (9.2) and the characteristic-0 statements (9.3).
 - SpectralPointsOfPlacedTensors: grouping, labels, placed tensors and the restriction calculus (1.1–1.4), prices and the normalisation lemma (4.1–4.4), price systems and finite models (5.1, 5.2), the shared-bit laws (7.2–7.4), V₁ and its five laws (8.1, 8.3), the crossing tensor, square terms and the four-point criterion (9.1–9.3).
-- ArithmeticTensorPrices: square terms as contractions of tables (5.1), soft maxima, block families, flexible, local and geometric prices (8.1–8.5), and the laws and price systems of local prices for the trivial absolute value (9.2, 9.3).
+- ArithmeticTensorPrices: square terms as contractions of tables (5.1), soft maxima, block families, flexible, local and geometric prices (8.1–8.5), the laws and price systems of local prices for the trivial absolute value (9.2, 9.3), and price systems as local prices for the trivial absolute value (9.4), the converse of 9.3(b).
 - AsymptoticSpectra: spectral points of tensors (3.1) and flattening ranks (3.2).
 
 Not in this roadmap, and owned by no roadmap:
 
-- the proofs of the inputs of the diagonal argument in either reading. The definitions of the folder D take the reading as a parameter and state each input once for both, so one account of D would give the inputs (a) and (c)–(e) of ArithmeticTensorPricesPartII §8.1 and those of 2.2 together;
-- the polygon calculus of 3.2 beyond its outline;
 - whether every price system over a number field is a dual-test price (1.3, Checks);
 - spectral flats of dimension at least 3 and Euclidean prices on infinite-dimensional Hilbert spaces, which OAI26 claims by another route (its Theorems 1.1 and 1.2); the route here rests on ArithmeticTensorPricesPartII §6.2(a), which is planar.
 
+2.2 and 2.3 belong with the diagonal argument of ArithmeticTensorPricesPartII §8.1: in the library its inputs (a)–(e) rest on them, in the dyadic reading, as the inputs of 2.4 and the statement 3.2 do in the residue reading. That roadmap is an open pull request, not on main, so they are owned here. The steps that 2.2, 2.3 and 2.4 outline are theorems of the library, not statements of another roadmap.
+
 6.4 combines this roadmap's characteristic-p statements with characteristic 0, which is ArithmeticTensorPricesPartII §§8.4(d) and 9.3, cited here and not restated.
 
-Nearby objects. 5.4 obtains geometric prices over every field from minimal dual-test prices directly, through the local-price law and the shared-bit price; ArithmeticTensorPricesPartII §9.0(a) obtains them over ℂ from tight conic profiles of minimal dual-test prices. 1.5, 5.1 and 5.2, owned here, contain as the case C = E the local-price law, the joint convexity and the shared bit of the tensor valuations of GaussianModelsFromPlanarPrices, which are ln 2 times the price systems of SpectralPointsOfPlacedTensors. The four-point condition is the instance at four sites of the condition of SpectralPointsOfPlacedTensors (Conventions); no metric-space form is used.
+Nearby objects. 5.4 obtains geometric prices over every field from minimal dual-test prices directly, through the local-price law and the shared-bit price; ArithmeticTensorPricesPartII §9.0(a) obtains them over ℂ from tight conic profiles of minimal dual-test prices. 5.1 and 5.2, owned here, contain as the case C = E the joint convexity and the shared bit of the tensor valuations of GaussianModelsFromPlanarPrices, which are ln 2 times the price systems of SpectralPointsOfPlacedTensors; their local-price law is ArithmeticTensorPrices §9.4. The four-point condition is the instance at four sites of the condition of SpectralPointsOfPlacedTensors (Conventions); no metric-space form is used.
 
 Comparison with the manuscripts. OAI26TCD (Definition 2.18 and Theorem 2.20, p. 15) states (P′)_p for every finite planar set of positive diameter, with a the scale of the spectral functional, over the algebraic closure of 𝔽_p, citing OAI26. OAI26 (Theorem 1.1, p. 2; Theorem 1.2, p. 3; the spectral spaces of Section 2.2, p. 8) claims Euclidean prices over every field on every real Hilbert space and spectral flats of every dimension over every field; in dimension 2 over a field of characteristic p its spectral flat is a price system on ℝ² with Euclidean wires, the form (S)_p. Here the statements are planar; one dual-test price lies on all of ℝ² over every field of characteristic p; its laws are those of ArithmeticTensorPricesPartII §8.4; and the route goes through exact resolutions of the crossing modulo p, not through the manuscripts' constructions.
 
@@ -584,7 +647,7 @@ Comparison with the manuscripts. OAI26TCD (Definition 2.18 and Theorem 2.20, p. 
 
 ### From Tau Ceti
 
-- `TauCeti.CoordTensor` with `TauCeti.CoordTensor.restrictLE` (`TauCeti/LinearAlgebra/CoordTensor/Basic.lean`): tensors on a finite set of parties and restriction, over every commutative ring (1.5, 3.1, 6.3, 6.4).
+- `TauCeti.CoordTensor` with `TauCeti.CoordTensor.restrictLE` (`TauCeti/LinearAlgebra/CoordTensor/Basic.lean`): tensors on a finite set of parties and restriction, over every commutative ring (3.1, 5.2, 6.3, 6.4).
 - `TauCeti.asymptoticSpectrum` (`TauCeti/Algebra/Order/AsymptoticSpectrum/Spectrum.lean`): spectral points, through AsymptoticSpectra §3.1 (6.1, 6.3, 6.4).
 - `TauCeti.intrinsicVolume` (`TauCeti/Geometry/Euclidean/IntegralGeometry/IntrinsicVolume.lean`): the first intrinsic volume of a convex body, through SpectralPointsOfPlacedTensors §8.1 (5.2, 6.4).
 
@@ -593,7 +656,7 @@ Comparison with the manuscripts. OAI26TCD (Definition 2.18 and Theorem 2.20, p. 
 - 1.1 joint convexity of local prices for a nonarchimedean absolute value at a width function, assumed for the trivial absolute value of any field (5.1).
 - 2.3(b) residue geometric prices along a surjection of the ring of integers onto a field, assumed at K = ℚ and ℤ → 𝔽_p (second routes of 3.3 and 6.3); 9.2(b) one geometric price over ℚ with the product formula at the identity (the same routes).
 - 6.1 Busemann convexity and the crossing inequality of wire pseudometrics; 6.2(a) the tensor-free metric theorem, assumed for a class of pseudometrics on nonempty finite sets with its four properties (4.2).
-- 8.1 the definitions of the diagonal argument and its inputs, read at m in Layer 2.
+- 8.1 the definitions of the diagonal argument and its inputs: maps with their darts, stubs, connectedness and area identity, derivability and fast presentations, scales, patches with their rules and partition functions, and slabs; used by 2.2 and 2.3 and read at m in 2.1, 2.4 and 2.5.
 - 8.4 dual-test prices over any field: (a) the laws, the sum law, colocation and the wire laws; (b) separation for finite live sets on a finite nonempty set of sites; (c) compactness, insertion along a map with two left inverses, and change of field along an embedding; (d) the plane in characteristic 0 (Layers 1, 4, 5 and 6).
 - 9.3 the characteristic-0 statements (6.4).
 
@@ -603,7 +666,7 @@ Comparison with the manuscripts. OAI26TCD (Definition 2.18 and Theorem 2.20, p. 
 
 ### From TauCetiRoadmap.ArithmeticTensorPrices
 
-- 5.1 square terms as contractions of four tables; 8.1 soft maxima; 8.2 block families; 8.3 flexible prices, with the valuation ring K of the trivial absolute value; 8.4 local prices and width functions, and the cut prices; 8.5 geometric prices; 9.2(b) labels and wires of local prices; 9.3(b)–(d) the price system of a local price for the trivial absolute value, its plane form for geometric prices, and the exclusion of cheap resolutions by a geometric price.
+- 5.1 square terms as contractions of four tables (2.3, 3.1); 8.1 soft maxima; 8.2 block families; 8.3 flexible prices, with the valuation ring K of the trivial absolute value; 8.4 local prices and width functions, and the cut prices; 8.5 geometric prices; 9.2(b) labels and wires of local prices; 9.3(b)–(d) the price system of a local price for the trivial absolute value, its plane form for geometric prices, and the exclusion of cheap resolutions by a geometric price; 9.4 the converse of 9.3(b): a price system on a pseudometric space, given the value −∞ at zero tensors, is a local price for the trivial absolute value at its shared-bit price, whose pair values are the distances (1.4, 5.1).
 
 ### From TauCetiRoadmap.AsymptoticSpectra
 
