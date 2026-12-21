@@ -8,7 +8,7 @@ title = "The Tate conjecture for divisors in positive characteristic"
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
 locator_scheme = "theorem"
-locator = "display (2.1) (p. 9); display (3.2) (p. 19); Theorem 3.11 (p. 21); Lemma 4.3 (p. 23); Lemma 4.4 (p. 24); Theorem 5.1 (p. 25); Corollary 7.2 (p. 38)"
+locator = "Definition 2.3 (p. 8); display (2.1) (p. 9); Definition 3.6 and display (3.2) (p. 19); Theorem 3.11 (p. 21); Lemma 4.3 (p. 23); Lemma 4.4 (p. 24); Theorem 5.1 (p. 25); Definition 5.2 (p. 26); Definitions 6.1 and 6.2 (p. 30); Corollary 6.7 (p. 35); Definition 7.1 and Section 7.3 (p. 37); Corollary 7.2 (p. 38)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
 fetched_at = "2026-12-21T06:29:45Z"
@@ -16,7 +16,7 @@ sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0); the printed page numbers equal the PDF positions (checked on the running heads of pp. 19, 25, 30, 37, 38). The labels and lines of build/main.tex are not the printed statement numbers; cite the printed numbers. Used only for the comparison paragraph of Scope and ownership; no statement of the roadmap rests on it. Same file and key as in packages/RankGapsOnThickCrosses/sources.toml and packages/DivisorClassesOnSurfacesOverFiniteFields/sources.toml."
+version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0); the printed page numbers equal the PDF positions (checked on the running heads of pp. 8, 19, 25, 26, 30, 35, 37, 38). The labels and lines of build/main.tex are not the printed statement numbers; cite the printed numbers. Used only for the comparison paragraph of Scope and ownership; no statement of the roadmap rests on it. Same file and key as in packages/RankGapsOnThickCrosses/sources.toml and packages/DivisorClassesOnSurfacesOverFiniteFields/sources.toml."
 cited_for = ["Conventions", "Scope and ownership"]
 
 [[source]]
@@ -25,7 +25,7 @@ authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
 year = 2026
 locator_scheme = "section"
-locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD at commit 25d68c0: folders LaurentJets, ThickenedCross, FrobeniusGraphDetection, EvaluationRecovery, BoundedGerbeExponent and JetCompression; UniformRankGap/Master.lean, Gap.lean, Supply.lean, Shadow.lean, Barrier.lean, Correct.lean, Motion.lean, MotionCompare.lean, Level.lean and Shift.lean; Gerbes/Push.lean and SheafPush.lean; HermitianEndpoint/Frob.lean; CoherentSheaves/BoundEval.lean and BoundFactor.lean; cited by file and declaration name, for instance BoundedGerbeExponent/Exponent.lean (Synthesis.BoundedExponent) and UniformBound.lean (boundedExponent)"
+locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD at commit 25d68c0: folders LaurentJets, ThickenedCross, FrobeniusGraphDetection, EvaluationRecovery, BoundedGerbeExponent and JetCompression; UniformRankGap/Master.lean, Gap.lean, Supply.lean, Shadow.lean, Barrier.lean, Correct.lean, Motion.lean, MotionCompare.lean, Level.lean and Shift.lean; Gerbes/Push.lean and SheafPush.lean; HermitianEndpoint/Frob.lean; CoherentSheaves/BoundEval.lean and BoundFactor.lean; cited by file and declaration name, for instance BoundedGerbeExponent/Exponent.lean (Synthesis.BoundedExponent) and UniformBound.lean (boundedExponent, exclusion), with Arithmetic.lean (exclusion_of_boundedExponent), SurfaceTate/Exclusion.lean (SurfaceTate.Exclusion) and Assembly/TateSurface.lean (SurfaceTate.Exclusion.functionBSD)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/BoundedGerbeExponent/Exponent.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/BoundedGerbeExponent/Exponent.lean"
 fetched_at = "2026-12-21T06:30:31Z"
@@ -33,22 +33,5 @@ sha256 = "e5d20bd04d315898e2491832d3e4c610b925a1238eb0817402dcff94d5a07b7b"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "commit 25d68c0; machine-written and not refereed, consulted as text only, nothing built. The fetched file is BoundedGerbeExponent/Exponent.lean; the other modules named in the locator are read through the sources service at the same commit as raw files. Cite declarations by name and file, never by line. 0.11 is cited for the case of 8.5 in LaurentJets/Principal.lean only. Same key as in packages/RankGapsOnThickCrosses/sources.toml."
-cited_for = ["Conventions", "Scope and ownership", "0.11", "0.12", "0.13", "8.1", "8.2", "8.3", "8.4", "8.5", "9.1", "9.2", "9.3", "9.4", "9.5", "10.1", "10.2", "10.3", "10.4", "10.5", "11.1", "11.2", "12.1", "12.2", "12.3", "12.4", "13.1", "13.2", "14.1", "14.2", "14.3", "15.1", "15.2", "15.3", "15.4", "15.5", "15.6", "15.7", "15.8", "15.9", "15.10"]
-
-[[source]]
-id = "StacksDualizing"
-authors = "The Stacks project authors"
-title = "The Stacks project, Chapter Dualizing Complexes"
-year = 2026
-locator_scheme = "tag"
-locator = "Lemma 0A6R (local cohomology for a finitely generated ideal by the extended Čech complex); Lemma 0AM0 (flat ring maps with A/I = B/IB identify torsion objects); Lemma 0956 (the Noetherian case)"
-url = "https://stacks.math.columbia.edu/download/dualizing.pdf"
-fetched_from = "https://stacks.math.columbia.edu/download/dualizing.pdf"
-fetched_at = "2026-12-21T06:32:59Z"
-sha256 = "a2c5d55920dcc11e73411d4671bb68c2bfd7f92d14b5d8c97107bb373baa9318"
-licence_class = "open-repository"
-status = "certified"
-accessed = "2026-12-21"
-version_note = "chapter compiled 2026-12-16 (version c3044306); cite by tag"
-cited_for = ["0.11"]
+version_note = "commit 25d68c0; machine-written and not refereed, consulted as text only, nothing built. The fetched file is BoundedGerbeExponent/Exponent.lean; the other modules named in the locator are read through the sources service at the same commit as raw files. Cite declarations by name and file, never by line. Same key as in packages/RankGapsOnThickCrosses/sources.toml."
+cited_for = ["Conventions", "Scope and ownership", "0.13", "8.1", "8.2", "8.3", "8.4", "8.5", "9.1", "9.2", "9.3", "9.4", "9.5", "10.1", "10.2", "10.3", "10.4", "10.5", "11.1", "11.2", "12.1", "12.2", "12.3", "12.4", "13.1", "13.2", "14.1", "14.2", "14.3", "15.1", "15.2", "15.3", "15.4", "15.5", "15.6", "15.7", "15.8", "15.9", "15.10"]

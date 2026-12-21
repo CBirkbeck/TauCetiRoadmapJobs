@@ -22,12 +22,6 @@ their names there (`Pos`, `Slot`, `Tag`, `Slot.space`, `DetectorTest`, `Detector
 
 Headline theorems that are not statable at the pins, and what each lacks:
 
-* the two-lattice sequence (README 0.11): its hypotheses and both clauses are about the stalk
-  `E_s` of a quasi-coherent module as a module over the local ring `O_{X,s}`, and about
-  `E_s ⊗ Ô_s` over the completion. Mathlib has the stalk of a sheaf of modules on a scheme only as
-  an abelian group (through `TopCat.Presheaf.stalkFunctor`), and neither pin gives it the
-  `O_{X,s}`-module structure, so even the vanishing clause (b) cannot be stated without restating
-  that structure as unproved data;
 * the expansion law (README 8.3) and the principal law (README 8.5): they are statements about
   the Godement cochain rings `C⁰(D_n)` of the thickenings `D_n` of the curve of a panel, indexed
   by geometric points through strict henselisations, and about the twisted bundles of the cochain
