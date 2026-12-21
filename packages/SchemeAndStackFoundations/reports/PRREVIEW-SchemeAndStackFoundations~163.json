@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~163",
+  "head": "825b153a109bd58e9c8bd2919cab9f8326e8d395",
+  "pr": 7673,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 97 changed lines since 784cd2c. Checked the added supplier section 2.26 (l-adic Kummer sequence, Tate module of Br'): its transition lemma, three theorems and four Checks recomputed on P^1, Spec R, Spec Q_p, Spec C(t), Enriques, E x E' and a countable disjoint union of P^1; the inputs it rests on at Stacks 03P8, 03PL, 03PM; the cited Mathlib and Tau Ceti declarations at the pins; its use by TwistedBundlesAndHermitianPencils 1.1(c), 1.2, 1.3; placement and id; duplication by object across main and the open heads (only RankGapsOnThickCrosses' pull request adds another 2.26, C01); scope against Tate 1966 (Bourbaki exp. 306, section 5). Dependency check 0 problems, section check 0 findings, all automatic checks passed, Suggested.lean elaborates with 66 sorry warnings only; seeded sample outside the change except 2.11 (03P8, 03PL checked).",
+  "text": "064a0f885882de33",
+  "supplier_gaps": "add"
+ }
+}
