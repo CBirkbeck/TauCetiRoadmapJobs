@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CertifiedModularFunctionComputation~36",
+  "head": "bc026dec4a854bf527b25cec0b8740a77e5c14d8",
+  "pr": 6929,
+  "folder": "CertifiedModularFunctionComputation",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 44 changed lines since b018e2a: the restored and sharpened source locators of §4.7 and its two bibliography entries read against Manschot–Moore arXiv:0712.0573v2 (Appendix A.1, (A.1)–(A.5), printed pp. 41–42) and Whalen arXiv:1406.0571v2 (Definition 1 p. 3, Corollary 2 and Theorem 8 p. 13), 8 locators, all holding; previous C01, C02, N01 repaired; of the seeded sample only 4.7 falls in the change; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only and is unchanged from main; fingerprint kind editorial confirmed; pull request text agrees with the head; process-word scan hits on 'catalogue' set aside as false positives.",
+  "text": "bafda0d7b7e634bb",
+  "supplier_gaps": "add"
+ }
+}
