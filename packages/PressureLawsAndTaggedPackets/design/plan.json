@@ -844,7 +844,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "RankCircuits/Analytic/Zeta/Formula.lean (Galois form), Peel.lean"
+      "where": "RankCircuits/Analytic/Zeta/Formula.lean, formula (Galois closed form); Edge.lean, zeros_strip and no_real_zero ((c) and (e), Galois); Peel.lean, spectrum_finite; Xi.lean, xi_symm"
      },
      "prerequisites": [
       "target:3.3",
@@ -1217,11 +1217,12 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "RankCircuits/Analytic/DES/Power.lean, Wash.lean, Response.lean, Shadow.resolve"
+      "where": "RankCircuits/Analytic/DES/Power.lean, power, power_eq, power_bound; Wash.lean, wash; Response.lean, Shadow.response, Shadow.resolve"
      },
      "prerequisites": [
       "target:3.6",
       "target:4.1",
+      "target:5.1",
       "target:5.3",
       "target:5.4"
      ],
@@ -1320,11 +1321,11 @@
  "consumers": [
   {
    "roadmap": "PressureLawsAndTaggedPacketsPartII",
-   "what": "instances of WAPI, Laws, Harvest, Rebates and Gaussian coupons (2.1, 2.5–2.8)"
+   "what": "planned continuation, outside this roadmap and stated by no roadmap it cites: instances of WAPI, Laws, Harvest, Rebates and Gaussian coupons (2.1, 2.5–2.8)"
   },
   {
    "roadmap": "PressureLawsAndTaggedPacketsPartIII",
-   "what": "Engines, Coarse and Packets ∧ P(1/2) (2.10–2.12)"
+   "what": "planned continuation, outside this roadmap and stated by no roadmap it cites: Engines, Coarse and Packets ∧ P(1/2) (2.10–2.12)"
   }
  ],
  "gaps": []

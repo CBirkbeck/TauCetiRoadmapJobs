@@ -10,7 +10,8 @@ built from them carry the predicates hit, quiet, tag and carry. Tests, flows and
 *setups*, families of desks over a number field, and to batches of tagged signals with their excess
 over a band. The interfaces are conditions on setups (the world rules, the pressure laws, harvest,
 rebates, Gaussian coupons, engines, caps, the coarse input, calibration, destruction and packet
-estimates), stated here and proved in the later parts.
+estimates), stated here as hypotheses; their instances lie outside this roadmap and are the subject
+of its planned Parts II and III.
 
 The headline theorems are these.
 
@@ -323,8 +324,8 @@ Sharp/Batch.lean, Batch, Tagged, Cube, excess; Analytic/Hartley.lean, the Hartle
 
 **Checks.**
 
-- `har_σ(i) = 1` for both embeddings of `ℚ(i)`: `σ(i) = ±i` gives `Re + Im = ±1`, so
-  `abs(har_σ(i)) = 1` and `i` satisfies `Cube(w)` exactly when `e^w ≥ 2`.
+- `abs(har_σ(i)) = 1` for both embeddings of `ℚ(i)`: `σ(i) = ±i` gives `har_σ(i) = Re + Im = ±1`,
+  so `i` satisfies `Cube(w)` exactly when `e^w ≥ 2`.
 
 ### 1.11 The edge and the target of a band
 
@@ -838,17 +839,21 @@ For `K` Galois over `ℚ`, which is totally real or totally complex, (a) takes t
 `k = 2` if `K` has a real place and `1` otherwise, `c` the number of infinite places,
 `C = (n/2)(R_K − log(2π/k))`, and `c_K(p, j) = f_p g_p` if the residue degree `f_p` of the primes
 over `p` divides `j` and `0` otherwise, `g_p` their number. (OAI26lib: Analytic/Zeta/Formula.lean,
-which has (a) in this closed form and (b)–(e) for Galois `K`; Analytic/Zeta/Peel.lean.)
+formula, which has (a) in this closed form; Analytic/Zeta/Edge.lean, zeros_strip and no_real_zero,
+which are (c) and (e); Analytic/Zeta/Peel.lean, spectrum_finite, the finiteness in (d); these for
+Galois `K`; and Analytic/Zeta/Xi.lean, xi_symm, the first symmetry of (b), for every `K`.)
 
 Route. (a) is 3.4 with 3.3. (b): the definition, and charge_K is a real measure. (c): the
 spectrum is the zero set of the entire completion (3.5), which ZerosOfLFunctions §5.6a places in the
 closed strip `0 ≤ Re s ≤ 1`, and §6.5 there removes the two edges. (d): the zeros of an entire function that is not
 identically zero (`ξ_K(1) = pole_K ≠ 0`) are isolated; and ZerosOfLFunctions §5.6a gives the
 summability of `m_ρ/(1 + (Im ρ)²)`, which bounds the sum since `abs(z)·abs(1 − z) ≥ (Im z)²` and the
-finitely many zeros with `abs(Im z) ≤ 1` lie off `0` and `1`. (e): `ξ_ℚ(s) = s(s − 1)Γ_ℝ(s)ζ(s)/2` is
-positive at real `s > 1`, equals `1/2` at `0` and `1`, is positive on `(0, 1)` where `ζ < 0` (Tau Ceti
-`TauCeti.riemannZeta_lt_zero`), and is symmetric. The closed form: for Galois `K` the arithmetic
-factors at `p` are equal (Mathlib `Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn`),
+finitely many zeros with `abs(Im z) ≤ 1` lie off `0` and `1`. (e): for real `s > 0` with `s ≠ 1`,
+`ξ_ℚ(s) = s(s − 1)Γ_ℝ(s)ζ(s)/2`, both sides being analytic on `Re s > 0` off `1` and equal on
+`Re s > 1` by (a); so `ξ_ℚ` is positive at real `s > 1` and on `(0, 1)`, where `ζ < 0` (Tau Ceti
+`TauCeti.riemannZeta_lt_zero`); it equals `pole_ℚ = 1/2` at `0` and `1` (3.4), and (b) carries
+positivity to real `s < 0`. The closed form: for Galois `K` the arithmetic factors at `p` are
+equal (Mathlib `Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn`),
 `log ζ_K(s) = Σ_p g_p Σ_j p^(−f_p js)/j`, and in both cases
 `e^(Cs)(Γ(s/k)/2)^c = 2^(−n) abs(d_K)^(s/2) Γ_ℝ(s)^(r₁) Γ_ℂ(s)^(r₂)`.
 
@@ -1161,15 +1166,31 @@ Analytic/DES/Shadow.lean, Fade.project, Fade.shadow.)
 
 ### 5.6 Shadows have nonnegative height
 
-For `K` Galois over `ℚ`, `Shadow_K(D, A, m, H)` implies `H ≥ 0`. Route: 5.4 gives `Z(ℚ)` and `Z(K)`;
-under them `pairs(t, f, ideal_K(A, c))` is an energy, a sum over the zeros of a mass times a squared
-chord, since on the line `toll(A_i, A_j; z) = flash_(A_i)(z)·conj(flash_(A_j)(z))/abs(z)²`; weights
-`1/(k + 1)` at the times `a(k + 1)` have exponential sums vanishing off frequency `0`; amplitudes
-chosen to cancel the low band at finitely many ordinates, then at all, give `2H ≥ 0`, the absence of
-real zeros of `ξ_ℚ` being used at frequency `0`. (OAI26lib: Analytic/DES/Power.lean,
-Analytic/DES/Wash.lean, Analytic/DES/Response.lean, Shadow.resolve.)
+For `K` Galois over `ℚ`, `Shadow_K(D, A, m, H)` implies `H ≥ 0`. Route: 5.4 gives `Z(ℚ)` and `Z(K)`.
+Under them, for `K` and for `ℚ`, the full double sum
+`power_K(t, f) = Σ_(i, j ∈ {0}∪t) f(i) f(j) ping_K(A; i, j)` (and `power_ℚ` likewise) is a spectral
+energy, a sum over the zeros of a mass times a squared chord, since on the line
+`toll(A_i, A_j; z) = flash_(A_i)(z)·conj(flash_(A_j)(z))/abs(z)²`; in particular the diagonal terms
+`ping_K(A; i, i)` and `ping_ℚ(A; i, i)` are nonnegative. As `abs(c_i) ≤ 1`, the diagonal terms of
+`ideal_K(A, c)` are nonnegative too, and `ideal_K(A, c)` is symmetric; so with `c_0 = 1` and
+`f(0) = m`, keeping only the diagonal term at `0`, `2(down_K(A, m) + pairs(t, f, ideal_K(A, c)))` is
+at most the double sum of `f(i) f(j) ideal_K(A, c; i, j)`, which is
+`power_ℚ(t, f) + power_K(t, c f) − power_ℚ(t, c f)`. For the `L ≥ 1` of the shadow and each `N`,
+take the integers `k ≥ N` up to the first point where the harmonic mass `H_N = Σ_k 1/(k + 1)`
+reaches `N + 1` (so `N + 1 ≤ H_N ≤ N + 2`), the times `a_N(k + 1)` with spacing
+`a_N = L + 1/(N + 1)`, and the probability weights `1/((k + 1)H_N)`. These times have gaps `L`,
+`energy(t, weight) = a_N/H_N → 0`, and the exponential sum of the weights at a frequency `u ≠ 0` is
+eventually at most `4/(abs(u)·H_N)` in modulus, so it tends to `0`, while at `u = 0` it is `1` (on a
+fixed spacing `a` it would be `1` at `u = 2π/a`). Take `f = (p + b)·weight` on the times, with
+`1 ≤ p + b ≤ B`, and hues `c = p/(p + b)`, where `b ≥ 1 + (n_K + 1)·sup abs(p)` makes `Hue_K(c_i)`
+hold; for large `N`, `Amount(m + B, t, m, f)` holds. The chords of `f` and `c f` differ by
+`b·flash_refBand` times the exponential sum, which tends to `0` at the ordinates of the zeros of
+`ξ_ℚ`, none of which is `0` (3.6(e)), so the two rational energies have the same limit; choosing `p`
+to cancel the low band `m·flash_A` at finitely many ordinates, then at all, gives `2H ≥ 0`.
+(OAI26lib: Analytic/DES/Power.lean, power, power_eq, power_bound; Analytic/DES/Wash.lean, wash;
+Analytic/DES/Response.lean, Shadow.response, Shadow.resolve.)
 
-*Needs:* §§3.6, 4.1, 5.3 and 5.4.
+*Needs:* §§3.6, 4.1, 5.1, 5.3 and 5.4.
 
 ### 5.7 Calibration
 
@@ -1199,8 +1220,8 @@ The single-time test `t = {τ}` of 5.4; refBand on every shelf (5.1).
 ### Dependencies
 
 5.1 needs 1.10, 3.2 and 4.1. 5.2 needs 2.1, 2.5–2.7, 2.11, 4.2, 4.4 and 5.1. 5.3 needs 5.1. 5.4
-needs 3.6, 4.1, 4.4 and 5.3. 5.5 needs 2.5, 2.7, 2.11, 5.2 and 5.3. 5.6 needs 3.6, 4.1, 5.3 and 5.4.
-5.7 needs 2.11, 4.3, 5.2, 5.3 and 5.5. 5.8 needs 2.1, 2.5–2.7, 2.11, 3.8, 5.2 and 5.4–5.7.
+needs 3.6, 4.1, 4.4 and 5.3. 5.5 needs 2.5, 2.7, 2.11, 5.2 and 5.3. 5.6 needs 3.6, 4.1, 5.1, 5.3
+and 5.4. 5.7 needs 2.11, 4.3, 5.2, 5.3 and 5.5. 5.8 needs 2.1, 2.5–2.7, 2.11, 3.8, 5.2 and 5.4–5.7.
 
 ## Worked examples
 
@@ -1209,16 +1230,18 @@ needs 3.6, 4.1, 4.4 and 5.3. 5.5 needs 2.5, 2.7, 2.11, 5.2 and 5.3. 5.6 needs 3.
   below `3` is `(1 + i)`, of norm `2`, so `ramps(x) = 0` for `x ≥ 1/2` and
   `ramps(1/3) = (log 2)/6`; at refBand, `kernel(refBand, refBand; 0, 0) ≈ 0.395375 = 4·target`
   (4.3).
-- *The rationals.* `ξ_ℚ(s) = s(s − 1)π^(−s/2)Γ(s/2)ζ(s)/2` (3.6), with value `1/2` at `0` and `1`, no
-  real zero, and `S = 2 + γ − log 4π` (3.7); `Z(ℚ)` is `RiemannHypothesis` (3.5).
+- *The rationals.* For `Re s > 1`, `ξ_ℚ(s) = s(s − 1)π^(−s/2)Γ(s/2)ζ(s)/2` (3.6(a)); the entire
+  function `ξ_ℚ` has value `1/2` at `0` and `1` (3.4) and no real zero (3.6(e)), and
+  `S = 2 + γ − log 4π` (3.7); `Z(ℚ)` is `RiemannHypothesis` (3.5).
 
 ## Downstream consumers
 
-- PressureLawsAndTaggedPacketsPartII proves instances of the world rules (2.1), the pressure laws
-  (2.5), harvest (2.6), rebates (2.7) and Gaussian coupons (2.8), and that a setup over a Galois
-  field with the pressure laws, harvest and rebates has Gaussian coupons.
-- PressureLawsAndTaggedPacketsPartIII proves engines (2.10), the coarse input (2.11) and the packet
-  estimates (2.12) together with `P(1/2)`.
+- The planned PressureLawsAndTaggedPacketsPartII would prove instances of the world rules (2.1),
+  the pressure laws (2.5), harvest (2.6), rebates (2.7) and Gaussian coupons (2.8), and that a setup
+  over a Galois field with the pressure laws, harvest and rebates has Gaussian coupons.
+- The planned PressureLawsAndTaggedPacketsPartIII would prove engines (2.10), the coarse input (2.11)
+  and the packet estimates (2.12) together with `P(1/2)`.
+- These instances lie outside this roadmap, and no roadmap it cites states them.
 - Statements reading the zeros of Dedekind zeta functions through indicator weights may use
   Layers 3 and 4 for every number field.
 
@@ -1248,19 +1271,22 @@ It leaves:
   `TauCeti.hasLaplace_toMeromorphicNFOn_or_exists_rightmost_real_pole_of_ae_le_exp`, which 4.4 applies;
 - the existence, uniqueness and order of Frobenius elements, already in Mathlib and Tau Ceti (5.2);
 - the prime number theorem `θ(e^x)/e^x → 1`, already in Mathlib as `Chebyshev.tendsto_theta_div_atTop`,
-  which the instance of harvest in PressureLawsAndTaggedPacketsPartII uses;
-- the instances of the interfaces to PressureLawsAndTaggedPacketsPartII (world rules, pressure laws,
-  harvest, rebates, Gaussian coupons) and PressureLawsAndTaggedPacketsPartIII (engines, the coarse
-  input, packet estimates with `P(1/2)`).
+  which an instance of harvest in the planned PressureLawsAndTaggedPacketsPartII would use;
+- the instances of the interfaces, which lie outside this roadmap and which no roadmap it cites
+  states: they are the subject of the planned PressureLawsAndTaggedPacketsPartII (world rules,
+  pressure laws, harvest, rebates, Gaussian coupons) and PressureLawsAndTaggedPacketsPartIII (engines,
+  the coarse input, packet estimates with `P(1/2)`).
 
 No section states a Riemann hypothesis outright. `Z(ℚ)` is equivalent to Mathlib's
 `RiemannHypothesis` (3.5), which GeneralizedRiemannHypothesisFromWindowBounds §5.2 states as a
 theorem target, and for abelian `K`, `Z(K)` is equivalent to the extended Riemann hypothesis for `K`
-(3.5), its §5.5. With the instances of the two later parts, 5.5 and 5.4 make this family the
-library's route to `Z(K)` for every Galois totally complex field `K`; that route rests on a
-machine-written, unrefereed manuscript and its formal library. The manuscript's packet theorem for
-one constructed system (OAI26RHE Theorem 3.24) and its Lemma 3.20, which asserts the Riemann
-hypothesis for every Dedekind zeta function by citing other work, are not stated here.
+(3.5), which AnalyticNumberTheoryPartI §2.42 reduces to `RiemannHypothesis` and the generalized
+Riemann hypothesis for Dirichlet L-functions, GeneralizedRiemannHypothesisFromWindowBounds §5.1.
+Were the instances of the planned Parts II and III proved, 5.5 and 5.4 would give `Z(K)` for every
+Galois totally complex field `K`; that route rests on a machine-written, unrefereed manuscript and
+its formal library. The manuscript's packet theorem for one constructed system (OAI26RHE
+Theorem 3.24) and its Lemma 3.20, which asserts the Riemann hypothesis for every Dedekind zeta
+function by citing other work, are not stated here.
 
 ## Exact supplier contracts
 
