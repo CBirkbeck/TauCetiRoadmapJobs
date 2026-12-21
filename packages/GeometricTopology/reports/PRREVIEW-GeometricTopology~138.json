@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~138",
+  "head": "25eeaccb92044a5b1e65fcdbfa00c8ba8cc6e7f8",
+  "pr": 7237,
+  "folder": "GeometricTopology",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 11 changed lines since ae4b878: the previous report's C01-C03 are repaired (consumer entry equals the thirteen sections the consumer cites; 7.5's homotopy clause checked against pinned TopPair.Homotopy.congr_singularHomologyMap and Mathlib TopPair.Homotopy; description sentence corrected); C04 (inherited gap, untouched text) and N01, N02 carried. Title and description read against the head: nothing to correct. Seeded sample: only 7.5 falls in the changed passages, no locator changed. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with 38 sorry warnings only.",
+  "text": "a67d544db5c73430",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "25eeaccb92044a5b1e65fcdbfa00c8ba8cc6e7f8",
+   "head": "f0035326b10c80372f704c577f40d3ad2aec861e",
+   "findings": 1,
+   "lines": 8,
+   "folders": [
+    "GeometricTopology"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "ed0a64a46fbc0e54",
+   "to": "a67d544db5c73430"
+  }
+ }
+}
