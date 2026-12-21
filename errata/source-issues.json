@@ -253829,10 +253829,42 @@
    "reported": "2026-12-21",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41289#issuecomment-7911920956"
+  },
+  {
+   "kind": "error",
+   "source": "JLS",
+   "locator": "Lemma 7, proof, printed p. 5",
+   "says": "a tree in the line graph gives a tree of G with exactly those edges",
+   "should": "a connected edge set, of which a spanning tree is taken",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "EdgeSeparatorsOfMinorSparseGraphs",
+   "job": "REV-DESIGN-EdgeSeparatorsOfMinorSparseGraphs~3",
+   "board_pr": 41167,
+   "head": "8371bbd",
+   "reported": "2026-12-21",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41167#issuecomment-7912058215"
+  },
+  {
+   "kind": "misprint",
+   "source": "JLS",
+   "locator": "Theorem 1, proof, printed p. 8",
+   "says": "Fact 5(iii) puts the edges at a vertex in one bag",
+   "should": "Fact 5(i)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "EdgeSeparatorsOfMinorSparseGraphs",
+   "job": "REV-DESIGN-EdgeSeparatorsOfMinorSparseGraphs~3",
+   "board_pr": 41167,
+   "head": "8371bbd",
+   "reported": "2026-12-21",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41167#issuecomment-7912058215"
   }
  ],
- "scanned_to": "2026-12-21T12:28:29Z",
- "updated": "2026-12-21T12:30:59Z",
+ "scanned_to": "2026-12-21T12:31:02Z",
+ "updated": "2026-12-21T12:43:44Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
