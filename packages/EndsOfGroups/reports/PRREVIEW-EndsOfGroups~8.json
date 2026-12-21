@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EndsOfGroups~8",
+  "head": "a35c89e8a6e0dd3f0113fe2b91063cccdb788e08",
+  "pr": 6803,
+  "folder": "EndsOfGroups",
+  "date": "2026-12-21",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since a35c89e; the rewritten title and description were checked claim by claim against the head (new folder, no change outside it, suppliers and where each lives, QuasiIsometries §5.2 at its open head, series import headers, roadmap_ids.py and both copies of the topic checker run, CI merge configuration). Previous R01 (two owners of the count of ends, with CoarseGeometryOfGroupsDictionary §1.5 on main) not repaired and carried as R01 (P2); previous C01 repaired. Dependency check: 0 problems. Section check: 8 UNRESOLVED citations of CoarseGeometryOfGroupsDictionary, set aside as false positives (the roadmap is on main, absent from the older branch). Suggested.lean elaborates with 17 sorry warnings only. No source text readable; sampled locators unchanged and listed as not verifiable.",
+  "text": "9254a19c02cfd865",
+  "supplier_gaps": "add"
+ }
+}
