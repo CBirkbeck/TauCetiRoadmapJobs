@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GroupSchemesOverABase~1",
+  "head": "825b153a109bd58e9c8bd2919cab9f8326e8d395",
+  "pr": 7673,
+  "folder": "GroupSchemesOverABase",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 89 changed lines since 784cd2c. Checked the supplier addition §4.10 and its two Suggested.lean declarations: the statements, route and five Checks were computed on degenerate cases (constant groups, G_a, G_m, mu_p, n = p); every cited Mathlib and Tau Ceti declaration was opened at the pins; there is no duplicate in Mathlib, Tau Ceti or the roadmaps; the scope rests on Milne, Algebraic Groups (CUP 2017) 8.21, 15.2 and §5b. Seeded sample: 4.10 in full, and 4.6 and 4.5 where 4.10 relies on them; the other sampled targets lie outside the change. Automatic checks: the worker's run passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only; the divisibility clause was probed as statable. Three small corrections (uncited library inputs of the route's local step, no declaration for the divisibility clause, two old overview passages out of date) and one format note (consumer and Tau Ceti contract lists not extended).",
+  "text": "309c67d33d2e3318",
+  "supplier_gaps": "add"
+ }
+}
