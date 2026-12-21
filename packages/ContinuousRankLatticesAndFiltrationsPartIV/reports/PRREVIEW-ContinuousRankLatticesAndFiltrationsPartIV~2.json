@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-ContinuousRankLatticesAndFiltrationsPartIV~2",
+  "head": "ab9806ef823998787c4aa317d38aae57884100b3",
+  "pr": 7652,
+  "folder": "ContinuousRankLatticesAndFiltrationsPartIV",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Independent step-0 scope check: read headline statements and source attributions, cached LSABC26 and Cor18 text, original-development central definitions and nearby results; verified Cor18 venue via Numdam. Coverage of arbitrary-shift-lattice headlines by maintainers decision 1 remains unestablished. Stopped at scope; seeded sample, adversarial pass, automatic checks and Lean elaboration were not reviewed or rerun.",
+  "text": "efc3a0950a353aa7",
+  "supplier_gaps": "add"
+ }
+}
