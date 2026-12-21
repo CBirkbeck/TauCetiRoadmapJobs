@@ -106,9 +106,16 @@ exponent.
   against the pinned Mathlib and Tau Ceti in the companion Lean file, in the namespace of this
   roadmap, with the definitions of 8.1, 10.1–10.5 and 11.1 that they use. The slots, detector tests
   and scores of RankTestsAndBlockApproximation §8.1 are to be restated there under their names, as a
-  roadmap file cannot import another. The other statements stay statements of this README. They
-  concern the Godement cochain rings and twisted bundles of RankGapsOnThickCrosses Layer 2, which
-  neither pinned library has, and which the Lean file could only restate as unproved data.
+  roadmap file cannot import another. The two-lattice headline 0.11 concerns ordinary
+  quasi-coherent cohomology instead, which Tau Ceti has
+  (`TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`), with Mathlib's stalks, adic completions
+  and nonzerodivisors. Its vanishing clause (b) needs nothing more and is to be stated there too.
+  Its sequence (a) and its description (c) need two maps that neither pinned library constructs:
+  the map from the sections over U to Ê_s[1/f_s] through the punctured spectrum of Ô_s, and the
+  map from ∏_s Ê_s[1/f_s] onto H¹(X, E). They stay statements of this README. The other
+  statements stay statements of this README too. They concern the Godement cochain rings and
+  twisted bundles of RankGapsOnThickCrosses Layer 2, which neither pinned library has, and which the
+  Lean file could only restate as unproved data.
 
 ## Layer 0: General inputs: two lattices, monomial bases, factoring through free modules
 
@@ -118,8 +125,8 @@ What the home or the pinned libraries already contain is cited, and only the res
 ### 0.11 The two-lattice sequence
 
 The natural home is SchemeAndStackFoundations §2.7, beside its localisation triangle and excision,
-with the curve case in SchemeAndStackFoundations §3.3. The numbering continues Layer 0 of
-RankGapsOnThickCrosses (§§0.1–0.10).
+with the curve case in SchemeAndStackFoundations §3.3. Its id is this roadmap's own and
+is unrelated to the section of the same number in RankGapsOnThickCrosses.
 
 Let X be a noetherian scheme, S a finite set of closed points with U = X ∖ S affine, and E a
 quasi-coherent O_X-module. For s ∈ S let Ô_s be the completion of O_{X,s}, Ê_s = E_s ⊗ Ô_s, and
@@ -167,6 +174,10 @@ Route detail: in full.
   sequence of RankGapsOnThickCrosses §0.6 gives.
 - *Affineness is needed.* For X = ℙ¹, S = ∅ and E = O(−2), the sequence would give H¹ = 0. But
   h¹(O(−2)) = 1, and here U = X is not affine.
+- *The elements f_s are needed for (b).* Let X be the affine plane over k with a doubled origin,
+  S the second origin and E = O. Then U is the first copy of 𝔸², which is affine. Mayer–Vietoris
+  for the two copies of 𝔸² gives H²(X, O) ≅ H¹(𝔸² ∖ {0}, O) ≠ 0. Here O_{X,s} has dimension 2, so
+  by Krull's principal ideal theorem no f_s ∈ Ô_s cuts out the closed point.
 
 Locator: OAI26lib, LaurentJets/Principal.lean (PartsSystem) has the case of 8.5 only. The general
 statement is not in the library.
@@ -735,12 +746,13 @@ for constant margins Rb at width Rw on the target side:
   z ∈ inside(μ_b);
 - (c) 𝔰 maps the tip of 𝔭(z) at margin Rb and width Rw to the tip of z at margin μ_b and width w.
   𝔰(x) ∈ V_{μ_b} if and only if every coordinate of x has vertical order ≥ Rb;
-- (d) μ_b lies in [b, b + 1], and μ_b on [R]² × {∗} matches μ_b on [R]² × I;
+- (d) μ_b lies in [b, b + 1], and μ_b on [R]² × I matches μ_b on [R]² × {∗} (9.1, with
+  m₀ = μ_b on ι₀ = [R]² × {∗});
 - (e) 𝔰 commutes with multiplication by ℓ_W, as act(ℓ_W) = ℓ_W.
 
 Route. 8.2(i)–(iii) with m = b and m = −b. s_c is a k-algebra automorphism that keeps all orders
 and commutes with truncation and tips. For (d), c(p) ∈ {0, 1}, and the bijection
-([R]² × {∗}) × I → [R]² × I is the obvious one.
+([R]² × {∗}) × I → [R]² × I, ((p, ∗), i) ↦ (p, i), is the one of 9.1 with α = I.
 
 Route detail: in full.
 
@@ -749,6 +761,10 @@ Route detail: in full.
 - *R = 1, c = 1:* 𝔭 and 𝔰 are the identity and μ_b = b.
 - *The margin shift.* For R = 2 the margin is b + 1 at p = (1, 1) and b elsewhere. This is the
   shift of the Check of 8.2, read at margin b.
+- *The direction of matching.* For R = 2 and #I = 2, μ_b on [2]² × I has 8 entries and is μ_b on
+  [2]² × {∗}, with 4 entries, repeated over α = I: 4·2 = 8. The reverse direction would need a
+  bijection from a set of 8·#α elements onto one of 4 elements, which no finite α gives. For I
+  empty, α = ∅ gives the forward direction (4·0 = 0), and the reverse fails (0·#α ≠ 4).
 
 Locator: OAI26lib, LaurentJets/Tile.lean (tile, paint_tile), BoundedGerbeExponent/Pack.lean and
 Veil.lean.
@@ -1812,11 +1828,12 @@ Route detail: in full.
 
 **Checks.**
 
-- *Margins.* For R = 2 the stitched margin μ_b is b + 1 on the digit (1, 1) and b elsewhere. So the
-  slot of F has a margin in [b, b + 1], and on [2]² × I it matches the digit margin μ_b on
-  [2]² × {∗} (9.4(d)): at b = 0 both take the value 1 on a quarter of their entries. It does not
-  match the constant margin b on [2]² × {∗}, which at b = 0 takes the value 1 nowhere. The constant
-  margin Rb is the margin on the side of E in stitching.
+- *Margins.* For R = 2 and I nonempty, the stitched margin μ_b is b + 1 on the digit (1, 1) and b
+  elsewhere. So the slot of F has a margin in [b, b + 1], and on [2]² × I it matches the digit
+  margin μ_b on [2]² × {∗} (9.4(d)): at b = 0 both take the value 1 on a quarter of their entries.
+  It does not match the constant margin b on [2]² × {∗}, which at b = 0 takes the value 1 nowhere.
+  For I empty the margin on [2]² × I has no entries and matches every margin, with α = ∅. The
+  constant margin Rb is the margin on the side of E in stitching.
 
 Locator: OAI26lib, BoundedGerbeExponent/Transfer.lean.
 *Needs:* 8.3, 8.4, 9.1, 9.4, 9.5, 15.1, 15.4.

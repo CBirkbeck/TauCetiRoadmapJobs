@@ -69,6 +69,11 @@
        "name": "affineness needed",
        "kind": "necessity",
        "statement": "X = ℙ¹, S = ∅, E = O(−2): the sequence would give H¹ = 0 but h¹ = 1"
+      },
+      {
+       "name": "f_s needed for (b)",
+       "kind": "necessity",
+       "statement": "X the affine plane with a doubled origin, S the second origin, E = O: U = 𝔸² is affine, but H²(X, O) ≅ H¹(𝔸² ∖ {0}, O) ≠ 0; dim O_{X,s} = 2, so no f_s cuts out the closed point"
       }
      ]
     },
@@ -686,7 +691,7 @@
      "id": "9.4",
      "kind": "definition",
      "name": "digits",
-     "statement": "For R ≥ 1, c ∈ k^×, finite I and b ∈ ℤ: the digit maps 𝔭 : 𝒥_n^{[R]²×I} → 𝒥_{Rn}^I, 𝔭(z)_i = τ_R((s_c z_{(p,i)})_p), and 𝔰 : ℬ_{Rn,Rw}^I → ℬ_{n,w}^{[R]²×I}, s_c^{−1} after the inverse band tile; the margin μ_b(p,i) = b + c(p); act = β_R ∘ s_c. They satisfy: 𝔭(u z) = β_R(s_c u)𝔭(z) and 𝔰(act(u) x) = u 𝔰(x); 𝔭 preserves verticality and carries inside(μ_b) to inside(Rb); 𝔰 carries tips at margin Rb, width Rw to tips at μ_b, width w, and detects vertical order ≥ Rb; μ_b lies in [b, b+1] and matches across I; 𝔰 commutes with ℓ_W.",
+     "statement": "For R ≥ 1, c ∈ k^×, finite I and b ∈ ℤ: the digit maps 𝔭 : 𝒥_n^{[R]²×I} → 𝒥_{Rn}^I, 𝔭(z)_i = τ_R((s_c z_{(p,i)})_p), and 𝔰 : ℬ_{Rn,Rw}^I → ℬ_{n,w}^{[R]²×I}, s_c^{−1} after the inverse band tile; the margin μ_b(p,i) = b + c(p); act = β_R ∘ s_c. They satisfy: 𝔭(u z) = β_R(s_c u)𝔭(z) and 𝔰(act(u) x) = u 𝔰(x); 𝔭 preserves verticality and carries inside(μ_b) to inside(Rb); 𝔰 carries tips at margin Rb, width Rw to tips at μ_b, width w, and detects vertical order ≥ Rb; μ_b lies in [b, b+1], and μ_b on [R]² × I matches μ_b on [R]² × {∗} (a bijection ([R]² × {∗}) × I → [R]² × I, α = I in 9.1); 𝔰 commutes with ℓ_W.",
      "hypotheses": [
       "R ≥ 1",
       "c ∈ k^×",
@@ -720,7 +725,7 @@
       {
        "name": "margin_lies",
        "role": "margins",
-       "statement": "μ_b lies in [b, b + 1] and matches"
+       "statement": "μ_b lies in [b, b + 1], and μ_b on [R]² × I matches μ_b on [R]² × {∗}"
       }
      ],
      "tests": [
@@ -733,6 +738,11 @@
        "name": "margin shift",
        "kind": "computation",
        "statement": "R = 2: μ_b = b + 1 at p = (1,1), b elsewhere"
+      },
+      {
+       "name": "direction of matching",
+       "kind": "negative",
+       "statement": "R = 2, #I = 2: μ_b on [2]² × I (8 entries) is μ_b on [2]² × {∗} (4 entries) repeated over α = I, 4·2 = 8; the reverse would need 8·#α = 4, impossible; for I empty the forward direction holds with α = ∅ and the reverse fails, 0·#α ≠ 4"
       }
      ]
     },
@@ -1647,7 +1657,7 @@
       {
        "name": "Frobenius",
        "kind": "computation",
-       "statement": "absolute Frobenius of 𝔸²: x^a y^b, a, b < p, a basis of rank p²"
+       "statement": "absolute Frobenius of 𝔸² over a perfect field of characteristic p: x^a y^b, a, b < p, a basis of rank p²"
       },
       {
        "name": "identity",
@@ -1853,7 +1863,7 @@
       {
        "name": "margins",
        "kind": "computation",
-       "statement": "R = 2: μ_b is b + 1 on (1,1) and b elsewhere; it matches the digit margin μ_b on [2]² × {∗} (at b = 0 a quarter of the entries are 1 on both), not the constant margin b"
+       "statement": "R = 2, I nonempty: μ_b is b + 1 on (1,1) and b elsewhere; it matches the digit margin μ_b on [2]² × {∗} (at b = 0 a quarter of the entries are 1 on both), not the constant margin b; for I empty it has no entries and matches every margin, with α = ∅"
       }
      ]
     },
