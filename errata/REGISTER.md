@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15765 mistakes recorded on the board: 8850 misprints, 4157 errors, 2235 gaps, 523 unparsed bullets.
+15766 mistakes recorded on the board: 8851 misprints, 4157 errors, 2235 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -16917,6 +16917,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## savage1998
 
 - **Misprint** at Theorem 6.8.3, printed p. 274: the source says bitonic-sort depth as log₂(n)(log₂(n)−1)/2; it should be log₂(n)(log₂(n)+1)/2; affects a stated result; At n=2 the printed value is 0, while one comparator has depth 1. The package uses Batcher's correct counts. [Author's Chapter 6](https://cs.brown.edu/people/jsavage/book/pdfs/ModelsOfComputation_Chapter6.pdf). Found by BooleanCircuitsAndBitArithmetic (#41747 at 9712bba, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at Theorem 6.8.3, printed p. 274: the source says bitonic-sort depth log₂(n)(log₂(n)−1)/2; it should be log₂(n)(log₂(n)+1)/2; affects a stated result. Found by BooleanCircuitsAndBitArithmetic (#41747 at e219f87, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Theorem 6.8.3, printed p.274: the source says sorting depth is log₂(n)(log₂(n)−1)/2; it should be log₂(n)(log₂(n)+1)/2; affects a stated result. Found by BooleanCircuitsAndBitArithmetic (#41223 at 9fdf4d4, 2026-12-21, codex gpt-6-astra).
 - **Error** at the proof of Theorem 2.12.1, printed p. 77: the source says zero gates yield only the two constants; it should be n + 2 functions, including each input projection; affects the proof. Found by BooleanCircuitsAndBitArithmetic (#41223 at 810fe93, 2026-12-21, codex gpt-6-astra).
 - **Error** at the proof of Theorem 2.12.1, printed p.77: the source says zero gates give only the two constants; it should be n+2 functions, including the input projections; affects the proof. Found by BooleanCircuitsAndBitArithmetic (#41223 at 9fdf4d4, 2026-12-21, codex gpt-6-astra).
