@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TuttePolynomialAndArrangements~4",
+  "head": "b831d87db865f0672712db2bdac41091160f38b3",
+  "pr": 6060,
+  "folder": "TuttePolynomialAndArrangements",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since 4610b53: the rename of the 3.6 theorem to nonempty_orderIso_toRat in Suggested.lean and the README (previous N01 repaired, statement unchanged, recomputed on two instances, one-tactic probe does not close it); previous C01 repaired in the description; previous C02 (untouched Scope sentence calling three roadmaps on main open) carried as a small correction. Suggested.lean elaborates with 32 sorry warnings only; dependency check 0 problems, section check 0 findings, citation signs 0 problems, no supplier gap; two kept-anchor lines set aside as false positives; fingerprint record unchanged in substance.",
+  "text": "9bafebea0c281665",
+  "supplier_gaps": "add"
+ }
+}
