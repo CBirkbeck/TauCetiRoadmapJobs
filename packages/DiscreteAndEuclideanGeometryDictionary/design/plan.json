@@ -36,9 +36,9 @@
      ],
      "api": [
       {
-       "name": "TauCeti.DiscreteEuclidean.IsIsoscelesAt.angle_eq",
-       "role": "base angles",
-       "statement": "The base angles at t_j and t_k are equal."
+       "name": "EuclideanGeometry.angle_eq_angle_of_dist_eq",
+       "role": "base angles (Mathlib, applied)",
+       "statement": "The base angles at t_j and t_k are equal: Mathlib's theorem applied to dist(t_i, t_j) = dist(t_i, t_k), with no nondegeneracy needed; no new declaration."
       },
       {
        "name": "TauCeti.DiscreteEuclidean.IsIsoscelesAt.reflection",
@@ -222,7 +222,7 @@
       {
        "name": "TauCeti.DiscreteEuclidean.regularPolygon_reuleaux",
        "role": "agreement",
-       "statement": "BodiesOfConstantWidth's regularReuleauxVertex n w is the case c = 0, φ = 0, r = w/(2cos(π/(2n)))."
+       "statement": "For n ≥ 2 and w > 0, BodiesOfConstantWidth's regularReuleauxVertex n w (k read modulo n) is the case c = 0, φ = 0, r = w/(2cos(π/(2n))) > 0; for w = 0 every vertex is 0 and no regular polygon results."
       }
      ],
      "tests": [
@@ -1113,7 +1113,7 @@
      "id": "4.2",
      "kind": "definition",
      "name": "TauCeti.DiscreteEuclidean.IsAutocorrelation",
-     "statement": "γ_R = vol(B_R(0))⁻¹ Σ_{x,y∈Λ∩B_R(0)} δ_{x−y}; a locally finite γ is the autocorrelation of Λ if γ_R → γ vaguely as R → ∞ through the reals; along a sequence of radii R_k → ∞, or along a van Hove sequence of compact sets A_k (vol(∂^r A_k)/vol(A_k) → 0 for every r > 0), with γ_{A_k} = vol(A_k)⁻¹ Σ_{x,y∈Λ∩A_k} δ_{x−y}, it is the autocorrelation along that sequence.",
+     "statement": "γ_R = vol(B_R(0))⁻¹ Σ_{x,y∈Λ∩B_R(0)} δ_{x−y}; a locally finite γ is the autocorrelation of Λ if γ_R → γ vaguely as R → ∞ through the reals; along a sequence of radii R_k → ∞, or along a van Hove sequence of compact sets A_k of positive volume (vol(∂^r A_k)/vol(A_k) → 0 for every r > 0), with γ_{A_k} = vol(A_k)⁻¹ Σ_{x,y∈Λ∩A_k} δ_{x−y}, it is the autocorrelation along that sequence.",
      "hypotheses": [
       "Λ ⊆ ℝᵈ locally finite"
      ],
@@ -1127,7 +1127,8 @@
       "tauceti:TauCeti.LocallyFiniteMeasure",
       "tauceti:TauCeti.LocallyFiniteMeasure.tendsto_iff_forall_integral_tendsto",
       "mathlib:MeasureTheory.Measure.dirac",
-      "mathlib:HasCompactSupport"
+      "mathlib:HasCompactSupport",
+      "mathlib:Metric.closedBall"
      ],
      "api": [
       {
@@ -1153,7 +1154,7 @@
       {
        "name": "TauCeti.DiscreteEuclidean.isVanHove_ball",
        "role": "van Hove sequences",
-       "statement": "Balls B_{R_k}(0) with R_k → ∞ form a van Hove sequence, along which the two definitions agree."
+       "statement": "Closed balls of radii R_k > 0 with R_k → ∞ form a van Hove sequence; if Λ has autocorrelation γ (over the reals), its autocorrelation along them is γ, by the nonnegative pair-sum sandwich B_R(0) ⊆ closed ball of radius R ⊆ B_{R+δ}(0) and vol(B_{R+δ})/vol(B_R) → 1."
       }
      ],
      "tests": [
@@ -1176,6 +1177,16 @@
        "name": "rectangles_not_vanHove",
        "kind": "non-example",
        "statement": "[0, k] × [0, 1] ⊆ ℝ² is not van Hove: for r ≥ 1/2 the whole rectangle is within r of its frontier."
+      },
+      {
+       "name": "intervals_vanHove",
+       "kind": "computation",
+       "statement": "[−k, k] ⊆ ℝ is van Hove: ∂^r has length 4r for k > r, ratio 2r/k → 0; the constant empty sequence is excluded by positive volume."
+      },
+      {
+       "name": "closed_open_balls_differ",
+       "kind": "non-example",
+       "statement": "ℤ² with ⌈R_k^{3/2}⌉ equally spaced points on the circles of radius R_k = 2^{2^k}: along the open balls of radii R_k the limit is δ_{ℤ²}, the closed balls exceed it by at least 1/π² − o(1) on φ = 1 on B_1(0); the real-radius hypothesis is needed."
       }
      ]
     },
@@ -1222,7 +1233,7 @@
       {
        "name": "TauCeti.DiscreteEuclidean.hasTemperateGrowth_of_translationBounded",
        "role": "translation-bounded sets",
-       "statement": "If Λ is translation bounded, γ(B_1(z)) is bounded in z, so γ(B_R(0)) = O(R^d) and γ has temperate growth."
+       "statement": "If Λ is translation bounded, γ_R(B_1(z)) is bounded uniformly in R ≥ 1 and z, so γ(B_1(z)) is bounded in z, γ(B_R(0)) = O(R^d) and γ has temperate growth; no bound is uniform as R → 0."
       }
      ],
      "tests": [
@@ -1240,6 +1251,11 @@
        "name": "diffraction_finite",
        "kind": "degenerate",
        "statement": "A finite set has μ = 0 and empty spectrum."
+      },
+      {
+       "name": "small_radius_int",
+       "kind": "degenerate",
+       "statement": "Λ = ℤ, 0 < R < 1: γ_R = δ_0/(2R), γ_R(B_1(0)) = 1, 2, 4 at R = 1/2, 1/4, 1/8; for R ≥ 1 it is (2⌈R⌉ − 1)/(2R) ≤ 3/2."
       }
      ]
     },
@@ -1335,7 +1351,7 @@
       {
        "name": "cosets_stealthy",
        "kind": "computation",
-       "statement": "m cosets of L: μ = covol⁻² Σ_k |Σ_i e^{−2πi⟨k,t_i⟩}|² δ_k, μ({0}) = (m/covol)²."
+       "statement": "m ≥ 1 distinct cosets of L: μ = covol⁻² Σ_k |Σ_i e^{−2πi⟨k,t_i⟩}|² δ_k, μ({0}) = (m/covol)² > 0, stealthy; for m = 0 the union is empty, μ = 0, not stealthy."
       },
       {
        "name": "finite_not_stealthy",
@@ -1816,9 +1832,9 @@
     },
     {
      "id": "6.3",
-     "kind": "construction",
+     "kind": "definition",
      "name": "TauCeti.DiscreteEuclidean.rowMatroid",
-     "statement": "The row matroid of a real matrix M with rows indexed by a finite type ι: independent sets are the I whose rows are linearly independent; rank of I is the rank of those rows.",
+     "statement": "The row matroid of a real matrix M with rows indexed by a finite type ι and columns by a finite type κ is the linear matroid of GradedPosetsAndGeometricLattices §2.4 (IsLinearMatroid) for ℝ, the space κ → ℝ and the family of rows: independent sets are the I whose rows are linearly independent; the rank of I is the rank of the submatrix of those rows.",
      "hypotheses": [
       "Fintype ι",
       "M : Matrix ι κ ℝ"
@@ -1828,21 +1844,19 @@
       "where": "§2.1, p. 4"
      },
      "prerequisites": [
-      "roadmap:MatroidOptimization §3.1",
+      "roadmap:GradedPosetsAndGeometricLattices §2.4",
       "mathlib:Matroid",
-      "mathlib:IndepMatroid.ofFinite",
       "mathlib:Matroid.eRk",
       "mathlib:Matroid.restrict",
       "mathlib:LinearIndependent",
       "mathlib:Matrix.rank",
-      "tauceti:TauCeti.exists_matroid_eRk_eq_iff",
-      "gap:row-matroid"
+      "mathlib:Matrix.finrank_span_range_row"
      ],
      "api": [
       {
        "name": "TauCeti.DiscreteEuclidean.rowMatroid_eRk",
        "role": "rank function",
-       "statement": "eRk I = rank of rows I, which is ≤ #I, monotone, submodular (MatroidOptimization §3.1)."
+       "statement": "eRk A = rank of the submatrix of the rows in A: the rank formula of GradedPosetsAndGeometricLattices §2.4 (dimension of the span) read through Matrix.finrank_span_range_row."
       },
       {
        "name": "TauCeti.DiscreteEuclidean.rowMatroid_smul",
@@ -2147,11 +2161,11 @@
    "what": "The cycle matroid IsGraphicMatroid and its rank (6.4, 6.5)."
   },
   {
-   "roadmap": "MatroidOptimization",
+   "roadmap": "GradedPosetsAndGeometricLattices",
    "sections": [
-    "§3.1"
+    "§2.4"
    ],
-   "what": "Characterisation of matroid rank functions (6.3)."
+   "what": "The linear matroid IsLinearMatroid of a finite family of vectors over a division ring, its existence, uniqueness and rank formula (6.3)."
   },
   {
    "roadmap": "EllipticIntegrals",
@@ -2214,18 +2228,6 @@
    "needs": "A convex polygon in a Euclidean plane (the convex hull of a finite set with nonempty interior), its vertices and sides, and the simple boundary polygon of its vertices in angular order.",
    "supplier": "DiscreteAndEuclideanGeometryDictionary",
    "section": "1.6 (a section of its own; belongs with CombinatorialConvexPolytopes, Conventions and §2.4)"
-  },
-  {
-   "slug": "row-matroid",
-   "title": "Row matroid of a real matrix",
-   "neededBy": [
-    "6.3",
-    "6.4"
-   ],
-   "detail": "Mathlib has matroids, IndepMatroid.ofFinite and linear independence but no linear or row matroid; Tau Ceti has the rank-function characterisation but no row matroid. Its natural owner is GradedPosetsAndGeometricLattices §2.4 (IsLinearMatroid), which is in an open pull request, so the row matroid is planned here as 6.3, a section of its own.",
-   "needs": "The matroid on the rows of a real matrix whose independent sets are the linearly independent sets of rows, with rank the rank of the submatrix.",
-   "supplier": "DiscreteAndEuclideanGeometryDictionary",
-   "section": "6.3 (a section of its own; belongs with GradedPosetsAndGeometricLattices §2.4)"
   }
  ]
 }

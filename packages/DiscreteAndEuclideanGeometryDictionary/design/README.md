@@ -33,8 +33,8 @@ The roadmap sits on Mathlib's Euclidean geometry, polygons, lattices, Haar measu
 distributions, matroids and Möbius maps of the Riemann sphere, and on Tau Ceti's simple polygons,
 convex polyhedra, Jordan curves, dual lattices, point measures and completely monotone functions.
 It cites the roadmaps on main for Voronoi cells, the vague topology, Poisson summation, Jacobi's
-theta function, the cycle matroid, matroid rank functions, the ellipse, the Jordan curve theorem and
-polygonal billiard tables.
+theta function, the cycle matroid, the ellipse, the Jordan curve theorem and polygonal billiard
+tables, and GradedPosetsAndGeometricLattices for the linear matroid of a family of vectors.
 
 Layer 1 treats triangles, polygons, the hypocycloid and the ellipse. Layer 2 treats translational
 tilings and periodicity, and Layer 3 parallelohedra. Layer 4 treats density, autocorrelation,
@@ -89,8 +89,9 @@ base (CGY26, §1.1, p. 3, where an isosceles triangle is described by its apex a
 
 API, proved here:
 
-- *Base angles.* If t is isosceles with apex i, then ∠ t_i t_j t_k = ∠ t_i t_k t_j (Mathlib
-  `EuclideanGeometry.angle_eq_angle_of_dist_eq`).
+- *Base angles.* If t is isosceles with apex i, then ∠ t_i t_j t_k = ∠ t_i t_k t_j. This is Mathlib
+  `EuclideanGeometry.angle_eq_angle_of_dist_eq` applied to dist(t_i, t_j) = dist(t_i, t_k), a
+  theorem that needs no nondegeneracy, so nothing beyond the application is proved here.
 - *Symmetry.* If t is isosceles with apex i, the reflection in the perpendicular bisector of
   [t_j, t_k] (Mathlib `AffineSubspace.perpBisector`, `EuclideanGeometry.reflection`) fixes t_i and
   exchanges t_j and t_k. The symmetry axis lies in that bisector and passes through the midpoint of
@@ -185,7 +186,9 @@ API, proved here:
 - *Triangles.* A vertex family of length 3 is an equilateral triangle (Mathlib
   `Affine.Simplex.Equilateral`) exactly when it or its reversal is a regular 3-gon.
 - *Agreement.* BodiesOfConstantWidth (Conventions) writes `regularReuleauxVertex n w k` for
-  ρ e^{2πik/n} with ρ = w/(2 cos(π/(2n))); this is the regular n-gon with c = 0, φ = 0 and r = ρ.
+  ρ e^{2πik/n} with ρ = w/(2 cos(π/(2n))), for every real w. For n ≥ 2 and w > 0, with k read
+  modulo n, this is the regular n-gon with c = 0, φ = 0 and r = ρ, which is positive because
+  cos(π/(2n)) > 0. For w = 0 every vertex is 0, and no regular polygon has that vertex family.
 
 **Checks.**
 
@@ -235,7 +238,7 @@ interior. Equivalently, it is a bounded convex polyhedron with nonempty interior
 its facets, the exposed faces (Mathlib `IsExposed`) of dimension one, and their union is the
 frontier of K (Tau Ceti `TauCeti.IsConvexPolyhedron.intrinsicFrontier_eq_sUnion_facets`). A convex
 quadrilateral is a convex 4-gon (KM26, Definition 1.3, p. 2). The notion belongs with the convex
-polygons of CombinatorialConvexPolytopes and is planned here.
+polygons of CombinatorialConvexPolytopes and is stated here in a section of its own.
 
 *Needs:* Mathlib `convexHull`, `interior`, `Set.extremePoints`, `IsExposed`, `Polygon`,
 `Polygon.boundary`; Tau Ceti `TauCeti.isConvexPolyhedron_and_isBounded_iff_convexHull`,
@@ -742,14 +745,14 @@ the reals, in the vague topology of SpatialPointProcessFoundations §1.2. Equiva
 ∫ φ dγ_R → ∫ φ dγ for every continuous compactly supported φ (Tau Ceti
 `TauCeti.LocallyFiniteMeasure.tendsto_iff_forall_integral_tendsto`). Replacing the reals by a
 sequence of radii R_k → ∞ gives the autocorrelation along (R_k) (AKKV25, Definition 2.8(2), p. 7).
-More generally, a van Hove sequence is a sequence of compact sets A_k with
-vol(∂^r A_k)/vol(A_k) → 0 for every r > 0, where ∂^r A is the set of points at distance at most r
-from the frontier of A. The autocorrelation along (A_k) is the vague limit of
+More generally, a van Hove sequence is a sequence of compact sets A_k of positive volume (finite,
+by compactness) with vol(∂^r A_k)/vol(A_k) → 0 for every r > 0, where ∂^r A is the set of points at
+distance at most r from the frontier of A. The autocorrelation along (A_k) is the vague limit of
 γ_{A_k} = vol(A_k)⁻¹ Σ_{x,y∈Λ∩A_k} δ_{x−y}.
 
 *Needs:* §4.1; SpatialPointProcessFoundations §1.2; Tau Ceti `TauCeti.LocallyFiniteMeasure`,
 `TauCeti.LocallyFiniteMeasure.tendsto_iff_forall_integral_tendsto`; Mathlib
-`MeasureTheory.Measure.dirac`, `HasCompactSupport`.
+`MeasureTheory.Measure.dirac`, `HasCompactSupport`, `Metric.closedBall`.
 
 API, proved here:
 
@@ -764,8 +767,15 @@ API, proved here:
   equal to 1 on the support of φ, and write S(R) = vol(B_R(0)) γ_R(φ′). The pair sums of φ for the
   two sets then differ by at most ‖φ‖_∞ (S(R + ‖x‖) − S(R − ‖x‖)), which is o(vol B_R(0)) because
   γ_R(φ′) → γ(φ′) as R runs through the reals.
-- *Balls.* Balls B_{R_k}(0) with R_k → ∞ form a van Hove sequence, and along them the two
-  definitions agree.
+- *Balls.* Closed balls B̄_{R_k}(0) (Mathlib `Metric.closedBall`) with R_k > 0 and R_k → ∞ form a
+  van Hove sequence. The set ∂^r of the closed ball of radius R > r is the shell
+  R − r ≤ ‖x‖ ≤ R + r, and its volume divided by vol(B_R(0)) is (1 + r/R)^d − (1 − r/R)^d → 0. If
+  Λ has autocorrelation γ, its autocorrelation along these closed balls is γ. For φ ≥ 0 continuous
+  with compact support and δ > 0, the pair sums Σ φ(x − y) over Λ ∩ B_R(0), over Λ ∩ B̄_R(0) and
+  over Λ ∩ B_{R+δ}(0) increase in that order. The open and the closed ball of radius R have the same
+  volume, and vol(B_{R+δ}(0))/vol(B_R(0)) → 1. Divided by vol(B_R(0)), the outer two sums
+  therefore tend to γ(φ) as R runs through the reals, and a general φ is the difference of its
+  positive and negative parts.
 
 **Checks.**
 
@@ -775,6 +785,17 @@ API, proved here:
 - A finite set has γ = 0.
 - The rectangles [0, k] × [0, 1] ⊆ ℝ² do not form a van Hove sequence: for r ≥ 1/2 every point of
   [0, k] × [0, 1] is within r of its frontier, so the ratio in the definition is at least 1.
+- The intervals [−k, k] ⊆ ℝ form a van Hove sequence: for k > r, ∂^r [−k, k] is
+  [−k − r, −k + r] ∪ [k − r, k + r], of length 4r, and the ratio 4r/(2k) = 2r/k tends to 0. The
+  constant sequence of empty sets is not one: its ratio would be 0/0 and its normalisation 1/0, and
+  the condition of positive volume excludes it.
+- The real-radius hypothesis in the comparison of closed and open balls is needed. In ℝ², let Λ be
+  ℤ² together with, for each k ≥ 1, ⌈R_k^{3/2}⌉ equally spaced points on the circle of radius
+  R_k = 2^{2^k}. Along the open balls of radii R_k the truncated autocorrelations tend to δ_{ℤ²}:
+  the earlier circles add O(R_{k−1}²) = O(R_k) pairs at bounded distance. The closed balls also
+  hold the circle of radius R_k, which has at least R_k²/π − O(R_k^{3/2}) ordered pairs at
+  distance less than 1. So for φ ≥ 0 equal to 1 on B_1(0) the closed-ball value exceeds the
+  open-ball value by at least 1/π² − o(1). This Λ has no autocorrelation over the reals.
 
 ### 4.3 Diffraction measure
 
@@ -799,9 +820,12 @@ API, proved here:
 - *Symmetry.* μ(−E) = μ(E), since γ is symmetric.
 - *Rotations, dilations and translations.* UΛ has diffraction U_*μ, cΛ has diffraction
   c^{−2d}(k ↦ k/c)_*μ, and Λ + x has diffraction μ, its autocorrelation being γ (4.2).
-- *Translation-bounded sets.* If Λ is translation bounded (Conventions), then γ_R(B_1(z)) is
-  bounded uniformly in R and z, so γ(B_1(z)) is bounded in z, γ(B_R(0)) = O(R^d), and γ has
-  temperate growth.
+- *Translation-bounded sets.* If Λ is translation bounded (Conventions), with
+  M = sup_x #(Λ ∩ B_1(x)), then γ_R(B_1(z)) is bounded uniformly in R ≥ 1 and z ∈ ℝᵈ. For each
+  x ∈ Λ ∩ B_R(0) at most M points y ∈ Λ have x − y ∈ B_1(z), all of them in B_1(x − z), and
+  #(Λ ∩ B_R(0)) is at most M times the number of unit balls covering B_R(0), which is O(R^d) for
+  R ≥ 1. So γ(B_1(z)) is bounded in z, γ(B_R(0)) = O(R^d) as R → ∞, and γ has temperate growth. No
+  bound holds uniformly for small R (Checks).
 
 **Checks.**
 
@@ -810,6 +834,9 @@ API, proved here:
   at each integer.
 - For a lattice L, μ = covol(L)⁻² δ_{L*}, by the same formula Σ_{x∈L} f(x) = covol(L)⁻¹ Σ_{m∈L*} 𝓕f(m).
 - For a finite set, γ = 0, so μ = 0 and the diffraction spectrum is empty.
+- For Λ = ℤ and 0 < R < 1 only the point 0 lies in B_R(0), so γ_R = δ_0/(2R) and
+  γ_R(B_1(0)) = 1/(2R), which is 1, 2 and 4 at R = 1/2, 1/4 and 1/8: the bound of the
+  translation-bounded case needs R bounded below. For R ≥ 1, γ_R(B_1(0)) = (2⌈R⌉ − 1)/(2R) ≤ 3/2.
 
 ### 4.4 Hyperuniform point set (supporting)
 
@@ -862,9 +889,11 @@ API, proved here:
 
 - Every lattice L is stealthy, for every ε below the least norm of a nonzero vector of L*, with
   μ({0}) = covol(L)⁻².
-- A union of m distinct cosets t_i + L of one lattice has
-  μ = covol(L)⁻² Σ_{k∈L*} |Σ_i e^{−2πi⟨k, t_i⟩}|² δ_k, supported on L* with μ({0}) = (m/covol(L))²,
-  so it is stealthy; ℤ = 2ℤ ∪ (2ℤ + 1) gives μ = δ_ℤ again.
+- A union of m ≥ 1 distinct cosets t_i + L of one lattice has
+  μ = covol(L)⁻² Σ_{k∈L*} |Σ_i e^{−2πi⟨k, t_i⟩}|² δ_k, supported on L* with
+  μ({0}) = (m/covol(L))² > 0, so it is stealthy; ℤ = 2ℤ ∪ (2ℤ + 1) gives μ = δ_ℤ again. For m = 0
+  the union is empty, μ = 0 and μ({0}) = 0: it is not stealthy, as the next Check says of every
+  finite set.
 - A finite set has μ = 0, so 0 is not in the support: it is hyperuniform but not stealthy, although
   μ vanishes near 0.
 
@@ -1184,27 +1213,25 @@ API, proved here:
 
 ### 6.3 Row matroid of a real matrix (supporting)
 
-Let M be a real matrix with rows indexed by a finite type ι. Its row matroid is the matroid on ι
-whose independent sets are the I ⊆ ι whose rows (M i)_{i∈I} are linearly independent (Mathlib
-`LinearIndependent`), built by Mathlib `IndepMatroid.ofFinite`. Its rank of I is the rank of the
-submatrix of the rows in I (Mathlib `Matrix.rank`) (GJKV25, §2.1, p. 4, which uses the row matroid
-of R(G, p)). The notion belongs with the linear matroids of GradedPosetsAndGeometricLattices and is
-planned here.
+Let M be a real matrix with rows indexed by a finite type ι and columns by a finite type κ. Its
+row matroid is the linear matroid of GradedPosetsAndGeometricLattices §2.4 (`IsLinearMatroid`) for
+the field ℝ, the vector space κ → ℝ and the family of rows i ↦ M i: the matroid on ι whose
+independent sets are the I ⊆ ι whose rows (M i)_{i∈I} are linearly independent (Mathlib
+`LinearIndependent`), with the existence and uniqueness of the linear matroid (GJKV25, §2.1, p. 4,
+which uses the row matroid of R(G, p)).
 
-*Needs:* MatroidOptimization §3.1; Mathlib `Matroid`, `IndepMatroid.ofFinite`, `Matroid.eRk`,
-`Matroid.restrict`, `LinearIndependent`, `Matrix.rank`; Tau Ceti `TauCeti.exists_matroid_eRk_eq_iff`.
+*Needs:* GradedPosetsAndGeometricLattices §2.4; Mathlib `Matroid`, `Matroid.eRk`,
+`Matroid.restrict`, `LinearIndependent`, `Matrix.rank`, `Matrix.finrank_span_range_row`.
 
 API, proved here:
 
-- *Rank function.* The rank of the rows I is at most #I, monotone and submodular, the conditions of
-  MatroidOptimization §3.1. The row matroid is the matroid that Tau Ceti
-  `TauCeti.exists_matroid_eRk_eq_iff` gives for this function.
+- *Rank function.* The rank of a set A of rows is the rank of the submatrix of the rows in A
+  (Mathlib `Matrix.rank`). The rank formula of GradedPosetsAndGeometricLattices §2.4 gives the
+  dimension of the span of those rows, and that dimension is the rank of the submatrix (Mathlib
+  `Matrix.finrank_span_range_row`).
 - *Operations.* Multiplying rows by nonzero scalars, or multiplying M on the right by an invertible
   matrix, does not change the row matroid; restricting to a set of rows is matroid restriction
   (Mathlib `Matroid.restrict`).
-- *Agreement.* GradedPosetsAndGeometricLattices (§2.4) defines the linear matroid `IsLinearMatroid`
-  of a finite family of vectors over a division ring; the row matroid of M is the linear matroid of
-  its family of rows.
 
 **Checks.**
 
@@ -1280,7 +1307,7 @@ three elements as a row matroid.
 ### Dependencies
 
 6.1 uses Mathlib's simple graphs and Euclidean spaces. 6.2 uses 6.1 and Mathlib's matrices. 6.3
-uses Mathlib's matroids and linear independence and the rank functions of MatroidOptimization §3.1.
+uses the linear matroid of GradedPosetsAndGeometricLattices §2.4 and Mathlib's matrix rank.
 6.4 uses 6.2, 6.3, algebraic independence and the cycle matroid of TuttePolynomialAndArrangements
 §4.1. 6.5 uses 6.4.
 
@@ -1415,10 +1442,10 @@ Minkowski–Venkov–McMullen theorem, Meyer's theorems, the local–global and 
 packings, Laman's theorem and global rigidity, the solution of Born's problem and lattice-energy
 minimisation.
 
-Two sections belong with other roadmaps and are planned here, each with a gap entry naming this
-roadmap as its supplier. 1.6, convex polygons with their sides and boundary polygon, belongs with
-CombinatorialConvexPolytopes (Conventions and §2.4). 6.3, the row matroid of a real matrix, belongs
-with the linear matroids of GradedPosetsAndGeometricLattices (§2.4).
+1.6, convex polygons with their sides and boundary polygon, belongs with
+CombinatorialConvexPolytopes (Conventions and §2.4) and is stated here in a section of its own. The
+linear matroid of a family of vectors is stated by GradedPosetsAndGeometricLattices (§2.4); 6.3
+specialises it to the rows of a real matrix and constructs no matroid of its own.
 
 Convex polytopes, faces and facets as such are Tau Ceti's convex polyhedra. CombinatorialConvexPolytopes
 states the same notions (Conventions) and defines no central symmetry, so 3.1 states it. Polygonal
@@ -1455,8 +1482,8 @@ Layer 8) and Hausdorff distance are used by no definition here.
   `MeasureTheory.Measure.toTemperedDistribution`, `Summable`, `tsum`.
 - Algebra and combinatorics: `Matrix.GeneralLinearGroup`, `Subgroup.closure`, `Finset.gcd`, `ZMod`,
   `SimpleGraph`, `SimpleGraph.edgeSet`, `Sym2`, `Sym2.Mem.other`, `Matrix`, `Matrix.rank`, `fderiv`,
-  `Matroid`, `IndepMatroid.ofFinite`, `Matroid.eRk`, `Matroid.restrict`, `LinearIndependent`,
-  `AlgebraicIndependent`, `MvPolynomial`, `Finset.sum`.
+  `Matrix.finrank_span_range_row`, `Matroid`, `Matroid.eRk`, `Matroid.restrict`,
+  `LinearIndependent`, `AlgebraicIndependent`, `MvPolynomial`, `Finset.sum`.
 
 ### From Tau Ceti
 
@@ -1469,7 +1496,6 @@ Layer 8) and Hausdorff distance are used by no definition here.
 - Measures: `TauCeti.LocallyFiniteMeasure`,
   `TauCeti.LocallyFiniteMeasure.tendsto_iff_forall_integral_tendsto`, `TauCeti.PointMeasure`,
   `TauCeti.PointMeasure.count`.
-- Matroids: `TauCeti.exists_matroid_eRk_eq_iff`.
 - Completely monotone functions: `TauCeti.IsCompletelyMonotone`,
   `TauCeti.exists_representsLaplace_of_isCompletelyMonotone`, the completely monotone functions and
   Bernstein's theorem of OneParameterSemigroups (Part B).
@@ -1496,9 +1522,11 @@ Layer 8) and Hausdorff distance are used by no definition here.
 
 - §4.1: the cycle matroid `IsGraphicMatroid` and its rank #V − c(A) (6.4, 6.5).
 
-### From TauCetiRoadmap.MatroidOptimization
+### From TauCetiRoadmap.GradedPosetsAndGeometricLattices
 
-- §3.1: the characterisation of matroid rank functions (6.3).
+- §2.4: the linear matroid `IsLinearMatroid` of a family of vectors on a finite type over a
+  division ring, its existence and uniqueness, and its rank formula, the dimension of the span of
+  the vectors of a set (6.3).
 
 ### From TauCetiRoadmap.EllipticIntegrals
 
