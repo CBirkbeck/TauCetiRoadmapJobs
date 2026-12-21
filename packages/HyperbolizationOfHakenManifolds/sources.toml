@@ -1,0 +1,205 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "HyperbolizationOfHakenManifolds"
+
+[[source]]
+id = "thurston-II"
+authors = "William P. Thurston"
+title = "Hyperbolic Structures on 3-manifolds, II: Surface groups and 3-manifolds which fiber over the circle"
+year = 1998
+arxiv = "math/9801045v1"
+locator_scheme = "theorem"
+locator = "Theorem 2.2; Propositions 2.3–2.4"
+url = "https://arxiv.org/abs/math/9801045v1"
+fetched_from = "https://arxiv.org/pdf/math/9801045v1"
+fetched_at = "2026-12-21T04:14:32Z"
+sha256 = "e2c8d6df33dea0d72742c960c3851c167ae78ca662a362ad2dcdf0e7881e5f8c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["2.2", "2.3", "2.4", "2.5", "5.3", "7.1", "7.4"]
+
+[[source]]
+id = "kent"
+authors = "Richard P. Kent"
+title = "Skinning maps"
+year = 2006
+venue = "Duke Math. J. 151, no. 2 (2010), 279-336"
+doi = "10.1215/00127094-2009-066"
+arxiv = "math/0612566v3"
+locator_scheme = "section"
+locator = "1.3; Theorems 4 and 41"
+url = "https://arxiv.org/abs/math/0612566v3"
+fetched_from = "https://arxiv.org/pdf/math/0612566v3"
+fetched_at = "2026-12-21T04:14:36Z"
+sha256 = "1f4451237695ef4b5444bc01d560e49f3b1a978184dda814ad917ba1f8d3c921"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["0.2", "0.4", "5.2", "5.3", "5.5", "6.3", "10.4"]
+
+[[source]]
+id = "agol-tameness"
+arxiv = "math/0405568"
+url = "https://arxiv.org/abs/math/0405568"
+fetched_from = "https://arxiv.org/pdf/math/0405568"
+fetched_at = "2026-12-21T04:15:53Z"
+sha256 = "aedd511abc60526c853b426d1c046fde0073ba809f68cd76b8031d71568c59bb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv, latest version"
+cited_for = ["0.5"]
+authors = "I. Agol"
+title = "Tameness of hyperbolic 3-manifolds"
+year = 2004
+locator_scheme = "theorem"
+locator = "Theorem 10.2"
+
+[[source]]
+id = "calegari-gabai"
+authors = "Danny Calegari, David Gabai"
+title = "Shrinkwrapping and the taming of hyperbolic 3-manifolds"
+year = 2004
+venue = "Jour. Amer. Math. Soc. 19 (2006), no. 2, 385-446"
+arxiv = "math/0407161v3"
+url = "https://arxiv.org/abs/math/0407161v3"
+fetched_from = "https://arxiv.org/pdf/math/0407161v3"
+fetched_at = "2026-12-21T04:18:44Z"
+sha256 = "dcc916dd0e526e8f35a6ff640a0ff1a24e8c23e520c457561856dd37e5b672d7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["0.5"]
+locator_scheme = "theorem"
+locator = "Theorems 0.4 and 7.2; section 7"
+
+[[source]]
+id = "canary-survey"
+arxiv = "1008.0118"
+url = "https://arxiv.org/abs/1008.0118"
+fetched_from = "https://arxiv.org/pdf/1008.0118"
+fetched_at = "2026-12-21T04:18:25Z"
+sha256 = "4122413108daffb33e5ce6294bd34b34737e1b80b73f1617c3e4e54c29619ed4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv, latest version"
+cited_for = ["0.5", "0.6"]
+authors = "R. D. Canary"
+title = "Marden's tameness conjecture: history and applications"
+year = 2010
+locator_scheme = "theorem"
+locator = "Theorem 7.1 and Corollary 7.3"
+
+[[source]]
+id = "guirardel"
+arxiv = "math/0607295"
+url = "https://arxiv.org/abs/math/0607295"
+fetched_from = "https://arxiv.org/pdf/math/0607295"
+fetched_at = "2026-12-21T04:18:59Z"
+sha256 = "850f7c3db0a03315051b593b6e25299af571cee60946469d5a74188efd187c91"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv, latest version"
+cited_for = ["3.2"]
+authors = "V. Guirardel"
+title = "Actions of finitely generated groups on R-trees"
+year = 2008
+locator_scheme = "section"
+locator = "Introduction"
+
+[[source]]
+id = "he-wentworth-zhang"
+arxiv = "2409.04956v2"
+locator_scheme = "section"
+locator = "2.2, Lemma 2.2 and Theorem 2.3"
+url = "https://arxiv.org/abs/2409.04956v2"
+fetched_from = "https://arxiv.org/pdf/2409.04956v2"
+fetched_at = "2026-12-21T04:18:29Z"
+sha256 = "d1f6b04bed9ad92c23913c3afc83057a6046527e4f502b53a473a7707128bc9c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2"
+cited_for = ["3.3"]
+authors = "Siqi He; Richard Wentworth; Boyu Zhang"
+title = "ℤ/2 harmonic 1-forms, ℝ-trees, and the Morgan–Shalen compactification"
+year = 2024
+
+[[source]]
+id = "kapovich-liu"
+authors = "Michael Kapovich, Beibei Liu"
+title = "Geometric finiteness in negatively pinched Hadamard manifolds"
+year = 2018
+arxiv = "1801.08239v3"
+url = "https://arxiv.org/abs/1801.08239v3"
+fetched_from = "https://arxiv.org/pdf/1801.08239v3"
+fetched_at = "2026-12-21T04:19:44Z"
+sha256 = "6fd888e535cf11cc13b9212a1f677c28c41f11ea820fcd32808d92c2e60e54e3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["0.1"]
+locator_scheme = "theorem"
+locator = "Theorems 1.1 and 1.4"
+
+[[source]]
+id = "lecuire-ohshika"
+arxiv = "2209.05023"
+url = "https://arxiv.org/abs/2209.05023"
+fetched_from = "https://arxiv.org/pdf/2209.05023"
+fetched_at = "2026-12-21T04:20:16Z"
+sha256 = "c3c4214d6f2af9ffb28e6620f4d87e4e79a89b3ec78f8db5eccf8ed52f50f2d3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv, latest version"
+cited_for = ["References"]
+authors = "C. Lecuire; K. Ohshika"
+title = "Thurston's bounded image theorem"
+year = 2022
+locator_scheme = "theorem"
+locator = "Theorem 1.1"
+
+[[source]]
+id = "rhd"
+arxiv = "math/0601146"
+url = "https://arxiv.org/abs/math/0601146"
+fetched_from = "https://arxiv.org/pdf/math/0601146"
+fetched_at = "2026-12-21T04:20:49Z"
+sha256 = "ee3ff5cca7272e6b1ef638b73214c144245e9a9e26dcaa7c12f77e57c32b86f6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv, latest version"
+cited_for = ["10.2"]
+authors = "R. Roeder, J. Hubbard; W. Dunbar"
+title = "Andreev's theorem on hyperbolic polyhedra"
+year = 2007
+locator_scheme = "theorem"
+locator = "Theorem 1.4; Proposition 1.5"
+
+[[source]]
+id = "thurston-I"
+authors = "William P. Thurston"
+title = "Hyperbolic Structures on 3-manifolds, I: Deformation of acylindrical manifolds"
+year = 1998
+venue = "Annals of Math, 124 (1986), 203--246"
+arxiv = "math/9801019v1"
+url = "https://arxiv.org/abs/math/9801019v1"
+fetched_from = "https://arxiv.org/pdf/math/9801019v1"
+fetched_at = "2026-12-21T04:20:48Z"
+sha256 = "ae83aa0eec6c7c8fd669d7867770cd5d861ca1561649503c8e8ba66c3ebe988c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["6.2"]
+locator_scheme = "theorem"
+locator = "Theorem 1.2"
+
