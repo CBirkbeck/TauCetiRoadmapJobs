@@ -8,7 +8,7 @@ title = "Quantitative symplectic geometry"
 year = 2005
 arxiv = "math/0506191v1"
 locator_scheme = "section"
-locator = "§§2.1–2.3, 3.2, 4.1"
+locator = "§§2.1–2.3 (§§2.3.1–2.3.2)"
 url = "https://arxiv.org/abs/math/0506191v1"
 fetched_from = "https://arxiv.org/pdf/math/0506191v1"
 fetched_at = "2026-12-21T15:03:22Z"
@@ -17,7 +17,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v1"
-cited_for = ["Layer 1 §1.1 (capacity axioms)", "Layer 1 §1.2 (Gromov width)", "Layer 1 §1.4 (Hofer–Zehnder capacity)", "Layer 1 §1.6 (Ekeland–Hofer capacities)"]
+cited_for = ["§1.2 (capacity axioms and their normalization)", "§1.3 (Gromov width)", "§1.4 (cylindrical capacity)", "§1.5 (Hofer–Zehnder capacity and simple Hamiltonians)", "§§2.4–2.5 (the class of Hamiltonians for the Ekeland–Hofer capacities)"]
 
 [[source]]
 id = "AAO08"
@@ -35,7 +35,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v2"
-cited_for = ["Layer 1 §1.5 (Ekeland–Hofer–Zehnder capacity of convex bodies)"]
+cited_for = ["§2.1 (action of closed characteristics)", "§2.2 (agreement of the capacities on smooth convex bodies)"]
 
 [[source]]
 id = "GH18"
@@ -46,7 +46,7 @@ venue = "Algebr. Geom. Topol. 18 (2018) 3537-3600"
 doi = "10.2140/agt.2018.18.3537"
 arxiv = "1707.06514v1"
 locator_scheme = "theorem"
-locator = "Theorem 1.1 and Example 1.8"
+locator = "§1, equations (1.3)–(1.4), and Theorem 1.1"
 url = "https://arxiv.org/abs/1707.06514v1"
 fetched_from = "https://arxiv.org/pdf/1707.06514v1"
 fetched_at = "2026-12-21T15:04:12Z"
@@ -55,7 +55,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v1"
-cited_for = ["Layer 1 §1.6 (comparison with the Gutt–Hutchings capacities on ellipsoids)"]
+cited_for = ["§1.1 (the ellipsoid sequence)", "§2.5 (Ekeland–Hofer capacities of ellipsoids and polydiscs; comparison with the Gutt–Hutchings capacities)"]
 
 [[source]]
 id = "MS12"
@@ -73,7 +73,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v2"
-cited_for = ["Layer 1 §1.7 (ellipsoid embedding function)"]
+cited_for = ["Conventions (squared-radius indexing)", "§3.1 (ellipsoid embedding function)", "§3.4 (stabilized ellipsoid embedding function)"]
 
 [[source]]
 id = "CGHMP"
@@ -93,7 +93,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v4"
-cited_for = ["Layer 1 §1.9 (infinite staircase)"]
+cited_for = ["§3.1 (ellipsoid embedding function of a target)", "§3.3 (infinite staircase)"]
 
 [[source]]
 id = "CGHM18"
@@ -112,7 +112,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v1"
-cited_for = ["Layer 1 §1.10 (stabilized ellipsoid embedding function)"]
+cited_for = ["§3.4 (stabilized ellipsoid embedding function)"]
 
 [[source]]
 id = "ABE25"
@@ -123,7 +123,7 @@ venue = "Duke Mathematical Journal 174"
 doi = "10.1215/00127094-2024-0066"
 arxiv = "2312.07363v1"
 locator_scheme = "section"
-locator = "§1 (capacity axioms, the inequality (1), higher capacities)"
+locator = "§1 (capacity axioms, higher capacities)"
 url = "https://arxiv.org/abs/2312.07363v1"
 fetched_from = "https://arxiv.org/pdf/2312.07363v1"
 fetched_at = "2026-12-21T15:05:10Z"
@@ -132,7 +132,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v1"
-cited_for = ["Layer 1 §1.1 (relative and intrinsic capacities)", "Layer 1 §1.3 (cylindrical capacity)", "Layer 1 §1.6 (Ekeland–Hofer capacities)"]
+cited_for = ["§1.1 (the ellipsoid sequence)", "§1.2 (relative and k-normalized capacities)", "§1.3 (Gromov width)", "§1.4 (cylindrical capacity)"]
 
 [[source]]
 id = "MSi25"
@@ -152,7 +152,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v3"
-cited_for = ["Layer 1 §1.7 (ellipsoid embedding function)", "Layer 1 §1.8 (full filling)", "Layer 1 §1.9 (infinite staircase)", "Layer 1 §1.10 (stabilization)"]
+cited_for = ["§3.1 (ellipsoid embedding function)", "§3.2 (full filling)", "§3.3 (infinite staircase)", "§3.4 (stabilized ellipsoid embedding function)"]
 
 [[source]]
 id = "EH90"
@@ -167,7 +167,7 @@ url = "https://doi.org/10.1007/BF02570756"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
-cited_for = ["Layer 1 §1.6 (Ekeland–Hofer capacities and their values on ellipsoids and polydiscs)"]
+cited_for = ["§2.4 (the pseudo-index)", "§2.5 (Ekeland–Hofer capacities and their values on ellipsoids and polydiscs)"]
 
 [[source]]
 id = "FR78"
@@ -182,7 +182,7 @@ url = "https://doi.org/10.1007/BF01390270"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
-cited_for = ["Layer 1 §1.6 (the S¹ cohomological index)"]
+cited_for = ["§2.3 (the Fadell–Rabinowitz index)"]
 
 [[source]]
 id = "EN18"
@@ -192,7 +192,7 @@ year = 2018
 venue = "Surveys in 3-manifold topology and geometry (Surveys in Differential Geometry volume 25), 103-161 (2020)"
 arxiv = "1811.10966v5"
 locator_scheme = "section"
-locator = "§§2.1–2.2, 3.1, 3.3, 4.1, 6.3 and Theorem 3.8"
+locator = "§§2.1–2.2, 3.1, 3.3 and 4.1; Definition 3.1, Remarks 3.3–3.4, Example 3.5, Theorems 3.8 and 3.10"
 url = "https://arxiv.org/abs/1811.10966v5"
 fetched_from = "https://arxiv.org/pdf/1811.10966v5"
 fetched_at = "2026-12-21T15:05:46Z"
@@ -201,7 +201,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v5"
-cited_for = ["Layer 2 §2.1 (Legendrian links, projections, Reeb chords)", "Layer 2 §2.2 (Maslov potentials)", "Layer 2 §2.3 (Chekanov–Eliashberg algebra)", "Layer 2 §2.4 (augmentations)"]
+cited_for = ["§5.1 (Legendrian links, projections, Reeb chords)", "§5.2 (rotation and Thurston–Bennequin numbers)", "§5.3 (Maslov potentials)", "§5.4 (Chekanov–Eliashberg algebra)", "§5.5 (augmentations)"]
 
 [[source]]
 id = "Che02"
@@ -216,7 +216,7 @@ url = "https://doi.org/10.1007/s002220200212"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
-cited_for = ["Layer 2 §2.3 (Chekanov's ℤ/2 algebra)"]
+cited_for = ["§5.4 (Chekanov's algebra over ℤ/2)"]
 
 [[source]]
 id = "ENS02"
@@ -226,7 +226,7 @@ year = 2001
 venue = "J. Symplectic Geom. 1 (2002), 321-367"
 arxiv = "math/0101145v3"
 locator_scheme = "section"
-locator = "§§3.1–3.2 and Theorem 3.7"
+locator = "§§3.1–3.2"
 url = "https://arxiv.org/abs/math/0101145v3"
 fetched_from = "https://arxiv.org/pdf/math/0101145v3"
 fetched_at = "2026-12-21T15:05:56Z"
@@ -235,7 +235,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v3"
-cited_for = ["Layer 2 §2.3 (the algebra over ℤ[t, t⁻¹] and its signs)"]
+cited_for = ["§5.4 (the algebra over ℤ[t, t⁻¹] and its signs)"]
 
 [[source]]
 id = "Ng03"
@@ -245,7 +245,7 @@ year = 2000
 venue = "Topology 42 (2003), 55-82"
 arxiv = "math/0011265v2"
 locator_scheme = "section"
-locator = "§§2.1–2.2 and 2.5"
+locator = "§§2.2 and 2.5"
 url = "https://arxiv.org/abs/math/0011265v2"
 fetched_from = "https://arxiv.org/pdf/math/0011265v2"
 fetched_at = "2026-12-21T15:06:01Z"
@@ -254,7 +254,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v2"
-cited_for = ["Layer 2 §2.2 (Maslov potentials on fronts)", "Layer 2 §2.3 (the algebra from a front)"]
+cited_for = ["§5.2 (rotation number from a front)", "§5.3 (Maslov potentials on fronts)", "§5.4 (the algebra from a front)"]
 
 [[source]]
 id = "EHK16"
@@ -263,7 +263,7 @@ title = "Legendrian knots and exact Lagrangian cobordisms"
 year = 2012
 arxiv = "1212.1519v3"
 locator_scheme = "theorem"
-locator = "Definition 1.1"
+locator = "Definition 1.1 and §1.2"
 url = "https://arxiv.org/abs/1212.1519v3"
 fetched_from = "https://arxiv.org/pdf/1212.1519v3"
 fetched_at = "2026-12-21T15:06:14Z"
@@ -272,7 +272,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v3"
-cited_for = ["Layer 2 §2.5 (exact Lagrangian cobordisms and fillings)"]
+cited_for = ["§6.1 (exact Lagrangian cobordisms and fillings)"]
 
 [[source]]
 id = "PT20"
@@ -290,7 +290,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v3"
-cited_for = ["Layer 2 §2.6 (Lagrangian disk surgery, local model)"]
+cited_for = ["§6.2 (Lagrangian disk surgery, local model)"]
 
 [[source]]
 id = "CG24"
@@ -301,7 +301,7 @@ venue = "Inventiones mathematicae 237"
 doi = "10.1007/s00222-024-01268-y"
 arxiv = "2308.00043v3"
 locator_scheme = "theorem"
-locator = "Definition 4.1 and §4.4"
+locator = "§1, Definition 4.1, §4.4 and Remark 4.5"
 url = "https://arxiv.org/abs/2308.00043v3"
 fetched_from = "https://arxiv.org/pdf/2308.00043v3"
 fetched_at = "2026-12-21T15:06:39Z"
@@ -310,7 +310,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v3"
-cited_for = ["Layer 2 §2.6 (L-compressing disks and disk surgery)", "Layer 2 §2.7 (merodromy)"]
+cited_for = ["§6.2 (L-compressing disks and disk surgery)", "§6.3 (merodromies)"]
 
 [[source]]
 id = "CW"
@@ -319,7 +319,7 @@ title = "Microlocal Theory of Legendrian Links and Cluster Algebras"
 year = 2022
 arxiv = "2204.13244v3"
 locator_scheme = "theorem"
-locator = "§4.6.1 and Definition 4.10; §2.7 and Definition 2.14"
+locator = "§§4.5–4.6, §4.6.1 and Definition 4.10"
 url = "https://arxiv.org/abs/2204.13244v3"
 fetched_from = "https://arxiv.org/pdf/2204.13244v3"
 fetched_at = "2026-12-21T15:06:47Z"
@@ -328,7 +328,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v3"
-cited_for = ["Layer 2 §2.7 (microlocal merodromy)"]
+cited_for = ["§6.3 (microlocal merodromies)"]
 
 [[source]]
 id = "STZ19"
@@ -348,7 +348,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v3"
-cited_for = ["Layer 2 §2.7 (microlocal rank-one sheaves, comparison only)"]
+cited_for = ["§6.3 (microlocal rank-one sheaves, comparison)"]
 
 [[source]]
 id = "KMOS07"
@@ -357,7 +357,7 @@ title = "Monopoles and lens space surgeries"
 year = 2003
 arxiv = "math/0310164v2"
 locator_scheme = "section"
-locator = "§§2.1, 4.1–4.2, 4.5 (Definition 4.5) and 4.7"
+locator = "§§2.6, 3.1, 4.1–4.2, 4.5 and 4.7: Example 4.2.1, Definitions 4.4–4.6, Remark 4.5.1, Lemmas 4.10–4.11, Definition 4.12, Propositions 2.6 and 3.1"
 url = "https://arxiv.org/abs/math/0310164v2"
 fetched_from = "https://arxiv.org/pdf/math/0310164v2"
 fetched_at = "2026-12-21T15:06:59Z"
@@ -366,7 +366,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v2"
-cited_for = ["Layer 3 §§3.3–3.7 (blow-up, functional, trajectories, the three complexes)"]
+cited_for = ["Conventions (normalizations of the functional)", "§8.3 (configurations and Sobolev completions)", "§8.4 (Chern–Simons–Dirac functional)", "§8.5 (blown-up configuration space)", "§9.1 (blown-up gradient, regular perturbations, critical points)", "§9.2 (trajectories, boundary-obstructed moduli spaces)", "§9.3 (the three complexes over 𝔽₂)", "§9.4 (monopole Floer homology, the maps i, j, p)"]
 
 [[source]]
 id = "Man03"
@@ -377,7 +377,7 @@ venue = "Geom. Topol. 7 (2003) 889-932"
 doi = "10.2140/gt.2003.7.889"
 arxiv = "math/0104024v5"
 locator_scheme = "section"
-locator = "§1 and §§3–6"
+locator = "§§1 and 3–7; Theorems 1 and 4, Proposition 4"
 url = "https://arxiv.org/abs/math/0104024v5"
 fetched_from = "https://arxiv.org/pdf/math/0104024v5"
 fetched_at = "2026-12-21T15:07:06Z"
@@ -386,7 +386,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v5"
-cited_for = ["Layer 3 §3.9 (equivariant Conley index)", "Layer 3 §3.10 (equivariant graded suspension category)", "Layer 3 §3.11 (Seiberg–Witten Floer homotopy type)"]
+cited_for = ["§10.1 (equivariant Conley index)", "§10.2 (equivariant graded suspension category)", "§10.3 (Seiberg–Witten Floer homotopy type)"]
 
 [[source]]
 id = "Man16"
@@ -395,7 +395,7 @@ title = "Pin(2)-equivariant Seiberg-Witten Floer homology and the Triangulation 
 year = 2013
 arxiv = "1303.2354v4"
 locator_scheme = "section"
-locator = "§2 and §3.4"
+locator = "§§2, 3.2 and 3.4"
 url = "https://arxiv.org/abs/1303.2354v4"
 fetched_from = "https://arxiv.org/pdf/1303.2354v4"
 fetched_at = "2026-12-21T15:07:11Z"
@@ -404,7 +404,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v4"
-cited_for = ["Layer 3 §3.11 (Pin(2)-equivariant version)"]
+cited_for = ["§10.2 (Pin(2)-equivariant suspensions)", "§10.3 (Pin(2)-equivariant homotopy type)"]
 
 [[source]]
 id = "LM18"
@@ -413,7 +413,7 @@ title = "The equivalence of two Seiberg-Witten Floer homologies"
 year = 2016
 arxiv = "1603.00582v2"
 locator_scheme = "section"
-locator = "§§2.4–2.6, 3.1–3.5 and 4.1–4.8"
+locator = "§§3.1–3.5 and 4.1–4.7; equation (54); Theorems 1.2.1, 3.5.1 and 4.7.1"
 url = "https://arxiv.org/abs/1603.00582v2"
 fetched_from = "https://arxiv.org/pdf/1603.00582v2"
 fetched_at = "2026-12-21T15:07:21Z"
@@ -422,7 +422,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v2"
-cited_for = ["Layer 3 §3.2 (normalizations of the Chern–Simons–Dirac functional)", "Layer 3 §3.4 (tame and admissible perturbations)", "Layer 3 §3.9 (Conley index)", "Layer 3 §3.7 (monopole Floer homology and gradings)"]
+cited_for = ["Conventions (normalizations of the functional)", "§8.3 (normalized gauge group, global Coulomb slice)", "§8.4 (Manolescu's form of the functional and its gradient)", "§8.5 (blow-up in Coulomb gauge)", "§9.1 (tame, very tame and admissible perturbations)", "§9.2 (orientations and dimensions)", "§9.3 (the integral differential of the to-complex)", "§9.4 (invariance)", "§10.3 (finite-dimensional approximation and invariance)"]
 
 [[source]]
 id = "KLMM26"
@@ -433,7 +433,7 @@ venue = "Duke Mathematical Journal 175"
 doi = "10.1215/00127094-2026-0006"
 arxiv = "2409.11961v1"
 locator_scheme = "section"
-locator = "§6.1"
+locator = "Definition 3.6 and §6.1 (Remark 6.1)"
 url = "https://arxiv.org/abs/2409.11961v1"
 fetched_from = "https://arxiv.org/pdf/2409.11961v1"
 fetched_at = "2026-12-21T15:07:31Z"
@@ -442,7 +442,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v1"
-cited_for = ["Layer 3 §3.6 (Morse–Bott monopole Floer complexes, consumer use)"]
+cited_for = ["§9.1 (Morse–Bott critical submanifolds)", "§9.3 (Morse–Bott complexes over ℤ)"]
 
 [[source]]
 id = "KPT26"
@@ -462,7 +462,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v2"
-cited_for = ["Layer 3 §3.11 ((S¹ × ℤ/p)-equivariant version, consumer use)"]
+cited_for = ["§10.2 ((S¹ × ℤ/p)-equivariant suspensions)", "§10.3 ((S¹ × ℤ/p)-equivariant homotopy type)"]
 
 [[source]]
 id = "HKO26"
@@ -471,7 +471,7 @@ title = "A Counterexample to Viterbo's Conjecture"
 year = 2024
 arxiv = "2405.16513v3"
 locator_scheme = "theorem"
-locator = "§1, Definition 1.1 and Theorem 1.3"
+locator = "Definition 1.1 and Theorem 1.3"
 url = "https://arxiv.org/abs/2405.16513v3"
 fetched_from = "https://arxiv.org/pdf/2405.16513v3"
 fetched_at = "2026-12-21T15:09:41Z"
@@ -480,7 +480,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v3"
-cited_for = ["Layer 1 §1.1 (capacity normalization)", "Layer 1 §1.5 (Ekeland–Hofer–Zehnder capacity, consumer use)"]
+cited_for = ["§1.2 (normalization of capacities)", "§2.2 (failure of Viterbo's inequality for the Ekeland–Hofer–Zehnder capacity)"]
 
 [[source]]
 id = "HZ94"
@@ -494,7 +494,7 @@ url = "https://doi.org/10.1007/978-3-0348-8540-9"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
-cited_for = ["Layer 1 §1.4 (Hofer–Zehnder capacity)"]
+cited_for = ["§1.5 (Hofer–Zehnder capacity)"]
 
 [[source]]
 id = "Lin18"
@@ -503,7 +503,7 @@ title = "A Morse-Bott approach to monopole Floer homology and the Triangulation 
 year = 2014
 arxiv = "1404.4561v2"
 locator_scheme = "theorem"
-locator = "Definition 4.2.1"
+locator = "Chapter 2 §1 (Definitions 1.1–1.2) and Chapter 3 §2"
 url = "https://arxiv.org/abs/1404.4561v2"
 fetched_from = "https://arxiv.org/pdf/1404.4561v2"
 fetched_at = "2026-12-21T15:09:58Z"
@@ -512,7 +512,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v2"
-cited_for = ["Layer 3 §3.6 (Morse–Bott monopole Floer complexes)"]
+cited_for = ["§9.1 (Morse–Bott critical submanifolds)", "§9.3 (Morse–Bott complexes over 𝔽₂)"]
 
 [[source]]
 id = "HK19"
@@ -531,7 +531,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v3"
-cited_for = ["Layer 1 §1.5 (generalized closed characteristics on polytopes, Clarke's dual action)"]
+cited_for = ["Conventions (the sign of closed characteristics)", "§2.1 (generalized closed characteristics)", "§2.2 (Clarke's dual action)"]
 
 [[source]]
 id = "AAO14"
@@ -549,4 +549,77 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v3"
-cited_for = ["Layer 1 §1.5 (generalized closed characteristics)"]
+cited_for = ["Conventions (the sign of closed characteristics)", "§2.1 (generalized closed characteristics)", "§2.2 (the capacity as least action)"]
+
+[[source]]
+id = "GR24"
+authors = "J. Gutt, V. G. B. Ramos"
+title = "The equivalence of Ekeland-Hofer and equivariant symplectic homology capacities"
+year = 2024
+arxiv = "2412.09555v1"
+locator_scheme = "section"
+locator = "§§1.1–1.2 and 2.2"
+url = "https://arxiv.org/abs/2412.09555v1"
+fetched_from = "https://arxiv.org/pdf/2412.09555v1"
+fetched_at = "2026-12-21T15:55:23Z"
+sha256 = "348d0a365c597d2b1f8da8531f01f5a5658100b17228e3a94c126e008b8e5f48"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["§2.3 (index convention)", "§2.4 (the group of the loop space and the pseudo-index)", "§2.5 (Ekeland–Hofer capacities)"]
+
+[[source]]
+id = "Hut14"
+authors = "Michael Hutchings"
+title = "Lecture notes on embedded contact homology"
+year = 2013
+venue = "Bolyai Society Mathematical Studies"
+doi = "10.1007/978-3-319-02036-5_9"
+arxiv = "1303.5789v2"
+locator_scheme = "section"
+locator = "§§3–3.2 and Exercise 3.2"
+url = "https://arxiv.org/abs/1303.5789v2"
+fetched_from = "https://arxiv.org/pdf/1303.5789v2"
+fetched_at = "2026-12-21T16:07:58Z"
+sha256 = "f021e4e61edad14a684022a34f9f9cd85116057912c93338044d07e6b124ea3f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2"
+cited_for = ["§4.1 (relative first Chern number)", "§4.2 (orbit sets and relative classes)", "§4.3 (relative first Chern numbers)"]
+
+[[source]]
+id = "KM07"
+authors = "Peter Kronheimer, Tomasz Mrowka"
+title = "Monopoles and Three-Manifolds"
+year = 2007
+venue = "New Mathematical Monographs 10, Cambridge University Press"
+doi = "10.1017/CBO9780511543111"
+locator_scheme = "theorem"
+locator = "Definition 22.1.3"
+url = "https://doi.org/10.1017/CBO9780511543111"
+licence_class = "none"
+status = "uncertified"
+version_note = "no open copy found; cited by its locator without the text"
+cited_for = ["§9.3 (signs of the integral differentials of the from- and bar-complexes)"]
+
+[[source]]
+id = "GPS20"
+authors = "Sheel Ganatra, John Pardon, Vivek Shende"
+title = "Covariantly functorial wrapped Floer theory on Liouville sectors"
+year = 2017
+venue = "Publ. Math. Inst. Hautes Études Sci. 131 (2020), 73-200"
+doi = "10.1007/s10240-019-00112-x"
+arxiv = "1706.03152v3"
+locator_scheme = "section"
+locator = "§§2.2 and 3.2, Examples 2.2–2.3"
+url = "https://arxiv.org/abs/1706.03152v3"
+fetched_from = "https://arxiv.org/pdf/1706.03152v3"
+fetched_at = "2026-12-21T16:39:29Z"
+sha256 = "dadb40bf77b0ba8579a8f0f86292450ce284f725d1c411bafb74471801baef3d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["§7.1 (Liouville manifolds and the finite-type convention)", "§7.2 (domains with strip-like ends for polygons)"]

@@ -1,0 +1,2443 @@
+{
+  "roadmap": "SymplecticContactAndFloerTopologyDictionary",
+  "title": "symplectic, contact and Floer topology, a dictionary",
+  "parent": null,
+  "summary": "A dictionary of the vocabulary shared by recent work on symplectic embeddings, Legendrian knots and three-dimensional gauge theory: symplectic capacities (Gromov width, cylindrical, Hofer–Zehnder, Ekeland–Hofer–Zehnder, Ekeland–Hofer) and ellipsoid embedding functions with full fillings and infinite staircases; relative first Chern numbers over weighted links; the Chekanov–Eliashberg algebra of a Legendrian link in the standard contact three-space, its augmentations, exact Lagrangian fillings, disk surgery and merodromies; Liouville manifolds and pseudoholomorphic polygons in general form; Seiberg–Witten configurations, the Chern–Simons–Dirac functional, monopole Floer complexes and homology, the equivariant Conley index, equivariant graded suspension categories and the Seiberg–Witten Floer homotopy type. Each definition has checks that separate it from plausible wrong variants; nonsqueezing, existence of capacity carriers, ∂² = 0 and invariance are cited.",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "1",
+      "title": "Symplectic embeddings and capacities",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "definition",
+          "name": "model domains",
+          "statement": "Open and closed ellipsoids E(a), Ē(a) in ℂⁿ for a ∈ (0, ∞]ⁿ, with Σ π|z_j|²/a_j < 1 (≤ 1) and infinite entries dropped; balls B(r) = E(πr², …), cylinders Z(r) = E(πr², ∞, …), polydiscs P(a); for finite a the ellipsoid sequence N_k(a), the k-th term of the nondecreasing rearrangement of {m a_j : m ≥ 1}; and vol E(a) = a₁⋯a_n/n!.",
+          "hypotheses": [
+            "n ≥ 1",
+            "a ∈ (0, ∞]ⁿ"
+          ],
+          "locator": {
+            "source": "GH18",
+            "where": "§1, before (1.3); ABE25 §1"
+          },
+          "prerequisites": [
+            "mathlib:EuclideanSpace",
+            "mathlib:MeasureTheory.volume",
+            "roadmap:HeegaardFloer §4.6f"
+          ],
+          "api": [
+            {
+              "name": "ellipsoid_subset_iff",
+              "role": "characterisation",
+              "statement": "E(a) ⊂ E(a′) iff a_j ≤ a′_j for all j"
+            },
+            {
+              "name": "volume_ellipsoid",
+              "role": "evaluation",
+              "statement": "vol E(a) = a₁⋯a_n/n! for finite a"
+            },
+            {
+              "name": "ellipsoidSeq_ball",
+              "role": "evaluation",
+              "statement": "N_k(πr², …, πr²) = ⌈k/n⌉πr²"
+            },
+            {
+              "name": "closedEllipsoid_subset",
+              "role": "comparison",
+              "statement": "Ē(a) ⊂ E(sa) for s > 1"
+            }
+          ],
+          "tests": [
+            {
+              "name": "vol_E_1_x",
+              "kind": "computation",
+              "statement": "vol E(1, x) = x/2 and vol B⁴(r) = (πr²)²/2"
+            },
+            {
+              "name": "N_1_2",
+              "kind": "computation",
+              "statement": "N_k(1, 2) runs 1, 2, 2, 3, 4, 4, 5, 6, 6, …"
+            },
+            {
+              "name": "N_cylinder",
+              "kind": "degenerate",
+              "statement": "N_k(πr², ∞, …, ∞) = kπr²"
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "definition",
+          "name": "symplectic embeddings and capacities",
+          "statement": "Symplectic embeddings of symplectic manifolds (smooth embeddings pulling back the form) and of arbitrary subsets via open neighbourhoods; relative embeddings of subsets of ℂⁿ as restrictions of symplectomorphisms of ℂⁿ; intrinsic capacities on a class closed under scaling (monotone, conformal, nontrivial), normalized ones (c(B(1)) = c(Z(1)) = π), relative capacities on subsets of ℂⁿ and k-normalized relative capacities (c(E(a)) = N_k(a)).",
+          "hypotheses": [
+            "n ≥ 1",
+            "a class 𝒞 of 2n-dimensional symplectic manifolds closed under ω ↦ sω and containing B(1), Z(1)"
+          ],
+          "locator": {
+            "source": "ABE25",
+            "where": "§1; CHLS07 §2.1; HKO26 Definition 1.1"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "roadmap:HeegaardFloer §4.1",
+            "tauceti:TauCeti.SmoothTwoForm.IsSymplecticMap",
+            "tauceti:TauCeti.SmoothTwoForm.IsSymplectomorphism",
+            "mathlib:Manifold.IsSmoothEmbedding"
+          ],
+          "api": [
+            {
+              "name": "IsSymplecticEmbedding",
+              "role": "definition",
+              "statement": "smooth embedding with φ*ω′ = ω"
+            },
+            {
+              "name": "IsCapacity",
+              "role": "definition",
+              "statement": "monotone, conformal and nontrivial map 𝒞 → [0, ∞]"
+            },
+            {
+              "name": "IsRelativeCapacity",
+              "role": "definition",
+              "statement": "monotone under relative embeddings with c(√s A) = s c(A)"
+            },
+            {
+              "name": "IsCapacity.normalized_ball",
+              "role": "evaluation",
+              "statement": "a normalized capacity has c(B(r)) = c(Z(r)) = πr²"
+            }
+          ],
+          "tests": [
+            {
+              "name": "unitary_relative_embedding",
+              "kind": "compatibility",
+              "statement": "unitary maps and translations are relative embeddings"
+            },
+            {
+              "name": "CHLS_normalization",
+              "kind": "compatibility",
+              "statement": "a capacity with c(B(1)) = 1 times π is normalized"
+            },
+            {
+              "name": "inradius_not_capacity",
+              "kind": "non-example",
+              "statement": "A ↦ πρ(A)² is inclusion-monotone and conformal but fails monotonicity along S(x₁ + iy₁, z₂) = (2x₁ + iy₁/2, z₂): π ≤ π/4"
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "definition",
+          "name": "Gromov width",
+          "statement": "w(M, ω) = sup{πr² : B²ⁿ(r) ↪ (M, ω)} with sup ∅ = 0, and the relative width of A ⊂ ℂⁿ over relative embeddings; that both are normalized capacities is nonsqueezing, cited.",
+          "hypotheses": [
+            "(M, ω) symplectic of dimension 2n, or A ⊂ ℂⁿ"
+          ],
+          "locator": {
+            "source": "CHLS07",
+            "where": "§2.2; ABE25 §1"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "roadmap:HeegaardFloer §4.6f"
+          ],
+          "api": [
+            {
+              "name": "gromovWidth",
+              "role": "definition",
+              "statement": "supremum of areas of embedded balls"
+            },
+            {
+              "name": "gromovWidth_smul",
+              "role": "scaling",
+              "statement": "w(M, sω) = s w(M, ω)"
+            },
+            {
+              "name": "gromovWidth_le_capacity",
+              "role": "comparison",
+              "statement": "w ≤ c for every normalized capacity c"
+            }
+          ],
+          "tests": [
+            {
+              "name": "width_disc",
+              "kind": "computation",
+              "statement": "in dimension two w(B²(r)) = πr² by area"
+            },
+            {
+              "name": "width_lower_bounds",
+              "kind": "computation",
+              "statement": "w(E(a)) ≥ min_j a_j by inclusion"
+            },
+            {
+              "name": "width_rel_le",
+              "kind": "compatibility",
+              "statement": "w_rel(A) ≤ w(A) for open A"
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "kind": "definition",
+          "name": "cylindrical capacity",
+          "statement": "c_Z(M, ω) = inf{πr² : (M, ω) ↪ Z²ⁿ(r)} with inf ∅ = ∞, and its relative form; that it is a normalized capacity is nonsqueezing, cited.",
+          "hypotheses": [
+            "(M, ω) symplectic of dimension 2n, or A ⊂ ℂⁿ"
+          ],
+          "locator": {
+            "source": "CHLS07",
+            "where": "§2.1; ABE25 §1"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "roadmap:HeegaardFloer §4.6f"
+          ],
+          "api": [
+            {
+              "name": "cylindricalCapacity",
+              "role": "definition",
+              "statement": "infimum of areas of cylinders receiving an embedding"
+            },
+            {
+              "name": "capacity_le_cylindrical",
+              "role": "comparison",
+              "statement": "c ≤ c_Z for every normalized capacity c"
+            }
+          ],
+          "tests": [
+            {
+              "name": "cZ_polydisc",
+              "kind": "computation",
+              "statement": "c_Z(P(a)) ≤ min_j a_j via a coordinate permutation"
+            },
+            {
+              "name": "cZ_disc",
+              "kind": "degenerate",
+              "statement": "in dimension two Z²(r) = B²(r) and every normalized capacity of B²(r) is πr²"
+            }
+          ]
+        },
+        {
+          "id": "1.5",
+          "kind": "definition",
+          "name": "Hofer–Zehnder capacity",
+          "statement": "For U ⊂ M open, F is admissible if it is Hofer–Zehnder normalized for U, attains its maximum on an open set and every T-periodic orbit of X_F with 0 < T ≤ 1 is constant; c_HZ(U) = sup max F over admissible F; the variant over simple Hamiltonians is recorded with c_HZ^simple ≤ c_HZ.",
+          "hypotheses": [
+            "(M, σ) symplectic",
+            "U ⊂ M open"
+          ],
+          "locator": {
+            "source": "HZ94",
+            "where": "Chapter 3; CHLS07 §2.3.2"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "roadmap:DGFloer §6.0",
+            "roadmap:DGFloer §6.1",
+            "roadmap:DGFloer §6.5",
+            "roadmap:HamiltonianReduction §R1a.4",
+            "tauceti:TauCeti.IsHZNormalized",
+            "tauceti:TauCeti.SmoothTwoForm.IsContractibleHZAdmissible",
+            "tauceti:TauCeti.SmoothTwoForm.contractibleHZCapacity",
+            "tauceti:TauCeti.contractibleHZCapacity_annulus_eq_top",
+            "tauceti:TauCeti.SmoothTwoForm.hamiltonianVectorField"
+          ],
+          "api": [
+            {
+              "name": "IsHZAdmissible",
+              "role": "definition",
+              "statement": "normalized, maximum on an open set, no fast nonconstant periodic orbit"
+            },
+            {
+              "name": "hzCapacity",
+              "role": "definition",
+              "statement": "supremum of maxima of admissible functions"
+            },
+            {
+              "name": "hzCapacity_le_contractible",
+              "role": "comparison",
+              "statement": "c_HZ(U) ≤ contractibleHZCapacity σ W U for every W"
+            },
+            {
+              "name": "hzCapacity_smul",
+              "role": "scaling",
+              "statement": "c_HZ(U, sσ) = s c_HZ(U, σ)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "radial_lower_bound",
+              "kind": "computation",
+              "statement": "F = f(π|z|²) with |f′| < 1 has orbits of period 1/|f′| > 1, so c_HZ(B²(r)) ≥ πr²"
+            },
+            {
+              "name": "annulus_separates",
+              "kind": "non-example",
+              "statement": "on {1 < |z| < 2} the contractible capacity is ∞ while c_HZ ≤ 4π (cited)"
+            },
+            {
+              "name": "simple_le",
+              "kind": "compatibility",
+              "statement": "c_HZ^simple ≤ c_HZ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Capacities from closed characteristics and equivariant minimax",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "definition",
+          "name": "generalized closed characteristics",
+          "statement": "For a convex body K ⊂ ℝ²ⁿ, a nonconstant absolutely continuous T-periodic loop γ in ∂K with γ̇ ∈ J N_K(γ) almost everywhere, and its action A(γ) = ½∫⟨−Jγ̇, γ⟩.",
+          "hypotheses": [
+            "K ⊂ ℝ²ⁿ compact convex with nonempty interior"
+          ],
+          "locator": {
+            "source": "AAO14",
+            "where": "§2.3 and Definition 2.6; AAO08 §1.3 (1.3.1); HK19 §2.1"
+          },
+          "prerequisites": [
+            "roadmap:ConvexAnalysisAndDuality §3.7",
+            "roadmap:DGFloer §6.1",
+            "roadmap:DGFloer §6.4",
+            "mathlib:EuclideanSpace",
+            "mathlib:MeasureTheory.integral"
+          ],
+          "api": [
+            {
+              "name": "IsGenClosedChar",
+              "role": "definition",
+              "statement": "absolutely continuous periodic loop with velocity in J N_K"
+            },
+            {
+              "name": "action",
+              "role": "definition",
+              "statement": "½∫⟨−Jγ̇, γ⟩"
+            },
+            {
+              "name": "action_pos",
+              "role": "positivity",
+              "statement": "for 0 ∈ int K the action is ½∫h_K(n) > 0"
+            },
+            {
+              "name": "action_invariance",
+              "role": "invariance",
+              "statement": "translations and linear symplectic maps preserve actions; γ ↦ sγ multiplies by s²"
+            }
+          ],
+          "tests": [
+            {
+              "name": "smooth_case",
+              "kind": "compatibility",
+              "statement": "for smooth ∂K these are the closed characteristics of DGFloer §6.4 oriented by Jν"
+            },
+            {
+              "name": "hopf_circles",
+              "kind": "computation",
+              "statement": "on ∂B(r) the Hopf circles have action πr²"
+            },
+            {
+              "name": "ellipsoid_actions",
+              "kind": "computation",
+              "statement": "on ∂Ē(a), z_j(t) = e^{2πit/a_j}z_j(0) has action equal to its period, in {m a_j}"
+            },
+            {
+              "name": "polydisc_face",
+              "kind": "computation",
+              "statement": "on P̄(π, π), t ↦ (e^{2πit}, z₂) has action π"
+            },
+            {
+              "name": "sign_convention",
+              "kind": "non-example",
+              "statement": "with γ̇ ∈ −J N_K every action would be negative"
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "definition",
+          "name": "Ekeland–Hofer–Zehnder capacity",
+          "statement": "c_EHZ(K) is the least action of a generalized closed characteristic on ∂K; attainment, Clarke duality and agreement with c_HZ(int K) and c₁(K) are cited.",
+          "hypotheses": [
+            "K convex body"
+          ],
+          "locator": {
+            "source": "AAO14",
+            "where": "Proposition 2.7; HK19 §2.3; AAO08 Theorem 1.3"
+          },
+          "prerequisites": [
+            "target:1.3",
+            "target:1.5",
+            "target:2.1"
+          ],
+          "api": [
+            {
+              "name": "ehzCapacity",
+              "role": "definition",
+              "statement": "minimum of actions"
+            },
+            {
+              "name": "ehzCapacity_smul",
+              "role": "scaling",
+              "statement": "c_EHZ(sK) = s² c_EHZ(K)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "ehz_ball",
+              "kind": "computation",
+              "statement": "c_EHZ(B̄(r)) = πr²"
+            },
+            {
+              "name": "ehz_ellipsoid",
+              "kind": "computation",
+              "statement": "c_EHZ(Ē(a)) = min_j a_j"
+            },
+            {
+              "name": "ehz_polydisc",
+              "kind": "computation",
+              "statement": "c_EHZ(P̄(π, π)) ≤ π"
+            },
+            {
+              "name": "viterbo_width",
+              "kind": "compatibility",
+              "statement": "the Gromov width satisfies c(K)ⁿ ≤ n! vol K by volume; c_EHZ violates it for some K (HKO26 Theorem 1.3, cited)"
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "kind": "definition",
+          "name": "Fadell–Rabinowitz index",
+          "statement": "For a paracompact Hausdorff S¹-space X ≠ ∅, ind_FR(X) = sup{k ≥ 1 : c*(u^{k−1}) ≠ 0 in H*(X_{hS¹}; ℚ)}, and ind_FR(∅) = 0.",
+          "hypotheses": [
+            "X paracompact Hausdorff with a continuous circle action"
+          ],
+          "locator": {
+            "source": "FR78",
+            "where": "whole paper; GR24 §§1.2, 2.2"
+          },
+          "prerequisites": [
+            "roadmap:GeneralizedCohomology §5.7",
+            "roadmap:CharacteristicClasses §3.0",
+            "roadmap:AlgebraicTopology §2.1"
+          ],
+          "api": [
+            {
+              "name": "fadellRabinowitzIndex",
+              "role": "definition",
+              "statement": "the index with rational Borel cohomology"
+            },
+            {
+              "name": "index_mono",
+              "role": "monotonicity",
+              "statement": "equivariant maps do not decrease the index"
+            },
+            {
+              "name": "index_fixed_point",
+              "role": "evaluation",
+              "statement": "a fixed point gives index ∞"
+            }
+          ],
+          "tests": [
+            {
+              "name": "free_orbit",
+              "kind": "computation",
+              "statement": "a free orbit has index 1"
+            },
+            {
+              "name": "weighted_sphere",
+              "kind": "computation",
+              "statement": "the unit sphere of ℂᵏ with nonzero weights has index k"
+            },
+            {
+              "name": "rational_vs_integral",
+              "kind": "non-example",
+              "statement": "S¹/(ℤ/2) has rational index 1, integral recipe ∞ through ℝP^∞"
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "kind": "construction",
+          "name": "loop space, action functional and Ekeland–Hofer group",
+          "statement": "E = H^{1/2}(S¹, ℝ²ⁿ) with its splitting E⁻ ⊕ E⁰ ⊕ E⁺, circle action, A₀ = ½‖x⁺‖² − ½‖x⁻‖², A_H = A₀ − ∫H(x); the group Γ_H of homeomorphisms e^{γ⁺}x⁺ + x⁰ + e^{γ⁻}x⁻ + K(x) with compact equivariant K, all trivial where A_H ≤ 0 or ‖x‖ ≥ ρ; the pseudo-index inf_h ind_FR(ξ ∩ h(S⁺)).",
+          "hypotheses": [
+            "H : ℝ²ⁿ → ℝ smooth of at most quadratic growth"
+          ],
+          "locator": {
+            "source": "GR24",
+            "where": "§1.2; CHLS07 §2.3.1; EH90"
+          },
+          "prerequisites": [
+            "target:2.3",
+            "roadmap:DGFloer §6.1",
+            "mathlib:AddCircle",
+            "mathlib:fourierCoeff"
+          ],
+          "api": [
+            {
+              "name": "halfSobolevLoops",
+              "role": "definition",
+              "statement": "the Hilbert space E with ⟨x, y⟩ = ⟨x₀, y₀⟩ + 2πΣ|k|⟨x_k, y_k⟩"
+            },
+            {
+              "name": "actionFunctional",
+              "role": "definition",
+              "statement": "A₀ and A_H"
+            },
+            {
+              "name": "ekelandHoferGroup",
+              "role": "definition",
+              "statement": "the group Γ_H"
+            },
+            {
+              "name": "pseudoIndex",
+              "role": "definition",
+              "statement": "ind_H(ξ)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "single_mode_action",
+              "kind": "computation",
+              "statement": "on e^{2πkJt}x_k, A₀ = πk|x_k|², the action of §2.1"
+            },
+            {
+              "name": "A0_on_sphere",
+              "kind": "computation",
+              "statement": "A₀ = ½ on S⁺"
+            },
+            {
+              "name": "stabilizers",
+              "kind": "computation",
+              "statement": "single modes k ≥ 2 have stabilizer ℤ/k"
+            },
+            {
+              "name": "filed_form",
+              "kind": "compatibility",
+              "statement": "inf_h ind_FR(h(ξ) ∩ S⁺) agrees once Γ_H is closed under inverses"
+            }
+          ]
+        },
+        {
+          "id": "2.5",
+          "kind": "definition",
+          "name": "Ekeland–Hofer capacities",
+          "statement": "For H in the class 𝓕 (H ≥ 0, vanishing on an open set, H = a|z|² at infinity with a > π, a ∉ πℕ), c_k(H) = inf{sup A_H(ξ) : ind_H(ξ) ≥ k}; c_k(A) for bounded A by Hamiltonians vanishing near Ā, and by exhaustion for unbounded A. Capacity axioms, normalization and the values on ellipsoids and polydiscs are cited.",
+          "hypotheses": [
+            "k ≥ 1",
+            "A ⊂ ℝ²ⁿ"
+          ],
+          "locator": {
+            "source": "CHLS07",
+            "where": "§2.3.1; EH90 Propositions 4–5; GR24 §1.2; GH18 Theorem 1.1"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:2.2",
+            "target:2.4"
+          ],
+          "api": [
+            {
+              "name": "ekelandHoferCapacity",
+              "role": "definition",
+              "statement": "c_k(H) and c_k(A)"
+            },
+            {
+              "name": "ekelandHofer_mono_k",
+              "role": "monotonicity",
+              "statement": "c_k ≤ c_{k+1}"
+            },
+            {
+              "name": "ekelandHofer_mono_set",
+              "role": "monotonicity",
+              "statement": "A ⊂ A′ gives c_k(A) ≤ c_k(A′)"
+            },
+            {
+              "name": "ekelandHofer_smul",
+              "role": "scaling",
+              "statement": "c_k(sA) = s² c_k(A) via H_s(z) = s²H(z/s)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "ball_values",
+              "kind": "computation",
+              "statement": "with the cited values, c_k(B(r)) = ⌈k/n⌉πr²"
+            },
+            {
+              "name": "cylinder_values",
+              "kind": "computation",
+              "statement": "c_k(Z(r)) = kπr²"
+            },
+            {
+              "name": "first_equals_ehz",
+              "kind": "compatibility",
+              "statement": "c₁(Ē(a)) = min_j a_j = c_EHZ(Ē(a))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Ellipsoid embedding functions",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "definition",
+          "name": "ellipsoid embedding function",
+          "statement": "For a symplectic four-manifold of finite volume and x ≥ 1, c_X(x) = inf{λ > 0 : E(1, x) ↪ (X, λω)}, with the volume constraint c_X(x) ≥ (x/(2 vol X))^{1/2}.",
+          "hypotheses": [
+            "(X, ω) symplectic four-manifold of finite volume",
+            "x ≥ 1"
+          ],
+          "locator": {
+            "source": "CGHMP",
+            "where": "(1.1); MSi25 §1.2 (1.2.3)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:1.3",
+            "mathlib:MeasureTheory.volume"
+          ],
+          "api": [
+            {
+              "name": "ellipsoidEmbeddingFunction",
+              "role": "definition",
+              "statement": "c_X"
+            },
+            {
+              "name": "volume_constraint",
+              "role": "inequality",
+              "statement": "c_X(x) ≥ (x/(2 vol X))^{1/2}"
+            },
+            {
+              "name": "monotone",
+              "role": "monotonicity",
+              "statement": "c_X is nondecreasing"
+            },
+            {
+              "name": "at_one",
+              "role": "evaluation",
+              "statement": "c_X(1) = 1/w(X)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "ball_bounds",
+              "kind": "computation",
+              "statement": "for the ball E(1, 1), √x ≤ c(x) ≤ x"
+            },
+            {
+              "name": "open_closed",
+              "kind": "compatibility",
+              "statement": "open and closed ellipsoids give the same function"
+            },
+            {
+              "name": "MS12_conversion",
+              "kind": "compatibility",
+              "statement": "MS12's c(a) is c_{E(1,1)}(a)"
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "definition",
+          "name": "full fillings",
+          "statement": "(D, ω_D) fully fills (M, ω) if the supremum of vol(D, sω_D) over embeddings (D, sω_D) ↪ (M, ω) equals vol M; full packings when D is a finite union of balls.",
+          "hypotheses": [
+            "D, M symplectic of the same dimension and finite volume"
+          ],
+          "locator": {
+            "source": "MSi25",
+            "where": "Theorem A and §1.2"
+          },
+          "prerequisites": [
+            "target:1.3",
+            "target:3.1"
+          ],
+          "api": [
+            {
+              "name": "FullyFills",
+              "role": "definition",
+              "statement": "the supremum condition"
+            },
+            {
+              "name": "fullyFills_iff_volume",
+              "role": "characterisation",
+              "statement": "E(1, x) fully fills X iff c_X(x) equals the volume constraint"
+            }
+          ],
+          "tests": [
+            {
+              "name": "self_filling",
+              "kind": "degenerate",
+              "statement": "every D fully fills itself"
+            },
+            {
+              "name": "scaling",
+              "kind": "compatibility",
+              "statement": "fully filling (M, ω) and (M, tω) are equivalent"
+            },
+            {
+              "name": "polydisc",
+              "kind": "non-example",
+              "statement": "a ball does not fully fill P(1, 1): nonsqueezing caps balls at volume 1/2"
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "kind": "definition",
+          "name": "infinite staircases",
+          "statement": "c_X has an infinite staircase if its graph has infinitely many non-smooth points; it is staircase-shaped if on a bounded interval it is piecewise linear with infinitely many corners, alternating up-sloping and horizontal pieces, accumulating at one point; inner and outer corners.",
+          "hypotheses": [
+            "(X, ω) as in 3.1"
+          ],
+          "locator": {
+            "source": "CGHMP",
+            "where": "Definition 1.2; MSi25 §1.2"
+          },
+          "prerequisites": [
+            "target:3.1"
+          ],
+          "api": [
+            {
+              "name": "HasInfiniteStaircase",
+              "role": "definition",
+              "statement": "infinitely many non-smooth points"
+            },
+            {
+              "name": "IsStaircaseShaped",
+              "role": "definition",
+              "statement": "the staircase-shaped condition with accumulation point"
+            },
+            {
+              "name": "staircaseShaped_hasInfiniteStaircase",
+              "role": "implication",
+              "statement": "staircase-shaped implies infinite staircase"
+            }
+          ],
+          "tests": [
+            {
+              "name": "integer_corners",
+              "kind": "non-example",
+              "statement": "a function with a corner at every integer has an infinite staircase but is not staircase-shaped"
+            },
+            {
+              "name": "model_staircase",
+              "kind": "computation",
+              "statement": "the model on [1, 2) is staircase-shaped with a_acc = 2 and limit 5/3"
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "kind": "definition",
+          "name": "stabilized ellipsoid embedding functions",
+          "statement": "c_{X×ℂ^N}(x) = inf{λ : E(1, x) × ℂ^N ↪ (X × ℂ^N, λω ⊕ ω₀)}.",
+          "hypotheses": [
+            "(X, ω) symplectic four-manifold",
+            "N ≥ 0",
+            "x ≥ 1"
+          ],
+          "locator": {
+            "source": "MSi25",
+            "where": "§1.3 (1.3.1); CGHM18 §1.1"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:3.1"
+          ],
+          "api": [
+            {
+              "name": "stabilizedEmbeddingFunction",
+              "role": "definition",
+              "statement": "the stabilized function"
+            },
+            {
+              "name": "stabilized_le",
+              "role": "comparison",
+              "statement": "c_{X×ℂ^{N+1}} ≤ c_{X×ℂ^N} ≤ c_X"
+            }
+          ],
+          "tests": [
+            {
+              "name": "N_zero",
+              "kind": "degenerate",
+              "statement": "N = 0 gives c_X"
+            },
+            {
+              "name": "ball_upper",
+              "kind": "computation",
+              "statement": "for the ball, c_{X×ℂ^N}(x) ≤ x"
+            },
+            {
+              "name": "no_volume_bound",
+              "kind": "non-example",
+              "statement": "for N ≥ 1 the volume argument gives no lower bound"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "Relative first Chern numbers",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "definition",
+          "name": "relative Euler and first Chern numbers over surfaces",
+          "statement": "For an oriented rank-two bundle over a compact oriented surface with a nowhere-zero boundary section s_∂, e(E, s_∂) is the signed zero count of a transverse extension; for a complex bundle with a boundary trivialization τ, c₁(E, τ) = e(det E, s_τ). Both depend only on homotopy classes.",
+          "hypotheses": [
+            "S compact oriented surface, possibly with boundary"
+          ],
+          "locator": {
+            "source": "Hut14",
+            "where": "§3.2"
+          },
+          "prerequisites": [
+            "roadmap:CharacteristicClasses §2.2",
+            "roadmap:CharacteristicClasses §2.3",
+            "roadmap:CharacteristicClasses §3.0",
+            "roadmap:AlgebraicTopology §6.4"
+          ],
+          "api": [
+            {
+              "name": "relEulerNumber",
+              "role": "definition",
+              "statement": "e(E, s_∂)"
+            },
+            {
+              "name": "relFirstChern",
+              "role": "definition",
+              "statement": "c₁(E, τ)"
+            },
+            {
+              "name": "relEuler_homotopy",
+              "role": "invariance",
+              "statement": "depends only on the homotopy class of s_∂"
+            },
+            {
+              "name": "relEuler_twist",
+              "role": "change-of-data",
+              "statement": "twisting by a degree-d map on a boundary circle adds d"
+            }
+          ],
+          "tests": [
+            {
+              "name": "closed_surface",
+              "kind": "degenerate",
+              "statement": "for ∂S = ∅ it is the Euler number"
+            },
+            {
+              "name": "disc_zd",
+              "kind": "computation",
+              "statement": "on the disc, s_∂ = z^d gives d"
+            },
+            {
+              "name": "conjugate",
+              "kind": "computation",
+              "statement": "the conjugate line negates the number"
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "definition",
+          "name": "weighted links and relative classes",
+          "statement": "Weighted links {(α_i, m_i)} in a manifold, orbit sets when the circles are Reeb orbits, H₂(M, α, β) of two-chains with boundary Σm_iα_i − Σn_jβ_j, and representatives f : S → [−1, 1] × M.",
+          "hypotheses": [
+            "M smooth manifold"
+          ],
+          "locator": {
+            "source": "Hut14",
+            "where": "§§3, 3.1, 3.2"
+          },
+          "prerequisites": [
+            "roadmap:AlgebraicTopology §2.1",
+            "roadmap:ContactGeometry §2.1"
+          ],
+          "api": [
+            {
+              "name": "WeightedLink",
+              "role": "definition",
+              "statement": "finite disjoint oriented embedded circles with positive weights"
+            },
+            {
+              "name": "relH2",
+              "role": "definition",
+              "statement": "H₂(M, α, β)"
+            },
+            {
+              "name": "relH2_affine",
+              "role": "structure",
+              "statement": "nonempty iff [α] = [β], then affine over H₂(M)"
+            },
+            {
+              "name": "relH2_add",
+              "role": "operation",
+              "statement": "H₂(M, α, β) × H₂(M, β, γ) → H₂(M, α, γ)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "trivial_cylinder",
+              "kind": "degenerate",
+              "statement": "0 ∈ H₂(M, α, α) is the trivial cylinder"
+            },
+            {
+              "name": "unknot",
+              "kind": "computation",
+              "statement": "the unknot in S³ has one relative class, a Seifert disc"
+            },
+            {
+              "name": "S1xS2",
+              "kind": "non-example",
+              "statement": "S¹ × {p} ⊂ S¹ × S² has no relative class to ∅"
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "kind": "definition",
+          "name": "relative first Chern numbers",
+          "statement": "For a complex bundle E → M, weighted links α, β with trivializations τ, and Z ∈ H₂(M, α, β), c_τ(Z) = c₁(f_M*E, f*τ) for a representative f; independent of the representative.",
+          "hypotheses": [
+            "E → M complex vector bundle of rank ≥ 1"
+          ],
+          "locator": {
+            "source": "Hut14",
+            "where": "§3.2 and Exercise 3.2"
+          },
+          "prerequisites": [
+            "gap:relative-euler-number",
+            "gap:weighted-links-relative-classes",
+            "roadmap:CharacteristicClasses §3.0"
+          ],
+          "api": [
+            {
+              "name": "relChern",
+              "role": "definition",
+              "statement": "c_τ(Z)"
+            },
+            {
+              "name": "relChern_add",
+              "role": "additivity",
+              "statement": "c_τ(Z₁ + Z₂) = c_τ(Z₁) + c_τ(Z₂)"
+            },
+            {
+              "name": "relChern_sub",
+              "role": "comparison",
+              "statement": "c_τ(Z) − c_τ(Z′) = ⟨c₁(E), Z − Z′⟩"
+            },
+            {
+              "name": "relChern_change_triv",
+              "role": "change-of-data",
+              "statement": "c_{τ′} = c_τ + Σm_id_i − Σn_je_j"
+            }
+          ],
+          "tests": [
+            {
+              "name": "closed_classes",
+              "kind": "degenerate",
+              "statement": "for α = β = ∅ it is ⟨c₁(E), Z⟩"
+            },
+            {
+              "name": "trivial_cylinder_zero",
+              "kind": "computation",
+              "statement": "the trivial cylinder has c_τ = 0"
+            },
+            {
+              "name": "disc_twist",
+              "kind": "non-example",
+              "statement": "on ℂ the unit disc has 0 or 1 by the trivialization: c_τ is not a function of Z alone"
+            },
+            {
+              "name": "stabilization",
+              "kind": "compatibility",
+              "statement": "L ⊕ ℂ^{r−1} gives the number of L"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "Legendrian links in the standard contact three-space",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "definition",
+          "name": "Legendrian links, projections and Reeb chords",
+          "statement": "Legendrian links in (ℝ³, ker(dz − y dx)), fronts, Lagrangian projections, Reeb chords as double points, chord-generic and front-generic links, strands.",
+          "hypotheses": [
+            "Λ compact one-dimensional submanifold tangent to ξ_st"
+          ],
+          "locator": {
+            "source": "EN18",
+            "where": "§§2.1, 3.1"
+          },
+          "prerequisites": [
+            "roadmap:ContactGeometry §5.3"
+          ],
+          "api": [
+            {
+              "name": "IsLegendrianLink",
+              "role": "definition",
+              "statement": "tangent to ξ_st"
+            },
+            {
+              "name": "reebChords",
+              "role": "definition",
+              "statement": "the chords of ∂_z with ends on Λ"
+            },
+            {
+              "name": "chords_eq_critical",
+              "role": "characterisation",
+              "statement": "chords are critical points of differences of strands"
+            }
+          ],
+          "tests": [
+            {
+              "name": "standard_unknot",
+              "kind": "computation",
+              "statement": "the front z = ±(1 − x²)^{3/2} has one chord, of length 2"
+            },
+            {
+              "name": "crossing_not_chord",
+              "kind": "non-example",
+              "statement": "a front crossing is not a Reeb chord"
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "definition",
+          "name": "rotation and Thurston–Bennequin numbers",
+          "statement": "rot(K) as the degree of the Lagrangian projection, equal to ½(D − U) in the front; tb as the writhe of the Lagrangian projection, or front writhe minus half the cusps.",
+          "hypotheses": [
+            "Λ chord-generic or front-generic"
+          ],
+          "locator": {
+            "source": "EN18",
+            "where": "§2.2; Ng03 §2.2"
+          },
+          "prerequisites": [
+            "target:5.1"
+          ],
+          "api": [
+            {
+              "name": "rotationNumber",
+              "role": "definition",
+              "statement": "rot"
+            },
+            {
+              "name": "tbNumber",
+              "role": "definition",
+              "statement": "tb"
+            }
+          ],
+          "tests": [
+            {
+              "name": "unknot",
+              "kind": "computation",
+              "statement": "the standard unknot has tb = −1 and rot = 0"
+            },
+            {
+              "name": "reverse",
+              "kind": "compatibility",
+              "statement": "reversing orientation negates rot and keeps tb"
+            },
+            {
+              "name": "zigzag",
+              "kind": "computation",
+              "statement": "a zigzag lowers tb by 1 and changes rot by ±1"
+            },
+            {
+              "name": "cusp_correction",
+              "kind": "non-example",
+              "statement": "the front writhe alone gives 0 on the unknot"
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "kind": "definition",
+          "name": "Maslov potentials and degrees",
+          "statement": "ℤ/2r-valued Maslov potentials (r the gcd of rotation numbers), base-pointed ℤ-valued potentials, degrees of chords |a| = m(a⁺) − m(a⁻) + I(a) − 1, of base points m(t⁻) − m(t⁺), and of crossings and right cusps of Ng's resolution.",
+          "hypotheses": [
+            "Λ chord-generic or front-generic"
+          ],
+          "locator": {
+            "source": "EN18",
+            "where": "Remark 3.4 and §3.3; Ng03 §2.2"
+          },
+          "prerequisites": [
+            "target:5.1",
+            "target:5.2"
+          ],
+          "api": [
+            {
+              "name": "MaslovPotential",
+              "role": "definition",
+              "statement": "the ℤ/2r form"
+            },
+            {
+              "name": "BasePointedMaslovPotential",
+              "role": "definition",
+              "statement": "the ℤ form with base points"
+            },
+            {
+              "name": "chordDegree",
+              "role": "definition",
+              "statement": "|a|"
+            }
+          ],
+          "tests": [
+            {
+              "name": "unknot_degree",
+              "kind": "computation",
+              "statement": "the unknot chord has degree 1"
+            },
+            {
+              "name": "existence",
+              "kind": "characterisation",
+              "statement": "a ℤ-valued potential without base points exists iff all rotation numbers vanish"
+            },
+            {
+              "name": "crossing_degree",
+              "kind": "compatibility",
+              "statement": "the chord formula gives m(a₋) − m(a₊) at a front crossing"
+            },
+            {
+              "name": "mixed_chords",
+              "kind": "non-example",
+              "statement": "on a two-component link mixed degrees depend on relative shifts"
+            }
+          ]
+        },
+        {
+          "id": "5.4",
+          "kind": "construction",
+          "name": "Chekanov–Eliashberg algebra",
+          "statement": "The free graded algebra A_Λ over R_Λ = ℤ[t_i^{±1}] on the Reeb chords, with ∂a = Σ ε(u) w(u) over immersed polygons and the signed Leibniz rule; the noncommutative version A′_Λ of EN18 and its quotient; ∂² = 0 and invariance cited.",
+          "hypotheses": [
+            "Λ chord-generic with base points and a base-pointed Maslov potential"
+          ],
+          "locator": {
+            "source": "EN18",
+            "where": "§3.1, Definition 3.1; ENS02 §§3.1–3.2; Ng03 §2.5"
+          },
+          "prerequisites": [
+            "target:5.1",
+            "target:5.2",
+            "target:5.3",
+            "roadmap:DGAInfinity §1.1",
+            "roadmap:SymplecticFieldTheory §0.3",
+            "roadmap:SymplecticFieldTheory §0.5",
+            "mathlib:FreeAlgebra",
+            "mathlib:LaurentPolynomial",
+            "tauceti:TauCeti.IsDGAlgebra"
+          ],
+          "api": [
+            {
+              "name": "ceAlgebra",
+              "role": "definition",
+              "statement": "A_Λ"
+            },
+            {
+              "name": "ceDifferential",
+              "role": "definition",
+              "statement": "∂ on generators and the Leibniz rule"
+            },
+            {
+              "name": "ceAlgebra_regrade",
+              "role": "compatibility",
+              "statement": "negating degrees gives a TauCeti.IsDGAlgebra"
+            }
+          ],
+          "tests": [
+            {
+              "name": "unknot_differential",
+              "kind": "computation",
+              "statement": "∂a = 1 + t⁻¹ on the standard unknot"
+            },
+            {
+              "name": "t_equals_one",
+              "kind": "degenerate",
+              "statement": "t = 1 gives ∂a = 2 over ℤ and Chekanov's algebra mod 2"
+            },
+            {
+              "name": "commutator_ideal",
+              "kind": "compatibility",
+              "statement": "commutators with t_i form a ∂-stable ideal"
+            },
+            {
+              "name": "supercommutative_quotient",
+              "kind": "compatibility",
+              "statement": "the graded-commutative quotient is a free supercommutative algebra with an odd derivation"
+            }
+          ]
+        },
+        {
+          "id": "5.5",
+          "kind": "definition",
+          "name": "augmentations and the augmentation variety",
+          "statement": "Augmentations ε : A_Λ → k (degree-zero support, ε∘∂ = 0), ρ-graded augmentations, and the affine variety Aug(Λ; k).",
+          "hypotheses": [
+            "k field",
+            "ρ ≥ 0"
+          ],
+          "locator": {
+            "source": "EN18",
+            "where": "§4.1 and Remark 4.1"
+          },
+          "prerequisites": [
+            "target:5.4",
+            "tauceti:TauCeti.DGAlgAugmentation",
+            "mathlib:MvPolynomial"
+          ],
+          "api": [
+            {
+              "name": "Augmentation",
+              "role": "definition",
+              "statement": "graded augmentation"
+            },
+            {
+              "name": "augmentationVariety",
+              "role": "definition",
+              "statement": "Aug(Λ; k) as a closed subvariety"
+            },
+            {
+              "name": "augmentation_toDG",
+              "role": "compatibility",
+              "statement": "after base change an augmentation is a TauCeti.DGAlgAugmentation"
+            }
+          ],
+          "tests": [
+            {
+              "name": "degree_one_only",
+              "kind": "characterisation",
+              "statement": "ε(∂a) = 0 is automatic unless |a| = 1"
+            },
+            {
+              "name": "rot_nonzero",
+              "kind": "non-example",
+              "statement": "a nonzero rotation number prevents graded augmentations"
+            },
+            {
+              "name": "unknot_aug",
+              "kind": "computation",
+              "statement": "the unknot has exactly one augmentation over every field"
+            },
+            {
+              "name": "no_aug_t1",
+              "kind": "non-example",
+              "statement": "with t = 1 over ℚ, ∂a = 2 admits none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "title": "Exact Lagrangian fillings, disk surgery and merodromies",
+      "targets": [
+        {
+          "id": "6.1",
+          "kind": "definition",
+          "name": "exact Lagrangian cobordisms and fillings",
+          "statement": "Exact Lagrangian L in an exact four-manifold with symplectization ends, cylindrical over Λ₊ and Λ₋ outside a compact set, with primitive constant on the ends; fillings are cobordisms to ∅.",
+          "hypotheses": [
+            "Λ± Legendrian links in ℝ³"
+          ],
+          "locator": {
+            "source": "EHK16",
+            "where": "Definition 1.1 and §1.2"
+          },
+          "prerequisites": [
+            "target:5.1",
+            "roadmap:ContactGeometry §4.1",
+            "roadmap:CotangentLagrangian §2.2"
+          ],
+          "api": [
+            {
+              "name": "IsExactLagCobordism",
+              "role": "definition",
+              "statement": "the cobordism conditions"
+            },
+            {
+              "name": "IsExactLagFilling",
+              "role": "definition",
+              "statement": "cobordism to the empty link"
+            },
+            {
+              "name": "concat",
+              "role": "operation",
+              "statement": "concatenation of cobordisms"
+            }
+          ],
+          "tests": [
+            {
+              "name": "trivial_cylinder",
+              "kind": "degenerate",
+              "statement": "ℝ × Λ is a cobordism from Λ to Λ"
+            },
+            {
+              "name": "filling_compact_part",
+              "kind": "computation",
+              "statement": "a filling cut at its end is a compact surface bounded by Λ"
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "kind": "construction",
+          "name": "compressing disks and Lagrangian disk surgery",
+          "statement": "L-compressing disks meeting L cleanly along an embedded circle, compressing systems, the local model A_σ over arcs for π = xy, and the surgery µ_D(L) with dual disk; existence of the model embedding and the Hamiltonian-isotopy properties cited.",
+          "hypotheses": [
+            "L embedded Lagrangian surface in a symplectic four-manifold"
+          ],
+          "locator": {
+            "source": "CG24",
+            "where": "Definition 4.1, §4.4 and Remark 4.5; PT20 Definition 4.10, Lemma 4.11, §4.5, Lemma 4.17"
+          },
+          "prerequisites": [
+            "target:6.1",
+            "roadmap:CotangentLagrangian §2.2",
+            "roadmap:CotangentLagrangian §4.7",
+            "roadmap:HamiltonianReduction §R1a.1"
+          ],
+          "api": [
+            {
+              "name": "IsCompressingDisk",
+              "role": "definition",
+              "statement": "embedded Lagrangian disk with clean boundary on L"
+            },
+            {
+              "name": "modelAnnulus",
+              "role": "definition",
+              "statement": "A_σ = {xy ∈ σ, |x| = |y|}"
+            },
+            {
+              "name": "diskSurgery",
+              "role": "construction",
+              "statement": "µ_D(L) and D′"
+            }
+          ],
+          "tests": [
+            {
+              "name": "model_lagrangian",
+              "kind": "computation",
+              "statement": "A_σ is Lagrangian via the moment map ½(|x|² − |y|²)"
+            },
+            {
+              "name": "clifford_torus",
+              "kind": "computation",
+              "statement": "A_{σ₊} ∪ A_{σ₋} is a Clifford-type torus with homologous disk boundaries"
+            },
+            {
+              "name": "model_involution",
+              "kind": "compatibility",
+              "statement": "mutating the mutated model returns the model"
+            },
+            {
+              "name": "same_boundary",
+              "kind": "compatibility",
+              "statement": "µ_D of a filling fills the same link"
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "kind": "definition",
+          "name": "merodromies",
+          "statement": "For a rank-one local system on a compact surface with framings on the arcs of ∂L ∖ T, the merodromy A_η of a relative path as a ratio of transported framings; a homomorphism from H₁(L ∖ T, ∂L ∖ T).",
+          "hypotheses": [
+            "L compact oriented surface with boundary",
+            "T ⊂ ∂L finite meeting every component",
+            "k field"
+          ],
+          "locator": {
+            "source": "CW",
+            "where": "§4.6.1 and Definition 4.10; CG24 §1"
+          },
+          "prerequisites": [
+            "target:6.1",
+            "roadmap:SmoothBundlesConnections §B5.2",
+            "roadmap:SmoothBundlesConnections §B6.6",
+            "roadmap:AlgebraicTopology §2.1",
+            "roadmap:AlgebraicTopology §2.6",
+            "roadmap:AlgebraicTopology §6.4",
+            "roadmap:ClusterAlgebras §1.1",
+            "roadmap:ClusterAlgebras §1.2"
+          ],
+          "api": [
+            {
+              "name": "merodromy",
+              "role": "definition",
+              "statement": "A_η"
+            },
+            {
+              "name": "merodromy_hom",
+              "role": "structure",
+              "statement": "η ↦ A_η is a homomorphism on relative homology"
+            },
+            {
+              "name": "merodromy_reframe",
+              "role": "change-of-data",
+              "statement": "rescaling a framing multiplies by s or s⁻¹ per end"
+            }
+          ],
+          "tests": [
+            {
+              "name": "holonomy",
+              "kind": "degenerate",
+              "statement": "on a closed loop it is the holonomy"
+            },
+            {
+              "name": "disc_two_points",
+              "kind": "computation",
+              "statement": "on the disc with two marked points A_η = v₁/v₂"
+            },
+            {
+              "name": "filed_form",
+              "kind": "compatibility",
+              "statement": "points on arcs give the filed form with H₁(L, P)"
+            },
+            {
+              "name": "duals_exist",
+              "kind": "characterisation",
+              "statement": "dual relative cycles exist by Lefschetz duality"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "7",
+      "title": "Liouville manifolds and pseudoholomorphic polygons",
+      "targets": [
+        {
+          "id": "7.1",
+          "kind": "definition",
+          "name": "Liouville manifolds",
+          "statement": "Exact symplectic manifolds without boundary with complete Liouville field, and the finite-type ones that complete a compact Liouville domain.",
+          "hypotheses": [
+            "(X, λ) with ω = dλ symplectic"
+          ],
+          "locator": {
+            "source": "GPS20",
+            "where": "§2.2 and Examples 2.2–2.3 (finite-type convention)"
+          },
+          "prerequisites": [
+            "roadmap:WrappedFukayaCategoriesDictionary §1.1",
+            "roadmap:WrappedFukayaCategoriesDictionary §3.1",
+            "roadmap:ContactGeometry §4.1",
+            "roadmap:ContactGeometry §4.3",
+            "roadmap:DGFloer §6.2",
+            "tauceti:TauCeti.IsLiouvilleDomain",
+            "tauceti:TauCeti.IsLiouvilleCompletion"
+          ],
+          "api": [
+            {
+              "name": "IsLiouvilleManifold",
+              "role": "definition",
+              "statement": "complete Liouville field"
+            },
+            {
+              "name": "IsFiniteType",
+              "role": "definition",
+              "statement": "completion of a compact Liouville domain"
+            },
+            {
+              "name": "finiteType_iff",
+              "role": "compatibility",
+              "statement": "finite type agrees with TauCeti.IsLiouvilleCompletion"
+            }
+          ],
+          "tests": [
+            {
+              "name": "Cn",
+              "kind": "computation",
+              "statement": "ℂⁿ with λ₀ is of finite type"
+            },
+            {
+              "name": "cotangent",
+              "kind": "characterisation",
+              "statement": "T*M is of finite type iff M is compact"
+            },
+            {
+              "name": "T_star_R",
+              "kind": "non-example",
+              "statement": "T*ℝ is not of finite type and no Liouville domain meets its zero section"
+            },
+            {
+              "name": "symplectization",
+              "kind": "non-example",
+              "statement": "a symplectization is Liouville but contains no Liouville domain"
+            },
+            {
+              "name": "open_disc",
+              "kind": "non-example",
+              "statement": "the open unit disc is not Liouville"
+            }
+          ]
+        },
+        {
+          "id": "7.2",
+          "kind": "definition",
+          "name": "pseudoholomorphic polygons",
+          "statement": "Perturbed pseudoholomorphic maps from discs with k + 1 boundary punctures and strip-like ends to an almost complex manifold with totally real (Lagrangian) boundary conditions, cylindrical at infinity and avoiding stops in the Liouville case, converging to Hamiltonian chords; moduli spaces M(x₀; x₁, …, x_k).",
+          "hypotheses": [
+            "(X, J) almost complex",
+            "L₀, …, L_k properly embedded totally real",
+            "k ≥ 1"
+          ],
+          "locator": {
+            "source": "GPS20",
+            "where": "§3.2; FukayaTheory §2.1 for the compact case"
+          },
+          "prerequisites": [
+            "target:7.1",
+            "roadmap:FukayaTheory §2.1",
+            "roadmap:FukayaTheory §2.2",
+            "roadmap:WrappedFukayaCategoriesDictionary §3.1",
+            "roadmap:WrappedFukayaCategoriesDictionary §4.1",
+            "roadmap:WrappedFukayaCategoriesDictionary §6.2",
+            "roadmap:HamiltonianFloerOperations §2.2",
+            "roadmap:PseudoholomorphicCurveAnalysis §2.2",
+            "roadmap:HeegaardFloer §5.2"
+          ],
+          "api": [
+            {
+              "name": "PseudoholomorphicPolygon",
+              "role": "definition",
+              "statement": "the pair (r, u)"
+            },
+            {
+              "name": "polygonModuli",
+              "role": "definition",
+              "statement": "M(x₀; x₁, …, x_k)"
+            },
+            {
+              "name": "energy_exact",
+              "role": "evaluation",
+              "statement": "for exact L_i and K = 0, E(u) = Σ_j (f_{j−1} − f_j)(x_j)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "strips",
+              "kind": "degenerate",
+              "statement": "k = 1 gives the strips of HeegaardFloer §5.2"
+            },
+            {
+              "name": "triangle",
+              "kind": "computation",
+              "statement": "a Riemann map onto a triangle bounded by three lines in ℂ has energy its area"
+            },
+            {
+              "name": "dimension",
+              "kind": "computation",
+              "statement": "dim R_{k+1} = k − 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "8",
+      "title": "Seiberg–Witten configurations on three-manifolds",
+      "targets": [
+        {
+          "id": "8.1",
+          "kind": "definition",
+          "name": "rational homology three-spheres",
+          "statement": "Closed oriented connected three-manifolds with H₁(Y; ℚ) = 0.",
+          "hypotheses": [
+            "Y closed oriented connected three-manifold"
+          ],
+          "locator": {
+            "source": "LM18",
+            "where": "§3.1"
+          },
+          "prerequisites": [
+            "roadmap:AlgebraicTopology §2.1",
+            "roadmap:AlgebraicTopology §6.4",
+            "roadmap:AlgebraicTopology §6.5"
+          ],
+          "api": [
+            {
+              "name": "IsRationalHomologySphere",
+              "role": "definition",
+              "statement": "H₁(Y; ℚ) = 0"
+            },
+            {
+              "name": "torsion_c1",
+              "role": "consequence",
+              "statement": "every line bundle has torsion first Chern class"
+            },
+            {
+              "name": "maps_to_circle",
+              "role": "consequence",
+              "statement": "every map Y → S¹ lifts to ℝ"
+            }
+          ],
+          "tests": [
+            {
+              "name": "examples",
+              "kind": "computation",
+              "statement": "S³, lens spaces and the Poincaré sphere are rational homology spheres"
+            },
+            {
+              "name": "non_examples",
+              "kind": "non-example",
+              "statement": "S¹ × S² and T³ are not"
+            }
+          ]
+        },
+        {
+          "id": "8.2",
+          "kind": "definition",
+          "name": "Spinᶜ structures and connections on three-manifolds",
+          "statement": "Rank-two Hermitian Clifford modules (S, ρ) on (Y, g) normalized by ρ(e₁)ρ(e₂)ρ(e₃) = 1, compatible Spinᶜ connections B with induced B^t on det S, and the Dirac operator D_B.",
+          "hypotheses": [
+            "(Y, g) closed oriented Riemannian three-manifold"
+          ],
+          "locator": {
+            "source": "KMOS07",
+            "where": "§4.1; LM18 §3.1"
+          },
+          "prerequisites": [
+            "roadmap:SpinGeometry §3.1",
+            "roadmap:SpinGeometry §3.2",
+            "roadmap:SpinGeometry §3.3",
+            "roadmap:SpinGeometry §6.1",
+            "roadmap:FourManifolds §4.1",
+            "roadmap:SeibergWittenTheory §1.2",
+            "roadmap:SeibergWittenTheory §1.3",
+            "roadmap:SeibergWittenTheory §1.4",
+            "roadmap:CharacteristicClasses §3.0"
+          ],
+          "api": [
+            {
+              "name": "SpinCStructure3",
+              "role": "definition",
+              "statement": "(S, ρ) with the volume normalization"
+            },
+            {
+              "name": "SpinCConnection3",
+              "role": "definition",
+              "statement": "compatible unitary connections"
+            },
+            {
+              "name": "connection_affine",
+              "role": "structure",
+              "statement": "B ↦ B + b ⊗ 1 changes B^t by 2b"
+            }
+          ],
+          "tests": [
+            {
+              "name": "volume_element",
+              "kind": "characterisation",
+              "statement": "ω = e₁e₂e₃ is central with ω² = 1, so the normalization picks one of two modules"
+            },
+            {
+              "name": "S3_unique",
+              "kind": "computation",
+              "statement": "S³ has one Spinᶜ structure"
+            }
+          ]
+        },
+        {
+          "id": "8.3",
+          "kind": "definition",
+          "name": "configurations and the gauge group",
+          "statement": "Configurations (B, Ψ) in Sobolev completions, the gauge group Map(Y, S¹) acting by (B − u⁻¹du, uΨ), reducibles, and on a rational homology sphere the normalized gauge group and the global Coulomb slice ker d* × Γ(S) with projection (a − df, e^f φ), f = Gd*a.",
+          "hypotheses": [
+            "(Y, g, s) as in 8.2"
+          ],
+          "locator": {
+            "source": "LM18",
+            "where": "§§3.1–3.2; KMOS07 §4.1"
+          },
+          "prerequisites": [
+            "target:8.2",
+            "gap:rational-homology-spheres",
+            "roadmap:SmoothBundlesConnections §B4.2",
+            "roadmap:SeibergWittenTheory §1.2",
+            "roadmap:SeibergWittenTheory §4.1",
+            "roadmap:SeibergWittenTheory §4.3"
+          ],
+          "api": [
+            {
+              "name": "configSpace",
+              "role": "definition",
+              "statement": "C(Y, s)"
+            },
+            {
+              "name": "gaugeAction",
+              "role": "definition",
+              "statement": "u·(B, Ψ)"
+            },
+            {
+              "name": "coulombSlice",
+              "role": "definition",
+              "statement": "W and the Coulomb projection"
+            },
+            {
+              "name": "normalizedGauge_free",
+              "role": "structure",
+              "statement": "the normalized gauge group acts freely on a rational homology sphere"
+            }
+          ],
+          "tests": [
+            {
+              "name": "stabilizers",
+              "kind": "computation",
+              "statement": "reducibles have stabilizer the constant circle, irreducibles trivial"
+            },
+            {
+              "name": "Bt_change",
+              "kind": "computation",
+              "statement": "B^t changes by −2u⁻¹du"
+            },
+            {
+              "name": "coulomb_check",
+              "kind": "compatibility",
+              "statement": "d*(a − dGd*a) = 0"
+            }
+          ]
+        },
+        {
+          "id": "8.4",
+          "kind": "definition",
+          "name": "Chern–Simons–Dirac functional",
+          "statement": "L(B, Ψ) = −⅛∫(B^t − B₀^t) ∧ (F_{B^t} + F_{B₀^t}) + ½∫⟨D_BΨ, Ψ⟩ and Manolescu's form CSD(a, φ) on a rational homology sphere with flat B₀.",
+          "hypotheses": [
+            "(Y, g, s) as in 8.2",
+            "B₀ reference Spinᶜ connection"
+          ],
+          "locator": {
+            "source": "KMOS07",
+            "where": "§4.2; LM18 §3.3"
+          },
+          "prerequisites": [
+            "target:8.3",
+            "gap:rational-homology-spheres",
+            "roadmap:SpinGeometry §6.1",
+            "roadmap:SeibergWittenTheory §1.4"
+          ],
+          "api": [
+            {
+              "name": "csdFunctional",
+              "role": "definition",
+              "statement": "L and CSD"
+            },
+            {
+              "name": "csd_gauge",
+              "role": "transformation",
+              "statement": "L(u·x) − L(x) = 2π²([u] ∪ c₁(s))[Y]"
+            },
+            {
+              "name": "csd_gradient",
+              "role": "evaluation",
+              "statement": "gradient (½∗F_{B^t} + ρ⁻¹(ΨΨ*)₀, D_BΨ) for the metric ‖Ψ‖² + ¼‖B^t − B₀^t‖²"
+            }
+          ],
+          "tests": [
+            {
+              "name": "conversion",
+              "kind": "compatibility",
+              "statement": "for flat B₀, L(B₀ + a, φ) = CSD(a, φ)"
+            },
+            {
+              "name": "reference_change",
+              "kind": "compatibility",
+              "statement": "changing B₀ changes L by a constant"
+            },
+            {
+              "name": "base_value",
+              "kind": "computation",
+              "statement": "L(B₀, 0) = 0"
+            }
+          ]
+        },
+        {
+          "id": "8.5",
+          "kind": "definition",
+          "name": "blown-up configuration space",
+          "statement": "Triples (B, r, ψ), r ≥ 0, ‖ψ‖_{L²} = 1, with blow-down (B, rψ) and the free gauge action; a Hilbert manifold with boundary r = 0.",
+          "hypotheses": [
+            "(Y, g, s) as in 8.2"
+          ],
+          "locator": {
+            "source": "KMOS07",
+            "where": "§4.1; LM18 §4.1"
+          },
+          "prerequisites": [
+            "target:8.3",
+            "roadmap:SeibergWittenTheory §10.1"
+          ],
+          "api": [
+            {
+              "name": "blownUpConfig",
+              "role": "definition",
+              "statement": "C^σ(Y, s) and B^σ(Y, s)"
+            },
+            {
+              "name": "blowDown",
+              "role": "definition",
+              "statement": "(B, r, ψ) ↦ (B, rψ)"
+            },
+            {
+              "name": "blowDown_bij",
+              "role": "characterisation",
+              "statement": "bijective from r > 0 onto irreducibles"
+            }
+          ],
+          "tests": [
+            {
+              "name": "free_action",
+              "kind": "compatibility",
+              "statement": "the gauge action on C^σ is free"
+            },
+            {
+              "name": "boundary_fibre",
+              "kind": "computation",
+              "statement": "the boundary fibre over a reducible is the projective space of sections"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "9",
+      "title": "Monopole Floer homology",
+      "targets": [
+        {
+          "id": "9.1",
+          "kind": "definition",
+          "name": "blown-up gradient, perturbations and critical points",
+          "statement": "The blown-up vector field V^σ, tame perturbations and their blow-ups, admissible (regular) perturbations, and critical points of types irreducible, boundary-stable and boundary-unstable; Morse–Bott critical submanifolds.",
+          "hypotheses": [
+            "(Y, g, s) as in 8.2"
+          ],
+          "locator": {
+            "source": "KMOS07",
+            "where": "§§4.2, 4.5, Definitions 4.4 and 4.6; LM18 §§4.2–4.5; Lin18 Chapter 2 §1; KLMM26 Definition 3.6"
+          },
+          "prerequisites": [
+            "target:8.4",
+            "target:8.5"
+          ],
+          "api": [
+            {
+              "name": "blownUpGradient",
+              "role": "definition",
+              "statement": "V^σ"
+            },
+            {
+              "name": "IsAdmissiblePerturbation",
+              "role": "definition",
+              "statement": "nondegenerate critical points, regular moduli, no non-torsion reducibles"
+            },
+            {
+              "name": "criticalType",
+              "role": "definition",
+              "statement": "C^o, C^s, C^u"
+            }
+          ],
+          "tests": [
+            {
+              "name": "simple_spectrum",
+              "kind": "computation",
+              "statement": "for b₁ = 0, q = 0 and simple spectrum, one boundary critical point per eigenvalue"
+            },
+            {
+              "name": "multiplicity",
+              "kind": "computation",
+              "statement": "an eigenvalue of multiplicity m gives ℂP^{m−1}"
+            },
+            {
+              "name": "stable_name",
+              "kind": "characterisation",
+              "statement": "ṙ ≈ −λr, so λ > 0 is boundary-stable"
+            }
+          ]
+        },
+        {
+          "id": "9.2",
+          "kind": "definition",
+          "name": "trajectory moduli spaces",
+          "statement": "Trajectories of −(V^σ + q^σ) between critical points, moduli spaces M_z(𝔞, 𝔟), reducible parts, unparametrized and broken trajectories, boundary-obstructed pairs, relative gradings; dimension formulas cited.",
+          "hypotheses": [
+            "admissible perturbation"
+          ],
+          "locator": {
+            "source": "KMOS07",
+            "where": "§4.5, Definition 4.5 and Remark 4.5.1; LM18 §4.6"
+          },
+          "prerequisites": [
+            "target:9.1",
+            "roadmap:HeegaardFloer §2.4",
+            "roadmap:SeibergWittenTheory §1.2",
+            "roadmap:SpinGeometry §6.3"
+          ],
+          "api": [
+            {
+              "name": "trajectoryModuli",
+              "role": "definition",
+              "statement": "M_z(𝔞, 𝔟) and M̆_z(𝔞, 𝔟)"
+            },
+            {
+              "name": "IsBoundaryObstructed",
+              "role": "definition",
+              "statement": "boundary-stable to boundary-unstable"
+            },
+            {
+              "name": "brokenTrajectories",
+              "role": "definition",
+              "statement": "M̆⁺(𝔞, 𝔟)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "boundary_flow",
+              "kind": "computation",
+              "statement": "boundary trajectories run from larger to smaller eigenvalues"
+            },
+            {
+              "name": "no_irreducible",
+              "kind": "characterisation",
+              "statement": "no irreducible trajectory leaves a boundary-stable or reaches a boundary-unstable point"
+            },
+            {
+              "name": "free_translation",
+              "kind": "compatibility",
+              "statement": "translation acts freely on nonconstant trajectories"
+            },
+            {
+              "name": "psc_no_irreducibles",
+              "kind": "characterisation",
+              "statement": "for positive scalar curvature and q = 0 the Lichnerowicz formula excludes irreducible critical points"
+            }
+          ]
+        },
+        {
+          "id": "9.3",
+          "kind": "construction",
+          "name": "monopole Floer chain complexes",
+          "statement": "Č, Ĉ, C̄ with the 𝔽₂ differentials of KMOS07 Definition 4.12 and the integral Č of LM18 (54); integral signs of Ĉ, C̄ cited from KM07 Definition 22.1.3; Morse–Bott versions.",
+          "hypotheses": [
+            "admissible perturbation"
+          ],
+          "locator": {
+            "source": "KMOS07",
+            "where": "§4.7 and Definition 4.12; LM18 §4.7 (54); KM07 Definition 22.1.3; Lin18 Chapter 3 §2; KLMM26 §6.1"
+          },
+          "prerequisites": [
+            "target:9.2",
+            "roadmap:HeegaardFloer §2.2"
+          ],
+          "api": [
+            {
+              "name": "checkComplex",
+              "role": "definition",
+              "statement": "Č and ∂̌"
+            },
+            {
+              "name": "hatComplex",
+              "role": "definition",
+              "statement": "Ĉ and ∂̂"
+            },
+            {
+              "name": "barComplex",
+              "role": "definition",
+              "statement": "C̄ and ∂̄"
+            }
+          ],
+          "tests": [
+            {
+              "name": "no_irreducibles",
+              "kind": "degenerate",
+              "statement": "with C^o = 0 the complexes reduce to reducible data"
+            },
+            {
+              "name": "mod_two",
+              "kind": "compatibility",
+              "statement": "LM18's integral ∂̌ reduces mod 2 to KMOS07's"
+            },
+            {
+              "name": "finite_model",
+              "kind": "characterisation",
+              "statement": "for a finite-dimensional manifold with boundary the complexes compute absolute, relative and boundary homology"
+            }
+          ]
+        },
+        {
+          "id": "9.4",
+          "kind": "definition",
+          "name": "monopole Floer homology",
+          "statement": "ȞM, ĤM, H̄M as homologies, the maps i, j, p and the exact triangle, HM_red = im j; ∂² = 0 and invariance cited.",
+          "hypotheses": [
+            "admissible perturbation"
+          ],
+          "locator": {
+            "source": "KMOS07",
+            "where": "§4.7, Lemmas 4.10–4.11; LM18 §4.7 and Theorem 4.7.1"
+          },
+          "prerequisites": [
+            "target:9.3"
+          ],
+          "api": [
+            {
+              "name": "monopoleHomology",
+              "role": "definition",
+              "statement": "the three groups"
+            },
+            {
+              "name": "ijp",
+              "role": "definition",
+              "statement": "the chain maps i, j, p"
+            },
+            {
+              "name": "reducedHM",
+              "role": "definition",
+              "statement": "HM_red = im j"
+            }
+          ],
+          "tests": [
+            {
+              "name": "reduced_two_ways",
+              "kind": "compatibility",
+              "statement": "im j ≅ ȞM/im i"
+            },
+            {
+              "name": "S3",
+              "kind": "computation",
+              "statement": "HM_red(S³) = 0 from KMOS07 Proposition 3.1 (cited) by gradings"
+            },
+            {
+              "name": "bar_QHS",
+              "kind": "computation",
+              "statement": "H̄M of a rational homology sphere is F[U⁻¹, U]] (cited)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "10",
+      "title": "Seiberg–Witten Floer homotopy types",
+      "targets": [
+        {
+          "id": "10.1",
+          "kind": "definition",
+          "name": "equivariant Conley index",
+          "statement": "For a G-equivariant flow, isolated invariant sets, index pairs (N, L) and the pointed G-homotopy type of N/L; existence and invariance cited.",
+          "hypotheses": [
+            "G compact Lie group",
+            "M locally compact Hausdorff G-space",
+            "φ G-equivariant flow"
+          ],
+          "locator": {
+            "source": "Man03",
+            "where": "§5, Theorem 4 and Proposition 4"
+          },
+          "prerequisites": [
+            "mathlib:Flow",
+            "tauceti:Flow.exitTime"
+          ],
+          "api": [
+            {
+              "name": "IsIsolatedInvariant",
+              "role": "definition",
+              "statement": "S = Inv A ⊂ int A"
+            },
+            {
+              "name": "IsIndexPair",
+              "role": "definition",
+              "statement": "the three index-pair conditions"
+            },
+            {
+              "name": "conleyIndex",
+              "role": "definition",
+              "statement": "I_G(φ, S)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "empty",
+              "kind": "degenerate",
+              "statement": "I_G(φ, ∅) is a point"
+            },
+            {
+              "name": "linear",
+              "kind": "computation",
+              "statement": "a hyperbolic linear flow has index (V⁻)⁺"
+            },
+            {
+              "name": "fixed_points",
+              "kind": "compatibility",
+              "statement": "(N/L)^G = N^G/L^G is the index of the fixed-point flow"
+            }
+          ]
+        },
+        {
+          "id": "10.2",
+          "kind": "definition",
+          "name": "equivariant graded suspension categories",
+          "statement": "For G, representations 𝒱 = (V₁, …, V_r) and Q ⊂ ℚ^r containing ℤ^r, objects (X, q) with morphisms the colimits of G-homotopy classes after suspension, empty unless q − q′ ∈ ℤ^r; Manolescu's S¹ case and the Pin(2), S¹ × ℤ/p cases.",
+          "hypotheses": [
+            "G compact Lie group"
+          ],
+          "locator": {
+            "source": "Man03",
+            "where": "§6; Man16 §3.4; KPT26 §3"
+          },
+          "prerequisites": [
+            "roadmap:GeneralizedCohomology §2.4",
+            "roadmap:GeneralizedCohomology §5.1"
+          ],
+          "api": [
+            {
+              "name": "gradedSuspensionCategory",
+              "role": "definition",
+              "statement": "𝒞_G(𝒱, Q)"
+            },
+            {
+              "name": "desuspension",
+              "role": "operation",
+              "statement": "(X, q) as Σ^{−q}X"
+            }
+          ],
+          "tests": [
+            {
+              "name": "suspension_iso",
+              "kind": "compatibility",
+              "statement": "(V_i⁺ ∧ X, q + e_i) ≅ (X, q)"
+            },
+            {
+              "name": "rational_grading",
+              "kind": "non-example",
+              "statement": "(S⁰, 0, ½) and (S⁰, 0, 0) have no morphisms"
+            },
+            {
+              "name": "trivial_group",
+              "kind": "compatibility",
+              "statement": "for trivial G it is the Spanier–Whitehead category of finite complexes"
+            }
+          ]
+        },
+        {
+          "id": "10.3",
+          "kind": "construction",
+          "name": "Seiberg–Witten Floer homotopy type",
+          "statement": "SWF(Y, s) = (Σ^{−V^0_λ} I^µ_λ, 0, n(Y, s, g)) from the Conley index of the finite-dimensional approximation of the CSD flow on the Coulomb slice; Pin(2) and S¹ × ℤ/p versions; invariance cited.",
+          "hypotheses": [
+            "Y rational homology three-sphere",
+            "s Spinᶜ structure",
+            "g metric"
+          ],
+          "locator": {
+            "source": "Man03",
+            "where": "§§3–4, 6–7 and Theorem 1; LM18 §§3.4–3.5 and Theorem 3.5.1; Man16 §§3.2, 3.4; KPT26 §3 and Definition 5.1"
+          },
+          "prerequisites": [
+            "gap:rational-homology-spheres",
+            "target:8.3",
+            "target:8.4",
+            "gap:equivariant-conley-index",
+            "gap:equivariant-graded-suspension-categories",
+            "roadmap:SpinGeometry §6.3"
+          ],
+          "api": [
+            {
+              "name": "swfHomotopyType",
+              "role": "definition",
+              "statement": "SWF(Y, s)"
+            },
+            {
+              "name": "nInvariant",
+              "role": "definition",
+              "statement": "n(Y, s, g)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "fixed_points",
+              "kind": "characterisation",
+              "statement": "the circle-fixed part of I^µ_λ is the sphere of the fixed part of V^0_λ"
+            },
+            {
+              "name": "lambda_independence",
+              "kind": "compatibility",
+              "statement": "lowering λ leaves the desuspended object unchanged"
+            },
+            {
+              "name": "S3",
+              "kind": "computation",
+              "statement": "SWF(S³) = S⁰ (n = 0 cited)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "HeegaardFloer",
+      "sections": [
+        "§2.2",
+        "§2.4",
+        "§4.1",
+        "§4.6f",
+        "§5.2"
+      ],
+      "what": "determinant lines, trajectory path charts, almost complex structures, nonsqueezing, the strip complex"
+    },
+    {
+      "roadmap": "DGFloer",
+      "sections": [
+        "§6.0",
+        "§6.1",
+        "§6.2",
+        "§6.4",
+        "§6.5"
+      ],
+      "what": "Hamiltonian flows, periodic orbits and action, Liouville completions, hypersurfaces, almost existence and relative capacities"
+    },
+    {
+      "roadmap": "HamiltonianReduction",
+      "sections": [
+        "§R1a.1",
+        "§R1a.4"
+      ],
+      "what": "Hamiltonian paths and compactly supported flux"
+    },
+    {
+      "roadmap": "ConvexAnalysisAndDuality",
+      "sections": [
+        "§3.7"
+      ],
+      "what": "tangent and normal cones"
+    },
+    {
+      "roadmap": "GeneralizedCohomology",
+      "sections": [
+        "§2.4",
+        "§5.1",
+        "§5.7"
+      ],
+      "what": "the stable category, finite spectra, Borel cochains"
+    },
+    {
+      "roadmap": "CharacteristicClasses",
+      "sections": [
+        "§2.2",
+        "§2.3",
+        "§3.0"
+      ],
+      "what": "Euler classes, local indices and Euler numbers, the first Chern class"
+    },
+    {
+      "roadmap": "AlgebraicTopology",
+      "sections": [
+        "§2.1",
+        "§2.6",
+        "§6.4",
+        "§6.5"
+      ],
+      "what": "relative chains, local systems, Poincaré–Lefschetz duality, linking forms"
+    },
+    {
+      "roadmap": "ContactGeometry",
+      "sections": [
+        "§2.1",
+        "§4.1",
+        "§4.3",
+        "§5.3"
+      ],
+      "what": "Reeb fields, symplectization, Liouville collars, Legendrian submanifolds of one-jet spaces"
+    },
+    {
+      "roadmap": "CotangentLagrangian",
+      "sections": [
+        "§2.2",
+        "§4.7"
+      ],
+      "what": "exact Lagrangians and Weinstein neighbourhoods"
+    },
+    {
+      "roadmap": "DGAInfinity",
+      "sections": [
+        "§1.1"
+      ],
+      "what": "DG algebras"
+    },
+    {
+      "roadmap": "SymplecticFieldTheory",
+      "sections": [
+        "§0.3",
+        "§0.5"
+      ],
+      "what": "free supercommutative algebras and odd derivations"
+    },
+    {
+      "roadmap": "SmoothBundlesConnections",
+      "sections": [
+        "§B4.2",
+        "§B5.2",
+        "§B6.6"
+      ],
+      "what": "the gauge group, holonomy, lattice local systems"
+    },
+    {
+      "roadmap": "ClusterAlgebras",
+      "sections": [
+        "§1.1",
+        "§1.2"
+      ],
+      "what": "exchange matrices and seeds"
+    },
+    {
+      "roadmap": "WrappedFukayaCategoriesDictionary",
+      "sections": [
+        "§1.1",
+        "§3.1",
+        "§4.1",
+        "§6.2"
+      ],
+      "what": "finite-type Liouville manifolds, sectors, stops, Floer data; cited for branes (§6.1, §§5.1–5.3) and Floer complexes (§§6.2–6.5)"
+    },
+    {
+      "roadmap": "FukayaTheory",
+      "sections": [
+        "§2.1",
+        "§2.2"
+      ],
+      "what": "domains, gluing data and the Cauchy–Riemann section of compact Fukaya categories"
+    },
+    {
+      "roadmap": "HamiltonianFloerOperations",
+      "sections": [
+        "§2.2"
+      ],
+      "what": "perturbation data"
+    },
+    {
+      "roadmap": "PseudoholomorphicCurveAnalysis",
+      "sections": [
+        "§2.2"
+      ],
+      "what": "totally real boundary conditions"
+    },
+    {
+      "roadmap": "SpinGeometry",
+      "sections": [
+        "§3.1",
+        "§3.2",
+        "§3.3",
+        "§6.1",
+        "§6.3"
+      ],
+      "what": "Clifford bundles and modules, compatible connections, Dirac operators, Lichnerowicz formula"
+    },
+    {
+      "roadmap": "FourManifolds",
+      "sections": [
+        "§4.1"
+      ],
+      "what": "Spinᶜ structures on four-manifolds"
+    },
+    {
+      "roadmap": "SeibergWittenTheory",
+      "sections": [
+        "§1.2",
+        "§1.3",
+        "§1.4",
+        "§4.1",
+        "§4.3",
+        "§10.1"
+      ],
+      "what": "spinor bundles, Spinᶜ connections, curvature normalization, Sobolev completions, global Coulomb gauge, parametrized real blowup"
+    }
+  ],
+  "consumers": [],
+  "gaps": [
+    {
+      "slug": "relative-euler-number",
+      "title": "Relative Euler numbers over surfaces with boundary",
+      "neededBy": [
+        "4.3"
+      ],
+      "detail": "The Euler number of an oriented rank-two bundle over a compact surface relative to a nowhere-zero boundary section, and the relative first Chern number of a complex bundle with a boundary trivialization.",
+      "needs": "State the relative number, its homotopy invariance and its change under boundary twisting; it belongs beside the Euler classes of CharacteristicClasses §§2.2–2.3. SurfacesInFourManifolds §2.4 states only the normal-bundle case.",
+      "supplier": "SymplecticContactAndFloerTopologyDictionary",
+      "section": "§4.1"
+    },
+    {
+      "slug": "weighted-links-relative-classes",
+      "title": "Weighted links and relative second homology",
+      "neededBy": [
+        "4.3"
+      ],
+      "detail": "Weighted links and orbit sets, the affine space H₂(M, α, β) and its surface representatives.",
+      "needs": "State the relative classes, their affine structure and representatives; they belong with the orbit sets of a Floer theory of three-manifolds.",
+      "supplier": "SymplecticContactAndFloerTopologyDictionary",
+      "section": "§4.2"
+    },
+    {
+      "slug": "rational-homology-spheres",
+      "title": "Rational homology three-spheres",
+      "neededBy": [
+        "8.3",
+        "8.4",
+        "10.3"
+      ],
+      "detail": "Closed oriented connected three-manifolds with H₁(Y; ℚ) = 0, with torsion Chern classes and liftable circle-valued maps.",
+      "needs": "State the class and its first consequences; it belongs with AlgebraicTopology §§6.4–6.5.",
+      "supplier": "SymplecticContactAndFloerTopologyDictionary",
+      "section": "§8.1"
+    },
+    {
+      "slug": "equivariant-conley-index",
+      "title": "Equivariant Conley index",
+      "neededBy": [
+        "10.3"
+      ],
+      "detail": "Isolated invariant sets, index pairs and the pointed G-homotopy type N/L of a G-equivariant flow.",
+      "needs": "State the index and its elementary properties, citing existence and invariance; it belongs with the dynamics of flows.",
+      "supplier": "SymplecticContactAndFloerTopologyDictionary",
+      "section": "§10.1"
+    },
+    {
+      "slug": "equivariant-graded-suspension-categories",
+      "title": "Equivariant graded suspension categories",
+      "neededBy": [
+        "10.3"
+      ],
+      "detail": "Formal desuspensions of pointed G-spaces by rational combinations of representations, with morphisms as colimits of equivariant homotopy classes.",
+      "needs": "State the category and its Manolescu, Pin(2) and S¹ × ℤ/p instances; it belongs beside GeneralizedCohomology §2.4.",
+      "supplier": "SymplecticContactAndFloerTopologyDictionary",
+      "section": "§10.2"
+    }
+  ]
+}
