@@ -124,7 +124,7 @@ Route:
 
 **Checks.**
 
-- *Constants, and the orientation.* For x = const_1 and y = const_0 with val(⊤) = v, G_(x,y) is v on the triangle 0 < b < a ≤ 1 and 0 elsewhere, so 2∫ G_(x,y) = v = d(const_1, const_0)². The function that takes rel(x_a, y_b) for a < b instead is v on the unbounded region {a ≤ 1, b > 0, a < b} and is not integrable.
+- *Constants, and the orientation.* For x = const_1 and y = const_0 with val(⊤) = v > 0, G_(x,y) is v on the triangle 0 < b < a ≤ 1 and 0 elsewhere, so 2∫ G_(x,y) = v = d(const_1, const_0)². The function that takes rel(x_a, y_b) for a < b instead is v on the unbounded region {a ≤ 1, b > 0, a < b} and is not integrable.
 - *Exponential tails.* If τ_x(a) ≤ e^(C − abs(a)) for every a, then (b) gives d(x, x^A)² ≤ 2∫ (abs(a) − A)⁺·e^(C − abs(a)) da = 4·e^(C − A). For C = 7/10 and A = 13/10 the integral is 2·e^(−3/5) ≈ 1.0976.
 - *Measure algebra.* For the filtration of a square-integrable X (ContinuousRankLatticesAndFiltrations §1.4(b)), (b) is the layer-cake formula for E[((abs(X) − A)⁺)²].
 
@@ -365,7 +365,7 @@ Route:
 **Checks.**
 
 - *Monotonicity.* For f the identity, (d) says that x ≤ u and y ≤ v imply x ∗ y ≤ u ∗ v, which is ContinuousRankLatticesAndFiltrations §7.2(e).
-- *Joins must be preserved in (d).* On the subspaces of K² with normalised dimension, let f send every line to ℓ₁ and fix 0 and K². It is monotone and preserves val, but f(ℓ₂ ⊔ ℓ₃) = K² ≠ ℓ₁ = f(ℓ₂) ⊔ f(ℓ₃). For x = 1_(ℓ₂), y = 1_(ℓ₃) and u = v = 1_(ℓ₁) the hypotheses of (d) hold, but f((x ∗ y)_1) = f(K²) = K², while (u ∗ v)_1 = (2·1_(ℓ₁))_1 = ℓ₁.
+- *Joins must be preserved in (d).* On the subspaces of K² with normalised dimension, let f send every line to ℓ₁ and fix 0 and K². It is monotone and preserves val, but f(ℓ₂ ⊔ ℓ₃) = K² ≠ ℓ₁ = f(ℓ₂) ⊔ f(ℓ₃). For x = 1_(ℓ₂), y = 1_(ℓ₃) and u = v = 1_(ℓ₁) all the hypotheses of (d) other than the preservation of joins hold, with f(x_a) = u_a and f(y_a) = v_a for every a; but f((x ∗ y)_1) = f(K²) = K², while (u ∗ v)_1 = (2·1_(ℓ₁))_1 = ℓ₁.
 - *Each inclusion alone is not enough.* For val(⊤) > 0 and x = y = const_0, x ∗ y = const_0. The family const_1 satisfies the lower inclusion but not the upper one: its value at 1 is ⊤, while x_a ⊔ y_(1−a) = ⊥ for 0 < a < 1. The family const_(−1) satisfies the upper inclusion but not the lower one, at a = b = 0.
 - *Left-continuity is needed for leastness.* In the measure algebra of Lebesgue measure on [0, 1], let X be uniform, Y = −X, and z equal to x ∗ y except at 0, where z_0 = ⊥. For a + b = 0, x_a ⊓ y_b is the null class [X = a] = ⊥, so z satisfies the lower inclusion, but z_0 = ⊥ lies strictly below (x ∗ y)_0 = ⊤ (4.2, Checks). The family z is not left-continuous at 0.
 - *Measure algebra.* (a) says {X ≥ a} ∩ {Y ≥ b} ⊆ {X + Y ≥ a + b} ⊆ {X ≥ a} ∪ {Y ≥ b}.
@@ -426,7 +426,7 @@ Route:
 **Checks.**
 
 - *Mean and mixed moments.* deg = val is 1-Lipschitz (ContinuousRankLatticesAndFiltrationsPartIII §2.2(f)), so (a) makes m Lipschitz with constant val(⊤)^(1/2). For S ∈ L, deg = val(S ⊓ ·) is 1-Lipschitz too, and ID_deg(x) = M(1_S, x) (ContinuousRankLatticesAndFiltrations §8.1(b)).
-- *Agreement at ⊤ is needed in (b).* Let deg = 0 and deg′ = 1 on L ∖ {⊥}, with deg′(⊥) = 0, so deg ≤ deg′. For x = const_(−1), ID_deg(x) = 0 but ID_(deg′)(x) = −1.
+- *Agreement at ⊤ is needed in (b).* Let val(⊤) > 0, so that ⊤ ≠ ⊥. Let deg = 0 and deg′ = 1 on L ∖ {⊥}, with deg′(⊥) = 0, so deg ≤ deg′ and deg(⊤) = 0 ≠ 1 = deg′(⊤). For x = const_(−1), ID_deg(x) = 0 but ID_(deg′)(x) = −1, the integral of deg′(⊥) − deg′(⊤) = −1 over (−1, 0]. When ⊤ = ⊥, deg′ = deg = 0 and both sides are 0.
 - *Continuity needs finitely many values.* In the measure algebra of Lebesgue measure on [0, 1], let x be the filtration of the uniform variable X, whose value at a ∈ (0, 1] is the class of [a, 1]. Let deg_n be n at the classes x_a with 0 < a < 1/n and 0 elsewhere. Then deg_n → 0 pointwise, while ID_(deg_n)(x) = n·(1/n) = 1 for every n.
 
 (LSABC26, RealFiltration/Basic.lean, RealFiltration.integrable_sub_of_lipschitzWith; RealFiltration/Lovasz.lean: RealFiltration.IsFinite.integrable_sub, RealFiltration.IsFinite.lovasz_sum, RealFiltration.IsFinite.lovasz_add, RealFiltration.IsFinite.lovasz_mono and RealFiltration.IsFinite.continuous_lovasz; RealFiltration/Metric.lean, RealFiltration.continuous_mean. There additivity and comparison are stated for finite filtrations, and continuity in x for the mean only.)
