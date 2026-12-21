@@ -12,12 +12,11 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, with the few definitions
 they need. Section numbers refer to the README.
 
-Every headline theorem of the README is statable at the pins and is stated here:
+Every headline theorem of the README is statable at the pins; these are stated here:
 
 * the sorting inequality of exponent 2 (2.2, 2.3):
   `IsShiftLattice.shiftDist_inf_sq_add_shiftDist_sup_sq_le`,
-  `filtrationDist_inf_sq_add_filtrationDist_sup_sq_le`,
-  `filtrationDist_inf_sq_add_filtrationDist_sup_sq_eq`;
+  `filtrationDist_inf_sq_add_filtrationDist_sup_sq_le`;
 * dominated and monotone convergence (3.1–3.3):
   `tendsto_filtrationDist_of_ae_tendsto_of_ae_mem_Icc`,
   `IsShiftLattice.exists_isLUB_tendsto_shiftDist_of_monotone`,
@@ -46,6 +45,10 @@ Conventions of the formal statements:
   Lovász extension, a function of set functions on `Finset α`, is applied to a function `χ` on
   `Set α` through the coercion `Finset α → Set α`.
 
+Pythagoras for L² filtrations (2.3(b)), `d(x ⊓ y, x)² + d(x, x ⊔ y)² = d(x, y)²`, follows from
+`filtrationDist_inf_sq_add_filtrationDist_sup_sq_le` at three quadruples (README 2.1(b)), with
+`d(u, u) = 0`, the symmetry of `d` and the closure of L² filtrations under levelwise `⊓` and
+`⊔`, and is not restated.
 The extremal properties of convolution (4.3(b)), which the README draws from the meet-of-joins
 formula, follow from `supConv_eq_iInf_sup` and the definition of `supConv` in a few lines and are
 not restated. Targets other than the headlines are not restated here; README.md states them.
@@ -182,14 +185,6 @@ theorem filtrationDist_inf_sq_add_filtrationDist_sup_sq_le {L : Type*} [Complete
     (hy : IsSquareIntegrableFiltration val y) (hy' : IsSquareIntegrableFiltration val y') :
     filtrationDist val (x ⊓ y) (x' ⊓ y') ^ 2 + filtrationDist val (x ⊔ y) (x' ⊔ y') ^ 2 ≤
       filtrationDist val x x' ^ 2 + filtrationDist val y y' ^ 2 := by
-  sorry
-
-/-- README 2.3(b): Pythagoras for L² filtrations, `d(x ⊓ y, x)² + d(x, x ⊔ y)² = d(x, y)²`. -/
-theorem filtrationDist_inf_sq_add_filtrationDist_sup_sq_eq {L : Type*} [CompleteLattice L]
-    {val : L → ℝ} (hL : IsContinuousRankLattice val) {x y : ℝ → L}
-    (hx : IsSquareIntegrableFiltration val x) (hy : IsSquareIntegrableFiltration val y) :
-    filtrationDist val (x ⊓ y) x ^ 2 + filtrationDist val x (x ⊔ y) ^ 2 =
-      filtrationDist val x y ^ 2 := by
   sorry
 
 /-! ## Layer 3: Dominated and monotone convergence -/
