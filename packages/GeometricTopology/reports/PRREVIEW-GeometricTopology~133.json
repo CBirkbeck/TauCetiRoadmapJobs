@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~133",
+  "head": "27fc81633c03a4e2a8269e0a0a9dbc330ce4fccd",
+  "pr": 7634,
+  "folder": "GeometricTopology",
+  "date": "2026-12-21",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 45 changed lines since 1871f3a. Checked the new section 11.1a in full: its statements and route, computed on instances (triangle under a projection to a line, regular tetrahedron under two projections, moment-curve Vandermonde for d = 0, 1, 2, polynomial density); its four Checks; its Needs line against the pinned Tau Ceti files; duplication and ownership by object at the pins, on main and at the open heads. Seeded sample outside the changed text. Dependency check: 0 problems. Section check: 0 findings. Elaboration of Suggested.lean (unchanged): 40 sorry warnings, no errors. Rourke-Sanderson (uncertified) and Matousek Section 1.6 not readable; locators unverified. Findings: the route of the projection form fails on the section's own dimension-drop Check; the tetrahedron Check misdescribes its configuration.",
+  "text": "5370daceb398ad5b",
+  "supplier_gaps": "add"
+ }
+}
