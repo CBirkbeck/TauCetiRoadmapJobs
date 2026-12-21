@@ -254261,10 +254261,26 @@
    "reported": "2026-12-21",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41714#issuecomment-7922157673"
+  },
+  {
+   "kind": "misprint",
+   "source": "savage1998",
+   "locator": "Theorem 6.8.3, printed p. 274",
+   "says": "bitonic-sort depth as log₂(n)(log₂(n)−1)/2",
+   "should": "log₂(n)(log₂(n)+1)/2",
+   "affects": "a stated result",
+   "note": "At n=2 the printed value is 0, while one comparator has depth 1. The package uses Batcher's correct counts. [Author's Chapter 6](https://cs.brown.edu/people/jsavage/book/pdfs/ModelsOfComputation_Chapter6.pdf)",
+   "roadmap": "BooleanCircuitsAndBitArithmetic",
+   "job": "REV-PKG-BooleanCircuitsAndBitArithmetic",
+   "board_pr": 41747,
+   "head": "9712bba",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41747#issuecomment-7922997346"
   }
  ],
- "scanned_to": "2026-12-21T18:19:05Z",
- "updated": "2026-12-21T18:31:49Z",
+ "scanned_to": "2026-12-21T18:51:39Z",
+ "updated": "2026-12-21T18:59:31Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
