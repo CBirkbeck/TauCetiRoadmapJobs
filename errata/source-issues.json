@@ -253466,10 +253466,26 @@
    "reported": "2026-12-21",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40911#issuecomment-7904395451"
+  },
+  {
+   "kind": "misprint",
+   "source": "OAI26RHE",
+   "locator": "§3.6.11, printed p. 267",
+   "says": "multiplying the completed Dedekind zeta function by s−1 gives an entire reflection-invariant function",
+   "should": "multiplied by s(s−1), with analytic continuation at the poles",
+   "affects": "the proof",
+   "note": "For that entry, OAI26RHE lines 13614–13618 were checked against the printed page. Already at K=ℚ, the completion has residue −1 at 0; multiplying by s−1 leaves residue +1 there, whereas s(s−1) removes the pole. The design's §3.4 and repaired worked example already use the correct two-factor normalization, so this source slip creates no finding against the design",
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "job": "REV-DESIGN-PressureLawsAndTaggedPackets~2",
+   "board_pr": 40871,
+   "head": "03a14ea",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40871#issuecomment-7905327406"
   }
  ],
- "scanned_to": "2026-12-21T07:01:38Z",
- "updated": "2026-12-21T07:02:16Z",
+ "scanned_to": "2026-12-21T07:46:40Z",
+ "updated": "2026-12-21T07:47:25Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
