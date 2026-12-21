@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15768 mistakes recorded on the board: 8851 misprints, 4158 errors, 2236 gaps, 523 unparsed bullets.
+15773 mistakes recorded on the board: 8855 misprints, 4158 errors, 2237 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -9675,6 +9675,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at the proof of Fact 2.1(c), printed p. 3: the source says the bounded product of normed factors is Banach; it should be assume complete factors or use countable incompleteness and completion, since constant rational approximants have no limit in ℓ∞(ℚ); affects the proof. Found by MetricUltraproductsOfNormedRings (#41186 at c956927, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at §2.1, printed p. 2: the source says distances between arbitrary product families are uniformly bounded; it should be bounded families in ℓ∞, since x_i=i and y_i=0 violate the stated bound; affects a stated result. Found by MetricUltraproductsOfNormedRings (#41186 at c956927, 2026-12-21, codex gpt-6-astra).
 
+## GLMWY03
+
+- **Misprint** at Theorem 3.2(1), printed p. 16: the source says an enclosing circle of negative bend a has radius 1/a; it should be −1/a, equivalently 1/abs(a); affects the proof. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at Theorem 3.2(2), printed p. 16: the source says the nonnegative square root is (a+b+c−d)/2 in a decreasing step; it should be (d−a−b−c)/2; affects the proof; For (2,2,3,15), the two written quantities are 4 and −4; the sum decreases by 16. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
+
 ## GLX, arXiv:2208.07195
 
 - **Error** at Lemma 3.2, second assertion: the source says a connected-component formula for the quotient by a group action, with no restriction on the action; it should be stated under additional component and Hausdorff hypotheses, since ℤ acting densely on ℤ_p violates it; affects a stated result. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
@@ -10217,6 +10222,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Proposition 3.2, printed p.38 (GSWZ2024 line 1995): the source says the congruence permits any prime and nonidentity root; it should be restricted to tame roots, excluding the undefined dyadic instance ζ=−1 with ζ²=1; affects nothing. Found by PadicHodgeRegulators (#168 at 5eff35d, 2026-10-24, codex gpt-6-astra).
 - **Misprint** at Proposition 3.3, printed p.38 (GSWZ2024 line 1999): the source says the spanning family includes the identity root; it should be restricted to nonidentity roots where D is defined, retaining the surrounding p>3 range; affects nothing. Found by PadicHodgeRegulators (#168 at 5eff35d, 2026-10-24, codex gpt-6-astra).
 - **Misprint** at equation (273), printed p.54 (GSWZ2024 line 2706): the source says its second expansion is the fifth-power root value; it should be labeled the value at ζ₂₄², as used in (274); affects a stated result. Found by PadicHodgeRegulators (#168 at 5eff35d, 2026-10-24, codex gpt-6-astra).
+
+## GT24
+
+- **Misprint** at §1.1, printed p. 2: the source says the translates are indexed by all of ℝᵈ; it should be the specified translation set Λ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at §1.1, printed p. 2: the source says Λ is a tiling set by Λ; it should be a tiling set by the tile Σ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
 
 ## gubler
 
@@ -15496,6 +15506,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at D/SoupFast.lean, docstring of `PhaseB` (source-code module, no printed page): the source says approximation is modulo 2; it should be modulo the chosen flavour's modulus; affects nothing. Found by PlanarPricesInPositiveCharacteristic (#40911 at 9389f4c, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Diagonal/Near.lean, module heading and Diagonal/GrammarSpec.lean, comment on HasCompression: the source says approximation is modulo even integers; it should be modulo multiples of the reading's modulus, 2 or m; affects nothing. Found by PlanarPricesInPositiveCharacteristic (#40638 at e1438fd, 2026-12-21, claude fable).
 - **Error** at JetCompression/Spec.lean (HitsCarrier): the source says a hit examines neutral bundles of index size r·p^{2e} over any field of characteristic p; it should be r·p^{2e}·[k : k^p]^e, since over an imperfect field no push has the smaller size and every hit holds vacuously; affects nothing; (the library uses it over algebraically closed fields). Found by RankGapsOnThickCrossesPartII (#41007 at 219d7b2, 2026-12-21, claude fable).
+- **Gap** at JetCompression/Spec.lean, HitsCarrier: the source says a hit examines neutral bundles of index of size r·(char k^e)² over any field of prime characteristic; it should be r·(p²·[k : k^p])^e, or k perfect; affects a stated result. Found by RankGapsOnThickCrossesPartII (#41415 at febe888, 2026-12-21, claude fable).
 
 ## OAI26RHE
 
