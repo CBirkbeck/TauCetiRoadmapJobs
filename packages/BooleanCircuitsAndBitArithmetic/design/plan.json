@@ -2,7 +2,7 @@
   "roadmap": "BooleanCircuitsAndBitArithmetic",
   "title": "Boolean circuits and bit arithmetic",
   "parent": null,
-  "summary": "Circuits over an arbitrary basis with size and depth, derivations, composition and change of basis; truth-table and counting bounds; gate equations, their clauses and pairwise form; codes of integers on words; circuits with explicit counts for addition, comparison, two's complement, multiplication, division, lookup and encodings; comparator networks as circuits, the bitonic networks, stable sorting, batched lookup and memory traces.",
+  "summary": "Written for NoPatchRuleByDiagonalization, ArithmeticTensorProductFormula and ActivationOfProjectedProducts, toward results stated conditionally on named inputs: on zeros, rank and order of vanishing of elliptic curves over ℚ and on finiteness of Tate–Shafarevich groups (TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions, RankAndOrderOfVanishingForRationalEllipticCurves, TorsorPointsAndPairingIncrementsForTateShafarevichClasses) and, through the first alone, those of DivisorClassesOnSurfacesOverFiniteFields. Circuits over an arbitrary basis with size and depth, derivations, composition and change of basis; truth-table and counting bounds; gate equations, their clauses and pairwise form; codes of integers on words; circuits with explicit counts for addition, comparison, two's complement, multiplication, division, lookup and encodings; comparator networks as circuits, the bitonic networks, stable sorting, batched lookup and memory traces.",
   "baseline": {
     "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
     "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -894,6 +894,11 @@
               "name": "n = 1, 2",
               "kind": "computation",
               "statement": "2 gates depth 1; 7 gates depth 3"
+            },
+            {
+              "name": "n = 4",
+              "kind": "computation",
+              "statement": "the ripple adder has exactly 17 = 5·4 − 3 gates; its last carry has depth 7 = 2·4 − 1"
             }
           ]
         },
@@ -914,7 +919,13 @@
             "mathlib:BitVec.ult_iff_lt"
           ],
           "api": [],
-          "tests": []
+          "tests": [
+            {
+              "name": "n = 4",
+              "kind": "computation",
+              "statement": "the subtractor of the route has exactly 17 = 5·4 − 3 gates; its last borrow has depth 7"
+            }
+          ]
         },
         {
           "id": "5.3",
@@ -941,6 +952,11 @@
               "name": "n = 1",
               "kind": "computation",
               "statement": "¬x₀ ∧ y₀, one gate"
+            },
+            {
+              "name": "n = 4",
+              "kind": "computation",
+              "statement": "the borrow chain has exactly 13 = 4·4 − 3 gates and depth 7, for [x < y] and [x ≤ y]"
             }
           ]
         },
@@ -965,6 +981,11 @@
               "name": "n = 3",
               "kind": "computation",
               "statement": "5 gates, depth 3"
+            },
+            {
+              "name": "n = 4",
+              "kind": "computation",
+              "statement": "7 = 2·4 − 1 gates, depth 3 = 1 + ⌈log₂ 4⌉"
             }
           ]
         },
@@ -1118,6 +1139,11 @@
               "name": "division by zero",
               "kind": "compatibility",
               "statement": "n = 2, x = 2, d = 0: restoring gives (3, 2), Lean core (0, 2)"
+            },
+            {
+              "name": "n = 2, 3, 4",
+              "kind": "computation",
+              "statement": "each restoring step has 5(n + 1) − 3 + 1 + 3n = 8n + 3 gates; the restoring circuit has exactly 38, 81, 140 gates"
             }
           ]
         },
@@ -1175,6 +1201,11 @@
               "name": "n = w = 1",
               "kind": "computation",
               "statement": "one selector: 3 gates, depth 2"
+            },
+            {
+              "name": "n = 2, 3, w = 1",
+              "kind": "computation",
+              "statement": "3 and 7 selectors: 9 and 21 gates, depth 4 and 6"
             }
           ]
         },
@@ -1302,6 +1333,11 @@
               "name": "b = 0",
               "kind": "degenerate",
               "statement": "no rational has 1 ≤ r < 1 and the bound would be −6a − 3: b ≥ 1 is needed"
+            },
+            {
+              "name": "(a, b) ≤ (2, 2)",
+              "kind": "computation",
+              "statement": "(a, b) = (1, 1), (1, 2), (2, 1), (2, 2): order bound 15, 63, 21, 81 gates, the exact size of the route's circuit; 3, 7, 7, 15 rationals coded, ordered correctly on every pair of codes"
             }
           ]
         }
@@ -1332,6 +1368,11 @@
               "name": "one bit",
               "kind": "non-example",
               "statement": "w = 1: 5 gates, against (u ∧ v, u ∨ v) with 2"
+            },
+            {
+              "name": "w ≤ 5",
+              "kind": "computation",
+              "statement": "numeral order, w = 1, …, 5: exactly 5, 13, 21, 29, 37 gates, depth 3, 5, 7, 9, 11"
             }
           ]
         },
@@ -1487,7 +1528,7 @@
             {
               "name": "Batcher's numbers",
               "kind": "computation",
-              "statement": "h = 2: 5 and 6 comparators; h = 10: 24,063 and 28,160, both 55 levels"
+              "statement": "h = 2, 3, 4: odd–even 5, 19, 63 and bitonic 6, 24, 80 comparators, both of depth 3, 6, 10; h = 10: 24,063 and 28,160, both 55 levels"
             }
           ]
         }

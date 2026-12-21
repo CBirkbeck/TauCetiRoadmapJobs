@@ -1,6 +1,20 @@
 # Roadmap: Boolean circuits and bit arithmetic
 
-**Summary.** This roadmap is the library's home for Boolean circuits and for the arithmetic of
+**Summary.** The results this roadmap ultimately serves, each stated conditionally on named inputs,
+are the statements on zeros of the L-functions of elliptic curves over ℚ, on their rank and order of
+vanishing, and on the finiteness of Tate–Shafarevich groups
+(TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions,
+RankAndOrderOfVanishingForRationalEllipticCurves and
+TorsorPointsAndPairingIncrementsForTateShafarevichClasses), and those of
+DivisorClassesOnSurfacesOverFiniteFields: line-bundle classes span the Frobenius-fixed part of
+ℓ-adic H²(1) of a smooth projective scheme of dimension at most 2 over a finite field, and an
+abelian variety over a global function field has finite Tate–Shafarevich group and satisfies the
+rank and leading-coefficient formula. They are reached through NoPatchRuleByDiagonalization,
+ArithmeticTensorProductFormula and ActivationOfProjectedProducts, which take circuits, sorting and
+lookup on binary words from here; those of DivisorClassesOnSurfacesOverFiniteFields are reached
+through NoPatchRuleByDiagonalization alone.
+
+In its own right this roadmap is the library's home for Boolean circuits and for the arithmetic of
 fixed-width binary words with explicit gate counts. A circuit over a basis Ω of Boolean functions
 has gates in a fixed order, each applying a function of Ω to inputs, constants and earlier gates,
 and several outputs; its size is the number of gates and its depth the longest chain of gates
@@ -638,6 +652,8 @@ Route: the ripple adder; correctness is `BitVec.add_eq_adc` with `BitVec.carry`.
 
 - For n = 1 the adder is x₀ ⊕ y₀ and x₀ ∧ y₀: 2 = 5·1 − 3 gates, depth 1. For n = 2 it has 7 gates
   and depth 3.
+- For n = 4 the ripple adder has exactly 2 + 3·5 = 17 = 5·4 − 3 gates, and its top output, the last
+  carry, has depth 7 = 2·4 − 1.
 
 ### 5.2 Subtraction with borrow
 
@@ -648,6 +664,11 @@ B_max(4,w); HeckeWeil/Flats/Wire/Nat.lean, ALU.sub_cost, the borrow [x < y + c] 
 x − (y + c) truncated at 0, for x, y < 2^n, with 16n binary gates.)
 
 *Needs:* §5.1; Lean core `BitVec.getLsbD_sub`, `BitVec.ult_eq_not_carry`, `BitVec.ult_iff_lt`.
+
+**Checks.**
+
+- For n = 4 the subtractor of the route has exactly 17 = 5·4 − 3 gates, and its last borrow
+  [num x < num y] has depth 7 = 2·4 − 1.
 
 ### 5.3 Comparison
 
@@ -661,6 +682,8 @@ beyond those that give x and y.)
 **Checks.**
 
 - For n = 1, [x < y] is the single gate ¬x₀ ∧ y₀.
+- For n = 4 the borrow chain has exactly 1 + 4·3 = 13 = 4·4 − 3 gates and depth 7 = 2·4 − 1, for
+  [x < y] and for [x ≤ y] alike.
 
 ### 5.4 Equality
 
@@ -672,6 +695,7 @@ For n ≥ 1, (x, y) ↦ [x = y] has a circuit with at most 2n − 1 gates and de
 **Checks.**
 
 - For n = 3: 5 gates and depth 3 = 1 + ⌈log₂ 3⌉.
+- For n = 4: 7 = 2·4 − 1 gates and depth 3 = 1 + ⌈log₂ 4⌉.
 
 ### 5.5 Two's complement
 
@@ -722,8 +746,9 @@ of its two bits has the circuit of 2.1; juxtapose them (1.4).
 
 ### Examples
 
-Adders for n = 1 and 2 (5.1); the one-gate comparison (5.3); equality for n = 3 (5.4); negation and
-an overflowing sum for w = 3 (5.5).
+Adders for n = 1, 2 and 4 (5.1); the subtractor for n = 4 (5.2); the one-gate comparison and the
+four-bit borrow chain (5.3); equality for n = 3 and 4 (5.4); negation and an overflowing sum for
+w = 3 (5.5).
 
 ### Dependencies
 
@@ -776,6 +801,9 @@ for d ≠ 0 is `BitVec.udiv_eq_divRec` and `BitVec.umod_eq_divRec`. The second c
 
 - For n = 2, x = (0, 1) (num 2) and d = 0 the restoring circuit outputs q = (1, 1) (num 3) and
   ρ = x, while Lean core's convention gives q = 0: the two maps differ exactly on d = 0.
+- Each restoring step is a subtraction with borrow on n + 1 bits, 5(n + 1) − 3 gates, one negation
+  giving the quotient bit and n selectors, 3n gates: 8n + 3 gates. So the restoring circuit has
+  exactly 8n² + 3n = 38, 81 and 140 gates for n = 2, 3 and 4.
 
 ### 6.3 Low bits of a product
 
@@ -794,8 +822,8 @@ bits, in 3n² steps over B_max(4,w).)
 
 ### Examples
 
-The products for n ≤ 4 (6.1); division by zero under the two conventions (6.2); an overflowing
-signed product (6.3).
+The products for n ≤ 4 (6.1); division by zero under the two conventions and the restoring circuits
+for n = 2, 3 and 4 (6.2); an overflowing signed product (6.3).
 
 ### Dependencies
 
@@ -816,6 +844,7 @@ has a circuit with at most 3w(2^n − 1) gates and depth at most 2n: a tree of s
 **Checks.**
 
 - For n = 1 and w = 1 it is one selector, 3 gates and depth 2.
+- For n = 2 and 3 and w = 1 the tree has 3 and 7 selectors: 9 and 21 gates, depth 4 and 6.
 
 ### 7.2 Encodings and validity tests
 
@@ -897,11 +926,15 @@ of the code.)
   makes the code injective.
 - For b = 0 no rational has 1 ≤ r < 1, and the bound for the order would read −6a − 3, below
   zero: the hypothesis b ≥ 1 is needed, as it is for the length of the second factor in 6.1.
+- For (a, b) = (1, 1), (1, 2), (2, 1) and (2, 2), so W = 3, 4, 4 and 5, the bound for the order is
+  15, 63, 21 and 81 gates, the exact size of the circuit of the route. The sets coded have 3, 7, 7
+  and 15 elements, and on every pair of their codes the output is the order of the two rationals.
 
 ### Examples
 
-The one-selector lookup (7.1); the tests for N = 5 and for n = 0 (7.2); fixed point with
-a = b = 1 and the two codes of one half (7.4).
+The one-selector lookup and the trees for n = 2 and 3 (7.1); the tests for N = 5 and for n = 0
+(7.2); fixed point with a = b = 1, the two codes of one half, and the order of rationals for
+1 ≤ a, b ≤ 2 (7.4).
 
 ### Dependencies
 
@@ -929,6 +962,8 @@ v_i ⊕ (a ∧ (u_i ⊕ v_i)) for the maximum.
 
 - For w = 1 and the numeral order the bound is 5 gates, while (u ∧ v, u ∨ v) has 2: the general
   construction is not optimal on one bit.
+- For the numeral order and w = 1, …, 5 the circuit of the route has exactly 8w − 3 = 5, 13, 21,
+  29 and 37 gates and depth 2w + 1 = 3, 5, 7, 9 and 11.
 
 ### 8.2 Networks realised as circuits
 
@@ -1038,14 +1073,16 @@ both with depth at most h(h + 1)(max(e, 1) + 2)/2, which is h(h + 1)(e + 2)/2 fo
 
 **Checks.**
 
-- For h = 2 the two networks have 5 and 6 comparators; for h = 10 they have 24,063 and 28,160
-  comparators, both in 55 levels, as Batcher states.
+- For h = 2, 3 and 4 the odd–even network has 5, 19 and 63 comparators and the bitonic one 6, 24
+  and 80, both of depth 3, 6 and 10; for h = 10 they have 24,063 and 28,160 comparators, both in
+  55 levels, as Batcher states.
 
 ### Examples
 
-Compare–exchange on one bit (8.1); an exact count and a self-comparator (8.2); the merge on four
-wires (8.3); the bitonic network for h ≤ 4
-and its partner coordinates (8.4); Batcher's counts at 1024 inputs (8.5).
+Compare–exchange on one bit and for w ≤ 5 (8.1); an exact count and a self-comparator (8.2); the
+merge on four wires (8.3); the bitonic network for h ≤ 4
+and its partner coordinates (8.4); the two networks for h = 2, 3, 4 and Batcher's counts at 1024
+inputs (8.5).
 
 ### Dependencies
 
