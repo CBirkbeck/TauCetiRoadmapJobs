@@ -1,0 +1,43 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-VirtualPropertiesOfThreeManifoldGroups~5",
+  "head": "e57a7f9ba93b776216c8d1216dcd304c7845f6f4",
+  "pr": 7251,
+  "folder": "VirtualPropertiesOfThreeManifoldGroups",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 52 changed lines since 8b5cc7e. Checked: the previous finding R01 (properness step of 7.1) and small corrections C01-C04, all repaired; the changed passages of 0.2, 0.3, 0.6, 2.4, 7.1 and the Scope section, with the seeded sample where it falls in them (0.2, 0.6, 7.1); MMP Appendix A (Theorem A.10, Corollary A.11, Remark 4.5) and DK18 section 12.2 read at their locators; CoarseGeometryOfGroupsDictionary 6.2 on main and RelativelyHyperbolicGroupsAndDehnFilling 12.1 and 12.3 at its open head read in full; the worker's automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 14 sorry warnings only; pull request text agrees with the head. Deferred D02 and D03 stand. Two small corrections (MMP locator should be Corollary A.11; DK18 locator states finite generation of lattices without proof) and one format note.",
+  "deferred": [
+   {
+    "id": "D02",
+    "severity": "P2",
+    "title": "\"Geometrically finite equals relatively quasiconvex\" (§2.2) is already needed, and proved inside a route, by SurfaceSubgroupsOfHyperbolicThreeManifolds §11.7, which this roadmap depends on",
+    "where": "GeometricallyFiniteKleinianGroups §5.4 states geometrically finite ⇔ relatively quasiconvex; SurfaceSubgroupsOfHyperbolicThreeManifolds §11.7 cites it",
+    "raised": "PRREVIEW-VirtualPropertiesOfThreeManifoldGroups~2"
+   },
+   {
+    "id": "D03",
+    "severity": "",
+    "title": "C02: `TauCetiRoadmap/VirtualPropertiesOfThreeManifoldGroups/metadata.toml` should read `topic = \"math.GT\"` followed by `core = true`, as GeometricTopology and GraphManifolds do on main.",
+    "where": "`core = true` in metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-VirtualPropertiesOfThreeManifoldGroups~3"
+   }
+  ],
+  "text": "f52d6debd0de47f5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e57a7f9ba93b776216c8d1216dcd304c7845f6f4",
+   "head": "45f8ed513861c6d2dd55c91f520b9f5009409d41",
+   "findings": 2,
+   "lines": 8,
+   "folders": [
+    "VirtualPropertiesOfThreeManifoldGroups"
+   ],
+   "corrections": true
+  }
+ }
+}
