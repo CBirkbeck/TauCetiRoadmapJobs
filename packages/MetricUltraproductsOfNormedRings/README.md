@@ -1,6 +1,17 @@
 # Roadmap: metric ultraproducts of normed rings
 
-**Summary.** Let `(E_i)_{i∈I}` be seminormed abelian groups indexed by an arbitrary set and `F` a
+**Summary.** This roadmap is general mathematics written for two programmes, whose end goals their
+roadmaps state given the inputs they name. Its metric ultrapowers serve
+ResolutionInPositiveCharacteristic and through it DivisorClassesOnSurfacesOverFiniteFields: the
+Tate conjecture for divisors on smooth projective schemes of dimension at most `2` over finite
+fields, and finiteness of Ш with the rank and leading-coefficient formula for abelian varieties over
+global function fields; its compactness of norm profiles serves PressureLawsAndTaggedPackets and
+through it the statements on zeros, rank and Ш of
+TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions,
+RankAndOrderOfVanishingForRationalEllipticCurves and
+TorsorPointsAndPairingIncrementsForTateShafarevichClasses.
+
+Let `(E_i)_{i∈I}` be seminormed abelian groups indexed by an arbitrary set and `F` a
 proper filter on `I`. The bounded families `x = (x_i)`, taken modulo those with `‖x_i‖ → 0` along
 `F`, form a normed group `∏_F E_i`, the reduced product. Along an ultrafilter `U` it is the metric
 ultraproduct of Banach space theory and continuous model theory; along the cofinite filter on `ℕ`
@@ -33,6 +44,8 @@ rings, their `c₀` ideals, normed quotient rings and spherically complete space
 treats the C*-algebra sequence algebras, the C*-cases along `ℕ`. DerivedDeRhamCohomology and
 PadicDifferentialEquationsAndRigidCohomology supply p-bases and valuation p-bases, which the last
 layer carries to ultraproducts.
+
+## How to read the build
 
 Layer 1 builds the reduced product, its representatives, completeness and induced maps. Layer 2
 adds rings, modules, algebras, bounded maps, the properties that pass along every filter, and
@@ -76,7 +89,13 @@ complete extensions, polynomial norms and p-bases.
   §1.7); `U` is *countably complete* if `CountableInterFilter U`. Witnesses: the cofinite filter on
   `ℕ` and Mathlib's `Filter.hyperfilter ℕ` are countably incomplete with `n = id`; no principal
   filter `𝓟 S` with `S ≠ ∅` is, because at a point of `S` the value `n(i)` would have to exceed
-  every integer; every principal ultrafilter is countably complete.
+  every integer; every principal ultrafilter is countably complete. Every ultrafilter on a
+  countable set that is not principal is countably incomplete
+  (LengthSpacesAndPointedLimitsDictionary §1.7), for instance every ultrafilter on `ℕ` that is not
+  principal: such an ultrafilter is finer
+  than the cofinite filter (Mathlib `Ultrafilter.le_cofinite_or_eq_pure`), and an injective
+  `n : I → ℕ` (`exists_injective_nat`) tends to infinity along the cofinite filter
+  (`Function.Injective.tendsto_cofinite`, `Nat.cofinite_eq_atTop`).
 - **Uniform families.** A family of maps `t_i : E_i → E′_i` is *uniform on bounded sets* if for
   every `R ≥ 0` its restrictions to the closed `R`-balls are bounded and equicontinuous with one
   bound and one modulus for all `i` (§1.5). Terms built from the ring, module and algebra
@@ -114,7 +133,11 @@ complete extensions, polynomial norms and p-bases.
   to a member of `U` (§1.3). The pinned libraries put no field structure on the quotient ring,
   its being a field being the theorem of §3.4; where Tau Ceti's p-basis predicate
   `TauCeti.IsPBasis` needs one (§6.5(c)), the statement asserts `IsField` and takes the field
-  structure of Mathlib's `IsField.toField`. The other sections are specified here only.
+  structure of Mathlib's `IsField.toField`. The compactness theorem of §4.3 has no formal
+  statement: it quantifies over classes of structures and their ultraproducts, and the pins have
+  neither the reduced product of a family of seminormed algebras over a seminormed ring of scalars,
+  which Mathlib's `lp` does not cover, with the operators it induces, nor the words of Layer 4. The
+  other sections are specified here only.
 - **Sources.** HEI80 is Heinrich, DAW07 Daws, GLG22 García-Lirola–Grelier, MIH26 Mihara, HL22
   Hils–Ludwig, FHS10 Farah–Hart–Sherman and BBHU08 Ben Yaacov–Berenstein–Henson–Usvyatsov, with
   the numbering of the versions named under References. They treat Banach spaces, Banach
@@ -140,7 +163,9 @@ nonarchimedean Banach spaces). Route: subadditivity is `limsup_add_le` for bound
 the Lipschitz bound follows from subadditivity and `p_F ≤ ‖·‖_∞`, and a Lipschitz function has a
 closed zero set. For normed factors `ℓ∞(E)` is Mathlib's `lp E ∞`, the null families form its
 subgroup `nullAddSubgroup E F`, and their closedness is Tau Ceti's `lp.isClosed_setOf_tendsto_norm`,
-which holds along every filter.
+which holds along every filter. The name lives in this roadmap's namespace: Mathlib's root namespace
+has a declaration of the same name for another object, the subgroup of the elements of norm `0` of
+one seminormed group.
 OAI26lib defines the limsup seminorm along every filter on the bounded families of ultrametric
 power-multiplicative algebras over a normed field, in
 NumberTheory/RankCircuits/Virtual/Profiles.lean (Bundle.yard).
@@ -154,7 +179,8 @@ The API:
 - Along the improper filter `⊥` every family is null; this is why `F` is assumed proper.
 
 *Needs:* Mathlib `SeminormedAddCommGroup`, `AddSubgroup`, `AddGroupSeminorm`, `Filter.limsup`,
-`limsup_add_le`, `Filter.limsup_le_limsup_of_le`, `Filter.eventually_lt_of_limsup_lt`, `lp`; Tau
+`limsup_add_le`, `Filter.limsup_le_limsup`, `Filter.limsup_le_limsup_of_le`,
+`Filter.eventually_lt_of_limsup_lt`, `lp`; Tau
 Ceti `lp.isClosed_setOf_tendsto_norm`.
 
 **Checks.**
@@ -206,7 +232,10 @@ Prove (GLG22, §2.1, p. 2, for metric ultraproducts):
   `ε` bounded for `F`-most `i`.
 - *Families bounded on a member of `F`.* If `sup_{i∈S} ‖x_i‖ < ∞` for some `S ∈ F`, then every
   bounded family that agrees with `x` on a member of `F` has the same class; write `[x]` for it.
-  This class does not depend on `S` nor on the values off `S`, and it is additive in `x`.
+  This class does not depend on `S` nor on the values off `S`, and it is additive in `x`. So
+  `∏_F E_i` is also the quotient of the group of families bounded on a member of `F` by those whose
+  norms tend to `0` along `F`: every class is such an `[x]`, and `[x] = [y]` exactly when
+  `‖x_i − y_i‖ → 0` along `F`, since `‖[x] − [y]‖ = limsup_F ‖x_i − y_i‖` (§1.2).
 - *Near representatives.* If `x` represents `ξ` and `‖ξ − ξ′‖ < ε`, then `ξ′` has a representative
   `x′` with `‖x_i − x′_i‖ < ε` at every index.
 - *Restriction to a member.* Let `S ∈ F` and let `F_S` be the filter on `S` of the sets `S ∩ A`,
@@ -248,7 +277,8 @@ ultrafilter. OAI26lib proves the case of complete seminormed commutative rings w
 every index, along any ultrafilter, in Analysis/Nonarchimedean/Ultraproduct/Completeness.lean (the
 instance CompleteSpace of Ultraproduct).
 
-*Needs:* §§1.2 and 1.3; Mathlib `Metric.complete_of_convergent_controlled_sequences`.
+*Needs:* §§1.2 and 1.3, and §1.6 for a Check; Mathlib
+`Metric.complete_of_convergent_controlled_sequences`.
 
 **Checks.**
 
@@ -285,7 +315,7 @@ one `L` gives `‖t_i(y) − t_i(y′)‖ ≤ L‖y − y′‖` for all `i` on 
   Lipschitz on bounded sets, so terms built from them and from induced maps are computed
   coordinatewise.
 
-*Needs:* §§1.2 and 1.3; Mathlib `Filter.limsup_max`.
+*Needs:* §§1.1, 1.2 and 1.3; Mathlib `Filter.limsup_max`.
 
 **Checks.**
 
@@ -355,7 +385,8 @@ Prove:
 
 1.1 uses Mathlib's filters, `limsup` and group seminorms, and Tau Ceti's closedness of the null
 families in `lp E ∞`. 1.2 uses 1.1 and Mathlib's quotient norms. 1.3 uses 1.1 and 1.2. 1.4 uses
-1.2, 1.3 and Mathlib's criterion by controlled sequences. 1.5 uses 1.2 and 1.3. 1.6 uses 1.2, 1.3,
+1.2, 1.3, Mathlib's criterion by controlled sequences and, for a Check, 1.6. 1.5 uses 1.1, 1.2
+and 1.3. 1.6 uses 1.2, 1.3,
 Mathlib's `lp` and separation quotient, and Tau Ceti's `c₀` ideal.
 
 ## Layer 2: Rings, modules, algebras and bounded maps
@@ -653,8 +684,8 @@ OAI26lib proves these statements along ultrafilters for seminormed commutative r
 Represents.iff_tendsto_zero, Represents.eventually_norm_lt, Represents.eventually_ne_zero;
 exists_norm_eq and the instance AllRadii of Ultraproduct for exact norms).
 
-*Needs:* §§1.2 and 1.3; Mathlib `Ultrafilter`, `IsCompact.ultrafilter_le_nhds`,
-`Filter.Tendsto.limsup_eq`.
+*Needs:* §§1.2 and 1.3, and §1.6 for a Check; Mathlib `Ultrafilter`,
+`IsCompact.ultrafilter_le_nhds`, `Filter.Tendsto.limsup_eq`.
 
 **Checks.**
 
@@ -685,7 +716,7 @@ the map induced into `∏_U ℝ` followed by `[r] ↦ lim_U r_i`, which is an is
   Analysis/Nonarchimedean/Ultraproduct/Basic.lean (the instance NormMulClass of Ultraproduct).
 - *The parallelogram law* `‖x + y‖² + ‖x − y‖² = 2‖x‖² + 2‖y‖²` passes.
 
-*Needs:* §§1.5 and 3.1; Mathlib `NormMulClass`.
+*Needs:* §§1.5 and 3.1, and §2.5 for a Check; Mathlib `NormMulClass`.
 
 **Checks.**
 
@@ -705,7 +736,8 @@ normed `𝕜`-space of §2.2; by polarisation its inner product is the limit of 
 GLG22 uses the case of the finite-dimensional spaces `ℓ_2^(n_i)` along a countably incomplete
 ultrafilter (proof of Proposition 6.2, p. 12).
 
-*Needs:* §§1.4, 2.2 and 3.2; Mathlib `RCLike`, `InnerProductSpace`, `InnerProductSpace.ofNorm`.
+*Needs:* §§1.4, 2.2 and 3.2, and §§2.4 and 2.5 for Checks; Mathlib `RCLike`, `InnerProductSpace`,
+`InnerProductSpace.ofNorm`.
 
 **Checks.**
 
@@ -741,7 +773,7 @@ OAI26lib proves the clause on normed fields along ultrafilters, with the inverse
 Analysis/Nonarchimedean/Ultraproduct/Basic.lean (isField, the instance NormedField of
 Ultraproduct, Represents.inv).
 
-*Needs:* §§2.4, 2.5, 2.6, 3.1 and 3.2; Mathlib `NormedDivisionRing`, `NormedField`, `CharP`,
+*Needs:* §§1.3, 2.4, 2.5, 2.6, 3.1 and 3.2; Mathlib `NormedDivisionRing`, `NormedField`, `CharP`,
 `MulRingSeminorm`.
 
 **Checks.**
@@ -806,8 +838,8 @@ carries no ring structure for dependent families). Prove:
 - If `U` is countably complete, `R*_fin = R*`, and `R*_inf = 0` for normed factors (§3.5; HL22,
   Lemma 3.7(1), p. 12).
 
-*Needs:* §§2.1, 3.1, 3.4 and 3.5; Mathlib `Filter.Germ`, `RingCon`, `ValuationSubring`,
-`IsLocalRing.ResidueField`.
+*Needs:* §§1.3, 2.1, 3.1, 3.4 and 3.5; ArcTopologyAndDescent §3.6 for a Check; Mathlib
+`Filter.Germ`, `RingCon`, `ValuationSubring`, `IsLocalRing.ResidueField`.
 
 **Checks.**
 
@@ -816,6 +848,13 @@ carries no ring structure for dependent families). Prove:
   its infinitesimals, and the residue map to `∏_U ℝ ≅ ℝ` is `ArchimedeanClass.stdPart`.
 - Along an ultrafilter on `ℕ` that is not principal, the class of `(i)_i` lies in `R* ∖ R*_fin`
   and its inverse, the class of `(1/i)_i`, lies in `R*_inf`.
+- *The finite part coarsens properly.* Let `R_i = ℂ_p` and `U` be an ultrafilter on `ℕ` that is not
+  principal. The algebraic ultraproduct `O*` of the valuation rings `𝒪_(ℂ_p)` is a valuation ring of
+  the field `R*` contained in `R*_fin`. The class of `1/p` lies in `R*_fin` but not in `O*`. The
+  class `b` of `(p^i)_i` lies in `R*_inf`, and the valuation of `O*` has `v(b) > n·v(p) > 0` for
+  every `n ≥ 1` (ArcTopologyAndDescent §3.6, Checks), so `O*` has rank greater than one, while every
+  factor has rank one. So `R*_fin` is a proper coarsening of `O*`, and `b` maps to `0` in
+  `∏_U ℂ_p`, where every norm is a real number.
 
 ### 3.7 Ultralimits of pointed spaces
 
@@ -850,9 +889,10 @@ the primes; the hyperreals as the algebraic ultrapower of `ℝ`; `ℚ` with the 
 
 ### Dependencies
 
-3.1 uses 1.2 and 1.3. 3.2 uses 1.5 and 3.1. 3.3 uses 1.4, 2.2 and 3.2. 3.4 uses 2.4, 2.5, 2.6,
-3.1 and 3.2. 3.5 uses 1.3 and 3.1. 3.6 uses 2.1, 3.1, 3.4 and 3.5. 3.7 uses 1.2, 2.4, 3.1 and
-LengthSpacesAndPointedLimitsDictionary §1.7.
+3.1 uses 1.2 and 1.3, and 1.6 for a Check. 3.2 uses 1.5 and 3.1, and 2.5 for a Check. 3.3 uses
+1.4, 2.2 and 3.2, and 2.4 and 2.5 for Checks. 3.4 uses 1.3, 2.4, 2.5, 2.6, 3.1 and 3.2. 3.5 uses
+1.3 and 3.1. 3.6 uses 1.3, 2.1, 3.1, 3.4 and 3.5, and ArcTopologyAndDescent §3.6 for a Check.
+3.7 uses 1.2, 2.4, 3.1 and LengthSpacesAndPointedLimitsDictionary §1.7.
 
 ## Layer 4: Compactness of norm profiles
 
@@ -1057,7 +1097,8 @@ Analysis/Nonarchimedean/Saturation/Diagonal.lean (the structure Saturation, cons
 ultrapowerDiagonal), from which it derives the spherical completeness of the subfields the
 diagonal preserves (DiagonalStable.sphericallyComplete).
 
-*Needs:* §§1.2, 1.3, 1.5, 3.2 and 5.1; Mathlib `Filter.eventually_lt_of_limsup_lt`.
+*Needs:* §§1.2, 1.3, 1.5, 3.2 and 5.1, and §§2.4 and 3.7 for Checks; CStarClassification §5.1 for
+a Check; Mathlib `Filter.eventually_lt_of_limsup_lt`.
 
 **Checks.**
 
@@ -1065,9 +1106,19 @@ diagonal preserves (DiagonalStable.sphericallyComplete).
   conditions `|x − q_m| ≤ 2^(−m)`, for the truncations `q_m` of the binary expansion of `√2`, are
   solved finitely many at a time by `q_k`, within the bound `2`, but not all at once in `ℚ`.
 - *A new vector.* Let `H` be a separable infinite-dimensional Hilbert space, `(h_m)` dense in it and
-  `U` an ultrafilter on `ℕ` that is not principal. The conditions `⟨ξ, Δ(h_m)⟩ = 0` and `‖ξ‖ = 1`,
-  written through the norms of `ξ ± Δ(h_m)` and `ξ ± iΔ(h_m)`, are solvable finitely many at a time,
-  so some unit vector of `∏_U H` is orthogonal to `Δ(H)`, as §3.7, Checks, shows directly.
+  `U` an ultrafilter on `ℕ` that is not principal, countably incomplete as every such ultrafilter
+  is (Conventions; `n = id` tends to infinity along it). The conditions `⟨ξ, Δ(h_m)⟩ = 0` and
+  `‖ξ‖ = 1`, written through the norms of `ξ ± Δ(h_m)` and `ξ ± iΔ(h_m)`, are solvable finitely
+  many at a time, so some unit vector of `∏_U H` is orthogonal to `Δ(H)`, as §3.7, Checks, shows
+  directly.
+- *Parameters: relative commutants.* Let `A` be a C*-algebra, `B ⊆ A` a separable C*-subalgebra
+  with a dense sequence `(b_l)`, and `U` an ultrafilter on `ℕ` that is not principal. In the
+  ultrapower `∏_U A` (the `A_ω` of CStarClassification §5.1) the relative commutant of `Δ(B)` is cut
+  out by the countably many conditions `‖ξΔ(b_l) − Δ(b_l)ξ‖ ≤ 0`, with the parameters `Δ(b_l)`.
+  Adding `1 − ‖ξ‖ ≤ 0` and taking `C = 1`: if for every `k` and `ε > 0` some `ξ` with
+  `1 − ε ≤ ‖ξ‖ ≤ 1 + ε` has `‖ξΔ(b_l) − Δ(b_l)ξ‖ ≤ ε` for `l ≤ k`, then the relative commutant has
+  an element of norm exactly `1`. Without the condition `1 − ‖ξ‖ ≤ 0` the conclusion says
+  nothing, `ξ = 0` being a solution.
 
 ### 5.4 Conditions for spherical completeness
 
@@ -1081,6 +1132,10 @@ the centre-nested sequences with `r_0 > r_1 > r_2 > ⋯`. Prove:
   hence complete (`TauCeti.SphericallyCompleteSpace.completeSpace`): if
   `B̄(c_m, r_m) ⊆ B̄(c_n, r_n)` for `n ≤ m`, then `c_m ∈ B̄(c_n, r_n)`, so a decreasing sequence of
   balls is centre-nested.
+- Every pseudometric space that is centre-nested complete for decreasing radii is complete: if
+  `d(u_n, u_m) < 2^(−N)` for all `n, m ≥ N`, the balls `B̄(u_N, 2^(−N))` are centre-nested with
+  strictly decreasing radii, and a common point `y` has `d(y, u_N) ≤ 2^(−N)`, so `u_N → y` (Mathlib
+  `Metric.complete_of_convergent_controlled_sequences`).
 - Every proper space is centre-nested complete: the centres lie in the compact ball `B̄(c_0, r_0)`,
   the centres `c_m`, `m ≥ n`, lie in the closed set `B̄(c_n, r_n)`, and the limit of a convergent
   subsequence lies in every ball.
@@ -1107,7 +1162,7 @@ CompleteSpace, SphericallyComplete.exists_dist_le).
 *Needs:* Tau Ceti `TauCeti.SphericallyCompleteSpace`, `TauCeti.SphericallyCompleteSpace.of_properSpace`,
 `TauCeti.SphericallyCompleteSpace.completeSpace`, `Isometry.sphericallyCompleteSpace_iff`,
 `TauCeti.SphericallyCompleteSpace.nonempty_iInter_closedBall_of_dist_le_max`; Mathlib
-`IsUltrametricDist`, `ProperSpace`.
+`IsUltrametricDist`, `ProperSpace`, `Metric.complete_of_convergent_controlled_sequences`.
 
 **Checks.**
 
@@ -1165,8 +1220,9 @@ Ultraproduct).
 
 ### Dependencies
 
-5.1 uses Mathlib's filters. 5.2 uses 1.3 and 2.3. 5.3 uses 1.2, 1.3, 1.5, 3.2 and 5.1. 5.4 uses Tau
-Ceti's spherically complete spaces. 5.5 uses 1.3, 3.1, 3.5, 5.3, 5.4 and
+5.1 uses Mathlib's filters. 5.2 uses 1.3 and 2.3. 5.3 uses 1.2, 1.3, 1.5, 3.2 and 5.1, and, for
+Checks, 2.4, 3.7 and CStarClassification §5.1. 5.4 uses Tau Ceti's spherically complete spaces and
+Mathlib's criterion by controlled sequences. 5.5 uses 1.3, 3.1, 3.5, 5.3, 5.4 and
 LengthSpacesAndPointedLimitsDictionary §1.7.
 
 ## Layer 6: Ultraproducts of normed fields
@@ -1190,7 +1246,7 @@ that are algebraically closed at every index, along every ultrafilter, by the sa
 Analysis/Nonarchimedean/Ultraproduct/AlgebraicClosure.lean (exists_root_boundedSubring,
 isAlgClosed).
 
-*Needs:* §§1.3, 1.5 and 3.4; Mathlib `Polynomial.IsRoot.norm_lt_cauchyBound`,
+*Needs:* §§1.3, 1.5 and 3.4, and §2.5 for a Check; Mathlib `Polynomial.IsRoot.norm_lt_cauchyBound`,
 `IsAlgClosed.of_exists_root`, `IsAlgClosed.exists_root`.
 
 **Checks.**
@@ -1204,8 +1260,10 @@ isAlgClosed).
 Let `K_i` be normed fields and `K = ∏_U K_i`. Prove:
 
 - (a) If `r ∈ |K^×|`, then for every `ε > 0`, `|K_i^×|` meets `(r − ε, r + ε)` for `U`-most `i`.
-- (b) If `U` is countably incomplete, the converse holds. Route: apply §5.1 to the sets of nonzero
-  `x ∈ K_i` with `|‖x‖ − r| < 1/(m + 1)`.
+- (b) If `U` is countably incomplete, the converse holds for every real `r > 0`. Route: apply §5.1
+  to the sets of nonzero `x ∈ K_i` with `|‖x‖ − r| < 1/(m + 1)`; the family it gives is bounded by
+  `r + 1` for `U`-most `i`, so it has a class (§1.3) of norm `lim_U ‖x_i‖ = r` (§3.1), and that
+  class is nonzero because `r > 0`.
 - (c) If `U` is countably incomplete and `|K_i^×|` is dense in `ℝ_{>0}` for `U`-most `i`, then
   `|K^×| = ℝ_{>0}` (HL22, Lemma 3.7(2), pp. 12–13, for valued fields with dense value groups).
 - (d) If `|K_i^×| = ρ^ℤ` for one `ρ > 0` and `U`-most `i`, then `|K^×| = ρ^ℤ`, for every `U`. Route:
@@ -1224,13 +1282,16 @@ along ultrafilters for seminormed commutative rings with `‖1‖ ≤ 1`:
 Analysis/Nonarchimedean/Ultraproduct/Basic.lean (exists_norm_eq, the instance AllRadii of
 Ultraproduct).
 
-*Needs:* §§3.1, 3.4 and 5.1.
+*Needs:* §§1.3, 3.1, 3.4 and 5.1.
 
 **Checks.**
 
 - *Countable incompleteness is needed in (b).* Let `K` be `ℚ_p` with all the roots `p^(1/n)`
   adjoined, with value group `p^ℚ`, dense; `r = p^(√2)` is a limit of values but not a value, and
   along a principal ultrafilter the ultrapower is `K`.
+- *The converse needs `r > 0`.* For `K_i = ℚ_p`, `U = Filter.hyperfilter ℕ` and `r = 0`, the
+  value group `|K_i^×| = p^ℤ` meets `(−ε, ε)` at every index for every `ε > 0`, through the values
+  `p^(−n)`, yet `0` is not a value: the family the route builds has `lim_U ‖x_i‖ = 0` and class `0`.
 - *One `ρ` is needed in (d).* The fields `ℚ` with the absolute values `|·|_p^(1/(i+1))` have discrete
   value groups `p^(ℤ/(i+1))`, but along a countably incomplete ultrafilter on `ℕ` their ultraproduct
   has value group `ℝ_{>0}` by (b).
@@ -1271,15 +1332,20 @@ for complete nontrivially valued fields and `Filter.hyperfilter ℕ`, an algebra
 complete valued field containing the given one isometrically, in
 Analysis/Nonarchimedean/Saturation/Ultrapower.lean (exists_metricUltrapower).
 
-*Needs:* §§2.4, 2.5, 3.4, 5.5, 6.1 and 6.2; Mathlib `AlgebraicClosure`, `spectralNorm.normedField`,
+*Needs:* §§2.4, 2.5, 3.4, 5.5, 6.1 and 6.2; DefectOfValuedFields §9.2 for a Check;
+LocallyAnalyticDistributions §0.3 for a Check; Mathlib `AlgebraicClosure`,
+`spectralNorm.normedField`,
 `isNonarchimedean_spectralNorm`, `spectralNorm_extends`, `Filter.hyperfilter`,
 `Filter.hyperfilter_le_cofinite`, `Nat.cofinite_eq_atTop`.
 
 **Checks.**
 
-- Mathlib's `ℂ_[p]` is algebraically closed (`PadicComplex.isAlgClosed`) with value group `p^ℚ`.
-  Along a principal ultrafilter its ultrapower is `ℂ_p` itself, whose value group is not
-  `ℝ_{>0}`; along `Filter.hyperfilter ℕ` the ultrapower has value group `ℝ_{>0}`.
+- Mathlib's `ℂ_[p]` is algebraically closed (`PadicComplex.isAlgClosed`; DefectOfValuedFields
+  §9.2, Checks) with value group `p^ℚ`, and it is not spherically complete
+  (LocallyAnalyticDistributions §0.3). Along a principal ultrafilter its ultrapower is `ℂ_p` itself,
+  whose value group is not `ℝ_{>0}` and which is not spherically complete: (a) fails without
+  countable incompleteness. Along `Filter.hyperfilter ℕ` the ultrapower has value group `ℝ_{>0}`
+  and is spherically complete (§5.5).
 - *Nontriviality is needed in (a).* An algebraic closure of `𝔽_p` with the trivial norm is
   algebraically closed, and its ultrapowers have value group `{1}`. It still embeds as in (b): the
   rational function field over it with the `t`-adic norm has `‖t‖ = 1/2`, and the route of (b)
@@ -1308,7 +1374,7 @@ maps, in Analysis/Nonarchimedean/Saturation/Ultrapower.lean (HasNormApproximatio
 IsMetricUltrapower.hasNormApproximation), and (b) for bounds on p-monomials in
 Analysis/Nonarchimedean/Saturation/PBasis.lean (HasNormApproximation.monomialBound).
 
-*Needs:* §§2.4, 3.2 and 3.4; Mathlib `MvPolynomial`, `MvPolynomial.eval`.
+*Needs:* §§2.4, 3.2 and 3.4, and §3.7 for a Check; Mathlib `MvPolynomial`, `MvPolynomial.eval`.
 
 **Checks.**
 
@@ -1360,7 +1426,7 @@ IsPIndependent.exists_pMonomialBound), and (d) for complete normed fields of cha
 along `Filter.hyperfilter ℕ`, in Analysis/Nonarchimedean/Saturation/PBasis.lean
 (IsMetricUltrapower.pBasis).
 
-*Needs:* §§1.5, 2.4, 3.1 and 3.4; DerivedDeRhamCohomology §0.23;
+*Needs:* §§1.5, 2.4, 3.1 and 3.4, and §5.2 for a Check; DerivedDeRhamCohomology §0.23;
 PadicDifferentialEquationsAndRigidCohomology §RD.0.48; Mathlib
 `isUltrametricDist_iff_forall_norm_natCast_le_one`, `LinearMap.continuous_of_finiteDimensional`,
 `frobenius`, `IsField.toField`; Tau Ceti `TauCeti.IsPBasis`, `TauCeti.IsPBasis.basis`,
@@ -1395,14 +1461,17 @@ ultrapowers of `𝔽_p((t))` and `𝔽_p((s))((t))` with their p-bases `(t)` and
 
 ### Dependencies
 
-6.1 uses 1.3, 1.5 and 3.4. 6.2 uses 3.1, 3.4 and 5.1. 6.3 uses 2.4, 2.5, 3.4, 5.5, 6.1, 6.2 and
-Mathlib's spectral norm. 6.4 uses 2.4, 3.2 and 3.4. 6.5 uses 1.5, 2.4, 3.1, 3.4,
-DerivedDeRhamCohomology §0.23 and PadicDifferentialEquationsAndRigidCohomology §RD.0.48.
+6.1 uses 1.3, 1.5 and 3.4, and 2.5 for a Check. 6.2 uses 1.3, 3.1, 3.4 and 5.1. 6.3 uses 2.4, 2.5,
+3.4, 5.5, 6.1, 6.2 and Mathlib's spectral norm, and, for a Check, DefectOfValuedFields §9.2 and
+LocallyAnalyticDistributions §0.3. 6.4 uses 2.4, 3.2 and 3.4, and 3.7 for a Check. 6.5 uses 1.5,
+2.4, 3.1 and 3.4, 5.2 for a Check, DerivedDeRhamCohomology §0.23 and
+PadicDifferentialEquationsAndRigidCohomology §RD.0.48.
 
 ## Downstream consumers
 
-The intended consumers are three planned parts of ResolutionInPositiveCharacteristic; the
-interfaces and sections each is to use are these.
+The intended consumers are three planned parts of ResolutionInPositiveCharacteristic, named below
+as they are planned, and planned parts of PressureLawsAndTaggedPackets; the interfaces and sections
+each is to use are these.
 
 - ResolutionInPositiveCharacteristicPartIV works with metric ultrapowers of a field of
   characteristic `p`, diagonal data and an embedding into an ultrapower of an algebraic closure. It
@@ -1411,6 +1480,9 @@ interfaces and sections each is to use are these.
   `Filter.hyperfilter ℕ` and uses Layer 3, §2.5 and §5.5.
 - ResolutionInPositiveCharacteristicPartVII works with completions inside metric ultrapowers and
   with specialisation, and uses Layer 3, §2.5, §5.5 and §§6.4–6.5.
+- Planned parts of PressureLawsAndTaggedPackets pass limit arguments over families of normed
+  algebras to a limit object through the compactness of sets of norm profiles, and are to use
+  Layer 4.
 
 ## Scope and ownership
 
@@ -1493,7 +1565,7 @@ It leaves to named roadmaps, by section:
   `CountableInterFilter`,
   `Filter.countable_iInter_mem`, `Filter.limsup`, `limsup_add_le` and `limsup_mul_le` (real
   families with boundedness hypotheses), `Filter.limsup_max`, `Filter.limsup_const`,
-  `Filter.limsup_top_eq_ciSup`, `Filter.limsup_le_limsup_of_le`,
+  `Filter.limsup_top_eq_ciSup`, `Filter.limsup_le_limsup`, `Filter.limsup_le_limsup_of_le`,
   `Filter.eventually_lt_of_limsup_lt`, `Filter.le_limsup_of_frequently_le`,
   `Filter.Tendsto.limsup_eq`, `Ultrafilter.eq_pure_of_finite`, `Filter.Tendsto`, `Filter.atTop`,
   `Monotone.map_limsup_of_continuousAt`, `IsCompact.ultrafilter_le_nhds`,
@@ -1582,8 +1654,9 @@ It leaves to named roadmaps, by section:
   set, principal ones included, as the metric quotient of the families bounded for almost all
   indices under `lim_U d`; its representatives (every point has a representative bounded at every
   index); constant families of proper spaces (the diagonal is onto, and along a countably
-  incomplete ultrafilter onto only for proper spaces); and the equivalence, for an ultrafilter, of
-  `¬ CountableInterFilter U` with the existence of `n : I → ℕ` tending to infinity along `U`.
+  incomplete ultrafilter onto only for proper spaces); the equivalence, for an ultrafilter, of
+  `¬ CountableInterFilter U` with the existence of `n : I → ℕ` tending to infinity along `U`; and
+  the fact that every ultrafilter on a countable set that is not principal is countably incomplete.
 
 ### From TauCetiRoadmap.DerivedDeRhamCohomology
 

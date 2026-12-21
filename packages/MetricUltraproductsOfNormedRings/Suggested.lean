@@ -34,11 +34,15 @@ of a reduced product of complete normed rings (§2.6), ultraproducts of normed d
 (§3.4), countable saturation for norm conditions (§5.3), centre-nested and spherical completeness
 along countably incomplete filters (§5.5), algebraic closedness (§6.1), and spherically complete
 algebraically closed valued fields with value group `ℝ_{>0}` (§6.3), and the transfer of finite
-p-bases of bounded distortion to ultraproducts (§6.5(c)). Every headline theorem of the README is
-statable at the pins. The pinned libraries put no `Field` instance on the quotient ring, whose
-being a field is a theorem (§3.4); where Tau Ceti's p-basis predicate `TauCeti.IsPBasis` needs one,
-the statement asserts `IsField` and uses Mathlib's `IsField.toField`, which keeps the ring
-structure. The other targets of the README, with their API and Checks, are specified there only.
+p-bases of bounded distortion to ultraproducts (§6.5(c)). Not stated: the compactness of sets of
+norm profiles (README §4.3). It quantifies over classes of structures and their ultraproducts, and
+the pins lack its carriers: the reduced product of a family of seminormed algebras over a
+seminormed ring of scalars (Mathlib's `lp` asks normed factors), with the operators it induces, and
+the words of README Layer 4. The pinned libraries put no `Field` instance on the quotient ring,
+whose being a field is a theorem (§3.4); where Tau Ceti's p-basis predicate `TauCeti.IsPBasis`
+needs one, the statement asserts `IsField` and uses Mathlib's `IsField.toField`, which keeps the
+ring structure. The other targets of the README, with their API and Checks, are specified there
+only.
 -/
 
 @[expose] public section
@@ -56,7 +60,9 @@ variable {ι : Type*}
 
 /-- The null families along a filter `F` (README §1.1): the bounded families whose norms tend to
 `0` along `F`, as an additive subgroup of the bounded product `lp E ∞`. The reduced product of
-README §1.2 is the quotient `lp E ∞ ⧸ nullAddSubgroup E F`. -/
+README §1.2 is the quotient `lp E ∞ ⧸ nullAddSubgroup E F`. Mathlib's root namespace has a
+declaration of the same name for another object, the elements of norm `0` of one seminormed
+group. -/
 def nullAddSubgroup (E : ι → Type*) [∀ i, NormedAddCommGroup (E i)] (F : Filter ι) :
     AddSubgroup (lp E ∞) where
   carrier := {x | Tendsto (fun i ↦ ‖x i‖) F (𝓝 0)}
@@ -172,11 +178,11 @@ theorem nontrivial_normMulClass_isUnit_ultraproduct {K : ι → Type*}
 /-! ## Layer 5: Countably incomplete filters -/
 
 /-- **Countable saturation for norm conditions** (README §5.3; Farah–Hart–Sherman,
-Proposition 4.11, for ultrafilters on `ℕ`). Let `F` be countably incomplete and let `Φ m i` be
-real functions on `(E i)^d`, bounded and equicontinuous on bounded sets uniformly in `i`. If for
-every `k` and `ε > 0` some `d`-tuple of classes of norm at most `C + ε` satisfies the first `k + 1`
-conditions `limsup_F Φ m i ≤ ε`, then some `d`-tuple of norm at most `C` satisfies
-`limsup_F Φ m i ≤ 0` for every `m`. -/
+Proposition 4.11, for ultrafilters on `ℕ` that are not principal). Let `F` be countably
+incomplete and let `Φ m i` be real functions on `(E i)^d`, bounded and equicontinuous on bounded
+sets uniformly in `i`. If for every `k` and `ε > 0` some `d`-tuple of classes of norm at most
+`C + ε` satisfies the first `k + 1` conditions `limsup_F Φ m i ≤ ε`, then some `d`-tuple of norm at
+most `C` satisfies `limsup_F Φ m i ≤ 0` for every `m`. -/
 theorem exists_forall_limsup_le_zero {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)]
     {F : Filter ι} (hF : ∃ n : ι → ℕ, Tendsto n F atTop) {d : ℕ}
     (Φ : ℕ → (i : ι) → (Fin d → E i) → ℝ)
