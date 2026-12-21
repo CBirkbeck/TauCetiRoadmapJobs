@@ -52,3 +52,55 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-19"
 cited_for = ["5.5"]
+
+[[source]]
+id = "HatcherWagoner1973"
+authors = "Allen E. Hatcher; John B. Wagoner"
+title = "Pseudo-isotopies of compact manifolds"
+year = 1973
+venue = "Astérisque 6"
+locator_scheme = "page"
+locator = "Chapter I, §1, p. 17; Chapter II, §1, Lemma 1.2, p. 80, and §2, pp. 98–99; Chapter V, §1, Proposition 1.2, pp. 175–176"
+url = "http://www.numdam.org/item/AST_1973__6__1_0/"
+fetched_from = "https://www.numdam.org/item/AST_1973__6__1_0.pdf"
+fetched_at = "2026-12-20T23:59:48Z"
+sha256 = "b9ff00e65f502c54c43579055792210038fd77a3663b84fde3e0cb07d5723675"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-20"
+cited_for = ["5.1", "5.2"]
+
+[[source]]
+id = "Torunczyk1980"
+authors = "H. Toruńczyk"
+title = "On CE-images of the Hilbert cube and characterization of Q-manifolds"
+year = 1980
+venue = "Fundamenta Mathematicae 106"
+doi = "10.4064/fm-106-1-31-40"
+locator_scheme = "page"
+locator = "p. 31; §1, (F), p. 34"
+url = "https://eudml.org/doc/211103"
+fetched_from = "https://matwbn.icm.edu.pl/ksiazki/fm/fm106/fm10614.pdf"
+fetched_at = "2026-12-21T00:16:29Z"
+sha256 = "4e4215c0ef843133502e5c2a4b352a4361b4b49c63140cea2379a28b7dcc8c1c"
+licence_class = "institutional"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["0.2"]
+
+[[source]]
+id = "Hatcher2002"
+authors = "Allen Hatcher"
+title = "Algebraic Topology"
+year = 2002
+venue = "Cambridge University Press"
+locator_scheme = "theorem"
+locator = "Appendix, Corollary A.10, p. 527"
+url = "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf"
+fetched_from = "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf"
+fetched_at = "2026-11-03T17:33:20Z"
+sha256 = "bebb3032bf9021b956da3bd070eb6c67dc662cf849be9cdf6679f677560e5618"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-11-03"
+cited_for = ["4.1"]
