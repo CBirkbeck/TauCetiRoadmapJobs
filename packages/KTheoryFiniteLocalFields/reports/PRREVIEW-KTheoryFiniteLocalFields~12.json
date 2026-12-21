@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KTheoryFiniteLocalFields~12",
+  "head": "ef89d56ca2ca085804295331b50bf406d6699b87",
+  "pr": 7211,
+  "folder": "KTheoryFiniteLocalFields",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 1 changed lines since 13af304: the metadata line core = true (right, and equal to main); the fingerprint record's kinds for this roadmap (§3.0a strengthened, 102 units editorial; the seven units with changed own text read at the merge base and at the head); the cited sections of NormResidueIsomorphism §§7.3-7.4 and SeveriBrauerVarietiesAndMerkurjevSuslin §§1.2, 3.2, revised since 13af304, read again; no change outside the pull request's folders; the description against the head; automatic checks all passed, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with 5 sorry warnings only; none of the seeded sample lies in a changed passage; one small correction carried in untouched text",
+  "text": "e7ac1eca385e152a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ef89d56ca2ca085804295331b50bf406d6699b87",
+   "head": "0c3c6858ce4695f9a66aa5543f904975495c9ec3",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "KTheoryFiniteLocalFields"
+   ],
+   "corrections": true,
+   "onto": "539a0ab4dc826b6f387100e99c1a57cce0a8012a"
+  }
+ }
+}
