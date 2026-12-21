@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-ContinuousRankLatticesAndFiltrationsPartIV~1",
+  "head": "ab9806ef823998787c4aa317d38aae57884100b3",
+  "pr": 7652,
+  "folder": "ContinuousRankLatticesAndFiltrationsPartIV",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review: the test of published mathematics fails. The headlines 2.2-2.3, 3.1-3.3 and 4.1-4.2 are located only in LSABC26 (lsernau/abc-lean, unrefereed; RealFiltration/Metric.lean and Sum.lean read in the sources cache), and 2.2 and 3.2 are the roadmap's own. Decision 1 weighed against alpoge-anon-claude at 91ea0fd: 816 held files searched by object, 5 further L2Filtrations files read online (31 of 48 in that folder); it has the central notions but none of these theorems. Cor18 venue verified from the arXiv journal reference (Confluentes Math. 10(2), 2018). No author match with CBirkbeck. Automatic checks all passed at this head; no other step was done.",
+  "text": "efc3a0950a353aa7",
+  "supplier_gaps": "add"
+ }
+}
