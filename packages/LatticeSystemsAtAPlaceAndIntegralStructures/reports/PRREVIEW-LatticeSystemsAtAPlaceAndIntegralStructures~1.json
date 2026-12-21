@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-LatticeSystemsAtAPlaceAndIntegralStructures~1",
+  "head": "5c0a1bb8e37efd586db8527198fa6db9e5a80f75",
+  "pr": 7650,
+  "folder": "LatticeSystemsAtAPlaceAndIntegralStructures",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review: the published-mathematics test fails, and maintainers' decision 1 does not cover LSABC26 (lsernau/abc-lean, a rewriting of the release it names). Checked: the README's references and locators; the LSABC26 README; the alpoge-anon-claude release at 91ea0fd (the file tree of project 11, 816 cached files searched by content, and its LatticeSystem, GeometryPlace and index definitions); the public labels of this pull request and its supplier. The worker's automatic checks all passed at this head. No other step was run.",
+  "text": "9b5f5afa5753d224",
+  "supplier_gaps": "add"
+ }
+}
