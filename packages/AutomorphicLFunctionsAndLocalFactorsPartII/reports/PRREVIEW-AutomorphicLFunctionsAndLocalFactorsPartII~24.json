@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicLFunctionsAndLocalFactorsPartII~24",
+  "head": "c72263eda2c6b2d9df92358cfbc9d3a7bbc9ab53",
+  "pr": 7284,
+  "folder": "AutomorphicLFunctionsAndLocalFactorsPartII",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 62 changed lines since 0aacbae: previous R01-R04 all repaired (citations of 8.2, 9.5, 10.1, 10.3 opened in the supplier at this head; the new 7.1 convolution identity recomputed, with its finite-place and Dixmier-Malliavin reverse inclusion checked against AutomorphicFormsOnReductiveGroups 2.7 and AnalyticNumberTheoryPartII 5.3g); 2 CFK Appendix A locators read; fingerprint kinds checked; depcheck 0 problems, section check 0 findings, worker's automatic checks all passed, Suggested.lean elaborates with no output; one small correction (CFK locator in 7.1) and three format notes.",
+  "text": "b6aef966fd5b10ac",
+  "supplier_gaps": "add"
+ }
+}
