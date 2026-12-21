@@ -187,6 +187,8 @@ normalized capacity is again nonsqueezing, cited.
   N₁(a)` for finite `a` by the `1`-normalization Check of §1.2. So `d` is a `1`-normalized relative
   capacity that is not normalized.
 
+*Needs:* §1.2; HeegaardFloer §4.6f.
+
 ### 1.5 Hofer–Zehnder capacity
 
 Let `(M, σ)` be a symplectic manifold and `U ⊂ M` open. A smooth `F : M → ℝ` is
@@ -868,12 +870,15 @@ Definition 4.1).
 *Local model.* On `(ℂ², ω₀)` let `π(x, y) = xy` and `µ(x, y) = ½(|x|² − |y|²)`, and for `S ⊂ ℂ` put
 `A_S = π^{−1}(S) ∩ µ^{−1}(0) = {(x, y) : xy ∈ S, |x| = |y|}`. Over an embedded curve in `ℂ ∖ {0}`,
 `A_S` is a Lagrangian annulus (a cylinder over a properly embedded line), and over an embedded arc
-from `0` that is a segment near `0` it is a Lagrangian disk, a **thimble**. On `µ^{−1}(0)` the
-primitive `λ₀` of Convention 1 is the pullback by `π` of `½|w| d(arg w)`, whose differential is
-`½|w|^{−1} dA(w)`. For `ε > 0`, the semicircles `σ_± = {ε e^{±iθ} : 0 ≤ θ ≤ π}` give the two halves
-`A_{σ±}` of the torus `{|x| = |y| = √ε}`, and the segments `δ_± = [0, ±iε]` give thimbles `A_{δ±}`
-bounded by its circles over `±iε`: this is the Clifford-type configuration of PT20 §4.5, and the
-surgery below uses arcs that, unlike `σ₊` and `σ₋`, agree near their ends.
+from `0` that is a segment near `0` it is a Lagrangian disk, a **thimble**. On `µ^{−1}(0) ∖ {0}` the
+primitive `λ₀` of Convention 1 restricts to the pullback by `π` of the form `½|w| d(arg w)` on
+`ℂ ∖ {0}`, whose differential there is `½|w|^{−1} dA(w)`. That form is bounded near `0` but has no
+continuous extension across `0`: in coordinates it is `(u dv − v du)/(2|w|)` for `w = u + iv`, which
+takes the values `±½` on `∂_v` at `(±t, 0)`, `t > 0`. For `ε > 0`, the semicircles
+`σ_± = {ε e^{±iθ} : 0 ≤ θ ≤ π}` give the two halves `A_{σ±}` of the torus `{|x| = |y| = √ε}`, and
+the segments `δ_± = [0, ±iε]` give thimbles `A_{δ±}` bounded by its circles over `±iε`: this is the
+Clifford-type configuration of PT20 §4.5, and the surgery below uses arcs that, unlike `σ₊` and
+`σ₋`, agree near their ends.
 
 A **surgery model** consists of proper smooth embeddings `ℓ₊, ℓ₋ : ℝ → ℂ ∖ {0}` with `ℓ₊(t) = ℓ₋(t)`
 for `|t| ≥ T`, for some `T > 0`, and embedded arcs `δ_±` from `0`, segments near `0`, such that
@@ -898,16 +903,20 @@ stated there for tori, applied to a collar of `∂D`; CotangentLagrangian §4.7)
 `π^{−1}(N) ∩ {|µ| < κ}` for some `κ > 0` and some neighbourhood `N` of `δ₊` and of an arc of `ℓ₊`,
 which may be taken star-shaped about `0`; and a balanced `ℓ₋` with `δ₋` can be drawn inside `N`,
 running down beside `δ₊`, around `0` and back, with a balancing lobe beside `ℓ₊`. That `µ_D(L)` does
-not depend on the data up to compactly supported Hamiltonian isotopy (HamiltonianReduction §R1a.1),
-and that it is smoothly isotopic to `L` relative to the boundary, are cited (CG24 §4.4; PT20 Lemma
-4.14 and Definition 4.18 for tori). CG24 Remark 4.5 records that the construction needs `D` and `∂D`
-embedded.
+not depend on the data up to compactly supported Hamiltonian isotopy (Hamiltonian paths with common
+compact support on a noncompact `W`, HamiltonianReduction §R1a.4; on a compact `W`,
+HamiltonianReduction §R1a.1), and that it is smoothly isotopic to `L` relative to the boundary, are
+cited (CG24 §4.4; PT20 Lemma 4.14 and Definition 4.18 for tori). CG24 Remark 4.5 records that the
+construction needs `D` and `∂D` embedded.
 
 **Checks.**
 - `A_S` is Lagrangian: `µ^{−1}(0)` is the zero set of the moment map `µ` of the circle action
-  `(e^{iφ}x, e^{−iφ}y)`, which preserves `π`, and the orbit direction is `ω₀`-orthogonal to the
-  tangent space of that zero set. With `x = a e^{iφ₁}`, `y = a e^{iφ₂}`, `λ₀ = ½ a² d(φ₁ + φ₂)`,
-  and `|xy| = a²`, `arg(xy) = φ₁ + φ₂`: this is the formula `λ₀ = π*(½|w| d(arg w))`.
+  `(e^{−iφ}x, e^{iφ}y)`, which preserves `π`, and the orbit direction is `ω₀`-orthogonal to the
+  tangent space of that zero set. The sign follows Convention 2: the generator `X = (−ix, iy)` has
+  `ι_X ω₀ = dµ`, both sides equal to `1` on the vector `(1, 0)` at `(1, 0)`; the opposite action
+  `(e^{iφ}x, e^{−iφ}y)` has generator `(ix, −iy)`, with contraction `−dµ`, so its moment map is
+  `−µ`. With `x = a e^{iφ₁}`, `y = a e^{iφ₂}`, `a > 0`, `λ₀ = ½ a² d(φ₁ + φ₂)`, and `|xy| = a²`,
+  `arg(xy) = φ₁ + φ₂`: this is the formula `λ₀ = π*(½|w| d(arg w))` on `µ^{−1}(0) ∖ {0}`.
 - `A_{σ₊} ∪ A_{σ₋} = {|x| = |y| = √ε}`, a Clifford-type torus. The circle over `εe^{iθ}` is
   `φ ↦ (√ε e^{iφ}, √ε e^{i(θ−φ)})`, of class `(1, −1)` for every `θ`, so `∂A_{δ₊}` and `∂A_{δ₋}`
   are homologous in the torus. Its `λ₀`-period on a loop over the circle `|w| = ε` is
@@ -931,16 +940,25 @@ embedded.
   `A_{ℓ₋}`; likewise `A_{δ₋}` meets `A_{ℓ₋}` exactly in its boundary. So `D′` is a
   `µ_D(L)`-compressing disk.
 - `µ_D(L)` agrees with `L` outside the compact set `Φ(A_C)` and equals `Φ(U ∩ A_{ℓ₋})` inside
-  `Φ(U)`, so it is an embedded Lagrangian surface, closed in `W`; for a filling it agrees with `L`
-  on the cylindrical end and has the same Legendrian boundary.
+  `Φ(U)`, so it is an embedded Lagrangian surface. It is closed in `W` if `L` is: closedness is
+  local, `µ_D(L)` agrees with `L` on the open set `W ∖ Φ(A_C)`, and inside `Φ(U)` it is the image of
+  `(U ∩ A_{ℓ₊} ∖ A_{ℓ₊((−T, T))}) ∪ A_{ℓ₋([−T, T])}`, a closed subset of `U ∩ A_{ℓ₊} = Φ^{−1}(L)`
+  together with a compact set. Without that hypothesis it is not: in the model take a bounded open
+  `U ⊃ A_C ∪ A_{δ₊} ∪ A_{δ₋}`, `Φ` the inclusion, and remove from `L = A_{ℓ₊}` a point `p` outside
+  the closure of `U`; the data stay valid for `L ∖ {p}`, and `p` lies in the closure of the result
+  but not in it. For a filling, `µ_D(L)` agrees with `L` on the cylindrical end and has the same
+  Legendrian boundary.
 - Balance keeps exactness. Let `ω = dβ`, `β|_L = df`, and `Φ*β − λ₀ = dq` on `U` (as when
   `U = π^{−1}(N) ∩ {|µ| < κ}` with `N` star-shaped about `0`, which `(x, y) ↦ (rx, ry)`,
   `0 ≤ r ≤ 1`, contracts). On the annulus of `L` over `ℓ₊([−T, T])`, `f ∘ Φ − q` is the pullback of
   a primitive of `½|w| d(arg w)` along `ℓ₊`; continuing it along `ℓ₋` instead changes its value on
   the far collar by `−∮_C ½|w| d(arg w) = −½ ∫_ℂ wind_C(w) |w|^{−1} dA(w)` (`C` runs forward along
-  `ℓ₊`, backward along `ℓ₋`; Stokes applies since `½|w| d(arg w)` is continuous at `0` and its
-  differential integrable). Balance makes this `0`, so `f`, altered only on `Φ(A_C)`, is a
-  primitive of `β` on `µ_D(L)`. For the mirror `s = 0`, where `wind_C = −1` on `Ω₁`, the change
+  `ℓ₊`, backward along `ℓ₋`). The identity is Stokes on `ℂ ∖ {0}`, where the form is smooth, applied
+  outside a disc `|w| < δ` that `C` avoids: the circle `|w| = δ` contributes
+  `wind_C(0) · ½δ · 2π = wind_C(0) πδ`, the part of the right side on the omitted disc is
+  `½ wind_C(0) ∫_{|w|<δ} |w|^{−1} dA = wind_C(0) πδ`, and both tend to `0` with `δ`; the form itself
+  is not continuous at `0`. Balance makes this `0`, so `f`, altered only on `Φ(A_C)`, is a primitive
+  of `β` on `µ_D(L)`. For the mirror `s = 0`, where `wind_C = −1` on `Ω₁`, the change
   is `½ ∫_{Ω₁} |w|^{−1} dA > 0`, and a loop of `L` meeting `∂D` once acquires that nonzero
   `β`-period in `µ_D(L)`.
 - Surgery is undone exactly: `(ℓ₋, ℓ₊, δ₋, δ₊)` is again a surgery model, and since
@@ -950,7 +968,7 @@ embedded.
   boundary circles and the same collars beyond them, so `µ_D(L)` is diffeomorphic to `L`; that they
   are smoothly isotopic relative to the boundary is cited (CG24 §4.4).
 
-*Needs:* §6.1; CotangentLagrangian §§2.2, 4.7; HamiltonianReduction §R1a.1.
+*Needs:* §6.1; CotangentLagrangian §§2.2, 4.7; HamiltonianReduction §§R1a.1 and R1a.4.
 
 ### 6.3 Merodromies of framed rank-one local systems
 
@@ -999,8 +1017,9 @@ ClusterAlgebras §§1.1–1.2.
 
 ### Dependencies
 
-Layer 5; ContactGeometry §4.1; CotangentLagrangian §§2.2, 4.7; HamiltonianReduction §R1a.1;
-SmoothBundlesConnections §§B5.2, B6.6; AlgebraicTopology §§2.1, 2.6, 6.4; ClusterAlgebras §§1.1–1.2.
+Layer 5; ContactGeometry §4.1; CotangentLagrangian §§2.2, 4.7; HamiltonianReduction §§R1a.1 and
+R1a.4; SmoothBundlesConnections §§B5.2, B6.6; AlgebraicTopology §§2.1, 2.6, 6.4; ClusterAlgebras
+§§1.1–1.2.
 
 ## Layer 7: Liouville manifolds and pseudoholomorphic polygons
 
@@ -1412,9 +1431,11 @@ respectively backward, trajectories stay in `A`, and `Inv A = A⁺ ∩ A⁻`. A 
 `τ ∈ [0, t)`), and `L` **positively invariant** in `N` (if `x ∈ L` and `φ_{[0,t]}(x) ⊂ N`, then
 `φ_{[0,t]}(x) ⊂ L`) (Man03 §5). For `G`-invariant `S` and `A`, `G`-invariant index pairs exist, and
 the **equivariant Conley index** `I_G(φ, S)` is the pointed `G`-homotopy type of `N/L` with base
-point `[L]`; existence, independence of the pair, the product formula, continuation invariance and
-the attractor–repeller sequence are cited (Man03 §5, Theorem 4 and Proposition 4). Tau Ceti's exit
-time `Flow.exitTime` of a flow from a set gives the exit-set condition its quantitative form.
+point `[L]`, where `N/∅` is `N` with a disjoint fixed base point added: for the attracting linear
+flow of the Checks below, with `N` a disc and `L = ∅`, the index is `S⁰`, not the contractible `N`;
+existence, independence of the pair, the product formula, continuation invariance and the
+attractor–repeller sequence are cited (Man03 §5, Theorem 4 and Proposition 4). Tau Ceti's exit time
+`Flow.exitTime` of a flow from a set gives the exit-set condition its quantitative form.
 
 **Checks.**
 - `I_G(φ, ∅)` is a point.
@@ -1427,8 +1448,9 @@ time `Flow.exitTime` of a flow from a set gives the exit-set condition its quant
   `k = dim V⁻`.
 - For a `G`-invariant index pair, `(N^G, L^G)` is an index pair for `S ∩ M^G` under the restricted
   flow: a trajectory through a fixed point stays fixed, so each of the three conditions restricts.
-  And `(N/L)^G = N^G/L^G`, since `N → N/L` is injective off `L`. So the fixed points of the index
-  are the index of the fixed-point flow.
+  And `(N/L)^G = N^G/L^G`, since `N → N/L` is injective off `L` and the base point is fixed; when
+  `L ≠ ∅` but `L^G = ∅`, both sides are `N^G` with a disjoint base point, as the convention for
+  `N^G/∅` requires. So the fixed points of the index are the index of the fixed-point flow.
 
 *Needs:* Mathlib `Flow`; Tau Ceti `Flow.exitTime`.
 
@@ -1549,8 +1571,9 @@ Stated by other roadmaps and cited above:
   capacity beside it.
 - ContactGeometry owns Reeb fields (§2.1), the symplectization (§4.1), Liouville collars (§4.3) and
   Legendrian submanifolds (§5.3); CotangentLagrangian owns exact Lagrangians (§2.2) and Weinstein
-  neighbourhoods (§4.7); HamiltonianReduction owns Hamiltonian paths (§R1a.1) and compactly
-  supported flux (§R1a.4).
+  neighbourhoods (§4.7); HamiltonianReduction owns Hamiltonian paths on compact manifolds (§R1a.1)
+  and, with common compact support, on noncompact ones, with their compactly supported flux
+  (§R1a.4).
 - EmbeddedContactHomologyDictionary owns orbit sets (§1.3), weighted links and relative classes in
   three-manifolds (§1.4), and the relative first Chern number of positively transverse weighted
   links for the plane field of a stable Hamiltonian structure (§3.1). §§4.2–4.3 here state weighted
@@ -1667,7 +1690,9 @@ Used in §§1.5, 2.1, 2.4, 7.1.
 
 ### From TauCetiRoadmap.HamiltonianReduction
 
-§R1a.1 (Hamiltonian paths) and §R1a.4 (compactly supported flux). Used in §§1.5, 6.2.
+§R1a.1 (Hamiltonian paths and isotopies on a compact manifold) and §R1a.4 (Hamiltonian paths and
+isotopies with common compact support on a noncompact manifold, and their compactly supported flux).
+Used in §§1.5 (§R1a.4) and 6.2 (both: compactly supported Hamiltonian isotopy of an arbitrary `W`).
 
 ### From TauCetiRoadmap.ConvexAnalysisAndDuality
 

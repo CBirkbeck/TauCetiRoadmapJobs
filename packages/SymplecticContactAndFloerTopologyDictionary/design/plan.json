@@ -1359,7 +1359,8 @@
             "target:6.1",
             "roadmap:CotangentLagrangian §2.2",
             "roadmap:CotangentLagrangian §4.7",
-            "roadmap:HamiltonianReduction §R1a.1"
+            "roadmap:HamiltonianReduction §R1a.1",
+            "roadmap:HamiltonianReduction §R1a.4"
           ],
           "api": [
             {
@@ -1370,7 +1371,7 @@
             {
               "name": "modelAnnulus",
               "role": "definition",
-              "statement": "A_S = {xy ∈ S, |x| = |y|}, with λ₀ = π*(½|w| d(arg w)) on it"
+              "statement": "A_S = {xy ∈ S, |x| = |y|}, with λ₀ = π*(½|w| d(arg w)) on A_S ∖ {0}; the form ½|w| d(arg w) is smooth on ℂ ∖ {0} and has no continuous extension across 0"
             },
             {
               "name": "surgeryModel",
@@ -1387,7 +1388,7 @@
             {
               "name": "model_lagrangian",
               "kind": "computation",
-              "statement": "A_σ is Lagrangian via the moment map ½(|x|² − |y|²)"
+              "statement": "A_σ is Lagrangian: µ = ½(|x|² − |y|²) is the moment map of the circle action (e^{−iφ}x, e^{iφ}y), whose generator X = (−ix, iy) has ι_X ω₀ = dµ; the opposite action has moment map −µ"
             },
             {
               "name": "clifford_torus",
@@ -1405,6 +1406,11 @@
               "statement": "µ_D of a filling fills the same link"
             },
             {
+              "name": "closed_if_L_closed",
+              "kind": "non-example",
+              "statement": "µ_D(L) is embedded Lagrangian, and closed in W if L is; removing from L = A_{ℓ₊} a point outside the closure of a bounded U gives valid data whose surgery is not closed"
+            },
+            {
               "name": "balanced_graphs",
               "kind": "computation",
               "statement": "ℓ₊ = graph of h, ℓ₋ = graph of sg − h is balanced for exactly one s > 0; the mirror s = 0 is not"
@@ -1417,7 +1423,7 @@
             {
               "name": "balance_exactness",
               "kind": "compatibility",
-              "statement": "with Φ*β − λ₀ exact on U, the primitive of β changes on the far collar by −½∫ wind_C |w|⁻¹ dA, zero when balanced; the mirror gives a loop meeting ∂D once a nonzero period"
+              "statement": "with Φ*β − λ₀ exact on U, the primitive of β changes on the far collar by −½∫ wind_C |w|⁻¹ dA (Stokes on ℂ ∖ {0} outside a disc |w| < δ, then δ → 0), zero when balanced; the mirror gives a loop meeting ∂D once a nonzero period"
             }
           ]
         },
@@ -2125,7 +2131,7 @@
           "id": "10.1",
           "kind": "definition",
           "name": "equivariant Conley index",
-          "statement": "For a G-equivariant flow, isolated invariant sets, index pairs (N, L) and the pointed G-homotopy type of N/L; existence and invariance cited.",
+          "statement": "For a G-equivariant flow, isolated invariant sets, index pairs (N, L) and the pointed G-homotopy type of N/L with base point [L], N/∅ being N with a disjoint base point; existence and invariance cited.",
           "hypotheses": [
             "G compact Lie group",
             "M locally compact Hausdorff G-space",
@@ -2165,7 +2171,7 @@
             {
               "name": "linear",
               "kind": "computation",
-              "statement": "a hyperbolic linear flow has index (V⁻)⁺"
+              "statement": "a hyperbolic linear flow has index (V⁻)⁺; for V⁻ = 0, L = ∅ and N/∅ = N₊ ≃ S⁰"
             },
             {
               "name": "fixed_points",
@@ -2309,7 +2315,7 @@
         "§R1a.1",
         "§R1a.4"
       ],
-      "what": "Hamiltonian paths and compactly supported flux"
+      "what": "Hamiltonian paths on compact manifolds and with common compact support on noncompact ones, and compactly supported flux"
     },
     {
       "roadmap": "ConvexAnalysisAndDuality",
