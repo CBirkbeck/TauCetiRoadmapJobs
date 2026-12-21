@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "NoPatchRuleByDiagonalization"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI at commit 25d68c0: NumberTheory/Transcendence/Tensor/Diagonal and AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/NoPatch.lean; files and declarations as each section's Source line names them"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/Flavor.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/Flavor.lean"
+fetched_at = "2026-12-21T15:37:21Z"
+sha256 = "8ee249380f5f82ef4de7e22e73716525fcb355edf6a2945b9b761c8490da52fa"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+version_note = "Machine-written Lean 4 development in the publisher's own public repository openai/math (LICENSE and lean/LICENSE: Apache-2.0), unrefereed and not a pinned library; read as text, nothing built. Commit 25d68c0 is the one PlanarPricesInPositiveCharacteristic records for the same folders. Fetched file: Diagonal/Flavor.lean; Final, Near, Soup, SoupFast, Host, GrammarSpec and PatchSpec of the folder D and SpectralPrices/NoPatch.lean were read through the sources service at the same commit for the triage, and the file-and-line locators of the filed text agree with them there. Cite modules by file and declaration at this commit; line numbers move with every commit. Locators of forms only, never a route the roadmap relies on."
+
+[[source]]
+id = "OAI26"
+authors = "OpenAI"
+title = "Euclidean geometry in the asymptotic spectrum of tensors"
+year = 2026
+venue = "OpenAI Math Release preprint, November 24, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "Section 16, A diagonal argument on the external wires (begins p. 77)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+fetched_at = "2026-12-21T15:38:02Z"
+sha256 = "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["13"]
+version_note = "paper.pdf at commit 25d68c0 of openai/math (folder preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026), Apache-2.0; the same file (same sha256) that ArithmeticTensorPricesPartII and PlanarPricesInPositiveCharacteristic record. The page number 77 is the one printed in the table of contents and in the running heads. Its Section 16 runs a different diagonal argument (spectral flats over a finite field, tensors on external wire ends); cited for comparison only, and no statement rests on it."
