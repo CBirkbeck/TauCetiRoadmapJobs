@@ -1,0 +1,72 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RegularCellComplexes"
+
+[[source]]
+id = "DouglasDorn2021"
+authors = "Christoph Dorn, Christopher L. Douglas"
+title = "Framed combinatorial topology"
+year = 2021
+arxiv = "2112.14700v1"
+locator_scheme = "theorem"
+locator = "Definition 1.204, Proposition 1.206, Definition 1.219, Remark 1.220, Proposition 3.28, Terminology 3.29"
+url = "https://arxiv.org/abs/2112.14700v1"
+fetched_from = "https://arxiv.org/pdf/2112.14700v1"
+fetched_at = "2026-12-21T03:06:39Z"
+sha256 = "8c97711ac7cb5bd008ef273f9fb198a8d7d90fbb33131033e2dfa5b69008db58"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["2.1", "2.2", "3.1", "3.2"]
+
+[[source]]
+id = "Wachs2007"
+authors = "Michelle L. Wachs"
+title = "Poset Topology: Tools and Applications"
+year = 2006
+arxiv = "math/0602226v2"
+locator_scheme = "theorem"
+locator = "Theorems 3.1.5, 3.1.6, 3.1.11, 3.1.12"
+url = "https://arxiv.org/abs/math/0602226v2"
+fetched_from = "https://arxiv.org/pdf/math/0602226v2"
+fetched_at = "2026-12-21T03:07:06Z"
+sha256 = "c23fb90ff3cb3973468e126466f9d9f7dbb8761ed28426d09f6006d557402b08"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2, lecture notes; cited by the theorem numbers of this version"
+cited_for = ["3.1", "3.2"]
+
+[[source]]
+id = "Lickorish1999"
+authors = "W. B. R. Lickorish"
+title = "Simplicial moves on complexes and manifolds"
+year = 1999
+venue = "Geometry & Topology Monographs 2 (Proceedings of the Kirbyfest), 299-320"
+arxiv = "math/9911256"
+locator_scheme = "theorem"
+locator = "Definition 3.1, Definition 3.3, Theorem 3.6, Lemma 3.7, Theorem 3.8, Theorem 3.9"
+url = "https://arxiv.org/abs/math/9911256"
+fetched_from = "https://arxiv.org/pdf/math/9911256"
+fetched_at = "2026-12-21T03:07:49Z"
+sha256 = "76d6bd2f0fbf237d08535346303f63f672d9feebd274b1fc7184ce9a595edb3b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv text carries the published pagination of Geom. Topol. Monogr. 2"
+cited_for = ["3.2"]
+
+[[source]]
+id = "Bjorner1984"
+authors = "A. Björner"
+title = "Posets, Regular CW Complexes and Bruhat Order"
+year = 1984
+venue = "European Journal of Combinatorics 5"
+doi = "10.1016/S0195-6698(84)80012-8"
+locator_scheme = "theorem"
+locator = "Section 3, Proposition 3.1, Proposition 4.5"
+url = "https://doi.org/10.1016/S0195-6698(84)80012-8"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.1", "2.2", "3.2"]
