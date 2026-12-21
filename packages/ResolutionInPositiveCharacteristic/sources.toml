@@ -16,7 +16,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "commit 25d68c0 (the update of December 19, 2026), Apache-2.0; machine-written and not refereed, consulted as text; the other files named in the locator were read at the same commit"
-cited_for = ["1.1", "2.1", "2.2", "2.3", "3.1", "3.2", "3.4", "5.1", "5.2", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "7.1", "7.2", "7.3", "8.1", "8.2", "9.2", "10.2", "10.3", "10.4", "10.5", "SchemeAndStackFoundations §0.32 (addition)", "SchemeAndStackFoundations §4.26 (addition)", "LocalUniformization §0.5 (addition)", "LocalUniformization §2.6 (addition)", "IntegralClosureOfIdealsAndReductionsPartII §§6.8 and 6.9 (additions)", "IntegralClosureOfIdealsAndReductionsPartII §10.4 (addition)", "StableReduction §2.9 (addition)"]
+cited_for = ["1.1", "2.1", "2.2", "2.3", "3.1", "3.2", "3.3", "4.1", "4.2", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "6.1", "6.2", "6.3", "7.1", "7.2", "8.1", "9.1", "9.2", "9.3", "9.4", "SchemeAndStackFoundations §0.32 (addition)", "SchemeAndStackFoundations §4.26 (addition)", "LocalUniformization §0.5 (addition)", "LocalUniformization §2.6 (addition)", "IntegralClosureOfIdealsAndReductionsPartII §§6.8 and 6.9 (additions)", "IntegralClosureOfIdealsAndReductionsPartII §10.4 (addition)", "StableReduction §2.9 (addition)"]
 
 [[source]]
 id = "Jan16"
@@ -25,7 +25,7 @@ title = "Hasse principles for higher-dimensional fields"
 year = 2009
 arxiv = "0910.2803v2"
 locator_scheme = "theorem"
-locator = "Definition 4.18"
+locator = "Definition 4.18; §2 (the condition for simple normal crossings, recalled after RS2(U))"
 url = "https://arxiv.org/abs/0910.2803v2"
 fetched_from = "https://arxiv.org/pdf/0910.2803v2"
 fetched_at = "2026-12-21T01:37:52Z"
@@ -33,8 +33,8 @@ sha256 = "99ccd6b5ea5c2aef30d98c3b60e060c1169dd77e32d45542b513d4a6ca90f6f4"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "arXiv v2, pp. 39-40; published in Annals of Mathematics 183 (2016); cite the arXiv numbering"
-cited_for = ["10.5"]
+version_note = "arXiv v2, pp. 39-40 (Definition 4.18) and p. 14 (§2); published in Annals of Mathematics 183 (2016); cite the arXiv numbering"
+cited_for = ["9.4"]
 
 [[source]]
 id = "Stacks"
@@ -42,7 +42,7 @@ authors = "The Stacks Project Authors"
 title = "The Stacks Project, chapter Morphisms of Schemes"
 year = 2026
 locator_scheme = "tag"
-locator = "Tag 01VW; Tag 01W8; Tag 01W9; Tag 01WC; Tag 01WE; Tag 01WF"
+locator = "Tag 01VM; Tag 01VW; Tag 01W8; Tag 01W9; Tag 01WC; Tag 01WE; Tag 01WF"
 url = "https://stacks.math.columbia.edu/download/morphisms.pdf#nameddest=01W8"
 fetched_from = "https://stacks.math.columbia.edu/download/morphisms.pdf#nameddest=01W8"
 fetched_at = "2026-12-21T04:05:07Z"
@@ -50,5 +50,5 @@ sha256 = "d4496f8db47d0e29940d8724b3669491e8e14c2925cc76d42881208e30fad1a7"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "the chapter PDF Morphisms of Schemes, fetched as one file; tags 01VW, 01W8, 01W9, 01WC, 01WE and 01WF read there (01W9 is Lemma 44.3 and 01WC Lemma 44.5 of the chapter, printed p. 102)"
-cited_for = ["StableReduction §2.9 (addition)"]
+version_note = "the chapter PDF Morphisms of Schemes, fetched as one file; tags 01VM, 01VW, 01W8, 01W9, 01WC, 01WE and 01WF read there (01VM is Definition 39.1 of the chapter, printed p. 86; 01W9 is Lemma 44.3 and 01WC Lemma 44.5, printed p. 102)"
+cited_for = ["8.2", "StableReduction §2.9 (addition)"]
