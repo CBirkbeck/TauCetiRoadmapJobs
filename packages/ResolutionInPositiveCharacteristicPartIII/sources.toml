@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ResolutionInPositiveCharacteristicPartIII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folders lean/OAI/AlgebraicGeometry/Resolution/Simultaneous (PiecewiseLinear.lean, CommonMax.lean, FieldValues.lean, SymbolHeight.lean, Costs.lean, Extension.lean, DegreeFiltration.lean; CartierFrame; FormalMotion; CappedMotion; OrbitCutoff), lean/OAI/RingTheory/LogValuation, lean/OAI/RingTheory/ValueField and lean/OAI/RingTheory/Frobenius; module paths, declarations and lines per section of the filing"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CappedMotion/Orthogonality.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CappedMotion/Orthogonality.lean"
+fetched_at = "2026-12-21T16:08:54Z"
+sha256 = "d96cfb97510843d265a30b877c3b37c619feeb61b83b6a0df612e94d3172b28a"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "commit 25d68c0 (the update of December 19, 2026, which adds family 386), Apache-2.0; machine-written and not refereed, consulted as text, nothing built; the same key as Part I and Part V. Read through the sources service at that commit: Simultaneous/CappedMotion/{Abhyankar, Orthogonality, FiniteTests}, Simultaneous/{FieldValues, SymbolHeight, CommonMax, Costs}, Simultaneous/OrbitCutoff/Stabilization, Simultaneous/CartierFrame/OrbitTransfer, Simultaneous/FormalMotion/Orbit, LogValuation/{FiniteRankInduction, Chain, AbhyankarExtension, OrthogonalPBasis}, ValueField/Ultrapower; their declaration lines agree with the filing. Simultaneous/Extension.lean and Simultaneous/CartierFrame/Jacobian.lean were refused by the service (unrecognised file) and were not read."
+cited_for = ["Final target T1 (Part II §4)", "Final targets T2-T13", "the named statement (filed §12)"]
