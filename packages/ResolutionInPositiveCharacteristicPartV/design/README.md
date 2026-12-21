@@ -590,7 +590,7 @@ The weight is w(x, j) = ⟨deg_j, ρ(x)⟩. On I = J ⊔ T, the axis t has chara
 
 A frame F′ with axes T′ *refines* F when four conditions hold:
 
-- its weights are ≤ those of F;
+- its weights w′(x, j), for j ∈ J, are ≤ those of F (axis radii are not compared, T′ being in general another set than T);
 - ρ(x) = 0 implies ρ′(x) = 0;
 - equal characters of F stay equal in F′;
 - zero characters stay zero, and nonpositive characters stay nonpositive.
@@ -607,13 +607,14 @@ Prove:
 *Needs:* 4.1.
 
 *API.*
-- If F′ has bounds and refines F, every index inactive at x for F′ is inactive for F.
+- If F′ has bounds and refines F, every j ∈ J inactive at x for F′ is inactive for F (the contrapositive of (b)). Axes are not covered: an axis active for F may be inactive for F′ (Checks).
 
 Route: (a) is immediate. For (b), v ≤ w′ ≤ w, so v = w forces v = w′.
 
 **Checks.**
 
 - *Weights must not grow.* For deg_a = (−1, −1) and ρ(x) = (1, 1), halving the radii raises the weight of a from −2 to −1. So the halved frame does not refine the original, although it keeps zero radii and every character.
+- *Axes need not stay active.* Take X = {x}, J = {j}, T = T′ = {1, 2}, v(x, j) = 0 and deg_j = deg′_j = (0, 0), with radii ρ(x) = (1, 0) for F and ρ′(x) = (0, 1) for F′. Both frames have bounds, and F′ refines F: both weights of j are 0, ρ(x) ≠ 0, and the only character is zero in both. The active sets are {j, 2} for F and {j, 1} for F′. So j stays active, as (b) says, but axis 2 is active for F and inactive for F′: (b) and its contrapositive hold on J only.
 
 *Status (as filed):* definitions T1.
 
@@ -633,7 +634,7 @@ A *subdivision* of F along the ray is a frame F′ with axes T ⊔ {∗}. Its in
 - ∗ is active at x if some index active for F has positive remainder;
 - when ∗ is active at x, every old index active for F′ was active for F.
 
-(OAI26lib, G/Cox/Ray.lean: Ray, remainder, height; G/Cox/Subdivision.lean: Subdivision, exists_subdivision, refinesComparisons.)
+(OAI26lib, G/Cox/Ray.lean: Ray, remainder, height, Subdivision; G/Cox/Subdivision.lean: exists_subdivision, refinesComparisons.)
 
 Prove:
 
@@ -651,7 +652,7 @@ Route:
 1. *(a), the construction.* The new characters are (deg_j, ⌊⟨deg_j, r⟩/q⌋). The new radii are (ρ(x) − s(x)·r, q·s(x)), where s(x) ≥ 0 is the largest element such that each weight minus remainder·s(x) stays above the value, axes having value 0. It exists because r ≠ 0 bounds s(x) through some axis.
 2. *(a), the new weights.* The weight of j becomes w(x, j) − rem(j)·s(x). So an active index keeps its weight, and an index made tight with positive remainder becomes active.
 3. *(a), the clauses.* An active index of positive remainder forces s(x) = 0, which makes ∗ active. Where ρ(x) = 0, an axis with r_t > 0 is active, so the new radii vanish. s(x) = 0 keeps the active set. Floors keep equal, zero and nonpositive characters so. For q = 1, every remainder of J vanishes.
-4. *(b), setup.* Let d ∈ D be admissible at x for F₀ through j, with ⟨d, w₀(x)⟩ ≥ 0. Let δ = Σ_i d_i·deg_i for F and δ′ the same for the subdivision. Indices inactive for F are inactive for F₀ (4.2(b)), so d_i ≤ (e_j)_i there.
+4. *(b), setup.* Let d ∈ D be admissible at x for F₀ through j, with ⟨d, w₀(x)⟩ ≥ 0. Let δ = Σ_i d_i·deg_i for F and δ′ the same for the subdivision. Indices of J inactive for F are inactive for F₀ (4.2(b)), so d_i ≤ (e_j)_i there.
 5. *(b), old axes.* At an old axis of nonzero new radius, the old radius is nonzero, and δ′_t = δ_t ≥ 0.
 6. *(b), the new axis.* If ∗ has nonzero radius, it is inactive, so the indices active for F have remainder 0. Then q·δ′_∗ = ⟨δ, r⟩ − Σ_i d_i·rem_i, with:
    - ⟨δ, r⟩ ≥ 0, since r_t = 0 wherever ρ(x)_t = 0;
@@ -986,9 +987,9 @@ An *ample presentation* consists of:
 Route:
 
 1. *The refinement.* Apply 4.7 to the anchored frame and to D′ = {e_j − a : j ∈ J, a ∈ D}.
-2. *Compatibility.* Values ≤ new weights ≤ old weights, so active indices stay active. Base characters stay 0, mark characters stay equal and ≤ 0, and zero radii stay zero.
+2. *Compatibility.* Values ≤ new weights ≤ old weights, so active indices of J stay active; in particular an active mark stays active. Base characters stay 0, mark characters stay equal and ≤ 0, and zero radii stay zero.
 3. *Vector bounds.* Take a scalar expansion at x for the anchored frame F₀, with a ∈ D, and write w₀ for the weights of F₀ and deg′ for the characters of the new frame:
-   - a ≥ 0 at the indices inactive for F₀. The indices inactive for the new frame are among them (4.2(b)), so the expansion is a Cartier expansion at x for the new frame;
+   - a ≥ 0 at the indices of J inactive for F₀. The indices of J inactive for the new frame are among them (4.2(b)), so the expansion is a Cartier expansion at x for the new frame;
    - e_j − a is admissible at x for F₀, and ⟨e_j − a, w₀(x)⟩ = w₀(x, j) − ⟨a, w₀(x)⟩ ≥ 0 by the scalar bound;
    - so, as the new frame refines the comparisons of D′ over F₀, (deg′_j − Σ_i a_i·deg′_i)_t ≥ 0 wherever the new ρ(x)_t ≠ 0.
 
@@ -1313,7 +1314,7 @@ Elsewhere:
 
   The section rests on DerivedDeRhamCohomology §0.23 (p-bases of fields, for the residue field in (c)), and on Mathlib `Algebra.FormallySmooth`, `IsRegularLocalRing`, `Ideal.toCotangent`, `Algebra.EssFiniteType`, `Derivation`, `KaehlerDifferential` and `Algebra.trdeg`.
 
-  Used in 7.3. OAI26lib: FR/PBasis.lean (IsPIndependent, IsPSpanning, IsPBasis, coeff); FR/Etale.lean (IsPBasis.formallySmooth); FR/RegularLocalRing.lean (finrank_absoluteDerivation_eq_embeddingDim_add_trdeg, regular_iff_finrank_absoluteDerivation_le, isPBasis_of_isPSpanning, regular_of_isPSpanning, IsPBasis.partialParameters).
+  Used in 7.3. OAI26lib: FR/PBasis.lean (IsPIndependent, IsPSpanning, IsPBasis, coeff); FR/Etale.lean (IsPBasis.formallySmooth); FR/RegularLocalRing.lean (finrank_absoluteDerivation_eq_embeddingDim_add_trdeg, regular_iff_finrank_absoluteDerivation_le, isPBasis_of_isPSpanning, isPBasis_of_isPSpanning_local, regular_of_isPSpanning, IsPBasis.partialParameters).
 
 ### From TauCetiRoadmap.PurityForFlatCohomology
 
