@@ -483,9 +483,10 @@
      "id": "1.3",
      "kind": "definition",
      "name": "ThickCross.Tilt",
-     "statement": "A tilt of scale r: an endomorphism T with isomorphisms T^*H_x ≅ H_x^r, T^*H ≅ H^r sending x, y, w, z to their r-th powers, fixing the marked points, finite, flat, surjective, universally injective of rank r²; over k, contractive; a board of degree d and scale q: a panel with π and D smooth and a contractive tilt Q of scale q ≥ 2 over k, q a power of char k; synchronised endomorphisms. T_n : D_{rn} → D_n is a base change of T, of rank r²; composites and iterates are tilts, and T^e is contractive for e ≥ 1 when T is.",
+     "statement": "A tilt of scale r on a flag: an endomorphism T with isomorphisms T^*H_x ≅ H_x^r, T^*H ≅ H^r sending x, y, w, z to their r-th powers, finite, flat, surjective, universally injective of rank r²; on a panel a tilt must moreover fix the marked points p_β (a general flag has none); over k (for a structure morphism π : X → Spec k), contractive; a board of degree d and scale q: a panel with π and D smooth and a contractive tilt Q of scale q ≥ 2 over k, q a power of char k; synchronised endomorphisms. T_n : D_{rn} → D_n is a base change of T, of rank r²; composites and iterates are tilts, and T^e is contractive for e ≥ 1 when T is.",
      "hypotheses": [
-      "a panel over a field k"
+      "a flag on a scheme X",
+      "for the marked-point condition and for boards: a panel over a field k"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -523,6 +524,16 @@
        "name": "phi_x_unique_needs_x_nonzero",
        "kind": "counterexample",
        "statement": "on X = Spec 𝔽₃ with H_x = H = O, x = 0, y = 1, w = 0 and all marks 0, the identity with φ = id is a tilt of scale 1 with φ_x = id and with φ_x = 2·id (both send 0 to 0), so tilt data are not unique; with x = 1 the multiplier is forced to be 1. On integral X with x ≠ 0 and y ≠ 0 (every panel) the tilt data on T are unique"
+      },
+      {
+       "name": "translation_tilt_general_flag",
+       "kind": "example",
+       "statement": "on X = 𝔸¹ = Spec 𝔽₃[t] with H_x = H = O, x = 0, y = 1, w = 0 and all marks 0, the translation t ↦ t + 1 with φ_x = φ = id meets the four equations (0 = 0, 1 = 1, 0 = 0, 1 = 1) and has rank 1 = 1²: a tilt of scale 1 of this flag, which has no marked points, moving each 𝔽₃-rational point"
+      },
+      {
+       "name": "panel_involution_moves_marked_points",
+       "kind": "counterexample",
+       "statement": "on ℙ² over 𝔽̄_p, p odd, with H_x = H = O(2), x = Y² − XZ, y = X² − Z², w = X² + Z² (a panel of degree 4, marked points u = t/s with u⁴ = 1 and u⁴ = −1 on the conic (s² : st : t²)), the involution (X : Y : Z) ↦ (X : −Y : Z) fixes x, y, w, z and has rank 1, but acts by u ↦ −u and fixes no marked point: it meets every other tilt condition of scale 1 and is no tilt of the panel"
       },
       {
        "name": "squares_char3",
@@ -1037,7 +1048,8 @@
       "target:0.4",
       "target:0.5",
       "target:0.6",
-      "mathlib:Matrix.rank"
+      "mathlib:Matrix.rank",
+      "tauceti:Matrix.rank_le_iff_forall_det_submatrix_eq_zero"
      ],
      "api": [],
      "tests": [
@@ -1178,8 +1190,9 @@
      "id": "6.4",
      "kind": "theorem",
      "name": "ThickCross.Board.correctable",
-     "statement": "For k infinite and A ready at t, every twisted bundle E on D_n with class A|_{D_n} is correctable at t: some morphism to the trivial bundle twisted by H^t is invertible at every geometric point over a marked point.",
+     "statement": "On a panel over k, for k infinite and A ready at t, every twisted bundle E on D_n with class A|_{D_n} is correctable at t: some morphism to the trivial bundle twisted by H^t is invertible at every geometric point over a marked point.",
      "hypotheses": [
+      "a panel over a field k",
       "k infinite"
      ],
      "locator": {

@@ -724,12 +724,16 @@ A *tilt of scale `r`* on a flag is an endomorphism `T` of `X` with `r > 0`, toge
 isomorphisms `φ_x : T^*H_x ≅ H_x^{⊗r}` and `φ : T^*H ≅ H^{⊗r}`, such that:
 
 - `φ_x(T^*x) = x^r`, `φ(T^*y) = y^r`, `φ(T^*w) = w^r` and `φ(T^*z) = z^r`;
-- `T` fixes every marked point;
 - `T` is finite, flat, surjective and universally injective, of rank `r²` at every point
   (Mathlib `AlgebraicGeometry.Scheme.Hom.finrank`).
 
-`T` is *over `k`* if `π ∘ T = π`. It is *contractive* if, for every `p`, the local map
-`O_{X,T(p)} → O_{X,p}` sends the maximal ideal into the square of the maximal ideal.
+On a panel a tilt must moreover fix the marked points: `T(p_β) = p_β` as points of `X` for every
+`β ∈ Mark_d`. A general flag has no marked points (§1.2 defines them for a panel only), and a tilt
+of it is subject to the two conditions above alone.
+
+For a structure morphism `π : X → Spec k`, `T` is *over `k`* if `π ∘ T = π`. It is *contractive*
+if, for every `p`, the local map `O_{X,T(p)} → O_{X,p}` sends the maximal ideal into the square of
+the maximal ideal.
 
 A *board of degree `d` and scale `q` over `k`* is a panel such that:
 
@@ -778,6 +782,21 @@ API:
   scale 1 with `φ_x = id` and also with `φ_x = 2·id`: both send `T^*x = 0` to `0 = x`. The two
   differ at 1 (values 1 and 2). On the point flag of the second Check, where `x = 1`, the equation
   `c·1 = 1` forces the multiplier `c = 1`.
+- *A tilt of a general flag need not fix any point.* On `X = 𝔸¹ = Spec 𝔽₃[t]` with
+  `H_x = H = O`, `x = 0`, `y = 1`, `w = 0` and all marks 0 (a flag, since `y` has no zero), the
+  translation `t ↦ t + 1` with `φ_x = φ = id` meets the four equations (`0 = 0`, `1 = 1`, `0 = 0`,
+  `1 = 1`) and is an automorphism, of rank `1 = 1²`. It is a tilt of scale 1, and it moves each of
+  the three `𝔽₃`-rational points.
+- *On a panel the marked-point condition is not implied by the others.* On `ℙ²` over `𝔽̄_p`, `p`
+  odd, with coordinates `(X : Y : Z)`, `H_x = H = O(2)`, `x = Y² − XZ`, `y = X² − Z²` and
+  `w = X² + Z²` (no common zero), the curve `D` is the conic `(s : t) ↦ (s² : st : t²)`, on which
+  `y = s⁴ − t⁴` and `w = s⁴ + t⁴`. So `[y : w]` has degree 4, the marked points are `t/s = u` with
+  `u⁴ = 1` on the axis `y = 0` and `u⁴ = −1` on the axis `w = 0`, all eight lie in the affine open
+  `U_z = {X ≠ 0}`, where marks with the values `δ_{ij}` exist, and this is a panel of degree 4. The
+  involution `(X : Y : Z) ↦ (X : −Y : Z)`, with `φ_x = φ` the isomorphism given by its linear lift
+  `diag(1, −1, 1)`, sends `x`, `y`, `w`, `z` to themselves and has rank `1 = 1²`, but it acts on
+  `D` by `u ↦ −u` and fixes none of the eight marked points: it meets every other condition of a
+  tilt of scale 1 and is no tilt of the panel.
 - The rank condition `r²` excludes the Frobenius of a smooth curve over a perfect field, which has
   rank `r` (§0.8).
 - *The thickening map has rank `r²`.* On `𝔸² = Spec k[u, v]` over a perfect field of
@@ -810,9 +829,9 @@ Prove:
 Route.
 
 - (i) By §0.8, the Frobenius `F` acts on `x`, `y`, `w`, `z` and `H` through the canonical
-  isomorphisms `F^*L ≅ L^{p^e}`. It is the identity on points, it is a universal homeomorphism,
-  and it is finite and flat of rank `p^{2e}`. It sends `𝔪` into `𝔪^{[p^e]}`, which lies in `𝔪²`
-  when `e ≥ 1`.
+  isomorphisms `F^*L ≅ L^{p^e}`. It is the identity on points (so on a panel it fixes the marked
+  points), it is a universal homeomorphism, and it is finite and flat of rank `p^{2e}`. It sends
+  `𝔪` into `𝔪^{[p^e]}`, which lies in `𝔪²` when `e ≥ 1`.
 - (ii) These finitely many data and the smoothness of `X` and `D` are of finite presentation, so
   they descend to a model `X₀` over a finite subfield `𝔽_{p^{n₀}}` of `k`
   (SchemeAndStackFoundations §0.9). For `n₀ | n`, the `p^n`-power Frobenius of `X₀` is linear over
@@ -1580,8 +1599,9 @@ Route.
   `1 < e`), `σ` extends to `X`. Since `H⁰(X, (P ⊗ P)(−dD)) = 0`, with `P ⊗ P` bounded by the
   tensor rule, the `2 × 2` minors of the extension vanish on `X`, because they vanish on `dD`.
 - At the generic point, a nonzero matrix of rank one over a local ring with a unit entry is a
-  column times a row (Mathlib: a matrix over a field has rank at most one iff its `2 × 2` minors
-  vanish). The column is a twisted line of charge `g` there, which is a generic line.
+  column times a row (a matrix over a field has rank at most one iff its `2 × 2` minors vanish:
+  Tau Ceti `Matrix.rank_le_iff_forall_det_submatrix_eq_zero` with `p = 1`). The column is a twisted
+  line of charge `g` there, which is a generic line.
 
 **Checks.**
 
@@ -1595,7 +1615,8 @@ Route.
 Locator: OAI26lib, BrauerRestriction/RankOne.lean (Slab.Threshold, Slab.RankOne) and
 BrauerRestriction/RankOneProof.lean. The manuscript's counterpart is OAI26TCD Lemma 5.5 (p. 28),
 whose obstruction is the order of a Brauer class.
-*Needs:* 2.2; 2.3; 2.6; 0.4; 0.5; 0.6; Mathlib `Matrix.rank`.
+*Needs:* 2.2; 2.3; 2.6; 0.4; 0.5; 0.6; Mathlib `Matrix.rank`; Tau Ceti
+`Matrix.rank_le_iff_forall_det_submatrix_eq_zero`.
 
 ### 5.2 The barrier
 
@@ -1785,10 +1806,10 @@ ScalarGood, EvalGood), UniformRankGap/Vacuum.lean and UniformRankGap/ShadowVac.l
 
 ### 6.4 Correction of rows
 
-For `n ≥ 1`, a twisted bundle `E` of index `M` on `D_n` is *correctable at `t`* if some morphism
-from `E` to the trivial bundle of index `M` twisted by `H^t` has a matrix that is invertible at
-every geometric point centred at a marked point. Prove: for `k` infinite, a class `A` on `X` ready
-at `t` for `H`, and `E` on `D_n` with class `A|_{D_n}`, `E` is correctable at `t`.
+On a panel over `k` and for `n ≥ 1`, a twisted bundle `E` of index `M` on `D_n` is *correctable at
+`t`* if some morphism from `E` to the trivial bundle of index `M` twisted by `H^t` has a matrix that
+is invertible at every geometric point centred at a marked point. Prove: for `k` infinite, a class
+`A` on `X` ready at `t` for `H`, and `E` on `D_n` with class `A|_{D_n}`, `E` is correctable at `t`.
 
 Route. `V(A)^∨(t)` is globally generated. So for each marked point, some `rank A` sections form a
 basis of its fibre there. Over an infinite field, a nonzero product of the finitely many
@@ -2093,6 +2114,9 @@ differences of form matter.
   `K`, an additive isomorphism from Mathlib's `BrauerGroup K` to Mathlib's continuous `H²` of
   `Gal(K^s/K)` with coefficients `K^{s×}`, sending the class of a crossed product to the inflated
   class of its cocycle); used in 2.7(iii).
+- `TauCeti/LinearAlgebra/Matrix/Rank.lean`: `Matrix.rank_le_iff_forall_det_submatrix_eq_zero`
+  (over a field, a matrix with finite row and column types has rank at most `p` iff all its
+  `(p + 1) × (p + 1)` minors vanish); used in 5.1.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
