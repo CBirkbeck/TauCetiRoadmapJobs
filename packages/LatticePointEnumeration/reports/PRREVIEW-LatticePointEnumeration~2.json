@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LatticePointEnumeration~2",
+  "head": "b831d87db865f0672712db2bdac41091160f38b3",
+  "pr": 6060,
+  "folder": "LatticePointEnumeration",
+  "date": "2026-12-21",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 113 changed lines since 4610b53. Checked: the previous R01 (repaired), C01-C06 and N01-N02 (repaired), N03 (unchanged, written again as N01); every changed passage of README.md and Suggested.lean, with computed instances for the section 5.2 Check, the pole order without E != 0, the vertex hypothesis of exists_quasipolynomial_latticeCount and the proved latticeCount_zero; the seven supplier citations of the changed sections at this head; dependency check (0 problems), section check (0 findings), citation-sign check (0 problems); elaboration of Suggested.lean: 31 sorry warnings and one unused-section-variable warning on latticeCount_zero, which is the one finding (R01, P2), repaired by `omit [Fintype i] in` as tested on a scratch copy; no change outside the pull request's own folders; title and description read against the head. Sources were not re-read (the change removes locators only); Barvinok remains unreadable.",
+  "text": "9bafebea0c281665",
+  "supplier_gaps": "add"
+ }
+}
