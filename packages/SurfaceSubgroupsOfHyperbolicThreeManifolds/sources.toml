@@ -111,3 +111,98 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 cited_for = ["0.8"]
+
+[[source]]
+id = "BersRoyden"
+authors = "Lipman Bers, H. L. Royden"
+title = "Holomorphic families of injections"
+year = 1986
+venue = "Acta Math. 157 (1986)"
+doi = "10.1007/BF02392595"
+locator_scheme = "theorem"
+locator = "Theorem 1 (the dilatation bound (1 + |t|)/(1 − |t|), as Jiang, arXiv math/0508288v1, p. 3, cites it)"
+url = "https://doi.org/10.1007/BF02392595"
+licence_class = "none"
+status = "uncertified"
+version_note = "the sources service classes the DOI as paywalled; cited by its locator without the text"
+cited_for = ["0.8"]
+
+[[source]]
+id = "DouadyBourbaki"
+authors = "Adrien Douady"
+title = "Prolongement de mouvements holomorphes [d'après Slodkowski et autres]"
+year = 1995
+venue = "Séminaire Bourbaki exp. 775, Astérisque 227 (1995)"
+locator_scheme = "theorem"
+locator = "§2, Théorème 2 (Slodkowski's extension theorem)"
+url = "https://www.numdam.org/item/SB_1993-1994__36__7_0/"
+fetched_from = "https://www.numdam.org/item/SB_1993-1994__36__7_0.pdf"
+fetched_at = "2026-12-21T12:59:23Z"
+sha256 = "903f630b158fdbf5abcd0926ac871aa437478d4a7c1021e56f2ba7013198ba78"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["0.8"]
+
+[[source]]
+id = "Hall"
+authors = "Marshall Hall, Jr."
+title = "Coset representations in free groups"
+year = 1949
+venue = "Trans. Amer. Math. Soc. 67 (1949), 421–432"
+doi = "10.1090/S0002-9947-1949-0032642-4"
+locator_scheme = "theorem"
+locator = "Theorem 5.1 (as Aschenbrenner–Friedl–Wilton, arXiv 1205.0202v3, (C.23), and Strebel, arXiv 1204.0214v2, p. 80, cite it)"
+url = "https://doi.org/10.1090/S0002-9947-1949-0032642-4"
+licence_class = "none"
+status = "uncertified"
+version_note = "ams.org refuses the sources service (HTTP 403); cited by its locator without the text"
+cited_for = ["0.13"]
+
+[[source]]
+id = "Johannson"
+authors = "Klaus Johannson"
+title = "Homotopy equivalences of 3-manifolds with boundaries"
+year = 1979
+venue = "Lecture Notes in Math. 761, Springer (1979)"
+doi = "10.1007/BFb0085406"
+locator_scheme = "theorem"
+locator = "Corollaries 10.9 and 10.10 and Theorem 12.5 (as Canary–McCullough, Theorem 2.9.1, combine them); Chapter I"
+url = "https://doi.org/10.1007/BFb0085406"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["0.14"]
+
+[[source]]
+id = "JacoShalen"
+authors = "William H. Jaco, Peter B. Shalen"
+title = "Seifert fibered spaces in 3-manifolds"
+year = 1979
+venue = "Mem. Amer. Math. Soc. 21 (1979), no. 220"
+doi = "10.1090/memo/0220"
+locator_scheme = "page"
+locator = "p. 138, the Characteristic Pair Theorem (as Aschenbrenner–Friedl–Wilton, arXiv 1205.0202v3, cite it before their Theorem 1.8)"
+url = "https://doi.org/10.1090/memo/0220"
+licence_class = "none"
+status = "uncertified"
+version_note = "ams.org refuses the sources service (HTTP 403); cited by its locator without the text"
+cited_for = ["0.14"]
+
+[[source]]
+id = "CanaryMcCullough"
+authors = "Richard D. Canary, Darryl McCullough"
+title = "Homotopy equivalences of 3-manifolds and deformation theory of Kleinian groups"
+year = 2004
+venue = "Mem. Amer. Math. Soc. 172 (2004), no. 812"
+locator_scheme = "theorem"
+locator = "§2.9, the enclosing property (3) and Theorem 2.9.1"
+url = "https://websites.umich.edu/canary/cm.pdf"
+fetched_from = "https://websites.umich.edu/canary/cm.pdf"
+fetched_at = "2026-12-21T12:58:55Z"
+sha256 = "7cbce63e20eacae40430c867d9892f4bfd8970fbe479613c34663ea4d729946a"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "the authors' version on the first author's page"
+cited_for = ["0.14"]
