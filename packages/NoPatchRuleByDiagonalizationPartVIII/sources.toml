@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "NoPatchRuleByDiagonalizationPartVIII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal at commit 25d68c0: GrammarReset (filed sections 1-3), Clip (section 4), GrammarExpand (sections 5-8), GrammarStep (sections 9-13), with GrammarSpec, PatchSpec, PatchLocal, GrammarSocket and GrammarProject for the notions and identities they take from earlier parts; the class terms in DiskPanel, DiskRouting and SeparatorConstruction; the final statement in lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/NoPatch.lean; files and declarations as each section's Source line names them"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean"
+fetched_at = "2026-12-21T22:36:56Z"
+sha256 = "63244883b94a883d0c42b6ac2c0deac9c92b36aca679d72411024a3faafa01d7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]
+version_note = "Machine-written Lean 4 development in the publisher's own repository openai/math (Apache-2.0), unrefereed and not pinned; read as text, nothing built. Commit 25d68c0 merges the December 19, 2026 update the filing names; Part I, Parts II and IV-VII of this family and PlanarPricesInPositiveCharacteristic record the same work under this key at that commit. Fetched file: Diagonal/GrammarStep.lean. GrammarReset, Clip, GrammarExpand, GrammarSpec, PatchSpec, PatchLocal, GrammarSocket, GrammarProject, DiskPanel, DiskRouting, SeparatorConstruction and FunctionFieldBSD/SpectralPrices/NoPatch.lean were read through the sources service at the same commit; every declaration the filed Source lines anchor to a line sits at that line there. cited_for: the filed sections 1-13. Cite modules by file and declaration; line numbers move with every commit."
