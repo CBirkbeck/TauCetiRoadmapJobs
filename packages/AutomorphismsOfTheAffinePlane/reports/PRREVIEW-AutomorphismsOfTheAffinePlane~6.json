@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphismsOfTheAffinePlane~6",
+  "head": "4ba3c23e826fa978ea2e73f28657f8fe99c6dfd7",
+  "pr": 7280,
+  "folder": "AutomorphismsOfTheAffinePlane",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since dea87c1: the previous small correction C01 is repaired (Serre, Cohomologie galoisienne, Chapter III §1 restored in the route of 4.4 and added to References); the changed passage and its one cross-roadmap citation checked; adversarial rows computed for 4.4 and 4.1; title and description checked against the head; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; fingerprint kinds for 2.1, 4.2, 4.3 read as editorial; Serre's text is paywalled and was not read.",
+  "text": "2fa242029b5ccfa0",
+  "supplier_gaps": "add"
+ }
+}
