@@ -529,7 +529,7 @@
       {
        "name": "constant_map",
        "kind": "degenerate",
-       "statement": "For constant f, P∘f has width and distance 0."
+       "statement": "For f constant with value a, the width s ↦ W(f(s)) of P∘f is W({a}) = 0 on nonempty s, so its distance and its label prices are 0; at ∅ it is W(∅), which is left free. Other tensors keep their prices: for the 3-adic entry size, the one-entry tensor 3 has price −ln 3 ≈ −1.098612."
       }
      ]
     },
@@ -669,8 +669,7 @@
       "target:4.2",
       "target:4.3",
       "target:4.4",
-      "target:4.5",
-      "gap:cn-inequality-wire-metric-classes"
+      "target:4.5"
      ],
      "api": [],
      "tests": [
@@ -811,7 +810,7 @@
      "id": "6.1",
      "kind": "definition",
      "name": "Device",
-     "statement": "Pairs (site, score), fitting, profiles, books; devices (words with a layout, a score, values in a commutative K-algebra A); pure, taps tap(s, b, x) on ℕ at s with score b·n and value x^n, products, shifts, images, bundles, rows row(r, D) on X_D × ℕ, the model device row(r, bundle(F, X)) and masks.",
+     "statement": "Pairs (site, score), fitting, profiles, books (a row pair and a finite set of pairs of lower score; the profile of a book is the maximum of the profiles of the row and of these pairs); devices (words with a layout, a score, values in a commutative K-algebra A); pure, taps tap(s, b, x) on ℕ at s with score b·n and value x^n, products, shifts, images, bundles, rows row(r, D) on X_D × ℕ, the model device row(r, bundle(F, X)) and masks.",
      "hypotheses": [
       "A a commutative K-algebra"
      ],
@@ -890,11 +889,11 @@
      "id": "6.4",
      "kind": "theorem",
      "name": "model_wire",
-     "statement": "(f) model ≥ 0, model(r, ∅) = 0, model(r, F ∪ {r}) = model(r, F); monotone in F and under fitting, invariant under a common shift of scores; model(r, {p}) = hc(d(site p, site r), score r − score p); model(r, F) ≤ Σ hc < ∞ for F good; subadditivity and the via bound.",
+     "statement": "(f), its identities: model ≥ 0, model(r, ∅) = 0, model(r, F ∪ {r}) = model(r, F); monotone in F and under fitting, invariant under a common shift of scores; model(r, {p}) = hc(d(site p, site r), score r − score p) for p of lower score. The subadditivity and the bound, which rest on the increment 6.5(g), are 6.8.",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
-      "where": "RankCircuits/Bose/Basic.lean (model_empty, model_nonneg, model_wire, model_subadd, model_via, model_attach_many, model_bound, model_real, model_adjust)"
+      "where": "RankCircuits/Bose/Basic.lean (model_empty, model_nonneg, model_wire, model_adjust); RankCircuits/Bose/Model.lean (model_mono, model_fit, model_insert)"
      },
      "prerequisites": [
       "target:5.4",
@@ -907,11 +906,6 @@
        "name": "one_tap",
        "kind": "computation",
        "statement": "model(r, {p}) at distance 2, gap 1 is ≈ 1.865504."
-      },
-      {
-       "name": "two_taps",
-       "kind": "computation",
-       "statement": "model(r, {p, p′}) ≤ 2·hc(D, c)."
       }
      ]
     },
@@ -927,8 +921,8 @@
      },
      "prerequisites": [
       "target:5.2",
-      "target:6.3",
-      "target:6.4"
+      "target:6.2",
+      "target:6.3"
      ],
      "api": [],
      "tests": [
@@ -955,6 +949,7 @@
       "target:4.6",
       "target:5.4",
       "target:6.4",
+      "target:6.8",
       "roadmap:ArithmeticTensorPricesPartII §1.1"
      ],
      "api": [],
@@ -980,7 +975,8 @@
      },
      "prerequisites": [
       "target:6.2",
-      "target:6.4"
+      "target:6.4",
+      "target:6.8"
      ],
      "api": [],
      "tests": [
@@ -988,6 +984,41 @@
        "name": "billing",
        "kind": "compatibility",
        "statement": "Probes at −1 at temperature t bill like probes at −2 at temperature 2t."
+      }
+     ]
+    },
+    {
+     "id": "6.8",
+     "kind": "theorem",
+     "name": "model_bound",
+     "statement": "(f), continued: model(r, F ∪ G) ≤ model(r, F) + model(r, G); model(r, F ∪ G) ≤ model(r, F) + model(q, G) if q ∈ F; if F is good for r, model(r, F) ≤ Σ_(p∈F) hc(d(site p, site r), score r − score p) < ∞. Route: the increment 6.5(g) with an empty set and 6.4(f) give the two inequalities; attaching pairs one at a time gives model(r, H ∪ {p_i}) ≤ model(r, H) + Σ_i model(q_i, {p_i}) for q_i ∈ H ∪ {r}; with H = ∅ and the wire values of 6.4(f) this is the bound.",
+     "hypotheses": [
+      "F good for r, for the bound"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Bose/Basic.lean (model_subadd, model_via, model_attach_many, model_bound, model_real)"
+     },
+     "prerequisites": [
+      "target:6.4",
+      "target:6.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_taps",
+       "kind": "computation",
+       "statement": "model(r, {p, p′}) ≤ 2·hc(D, c); at D = 2, c = 1 this is ≈ 3.731009."
+      },
+      {
+       "name": "one_tap_attained",
+       "kind": "compatibility",
+       "statement": "For F = {p} the bound is the equality model(r, {p}) = hc(d(site p, site r), score r − score p) of 6.4(f)."
+      },
+      {
+       "name": "goodness_needed",
+       "kind": "non-example",
+       "statement": "p with the score of r at distance D > 0 is not good for r, and model(r, {p}) = ∞: after a common shift it is the identity on ℕ × ℕ with score 0, at least D·ln N for every N by 5.2(b) and 5.4(g)."
       }
      ]
     }
@@ -1031,6 +1062,7 @@
      "prerequisites": [
       "target:6.4",
       "target:6.5",
+      "target:6.8",
       "target:7.1"
      ],
      "api": [],
@@ -1056,8 +1088,10 @@
       "where": "RankCircuits/Bose/Extrusion.lean"
      },
      "prerequisites": [
+      "target:6.8",
       "target:7.1",
-      "target:7.2"
+      "target:7.2",
+      "target:7.5"
      ],
      "api": [],
      "tests": [
@@ -1080,17 +1114,15 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "RankCircuits/Bose/Profile.lean, FlatMix.lean, Linearize.lean, Represent.lean, Formula.lean (Heat.formula, Air.formula, Air.const, thermal_formula, model_formula); compared with OAI26RHE pp. 179–180"
+      "where": "RankCircuits/Bose/Profile.lean, Linearize.lean, Represent.lean, Formula.lean (Heat.formula, Air.formula, Air.const, thermal_formula, model_formula); compared with OAI26RHE pp. 179–180"
      },
      "prerequisites": [
       "target:1.4",
       "target:1.5",
-      "target:4.4",
-      "target:4.6",
-      "target:6.6",
       "target:7.1",
       "target:7.2",
       "target:7.3",
+      "target:7.5",
       "roadmap:InfinitelyDivisibleLawsAndTriangularArrays §3.8",
       "mathlib:riesz_extension",
       "mathlib:RealRMK.rieszMeasure",
@@ -1107,6 +1139,45 @@
        "name": "unit_values",
        "kind": "computation",
        "statement": "At unit distance, gap and T both sides are ≈ 0.458675."
+      }
+     ]
+    },
+    {
+     "id": "7.5",
+     "kind": "theorem",
+     "name": "Heat.U_mix",
+     "statement": "(e) Let L be a heat on a real normed space E, r a pair, F, G, H finite sets of pairs good for r, and t ∈ [0, 1]. If every m ∈ H has p ∈ F ∪ {r} and q ∈ G ∪ {r} with site m = (1 − t)·site p + t·site q and score m ≤ (1 − t)·score p + t·score q, then U_r(H) ≤ (1 − t)·U_r(F) + t·U_r(G). This is the convexity step of the filed route of 7.4(c), used by 7.3 and 7.4.",
+     "hypotheses": [
+      "E a real normed space",
+      "F, G, H good for r",
+      "t ∈ [0, 1]"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Bose/FlatMix.lean (U_mix, with the steps mix_strict and mix_eq)"
+     },
+     "prerequisites": [
+      "target:6.6",
+      "target:6.7",
+      "target:7.1",
+      "target:7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ray_equality",
+       "kind": "computation",
+       "statement": "E = ℝ, T = 1, r = (0, 0), F = {(1, −1)}, G = {(3, −3)}, H = {(2, −2)}, t = 1/2: hc(2, 2) ≈ 0.917350 = (1/2)·hc(1, 1) + (1/2)·hc(3, 3), equality since hc is positively homogeneous."
+      },
+      {
+       "name": "strict_case",
+       "kind": "computation",
+       "statement": "F = {(−1, −1)}, G = {(1, −1)}, H = {(0, −1)}, t = 1/2: hc(0, 1) = 0 ≤ hc(1, 1) ≈ 0.458675."
+      },
+      {
+       "name": "score_condition_needed",
+       "kind": "non-example",
+       "statement": "F, G as in ray_equality and H = {(2, −1)}: hc(2, 1) ≈ 1.865504 > 0.917350."
       }
      ]
     }
@@ -1316,7 +1387,7 @@
    "sections": [
     "§3.1"
    ],
-   "what": "The Laplace law; with the two planned additions (gaps)."
+   "what": "The Laplace law (§3.1); this roadmap adds §3.11 (the Laplace law as a Gaussian variance mixture) and §11.6 (Gaussian scale mixtures with an s-finite mixing measure), planned in `gaps`."
   },
   {
    "roadmap": "InfinitelyDivisibleLawsAndTriangularArrays",
@@ -1386,7 +1457,7 @@
     "1.5",
     "9.1"
    ],
-   "detail": "StandardDistributions §11.1 has Gaussian scale mixtures with a probability mixing law only; ν_t and Λ need an s-finite, infinite mixing measure on (0, ∞). Planned as a supplier addition with its full unit in the README's supplier contracts.",
+   "detail": "StandardDistributions §11.1 has Gaussian scale mixtures with a probability mixing law only; ν_t and Λ need an s-finite mixing measure of infinite mass on (0, ∞) (ρ_∞((x, ∞)) = √(2π)/x). It is added to StandardDistributions as §11.6, the next free id at the end of Layer 11 on main (after §11.5), and cited as StandardDistributions §11.6 (by its title on Needs lines). Unit, as the package writes it into the supplier:\n\n### 11.6 Gaussian scale mixtures with an s-finite mixing measure\n\nLet E be a finite-dimensional real inner product space with standard Gaussian measure γ_E, and ρ an s-finite Borel measure on ℝ with ρ((−∞, 0]) = 0. Define M_E(ρ) as the image of γ_E ⊗ ρ under (g, r) ↦ r·g, restricted to E ∖ {0}. Prove:\n- (a) M_E(ρ + ρ′) = M_E(ρ) + M_E(ρ′), M_E(Σ_n ρ_n) = Σ_n M_E(ρ_n) for countable families, and M_E(c·ρ) = c·M_E(ρ) for c ≥ 0;\n- (b) for a ≠ 0, the image of M_E(ρ) under x ↦ a·x is M_E of the image of ρ under r ↦ |a|·r;\n- (c) M_E(ρ) is absolutely continuous for Lebesgue measure on E;\n- (d) for a Borel function f ≥ 0 on E, positively homogeneous of degree 1, and a > 0, M_E(ρ)({f > a}) = ∫_({f>0}) ρ((a/f(g), ∞)) dγ_E(g).\n\nRoute.\n- (a) Push-forward and restriction are additive and countably additive in the measure, and γ_E ⊗ · is too, for s-finite measures (Mathlib `MeasureTheory.Measure.prod_sum_right`).\n- (b) (g, r) ↦ a·r·g agrees with (g, r) ↦ |a|·r·(sign(a)·g). Moreover g ↦ −g preserves γ_E (Mathlib `ProbabilityTheory.stdGaussian_map` with the isometry −id).\n- (c) For a Lebesgue-null Borel set N ⊆ E ∖ {0}, Tonelli gives M_E(ρ)(N) = ∫ γ_E((1/r)·N) dρ(r) = 0, since γ_E is absolutely continuous and (1/r)·N is null (Mathlib `MeasureTheory.Measure.addHaar_smul`).\n- (d) f(r·g) = r·f(g) for r > 0, so the set is {(g, r) : f(g) > 0, r > a/f(g)}, and Tonelli gives the formula.\n\n*Checks.*\n- For E = ℝ and ρ the point mass at c > 0, M_E(ρ) is the centred normal law of variance c², off 0. (d) with f = |·| gives γ({|g| > a/c}) = 2(1 − Φ(a/c)) = P(c·|Z| > a).\n- Let ρ be the image of Lebesgue measure on (0, ∞) under r ↦ √(2π)/r, with tail √(2π)/y at y. Then (d) with f = ⟨x, ·⟩⁺ for a unit x gives ∫ √(2π)·⟨x, g⟩⁺/a dγ_E(g) = 1/a, the unit half-space mass of Λ. Lebesgue measure itself has infinite tails, and (d) then gives ∞.\n\n*Needs:* §11.1; Mathlib `ProbabilityTheory.stdGaussian`, `MeasureTheory.Measure.prod`, `MeasureTheory.Measure.map`, `MeasureTheory.Measure.restrict`, `MeasureTheory.Measure.prod_sum_right`, `MeasureTheory.Measure.addHaar_smul`.",
    "needs": "For an s-finite Borel measure ρ on (0, ∞), the image M_E(ρ) of γ_E ⊗ ρ under (g, r) ↦ r·g off 0 is countably additive and positively homogeneous in ρ, commutes with dilations, is absolutely continuous, and has M_E(ρ){f > a} = ∫_(f>0) ρ(a/f(g), ∞) dγ_E for Borel f ≥ 0 positively homogeneous of degree 1.",
    "supplier": "StandardDistributions",
    "section": "Layer 11: multivariate t and Gaussian transformations"
@@ -1397,21 +1468,10 @@
    "neededBy": [
     "1.5"
    ],
-   "detail": "StandardDistributions §3.1 and Tau Ceti have the Laplace law, as a law and as a difference of exponentials, but not as b·√(2V)·Z. Planned as a supplier addition with its full unit in the README's supplier contracts.",
-   "needs": "For V exponential of mean 1 and Z standard normal, independent, and b ≠ 0, b·√(2V)·Z is Laplace of location 0 and scale |b|, and ⟨x, b·√(2V)·G⟩ is Laplace of scale |b|·‖x‖ for G standard Gaussian on E and x ≠ 0.",
+   "detail": "StandardDistributions §3.1 and Tau Ceti have the Laplace law, as a law and as a difference of exponentials, but not as b·√(2V)·Z. It is added to StandardDistributions as §3.11, the next free id at the end of Layer 3 on main (after §3.10), and cited as StandardDistributions §3.11 (by its title on Needs lines). Unit, as the package writes it into the supplier:\n\n### 3.11 The Laplace law as a Gaussian variance mixture\n\nLet V be exponential of mean 1 and Z standard normal, independent, and b ∈ ℝ. Prove:\n- (a) for b ≠ 0, b·√(2V)·Z has the Laplace law of §3.1 with location 0 and scale |b|, whose characteristic function is ξ ↦ 1/(1 + b²ξ²);\n- (b) for a finite-dimensional real inner product space E, G with law γ_E independent of V, b ≠ 0, and x ∈ E with x ≠ 0, ⟨x, b·√(2V)·G⟩ has the Laplace law of location 0 and scale |b|·‖x‖;\n- (c) at b = 0, and in (b) at x = 0, the variable is 0, and its law is the point mass at 0. It is not a Laplace law: the Laplace law of scale 0 is the zero measure (Tau Ceti `TauCeti.Probability.laplaceMeasure_of_nonpos`).\n\nRoute.\n- (a) Conditioning on V, the characteristic function is E[e^(−b²ξ²V)] = 1/(1 + b²ξ²). Since |b| > 0, this is the characteristic function of the Laplace law of scale |b| (Tau Ceti `TauCeti.Probability.charFun_laplaceMeasure`), and characteristic functions determine finite measures (Mathlib `MeasureTheory.Measure.ext_of_charFun`).\n- (b) ⟨x, G⟩ is centred normal with variance ‖x‖², so ⟨x, b·√(2V)·G⟩ has the law of (b·‖x‖)·√(2V)·Z, with b·‖x‖ ≠ 0; apply (a).\n\n*Checks.*\n- At b = 1 the mass above a > 0 is e^(−a)/2. From the mixture, it is ∫_0^∞ (1 − Φ(a/√(2v)))·e^(−v) dv; at a = 1 both are ≈ 0.183940.\n- b ≠ 0 is needed in (a) and (b): at b = 0, E = ℝ and x = 1 the variable is 0, of law the point mass at 0, of total mass 1, while the Laplace law of scale |b|·‖x‖ = 0 has total mass 0.\n\n*Needs:* §3.1; Mathlib `MeasureTheory.Measure.ext_of_charFun`, `ProbabilityTheory.gaussianReal`; Tau Ceti `TauCeti.Probability.laplaceMeasure`, `TauCeti.Probability.charFun_laplaceMeasure`, `TauCeti.Probability.laplaceMeasure_of_nonpos`.",
+   "needs": "For V exponential of mean 1 and Z standard normal, independent, and b ≠ 0, b·√(2V)·Z is Laplace of location 0 and scale |b|; for b ≠ 0, G standard Gaussian on E independent of V and x ∈ E with x ≠ 0, ⟨x, b·√(2V)·G⟩ is Laplace of scale |b|·‖x‖; at b = 0 or x = 0 the variable is 0, of law the point mass at 0.",
    "supplier": "StandardDistributions",
    "section": "Layer 3: new scalar families"
-  },
-  {
-   "slug": "cn-inequality-wire-metric-classes",
-   "title": "The CN inequality for classes of pseudometrics with the wire laws",
-   "neededBy": [
-    "4.6"
-   ],
-   "detail": "Step 2 of the route of ArithmeticTensorPricesPartII §6.2, read as a statement. That roadmap is in a pull request, not on main, so the statement is planned here as 4.5, in a section of its own that says where it belongs.",
-   "needs": "Every member of a class of pseudometrics as in ArithmeticTensorPricesPartII §6.2 satisfies the CN inequality at every point at fraction t between two others.",
-   "supplier": "ArithmeticTensorProductFormulaPartII",
-   "section": "4.5 (a section of its own; belongs with ArithmeticTensorPricesPartII Layer 6: Wire geometry of prices)"
   }
  ]
 }

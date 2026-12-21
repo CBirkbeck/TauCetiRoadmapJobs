@@ -60,8 +60,9 @@ Below, Layer 1 is the measures ν_t and Λ, Layer 2 their relation to the Bose m
 - **Clause labels.**
   - A citation of the form "§k(x)" in the other parts of the family refers to Layer k here, and to its clause (x) in the section of Layer k that states it.
   - Each layer keeps one series of clause labels across its sections, the filed letters. Layer 3 has two series: (a)–(c) for its definitions and (i)–(vi) for its statements.
-  - The added clauses take new letters after the filed ones: 1.4(g), 4.5(f) and 9.2(c).
-  - 4.5(f) is a general statement whose subject is a layer of another roadmap (Scope and ownership).
+  - The added clauses take new letters after the filed ones: 1.4(g), 4.5(f), 7.5(e) and 9.2(c).
+  - 4.5(f) is a general statement whose subject is a layer of another roadmap (Scope and ownership). 7.5(e) is the convexity of U that the filed route of 7.4(c) uses, stated as a clause of its own.
+  - Clause (f) of Layer 6 is stated in two sections: its identities in 6.4, and its subadditivity and bound, which rest on the increment 6.5(g), in 6.8.
 - **Implications.** The statements of Layers 4–9 quantify over all prices. The Checks use prices that exist without later parts:
   - the entry size ln max_x v(T(x)) at the zero width function, and cut prices at the trivial absolute value (ArithmeticTensorProductFormula §2.3, Checks);
   - ln 2 times dual-test prices (3.5(vi)), among them one on ℝ² with Euclidean pair distances over every field of characteristic 0 (ArithmeticTensorPricesPartII §8.4(d)).
@@ -73,7 +74,7 @@ This layer defines a family of Gaussian scale mixtures on every finite-dimension
 ### 1.1 Gaussian scale mixtures, ν_t and Λ
 
 The definitions are these.
-- *Mixtures.* For an s-finite Borel measure ρ on ℝ carried by (0, ∞), M_E(ρ) is the image of γ_E ⊗ ρ under (g, r) ↦ r·g, restricted to E ∖ {0}. Its laws are those of StandardDistributions Layer 11 (its section on Gaussian scale mixtures with an s-finite mixing measure, which this roadmap adds):
+- *Mixtures.* For an s-finite Borel measure ρ on ℝ carried by (0, ∞), M_E(ρ) is the image of γ_E ⊗ ρ under (g, r) ↦ r·g, restricted to E ∖ {0}. Its laws are those of StandardDistributions §11.6, the section on Gaussian scale mixtures with an s-finite mixing measure that this roadmap adds at the end of that roadmap's Layer 11:
   - additivity and countable additivity in ρ, and nonnegative multiples;
   - dilations;
   - absolute continuity;
@@ -181,12 +182,12 @@ The manuscript obtains Λ as a limit of ν_t as t → ∞ from Riemann sums. The
 Route.
 - (c), ν_t.
   - The image of ρ_t under r ↦ a·r has tails ρ_t((x/a, ∞)) = (2/t)·Θ(x/(at√(2π))) = a·ρ_(at)((x, ∞)), so it is a·ρ_(at) by the equal-tails step of 1.3.
-  - The dilation law of M_E (the addition to StandardDistributions Layer 11) then gives the image of ν_t.
+  - The dilation law of M_E (StandardDistributions §11.6(b), which this roadmap adds) then gives the image of ν_t.
 - (c), Λ. By PressureLawsAndTaggedPackets §1.2, Λ(a·U) = Λ(U)/a. So the image measure gives U the mass Λ((1/a)·U) = a·Λ(U).
-- (d), the tail formula. Apply the tail formula of the addition with f = ‖·‖: Λ({‖x‖ > s}) = ∫_(g≠0) ρ_∞((s/‖g‖, ∞)) dγ_E(g) = (√(2π)/s)·∫ ‖g‖ dγ_E. It is finite, since ∫ ‖g‖ dγ_E ≤ (∫ ‖g‖² dγ_E)^(1/2) = √(dim E).
+- (d), the tail formula. Apply the tail formula StandardDistributions §11.6(d) with f = ‖·‖: Λ({‖x‖ > s}) = ∫_(g≠0) ρ_∞((s/‖g‖, ∞)) dγ_E(g) = (√(2π)/s)·∫ ‖g‖ dγ_E. It is finite, since ∫ ‖g‖ dγ_E ≤ (∫ ‖g‖² dγ_E)^(1/2) = √(dim E).
 - (d), the rest.
   - E ∖ {0} is the union of the sets {‖x‖ > 1/m}, so Λ is σ-finite with no mass at 0, and so is every ν_t ≤ Λ (1.3(b)).
-  - Absolute continuity is that of the addition, for every mixing measure carried by (0, ∞).
+  - Absolute continuity is StandardDistributions §11.6(c), for every mixing measure carried by (0, ∞).
 - (g) A direct computation.
   - Through an orthonormal basis, γ_E is the image of a product of standard real Gaussians (Mathlib `ProbabilityTheory.stdGaussian_eq_map_pi_orthonormalBasis`, `ProbabilityTheory.gaussianReal_of_var_ne_zero`). So it has density (2π)^(−n/2)·e^(−‖g‖²/2).
   - For a Borel set A ⊆ E ∖ {0}, Λ(A) = ∫_0^∞ γ_E({g : (√(2π)/r)·g ∈ A}) dr. Substitute g = (r/√(2π))·x at fixed r (Mathlib `MeasureTheory.Measure.integral_comp_smul`) and exchange the integrals (Mathlib `MeasureTheory.lintegral_prod`). This gives Λ(A) = ∫_A (2π)^(−n)·∫_0^∞ r^n·e^(−r²‖x‖²/(4π)) dr dx.
@@ -220,7 +221,7 @@ Route.
 - (e), ν_t.
   - By countable additivity of M_E, ν_t = (2/t)·Σ_(n≥1) M_E(law of t·R/n).
   - Under M_E(law of t·R/n), ⟨x, z⟩ has the law of ⟨x, (t/n)·√(2V)·G⟩ for G with law γ_E, independent of V.
-  - By StandardDistributions Layer 3 (its section on the Laplace law as a Gaussian variance mixture, which this roadmap adds), this is the Laplace law of StandardDistributions §3.1 with location 0 and scale (t/n)·‖x‖. Its mass above a > 0 is (1/2)·e^(−an/(t‖x‖)) = q^n/2.
+  - By StandardDistributions §3.11(b), the section on the Laplace law as a Gaussian variance mixture that this roadmap adds, applied with b = t/n ≠ 0 and x ≠ 0, this is the Laplace law of StandardDistributions §3.1 with location 0 and scale (t/n)·‖x‖ > 0. Its mass above a > 0 is (1/2)·e^(−an/(t‖x‖)) = q^n/2.
   - Summing, ν_t({⟨x, z⟩ > a}) = (2/t)·Σ_(n≥1) q^n/2 = q/(t(1 − q)).
 - (e), Λ. Apply PressureLawsAndTaggedPackets §1.2 to the unit vector x/‖x‖ and c = a/‖x‖. At x = 0 the set is empty. The library proves this half from (b) instead, by squeezing between ν_t and ν_t + ∂_t and letting t → ∞. That route is recorded under Checks.
 - (f) The layer-cake formula (Mathlib `MeasureTheory.lintegral_comp_eq_lintegral_meas_lt_mul`) writes the integral as ∫_0^∞ ν_t({⟨x, z⟩ > a + u}) du. By (e) the integrand is q(u)/(t(1 − q(u))), with q(u) = e^(−(a+u)/(t‖x‖)). This is minus the derivative of u ↦ −‖x‖·ln(1 − q(u)), which tends to 0 as u → ∞. So the integral is −‖x‖·ln(1 − e^(−a/(t‖x‖))), which is finite.
@@ -245,7 +246,7 @@ On ℝ, Λ has density 1/x² and ν_t has density (2t·sinh(|x|/(2t)))^(−2). O
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPackets §1.2 and StandardDistributions Layer 11 (its section on Gaussian scale mixtures with an s-finite mixing measure, which this roadmap adds). 1.2 needs Mathlib only. 1.3 needs 1.1 and 1.2. 1.4 needs 1.1, 1.3 and PressureLawsAndTaggedPackets §1.2. 1.5 needs 1.1, PressureLawsAndTaggedPackets §1.2, StandardDistributions §3.1 and StandardDistributions Layer 3 (its section on the Laplace law as a Gaussian variance mixture, which this roadmap adds).
+1.1 needs PressureLawsAndTaggedPackets §1.2 and StandardDistributions §11.6, the section on Gaussian scale mixtures with an s-finite mixing measure that this roadmap adds. 1.2 needs Mathlib only. 1.3 needs 1.1, 1.2 and StandardDistributions §11.6. 1.4 needs 1.1, 1.3, PressureLawsAndTaggedPackets §1.2 and StandardDistributions §11.6. 1.5 needs 1.1, PressureLawsAndTaggedPackets §1.2 and StandardDistributions §§3.1, 3.11 and 11.6; §3.11 there is the section on the Laplace law as a Gaussian variance mixture that this roadmap adds.
 
 ## Layer 2: the Bose measure in the family ν_t
 
@@ -282,7 +283,7 @@ Route.
   - The map is a measurable bijection, so ν_t = F_(0,1/t). Its density is σ_0(1/t, ‖x‖) = t^(−4)·β(‖x‖/t).
 - (c) By 1.4(g) at n = 3, Λ has density 1/(π‖x‖⁴) = β*(‖x‖), the density σ_0(0, ·) of F_(0,0).
 
-  The filing's route is also correct: |Λ(A) − ν_t(A)| ≤ 1/t by 1.3(b), and ν_t(A) → ∫_A β* by dominated convergence, from 0 ≤ σ_0 ≤ β* and σ_0(s, ·) → β* (ArithmeticTensorProductFormula §9.3(a)).
+  The filing's route is also correct. Let A be a Borel set with A ⊆ {‖x‖ ≥ ε} for some ε > 0. Both masses of A are finite (1.4(d)), and 0 ≤ Λ(A) − ν_t(A) ≤ 1/t by 1.3(b). Moreover ν_t(A) = ∫_A σ_0(1/t, ‖x‖) dx → ∫_A β*(‖x‖) dx as t → ∞ by dominated convergence, from 0 ≤ σ_0 ≤ β*, σ_0(s, ·) → β* as s → 0 (ArithmeticTensorProductFormula §9.3(a)) and ∫_(‖x‖≥ε) β*(‖x‖) dx = 4/ε. So Λ and F_(0,0) agree on A. Both measures are null at 0, so they agree on every Borel set, by increasing exhaustion along the sets {‖x‖ ≥ 1/m}. On all of Site ∖ {0} the restriction is needed: the dominator has ∫_0^∞ 4r^(−2) dr = ∞, and both masses are infinite.
 - (d) ArithmeticTensorProductFormula §9.3(c) gives B_q + F_(0,q) = B_0 and F_(q,s) + F_(0,qs) = F_(0,s). By (a) and (b), F_(0,q) = ν_(1/q), F_(0,qs) = ν_(1/(qs)) and F_(0,s) = ν_(1/s).
 - (e) j carries γ_Site to γ_E (Mathlib `ProbabilityTheory.stdGaussian_map`). Being linear, it commutes with (g, r) ↦ r·g, so it carries M_Site(ρ) to M_E(ρ) for every ρ.
 
@@ -513,7 +514,7 @@ Locators: OAI26lib RankCircuits/PriceGeometry/Basic.lean (d, pull, Extends, scal
 
 **Checks.**
 
-- *Merging all sites.* For f constant, P∘f has width 0 on every set and distance 0. This is right, since a tensor with all legs at one site costs 0 (ArithmeticTensorPrices §9.2).
+- *Merging all sites.* For f constant with value a, the width s ↦ W(f(s)) of P∘f vanishes on every nonempty finite s, since f(s) = {a}. So its pair distance is 0, and its labels have price W({a})·ln|X| = 0. At ∅ it is W(∅), which a width function leaves free. Other tensors keep their prices: for the entry size at the 3-adic absolute value (3.2, Checks), the one-entry tensor 3 has price ln|3|₃ = −ln 3 ≈ −1.098612 at every site, not 0.
 - *Powers.* For the 3-adic absolute value and r = 1/2, v^r is a nonarchimedean absolute value, and (1/2)·P is a price at W/2 for it.
 
 ### 4.2 Wire laws
@@ -633,7 +634,7 @@ Route. The tables of pair distances of all prices, over all fields, on nonempty 
 
 So 4.5(f) applies on the finite set {a, b, m, z}, pulled back along the inclusion.
 
-In the library, 4.2(b), 4.4(d) and (c) are one proposition about all prices at once, proved by its own term. The library's forms of 6.6(j) and of steps of 7.4 take it as a hypothesis, which that term supplies. So no statement of Layers 6–9 carries a hypothesis here.
+In the library, 4.2(b), 4.4(d) and (c) are one proposition about all prices at once, proved by its own term. The library's forms of 6.6(j), and of the convexity and extrusion steps of Layer 7 (7.5, 7.3) on which 7.4 rests, take it as a hypothesis, which that term supplies. So no statement of Layers 6–9 carries a hypothesis here.
 
 *Needs:* §§4.1, 4.2, 4.3, 4.4 and 4.5.
 
@@ -800,7 +801,7 @@ The definitions are these.
   - A pair on a set Y is (y, b) ∈ Y × ℝ: its site and its score.
   - p fits q if they have the same site and the score of p is at most that of q.
   - On a real inner product space, the profile of (y, b) is k ↦ b + ⟨y, k⟩.
-  - A book is a row pair together with a finite set of pairs of strictly lower score. Its profile is the maximum of their profiles.
+  - A book is a row pair together with a finite set of pairs of strictly lower score. Its profile is the maximum of the profiles of the row and of these pairs. So a book with no other pairs has the profile of its row.
 - *Devices.* A device on S with values in A is a set X of words with a layout on S, a score w on X and values X → A. The basic devices and operations are these.
   - pure(α) has one word, value α and score 0.
   - For s ∈ S, b ∈ ℝ and x ∈ A, the tap tap(s, b, x) has words n ∈ ℕ seen at s, score b·n and value x^n. For a pair p = (s, b), tap(p, x) = tap(s, b, x).
@@ -907,16 +908,16 @@ Route detail: the definitions of Device.lean were read; the other files are cite
 - model(r, F) ≥ 0, model(r, ∅) = 0, and model(r, F ∪ {r}) = model(r, F).
 - model is monotone in F and under fitting, and unchanged when the same b is added to every score.
 - model(r, {p}) = hc(d(site p, site r), score r − score p) if p has lower score than r.
-- If F is good for r, then model(r, F) ≤ Σ_(p∈F) hc(d(site p, site r), score r − score p) < ∞.
-- model(r, F ∪ G) ≤ model(r, F) + model(r, G), and model(r, F ∪ G) ≤ model(r, F) + model(q, G) if q ∈ F.
+
+The rest of clause (f), its subadditivity and its bound by hinge costs, rests on the increment 6.5(g) and is stated in 6.8.
 
 Route (outline).
+- *Identities.* model(r, ∅) = 0 because the model device of the empty set is equivalent to pure(1), of price 0. Monotonicity in F and under fitting are the bundle rules of 6.3(d) read on rows (6.3(e)), and the model device of F ∪ {r} is that of F by the second row rule. Then model(r, F) ≥ model(r, ∅) = 0. A common shift b of the scores changes the score of the model's tensor by b·(Σ_i d_i − e) = 0 on its support (Basic.lean, model_adjust).
 - *One wire.* The model with one tap p has value 1 exactly where the tap index equals the row index. So it is the identity matrix on ℕ at the sites of p and r, with score −(score r − score p)·n, and 5.4(g) gives hc (Basic.lean, model_wire).
-- *The bound.* Attach taps one at a time, with the last clause of (f) and a case of 6.5(g) (Basic.lean).
 
 *Needs:* §§5.4, 6.2 and 6.3.
 
-Locators: OAI26lib RankCircuits/Bose/Basic.lean (model_empty, model_nonneg, model_wire, model_subadd, model_via, model_attach_many, model_bound, model_real, model_adjust).
+Locators: OAI26lib RankCircuits/Bose/Basic.lean (model_empty, model_nonneg, model_wire, model_adjust), RankCircuits/Bose/Model.lean (model_mono, model_fit, model_insert).
 
 *Status:* T2.
 
@@ -925,7 +926,6 @@ Route detail: the statements of Basic.lean were read.
 **Checks.**
 
 - *One tap.* model(r, {p}) at distance 2 and score gap 1 is hc(2, 1) ≈ 1.865504. Adding r does not change it.
-- *Two taps.* For two pairs p, p′ at distance D from r and score gap c, the bound gives model(r, {p, p′}) ≤ 2·hc(D, c).
 
 ### 6.5 Increments and masks
 
@@ -939,10 +939,12 @@ Route detail: the statements of Basic.lean were read.
 - If every p ∈ H ∪ {s} fits some q ∈ F ∪ {r}, then bill(R, mask(r, F, G, z)) + model(s, H) ≤ bill(R, bundle(H ∪ {s}, z)) + model(r, F) + model(s, H ∪ G).
 
 Route (outline).
-- (g) Substitute Z + z for the row variable, the Taylor shift of 6.3(e), and keep degree 0 of a second score (5.2(d)). Then bundle(G, z) times the model device of (r, F) is below the mask, and the mask is below bundle(F ∪ {r}, z) times the model device of (r, F ∪ G) (Mask.lean). With the reader "row r over bundle(H, X)" this gives the increment (Basic.lean, model_increment).
-- (h) Mask.lean.
+- (g) Substitute Z + z for the row variable, the Taylor shift of 6.3(e), and keep degree 0 of a second score (5.2(d)). Then bundle(G, z) times the model device of (r, F) is below the mask, and the mask is below bundle(F ∪ {r}, z) times the model device of (r, F ∪ G) (Mask.lean). The model devices are scalar of their models (6.3(b)), which turns these comparisons into the universal inequality. With the reader "row r over bundle(H, X)" it gives the first inequality (Basic.lean, model_increment).
+- (h) Mask.lean, with the same scalar rule.
 
-*Needs:* §§5.2, 6.3 and 6.4.
+The proofs of (g) and (h) use no clause of 6.4: they rest on the rules of devices alone. The Check below compares with 6.4(f).
+
+*Needs:* §§5.2, 6.2 and 6.3.
 
 Locators: OAI26RHE paragraph on a universal bound on the increment (p. 178), compared under 6.2; OAI26lib RankCircuits/Bose/Mask.lean, RankCircuits/Bose/Basic.lean (model_increment).
 
@@ -962,9 +964,9 @@ Locators: OAI26RHE paragraph on a universal bound on the increment (p. 178), com
 
 Route (outline).
 - (i) Apply 5.4(h): its equality clause for an extension, and its convexity clause with a = 1 − t and b = t. The hypothesis of that clause is the joint convexity of a price in the placement, ArithmeticTensorPricesPartII §1.1, through 3.2(b) (Motion.lean).
-- (j) Insert the interpolated sites by 4.4(d), and bound the cost of moving them by 4.6(c) (Motion.lean).
+- (j) Insert the interpolated sites by 4.4(d), and apply (i) to the pairs z_i placed there with score (1 − t)·score(p_i) + t·score(q_i). Attach each m_i to z_i by the attachment step of 6.8, at the cost of one wire (6.4(f)), and bound the length δ_i of that wire by 4.6(c) (Motion.lean, model_approx).
 
-*Needs:* §§3.2, 4.4, 4.6, 5.4 and 6.4; ArithmeticTensorPricesPartII §1.1.
+*Needs:* §§3.2, 4.4, 4.6, 5.4, 6.4 and 6.8; ArithmeticTensorPricesPartII §1.1.
 
 Locators: OAI26lib RankCircuits/Bose/Motion.lean.
 
@@ -980,9 +982,9 @@ For σ : Y → S, t > 0 and pairs on Y:
 - the billed pair of (y, b) is (σ(y), b/t);
 - thermal_P(σ, t, r, F) is the real value of model at the billed pairs.
 
-If F is good for r, the billed pairs are good for the billed row, and thermal_P(σ, t, r, F) equals that model value, which is finite by 6.4(f).
+If F is good for r, the billed pairs are good for the billed row, and thermal_P(σ, t, r, F) equals that model value, which is finite by 6.4(f) and 6.8.
 
-*Needs:* §§6.2 and 6.4.
+*Needs:* §§6.2, 6.4 and 6.8.
 
 Locators: OAI26lib RankCircuits/Bose/Flat.lean (billPair, thermal, Good, Good.image, coe_thermal).
 
@@ -992,13 +994,39 @@ Locators: OAI26lib RankCircuits/Bose/Flat.lean (billPair, thermal, Good, Good.im
 
 - *Billing scales scores.* Probes at score −1 at temperature t bill to the same pairs as probes at score −2 at temperature 2t, since −1/t = −2/(2t). This is the identity used in 9.1.
 
+### 6.8 Subadditivity and the bound of models
+
+This section states the rest of clause (f): the part that rests on the increment 6.5(g).
+
+(f), continued. Let r, q be pairs and F, G finite sets of pairs.
+- model(r, F ∪ G) ≤ model(r, F) + model(r, G).
+- model(r, F ∪ G) ≤ model(r, F) + model(q, G) if q ∈ F.
+- If F is good for r, then model(r, F) ≤ Σ_(p∈F) hc(d(site p, site r), score r − score p) < ∞.
+
+Route.
+- *Subadditivity.* Take the first inequality of 6.5(g) with its q equal to r, its F empty and its H equal to the F here. It reads model(r, F ∪ G) + model(r, ∅) ≤ model(r, F ∪ {r}) + model(r, G). By 6.4(f), model(r, ∅) = 0 and model(r, F ∪ {r}) = model(r, F). With its q equal to some q ∈ F instead, the same choice gives the second inequality, since F ∪ {q} = F (Basic.lean, model_subadd, model_via).
+- *Attachment.* Let H be a finite set of pairs, and p_i, q_i pairs for i in a finite set I, with every q_i in H ∪ {r}. Then model(r, H ∪ {p_i : i ∈ I}) ≤ model(r, H) + Σ_(i∈I) model(q_i, {p_i}). Induction on I, one pair at a time: the second inequality, applied to the set H ∪ {r} ∪ {p_j : j attached so far}, which contains q_i, adds p_i at the cost model(q_i, {p_i}), and model(r, · ∪ {r}) = model(r, ·) removes r again (Basic.lean, model_attach_many).
+- *The bound.* Apply the attachment with H = ∅, the p_i the members of F and every q_i = r. Then model(r, F) ≤ Σ_(p∈F) model(r, {p}). Each term is the wire value hc(d(site p, site r), score r − score p) of 6.4(f) for p of lower score, and 0 for p = r, which is also hc(0, 0) (Basic.lean, model_bound, model_real).
+
+*Needs:* §§6.4 and 6.5.
+
+Locators: OAI26lib RankCircuits/Bose/Basic.lean (model_subadd, model_via, model_attach_many, model_bound, model_real).
+
+*Status:* T2, as the rest of clause (f); the route above is complete from 6.4 and 6.5.
+
+**Checks.**
+
+- *Two taps.* For two pairs p, p′ at distance D from r and score gap c > 0, the bound gives model(r, {p, p′}) ≤ 2·hc(D, c). At D = 2 and c = 1 this is ≈ 3.731009.
+- *The bound is attained by one tap.* For F = {p} the bound is the equality model(r, {p}) = hc(d(site p, site r), score r − score p) of 6.4(f).
+- *Goodness is needed for finiteness.* Let p have the score of r, at a site with D = d(site p, site r) > 0. Then F = {p} is not good for r. Shifting both scores to 0 (6.4(f)), model(r, {p}) is the sector price of the identity matrix on ℕ × ℕ at the sites of p and r with score 0. By 5.2(b) it is at least the price of its restriction to N letters, which is D·ln N by 5.4(g), for every N. So model(r, {p}) = ∞.
+
 ### Examples
 
 model(r, {p}) is the hinge cost hc(d(site p, site r), score r − score p). The increment and mask rules bound the models of unions by models of parts.
 
 ### Dependencies
 
-6.1 needs 3.1 and 5.1. 6.2 needs 5.1 and 6.1. 6.3 needs 5.2, 5.3, 6.1 and 6.2. 6.4 needs 5.4, 6.2 and 6.3. 6.5 needs 5.2, 6.3 and 6.4. 6.6 needs 3.2, 4.4, 4.6, 5.4, 6.4 and ArithmeticTensorPricesPartII §1.1. 6.7 needs 6.2 and 6.4.
+6.1 needs 3.1 and 5.1. 6.2 needs 5.1 and 6.1. 6.3 needs 5.2, 5.3, 6.1 and 6.2. 6.4 needs 5.4, 6.2 and 6.3. 6.5 needs 5.2, 6.2 and 6.3. 6.6 needs 3.2, 4.4, 4.6, 5.4, 6.4, 6.8 and ArithmeticTensorPricesPartII §1.1. 6.7 needs 6.2, 6.4 and 6.8. 6.8 needs 6.4 and 6.5. So the order is: the identities of 6.4, the increment and masks of 6.5, then the subadditivity and bound of 6.8, then motion and thermal values.
 
 ## Layer 7: the one-row formula
 
@@ -1029,9 +1057,9 @@ Locators: OAI26lib RankCircuits/Bose/Flat.lean (Air, Heat, U), RankCircuits/Bose
 - U_r({p}) = hc(dist(site p, site r), (score r − score p)/T) for p of lower score;
 - the increment inequality of 6.5(g) holds for U whenever F ∪ {q} ⊆ H, H ∪ G is good for r, and F ∪ G is good for q.
 
-Route (outline). Thermal values are bounded by sums of hc (6.4(f)). The hinge cost is continuous where it is used, so the one-wire values converge, and the rules pass to the limit (Flat.lean).
+Route (outline). Thermal values are bounded by sums of hc (6.8). The hinge cost is continuous where it is used, so the one-wire values converge, and the rules pass to the limit (Flat.lean). The attachment step of 6.8 passes to the limit in the same way (Flat.lean, U_attach); 7.3 uses it.
 
-*Needs:* §§6.4, 6.5 and 7.1.
+*Needs:* §§6.4, 6.5, 6.8 and 7.1.
 
 Locators: OAI26lib RankCircuits/Bose/Flat.lean (tendsto_thermal, U_empty, U_wire, U_mono, U_insert, U_increment, U_attach).
 
@@ -1049,11 +1077,11 @@ In particular, (a) holds for every heat on a finite-dimensional real inner produ
 
 (b) Let L be a heat on a real normed space E, and F good for r, with r ∈ F. Let u₀ = (y₀, b₀) be a pair with b₀ < 0, and let F + u₀ translate the sites by y₀ and the scores by b₀. Then U_r(F ∪ (F + u₀)) = U_r(F) + hc(‖y₀‖, −b₀/T).
 
-Route (outline). This uses the convexity of U along convex combinations of pairs, stated in the route of 7.4.
-- *≤.* For t ∈ (0, 1], the shift by 1 is the combination, with weight t, of the shifts by 0 and by 1/t. The attachment bound gives U_r(F ∪ (F + u₀/t)) ≤ U_r(F) + (1/t)·hc(‖y₀‖, −b₀/T) + Σ_(p∈F) hc(‖p − r‖, (score r − score p)/T), with sites in the norms. Let t → 0.
+Route (outline). This uses the convexity of U along convex combinations of pairs, 7.5(e).
+- *≤.* For t ∈ (0, 1], the shift by 1 is the combination, with weight t, of the shifts by 0 and by 1/t. The attachment step of 6.8, passed to the limit as in the route of (a), gives U_r(F ∪ (F + u₀/t)) ≤ U_r(F) + (1/t)·hc(‖y₀‖, −b₀/T) + Σ_(p∈F) hc(‖p − r‖, (score r − score p)/T), with sites in the norms. Let t → 0.
 - *≥.* Seen from the row r + s·u₀ with s = 1 − 1/t ≤ 0, the shift by 0 is the combination, with weight t, of the shifts by 1 and by s. With the wire value of (a), monotonicity and the increment, let t → 0 (Extrusion.lean).
 
-*Needs:* §§7.1 and 7.2.
+*Needs:* §§6.8, 7.1, 7.2 and 7.5.
 
 Locators: OAI26lib RankCircuits/Bose/Extrusion.lean.
 
@@ -1075,7 +1103,7 @@ In particular, (b) holds for every heat on a finite-dimensional real inner produ
 - If S = E and d(x, y) = ‖x − y‖, then model(r, F) = ∫ gain_(r,F) dν_1.
 
 Route (outline).
-- *Convexity.* U is convex along convex combinations of pairs (FlatMix.lean, through 6.6(j) and so 4.4(d) and 4.6(c)); the strict gap is removed by a limit.
+- *Convexity.* U is convex along convex combinations of pairs, 7.5(e).
 - *Monotone in the profile.* U is a monotone function of the homogenised profile (Profile.lean, by separation of convex sets, Mathlib `geometric_hahn_banach_compact_closed`).
 - *Hinges.* Profiles homogenised on the unit sphere times [0, ∞) have compact support. Hinges are translation rays of the graph of U, by (b).
 - *A positive functional and a measure.* M. Riesz extension (Mathlib `riesz_extension`, packaged in Linearize.lean) gives a positive linear functional. The Riesz–Markov–Kakutani theorem (Mathlib `RealRMK.rieszMeasure`, Linearize.lean) gives a measure, with no mass at slope 0.
@@ -1083,9 +1111,9 @@ Route (outline).
 - *Identification.* 1.5(f) gives ν_T the same hinge integrals, and they are integrable in a (2.1, Checks). The determination of a measure by its hinge integrals gives μ = ν_T (Formula.lean, Heat.formula).
 - (d) Use constant airs (Formula.lean, Air.formula, thermal_formula, model_formula).
 
-*Needs:* §§1.4, 1.5, 4.4, 4.6, 6.6, 7.1, 7.2 and 7.3; InfinitelyDivisibleLawsAndTriangularArrays Layer 3 (its section on the determination of a measure by its hinge integrals, which ArithmeticTensorProductFormula adds); Mathlib `riesz_extension`, `RealRMK.rieszMeasure`, `geometric_hahn_banach_compact_closed`.
+*Needs:* §§1.4, 1.5, 7.1, 7.2, 7.3 and 7.5; InfinitelyDivisibleLawsAndTriangularArrays Layer 3 (its section on the determination of a measure by its hinge integrals, which ArithmeticTensorProductFormula adds); Mathlib `riesz_extension`, `RealRMK.rieszMeasure`, `geometric_hahn_banach_compact_closed`.
 
-Locators: OAI26RHE paragraphs "One row and one tap" (p. 179) and "A general profile on one row" (p. 180), with Definition 3.59 (p. 180), compared below; OAI26lib RankCircuits/Bose/Profile.lean, RankCircuits/Bose/FlatMix.lean, RankCircuits/Bose/Linearize.lean, RankCircuits/Bose/Represent.lean, RankCircuits/Bose/Formula.lean (Heat.formula, Air.formula, Air.const, thermal_formula, model_formula, gain_le_iff).
+Locators: OAI26RHE paragraphs "One row and one tap" (p. 179) and "A general profile on one row" (p. 180), with Definition 3.59 (p. 180), compared below; OAI26lib RankCircuits/Bose/Profile.lean, RankCircuits/Bose/Linearize.lean, RankCircuits/Bose/Represent.lean, RankCircuits/Bose/Formula.lean (Heat.formula, Air.formula, Air.const, thermal_formula, model_formula, gain_le_iff).
 
 *Status:* T2.
 
@@ -1100,13 +1128,38 @@ Route detail: Formula.lean and Flat.lean were read; the other files are cited at
 - *One tap.* For F = {p} with p of lower score, gain_(r,F)(k) = (⟨y_p − y_r, k⟩ − (b_r − b_p))⁺. Its ν_T-integral is hc(‖y_p − y_r‖, (b_r − b_p)/T) by 1.5(f), which is U_r({p}) of 7.2(a).
 - *Unit values.* At T = 1, ‖y_p − y_r‖ = 1 and b_r − b_p = 1, both sides are ≈ 0.458675.
 
+### 7.5 Convexity of U
+
+This is the convexity that the routes of 7.3 and 7.4 use. Its inputs are the motion estimate 6.6(j) and the convergence of 7.2(a), not the one-row formula.
+
+(e) Let L be a heat on a real normed space E, r a pair, and F, G, H finite sets of pairs, each good for r. Let t ∈ [0, 1]. Suppose every m ∈ H has some p ∈ F ∪ {r} and q ∈ G ∪ {r} with site m = (1 − t)·site p + t·site q and score m ≤ (1 − t)·score p + t·score q. Then U_r(H) ≤ (1 − t)·U_r(F) + t·U_r(G).
+
+Route (outline).
+- *Strict gaps.* Let m_j, p_j, q_j (j in a finite set J) be pairs, the m_j of lower score than r, with the site of m_j the combination of those of p_j and q_j and score m_j < (1 − t)·score p_j + t·score q_j. At each i with t_i > 0, billing keeps the strict inequality, and 6.6(j) for P_i gives the inequality for the thermal values up to Σ_j hc(δ_(i,j), gaps divided by t_i). Along u the bound on δ_(i,j)² tends to (1 − t)·‖p_j − m_j‖² + t·‖q_j − m_j‖² − t(1 − t)·‖p_j − q_j‖² = 0 for these sites. So δ_(i,j) → 0, the error terms tend to 0, and the thermal values converge by 7.2(a) (FlatMix.lean, mix_strict).
+- *The gap removed by a limit.* If only score m_j ≤ (1 − t)·score p_j + t·score q_j, move the score of m_j by e·g_j, with g_j half its gap to r. For 0 < e < 1, the strict case bounds U_r at the lowered pairs by (1 − t)·U_r(F) + t·U_r(G). It also bounds U_r({m_j}) by the combination, with weight e, of U_r at the lowered pairs and at the raised ones (e = 1). Let e → 0 (FlatMix.lean, mix_eq).
+- *Any H.* Drop r from H (7.2(a)), choose p_j and q_j for the other members, and enlarge the images of the p_j and q_j to F ∪ {r} and G ∪ {r} by monotonicity (7.2(a); FlatMix.lean, U_mix).
+
+*Needs:* §§6.6, 6.7, 7.1 and 7.2.
+
+Locators: OAI26lib RankCircuits/Bose/FlatMix.lean (U_mix, with the steps mix_strict and mix_eq).
+
+*Status:* T2, the convexity step of the filed route of 7.4(c).
+
+Route detail: FlatMix.lean was read.
+
+**Checks.**
+
+- *Equality along a ray.* hc(λD, λc) = λ·hc(D, c) for λ > 0. On E = ℝ at T = 1, take r = (0, 0), F = {(1, −1)}, G = {(3, −3)}, t = 1/2 and H = {(2, −2)}. Then U_r(H) = hc(2, 2) ≈ 0.917350, and (1/2)·hc(1, 1) + (1/2)·hc(3, 3) ≈ 0.229338 + 0.688013 = 0.917350: equality.
+- *A strict case.* With F = {(−1, −1)}, G = {(1, −1)} and H = {(0, −1)} at t = 1/2, U_r(H) = hc(0, 1) = 0 ≤ hc(1, 1) ≈ 0.458675.
+- *The score condition is needed.* With F and G as in the first Check and H = {(2, −1)}, whose score exceeds the combination −2, U_r(H) = hc(2, 1) ≈ 1.865504 > 0.917350.
+
 ### Examples
 
 For one tap the formula is the hinge formula of Layer 1. For S = E with Euclidean pair distances, the model of a book is the ν_1-integral of the excess of its profile over the row.
 
 ### Dependencies
 
-7.1 needs 6.1, 6.7 and Mathlib. 7.2 needs 6.4, 6.5 and 7.1. 7.3 needs 7.1 and 7.2. 7.4 needs 1.4, 1.5, 4.4, 4.6, 6.6, 7.1–7.3 and InfinitelyDivisibleLawsAndTriangularArrays Layer 3 (its section on the determination of a measure by its hinge integrals, which ArithmeticTensorProductFormula adds).
+7.1 needs 6.1, 6.7 and Mathlib. 7.2 needs 6.4, 6.5, 6.8 and 7.1. 7.3 needs 6.8, 7.1, 7.2 and 7.5. 7.4 needs 1.4, 1.5, 7.1–7.3, 7.5 and InfinitelyDivisibleLawsAndTriangularArrays Layer 3 (its section on the determination of a measure by its hinge integrals, which ArithmeticTensorProductFormula adds). 7.5 needs 6.6, 6.7, 7.1 and 7.2. So the order is: convergence (7.2), convexity (7.5), extrusion (7.3), the formula (7.4).
 
 ## Layer 8: doubling
 
@@ -1176,7 +1229,7 @@ Route.
 - *Doubling.* Let f_(a,i)(t) be the thermal value of P_i at (σ_i, t). Billing gives f_(1,i)(t) = f_(2,i)(2t) (6.7, Checks). So 8.2 for F_2 gives |f_(1,i)(t) − f_(2,i)(t) − W_i(σ_i(s))·ln 2| ≤ c/t, with one c for all i.
 - *The formula.* By 7.4(d), f_(1,i)(t) − f_(2,i)(t) → ∫ κ(ρ) dν_t for fixed t, where κ(y) = (y − 1)⁺ − (y − 2)⁺ is continuous with values in [0, 1].
 - *From ν_t to Λ.* By 1.3(b), ∫ κ(ρ) dν_t is within 1/t of ∫ κ(ρ) dΛ. So W_i(σ_i(s))·ln 2 is eventually within (c + 2)/t of ∫ κ(ρ) dΛ, for every t > 0, and tends to it.
-- *The value.* ρ is positively homogeneous of degree 1. So the tail formula of the addition to StandardDistributions Layer 11 gives Λ({ρ > a}) = (√(2π)/a)·∫ ρ dγ_E = w(s)/a, since ∫ ⟨o, g⟩ dγ_E = 0. Hence ∫ κ(ρ) dΛ = ∫_0^1 Λ({ρ > 1 + y}) dy = w(s)·ln 2.
+- *The value.* ρ is positively homogeneous of degree 1. So the tail formula StandardDistributions §11.6(d), which this roadmap adds, gives Λ({ρ > a}) = (√(2π)/a)·∫ ρ dγ_E = w(s)/a, since ∫ ⟨o, g⟩ dγ_E = 0. Hence ∫ κ(ρ) dΛ = ∫_0^1 Λ({ρ > 1 + y}) dy = w(s)·ln 2.
 
 *Needs:* §§1.3, 1.4, 3.2, 6.7, 7.4 and 8.2; ArithmeticTensorProductFormula §§1.1 and 1.3; StandardDistributions Layer 11 (its section on Gaussian scale mixtures with an s-finite mixing measure, which this roadmap adds).
 
@@ -1224,7 +1277,7 @@ At every nonarchimedean v, a price whose pair distances are Euclidean on a flat 
 
 ### Dependencies
 
-9.1 needs 1.3, 1.4, 3.2, 6.7, 7.4, 8.2, ArithmeticTensorProductFormula §§1.1 and 1.3, and StandardDistributions Layer 11 (its section on Gaussian scale mixtures with an s-finite mixing measure, which this roadmap adds). 9.2 needs 9.1, ArithmeticTensorProductFormula §§1.2 and 1.3, and SpectralPointsOfPlacedTensors §8.1.
+9.1 needs 1.3, 1.4, 3.2, 6.7, 7.4, 8.2, ArithmeticTensorProductFormula §§1.1 and 1.3, and StandardDistributions §11.6, the section on Gaussian scale mixtures with an s-finite mixing measure that this roadmap adds. 9.2 needs 9.1, ArithmeticTensorProductFormula §§1.2 and 1.3, and SpectralPointsOfPlacedTensors §8.1.
 
 ## Worked examples
 
@@ -1276,8 +1329,10 @@ This roadmap owns:
 One of its sections states a general fact whose subject is a layer of another roadmap: the CN inequality for classes of pseudometrics, 4.5(f). Its subject is ArithmeticTensorPricesPartII Layer 6, after §6.2, where it is step 2 of the route of §6.2. That roadmap is an open new roadmap, not on main, so it cannot receive an addition. The section is stated here in that layer's generality and says where it belongs.
 
 This roadmap adds two sections to StandardDistributions, which is on main, and cites them:
-- Gaussian scale mixtures with an s-finite mixing measure, at the end of Layer 11 (proposed §11.6). The mixture of its §11.1 has a probability as mixing law.
-- The Laplace law as a Gaussian variance mixture, at the end of Layer 3 (proposed §3.11). Its §3.1 has the Laplace law, and Tau Ceti has it as a difference of exponentials, but neither has this representation.
+- §11.6, Gaussian scale mixtures with an s-finite mixing measure, at the end of Layer 11. The mixture of its §11.1 has a probability as mixing law; ρ_∞ has infinite mass, since ρ_∞((x, ∞)) = √(2π)/x.
+- §3.11, the Laplace law as a Gaussian variance mixture, at the end of Layer 3. Its §3.1 has the Laplace law, and Tau Ceti has it as a difference of exponentials, but neither has this representation.
+
+The CN inequality for classes of pseudometrics is this roadmap's own section 4.5, not an addition.
 
 It cites, and does not restate:
 - layouts, views, tariffs and prices at a tariff, the dictionary with local prices, the Gaussian width and its Gaussian formula, the Bose measures with their scaling, splitting, integrability and hinge integrals, the countable soft maximum, and the determination of B_0 by its hinge integrals: ArithmeticTensorProductFormula §§1.1–1.3, 2.1–2.4, 3.1, 7.4, 9.1, 9.3, 9.5 and 11.5;
@@ -1339,7 +1394,7 @@ It is to restate the definitions of ArithmeticTensorProductFormula that these us
 
 - `TauCeti.softMaximum`: soft maxima at positive width (Conventions, through ArithmeticTensorProductFormula).
 - `TauCeti.IsGeodesicSegment.dist_sq_le`: the CN inequality along a geodesic of a CAT(0) space, the form of CATZeroSpaces §1.1 used in 4.5.
-- `TauCeti.Probability.laplaceMeasure` and `TauCeti.Probability.charFun_laplaceMeasure`: the Laplace law and its characteristic function (the addition to StandardDistributions Layer 3; 1.5).
+- `TauCeti.Probability.laplaceMeasure` and `TauCeti.Probability.charFun_laplaceMeasure`: the Laplace law and its characteristic function at positive scale; at scale b ≤ 0 the law is the zero measure (`TauCeti.Probability.laplaceMeasure_of_nonpos`) (StandardDistributions §3.11, which this roadmap adds; 1.5).
 
 ### From TauCetiRoadmap.ArithmeticTensorProductFormula
 
@@ -1387,7 +1442,7 @@ It is to restate the definitions of ArithmeticTensorProductFormula that these us
 ### From TauCetiRoadmap.StandardDistributions
 
 - §3.1: the Laplace law and its characteristic function (1.5).
-- *Planned addition, at the end of Layer 11 (proposed §11.6): Gaussian scale mixtures with an s-finite mixing measure.* Its full unit:
+- §11.6, which this roadmap adds at the end of Layer 11, after §11.5: *Gaussian scale mixtures with an s-finite mixing measure.* Its unit, under the heading "11.6 Gaussian scale mixtures with an s-finite mixing measure":
 
   Let E be a finite-dimensional real inner product space with standard Gaussian measure γ_E, and ρ an s-finite Borel measure on ℝ with ρ((−∞, 0]) = 0. Define M_E(ρ) as the image of γ_E ⊗ ρ under (g, r) ↦ r·g, restricted to E ∖ {0}. Prove:
   - (a) M_E(ρ + ρ′) = M_E(ρ) + M_E(ρ′), M_E(Σ_n ρ_n) = Σ_n M_E(ρ_n) for countable families, and M_E(c·ρ) = c·M_E(ρ) for c ≥ 0;
@@ -1408,20 +1463,22 @@ It is to restate the definitions of ArithmeticTensorProductFormula that these us
   *Needs:* §11.1; Mathlib `ProbabilityTheory.stdGaussian`, `MeasureTheory.Measure.prod`, `MeasureTheory.Measure.map`, `MeasureTheory.Measure.restrict`, `MeasureTheory.Measure.prod_sum_right`, `MeasureTheory.Measure.addHaar_smul`.
 
   Used here in 1.1, 1.3, 1.4, 1.5 and 9.1.
-- *Planned addition, at the end of Layer 3 (proposed §3.11): the Laplace law as a Gaussian variance mixture.* Its full unit:
+- §3.11, which this roadmap adds at the end of Layer 3, after §3.10: *the Laplace law as a Gaussian variance mixture.* Its unit, under the heading "3.11 The Laplace law as a Gaussian variance mixture":
 
   Let V be exponential of mean 1 and Z standard normal, independent, and b ∈ ℝ. Prove:
   - (a) for b ≠ 0, b·√(2V)·Z has the Laplace law of §3.1 with location 0 and scale |b|, whose characteristic function is ξ ↦ 1/(1 + b²ξ²);
-  - (b) for a finite-dimensional real inner product space E, G with law γ_E independent of V, and x ∈ E with x ≠ 0, ⟨x, b·√(2V)·G⟩ has the Laplace law of location 0 and scale |b|·‖x‖;
-  - (c) at b = 0 or x = 0 the variable is 0.
+  - (b) for a finite-dimensional real inner product space E, G with law γ_E independent of V, b ≠ 0, and x ∈ E with x ≠ 0, ⟨x, b·√(2V)·G⟩ has the Laplace law of location 0 and scale |b|·‖x‖;
+  - (c) at b = 0, and in (b) at x = 0, the variable is 0, and its law is the point mass at 0. It is not a Laplace law: the Laplace law of scale 0 is the zero measure (Tau Ceti `TauCeti.Probability.laplaceMeasure_of_nonpos`).
 
   Route.
-  - (a) Conditioning on V, the characteristic function is E[e^(−b²ξ²V)] = 1/(1 + b²ξ²). This is the characteristic function of the Laplace law (Tau Ceti `TauCeti.Probability.charFun_laplaceMeasure`), and characteristic functions determine finite measures (Mathlib `MeasureTheory.Measure.ext_of_charFun`).
-  - (b) ⟨x, G⟩ is centred normal with variance ‖x‖², so ⟨x, b·√(2V)·G⟩ has the law of (b·‖x‖)·√(2V)·Z; apply (a).
+  - (a) Conditioning on V, the characteristic function is E[e^(−b²ξ²V)] = 1/(1 + b²ξ²). Since |b| > 0, this is the characteristic function of the Laplace law of scale |b| (Tau Ceti `TauCeti.Probability.charFun_laplaceMeasure`), and characteristic functions determine finite measures (Mathlib `MeasureTheory.Measure.ext_of_charFun`).
+  - (b) ⟨x, G⟩ is centred normal with variance ‖x‖², so ⟨x, b·√(2V)·G⟩ has the law of (b·‖x‖)·√(2V)·Z, with b·‖x‖ ≠ 0; apply (a).
 
-  *Checks.* At b = 1 the mass above a > 0 is e^(−a)/2. From the mixture, it is ∫_0^∞ (1 − Φ(a/√(2v)))·e^(−v) dv; at a = 1 both are ≈ 0.183940.
+  *Checks.*
+  - At b = 1 the mass above a > 0 is e^(−a)/2. From the mixture, it is ∫_0^∞ (1 − Φ(a/√(2v)))·e^(−v) dv; at a = 1 both are ≈ 0.183940.
+  - b ≠ 0 is needed in (a) and (b): at b = 0, E = ℝ and x = 1 the variable is 0, of law the point mass at 0, of total mass 1, while the Laplace law of scale |b|·‖x‖ = 0 has total mass 0.
 
-  *Needs:* §3.1; Mathlib `MeasureTheory.Measure.ext_of_charFun`, `ProbabilityTheory.gaussianReal`; Tau Ceti `TauCeti.Probability.laplaceMeasure`, `TauCeti.Probability.charFun_laplaceMeasure`.
+  *Needs:* §3.1; Mathlib `MeasureTheory.Measure.ext_of_charFun`, `ProbabilityTheory.gaussianReal`; Tau Ceti `TauCeti.Probability.laplaceMeasure`, `TauCeti.Probability.charFun_laplaceMeasure`, `TauCeti.Probability.laplaceMeasure_of_nonpos`.
 
   Used here in 1.5.
 
