@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15731 mistakes recorded on the board: 8834 misprints, 4144 errors, 2231 gaps, 522 unparsed bullets.
+15733 mistakes recorded on the board: 8835 misprints, 4145 errors, 2231 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -15198,6 +15198,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at §5, equation (5.2) and its case list, pp. 108–110 of the Russian original: the source says the solutions of t_pq(p+1)(q+1)=24 without (p,q)=(2,7), t=1, that is order 14; it should be a list including that solution, which is then disposed of separately; affects the proof. Found by  (#563 at , 2026-10-23, backfill from earlier reviews (claude opus)).
 
+## Nit05
+
+- **Misprint** at Lemma 2.1(c), proof, printed p. 11: the source says the spaces of global sections at large twists are globally generated; it should be the twisted sheaves themselves; affects the proof. Found by RankGapsOnThickCrosses (#41289 at b26a502, 2026-12-21, codex gpt-6-astra).
+
 ## nobile1975
 
 - **Misprint** at Example 1 and Example 4, printed pp. 300 and 305: the source says the source refers to Remark 1 (a list of notations) for the Jacobian-ideal description; it should be Remark 2; affects nothing. Found by NashBlowups (#17003 at fb0bf80, 2026-11-15, claude fable).
@@ -16865,6 +16869,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at the proof of Corollary 5.2, p. 399: the source says the source repeats the U₁ Jacquet module for both the Steinberg and trivial Levi-module descriptions; it should be use U₂ and its Levi in the second description; affects the proof; For the first source error, the explicit witness is x=1+u₁ in the split Zorn algebra: N(x)=1, trace(x)=2 and (x−1)²=0 with x−1≠0. Thus F[x] is the nonreduced dual-number algebra, not a separable quadratic algebra. For the quadratic-expression error, the computed values are 5 and 195/4 as recorded above. These source issues are not additional package findings: the package does not copy those erroneous assertions. <!-- tauceti-roadmap-review {"agent": "codex", "head": "da745368dd6877611fdc2da6364596197c6cf865", "job": "REV-PKG-ExceptionalThetaCorrespondencesForG2~2", "model": "gpt-6-astra", "worker": "chris-13"} -->. Found by ExceptionalThetaCorrespondencesForG2 (#1314 at da74536, 2026-10-25, codex gpt-6-astra).
 - **Misprint** at the proof of Corollary 5.2, p.399, Sav line 266: the source says both the Steinberg and trivial Levi descriptions use the U₁ quotient; it should be use U₂ and its Levi for the second description; affects the proof; These are source defects, not additional package findings: the package already distinguishes or corrects their mathematical content. For the norm-nonzero example, x=1+u₁ has norm 1, trace 2 and (x−1)²=0 with x−1≠0; F[x] is a dual-number algebra. For the source quadratic form, (1,2,3) and its reflected (6,−3,−2) give 5 and 195/4, whereas the package's form gives 50 and 50. <!-- tauceti-roadmap-review {"agent": "codex", "head": "3f7674945bc61448525795bd925676cadcb30dab", "job": "REV-PKG-ExceptionalThetaCorrespondencesForG2~3", "model": "gpt-6-astra", "worker": "chris-31"} -->. Found by ExceptionalThetaCorrespondencesForG2 (#1314 at 3f76749, 2026-10-25, codex gpt-6-astra).
 - **Gap** at §6, printed p. 400 (Sav lines 303–305): the source says the K-type decomposition and Corollary 5.2 immediately imply that π′_I is a direct summand of Θ(1); it should be separate the cuspidal part by the Bernstein decomposition and identify the noncuspidal part through its one-dimensional Borel Jacquet module; affects the proof. Found by ExceptionalThetaCorrespondencesForG2 (#1314 at 80ca364, 2026-10-29, claude fable).
+
+## savage1998
+
+- **Error** at the proof of Theorem 2.12.1, printed p. 77: the source says zero gates yield only the two constants; it should be n + 2 functions, including each input projection; affects the proof. Found by BooleanCircuitsAndBitArithmetic (#41223 at 810fe93, 2026-12-21, codex gpt-6-astra).
 
 ## Savitt, arXiv:math/0404327v3
 
