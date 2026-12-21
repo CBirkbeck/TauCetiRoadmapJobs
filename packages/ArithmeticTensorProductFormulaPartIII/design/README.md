@@ -83,7 +83,7 @@ Locators: OAI26lib HeckeWeil/T/Defs.lean (Cost, Compatible).
 
 **Checks.**
 
-- *Local matrices cost nothing for an exact price.* A nonzero local matrix A over K from L to M gives the local matrix A ⊗ 1 from L × N to M × N, and the cold tariff gives ‖A ⊗ 1‖_op = 1; so law (4) of ArithmeticTensorProductFormula 2.3 says that A costs at most 0 for H. For such A the inherited cost is law (4) for P; it says more only for matrices that are not local.
+- *Local matrices cost nothing for an exact price.* A nonzero local matrix A over K from L to M gives the local matrix A ⊗ 1 from L × N to M × N, and the cold tariff gives ‖A ⊗ 1‖_op ≤ 1 (it is 1 when Z is nonempty, and 0 when Z is empty, the domain then being empty); so law (4) of ArithmeticTensorProductFormula 2.3 says that A costs at most 0 for H. For such A the inherited cost is law (4) for P; it says more only for matrices that are not local.
 - *Costs compose.* If A costs at most a from L to M and B at most b from M to M′, then BA costs at most a + b, since (BA) ⊗ 1 = (B ⊗ 1)(A ⊗ 1).
 - *Continuity at zero.* At the one-element layout, P(x) = t·ln‖x‖ by law (3), and exp P(x) = ‖x‖^t → 0 = exp P(0) as x → 0, so continuity holds there for every price.
 
@@ -246,7 +246,7 @@ Route detail: Book, Fold, Shared, Direct and Words were read; the proofs of the 
 
 Route.
 - *The rate.* The two members ⊗_(a∈s) e_j (j = 0, 1) of the expansion of (copies_s, 1) form a block family on s. Each has value 0: it is the image of 1 on the one-element layout under a local matrix of operator norm 1, and back under a covector of operator norm 1 (the unit of 1.4). Law (5) gives soft_(W(s)+c_C)(0, 0) = (W(s) + c_C)·ln 2.
-- *A crude bound.* For T_i (i ∈ I, |I| = m) on L with support in s, the family T_i ⊗ ⊗_(a∈s) e_i on L × (the dense layout of I^s) is a block family on s, with values P(L, T_i) by law (2), so law (5) gives its sum soft_(W(s)+c_C)(P(L, T_i))_i. Erasing the tags is the local matrix 1 ⊗ ⊗_(a∈s) (1, …, 1), of operator norm 1 with the flag off (ultrametric inequality) and m^(|s|/2) with it on, so law (4) gives P(L, Σ_i T_i) ≤ soft_(W(s)+c_C)(P(L, T_i))_i + |s|·c_C·ln m, hence Crude(s, W(s) + (|s| + 1)·c_C).
+- *A crude bound.* For T_i (i ∈ I, |I| = m) on L with support in s, the family T_i ⊗ ⊗_(a∈s) e_i on L × (the dense layout of I^s) is a block family on s, with values P(L, T_i) by law (2), so law (5) gives its sum soft_(W(s)+c_C)(P(L, T_i))_i. Erasing the tags is the local matrix 1 ⊗ ⊗_(a∈s) (1, …, 1), of operator norm at most 1 with the flag off (ultrametric inequality) and at most m^(|s|/2) with it on, so law (4) gives P(L, Σ_i T_i) ≤ soft_(W(s)+c_C)(P(L, T_i))_i + |s|·c_C·ln m, hence Crude(s, W(s) + (|s| + 1)·c_C).
 - *Fold.* 3.2(i) gives Fold(s, ρ + |s|·c_C).
 
 Comparison. ArithmeticTensorProductFormula 4.3 gives, at full tariffs and for scored prices, the value of copies_u and the sum bound soft_(W(u)+c_C) + |u|·c_C·ln m. The Fold form here is stronger, since soft_(v+d)(x) ≤ soft_v(x) + d·ln m for m entries; the second step of the route gives that unscored sum bound directly at every tariff.
@@ -285,7 +285,7 @@ Locators: OAI26lib HeckeWeil/T/Exact/Anchor.lean (Anchor, its height field); Hec
 **Checks.**
 
 - *Z = 0 is consistent.* If Q(0) = −∞, then Z = 0 is allowed with a_v = ln‖T‖_v, and the conclusion Σ_(v∈s) n_v·ln‖T‖_v ≥ 0 holds for integral T ≠ 0, since ‖T‖_v ≥ |T_x|_v for a nonzero entry T_x and Σ_(v∈s) n_v·ln|T_x|_v ≥ 0 for a nonzero algebraic integer (ArithmeticTensorPrices §2.1).
-- *Non-example.* Q ≡ −∞ fails it: Z = T^⊗n is always allowed, with error 0 ≤ e^(−n), so a_v = −1 at every v in s gives Σ n_v·a_v = −1 < 0.
+- *Non-example.* Q ≡ −∞ fails it: Z = T^⊗n is always allowed, with error 0 ≤ e^(−n), so a_v = −1 at every v in s gives Σ_(v∈s) n_v·a_v = −Σ_(v∈s) n_v ≤ −1 < 0, since the weights of the infinite places alone sum to 1 (for K = ℚ and s = {∞, 2} the sum is −2).
 
 ### 4.2 Anchors
 
@@ -844,7 +844,7 @@ Route. 11.3 gives a climate μ and 13.2(iv) the exact rates on its support. For 
 2. *Regular.* The image of a regular finite measure under a continuous map into a Hausdorff space is inner regular for compact sets of finite measure (Mathlib `MeasureTheory.Measure.InnerRegularCompactLTTop.map_of_continuous`), hence regular, being finite on a Hausdorff space.
 3. *Compatible.* The image of the support is compact, hence closed and of full measure, so every price in the support of μ_v is some q_v.
    - The upper bound is that of fairness.
-   - The inherited cost is the inherited bound of fairness applied to A ⊗ 1: it costs at most a for H when A does, and ι(A) ⊗ 1 has the operator norm of ι(A).
+   - The inherited cost is the inherited bound of fairness applied to A ⊗ 1: it costs at most a for H when A does, and ι(A) ⊗ 1 has operator norm at most that of ι(A) (equal to it when Z is nonempty, and 0 when Z is empty).
    - Continuity: |e^(P(T)/w) − e^(P(T′)/w)| ≤ e^(P(T − T′)/w) by Fold at a width w > 0, and P(L, U) ≤ max_x (t·ln|U_x| + P(L, e_x)) + w·ln|X| tends to −∞ as U → 0.
 4. *Stationary.* The climate and its support are invariant under the τ_e, E being a group, so μ_v is invariant under the translations of prices.
 5. *Integrable.* P ↦ P°(L, T) is continuous on a compact space.
@@ -863,7 +863,7 @@ Locators: OAI26lib HeckeWeil/T/Cloud/Close.lean (exact rates, prices on the supp
 **Checks.**
 
 - *Over ℚ.* For K = ℚ the completions are ℝ and the ℚ_p, dense at infinity, so the statement applies; the ℂ-family of ℚ is not dense there.
-- *The continuity bound for the ℓ² size.* For P = t·ln‖·‖₂ at one site and w = t, e^(P(T)/w) = ‖T‖₂, and the bound is the triangle inequality |‖T‖₂ − ‖T′‖₂| ≤ ‖T − T′‖₂; for T = (3, 4) and T′ = (3, 0) it reads 1 ≤ 4.
+- *The continuity bound for the ℓ² size.* For P = t·ln‖·‖₂ at one site and w = t, e^(P(T)/w) = ‖T‖₂, and the bound is the triangle inequality |‖T‖₂ − ‖T′‖₂| ≤ ‖T − T′‖₂; for T = (3, 4) and T′ = (3, 0) it reads 2 ≤ 4.
 
 ### Examples
 
@@ -1105,9 +1105,9 @@ Section this roadmap adds at the end of Layer 1, as PadicFunctionalAnalysis §1.
 
 Section this roadmap adds at the end of Layer 3, as ConvexAnalysisAndDuality §3.9, *a tilt lemma for subadditive homogeneous functions*:
 - Statement. Let G be an abelian group and f : G → ℝ with f(x + y) ≤ f(x) + f(y) and f(n·x) = n·f(x) for n ∈ ℕ, for instance a sublinear function on a real vector space. If x_1, …, x_m ∈ G and b ∈ ℝ satisfy Σ_i (f(z) − f(z − x_i)) ≤ b for every z ∈ G, then f(x_1 + ⋯ + x_m) ≤ b.
-- Route. Through the iterated directional derivatives φ_y(z) = inf_n (φ(z + n·y) − n·φ(y)), the decreasing limit, finite since φ(z + n·y) − n·φ(y) ≥ −φ(−z). Each φ_y is again subadditive and ℕ-homogeneous, φ_y ≤ φ, φ_y(y) = φ(y), and φ_y(z + y) = φ_y(z) + φ(y) for all z; if φ is additive along w, so is φ_y, with φ_y(w) = φ(w). With u = x_1 + ⋯ + x_m, apply this along u, x_1, …, x_m in turn: the result g is ≤ f, has g(u) = f(u) and is additive along u and each x_i. At z = u, f(u) − f(u − x_i) ≥ g(u) − g(u − x_i) = g(x_i), and Σ_i g(x_i) = g(u) = f(u). So f(u) ≤ b.
+- Route. Through the iterated directional derivatives φ_y(z) = inf_n (φ(z + n·y) − n·φ(y)), the decreasing limit, finite since φ(z + n·y) − n·φ(y) ≥ −φ(−z). Each φ_y is again subadditive and ℕ-homogeneous, φ_y ≤ φ, φ_y(y) = φ(y), and φ_y(z + y) = φ_y(z) + φ(y) for all z; if φ is additive along w, so is φ_y, with φ_y(w) = φ(w). The slope premise passes to φ_y: if Σ_i (φ(z) − φ(z − x_i)) ≤ b for every z, evaluate it at z + n·y, where the terms n·φ(y) cancel in each difference, and take the limit of the finite sum, a sum of finite limits; this gives Σ_i (φ_y(z) − φ_y(z − x_i)) ≤ b for every z. With u = x_1 + ⋯ + x_m, apply this along u, x_1, …, x_m in turn: the result g is ≤ f, has g(u) = f(u), is additive along u and each x_i, and satisfies the slope premise with the same b. At z = u, g(u) − g(u − x_i) = g(x_i), so Σ_i g(x_i) ≤ b, and additivity along the x_i (with g(0) = 0) gives g(u) = Σ_i g(x_i). So f(u) = g(u) ≤ b.
 - Relation to §3.1: for sublinear f on a real vector space, φ_y(z) = lim_n n·(f(y + z/n) − f(y)) is the directional derivative of f at y in the direction z (§3.1).
-- Checks. On ℤ with f = |·|: x_1 = x_2 = 1 gives Σ = 2(|z| − |z − 1|) ≤ 2, and f(2) = 2, equality; x_1 = 1, x_2 = −1 gives a largest sum 0, and f(0) = 0.
+- Checks. On ℤ with f = |·|: x_1 = x_2 = 1 gives Σ = 2(|z| − |z − 1|) ≤ 2, and f(2) = 2, equality; x_1 = 1, x_2 = −1 gives a largest sum 0, and f(0) = 0. *The premise must pass to the tilt; the differences of f do not bound those of g.* On ℝ² with the Euclidean norm, x_1 = e_1 and x_2 = e_2, the premise holds with b = √2 (|z| − |z − e| ≤ ⟨e, z⟩/|z| for z ≠ 0 by convexity, and the sum is −2 at z = 0), and f(e_1 + e_2) = √2: the lemma is sharp here. The tilt along u = (1, 1) is already linear, g(z) = (z_1 + z_2)/√2, and the later tilts leave it unchanged: g satisfies the premise, g(e_1) + g(e_2) = √2 ≤ b, while f(u) − f(u − e_1) = √2 − 1 ≈ 0.414214 is less than g(e_1) = 1/√2 ≈ 0.707107.
 - Needs: ConvexAnalysisAndDuality §3.1. Status: T1.
 
 ## References

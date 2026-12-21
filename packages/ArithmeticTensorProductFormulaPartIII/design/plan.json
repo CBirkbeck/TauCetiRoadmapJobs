@@ -111,7 +111,7 @@
       {
        "name": "local matrices cost nothing for H",
        "kind": "compatibility",
-       "statement": "A ⊗ 1 is local with operator norm 1 at the cold tariff, so law (4) gives cost 0"
+       "statement": "A ⊗ 1 is local with operator norm at most 1 at the cold tariff (1 for nonempty Z, 0 for empty Z), so law (4) gives cost 0"
       },
       {
        "name": "costs compose",
@@ -447,7 +447,7 @@
       {
        "name": "Q ≡ −∞",
        "kind": "non-example",
-       "statement": "Z = T^⊗n with a_v = −1 gives −1 < 0"
+       "statement": "Z = T^⊗n with a_v = −1 gives −Σ_(v∈s) n_v ≤ −1 < 0 (−2 for Q and s = {∞, 2})"
       }
      ]
     },
@@ -1298,7 +1298,7 @@
       {
        "name": "continuity bound",
        "kind": "computation",
-       "statement": "ℓ² size, w = t: |‖T‖ − ‖T′‖| ≤ ‖T − T′‖; T = (3,4), T′ = (3,0): 1 ≤ 4"
+       "statement": "ℓ² size, w = t: |‖T‖ − ‖T′‖| ≤ ‖T − T′‖; T = (3,4), T′ = (3,0): 2 ≤ 4"
       }
      ]
     }
@@ -1601,7 +1601,7 @@
    "neededBy": [
     "13.2"
    ],
-   "detail": "Filed addition (filed §13 Needs). For an abelian group G and f : G → ℝ subadditive with f(n·x) = n·f(x) (n ∈ ℕ): if Σ_i (f(z) − f(z − x_i)) ≤ b for every z, then f(x_1 + ⋯ + x_m) ≤ b. Route: iterated directional derivatives φ_y(z) = inf_n (φ(z + n·y) − n·φ(y)) along u = Σ x_i and each x_i give g ≤ f with g(u) = f(u), additive along u and the x_i; test at z = u. For sublinear f on a real vector space φ_y(z) is the directional derivative of ConvexAnalysisAndDuality §3.1 at y in the direction z. Status: T1.",
+   "detail": "Filed addition (filed §13 Needs). For an abelian group G and f : G → ℝ subadditive with f(n·x) = n·f(x) (n ∈ ℕ): if Σ_i (f(z) − f(z − x_i)) ≤ b for every z, then f(x_1 + ⋯ + x_m) ≤ b. Route: iterated directional derivatives φ_y(z) = inf_n (φ(z + n·y) − n·φ(y)) along u = Σ x_i and each x_i give g ≤ f with g(u) = f(u), additive along u and the x_i. Each tilt keeps the slope premise with the same b (evaluate it at z + n·y, where the n·φ(y) cancel, and pass to the finite sum of the limits), so at z = u, Σ_i g(x_i) = Σ_i (g(u) − g(u − x_i)) ≤ b and f(u) = g(u) = Σ_i g(x_i) ≤ b. The differences of f at u do not bound those of g (Euclidean norm on ℝ², x_i = e_i: √2 − 1 < 1/√2). For sublinear f on a real vector space φ_y(z) is the directional derivative of ConvexAnalysisAndDuality §3.1 at y in the direction z. Status: T1.",
    "needs": "ConvexAnalysisAndDuality Layer 3 has directional derivatives and subgradients of convex functions, not this inequality for subadditive ℕ-homogeneous functions on abelian groups.",
    "supplier": "ConvexAnalysisAndDuality",
    "section": "§3.9 (new, at the end of Layer 3: subgradients and calculus)"
