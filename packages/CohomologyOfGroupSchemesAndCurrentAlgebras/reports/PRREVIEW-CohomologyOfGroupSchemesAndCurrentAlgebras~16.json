@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CohomologyOfGroupSchemesAndCurrentAlgebras~16",
+  "head": "7d53af80124d84e200e0905ccc498ced9b449ff7",
+  "pr": 7144,
+  "folder": "CohomologyOfGroupSchemesAndCurrentAlgebras",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 69 changed lines since e430a79. Checked: the previous small correction (5.5 docstring bullet on loop rotation) is repaired and agrees with the pinned Tau Ceti (homothety, substitution of the inverse coordinate); the new Suggested.lean statement of 5.2's comparison for SL2 against the README, computed at N = 0, 1, 2, its subalgebra and relative cochains opened at the pins, its elaborated signature, a four-tactic padding probe (all fail); the README sentence of 5.2; the fingerprint record (5.2 editorial); the pull request's text (one sentence out of date). Seeded sample: only 5.2 is touched, no locator changed. Dependency check 0 problems, section check 0 findings, elaboration with sorry warnings only, automatic checks all passed. Three small corrections: module docstring and description still say the 5.2 comparison is not stated; the new statement is an additive isomorphism only.",
+  "text": "c6ba6fc7137bb565",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7d53af80124d84e200e0905ccc498ced9b449ff7",
+   "head": "2a746b4fa2f00fee81b5b7ac14d651bf5b6f075e",
+   "findings": 3,
+   "lines": 49,
+   "folders": [
+    "CohomologyOfGroupSchemesAndCurrentAlgebras"
+   ],
+   "corrections": true,
+   "onto": "d9f16ad873d9974fc1f40a5e34ad25d317e25014"
+  }
+ }
+}
