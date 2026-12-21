@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SpectralPointsOfPlacedTensors~6",
+  "head": "ccb23233ffdc00d35b468afc17ecc33429b0dd0f",
+  "pr": 6836,
+  "folder": "SpectralPointsOfPlacedTensors",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 20 changed lines since 811058e; verified R01 and C02/C03/N01–N03 repairs, retained deferred D01; checked affected sample passages 1.2, 3.2, 6.1 and 9.2, supplier and consumer citations, source attributions, overlap and PR text; all automatic checks passed; reran dependency and section checks, targeted build, direct Lean elaboration and all 22 elaborated signatures; computed five adversarial rows.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: `metadata.toml` should gain the line `core = true` after `topic = \"math.CO\"`.",
+    "where": "the roadmap's metadata.toml, which this round may not edit",
+    "raised": "PRREVIEW-SpectralPointsOfPlacedTensors~5"
+   }
+  ],
+  "text": "f1914e118d00ac25",
+  "supplier_gaps": "add"
+ }
+}
