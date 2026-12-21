@@ -1,0 +1,53 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArithmeticTensorProductFormulaPartV"
+
+[[source]]
+id = "OAI26"
+authors = "OpenAI"
+title = "Euclidean geometry in the asymptotic spectrum of tensors"
+year = 2026
+locator_scheme = "theorem"
+locator = "inequality (4.5) (p. 22); Section 4.4 (pp. 22-23); Definition 11.1 (p. 54); Proposition 11.2 and Lemma 11.3 (p. 55)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+fetched_at = "2026-12-21T22:50:09Z"
+sha256 = "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "November 24, 2026 edition in the authors' own repository openai/math (commit 25d68c0), folder preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026, Apache-2.0; OpenAI Math Release preprint, not peer reviewed. Same work and key as in ArithmeticTensorPricesPartII and PlanarPricesInPositiveCharacteristic. Printed page numbers equal the PDF page positions. Compared only: its statements concern spectral spaces over a field, not classes of pseudometrics."
+cited_for = ["1", "2", "4", "6"]
+
+[[source]]
+id = "ATG"
+authors = "OpenAI"
+title = "Arithmetic tensor geometry"
+year = 2026
+locator_scheme = "theorem"
+locator = "Lemma 5.6 and Proposition 5.7 (p. 15); Theorem 6.1 (p. 18); Lemma 7.1 (p. 23); Theorem 8.1 (p. 27); Corollary 8.5 (p. 33); Section 9 with Theorem 9.1 (pp. 34-35)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+fetched_at = "2026-12-21T22:50:39Z"
+sha256 = "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "December 11, 2026 edition (title page dated December 9, 2026) in the authors' own repository openai/math (commit 25d68c0), folder preprints/Arithmetic-tensor-geometry-December-11-2026, Apache-2.0; OpenAI Math Release preprint, not peer reviewed. Same work and key as in ArithmeticTensorPrices and ArithmeticTensorPricesPartII. Printed page numbers equal the PDF page positions. Compared only: Proposition 5.7 (last sentence) is the counterpart of the uniform separation of section 2(f) for modular spectral spaces; Theorem 6.1, Lemma 7.1, Theorem 8.1 and Corollary 8.5 are the manuscript's route in place of section 9."
+cited_for = ["2", "9"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/HeckeWeil/Flats (Euc, all sixteen files; Barrier, all five files; Barrier.lean; Paid.lean; TripSpec.lean; Goal.lean); HeckeWeil/T (Width/Basic, Core/Direct, Cloud/Support, Exact/Exists, Parity/Correction); Transcendence/Schanuel (Cube/Geodesic.lean, TensorPrice/Basic.lean); Transcendence/Tensor/WireGeometry (Defs, Comparison, Kirsz)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/HeckeWeil/Flats/Barrier.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/HeckeWeil/Flats/Barrier.lean"
+fetched_at = "2026-12-21T22:50:58Z"
+sha256 = "fdeaf67a2a2d69ee96ee557ea031ebda053b7c4d493046eb84d9a7c112753399"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Lean 4 library in the authors' own repository openai/math at commit 25d68c0, Apache-2.0; machine-written and not refereed; consulted as text, not built. Same work and key as in ArithmeticTensorProductFormula and its Parts II and III. Cited by module path and declaration name; the filed file:line locators were checked at this commit for Flats/Barrier.lean, Goal.lean, TripSpec.lean, Paid.lean, Euc/Gain.lean, Euc/Cube.lean, Euc/Fill.lean, Euc/Beacon.lean, Euc/Mesh.lean, Euc/MeshProof.lean, Euc/Frame.lean, Euc/Orientation.lean, Euc/Parallel.lean, Euc/Tools.lean, Barrier/Obstruction.lean, Barrier/Sound.lean, Transcendence/Schanuel/TensorPrice/Basic.lean and Cube/Geodesic.lean."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
