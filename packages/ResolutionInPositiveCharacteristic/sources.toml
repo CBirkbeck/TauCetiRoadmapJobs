@@ -42,7 +42,7 @@ authors = "The Stacks Project Authors"
 title = "The Stacks Project, chapter Morphisms of Schemes"
 year = 2026
 locator_scheme = "tag"
-locator = "Tag 01VW; Tag 01W8; Tag 01W9; Tag 01WC; Tag 01WE; Tag 01WF"
+locator = "Tag 01VM; Tag 01VW; Tag 01W8; Tag 01W9; Tag 01WC; Tag 01WE; Tag 01WF"
 url = "https://stacks.math.columbia.edu/download/morphisms.pdf#nameddest=01W8"
 fetched_from = "https://stacks.math.columbia.edu/download/morphisms.pdf#nameddest=01W8"
 fetched_at = "2026-12-21T04:05:07Z"
@@ -50,5 +50,5 @@ sha256 = "d4496f8db47d0e29940d8724b3669491e8e14c2925cc76d42881208e30fad1a7"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "the chapter PDF Morphisms of Schemes, fetched as one file; tags 01VW, 01W8, 01W9, 01WC, 01WE and 01WF read there (01W9 is Lemma 44.3 and 01WC Lemma 44.5 of the chapter, printed p. 102)"
-cited_for = ["StableReduction §2.9 (addition)"]
+version_note = "the chapter PDF Morphisms of Schemes, fetched as one file; tags 01VM, 01VW, 01W8, 01W9, 01WC, 01WE and 01WF read there (01VM is Definition 39.1 of the chapter, printed p. 86; 01W9 is Lemma 44.3 and 01WC Lemma 44.5, printed p. 102)"
+cited_for = ["8.2", "StableReduction §2.9 (addition)"]

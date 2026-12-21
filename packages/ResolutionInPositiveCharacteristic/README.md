@@ -1,6 +1,6 @@
 # Roadmap: resolution in positive characteristic
 
-**Summary.** Log resolution by one blow-up, (R)_k, is a statement about a perfect field k. Let X be an integral scheme, separated and of finite type over k, a a nonzero ideal sheaf whose support V(a) contains every point where X is not regular, and B a finite set of ideal sheaves supported in V(a). Then some ideal sheaf I with V(I) = V(a) has a blow-up Y → X that is smooth over k and an isomorphism off V(a), the preimage of V(a) is a strict normal crossings divisor along which a and every member of B are monomial, and every positive power of I is integrally closed. No hypothesis bounds the dimension. In positive characteristic and dimension above three the statement is not known in the published literature, and this roadmap never asserts it. It proves that (R)_k follows from one named input, GAR_k, a graded affine statement about finitely generated algebras inside a field.
+**Summary.** This roadmap serves two end goals that the planned roadmap DivisorClassesOnSurfacesOverFiniteFields states given named inputs: line-bundle classes span the Frobenius-fixed part of ℓ-adic H²(1) for smooth projective schemes of dimension at most two over finite fields, and Ш is finite, with the rank and leading-coefficient formula, for abelian varieties over global function fields. That roadmap takes (R)_k below as its input for the second, and the weaker form (R₀)_k behind both. Log resolution by one blow-up, (R)_k, is a statement about a perfect field k. Let X be an integral scheme, separated and of finite type over k, a a nonzero ideal sheaf whose support V(a) contains every point where X is not regular, and B a finite set of ideal sheaves supported in V(a). Then some ideal sheaf I with V(I) = V(a) has a blow-up Y → X that is smooth over k and an isomorphism off V(a), the preimage of V(a) is a strict normal crossings divisor along which a and every member of B are monomial, and every positive power of I is integrally closed. No hypothesis bounds the dimension. In positive characteristic and dimension above three the statement is not known in the published literature, and this roadmap never asserts it. It proves that (R)_k follows from one named input, GAR_k, a graded affine statement about finitely generated algebras inside a field.
 
 The headline theorems, over every perfect field k:
 
@@ -10,7 +10,7 @@ The headline theorems, over every perfect field k:
 
 Neighbours. ResolutionOfSingularitiesCharacteristicZero resolves in characteristic zero by blow-ups chosen by an invariant; LocalUniformization works along one valuation at a time; AdicCoefficientsAndComparisonsPartII and LogicAndDefinabilityInNumberTheoryPartII record the published resolution of surfaces and threefolds in positive characteristic; SchemeAndStackFoundations states de Jong's alterations, which are not birational.
 
-Layer guide. Layer 1 descends monomial ideals along retractions. Layer 2 states (R)_k with Tau Ceti's blow-ups. Layers 3 and 4 give the language of GAR_k inside a field and state it. Layer 5 resolves markings on a birational atlas given GAR_k. Layer 6 reads integral schemes, ideal sheaves and blow-ups inside the function field. Layer 7 proves GAR_k ⇒ (R)_k, Layer 8 proves (R)_k ⇒ (R₀)_k, and Layer 9 proves the consequences.
+Layer guide. Layer 1 descends monomial ideals along retractions. Layer 2 states (R)_k with Tau Ceti's blow-ups. Layers 3 and 4 give the language of GAR_k inside a field and state it. Layer 5 resolves markings on a birational atlas given GAR_k. Layer 6 reads integral schemes, ideal sheaves and blow-ups inside the function field. Layer 7 proves GAR_k ⇒ (R)_k, Layer 8 proves (R)_k ⇒ (R₀)_k and the relative very ampleness of H-projective embeddings, and Layer 9 proves the consequences.
 
 ## Conventions
 
@@ -19,7 +19,7 @@ Layer guide. Layer 1 descends monomial ideals along retractions. Layer 2 states 
 - **Blow-ups.** The blow-up of X along an ideal sheaf I is Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup` with its morphism `AlgebraicGeometry.Scheme.IdealSheafData.blowupToBase`. A blow-up in Rees-chart form (2.2) is the source's notion, and 2.2 identifies the two.
 - **Subspaces of a function field.** In Layers 3–5, algebras are k-subalgebras of K and subspaces are k-subspaces of K (Mathlib `Subalgebra k K` and `Submodule k K`). The product M·N of subspaces is the span of the products, M⁰ = k, and A·M is the A-span of M. A local algebra is an algebra that is a local ring. Formal smoothness is Mathlib's `Algebra.FormallySmooth`. For subspaces M and N, (M : N) = {x ∈ K : x·N ⊆ M} is the quotient M / N of Mathlib's division of submodules (`Submodule.mem_div_iff_forall_mul_mem`).
 - **Integral closure.** The integral closure of an ideal, and integrally closed ideals, are those of IntegralClosureOfIdealsAndReductions §1.1.
-- **Projectivity.** For a scheme S and n ≥ 0, ℙⁿ_S is the fibre product of S with ℙⁿ_ℤ = Proj ℤ[x₀, …, xₙ] over Spec ℤ, with ℤ lifted to the universe of S. "X is projective over k" means Tau Ceti `AlgebraicGeometry.Scheme.IsProjectiveOver` for the ring k. A morphism is H-projective or H-quasi-projective in the sense of the Stacks Project, as in *H-projective morphisms* (below). Tau Ceti's `TauCeti.AlgebraicGeometry.IsProjective` is the Stacks Project's projectivity of a morphism; it is weaker.
+- **Projectivity.** For a scheme S and n ≥ 0, ℙⁿ_S is the fibre product of S with ℙⁿ_ℤ = Proj ℤ[x₀, …, xₙ] over Spec ℤ, with ℤ lifted to the universe of S. "X is projective over k" means Tau Ceti `AlgebraicGeometry.Scheme.IsProjectiveOver` for the ring k. A morphism is H-projective or H-quasi-projective in the sense of the Stacks Project, as in *H-projective morphisms* (below). For an H-projective f : X → S, the pullback of O(1) along a closed immersion X → ℙⁿ_S over S is very ample relative to f in the sense of AlgebraicModuliForArithmeticGeometry §1.4 (8.2). Tau Ceti's `TauCeti.AlgebraicGeometry.IsProjective` is the Stacks Project's projectivity of a morphism; it is weaker.
 - **Sections added to suppliers.** Eight general statements this roadmap needs are new sections at the ends of layers of its suppliers, stated under Exact supplier contracts (below). The *Needs:* lines cite each by the supplier layer it ends, and the routes cite them by these titles:
   - *monomial ideals along SNC*, SchemeAndStackFoundations §4.26 (end of Layer 4): monomial ideals of regular local rings, the condition SNC(D, M), its stalk criterion and its form with strict normal crossings data;
   - *flat monomorphisms*, SchemeAndStackFoundations §0.32 (end of Layer 0): their maps of local rings are isomorphisms;
@@ -647,13 +647,31 @@ The source reaches step 4 through the ampleness of a twist instead: if g : Y →
 - *Already smooth.* For X smooth and projective and U = X: a = I(∅) = O_X, so I = O_X, f is an isomorphism, and Y = X.
 - *The cusp closed up.* For X the projective closure y²z = x³ of the cusp in ℙ²_k and U its smooth locus, a is the ideal of the cusp. I = a satisfies the conclusion of (R)_k (2.3, Checks), with Y = ℙ¹_k mapping onto X.
 
+### 8.2 The very ample sheaf of an H-projective embedding
+
+On ℙⁿ_S, O(1) is the pullback of the twisting sheaf O(1) of Proj ℤ[x₀, …, xₙ]. Prove: let f : X → S be H-projective and i : X → ℙⁿ_S a closed immersion over S. Then the invertible sheaf i*O(1) on X is very ample relative to f, in the sense of AlgebraicModuliForArithmeticGeometry §1.4 (Stacks Project, Definition 01VM). In the form (e) of *H-projective morphisms*, where (f, g) : X → S × Proj ℤ[x_i : i ∈ I] is a closed immersion, the pullback along (f, g) of O(1) from the factor Proj ℤ[x_i : i ∈ I] is g*O(1), and it is very ample relative to f.
+
+*Needs:* StableReduction §2.5; StableReduction Layer 2 (H-projective morphisms); AlgebraicModuliForArithmeticGeometry §§1.1 and 1.4; Mathlib `AlgebraicGeometry.IsImmersion`.
+
+Route:
+
+1. The projective bundle of O_S^(n+1) (AlgebraicModuliForArithmeticGeometry §1.1) is the relative Proj of its symmetric algebra O_S[x₀, …, xₙ]. Its formation commutes with the base change S → Spec ℤ and carries O(1) to O(1) (AlgebraicModuliForArithmeticGeometry §1.1; StableReduction §2.5), and over Spec ℤ it is Proj ℤ[x₀, …, xₙ] with its twisting sheaf (StableReduction §2.5, relative Proj over an affine base). So ℙⁿ_S with its O(1) is that projective bundle with its O(1), over S.
+2. A closed immersion is an immersion (Mathlib `AlgebraicGeometry.IsImmersion`). So i is an immersion over S into the projective bundle of the quasi-coherent module O_S^(n+1), and i*O(1) is very ample relative to f by the definition in AlgebraicModuliForArithmeticGeometry §1.4.
+3. In the form (e), for I nonempty, S × Proj ℤ[x_i : i ∈ I] is ℙ^(#I−1)_S with the O(1) pulled back from its second factor, so the pullback along (f, g) is g*O(1), and step 2 applies. For I empty, X is empty, and its only invertible sheaf is very ample relative to f through the empty immersion into ℙ⁰_S = S.
+
+**Checks.**
+
+- *The identity embedding.* For S = Spec k, X = ℙ¹_k and i the identity, i*O(1) = O(1), whose global sections x₀, x₁ give back i. The structure sheaf O is not very ample: a morphism over k into a projective bundle P(V) pulling O(1) back to O comes from a quotient V ⊗ O → O, whose map V → Γ(ℙ¹_k, O) = k makes the morphism constant. So properness of f alone does not give the sheaf of 8.2.
+- *The sheaf depends on the embedding.* The conic i : ℙ¹_k → ℙ²_k, [s : t] ↦ [s² : st : t²], is a closed immersion over k onto x₀x₂ = x₁², and i*O(1) = O(2), the coordinates pulling back to the forms s², st and t² of degree two. Through the identity and through the conic, O(1) and O(2) are both very ample relative to ℙ¹_k → Spec k; 8.2 concerns the given immersion.
+- *n = 0.* A closed immersion f : X → S is H-projective through ℙ⁰_S = S ×_ℤ Proj ℤ[x₀] = S, and i*O(1) = O_X. It is very ample relative to f, the projective bundle of O_S being S with O(1) = O_S (AlgebraicModuliForArithmeticGeometry §1.1).
+
 ### Examples
 
-A smooth projective variety as its own model. The projective cuspidal cubic resolved by ℙ¹.
+A smooth projective variety as its own model. The projective cuspidal cubic resolved by ℙ¹. The projective line, embedded by O(1) as itself and by O(2) as a conic.
 
 ### Dependencies
 
-8.1 uses 2.3, the H-projective morphisms of StableReduction §2.9, Tau Ceti's projectivity of blow-ups and regularity of smooth schemes, and Mathlib's vanishing ideals.
+8.1 uses 2.3, the H-projective morphisms of StableReduction §2.9, Tau Ceti's projectivity of blow-ups and regularity of smooth schemes, and Mathlib's vanishing ideals. 8.2 uses the relative Proj of StableReduction §2.5, the H-projective morphisms of StableReduction §2.9, the projective bundles, twists and relative very ampleness of AlgebraicModuliForArithmeticGeometry §§1.1 and 1.4, and Mathlib's immersions.
 
 ## Layer 9: Consequences
 
@@ -802,7 +820,7 @@ This roadmap owns:
 - birational atlases, markings, total-coordinate systems, envelopes and centres, lifts and descent, and resolving markings given GAR_k (Layer 5);
 - realisations of integral separated schemes, ideal sheaves as markings, and stalks of blow-ups as blow-up points (Layer 6);
 - principalisation given GAR_k and the implication GAR_k ⇒ (R)_k (Layer 7);
-- the statement (R₀)_k and the implication (R)_k ⇒ (R₀)_k (Layer 8);
+- the statement (R₀)_k and the implication (R)_k ⇒ (R₀)_k, and the relative very ampleness of the sheaf an H-projective embedding pulls back from O(1) (Layer 8);
 - the consequences of (R₀)_k and (R)_k, with (RS)_k (Layer 9).
 
 Sections this roadmap adds to its suppliers, stated under Exact supplier contracts (below):
@@ -817,6 +835,7 @@ Sections this roadmap adds to its suppliers, stated under Exact supplier contrac
 
 Stated elsewhere and used here, not restated:
 
+- AlgebraicModuliForArithmeticGeometry: projective bundles of quasi-coherent modules with their twists (§1.1) and relative very ampleness (§1.4). 8.2 compares that notion with the H-projective morphisms that this roadmap adds to StableReduction; the comparison stands here, not in StableReduction §2.9, because AlgebraicModuliForArithmeticGeometry builds on StableReduction Layer 2.
 - IntegralClosureOfIdealsAndReductions: the integral closure of an ideal (§1.1).
 - IntegralClosureOfIdealsAndReductionsPartII: integral closure and localisation (§5.2).
 - SchemeAndStackFoundations: flatness over Dedekind bases (§0.8) and Zariski's connectedness theorem (§4.9).
@@ -851,6 +870,7 @@ Comparison with the source. OAI26lib, an unrefereed, machine-written Lean librar
 
 - `AlgebraicGeometry.Scheme.IdealSheafData` with products and powers, `AlgebraicGeometry.Scheme.IdealSheafData.support`, `AlgebraicGeometry.Scheme.IdealSheafData.comap`, `AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal`, `AlgebraicGeometry.Scheme.IdealSheafData.support_comap` and `AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine` (`Mathlib/AlgebraicGeometry/IdealSheaf/Basic.lean`, `Mathlib/AlgebraicGeometry/IdealSheaf/Functorial.lean`): ideal sheaves, their supports and inverse images, and ideal sheaves on an affine scheme (Layers 2, 6, 7, 8).
 - `AlgebraicGeometry.Scheme.Hom.image` (`Mathlib/AlgebraicGeometry/IdealSheaf/Subscheme.lean`): the scheme-theoretic image (Layer 9).
+- `AlgebraicGeometry.IsImmersion` (`Mathlib/AlgebraicGeometry/Morphisms/Immersion.lean`): immersions, of which closed immersions are a case (8.2).
 - `AlgebraicGeometry.Scheme.functionField` (`Mathlib/AlgebraicGeometry/FunctionField.lean`): the function field (Layer 6).
 - `AlgebraicGeometry.IsProper.eq_valuativeCriterion` (`Mathlib/AlgebraicGeometry/ValuativeCriterion.lean`): the valuative criterion of properness (9.3).
 - `AlgebraicGeometry.Scheme.Hom.smoothLocus` (`Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean`): the smooth locus, open (2.3, 9.1).
@@ -876,6 +896,11 @@ Comparison with the source. OAI26lib, an unrefereed, machine-written Lean librar
 - Projectivity: `TauCeti.AlgebraicGeometry.IsProjective`, `AlgebraicGeometry.Scheme.IsProjectiveOver` and `AlgebraicGeometry.Scheme.IsProjectiveOver.sigma` (`TauCeti/AlgebraicGeometry/Morphisms/Projective.lean`, `TauCeti/AlgebraicGeometry/ProjectiveSpectrum/`) (Conventions, 8.1, 9.4).
 - Ampleness of twists: `TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyAmple.eventually_isAmple_mul_pullback_pow` (`TauCeti/AlgebraicGeometry/LineBundle/RelativelyAmple.lean`): for a line-bundle class relatively ample for g : Y → X and an ample class on X, the product with the pullback of a large power of the second is ample (8.1, the source's route).
 - Models over a curve: `TauCeti.AlgebraicGeometry.isIntegral_of_connected_of_isRegularLocalRing_stalk` (`TauCeti/AlgebraicGeometry/IrreducibleOfConnectedDomainStalk.lean`), `AlgebraicGeometry.Scheme.appTop_bijective_of_geometricallyReduced_of_geometricallyConnected` (`TauCeti/AlgebraicGeometry/Geometrically/GlobalSections.lean`), `TauCeti.AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_toNat_trdeg_residueField` and `TauCeti.AlgebraicGeometry.trdeg_residueField_eq_add_of_over` (`TauCeti/AlgebraicGeometry/Scheme/LocalDimension.lean`): a connected locally Noetherian scheme with regular local rings is integral; a universally closed, geometrically reduced and geometrically connected scheme over a field has only constant global functions; on a scheme locally of finite type over a field the closure of a point has dimension the transcendence degree of its residue field; and transcendence degrees of residue fields add along a field extension of the base (9.2).
+
+### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
+
+- §1.1: the projective bundle P_S(E) = Proj_S Sym(E) of a quasi-coherent module E on a scheme S, with its tautological O(1) and its twists; its formation commutes with arbitrary base change, carrying O(1) to O(1) (8.2).
+- §1.4: relative very ampleness: an invertible sheaf L on X is very ample relative to f : X → S when L ≅ i*O(1) for some quasi-coherent E on S and some immersion i : X → P_S(E) over S (8.2).
 
 ### From TauCetiRoadmap.IntegralClosureOfIdealsAndReductions
 
@@ -910,6 +935,8 @@ Sections this roadmap adds, each with its route and Checks in the section itself
 
 ### From TauCetiRoadmap.StableReduction
 
+- §2.5: the relative Proj of a graded quasi-coherent algebra, which over an affine base is Mathlib's `AlgebraicGeometry.Proj` of its global sections and whose formation commutes with arbitrary base change, compatibly with the twisting sheaves (8.2).
+
 Section this roadmap adds, with its route and Checks in the section itself:
 
 - StableReduction §2.9, **H-projective and H-quasi-projective morphisms** (*H-projective morphisms*), at the end of Layer 2 (coherent curve theory, duality, and positivity), after §2.8, beside the projective morphisms of §2.5. For a scheme S and n ≥ 0, ℙⁿ_S is the fibre product of S with Proj ℤ[x₀, …, xₙ] over Spec ℤ; f : X → S is H-projective when it factors as a closed immersion X → ℙⁿ_S over S, and H-quasi-projective when it factors as a quasi-compact immersion X → ℙⁿ_S over S (Stacks Project, Definitions 01W8(2) and 01VW(2)). Prove: (a) an H-projective morphism is projective in Tau Ceti's sense (`TauCeti.AlgebraicGeometry.IsProjective`), hence proper (Stacks Project, Lemmas 01W9 and 01WC); (b) compositions and base changes of H-projective morphisms are H-projective, and closed immersions are H-projective (Stacks Project, Lemmas 01WE and 01WF); (c) for a ring R, X → Spec R is H-projective exactly when X is projective over R (Tau Ceti `AlgebraicGeometry.Scheme.IsProjectiveOver`); (d) if Y → S is H-projective and X → S is separated, every morphism Y → X over S is H-projective; (e) f : X → S is H-projective exactly when (f, g) : X → S × Proj ℤ[x_i : i ∈ I] is a closed immersion for some finite set I and some g. Used in Layers 8 and 9 (OAI26lib, GEO/Proj/Defs.lean: PSpace, IsProjective, IsQuasiProjective, IsProjective.isProper, isProjective_iff, whose IsProjective is clause (e)).
@@ -918,4 +945,4 @@ Section this roadmap adds, with its route and Checks in the section itself:
 
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository openai/math, folder lean/OAI, commit 25d68c0, 2026. Machine-written, unrefereed, Apache-2.0; read as text. Module paths and declarations per section.
 - [Jan16] U. Jannsen, *Hasse principles for higher-dimensional fields*, arXiv:0910.2803v2; Annals of Mathematics 183 (2016). Definition 4.18, pp. 39–40 of arXiv v2.
-- [Stacks] The Stacks Project, chapter Morphisms of Schemes: Definition 01VW (H-quasi-projective), Definition 01W8 (projective and H-projective), Lemma 01W9 (H-projective implies projective), Lemma 01WC (locally projective implies proper), Lemma 01WE (composition) and Lemma 01WF (base change), for StableReduction §2.9, which this roadmap adds.
+- [Stacks] The Stacks Project, chapter Morphisms of Schemes: Definition 01VM (relatively very ample), p. 86, for 8.2; Definition 01VW (H-quasi-projective), Definition 01W8 (projective and H-projective), Lemma 01W9 (H-projective implies projective), Lemma 01WC (locally projective implies proper), Lemma 01WE (composition) and Lemma 01WF (base change), for StableReduction §2.9, which this roadmap adds.
