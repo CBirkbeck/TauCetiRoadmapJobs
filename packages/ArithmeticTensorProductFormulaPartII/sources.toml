@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArithmeticTensorProductFormulaPartII"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "Section 3.2.1.2, paragraphs 'Recognizing the direct sum rule' (p. 127) and 'Width on a Euclidean flat' (p. 130); Section 3.3.3 (p. 158); Sections 3.4.3–3.4.4 (pp. 176–180) with Definitions 3.54 (p. 176), 3.55 and 3.56 (p. 177), 3.57 (p. 178), 3.58 (p. 179) and 3.59 (p. 180) and the paragraphs 'A universal bound on the increment' (p. 178), 'One row and one tap' (p. 179) and 'A general profile on one row' (p. 180); equation (4.83) (p. 384)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-21T15:45:45Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. The printed page number in each running head equals the page position (checked at pp. 127, 178 and 384). The filing cites build/main.tex by line; this manifest cites only the PDF's printed numbers. Same file (same sha256) as the key OAI26RHE of ArithmeticTensorProductFormula and PressureLawsAndTaggedPackets."
+cited_for = ["1", "3", "4", "5", "6", "7", "8", "9"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits (Momentum, GWidth.lean, QPrice, PriceGeometry, ScoreSector, Chip/Book.lean, Bose); ExtendedRiemannHypothesis/Price/Defs.lean; Transcendence/Tensor/Layout.lean and Tensor/WireGeometry; HeckeWeil/Prism (KernelAPI.lean, Pupil/Kernel.lean, Root/Unique.lean)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Bose/Assembly.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Bose/Assembly.lean"
+fetched_at = "2026-12-21T15:46:13Z"
+sha256 = "ce94443e284e213fa3462c43d9046ca121f834a4db8453196ee988e45ef7ede6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Commit 25d68c0. The fetched file is RankCircuits/Bose/Assembly.lean (doubling, Air.width_limit, width_formula); RankCircuits/Momentum/Tails.lean, RankCircuits/QPrice/Defs.lean and RankCircuits/PriceGeometry/Interface.lean were read at the same commit through the same service. Consulted as text, not built; cited by path and declaration name only. Same work as the key OAI26lib of ArithmeticTensorProductFormula."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
