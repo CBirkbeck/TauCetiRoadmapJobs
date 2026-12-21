@@ -1,6 +1,6 @@
 # Roadmap: log volumes of labelled matrices and their models
 
-**Summary.** This roadmap builds log volumes of matrices with labelled columns, with the counting probability and number-field arithmetic they rest on. The sample space Ω is the product of the alphabets {0, …, s(n) − 1} over the coordinates n of a coordinate alphabet, and the renaming group permutes Ω by renaming finitely many coordinates. A variable is uniform when it is a map, with fibres all of one size, of the values at finitely many coordinates, and two variables are independent when they factor through E and E′ for one uniform pair (E, E′). The coefficient path of finitely supported real coefficients ξ has at level t the partition "agree at every n with t ≤ ξ_n"; with its transports by renamings it plays a centred Gaussian variable of variance var(ξ) = Σ_n ξ_n²·log s(n). A label is a coefficient path with a real shift. A convex log volume over a commutative ring O is a log-volume function of labelled matrices over O with three further laws: at an identity matrix its value is the total of the shifts of the column labels; the symmetries of coefficient paths leave its values at surjective matrices unchanged; and at a surjective matrix it is a convex function of the labels.
+**Summary.** This roadmap builds log volumes of matrices with labelled columns, with the counting probability and number-field arithmetic they rest on. The sample space Ω is the product of the alphabets {0, …, s(n) − 1} over the coordinates n of a coordinate alphabet, and the renaming group permutes Ω by renaming finitely many coordinates. A variable is uniform when it is a map, with fibres all of one size, of the values at finitely many coordinates, and two variables are independent when they factor through E and E′ for one uniform pair (E, E′). The coefficient path of finitely supported real coefficients ξ has at level t the partition "agree at every n with t ≤ ξ_n"; with its transports by renamings it stands for a centred Gaussian variable of variance var(ξ) = Σ_n ξ_n²·log s(n). A label is a coefficient path with a real shift. A convex log volume over a commutative ring O is a log-volume function of labelled matrices over O with three further laws: at an identity matrix its value is the total of the shifts of the column labels; the symmetries of coefficient paths leave its values at surjective matrices unchanged; and at a surjective matrix it is a convex function of the labels.
 
 The headline theorems:
 
@@ -20,7 +20,7 @@ The layers below are built in this order:
 - Layer 5: row masses and Hadamard sizes of matrices over the integers of a number field, weights and orders at the primes, and the product inequality.
 - Layers 6–8: convex log volumes with raising, pair values and orders of scalars and the tail bounds; families of log volumes at all primes of a number field; the realisation of a convex log volume by lattices with the action of shifts and symmetries.
 
-Layer 5 is independent of Layers 1–4. Of Layers 1–2, Layers 3–4 need only the splittings and relabelling renamings of 1.3, from 3.3 on. Layer 6 needs Layer 4, Layer 7 needs Layers 5 and 6, and Layer 8 needs Layer 6 and the symmetries of 3.4.
+Layer 5 is independent of Layers 1–4. Of Layers 1–2, Layers 3–4 need only the splittings and relabelling renamings of 1.3, from 3.3 on; the Examples of Layer 3 also use 2.1, and a Check of 4.2 uses 1.2 and 2.1. Layer 6 needs Layer 4, Layer 7 needs Layers 5 and 6, and Layer 8 needs Layer 6 and the symmetries of 3.4.
 
 ## Conventions
 
@@ -34,14 +34,14 @@ Layer 5 is independent of Layers 1–4. Of Layers 1–2, Layers 3–4 need only 
 - **Matrices.** As in DimensionModulesAndDefinableSubspaces (Conventions there): a κ × ι matrix v has rows κ and columns ι, all index types finite, and is surjective over O if x ↦ vx maps O^ι onto O^κ. [v | w] puts the columns of w after those of v (`Matrix.fromCols`), [v; w] stacks v on w (`Matrix.fromRows`), diag(v, v′) is block-diagonal, and [v | 1] is surjective. (1 1) and (a 1) are 1 × 2 matrices and (a) is 1 × 1. A matrix over O is read over an O-algebra entrywise through the algebra map.
 - **Labels.** A labelling of the columns ι of a matrix is a family p = (p_i)_(i∈ι) of labels (4.1). A κ × ι matrix t is label-increasing from a labelling a of ι to a labelling b of κ if t_ki ≠ 0 implies a_i ≤ b_k (RealisationOfMatrixRankFunctionals §1.1); the labelling of the columns comes first. Log-volume functions and their laws (V1)–(V3) are those of DimensionModulesAndDefinableSubspacesPartII (§13.1 there). Lean: `IsLabelIncreasing` and `LogVolumeFunction`.
 - **Numbers.** log is the natural logarithm, with Mathlib's log 0 = 0. K is a number field, d = [K : ℚ], 𝓞_K its ring of integers, and N(z) = `Algebra.norm` ℚ z. A prime 𝔭 is a nonzero prime ideal of 𝓞_K (Mathlib `IsDedekindDomain.HeightOneSpectrum`), and N𝔭 = #(𝓞_K/𝔭) = `Ideal.absNorm` 𝔭. house is Mathlib's `NumberField.house`, the largest absolute value of the images of a number under the embeddings K → ℂ. K̄ is Mathlib's `AlgebraicClosure` K and 𝓞_K̄ its ring of integers, the integral closure of ℤ in K̄.
-- **Words.** The words below keep the meaning fixed here, whatever they mean in neighbouring roadmaps. A *coefficient path* (3.1) is not the entropy profile of EntropyProfilesAndGaussianModels (§5.1 there). var(ξ) is a number, not the path predicate Q or the quadrants Q(a, b) of that roadmap. A *label* is a pair of a coefficient path and a shift, not a path alone as for the column systems of that roadmap (§8.1 there). A *row mass* (5.1) is not the mass of a finite-mass system, and a *Hadamard size* (5.2) is not the size of an integer polynomial. A *frame* (4.2) is not Mathlib's `Order.Frame`. The *lattices* of a convex log volume (8.1) are subspaces of a completed calculus, not lattices in a vector space.
+- **Words.** The words below keep the meaning fixed here, whatever they mean in neighbouring roadmaps. A *coefficient path* (3.1) is not the entropy profile of EntropyProfilesAndGaussianModels (§5.1 there). var(ξ) is a number, not the path predicate Q or the quadrants Q(a, b) of that roadmap. A *label* is a pair of a coefficient path and a shift, not a path alone as for the column systems of that roadmap (§8.1 there). A *row mass* (5.1) is not the mass of a finite-mass system, and a *Hadamard size* (5.2) is not the size of an integer polynomial. A *frame* (4.2) is not Mathlib's `Order.Frame`. The *lattices* U(p) of 8.1 are subspaces of a completed calculus, not lattices in a vector space.
 - **Generality.** Layers 1, 2 and 3.1–3.2 hold on every coordinate alphabet. The existence clauses of 2.2(c), 2.3(a), (b) and the converse of 2.6(b) ask for infinite size classes. Sections 2.5 and 3.3–3.5 and Layers 4, 6, 7 and 8 use a splitting of the alphabet (1.3), fixed from 3.3 on, through the rotations and the symmetries; Layer 5 uses no alphabet. The instance the consumers use is the mixed alphabet with the splitting τ_a(m, l) = (m, 2l + a). Layers 6 and 8 hold over every commutative ring, and Layer 7 over every number field, with local coefficients in any commutative 𝓞_K-algebras.
 - **Sources.** LSABC26 locates the statements, by file under its folder src/ at commit 6b1a33c and by declaration. Its structure names are not used, and no declaration name of the companion Lean file is one of its declaration names, with three exceptions: `symmetries` (`Alphabet.Splitting.symmetries` here, the symmetries of a place module in its New/Foundations/Place/Basic.lean), the field `vol` of `LogVolumeFunction`, also the field name of its log-volume structure in New/Foundations/RankModule/LogVolume.lean, and the field `shift` of `Alphabet.PathLabel`, there the shift of a real filtration in Lib/ValuedLattice/RealFiltration/Basic.lean. Its sites, sample space and local permutations are the coordinates, the sample space and the renaming group of the mixed alphabet here. Its partition profiles are coefficient paths moved by renamings, and its site variance is var. Its Gaussian log volumes are homogeneous convex log volumes with tail bounds, and its local log volume families are families of log volumes at all primes. Its sample space also has coordinates with a single letter: they are one-point factors of Ω, change no variable, coefficient path or variance, and are omitted here, as the alphabets of EntropyProfilesAndGaussianModels have sizes at least 2. The statements here are self-contained.
 - **Formal statements.** The companion Lean file states the headline theorems of the Summary in this roadmap's namespace, and each of its declarations is named at its section below: the comparison 2.6, the product inequality 5.4(b) in the weights and orders at the primes, whose first inequality and equality are those of ArithmeticTensorPrices §2.1 read through the dictionary 5.4(a), raising 6.2(b), and the realisation 8.1 with the action 8.3, in existence form: the realisation of DimensionModulesAndDefinableSubspacesPartII (§§13.4 and 13.5 there) for the labels of 4.1 and the monoid ℝ × S, whose hypothesis is 3.4(b), 6.2(b) and (C2). It also states three further results the roadmap is built to reach: the moving and group-valued statements 2.3(b) and 2.4(b) and the rotation identity 3.3(c).
   - The uniqueness of the action in 8.3 is not stated there. It asks that the action move the image of every labelled formula in the completed calculus of f to the image of the relabelled formula. These images come from the calculus of formulas of a log-volume function and its completion (DimensionModulesAndDefinableSubspacesPartII, §§13.3 and 13.4 there), a construction that the pinned libraries lack. They are not values of formulas taken against least subspaces (DimensionModulesAndDefinableSubspaces, §8.2 there): the completed calculus of a convex log volume has no least subspace of arity one, since the values β of the U(zero, β) are unbounded below.
   - The definitions of EntropyProfilesAndGaussianModels, DimensionModulesAndDefinableSubspaces, DimensionModulesAndDefinableSubspacesPartII and RealisationOfMatrixRankFunctionals that the statements use are restated there with identical bodies, together with the transport and the copies of paths that EntropyProfilesAndGaussianModels defines in its README: `CalculusData`, `CalculusData.IsSubmoduleCalculus`, `CalculusData.objDist`, `CalculusData.IsComplete`, `CalculusData.IsStrict`, `CalculusData.IsBox` and `CalculusData.IsExactMap` for the calculi, and the declarations named under Alphabets, Renamings, Paths and Labels above.
   - There, the symmetries act on all paths, and a symmetry φ moves a label p to every label with the path φ(x) and the shift of p. On coefficient paths these are the symmetries and the action of 3.4 and 4.1, which map coefficient paths to coefficient paths by 3.4(b).
-  - No headline is quantified only over the families of Layer 7 or over the lower tail bound of 6.4: the source constructs inhabitants of these by deep later results. The conclusion of 7.2 is the product inequality 5.4, which is stated without a family.
+  - No headline is quantified only over the families of Layer 7 or over the lower tail bound of 6.4: the source constructs inhabitants of these by deep later results. The last inequality of 7.2(b) is the product inequality 5.4(b), which is stated without a family.
 
 ## Layer 1: Balanced maps, variables and splittings of the sample space
 
@@ -51,7 +51,7 @@ A map f : α → β is *balanced* if there are a type γ and a map r : α → γ
 
 - (a) Bijections, the two projections of α × β, composites of balanced maps, products ∏_i f_i : ∏_i α_i → ∏_i β_i of balanced maps, the restrictions ∏_(i∈A) α_i → ∏_(i∈B) α_i of dependent functions to a subset B ⊆ A of the indices, and surjective homomorphisms of additive groups are balanced. For an additive group A and any map κ : β → A, the shear (a, b) ↦ (a + κ(b), b) is a bijection of A × β.
 - (b) A balanced map from a nonempty type is onto.
-- (c) f is balanced if and only if all its fibres f⁻¹(b), b ∈ β, are in bijection with one type γ. For finite α this says that all fibres have the same number of elements; then #α = #β·#γ, and every fibre has #α/#β elements when β is nonempty.
+- (c) f is balanced if and only if all its fibres f⁻¹(b), b ∈ β, are in bijection with one type γ. When α is finite, f is balanced exactly when its fibres are equinumerous; then #α = #β·#γ, and every fibre has #α/#β elements when β is nonempty.
 - (d) For finite nonempty α and balanced f, f′ : α → β there is a permutation σ of α with f∘σ = f′.
 - (e) For finite nonempty α, balanced f : α → β and a map h : β → δ, if h∘f is balanced, so is h.
 
@@ -198,7 +198,7 @@ Prove:
 - (a) Let the alphabet have infinite size classes. If Z, Z′ are independent and I is finite, some g ∈ 𝒢 has g·Z = Z and g·Z′ depending only on the coordinates of a finite set disjoint from I.
 - (b) Let the alphabet have infinite size classes. If Z depends on finitely many coordinates, some g ∈ 𝒢 has g·Z independent of Z and g·(g·Z) = Z.
 - (c) If E is uniform and independent of Y : Ω → γ, then Y = y∘T for a map y and a variable T such that (E, T) is a uniform pair. If moreover E has values in an additive group A, then E + κ∘Y is uniform and independent of Y for every map κ : γ → A.
-- (d) If the uniform pair (E, E′) is independent of Y, then E is independent of (Y, E′).
+- (d) A uniform pair (E, E′) that is independent of Y makes E independent of the pair (Y, E′).
 - (e) For a uniform family (E_i)_(i∈σ), each E_i is independent of (E_j)_(j∈τ) for every τ ⊆ σ not containing i.
 
 Lean: `Alphabet.exists_isRenamingOn_isCountingIndependent` for (b).
@@ -294,7 +294,7 @@ On the binary alphabet: ω(0) and ω(0) + ω(1) as an independent uniform pair, 
 
 ### Dependencies
 
-2.1 uses 1.1, 1.2 and EntropyProfilesAndGaussianModels 1.1, EntropyProfilesAndGaussianModels 2.2 and EntropyProfilesAndGaussianModels 2.3. 2.2 uses 1.1, 1.2, 2.1 and EntropyProfilesAndGaussianModels 1.1. 2.3 uses 1.2, 2.1, 2.2 and EntropyProfilesAndGaussianModels 1.1. 2.4 uses 1.1 and 2.1–2.3. 2.5 uses 1.3, 2.1 and 2.2. 2.6 uses 1.1, 2.1, 2.2, EntropyProfilesAndGaussianModels 1.1 and Mathlib's product measures and independence.
+2.1 uses 1.1, 1.2 and EntropyProfilesAndGaussianModels 1.1, EntropyProfilesAndGaussianModels 2.2 and EntropyProfilesAndGaussianModels 2.3. 2.2 uses 1.1, 1.2, 2.1 and EntropyProfilesAndGaussianModels 1.1. 2.3 uses 1.2, 2.1, 2.2 and EntropyProfilesAndGaussianModels 1.1. 2.4 uses 1.1 and 2.1–2.3. 2.5 uses 1.3, 2.1 and 2.2. 2.6 uses 1.1, 2.1, 2.2, EntropyProfilesAndGaussianModels 1.1 and Mathlib's product measures and independence. The Checks of 2.6 also use EntropyProfilesAndGaussianModels 3.1.
 
 ## Layer 3: Coefficient paths, rotations and symmetries
 
@@ -428,7 +428,7 @@ The coin x_(1_n) with its rotations x_ξ′ and its copies; on the coordinates 0
 
 ### Dependencies
 
-3.1 uses EntropyProfilesAndGaussianModels 1.2, EntropyProfilesAndGaussianModels 1.3, EntropyProfilesAndGaussianModels 2.1, EntropyProfilesAndGaussianModels 2.2, EntropyProfilesAndGaussianModels 4.1, EntropyProfilesAndGaussianModels 4.2 and EntropyProfilesAndGaussianModels 4.5. 3.2 uses 3.1 and EntropyProfilesAndGaussianModels 5.2, EntropyProfilesAndGaussianModels 5.4 and EntropyProfilesAndGaussianModels 5.5. 3.3 uses 1.3, 3.1, 3.2 and EntropyProfilesAndGaussianModels 4.2, EntropyProfilesAndGaussianModels 4.5 and EntropyProfilesAndGaussianModels 4.7. 3.4 uses 3.1–3.3 and EntropyProfilesAndGaussianModels 4.5 and EntropyProfilesAndGaussianModels 4.7. 3.5 uses 1.3, 3.1, 3.3 and EntropyProfilesAndGaussianModels 2.4, EntropyProfilesAndGaussianModels 4.3, EntropyProfilesAndGaussianModels 4.5 and EntropyProfilesAndGaussianModels 4.7, and its Checks also use EntropyProfilesAndGaussianModels 4.4.
+3.1 uses EntropyProfilesAndGaussianModels 1.2, EntropyProfilesAndGaussianModels 1.3, EntropyProfilesAndGaussianModels 2.1, EntropyProfilesAndGaussianModels 2.2, EntropyProfilesAndGaussianModels 4.1, EntropyProfilesAndGaussianModels 4.2 and EntropyProfilesAndGaussianModels 4.5. 3.2 uses 3.1 and EntropyProfilesAndGaussianModels 5.2, EntropyProfilesAndGaussianModels 5.4 and EntropyProfilesAndGaussianModels 5.5. 3.3 uses 1.3, 3.1, 3.2 and EntropyProfilesAndGaussianModels 4.2, EntropyProfilesAndGaussianModels 4.5 and EntropyProfilesAndGaussianModels 4.7. 3.4 uses 3.1–3.3 and EntropyProfilesAndGaussianModels 4.5 and EntropyProfilesAndGaussianModels 4.7. 3.5 uses 1.3, 3.1, 3.3 and EntropyProfilesAndGaussianModels 2.4, EntropyProfilesAndGaussianModels 4.3, EntropyProfilesAndGaussianModels 4.5 and EntropyProfilesAndGaussianModels 4.7, and its Checks also use EntropyProfilesAndGaussianModels 4.4. The Checks of 3.4 also use 3.5, and the Examples of this layer use 2.1.
 
 ## Layer 4: Labels, frames and the exponential value
 
@@ -497,7 +497,7 @@ The labels (x_(1_n), β) of the coin, their rotations (x_ξ′, β), and (zero, 
 
 ### Dependencies
 
-4.1 uses 3.1, 3.4 and RealisationOfMatrixRankFunctionals 1.1. 4.2 uses 3.1, 3.3, 3.4 and 4.1. 4.3 uses 3.2, 3.3 and 4.2.
+4.1 uses 3.1, 3.4 and RealisationOfMatrixRankFunctionals 1.1. 4.2 uses 3.1, 3.3, 3.4 and 4.1. 4.3 uses 3.2, 3.3 and 4.2. The Checks of 4.2 also use 1.2 and 2.1.
 
 ## Layer 5: Row masses, Hadamard sizes and the product inequality
 
@@ -562,7 +562,7 @@ Route: (a) Mathlib `NumberField.HeightOneSpectrum.one_lt_absNorm`. (b) Tau Ceti 
 
 ### 5.4 The product inequality
 
-ArithmeticTensorPrices (§2.1 there) weighs the place v of K above the place p ≤ ∞ of ℚ by n_v = [K_v : ℚ_p]/d, with |·|_v the absolute value on K that extends the usual one of ℚ_p. It states the product formula Σ_v n_v·log₂|x|_v = 0 for x ∈ K^×, and, for a nonzero algebraic integer x and every finite set s of finite places, Σ_(v∈s) n_v·log₂|x|_v ≥ −Σ_(w|∞) n_w·log₂|x|_w. Its places are those of Tau Ceti `TauCeti.GlobalNumberFields.Place`, the nonzero primes of 𝓞_K followed by the infinite places, and n_v·log|x|_v is the logarithm of `TauCeti.GlobalNumberFields.normAbs` v x. Prove:
+ArithmeticTensorPrices (Conventions there) weighs the place v of K above the place p ≤ ∞ of ℚ by n_v = [K_v : ℚ_p]/d, with |·|_v the absolute value on K that extends the usual one of ℚ_p. Its §2.1 states the product formula Σ_v n_v·log₂|x|_v = 0 for x ∈ K^×, and, for a nonzero algebraic integer x and every finite set s of finite places, Σ_(v∈s) n_v·log₂|x|_v ≥ −Σ_(w|∞) n_w·log₂|x|_w. Its places (Conventions there) are those of Tau Ceti `TauCeti.GlobalNumberFields.Place`, the nonzero primes of 𝓞_K followed by the infinite places, and n_v·log|x|_v is the logarithm of `TauCeti.GlobalNumberFields.normAbs` v x. Prove:
 
 - (a) *The dictionary.* For z ∈ K with z ≠ 0 and the place v of a nonzero prime 𝔭, n_v·log|z|_v = −w_𝔭·ord_𝔭(z). For z ∈ K with z ≠ 0, Σ_(w|∞) n_w·log|z|_w = log abs(N(z))/d.
 - (b) For z ∈ 𝓞_K with z ≠ 0 and every finite set P of nonzero primes,
@@ -626,14 +626,14 @@ Route: (a) u and 1_ι are surjective, with the same columns, kernel and number o
 **Checks.**
 
 - *A convex log volume over a field.* For a field F let J₀(v, p) be the largest Σ_(i∈I) β_i over the sets I of columns of v that form a basis of its column space; paths are ignored. J₀ is a log-volume function with labels in Lab: (V1)–(V3) hold for the largest label sum of a basis with labels in ℤ (DimensionModulesAndDefinableSubspacesPartII §13.5, Checks), the same argument applies to real labels, and Lab maps monotonically to ℝ by (x, β) ↦ β. (C1) holds as the identity has one basis, (C2) as paths are ignored, and (C3) as J₀ at the frames of a surjective v is a maximum of finitely many affine functions of the shifts. So J₀ is a convex log volume over F.
-- *A convex log volume over ℤ.* For a prime ℓ let Δ_ℓ(v, p) be the largest Σ_(i∈I) β_i − ord_ℓ(det v_(R,I)) over the nonzero r × r minors of v, with r the rank of v over ℚ, rows R and columns I. (V3) holds as the nonzero minors of size rank of diag(v, v′) are products of such minors of v and v′. (V2) holds by the block-triangular minor on I ∪ I′ (Mathlib `Matrix.det_fromBlocks_zero₂₁`). For (V1), det((lvθ)_(I′)) = det(l)·Σ_S det(v_S)·det(θ_(S,I′)) (Cauchy–Binet) with det(l) = ±1; a nonzero term of least ℓ-order exists, and Σ_(i′∈I′) β′_(i′) ≤ Σ_(i∈S) β_i for it, as θ is label-increasing. (C1)–(C3) hold as for J₀. And Δ_ℓ((ℓ), (x, β)) = β − 1: (a) needs a unit.
+- *A convex log volume over ℤ.* For a prime ℓ let Δ_ℓ(v, p) be the largest Σ_(i∈I) β_i − ord_ℓ(det v_(R,I)) over the nonzero r × r minors of v, with r the rank of v over ℚ, rows R and columns I. (V3) holds as the nonzero minors of size rank of diag(v, v′) are products of such minors of v and v′. (V2) holds by the block-triangular minor on I ∪ I′ (Mathlib `Matrix.det_fromBlocks_zero₂₁`). For (V1), det((lvθ)_(I′)) = det(l)·Σ_S det(v_S)·det(θ_(S,I′)) (the Cauchy–Binet formula, Tau Ceti `Matrix.det_submatrix_mul_eq_sum`) with det(l) = ±1; a nonzero term of least ℓ-order exists, and Σ_(i′∈I′) β′_(i′) ≤ Σ_(i∈S) β_i for it, as θ is label-increasing. (C1)–(C3) hold as for J₀. And Δ_ℓ((ℓ), (x, β)) = β − 1: (a) needs a unit.
 - *A constant per row is no convex log volume.* f(v, p) = C·#κ satisfies (V1)–(V3) (DimensionModulesAndDefinableSubspacesPartII §13.1, Checks) but not (C1), for any C: f((1), (x, β)) = C for every β.
 
 (LSABC26, New/Model/Gaussian/LogVolume/Basic.lean: ConvexLogVolume with the fields one, invariant and convexOn; New/Foundations/RankModule/LogVolume.lean: LogVolume. The Checks J₀ and Δ_ℓ follow the example in the description of ConvexLogVolume, over a field and over ℤ. (a) for invertible matrices and (b) are this roadmap's.)
 
 ### 6.2 Raising the shifts
 
-A convex function on a real vector space that is bounded above is constant (Tau Ceti `ConvexOn.eq_of_bddAbove`); this is an input here and not a target. Prove:
+By Tau Ceti `ConvexOn.eq_of_bddAbove`, a convex function with an upper bound on a whole real vector space takes a single value; this is an input here and not a target. Prove:
 
 - (a) Let F be a convex function on a real vector space W, w ∈ W and γ ∈ ℝ with F(t·w) ≤ t·γ for every real t. Then F(b + w) = F(b) + γ for every b ∈ W.
 - (b) For a convex log volume f over O, a surjective ρ × κ matrix v, labels p of its columns and a real c: f(v, p + c) = f(v, p) + #ρ·c.
@@ -740,39 +740,44 @@ Route: (a) a right inverse of v over 𝓞_K maps to one over K and over A_𝔭 (
 
 ### 7.2 The product inequality from a family
 
-Prove: for a family of log volumes at all primes of K with local coefficients (A_𝔭), every nonzero a ∈ 𝓞_K and every finite set P of nonzero primes,
+Let a ∈ 𝓞_K be nonzero. Prove:
 
-    Σ_(𝔭∈P) w_𝔭·ord_𝔭(a) ≤ log house(a).
+- (a) *The loss at a scalar.* Let (A_𝔭) be commutative 𝓞_K-algebras as in 7.1, J a convex log volume over K and Δ_𝔭 a convex log volume over A_𝔭 for every 𝔭, such that (O) of 7.1 holds; every family of log volumes at all primes of K with local coefficients (A_𝔭) is an instance. For a real R ≥ 0, the row v = (a 1), which is surjective over 𝓞_K, and the labels p = ((zero, 0), (zero, −R)), with v read over K in J and over A_𝔭 in Δ_𝔭: J(v, p) = 0, and Δ_𝔭(v, p) ≤ −ord_𝔭(a) for every 𝔭 with ord_𝔭(a) ≤ R. So J(v, p) − Δ_𝔭(v, p) ≥ ord_𝔭(a) at every such 𝔭.
+- (b) For a family of log volumes at all primes of K with local coefficients (A_𝔭) and every finite set P of nonzero primes, Σ_(𝔭∈P) w_𝔭·ord_𝔭(a) ≤ log(house(a) + 1), and, applied to the powers of a,
+
+      Σ_(𝔭∈P) w_𝔭·ord_𝔭(a) ≤ log house(a).
+
+  This last inequality also follows from 5.4(b), which asks for no family; derived here from (a) and (B), it shows that the laws (O) and (B) agree with the product inequality.
 
 Route:
 
-- Let R = max_(𝔭∈P) ord_𝔭(a), or 0 for P empty, v = (a 1), which is surjective over 𝓞_K, and p = ((zero, 0), (zero, −R)).
-- Over K, J(v, p) = 0. θ = (a⁻¹, 0)ᵀ gives J(v, p) ≥ J((1), (zero, 0)) = 0 by (V1). From (1) labelled (zero, 0), θ = (a 1) is label-increasing from p, as −R ≤ 0, and gives J(v, p) ≤ 0.
-- For 𝔭 ∈ P and e = ord_𝔭(a), a ∈ 𝔭^e (5.3(b)), so a has order ≥ e for Δ_𝔭 by (O), and Δ_𝔭(v, p) ≤ Δ_𝔭(v, ((zero, 0), (zero, −e))) = −e (DimensionModulesAndDefinableSubspacesPartII §13.1(e) and 6.3(b)). So the loss at 𝔭 is at least ord_𝔭(a), and (B) bounds the weighted sum by log mass((a 1)) = log(house(a) + 1).
+- (a) Over K, a is invertible, θ = (a⁻¹, 0)ᵀ is label-increasing from ((zero, 0)) to p and vθ = (1), so (V1) gives J(v, p) ≥ J((1), (zero, 0)) = 0 by (C1). From (1) labelled (zero, 0), θ = (a 1) is label-increasing from p, as −R ≤ 0, and gives J(v, p) ≤ 0. For 𝔭 with e = ord_𝔭(a) ≤ R, e ∈ ℕ and a ∈ 𝔭^e (5.3(b)), so the image of a has order ≥ e for Δ_𝔭 by (O), and Δ_𝔭(v, p) ≤ Δ_𝔭(v, ((zero, 0), (zero, −e))) = −e (DimensionModulesAndDefinableSubspacesPartII §13.1(e) and 6.3(b)).
+- (b) Let R = max_(𝔭∈P) ord_𝔭(a), or 0 for P empty. By (a) and w_𝔭 > 0 (5.3(a)), the weighted sum is at most Σ_(𝔭∈P) w_𝔭·(J(v, p) − Δ_𝔭(v, p)), which (B) bounds by log mass((a 1)) = log(house(a) + 1).
 - Apply this to aⁿ: ord_𝔭(aⁿ) = n·ord_𝔭(a) (Tau Ceti `Valuation.ord_pow`) and house(aⁿ) = house(a)ⁿ (Mathlib `NumberField.house_pow`). As house(a) ≥ 1 (Mathlib `NumberField.one_le_house_of_isIntegral`), the sum is at most log(house(a)ⁿ + 1)/n ≤ log house(a) + (log 2)/n; let n tend to infinity.
 
 *Needs:* §§5.1, 5.3, 6.1, 6.3 and 7.1; DimensionModulesAndDefinableSubspacesPartII 13.1; RealisationOfMatrixRankFunctionals 1.1; Mathlib `NumberField.house_pow`, `NumberField.one_le_house_of_isIntegral`; Tau Ceti `Valuation.ord_pow`.
 
 **Checks.**
 
-- *Consistency.* The conclusion is the inequality of 5.4, which holds without a family. So (O) and (B) are consistent with the product formula, and the first step alone gives the weaker bound log(house(a) + 1).
-- K = ℚ, a = 12 and P = {(2), (3)}: the sum is 2·log 2 + log 3 = log 12, so the sharp bound log 12 is attained, while the first step gives log 13.
+- *Consistency.* The last inequality of (b) is the inequality of 5.4(b), which holds without a family. So (O) and (B) are consistent with the product formula, and (a) with (B), without the powers of a, gives only the weaker bound log(house(a) + 1).
+- K = ℚ, a = 12, P = {(2), (3)} and R = 2, for J₀ over ℚ and the Δ_ℓ over ℤ, which satisfy (O) (7.1, Checks): J₀((12 1), p) = max(0, −2) = 0, Δ_2((12 1), p) = max(0 − 2, −2 − 0) = −2 and Δ_3((12 1), p) = max(0 − 1, −2 − 0) = −1, so the losses are 2 = ord_2(12) and 1 = ord_3(12), as (a) says. The weighted sum is 2·log 2 + log 3 = log 12, so the sharp bound log 12 is attained, while the bound of (b) without the powers is log 13.
+- *R must reach the orders, and be at least 0.* For K = ℚ, a = 8 and R = 1 < ord_2(8) = 3, Δ_2((8 1), ((zero, 0), (zero, −1))) = max(0 − 3, −1 − 0) = −1, which is not ≤ −3. For R = −1, J₀((12 1), ((zero, 0), (zero, 1))) = max(0, 1) = 1 ≠ 0.
 
-(LSABC26, New/Model/Gaussian/ProductFormula/Defs.lean, the description of LocalLogVolumeFamily, which bounds the weighted sum by log(house(a) + 1) and removes the 1 through the powers of a; New/Model/Gaussian/ProductFormula/LocalFunctional.lean, the sharp inequality for a nonzero algebraic integer. Local coefficients in any 𝓞_K-algebras are this roadmap's.)
+(LSABC26, New/Model/Gaussian/ProductFormula/Defs.lean, the description of LocalLogVolumeFamily, which bounds the weighted sum by log(house(a) + 1) and removes the 1 through the powers of a; New/Model/Gaussian/ProductFormula/LocalFunctional.lean, the sharp inequality for a nonzero algebraic integer. Local coefficients in any 𝓞_K-algebras, and (a) for convex log volumes with (O) alone, are this roadmap's.)
 
 ### Examples
 
-For K = ℚ: J₀ over ℚ with the Δ_ℓ over ℤ, which satisfy (O) and (B), and not (N) when N is nonempty; and the row (a 1) with the labels (zero, 0), (zero, −R) of the route of 7.2.
+For K = ℚ: J₀ over ℚ with the Δ_ℓ over ℤ, which satisfy (O) and (B), and not (N) when N is nonempty; and the row (a 1) with the labels (zero, 0), (zero, −R) of 7.2(a).
 
 ### Dependencies
 
-7.1 uses 5.1, 5.3, 6.1, 6.3 and 6.4. 7.2 uses 5.1, 5.3, 6.1, 6.3, 7.1, DimensionModulesAndDefinableSubspacesPartII 13.1, RealisationOfMatrixRankFunctionals 1.1, Mathlib and Tau Ceti.
+7.1 uses 5.1, 5.3, 6.1, 6.3 and 6.4. 7.2 uses 5.1, 5.3, 6.1, 6.3, 7.1, DimensionModulesAndDefinableSubspacesPartII 13.1, RealisationOfMatrixRankFunctionals 1.1, Mathlib and Tau Ceti. The Checks of 7.2 also use 5.4.
 
 ## Layer 8: Realisation by lattices
 
 Throughout, f is a convex log volume over a commutative ring O. Lab is a nonempty preorder (4.1), so DimensionModulesAndDefinableSubspacesPartII Layer 13 applies with the labels Lab and the log-volume function f.
 
-### 8.1 The lattices of a convex log volume
+### 8.1 The subspaces U(p) of a convex log volume
 
 Let C_f be the calculus of f (DimensionModulesAndDefinableSubspacesPartII §13.3), Ĉ_f its completion (DimensionModulesAndDefinableSubspacesPartII §10.2), and, for a label p, U(p) the image in Ĉ_f of the box formula of p (DimensionModulesAndDefinableSubspacesPartII §13.4), a subspace of arity one. The U(p) are called the *lattices* of f, as a name only. Prove:
 
@@ -852,7 +857,7 @@ This roadmap owns:
 - labels, frames, convexity in the labels and the exponential value;
 - row masses, Hadamard sizes, weights and orders at the primes of a number field, the dictionary between these and the weighted absolute values of the places, the form of the product inequality in the weights and orders, and its bound by the house (5.4);
 - convex log volumes, raising, pair values, orders of scalars, homogeneity and the tail bounds;
-- families of log volumes at all primes of a number field, with local coefficients in any 𝓞_K-algebras, and the product inequality they imply;
+- families of log volumes at all primes of a number field, with local coefficients in any 𝓞_K-algebras, the lower bound of the loss at a scalar by its order, and the product inequality they imply;
 - the realisation of a convex log volume by its lattices and the action of ℝ × S by exact maps.
 
 Stated elsewhere and used here, not restated:
@@ -861,8 +866,8 @@ Stated elsewhere and used here, not restated:
 - DimensionModulesAndDefinableSubspacesPartII: log-volume functions and their laws (§13.1), the calculus of a log-volume function (§13.3), completions (§10.2), the realisation (§13.4) and the action of a monoid that shifts values by a constant per row (§13.5). The convex log volumes here are its log-volume functions with labels in Lab and the laws (C1)–(C3).
 - DimensionModulesAndDefinableSubspaces: the lattice of subspaces (§3.1), products and boxes (§3.2), the metric (§4.1) and exact maps (§7.3).
 - RealisationOfMatrixRankFunctionals: label-increasing matrices (§1.1).
-- ArithmeticTensorPrices: the product formula and the product inequality for nonzero algebraic integers, with log₂ and the weights of the places (§2.1). The first inequality and the equality of 5.4(b) are these, read through the dictionary 5.4(a); the bound by the house is not stated there.
-- Mathlib: balanced fibre decompositions, product measures and independence, finitely supported functions and partitions, convexity and derivatives, and the house with its inequalities (nonnegativity, subadditivity, submultiplicativity, powers, integer values and the lower bound 1 at nonzero algebraic integers, used in 5.1), norms, valuations and factorisation of ideals of number fields. Tau Ceti: the field-independent house, the bound of the norm by the conjugates, the places of a number field with their degree-normalised absolute values (used in 5.4), the order of a `ℤᵐ⁰`-valued valuation with its laws (used in 5.3 and 7.2), and the constancy of a convex function bounded above (used in 6.2).
+- ArithmeticTensorPrices: the product formula and the product inequality for nonzero algebraic integers (§2.1), with log₂ and the weights of the places of its Conventions. The first inequality and the equality of 5.4(b) are these, read through the dictionary 5.4(a); the bound by the house is not stated there.
+- Mathlib: balanced fibre decompositions, product measures and independence, finitely supported functions and partitions, convexity and derivatives, and the house with its inequalities (nonnegativity, subadditivity, submultiplicativity, powers, integer values and the lower bound 1 at nonzero algebraic integers, used in 5.1), norms, valuations and factorisation of ideals of number fields. Tau Ceti: the field-independent house, the bound of the norm by the conjugates, the places of a number field with their degree-normalised absolute values (used in 5.4), the order of a `ℤᵐ⁰`-valued valuation with its laws (used in 5.3 and 7.2), the constancy of a convex function bounded above (used in 6.2), and the Cauchy–Binet formula (in a Check of 6.1).
 
 Neighbours, with no statement taken from them:
 
@@ -904,6 +909,7 @@ Outside this roadmap:
 - `NumberTheory/NumberField/Global/Places/Basic.lean`: `TauCeti.GlobalNumberFields.Place` (the nonzero primes of 𝓞_K followed by the infinite places), `TauCeti.GlobalNumberFields.normAbs`, `TauCeti.GlobalNumberFields.normAbs_inl` (at the place of 𝔭, the d-th root of Mathlib's 𝔭-adic absolute value) and `TauCeti.GlobalNumberFields.normAbs_inr` (at an infinite place w, w(x)^(mult(w)/d)); used in 5.4(a).
 - `RingTheory/Valuation/Discrete/Order.lean`: `Valuation.ord` (for a valuation v with values in `ℤᵐ⁰`, ord_v(f) = −`WithZero.log`(v(f)), with the value 0 where v vanishes), `Valuation.ord_zero`, `Valuation.valuation_eq_exp_neg_ord` (v(f) = exp(−ord_v(f)) when v(f) ≠ 0), `Valuation.ord_mul` (ord_v(fg) = ord_v(f) + ord_v(g) when v(f), v(g) ≠ 0) and `Valuation.ord_pow` (ord_v(fⁿ) = n·ord_v(f)); used in 5.3, 5.4 and 7.2, and for `primeOrder` in the companion Lean file.
 - `Analysis/Convex/BddAbove.lean`: `ConvexOn.eq_of_bddAbove` (a convex function on a whole real vector space whose values are bounded above takes the same value at any two points); used in 6.2.
+- `LinearAlgebra/ExteriorPower/Plucker.lean`: `Matrix.det_submatrix_mul_eq_sum` (the Cauchy–Binet formula: for a matrix A with columns, and B with rows, indexed by a finite linearly ordered type, the r × r minor of A·B on given rows and columns is the sum over the r-element sets T of that type of the minor of A on those rows and the columns T times the minor of B on the rows T and those columns, with T listed in increasing order); in a Check of 6.1.
 
 The pinned Tau Ceti has no balanced maps, uniform or independent variables by counting, coefficient paths, log-volume functions or families of log volumes.
 
@@ -945,7 +951,7 @@ The pinned Tau Ceti has no balanced maps, uniform or independent variables by co
 
 ### From TauCetiRoadmap.ArithmeticTensorPrices
 
-- §2.1: the product formula and the inequality for nonzero algebraic integers in the normalisation with log₂ and the weights n_v = [K_v : ℚ_p]/[K : ℚ], with n_v·log₂|x|_v = log₂ `TauCeti.GlobalNumberFields.normAbs` v x at the places of Tau Ceti; used in 5.4(b), read through 5.4(a).
+- §2.1: the product formula and the inequality for nonzero algebraic integers, in the normalisation that its Conventions fix: log₂, the weights n_v = [K_v : ℚ_p]/[K : ℚ], and n_v·log₂|x|_v = log₂ `TauCeti.GlobalNumberFields.normAbs` v x at the places of Tau Ceti; used in 5.4(b), read through 5.4(a).
 
 ## References
 
