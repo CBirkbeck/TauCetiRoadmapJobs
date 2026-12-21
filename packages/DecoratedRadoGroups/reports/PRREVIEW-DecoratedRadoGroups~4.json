@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecoratedRadoGroups~4",
+  "head": "f025a5886cb35e6112057c1ecf111126addcf8ec",
+  "pr": 7666,
+  "folder": "DecoratedRadoGroups",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 8c9484b. The one changed sentence (Downstream consumers now names TwoStepNilpotentGaloisGroups) was checked against that roadmap's README at this head: its citations of DecoratedRadoGroups sections 1.2, 1.4, 4.3-4.5, 5.2-5.10 resolve and its conditions agree with KP Thm. 1.2 as stated here; the five fields and Q(sqrt(-7)) recomputed. Dependency check 0 problems, section check 0 findings, signs 0 problems, Suggested.lean elaborates with 20 sorry warnings only; no heading, layer or declaration changed; no fingerprint change. The seeded sample lies in untouched text and KP was not reopened. One format note on untouched text; one fact for the human reviewers (the two folders merge together).",
+  "text": "18e57dd1fd0b0deb",
+  "supplier_gaps": "add"
+ }
+}
