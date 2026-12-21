@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GaloisParametersForLAlgebraicRepresentations~1",
+  "head": "e3411f00d888616833f5e573ba3e5bcf9faf8668",
+  "pr": 7670,
+  "folder": "GaloisParametersForLAlgebraicRepresentations",
+  "date": "2026-12-21",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Finding: the folder has no Suggested.lean, so nothing was elaborated and the automatic scanners did not run. All 15 sampled targets recomputed against Buzzard-Gee (arXiv v3), Adams-Vogan (arXiv v3) and Shin at their locators; 46 supplier section ids resolved on main and section 3.4 of LanglandsParametersAndPacketsDictionary at this head; 5 Tau Ceti declarations opened at the pin; dependency check and section check run by hand, both clean. Scope: mainstream mathematics.",
+  "text": "6904d751fda4561a",
+  "supplier_gaps": "add"
+ }
+}
