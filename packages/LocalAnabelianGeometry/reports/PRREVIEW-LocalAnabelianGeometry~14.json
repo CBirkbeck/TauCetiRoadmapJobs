@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalAnabelianGeometry~14",
+  "head": "1197882f58ab4511caf83d00b02b24fcede41a65",
+  "pr": 7228,
+  "folder": "LocalAnabelianGeometry",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 17 changed lines since 6558f8d: the previous C01, C02 and N01 are repaired; the changed example was recomputed (inference for every nonzero power, 6.4 (1) => (4)); Ishii's note Thm. 1.3 read for the pp. 422-423 locators; Hoshi-Nishio 2022 Lem. 2.4 not readable (a question for the author); no seeded-sample target lies in the changed passages; all automatic checks pass (dependency check 0 problems, section check 0 findings, signs 0); Suggested.lean elaborates with ten sorry warnings only; three fingerprint changes rightly editorial; title and description agree with the head.",
+  "text": "f4ee90578d9854ff",
+  "supplier_gaps": "add"
+ }
+}
