@@ -28,7 +28,7 @@ Below, Layer 1 holds coefficient fields and thermal families, Layer 2 flats, Lay
   - "The manuscripts state": a statement only a manuscript makes.
   - A statement "given (F_E)" holds here only as far as (F_E) does. The library takes flats in all dimensions as one class and supplies it by a term of a separate development (HeckeWeil/Flats/Proof.lean), which this roadmap neither states nor uses.
 - **Units and values.**
-  - Natural logarithms; prices at tariffs are in nats; soft_w(x) = w·ln Σ_i e^(x_i/w), and max_i x_i at w = 0, as in ArithmeticTensorProductFormula 2.3. For w > 0 it is Tau Ceti `TauCeti.softMaximum` at inverse temperature 1/w.
+  - Natural logarithms; prices at tariffs are in nats; soft_w(x) = w·ln Σ_i e^(x_i/w), and max_i x_i at w = 0, as in ArithmeticTensorProductFormula 2.3: entries −∞ contribute nothing, and the empty family gives −∞. For w > 0 and a nonempty finite family of real inputs, soft_w agrees with Tau Ceti `TauCeti.softMaximum` at inverse temperature 1/w: on the family (0, 0) at w = 1 both give ln 2, while on the empty family that declaration gives 0 (`TauCeti.softMaximum_eq_zero_of_isEmpty`), not −∞.
   - Values lie in ℝ ∪ {−∞} (Mathlib `WithBot ℝ`); Q° is the real value of Q, reading −∞ as 0.
   - Dual-test prices (ArithmeticTensorPricesPartII §8.4) are in bits and take the value 0 at the object 0. Read with values in ℝ ∪ {−∞}, they take −∞ there, and "ln 2·p" means ln 2 times p on nonzero objects and −∞ at 0.
 - **Spaces, layouts and tensors.**
@@ -1058,7 +1058,7 @@ Not here:
 
 ### From Tau Ceti
 
-`TauCeti.GlobalNumberFields.Place`, `TauCeti.GlobalNumberFields.normAbs`, `TauCeti.GlobalNumberFields.finprod_normAbs_eq_one` (Conventions, 1.1, 1.3, 4.1); `TauCeti.softMaximum` (Conventions, 3.2).
+`TauCeti.GlobalNumberFields.Place`, `TauCeti.GlobalNumberFields.normAbs`, `TauCeti.GlobalNumberFields.finprod_normAbs_eq_one` (Conventions, 1.1, 1.3, 4.1); `TauCeti.softMaximum` (Conventions, 3.2), on nonempty finite real families; `TauCeti.softMaximum_eq_zero_of_isEmpty` (Conventions, compared only: its empty-family value 0).
 
 ### From TauCetiRoadmap.ArithmeticTensorProductFormula
 
