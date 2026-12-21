@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalAnabelianGeometry~17",
+  "head": "3681488f0e761e261a71ab651825f6747e0c6bf2",
+  "pr": 6839,
+  "folder": "LocalAnabelianGeometry",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 58 changed lines since ef656da; the one new target (the Frobenius-lift criterion of 2.2) was recomputed in both directions, with the injectivity of Z-hat -> prod Z_l^x, the finite-set negative claim, the Q_5, l=2 Check and the preservation corollary; three Tau Ceti declarations and FinitePadicExtension opened at the pin; Lean signature compared with the README and probed with five one-step tactics (none closes it); elaboration gives eleven sorry warnings only; dependency check 0 problems, section check 0 findings, signs 0, all automatic checks passed; fingerprint kind strengthened is right; two small corrections (description silent on this folder; 'All l != p are needed' too strong, cofinite sets suffice); one question on a locator; seeded sample lies in untouched text; the PR head has since moved by three commits that do not touch this folder",
+  "text": "cb33fb2360640935",
+  "supplier_gaps": "add"
+ }
+}
