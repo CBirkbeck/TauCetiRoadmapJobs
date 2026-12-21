@@ -522,7 +522,7 @@
       {
        "name": "squares_char3",
        "kind": "counterexample",
-       "statement": "in characteristic 3, y ↦ y², w ↦ w² cannot send z to z²"
+       "statement": "in characteristic 3, if yw ≠ 0 (as on every panel), φ(T^*y) = y² and φ(T^*w) = w² give φ(T^*z) = y² + w² = z² − 2yw ≠ z², so no tilt of scale 2 exists; negative control: on the point flag over 𝔽₃ (y = 1, w = 0, so yw = 0) the identity with φ = id meets all three squaring equations and fails only the rank condition (1, not 4)"
       },
       {
        "name": "thickening_rank_r_sq",
@@ -554,7 +554,7 @@
       {
        "name": "frobenius_P2_coordinatewise",
        "kind": "example",
-       "statement": "on ℙ² over 𝔽̄_p the coordinatewise p-th power is the tilt of (ii) with n₀ = 1"
+       "statement": "on ℙ² over 𝔽̄_p with the coordinate flag and marks 0, the coordinatewise p-th power is the base change of the Frobenius of the coordinate flag over 𝔽_p (the descent construction of (ii) with n₀ = 1), a tilt of scale p over k; it is no instance of (ii), since the coordinate flag has degree 1 and is not a panel"
       },
       {
        "name": "infinite_marks_do_not_descend",
@@ -738,7 +738,7 @@
      "id": "2.7",
      "kind": "theorem",
      "name": "TwistedCochain.twistedBundleEquivTwistedModule",
-     "statement": "For X noetherian, n invertible, g ∈ Gerb(X) with g^n = 1: the twisted lines T with curv T = g and T^n = 1 form a μ_n-banded gerbe 𝒢_g with class [g] ∈ H²(X, μ_n), every class arises, and the class vanishes iff g = curv T with T^n = 1; Φ_a is an equivalence from twisted bundles of charge g^a onto the twisted modules of weight a mod n that are locally free of finite constant rank (proved rank by rank), compatible with rank, tensor, duals, pull-backs and direct images; for every g, g is a curvature iff [g] = 0 in H²(X, 𝔾_m), and has a generic line iff its image in Br(K) vanishes.",
+     "statement": "For X noetherian, n invertible, g ∈ Gerb(X) with g^n = 1: the twisted lines T with curv T = g and T^n = 1 form a μ_n-banded gerbe 𝒢_g with class [g] ∈ H²(X, μ_n), every class arises, and the class vanishes iff g = curv T with T^n = 1; Φ_a is an equivalence from twisted bundles of charge g^a onto the twisted modules of weight a mod n that are locally free of finite constant rank (proved rank by rank), compatible with rank, tensor, duals, pull-backs and direct images; for every g, g is a curvature iff [g] = 0 in H²(X, 𝔾_m), and has a generic line iff its image in H²(Spec K, 𝔾_m) vanishes; H²(Spec K, 𝔾_m) ≅ Br(K) for every field K, by the étale–Galois comparison for fields composed with TauCeti.brauerCohomologyEquiv.",
      "hypotheses": [
       "X noetherian, n invertible on X (for (i), (ii))"
      ],
@@ -756,7 +756,9 @@
       "roadmap:AlgebraicModuliForArithmeticGeometry §4.3",
       "roadmap:AlgebraicModuliForArithmeticGeometry §4.20",
       "roadmap:HeightsRationalPointsAndObstructions §2.6a",
-      "roadmap:SchemeAndStackFoundations §2.3"
+      "roadmap:SchemeAndStackFoundations §2.3",
+      "roadmap:SchemeAndStackFoundations §2.15",
+      "tauceti:TauCeti.brauerCohomologyEquiv"
      ],
      "api": [
       {
@@ -785,6 +787,11 @@
        "name": "constant_rank_disjoint_union",
        "kind": "counterexample",
        "statement": "on Spec k ⊔ Spec k with n = 1, g = 1, the module of ranks (1, 2) is locally free of weight 0 but no twisted bundle represents it; ranks (r, r) are represented"
+      },
+      {
+       "name": "field_comparison_reals",
+       "kind": "computation",
+       "statement": "H²(Spec ℝ, 𝔾_m) ≅ H²(ℤ/2, ℂ^×) = ℝ^×/N(ℂ^×) = {±1}; the quaternion algebra goes to −1 and the split algebra to +1, so on Spec ℝ a g with the quaternion class has no generic line although H¹(Spec ℝ, 𝔾_m) = 0"
       }
      ]
     },
@@ -1273,10 +1280,11 @@
     "2.5",
     "2.6",
     "2.11",
+    "2.15",
     "2.20",
     "3.3"
    ],
-   "what": "direct images, spreading out, universal homeomorphisms, scheme Frobenius, sites, torsors, Godement resolutions on spaces and Grothendieck vanishing, Serre vanishing, finite étale pushforward, Serre duality, bundles on curves"
+   "what": "direct images, spreading out, universal homeomorphisms, scheme Frobenius, sites, torsors, Godement resolutions on spaces and Grothendieck vanishing, Serre vanishing, finite étale pushforward, étale and Galois cohomology of a field, Serre duality, bundles on curves"
   },
   {
    "roadmap": "AlgebraicModuliForArithmeticGeometry",

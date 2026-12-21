@@ -765,8 +765,12 @@ API:
 - *On a general flag the identity can be contractive.* On `X = Spec k`, with `H_x = H = O`,
   `x = y = 1`, `w = 0` and all marks 0, the identity is a tilt of scale 1, and it is contractive,
   since the maximal ideal of `k` is `0 = 0²`. This is why the negative statement is made on a panel.
-- In characteristic `3`, a map with `y ↦ y²`, `w ↦ w²` cannot satisfy `z ↦ z²`, since
-  `(y + w)² − y² − w² = 2yw ≠ 0`.
+- In characteristic `3`, if `yw ≠ 0` as a section of `H^{⊗2}`, an isomorphism `φ : T^*H ≅ H^{⊗2}`
+  with `φ(T^*y) = y²` and `φ(T^*w) = w²` has `φ(T^*z) = y² + w²`, which differs from `z²` by
+  `2yw ≠ 0`, as 2 is invertible; so no tilt of scale 2 exists. On a panel `yw ≠ 0` holds, since `X`
+  is integral and `y`, `w` are nonzero on `D`. On the point flag above over `𝔽₃`, where `yw = 0`,
+  the identity with `φ = id` meets all three squaring equations (`1 = 1²`, `0 = 0²`, `1 = 1²`); it is
+  no tilt of scale 2 only because its rank is 1, not 4.
 - The rank condition `r²` excludes the Frobenius of a smooth curve over a perfect field, which has
   rank `r` (§0.8).
 - *The thickening map has rank `r²`.* On `𝔸² = Spec k[u, v]` over a perfect field of
@@ -812,9 +816,12 @@ Route.
 
 **Checks.**
 
-- For `X = ℙ²_k` over `k = 𝔽̄_p`, with the coordinate flag, the coordinatewise `p`-th power map is
-  the tilt of (ii) for `n₀ = 1`. The absolute Frobenius of `X` agrees with it on `𝔽_p`-points and
-  differs on scalars.
+- For `X = ℙ²_k` over `k = 𝔽̄_p`, with the coordinate flag of §1.1 and all marks 0, the
+  coordinatewise `p`-th power map is the base change to `k` of the Frobenius of the coordinate flag
+  over `𝔽_p`, the descent construction of the route of (ii) with `n₀ = 1`; it is a tilt of scale `p`
+  over `k`. It is no instance of (ii), whose flag is a panel: here `D` is a line and `[y : w]` has
+  degree 1 (§1.2). The absolute Frobenius of `X` agrees with it on `𝔽_p`-points and differs on
+  scalars.
 - *Only finitely many data descend.* Over `𝔽̄_p` with `H_x = H`, the marks `m_{b,i}` with `i ≥ d`
   may be constants `a_i` of unbounded degree over `𝔽_p`. No finite field contains them all, so the
   whole flag has no model over a finite field, while the data of (ii) do.
@@ -1068,9 +1075,11 @@ Let `X` be noetherian, `n ≥ 1` invertible on `X`, and `g ∈ Gerb(X)` with `g^
 - (iii) *Brauer classes, for every `g`.* For every scheme `X` and every `g ∈ Gerb(X)`, `g` is a
   2-cocycle of the Godement complex of `𝔾_m`, with class `[g] ∈ H²(X, 𝔾_m)`. Then `g` is a
   curvature on `X` iff `[g] = 0`. For `X` integral with function field `K`, `g` has a generic line
-  iff the image of `[g]` in `H²(Spec K, 𝔾_m) = Br(K)` vanishes. When `g^n = 1` with `n` invertible,
-  this image is that of the class of `𝒢_g` under the change of band `μ_n → 𝔾_m` (LIE08
-  Lemma 3.1.1.12).
+  iff the image of `[g]` in `H²(Spec K, 𝔾_m)` vanishes. When `g^n = 1` with `n` invertible, this
+  image is that of the class of `𝒢_g` under the change of band `μ_n → 𝔾_m` (LIE08
+  Lemma 3.1.1.12). For every field `K`, `H²(Spec K, 𝔾_m) ≅ Br(K)`, by the comparison of étale and
+  Galois cohomology of a field (SchemeAndStackFoundations §2.15) followed by Tau Ceti's
+  `TauCeti.brauerCohomologyEquiv`.
 
 Route.
 
@@ -1093,8 +1102,12 @@ Route.
   surjectivity: where `𝒢_g` has an object `T₀`, a module of weight `a` is determined by its value
   at `T₀`, a vector bundle `V(N)` of constant rank (§2.3(i)), and `A = N·T₀^a`.
 - (iii) Units of the Godement complex compute `H^q(X, 𝔾_m)` (§0.3). By §2.2, `Gerb(X)` is the
-  group of 2-cocycles and the curvatures are the coboundaries. `Br(K) = H²(Spec K, 𝔾_m)` for a
-  field.
+  group of 2-cocycles and the curvatures are the coboundaries. Applied to `Spec O_{X,η} = Spec K`,
+  this gives the generic-line clause. For a field `K` with separable closure `K^s`, the stalk
+  comparison (SchemeAndStackFoundations §2.15, `etale_galois_comparison`) gives
+  `H²(Spec K, 𝔾_m) ≅ H²_cont(G_K, K^{s×})`, the Galois module of `𝔾_m` being `K^{s×}`, and
+  `TauCeti.brauerCohomologyEquiv` identifies `Br(K)`, Mathlib's `BrauerGroup K`, written
+  additively, with the same group.
 
 **Checks.**
 
@@ -1115,12 +1128,17 @@ Route.
   The two restrictions of that module are descent data on the cover by the two copies with no
   object of constant rank, which is why the route works rank by rank. No connectedness of `X` is
   needed.
+- *The field comparison.* For `K = ℝ`, `H²(Spec ℝ, 𝔾_m) ≅ H²(ℤ/2, ℂ^×) = ℝ^×/N(ℂ^×) = {±1}`, and
+  `Br(ℝ)` has two classes: the quaternion algebra goes to `−1` and the split algebra to `+1`. So on
+  `X = Spec ℝ` an element `g ∈ Gerb(X)` whose class is that of the quaternions has no generic line,
+  although `H¹(Spec ℝ, 𝔾_m) = 0`.
 
 Locator: OAI26lib, Gerbes/AbsClass.lean (Gerb.HasClass, exists_hasClass, HasClass.br_zero_iff,
 zero_iff), for the case of a scheme carrying a primitive `n`-th root of unity; LIE08 Definitions
 2.2.1.6 and 3.1.1.1, Remark 3.1.1.2 and Lemma 3.1.1.12.
 *Needs:* 2.3; 2.5; 0.3; 0.10; AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and 4.20;
-HeightsRationalPointsAndObstructions §2.6a; SchemeAndStackFoundations §2.3.
+HeightsRationalPointsAndObstructions §2.6a; SchemeAndStackFoundations §§2.3 and 2.15; Tau Ceti
+`TauCeti.brauerCohomologyEquiv`.
 
 ### 2.8 Lifting of roots, and levels
 
@@ -1255,7 +1273,7 @@ a twist by a local twisted line.
 
 - For `X = Spec k`, `k` a field, and `P′` the single point `Spec k^sep → Spec k`, `C⁰_{P′}` is
   `k^sep`, and the twisted bundles of charge `g` for `P′` are the Galois-twisted forms classified by
-  `H²(k, 𝔾_m) = Br(k)`, the same as for `P(X)`.
+  `H²(k, 𝔾_m) ≅ Br(k)` (§2.7(iii)), the same as for `P(X)`.
 
 Locator: OAI26lib, Gerbes/Rings.lean (the large rings over all geometric points).
 *Needs:* 2.3; 2.7; 0.3; Tau Ceti `TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPoint`.
@@ -1272,9 +1290,10 @@ Locator: OAI26lib, Gerbes/Rings.lean (the large rings over all geometric points)
 
 §2.1 needs §0.3; §2.2 needs §§2.1 and 0.3; §2.3 needs §§2.2 and 0.3; §2.4 needs §2.3; §2.5 needs
 §§2.4, 0.1 and 0.2; §2.6 needs §§2.4 and 0.4; §2.7 needs §§2.3, 2.5, 0.3 and 0.10,
-AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and 4.20, HeightsRationalPointsAndObstructions §2.6a
-and SchemeAndStackFoundations §2.3; §2.8 needs §§2.2–2.4, 2.6, 1.3 and 0.2 and
-EtaleCohomologyFoundations §F.0.4; §2.9 needs §2.8; §2.10 needs §§2.3, 2.7 and 0.3.
+AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and 4.20, HeightsRationalPointsAndObstructions §2.6a,
+SchemeAndStackFoundations §§2.3 and 2.15 and Tau Ceti `TauCeti.brauerCohomologyEquiv`; §2.8 needs
+§§2.2–2.4, 2.6, 1.3 and 0.2 and EtaleCohomologyFoundations §F.0.4; §2.9 needs §2.8; §2.10 needs
+§§2.3, 2.7 and 0.3.
 
 ## Layer 3: Bounds, trades and motions
 
@@ -1336,11 +1355,12 @@ gerbe `q^*g`, at cost `c` with bonus `q^*f_*1`.
 Route ((EB) used). `P = S ×_Y X` is finite, flat and universally injective over `S`, and `i` gives
 a section `j : S → P`. This section is a surjective closed immersion with nilpotent ideal `I`
 (§0.7). `q^*f_*A` is the direct image from `P` of the pull-back `A_P` (§2.5, base change). For
-`U` of charge `(q^*g)^{−1}`, `χ(U·q^*f_*A)` is `χ_P` of the neutral class `f′^*U·A_P` (projection
-formula). By §0.6, `χ_P` of a vector bundle `N` is `Σ_k χ_S(j^*N ⊗ I^k/I^{k+1})`, which depends
-only on `j^*N`. The same holds for `U·i^*A·f′_*O_P`, and `j^*` of both is `U·i^*A`. For bounds, a
-bound `b` of `U·i^*A` passes to `f′^*U·A_P` by the thickening rule (§3.1(v)), and then to its
-direct image by the push rule (§3.1(iii), with `r = 1`).
+`U` of charge `(q^*g)^{−1}`, let `N₁ = f′^*U·A_P` and `N₂ = f′^*(U·i^*A)`, two neutral classes on
+`P`. By the projection formula, `χ(U·q^*f_*A) = χ_P(N₁)` and `χ(U·i^*A·f′_*O_P) = χ_P(N₂)`. By
+§0.6, `χ_P` of a vector bundle `N` is `Σ_k χ_S(j^*N ⊗ I^k/I^{k+1})`, which depends only on `j^*N`,
+and `j^*N₁ = j^*N₂ = U·i^*A`, since `f′ ∘ j` is the identity and `j` followed by the projection
+`P → X` is `i`. For bounds, a bound `b` of `U·i^*A` passes to `N₁` by the thickening rule
+(§3.1(v)), and then to its direct image by the push rule (§3.1(iii), with `r = 1`).
 
 **Checks.**
 
@@ -1950,6 +1970,10 @@ Stated elsewhere and used here, not restated:
   vanishing, quasi-coherent cohomology and Serre vanishing, finite pushforward of étale sheaves,
   Serre duality, and bundles on curves: SchemeAndStackFoundations §§2.1, 2.3, 2.5, 2.6, 2.11, 2.20
   and 3.3.
+- The comparison of the étale cohomology of a field with continuous Galois cohomology:
+  SchemeAndStackFoundations §2.15. The Brauer group of a field as continuous Galois `H²` with
+  coefficients `K^{s×}` is already in Tau Ceti (`TauCeti.brauerCohomologyEquiv`). §2.7(iii)
+  composes the two.
 - Topological invariance of the étale site: EtaleCohomologyFoundations §F.0.4.
 
 Not in this roadmap:
@@ -2058,6 +2082,10 @@ differences of form matter.
   used in 1.1 and Convention (ii).
 - `TauCeti/AlgebraicGeometry/Cohomology/Basic.lean`:
   `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`; Convention (i) and 0.9.
+- `TauCeti/Algebra/CrossedProduct/Comparison.lean`: `TauCeti.brauerCohomologyEquiv` (for a field
+  `K`, an additive isomorphism from Mathlib's `BrauerGroup K` to Mathlib's continuous `H²` of
+  `Gal(K^s/K)` with coefficients `K^{s×}`, sending the class of a crossed product to the inflated
+  class of its cocycle); used in 2.7(iii).
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -2082,6 +2110,10 @@ differences of form matter.
 - §2.11: for `f` finite, `f_*` is exact on abelian sheaves on the small étale sites with
   `R^q f_* = 0` for `q > 0`, and for `f` integral it commutes with every base change
   (`finite_pushforward_exact`); used in 0.2.
+- §2.15: for a field `K` with separable closure `K^s`, abelian sheaves on `(Spec K)_ét` are discrete
+  `G_K`-modules through the stalk at `Spec K^s`, and `H^q((Spec K)_ét, F)` is the continuous
+  cohomology of `G_K` with coefficients in that module (`etale_galois_comparison`); used in
+  2.7(iii).
 - §2.20: Serre duality on Cohen–Macaulay proper schemes over a field (`cm_serre_duality`); used in
   0.5.
 - §3.3: degrees and Riemann–Roch for vector bundles on curves; used in 0.9.
