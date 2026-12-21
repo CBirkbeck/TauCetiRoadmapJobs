@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalLanglandsCorrespondenceForG2~17",
+  "head": "c72263eda2c6b2d9df92358cfbc9d3a7bbc9ab53",
+  "pr": 7284,
+  "folder": "LocalLanglandsCorrespondenceForG2",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 12 changed lines since 0aacbae: previous R01, R02, C01-C03, N02 repaired, N01 partly (line 653), C04 (24 inherited contracts) carried as C01; the 8 changed supplier citations resolved against AutomorphicLFunctionsAndLocalFactors and EndoscopicTransferAndUnitaryTraceComparison §10.29 at this head; sampled §3.10 checked against GF Definition 2.1; depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; fingerprint record editorial; description consistent with the head",
+  "text": "b6aef966fd5b10ac",
+  "supplier_gaps": "add"
+ }
+}
