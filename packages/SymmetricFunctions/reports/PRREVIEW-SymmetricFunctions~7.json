@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymmetricFunctions~7",
+  "head": "b831d87db865f0672712db2bdac41091160f38b3",
+  "pr": 6060,
+  "folder": "SymmetricFunctions",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 139 changed lines since 4610b53; verified restored P-partition ownership and decomposition, changed citations and seeded-sample passages, consumers and supplier sections, fingerprint classifications and PR description; computed finite examples; all automatic checks passed; independently reran dependency and section checks and Lean elaboration. Unchanged Lean signatures and previous probes stand; unavailable book sources remain uncertified.",
+  "text": "9bafebea0c281665",
+  "supplier_gaps": "add"
+ }
+}
