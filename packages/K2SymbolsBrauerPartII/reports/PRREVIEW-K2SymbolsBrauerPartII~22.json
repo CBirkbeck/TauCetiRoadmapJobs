@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-K2SymbolsBrauerPartII~22",
+  "head": "ef89d56ca2ca085804295331b50bf406d6699b87",
+  "pr": 7211,
+  "folder": "K2SymbolsBrauerPartII",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 1 changed lines since 1580e81: the line core = true of metadata.toml (math.NT, a core area; the same as main). Checked: the previous remarks (C01 repaired, C02 carried as C01 on untouched text, R01 deferred as D01, which stands); the fingerprint record new at this head, 33 units editorial, the seven with changed text read against the merge base; the pull request's title and description against this head; six Tau Ceti declarations at the pin; the citations of this roadmap in SeveriBrauerVarietiesAndMerkurjevSuslin. Automatic checks all passed; depcheck 0 problems, section check 0 findings; lake env lean on Suggested.lean gives five sorry warnings only. Adversarial rows computed for §2.4 (Q_5, m=2 and m=4) and the editorial classifications.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The change makes K2SymbolsBrauerPartII and SeveriBrauerVarietiesAndMerkurjevSuslin supply each other, so no merge order can place both",
+    "where": "SeveriBrauerVarietiesAndMerkurjevSuslin: replace its citations of K2SymbolsBrauerPartII by pinned Tau Ceti declarations",
+    "raised": "PRREVIEW-K2SymbolsBrauerPartII~20"
+   }
+  ],
+  "text": "e7ac1eca385e152a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ef89d56ca2ca085804295331b50bf406d6699b87",
+   "head": "539a0ab4dc826b6f387100e99c1a57cce0a8012a",
+   "findings": 1,
+   "lines": 121,
+   "folders": [
+    "K2SymbolsBrauerPartII"
+   ],
+   "corrections": true,
+   "onto": "32a17b5e5a3d546a55948ea86f8ad843d9035fd8"
+  }
+ }
+}
