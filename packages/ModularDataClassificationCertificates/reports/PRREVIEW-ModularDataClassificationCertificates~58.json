@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularDataClassificationCertificates~58",
+  "head": "bc026dec4a854bf527b25cec0b8740a77e5c14d8",
+  "pr": 6929,
+  "folder": "ModularDataClassificationCertificates",
+  "date": "2026-12-21",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 651 changed lines since df213dd; previous R01 and C01–C04/N01 repaired; changed statements and seeded-context witnesses, six source texts, all changed supplier citations, overlap and fingerprint records reviewed; dependency and section checks pass; target elaborates with nine sorry warnings; all 22 signatures and nine one-tactic probes checked. One finding: row 6 omits independent coefficient reality. Ng–Rowell–Wen v2 and the original Inventiones 1984 theorem were not verified directly. Six catalogue scanner hits are mathematical false positives.",
+  "text": "bafda0d7b7e634bb",
+  "supplier_gaps": "add"
+ }
+}
