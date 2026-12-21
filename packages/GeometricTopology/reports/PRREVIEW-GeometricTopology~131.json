@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~131",
+  "head": "6b34b0b6463b779e851ba8c08ae553cdb06a8760",
+  "pr": 7219,
+  "folder": "GeometricTopology",
+  "date": "2026-12-21",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 196 changed lines since 7aa8c96. Checked: the new section 11.6 against FNOP (12 locators) and Rudyak (7 locators) at the text, 8 library declarations at the pin, 9 cross-roadmap citations (GarsideTheory at this head; TypeAHeckeAlgebras, FourManifolds, GeneralizedCohomology, AlgebraicTopology on main; TopologicalManifolds at its open head), the merge-base record (no layer, item or declaration removed), the pull request text. R01: the Needs line of 11.6 omits GeneralizedCohomology 2.9 and AlgebraicTopology 8.9. R02: ks is defined through a theorem only stated and a delooping nobody proves. The fingerprint record is stale (246 units unclassified; all editorial by reading). None of the 15 seeded targets lies in the change. Dependency check 0 problems, section check 0 findings, citation-form check 0 problems; Suggested.lean elaborates with 40 sorry warnings only. Previous review had no finding; its C01 is repaired.",
+  "text": "7f10436e0499fba0",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the record's single GeometricTopology entry no longer matches the change, and only that file, which this round may not edit, can fix it.",
+    "where": "goals/fingerprint-changes/garside-braid-linearity.toml, regenerate its GeometricTopology entry",
+    "raised": "PRREVIEW-GeometricTopology~131"
+   }
+  ]
+ }
+}
