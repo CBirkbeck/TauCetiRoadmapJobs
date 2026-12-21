@@ -509,7 +509,7 @@ Locators: OAI26lib HeckeWeil/T/Exact/Convert.lean (price, subadd, exactPrice; th
 
 - *Wires.* H(E_ab(q)) = ln 2·‖a − b‖·log₂ q = ‖a − b‖·ln q, the value law (5) gives the wire at w({a, b}) = ‖a − b‖.
 - *A point.* For E = {0}, p is the zero price and H is 0 on nonzero tensors and −∞ at 0, the exact price on a point.
-- *Homogeneity is needed for exactness only.* Without it the same route gives a translation-invariant price at the cold tariff, which is not exact.
+- *The conversion to a cold price does not use homogeneity.* Without it the same route still gives a price at the cold tariff, translation invariant by ArithmeticTensorPricesPartII §1.2(a), but it does not establish exactness, and its subadditivity step uses homogeneity at 2. Since H = ln 2·p off 0, the dilation law of an exact price at a nonzero T is, after division by ln 2, the equation p((r·)_*x) = r·p(x) for r > 0 at the object x of L and T; so this price is exact exactly when p satisfies that equation at the objects of nonzero tensors. On a point, p = 0 does, and H is the exact price above.
 
 ### 7.2 Anchors from flats
 

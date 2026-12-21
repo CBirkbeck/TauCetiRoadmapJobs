@@ -781,9 +781,9 @@
        "statement": "E = {0}: H = 0 on nonzero tensors"
       },
       {
-       "name": "homogeneity",
-       "kind": "necessity",
-       "statement": "without it the route gives a translation-invariant price at the cold tariff, not exact"
+       "name": "conversion without homogeneity",
+       "kind": "compatibility",
+       "statement": "without homogeneity the route still gives a translation-invariant price at the cold tariff but does not establish exactness; H is exact iff p((r·)_*x) = r·p(x) for r > 0 at the objects of nonzero tensors (E = {0}, p = 0: exact)"
       }
      ]
     },
