@@ -170,8 +170,9 @@ Pic^τ_(X/k)(k)/G⁰(k) is finite; take m its order, so that L^(⊗m) ∈ G⁰(k
 n-divisible by GroupSchemesOverABase §4.10, as G⁰ is connected, commutative and of finite type
 over the algebraically closed field k and n is invertible in k. Hence
 L^(⊗m) ≅ M^(⊗n) with M ∈ G⁰(k) ⊂ Pic(X). For n = ℓⁱ this gives c₁(L^(⊗m)) = ℓⁱ·c₁(M) = 0 in
-H²(X, μ_(ℓⁱ)), and the limit vanishes. For X normal, integral and projective,
-(Pic⁰_(X/k))_red is an abelian variety (KLE05, Remark 5.25, p. 51), which gives the divisibility at
+H²(X, μ_(ℓⁱ)), and so the limit class vanishes, the classes c₁(L) at the levels ℓⁱ being
+compatible with the transition maps (SchemeAndStackFoundations §2.26). For X normal, integral and
+projective, (Pic⁰_(X/k))_red is an abelian variety (KLE05, Remark 5.25, p. 51), which gives the divisibility at
 once; the route above needs no normality.
 
 The API is the following.
@@ -185,8 +186,10 @@ The API is the following.
 
 *Needs:* AlgebraicModuliForArithmeticGeometryPartII §§0.1, 0.4, 1.1, 2.1, 2.4 and 2.5;
 GroupSchemesOverABase §4.6 and GroupSchemesOverABase Layer 4 (its section on multiplication by an
-invertible integer on a connected commutative group scheme); SchemeAndStackFoundations §2.11;
-EtaleCohomologyFoundations §0.9; Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass`,
+invertible integer on a connected commutative group scheme); SchemeAndStackFoundations §2.11 and
+SchemeAndStackFoundations Layer 2 (its section on the ℓ-adic Kummer sequence and the Tate module of
+the cohomological Brauer group); EtaleCohomologyFoundations §0.9; Tau Ceti
+`TauCeti.AlgebraicGeometry.LineBundleClass`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.NumericallyTrivial`.
 
 **Checks.**
@@ -218,7 +221,7 @@ EtaleCohomologyFoundations §0.9; Tau Ceti `TauCeti.AlgebraicGeometry.LineBundle
 ### Dependencies
 
 0.1 uses AlgebraicModuliForArithmeticGeometryPartII §§0.1, 0.4, 1.1, 2.1, 2.4 and 2.5,
-GroupSchemesOverABase §§4.6 and 4.10, SchemeAndStackFoundations §2.11 and
+GroupSchemesOverABase §§4.6 and 4.10, SchemeAndStackFoundations §§2.11 and 2.26 and
 EtaleCohomologyFoundations §0.9.
 
 ## Layer 1: the ℓ-adic Kummer sequence
@@ -448,10 +451,17 @@ smooth image, h_* is the Gysin map of a smooth pair of EtaleCohomologyFoundation
 is the projection formula h_*(h^*y ∪ 1) = y ∪ h_*1 with tr_X ∘ h_* = tr_C, and h_*1 = cl(h_*[C])
 by the agreement of h_* with cycle pushforward (MotivesAndAlgebraicCycles §2.2;
 EtaleDualityAndPerverseSheaves §1.3, compatibility of cl with proper pushforward); (b) follows,
-since tr_C is injective on H²(C, ℚ_ℓ(1)) by 2.1. For (c): on a surface every line bundle is O(D) for a Weil divisor
-D = Σ n_i D_i with D_i integral curves (SchemeAndStackFoundations §5.1), cl(D) = c₁(O(D))
-(EtaleDualityAndPerverseSheaves §1.3), and each D_i is the image of its normalisation, a curve
-mapping birationally onto D_i (AlgebraicModuliForArithmeticGeometryPartII §0.4); so A₁(X) = N(X). If
+since tr_C is injective on H²(C, ℚ_ℓ(1)) by 2.1. For (c): a surface X is locally factorial, its
+local rings being regular (Tau Ceti `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`)
+and hence factorial (PurityForFlatCohomology §7.4; Tau Ceti
+`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`). So on each connected component of X, which
+is integral, every prime divisor is Cartier (Tau Ceti
+`TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toWeilDivisorAddEquiv`), and the comparison of
+Pic with the divisor class group (`picardToClassGroup` of SchemeAndStackFoundations §3.4, composed
+in SchemeAndStackFoundations §5.1) is an isomorphism: every line bundle is O(D) for a Weil divisor
+D = Σ n_i D_i with D_i integral curves, and cl(D_i) = c₁(O(D_i)) (EtaleDualityAndPerverseSheaves
+§1.3). Each D_i is the image of its normalisation, a curve mapping birationally onto D_i
+(AlgebraicModuliForArithmeticGeometryPartII §0.4); so A₁(X) = N(X). If
 s ∈ N(X) is orthogonal to N(X), it vanishes on curves by (b), so s = 0 by 2.2; hence N(X) ∩ N(X)^⊥
 = 0, and since N(X)^⊥ has codimension at most dim N(X) in the finite-dimensional H²(X, ℚ_ℓ(1))
 (1.2(c) with EtaleCohomologyFoundations §F.3), the sum is direct and fills the space. No Hodge index
@@ -459,7 +469,11 @@ theorem is used.
 
 *Needs:* §§1.2, 2.1 and 2.2; EtaleCohomologyFoundations §§0.11, F.3, F.4.2 and F.6;
 MotivesAndAlgebraicCycles §§2.2 and 2.7; EtaleDualityAndPerverseSheaves §1.3;
-SchemeAndStackFoundations §5.1; AlgebraicModuliForArithmeticGeometryPartII §0.4.
+SchemeAndStackFoundations §§3.4 and 5.1; PurityForFlatCohomology §7.4;
+AlgebraicModuliForArithmeticGeometryPartII §0.4; Tau Ceti
+`TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`,
+`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`,
+`TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toWeilDivisorAddEquiv`.
 
 **Checks.**
 
@@ -515,8 +529,8 @@ when dim A₁(X) = ρ(X), that is, when homological and numerical equivalence ag
 §1.3, SchemeAndStackFoundations §2.16 and AlgebraicModuliForArithmeticGeometryPartII §0.1. 2.2 uses
 §0.1, §§1.1 and 2.1 and AlgebraicModuliForArithmeticGeometryPartII §§0.4, 1.1 and 1.2. 2.3 uses
 §§1.2, 2.1 and 2.2, EtaleCohomologyFoundations §§0.11, F.3, F.4.2 and F.6, MotivesAndAlgebraicCycles
-§§2.2 and 2.7, EtaleDualityAndPerverseSheaves §1.3, SchemeAndStackFoundations §5.1 and
-AlgebraicModuliForArithmeticGeometryPartII §0.4. 2.4 uses
+§§2.2 and 2.7, EtaleDualityAndPerverseSheaves §1.3, SchemeAndStackFoundations §§3.4 and 5.1,
+PurityForFlatCohomology §7.4 and AlgebraicModuliForArithmeticGeometryPartII §0.4. 2.4 uses
 §§1.2, 1.3, 2.2 and 2.3 and EtaleCohomologyFoundations §F.3.
 
 ## Layer 3: the cohomological Brauer group at the generic point
@@ -527,7 +541,8 @@ Let X be a noetherian integral scheme all of whose local rings are regular (Math
 `IsRegularLocalRing`), with function field K and generic point η : Spec K → X. By
 PurityForFlatCohomology §7.9(b), whose hypothesis holds by PurityForFlatCohomology §7.4,
 η^* : H²(X, 𝔾_m) → H²(Spec K, 𝔾_m) is injective and H²(X, 𝔾_m) is torsion; these are cited and not
-proved again here. Prove that
+proved again here, and PurityForFlatCohomology §8.10 describes the image, as the intersection of the
+groups H²(Spec O_(X,x), 𝔾_m) over the points x of codimension one. Prove that
 T_ℓ η^* : T_ℓ H²(X, 𝔾_m) → T_ℓ H²(Spec K, 𝔾_m) is injective for every prime ℓ, the characteristic
 included. Route: T_ℓ preserves injective maps (Tau Ceti
 `TauCeti.TateModule.map_injective_of_injective`).
@@ -820,6 +835,8 @@ The API is the following.
 - The formal library states the same interface as a class quantified over all such k and p
   (OAI26lib, file SurfaceTate/Exclusion.lean, declarations Exclusion and Bound), with the bound
   allowed to depend on n but not on the exponent t; Excl(p) is its restriction to characteristic p.
+  The library derives an instance of that class from seven further class hypotheses (OAI26lib, file
+  BoundedGerbeExponent/UniformBound.lean, instance exclusion), none of them asserted here.
 
 ### Examples
 
@@ -914,8 +931,12 @@ F-scheme, X = X₀ ×_F F̄, and ℓ ≠ p.
 
 Route. H²(X, μ_(ℓⁿ)) is finite (EtaleCohomologyFoundations §F.3), so H²(X, ℚ_ℓ(1)) of Conventions
 (v) is the étale realisation of MotivesAndAlgebraicCycles §2.7 (EtaleCohomologyFoundations §F.4.2,
-the limit of finite groups having no lim¹ term), and on CH¹(X₀) = Pic(X₀) (SchemeAndStackFoundations
-§5.1) the cycle class is c₁ (EtaleDualityAndPerverseSheaves §1.3). Let y be fixed by Gal(F̄/F). By
+the limit of finite groups having no lim¹ term), and on CH¹(X₀) = Pic(X₀) the cycle class is c₁
+(EtaleDualityAndPerverseSheaves §1.3). Here CH¹(X₀) = Pic(X₀) because X₀ is locally factorial, its
+local rings being regular (Tau Ceti `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`)
+and hence factorial (PurityForFlatCohomology §7.4), so that on each connected component, which is
+integral, the comparison of SchemeAndStackFoundations §3.4 composed in SchemeAndStackFoundations
+§5.1 is an isomorphism. Let y be fixed by Gal(F̄/F). By
 4.1, y is fixed by ν_n^* for every positive multiple n of [F : 𝔽_p], so κ_ℚ(y) ∈ V_ℓ H²(X, 𝔾_m) is
 fixed by these ν_n^* (1.2(d)); some ℓ^a κ_ℚ(y) lies in T_ℓ, which is torsion-free and embeds in
 V_ℓ, and is fixed, so it is zero by the fixed-model criterion of 4.2 for the model X₀ of X, and
@@ -929,8 +950,10 @@ Galois conjugates) and pr : X → X₀. Dividing by [F′ : F] puts y in the ima
 CH¹(X₀) ⊗ ℚ_ℓ. Part (b) follows from (a) and 5.2 applied to X over the algebraic closure F̄.
 
 *Needs:* §§1.2, 1.3, 4.1, 4.2 and 5.2; MotivesAndAlgebraicCycles §§2.7 and 7.2;
-AlgebraicModuliForArithmeticGeometryPartII §2.8; SchemeAndStackFoundations §§2.11, 2.15, 3.5 and
-5.1; EtaleCohomologyFoundations §§F.3 and F.4.2; EtaleDualityAndPerverseSheaves §1.3.
+AlgebraicModuliForArithmeticGeometryPartII §2.8; SchemeAndStackFoundations §§2.11, 2.15, 3.4, 3.5
+and 5.1; PurityForFlatCohomology §7.4; EtaleCohomologyFoundations §§F.3 and F.4.2;
+EtaleDualityAndPerverseSheaves §1.3; Tau Ceti
+`TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`.
 
 **Checks.**
 
@@ -954,8 +977,9 @@ AlgebraicModuliForArithmeticGeometryPartII §2.8; SchemeAndStackFoundations §§
 5.1 uses §§1.2, 2.1, 2.4, 4.1, 4.2, 4.3 and 4.4, DeligneWeightsAndPurity §§0.12 and 1.7 and
 EtaleCohomologyFoundations §§F.3 and F.10.2. 5.2 uses §§2.1, 3.2, 4.1, 4.2, 4.5 and 5.1. 5.3 uses
 §§1.2, 1.3, 4.1, 4.2 and 5.2, MotivesAndAlgebraicCycles §§2.7 and 7.2,
-AlgebraicModuliForArithmeticGeometryPartII §2.8, SchemeAndStackFoundations §§2.11, 2.15, 3.5 and 5.1,
-EtaleCohomologyFoundations §§F.3 and F.4.2 and EtaleDualityAndPerverseSheaves §1.3.
+AlgebraicModuliForArithmeticGeometryPartII §2.8, SchemeAndStackFoundations §§2.11, 2.15, 3.4, 3.5
+and 5.1, PurityForFlatCohomology §7.4, EtaleCohomologyFoundations §§F.3 and F.4.2 and
+EtaleDualityAndPerverseSheaves §1.3.
 
 ## Downstream consumers
 
@@ -1025,7 +1049,9 @@ injectivity of 3.2 for Y smooth over an algebraically closed field; Strong.lean 
 SurfaceStrongProof.lean state and prove the forms of 4.2, 5.1 and 5.2 over such a field, the last
 under the exclusion interface (in SurfaceStrongProof.lean, the lemma surface_piece and the instance
 of the class SurfaceStrong); and its
-SurfaceTate files state the bound and the exclusion interface. The library is consulted as text
+SurfaceTate files state the bound and the exclusion interface, of which
+BoundedGerbeExponent/UniformBound.lean derives an instance from seven further class hypotheses
+(4.5, Checks). The library is consulted as text
 here; it is not built against the pins. The manuscript
 states the ℓ-adic Kummer sequence for a surface as display (3.1) inside the proof of its Lemma 3.1
 (OAI26TCD, p. 18), with the norm argument used in 5.3 and an orthogonal decomposition obtained there
@@ -1058,7 +1084,13 @@ geometric input whose role the bound of §4.4 and the exclusion statement of §4
 - `TauCeti.AlgebraicGeometry.IsProjective`: projective morphisms
   (`TauCeti/AlgebraicGeometry/Morphisms/Projective.lean`).
 - `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`: the local rings of a scheme smooth
-  over a field are regular (`TauCeti/AlgebraicGeometry/Morphisms/Smooth/Regular.lean`), for 3.1.
+  over a field are regular (`TauCeti/AlgebraicGeometry/Morphisms/Smooth/Regular.lean`), for 2.3, 3.1
+  and 5.3.
+- `TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`: a regular local ring is factorial
+  (`TauCeti/RingTheory/RegularLocalRing/UniqueFactorization.lean`), for 2.3.
+- `TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toWeilDivisorAddEquiv`: on a Noetherian integral
+  scheme with factorial local rings, Cartier and Weil divisors agree
+  (`TauCeti/AlgebraicGeometry/CartierDivisor/Factorial.lean`), for 2.3.
 - `CategoryTheory.Sheaf.H.pullback`: the map on sheaf cohomology induced by an exact additive functor
   of abelian sheaf categories, given a comparison map on the constant sheaf ℤ
   (`TauCeti/CategoryTheory/Sites/SheafCohomology/Pullback.lean`).
@@ -1091,9 +1123,11 @@ geometric input whose role the bound of §4.4 and the exclusion statement of §4
   invertible (`ellAdic_kummer_sequence`), the strictness of the tower and the finite generation of
   Hⁱ(X, ℤ_ℓ(1)) when Hⁱ(X, μ_ℓ) is finite (`ellAdic_tower_strict`), and the kernel of κ, the
   saturated ℤ_ℓ-span of Chern classes, with its rational form and the rank of T_ℓ H²(X, 𝔾_m)
-  (`ellAdic_kummer_kernel`); for 1.1(c), 1.2 and 1.3.
-- §3.5: `lineBundleNorm` and its base change; §5.1: CH¹ = Pic for regular schemes; both for 2.3
-  and 5.3.
+  (`ellAdic_kummer_kernel`); for 0.1 (the limit class c₁(L)), 1.1(c), 1.2 and 1.3.
+- §3.4: `picardToClassGroup`, from Pic to the divisor class group of a normal integral locally
+  Noetherian scheme, an isomorphism for a locally factorial one; §5.1: the divisor class group is
+  CH_(n−1) for X integral separated of finite type of dimension n, so that Pic = CH¹ for such X
+  locally factorial; both for 2.3 and 5.3. §3.5: `lineBundleNorm` and its base change, for 5.3.
 
 ### From TauCetiRoadmap.EtaleCohomologyFoundations
 
@@ -1130,8 +1164,10 @@ geometric input whose role the bound of §4.4 and the exclusion statement of §4
 
 ### From TauCetiRoadmap.PurityForFlatCohomology
 
-- §7.4: strict henselisations of regular local rings are factorial; §7.9(b): injectivity of
-  H²(X, 𝔾_m) → H²(K, 𝔾_m) for noetherian integral regular X. Used in 3.1.
+- §7.4: regular local rings and their strict henselisations are factorial, for 2.3, 3.1 and 5.3;
+  §7.9(b): injectivity of H²(X, 𝔾_m) → H²(K, 𝔾_m) for noetherian integral regular X, for 3.1.
+  §8.10, the image of H²(X, 𝔾_m) in H²(K, 𝔾_m) as an intersection over the points of codimension
+  one, is named in 3.1 for comparison.
 
 ### From TauCetiRoadmap.DeligneWeightsAndPurity
 
@@ -1159,6 +1195,7 @@ geometric input whose role the bound of §4.4 and the exclusion statement of §4
   KummerCohomology/Kummer.lean, KummerCohomology/LimExact.lean, KummerCohomology/Tate.lean,
   KummerCohomology/Strict.lean, KummerCohomology/CurveDetection.lean,
   KummerCohomology/SurfaceDecomposition.lean, KummerCohomology/Birational.lean (br_birational),
-  FinitelyGeneratedFields/Generic.lean (Generic).
+  FinitelyGeneratedFields/Generic.lean (Generic), BoundedGerbeExponent/UniformBound.lean (the
+  instance exclusion).
 - **KLE05.** S. L. Kleiman, *The Picard scheme*, arXiv math/0504020v1, 2005. Remark 5.25, p. 51;
   Theorem 6.3, pp. 52–53; Proposition 6.12, p. 57.

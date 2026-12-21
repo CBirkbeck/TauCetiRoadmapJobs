@@ -50,8 +50,8 @@ namespace TauCetiRoadmap.TwistedBundlesAndHermitianPencils
 
 /-! ## Layer 0: numerically trivial line bundles -/
 
-/-- **README 0.1.** Let `k` be an algebraically closed field and `X` a proper `k`-scheme with
-structure morphism `x`. There is an integer `m ≥ 1`, depending only on `X`, such that for every
+/-- **README 0.1.** Let `k` be an algebraically closed field and `X` a proper `k`-scheme, with
+its structure morphism `x`. There is an integer `m ≥ 1`, depending only on `X`, such that for every
 numerically trivial line-bundle class `a` on `X` (degree zero on every integral closed curve) and
 every integer `n ≥ 1` invertible in `k`, the class `a ^ m` is an `n`-th power in `Pic(X)`. One may
 take `m` the order of the component group of the torsion component `Pic^τ_{X/k}` of the Picard
