@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ZerosOfEllipticLFunctions~3",
+  "head": "8cae90537e393c9f8c814e78a29204dc73019274",
+  "pr": 7622,
+  "folder": "ZerosOfEllipticLFunctions",
+  "date": "2026-12-21",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Scope line in the second form (6.3 rests on an unrefereed preprint; a maintainer has decided the pull request is in scope). All 15 sampled targets and every other statement recomputed; 35 source locators read in OAI26RHE, Bob13, Suz22, Mes86 and 7 names in OAI26lib; 63 library declarations opened at the pins; 44 cross-roadmap citations resolved in 16 roadmaps. Automatic checks: all passed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning. One P2 finding: 2.1-2.2 and RankAndOrderOfVanishing 2.2/5.2 both own the completion-to-L bridge.",
+  "text": "319072db25d7391a",
+  "supplier_gaps": "add"
+ }
+}
