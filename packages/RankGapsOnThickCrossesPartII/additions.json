@@ -1,0 +1,4 @@
+{"additions": [
+  {"slug": "two-lattice-sequence", "supplier": "RankGapsOnThickCrossesPartII", "layer": "Layer 0: General inputs: two lattices, monomial bases, factoring through free modules", "id": "0.11", "title": "The two-lattice sequence"},
+  {"slug": "monomial-bases-rth-powers", "supplier": "RankGapsOnThickCrossesPartII", "layer": "Layer 0: General inputs: two lattices, monomial bases, factoring through free modules", "id": "0.12", "title": "Monomial bases over R-th powers"}
+]}
