@@ -253717,10 +253717,42 @@
    "reporter": "claude fable",
    "comment": "",
    "found_in": "checks of the drafted target MetricPoincareInequalities (hand entry)"
+  },
+  {
+   "kind": "gap",
+   "source": "OAI26RHE",
+   "locator": "Lemma 3.20, p. 121",
+   "says": "every zero of every Dedekind zeta function has real part one half, on the strength of citations to other works",
+   "should": "a hypothesis until those works are checked",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "job": "RT-PressureLawsAndTaggedPackets~2a",
+   "board_pr": 41011,
+   "head": "bed5b04",
+   "reported": "2026-12-21",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41011#issuecomment-7910210376"
+  },
+  {
+   "kind": "error",
+   "source": "LIE08",
+   "locator": "the paragraph following Definition 2.2.2.3, printed p. 5",
+   "says": "generic order n is equivalent to a representing division algebra of degree n",
+   "should": "generic order is period n, while the division degree is the index and can be larger",
+   "affects": "nothing",
+   "note": "The last classification means nothing in this roadmap uses that sentence. It is the same source issue found previously, rechecked at LIE08 extraction lines 212–214. For a witness, over `C((s))((t))((u))((v))`, the tensor of quaternion algebras `(s,t)` and `(u,v)` has period 2 and degree 4. The sixteen standard monomials have distinct value classes modulo the base value group, so a nonzero product has a noncancelling leading term; the algebra is a division algebra. Thus period 2 does not force degree 2. The bridge uses vanishing of the Brauer class, not equality of period and index",
+   "roadmap": "RankGapsOnThickCrosses",
+   "job": "REV-DESIGN-RankGapsOnThickCrosses~6",
+   "board_pr": 40878,
+   "head": "fce30fb",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40878#issuecomment-7910141054"
   }
  ],
- "scanned_to": "2026-12-21T10:35:32Z",
- "updated": "2026-12-21T10:36:58Z",
+ "scanned_to": "2026-12-21T11:14:44Z",
+ "updated": "2026-12-21T11:17:40Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
