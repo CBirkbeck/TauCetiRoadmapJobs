@@ -1,0 +1,1575 @@
+{
+  "roadmap": "MetricUltraproductsOfNormedRings",
+  "title": "Metric ultraproducts of normed rings",
+  "parent": null,
+  "summary": "Reduced products ∏_F E_i = ℓ∞(E)/N_F of seminormed groups along a proper filter on any index set, normed by limsup_F ‖x_i‖, with ring, module, algebra and operator structures, the properties passing along every filter and units; metric ultraproducts along ultrafilters with closed norm conditions, inner products, fields, countably complete ultrafilters, the algebraic ultraproduct and comparison with ultralimits; compactness of norm profiles; countably incomplete filters with diagonal choice, dense subgroups, countable saturation and spherical completeness; ultraproducts of normed fields: algebraic closedness, value groups, spherically complete algebraically closed fields with value group ℝ_(>0), polynomial norms and finite p-bases with their distortion.",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "1",
+      "title": "The reduced product of seminormed groups",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "construction",
+          "name": "ReducedProduct.limsupSeminorm",
+          "statement": "The bounded families x = (x_i) (sup_i ‖x_i‖ < ∞) form a subgroup ℓ∞(E) of the product with the sup seminorm. p_F(x) = limsup_F ‖x_i‖ is a group seminorm on ℓ∞(E) with 0 ≤ p_F ≤ ‖·‖_∞ and |p_F(x) − p_F(y)| ≤ ‖x − y‖_∞; its zero set N_F, the families with ‖x_i‖ → 0 along F, is a subgroup closed for ‖·‖_∞.",
+          "hypotheses": [
+            "E_i seminormed abelian groups, i ∈ I, I any type",
+            "F a proper filter on I"
+          ],
+          "locator": {
+            "source": "HEI80",
+            "where": "Definition 2.1 and the paragraph before it (p. 74): bounded families and the closed subspace of null families, for Banach spaces along an ultrafilter"
+          },
+          "prerequisites": [
+            "mathlib:SeminormedAddCommGroup",
+            "mathlib:AddGroupSeminorm",
+            "mathlib:AddSubgroup",
+            "mathlib:Filter.limsup",
+            "mathlib:limsup_add_le",
+            "mathlib:Filter.limsup_le_limsup_of_le",
+            "mathlib:Filter.eventually_lt_of_limsup_lt"
+          ],
+          "api": [
+            {
+              "name": "limsup_le_of_eventually_le",
+              "role": "comparison",
+              "statement": "‖x_i‖ ≤ ‖y_i‖ for F-most i implies p_F(x) ≤ p_F(y)"
+            },
+            {
+              "name": "eventually_lt_of_lt",
+              "role": "bounds",
+              "statement": "p_F(x) < r implies ‖x_i‖ < r for F-most i"
+            },
+            {
+              "name": "mono_filter",
+              "role": "change of filter",
+              "statement": "F ≤ G implies p_F ≤ p_G and N_G ⊆ N_F"
+            }
+          ],
+          "tests": [
+            {
+              "name": "null along cofinite",
+              "kind": "computation",
+              "statement": "(1/(i+1))_i is null along the cofinite filter on ℕ and has p_F = 1 along pure 0"
+            },
+            {
+              "name": "unbounded family",
+              "kind": "non-example",
+              "statement": "(i)_i is not in ℓ∞ and is bounded on no member of the cofinite filter"
+            },
+            {
+              "name": "improper filter",
+              "kind": "degenerate",
+              "statement": "along ⊥ every family is null"
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "construction",
+          "name": "ReducedProduct",
+          "statement": "∏_F E_i := ℓ∞(E)/N_F with the quotient norm is a normed abelian group, and ‖[x]‖ = limsup_F ‖x_i‖, d([x],[y]) = limsup_F ‖x_i − y_i‖.",
+          "hypotheses": [
+            "E_i seminormed abelian groups",
+            "F a proper filter"
+          ],
+          "locator": {
+            "source": "HEI80",
+            "where": "p. 75: the formula ‖(x_i)_U‖ = lim_U ‖x_i‖ for the Banach space ultraproduct of Definition 2.1"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "mathlib:QuotientAddGroup.norm_mk",
+            "mathlib:QuotientAddGroup.norm_lt_iff",
+            "mathlib:QuotientAddGroup.norm_mk_eq_zero",
+            "mathlib:Filter.eventually_lt_of_limsup_lt"
+          ],
+          "api": [
+            {
+              "name": "norm_mk",
+              "role": "norm formula",
+              "statement": "‖[x]‖ = limsup_F ‖x_i‖"
+            },
+            {
+              "name": "exists_rep_norm_lt",
+              "role": "representatives",
+              "statement": "‖[x]‖ < r gives a representative with ‖x′_i‖ < r at every index"
+            },
+            {
+              "name": "norm_le_of_eventually",
+              "role": "bounds",
+              "statement": "‖x_i‖ ≤ r for F-most i implies ‖[x]‖ ≤ r"
+            }
+          ],
+          "tests": [
+            {
+              "name": "quotient versus sup",
+              "kind": "computation",
+              "statement": "cofinite, x = (2,1,1,…): ‖x‖_∞ = 2, ‖[x]‖ = 1, attained by (1,1,1,…)"
+            },
+            {
+              "name": "limsup not liminf",
+              "kind": "characterisation",
+              "statement": "cofinite, x = (1,0,1,0,…): ‖[x]‖ = 1 while liminf = 0"
+            },
+            {
+              "name": "seminormed factor",
+              "kind": "compatibility",
+              "statement": "E_i = ℝ² with ‖(a,b)‖ = |a|: [(a_i,b_i)] ↦ [a_i] is an isometric isomorphism onto ∏_F ℝ"
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "theorem",
+          "name": "ReducedProduct.mk_eq_of_eventually",
+          "statement": "Families agreeing for F-most i have the same class; ‖x_i − y_i‖ ≤ ε_i for F-most i gives ‖[x] − [y]‖ ≤ limsup_F ε_i; a family bounded on a member of F has a well-defined class; near representatives exist; F ≤ G induces a surjective map ∏_G E_i → ∏_F E_i of norm ≤ 1, functorial in the filters.",
+          "hypotheses": [
+            "E_i seminormed abelian groups",
+            "F ≤ G proper filters for the change of filter"
+          ],
+          "locator": {
+            "source": "GLG22",
+            "where": "§2.1 (p. 2): the ultraproduct of pointed metric spaces and its classes"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2"
+          ],
+          "api": [
+            {
+              "name": "mk_of_eventuallyBounded",
+              "role": "classes",
+              "statement": "class of a family bounded on a member of F"
+            },
+            {
+              "name": "exists_rep_near",
+              "role": "near representatives",
+              "statement": "‖ξ − ξ′‖ < ε gives a representative of ξ′ within ε of a given one at every index"
+            },
+            {
+              "name": "changeFilter",
+              "role": "change of filter",
+              "statement": "∏_G E_i → ∏_F E_i for F ≤ G"
+            }
+          ],
+          "tests": [
+            {
+              "name": "finite modification",
+              "kind": "computation",
+              "statement": "cofinite: the family i for i ≤ 10 and 0 after has class 0"
+            },
+            {
+              "name": "bounded on a member",
+              "kind": "non-example",
+              "statement": "(i·[i even])_i is bounded on no member of the cofinite filter but on a member of every ultrafilter containing the odd numbers"
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "kind": "theorem",
+          "name": "ReducedProduct.completeSpace",
+          "statement": "If E_i is complete for F-most i, then ∏_F E_i is complete.",
+          "hypotheses": [
+            "E_i seminormed abelian groups, complete for F-most i",
+            "F a proper filter"
+          ],
+          "locator": {
+            "source": "HEI80",
+            "where": "Definition 2.1 (p. 74) and p. 75: the ultraproduct of Banach spaces is a Banach space"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.3",
+            "mathlib:Metric.complete_of_convergent_controlled_sequences"
+          ],
+          "api": [
+            {
+              "name": "completeSpace",
+              "role": "instance",
+              "statement": "complete factors give a complete reduced product"
+            }
+          ],
+          "tests": [
+            {
+              "name": "principal ultrapower of ℚ",
+              "kind": "non-example",
+              "statement": "along pure 0 the reduced product of copies of ℚ is ℚ, not complete"
+            },
+            {
+              "name": "ℓ∞(ℚ)/c₀(ℚ)",
+              "kind": "characterisation",
+              "statement": "complete although ℚ is not: x_i = x^i_i represents the limit of a controlled sequence"
+            }
+          ]
+        },
+        {
+          "id": "1.5",
+          "kind": "construction",
+          "name": "ReducedProduct.map",
+          "statement": "A family t_i : E_i → E′_i uniform on bounded sets (one bound and one modulus of uniform continuity on each R-ball for all i) induces t([x]) = [(t_i(x_i))], bounded on the open R-ball by the family's bound M for R; uniformly continuous there, the family's modulus δ for R and ε/2 giving ‖t(ξ) − t(ξ′)‖ ≤ ε/2 < ε when ‖ξ − ξ′‖ < δ (a limsup of values below ε/2 is only at most ε/2); Lipschitz with the same constant L if the family is; finite products are isometric to products of reduced products (max norm); composites, identities and constants are computed coordinatewise; addition, negation and the norm are Lipschitz on bounded sets.",
+          "hypotheses": [
+            "E_i, E′_i seminormed abelian groups",
+            "(t_i) uniform on bounded sets",
+            "F a proper filter"
+          ],
+          "locator": {
+            "source": "HEI80",
+            "where": "Definition 2.2 (p. 75): the ultraproduct of a uniformly bounded family of operators; families uniform on bounded sets are the nonlinear form proved here"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.3",
+            "mathlib:Filter.limsup_max"
+          ],
+          "api": [
+            {
+              "name": "prodEquiv",
+              "role": "finite products",
+              "statement": "∏_F (E^1_i × ⋯ × E^d_i) ≅ ∏_F E^1_i × ⋯ × ∏_F E^d_i isometrically"
+            },
+            {
+              "name": "map_comp",
+              "role": "functoriality",
+              "statement": "composites induce composites"
+            },
+            {
+              "name": "map_mk",
+              "role": "computation",
+              "statement": "t([x]) = [(t_i(x_i))]"
+            }
+          ],
+          "tests": [
+            {
+              "name": "one modulus needed",
+              "kind": "non-example",
+              "statement": "t_i(y) = (i+1)y on ℝ: (1/(i+1)) ~ 0 along cofinite but images (1) and 0 differ"
+            },
+            {
+              "name": "one bound needed",
+              "kind": "non-example",
+              "statement": "constant maps t_i(y) = i send bounded families to unbounded ones"
+            },
+            {
+              "name": "modulus for ε not inherited",
+              "kind": "non-example",
+              "statement": "t_i = (1 − 1/(i+2))·min(max(y,0),1) on ℝ: δ = 2 serves for ε = 1 in every factor, but along cofinite the classes of the constants 0 and 1 (distance 1 < 2) have images at distance 1"
+            }
+          ]
+        },
+        {
+          "id": "1.6",
+          "kind": "theorem",
+          "name": "ReducedProduct.principal",
+          "statement": "For F = ⊤ the norm is the sup norm and, for normed factors, ∏_⊤ E_i ≅ lp E ∞ isometrically (linearly over 𝕜); for ∅ ≠ S ⊆ I, ∏_(𝓟 S) E_i ≅ ∏_⊤ (E_i)_(i∈S); for pure i₀, [x] ↦ x_(i₀) is an isometric isomorphism onto the metric quotient of E_(i₀); on finite I every proper filter is principal and every ultrafilter is pure; along the cofinite filter on ℕ, N_F = c₀(E).",
+          "hypotheses": [
+            "E_i seminormed abelian groups (normed for the comparison with lp)"
+          ],
+          "locator": {
+            "source": "HEI80",
+            "where": "p. 75: along a trivial ultrafilter generated by i₀ the ultraproduct coincides with E_(i₀)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.3",
+            "mathlib:Filter.limsup_top_eq_ciSup",
+            "mathlib:lp",
+            "mathlib:SeparationQuotient",
+            "mathlib:LinearIsometryEquiv",
+            "mathlib:Ultrafilter.eq_pure_of_finite"
+          ],
+          "api": [
+            {
+              "name": "topEquivLp",
+              "role": "comparison",
+              "statement": "∏_⊤ E_i ≅ lp E ∞"
+            },
+            {
+              "name": "pureEquiv",
+              "role": "principal ultrafilters",
+              "statement": "∏_(pure i₀) E_i ≅ SeparationQuotient E_(i₀)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "principal is not one factor",
+              "kind": "computation",
+              "statement": "I = {0,1}, F = 𝓟{0,1}: ‖[(3,4)]‖ = 4; pure 0 and pure 1 give 3 and 4"
+            },
+            {
+              "name": "top versus cofinite",
+              "kind": "computation",
+              "statement": "(1/(n+1))_n has norm 1 in ℓ∞ and 0 in ℓ∞/c₀"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Rings, modules, algebras and bounded maps",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "construction",
+          "name": "ReducedProduct.normedRing",
+          "statement": "For non-unital seminormed rings R_i, ∏_F R_i is a non-unital normed ring with [x][y] = [(x_i y_i)]; if sup_i ‖1_(R_i)‖ < ∞ it is a normed ring with ‖1‖ = limsup_F ‖1_(R_i)‖; commutative if F-most R_i are; with ‖xy‖ ≤ C‖x‖‖y‖ for one C the product satisfies the same bound.",
+          "hypotheses": [
+            "R_i non-unital seminormed rings",
+            "for the unit: sup_i ‖1_(R_i)‖ < ∞",
+            "F a proper filter"
+          ],
+          "locator": {
+            "source": "HEI80",
+            "where": "Proposition 3.1(i) (p. 76): ultraproducts of Banach algebras"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.5",
+            "mathlib:NonUnitalNormedRing",
+            "mathlib:NormedRing",
+            "mathlib:limsup_mul_le"
+          ],
+          "api": [
+            {
+              "name": "mk_mul",
+              "role": "computation",
+              "statement": "[x][y] = [(x_i y_i)]"
+            },
+            {
+              "name": "norm_one",
+              "role": "norm of the unit",
+              "statement": "‖1‖ = limsup_F ‖1_(R_i)‖"
+            }
+          ],
+          "tests": [
+            {
+              "name": "norm of 1 is a limsup",
+              "kind": "computation",
+              "statement": "R_n = ℝ with ‖x‖ = c_n|x|, c_n ∈ {1,2} alternating: ‖1‖ = 2 along cofinite, 1 along an ultrafilter containing the evens"
+            },
+            {
+              "name": "bound on ‖1‖ needed",
+              "kind": "non-example",
+              "statement": "R_n = ℝ with ‖x‖ = (n+1)|x|: along cofinite the reduced product is nonzero with zero multiplication"
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "construction",
+          "name": "ReducedProduct.normedAlgebra",
+          "statement": "Modules M_i over seminormed rings A_i with ‖a·m‖ ≤ ‖a‖‖m‖ give a ∏_F A_i-module ∏_F M_i with the same bound; a fixed seminormed ring k acting with IsBoundedSMul gives a k-module, with NormSMulClass passing from F-most i; normed spaces give a normed space; seminormed k-algebras with bounded ‖1‖ give a normed k-algebra, a Banach algebra if F-most factors are complete.",
+          "hypotheses": [
+            "A_i seminormed rings with sup ‖1‖ < ∞, M_i seminormed modules",
+            "or k a seminormed ring / normed field acting on every E_i"
+          ],
+          "locator": {
+            "source": "DAW07",
+            "where": "§1.1 (pp. 2–3 of the arXiv version): ultrapowers of Banach algebras and modules"
+          },
+          "prerequisites": [
+            "target:1.4",
+            "target:1.5",
+            "target:2.1",
+            "mathlib:IsBoundedSMul",
+            "mathlib:NormSMulClass",
+            "mathlib:NormedSpace",
+            "mathlib:NormedAlgebra"
+          ],
+          "api": [
+            {
+              "name": "module",
+              "role": "structure",
+              "statement": "∏_F M_i is a ∏_F A_i-module"
+            },
+            {
+              "name": "normedAlgebra",
+              "role": "structure",
+              "statement": "NormedAlgebra k (∏_F A_i)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "independent classes",
+              "kind": "computation",
+              "statement": "in ℓ∞/c₀ of ℝ, ‖a[(1,0,1,0,…)] + b[(0,1,0,1,…)]‖ = max(|a|,|b|)"
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "kind": "theorem",
+          "name": "ReducedProduct.norm_mapCLM",
+          "statement": "Additive T_i with ‖T_i x‖ ≤ C_i‖x‖ for real C_i ≥ 0, sup C_i < ∞, induce T with ‖T‖ ≤ limsup_F C_i, functorially; linearity, norm ≤ 1, norm preservation and unital multiplicativity pass; biadditive maps with one constant C ≥ 0 induce biadditive maps with constant C; over a nontrivially normed field, ‖T‖ = limsup_F ‖T_i‖ for continuous linear maps, and [(T_i)] ↦ T is a linear isometric embedding of the reduced product of operator spaces.",
+          "hypotheses": [
+            "E_i, E′_i seminormed groups (seminormed 𝕜-spaces, 𝕜 nontrivially normed, for the norm formula)",
+            "C_i ≥ 0 (and C ≥ 0 for biadditive maps)",
+            "sup_i ‖T_i‖ < ∞"
+          ],
+          "locator": {
+            "source": "HEI80",
+            "where": "Definition 2.2 and the formula ‖(T_i)_U‖ = lim_U ‖T_i‖ (p. 75)"
+          },
+          "prerequisites": [
+            "target:1.5",
+            "target:2.2",
+            "mathlib:NormedAddGroupHom",
+            "mathlib:NormedAddGroupHom.opNorm_le_bound",
+            "mathlib:ContinuousLinearMap",
+            "mathlib:rescale_to_shell_semi_normed",
+            "mathlib:limsup_mul_le",
+            "mathlib:Filter.le_limsup_of_frequently_le"
+          ],
+          "api": [
+            {
+              "name": "opNorm_map",
+              "role": "norm formula",
+              "statement": "‖T‖ = limsup_F ‖T_i‖"
+            },
+            {
+              "name": "map_bilinear",
+              "role": "bilinear maps",
+              "statement": "‖B(ξ,η)‖ ≤ C‖ξ‖‖η‖"
+            }
+          ],
+          "tests": [
+            {
+              "name": "nonnegative constants",
+              "kind": "non-example",
+              "statement": "zero groups, zero maps, C_i = −1: the bound holds as 0 ≤ 0, but ‖T‖ = 0 > −1 = limsup C_i"
+            },
+            {
+              "name": "scalars needed",
+              "kind": "non-example",
+              "statement": "E_n = (ℤ, (n+1)|·|), T_n = id: along cofinite the product is 0 and ‖T‖ = 0 < 1"
+            },
+            {
+              "name": "one constant for bilinear maps",
+              "kind": "non-example",
+              "statement": "B_n(x,y) = (n+1)xy on ℝ induces no map"
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "kind": "theorem",
+          "name": "ReducedProduct.diagonal",
+          "statement": "Δ(x) = [(x)_i] is an isometric additive map E → ∏_F E for every proper F, a ring homomorphism for rings, linear for spaces; y represents Δ(x) iff y_i → x along F. Families of ring homomorphisms f_i : A → R_i with sup_i ‖f_i(a)‖ < ∞ induce a ring homomorphism; a ↦ limsup_F N_i(a) is a ring seminorm for ring seminorms N_i bounded at each a, power-multiplicative or nonarchimedean when they are.",
+          "hypotheses": [
+            "E a seminormed group (ring, 𝕜-space)",
+            "F a proper filter"
+          ],
+          "locator": {
+            "source": "GLG22",
+            "where": "Fact 2.1(d) (p. 3): M embeds isometrically in M_U, linearly for normed spaces"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:2.1",
+            "target:2.3",
+            "mathlib:Filter.limsup_const",
+            "mathlib:RingSeminorm",
+            "mathlib:IsPowMul"
+          ],
+          "api": [
+            {
+              "name": "diagonal_isometry",
+              "role": "isometry",
+              "statement": "‖Δx‖ = ‖x‖"
+            },
+            {
+              "name": "mk_eq_diagonal_iff",
+              "role": "characterisation",
+              "statement": "[y] = Δx iff ‖y_i − x‖ → 0 along F"
+            }
+          ],
+          "tests": [
+            {
+              "name": "diagonal not onto",
+              "kind": "non-example",
+              "statement": "[((−1)^n)] is at distance 1 + |x| ≥ 1 from Δ(x) in ℓ∞/c₀"
+            }
+          ]
+        },
+        {
+          "id": "2.5",
+          "kind": "theorem",
+          "name": "ReducedProduct.normOneClass",
+          "statement": "From F-most i to ∏_F E_i pass: ‖1‖ ≤ 1 and ‖1‖ = 1; identities between maps induced by uniform families; the ultrametric inequality; power-multiplicativity; the C*-identity for normed star rings with isometric involution; ‖c·x‖ = ‖c‖‖x‖.",
+          "hypotheses": [
+            "the properties hold for F-most i",
+            "sup ‖1‖ < ∞ for unital statements"
+          ],
+          "locator": {
+            "source": "HEI80",
+            "where": "Proposition 3.1(ii) (p. 76): ultraproducts of C*-algebras"
+          },
+          "prerequisites": [
+            "target:1.5",
+            "target:2.1",
+            "target:2.2",
+            "mathlib:NormOneClass",
+            "mathlib:IsUltrametricDist",
+            "mathlib:Filter.limsup_max",
+            "mathlib:IsPowMul",
+            "mathlib:Monotone.map_limsup_of_continuousAt",
+            "mathlib:NormedStarGroup",
+            "mathlib:CStarRing"
+          ],
+          "api": [
+            {
+              "name": "isUltrametricDist",
+              "role": "instance",
+              "statement": "ultrametric factors give an ultrametric product"
+            },
+            {
+              "name": "cstarRing",
+              "role": "instance",
+              "statement": "C*-rings give a C*-ring"
+            }
+          ],
+          "tests": [
+            {
+              "name": "multiplicativity fails",
+              "kind": "non-example",
+              "statement": "in ℓ∞/c₀ of ℝ, x = [(1,0,1,0,…)], y = [(0,1,0,1,…)] have norm 1 and xy = 0"
+            },
+            {
+              "name": "parallelogram fails",
+              "kind": "non-example",
+              "statement": "same x, y: ‖x+y‖² + ‖x−y‖² = 2 ≠ 4"
+            },
+            {
+              "name": "power-multiplicativity holds",
+              "kind": "computation",
+              "statement": "x^n = x and ‖x^n‖ = 1 = ‖x‖^n"
+            }
+          ]
+        },
+        {
+          "id": "2.6",
+          "kind": "theorem",
+          "name": "ReducedProduct.isUnit_iff",
+          "statement": "(a) If x_i is a unit for F-most i with ‖x_i^(−1)‖ bounded on a member of F, [x] is a unit with inverse [(x_i^(−1))]. (b) If F-most R_i are complete normed rings with ‖1‖ ≤ 1 and b represents [x]^(−1), then F-most x_i are units with ‖x_i^(−1)‖ ≤ 2‖b_i‖.",
+          "hypotheses": [
+            "R_i seminormed rings with sup ‖1‖ < ∞",
+            "(b): R_i complete normed rings with ‖1‖ ≤ 1 for F-most i"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "Analysis/Nonarchimedean/Ultraproduct/Basic.lean: Represents.inv and the NormedField instance (inversion through representatives, the case of fields along an ultrafilter)"
+          },
+          "prerequisites": [
+            "target:1.3",
+            "target:2.1",
+            "mathlib:Units.oneSub",
+            "mathlib:NormedRing.inverse_one_sub",
+            "mathlib:tsum_geometric_le_of_norm_lt_one"
+          ],
+          "api": [
+            {
+              "name": "isUnit_mk",
+              "role": "units",
+              "statement": "families of units with bounded inverses give units"
+            },
+            {
+              "name": "eventually_isUnit",
+              "role": "units",
+              "statement": "units of the product come from units of F-most factors"
+            }
+          ],
+          "tests": [
+            {
+              "name": "completeness needed",
+              "kind": "non-example",
+              "statement": "ℝ[t] with the sup norm on [0,1], x_n = 1 − t/2, b_n = Σ_(k<n)(t/2)^k: ‖x_n b_n − 1‖ = 2^(−n), [x] is a unit, no x_n is"
+            },
+            {
+              "name": "normed factors needed",
+              "kind": "non-example",
+              "statement": "ℤ × ℝ with ‖(m,s)‖ = |s|: [(2,1)] is a unit, (2,1) is not"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Ultraproducts",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "theorem",
+          "name": "ReducedProduct.norm_mk_eq_lim",
+          "statement": "A real family bounded for U-most i has a unique limit along U, equal to its limsup and liminf; lim_U is additive, multiplicative, monotone and commutes with continuous maps ℝ^m → ℝ; ‖[x]‖ = lim_U ‖x_i‖ and d([x],[y]) = lim_U ‖x_i − y_i‖.",
+          "hypotheses": [
+            "U an ultrafilter on I",
+            "E_i seminormed abelian groups"
+          ],
+          "locator": {
+            "source": "HEI80",
+            "where": "Proposition 1.5 (p. 74) and the norm formula (p. 75)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "mathlib:Ultrafilter",
+            "mathlib:IsCompact.ultrafilter_le_nhds",
+            "mathlib:Filter.Tendsto.limsup_eq"
+          ],
+          "api": [
+            {
+              "name": "eventually_norm_gt",
+              "role": "lower bounds",
+              "statement": "‖[x]‖ > r implies ‖x_i‖ > r for U-most i"
+            },
+            {
+              "name": "eventually_ne_zero",
+              "role": "nonzero classes",
+              "statement": "[x] ≠ 0 implies x_i ≠ 0 for U-most i"
+            }
+          ],
+          "tests": [
+            {
+              "name": "lower bounds need an ultrafilter",
+              "kind": "non-example",
+              "statement": "along cofinite, [(1,0,1,0,…)] has norm 1 but vanishes at infinitely many i"
+            },
+            {
+              "name": "limit of (−1)^i",
+              "kind": "computation",
+              "statement": "lim_U (−1)^i is 1 or −1 according as U contains the evens or the odds"
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "theorem",
+          "name": "ReducedProduct.closedCondition",
+          "statement": "For real families Φ_i uniform on bounded sets, Φ_U([x]) = lim_U Φ_i(x_i) is well defined and uniformly continuous on bounded sets; ∏_U ℝ ≅ ℝ via lim_U; norms of induced maps and continuous functions of finitely many uniform real families are uniform; Φ_i ≥ 0 for U-most i implies Φ_U ≥ 0, so closed conditions on norms of terms, multiplicativity of the norm and the parallelogram law pass.",
+          "hypotheses": [
+            "U an ultrafilter",
+            "Φ_i uniform on bounded sets"
+          ],
+          "locator": {
+            "source": "FHS10",
+            "where": "Proposition 4.3 (p. 9): Łoś's theorem for ultraproducts along ultrafilters on ℕ, of which this is the quantifier-free case for norm conditions"
+          },
+          "prerequisites": [
+            "target:1.5",
+            "target:3.1",
+            "mathlib:NormMulClass"
+          ],
+          "api": [
+            {
+              "name": "realEquiv",
+              "role": "computation",
+              "statement": "∏_U ℝ ≅ ℝ"
+            },
+            {
+              "name": "normMulClass",
+              "role": "instance",
+              "statement": "multiplicative norms pass along U"
+            }
+          ],
+          "tests": [
+            {
+              "name": "strict conditions fail",
+              "kind": "non-example",
+              "statement": "U nonprincipal on ℕ, E_i = ℚ, Φ_i(y) = |y − √2| > 0 but Φ_U vanishes at rationals tending to √2"
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "kind": "construction",
+          "name": "ReducedProduct.innerProductSpace",
+          "statement": "For inner product spaces E_i over ℝ or ℂ, ∏_U E_i is an inner product space with ⟨[x],[y]⟩ = lim_U ⟨x_i,y_i⟩, a Hilbert space when U-most E_i are complete.",
+          "hypotheses": [
+            "𝕜 = ℝ or ℂ (RCLike)",
+            "E_i inner product spaces",
+            "U an ultrafilter"
+          ],
+          "locator": {
+            "source": "FHS10",
+            "where": "Proposition 4.3 (p. 9), applied to the parallelogram law as a closed condition"
+          },
+          "prerequisites": [
+            "target:1.4",
+            "target:2.2",
+            "target:3.2",
+            "mathlib:InnerProductSpace",
+            "mathlib:InnerProductSpace.ofNorm",
+            "mathlib:RCLike"
+          ],
+          "api": [
+            {
+              "name": "inner_mk",
+              "role": "computation",
+              "statement": "⟨[x],[y]⟩ = lim_U ⟨x_i,y_i⟩"
+            }
+          ],
+          "tests": [
+            {
+              "name": "orthonormal sequence",
+              "kind": "computation",
+              "statement": "U nonprincipal on ℕ, (e_n) orthonormal: ‖[e]‖ = 1 and ⟨[e], Δh⟩ = 0 for every h"
+            },
+            {
+              "name": "cofinite fails",
+              "kind": "non-example",
+              "statement": "ℓ∞/c₀ of ℝ is not an inner product space"
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "kind": "theorem",
+          "name": "ReducedProduct.normedField",
+          "statement": "Normed division rings (fields) for U-most i give a normed division ring (field); for [x] ≠ 0 the family (x_i^(−1)) is bounded on a member of U and [x]^(−1) = [(x_i^(−1))], while 0^(−1) = 0; valued fields give a valued field; trivially normed fields give one; characteristic p > 0 passes for normed division rings; lim_U of multiplicative ring seminorms bounded at each point is a multiplicative ring seminorm.",
+          "hypotheses": [
+            "U an ultrafilter",
+            "R_i normed division rings for U-most i"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "Analysis/Nonarchimedean/Ultraproduct/Basic.lean: isField, the NormedField instance, Represents.inv, and the NormMulClass and IsUltrametricDist instances"
+          },
+          "prerequisites": [
+            "target:2.4",
+            "target:2.5",
+            "target:2.6",
+            "target:3.1",
+            "target:3.2",
+            "mathlib:NormedDivisionRing",
+            "mathlib:NormedField",
+            "mathlib:CharP",
+            "mathlib:MulRingSeminorm"
+          ],
+          "api": [
+            {
+              "name": "normedField",
+              "role": "instance",
+              "statement": "NormedField (∏_U K_i)"
+            },
+            {
+              "name": "charP",
+              "role": "characteristic",
+              "statement": "CharP p passes"
+            }
+          ],
+          "tests": [
+            {
+              "name": "inverse formula needs [x] ≠ 0",
+              "kind": "non-example",
+              "statement": "nonprincipal U on ℕ, x_i = 1/(i+1): [x] = 0 has inverse 0, but (i+1) is bounded on no member of U; the constant 2 has inverse class [(1/2)]"
+            },
+            {
+              "name": "ℚ_p over the primes",
+              "kind": "computation",
+              "statement": "nonprincipal U on the primes: every nonzero element of ∏_U ℚ_p has norm 1"
+            },
+            {
+              "name": "characteristic 0 fails",
+              "kind": "non-example",
+              "statement": "ℚ with |·|_p^(i+1): ‖[p]‖ = 0, so the ultraproduct has characteristic p"
+            },
+            {
+              "name": "limits of absolute values",
+              "kind": "non-example",
+              "statement": "on ℤ, lim_U |·|_p^(i+1) is 1 off pℤ and 0 on pℤ, not a norm"
+            }
+          ]
+        },
+        {
+          "id": "3.5",
+          "kind": "theorem",
+          "name": "ReducedProduct.norm_mk_eventually_eq",
+          "statement": "If U is countably complete, every family is bounded for U-most i, ‖[x]‖ = ‖x_i‖ for U-most i, and for normed factors germs along U correspond bijectively to classes, compatibly with sums and products.",
+          "hypotheses": [
+            "U a countably complete ultrafilter (CountableInterFilter U)"
+          ],
+          "locator": {
+            "source": "MIH26",
+            "where": "Corollary 2.8 (pp. 10–11): for an ℵ₁-complete ultrafilter the null families are those vanishing U-almost everywhere and the norm is attained"
+          },
+          "prerequisites": [
+            "target:1.3",
+            "target:3.1",
+            "mathlib:CountableInterFilter",
+            "mathlib:Filter.countable_iInter_mem",
+            "mathlib:Filter.Product"
+          ],
+          "api": [
+            {
+              "name": "eventually_norm_eq",
+              "role": "attained norm",
+              "statement": "‖[x]‖ = ‖x_i‖ for U-most i"
+            }
+          ],
+          "tests": [
+            {
+              "name": "principal attained",
+              "kind": "computation",
+              "statement": "pure 3: (i)_i has class of norm 3"
+            },
+            {
+              "name": "nonprincipal not attained",
+              "kind": "non-example",
+              "statement": "nonprincipal U on ℕ: (1/(i+1)) has class 0 but no zero term, and (i)_i has no class"
+            }
+          ]
+        },
+        {
+          "id": "3.6",
+          "kind": "construction",
+          "name": "ReducedProduct.finitePart",
+          "statement": "For the algebraic ultraproduct R* (product modulo families vanishing U-almost everywhere), the U-bounded classes form a subring R*_fin, the U-null classes a two-sided ideal R*_inf, and R*_fin/R*_inf ≅ ∏_U R_i. For normed division rings R*_fin is local with maximal ideal R*_inf and residue ring ∏_U R_i; for fields it is a valuation subring with residue field ∏_U K_i. If U is countably complete, R*_fin = R* and, for normed factors, R*_inf = 0.",
+          "hypotheses": [
+            "R_i seminormed rings with sup ‖1‖ < ∞",
+            "U an ultrafilter"
+          ],
+          "locator": {
+            "source": "HL22",
+            "where": "Theorem 3.6 (p. 12): the metric ultraproduct of metric valued fields is the residue field of the coarsening by the finite part; Lemma 3.7(1) (p. 12) for countably complete U"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:3.1",
+            "target:3.4",
+            "target:3.5",
+            "mathlib:Filter.Germ",
+            "mathlib:RingCon",
+            "mathlib:ValuationSubring",
+            "mathlib:IsLocalRing.ResidueField"
+          ],
+          "api": [
+            {
+              "name": "finitePart",
+              "role": "subring",
+              "statement": "R*_fin"
+            },
+            {
+              "name": "residueEquiv",
+              "role": "isomorphism",
+              "statement": "R*_fin/R*_inf ≅ ∏_U R_i"
+            }
+          ],
+          "tests": [
+            {
+              "name": "hyperreals",
+              "kind": "compatibility",
+              "statement": "R_i = ℝ, U = hyperfilter ℕ: R* = Hyperreal, R*_fin its finite elements, residue map ArchimedeanClass.stdPart"
+            },
+            {
+              "name": "infinite element",
+              "kind": "computation",
+              "statement": "[(i)] ∉ R*_fin and its inverse lies in R*_inf"
+            }
+          ]
+        },
+        {
+          "id": "3.7",
+          "kind": "theorem",
+          "name": "ReducedProduct.isometryUltralimit",
+          "statement": "[x] ↦ the point represented by x of the ultralimit of the pointed spaces (E_i, 0) is an isometry of ∏_U E_i onto it, sending 0 to the base point; hence Δ : E → ∏_U E is onto for proper E and every U, and, for countably incomplete U, only for proper E.",
+          "hypotheses": [
+            "U an ultrafilter",
+            "E_i seminormed abelian groups"
+          ],
+          "locator": {
+            "source": "GLG22",
+            "where": "§2.1 (p. 2): the ultraproduct of pointed metric spaces; Fact 2.1(d), (e) (p. 3): the diagonal and proper spaces"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:2.4",
+            "target:3.1",
+            "roadmap:LengthSpacesAndPointedLimitsDictionary §1.7",
+            "mathlib:ProperSpace"
+          ],
+          "api": [
+            {
+              "name": "isometryUltralimit",
+              "role": "comparison",
+              "statement": "∏_U E_i ≅ ultralimit of (E_i, 0)"
+            },
+            {
+              "name": "diagonal_surjective",
+              "role": "proper spaces",
+              "statement": "Δ onto for proper E"
+            }
+          ],
+          "tests": [
+            {
+              "name": "ℚ to ℝ",
+              "kind": "computation",
+              "statement": "U nonprincipal on ℕ: [x] ↦ lim_U x_i is an isomorphism of normed fields ∏_U ℚ ≅ ℝ"
+            },
+            {
+              "name": "Hilbert space",
+              "kind": "non-example",
+              "statement": "infinite-dimensional H: the class of an orthonormal sequence is at distance ≥ 1 from Δ(H)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "Compactness of norm profiles",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "definition",
+          "name": "NormProfile",
+          "statement": "A structure (A, φ, a): a seminormed k-algebra A with ‖1‖ ≤ 1, k-linear operators φ_s with ‖φ_s(x)‖ ≤ ‖x‖ for every x (s ∈ S), hence continuous, and of operator norm at most 1 when k is nontrivially normed, elements a_j with ‖a_j‖ ≤ 1 (j ∈ J). Words in letters a_j, 0, 1, +, ·, scalars c ∈ k and operators φ_s have bounds b(w) with ‖w(a)‖ ≤ b(w); the profile (‖w(a)‖)_w lies in the compact P = ∏_w [0, b(w)].",
+          "hypotheses": [
+            "k a normed field",
+            "k, S, J and the algebras in one universe"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/NumberTheory/RankCircuits/Virtual/Profiles.lean (profiles of normed algebras with operators and their compactness), as listed in the manifest"
+          },
+          "prerequisites": [
+            "mathlib:NormedAlgebra",
+            "mathlib:LinearMap",
+            "mathlib:LinearMap.mkContinuous",
+            "mathlib:ContinuousLinearMap.opNorm_le_bound",
+            "mathlib:ContinuousLinearMap.le_opNorm",
+            "mathlib:isCompact_univ_pi"
+          ],
+          "api": [
+            {
+              "name": "norm_eval_le",
+              "role": "bounds",
+              "statement": "‖w(a)‖ ≤ b(w)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "‖1‖ ≤ 1 needed",
+              "kind": "non-example",
+              "statement": "ℝ with the norm 2|·|: the word 1 has norm 2 > b(1) = 1"
+            },
+            {
+              "name": "zero algebra",
+              "kind": "degenerate",
+              "statement": "profile 0"
+            },
+            {
+              "name": "continuity is not the condition",
+              "kind": "non-example",
+              "statement": "trivially normed 𝔽₂, 𝔽₂[t] with ‖f‖ = 2^deg f: t^n ↦ t^(n²) is continuous (discrete topology) with unbounded ratios 2^(n²−n); the identity satisfies ‖x‖ ≤ ‖x‖"
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "theorem",
+          "name": "NormProfile.reducedProduct",
+          "statement": "The reduced product of structures along a proper filter is a structure (the induced operators are k-linear with ‖φ_s(ξ)‖ ≤ ‖ξ‖, by 2.3 with C_i = 1), words are evaluated coordinatewise, its profile is (limsup_F ‖w(a_i)‖)_w, and along an ultrafilter the profile is the limit along U of the profiles.",
+          "hypotheses": [
+            "structures (A_i, φ_i, a_i)",
+            "F a proper filter, U an ultrafilter"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/NumberTheory/RankCircuits/Virtual/Profiles.lean (profiles of normed algebras with operators and their compactness), as listed in the manifest"
+          },
+          "prerequisites": [
+            "target:1.5",
+            "target:2.2",
+            "target:2.3",
+            "target:3.1",
+            "target:4.1"
+          ],
+          "api": [
+            {
+              "name": "profile_ultraproduct",
+              "role": "computation",
+              "statement": "profile of ∏_U = lim_U of profiles"
+            }
+          ],
+          "tests": [
+            {
+              "name": "profile depends on the filter",
+              "kind": "computation",
+              "statement": "A_n = ℝ, a_1 = (−1)^n: along cofinite ‖a_1 + 1‖ = 2; along U containing the odds it is 0"
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "kind": "theorem",
+          "name": "NormProfile.isCompact",
+          "statement": "If a class 𝒞 of structures is closed under ultraproducts up to profile, the set of profiles of its members is closed in P, hence compact.",
+          "hypotheses": [
+            "𝒞 closed under ultraproducts indexed in the universe of the structures, up to profile"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/NumberTheory/RankCircuits/Virtual/Profiles.lean (profiles of normed algebras with operators and their compactness), as listed in the manifest"
+          },
+          "prerequisites": [
+            "target:4.2",
+            "mathlib:isClosed_iff_ultrafilter",
+            "mathlib:IsCompact.of_isClosed_subset"
+          ],
+          "api": [
+            {
+              "name": "isClosed_profiles",
+              "role": "closedness",
+              "statement": "π(𝒞) closed in P"
+            }
+          ],
+          "tests": [
+            {
+              "name": "open condition",
+              "kind": "non-example",
+              "statement": "‖a_1‖ < 1: (ℝ, 1 − 1/(n+1)) has ultraproduct with ‖a_1‖ = 1"
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "kind": "theorem",
+          "name": "NormProfile.closedClasses",
+          "statement": "Closed under reduced products along every proper filter: all structures, commutative, ultrametric, power-multiplicative, satisfying given identities, complete. Closed under ultraproducts: multiplicative norm; profile in a closed Z ⊆ P; intersections of classes closed under ultraproducts.",
+          "hypotheses": [
+            "F a proper filter, U an ultrafilter"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/NumberTheory/RankCircuits/Virtual/Profiles.lean (profiles of normed algebras with operators and their compactness), as listed in the manifest"
+          },
+          "prerequisites": [
+            "target:1.4",
+            "target:2.5",
+            "target:3.2",
+            "target:4.2",
+            "target:4.3"
+          ],
+          "api": [
+            {
+              "name": "closed_multiplicative",
+              "role": "ultraproducts",
+              "statement": "multiplicative structures are closed under ultraproducts"
+            }
+          ],
+          "tests": [
+            {
+              "name": "multiplicative not closed under reduced products",
+              "kind": "non-example",
+              "statement": "A_n = ℝ with (a_1,a_2) alternating (1,0),(0,1): cofinite profile has ‖a_1‖ = ‖a_2‖ = 1, ‖a_1a_2‖ = 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "Countably incomplete filters",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "theorem",
+          "name": "Filter.exists_diagonal_choice",
+          "statement": "If n : I → ℕ tends to infinity along a filter l, X_i are nonempty and P_m(i) ⊆ X_i decrease in m and are nonempty for l-most i for each m, then some x has x_i ∈ P_m(i) for l-most i, for every m.",
+          "hypotheses": [
+            "l a filter on I with n → ∞ along l",
+            "X_i nonempty"
+          ],
+          "locator": {
+            "source": "GLG22",
+            "where": "proof of Fact 2.1(a) (p. 3): the choice along a decreasing sequence of members of a countably incomplete ultrafilter with empty intersection"
+          },
+          "prerequisites": [
+            "mathlib:Filter.Tendsto",
+            "mathlib:Filter.atTop"
+          ],
+          "api": [
+            {
+              "name": "exists_diagonal",
+              "role": "choice",
+              "statement": "the diagonal family"
+            }
+          ],
+          "tests": [
+            {
+              "name": "principal fails",
+              "kind": "non-example",
+              "statement": "l = pure i₀, X = ℕ, P_m = {k ≥ m}: no common point"
+            },
+            {
+              "name": "empty factor",
+              "kind": "degenerate",
+              "statement": "an empty X_i leaves no family"
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "theorem",
+          "name": "ReducedProduct.denseEquiv",
+          "statement": "If F is countably incomplete and D_i ⊆ E_i are dense subgroups, the induced map ∏_F D_i → ∏_F E_i is an isometric isomorphism.",
+          "hypotheses": [
+            "F countably incomplete",
+            "D_i dense subgroups of E_i"
+          ],
+          "locator": {
+            "source": "GLG22",
+            "where": "Fact 2.1(a) (p. 3): dense subsets give the same ultraproduct along a countably incomplete ultrafilter"
+          },
+          "prerequisites": [
+            "target:1.3",
+            "target:2.3"
+          ],
+          "api": [
+            {
+              "name": "denseEquiv",
+              "role": "isomorphism",
+              "statement": "∏_F D_i ≅ ∏_F E_i"
+            }
+          ],
+          "tests": [
+            {
+              "name": "principal fails",
+              "kind": "non-example",
+              "statement": "pure 0: ∏ ℚ = ℚ ≠ ℝ"
+            },
+            {
+              "name": "cofinite",
+              "kind": "computation",
+              "statement": "ℓ∞(ℚ)/c₀(ℚ) → ℓ∞(ℝ)/c₀(ℝ) is onto"
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "kind": "theorem",
+          "name": "ReducedProduct.countableSaturation",
+          "statement": "Let F be countably incomplete, C ≥ 0 and (Φ_(m,i))_i, m ∈ ℕ, real families on E_i^d uniform on bounded sets with Φ_(m,F)([x]) = limsup_F Φ_(m,i)(x_i). If for every k and ε > 0 some ξ has ‖ξ_j‖ ≤ C + ε and Φ_(m,F)(ξ) ≤ ε for m ≤ k, then some ξ has ‖ξ_j‖ ≤ C and Φ_(m,F)(ξ) ≤ 0 for all m; the same for countably many variables.",
+          "hypotheses": [
+            "F countably incomplete",
+            "Φ_(m,i) uniform on bounded sets"
+          ],
+          "locator": {
+            "source": "FHS10",
+            "where": "§4.4 and Proposition 4.11 (p. 12): countable saturation of ultraproducts along nonprincipal ultrafilters on ℕ"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.3",
+            "target:1.5",
+            "target:3.2",
+            "target:5.1",
+            "mathlib:Filter.eventually_lt_of_limsup_lt"
+          ],
+          "api": [
+            {
+              "name": "saturation_countable",
+              "role": "variables",
+              "statement": "countably many variables"
+            }
+          ],
+          "tests": [
+            {
+              "name": "principal fails",
+              "kind": "non-example",
+              "statement": "pure 0, E_0 = ℚ, |x − q_m| ≤ 2^(−m) with q_m → √2 binary truncations"
+            },
+            {
+              "name": "new unit vector",
+              "kind": "computation",
+              "statement": "separable infinite-dimensional H, nonprincipal U on ℕ: a unit vector of ∏_U H orthogonal to Δ(H)"
+            }
+          ]
+        },
+        {
+          "id": "5.4",
+          "kind": "theorem",
+          "name": "CentreNestedComplete",
+          "statement": "Centre-nested sequences of closed balls (d(c_n,c_m) ≤ r_n for n ≤ m). Centre-nested complete ⇒ TauCeti.SphericallyCompleteSpace ⇒ complete; proper ⇒ centre-nested complete; invariance under surjective isometries; in ultrametric spaces centre-nested completeness, the same for strictly decreasing radii, and spherical completeness are equivalent.",
+          "hypotheses": [
+            "X a pseudometric space; ultrametric for the equivalence"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/Analysis/Nonarchimedean/SphericalCompleteness.lean (nested balls with strictly decreasing radii), as listed in the manifest"
+          },
+          "prerequisites": [
+            "tauceti:TauCeti.SphericallyCompleteSpace",
+            "tauceti:TauCeti.SphericallyCompleteSpace.of_properSpace",
+            "tauceti:TauCeti.SphericallyCompleteSpace.completeSpace",
+            "tauceti:Isometry.sphericallyCompleteSpace_iff",
+            "tauceti:TauCeti.SphericallyCompleteSpace.nonempty_iInter_closedBall_of_dist_le_max",
+            "mathlib:IsUltrametricDist",
+            "mathlib:ProperSpace"
+          ],
+          "api": [
+            {
+              "name": "sphericallyCompleteSpace_of",
+              "role": "implication",
+              "statement": "centre-nested complete ⇒ spherically complete"
+            },
+            {
+              "name": "centreNested_iff",
+              "role": "ultrametric",
+              "statement": "equivalence in ultrametric spaces"
+            }
+          ],
+          "tests": [
+            {
+              "name": "condition on centres",
+              "kind": "computation",
+              "statement": "ℝ: B̄(0,1), B̄(1,1) centre-nested though not nested; common points [0,1]"
+            },
+            {
+              "name": "ℚ",
+              "kind": "non-example",
+              "statement": "B̄(q_n, 2^(−n)) centre-nested with strictly decreasing radii, no rational common point"
+            }
+          ]
+        },
+        {
+          "id": "5.5",
+          "kind": "theorem",
+          "name": "ReducedProduct.sphericallyCompleteSpace",
+          "statement": "(a) If F is countably incomplete, ∏_F E_i is centre-nested complete, hence spherically complete and complete, for any seminormed E_i. (b) For every ultrafilter U, spherical completeness and centre-nested completeness pass from U-most factors.",
+          "hypotheses": [
+            "(a) F countably incomplete",
+            "(b) U an ultrafilter; E_i spherically (centre-nested) complete for U-most i"
+          ],
+          "locator": {
+            "source": "GLG22",
+            "where": "Fact 2.1(b) (p. 3): completeness along a countably incomplete ultrafilter"
+          },
+          "prerequisites": [
+            "target:1.3",
+            "target:3.1",
+            "target:3.5",
+            "target:5.3",
+            "target:5.4",
+            "roadmap:LengthSpacesAndPointedLimitsDictionary §1.7"
+          ],
+          "api": [
+            {
+              "name": "sphericallyCompleteSpace_of_countablyIncomplete",
+              "role": "instance",
+              "statement": "any factors along countably incomplete F"
+            },
+            {
+              "name": "sphericallyCompleteSpace_ultra",
+              "role": "instance",
+              "statement": "U-most spherically complete factors"
+            }
+          ],
+          "tests": [
+            {
+              "name": "ℚ",
+              "kind": "computation",
+              "statement": "ℓ∞(ℚ)/c₀(ℚ) is spherically complete; along pure 0 the product is ℚ"
+            },
+            {
+              "name": "ℚ_p",
+              "kind": "computation",
+              "statement": "ultraproducts of ℚ_p or of ℚ_(p_i) are spherically complete along every U"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "title": "Ultraproducts of normed fields",
+      "targets": [
+        {
+          "id": "6.1",
+          "kind": "theorem",
+          "name": "ReducedProduct.isAlgClosed",
+          "statement": "For every ultrafilter U, if K_i is algebraically closed for U-most i, then ∏_U K_i is algebraically closed; archimedean factors allowed.",
+          "hypotheses": [
+            "K_i normed fields, algebraically closed for U-most i",
+            "U an ultrafilter"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/Analysis/Nonarchimedean/Ultraproduct/AlgebraicClosure.lean, as listed in the manifest"
+          },
+          "prerequisites": [
+            "target:1.3",
+            "target:1.5",
+            "target:3.4",
+            "mathlib:Polynomial.IsRoot.norm_lt_cauchyBound",
+            "mathlib:IsAlgClosed.of_exists_root"
+          ],
+          "api": [
+            {
+              "name": "isAlgClosed",
+              "role": "instance",
+              "statement": "IsAlgClosed (∏_U K_i)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "ℂ",
+              "kind": "computation",
+              "statement": "∏_U ℂ is algebraically closed"
+            },
+            {
+              "name": "trivial norm",
+              "kind": "degenerate",
+              "statement": "ultrapowers of an algebraic closure of 𝔽_p with the trivial norm"
+            },
+            {
+              "name": "cofinite",
+              "kind": "non-example",
+              "statement": "ℓ∞/c₀ of ℂ is not a domain"
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "kind": "theorem",
+          "name": "ReducedProduct.valueGroup",
+          "statement": "(a) r ∈ |K^×| implies |K_i^×| meets (r − ε, r + ε) for U-most i. (b) Conversely for countably incomplete U. (c) U countably incomplete and U-most value groups dense give |K^×| = ℝ_(>0). (d) |K_i^×| = ρ^ℤ for U-most i gives |K^×| = ρ^ℤ, for every U.",
+          "hypotheses": [
+            "K_i normed fields, K = ∏_U K_i"
+          ],
+          "locator": {
+            "source": "HL22",
+            "where": "Lemma 3.7(2) (pp. 12–13): dense value groups along a countably incomplete ultrafilter give value group ℝ_(>0)"
+          },
+          "prerequisites": [
+            "target:3.1",
+            "target:3.4",
+            "target:5.1"
+          ],
+          "api": [
+            {
+              "name": "mem_valueGroup_iff",
+              "role": "characterisation",
+              "statement": "approximation criterion for countably incomplete U"
+            }
+          ],
+          "tests": [
+            {
+              "name": "principal fails",
+              "kind": "non-example",
+              "statement": "K = ℚ_p(p^(1/n) : n ≥ 1), r = p^(√2), principal U"
+            },
+            {
+              "name": "one ρ needed",
+              "kind": "non-example",
+              "statement": "ℚ with |·|_p^(1/(i+1)): discrete value groups, ultraproduct value group ℝ_(>0)"
+            },
+            {
+              "name": "ℚ_p over primes",
+              "kind": "computation",
+              "statement": "value group {1}"
+            },
+            {
+              "name": "ρ = 1 in (d)",
+              "kind": "degenerate",
+              "statement": "trivially normed K_i: 1^(n_i) = 1 with n_i = i unbounded on every member of a nonprincipal U; value group {1} = 1^ℤ (route treats ρ = 1 separately)"
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "kind": "theorem",
+          "name": "ReducedProduct.exists_sphericallyComplete_algClosed",
+          "statement": "(a) Nontrivially valued algebraically closed K_i (U-most i) and U countably incomplete: ∏_U K_i is a spherically complete algebraically closed valued field with value group ℝ_(>0). (b) Every nontrivially valued field embeds isometrically into such a field.",
+          "hypotheses": [
+            "valued fields: ultrametric normed fields",
+            "U countably incomplete for (a); U = hyperfilter ℕ in (b)"
+          ],
+          "locator": {
+            "source": "HL22",
+            "where": "Lemma 3.7(2) (pp. 12–13): along a countably incomplete ultrafilter, dense nontrivial value groups give value group ℝ_(>0); spherical completeness, algebraic closedness and the embedding are proved here"
+          },
+          "prerequisites": [
+            "target:2.4",
+            "target:2.5",
+            "target:3.4",
+            "target:5.5",
+            "target:6.1",
+            "target:6.2",
+            "mathlib:AlgebraicClosure",
+            "mathlib:spectralNorm.normedField",
+            "mathlib:isNonarchimedean_spectralNorm",
+            "mathlib:spectralNorm_extends",
+            "mathlib:Filter.hyperfilter",
+            "mathlib:Filter.hyperfilter_le_cofinite",
+            "mathlib:Nat.cofinite_eq_atTop"
+          ],
+          "api": [
+            {
+              "name": "embedding",
+              "role": "existence",
+              "statement": "L ↪ M^U isometric"
+            }
+          ],
+          "tests": [
+            {
+              "name": "ℂ_p",
+              "kind": "computation",
+              "statement": "principal ultrapower of ℂ_[p] has value group p^ℚ; along hyperfilter ℕ, ℝ_(>0)"
+            },
+            {
+              "name": "trivial valuation",
+              "kind": "non-example",
+              "statement": "algebraic closure of 𝔽_p, trivially normed: value group {1}"
+            }
+          ]
+        },
+        {
+          "id": "6.4",
+          "kind": "definition",
+          "name": "SpecialisesPolynomialNorms",
+          "statement": "An isometric embedding ι : K → L specialises polynomial norms if for every n, ξ ∈ L^n, P_1, …, P_m ∈ K[X_1, …, X_n] and ε > 0 some a ∈ K^n has |‖P_j(a)‖ − ‖(ιP_j)(ξ)‖| < ε for all j. (a) ‖P(ξ)‖ = lim_U ‖P(x_i)‖ at tuples of K^U, so Δ : K → K^U and every intermediate field specialise polynomial norms. (b) Closed conditions on finitely many polynomial norms holding on K^n hold on L^n.",
+          "hypotheses": [
+            "K, L normed fields",
+            "U an ultrafilter"
+          ],
+          "locator": {
+            "source": "FHS10",
+            "where": "Proposition 4.3 (p. 9): Łoś's theorem; norms of polynomials at a tuple are values of terms, and (b) is its quantifier-free case"
+          },
+          "prerequisites": [
+            "target:2.4",
+            "target:3.2",
+            "target:3.4",
+            "mathlib:MvPolynomial",
+            "mathlib:MvPolynomial.eval"
+          ],
+          "api": [
+            {
+              "name": "norm_eval_ultrapower",
+              "role": "computation",
+              "statement": "‖P(ξ)‖ = lim_U ‖P(x_i)‖"
+            }
+          ],
+          "tests": [
+            {
+              "name": "approximate",
+              "kind": "computation",
+              "statement": "K = ℚ, U nonprincipal: ξ = √2 has ‖ξ² − 2‖ = 0, never attained on ℚ but approximated"
+            }
+          ]
+        },
+        {
+          "id": "6.5",
+          "kind": "theorem",
+          "name": "PBasis.distortion",
+          "statement": "For a finite p-basis x of a normed field K of characteristic p, the distortion is the least a with ‖λ_e(y)x^e‖ ≤ a‖y‖, or ∞. (a) Distortion 1 iff valuation p-basis. (b) Complete K: finite distortion. (c) p-bases of one length r with distortion ≤ a for one real number a and C^(−1) ≤ ‖x_(i,j)‖ ≤ C for U-most i give a p-basis of ∏_U K_i with distortion ≤ a; valuation p-bases pass. (d) For complete K, Δ(x) is a p-basis of K^U with distortion ≤ that of x.",
+          "hypotheses": [
+            "K, K_i normed fields of characteristic p",
+            "finite p-bases",
+            "in (c), the distortion bound a is a real number (finite); the distortion itself may be ∞"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/Analysis/Nonarchimedean/Saturation/PBasis.lean (p-bases in ultrapowers), as listed in the manifest"
+          },
+          "prerequisites": [
+            "target:1.5",
+            "target:2.4",
+            "target:3.1",
+            "target:3.4",
+            "roadmap:DerivedDeRhamCohomology §0.23",
+            "roadmap:PadicDifferentialEquationsAndRigidCohomology §RD.0.48",
+            "mathlib:isUltrametricDist_iff_forall_norm_natCast_le_one",
+            "mathlib:LinearMap.continuous_of_finiteDimensional",
+            "mathlib:frobenius"
+          ],
+          "api": [
+            {
+              "name": "distortion_eq_one_iff",
+              "role": "characterisation",
+              "statement": "distortion 1 iff valuation p-basis"
+            },
+            {
+              "name": "ultraproduct_pBasis",
+              "role": "transfer",
+              "statement": "p-bases pass to ultraproducts under the bounds"
+            }
+          ],
+          "tests": [
+            {
+              "name": "lower bound needed",
+              "kind": "non-example",
+              "statement": "𝔽_p((t)), |t| = 1/2, x_i = t^(1+ip): distortion 1, ‖x_i‖ → 0, [x] = 0"
+            },
+            {
+              "name": "upper bound needed",
+              "kind": "non-example",
+              "statement": "x_i = t^(1−ip) is unbounded"
+            },
+            {
+              "name": "completeness needed",
+              "kind": "non-example",
+              "statement": "K = 𝔽_p(t,s) ⊂ 𝔽_p((t)), s transcendental: infinite distortion"
+            },
+            {
+              "name": "finite a needed in (c)",
+              "kind": "non-example",
+              "statement": "constant K = 𝔽_p(t,s), s a transcendental unit of 𝔽_p[[t]], p-basis (t,s), C = 2, distortion ∞: along countably incomplete U, K^U ≅ 𝔽_p((t))^U (5.2) and s = Σ μ_e^p t^e there, so (t,s) is not a p-basis"
+            },
+            {
+              "name": "perfect field",
+              "kind": "degenerate",
+              "statement": "r = 0: the empty p-basis, distortion 1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "LengthSpacesAndPointedLimitsDictionary",
+      "sections": [
+        "§1.7"
+      ],
+      "what": "ultralimits of pointed pseudometric spaces along any ultrafilter, representatives, constant families of proper spaces, and the characterisation of countably incomplete ultrafilters"
+    },
+    {
+      "roadmap": "DerivedDeRhamCohomology",
+      "sections": [
+        "§0.23"
+      ],
+      "what": "p-bases of fields of characteristic p"
+    },
+    {
+      "roadmap": "PadicDifferentialEquationsAndRigidCohomology",
+      "sections": [
+        "§RD.0.48"
+      ],
+      "what": "valuation p-bases"
+    }
+  ],
+  "consumers": [
+    {
+      "roadmap": "ResolutionInPositiveCharacteristicPartIV",
+      "what": "metric ultrapowers of fields of characteristic p, diagonal choice, saturation and spherical completeness (Layer 3, §§5.1, 5.3, 5.5, Layer 6)"
+    },
+    {
+      "roadmap": "ResolutionInPositiveCharacteristicPartVI",
+      "what": "ultraproducts along Filter.hyperfilter ℕ (Layer 3, §§2.5, 5.5)"
+    },
+    {
+      "roadmap": "ResolutionInPositiveCharacteristicPartVII",
+      "what": "completions in metric ultrapowers and specialisation (Layer 3, §§2.5, 5.5, 6.4, 6.5)"
+    }
+  ],
+  "gaps": []
+}
