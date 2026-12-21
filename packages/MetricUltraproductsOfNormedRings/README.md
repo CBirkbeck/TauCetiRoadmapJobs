@@ -54,6 +54,10 @@ complete extensions, polynomial norms and p-bases.
   Rings are seminormed in Mathlib's sense, `‖xy‖ ≤ ‖x‖‖y‖` (`NonUnitalSeminormedRing`,
   `SeminormedRing`), neither commutative nor with `‖1‖ = 1` unless a statement says so. A unital
   statement assumes `sup_i ‖1_{R_i}‖ < ∞`.
+- **Scalars.** `k` is a seminormed commutative ring with `‖1‖ ≤ 1` (Mathlib `SeminormedCommRing`),
+  for instance `ℤ` with the absolute value or a normed field. A seminormed `k`-algebra is a
+  seminormed ring `A` that is a `k`-algebra with `‖c·a‖ ≤ ‖c‖‖a‖` (Mathlib `Algebra k A` and
+  `IsBoundedSMul k A`); over a normed field `k` this is Mathlib's `NormedAlgebra k A`.
 - **Bounded families.** `ℓ∞(E)` is the group of families `x = (x_i)` with `x_i ∈ E_i` and
   `sup_i ‖x_i‖ < ∞`, bounded at every index, with the sup seminorm `‖x‖_∞`. For normed factors it
   is Mathlib's `lp E ∞` (§1.6). `[x]` is the class of `x` in the reduced product, and `x`
@@ -92,7 +96,8 @@ complete extensions, polynomial norms and p-bases.
   the monomials `x^e = x_1^(e_1) ⋯ x_r^(e_r)`, `0 ≤ e_j < p`, form a basis of `K` over its subfield
   `K^p` (DerivedDeRhamCohomology §0.23). `λ_e(y) ∈ K^p` denotes the coordinate of `y` at `x^e`.
 - **Universes.** The index set and the factors may live in different universes, except in Layer 4,
-  where the field, the index sets of letters and operators, and the algebras live in one universe.
+  where the ring of scalars, the index sets of letters and operators, and the algebras live in one
+  universe.
 - **Formal statements.** `Suggested.lean` states the headline theorems of §§1.2, 1.4, 2.6, 3.4,
   5.3, 5.5, 6.1, 6.3 and 6.5(c) for normed factors. There `ℓ∞(E)` is Mathlib's `lp E ∞`; the
   null families are its closed subgroup `nullAddSubgroup E F` and, for normed rings, its closed
@@ -111,10 +116,14 @@ complete extensions, polynomial norms and p-bases.
   `TauCeti.IsPBasis` needs one (§6.5(c)), the statement asserts `IsField` and takes the field
   structure of Mathlib's `IsField.toField`. The other sections are specified here only.
 - **Sources.** HEI80 is Heinrich, DAW07 Daws, GLG22 García-Lirola–Grelier, MIH26 Mihara, HL22
-  Hils–Ludwig and FHS10 Farah–Hart–Sherman, with the numbering of the versions named under
-  References. They treat Banach spaces, Banach algebras or valued fields along ultrafilters; the
-  statements here are proved at the generality stated, and a source is cited where it has the
-  result in its own setting.
+  Hils–Ludwig, FHS10 Farah–Hart–Sherman and BBHU08 Ben Yaacov–Berenstein–Henson–Usvyatsov, with
+  the numbering of the versions named under References. They treat Banach spaces, Banach
+  algebras, valued fields or bounded metric structures along ultrafilters; the statements here are
+  proved at the generality stated, and a source is cited where it has the result in its own
+  setting. Where none of these printed sources states a result, its section says so. OAI26lib is
+  a formal library, machine-written and not refereed; where it proves a form of a statement, the
+  section names the file, relative to its folder `lean/OAI`, and the declarations, with the form
+  they have.
 
 ## Layer 1: The reduced product of seminormed groups
 
@@ -132,6 +141,9 @@ the Lipschitz bound follows from subadditivity and `p_F ≤ ‖·‖_∞`, and a
 closed zero set. For normed factors `ℓ∞(E)` is Mathlib's `lp E ∞`, the null families form its
 subgroup `nullAddSubgroup E F`, and their closedness is Tau Ceti's `lp.isClosed_setOf_tendsto_norm`,
 which holds along every filter.
+OAI26lib defines the limsup seminorm along every filter on the bounded families of ultrametric
+power-multiplicative algebras over a normed field, in
+NumberTheory/RankCircuits/Virtual/Profiles.lean (Bundle.yard).
 
 The API:
 
@@ -207,6 +219,11 @@ Prove (GLG22, §2.1, p. 2, for metric ultraproducts):
   `∏_G E_i → ∏_F E_i` of norm at most `1`; these maps compose, and for `G = ⊤` it is the quotient
   map of §1.2 read modulo the families of norm `0` at every index.
 
+OAI26lib proves a form along ultrafilters for seminormed commutative rings with `‖1‖ ≤ 1`: its
+ultraproduct is the separation quotient of the families bounded on a member of `U` under
+`lim_U ‖x_i‖`, in Analysis/Nonarchimedean/Ultraproduct/Basic.lean (EventuallyNormBounded,
+boundedSubring, Ultraproduct, Ultraproduct.mk, Ultraproduct.norm_mk, Represents.congr).
+
 *Needs:* §§1.1 and 1.2; Mathlib `Filter.comap`.
 
 **Checks.**
@@ -226,6 +243,10 @@ representatives `x^n` with `‖x^n_i − x^(n+1)_i‖ < 2^(−n)` at every index
 member `S` of `F` at which `E_i` is complete the sequence `(x^n_i)_n` has a limit `x_i` with
 `‖x^n_i − x_i‖ ≤ 2^(1−n)`; put `x_i = 0` off `S`. Then `x` is bounded and
 `‖ξ_n − [x]‖ ≤ 2^(1−n)`. For normed factors this is `completeSpace_of_eventually_completeSpace`.
+BBHU08, Proposition 5.3, has the case of complete bounded metric structures along any
+ultrafilter. OAI26lib proves the case of complete seminormed commutative rings with `‖1‖ ≤ 1` at
+every index, along any ultrafilter, in Analysis/Nonarchimedean/Ultraproduct/Completeness.lean (the
+instance CompleteSpace of Ultraproduct).
 
 *Needs:* §§1.2 and 1.3; Mathlib `Metric.complete_of_convergent_controlled_sequences`.
 
@@ -354,6 +375,11 @@ and `N_F` a closed two-sided ideal of it, so the quotient is a non-unital normed
 sets, `‖xy − x′y′‖ ≤ R(‖x − x′‖ + ‖y − y′‖)` on the `R`-balls, so §1.5 computes ring identities
 coordinatewise; the formula for `‖1‖` is §1.2.
 
+OAI26lib proves a form along ultrafilters for seminormed commutative rings with `‖1‖ ≤ 1`, with
+the families bounded on a member of `U` in place of `ℓ∞(R)`, in
+Analysis/Nonarchimedean/Ultraproduct/Basic.lean (boundedSubring, the instance NormedCommRing of
+Ultraproduct).
+
 For normed rings `B_i`, `ℓ∞(B)` is Mathlib's non-unital normed ring `lp B ∞` and the null families
 form its closed two-sided ideal `nullIdeal B F`; the reduced product is the quotient ring
 `lp B ∞ ⧸ nullIdeal B F`. When the identities have bounded norm, `sup_i ‖1_{B_i}‖ < ∞` (in
@@ -395,17 +421,24 @@ Prove:
 - *A fixed ring of scalars.* If a seminormed ring `k` acts on every `E_i` with
   `‖c·x‖ ≤ ‖c‖‖x‖` (Mathlib `IsBoundedSMul`), then `∏_F E_i` is a `k`-module with the same bound;
   if `‖c·x‖ = ‖c‖‖x‖` in `E_i` for `F`-most `i` (`NormSMulClass`), the equality holds in `∏_F E_i`.
-- *Algebras.* Over a normed field `k`, normed spaces give a normed space (`NormedSpace`), and
-  seminormed `k`-algebras `A_i` (`NormedAlgebra k A_i`) with `sup_i ‖1_{A_i}‖ < ∞` give a normed
-  `k`-algebra, with algebra map `c ↦ [(c·1_{A_i})]`. If moreover `A_i` is complete for `F`-most
-  `i`, it is a Banach algebra (§1.4).
+- *Algebras.* Let `k` be a seminormed commutative ring with `‖1‖ ≤ 1` (Conventions), for instance
+  `ℤ` with the absolute value. Seminormed `k`-algebras `A_i` (`Algebra k A_i` with
+  `IsBoundedSMul k A_i`) with `sup_i ‖1_{A_i}‖ < ∞` give a `k`-algebra `∏_F A_i` that is a normed
+  ring with `‖c·ξ‖ ≤ ‖c‖‖ξ‖`, with algebra map `c ↦ [(c·1_{A_i})]`, the family `(c·1_{A_i})` being
+  bounded by `‖c‖ sup_i ‖1_{A_i}‖`. If moreover `A_i` is complete for `F`-most `i`, so is
+  `∏_F A_i` (§1.4): reduced products of Banach algebras are Banach algebras. Over a normed field
+  `k`, where Mathlib bundles the algebra structure and the bound as `NormedAlgebra k A_i`, normed
+  spaces give a normed space (`NormedSpace`) and normed algebras a normed algebra.
 
 (HEI80, Proposition 3.1(i), p. 76; DAW07, §1.1; MIH26, Proposition 2.7(1), p. 10.) For the
-algebras, the normed algebra structure of the quotient of `ℓ∞(A)` by the two-sided ideal `N_F` is
-Tau Ceti's `TwoSidedIdeal.Quotient.normedAlgebra`.
+algebras, the `k`-algebra structure of the quotient of `ℓ∞(A)` by the two-sided ideal `N_F` is Tau
+Ceti's `TwoSidedIdeal.Quotient.algebra`, the bound passing by the clause on a fixed ring of
+scalars; over a normed field its normed algebra structure is Tau Ceti's
+`TwoSidedIdeal.Quotient.normedAlgebra`.
 
-*Needs:* §§1.4, 1.5 and 2.1; Mathlib `IsBoundedSMul`, `NormSMulClass`, `NormedSpace`,
-`NormedAlgebra`; Tau Ceti `TwoSidedIdeal.Quotient.normedAlgebra`.
+*Needs:* §§1.4, 1.5 and 2.1; Mathlib `SeminormedCommRing`, `Algebra`, `IsBoundedSMul`,
+`NormSMulClass`, `NormedSpace`, `NormedAlgebra`; Tau Ceti `TwoSidedIdeal.Quotient.algebra`,
+`TwoSidedIdeal.Quotient.normedAlgebra`.
 
 **Checks.**
 
@@ -440,6 +473,10 @@ Let `T_i : E_i → E′_i` be additive with `‖T_i x‖ ≤ C_i‖x‖` for rea
   `0 < ‖[x]‖ ≤ 1` (`Filter.le_limsup_of_frequently_le`), and `‖T_i x_i‖ ≥ (L − 2ε)‖x_i‖` at every
   index gives `‖T[x]‖ ≥ (L − 2ε)‖[x]‖`.
 
+OAI26lib proves the construction and functoriality for contractive ring homomorphisms between
+seminormed commutative rings with `‖1‖ ≤ 1`, along ultrafilters, in
+Analysis/Nonarchimedean/Ultraproduct/Map.lean (map, map_isometry, map_id, map_comp, map_congr).
+
 *Needs:* §§1.5 and 2.2; Mathlib `NormedAddGroupHom`, `NormedAddGroupHom.opNorm_le_bound`,
 `ContinuousLinearMap`, `rescale_to_shell_semi_normed`, `limsup_mul_le`,
 `Filter.le_limsup_of_frequently_le`.
@@ -466,10 +503,19 @@ Prove:
 - *Families of homomorphisms.* Ring homomorphisms `f_i : A → R_i` from a ring `A` with
   `sup_i ‖f_i(a)‖ < ∞` for every `a` induce a ring homomorphism `A → ∏_F R_i`, `a ↦ [(f_i(a))]`,
   of norm at most `1` when `A` is seminormed and every `f_i` is; `Δ` is the case `f_i = id`.
+  Likewise additive maps or module maps `f_i : A → E_i` of norm at most `1` from one seminormed
+  group or module `A` induce `a ↦ [(f_i(a))]`, of norm at most `1`: it is the composite of `Δ`
+  with the map of §2.3 induced by the `f_i` with `C_i = 1`. In each case the induced map is norm
+  preserving when `f_i` is for `F`-most `i`.
 - *Seminorms from families.* If `N_i` are ring seminorms on a ring `A` (Mathlib `RingSeminorm`)
   with `sup_i N_i(a) < ∞` for every `a`, then `a ↦ limsup_F N_i(a)` is a ring seminorm, power
   multiplicative or nonarchimedean when the `N_i` are; it is the pullback of the norm of
   `∏_F (A, N_i)` along the induced homomorphism. Multiplicativity is treated in §3.4.
+
+OAI26lib proves the first two statements for contractive ring homomorphisms between seminormed
+commutative rings with `‖1‖ ≤ 1`, along ultrafilters:
+Analysis/Nonarchimedean/Ultraproduct/Map.lean (ofFamily, ofFamily_isometry, diagonal,
+diagonal_isometry, diagonal_represents_iff).
 
 *Needs:* §§1.2, 2.1 and 2.3; Mathlib `Filter.limsup_const`, `RingSeminorm`, `IsPowMul`.
 
@@ -498,6 +544,14 @@ for C*-algebras, and DAW07, §1.1, along ultrafilters):
   (`TwoSidedIdeal.Quotient.nonUnitalCStarAlgebra`); the statement here asks neither completeness
   nor the identity at every index.
 - `‖c·x‖ = ‖c‖‖x‖` (§2.2).
+
+No printed source among the References states the passage of the ultrametric inequality or of
+power-multiplicativity. OAI26lib proves, along ultrafilters for seminormed commutative rings with
+`‖1‖ ≤ 1`, the passage of `‖1‖ ≤ 1`, of `‖1‖ = 1` and of the ultrametric inequality, in
+Analysis/Nonarchimedean/Ultraproduct/Basic.lean (the instances NormOneLeOne, NormOneClass and
+IsUltrametricDist of Ultraproduct); and, along every filter, that the limsup seminorm of bounded
+families of ultrametric power-multiplicative algebras over a normed field is ultrametric and
+power-multiplicative, in NumberTheory/RankCircuits/Virtual/Profiles.lean (Bundle.yard).
 
 *Needs:* §§1.5, 2.1 and 2.2; Mathlib `NormOneClass`, `IsUltrametricDist`, `Filter.limsup_max`,
 `IsPowMul`, `Monotone.map_limsup_of_continuousAt`, `NormedStarGroup`, `CStarRing`; Tau Ceti
@@ -530,6 +584,12 @@ of §2.1 on `lp B ∞`, `isUnit_mk_nullIdeal_iff` states (a) and (b) together: i
 with `‖1_{B_i}‖ ≤ 1` for `F`-most `i`, the class of `x` in `lp B ∞ ⧸ nullIdeal B F` is a unit
 exactly when, for some `C` and `F`-most `i`, `x_i` is a unit with `‖x_i^(−1)‖ ≤ C`. Zero rings may
 be among the factors.
+
+No printed source among the References states (a) or (b). OAI26lib proves (a) and (b) together
+along ultrafilters, (a) for seminormed commutative rings with `‖1‖ ≤ 1` and (b) for ultrametric
+commutative normed rings with `‖1‖ ≤ 1` whose geometric series are summable, complete ones among
+them, in Analysis/Nonarchimedean/Ultraproduct/Map.lean (Represents.isUnit,
+Represents.isUnit_iff, Represents.inverse).
 
 *Needs:* §§1.3 and 2.1; Mathlib `Units.oneSub`, `NormedRing.inverse_one_sub`,
 `tsum_geometric_le_of_norm_lt_one`.
@@ -582,13 +642,28 @@ The API:
 
 - If `‖[x]‖ > r`, then `‖x_i‖ > r` for `U`-most `i`; if `‖x_i‖ ≥ r` for `U`-most `i`, then
   `‖[x]‖ ≥ r`. In particular if `[x] ≠ 0`, then `‖x_i‖ > ‖[x]‖/2` and `x_i ≠ 0` for `U`-most `i`.
+- *Exact norms pass.* If `r_i = ‖y_i‖` with `y_i ∈ E_i` for `U`-most `i` (completed by `0`
+  elsewhere) and `(r_i)` is bounded on a member of `U`, then the class `[y]` (§1.3) has norm
+  `lim_U r_i`; along a proper filter `F` the same family gives `‖[y]‖ = limsup_F r_i` (§1.2). So
+  if every positive real number is the norm of an element of `E_i` for `U`-most `i`, the same holds
+  in `∏_U E_i`, for every `U`: take `r_i = r`.
 
-*Needs:* §1.2; Mathlib `Ultrafilter`, `IsCompact.ultrafilter_le_nhds`, `Filter.Tendsto.limsup_eq`.
+OAI26lib proves these statements along ultrafilters for seminormed commutative rings with
+`‖1‖ ≤ 1`: Analysis/Nonarchimedean/Ultraproduct/Basic.lean (Represents.norm, Represents.dist,
+Represents.iff_tendsto_zero, Represents.eventually_norm_lt, Represents.eventually_ne_zero;
+exists_norm_eq and the instance AllRadii of Ultraproduct for exact norms).
+
+*Needs:* §§1.2 and 1.3; Mathlib `Ultrafilter`, `IsCompact.ultrafilter_le_nhds`,
+`Filter.Tendsto.limsup_eq`.
 
 **Checks.**
 
 - *Lower bounds need an ultrafilter.* Along the cofinite filter, `[(1, 0, 1, 0, …)]` has norm `1`,
   yet its representative vanishes at infinitely many `i`.
+- *Exact norms, not approximate ones.* Let `E_i = ℚ` with the absolute value. Along a principal
+  ultrafilter `∏_U ℚ = ℚ` (§1.6), and `√2`, a limit of norms of rationals, is not a norm there: a
+  family `r_i = ‖y_i‖` has `lim_U r_i = r_(i₀)`, a rational. Along an ultrafilter on `ℕ` that is
+  not principal, rationals `y_i → √2` give `‖[y]‖ = √2`.
 
 ### 3.2 Closed norm conditions
 
@@ -602,8 +677,12 @@ the map induced into `∏_U ℝ` followed by `[r] ↦ lim_U r_i`, which is an is
 - *Closed conditions pass.* If `Φ_i ≥ 0` on `E_i` for `U`-most `i`, then `Φ_U ≥ 0` on `∏_U E_i`. In
   particular every condition `φ(‖t_1(a)‖, …, ‖t_m(a)‖) ≥ 0`, with `φ` continuous and the `t_j`
   terms, passes (FHS10, Proposition 4.3, p. 9, for ultrafilters on `ℕ` and formulas of continuous
-  logic, of which this is the quantifier-free case).
+  logic, of which this is the quantifier-free case; BBHU08, Theorem 5.4, Łoś's theorem for formulas
+  of continuous logic on bounded metric structures, of which this is the quantifier-free universal
+  case).
 - *Multiplicative norms.* `‖xy‖ = ‖x‖‖y‖` for `U`-most `i` (Mathlib `NormMulClass`) passes.
+  OAI26lib proves this for seminormed commutative rings with `‖1‖ ≤ 1` in
+  Analysis/Nonarchimedean/Ultraproduct/Basic.lean (the instance NormMulClass of Ultraproduct).
 - *The parallelogram law* `‖x + y‖² + ‖x − y‖² = 2‖x‖² + 2‖y‖²` passes.
 
 *Needs:* §§1.5 and 3.1; Mathlib `NormMulClass`.
@@ -623,6 +702,8 @@ Let `𝕜` be `ℝ` or `ℂ` (Mathlib `RCLike`) and `E_i` inner product spaces o
 `⟨[x], [y]⟩ = lim_U ⟨x_i, y_i⟩`, and a Hilbert space when `E_i` is complete for `U`-most `i`.
 Route: the parallelogram law passes (§3.2), so Mathlib's `InnerProductSpace.ofNorm` applies to the
 normed `𝕜`-space of §2.2; by polarisation its inner product is the limit of the inner products.
+GLG22 uses the case of the finite-dimensional spaces `ℓ_2^(n_i)` along a countably incomplete
+ultrafilter (proof of Proposition 6.2, p. 12).
 
 *Needs:* §§1.4, 2.2 and 3.2; Mathlib `RCLike`, `InnerProductSpace`, `InnerProductSpace.ofNorm`.
 
@@ -655,6 +736,10 @@ field):
 For normed division rings at every index, `nontrivial_normMulClass_isUnit_ultraproduct` states the
 first clause: `lp K ∞ ⧸ nullIdeal K U` is nonzero, its norm is multiplicative, and its nonzero
 elements are units. For normed fields the quotient ring is commutative, so it is then a field.
+
+OAI26lib proves the clause on normed fields along ultrafilters, with the inverse formula, in
+Analysis/Nonarchimedean/Ultraproduct/Basic.lean (isField, the instance NormedField of
+Ultraproduct, Represents.inv).
 
 *Needs:* §§2.4, 2.5, 2.6, 3.1 and 3.2; Mathlib `NormedDivisionRing`, `NormedField`, `CharP`,
 `MulRingSeminorm`.
@@ -765,25 +850,27 @@ the primes; the hyperreals as the algebraic ultrapower of `ℝ`; `ℚ` with the 
 
 ### Dependencies
 
-3.1 uses 1.2. 3.2 uses 1.5 and 3.1. 3.3 uses 1.4, 2.2 and 3.2. 3.4 uses 2.4, 2.5, 2.6, 3.1 and
-3.2. 3.5 uses 1.3 and 3.1. 3.6 uses 2.1, 3.1, 3.4 and 3.5. 3.7 uses 1.2, 2.4, 3.1 and
+3.1 uses 1.2 and 1.3. 3.2 uses 1.5 and 3.1. 3.3 uses 1.4, 2.2 and 3.2. 3.4 uses 2.4, 2.5, 2.6,
+3.1 and 3.2. 3.5 uses 1.3 and 3.1. 3.6 uses 2.1, 3.1, 3.4 and 3.5. 3.7 uses 1.2, 2.4, 3.1 and
 LengthSpacesAndPointedLimitsDictionary §1.7.
 
 ## Layer 4: Compactness of norm profiles
 
-Throughout this layer a normed field `k`, index sets `S` and `J`, and the algebras live in one
-universe.
+Throughout this layer `k` is a seminormed commutative ring with `‖1‖ ≤ 1` (Conventions), for
+instance `ℤ` with the absolute value or a normed field; `k`, the index sets `S` and `J`, and the
+algebras live in one universe.
 
 ### 4.1 Words, bounds and profiles
 
-A *structure* `(A, φ, a)` consists of a seminormed `k`-algebra `A` (`SeminormedRing A` and
-`NormedAlgebra k A`) with `‖1_A‖ ≤ 1`, `k`-linear operators `φ_s : A → A`, `s ∈ S`, with
+A *structure* `(A, φ, a)` consists of a seminormed `k`-algebra `A` (`SeminormedRing A`,
+`Algebra k A` and `IsBoundedSMul k A`; `NormedAlgebra k A` when `k` is a normed field) with
+`‖1_A‖ ≤ 1`, `k`-linear operators `φ_s : A → A`, `s ∈ S`, with
 `‖φ_s(x)‖ ≤ ‖x‖` for every `x ∈ A`, and elements `a_j ∈ A`, `j ∈ J`, with `‖a_j‖ ≤ 1`. Such an
 operator is continuous (Mathlib `LinearMap.mkContinuous`, over any ring of scalars), and when `k`
-is nontrivially normed the condition says that its operator norm as a continuous linear map is at
-most `1` (`ContinuousLinearMap.opNorm_le_bound`, `ContinuousLinearMap.le_opNorm`); over a general
-normed field Mathlib's continuous linear maps carry no operator norm. The *words* are the terms
-built from
+is a nontrivially normed field the condition says that its operator norm as a continuous linear
+map is at most `1` (`ContinuousLinearMap.opNorm_le_bound`, `ContinuousLinearMap.le_opNorm`); over
+other rings of scalars Mathlib's continuous linear maps carry no operator norm. The *words* are the
+terms built from
 letters `a_j`, the constants `0` and `1`, sums, products, multiplication by scalars `c ∈ k` and the
 operators `φ_s`; `w(a)` is the value of `w` in a structure. Define the bound `b(w)` by
 `b(a_j) = b(1) = 1`, `b(0) = 0`, `b(w + w′) = b(w) + b(w′)`, `b(ww′) = b(w)b(w′)`,
@@ -791,11 +878,18 @@ operators `φ_s`; `w(a)` is the value of `w` in a structure. Define the bound `b
 `π(A, φ, a) = (‖w(a)‖)_w` lies in `P = ∏_w [0, b(w)]`, which is compact (Mathlib
 `isCompact_univ_pi`).
 
-*Needs:* Mathlib `NormedAlgebra`, `LinearMap`, `LinearMap.mkContinuous`,
-`ContinuousLinearMap.opNorm_le_bound`, `ContinuousLinearMap.le_opNorm`, `isCompact_univ_pi`.
+*Needs:* Mathlib `SeminormedCommRing`, `Algebra`, `IsBoundedSMul`, `NormedAlgebra`, `LinearMap`,
+`LinearMap.mkContinuous`, `ContinuousLinearMap.opNorm_le_bound`, `ContinuousLinearMap.le_opNorm`,
+`isCompact_univ_pi`.
 
 **Checks.**
 
+- *The scalars need not form a field.* With `k = ℤ` and the absolute value, every seminormed ring
+  `A` with `‖1‖ ≤ 1` is a seminormed `k`-algebra, since `‖n·a‖ ≤ |n|‖a‖` by the triangle
+  inequality. For `A = ℤ_p` and `a_1 = p`, the word `2·a_1 + 1` has value `2p + 1`, a unit of
+  `ℤ_p`, of norm `1 ≤ b = 2·1 + 1 = 3`. Over no normed field is `ℤ_p` an algebra: a field with a
+  ring map to `ℤ_p` would embed in it, and having characteristic `0` it would contain `ℚ`, while
+  `1/p ∉ ℤ_p`. A layer over normed fields only would miss this structure.
 - *The bound uses `‖1‖ ≤ 1`.* In `ℝ` with the norm `2|·|`, a seminormed `ℝ`-algebra with
   `‖1‖ = 2`, the word `1` has value of norm `2 > b(1)`.
 - For the zero algebra, where `‖1‖ = 0`, the profile is `0`.
@@ -831,6 +925,16 @@ compact. Route: let `p ∈ P` and `𝒱` an ultrafilter on `P` converging to `p`
 `isClosed_iff_ultrafilter`). Index a family of members of `𝒞` by `π(𝒞)` itself, one member with each
 profile, and restrict `𝒱` to `π(𝒞)`; by §4.2 the profile of the ultraproduct is `p`.
 
+No printed source among the References states this theorem for profiles; the compactness theorem
+of continuous logic (BBHU08, Theorem 5.8) is proved by the same ultrafilter argument. OAI26lib
+proves it for the class of complete ultrametric power-multiplicative commutative normed algebras
+over a normed field with `‖1‖ ≤ 1` and contractive operators subject to its identities, the
+elements being given by an algebra map from the functions on a finite set with the maximum norm,
+through reduced products along a filter, completed: NumberTheory/RankCircuits/Virtual/Profiles.lean
+(compact, through realize_filter), with the compactness property ModelCompact of
+NumberTheory/RankCircuits/Spectrum/Model.lean; NumberTheory/EllipticRank/Apex/Hoist/Bool.lean
+(lamp) applies it along an ultrafilter on `ℕ`.
+
 *Needs:* §4.2; Mathlib `isClosed_iff_ultrafilter`, `IsCompact.of_isClosed_subset`.
 
 **Checks.**
@@ -843,11 +947,13 @@ profile, and restrict `𝒱` to `π(𝒞)`; by §4.2 the profile of the ultrapro
 
 Prove that the following classes of structures are closed under reduced products along every
 proper filter, hence under ultraproducts: all structures; those with `A` commutative; with
-ultrametric norm; with power-multiplicative norm; those satisfying a given set of identities
+`‖1_A‖ = 1`; with ultrametric norm; with power-multiplicative norm; those satisfying a given set
+of identities
 between terms in the algebra operations and the operators; and those with `A` complete. Prove that
 the following are closed under ultraproducts: those with multiplicative norm, and, for a closed
 `Z ⊆ P`, those whose profile lies in `Z`. Intersections of classes closed under ultraproducts are
-closed under ultraproducts, and §4.3 applies to all of them.
+closed under ultraproducts, and §4.3 applies to all of them. No printed source among the References
+states these closure properties for classes of structures.
 
 *Needs:* §§1.4, 2.5, 3.2, 4.2 and 4.3.
 
@@ -880,7 +986,8 @@ proof of Fact 2.1(a), p. 3, makes such a choice along a countably incomplete ult
 in HEI80, p. 73, by a decreasing sequence of members with empty intersection). Route: where
 `P_0(i)` is nonempty let `k(i)` be the largest `k ≤ n(i)` with `P_k(i)` nonempty and choose
 `x_i ∈ P_(k(i))(i)`; elsewhere choose any `x_i`. For each `m`, `n(i) ≥ m` and `P_m(i) ≠ ∅` for
-`l`-most `i`, and there `x_i ∈ P_(k(i))(i) ⊆ P_m(i)`.
+`l`-most `i`, and there `x_i ∈ P_(k(i))(i) ⊆ P_m(i)`. OAI26lib proves this statement for every
+filter in Analysis/Nonarchimedean/Ultraproduct/Completeness.lean (exists_diagonal).
 
 *Needs:* Mathlib `Filter.Tendsto`, `Filter.atTop`.
 
@@ -896,9 +1003,14 @@ in HEI80, p. 73, by a decreasing sequence of members with empty intersection). R
 Let `F` be countably incomplete and `D_i ⊆ E_i` dense subgroups with the restricted seminorms.
 Prove that the map `∏_F D_i → ∏_F E_i` induced by the inclusions (§2.3) is onto, hence an
 isometric isomorphism (GLG22, Fact 2.1(a), p. 3, for countably incomplete ultrafilters). Route: for
-a representative `x` choose `y_i ∈ D_i` with `‖x_i − y_i‖ < 1/(n(i) + 1)`.
+a representative `x` choose `y_i ∈ D_i` with `‖x_i − y_i‖ < 1/(n(i) + 1)`. The same holds, with
+the same route, for norm preserving additive maps `j_i : D_i → E_i` with dense image; in particular
+`∏_F E_i` is isometrically isomorphic to the reduced product of the completions `Ê_i` (Mathlib
+`UniformSpace.Completion`, with `UniformSpace.Completion.norm_coe` and
+`UniformSpace.Completion.denseRange_coe`).
 
-*Needs:* §§1.3 and 2.3.
+*Needs:* §§1.3 and 2.3; Mathlib `UniformSpace.Completion`, `UniformSpace.Completion.norm_coe`,
+`UniformSpace.Completion.denseRange_coe`.
 
 **Checks.**
 
@@ -933,6 +1045,17 @@ The API:
 For normed factors, `exists_forall_limsup_le_zero` states the theorem with the conditions read on
 representatives: `Φ_(m,F)` at the class of a bounded `d`-tuple `x` is `limsup_F Φ_(m,i)(x_i)`, the
 same for every representative because the family is uniform on bounded sets.
+
+The printed sources state saturation for bounded structures and formulas of continuous logic: FHS10
+above, and BBHU08, Definition 7.5 and Proposition 7.6, for countably incomplete ultrafilters and
+countable signatures, by the same choice along a decreasing sequence of sets. None among the
+References states it for seminormed groups whose norms need not be bounded, or along filters.
+OAI26lib proves a related form, a diagonal for bounded sequences in the ultrapower of a normed
+field along `Filter.hyperfilter ℕ`, with a filter on `ℕ^ℕ` closed under countable intersections,
+compatible with constants, differences, products and norms, in
+Analysis/Nonarchimedean/Saturation/Diagonal.lean (the structure Saturation, constructed as
+ultrapowerDiagonal), from which it derives the spherical completeness of the subfields the
+diagonal preserves (DiagonalStable.sphericallyComplete).
 
 *Needs:* §§1.2, 1.3, 1.5, 3.2 and 5.1; Mathlib `Filter.eventually_lt_of_limsup_lt`.
 
@@ -974,6 +1097,13 @@ the centre-nested sequences with `r_0 > r_1 > r_2 > ⋯`. Prove:
   `B̄(c_(n_k), s_(n_k))` are centre-nested with strictly decreasing radii, and a common point `y` of
   them has `d(y, c_n) ≤ max(d(y, c_(n_k)), d(c_(n_k), c_n)) ≤ s_n` for `n_k ≤ n < n_(k+1)`.
 
+No printed source among the References states the centre-nested conditions or their comparisons.
+OAI26lib takes centre-nested completeness for decreasing radii as its definition of spherical
+completeness and proves that it gives completeness and, in ultrametric spaces, a common point of
+every nonempty family of balls with `d(c_i, c_j) ≤ max(r_i, r_j)`, in
+Analysis/Nonarchimedean/SphericalCompleteness.lean (SphericallyComplete, its instance
+CompleteSpace, SphericallyComplete.exists_dist_le).
+
 *Needs:* Tau Ceti `TauCeti.SphericallyCompleteSpace`, `TauCeti.SphericallyCompleteSpace.of_properSpace`,
 `TauCeti.SphericallyCompleteSpace.completeSpace`, `Isometry.sphericallyCompleteSpace_iff`,
 `TauCeti.SphericallyCompleteSpace.nonempty_iInter_closedBall_of_dist_le_max`; Mathlib
@@ -1011,6 +1141,14 @@ Prove (GLG22, Fact 2.1(b), p. 3, for completeness along countably incomplete ult
 For normed factors, `exists_forall_dist_le_of_dist_le` states the centre-nested completeness of
 (a) and `sphericallyCompleteSpace_of_countablyIncomplete` its spherical completeness.
 
+No printed source among the References states the spherical completeness of (a) or (b). OAI26lib
+proves forms along ultrafilters for seminormed commutative rings with `‖1‖ ≤ 1`, with its
+spherical completeness the centre-nested completeness for decreasing radii of §5.4: (a) given
+`n : I → ℕ` tending to infinity along `U`, (b) for that notion, and completeness for complete
+factors (§1.4), in Analysis/Nonarchimedean/Ultraproduct/Completeness.lean
+(sphericallyComplete_of_tendsto, and the instances SphericallyComplete and CompleteSpace of
+Ultraproduct).
+
 *Needs:* §§1.3, 3.1, 3.5, 5.3 and 5.4; LengthSpacesAndPointedLimitsDictionary §1.7.
 
 **Checks.**
@@ -1047,6 +1185,11 @@ nonzero degree over `lp K ∞ ⧸ nullIdeal K U` has a root, the root form of al
 (Mathlib `IsAlgClosed.exists_root`): Mathlib's class `IsAlgClosed` takes a field structure, which
 the pinned libraries do not put on the quotient ring.
 
+No printed source among the References states this theorem. OAI26lib proves it for normed fields
+that are algebraically closed at every index, along every ultrafilter, by the same Cauchy bound, in
+Analysis/Nonarchimedean/Ultraproduct/AlgebraicClosure.lean (exists_root_boundedSubring,
+isAlgClosed).
+
 *Needs:* §§1.3, 1.5 and 3.4; Mathlib `Polynomial.IsRoot.norm_lt_cauchyBound`,
 `IsAlgClosed.of_exists_root`, `IsAlgClosed.exists_root`.
 
@@ -1069,6 +1212,17 @@ Let `K_i` be normed fields and `K = ∏_U K_i`. Prove:
   if `ρ = 1`, every nonzero element of `K_i` has norm `1` for `U`-most `i`, hence so has every
   nonzero class (§3.1). If `ρ ≠ 1`, a limit `r > 0` of `ρ^(n_i)` forces `n_i` to take finitely many
   values on a member of `U`, hence one value on a member of `U`.
+- (e) For every `U`: if `x` is a family bounded on a member of `U` with `lim_U ‖x_i‖ = r > 0`, then
+  `r = ‖[x]‖` lies in `|K^×|` (§3.1). In particular, if every positive real number is the norm of
+  an element of `K_i` for `U`-most `i`, then `|K^×| = ℝ_{>0}`. Unlike (b), this asks for the norms
+  of one family, not for values near `r` at each index, and needs no countable incompleteness.
+
+OAI26lib proves (c) for the ultrapower of a nontrivially normed algebraically closed field along
+an ultrafilter on `ℕ` finer than the cofinite filter:
+Analysis/Nonarchimedean/Ultraproduct/AlgebraicClosure.lean (allRadii_of_isAlgClosed); and (e)
+along ultrafilters for seminormed commutative rings with `‖1‖ ≤ 1`:
+Analysis/Nonarchimedean/Ultraproduct/Basic.lean (exists_norm_eq, the instance AllRadii of
+Ultraproduct).
 
 *Needs:* §§3.1, 3.4 and 5.1.
 
@@ -1094,7 +1248,8 @@ Prove:
   countably incomplete, then `∏_U K_i` is a spherically complete, algebraically closed valued field
   with value group `ℝ_{>0}`. Route: it is a valued field (§§2.5, 3.4), algebraically closed (§6.1)
   and spherically complete (§5.5); the value group of an algebraically closed nontrivially valued
-  field is divisible and not `{1}`, hence dense, so (§6.2(c)) the value group is `ℝ_{>0}`.
+  field is divisible and not `{1}`, hence dense, so (§6.2(c); HL22, Lemma 3.7(2), pp. 12–13, for
+  the value group) the value group is `ℝ_{>0}`.
 - (b) Every valued field `L` has an isometric field embedding into a spherically complete,
   algebraically closed valued field with value group `ℝ_{>0}`. Route: a trivially valued `L` first
   embeds isometrically in the rational function field `L(t)` with the `t`-adic norm
@@ -1108,6 +1263,13 @@ For normed fields at every index, `ultraproduct_isField_sphericallyComplete` sta
 quotient ring `lp K ∞ ⧸ nullIdeal K U`: it is a field (`IsField`) with multiplicative ultrametric
 norm, every polynomial of nonzero degree over it has a root, it is spherically complete, and every
 positive real number is a norm. `exists_isometry_sphericallyComplete_isAlgClosed` states (b).
+
+OAI26lib proves (b) for nontrivially valued fields, through the ultrapower, along an ultrafilter
+on `ℕ` finer than the cofinite filter, of an algebraic closure of the completion with the spectral
+norm, in Analysis/Nonarchimedean/FieldExtensions.lean (exists_sphericallyComplete_isAlgClosed); and,
+for complete nontrivially valued fields and `Filter.hyperfilter ℕ`, an algebraically closed
+complete valued field containing the given one isometrically, in
+Analysis/Nonarchimedean/Saturation/Ultrapower.lean (exists_metricUltrapower).
 
 *Needs:* §§2.4, 2.5, 3.4, 5.5, 6.1 and 6.2; Mathlib `AlgebraicClosure`, `spectralNorm.normedField`,
 `isNonarchimedean_spectralNorm`, `spectralNorm_extends`, `Filter.hyperfilter`,
@@ -1133,9 +1295,18 @@ Prove:
 - (a) For every `U` and every tuple `ξ` of `K^U` represented by `x`, `‖P(ξ)‖ = lim_U ‖P(x_i)‖` for
   `P ∈ K[X_1, …, X_n]` acting through `Δ` on its coefficients. Hence `Δ : K → K^U` specialises
   polynomial norms, and so does `K → L` for every subfield `L` of `K^U` that contains `Δ(K)`.
+  So does every isometric field embedding `ι : K → L′` for which an isometric field isomorphism
+  `θ` of `L′` onto such a subfield has `θ ∘ ι = Δ`, since `‖(ιP)(ξ)‖ = ‖(ΔP)(θ(ξ))‖`.
 - (b) If `ι` specialises polynomial norms, then every closed condition
   `φ(‖P_1(a)‖, …, ‖P_m(a)‖) ≥ 0`, with `φ : ℝ^m → ℝ` continuous, that holds at every `a ∈ K^n`
   holds at every point of `L^n`.
+
+No printed source among the References states (a) or (b). OAI26lib defines specialisation of
+polynomial norms in Analysis/Nonarchimedean/PotentArc.lean (SpecializesPolynomialNorms), proves
+(a) for metric ultrapowers along `Filter.hyperfilter ℕ`, as an approximation of norms by ring
+maps, in Analysis/Nonarchimedean/Saturation/Ultrapower.lean (HasNormApproximation,
+IsMetricUltrapower.hasNormApproximation), and (b) for bounds on p-monomials in
+Analysis/Nonarchimedean/Saturation/PBasis.lean (HasNormApproximation.monomialBound).
 
 *Needs:* §§2.4, 3.2 and 3.4; Mathlib `MvPolynomial`, `MvPolynomial.eval`.
 
@@ -1181,6 +1352,13 @@ and with the field structure that Mathlib's `IsField.toField` puts on it, keepin
 structure, the classes `[x_j]` form a p-basis whose coordinate terms `λ_e(y)[x]^e` have norm at
 most `a‖y‖`. The upper bounds `‖x_(i,j)‖ ≤ C` hold there because the families are bounded, and
 the lower bound is one positive real number.
+
+No printed source among the References states (a)–(d). OAI26lib proves (b) as a bound on the
+coefficients of a finite p-independent family in a complete normed field, in
+RingTheory/Frobenius/Completion.lean (IsPIndependent.coeff_bound,
+IsPIndependent.exists_pMonomialBound), and (d) for complete normed fields of characteristic `p`
+along `Filter.hyperfilter ℕ`, in Analysis/Nonarchimedean/Saturation/PBasis.lean
+(IsMetricUltrapower.pBasis).
 
 *Needs:* §§1.5, 2.4, 3.1 and 3.4; DerivedDeRhamCohomology §0.23;
 PadicDifferentialEquationsAndRigidCohomology §RD.0.48; Mathlib
@@ -1257,8 +1435,8 @@ It leaves to named roadmaps, by section:
 - *First-order ultraproducts* with Łoś's theorem are Mathlib's
   (`FirstOrder.Language.Ultraproduct.sentence_realize`), and Keisler's `ℵ₁`-saturation is
   SaturationAndQuantifierElimination §0.4. Łoś's theorem and saturation for formulas of continuous
-  logic with quantifiers are not stated here; §3.2 and §5.3 are their quantifier-free forms for norm
-  conditions.
+  logic with quantifiers (BBHU08, Theorem 5.4 and Proposition 7.6; FHS10, Proposition 4.11) are not
+  stated here; §3.2 and §5.3 are their quantifier-free forms for norm conditions.
 - *Complete ultrafilters and measurable cardinals* are MeasurableCardinalsAndUltrapowers §1.1: an
   ultrafilter that is countably complete and not principal exists only on a set of at least
   measurable cardinality. §3.5 uses only countable completeness.
@@ -1276,7 +1454,11 @@ It leaves to named roadmaps, by section:
   ContinuousRankLatticesAndFiltrations §§11.4–11.5, and rescaled ultralimits of Hadamard spaces
   ContinuousRankLatticesAndFiltrationsPartII §6.2: they are other objects.
 - *Spherical completeness* is Tau Ceti's class `TauCeti.SphericallyCompleteSpace` with the theorems
-  it proves; §5.4 adds the centre-nested condition and its comparisons.
+  it proves; §5.4 adds the centre-nested condition and its comparisons. Spherically complete fields
+  are the hypothesis of PadicFunctionalAnalysis §1.3 (orthogonal bases of finite-dimensional
+  spaces), LocallyAnalyticDistributions §0.2 (the nonarchimedean Hahn–Banach theorem) and
+  EnhancedDerivedSheaves §E1.7 (finite freeness of saturated lattices, for
+  `TauCeti.SphericallyCompleteSpace`).
 - *Bounded products and quotient rings in Tau Ceti.* The bounded product `lp B ∞` of normed rings,
   its `c₀` ideal along the cofinite filter with closedness and the `limsup` formula for the
   quotient norm (`lp.c0Ideal`, `lp.isClosed_c0Ideal`, `lp.norm_mk_c0Ideal`), the closedness of the
@@ -1332,10 +1514,14 @@ It leaves to named roadmaps, by section:
   (the operator norm, defined over nontrivially normed fields only),
   `rescale_to_shell_semi_normed` (over a nontrivially normed field, for a vector of nonzero
   seminorm),
-  `Metric.complete_of_convergent_controlled_sequences`, `ProperSpace`, `IsUltrametricDist`,
+  `Metric.complete_of_convergent_controlled_sequences`, `UniformSpace.Completion` (a normed group
+  for a seminormed group) with `UniformSpace.Completion.norm_coe` and
+  `UniformSpace.Completion.denseRange_coe`, `ProperSpace`, `IsUltrametricDist`,
   `isUltrametricDist_iff_forall_norm_natCast_le_one` (normed division rings).
-- Normed rings and algebras: `NonUnitalNormedRing`, `NormedRing`, `NormOneClass`, `NormMulClass`,
-  `IsPowMul`, `IsBoundedSMul`, `NormSMulClass`, `NormedSpace`, `NormedAlgebra`, `NormedStarGroup`,
+- Normed rings and algebras: `NonUnitalNormedRing`, `NormedRing`, `SeminormedCommRing`, `Algebra`,
+  `NormOneClass`, `NormMulClass`, `IsPowMul`, `IsBoundedSMul` (the bound `‖c·x‖ ≤ ‖c‖‖x‖` over a
+  seminormed ring of scalars), `NormSMulClass`, `NormedSpace`, `NormedAlgebra` (over a normed
+  field), `NormedStarGroup`,
   `CStarRing`, `RingSeminorm`, `MulRingSeminorm`, `NormedDivisionRing`, `NormedField`, `CharP`,
   `Units.oneSub`, `NormedRing.inverse_one_sub`, `tsum_geometric_le_of_norm_lt_one` (bound
   `‖1‖ − 1 + (1 − ‖x‖)^(−1)`).
@@ -1374,7 +1560,8 @@ It leaves to named roadmaps, by section:
   (the quotient norm is the `limsup` along the cofinite filter), in
   `TauCeti/Analysis/Normed/Lp/C0Ideal.lean`.
 - Quotient rings: `TwoSidedIdeal.Quotient.mk` (the quotient map of a ring by a two-sided ideal) and
-  `TwoSidedIdeal.Quotient.ring` (the quotient of a unital ring by a two-sided ideal is a ring), in
+  `TwoSidedIdeal.Quotient.ring` (the quotient of a unital ring by a two-sided ideal is a ring) and
+  `TwoSidedIdeal.Quotient.algebra` (over a commutative ring of scalars, an algebra), in
   `TauCeti/RingTheory/TwoSidedIdeal/Quotient.lean`; `TwoSidedIdeal.Quotient.nonUnitalNormedRing`,
   `TwoSidedIdeal.Quotient.normedRing` and `TwoSidedIdeal.Quotient.normedCommRing` (the quotient of
   a seminormed ring, possibly nonunital and noncommutative, by a closed two-sided ideal, with the
@@ -1417,7 +1604,8 @@ It leaves to named roadmaps, by section:
 - [DAW07] M. Daws, *Ultrapowers of Banach algebras and modules*, Glasg. Math. J. 50 (2008), 539–555;
   arXiv:0708.4029v1, §1.1 (pp. 2–3 of the arXiv version).
 - [GLG22] L. C. García-Lirola and G. Grelier, *Lipschitz-free spaces, ultraproducts, and finite
-  representability of metric spaces*, arXiv:2207.06108v2, §2.1 (p. 2) and Fact 2.1 (p. 3).
+  representability of metric spaces*, arXiv:2207.06108v2, §2.1 (p. 2), Fact 2.1 (p. 3) and the
+  proof of Proposition 6.2 (p. 12).
 - [MIH26] T. Mihara, *Almost free non-Archimedean Banach spaces and relation to large cardinals*,
   arXiv:2604.10526v2, Proposition 2.7 (p. 10) and Corollary 2.8 (pp. 10–11).
 - [HL22] M. Hils and S. M. Ludwig, *An approximate AKE principle for metric valued fields*,
@@ -1425,14 +1613,29 @@ It leaves to named roadmaps, by section:
   Lemma 3.7 (pp. 12–13) and Proposition 3.10 (p. 13), numbered as in arXiv v2.
 - [FHS10] I. Farah, B. Hart and D. Sherman, *Model theory of operator algebras II: model theory*,
   arXiv:1004.0741v5, Proposition 4.3 (p. 9), §4.4 and Proposition 4.11 (p. 12).
+- [BBHU08] I. Ben Yaacov, A. Berenstein, C. W. Henson and A. Usvyatsov, *Model theory for metric
+  structures*, in Model Theory with Applications to Algebra and Analysis, London Math. Soc. Lecture
+  Note Ser. 350, Cambridge Univ. Press (2008), 315–427, doi:10.1017/CBO9780511735219.011.
+  Cited by number: Proposition 5.3, Theorem 5.4, Theorem 5.8, Definition 7.5 and Proposition 7.6.
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository
-  `openai/math`, folder `lean/OAI`, commit 25d68c0 (Apache-2.0), machine-written and not refereed;
-  cited for provenance. `Analysis/Nonarchimedean/Ultraproduct/Basic.lean` has the metric
-  ultraproduct of seminormed commutative rings with `‖1‖ ≤ 1` along an ultrafilter, as the
-  separation quotient of the families bounded for `U`-most indices, computation with
-  representatives, and the passage of `‖1‖ = 1`, of the ultrametric inequality, of multiplicative
-  norms and of normed fields. The files `Ultraproduct/Map.lean`, `Ultraproduct/Completeness.lean`,
-  `Ultraproduct/AlgebraicClosure.lean`, `Saturation/Diagonal.lean`, `Saturation/Ultrapower.lean`,
-  `Saturation/PBasis.lean` and `SphericalCompleteness.lean` of the folder
-  `lean/OAI/Analysis/Nonarchimedean` treat induced maps, completeness, algebraic closure, diagonal
-  choice, ultrapowers, p-bases and spherical completeness.
+  `openai/math`, folder `lean/OAI`, commit 25d68c0 (Apache-2.0), machine-written and not refereed.
+  The sections above name, for each statement of which it proves a form, the file and the
+  declarations. `Analysis/Nonarchimedean/Ultraproduct/Basic.lean` has the metric ultraproduct of
+  seminormed commutative rings with `‖1‖ ≤ 1` along an ultrafilter, as the separation quotient of
+  the families bounded for `U`-most indices, computation with representatives, exact norms, and
+  the passage of `‖1‖ ≤ 1`, `‖1‖ = 1`, the ultrametric inequality, multiplicative norms and normed
+  fields (§§1.3, 2.1, 2.5, 3.1, 3.2, 3.4, 6.2). `Analysis/Nonarchimedean/Ultraproduct/Map.lean` has
+  induced contractive ring homomorphisms, the diagonal and units (§§2.3, 2.4, 2.6);
+  `Ultraproduct/Completeness.lean` the diagonal choice, completeness and spherical completeness
+  (§§1.4, 5.1, 5.5); `Ultraproduct/AlgebraicClosure.lean` algebraic closedness and all radii
+  (§§6.1, 6.2); `Analysis/Nonarchimedean/SphericalCompleteness.lean` spherical completeness for
+  decreasing radii (§5.4); `Analysis/Nonarchimedean/FieldExtensions.lean` the spherically complete
+  algebraically closed extension (§6.3); `Analysis/Nonarchimedean/Saturation/Diagonal.lean`,
+  `Saturation/Ultrapower.lean` and `Saturation/PBasis.lean` the diagonal of bounded sequences,
+  metric ultrapowers, norm approximation and p-bases (§§5.3, 6.3, 6.4, 6.5);
+  `Analysis/Nonarchimedean/PotentArc.lean` the specialisation of polynomial norms (§6.4);
+  `RingTheory/Frobenius/Completion.lean` the coefficient bound of p-independent families in
+  complete fields (§6.5); `NumberTheory/RankCircuits/Virtual/Profiles.lean`,
+  `NumberTheory/RankCircuits/Spectrum/Model.lean` and
+  `NumberTheory/EllipticRank/Apex/Hoist/Bool.lean` the limsup seminorm along a filter and the
+  compactness of profiles (§§1.1, 2.5, 4.3).
