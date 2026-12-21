@@ -1,0 +1,5 @@
+{"additions": [
+  {"slug": "two-lattice-sequence", "supplier": "SchemeAndStackFoundations", "layer": "Layer 2: sites and scheme cohomology", "id": "2.26", "title": "The two-lattice sequence"},
+  {"slug": "monomial-bases-rth-powers", "supplier": "SchemeAndStackFoundations", "layer": "Layer 0: schemes and morphisms", "id": "0.32", "title": "Monomial bases over R-th powers"},
+  {"slug": "frames-finite-direct-images", "supplier": "SchemeAndStackFoundations", "layer": "Layer 0: schemes and morphisms", "id": "0.33", "title": "Frames of finite locally free direct images"}
+]}
