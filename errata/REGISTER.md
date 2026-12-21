@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15786 mistakes recorded on the board: 8862 misprints, 4161 errors, 2240 gaps, 523 unparsed bullets.
+15790 mistakes recorded on the board: 8865 misprints, 4162 errors, 2240 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1160,6 +1160,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## AKKV25
 
 - **Error** at Definition 2.8(1), printed p. 7: the source says normalised count variance tending to zero characterises hyperuniformity; it should be use the number-variance scaling appropriate to hyperuniformity; affects a stated result; Uniform density alone forces its printed normalised expression to vanish, as README §4.4 observes. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at d1a237f, 2026-12-21, codex gpt-6-astra).
+- **Error** at Definition 2.8(1), printed p. 7: the source says the displayed averaged squared normalized count error defines hyperuniformity; it should be use a number-variance normalization and appropriate averaging hypotheses; affects a stated result; As the roadmap correctly observes, uniform density alone makes the displayed expression tend to zero. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 93f65cd, 2026-12-21, codex gpt-6-astra).
 
 ## akmw2002
 
@@ -1234,6 +1235,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## AKS
 
 - **Misprint** at Lemma 2, printed p. 2: the source says G[B] has at most six components although the lemma’s graph is H; it should be H[B]; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at 9a66f0d, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at Lemma 2, printed p. 2: the source says G[B] has at most six components although the graph is H; it should be H[B]; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at dca424a, 2026-12-21, codex gpt-6-astra).
 
 ## AKY
 
@@ -9685,6 +9687,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## GLMWY03
 
+- **Misprint** at Lemma 3.1(i), proof, printed p. 14: the source says the sum of the squared pair differences equals the product of pair sums; it should be twice that product; affects the proof; For (−1,2,2,3), the two printed sides are 10 and 5 (line 1567); doubling the latter gives 10. The roadmap does not reproduce this formula. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 93f65cd, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Theorem 3.2(1), printed p. 16: the source says an enclosing circle of negative bend a has radius 1/a; it should be −1/a, equivalently 1/abs(a); affects the proof. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Theorem 3.2(1), printed p.16: the source says an enclosing negative-bend circle has radius 1/a; it should be −1/a; affects the proof. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at becb9dc, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Theorem 3.2(2), printed p. 16: the source says the nonnegative square root is (a+b+c−d)/2 in a decreasing step; it should be (d−a−b−c)/2; affects the proof; For (2,2,3,15), the two written quantities are 4 and −4; the sum decreases by 16. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
@@ -11904,6 +11907,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Theorem 1, proof, printed p. 8: the source says Fact 5(iii) places a vertex's incident edges in one bag; it should be Fact 5(i); affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41167 at 96c7e71, 2026-12-21, codex gpt-6-astra).
 - **Error** at proof of Lemma 7, printed p. 5: the source says a tree in the line graph yields a tree with exactly its vertex-edge set; it should be a connected edge set, from which a spanning tree is taken; affects the proof. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at 9a66f0d, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at proof of Theorem 1, printed p. 8: the source says Fact 5(iii) places a vertex’s incident-edge clique in a bag; it should be Fact 5(i); affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at 9a66f0d, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at proof of Theorem 1, printed p. 8: the source says Fact 5(iii) places an incident-edge clique in a bag; it should be Fact 5(i); affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at dca424a, 2026-12-21, codex gpt-6-astra).
 
 ## JLS2016
 
