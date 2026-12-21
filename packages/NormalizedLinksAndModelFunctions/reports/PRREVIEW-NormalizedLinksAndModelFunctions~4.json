@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-NormalizedLinksAndModelFunctions~4",
+  "head": "10a993b953903aafb9765d882902aace61d410b6",
+  "pr": 4796,
+  "folder": "NormalizedLinksAndModelFunctions",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at scope step 0: compared density headline generality with BFJ08 setting and Proposition 1.15 and BJ conventions and Theorem 2.2; verified publication evidence and pinned library contact. Worker reports all automatic checks passed; no independent build, seeded full sample, adversarial pass or substantive verdict performed.",
+  "text": "c24aa09016c98082"
+ }
+}
