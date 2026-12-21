@@ -254325,10 +254325,26 @@
    "reported": "2026-12-21",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41167#issuecomment-7923366528"
+  },
+  {
+   "kind": "error",
+   "source": "OAI26lib",
+   "locator": "D/SeparatorSpec.lean, module docstring",
+   "says": "the block size K is polynomial in the shrink parameter",
+   "should": "exponential, the construction giving 1025^(32768a)·(8a + 1)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "job": "REV-DESIGN-NoPatchRuleByDiagonalization~2",
+   "board_pr": 41683,
+   "head": "3d77636",
+   "reported": "2026-12-21",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41683#issuecomment-7923571088"
   }
  ],
- "scanned_to": "2026-12-21T19:06:17Z",
- "updated": "2026-12-21T19:11:59Z",
+ "scanned_to": "2026-12-21T19:14:10Z",
+ "updated": "2026-12-21T19:24:03Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
