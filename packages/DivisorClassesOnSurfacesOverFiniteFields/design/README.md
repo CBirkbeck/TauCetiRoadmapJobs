@@ -18,7 +18,8 @@ headline theorems are these.
   field `K` finitely generated over `𝔽_p` and every `ℓ ≠ p`, `Pic(X) ⊗ ℚ_ℓ` maps onto the Galois
   invariants of `H²(X_{K^sep}, ℚ_ℓ(1))`, one-dimensional cycles span the invariants in degree
   `2 dim X − 2`, and over a finite field `Pic(X) ⊗ ℤ_ℓ` maps onto the invariants with `ℤ_ℓ`
-  coefficients.
+  coefficients and Frobenius acts semisimply on the generalized eigenspaces of `H²(X_k̄, ℚ_ℓ(1))` for
+  roots of unity.
 - *One surface.* If a smooth projective surface `Y` over `𝔽_q` satisfies the divisor statement at one
   `ℓ ≠ p`, then its Brauer group is finite, the pole of `ζ(Y, s)` at `s = 1` has order the Picard
   number of `Y`, and, when `Y` is geometrically connected, the Artin–Tate formula holds.
@@ -44,7 +45,8 @@ to integral divisor Tate over finite fields. EtaleCohomologyFoundations supplies
 adic cohomology and Galois actions. WeilConjectures and DeligneWeightsAndPurity supply the zeta factors,
 purity and hard Lefschetz. NeronModelsAndSemistableAbelianVarieties, ArithmeticGaloisRepresentations
 and HeightsRationalPointsAndObstructions supply Néron models, local Euler factors and function-field
-heights. ArithmeticTensorPrices supplies the geometric prices, which give the planar input.
+heights. ArithmeticTensorPrices supplies the geometric prices, which give the planar input, and
+ArithmeticTensorPricesPartII the dual-test prices in which the formal library's form of it is stated.
 
 Layer 1 fixes the Kummer classes and the divisor predicates and proves the case of dimension at most
 one. Layer 2 derives finiteness of the Brauer group, the pole order and the Artin–Tate formula from
@@ -517,20 +519,37 @@ Prove, for every prime `p`, given SurfaceTate(p):
   codimension one (MotivesAndAlgebraicCycles §7.2) at every `ℓ ≠ p`, and (b) of §3.2 holds for every
   smooth variety over such a field;
 - (b) over a finite field of characteristic `p`, `(C_ℤ)(X, ℓ)` holds for every smooth projective `X` and
-  every `ℓ ≠ p`.
+  every `ℓ ≠ p`;
+- (c) over a finite field `k` of characteristic `p`, for every smooth projective `X` over `k`, every
+  `ℓ ≠ p` and every root of unity `ζ`, Frob acts semisimply on the generalized eigenspace of `HQ(X)` for
+  `ζ`, and that eigenspace lies in the `ℚ_ℓ`-span of the classes of line bundles on `X_(k_n)`, where
+  `k_n` is the extension of `k` of degree the order `n` of `ζ`.
 
-Locators: OAI26TCD, Main Theorem, p. 1, and Corollary 14.1, pp. 74–75; GEI21, Corollary 5.4,
-(1) ⇔ (2), pp. 21–22, for the equivalence of (a) over finite fields with SurfaceTate(p).
+Locators: OAI26TCD, Main Theorem, p. 1, and Corollary 14.1, pp. 74–75 (for (c), its statement on p. 74
+and the end of its proof, p. 75); GEI21, Corollary 5.4, (1) ⇔ (2), pp. 21–22, for the equivalence of (a)
+over finite fields with SurfaceTate(p).
 
-Route: (a) is §3.1 for each finite field, then §3.2. (b) is (a) with §1.2 (c).
+Route: (a) is §3.1 for each finite field, then §3.2. (b) is (a) with §1.2 (c). (c): `HQ(X_(k_n)) = HQ(X)`
+with Frobenius `F^n`, where `F` is Frob over `k`, and `(C_ℚ)(X_(k_n), ℓ)` holds by (a) over the finite
+field `k_n` and §1.2 (a). So §2.1 (b) over `k_n` makes the generalized eigenspace `W` of `F^n` for `1`
+equal to the `F^n`-fixed space, spanned by classes of line bundles on `X_(k_n)`, and `F^n = 1` on `W`.
+The generalized eigenspace of `F` for `ζ` lies in `W`, since `T^n − 1` is divisible by `T − ζ`; `F`
+preserves `W` and satisfies there `T^n − 1`, whose roots are distinct in characteristic zero, so `F` is
+semisimple on `W` and on every `F`-stable subspace of it.
 
-*Needs:* §§1.2, 3.1 and 3.2.
+*Needs:* §§1.2, 2.1, 3.1 and 3.2.
 
 **Checks.**
 
 - Over a finite field, the surfaces case of (a) is SurfaceTate(p) itself, so (a) over finite fields is
   equivalent to SurfaceTate(p).
 - For an Enriques surface at `ℓ = 2`, (b) includes the torsion class of `ω_X` (§1.2, Checks).
+- *Other roots of unity.* Let `X ⊂ ℙ³` be a smooth quadric surface over `𝔽_q` whose two rulings are
+  swapped by Frobenius (it exists over every `𝔽_q`: the restriction of scalars of `ℙ¹` from `𝔽_(q²)`).
+  On `HQ(X) = ℚ_ℓ²`, with the ruling classes as basis, `F = [[0, 1], [1, 0]]`, with eigenvalues `1` and
+  `−1` and eigenvectors `(1, 1)` and `(1, −1)`, and `F² = 1`. So (c) at `ζ = −1` is not the statement of
+  §2.1 (b) at the eigenvalue `1`. The `−1`-eigenvector is the class of a line bundle on `X_(𝔽_(q²))` but
+  not in `ℚ_ℓ·cl_X(Pic X) = ℚ_ℓ·(1, 1)`, so the span in (c) cannot be taken over `k` itself.
 
 ### 3.4 One-cycles
 
@@ -665,7 +684,7 @@ divisor of a Jacobian of genus `3`, an ample divisor in no pencil.
 DeligneWeightsAndPurity §9.12, EtaleCohomologyFoundations §F.7, CrystallineCohomology §CR.3.5,
 PadicDifferentialEquationsAndRigidCohomology §RD.7.7 and MotivesAndAlgebraicCycles §2.9. §3.2 uses §1.2,
 MotivesAndAlgebraicCycles §7.2, SchemeAndStackFoundations §4.19, EtaleCohomologyFoundations §§F.0.4 and
-F.6 and DeligneWeightsAndPurity §§7.12, 8.3 and 9.6. §3.3 uses §§1.2, 3.1 and 3.2. §3.4 uses §3.3,
+F.6 and DeligneWeightsAndPurity §§7.12, 8.3 and 9.6. §3.3 uses §§1.2, 2.1, 3.1 and 3.2. §3.4 uses §3.3,
 DeligneWeightsAndPurity §9.6, EtaleCohomologyFoundations §F.0.4 and MotivesAndAlgebraicCycles §2.7. §3.5
 uses MotivesAndAlgebraicCycles §2.9, CrystallineCohomology §§CR.3.2, CR.3.3 and CR.3.4,
 EtaleCohomologyFoundations §F.7 and SchemeAndStackFoundations §§0.12, 0.14, 0.15, 3.5, 4.13, 4.19, 5.1
@@ -881,12 +900,17 @@ abelian varieties in Jacobians); AbelianSchemesAndArithmeticModuli §§A6.3 and 
 
 ### 5.3 The theorem of Kato and Trihan
 
-Let `A` be an abelian variety over a global function field `K`, `U ⊆ B` a dense open subscheme over which
-`A` has good reduction, and `L(U, A, s) = ∏_(v∈U) P_v(q_v^(−s))^(−1)` the product of the Euler factors of
-§4.3 over `U`. For each place `v` put on `K_v` the Haar measure giving its ring of integers measure `1`,
-transport it by a nonzero invariant top form `ω` of `A` to `Lie(A)(K_v)` and to `A(K_v)`, and let
-`vol(∏_(v∉U) A(K_v))` be the product of the measures of the `A(K_v)`, `v ∉ U`, divided by the measure of
-`Lie(𝒜)(𝔸_K)/Lie(𝒜)(K)`; it does not depend on `ω`. Prove:
+Let `A` be an abelian variety of dimension `g` over a global function field `K`, `ω` a nonzero invariant
+top form of `A`, and `U ⊆ B` a dense open subscheme over which `A` has good reduction and `ω` extends to a
+generator of the line bundle `det ω_𝒜 = ∧^g ω_𝒜`, with `ω_𝒜` as in §4.5, the dual of `det Lie 𝒜` (GS20,
+§2). Every `ω` generates it over some dense open, so `U` can always be shrunk to such a one. Let
+`L(U, A, s) = ∏_(v∈U) P_v(q_v^(−s))^(−1)` be the product of the Euler factors of §4.3 over `U`. For each
+place `v` put on `K_v` the Haar measure giving its ring of integers measure `1`, transport it by `ω` to
+`Lie(A)(K_v)` and to `A(K_v)`, and let `vol(∏_(v∉U) A(K_v))` be the product of the measures of the
+`A(K_v)`, `v ∉ U`, divided by the measure of `Lie(𝒜)(𝔸_K)/Lie(𝒜)(K)`. It does not depend on `ω` among the
+forms that generate `det ω_𝒜` over the same `U`: two of them differ by a unit `f` of `O(U)`, which
+multiplies the measure at `v` by `|f|_v`, and `∏_(v∉U) |f|_v = ∏_v |f|_v = 1` by the product formula.
+Prove, for every such pair `(U, ω)`:
 
 - (a) if for some prime `ℓ`, `ℓ = p` allowed, the `ℓ`-primary part of `Ш(A/K)` is finite, then `Ш(A/K)`
   is finite, `ord_(s=1) L(U, A, s) = r` and `lim_(s→1) L(U, A, s)/(s − 1)^r` equals
@@ -894,10 +918,10 @@ transport it by a nonzero invariant top form `ω` of `A` to `Lie(A)(K_v)` and to
   theorem of Chapter I, p. 541, in the normalization of GS20, Conjecture 2.2, and the end of GS20, §1;
   stated in the form "one primary part finite implies BSD" in OAI26TCD, §1.1, p. 2, and §13.2, p. 63).
   Kato and Trihan define `Ш` with fppf cohomology, which for `A` agrees with the group of §4.2;
-- (b) for every `A` and `U` as above,
+- (b) for every `A` and `(U, ω)` as above,
   `vol(∏_(v∉U) A(K_v)) = ∏_v c_v · q^χ(B, Lie 𝒜) · ∏_(v∉U) P_v(q_v^(−1))`, and `L(A, s)/L(U, A, s)` tends
-  to `∏_(v∉U) P_v(q_v^(−1))^(−1) ≠ 0` as `s → 1`; hence the order and the formula of (a) for one `U` are
-  equivalent to those of BSD(A) (GS20, Propositions 3.2, 4.1–4.3 and 4.4).
+  to `∏_(v∉U) P_v(q_v^(−1))^(−1) ≠ 0` as `s → 1`; hence the order and the formula of (a) for one pair
+  `(U, ω)` are equivalent to those of BSD(A) (GS20, Propositions 3.2, 4.1–4.3 and 4.4).
 
 So if one primary part of `Ш(A/K)` is finite, BSD(A) holds.
 
@@ -906,13 +930,15 @@ KT03, 1.3.1, 1.4.1 and 1.8.1); its proof extends the theorem of Schneider recall
 primes. (b) follows GS20, §§3–4. The measure of `Lie(𝒜)(𝔸_K)/Lie(𝒜)(K)` is `q^(−χ(B, Lie 𝒜))` times that
 of `Lie(𝒜)(𝒪_𝔸)`, by the adelic description of `H⁰` and `H¹` of `Lie 𝒜` on `B` (SchemeAndStackFoundations
 §§2.6 and 3.3). At each place `v`, `𝒜(𝒪_v) → 𝒜(κ(v))` is onto with kernel of measure `q_v^(−g)` times
-that of `Lie(𝒜)(𝒪_v)`; `#𝒜(κ(v)) = c_v · #𝒜⁰(κ(v))` by Lang's theorem for the identity component
+that of `Lie(𝒜)(𝒪_v)`, and that measure is `1` at every `v ∈ U`, where `ω` generates `det ω_𝒜`, so the
+product over `v ∉ U` of the measures of the `Lie(𝒜)(𝒪_v)` is that of `Lie(𝒜)(𝒪_𝔸)` (GS20, Proposition
+4.2); `#𝒜(κ(v)) = c_v · #𝒜⁰(κ(v))` by Lang's theorem for the identity component
 (ReductiveGroupsPartII §RG2.3.7; NeronModelsAndSemistableAbelianVarieties §2.2); and
 `#𝒜⁰(κ(v)) = q_v^g · P_v(q_v^(−1))`, because the inertia invariants of the Tate module of `A` are the
 Tate module of the identity fibre, whose Chevalley decomposition
 (NeronModelsAndSemistableAbelianVarieties §2.3) splits the count into a torus factor, a unipotent factor
-equal to `q_v^(dim U)` and an abelian-variety factor (GS20, Proposition 4.1). The Haar measures are
-Mathlib's `MeasureTheory.Measure.addHaarMeasure`.
+equal to `q_v` to the power of its dimension and an abelian-variety factor (GS20, Proposition 4.1). The
+Haar measures are Mathlib's `MeasureTheory.Measure.addHaarMeasure`.
 
 *Needs:* §§4.2–4.5; NeronModelsAndSemistableAbelianVarieties §§1.11, 2.2 and 2.3; ReductiveGroupsPartII
 §RG2.3.7; SchemeAndStackFoundations §§2.6 and 3.3; Mathlib `MeasureTheory.Measure.addHaarMeasure`.
@@ -923,6 +949,12 @@ Mathlib's `MeasureTheory.Measure.addHaarMeasure`.
   `Lie(𝒜)(𝔸_K)/Lie(𝒜)(K)`; with `ω` the invariant differential of `E₀`, which generates `ω_𝒜` everywhere,
   that measure is `q^(−χ)` with `χ = χ(ℙ¹, O) = 1`: `vol = q`, and (b) reads `q = 1 · q^1 · 1`. Then (a)
   gives `L(A, 1) = #Ш · q/N₀²`, which is the computation of §4.5.
+- *Non-example.* Keep `A = E₀ ⊗ 𝔽_q(t)` and take `U = 𝔸¹ = ℙ¹ ∖ {∞}`. With the invariant differential
+  `ω₀` of `E₀`, `A(K_∞)` has measure `N₀ · q^(−1)`, so `vol = (N₀/q)/q^(−1) = N₀`, and (b) reads
+  `N₀ = 1 · q · (N₀/q)`, with `P_∞(q^(−1)) = N₀/q`. The form `tω₀` vanishes at `t = 0 ∈ U` and is
+  excluded: it multiplies the measure at `∞` by `|t|_∞ = q` and the adelic measure by `∏_v |t|_v = 1`,
+  giving `vol = qN₀`; for `q = 2` and trace `1`, `4` against the right side `2`. Over `U = 𝔾_m` both `ω₀`
+  and `tω₀` generate, `|t|_0 · |t|_∞ = 1`, and both give `vol = N₀²/q = q · (N₀/q)²`.
 
 ### 5.4 The Birch–Swinnerton-Dyer formula
 
@@ -1018,6 +1050,32 @@ of `s ⊗ (f_*x)^⊗m`, and every `ε > 0`, there is a finite set `A` of packets
 `z^⊗n` lies in the `K`-span of at most `2^(εn)` tables with the same presentation, each the table of a
 product `w₁ ⊗ ⋯ ⊗ w_r` with `(l_i, w_i) ∈ A` and `l₁ + ⋯ + l_r = n`.
 
+These are the objects, words, dual tests and asymptotic order of the dual-test prices of
+ArithmeticTensorPricesPartII §8.4, on the set of sites `ℝ²` over `K`, written out for a field `K` that is
+not a number field: a packet `(l, w)` for `U` is one of the pairs of a length and a restriction of a
+product of that many members of `U` there, a product `w₁ ⊗ ⋯ ⊗ w_r` with `l₁ + ⋯ + l_r = n` a word of
+length `n`, and since every element of such a `K` is short at every precision, the precision of that
+section plays no part. Prove, for a field `K` that is not a number
+field, in particular for every field of characteristic `p`:
+
+- (i) for a tensor `t` and a finite set `Q` of tensors, all with index set `X`, every vector `f` on `X`
+  with `Σ_x f(x)·w(x) = 0` for all `w ∈ Q` has `Σ_x f(x)·t(x) = 0` iff `t` lies in the `K`-span of `Q`; so
+  `t` is dual-tested by a set `A` at any precision and entropy `b` iff it lies in the `K`-span of at most
+  `2^b` objects of `A` in its placement;
+- (ii) a finite set `V` of placed tensors on `ℝ²` covers `x` iff `{x}` is asymptotically below `V` in the
+  sense of ArithmeticTensorPricesPartII §8.4;
+- (iii) the real functions `π` on placed tensors over `K` on `ℝ²` with `π(0) = 0`, `π ≥ 0`,
+  `π(x ⊗ y) = π(x) + π(y)` for nonzero `x` and `y`, `π(y) ≤ π(x)` whenever `y` is a restriction of `x`,
+  and `π(x) ≤ π(y)` for some `y ∈ V` whenever a finite `V` with a nonzero member covers `x`, are exactly
+  the dual-test prices on `ℝ²` over `K` of ArithmeticTensorPricesPartII §8.4.
+
+Route. (i) In the finite-dimensional space `K^X` a vector lies in a subspace iff every linear functional
+vanishing on the subspace vanishes on it. (ii) For `m ≥ 1` the two definitions have the same quantifiers,
+read through (i). The case `m = 0` of covering holds for every `V`: if `z` is a restriction of `s`, the
+single packet `(1, z)` makes `z^⊗n` one word of length `n`, and `1 ≤ 2^(εn)`. (iii) The first four laws
+are those of a dual-test price, and the covering law is its transaction law through (ii), a live set
+being one with a nonzero member.
+
 The statement `(P_L)` says: for every prime `p` and every field `K` of characteristic `p` (in `Type`) there
 is a real function `π` on the placed tensors over `K` on `ℝ²` with `π(0) = 0`, `π ≥ 0`,
 `π(x ⊗ y) = π(x) + π(y)` for nonzero `x` and `y`, `π(y) ≤ π(x)` whenever `y` is a restriction of `x`,
@@ -1026,21 +1084,26 @@ is a real function `π` on the placed tensors over `K` on `ℝ²` with `π(0) = 
 at `a` when `a = b` (OAI26lib, FunctionFieldBSD/SpectralPrices/Spec.lean, class `Prices.Existence`, with
 the laws of `IsPrice` in Schanuel/TensorPrice/Basic.lean). The library's text tests the span by linear
 functionals under a size condition that is empty unless `K` is a number field, so over a field of
-characteristic `p` it is the span condition above.
+characteristic `p` it is the span condition above. By (iii), `(P_L)` says that over every field of
+characteristic `p` some dual-test price on `ℝ²` has the Euclidean distance as its wire pseudometric.
 
-`(P_L)` is a named input: no statement here asserts it. It is not the existence of a geometric price
-(ArithmeticTensorPrices §8.5): it concerns every field of characteristic `p`, where a geometric price
-concerns `𝔽̄_p`, and its laws are another list, a covering law where a geometric price has additivity
-under `⊕` at the widths `V₁`, and no homogeneity. Whether a geometric price gives `(P_L)`, or `(P_L)`
-gives `(P′)_p`, is not settled here. OAI26lib supplies `(P_L)` by a term of its own
-(FunctionFieldBSD/SpectralPrices/Existence.lean), and its form of the rank-test exclusion of Layer 7
-takes `(P_L)`, not `(P′)_p` (FunctionFieldBSD/Assembly/TateSurface.lean). §10.7 (b) and §10.8 take
-`(P_L)` as a hypothesis.
+`(P_L)` is a named input: no statement here asserts it. ArithmeticTensorPricesPartII §8.4 (d) constructs such
+a price over every field of characteristic `0` only, and nothing here infers `(P_L)` from it. It is not the
+existence of a geometric price (ArithmeticTensorPrices §8.5): it concerns every field of characteristic `p`,
+where a geometric price concerns `𝔽̄_p`, and its laws are another list, a covering law where a geometric price
+has additivity under `⊕` at the widths `V₁`, and no homogeneity. Whether a geometric price gives `(P_L)`, or
+`(P_L)` gives `(P′)_p`, is not settled here. OAI26lib supplies `(P_L)` by a term of its own
+(FunctionFieldBSD/SpectralPrices/Existence.lean), and its form of the rank-test exclusion of Layer 7 takes
+`(P_L)`, not `(P′)_p` (FunctionFieldBSD/Assembly/TateSurface.lean). §10.7 (b) and §10.8 take `(P_L)` as a
+hypothesis.
 
-*Needs:* SpectralPointsOfPlacedTensors §§1.1, 1.2 and 1.3.
+*Needs:* SpectralPointsOfPlacedTensors §§1.1, 1.2 and 1.3; ArithmeticTensorPricesPartII §8.4.
 
 **Checks.**
 
+- *Dual tests are spans.* Over `𝔽₂`, with `X = {1, 2}` and `Q = {e₁}`, the vectors `f` annihilating `Q`
+  are those with `f(1) = 0`. Each pairs `0` with `e₁`, while `f = e₂*` pairs `1` with `e₂`; so `e₁` passes
+  and `e₂` fails the dual test by `Q`, as `e₁ ∈ 𝔽₂·e₁` and `e₂ ∉ 𝔽₂·e₁`.
 - The wire law at `a = b` follows from the other laws: `w_aa`, a nonzero vector at `a`, and the unit `1`
   are restrictions of each other, and `π(1) = π(1 ⊗ 1) = 2π(1)` gives `π(1) = 0`.
 - `π = 0` satisfies every law except the wire law at `a ≠ b`, so the wire law carries the content; by
@@ -1054,7 +1117,7 @@ Two points, three points and the unit square in `ℝ²`.
 
 §6.1 uses AsymptoticSpectra §§1.2 and 3.1 and Tau Ceti's coordinate tensors and asymptotic spectrum.
 §6.2 uses §6.1 and ArithmeticTensorPrices §§8.5, 9.2 and 9.3. §6.3 uses SpectralPointsOfPlacedTensors
-§§1.1, 1.2 and 1.3.
+§§1.1, 1.2 and 1.3 and ArithmeticTensorPricesPartII §8.4.
 
 ## Layer 7: Rank tests and simultaneous approximation
 
@@ -1294,12 +1357,27 @@ values one universe up, and `Hⁱ` is Mathlib's `CategoryTheory.Sheaf.H`. Define
   `cl L − cl M`, and some line with the pulled-back atlas has the pulled-back class;
 - an *inverse-image package* for `f : X → Y`: an additive exact left adjoint of the push-forward, with
   generator-preserving isomorphisms on constant sheaves; it induces pullback on `Hⁱ`;
-- an *adic package* of degree `i` at `ℓ`: sheaves `F_n(X)` with transition maps, inverse-image packages and
-  coefficient maps, a `ℤ_ℓ`-module `HZ_P(X)` that is the plain inverse limit of the `Hⁱ(X, F_n(X))`, and
-  `ℤ_ℓ`-linear pullbacks `pullZ`; `HQ_P = ℚ_ℓ ⊗ HZ_P` and `pullQ = ℚ_ℓ ⊗ pullZ`;
-- a *Kummer package* for a Picard package at `ℓ`: an adic package of degree two with `F_n(X)` the kernel of
-  `ℓⁿ` on `𝔾_m`, Kummer exactness where `ℓ` is a unit, an additive bijection `Pic_P X ≅ H¹(X, 𝔾_m)` through
-  extension classes, and `c₁ : Pic_P X → HZ_P(X)` through the connecting maps;
+- an *adic package* of degree `i` at `ℓ`: sheaves `F_n(X)` with transition maps `F_(n+1)(X) → F_n(X)`;
+  for every `f : X → Y` an inverse-image package `f^*` and coefficient maps `f^*F_n(Y) → F_n(X)`; a
+  `ℤ_ℓ`-module `HZ_P(X)` with additive projections `proj_n : HZ_P(X) → Hⁱ(X, F_n(X))` such that
+  `proj_n(a·x)` is `proj_n(x)` multiplied by the residue of `a` in `ℤ/ℓⁿ`, the transition map carries
+  `proj_(n+1)(x)` to `proj_n(x)`, and every compatible sequence of classes is `(proj_n(x))_n` for exactly
+  one `x` (the plain inverse limit); and `ℤ_ℓ`-linear pullbacks `pullZ(f) : HZ_P(Y) → HZ_P(X)` with
+  `proj_n(pullZ(f)(x))` the pullback of `proj_n(x)` through `f^*` and the coefficient map at level `n`, for
+  every `n`. `HQ_P = ℚ_ℓ ⊗ HZ_P` and `pullQ = ℚ_ℓ ⊗ pullZ`;
+- a *Kummer package* for a Picard package `P` at `ℓ`: an adic package of degree two with a sheaf `𝔾_m(X)`
+  whose sections over each étale `U → X` are identified with the units of `U`, compatibly with restriction,
+  and monomorphisms `F_n(X) → 𝔾_m(X)` onto the kernel of the `ℓⁿ`-th power, such that
+  `0 → F_n(X) → 𝔾_m(X) → 𝔾_m(X) → 0`, the last map the `ℓⁿ`-th power, is exact where `ℓ` is a unit on
+  `X`; the transition map followed by the inclusion is the `ℓ`-th power of the inclusion one level up
+  (`ℓ` times it, written additively);
+  the coefficient maps are pullback of units: a section of `F_n(Y)` over `U`, carried to `X` by the
+  coefficient map and included in `𝔾_m(X)`, is its unit pulled back along `U ×_Y X → U`; an additive
+  bijection `Pic_P X ≅ H¹(X, 𝔾_m(X))` sending the class of a line with units `g_ij` to the class of an
+  extension `0 → 𝔾_m(X) → E → ℤ → 0` that has lifts of `1` on the charts of the line whose differences on
+  the overlaps are the `g_ij`; and, where `ℓ` is a unit on `X`, an additive `c₁ : Pic_P X → HZ_P(X)` whose
+  `n`-th projection is the Yoneda product of that class in `H¹(X, 𝔾_m(X))` with the extension class of the
+  `ℓⁿ`-th power sequence;
 - for `X` smooth over a field `k` with `ℓ ≠ 0` in `k` and an algebraic closure `Ω`, the cycle maps
   `cycleZ : ℤ_ℓ ⊗ Pic_P X → HZ_P(X_Ω)` and `cycleQ`, and the action of `Frob_X` by `pullZ`, `pullQ`.
 
@@ -1309,6 +1387,14 @@ values one universe up, and `Hⁱ` is Mathlib's `CategoryTheory.Sheaf.H`. Define
 
 - `F₀(X) = 0`, the kernel of `ℓ⁰ = 1`.
 - For `X` empty both sides of the divisor headline are zero.
+- *The pullback is pinned by the projections.* On `HZ_P(ℙ¹_k̄) = ℤ_ℓ` of a Kummer package the identity and
+  the zero map are both `ℤ_ℓ`-linear, sending `1` to `1` and to `0`. For `f` the identity, the coefficient
+  maps of a Kummer package are the identity (pullback of units along the identity, and the inclusions are
+  monomorphisms), so `proj_n(pullZ(id)(x)) = proj_n(x)` for every `n`, and the limit law gives
+  `pullZ(id) = id`: the zero map is excluded.
+- *Unit pullback.* For `ℓ ≠ char k` a primitive `ℓ²`-th root of unity `ζ ∈ k̄` is a section of `F_2` over
+  `Spec k̄`. Along the identity the coefficient map carries it to `ζ`, not to `1`; the trivial coefficient
+  map, also additive, is excluded by the law of unit pullback.
 
 ### 10.2 Uniqueness and existence of the packages
 
@@ -1325,6 +1411,15 @@ Prove:
   universe comparison SchemeAndStackFoundations §2.26, which this roadmap adds at the end of that
   roadmap's Layer 2 (Exact supplier contracts), their `HZ_P`, `cycleQ` and Frobenius are `HZ`, `cl` and
   Frob of §1.1.
+
+Route for (a): a Picard package is fixed by its class map, which is onto, and the coboundary criterion; an
+inverse-image package is a left adjoint of the push-forward, unique up to unique isomorphism, with its
+isomorphisms on constant sheaves fixed by the generators. In a Kummer package `F_n(X)` is the kernel of
+`ℓⁿ` on `𝔾_m(X)` through a monomorphism, so the transition law and the law of unit pullback fix the
+transition and coefficient maps; the projection, compatibility and limit laws make `HZ_P(X)` the inverse
+limit of the `H²(X, F_n(X))`, and the projection equations fix `pullZ` from the finite levels. The
+extension law fixes the bijection with `H¹(X, 𝔾_m(X))` on classes of lines, and the projections of `c₁`
+fix `c₁`.
 
 *Needs:* §§1.1 and 10.1; EtaleCohomologyFoundations §0.9; SchemeAndStackFoundations §2.1;
 SchemeAndStackFoundations Layer 2 (its section on universe invariance of sheaf cohomology).
@@ -1700,7 +1795,10 @@ It leaves to other roadmaps, by section:
 - geometric prices: ArithmeticTensorPrices §§8.5, 9.2 and 9.3; spectral points: AsymptoticSpectra §§1.2
   and 3.1. SpectralPointsOfPlacedTensors defines spectral points on a party set and the wires `E_ab(q)`
   in the same way; this roadmap uses those definitions through the two roadmaps, and its grouping of
-  legs, wires and placed tensors (§§1.1–1.3) for `(P_L)`;
+  legs, wires and placed tensors (§§1.1–1.3) for `(P_L)`; dual-test prices, their objects, dual tests,
+  asymptotic order and laws, over every field and set of sites: ArithmeticTensorPricesPartII §8.4, of
+  which §6.3 states the case of a field of characteristic `p` on `ℝ²`, and `(P_L)` the existence there of one
+  with Euclidean wire pseudometric;
 - the blow-up of an ideal sheaf: Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`, projective
   over a projective base by StableReduction §4.1;
 - gerbes and root stacks: AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and SchemeAndStackFoundations
@@ -1923,6 +2021,13 @@ their products and restriction), for the placed tensors of `(P_L)` (§6.3).
 §8.5 (geometric prices), §9.2 (b) (labels and wires), §9.3 (b)–(c) (prices for the trivial absolute value
 are scaled logarithms of spectral points, with wire pseudometric the Euclidean distance and shared-bit
 price `V₁`).
+
+### From TauCetiRoadmap.ArithmeticTensorPricesPartII
+
+§8.4 (dual-test prices over a field on a set of sites: placed tensors as objects, words, dual tests,
+asymptotic spanning, the asymptotic order and the laws of a dual-test price, with its wire pseudometric),
+for the form of `(P_L)` in §6.3, over fields that are not number fields. Its part (d), an existence
+statement in characteristic `0`, is not used.
 
 ### From TauCetiRoadmap.AsymptoticSpectra
 

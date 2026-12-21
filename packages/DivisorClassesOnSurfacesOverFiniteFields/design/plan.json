@@ -425,17 +425,18 @@
      "id": "3.3",
      "kind": "theorem",
      "name": "tateDivisor_charP_of_surfaceTate",
-     "statement": "Given SurfaceTate(p): (a) Tate in codimension one (MotivesAndAlgebraicCycles §7.2) at every l != p for every smooth projective variety over every field finitely generated over F_p, and the open-variety form of 3.2 (b); (b) over a finite field, (C_Z)(X,l) for every smooth projective X.",
+     "statement": "Given SurfaceTate(p): (a) Tate in codimension one (MotivesAndAlgebraicCycles §7.2) at every l != p for every smooth projective variety over every field finitely generated over F_p, and the open-variety form of 3.2 (b); (b) over a finite field, (C_Z)(X,l) for every smooth projective X; (c) over a finite field k, for every smooth projective X, every l != p and every root of unity zeta of order n, Frob acts semisimply on the generalized eigenspace of HQ(X) for zeta, which lies in the Q_l-span of the classes of line bundles on X over the degree-n extension k_n of k.",
      "hypotheses": [
       "p prime",
       "SurfaceTate(p)"
      ],
      "locator": {
       "source": "OAI26TCD",
-      "where": "Main Theorem, p. 1; Corollary 14.1, pp. 74-75; GEI21 Corollary 5.4, (1)<=>(2)"
+      "where": "Main Theorem, p. 1; Corollary 14.1, pp. 74-75 (for (c) its statement, p. 74, and the end of its proof, p. 75); GEI21 Corollary 5.4, (1)<=>(2)"
      },
      "prerequisites": [
       "target:1.2",
+      "target:2.1",
       "target:3.1",
       "target:3.2"
      ],
@@ -450,6 +451,11 @@
        "name": "enriques",
        "kind": "computation",
        "statement": "(b) contains the torsion class of omega_X of an Enriques surface at l = 2"
+      },
+      {
+       "name": "nonsplitQuadric",
+       "kind": "computation",
+       "statement": "a smooth quadric surface over F_q whose rulings Frobenius swaps: F = [[0,1],[1,0]] on HQ = Q_l^2, eigenvalues 1 and -1 with eigenvectors (1,1) and (1,-1), F^2 = 1; (c) at zeta = -1 is not the eigenvalue-1 clause of 2.1 (b), and (1,-1) is a class over F_{q^2} but not in Q_l cl(Pic X) = Q_l (1,1)"
       }
      ]
     },
@@ -817,16 +823,17 @@
      "id": "5.3",
      "kind": "theorem",
      "name": "katoTrihan",
-     "statement": "(a) If for some prime l, l = p allowed, the l-primary part of Sha(A/K) is finite, then Sha is finite, ord_{s=1} L(U,A,s) = r and lim L(U,A,s)/(s-1)^r = #Sha Reg vol(prod_{v not in U} A(K_v)) / (#A(K)_tors #A^vee(K)_tors) (Kato-Trihan, in the normalization of GS20). (b) vol(prod_{v not in U} A(K_v)) = prod_v c_v q^chi(B, Lie A) prod_{v not in U} P_v(q_v^{-1}) and L(A,s)/L(U,A,s) -> prod_{v not in U} P_v(q_v^{-1})^{-1}, so (a) for one U is equivalent to BSD(A); hence one finite primary part of Sha gives BSD(A).",
+     "statement": "For a nonzero invariant top form omega of A and a dense open U of B over which A has good reduction and omega generates det omega_A = wedge^g omega_A (shrinking U when necessary; vol does not depend on omega among the forms that generate over the same U, by the product formula): (a) if for some prime l, l = p allowed, the l-primary part of Sha(A/K) is finite, then Sha is finite, ord_{s=1} L(U,A,s) = r and lim L(U,A,s)/(s-1)^r = #Sha Reg vol(prod_{v not in U} A(K_v)) / (#A(K)_tors #A^vee(K)_tors) (Kato-Trihan, in the normalization of GS20). (b) vol(prod_{v not in U} A(K_v)) = prod_v c_v q^chi(B, Lie A) prod_{v not in U} P_v(q_v^{-1}) and L(A,s)/L(U,A,s) -> prod_{v not in U} P_v(q_v^{-1})^{-1}, so (a) for one pair (U, omega) is equivalent to BSD(A); hence one finite primary part of Sha gives BSD(A).",
      "hypotheses": [
       "K global function field",
       "A abelian variety over K",
-      "U a dense open of B over which A has good reduction",
+      "omega a nonzero invariant top form of A",
+      "U a dense open of B over which A has good reduction and omega generates det omega_A",
       "Sha(A/K)[l^infinity] finite for one prime l (in (a))"
      ],
      "locator": {
       "source": "KT03",
-      "where": "the main theorem of Chapter I, p. 541, in the form of GS20 Conjecture 2.2 and Section 1; GS20 Propositions 3.2, 4.1-4.4 and Corollary 4.5; OAI26TCD Section 1.1, p. 2, and Section 13.2, p. 63"
+      "where": "the main theorem of Chapter I, p. 541, in the form of GS20 Conjecture 2.2 and Section 1; GS20 Section 2, p. 5 (the condition on U and omega), Propositions 3.2, 4.1-4.4 and Corollary 4.5; OAI26TCD Section 1.1, p. 2, and Section 13.2, p. 63"
      },
      "prerequisites": [
       "target:4.2",
@@ -847,6 +854,11 @@
        "name": "constantCurveVolume",
        "kind": "computation",
        "statement": "A = E_0 over F_q(t), U = B: vol = q (chi = 1, omega the invariant differential of E_0), (b) reads q = 1 q^1 1, and (a) gives L(A,1) = #Sha q/N_0^2"
+      },
+      {
+       "name": "formNotGenerating",
+       "kind": "non-example",
+       "statement": "A = E_0 over F_q(t), U = A^1: omega_0 gives vol = N_0 = 1 q (N_0/q); t omega_0 vanishes at t = 0 in U and is excluded, since it gives vol = q N_0 (4 against 2 for q = 2, trace 1); over U = G_m both omega_0 and t omega_0 generate and give vol = N_0^2/q = q (N_0/q)^2"
       }
      ]
     },
@@ -952,7 +964,7 @@
      "id": "6.3",
      "kind": "definition",
      "name": "planarInput_libraryForm",
-     "statement": "(P_L): for every prime p and every field K of characteristic p (in Type) there is a real function pi on the placed tensors over K on R^2 (tables on a finite index set presented as a product of index sets at points, up to bijections at each point, all zero tables one object 0; products, restriction and f_* as in SpectralPointsOfPlacedTensors 1.1-1.3) with pi(0) = 0, pi >= 0, pi(x (x) y) = pi(x) + pi(y) for nonzero x and y, pi(y) <= pi(x) whenever y is a restriction of x, pi(x) <= pi(y) for some y in V whenever a finite V with a nonzero member covers x (for every finite nonempty T, f: R^2 -> T, m >= 0, s and z on T with z a restriction of s (x) (f_* x)^m and eps > 0, a finite set A of packets for {s (x) f_* y_1 (x) ... (x) f_* y_m : y_i in V} such that for all large n every coefficient table of z^n lies in the K-span of at most 2^(eps n) tables of products w_1 (x) ... (x) w_r with (l_i, w_i) in A and sum l_i = n), and pi(w_ab) = |a - b| for all a, b in R^2. A named input: neither (P')_p nor the existence of a geometric price; their relations are not settled.",
+     "statement": "Placed tensors over K on R^2 (SpectralPointsOfPlacedTensors 1.1-1.3), packets and covering, written out as the objects, words, dual tests and asymptotic order of the dual-test prices of ArithmeticTensorPricesPartII 8.4 for a field that is not a number field. Prove for such K: (i) a tensor is dual-tested by Q iff it lies in the K-span of Q; (ii) V covers x iff {x} is asymptotically below V there (the case m = 0 of covering holds for every V); (iii) the functions pi with pi(0) = 0, pi >= 0, additivity on nonzero tensors, monotonicity under restriction and the covering law are exactly the dual-test prices on R^2 over K. (P_L): for every prime p and every field K of characteristic p (in Type) there is such a pi with pi(w_ab) = |a - b| for all a, b in R^2, i.e. a dual-test price with Euclidean wire pseudometric. A named input: neither (P')_p nor the existence of a geometric price, and not inferred from the characteristic-0 construction of ArithmeticTensorPricesPartII 8.4 (d).",
      "hypotheses": [
       "p prime",
       "K a field of characteristic p"
@@ -964,10 +976,16 @@
      "prerequisites": [
       "roadmap:SpectralPointsOfPlacedTensors §1.1",
       "roadmap:SpectralPointsOfPlacedTensors §1.2",
-      "roadmap:SpectralPointsOfPlacedTensors §1.3"
+      "roadmap:SpectralPointsOfPlacedTensors §1.3",
+      "roadmap:ArithmeticTensorPricesPartII §8.4"
      ],
      "api": [],
      "tests": [
+      {
+       "name": "dualTestIsSpan",
+       "kind": "characterisation",
+       "statement": "over F_2 with X = {1,2} and Q = {e_1}: the annihilating f have f(1) = 0; e_1 passes, e_2 fails by f = e_2^*, matching e_1 in F_2 e_1 and e_2 not in F_2 e_1"
+      },
       {
        "name": "wireAtOnePoint",
        "kind": "characterisation",
@@ -1248,7 +1266,7 @@
      "id": "10.1",
      "kind": "definition",
      "name": "kummerPackage",
-     "statement": "Picard packages, inverse-image packages, adic packages of degree i at l over Mathlib's Sheaf.H on the small etale site (values one universe up), Kummer packages, cycleZ, cycleQ and the Frobenius actions.",
+     "statement": "Picard packages; inverse-image packages; adic packages of degree i at l over Mathlib's Sheaf.H on the small etale site (values one universe up): transition maps, inverse-image packages and coefficient maps, projections proj_n with proj_n(a x) = (a mod l^n) proj_n(x), compatible with the transitions, every compatible sequence coming from exactly one element, and Z_l-linear pullZ(f) with proj_n(pullZ(f) x) the pullback of proj_n(x) through f^* and the coefficient map; Kummer packages: a sheaf G_m(X) of units, monomorphisms F_n -> G_m onto the l^n-torsion, Kummer exactness where l is a unit, transition followed by inclusion the l-th power of the inclusion one level up, coefficient maps given by pullback of units, Pic_P X = H^1(X, G_m) sending the class of a line to the class of an extension whose lifts of 1 on the charts differ by its units g_ij, and c_1 whose n-th projection is that class times the extension class of the l^n-th power sequence; cycleZ, cycleQ and the Frobenius actions.",
      "hypotheses": [
       "schemes in universe 0"
      ],
@@ -1272,6 +1290,16 @@
        "name": "empty",
        "kind": "degenerate",
        "statement": "X empty: both sides of the divisor headline are zero"
+      },
+      {
+       "name": "pullbackPinnedByProjections",
+       "kind": "non-example",
+       "statement": "on HZ_P(P^1_kbar) = Z_l the zero map and the identity are both Z_l-linear; the projection equation with the coefficient maps of a Kummer package along the identity forces pullZ(id) = id"
+      },
+      {
+       "name": "unitPullback",
+       "kind": "non-example",
+       "statement": "along the identity of Spec kbar a primitive l^2-th root of unity zeta, a section of F_2, is carried to zeta, not to 1; the trivial coefficient map is excluded by unit pullback"
       }
      ]
     },
@@ -1279,7 +1307,7 @@
      "id": "10.2",
      "kind": "theorem",
      "name": "kummerPackage_unique",
-     "statement": "(a) Picard, inverse-image and Kummer packages are unique up to isomorphism compatibly with c_1, cycleZ, cycleQ and Frobenius, c_1 being determined by extension classes; (b) the standard packages exist, their c_1 is the Kummer class of EtaleCohomologyFoundations 0.9 up to a universal sign that changes no image, and through the universe comparison SchemeAndStackFoundations 2.26 (an addition) they agree with HZ, cl and Frob of 1.1.",
+     "statement": "(a) Picard, inverse-image and Kummer packages are unique up to isomorphism compatibly with c_1, cycleZ, cycleQ and Frobenius, c_1 being determined by extension classes: the transition and unit-pullback laws fix the transition and coefficient maps, the projection and limit laws make HZ_P the inverse limit, and the projection equations fix pullZ; (b) the standard packages exist, their c_1 is the Kummer class of EtaleCohomologyFoundations 0.9 up to a universal sign that changes no image, and through the universe comparison SchemeAndStackFoundations 2.26 (an addition) they agree with HZ, cl and Frob of 1.1.",
      "hypotheses": [
       "notation of 10.1"
      ],
@@ -1661,6 +1689,13 @@
     "§9.3"
    ],
    "what": "geometric prices and their spectral points"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§8.4"
+   ],
+   "what": "dual-test prices over a field on a set of sites (objects, words, dual tests, asymptotic order, laws), for the form of (P_L)"
   },
   {
    "roadmap": "AsymptoticSpectra",
