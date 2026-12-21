@@ -15,7 +15,7 @@ sha256 = "b445ebecd476a52b5966dd104f589d048cdb5903ba09eba91d6b70632c84811d"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-19"
-version_note = "Single commit 6b1a33c (Initial release, 2026-12-18); files and declarations are cited by path and name at that commit. The README was fetched here; Statements.lean, src/Theorems/NumberFields.lean, src/Lib/NumberField/Discriminant/Bounds.lean and src/Lib/NumberField/Galois/Inertia.lean were read from the sources cache (fetched for the earlier parts), and src/New/Lift/DigitPoint/Frobenius.lean and the listing of src/Lib/LFunction were fetched here under scratch keys of this one work. Same work and key as the manifests of the earlier parts."
+version_note = "Single commit 6b1a33c (Initial release, 2026-12-18); files and declarations are cited by path and name at that commit: Statements.lean and src/Lib/NumberField/Discriminant/Bounds.lean."
 cited_for = ["14.1", "14.2", "15.2", "15.3", "16.1", "16.2", "17.1", "17.2", "17.3", "18.1", "18.2", "18.3", "18.4", "18.5", "18.6"]
 
 [[source]]
