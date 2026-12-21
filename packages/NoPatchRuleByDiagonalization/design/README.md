@@ -18,10 +18,10 @@ Below, Layer 1 holds the readings, nearness, scales and the bit language; Layer 
 ## Conventions
 
 - **Readings.** A reading φ is either dyadic or, for an integer m ≥ 2, modulo m (1.1). Exactly three definitions depend on it: the exponent weight ω_φ, the modulus μ_φ and expansion. Witness: ω_φ(−1) is 1/2 in the dyadic reading and 0 modulo 2, while μ_φ = 2 in both, so the reading modulo 2 is not the dyadic one.
-- **Inherited objects.** Scales, B(i) = 2^(iT), L = B(10⁶), N = 2^L, n = B(10^1000), D = N², processors, inputs and neighbours; derivability, two's complement digits, presentations and fast presentations; hosts, wirings and fast hosts; soups, validity, group sparsity, smallness and fastness of types A and B; maps with four darts at the ports 0, 1, 2, 3 of each vertex, an involution and its stubs, connectedness and the area identity ("disk"); local rules, smallness at a width, partition functions at legs and patches; kits, configurations, costs, cost gates, slabs and their values, compressions: these are those of ArithmeticTensorPricesPartII §8.1. Environments and tests, flows exposed on a list, open lifts, limited maps, partitions into connected blocks, arcs, sparseness up to k (written k-sparse), the crossing number (the cut size), panels, cuts and amounts at grades are those of PlanarPricesInPositiveCharacteristic §2.2; pieces for s legs are those of PlanarPricesInPositiveCharacteristic §2.3. The partner of a dart is its image under the involution.
+- **Inherited objects.** Scales, B(i) = 2^(iT), L = B(10⁶), N = 2^L, n = B(10^1000), D = N², processors, inputs and neighbours; derivability, two's complement digits, presentations and fast presentations; hosts, wirings and fast hosts; soups, validity, group sparsity, smallness and fastness of types A and B; maps with four darts at the ports 0, 1, 2, 3 of each vertex, an involution and its stubs, connectedness and the area identity ("disk"); the bounds of the patch rule; compressions: these are those of ArithmeticTensorPricesPartII §8.1. Local rules, their smallness at a width, partition functions at legs, patches and pieces (3.2), kits, configurations, costs and cost gates (3.3, 3.4) and slabs with their values (3.4) are taken on wider carriers than there: a local rule has integer weights, the bound |weight| ≤ 1 being part of smallness; kits and cost gates, and the decks of 3.3, are over any set Δ, which a compression takes finite; a slab carries such rules. Those of ArithmeticTensorPricesPartII §8.1 are the instances with weights in {−1, 0, 1} and finite Δ. Environments and tests, flows exposed on a list, open lifts, limited maps, partitions into connected blocks, arcs, sparseness up to k (written k-sparse), the crossing number (the cut size), cuts and amounts at grades are those of PlanarPricesInPositiveCharacteristic §2.2. Panels with b terminals are defined in 2.1 for every b ∈ ℕ; for b ≥ 1 they are those of PlanarPricesInPositiveCharacteristic §2.2. Pieces for s legs with small rules are those of PlanarPricesInPositiveCharacteristic §2.3. The partner of a dart is its image under the involution.
 - **Notation.** [P] is 1 if P holds and 0 otherwise; #X is the number of elements of X; logarithms are to base 2; err(n) = 2^(−n) for n ∈ ℕ; peak = 10^1000 and gap = 10^900, so that gap/10 = 10^899; "for all large w" means for all w beyond some w₀ (Mathlib `Filter.atTop`). Vertex sets of maps are finite. A bit on a set Σ is a function Σ → {0, 1}.
 - **Areas.** For vectors p_1, …, p_r in ℚ², wedge(x, y) = x₁y₂ − x₂y₁ and area(p) = Σ_(i<j) wedge(p_i, p_j), which is twice the signed area of the closed polygon with these edge vectors when they sum to 0. Witness: the edge vectors (1, 0), (0, 1), (−1, 0), (0, −1) of the positively oriented unit square have area 2. ArithmeticTensorPricesPartII §8.1 speaks of signed areas; every area identity below is homogeneous, so the factor 2 changes nothing (as PlanarPricesInPositiveCharacteristic §2.2 notes).
-- **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0. Module paths are under lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal (the folder D) or lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices (the folder FF). Its flavour is the reading, given as a parameter and selected by a class whose default instance is dyadic; its cash, modulus and Expands are ω_φ, μ_φ and expansion. Every definition of D takes the flavour as a parameter, so each statement below is one declaration there for both readings. The library is machine-written and unrefereed; it is read as text, cited by file and declaration at that commit, and nothing here rests on a step that is not written here or in a cited section.
+- **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0. Module paths are under lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal (the folder D) or lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices (the folder FF). Its flavour is the reading, given as a parameter and selected by a class whose default instance is dyadic; its cash, modulus and Expands are ω_φ, μ_φ and expansion. The definitions of D that carry values or nearness take the flavour as a parameter; the scales, port maps, local rules and kits beneath them do not. So each statement below is one declaration there for both readings. The library is machine-written and unrefereed; it is read as text, cited by file and declaration at that commit, and nothing here rests on a step that is not written here or in a cited section.
 - **Routes and named statements.** Each section with a route has a line "Route detail": "in full" means that every step is written here from Mathlib, the cited sections and earlier sections. A *named statement* (Layer 4) is a proposition defined here with an exact statement; its proof is not given in this part, and the later part of this roadmap that writes its route is named with it. Its instances in the two readings are statements of ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §§2.2 and 2.4, which state them with locators and outlines. A statement whose route uses named statements says "given" them and holds as far as they do.
 - **Formal statements.** The headline statements are stated against the pinned Mathlib and Tau Ceti in the companion Lean file, in the namespace of this roadmap, with the reading as a parameter. A roadmap file cannot import another, so the definitions of ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §§2.2 and 2.3 that those statements use are restated there.
 
@@ -144,6 +144,8 @@ The maps of the argument are port maps: an involution of the darts V × {0, 1, 2
 
 ### 2.1 Flows and the area identity
 
+Define, for b ∈ ℕ, a *panel with b terminals*: a port map G on a finite set V with a map terminal : V → {none, 0, …, b − 1} such that G is connected, each i < b is the terminal of exactly one vertex r_i, the dart (r_i, 0) is a stub, and G is a disk along the list (r_0, 0), …, (r_(b−1), 0). For b ≥ 1 these are the panels of PlanarPricesInPositiveCharacteristic §2.2, which asks b ≥ 1; a panel with no terminal is a connected map that is a disk along the empty list. Kits (3.3) and panel certificates (4.1) have b ≥ 1.
+
 Prove, for a port map G on a finite set V:
 
 - (a) *Boundary sums.* If b is a list of distinct stubs and u is a flow exposed on b, then Σ_(d∈b) u(d) = 0, so area(u(b)) is twice the signed area of a closed polygon.
@@ -162,6 +164,7 @@ Route detail: in full.
 
 - *Port order matters.* At the vertex of (b) take u(v, 0), …, u(v, 3) = (1, 0), (0, 1), (−1, 0), (0, −1): the area in port order is 2. In the order of the ports 0, 2, 1, 3 the list is (1, 0), (−1, 0), (0, 1), (0, −1), whose area is 0 + 1 − 1 − 1 + 1 + 0 = 0. So the vertex is not a disk along the ports 0, 2, 1, 3.
 - *Reversal.* The unit square traversed backwards, (0, −1), (−1, 0), (0, 1), (1, 0), has area −2.
+- *A panel without terminals.* One vertex with four stubs, b = 0 and no terminal: a flow exposed on the empty list has u(d) = −u(d) at each of the four stubs, so it vanishes, and the total area and the area of the empty list are both 0; the map is connected, so it is a panel with 0 terminals. The definition of PlanarPricesInPositiveCharacteristic §2.2, with b ≥ 1, has no such panel; the Check of (PC) in 4.1 uses this one.
 
 ### 2.2 Combinatorial maps and minors
 
@@ -186,7 +189,7 @@ Route detail: in full.
 
 ### Examples
 
-The vertex with four stubs in two orders of its ports; the figure eight and the one-vertex torus; the path on three vertices with two partitions.
+The vertex with four stubs in two orders of its ports, and as a panel with no terminal; the figure eight and the one-vertex torus; the path on three vertices with two partitions.
 
 ### Dependencies
 
@@ -194,7 +197,7 @@ The vertex with four stubs in two orders of its ports; the figure eight and the 
 
 ## Layer 3: Values in a reading
 
-Fix a scale (1.3) and a reading φ (1.1). Every object of this layer is one of ArithmeticTensorPricesPartII §8.1, or a format built from them; what is defined here is its value in φ, once for both readings.
+Fix a scale (1.3) and a reading φ (1.1). Every object of this layer is one of ArithmeticTensorPricesPartII §8.1, one of them on a wider carrier (local rules with integer weights, 3.2; kits and cost gates over any set Δ, 3.3 and 3.4; slabs with such rules, 3.4), or a format built from them; what is defined here is its value in φ, once for both readings.
 
 ### 3.1 Soups and hosts
 
@@ -228,17 +231,17 @@ Route detail: in full.
 
 ### 3.2 The patch rule in a reading
 
-Local rules (states, a message, a pair of natural numbers, at each port, and a weight), their smallness at a width w, partition functions Z at legs, closed partition functions and patches are those of ArithmeticTensorPricesPartII §8.1; pieces for s legs, with their integer exponents, are those of PlanarPricesInPositiveCharacteristic §2.3; the bounds on the exponents and widths of the pieces are those of the patch rule of ArithmeticTensorPricesPartII §8.1.
+Define a *local rule*: a finite set of states, for every state and port a message, a pair of natural numbers, and for every state an integer weight. It is *small at width w* when it has at most 2^w states, both numbers of every message are below 2^w and every weight lies in {−1, 0, 1}. For a port map G on a finite set V with a local rule at each vertex, distinct stubs leg_1, …, leg_s (the legs) and x ∈ (ℕ²)^s, the *partition function* Z(x) is the sum of the products of the weights over the choices of a state at every vertex such that the message at the partner of every dart other than a leg is the swap of the message at that dart (so at a stub other than a leg the two numbers agree) and the message at leg_i is x_i; with no legs it is the *closed partition function*. A *patch* is such a map with rules and legs; a *piece for s legs* is a connected patch on at most 3s vertices with s distinct stubs as legs, which is a disk along (leg_1, …, leg_s), together with an integer exponent. The local rules of ArithmeticTensorPricesPartII §8.1 are the local rules here whose weights lie in {−1, 0, 1}, with the same smallness, partition functions and patches; the pieces of PlanarPricesInPositiveCharacteristic §2.3 are the pieces here with such rules. The bounds on the exponents and widths of the pieces are those of the patch rule of ArithmeticTensorPricesPartII §8.1.
 
 Define the *patch rule in reading φ*, PR_φ: for every K ∈ ℕ there is M > 0 such that for all L, H > 2M and all large w, every patch with at most K vertices, rules small at width w and s > 0 distinct stubs as legs has at most 2^(2w) pieces P_j for s legs, with −Lw ≤ e_j ≤ (H + M)w, rules small at width 1000(K + 1)w, and rules small at width 1000w when (−L + M)w < e_j < Hw, such that at every x ∈ (ℕ²)^s the partition function Z(x) of the patch expands as (e_j, Z_j(x))_j in reading φ, Z_j being the partition function of P_j.
 
 Prove: in the dyadic reading PR_φ is the patch rule of ArithmeticTensorPricesPartII §8.1, and modulo m it is the patch rule at m of PlanarPricesInPositiveCharacteristic §2.1(v).
 
-Comparison. ArithmeticTensorPricesPartII §8.1 puts the bound on the weights, in {−1, 0, 1}, into its local rules, where OAI26lib puts it into smallness; in the patch rule, its pieces and the compression property every rule is small, so the statements are the same.
+Comparison. ArithmeticTensorPricesPartII §8.1 puts the bound on the weights, in {−1, 0, 1}, into its local rules, where this section, like OAI26lib, puts it into smallness. A rule small at some width is a rule of ArithmeticTensorPricesPartII §8.1, and in the patch rule, its pieces and the compression property every rule is small, so those statements are the same over either carrier.
 
 Locator: OAI26lib, D/PatchLocal.lean (LocalRule, LocalRule.Small, Map.Matched, Map.partition) and D/PatchSpec.lean (Patch.Piece, Patch.Piece.Bounds, Patch.CanExpand, PatchRule).
 
-*Needs:* 1.1; ArithmeticTensorPricesPartII §8.1; PlanarPricesInPositiveCharacteristic §§2.1 and 2.3; Mathlib `Filter.atTop`.
+*Needs:* 1.1; ArithmeticTensorPricesPartII §8.1; PlanarPricesInPositiveCharacteristic §§2.1 and 2.3; Mathlib `Filter.atTop`, `finsum`, `finprod`.
 
 Route detail: in full; the instances are the substitutions of 1.1.
 
@@ -247,14 +250,15 @@ Route detail: in full; the instances are the substitutions of 1.1.
 - *Every value of the legs.* Z(x) is defined at every x ∈ (ℕ²)^s, also where a number of some x_i is at least 2^w; there Z(x) = 0, as no state of a rule small at width w carries it, and the expansion is asked there too, of pieces whose rules may be wider. The masks of PlanarPricesInPositiveCharacteristic §2.3(f) are what make it hold.
 - *The window modulo m.* Modulo m every e_j is 0, and (−L + M)w < 0 < Hw since L > 2M > M: the pieces modulo m have rules small at width 1000w.
 - *Why s > 0.* A patch of one vertex, four stubs and one state of weight −1 with the message (0, 0) at every port has closed partition function −1. Pieces for 0 legs have no vertex and partition function 1, so in the dyadic reading −1 = Σ_j 2^(e_j)·1 is impossible: the rule with s = 0 allowed would be false.
+- *A rule that is not small.* One vertex with four stubs and one state of weight 2, with the message (0, 0) at every port, is a patch of local rules here, with closed partition function 2. Its rule is small at no width, as 2 ∉ {−1, 0, 1}, and it is not a rule of ArithmeticTensorPricesPartII §8.1, whose rules have weights in {−1, 0, 1}; the patch rule does not see it.
 
 ### 3.3 Sockets and decks
 
 A *socket* over a set of keys is an ordered pair of keys; its *reverse* swaps them. For records carrying a socket at each of the four ports, a finite multiset of records is *balanced* when the multiset of all their sockets is unchanged by reversing every socket; this is the balance of the configurations of ArithmeticTensorPricesPartII §8.1. Records r_v placed at the vertices v of a finite set V are *realised* by a port map G on V when the socket at the partner of every dart is the reverse of the socket at the dart; so a stub carries a socket of two equal keys.
 
-The kits of OAI26lib carry one more datum than those of ArithmeticTensorPricesPartII §8.1: a natural number at each record, its *heat*, on which no statement of this roadmap depends. A *kit with heat* is a kit of ArithmeticTensorPricesPartII §8.1 together with a function from its records to ℕ, which every definition below forgets.
+Define a *kit* on b ≥ 1 terminals over a set Δ, finite or not: a set of keys and a finite set of records, each record carrying no terminal or a terminal in {0, …, b − 1}, a bit, a weight in {−1, 0, 1}, charges χ(r, δ) ∈ ℤ for δ ∈ Δ and a socket at each port, subject to the *assembly condition*: whenever at least one record, and at most one record at terminal 0, are placed at the vertices of a finite set and realised by a port map G, distinct darts carry distinct sockets and G is a panel (2.1) for the terminals of the records. The kits of ArithmeticTensorPricesPartII §8.1 are the kits over a finite Δ. The kits of OAI26lib carry one more datum: a natural number at each record, its *heat*, on which no statement of this roadmap depends. A *kit with heat* is a kit together with a function from its records to ℕ, which every definition below forgets.
 
-A *deck* on b ≥ 1 terminals over a finite set Δ has the data of a kit with heat except the weights (records with terminals, bits, charges, heat and sockets, with the assembly condition) and a local rule at each record, with weights in {−1, 0, 1}. Its *full kit* has as records the pairs (r, y) of a record r and a state y of its rule, with the terminal, bit, charges and heat of r, the weight of y, and at the port i the socket ((k, h), (k′, h′)) made of the socket (k, k′) of r at i and the message (h, h′) of y at i.
+A *deck* on b ≥ 1 terminals over a set Δ has the data of a kit with heat except the weights (records with terminals, bits, charges, heat and sockets, with the assembly condition) and a local rule (3.2) at each record, with weights in {−1, 0, 1}. Its *full kit* has as records the pairs (r, y) of a record r and a state y of its rule, with the terminal, bit, charges and heat of r, the weight of y, and at the port i the socket ((k, h), (k′, h′)) made of the socket (k, k′) of r at i and the message (h, h′) of y at i.
 
 Prove:
 
@@ -263,7 +267,7 @@ Prove:
 
 Locator: OAI26lib, D/GrammarSocket.lean (Socket, InBal, sockets, Bal, Map.Match, Multiset.tab_involutive, inBal_tab, bal_tab, Map.Match.unique), D/GrammarKnit.lean (Knit, Knit.heat, Kit) and D/GrammarProject.lean (Deck, Deck.full).
 
-*Needs:* ArithmeticTensorPricesPartII §8.1; Mathlib `Multiset`.
+*Needs:* 2.1, 3.2; ArithmeticTensorPricesPartII §8.1; Mathlib `Multiset`.
 
 Route: (a)(i) A realising involution pairs every socket with its reverse, so the multiset of sockets is unchanged by reversal. Conversely, invariance says that for every socket κ the darts carrying κ and those carrying its reverse are equinumerous; number each of these sets of darts and match the j-th dart carrying κ with the j-th dart carrying its reverse. This is an involution, fixing exactly the darts whose socket is its own reverse when κ is, and it realises the sockets. (ii) The partner of a dart d is then the only dart carrying the reverse of the socket at d. (b) A map realising the paired sockets of full-kit records realises the sockets of the underlying records, since the reverse of ((k, h), (k′, h′)) is ((k′, h′), (k, h)); so the deck's assembly condition gives a panel and distinct sockets of records at distinct darts, hence distinct paired sockets.
 
@@ -272,13 +276,14 @@ Route detail: in full.
 **Checks.**
 
 - *Two realisations.* One record with sockets (a, b), (b, a), (c, c), (c, c) at the ports 0, 1, 2, 3 is balanced; it is realised by pairing the ports 0 and 1 and leaving 2 and 3 as stubs, and also by pairing 0 with 1 and 2 with 3. Two darts carry (c, c), so (ii) does not apply.
-- *One realisation.* With sockets (a, b), (b, a), (c, c), (d, d) and c ≠ d the only realisation pairs 0 with 1 and fixes 2 and 3.
+- *One realisation.* With sockets (a, b), (b, a), (c, c), (d, d), a ≠ b and c ≠ d, the four sockets are distinct: the first two are off the diagonal and reverses of each other, the last two on it. A realisation pairs the dart carrying (a, b) with the only dart carrying (b, a), and the darts carrying (c, c) and (d, d) with themselves: the only realisation pairs 0 with 1 and fixes 2 and 3.
+- *Coincident keys.* Without a ≠ b uniqueness fails: at a = b = c = 0 and d = 1 the sockets are (0, 0), (0, 0), (0, 0), (1, 1), with c ≠ d, and the involutions realising them are the identity and the three transpositions of two of the ports 0, 1, 2, each fixing 3, four in all.
 - *Unbalanced.* A socket (a, b) with a ≠ b and no dart carrying (b, a) is not realised by any map: the partner of its dart would carry (b, a), and the dart cannot be a stub.
 - *Messages.* Across a pair of darts realised in the full kit, the deck sockets are reverses and the messages are swaps, which is the matching condition of a partition function (ArithmeticTensorPricesPartII §8.1).
 
 ### 3.4 Bundle values and compression
 
-Kits on b ≥ 1 terminals over a finite set Δ, their configurations at x ∈ {0, 1}^b (balanced finite multisets of records with exactly one record at the terminal 0 and the bit x_i at every record at the terminal i), costs in ℤ^Δ and weights, cost gates (slopes g and limits l in ℤ^Δ and a coordinate τ ∈ Δ, accepting (j, c) ∈ ℤ × ℤ^Δ when c(δ) + g(δ)·j ≤ l(δ) for every δ, with exponent j + c(τ) at (j, c)), slabs with b terminals and their values S(x), the closed partition function over the states whose bits at the terminal vertices are x, are those of ArithmeticTensorPricesPartII §8.1. A slab is within size n′ and width w when it has at most n′ vertices and all its rules are small at width w.
+For a kit on b ≥ 1 terminals over a set Δ (3.3), its configurations at x ∈ {0, 1}^b (balanced finite multisets of records with exactly one record at the terminal 0 and the bit x_i at every record at the terminal i), their costs in ℤ^Δ and weights, and cost gates on Δ (slopes g and limits l in ℤ^Δ and a coordinate τ ∈ Δ, accepting (j, c) ∈ ℤ × ℤ^Δ when c(δ) + g(δ)·j ≤ l(δ) for every δ, with exponent j + c(τ) at (j, c)) are those of ArithmeticTensorPricesPartII §8.1, read with Δ any set. A *slab* with b terminals is a panel with b terminals (2.1) with a local rule (3.2) at each vertex and a bit for every state at every vertex; its value S(x) at x ∈ {0, 1}^b is the closed partition function over the choices in which every terminal vertex r_i is in a state with bit x_i. A slab is within size n′ and width w when it has at most n′ vertices and all its rules are small at width w; its rules then have weights in {−1, 0, 1}, and it is a slab of ArithmeticTensorPricesPartII §8.1.
 
 Define:
 
@@ -287,21 +292,24 @@ Define:
 - for z, t ∈ ℕ, a *compression* in reading φ of a family (S_a)_(a∈A) of slabs, S_a with b_a terminals: a finite set Δ with #Δ ≤ B(1), a cost gate on Δ with |g(δ)| ≤ 1 and |l(δ)| ≤ D, and for every a a kit K_a on b_a terminals over Δ with at most 2^(B(t+100)) records, a finite set of at most 2^(B(t+100)) keys and charges of absolute value at most 2^(B(1)), such that for every finite family a_1, …, a_r of indices (repetitions allowed) with Σ_i b_(a_i) ≤ N·B(z), all bits x_i ∈ {0, 1}^(b_(a_i)) and every integer j ≤ 0: ω_φ(j)·Π_i S_(a_i)(x_i) is err(N·B(z)·B(1))-near in φ the bundle value of K_(a_1), …, K_(a_r) at (x_i) and j; and every tuple of configurations of these kits at the x_i whose total cost the gate accepts with j has at most N·B(z)·B(1) records in all and exponent in [−D, 0];
 - the *compression property* CP_φ: for all p, z, t ∈ ℕ with t ≥ 100 there is T₀ such that at every scale with T ≥ T₀ every family of slabs (indexed by any set), each with at least one terminal, within size B(p) and width B(t), has a compression in reading φ.
 
-Prove: in the dyadic reading the bundle value, compressions and CP_φ are those of ArithmeticTensorPricesPartII §8.1; modulo m, κ_φ(j, c) is 1 on the accepted (j, c) of exponent 0 and 0 elsewhere, the left side of the nearness is Π_i S_(a_i)(x_i) at j = 0 and 0 at j < 0, and these are the bundle value and the compression property at m of PlanarPricesInPositiveCharacteristic §2.1(iii).
+Prove: the sum defining a bundle value is finite, since a configuration of a kit has no repeated record, so that a kit with k records has at most 2^k configurations at each x. In the dyadic reading the bundle value of kits over a finite Δ, compressions and CP_φ are those of ArithmeticTensorPricesPartII §8.1; modulo m, κ_φ(j, c) is 1 on the accepted (j, c) of exponent 0 and 0 elsewhere, the left side of the nearness is Π_i S_(a_i)(x_i) at j = 0 and 0 at j < 0, and these are the bundle value and the compression property at m of PlanarPricesInPositiveCharacteristic §2.1(iii).
 
-Comparison. ArithmeticTensorPricesPartII §8.1 writes its kits without heat (3.3) and over a finite Δ; a compression of OAI26lib has kits with heat over a finite Δ. Forgetting the heat, or giving every record heat 0, passes between the two, so CP_φ is the same with or without heat.
+Comparison. ArithmeticTensorPricesPartII §8.1 writes its kits without heat (3.3) and over a finite Δ, and its slabs with rules of weights in {−1, 0, 1}; a compression of OAI26lib has kits with heat over a finite Δ. A compression has a finite Δ here too, and the slabs of CP_φ are within width B(t), so their rules have weights in {−1, 0, 1}; forgetting the heat, or giving every record heat 0, passes between kits with and without heat. So CP_φ is the same over the carriers of ArithmeticTensorPricesPartII §8.1.
 
-Locator: OAI26lib, D/GrammarKnit.lean (Kit, Knit.Valid, Knit.Cfg, Knit.cost, Kit.weight, CostGate, CostGate.Accept, CostGate.exponent, bundleValue), D/GrammarProject.lean (CostGate.coeff) and D/GrammarSpec.lean (Slab, Slab.Small, Slab.value, Grammar.Tiny, Grammar.Compression, HasCompression).
+Locator: OAI26lib, D/GrammarKnit.lean (Kit, Knit.Valid, Knit.Valid.nodup, Knit.Cfg, Knit.cost, Kit.weight, CostGate, CostGate.Accept, CostGate.exponent, bundleValue), D/GrammarProject.lean (CostGate.coeff) and D/GrammarSpec.lean (Slab, Slab.Small, Slab.value, Grammar.Tiny, Grammar.Compression, HasCompression).
 
-*Needs:* 1.1, 1.2, 1.3; ArithmeticTensorPricesPartII §8.1; PlanarPricesInPositiveCharacteristic §2.1.
+*Needs:* 1.1, 1.2, 1.3, 2.1, 3.2, 3.3; ArithmeticTensorPricesPartII §8.1; PlanarPricesInPositiveCharacteristic §2.1.
 
-Route detail: in full; the instances are the substitutions of 1.1 and 1.2.
+Route: place the records of a configuration at the vertices of a finite set V, one vertex for each element counted with multiplicity. The configuration is balanced, so some port map realises them (3.3(a)(i)); V is nonempty and exactly one record is at terminal 0, so the assembly condition makes the sockets at distinct darts distinct. Two vertices carrying the same record would carry the same socket at port 0, so the configuration is a set of records. The instances are the substitutions of 1.1 and 1.2.
+
+Route detail: in full.
 
 **Checks.**
 
 - *The empty family.* With r = 0 and j = 0 the left side is ω_φ(0)·1 = 1, and the bundle value is κ_φ(0, 0), which is 1 if the gate accepts (0, 0) and 0 otherwise. As 1 is not err(N·B(z)·B(1))-near 0 (1.2(b)(iv)), the gate of every compression accepts (0, 0): every limit l(δ) is at least 0, in both readings.
 - *Coefficients.* For a gate accepting at c(τ) = 1: at j = −1, κ_φ = 2^0 = 1 in the dyadic reading and [0 = 0] = 1 modulo 2; at j = −2, κ_φ = 1/2 in the dyadic reading and 0 modulo 2.
-- *A one-vertex slab.* One vertex with four stubs and the terminal 0 is a panel with one terminal (its flows exposed on the dart at port 0 vanish, so both sides of the area identity are 0). With two states of weights 1 and −1, bits 0 and 1, and the message (0, 0) at every port, its value is 1 at x = 0 and −1 at x = 1.
+- *A one-vertex slab.* One vertex with four stubs and the terminal 0 is a panel with one terminal (2.1; its flows exposed on the dart at port 0 vanish, so both sides of the area identity are 0). With two states of weights 1 and −1, bits 0 and 1, and the message (0, 0) at every port, its value is 1 at x = 0 and −1 at x = 1.
+- *An infinite Δ.* With Δ = ℕ, b = 1, no key and no record, the assembly condition is vacuous, as no record can be placed: this is a kit over ℕ. It has no configuration at either bit, none having a record at terminal 0, so its bundle value is 0 for every gate on ℕ (for instance τ = 0 with g = l = 0) and every j. Only a compression asks Δ finite.
 
 ### 3.5 Looms
 
@@ -324,11 +332,11 @@ Route detail: in full.
 
 ### Examples
 
-Host values with pin counts (0, 1) in the two readings at modulus 2; the empty multiset of a soup; the number of wirings; the patch of value −1 without legs; the record with two realisations; the gate coefficients at j = −1 and −2; the one-vertex slab; the loom without marks.
+Host values with pin counts (0, 1) in the two readings at modulus 2; the empty multiset of a soup; the number of wirings; the patch of value −1 without legs and the rule of weight 2; the record with two realisations, the record with one and the coincident keys with four; the gate coefficients at j = −1 and −2; the one-vertex slab; the kit over ℕ without records; the loom without marks.
 
 ### Dependencies
 
-3.1 uses 1.1, 1.3, 1.4, ArithmeticTensorPricesPartII §8.1, PlanarPricesInPositiveCharacteristic §2.1 and Mathlib. 3.2 uses 1.1, ArithmeticTensorPricesPartII §8.1, PlanarPricesInPositiveCharacteristic §§2.1 and 2.3 and Mathlib. 3.3 uses ArithmeticTensorPricesPartII §8.1 and Mathlib. 3.4 uses 1.1, 1.2, 1.3, ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.1. 3.5 uses 1.1, 1.3, ArithmeticTensorPricesPartII §8.1, PlanarPricesInPositiveCharacteristic §2.2 and Mathlib.
+3.1 uses 1.1, 1.3, 1.4, ArithmeticTensorPricesPartII §8.1, PlanarPricesInPositiveCharacteristic §2.1 and Mathlib. 3.2 uses 1.1, ArithmeticTensorPricesPartII §8.1, PlanarPricesInPositiveCharacteristic §§2.1 and 2.3 and Mathlib. 3.3 uses 2.1, 3.2, ArithmeticTensorPricesPartII §8.1 and Mathlib. 3.4 uses 1.1, 1.2, 1.3, 2.1, 3.2, 3.3, ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.1. 3.5 uses 1.1, 1.3, ArithmeticTensorPricesPartII §8.1, PlanarPricesInPositiveCharacteristic §2.2 and Mathlib.
 
 ## Layer 4: The named statements
 
@@ -354,7 +362,7 @@ Route detail: named statements; their statements are those of the cited section.
 
 **Checks.**
 
-- *b ≥ 1 in (PC).* With no terminal the last clause of a panel certificate would forbid every passing labelling on a nonempty map, against its first clause on a nonempty panel.
+- *b ≥ 1 in (PC).* With no terminal the last clause of a panel certificate would forbid every passing labelling on a nonempty map, against its first clause on a nonempty panel with no terminal, such as the vertex with four stubs (2.1, Checks).
 - *The budget of (MS).* At a scale, f(n) = B(10^24·32^n) with w = B(1000) is a budget: f(n) = 2^(10^24·32^n·T) ≥ 4096, and f(n)^32 = 2^(10^24·32^(n+1)·T) = f(n + 1).
 
 ### 4.2 The host diagonal and the two phases
@@ -478,15 +486,15 @@ This roadmap owns:
 - nearness in every reading, its calculus and its comparison with the norm of Mathlib's circle group (1.2);
 - the existence of arbitrarily large scales (1.3), which ArithmeticTensorPricesPartII uses inside its route;
 - easy functions, emissions and the standard presentations, with their monotonicity (1.4);
-- the degenerate cases of the area identity and the comparisons of port maps with combinatorial maps and of sparse partitions with minors (Layer 2);
-- the values of soups and hosts in a reading and their regrouping by pins (3.1); the patch rule in a reading (3.2); sockets, balance and realisation, the heat, decks and their full kits (3.3); coefficients of cost gates, bundle values, compressions and the compression property in a reading (3.4); looms (3.5);
+- panels with any number of terminals, 0 included (2.1); the degenerate cases of the area identity and the comparisons of port maps with combinatorial maps and of sparse partitions with minors (Layer 2);
+- the values of soups and hosts in a reading and their regrouping by pins (3.1); local rules with integer weights, their partition functions, patches and pieces, and the patch rule in a reading (3.2); sockets, balance and realisation, kits over any set Δ, the heat, decks and their full kits (3.3); slabs with such rules, coefficients of cost gates, bundle values, compressions and the compression property in a reading (3.4); looms (3.5);
 - phase A, phase B and the host diagonal in a reading, with the pin form of the diagonal (4.2); the four inputs as named statements with the class hypotheses of the library's terms, and their relations with the suppliers (4.3);
 - the diagonal, the conditional failure and the failure of the patch rule in every reading (Layer 5).
 
 Stated by other roadmaps and not restated here:
 
-- ArithmeticTensorPricesPartII §8.1: scales, derivability, presentations and their fastness, hosts, wirings, fast hosts, soups, validity, group sparsity, smallness and fastness of types A and B, maps, connectedness and the area identity, local rules and their smallness, partition functions and patches, the bounds of the patch rule, kits, configurations, cost gates, slabs and compressions, all in the dyadic reading; its inputs (a)–(e), among them (b), from the crossing rule with integer errors to the patch rule; the first step of its route; and its statement, the failure of the two-error crossing rule.
-- PlanarPricesInPositiveCharacteristic §2.1: the reading modulo m, whose five changes are the instances of 1.2, 3.1, 3.2 and 3.4; §2.2: environments and tests, flows exposed on a list, open lifts, limited maps, partitions into connected blocks, arcs, k-sparseness, the crossing number, panels (and that a panel is limited by 0), cuts, amounts, and the seven classes; §2.3: pieces; §2.4: the inputs modulo m; §2.5: the failure of the patch rule modulo every m ≥ 2; Layer 3: exact resolutions of the crossing modulo m, which take the place of the crossing rule modulo m.
+- ArithmeticTensorPricesPartII §8.1: scales, derivability, presentations and their fastness, hosts, wirings, fast hosts, soups, validity, group sparsity, smallness and fastness of types A and B, maps, connectedness and the area identity, local rules with weights in {−1, 0, 1} and their smallness, partition functions and patches, the bounds of the patch rule, kits over a finite Δ, configurations, cost gates, slabs and compressions, all in the dyadic reading (3.2–3.4 widen the carriers of the rules, kits and slabs); its inputs (a)–(e), among them (b), from the crossing rule with integer errors to the patch rule; the first step of its route; and its statement, the failure of the two-error crossing rule.
+- PlanarPricesInPositiveCharacteristic §2.1: the reading modulo m, whose five changes are the instances of 1.2, 3.1, 3.2 and 3.4; §2.2: environments and tests, flows exposed on a list, open lifts, limited maps, partitions into connected blocks, arcs, k-sparseness, the crossing number, panels with b ≥ 1 terminals (and that a panel is limited by 0), cuts, amounts, and the seven classes; §2.3: pieces; §2.4: the inputs modulo m; §2.5: the failure of the patch rule modulo every m ≥ 2; Layer 3: exact resolutions of the crossing modulo m, which take the place of the crossing rule modulo m.
 - PlanarMaps §§1.1–1.2 (combinatorial maps and their connectedness) and LaplacianSpectraAndSpanningTrees §11.3 (minors) are used for comparison only (2.2).
 - The routes of the classes and the inputs, the step from the crossing rule to the patch rule, the calculus of the bit language, grammars, and the regularity of looms are written by the later parts of this roadmap (Downstream consumers).
 
@@ -509,11 +517,11 @@ The manuscript OAI26 runs a different diagonal argument in its §16, "A diagonal
 
 ### From TauCetiRoadmap.ArithmeticTensorPricesPartII
 
-- §8.1: every definition listed under Conventions, "Inherited objects", in the dyadic reading, assumed as stated there; the inputs (a), (c), (d) and (e), assumed as theorems (4.2, 4.3, 5.2); the input (b) and the first step of the route, for the crossing form in 5.2.
+- §8.1: every definition listed under Conventions, "Inherited objects", in the dyadic reading, assumed as stated there, its local rules, kits and slabs being the instances of 3.2–3.4 with weights in {−1, 0, 1} and finite Δ; the inputs (a), (c), (d) and (e), assumed as theorems (4.2, 4.3, 5.2); the input (b) and the first step of the route, for the crossing form in 5.2.
 
 ### From TauCetiRoadmap.PlanarPricesInPositiveCharacteristic
 
-- §2.1: the five changes (i)–(v) of the reading modulo m, which 1.2, 3.1, 3.2 and 3.4 reproduce as instances; §2.2: the vocabulary of port maps (Layer 2, 3.5) and the classes (a)–(g) (4.1); §2.3: pieces (3.2); §2.4: the inputs (a_m), (c_m), (d_m) and (e_m) (4.2, 4.3); §2.5: the failure of the patch rule modulo every m ≥ 2 (5.2).
+- §2.1: the five changes (i)–(v) of the reading modulo m, which 1.2, 3.1, 3.2 and 3.4 reproduce as instances; §2.2: the vocabulary of port maps (Layer 2, 3.5), its panels with b ≥ 1 terminals (2.1) and the classes (a)–(g) (4.1); §2.3: pieces with small rules (3.2); §2.4: the inputs (a_m), (c_m), (d_m) and (e_m) (4.2, 4.3); §2.5: the failure of the patch rule modulo every m ≥ 2 (5.2).
 
 ### From TauCetiRoadmap.PlanarMaps
 

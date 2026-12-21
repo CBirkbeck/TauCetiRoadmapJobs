@@ -2,7 +2,7 @@
   "roadmap": "NoPatchRuleByDiagonalization",
   "title": "No patch rule by diagonalization",
   "parent": null,
-  "summary": "The first of ten parts writing out the diagonal argument by which the patch rule fails, for a reading φ that is dyadic or modulo an integer m ≥ 2. It owns the three definitions in which the readings differ (exponent weight, modulus, expansion), nearness in a reading with its calculus and its comparison with the norm of Mathlib's circle group, arbitrarily large scales, easy functions and emissions, the degenerate cases of the area identity and the comparisons of port maps with combinatorial maps and of sparse partitions with minors, the values in a reading of soups, hosts, patches, bundles of kits and looms, the socket lemma and full kits of decks, the seven classes and the four inputs as named statements, the diagonal (host diagonal, phase A and phase B cannot all hold), the conditional failure of the patch rule, and its failure in every reading from the inputs stated by ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.4. The dyadic objects are cited from ArithmeticTensorPricesPartII §8.1, and the reading modulo m, the vocabulary of port maps, the classes and the failure modulo m from PlanarPricesInPositiveCharacteristic §§2.1–2.5.",
+  "summary": "The first of ten parts writing out the diagonal argument by which the patch rule fails, for a reading φ that is dyadic or modulo an integer m ≥ 2. It owns the three definitions in which the readings differ (exponent weight, modulus, expansion), nearness in a reading with its calculus and its comparison with the norm of Mathlib's circle group, arbitrarily large scales, easy functions and emissions, panels with any number of terminals, the degenerate cases of the area identity and the comparisons of port maps with combinatorial maps and of sparse partitions with minors, local rules with integer weights and kits over any set Δ (the carriers of ArithmeticTensorPricesPartII §8.1 widened), the values in a reading of soups, hosts, patches, bundles of kits and looms, the socket lemma and full kits of decks, the seven classes and the four inputs as named statements, the diagonal (host diagonal, phase A and phase B cannot all hold), the conditional failure of the patch rule, and its failure in every reading from the inputs stated by ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.4. The dyadic objects are cited from ArithmeticTensorPricesPartII §8.1, and the reading modulo m, the vocabulary of port maps, the classes and the failure modulo m from PlanarPricesInPositiveCharacteristic §§2.1–2.5.",
   "baseline": {
     "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
     "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -327,10 +327,11 @@
           "id": "2.1",
           "kind": "theorem",
           "name": "Map.sum_exposed_eq_zero",
-          "statement": "For a port map G on a finite set: (a) if b is a list of distinct stubs and u a flow exposed on b, then Σ_(d∈b) u(d) = 0; (b) a single vertex with four stubs is a disk along its four darts in port order, and not along every order of them; (c) the map on the empty set is connected, a disk along the empty list and k-sparse for every k.",
+          "statement": "A panel with b terminals, for every b ∈ ℕ: a port map G on a finite set V with terminal : V → {none, 0, …, b − 1} such that G is connected, each i < b is the terminal of exactly one vertex r_i, the dart (r_i, 0) is a stub, and G is a disk along (r_0, 0), …, (r_(b−1), 0); for b ≥ 1 these are the panels of PlanarPricesInPositiveCharacteristic §2.2. For a port map G on a finite set: (a) if b is a list of distinct stubs and u a flow exposed on b, then Σ_(d∈b) u(d) = 0; (b) a single vertex with four stubs is a disk along its four darts in port order, and not along every order of them; (c) the map on the empty set is connected, a disk along the empty list and k-sparse for every k.",
           "hypotheses": [
             "G a port map on a finite set V",
-            "b a list of distinct stubs"
+            "b a list of distinct stubs",
+            "b ∈ ℕ, 0 included, for panels"
           ],
           "locator": {
             "source": "OAI26lib",
@@ -372,6 +373,11 @@
               "name": "area_reversed_square",
               "kind": "computation",
               "statement": "area((0, −1), (−1, 0), (0, 1), (1, 0)) = −2"
+            },
+            {
+              "name": "panel_no_terminal",
+              "kind": "degenerate",
+              "statement": "one vertex with four stubs and b = 0: flows exposed on the empty list vanish, total area 0 = area of the empty list, connected, so a panel with 0 terminals; PlanarPricesInPositiveCharacteristic §2.2 (b ≥ 1) has none"
             }
           ]
         },
@@ -528,7 +534,7 @@
           "id": "3.2",
           "kind": "definition",
           "name": "PatchRule",
-          "statement": "PR_φ: for every K ∈ ℕ there is M > 0 such that for all L, H > 2M and all large w, every patch (ArithmeticTensorPricesPartII §8.1) with at most K vertices, rules small at width w and s > 0 distinct stubs as legs has at most 2^(2w) pieces P_j for s legs (PlanarPricesInPositiveCharacteristic §2.3) with −Lw ≤ e_j ≤ (H + M)w, rules small at width 1000(K + 1)w, and at width 1000w when (−L + M)w < e_j < Hw, such that at every x ∈ (ℕ²)^s, Z(x) expands as (e_j, Z_j(x))_j in reading φ. Dyadically this is the patch rule of ArithmeticTensorPricesPartII §8.1; modulo m, that of PlanarPricesInPositiveCharacteristic §2.1(v).",
+          "statement": "A local rule: finitely many states, a message in ℕ² at every state and port, an integer weight at every state; small at width w when it has at most 2^w states, message numbers below 2^w and weights in {−1, 0, 1}. Partition function Z(x) at distinct stubs as legs: the sum of the products of the weights over the state choices whose messages are swapped across every pair of partners other than a leg and equal x_i at leg_i; patches and pieces for s legs carry such rules. The rules of ArithmeticTensorPricesPartII §8.1 are those with weights in {−1, 0, 1}. PR_φ: for every K ∈ ℕ there is M > 0 such that for all L, H > 2M and all large w, every patch with at most K vertices, rules small at width w and s > 0 distinct stubs as legs has at most 2^(2w) pieces P_j for s legs (PlanarPricesInPositiveCharacteristic §2.3) with −Lw ≤ e_j ≤ (H + M)w, rules small at width 1000(K + 1)w, and at width 1000w when (−L + M)w < e_j < Hw, such that at every x ∈ (ℕ²)^s, Z(x) expands as (e_j, Z_j(x))_j in reading φ. Dyadically this is the patch rule of ArithmeticTensorPricesPartII §8.1; modulo m, that of PlanarPricesInPositiveCharacteristic §2.1(v).",
           "hypotheses": [
             "φ a reading"
           ],
@@ -541,7 +547,9 @@
             "roadmap:ArithmeticTensorPricesPartII §8.1",
             "roadmap:PlanarPricesInPositiveCharacteristic §2.1",
             "roadmap:PlanarPricesInPositiveCharacteristic §2.3",
-            "mathlib:Filter.atTop"
+            "mathlib:Filter.atTop",
+            "mathlib:finsum",
+            "mathlib:finprod"
           ],
           "api": [
             {
@@ -570,6 +578,11 @@
               "name": "no_legs_false",
               "kind": "non-example",
               "statement": "one vertex, four stubs, one state of weight −1: closed partition function −1 is not Σ_j 2^(e_j)·1, so s = 0 must be excluded"
+            },
+            {
+              "name": "rule_not_small",
+              "kind": "non-example",
+              "statement": "one vertex, four stubs, one state of weight 2 with message (0, 0) at every port: a patch of local rules with closed partition function 2, small at no width and not a rule of ArithmeticTensorPricesPartII §8.1"
             }
           ]
         },
@@ -577,16 +590,18 @@
           "id": "3.3",
           "kind": "theorem",
           "name": "Socket.bal_iff_exists_match",
-          "statement": "Records r_v with a socket (ordered pair of keys) at each of four ports, placed at the vertices of a finite set V: (a)(i) their multiset is balanced (the multiset of sockets is unchanged by reversing every socket) iff some port map on V realises them (the socket at the partner of every dart is the reverse of the socket at the dart); (ii) if distinct darts carry distinct sockets, at most one map realises them. (b) For a deck (the data of a kit with heat except weights, with a local rule at each record), the full kit — records (r, y) for a state y of the rule of r, port sockets ((k, h), (k′, h′)) from the socket (k, k′) of r and the message (h, h′) of y — satisfies the assembly condition.",
+          "statement": "Records r_v with a socket (ordered pair of keys) at each of four ports, placed at the vertices of a finite set V: (a)(i) their multiset is balanced (the multiset of sockets is unchanged by reversing every socket) iff some port map on V realises them (the socket at the partner of every dart is the reverse of the socket at the dart); (ii) if distinct darts carry distinct sockets, at most one map realises them. A kit on b ≥ 1 terminals over a set Δ, finite or not, has the data and the assembly condition of a kit of ArithmeticTensorPricesPartII §8.1 (which takes Δ finite). (b) For a deck over a set Δ (the data of a kit with heat except weights, with a local rule at each record), the full kit — records (r, y) for a state y of the rule of r, port sockets ((k, h), (k′, h′)) from the socket (k, k′) of r and the message (h, h′) of y — satisfies the assembly condition.",
           "hypotheses": [
             "V finite",
-            "a deck on b ≥ 1 terminals over a finite set Δ for (b)"
+            "a deck on b ≥ 1 terminals over a set Δ, finite or not, for (b)"
           ],
           "locator": {
             "source": "OAI26lib",
             "where": "D/GrammarSocket.lean (Socket, InBal, sockets, Bal, Map.Match, Multiset.tab_involutive, inBal_tab, bal_tab, Map.Match.unique); D/GrammarKnit.lean (Knit, Knit.heat, Kit); D/GrammarProject.lean (Deck, Deck.full)"
           },
           "prerequisites": [
+            "target:2.1",
+            "target:3.2",
             "roadmap:ArithmeticTensorPricesPartII §8.1",
             "mathlib:Multiset"
           ],
@@ -621,7 +636,12 @@
             {
               "name": "one_realisation",
               "kind": "computation",
-              "statement": "sockets (a, b), (b, a), (c, c), (d, d), c ≠ d: the only realisation pairs 0 with 1 and fixes 2, 3"
+              "statement": "sockets (a, b), (b, a), (c, c), (d, d), a ≠ b and c ≠ d: the four sockets are distinct and the only realisation pairs 0 with 1 and fixes 2, 3"
+            },
+            {
+              "name": "coincident_keys",
+              "kind": "non-example",
+              "statement": "a = b = c = 0, d = 1: sockets (0, 0), (0, 0), (0, 0), (1, 1) are realised by the identity and the three transpositions of two of the ports 0, 1, 2, four involutions, so a ≠ b is needed for uniqueness"
             },
             {
               "name": "unbalanced",
@@ -639,10 +659,10 @@
           "id": "3.4",
           "kind": "definition",
           "name": "CompressionProperty",
-          "statement": "For a cost gate (ArithmeticTensorPricesPartII §8.1), κ_φ(j, c) = ω_φ(j + c(τ)) if the gate accepts (j, c), else 0; the bundle value of kits K_1, …, K_r at bits x_i and j is Σ κ_φ(j, Σ_i cost(c_i))·Π_i weight(c_i) over tuples of configurations; a compression in reading φ of a family of slabs (S_a) is a finite Δ with #Δ ≤ B(1), a gate with |g| ≤ 1, |l| ≤ D and kits K_a with at most 2^(B(t+100)) records and keys and charges at most 2^(B(1)) in absolute value, such that for all finite families with Σ b_(a_i) ≤ N·B(z), all bits and all j ≤ 0, ω_φ(j)·Π_i S_(a_i)(x_i) is err(N·B(z)·B(1))-near in φ the bundle value, and accepted tuples have at most N·B(z)·B(1) records and exponent in [−D, 0]; CP_φ: for all p, z, t with t ≥ 100 there is T₀ such that at every scale with T ≥ T₀ every family of slabs with at least one terminal, within size B(p) and width B(t), has a compression in φ.",
+          "statement": "Configurations, costs and cost gates of kits over a set Δ (3.3) are those of ArithmeticTensorPricesPartII §8.1 read with Δ any set; a slab with b terminals is a panel with b terminals (2.1) with a local rule (3.2) at each vertex and a bit for every state, its value S(x) the closed partition function over states with bit x_i at the terminal vertex r_i. The bundle value is a finite sum, configurations having no repeated record. For a cost gate, κ_φ(j, c) = ω_φ(j + c(τ)) if the gate accepts (j, c), else 0; the bundle value of kits K_1, …, K_r at bits x_i and j is Σ κ_φ(j, Σ_i cost(c_i))·Π_i weight(c_i) over tuples of configurations; a compression in reading φ of a family of slabs (S_a) is a finite Δ with #Δ ≤ B(1), a gate with |g| ≤ 1, |l| ≤ D and kits K_a with at most 2^(B(t+100)) records and keys and charges at most 2^(B(1)) in absolute value, such that for all finite families with Σ b_(a_i) ≤ N·B(z), all bits and all j ≤ 0, ω_φ(j)·Π_i S_(a_i)(x_i) is err(N·B(z)·B(1))-near in φ the bundle value, and accepted tuples have at most N·B(z)·B(1) records and exponent in [−D, 0]; CP_φ: for all p, z, t with t ≥ 100 there is T₀ such that at every scale with T ≥ T₀ every family of slabs with at least one terminal, within size B(p) and width B(t), has a compression in φ.",
           "hypotheses": [
             "φ a reading",
-            "Δ finite",
+            "Δ any set for kits, cost gates and bundle values; Δ finite with #Δ ≤ B(1) in a compression",
             "z, t ∈ ℕ"
           ],
           "locator": {
@@ -653,10 +673,18 @@
             "target:1.1",
             "target:1.2",
             "target:1.3",
+            "target:2.1",
+            "target:3.2",
+            "target:3.3",
             "roadmap:ArithmeticTensorPricesPartII §8.1",
             "roadmap:PlanarPricesInPositiveCharacteristic §2.1"
           ],
           "api": [
+            {
+              "name": "Knit.Valid.nodup",
+              "role": "lemma",
+              "statement": "a configuration of a kit has no repeated record, so a kit with k records has at most 2^k configurations at each x"
+            },
             {
               "name": "CostGate.coeff",
               "role": "definition",
@@ -703,6 +731,11 @@
               "name": "one_vertex_slab",
               "kind": "computation",
               "statement": "one vertex, four stubs, terminal 0, states of weights 1, −1 and bits 0, 1: value 1 at x = 0 and −1 at x = 1"
+            },
+            {
+              "name": "infinite_delta",
+              "kind": "degenerate",
+              "statement": "Δ = ℕ, b = 1, no key and no record: the assembly condition is vacuous, so a kit over ℕ; no configuration at either bit, bundle value 0 for every gate on ℕ and every j"
             }
           ]
         },
@@ -819,7 +852,7 @@
             {
               "name": "panel_cert_needs_terminal",
               "kind": "non-example",
-              "statement": "with b = 0 the last clause of a panel certificate forbids every passing labelling on a nonempty map, against the first clause"
+              "statement": "with b = 0 the last clause of a panel certificate forbids every passing labelling on a nonempty map, against the first clause on a nonempty panel with no terminal (the vertex with four stubs, 2.1)"
             },
             {
               "name": "meso_budget",
@@ -1039,12 +1072,12 @@
     {
       "roadmap": "ArithmeticTensorPricesPartII",
       "sections": ["§8.1"],
-      "what": "the dyadic objects (scales, derivability, presentations, hosts, soups, maps and the area identity, local rules, patches and the bounds of the patch rule, kits, cost gates, slabs, compressions), the inputs (a)–(e) and the first step of its route"
+      "what": "the dyadic objects (scales, derivability, presentations, hosts, soups, maps and the area identity, local rules with weights in {−1, 0, 1}, patches and the bounds of the patch rule, kits over a finite Δ, cost gates, slabs, compressions; 3.2–3.4 widen the rules, kits and slabs), the inputs (a)–(e) and the first step of its route"
     },
     {
       "roadmap": "PlanarPricesInPositiveCharacteristic",
       "sections": ["§2.1", "§2.2", "§2.3", "§2.4", "§2.5"],
-      "what": "the reading modulo m, the vocabulary of port maps and the seven classes, pieces, the inputs modulo m and the failure of the patch rule modulo every m ≥ 2"
+      "what": "the reading modulo m, the vocabulary of port maps, panels with b ≥ 1 terminals and the seven classes, pieces with small rules, the inputs modulo m and the failure of the patch rule modulo every m ≥ 2"
     },
     {
       "roadmap": "PlanarMaps",
