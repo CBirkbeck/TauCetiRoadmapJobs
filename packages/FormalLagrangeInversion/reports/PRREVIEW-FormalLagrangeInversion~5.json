@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FormalLagrangeInversion~5",
+  "head": "b831d87db865f0672712db2bdac41091160f38b3",
+  "pr": 6060,
+  "folder": "FormalLagrangeInversion",
+  "date": "2026-12-21",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 24 changed lines since 4610b53. Checked: the seven remarks of the previous report (C01, C02, N01 repaired; C03 not repaired and now the one finding, since the targeted build prints an unnecessary-simpa warning at Suggested.lean line 497, the same line as on main; C04, C05, N02 untouched and carried); bijOn_forestEdges on Tau Ceti's SimpleGraph.rootedForests elaborated, read by #check, shown equal to the copy of 7.3 by ext and simp in a probe copy, and not closed by a one-tactic probe; the changed source lines of 7.4 and 7.5 and the References (Pitman's two formulas read in the author's preprint, numbers (10.1), (10.3) and page 209 not confirmed; Drmota and Comtet no longer cited); supplier citations of DirectedMatrixTreeAndBEST 1.2, 2.1 and LaplacianSpectraAndSpanningTrees 2.1 resolved; elaboration exit 0 with 65 sorry warnings and the one of R01; dependency check 0 problems, section check 0 findings; nothing changed outside the pull request's folders; the description agrees with the head. One automatic check set aside as a false positive (a primed Mathlib name).",
+  "text": "9bafebea0c281665",
+  "supplier_gaps": "add"
+ }
+}
