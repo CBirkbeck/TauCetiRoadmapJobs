@@ -1,4 +1,17 @@
-{"review": {"status": "needs_changes", "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~1",
-            "head": "a3cae50484dab2b5c13c830c9ec5f60eec389bbf", "pr": 2205, "folder": "FreeGroupsAndLimitGroups", "date": "2026-11-11",
-            "findings": 17, "blocking": 6,
-            "notes": "Full review. Seeded sample: all 15 targets read against their sources (1.6, 2.7, 2.10, 3.2, 4.3, 6.1a, 6.2, 6.5, 6.6, 8.1, 9.1, 9.3, 9.6, 11.4a, 11.5); 11 verify, 4 have locator defects (R11-R14). 67 locators checked in 13 legally fetched sources; Serre's Trees, Chiswell and INFINITE-WORDS not verifiable (paywalled). The PR's six corrections were checked against IFT p. 28, Definitions 9-10, Notation 42, Lemma 44 and JSJ section 11.1, and hold. Gate FAIL: prnum 1, sorry-data 14, statement-hygiene 6. Depcheck: 206 roadmaps, 1898 edges, 0 problems. Suggested.lean elaborates with 86 sorry warnings and nothing else. One-tactic probe: 6 declarations tried, none closed. P1: section 11.3 basicSeq_fix is false for m,n>=1 because IFT section 7.1 formulas fix the coefficient-first word of IFT (71), not the section 6.5 form (checked by free reduction). P2: sorry-data; headlines stated on stand-ins for carriers and theorems the pinned Tau Ceti 2fd255d already has; section 7.7 headline statable (probe elaborates) but absent; section 11.5 stated only as a genus-two instance; ClassifyingSpaces Stage 2.7 citation dropped by open PRs #1807 and #1808 while TauCeti.PresentationComplex exists at the pin. Ownership against open PRs checked: no second owner; SurfaceTopology consumes sections 2.2, 2.2a and 6.0a-6.0d by section. Nine source errata recorded (IFT, KM02)."}}
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FreeGroupsAndLimitGroups~1",
+  "head": "3afa773455af63210649889c97316c732b9fc4ab",
+  "pr": 2221,
+  "folder": "FreeGroupsAndLimitGroups",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 459 changed lines since cc01c42; checked every changed statement with computed instances (7.1-7.3 encodings, 7.10 argument against IFT pp. 25-26, 7.11, 6.5, 6.7, 4.1 Check, 4.11(2), 2.4-2.5, 10.2(2) against GL-JSJ Thm 9.5, 10.9 against Effective JSJ, 11.5, 11.6 against IFT Def. 43 and Thm 11) and the six new or restated Lean headlines against the Tau Ceti carriers at f98bd9c; sample in changed passages 2.10, 7.9, 11.1 verified; 24 locators read in IFT, GL-JSJ, Effective JSJ, RECOMP; ALG, VAR-I, SUBGROUPS and KM06 not readable; automatic checks all passed, dependency check 0 problems, section check unavailable, elaboration only sorry warnings; small corrections: 10.2(2) generality, stale description paragraph, missing fingerprint record, Summary disjunction example; one untouched-text format note",
+  "text": "ac3c26336492f9f6",
+  "supplier_gaps": "add"
+ }
+}
