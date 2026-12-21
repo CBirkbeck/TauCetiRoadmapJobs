@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~34",
+  "head": "5f649e20380c6d87721322c63011a266d8722b66",
+  "pr": 7669,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 224 changed lines since 8c9484b. Checked the new section RG2.5.3 (twisting elements, canonical G_m-extension, dual (G^ x G_m)/mu_2, C-group) statement by statement and every Check on GL_n, SL_2, PGL_2, PGL_3, tori, unitary groups and products; 6 Buzzard-Gee locators against arXiv v3 (all match; one field slip, C03); the 2 Springer locators were not readable (no legal copy); 8 supplier citations to ReductiveGroups sections and SmoothRepresentationsOfLocalGroups SR.4.2 on main; 6 Tau Ceti declarations and 3 Mathlib declarations at the pin. Dependency check 0 problems; section check 0 findings; Suggested.lean (unchanged) elaborates with 11 sorry warnings and no error; no change outside the folder; no record of a layer or item lost. Seeded sample falls in no changed passage. Filed text: none.",
+  "text": "6ca7beccf3f9d893",
+  "supplier_gaps": "add"
+ }
+}
