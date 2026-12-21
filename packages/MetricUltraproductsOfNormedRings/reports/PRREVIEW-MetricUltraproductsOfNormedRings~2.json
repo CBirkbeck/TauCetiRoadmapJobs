@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-MetricUltraproductsOfNormedRings~2",
+  "head": "7fcc2379cd0d39e66a8c0f93635184768f4018e8",
+  "pr": 7675,
+  "folder": "MetricUltraproductsOfNormedRings",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at step 0: scope coverage of the general filter-level spherical-completeness headline remains unestablished. Compared cited published ultrafilter results and the OAI26lib theorem with the maintainer decision; verified publication records and immediate library contact. The seeded full-review sample, automatic-check adjudication, dependency checks and Lean elaboration were not performed because the scope gate stopped the review.",
+  "text": "35c05c1f4ef0f329",
+  "supplier_gaps": "add"
+ }
+}
