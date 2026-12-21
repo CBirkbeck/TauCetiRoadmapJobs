@@ -2,7 +2,7 @@
   "roadmap": "NoPatchRuleByDiagonalization",
   "title": "No patch rule by diagonalization",
   "parent": null,
-  "summary": "The first of ten parts writing out the diagonal argument by which the patch rule fails, for a reading φ that is dyadic or modulo an integer m ≥ 2. It owns the three definitions in which the readings differ (exponent weight, modulus, expansion), nearness in a reading with its calculus and its comparison with the norm of Mathlib's circle group, arbitrarily large scales, easy functions and emissions, panels with any number of terminals, the degenerate cases of the area identity and the comparisons of port maps with combinatorial maps and of sparse partitions with minors, local rules with integer weights and kits over any set Δ (the carriers of ArithmeticTensorPricesPartII §8.1 widened), the values in a reading of soups, hosts, patches, bundles of kits and looms, the socket lemma and full kits of decks, the seven classes and the four inputs as named statements, the diagonal (host diagonal, phase A and phase B cannot all hold), the conditional failure of the patch rule, and its failure in every reading from the inputs stated by ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.4. The dyadic objects are cited from ArithmeticTensorPricesPartII §8.1, and the reading modulo m, the vocabulary of port maps, the classes and the failure modulo m from PlanarPricesInPositiveCharacteristic §§2.1–2.5.",
+  "summary": "The first of ten parts writing out the diagonal argument by which the patch rule fails, for a reading φ that is dyadic or modulo an integer m ≥ 2. It owns the three definitions in which the readings differ (exponent weight, modulus, expansion), nearness in a reading with its calculus and its comparison with the norm of Mathlib's circle group, arbitrarily large scales, easy functions and emissions, flows with values in ℚ or ℚ² exposed on any list of darts with disks and open lifts along any list, panels with any number of terminals, the degenerate cases of the area identity and the comparisons of port maps with combinatorial maps and of sparse partitions with minors, local rules with integer weights and kits over any set Δ (the carriers of ArithmeticTensorPricesPartII §8.1 widened), the values in a reading of soups, hosts, patches, bundles of kits and looms, the socket lemma and full kits of decks, the seven classes and the four inputs as named statements, the diagonal (host diagonal, phase A and phase B cannot all hold), the conditional failure of the patch rule, and its failure in every reading from the inputs stated by ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.4. The dyadic objects are cited from ArithmeticTensorPricesPartII §8.1, and the reading modulo m, the vocabulary of port maps, the classes and the failure modulo m from PlanarPricesInPositiveCharacteristic §§2.1–2.5.",
   "baseline": {
     "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
     "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -327,10 +327,11 @@
           "id": "2.1",
           "kind": "theorem",
           "name": "Map.sum_exposed_eq_zero",
-          "statement": "A panel with b terminals, for every b ∈ ℕ: a port map G on a finite set V with terminal : V → {none, 0, …, b − 1} such that G is connected, each i < b is the terminal of exactly one vertex r_i, the dart (r_i, 0) is a stub, and G is a disk along (r_0, 0), …, (r_(b−1), 0); for b ≥ 1 these are the panels of PlanarPricesInPositiveCharacteristic §2.2. For a port map G on a finite set: (a) if b is a list of distinct stubs and u a flow exposed on b, then Σ_(d∈b) u(d) = 0; (b) a single vertex with four stubs is a disk along its four darts in port order, and not along every order of them; (c) the map on the empty set is connected, a disk along the empty list and k-sparse for every k.",
+          "statement": "For a port map G on a finite set V and a list b of darts, in which a dart may occur more than once and need not be a stub: a flow exposed on b with values in A = ℚ or A = ℚ² is a function u from the darts to A with sum 0 at every vertex and u(d′) = −u(d) for every dart d not occurring in b, d′ its partner; for values in ℚ² its total area is Σ_v area(u(v, 0), u(v, 1), u(v, 2), u(v, 3)); G is a disk along b when every flow exposed on b with values in ℚ² has total area area(u(b)), and lifts openly along b when every list l in ℚ² of the length of b with sum 0 is u(b) for a flow exposed on b with values in ℚ² of total area area(l); along a list of distinct stubs these are the area identity of ArithmeticTensorPricesPartII §8.1 and the flows and open lifts of PlanarPricesInPositiveCharacteristic §2.2. A panel with b terminals, for every b ∈ ℕ: a port map G on a finite set V with terminal : V → {none, 0, …, b − 1} such that G is connected, each i < b is the terminal of exactly one vertex r_i, the dart (r_i, 0) is a stub, and G is a disk along (r_0, 0), …, (r_(b−1), 0); for b ≥ 1 these are the panels of PlanarPricesInPositiveCharacteristic §2.2. For a port map G on a finite set: (a) if b is a list of distinct stubs and u a flow exposed on b, with values in ℚ or ℚ², then Σ_(d∈b) u(d) = 0; (b) a single vertex with four stubs is a disk along its four darts in port order, and not along every order of them; (c) the map on the empty set is connected, a disk along the empty list and k-sparse for every k; (d) for every list b of darts, the flows exposed on b with values in ℚ, and those with values in ℚ², form ℚ-vector spaces, a function from the darts to ℚ² is a flow exposed on b exactly when both coordinates are flows exposed on b with values in ℚ, and the first coordinates of the flows exposed on the empty list with values in ℚ² are exactly the flows exposed on the empty list with values in ℚ.",
           "hypotheses": [
             "G a port map on a finite set V",
-            "b a list of distinct stubs",
+            "flows, disks, open lifts and (d): b any list of darts, repetitions and darts that are not stubs allowed",
+            "(a): b a list of distinct stubs",
             "b ∈ ℕ, 0 included, for panels"
           ],
           "locator": {
@@ -342,6 +343,26 @@
             "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
           ],
           "api": [
+            {
+              "name": "Map.Flow",
+              "role": "definition",
+              "statement": "a flow exposed on a list b of darts with values in ℚ or ℚ²: sum 0 at every vertex and u(d′) = −u(d) for every dart d not occurring in b"
+            },
+            {
+              "name": "Map.Disk",
+              "role": "definition",
+              "statement": "G is a disk along a list b of darts when every flow exposed on b with values in ℚ² has total area area(u(b))"
+            },
+            {
+              "name": "Map.OpenLift",
+              "role": "definition",
+              "statement": "G lifts openly along a list b of darts when every list l in ℚ² of the length of b with sum 0 is u(b) for a flow exposed on b with values in ℚ² of total area area(l)"
+            },
+            {
+              "name": "Map.flow_iff_coordinates",
+              "role": "characterisation",
+              "statement": "for every list b, a function from the darts to ℚ² is a flow exposed on b iff both coordinates are flows exposed on b with values in ℚ; flows form ℚ-vector spaces"
+            },
             {
               "name": "Map.disk_single",
               "role": "constructor",
@@ -378,6 +399,21 @@
               "name": "panel_no_terminal",
               "kind": "degenerate",
               "statement": "one vertex with four stubs and b = 0: flows exposed on the empty list vanish, total area 0 = area of the empty list, connected, so a panel with 0 terminals; PlanarPricesInPositiveCharacteristic §2.2 (b ≥ 1) has none"
+            },
+            {
+              "name": "flow_nonstub_list",
+              "kind": "computation",
+              "statement": "one vertex with the ports 0, 1 paired and 2, 3 stubs, b = ((v, 0), (v, 1)): the flows are (a, −a, 0, 0) with a in ℚ or ℚ²; total area 0 = area(a, −a), so a disk along b, and every (x, −x) is u(b) for (x, −x, 0, 0) of total area 0, so it lifts openly along b; a definition along distinct stubs only does not apply"
+            },
+            {
+              "name": "repeated_dart_disk_not_open_lift",
+              "kind": "non-example",
+              "statement": "one vertex with four stubs, b = ((v, 0), (v, 0)): the only flow is 0, so a disk along b; ((1, 0), (−1, 0)) has sum 0 but u(b) has two equal entries, so it does not lift openly along b"
+            },
+            {
+              "name": "boundary_sum_hypotheses",
+              "kind": "non-example",
+              "statement": "(a) needs both hypotheses: ports 0, 1 paired and b = ((v, 0)), not a stub: flows (a, −a, 0, 0), sum along b is a; four stubs and b = ((v, 0), (v, 0), (v, 1)), not distinct: flows (a, −a, 0, 0), sum along b is a + a − a = a"
             }
           ]
         },
@@ -1072,12 +1108,12 @@
     {
       "roadmap": "ArithmeticTensorPricesPartII",
       "sections": ["§8.1"],
-      "what": "the dyadic objects (scales, derivability, presentations, hosts, soups, maps and the area identity, local rules with weights in {−1, 0, 1}, patches and the bounds of the patch rule, kits over a finite Δ, cost gates, slabs, compressions; 3.2–3.4 widen the rules, kits and slabs), the inputs (a)–(e) and the first step of its route"
+      "what": "the dyadic objects (scales, derivability, presentations, hosts, soups, maps and the area identity along distinct stubs, local rules with weights in {−1, 0, 1}, patches and the bounds of the patch rule, kits over a finite Δ, cost gates, slabs, compressions; 3.2–3.4 widen the rules, kits and slabs), the inputs (a)–(e) and the first step of its route"
     },
     {
       "roadmap": "PlanarPricesInPositiveCharacteristic",
       "sections": ["§2.1", "§2.2", "§2.3", "§2.4", "§2.5"],
-      "what": "the reading modulo m, the vocabulary of port maps, panels with b ≥ 1 terminals and the seven classes, pieces with small rules, the inputs modulo m and the failure of the patch rule modulo every m ≥ 2"
+      "what": "the reading modulo m, the vocabulary of port maps (its flows and open lifts along distinct stubs being the instances of 2.1), panels with b ≥ 1 terminals and the seven classes, pieces with small rules, the inputs modulo m and the failure of the patch rule modulo every m ≥ 2"
     },
     {
       "roadmap": "PlanarMaps",
