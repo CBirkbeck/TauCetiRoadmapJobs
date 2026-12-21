@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-ZerosOfEllipticLFunctions~2",
+  "head": "8cae90537e393c9f8c814e78a29204dc73019274",
+  "pr": 7622,
+  "folder": "ZerosOfEllipticLFunctions",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 made afresh and stopped the review: README read in full; openai/math at commit 25d68c0 read (lean/docs/386.md, RankCircuits/Arithmetic.lean, Analytic/HW/Radial.lean, Lap.lean, Continue.lean, HW.lean, Window/Kernel.lean, first pages of the preprint); Suz22 arXiv v2 read; venues of Mes86 (Numdam), Bob13 and Suz22 (Crossref) verified. Symmetric-power headline 6.3 has no refereed source and is excluded from the Lean formalisation, so maintainers' decision 1 does not cover it. No other step of the review was made; the automatic checks all passed at this head.",
+  "text": "319072db25d7391a",
+  "supplier_gaps": "add"
+ }
+}
