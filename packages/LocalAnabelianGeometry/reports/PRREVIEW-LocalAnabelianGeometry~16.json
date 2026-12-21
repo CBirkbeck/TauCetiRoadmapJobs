@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalAnabelianGeometry~16",
+  "head": "cc8988c3e25baa0f21a163e5825be03bb892799c",
+  "pr": 6684,
+  "folder": "LocalAnabelianGeometry",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 58 changed lines since ef656da. Checked: the new Frobenius criterion of 2.2 in both directions against the pinned IsArithFrobeniusLift, isArithFrobeniusLift_iff and IsArithFrobeniusLift.coe_localCyclotomicCharacter; the finite-set argument and the Q_5, l=2 Check recomputed; the Lean signature against the README and four one-tactic probes (all fail, not padding); the two supplier citations of the changed Needs line resolved on main; the fingerprint record (strengthened, correct); the description against the head. The seeded sample falls in no changed or affected passage. Automatic checks all passed; dependency check 0 problems; section check 0 findings; elaboration with sorry warnings only. One small correction (the clause 'All l != p are needed' overstates: cofinite sets suffice). Hoshi 2021 not readable.",
+  "text": "713e987881a8f92f",
+  "supplier_gaps": "add"
+ }
+}
