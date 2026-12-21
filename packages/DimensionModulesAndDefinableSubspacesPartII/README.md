@@ -259,7 +259,7 @@ Route:
 - (a) A ↦ Â commutes with ⊓ and ⊔ (the operations with t = 1) and fixes ⊥ and ⊤ (10.4(c)). So it commutes with images tA + ⊥ and preimages ⊤ ∩ t⁻¹B (DimensionModulesAndDefinableSubspaces §3.4(b)), all read through points (§5.1 there). rel(Â, B̂) = v(Â) − v(Â ⊓ B̂) = rel(A, B) by 10.1(b). δ is d (§5.2(a) there), so the image is dense by 10.2(b). The target is strict and complete by §5.2(a), (b) there, Ĉ being complete (10.2).
 - (b) χ keeps rel between strict systems, so it is injective and an isometry for δ. N is complete for δ (ContinuousRankLatticesAndFiltrations §10.1), so the image of each Sub_N(ι) is complete, hence closed (Mathlib `IsUniformInducing.isComplete_range`, `IsComplete.isClosed`). It contains the dense image of (a), so χ is onto. The inverse of a bijective morphism keeps ∩, +, images and preimages, as χ does.
 
-*Needs:* §§10.1, 10.2 and 10.4; DimensionModulesAndDefinableSubspaces 3.4; DimensionModulesAndDefinableSubspaces 5.1; DimensionModulesAndDefinableSubspaces 5.2; ContinuousRankLatticesAndFiltrations 9.3; ContinuousRankLatticesAndFiltrations 10.1; ContinuousRankLatticesAndFiltrations 11.6; Mathlib `IsUniformInducing.isComplete_range`, `IsComplete.isClosed`.
+*Needs:* §§10.1, 10.2 and 10.4; DimensionModulesAndDefinableSubspaces 3.4; DimensionModulesAndDefinableSubspaces 5.1; DimensionModulesAndDefinableSubspaces 5.2; ContinuousRankLatticesAndFiltrations §9.3; ContinuousRankLatticesAndFiltrations §10.1; ContinuousRankLatticesAndFiltrations §11.6; Mathlib `IsUniformInducing.isComplete_range`, `IsComplete.isClosed`.
 
 **Checks.**
 
@@ -274,7 +274,7 @@ The field calculus with val = 0, whose completion is a point in every arity; the
 
 ### Dependencies
 
-10.1 uses DimensionModulesAndDefinableSubspaces 1.1 and DimensionModulesAndDefinableSubspaces 1.2. 10.2 uses 10.1 and DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 1.2 and DimensionModulesAndDefinableSubspaces 2.1. 10.3 uses 10.1, 10.2 and DimensionModulesAndDefinableSubspaces 3.3, DimensionModulesAndDefinableSubspaces 4.1 and DimensionModulesAndDefinableSubspaces 7.3. 10.4 uses 10.1, 10.2 and DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 1.3 and DimensionModulesAndDefinableSubspaces 6.1. 10.5 uses 9.1, 9.2, 10.1, 10.2 and DimensionModulesAndDefinableSubspaces 1.2, DimensionModulesAndDefinableSubspaces 3.1, DimensionModulesAndDefinableSubspaces 4.1 and DimensionModulesAndDefinableSubspaces 7.2. 10.6 uses 10.1, 10.2, 10.4, DimensionModulesAndDefinableSubspaces 3.4, DimensionModulesAndDefinableSubspaces 5.1 and DimensionModulesAndDefinableSubspaces 5.2, and ContinuousRankLatticesAndFiltrations 9.3, ContinuousRankLatticesAndFiltrations 10.1 and ContinuousRankLatticesAndFiltrations 11.6. The Checks of 10.2 and 10.4–10.6 also use 10.3 and DimensionModulesAndDefinableSubspaces 4.1, DimensionModulesAndDefinableSubspaces 5.2 and DimensionModulesAndDefinableSubspaces 6.1; those of 10.3 use DimensionModulesAndDefinableSubspaces 1.2.
+10.1 uses DimensionModulesAndDefinableSubspaces 1.1 and DimensionModulesAndDefinableSubspaces 1.2. 10.2 uses 10.1 and DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 1.2 and DimensionModulesAndDefinableSubspaces 2.1. 10.3 uses 10.1, 10.2 and DimensionModulesAndDefinableSubspaces 3.3, DimensionModulesAndDefinableSubspaces 4.1 and DimensionModulesAndDefinableSubspaces 7.3. 10.4 uses 10.1, 10.2 and DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 1.3 and DimensionModulesAndDefinableSubspaces 6.1. 10.5 uses 9.1, 9.2, 10.1, 10.2 and DimensionModulesAndDefinableSubspaces 1.2, DimensionModulesAndDefinableSubspaces 3.1, DimensionModulesAndDefinableSubspaces 4.1 and DimensionModulesAndDefinableSubspaces 7.2. 10.6 uses 10.1, 10.2, 10.4, DimensionModulesAndDefinableSubspaces 3.4, DimensionModulesAndDefinableSubspaces 5.1 and DimensionModulesAndDefinableSubspaces 5.2, and ContinuousRankLatticesAndFiltrations §9.3, ContinuousRankLatticesAndFiltrations §10.1 and ContinuousRankLatticesAndFiltrations §11.6. The Checks of 10.2 and 10.4–10.6 also use 10.3 and DimensionModulesAndDefinableSubspaces 4.1, DimensionModulesAndDefinableSubspaces 5.2 and DimensionModulesAndDefinableSubspaces 6.1; those of 10.3 use DimensionModulesAndDefinableSubspaces 1.2.
 
 ## Layer 11: Reductions from values on generators
 
@@ -394,7 +394,7 @@ Route: lifts exist. If s′, t′ and c′ lift s, t and c ∈ S, then s′ + t�
 **Checks.**
 
 - *ℤ/4 to 𝔽₂.* For the subquotient 2·(ℤ/4)^ι ⊆ A, with S = 𝔽₂ and ℓ the identity of 𝔽₂ = ℤ/2ℤ, A ↦ A/2·(ℤ/4)^ι is a bijection onto the subspaces of 𝔽₂^ι. It matches hom and both operations, and val_ℓ A = (length(A)/2 − #ι/2)/(1/2) = dim_(𝔽₂)(A/2·(ℤ/4)^ι). So 𝒲_ℓ is the field calculus of 𝔽₂.
-- *Lattices to a quotient ring.* For the lattices between (π^n·O)^ι and O^ι, with S = O/π^n·O and ℓ the identity, A ↦ A/(π^n·O)^ι identifies 𝒲_ℓ with the submodules of (O/π^n·O)^ι, valued by length/n.
+- *Lattices to a quotient ring.* For n ≥ 1 and the lattices between (π^n·O)^ι and O^ι, with S = O/π^n·O and ℓ the identity, A ↦ A/(π^n·O)^ι identifies 𝒲_ℓ with the submodules of (O/π^n·O)^ι, valued by length/n.
 - *No change of ring.* For S = R and ℓ the quotient map, 𝒲_ℓ is the calculus of 12.1(a) with its value normalised.
 
 (LSABC26, RM/Subquotient.lean: valuedModule, val_coe, val_sub, mem_hom_iff, coe_le_coe, coe_infComap, coe_mapSup, relVal_coe, dist_coe and isUniformInducing_coe. The source takes one chosen lift; the statement for every lift is mem_hom_congr there.)
@@ -414,7 +414,7 @@ Route: (R1) is 12.1(b), with the order of N (12.3(b)). (R3) and (R4) are 12.3(b)
 - *Completeness is needed.* In the dyadic calculus, the family of all subspaces is a subquotient of length 1 with 𝔞 = 0. For ℓ the identity, 𝒲_ℓ is the dyadic calculus, which fails (R2) and is not a dimension module.
 - *Finite-mass systems: sub-quotients.* Let (D, rel) be a finite-mass system and N its strict calculus (DimensionModulesAndDefinableSubspaces §5.3), complete by §5.3(c) there. For B ⊊ A in Sub(1), the S ∈ D(ι) with B^ι ⊆ S ⊆ A^ι form a subquotient of N, closed in every arity, of length rel(A, B), with annihilator {c ∈ R : cA ⊆ B}. For ℓ the quotient map R → R/𝔞, S ↦ S/B^ι identifies 𝒲_ℓ with the dimension module (§6.2(b) there) of the sub-quotient A/B of ContinuousRankLatticesAndFiltrations §12.3, whose rank rel(S, B^ι) is rel(A, B) times val_ℓ.
 - *Closed systems modulo a prime.* Let 𝒯 be a closed system over R (LatticeSystemsWithRealScalingAndPlaces §4.1). Its lattices form a strict calculus (DimensionModulesAndDefinableSubspaces §2.1, Checks), complete in every arity by LatticeSystemsWithRealScalingAndPlaces §3.2(b) and DimensionModulesAndDefinableSubspaces §4.1(e). The closed subspaces between scale_1(o^ι) and o^ι are lattices and form a subquotient of length 1, closed in every arity (LatticeSystemsWithRealScalingAndPlaces §9.1). For R = ℤ under the scalar condition at a prime P (LatticeSystemsWithRealScalingAndPlaces §4.2), P·o = scale_1(o), so 𝔞 = Pℤ. For ℓ the identity of 𝔽_P, 𝒲_ℓ is the dimension module of the finite-mass system of mass 1 of LatticeSystemsWithRealScalingAndPlaces §§9.1 and 9.3(a), through its embedding e.
-- The subquotients of the ℤ/4 calculus and of the lattice calculus in 12.1, Checks, have finitely many members in each arity, or integer distances, so they are complete, and their 𝒲_ℓ are dimension modules.
+- The subquotients of the ℤ/4 calculus and of the lattice calculus in 12.1, Checks, the latter for n ≥ 1, have finitely many members in each arity, or integer distances, so they are complete, and their 𝒲_ℓ are dimension modules.
 
 (LSABC26, RM/Subquotient.lean, rankModule, for natural lengths n ≥ 1 and closed families in a complete N.)
 
@@ -435,11 +435,11 @@ Route: for t over S with a lift t′, φ(A ∩ t′⁻¹B) = φA ∩ t′⁻¹φ
 
 ### Examples
 
-Subgroups of (ℤ/4)^ι above 2·(ℤ/4)^ι, a subquotient of length 1/2 that becomes the field calculus of 𝔽₂; lattices between (π^n·O)^ι and O^ι, which become the submodules of (O/π^n·O)^ι; sub-quotients of finite-mass systems; closed subspaces of a closed system between scale_1(o^ι) and o^ι; the dyadic calculus, which is not complete.
+Subgroups of (ℤ/4)^ι above 2·(ℤ/4)^ι, a subquotient of length 1/2 that becomes the field calculus of 𝔽₂; lattices between (π^n·O)^ι and O^ι, which for n ≥ 1 become the submodules of (O/π^n·O)^ι; sub-quotients of finite-mass systems; closed subspaces of a closed system between scale_1(o^ι) and o^ι; the dyadic calculus, which is not complete.
 
 ### Dependencies
 
-12.1 uses DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 2.1, DimensionModulesAndDefinableSubspaces 3.4 and DimensionModulesAndDefinableSubspaces 4.6. 12.2 uses 12.1 and DimensionModulesAndDefinableSubspaces 1.1 and DimensionModulesAndDefinableSubspaces 3.3. 12.3 uses 12.1, 12.2 and DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 2.1, DimensionModulesAndDefinableSubspaces 3.1 and DimensionModulesAndDefinableSubspaces 4.1. 12.4 uses 12.1, 12.3 and DimensionModulesAndDefinableSubspaces 1.2 and DimensionModulesAndDefinableSubspaces 6.1. 12.5 uses 12.3 and DimensionModulesAndDefinableSubspaces 7.3. The Checks of 12.4 also use DimensionModulesAndDefinableSubspaces 2.1, DimensionModulesAndDefinableSubspaces 4.1, DimensionModulesAndDefinableSubspaces 5.3 and DimensionModulesAndDefinableSubspaces 6.2, ContinuousRankLatticesAndFiltrations 12.3, and LatticeSystemsWithRealScalingAndPlaces 3.2, LatticeSystemsWithRealScalingAndPlaces 4.1, LatticeSystemsWithRealScalingAndPlaces 4.2, LatticeSystemsWithRealScalingAndPlaces 9.1 and LatticeSystemsWithRealScalingAndPlaces 9.3; those of 12.5 use DimensionModulesAndDefinableSubspaces 7.3.
+12.1 uses DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 2.1, DimensionModulesAndDefinableSubspaces 3.4 and DimensionModulesAndDefinableSubspaces 4.6. 12.2 uses 12.1 and DimensionModulesAndDefinableSubspaces 1.1 and DimensionModulesAndDefinableSubspaces 3.3. 12.3 uses 12.1, 12.2 and DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 2.1, DimensionModulesAndDefinableSubspaces 3.1 and DimensionModulesAndDefinableSubspaces 4.1. 12.4 uses 12.1, 12.3 and DimensionModulesAndDefinableSubspaces 1.2 and DimensionModulesAndDefinableSubspaces 6.1. 12.5 uses 12.3 and DimensionModulesAndDefinableSubspaces 7.3. The Checks of 12.4 also use DimensionModulesAndDefinableSubspaces 2.1, DimensionModulesAndDefinableSubspaces 4.1, DimensionModulesAndDefinableSubspaces 5.3 and DimensionModulesAndDefinableSubspaces 6.2, ContinuousRankLatticesAndFiltrations §12.3, and LatticeSystemsWithRealScalingAndPlaces §3.2, LatticeSystemsWithRealScalingAndPlaces §4.1, LatticeSystemsWithRealScalingAndPlaces §4.2, LatticeSystemsWithRealScalingAndPlaces §9.1 and LatticeSystemsWithRealScalingAndPlaces §9.3; those of 12.5 use DimensionModulesAndDefinableSubspaces 7.3.
 
 ## Layer 13: Log-volume functions and their realisation
 
@@ -471,7 +471,7 @@ Route:
 - (d) Let v have no rows. Then v, diag(v, v) and their products with the zero matrix map onto R^∅ = 0 and kill every vector, so (b), with the zero matrix as θ, gives vol(diag(v, v), (a, a)) ≤ vol(v, a) and the reverse inequality. By (V3) the left side is 2·vol(v, a), so vol(v, a) = 0.
 - (e) (V1) with l = 1 and θ = 1, which is label-increasing from a′ to a.
 
-*Needs:* RealisationOfMatrixRankFunctionals 1.1; Mathlib `Matrix.fromBlocks`, `Matrix.mulVec_surjective_iff_exists_right_inverse`.
+*Needs:* RealisationOfMatrixRankFunctionals §1.1; Mathlib `Matrix.fromBlocks`, `Matrix.mulVec_surjective_iff_exists_right_inverse`.
 
 **Checks.**
 
@@ -499,7 +499,7 @@ Route:
 - (c) The stacked matrix of tw + w′ is the equation matrix of w ∩ t⁻¹w′ (DimensionModulesAndDefinableSubspaces §8.1), so these two terms cancel in the sum. The stacked matrix of w ∩ t⁻¹w′ kills (x, x′) exactly when kx = px = 0 and k′x′ = p′x′ = 0, as diag([k; p], [k′; p′]) does, with as many rows; by 13.1(c) and (V3) its vol is vol([k; p]) + vol([k′; p′]). The equation matrix of tw + w′ is diag(k, k′), of vol vol(k) + vol(k′) by (V3). What remains is vol(w) + vol(w′).
 - (d) vol(k) = 0 by 13.1(d), and [k; p] and p have the same columns, kernel and number of rows (13.1(c)).
 
-*Needs:* §13.1; DimensionModulesAndDefinableSubspaces 8.1; RealisationOfMatrixRankFunctionals 1.1; Mathlib `Matrix.mulVec_surjective_iff_isUnit`.
+*Needs:* §13.1; DimensionModulesAndDefinableSubspaces 8.1; RealisationOfMatrixRankFunctionals §1.1; Mathlib `Matrix.mulVec_surjective_iff_isUnit`.
 
 **Checks.**
 
@@ -571,7 +571,7 @@ Constants per row; the rank of the columns labelled 1, whose calculus completes 
 
 ### Dependencies
 
-13.1 uses RealisationOfMatrixRankFunctionals 1.1. 13.2 uses 13.1, DimensionModulesAndDefinableSubspaces 8.1 and RealisationOfMatrixRankFunctionals 1.1. 13.3 uses 13.2 and DimensionModulesAndDefinableSubspaces 1.1 and DimensionModulesAndDefinableSubspaces 8.1. 13.4 uses 10.1, 10.2, 13.2, 13.3 and DimensionModulesAndDefinableSubspaces 3.2 and DimensionModulesAndDefinableSubspaces 8.1. 13.5 uses 9.3, 10.1, 10.2, 13.3, 13.4 and DimensionModulesAndDefinableSubspaces 7.3 and DimensionModulesAndDefinableSubspaces 8.1. The Checks of 13.1 also use RealisationOfMatrixRankFunctionals 6.1 and RealisationOfMatrixRankFunctionals 6.2; those of 13.2 and 13.4 use DimensionModulesAndDefinableSubspaces 8.2; those of 13.3 use 9.3.
+13.1 uses RealisationOfMatrixRankFunctionals §1.1. 13.2 uses 13.1, DimensionModulesAndDefinableSubspaces 8.1 and RealisationOfMatrixRankFunctionals §1.1. 13.3 uses 13.2 and DimensionModulesAndDefinableSubspaces 1.1 and DimensionModulesAndDefinableSubspaces 8.1. 13.4 uses 10.1, 10.2, 13.2, 13.3 and DimensionModulesAndDefinableSubspaces 3.2 and DimensionModulesAndDefinableSubspaces 8.1. 13.5 uses 9.3, 10.1, 10.2, 13.3, 13.4 and DimensionModulesAndDefinableSubspaces 7.3 and DimensionModulesAndDefinableSubspaces 8.1. The Checks of 13.1 also use RealisationOfMatrixRankFunctionals §6.1 and RealisationOfMatrixRankFunctionals §6.2; those of 13.2 and 13.4 use DimensionModulesAndDefinableSubspaces 8.2; those of 13.3 use 9.3.
 
 ## Downstream consumers
 
@@ -591,7 +591,7 @@ Stated elsewhere and used here, not restated:
 
 - DimensionModulesAndDefinableSubspaces: submodule calculi, their pseudometric, contraction and completeness (§§1.1–1.3); strict calculi (§2.1); subspaces, their lattice, products, rules and least and greatest subspaces (§§3.1–3.4); relative values, the metric and the mass and dimension formulas (§§4.1 and 4.6); the measured system of a strict calculus with ⊥ and ⊤ and back (§§5.1–5.3); dimension modules (§§6.1–6.2); lax maps, reductions and exact maps (§§7.1–7.3); labelled formulas, their values, definable subspaces, transport by exact maps and clearing denominators (§§8.1–8.5). This roadmap continues it in the direction its scope names; its numbering continues that roadmap's.
 - ContinuousRankLatticesAndFiltrations: morphisms of submodule systems (§9.3), measured systems and their completeness (§10.1), and the completion of measured systems (§11.6), which 10.6 identifies with the completion here for strict calculi with least and greatest subspaces. Its sub-quotients A/B of strict complete measured systems (§12.3) are, for finite-mass systems, the subquotients of 12.1 between B^ι and A^ι, compared in a Check of 12.4.
-- RealisationOfMatrixRankFunctionals: label-increasing matrices (§1.1), which are the source's matrices that respect labels. Its one-sided labelled functionals (§§6.1–6.2) are nonnegative and vanish at zero matrices; they are log-volume functions (13.1, Checks). Log-volume functions are given on surjective matrices by (V1) and (V2), may be negative, and are realised here in calculi without least or greatest subspaces, while that roadmap realises its functionals in finite-mass systems (§6.6 there).
+- RealisationOfMatrixRankFunctionals: label-increasing matrices (§1.1), which are the source's matrices that respect labels. Its one-sided labelled functionals (§§6.1–6.2) are nonnegative and vanish at zero matrices; they are log-volume functions (13.1, Checks). Log-volume functions are given on surjective matrices by (V1) and (V2), may be negative, and are realised here in strict complete calculi, which need not have least or greatest subspaces, while that roadmap realises its functionals in finite-mass systems (§6.6 there).
 - LatticeSystemsWithRealScalingAndPlaces: closed systems (§4.1) and their reduction to a finite-mass system of mass 1 over 𝔽_P (§§9.1 and 9.3(a)), which is an instance of 12.4 (Checks there). Its coefficients ℚ (§9.3(b)), on the same family, are not a change of scalars of 12.3: under the trivial scalar condition (§4.2) no nonzero integer maps o into scale_1(o), so the annihilator is 0, and there is no ring map ℚ → ℤ; the ℚ-structure comes from the nonzero integers acting bijectively.
 - Mathlib: completions of pseudometric spaces and the extension of uniformly continuous maps, closed and complete sets, ideals and quotient rings, matrices and their block forms, monoid homomorphisms and actions, localisations.
 
@@ -619,7 +619,7 @@ Outside this roadmap:
 
 ### From Tau Ceti
 
-Nothing. The pinned Tau Ceti has no submodule calculus, completion of a lattice with a real value, subquotient of a family of subspaces or log-volume function; its subquotients are those of homological algebra.
+Nothing. The pinned Tau Ceti has no submodule calculus, completion of a lattice with a real value, subquotient of a family of subspaces or log-volume function; its subquotients are quotients of submodules.
 
 ### From TauCetiRoadmap.DimensionModulesAndDefinableSubspaces
 
