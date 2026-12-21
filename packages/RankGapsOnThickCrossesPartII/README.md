@@ -45,13 +45,19 @@ score gap, and Layer 15 frames, letters and bounded exponent.
 
 - **The first part.** RankGapsOnThickCrosses is cited by its section numbers, as
   "RankGapsOnThickCrosses §k.n". Its Conventions (i)–(iv) hold here. Schemes are arbitrary, and no
-  universe restriction is part of any statement. h^i and χ are those of its Convention (i), and M(t)
-  = M ⊗ H^t. "(EB)" names the facts of its §0.2. Pos q = {0, 1, …, q}, sign(0) = 1 and sign(i) = −1
-  for i ≠ 0, and #S is the number of elements of a finite set S. The following are those of its
-  Layers 1 and 2: flags, panels, tilts and boards, marks Mark_d = {Y, W} × {0, …, d − 1}, axes a_Y =
-  y and a_W = w, z = y + w, the open set U_z, the thickenings D_n, the cochain rings C^i, twisted
-  bundles, their sections, morphisms and classes, charges, neutral and calm classes, levels, warps
-  and looms. Here Off(i) = Pos q ∖ {i} and [R] = {0, …, R − 1}.
+  universe restriction is part of any statement. h^i and χ are those of its Convention (i), and
+  M(t) = M ⊗ H^t. "(EB)" names the facts on étale direct images along integral morphisms listed in
+  its Convention (iii), which are theorems of SchemeAndStackFoundations §2.11, of the section of
+  SchemeAndStackFoundations Layer 2 on étale direct images along integral morphisms (exactness,
+  geometric lifts and stalks), and of EtaleCohomologyFoundations §F.0.4; the stalk clause is that
+  the stalk of a direct image along a finite morphism at a geometric point with algebraically closed
+  field is the product of the stalks at its lifts with the same field. Pos q = {0, 1, …, q},
+  sign(0) = 1 and sign(i) = −1 for i ≠ 0, and #S is the number of elements of a finite set S. The
+  following are those of its Layers 1 and 2: flags, panels, tilts and boards, marks
+  Mark_d = {Y, W} × {0, …, d − 1}, axes a_Y = y and a_W = w, z = y + w, the open set U_z, the
+  thickenings D_n, the cochain rings C^i, twisted bundles, their sections, morphisms and classes,
+  charges, neutral and calm classes, levels, warps and looms. Here Off(i) = Pos q ∖ {i} and
+  [R] = {0, …, R − 1}.
 - **Coordinates on a panel.** On a panel H_x = H (RankGapsOnThickCrosses §1.2). Fix a generator e
   of the stalk of H at every geometric point of X, equal to z at the geometric points centred in
   U_z. The coordinate of a section s of H^t is s/e^t ∈ C⁰(X). It is a section of the twisted line
@@ -62,7 +68,7 @@ score gap, and Layer 15 frames, letters and bounded exponent.
 - **Marked geometric points.** Fix an algebraic closure k̄ of k. For each s ∈ Mark_d let
   p̄_s : Spec k̄ → X be the geometric point centred at the k-rational marked point p_s
   (RankGapsOnThickCrosses §1.2). Its field is algebraically closed, so it is one of the indexing
-  points of the cochain rings (RankGapsOnThickCrosses §0.3). It is a geometric point of every D_n
+  points of the cochain rings (RankGapsOnThickCrosses §2.1). It is a geometric point of every D_n
   with n ≥ 1, as the ideal of D_n maps to 0 in the residue field of p_s.
 - **The constant of a tilt.** Let T be a tilt of scale r on a panel over k. Its two isomorphisms
   φ_x and φ are isomorphisms T^*H ≅ H^r, so φ = c_T·φ_x for a unit c_T of Γ(X, O_X). This ring is
@@ -76,8 +82,7 @@ score gap, and Layer 15 frames, letters and bounded exponent.
 - **Pushes.** Let f : X → Y be finite, flat and of rank r at every point, with Y nonempty. A *push*
   of a neutral twisted bundle E along f is a neutral twisted bundle on Y whose class is the direct
   image f_*[E] of RankGapsOnThickCrosses §2.5. Its vector bundle is f_*V(E), and two pushes of E are
-  isomorphic. The push law of 15.1 is this notion in coordinates. It is not the push law of good
-  pushes in TwistedBundlesAndHermitianPencils.
+  isomorphic. The push law of 15.1 is this notion in coordinates.
 - **Normalised dimensions.** For neutral V on a thickening D_n, nh^i(V) = h^i(V)/rank V and
   nχ(V) = χ(V)/rank V when rank V ≥ 1, and both are 0 for the zero bundle
   (RankGapsOnThickCrosses §6.3). Witness: a twisted bundle of empty index is the zero bundle, so
@@ -91,9 +96,8 @@ score gap, and Layer 15 frames, letters and bounded exponent.
   𝔽_p in k̄. A cochain whose component there is a constant λ ∈ 𝔽̄_p ∖ 𝔽_p then has no expansion
   with coefficients in k.
 - **Section numbers.** Sections are numbered k.n within Layer k. Layer 0 has the one section 0.13;
-  the numbers 0.11 and 0.12 are not used in this roadmap. RankGapsOnThickCrosses has a §0.11 of its
-  own, always cited with its name, and the section of Layer 0 here is cited by number only. The
-  sections of SchemeAndStackFoundations are always cited with its name. As in
+  the numbers 0.1–0.12 are not used in this roadmap. The sections of RankGapsOnThickCrosses and of
+  SchemeAndStackFoundations are always cited with the roadmap's name. As in
   RankGapsOnThickCrosses, a section of Layers 8–15 may also be cited by its layer and the letter of
   its position: §8(c) is 8.3, and §15(b) is 15.2.
 - **Reading the library and the manuscript.** OAI26lib is the formal library of the repository
@@ -123,15 +127,15 @@ score gap, and Layer 15 frames, letters and bounded exponent.
 
 This layer states a general fact at the generality its uses need, and says which roadmap it
 belongs in. What that roadmap or the pinned libraries already contain is cited, and only the rest
-is stated. RankGapsOnThickCrosses has a §0.11 of its own (detection of cohomology on thickenings),
-always cited with its name; the section of this layer is cited by number only. The two-lattice
-sequence and the monomial bases over the images of the substitutions x_i ↦ x_i^R, which Layer 8
-uses, are SchemeAndStackFoundations §§2.26 and 0.32.
+is stated. The two-lattice sequence and the monomial bases over the images of the substitutions
+x_i ↦ x_i^R, which Layer 8 uses, are SchemeAndStackFoundations §§2.26 and 0.32.
 
 ### 0.13 Factoring through free modules
 
-This section belongs in RankGapsOnThickCrosses Layer 0, beside §0.4. Let (X, L) be polarised, that
-is X proper over a noetherian ring A and L ample. Prove:
+This section belongs in AlgebraicModuliForArithmeticGeometry Layer 1, after its section on
+regularity for an ample line bundle, with uniform constants, whose L-regularity, bounds, generation
+rule (b) and tensor rule (c) it uses. Let (X, L) be polarised, that is X proper over a noetherian
+ring A and L ample. Prove:
 
 - (i) there is C ≥ 0 such that, for every coherent F that is L-regular at b and every t ≥ b + C,
   the evaluation map O_X^τ → F ⊗ L^t on a finite set τ of generators of the A-module
@@ -141,18 +145,21 @@ is X proper over a noetherian ring A and L ample. Prove:
 
 Route.
 
-- (i) Onto: RankGapsOnThickCrosses §0.4(b). Choose d with L^d and L^(d+1) both globally
-  generated, by sections with affine non-vanishing loci. The Koszul step of RankGapsOnThickCrosses
-  §0.4 makes H⁰(L^d) ⊗ H⁰(F ⊗ L^t) → H⁰(F ⊗ L^(t+d)) onto for t ≥ b + C′, and the same holds with
-  d + 1 in place of d. Every n ≥ d(d − 1) is a sum of copies of d and d + 1, so
-  H⁰(L^n) ⊗ H⁰(F ⊗ L^t) → H⁰(F ⊗ L^(t+n)) is onto for those n.
+- (i) Onto: the generation rule (b). Choose d with L^d and L^(d+1) both globally generated, by
+  sections s_0, …, s_N of L^d and s′_0, …, s′_N′ of L^(d+1) with affine non-vanishing loci. The
+  Koszul complex of (s_0, …, s_N), whose term in degree j is a sum of copies of L^(−jd), is exact
+  and locally split, as the s_i have no common zero. Twisted by F ⊗ L^(t+d) and cut into short
+  exact sequences, it makes H⁰(L^d) ⊗ H⁰(F ⊗ L^t) → H⁰(F ⊗ L^(t+d)) onto as soon as
+  H^j(F ⊗ L^(t−jd)) = 0 for 1 ≤ j ≤ N, so for t ≥ b + Nd. The same holds with d + 1 and N′ in place
+  of d and N, and C′ = max(Nd, N′(d + 1)) serves both. Every n ≥ d(d − 1) is a sum of copies of d
+  and d + 1, so H⁰(L^n) ⊗ H⁰(F ⊗ L^t) → H⁰(F ⊗ L^(t+n)) is onto for those n.
   Let K be the kernel. The sequence 0 → K → O^τ → F ⊗ L^t → 0, twisted by L^n, gives
   H^1(K ⊗ L^n) = 0 from this surjectivity and H¹(L^n) = 0. It gives H^i(K ⊗ L^n) = 0 for i ≥ 2 from
   H^(i−1)(F ⊗ L^(t+n)) = 0 and H^i(L^n) = 0. All of these hold for n beyond one constant.
 - (ii) Take τ and K for F = M as in (i), at t = a. A morphism φ : M ⊗ L^(−a) → M ⊗ L^a lifts
   through O^τ → M ⊗ L^a once Ext¹(M ⊗ L^(−a), K) = H¹(X, M^∨ ⊗ K ⊗ L^a) vanishes. M^∨ is locally
-  free and L-regular at b, and K is L-regular at C. By the tensor rule (RankGapsOnThickCrosses
-  §0.4(c)), M^∨ ⊗ K is L-regular at b + C + C_⊗, so a ≥ b + C + C_⊗ suffices.
+  free and L-regular at b, and K is L-regular at C. By the tensor rule (c), M^∨ ⊗ K is L-regular at
+  b + C + C_⊗, so a ≥ b + C + C_⊗ suffices.
 
 Route detail: in full.
 
@@ -167,7 +174,8 @@ Route detail: in full.
 
 Locator: OAI26lib, CoherentSheaves/BoundEval.lean (regular_eval) for (i), and
 CoherentSheaves/BoundFactor.lean (regular_factor_eval, bound_factor) for the factoring step.
-*Needs:* RankGapsOnThickCrosses §0.4.
+*Needs:* AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line
+bundle, with uniform constants); SchemeAndStackFoundations §2.6.
 
 ### Examples
 
@@ -178,7 +186,8 @@ CoherentSheaves/BoundFactor.lean (regular_factor_eval, bound_factor) for the fac
 
 ### Dependencies
 
-0.13 uses RankGapsOnThickCrosses §0.4.
+0.13 uses AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample
+line bundle, with uniform constants) and SchemeAndStackFoundations §2.6.
 
 ## Layer 8: Laurent jets and the two lattices of a thickened curve
 
@@ -735,7 +744,8 @@ Route.
   since α_Y^g is t^g at the marks of side Y and a unit of k[[t]] at the others. So
   v = π_w(α_Y^g)·π_w(t^a u) lies in π_w(α_Y^g)·𝔖_a(L). Rank–nullity gives the bound. This is the
   band form of h⁰(L(D′)) ≤ h⁰(L) + h⁰(L(D′)|_(D′)) for the divisor D′ = g·{y = 0}, whose
-  sequences are those of RankGapsOnThickCrosses §0.6. The route uses the band only.
+  sequences are those of the section of SchemeAndStackFoundations Layer 2 on divisor sequences and
+  Euler characteristics along nilpotent ideals. The route uses the band only.
 - (c) is (a) and (b) with g = 6n² + n³.
 - (d) A column of word_G(f) is a product of columns of the G(f(j)), so it lies in
   𝔥_0(⊗_j E_(f(j))(6)) = 𝔥_0(row(E, f)(6n²)) by (a). Multiplying by
@@ -760,7 +770,7 @@ Route detail: in full.
 Locator: OAI26lib, BoundedGerbeExponent/Veil.lean (veil, veil_smul_horiz, horiz_prod,
 veil_le_twist, finrank_veil) for the scalar spaces and (a)–(c), and BoundedGerbeExponent/Row.lean
 for words and correction.
-*Needs:* 8.4, 9.1; RankTestsAndBlockApproximation §8.2; RankGapsOnThickCrosses §§0.6 and 6.4.
+*Needs:* 8.1, 8.3, 8.4, 9.1; RankTestsAndBlockApproximation §8.2; RankGapsOnThickCrosses §6.4.
 
 ### Examples
 
@@ -778,8 +788,8 @@ for words and correction.
 
 9.1 uses 8.1, 8.4, RankTestsAndBlockApproximation §8.1 and RankGapsOnThickCrosses §2.9. 9.2 uses
 8.4. 9.3 uses 0.13, 8.4, 8.5, 9.1 and 9.2, RankGapsOnThickCrosses §§2.3, 2.6, 6.3 and 7.1, and
-SchemeAndStackFoundations §2.6. 9.4 uses 8.2 and 9.1. 9.5 uses 8.4, 9.1,
-RankTestsAndBlockApproximation §8.2 and RankGapsOnThickCrosses §§0.6 and 6.4.
+SchemeAndStackFoundations §2.6. 9.4 uses 8.2 and 9.1. 9.5 uses 8.1, 8.3, 8.4, 9.1,
+RankTestsAndBlockApproximation §8.2 and RankGapsOnThickCrosses §6.4.
 
 ## Layer 10: The detection interface
 
@@ -1147,7 +1157,7 @@ Route detail: in full.
 
 Locator: OAI26lib, FrobeniusGraphDetection/Adapt.lean (Rich, constraints, rich_pair), Tail.lean
 (coord_tail) and Charged.lean (vert_feasible, hor_feasible, charged_meet, charged_tail,
-charged_bound); Twist.lean (pair_twist, full_twist).
+charged_bound); Pair.lean (pair_twist) and Full.lean (full_twist).
 *Needs:* 10.4, 11.1; Mathlib `Submodule.finrank_sup_add_finrank_inf_eq`.
 
 ### 12.2 The vacuum bound
@@ -1384,7 +1394,9 @@ Locator: OAI26lib, ThickenedCross/SymbolExists.lean (symbols_of_scalar), SymbolB
 EvaluationRecovery/Results.lean (Detection.Recovers, RecoveryLaw), Eval.lean (EvalGood),
 Readers.lean (Readers), Two.lean, Last.lean, Koszul.lean, Links.lean, Independent.lean and
 GraphRelations.lean.
-*Needs:* 8.3, 8.4, 8.5, 9.1, 9.2, 9.3, 10.3, 10.4, 13.1; RankGapsOnThickCrosses §§0.6, 1.3 and 6.3.
+*Needs:* 8.3, 8.4, 8.5, 9.1, 9.2, 9.3, 10.3, 10.4, 13.1; RankGapsOnThickCrosses §§1.3 and 6.3;
+SchemeAndStackFoundations Layer 2 (its section on divisor sequences and Euler characteristics along
+nilpotent ideals).
 
 ### Examples
 
@@ -1394,7 +1406,8 @@ GraphRelations.lean.
 ### Dependencies
 
 13.1 uses 8.1, 8.4, 8.5, 10.1 and RankGapsOnThickCrosses §1.3. 13.2 uses 8.3–8.5, 9.1–9.3, 10.3,
-10.4, 13.1 and RankGapsOnThickCrosses §§0.6, 1.3 and 6.3.
+10.4, 13.1, RankGapsOnThickCrosses §§1.3 and 6.3, and SchemeAndStackFoundations Layer 2 (its
+section on divisor sequences and Euler characteristics along nilpotent ideals).
 
 ## Layer 14: The geometric gap and the score gap on a board
 
@@ -1489,7 +1502,8 @@ w ∈ ℕ, a detector test over ℬ_(qA,w)(Mark_d), δ ∈ ℝ, a tilt U of scal
   - (rows) for every level L, every nonempty finite I and every family (G_z)_(z∈ℤ) of twisted
     bundles of index I on X with finitely many values and G_z of charge g^z, for all large e: for
     every nonempty finite M, every family E with E_z a push of G_z|_(D_(RqAp^e)) along the absolute
-    p^e-Frobenius D_(RqAp^e) → D_(RqA) (RankGapsOnThickCrosses §0.8), and every J with n² elements,
+    p^e-Frobenius D_(RqAp^e) → D_(RqA) (SchemeAndStackFoundations Layer 0, its section on Frobenius
+    on line bundles, thickenings and fibres, (b)), and every J with n² elements,
     the row gap on J holds.
 
 **Checks.**
@@ -1502,8 +1516,9 @@ w ∈ ℕ, a detector test over ℬ_(qA,w)(Mark_d), δ ∈ ℝ, a tilt U of scal
 
 Locator: OAI26lib, UniformRankGap/Master.lean (Pushed, row, Correctable, VacPush, RowGap,
 RoundGap).
-*Needs:* 9.1, 9.5; RankGapsOnThickCrosses §§0.8, 1.3, 2.8 and 6.4; RankTestsAndBlockApproximation
-§8.1.
+*Needs:* 9.1, 9.5; RankGapsOnThickCrosses §§1.3, 2.5, 2.8 and 6.4; RankTestsAndBlockApproximation
+§8.1; SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles, thickenings and
+fibres).
 
 ### 14.3 The score gap on a board
 
@@ -1560,20 +1575,24 @@ statement.
 
 Locator: OAI26lib, UniformRankGap/Master.lean (MasterGap) and Gap.lean; Supply.lean, Shadow.lean,
 Barrier.lean, Correct.lean, Motion.lean, MotionCompare.lean, Level.lean and Shift.lean.
-*Needs:* 14.1, 14.2; RankGapsOnThickCrosses §§0.2, 2.8, 2.9, 3.1, 3.3, 4.1, 4.2, 5.2, 6.2, 6.3, 6.4
-and 7.2.
+*Needs:* 14.1, 14.2; RankGapsOnThickCrosses §§2.8, 2.9, 3.1, 3.3, 4.1, 4.2, 5.2, 6.2, 6.3, 6.4 and
+7.2; SchemeAndStackFoundations §2.11 and SchemeAndStackFoundations Layer 2 (its section on étale
+direct images along integral morphisms); EtaleCohomologyFoundations §F.0.4.
 
 ### Examples
 
-- For a board on ℙ² over 𝔽̄_p (RankGapsOnThickCrosses §1.4 Examples), 14.3 gives one test over
+- For a board on ℙ² over 𝔽̄_p (RankGapsOnThickCrosses Layer 1, Examples), 14.3 gives one test over
   ℬ_(qA,w)(Mark_4) and one δ > 0 for all large n, with U an iterate of the Frobenius tilt.
 
 ### Dependencies
 
 14.1 uses 8.4, 9.1–9.3, 10.4, 10.5, 12.4, 13.1, 13.2 and RankGapsOnThickCrosses §§2.9, 6.3 and
-7.1. 14.2 uses 9.1, 9.5, RankGapsOnThickCrosses §§0.8, 1.3, 2.8 and 6.4, and
-RankTestsAndBlockApproximation §8.1. 14.3 uses 14.1, 14.2 and RankGapsOnThickCrosses §§0.2, 2.8,
-2.9, 3.1, 3.3, 4.1, 4.2, 5.2, 6.2–6.4 and 7.2.
+7.1. 14.2 uses 9.1, 9.5, RankGapsOnThickCrosses §§1.3, 2.5, 2.8 and 6.4,
+RankTestsAndBlockApproximation §8.1 and SchemeAndStackFoundations Layer 0 (its section on Frobenius
+on line bundles, thickenings and fibres). 14.3 uses 14.1, 14.2, RankGapsOnThickCrosses §§2.8, 2.9,
+3.1, 3.3, 4.1, 4.2, 5.2, 6.2–6.4 and 7.2, and, for (EB), SchemeAndStackFoundations §2.11,
+SchemeAndStackFoundations Layer 2 (its section on étale direct images along integral morphisms) and
+EtaleCohomologyFoundations §F.0.4.
 
 ## Layer 15: Frobenius pushes, frames and bounded exponent
 
@@ -1603,7 +1622,7 @@ v ↦ Σ_d b_d·f^*(v_d) is a bijection C⁰(Y)^D → C⁰(X). Prove:
 
 Route ((EB) used).
 
-- (i) By the stalk clause of (EB) (RankGapsOnThickCrosses §0.2), C⁰(X) is, as a C⁰(Y)-algebra, the
+- (i) By the stalk clause of (EB) (Conventions), C⁰(X) is, as a C⁰(Y)-algebra, the
   product over the geometric points y of Y of the stalks (f_*O_X)_y. Each is finite and flat over
   the local ring O^sh_(Y,y), of rank #D, hence free (Mathlib `Module.free_of_flat_of_isLocalRing`).
   A basis at each y, indexed by D, gives b.
@@ -1640,8 +1659,9 @@ Route detail: in full.
 
 Locator: OAI26lib, BoundedGerbeExponent/PushLaw.lean (IsBase, PushLaw), PushLawProof.lean,
 Gerbes/Push.lean and Gerbes/SheafPush.lean.
-*Needs:* RankGapsOnThickCrosses §§0.2, 2.1, 2.2, 2.3 and 2.5; SchemeAndStackFoundations Layer 0
-(its section on frames of finite locally free direct images); Tau Ceti
+*Needs:* RankGapsOnThickCrosses §§2.1, 2.2, 2.3 and 2.5; SchemeAndStackFoundations Layer 2 (its
+section on étale direct images along integral morphisms); SchemeAndStackFoundations Layer 0 (its
+section on frames of finite locally free direct images); Tau Ceti
 `AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app_of_isAffineHom`; Mathlib
 `Module.free_of_flat_of_isLocalRing`.
 
@@ -1681,8 +1701,8 @@ For k of characteristic p > 0 with [k : k^p] finite, and a panel with π smooth,
 
 When [k : k^p] is infinite, the absolute Frobenius of X is not finite: at a k-rational point the
 fibre of its direct image of O_X has infinite dimension over k acting through p-th powers
-(RankGapsOnThickCrosses §0.8(c)). No push along it is defined, and hits and compression are not
-defined over such k.
+(SchemeAndStackFoundations Layer 0, its section on Frobenius on line bundles, thickenings and
+fibres, (c)). No push along it is defined, and hits and compression are not defined over such k.
 
 Route (the Frobenius rank). X is smooth over k of pure relative dimension 2, as π is smooth and X
 is integral of dimension 2. Its absolute p-Frobenius is the relative Frobenius X → X^((p)), finite
@@ -1690,7 +1710,8 @@ and flat of rank p² (SchemeAndStackFoundations §0.29), followed by the project
 projection is the base change along π of Spec k → Spec k given by the p-th power map of k, which
 is finite and flat of rank [k : k^p]. So the absolute p-Frobenius of X is finite and flat of rank
 p²·[k : k^p], and its e-th iterate of rank ρ_e. F_e is the base change of that iterate along
-D_h → X (RankGapsOnThickCrosses §0.8(b)), so it has the same rank.
+D_h → X (SchemeAndStackFoundations Layer 0, its section on Frobenius on line bundles, thickenings
+and fibres, (b)), so it has the same rank.
 
 Caution. OAI26lib defines hits for every G, with #M = r·p^(2e), and reads the push of a
 restriction that is not neutral as an unspecified module. Its hits and compression agree with
@@ -1706,18 +1727,20 @@ first.
   size r·p^(2e). For k = K(s), with K perfect of characteristic 2 and s transcendental over K,
   [k : k²] = 2 and ρ_1 = 8. At a k-rational point of 𝔸²_k with coordinates u and v, the fibre of
   the direct image of O under the absolute Frobenius has the basis s^a u^b v^c with a, b, c ∈ {0, 1}
-  (RankGapsOnThickCrosses §0.8(c)): the coefficient digit s beside the two geometric digits. So at
-  e = 1 a hit examines pushes of index of size 8r. With the size 4r = r·p^(2e) in its place, no
-  push would have an index of that size, every hit would hold vacuously, and every calm family
-  would be compressed of degree 0, with the empty repertoire.
+  (by the fibre formula (c) of the section of SchemeAndStackFoundations Layer 0 cited above): the
+  coefficient digit s beside the two geometric digits. So at e = 1 a hit examines pushes of index
+  of size 8r. With the size 4r = r·p^(2e) in its place, no push would have an index of that size,
+  every hit would hold vacuously, and every calm family would be compressed of degree 0, with the
+  empty repertoire.
 - *Calmness makes pushes exist.* A push of G|_(D_(hp^e)) is defined only if that restriction is
   neutral, which calmness gives.
 
 Locator: OAI26lib, JetCompression/Frame.lean (Letters, transition, Frame, Transition, Framed),
 JetCompression/Spec.lean (HitsCarrier, Compressed) and HermitianEndpoint/Frob.lean (frobD), which
 take #M = r·p^(2e); the Frobenius rank for [k : k^p] finite is derived in the route.
-*Needs:* 15.1; RankGapsOnThickCrosses §§0.8, 1.2, 2.3 and 2.8; RankTestsAndBlockApproximation §§1.1
-and 1.3; SchemeAndStackFoundations §0.29.
+*Needs:* 15.1; RankGapsOnThickCrosses §§1.2, 2.3 and 2.8; RankTestsAndBlockApproximation §§1.1
+and 1.3; SchemeAndStackFoundations §0.29 and SchemeAndStackFoundations Layer 0 (its section on
+Frobenius on line bundles, thickenings and fibres).
 
 ### 15.3 Bounded exponent
 
@@ -1757,8 +1780,8 @@ Route detail: in full, given 14.3, 15.9 and 15.10.
 
 Locator: OAI26lib, BoundedGerbeExponent/Exponent.lean (Synthesis.BoundedExponent) and
 UniformBound.lean (boundedExponent).
-*Needs:* 14.3, 15.2, 15.9, 15.10; RankGapsOnThickCrosses §2.8; RankTestsAndBlockApproximation
-§§4.1, 6.2 and 8.7; PlanarPricesInPositiveCharacteristic §6.4.
+*Needs:* 14.3, 15.2, 15.8, 15.9, 15.10; RankGapsOnThickCrosses §2.8;
+RankTestsAndBlockApproximation §§4.1, 6.2 and 8.7; PlanarPricesInPositiveCharacteristic §6.4.
 
 ### 15.4 The digit basis
 
@@ -2008,19 +2031,22 @@ Locator: OAI26lib, BoundedGerbeExponent/UniformBound.lean (room, boundedExponent
 
 ### Examples
 
-- On ℙ² over 𝔽̄_p with the conic flag of RankGapsOnThickCrosses §1.4, U is an iterate of the
-  Frobenius tilt, c_U = 1, and the digit basis is the monomial basis x^(p₁)u^(p₂), p ∈ [R]².
+- On ℙ² over 𝔽̄_p with the conic flag of RankGapsOnThickCrosses Layer 1, Examples, U is an iterate
+  of the Frobenius tilt, c_U = 1, and the digit basis is the monomial basis x^(p₁)u^(p₂), p ∈ [R]².
 
 ### Dependencies
 
-15.1 uses RankGapsOnThickCrosses §§0.2, 2.1–2.3 and 2.5, and SchemeAndStackFoundations §0.33. 15.2
-uses 15.1, RankGapsOnThickCrosses §§0.8, 1.2, 2.3 and 2.8, RankTestsAndBlockApproximation §§1.1 and
-1.3, and SchemeAndStackFoundations §0.29. 15.3 uses 14.3, 15.2, 15.9, 15.10, RankGapsOnThickCrosses
-§2.8, RankTestsAndBlockApproximation §§4.1, 6.2 and 8.7, and PlanarPricesInPositiveCharacteristic
-§6.4. 15.4 uses 8.2–8.4, 15.1 and RankGapsOnThickCrosses §1.3. 15.5 uses 8.3, 8.4, 9.1, 9.4, 9.5,
-15.1 and 15.4. 15.6 uses 9.4, 9.5, 15.5 and RankTestsAndBlockApproximation §8.2. 15.7 uses 8.3, 8.4,
-9.5, 15.2, RankGapsOnThickCrosses §2.3 and RankTestsAndBlockApproximation §8.2. 15.8 uses 9.4, 9.5,
-14.2, 15.5, 15.6 and RankTestsAndBlockApproximation §§1.7 and 8.2. 15.9 uses 15.1, 15.2, 15.7, 15.8,
+15.1 uses RankGapsOnThickCrosses §§2.1–2.3 and 2.5, SchemeAndStackFoundations Layer 2 (its section
+on étale direct images along integral morphisms) and SchemeAndStackFoundations §0.33. 15.2 uses
+15.1, RankGapsOnThickCrosses §§1.2, 2.3 and 2.8, RankTestsAndBlockApproximation §§1.1 and 1.3,
+SchemeAndStackFoundations §0.29 and SchemeAndStackFoundations Layer 0 (its section on Frobenius on
+line bundles, thickenings and fibres). 15.3 uses 14.3, 15.2, 15.8, 15.9, 15.10,
+RankGapsOnThickCrosses §2.8, RankTestsAndBlockApproximation §§4.1, 6.2 and 8.7, and
+PlanarPricesInPositiveCharacteristic §6.4. 15.4 uses 8.2–8.4, 15.1 and RankGapsOnThickCrosses §1.3.
+15.5 uses 8.3, 8.4, 9.1, 9.4, 9.5, 15.1 and 15.4. 15.6 uses 9.4, 9.5, 15.5 and
+RankTestsAndBlockApproximation §8.2. 15.7 uses 8.3, 8.4, 9.5, 15.2, RankGapsOnThickCrosses §2.3 and
+RankTestsAndBlockApproximation §8.2. 15.8 uses 9.4, 9.5, 14.2, 15.5, 15.6 and
+RankTestsAndBlockApproximation §§1.7 and 8.2. 15.9 uses 15.1, 15.2, 15.7, 15.8,
 RankGapsOnThickCrosses §2.8 and RankTestsAndBlockApproximation §1.7. 15.10 uses 15.6 and 15.9.
 
 ## Downstream consumers
@@ -2041,8 +2067,9 @@ RankGapsOnThickCrosses §2.8 and RankTestsAndBlockApproximation §1.7. 15.10 use
 
 This roadmap owns:
 
-- the general input 0.13 at the generality stated there. It belongs in RankGapsOnThickCrosses
-  Layer 0 beside §0.4, and is written in that roadmap's generality, so it can move there
+- the general input 0.13 at the generality stated there. It belongs in
+  AlgebraicModuliForArithmeticGeometry Layer 1, after its section on regularity for an ample line
+  bundle, with uniform constants, and is written in that roadmap's generality, so it can move there
   unchanged;
 - jets, bands, inflations, tiles, the expansion law, meromorphic jets and the principal law on
   panels (Layer 8);
@@ -2076,7 +2103,16 @@ Stated elsewhere and used here, not restated:
   x_i ↦ x_i^R, and over the subring of R-th powers of the completed local ring at a rational point
   of a smooth scheme over a perfect field of characteristic p, R a power of p (§0.32), used in 8.2;
   frames of finite locally free direct images and the projection formula in frames (§0.33), used
-  in 15.1; the rank of the relative Frobenius (§0.29), used in 15.2.
+  in 15.1; the rank of the relative Frobenius (§0.29), used in 15.2; Frobenius on line bundles,
+  thickenings and fibres (its section of Layer 0 on them), used in 14.2 and 15.2; étale direct
+  images along finite and integral morphisms (§2.11 and its section of Layer 2 on étale direct
+  images along integral morphisms), the facts named (EB), used in 14.3 and 15.1; divisor sequences
+  on thickenings of an effective Cartier divisor (its section of Layer 2 on divisor sequences and
+  Euler characteristics along nilpotent ideals), used in 13.2.
+- AlgebraicModuliForArithmeticGeometry: L-regularity and bounds for an ample line bundle, with the
+  generation and tensor rules (its section of Layer 1 on regularity for an ample line bundle, with
+  uniform constants), used in 0.13.
+- EtaleCohomologyFoundations: étale topological invariance (§F.0.4), part of (EB), used in 14.3.
 
 Not in this roadmap:
 
@@ -2089,9 +2125,6 @@ Not in this roadmap:
 - *The existence of compressed families.* Producing a level with an admissible family from
   deformation data is the subject of the proposed TwistedBundlesAndHermitianPencilsPartIV. Bounded
   exponent here takes admissible families as given.
-- *Good pushes.* The push law of 15.1 is the direct image of a neutral twisted bundle written in
-  coordinates. The push law of good pushes in TwistedBundlesAndHermitianPencils is a different
-  notion with the same name.
 - *Arithmetic consequences.* The passage from bounded exponent to statements about Brauer groups
   and divisor classes of surfaces over finite fields is not stated here. How OAI26lib makes that
   passage is recorded below, under *Relation to the library's assembly*.
@@ -2102,21 +2135,23 @@ Not in this roadmap:
 asserts the following two results, recorded here in our words as its statements; neither is a
 statement of this roadmap.
 
-- *Its Theorem 5.1 (p. 25).* Assume the geometric data and the uniform bounds of its Theorem
-  3.11(i)–(iii) (p. 21), with P allowed to be any power of q common to all symbols at each level.
-  Then there are an integer A > 0 and reals C > 0 and δ > 0, depending only on the fixed geometry
-  and the uniform bounds and not on P, with the following property. Let s → ∞ and let R run
-  through powers of q with s/R → 0. If the frames have thickness d ≥ qAR, then for all
-  sufficiently large t there is a test of the form of its display (2.1) (p. 9) in the letters of
-  its display (3.2) (p. 19), with workspace of dimension O(R^(2(q+1))) and with non-identity
-  letters in at most one row of each summand, whose rank fraction is at least 1 − Cs/R on the
-  arrays of zero sum (ξ = 0) and at most 1 − δ on the charged arrays (ξ̄ ≠ 0).
-- *Its Corollary 7.2 (p. 38).* Fix that geometry and those uniform bounds, and an upper bound for
-  t^(−1)·log dim M_t, with P again any power of q common to the symbols at each level. Then there
-  is C_* > 0 such that, for every polynomially bounded sequence of thicknesses d ≥ C_*·t⁴, the
-  conditions (i)–(iv) of its Theorem 3.11 cannot hold together. In (iv) lists and block dimensions
-  of subexponential size suffice, provided the coefficient errors of each symbol vanish on a common
-  subspace of relative codimension at most η_t ≤ t^(−10), as in its Definition 2.3(iii) (p. 8).
+- *Its Theorem 5.1 (p. 25).* The setting is that of parts (i)–(iii) of its Theorem 3.11 (p. 21),
+  except that P, the power of q shared by the symbols of a level, may be any such power. The
+  geometry and the bounds alone determine A ∈ ℤ_(>0) and real C, δ > 0, so these are the same for
+  every P. Suppose s tends to infinity and R ranges over powers of q with s = o(R). Once the frames
+  are at least qAR thick and t is large, a test exists, shaped as in its display (2.1) (p. 9) and
+  built from the letters of its display (3.2) (p. 19). Its workspace is of dimension
+  O(R^(2(q+1))), in each summand the letters other than the identity occupy one row at most, and
+  on the arrays of its display (5.1) (p. 25) its rank fraction is ≥ 1 − Cs/R when ξ = 0 (zero sum)
+  and ≤ 1 − δ when ξ̄ ≠ 0 (charged).
+- *Its Corollary 7.2 (p. 38).* Keep the geometry and the bounds of its Theorem 3.11(i)–(iii),
+  bound (log dim M_t)/t from above, and let the P of its condition (ii) be any power of q shared
+  by the symbols of each level. For some C_* > 0, conditions (i)–(iv) of its Theorem 3.11, taken
+  with this P, are then incompatible along every sequence of thicknesses that grows at most
+  polynomially and satisfies d ≥ C_*·t⁴. Condition (iv) may be weakened to lists and block
+  dimensions growing subexponentially, as long as, symbol by symbol, all coefficient errors are zero
+  on one subspace of relative codimension ≤ η_t, where η_t ≤ t^(−10) (its Definition 2.3(iii),
+  p. 8).
 
 Against these, 14.3 and 15.3 differ in the following ways:
 
@@ -2229,15 +2264,13 @@ satisfies (15.3).
 
 ### From TauCetiRoadmap.RankGapsOnThickCrosses
 
-- Conventions (i)–(iv); used throughout. §0.3 (the geometric points that index the cochain
-  rings); used in the Conventions.
-- §0.2 ((EB)): used in 14.3 and 15.1, and in 15.3 through 14.3. §0.4 (uniform regularity, rules
-  (b) and (c)): used in 0.13. §0.6 (divisor sequences): used in 9.5 and 13.2. §0.8 (Frobenius on
-  thickenings: (b) the cartesian square, (c) the fibre): used in 14.2 and 15.2.
+- Conventions (i)–(iv); used throughout. Convention (iii) names the facts (EB), which are stated
+  in SchemeAndStackFoundations and EtaleCohomologyFoundations (below).
 - §1.1 (flags), §1.2 (panels and marks), §1.3 (tilts, boards and the restrictions T_n), §1.4
   (Frobenius tilts); used in the Conventions, Layer 8, Layer 13, 14.2 and Layer 15.
-- §2.1 (cochain rings), §2.2 (twisted lines), §2.3 (twisted bundles, sections, morphisms), §2.5
-  (direct images of classes); used in the Conventions, Layer 8, 9.3, 15.1, 15.2 and 15.7. §2.6
+- §2.1 (cochain rings, indexed by the geometric points with algebraically closed fields), §2.2
+  (twisted lines), §2.3 (twisted bundles, sections, morphisms), §2.5 (direct images of classes);
+  used in the Conventions, Layer 8, 9.3, 14.2, 15.1, 15.2 and 15.7. §2.6
   (bounds); used in 9.3. §2.8 (levels, badness, (i) and (ii)); used in 14.2, 14.3, 15.2, 15.3 and
   15.9. §2.9 (warps, balanced functions and batches); used in 9.1, 14.1 and 14.3.
 - §3.1(vi) (readiness), §3.3(ii)–(v) (compression and motions), §4.1 (the regularisation
@@ -2247,6 +2280,19 @@ satisfies (15.3).
   14.1 and 14.3. §6.4 (correction of rows); used in 9.5, 14.2 and 14.3.
 - §7.1 (charged data, graph bundles, the ahead condition); used in 9.3 and 14.1. §7.2(iv)–(vi) (the
   shift and the slot and graph comparisons); used in 14.3.
+
+### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
+
+- The section of Layer 1 on regularity for an ample line bundle, with uniform constants: for (X, L)
+  polarised, L-regularity at b and bounds; the generation rule (b), that M ⊗ L^t is globally
+  generated for t ≥ b + C when M is coherent and L-regular at b; the tensor rule (c), that M ⊗ N is
+  L-regular at a + b + C when M is finite locally free and L-regular at a and N is coherent and
+  L-regular at b; C depending only on (X, L). Used in 0.13.
+
+### From TauCetiRoadmap.EtaleCohomologyFoundations
+
+- §F.0.4 (étale topological invariance: a universal homeomorphism induces isomorphisms on étale
+  cohomology), part of (EB); used in 14.3.
 
 ### From TauCetiRoadmap.RankTestsAndBlockApproximation
 
@@ -2285,6 +2331,21 @@ satisfies (15.3).
   relative Frobenius of a smooth morphism of relative dimension n is finite, flat and of rank p^n)
   and `AlgebraicGeometry.Scheme.Hom.relativeFrobenius_fst` (the absolute Frobenius is the relative
   one followed by the projection from the twist); used in 15.2.
+- §2.11 (`finite_pushforward_exact`: direct image along a finite morphism is exact on abelian
+  étale sheaves with no higher direct images, and along an integral one commutes with base change)
+  and the section of Layer 2 on étale direct images along integral morphisms (exactness, geometric
+  lifts, the stalk of a direct image along a finite morphism at a geometric point with
+  algebraically closed field as the product of the stalks at its lifts with the same field, the
+  counit for integral universally injective morphisms): with EtaleCohomologyFoundations §F.0.4,
+  the facts named (EB); the stalk clause is used in 15.1, and the whole in 14.3 and, through 14.3,
+  in 15.3.
+- The section of Layer 2 on divisor sequences and Euler characteristics along nilpotent ideals: for
+  an effective Cartier divisor D and a vector bundle M on (a + b)D, the exact sequence
+  0 → M|_(bD) ⊗ O(−aD) → M → M|_(aD) → 0; used in 13.2 (9.5 names it only in a comparison).
+- The section of Layer 0 on Frobenius on line bundles, thickenings and fibres: (b) for a section x
+  of a line bundle, the preimage of V(x^m) under the p^e-th power Frobenius F is V(x^(m p^e)), so
+  the square is cartesian; (c) the fibre of F_*M at a point x is M_x/𝔪_x^[p^e]M_x, with κ(x)
+  acting through p^e-th powers; used in 14.2 and 15.2.
 
 ## References
 
