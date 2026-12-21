@@ -1,0 +1,74 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RankGapsOnThickCrosses"
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definitions 3.2-3.6 (p. 19); Section 3.5.1 (p. 22); Definition 4.1 (p. 22); Lemmas 4.2-4.3 (p. 23); Lemma 4.4 (p. 24); Theorem 5.1 (p. 25); Definition 5.2 and Lemma 5.3 (p. 26); display (5.2) and Lemma 5.4 (p. 27); Lemma 5.5 (p. 28); Corollary 7.2 (p. 38)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-21T04:39:49Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0); the printed page numbers equal the PDF positions. The labels and lines of build/main.tex are not the printed statement numbers; cite the printed numbers. Same file and key as in packages/DivisorClassesOnSurfacesOverFiniteFields/sources.toml."
+cited_for = ["Scope", "Final targets"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folders lean/OAI/AlgebraicGeometry/FunctionFieldBSD/{SurfaceFlags, Gerbes, UniformRankGap, CoherentSheaves, BrauerRestriction, ThickenedCross, EvaluationRecovery, HermitianEndpoint, KummerCohomology, Assembly}, SharedResults.lean; lean/OAI/NumberTheory/Transcendence/{Geo, Deep/Et, PeriodRelations/EffectivePlaces}; for instance UniformRankGap/Master.lean (Board.MasterGap)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/UniformRankGap/Master.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/UniformRankGap/Master.lean"
+fetched_at = "2026-12-21T04:40:21Z"
+sha256 = "26ab396deab62547b507290a4e72a865617b956c352d7c1903adaaff92b91bd3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "commit 25d68c0; machine-written and not refereed, consulted as text only, nothing built. The design cites declarations by name and file, never by line. Same key as in packages/DivisorClassesOnSurfacesOverFiniteFields/sources.toml."
+cited_for = ["Scope", "Final targets"]
+
+[[source]]
+id = "StacksEtale"
+authors = "The Stacks project authors"
+title = "The Stacks project, Chapter Étale Cohomology"
+year = 2026
+locator_scheme = "tag"
+locator = "Theorem 03PU (enough geometric points); Proposition 03QP and Lemma 0959 (finite pushforward: stalks, no higher direct images, base change); Lemma 04C2 (integral pushforward and surjections); Proposition 04FZ (integral universally injective pushforward is fully faithful); Theorem 04DZ and Proposition 03SI (topological invariance of the small étale site and of étale cohomology)"
+url = "https://stacks.math.columbia.edu/download/etale-cohomology.pdf"
+fetched_from = "https://stacks.math.columbia.edu/download/etale-cohomology.pdf"
+fetched_at = "2026-12-21T04:41:56Z"
+sha256 = "d28f46284d807b53973698ef882791697d2c316d5fb3012242e6b84d366b1108"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "chapter compiled 2026-12-16 (version c3044306); cite by tag"
+cited_for = ["Final targets"]
+
+[[source]]
+id = "LIE08"
+authors = "Max Lieblich"
+title = "Twisted sheaves and the period-index problem"
+year = 2008
+venue = "Compos. Math. 144 (2008), no. 1, 1-31"
+doi = "10.1112/S0010437X07003144"
+arxiv = "math/0511244v4"
+locator_scheme = "theorem"
+locator = "Definition 2.2.1.6 (inertial action), Definition 3.1.1.1 (twisted sheaf), Remark 3.1.1.2 (cocyclic description), Lemma 3.1.1.12 (change of band)"
+url = "https://arxiv.org/abs/math/0511244v4"
+fetched_from = "https://arxiv.org/pdf/math/0511244v4"
+fetched_at = "2026-12-21T04:43:58Z"
+sha256 = "8de9324c08bf75289887df7cb01ba684e52fa174872c1222d7a71beb9fd7d10f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "read in arXiv v4 (2007); cited with the arXiv numbering, the published version was not read. HeightsRationalPointsAndObstructions §2.6a cites the same paper (its bibliography gives the title of Lieblich's other paper, Moduli of twisted sheaves, with this arXiv link)."
+cited_for = ["Final targets"]
