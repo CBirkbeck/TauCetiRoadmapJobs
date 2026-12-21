@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PseudoIsotopy~5",
+  "head": "86010cb9f30ee3c7c69ac69bc474077231ca5743",
+  "pr": 7162,
+  "folder": "PseudoIsotopy",
+  "date": "2026-12-20",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous findings R01-R03 and C01-C08, N01 checked one by one: all repaired except C01 (chi by citation, carried) and the collar mismatch left by the R01 repair (new R01, P2: the function space of Conventions 3 is defined both by a neighbourhood of the vertical boundary and by the fixed frozen collar; P(M) acts only on the first, Layer 2 is stated for the second). Sample: all fifteen sections 1.1-4.5 against Cerf 1970 and Hatcher-Wagoner 1973 (numdam scans), Singh arXiv:2111.15658v3, Igusa arXiv:2110.09659v1, Munoz-Echaniz arXiv:2311.05541v3; Igusa 1984 and Hudson 1970 not readable. Adversarial table with computed values (25 rows), 20 supplier citations resolved on main or at the open WhiteheadTorsionAndSCobordism head. Dependency check: 0 problems. Section check: 4 UNRESOLVED lines for WhiteheadTorsionAndSCobordism (open supplier declared in the description), set aside. Suggested.lean elaborates, sorry the only warning; one-tactic probes fail on both theorems; #check signatures equal the README.",
+  "text": "8d2a4cb8013df95c",
+  "supplier_gaps": "add"
+ }
+}
