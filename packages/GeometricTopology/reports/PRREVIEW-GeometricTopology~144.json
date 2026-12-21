@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~144",
+  "head": "23030592aaa164b8fbe261dda09ad3d48deaaa18",
+  "pr": 7660,
+  "folder": "GeometricTopology",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 17 changed lines since 8c9484b. Checked the added section 1.7.1a (statement by the Euler characteristic formula on all models, both Checks, the dunce-hat remark, its Needs against sections 1.7, 1.7.1, 11.2.1, 11.3, 11.5), a Lean probe of the statement at the pins, duplication in Tau Ceti and in open and main roadmaps, the dependency check (0 problems), the section check (0 findings), the elaboration of Suggested.lean (exit 0, sorry warnings only), and the description against the head. Head unchanged since the previous review; its small correction and format note stand. Sample: 1.7.1a checked; the other sampled targets lie outside the change.",
+  "text": "46e9ca50047cf164",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "23030592aaa164b8fbe261dda09ad3d48deaaa18",
+   "head": "aeb143fd529e0dcef018f8d8b4ccaa1b232f0560",
+   "findings": 1,
+   "lines": 9,
+   "folders": [
+    "GeometricTopology"
+   ],
+   "corrections": true
+  }
+ }
+}
