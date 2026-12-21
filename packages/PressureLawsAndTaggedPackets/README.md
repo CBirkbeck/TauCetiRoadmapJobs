@@ -316,7 +316,9 @@ and `σ ∈ Arch K`; and the *excess* is `excess(b, m) = h − (m μ_b/n_K)·e`.
 Sharp/Batch.lean, Batch, Tagged, Cube, excess; Analytic/Hartley.lean, the Hartley coordinate.)
 
 - The Hartley coordinates `(har_σ)_σ` identify `K ⊗ ℝ` with `ℝ^(Arch K)` as real vector spaces; a
-  cube condition at `w` bounds `abs(σ(y)) ≤ e^w/√2` for every `σ`.
+  cube condition at `w` bounds `abs(σ(y)) ≤ e^w/2` for every `σ` (at a complex `σ` the conditions at
+  `σ` and `σ̄` bound `Re σ(y) + Im σ(y)` and `Re σ(y) − Im σ(y)`, and the sum of their squares is
+  `2 abs(σ(y))²`).
 
 *Needs:* §1.9.
 
@@ -507,7 +509,7 @@ p. 173, states the corresponding rules for one constructed system.)
 
 ### 2.6 Harvest
 
-An *entry* of `K` is a triple `(σ, b, m)` of `σ ∈ Gal(K/ℚ)`, a band and an order; `Tagged_x(e, f)`
+An *entry* of `K` is a triple `(σ, b, m)` of a `ℚ`-automorphism `σ` of `K`, a band and an order; `Tagged_x(e, f)`
 means `Tag_(x_v)(G, slab_G(j), ι_v ∘ σ, m, f)` for every `v`, `G` and `j` inside the band, and for a
 ring map `κ : L → K` the same with `ι_v ∘ κ ∘ σ`. A finite family of entries is *separated* if
 entries of equal colour `σ` have disjoint bands; `μ(e) = wt Σ m_i μ_(b_i)`,
@@ -1334,9 +1336,13 @@ It leaves:
 - the prime number theorem `θ(e^x)/e^x → 1`, already in Mathlib as `Chebyshev.tendsto_theta_div_atTop`,
   which an instance of harvest in the planned PressureLawsAndTaggedPacketsPartII would use;
 - the instances of the interfaces, which lie outside this roadmap and which no roadmap it cites
-  states: they are the subject of the planned PressureLawsAndTaggedPacketsPartII (world rules,
-  pressure laws, harvest, rebates, Gaussian coupons) and PressureLawsAndTaggedPacketsPartIII (engines,
-  the coarse input, packet estimates with `P(1/2)`).
+  states: they are the subject of the planned PressureLawsAndTaggedPacketsPartII (world rules and
+  the tag rule, pressure laws, harvest, rebates, Gaussian coupons) and
+  PressureLawsAndTaggedPacketsPartIII (engines, the coarse input, packet estimates with `P(1/2)`).
+  The formal library cited in 2.1 does not prove the world rules or the tag rule either: WAPI.lean
+  states them as the classes Rules and TagRules, joined in the class WAPI, gives no instance of WAPI
+  and obtains Rules and TagRules only from it, and the library's theorem destruction
+  (Analytic/DES/Response.lean) assumes WAPI.
 
 No section states a Riemann hypothesis outright. `Z(ℚ)` is equivalent to Mathlib's
 `RiemannHypothesis` (3.5), which GeneralizedRiemannHypothesisFromWindowBounds §5.2 states as a
