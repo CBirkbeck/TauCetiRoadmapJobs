@@ -998,12 +998,14 @@ geometric input whose role the bound of §4.4 and the exclusion statement of §4
   G_red is a smooth closed subgroup with the same points (4.5), commutative and connected; the
   differential of [n] at the identity is multiplication by n on the tangent space, which is
   invertible, so [n] is étale on G_red, hence open. Its image is also closed: [n] factors through
-  the quotient by its kernel (4.1), followed by a monomorphism, which is a closed immersion (4.5).
-  So the image is open, closed and nonempty in the connected G_red, hence everything; a surjective
-  morphism of k̄-schemes of finite type is surjective on k̄-points. Checks: the invertibility of n
-  is needed, since [p] = 0 on 𝔾_a in characteristic p; connectedness is needed, since [2] = 0 on
-  the constant group ℤ/2 over a field of characteristic ≠ 2; [p] on 𝔾_m in characteristic p is
-  surjective but not étale, while [n] on 𝔾_m is étale for n invertible.
+  the quotient by its kernel (4.1), followed by a quasi-compact monomorphism of groups of finite
+  type, which is a closed immersion (4.5). So the image is open, closed and nonempty in the
+  connected G_red, hence everything; a surjective morphism of k̄-schemes of finite type is
+  surjective on k̄-points. Checks: the invertibility of n is needed, since [p] = 0 on 𝔾_a in
+  characteristic p; connectedness is needed, since [2] = 0 on the constant group ℤ/2 over a field
+  of characteristic ≠ 2; [p] on 𝔾_m in characteristic p is surjective but not étale, while [n] on
+  𝔾_m is étale for n invertible; the divisibility of points needs k algebraically closed, since
+  over ℝ the map [2] on 𝔾_m is surjective as a morphism while ℝ^×/(ℝ^×)² has order 2.
 
 ### From TauCetiRoadmap.PurityForFlatCohomology
 
