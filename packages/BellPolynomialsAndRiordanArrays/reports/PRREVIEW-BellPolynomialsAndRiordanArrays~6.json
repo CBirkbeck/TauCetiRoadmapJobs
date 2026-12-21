@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BellPolynomialsAndRiordanArrays~6",
+  "head": "b831d87db865f0672712db2bdac41091160f38b3",
+  "pr": 6060,
+  "folder": "BellPolynomialsAndRiordanArrays",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 6 changed lines since 4610b53: the three changed README passages (removal of the unverified Charalambides locator and its marker in 4.2, section signs on two citations of StirlingLahAndBellNumbers §3.6) read at the head; previous C01, N01, N02 repaired, N03 carried as a format note; the 4.2 count recomputed by brute force (74 cases, n ≤ 6, m ≤ 4, no mismatch); supplier §3.6 resolved at the head; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 30 sorry warnings only; no change outside the pull request's own folders; fingerprint record read; pull request text checked against the head; one form-only automatic check set aside as a false positive (two primed Mathlib names).",
+  "text": "9bafebea0c281665",
+  "supplier_gaps": "add"
+ }
+}
