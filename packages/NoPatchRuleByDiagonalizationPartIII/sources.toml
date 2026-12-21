@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "NoPatchRuleByDiagonalizationPartIII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal at commit 25d68c0: SeparatorTree, DiskPanel, DiskEuler, SeparatorProgress, SeparatorDecision, SeparatorBlock, SeparatorRound, SeparatorConstruction, SeparatorSpec, DiskSpec, Map, Disk"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorTree.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorTree.lean"
+fetched_at = "2026-12-21T22:35:03Z"
+sha256 = "949deb018abebcfca0f2c966cf497aaaee26f54648a615af13087432a057e199"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+version_note = "Machine-written Lean 4 development in the publisher's own public repository openai/math (LICENSE and lean/LICENSE: Apache-2.0), unrefereed and not a pinned library; read as text, nothing built. Same key, commit and licence class as NoPatchRuleByDiagonalization (Part I), its Parts II and IV, and PlanarPricesInPositiveCharacteristic. Commit 25d68c0 is the merge of the December 19, 2026 update that the filing names. Fetched file: Diagonal/SeparatorTree.lean; DiskPanel, DiskEuler, SeparatorProgress, SeparatorDecision, SeparatorBlock, SeparatorRound, SeparatorConstruction, SeparatorSpec, DiskSpec, Map and Disk of the same folder were read through the sources service at the same commit for the triage, and every file-and-line locator of the filed Source lines agrees with them there. The cited_for entries are the filed sections 1-10. Cite modules by file and declaration at this commit; line numbers move. Locators of forms only, never a route the roadmap relies on."
