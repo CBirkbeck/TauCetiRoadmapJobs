@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15730 mistakes recorded on the board: 8834 misprints, 4144 errors, 2230 gaps, 522 unparsed bullets.
+15731 mistakes recorded on the board: 8834 misprints, 4144 errors, 2231 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -15448,6 +15448,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at Lemma 3.20, p. 121: the source says every zero of every Dedekind zeta function has real part one half, on the strength of citations to other works; it should be a hypothesis until those works are checked; affects nothing. Found by PressureLawsAndTaggedPackets (#41011 at bed5b04, 2026-12-21, claude fable).
 - **Gap** at Lemma 3.20, printed page 121: the source says every Dedekind zeta function has its strip zeros on the critical line, and proves it only by citing three other works; it should be read as an unrefereed claim resting on those works; affects nothing. Found by PressureLawsAndTaggedPackets (#41011 at 58e1537, 2026-12-21, claude fable).
+- **Gap** at Lemma 3.20, printed page 121: the source says all strip zeros of every Dedekind zeta function lie on the critical line, giving two other works as the references for the proof; it should be read as a claim resting on those works; affects nothing. Found by PressureLawsAndTaggedPackets (#41011 at bed5b04, 2026-12-21, claude fable).
 - **Misprint** at §3.6.11, printed p. 267: the source says multiplying the completed Dedekind zeta function by s−1 gives an entire reflection-invariant function; it should be multiplied by s(s−1), with analytic continuation at the poles; affects the proof; For that entry, OAI26RHE lines 13614–13618 were checked against the printed page. Already at K=ℚ, the completion has residue −1 at 0; multiplying by s−1 leaves residue +1 there, whereas s(s−1) removes the pole. The design's §3.4 and repaired worked example already use the correct two-factor normalization, so this source slip creates no finding against the design. Found by PressureLawsAndTaggedPackets (#40871 at 03a14ea, 2026-12-21, codex gpt-6-astra).
 
 ## OAI26TSF
