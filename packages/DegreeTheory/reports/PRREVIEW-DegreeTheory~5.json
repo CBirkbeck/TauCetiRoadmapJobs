@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DegreeTheory~5",
+  "head": "4ba3c23e826fa978ea2e73f28657f8fe99c6dfd7",
+  "pr": 7280,
+  "folder": "DegreeTheory",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 117 changed lines since dea87c1. Checked: the previous remarks (C01 repaired; C02, N01, N02 untouched and written again); the three changed passages (the jump of 0.2 and its independence argument, liminfOutcome in 3.1, the remark of 3.6) with computed instances; the new supplier citation of ComputabilityTheory 0.2 read on main; thirteen library declarations opened at the pins; the title and description against the head (one omission, C03). Seeded sample: only 0.2 falls in a changed passage, with no changed locator. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 17 sorry warnings and nothing else. Adversarial table of 10 rows with values.",
+  "text": "2fa242029b5ccfa0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4ba3c23e826fa978ea2e73f28657f8fe99c6dfd7",
+   "head": "10d26115f5b98a452c9afe802a689fe8f49b35cd",
+   "findings": 3,
+   "lines": 22,
+   "folders": [
+    "DegreeTheory"
+   ],
+   "corrections": true,
+   "onto": "c11b18d60fa7446b35fefca0f69a3ae7a6f6df36"
+  },
+  "rewrote": {
+   "from": "d47cb8e3a8d861a9",
+   "to": "9c61fe40cf559438"
+  }
+ }
+}
