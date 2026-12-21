@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FineStructureOfL~3",
+  "head": "536550436a385b42ee0b22ff560bff72cde46510",
+  "pr": 7262,
+  "folder": "FineStructureOfL",
+  "date": "2026-12-21",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Scope check passed (set theory; Jensen 1972 Ann. Math. Logic 4 and Schindler-Zeman, Handbook of Set Theory, Springer 2010, venues read from Crossref). Previous R01, R02, C01-C03, C05, C07, N01, N02 repaired; C04 and C06 partly; C08 deferred (D01 stands). Seeded sample (0.1, 0.3, 1.1, 1.3, 1.4, 1.5, 1.6, 2.1, 2.4, 2.6, 3.1, 3.2, 4.4, 5.1, 5.3): no source text could be read legally (Springer and Elsevier paywalled, preprint host not shown to be an author's page), so 0 locators were checked against the text; every sampled statement was checked as mathematics, with computed values in the adversarial table. Findings: Lemma 8.14 treats lambda < crit(pi) as a consequence (counterexample from a supercompact cardinal); the route of 5.3 uses solidity of J_alpha, which no section states. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 15 sorry warnings only; #check of 36 declarations agrees with the README; simp and rfl probes fail on all 15 theorems. 14 cross-roadmap citations resolved on main and at the open heads; no change outside the pull request's three folders.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C08: `TauCetiRoadmap/FineStructureOfL/metadata.toml` needs the line `core = true`.",
+    "where": "this roadmap's metadata.toml, not editable this round: add core = true",
+    "raised": "PRREVIEW-FineStructureOfL~2"
+   }
+  ],
+  "text": "c0798646883a8fc4",
+  "supplier_gaps": "add"
+ }
+}
