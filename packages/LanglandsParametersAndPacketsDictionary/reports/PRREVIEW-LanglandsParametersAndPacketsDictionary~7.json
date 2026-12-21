@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LanglandsParametersAndPacketsDictionary~7",
+  "head": "0a7a197ecca6a16c368de197f32be7d80511f4f5",
+  "pr": 7668,
+  "folder": "LanglandsParametersAndPacketsDictionary",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 231 changed lines since 8c9484b. Recomputed every statement and Check of the new sections 3.1a, 3.1b, 3.3a. Checked them against Buzzard-Gee arXiv v3 (section 2.3 p. 11, Definitions 2.3.1 and 2.3.3, Lemma 2.3.2 pp. 12-13, Conjecture 3.2.1 p. 18), against AutomorphicFormsOnReductiveGroups 2.4, 2.5 and 5.1, ReductiveGroups 4.1-4.3, 7.1, 7.2, ReductiveGroupsPartII RG2.5.1-RG2.5.2, and the Tau Ceti WeilGroupReal.j_sq and j_mul_includeComplex_mul_inv_j at the pin. Seeded sample falls in the changed text at 3.1b (locator holds); 3.2 and 3.3 changed only through Layer 3 Dependencies (5 editorial fingerprint records, correct). Gate, dependency check (0 problems), section check (0 findings) and supplier-gap check passed; Suggested.lean unchanged and elaborates cleanly. Corrections: overlap with open #7670 (same involution as its section 3.4, no stated order), cite ArithmeticGaloisRepresentations 4.1 for complex conjugation in 3.3a, untouched double definition of the conjugate-self-dual sign (6.2 vs AL.4.2.5).",
+  "text": "ab27b35d474fef57",
+  "supplier_gaps": "add"
+ }
+}
