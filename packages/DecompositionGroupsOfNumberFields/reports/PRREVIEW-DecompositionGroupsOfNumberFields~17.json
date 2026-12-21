@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecompositionGroupsOfNumberFields~17",
+  "head": "653ac2e585b686e720187100871f02705f67a54d",
+  "pr": 6684,
+  "folder": "DecompositionGroupsOfNumberFields",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 79 changed lines since e814744; checked the changed sample in section 1.4, local cohomology in 2.2, cohomological-dimension supply in 3.2 and Frobenius supply in 4.2, pinned declarations, affected supplier citations, overlap and PR text. Re-ran the targeted build, dependency and section checks, elaboration and all ten signature checks; worker automatic checks passed. Standalone gate order and outside-folder failures were verified as scope-related false positives. Source-access limits retained; one nonblocking notation note.",
+  "text": "713e987881a8f92f",
+  "supplier_gaps": "add"
+ }
+}
