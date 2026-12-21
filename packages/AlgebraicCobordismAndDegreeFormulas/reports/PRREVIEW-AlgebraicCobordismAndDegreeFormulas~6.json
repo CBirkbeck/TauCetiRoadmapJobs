@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicCobordismAndDegreeFormulas~6",
+  "head": "ef89d56ca2ca085804295331b50bf406d6699b87",
+  "pr": 7211,
+  "folder": "AlgebraicCobordismAndDegreeFormulas",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 84 changed lines since 912e650. Checked: R01 repaired (4.1 cites AlgebraicTopology 6.3 and TangentialBordism 3.4, both opened on main and stating what is used; orientation convention and boundary sign computed on CP^1 and the interval); C01, N01, N02 repaired; D01 (core = true in metadata.toml) stands, deferred. Miller, Notes on Cobordism, Chapter 2 section 8, pp. 71-72 read at its locator. Citation table of 8 rows for the changed sections. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with five sorry warnings only, all automatic checks passed, no change outside the pull request's own folders. Levine-Morel remains unread (reported to the humans).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the second line `core = true` belongs in `TauCetiRoadmap/AlgebraicCobordismAndDegreeFormulas/metadata.toml`.",
+    "where": "`core = true` in this roadmap's `metadata.toml`, a file this round cannot edit",
+    "raised": "PRREVIEW-AlgebraicCobordismAndDegreeFormulas~3"
+   }
+  ],
+  "text": "ee8aa83f17f6d2ff",
+  "supplier_gaps": "add"
+ }
+}
