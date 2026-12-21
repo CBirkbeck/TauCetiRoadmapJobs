@@ -16,7 +16,7 @@ sha256 = "9f366718e566adb7cbbfed408646b76fdc7183994c7a33bb27f5d72244a44001"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-cited_for = ["1", "2", "3", "5", "8", "11"]
+cited_for = ["1.1", "1.2", "1.3", "2.5", "3.3", "5.1", "5.5", "8.4"]
 version_note = "Chapter files of the electronic version on the author's page (cs.brown.edu/people/jsavage/book), released under CC BY-NC-ND 3.0 US as that page states. The fetched file is Chapter 2; the Chapter 3 file (Theorem 3.9.7) and the Chapter 6 file (Section 6.8) were read through the sources service from the same folder (ModelsOfComputation_Chapter3.pdf, ModelsOfComputation_Chapter6.pdf). Pages are the printed numbers of the running heads; the text layer of the chapter files encodes digits in a broken font, so the printed numbers were read from an OCR of the page images. The printed depth formula of Theorem 6.8.3 (bitonic sorting) has a sign misprint, registered in the board's errata register; counts for bitonic networks are cited from Batcher 1968 instead."
 
 [[source]]
@@ -34,7 +34,7 @@ sha256 = "a55966733ceb5e5a559e47b1c194b9771a2468aee0fad0e8e36ed786f86f267e"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-cited_for = ["8", "10"]
+cited_for = ["8.3", "8.4", "8.5", "10.1"]
 version_note = "Re-typeset copy on the author's page at Kent State University (linked from its Conference Presentations page); it carries the original page numbers 307-314 of the proceedings, which are the pages cited."
 
 [[source]]
@@ -43,7 +43,7 @@ authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
 year = 2026
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory: Transcendence/Tensor/Diagonal/{DSL,DSLRealize,DSLArithmetic,HostCargo}.lean; Transcendence/Shared/Batcher.lean; HeckeWeil/Flats/{Wire/Deck,Wire/Nat,Wire/Arith,Wire/Int,Wire/Bus,Stamp/Series,Diag/Program,Sort/Pass,Sort/Reorder,Sort/Batch,Deploy/LoadTag}.lean"
+locator = "lean/OAI/NumberTheory/Transcendence: Tensor/Diagonal/DSL.lean (Makes and its lemmas weaken, trans, union; Codec, Fast, Codec.prod, Codec.option, Codec.sum, Codec.signed); Tensor/Diagonal/DSLLift.lean (JointPairs, lift); Shared/Batcher.lean (merge, sort, sort_bits, sort_monotone, pulse, partner, partner_local, partner_cross, phaseDirection, Layer.minSel)"
 url = "https://raw.githubusercontent.com/openai/math/main/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSL.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/main/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSL.lean"
 fetched_at = "2026-12-21T09:31:52Z"
@@ -51,5 +51,5 @@ sha256 = "e2e331177f4124aeff04d360654ecbf5b078292ef39b85649a8b02c1ba9f1e5e"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-cited_for = ["1", "3", "4", "5", "6", "7", "8", "9", "10"]
-version_note = "Machine-written Lean 4 development in the authors' own public repository openai/math (lean/LICENSE Apache-2.0), unrefereed and not a pinned library; consulted as text, nothing built. Cited only as locators of forms of statements (by file and declaration), never as proofs the roadmap relies on. Fetched file: Transcendence/Tensor/Diagonal/DSL.lean (declarations Makes, Bit, Digits, Codec, Fast, Codec.signed); the other files named in the locator are in the same repository and are read through the sources service the same way."
+cited_for = ["1.1", "1.5", "3.5", "4.2", "7.2", "7.3", "8.3", "8.4"]
+version_note = "Machine-written Lean 4 development in the authors' own public repository openai/math (lean/LICENSE Apache-2.0), unrefereed and not a pinned library; consulted as text, nothing built. Cited only as locators of forms of statements (by file and declaration), never as proofs the roadmap relies on. Fetched file: Transcendence/Tensor/Diagonal/DSL.lean. The other two files named in the locator, Transcendence/Tensor/Diagonal/DSLLift.lean (SHA-256 3a46068d4c6d4ac9d440fc52e6e8b67b432c3a484096f1e58a68512b76b0c0c0) and Transcendence/Shared/Batcher.lean (SHA-256 06ca80c055653917653567290a177cd8b8ed3d0fdf836ec08b50bde19073d533), are in the same repository and were read through the sources service the same way. Only these three files are cited."
