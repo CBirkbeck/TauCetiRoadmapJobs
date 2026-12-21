@@ -136,7 +136,12 @@ coordinate of y or a constant, and π : Fin p′ → Fin p selects, permutes or 
 C_Ω(g) ≤ C_Ω(f) and D_Ω(g) ≤ D_Ω(f): the circuit of f with its inputs replaced by the sources ρ and
 its outputs selected by π computes g, with the same gates. Fixing inputs to constants, renaming and
 identifying inputs, and deleting, permuting and repeating outputs are the special cases. (Savage,
-Definition 2.4.2 and Lemma 2.4.1, pp. 46–47.)
+Definition 2.4.2 and Lemma 2.4.1, pp. 46–47. OAI26lib: HeckeWeil/Flats/Wire/Deck.lean,
+Makes.input and Makes.output, with their cases Makes.weaken and Makes.restrict: for the derivations
+of 1.5 by binary steps, at the same cost, the signals at hand may be replaced by any set that,
+with the constants, contains them, and the derived set by any set of derived signals and
+constants. These are the forms of the substitution of sources for the inputs and of the selection of
+outputs.)
 
 *Needs:* §1.1.
 
@@ -185,7 +190,13 @@ signals g_1, …, g_k with g_j = ω_j ∘ (u_1, …, u_m) for some ω_j ∈ Ω o
 signal of S, a constant signal or some g_(j′) with j′ < j. A set T of signals is *derivable from S
 over Ω in k steps* if some derivation from S of length at most k has every t ∈ T among the signals
 of S, the constant signals and g_1, …, g_k. (OAI26lib: Tensor/Diagonal/DSL.lean, Makes, which is
-the case Ω = B_max(4,w), with the lemmas weaken, trans and union after it.)
+the case Ω = B_max(4,w), with the lemmas weaken, trans and union after it.
+HeckeWeil/Flats/Wire/Deck.lean, Op and Makes, the case Ω = B₂ with every step a function of two
+signals. A step there may also compose a signal with a map Σ → Σ from a given set of moves, a kind
+of step 1.5 does not have, which no derivation uses when that set is empty. In the same file, Cost
+and Gates: Gates f k derives the bits of the code of f(a) from those of a in k binary steps, so it
+gives a circuit over B₂ with at most k gates that computes f on the codes, by the first bullet
+below.)
 
 - *Circuits.* A finite set T = {t_1, …, t_p} is derivable from S over Ω in k steps if and only if
   there are a_1, …, a_n ∈ S and a circuit over Ω with n inputs, p outputs and at most k gates whose
@@ -335,12 +346,14 @@ less a lower-order term.)
   counting says nothing for n = 5; it is about 59.55 < 64 for n = 6, s = 5 and about 113.74 < 128
   for n = 7, s = 9.
 - For n = 7 the largest C_(B₂)(f) lies between 2^7/14 ≈ 9.14 (exclusive) and L(7) = 94 (2.1).
+- For n = 1 and n = 2, 2^n/(2n) = 1 and every f has C_(B₂)(f) ≤ L(n) = 1 (2.1), so no f exceeds
+  the bound: the statement needs its lower bound on n.
 
 ### Examples
 
 Truth-table circuits for n ≤ 4 (2.1); the decision tree for one variable (2.2); exclusive or over
 the standard basis and the majority of three bits (2.3); circuits with a unary gate (2.4); the
-counting bound at n = 5, 6, 7 (2.5).
+counting bound at n = 5, 6, 7 and its failure at n = 1, 2 (2.5).
 
 ### Dependencies
 
@@ -362,11 +375,23 @@ constants and v.
 ### 3.1 The unique solution
 
 For each x ∈ {0,1}^n the gate equations have exactly one solution v, the values of the gates of C
-on x. (Proved here.)
+on x. (Proved here; OAI26lib: Tensor/Diagonal/DSLRealize.lean, WirePlan, a system of k equations
+in k unknowns, each applying a function of max(4, w) arguments read among the constants, the inputs
+and the unknowns, with no order imposed on the unknowns read, whose field trace_iff says that at
+each input the solutions are exactly one assignment, the trace; and Makes.realize, which builds
+such a system computing the derived bits from a derivation of k steps over B_max(4,w), the form of
+the statement there.)
 
 Route: induction on k, since the argument of G_k reads only v_l with l < k.
 
 *Needs:* §1.1.
+
+**Checks.**
+
+- If a gate could read itself, uniqueness would fail in both directions. The equation v = ¬v has
+  no solution in {0,1}, since 0 ≠ ¬0 = 1 and 1 ≠ ¬1 = 0, and the equation v = v has the two
+  solutions 0 and 1. A circuit of 1.1 has neither equation, because the arguments of G_k are
+  among the inputs, the constants and the G_l with l < k.
 
 ### 3.2 Solutions and inputs
 
@@ -376,7 +401,12 @@ The map (x, v) ↦ x is a bijection Sol(C) → {0,1}^n, and out(x, v) = C(x) on 
   Σ_((x,v) ∈ Sol(C)) w(out(x, v)) = Σ_x w(C(x));
 - for Y ⊆ {0,1}^p, the solutions with out(x, v) ∈ Y are as many as the x with C(x) ∈ Y.
 
-(Proved here.)
+(Proved here; OAI26lib: HeckeWeil/Flats/Diag/Program.lean, Eqn, Sat and program. From a derivation
+of f in k binary steps (1.5) on n input bits it builds one equation of two arguments for each
+variable of a finite set V of at least width + n + k elements, where width is the length of the
+output code. For every weight w with rational values, the sum of w over the satisfying assignments,
+read through a decoder of the outputs, is the sum of w(f(x)) over the inputs: the first bullet over
+B₂ with values in ℚ.)
 
 *Needs:* §3.1; Mathlib `Equiv.sum_comp`.
 
@@ -473,8 +503,8 @@ because at least one column exists.
 
 ### Examples
 
-The clauses of one ∧ gate and the constant outputs (3.3); an unused code in a checked array (3.4);
-the table of exclusive or (3.5).
+Two self-referential equations (3.1); the clauses of one ∧ gate and the constant outputs (3.3); an
+unused code in a checked array (3.4); the table of exclusive or (3.5).
 
 ### Dependencies
 
@@ -529,7 +559,9 @@ low bits of z.)
 
 For m ≥ 0 and w = ⌈log₂(2m + 1)⌉, the map sending z with |z| ≤ m to the word of length w with
 num = z + m is injective and order-preserving, and no shorter length admits an injective code of
-the 2m + 1 values. (Proved here.)
+the 2m + 1 values. (Proved here; OAI26lib: HeckeWeil/Flats/Wire/Int.lean, Signed and Signed.equiv,
+the integers z with |z| ≤ m and the bijection z ↦ z + m onto {0, …, 2m}, through which they are
+coded: the code of this section, without the statement on its length.)
 
 *Needs:* §4.1; Mathlib `Nat.clog`, `Nat.clog_le_iff_le_pow`, `Nat.le_pow_clog`.
 
@@ -553,12 +585,17 @@ A *signed-digit string* of length m is d ∈ {−1, 0, 1}^m with value Σ d_j·2
   and z_m = t_m. Then every z_i lies in {−1, 0, 1}, the value of z is the sum of the values of x and
   y, and z_i depends only on the digits of x and y at the positions i, i − 1 and i − 2.
 
-(Proved here.)
+(Proved here; OAI26lib: HeckeWeil/Flats/Stamp/Series.lean, exists_digits, a form of (i): a rational
+x satisfying its hypothesis Coeff m x, which makes x an integer with |x| ≤ 2^m, is Σ_(j≤m) d_j·2^j
+for some d ∈ {−1, 0, 1}^(m+1), no digit being prescribed.)
 
 *Needs:* Lean core `Int.mul_ediv_add_emod`, `Int.emod_nonneg`, `Int.emod_lt_of_pos`.
 
 **Checks.**
 
+- In (i), z = −2^m gives d_m = ⌊−2^m/2^m⌋ = −1 and the remainder 0, so every other digit is 0;
+  z = 2^m gives d_m = 1 and the same zeros. Both ends of the range |z| ≤ 2^m are reached through
+  the top digit alone.
 - x = (1, 1) and y = (1, 0) (values 3 and 1): s = (2, 1), (t₁, u₀) = (1, 0), (t₂, u₁) = (1, −1),
   so z = (0, 0, 1), of value 4.
 - Choosing (0, 1) at s_i = 1 regardless of s_(i−1) would give z₁ = 1 + 1 = 2 on that input: the
@@ -568,7 +605,7 @@ A *signed-digit string* of length m is d ∈ {−1, 0, 1}^m with value Σ d_j·2
 ### Examples
 
 A word and its numeral (4.1); a two's-complement word and its flip (4.2); the offset code for
-m = 2 (4.3); two carry-free sums (4.4).
+m = 2 (4.3); the ends of the range of (i) and two carry-free sums (4.4).
 
 ### Dependencies
 
@@ -588,7 +625,10 @@ output is num x + num y) has a circuit over B₂ with at most 5n − 3 gates and
 With a carry bit c, (x, y, c) ↦ x + y + c has one with at most 5n gates and depth at most 2n + 1.
 Over B_r with r ≥ 3, both have circuits with at most 2n gates and depth at most n. The top bit and
 the low n bits of the output are the two components of `BitVec.adc`. (Savage, Theorem 2.7.1,
-p. 60: the ripple adder over {∧, ∨, ⊕}, of size 5n − 3, with the depth bound 3n − 2.)
+p. 60: the ripple adder over {∧, ∨, ⊕}, of size 5n − 3, with the depth bound 3n − 2. OAI26lib:
+Tensor/Diagonal/DSLArithmetic.lean, Low.add_carry, the n low bits of x + y + c, for integers read
+through their bits, in 2n steps over B_max(4,w), a parity and a carry of three bits per position;
+HeckeWeil/Flats/Wire/Nat.lean, ALU.add_cost, x + y + c for x, y < 2^n with 16n binary gates.)
 
 Route: the ripple adder; correctness is `BitVec.add_eq_adc` with `BitVec.carry`.
 
@@ -603,6 +643,9 @@ Route: the ripple adder; correctness is `BitVec.add_eq_adc` with `BitVec.carry`.
 
 For n ≥ 1, (x, y) ↦ (x − y mod 2^n, [num x < num y]) has a circuit with at most 5n − 3 gates and
 depth at most 2n − 1. Correctness is `BitVec.getLsbD_sub` and `BitVec.ult_eq_not_carry`.
+(OAI26lib: Tensor/Diagonal/DSLArithmetic.lean, Low.sub, the n low bits of x − y in 3n steps over
+B_max(4,w); HeckeWeil/Flats/Wire/Nat.lean, ALU.sub_cost, the borrow [x < y + c] and the difference
+x − (y + c) truncated at 0, for x, y < 2^n, with 16n binary gates.)
 
 *Needs:* §5.1; Lean core `BitVec.getLsbD_sub`, `BitVec.ult_eq_not_carry`, `BitVec.ult_iff_lt`.
 
@@ -610,6 +653,8 @@ depth at most 2n − 1. Correctness is `BitVec.getLsbD_sub` and `BitVec.ult_eq_n
 
 For n ≥ 1, (x, y) ↦ [num x < num y] and (x, y) ↦ [num x ≤ num y] each have a circuit with at most
 4n − 3 gates and depth at most 2n − 1: the borrow chain of 5.2 without the difference bits.
+(OAI26lib: HeckeWeil/Flats/Wire/Nat.lean, Cost.ltN, [x < y] for x, y < 2^n with 16n binary gates
+beyond those that give x and y.)
 
 *Needs:* §5.2.
 
@@ -693,7 +738,10 @@ Schoolbook multiplication and restoring division over B₂.
 
 For a, b ≥ 1, the map from a word x of length a and a word y of length b to the word of length
 a + b with num = num x·num y has a circuit over B₂ with at most ab + (b − 1)(5a − 3) gates. For
-a = b = n this is 6n² − 8n + 3. (Proved here.)
+a = b = n this is 6n² − 8n + 3. (Proved here; OAI26lib: HeckeWeil/Flats/Wire/Arith.lean,
+Cost.mulNat, x·y for natural numbers with span(x)·c·(1 + span(x) + span(y)) binary gates beyond
+those that give x and y, where span is the bit length of the largest value and the file writes the
+constant c as 2048.)
 
 Route: the ab products x_i ∧ y_j, and b − 1 additions of 5.1, each adding a shifted row to the top
 a bits of the running sum. Correctness is `BitVec.toNat_mul` after widening, with the shift-and-add
@@ -712,7 +760,10 @@ num ρ = num x mod num d has a circuit over B₂ that computes it on the inputs 
 at most 8n² + 3n gates; on d = 0 this restoring circuit outputs (2^n − 1, x). With Lean core's
 convention x/0 = 0 and x mod 0 = x (`BitVec.udiv_zero`, `BitVec.umod_zero`), the map
 (x, d) ↦ (x/d, x mod d) of `BitVec` has a circuit with at most 8n² + 5n − 1 gates on all inputs.
-(Proved here.)
+(Proved here; OAI26lib: HeckeWeil/Flats/Wire/Arith.lean, Cost.qrNat, the quotient and remainder of
+natural numbers, with the same convention at d = 0, within the bound that 6.1 cites from the same
+file, its constant written as 65536 in place of 2048 and span(d) in place of span(y): a form of the
+second circuit.)
 
 Route: n restoring steps, each a subtraction with borrow (5.2) and a selector on words; correctness
 for d ≠ 0 is `BitVec.udiv_eq_divRec` and `BitVec.umod_eq_divRec`. The second circuit masks q with
@@ -730,7 +781,9 @@ for d ≠ 0 is `BitVec.udiv_eq_divRec` and `BitVec.umod_eq_divRec`. The second c
 
 For w ≥ 1, the w low bits of the product of two words of length w are the `BitVec` product, which
 has a circuit with at most 6w² − 8w + 3 gates (6.1, deleting outputs). Its toInt is toInt x·toInt y
-whenever that product lies in [−2^(w−1), 2^(w−1)) (`BitVec.toInt_mul`). (Proved here.)
+whenever that product lies in [−2^(w−1), 2^(w−1)) (`BitVec.toInt_mul`). (Proved here; OAI26lib:
+Tensor/Diagonal/DSLArithmetic.lean, Low.mul, the n low bits of x·y, for integers read through their
+bits, in 3n² steps over B_max(4,w).)
 
 *Needs:* §§1.2, 4.2 and 6.1; Lean core `BitVec.toInt_mul`.
 
@@ -781,7 +834,9 @@ indicator of e(Y) on {0,1}^w.
   every n ≥ 0.
 
 (Proved here; OAI26lib: Tensor/Diagonal/DSL.lean, Codec, an injective presentation by bits, and
-Fast, a presentation whose validity test is cheap.)
+Fast, a presentation whose validity test is cheap; HeckeWeil/Flats/Wire/Bus.lean, Valid, the
+validity of a code, and Ready, codes on w bits whose validity test has at most 1024·w binary
+gates.)
 
 *Needs:* §§1.1, 4.2 and 4.3.
 
@@ -809,7 +864,10 @@ Let e and e′ encode Y and Y′ on w and w′ bits with tests of c and c′ gat
 (Proved here; OAI26lib: Tensor/Diagonal/DSL.lean, the constructions Codec.prod, Codec.option and
 Codec.sum, of which the last two code the same sets otherwise: Codec.option has flag 1 on the
 elements of Y and 0 at ⊥, and Codec.sum restricts the product of the two option codes, on
-2 + w + w′ bits. The three bounds above hold for these codes as well.)
+2 + w + w′ bits. The three bounds above hold for these codes as well. HeckeWeil/Flats/Wire/Bus.lean
+has the instances of Ready for products and for Option, whose code also has flag 1 on the elements
+of Y and the zero word at ⊥: a form of the first two bullets, with the bound 1024 times the length
+of the code.)
 
 *Needs:* §§1.3 and 1.4.
 
@@ -942,8 +1000,11 @@ i < 2^(m−1), the later stages are those of 8.3, and every comparator is standa
 
 (Batcher, pp. 309–310: sorting 2^p items with (p² + p)·2^(p−2) elements in p(p + 1)/2 levels.
 Savage, Section 6.8, treats the same networks through a merging network on even and odd
-subsequences. OAI26lib: Shared/Batcher.lean, sort, sort_monotone, partner,
-partner_local, partner_cross, phaseDirection and Layer.minSel.)
+subsequences. OAI26lib: Shared/Batcher.lean, sort, sort_map, sort_monotone, partner,
+partner_local, partner_cross, phaseDirection and Layer.minSel; HeckeWeil/Flats/Sort/Pass.lean,
+Pass, network, length_network and sorted, the mirror form as a list of layers, each given by an
+XOR mask, the partner of i being i XOR mask, and by one index bit, of length at most h², whose
+output is sorted for every key with values in a linear order.)
 
 Route: by `TauCeti.ComparatorNetwork.sorts_of_sorts_bool` it suffices to sort zeros and ones. In
 the directed form, after phase m the aligned blocks of 2^m wires are sorted alternately upwards and
@@ -1029,8 +1090,8 @@ S·(k + 2w_k + 4h + 2 + 4(L + w_d)) gates, where L = 1 + w_k + h. The map
 the same bound. With the odd–even merge sorting network of ComparisonSortingAndSelection §4.5, S is
 the number S(h) of 9.3, and these maps have circuits with at most
 S(h)·(k + 2w_k + 4h + 2 + 4(L + w_d)) gates. (Proved here; OAI26lib:
-HeckeWeil/Flats/Sort/Reorder.lean, Gates.reorder_wire, a gate bound of another form for the sorted
-data.)
+HeckeWeil/Flats/Sort/Reorder.lean, reorder, the data composed with `Tuple.sort` of the keys, and
+Gates.reorder_wire, a gate bound of another form for it.)
 
 Route: 9.1 with 8.2 on records of L + w_d bits; the test of the record order costs
 k + 2w_k + 4h + 2 gates, from the key test, an equality of keys (5.4), a comparison of positions
@@ -1114,7 +1175,12 @@ S_j = Σ (z_i : i ≤ j, κ_i = κ_j). Hence, for every predicate P on keys and 
 (κ_j, S_j) for every j that is the last position of its run of equal keys if and only if P holds at
 (y, Σ (z_i : κ_i = y)) for every key y that occurs. In particular, for integers z_j and limits
 ℓ(y) ∈ ℤ, the conditions S_j ≤ ℓ(κ_j) at the last position j of each run hold if and only if
-Σ (z_i : κ_i = y) ≤ ℓ(y) for every key y that occurs. (Proved here.)
+Σ (z_i : κ_i = y) ≤ ℓ(y) for every key y that occurs. (Proved here; OAI26lib:
+Tensor/Diagonal/HostCargo.lean, Step and steps_iff, a form of the statement on a sorted array of
+integer amounts addressed to keys: the recurrence, restarted at the first position of each run,
+and the test at the last position of each run, made at the position after it (for the last run, at
+the first position), hold everywhere if and only if the accumulators are the running sums and the
+total of every key is at most its limit.)
 
 *Needs:* Mathlib `Finset.sum`.
 
@@ -1342,6 +1408,10 @@ count).
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository
   `openai/math`, folder lean/OAI (Lean 4 with Mathlib); machine-written, unrefereed, consulted as
   text. Cited by file below lean/OAI/NumberTheory/Transcendence and declaration:
-  Tensor/Diagonal/DSL.lean, Tensor/Diagonal/DSLLift.lean, Shared/Batcher.lean; and below
-  lean/OAI/NumberTheory: HeckeWeil/Flats/Sort/Reorder.lean, HeckeWeil/Flats/Sort/Batch.lean,
-  HeckeWeil/Flats/Deploy/LoadTag.lean.
+  Tensor/Diagonal/DSL.lean, Tensor/Diagonal/DSLLift.lean, Tensor/Diagonal/DSLRealize.lean,
+  Tensor/Diagonal/DSLArithmetic.lean, Tensor/Diagonal/HostCargo.lean, Shared/Batcher.lean; and below
+  lean/OAI/NumberTheory: HeckeWeil/Flats/Wire/Deck.lean, HeckeWeil/Flats/Wire/Int.lean,
+  HeckeWeil/Flats/Wire/Nat.lean, HeckeWeil/Flats/Wire/Arith.lean, HeckeWeil/Flats/Wire/Bus.lean,
+  HeckeWeil/Flats/Stamp/Series.lean, HeckeWeil/Flats/Diag/Program.lean,
+  HeckeWeil/Flats/Sort/Pass.lean, HeckeWeil/Flats/Sort/Reorder.lean,
+  HeckeWeil/Flats/Sort/Batch.lean, HeckeWeil/Flats/Deploy/LoadTag.lean.

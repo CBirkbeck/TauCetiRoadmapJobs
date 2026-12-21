@@ -99,7 +99,7 @@
           "hypotheses": [],
           "locator": {
             "source": "savage1998",
-            "where": "Definition 2.4.2 and Lemma 2.4.1, pp. 46–47"
+            "where": "Definition 2.4.2 and Lemma 2.4.1, pp. 46–47; OAI26lib HeckeWeil/Flats/Wire/Deck.lean, Makes.input, Makes.output, Makes.weaken, Makes.restrict (the form for derivations by binary steps: the signals at hand and the derived set replaced at the same cost)"
           },
           "prerequisites": [
             "target:1.1"
@@ -204,7 +204,7 @@
           "hypotheses": [],
           "locator": {
             "source": "OAI26lib",
-            "where": "Transcendence/Tensor/Diagonal/DSL.lean, Makes (the case Ω = B_max(4,w)) and the lemmas weaken, trans, union"
+            "where": "Transcendence/Tensor/Diagonal/DSL.lean, Makes (the case Ω = B_max(4,w)) and the lemmas weaken, trans, union; HeckeWeil/Flats/Wire/Deck.lean, Op, Makes (the case Ω = B₂, with a further kind of step by moves, unused when the set of moves is empty), Cost, Gates (Gates f k: a circuit over B₂ with at most k gates computing f on the codes)"
           },
           "prerequisites": [
             "target:1.1",
@@ -457,6 +457,11 @@
               "name": "sandwich",
               "kind": "compatibility",
               "statement": "for n = 7 the largest C_(B₂) lies in (9.14, 94]"
+            },
+            {
+              "name": "small n",
+              "kind": "degenerate",
+              "statement": "for n = 1, 2, 2^n/(2n) = 1 and every f has C_(B₂)(f) ≤ L(n) = 1, so the statement fails without its lower bound on n"
             }
           ]
         }
@@ -474,7 +479,7 @@
           "hypotheses": [],
           "locator": {
             "source": "proved here",
-            "where": "induction on the gate index"
+            "where": "induction on the gate index; OAI26lib Transcendence/Tensor/Diagonal/DSLRealize.lean, WirePlan (k equations of max(4, w) arguments, the unknowns read in no prescribed order, the unique solution being its field trace_iff) and Makes.realize (such a system from a derivation of k steps: the form over B_max(4,w))"
           },
           "prerequisites": [
             "target:1.1"
@@ -491,7 +496,13 @@
               "statement": "the outputs read from (x, v)"
             }
           ],
-          "tests": []
+          "tests": [
+            {
+              "name": "self-reference",
+              "kind": "non-example",
+              "statement": "if a gate could read itself: v = ¬v has no solution in {0,1} and v = v has two, 0 and 1; in a circuit the arguments of G_k are inputs, constants or G_l with l < k"
+            }
+          ]
         },
         {
           "id": "3.2",
@@ -501,7 +512,7 @@
           "hypotheses": [],
           "locator": {
             "source": "proved here",
-            "where": "the bijection and Equiv.sum_comp"
+            "where": "the bijection and Equiv.sum_comp; OAI26lib HeckeWeil/Flats/Diag/Program.lean, Eqn, Sat, program (the first bullet over B₂ with values in ℚ, one equation of two arguments per variable of a finite set of at least width + n + k elements)"
           },
           "prerequisites": [
             "target:3.1",
@@ -749,7 +760,7 @@
           "hypotheses": [],
           "locator": {
             "source": "proved here",
-            "where": "Nat.clog bounds"
+            "where": "Nat.clog bounds; OAI26lib HeckeWeil/Flats/Wire/Int.lean, Signed, Signed.equiv (the code through z ↦ z + m onto {0, …, 2m}, without the statement on its length)"
           },
           "prerequisites": [
             "target:4.1",
@@ -790,7 +801,7 @@
           "hypotheses": [],
           "locator": {
             "source": "proved here",
-            "where": "case analysis of the transfer rule"
+            "where": "case analysis of the transfer rule; OAI26lib HeckeWeil/Flats/Stamp/Series.lean, exists_digits (a form of (i), no digit prescribed)"
           },
           "prerequisites": [
             "mathlib:Int.mul_ediv_add_emod",
@@ -820,6 +831,11 @@
             }
           ],
           "tests": [
+            {
+              "name": "ends of the range of (i)",
+              "kind": "degenerate",
+              "statement": "z = −2^m gives d_m = −1 and every other digit 0; z = 2^m gives d_m = 1 and every other digit 0"
+            },
             {
               "name": "3 + 1",
               "kind": "computation",
@@ -851,7 +867,7 @@
           "hypotheses": [],
           "locator": {
             "source": "savage1998",
-            "where": "Theorem 2.7.1, p. 60 (size 5n − 3, depth bound 3n − 2)"
+            "where": "Theorem 2.7.1, p. 60 (size 5n − 3, depth bound 3n − 2); OAI26lib Transcendence/Tensor/Diagonal/DSLArithmetic.lean, Low.add_carry (the n low bits of x + y + c in 2n steps over B_max(4,w)); HeckeWeil/Flats/Wire/Nat.lean, ALU.add_cost (x + y + c for x, y < 2^n with 16n binary gates)"
           },
           "prerequisites": [
             "target:1.1",
@@ -889,7 +905,7 @@
           "hypotheses": [],
           "locator": {
             "source": "proved here",
-            "where": "the ripple subtractor; BitVec.getLsbD_sub, BitVec.ult_eq_not_carry"
+            "where": "the ripple subtractor; BitVec.getLsbD_sub, BitVec.ult_eq_not_carry; OAI26lib Transcendence/Tensor/Diagonal/DSLArithmetic.lean, Low.sub (the n low bits of x − y in 3n steps over B_max(4,w)); HeckeWeil/Flats/Wire/Nat.lean, ALU.sub_cost (the borrow [x < y + c] and the truncated difference with 16n binary gates)"
           },
           "prerequisites": [
             "target:5.1",
@@ -908,7 +924,7 @@
           "hypotheses": [],
           "locator": {
             "source": "proved here",
-            "where": "the borrow chain of 5.2"
+            "where": "the borrow chain of 5.2; OAI26lib HeckeWeil/Flats/Wire/Nat.lean, Cost.ltN ([x < y] for x, y < 2^n with 16n binary gates)"
           },
           "prerequisites": [
             "target:5.2"
@@ -1050,7 +1066,7 @@
           "hypotheses": [],
           "locator": {
             "source": "proved here",
-            "where": "schoolbook: ab products and b − 1 additions of 5.1"
+            "where": "schoolbook: ab products and b − 1 additions of 5.1; OAI26lib HeckeWeil/Flats/Wire/Arith.lean, Cost.mulNat (a bound span(x)·c·(1 + span(x) + span(y)) binary gates, the constant c written 2048)"
           },
           "prerequisites": [
             "target:1.3",
@@ -1078,7 +1094,7 @@
           ],
           "locator": {
             "source": "proved here",
-            "where": "restoring division; BitVec.udiv_eq_divRec, BitVec.umod_eq_divRec"
+            "where": "restoring division; BitVec.udiv_eq_divRec, BitVec.umod_eq_divRec; OAI26lib HeckeWeil/Flats/Wire/Arith.lean, Cost.qrNat (quotient and remainder with the convention of the second circuit at d = 0, the constant written 65536)"
           },
           "prerequisites": [
             "target:1.3",
@@ -1115,7 +1131,7 @@
           ],
           "locator": {
             "source": "proved here",
-            "where": "6.1 with outputs deleted; BitVec.toInt_mul"
+            "where": "6.1 with outputs deleted; BitVec.toInt_mul; OAI26lib Transcendence/Tensor/Diagonal/DSLArithmetic.lean, Low.mul (the n low bits of x·y in 3n² steps over B_max(4,w))"
           },
           "prerequisites": [
             "target:1.2",
@@ -1170,7 +1186,7 @@
           "hypotheses": [],
           "locator": {
             "source": "OAI26lib",
-            "where": "Transcendence/Tensor/Diagonal/DSL.lean, Codec and Fast"
+            "where": "Transcendence/Tensor/Diagonal/DSL.lean, Codec and Fast; HeckeWeil/Flats/Wire/Bus.lean, Valid and Ready (codes on w bits whose validity test has at most 1024·w binary gates)"
           },
           "prerequisites": [
             "target:1.1",
@@ -1220,7 +1236,7 @@
           "hypotheses": [],
           "locator": {
             "source": "OAI26lib",
-            "where": "Transcendence/Tensor/Diagonal/DSL.lean, Codec.prod, Codec.option, Codec.sum; these code Y ∪ {⊥} with flag 1 on Y and the disjoint union as a restriction of the product of the two option codes on 2 + w + w′ bits; the bounds hold for them too"
+            "where": "Transcendence/Tensor/Diagonal/DSL.lean, Codec.prod, Codec.option, Codec.sum; these code Y ∪ {⊥} with flag 1 on Y and the disjoint union as a restriction of the product of the two option codes on 2 + w + w′ bits; the bounds hold for them too; HeckeWeil/Flats/Wire/Bus.lean, the instances of Ready for products and for Option (flag 1 on Y, the zero word at ⊥; the bound 1024 times the length of the code)"
           },
           "prerequisites": [
             "target:1.3",
@@ -1402,7 +1418,7 @@
           "hypotheses": [],
           "locator": {
             "source": "batcher1968",
-            "where": "pp. 309–310; OAI26lib Transcendence/Shared/Batcher.lean, sort, sort_monotone, partner, partner_local, partner_cross, phaseDirection, Layer.minSel"
+            "where": "pp. 309–310; OAI26lib Transcendence/Shared/Batcher.lean, sort, sort_map, sort_monotone, partner, partner_local, partner_cross, phaseDirection, Layer.minSel; HeckeWeil/Flats/Sort/Pass.lean, Pass, network, length_network, sorted (the mirror form as layers given by an XOR mask and one index bit, at most h² layers, sorting for every key with values in a linear order)"
           },
           "prerequisites": [
             "target:8.3",
@@ -1518,7 +1534,7 @@
           "hypotheses": [],
           "locator": {
             "source": "proved here",
-            "where": "9.1 with 8.2 on records; OAI26lib HeckeWeil/Flats/Sort/Reorder.lean, Gates.reorder_wire (a gate bound of another form)"
+            "where": "9.1 with 8.2 on records; OAI26lib HeckeWeil/Flats/Sort/Reorder.lean, reorder and Gates.reorder_wire (a gate bound of another form)"
           },
           "prerequisites": [
             "target:5.3",
@@ -1605,7 +1621,7 @@
           "hypotheses": [],
           "locator": {
             "source": "proved here",
-            "where": "induction along runs"
+            "where": "induction along runs; OAI26lib Transcendence/Tensor/Diagonal/HostCargo.lean, Step, steps_iff (a form on a sorted array: the test at the end of each run made at the next position, cyclically; the total of every key at most its limit)"
           },
           "prerequisites": [
             "mathlib:Finset.sum"
