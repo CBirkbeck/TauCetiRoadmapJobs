@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ResolutionInPositiveCharacteristic"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folders lean/OAI/AlgebraicGeometry/Resolution (Statement.lean, SupportedLogResolution; Supported.lean, supported_log_resolution; Principalization.lean; NormalCrossings.lean; Graded/Basic.lean; Graded/AffineResolution.lean, affine_resolution; Atlas), lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Resolution (Spec.lean, class Available; Instance.lean; Projective, Relative, Curve, Field, Compactify, Image), lean/OAI/AlgebraicGeometry/Blowup, lean/OAI/RingTheory (IdealClosure.lean, CommonField, LocalAlgebra), lean/OAI/NumberTheory/Transcendence/Geo (Proj/Defs.lean, IsProjective)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Statement.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Statement.lean"
+fetched_at = "2026-12-21T01:33:46Z"
+sha256 = "57a73686a80cab183127c2987698ed0a3501a7cbbb27e97cd5f669003ee9ee49"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "commit 25d68c0 (the update of December 19, 2026), Apache-2.0; machine-written and not refereed, consulted as text; the other files named in the locator were read at the same commit"
+cited_for = ["RP1", "RP2", "RP3", "RP4", "RP5", "RP6", "RP7"]
+
+[[source]]
+id = "Jan16"
+authors = "Uwe Jannsen"
+title = "Hasse principles for higher-dimensional fields"
+year = 2009
+arxiv = "0910.2803v2"
+locator_scheme = "theorem"
+locator = "Definition 4.18"
+url = "https://arxiv.org/abs/0910.2803v2"
+fetched_from = "https://arxiv.org/pdf/0910.2803v2"
+fetched_at = "2026-12-21T01:37:52Z"
+sha256 = "99ccd6b5ea5c2aef30d98c3b60e060c1169dd77e32d45542b513d4a6ca90f6f4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2, pp. 39-40; published in Annals of Mathematics 183 (2016); cite the arXiv numbering"
+cited_for = ["RP7"]
