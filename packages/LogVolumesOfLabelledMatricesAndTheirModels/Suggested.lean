@@ -17,19 +17,22 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, with the few definitions
 they need. Section numbers refer to the README.
 
-The headline theorems stated here:
+The headline theorems of the README's Summary stated here:
 
 * counting and measure (2.6): `Alphabet.isCountingUniform_iff` and, for independence,
   `Alphabet.IsCountingIndependent.indepFun` and `Alphabet.isCountingIndependent_iff_indepFun`;
-* fresh independent copies by a renaming (2.3(b)):
-  `Alphabet.exists_isRenamingOn_isCountingIndependent`;
-* uniform variables with values in an abelian group (2.4(b)):
-  `Alphabet.exists_isCountingUniform_quotient`;
-* rotations of coefficient paths (3.3(c)): `Alphabet.Splitting.rotatePath_coeffPath`;
 * the product inequality (5.4): `sum_primeWeight_mul_primeOrder_le`;
 * raising the shifts (6.2(c)): `ConvexLogVolumeFunction.vol_addShift`;
 * the realisation of a convex log volume by its lattices (8.1) with the action of shifts and
   symmetries by exact maps (8.3), in existence form: `ConvexLogVolumeFunction.exists_realisation`.
+
+Further results the roadmap is built to reach, stated here:
+
+* fresh independent copies by a renaming (2.3(b)):
+  `Alphabet.exists_isRenamingOn_isCountingIndependent`;
+* uniform variables with values in an abelian group (2.4(b)):
+  `Alphabet.exists_isCountingUniform_quotient`;
+* rotations of coefficient paths (3.3(c)): `Alphabet.Splitting.rotatePath_coeffPath`.
 
 Not statable at the pins: the uniqueness clause of 8.3. It asks that the action move the image of
 every labelled formula in the completed calculus of `f` to the image of the relabelled formula.

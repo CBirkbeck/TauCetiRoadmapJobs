@@ -36,8 +36,8 @@ Layer 5 is independent of Layers 1–4. Of Layers 1–2, Layers 3–4 need only 
 - **Numbers.** log is the natural logarithm, with Mathlib's log 0 = 0. K is a number field, d = [K : ℚ], 𝓞_K its ring of integers, and N(z) = `Algebra.norm` ℚ z. A prime 𝔭 is a nonzero prime ideal of 𝓞_K (Mathlib `IsDedekindDomain.HeightOneSpectrum`), and N𝔭 = #(𝓞_K/𝔭) = `Ideal.absNorm` 𝔭. house is Mathlib's `NumberField.house`, the largest absolute value of the images of a number under the embeddings K → ℂ. K̄ is Mathlib's `AlgebraicClosure` K and 𝓞_K̄ its ring of integers, the integral closure of ℤ in K̄.
 - **Words.** The words below keep the meaning fixed here, whatever they mean in neighbouring roadmaps. A *coefficient path* (3.1) is not the entropy profile of EntropyProfilesAndGaussianModels (§5.1 there). var(ξ) is a number, not the path predicate Q or the quadrants Q(a, b) of that roadmap. A *label* is a pair of a coefficient path and a shift, not a path alone as for the column systems of that roadmap (§8.1 there). A *row mass* (5.1) is not the mass of a finite-mass system, and a *Hadamard size* (5.2) is not the size of an integer polynomial. A *frame* (4.2) is not Mathlib's `Order.Frame`. The *lattices* of a convex log volume (8.1) are subspaces of a completed calculus, not lattices in a vector space.
 - **Generality.** Layers 1, 2 and 3.1–3.2 hold on every coordinate alphabet. The existence clauses of 2.2(c), 2.3(a), (b) and the converse of 2.6(b) ask for infinite size classes. Sections 2.5 and 3.3–3.5 and Layers 4, 6, 7 and 8 use a splitting of the alphabet (1.3), fixed from 3.3 on, through the rotations and the symmetries; Layer 5 uses no alphabet. The instance the consumers use is the mixed alphabet with the splitting τ_a(m, l) = (m, 2l + a). Layers 6 and 8 hold over every commutative ring, and Layer 7 over every number field, with local coefficients in any commutative 𝓞_K-algebras.
-- **Sources.** LSABC26 locates the statements, by file under its folder src/ at commit 6b1a33c and by declaration. Its structure names are not used, and no declaration name of the companion Lean file is one of its declaration names. Its sites, sample space and local permutations are the coordinates, the sample space and the renaming group of the mixed alphabet here. Its partition profiles are coefficient paths moved by renamings, and its site variance is var. Its Gaussian log volumes are homogeneous convex log volumes with tail bounds, and its local log volume families are families of log volumes at all primes. Its sample space also has coordinates with a single letter: they are one-point factors of Ω, change no variable, coefficient path or variance, and are omitted here, as the alphabets of EntropyProfilesAndGaussianModels have sizes at least 2. The statements here are self-contained.
-- **Formal statements.** The companion Lean file states the headline theorems in this roadmap's namespace, and each of its declarations is named at its section below. It states the comparison 2.6, the moving and group-valued statements 2.3(b) and 2.4(b), the rotation identity 3.3(c), the product inequality 5.4, raising 6.2(c), and the realisation 8.1 with the action 8.3, these two in existence form.
+- **Sources.** LSABC26 locates the statements, by file under its folder src/ at commit 6b1a33c and by declaration. Its structure names are not used, and no declaration name of the companion Lean file is one of its declaration names, with three exceptions: `symmetries` (`Alphabet.Splitting.symmetries` here, the symmetries of a place module in its New/Foundations/Place/Basic.lean), the field `vol` of `LogVolumeFunction`, also the field name of its log-volume structure in New/Foundations/RankModule/LogVolume.lean, and the field `shift` of `Alphabet.PathLabel`, there the shift of a real filtration in Lib/ValuedLattice/RealFiltration/Basic.lean. Its sites, sample space and local permutations are the coordinates, the sample space and the renaming group of the mixed alphabet here. Its partition profiles are coefficient paths moved by renamings, and its site variance is var. Its Gaussian log volumes are homogeneous convex log volumes with tail bounds, and its local log volume families are families of log volumes at all primes. Its sample space also has coordinates with a single letter: they are one-point factors of Ω, change no variable, coefficient path or variance, and are omitted here, as the alphabets of EntropyProfilesAndGaussianModels have sizes at least 2. The statements here are self-contained.
+- **Formal statements.** The companion Lean file states the headline theorems of the Summary in this roadmap's namespace, and each of its declarations is named at its section below: the comparison 2.6, the product inequality 5.4, raising 6.2(c), and the realisation 8.1 with the action 8.3, these two in existence form. It also states three further results the roadmap is built to reach: the moving and group-valued statements 2.3(b) and 2.4(b) and the rotation identity 3.3(c).
   - The uniqueness of the action in 8.3 is not stated there. It asks that the action move the image of every labelled formula in the completed calculus of f to the image of the relabelled formula. These images come from the calculus of formulas of a log-volume function and its completion (DimensionModulesAndDefinableSubspacesPartII, §§13.3 and 13.4 there), a construction that the pinned libraries lack. They are not values of formulas taken against least subspaces (DimensionModulesAndDefinableSubspaces, §8.2 there): the completed calculus of a convex log volume has no least subspace of arity one, since the values β of the U(zero, β) are unbounded below.
   - The definitions of EntropyProfilesAndGaussianModels, DimensionModulesAndDefinableSubspaces, DimensionModulesAndDefinableSubspacesPartII and RealisationOfMatrixRankFunctionals that the statements use are restated there with identical bodies, together with the transport and the copies of paths that EntropyProfilesAndGaussianModels defines in its README: `CalculusData`, `CalculusData.IsSubmoduleCalculus`, `CalculusData.objDist`, `CalculusData.IsComplete`, `CalculusData.IsStrict`, `CalculusData.IsBox` and `CalculusData.IsExactMap` for the calculi, and the declarations named under Alphabets, Renamings, Paths and Labels above.
   - There, the symmetries act on all paths, and a symmetry φ moves a label p to every label with the path φ(x) and the shift of p. On coefficient paths these are the symmetries and the action of 3.4 and 4.1, which map coefficient paths to coefficient paths by 3.4(b).
@@ -72,7 +72,7 @@ Route:
 - *Onto is not enough.* The map {0, 1, 2, 3} → {0, 1} with fibres {0, 1, 2} and {3} is onto and has fibre sizes 3 and 1, so it is not balanced.
 - *The empty domain.* The map from the empty type to any β is balanced, with γ empty; it is onto only for empty β, which is why (b) asks for a nonempty domain.
 
-(LSABC26, Lib/Probability/Balanced.lean: IsBalanced, isBalanced_fst, isBalanced_snd, of_bijective, comp, prodMap, piMap, surjective, of_fibre_equiv, of_surjective_addMonoidHom, card_preimage, exists_perm, of_comp, isBalanced_restrict and bijective_shear. The fibre criterion (c) in both directions is this roadmap's.)
+(LSABC26, Lib/Probability/Balanced.lean: IsBalanced, isBalanced_fst, isBalanced_snd, of_bijective, comp, prodMap, piMap, surjective, of_fibre_equiv, of_surjective_addMonoidHom, card_preimage, exists_perm, of_comp, isBalanced_restrict and bijective_shear. The first Check is the example in the description of that file. The fibre criterion (c) in both directions is this roadmap's.)
 
 ### 1.2 Variables and the action of renamings
 
@@ -186,7 +186,7 @@ Route:
 
 **Checks.**
 
-- On the binary alphabet, ω ↦ ω(0) and ω ↦ ω(0) + ω(1) mod 2 are independent: together they are (·)|_({0,1}) followed by a bijection of (ℤ/2)². The pair (ω(0), ω(0)) is not: both members are uniform, and the pair has fibres with 2, 0, 0 and 2 elements on Ω_({0}).
+- On the binary alphabet, ω ↦ ω(0) and ω ↦ ω(0) + ω(1) mod 2 are independent: together they are (·)|_({0,1}) followed by a bijection of (ℤ/2)². The pair (ω(0), ω(0)) is not: both members are uniform, and the pair has fibres with 1, 0, 0 and 1 elements on Ω_({0}), so it is not onto and not uniform (2.1(a)).
 - *The size condition in (c).* On the binary alphabet no uniform variable has values in a type with three elements, as 3 divides no #Ω_I = 2^#I.
 
 (LSABC26, Lib/Probability/Independent.lean: Independent, Uniform.independent, Independent.uniform_pair, comp, mono, independent_pattern, DependsOnFinite.independent_unit, exists_uniform_ker_eq_ker_pattern, DependsOnFinite.exists_uniform_independent, Uniform.exists_uniform_pair, Uniform.exists_ker_eq_ker_smul, symm, left, right, comp_left, of_pair_left and of_pair_right.)
@@ -327,11 +327,11 @@ Route:
 - *Dilation by zero.* D_c is defined for c > 0 only. The meet formula at c = 0 gives equality for t ≤ 0 and one class for t > 0, which is zero = x_0, as 0·x_ξ = x_(0·ξ) requires.
 - *Injectivity uses the sizes.* A coordinate with a single letter would be compared at no level, so its coefficient would not be seen; the alphabets here have none (Conventions).
 
-(LSABC26, New/Model/Gaussian/Profile/Basic.lean: sitePartition, PartitionProfile, ofCoeffs, ofCoeffs_iff, the action of local permutations, exists_eq, eq_of_forall, smul_iff, ofCoeffs_iff_of_subset, eventually_exists_rel_pattern, block, block_iff, smul_block, smul_block_one, iInf_dilate, the dilation, zero_iff, ofCoeffs_smul, PartitionProfile.smul_zero, localPerm_nnreal_smul_comm and nnreal_smul_smul_ofCoeffs. The identification with filtrations, one-step paths and their sums, and injectivity, are this roadmap's.)
+(LSABC26, New/Model/Gaussian/Profile/Basic.lean: sitePartition, PartitionProfile, ofCoeffs, ofCoeffs_iff, the action of local permutations, exists_eq, eq_of_forall, smul_iff, ofCoeffs_iff_of_subset, eventually_exists_rel_pattern, block, block_iff, smul_block, smul_block_one, iInf_dilate, the dilation, zero_iff, ofCoeffs_smul, PartitionProfile.smul_zero, localPerm_nnreal_smul_comm and nnreal_smul_smul_ofCoeffs. The Check *A negative coefficient* is the first example in the description of PartitionProfile. The identification with filtrations, one-step paths and their sums, and injectivity, are this roadmap's.)
 
 ### 3.2 The variance of a coefficient path
 
-For finitely supported ξ put var(ξ) = Σ_n ξ_n²·log s(n). Prove: var(ξ) ≥ 0, var(cξ) = c²·var(ξ) for every real c, and var(ξ) = 0 only for ξ = 0. For every real ξ and every g ∈ 𝒢, var(ξ) = ‖x_ξ‖² = ‖g·x_ξ‖². So all pairs (g, ξ) that present one coefficient path x have the variance ‖x‖².
+For finitely supported ξ put var(ξ) = Σ_n ξ_n²·log s(n). Prove: var(ξ) ≥ 0, var(cξ) = c²·var(ξ) for every real c, and var(ξ) = 0 only for ξ = 0. For every finitely supported ξ and every g ∈ 𝒢, var(ξ) = ‖x_ξ‖² = ‖g·x_ξ‖². So all pairs (g, ξ) that present one coefficient path x have the variance ‖x‖².
 
 Lean: `Alphabet.coeffVariance`.
 
@@ -373,7 +373,7 @@ Route:
 - *Unit pairs are needed.* For c = (1, 1), var(R_c ξ) = 2·var(ξ): that map would double squared norms.
 - *Copies are not onto.* At every t > 0 the levels of copy_0(y) relate any two outcomes with the same 0-th half. The coin x_(1_m) at a coordinate m = τ_1(n) separates two outcomes that differ only at m, so it is no copy_0(y).
 
-(LSABC26, New/Model/Gaussian/Profile/Copies.lean: UnitPair, UnitPair.exists_mul_sqrt_eq, rotateCoeffs, rotateCoeffs_apply, siteVariance_rotateCoeffs, ofCoeffs_rotateCoeffs_iff, rotate, rotation_smul_iff, Symmetry.copy, copy_smul_iff, rotate_ofCoeffs, exists_smul_rotate and exists_smul_copy. The identification with weighted copy sums is this roadmap's.)
+(LSABC26, New/Model/Gaussian/Profile/Copies.lean: UnitPair, UnitPair.exists_mul_sqrt_eq, rotateCoeffs, rotateCoeffs_apply, siteVariance_rotateCoeffs, ofCoeffs_rotateCoeffs_iff, rotate, rotation_smul_iff, Symmetry.copy, copy_smul_iff, rotate_ofCoeffs, exists_smul_rotate and exists_smul_copy. The Check *The coin rotated* is the example in the description of rotate. The identification with weighted copy sums is this roadmap's.)
 
 ### 3.4 The monoid of symmetries
 
@@ -471,7 +471,7 @@ Route: (a) 3.1(b), (c). (b) 3.3(c), (d) and 3.4(b). (c) by (b) and (a), F compos
 - *Two frames give one label.* The flip g of the value at n is a renaming on {n} and fixes F(π_({n})) = x_(1_n) (3.1(e)), so frame_g(1_n, β) = frame_1(1_n, β): the label does not determine g.
 - *Two labels need not lie in one frame.* On the binary alphabet, let x = x_(1_0) and y = g·x_(1_0) with y at levels in (0, 1] the partition by the majority of ω(0), ω(1), ω(2) (Layer 3, Examples). In one frame k, their levels at t ∈ (0, 1] would be k·π_A and k·π_B for single coordinates A and B: the same partition or two independent bits. The bits ω(0) and the majority agree with probability 3/4, so neither holds.
 
-(LSABC26, New/Model/Gaussian/Profile/Frame.lean: frame, exists_frame, frames, exists_frames, frame_smul, frames_smul, frame_zero, frames_zero and exists_map_rotate_frame.)
+(LSABC26, New/Model/Gaussian/Profile/Frame.lean: frame, exists_frame, frames, exists_frames, frame_smul, frames_smul, frame_zero, frames_zero and exists_map_rotate_frame. Both Checks are examples in the description of frame.)
 
 ### 4.3 The exponential value
 
@@ -575,10 +575,10 @@ Lean: `sum_primeWeight_mul_primeOrder_le`, the two inequalities and the equality
 Route:
 
 - First inequality: by 5.3(c) and the multiplicativity of the absolute norm of ideals, with abs(N(z)) the absolute norm of z𝓞_K (Mathlib `Ideal.absNorm_span_singleton`), log abs(N(z)) = Σ_𝔭 ord_𝔭(z)·log N𝔭, a finite sum of nonnegative terms. Equivalently, Mathlib `NumberField.FinitePlace.prod_eq_inv_abs_norm_int` with `NumberField.HeightOneSpectrum.embedding_mul_absNorm`.
-- Second inequality: abs(N(z)) is the product of the w(z)^(mult w) over the infinite places w (Mathlib `NumberField.InfinitePlace.prod_eq_abs_norm`), w(z) ≤ house(z) (Mathlib `NumberField.norm_embedding_le_house`), the multiplicities add up to d (Mathlib `NumberField.InfinitePlace.sum_mult_eq`), w(z) > 0, and log is increasing. A shorter route: Mathlib `NumberField.norm_norm_le_norm_mul_house_pow` bounds abs(N(z)) by one conjugate of z times house(z)^(d−1), and `NumberField.norm_embedding_le_house` bounds that conjugate by house(z).
+- Second inequality: abs(N(z)) is the product of the w(z)^(mult w) over the infinite places w (Mathlib `NumberField.InfinitePlace.prod_eq_abs_norm`), w(z) ≤ house(z) (Mathlib `NumberField.norm_embedding_le_house`), the multiplicities add up to d (Mathlib `NumberField.InfinitePlace.sum_mult_eq`), w(z) > 0, and log is increasing. A shorter route: Mathlib `NumberField.norm_norm_le_norm_mul_house_pow` bounds abs(N(z)) by one conjugate of z times house(z)^(d−1), and `NumberField.norm_embedding_le_house` bounds that conjugate by house(z). The shortest route: every conjugate of z is at most house(z) (`NumberField.norm_embedding_le_house`), so Tau Ceti `NumberField.abs_norm_le_pow` gives abs(N(z)) ≤ house(z)^d, and N(z) ≠ 0 as z ≠ 0.
 - For n: N(n) = n^d (Mathlib `Algebra.norm_algebraMap`).
 
-*Needs:* §§5.1 and 5.3; Mathlib `Ideal.absNorm_span_singleton`, `NumberField.FinitePlace.prod_eq_inv_abs_norm_int`, `NumberField.HeightOneSpectrum.embedding_mul_absNorm`, `NumberField.InfinitePlace.prod_eq_abs_norm`, `NumberField.norm_embedding_le_house`, `NumberField.norm_norm_le_norm_mul_house_pow`, `NumberField.InfinitePlace.sum_mult_eq`, `Algebra.norm_algebraMap`.
+*Needs:* §§5.1 and 5.3; Mathlib `Ideal.absNorm_span_singleton`, `NumberField.FinitePlace.prod_eq_inv_abs_norm_int`, `NumberField.HeightOneSpectrum.embedding_mul_absNorm`, `NumberField.InfinitePlace.prod_eq_abs_norm`, `NumberField.norm_embedding_le_house`, `NumberField.norm_norm_le_norm_mul_house_pow`, `NumberField.InfinitePlace.sum_mult_eq`, `Algebra.norm_algebraMap`; Tau Ceti `NumberField.abs_norm_le_pow`.
 
 **Checks.**
 
@@ -596,7 +596,7 @@ K = ℚ with the integer 12 and the primes 2, 3; K = ℚ(i) with 1 + i; K = ℚ(
 
 ### Dependencies
 
-5.1 uses Mathlib and Tau Ceti only. 5.2 uses 5.1. 5.3 uses Mathlib only. 5.4 uses 5.1 and 5.3.
+5.1 uses Mathlib and Tau Ceti only. 5.2 uses 5.1. 5.3 uses Mathlib only. 5.4 uses 5.1, 5.3, Mathlib and Tau Ceti.
 
 ## Layer 6: Convex log volumes
 
@@ -627,7 +627,7 @@ Route: (a) u and 1_ι are surjective, with the same columns, kernel and number o
 - *A convex log volume over ℤ.* For a prime ℓ let Δ_ℓ(v, p) be the largest Σ_(i∈I) β_i − ord_ℓ(det v_(R,I)) over the nonzero r × r minors of v, with r the rank of v over ℚ, rows R and columns I. (V3) holds as the nonzero minors of size rank of diag(v, v′) are products of such minors of v and v′. (V2) holds by the block-triangular minor on I ∪ I′ (Mathlib `Matrix.det_fromBlocks_zero₂₁`). For (V1), det((lvθ)_(I′)) = det(l)·Σ_S det(v_S)·det(θ_(S,I′)) (Cauchy–Binet) with det(l) = ±1; a nonzero term of least ℓ-order exists, and Σ_(i′∈I′) β′_(i′) ≤ Σ_(i∈S) β_i for it, as θ is label-increasing. (C1)–(C3) hold as for J₀. And Δ_ℓ((ℓ), (x, β)) = β − 1: (a) needs a unit.
 - *A constant per row is no convex log volume.* f(v, p) = C·#κ satisfies (V1)–(V3) (DimensionModulesAndDefinableSubspacesPartII §13.1, Checks) but not (C1), for any C: f((1), (x, β)) = C for every β.
 
-(LSABC26, New/Model/Gaussian/LogVolume/Basic.lean: ConvexLogVolume with the fields one, invariant and convexOn; New/Foundations/RankModule/LogVolume.lean: LogVolume. (a) for invertible matrices and (b) are this roadmap's.)
+(LSABC26, New/Model/Gaussian/LogVolume/Basic.lean: ConvexLogVolume with the fields one, invariant and convexOn; New/Foundations/RankModule/LogVolume.lean: LogVolume. The Checks J₀ and Δ_ℓ follow the example in the description of ConvexLogVolume, over a field and over ℤ. (a) for invertible matrices and (b) are this roadmap's.)
 
 ### 6.2 Raising the shifts
 
@@ -735,7 +735,7 @@ Route: (a) a right inverse of v over 𝓞_K maps to one over K and over A_𝔭 (
 
 - *K = ℚ with local coefficients ℤ.* J₀ over ℚ and Δ_ℓ over ℤ (6.1, Checks) satisfy (O) by 6.3, Checks. They satisfy (B) on integer matrices surjective over ℤ: Δ_ℓ ≤ J₀, as integer minors have ℓ-order at least 0. If J₀(v, p) is attained on the columns I, then J₀ − Δ_ℓ ≤ ord_ℓ(det v_I), and Σ_(ℓ∈P) log ℓ·ord_ℓ(det v_I) ≤ log abs(det v_I) ≤ Σ_j log mass(v_j), by the expansion of the determinant over permutations. They are no family: J₀ fails (N) (6.4, Checks).
 
-(LSABC26, New/Model/Gaussian/ProductFormula/Defs.lean: LocalLogVolumeFamily with the fields Δ, hasOrderGE and sum_loss_mem_Icc. Local coefficients in any 𝓞_K-algebras, (a) and (b) are this roadmap's.)
+(LSABC26, New/Model/Gaussian/ProductFormula/Defs.lean: LocalLogVolumeFamily with the fields Δ, hasOrderGE and sum_loss_mem_Icc. The Check follows the picture for zero profiles in the description of LocalLogVolumeFamily. Local coefficients in any 𝓞_K-algebras, (a) and (b) are this roadmap's.)
 
 ### 7.2 The product inequality from a family
 
@@ -860,7 +860,7 @@ Stated elsewhere and used here, not restated:
 - DimensionModulesAndDefinableSubspacesPartII: log-volume functions and their laws (§13.1), the calculus of a log-volume function (§13.3), completions (§10.2), the realisation (§13.4) and the action of a monoid that shifts values by a constant per row (§13.5). The convex log volumes here are its log-volume functions with labels in Lab and the laws (C1)–(C3).
 - DimensionModulesAndDefinableSubspaces: the lattice of subspaces (§3.1), products and boxes (§3.2), the metric (§4.1) and exact maps (§7.3).
 - RealisationOfMatrixRankFunctionals: label-increasing matrices (§1.1).
-- Mathlib: balanced fibre decompositions, product measures and independence, finitely supported functions and partitions, convexity and derivatives, and the house, norms, valuations and factorisation of ideals of number fields. Tau Ceti: the field-independent house.
+- Mathlib: balanced fibre decompositions, product measures and independence, finitely supported functions and partitions, convexity and derivatives, and the house, norms, valuations and factorisation of ideals of number fields. Tau Ceti: the field-independent house and the bound of the norm by the conjugates.
 
 Neighbours, with no statement taken from them:
 
@@ -884,7 +884,7 @@ Outside this roadmap:
 - `SetTheory/Cardinal/Arithmetic.lean`: `Cardinal.add_eq_self`, for an infinite cardinal; used in 1.3(a).
 - `GroupTheory/QuotientGroup/Defs.lean`: `QuotientAddGroup.mk'`; used in 2.4.
 - `Probability/ProductMeasure.lean`: `MeasureTheory.Measure.infinitePi` and `MeasureTheory.Measure.infinitePi_map_restrict`, for probability measures on the factors; `Probability/UniformOn.lean`: `ProbabilityTheory.uniformOn`, a probability measure on a finite nonempty type; `Probability/Independence/Basic.lean`: `ProbabilityTheory.IndepFun`; `MeasureTheory/MeasurableSpace/Defs.lean`: `DiscreteMeasurableSpace`; `MeasureTheory.Measure.map`; used in 2.6.
-- `Data/Finsupp/Basic.lean`: `Finsupp` and `Finsupp.mapDomain`; `Order/Setoid/Basic.lean`: `Setoid`, `Setoid.ker`, `Setoid.comap` and the complete lattice `Setoid.completeLattice`; used in 3.1, 3.3 and 4.2.
+- `Data/Finsupp/Defs.lean`: `Finsupp`; `Data/Finsupp/Basic.lean`: `Finsupp.mapDomain`; `Setoid`, from core Lean; `Order/Setoid/Basic.lean`: `Setoid.ker`, `Setoid.comap` and the complete lattice `Setoid.completeLattice`; used in 3.1, 3.3 and 4.2.
 - `Algebra/Group/Submonoid/Basic.lean`: `Submonoid.closure`, `Submonoid.closure_induction`; `Algebra/Group/End.lean`: `Function.End`, whose multiplication is composition; used in 3.4.
 - `Analysis/Convex/Function.lean`: `ConvexOn`; used in 4.2, 6.2 and 8.2; the statement that a convex function on ℝ bounded above is constant is proved in 6.2(a).
 - `Analysis/SpecialFunctions/ExpDeriv.lean`: `HasDerivAt.exp`; `Analysis/Calculus/Deriv/Add.lean`: `HasDerivAt.sum`; `Analysis/Calculus/Deriv/Slope.lean`: `HasDerivAt.tendsto_slope_zero_right`; `Real.exp`; used in 4.3.
@@ -899,6 +899,7 @@ Outside this roadmap:
 ### From Tau Ceti
 
 - `NumberTheory/Height/House.lean`: `TauCeti.house_eq_numberField_house` (on a number field the house is Mathlib's) and `TauCeti.house_map` (field embeddings keep the house); used in 5.1(c).
+- `NumberTheory/NumberField/RingOfIntegers/Norm.lean`: `NumberField.abs_norm_le_pow` (if every complex embedding of x ∈ K has absolute value at most C, then abs(N(x)) ≤ C^d); used in 5.4.
 
 The pinned Tau Ceti has no balanced maps, uniform or independent variables by counting, coefficient paths, log-volume functions or families of log volumes.
 
@@ -944,4 +945,4 @@ The pinned Tau Ceti has no balanced maps, uniform or independent variables by co
 
 ## References
 
-- [LSABC26] L. Sernau (repository owner), with Claude; proof credited to L. Alpöge et al., with Claude. *abc-lean: abc, Riemann, Vojta and related theorems, in Lean 4*, a rewriting of the Lean proofs of the release of Alpöge et al., GitHub repository lsernau/abc-lean, commit 6b1a33c, 2026; machine-written and unrefereed. Files src/Lib/Probability/SampleSpace.lean, Balanced.lean and Independent.lean; src/New/Model/Gaussian/Profile/Basic.lean, Copies.lean and Frame.lean; src/New/Model/Gaussian/LogVolume/Basic.lean and Realization.lean; src/New/Model/Gaussian/ProductFormula/Defs.lean; src/New/Foundations/RankModule/LogVolume.lean; src/Lib/NumberField/House/Bounds.lean, RowNorm.lean and MeanLogNorm.lean; src/Lib/NumberField/Prime/Weight.lean; src/Lib/AsymptoticSpectrum/Tensor/Mass.lean; src/Lib/Valuation/Discrete/Dedekind.lean; src/Lib/Convex/Bounded.lean; src/New/Model/Adelic/Lattices/BuiltFrom.lean; src/New/Model/Gaussian/ProductFormula/LocalFunctional.lean. Locators only.
+- [LSABC26] L. Sernau (repository owner), with Claude; proof credited to L. Alpöge et al., with Claude. *abc-lean: abc, Riemann, Vojta and related theorems, in Lean 4*, a rewriting of the Lean proofs of the release of Alpöge et al., GitHub repository lsernau/abc-lean, commit 6b1a33c, 2026; machine-written and unrefereed. Files src/Lib/Probability/SampleSpace.lean, Balanced.lean and Independent.lean; src/New/Model/Gaussian/Profile/Basic.lean, Copies.lean and Frame.lean; src/New/Model/Gaussian/LogVolume/Basic.lean and Realization.lean; src/New/Model/Gaussian/ProductFormula/Defs.lean; src/New/Foundations/RankModule/LogVolume.lean; src/Lib/NumberField/House/Bounds.lean, RowNorm.lean and MeanLogNorm.lean; src/Lib/NumberField/Prime/Weight.lean; src/Lib/AsymptoticSpectrum/Tensor/Mass.lean; src/Lib/Valuation/Discrete/Dedekind.lean; src/Lib/Convex/Bounded.lean; src/New/Model/Adelic/Lattices/BuiltFrom.lean; src/New/Model/Gaussian/ProductFormula/LocalFunctional.lean; for names only, src/New/Foundations/Place/Basic.lean and src/Lib/ValuedLattice/RealFiltration/Basic.lean. Locators only.
