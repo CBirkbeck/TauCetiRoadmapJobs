@@ -1,0 +1,10 @@
+# Review of LogVolumesOfLabelledMatricesAndTheirModelsPartII (pull request #7647 at b59f7bc)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — the test of published mathematics fails and decision 1 (“Roadmaps whose headline targets and central notions are carried by one of two formal Lean developments”) does not cover it. Every headline and central notion is located only in LSABC26, the GitHub repository lsernau/abc-lean (2026, unrefereed), or is marked as the roadmap's own (ideals I_e in 10.4(b), the dimension formula 13.2(a), 13.3(c)). Decision 1 names the alpoge-anon-claude release and openai/math; neither carries these notions.
+
+Field: lattices and modules over a commutative ring, mathematics. Venue: LSABC26 is the README's only reference; its own README (LSABC26 lines 7–12) calls it an unmaintained research artifact, written by Claude, rewriting the Alpöge et al. release; no journal, no publisher. Read at commit 6b1a33c: LogVolume/Basic.lean (ConvexLogVolume, HasOrderGE), Realization.lean (smul_mem_hom, for natural e, one direction), Model/Steps.lean (layers, stepLattice, isRay_stepLattice, dim_step_le, tendsto_conditions); no ideals I_e and no limit formula for the dimension of a step. Decision 1 weighed: among the 814 cached files of the release (91ea0fd) and the 700 of openai/math, none contains ConvexLogVolume, stepLattice, HasOrderGE or pairLogVolume; the release's GaussianModelRealization files realise tagged functionals over ℚ in measured submodule systems, which the README's Conventions call other objects, and openai/math's normalized log volume is of scored tensors. The README cites neither. Authors: Sernau, Alpöge et al., Claude; none is CBirkbeck. Fit: the Gaussian and adelic models of LSABC26; no refereed source found. Lowest rung: Layer 9 rests on Mathlib's `Lattice` and `ConvexOn`; Layers 10–13 on four roadmaps not on main.
+
+## For the human reviewers
+
+- Does the roadmap belong in the project? Its convex log volumes, windows, step lattices and steps come only from lsernau/abc-lean, a rewriting of the release decision 1 names, which does not carry them; several headline clauses are the roadmap's own.
