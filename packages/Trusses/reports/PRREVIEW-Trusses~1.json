@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-Trusses~1",
+  "head": "32bf24a20c22c3163704c463557a6c617b345a18",
+  "pr": 7636,
+  "folder": "Trusses",
+  "date": "2026-12-21",
+  "findings": 7,
+  "blocking": 7,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Full review. Scope passes (Dorn-Douglas FCT to appear AMS SURV 2026 per both authors' pages; RV LICS 2019, HRV LICS 2022). README gives no theorem locators; the seeded sample 1.1-3.2 was checked against Dorn-Douglas arXiv:2112.14700v1 Ch. 2 (Defs 2.9-2.179, Term. 2.214, Def. 5.3), HRV Defs 1-2, 5, 20, Lemma 4, Props 15-16, RV Def 7 and Dorn thesis Thm S.3.4.1. Findings: Zig C missing HRV Def 2 middle equations (P1); false balanced-map claim refuted by own Checks (P1); invertible bordisms as graphs (P1); profunctor hypothesis dropped (P2); no locators / wrong chapter (P2); statable one-bundle normal form absent (P2); open-case Lean statement cardinality-only (P2). Suggested.lean elaborates with three sorry warnings; one-tactic probes close nothing; scratch statement of the one-bundle normal form elaborates. Dependency check 0 problems; section check 0 findings. Backticked sing_R flagged as an undeclared name was set aside as notation.",
+  "text": "b4aee182fef0fe63",
+  "supplier_gaps": "add"
+ }
+}
