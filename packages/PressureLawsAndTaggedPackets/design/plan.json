@@ -1,0 +1,1331 @@
+{
+ "roadmap": "PressureLawsAndTaggedPackets",
+ "title": "Pressure laws and tagged packets",
+ "parent": null,
+ "summary": "Part I of the pressure-and-packet calculus of OAI26RHE and its formal library: the setting (scenes, frames, cells, the measure Λ, signal models over ℂ_p, two-sided ghost rings, worlds, tests, flows, setups, batches), the interfaces stated as propositions (world rules, pressure laws, harvest, rebates, Gaussian coupons, engines, caps, coarse input, calibration, destruction, packets), and the analytic half for every number field: ξ_K from the theta weight equals 2^(−n) times the entire completion of the Dedekind zeta function, the explicit formula for indicator weights, four-corner kernels, a zero criterion by kernel growth, shadows placing zeros on the line, and destruction.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Frames, worlds, flows and desks",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Scene",
+     "statement": "A scene: a type Y with 0 and a real scaling, and a class of apartments a : E → Y from finite-dimensional real inner product spaces, with a(0) = 0, a(tv) = t·a(v) for t ≥ 0, closed under precomposition with linear isometric embeddings, every point on a line apartment. A frame is an apartment; M_F = ℝ ⊕ E, q₁, site_F(q) = (q₁, a(q₂)), slab_F(b). Cells: the least family containing M_F and ∅ and closed under cuts U ∩ {⟨x,·⟩ < c}, x ≠ 0, c ≠ 0 when 0 ∈ U. Horizontally bounded and positive sets.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Scene.lean, Scene; RankCircuits/Spectrum/Cell.lean, IsCell"
+     },
+     "prerequisites": [
+      "mathlib:InnerProductSpace",
+      "mathlib:FiniteDimensional",
+      "mathlib:LinearIsometry"
+     ],
+     "api": [
+      {
+       "name": "cell_inter",
+       "role": "theorem",
+       "statement": "the intersection of two cells is a cell"
+      },
+      {
+       "name": "cell_smul",
+       "role": "theorem",
+       "statement": "t·U is a cell for t > 0; slab_F(b) is a positive cell"
+      },
+      {
+       "name": "cell_avoids_zero",
+       "role": "theorem",
+       "statement": "a cell not containing 0 lies in {⟨x,·⟩ < c} with x ≠ 0, c < 0"
+      },
+      {
+       "name": "cell_open_convex",
+       "role": "theorem",
+       "statement": "every cell is open and convex"
+      }
+     ],
+     "tests": [
+      {
+       "name": "{q₁ > 0} is not a cell",
+       "kind": "non-example",
+       "statement": "{q₁ > a} is a cell for a > 0 but {q₁ > 0} is not; allowing c = 0 would admit it, with infinite Λ-mass"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.momentumMeasure",
+     "statement": "Λ_E = image of stdGaussian(E) ⊗ Lebesgue(0, ∞) under (g, r) ↦ (√(2π)/r)·g, restricted to E ∖ {0}; mass(U) = Λ(U), moment(U) = ∫_U q₁ dΛ.",
+     "hypotheses": [
+      "E a finite-dimensional real inner product space"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Momentum/Defs.lean, Λ"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:ProbabilityTheory.stdGaussian",
+      "mathlib:MeasureTheory.Measure.map",
+      "mathlib:MeasureTheory.Measure.prod",
+      "mathlib:MeasureTheory.Measure.restrict"
+     ],
+     "api": [
+      {
+       "name": "sigmaFinite",
+       "role": "instance",
+       "statement": "Λ is σ-finite"
+      },
+      {
+       "name": "smul",
+       "role": "theorem",
+       "statement": "Λ(t·U) = Λ(U)/t and moment(t·U) = moment(U) for t > 0"
+      },
+      {
+       "name": "isometry_invariant",
+       "role": "theorem",
+       "statement": "Λ is invariant under linear isometries"
+      },
+      {
+       "name": "halfspace",
+       "role": "theorem",
+       "statement": "Λ({⟨x,·⟩ > c}) = 1/c for a unit vector x and c > 0"
+      },
+      {
+       "name": "slab",
+       "role": "theorem",
+       "statement": "mass(slab_F(b)) = μ_b and moment(slab_F(b)) = ℓ_b; positive horizontally bounded U ⊆ {a<q₁<b} has mass ≤ μ_b and 0 ≤ moment ≤ ℓ_b"
+      }
+     ],
+     "tests": [
+      {
+       "name": "slab (1,2)",
+       "kind": "computation",
+       "statement": "mass 1/2, moment log 2; without √(2π) the mass would be ≈ 0.1995"
+      },
+      {
+       "name": "Λ{q₁ > 0}",
+       "kind": "degenerate",
+       "statement": "Λ({q₁ > 0}) = ∞"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.SignalModel",
+     "statement": "A signal model: complete ultrametric normed commutative ℂ_p-algebra A, ‖1‖ ≤ 1, power-multiplicative norm, with ℂ_p-linear e_(F,U), contractive on cells, satisfying whole, empty, cut, intersection, unit, products and tandem laws. Symbols val : (α → ℂ_p) → A bounded by the sup norm; words built from leaves by sums, products and cuts, with evaluation.",
+     "hypotheses": [
+      "p prime",
+      "S a scene"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Spectrum/Action.lean, Action; Spectrum/Model.lean, Model; Spectrum/Test.lean (symbols, words); counterpart OAI26RHE 3.4.9, p. 185"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:PadicComplex",
+      "mathlib:IsUltrametricDist",
+      "mathlib:IsPowMul",
+      "mathlib:NormedAlgebra"
+     ],
+     "api": [
+      {
+       "name": "e_idempotent",
+       "role": "theorem",
+       "statement": "e_(F,U) idempotent and commuting for cells; e_(F,U)e_(F,V) = 0 for disjoint cells"
+      },
+      {
+       "name": "Symbol.map",
+       "role": "definition",
+       "statement": "pushforward of a symbol along α → β"
+      }
+     ],
+     "tests": [
+      {
+       "name": "point model",
+       "kind": "computation",
+       "statement": "A = ℂ_p with e = id or 0 as 0 ∈ U satisfies every law; a cut with c = 0 of M_F would give 0 + 0 ≠ id"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.GhostRing",
+     "statement": "δx(j) = (x(j) − x(j−1)^p)/p; W(A) = sequences ℤ → A all of whose δ-iterates have entries of norm ≤ 1; ghost_j, D, A_inf = W(ℂ_p); Teichmüller elements (δx = 0); a Teichmüller lift ϖ of p (ghost_0 ϖ = p), ξ = p − ϖ; Deep_k(h, x); lifted projections e^W_(F,U)(x)(j) = e_(F,p^jU)(x(j)); wval; branch(v, j) = ker(W(A) ⊗ 𝒪_K → A, x ⊗ c ↦ ghost_j(x)ι_v(c)); signal(f) = Σ_i wval(f_i) ⊗ b_i.",
+     "hypotheses": [
+      "A a signal model",
+      "ϖ a Teichmüller lift of p (parameter)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/WBase.lean, W, ghost, D, IsTeich, Deep, Ainf, pflat, xi; WAction.lean, wact, wval; WTag.lean, branch, signal; Over.lean; counterpart OAI26RHE 3.4.9–3.4.17, pp. 185–198"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "mathlib:PadicComplex",
+      "mathlib:IsAlgClosed",
+      "mathlib:TensorProduct",
+      "mathlib:NumberField.RingOfIntegers"
+     ],
+     "api": [
+      {
+       "name": "subring",
+       "role": "theorem",
+       "statement": "W(A) is a subring and an A_inf-algebra; D maps W(A) to itself"
+      },
+      {
+       "name": "teichmullerLift_exists",
+       "role": "theorem",
+       "statement": "Teichmüller lifts of p exist; two differ only at negative indices"
+      },
+      {
+       "name": "lift_laws",
+       "role": "theorem",
+       "statement": "lifted projections preserve W(A), satisfy the laws of 1.3 over A_inf, ghost_j ∘ e^W_(F,U) = e_(F,p^jU) ∘ ghost_j, and commute with D on fixed points"
+      },
+      {
+       "name": "signal",
+       "role": "theorem",
+       "statement": "signal is a ring map, independent of the basis, mapping to val(ι_v ∘ f) under branch evaluation at 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ghost of ξ",
+       "kind": "computation",
+       "statement": "ghost_0(ξ) = 0 and ghost_1(ξ) = p − p^p ≠ 0; with ghost_0(ϖ) = 1 one would get p − 1"
+      },
+      {
+       "name": "Deep trivial",
+       "kind": "degenerate",
+       "statement": "Deep_k(h, 0) for all k, h; Deep_0(h, x) for all x"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.World",
+     "statement": "A world at p on α: a signal model with a symbol; proj_(F,U)(g) = e^W_(F,U)(wval g); N_w(v); labels (F, U, k) with U positive; Hit, forward, QuietThrough, Quiet, Tag (in branch(v,0)^n), Carries (zero and ξ^n-divisibility transported).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/World.lean, Hit, Forward, QuietThrough, Quiet, Carries; WTag.lean, Tag; Place.lean"
+     },
+     "prerequisites": [
+      "target:1.4"
+     ],
+     "api": [
+      {
+       "name": "carries_refl_trans",
+       "role": "theorem",
+       "statement": "Carries is reflexive and transitive"
+      },
+      {
+       "name": "hit_mono",
+       "role": "theorem",
+       "statement": "Hit passes to smaller k and to (h′, d′) with h′ + q₁d′ ≤ h + q₁d on U"
+      },
+      {
+       "name": "tag_mono",
+       "role": "theorem",
+       "statement": "Tag of order 0 always holds; order n implies order n′ ≤ n"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.6",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Test",
+     "statement": "Ports (labels with abelian value groups); reads (depth with exact map or probe); tests (finite multisets of reads), pull, retime, shift; Determines; Can (least relation: determined reads, given probes at larger depth, differences of probes); S ≤ T.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Flow/Test.lean, Ports, Read, Test, Determines, Can"
+     },
+     "prerequisites": [
+      "mathlib:Multiset",
+      "mathlib:AddCommGroup"
+     ],
+     "api": [
+      {
+       "name": "le_refl_add",
+       "role": "theorem",
+       "statement": "T ≤ T and S ≤ S + T; pullback preserves ≤"
+      },
+      {
+       "name": "exact_determines",
+       "role": "theorem",
+       "statement": "an exact read at depth d determines its map at every depth ≤ d"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.7",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Flow",
+     "statement": "A flow: ports at none and at weighted places, desks with finite nonempty symbol sets, heights and costs; contexts, Q_c(v, s, t), ent_c, reveals, e(x), Dom, requests and rebates.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Flow/Raw.lean"
+     },
+     "prerequisites": [
+      "target:1.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.8",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.FlowLaws",
+     "statement": "The flow laws: nonnegative weights and heights; Q(v,s,0) = 0; monotonicity in tests modulo reveals; additivity over products; reindexing invariance; the start-shift identity; convexity along shifts; Q(v,0,exact(d,f)) ≤ d·ent(f); ent(f) ≤ rangeLog f.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Flow/Raw.lean, flow laws"
+     },
+     "prerequisites": [
+      "target:1.7",
+      "mathlib:ConvexOn"
+     ],
+     "api": [
+      {
+       "name": "cost_nonneg",
+       "role": "theorem",
+       "statement": "under the flow laws every cost and ent is nonnegative and every rebate is nonnegative"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.9",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Setup",
+     "statement": "A setup over (F, S): desks on every type with finite nonempty alphabets, ticket prices liquid and heights, costs at none and at the finite places (probe labels of 1.5 with values in A_inf), certified rays, a world at each finite place; H_x, e_x, Carries, Dom; simple tags, PowerTag(κ, b, m, x, f), Vanish.",
+     "hypotheses": [
+      "F a number field",
+      "S a scene"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/API.lean, Setup, Desk, PowerTag, Vanish; Config/Syntax.lean"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:1.8"
+     ],
+     "api": [
+      {
+       "name": "powerTag_mono",
+       "role": "theorem",
+       "statement": "PowerTag of order m implies orders m′ ≤ m and bands inside b"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.10",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Batch",
+     "statement": "A batch over K: a desk with a finite nonempty lane set and an injective signal α → (I → 𝒪_K); N, h, e; Tagged(κ, b, m); Cube(w): |har_σ| ≤ e^w/2; excess(b, m) = h − (mμ_b/n_K)e.",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Batch.lean; Analytic/Hartley.lean"
+     },
+     "prerequisites": [
+      "target:1.9"
+     ],
+     "api": [
+      {
+       "name": "hartley_iso",
+       "role": "theorem",
+       "statement": "the Hartley coordinates identify K ⊗ ℝ with ℝ^(Arch K); Cube(w) gives |σ(y)| ≤ e^w/√2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "har of i",
+       "kind": "computation",
+       "statement": "har_σ(i) = ±1 at ℚ(i); i satisfies Cube(w) iff e^w ≥ 2"
+      }
+     ]
+    },
+    {
+     "id": "1.11",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.target",
+     "statement": "edge(b) = (a⁻¹log a⁻¹ − b⁻¹log b⁻¹ − μ_b log μ_b)/2; target_K(b) = μ_b((R_K − log 2π − γ)/2 + wt_K ℓ_b) + edge(b).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Marker.lean, edge, target; DeskTheory/Band.lean"
+     },
+     "prerequisites": [
+      "mathlib:Real.log",
+      "mathlib:Real.eulerMascheroniConstant"
+     ],
+     "api": [
+      {
+       "name": "edge_smul",
+       "role": "theorem",
+       "statement": "edge(c·b) = edge(b)/c"
+      }
+     ],
+     "tests": [
+      {
+       "name": "edge_refBand",
+       "kind": "computation",
+       "statement": "edge(refBand) = (0 + (2/3)log(3/2) + (1/3)log 3)/2 ≈ 0.318257"
+      },
+      {
+       "name": "target_refBand",
+       "kind": "computation",
+       "statement": "target_ℚ(i)(refBand) ≈ 0.098844 (R = log 2, μ = 1/3, wt·ℓ = (1/2)log(3/2)); target_ℚ(refBand) ≈ 0.050897"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The interfaces",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.WAPI",
+     "statement": "Shift(w, w′, e); world rules (i)–(ix) and the tag rule (K Galois) at a scene and prime; WAPI = both at every scene and prime.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/WAPI.lean, Shift, Rules, TagRules, WAPI; WCompiler.lean"
+     },
+     "prerequisites": [
+      "target:1.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Probing",
+     "statement": "Sound(c, v, s, t, h, w) and Probing(P): sound worlds exist for h ≤ s_i; each desk is sound in its own world; quiet identity gives e_x = 0; scaling limits of costs.",
+     "hypotheses": [
+      "P a setup over F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/API.lean, Sound, Probing; OAI26RHE §3.4, p. 173"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.9"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Grading",
+     "statement": "Grading(P): flow laws; uniform desks; ticket monotonicity; merge, image and kernel desks with blocks.",
+     "hypotheses": [
+      "P a setup over F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/API.lean, Grading"
+     },
+     "prerequisites": [
+      "target:1.8",
+      "target:1.9"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Angular",
+     "statement": "flankFee, chamber, weight(N) = √(2π)∫_chamber q₁ dγ; Angular(P): flank desks, scale-invariant certified rays, chamber desks and the chamber entropy bound.",
+     "hypotheses": [
+      "P a setup over F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/API.lean, Angular; Config/Cost.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.9",
+      "mathlib:ProbabilityTheory.stdGaussian"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "weight(∅)",
+       "kind": "computation",
+       "statement": "weight(∅) = 1, weight({e₁}) = 0, weight({−e₁}) = 1; without √(2π) ≈ 0.399"
+      },
+      {
+       "name": "flankFee",
+       "kind": "computation",
+       "statement": "flankFee(e₁) = 1, flankFee(−e₁) = 0"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Laws",
+     "statement": "Spread families, certificates and their bounds; Sensors(P) (cap, marker, sensor); Laws = Probing ∧ Grading ∧ Angular ∧ Sensors.",
+     "hypotheses": [
+      "P a setup over F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/API.lean, Sensors, Laws; Config/Cost.lean; OAI26RHE §3.4, p. 173"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "E_a",
+       "kind": "computation",
+       "statement": "E_a(1) = 1, E_a(x) = 1/a"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Harvest",
+     "statement": "Entries (σ, band, order), Tagged, separated families, μ(e), ℓ(e), breadth(e); Harvest(P): μ(e)H_x(f) ≤ ht_x (also through Galois L) and the bounded-signal bound.",
+     "hypotheses": [
+      "P a setup over K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Harvest.lean, Harvest; OAI26RHE 3.4.24, p. 209"
+     },
+     "prerequisites": [
+      "target:1.9",
+      "target:1.10",
+      "mathlib:IsGalois"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Rebates",
+     "statement": "overlap(A, B; r); AddBound; Rebates(P): tag and multi clauses at every Galois K, p ∤ d_K and embedding.",
+     "hypotheses": [
+      "P a setup over F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Local.lean, overlap, AddBound, RebatesAt, Rebates"
+     },
+     "prerequisites": [
+      "target:1.9",
+      "target:1.10",
+      "mathlib:NumberField.RingOfIntegers.basis",
+      "mathlib:IsGalois"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "overlap",
+       "kind": "computation",
+       "statement": "overlap(A, A; 1) = μ_A; overlap = 0 when b_A ≤ a_B"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.GaussianCoupons",
+     "statement": "vol_K, span, feeG, alphabets, Forecast; Gaussian(P): alphabets and desks with tags, entropy and ticket bounds under forecasts.",
+     "hypotheses": [
+      "P a setup over F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Marker.lean, feeG, Forecast, Gaussian; Analytic/Alphabet.lean; Analytic/RMSVol.lean; OAI26RHE §3.5, p. 231"
+     },
+     "prerequisites": [
+      "target:1.10",
+      "target:1.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "span",
+       "kind": "computation",
+       "statement": "span(0) = 2, span(1) = 4"
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.SeedGate",
+     "statement": "Upgrade, Free, Scale, Fit, rate, Cube of integers; SeedGate(D).",
+     "hypotheses": [
+      "κ : K → F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Encoder.lean, Upgrade, Free, Scale, Fit, rate, SeedGate"
+     },
+     "prerequisites": [
+      "target:1.9",
+      "target:1.10"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.10",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Engines",
+     "statement": "Designs, Good (soft and hard modes), Works; Gates(κ, C, D); Engines(P, C) over every Galois totally complex K.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Encoder.lean, Design, Good, Works, Gates, Engines; OAI26RHE 3.6.1–3.6.8, pp. 242–257, Lemmas 3.118, 3.121, 3.122"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.9"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.11",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Destruction",
+     "statement": "Caps(κ, m, T); Coarse(κ); Calibrated(κ); Destruction(P): caps at Galois K, and for Galois totally complex K, Coarse ⇒ Calibrated ∧ P(1/2).",
+     "hypotheses": [
+      "κ : K → F",
+      "P a setup over F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Calibration.lean, Caps, Coarse, Calibrated, Destruction; Coarse against OAI26RHE Lemma 3.130, p. 264"
+     },
+     "prerequisites": [
+      "target:1.10",
+      "target:1.11",
+      "roadmap:RankAndOrderOfVanishing §4.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.12",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Packets",
+     "statement": "discFactor, tiling radius r_F; Packets(P, C): branch and all-colours clauses.",
+     "hypotheses": [
+      "P a setup over F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Target.lean, Packets; Analytic/Box.lean; Analytic/Tiling.lean; against OAI26RHE Theorem 3.24, p. 122, and §3.9, p. 288"
+     },
+     "prerequisites": [
+      "target:1.10",
+      "target:1.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "discFactor",
+       "kind": "computation",
+       "statement": "discFactor(1) = discFactor(8) = 1, discFactor(3) = 4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The completed zeta function of a number field as a measure",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.ZetaPoint",
+     "statement": "Points (J, y); deg(J, y) = ½log|d_K| + log N(J) + Σ m_w y_w; Θ(J, y) = exp(−πΣ m_w e^(2y_w)) if 𝒪_K ⊆ J else 0; moves x·(J, y) = (J/(x), y + log|x|_w); Θ* = Σ_(x∈K^×) Θ(x·P).",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Zeta/Ideals.lean, Lattice.lean, Point.lean"
+     },
+     "prerequisites": [
+      "mathlib:FractionalIdeal",
+      "mathlib:FractionalIdeal.absNorm",
+      "mathlib:NumberField.InfinitePlace",
+      "mathlib:NumberField.discr",
+      "mathlib:NumberField.InfinitePlace.prod_eq_abs_norm"
+     ],
+     "api": [
+      {
+       "name": "deg_move",
+       "role": "theorem",
+       "statement": "moves preserve deg; stabilisers are the roots of unity"
+      },
+      {
+       "name": "thetaStar",
+       "role": "theorem",
+       "statement": "Θ* finite, positive, move-invariant; Σ_x (Θ/Θ*)(x·P) = 1"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.xi",
+     "statement": "charge_K, haar_K = images under deg of Θ and Θ/Θ*; pole_K = haar_K([0,1]); ray_K = complexMGF of charge_K on [0,∞); ξ_K(s) = pole_K + s(s−1)(ray_K(s) + ray_K(1−s)); spectrum (zeros with analyticOrderNatAt of ξ_K/pole_K); Z(K).",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Zeta/Charge.lean, Xi.lean, Peel.lean (Spectrum), Modulus.lean (RH)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "mathlib:ProbabilityTheory.complexMGF",
+      "mathlib:MeasureTheory.Measure.withDensity",
+      "mathlib:analyticOrderNatAt"
+     ],
+     "api": [
+      {
+       "name": "xi_one_sub",
+       "role": "theorem",
+       "statement": "ξ_K(1 − s) = ξ_K(s), ξ_K(0) = ξ_K(1) = pole_K"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.integral_exp_charge",
+     "statement": "For every number field K and real s > 1, ∫ e^(st) dcharge_K = 2^(−n)|d_K|^(s/2)Γ_ℝ(s)^(r₁)Γ_ℂ(s)^(r₂)ζ_K(s).",
+     "hypotheses": [
+      "K a number field",
+      "s real, s > 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Zeta/Mellin.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "mathlib:NumberField.dedekindZeta",
+      "mathlib:Complex.Gammaℝ",
+      "mathlib:Complex.Gammaℂ",
+      "mathlib:MeasureTheory.lintegral_lintegral_swap",
+      "mathlib:Real.Gamma_eq_integral"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℚ at s = 2",
+       "kind": "computation",
+       "statement": "π/12 ≈ 0.2618; without 2^(−n), π/6"
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.xi_eq_entireCompletion",
+     "statement": "For every number field K: reflection of haar_K + charge_K; haar_K = pole_K·Lebesgue; ray_K entire and ∫e^(st)dcharge_K = pole_K/(s(s−1)) + ray_K(s) + ray_K(1−s) for s > 1; ξ_K = 2^(−n)·entireCompletion(dedekindZetaData K) on ℂ; pole_K = 2^(r₁+r₂−n)hR/w > 0.",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Zeta/Point.lean, Charge.lean, Xi.lean (no Galois hypothesis)"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "roadmap:LFunctions §1.2",
+      "roadmap:LFunctions §3.5",
+      "roadmap:ZerosOfLFunctions §0.2",
+      "tauceti:TauCeti.NumberField.mixedEmbedding.mixedDual_idealLattice",
+      "tauceti:TauCeti.LFunctions.completedDedekindZeta_eq_mul_dedekindZeta",
+      "tauceti:TauCeti.LFunctions.tendsto_sub_one_mul_completedDedekindZeta",
+      "tauceti:TauCeti.LFunctions.dedekindZetaData",
+      "tauceti:TauCeti.LFunctions.AnalyticLFunctionData.entireCompletion"
+     ],
+     "api": [
+      {
+       "name": "pole_pos",
+       "role": "theorem",
+       "statement": "pole_K > 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "pole_ℚ",
+       "kind": "computation",
+       "statement": "pole_ℚ = 1/2, ξ_ℚ = zetaEntireCompletion/2; without 2^(−n), ξ_ℚ(1) = 1"
+      },
+      {
+       "name": "other poles",
+       "kind": "computation",
+       "statement": "pole_ℚ(i) = 1/8, pole_ℚ(√−3) = 1/12, pole_ℚ(√2) = log(1+√2)/2 ≈ 0.4407"
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.zOnLine_iff_extendedRiemannHypothesis",
+     "statement": "For every number field K the spectrum is the zero multiset of completedDedekindZeta K; Z(K) ⇔ (dedekindZetaData K).GeneralizedRiemannHypothesis ⇔ NumberField.ExtendedRiemannHypothesis K; Z(ℚ) ⇔ RiemannHypothesis.",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Zeta/Modulus.lean, RH (the condition Z(K); the library relates it to no other form of the Riemann hypothesis)"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "roadmap:ZerosOfLFunctions §0.2",
+      "roadmap:RiemannHypothesisStatementsAndConsequences §9.3",
+      "roadmap:RiemannHypothesisStatementsAndConsequences §9.5",
+      "tauceti:TauCeti.LFunctions.AnalyticLFunctionData.GeneralizedRiemannHypothesis",
+      "tauceti:NumberField.ExtendedRiemannHypothesis",
+      "tauceti:NumberField.extendedRiemannHypothesis_rat_iff"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.xi_zeros",
+     "statement": "For every number field K: (a) ξ_K = s(s−1)2^(−n)|d|^(s/2)Γ_ℝ^(r₁)Γ_ℂ^(r₂)ζ_K on Re s > 1; (b) symmetry under 1 − s and conjugation; (c) spectrum in 0 < Re < 1; (d) finitely many in discs, Σ 1/(|z||1−z|) < ∞; (e) ξ_ℚ has no real zero. Galois corollary: closed form with C = (n/2)(R_K − log(2π/k)) and c_K(p, j).",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Zeta/Formula.lean (Galois form), Peel.lean"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:3.4",
+      "target:3.5",
+      "roadmap:ZerosOfLFunctions §5.6a",
+      "roadmap:ZerosOfLFunctions §6.5",
+      "tauceti:TauCeti.riemannZeta_lt_zero",
+      "mathlib:riemannZeta",
+      "mathlib:NumberField.dedekindZeta",
+      "mathlib:Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℚ(i) closed form",
+       "kind": "compatibility",
+       "statement": "C = −log π and both archimedean forms equal π^(−s)Γ(s)/2; at s = 2, 1/(2π²) ≈ 0.0507"
+      },
+      {
+       "name": "first zero",
+       "kind": "computation",
+       "statement": "|ρ||1−ρ| ≈ 200.04 at 1/2 + 14.1347i"
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.explicit_formula",
+     "statement": "For every number field K and 0 < x ≤ 1: Σ over the spectrum of (x^z + x^(1−z) − 1 − x)/(2z(1−z)) = (1−x)log x + (nγ/2 − C_K)(1−x) + (r₁/2)arch₂(x) + r₂arch₁(x) + ramps_K(x), C_K = ½log|d_K| − (r₁/2)log π − r₂ log 2π, ramps_K(x) = Σ_(𝔭,j) log N𝔭·max(N𝔭^(−j) − x, 0). Galois corollary: (n/2)arch_k, C = (n/2)(R_K − log(2π/k)), prime sum with c_K(p, j).",
+     "hypotheses": [
+      "K a number field",
+      "0 < x ≤ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Zeta/Explicit.lean, explicit, ramps; Arch.lean, arch (Galois form)"
+     },
+     "prerequisites": [
+      "target:3.5",
+      "target:3.6",
+      "roadmap:ZerosOfLFunctions §1.4",
+      "tauceti:TauCeti.LFunctions.PrimitiveRayClassCharacter.rieszRemainder_one_eq_dedekindZetaRieszZeroSide",
+      "tauceti:TauCeti.LFunctions.dedekindZetaRieszZeroSide",
+      "tauceti:TauCeti.LFunctions.logDerivFinitePart_dedekindZetaC_one",
+      "tauceti:NumberField.eulerKroneckerConstant",
+      "tauceti:TauCeti.LFunctions.completedDedekindZeta_one_sub",
+      "mathlib:Complex.digamma_one",
+      "mathlib:Complex.digamma_one_half"
+     ],
+     "api": [
+      {
+       "name": "glass form",
+       "role": "theorem",
+       "statement": "the same identity in the two-variable form used by 4.2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "x = 1",
+       "kind": "degenerate",
+       "statement": "both sides 0"
+      },
+      {
+       "name": "ℚ at x = 1/2",
+       "kind": "computation",
+       "statement": "right side ≈ −0.046899; with log 2π in C_ℚ ≈ 0.126388"
+      },
+      {
+       "name": "x → 0 at ℚ",
+       "kind": "compatibility",
+       "statement": "limit −1 − γ/2 + ½log 4π ≈ −0.0230957 = −S/2, S = 2 + γ − log 4π (ZerosOfLFunctions §5.6)"
+      },
+      {
+       "name": "arch₁",
+       "kind": "computation",
+       "statement": "arch₁(x) = x log x + (1−x)log(1−x); ≈ −0.65895 at 0.37"
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.primeCount_of_zOnLine",
+     "statement": "Z(ℚ) ⇒ P(1/2): some C > 0 has |θ(e^x) − e^x| ≤ C e^(x/2)(1 + x)² for every x ≥ 0.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/PNT.lean, W, Effective; Analytic/Zeta/PNT.lean, effective; OAI26RHE §3.8, p. 287 (prime ideals, weaker error)"
+     },
+     "prerequisites": [
+      "target:3.5",
+      "roadmap:RankAndOrderOfVanishing §4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "x = 0",
+       "kind": "degenerate",
+       "statement": "left side 1, so C ≥ 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Four-corner kernels and a zero criterion",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.kernel_hasSum",
+     "statement": "Definitions of glass_K, kernel_K(A, B; i, j), flash, toll. For every number field K: Σ over the spectrum of toll(A, B; z)e^((j−i)(z−1/2)) converges absolutely to kernel_K(A, B; i, j), and toll ≠ 0 on the spectrum.",
+     "hypotheses": [
+      "K a number field",
+      "A, B bands",
+      "i, j real"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/DES/Wave.lean, glass, flash, toll, kernel, kernel_sum, toll_ne (Galois K)"
+     },
+     "prerequisites": [
+      "target:3.6"
+     ],
+     "api": [
+      {
+       "name": "glass_symm",
+       "role": "theorem",
+       "statement": "glass(x,x) = 0, glass symmetric and 1-homogeneous"
+      },
+      {
+       "name": "kernel_shift",
+       "role": "theorem",
+       "statement": "kernel(A,B;i+u,j+u) = kernel(A,B;i,j)"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.glass_eq",
+     "statement": "For every number field K and 0 < y ≤ x: glass_K(x, y) = (x−y)(log y − log x + nγ/2 − C_K) + x((r₁/2)arch₂(y/x) + r₂arch₁(y/x)) + x·ramps_K(y/x).",
+     "hypotheses": [
+      "K a number field",
+      "0 < y ≤ x"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/DES/Wave.lean (Galois K)"
+     },
+     "prerequisites": [
+      "target:3.7",
+      "target:4.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.kernel_diag_eq_target",
+     "statement": "For every totally complex number field K and band A with b ≤ 2a: kernel_K(A, A; 0, 0) = 2n_K·target_K(A).",
+     "hypotheses": [
+      "K totally complex",
+      "b ≤ 2a"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/DES/Trace.lean, diagonal (Galois totally complex K)"
+     },
+     "prerequisites": [
+      "target:1.11",
+      "target:4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℚ(i) refBand",
+       "kind": "computation",
+       "statement": "kernel ≈ 0.395375 = 4·target ≈ 0.395375"
+      },
+      {
+       "name": "ℚ",
+       "kind": "non-example",
+       "statement": "kernel_ℚ(refBand) ≈ 0.068234 vs 2·target_ℚ ≈ 0.101793"
+      },
+      {
+       "name": "band (1,3)",
+       "kind": "non-example",
+       "statement": "at ℚ(i) the ramp log 2·(1/2 − 1/3) lowers the kernel ≈ 0.2310 below 4·target"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.zOnLine_iff_kernel",
+     "statement": "For every number field K and bands A, B, G(t) = kernel_K(A, B; 0, t): (a) Z(K) ⇔ G bounded ⇔ G = O(e^(εt)) for every ε > 0; (b) no real spectrum point and a one-sided subexponential bound ⇒ Z(K); (c) |G| ≤ σG + Ct eventually with |σ| < 1 or no real point ⇒ Z(K).",
+     "hypotheses": [
+      "K a number field",
+      "A, B bands"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/DES/Line.lean, line_test (Galois K, σ = 0 or no real point)"
+     },
+     "prerequisites": [
+      "target:3.6",
+      "target:4.1",
+      "tauceti:TauCeti.HasLaplace",
+      "tauceti:TauCeti.hasLaplace_toMeromorphicNFOn_or_exists_rightmost_real_pole_of_ae_le_exp",
+      "mathlib:MeromorphicOn",
+      "mathlib:meromorphicOrderAt",
+      "mathlib:meromorphicTrailingCoeffAt"
+     ],
+     "api": [
+      {
+       "name": "laplace_kernel",
+       "role": "theorem",
+       "statement": "∫₀^∞ G(t)e^(−st)dt = Σ toll(z)/(s − z + 1/2) on Re s > 1/2, meromorphic on ℂ with simple poles of coefficient m_z·toll(z)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "real point",
+       "kind": "non-example",
+       "statement": "e^(t/4) satisfies a lower bound −Ct but its transform has the real pole 1/4 > 0"
+      },
+      {
+       "name": "ℚ",
+       "kind": "compatibility",
+       "statement": "ξ_ℚ has no real zero, so (b) applies at ℚ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The merge inequality, shadows and calibration",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Shelf",
+     "statement": "Shelf D, gaps L, Ready_K(t), Amount(M, t, m, f), Hue_K(c), ping_K, ideal_K, energy, pairs, dev.",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/DES/Scale.lean, Shelf; Pairs.lean; Hue.lean; Ideal.lean"
+     },
+     "prerequisites": [
+      "target:1.10",
+      "target:3.2",
+      "target:4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "refBand on shelf",
+       "kind": "computation",
+       "statement": "refBand is on every shelf D ≥ 10; (1, 3) on none"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.fade_of_coarse",
+     "statement": "Fade(κ) as defined; for K Galois, κ : K → F, under WAPI and P with Laws, Harvest, Rebates: Coarse(κ) ⇒ Fade(κ).",
+     "hypotheses": [
+      "K Galois over ℚ",
+      "WAPI",
+      "Laws(P), Harvest(P), Rebates(P)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/DES/Fade.lean, Fade, fade; OAI26RHE 3.6.11, p. 266, and (3.24), p. 272"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "target:2.11",
+      "target:4.2",
+      "target:4.4",
+      "target:5.1",
+      "mathlib:IsArithFrobAt.exists_of_isInvariant",
+      "mathlib:AlgHom.IsArithFrobAt.eq_of_isUnramifiedAt",
+      "tauceti:Ideal.orderOf_eq_inertiaDeg_of_isArithFrobAt"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.3",
+     "kind": "definition",
+     "name": "TauCeti.PressureLaws.Shadow",
+     "statement": "down_K(A, m) = m² kernel_K(A, A; 0, 0)/2; Shadow_K(D, A, m, H).",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/DES/Shadow.lean, down, Shadow"
+     },
+     "prerequisites": [
+      "target:5.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.Shadow.zOnLine",
+     "statement": "For every number field K, Shadow_K(D, A, m, H) ⇒ Z(ℚ) ∧ Z(K).",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/DES/Line.lean, Shadow.listen, Shadow.line (Galois K)"
+     },
+     "prerequisites": [
+      "target:3.6",
+      "target:4.1",
+      "target:4.4",
+      "target:5.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.5",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.Shadow.of_fade",
+     "statement": "K Galois: Fade(κ) and frequent batches with n_K excess ≤ down + H and bounded dev give Shadow_K(D, A, m, H) for some A; with Laws and Rebates, Fade and Coarse give a shadow.",
+     "hypotheses": [
+      "K Galois over ℚ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/DES/Shadow.lean, Fade.project, Fade.shadow"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:2.7",
+      "target:2.11",
+      "target:5.2",
+      "target:5.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.6",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.Shadow.height_nonneg",
+     "statement": "For K Galois over ℚ, Shadow_K(D, A, m, H) ⇒ H ≥ 0.",
+     "hypotheses": [
+      "K Galois over ℚ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/DES/Power.lean, Wash.lean, Response.lean, Shadow.resolve"
+     },
+     "prerequisites": [
+      "target:3.6",
+      "target:4.1",
+      "target:5.3",
+      "target:5.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.7",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.calibrated_of_fade",
+     "statement": "For K Galois totally complex: Fade(κ) and H ≥ 0 for every shadow ⇒ Calibrated(κ).",
+     "hypotheses": [
+      "K Galois, totally complex"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/DES/Shadow.lean, Fade.close; OAI26RHE 3.6.11–3.6.12, pp. 266–273, Definition 3.135, p. 272"
+     },
+     "prerequisites": [
+      "target:2.11",
+      "target:4.3",
+      "target:5.2",
+      "target:5.3",
+      "target:5.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.8",
+     "kind": "theorem",
+     "name": "TauCeti.PressureLaws.destruction",
+     "statement": "Under WAPI, every setup P over a number field F with Laws, Harvest and Rebates satisfies Destruction(P).",
+     "hypotheses": [
+      "WAPI",
+      "Laws(P), Harvest(P), Rebates(P)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/DES/Response.lean, destruction; Analytic/DES/Caps.lean, caps"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "target:2.11",
+      "target:3.8",
+      "target:5.2",
+      "target:5.4",
+      "target:5.5",
+      "target:5.6",
+      "target:5.7"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "LFunctions",
+   "sections": [
+    "§1.2",
+    "§3.5"
+   ],
+   "what": "theta series with one parameter per infinite place and its inversion; the completed Dedekind zeta function, its residue, functional equation and record"
+  },
+  {
+   "roadmap": "ZerosOfLFunctions",
+   "sections": [
+    "§0.2",
+    "§1.4",
+    "§5.6a",
+    "§6.5"
+   ],
+   "what": "entire completion; gamma log-derivatives; closed-strip location and ordinate summability of zeros; no zeros on the edges"
+  },
+  {
+   "roadmap": "RiemannHypothesisStatementsAndConsequences",
+   "sections": [
+    "§9.3",
+    "§9.5"
+   ],
+   "what": "generalized Riemann hypothesis of a record; extended Riemann hypothesis of a number field and its equivalence with the record form"
+  },
+  {
+   "roadmap": "RankAndOrderOfVanishing",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "the statement P(σ) and RiemannHypothesis ⇒ P(1/2)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartII",
+   "what": "instances of WAPI, Laws, Harvest, Rebates and Gaussian coupons (2.1, 2.5–2.8)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "what": "Engines, Coarse and Packets ∧ P(1/2) (2.10–2.12)"
+  }
+ ],
+ "gaps": []
+}

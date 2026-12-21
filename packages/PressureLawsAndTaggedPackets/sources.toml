@@ -16,8 +16,8 @@ sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0 (repository head on 2026-12-21), Apache-2.0; machine-written, not refereed. 988 pages; printed page numbers equal page positions. The filing cites build/main.tex by line; only the PDF's printed numbers are cited here (checked against the PDF text). Lemma 3.20 asserts the Riemann hypothesis for every Dedekind zeta function, citing other work; no statement of this roadmap rests on it."
-cited_for = ["T1", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T13", "T15", "T16"]
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0 (repository head on 2026-12-21), Apache-2.0; machine-written, not refereed. 988 pages; printed page numbers equal page positions. Cited by the PDF's printed theorem, section and page numbers only (checked against the PDF text). Lemma 3.20 asserts the Riemann hypothesis for every Dedekind zeta function, citing other work; no statement of this roadmap rests on it."
+cited_for = ["1.3", "1.4", "2.2", "2.5", "2.6", "2.8", "2.10", "2.11", "2.12", "3.4", "3.8", "5.2", "5.7"]
 
 [[source]]
 id = "OAI26lib"
@@ -26,7 +26,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/RankCircuits: Scene.lean, Spectrum/, Momentum/, WBase.lean, WAction.lean, World.lean, WTag.lean, Place.lean, Over.lean, Flow/, Config/, WAPI.lean, WCompiler.lean, DeskTheory/, Sharp/, Analytic/ (with Analytic/Zeta/ and Analytic/DES/), Rectangle/Probe/, W/, Spindle/; lean/OAI/NumberTheory/EllipticRank/Ambient/Fees.lean"
+locator = "lean/OAI/NumberTheory/RankCircuits: Scene.lean, Spectrum/, Momentum/Defs.lean, WBase.lean, WAction.lean, WTag.lean, World.lean, Place.lean, Over.lean, Flow/, Config/, WAPI.lean, WCompiler.lean, DeskTheory/, Sharp/, Analytic/ (with Analytic/Zeta/ and Analytic/DES/); each section names its files and declarations"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/DeskTheory/API.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/DeskTheory/API.lean"
 fetched_at = "2026-12-21T04:34:35Z"
@@ -34,5 +34,5 @@ sha256 = "b8bf061a62486a8832224b43e31e354d797a06aeffde406c3e07beab252f9a73"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "Commit 25d68c0. The fetched file is RankCircuits/DeskTheory/API.lean; 26 further modules (WAPI, World, Scene, Flow/Raw, Sharp/{Target, Batch, Encoder, Protocols/Propagate}, Analytic/{Calibration, Step, Local, Marker}, DeskTheory/Harvest, Analytic/Zeta/{Xi, Modulus, Peel, Point, Formula, Explicit, PNT}, Analytic/DES/{Line, Shadow, Fade, Wave, Response}) were read at the same commit through the same service, Zeta/Peel.lean from its repository page. Consulted as text, not built; cited by path and declaration name only."
-cited_for = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14", "T15", "T16"]
+version_note = "Commit 25d68c0 (repository head on 2026-12-21). The fetched file is RankCircuits/DeskTheory/API.lean; every further module of RankCircuits that a section cites (Scene, Spectrum/{Cell, Action, Model, Test}, Momentum/Defs, WBase, WAction, WTag, World, Place, Over, Flow/{Test, Raw}, Config/{Syntax, Cost}, WAPI, WCompiler, DeskTheory/{Band, Harvest}, Sharp/{Batch, Encoder, Target}, Analytic/{Hartley, Alphabet, RMSVol, Box, Tiling, Calibration, Local, Marker, PNT}, Analytic/Zeta/{Ideals, Lattice, Point, Charge, Xi, Peel, Modulus, Formula, Mellin, Arch, Explicit, PNT}, Analytic/DES/{Wave, Trace, Scale, Pairs, Hue, Ideal, Fade, Shadow, Power, Wash, Response, Caps, Line}) was read at the same commit through the same service, WBase.lean and Analytic/Zeta/Peel.lean from their repository pages. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11", "2.12", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "4.1", "4.2", "4.3", "4.4", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8"]
