@@ -111,7 +111,7 @@
       {
        "name": "local matrices cost nothing for H",
        "kind": "compatibility",
-       "statement": "A ⊗ 1 is local with operator norm at most 1 at the cold tariff (1 for nonempty Z, 0 for empty Z), so law (4) gives cost 0"
+       "statement": "for a nonzero local matrix A, A ⊗ 1 is local with operator norm at most 1 at the cold tariff (1 for nonempty Z, 0 for empty Z), so law (4) gives cost 0"
       },
       {
        "name": "costs compose",
@@ -212,7 +212,7 @@
       {
        "name": "one site, flag off",
        "kind": "computation",
-       "statement": "the bounds coincide: the entry size; T = (3, 4), λ = 1 gives ln 4 ≈ 1.386294"
+       "statement": "the bounds coincide: the entry size, at a nonarchimedean absolute value; over ℚ with the 2-adic absolute value and λ = 1, T = (3, 4) gives ln max(1, 1/4) = 0 (max(|3|, |4|) = 1 at every nonarchimedean absolute value) and T = (3, 1/4) gives ln 4 ≈ 1.386294"
       },
       {
        "name": "one site, flag on over ℝ",

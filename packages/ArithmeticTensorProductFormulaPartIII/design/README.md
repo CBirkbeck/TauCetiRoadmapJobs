@@ -143,7 +143,7 @@ Locators: OAI26lib HeckeWeil/T/Core/Compact.lean (the compactness of prices and 
 
 **Checks.**
 
-- *One site, flag off.* On S = {a} the two bounds coincide when the flag is off, so the space is at most the single price λ·ln max_x |T_x|, the entry size of ArithmeticTensorProductFormula 2.3. For T = (3, 4) and λ = 1 the value is ln 4 ≈ 1.386294.
+- *One site, flag off.* On S = {a} the two bounds coincide when the flag is off, so the space is at most the single price λ·ln max_x |T_x|, the entry size of ArithmeticTensorProductFormula 2.3. The absolute value is then nonarchimedean (ArithmeticTensorProductFormula 2.1). Over ℚ with the 2-adic absolute value and λ = 1, T = (3, 4) has value ln max(1, 1/4) = 0; indeed max(|3|, |4|) = 1 at every nonarchimedean absolute value, since |3|, |4| ≤ 1 and 1 = |4 − 3|. T = (3, 1/4) has value ln max(1, 4) = ln 4 ≈ 1.386294.
 - *One site, flag on, over ℝ or ℂ.* The bounds are ln 4 and ln 5 at T = (3, 4), λ = 1, and the price is ln 5 ≈ 1.609438: the covector conj(T)/‖T‖ has operator norm 1 and maps T to ‖T‖ = 5. Law (5) agrees: soft_(1/2)(ln 3, ln 4) = (1/2)·ln 25 = ln 5.
 - *Zero width function.* With W = 0 and the flag off the two bounds coincide on every S, so the entry size is the only price there; the wire on q letters gets 0. With the flag on the wire lies between 0 and (λ/2)·ln q, the value of the ℓ² size (ArithmeticTensorProductFormula 2.5).
 
