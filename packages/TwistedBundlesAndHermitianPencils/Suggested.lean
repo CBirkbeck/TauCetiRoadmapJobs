@@ -18,17 +18,15 @@ statement from which the vanishing of their `ℓ`-adic Chern classes follows.
 
 Headline theorems that are not statable at the pins, and the carrier each lacks:
 
-* The `ℓ`-adic Kummer sequence `0 → lim_n Pic(X)/ℓⁿ → H²(X, ℤ_ℓ(1)) → T_ℓ H²(X, 𝔾_m) → 0` of every
-  scheme and the description of the kernel of `κ` as the saturated `ℤ_ℓ`-span of Chern classes
-  (README 1.2 and 1.3). Tau Ceti has the sheaves `AlgebraicGeometry.Scheme.GmEtale` and
-  `AlgebraicGeometry.Scheme.muEtale` on the small étale site, and the Kummer sequence only on the
-  big étale site (`AlgebraicGeometry.Scheme.kummerSequence`). It lacks the Kummer Chern class
-  `c₁ : Pic(X) → H²(X_ét, μ_n)`: the identification of `LineBundleClass X` with `H¹(X_ét, 𝔾_m)`
-  (Hilbert 90 for schemes) and the short exactness of the Kummer sequence on the small étale site.
-* Curve detection of divisor classes and the eigen-lift on surfaces (README 2.2 and 2.4). Besides
-  `c₁`, they need the pullback of `H²(−, μ_n)` along a morphism of schemes `h : C ⟶ X`. Tau Ceti's
-  `CategoryTheory.Sheaf.H.pullback`, with the inverse image `AlgebraicGeometry.Scheme.Hom.smallEtalePullback`,
-  gives `H²(X, μ_n) → H²(C, h⁻¹μ_n)`, but the pins lack the comparison `h⁻¹μ_{n,X} ⟶ μ_{n,C}`, and
+* Curve detection of divisor classes and the eigen-lift on surfaces (README 2.2 and 2.4). They need
+  the Kummer Chern class `c₁ : Pic(X) → H²(X_ét, μ_n)`. Tau Ceti has the sheaves
+  `AlgebraicGeometry.Scheme.GmEtale` and `AlgebraicGeometry.Scheme.muEtale` on the small étale site,
+  and the Kummer sequence only on the big étale site (`AlgebraicGeometry.Scheme.kummerSequence`); it
+  lacks the identification of `LineBundleClass X` with `H¹(X_ét, 𝔾_m)` (Hilbert 90 for schemes) and
+  the short exactness of the Kummer sequence on the small étale site. Besides `c₁`, they need the
+  pullback of `H²(−, μ_n)` along a morphism of schemes `h : C ⟶ X`. Tau Ceti's
+  `CategoryTheory.Sheaf.H.pullback`, with the inverse image
+  `AlgebraicGeometry.Scheme.Hom.smallEtalePullback`, gives `H²(X, μ_n) → H²(C, h⁻¹μ_n)`, but the pins lack the comparison `h⁻¹μ_{n,X} ⟶ μ_{n,C}`, and
   the trace of a curve.
 * The bound gives the strong property (README 5.1). The strong property and the bound need the
   pullback of `H²(−, 𝔾_m)` along a morphism of schemes, for which the pins lack the comparison

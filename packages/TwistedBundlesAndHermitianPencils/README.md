@@ -1,17 +1,14 @@
 # Roadmap: twisted bundles and hermitian pencils
 
-**Summary.** This roadmap develops the ℓ-adic Kummer theory of the cohomological Brauer group
-H²(X, 𝔾_m) of a scheme and uses it to reduce the Tate conjecture for divisors on surfaces over
-finite fields to a uniform bound on the orders of Brauer classes. Its objects are the Tate module
-T_ℓ H²(X, 𝔾_m), the map κ to it from H²(X, ℤ_ℓ(1)) = lim_n H²(X, μ_(ℓⁿ)), the classes that vanish
-on every curve, the Frobenius germs of a scheme over an algebraic closure of 𝔽_p, and the relative
-classes of a pair (X, Z). Throughout, ℓ is a prime invertible on the schemes involved.
+**Summary.** This roadmap uses the ℓ-adic Kummer theory of the cohomological Brauer group
+H²(X, 𝔾_m) of a scheme to reduce the Tate conjecture for divisors on surfaces over finite fields to
+a uniform bound on the orders of Brauer classes. Its objects are the Tate module T_ℓ H²(X, 𝔾_m),
+the map κ to it from H²(X, ℤ_ℓ(1)) = lim_n H²(X, μ_(ℓⁿ)), the classes that vanish on every curve,
+the Frobenius germs of a scheme over an algebraic closure of 𝔽_p, and the relative classes of a
+pair (X, Z). Throughout, ℓ is a prime invertible on the schemes involved.
 
 The headline theorems are these.
 
-- For every scheme X, 0 → lim_n Pic(X)/ℓⁿ → H²(X, ℤ_ℓ(1)) → T_ℓ H²(X, 𝔾_m) → 0 is exact. If
-  H²(X, μ_ℓ) is finite, the kernel of κ is the ℤ_ℓ-span of the Chern classes of line bundles, a
-  saturated submodule.
 - Let X be proper over an algebraically closed field k and ℓ ≠ char k. A fixed power of every
   numerically trivial line bundle is an n-th power in Pic(X) for every n invertible in k, so c₁
   induces Num(X) ⊗ ℚ_ℓ → H²(X, ℚ_ℓ(1)); this map is injective, a combination of Chern classes
@@ -28,18 +25,20 @@ The headline theorems are these.
   characteristic p, a named hypothesis never asserted here, this holds for every smooth projective
   scheme of dimension at most two over a finite field of characteristic p.
 
-SchemeAndStackFoundations supplies étale cohomology, the Kummer sequence and the cohomological
-Brauer group; EtaleCohomologyFoundations finiteness, cycle classes, the trace and the Frobenius
-comparisons; AlgebraicModuliForArithmeticGeometryPartII the Picard scheme and numerical
-equivalence; PurityForFlatCohomology injectivity at the generic point; MotivesAndAlgebraicCycles
-the Tate predicate concluded at the end.
+SchemeAndStackFoundations supplies étale cohomology, the Kummer sequence, the cohomological Brauer
+group and its ℓ-adic Kummer sequence 0 → lim_n Pic(X)/ℓⁿ → H²(X, ℤ_ℓ(1)) → T_ℓ H²(X, 𝔾_m) → 0,
+exact for every scheme, with the kernel of κ the saturated ℤ_ℓ-span of Chern classes when
+H²(X, μ_ℓ) is finite. EtaleCohomologyFoundations supplies finiteness, cycle classes, the trace and
+the Frobenius comparisons; AlgebraicModuliForArithmeticGeometryPartII the Picard scheme and
+numerical equivalence; PurityForFlatCohomology injectivity at the generic point;
+MotivesAndAlgebraicCycles the Tate predicate concluded at the end.
 
 Layer 0 kills the rational Chern classes of numerically trivial line bundles, through the
-divisibility of connected commutative group schemes; Layer 1 is the ℓ-adic Kummer sequence; Layer 2
-detects divisor classes on curves and lifts Brauer eigenvectors; Layer 3 carries injectivity at the
-generic point over to Tate modules and modifications; Layer 4 defines the Frobenius germs, the
-strong property, relative classes, the bound and the exclusion statement; Layer 5 makes the
-deductions.
+divisibility of connected commutative group schemes; Layer 1 writes out the ℓ-adic Kummer sequence
+in the form used and proves its naturality; Layer 2 detects divisor classes on curves and lifts
+Brauer eigenvectors; Layer 3 carries injectivity at the generic point over to Tate modules and
+modifications; Layer 4 defines the Frobenius germs, the strong property, relative classes, the bound
+and the exclusion statement; Layer 5 makes the deductions.
 
 ## Conventions
 
@@ -108,7 +107,8 @@ c₁ : Pic(X) → H²(X, ℤ_ℓ(1)). The map κ : H²(X, ℤ_ℓ(1)) → T_ℓ 
 of images of the x_n in H²(X, 𝔾_m)[ℓⁿ], and κ_ℚ := ℚ_ℓ ⊗ κ. N(X) ⊂ H²(X, ℚ_ℓ(1)) is the ℚ_ℓ-span of
 c₁(Pic X). Statements write H²(X, 𝔾_m), not Br(X): SchemeAndStackFoundations §2.22 reserves Br(X)
 for the Azumaya group and writes Br′(X) for the torsion subgroup of H²(X, 𝔾_m), so that
-T_ℓ H²(X, 𝔾_m) = T_ℓ Br′(X).
+T_ℓ H²(X, 𝔾_m) = T_ℓ Br′(X). These are the objects of SchemeAndStackFoundations §2.26, which
+writes T_ℓ Br′(X).
 
 **Checks.**
 
@@ -118,12 +118,12 @@ T_ℓ H²(X, 𝔾_m) = T_ℓ Br′(X).
 - The transition maps go down the tower: on Spec ℝ with ℓ = 2, H²(ℝ, μ_(2ⁿ)) ≅ Br(ℝ)[2ⁿ] is ℤ/2
   for n ≥ 1 (and 0 for n = 0, μ₁ being trivial), and for n ≥ 1 the transition induces
   multiplication by 2 on Br(ℝ)[2ⁿ⁺¹] → Br(ℝ)[2ⁿ], which is zero; so H²(ℝ, ℤ₂(1)) = 0 = T₂ Br(ℝ).
-  The colimit along the inclusions μ_(2ⁿ) ⊂ μ_(2ⁿ⁺¹) is a different object: on ℙ¹ over ℂ it is
+  The colimit along the inclusions μ_(ℓⁿ) ⊂ μ_(ℓⁿ⁺¹) is a different object: on ℙ¹ over ℂ it is
   H²(ℙ¹, ℚ_ℓ/ℤ_ℓ(1)) = ℚ_ℓ/ℤ_ℓ, a torsion group, where the limit is ℤ_ℓ.
 
 **(vi) Formal statements.** `Suggested.lean` states the divisibility statement of 0.1 as
 `exists_pow_eq_pow_of_numericallyTrivial`, on Tau Ceti's Picard group and numerical triviality.
-The other headline theorems (1.2 and 1.3, 2.2 and 2.4, 5.1, 5.2 and 5.3) are not stated there:
+The other headline theorems (2.2 and 2.4, 5.1, 5.2 and 5.3) are not stated there:
 the pinned libraries have the sheaves 𝔾_m and μ_n on the small étale site and their cohomology,
 but not the Kummer Chern class c₁ of §1.1 (which needs Pic(X) = H¹(X, 𝔾_m) and the Kummer sequence
 on the small étale site), nor the canonical maps f⁻¹𝔾_(m,X) → 𝔾_(m,Y) and f⁻¹μ_(n,X) → μ_(n,Y)
@@ -221,7 +221,8 @@ Let X be a scheme and n ≥ 1 an integer invertible on X. The Kummer sequence
 `AlgebraicGeometry.Scheme.kummerSequence_shortExact`). Define c₁ : Pic(X) → H²(X, μ_n) as its
 boundary map composed with `hilbert90`; on a quasi-compact quasi-separated scheme it agrees with
 EtaleCohomologyFoundations §0.9's Kummer Chern class. Clause (a) below is
-SchemeAndStackFoundations §2.22's theorem, cited and not proved again here; prove (b) and (c).
+SchemeAndStackFoundations §2.22's theorem and clause (c) is SchemeAndStackFoundations §2.26's, both
+cited and not proved again here; prove (b).
 
 - (a) The sequence 0 → Pic(X)/n → H²(X, μ_n) → H²(X, 𝔾_m)[n] → 0 is exact, the first map induced
   by c₁ and the second by μ_n ⊂ 𝔾_m. This is SchemeAndStackFoundations §2.22's
@@ -233,18 +234,18 @@ SchemeAndStackFoundations §2.22's theorem, cited and not proved again here; pro
   f⁻¹𝔾_(m,X) → 𝔾_(m,Y); on Br′ it is SchemeAndStackFoundations §2.22's pullback.
 - (c) For m, n ≥ 1 with mn invertible on X: the map μ_(mn) → μ_n, ζ ↦ ζ^m, sends c₁(L) to c₁(L),
   induces the projection Pic(X)/mn → Pic(X)/n and multiplication by m from H²(X, 𝔾_m)[mn] to
-  H²(X, 𝔾_m)[n]; the inclusion μ_n ⊂ μ_(mn) sends c₁(L) to m·c₁(L).
+  H²(X, 𝔾_m)[n]; the inclusion μ_n ⊂ μ_(mn) sends c₁(L) to m·c₁(L). This is
+  SchemeAndStackFoundations §2.26's first statement.
 
-Route. (a) is the cited sequence. (b) is the naturality of connecting maps under pullback
-(SchemeAndStackFoundations §2.1, `pullback_δ`) applied to the pullback of the Kummer sequence, with
-EtaleCohomologyFoundations §F.0.3 for the identification of μ_n under pullback. (c) is the
-naturality of connecting maps for the maps of Kummer sequences given by ζ ↦ ζ^m, u ↦ u^m and the
-identity, respectively by the inclusion, the identity and u ↦ u^m.
+Route. (a) and (c) are the cited statements. (b) is the naturality of connecting maps under
+pullback (SchemeAndStackFoundations §2.1, `pullback_δ`) applied to the pullback of the Kummer
+sequence, with EtaleCohomologyFoundations §F.0.3 for the identification of μ_n under pullback.
 
-*Needs:* SchemeAndStackFoundations §§2.1, 2.11 and 2.22; EtaleCohomologyFoundations §§0.9 and
-F.0.3; Tau Ceti `CategoryTheory.Sheaf.H.pullback`, `AlgebraicGeometry.Scheme.GmEtale`,
-`AlgebraicGeometry.Scheme.muEtale`, `TauCeti.AlgebraicGeometry.LineBundleClass`; Mathlib
-`CategoryTheory.Sheaf.H`.
+*Needs:* SchemeAndStackFoundations §§2.1, 2.11 and 2.22 and SchemeAndStackFoundations Layer 2 (its
+section on the ℓ-adic Kummer sequence and the Tate module of the cohomological Brauer group);
+EtaleCohomologyFoundations §§0.9 and F.0.3; Tau Ceti `CategoryTheory.Sheaf.H.pullback`,
+`AlgebraicGeometry.Scheme.GmEtale`, `AlgebraicGeometry.Scheme.muEtale`,
+`TauCeti.AlgebraicGeometry.LineBundleClass`; Mathlib `CategoryTheory.Sheaf.H`.
 
 **Checks.**
 
@@ -258,7 +259,9 @@ F.0.3; Tau Ceti `CategoryTheory.Sheaf.H.pullback`, `AlgebraicGeometry.Scheme.GmE
 
 ### 1.2 The ℓ-adic limit
 
-Let X be a scheme and ℓ a prime invertible on X. Prove the following.
+Let X be a scheme and ℓ a prime invertible on X. Clauses (a)–(c) below are
+SchemeAndStackFoundations §2.26's theorems, written out in the form used in this roadmap and not
+proved again here; prove (d).
 
 - (a) The sequence 0 → lim_n Pic(X)/ℓⁿ → H²(X, ℤ_ℓ(1)) → T_ℓ H²(X, 𝔾_m) → 0, with first map
   induced by c₁ and second map κ, is exact. Hence κ and κ_ℚ are surjective and vanish on c₁(Pic X),
@@ -272,30 +275,13 @@ Let X be a scheme and ℓ a prime invertible on X. Prove the following.
 - (d) For every morphism f : Y → X, f^* on Hⁱ(−, ℤ_ℓ(1)) and on T_ℓ H²(−, 𝔾_m) commutes with c₁
   and κ.
 
-Route. One lemma on inverse limits serves (a) and (b): for an ℕ-indexed inverse system of exact
-sequences A_n → B_n → C_n → 0 of abelian groups in which the images of the A_n in the B_n form a
-system with surjective transition maps, lim B_n → lim C_n is surjective. Indeed, the preimages of a
-compatible family (c_n) are cosets of those images, the transition maps carry each coset onto the
-next, and a compatible family of elements is chosen by recursion on n. For (a), take the limit of
-§1.1(a) along §1.1(c) with m = ℓ: the transition maps are the projections of Pic(X)/ℓⁿ, which are
-surjective, and multiplication by ℓ on the torsion of H²(X, 𝔾_m), whose limit is T_ℓ; injectivity on
-the left is left exactness of the limit. For (b), let x = (x_n) with x_m = 0. For each n the
-sequence 0 → μ_(ℓⁿ) → μ_(ℓⁿ⁺ᵐ) → μ_(ℓᵐ) → 0 (inclusion, then ζ ↦ ζ^(ℓⁿ)) is exact, and its right
-map induces the transition from level n + m to level m; so x_(n+m) lies in the image of
-Hⁱ(X, μ_(ℓⁿ)), and the elements w with image x_(n+m) form a coset of the image of the boundary map
-from Hⁱ⁻¹(X, μ_(ℓᵐ)). Raising to the ℓ-th power on the first two terms and the identity on the
-third maps the sequence at n + 1 to the sequence at n, so the transition maps carry these boundary
-images onto one another. By the lemma there is a compatible family (w_n) of such elements, and
-w = (w_n) satisfies ℓᵐ·w = x, because ℓᵐ on μ_(ℓⁿ⁺ᵐ) is the transition to μ_(ℓⁿ) followed by the
-inclusion. Separatedness and completeness follow from (b). For (c), finiteness of the levels
-follows from the sequences 0 → μ_ℓ → μ_(ℓᵐ) → μ_(ℓᵐ⁻¹) → 0 by induction on m. Then
-M = Hⁱ(X, ℤ_ℓ(1)) has M/ℓM finite by (b); lift a basis of M/ℓM to x_1, …, x_d ∈ M, so that
-M = Σ ℤ_ℓ x_j + ℓᵐM for every m; for y ∈ M the sets of coefficient vectors in (ℤ/ℓᵐ)^d that
-represent y modulo ℓᵐM form an inverse system of nonempty finite sets, whose limit is nonempty, and
-a point of it writes y as a ℤ_ℓ-combination of the x_j by separatedness. (d) is §1.1(b).
+Route. (a)–(c) are the cited theorems; their route is a lemma on inverse limits of exact sequences
+whose left-hand images have surjective transition maps, applied to §1.1(a) along §1.1(c) and to the
+sequences 0 → μ_(ℓⁿ) → μ_(ℓⁿ⁺ᵐ) → μ_(ℓᵐ) → 0. (d) is §1.1(b).
 
-*Needs:* §1.1; EtaleCohomologyFoundations §F.3; Tau Ceti `TauCeti.TateModule`; Mathlib `PadicInt`,
-`Padic`, `CategoryTheory.Sheaf.H`.
+*Needs:* §1.1; SchemeAndStackFoundations Layer 2 (its section on the ℓ-adic Kummer sequence and the
+Tate module of the cohomological Brauer group); EtaleCohomologyFoundations §F.3; Tau Ceti
+`TauCeti.TateModule`; Mathlib `PadicInt`, `Padic`, `CategoryTheory.Sheaf.H`.
 
 **Checks.**
 
@@ -311,24 +297,21 @@ a point of it writes y as a ℤ_ℓ-combination of the x_j by separatedness. (d)
 
 Let X be a scheme and ℓ a prime invertible on X such that H²(X, ℤ_ℓ(1)) is a finitely generated
 ℤ_ℓ-module (by 1.2(c), for instance when H²(X, μ_ℓ) is finite). Let S ⊂ H²(X, ℤ_ℓ(1)) be the
-ℤ_ℓ-span of c₁(Pic X). Prove:
+ℤ_ℓ-span of c₁(Pic X). The following are SchemeAndStackFoundations §2.26's theorems, written out
+here and not proved again:
 
 - (a) ker κ = S;
 - (b) S is saturated: H²(X, ℤ_ℓ(1))/S is torsion-free, since κ embeds it in T_ℓ H²(X, 𝔾_m);
 - (c) ker κ_ℚ = N(X), and κ_ℚ induces an isomorphism H²(X, ℚ_ℓ(1))/N(X) ≅ V_ℓ H²(X, 𝔾_m);
 - (d) T_ℓ H²(X, 𝔾_m) is a free ℤ_ℓ-module of rank dim H²(X, ℚ_ℓ(1)) − dim N(X).
 
-Route. By 1.2(a), ker κ is the image I of lim_n Pic(X)/ℓⁿ, a ℤ_ℓ-submodule containing S. For
-a = (a_n) in the limit, choose L_n ∈ Pic(X) representing a_n; then the image of a and c₁(L_n) agree
-in H²(X, μ_(ℓⁿ)), so by strictness (1.2(b)) they differ by an element of ℓⁿ·H²(X, ℤ_ℓ(1)). So I lies
-in ⋂_n (S + ℓⁿ·H²(X, ℤ_ℓ(1))), which is S by the Krull intersection theorem applied to the finitely
-generated module H²(X, ℤ_ℓ(1))/S over the noetherian local ring ℤ_ℓ (Mathlib
-`Ideal.iInf_pow_smul_eq_bot_of_isLocalRing`). (b) follows from (a) and the torsion-freeness of
-T_ℓ; (c) from (a) and the exactness of ℚ_ℓ ⊗ −; (d) from (b), since T_ℓ H²(X, 𝔾_m) is then a
-finitely generated torsion-free module over the principal ideal domain ℤ_ℓ.
+Route. These are the cited theorems: there (a) rests on 1.2(a), on strictness (1.2(b)) and on the
+Krull intersection theorem for the finitely generated ℤ_ℓ-module H²(X, ℤ_ℓ(1))/S, and (b)–(d) follow
+from (a) and the torsion-freeness of T_ℓ.
 
-*Needs:* §1.2; Tau Ceti `TauCeti.TateModule.instIsTorsionFreePadicInt`; Mathlib
-`Ideal.iInf_pow_smul_eq_bot_of_isLocalRing`, `PadicInt`.
+*Needs:* §1.2; SchemeAndStackFoundations Layer 2 (its section on the ℓ-adic Kummer sequence and the
+Tate module of the cohomological Brauer group); Tau Ceti
+`TauCeti.TateModule.instIsTorsionFreePadicInt`; Mathlib `PadicInt`.
 
 **Checks.**
 
@@ -350,8 +333,9 @@ finitely generated torsion-free module over the principal ideal domain ℤ_ℓ.
 
 ### Dependencies
 
-1.1 uses SchemeAndStackFoundations §§2.1, 2.11 and 2.22 and EtaleCohomologyFoundations §§0.9 and
-F.0.3. 1.2 uses 1.1 and EtaleCohomologyFoundations §F.3. 1.3 uses 1.2.
+1.1 uses SchemeAndStackFoundations §§2.1, 2.11, 2.22 and 2.26 and EtaleCohomologyFoundations §§0.9
+and F.0.3. 1.2 uses 1.1, SchemeAndStackFoundations §2.26 and EtaleCohomologyFoundations §F.3. 1.3
+uses 1.2 and SchemeAndStackFoundations §2.26.
 
 ## Layer 2: curves and the detection of divisor classes
 
@@ -400,6 +384,13 @@ Let X be a proper k-scheme. Prove:
 - (b) c₁ ⊗ ℚ_ℓ induces an isomorphism Num(X) ⊗ ℚ_ℓ ≅ N(X), so dim N(X) = ρ(X), the rank of the
   free group Num(X) (AlgebraicModuliForArithmeticGeometryPartII §1.2);
 - (c) there are curves h_1, …, h_ρ on X such that y ∈ N(X) with h_j^*y = 0 for all j is zero.
+
+In particular, let k be an algebraic closure of a finite field and X a surface over k that is
+integral. An element of N(X) that vanishes on curves is zero, and Num(X) ⊗ ℚ_ℓ → H²(X, ℚ_ℓ(1)) is
+injective with image N(X): on divisors of X, numerical equivalence and ℓ-adic homological
+equivalence agree with ℚ_ℓ-coefficients. Read on a model of X over a finite subfield of k, this is
+the injectivity of WeilConjectures §7.12, with Num(X) the free group of finite rank of
+SchemeAndStackFoundations §5.10.
 
 Route. By 0.1, c₁ ⊗ ℚ_ℓ induces a surjection Num(X) ⊗ ℚ_ℓ → N(X). The degree functionals
 [L] ↦ deg h^*L for curves h on X separate the points of Num(X): by the normalisation form of
@@ -471,6 +462,10 @@ Prove:
 - (c) for every k-morphism f : X → X, every λ ∈ ℚ_ℓ and every x ∈ V_ℓ H²(X, 𝔾_m) with f^*x = λx, the
   unique y ∈ W(X) with κ_ℚ(y) = x satisfies f^*y = λy.
 
+In particular, let k be an algebraic closure of a finite field and X a surface over k that is
+integral. For every k-morphism f : X → X, every q ∈ ℕ and every x ∈ V_ℓ H²(X, 𝔾_m) with
+f^*x = q·x, there is y ∈ H²(X, ℚ_ℓ(1)) vanishing on curves with κ_ℚ(y) = x and f^*y = q·y.
+
 Route. W(X) = N(X)^⊥ is a complement of N(X) = ker κ_ℚ by 2.3(c) and 1.3(c), and κ_ℚ is onto by
 1.2(a); this gives (a). If h is a curve on X′, then f ∘ h is a curve on X (constant when h is), so
 f^* preserves the classes vanishing on curves; with the naturality of κ (1.2(d)) this gives (b). In
@@ -526,8 +521,16 @@ The API is the following.
 - For every nonempty open U ⊂ X, restriction H²(X, 𝔾_m) → H²(U, 𝔾_m) is injective, since η
   factors through U.
 
+In particular, let k be an algebraically closed field, X a smooth irreducible k-scheme, K a field,
+η′ : Spec K → X a flat monomorphism and n ≥ 1 with n ≠ 0 in k. Every x ∈ H²(X, 𝔾_m) with n·x = 0
+and η′^*x = 0 is zero, and η′^* is injective on T_ℓ H²(X, 𝔾_m) for every prime ℓ ≠ char k. Indeed
+the local rings of X are regular (Tau Ceti
+`TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`), so X is reduced, and being
+noetherian and irreducible it is integral; the first API bullet applies.
+
 *Needs:* PurityForFlatCohomology §§7.4 and 7.9; SchemeAndStackFoundations §2.22; Tau Ceti
-`TauCeti.TateModule.map_injective_of_injective`; Mathlib `IsRegularLocalRing`,
+`TauCeti.TateModule.map_injective_of_injective`,
+`TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`; Mathlib `IsRegularLocalRing`,
 `AlgebraicGeometry.IsIntegral`, `AlgebraicGeometry.IsNoetherian`, `AlgebraicGeometry.Flat`.
 
 **Checks.**
@@ -549,6 +552,12 @@ that restricts to an isomorphism g⁻¹(V) → V over some nonempty open V ⊂ Y
 g^* : H²(Y, 𝔾_m) → H²(X, 𝔾_m) and T_ℓ g^* are injective for every prime ℓ. Route: the generic point
 of Y factors through g, by the inverse of g over V, so η_Y^* factors through g^*, and 3.1 applies.
 Blow-ups of a smooth surface at closed points and open immersions with dense image are examples.
+
+In particular, let k be an algebraically closed field, Y a smooth integral k-scheme, X a scheme,
+g : X → Y a morphism that restricts to an isomorphism g⁻¹(V) → V over some nonempty open V ⊂ Y, and
+ℓ ≠ char k a prime. Then g^* : T_ℓ H²(Y, 𝔾_m) → T_ℓ H²(X, 𝔾_m) is injective, Y being noetherian and
+integral with regular local rings as in 3.1. This is the form of the formal library (OAI26lib, file
+KummerCohomology/Birational.lean, declaration br_birational).
 
 *Needs:* §3.1.
 
@@ -640,12 +649,12 @@ its conjugate by φ, and F_n = F_e^(n/e). The *Frobenius germs* of X are the fam
 
 ### 4.2 The strong property
 
-Let X be a k-scheme and ℓ ≠ p a prime. Say that X is *strong at ℓ* if for all sufficiently
-divisible n, the only x ∈ T_ℓ H²(X, 𝔾_m) with ν_n^*x = x is x = 0. This is not the "strong Tate"
+Let X be a k-scheme and ℓ a prime. Say that X is *strong at ℓ* if for all sufficiently divisible n,
+the only x ∈ T_ℓ H²(X, 𝔾_m) with ν_n^*x = x is x = 0. This is not the "strong Tate"
 property of MotivesAndAlgebraicCycles §7.2, which asks for a Galois-stable complement of the
 invariants. Prove the following.
 
-- X is strong at ℓ if and only if, for all sufficiently divisible n, the only
+- For ℓ ≠ p, X is strong at ℓ if and only if, for all sufficiently divisible n, the only
   x ∈ T_ℓ H²(X, 𝔾_m) with F_n^*x = pⁿx is 0, if and only if the same holds with V_ℓ in place of
   T_ℓ (4.1; T_ℓ is torsion-free). The property depends only on the germs, and is invariant under
   k-isomorphisms.
@@ -654,8 +663,9 @@ invariants. Prove the following.
   4.1). In particular this holds for one g with T_ℓ g^* injective.
 - A disjoint union X ⊔ Y is strong at ℓ if and only if X and Y are, as
   H²(X ⊔ Y, 𝔾_m) = H²(X, 𝔾_m) × H²(Y, 𝔾_m) compatibly with the germs.
-- If T_ℓ H²(X, 𝔾_m) = 0, X is strong at ℓ: this covers the empty scheme, Spec k, every curve (2.1)
-  and every X with N(X) = H²(X, ℚ_ℓ(1)) and H²(X, ℤ_ℓ(1)) finitely generated (1.3).
+- If T_ℓ H²(X, 𝔾_m) = 0, X is strong at ℓ: this covers the empty scheme, Spec k and every curve,
+  whose H²(−, 𝔾_m) is zero (2.1(d)), and, for ℓ ≠ p, every X with N(X) = H²(X, ℚ_ℓ(1)) and
+  H²(X, ℤ_ℓ(1)) finitely generated (1.3).
 
 *Needs:* §§1.3, 2.1 and 4.1; Tau Ceti `TauCeti.TateModule.instIsTorsionFreePadicInt`.
 
@@ -663,8 +673,8 @@ invariants. Prove the following.
 
 - n = 0 is excluded: ν_0 is the identity, so admitting n = 0 would make "strong at ℓ" mean
   T_ℓ H²(X, 𝔾_m) = 0.
-- The eigenvalue pⁿ in the F_n-form is forced: F_n is a k-morphism, so through a root datum of
-  Spec k (4.1) it acts on H²(X, ℚ_ℓ(1)) of a surface as on H²(X, ℚ_ℓ), with eigenvalues of
+- The eigenvalue pⁿ in the F_n-form is forced: for ℓ ≠ p, F_n is a k-morphism, so through a root
+  datum of Spec k (4.1) it acts on H²(X, ℚ_ℓ(1)) of a surface as on H²(X, ℚ_ℓ), with eigenvalues of
   absolute value pⁿ by the Riemann hypothesis of the Weil conjectures; so the variant
   "F_n^*x = x implies x = 0" holds for every surface and tests nothing.
 - ℙ² and ℙ¹ × ℙ¹ are strong at every ℓ ≠ p, because their H²(−, ℤ_ℓ(1)) is spanned by Chern
@@ -692,10 +702,10 @@ maps induced by ζ ↦ ζ^ℓ. Prove the following.
   with maps of pairs (with ζ pulled back).
 - The ℓ-adic groups satisfy strictness in every degree, and for each i, if Hⁱ(X, Z; μ_ℓ) is finite,
   then every Hⁱ(X, Z; μ_(ℓᵐ)) is finite and Hⁱ(X, Z; ℤ_ℓ(1)) is a finitely generated ℤ_ℓ-module, by
-  the proofs of 1.2(b)–(c) with j_!μ_(ℓⁿ) in place of μ_(ℓⁿ) (j_! is exact). If X is proper over an
-  algebraically closed field of characteristic ≠ ℓ, every level in every degree is finite
-  (EtaleCohomologyFoundations §F.3, j_!μ_(ℓⁿ) being constructible), so the long exact sequence stays
-  exact for ℤ_ℓ(1) and for ℚ_ℓ(1) coefficients.
+  the proofs of 1.2(b)–(c) (SchemeAndStackFoundations §2.26) with j_!μ_(ℓⁿ) in place of μ_(ℓⁿ)
+  (j_! is exact). If X is proper over an algebraically closed field of characteristic ≠ ℓ, every
+  level in every degree is finite (EtaleCohomologyFoundations §F.3, j_!μ_(ℓⁿ) being constructible),
+  so the long exact sequence stays exact for ℤ_ℓ(1) and for ℚ_ℓ(1) coefficients.
 - For a pair of k-schemes over k as in 4.1, the germs F_n and ν_n are endomorphisms of the pair for
   all sufficiently divisible n, and F_n^* ∘ ν_n^* is the identity on Hⁱ(X, Z; ℤ/m) and multiplication
   by pⁿ on Hⁱ(X, Z; μ_m).
@@ -722,23 +732,24 @@ maps induced by ζ ↦ ζ^ℓ. Prove the following.
 
 ### 4.4 Curve-zero classes and the bound
 
-Let k be an algebraically closed field, (X, Z) a pair of k-schemes and m ≥ 1 invertible in k. A class
+Let k be an algebraically closed field, (X, Z) a pair of k-schemes and m ≥ 1. A class
 v ∈ H²(X, Z; ℤ/m) is *curve-zero* if π(v) vanishes on curves: h^*π(v) = 0 in H²(C, ℤ/m) for every
-curve h : C → X. For a root datum ζ of order m on Spec k, pulled back to X, the *Brauer image* of v
-is β_ζ(v) := exp_ζ(π v) ∈ H²(X, 𝔾_m); it is killed by m. For an endomorphism f of the pair, a prime
-ℓ ≠ char k and q ∈ ℕ, the *bound holds for (f, ℓ, q)* if there is B ∈ ℕ such that for every t ∈ ℕ,
-every root datum ζ of order ℓᵗ on Spec k and every curve-zero v ∈ H²(X, Z; ℤ/ℓᵗ) with f^*v = q·v,
-some integer b with 1 ≤ b ≤ B satisfies b·β_ζ(v) = 0. The order of quantifiers is part of the
-definition: B is chosen before t, ζ and v. Prove the following.
+curve h : C → X. For m invertible in k and a root datum ζ of order m on Spec k, pulled back to X, the
+*Brauer image* of v is β_ζ(v) := exp_ζ(π v) ∈ H²(X, 𝔾_m); it is killed by m. For an endomorphism f
+of the pair, a prime ℓ and q ∈ ℕ, the *bound holds for (f, ℓ, q)* if there is B ∈ ℕ such that for
+every t ∈ ℕ, every root datum ζ of order ℓᵗ on Spec k and every curve-zero v ∈ H²(X, Z; ℤ/ℓᵗ) with
+f^*v = q·v, some integer b with 1 ≤ b ≤ B satisfies b·β_ζ(v) = 0. A root datum of order ℓᵗ exists
+only when ℓᵗ is invertible in k (Conventions (iii)), so for ℓ = char k only t = 0 occurs. The order
+of quantifiers is part of the definition: B is chosen before t, ζ and v. Prove the following.
 
 - The curve-zero classes form a subgroup of H²(X, Z; ℤ/m), preserved by f^* for every map of pairs
   f, since a curve composed with a morphism is a curve.
-- β_ζ is a homomorphism, β_(ζ∘u)(v) = β_ζ(u·v) for a unit u of ℤ/m (root data on the connected
-  Spec k differ by such units, Conventions (iii)), and u·v is curve-zero and an
-  eigenclass when v is; so the order of β_ζ(v) does not depend on ζ, and the bound holds for all
-  root data as soon as it holds for one root datum of each order ℓᵗ.
-- For z = (z_t) ∈ H²(X, Z; ℤ_ℓ(1)) and root data ζ_t of order ℓᵗ, the t-th component of κ(π z) in
-  H²(X, 𝔾_m)[ℓᵗ] is β_(ζ_t)(ζ_t⁻¹z_t) (Conventions (v) and §4.3).
+- For m invertible in k, β_ζ is a homomorphism, β_(ζ∘u)(v) = β_ζ(u·v) for a unit u of ℤ/m (root
+  data on the connected Spec k differ by such units, Conventions (iii)), and u·v is curve-zero and
+  an eigenclass when v is; so the order of β_ζ(v) does not depend on ζ, and the bound holds for
+  all root data as soon as it holds for one root datum of each order ℓᵗ.
+- For ℓ ≠ char k, z = (z_t) ∈ H²(X, Z; ℤ_ℓ(1)) and root data ζ_t of order ℓᵗ, the t-th
+  component of κ(π z) in H²(X, 𝔾_m)[ℓᵗ] is β_(ζ_t)(ζ_t⁻¹z_t) (Conventions (v) and §4.3).
 - A bound with constant B gives a bound with every B′ ≥ B. Over k as in 4.1, the condition "the
   bound holds for (F_n, ℓ, pⁿ) for all sufficiently divisible n" depends only on the germs.
 
@@ -749,10 +760,13 @@ definition: B is chosen before t, ζ and v. Prove the following.
 - B must not depend on t: H²(X, Z; ℤ/ℓᵗ) is killed by ℓᵗ, so b = ℓᵗ always kills β_ζ(v), and a
   t-dependent bound holds for every pair, every f and every q.
 - b ≥ 1 is needed: with b = 0 allowed the bound holds for everything.
-- For Z = X the group H²(X, X; ℤ/ℓᵗ) is zero and the bound holds with B = 1. For X = ℙ² and Z = ∅,
-  H²(ℙ², ℤ/ℓᵗ) ≅ ℤ/ℓᵗ is generated by the class read from c₁(O(1)) through a root datum, and the
-  multiple a of that class pulls back to a line as a class of degree a, so only v = 0 is
-  curve-zero, and B = 1 works.
+- For Z = X the group H²(X, X; ℤ/ℓᵗ) is zero and the bound holds with B = 1. For ℓ ≠ char k,
+  X = ℙ² and Z = ∅, H²(ℙ², ℤ/ℓᵗ) ≅ ℤ/ℓᵗ is generated by the class read from c₁(O(1)) through a
+  root datum, and the multiple a of that class pulls back to a line as a class of degree a, so
+  only v = 0 is curve-zero, and B = 1 works.
+- For ℓ = char k the bound holds with B = 1 for every pair, every f and every q: the only root datum
+  of order a power of ℓ has order ℓ⁰ = 1, and H²(X, Z; ℤ/1) = 0, so v = 0 and b = 1 kills
+  β_ζ(v) = 0. So the bound carries information only for ℓ ≠ char k, where it is used (4.5).
 
 ### 4.5 The exclusion statement
 
@@ -796,7 +810,10 @@ SchemeAndStackFoundations §§2.1 and 2.11, and §§1.1, 1.2 and 4.1. 4.4 uses �
 
 Let k be as in 4.1, ℓ ≠ p, X a surface over k, and Z ⊂ X a closed subscheme that is smooth over k of
 dimension at most one (Z may be empty). Suppose that for all sufficiently divisible n the bound
-holds for (F_n, ℓ, pⁿ) on the pair (X, Z). Prove that X is strong at ℓ.
+holds for (F_n, ℓ, pⁿ) on the pair (X, Z). Prove that X is strong at ℓ. In particular, if X is
+integral, D is a smooth integral k-scheme of dimension one and i : D → X is a closed immersion over
+k such that for all sufficiently divisible n the bound holds for (F_n, ℓ, pⁿ) on the pair
+(X, i(D)), then X is strong at ℓ.
 
 Route. Let n be sufficiently divisible for the bound, for the germs of the pair (4.3) and for the
 models of the components of Z, with n ≥ 1, and let x ∈ T_ℓ H²(X, 𝔾_m) with F_n^*x = pⁿx. By 2.4 there
@@ -915,20 +932,23 @@ EtaleCohomologyFoundations §§F.3 and F.4.2 and EtaleDualityAndPerverseSheaves 
 - TwistedBundlesAndHermitianPencils, Parts II–V, planned continuations of this series: they are
   planned to cite §§1.1–1.3, §3.1, §§4.1–4.5 and §5.2, and Conventions (ii) and (iii). An instance of
   the exclusion statement of §4.5 is planned for Part V; no statement of this roadmap asserts it.
-- Any roadmap that needs the ℓ-adic Kummer sequence or the Tate module of the cohomological Brauer
-  group of a scheme (Layer 1), curve detection of divisor classes over an algebraically closed field
-  (§2.2), or the Tate-module form of injectivity at the generic point of a regular scheme (§3.1).
+- Any roadmap that needs the naturality of the ℓ-adic Kummer sequence (§§1.1(b) and 1.2(d)), curve
+  detection of divisor classes over an algebraically closed field (§2.2), or the Tate-module form of
+  injectivity at the generic point of a regular scheme (§3.1).
 
 ## Scope and ownership
 
-This roadmap owns the ℓ-adic Kummer theory of H²(X, 𝔾_m) for every scheme beyond the finite-level
-sequence (Layer 1), the vanishing of Chern classes of numerically trivial line bundles (§0.1), curve
-detection, the trace pairing and the eigen-lift (Layer 2), the consequences of injectivity at the
-generic point for Tate modules, flat monomorphisms, opens and modifications (Layer 3), the Frobenius
-germs, the strong property, relative classes, the bound and the exclusion statement (Layer 4), and
-the deductions of Layer 5. SchemeAndStackFoundations §2.22 owns the finite-level Kummer sequence and
-Br′, which §1.1(a) cites; the plain ℓ-adic limit, its strictness and the kernel of κ are stated here
-once, for every scheme. SchemeAndStackFoundations §2.16 owns the vanishing of H²(C, 𝔾_m) for a
+This roadmap owns the naturality of the ℓ-adic Kummer sequence (§§1.1(b) and 1.2(d)), the
+vanishing of Chern classes of numerically trivial line bundles (§0.1), curve detection, the trace
+pairing and the eigen-lift (Layer 2), the consequences of injectivity at the generic point for Tate
+modules, flat monomorphisms, opens and modifications (Layer 3), the Frobenius germs, the strong
+property, relative classes, the bound and the exclusion statement (Layer 4), and the deductions of
+Layer 5. SchemeAndStackFoundations §2.22 owns the finite-level Kummer sequence and Br′, which
+§1.1(a) cites. SchemeAndStackFoundations §2.26, the section this roadmap adds at the end of
+SchemeAndStackFoundations Layer 2, owns the transition maps of the tower, the ℓ-adic limit, its
+strictness and finiteness and the kernel of κ, for every scheme, resting on
+SchemeAndStackFoundations §§2.11 and 2.22; §1.1(c), 1.2(a)–(c) and 1.3 write them out in the form
+used here and cite them. SchemeAndStackFoundations §2.16 owns the vanishing of H²(C, 𝔾_m) for a
 smooth curve over an algebraically closed field, which §2.1(d) cites.
 AlgebraicModuliForArithmeticGeometryPartII owns the Picard scheme, Pic^τ and Num; §0.1 is the
 ℓ-adic consequence. PurityForFlatCohomology §7.9 owns the injectivity of H²(X, 𝔾_m) at the generic
@@ -951,23 +971,31 @@ DivisorClassesOnSurfacesOverFiniteFields, which is planned to identify it with
 MotivesAndAlgebraicCycles §7.2's Tate in codimension one; §5.3 reaches the same predicate through
 the strong property, by a route independent of that roadmap's.
 
-Classes carried by cochain gerbes along a root datum, their pair classes and generic lines, and the
-comparison of cochain pair classes with pointed gerbes (banded μ_n-gerbes and their pointings along
-a closed subscheme, OAI26TCD, Definitions 3.2–3.3, p. 19), are planned on the cochain model of
-RankGapsOnThickCrosses and are outside this roadmap; they are planned for
-TwistedBundlesAndHermitianPencils, Part IV, a planned continuation of this series and the first part
-of it that uses them. An instance of the exclusion statement is outside this roadmap too, and is
-planned for TwistedBundlesAndHermitianPencils, Part V; here 5.2 and 5.3(b) take the exclusion
-statement as a hypothesis.
+Classes carried by cochain gerbes along a root datum are outside this roadmap, and with them all of
+the following: the existence and uniqueness of carried classes and pair classes, with their
+products and pullbacks; the Kummer reading of their Brauer images and of Chern classes; the
+triviality of a pair class along the closed subscheme; the vanishing of carried classes on a smooth
+integral scheme when a generic line exists; the comparison of cochain pair classes with pointed
+gerbes (banded μ_n-gerbes and their pointings along a closed subscheme, OAI26TCD, Definitions
+3.2–3.3, p. 19); and the classification of gerbes banded by A and neutralised along a closed
+subscheme Z by H²(X, j_!j^*A), j the inclusion of the complement of Z, which belongs to
+AlgebraicModuliForArithmeticGeometry next to its gerbes. All of them rest on the cochain model of
+RankGapsOnThickCrosses, and they are planned for TwistedBundlesAndHermitianPencils, Part IV, a
+planned continuation of this series and the first part of it that uses them. An instance of the
+exclusion statement is outside this roadmap too, and is planned for TwistedBundlesAndHermitianPencils,
+Part V; here 5.2 and 5.3(b) take the exclusion statement as a hypothesis.
 
 The formal library OAI26lib, which accompanies the manuscript OAI26TCD, is a source of statements
 here, not the specification. Its KummerCohomology files Kummer.lean, LimExact.lean, Strict.lean and
-Tate.lean contain the forms of 1.1–1.3 for every scheme on which the relevant integer is invertible,
-with the finiteness hypotheses of 1.2(c) and 1.3 where those need them; CurveDetection.lean and
-SurfaceDecomposition.lean contain forms of 2.1–2.4 over an algebraically closed field, their
-curve-detection and surface eigen-lift statements only over an algebraically closed field algebraic
-over 𝔽_p; Strong.lean and SurfaceStrongProof.lean contain the forms of 4.2 and 5.1 over such a
-field; and its SurfaceTate files contain the bound and the exclusion interface. The manuscript
+Tate.lean state and prove the forms of 1.1–1.3 for every scheme on which the relevant integer is
+invertible, with the finiteness hypotheses of 1.2(c) and 1.3 where those need them;
+CurveDetection.lean and SurfaceDecomposition.lean state and prove forms of 2.1–2.4 over an
+algebraically closed field, their curve-detection and surface eigen-lift statements only over an
+algebraically closed field algebraic over 𝔽_p; Birational.lean states and proves the Tate-module
+injectivity of 3.2 for Y smooth over an algebraically closed field; Strong.lean and
+SurfaceStrongProof.lean state and prove the forms of 4.2 and 5.1 over such a field; and its
+SurfaceTate files state the bound and the exclusion interface. The library is consulted as text
+here; it is not built against the pins. The manuscript
 states the ℓ-adic Kummer sequence for a surface as display (3.1) inside the proof of its Lemma 3.1
 (OAI26TCD, p. 18), with the norm argument used in 5.3 and an orthogonal decomposition obtained there
 from the Hodge index theorem, which 2.3 replaces by curve detection; its Theorem 3.11 (p. 21) is the
@@ -978,8 +1006,7 @@ geometric input whose role the bound of §4.4 and the exclusion statement of §4
 ### From Mathlib
 
 - `CategoryTheory.Sheaf.H` (étale cohomology groups), `AlgebraicGeometry.Scheme.smallEtaleTopology`.
-- `PadicInt`, `Padic`; `Ideal.iInf_pow_smul_eq_bot_of_isLocalRing` (Krull intersection for finitely
-  generated modules over a noetherian local ring), used in 1.3.
+- `PadicInt`, `Padic`: ℤ_ℓ and ℚ_ℓ, for Layer 1.
 - `AlgebraicGeometry.Smooth`, `AlgebraicGeometry.Flat`, `AlgebraicGeometry.IsIntegral`,
   `AlgebraicGeometry.IsNoetherian`, `AlgebraicGeometry.IsClosedImmersion`, `IsRegularLocalRing`, used
   in the statements of Layers 2–5 with their Mathlib meanings.
@@ -999,6 +1026,8 @@ geometric input whose role the bound of §4.4 and the exclusion statement of §4
   (`TauCeti/AlgebraicGeometry/IntersectionNumber/NumericallyTrivial.lean`), for 0.1.
 - `TauCeti.AlgebraicGeometry.IsProjective`: projective morphisms
   (`TauCeti/AlgebraicGeometry/Morphisms/Projective.lean`).
+- `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`: the local rings of a scheme smooth
+  over a field are regular (`TauCeti/AlgebraicGeometry/Morphisms/Smooth/Regular.lean`), for 3.1.
 - `CategoryTheory.Sheaf.H.pullback`: the map on sheaf cohomology induced by an exact additive functor
   of abelian sheaf categories, given a comparison map on the constant sheaf ℤ
   (`TauCeti/CategoryTheory/Sites/SheafCohomology/Pullback.lean`).
@@ -1026,6 +1055,13 @@ geometric input whose role the bound of §4.4 and the exclusion statement of §4
   morphism, so along a closed immersion, is exact with vanishing higher direct images), for 4.3;
   §2.15: `etale_cohomology_limits`, for 5.3; §2.16: `curve_Gm_cohomology`, for 2.1.
 - §2.22: Br′(X), its pullback, and `brauer_kummer_sequence`, for 1.1 and 3.1.
+- §2.26, the section this roadmap adds at the end of SchemeAndStackFoundations Layer 2: the
+  transition maps of the Kummer tower (*kummer_transition*), the ℓ-adic Kummer sequence
+  0 → lim_n Pic(X)/ℓⁿ → H²(X, ℤ_ℓ(1)) → T_ℓ H²(X, 𝔾_m) → 0 for every scheme on which ℓ is
+  invertible (*ellAdic_kummer_sequence*), the strictness of the tower and the finite generation of
+  Hⁱ(X, ℤ_ℓ(1)) when Hⁱ(X, μ_ℓ) is finite (*ellAdic_tower_strict*), and the kernel of κ, the
+  saturated ℤ_ℓ-span of Chern classes, with its rational form and the rank of T_ℓ H²(X, 𝔾_m)
+  (*ellAdic_kummer_kernel*); for 1.1(c), 1.2 and 1.3.
 - §3.5: `lineBundleNorm` and its base change; §5.1: CH¹ = Pic for regular schemes; both for 2.3
   and 5.3.
 
@@ -1088,6 +1124,7 @@ geometric input whose role the bound of §4.4 and the exclusion statement of §4
   (StrongTate, motion), KummerCohomology/SurfaceStrongProof.lean (strong_of_bound),
   KummerCohomology/Kummer.lean, KummerCohomology/LimExact.lean, KummerCohomology/Tate.lean,
   KummerCohomology/Strict.lean, KummerCohomology/CurveDetection.lean,
-  KummerCohomology/SurfaceDecomposition.lean, FinitelyGeneratedFields/Generic.lean (Generic).
+  KummerCohomology/SurfaceDecomposition.lean, KummerCohomology/Birational.lean (br_birational),
+  FinitelyGeneratedFields/Generic.lean (Generic).
 - **KLE05.** S. L. Kleiman, *The Picard scheme*, arXiv math/0504020v1, 2005. Remark 5.25, p. 51;
   Theorem 6.3, pp. 52–53; Proposition 6.12, p. 57.
