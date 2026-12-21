@@ -270,7 +270,7 @@ Locator: OAI26lib, MatrixTuples/Border.lean (Border.split), for tuples.
 
 - On one loop, with U = V = k with the zero operator and c = 1, E_c is J_2 (1.2) in the basis (0, 1), (1, 0), E_0 is the zero operator on k², and E_x ≅ J_2 for every x ≠ 0.
 - *Non-example.* The line does not stay in one isomorphism class at x = 0. J_2 has rank 1 and E_0 rank 0, so (a) cannot be extended to x = 0.
-- *Direction of φ.* On one loop with U = V = k, zero operators, c = 1 and x = 2, so that φ(u, v) = (2u, v): φ(E_1(0, 1)) = φ(1, 0) = (2, 0) = E_2(φ(0, 1)), while φ(E_2(0, 1)) = (4, 0) and E_1(φ(0, 1)) = (1, 0). So φ intertwines E_c with E_(x·c), and it is not a map E_(x·c) → E_c; that direction is carried by (u, v) ↦ (x⁻¹·u, v).
+- *Direction of φ.* Over k = ℚ, on one loop with U = V = k, zero operators, c = 1 and x = 2, so that φ(u, v) = (2u, v): φ(E_1(0, 1)) = φ(1, 0) = (2, 0) = E_2(φ(0, 1)), while φ(E_2(0, 1)) = (4, 0) and E_1(φ(0, 1)) = (1, 0). So φ intertwines E_c with E_(x·c), and it is not a map E_(x·c) → E_c; that direction is carried by (u, v) ↦ (x⁻¹·u, v). Over any field, φ is also a map E_(x·c) → E_c exactly when (x² − 1)·c_α = 0 for every arrow α. Over 𝔽₂ and 𝔽₃ every nonzero x has x² = 1, so there no choice of x tells the two directions apart.
 
 ### 3.2 Depth and stability
 
