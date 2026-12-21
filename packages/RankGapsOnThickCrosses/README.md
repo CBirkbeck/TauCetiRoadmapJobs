@@ -1,12 +1,20 @@
 # Roadmap: rank gaps on thick crosses, part I
 
-**Summary.** This roadmap builds the machinery behind a uniform gap between normalised cohomology
-counts of twisted bundles on the thickenings `D_n = {x^n = 0}` of an ample curve `D` on a
-smooth projective surface `X` in positive characteristic. A twisted bundle is presented by an
-invertible matrix of unit cochains in a canonical Godement cochain model of the étale site, and its
-twisting is a unit 2-cochain `g`, its charge. Bundles are pushed along a tilt, a Frobenius-type
-endomorphism that raises the curve's equation to a power. The gap itself is the subject of a
-proposed continuation, RankGapsOnThickCrossesPartII.
+**Summary.** The end goals this roadmap serves are two results in positive characteristic that
+DivisorClassesOnSurfacesOverFiniteFields states given named inputs: for a smooth projective scheme
+`S` of dimension at most two over a finite field `k` and a prime `ℓ` other than the characteristic,
+the classes of line bundles span the part of `H²(S_k̄, ℚ_ℓ(1))` fixed by Frobenius; and, for an
+abelian variety over a global function field, the Tate–Shafarevich group is finite and the rank and
+leading-coefficient formula holds. They are reached through the proposed continuation
+RankGapsOnThickCrossesPartII, whose subject is a uniform gap between normalised cohomology counts
+of twisted bundles on the thickenings `D_n = {x^n = 0}` of an ample curve `D` on a smooth
+projective surface `X` in positive characteristic; the source collection's formal development
+takes its form of that gap as one of seven inputs of the surface statement behind both results.
+This roadmap builds the machinery behind the gap, and proves neither end goal, nor the gap, nor any
+other of those inputs. A twisted bundle is presented by an invertible matrix of unit cochains in a
+canonical Godement cochain model of the étale site, and its twisting is a unit 2-cochain `g`, its
+charge. Bundles are pushed along a tilt, a Frobenius-type endomorphism that raises the curve's
+equation to a power.
 
 The headline theorems are these.
 
@@ -569,9 +577,10 @@ are properties of classes. Pull-back is a monoid map. `H^t` denotes the neutral 
 
 **Checks.**
 
-- On `X = ∅`, `C⁰(X)` is the zero ring, so the twisted bundles of indices `I` and `J` are
-  isomorphic. Their classes are distinct because the index sizes are kept, and the rank of the
-  class of index `I` is `#I`.
+- On `X = ∅`, `C⁰(X)` is the zero ring, so any two twisted bundles, of indices `I` and `J`, are
+  isomorphic. Their classes are equal exactly when `#I = #J`: indices of sizes 1 and 2 give
+  distinct classes, two indices of size 1 give the same class. The rank of the class of index `I`
+  is `#I`.
 
 Locator: OAI26lib, Gerbes/Classes.lean (TC, TC.rank, TC.Charge).
 Status: definitions.
