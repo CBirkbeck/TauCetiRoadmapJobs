@@ -1329,7 +1329,7 @@ This roadmap owns:
 - doubling (Layer 8);
 - the width of a price on a Euclidean flat (Layer 9).
 
-One of its sections states a general fact whose subject is a layer of another roadmap: the CN inequality for classes of pseudometrics, 4.5(f). Its subject is ArithmeticTensorPricesPartII Layer 6, after §6.2, where it is step 2 of the route of §6.2. That roadmap is an open new roadmap, not on main, so it cannot receive an addition. The section is stated here in that layer's generality and says where it belongs.
+One of its sections states a general fact whose subject is a layer of another roadmap: the CN inequality for classes of pseudometrics, 4.5(f). Its subject is ArithmeticTensorPricesPartII Layer 6, after §6.2, where it is step 2 of the route of §6.2. That roadmap is an open new roadmap, not on main, so it cannot receive an addition. The section is stated here in that layer's generality and says where it belongs. ArithmeticTensorPricesPartII §6.2 states its parts (a) and (b) only; the inequality appears there inside their proof, as step 2 of its route, and no statement of that roadmap carries it. 4.5 needs §6.2, so it comes after it, and a proof of §6.2 along that route proves 4.5 with the same argument.
 
 This roadmap adds two sections to StandardDistributions, which is on main, and cites them:
 - §11.6, Gaussian scale mixtures with an s-finite mixing measure, at the end of Layer 11. The mixture of its §11.1 has a probability as mixing law; ρ_∞ has infinite mass, since ρ_∞((x, ∞)) = √(2π)/x.
