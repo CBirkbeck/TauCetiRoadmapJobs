@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeightsRationalPointsAndObstructions~22",
+  "head": "2ce376fc0335f98919c3cad6b9af7abc022b8d8c",
+  "pr": 7685,
+  "folder": "HeightsRationalPointsAndObstructions",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 9 changed lines since 784cd2c. Checked the supplier addition §2.30: its weight, rank, projection-formula and base-change clauses and its two Checks, by computation; the Lieblich Lemma 3.1.3.5 and Proposition 4.1.1.1 locators, against arXiv v4, with the venue confirmed by Crossref; the supplier citations AlgebraicModuliForArithmeticGeometry §§4.1-4.2 and SchemeAndStackFoundations §0.32; duplication against main, the open pull requests and the pinned libraries. Dependency check and section check: 0 problems. Elaboration: 7 sorry warnings, no error. No seeded-sample target lies in the change. The previous review's N01 concerns sections this head does not contain.",
+  "text": "c8d4c5b23a89783b",
+  "supplier_gaps": "add"
+ }
+}
