@@ -26,7 +26,7 @@ title = "A Brunn-Minkowski Inequality for Symplectic Capacities of Convex Domain
 year = 2007
 arxiv = "0712.2631v2"
 locator_scheme = "section"
-locator = "§1.3, equation (1.3.1) and Theorem 1.3"
+locator = "§1.3, equation (1.3.1), Theorem 1.3 and §2"
 url = "https://arxiv.org/abs/0712.2631v2"
 fetched_from = "https://arxiv.org/pdf/0712.2631v2"
 fetched_at = "2026-12-21T15:04:05Z"
@@ -35,7 +35,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v2"
-cited_for = ["§2.1 (action of closed characteristics)", "§2.2 (agreement of the capacities on smooth convex bodies)"]
+cited_for = ["§2.1 (action of closed characteristics)", "§2.2 (agreement of the capacities on smooth convex bodies; approximation by smooth convex bodies)"]
 
 [[source]]
 id = "GH18"
@@ -132,7 +132,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v1"
-cited_for = ["§1.1 (the ellipsoid sequence)", "§1.2 (relative and k-normalized capacities)", "§1.3 (Gromov width)", "§1.4 (cylindrical capacity)"]
+cited_for = ["§1.1 (the ellipsoid sequence)", "§1.2 (relative and k-normalized capacities; normalized capacities are 1-normalized)", "§1.3 (Gromov width)", "§1.4 (cylindrical capacity)"]
 
 [[source]]
 id = "MSi25"
@@ -281,7 +281,7 @@ title = "The wall-crossing formula and Lagrangian mutations"
 year = 2017
 arxiv = "1711.03209v3"
 locator_scheme = "section"
-locator = "Definition 4.10, Lemma 4.11, §4.5 and Lemma 4.17"
+locator = "Definition 4.10, Lemmas 4.11–4.15, §4.5, Lemma 4.17 and Definition 4.18"
 url = "https://arxiv.org/abs/1711.03209v3"
 fetched_from = "https://arxiv.org/pdf/1711.03209v3"
 fetched_at = "2026-12-21T15:06:26Z"
@@ -290,7 +290,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v3"
-cited_for = ["§6.2 (Lagrangian disk surgery, local model)"]
+cited_for = ["§6.2 (Lagrangian disk surgery: the model of Clifford- and Chekanov-type tori, the area condition for exactness, the neighbourhood theorem)"]
 
 [[source]]
 id = "CG24"
@@ -540,7 +540,7 @@ title = "Bounds for Minkowski Billiard Trajectories in Convex Bodies"
 year = 2011
 arxiv = "1111.2353v3"
 locator_scheme = "theorem"
-locator = "§2.3, Definition 2.6 and Proposition 2.7"
+locator = "§2.3, Lemma 2.4, Definition 2.6 and Proposition 2.7"
 url = "https://arxiv.org/abs/1111.2353v3"
 fetched_from = "https://arxiv.org/pdf/1111.2353v3"
 fetched_at = "2026-12-21T15:11:16Z"
@@ -549,7 +549,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v3"
-cited_for = ["Conventions (the sign of closed characteristics)", "§2.1 (generalized closed characteristics)", "§2.2 (the capacity as least action)"]
+cited_for = ["Conventions (the sign of closed characteristics)", "§2.1 (generalized closed characteristics)", "§2.2 (the capacity as least action; its monotone homogeneous extension to all convex bodies)"]
 
 [[source]]
 id = "GR24"
@@ -633,7 +633,7 @@ venue = "Duke Math. J. 171, no. 3 (2022), 739-830"
 doi = "10.1215/00127094-2021-0025"
 arxiv = "1907.07779v2"
 locator_scheme = "section"
-locator = "Introduction (definition of c_SH and the Corollary on convex domains, proved in §11)"
+locator = "Introduction (definition of c_SH, its extension to open sets, and the Corollary on convex domains, proved in §11)"
 url = "https://arxiv.org/abs/1907.07779v2"
 fetched_from = "https://arxiv.org/pdf/1907.07779v2"
 fetched_at = "2026-12-21T17:34:47Z"
@@ -642,4 +642,4 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v2"
-cited_for = ["§2.2 (agreement of c_EHZ with the symplectic homology capacity on smooth convex domains)"]
+cited_for = ["§2.2 (the symplectic homology capacity, its extension to open sets, and its agreement with c_EHZ on smooth convex domains)"]

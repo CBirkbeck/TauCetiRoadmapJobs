@@ -74,7 +74,7 @@
           "id": "1.2",
           "kind": "definition",
           "name": "symplectic embeddings and capacities",
-          "statement": "Symplectic embeddings of symplectic manifolds (smooth embeddings pulling back the form) and of arbitrary subsets via open neighbourhoods; relative embeddings of subsets of ℂⁿ as restrictions of symplectomorphisms of ℂⁿ; intrinsic capacities on a class closed under scaling (monotone, conformal, nontrivial), normalized ones (c(B(1)) = c(Z(1)) = π), relative capacities on subsets of ℂⁿ and k-normalized relative capacities (c(E(a)) = N_k(a)).",
+          "statement": "Symplectic embeddings of symplectic manifolds (smooth embeddings pulling back the form) and of arbitrary subsets via open neighbourhoods; relative embeddings of subsets of ℂⁿ as restrictions of symplectomorphisms of ℂⁿ; intrinsic capacities on a class closed under scaling (monotone, conformal, nontrivial), normalized ones (c(B(1)) = c(Z(1)) = π), relative capacities on subsets of ℂⁿ, normalized under the same condition, and k-normalized relative capacities (c(E(a)) = N_k(a)); a normalized relative capacity is 1-normalized, and the converse holds for n = 1 and fails for n ≥ 2.",
           "hypotheses": [
             "n ≥ 1",
             "a class 𝒞 of 2n-dimensional symplectic manifolds closed under ω ↦ sω and containing B(1), Z(1)"
@@ -127,6 +127,11 @@
               "name": "inradius_not_capacity",
               "kind": "non-example",
               "statement": "A ↦ πρ(A)² is inclusion-monotone and conformal but fails monotonicity along S(x₁ + iy₁, z₂) = (2x₁ + iy₁/2, z₂): π ≤ π/4"
+            },
+            {
+              "name": "normalized_one_normalized",
+              "kind": "compatibility",
+              "statement": "a normalized relative capacity has c(E(a)) = min_j a_j, from B((m/π)^{1/2}) ⊂ E(a) and a unitary permutation carrying E(a) into Z((m/π)^{1/2}), m = min_j a_j"
             }
           ]
         },
@@ -219,6 +224,11 @@
               "name": "cZ_disc",
               "kind": "degenerate",
               "statement": "in dimension two Z²(r) = B²(r) and every normalized capacity of B²(r) is πr²"
+            },
+            {
+              "name": "one_normalized_not_normalized",
+              "kind": "non-example",
+              "statement": "for n ≥ 2, d = c_Z on bounded sets and 2c_Z on unbounded sets is a 1-normalized relative capacity with d(Z(1)) = 2π"
             }
           ]
         },
@@ -366,13 +376,13 @@
           "id": "2.2",
           "kind": "definition",
           "name": "Ekeland–Hofer–Zehnder capacity",
-          "statement": "c_EHZ(K) is the least action of a generalized closed characteristic on ∂K; attainment, Clarke duality and agreement with c_HZ(int K) and c₁(K) are cited, and for smooth ∂K the agreement with the Floer–Hofer–Wysocki symplectic homology capacity c_SH(int K) and, when 0 ∈ int K, with the first Gutt–Hutchings capacity.",
+          "statement": "c_EHZ(K) is the least action of a generalized closed characteristic on ∂K; attainment and Clarke duality are cited; the symplectic homology capacity c_SH of Floer–Hofer–Wysocki on smooth star-shaped domains, extended to open sets as the supremum over smooth star-shaped subdomains; for every convex body K, c_EHZ(K) = c_HZ(int K) = c₁(K) = c_SH(int K), cited for smooth boundary and derived for general K by sandwiching between smooth convex bodies; for smooth ∂K with 0 ∈ int K, agreement with the first Gutt–Hutchings capacity.",
           "hypotheses": [
             "K convex body"
           ],
           "locator": {
             "source": "AAO14",
-            "where": "Proposition 2.7; HK19 §2.3; AAO08 Theorem 1.3; AK22, Introduction (Corollary, proved in §11); GR24 Theorem 1.2"
+            "where": "Proposition 2.7 and Lemma 2.4; HK19 §2.3; AAO08 Theorem 1.3 and §2; AK22, Introduction (definition of c_SH, its extension to open sets, and the Corollary, proved in §11); GR24 Theorem 1.2"
           },
           "prerequisites": [
             "target:1.3",
@@ -389,6 +399,11 @@
               "name": "ehzCapacity_smul",
               "role": "scaling",
               "statement": "c_EHZ(sK) = s² c_EHZ(K)"
+            },
+            {
+              "name": "shCapacity",
+              "role": "definition",
+              "statement": "c_SH on smooth star-shaped domains and its extension c_SH(U) = sup{c_SH(W) : W ⊂ U smooth star-shaped} to nonempty open U"
             }
           ],
           "tests": [
@@ -405,12 +420,17 @@
             {
               "name": "ehz_polydisc",
               "kind": "computation",
-              "statement": "c_EHZ(P̄(π, π)) ≤ π"
+              "statement": "c_EHZ(P̄(π, π)) = c_SH(P(π, π)) = c_HZ(P(π, π)) = π: the face loop gives ≤, and B⁴(1) ⊂ P(π, π) ⊂ Z(1) with c_HZ normalized gives the value; the boundary has corners"
             },
             {
               "name": "viterbo_width",
               "kind": "compatibility",
               "statement": "the Gromov width satisfies c(K)ⁿ ≤ n! vol K by volume; c_EHZ violates it for some K (HKO26 Theorem 1.3, cited)"
+            },
+            {
+              "name": "agreement_nonsmooth",
+              "kind": "compatibility",
+              "statement": "for K_s = p + s(K − p) and smooth convex K′, K″ with K_s ⊂ K′ ⊂ int K and K ⊂ int K″ ⊂ K″ ⊂ K_t, s² c_EHZ(K) ≤ c(int K) ≤ t² c_EHZ(K) for c = c_HZ, c₁, c_SH"
             }
           ]
         },
@@ -992,7 +1012,7 @@
           "id": "5.1",
           "kind": "definition",
           "name": "Legendrian links, projections and Reeb chords",
-          "statement": "Legendrian links in (ℝ³, ker(dz − y dx)), fronts, Lagrangian projections, Reeb chords as double points, chord-generic and front-generic links, strands.",
+          "statement": "Legendrian links in (ℝ³, ker(dz − y dx)), fronts, Lagrangian projections, Reeb chords as double points, chord-generic and front-generic links, strands; the chords with no endpoint at a cusp are the critical points of differences of pairs of strands, transverse exactly when nondegenerate, so that, when no chord ends at a cusp and no three strands have equal slopes at the same x, chord-genericity is nondegeneracy of these critical points.",
           "hypotheses": [
             "Λ compact one-dimensional submanifold tangent to ξ_st"
           ],
@@ -1017,7 +1037,7 @@
             {
               "name": "chords_eq_critical",
               "role": "characterisation",
-              "statement": "chords are critical points of differences of strands"
+              "statement": "chords with no endpoint at a cusp are critical points of differences of strands, transverse double points exactly when nondegenerate"
             }
           ],
           "tests": [
@@ -1030,6 +1050,11 @@
               "name": "crossing_not_chord",
               "kind": "non-example",
               "statement": "a front crossing is not a Reeb chord"
+            },
+            {
+              "name": "triple_point",
+              "kind": "non-example",
+              "statement": "strands 0, 1 + x², 2 + 2x² have pairwise nondegenerate critical points at x = 0 but a triple point of the Lagrangian projection, so the link is not chord-generic"
             }
           ]
         },
@@ -1322,13 +1347,13 @@
           "id": "6.2",
           "kind": "construction",
           "name": "compressing disks and Lagrangian disk surgery",
-          "statement": "L-compressing disks meeting L cleanly along an embedded circle, compressing systems, the local model A_σ over arcs for π = xy, and the surgery µ_D(L) with dual disk; existence of the model embedding and the Hamiltonian-isotopy properties cited.",
+          "statement": "L-compressing disks meeting L cleanly along an embedded circle, compressing systems; the local model A_S = π⁻¹(S) ∩ µ⁻¹(0) for π = xy, µ = ½(|x|² − |y|²); surgery models (ℓ₊, ℓ₋, δ₊, δ₋) of proper curves agreeing outside a compact set, with loop C of winding number ±1 about 0 and balanced, ∫ wind_C |w|⁻¹ dA = 0; surgery data (U, Φ) with Φ⁻¹(L) = U ∩ A_{ℓ₊}, Φ⁻¹(D) = A_{δ₊}; µ_D(L) = (L ∖ Φ(U)) ∪ Φ(U ∩ A_{ℓ₋}) and D′ = Φ(A_{δ₋}); existence of data derived from the neighbourhood theorem, independence of the data up to Hamiltonian isotopy cited.",
           "hypotheses": [
             "L embedded Lagrangian surface in a symplectic four-manifold"
           ],
           "locator": {
             "source": "CG24",
-            "where": "Definition 4.1, §4.4 and Remark 4.5; PT20 Definition 4.10, Lemma 4.11, §4.5, Lemma 4.17"
+            "where": "Definition 4.1, §4.4 and Remark 4.5; PT20 Definition 4.10, Lemmas 4.11–4.15, §4.5 and Definition 4.18"
           },
           "prerequisites": [
             "target:6.1",
@@ -1345,12 +1370,17 @@
             {
               "name": "modelAnnulus",
               "role": "definition",
-              "statement": "A_σ = {xy ∈ σ, |x| = |y|}"
+              "statement": "A_S = {xy ∈ S, |x| = |y|}, with λ₀ = π*(½|w| d(arg w)) on it"
+            },
+            {
+              "name": "surgeryModel",
+              "role": "definition",
+              "statement": "proper curves ℓ± agreeing outside [−T, T], thimble arcs δ±, loop C of winding ±1 about 0 with ∫ wind_C |w|⁻¹ dA = 0"
             },
             {
               "name": "diskSurgery",
               "role": "construction",
-              "statement": "µ_D(L) and D′"
+              "statement": "µ_D(L) = (L ∖ Φ(U)) ∪ Φ(U ∩ A_{ℓ₋}) and D′ = Φ(A_{δ₋}) for surgery data with a balanced model"
             }
           ],
           "tests": [
@@ -1362,17 +1392,32 @@
             {
               "name": "clifford_torus",
               "kind": "computation",
-              "statement": "A_{σ₊} ∪ A_{σ₋} is a Clifford-type torus with homologous disk boundaries"
+              "statement": "A_{σ₊} ∪ A_{σ₋} is a Clifford-type torus with homologous disk boundaries and λ₀-period πε ≠ 0"
             },
             {
               "name": "model_involution",
               "kind": "compatibility",
-              "statement": "mutating the mutated model returns the model"
+              "statement": "(ℓ₋, ℓ₊, δ₋, δ₊) with the same U and Φ is surgery data for D′, and surgery along D′ returns (L, D) exactly"
             },
             {
               "name": "same_boundary",
               "kind": "compatibility",
               "statement": "µ_D of a filling fills the same link"
+            },
+            {
+              "name": "balanced_graphs",
+              "kind": "computation",
+              "statement": "ℓ₊ = graph of h, ℓ₋ = graph of sg − h is balanced for exactly one s > 0; the mirror s = 0 is not"
+            },
+            {
+              "name": "seam_two_sided",
+              "kind": "non-example",
+              "statement": "in the model µ_D(A_{ℓ₊}) = A_{ℓ₋} has no boundary; replacing A_{σ₊} by A_{σ₋} in the annulus over {e^{iθ} : −α ≤ θ ≤ π + α} gives A_{σ₋}, with boundary over ±1"
+            },
+            {
+              "name": "balance_exactness",
+              "kind": "compatibility",
+              "statement": "with Φ*β − λ₀ exact on U, the primitive of β changes on the far collar by −½∫ wind_C |w|⁻¹ dA, zero when balanced; the mirror gives a loop meeting ∂D once a nonzero period"
             }
           ]
         },
@@ -1682,7 +1727,7 @@
           "id": "8.3",
           "kind": "definition",
           "name": "configurations and the gauge group",
-          "statement": "Configurations (B, Ψ) in Sobolev completions, the gauge group Map(Y, S¹) acting by (B − u⁻¹du, uΨ), reducibles, and on a rational homology sphere the normalized gauge group and the global Coulomb slice ker d* × Γ(S) with projection (a − df, e^f φ), f = Gd*a.",
+          "statement": "Configurations (B, Ψ) in Sobolev completions, the gauge group Map(Y, S¹) acting by (B − u⁻¹du, uΨ), reducibles, and on a rational homology sphere, with a reference B₀ such that F_{B₀^t} = 0, the normalized gauge group and the global Coulomb slice ker d* × Γ(S) with projection (a − df, e^f φ), f = Gd*a.",
           "hypotheses": [
             "(Y, g, s) as in 8.2"
           ],
@@ -1742,7 +1787,7 @@
           "id": "8.4",
           "kind": "definition",
           "name": "Chern–Simons–Dirac functional",
-          "statement": "L(B, Ψ) = −⅛∫(B^t − B₀^t) ∧ (F_{B^t} + F_{B₀^t}) + ½∫⟨D_BΨ, Ψ⟩ and Manolescu's form CSD(a, φ) on a rational homology sphere with flat B₀.",
+          "statement": "L(B, Ψ) = −⅛∫(B^t − B₀^t) ∧ (F_{B^t} + F_{B₀^t}) + ½∫⟨D_BΨ, Ψ⟩ and Manolescu's form CSD(a, φ) on a rational homology sphere with F_{B₀^t} = 0.",
           "hypotheses": [
             "(Y, g, s) as in 8.2",
             "B₀ reference Spinᶜ connection"
@@ -1778,7 +1823,7 @@
             {
               "name": "conversion",
               "kind": "compatibility",
-              "statement": "for flat B₀, L(B₀ + a, φ) = CSD(a, φ)"
+              "statement": "for F_{B₀^t} = 0, L(B₀ + a, φ) = CSD(a, φ)"
             },
             {
               "name": "reference_change",
@@ -2133,7 +2178,7 @@
           "id": "10.2",
           "kind": "definition",
           "name": "equivariant graded suspension categories",
-          "statement": "For G, representations 𝒱 = (V₁, …, V_r) and Q ⊂ ℚ^r containing ℤ^r, objects (X, q) with morphisms the colimits of G-homotopy classes after suspension, empty unless q − q′ ∈ ℤ^r; Manolescu's S¹ case and the Pin(2), S¹ × ℤ/p cases.",
+          "statement": "For G, representations 𝒱 = (V₁, …, V_r) and Q ⊂ ℚ^r containing ℤ^r, objects (X, q) with morphisms the colimits, over k ∈ ℕ^r with k_i ≥ max(0, q′_i − q_i), of G-homotopy classes after suspension, empty unless q − q′ ∈ ℤ^r; Manolescu's S¹ case and the Pin(2), S¹ × ℤ/p cases.",
           "hypotheses": [
             "G compact Lie group"
           ],

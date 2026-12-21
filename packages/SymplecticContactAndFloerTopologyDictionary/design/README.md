@@ -118,8 +118,12 @@ Fix `n ≥ 1` and a class `𝒞` of `2n`-dimensional symplectic manifolds, close
 It is **normalized** if `c(B(1)) = c(Z(1)) = π` (HKO26 Definition 1.1, on subsets of `ℝ²ⁿ`). A
 **relative capacity** is a map on subsets of
 `ℂⁿ` that is monotone under relative embeddings, satisfies `c(√s A) = s c(A)`, and is nontrivial
-(ABE25 §1). For `k ≥ 1`, a relative capacity is **`k`-normalized** if `c(E(a)) = N_k(a)` for every
-finite `a` (ABE25 §1); `1`-normalized is normalized.
+(ABE25 §1); it is normalized under the same condition `c(B(1)) = c(Z(1)) = π`. For `k ≥ 1`, a
+relative capacity is **`k`-normalized** if `c(E(a)) = N_k(a)` for every finite `a` (ABE25 §1). A
+normalized relative capacity is `1`-normalized (ABE25 §1). The converse holds for `n = 1`, where
+`Z(1) = B(1) = E(π)`, and fails for every `n ≥ 2`: a Check of §1.4 gives a `1`-normalized relative
+capacity with value `2π` on `Z(1)`. Normalization on the unbounded cylinder is not determined by the
+values on finite ellipsoids.
 
 **Checks.**
 - `z ↦ √s z` pulls `ω₀` back to `s ω₀` and maps `A` onto `√s A`, so on subsets of `ℂⁿ`
@@ -127,6 +131,10 @@ finite `a` (ABE25 §1); `1`-normalized is normalized.
 - Unitary maps, coordinate permutations among them, and translations preserve `ω₀`; they are
   relative embeddings of every subset into its image.
 - An intrinsic capacity restricted to open subsets of `ℂⁿ` is a relative capacity.
+- A normalized relative capacity `c` is `1`-normalized: for finite `a` with `m = min_j a_j`, the
+  ball `B((m/π)^{1/2})` lies in `E(a)`, and the coordinate permutation exchanging `z₁` and the
+  coordinate of the least `a_j`, a unitary map, carries `E(a)` into `Z((m/π)^{1/2})`; so
+  `m ≤ c(E(a)) ≤ m`.
 - A capacity normalized as in CHLS07 §2.1, with `c(B(1)) = 1`, becomes normalized here after
   multiplication by `π`.
 - The map `A ↦ π ρ(A)²`, with `ρ(A)` the radius of the largest Euclidean ball inside `A`, is
@@ -170,8 +178,14 @@ normalized capacity is again nonsqueezing, cited.
 - In dimension two `Z²(r) = B²(r)`, and `c_Z(B²(r)) = πr²` by area.
 - `c ≤ c_Z` for every normalized capacity `c`: `M ↪ Z(r)` gives `c(M) ≤ c(Z(r)) = πr²`.
 - In dimension two every normalized capacity of `B²(r)` is `πr²`, squeezed between `w` and `c_Z`.
-
-*Needs:* §1.2; HeegaardFloer §4.6f.
+- For `n ≥ 2`, `1`-normalized does not imply normalized. Let `d(A) = c_Z(A)` for bounded `A ⊂ ℂⁿ`
+  and `d(A) = 2 c_Z(A)` for unbounded `A`, with the relative form of `c_Z`. A symplectomorphism `ψ`
+  of `ℂⁿ` and its inverse carry bounded sets to bounded sets, so a relative embedding never takes an
+  unbounded set into a bounded one, and in each of the three remaining cases `d(A) ≤ d(A′)` follows
+  from `c_Z(A) ≤ c_Z(A′)`; scaling preserves boundedness, so `d` is conformal. With the cited
+  normalization of `c_Z`, `d(B(1)) = π`, `d(Z(1)) = 2π < ∞`, and `d(E(a)) = c_Z(E(a)) = min_j a_j =
+  N₁(a)` for finite `a` by the `1`-normalization Check of §1.2. So `d` is a `1`-normalized relative
+  capacity that is not normalized.
 
 ### 1.5 Hofer–Zehnder capacity
 
@@ -266,21 +280,40 @@ time and counts `|A(γ)|`; the absolutely continuous, oriented form here contain
 
 The **Ekeland–Hofer–Zehnder capacity** of a convex body `K` is the least action of a generalized
 closed characteristic on `∂K`: `c_EHZ(K) = min{A(γ)}`. That the minimum is attained, and that it
-equals Clarke's dual minimum, is cited (AAO14 Proposition 2.7; HK19 §2.3). So are the agreements
-`c_EHZ(K) = c_HZ(int K) = c₁(K)` with the Hofer–Zehnder capacity of §1.5 and the first
-Ekeland–Hofer capacity of §2.5 (AAO08 Theorem 1.3 for smooth boundary), and, for smooth boundary,
-the agreement `c_EHZ(K) = c_SH(int K)` with the symplectic homology capacity of Floer, Hofer and
-Wysocki: for a star-shaped domain `W` with smooth boundary, `c_SH(W)` is the infimum of the levels
-`a` at which the map from the filtered symplectic homology of `W` of action below a small `ε`, a
-copy of `𝔽₂` in degree `n`, to that of action below `a` vanishes (AK22, Introduction, the definition
-of `c_SH` and the Corollary there, proved in §11). For smooth boundary and `0 ∈ int K` the first
-Gutt–Hutchings capacity, from positive `S¹`-equivariant symplectic homology, agrees with `c₁` on the
-star-shaped domain `int K` (GR24 Theorem 1.2), hence with `c_EHZ(K)` as well.
+equals Clarke's dual minimum, is cited (AAO14 Proposition 2.7; HK19 §2.3).
+
+The **symplectic homology capacity** of Floer, Hofer and Wysocki is defined first on a smooth
+star-shaped domain `W` (a bounded open set, star-shaped about a point, whose smooth boundary is
+transverse to the rays from it): `c_SH(W)` is the infimum of the levels `a` at which the map from
+the filtered symplectic homology of `W` of action below a small `ε`, a copy of `𝔽₂` in degree `n`, to
+that of action below `a` vanishes (AK22, Introduction, the definition of `c_SH`). It is monotone
+under inclusion among such domains, and for a nonempty open `U ⊂ ℝ²ⁿ` we put
+`c_SH(U) = sup{c_SH(W) : W ⊂ U a smooth star-shaped domain}`, which extends it monotonically (AK22,
+Introduction, which cites Floer–Hofer–Wysocki for the extension to all open sets as a capacity).
+
+For every convex body `K`, the capacities of §1.5, §2.5 and this one agree with `c_EHZ`:
+`c_EHZ(K) = c_HZ(int K) = c₁(K) = c_SH(int K)`. For smooth boundary this is cited: AAO08 Theorem 1.3
+for `c_HZ` and `c₁`, and AK22, Introduction, the Corollary there, proved in §11, for `c_SH`. For
+general `K` it follows by approximation. Fix `p ∈ int K` and put `K_s = p + s(K − p)`. For
+`0 < s < 1 < t` there are convex bodies `K′` and `K″` with smooth boundary and `K_s ⊂ K′ ⊂ int K`,
+`K ⊂ int K″ ⊂ K″ ⊂ K_t`, smooth convex bodies being dense in the Hausdorff metric (AAO08 §2). The
+three capacities `c` are monotone under inclusion of open sets (§1.5, §2.5, and the extension
+above, with `c₁(K) = c₁(int K)` since both are computed from neighbourhoods of `K`), and `c_EHZ` is
+monotone under inclusion of convex bodies with `c_EHZ(K_s) = s² c_EHZ(K)` (AAO14 Lemma 2.4 and
+Proposition 2.7), so
+`s² c_EHZ(K) ≤ c_EHZ(K′) = c(int K′) ≤ c(int K) ≤ c(int K″) = c_EHZ(K″) ≤ t² c_EHZ(K)`. The same
+sandwich shows that any extension of `c_SH` monotone under inclusion takes the value `c_EHZ(K)` on
+`int K`. For smooth boundary and `0 ∈ int K` the first Gutt–Hutchings capacity, from positive
+`S¹`-equivariant symplectic homology, agrees with `c₁` on the star-shaped domain `int K` (GR24
+Theorem 1.2), hence with `c_EHZ(K)` as well.
 
 **Checks.**
 - `c_EHZ(B̄(r)) = πr²`, by the Hopf circles of §2.1, all of whose closed characteristics they are.
 - `c_EHZ(Ē(a)) = min_j a_j`, by the period computation of §2.1.
-- `c_EHZ(P̄(π, π)) ≤ π`, by the loop on a face in §2.1.
+- `c_EHZ(P̄(π, π)) = π`. The loop on a face in §2.1 gives `≤`. And `B⁴(1) ⊂ P(π, π) ⊂ Z(1)`, with
+  `c_HZ` normalized (cited), gives `c_HZ(P(π, π)) = π`, so the agreement gives
+  `c_EHZ(P̄(π, π)) = c_SH(P(π, π)) = c₁(P̄(π, π)) = π`, the last matching EH90 Proposition 5. The
+  boundary of `P̄(π, π)` has corners, so the smooth case of the agreement does not reach it.
 - `c_EHZ(sK) = s² c_EHZ(K)`, and `c_EHZ` is invariant under translations and linear
   symplectic maps.
 - Reversing every loop changes the sign of every action; the minimum of `|A|` over unoriented
@@ -621,9 +654,14 @@ only semicubical cusps and transverse double points, with distinct `x`-coordinat
 function `z = f(x)` whose slope is the `y`-coordinate.
 
 The section states, to be proved: the Lagrangian projection restricted to `Λ` is an immersion, and
-`Λ` is recovered from its front by `y = dz/dx`; the Reeb chords are the pairs of strands `f₊ > f₋`
-over a common interval with a critical point of `f₊ − f₋`, and `Λ` is chord-generic exactly when
-these critical points are nondegenerate.
+`Λ` is recovered from its front by `y = dz/dx`; the Reeb chords with no endpoint at a cusp of the
+front are the pairs of strands `f₊ > f₋`, both defined near a point `x₀`, at which `x₀` is a critical
+point of `f₊ − f₋`, the chord lying over `(x₀, f₊′(x₀))`; and such a chord is a transverse double
+point of the Lagrangian projection exactly when `x₀` is a nondegenerate critical point. Hence, if no
+Reeb chord ends at a cusp and no three points of `Λ` have the same Lagrangian projection (no three
+strands with equal slopes at the same `x`), `Λ` is chord-generic exactly when these critical points
+are nondegenerate. Without the second assumption nondegeneracy of every pair does not suffice, and
+the definition's exclusion of multiple points of higher order is a separate condition (Checks).
 
 **Checks.**
 - The **standard unknot** has front `z = ±(1 − x²)^{3/2}`, `|x| ≤ 1`, with two semicubical cusps
@@ -631,6 +669,12 @@ these critical points are nondegenerate.
   eight with one double point, at `x = 0`, and its one Reeb chord runs from `z = −1` to `z = 1`,
   of length `2`, at the nondegenerate maximum of `f₊ − f₋ = 2(1 − x²)^{3/2}`.
 - A front crossing is not a Reeb chord: there the two strands have equal `z` and different slopes.
+- Pairwise nondegeneracy does not exclude triple points. Near `x = 0` take the strands `f₀ = 0`,
+  `f₁ = 1 + x²` and `f₂ = 2 + 2x²`, closed up to a link away from `x = 0` by generic cusps and
+  crossings. The differences `f₁ − f₀`, `f₂ − f₀`, `f₂ − f₁` have second derivatives `2, 4, 2` at
+  `0`, so all three critical points are nondegenerate; but the points `(0, 0, 0)`, `(0, 0, 1)` and
+  `(0, 0, 2)` of `Λ` all project to `(0, 0)`, a triple point carrying three chords, of lengths
+  `1, 1, 2`. Such a link is not chord-generic.
 
 *Needs:* ContactGeometry §5.3.
 
@@ -821,35 +865,90 @@ circle `γ` in the interior of `L`, along which `D` meets `L` cleanly: `T_pD ∩
 pairwise disjoint `L`-compressing disks whose boundary curves form a basis of `H₁(L; ℤ)` (CG24
 Definition 4.1).
 
-*Local model.* On `(ℂ², ω₀)` let `π(x, y) = xy`. For a path `σ` in `ℂ`, put `A_σ = {(x, y) : xy ∈ σ,
-|x| = |y|}`; it is a Lagrangian annulus when `σ` is an embedded arc avoiding `0`, and a Lagrangian
-disk, a thimble, when `σ` is a segment ending at `0`. Fix `ε > 0`, the semicircles
-`σ_± = {ε e^{±iθ} : 0 ≤ θ ≤ π}` and the segments `δ_± = [0, ±iε]`. The model configuration is
-`(A_{σ₊}, A_{δ₊})`, and its mutation is `(A_{σ₋}, A_{δ₋})` (PT20 §4.5).
+*Local model.* On `(ℂ², ω₀)` let `π(x, y) = xy` and `µ(x, y) = ½(|x|² − |y|²)`, and for `S ⊂ ℂ` put
+`A_S = π^{−1}(S) ∩ µ^{−1}(0) = {(x, y) : xy ∈ S, |x| = |y|}`. Over an embedded curve in `ℂ ∖ {0}`,
+`A_S` is a Lagrangian annulus (a cylinder over a properly embedded line), and over an embedded arc
+from `0` that is a segment near `0` it is a Lagrangian disk, a **thimble**. On `µ^{−1}(0)` the
+primitive `λ₀` of Convention 1 is the pullback by `π` of `½|w| d(arg w)`, whose differential is
+`½|w|^{−1} dA(w)`. For `ε > 0`, the semicircles `σ_± = {ε e^{±iθ} : 0 ≤ θ ≤ π}` give the two halves
+`A_{σ±}` of the torus `{|x| = |y| = √ε}`, and the segments `δ_± = [0, ±iε]` give thimbles `A_{δ±}`
+bounded by its circles over `±iε`: this is the Clifford-type configuration of PT20 §4.5, and the
+surgery below uses arcs that, unlike `σ₊` and `σ₋`, agree near their ends.
 
-For an `L`-compressing disk `D`, a symplectic embedding `Φ` of a neighbourhood of
-`A_{σ₊} ∪ A_{δ₊}` into `W`, carrying `A_{σ₊}` into `L` onto a collar of `γ` and `A_{δ₊}` onto `D`,
-exists by the neighbourhood theorem for such configurations, cited (PT20 Lemma 4.11, built on
-CotangentLagrangian §4.7). The **Lagrangian disk surgery** of `L` along `D` is
-`µ_D(L) = (L ∖ Φ(A_{σ₊})) ∪ Φ(A_{σ₋})`, with **dual disk** `D′ = Φ(A_{δ₋})` (CG24 §4.4; PT20
-§4.5). That `µ_D(L)` is embedded and exact, that it is well defined up to compactly supported
-Hamiltonian isotopy (HamiltonianReduction §R1a.1), and that surgery along `D′` returns `L` up to
-such isotopy, are cited (CG24 §4.4; PT20 Lemma 4.17). CG24 Remark 4.5 records that the construction
-needs `D` and `∂D` embedded.
+A **surgery model** consists of proper smooth embeddings `ℓ₊, ℓ₋ : ℝ → ℂ ∖ {0}` with `ℓ₊(t) = ℓ₋(t)`
+for `|t| ≥ T`, for some `T > 0`, and embedded arcs `δ_±` from `0`, segments near `0`, such that
+`δ_±` meets `ℓ_±` only at its endpoint, transversely, and does not meet `ℓ_∓`; and the loop `C` that
+runs along `ℓ₊` over `[−T, T]` and back along `ℓ₋` has winding number `±1` about `0` and is
+**balanced**: `∫_ℂ wind_C(w) |w|^{−1} dA(w) = 0`. For an `L`-compressing disk `D`, **surgery data**
+are a surgery model, an open set `U ⊂ ℂ²` containing `A_C ∪ A_{δ₊} ∪ A_{δ₋}` (`A_C` over the image
+of `C`), and a symplectic embedding `Φ : U → W` with `Φ^{−1}(L) = U ∩ A_{ℓ₊}` and
+`Φ^{−1}(D) = A_{δ₊}`. The **Lagrangian disk surgery** of `L` along `D` is
+`µ_D(L) = (L ∖ Φ(U)) ∪ Φ(U ∩ A_{ℓ₋})`, with **dual disk** `D′ = Φ(A_{δ₋})`: the annulus of `L` over
+`ℓ₊([−T, T])` is replaced by the annulus over `ℓ₋([−T, T])`, which has the same boundary circles and
+agrees with `L` beyond them. This writes the surgery of CG24 §4.4 in the model of PT20 §4.5, where
+the Chekanov-type torus is placed in a small neighbourhood of the Clifford-type torus and its disk
+(PT20 Lemma 4.15) and exactness asks for equal enclosed areas (PT20 Lemmas 4.12–4.14); balance is
+the local form of that condition.
+
+Surgery data exist for every `L`-compressing disk. A neighbourhood of `D` and of a collar of `∂D` in
+`L` is symplectomorphic to a neighbourhood of a thimble `A_{δ₊}` and of a collar of its boundary in
+`A_{ℓ₊}`, by a map taking `D` to `A_{δ₊}` and `L` to `A_{ℓ₊}` (the argument of PT20 Lemma 4.11,
+stated there for tori, applied to a collar of `∂D`; CotangentLagrangian §4.7). As
+`|x|² + |y|² = 2(µ² + |π|²)^{1/2}`, the map `(π, µ)` is proper, so that neighbourhood contains
+`π^{−1}(N) ∩ {|µ| < κ}` for some `κ > 0` and some neighbourhood `N` of `δ₊` and of an arc of `ℓ₊`,
+which may be taken star-shaped about `0`; and a balanced `ℓ₋` with `δ₋` can be drawn inside `N`,
+running down beside `δ₊`, around `0` and back, with a balancing lobe beside `ℓ₊`. That `µ_D(L)` does
+not depend on the data up to compactly supported Hamiltonian isotopy (HamiltonianReduction §R1a.1),
+and that it is smoothly isotopic to `L` relative to the boundary, are cited (CG24 §4.4; PT20 Lemma
+4.14 and Definition 4.18 for tori). CG24 Remark 4.5 records that the construction needs `D` and `∂D`
+embedded.
 
 **Checks.**
-- `A_σ` is Lagrangian: `|x| = |y|` is the zero set of the moment map `½(|x|² − |y|²)` of the circle
-  action `(e^{iφ}x, e^{−iφ}y)`, which preserves `π`, and the orbit direction is `ω₀`-orthogonal to
-  the tangent space of that zero set.
+- `A_S` is Lagrangian: `µ^{−1}(0)` is the zero set of the moment map `µ` of the circle action
+  `(e^{iφ}x, e^{−iφ}y)`, which preserves `π`, and the orbit direction is `ω₀`-orthogonal to the
+  tangent space of that zero set. With `x = a e^{iφ₁}`, `y = a e^{iφ₂}`, `λ₀ = ½ a² d(φ₁ + φ₂)`,
+  and `|xy| = a²`, `arg(xy) = φ₁ + φ₂`: this is the formula `λ₀ = π*(½|w| d(arg w))`.
 - `A_{σ₊} ∪ A_{σ₋} = {|x| = |y| = √ε}`, a Clifford-type torus. The circle over `εe^{iθ}` is
   `φ ↦ (√ε e^{iφ}, √ε e^{i(θ−φ)})`, of class `(1, −1)` for every `θ`, so `∂A_{δ₊}` and `∂A_{δ₋}`
-  are homologous in the torus.
-- In the model, `A_{δ₊}` meets `A_{σ₊}` in the circle over `iε` and misses `A_{σ₋}`, and mutating
-  `(A_{σ₋}, A_{δ₋})` returns `(A_{σ₊}, A_{δ₊})`.
-- `µ_D(L)` agrees with `L` outside the image of `Φ`, so for a filling it is a filling of the same
-  Legendrian link.
-- An annulus is replaced by an annulus with the same boundary, so `µ_D(L)` is diffeomorphic to `L`;
-  that they are smoothly isotopic relative to the boundary is cited (CG24 §4.4).
+  are homologous in the torus. Its `λ₀`-period on a loop over the circle `|w| = ε` is
+  `½ ε · 2π = πε = ½ ∫_{|w|<ε} |w|^{−1} dA`, not `0`.
+- A balanced model. Let `h, g : ℝ → [0, ∞)` be smooth, `h` even with `h(0) = ε` and `h > 0` exactly
+  on `(−ε, ε)`, `g > 0` exactly on `(ε, 2ε)`, and put `ℓ₊(t) = t + i h(t)`,
+  `ℓ₋(t) = t + i(s g(t) − h(t))`, `δ_± = [0, ±iε]`, `T = 2ε`. Both graphs avoid `0` and cross the
+  imaginary axis only at `±iε`, horizontally. The loop `C` winds `−1` about the region
+  `Ω₁ = {|Im w| < h(Re w)}`, which contains `0`, and `+1` about the region `Ω₂(s)` between the real
+  axis and `ℓ₋` over `(ε, 2ε)`. The integral `∫_{Ω₂(s)} |w|^{−1} dA` increases continuously from `0`
+  to `∞` with `s`, so exactly one `s > 0` balances the model. The mirror `s = 0`, `ℓ₋ = conj ∘ ℓ₊`,
+  passes below `0` but is not balanced: its integral is `−∫_{Ω₁} |w|^{−1} dA < 0`.
+- The seam has two sides. In the model itself (`U = ℂ²`, `Φ` the identity, `L = A_{ℓ₊}`,
+  `D = A_{δ₊}`), `µ_D(L) = A_{ℓ₋}`, a cylinder without boundary equal to `L` over `Re w ≤ −ε` and
+  over `Re w ≥ 2ε`: on each circle where the replacement begins, points of `µ_D(L)` lie on both
+  sides. Replacing `A_{σ₊}` by `A_{σ₋}` fails this: for `ε = 1` and `L` the annulus over
+  `{e^{iθ} : −α ≤ θ ≤ π + α}`, the pieces of `L` beyond `σ₊` lie over arcs that `σ₋` retraces, the
+  result is `A_{σ₋}`, and its boundary lies over `±1` instead of over `e^{−iα}` and `e^{i(π+α)}`.
+- In the model, `A_{δ₊}` meets `A_{ℓ₊}` exactly in the circle over `iε`, cleanly because `δ₊` is
+  transverse to `ℓ₊` there and `π` restricted to `µ^{−1}(0) ∖ {0}` is a circle bundle, and it misses
+  `A_{ℓ₋}`; likewise `A_{δ₋}` meets `A_{ℓ₋}` exactly in its boundary. So `D′` is a
+  `µ_D(L)`-compressing disk.
+- `µ_D(L)` agrees with `L` outside the compact set `Φ(A_C)` and equals `Φ(U ∩ A_{ℓ₋})` inside
+  `Φ(U)`, so it is an embedded Lagrangian surface, closed in `W`; for a filling it agrees with `L`
+  on the cylindrical end and has the same Legendrian boundary.
+- Balance keeps exactness. Let `ω = dβ`, `β|_L = df`, and `Φ*β − λ₀ = dq` on `U` (as when
+  `U = π^{−1}(N) ∩ {|µ| < κ}` with `N` star-shaped about `0`, which `(x, y) ↦ (rx, ry)`,
+  `0 ≤ r ≤ 1`, contracts). On the annulus of `L` over `ℓ₊([−T, T])`, `f ∘ Φ − q` is the pullback of
+  a primitive of `½|w| d(arg w)` along `ℓ₊`; continuing it along `ℓ₋` instead changes its value on
+  the far collar by `−∮_C ½|w| d(arg w) = −½ ∫_ℂ wind_C(w) |w|^{−1} dA(w)` (`C` runs forward along
+  `ℓ₊`, backward along `ℓ₋`; Stokes applies since `½|w| d(arg w)` is continuous at `0` and its
+  differential integrable). Balance makes this `0`, so `f`, altered only on `Φ(A_C)`, is a
+  primitive of `β` on `µ_D(L)`. For the mirror `s = 0`, where `wind_C = −1` on `Ω₁`, the change
+  is `½ ∫_{Ω₁} |w|^{−1} dA > 0`, and a loop of `L` meeting `∂D` once acquires that nonzero
+  `β`-period in `µ_D(L)`.
+- Surgery is undone exactly: `(ℓ₋, ℓ₊, δ₋, δ₊)` is again a surgery model, and since
+  `Φ^{−1}(µ_D(L)) = U ∩ A_{ℓ₋}` and `Φ^{−1}(D′) = A_{δ₋}`, the same `U` and `Φ` are surgery data for
+  `D′`; surgery along `D′` with them returns `(L, D)`.
+- The annulus over `ℓ₊([−T, T])` is replaced by the annulus over `ℓ₋([−T, T])`, with the same
+  boundary circles and the same collars beyond them, so `µ_D(L)` is diffeomorphic to `L`; that they
+  are smoothly isotopic relative to the boundary is cited (CG24 §4.4).
 
 *Needs:* §6.1; CotangentLagrangian §§2.2, 4.7; HamiltonianReduction §R1a.1.
 
@@ -894,7 +993,8 @@ ClusterAlgebras §§1.1–1.2.
 
 - The trivial cylinder over a Legendrian link, and the concatenation of cobordisms.
 - The model `(ℂ², ω₀)` with `π = xy`: annuli over semicircles, thimbles over segments, and the
-  Clifford-type torus they form.
+  Clifford-type torus they form; the balanced pair of graphs over the real axis, along which the
+  surgery is made, and its unbalanced mirror.
 - The disc with two marked points, whose merodromy is a ratio of framings.
 
 ### Dependencies
@@ -1035,11 +1135,12 @@ A **configuration** is a pair `(B, Ψ)` of a Spinᶜ connection and a section of
 continuous). The
 **gauge group** `G(Y) = Map(Y, S¹)`, completed in `L²_{k+1}`, acts by
 `u·(B, Ψ) = (B − u^{−1} du, uΨ)` (SmoothBundlesConnections §B4.2; LM18 §3.1), and
-`B(Y, s) = C(Y, s)/G(Y)`. On a rational homology sphere with a flat reference `B₀`, the **global
-Coulomb slice** is `W = ker d* × Γ(S)`, with `B = B₀ + a`; the **normalized gauge group** `G°`
-consists of the `e^f`, `f : Y → iℝ`, with `∫_Y f = 0`, and each configuration has a unique
-`G°`-translate in `W`, its global Coulomb projection `(a − df, e^f φ)` with `f = G d*a`, `G` the
-Green's operator of `d*d` (LM18 §3.2; SeibergWittenTheory §4.3 is the four-dimensional global
+`B(Y, s) = C(Y, s)/G(Y)`. On a rational homology sphere, with a reference Spinᶜ connection `B₀`
+whose induced connection on `det S` is flat, `F_{B₀^t} = 0` (one exists since `c₁(s)` is torsion),
+the **global Coulomb slice** is `W = ker d* × Γ(S)`, with `B = B₀ + a`; the **normalized gauge
+group** `G°` consists of the `e^f`, `f : Y → iℝ`, with `∫_Y f = 0`, and each configuration has a
+unique `G°`-translate in `W`, its global Coulomb projection `(a − df, e^f φ)` with `f = G d*a`, `G`
+the Green's operator of `d*d` (LM18 §3.2; SeibergWittenTheory §4.3 is the four-dimensional global
 Coulomb gauge).
 
 **Checks.**
@@ -1067,14 +1168,15 @@ Coulomb gauge).
 Fix a reference Spinᶜ connection `B₀`. The **Chern–Simons–Dirac functional** is
 `L(B, Ψ) = −⅛ ∫_Y (B^t − B₀^t) ∧ (F_{B^t} + F_{B₀^t}) + ½ ∫_Y ⟨D_B Ψ, Ψ⟩ dvol` (KMOS07 §4.2). Its lift
 to the blown-up configuration space of §8.5 is `(B, r, ψ) ↦ L(B, rψ)`, and perturbations add a
-gauge-invariant function `f` (§9.1). On a rational homology sphere with `B₀` flat and
+gauge-invariant function `f` (§9.1). On a rational homology sphere with `F_{B₀^t} = 0` and
 `B = B₀ + a`, so that `B^t = B₀^t + 2a`, the functional is **Manolescu's form**
 `CSD(a, φ) = ½(∫_Y ⟨φ, D_{B₀+a} φ⟩ dvol − ∫_Y a ∧ da)`, studied on the global Coulomb slice (LM18
 §3.3).
 
 **Checks.**
-- With `β = B^t − B₀^t`, `L(B, 0) = −⅛ ∫ β ∧ (2F_{B₀^t} + dβ)`, so `L(B₀, 0) = 0`; for flat `B₀` and
-  `β = 2a` this is `−½ ∫ a ∧ da`, so `L(B₀ + a, φ) = CSD(a, φ)`: the conversion factor is `1`.
+- With `β = B^t − B₀^t`, `L(B, 0) = −⅛ ∫ β ∧ (2F_{B₀^t} + dβ)`, so `L(B₀, 0) = 0`; for
+  `F_{B₀^t} = 0` and `β = 2a` this is `−½ ∫ a ∧ da`, so `L(B₀ + a, φ) = CSD(a, φ)`: the conversion
+  factor is `1`.
 - Changing `B₀` changes `L` by a constant independent of `(B, Ψ)`: the cross terms cancel by
   Stokes' theorem on closed `Y`.
 - For `u : Y → S¹`, with `h = u^{−1}du`, closed, `β` becomes `β − 2h` and the connection term
@@ -1124,8 +1226,8 @@ SeibergWittenTheory §10.1 is the parametrized real blowup of four-dimensional s
 ### Examples
 
 - `S³` with its round metric and unique Spinᶜ structure; lens spaces, with `|H₁|` Spinᶜ structures.
-- The flat reference connection on a rational homology sphere and Manolescu's form of the
-  functional.
+- The reference connection with `F_{B₀^t} = 0` on a rational homology sphere and Manolescu's form
+  of the functional.
 - The fibre of the blow-down over a reducible: a sphere upstairs, a projective space after the
   constant circle acts.
 - `S³ ⊔ S³`, where a single radial coordinate would leave a circle of stabilizers and the product of
@@ -1336,13 +1438,14 @@ Let `G` be a compact Lie group, `𝒱 = (V₁, …, V_r)` finite-dimensional ort
 and `Q ⊂ ℚ^r` a subgroup containing `ℤ^r`. The **equivariant graded suspension category**
 `𝒞_G(𝒱, Q)` has as objects the pairs written `(X, q)`, with `X` a pointed `G`-space of the
 pointed `G`-homotopy type of a `G`-CW complex and `q ∈ Q`. There are no morphisms from `(X, q)` to
-`(X′, q′)` unless `q − q′ ∈ ℤ^r`, and then the morphisms are the colimit over `k ∈ ℕ^r` of the
-pointed `G`-homotopy classes `[(⊕_i k_i V_i)⁺ ∧ X, (⊕_i (k_i + q_i − q′_i) V_i)⁺ ∧ X′]_G`, along
-suspension. The object `(X, q)` is the formal desuspension of `X` by `Σ_i q_i V_i`. Manolescu's
-category is `G = S¹`, `𝒱 = (ℝ, ℂ)`, `Q = ℤ × ℚ`, with objects written `(X, m, n)` (Man03 §6); the
-`Pin(2)` and `S¹ × ℤ/p` instances carry the corresponding homotopy types of §10.3 (Man16 §3.4,
-which works with `G`-spectra indexed on a universe; KPT26 §3). GeneralizedCohomology §2.4 is the
-nonequivariant stable category and §5.1 its finite spectra.
+`(X′, q′)` unless `q − q′ ∈ ℤ^r`, and then the morphisms are the colimit, over the cofinal set of
+`k ∈ ℕ^r` with `k_i ≥ max(0, q′_i − q_i)` for every `i`, of the pointed `G`-homotopy classes
+`[(⊕_i k_i V_i)⁺ ∧ X, (⊕_i (k_i + q_i − q′_i) V_i)⁺ ∧ X′]_G`, along suspension. The object `(X, q)`
+is the formal desuspension of `X` by `Σ_i q_i V_i`. Manolescu's category is `G = S¹`, `𝒱 = (ℝ, ℂ)`,
+`Q = ℤ × ℚ`, with objects written `(X, m, n)` (Man03 §6); the `Pin(2)` and `S¹ × ℤ/p` instances
+carry the corresponding homotopy types of §10.3 (Man16 §3.4, which works with `G`-spectra indexed on
+a universe; KPT26 §3). GeneralizedCohomology §2.4 is the nonequivariant stable category and §5.1 its
+finite spectra.
 
 **Checks.**
 - `(V_i⁺ ∧ X, q + e_i) ≅ (X, q)`, by the identity in the colimit; for `E` with trivial action,
@@ -1361,7 +1464,8 @@ nonequivariant stable category and §5.1 its finite spectra.
 
 ### 10.3 The Seiberg–Witten Floer homotopy type
 
-Let `Y` be a rational homology three-sphere with Spinᶜ structure `s` and metric `g`, and `B₀` flat.
+Let `Y` be a rational homology three-sphere with Spinᶜ structure `s` and metric `g`, and `B₀` a
+reference Spinᶜ connection with `F_{B₀^t} = 0`.
 On the global Coulomb slice `W` of §8.3 the downward gradient flow of `CSD` is `−(l + c)`, with
 `l(a, φ) = (∗da, D_{B₀}φ)` self-adjoint Fredholm and `c` compact, both equivariant for the constant
 circle acting on spinors (LM18 §3.3). Let `V^µ_λ` be the span of the eigenvectors of `l` with
@@ -1487,8 +1591,9 @@ which states them in three-manifolds. Rational homology three-spheres
 
 Cited remarks, never targets: nonsqueezing and the capacity axioms of the Hofer–Zehnder and
 Ekeland–Hofer capacities (HZ94 Chapter 3; EH90); the agreement of capacities on convex bodies
-(AAO08 Theorem 1.3; AAO14 Proposition 2.7; HK19 §2.3; AK22, Corollary of the Introduction; GR24
-Theorem 1.2); the failure of Viterbo's inequality (HKO26
+with smooth boundary and the extension of `c_EHZ` to all convex bodies, from which §2.2 derives the
+agreement on every convex body (AAO08 Theorem 1.3; AAO14 Lemma 2.4 and Proposition 2.7; HK19 §2.3;
+AK22, Corollary of the Introduction; GR24 Theorem 1.2); the failure of Viterbo's inequality (HKO26
 Theorem 1.3); full fillings and infinite staircases of specific targets (CGHMP; MSi25 Theorem A;
 CGHM18 §1.1); the invariance of the Chekanov–Eliashberg algebra under Legendrian isotopy (EN18
 §3.3); the effect of disk surgery on fillings (CG24 §4.4); the transversality, compactness and
