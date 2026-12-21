@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~5",
+  "head": "6c0fe817cb35b943fe66dc37abdf62808bf8ad7b",
+  "pr": 7654,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-21",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 19 changed lines since be383f1. The supplier addition 9.4 (Price systems as local prices) was checked in full: statement, four route steps and three Checks computed (including soft_g(g,0) = g*log2 3), 5 supplier citations to SpectralPointsOfPlacedTensors 1.3, 1.4, 4.1, 4.2, 5.1 resolved at its open head, ACT locators of 8.1-8.5 (pp. 5-6) and Theorem A.1(1)/Lemma A.5 checked. Dependency check: one real upward edge, ArithmeticTensorPrices (on main) to SpectralPointsOfPlacedTensors (not on main), pre-existing and extended by 9.4 (R01). Section check: 0 findings. Elaboration of Suggested.lean: exit 0, 10 sorry warnings only. No other roadmap or library owns the converse; only PlanarPricesInPositiveCharacteristic cites 9.4.",
+  "text": "af1a7b8a9a0d5151",
+  "supplier_gaps": "add"
+ }
+}
