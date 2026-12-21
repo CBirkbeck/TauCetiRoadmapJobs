@@ -23,10 +23,12 @@ here with the bodies they have in that roadmap's file. The counted objects of th
 README defines them: embedded fields, the sets `U(d, m)` of fields unramified outside `m`, the
 discriminant of an embedded field, the index of an automorphism on the embeddings, Malle's
 condition `Ind(a)` and the constant `A(d, n)`. So are the index of a permutation and of a
-permutation group of ArithmeticStatisticsPartV §3.9. The bound `N_d(m)`, the Galois group of an
-embedded field on its embeddings, the condition that a field have a given Galois group, the counts
-`Z(ℚ, G; x)`, the upper clause of the weak Malle conjecture and the index-condition proposition
-`Malle(d, ε)` are this roadmap's definitions.
+permutation group of ArithmeticStatisticsPartV §3.9, and the condition that a field have a given
+Galois group, which that roadmap's file states as `HasGaloisType` for the embeddings into an
+algebraic closure of `ℚ` and which is taken here in an arbitrary `A`. The bound `N_d(m)`, the
+Galois group of an embedded field on its embeddings, the counts `Z(ℚ, G; x)`, the upper clause of
+the weak Malle conjecture and the index-condition proposition `Malle(d, ε)` are this roadmap's
+definitions.
 
 The headline theorems, in README order:
 
@@ -291,7 +293,9 @@ def galoisGroupOnEmbeddings {A : Type*} [Field A] [CharZero A] (K : Intermediate
 
 /-- README 16.1(iv): the embedded field `K` has Galois group `G ≤ S_n`: some numbering of
 `Hom(K, A)` by `{0, …, n − 1}` carries `G_K` onto `G`. Two numberings differ by conjugation in
-`S_n`, so this says that the subgroup `G_K` of `S_n` is conjugate to `G`. -/
+`S_n`, so this says that the subgroup `G_K` of `S_n` is conjugate to `G`. At `A` an algebraic
+closure of `ℚ` it is the predicate `HasGaloisType` of ArithmeticStatisticsPartV's file (its §3.9),
+with base field `ℚ` and point set `Fin n`. -/
 def HasGaloisGroup {A : Type*} [Field A] [CharZero A] (K : IntermediateField ℚ A) {n : ℕ}
     (G : Subgroup (Equiv.Perm (Fin n))) : Prop :=
   ∃ e : (K →ₐ[ℚ] A) ≃ Fin n,
