@@ -2,9 +2,9 @@
   "additions": [
     {
       "slug": "multiplication-by-n-surjective-on-connected-commutative-groups",
-      "supplier": "TwistedBundlesAndHermitianPencils",
-      "layer": "Layer 0: numerically trivial line bundles",
-      "id": "0.2",
+      "supplier": "GroupSchemesOverABase",
+      "layer": "Layer 4: groups over a field and their ranks",
+      "id": "4.10",
       "title": "Multiplication by an invertible integer on a connected commutative group scheme"
     }
   ]

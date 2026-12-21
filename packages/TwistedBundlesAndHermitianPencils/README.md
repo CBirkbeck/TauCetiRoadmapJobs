@@ -151,12 +151,14 @@ Route. Let G = Pic_(X/k), a commutative group scheme locally of finite type over
 (AlgebraicModuliForArithmeticGeometryPartII §2.1), with G(k) = Pic(X) since k is algebraically
 closed (AlgebraicModuliForArithmeticGeometryPartII §2.4). Let G⁰ be its identity component, an open
 connected subgroup of finite type (GroupSchemesOverABase §4.6). The numerically trivial classes are
-the k-points of Pic^τ_(X/k) = ⋃_(m ≥ 1) [m]⁻¹(G⁰), which is open, closed and of finite type
-(AlgebraicModuliForArithmeticGeometryPartII §2.5; for X projective, KLE05, Theorem 6.3,
-pp. 52–53, for the points and Proposition 6.12, p. 57, for the finite type). So Pic^τ_(X/k) is the
+the k-points of Pic^τ_(X/k) = ⋃_(m ≥ 1) [m]⁻¹(G⁰), [m] being multiplication by m on G, which is
+open, closed and of finite type (AlgebraicModuliForArithmeticGeometryPartII §2.5; for X
+projective, KLE05, Theorem 6.3, pp. 52–53, for the points and Proposition 6.12, p. 57, for the
+finite type). So Pic^τ_(X/k) is the
 union of finitely many cosets of the open subgroup G⁰, each with a k-point, and the group
 Pic^τ_(X/k)(k)/G⁰(k) is finite; take m its order, so that L^(⊗m) ∈ G⁰(k). The group G⁰(k) is
-n-divisible by 0.2, as G⁰ is connected and commutative and n is invertible in k. Hence
+n-divisible by GroupSchemesOverABase §4.10, as G⁰ is connected, commutative and of finite type
+over the algebraically closed field k and n is invertible in k. Hence
 L^(⊗m) ≅ M^(⊗n) with M ∈ G⁰(k) ⊂ Pic(X). For n = ℓⁱ this gives c₁(L^(⊗m)) = ℓⁱ·c₁(M) = 0 in
 H²(X, μ_(ℓⁱ)), and the limit vanishes. For X normal, integral and projective,
 (Pic⁰_(X/k))_red is an abelian variety (KLE05, Remark 5.25, p. 51), which gives the divisibility at
@@ -171,9 +173,10 @@ The API is the following.
   §0.1 on each curve of Y not contracted by f, and the factorisation through Num is compatible with
   f^*.
 
-*Needs:* §0.2; AlgebraicModuliForArithmeticGeometryPartII §§0.1, 0.4, 1.1, 2.1, 2.4 and 2.5;
-GroupSchemesOverABase §4.6; SchemeAndStackFoundations §2.11; EtaleCohomologyFoundations §0.9; Tau
-Ceti `TauCeti.AlgebraicGeometry.LineBundleClass`,
+*Needs:* AlgebraicModuliForArithmeticGeometryPartII §§0.1, 0.4, 1.1, 2.1, 2.4 and 2.5;
+GroupSchemesOverABase §4.6 and GroupSchemesOverABase Layer 4 (its section on multiplication by an
+invertible integer on a connected commutative group scheme); SchemeAndStackFoundations §2.11;
+EtaleCohomologyFoundations §0.9; Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.NumericallyTrivial`.
 
 **Checks.**
@@ -193,61 +196,20 @@ Ceti `TauCeti.AlgebraicGeometry.LineBundleClass`,
   ℙ¹ × {y}. For a fixed m ≥ 1, its power O(m, −m) is an n-th power only when n divides m, so no m
   serves every n invertible in k.
 
-### 0.2 Multiplication by an invertible integer on a connected commutative group scheme
-
-This section belongs with GroupSchemesOverABase Layer 4, groups over a field, whose §§4.5 and 4.6 it
-rests on; it is stated here in that layer's generality, for every field.
-
-Let k be a field, G a commutative group scheme locally of finite type over k that is connected,
-hence of finite type and geometrically connected (GroupSchemesOverABase §4.6), and n an integer
-invertible in k. Prove that the multiplication [n] : G → G is surjective, that it is étale when G
-is smooth over k, and that the group G(k) is n-divisible when k is algebraically closed.
-
-Route. Surjectivity may be checked after extension to an algebraic closure k̄ of k, since the
-projection G_k̄ → G is surjective and commutes with [n]; G_k̄ is connected (GroupSchemesOverABase
-§4.6). Over the perfect field k̄, H = (G_k̄)_red is a smooth closed subgroup scheme with the same
-underlying space (GroupSchemesOverABase §4.5), commutative and connected, and [n] restricts to it.
-The differential of [n] at the unit is multiplication by n on the tangent space, which is
-invertible, so [n] is étale at the unit, hence at every k̄-point by translation, hence everywhere,
-the étale locus being open and the k̄-points dense in every closed subset. So the image of [n] on H
-is open, and a homomorphism with open image onto a connected group scheme locally of finite type
-over an algebraically closed field is surjective (Tau Ceti
-`TauCeti.GroupScheme.surjective_of_isOpen_range`). As H and G_k̄ have the same points, [n] is
-surjective on G_k̄. When G is smooth, the same differential argument applies to G itself and shows
-that [n] is étale. A surjective morphism of schemes locally of finite type over an algebraically
-closed field is surjective on rational points, since every nonempty fibre over a rational point is
-locally of finite type and has a rational point (Hilbert's Nullstellensatz).
-
-*Needs:* GroupSchemesOverABase §§4.5 and 4.6; Tau Ceti
-`TauCeti.GroupScheme.surjective_of_isOpen_range`; Mathlib `AlgebraicGeometry.Surjective`,
-`AlgebraicGeometry.Etale`, `AlgebraicGeometry.Smooth`.
-
-**Checks.**
-
-- The invertibility of n is needed: in characteristic p, [p] is zero on 𝔾_a, so not surjective.
-- Connectedness is needed: over a field of characteristic ≠ 2, [2] is zero on the constant group
-  ℤ/2, whose two points it does not both reach.
-- Étaleness needs n invertible, not only surjectivity: in characteristic p, [p] on 𝔾_m is a
-  surjective homeomorphism and not étale, its differential being 0, while [n] on 𝔾_m is étale for n
-  invertible.
-- Divisibility of points needs k algebraically closed: over ℝ, [2] on 𝔾_m is surjective as a
-  morphism, while ℝ^×/(ℝ^×)² has order 2, −1 not being a square.
-- The group need not be reduced: for μ_p over 𝔽_p and n prime to p, [n] is an automorphism of μ_p,
-  and H = (μ_p)_red is the trivial group, on which [n] is surjective.
-
 ### Examples
 
 - On ℙʳ with r ≥ 1, Pic = ℤ and Pic^τ = 0; on ℙ⁰ = Spec k, Pic = 0. On an elliptic curve E,
   Pic^τ = Pic⁰ = E(k), divisible by every n invertible in k, and m = 1.
 - On an Enriques surface in characteristic ≠ 2, Pic^τ ≅ ℤ/2 and m = 2.
-- On 𝔾_m over an algebraically closed field, [n] is t ↦ tⁿ: for n invertible it is surjective and
-  étale with kernel μ_n, and every element of k^× has an n-th root.
+- On 𝔾_m over an algebraically closed field, multiplication by n is t ↦ tⁿ: for n invertible it is
+  surjective and étale with kernel μ_n, and every element of k^× has an n-th root, the case 𝔾_m of
+  the divisibility of GroupSchemesOverABase §4.10 used in 0.1.
 
 ### Dependencies
 
-0.1 uses §0.2, AlgebraicModuliForArithmeticGeometryPartII §§0.1, 0.4, 1.1, 2.1, 2.4 and 2.5,
-GroupSchemesOverABase §4.6, SchemeAndStackFoundations §2.11 and EtaleCohomologyFoundations §0.9. 0.2
-uses GroupSchemesOverABase §§4.5 and 4.6.
+0.1 uses AlgebraicModuliForArithmeticGeometryPartII §§0.1, 0.4, 1.1, 2.1, 2.4 and 2.5,
+GroupSchemesOverABase §§4.6 and 4.10, SchemeAndStackFoundations §2.11 and
+EtaleCohomologyFoundations §0.9.
 
 ## Layer 1: the ℓ-adic Kummer sequence
 
@@ -743,9 +705,14 @@ maps induced by ζ ↦ ζ^ℓ. Prove the following.
 
 **Checks.**
 
-- For X = ℙ¹ over an algebraically closed field and Z = {0, ∞}, H⁰(X, Z; ℤ/m) = 0,
-  H¹(X, Z; ℤ/m) ≅ ℤ/m (the cokernel of the diagonal ℤ/m → (ℤ/m)²) and π : H²(X, Z; ℤ/m) →
-  H²(ℙ¹, ℤ/m) ≅ ℤ/m is an isomorphism.
+- For X = ℙ¹ over an algebraically closed field k, Z = {0, ∞} and m ≥ 1 invertible in k,
+  H⁰(X, Z; ℤ/m) = 0, H¹(X, Z; ℤ/m) ≅ ℤ/m (the cokernel of the diagonal ℤ/m → (ℤ/m)²) and
+  π : H²(X, Z; ℤ/m) → H²(ℙ¹, ℤ/m) ≅ ℤ/m is an isomorphism, the last group being ℤ/m by the
+  projective bundle formula (EtaleCohomologyFoundations §0.9) through a root datum of order m.
+- The invertibility of m is needed for that value: over an algebraic closure of 𝔽₂ with m = 2, the
+  Artin–Schreier sequence 0 → ℤ/2 → 𝔾_a → 𝔾_a → 0 (SchemeAndStackFoundations §2.11) and
+  H¹(ℙ¹, O) = H²(ℙ¹, O) = 0 give H¹(ℙ¹, ℤ/2) = H²(ℙ¹, ℤ/2) = 0, so H²(X, Z; ℤ/2) = 0 while
+  H¹(X, Z; ℤ/2) ≅ ℤ/2 still.
 - For Z = {0}, H¹(ℙ¹, {0}; ℤ/m) = 0, since H⁰(ℙ¹, ℤ/m) → H⁰({0}, ℤ/m) is bijective. The identity
   of ℙ¹ is a map of pairs (ℙ¹, {0}) → (ℙ¹, {0, ∞}), as {0} ⊆ {0, ∞}, and induces the zero map
   ℤ/m → 0 on H¹; it is not a map of pairs in the other direction.
@@ -969,14 +936,15 @@ point and the torsion of H²(X, 𝔾_m), which §3.1 cites; Layer 3 states their
 modules and modifications. MotivesAndAlgebraicCycles §7.2 owns the Tate predicate; §5.3 concludes
 it and does not restate it.
 
-§0.2, the surjectivity of multiplication by an invertible integer on a connected commutative group
-scheme over a field, with the n-divisibility of its points over an algebraically closed field, is
-stated here for every field. It belongs with GroupSchemesOverABase Layer 4, groups over a field,
-which states the reduced subgroup and the identity component (§§4.5 and 4.6) but not this
-divisibility. Tau Ceti has the topological input, that a homomorphism with open image onto a
-connected group scheme over an algebraically closed field is surjective, and the case of the points
-of an elliptic curve over a separably closed field (`WeierstrassCurve.Affine.zsmul_surjective`), and
-not the theorem for connected commutative group schemes.
+The surjectivity of multiplication by an invertible integer on a connected commutative group scheme
+over a field, its étaleness on a smooth one, and the n-divisibility of the points over an
+algebraically closed field, which §0.1 uses, are stated by GroupSchemesOverABase §4.10, for every
+field, at the end of that roadmap's Layer 4 (groups over a field), where they rest on the reduced
+subgroup and the identity component of GroupSchemesOverABase §§4.5 and 4.6. Tau Ceti has the
+topological input, that a homomorphism with open image onto a connected group scheme over an
+algebraically closed field is surjective, and the case of the points of an elliptic curve over a
+separably closed field (`WeierstrassCurve.Affine.zsmul_surjective`), and not the theorem for
+connected commutative group schemes.
 
 The divisor statement over finite fields is also the predicate (C_ℚ) of
 DivisorClassesOnSurfacesOverFiniteFields, which is planned to identify it with
@@ -1015,8 +983,7 @@ geometric input whose role the bound of §4.4 and the exclusion statement of §4
 - `AlgebraicGeometry.Smooth`, `AlgebraicGeometry.Flat`, `AlgebraicGeometry.IsIntegral`,
   `AlgebraicGeometry.IsNoetherian`, `AlgebraicGeometry.IsClosedImmersion`, `IsRegularLocalRing`, used
   in the statements of Layers 2–5 with their Mathlib meanings.
-- `AlgebraicGeometry.IsProper`, `IsAlgClosed`: the hypotheses of 0.1;
-  `AlgebraicGeometry.Surjective`, `AlgebraicGeometry.Etale`: the conclusions of 0.2.
+- `AlgebraicGeometry.IsProper`, `IsAlgClosed`: the hypotheses of 0.1.
 
 ### From Tau Ceti
 
@@ -1049,9 +1016,6 @@ geometric input whose role the bound of §4.4 and the exclusion statement of §4
   a field with q elements and its base change, relative Frobenius over the new base
   (`TauCeti/AlgebraicGeometry/Frobenius/Iterate.lean`, `TauCeti/AlgebraicGeometry/Frobenius/FiniteField.lean`),
   for 4.1.
-- `TauCeti.GroupScheme.surjective_of_isOpen_range`: a homomorphism with open image of group schemes
-  locally of finite type over an algebraically closed field, onto a connected one, is surjective
-  (`TauCeti/AlgebraicGeometry/GroupScheme/Surjective/AlgClosed.lean`), for 0.2.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -1090,11 +1054,13 @@ geometric input whose role the bound of §4.4 and the exclusion statement of §4
 
 ### From TauCetiRoadmap.GroupSchemesOverABase
 
-- §4.5: `exists_reduced_subgroup`, the reduced subgroup of a group scheme locally of finite type
-  over a perfect field, smooth with the same underlying space, for 0.2.
 - §4.6: `exists_identityComponent_of_field`, the identity component, open, quasi-compact and
-  geometrically irreducible, with formation compatible with extension of the base field, for 0.1 and
-  0.2.
+  geometrically irreducible, with formation compatible with extension of the base field, for 0.1.
+- §4.10, the section this roadmap adds at the end of GroupSchemesOverABase Layer 4: multiplication
+  by an integer n invertible in the field is surjective on a connected commutative group scheme
+  locally of finite type, étale on a smooth commutative one, and, over an algebraically closed
+  field, the group of rational points of a connected one is n-divisible; for 0.1, applied to the
+  identity component of the Picard scheme.
 
 ### From TauCetiRoadmap.PurityForFlatCohomology
 

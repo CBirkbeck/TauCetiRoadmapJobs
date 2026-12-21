@@ -57,7 +57,8 @@ structure morphism `x`. There is an integer `m ≥ 1`, depending only on `X`, su
 numerically trivial line-bundle class `a` on `X` (degree zero on every integral closed curve) and
 every integer `n ≥ 1` invertible in `k`, the class `a ^ m` is an `n`-th power in `Pic(X)`. One may
 take `m` the order of the component group of the torsion component `Pic^τ_{X/k}` of the Picard
-scheme; the identity component has `n`-divisible group of `k`-points (README 0.2). For `X` normal,
+scheme; the identity component has `n`-divisible group of `k`-points (GroupSchemesOverABase
+§4.10, a connected commutative group scheme of finite type over `k`). For `X` normal,
 integral and projective see Kleiman, *The Picard scheme*, Remark 5.25; for the finite type of
 `Pic^τ_{X/k}`, Proposition 6.12 there. -/
 theorem exists_pow_eq_pow_of_numericallyTrivial (k : Type u) [Field k] [IsAlgClosed k]
