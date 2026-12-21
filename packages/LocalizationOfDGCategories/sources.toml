@@ -1,0 +1,20 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LocalizationOfDGCategories"
+
+[[source]]
+id = "BCL"
+authors = "Christopher Braun, Joseph Chuang, Andrey Lazarev"
+title = "Derived localisation of algebras and modules"
+year = 2015
+arxiv = "1505.01146v3"
+locator_scheme = "theorem"
+locator = "Proposition 5.14"
+url = "https://arxiv.org/abs/1505.01146v3"
+fetched_from = "https://arxiv.org/pdf/1505.01146v3"
+fetched_at = "2026-12-21T14:34:51Z"
+sha256 = "45d8a3f778e8c93db988ade136198b6a6972971dd8e2bfc9bba7ce4aa7179121"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v3"
+cited_for = ["3.4"]
