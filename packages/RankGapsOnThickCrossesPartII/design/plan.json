@@ -1084,7 +1084,7 @@
       {
        "name": "position 0 keeps u_0",
        "kind": "computation",
-       "statement": "k = 𝔽₃, C = k[ε]/(ε³), q = 3, 𝔞 = (ε), F onto constants, one weight-one symbol with ζ = ε, ι a point; w = 1⊗1⊗1⊗1 at the bag {z}, v = λ_0 w = ε⊗1⊗1⊗1 at the bag 0: λ_0 v = 0, ν_0 w = w + v but u_0^{−1} w = u_0² w = w + 2v; at q = 2 they agree"
+       "statement": "k = 𝔽₃, C = k[ε]/(ε³), q = 3, 𝔞 = (ε), F onto constants, one weight-one symbol with ζ = ε, ι a point; w = 1⊗1⊗1⊗1 at the bag {z}, v = λ_0 w = ε⊗1⊗1⊗1 at the bag 0: λ_0 v = 0, ν_0 w = w + v but u_0^{−1} w = u_0² w = w + 2v; at q = 2 they agree; q alone does not separate them: for q = 4, k = 𝔽₂, C = k[ε]/(ε²) with the same twist and symbol, λ_0 ≠ 0 but λ_0² = 0, so u_0² = 1 and ν_0 = u_0 = u_0^{−1}"
       },
       {
        "name": "bags",

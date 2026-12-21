@@ -1047,12 +1047,14 @@ Fix a stage over a finite-dimensional C and a finite set ι. Define:
 - *Nilpotence.* λ_i raises mass by at least 1, so λ_i^q = 0. The λ_i commute, and in characteristic
   p, with q a power of p, u_i^q = 1 + λ_i^q = 1. So ν_i = u_i^{−1} for i ≠ 0. With q = 2 and one
   symbol of weight 1, 𝒟 = {0, {z}}, λ_i(w)(0) = ζ_z^{(i)}·w({z}) and λ_i(w)({z}) = 0.
-- *Position 0 keeps u_0.* ν_0 = u_0 differs from u_0^{−1} once q ≥ 3. Take k = 𝔽₃,
-  C = k[ε]/(ε³), q = 3, 𝔞 = (ε), F the projection onto the constants, one twist with μ = 1, one
-  symbol z of weight 1 with ζ_z = ε, and ι a point. Let w be 1 ⊗ 1 ⊗ 1 ⊗ 1 at the bag {z} and 0 at
-  the other bags, and v = λ_0 w, which is ε ⊗ 1 ⊗ 1 ⊗ 1 at the bag 0 and 0 elsewhere. Then
-  λ_0 v = 0, so ν_0 w = w + v, while u_0^{−1} w = u_0² w = w + 2v. At q = 2 the two agree, since
-  u_0² = 1.
+- *Position 0 keeps u_0.* ν_0 = u_0 need not equal u_0^{−1}; the following q = 3 example
+  distinguishes them. Take k = 𝔽₃, C = k[ε]/(ε³), q = 3, 𝔞 = (ε), F the projection onto the
+  constants, one twist with μ = 1, one symbol z of weight 1 with ζ_z = ε, and ι a point. Let w be
+  1 ⊗ 1 ⊗ 1 ⊗ 1 at the bag {z} and 0 at the other bags, and v = λ_0 w, which is ε ⊗ 1 ⊗ 1 ⊗ 1 at
+  the bag 0 and 0 elsewhere. Then λ_0 v = 0, so ν_0 w = w + v, while u_0^{−1} w = u_0² w = w + 2v.
+  At q = 2 the two agree, since u_0² = 1. The size of q alone does not separate them: for q = 4,
+  k = 𝔽₂, C = k[ε]/(ε²), 𝔞 = (ε) and the same twist and symbol, λ_0 ≠ 0 but λ_0² = 0 since
+  ε² = 0, so u_0² = 1 and ν_0 = u_0 = u_0^{−1}.
 - *Counting bags.* For q = 3 and symbols of weights 1 and 2, the bags are ∅, {z₁}, {z₁, z₁} and
   {z₂}, with rooms 3, 2, 1 and 1.
 - *Tails.* tail(0) = U. tail(room a) ⊆ tail(1), since room(a) ≥ 1.
