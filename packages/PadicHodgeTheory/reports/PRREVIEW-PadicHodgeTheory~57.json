@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeTheory~57",
+  "head": "c0af5292ab13f081b906667b97a0dc0fa6035261",
+  "pr": 7667,
+  "folder": "PadicHodgeTheory",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "review of the change against main: 53 changed lines since 8c9484b. Checked §§4.7–4.8 in full (period conditions, Hodge–Tate cocharacter, functoriality, coefficients, restriction, image, transport formula, linear case, comparison with §4.6, infinite-degree models, descent of conjugacy classes, labelled classes and all six Checks, recomputed), the Layer 4 Dependencies sentence, the scope clause, the ReductiveGroups contract and the new reference; seeded targets 4.7 and 4.8 checked against Buzzard–Gee arXiv v3 §2.4 and Lemma 2.4.1 (v2 compared), Milne Cor. 17.84; 8 supplier citations resolved on main (ArithmeticGaloisRepresentations §1.5; ReductiveGroups Layer 1, §§3.5, 6A.4, 7.1, 7.2); 3 pinned declarations opened; automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean unchanged, elaborates with one sorry warning; 7 fingerprint units confirmed editorial; overlaps with open pull requests 4629 (second §4.7), 3027, 6712 and 7670 read. Corrections: pin Buzzard–Gee to arXiv v3; cite Milne for Z_L(T)=T instead of ReductiveGroups §7.2; disambiguate the τ-labelled classes; description misplaces the scope clause; id collision and conflicts with other open pull requests unstated.",
+  "text": "6e37373f882cc315",
+  "supplier_gaps": "add"
+ }
+}
