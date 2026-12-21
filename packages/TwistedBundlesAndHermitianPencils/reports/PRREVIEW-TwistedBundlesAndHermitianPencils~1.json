@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TwistedBundlesAndHermitianPencils~1",
+  "head": "825b153a109bd58e9c8bd2919cab9f8326e8d395",
+  "pr": 7673,
+  "folder": "TwistedBundlesAndHermitianPencils",
+  "date": "2026-12-21",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "R01 (P2, re-raised F01): filed section 6 (classes carried by cochain gerbes, the bridge, the relative-gerbe addition) is not carried; the settled reason fails because RankGapsOnThickCrosses is now in the merge order ahead of this roadmap. C01-C02 concern the PR description. Layers 0-5, the supplier additions GroupSchemesOverABase 4.10 and SchemeAndStackFoundations 2.26, the Lean files and all sampled locators verified.",
+  "text": "70bec7b8489b2058",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Filed §6 is not carried, and the reason it was settled no longer holds",
+    "where": "RankGapsOnThickCrosses must reach the content repository before Layer 6 can cite it",
+    "raised": "PRREVIEW-TwistedBundlesAndHermitianPencils~1"
+   }
+  ]
+ }
+}
