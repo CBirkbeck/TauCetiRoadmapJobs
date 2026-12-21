@@ -3,7 +3,8 @@
 **Summary.** This roadmap is the library's home for Boolean circuits and for the arithmetic of
 fixed-width binary words with explicit gate counts. A circuit over a basis Ω of Boolean functions
 has gates in a fixed order, each applying a function of Ω to inputs, constants and earlier gates,
-and several outputs; its size is the number of gates and its depth the longest chain of gates.
+and several outputs; its size is the number of gates and its depth the longest chain of gates
+ending at an output.
 The roadmap develops the least size C_Ω(f) and the least depth D_Ω(f) of a function, derivations
 from signals on an arbitrary set, composition, subfunctions and change of basis, the gate
 equations of a circuit with their clauses, codes of integers on words, circuits for the
@@ -20,12 +21,12 @@ The headline theorems are these.
   most e, then C_Ω′(f) ≤ c·C_Ω(f) and D_Ω′(f) ≤ e·D_Ω(f) for every f with a circuit over Ω (2.3).
 - *Gate equations.* The gate equations of a circuit have exactly one solution for each input
   (3.1); they are a formula in conjunctive normal form whose models are the solutions (3.3); and for
-  one output, a row of inputs and gate arguments is accepted exactly when it agrees with an
-  accepted row in every pair of columns (3.5).
-- *Arithmetic.* Over B₂, n-bit addition has a circuit with at most 5n − 3 gates and depth at most
-  2n − 1 (5.1), comparison one with at most 4n − 3 gates (5.3), multiplication of two n-bit words
-  one with at most 6n² − 8n + 3 gates (6.1), and division with remainder by a nonzero divisor one
-  with at most 8n² + 3n gates (6.2).
+  a circuit with one output and at least one input or gate, a row of inputs and gate arguments is
+  accepted exactly when it agrees with an accepted row in every pair of columns (3.5).
+- *Arithmetic.* For n ≥ 1, over B₂, n-bit addition has a circuit with at most 5n − 3 gates and
+  depth at most 2n − 1 (5.1), comparison one with at most 4n − 3 gates (5.3), multiplication of
+  two n-bit words one with at most 6n² − 8n + 3 gates (6.1), and division with remainder by a
+  nonzero divisor one with at most 8n² + 3n gates (6.2).
 - *Networks and sorting.* A comparator network that sorts `Bool` becomes a circuit sorting words
   under any linear order whose test has a circuit, with size and depth bounded by the network's
   length and depth (8.2). The bitonic merge sorts every cyclic rotation of a
@@ -73,9 +74,11 @@ Layer 10 treats batched lookup, totals per key and memory traces.
   toInt x = num(x) − 2^w·x_(w−1). Words and `BitVec w` are identified by 4.1.
 - **Sources.** Savage's book is cited by numbered statement and printed page, Batcher's paper by
   printed page. The Lean development OAI26lib is cited by file, below
-  lean/OAI/NumberTheory/Transcendence, and declaration, in plain type; it is machine-written and
-  unrefereed and locates the form of a statement, never a route. "Proved here" means that no source
-  states the statement or the count.
+  lean/OAI/NumberTheory/Transcendence or, for a path beginning HeckeWeil, below
+  lean/OAI/NumberTheory, and by declaration, in plain type; it is machine-written and unrefereed
+  and locates the form of a statement, never a route. "Proved here" means that no published source
+  states the statement or the count; where OAI26lib is cited beside it, that development has a form
+  of the statement.
 
 ## Layer 1: circuits over a basis
 
@@ -100,8 +103,11 @@ the least size and the least depth of a circuit over Ω computing f, as elements
 ⊤ when no circuit exists; a circuit of least size and one of least depth may differ. A circuit over
 a basis of arities at most r has fan-in at most r. (Savage, Definitions 2.2.1–2.2.3, pp. 38–40:
 straight-line programs, their circuits, the functions computed, size and depth. There, steps read
-inputs or apply an operation; here constants are sources as well and cost nothing. OAI26lib:
-Tensor/Diagonal/DSL.lean, Makes, whose steps have arity at most max(4, w) and take constants free.)
+inputs or apply an operation; here constants are sources as well and cost nothing. Savage's depth
+counts the gates on the longest path through the whole circuit, which exceeds the depth here only
+when some gate is used by no output; deleting such gates makes the two agree, so both notions of
+depth give the same D_Ω(f). OAI26lib: Tensor/Diagonal/DSL.lean, Makes, whose steps have arity at
+most max(4, w) and take constants free.)
 
 - The depth of a circuit is at most its size.
 - C_Ω(f) = 0 if and only if D_Ω(f) = 0, if and only if every output of f is constant or equal to a
@@ -308,7 +314,7 @@ p. 77, gives the asymptotic form over the standard basis: for 0 < ε < 1 and n b
 threshold, all but a fraction 2^(−(ε/2)·2^n) of the functions have size at least (1 − ε)·2^n/n
 less a lower-order term.)
 
-*Needs:* §§2.1 and 2.4.
+*Needs:* §2.4.
 
 **Checks.**
 
@@ -325,7 +331,7 @@ the standard basis (2.3); the counting bound at n = 5, 6, 7 (2.5).
 ### Dependencies
 
 2.1 needs 1.1 and 1.4. 2.2 needs 1.1 and 1.4. 2.3 needs 1.2, 1.3 and 2.1. 2.4 needs 1.1. 2.5 needs
-2.1 and 2.4.
+2.4.
 
 ## Layer 3: gate equations
 
@@ -366,7 +372,7 @@ For a gate G_k of arity m and each a ∈ {0,1}^m, the clause "some argument j ha
 from a_j, or v_k = ω_k(a)" holds exactly when the equation of G_k holds at the pattern a; an
 argument that is a constant drops out of the clause, and the clause is omitted when the constant
 differs from a_j. The clauses of all gates form a formula in conjunctive normal form over the
-variables x_1, …, x_n, v_1, …, v_s, in the sense of PropositionalSatisfiability §1.1 (Tau Ceti
+variables x_0, …, x_(n−1), v_1, …, v_s, in the sense of PropositionalSatisfiability §1.1 (Tau Ceti
 `TauCeti.Propositional.CNF`):
 
 - it has at most 2^r·s clauses, each with at most r + 1 literals; over B₂, at most four clauses of
@@ -695,8 +701,8 @@ for d ≠ 0 is `BitVec.udiv_eq_divRec` and `BitVec.umod_eq_divRec`. The second c
 
 ### 6.3 Low bits of a product
 
-The w low bits of the product of two words of length w are the `BitVec` product, which has a
-circuit with at most 6w² − 8w + 3 gates (6.1, deleting outputs). Its toInt is toInt x·toInt y
+For w ≥ 1, the w low bits of the product of two words of length w are the `BitVec` product, which
+has a circuit with at most 6w² − 8w + 3 gates (6.1, deleting outputs). Its toInt is toInt x·toInt y
 whenever that product lies in [−2^(w−1), 2^(w−1)) (`BitVec.toInt_mul`). (Proved here.)
 
 *Needs:* §§1.2, 4.2 and 6.1; Lean core `BitVec.toInt_mul`.
@@ -736,8 +742,8 @@ has a circuit with at most 3w(2^n − 1) gates and depth at most 2n: a tree of s
 An *encoding* of a set Y on w bits is an injective e : Y → {0,1}^w, and its *validity test* is the
 indicator of e(Y) on {0,1}^w.
 
-- For N ≤ 2^w, the test [num u < N] of the numeral encoding of {0, …, N − 1} has a circuit with at
-  most w gates, with at most w − 1 when w = ⌈log₂ N⌉ and N < 2^w, and with none when N = 2^w.
+- For 1 ≤ N ≤ 2^w, the test [num u < N] of the numeral encoding of {0, …, N − 1} has a circuit with
+  at most w gates, with at most w − 1 when w = ⌈log₂ N⌉ and N < 2^w, and with none when N = 2^w.
 - The offset code of 4.3 has the test [num u < 2m + 1], with at most w − 1 gates for m ≥ 1.
 - The two's-complement encoding of {z : |z| ≤ 2^n} on n + 2 bits (4.2) has a test with at most
   n + 3 gates for n ≥ 1 and one gate for n = 0.
@@ -752,6 +758,9 @@ Fast, a presentation whose validity test is cheap.)
 - For N = 5 and w = 3, [num u < 5] is ¬u₂ ∨ (¬u₁ ∧ ¬u₀), two gates.
 - For n = 0 the valid words of length 2 are those with toInt −1, 0, 1, and the test rejects only
   (0, 1), of toInt −2: the single gate ¬(u₁ ∧ ¬u₀).
+- For N = 0, w = ⌈log₂ 0⌉ = 0 and N < 2^w, so the second clause would allow w − 1 = −1 gates: the
+  hypothesis N ≥ 1 is needed. For N = 3 and w = 2 it allows one gate, and [num u < 3] is
+  ¬(u₁ ∧ u₀).
 
 ### 7.3 Products, options and disjoint unions
 
@@ -765,7 +774,9 @@ Let e and e′ encode Y and Y′ on w and w′ bits with tests of c and c′ gat
   with zeros, has a test with at most c + c′ + w + w′ + 7 gates.
 
 (Proved here; OAI26lib: Tensor/Diagonal/DSL.lean, the constructions Codec.prod, Codec.option and
-Codec.sum.)
+Codec.sum, of which the last two code the same sets otherwise: Codec.option has flag 1 on the
+elements of Y and 0 at ⊥, and Codec.sum restricts the product of the two option codes, on
+2 + w + w′ bits. The three bounds above hold for these codes as well.)
 
 *Needs:* §§1.3 and 1.4.
 
@@ -775,11 +786,14 @@ Codec.sum.)
   the two's-complement word of 2^b·x on W bits. Every word is a valid code, the order has a circuit
   with at most 4W − 3 gates (5.5), and the sum modulo 2^W has one with at most 5W − 6 gates for
   W ≥ 2; it is the sum of the numbers whenever that lies in the range.
-- *Rationals.* The rationals p/r in lowest terms with |p| < 2^a and 1 ≤ r < 2^b are coded by the
-  two's-complement word of p on a + 1 bits and the word of r on b bits. The code is injective
-  (`Rat.div_int_inj`), and the order p/r < p′/r′, which is p·r′ < p′·r, has a circuit with at most
-  2(W·b + (b − 1)(5W − 3)) + 4W − 3 gates, where W = a + b + 1: two products of 6.1, of which W low
-  bits are kept, and a signed comparison of 5.5.
+- *Rationals.* For a ≥ 0 and b ≥ 1, the rationals p/r in lowest terms with |p| < 2^a and
+  1 ≤ r < 2^b are coded by the two's-complement word of p on a + 1 bits and the word of r on b bits.
+  The code is injective (`Rat.div_int_inj`), and the order p/r < p′/r′, which is p·r′ < p′·r, has a
+  circuit with at most 2(W·b + (b − 1)(5W − 3)) + 4W − 3 gates, where W = a + b + 1: the products
+  p·r′ and p′·r by 6.1, each of a numerator's word repeated in its top bit to W bits by a
+  denominator's word (lengths W and b), of which the W low bits are kept, and a signed comparison of
+  5.5. Since |p·r′| and |p′·r| are below 2^(W−1), those W bits are the two's-complement words of the
+  two products.
 
 (Proved here.)
 
@@ -790,6 +804,8 @@ Codec.sum.)
 - For a = b = 1, W = 3 and all eight words are valid, coding −2, −3/2, …, 3/2.
 - The pairs (1, 2) and (2, 4) give the same rational; only (1, 2) is in lowest terms, which is what
   makes the code injective.
+- For b = 0 no rational has 1 ≤ r < 1, and the bound for the order would read −6a − 3, below
+  zero: the hypothesis b ≥ 1 is needed, as it is for the length of the second factor in 6.1.
 
 ### Examples
 
@@ -809,8 +825,8 @@ Throughout, ≺ is a linear order on a set Y ⊆ {0,1}^w of codes, and its stric
 ### 8.1 Compare–exchange
 
 The map (u, v) ↦ (min(u, v), max(u, v)) for ≺ has a circuit over B₂ that computes it on Y × Y with
-at most k + 4w gates and depth at most max(e, 1) + 2. For the numeral order on all of {0,1}^w
-(5.3) this is 8w − 3 gates and depth 2w + 1. (Proved here.)
+at most k + 4w gates and depth at most max(e, 1) + 2. For w ≥ 1 and the numeral order on all of
+{0,1}^w (5.3) this is at most 8w − 3 gates and depth at most 2w + 1. (Proved here.)
 
 Route: with a = [v ≺ u], each bit is u_i ⊕ (a ∧ (u_i ⊕ v_i)) for the minimum and
 v_i ⊕ (a ∧ (u_i ⊕ v_i)) for the maximum.
@@ -849,9 +865,8 @@ comparators (i, i + 2^j) for the i < 2^h whose bit j is 0. It is standard, has h
 comparators and depth h, and it sorts every input over a linear order that is a cyclic rotation of
 a nondecreasing-then-nonincreasing sequence. In the comparator of stage j, the partner of i is the
 index i with bit j complemented. (Batcher, p. 309: a sequence is bitonic if it joins an ascending
-and a descending sequence, and stays bitonic when split anywhere and the two parts interchanged; the
-bitonic sorter has p·2^(p−1) elements in p levels. OAI26lib: Shared/Batcher.lean, merge, pulse and
-sort_bits.)
+and a descending sequence, and remains so under every cyclic rotation; the bitonic sorter has
+p·2^(p−1) elements in p levels. OAI26lib: Shared/Batcher.lean, merge, pulse and sort_bits.)
 
 Route: the class of rotations of nondecreasing-then-nonincreasing inputs is closed under monotone
 maps, so by `TauCeti.ComparatorNetwork.apply_comp_of_monotone` and the threshold maps of
@@ -859,7 +874,7 @@ ComparisonSortingAndSelection §4.2 it suffices to sort inputs of zeros and ones
 cyclic interval. Stage h − 1 sends such an input to two halves, each again of this form, one of
 them constant, with every value of the first half at most every value of the second; induct on h.
 
-*Needs:* §8.2; ComparisonSortingAndSelection §§4.1 and 4.2; Tau Ceti
+*Needs:* ComparisonSortingAndSelection §§4.1 and 4.2; Tau Ceti
 `TauCeti.ComparatorNetwork.apply_comp_of_monotone`, `TauCeti.ComparatorNetwork.depth`.
 
 **Checks.**
@@ -926,8 +941,8 @@ and its partner coordinates (8.4); Batcher's counts at 1024 inputs (8.5).
 
 ### Dependencies
 
-8.1 needs 1.3, 1.4 and 5.3. 8.2 needs 1.3, 1.4 and 8.1. 8.3 needs 8.2. 8.4 needs 8.3. 8.5 needs 8.2
-and 8.4.
+8.1 needs 1.3, 1.4 and 5.3. 8.2 needs 1.3, 1.4 and 8.1. 8.3 needs only
+ComparisonSortingAndSelection §§4.1 and 4.2. 8.4 needs 8.3. 8.5 needs 8.2 and 8.4.
 
 ## Layer 9: stable sorting
 
@@ -941,14 +956,17 @@ of a fixed network on 2^h wires that sorts `Bool`.
 
 Pad to 2^h records r_i = (0, κ_i, i, δ_i) for i < N and r_i = (1, y₀, i, 0) for N ≤ i < 2^h, with
 y₀ a fixed element of Y, and order records by flag, then key, then position. Every network on 2^h
-wires that sorts `Bool` puts (0, κ_(σ(i)), σ(i), δ_(σ(i))) at each position i < N. (Proved here.)
+wires that sorts `Bool` puts (0, κ_(σ(i)), σ(i), δ_(σ(i))) at each position i < N. (Proved here;
+OAI26lib: HeckeWeil/Flats/Sort/Reorder.lean, packet, key and route_data, a form of the statement for
+the bitonic network of that development, padded with copies of a record.)
 
-Route: the records are distinct, so their sorted arrangement is unique; the first N are the real
-ones, in the order of (key, position), and that order is `Tuple.sort` κ by `Tuple.eq_sort_iff` and
-`Tuple.isStable_sort`.
+Route: by the zero–one principle the network sorts the records for their order. The records are
+distinct, so their sorted arrangement is unique; the first N are the real ones, in the order of
+(key, position), and that order is `Tuple.sort` κ by `Tuple.eq_sort_iff` and `Tuple.isStable_sort`.
 
-*Needs:* §8.2; Mathlib `Tuple.sort`, `Tuple.monotone_sort`, `Tuple.eq_sort_iff`,
-`Tuple.isStable_sort`, `IsStable`; Tau Ceti `TauCeti.ComparatorNetwork.sorts_of_sorts_bool`.
+*Needs:* ComparisonSortingAndSelection §§4.1 and 4.2; Mathlib `Tuple.sort`, `Tuple.monotone_sort`,
+`Tuple.eq_sort_iff`, `Tuple.isStable_sort`, `IsStable`; Tau Ceti
+`TauCeti.ComparatorNetwork.sorts_of_sorts_bool`.
 
 **Checks.**
 
@@ -959,7 +977,9 @@ ones, in the order of (key, position), and that order is `Tuple.sort` κ by `Tup
 
 The map (κ, δ) ↦ (κ_(σ(i)), δ_(σ(i)), σ(i))_(i<N), with σ(i) written on h bits, has a circuit over
 B₂ that computes it on the inputs with every κ_i ∈ Y, with at most
-S·(k + 2w_k + 4h + 2 + 4(L + w_d)) gates, where L = 1 + w_k + h. (Proved here.)
+S·(k + 2w_k + 4h + 2 + 4(L + w_d)) gates, where L = 1 + w_k + h. (Proved here; OAI26lib:
+HeckeWeil/Flats/Sort/Reorder.lean, Gates.reorder_wire, a gate bound of another form for the sorted
+data.)
 
 Route: 9.1 with 8.2 on records of L + w_d bits; the test of the record order costs
 k + 2w_k + 4h + 2 gates, from the key test, an equality of keys (5.4), a comparison of positions
@@ -986,7 +1006,8 @@ A stable order and an unstable one (9.1); the numeral instance on four records (
 
 ### Dependencies
 
-9.1 needs 8.2. 9.2 needs 5.3, 5.4, 8.2 and 9.1. 9.3 needs 8.1, 8.4 and 9.2.
+9.1 needs only ComparisonSortingAndSelection §§4.1 and 4.2 and the libraries. 9.2 needs 5.3, 5.4,
+8.2 and 9.1. 9.3 needs 8.1, 8.4 and 9.2.
 
 ## Layer 10: batched lookup, totals per key and memory traces
 
@@ -1000,7 +1021,8 @@ each equal to some α_j. The map from the table (α_j, d(α_j))_(j<M) and the qu
 (d(q_i))_(i<Q) has a circuit over B₂ that computes it on such inputs with at most
 Z₁ + Z₂ + 3w(M + Q) gates, where, with h = ⌈log₂(M + Q)⌉ and S the comparator count of a
 network on 2^h wires that sorts `Bool`, Z₁ = S·(8(w_a + h + 2) + 4w − 3) and
-Z₂ = S·(8(2h + 1) + 4w − 3). (Proved here.)
+Z₂ = S·(8(2h + 1) + 4w − 3). (Proved here; OAI26lib: HeckeWeil/Flats/Sort/Batch.lean, fill, deliver
+and deliver_batch, a form of the statement, and Gates.batch_wire, a gate bound of another form.)
 
 Route: a stable sort by address and a tag (0 for the table, 1 for the queries) (9.3), a forward
 fill of w selectors per record that takes the value of the previous record at each query, and a
@@ -1053,7 +1075,9 @@ some α_j, and key the record t by its address and its tag (0 for a write, 1 for
 permutation π of the M + Q records passes the *order test* if consecutive records along π increase
 in (address, tag, position), and the *value test* if each read along π has the value of the record
 just before it. Both tests pass if and only if π = `Tuple.sort` of the keys and v_i = d(q_i) for
-every i. (Proved here.)
+every i. (Proved here; OAI26lib: HeckeWeil/Flats/Deploy/LoadTag.lean, ordered_iff and verify_iff, a
+form of the statement without the tag, in which the value test asks equal values at equal
+addresses.)
 
 *Needs:* Mathlib `Tuple.sort`, `Tuple.eq_sort_iff`, `IsStable`.
 
@@ -1068,19 +1092,23 @@ libraries.
 
 ## Downstream consumers
 
-- NoPatchRuleByDiagonalization, Part I: derivability with width w and cost k is 1.5 over
-  B_max(4,w), and its presentations are the encodings of 7.2–7.4.
+The roadmaps of the first six entries are planned; each entry says what it is to take from this
+one, and nothing is stated here about their contents.
+
+- NoPatchRuleByDiagonalization, Part I: derivations (1.5) over B_max(4,w), and the encodings of
+  7.2–7.4.
 - NoPatchRuleByDiagonalizationPartIV: derivations, composition, gate equations, codes, linear and
   quadratic arithmetic, lookup and encodings (Layers 1 and 3–7), and the pairwise form 3.5.
 - NoPatchRuleByDiagonalizationPartV: cell-by-cell checking (3.4), two's complement (4.2), the
   bitonic networks (8.3, 8.4), stable sorting (Layer 9) and Layer 10.
 - ArithmeticTensorProductFormulaPartIV: Layers 1, 2 and 4–10, including the merge on cyclic
   rotations (8.3), the mirror form and the partner coordinates (8.4).
-  ArithmeticTensorProductFormulaPartVIII: Layers 1 and 2.
-- LocalCertificationOfGraphProperties: the unique solution 3.1, as an instance of its triangular
-  systems over a well-founded relation.
-- Later: the inline derivability of ArithmeticTensorPricesPartII §8.1, the circuits of
-  NEXPNotSubsetPPoly, and circuit satisfiability through 3.3 and 3.4.
+- ArithmeticTensorProductFormulaPartVIII: Layers 1 and 2.
+- LocalCertificationOfGraphProperties: the unique solution 3.1.
+- Roadmaps that meet these objects without citing this one: ArithmeticTensorPricesPartII, whose
+  derivability with width w and cost k (§8.1) is 1.5 over B_max(4,w), and NEXPNotSubsetPPoly, whose
+  Boolean circuits (Layer 1) fix no basis, both compared under Scope and ownership below; and
+  treatments of circuit satisfiability, through 3.3 and 3.4.
 
 ## Scope and ownership
 
@@ -1106,11 +1134,14 @@ It leaves:
 
 Comparisons, stated in prose and not imported:
 
-- a one-output circuit over B₂, with constants and inputs as sources and size the number of gates,
-  is the circuit that NEXPNotSubsetPPoly plans, with the same value and size;
-- the derivability with width w and cost k of ArithmeticTensorPricesPartII §8.1 and of
-  NoPatchRuleByDiagonalization, Part I, is 1.5 over B_max(4,w); the bridge belongs to the roadmap
-  that uses both;
+- the Boolean circuits of NEXPNotSubsetPPoly (Layer 1) are finite and acyclic, with one designated
+  output and size the number of gates, and that roadmap fixes no basis; a circuit of 1.1 with one
+  output, over a basis containing negation, satisfies the Checks on circuits of that layer (the
+  identity needs no gate, negation needs one, constants are available on zero inputs, gates may be
+  shared, and a gate reads only earlier gates);
+- the derivability with width w and cost k of ArithmeticTensorPricesPartII §8.1, in which a step
+  adds a Boolean function of at most max(4, w) bits at hand and constants are free, is 1.5 over
+  B_max(4,w); the bridge belongs to the roadmap that uses both;
 - the and-inverter graphs of Lean core (`Std.Sat.AIG`) are circuits over B₂ whose gates are
   conjunctions of two possibly negated arguments, and `Std.Sat.AIG.toCNF_equisat` is the
   equisatisfiability that 3.3 sharpens to equality of models.
@@ -1133,7 +1164,7 @@ Boolean functions (BooleanFunctionAnalysis); arithmetic circuits over semirings
 - `Nat.clog`, `Nat.clog_le_iff_le_pow`, `Nat.le_pow_clog` (3.4, 4.3, 5.4).
 - `Rat.div_int_inj` (7.4), `Fintype.card_fun` (2.4), `Equiv.sum_comp` (3.2), `Finset.sum` (10.2),
   `ENat` (1.1).
-- Lean core, through Mathlib, toolchain v4.37.0-rc1:
+- Lean core, through Mathlib, at the toolchain of the pin:
   - `BitVec.toNat_ofFin`, `BitVec.getLsbD_ofFin`, `BitVec.testBit_toNat` (4.1);
   - `BitVec.toInt_eq_toNat_cond`, `BitVec.le_toInt`, `BitVec.toInt_lt`, `BitVec.toInt_inj`,
     `BitVec.toInt_signExtend`, `BitVec.toInt_ofInt_eq_self` (4.2);
@@ -1187,4 +1218,6 @@ Boolean functions (BooleanFunctionAnalysis); arithmetic circuits over semirings
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository
   `openai/math`, folder lean/OAI (Lean 4 with Mathlib); machine-written, unrefereed, consulted as
   text. Cited by file below lean/OAI/NumberTheory/Transcendence and declaration:
-  Tensor/Diagonal/DSL.lean, Tensor/Diagonal/DSLLift.lean, Shared/Batcher.lean.
+  Tensor/Diagonal/DSL.lean, Tensor/Diagonal/DSLLift.lean, Shared/Batcher.lean; and below
+  lean/OAI/NumberTheory: HeckeWeil/Flats/Sort/Reorder.lean, HeckeWeil/Flats/Sort/Batch.lean,
+  HeckeWeil/Flats/Deploy/LoadTag.lean.
