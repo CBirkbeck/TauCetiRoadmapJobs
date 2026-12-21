@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TimeHarmonicScattering~4",
+  "head": "4279a1f0e74c0969e72fc2377a89a00ef20e233f",
+  "pr": 7134,
+  "folder": "TimeHarmonicScattering",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 1 changed lines since 78f175a: the added metadata line core = true (correct for math.AP analysis, equal to main); the fingerprint record's editorial kind for section 1.2 confirmed by reading both versions; the sentence after 1.2 recomputed on u = sin(kr)/r; 3 supplier citations of 1.2 resolved on main; previous review had no finding, its two small corrections (untouched text) carried; all automatic checks passed, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with 102 sorry warnings only; pull request text agrees with the head.",
+  "text": "af3ead6fb4bd8c5d",
+  "supplier_gaps": "add"
+ }
+}
