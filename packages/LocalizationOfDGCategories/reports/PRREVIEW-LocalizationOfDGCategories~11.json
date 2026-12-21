@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LocalizationOfDGCategories~11",
+  "head": "573e65cf04e82741af07367b3cbbc18bec855afe",
+  "pr": 3788,
+  "folder": "LocalizationOfDGCategories",
+  "date": "2026-12-21",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full read-only review: 15 seeded source sections, whole-roadmap adversarial pass (51 rows), prior-finding accounting, current supplier and overlap checks, source-independence comparison, headline and downstream interfaces. All automatic checks passed; independent dependency and section checks passed; Lean elaborated with nine sorry warnings. Thirteen elaborated signatures inspected and nine one-tactic probes did not close. Six unavailable references, one paywalled source and edition limitations recorded; no automatic failures set aside.",
+  "text": "799b4a11b0fdfc2d"
+ }
+}
