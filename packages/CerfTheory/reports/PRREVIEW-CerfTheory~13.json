@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CerfTheory~13",
+  "head": "37ef4e8da1f463fd98478fed7a2c26b6e4a48515",
+  "pr": 7149,
+  "folder": "CerfTheory",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 20 changed lines since 4c34310: the three small corrections of the previous review are repaired (the Needs line of 6.3, the route's pointer for case (H1), the consumer gloss); the three library declarations named were opened at the pins; Proposition III.3.1 and III.3.3 of Asterisque 12 read at their locators; the four GeometricTopology citations resolved on main and the consumer's citations at this head; the title and description read at the live head against the diff from the merge base, nothing contradicted; dependency check 0 problems, section check 0 findings, all automatic checks passed, Suggested.lean elaborates with sorry warnings only; one small correction: the fingerprint change of the opening unit is unclassified; no sampled target lies in changed text",
+  "text": "92eef8f1b7f78733",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "37ef4e8da1f463fd98478fed7a2c26b6e4a48515",
+   "head": "37ef4e8da1f463fd98478fed7a2c26b6e4a48515",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the pull request needs the record file `goals/fingerprint-changes/CerfTheory-2a5f903e.toml` (the name the check suggests at this head).",
+    "where": "goals/fingerprint-changes/CerfTheory-2a5f903e.toml classifying CerfTheory.S as editorial",
+    "raised": "PRREVIEW-CerfTheory~13"
+   }
+  ]
+ }
+}
