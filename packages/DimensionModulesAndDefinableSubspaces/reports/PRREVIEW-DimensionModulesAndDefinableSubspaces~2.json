@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-DimensionModulesAndDefinableSubspaces~2",
+  "head": "e84eda9d042a93ef1afcdfb26c91230621631021",
+  "pr": 7645,
+  "folder": "DimensionModulesAndDefinableSubspaces",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at step 0, the scope check, made afresh at the same head as round 1. Field: math.RA, passes. Published mathematics fails: headlines 2.4, 4.3, 6.2, 8.5 and the central notions rest only on LSABC26 (lsernau/abc-lean at 6b1a33c; Premodule.lean, Points.lean, Continuity.lean, Defs.lean and Definable.lean opened, with points_injective, exists_cover_sub_mem, relVal_le_sum, RankModule and PPFormula present) or are marked as the roadmap's own. Decision 1 weighed: 816 cached files of the alpoge-anon-claude release at 91ea0fd searched by name and by object (element-free calculus, covers and chains, module of points, rank module, positive primitive formulas); they hold submodule, measured and finite-mass systems in an ambient module only, and the README cites that release nowhere; the cache is not the whole release. Li21 venue verified on its arXiv record (J. Lond. Math. Soc. (2) 103 (2021) 222-249); it serves one Check. No cited author matches CBirkbeck. The worker's automatic checks all passed; none was rerun because the review stopped at step 0.",
+  "text": "daec3a2aa604643f",
+  "supplier_gaps": "add"
+ }
+}
