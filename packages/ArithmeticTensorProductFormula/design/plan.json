@@ -170,8 +170,11 @@
      "id": "1.4",
      "kind": "theorem",
      "name": "TauCeti.ArithmeticTensor.width_site",
-     "statement": "(b) On Site = ℝ × ℝ²: w(cloud_r(S)) = |r|·w(S); w({hub(J)} ∪ cloud_r(S)) − J → |r|·w(S)/2 for nonempty S; if ‖x‖ ≤ R on finite S then w(S) ≤ 4R and w(S ∪ {y}) ≤ ‖y‖ + 4R.",
-     "hypotheses": [],
+     "statement": "(b) On Site = ℝ × ℝ²: w(cloud_r(S)) = |r|·w(S); w({hub(J)} ∪ cloud_r(S)) − J → |r|·w(S)/2 for nonempty S; if R ≥ 0 and ‖x‖ ≤ R on finite S then w(S) ≤ 4R and w(S ∪ {y}) ≤ ‖y‖ + 4R for every y ∈ Site.",
+     "hypotheses": [
+      "S nonempty (for the hub limit)",
+      "R ≥ 0 (for the ball bounds)"
+     ],
      "locator": {
       "source": "OAI26lib",
       "where": "HeckeWeil/T/WidthAPI.lean, WidthAPI (width_cloud, width_hub, width_ball, width_insert_ball); instance HeckeWeil/T/Width/Hub.lean"
@@ -195,12 +198,12 @@
       {
        "name": "width_le_four_mul",
        "role": "theorem",
-       "statement": "‖x‖ ≤ R on S → w(S) ≤ 4R"
+       "statement": "R ≥ 0 and ‖x‖ ≤ R on S → w(S) ≤ 4R"
       },
       {
        "name": "width_insert_le",
        "role": "theorem",
-       "statement": "‖x‖ ≤ R on S → w(S ∪ {y}) ≤ ‖y‖ + 4R"
+       "statement": "R ≥ 0 and ‖x‖ ≤ R on S → w(S ∪ {y}) ≤ ‖y‖ + 4R"
       }
      ],
      "tests": [
@@ -213,6 +216,11 @@
        "name": "optimal constant",
        "kind": "witness",
        "statement": "w of finite nets of the sphere of radius R tends to V₁(ball) = 4R; the library's constant is 10"
+      },
+      {
+       "name": "nonnegative radius",
+       "kind": "non-example",
+       "statement": "S = ∅, R = −1, y = 0: the hypothesis on S is vacuous, but w(∅) = 0 > −4 and w({0}) = 0 > ‖0‖ − 4; at R = 0 both bounds read 0 ≤ 0"
       }
      ]
     }
@@ -1480,10 +1488,11 @@
      "id": "8.2",
      "kind": "theorem",
      "name": "TauCeti.ArithmeticTensor.Price.fee_partition",
-     "statement": "(3) For a label seen at 0 and weights q: M ≤ fee(g, J, φ_J) + 10·u₀·ln|I| for J > 0, and fee ≤ M + 10·u₀·ln|I| + ε for large J.",
+     "statement": "(3) For g confined to s₀, a label l : R → I seen at 0 on the support with g full on each class, and q : I → ℝ with q(l(x)) > 0 for every row x and Σ_x q(l(x)) = 1: M ≤ fee(g, J, φ_J) + 10·u₀·ln|I| for J > 0, and fee ≤ M + 10·u₀·ln|I| + ε for large J.",
      "hypotheses": [
       "C full",
-      "g full on each class"
+      "g full on each class",
+      "q(l(x)) > 0 for every row x and Σ_(x∈R) q(l(x)) = 1"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -1599,7 +1608,7 @@
      "id": "9.3",
      "kind": "theorem",
      "name": "TauCeti.ArithmeticTensor.boseDensity_nonneg",
-     "statement": "(a) 0 ≤ σ_q ≤ β*, σ_0(s, ·) antitone on (0, ∞) (σ_0(s, 0) = 0 outside that domain), continuity on (0, ∞), β_q ≥ 0, measurability; (b) scaling; (c) splitting B_q + F_(0,q) = B_0; (d) integrability of 1 + ‖x‖ and of PL functions.",
+     "statement": "(a) 0 ≤ σ_q ≤ β*, σ_0(s, ·) antitone on (0, ∞) (σ_0(s, 0) = 0 outside that domain), continuity on (0, ∞), β_q ≥ 0, measurability; (b) scaling; (c) splitting B_q + F_(0,q) = B_0; (d) integrability of 1 + ‖x‖ for B_q on {‖x‖ ≥ r} (r > 0) and on Site (q ≥ 1), and of f ∈ PL vanishing near 0, or of every f ∈ PL when q ≥ 1.",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
@@ -1617,7 +1626,7 @@
       {
        "name": "integrable_PL_boseMeasure",
        "role": "theorem",
-       "statement": "integrability"
+       "statement": "f ∈ PL is B_q-integrable if f vanishes near 0 or q ≥ 1"
       }
      ],
      "tests": [
@@ -1642,8 +1651,11 @@
      "id": "9.4",
      "kind": "theorem",
      "name": "TauCeti.ArithmeticTensor.lens_mass",
-     "statement": "(e) In scope: lens and spectrum finite, lens mass τ^(−2) (s = 0) or s²·v_q(sτ), spectrum without atoms, squares of PL integrable; spectrum density 1/(2(x² + τ²)^(3/2)) at q = s = 0.",
-     "hypotheses": [],
+     "statement": "(e) In scope: lens and spectrum finite, lens mass τ^(−2) (s = 0) or s²·v_q(sτ), spectrum without atoms, squares of PL functions integrable, of bounded ones when s = 0; spectrum density 1/(2(x² + τ²)^(3/2)) at q = s = 0.",
+     "hypotheses": [
+      "(q, s, τ) in scope",
+      "f bounded when s = 0 (for the integrability of f²)"
+     ],
      "locator": {
       "source": "OAI26lib",
       "where": "HeckeWeil/Prism/KernelAPI.lean, KernelAPI (lens_finite, spectrum_finite, spectrum_integrable, spectrum_star, spectrum_shift, lens_mass)"
@@ -1664,6 +1676,11 @@
        "name": "q = 0, s = 1",
        "kind": "example",
        "statement": "lens mass v_0(1) = 1/(4 sinh²(1/2)) ≈ 0.920674"
+      },
+      {
+       "name": "boundedness at s = 0",
+       "kind": "non-example",
+       "statement": "q = s = 0, τ = 1, f(x) = x: ∫_(−M)^M f² d(spectrum) = asinh M − M/√(1 + M²) ≈ 0.174267, 2.003186, 4.298392 at M = 1, 10, 100, unbounded; f = 1 gives mass 1"
       }
      ]
     },
@@ -1754,7 +1771,7 @@
       {
        "name": "Feature.mux",
        "role": "definition",
-       "statement": "multiplexed sum"
+       "statement": "multiplexed sum F ⊕_t G tagged at a finite t ⊆ Site: the points of supp F ∪ supp G ∪ {0} ∪ t see the side"
       }
      ],
      "tests": [
@@ -1797,7 +1814,7 @@
      "id": "10.3",
      "kind": "theorem",
      "name": "TauCeti.ArithmeticTensor.Feature.price_rules",
-     "statement": "(1) finite features, zero values, pure, shifts, products, atoms; (2) matching, routes, faces, cuts; (3) P̂(F) ≤ sup_i P̂(F_i) + W(u)·ln|I| — at every (S, W); (4) joint convexity on Site.",
+     "statement": "(1) finite features, zero values, pure, shifts, products, atoms; (2) matching, routes, faces, cuts; (3) P̂(F) ≤ sup_i P̂(F_i) + W(u)·ln|I| when the view of F has support in a nonempty finite u and its values are Σ_(i∈I) of those of F_i over a finite I — at every (S, W); (4) joint convexity on Site.",
      "hypotheses": [
       "C nonarchimedean"
      ],
@@ -1818,7 +1835,7 @@
       {
        "name": "cold atoms",
        "kind": "example",
-       "statement": "P̂(atom_p(s, φ)) is the largest score at a nonzero value"
+       "statement": "P̂(atom_p(s, φ)) is the supremum in [−∞, ∞] of the scores at words of nonzero value; for words n ∈ ℕ, values 1 and scores −1/(n + 1) it is 0, attained at no word"
       },
       {
        "name": "sum bound attained",
@@ -1831,9 +1848,10 @@
      "id": "10.4",
      "kind": "theorem",
      "name": "TauCeti.ArithmeticTensor.Feature.price_ghz",
-     "statement": "P̂(GHZ_u(s)) = soft_(W(u))(s), and W(u)·ln v for nonempty countable words (−∞ for no words); on Site, e^(P̂(F ⊕ G)/w(u)) = e^(P̂(F)/w(u)) + e^(P̂(G)/w(u)).",
+     "statement": "P̂(GHZ_u(s)) = soft_(W(u))(s), and W(u)·ln v for nonempty countable words (−∞ for no words); on Site, for F and G seen only in a finite u ∋ 0 with w(u) > 0, e^(P̂(F ⊕_u G)/w(u)) = e^(P̂(F)/w(u)) + e^(P̂(G)/w(u)), the multiplexed sum tagged at u.",
      "hypotheses": [
-      "C nonarchimedean"
+      "C nonarchimedean",
+      "for the multiplexed sum: F and G seen only in a finite u with 0 ∈ u and w(u) > 0, and the sum tagged at u"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -1860,6 +1878,11 @@
        "name": "no words",
        "kind": "example",
        "statement": "I = ∅: P̂(GHZ_u(s)) = −∞ by 10.3(1)"
+      },
+      {
+       "name": "tag",
+       "kind": "non-example",
+       "statement": "F = G = pure(1), u = {0, e}, ‖e‖ = 1: tagged at u, GHZ_u(0) with e^(ln 2) = 2 = 1 + 1; tagged at ∅, an atom at 0 of price 0 with e^0 = 1 ≠ 2"
       }
      ]
     }

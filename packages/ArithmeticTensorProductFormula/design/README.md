@@ -1245,6 +1245,7 @@ Locators: OAI26lib HeckeWeil/Prism/KernelAPI.lean (lens_finite, spectrum_finite,
 
 - At q = s = 0, the lens mass 2π·∫_0^∞ ρ/(π(τ² + ρ²)²) dρ = 1/τ² agrees with the integral of the spectrum density, ∫ dx/(2(x² + τ²)^(3/2)) = 1/τ².
 - *q = 0, s = 1.* The lens mass is v_0(τ) = e^(−τ)/(1 − e^(−τ))² = 1/(4·sinh²(τ/2)), which is ≈ 0.920674 at τ = 1.
+- *Boundedness is needed at s = 0.* At q = s = 0 and τ = 1, the PL function f(x) = x gives ∫_(−M)^M x²/(2(x² + 1)^(3/2)) dx = asinh(M) − M/√(1 + M²), ≈ 0.174267 at M = 1 and ≈ 4.298392 at M = 100, which is unbounded in M. The bounded f = 1 gives the finite mass 1.
 
 ### 9.5 Hinge integrals and homogeneous integrals
 
@@ -1313,7 +1314,7 @@ The operations are:
 - the face of a score w, which keeps the values where w = 0;
 - GHZ_u(s), with words I, every point of a finite nonempty u seeing the word, scores s and values 1.
 
-On Site, the *multiplexed sum* F ⊕_t G lives on X ⊔ Y. In it, the points of supp F ∪ supp G ∪ {0} ∪ t see the side and that side's data.
+On Site, the *multiplexed sum* F ⊕_t G tagged at a finite set t ⊆ Site lives on X ⊔ Y. In it, the points of supp F ∪ supp G ∪ {0} ∪ t see the side and that side's data.
 
 For a K-valued feature F on S and a price P at C on S at W, the *price* P̂(F) is the supremum, over finite boxes B of the words, of P(view, s; values on B). It is taken in [−∞, ∞] with Mathlib's conventions on `EReal`: −∞ + ∞ = −∞ and 0·∞ = 0.
 
@@ -1367,7 +1368,7 @@ Let P be a price at C on a set S at a width function W. Statements (1)–(3) hol
 
 (2) Matching features have equal prices. Along a route with fee φ, P̂(G) ≤ P̂(F) + φ. Faces (w a score ≥ 0 on the words of nonzero value) and cuts to boxes do not raise P̂.
 
-(3) If the view of F has support in a nonempty finite u ⊆ S and its values are Σ_(i∈I) φ_i, then P̂(F) ≤ sup_i P̂(F with values φ_i) + W(u)·ln|I|.
+(3) If the view of F has support in a nonempty finite u ⊆ S and its values are Σ_(i∈I) φ_i over a finite set I, then P̂(F) ≤ sup_i P̂(F with values φ_i) + W(u)·ln|I|.
 
 (4) On Site, let F be a feature on any set S′ of points with score a·s₁ + b·s₂, where s₁ and s₂ are scores, a, b ≥ 0 and a + b = 1. For f, f′ : S′ → Site, P̂((a·f + b·f′)_*F) ≤ a·P̂(f_*(F rescored s₁)) + b·P̂(f′_*(F rescored s₂)).
 
@@ -1390,7 +1391,7 @@ Locators: OAI26lib HeckeWeil/Prism/FeatureAPI.lean (SaleRules, SaleAPI); instanc
 
 **Checks.**
 
-- *Atoms at the cold tariff.* ω = 0 on K^×, so P̂(atom_p(s, φ)) is the largest score at a word of nonzero value.
+- *Atoms at the cold tariff.* ω = 0 on K^×, so P̂(atom_p(s, φ)) is the supremum, in [−∞, ∞], of the scores at words of nonzero value. It need not be attained: for words n ∈ ℕ with values 1 and scores −1/(n + 1), P̂ = 0, while every word has a negative score.
 - *The sum bound is attained.* For GHZ_u(0) on a nonempty finite I with W(u) = 1, P̂ = ln|I| (10.4), which equals sup_i P̂(single word) + W(u)·ln|I| = 0 + ln|I|.
 
 ### 10.4 GHZ features and multiplexed sums
@@ -1398,11 +1399,11 @@ Locators: OAI26lib HeckeWeil/Prism/FeatureAPI.lean (SaleRules, SaleAPI); instanc
 These clauses are derived from 10.3, 4.3 and 7.4.
 - P̂(GHZ_u(s)) = soft_(W(u))(s) for finite I.
 - For nonempty countable I with W(u) > 0 and Σ_i e^(s_i/W(u)) = v < ∞, P̂(GHZ_u(s)) = W(u)·ln v. For I = ∅ the feature has no words, and P̂(GHZ_u(s)) = −∞ by 10.3(1).
-- On Site, for features seen only in a finite u ∋ 0 with w(u) > 0, e^(P̂(F ⊕ G)/w(u)) = e^(P̂(F)/w(u)) + e^(P̂(G)/w(u)).
+- On Site, let F and G be features seen only in a finite u ∋ 0 with w(u) > 0, and form their multiplexed sum tagged at that same u. Then e^(P̂(F ⊕_u G)/w(u)) = e^(P̂(F)/w(u)) + e^(P̂(G)/w(u)).
 
 Route.
 - The finite GHZ value is 4.3(f) for copies_u. The countable one is the supremum over finite boxes, by 7.4 (Prism/Ghz.lean).
-- The multiplexed sum is a block family on u, by 4.3(f) (Prism/Sale/Mux.lean).
+- The points that see the side of F ⊕_u G are supp F ∪ supp G ∪ {0} ∪ u = u. So F ⊕_u G is a block family on u, and 4.3(f) applies (Prism/Sale/Mux.lean).
 
 Route detail: the statements were read.
 
@@ -1416,6 +1417,7 @@ Locators: OAI26lib HeckeWeil/Prism/Ghz.lean, HeckeWeil/Prism/Sale/Mux.lean.
 
 - For I = {1, 2}, s = (0, 0) and W(u) = 1, P̂(GHZ_u(s)) = ln 2 ≈ 0.693147.
 - For s_i = −i (i ∈ ℕ) and W(u) = 1, it is ≈ 0.458675 (7.4).
+- *The tag is u.* Take F = G = pure(1), u = {0, e} with ‖e‖ = 1 (so w(u) = 1, by 1.3), at any nonarchimedean tariff. Then F ⊕_u G is GHZ_u(0) on two words, of price ln 2, and e^(ln 2) = 2 = e^0 + e^0. Tagged at ∅ instead, only 0 sees the side: the sum is an atom at 0 with two words of score 0 and value 1, of price 0 by 10.3(1), and e^0 = 1 ≠ 2, although that sum is also seen only in u.
 
 ### Examples
 
@@ -1701,7 +1703,7 @@ Route. The library's steps, in order, with W = w({0, cloud_r(a), cloud_r(b)}), D
 2. *The occupation packet* (Wire/Packets.lean).
    - Its words are n : {1, 2} × R → ℕ. The row totals are seen at the hub, each branch's half at its destination, and the values are 1.
    - It is the root extraction, one variable per row, of a product of taps. So by 11.6(1) and 11.7(5) its price P̂ is exactly |R|·ex(c_θ, h_J), where c_θ is the maximum of the two tap pairs at the setting θ = (a, b) and h_J is the hub pair (Wire/Price.lean).
-3. A combined feature multiplexes the occupation words of load ≠ 1 at a = b = 0 with the shifted switch, and e^(P̂/w) adds (Wire/Packets.lean; 10.4).
+3. A combined feature multiplexes the occupation words of load ≠ 1 at a = b = 0 with the shifted switch, tagged at a finite set u that contains 0 and the hub and in which both are seen. So e^(P̂/w(u)) adds, by 10.4 (Wire/Packets.lean).
 4. The combined feature and the occupation packet bound each other up to a GHZ message of cost ≤ 6Wν (Wire/Packets.lean, by the stamp rule of Prism/Sale/Soft.lean; Wire/Equation.lean).
 5. For large J, the switch side of two settings is bounded by the occupation side; the common rest cancels (Wire/Equation.lean).
 6. *The limit J → ∞* (Wire/Focus.lean, Wire/Range.lean).
