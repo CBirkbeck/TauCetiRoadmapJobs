@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableSetsOfPrimes~5",
+  "head": "3eab65467a87f294953ffe729e168367486664d3",
+  "pr": 7247,
+  "folder": "StableSetsOfPrimes",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 34 changed lines since 1bef910: the change renumbers the citations of the three sections this pull request adds to ArithmeticGaloisDuality (now §§R02.7.1-R02.7.3); each was opened at this head and states what §§3.2, 4.1, 4.2, 4.3 use; no old id remains. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning, outside-folder diff empty apart from the pull request's own folders and record. Previous C01, C02 (description) and N01 carried, none blocking.",
+  "text": "48b07ab9c7e2c079",
+  "supplier_gaps": "add"
+ }
+}
