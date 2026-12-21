@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-DimensionModulesAndDefinableSubspacesPartII~1",
+  "head": "754ae5c38614e4784992017e9f5fb678e0bca4c4",
+  "pr": 7646,
+  "folder": "DimensionModulesAndDefinableSubspacesPartII",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 only; the review stopped at the scope check. Read: the README's References (LSABC26 alone), the LSABC26 README and RankModule/Premodule.lean at commit 6b1a33c; for decision 1, the release AndrewVSutherland/alpoge-anon-claude at 91ea0fd (root tree, project 11 framework folders, SubmoduleSystems, GaussianModelRealization and TaggedFunctionalRealization listings, its README) and a search of 813 cached release texts for Premodule, RankModule, ValuedModule, LogVolume, PPFormula, Subquotient: none found. Authors compared with the pull request's: no match. The worker's automatic checks all passed (not re-run); no sampled locator, adversarial pass, duplication audit or elaboration was done.",
+  "text": "d5425acba70d1852",
+  "supplier_gaps": "add"
+ }
+}
