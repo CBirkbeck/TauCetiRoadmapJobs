@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalizationOfDGCategories~12",
+  "head": "1ad6b337a013ce8aa20a4a662eb31c7a4d173969",
+  "pr": 3788,
+  "folder": "LocalizationOfDGCategories",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 72 changed lines since 573e65c. Checked: the repairs of R01 (telescope tails, against BCL Proposition 5.14(2) and 5.15 read at arXiv v3 pp. 30-33, with an independent proof of the transposed statement and the F x F negative control), R02 (quiver example over a field, H0(pretr C) = Db(fd kQ)), R03 (k != 0 in the non-examples) and C01 (summary block); the dropped nonsurjectivity sentence of 0.3; the seeded sample where it falls in changed passages (5.2, 6.1, 6.4, 6.6, 6.8 Checks); the pull request text against the head; automatic checks all passed incl. the targeted build; depcheck 0 problems; section check 0 findings; lake env lean: 9 sorry warnings only; Suggested.lean unchanged. One small correction (unclear referent in Worked example 5).",
+  "text": "e67d09665b0afcf8",
+  "carried": {
+   "from": "1ad6b337a013ce8aa20a4a662eb31c7a4d173969",
+   "head": "a415399a9fb389830dc5ce107f2cff2d630280da",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "LocalizationOfDGCategories"
+   ],
+   "corrections": true
+  }
+ }
+}
