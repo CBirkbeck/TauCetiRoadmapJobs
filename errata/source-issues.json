@@ -254357,10 +254357,42 @@
    "reported": "2026-12-21",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41747#issuecomment-7924317663"
+  },
+  {
+   "kind": "error",
+   "source": "MOR19",
+   "locator": "the proof of Corollary 1.5, printed p. 9",
+   "says": "an arbitrary extended line bundle as a pullback times one power of the total exceptional divisor",
+   "should": "allow separate exceptional components when the centre is disconnected",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "job": "REV-DESIGN-DivisorClassesOnSurfacesOverFiniteFields~3",
+   "board_pr": 40568,
+   "head": "d6bf4bd",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40568#issuecomment-7924548598"
+  },
+  {
+   "kind": "gap",
+   "source": "MOR19",
+   "locator": "the proof of Corollary 1.5, printed p. 8",
+   "says": "the source starts a pencil in the linear system of an arbitrary smooth ample divisor",
+   "should": "justify this step or supply another argument when the linear system has dimension zero",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "job": "REV-DESIGN-DivisorClassesOnSurfacesOverFiniteFields~3",
+   "board_pr": 40568,
+   "head": "d6bf4bd",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40568#issuecomment-7924548598"
   }
  ],
- "scanned_to": "2026-12-21T19:43:42Z",
- "updated": "2026-12-21T19:51:01Z",
+ "scanned_to": "2026-12-21T19:52:09Z",
+ "updated": "2026-12-21T20:05:53Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
