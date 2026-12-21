@@ -253687,6 +253687,36 @@
    "reported": "2026-12-21",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41186#issuecomment-7909272967"
+  },
+  {
+   "kind": "error",
+   "source": "Manor Mendel and Assaf Naor, Nonlinear spectral calculus and super-expanders, arXiv:1207.4705v3 and the published version, Publications mathématiques de l'IHÉS 119 (2014), 1–95 (DOI 10.1007/s10240-013-0053-2)",
+   "locator": "proof of Lemma 8.3, first line of display (266) (arXiv version 3, p. 66; journal, p. 82)",
+   "says": "S_1 + S_2 + S_3 equals d_2 times the sum over the edges inside the clouds plus d_2² times the sum over the edges between the clouds",
+   "should": "by the printed definitions of S_1, S_2 and S_3 the coefficient of the sum over the edges inside the clouds is 2d_2 (S_1 and S_3 each contribute d_2)",
+   "affects": "a stated result",
+   "note": "both versions read the same here; with the corrected count the printed proof gives display (263) of Lemma 8.3 for d_2 ≥ 2, and gives display (267) of Lemma 8.6, which is stated as analogous, with 4·3^(p−1) in place of 2·3^(p−1); checked in exact rational arithmetic on instances by four independent readings (for example the 5-cycle with one edge: S_1 = S_2 = S_3 = 26, sum 78, printed expression 52)",
+   "roadmap": "MetricPoincareInequalities",
+   "job": "",
+   "reported": "2026-12-21",
+   "reporter": "claude fable",
+   "comment": "",
+   "found_in": "checks of the drafted target MetricPoincareInequalities (hand entry)"
+  },
+  {
+   "kind": "error",
+   "source": "Manor Mendel and Assaf Naor, Nonlinear spectral calculus and super-expanders, arXiv:1207.4705v3 and the published version, Publications mathématiques de l'IHÉS 119 (2014), 1–95 (DOI 10.1007/s10240-013-0053-2)",
+   "locator": "Theorem 1.13 (V), display (27) (arXiv version 3, pp. 11–12; journal, pp. 13–14), with Lemma 8.6, display (267), and Corollaries 8.7 and 8.8 (arXiv version 3, p. 67; journal, p. 83)",
+   "says": "for every metric space (Y, d_Y), every d_1-regular graph G_1 and every d_2-regular graph G_2 on d_1 vertices, the balanced replacement product satisfies γ_+(G_1 ⓑ G_2, d_Y²) ≤ 6·γ_+(G_1, d_Y²)·γ_+(G_2, d_Y²)²; display (267) and Corollaries 8.7 and 8.8 carry the constant 2·3^(p−1)",
+   "should": "the printed argument, with the count of display (266) corrected, gives 4·3^(p−1) in (267) and in Corollaries 8.7 and 8.8, and 12 in (27); (27) holds with 10; with 6 it does not hold for all metric spaces: for G_1 = G_2 the complete graph on 4 vertices with one self loop at each vertex (the source allows loops; both constants are then exactly 1) and a metric space of 32 points, the left side is at least 53/8",
+   "affects": "a stated result",
+   "note": "both versions read the same at these places (compared on the pages named only); the failure of (27) was found by one reading and confirmed by a second, independent one in exact rational arithmetic, also without loops or multiple edges (complete graphs on 200 and 198 vertices minus a perfect matching: at least 44353/4950 against at most 22898/3025, the latter by a bound proved in the verification); not contradicted for Hilbert-space targets (for the real line the first instance has constant 3 + √5 < 6; an argument that (27) holds for Hilbert targets has not been refereed independently); other classes of targets and whether other results of the source use (27) were not examined",
+   "roadmap": "MetricPoincareInequalities",
+   "job": "",
+   "reported": "2026-12-21",
+   "reporter": "claude fable",
+   "comment": "",
+   "found_in": "checks of the drafted target MetricPoincareInequalities (hand entry)"
   }
  ],
  "scanned_to": "2026-12-21T10:35:32Z",
