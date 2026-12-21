@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ResolutionInPositiveCharacteristicPartII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folders lean/OAI/AlgebraicGeometry/Resolution/Graded (Weight: Basic.lean, HahnEmbedding.lean, BasisShift.lean, Motion.lean; MarkedAlgebra: Basic.lean, Tilt.lean, FrameCover.lean, Orbit.lean; ValuationFamily: Basic.lean, IdealValues.lean, ScalarPresentation.lean; Center: AmplePresentation.lean, Resolution.lean; HomogeneousGenerators.lean; AffineResolution.lean, affine_resolution), lean/OAI/AlgebraicGeometry/Resolution/Simultaneous (CartierFrame; FormalMotion; CommonMax.lean; FieldValues.lean; Extension.lean), lean/OAI/RingTheory/LogValuation, lean/OAI/RingTheory/Frobenius and lean/OAI/RingTheory/ValueField; files and declarations per final target"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Graded/AffineResolution.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Graded/AffineResolution.lean"
+fetched_at = "2026-12-21T15:49:26Z"
+sha256 = "fac864d91fd7b4538fb37d0def708f64c9e043a10eaae18c586c5cbe4a87bdb0"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "commit 25d68c0 (the update of December 19, 2026), Apache-2.0; machine-written and not refereed, consulted as text; the other files named in the locator were read at the same commit, except Simultaneous/Extension.lean and Simultaneous/CartierFrame/Jacobian.lean, which the sources service did not accept"
+cited_for = ["RG1", "RG2", "RG3", "RG4", "RG5", "RG6", "RG7", "RG8", "RG9", "RG10"]
+
+[[source]]
+id = "Tei03"
+authors = "Bernard Teissier"
+title = "Valuations, deformations, and toric geometry"
+year = 2003
+arxiv = "math/0303200v1"
+locator_scheme = "section"
+locator = "§2.3 (p. 11) and Proposition 3.5 (p. 19)"
+url = "https://arxiv.org/abs/math/0303200v1"
+fetched_from = "https://arxiv.org/pdf/math/0303200v1"
+fetched_at = "2026-12-21T15:54:08Z"
+sha256 = "753b20b499bd979ba8c2bc1dd3623f0d0f49847d9d311fe4d90e85072d26d29e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1; cite the arXiv numbering"
+cited_for = ["LocalFieldsRamificationPartII §5.5 (addition)"]
