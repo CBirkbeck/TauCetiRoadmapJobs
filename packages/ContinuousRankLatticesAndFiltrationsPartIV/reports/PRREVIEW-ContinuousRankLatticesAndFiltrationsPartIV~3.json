@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ContinuousRankLatticesAndFiltrationsPartIV~3",
+  "head": "ab9806ef823998787c4aa317d38aae57884100b3",
+  "pr": 7652,
+  "folder": "ContinuousRankLatticesAndFiltrationsPartIV",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review (scope decided by a maintainer). All 16 sections and their Checks recomputed, the 15 sampled targets and the headlines with values in the adversarial table; the pointwise identity of 4.1 tested on 400000 instances; 70 LSABC26 declarations (Basic, Lovasz, Metric, Sum, RankModule/Filtration) and 6 Cor18 locators read; 14 Mathlib names opened at the pin; 30 supplier citations of ContinuousRankLatticesAndFiltrations, PartIII, LatticeSystemsWithRealScalingAndPlaces and MatroidOptimization resolved, 13 restated definitions compared with the suppliers' Lean files; depcheck 0 problems, section check 0 findings; Suggested.lean elaborates with 10 sorry warnings only, one-tactic probe leaves 10 of 10 open. One small correction (a description sentence) and one format note.",
+  "text": "616a94231134d605",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ab9806ef823998787c4aa317d38aae57884100b3",
+   "head": "ab9806ef823998787c4aa317d38aae57884100b3",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
