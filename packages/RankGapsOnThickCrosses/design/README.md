@@ -13,9 +13,9 @@ The headline theorems are these.
 - *The bridge.* Let `X` be noetherian, `n ≥ 1` invertible on `X`, and `g` a unit 2-cochain that is
   étale-locally a curvature with `g^n = 1`. The twisted lines with curvature `g` and `n`-th power 1
   form a gerbe banded by `μ_n`, and every class of `H²(X, μ_n)` arises this way. Twisted bundles of
-  charge `g^a` are equivalent to the locally free twisted modules of weight `a mod n` on that gerbe.
-  For every `g`, `g` is a curvature at the generic point of an integral `X` exactly when its
-  Brauer class vanishes there.
+  charge `g^a` are equivalent to the locally free twisted modules of finite constant rank and weight
+  `a mod n` on that gerbe. For every `g`, `g` is a curvature at the generic point of an integral `X`
+  exactly when its Brauer class vanishes there.
 - *Uniform regularity.* Let `X` be proper over a noetherian ring and `L` ample. Then global
   generation, tensor products, pull-backs and pushes along finite flat maps move regularity bounds
   by constants that do not depend on the bundle or its rank. For a finite flat endomorphism `Q` with
@@ -42,10 +42,10 @@ The roadmap sits in Tau Ceti as follows.
   are intended to build on the cochain model, boards and the uniform estimates.
 
 Layer 0 states the general inputs: direct images, étale Godement cochains, uniform regularity,
-negative vanishing, divisor sequences and Frobenius. Layer 1 defines boards, Layer 2 the cochain
-model and the bridge. Layer 3 moves bounds along pushes, and Layer 4 regularises alphabets. Layer 5
-holds the threshold and the barrier, Layer 6 the reservoir and the vacuum, and Layer 7 the slot and
-graph comparisons.
+negative vanishing, divisor sequences, Frobenius and detection on thickenings. Layer 1 defines
+boards, Layer 2 the cochain model and the bridge. Layer 3 moves bounds along pushes, and Layer 4
+regularises alphabets. Layer 5 holds the threshold and the barrier, Layer 6 the reservoir and the
+vacuum, and Layer 7 the slot and graph comparisons.
 
 ## Conventions
 
@@ -106,6 +106,7 @@ roadmaps may cite them by these numbers.
 | §5 (negative vanishing) | §0.5 |
 | §5 (divisor sequences on `nD`) | §0.6 |
 | §6 (fibres of Frobenius direct images) | §0.8 |
+| §6 (detection of cohomology on thickenings) | §0.11 |
 | §7 (right exactness of top cohomology, Euler characteristics under injections, subframes) | §0.9 |
 
 ## Layer 0: General inputs: direct images, Godement cochains, regularity, Frobenius
@@ -146,6 +147,18 @@ State and prove the rest.
   on `X`, `(f_*M)^∨ ≅ f_*(M^∨ ⊗ ω_f)`, naturally in `M`. For a second such map `g : Y → Z`,
   `ω_{g∘f} ≅ ω_f ⊗ f^*ω_g`, and `ω_f ≅ O_X` when `f` is an isomorphism.
 
+Route (duality). `B = f_*O_X` is a finite locally free `O_Y`-algebra, and `f_*` is an equivalence
+from quasi-coherent `O_X`-modules onto quasi-coherent `B`-modules. Since `B` is finite locally free,
+`Hom_{O_Y}(B, G) ≅ Hom_{O_Y}(B, O_Y) ⊗_{O_Y} G` compatibly with the actions of `B`, and the right
+side is `f_*ω_f ⊗_B (B ⊗_{O_Y} G)`, the module of `ω_f ⊗ f^*G`. Restriction of scalars from `B` to
+`O_Y` is left adjoint to `Hom_{O_Y}(B, −)`, so `Hom_{O_Y}(N, O_Y) ≅ Hom_B(N, f_*ω_f)` for
+`B`-modules `N` locally of finite presentation. For `N = f_*M` this is
+`f_*Hom_{O_X}(M, ω_f) = f_*(M^∨ ⊗ ω_f)`. The same adjunction for `g`, followed by the first formula
+with `G = ω_g`, gives `ω_{g∘f}`. No noetherian hypothesis enters these formulas. Coherence of `ω_f`
+over a locally noetherian `Y` holds because `f_*ω_f` is finite locally free over `O_Y`. Over an
+affine `Y`, `ω_f` is the value at `O_Y` of the right adjoint of the derived direct image,
+concentrated in degree 0 because `B` is projective; only the elementary form above is used here.
+
 **Checks.**
 
 - For `f : Spec k[s, t]/(s, t)² → Spec k` (rank 3), `ω_f` is the `k`-dual of `A = k[s, t]/(s, t)²`.
@@ -155,7 +168,9 @@ State and prove the rest.
 - For `f : 𝔸¹ → 𝔸¹`, `t ↦ t^p` over a field of characteristic `p`, the rank is `p`, and
   `f_*O(a)` on the line has rank `p` for every `a`.
 
-Locator: OAI26lib, CoherentSheaves/BoundPush.lean (Regular.fwd, Map.IsPush.regular_iff).
+Locator: OAI26lib, CoherentSheaves/BoundPush.lean (Regular.fwd, Map.IsPush.regular_iff), for
+cohomology and regularity along affine direct images only; the duality statements rest on the
+derivation above.
 *Needs:* SchemeAndStackFoundations §0.4; Mathlib `AlgebraicGeometry.Scheme.Hom.finrank`; Tau Ceti
 `AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardIsoOfIsAffineHom`,
 `AlgebraicGeometry.Scheme.Hom.eulerCharBelow_pushforward_of_isAffineHom`,
@@ -338,10 +353,12 @@ Route.
   `H^i(f^*M ⊗ K^n) = H^i(M ⊗ f_*K^n)`, with `f_*K^n` locally free (§0.1), and the tensor rule.
 - *Push (e).* `H^i(Y, f_*M ⊗ K^n) = H^i(X, M ⊗ L^{rn})` (§0.1), so `f_*M` is regular at `d`. For
   the dual, `(f_*M)^∨ = f_*(M^∨ ⊗ ω_f)` (§0.1). The tensor rule bounds `M^∨ ⊗ ω_f` by
-  `rd + b(ω_f) + C`, which gives `d + C(f)`. For iterates, `ω_{Q^n} ≅ ω_Q ⊗ Q^*ω_{Q^{n−1}}` and the
-  coherent pull-back rule give `b(ω_{Q^n}) ≤ q·b(ω_{Q^{n−1}}) + D` for a fixed `D`. Since `q ≥ 2`,
-  this gives `b(ω_{Q^n}) ≤ q^n·E` for a fixed `E`, and the constant `(b(ω_{Q^n}) + C)/q^n` stays
-  bounded.
+  `rd + b(ω_f) + C`, using that `M^∨` is locally free, which gives `d + C(f)`. For iterates, put
+  `c = C(Q)` (`r = q`) and induct on `n`, starting from `Q^0_*M = M`. If `M` has bound `q^{n+1}·d`,
+  the induction hypothesis, applied with `qd` in place of `d`, gives `Q^n_*M` the bound `qd + 2c`,
+  which is at most `q(d + c)` since `q ≥ 2`. One more push by `Q` gives `Q^{n+1}_*M = Q_*(Q^n_*M)`
+  the bound `d + 2c`. So `2c` serves every iterate. Only vector bundles are pushed, and no
+  dualizing module of an iterate is used.
 - *Thickening (f).* Filter `M` by `I^jM`, where `I` is the nilpotent ideal of `Z`. The graded
   pieces are `i^*M ⊗ I^j/I^{j+1}` on `Z`, which are bounded by the tensor rule on `(Z, i^*L)`; do
   the same for `M^∨`.
@@ -547,6 +564,65 @@ Locator: LIE08 Lemma 3.1.3.5 (proof) and Proposition 4.1.1.1 (proof).
 *Needs:* 0.1; HeightsRationalPointsAndObstructions §2.6a; AlgebraicModuliForArithmeticGeometry
 §§4.1 and 4.2.
 
+### 0.11 Detection of cohomology on thickenings
+
+The natural home is AlgebraicModuliForArithmeticGeometry §1.5, as for §§0.4 and 0.5. It rests on the
+bounds of §0.4 and the negative vanishing of §0.5, which are stated here, so it is stated here too.
+Let `X` be proper over a field, Cohen–Macaulay of pure dimension `e`, `L` ample, and `t` a section
+of `L` that is a nonzerodivisor in every local ring. For `m ≥ 1` let `X_m = {t^m = 0}`. Let `P` be a
+vector bundle on `X` and `σ` a section of `P` whose value in the fibre `P(x)` is nonzero at every
+point `x`. Prove:
+
+- (a) *Detection by a section.* For every `b ∈ ℤ` and every integer `i < e` there is `m₀`,
+  depending only on `X`, `L`, `t`, `P`, `σ`, `b` and `i`, with the following property. For every
+  `m ≥ m₀` and every vector bundle `M` on `X` that has bound `b` (§0.4) and satisfies
+  `H^i(X, M) = 0`, multiplication by `σ`, `H^i(X_m, M|_{X_m}) → H^i(X_m, (P ⊗ M)|_{X_m})`, is
+  injective.
+- (b) *Sections of a line bundle.* Let `s_1, …, s_r` be sections of a line bundle `N` on `X` with
+  no common zero. Then (a) applies to `P = N^{⊕r}` and `σ = (s_1, …, s_r)`: for `m ≥ m₀`, a class
+  of `H^i(X_m, M|_{X_m})` that every `s_j` sends to 0 in `H^i(X_m, (M ⊗ N)|_{X_m})` is 0.
+- (c) *A finite flat cover.* Let `g : Y → X` be finite, flat and surjective, `Y_m = g^{−1}(X_m)`
+  and `g_m : Y_m → X_m` the base change. Then (a) applies to `P = g_*O_Y` and `σ = 1`: for
+  `m ≥ m₀`, pull-back `H^i(X_m, M|_{X_m}) → H^i(Y_m, g_m^*(M|_{X_m}))` is injective.
+
+In each case `m₀` is chosen before `M`.
+
+Route.
+
+- `σ` gives `O_X → P` with a left inverse at every stalk, since a vector of a free module over a
+  local ring that is nonzero modulo the maximal ideal has a unit coordinate. So its cokernel `R` is
+  a vector bundle, and `0 → M → P ⊗ M → R ⊗ M → 0` is exact and locally split, also on `X_m`.
+- `R^∨` has a bound `b_R` (§0.4(a)), so the dual `R^∨ ⊗ M^∨` of `R ⊗ M` is regular at
+  `b + b_R + C_⊗` (§0.4(c)), a value that does not depend on `M`. By §0.5, as `i < e`,
+  `H^i(X, R ⊗ M ⊗ L^{−m}) = 0` for all large `m`. The sequence
+  `0 → R ⊗ M ⊗ L^{−m} → R ⊗ M → (R ⊗ M)|_{X_m} → 0` (multiplication by `t^m`, §0.6) then makes
+  restriction `H^{i−1}(X, R ⊗ M) → H^{i−1}(X_m, (R ⊗ M)|_{X_m})` surjective.
+- `H^{i−1}(X, P ⊗ M) → H^{i−1}(X, R ⊗ M)` is surjective because `H^i(X, M) = 0`. Its composite
+  with restriction to `X_m` is therefore surjective, and it factors through
+  `H^{i−1}(X_m, (P ⊗ M)|_{X_m})`. So `H^{i−1}(X_m, (P ⊗ M)|_{X_m}) → H^{i−1}(X_m, (R ⊗ M)|_{X_m})`
+  is surjective, the connecting map into `H^i(X_m, M|_{X_m})` is zero, and (a) follows.
+- (b) At every point some `s_j` generates `N`, so `σ` is nonzero in the fibre.
+- (c) `g_*O_Y` is a vector bundle, and its fibre at `x` is the ring of the fibre `Y_x`, which is
+  nonempty, so `1 ≠ 0` there (§0.1). By base change and the projection formula,
+  `(g_*O_Y ⊗ M)|_{X_m} = g_{m*}g_m^*(M|_{X_m})`, whose cohomology is that of `g_m^*(M|_{X_m})`
+  because `g_m` is affine (§0.1). Through these identifications multiplication by 1 is pull-back.
+
+**Checks.**
+
+- *Detection is not vanishing.* On `ℙ²` over a field, with `L = O(1)`, `t = x`, `M = O` and
+  `i = 1`, `H¹(ℙ², O) = 0`, while `H¹(O_{X_4}) ≅ H²(O(−4))` has dimension 3. Multiplication by a
+  linear form `ℓ` into `H¹(O_{X_4}(1)) ≅ H²(O(−3))`, of dimension 1, is Serre dual to
+  `ℓ : H⁰(O) → H⁰(O(1))`. For `x`, `y`, `w` the three maps are jointly dual to the surjection
+  `(a, b, c) ↦ ax + by + cw`, so they are jointly injective, here already for `m = 4`. The section
+  `y` alone has zeros, and multiplication by it, from dimension 3 to dimension 1, is not injective.
+- *The cover must be surjective.* The empty scheme over `ℙ²` is finite and flat, and pull-back to
+  it kills `H¹(O_{X_4})`, of dimension 3.
+
+Locator: OAI26lib, CoherentSheaves/UnitDetect.lean (TensorDetect, detect_thick),
+CoherentSheaves/LineDetect.lean (LineDetect, line_detect_thick) and
+CoherentSheaves/FiniteDetect.lean (CoverDetect, cover_detect_thick).
+*Needs:* 0.1; 0.4; 0.5; 0.6.
+
 ### Examples
 
 - The absolute Frobenius of a smooth projective surface over a perfect field, with an ample `L`:
@@ -562,7 +638,7 @@ AlgebraicModuliForArithmeticGeometry §1.5. §0.5 needs §0.4 and SchemeAndStack
 §0.6 needs SchemeAndStackFoundations §2.6. §0.7 needs §0.1 and SchemeAndStackFoundations
 §0.23. §0.8 needs §0.1 and SchemeAndStackFoundations §0.29. §0.9 needs SchemeAndStackFoundations
 §§2.5 and 3.3. §0.10 needs §0.1, HeightsRationalPointsAndObstructions §2.6a and
-AlgebraicModuliForArithmeticGeometry §§4.1 and 4.2.
+AlgebraicModuliForArithmeticGeometry §§4.1 and 4.2. §0.11 needs §§0.1, 0.4, 0.5 and 0.6.
 
 ## Layer 1: Boards: flags, panels and tilts
 
@@ -674,7 +750,9 @@ API:
 - the identity is a tilt of scale 1, composites of tilts of scales `r` and `s` are tilts of scale
   `rs`, and iterates `T^e` are tilts of scale `r^e`; over `k` is kept by composites and iterates; a
   composite is contractive when one of its factors is, so `T^e` is contractive for `e ≥ 1` when `T`
-  is, while `T^0`, the identity, is not;
+  is. The identity is contractive exactly when `𝔪 = 𝔪²` in every local ring of `X`; on a locally
+  noetherian `X` this means, by Nakayama's lemma, that every local ring is a field. So on a panel
+  `T^0`, the identity, is not contractive: a closed point has a local ring of dimension 2;
 - on an integral `X` with `y ≠ 0`, `φ` is determined by `T` (two such isomorphisms agree on the
   dense open where `y` or `w` generates `H`), so being a tilt is a property of `T`;
 - `φ(T^*z) = z^r` follows from the conditions on `y` and `w` when `r` is a power of `char k`, since
@@ -684,6 +762,9 @@ API:
 
 - The identity of a panel is a tilt of scale 1 (rank `1 = 1²`), and it is not contractive at a
   closed point. So `q ≥ 2` and contractivity exclude the trivial board.
+- *On a general flag the identity can be contractive.* On `X = Spec k`, with `H_x = H = O`,
+  `x = y = 1`, `w = 0` and all marks 0, the identity is a tilt of scale 1, and it is contractive,
+  since the maximal ideal of `k` is `0 = 0²`. This is why the negative statement is made on a panel.
 - In characteristic `3`, a map with `y ↦ y²`, `w ↦ w²` cannot satisfy `z ↦ z²`, since
   `(y + w)² − y² − w² = 2yw ≠ 0`.
 - The rank condition `r²` excludes the Frobenius of a smooth curve over a perfect field, which has
@@ -980,10 +1061,10 @@ Let `X` be noetherian, `n ≥ 1` invertible on `X`, and `g ∈ Gerb(X)` with `g^
   `Φ_a(A)` on `𝒢_g` whose value at an object `T` over `U` is `V((A ⊗ T^{−a})|_U)`, the vector bundle
   of the neutral bundle `A·T^{−a}` (§2.3). Pull-back along `u : T → T′` is multiplication by `u^a`,
   from the value at `T′` to the value at `T`. Then `Φ_a` is an equivalence from twisted bundles of
-  charge `g^a`, with their morphisms, onto the locally free twisted modules of constant rank and
-  weight `a mod n` on `𝒢_g` (HeightsRationalPointsAndObstructions §2.6a). It respects rank, tensor
-  products (charges multiply, weights add), duals, pull-backs and the direct images of §2.5 (with
-  §0.10). For `a = 0` it is the comparison of §2.3(i).
+  charge `g^a`, with their morphisms, onto the twisted modules of weight `a mod n` on `𝒢_g` that are
+  locally free of finite constant rank (HeightsRationalPointsAndObstructions §2.6a). It respects
+  rank, tensor products (charges multiply, weights add), duals, pull-backs and the direct images of
+  §2.5 (with §0.10). For `a = 0` it is the comparison of §2.3(i).
 - (iii) *Brauer classes, for every `g`.* For every scheme `X` and every `g ∈ Gerb(X)`, `g` is a
   2-cocycle of the Godement complex of `𝔾_m`, with class `[g] ∈ H²(X, 𝔾_m)`. Then `g` is a
   curvature on `X` iff `[g] = 0`. For `X` integral with function field `K`, `g` has a generic line
@@ -1003,11 +1084,14 @@ Route.
   AlgebraicModuliForArithmeticGeometry §4.20 through §0.3. The `μ_n`-cocycle classes modulo
   coboundaries are `H²(X, μ_n)` (§0.3), which gives the remaining clauses.
 - (ii) If `u : T → T′`, then `T′ = T·∂u`, and for a section `s` of `A·T′^{−a}`, `u^a·s` is a
-  section of `A·T^{−a}`; for `T′ = T` this is multiplication by `ζ^a`. Both sides are stacks for
-  the étale topology. Cochains glue, and a 1-cocycle of invertible matrices over `C⁰` is locally a
-  coboundary (§0.3). Full faithfulness is §2.3(ii). For essential surjectivity: where `𝒢_g` has an
-  object `T₀`, a module of weight `a` is determined by its value at `T₀`, a vector bundle `V(N)` of
-  constant rank (§2.3(i)), and `A = N·T₀^a`.
+  section of `A·T^{−a}`; for `T′ = T` this is multiplication by `ζ^a`. The equivalence is proved
+  for each `r ≥ 0` separately: the twisted bundles of charge `g^a` with index of size `r`, and the
+  modules of weight `a` that are locally free of constant rank `r`, form stacks for the étale
+  topology, since constant rank `r` is an étale-local condition. All ranks together form no stack
+  when `X` is disconnected (Check below). Cochains glue, and a 1-cocycle of invertible matrices
+  over `C⁰` is locally a coboundary (§0.3). Full faithfulness is §2.3(ii). For essential
+  surjectivity: where `𝒢_g` has an object `T₀`, a module of weight `a` is determined by its value
+  at `T₀`, a vector bundle `V(N)` of constant rank (§2.3(i)), and `A = N·T₀^a`.
 - (iii) Units of the Godement complex compute `H^q(X, 𝔾_m)` (§0.3). By §2.2, `Gerb(X)` is the
   group of 2-cocycles and the curvatures are the coboundaries. `Br(K) = H²(Spec K, 𝔾_m)` for a
   field.
@@ -1025,6 +1109,12 @@ Route.
   give `+1` and contradict (i).
 - `g = 1` gives the neutral gerbe `Bμ_n`. Its weight-`a` modules are the vector bundles on which
   `μ_n` acts through `ζ^a`, and twisted bundles of charge 1 are vector bundles, as (ii) says.
+- *Constant rank.* On `X = Spec k ⊔ Spec k` with `n = 1` and `g = 1`, the module of rank 1 on one
+  copy and rank 2 on the other is locally free of weight 0. A twisted bundle of index `I` has rank
+  `#I` on both copies, so none represents it, while every module of ranks `(r, r)` is represented.
+  The two restrictions of that module are descent data on the cover by the two copies with no
+  object of constant rank, which is why the route works rank by rank. No connectedness of `X` is
+  needed.
 
 Locator: OAI26lib, Gerbes/AbsClass.lean (Gerb.HasClass, exists_hasClass, HasClass.br_zero_iff,
 zero_iff), for the case of a scheme carrying a primitive `n`-th root of unity; LIE08 Definitions
@@ -1645,9 +1735,15 @@ Route.
 
 - The sections of a reservoir are stable under restriction to all large thickenings and back:
   `H⁰` of the kernels `E ⊗ H^{−j}|_D` vanishes for large `j` (§0.6 and §0.5).
-- `H¹` on thick curves is detected by coordinate powers and by the Frobenius cover. The
-  coefficient and section conditions descend to `D_{qA}` by that stability, with evaluation-
+- The coefficient and section conditions descend to `D_{qA}` by that stability, with evaluation-
   completeness for `H^T` giving the dual sections `v`.
+- The two `H¹` conditions are §0.11 on `(X, H)` with `t = x`, `e = 2` and `i = 1`, whose
+  thresholds depend on `b` and `T` only. The sections `x^{3T}`, `y^{3T}`, `z^{3T}` of `H^{3T}` have
+  no common zero (`x`, `y`, `w` have none, and `z = y + w`), and the reservoir `E` has bound `b`
+  and `H¹(E) = 0`. So §0.11(b) gives the condition on multiplication by them, on `D_{qA}` and on
+  `D_A`, for all large `A`. `E(3T)` has bound `b + 3T` (§2.6) and `H¹(E(3T)) = 0`, and `Q` is
+  finite, flat and surjective with `Q^{−1}(D_A) = D_{qA}` (§1.3). So §0.11(c) makes pull-back along
+  `Q_A` injective on `H¹` of `E(3T)|_{D_A}`, the vector bundle of `V|_{D_A}(3T)`.
 - Pool shadows come from base change in the cartesian square of `U` over `D_{qA}` (§§1.3, 0.1).
 
 **Checks.**
@@ -1658,7 +1754,7 @@ Route.
 Locator: OAI26lib, UniformRankGap/Shadow.lean (Panel.Shadow), ThickenedCross/GapData.lean
 (Panel.Bounded, nh, neuler, VacuumBase), EvaluationRecovery/Eval.lean (TestsSections, TestsH,
 ScalarGood, EvalGood), UniformRankGap/Vacuum.lean and UniformRankGap/ShadowVac.lean.
-*Needs:* 6.2; 1.3; 2.3; 2.6; 0.1; 0.5; 0.6; 0.8.
+*Needs:* 6.2; 1.3; 2.3; 2.6; 0.1; 0.5; 0.6; 0.8; 0.11.
 
 ### 6.4 Correction of rows
 
@@ -1692,7 +1788,7 @@ into copies of a line bundle.
 ### Dependencies
 
 §6.1 needs §§1.3 and 2.6; §6.2 needs §§6.1, 3.1, 0.1, 0.4 and 0.8 and SchemeAndStackFoundations
-§2.6; §6.3 needs §§6.2, 1.3, 2.3, 2.6, 0.1, 0.5, 0.6 and 0.8; §6.4 needs §§1.2, 2.3 and 2.6.
+§2.6; §6.3 needs §§6.2, 1.3, 2.3, 2.6, 0.1, 0.5, 0.6, 0.8 and 0.11; §6.4 needs §§1.2, 2.3 and 2.6.
 
 ## Layer 7: Comparison conditions; slot and graph comparisons
 
