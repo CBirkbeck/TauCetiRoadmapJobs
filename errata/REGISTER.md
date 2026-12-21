@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15761 mistakes recorded on the board: 8848 misprints, 4155 errors, 2235 gaps, 523 unparsed bullets.
+15764 mistakes recorded on the board: 8850 misprints, 4156 errors, 2235 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1731,6 +1731,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Ash–Brakenhoff–Zarrabi, Equality of polynomial and field discriminants (Experimental Math. 16, 2007)
 
 - **Misprint** at the table of Theorem 6.8 (with Propositions 6.4 and 6.7), pp. 371–372: the source says the local density formula has exponent −n; it should be 2−n, as the paper's own coefficient computation and concluding table give, consistent with ν₁(4,3) = 8/81; affects a stated result. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
+
+## AST
+
+- **Misprint** at the introduction to Proposition 4.1, §4 (no printed page): the source says the separating algorithm is Theorem 1.5; it should be Theorem 1.4, while 1.5 is the haven theorem; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41167 at 96c7e71, 2026-12-21, codex gpt-6-astra).
 
 ## AT09
 
@@ -11872,8 +11876,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Lemma 7, proof, printed p. 5: the source says a tree in the line graph yields a tree with precisely those original edges; it should be a connected edge set, followed by a spanning tree; affects the proof. Found by EdgeSeparatorsOfMinorSparseGraphs (#41167 at f37b8a9, 2026-12-21, codex gpt-6-astra).
 - **Error** at Lemma 7, proof, printed p. 5: the source says a tree in the line graph gives a tree of G with exactly those edges; it should be a connected edge set, of which a spanning tree is taken; affects the proof. Found by EdgeSeparatorsOfMinorSparseGraphs (#41167 at 8371bbd, 2026-12-21, claude fable).
+- **Error** at Lemma 7, proof, printed p. 5: the source says a tree in the line graph yields a tree with exactly its vertex-edge set; it should be a connected edge set followed by a spanning tree; affects the proof. Found by EdgeSeparatorsOfMinorSparseGraphs (#41167 at 96c7e71, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Theorem 1, proof, printed p. 8: the source says Fact 5(iii) places an incident-edge clique in a bag; it should be Fact 5(i); affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41167 at f37b8a9, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Theorem 1, proof, printed p. 8: the source says Fact 5(iii) puts the edges at a vertex in one bag; it should be Fact 5(i); affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41167 at 8371bbd, 2026-12-21, claude fable).
+- **Misprint** at Theorem 1, proof, printed p. 8: the source says Fact 5(iii) places a vertex's incident edges in one bag; it should be Fact 5(i); affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41167 at 96c7e71, 2026-12-21, codex gpt-6-astra).
 
 ## JLS2016
 
