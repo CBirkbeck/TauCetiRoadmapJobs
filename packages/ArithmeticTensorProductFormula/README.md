@@ -5,7 +5,7 @@
 Its headline theorems:
 - If S is a nonempty finite set in a real inner product space and V a finite-dimensional subspace containing S, the first intrinsic volume W(S) of the hull of S is √(2π) times the Gaussian mean over V of max over s ∈ S of ⟨g, s⟩; adding J·e, for a unit e orthogonal to S, raises it by J + W(S)/2 + o(1).
 - At a nonarchimedean tariff, one whose archimedean flag is off, with absolute value |·| and scale λ, a price read on dense layouts and divided by ln 2 is a local price for |·|^λ of ArithmeticTensorPrices, every local price arises so, and it determines the price.
-- Let B_q have density β(‖x‖) − q⁴·β(q‖x‖) on ℝ³, with β(r) = cosh(r/2)/(8πr·sinh³(r/2)). For a > 0, or q ≥ 1 and a ≥ 0, ∫ (⟨u, x⟩ − a)⁺ dB_q = ‖u‖·ln Z_q(a/‖u‖), Z_q the partition function of occupations below q. For q ≥ 1, a Borel function positively homogeneous of degree one and bounded on the sphere has B_q-integral √(2π)·ln q times its Gaussian mean. An s-finite measure on ℝ³ with no mass at 0 whose hinge integrals equal those of B_0 is B_0.
+- Let B_q have density β(‖x‖) − q⁴·β(q‖x‖) on ℝ³, with β(r) = cosh(r/2)/(8πr·sinh³(r/2)). For a > 0, or q ≥ 1 and a ≥ 0, ∫ (⟨u, x⟩ − a)⁺ dB_q = ‖u‖·ln Z_q(a/‖u‖), Z_q the partition function over all occupations n ≥ 0 when q = 0, and over those below q when q ≥ 1. For q ≥ 1, a Borel function positively homogeneous of degree one and bounded on the sphere has B_q-integral √(2π)·ln q times its Gaussian mean. An s-finite measure on ℝ³ with no mass at 0 whose hinge integrals equal those of B_0 is B_0.
 - There is an absolute C such that for every nonarchimedean tariff (flag off), every price at it on the site space at the Gaussian width, finite nonempty R, r > 0, a, b ∈ ℝ² and s ∈ ℝ, the volume per row of the switch sending each row to a at score 0 or to b at score −s is within C·r·(‖a‖ + ‖b‖)·ln(2 + ln|R|) of ∫ (r·‖a − b‖·√(ln|R|)·z − s)⁺ dγ(z). Its proof rests on an explicit bound for the Bose density.
 
 Statements about prices on the site space quantify over all of them; later parts construct them.
@@ -297,9 +297,9 @@ Locators: OAI26RHE Section 3.10 (pp. 301–302); OAI26lib HeckeWeil/T/Defs.lean 
   - In law (5), the members of a block family have disjoint supports: an element where two members are nonzero would have the same data as itself at a point of u. So the entries of the sum are entries of single members, and soft_0 is the maximum.
   - In law (6), both sides carry the same entries.
 
-  It is a price at no width function with W(u) > 0 for some u of two sites. The diagonal Σ_(j<q) ⊗_(a∈u) e_j has entry size 0, while law (5) asks for W(u)·ln q (ArithmeticTensorPrices §8.4, Checks).
+  It is a price at no width function with W(u) > 0 for some u of two sites. For q ≥ 2 the diagonal Σ_(j<q) ⊗_(a∈u) e_j has entry size 0, while law (5) asks for W(u)·ln q > 0 (ArithmeticTensorPrices §8.4, Checks).
 - *Cut prices.* For A ⊆ S and g ≥ 0, ln 2 times the cut price of ArithmeticTensorPrices §8.4 is g·ln of the flattening rank across A. By 2.4 it is a price at the cold tariff on S at the cut width W_A. On S = {a, b} with A = {a}, the wire on q letters (the identity matrix with its row leg at a and its column leg at b) has value g·ln q = W_A({a, b})·ln q. This is the case of equality in law (6).
-- *Neither is a Euclidean price on E ≠ 0.* At the Gaussian width, the wire between two distinct points a, b must have value ‖a − b‖·ln q > 0. The entry size gives 0, and so does a cut price when a and b lie on the same side of A.
+- *Neither is a Euclidean price on E ≠ 0.* At the Gaussian width, the wire on q ≥ 2 letters between two distinct points a, b must have value ‖a − b‖·ln q > 0. The entry size gives 0, and so does a cut price when a and b lie on the same side of A.
 
 ### 2.4 Prices at nonarchimedean tariffs
 
