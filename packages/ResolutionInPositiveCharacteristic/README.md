@@ -6,7 +6,7 @@ The headline theorems, over every perfect field k:
 
 - *The reduction* (7.2). GAR_k implies (R)_k, with no induction on the dimension and no resolution invariant. The affine charts of X are subalgebras of its function field; one graded algebra in a rational function field over it, built from colons and multi-Rees algebras, lies in the multi-Rees algebra of every chart and recovers each chart when one variable is inverted.
 - *Resolution by projective modifications* (8.1). (R)_k implies (R₀)_k: every integral X projective over k with a nonempty open U smooth over k has an integral Y smooth over k and an H-projective dominant Y → X that is an isomorphism over U.
-- *Consequences* (Layer 9). Given (R₀)_k: resolution over the regular locus and through flat monomorphisms, smooth models over a projective base, smooth projective models of fields, and lifts of valuation-ring points. Given (R)_k: smooth projective compactifications with strict normal crossings boundary, and both clauses of Jannsen's hypothesis (RS)_k.
+- *Consequences* (Layer 9). Given (R₀)_k: resolution over the regular locus and through flat monomorphisms, smooth models over a projective base, flat smooth models over a curve of a geometrically connected smooth projective variety over its function field, smooth projective models of fields, lifts of valuation-ring points, and smooth projective compactifications. Given (R)_k: smooth projective compactifications with strict normal crossings boundary, and both clauses of Jannsen's hypothesis (RS)_k.
 
 Neighbours. ResolutionOfSingularitiesCharacteristicZero resolves in characteristic zero by blow-ups chosen by an invariant; LocalUniformization works along one valuation at a time; AdicCoefficientsAndComparisonsPartII and LogicAndDefinabilityInNumberTheoryPartII record the published resolution of surfaces and threefolds in positive characteristic; SchemeAndStackFoundations states de Jong's alterations, which are not birational.
 
@@ -36,7 +36,7 @@ Layer guide. Layer 1 descends monomial ideals along retractions. Layer 2 states 
   The library is machine-written and unrefereed, and it was read as text; nothing in it was built. Its statements are stated in prime characteristic, in one universe or in universe 0. Its strongly projective morphisms are the H-projective morphisms, in the form of clause (e) of *H-projective morphisms*. Its Available class bundles the statements (R₀)_k over all perfect fields k of positive characteristic, in universe 0. Every route below is written here in full.
 - **Formal statements.** The companion Lean file states, in the namespace `TauCetiRoadmap.ResolutionInPositiveCharacteristic`:
   - the propositions (R)_k, GAR_k, (R₀)_k and (RS)_k, with the definitions they need;
-  - the implications GAR_k ⇒ (R)_k (7.2) and (R)_k ⇒ (R₀)_k (8.1), the consequences 9.1, 9.2(a) and 9.3 of (R₀)_k, and the consequences 9.4 of (R)_k;
+  - the implications GAR_k ⇒ (R)_k (7.2) and (R)_k ⇒ (R₀)_k (8.1), the consequences 9.1, 9.2(a), 9.2(c), 9.3 and 9.4(c) of (R₀)_k, and the consequences 9.4(a) and 9.4(b) of (R)_k;
   - the comparison 2.2(a).
 
   Their carriers are Mathlib's ideal sheaves, Tau Ceti's blow-ups and strict normal crossings data, `Subalgebra k K` with subsets of K read through their spans, and `Algebra.FormallySmooth`. Four supplier notions are restated there under their names in this roadmap: the integral closure of an ideal (IntegralClosureOfIdealsAndReductions §1.1), monomial ideals and the condition SNC in the form (d) of *monomial ideals along SNC*, the blow-up points of LocalUniformization §2.6, and H-projective morphisms.
@@ -226,7 +226,7 @@ Route: (a) A ∖ 𝔭 consists of units of R, so A_𝔭 ⊆ R. If x ∈ R with d
 
 ### 3.3 Smoothness off a subspace, resolving, and regularity
 
-For an algebra A and a subspace M, the *blow-up points* of M over A and the *charts* A[M/g], g ∈ M nonzero, are those of the A-module A·M in *blow-up points*. Here R·M = R·(A·M) for every algebra R ⊇ A, and A[M/g] = A[(A·M)/g].
+For an algebra A and a subspace M, the *blow-up points* of M over A and the *charts* A[M/g], g ∈ M nonzero, are those of the A-module A·M in *blow-up points*. Here R·M = R·(A·M) for every algebra R ⊇ A, and A[M/g] = A[(A·M)/g]. That section defines them for a nonzero module, so blow-up points of M exist only when A·M ≠ 0.
 
 Define, for an algebra A and subspaces a and I (OAI26lib, RES/Graded/Basic.lean: SmoothOff, Resolves; BL/LocalRings.lean: IsPoint, chart):
 
@@ -251,6 +251,7 @@ Route: the residue field of R is a field extension of k essentially of finite ty
   - These are regular, so formally smooth.
   - The ideal cut by a at the origin of k[t] is (t²), which is monomial.
 - *A span with the right support that does not resolve.* For the same A, I = A·t² has V(I) = V(a) in Spec A. Its chart at t² is A itself, whose local ring at the singular point is a blow-up point (*blow-up points*, (b)) and is not regular. So I does not resolve a.
+- *The zero subspace has no blow-up points.* For a local algebra A and M = 0, the ring R = A satisfies every other clause: R·M = 0 is principal, and a local S ⊇ A dominated by R is A itself. But the blow-up of the zero ideal is empty (2.2, Checks), so a definition without A·M ≠ 0 would give a point of an empty blow-up.
 
 ### Examples
 
@@ -406,9 +407,9 @@ Route:
 
 ### 5.4 Total-coordinate centres
 
-Define: for a subspace H of L, a *total-coordinate centre* of H is a marking (I_i) such that I_i ⊆ a_i and I_i = D_i·N_i for a subspace N_i, where D_i = ∏_j M_ij. In addition, for some n and every S containing ε(A_i) and B in which every M_ij·t_j is a unit, S·ε(I_i) = S·ε(D_i)ⁿ⁺¹·H (OAI26lib, RES/Atlas/CoxSystem.lean: CoxCenter).
+Define: for a subspace H of L, a *total-coordinate centre* of H is a marking (I_i) such that I_i ⊆ a_i and I_i = D_i·N_i for a subspace N_i, where D_i = ∏_j M_ij. In addition, every S containing ε(A_i) and B in which every M_ij·t_j is a unit has S·ε(I_i) = S·ε(D_i)ⁿ·H for some n ≥ 0, which may depend on S (OAI26lib, RES/Atlas/CoxSystem.lean: CoxCenter, CoxCenter.extension_eq).
 
-Prove: given an envelope (B, b), every nonzero finite homogeneous span H of B has a total-coordinate centre (OAI26lib, RES/Atlas/HomogeneousCenter.lean: exists_coxCenter).
+Prove: given an envelope (B, b), every nonzero finite homogeneous span H of B has a total-coordinate centre, and one whose exponent is the same number n + 1 ≥ 1 for every such S (OAI26lib, RES/Atlas/HomogeneousCenter.lean: exists_coxCenter).
 
 *Needs:* 4.1, 5.1, 5.2, 5.3.
 
@@ -417,11 +418,12 @@ Route:
 1. Write H = B·span{ε(c_x)·t^(d_x) : x ∈ s}, with these terms in B. Take n ≥ every d_x(j), and put I_i = D_i·∑_x c_x·∏_j M_ij^(n − d_x(j)).
 2. *Contained in a_i.* Each c_x lies in A_i·∏_j M_ij^(d_x(j)) (5.3), so I_i ⊆ A_i·D_iⁿ⁺¹ ⊆ a_i.
 3. *A marking.* (I_i) is a marking by 5.1(b), and it is nonzero because some c_x ≠ 0.
-4. *The formula.* Where every M_ij·t_j is a unit for S, ε(c·∏_j M_ij^(n−d_j))·∏_j (M_ij·t_j)^(d_j) = ε(D_i)ⁿ·ε(c)·t^d. Summing over x and multiplying by ε(D_i) gives the formula.
+4. *The formula.* Where every M_ij·t_j is a unit for S, ε(c·∏_j M_ij^(n−d_j))·∏_j (M_ij·t_j)^(d_j) = ε(D_i)ⁿ·ε(c)·t^d. Summing over x and multiplying by ε(D_i) gives S·ε(I_i) = S·ε(D_i)ⁿ⁺¹·H for every such S.
 
 **Checks.**
 
 - *The unit span.* For H = B, take the single term 1 with d = 0 and n = 0. Then I_i = D_i, and S·ε(D_i) = S·ε(D_i)·B.
+- *The exponent belongs to the centre, not to the definition.* For the one-chart data A = k[x], a = x·k[x] (5.3, Checks), D = a, and H = x·B, the single term x with d = 0. The construction gives I = x²·k[x], with S·x² = S·x·H. Also I′ = x·k[x] = D·A is a centre, with exponent 0: S·x = S·H. In the lift S at the origin (5.5, Checks), x is not a unit, so S·x ≠ S·xᵐ·H = S·xᵐ⁺¹ for every m ≥ 1. A definition that demanded a positive exponent would exclude I′.
 
 ### 5.5 Lifts and descent
 
@@ -442,7 +444,7 @@ Route:
 1. (a) A quotient u/v of polynomials in the g_j t_j that lies in ε(K) equals u(1)/v(1), with v(1) a unit of R; this gives S ∩ ε(K) = ε(R). Elements outside the localising prime map to units of R, so the retraction extends to φ. The g_j t_j map to 1, so they are units of S. Hence M_ij·t_j ⊆ ε(R)·g_j t_j ⊆ S, and t_δ(i) = g_δ(i)t_δ(i) is a unit. B ⊆ R_i ⊆ S, and S·b = S·ε(a_i) by 5.3.
 2. For minimality: such a T contains R[g_j t_j]. The elements of that ring outside the localising prime are units of S, hence of T. So S ⊆ T.
 3. (b) Each M_ij·t_j is a unit span for S′, so ε(M_ij) is principal and nonzero over S′, and so is ε(D_i). Then 5.4 gives S′·ε(I_i) = S′·u·H with u ≠ 0. Over the local S′, a nonzero principal span is generated by one of its own elements (3.1(a)), which gives the second statement.
-4. (c) *Support.* If a_i is a unit for a local R ⊇ A_i, so is D_i (5.2). In the lift S, b is a unit, hence so is H, as H resolves b, and so is ε(I_i) = ε(D_i)ⁿ⁺¹·H. Applying φ to an equation 1 = ∑ sₖ·ε(yₖ) with yₖ ∈ I_i gives 1 ∈ R·I_i. Conversely I_i ⊆ a_i.
+4. (c) *Support.* If a_i is a unit for a local R ⊇ A_i, so is D_i (5.2). In the lift S, b is a unit, hence so is H, as H resolves b, and so is ε(I_i), since S·ε(I_i) = S·ε(D_i)ⁿ·H for the exponent n of S (5.4). Applying φ to an equation 1 = ∑ sₖ·ε(yₖ) with yₖ ∈ I_i gives 1 ∈ R·I_i. Conversely I_i ⊆ a_i.
 5. *Blow-up points.* Let R be a blow-up point of I_i over A_i. D_i divides the nonzero principal span I_i over the local R, so it is principal (3.1(b)); take the lift S.
 6. *S is a blow-up point of H over B.* H is principal over S by (b). Let T ⊇ B be local, with H principal over T and T dominated by S.
    - t_δ(i) is a unit of T, so T contains ε(A_i) and the M_ij·t_j (5.3).
@@ -638,6 +640,8 @@ Route:
 3. (R)_k with B = ∅ gives I with V(I) = X ∖ U and f : Y → X, the blow-up. Y is integral and smooth over k, f is proper and an isomorphism over U, and f is dominant since f(Y) ⊇ U is dense.
 4. Y is projective over k (Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.isProjectiveOver_blowup`), hence H-projective over Spec k (*H-projective morphisms*, (c)). So f is H-projective by *H-projective morphisms* (d).
 
+The source reaches step 4 through the ampleness of a twist instead: if g : Y → X is quasi-compact with X quasi-compact, L is an invertible sheaf on Y ample relative to g and M is an ample invertible sheaf on X, then L ⊗ g*M^m is ample on Y for all large m. This general statement is Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyAmple.eventually_isAmple_mul_pullback_pow`, whose hypotheses of relative ampleness and ampleness already force g and X to be quasi-compact. The source applies it to I·O_Y, ample relative to the blow-up, and to the pullback of O(1) along a closed immersion of X into a projective space over k, and obtains the embedding of step 4 from the resulting ample invertible sheaf on Y.
+
 **Checks.**
 
 - *Already smooth.* For X smooth and projective and U = X: a = I(∅) = O_X, so I = O_X, f is an isomorphism, and Y = X.
@@ -653,7 +657,7 @@ A smooth projective variety as its own model. The projective cuspidal cubic reso
 
 ## Layer 9: Consequences
 
-Throughout, k is a perfect field. "Projective over k" is as in Conventions; projective morphisms are H-projective (*H-projective morphisms*). Statements 9.1–9.3 are made given (R₀)_k, and 9.4 is made given (R)_k.
+Throughout, k is a perfect field. "Projective over k" is as in Conventions; projective morphisms are H-projective (*H-projective morphisms*). Statements 9.1–9.3 and 9.4(c) are made given (R₀)_k, and 9.4(a) and (b) are made given (R)_k.
 
 Scheme-theoretic images are Mathlib's `AlgebraicGeometry.Scheme.Hom.image`. Tau Ceti states that the image of an integral scheme is integral (`AlgebraicGeometry.Scheme.Hom.isIntegral_image`), that its underlying set is the closure of the image of a reduced source (`AlgebraicGeometry.Scheme.Hom.range_imageι_of_isReduced`), and that images of quasi-compact morphisms commute with flat base change (`AlgebraicGeometry.Scheme.Hom.imagePullbackIso`, from `AlgebraicGeometry.Scheme.Hom.ker_eq_comap_of_isPullback_of_flat`). So let h : X → P be quasi-compact with h = q∘h′, where q : P′ → P is a flat monomorphism and h′ is a closed immersion. The base change of h along the monomorphism q is h′, whose image is X, so the image Z of h has Z ×_P P′ = X. This is cited below as *images along flat monomorphisms*.
 
@@ -680,14 +684,15 @@ Route:
 
 ### 9.2 Relative forms
 
-Prove, given (R₀)_k (OAI26lib, FFR/Relative.lean: projective_closure, relative_modification, relative_model, smooth_model):
+Prove, given (R₀)_k (OAI26lib, FFR/Relative.lean: projective_closure, relative_modification, relative_model, smooth_model; FFR/Curve.lean: curve_model):
 
 - (a) Let B be projective over k, g : S → B a flat, quasi-compact monomorphism, X integral with every local ring regular, and f : X → S H-projective. There are Y integral and smooth over k, p : Y → B H-projective, and i : X → Y with (i, f, p, g) a cartesian square.
 - (b) In particular, let S = Spec K for a field K, with g : Spec K → B a flat, quasi-compact monomorphism. Then every X integral, H-projective and smooth over K is the fibre over g of some Y integral and smooth over k, H-projective over B.
+- (c) *Models over a curve.* Let B be smooth, H-projective and geometrically connected over k, of dimension 1, η : Spec K → B a flat monomorphism from the spectrum of a field, and X smooth, H-projective and geometrically connected over K. There are Y integral, smooth and geometrically connected over k with dim Y = 1 + dim X, p : Y → B H-projective, flat and surjective, and i : X → Y with (i, X → Spec K, p, η) a cartesian square. Dimensions are Krull dimensions of the underlying spaces.
 
-*Lean:* `TauCetiRoadmap.ResolutionInPositiveCharacteristic.exists_relative_model` for (a).
+*Lean:* `TauCetiRoadmap.ResolutionInPositiveCharacteristic.exists_relative_model` for (a) and `TauCetiRoadmap.ResolutionInPositiveCharacteristic.exists_curve_model` for (c).
 
-*Needs:* 9.1; StableReduction Layer 2 (H-projective morphisms); Tau Ceti `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`, `AlgebraicGeometry.Scheme.Hom.isIntegral_image` and `AlgebraicGeometry.Scheme.Hom.imagePullbackIso`; Mathlib `AlgebraicGeometry.Scheme.Hom.image`.
+*Needs:* 9.1; SchemeAndStackFoundations §§0.8 and 4.9; SchemeAndStackFoundations Layer 0 (flat monomorphisms); StableReduction Layer 2 (H-projective morphisms); Tau Ceti `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`, `AlgebraicGeometry.Scheme.Hom.isIntegral_image`, `AlgebraicGeometry.Scheme.Hom.imagePullbackIso`, `TauCeti.AlgebraicGeometry.isIntegral_of_connected_of_isRegularLocalRing_stalk`, `AlgebraicGeometry.Scheme.appTop_bijective_of_geometricallyReduced_of_geometricallyConnected`, `TauCeti.AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_toNat_trdeg_residueField` and `TauCeti.AlgebraicGeometry.trdeg_residueField_eq_add_of_over`; Mathlib `AlgebraicGeometry.Scheme.Hom.image`, `AlgebraicGeometry.GeometricallyConnected.iff_geometricallyConnected_fiber`, `AlgebraicGeometry.GeometricallyConnected.comp`, `AlgebraicGeometry.UniversallyOpen.of_flat`, `IsDiscreteValuationRing.TFAE` and `MaximalSpectrum.iInf_localization_eq_bot`.
 
 Route:
 
@@ -695,11 +700,20 @@ Route:
 2. Z is integral (Tau Ceti `AlgebraicGeometry.Scheme.Hom.isIntegral_image`) and H-projective over B, hence projective over k (*H-projective morphisms*, (b) and (c)). Z ×_B S = Z ×_(ℙⁿ_B) ℙⁿ_S = X (*images along flat monomorphisms*), so X → Z is a base change of g, a flat monomorphism.
 3. 9.1(b) for Z and X → Z gives Y → Z, and p = Y → Z → B is H-projective (*H-projective morphisms*, (b)). The two cartesian squares paste.
 4. (b) A scheme smooth over a field has regular local rings (Tau Ceti `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`).
+5. (c) *The base and the fibre.* B and X are connected, being geometrically connected, and have regular local rings, being smooth over fields, so they are integral (Tau Ceti `TauCeti.AlgebraicGeometry.isIntegral_of_connected_of_isRegularLocalRing_stalk`). The local ring of B at the image of η is K (*flat monomorphisms*), a field, so that image is the generic point of B and K is the function field of B. Hence K has transcendence degree dim B = 1 over k (Tau Ceti `TauCeti.AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_toNat_trdeg_residueField` at the generic point).
+6. *The model.* B is projective over k (*H-projective morphisms*, (c)), η is quasi-compact as Spec K is quasi-compact and B separated, and X has regular local rings. So (a), with S = Spec K and g = η, gives Y integral and smooth over k, p : Y → B H-projective and i with (i, X → Spec K, p, η) cartesian: X is the generic fibre of p.
+7. *Flat and surjective.* X is nonempty, so the generic point of B lies in p(Y), which is closed since p is proper (*H-projective morphisms*, (a)). So p is surjective. B is integral, Noetherian, regular and of dimension one, hence a Dedekind scheme, and the integral Y dominates it, so p is flat (SchemeAndStackFoundations §0.8, flatness over Dedekind bases).
+8. *p_*O_Y = O_B.* X is proper, smooth and geometrically connected over K, so Γ(X, O_X) = K (Tau Ceti `AlgebraicGeometry.Scheme.appTop_bijective_of_geometricallyReduced_of_geometricallyConnected`). Let V ⊆ B be a nonempty affine open with ring A and h ∈ Γ(p⁻¹V, O_Y). X lies in p⁻¹(V), and the restriction of h to X is an element of K, which is the germ of h at the generic point of Y, read in the function field of Y. At a closed point b ∈ V the local ring O_B,b is regular of dimension one, hence a valuation ring of K (Mathlib `IsDiscreteValuationRing.TFAE`). Choose y over b. If h ∉ O_B,b, then h⁻¹ lies in the maximal ideal of O_B,b, hence in that of O_Y,y, since O_B,b → O_Y,y is local; but h ∈ O_Y,y, so 1 = h·h⁻¹ would lie in that maximal ideal. So h lies in the localisation of A at every maximal ideal, hence in A (Mathlib `MaximalSpectrum.iInf_localization_eq_bot`), and Γ(p⁻¹V, O_Y) = A.
+9. *Geometric connectedness.* By Zariski's connectedness theorem for the proper p between Noetherian schemes (SchemeAndStackFoundations §4.9), the fibres of p are geometrically connected, so p is geometrically connected (Mathlib `AlgebraicGeometry.GeometricallyConnected.iff_geometricallyConnected_fiber`). p is flat and of finite presentation and the structure map of B is smooth, so both are universally open (Mathlib `AlgebraicGeometry.UniversallyOpen.of_flat`), and Y is geometrically connected over k (Mathlib `AlgebraicGeometry.GeometricallyConnected.comp`).
+10. *Dimension.* p maps the generic point of Y to that of B, so it lies in X, as the generic point of X, with one residue field F, the function field of Y. Then dim Y = trdeg_k F and dim X = trdeg_K F (Tau Ceti `TauCeti.AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_toNat_trdeg_residueField`), and trdeg_k F = trdeg_k K + trdeg_K F (Tau Ceti `TauCeti.AlgebraicGeometry.trdeg_residueField_eq_add_of_over`), with trdeg_k K = 1 by step 5.
 
 **Checks.**
 
 - *Trivial base change.* For S = B and g the identity, Z = X. If X is moreover smooth over k, Y = X works.
 - *Flatness is needed for images.* For h the inclusion of 𝔸¹ ∖ {0} in 𝔸¹ and q the origin Spec k → 𝔸¹, a monomorphism that is not flat, the image of h is 𝔸¹. Its base change along q is a point, while the base change of h is empty, with empty image.
+- *A product over the line.* In (c), let B = ℙ¹_k, η its generic point with K = k(t), and X = ℙ¹_K. Then Y = ℙ¹_k × ℙ¹_k with p the first projection is a witness: p is flat and surjective, Y is geometrically connected, and dim Y = 2 = 1 + 1. For X = Spec K, Y = B and p the identity, with dim B = 1 = 1 + 0.
+- *The base must be a curve.* For B = Spec k, a flat monomorphism Spec K → Spec k is an isomorphism (*flat monomorphisms*), so the cartesian square forces Y ≅ X and dim Y = dim X, never 1 + dim X. This is why (c) asks dim B = 1.
+- *X must be geometrically connected.* Let k = 𝔽_p, B = ℙ¹_k, K = k(t) and X = Spec 𝔽_(p²)(t), finite étale over K, so smooth and H-projective, but not geometrically connected. If Y is integral, smooth and proper over k with generic fibre X, the elements of 𝔽_(p²) ⊆ k(Y) are integral over k, so they lie in every local ring of the normal Y and in Γ(Y, O_Y). Then Γ(Y ×_k 𝔽_(p²), O) contains 𝔽_(p²) ⊗_k 𝔽_(p²) ≅ 𝔽_(p²) × 𝔽_(p²), which has a nontrivial idempotent, so Y is not geometrically connected over k.
 
 ### 9.3 Models of fields and lifting of valuation-ring points
 
@@ -737,9 +751,13 @@ Prove, given (R)_k (OAI26lib, FFR/Compactify.lean: smooth_compactify, which comp
 - (a) *Compactification.* Every X integral, smooth and H-quasi-projective over k has a dense open immersion X → Y over k, with Y integral, smooth and projective over k and SNC(Y ∖ X, ∅). In particular Y ∖ X is a strict normal crossings support (*monomial ideals along SNC*, (b)).
 - (b) (RS1)_k and (RS2)_k hold.
 
-*Lean:* `TauCetiRoadmap.ResolutionInPositiveCharacteristic.exists_snc_compactification` for (a), and `TauCetiRoadmap.ResolutionInPositiveCharacteristic.ResolutionHypothesis` with `TauCetiRoadmap.ResolutionInPositiveCharacteristic.resolutionHypothesis_of_logResolutionByOneBlowup` for (b); birational means an isomorphism over a dense open whose preimage is dense.
+Prove, given (R₀)_k (OAI26lib, FFR/Compactify.lean: smooth_compactify):
 
-*Needs:* 2.3; SchemeAndStackFoundations Layer 4 (monomial ideals along SNC); StableReduction Layer 2 (H-projective morphisms); Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.isProjectiveOver_blowup`, `AlgebraicGeometry.Scheme.IsProjectiveOver.sigma`, `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`, `AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_isRegularLocalRing_stalk`, `AlgebraicGeometry.Scheme.Hom.isIntegral_image`, `AlgebraicGeometry.Scheme.Hom.range_imageι_of_isReduced` and `AlgebraicGeometry.Scheme.Hom.imagePullbackIso`; Mathlib `AlgebraicGeometry.Scheme.Hom.image`.
+- (c) *Compactification without a boundary condition.* Every X integral, smooth and H-quasi-projective over k has a dense open immersion X → Y over k, with Y integral, smooth and projective over k. Where (R)_k holds, (a) gives it too.
+
+*Lean:* `TauCetiRoadmap.ResolutionInPositiveCharacteristic.exists_snc_compactification` for (a), `TauCetiRoadmap.ResolutionInPositiveCharacteristic.ResolutionHypothesis` with `TauCetiRoadmap.ResolutionInPositiveCharacteristic.resolutionHypothesis_of_logResolutionByOneBlowup` for (b), and `TauCetiRoadmap.ResolutionInPositiveCharacteristic.exists_smooth_compactification` for (c); birational means an isomorphism over a dense open whose preimage is dense.
+
+*Needs:* 2.3, 9.1; SchemeAndStackFoundations Layer 4 (monomial ideals along SNC); StableReduction Layer 2 (H-projective morphisms); Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.isProjectiveOver_blowup`, `AlgebraicGeometry.Scheme.IsProjectiveOver.sigma`, `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`, `AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_isRegularLocalRing_stalk`, `AlgebraicGeometry.Scheme.Hom.isIntegral_image`, `AlgebraicGeometry.Scheme.Hom.range_imageι_of_isReduced` and `AlgebraicGeometry.Scheme.Hom.imagePullbackIso`; Mathlib `AlgebraicGeometry.Scheme.Hom.image`.
 
 Route:
 
@@ -750,25 +768,28 @@ Route:
 5. (RS2). U is Noetherian with regular, hence domain, local rings. So it is the disjoint union of finitely many integral open and closed affine pieces U_i, each closed in some 𝔸ⁿ_k ⊆ ℙⁿ_k, hence H-quasi-projective.
 6. (a) gives compactifications Y_i. Their disjoint union is projective over k (Tau Ceti `AlgebraicGeometry.Scheme.IsProjectiveOver.sigma`) and smooth. The condition SNC(D, ∅) is local, so it holds for the union of the boundaries, which is a strict normal crossings support by *monomial ideals along SNC* (b).
 7. *Jannsen's wording.* On a scheme smooth over the perfect k, regular closed subschemes are smooth. A ν-fold intersection of components is cut out locally by ν parameters, so it is smooth of codimension ν, which is the condition of Jan16, Definition 4.18.
+8. (c) Step 1 gives X̄, integral and projective over k, with X a dense open subscheme. The open immersion j : X → X̄ is a flat monomorphism, and X has regular local rings (Tau Ceti `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`). 9.1(b) for X̄ and j gives Y integral and smooth over k, f : Y → X̄ H-projective and i : X → Y with (i, id_X, f, j) cartesian. Then i is a base change of j, so an open immersion, and its image is nonempty in the integral Y, so dense. Y is projective over k (*H-projective morphisms*, (b) and (c)), and i followed by Y → Spec k is j followed by X̄ → Spec k, the structure map of X.
 
 **Checks.**
 
 - *Already projective.* For X projective in (a), X̄ = X and a = O_X, so Y = X with empty boundary.
 - *(RS1) for regular X.* The non-regular set is empty, a = O_X, and X̃ = X.
 - *(RS2) for the line and the torus.* For U = 𝔸¹, X = ℙ¹ with boundary {∞}, one regular point of codimension one. For U = 𝔸¹ ∖ {0}, the boundary is {0, ∞}.
+- *(c) for the line.* For X = 𝔸¹, X̄ = ℙ¹ is already smooth, and Y = ℙ¹ with its dense open immersion of 𝔸¹ is a witness. (c) asks for no condition on the boundary {∞}, and its premise (R₀)_k is the weaker one (8.1).
 
 ### Examples
 
-The punctured line over the origin, where images do not commute with a base change that is not flat. The cusp and its normalisation, as a model and as a lift of a valuation-ring point. The line and the torus compactified.
+The punctured line over the origin, where images do not commute with a base change that is not flat. The product of two projective lines as a model over a curve, and a constant field extension, which has no geometrically connected model. The cusp and its normalisation, as a model and as a lift of a valuation-ring point. The line and the torus compactified.
 
 ### Dependencies
 
-All four sections use the H-projective morphisms of StableReduction §2.9. 9.1 uses 8.1, the flat monomorphisms of SchemeAndStackFoundations §0.32, Tau Ceti's comparison of regular with smooth and Mathlib's smooth locus. 9.2 uses 9.1, Tau Ceti's scheme-theoretic images and regularity of smooth schemes. 9.3 uses 9.1, Tau Ceti's scheme-theoretic images and Mathlib's valuative criterion. 9.4 uses 2.3, the strict normal crossings comparison of SchemeAndStackFoundations §4.26, Tau Ceti's scheme-theoretic images, projectivity of blow-ups, projectivity of coproducts and comparison of regular with smooth.
+All four sections use the H-projective morphisms of StableReduction §2.9. 9.1 uses 8.1, the flat monomorphisms of SchemeAndStackFoundations §0.32, Tau Ceti's comparison of regular with smooth and Mathlib's smooth locus. 9.2 uses 9.1, Tau Ceti's scheme-theoretic images and regularity of smooth schemes, and for (c) the flat monomorphisms of SchemeAndStackFoundations §0.32, flatness over Dedekind bases and Zariski's connectedness theorem from SchemeAndStackFoundations §§0.8 and 4.9, Tau Ceti's integrality of connected regular schemes, global functions of geometrically connected proper schemes and dimension through transcendence degrees, and Mathlib's geometric connectedness, universal openness of flat morphisms, discrete valuation rings and intersections of localisations. 9.3 uses 9.1, Tau Ceti's scheme-theoretic images and Mathlib's valuative criterion. 9.4 uses 2.3, 9.1 for (c), the strict normal crossings comparison of SchemeAndStackFoundations §4.26, Tau Ceti's scheme-theoretic images, projectivity of blow-ups, projectivity of coproducts and comparison of regular with smooth.
 
 ## Downstream consumers
 
 - *A Part II of this roadmap*, ResolutionInPositiveCharacteristicPartII, has GAR_k for perfect fields of positive characteristic as its subject, in the language of Layers 3 and 4. With it, 7.2, 8.1 and Layer 9 give (R)_k, (R₀)_k and the consequences without hypothesis.
 - *Roadmaps that could cite this one.* LogicAndDefinabilityInNumberTheoryPartII takes RS(𝔽₂) as a hypothesis in its Conventions; that hypothesis is (RS)_k of 9.4 at k = 𝔽₂, which follows from (R)_𝔽₂.
+- *DivisorClassesOnSurfacesOverFiniteFields*, a planned roadmap, records a resolution statement (R) and its weaker form (R₀), inputs of the formal route to its function-field statement. Its (R) is (R)_k of 2.3 over the perfect fields of positive characteristic, clause by clause: its centre with prescribed support is the ideal sheaf I with V(I) = V(a); its blow-up is a blow-up of I in Rees-chart form (2.2, which identifies it with Tau Ceti's blow-up); its marked log resolution is LR(π, X ∖ V(a), {a} ∪ B, f) with the condition SNC of 2.3, a marked ideal sheaf J being carried to f⁻¹J; its integrally closed powers are the clause of 2.3 that every Iⁿ, n ≥ 1, is integrally closed in the sense of 2.1; and like 2.3 it bounds no dimension. Its (R₀) is (R₀)_k of 8.1, and its implication from (R) to (R₀) has the route of 8.1. So, given GAR_k, it can take (R) from 7.2, (R₀) from 8.1 and the consequences of (R₀) from Layer 9.
 
 ## Scope and ownership
 
@@ -798,11 +819,12 @@ Stated elsewhere and used here, not restated:
 
 - IntegralClosureOfIdealsAndReductions: the integral closure of an ideal (§1.1).
 - IntegralClosureOfIdealsAndReductionsPartII: integral closure and localisation (§5.2).
-- Tau Ceti: the stalks of powers of an ideal sheaf; the integrality and properness of a blow-up and its isomorphism off the centre; gluing of ideal sheaves on an open cover; strict normal crossings data; the integrality of scheme-theoretic images and their flat base change.
+- SchemeAndStackFoundations: flatness over Dedekind bases (§0.8) and Zariski's connectedness theorem (§4.9).
+- Tau Ceti: the stalks of powers of an ideal sheaf; the integrality and properness of a blow-up and its isomorphism off the centre; gluing of ideal sheaves on an open cover; strict normal crossings data; the integrality of scheme-theoretic images and their flat base change; the integrality of connected regular schemes, the global functions of geometrically connected proper schemes, dimension through transcendence degrees, and the ampleness of twists of relatively ample invertible sheaves.
 
 Not in this roadmap:
 
-- GAR_k itself and models over a curve. Both are the subject of a Part II of this roadmap. No roadmap cited here proves GAR_k, so every statement here that uses it is an implication. Models over a curve are smooth projective models, over a curve, of a geometrically connected smooth projective variety over its function field, of the right dimension; their route needs the geometric connectedness of the model through p_*O_Y = O_B and a count of dimensions.
+- GAR_k itself, the subject of a Part II of this roadmap. No roadmap cited here proves GAR_k, so every statement here that uses it is an implication.
 - characteristic zero, which is ResolutionOfSingularitiesCharacteristicZero's and WeightedResolutionCharacteristicZero's;
 - non-integral schemes, non-perfect fields, regular centres, sequences of blow-ups, functoriality and strict transforms.
 
@@ -819,9 +841,9 @@ Nearby objects.
 Comparison with the source. OAI26lib, an unrefereed, machine-written Lean library that was not built here, contains closed terms for GAR_k in positive characteristic and, from it, for (R)_k, (R₀)_k and the consequences. Nothing in this roadmap rests on those terms. Its theorems are implications, and their routes are written here. The differences from the source are these:
 
 - (R)_k is stated with Tau Ceti's blow-ups, and 2.2 identifies them with the source's.
-- Projectivity of the modification comes from Tau Ceti's projectivity of blow-ups and from *H-projective morphisms* (d). The source uses relative ampleness of a twist instead.
+- Projectivity of the modification comes from Tau Ceti's projectivity of blow-ups and from *H-projective morphisms* (d). The source uses relative ampleness of a twist instead, the statement of Tau Ceti cited after the route of 8.1.
 - The monomial descent of 1.1, used in 5.5, is an exponent count: ψ = ε∘φ permutes the prime factors xᵢ up to units because the exponents of the monomial generator are preserved. The source shows, by induction on divisibility, that a prime factor of an element fixed by the idempotent local endomorphism ψ is fixed up to a unit, and then transfers the independence in the cotangent space.
-- The compactification 9.4 carries the boundary condition, which the source omits.
+- The compactification 9.4(a) carries the boundary condition, which the source omits; 9.4(c) is the source's form.
 
 ## Exact supplier contracts
 
@@ -838,6 +860,8 @@ Comparison with the source. OAI26lib, an unrefereed, machine-written Lean librar
 - `Submodule.mem_div_iff_forall_mul_mem` (`Mathlib/Algebra/Algebra/Operations.lean`): the colon (M : N) as the division M / N of submodules (Conventions, 5.2).
 - `MvPolynomial`, `DirectSum.Decomposition`, `Subalgebra`, `Submodule.span`, `LocalSubring`, `PerfectField`: polynomial rings, gradings, subalgebras and spans of a field, local subrings and their domination order, and perfect fields (Layers 3, 4).
 - For the companion Lean file: `MvPolynomial.gradedAlgebra`, `CategoryTheory.IsPullback`, `Algebra.EssFiniteType` and `ValuationRing` (Layers 8, 9).
+- `AlgebraicGeometry.GeometricallyConnected`, `AlgebraicGeometry.GeometricallyConnected.iff_geometricallyConnected_fiber` and `AlgebraicGeometry.GeometricallyConnected.comp` (`Mathlib/AlgebraicGeometry/Geometrically/Connected.lean`), `AlgebraicGeometry.UniversallyOpen.of_flat` (`Mathlib/AlgebraicGeometry/Morphisms/UniversallyOpen.lean`) and `topologicalKrullDim`: geometric connectedness, read on fibres and composed along universally open morphisms, the universal openness of flat morphisms locally of finite presentation, and the dimension of a space (9.2).
+- `IsDiscreteValuationRing.TFAE` (`Mathlib/RingTheory/DiscreteValuationRing/TFAE.lean`) and `MaximalSpectrum.iInf_localization_eq_bot` (`Mathlib/RingTheory/Spectrum/Maximal/Localization.lean`): a Noetherian local domain with one-dimensional cotangent space is a valuation ring, and a domain is the intersection of its localisations at maximal ideals (9.2).
 
 ### From Tau Ceti
 
@@ -850,6 +874,8 @@ Comparison with the source. OAI26lib, an unrefereed, machine-written Lean librar
 - Regular schemes and regular local rings: `TauCeti.AlgebraicGeometry.IsRegular` (`TauCeti/AlgebraicGeometry/Scheme/Regular/Scheme.lean`) and `TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid` (`TauCeti/RingTheory/RegularLocalRing/`) (Conventions, 1.1, 5.2, 5.6).
 - Regular and smooth: `TauCeti.formallySmooth_of_isRegularLocalRing`, `TauCeti.IsRegularLocalRing.of_formallySmooth`, `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`, `AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_isRegularLocalRing_stalk` and `AlgebraicGeometry.Scheme.Hom.smooth_of_isRegularLocalRing_stalk` (`TauCeti/RingTheory/`, `TauCeti/AlgebraicGeometry/Morphisms/Smooth/Regular.lean`) (3.3, 7.2, 8.1, Layer 9).
 - Projectivity: `TauCeti.AlgebraicGeometry.IsProjective`, `AlgebraicGeometry.Scheme.IsProjectiveOver` and `AlgebraicGeometry.Scheme.IsProjectiveOver.sigma` (`TauCeti/AlgebraicGeometry/Morphisms/Projective.lean`, `TauCeti/AlgebraicGeometry/ProjectiveSpectrum/`) (Conventions, 8.1, 9.4).
+- Ampleness of twists: `TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyAmple.eventually_isAmple_mul_pullback_pow` (`TauCeti/AlgebraicGeometry/LineBundle/RelativelyAmple.lean`): for a line-bundle class relatively ample for g : Y → X and an ample class on X, the product with the pullback of a large power of the second is ample (8.1, the source's route).
+- Models over a curve: `TauCeti.AlgebraicGeometry.isIntegral_of_connected_of_isRegularLocalRing_stalk` (`TauCeti/AlgebraicGeometry/IrreducibleOfConnectedDomainStalk.lean`), `AlgebraicGeometry.Scheme.appTop_bijective_of_geometricallyReduced_of_geometricallyConnected` (`TauCeti/AlgebraicGeometry/Geometrically/GlobalSections.lean`), `TauCeti.AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_toNat_trdeg_residueField` and `TauCeti.AlgebraicGeometry.trdeg_residueField_eq_add_of_over` (`TauCeti/AlgebraicGeometry/Scheme/LocalDimension.lean`): a connected locally Noetherian scheme with regular local rings is integral; a universally closed, geometrically reduced and geometrically connected scheme over a field has only constant global functions; on a scheme locally of finite type over a field the closure of a point has dimension the transcendence degree of its residue field; and transcendence degrees of residue fields add along a field extension of the base (9.2).
 
 ### From TauCetiRoadmap.IntegralClosureOfIdealsAndReductions
 
@@ -866,6 +892,9 @@ Sections this roadmap adds, each with its route and Checks in the section itself
 - IntegralClosureOfIdealsAndReductionsPartII §10.4, **Colons by finitely generated fractional modules** (*fractional colons*), at the end of Layer 10 (Krull domains and formally equidimensional local rings), after §10.3. For a domain A with fraction field K and an A-submodule M of K, (A : M) = {x ∈ K : x·M ⊆ A}, which is 1 / M in Mathlib's `Submodule A K`. Prove: (a) for a multiplicative set S ⊆ A and M finitely generated, S⁻¹(A : M) = (S⁻¹A : S⁻¹M); (b) if A is factorial and M ≠ 0 is finitely generated, then (A : M) = d·A for some d ≠ 0 and (A : (A : M)) = d⁻¹·A, so (A : M)·(A : (A : M)) = A. Used in 5.2 (OAI26lib, RES/Atlas/PolarIdeals.lean: polar, mem_polar, mul_polar_le, polar_polar_eq; LA/Factorial.lean: mem_map_colon_of_flat).
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
+
+- §0.8: a morphism from a reduced scheme, each of whose irreducible components dominates the base, to a Dedekind scheme is flat (9.2).
+- §4.9: Zariski's connectedness theorem: a proper morphism f of Noetherian schemes with f_*O = O has geometrically connected fibres (9.2).
 
 Sections this roadmap adds, each with its route and Checks in the section itself:
 

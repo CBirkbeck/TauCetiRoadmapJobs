@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.AlgebraicGeometry.Geometrically.Connected
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Order.CompletePartialOrder
 public import TauCeti.AlgebraicGeometry.Blowup.IdealSheaf
@@ -19,8 +20,9 @@ to state them. Every headline theorem of the roadmap is statable at the pins and
   implies `ResolutionByProjectiveModifications k` (README 8.1);
 * the consequences of `ResolutionByProjectiveModifications k`: resolution over the regular locus
   and through flat monomorphisms (README 9.1), smooth models over a projective base (README
-  9.2(a)), smooth projective models of fields essentially of finite type (README 9.3(a)) and
-  lifting of points with values in valuation rings (README 9.3(b));
+  9.2(a)), flat smooth models over a curve (README 9.2(c)), smooth projective models of fields
+  essentially of finite type (README 9.3(a)), lifting of points with values in valuation rings
+  (README 9.3(b)) and smooth projective compactifications (README 9.4(c));
 * the consequences of `LogResolutionByOneBlowup k`: smooth projective compactifications with
   strict normal crossings boundary (README 9.4(a)) and Jannsen's hypothesis
   `ResolutionHypothesis k` (README 9.4(b)).
@@ -223,11 +225,12 @@ def IsSmoothOff (A : Subalgebra k K) (a : Set K) : Prop :=
   ∀ R : Subalgebra k K, IsLocalRing R → IsLocalizationOf A R → IsUnitFor R a →
     Algebra.FormallySmooth k R
 
-/-- A *blow-up point* of `M` over `A` is a local algebra `R ⊇ A` over which `M` is principal such
-that `R ⊆ S` for every local algebra `S ⊇ A` over which `M` is principal and which `R` dominates
-(LocalUniformization §2.6). -/
+/-- A *blow-up point* of `M` over `A`, for `M` spanning a nonzero `A`-module, is a local algebra
+`R ⊇ A` over which `M` is principal such that `R ⊆ S` for every local algebra `S ⊇ A` over which
+`M` is principal and which `R` dominates (LocalUniformization §2.6). The zero module has no
+blow-up points: the blow-up of the zero ideal is empty. -/
 def IsBlowupPoint (A : Subalgebra k K) (M : Set K) (R : Subalgebra k K) : Prop :=
-  IsLocalRing R ∧ A ≤ R ∧ IsPrincipalOver R M ∧
+  Submodule.span A M ≠ ⊥ ∧ IsLocalRing R ∧ A ≤ R ∧ IsPrincipalOver R M ∧
     ∀ S : Subalgebra k K, IsLocalRing S → A ≤ S → IsPrincipalOver S M → IsDominatedBy S R →
       R ≤ S
 
@@ -323,6 +326,23 @@ theorem exists_relative_model (k : Type u) [Field k] [PerfectField k]
       Smooth (p ≫ B ↘ Spec (.of k)) ∧ IsHProjective p ∧ IsPullback i f p g := by
   sorry
 
+/-- **Models over a curve** (README 9.2(c)), given `(R₀)_k` over a perfect field: let `B` be
+smooth, H-projective and geometrically connected over `k`, of dimension one, `η : Spec K ⟶ B` a
+flat monomorphism from the spectrum of a field, and `X` smooth, H-projective and geometrically
+connected over `K`. Then there are an integral `Y`, an H-projective, flat and surjective
+`p : Y ⟶ B` with `Y` smooth and geometrically connected over `k`, and `i : X ⟶ Y` making `X` the
+fibre product `Y ×_B Spec K`, with `dim Y = 1 + dim X` (OAI26lib, FFR/Curve.lean: curve_model). -/
+theorem exists_curve_model (k : Type u) [Field k] [PerfectField k]
+    (h : ResolutionByProjectiveModifications k) {B X : Scheme.{u}} (s : B ⟶ Spec (.of k))
+    [Smooth s] (hs : IsHProjective s) [GeometricallyConnected s] (hB : topologicalKrullDim B = 1)
+    (K : Type u) [Field K] (η : Spec (.of K) ⟶ B) [Flat η] [Mono η] (f : X ⟶ Spec (.of K))
+    [Smooth f] (hf : IsHProjective f) [GeometricallyConnected f] :
+    ∃ (Y : Scheme.{u}) (p : Y ⟶ B) (i : X ⟶ Y),
+      IsPullback i f p η ∧ IsHProjective p ∧ Flat p ∧ Surjective p ∧ IsIntegral Y ∧
+      Smooth (p ≫ s) ∧ GeometricallyConnected (p ≫ s) ∧
+      topologicalKrullDim Y = 1 + topologicalKrullDim X := by
+  sorry
+
 /-- **Models of fields** (README 9.3(a)), given `(R₀)_k` over a perfect field: every field `K`
 essentially of finite type over `k` has a flat monomorphism `Spec K ⟶ X` over `k` into an
 integral scheme `X` projective and smooth over `k`. -/
@@ -361,6 +381,18 @@ theorem exists_snc_compactification (k : Type u) [Field k] [PerfectField k]
 and `(RS2)_k`. -/
 theorem resolutionHypothesis_of_logResolutionByOneBlowup (k : Type u) [Field k] [PerfectField k]
     (h : LogResolutionByOneBlowup k) : ResolutionHypothesis k := by
+  sorry
+
+/-- **Compactification without a boundary condition** (README 9.4(c)), given `(R₀)_k` over a
+perfect field: every integral `X` smooth and H-quasi-projective over `k` has a dense open
+immersion over `k` into an integral `Y` smooth and projective over `k` (OAI26lib,
+FFR/Compactify.lean: smooth_compactify). -/
+theorem exists_smooth_compactification (k : Type u) [Field k] [PerfectField k]
+    (h : ResolutionByProjectiveModifications k) {X : Scheme.{u}} [IsIntegral X]
+    (π : X ⟶ Spec (.of k)) [Smooth π] (hπ : IsHQuasiProjective π) :
+    ∃ (Y : Scheme.{u}) (_ : Y.Over (Spec (.of k))) (_ : IsIntegral Y) (_ : Y.IsProjectiveOver k)
+      (j : X ⟶ Y), IsOpenImmersion j ∧ Dense (Set.range j) ∧ j ≫ Y ↘ Spec (.of k) = π ∧
+      Smooth (Y ↘ Spec (.of k)) := by
   sorry
 
 end TauCetiRoadmap.ResolutionInPositiveCharacteristic
