@@ -57,7 +57,7 @@ Every statement about prices on the site space is an implication about every pri
     - the cut prices at the cold tariff (2.3);
     - the ℓ² size at an archimedean tariff at the zero width function (2.5).
 - **Junk values.** Where the library assigns a conventional value, the statement here carries the honest hypothesis, and the convention appears only as a remark:
-  - the volume per row is Mathlib's `Filter.limUnder`, an arbitrary real when there is no limit; 7.1(a) proves that the limit exists for full generators;
+  - the volume per row is Mathlib's `Filter.limUnder`, an arbitrary real when there is no limit; 7.1(a) proves that the limit exists for full generators with nonempty rows;
   - Z_q is a Mathlib `tsum`, 0 when the series diverges; 9.1 states where it converges;
   - the library replaces β_q by its positive part; 9.3(a) proves β_q ≥ 0;
   - a supremum in `WithBot ℝ` whose real members are unbounded is −∞; 4.1(a) proves that this does not happen for nonzero tensors.
@@ -202,7 +202,7 @@ This layer defines tariffs, layouts and prices at a tariff on any set of sites a
 When the flag is off, |·| must be nonarchimedean (Mathlib `IsNonarchimedean`). Attached to C:
 - c_C = λ/2 if the flag is on, and 0 otherwise;
 - charge(r) = λ·ln r for r > 0, and charge(0) = −∞;
-- for a finite X and x ∈ K^X, ‖x‖_C = (Σ_i |x_i|²)^(1/2) if the flag is on, and max_i |x_i| otherwise;
+- for a finite X and x ∈ K^X, ‖x‖_C = (Σ_i |x_i|²)^(1/2) if the flag is on, and max_i |x_i| otherwise, and 0 when X is empty;
 - ‖A‖_op = sup_(x≠0) ‖Ax‖_C/‖x‖_C, and 0 when X is empty.
 
 C is *nonarchimedean* if its flag is off. C is *full* if it is nonarchimedean, or if some ring isomorphism K ≅ ℂ (Mathlib `RingEquiv`) carries |·| to the modulus. The *cold tariff* has the trivial absolute value, the flag off and λ = 1.
@@ -226,15 +226,15 @@ Locators: OAI26RHE Section 3.10 (pp. 301–302) gives these rules for the trivia
 
 (b) A *layout* L of a finite set X on a set S of sites consists of an equivalence relation ~_a on X for each a ∈ S, the data at a. It must satisfy two conditions:
 - it separates: x ~_a y for every a implies x = y;
-- it glues: every choice of one class at each site, the class being trivial at all but finitely many sites, is the family of classes of some x ∈ X.
+- it glues: if X is nonempty, then for every family (x_a)_(a∈S) of elements of X some x ∈ X has x ~_a x_a at every a ∈ S.
 
-X = ∅ is allowed. The *support* is the set of sites where ~_a is not the full relation; gluing makes it finite. Equivalently, the map from X to the product of its classes over the support is a bijection.
+X = ∅ is allowed: every relation on ∅ is the full relation, and gluing asks nothing, also when S = ∅. The *support* is the set of sites where ~_a is not the full relation. For nonempty X, the two conditions say exactly that the map from X to the product of its classes over the support is a bijection; so the support has at most log₂|X| sites. For X = ∅ the support is empty, and the empty product has one element while X has none: the empty layout is not a product of classes.
 - *Products.* L × M on X × Y has (x, y) ~_a (x′, y′) iff x ~_a x′ and y ~_a y′.
 - *Atoms.* atom_a(X) has equality at a and the full relation elsewhere.
 - *Dense layouts.* The dense layout of a family of finite sets (Y_a)_(a∈u) is the product Π_a Y_a, each coordinate seen at its site.
 - *Local matrices.* A local matrix from L (on X) to M (on Y) is c·⊗_(a∈u) A_a. Here c ∈ K is a scalar, u is a finite set containing both supports, and A_a is a matrix from the classes of X at a to those of Y at a.
 
-*Dictionary with placed tensors.* A pair (L, T) with T : X → K is a placed tensor of SpectralPointsOfPlacedTensors §1.3. It has one leg at each point a of the support, indexed by the classes at a, and it carries T through the gluing bijection. Under this dictionary:
+*Dictionary with placed tensors.* A pair (L, T) with X nonempty and T : X → K is a placed tensor of SpectralPointsOfPlacedTensors §1.3. It has one leg at each point a of the support, indexed by the classes at a, and it carries T through the gluing bijection. For X = ∅ the only T is the zero function, and (L, T) corresponds to the zero placed tensor with no legs. Under this dictionary:
 - products of layouts are tensor products;
 - atom_a(X) puts every leg at a;
 - local matrices are the scalar multiples of the restrictions ⊗_s A_s of ArithmeticTensorPrices, without the integrality condition.
@@ -251,6 +251,8 @@ Locators: OAI26lib Transcendence/Tensor/Layout.lean (Layout, atom, prod, Pure).
 
 - *Gluing is part of the definition.* On X = {00, 01, 10}, let a see the first letter and b the second. The data separate X, but the choice (1, 1) is not realised. So this is a view (3.1) and not a layout. Adding 11 gives the dense layout {0, 1}², the placed tensor with one binary leg at a and one at b.
 - atom_a(X) has support {a} when |X| ≥ 2, and empty support when |X| ≤ 1.
+- *The empty layout.* X = ∅ on S = ∅ is a layout: separation holds vacuously and gluing asks nothing. The product of its classes over the empty support has one element and X has none, so the bijection is claimed for nonempty X only. Its only tensor is 0, of price −∞ by law (1) of 2.3, as for the zero placed tensor with no legs. Gluing asked of every choice of classes, without the condition X ≠ ∅, would demand a point of ∅ for the empty choice and exclude this layout.
+- *Gluing bounds the support.* On X = {0, 1} with S = ℕ and equality at every site, the data separate, but the family with x_a = 0 for even a and x_a = 1 for odd a is glued by no x. So this is not a layout; its support ℕ would be infinite, while a layout of X has at most log₂ 2 = 1 site in its support.
 
 ### 2.3 Prices at a tariff
 
@@ -416,7 +418,7 @@ Let V be a view of a finite set X on S, s a score for V (or any real function on
 over n ≥ 1, boxes B for V^n, and reals b such that Σ_i s(x_i) = b at every x ∈ B with T^⊗n(x) ≠ 0. The supremum is the least upper bound in ℝ ∪ {−∞} when the real members are bounded above. Mathlib's convention gives −∞ when no member is real or the real members are unbounded; 4.1(a) shows that neither happens for T ≠ 0 and a separating V. P°(V, s; T) is the real value.
 
 For scores s on X and t on Y, and A ∈ K^(Y×X):
-- the *scored norm* is ‖x‖_(C,s) = ‖(e^(s(i)/λ)·|x_i|)_i‖_C;
+- the *scored norm* is the real number ‖x‖_(C,s) = (Σ_i e^(2s(i)/λ)·|x_i|²)^(1/2) if the flag is on, and max_i e^(s(i)/λ)·|x_i| otherwise, and 0 when X is empty; at s = 0 it is ‖x‖_C;
 - the *toll* is toll_C(s, t, A) = charge(sup_(x≠0) ‖Ax‖_(C,t)/‖x‖_(C,s)).
 
 Scored prices are defined for prices on any (S, W).
@@ -718,7 +720,7 @@ Locators: OAI26lib HeckeWeil/T/Sum.lean (tags, sumView, sum, concat).
 - The *volume per row* is v_P(r, g) = lim_(J→∞) (hub°_P(r, g, J) − (J + c_C)·ln|R|) when this limit exists, and 0 when R is empty.
 - The *total volume* is t_P(r, g) = |R|·v_P(r, g).
 
-The library takes the limit with Mathlib's `Filter.limUnder`, an arbitrary real when there is no limit. By 7.1(a) the limit exists for full generators.
+The library takes the limit with Mathlib's `Filter.limUnder`, an arbitrary real when there is no limit. By 7.1(a) the limit exists for full generators with nonempty rows.
 
 *Needs:* §§1.4, 3.3 and 5.1; Mathlib `Filter.limUnder`.
 
@@ -728,12 +730,12 @@ Locators: OAI26RHE Definition 3.151 (p. 304), which puts the rows at (J, 0) and 
 
 **Checks.**
 
-- *The identity wire.* For every price P at a full tariff, hub_P(r, wire_a, J) = (√(J² + r²‖a‖²) + c_C)·ln|R| for J > 0.
+- *The identity wire.* For every price P at a full tariff and nonempty R, hub_P(r, wire_a, J) = (√(J² + r²‖a‖²) + c_C)·ln|R| for J > 0.
   - The unit diagonal entries form a block family on {hub(J), cloud_r(a)}. Each has value 0, by 4.1(b) for single entries.
   - The Gaussian width of the two points is their distance (1.3).
 
-  So v_P(r, wire_a) = 0. At J = 100, r‖a‖ = 1 and |R| = 2, the difference before the limit is ≈ 0.003466.
-- *Why (J + c_C).* Subtracting J·ln|R| alone would leave c_C·ln|R| = (λ/2)·ln|R| ≠ 0 at an archimedean tariff.
+  So v_P(r, wire_a) = 0. With one row the hub price is 0. At J = 100, r‖a‖ = 1 and |R| = 2, the difference before the limit is ≈ 0.003466. For R empty, wire_a is the zero matrix, its hub price is −∞ by 4.1(a), and v_P(r, wire_a) = 0 by the convention for empty R.
+- *Why (J + c_C).* Subtracting J·ln|R| alone would leave c_C·ln|R| = (λ/2)·ln|R| at an archimedean tariff. This is nonzero when |R| ≥ 2: at λ = 1 and two rows it is (ln 2)/2 ≈ 0.346574. With one row it is 0.
 
 ### 5.4 Laws, tilings and good laws
 
@@ -841,13 +843,15 @@ Then g ← h (c). Corollaries:
 - g rescored by t ← g (c) if t ≤ s + c on the support;
 - the entries of g where a score w ≥ 0 (on the support) vanishes ← g (0).
 
-(3) For g and h confined to s₀, a local step of k summands at cost c from h to g gives g ← h (c + u₀·ln k).
+(3) For g and h confined to s₀, a local step of k ≥ 1 summands at cost c from h to g gives g ← h (c + u₀·ln k).
 
 (4) Concatenations and sums:
 - if g_i ← h_i (c) for all i, then ∥_(s₀) g_i ← ∥_(s₀) h_i (c);
-- if h is confined to s₀, g_i ← h (c) for all i and s₁ ⊆ s₀, then ∥_(s₁) g_i ← h (c + 2u₀·ln|I|);
+- if h is confined to s₀, I is nonempty, g_i ← h (c) for all i and s₁ ⊆ s₀, then ∥_(s₁) g_i ← h (c + 2u₀·ln|I|);
 - g_i ← ∥_(s₁) g (0) if every g_j is confined to s₀ and s₁ ⊆ s₀;
-- if g and h are confined to s₀, T_g = Σ_(i∈I) T_i and (g with coefficients T_i) ← h (c) for all i, then g ← h (c + 2u₀·ln|I|).
+- if g and h are confined to s₀, I is nonempty, T_g = Σ_(i∈I) T_i and (g with coefficients T_i) ← h (c) for all i, then g ← h (c + 2u₀·ln|I|).
+
+With k = 0 or I empty the coefficients of g, or of ∥_(s₁) g_i, vanish, and the comparison holds at cost c by (2).
 
 (5) g ← h (c) gives hub_P(r, g, J) ≤ hub_P(r, h, J) + c for all P and J. If moreover g is full and some price at C exists, then h is full.
 
@@ -885,7 +889,7 @@ Throughout this layer, K is a field, C a full tariff on K, L a law on Site at C,
 ### 7.1 The limit, normalisations, determinants, shifts and products
 
 (a) The limit and its normalisations:
-- For g full, the averaged hub(r, g, J) − (J + c_C)·ln|R| tends to v(g) and is ≥ v(g) for every J.
+- For g full and R nonempty, the averaged hub(r, g, J) − (J + c_C)·ln|R| tends to v(g) and is ≥ v(g) for every J.
 - P ↦ v_P(r, g) is bounded over all prices at C.
 - v(g) = 0 for R empty.
 - For |R| = 1, v(g) = ⟨P(cloud_r view, s; row)⟩, the averaged scored price of the row at the cloud.
@@ -961,7 +965,7 @@ Locators: OAI26lib HeckeWeil/T/VolAPI.lean (total_split, vol_face, vol_gets, tot
 
 (i) Let g be confined to s₀ and tiled by k, and let T_ix = 1 for x = e(i) and 0 otherwise, for a bijection e : R → X. Then |t(g) − Σ_i s(e(i))| ≤ |R|·10·unit_C(r, s₀)·ln k.
 
-(j) For g full, v(collapse g) ≤ λ·ln‖T‖_C − c_C·ln|R|.
+(j) For g full and R nonempty, v(collapse g) ≤ λ·ln‖T‖_C − c_C·ln|R|. Here T ≠ 0, so ‖T‖_C > 0; for R empty, v(collapse g) = 0 by 7.1(a).
 
 (l) For an exact law, g full and a ≥ 0 with a·s a score: v(g rescored a·s and moved by a·) = a·v(g).
 
@@ -989,13 +993,13 @@ Locators: OAI26lib HeckeWeil/T/VolAPI.lean (vol_transl, vol_convex, vol_joint, t
 
 (m) The following hold.
 - Let q be a probability vector on a finite set I, and let c_i(w) → c_i as w → ∞. Then w·ln Σ_i q_i·e^(c_i(w)/w) → Σ_i q_i·c_i.
-- Let w > 0, and let (c_i)_(i∈I) be a countable family of reals with Σ_i e^(c_i/w) = v < ∞. Then the supremum of soft_w over the finite subfamilies is w·ln v.
+- Let w > 0, and let (c_i)_(i∈I) be a nonempty countable family of reals with Σ_i e^(c_i/w) = v < ∞. Then v > 0, and the supremum of soft_w over the finite subfamilies is w·ln v. For I = ∅ the only finite subfamily is empty, and the supremum is −∞.
 - For a probability vector p on a finite set I, −Σ_i p_i·ln p_i ≤ ln|I|. This is the Gibbs variational formula of OnlineConvexOptimization §3.2 at θ = 0.
 
 Route.
 - *Lower bound.* Put y_i = c_i(w)/w, which tends to 0. By convexity of exp (Jensen; Mathlib `convexOn_exp`, `ConvexOn.map_sum_le`), w·ln Σ_i q_i·e^(y_i) ≥ Σ_i q_i·c_i(w) → Σ_i q_i·c_i.
 - *Upper bound.* Since ln z ≤ z − 1 (Mathlib `Real.log_le_sub_one_of_pos`), the left side is at most Σ_i q_i·w·(e^(y_i) − 1). Moreover |e^y − 1 − y| ≤ y² for |y| ≤ 1 (Mathlib `Real.abs_exp_sub_one_sub_id_le`). So w·(e^(y_i) − 1) = c_i(w) + O(c_i(w)²/w) → c_i.
-- *Countable families.* soft_w of a finite subfamily is w·ln of its partial sum. The finite partial sums of a summable family of positive terms have least upper bound v (Mathlib `isLUB_hasSum`), and ln is increasing and continuous.
+- *Countable families.* soft_w of a nonempty finite subfamily is w·ln of its partial sum, and the empty subfamily gives −∞. The finite partial sums of a summable family of positive terms have least upper bound v (Mathlib `isLUB_hasSum`). For any i ∈ I, v ≥ e^(c_i/w) > 0, and ln is increasing and continuous on (0, ∞).
 
 By the conversion of the Conventions, the same statements hold with log₂ and 2^(·), as ArithmeticTensorPrices §8.1 writes soft maxima. This clause belongs beside that section.
 
@@ -1009,6 +1013,7 @@ Locators: OAI26lib HeckeWeil/T/Volume/Gibbs.lean (the expansion in the width and
 
 - *Large width.* For q = (1/2, 1/2) and c = (0, 2), the left side is 1.005000 at w = 100 and 1.000500 at w = 1000, tending to 1 = Σ q_i·c_i. Without the weights q, w·ln(1 + e^(2/w)) ≥ w·ln 2 → ∞.
 - *Countable.* For c_i = −i (i ≥ 0) and w = 1, v = 1/(1 − e^(−1)) ≈ 1.581977 and w·ln v ≈ 0.458675. The subfamily {0, …, 9} gives ≈ 0.458630.
+- *The empty family.* For I = ∅ and w = 1, v = 0 and the supremum is soft_1 of the empty family, −∞. The real expression w·ln v is undefined there, and Mathlib's convention ln 0 = 0 would give 0; this is why I is nonempty.
 
 ### 7.5 Tagged sums
 
@@ -1059,8 +1064,8 @@ Let K be a field, C a full tariff, P a price on Site at C, r ∈ ℝ, s₀ ⊆ �
 (1) For nonzero g and h, fee(g ⊗ h, J, φ ⊕ ψ) = fee(g, J, φ) + fee(h, J, ψ), and fee(g + c, J, φ) = fee(g, J, φ) + c.
 
 (2) Wires and concatenations:
-- For J > 0, fee(wire_0, J, φ) = (J + c_C)·ln Σ_x exp(φ(x)/(J + c_C)).
-- For nonempty I, nonzero g_i confined to s₀ and s₁ ⊆ s₀, fee(∥_(s₁) g_i, J, φ) ≤ (J + c_C)·ln Σ_i exp(fee(g_i, J, φ)/(J + c_C)) + 10·u₀·ln|I|.
+- For J > 0 and R nonempty, fee(wire_0, J, φ) = (J + c_C)·ln Σ_x exp(φ(x)/(J + c_C)). For R empty the fee is 0, the real value of −∞.
+- For J > 0, nonempty I, nonzero g_i confined to s₀ and s₁ ⊆ s₀, fee(∥_(s₁) g_i, J, φ) ≤ (J + c_C)·ln Σ_i exp(fee(g_i, J, φ)/(J + c_C)) + 10·u₀·ln|I|.
 
 Route.
 - (1) comes from Volume/Band.lean, by 4.2(e).
@@ -1078,7 +1083,8 @@ Locators: OAI26lib HeckeWeil/T/FeeAPI.lean (fee_prod, fee_shift, fee_wire, fee_c
 
 **Checks.**
 
-- At φ = 0 and |R| = d, fee(wire_0, J, 0) = (J + c_C)·ln d, the hub price of 5.3 at a = 0.
+- At J > 0, φ = 0 and |R| = d ≥ 1, fee(wire_0, J, 0) = (J + c_C)·ln d, the hub price of 5.3 at a = 0.
+- *J > 0 is needed in the concatenation bound.* At the cold tariff, take one row, one summand g = wire_0 + 1, φ = 0 and s₀ = s₁ = ∅. By (1) and 4.1(b), fee(g, J, 0) = 1, and so is the fee of the concatenation. At J = 1 the bound reads 1 ≤ ln e + 0 = 1, with equality. At J = 0 the quotient by J + c_C = 0 is undefined, and Mathlib's convention x/0 = 0 would turn the bound into the false 1 ≤ 0.
 
 ### 8.2 Fees of partitions
 
@@ -1176,11 +1182,11 @@ Locators: OAI26lib HeckeWeil/Prism/Pupil/Spin.lean.
 
 ### 9.3 Positivity, scaling, splitting and integrability
 
-The statements hold for all q, s, τ and r.
+The statements hold for all q, s, τ and r, within the domains they name.
 
 (a) Positivity, monotonicity and continuity:
 - 0 ≤ σ_q(s, r) ≤ β*(r);
-- σ_0(s, ·) is antitone, and σ_q(s, ·) is continuous on (0, ∞);
+- σ_0(s, ·) is antitone on (0, ∞), and σ_q(s, ·) is continuous on (0, ∞); the assigned value σ_0(s, 0) = 0 lies outside that domain;
 - (s, r) ↦ σ_0(s, r) is continuous on {r > 0}, and σ_0(s, r) → β*(r) as s → 0;
 - β_q ≥ 0;
 - σ_q(s, ·), the densities of F_(q,s), the slices and β_q(‖·‖) are measurable.
@@ -1209,6 +1215,7 @@ Locators: OAI26lib HeckeWeil/Prism/KernelAPI.lean, KernelAPI (scaled_nonneg, sca
 **Checks.**
 
 - At r = 1, β(1) ≈ 0.317084 ≤ β*(1) = 1/π ≈ 0.318310.
+- *Antitone only on (0, ∞).* σ_0(1, 0) = β(0) = 0, while σ_0(1, 1) = β(1) ≈ 0.317084; and σ_0(1, ·) is even, so it is antitone on no interval around 0. On (0, ∞), β(1) ≈ 0.317084 > β(2) ≈ 0.018914.
 - *q = 1.* β_1 = 0, so B_1 = 0, and (c) reads 0 + F_(0,1) = B_0, which holds because F_(0,1) = B_0.
 
 ### 9.4 Lenses and spectra
@@ -1384,13 +1391,13 @@ Locators: OAI26lib HeckeWeil/Prism/FeatureAPI.lean (SaleRules, SaleAPI); instanc
 **Checks.**
 
 - *Atoms at the cold tariff.* ω = 0 on K^×, so P̂(atom_p(s, φ)) is the largest score at a word of nonzero value.
-- *The sum bound is attained.* For GHZ_u(0) on I with W(u) = 1, P̂ = ln|I| (10.4), which equals sup_i P̂(single word) + W(u)·ln|I| = 0 + ln|I|.
+- *The sum bound is attained.* For GHZ_u(0) on a nonempty finite I with W(u) = 1, P̂ = ln|I| (10.4), which equals sup_i P̂(single word) + W(u)·ln|I| = 0 + ln|I|.
 
 ### 10.4 GHZ features and multiplexed sums
 
 These clauses are derived from 10.3, 4.3 and 7.4.
 - P̂(GHZ_u(s)) = soft_(W(u))(s) for finite I.
-- For countable I with W(u) > 0 and Σ_i e^(s_i/W(u)) = v < ∞, P̂(GHZ_u(s)) = W(u)·ln v.
+- For nonempty countable I with W(u) > 0 and Σ_i e^(s_i/W(u)) = v < ∞, P̂(GHZ_u(s)) = W(u)·ln v. For I = ∅ the feature has no words, and P̂(GHZ_u(s)) = −∞ by 10.3(1).
 - On Site, for features seen only in a finite u ∋ 0 with w(u) > 0, e^(P̂(F ⊕ G)/w(u)) = e^(P̂(F)/w(u)) + e^(P̂(G)/w(u)).
 
 Route.
@@ -1583,7 +1590,7 @@ Locators: OAI26RHE Definitions 3.55, 3.56, 3.60, 3.61 and the paragraph "Mask co
 - ρ∘(x·tap(X_i, r_i)) = ρ∘x.
 - For good banks b_i, each below the intercept of r_i, ρ∘(Π_i packet(b_i, X_i)) = [Σ_i ex(raise_(b_i)(r_i), r_i)].
 
-Route. This comes from HeckeWeil/Prism/Root. Its core is the one-row formula (Root/Scalar.lean): one variable tapped at pairs a_i under a top pair c costs ∫ (max_i a_i − c) dB_0. That formula rests on:
+Route. This comes from HeckeWeil/Prism/Root. Its core is the one-row formula (Root/Scalar.lean): one variable tapped at finitely many pairs a_i under a top pair c costs ∫ (max_i a_i − c) dB_0. Here c is a top pair when two conditions hold: c is one of the a_i, and every a_i other than c has intercept strictly below that of c. Then max_i a_i − c vanishes near 0, so the integral is finite by 9.3(d). That formula rests on:
 - one tap (Root/Regular.lean), by the GHZ value of 10.4 and 9.5(f), (g);
 - translates of hinges (Root/Extrusion.lean, Root/Box.lean);
 - a squeeze between differences of hinge sums (Root/Sandwich.lean). The squeeze uses the extension of positive functionals on cones (Mathlib `riesz_extension`), the Riesz–Markov–Kakutani representation (Mathlib `RealRMK.rieszMeasure`) and the determination of a measure by its hinge integrals, 11.5 with μ′ = B_0 (Root/Unique.lean).
@@ -1592,7 +1599,7 @@ The manuscript's basis formula for one row and several taps is this statement, t
 
 Route detail: read by statements only.
 
-*Needs:* §§9.5, 10.4, 11.4, 11.5 and 11.6; Mathlib `riesz_extension`, `RealRMK.rieszMeasure`.
+*Needs:* §§9.3, 9.5, 10.4, 11.4, 11.5 and 11.6; Mathlib `riesz_extension`, `RealRMK.rieszMeasure`.
 
 Locators: OAI26lib HeckeWeil/Prism/MaskAPI.lean (roots, excess, MaskAPI); HeckeWeil/Prism/Root/Scalar.lean, HeckeWeil/Prism/Root/Unique.lean; instance HeckeWeil/Prism/Mask/Proof.lean.
 
@@ -1602,6 +1609,7 @@ Locators: OAI26lib HeckeWeil/Prism/MaskAPI.lean (roots, excess, MaskAPI); HeckeW
 
 - With no banks, the product is 1 and the excess sum is empty: ρ∘1 = [0].
 - *One tap mask.* With b_i the tap mask of r_i, raise_(b_i)(r_i) = r_i, and the excess is ex(r_i, r_i) = 0. This agrees with the first statement at x = 1.
+- *Top pairs in the one-row formula.* Let c = (0, 0) and ‖e‖ = 1. For the pairs c and (e, −1), c is a top pair, the integrand is (⟨e, x⟩ − 1)⁺, zero near 0, and the integral is ln Z_0(1) ≈ 0.458675 (9.5(f)). For the pairs c and (e, 0), c has the largest intercept but ties with a different pair; the integrand ⟨e, x⟩⁺ has infinite B_0-integral (9.5, Checks). For the single pair (e, −1), the pair c of larger intercept is not among the pairs; the integrand is −1 at 0 and is not B_0-integrable near 0.
 
 ### Examples
 
@@ -1609,7 +1617,7 @@ The tap mask (11.2); the Bose excess of a hinge (11.4); B_0 and its hinge integr
 
 ### Dependencies
 
-11.1 needs 10.3. 11.2 needs 9.1 and 11.1. 11.3 needs 11.2. 11.4 needs 9.1 and 11.1. 11.5 needs only the libraries. 11.6 needs 9.5, 10.4, 11.3 and 11.4. 11.7 needs 9.5, 10.4, 11.4, 11.5 and 11.6.
+11.1 needs 10.3. 11.2 needs 9.1 and 11.1. 11.3 needs 11.2. 11.4 needs 9.1 and 11.1. 11.5 needs only the libraries. 11.6 needs 9.5, 10.4, 11.3 and 11.4. 11.7 needs 9.3, 9.5, 10.4, 11.4, 11.5 and 11.6.
 
 ## Layer 12: the limit of the Bose density
 
