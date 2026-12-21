@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RegularCellComplexes~1",
+  "head": "7c8172a58720fa6d7435aa134ec6a01513841d4e",
+  "pr": 7635,
+  "folder": "RegularCellComplexes",
+  "date": "2026-12-21",
+  "findings": 6,
+  "blocking": 6,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "Full review. Scope passes (Björner EJC 1984, Danaraj–Klee Duke 1974; no author match). Sample 1.1, 1.2, 2.1, 2.2, 3.1, 3.2 checked mathematically. Of the sources, only Douglas–Dorn (arXiv) was readable; Björner 1984 is paywalled, and Danaraj–Klee, Björner 1980 and the two books had no legal copy. Dependency check: 0 problems. Section check: 0 findings. Suggested.lean elaborates with sorry warnings only. Probes: three padding statements close in a few lines; the PL form of recognition is statable at the pins. One automatic check (letI in a signature) set aside. Findings: false cube worked example (P1), false normality gloss (P1), false incidence Check (P2), decision-procedure bullet (P2), PL recognition absent from Lean (P2), missing locators for the headlines (P2).",
+  "text": "bf70439a28f43d3c",
+  "supplier_gaps": "add"
+ }
+}
