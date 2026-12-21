@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankTestsAndBlockApproximation~2",
+  "head": "1531293538d3fa60ce60df0c4eea5a43fbd2f5d7",
+  "pr": 7661,
+  "folder": "RankTestsAndBlockApproximation",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review at the same head as the preceding review: no earlier findings; C01 and N01 remain. All 15 seeded sections checked, with additional source comparisons and computed boundary cases across all 36 numbered sections. Supplier contracts and closest-roadmap ownership checked; dependency and section checks pass. Automatic checks, including targeted build and supplier-gap check, all passed. Independent Lean elaboration and all 59 elaborated signatures checked; none of nine admitted headlines closed with the simple-tactic probes. No automatic check set aside. External formalisation licence remains for human assessment.",
+  "text": "53509502becba02b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "1531293538d3fa60ce60df0c4eea5a43fbd2f5d7",
+   "head": "1531293538d3fa60ce60df0c4eea5a43fbd2f5d7",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
