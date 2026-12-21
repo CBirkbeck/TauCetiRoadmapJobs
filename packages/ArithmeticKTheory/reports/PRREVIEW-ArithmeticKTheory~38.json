@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheory~38",
+  "head": "ef89d56ca2ca085804295331b50bf406d6699b87",
+  "pr": 7211,
+  "folder": "ArithmeticKTheory",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 91 changed lines since 8eef106. Checked: the repair of the previous C01 (the NormResidueIsomorphism contract) against NormResidueIsomorphism §§7.3-7.4 and KTheoryFiniteLocalFields §3.0b at this head; Layer 9 / §9.1 (merged from main; the one sampled target in changed text) against Soulé arXiv v1 Lemma 1 and Proposition 3 and the pinned Tau Ceti and Mathlib declarations it names; the fingerprint record (63 units editorial); the pull request text. Automatic checks all passed; depcheck 0 problems; sections 0 findings; Suggested.lean unchanged and elaborates with sorry warnings only. Previous C01 repaired; N01, N02 carried.",
+  "text": "e7ac1eca385e152a",
+  "supplier_gaps": "add"
+ }
+}
