@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralRepresentationsOfGeneralLinearGroups~16",
+  "head": "355979156cf053237d69d8359ebf016f62f67c08",
+  "pr": 7292,
+  "folder": "ShortGRH/IntegralRepresentationsOfGeneralLinearGroups",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 5,
+  "notes": "incremental re-review of 4 changed lines since c2639da: the rewritten closing paragraph of 2.3 recomputed (CM embeddings commute with conjugation; Q(i) instances, Q(sqrt 2) negative control; invariance from (c)); previous format note on that paragraph repaired, five on untouched text carried; the one cross-roadmap citation of 2.3 re-resolved at this head; fingerprint change of 2.3 read as editorial; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates (exit 0, no declarations); automatic checks all passed; pull request text agrees with the head; seeded sample lies in untouched text and was not re-read.",
+  "text": "7d6fbcfbf63c1c41",
+  "supplier_gaps": "add"
+ }
+}
