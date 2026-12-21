@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankGapsOnThickCrosses~1",
+  "head": "2ce376fc0335f98919c3cad6b9af7abc022b8d8c",
+  "pr": 7685,
+  "folder": "RankGapsOnThickCrosses",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Scope: in scope by maintainers' decision 1 (openai/math carries boards, cochain model, threshold, alphabets; bridge rests on Lieblich, Compos. Math. 144 (2008), venue verified on the arXiv record). Seeded sample 1.1, 1.2, 1.5, 2.1, 2.2, 2.5, 2.8, 3.1, 3.2, 4.2, 5.1, 5.2, 6.2, 6.3, 7.1 checked against OAI26lib declarations (40 files at 25d68c0), OAI26TCD (18 statements, pp. 19-28), LIE08 (6 statements, arXiv v4) and StacksEtale (5 tags); adversarial table of 30 rows with computed values, including the three headlines and every supplier addition (SchemeAndStackFoundations 0.32-0.34, 2.26-2.29; AlgebraicModuliForArithmeticGeometry 1.8-1.10; HeightsRationalPointsAndObstructions 2.30); 32 supplier citations resolved; dependency check 0 problems; section check 0 findings; this roadmap's Suggested.lean elaborates (no declarations, docstring reasons confirmed at the pins); AlgebraicModuliForArithmeticGeometry Suggested.lean elaborates with sorry warnings only. Small corrections: ids also added by two other open pull requests, whole-layer Needs citations in three supplier additions, description silent on the supplier Suggested.lean declarations.",
+  "text": "e8d2f96869806c64",
+  "supplier_gaps": "add"
+ }
+}
