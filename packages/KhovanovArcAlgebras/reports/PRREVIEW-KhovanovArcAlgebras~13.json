@@ -1,0 +1,16 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KhovanovArcAlgebras~13",
+  "head": "1d34a38a849eb13130cc93bac9c2b4ec34499d1a",
+  "pr": 3776,
+  "folder": "KhovanovArcAlgebras",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 9ad59f9; verified the added field hypothesis against section 2.5, Khovanov Proposition 33 and Brundan–Stroppel I Remark 3.5; computed dual-number and boundary cases; accounted for both previous format notes; no seeded-sample target or Lean signature changed; checked PR text and outside-folder diff; all automatic checks passed; reran dependency and section checks and Lean elaboration successfully.",
+  "text": "41ea6721f78cc98d"
+ }
+}
