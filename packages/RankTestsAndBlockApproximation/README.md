@@ -581,7 +581,7 @@ Routes:
 - (b) Read data over k violating the conclusion as data over K. Recipes and Kronecker products commute with the entrywise inclusion of k in K, the shear has entries 0 and 1, and ranks do not change (Tau Ceti `Matrix.rank_map`). By 1.6 the tuple of M is approximable over C_K, of the same size, with error δ. So the data violate the recipe exclusion over K.
 - (c) A field of characteristic 0 is infinite, and it satisfies Euc by ArithmeticTensorPricesPartII §9.3(b); then (a). For the second sentence, (a) over K and (b).
 
-Locator: OAI26lib, Rectangles/Recipe.lean (impossible), which proves (a) under the class Prices.Existence for fields of prime characteristic and groups of exponent 2. (b) and (c) are not in the library.
+Locator: OAI26lib, Rectangles/Recipe.lean (impossible), which proves (a) under the class Prices.Existence for infinite fields of prime characteristic and groups of exponent 2. (b) and (c) are not in the library.
 
 *Needs:* 1.6, 4.1, 5.2, 5.3, 5.4, 6.1; ArithmeticTensorPricesPartII §9.3(b); Tau Ceti `Matrix.rank_map`.
 
@@ -603,13 +603,13 @@ Route:
 3. *The message.* Over the list of all elements of I, the recipe of M_g is approximately local to translation by g, with defect #I·(b + #J·e) ≤ τ.
 4. *Gathering.* Let the letters M(i, j) on S × G be block-diagonal, with block M_g(i, j) at g. Their tuple is the product of the tuples of the M_g, so it is approximable over C with error δ (1.3). The recipe of M is block-diagonal with blocks the recipes of the M_g. The block-diagonal matrix with blocks 1_S ⊗ (translation by g) is 1_S ⊗ sh, with S × G as first register. By 1.5, 1_S ⊗ sh − (recipe of M)·(R ⊗ 1_G), for R block-diagonal with the blocks of step 3, has rank at most #G·τ·#S·#G. This contradicts the recipe exclusion.
 
-Locator: OAI26lib, Decoding/Letters.lean (correct, reads, Gets, Gets.one, Gets.mul, Gets.byStage, tr, shift, message, mux, app_mux, gather, gather_recipe, gather_tr, no_letters), there for fields of prime characteristic under Prices.Existence, with J of exponent 2.
+Locator: OAI26lib, Decoding/Letters.lean (correct, reads, Gets, Gets.one, Gets.mul, Gets.byStage, tr, shift, message, mux, app_mux, gather, gather_recipe, gather_tr, no_letters), there for infinite fields of prime characteristic under Prices.Existence, with J of exponent 2.
 
 *Needs:* 1.3, 1.5, 5.3, 6.1, 6.2; Mathlib `Matrix.rank_add_rank_le_card_of_mul_eq_zero`, `Matrix.blockDiagonal`; Tau Ceti `Matrix.rank_le_iff_exists_mul_mul_eq`, `Matrix.rank_add_le`.
 
 **Checks.**
 
-- *A perfect reader.* The family with A_(j₀) = 1_S and A_j = 0 for j ≠ j₀ reads j₀ with errors (0, 0), and only j₀.
+- *A perfect reader.* For S nonempty, the family with A_(j₀) = 1_S and A_j = 0 for j ≠ j₀ reads j₀ with errors (0, 0), and only j₀. For S empty every family reads every j, all ranks and bounds being 0.
 - *The error budget.* Step 4 gives rank at most #G·#I·(b + #J·e)·#S·#G ≤ τ·#S·#G², the bound the recipe exclusion forbids.
 - *Translations compose.* The matrix of translation by g + g′ is the product of those of g and g′, since G is abelian. So the recipe of the translations at the elements equal to g(i) at i, over all i, is translation by g.
 
@@ -672,7 +672,7 @@ Locator: OAI26lib, Decoding/Tester.lean (Tester) and Decoding/Numbers.lean (cap,
 **Checks.**
 
 - *Gap 1.* The identity program (2.1, Checks) has rank fraction 1 for every array when M is nonempty. So it is a tester with gap 1 for every (s, L). No n is large for α = 1, since n⁴·2^n > τ. The theorem needs α < 1.
-- *The smallest large n.* n⁵ ≥ 1000 forces n ≥ 4: 3⁵ = 243 and 4⁵ = 1024.
+- *The condition n⁵ ≥ 1000.* Alone it forces n ≥ 4: 3⁵ = 243 and 4⁵ = 1024. The third condition forces far more (the next Check).
 - *Degenerate cap.* cap(0, 0, r, n) = 1.
 - *The scale.* For α = 0 the third inequality reads n⁴·n²·n^(−10) = n^(−4) ≤ 2^(−2000), so large n are at least 2^500.
 
@@ -710,7 +710,7 @@ The book of 𝔽₄; the identity program as a tester with gap 1; messages on F�
 
 ## Layer 8: Detectors
 
-A detector is a family of transition matrices over a corner algebra, read affinely from letters, together with a rank test on tensor products of slots: words of row sum zero are corrected into a vacuum, while charged words lose a fixed fraction of rank. This layer defines detectors, carries them along field extensions, and compresses a working detector into a tester, against 7.3.
+A detector is a family of transition matrices over a commutative k-algebra R, read affinely from letters, together with a rank test on tensor products of slots: words of row sum zero are corrected into a vacuum, while charged words lose a fixed fraction of rank. This layer defines detectors, carries them along field extensions, and compresses a working detector into a tester, against 7.3.
 
 ### 8.1 Slots and detector tests
 
@@ -823,7 +823,7 @@ Fix k algebraically closed, a finite-dimensional commutative k-algebra C, a dete
 - A = ⊗_(i ∈ Pos) R, the tensor power of R over k, a commutative k-algebra; Z = A^Col and Out = A^Row.
 - The *vacuum spaces* V_t ⊆ R are the preimages under chart of the spaces of vac at the tags t. The *negative spaces* are N_H = N, N_(H⁺) = N⁺, and N_t = V_t for t = full and t = V.
 - 𝒴 ⊆ Z has at column j the image in A of ⊗_i V_(tag(j, i)), and 𝒳 the image of ⊗_i N_(tag(j, i)).
-- The *mask* multiplies column j by ⊗_i m_(tag(j, i)), with m_t = e for t ∈ {H, H⁺} and m_t = 1 otherwise. The *test operator* is the A-linear map Δ : Z → Out with Δ(x)(r) = Σ_j Σ_t (⊗_i act(coeff(r, j, t, i)))·x_j. h = dim Δ(𝒴). (a, β) is a cut of 8.5 for (Δ, 𝒳, 𝒴, mask), with A acting on Out and Z acting on itself.
+- The *mask* multiplies column j by ⊗_i m_(tag(j, i)), with m_t = e for t ∈ {H, H⁺} and m_t = 1 otherwise. The *test operator* is the A-linear map Δ : Z → Out with Δ(x)(r) = Σ_j Σ_(θ ∈ Term) (⊗_i act(coeff(r, j, θ, i)))·x_j, the index θ running over the terms of D and t over the tags. h = dim Δ(𝒴). (a, β) is a cut of 8.5 for (Δ, 𝒳, 𝒴, mask), with A acting on Out and Z acting on itself.
 - For matrices T_i on a finite B′ over R and Reg = B′^Pos, the *transfer* P_T on Z^Reg is (P_T x)_a = Σ_b c(a, b)·x_b. The column j of c(a, b) ∈ Z is ⊗_i of T_i(a_i, b_i) if tag(j, i) ∈ {H, H⁺}, and of the entry of the identity at (a_i, b_i) otherwise. The *compressed operator* is Ω_T = β ∘ Δ ∘ P_T ∘ a on (k^h)^Reg.
 
 Prove, with b(D) = 1 + #Col·(2·(dim C + 1))^(q+1) (Lean: `DetectorTest.bound`):
@@ -872,7 +872,7 @@ Routes:
 
 Locator: OAI26lib, Compression/Proof.lean (impossible, obstruction) and Theorem.lean (the class Theorem), there for algebraically closed fields of prime characteristic under Prices.Existence.
 
-*Needs:* 4.1, 6.2, 7.2, 7.3, 8.2, 8.3, 8.5, 8.6; Mathlib `Nat.exists_infinite_primes`, `AlgebraicClosure`.
+*Needs:* 4.1, 6.2, 7.2, 7.3, 8.1, 8.2, 8.3, 8.5, 8.6; Mathlib `Nat.exists_infinite_primes`, `AlgebraicClosure`.
 
 **Checks.**
 
@@ -886,7 +886,7 @@ The full and the empty detector test; vaults with e = 1; constant words; the obs
 
 ### Dependencies
 
-8.1 uses Mathlib's tensor powers. 8.2 uses 1.7, 8.1 and the Tau Ceti Kronecker product of families. 8.3 uses 1.6, 1.7, 8.1, 8.2 and Mathlib's base change. 8.4 uses Mathlib's simple modules over commutative algebras. 8.5 uses 8.4. 8.6 uses 2.1, 8.1, 8.2 and 8.5. 8.7 uses 4.1, 6.2, 7.2, 7.3, 8.2, 8.3, 8.5 and 8.6.
+8.1 uses Mathlib's tensor powers. 8.2 uses 1.7, 8.1 and the Tau Ceti Kronecker product of families. 8.3 uses 1.6, 1.7, 8.1, 8.2 and Mathlib's base change. 8.4 uses Mathlib's simple modules over commutative algebras. 8.5 uses 8.4. 8.6 uses 2.1, 8.1, 8.2 and 8.5. 8.7 uses 4.1, 6.2, 7.2, 7.3, 8.1, 8.2, 8.3, 8.5 and 8.6.
 
 ## Downstream consumers
 
@@ -929,7 +929,7 @@ Not in this roadmap:
 - with s + 1 columns, s ≍ t² a prime power, and h rows with signs ±1, where 7.3 has n² columns and any integer signs;
 - with approximation in the sense of its Definition 2.3 (p. 8), where 7.3 has lightness (1.7).
 
-Its exchange obstruction (Definition 2.11 and Lemma 2.12, p. 10) corresponds to 5.4–6.2, and its Theorem 2.20 and Lemma 2.21 (p. 15) to 4.1 and 4.4. Its route to a detector-type statement (Section 7, p. 35, with Subsections 7.2–7.3, p. 37) chooses rows and columns by leading monomials, where 8.4–8.6 use one-dimensional simple quotients.
+The manuscript's block approximation (Definition 2.11, p. 10) is a property of operators on two registers A ⊗ B: lying in the closure of bounded products of block and local operators, up to a term of small relative rank. It corresponds to recipes composed with R ⊗ 1 up to small rank (6.1–6.2), not to approximability (1.3), which this roadmap's title calls block approximation and whose counterpart there is simultaneous approximation (Definition 2.3, p. 8). Its exchange obstruction (Lemma 2.12, p. 10) corresponds to 5.4–6.2, and its Theorem 2.20 and Lemma 2.21 (p. 15) to 4.1 and 4.4. Its route to a detector-type statement (Section 7, p. 35, with Subsections 7.2–7.3, p. 37) chooses rows and columns by leading monomials, where 8.4–8.6 use one-dimensional simple quotients.
 
 Roadmaps that use nearby words do not own these objects. A tuple is a representation of the quiver with one vertex and one loop per letter, but QuiverRepresentations states nothing about approximation, nearness or depth. Tuples of matrices up to simultaneous conjugation are studied through their invariants in SchurWeyl Layer 10, a different question. StructuredBlockOperators approximates operators by block-constant ones in the Frobenius norm, a numerical notion unrelated to the algebraic approximation here. The rank of a Kronecker product appears as an API remark in CocliquesColouringsAndTheta §6.2, as an inequality. ElementarySubgroupsOfChevalleyGroups §0.3 has the Weyl element whose action on G² is 5.3(a).
 
