@@ -253530,10 +253530,26 @@
    "reported": "2026-12-21",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40878#issuecomment-7906897665"
+  },
+  {
+   "kind": "error",
+   "source": "LIE08",
+   "locator": "the paragraph after Definition 2.2.2.3, printed p. 5 (lines 212–214)",
+   "says": "generic period n on a regular scheme determines division-algebra degree n",
+   "should": "generic period n, while the index can be larger",
+   "affects": "nothing",
+   "note": "For this source-only issue, over K = ℂ((s))((t))((u))((v)), the quaternion tensor (s,t) ⊗ (u,v) has sixteen basis monomials with distinct half-integral valuation classes modulo ℤ⁴. Leading terms show it is division, of dimension 16 and degree 4. Its nonzero Brauer class is killed by 2, so its period is 2. Spec K is regular. The design does not use this erroneous period/index identification",
+   "roadmap": "RankGapsOnThickCrosses",
+   "job": "REV-DESIGN-RankGapsOnThickCrosses~4",
+   "board_pr": 40878,
+   "head": "54d2d7b",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40878#issuecomment-7907885015"
   }
  ],
- "scanned_to": "2026-12-21T09:04:39Z",
- "updated": "2026-12-21T09:13:23Z",
+ "scanned_to": "2026-12-21T09:38:17Z",
+ "updated": "2026-12-21T09:47:02Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
