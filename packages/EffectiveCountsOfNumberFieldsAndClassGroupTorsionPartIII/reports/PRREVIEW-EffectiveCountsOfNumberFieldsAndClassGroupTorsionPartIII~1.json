@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII~1",
+  "head": "7024a110be52e5763ad2311301b1628d3e6599c1",
+  "pr": 7648,
+  "folder": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review. The test of published mathematics fails for headline theorem 15.1 (a size estimate of Tau Ceti's explicit Hermite count H(N)): no source is cited and none was found, and maintainers' decision 1 does not cover it. Checked for the scope decision: Serre's venue (Publ. Math. IHÉS 54, 1981) from the text's cover; Klüners' venue (C. R. Math. 340, 2005) through Crossref; the Alpöge–Anonymous–Claude release README and its project-11 proof file (MalleUpperWith, UnramifiedOutsideWith; no Hermite count); the references of the completed roadmap EffectiveBounds, which 15.1 cites as its home; cited authors against the pull request's author (no match). Before the scope decision was settled, these checks ran at this head: elaboration of Suggested.lean (seven sorry warnings only), the dependency check (59 roadmaps, 212 edges, 0 problems) and the section check (0 findings against a47988c64e2e). Per step 0, no remark is reported.",
+  "text": "bfeb4f2c5a1a9c96",
+  "supplier_gaps": "add"
+ }
+}
