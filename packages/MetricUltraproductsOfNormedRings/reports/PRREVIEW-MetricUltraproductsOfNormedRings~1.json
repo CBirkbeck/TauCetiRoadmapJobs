@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetricUltraproductsOfNormedRings~1",
+  "head": "7fcc2379cd0d39e66a8c0f93635184768f4018e8",
+  "pr": 7675,
+  "folder": "MetricUltraproductsOfNormedRings",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Sample: 15 targets (§§1.2, 1.3, 1.4, 2.5, 2.6, 3.4, 3.6, 3.7, 4.1–4.2, 5.2, 5.3, 5.5, 6.1, 6.3, 6.5) plus the four headline theorems, with their Checks recomputed; all true as written. Suggested.lean elaborates with only sorry warnings (12); 54 cited Mathlib names and all cited Tau Ceti names resolve at the pin. Source locators read in HEI80, DAW07 (arXiv), GLG22, MIH26, HL22, FHS10 and six OAI26lib files; BBHU08 not read. Supplier sections (LengthSpacesAndPointedLimitsDictionary §1.7 at #6314 head, DerivedDeRhamCohomology §0.23, PadicDifferentialEquationsAndRigidCohomology §RD.0.48, CStarClassification §5.1, ArcTopologyAndDescent §3.6, DefectOfValuedFields §9.2, LocallyAnalyticDistributions §0.3) state what is used. Dependency check 0 problems; section check 0 findings; no fingerprint changes; overlap check clean. Corrections: overview end-goal chains unsupported (C01), GLG22 locator too wide in §1.3 (C02), needless ‖1‖ ≤ 1 in isUnit_mk_nullIdeal_iff (C03).",
+  "text": "35c05c1f4ef0f329",
+  "supplier_gaps": "add"
+ }
+}
