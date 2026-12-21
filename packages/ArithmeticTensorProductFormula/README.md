@@ -4,9 +4,9 @@
 
 Its headline theorems:
 - If S is a nonempty finite set in a real inner product space and V a finite-dimensional subspace containing S, the first intrinsic volume W(S) of the hull of S is √(2π) times the Gaussian mean over V of max over s ∈ S of ⟨g, s⟩; adding J·e, for a unit e orthogonal to S, raises it by J + W(S)/2 + o(1).
-- At a tariff with nonarchimedean absolute value |·| and scale λ, a price read on dense layouts and divided by ln 2 is a local price for |·|^λ of ArithmeticTensorPrices, every local price arises so, and it determines the price.
+- At a nonarchimedean tariff, one whose archimedean flag is off, with absolute value |·| and scale λ, a price read on dense layouts and divided by ln 2 is a local price for |·|^λ of ArithmeticTensorPrices, every local price arises so, and it determines the price.
 - Let B_q have density β(‖x‖) − q⁴·β(q‖x‖) on ℝ³, with β(r) = cosh(r/2)/(8πr·sinh³(r/2)). For a > 0, or q ≥ 1 and a ≥ 0, ∫ (⟨u, x⟩ − a)⁺ dB_q = ‖u‖·ln Z_q(a/‖u‖), Z_q the partition function of occupations below q. For q ≥ 1, a Borel function positively homogeneous of degree one and bounded on the sphere has B_q-integral √(2π)·ln q times its Gaussian mean. An s-finite measure on ℝ³ with no mass at 0 whose hinge integrals equal those of B_0 is B_0.
-- There is an absolute C such that for every nonarchimedean tariff, every price at it on the site space at the Gaussian width, finite nonempty R, r > 0, a, b ∈ ℝ² and s ∈ ℝ, the volume per row of the switch sending each row to a at score 0 or to b at score −s is within C·r·(‖a‖ + ‖b‖)·ln(2 + ln|R|) of ∫ (r·‖a − b‖·√(ln|R|)·z − s)⁺ dγ(z). Its proof rests on an explicit bound for the Bose density.
+- There is an absolute C such that for every nonarchimedean tariff (flag off), every price at it on the site space at the Gaussian width, finite nonempty R, r > 0, a, b ∈ ℝ² and s ∈ ℝ, the volume per row of the switch sending each row to a at score 0 or to b at score −s is within C·r·(‖a‖ + ‖b‖)·ln(2 + ln|R|) of ∫ (r·‖a − b‖·√(ln|R|)·z − s)⁺ dγ(z). Its proof rests on an explicit bound for the Bose density.
 
 Statements about prices on the site space quantify over all of them; later parts construct them.
 
@@ -343,6 +343,7 @@ Locators: OAI26lib HeckeWeil/T/Defs.lean (IsLocal, Price), ExtendedRiemannHypoth
 - The entry size of 2.3, divided by ln 2, is λ·log₂ max|T_x| = log₂ max|T_x|^λ. This is the entry size of ArithmeticTensorPrices §8.3 for |·|^λ, a local price at width 0 there.
 - *Normalising a local matrix.* For |·|₃ and A = 3·diag(1, 3), the factor diag(1, 3) has entries in O and an entry of absolute value 1. So ‖A‖_op = |3|₃ = 1/3, the largest absolute value of an entry of A.
 - *The ultrametric inequality is used.* For the usual absolute value on ℚ, the covector (1, 1) has entries of absolute value 1 but max-norm operator norm 2. So the normalisation step fails for archimedean absolute values.
+- *The flag, not the absolute value, decides.* Take K = 𝔽₂ with its trivial absolute value, which is nonarchimedean, the flag on, λ = 1 and the zero width function. Then P(T) = ln‖T‖_C = ln √(number of nonzero entries of T) is a price at this tariff: laws (1)–(3) hold because supports multiply under ⊗ and the only scalars are 0 and 1; law (4) is ‖AT‖_C ≤ ‖A‖_op·‖T‖_C; the members of a block family have disjoint supports, so the number of nonzero entries of their sum is the sum of theirs, which is law (5) at width 0 + c_C = 1/2; and moving a leg changes no entry, which is law (6). At one site a with the layout atom_a({1, 2}), P(e₁) = P(e₂) = 0 and P(e₁ + e₂) = ½·ln 2, so P/ln 2 is ½ at e₁ + e₂. A local price for the trivial absolute value at width 0 gives max(0, 0) = 0 there (ArithmeticTensorPrices §8.4). So (d) needs the flag off, not only a nonarchimedean |·|.
 
 ### 2.5 Archimedean local prices
 
@@ -433,7 +434,7 @@ A *box* for V is a set B ⊆ X with this property: x ∈ B whenever, for every a
 
 For finite X, write τ(x) = (class of x at a)_(a ∈ supp V). The *expansion* of T : X → K is the tensor T̃ on the dense layout of tuples of classes with T̃(t) = Σ_(τ(x)=t) T(x). For a separating view τ is injective, so T̃ is T placed on τ(X). The unscored price of a view is P(V, T) = P(dense layout, T̃).
 
-In Suggested.lean boxes are `IsBox`. The tuples of classes, `ClassTuple`, run over all sites, those outside the support contributing one class each; their dense layout is `denseData`, the expansion `expand` and the unscored price `viewPrice`.
+In Suggested.lean boxes are `IsBox`. The tuples of classes, `ClassTuple`, run over all sites; their dense layout is `denseData`, the expansion `expand` and the unscored price `viewPrice`. For nonempty X each site outside the support contributes one class, so these tuples correspond to the tuples over the support, with the same data at every site, and the two expansions have the same price by law (4) of 2.3 applied to this bijection and its inverse. For X = ∅ no site has a class, and both expansions are 0, of price −∞ by law (1) of 2.3.
 
 *Needs:* §§2.3 and 3.1.
 
@@ -445,6 +446,7 @@ Locators: OAI26lib HeckeWeil/T/Generator.lean (Score, Box), ExtendedRiemannHypot
 
 - *Boxes.* For the view of {00, 01, 10} in 2.2, {00, 01} is a box. {01, 10} is not: 00 shares its first letter with 01 and its second letter with 10.
 - *Scores.* On the dense layout {0, 1}², x₁ + x₂ is a score and x₁·x₂ is not. The second difference of x₁·x₂ is 1·1 − 1·0 − 0·1 + 0·0 = 1, while every f(x₁) + g(x₂) has second difference 0.
+- *Tuples of the empty set.* Take X = ∅ and one site a. The only relation on ∅ is the full one, so the support is empty, and the tuples of classes over it are one, the empty tuple, while the tuples over all sites are none, since ∅ has no class at a. Both expansions are 0, so the unscored price is −∞ either way. Reading each site outside the support as one class would equate a set of 1 element with a set of 0.
 
 ### 3.3 Scored prices, scored norms and tolls
 
