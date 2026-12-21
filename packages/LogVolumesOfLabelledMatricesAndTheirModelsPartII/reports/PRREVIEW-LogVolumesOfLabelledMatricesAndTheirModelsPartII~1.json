@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-LogVolumesOfLabelledMatricesAndTheirModelsPartII~1",
+  "head": "b59f7bc5afcd7241b6a948e763bc44bda3f32b52",
+  "pr": 7647,
+  "folder": "LogVolumesOfLabelledMatricesAndTheirModelsPartII",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at step 0, the scope check. Field: lattice theory and modules over a commutative ring; passes. Published mathematics fails. The README's only reference is LSABC26 (GitHub lsernau/abc-lean at 6b1a33c), whose README calls it a research artifact written by Claude that rewrites the Alpoge et al. release. Opened there: LogVolume/Basic.lean, Convexity.lean, Realization.lean and Model/Steps.lean, which hold ConvexLogVolume, stepLattice, isRay_stepLattice and tendsto_conditions. The roadmap marks 9.2 (affine form), 10.4 (real e, ideals, local coefficients), 12.2 (cone), 13.2(a) and 13.3(c) as its own. Decision 1 weighed: the 813 cached files of the alpoge-anon-claude release at 91ea0fd were searched by name and by object. They hold measured LatticeSystem/SubmoduleSystem with real shifts, realisations of tagged functionals, and steps that are GLBs or steps of L2 filtrations. They hold no convex log volume, label frames, windows, step lattices by depth, rays or orders as inclusions. The roadmap's own Scope section calls the tagged-functional steps other objects. No cited author or owner is CBirkbeck. LogVolumesOfLabelledMatricesAndTheirModels and LatticeSystemsAtAPlaceAndIntegralStructures are neither on main nor open pull requests; they are board packages only. The worker's automatic checks all passed; none was rerun because the review stopped at step 0.",
+  "text": "64604818ccf11e1e",
+  "supplier_gaps": "add"
+ }
+}
