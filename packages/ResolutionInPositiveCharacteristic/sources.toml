@@ -7,7 +7,7 @@ authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
 year = 2026
 locator_scheme = "section"
-locator = "folders lean/OAI/AlgebraicGeometry/Resolution (Statement.lean, SupportedLogResolution; Supported.lean, supported_log_resolution; Principalization.lean; NormalCrossings.lean; Graded/Basic.lean; Graded/AffineResolution.lean, affine_resolution; Atlas), lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Resolution (Spec.lean, class Available; Instance.lean; Projective, Relative, Curve, Field, Compactify, Image), lean/OAI/AlgebraicGeometry/Blowup, lean/OAI/RingTheory (IdealClosure.lean, CommonField, LocalAlgebra), lean/OAI/NumberTheory/Transcendence/Geo (Proj/Defs.lean, IsProjective)"
+locator = "folders lean/OAI/AlgebraicGeometry (Blowup.lean; Blowup; IdealSheaf; Resolution, with Statement.lean, Supported.lean, Principalization.lean, NormalCrossings.lean, Graded and Atlas; FunctionFieldBSD/Resolution), lean/OAI/RingTheory (IdealClosure.lean; CommonField; LocalAlgebra) and lean/OAI/NumberTheory/Transcendence/Geo (Proj/Defs.lean); module paths and declarations per README section"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Statement.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/Resolution/Statement.lean"
 fetched_at = "2026-12-21T01:33:46Z"
@@ -16,7 +16,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "commit 25d68c0 (the update of December 19, 2026), Apache-2.0; machine-written and not refereed, consulted as text; the other files named in the locator were read at the same commit"
-cited_for = ["RP1", "RP2", "RP3", "RP4", "RP5", "RP6", "RP7"]
+cited_for = ["1.1", "2.1", "2.2", "2.3", "3.1", "3.2", "3.4", "5.1", "5.2", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "7.1", "7.2", "7.3", "8.1", "8.2", "9.2", "10.2", "10.3", "10.4", "10.5", "SchemeAndStackFoundations §0.32 (addition)", "SchemeAndStackFoundations §4.26 (addition)", "LocalUniformization §0.5 (addition)", "LocalUniformization §2.6 (addition)", "IntegralClosureOfIdealsAndReductionsPartII §§6.8 and 6.9 (additions)", "IntegralClosureOfIdealsAndReductionsPartII §10.4 (addition)", "StableReduction §2.9 (addition)"]
 
 [[source]]
 id = "Jan16"
@@ -34,4 +34,21 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v2, pp. 39-40; published in Annals of Mathematics 183 (2016); cite the arXiv numbering"
-cited_for = ["RP7"]
+cited_for = ["10.5"]
+
+[[source]]
+id = "Stacks"
+authors = "The Stacks Project Authors"
+title = "The Stacks Project, chapter Morphisms of Schemes"
+year = 2026
+locator_scheme = "tag"
+locator = "Tag 01VW; Tag 01W8; Tag 01W9; Tag 01WC; Tag 01WE; Tag 01WF"
+url = "https://stacks.math.columbia.edu/download/morphisms.pdf#nameddest=01W8"
+fetched_from = "https://stacks.math.columbia.edu/download/morphisms.pdf#nameddest=01W8"
+fetched_at = "2026-12-21T04:05:07Z"
+sha256 = "d4496f8db47d0e29940d8724b3669491e8e14c2925cc76d42881208e30fad1a7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "the chapter PDF Morphisms of Schemes, fetched as one file; tags 01VW, 01W8, 01W9, 01WC, 01WE and 01WF read there (01W9 is Lemma 44.3 and 01WC Lemma 44.5 of the chapter, printed p. 102)"
+cited_for = ["StableReduction §2.9 (addition)"]
