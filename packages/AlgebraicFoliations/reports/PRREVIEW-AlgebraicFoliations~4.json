@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicFoliations~4",
+  "head": "72f37925240bcbd62289d67393647ab741cdf83a",
+  "pr": 4690,
+  "folder": "AlgebraicFoliations",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 7 changed lines since a37228b; checked three bibliography versions, thirteen affected locators including seeded intersections, previous remarks, PR description and supplier presence on main, scope, outside-folder diff, worker automatic checks, independent dependency and section checks, targeted build and Lean elaboration. One nonblocking core metadata correction.",
+  "text": "b7b2eb0789602dd6",
+  "carried": {
+   "from": "72f37925240bcbd62289d67393647ab741cdf83a",
+   "head": "72f37925240bcbd62289d67393647ab741cdf83a",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: Add `core = true` after `topic = \"math.AG\"` in `TauCetiRoadmap/AlgebraicFoliations/metadata.toml:1`: the opening summary of `TauCetiRoadmap/AlgebraicFoliations/README.md:3–10` explicitly builds a",
+    "where": "TauCetiRoadmap/AlgebraicFoliations/metadata.toml",
+    "raised": "PRREVIEW-AlgebraicFoliations~4"
+   }
+  ]
+ }
+}
