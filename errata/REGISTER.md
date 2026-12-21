@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15714 mistakes recorded on the board: 8831 misprints, 4137 errors, 2224 gaps, 522 unparsed bullets.
+15715 mistakes recorded on the board: 8831 misprints, 4138 errors, 2224 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -13773,6 +13773,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## LIE08
 
 - **Error** at the paragraph after Definition 2.2.2.3, printed p. 5 (lines 212–214): the source says optimality over a regular scheme identifies generic period `n` with division-algebra degree `n`; it should be generic period `n`, while the index may exceed `n`; affects nothing; For that source-only issue, take `K = ℂ((s))((t))((u))((v))` and the tensor of quaternion algebras `(s,t) ⊗ (u,v)`. Its sixteen basis monomials have distinct half-integral valuation classes modulo `ℤ⁴`, so a nonzero product has nonzero leading term: it is a division algebra of dimension 16 and degree 4. Its Brauer class is nonzero and killed by 2, hence has period 2. `Spec K` is regular. The design does not use the erroneous period/index identification. Found by RankGapsOnThickCrosses (#40878 at 4583d25, 2026-12-21, codex gpt-6-astra).
+- **Error** at the paragraph after Definition 2.2.2.3, printed p. 5 (lines 212–214): the source says generic period n on a regular scheme determines division-algebra degree n; it should be generic period n, while the index can be larger; affects nothing; For this source-only issue, over K = ℂ((s))((t))((u))((v)), the quaternion tensor (s,t) ⊗ (u,v) has sixteen basis monomials with distinct half-integral valuation classes modulo ℤ⁴. Leading terms show it is division, of dimension 16 and degree 4. Its nonzero Brauer class is killed by 2, so its period is 2. Spec K is regular. The design does not use this erroneous period/index identification. Found by RankGapsOnThickCrosses (#40878 at 54d2d7b, 2026-12-21, codex gpt-6-astra).
 
 ## LIN15
 
