@@ -335,7 +335,7 @@ Route.
 
 Lean: `malleCount_le_fieldCountConstant_mul_rpow`, the bound for Z(ℚ, G; x), with Z(ℚ, G; x) as `malleCount`, A(n, n′) as `fieldCountConstant`, 𝒮 as `ShortTangentStatement` and a(G) = 1/ind(G) with ind(G) as `malleIndex`.
 
-*Needs:* §§16.1 and 16.2; EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.1, 1.2 and 3.1; ArithmeticStatisticsPartV §3.9; Mathlib `algebraicClosure.isAlgClosure`, `IsAlgClosure.equiv`.
+*Needs:* §§16.1 and 16.2; EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.1, 1.2 and 3.1; ArithmeticStatisticsPartV §3.9; EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII 13.4; Mathlib `algebraicClosure.isAlgClosure`, `IsAlgClosure.equiv`.
 
 **Checks.**
 
@@ -380,7 +380,7 @@ Lean: `forall_malleCountBound_iff_forall_malleWeakUpper`, with the upper clause 
 
 ### Dependencies
 
-17.1 needs EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.1, 1.2 and 3.1, ArithmeticStatisticsPartI §0.7 and ArithmeticStatisticsPartIV §3.1. 17.2 needs §§16.1 and 16.2, EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.1, 1.2 and 3.1 and ArithmeticStatisticsPartV §3.9, with Mathlib, and its route applies the count of EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §13.4. 17.3 needs §§16.1, 16.2 and 17.1, EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1, ArithmeticStatisticsPartI §0.7 and ArithmeticStatisticsPartV §3.9, with Mathlib.
+17.1 needs EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.1, 1.2 and 3.1, ArithmeticStatisticsPartI §0.7 and ArithmeticStatisticsPartIV §3.1. 17.2 needs §§16.1 and 16.2, EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.1, 1.2 and 3.1, ArithmeticStatisticsPartV §3.9 and EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII 13.4, with Mathlib. 17.3 needs §§16.1, 16.2 and 17.1, EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.1, ArithmeticStatisticsPartI §0.7 and ArithmeticStatisticsPartV §3.9, with Mathlib.
 
 ## Layer 18: The cases that follow from the tree's counts without 𝒮
 
@@ -561,7 +561,7 @@ It leaves to other roadmaps and to the libraries:
 - the finiteness of fields of bounded degree unramified outside a finite set: stated by ArithmeticGaloisDuality §R02.3.1 and FaltingsFinitenessAndIsogenyTheorems §R28.1.4, which count nothing;
 - Hermite's theorem with Mathlib's degree and Minkowski bounds, root discriminants, differents, ramification and inertia, Chebyshev's ψ and lcm(1, …, n), Stirling's bounds, permutation cycle types, the generation of S_p and fundamental discriminants: already in Mathlib; the explicit Hermite count, the class-number bound h_K ≤ 4^n·D_K, the divisibility of the discriminant through the ramified primes, root discriminants in towers, the wild bound for the different, the action of automorphisms on embeddings by composition, its transitivity over a normal extension and its faithfulness when the images generate, permutation representations read through a numbering of the points and their conjugacy under a change of numbering, the extension of automorphisms of a normal subfield to an algebraically closed field, the comparison of the Galois group of a minimal polynomial with that of the normal closure, and towers of twos: already in Tau Ceti.
 
-It does not plan: the proof of 𝒮; any statement over a base field other than ℚ; the lower clause of the weak Malle conjecture or its strong form; the comparison of the second part's count of fields unramified outside m with explicit bounds for varieties with good reduction, which belongs with the comparison section of that family; and records of the source development's imports, which are not mathematics. No other roadmap of the tree compares the second part's statements with the tree's counts, states the size of the explicit Hermite count, or states a root-discriminant bound under restricted ramification with the floored wild term; the weak Malle conjecture occurs only in ArithmeticStatisticsPartV §3.9, where it is a hypothesis.
+It does not plan: the proof of 𝒮; counting and torsion statements over a base field other than ℚ; the lower clause of the weak Malle conjecture or its strong form; the comparison of the second part's count of fields unramified outside m with explicit bounds for varieties with good reduction, which belongs with the comparison section of that family; and records of the source development's imports, which are not mathematics. No other roadmap of the tree compares the second part's statements with the tree's counts, states the size of the explicit Hermite count, or states a root-discriminant bound under restricted ramification with the floored wild term; the weak Malle conjecture occurs only in ArithmeticStatisticsPartV §3.9, where it is a hypothesis.
 
 ## Exact supplier contracts
 
@@ -592,7 +592,7 @@ It does not plan: the proof of 𝒮; any statement over a base field other than 
 - §10.1: the bound log rd(L) ≤ log rd(K) + (1/[K:ℚ])·Σ_(v∈S) log N(v) + log lcm(1, …, n), with log lcm(1, …, n) ≤ 6n, and its forms over ℚ; compared in 14.2.
 - §12.2: the statement Cnt(d, C, ε) and its three counts; §12.3: h_l(K) ≤ l^l·#U([K:ℚ]·l, l·D_K) and its corollary under Cnt.
 - §§13.1–13.3: given 𝒮, for n ≥ 1, at most A(d, n)·m^(1/n) embedded fields of degree at most d have every prime dividing their discriminant dividing m ≥ 1, at most A(d, n)·D^(1/n) have abs(disc K) = D ≥ 1, and at most A(d, n)·X^(1 + 1/n) have abs(disc K) ≤ X for real X ≥ 1; compared with the Hermite count in 15.3, stated for d ≤ 2 without 𝒮 in 18.1, and compared in the Checks of 15.2 and 18.2–18.4.
-- §13.4: given 𝒮, at most A(d, n)·X^(1/a + 1/n) embedded fields of degree at most d with abs(disc K) ≤ X satisfy Ind(a); §13.5: given 𝒮, #Cl(K)[l] ≤ B(d, l, n)·abs(disc K)^(1/n) for [K:ℚ] ≤ d and l, n ≥ 1, named in 18.6(i) and compared in its Checks; §13.6: given 𝒮, the forms (a′)–(e′) for every d and ε > 0, with C independent of a in (d′).
+- §13.4: given 𝒮, for a, n ≥ 1 and real X ≥ 1, at most A(d, n)·X^(1/a + 1/n) embedded fields of degree at most d with abs(disc K) ≤ X satisfy Ind(a), applied in the route of 17.2 with d the degree of the permutation group G, a = ind(G) and n′ in place of n; §13.5: given 𝒮, #Cl(K)[l] ≤ B(d, l, n)·abs(disc K)^(1/n) for [K:ℚ] ≤ d and l, n ≥ 1, named in 18.6(i) and compared in its Checks; §13.6: given 𝒮, the forms (a′)–(e′) for every d and ε > 0, with C independent of a in (d′).
 
 ### From TauCetiRoadmap.ArithmeticStatisticsPartI
 
