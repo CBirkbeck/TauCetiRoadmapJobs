@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII~3",
+  "head": "eff3f2746a1c690a56c3436ed4db4acffb11d2be",
+  "pr": 7644,
+  "folder": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 96e24ea: R01 (7.4 product bounds), R02 (11.1 generator degree), C01 (10.3 Check) and N01 (description) verified repaired, each with recomputed instances; the 5 supplier citations of the three changed sections resolved on main; none of the 15 seeded targets lies in a changed passage; gate, dependency check, section check and supplier-gap check rerun and passing; Suggested.lean elaborates with 7 sorry warnings only; D01 (licence notice for IsRelativeMinimum) stands, left to the human reviewers.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "Unnumbered human-review note: repository maintainers must settle the applicable attribution and notice requirements for the formal definition and make any resulting repository licence/notice changes; ",
+    "where": "repository licence and notice review of formal-definition reuse",
+    "raised": "PRREVIEW-EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII~2"
+   }
+  ],
+  "text": "dcc6c03fea7e73ac",
+  "supplier_gaps": "add"
+ }
+}
