@@ -21,8 +21,9 @@ Every headline theorem of the README is stated here:
   `CalculusData.IsCompletion.existsUnique_isReduction`;
 * reductions from values on generators over a localisation (11.1):
   `CalculusData.IsStrict.existsUnique_isReduction_of_generators`;
-* complete subquotients are dimension modules (12.4):
-  `CalculusData.IsSubquotient.isDimensionModule_subquotientCalculus`;
+* the members of a subquotient form a strict calculus over `S` (12.3(a)), and a dimension module
+  when the subquotient is complete (12.4): `CalculusData.IsSubquotient.isStrict_subquotientCalculus`
+  and `CalculusData.IsSubquotient.isDimensionModule_subquotientCalculus`;
 * the realisation of a log-volume function (13.4) with the action of its symmetries (13.5), in
   existence form: `LogVolumeFunction.exists_realisation`.
 
@@ -285,7 +286,8 @@ theorem IsStrict.existsUnique_isReduction_of_dense {O : Type u₁} {R : Type u} 
       IsReduction σ M N r ∧ (∀ (ι : Type) [Fintype ι], ∀ A ∈ D ι, r ι A = g ι A) ∧
       (∀ {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι O) (A : M.Object ι)
         (B : M.Object κ),
-        r ι (M.relPreimage A (t.map (algebraMap O R)) B) = N.relPreimage (r ι A) (t.map σ) (r κ B)) ∧
+        r ι (M.relPreimage A (t.map (algebraMap O R)) B) =
+          N.relPreimage (r ι A) (t.map σ) (r κ B)) ∧
       ∀ r' : (ι : Type) → [Fintype ι] → M.Object ι → N.Object ι, IsReduction σ M N r' →
         (∀ (ι : Type) [Fintype ι], ∀ A ∈ D ι, r' ι A = g ι A) → r' = r := by
   sorry
@@ -322,15 +324,16 @@ theorem IsSubmoduleCalculus.exists_isCompletion {R : Type u} [CommRing R]
       C.IsCompletion Ĉ j := by
   sorry
 
-/-- README 10.5, the universal property of the completion. Let `σ : O → S` be a ring map, `C` a
-submodule calculus over an `O`-algebra `R` with a completion `(Ĉ, j)`, and `N` a strict calculus
-over `S`, complete in every arity. Let `f` send the objects of `C` to objects of `N`, turning
-relative preimages along matrices `t` over `O` into relative preimages along `σ(t)` and keeping
-differences of values. Then exactly one reduction `r` of `Ĉ` to `N` along `σ` has `r (j A) = f A`
-for every object `A`, and it commutes with every relative preimage along a matrix over `O`. -/
+/-- README 10.5, the universal property of the completion. Let `σ : O → S` be a ring map, `C` the
+data of a calculus over an `O`-algebra `R`, not necessarily a submodule calculus (README 10.5(c)),
+with a completion `(Ĉ, j)`, and `N` a strict calculus over `S`, complete in every arity. Let `f`
+send the objects of `C` to objects of `N`, turning relative preimages along matrices `t` over `O`
+into relative preimages along `σ(t)` and keeping differences of values. Then exactly one reduction
+`r` of `Ĉ` to `N` along `σ` has `r (j A) = f A` for every object `A`, and it commutes with every
+relative preimage along a matrix over `O`. -/
 theorem IsCompletion.existsUnique_isReduction {O : Type u₁} {R : Type u} {S : Type v}
     [CommRing O] [CommRing R] [CommRing S] [Algebra O R] (σ : O →+* S)
-    {C Ĉ : CalculusData.{u, w} R} (hC : C.IsSubmoduleCalculus)
+    {C Ĉ : CalculusData.{u, w} R}
     {j : (ι : Type) → [Fintype ι] → C.Object ι → Ĉ.Object ι} (hj : C.IsCompletion Ĉ j)
     {N : CalculusData.{v, w'} S} (hN : N.IsStrict) (hNc : N.IsComplete)
     (f : (ι : Type) → [Fintype ι] → C.Object ι → N.Object ι)
@@ -343,7 +346,8 @@ theorem IsCompletion.existsUnique_isReduction {O : Type u₁} {R : Type u} {S : 
       IsReduction σ Ĉ N r ∧ (∀ (ι : Type) [Fintype ι] (A : C.Object ι), r ι (j ι A) = f ι A) ∧
       (∀ {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι O) (X : Ĉ.Object ι)
         (Y : Ĉ.Object κ),
-        r ι (Ĉ.relPreimage X (t.map (algebraMap O R)) Y) = N.relPreimage (r ι X) (t.map σ) (r κ Y)) ∧
+        r ι (Ĉ.relPreimage X (t.map (algebraMap O R)) Y) =
+          N.relPreimage (r ι X) (t.map σ) (r κ Y)) ∧
       ∀ r' : (ι : Type) → [Fintype ι] → Ĉ.Object ι → N.Object ι, IsReduction σ Ĉ N r' →
         (∀ (ι : Type) [Fintype ι] (A : C.Object ι), r' ι (j ι A) = f ι A) → r' = r := by
   sorry
@@ -383,7 +387,8 @@ theorem IsStrict.existsUnique_isReduction_of_generators {O : Type u₁} {R : Typ
       (∀ a, r Unit (U a) = V a) ∧
       (∀ {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι O) (A : M.Object ι)
         (B : M.Object κ),
-        r ι (M.relPreimage A (t.map (algebraMap O R)) B) = N.relPreimage (r ι A) (t.map σ) (r κ B)) ∧
+        r ι (M.relPreimage A (t.map (algebraMap O R)) B) =
+          N.relPreimage (r ι A) (t.map σ) (r κ B)) ∧
       ∀ r' : (ι : Type) → [Fintype ι] → M.Object ι → N.Object ι, IsReduction σ M N r' →
         (∀ {ι : Type} [Fintype ι] [DecidableEq ι] (w : LabelledFormula O T ι) (A : M.Object ι)
           (B : N.Object ι), M.IsFormulaValue (algebraMap O R) w U A →
@@ -422,6 +427,26 @@ def subquotientCalculus {R : Type u} [CommRing R] {N : CalculusData.{u, w} R}
   relImage t A B := ⟨N.relImage (t.map lift) A.1 B.1, hW.relImage_mem _ A.2 B.2⟩
   relPreimage A t B := ⟨N.relPreimage A.1 (t.map lift) B.1, hW.relPreimage_mem _ A.2 B.2⟩
   value {ι} A := (N.value A.1 - N.value (bot ι)) / m
+
+/-- README 12.3(a): change of scalars gives a strict calculus. Let `N` be a strict calculus over
+`R` and `𝒲` a subquotient of `N`, with least members `bot ι` in every arity and greatest member
+`top` in arity one, of positive length `m = val top − val (bot 1)`. Let `𝔞` be its annihilator, the
+ideal of the scalars `c` with `(c) ∈ hom(top, bot 1)`, `ℓ : S → R/𝔞` a ring map and `lift` a lift
+of `ℓ` to `R`. Then the calculus `𝒲_ℓ` over `S`, whose matrices act through `lift` and whose value
+is `(val A − val ⊥_ι)/m`, is a strict calculus; no completeness is assumed. -/
+theorem IsSubquotient.isStrict_subquotientCalculus {R : Type u} [CommRing R]
+    {N : CalculusData.{u, w} R} (hN : N.IsStrict) {𝒲 : (ι : Type) → Set (N.Object ι)}
+    (hW : N.IsSubquotient 𝒲) (bot : (ι : Type) → N.Object ι)
+    (hbot : ∀ (ι : Type) [Fintype ι] [DecidableEq ι],
+      bot ι ∈ 𝒲 ι ∧ ∀ A ∈ 𝒲 ι, (1 : Matrix ι ι R) ∈ N.homSet (bot ι) A)
+    (top : N.Object Unit)
+    (htop : top ∈ 𝒲 Unit ∧ ∀ A ∈ 𝒲 Unit, (1 : Matrix Unit Unit R) ∈ N.homSet A top)
+    (hm : N.value (bot Unit) < N.value top) (𝔞 : Ideal R)
+    (h𝔞 : ∀ c : R, c ∈ 𝔞 ↔ Matrix.of (fun (_ _ : Unit) => c) ∈ N.homSet top (bot Unit))
+    {S : Type v} [CommRing S] (ℓ : S →+* R ⧸ 𝔞) (lift : S → R)
+    (hlift : ∀ s, Ideal.Quotient.mk 𝔞 (lift s) = ℓ s) :
+    (subquotientCalculus hW bot (N.value top - N.value (bot Unit)) lift).IsStrict := by
+  sorry
 
 /-- README 12.4: complete subquotients are dimension modules. Let `N` be a strict calculus over
 `R` and `𝒲` a subquotient of `N`, with least members `bot ι` in every arity and greatest member
