@@ -18,3 +18,21 @@ status = "certified"
 accessed = "2026-12-19"
 version_note = "arXiv v1"
 cited_for = ["Scope"]
+
+[[source]]
+id = "EnyangGoodman2017"
+authors = "John Enyang, Frederick M. Goodman"
+title = "Cellular bases for algebras with a Jones basic construction"
+year = 2011
+arxiv = "1106.5339v7"
+locator_scheme = "section"
+locator = "§6.3"
+url = "https://arxiv.org/abs/1106.5339v7"
+fetched_from = "https://arxiv.org/pdf/1106.5339v7"
+fetched_at = "2026-12-21T00:14:39Z"
+sha256 = "6e3142c2fd5f42eb29d9243c2ee162a4a1950001a55ba86f6b09b717899b88d4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v7"
+cited_for = ["5.1"]
