@@ -127,7 +127,7 @@
      "id": "1.3",
      "kind": "theorem",
      "name": "tateDivisor_components",
-     "statement": "(a) (C_Q) and (C_Z) hold for X iff for each connected component; (b) for X connected with constant field k', (C_Q)(X/k,l) iff (C_Q)(X/k',l); (c) for a finite extension k''/k, (C_Q)(X_{k''},l) implies (C_Q)(X,l).",
+     "statement": "(a) (C_Q) and (C_Z) hold for X iff for each connected component; (b) for X connected with constant field k', (C_Q)(X/k,l) iff (C_Q)(X/k',l), likewise for (C_Z) (HZ(X/k) is induced from HZ(X/k')); (c) for a finite extension k''/k, (C_Q)(X_{k''},l) implies (C_Q)(X,l).",
      "hypotheses": [
       "k finite",
       "X smooth projective over k"
@@ -146,7 +146,7 @@
       {
        "name": "conjugateLines",
        "kind": "computation",
-       "statement": "P^1 over F_{q^2} viewed over F_q: HQ = Q_l^2 with Frob swapping, fixed diagonal spanned by cl(O(1)) = (1,1)"
+       "statement": "P^1 over F_{q^2} viewed over F_q: HQ = Q_l^2 with Frob swapping, fixed diagonal spanned by cl(O(1)) = (1,1); integrally the fixed part of HZ = Z_l^2 is Z_l (1,1), so (C_Z) holds over both fields"
       }
      ]
     },
@@ -233,14 +233,14 @@
      "id": "2.2",
      "kind": "theorem",
      "name": "finite_brauer_of_tateDivisor",
-     "statement": "If Y is smooth projective over F_q of any dimension and (C_Q)(Y,l) holds for one l != p, then H^2(Y, G_m) is finite; in particular Br(Y) is finite, including its p-primary part. Gabber's theorem (H^i(Y_kbar, Z_l) torsion-free for almost all l) is stated here as part of the route.",
+     "statement": "If Y is smooth projective over F_q of any dimension and (C_Q)(Y,l) holds for one l != p, then H^2(Y, G_m) is finite; in particular Br(Y) is finite, including its p-primary part. Gabber's theorem, in the case used (Y smooth projective over F_q: H^i(Y_kbar, Z_l) torsion-free for every i and almost all l, GAB83), is stated here as part of the route.",
      "hypotheses": [
       "Y smooth projective over F_q",
       "(C_Q)(Y,l) for one l != p"
      ],
      "locator": {
       "source": "MIL86",
-      "where": "Lemma 9.1 (r = 1), p. 349, with Lemmas 6.1-6.2, Proposition 6.3 and Corollary 6.4, pp. 331-333; MIL88 Section 8, p. 100; TAT66 Theorem 5.2, p. 436; OAI26TCD Lemma 13.1, p. 62"
+      "where": "Lemma 9.1 (r = 1), p. 349, with Lemmas 6.1-6.2, Proposition 6.3 and Corollary 6.4, pp. 331-333; MIL88 Section 8, p. 100; TAT66 Theorem 5.2, p. 436; OAI26TCD Lemma 13.1, p. 62; GAB83, the theorem of the note, for Gabber's theorem"
      },
      "prerequisites": [
       "target:1.2",
@@ -314,7 +314,7 @@
      "id": "2.4",
      "kind": "theorem",
      "name": "padicDivisorClasses_finiteField",
-     "statement": "For Y smooth projective over F_q, q = p^m: (a) the groups H^i(Y, W_n Omega^r_log) are finite with a perfect duality into H^{d+1}(Y, W_n Omega^d_log) = Z/p^n; (b) dlog identifies H^i_fppf(Y, mu_{p^n}) with H^{i-1}(Y, W_n Omega^1_log), so H^i(Y, Z_p(1)) is finitely generated over Z_p; (c) over kbar, H^i(Y, Z_p(1)) (x) Q_p is the kernel of F - p on rational crystalline cohomology and F - p is onto; (d) for Y geometrically connected, (C_Q)(Y,l) for one l, the multiplicity rho(Y) of q for F^m on H^2_crys, and surjectivity of Pic(Y) (x) Q_p onto H^2_crys(Y)^{F=p} are equivalent, and then F^m is semisimple at q.",
+     "statement": "For Y smooth projective over F_q, q = p^m: (a) the groups H^i(Y, W_n Omega^r_log) are finite, there is a trace H^{d+1}(Y, W_n Omega^d_log) -> Z/p^n (the sum over the connected components, an isomorphism for Y connected), and cup product followed by the trace is a perfect duality; (b) dlog identifies H^i_fppf(Y, mu_{p^n}) with H^{i-1}(Y, W_n Omega^1_log), so H^i(Y, Z_p(1)) is finitely generated over Z_p; (c) over kbar, H^i(Y, Z_p(1)) (x) Q_p is the kernel of F - p on rational crystalline cohomology and F - p is onto; (d) for Y geometrically connected, (C_Q)(Y,l) for one l, the multiplicity rho(Y) of q for F^m on H^2_crys, and surjectivity of Pic(Y) (x) Q_p onto H^2_crys(Y)^{F=p} are equivalent, and then F^m is semisimple at q.",
      "hypotheses": [
       "Y smooth projective over F_q of pure dimension d",
       "Y geometrically connected in (d)"
@@ -343,6 +343,11 @@
        "name": "point",
        "kind": "degenerate",
        "statement": "Y = Spec k: k^x/(k^x)^{p^n} and H^0(W_n Omega^1_log) are both trivial (k perfect, Omega^1_k = 0)"
+      },
+      {
+       "name": "twoPoints",
+       "kind": "degenerate",
+       "statement": "Y = Spec k disjoint union Spec k, d = 0, n = 1: H^1(Y, Z/p) = (Z/p)^2, not Z/p; the trace (b1, b2) -> b1 + b2 makes the pairing a1 b1 + a2 b2 with H^0 = (Z/p)^2 perfect"
       }
      ]
     }
@@ -486,11 +491,11 @@
      "id": "3.5",
      "kind": "theorem",
      "name": "morrow_variationalTate_divisors",
-     "statement": "(a) For f: X -> S smooth projective over smooth k-varieties, k perfect of characteristic p, s a closed point and L in Pic(X_s) (x) Q: L extends to Pic(X) (x) Q up to crystalline c_1 iff c_1(L) lifts to H^2_crys(X), iff it lifts to H^2_crys(X)^{F=p}. (b) For X smooth projective, Y a smooth ample divisor and L in Pic(Y) (x) Q: c_1(L) is the restriction of c_1 of some element of Pic(X) (x) Q iff it lifts to H^2_crys(X), iff it lifts to H^2_crys(X)^{F=p}.",
+     "statement": "(a) For f: X -> S smooth projective over smooth k-varieties, k perfect of characteristic p, s a closed point and L in Pic(X_s) (x) Q: L extends to Pic(X) (x) Q up to crystalline c_1 iff c_1(L) lifts to H^2_crys(X), iff it lifts to H^2_crys(X)^{F=p}. (b) For X smooth projective, Y a smooth divisor with O_X(Y) very ample and L in Pic(Y) (x) Q: c_1(L) is the restriction of c_1 of some element of Pic(X) (x) Q iff it lifts to H^2_crys(X), iff it lifts to H^2_crys(X)^{F=p}.",
      "hypotheses": [
       "k perfect of characteristic p",
       "f smooth projective (a)",
-      "Y a smooth ample divisor of X (b)"
+      "Y a smooth divisor of X with O_X(Y) very ample (b)"
      ],
      "locator": {
       "source": "MOR19",
@@ -502,7 +507,13 @@
       "roadmap:CrystallineCohomology §CR.3.4",
       "roadmap:SchemeAndStackFoundations §4.19",
       "roadmap:SchemeAndStackFoundations §5.1",
-      "roadmap:SchemeAndStackFoundations §5.7"
+      "roadmap:SchemeAndStackFoundations §5.7",
+      "roadmap:SchemeAndStackFoundations §0.12",
+      "roadmap:SchemeAndStackFoundations §0.14",
+      "roadmap:SchemeAndStackFoundations §0.15",
+      "roadmap:SchemeAndStackFoundations §3.5",
+      "roadmap:SchemeAndStackFoundations §4.13",
+      "roadmap:CrystallineCohomology §CR.3.2"
      ],
      "api": [],
      "tests": [
@@ -1378,9 +1389,14 @@
     "§2.15",
     "§3.3",
     "§4.19",
-    "§5.7"
+    "§5.7",
+    "§0.12",
+    "§0.14",
+    "§0.15",
+    "§3.5",
+    "§4.13"
    ],
-   "what": "root stacks, pullback on sites, quasi-coherent cohomology, fppf/etale comparison, Kummer sequences, Hochschild-Serre, Brauer groups, Riemann-Roch on curves, Picard and Chow groups, alterations, blow-up formula, Hodge index; universe comparison (addition)"
+   "what": "root stacks, pullback on sites, quasi-coherent cohomology, fppf/etale comparison, Kummer sequences, Hochschild-Serre, Brauer groups, Riemann-Roch on curves, Picard and Chow groups, alterations, blow-up formula, Hodge index; universe comparison (addition); strict local rings, henselian lifting, Neron-Popescu desingularization, norms of line bundles, Bertini"
   },
   {
    "roadmap": "PurityForFlatCohomology",
@@ -1522,13 +1538,14 @@
   {
    "roadmap": "CrystallineCohomology",
    "sections": [
+    "§CR.3.2",
     "§CR.3.3",
     "§CR.3.4",
     "§CR.3.5",
     "§CR.4.7",
     "§CR.4.8"
    ],
-   "what": "crystalline Chern classes, Frobenius, crystalline weak Lefschetz, slopes, logarithmic Hodge-Witt sheaves"
+   "what": "crystalline base change, crystalline Chern classes, Frobenius, crystalline weak Lefschetz, slopes, logarithmic Hodge-Witt sheaves"
   },
   {
    "roadmap": "AlgebraicModuliForArithmeticGeometryPartII",

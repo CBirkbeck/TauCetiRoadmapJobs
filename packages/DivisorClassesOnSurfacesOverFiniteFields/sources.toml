@@ -33,7 +33,7 @@ sha256 = "4cd2477296744ea41bbb47ab8dc1bcfb57cbe87817d2e6358a77124db47b67de"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
-version_note = "commit 25d68c0; FunctionFieldBSD.lean (structure Setup and Comparator.birch_swinnerton_dyer) was read at the same commit, from its github.com page; both files declare their names in the namespace OAI.ArithmeticGeometry.FunctionField"
+version_note = "commit 25d68c0; the recorded url and sha256 are those of TateDivisorsSurface.lean; FunctionFieldBSD.lean (structure Setup, the definitions of Sections 10.4-10.5 and Comparator.birch_swinnerton_dyer) was read at the same commit, at https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/ComparatorChallenges/FunctionFieldBSD.lean (raw: https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/ComparatorChallenges/FunctionFieldBSD.lean); both files declare their names in the namespace OAI.ArithmeticGeometry.FunctionField"
 cited_for = ["10.1", "10.2", "10.3", "10.4", "10.5"]
 
 [[source]]
@@ -258,3 +258,16 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text; the locator is the one OAI26TCD gives (p. 541)"
 cited_for = ["5.3"]
+
+[[source]]
+id = "GAB83"
+authors = "Ofer Gabber"
+title = "Sur la torsion dans la cohomologie l-adique d'une variété"
+year = 1983
+venue = "C. R. Acad. Sci. Paris Sér. I Math. 297 (1983), no. 3, 179-182"
+locator_scheme = "theorem"
+locator = "the theorem of the note (pp. 179-182)"
+licence_class = "none"
+status = "waived"
+version_note = "not read; cited by its locator; MIL86 applies it in the proof of Proposition 6.3 (p. 333), and GEI21 lists it as its reference [6] with this venue"
+cited_for = ["2.2"]

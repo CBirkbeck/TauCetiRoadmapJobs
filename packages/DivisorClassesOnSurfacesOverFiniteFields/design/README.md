@@ -171,12 +171,15 @@ Prove, for `X` smooth projective over a finite field `k`:
 - (a) If `X = ⊔_i X_i` is the decomposition into connected components, `(C_ℚ)(X, ℓ)` holds iff
   `(C_ℚ)(X_i, ℓ)` holds for every `i`; likewise for `(C_ℤ)`.
 - (b) If `X` is connected with field of constants `k′ = H⁰(X, O_X)`, then `X` is geometrically
-  connected over `k′`, and `(C_ℚ)(X/k, ℓ)` holds iff `(C_ℚ)(X/k′, ℓ)` holds: the `Gal(k̄/k)`-module
-  `HQ(X/k)` is induced from the `Gal(k̄/k′)`-module `HQ(X/k′)`.
+  connected over `k′`, and `(C_ℚ)(X/k, ℓ)` holds iff `(C_ℚ)(X/k′, ℓ)` holds; likewise for `(C_ℤ)`. The
+  `Gal(k̄/k)`-module `HZ(X/k)` is induced from the `Gal(k̄/k′)`-module `HZ(X/k′)`, and so is `HQ`.
 - (c) For a finite extension `k″/k`, `(C_ℚ)(X_(k″), ℓ)` implies `(C_ℚ)(X, ℓ)`.
 
 Route: (a) by the last bullet of §1.1. (b) `X ×_k k̄` is the disjoint union of the conjugates of
-`X ×_(k′) k̄`, permuted transitively. (c) `HQ(X_(k″)) = HQ(X)` with Frobenius `Frob^[k″:k]`, and a
+`X ×_(k′) k̄`, permuted transitively. Projection to the factor of the fixed embedding `k′ → k̄` maps the
+`Gal(k̄/k)`-invariants of the induced module isomorphically onto the `Gal(k̄/k′)`-invariants of
+`HZ(X/k′)`, and `cl_(X/k)(L)` to `cl_(X/k′)(L)` for the same group `Pic X`, so it carries `ℤ_ℓ`- and
+`ℚ_ℓ`-spans onto spans. (c) `HQ(X_(k″)) = HQ(X)` with Frobenius `Frob^[k″:k]`, and a
 Frob-fixed class `y = Σ a_i cl(L_i)` with `L_i` on `X_(k″)` gives `[k″:k]·y` as the class of the norm of
 `Σ a_i L_i`. This is the finite-extension norm of MotivesAndAlgebraicCycles §7.2 (its API), read through
 §1.2.
@@ -187,7 +190,9 @@ Frob-fixed class `y = Σ a_i cl(L_i)` with `L_i` on `X_(k″)` gives `[k″:k]·
 
 - `X = ℙ¹` over `𝔽_(q²)`, viewed over `𝔽_q`, is connected and not geometrically connected.
   `HQ(X) = ℚ_ℓ²`, Frob swaps the coordinates, the fixed part is the diagonal, and `cl(O(1)) = (1, 1)`
-  spans it. Over the constant field `𝔽_(q²)`, `HQ = ℚ_ℓ` with trivial Frobenius.
+  spans it. Over the constant field `𝔽_(q²)`, `HQ = ℚ_ℓ` with trivial Frobenius. Integrally the fixed
+  part of `HZ(X) = ℤ_ℓ²` is `ℤ_ℓ·(1, 1)`, which projects onto `HZ(X/𝔽_(q²)) = ℤ_ℓ`, so `(C_ℤ)` holds over
+  both fields.
 
 ### 1.4 Dimension at most one
 
@@ -282,8 +287,9 @@ Let `Y` be smooth projective over `𝔽_q`, of any dimension. Prove: if `(C_ℚ)
 (MIL86, Lemma 9.1 for `r = 1`, p. 349, with the corrections of MIL88, §8, p. 100; as used in OAI26TCD,
 Lemma 13.1, p. 62). For the part prime to `p` see also TAT66, Theorem 5.2, p. 436, and for surfaces in
 characteristic `≠ 2` MIL75, Theorem 4.1, p. 525. The route uses Gabber's theorem, stated here as part of
-this section: for all but finitely many primes `ℓ ≠ p` the groups `Hⁱ(Y_k̄, ℤ_ℓ)` are torsion-free (cited
-in MIL86, proof of Proposition 6.3, p. 333).
+this section in the case used: for `Y` smooth projective over the finite field `𝔽_q` of characteristic
+`p` and all but finitely many primes `ℓ ≠ p`, the groups `Hⁱ(Y_k̄, ℤ_ℓ)` are torsion-free for every `i`
+(GAB83, the theorem of the note; applied in MIL86, proof of Proposition 6.3, p. 333).
 
 Route. `H²(Y, 𝔾_m)` is torsion, `Y` being regular, and is the product of its values on the connected
 components, which do not depend on the base field; by §1.3 (a), (b) take `Y` geometrically connected. For
@@ -360,10 +366,11 @@ Let `Y` be smooth projective over `k = 𝔽_q`, `q = p^m`, of pure dimension `d`
 `W_nΩ^r_(Y,log)` for the logarithmic Hodge–Witt sheaves of CrystallineCohomology §CR.4.8 on the small
 étale site of `Y`. Prove:
 
-- (a) for `n ≥ 1` and all `i`, `r`, the groups `H^i(Y, W_nΩ^r_(Y,log))` are finite, and cup product into
-  `H^(d+1)(Y, W_nΩ^d_(Y,log)) ≅ ℤ/pⁿ` pairs `H^i(Y, W_nΩ^r_(Y,log))` and
-  `H^(d+1−i)(Y, W_nΩ^(d−r)_(Y,log))` perfectly (MIL86, Corollary 1.12, p. 309, and Theorem 1.14 (a),
-  p. 310);
+- (a) for `n ≥ 1` and all `i`, `r`, the groups `H^i(Y, W_nΩ^r_(Y,log))` are finite; there is a trace
+  `H^(d+1)(Y, W_nΩ^d_(Y,log)) → ℤ/pⁿ`, the sum of the traces of the connected components of `Y` and an
+  isomorphism when `Y` is connected; and cup product followed by the trace pairs
+  `H^i(Y, W_nΩ^r_(Y,log))` and `H^(d+1−i)(Y, W_nΩ^(d−r)_(Y,log))` perfectly (MIL86, Corollary 1.12,
+  p. 309, and Theorem 1.14 (a), p. 310, for a connected `Y` over its field of constants);
 - (b) `dlog` gives isomorphisms `H^i_fppf(Y, μ_(pⁿ)) ≅ H^(i−1)(Y, W_nΩ¹_(Y,log))`, compatible with `n`,
   with the Kummer maps and with base change to `k̄`; so `H^i(Y, ℤ_p(1)) = lim_n H^i_fppf(Y, μ_(pⁿ))` is a
   finitely generated `ℤ_p`-module (MIL86, the notation after Corollary 1.12, p. 309);
@@ -375,18 +382,22 @@ Let `Y` be smooth projective over `k = 𝔽_q`, `q = p^m`, of pure dimension `d`
   eigenspace for `q` (MOR19, Proposition 4.1, (i) ⇔ (iii) ⇔ (iv), and its proof).
 
 Route. (a)–(c) are the source's: Milne's duality for the sheaves `W_nΩ^r_log` (MIL86, Theorem 1.11, by
-induction on `n` from Theorem 1.4) and the degeneration of the slope spectral sequence after inverting
-`p` (MIL86, proof of Proposition 1.15), on the de Rham–Witt theory of CrystallineCohomology §§CR.4.7 and
-CR.4.8. In (b), `dlog` identifies the étale sheaf `𝔾_m/(𝔾_m)^(pⁿ)` with `W_nΩ¹_log`, and the fppf Kummer
-sequence (SchemeAndStackFoundations §2.11), with the comparison of fppf and étale cohomology of `𝔾_m`
-(SchemeAndStackFoundations §2.10), gives the isomorphism; finite generation follows from (a) for `n = 1`
-by Nakayama's lemma for compact `ℤ_p`-modules. For (d), the Katz–Messing theorem
-(PadicDifferentialEquationsAndRigidCohomology §RD.7.7) makes `det(1 − T·F^m)` on `H²_crys(Y)` equal to
-`P_2(Y, T)`, and the crystalline realization (MotivesAndAlgebraicCycles §2.9 (b), (c)) supplies Poincaré
-duality, cycle classes of divisors and of one-cycles, fixed by `p^(−j)F` in degree `2j`, and intersection
-numbers, so the argument of §2.1 (b) runs with `q^(−1)F^m` in place of Frob. On the `K₀`-subspace where
-`F^m = q`, `ψ = p^(−1)F` is a `σ`-semilinear bijection with `ψ^m = 1`, so Galois descent along the cyclic
-extension `K₀/ℚ_p` makes that subspace the `K₀`-span of the vectors with `F = p`.
+induction on `n` from Theorem 1.4) and the degeneration of the slope spectral sequence after inverting `p`
+(MIL86, proof of Proposition 1.15), on the de Rham–Witt theory of CrystallineCohomology §§CR.4.7 and
+CR.4.8. In (a) every group splits as the direct sum over the connected components of `Y`; a connected `Y`
+is smooth, projective and geometrically connected over its field of constants, and its étale cohomology
+does not depend on the base field, so the source's case gives `ℤ/pⁿ` and a perfect pairing on each
+component, and the sum of the component traces pairs the direct sums perfectly. In (b), `dlog` identifies
+the étale sheaf `𝔾_m/(𝔾_m)^(pⁿ)` with `W_nΩ¹_log`, and the fppf Kummer sequence (SchemeAndStackFoundations
+§2.11), with the comparison of fppf and étale cohomology of `𝔾_m` (SchemeAndStackFoundations §2.10), gives
+the isomorphism; finite generation follows from (a) for `n = 1` by Nakayama's lemma for compact
+`ℤ_p`-modules. For (d), the Katz–Messing theorem (PadicDifferentialEquationsAndRigidCohomology §RD.7.7)
+makes `det(1 − T·F^m)` on `H²_crys(Y)` equal to `P_2(Y, T)`, and the crystalline realization
+(MotivesAndAlgebraicCycles §2.9 (b), (c)) supplies Poincaré duality, cycle classes of divisors and of
+one-cycles, fixed by `p^(−j)F` in degree `2j`, and intersection numbers, so the argument of §2.1 (b) runs
+with `q^(−1)F^m` in place of Frob. On the `K₀`-subspace where `F^m = q`, `ψ = p^(−1)F` is a `σ`-semilinear
+bijection with `ψ^m = 1`, so Galois descent along the cyclic extension `K₀/ℚ_p` makes that subspace the
+`K₀`-span of the vectors with `F = p`.
 
 *Needs:* §2.1; CrystallineCohomology §§CR.4.7 and CR.4.8; SchemeAndStackFoundations §§2.10 and 2.11;
 PadicDifferentialEquationsAndRigidCohomology §RD.7.7; MotivesAndAlgebraicCycles §2.9.
@@ -399,11 +410,15 @@ PadicDifferentialEquationsAndRigidCohomology §RD.7.7; MotivesAndAlgebraicCycles
   solution in `H²_crys(ℙ¹)`, so a predicate written with it would fail for `ℙ¹`.
 - For `Y = Spec k`, (b) with `i = 1` reads `k^×/(k^×)^(pⁿ) ≅ H⁰(Spec k, W_nΩ¹_log)`, and both sides are
   trivial: every element of the finite field `k` is a `p`-th power, and `Ω¹_k = 0`.
+- For `Y = Spec k ⊔ Spec k`, `d = 0` and `n = 1`, `W_1Ω⁰_log` is the constant sheaf `ℤ/p` and
+  `H¹(Y, ℤ/p) = H¹(k, ℤ/p)² = (ℤ/p)²`, so the top group is not `ℤ/p` for a disconnected `Y`. The trace is
+  `(b₁, b₂) ↦ b₁ + b₂`, and `H⁰(Y, ℤ/p) = (ℤ/p)²` pairs with `H¹` by `a₁b₁ + a₂b₂`, which is perfect.
 
 ### Examples
 
 `ℙ²`, `ℙ¹ × ℙ¹`, `E × E` and `E × E′` over `𝔽_q`; `ℙ²` over `𝔽_(q²)` viewed over `𝔽_q`; `ℙ¹` and
-`Spec 𝔽_q` in flat and crystalline cohomology.
+`Spec 𝔽_q` in flat and crystalline cohomology; `Spec 𝔽_q ⊔ Spec 𝔽_q` for the duality of logarithmic
+Hodge–Witt cohomology.
 
 ### Dependencies
 
@@ -433,20 +448,21 @@ Route. By §1.3 take `X` geometrically connected of dimension `d`; dimensions `�
 `μ(Z/k′)` for the multiplicity of `#k′` as an eigenvalue of Frobenius on untwisted `H²`, the same in
 `ℓ`-adic and in crystalline cohomology (PadicDifferentialEquationsAndRigidCohomology §RD.7.7). By §§2.1
 (b) and 2.4 (d), `(C_ℚ)(Z)` says `ρ(Z) = μ(Z/k′)`, and then the crystalline classes of divisors span the
-generalized eigenspace. For `d = 3`, after a finite extension take a Lefschetz pencil of `X` in a high
-multiple of an ample class (LefschetzPencilsAndVanishingCycles §§3.4 and 3.5), so that its smooth members
-are ample surfaces to which crystalline weak Lefschetz applies (CrystallineCohomology §CR.3.5). By
-Deligne's least common multiple theorem for the pencil (LefschetzPencilsAndVanishingCycles §5.11, whose
-hypothesis is DeligneWeightsAndPurity §9.12), some smooth member `S`, defined over a further extension
-`k″`, has `μ(S/k″) ≤ μ(X/k″)`. Restriction `H²(X) → H²(S)` is injective and Frobenius-equivariant in both
-theories (EtaleCohomologyFoundations §F.7; CrystallineCohomology §CR.3.5), so it identifies the two
-generalized eigenspaces. By the hypothesis on `S` these are spanned by crystalline classes of divisors on
-`S`; each such class lifts to `H²_crys(X_k″)`, hence by Morrow's lifting criterion (§3.5 (b)) is the
-restriction of the class of a rational divisor on `X_k″`. So `ρ(X_k″) ≥ μ(X/k″)`, `(C_ℚ)(X_k″)` holds by
-§2.1 (b), and `(C_ℚ)(X)` follows by §1.3 (c). For `d ≥ 4`, restriction to a smooth member `S` of a high
+generalized eigenspace. For `d = 3`, after a finite extension take a Lefschetz pencil of `X` in a high,
+very ample multiple of an ample class (LefschetzPencilsAndVanishingCycles §§3.4 and 3.5), so that its
+smooth members are ample surfaces to which crystalline weak Lefschetz applies (CrystallineCohomology
+§CR.3.5). By Deligne's least common multiple theorem for the pencil (LefschetzPencilsAndVanishingCycles
+§5.11, whose hypothesis is DeligneWeightsAndPurity §9.12), some smooth member `S`, defined over a further
+extension `k″`, has `μ(S/k″) ≤ μ(X/k″)`. Restriction `H²(X) → H²(S)` is injective and
+Frobenius-equivariant in both theories (EtaleCohomologyFoundations §F.7; CrystallineCohomology §CR.3.5),
+so it identifies the two generalized eigenspaces. By the hypothesis on `S` these are spanned by
+crystalline classes of divisors on `S`; each such class lifts to `H²_crys(X_k″)`, hence by Morrow's
+lifting criterion (§3.5 (b)) is the restriction of the class of a rational divisor on `X_k″`. So
+`ρ(X_k″) ≥ μ(X/k″)`, `(C_ℚ)(X_k″)` holds by §2.1 (b), and `(C_ℚ)(X)` follows by §1.3 (c). For `d ≥ 4`,
+after a finite extension, as for `d = 3`, restriction to a smooth member `S` of a high, very ample
 multiple of an ample class is an isomorphism on `H²` in both theories (EtaleCohomologyFoundations §F.7;
-CrystallineCohomology §CR.3.5), and §3.5 (b) lifts the divisors of `S`; induct on `d` (KAH23, proof of
-Théorème 2).
+CrystallineCohomology §CR.3.5), and §3.5 (b) lifts the divisors of `S`; induct on `d`, and descend to `k`
+by §1.3 (c) (KAH23, proof of Théorème 2).
 
 *Needs:* §§1.2–1.4, 2.1, 2.4 and 3.5; LefschetzPencilsAndVanishingCycles §§3.4, 3.5 and 5.11;
 DeligneWeightsAndPurity §9.12; EtaleCohomologyFoundations §F.7; CrystallineCohomology §CR.3.5;
@@ -541,22 +557,33 @@ Let `k` be a perfect field of characteristic `p`, `W = W(k)`, and write `H²_cry
   `L ∈ Pic(𝒳_s) ⊗ ℚ`. Then `c₁(L) = c₁(L̃)|_(𝒳_s)` for some `L̃ ∈ Pic(𝒳) ⊗ ℚ` iff `c₁(L)` is the
   restriction of a class of `H²_crys(𝒳)`, iff it is the restriction of a class `x` with `F(x) = p·x`
   (MOR19, Theorem 1.4, which is its Theorem 0.2);
-- (b) let `X` be smooth projective over `k`, `Y ⊂ X` a smooth ample divisor and `L ∈ Pic(Y) ⊗ ℚ`. Then
-  `c₁(L) = c₁(L̃)|_Y` for some `L̃ ∈ Pic(X) ⊗ ℚ` iff `c₁(L)` lifts to `H²_crys(X)`, iff it lifts to a
-  class `x` with `F(x) = p·x` (MOR19, Corollary 1.5).
+- (b) let `X` be smooth projective over `k`, `Y ⊂ X` a smooth divisor with `O_X(Y)` very ample and
+  `L ∈ Pic(Y) ⊗ ℚ`. Then `c₁(L) = c₁(L̃)|_Y` for some `L̃ ∈ Pic(X) ⊗ ℚ` iff `c₁(L)` lifts to
+  `H²_crys(X)`, iff it lifts to a class `x` with `F(x) = p·x` (MOR19, Corollary 1.5).
 
 Route. (a) is the source's. The two cohomological conditions agree by the crystalline form of Deligne's
 fixed-part theorem (MOR19, Theorem 2.6). A line bundle is first produced over the completed strict local
 ring of `S` at `s` (MOR19, Corollary 3.4, proved there with topological cyclic homology) and then
-descended by Néron–Popescu approximation, an étale neighbourhood of `s` and an alteration of the base
-(SchemeAndStackFoundations §4.19). (b) Put `Y` in a pencil of members of `|O(Y)|`. On the blow-up `X′` of
-`X` along the base locus, `X′ → ℙ¹` is smooth near the point whose fibre is `Y`; apply (a) over that
-smooth locus and extend the resulting class over `X′`. By the blow-up formula `Pic(X′) ⊗ ℚ` is spanned by
+descended by Néron–Popescu approximation (SchemeAndStackFoundations §0.15), a section of a smooth algebra
+over the strictly henselian local ring (SchemeAndStackFoundations §0.14), an étale neighbourhood of `s`,
+the strict local ring being the limit of the étale neighbourhoods (SchemeAndStackFoundations §0.12), and
+an alteration of the base (SchemeAndStackFoundations §4.19). (b) Over an infinite field, Bertini's theorem
+for `Y` in the embedding given by `|O(Y)|` (SchemeAndStackFoundations §4.13) gives a second member `Y′` of
+`|O(Y)|` with `Y ∩ Y′` smooth of codimension one in `Y`; over a finite `k` such a `Y′` exists over a
+finite extension `k′`. Put `Y` in the pencil spanned by `Y` and `Y′`. On the blow-up `X′` of `X` along the
+base locus `Y ∩ Y′`, `X′ → ℙ¹` is smooth near the point whose fibre is `Y`; apply (a) over that smooth
+locus and extend the resulting class over `X′`. By the blow-up formula `Pic(X′) ⊗ ℚ` is spanned by
 `Pic(X) ⊗ ℚ` and the exceptional divisor (SchemeAndStackFoundations §§5.1 and 5.7), and the exceptional
-divisor and `O(Y)` restrict to the same class on `Y` (MOR19, proof of Corollary 1.5).
+divisor and `O(Y)` restrict to the same class on `Y` (MOR19, proof of Corollary 1.5). MOR19 states
+Corollary 1.5 for an ample `Y`; its proof needs this pencil, which an ample `Y` alone in its linear system
+does not have. When `k′ ≠ k` this gives `L̃′` on `X_(k′)`, and `L̃ = [k′:k]⁻¹·Norm(L̃′)`, the norm along
+`X_(k′) → X` (SchemeAndStackFoundations §3.5), serves over `k`: its pullback to `X_(k′)` is `[k′:k]⁻¹`
+times the sum of the Galois conjugates of `L̃′`, the `c₁` of each conjugate restricts on `Y_(k′)` to the
+pullback of `c₁(L)`, `L` being defined over `k`, and pullback to `k′` is injective on rational crystalline
+cohomology (CrystallineCohomology §CR.3.2).
 
-*Needs:* MotivesAndAlgebraicCycles §2.9; CrystallineCohomology §§CR.3.3 and CR.3.4;
-SchemeAndStackFoundations §§4.19, 5.1 and 5.7.
+*Needs:* MotivesAndAlgebraicCycles §2.9; CrystallineCohomology §§CR.3.2, CR.3.3 and CR.3.4;
+SchemeAndStackFoundations §§0.12, 0.14, 0.15, 3.5, 4.13, 4.19, 5.1 and 5.7.
 
 **Checks.**
 
@@ -577,8 +604,8 @@ PadicDifferentialEquationsAndRigidCohomology §RD.7.7 and MotivesAndAlgebraicCyc
 MotivesAndAlgebraicCycles §7.2, SchemeAndStackFoundations §4.19, EtaleCohomologyFoundations §§F.0.4 and
 F.6 and DeligneWeightsAndPurity §§7.12, 8.3 and 9.6. §3.3 uses §§1.2, 3.1 and 3.2. §3.4 uses §3.3,
 DeligneWeightsAndPurity §9.6, EtaleCohomologyFoundations §F.0.4 and MotivesAndAlgebraicCycles §2.7. §3.5
-uses MotivesAndAlgebraicCycles §2.9, CrystallineCohomology §§CR.3.3 and CR.3.4 and
-SchemeAndStackFoundations §§4.19, 5.1 and 5.7.
+uses MotivesAndAlgebraicCycles §2.9, CrystallineCohomology §§CR.3.2, CR.3.3 and CR.3.4 and
+SchemeAndStackFoundations §§0.12, 0.14, 0.15, 3.5, 4.13, 4.19, 5.1 and 5.7.
 
 ## Layer 4: Abelian varieties over global function fields
 
@@ -1116,12 +1143,12 @@ assertion of that theorem, `−ord_(s=1) ζ(S, s) = ρ(S)` for every surface `S`
 characteristic `p`.
 
 Route. Suppose `(C_ℚ)(S, ℓ₀)` fails. J7 with `d = t^14` gives an odd `ℓ` and data (i)–(iv), with `H_t` of
-order at most `1/c` and `q + 1` rows. Let `s` be the power of `2` in `[t², 2t²)` and `R` the least power of
-`q` with `R ≥ t^13`. With the constants `A, C, δ` of J8: `qAR < q²A·t^13 ≤ t^14 = d` once `t ≥ q²A`, and
-`Cs/R < 2C·t^(−11) ≤ t^(−10)` once `t ≥ 2C`. J8 then gives tests whose workspace has dimension
-`O(R^(2(q+1))) = O(t^(26(q+1)))`, so `log dim W = O(log t) = o(st)`, with the gap `1 − t^(−10)` against
-`1 − δ`, in letters that admit simultaneous approximation by J7 (iv). J6, which uses `(P′)_p`, excludes
-such tests.
+order at most `1/c`. Let `s` be the power of `2` in `[t², 2t²)` and `R` the least power of `q` with
+`R ≥ t^13`. With the constants `A, C, δ` of J8: `qAR < q²A·t^13 ≤ t^14 = d` once `t ≥ q²A`, and
+`Cs/R < 2C·t^(−11) ≤ t^(−10)` once `t ≥ 2C`. J8 then gives tests with `q + 1` rows whose workspace has
+dimension `O(R^(2(q+1))) = O(t^(26(q+1)))`, so `log dim W = O(log t) = o(st)`, with the gap `1 − t^(−10)`
+against `1 − δ`, in letters that admit simultaneous approximation by J7 (iv). J6, which uses `(P′)_p`,
+excludes such tests.
 
 *Needs:* §§1.2, 6.1, 7.3, 8.4 and 8.5.
 
@@ -1289,12 +1316,12 @@ uses §§4.1, 4.3, 4.4, 5.4, 10.2 and 10.4 and NeronModelsAndSemistableAbelianVa
 
 ## Downstream consumers
 
-No roadmap on main or in an open roadmap pull request takes divisor Tate in characteristic `p`, or the
-Birch–Swinnerton-Dyer formula over global function fields, as an input. GrossZagierAndArithmeticHeightsPartII
-§2.2 proves Tate classes for one family of varieties and does not assert the general conjecture.
-MotivesAndAlgebraicCycles precedes this roadmap in the merge order and does not cite it. The natural
-consumers are a roadmap that proves the joint statements J6–J8, and roadmaps on the arithmetic of
-abelian varieties over global function fields that need finiteness of `Ш` or the leading coefficient.
+No roadmap takes divisor Tate in characteristic `p`, or the Birch–Swinnerton-Dyer formula over global
+function fields, as an input. GrossZagierAndArithmeticHeightsPartII §2.2 proves Tate classes for one
+family of varieties and does not assert the general conjecture. MotivesAndAlgebraicCycles, on which this
+roadmap builds, does not cite it. The natural consumers are a roadmap that proves the joint statements
+J6–J8, and roadmaps on the arithmetic of abelian varieties over global function fields that need
+finiteness of `Ш` or the leading coefficient.
 
 ## Scope and ownership
 
@@ -1305,10 +1332,10 @@ This roadmap owns:
 - the consequences of the divisor statement for one variety over a finite field: independence of `ℓ`, the
   pole order, finiteness of the Brauer group and the Artin–Tate formula, with the flat and crystalline
   statements at `p` they use (Layer 2). The pole order and the Artin–Tate formula need the zeta factors
-  of WeilConjectures, which comes later in the merge order than MotivesAndAlgebraicCycles;
+  of WeilConjectures, which builds on MotivesAndAlgebraicCycles;
 - the reductions of de Jong–Morrow and Ambrosi–Kahn, Morrow's variational theorem for divisors, and their
   consequences in characteristic `p` (Layer 3), which need PadicDifferentialEquationsAndRigidCohomology,
-  also later than MotivesAndAlgebraicCycles;
+  a roadmap that also builds on MotivesAndAlgebraicCycles;
 - the Tate–Shafarevich group with all places, the L-function with all Euler factors, the regulator, the
   Tamagawa and Lie factors and the Birch–Swinnerton-Dyer predicate for abelian varieties over global
   function fields (Layer 4). HeightsRationalPointsAndObstructions §1.3 and SelmerIwasawaCohomology
@@ -1338,8 +1365,8 @@ It leaves to other roadmaps, by section:
   invariance, purity and weak Lefschetz: EtaleCohomologyFoundations §§0.9, 0.11, F.0.4, F.3, F.4.2–F.4.6,
   F.6 and F.7; numerical classes and the finiteness of numerically trivial classes over finite fields:
   AlgebraicModuliForArithmeticGeometryPartII §§1.2 and 2.12; crystalline cohomology, crystalline weak
-  Lefschetz and the logarithmic Hodge–Witt sheaves: CrystallineCohomology §§CR.3.3–CR.3.5, CR.4.7 and
-  CR.4.8;
+  Lefschetz, base change and the logarithmic Hodge–Witt sheaves: CrystallineCohomology §§CR.3.2–CR.3.5,
+  CR.4.7 and CR.4.8;
 - zeta factors and purity: WeilConjectures §§1.4 and 3.2; weights, hard Lefschetz and the orthogonality
   of invariant and vanishing cohomology: DeligneWeightsAndPurity §§7.12, 8.3, 9.6 and 9.12; Lefschetz
   pencils and Deligne's least common multiple theorem: LefschetzPencilsAndVanishingCycles §§3.4, 3.5 and
@@ -1355,9 +1382,11 @@ It leaves to other roadmaps, by section:
   and 3.1. SpectralPointsOfPlacedTensors defines spectral points on a party set and the wires `E_ab(q)`
   in the same way; this roadmap uses its definitions through those two roadmaps;
 - gerbes and root stacks: AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and SchemeAndStackFoundations
-  §1.21; quasi-coherent cohomology, the comparison of fppf and étale cohomology, the Kummer sequences,
-  Hochschild–Serre, Riemann–Roch on curves, de Jong's alterations and the Chow blow-up formula:
-  SchemeAndStackFoundations §§2.6, 2.10, 2.11, 2.15, 3.3, 4.19 and 5.7.
+  §1.21; strict local rings, henselian lifting and Néron–Popescu desingularization, quasi-coherent
+  cohomology, the comparison of fppf and étale cohomology, the Kummer sequences, Hochschild–Serre,
+  Riemann–Roch on curves, norms of line bundles, Bertini's theorem, de Jong's alterations and the Chow
+  blow-up formula: SchemeAndStackFoundations §§0.12, 0.14, 0.15, 2.6, 2.10, 2.11, 2.15, 3.3, 3.5, 4.13,
+  4.19 and 5.7.
 
 Outside this roadmap: the proofs of the joint statements J6–J8, which occupy the manuscript's Parts I
 and II, and the manuscript's second computation of the leading coefficient through Weil-étale
@@ -1417,11 +1446,13 @@ limits), §F.4.4 (integral finiteness), §F.4.5 (rational realization and finite
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
-§1.21 (root stacks), §2.1 (pullback on sites), §2.6 (quasi-coherent cohomology), §2.10 (fppf and étale
-cohomology of smooth groups), §2.11 (the Kummer sequences, fppf included), §2.15 (Hochschild–Serre),
-§2.22 (the cohomological Brauer group), §3.3 (Riemann–Roch for vector bundles on curves), §3.4 (Picard
-groups and divisor classes), §4.19 (de Jong's alteration theorem), §5.1 (Chow groups and `Pic = CH¹`),
-§5.7 (the Chow blow-up formula), §5.10 (Hodge index on surfaces).
+§0.12 (étale neighbourhoods and strict local rings), §0.14 (henselian pairs and lifting along smooth
+algebras), §0.15 (Néron–Popescu desingularization), §1.21 (root stacks), §2.1 (pullback on sites), §2.6
+(quasi-coherent cohomology), §2.10 (fppf and étale cohomology of smooth groups), §2.11 (the Kummer
+sequences, fppf included), §2.15 (Hochschild–Serre), §2.22 (the cohomological Brauer group), §3.3
+(Riemann–Roch for vector bundles on curves), §3.4 (Picard groups and divisor classes), §3.5 (norms of
+line bundles), §4.13 (Bertini's theorem over an infinite field), §4.19 (de Jong's alteration theorem),
+§5.1 (Chow groups and `Pic = CH¹`), §5.7 (the Chow blow-up formula), §5.10 (Hodge index on surfaces).
 
 **Addition to Layer 2 (sites and scheme cohomology), a section the package adds at the end of that
 layer.** Let `C` be a site whose topology has a dense subsite that is essentially `u`-small (as the
@@ -1465,10 +1496,10 @@ fields), §5.11 (Frobenius polynomials of the fibres: Deligne's least common mul
 
 ### From TauCetiRoadmap.CrystallineCohomology
 
-§CR.3.3 (cup products, `c₁` and the Leray spectral sequence), §CR.3.4 (Frobenius and Künneth), §CR.3.5
-(crystalline weak Lefschetz with bounded line-bundle cohomology), §CR.4.7 (the crystalline comparison,
-Frobenius and slopes), §CR.4.8 (logarithmic Hodge–Witt sheaves and the exact sequences of Illusie and
-Shiho).
+§CR.3.2 (base change), §CR.3.3 (cup products, `c₁` and the Leray spectral sequence), §CR.3.4 (Frobenius
+and Künneth), §CR.3.5 (crystalline weak Lefschetz with bounded line-bundle cohomology), §CR.4.7 (the
+crystalline comparison, Frobenius and slopes), §CR.4.8 (logarithmic Hodge–Witt sheaves and the exact
+sequences of Illusie and Shiho).
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometryPartII
 
@@ -1579,3 +1610,5 @@ price `V₁`).
   Proposition 6.4, Remarks 6.5, 6.7, §8.
 - **KT03.** K. Kato and F. Trihan, *On the conjectures of Birch and Swinnerton-Dyer in characteristic
   p > 0*, Invent. Math. 153 (2003). The main theorem, p. 541, in the form of GS20, Conjecture 2.2.
+- **GAB83.** O. Gabber, *Sur la torsion dans la cohomologie l-adique d'une variété*, C. R. Acad. Sci.
+  Paris Sér. I Math. 297 (1983), no. 3, 179–182. The theorem of the note.
