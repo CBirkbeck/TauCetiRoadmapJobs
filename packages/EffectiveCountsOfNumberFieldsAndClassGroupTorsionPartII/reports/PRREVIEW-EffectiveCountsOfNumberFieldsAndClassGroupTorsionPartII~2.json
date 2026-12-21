@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII~2",
+  "head": "96e24eae27ab6f7a0e5b1968867845e8235afe9c",
+  "pr": 7644,
+  "folder": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII",
+  "date": "2026-12-21",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full read-only review at the unchanged head; 15 seeded source targets and five further wording passages; 35 Needs clauses and 62 supplier citations; seven headline theorems, 25 elaborated signatures, and adversarial examples checked. Automatic checks passed; dependency and section checks rerun successfully; Suggested.lean elaborated with only seven sorry warnings. Two false assertions in proof sketches require local repairs.",
+  "text": "fa49c662b2c2e8ad",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "Unnumbered human-review note: repository maintainers must settle the applicable attribution and notice requirements for the formal definition and make any resulting repository licence/notice changes; ",
+    "where": "repository licence and notice review of formal-definition reuse",
+    "raised": "PRREVIEW-EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII~2"
+   }
+  ]
+ }
+}
