@@ -95,7 +95,7 @@
           "id": "1.2",
           "kind": "theorem",
           "name": "TauCeti.circuitSize_subfunction_le",
-          "statement": "If g(y) = (f(ρ(y))_(π(1)), …, f(ρ(y))_(π(p′))), each coordinate of ρ(y) a coordinate of y or a constant and π : Fin p′ → Fin p, then C_Ω(g) ≤ C_Ω(f) and D_Ω(g) ≤ D_Ω(f).",
+          "statement": "If g(y) = (f(ρ(y))_(π(0)), …, f(ρ(y))_(π(p′−1))), each coordinate of ρ(y) a coordinate of y or a constant and π : Fin p′ → Fin p, then C_Ω(g) ≤ C_Ω(f) and D_Ω(g) ≤ D_Ω(f).",
           "hypotheses": [],
           "locator": {
             "source": "savage1998",
@@ -1675,6 +1675,10 @@
     {
       "roadmap": "LocalCertificationOfGraphProperties",
       "what": "planned; is to take the unique solution 3.1"
+    },
+    {
+      "roadmap": "NEXPNotSubsetPPoly",
+      "what": "is to take the one-output circuits of 1.1, their evaluation and size, for its circuit families and P/poly, and the change of basis 2.3, instead of constructing them in its Layer 1"
     }
   ],
   "gaps": []

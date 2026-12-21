@@ -130,7 +130,7 @@ most max(4, w) and take constants free.)
 ### 1.2 Subfunctions
 
 Let f : {0,1}^n → {0,1}^p. A *subfunction* of f is a map
-g(y) = (f(ρ(y))_(π(1)), …, f(ρ(y))_(π(p′))) on {0,1}^(n′), where each coordinate of ρ(y) is a
+g(y) = (f(ρ(y))_(π(0)), …, f(ρ(y))_(π(p′−1))) on {0,1}^(n′), where each coordinate of ρ(y) is a
 coordinate of y or a constant, and π : Fin p′ → Fin p selects, permutes or repeats outputs. Then
 C_Ω(g) ≤ C_Ω(f) and D_Ω(g) ≤ D_Ω(f): the circuit of f with its inputs replaced by the sources ρ and
 its outputs selected by π computes g, with the same gates. Fixing inputs to constants, renaming and
@@ -554,7 +554,8 @@ m = 2 (4.3); two carry-free sums (4.4).
 
 Circuits over B₂ for addition, subtraction, comparison, equality, two's complement and signed
 digits. Their correctness reduces to Lean core's identities for `BitVec` through 4.1: what is new is
-the circuit and its count. For n = 0 every map below is constant or empty and needs no gate.
+the circuit and its count. At width zero every output is a constant or an input, so no gate is
+needed; the adder with a carry bit c returns c (`BitVec.carry_zero`).
 
 ### 5.1 Addition
 
@@ -1105,10 +1106,12 @@ one, and nothing is stated here about their contents.
   rotations (8.3), the mirror form and the partner coordinates (8.4).
 - ArithmeticTensorProductFormulaPartVIII: Layers 1 and 2.
 - LocalCertificationOfGraphProperties: the unique solution 3.1.
+- NEXPNotSubsetPPoly: the circuits of 1.1 with one output, their evaluation and size, as the
+  circuits of its circuit families and of P/poly, and the change of basis 2.3; see Scope and
+  ownership below.
 - Roadmaps that meet these objects without citing this one: ArithmeticTensorPricesPartII, whose
-  derivability with width w and cost k (§8.1) is 1.5 over B_max(4,w), and NEXPNotSubsetPPoly, whose
-  Boolean circuits (Layer 1) fix no basis, both compared under Scope and ownership below; and
-  treatments of circuit satisfiability, through 3.3 and 3.4.
+  derivability with width w and cost k (§8.1) is 1.5 over B_max(4,w), compared under Scope and
+  ownership below; and treatments of circuit satisfiability, through 3.3 and 3.4.
 
 ## Scope and ownership
 
@@ -1132,13 +1135,18 @@ It leaves:
 - `BitVec`, its values `BitVec.toNat` and `BitVec.toInt`, and its bit-blasting identities to Lean
   core; Layer 4 states only the word equivalence and what Lean core lacks.
 
+The Boolean circuit, its evaluation and its size are owned here (1.1), and NEXPNotSubsetPPoly is to
+take them from 1.1 instead of constructing them in its Layer 1, keeping its language slices,
+circuit families and P/poly. Its circuits, finite and acyclic with one designated output and size
+the number of gates, are the circuits of 1.1 with one output; over a basis containing negation they
+satisfy the Checks on circuits of that layer (the identity needs no gate, negation needs one,
+constants are available on zero inputs, gates may be shared, and a gate reads only earlier gates).
+That roadmap fixes no basis, and polynomial size bounds do not depend on one: if Ω and Ω′ are
+finite and every Boolean function has a circuit over each, then 2.3, with c the largest C_Ω′(ω) for
+ω ∈ Ω, gives C_Ω′(f) ≤ c·C_Ω(f) for every f.
+
 Comparisons, stated in prose and not imported:
 
-- the Boolean circuits of NEXPNotSubsetPPoly (Layer 1) are finite and acyclic, with one designated
-  output and size the number of gates, and that roadmap fixes no basis; a circuit of 1.1 with one
-  output, over a basis containing negation, satisfies the Checks on circuits of that layer (the
-  identity needs no gate, negation needs one, constants are available on zero inputs, gates may be
-  shared, and a gate reads only earlier gates);
 - the derivability with width w and cost k of ArithmeticTensorPricesPartII §8.1, in which a step
   adds a Boolean function of at most max(4, w) bits at hand and constants are free, is 1.5 over
   B_max(4,w); the bridge belongs to the roadmap that uses both;
@@ -1168,9 +1176,9 @@ Boolean functions (BooleanFunctionAnalysis); arithmetic circuits over semirings
   - `BitVec.toNat_ofFin`, `BitVec.getLsbD_ofFin`, `BitVec.testBit_toNat` (4.1);
   - `BitVec.toInt_eq_toNat_cond`, `BitVec.le_toInt`, `BitVec.toInt_lt`, `BitVec.toInt_inj`,
     `BitVec.toInt_signExtend`, `BitVec.toInt_ofInt_eq_self` (4.2);
-  - `BitVec.adc`, `BitVec.carry`, `BitVec.add_eq_adc` (5.1); `BitVec.getLsbD_sub`,
-    `BitVec.ult_eq_not_carry`, `BitVec.ult_iff_lt` (5.2); `BitVec.neg_eq_not_add`,
-    `BitVec.toNat_neg`, `BitVec.slt_iff_toInt_lt`, `BitVec.toInt_add` (5.5);
+  - `BitVec.adc`, `BitVec.carry`, `BitVec.add_eq_adc` (5.1), `BitVec.carry_zero` (Layer 5, width
+    zero); `BitVec.getLsbD_sub`, `BitVec.ult_eq_not_carry`, `BitVec.ult_iff_lt` (5.2);
+    `BitVec.neg_eq_not_add`, `BitVec.toNat_neg`, `BitVec.slt_iff_toInt_lt`, `BitVec.toInt_add` (5.5);
   - `BitVec.mulRec`, `BitVec.getLsbD_mul`, `BitVec.toNat_mul`, `BitVec.toInt_mul` (6.1, 6.3);
     `BitVec.divRec`, `BitVec.udiv_eq_divRec` and `BitVec.umod_eq_divRec` (both for a nonzero
     divisor), `BitVec.udiv_zero`, `BitVec.umod_zero` (6.2);
