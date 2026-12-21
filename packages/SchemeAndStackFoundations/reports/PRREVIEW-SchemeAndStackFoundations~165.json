@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~165",
+  "head": "dfe5efaca177df901c57998da16c04fe00c16b8a",
+  "pr": 7690,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 113 changed lines since 18fd259. Checked the two added supplier sections: 0.32 (flat monomorphisms induce isomorphisms of local rings), whose statement, route and three Checks were recomputed (squaring map in all characteristics, localizations, closed point), and 4.26 (monomial ideals along an SNC support), whose definitions, clauses (a)-(d) and five Checks were recomputed on A^1, A^2, k[x,y]_(x,y), fields and k[x]/(x^2); the minimal-prime clause of (a) needs e_i >= 1 (C02). Opened the cited Mathlib (FlatMono, Stalk, Cotangent, FaithfullyFlat) and Tau Ceti (NormalCrossings/Strict, Support, IdealSheaf/Stalk, RegularLocalRing) declarations at the pins; 4.17's carriers match Tau Ceti's SNCData (C03, untouched text). Scope: 0.32 is Lazard, Bull. SMF 97 (1969) IV Prop. 2.4 (read on Numdam); 4.26's SNC(D, M) and clause (c) are carried by openai/math at 25d68c0 (decision 1). Placement and ids correct; 0.32 also added by #7685 and #4629 (C01). Duplication by object across main and the open heads: none. Dependency check 0 problems, section check 0 findings, supplier-gap check 0 gaps, Suggested.lean (unchanged) elaborates with 66 sorry warnings only; one identifier check set aside as a false positive (a Tau Ceti declaration). Seeded sample outside the change except 4.17 (carriers checked; de Jong 1996 uncertified).",
+  "text": "751eb2816f5a9fd0",
+  "supplier_gaps": "add"
+ }
+}
