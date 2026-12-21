@@ -1,0 +1,74 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArithmeticTensorProductFormulaPartIII"
+
+[[source]]
+id = "ACT"
+authors = "OpenAI"
+title = "Adelic comparison for tensors and Hodge filtrations"
+year = 2026
+venue = "OpenAI Math Release preprint, December 11, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem A.1 (p. 6); Lemma A.6 (p. 12); Section A7 (p. 20) with Lemma A.10 (p. 21); Section A8 (p. 22) with Lemma A.11 (p. 23) and the paragraph 'Simultaneous selection' (p. 24); Section A9 (p. 25)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf"
+fetched_at = "2026-12-21T15:46:26Z"
+sha256 = "aba24566c27884a0f6a8759927da9ba260f192465ff43f74e4b3d2bd9ab4b7d9"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Folder preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026 of the authors' repository openai/math at commit 25d68c0 (title page dated December 9, 2026), Apache-2.0; machine-written, not refereed; natural logarithms. Printed page numbers in the running heads equal the page positions (checked at pp. 6, 12, 23). Same file (same sha256) as the key ACT of ArithmeticTensorPrices and ArithmeticTensorPricesPartII. Compared only (filed sections 3, 4, 9-11, 13 and 16); no statement rests on it. The filing cites build/main.tex by line; the roadmap cites printed numbers and pages only."
+cited_for = ["4", "9", "10", "11", "13", "16"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 3.25 (p. 124); Theorem 3.27 (p. 125); Section 3.2.1.2 (p. 126) with the paragraph 'Recognizing the direct sum rule' (p. 127); Definition 3.44 (p. 157)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-21T15:47:11Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed; 988 pages, printed page numbers equal the page positions. Same file (same sha256) as the key OAI26RHE of ArithmeticTensorProductFormula. Compared only (filed sections 3, 4 and 16); no statement rests on it. The filing cites build/main.tex by line; the roadmap cites printed numbers and pages only."
+cited_for = ["3", "4", "16"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/HeckeWeil/T (Defs, Prices, Arithmetic, API and the folders Core, Exact, Coffer, Cube, Extract, Cloud, Parity); HeckeWeil/Flats (Spec, Proof, Induction, Barrier, Euc/Frame); Transcendence/Schanuel (TensorPrice, Cube, TensorHeight, ThermalPrice); ExtendedRiemannHypothesis/Price/Envelope/Extract.lean; Transcendence/Arith/Place"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/HeckeWeil/T/Defs.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/HeckeWeil/T/Defs.lean"
+fetched_at = "2026-12-21T15:47:27Z"
+sha256 = "6ccf163782d6020a165353eac3fe73f26d990586cd79d8c7e6db1220282b4e34"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Commit 25d68c0, which is also the head of main on 2026-12-21 (the files HeckeWeil/T/Defs.lean and HeckeWeil/T/Prices.lean fetched from main have the same sha256 as at 25d68c0). The filed line locators match this commit (checked: T/Defs.lean Cost, Coeff, Compatible, Thermal, completion, ArithmeticPrices, big, BigArithmeticPrices; T/Prices.lean actual, completion_dense, big_dense, anchor, TargetAPI; T/Exact/Anchor.lean Anchor; T/Exact/Exists.lean anchor_exists; T/Parity/Correction.lean Anchor.thermal; Flats/Spec.lean API). The fetched file is HeckeWeil/T/Defs.lean; the other files were read at the same commit through the same service. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]
+
+[[source]]
+id = "FritzVS2"
+authors = "Tobias Fritz"
+title = "Abstract Vergleichsstellensätze for preordered semifields and semirings II"
+year = 2021
+arxiv = "2112.05949v5"
+locator_scheme = "theorem"
+locator = "Theorem 2.4 (p. 10)"
+url = "https://arxiv.org/abs/2112.05949v5"
+fetched_from = "https://arxiv.org/pdf/2112.05949v5"
+fetched_at = "2026-12-21T15:48:16Z"
+sha256 = "586493756a09183a5ffa09b9d452b549650c0d1d7a0a901df397002440e77dc9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v5; numbering and printed pages of this version. Theorem 2.4 (recalled from Part I of the series, Theorem 7.15) characterises the asymptotic preorder of a preordered semiring with a power universal element by monotone homomorphisms to the nonnegative reals and to the tropical reals. A comparison lead for the common eigenvector lemma (filed section 8): whether that lemma follows from it is for the design to decide; no statement rests on it."
+cited_for = ["8"]
