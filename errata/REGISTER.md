@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15742 mistakes recorded on the board: 8840 misprints, 4149 errors, 2231 gaps, 522 unparsed bullets.
+15745 mistakes recorded on the board: 8841 misprints, 4151 errors, 2231 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -9642,9 +9642,12 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## GLG22
 
+- **Error** at Fact 2.1(c), p. 3: the source says an ultraproduct of normed spaces is Banach because the bounded product is; it should be assume complete factors or a countably incomplete ultrafilter; affects a stated result. Found by MetricUltraproductsOfNormedRings (#41345 at 8ec8885, 2026-12-21, claude fable).
 - **Misprint** at proof of Fact 2.1(a), p. 3 (line 127): the source says the source chooses the off-tail representative in the ambient space; it should be choose that representative in the dense subspace; affects the proof. Found by MetricUltraproductsOfNormedRings (#41345 at a5fd235, 2026-12-21, codex gpt-6-astra).
 - **Error** at proof of Fact 2.1(b), p. 3 (lines 131–135): the source says uniformly continuous surjections preserve completeness; it should be use controlled lifts of Cauchy sequences for this quotient; affects the proof; A witness is the 1-Lipschitz surjection `tanh : ℝ → (−1,1)`: the domain is complete, while `tanh(n) → 1` has no limit in the codomain. README §§1.3–1.4 supply the needed lifting argument. Found by MetricUltraproductsOfNormedRings (#41345 at a5fd235, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at the proof of Fact 2.1(a), p. 3: the source says the representative off the first set of the sequence is chosen in the ambient space; it should be chosen in the dense subset; affects the proof. Found by MetricUltraproductsOfNormedRings (#41345 at 8ec8885, 2026-12-21, claude fable).
 - **Misprint** at the proof of Fact 2.1(a), printed p. 3: the source says to choose arbitrary points in M_i outside the first filter member; it should be choose the distinguished points in N_i there, ensuring membership and boundedness; affects the proof. Found by MetricUltraproductsOfNormedRings (#41186 at 8ec3c7d, 2026-12-21, codex gpt-6-astra).
+- **Error** at the proof of Fact 2.1(b), p. 3: the source says uniformly continuous surjections preserve completeness; it should be lift a Cauchy sequence through controlled representatives (`tanh : ℝ → (−1, 1)` is a counterexample); affects the proof. Found by MetricUltraproductsOfNormedRings (#41345 at 8ec8885, 2026-12-21, claude fable).
 - **Error** at the proof of Fact 2.1(b), printed p. 3: the source says a uniformly continuous surjection preserves completeness; it should be a quotient-specific lifting argument, since a Lipschitz arctangent map surjects ℝ onto an incomplete bounded interval; affects the proof. Found by MetricUltraproductsOfNormedRings (#41186 at c956927, 2026-12-21, codex gpt-6-astra).
 - **Error** at the proof of Fact 2.1(b), printed p. 3: the source says uniformly continuous surjections preserve completeness; it should be use a quotient-specific lifting argument, since arctangent maps complete ℝ Lipschitz-surjectively onto an incomplete open interval; affects the proof. Found by MetricUltraproductsOfNormedRings (#41186 at 8ec3c7d, 2026-12-21, codex gpt-6-astra).
 - **Gap** at the proof of Fact 2.1(c), printed p. 3: the source says the bounded product of normed factors is Banach; it should be assume complete factors or use countable incompleteness and completion, since constant rational approximants have no limit in ℓ∞(ℚ); affects the proof. Found by MetricUltraproductsOfNormedRings (#41186 at c956927, 2026-12-21, codex gpt-6-astra).
