@@ -15,7 +15,8 @@ The standing objects are subsets of `ℂⁿ` with `ω₀ = Σ dx_j ∧ dy_j` and
 finite volume (Layers 1–3); oriented manifolds with complex vector bundles trivialized over
 weighted links (Layer 4); Legendrian links in `(ℝ³, ker(dz − y dx))` (Layers 5–6); exact symplectic
 manifolds with complete Liouville fields (Layer 7); and closed oriented Riemannian three-manifolds
-with a Spinᶜ structure (Layers 8–10). Among the facts stated with their definitions:
+with a Spinᶜ structure (Layers 8–10), connected from Layer 9 on. Among the facts stated with their
+definitions:
 - for `a ∈ (0, ∞)ⁿ`, the closed characteristics on the boundary of the ellipsoid `Ē(a)` parametrized
   by `z_j(t) = e^{2πit/a_j} z_j(0)` have action equal to their period, which lies in
   `{m a_j : m ≥ 1}`, so the Ekeland–Hofer–Zehnder capacity of `Ē(a)` is `min_j a_j`;
@@ -267,7 +268,14 @@ The **Ekeland–Hofer–Zehnder capacity** of a convex body `K` is the least act
 closed characteristic on `∂K`: `c_EHZ(K) = min{A(γ)}`. That the minimum is attained, and that it
 equals Clarke's dual minimum, is cited (AAO14 Proposition 2.7; HK19 §2.3). So are the agreements
 `c_EHZ(K) = c_HZ(int K) = c₁(K)` with the Hofer–Zehnder capacity of §1.5 and the first
-Ekeland–Hofer capacity of §2.5 (AAO08 Theorem 1.3 for smooth boundary).
+Ekeland–Hofer capacity of §2.5 (AAO08 Theorem 1.3 for smooth boundary), and, for smooth boundary,
+the agreement `c_EHZ(K) = c_SH(int K)` with the symplectic homology capacity of Floer, Hofer and
+Wysocki: for a star-shaped domain `W` with smooth boundary, `c_SH(W)` is the infimum of the levels
+`a` at which the map from the filtered symplectic homology of `W` of action below a small `ε`, a
+copy of `𝔽₂` in degree `n`, to that of action below `a` vanishes (AK22, Introduction, the definition
+of `c_SH` and the Corollary there, proved in §11). For smooth boundary and `0 ∈ int K` the first
+Gutt–Hutchings capacity, from positive `S¹`-equivariant symplectic homology, agrees with `c₁` on the
+star-shaped domain `int K` (GR24 Theorem 1.2), hence with `c_EHZ(K)` as well.
 
 **Checks.**
 - `c_EHZ(B̄(r)) = πr²`, by the Hopf circles of §2.1, all of whose closed characteristics they are.
@@ -333,8 +341,8 @@ bounded sets to relatively compact sets, and for some `ρ > 0` all of `γ⁺, γ
   loops `E⁰`; on `S⁺` it has no fixed point, but a loop of the single mode `k ≥ 2` has stabilizer
   `ℤ/k`, which is why §2.3 uses rational coefficients.
 - The identity lies in `Γ_H`. Since `ind_FR` is invariant under equivariant homeomorphisms,
-  `ind_FR(h(ξ) ∩ S⁺) = ind_FR(ξ ∩ h⁻¹(S⁺))`, so the filed form `inf_h ind_FR(h(ξ) ∩ S⁺)` is the
-  same pseudo-index once `Γ_H` is closed under inverses (EH90, cited).
+  `ind_FR(h(ξ) ∩ S⁺) = ind_FR(ξ ∩ h⁻¹(S⁺))`, so the variant `inf_h ind_FR(h(ξ) ∩ S⁺)`, which moves
+  `ξ` instead of `S⁺`, is the same pseudo-index once `Γ_H` is closed under inverses (EH90, cited).
 
 *Needs:* §2.3; DGFloer §6.1; Mathlib `AddCircle`, `fourierCoeff`.
 
@@ -506,20 +514,26 @@ oriented rank-two bundle over a surface, and agrees with it on normal bundles of
 
 Let `M` be a smooth manifold. A **weighted link** `α = {(α_i, m_i)}` in `M` is a finite set of
 pairwise disjoint embedded oriented circles `α_i ⊂ M` with positive integer weights `m_i`; its class
-is `[α] = Σ m_i [α_i] ∈ H₁(M; ℤ)`. For a contact form, or the one-form of a stable Hamiltonian
-structure, on a three-manifold, an **orbit set** is a weighted link whose circles are embedded
-Reeb orbits (Hut14 §3). For weighted links `α` and `β = {(β_j, n_j)}`, `H₂(M, α, β)` is the set of
+is `[α] = Σ m_i [α_i] ∈ H₁(M; ℤ)`. The orbit sets of a stable Hamiltonian structure on a
+three-manifold, a contact form in particular, are those of EmbeddedContactHomologyDictionary §1.3:
+weighted links whose circles are embedded Reeb orbits. For weighted links `α` and
+`β = {(β_j, n_j)}`, `H₂(M, α, β)` is the set of
 singular two-chains `Σ` in `M` with `∂Σ = Σ_i m_i α_i − Σ_j n_j β_j`, modulo boundaries of
 three-chains (Hut14 §3.1). A **representative** of `Z ∈ H₂(M, α, β)` is a smooth map
 `f : S → [−1, 1] × M` from a compact oriented surface whose restriction to `∂S` consists of
 positively oriented covers of the circles `{1} × α_i`, of total degree `m_i`, and negatively
 oriented covers of the circles `{−1} × β_j`, of total degree `n_j`, and whose projection to `M`
 represents `Z` (Hut14 §3.2). For a cobordism `X` whose boundary is `Y₊ ⊔ −Y₋`, with `α ⊂ Y₊` and
-`β ⊂ Y₋`, `H₂(X, α, β)` is the case `M = X`.
+`β ⊂ Y₋`, `H₂(X, α, β)` is the case `M = X`. When `M` is a three-manifold, the weighted links and
+the sets `H₂(M, α, β)` are those of EmbeddedContactHomologyDictionary §1.4, which identifies the
+chain-level set with a subset of `H₂(M, |α| ∪ |β|; ℤ)`; this section states them in a manifold of
+any dimension and agrees with that section in dimension three.
 
 The section states, to be proved: `H₂(M, α, β)` is nonempty exactly when `[α] = [β]`, and then it
 is an affine space over `H₂(M; ℤ)`; adding chains gives `H₂(M, α, β) × H₂(M, β, γ) → H₂(M, α, γ)`;
-every class has a representative.
+every class has a representative. In dimension three the first three are statements of
+EmbeddedContactHomologyDictionary §1.4, whose route, through the exact sequence of the pair
+`(M, |α| ∪ |β|)` and `H₂(|α| ∪ |β|) = 0`, works in every dimension.
 
 **Checks.**
 - The class `0 ∈ H₂(M, α, α)` is represented by the trivial cylinder, the map
@@ -528,7 +542,8 @@ every class has a representative.
   disc.
 - For `α = S¹ × {p} ⊂ S¹ × S²` with weight `1`, `[α] ≠ 0` in `H₁ = ℤ`, so `H₂(S¹ × S², α, ∅) = ∅`.
 
-*Needs:* AlgebraicTopology §2.1; ContactGeometry §2.1.
+*Needs:* AlgebraicTopology §2.1; ContactGeometry §2.1; EmbeddedContactHomologyDictionary §§1.3 and
+1.4.
 
 ### 4.3 Relative first Chern numbers
 
@@ -550,6 +565,14 @@ The bundle is part of the data, and the instances in use are:
   vertical tangent line of a fibration over a surface;
 - a map `u` from a surface to a target `W`, with `E = TW` pulled back along `u`.
 
+For a stable Hamiltonian structure `(λ, ω)` on a three-manifold, `E = ker λ` with a complex
+structure compatible with `ω`, and positively transverse weighted links `α`, `β` (orbit sets in
+particular), `c_τ(Z)` is the relative first Chern number of EmbeddedContactHomologyDictionary §3.1:
+both count the zeros of a generic section of the pulled-back plane field that is nonvanishing on
+`∂S` with winding number zero relative to `τ`, and for this line bundle that count is the number
+`e(f_M*E, s_τ)` of §4.1, which depends only on the homotopy class of the boundary section. This
+section is the general form, for any complex bundle over any manifold.
+
 **Checks.**
 - For `α = β = ∅`, `Z ∈ H₂(M; ℤ)` and `c_τ(Z) = ⟨c₁(E), Z⟩`.
 - The class `0 ∈ H₂(M, α, α)` of the trivial cylinder, with the same `τ` at both ends, has
@@ -567,7 +590,7 @@ The bundle is part of the data, and the instances in use are:
 - For `E = L ⊕ ℂ^{r−1}` with `τ = τ_L ⊕ id`, `c_τ` equals the number for `L`, since
   `det(L ⊕ ℂ^{r−1}) ≅ L`.
 
-*Needs:* §§4.1–4.2; CharacteristicClasses §3.0.
+*Needs:* §§4.1–4.2; CharacteristicClasses §3.0; EmbeddedContactHomologyDictionary §3.1.
 
 ### Examples
 
@@ -578,7 +601,8 @@ The bundle is part of the data, and the instances in use are:
 
 ### Dependencies
 
-CharacteristicClasses §§2.2–2.3, 3.0; AlgebraicTopology §§2.1, 6.4; ContactGeometry §2.1.
+CharacteristicClasses §§2.2–2.3, 3.0; AlgebraicTopology §§2.1, 6.4; ContactGeometry §2.1;
+EmbeddedContactHomologyDictionary §§1.3, 1.4 and 3.1.
 
 ## Layer 5: Legendrian links in the standard contact three-space
 
@@ -661,18 +685,25 @@ degree `m(a₋) − m(a₊)`, with `a₋` the strand of more negative slope, and
   not depend on the choice; on a two-component link the potentials can be shifted independently,
   which shifts the degrees of mixed chords by the difference of the shifts.
 - Reducing a base-pointed potential mod `2r` and forgetting the base points gives a Maslov
-  potential, since the jumps at base points are multiples of `2r`.
+  potential exactly when the jump `m(t⁻) − m(t⁺)` at every base point `t` is a multiple of `2r`
+  (zero when `r = 0`). The jumps at the base points of one component sum to `−2` times its rotation
+  number, a multiple of `2r`, so with exactly one base point on each component descent always
+  holds. With two base points on one strand of the standard unknot (`r = 0`), adding `1` to `m` on
+  the arc between them keeps the cusp rule and gives jumps `−1` and `1`: their sum is `0`, neither
+  is, and the reduced function is not constant on that strand.
 
 *Needs:* §§5.1–5.2.
 
 ### 5.4 The Chekanov–Eliashberg algebra
 
 Fix a chord-generic `Λ` with Reeb chords `a₁, …, a_N`, base points `t₁, …, t_m` with at least one on
-each component, and a base-pointed Maslov potential. Let `R_Λ = ℤ[t₁^{±1}, …, t_m^{±1}]`, graded by
-§5.3. The **Chekanov–Eliashberg algebra** `A_Λ` is the unital free graded associative algebra over
-`R_Λ` on the chords, the `t_i` being central (ENS02 §§3.1–3.2; Ng03 §2.5). EN18 §3.1 uses the
-algebra `A′_Λ = ℤ⟨a₁, …, a_N, t₁^{±1}, …, t_m^{±1}⟩`, in which the `t_i` do not commute with the
-chords; `A_Λ` is its quotient by the commutators with the `t_i`.
+each component, and a base-pointed Maslov potential whose jump at every base point is even, as it is
+when each component carries exactly one base point (§5.3). Let `R_Λ = ℤ[t₁^{±1}, …, t_m^{±1}]`,
+graded by §5.3, so that every `|t_i|` is even. The **Chekanov–Eliashberg algebra** `A_Λ` is the
+unital free graded associative algebra over `R_Λ` on the chords, the `t_i` being central (ENS02
+§§3.1–3.2; Ng03 §2.5). EN18 §3.1 uses the algebra `A′_Λ = ℤ⟨a₁, …, a_N, t₁^{±1}, …, t_m^{±1}⟩`, in
+which the `t_i` do not commute with the chords; `A_Λ` is its quotient by the commutators with the
+`t_i`.
 
 At each double point of the Lagrangian projection the four quadrants carry Reeb signs and
 orientation signs (EN18 §3.1 and Figure 4). For chords `a, b₁, …, b_n`, `Δ(a; b₁, …, b_n)` is the
@@ -697,12 +728,24 @@ holomorphic discs in `ℝ × ℝ³` is a cited comparison (ENS02; EN18 §3.1), n
   gives Chekanov's `ℤ/2` algebra (EN18 Remark 3.3; Che02). On the unknot over `ℤ`, `t = 1` gives
   `∂a = 2`.
 - The commutators `[t_i, x]` span a `∂`-stable two-sided ideal: `|t_i|` is even, so
-  `∂[t_i, x] = [t_i, ∂x]`. Hence `∂` descends from `A′_Λ` to `A_Λ`.
-- The graded commutator ideal is `∂`-stable too, and the quotient is a free supercommutative algebra
-  on the chords in the sense of SymplecticFieldTheory §0.3, with `∂` an odd derivation in the sense
-  of SymplecticFieldTheory §0.5.
-- Negating all degrees makes `(A_Λ, ∂)` a cohomological DG algebra over `R_Λ` in the sense of
-  DGAInfinity §1.1 (`TauCeti.IsDGAlgebra`); the unknot generator then has degree `−1`.
+  `∂[t_i, x] = [t_i, ∂x]`. Hence `∂` descends from `A′_Λ` to `A_Λ`. An odd jump would break this:
+  for `|t| = 1`, `∂(ta − at) = −t ∂a − (∂a) t`, which is `−2t ∂a` modulo the commutators.
+- The graded commutators `xy − (−1)^{|x||y|} yx` span a `∂`-stable two-sided ideal, since
+  `∂[x, y] = [∂x, y] + (−1)^{|x|} [x, ∂y]`, and the quotient is graded commutative over `R_Λ`. It is
+  not free supercommutative in the sense of SymplecticFieldTheory §0.3, which works over `ℚ` with
+  vanishing odd squares: for an odd chord `a`, `[a, a] = 2a²`, so `2a² = 0`, while `a² ≠ 0`, since
+  it maps to the nonzero monomial `a²` of the commutative polynomial algebra that is the quotient
+  modulo `2`. After extending scalars to `ℚ`, the quotient is
+  `ℚ[t₁^{±1}, …, t_m^{±1}] ⊗_ℚ A(V)`, with `A(V)` the free supercommutative algebra of
+  SymplecticFieldTheory §0.3 on the graded `ℚ`-vector space `V` spanned by the chords and the
+  Laurent factor even; after negating degrees, `∂` is `ℚ[t_i^{±1}]`-linear and satisfies the
+  signed Leibniz rule of SymplecticFieldTheory §0.5.
+- Negating all degrees makes `(A_Λ, ∂)` a cohomological DG algebra over `ℤ` in the sense of
+  DGAInfinity §1.1 (`TauCeti.IsDGAlgebra`), each `t_i^{±1}` homogeneous of degree `∓|t_i|`; the
+  unknot generator then has degree `−1`. It is one over `R_Λ` exactly when every `|t_i| = 0`:
+  `TauCeti.IsDGAlgebra` grades by `R`-submodules containing the unit in degree `0`, so every
+  scalar has degree `0`. With one base point on a component of rotation number `1`, `|t| = −2`,
+  and the invertible `t` cannot be homogeneous of degree `0` as well.
 
 *Needs:* §§5.1–5.3; DGAInfinity §1.1; SymplecticFieldTheory §§0.3, 0.5; Mathlib `FreeAlgebra`,
 `LaurentPolynomial`; Tau Ceti `TauCeti.IsDGAlgebra`.
@@ -714,15 +757,17 @@ For a field `k`, an **augmentation** of `(A_Λ, ∂)` is a unital ring homomorph
 `ρ ≥ 0`, a **`ρ`-graded augmentation** asks `ε(a) = 0` only when `|a| ≢ 0` mod `ρ` (EN18 §4.1 and
 Remark 4.1). The **augmentation variety** `Aug(Λ; k)` is the set of augmentations, identified
 through `ε ↦ ((ε(a))_{|a|=0}, (ε(t_i))_i)` with the closed subvariety of `k^{N₀} × (k^×)^m` cut out
-by the polynomial equations `ε(∂a) = 0` for the chords of degree `1`; it is affine. After base change
-along `R_Λ → k`, `t_i ↦ ε(t_i)`, an augmentation is a `TauCeti.DGAlgAugmentation` of the regraded
-algebra of §5.4.
+by the polynomial equations `ε(∂a) = 0` for the chords of degree `1`; it is affine. An augmentation
+exists only when every `|t_i| = 0`, since `ε(t_i)` is a unit; then `R_Λ` lies in degree `0`, and after
+base change along `R_Λ → k`, `t_i ↦ ε(t_i)`, an augmentation is a `TauCeti.DGAlgAugmentation` of the
+regraded algebra of §5.4.
 
 **Checks.**
 - A word containing a letter of nonzero degree is killed by `ε`; since `∂a` is homogeneous of degree
   `|a| − 1`, the condition `ε(∂a) = 0` is automatic unless `|a| = 1`.
-- If some component has `rot ≠ 0`, a base point on it has nonzero degree and would have to be sent
-  to `0`, which is not a unit: graded augmentations exist only when every rotation number vanishes.
+- If some component has `rot ≠ 0`, the degrees of its base points sum to `−2 rot ≠ 0` (§5.3), so
+  one of them has nonzero degree and would have to be sent to `0`, which is not a unit: graded
+  augmentations exist only when every rotation number vanishes.
 - For the standard unknot over `𝔽₂` there is exactly one augmentation, `ε(t) = 1`, `ε(a) = 0`; over a
   field of characteristic other than `2` there is exactly one, `ε(t) = −1`; so `Aug` is one point.
 - With `t = 1` over `ℚ`, `∂a = 2` is a unit and there is no augmentation at all: the base-point
@@ -832,8 +877,8 @@ and `η ↦ A_η` is a homomorphism `H₁(L ∖ T, ∂L ∖ T; ℤ) → k^×`.
   one boundary arc to the other; with the trivial local system and framings `v₁, v₂ ∈ k^×`,
   `A_η = v₁/v₂`.
 - Choosing a point `p_c` on each arc `c` gives `H₁(L ∖ T, ∂L ∖ T) ≅ H₁(L, P)`, `P = {p_c}`, and turns
-  the merodromy into the filed form, with framings at the points of `P` and relative cycles in
-  `H₁(L, P)`; the set the filed form calls `T` is `P` here, not the marked points.
+  the merodromy into its pointed form, with framings at the points of `P` and relative cycles in
+  `H₁(L, P)`; in the pointed form the framed points are those of `P`, not the marked points `T`.
 - `H₁(L, P) → H₁(L, ∂L) ≅ Hom(H₁(L; ℤ), ℤ)` is onto, by the exact sequence of the triple
   `(L, ∂L, P)` and Lefschetz duality (AlgebraicTopology §6.4). So for curves `γ₁, …, γ_b` forming a
   basis of `H₁(L; ℤ)` there are relative cycles `η_j` with algebraic intersection `η_j · γ_i = δ_ij`.
@@ -998,9 +1043,12 @@ Green's operator of `d*d` (LM18 §3.2; SeibergWittenTheory §4.3 is the four-dim
 Coulomb gauge).
 
 **Checks.**
-- The stabilizer of a reducible configuration is the constant circle: `u^{−1} du = 0` forces `u`
-  constant on connected `Y`. That of an irreducible one is trivial: `uΨ = Ψ` with `Ψ ≠ 0` somewhere
-  forces the constant `u` to be `1`.
+- For connected `Y`, the stabilizer of a reducible configuration is the constant circle:
+  `u^{−1} du = 0` forces `u` constant. That of an irreducible one is trivial: `uΨ = Ψ` with `Ψ ≠ 0`
+  somewhere forces the constant `u` to be `1`. For `Y` with components `Y₁, …, Y_c`,
+  `u^{−1} du = 0` only makes `u` locally constant, and the stabilizer of `(B, Ψ)` is the torus of
+  locally constant `u` equal to `1` on every component where `Ψ ≢ 0`: on `S³ ⊔ S³`, with `Ψ` nonzero
+  on the first sphere only, it is the circle of the `(1, e^{iθ})`, although `(B, Ψ)` is irreducible.
 - `(B, e^{iθ}Ψ)` is gauge equivalent to `(B, Ψ)`, so reducibility is gauge invariant.
 - The gauge action changes `B^t` by `−2u^{−1}du`, and `[u] ∈ H¹(Y; ℤ)`, the pullback of the
   generator of `H¹(S¹)`, labels the components of `G(Y)`.
@@ -1044,22 +1092,32 @@ gauge-invariant function `f` (§9.1). On a rational homology sphere with `B₀` 
 
 ### 8.5 The blown-up configuration space
 
-The **blown-up configuration space** `C^σ(Y, s)` is the set of triples `(B, r, ψ)` with `B` a
-Spinᶜ connection, `r ≥ 0` and `ψ` a section of `S` of unit `L²` norm, in the Sobolev completions of
-§8.3; the **blow-down** is `π(B, r, ψ) = (B, rψ)`. The gauge group acts by
+For connected `Y`, the **blown-up configuration space** `C^σ(Y, s)` is the set of triples
+`(B, r, ψ)` with `B` a Spinᶜ connection, `r ≥ 0` and `ψ` a section of `S` of unit `L²` norm, in the
+Sobolev completions of §8.3; the **blow-down** is `π(B, r, ψ) = (B, rψ)`. The gauge group acts by
 `u·(B, r, ψ) = (B − u^{−1}du, r, uψ)`, and `B^σ(Y, s) = C^σ(Y, s)/G(Y)` is a Hilbert manifold with
-boundary `{r = 0}` (KMOS07 §4.1, which writes the triples as quadruples with the Spinᶜ structure;
-LM18 §4.1 for the Coulomb slice). SeibergWittenTheory §10.1 is the parametrized real blowup of
-four-dimensional solution sets.
+boundary `{r = 0}` (KMOS07 §4.1, which writes the triples as quadruples with the Spinᶜ structure,
+for the connected three-manifolds of KMOS07 §2.1; LM18 §4.1 for the Coulomb slice). For `Y` with
+components `Y₁, …, Y_c` and `s_i` the restriction of `s` to `Y_i`, the blown-up configuration space
+is the product `C^σ(Y, s) = Π_i C^σ(Y_i, s_i)`, with a radial coordinate `r_i` and a unit spinor
+`ψ_i` on each component, and `G(Y) = Π_i G(Y_i)` acts factor by factor; then
+`B^σ(Y, s) = Π_i B^σ(Y_i, s_i)` is a Hilbert manifold with corners, whose stratum of codimension `j`
+is the set where exactly `j` of the `r_i` vanish. For `c = 1` it is the space above.
+SeibergWittenTheory §10.1 is the parametrized real blowup of four-dimensional solution sets.
 
 **Checks.**
-- The blow-down is a bijection from `{r > 0}` onto the irreducible configurations, with inverse
-  `(B, Ψ) ↦ (B, ‖Ψ‖, Ψ/‖Ψ‖)`; its fibre over a reducible `(B, 0)` is the unit sphere of the
-  sections of `S`.
-- The gauge action on `C^σ` is free: `u·(B, r, ψ) = (B, r, ψ)` forces `u` constant and `uψ = ψ`
-  with `ψ ≠ 0`. On `C(Y, s)` the constants fix every reducible configuration.
-- Over a reducible `[B, 0]` the boundary fibre of `B^σ` is the unit sphere of sections modulo the
-  constant circle: the projective space of the sections of `S`.
+- For connected `Y` the blow-down is a bijection from `{r > 0}` onto the irreducible configurations,
+  with inverse `(B, Ψ) ↦ (B, ‖Ψ‖, Ψ/‖Ψ‖)`; its fibre over a reducible `(B, 0)` is the unit sphere of
+  the sections of `S`.
+- For connected `Y` the gauge action on `C^σ` is free: `u·(B, r, ψ) = (B, r, ψ)` forces `u` constant
+  and `uψ = ψ` with `ψ ≠ 0`. On `C(Y, s)` the constants fix every reducible configuration. On the
+  product for disconnected `Y` the action is free factor by factor.
+- For connected `Y`, over a reducible `[B, 0]` the boundary fibre of `B^σ` is the unit sphere of
+  sections modulo the constant circle: the projective space of the sections of `S`.
+- On `Y = S³ ⊔ S³` the space of triples with one `r` and one unit `ψ` on all of `Y` is not the
+  product, and its gauge action is not free: for `ψ` supported on the first sphere and
+  `u = (1, e^{iθ})`, `u^{−1}du = 0` and `uψ = ψ` for every `θ`. In the product each component
+  carries its own unit spinor, and this stabilizer disappears.
 
 *Needs:* §8.3; SeibergWittenTheory §10.1.
 
@@ -1070,6 +1128,8 @@ four-dimensional solution sets.
   functional.
 - The fibre of the blow-down over a reducible: a sphere upstairs, a projective space after the
   constant circle acts.
+- `S³ ⊔ S³`, where a single radial coordinate would leave a circle of stabilizers and the product of
+  the two blown-up spaces has a corner.
 
 ### Dependencies
 
@@ -1081,7 +1141,10 @@ CharacteristicClasses §3.0.
 
 ### 9.1 The blown-up gradient, perturbations and critical points
 
-On `C^σ(Y, s)` the **blown-up gradient** is the vector field
+Throughout this layer `Y` is connected, as in KMOS07 §2.1: for disconnected `Y` the space
+`B^σ(Y, s)` of §8.5 has corners, a reducible critical point at a corner has one normal eigenvalue
+for each vanishing `r_i`, and the division into boundary-stable and boundary-unstable points below
+does not apply. On `C^σ(Y, s)` the **blown-up gradient** is the vector field
 `V^σ(B, r, ψ) = (½ ∗F_{B^t} + r² ρ^{−1}(ψψ*)₀, Λ(B, ψ) r, D_B ψ − Λ(B, ψ) ψ)`, with
 `Λ(B, ψ) = Re⟨ψ, D_B ψ⟩_{L²}`; it pulls back the gradient of §8.4 along the blow-down on
 `{r > 0}`, extends smoothly to the boundary and is tangent to it (KMOS07 §4.2). A **perturbation**
@@ -1198,14 +1261,26 @@ chain maps `i : C̄ → Č`, `j : Č → Ĉ` and `p : Ĉ → C̄` are, with colu
 group** is `HM_red(Y, s) = im(j)`. Independence of the metric and perturbation up to canonical
 isomorphism is cited (KMOS07 §4.7; LM18 Theorem 4.7.1), not part of the definition.
 
+When `c₁(s)` is torsion these groups are graded by the set of homotopy classes of oriented plane
+fields inducing `s`, an affine copy of `ℤ` (KMOS07 §2.4), and the **completed groups**
+`ȞM_•(Y, s)`, `ĤM_•(Y, s)` and `H̄M_•(Y, s)` are the completions of `ȞM(Y, s)`, `ĤM(Y, s)` and
+`H̄M(Y, s)` for the decreasing filtration whose `n`-th term, `n ≥ 0`, is the sum of the pieces of
+grading at most `j₀ − n`, for a fixed grading `j₀`; the choice of `j₀` does not change the
+completion. KMOS07 §2.4 writes the groups above with a subscript
+`∗` and their completions with `•`, and notes that the filtration of `ȞM` is eventually zero, so
+that `ȞM_• = ȞM`.
+
 **Checks.**
 - By exactness `im(j) ≅ ȞM/ker(j) = ȞM/im(i)`, so the two descriptions of `HM_red` agree.
 - `ȞM(S³)` vanishes in gradings below `[ξ₋]` and `ĤM(S³)` in gradings above `[ξ₋] − 1` (KMOS07
   Proposition 3.1, cited); `j` preserves the grading, so `j = 0` and `HM_red(S³) = 0`, the monopole
   counterpart of `HF_red(S³) = 0`.
-- For a rational homology sphere, `H̄M(Y, s)` is the module of Laurent series in `U` finite in the
-  negative direction, over `𝔽₂`, computed from reducibles alone (KMOS07 Proposition 2.6, cited);
-  it does not see irreducibles, as the definition of `C̄` in §9.3 predicts.
+- For a rational homology sphere, the completed `H̄M_•(Y, s)` is the module `𝔽₂[U^{−1}, U]]` of
+  Laurent series in `U` finite in the negative direction, computed from reducibles alone (KMOS07
+  Proposition 2.6, cited); it does not see irreducibles, as the definition of `C̄` in §9.3 predicts.
+- The completion is needed for that identification: for `S³` with simple perturbed spectrum, `C̄` has
+  countably many generators, so the uncompleted `H̄M(S³)`, a subquotient of a countable set, is
+  countable, while `𝔽₂[U^{−1}, U]]` is uncountable and contains `Σ_{n≥0} U^n`, of infinite support.
 
 *Needs:* §9.3.
 
@@ -1275,9 +1350,12 @@ nonequivariant stable category and §5.1 its finite spectra.
 - For `G = S¹` and a complex representation `E` free off `0`, `Σ^{−E}X = (X, 0, dim_ℂ E)` (Man03 §6).
 - `(S⁰, 0, ½)` and `(S⁰, 0, 0)` have no morphisms between them: the rational grading is not a
   suspension coordinate.
-- For `G` trivial, `𝒱 = (ℝ)` and `Q = ℤ` this is the Spanier–Whitehead category of finite pointed
-  CW complexes, equivalent to the homotopy category of finite spectra (GeneralizedCohomology §5.1)
-  through `(X, q) ↦ Σ^{−q} Σ^∞ X`.
+- For `G` trivial, `𝒱 = (ℝ)` and `Q = ℤ`, the full subcategory of the objects `(X, q)` with `X` of
+  the homotopy type of a finite pointed CW complex is the Spanier–Whitehead category of finite
+  complexes, and `(X, q) ↦ Σ^{−q} Σ^∞ X` identifies it, up to equivalence, with the finite cell
+  spectra of GeneralizedCohomology §5.1 in the stable category of GeneralizedCohomology §2.4. The
+  whole category is larger: `(∨_{n≥1} S¹, 0)` is an object, and its suspension spectrum has
+  `H₁ = ⊕_{n≥1} ℤ`, not finitely generated, so it is not finite.
 
 *Needs:* GeneralizedCohomology §§2.4, 5.1.
 
@@ -1288,8 +1366,10 @@ On the global Coulomb slice `W` of §8.3 the downward gradient flow of `CSD` is 
 `l(a, φ) = (∗da, D_{B₀}φ)` self-adjoint Fredholm and `c` compact, both equivariant for the constant
 circle acting on spinors (LM18 §3.3). Let `V^µ_λ` be the span of the eigenvectors of `l` with
 eigenvalues in `(λ, µ]`, and `p^µ_λ` the projection onto it. For `λ ≪ 0 ≪ µ` and `R` with every
-finite-energy trajectory in the ball `B(R)`, the flow `φ^µ_λ` of a compactly supported cut-off of
-`l + p^µ_λ c` on `V^µ_λ` has the isolated invariant set `S^µ_λ = Inv(V^µ_λ ∩ B(2R))`, and
+finite-energy trajectory in the ball `B(R)`, let `u^µ_λ` be a compactly supported smooth function
+on `V^µ_λ`, equal to `1` on `B(3R)`, and `φ^µ_λ` the flow on `V^µ_λ` of the downward field
+`−u^µ_λ (l + p^µ_λ c)`, whose trajectories in `B(3R)` solve `ẋ(t) = −(l + p^µ_λ c)(x(t))` (Man03 §1,
+printed p. 891, and §6). It has the isolated invariant set `S^µ_λ = Inv(V^µ_λ ∩ B(2R))`, and
 `I^µ_λ = I_{S¹}(φ^µ_λ, S^µ_λ)` (Man03 §§3–4, 6; LM18 §§3.4–3.5). With
 `n(Y, s, g) = ind_ℂ(D⁺) − (c₁(s_X)² − σ(X))/8 ∈ (1/8|H₁(Y; ℤ)|) ℤ`, computed on a Spinᶜ
 four-manifold `(X, s_X)` bounded by `(Y, s)` and expressible through eta invariants of `Y` (Man03
@@ -1308,6 +1388,10 @@ on `Y` preserving `s` and `g`, the circle and `ℤ/p` act together and the const
 Definition 5.1 (KPT26 §3).
 
 **Checks.**
+- The sign of the flow, in the one-dimensional model `V = ℝ`, `l = −1`, `c = 0`, `λ < −1 < 0 < µ`:
+  then `V^0_λ = ℝ`, the downward field gives `ẋ = x`, with flow `e^t x`, so the index of `{0}` is
+  `S¹`, and desuspending by `V^0_λ` gives `S⁰`. The upward field `l + p^µ_λ c` would give the
+  attractor `e^{−t} x`, index `S⁰`, and after the same desuspension `S^{−1}`.
 - On `V^µ_λ` with `φ = 0` the quadratic term vanishes and `l = ∗d` is invertible on `ker d*`, since
   `H¹(Y; ℝ) = 0`. So, by the last Check of §10.1, the circle-fixed part of `I^µ_λ` is the index
   of a hyperbolic linear flow, the sphere `((V^0_λ)^{S¹})⁺` on the circle-fixed part of `V^0_λ`,
@@ -1363,9 +1447,14 @@ Stated by other roadmaps and cited above:
   Legendrian submanifolds (§5.3); CotangentLagrangian owns exact Lagrangians (§2.2) and Weinstein
   neighbourhoods (§4.7); HamiltonianReduction owns Hamiltonian paths (§R1a.1) and compactly
   supported flux (§R1a.4).
+- EmbeddedContactHomologyDictionary owns orbit sets (§1.3), weighted links and relative classes in
+  three-manifolds (§1.4), and the relative first Chern number of positively transverse weighted
+  links for the plane field of a stable Hamiltonian structure (§3.1). §§4.2–4.3 here state weighted
+  links, relative classes and relative first Chern numbers in a manifold of any dimension and for
+  any complex bundle, and agree with those sections in dimension three.
 - WrappedFukayaCategoriesDictionary owns Liouville manifolds of finite type (§1.1), Liouville sectors
-  (§3.1), stops (§4.1), and the filed notions of a Lagrangian brane and of the Lagrangian Floer
-  cochain complex: cylindrical exact branes with their grading and orientation data (§6.1 with
+  (§3.1), stops (§4.1), and the notions of a Lagrangian brane and of the Lagrangian Floer cochain
+  complex: cylindrical exact branes with their grading and orientation data (§6.1 with
   §§5.1–5.3, which allow non-orientable branes and background classes) and the Floer complexes of
   stopped sectors (§§6.2–6.5). This roadmap cites them and does not restate them. FukayaTheory owns
   the domains and Floer data of compact Fukaya categories (FK2.1, FK2.2), HamiltonianFloerOperations
@@ -1389,15 +1478,17 @@ Stated by other roadmaps and cited above:
 Sections stated here that belong with another roadmap's notions, and say where. The relative Euler
 number of §4.1 extends the Euler classes of CharacteristicClasses §§2.2–2.3 to surfaces with
 boundary; SurfacesInFourManifolds §2.4 treats the narrower relative Euler numbers of normal bundles
-of surfaces, and §4.1 here is the general form. The weighted links and relative classes of §4.2
-belong with the orbit sets of a Floer theory of three-manifolds. Rational homology three-spheres
+of surfaces, and §4.1 here is the general form. The weighted links and relative classes of §4.2, in
+a manifold of any dimension, belong in EmbeddedContactHomologyDictionary Layer 1, beside its §1.4,
+which states them in three-manifolds. Rational homology three-spheres
 (§8.1) belong with AlgebraicTopology's duality and linking forms. The equivariant Conley index
 (§10.1) belongs with the dynamics of flows, and the equivariant graded suspension categories
 (§10.2) with GeneralizedCohomology's stable category.
 
 Cited remarks, never targets: nonsqueezing and the capacity axioms of the Hofer–Zehnder and
 Ekeland–Hofer capacities (HZ94 Chapter 3; EH90); the agreement of capacities on convex bodies
-(AAO08 Theorem 1.3; AAO14 Proposition 2.7; HK19 §2.3); the failure of Viterbo's inequality (HKO26
+(AAO08 Theorem 1.3; AAO14 Proposition 2.7; HK19 §2.3; AK22, Corollary of the Introduction; GR24
+Theorem 1.2); the failure of Viterbo's inequality (HKO26
 Theorem 1.3); full fillings and infinite staircases of specific targets (CGHMP; MSi25 Theorem A;
 CGHM18 §1.1); the invariance of the Chekanov–Eliashberg algebra under Legendrian isotopy (EN18
 §3.3); the effect of disk surgery on fillings (CG24 §4.4); the transversality, compactness and
@@ -1496,6 +1587,13 @@ forms). Used in §§2.3, 4.1–4.2, 6.3, 8.1.
 §2.1 (the Reeb field), §4.1 (the symplectization), §4.3 (Liouville collars) and §5.3 (Legendrian
 submanifolds). Used in §§4.2, 5.1, 6.1, 7.1.
 
+### From TauCetiRoadmap.EmbeddedContactHomologyDictionary
+
+§1.3 (orbit sets), §1.4 (weighted links and relative classes in three-manifolds, with the criterion
+for nonemptiness, the affine structure and concatenation) and §3.1 (the relative first Chern number
+of positively transverse weighted links). Used in §§4.2–4.3, which state the same notions in every
+dimension and for every complex bundle and agree with these sections in dimension three.
+
 ### From TauCetiRoadmap.CotangentLagrangian
 
 §2.2 (exact Lagrangians) and §4.7 (Weinstein neighbourhoods). Used in §§6.1–6.2.
@@ -1521,7 +1619,8 @@ Used in §§6.3, 8.3.
 
 §1.1 (Liouville manifolds of finite type), §3.1 (Liouville sectors), §4.1 (stops) and §6.2 (Floer
 data for stopped sectors). Used in §§7.1–7.2. Scope and ownership, above, also cites §6.1 with
-§§5.1–5.3 (branes) and §§6.2–6.5 (Floer complexes) for the filed notions it does not restate.
+§§5.1–5.3 (branes) and §§6.2–6.5 (Floer complexes) for the brane and Floer complex notions it does
+not restate.
 
 ### From TauCetiRoadmap.FukayaTheory
 
@@ -1573,6 +1672,8 @@ completions), §4.3 (global Coulomb gauge) and §10.1 (the parametrized real blo
   of convex domains*, Int. Math. Res. Not. (2008); arXiv:0712.2631.
 - [AAO14] S. Artstein-Avidan, Y. Ostrover, *Bounds for Minkowski billiard trajectories in convex
   bodies*, Int. Math. Res. Not. (2014); arXiv:1111.2353.
+- [AK22] A. Abbondandolo, J. Kang, *Symplectic homology of convex domains and Clarke's duality*,
+  Duke Math. J. 171 (2022); arXiv:1907.07779.
 - [HK19] P. Haim-Kislev, *On the symplectic size of convex polytopes*, Geom. Funct. Anal. 29
   (2019); arXiv:1712.03494.
 - [HKO26] P. Haim-Kislev, Y. Ostrover, *A counterexample to Viterbo's conjecture*,

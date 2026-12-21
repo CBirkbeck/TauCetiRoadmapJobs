@@ -366,13 +366,13 @@
           "id": "2.2",
           "kind": "definition",
           "name": "Ekeland–Hofer–Zehnder capacity",
-          "statement": "c_EHZ(K) is the least action of a generalized closed characteristic on ∂K; attainment, Clarke duality and agreement with c_HZ(int K) and c₁(K) are cited.",
+          "statement": "c_EHZ(K) is the least action of a generalized closed characteristic on ∂K; attainment, Clarke duality and agreement with c_HZ(int K) and c₁(K) are cited, and for smooth ∂K the agreement with the Floer–Hofer–Wysocki symplectic homology capacity c_SH(int K) and, when 0 ∈ int K, with the first Gutt–Hutchings capacity.",
           "hypotheses": [
             "K convex body"
           ],
           "locator": {
             "source": "AAO14",
-            "where": "Proposition 2.7; HK19 §2.3; AAO08 Theorem 1.3"
+            "where": "Proposition 2.7; HK19 §2.3; AAO08 Theorem 1.3; AK22, Introduction (Corollary, proved in §11); GR24 Theorem 1.2"
           },
           "prerequisites": [
             "target:1.3",
@@ -523,9 +523,9 @@
               "statement": "single modes k ≥ 2 have stabilizer ℤ/k"
             },
             {
-              "name": "filed_form",
+              "name": "moved_set_variant",
               "kind": "compatibility",
-              "statement": "inf_h ind_FR(h(ξ) ∩ S⁺) agrees once Γ_H is closed under inverses"
+              "statement": "inf_h ind_FR(h(ξ) ∩ S⁺), moving ξ instead of S⁺, agrees once Γ_H is closed under inverses"
             }
           ]
         },
@@ -860,7 +860,7 @@
           "id": "4.2",
           "kind": "definition",
           "name": "weighted links and relative classes",
-          "statement": "Weighted links {(α_i, m_i)} in a manifold, orbit sets when the circles are Reeb orbits, H₂(M, α, β) of two-chains with boundary Σm_iα_i − Σn_jβ_j, and representatives f : S → [−1, 1] × M.",
+          "statement": "Weighted links {(α_i, m_i)} in a manifold of any dimension, H₂(M, α, β) of two-chains with boundary Σm_iα_i − Σn_jβ_j, and representatives f : S → [−1, 1] × M; orbit sets are cited from EmbeddedContactHomologyDictionary §1.3, and in dimension three the weighted links and relative classes agree with EmbeddedContactHomologyDictionary §1.4.",
           "hypotheses": [
             "M smooth manifold"
           ],
@@ -870,7 +870,9 @@
           },
           "prerequisites": [
             "roadmap:AlgebraicTopology §2.1",
-            "roadmap:ContactGeometry §2.1"
+            "roadmap:ContactGeometry §2.1",
+            "roadmap:EmbeddedContactHomologyDictionary §1.3",
+            "roadmap:EmbeddedContactHomologyDictionary §1.4"
           ],
           "api": [
             {
@@ -916,7 +918,7 @@
           "id": "4.3",
           "kind": "definition",
           "name": "relative first Chern numbers",
-          "statement": "For a complex bundle E → M, weighted links α, β with trivializations τ, and Z ∈ H₂(M, α, β), c_τ(Z) = c₁(f_M*E, f*τ) for a representative f; independent of the representative.",
+          "statement": "For a complex bundle E → M, weighted links α, β with trivializations τ, and Z ∈ H₂(M, α, β), c_τ(Z) = c₁(f_M*E, f*τ) for a representative f; independent of the representative; for the plane field of a stable Hamiltonian structure on a three-manifold and positively transverse weighted links it is the relative first Chern number of EmbeddedContactHomologyDictionary §3.1.",
           "hypotheses": [
             "E → M complex vector bundle of rank ≥ 1"
           ],
@@ -927,7 +929,8 @@
           "prerequisites": [
             "gap:relative-euler-number",
             "gap:weighted-links-relative-classes",
-            "roadmap:CharacteristicClasses §3.0"
+            "roadmap:CharacteristicClasses §3.0",
+            "roadmap:EmbeddedContactHomologyDictionary §3.1"
           ],
           "api": [
             {
@@ -971,6 +974,11 @@
               "name": "stabilization",
               "kind": "compatibility",
               "statement": "L ⊕ ℂ^{r−1} gives the number of L"
+            },
+            {
+              "name": "ech_agreement",
+              "kind": "compatibility",
+              "statement": "on a three-manifold with a stable Hamiltonian structure, with E = ker λ, it is EmbeddedContactHomologyDictionary §3.1's c_τ"
             }
           ]
         }
@@ -1128,6 +1136,11 @@
               "name": "mixed_chords",
               "kind": "non-example",
               "statement": "on a two-component link mixed degrees depend on relative shifts"
+            },
+            {
+              "name": "descent",
+              "kind": "characterisation",
+              "statement": "a base-pointed potential reduces mod 2r to a Maslov potential iff every jump is a multiple of 2r; two base points on one unknot strand with jumps −1, 1 give no descent"
             }
           ]
         },
@@ -1137,7 +1150,7 @@
           "name": "Chekanov–Eliashberg algebra",
           "statement": "The free graded algebra A_Λ over R_Λ = ℤ[t_i^{±1}] on the Reeb chords, with ∂a = Σ ε(u) w(u) over immersed polygons and the signed Leibniz rule; the noncommutative version A′_Λ of EN18 and its quotient; ∂² = 0 and invariance cited.",
           "hypotheses": [
-            "Λ chord-generic with base points and a base-pointed Maslov potential"
+            "Λ chord-generic with base points and a base-pointed Maslov potential whose jumps are all even"
           ],
           "locator": {
             "source": "EN18",
@@ -1168,7 +1181,7 @@
             {
               "name": "ceAlgebra_regrade",
               "role": "compatibility",
-              "statement": "negating degrees gives a TauCeti.IsDGAlgebra"
+              "statement": "negating degrees gives a TauCeti.IsDGAlgebra over ℤ, and over R_Λ exactly when every |t_i| = 0"
             }
           ],
           "tests": [
@@ -1185,12 +1198,12 @@
             {
               "name": "commutator_ideal",
               "kind": "compatibility",
-              "statement": "commutators with t_i form a ∂-stable ideal"
+              "statement": "commutators with t_i form a ∂-stable ideal when every |t_i| is even; for |t| = 1 the differential does not descend"
             },
             {
               "name": "supercommutative_quotient",
               "kind": "compatibility",
-              "statement": "the graded-commutative quotient is a free supercommutative algebra with an odd derivation"
+              "statement": "the graded-commutative quotient over ℤ has 2a² = 0 ≠ a² for odd a; after ⊗ℚ it is ℚ[t_i^{±1}] ⊗ the free supercommutative algebra of SymplecticFieldTheory §0.3, with ∂ satisfying the signed Leibniz rule of §0.5"
             }
           ]
         },
@@ -1226,7 +1239,7 @@
             {
               "name": "augmentation_toDG",
               "role": "compatibility",
-              "statement": "after base change an augmentation is a TauCeti.DGAlgAugmentation"
+              "statement": "an augmentation forces every |t_i| = 0; after base change it is a TauCeti.DGAlgAugmentation"
             }
           ],
           "tests": [
@@ -1416,9 +1429,9 @@
               "statement": "on the disc with two marked points A_η = v₁/v₂"
             },
             {
-              "name": "filed_form",
+              "name": "pointed_form",
               "kind": "compatibility",
-              "statement": "points on arcs give the filed form with H₁(L, P)"
+              "statement": "points on arcs give the pointed form with framings at P and relative cycles in H₁(L, P)"
             },
             {
               "name": "duals_exist",
@@ -1711,7 +1724,7 @@
             {
               "name": "stabilizers",
               "kind": "computation",
-              "statement": "reducibles have stabilizer the constant circle, irreducibles trivial"
+              "statement": "for connected Y reducibles have stabilizer the constant circle, irreducibles trivial; for disconnected Y, the locally constant u equal to 1 where Ψ ≢ 0"
             },
             {
               "name": "Bt_change",
@@ -1783,7 +1796,7 @@
           "id": "8.5",
           "kind": "definition",
           "name": "blown-up configuration space",
-          "statement": "Triples (B, r, ψ), r ≥ 0, ‖ψ‖_{L²} = 1, with blow-down (B, rψ) and the free gauge action; a Hilbert manifold with boundary r = 0.",
+          "statement": "For connected Y, triples (B, r, ψ), r ≥ 0, ‖ψ‖_{L²} = 1, with blow-down (B, rψ) and the free gauge action, a Hilbert manifold with boundary r = 0; for Y with components Y_i, the product of the blown-up spaces of the components, a Hilbert manifold with corners.",
           "hypotheses": [
             "(Y, g, s) as in 8.2"
           ],
@@ -1816,12 +1829,17 @@
             {
               "name": "free_action",
               "kind": "compatibility",
-              "statement": "the gauge action on C^σ is free"
+              "statement": "for connected Y the gauge action on C^σ is free; on the product, factor by factor"
             },
             {
               "name": "boundary_fibre",
               "kind": "computation",
               "statement": "the boundary fibre over a reducible is the projective space of sections"
+            },
+            {
+              "name": "disconnected_triples",
+              "kind": "non-example",
+              "statement": "on S³ ⊔ S³ the triples with one r and one unit ψ have stabilizer containing (1, e^{iθ}) for ψ supported on the first sphere"
             }
           ]
         }
@@ -1837,11 +1855,12 @@
           "name": "blown-up gradient, perturbations and critical points",
           "statement": "The blown-up vector field V^σ, tame perturbations and their blow-ups, admissible (regular) perturbations, and critical points of types irreducible, boundary-stable and boundary-unstable; Morse–Bott critical submanifolds.",
           "hypotheses": [
-            "(Y, g, s) as in 8.2"
+            "(Y, g, s) as in 8.2",
+            "Y connected"
           ],
           "locator": {
             "source": "KMOS07",
-            "where": "§§4.2, 4.5, Definitions 4.4 and 4.6; LM18 §§4.2–4.5; Lin18 Chapter 2 §1; KLMM26 Definition 3.6"
+            "where": "§§2.1, 4.2, 4.5, Definitions 4.4 and 4.6; LM18 §§4.2–4.5; Lin18 Chapter 2 §1; KLMM26 Definition 3.6"
           },
           "prerequisites": [
             "target:8.4",
@@ -1995,13 +2014,13 @@
           "id": "9.4",
           "kind": "definition",
           "name": "monopole Floer homology",
-          "statement": "ȞM, ĤM, H̄M as homologies, the maps i, j, p and the exact triangle, HM_red = im j; ∂² = 0 and invariance cited.",
+          "statement": "ȞM, ĤM, H̄M as homologies, the maps i, j, p and the exact triangle, HM_red = im j; for torsion c₁(s), the completed groups ȞM_•, ĤM_•, H̄M_• for the decreasing grading filtration; ∂² = 0 and invariance cited.",
           "hypotheses": [
             "admissible perturbation"
           ],
           "locator": {
             "source": "KMOS07",
-            "where": "§4.7, Lemmas 4.10–4.11; LM18 §4.7 and Theorem 4.7.1"
+            "where": "§§2.4, 4.7, Lemmas 4.10–4.11; LM18 §4.7 and Theorem 4.7.1"
           },
           "prerequisites": [
             "target:9.3"
@@ -2021,6 +2040,11 @@
               "name": "reducedHM",
               "role": "definition",
               "statement": "HM_red = im j"
+            },
+            {
+              "name": "completedHM",
+              "role": "definition",
+              "statement": "the completions ȞM_•, ĤM_•, H̄M_• for the grading filtration"
             }
           ],
           "tests": [
@@ -2037,7 +2061,12 @@
             {
               "name": "bar_QHS",
               "kind": "computation",
-              "statement": "H̄M of a rational homology sphere is F[U⁻¹, U]] (cited)"
+              "statement": "the completed H̄M_• of a rational homology sphere is F[U⁻¹, U]] (cited)"
+            },
+            {
+              "name": "completion_needed",
+              "kind": "non-example",
+              "statement": "the uncompleted H̄M(S³) is countable, F[U⁻¹, U]] is not"
             }
           ]
         }
@@ -2142,7 +2171,7 @@
             {
               "name": "trivial_group",
               "kind": "compatibility",
-              "statement": "for trivial G it is the Spanier–Whitehead category of finite complexes"
+              "statement": "for trivial G the full subcategory of finite CW objects is the Spanier–Whitehead category of finite complexes; the infinite wedge of circles is an object outside it"
             }
           ]
         },
@@ -2150,7 +2179,7 @@
           "id": "10.3",
           "kind": "construction",
           "name": "Seiberg–Witten Floer homotopy type",
-          "statement": "SWF(Y, s) = (Σ^{−V^0_λ} I^µ_λ, 0, n(Y, s, g)) from the Conley index of the finite-dimensional approximation of the CSD flow on the Coulomb slice; Pin(2) and S¹ × ℤ/p versions; invariance cited.",
+          "statement": "SWF(Y, s) = (Σ^{−V^0_λ} I^µ_λ, 0, n(Y, s, g)) from the Conley index of the flow of the cut-off downward field −u(l + p^µ_λ c) of the finite-dimensional approximation on the Coulomb slice; Pin(2) and S¹ × ℤ/p versions; invariance cited.",
           "hypotheses": [
             "Y rational homology three-sphere",
             "s Spinᶜ structure",
@@ -2181,6 +2210,11 @@
             }
           ],
           "tests": [
+            {
+              "name": "flow_sign",
+              "kind": "compatibility",
+              "statement": "in the model l = −1, c = 0 the downward flow e^t x has index S¹ and desuspends to S⁰; the upward flow would give S^{−1}"
+            },
             {
               "name": "fixed_points",
               "kind": "characterisation",
@@ -2276,6 +2310,15 @@
         "§5.3"
       ],
       "what": "Reeb fields, symplectization, Liouville collars, Legendrian submanifolds of one-jet spaces"
+    },
+    {
+      "roadmap": "EmbeddedContactHomologyDictionary",
+      "sections": [
+        "§1.3",
+        "§1.4",
+        "§3.1"
+      ],
+      "what": "orbit sets, weighted links and relative classes in three-manifolds, the relative first Chern number of positively transverse weighted links"
     },
     {
       "roadmap": "CotangentLagrangian",
@@ -2399,8 +2442,8 @@
       "neededBy": [
         "4.3"
       ],
-      "detail": "Weighted links and orbit sets, the affine space H₂(M, α, β) and its surface representatives.",
-      "needs": "State the relative classes, their affine structure and representatives; they belong with the orbit sets of a Floer theory of three-manifolds.",
+      "detail": "Weighted links, the affine space H₂(M, α, β) and its surface representatives, in a manifold of any dimension.",
+      "needs": "State the relative classes, their affine structure and representatives in a manifold of any dimension; they belong in EmbeddedContactHomologyDictionary Layer 1, beside its §1.4, which states them in three-manifolds.",
       "supplier": "SymplecticContactAndFloerTopologyDictionary",
       "section": "§4.2"
     },
