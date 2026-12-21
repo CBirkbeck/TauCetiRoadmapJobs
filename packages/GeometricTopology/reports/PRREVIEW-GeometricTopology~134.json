@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~134",
+  "head": "71ab85c466d8022464aa288974e2b236eb0b2882",
+  "pr": 7633,
+  "folder": "GeometricTopology",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 52 changed lines since 1871f3a. Checked the seven pinned Tau Ceti declarations named in the changed parts of 1.6 and 2.1 by elaborating their types at the pin, a Lean probe of the Brown Theorem 1 route, both editorial fingerprint classifications, the record against the base, the dependency check (0 problems), the section check (0 findings) and the elaboration of Suggested.lean (40 sorry warnings only). The seeded sample does not fall in the changed or affected passages. Brown 1962 not readable (paywalled). Same head as the previous review; its four small corrections and one format note stand.",
+  "text": "4d9fde17ac5bb343",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "71ab85c466d8022464aa288974e2b236eb0b2882",
+   "head": "87dc69037aee9aa5c7422e0fb99822580c950347",
+   "findings": 4,
+   "lines": 35,
+   "folders": [
+    "GeometricTopology"
+   ],
+   "corrections": true
+  }
+ }
+}
