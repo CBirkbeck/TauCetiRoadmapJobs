@@ -1,7 +1,6 @@
 module
 
 import Mathlib.Analysis.Analytic.Order
-import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 import Mathlib.NumberTheory.NumberField.Discriminant.Defs
@@ -30,8 +29,8 @@ Stated here:
   weights (§3.7).
 * Layer 4: the four-corner kernel of a short band over a totally complex field is `2n` times the
   target (§4.3), and the zero criterion by the growth of four-corner kernels (§4.4).
-* Layer 5: a shadow places the zeros of `xi ℚ` and `xi K` on the line (§5.4), and over a Galois
-  field a shadow has nonnegative height (§5.6).
+* Layer 5: a shadow places the zeros of `xi ℚ` and `xi K` on the line (§5.4), and a shadow has
+  nonnegative height (§5.6).
 
 Not statable at the pins:
 
@@ -40,8 +39,9 @@ Not statable at the pins:
   count `P(1/2)`. It lacks the carriers of Layers 1 and 2: scenes and frames with their cells
   (§1.1), signal models over `ℂ_p` (§1.3), rings of two-sided ghost sequences (§1.4), worlds
   (§1.5), tests, flows and the flow laws (§§1.6–1.8), setups of desks and batches (§§1.9–1.10),
-  and the interfaces of Layer 2. The same carriers are missing for the merge inequality
-  (`Coarse ⇒ Fade`, §5.2), shadows from fading (§5.5) and calibration (§5.7).
+  and the interfaces of Layer 2. The same carriers are missing for caps from the pressure laws and
+  rebates (§2.13), the merge inequality (`Coarse ⇒ Fade`, §5.2), shadows from fading (§5.5) and
+  calibration (§5.7).
 -/
 
 noncomputable section
@@ -223,12 +223,14 @@ theorem zerosOnLine_tfae (A B : Band) :
       ∀ ε > 0, ∃ C : ℝ, ∀ᶠ t in atTop, |kernel K A B 0 t| ≤ C * Real.exp (ε * t)].TFAE := by
   sorry
 
-/-- **The one-sided zero criterion** (§4.4(b)). If `ξ_K` has no real zero and, for every `ε > 0`,
-`G(t) = kernel_K(A, B; 0, t)` is bounded below by `−C e^(εt)` for all large `t`, or bounded above
-by `C e^(εt)` for all large `t`, then every zero of `ξ_K` lies on `Re s = 1/2`. -/
-theorem zerosOnLine_of_one_sided (A B : Band) (hreal : ∀ s : ℝ, xi K s ≠ 0)
-    (hG : (∀ ε > 0, ∃ C : ℝ, ∀ᶠ t in atTop, -(C * Real.exp (ε * t)) ≤ kernel K A B 0 t) ∨
-      (∀ ε > 0, ∃ C : ℝ, ∀ᶠ t in atTop, kernel K A B 0 t ≤ C * Real.exp (ε * t))) :
+/-- **The one-sided zero criterion** (§4.4(b)). With `G(t) = kernel_K(A, B; 0, t)`, every zero of
+`ξ_K` lies on `Re s = 1/2` if, for every `ε > 0`, `G` is bounded above by `C e^(εt)` for all large
+`t`, or if `ξ_K` has no real zero and, for every `ε > 0`, `G` is bounded below by `−C e^(εt)` for
+all large `t`. -/
+theorem zerosOnLine_of_one_sided (A B : Band)
+    (hG : (∀ ε > 0, ∃ C : ℝ, ∀ᶠ t in atTop, kernel K A B 0 t ≤ C * Real.exp (ε * t)) ∨
+      ((∀ s : ℝ, xi K s ≠ 0) ∧
+        ∀ ε > 0, ∃ C : ℝ, ∀ᶠ t in atTop, -(C * Real.exp (ε * t)) ≤ kernel K A B 0 t)) :
     ZerosOnLine K := by
   sorry
 
@@ -238,7 +240,8 @@ end Kernels
 
 section Shadows
 
-/-- The shelf `D` (§5.1): `D ≥ 10`, `1/D ≤ a`, `b ≤ D`, `b − a ≥ 1/D` and `b ≤ 2a`. -/
+/-- The shelf `D` (§5.1): `D ≥ 10`, `1/D ≤ a`, `b ≤ D`, `b − a ≥ 1/D` and `b ≤ 2a`. A predicate on
+bands, unrelated to Mathlib's algebraic class `Shelf` of `Mathlib.Algebra.Quandle`. -/
 structure Shelf (D : ℝ) (A : Band) : Prop where
   large : 10 ≤ D
   lo : D⁻¹ ≤ A.a
@@ -310,10 +313,10 @@ theorem Shadow.zerosOnLine {K : Type*} [Field K] [NumberField K] {D H : ℝ} {A 
     (h : Shadow K D A m H) : ZerosOnLine ℚ ∧ ZerosOnLine K := by
   sorry
 
-/-- **Shadows have nonnegative height** (§5.6). For `K` Galois over `ℚ`, every shadow of `K` has
+/-- **Shadows have nonnegative height** (§5.6). For every number field `K`, every shadow of `K` has
 height `H ≥ 0`. -/
-theorem Shadow.height_nonneg {K : Type*} [Field K] [NumberField K] [IsGalois ℚ K] {D H : ℝ}
-    {A : Band} {m : ℕ} (h : Shadow K D A m H) : 0 ≤ H := by
+theorem Shadow.height_nonneg {K : Type*} [Field K] [NumberField K] {D H : ℝ} {A : Band} {m : ℕ}
+    (h : Shadow K D A m H) : 0 ≤ H := by
   sorry
 
 end Shadows

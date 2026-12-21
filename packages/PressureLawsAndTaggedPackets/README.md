@@ -22,9 +22,9 @@ The headline theorems are these.
   a band `(a, b)` with `b ≤ 2a`, the four-corner kernel of the band is `2n` times an explicit target.
 - *A zero criterion.* For every `K` and bands `A`, `B`, the zeros of `ξ_K` lie on `Re s = 1/2`
   exactly when the four-corner kernel `t ↦ kernel_K(A, B; 0, t)` grows more slowly than every
-  exponential; if `ξ_K` has no real zero, a one-sided bound suffices. Hence a *shadow*, a uniform
-  lower bound for the low diagonal plus the pair sums of kernels, places the zeros of `ξ_ℚ` and
-  `ξ_K` on the line; over a Galois field its height is nonnegative.
+  exponential; an upper bound of that kind suffices alone, and a lower bound when `ξ_K` has no real
+  zero. Hence a *shadow*, a uniform lower bound for the low diagonal plus the pair sums of kernels,
+  places the zeros of `ξ_ℚ` and `ξ_K` on the line, and its height is nonnegative.
 - *Destruction.* Under the world rules, a setup over a number field satisfying the pressure laws,
   harvest and rebates has caps at every Galois field and, for every Galois totally complex field,
   turns the coarse input into calibration and `abs(θ(e^x) − e^x) ≤ C e^(x/2)(1 + x)²`.
@@ -35,9 +35,10 @@ RiemannHypothesisStatementsAndConsequences (the extended Riemann hypothesis) and
 RankAndOrderOfVanishing (the effective prime count). Tau Ceti's first Riesz explicit formula and its
 one-sided Landau theorem carry the explicit formula and the zero criterion.
 
-Below, Layer 1 builds the setting and Layer 2 states the interfaces; Layer 3 builds `ξ_K` from the
-theta weight, relates it to the Dedekind zeta function and proves the explicit formula; Layer 4
-proves the zero criterion; Layer 5 treats the merge inequality, shadows, calibration and destruction.
+Below, Layer 1 builds the setting and Layer 2 states the interfaces and derives caps from the
+pressure laws and rebates; Layer 3 builds `ξ_K` from the theta weight, relates it to the Dedekind
+zeta function and proves the explicit formula; Layer 4 proves the zero criterion; Layer 5 treats the
+merge inequality, shadows, calibration and destruction.
 
 ## Conventions
 
@@ -299,7 +300,8 @@ Dom is as in 1.7 on single desks. Further:
   `Tag_(x_v)(G, slab_G(j), ι_v ∘ κ, m, f)` for every `v`, `G` and `j` inside `b`;
 - `Vanish_x(f)`: `proj_(G,U)(g ∘ f) = 0` at every `v`, every positive cell `U` and every `g`.
 
-(OAI26lib: DeskTheory/API.lean, Setup, Desk, PowerTag, Vanish; Config/Syntax.lean, bands.)
+(OAI26lib: DeskTheory/API.lean, Setup, Desk, Vanish; Sharp/Batch.lean, PowerTag; Config/Syntax.lean,
+bands.)
 
 - PowerTag of order `m` implies PowerTag of every order `m′ ≤ m` and of every band inside `b`.
 
@@ -355,7 +357,8 @@ needs 1.6. 1.8 needs 1.7. 1.9 needs 1.5 and 1.8. 1.10 needs 1.9. 1.11 needs only
 
 Each interface is a proposition about worlds (2.1) or about a setup `P` over a number field `F`
 (2.2–2.12). They are stated with every quantifier, so that later roadmaps can prove instances and
-consumers can use them without reading the library.
+consumers can use them without reading the library. The last section, 2.13, derives caps from the
+pressure laws and rebates.
 
 ### 2.1 The world rules
 
@@ -561,8 +564,8 @@ maps `L → 𝒪_K` with `#L(vol_K(w) − 5Σ_σ e^(−g_σ)) ≤ log#s`, `Σ_l 
 letters `(m, (u_i))` for all `i`, `l`; `e_x = log#M + Σ_i (log#s_i − #L ℓ_(b_i))`; and
 `liquid_x(σ ↦ exact(d, q_(σ∘κ)(m))) ≤ wt_K d Σ_σ rangeLog(q_σ) + #L Σ_i (feeG_(b_i)(w_i) + (100/a_i) wt_K Σ_σ e^(−g_i(σ)))`
 whenever `d > 0` and `Forecast(b_i, w_i, g_i(σ), σ ∘ z_(i,l), d, q_σ)` for all `i`, `l`, `σ`.
-(OAI26lib: Analytic/Marker.lean, feeG, Forecast, Gaussian; Analytic/Alphabet.lean;
-Analytic/RMSVol.lean, vol. OAI26RHE §3.5, p. 231.)
+(OAI26lib: Analytic/Marker.lean, feeG, Forecast, Gaussian; Analytic/Alphabet.lean, vol;
+Analytic/RMSVol.lean. OAI26RHE §3.5, p. 231.)
 
 *Needs:* §§1.10 and 1.11.
 
@@ -601,7 +604,7 @@ real `v`, a finite `I`, bands `b_i`, `w_i`, `prec_i : Arch K → ℝ`, a real fe
 `n_K(v − R_K/2 − Le^(−g)) − mℓ_b ≤ log#M − Σ_(i∉pad) ℓ_(b_i) − #pad·log 2`; `#I ≤ B`, and
 `#I ≤ DL(g + log L)` in hard mode; `a/C ≤ a_i ≤ Ca`, `b_i ≤ 2a_i`, `1/B ≤ b_i − a_i`;
 `10 ≤ prec_i(σ) ≤ B`, `prec_i(σ̄) = prec_i(σ)`, `Σ_(i,σ) e^(−prec_i(σ)) ≤ n_K Le^(−g)`;
-`0 < fee ≤ e^(−g)` in soft mode and `fee ≤ Cg²` in hard mode;
+`0 < fee`, with `fee ≤ e^(−g)` in soft mode and `fee ≤ Cg²` in hard mode;
 `Forecast(b_i, w_i, prec_i(σ), σ ∘ center_i, fee/a, post_(owner σ))`; in soft mode
 `abs(σ(center_i)) ≤ e^(w_i − prec_i(σ))`; and `abs(σ(goal_i − center_i)) ≤ 1`. The design *works*
 when for every desk `x`, finite `N`, `msg : α → N → M` and `X_i : α → N → 𝒪_K` with
@@ -626,19 +629,20 @@ Lemmas 3.118, 3.121 and 3.122, pp. 246, 250 and 251.)
 
 ### 2.11 Caps, the coarse input, calibration and destruction
 
-Let `κ : K → F` and `P` be a setup over `F`.
+Let `κ : K → F` and `P` be a setup over `F`. For a batch `x`, `e = e_x/N` is its entropy per lane,
+as in 1.10.
 
 - *Caps(κ, m, T)*: every batch `x` over `K` with `Tagged(κ, b, m)` and `b ≤ 2a` has
-  `e_x ≤ n_K(w + Te^(−w) − R_K/2) − mℓ_b` when `Cube(w)`, and
-  `e_x ≤ Σ_σ (w_σ + Te^(−w_σ) + (1 + log 2π)/2 − R_K/2) − mℓ_b` when
+  `e ≤ n_K(w + Te^(−w) − R_K/2) − mℓ_b` when `Cube(w)`, and
+  `e ≤ Σ_σ (w_σ + Te^(−w_σ) + (1 + log 2π)/2 − R_K/2) − mℓ_b` when
   `Σ_i har_σ(signal_i)² ≤ N e^(2w_σ)` for every letter and `σ`.
 - *Coarse(κ)*: there is `C` such that for all large `t`, every `m = 2^k` with
   `e^(0.4t) ≤ m ≤ 2e^(t/2)` and all large `w`, some band `b` with `abs(a − e^t) ≤ e^(−2t)` and
   `abs(b − 1.5e^t) ≤ e^(−2t)` and some batch `x` with `Cube(w)` and `Tagged(κ, b, m)` have
-  `n_K(w − R_K/2) − mℓ_b − e^(−t) ≤ e_x` and `excess(b, m) ≤ Cm²e^(−t)t`.
+  `n_K(w − R_K/2) − mℓ_b − e^(−t) ≤ e` and `excess(b, m) ≤ Cm²e^(−t)t`.
 - *Calibrated(κ)*: for `m > 0`, `δ > 0`, `B`, `ε > 0` and all large `w`, every band `b` with
   `δ ≤ a ≤ B`, `b ≤ 2a` and `b − a ≥ δ` and every batch `x` with `Cube(w)` and `Tagged(κ, b, m)` have
-  `m² target_K(b) − ε(1 + abs(e_x − n_K w)) ≤ excess(b, m)`.
+  `m² target_K(b) − ε(1 + abs(e − n_K w)) ≤ excess(b, m)`.
 - *Destruction(P)*: every Galois `K`, every `κ : K → F` and every `m` have `T ≥ 0` with
   `Caps(κ, m, T)`; and every Galois totally complex `K` and `κ : K → F` have
   `Coarse(κ) ⇒ Calibrated(κ) ∧ P(1/2)`.
@@ -666,7 +670,7 @@ volume `abs(d_F)^(1/2)` inside the sup-ball of radius `r_F`, within `1` of the l
   `κ : F → F`, with basis coordinates in `B`, has `e ≥ n_F(log#B − mℓ_b − me^(−g))` and
   `h ≤ n_F mμ_b(w + mC log(2/ℓ_b) + Cg⁶/ℓ_b)`.
 
-(OAI26lib: Sharp/Target.lean, Packets; Analytic/Box.lean, discFactor; Analytic/Tiling.lean.) Against
+(OAI26lib: Sharp/Target.lean, Packets, discFactor; Analytic/Box.lean; Analytic/Tiling.lean.) Against
 OAI26RHE Theorem 3.24 (p. 122), whose proof ends in §3.9 (p. 288): one system and no average, no
 sector, a sup-norm set where the manuscript has a basis box, band ratio at most `2`, the error term
 `Cg⁶/ℓ` with `e^(−g)` in place of a logarithmic term in `1/(εℓ)`, and the factor `4` when `m` is not a
@@ -678,6 +682,38 @@ power of `2`.
 
 - `discFactor(1) = discFactor(8) = 1` and `discFactor(3) = 4`.
 
+### 2.13 Caps from the pressure laws and rebates
+
+Let `K` be Galois over `ℚ`, `κ : K → F` and `P` a setup over `F` with `Laws(P)` and `Rebates(P)`.
+Then every `m ∈ ℕ` has a real `T ≥ 0` with `Caps(κ, m, T)`; `T` depends only on `K` and `m`.
+
+Route, in the library's steps. Choose a prime `p > abs(d_K)`, so that `p ∤ d_K`, an embedding
+`ι_v : F → ℂ_p`, and put `q = p^m`; write each `y ∈ 𝒪_K` as `low(y) + q·high(y)`, the coordinates of
+`low(y)` in Mathlib's integral basis lying in `[0, q)`. Take a batch with `N` lanes, tagged
+`(κ, b, m)` with `b ≤ 2a`, and `0 < s` with `s·b < log p`. (1) The reveal law of 1.8 (Grading
+contains the flow laws) gives `Q(v, 0, exact(s, id)) = s·e_x` for the entropy `e_x` of the desk; the
+identity is determined by the residues of the signal modulo `q` and its high parts (the signal is
+injective, 1.6); so monotonicity, the tag clause of 2.7 applied lane by lane, and
+`Q(v, 0, exact(s, f)) ≤ s·ent(f) ≤ s·rangeLog f` (1.8) bound `e_x` by
+`rangeLog(high ∘ signal) + N(n_K m log p − m ℓ_b)`. (2) In Hartley coordinates (1.10) the lattice of
+`𝒪_K` has covolume `abs(d_K)^(1/2)`: Mathlib `NumberField.mixedEmbedding.covolume_integerLattice`
+gives `2^(−r₂) abs(d_K)^(1/2)` in the mixed space, and at each complex place the change to the
+Hartley coordinates of `σ` and `σ̄`, `(Re σ, Im σ) ↦ (Re σ + Im σ, Re σ − Im σ)`, has determinant of
+absolute value `2`. The translates of a bounded fundamental domain by that lattice are disjoint
+(Mathlib `ZLattice.isAddFundamentalDomain`). Under `Cube(w)`, after padding by that domain, the high
+parts of one lane lie in a box of side `(e^w + T)/q`, for a `T ≥ 0` depending only on `K` and `q`;
+so they number at most `((e^w + T)/q)^(n_K)/abs(d_K)^(1/2)`, and `e^w + T ≤ exp(w + Te^(−w))`. Under
+the second condition of Caps, the vectors over the lanes of the Hartley coordinates at `σ` of the
+high parts lie, after padding, in a ball of `ℝ^N` of radius `√N(e^(w_σ) + T)/q`, and a ball of
+radius `√N·R` has volume at most `(2πe)^(N/2) R^N` (Mathlib `EuclideanSpace.volume_ball`, with
+`Γ(N/2 + 1) ≥ (N/(2e))^(N/2)`). Dividing by `N` gives the two bounds of Caps for `e = e_x/N`: the
+terms `n_K m log p` cancel. (OAI26lib: Analytic/DES/Caps.lean, caps; Analytic/DES/Codec.lean,
+safe_exists.)
+
+*Needs:* §§1.6, 1.8, 1.10, 2.5, 2.7 and 2.11; Mathlib `IsGalois`,
+`NumberField.RingOfIntegers.basis`, `NumberField.mixedEmbedding.covolume_integerLattice`,
+`ZLattice.isAddFundamentalDomain`, `EuclideanSpace.volume_ball`.
+
 ### Examples
 
 The weights `weight(∅) = 1` and `weight({e₁}) = 0` (2.4); the overlap of a band with itself (2.7);
@@ -688,14 +724,14 @@ span at `0` and `1` (2.8).
 2.1 needs 1.5. 2.2 needs 1.2 and 1.9. 2.3 needs 1.8 and 1.9. 2.4 needs 1.1 and 1.9. 2.5 needs
 2.2–2.4. 2.6 needs 1.9 and 1.10. 2.7 needs 1.9 and 1.10. 2.8 needs 1.10 and 1.11. 2.9 needs 1.9 and
 1.10. 2.10 needs 2.8 and 2.9. 2.11 needs 1.10, 1.11 and RankAndOrderOfVanishing §4.1. 2.12 needs
-1.10 and 1.11.
+1.10 and 1.11. 2.13 needs 1.6, 1.8, 1.10, 2.5, 2.7 and 2.11.
 
 ## Layer 3: the completed zeta function of a number field as a measure
 
 For every number field `K`, the degree map pushes the theta weight on pairs (fractional ideal,
 archimedean logarithms) to a measure on `ℝ`; its two-sided exponential moments give an entire
 function `ξ_K`, which is `2^(−n)` times the entire completion of the Dedekind zeta function. No
-statement of this layer assumes `K` Galois.
+theorem of this layer assumes `K` Galois, the closed forms for Galois `K` in 3.6 and 3.7 aside.
 
 ### 3.1 Points, degrees and the theta weight
 
@@ -732,8 +768,8 @@ The *spectrum* `Spectrum K` of `K` is the family of zeros of `ξ_K`, each zero `
 `analyticOrderNatAt (xi K) z` times, and `ZerosOnLine K`, written `Z(K)`, is the statement that every
 zero of `ξ_K` has real part `1/2`. As `ξ_K` is entire and not identically zero (3.4), its zeros are
 the points of the spectrum, and `Z(K)` says that every point of the spectrum has real part `1/2`.
-(OAI26lib: Analytic/Zeta/Charge.lean, charge, haar, pole, ray;
-Analytic/Zeta/Xi.lean, xi; Analytic/Zeta/Peel.lean, Spectrum; Analytic/Zeta/Modulus.lean, RH.)
+(OAI26lib: Analytic/Zeta/Charge.lean, charge, haar, pole;
+Analytic/Zeta/Xi.lean, ray, xi; Analytic/Zeta/Peel.lean, Spectrum; Analytic/Zeta/Modulus.lean, RH.)
 
 - `ξ_K(1 − s) = ξ_K(s)` and `ξ_K(0) = ξ_K(1) = pole_K`, directly from the definition.
 
@@ -850,15 +886,16 @@ Galois `K`; and Analytic/Zeta/Xi.lean, xi_symm, the first symmetry of (b), for e
 
 Route. (a) is 3.4 with 3.3. (b): the definition, and charge_K is a real measure. (c): the spectrum
 is the zero set of the entire completion (3.5), which ZerosOfLFunctions §5.6a places in the closed
-strip `0 ≤ Re s ≤ 1`, and §6.5 there removes the two edges. (d): the zeros of an entire function
-that is not identically zero (`ξ_K(1) = pole_K ≠ 0`) are isolated; and ZerosOfLFunctions §5.6a gives
-the summability of `m_ρ/(1 + (Im ρ)²)`, which bounds the sum since `abs(z)·abs(1 − z) ≥ (Im z)²` and
-the finitely many zeros with `abs(Im z) ≤ 1` lie off `0` and `1`. (e): for real `s > 0` with
-`s ≠ 1`, `ξ_ℚ(s) = s(s − 1)Γ_ℝ(s)ζ(s)/2`, both sides being analytic on `Re s > 0` off `1` and equal
-on `Re s > 1` by (a); so `ξ_ℚ` is positive at real `s > 1` and on `(0, 1)`, where `ζ < 0` (Tau Ceti
-`TauCeti.riemannZeta_lt_zero`); it equals `pole_ℚ = 1/2` at `0` and `1` (3.4), and (b) carries
-positivity to real `s < 0`. The closed form: for Galois `K` the arithmetic factors at `p` are equal
-(Mathlib `Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn`),
+strip `0 ≤ Re s ≤ 1`, and ZerosOfLFunctions §6.5 removes the two edges. (d): the zeros of an entire
+function that is not identically zero (`ξ_K(1) = pole_K ≠ 0`) are isolated; and ZerosOfLFunctions
+§5.6a gives the summability of `m_ρ/(1 + (Im ρ)²)`, which bounds the sum since
+`abs(z)·abs(1 − z) ≥ (Im z)²` and the finitely many zeros with `abs(Im z) ≤ 1` lie off `0` and `1`.
+(e): for real `s > 0` with `s ≠ 1`, `ξ_ℚ(s) = s(s − 1)Γ_ℝ(s)ζ(s)/2`, both sides being analytic on
+`Re s > 0` off `1` and equal on `Re s > 1` by (a); so `ξ_ℚ` is positive at real `s > 1` and on
+`(0, 1)`, where `ζ < 0` (Tau Ceti `TauCeti.riemannZeta_lt_zero`); it equals `pole_ℚ = 1/2` at `0`
+and `1` (3.4), and (b) carries positivity to real `s < 0`. The closed form: for Galois `K` the
+arithmetic factors at `p` are equal (Mathlib
+`Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn`),
 `log ζ_K(s) = Σ_p g_p Σ_j p^(−f_p js)/j`, and in both cases
 `e^(Cs)(Γ(s/k)/2)^c = 2^(−n) abs(d_K)^(s/2) Γ_ℝ(s)^(r₁) Γ_ℂ(s)^(r₂)`.
 
@@ -1005,7 +1042,7 @@ glass_K(x, y) = (x − y)(log y − log x + nγ/2 − C_K) + x((r₁/2) arch₂(
 Route: by 3.6(b), `glass_K(x, y) = x·L(y/x)` with `L` the left side of 3.7; apply 3.7. (OAI26lib:
 Analytic/DES/Wave.lean, glass_explicit, for Galois `K`.)
 
-*Needs:* §§3.7 and 4.1.
+*Needs:* §§3.6, 3.7 and 4.1.
 
 ### 4.3 Kernels of totally complex fields on short bands
 
@@ -1035,10 +1072,11 @@ For every number field `K` and bands `A`, `B`, write `G(t) = kernel_K(A, B; 0, t
 
 - (a) `Z(K)` holds if and only if `G` is bounded on `[0, ∞)`, if and only if for every `ε > 0` there
   is `C` with `abs(G(t)) ≤ Ce^(εt)` for all large `t` (`zerosOnLine_tfae`).
-- (b) If `ξ_K` has no real zero and, for every `ε > 0`, `G(t) ≥ −Ce^(εt)` for all large `t` (or
-  `G(t) ≤ Ce^(εt)` for all large `t`), then `Z(K)` holds (`zerosOnLine_of_one_sided`).
+- (b) If, for every `ε > 0`, `G(t) ≤ Ce^(εt)` for all large `t`, then `Z(K)` holds; and if `ξ_K` has
+  no real zero and, for every `ε > 0`, `G(t) ≥ −Ce^(εt)` for all large `t`, then `Z(K)` holds
+  (`zerosOnLine_of_one_sided`).
 - (c) In particular, if for some reals `σ` and `C`, `abs(G(t)) ≤ σ G(t) + Ct` for all large `t`, and
-  either `abs(σ) < 1` or `ξ_K` has no real zero, then `Z(K)` holds.
+  either `σ < 1` or `ξ_K` has no real zero, then `Z(K)` holds.
 
 (OAI26lib: Analytic/DES/Line.lean, line_test, which is (c) for Galois `K` with `σ = 0` or no real
 point.)
@@ -1052,10 +1090,13 @@ the series converges locally uniformly off the finitely many nearby poles) whose
 (`TauCeti.hasLaplace_toMeromorphicNFOn_or_exists_rightmost_real_pole_of_ae_le_exp`) to `G` and to
 `−G`. Under a two-sided bound, if `Φ` had a pole with real part `> θ`, the rightmost poles found for
 `G` and `−G` would be one real pole whose leading coefficient is both negative and positive; so `Φ`
-has no pole in `Re s > θ`. Under a one-sided bound and no real zero of `ξ_K`, `Φ` has no real pole,
-so the theorem leaves no pole in `Re s > θ`. As `θ > 0` is arbitrary, no point of the spectrum has
-`Re z > 1/2`, and by 3.6(b) none has `Re z < 1/2`. For (c): `abs(σ) < 1` gives
-`abs(G) ≤ Ct/(1 − abs(σ))`; `σ ≥ 1` gives `G ≥ −Ct/(1 + σ)`; `σ ≤ −1` gives `G ≤ Ct/(1 − σ)`.
+has no pole in `Re s > θ`. At a real point `z` of the spectrum (`0 < z < 1` by 3.6(c)),
+`flash_A(z)`, `flash_B(1 − z)` and `z(1 − z)` are positive, so every real pole of `Φ` has a positive
+leading coefficient: under an upper bound the theorem, applied to `G`, leaves no pole in `Re s > θ`.
+Under a lower bound and no real zero of `ξ_K`, `Φ` has no real pole, so the theorem, applied to
+`−G`, leaves none either. As `θ > 0` is arbitrary, no point of the spectrum has `Re z > 1/2`, and by
+3.6(b) none has `Re z < 1/2`. For (c): `abs(σ) < 1` gives `abs(G) ≤ Ct/(1 − abs(σ))`; `σ ≥ 1` gives
+`G ≥ −Ct/(1 + σ)`; `σ ≤ −1` gives `G ≤ Ct/(1 − σ)`.
 
 *Needs:* §§3.6 and 4.1; Tau Ceti `TauCeti.HasLaplace`,
 `TauCeti.hasLaplace_toMeromorphicNFOn_or_exists_rightmost_real_pole_of_ae_le_exp`; Mathlib
@@ -1063,9 +1104,10 @@ so the theorem leaves no pole in `Re s > θ`. As `θ > 0` is arbitrary, no point
 
 **Checks.**
 
-- The hypothesis on real points in (b) is needed for the Laplace step: `g(t) = e^(t/4)`, the
+- The hypothesis on real points is needed for the lower bound in (b): `g(t) = e^(t/4)`, the
   contribution of a real point `z = 3/4` with positive coefficient, satisfies `g ≥ −Ct` and has
-  transform `1/(s − 1/4)` with its pole at the real point `1/4 > 0`.
+  transform `1/(s − 1/4)` with its pole at the real point `1/4 > 0`. It fails `g ≤ Ce^(εt)` for
+  `ε < 1/4`, so the upper bound of (b), which needs no such hypothesis, does not apply to it.
 - `ξ_ℚ` has no real zero (3.6(e)), so (b) applies to `ℚ` with a lower bound alone.
 
 ### Examples
@@ -1074,7 +1116,7 @@ The kernels of `ℚ(i)` and `ℚ` at the reference band (4.3); the exponential `
 
 ### Dependencies
 
-4.1 needs 3.6. 4.2 needs 3.7 and 4.1. 4.3 needs 1.11 and 4.2. 4.4 needs 3.6 and 4.1.
+4.1 needs 3.6. 4.2 needs 3.6, 3.7 and 4.1. 4.3 needs 1.11 and 4.2. 4.4 needs 3.6 and 4.1.
 
 ## Layer 5: the merge inequality, shadows and calibration
 
@@ -1091,8 +1133,8 @@ are at least `L` apart. `Ready_K(t)` (`Ready`) holds if `t` has at most one poin
 `A_i = refBand` for `i ≠ 0` (`bandAt`), `ping_K(A; i, j) = kernel_K(A_i, A_j; i, j)` (`ping`) and
 `ideal_K(A, c; i, j) = c_i c_j ping_K(A; i, j) + (1 − c_i c_j) ping_ℚ(A; i, j)` (`ideal`). Finally
 `energy(t, f) = Σ_(i∈t) f(i)²·i` (`energy`), `pairSum(t, f, r) = Σ_(i<j in {0}∪t) f(i) f(j) r(i, j)`
-(`pairSum`) and `dev(w, z) = 1 + abs(e_z − n_K w)`. (OAI26lib: Analytic/DES/Scale.lean, Shelf;
-Pairs.lean; Hue.lean; Ideal.lean, ping, ideal.)
+(`pairSum`) and `dev(w, z) = 1 + abs(e − n_K w)`, `e` the entropy per lane of the batch `z` (1.10).
+(OAI26lib: Analytic/DES/Scale.lean, Shelf; Pairs.lean; Hue.lean; Ideal.lean, ping, ideal.)
 
 *Needs:* §§1.10, 3.2 and 4.1.
 
@@ -1144,6 +1186,9 @@ for all `M ≥ 0` and `η > 0` there are `C ≥ 0` and `L ≥ 1` such that every
 satisfy `0 ≤ down_K(A, m) + H + C·energy(t, f) + pairSum(t, f, ideal_K(A, c)) + η`. (OAI26lib:
 Analytic/DES/Shadow.lean, down, Shadow.)
 
+No section of this roadmap exhibits a shadow: by 5.4 a shadow of any `K` gives `Z(ℚ)`, which is the
+Riemann hypothesis (3.5).
+
 *Needs:* §5.1.
 
 ### 5.4 Shadows place the zeros on the line
@@ -1167,15 +1212,21 @@ Let `K` be Galois over `ℚ`, `κ : K → F` and `P` over `F`. If `Fade(κ)`, `m
 `n_K excess_z(A, m) ≤ down_K(A, m) + H` and `dev(w, z) ≤ V`, then `Shadow_K(D, A, m, H)` for some
 band `A`. With Laws and Rebates, `Fade(κ)` and `Coarse(κ)` give a shadow. Route: the shelf is
 compact, so a subsequence of the bands converges and the kernels with it (4.1 is continuous in the
-bands); the coarse batches rescaled by `e^i` qualify, Caps bounding dev. (OAI26lib:
-Analytic/DES/Shadow.lean, Fade.project, Fade.shadow.)
+bands). For the second statement, let `C` be the constant of the coarse input and `L` a time from
+which it holds, fix one time `i ≥ max(10, L)` and a dyadic order `m` it allows, and take `T` from
+2.13. The coarse bands at time `i`, within `e^(−2i)` of `(e^i, 1.5e^i)`, lie on the shelf
+`D = 10e^i`, and the coarse batches satisfy the first statement with
+`H = n_K C m² e^(−i) i + m² E/2`, `E` the supremum of `abs(kernel_K(A, A; 0, 0))` over the bands `A`
+on that shelf, and `V = 2 + m + n_K(T + abs(R_K))`: the caps of 2.13 bound `e` above and the coarse
+input bounds it below. (OAI26lib: Analytic/DES/Shadow.lean, Fade.project, Fade.shadow, which calls
+caps.)
 
-*Needs:* §§2.5, 2.7, 2.11, 5.2 and 5.3.
+*Needs:* §§2.5, 2.7, 2.11, 2.13, 4.1, 5.2 and 5.3.
 
 ### 5.6 Shadows have nonnegative height
 
-For `K` Galois over `ℚ`, `Shadow_K(D, A, m, H)` implies `H ≥ 0` (`Shadow.height_nonneg`). Route: 5.4
-gives `Z(ℚ)` and `Z(K)`. Under them, for `K` and for `ℚ`, the full double sum
+For every number field `K`, `Shadow_K(D, A, m, H)` implies `H ≥ 0` (`Shadow.height_nonneg`). Route:
+5.4 gives `Z(ℚ)` and `Z(K)`. Under them, for `K` and for `ℚ`, the full double sum
 `power_K(t, f) = Σ_(i, j ∈ {0}∪t) f(i) f(j) ping_K(A; i, j)` (and `power_ℚ` likewise) is a spectral
 energy, a sum over the zeros of a mass times a squared chord, since on the line
 `toll(A_i, A_j; z) = flash_(A_i)(z)·conj(flash_(A_j)(z))/abs(z)²`; in particular the diagonal terms
@@ -1196,7 +1247,9 @@ hold; for large `N`, `Amount(m + B, t, m, f)` holds. The chords of `f` and `c f`
 `ξ_ℚ`, none of which is `0` (3.6(e)), so the two rational energies have the same limit; choosing `p`
 to cancel the low band `m·flash_A` at finitely many ordinates, then at all, gives `2H ≥ 0`.
 (OAI26lib: Analytic/DES/Power.lean, power, power_eq, power_bound; Analytic/DES/Wash.lean, wash;
-Analytic/DES/Response.lean, Shadow.response, Shadow.resolve.)
+Analytic/DES/Response.lean, Shadow.response, Shadow.resolve, for Galois `K`, which the library
+assumes because its spectral lemmas are proved for Galois fields; the route uses only 3.6, 4.1 and
+5.4, which hold for every number field.)
 
 *Needs:* §§3.6, 4.1, 5.1, 5.3 and 5.4.
 
@@ -1214,12 +1267,11 @@ choosing the high bands by a separation argument with `ζ(1/2) ≠ 0`, Definitio
 ### 5.8 Destruction
 
 Under WAPI, every setup `P` over a number field `F` with Laws, Harvest and Rebates satisfies
-`Destruction(P)`. Route: caps come from the tag clause of 2.7 at one prime `p ∤ d_K`, with the
-pressure laws (OAI26lib: Analytic/DES/Caps.lean, caps). Under `Coarse(κ)` for a Galois totally
-complex `K`: 5.2 gives `Fade(κ)`, 5.5 a shadow, 5.4 its `Z(ℚ)` and 3.8 `P(1/2)`; 5.6 and 5.7 give
-`Calibrated(κ)`. (OAI26lib: Analytic/DES/Response.lean, destruction.)
+`Destruction(P)`. Route: caps are 2.13. Under `Coarse(κ)` for a Galois totally complex `K`: 5.2
+gives `Fade(κ)`, 5.5 a shadow, 5.4 its `Z(ℚ)` and 3.8 `P(1/2)`; 5.6 and 5.7 give `Calibrated(κ)`.
+(OAI26lib: Analytic/DES/Response.lean, destruction.)
 
-*Needs:* §§2.1, 2.5–2.7, 2.11, 3.8, 5.2 and 5.4–5.7.
+*Needs:* §§2.1, 2.5–2.7, 2.11, 2.13, 3.8, 5.2 and 5.4–5.7.
 
 ### Examples
 
@@ -1228,8 +1280,9 @@ The single-time test `t = {τ}` of 5.4; refBand on every shelf (5.1).
 ### Dependencies
 
 5.1 needs 1.10, 3.2 and 4.1. 5.2 needs 2.1, 2.5–2.7, 2.11, 4.2, 4.4 and 5.1. 5.3 needs 5.1. 5.4
-needs 3.6, 4.1, 4.4 and 5.3. 5.5 needs 2.5, 2.7, 2.11, 5.2 and 5.3. 5.6 needs 3.6, 4.1, 5.1, 5.3
-and 5.4. 5.7 needs 2.11, 4.3, 5.2, 5.3 and 5.5. 5.8 needs 2.1, 2.5–2.7, 2.11, 3.8, 5.2 and 5.4–5.7.
+needs 3.6, 4.1, 4.4 and 5.3. 5.5 needs 2.5, 2.7, 2.11, 2.13, 4.1, 5.2 and 5.3. 5.6 needs 3.6, 4.1,
+5.1, 5.3 and 5.4. 5.7 needs 2.11, 4.3, 5.2, 5.3 and 5.5. 5.8 needs 2.1, 2.5–2.7, 2.11, 2.13, 3.8,
+5.2 and 5.4–5.7.
 
 ## Worked examples
 
@@ -1257,12 +1310,12 @@ and 5.4. 5.7 needs 2.11, 4.3, 5.2, 5.3 and 5.5. 5.8 needs 2.1, 2.5–2.7, 2.11, 
 
 This roadmap owns the setting of Layer 1 (scenes, frames, cells, the measure Λ on every
 finite-dimensional real inner product space with its elementary API, signal models, rings of
-two-sided ghost sequences, worlds, tests, flows, setups, batches, edge and target), the
-interfaces of Layer 2, the measure form of the completed zeta function of a number field with its
-relation to the library's Dedekind zeta function (3.1–3.6), the explicit formula for indicator
-weights (3.7), the four-corner kernels and the zero criterion (Layer 4), and the merge inequality,
-shadows, calibration and destruction (Layer 5). Other roadmaps that need the measure Λ or scenes
-cite 1.2 and 1.1.
+two-sided ghost sequences, worlds, tests, flows, setups, batches, edge and target), the interfaces
+of Layer 2 with caps from the pressure laws and rebates (2.13), the measure form of the completed
+zeta function of a number field with its relation to the library's Dedekind zeta function (3.1–3.6),
+the explicit formula for indicator weights (3.7), the four-corner kernels and the zero criterion
+(Layer 4), and the merge inequality, shadows, calibration and destruction (Layer 5). Other roadmaps
+that need the measure Λ or scenes cite 1.2 and 1.1.
 
 It leaves:
 
@@ -1313,6 +1366,9 @@ function by citing other work, are not stated here.
   `NumberField.InfinitePlace.prod_eq_abs_norm` (the product formula), `NumberField.discr`,
   `NumberField.dedekindZeta`, `NumberField.IsTotallyComplex`, `IsGalois`,
   `Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn`.
+- `NumberField.mixedEmbedding.covolume_integerLattice` (the covolume `2^(−r₂) abs(d_K)^(1/2)` of the
+  lattice of `𝒪_K` in the mixed space), `ZLattice.isAddFundamentalDomain` (a fundamental domain of a
+  lattice) and `EuclideanSpace.volume_ball` (the volume of a Euclidean ball), in 2.13.
 - `IsArithFrobAt.exists_of_isInvariant` (existence of an arithmetic Frobenius) and
   `AlgHom.IsArithFrobAt.eq_of_isUnramifiedAt` (uniqueness at an unramified prime), in 5.2.
 - `Complex.Gammaℝ`, `Complex.Gammaℂ`, `Real.Gamma_eq_integral`, `Real.eulerMascheroniConstant`,
